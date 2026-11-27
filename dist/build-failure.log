@@ -1,0 +1,250 @@
+  +public final class net/blacklist/client/utils/inventory/InventoryUtilsKt {
+  +	public static final fun useHotbarSlotOrOffhand (Lnet/blacklist/client/event/EventListener;Lnet/blacklist/client/utils/inventory/HotbarItemSlot;)Lnet/minecraft/world/InteractionResult;
+  +	public static final fun useHotbarSlotOrOffhand (Lnet/blacklist/client/event/EventListener;Lnet/blacklist/client/utils/inventory/HotbarItemSlot;I)Lnet/minecraft/world/InteractionResult;
+  +	public static final fun useHotbarSlotOrOffhand (Lnet/blacklist/client/event/EventListener;Lnet/blacklist/client/utils/inventory/HotbarItemSlot;IF)Lnet/minecraft/world/InteractionResult;
+  +	public static final fun useHotbarSlotOrOffhand (Lnet/blacklist/client/event/EventListener;Lnet/blacklist/client/utils/inventory/HotbarItemSlot;IFF)Lnet/minecraft/world/InteractionResult;
+  +	public static final fun useHotbarSlotOrOffhand (Lnet/blacklist/client/event/EventListener;Lnet/blacklist/client/utils/inventory/HotbarItemSlot;IFFLnet/blacklist/client/utils/block/SwingMode;)Lnet/minecraft/world/InteractionResult;
+  +	public static synthetic fun useHotbarSlotOrOffhand$default (Lnet/blacklist/client/event/EventListener;Lnet/blacklist/client/utils/inventory/HotbarItemSlot;IFFLnet/blacklist/client/utils/block/SwingMode;ILjava/lang/Object;)Lnet/minecraft/world/InteractionResult;
+   }
+   
+  -public abstract interface class net/ccbluex/liquidbounce/utils/inventory/ItemSlot : net/ccbluex/liquidbounce/utils/item/ItemStackHolder {
+  -	public static final field Companion Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot$Companion;
+  +public abstract interface class net/blacklist/client/utils/inventory/ItemSlot : net/blacklist/client/utils/item/ItemStackHolder {
+  +	public static final field Companion Lnet/blacklist/client/utils/inventory/ItemSlot$Companion;
+   	public static final field PREFER_FEWER_ITEM Ljava/util/Comparator;
+   	public static final field PREFER_MORE_ITEM Ljava/util/Comparator;
+   	public static final field PREFER_NEARBY Ljava/util/Comparator;
+  @@ -1962,67 +1962,67 @@
+   	public abstract fun getIdForServer (Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;)Ljava/lang/Integer;
+   	public fun getIdForServerWithCurrentScreen ()Ljava/lang/Integer;
+   	public abstract fun getItemStack ()Lnet/minecraft/world/item/ItemStack;
+  -	public abstract fun getSlotType ()Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot$Type;
+  +	public abstract fun getSlotType ()Lnet/blacklist/client/utils/inventory/ItemSlot$Type;
+   	public abstract fun hashCode ()I
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/inventory/ItemSlot$DefaultImpls {
+  -	public static fun getIdForServerWithCurrentScreen (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)Ljava/lang/Integer;
+  +public final class net/blacklist/client/utils/inventory/ItemSlot$DefaultImpls {
+  +	public static fun getIdForServerWithCurrentScreen (Lnet/blacklist/client/utils/inventory/ItemSlot;)Ljava/lang/Integer;
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/inventory/Slots : java/util/List, kotlin/jvm/internal/markers/KMappedMarker {
+  -	public static final field All Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  -	public static final field Armor Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  -	public static final field Companion Lnet/ccbluex/liquidbounce/utils/inventory/Slots$Companion;
+  -	public static final field Hotbar Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  -	public static final field HotbarAndInventory Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  -	public static final field Inventory Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  -	public static final field OffhandWithHotbar Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  +public final class net/blacklist/client/utils/inventory/Slots : java/util/List, kotlin/jvm/internal/markers/KMappedMarker {
+  +	public static final field All Lnet/blacklist/client/utils/inventory/Slots;
+  +	public static final field Armor Lnet/blacklist/client/utils/inventory/Slots;
+  +	public static final field Companion Lnet/blacklist/client/utils/inventory/Slots$Companion;
+  +	public static final field Hotbar Lnet/blacklist/client/utils/inventory/Slots;
+  +	public static final field HotbarAndInventory Lnet/blacklist/client/utils/inventory/Slots;
+  +	public static final field Inventory Lnet/blacklist/client/utils/inventory/Slots;
+  +	public static final field OffhandWithHotbar Lnet/blacklist/client/utils/inventory/Slots;
+   	public fun <init> (Ljava/util/List;)V
+   	public synthetic fun add (ILjava/lang/Object;)V
+  -	public fun add (ILnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)V
+  +	public fun add (ILnet/blacklist/client/utils/inventory/ItemSlot;)V
+   	public synthetic fun add (Ljava/lang/Object;)Z
+  -	public fun add (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)Z
+  +	public fun add (Lnet/blacklist/client/utils/inventory/ItemSlot;)Z
+   	public fun addAll (ILjava/util/Collection;)Z
+   	public fun addAll (Ljava/util/Collection;)Z
+   	public synthetic fun addFirst (Ljava/lang/Object;)V
+  -	public fun addFirst (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)V
+  +	public fun addFirst (Lnet/blacklist/client/utils/inventory/ItemSlot;)V
+   	public synthetic fun addLast (Ljava/lang/Object;)V
+  -	public fun addLast (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)V
+  +	public fun addLast (Lnet/blacklist/client/utils/inventory/ItemSlot;)V
+   	public fun clear ()V
+   	public final fun contains (Ljava/lang/Object;)Z
+  -	public fun contains (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)Z
+  +	public fun contains (Lnet/blacklist/client/utils/inventory/ItemSlot;)Z
+   	public fun containsAll (Ljava/util/Collection;)Z
+  -	public final fun findSlot (Ljava/util/function/Predicate;)Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  -	public final synthetic fun findSlot (Lkotlin/jvm/functions/Function1;)Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  -	public final fun findSlot (Lnet/minecraft/world/item/Item;)Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  +	public final fun findSlot (Ljava/util/function/Predicate;)Lnet/blacklist/client/utils/inventory/ItemSlot;
+  +	public final synthetic fun findSlot (Lkotlin/jvm/functions/Function1;)Lnet/blacklist/client/utils/inventory/ItemSlot;
+  +	public final fun findSlot (Lnet/minecraft/world/item/Item;)Lnet/blacklist/client/utils/inventory/ItemSlot;
+   	public synthetic fun get (I)Ljava/lang/Object;
+  -	public fun get (I)Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  +	public fun get (I)Lnet/blacklist/client/utils/inventory/ItemSlot;
+   	public final fun getItems ()[Lnet/minecraft/world/item/Item;
+   	public fun getSize ()I
+   	public final fun getStacks ()[Lnet/minecraft/world/item/ItemStack;
+   	public final fun indexOf (Ljava/lang/Object;)I
+  -	public fun indexOf (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)I
+  +	public fun indexOf (Lnet/blacklist/client/utils/inventory/ItemSlot;)I
+   	public fun isEmpty ()Z
+   	public fun iterator ()Ljava/util/Iterator;
+   	public final fun lastIndexOf (Ljava/lang/Object;)I
+  -	public fun lastIndexOf (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)I
+  +	public fun lastIndexOf (Lnet/blacklist/client/utils/inventory/ItemSlot;)I
+   	public fun listIterator ()Ljava/util/ListIterator;
+   	public fun listIterator (I)Ljava/util/ListIterator;
+  -	public final fun plus (Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  -	public final fun plus (Lnet/ccbluex/liquidbounce/utils/inventory/Slots;)Lnet/ccbluex/liquidbounce/utils/inventory/Slots;
+  +	public final fun plus (Lnet/blacklist/client/utils/inventory/ItemSlot;)Lnet/blacklist/client/utils/inventory/Slots;
+  +	public final fun plus (Lnet/blacklist/client/utils/inventory/Slots;)Lnet/blacklist/client/utils/inventory/Slots;
+   	public synthetic fun remove (I)Ljava/lang/Object;
+  -	public fun remove (I)Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  +	public fun remove (I)Lnet/blacklist/client/utils/inventory/ItemSlot;
+   	public fun remove (Ljava/lang/Object;)Z
+   	public fun removeAll (Ljava/util/Collection;)Z
+   	public synthetic fun removeFirst ()Ljava/lang/Object;
+  -	public fun removeFirst ()Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  +	public fun removeFirst ()Lnet/blacklist/client/utils/inventory/ItemSlot;
+   	public synthetic fun removeLast ()Ljava/lang/Object;
+  -	public fun removeLast ()Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  +	public fun removeLast ()Lnet/blacklist/client/utils/inventory/ItemSlot;
+   	public fun replaceAll (Ljava/util/function/UnaryOperator;)V
+   	public fun retainAll (Ljava/util/Collection;)Z
+   	public synthetic fun set (ILjava/lang/Object;)Ljava/lang/Object;
+  -	public fun set (ILnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;)Lnet/ccbluex/liquidbounce/utils/inventory/ItemSlot;
+  +	public fun set (ILnet/blacklist/client/utils/inventory/ItemSlot;)Lnet/blacklist/client/utils/inventory/ItemSlot;
+   	public final fun size ()I
+   	public fun sort (Ljava/util/Comparator;)V
+   	public fun subList (II)Ljava/util/List;
+  @@ -2030,42 +2030,42 @@
+   	public fun toArray ([Ljava/lang/Object;)[Ljava/lang/Object;
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/kotlin/EventPriorityConvention {
+  +public final class net/blacklist/client/utils/kotlin/EventPriorityConvention {
+   	public static final field CRITICAL_MODIFICATION S
+   	public static final field FINAL_DECISION S
+   	public static final field FIRST_PRIORITY S
+  -	public static final field INSTANCE Lnet/ccbluex/liquidbounce/utils/kotlin/EventPriorityConvention;
+  +	public static final field INSTANCE Lnet/blacklist/client/utils/kotlin/EventPriorityConvention;
+   	public static final field MODEL_STATE S
+   	public static final field OBJECTION_AGAINST_EVERYTHING S
+   	public static final field READ_FINAL_STATE S
+   	public static final field SAFETY_FEATURE S
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/kotlin/Priority : java/lang/Enum {
+  -	public static final field IMPORTANT_FOR_PLAYER_LIFE Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  -	public static final field IMPORTANT_FOR_USAGE_1 Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  -	public static final field IMPORTANT_FOR_USAGE_2 Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  -	public static final field IMPORTANT_FOR_USAGE_3 Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  -	public static final field IMPORTANT_FOR_USER_SAFETY Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  -	public static final field NORMAL Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  -	public static final field NOT_IMPORTANT Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  +public final class net/blacklist/client/utils/kotlin/Priority : java/lang/Enum {
+  +	public static final field IMPORTANT_FOR_PLAYER_LIFE Lnet/blacklist/client/utils/kotlin/Priority;
+  +	public static final field IMPORTANT_FOR_USAGE_1 Lnet/blacklist/client/utils/kotlin/Priority;
+  +	public static final field IMPORTANT_FOR_USAGE_2 Lnet/blacklist/client/utils/kotlin/Priority;
+  +	public static final field IMPORTANT_FOR_USAGE_3 Lnet/blacklist/client/utils/kotlin/Priority;
+  +	public static final field IMPORTANT_FOR_USER_SAFETY Lnet/blacklist/client/utils/kotlin/Priority;
+  +	public static final field NORMAL Lnet/blacklist/client/utils/kotlin/Priority;
+  +	public static final field NOT_IMPORTANT Lnet/blacklist/client/utils/kotlin/Priority;
+   	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+   	public final fun getPriority ()I
+  -	public static fun valueOf (Ljava/lang/String;)Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  -	public static fun values ()[Lnet/ccbluex/liquidbounce/utils/kotlin/Priority;
+  +	public static fun valueOf (Ljava/lang/String;)Lnet/blacklist/client/utils/kotlin/Priority;
+  +	public static fun values ()[Lnet/blacklist/client/utils/kotlin/Priority;
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/movement/DirectionalInput {
+  -	public static final field BACKWARDS Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field BACKWARDS_LEFT Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field BACKWARDS_RIGHT Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field Companion Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput$Companion;
+  -	public static final field FORWARDS Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field FORWARDS_LEFT Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field FORWARDS_RIGHT Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field LEFT Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field NONE Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static final field RIGHT Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  +public final class net/blacklist/client/utils/movement/DirectionalInput {
+  +	public static final field BACKWARDS Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field BACKWARDS_LEFT Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field BACKWARDS_RIGHT Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field Companion Lnet/blacklist/client/utils/movement/DirectionalInput$Companion;
+  +	public static final field FORWARDS Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field FORWARDS_LEFT Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field FORWARDS_RIGHT Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field LEFT Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field NONE Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static final field RIGHT Lnet/blacklist/client/utils/movement/DirectionalInput;
+   	public fun <init> (FF)V
+   	public fun <init> (Lnet/minecraft/client/Options;)V
+   	public fun <init> (Lnet/minecraft/client/player/ClientInput;)V
+  @@ -2075,24 +2075,24 @@
+   	public final fun component2 ()Z
+   	public final fun component3 ()Z
+   	public final fun component4 ()Z
+  -	public final fun copy (ZZZZ)Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  -	public static synthetic fun copy$default (Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;ZZZZILjava/lang/Object;)Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  +	public final fun copy (ZZZZ)Lnet/blacklist/client/utils/movement/DirectionalInput;
+  +	public static synthetic fun copy$default (Lnet/blacklist/client/utils/movement/DirectionalInput;ZZZZILjava/lang/Object;)Lnet/blacklist/client/utils/movement/DirectionalInput;
+   	public fun equals (Ljava/lang/Object;)Z
+   	public final fun getBackwards ()Z
+   	public final fun getForwards ()Z
+   	public final fun getLeft ()Z
+   	public final fun getRight ()Z
+   	public fun hashCode ()I
+  -	public final fun invert ()Lnet/ccbluex/liquidbounce/utils/movement/DirectionalInput;
+  +	public final fun invert ()Lnet/blacklist/client/utils/movement/DirectionalInput;
+   	public final fun isMoving ()Z
+   	public fun toString ()Ljava/lang/String;
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/movement/MovementUtilsKt {
+  +public final class net/blacklist/client/utils/movement/MovementUtilsKt {
+   	public static final fun stopXZVelocity (Lnet/minecraft/client/player/LocalPlayer;)V
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/network/LocalPlayerFallDamageTracker : net/ccbluex/liquidbounce/event/EventListener {
+  +public final class net/blacklist/client/utils/network/LocalPlayerFallDamageTracker : net/blacklist/client/event/EventListener {
+   	public fun after (ILjava/lang/Runnable;)Ljava/lang/AutoCloseable;
+   	public fun every (ILjava/lang/Runnable;)Ljava/lang/AutoCloseable;
+   	public fun on (Ljava/lang/Class;Ljava/util/function/Consumer;)Ljava/lang/AutoCloseable;
+  @@ -2100,21 +2100,21 @@
+   	public fun onTick (Ljava/lang/Runnable;)Ljava/lang/AutoCloseable;
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/network/NetworkUtilsKt {
+  +public final class net/blacklist/client/utils/network/NetworkUtilsKt {
+   	public static final fun sendPacketSilently (Lnet/minecraft/network/protocol/Packet;)V
+   }
+   
+  -public final class net/ccbluex/liquidbounce/utils/render/Alignment : net/ccbluex/liquidbounce/config/types/group/ValueGroup {
+  -	public fun <init> (Lnet/ccbluex/liquidbounce/utils/render/Alignment$ScreenAxisX;ILnet/ccbluex/liquidbounce/utils/render/Alignment$ScreenAxisY;I)V
+  -	public static final fun center ()Lnet/ccbluex/liquidbounce/utils/render/Alignment;
+  -	public final fun getBounds (FF)Lnet/ccbluex/liquidbounce/render/engine/type/BoundingBox2f;
+  +public final class net/blacklist/client/utils/render/Alignment : net/blacklist/client/config/types/group/ValueGroup {
+  +	public fun <init> (Lnet/blacklist/client/utils/render/Alignment$ScreenAxisX;ILnet/blacklist/client/utils/render/Alignment$ScreenAxisY;I)V
+  +	public static final fun center ()Lnet/blacklist/client/utils/render/Alignment;
+  +	public final fun getBounds (FF)Lnet/blacklist/client/render/engine/type/BoundingBox2f;
+   	public final fun getGuiScaledHorizontalOffset ()F
+   	public final fun getGuiScaledVerticalOffset ()F
+  -	public final fun getHorizontalAlignment ()Lnet/ccbluex/liquidbounce/utils/render/Alignment$ScreenAxisX;
+  +	public final fun getHorizontalAlignment ()Lnet/blacklist/client/utils/render/Alignment$ScreenAxisX;
+   	public final fun getHorizontalOffset ()I
+  -	public final fun getVerticalAlignment ()Lnet/ccbluex/liquidbounce/utils/render/Alignment$ScreenAxisY;
+  +	public final fun getVerticalAlignment ()Lnet/blacklist/client/utils/render/Alignment$ScreenAxisY;
+   	public final fun getVerticalOffset ()I
+  -	public final fun setFrom (Lnet/ccbluex/liquidbounce/utils/render/Alignment;)V
+  +	public final fun setFrom (Lnet/blacklist/client/utils/render/Alignment;)V
+   }
+   
+   
+  
+  You can run ':updateKotlinAbi' task to create or overwrite reference ABI declarations
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 7m 10s
+16 actionable tasks: 16 executed
+Configuration cache entry stored.
