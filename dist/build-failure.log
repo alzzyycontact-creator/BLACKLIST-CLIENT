@@ -1,0 +1,73 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.6.1-bin.zip
+.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+
+Welcome to Gradle 9.6.1!
+
+Here are the highlights of this release:
+ - Improved Configuration Cache hit rates
+ - Additional CLI rendering options
+ - Important project hierarchy lookup deprecations
+
+For more details see https://docs.gradle.org/9.6.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+Calculating task graph as no cached configuration is available for tasks: build
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:compileKotlin
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+
+> Task :buildSrc:jar
+:jar: No valid plugin descriptors were found in META-INF/gradle-plugins
+
+> Configure project :
+Fabric Loom: 1.17.21
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1795818017664.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'Blacklist'.
+> Could not resolve all files for configuration ':mainRuntimeDependencyResolve'.
+   > Could not find net.blacklist:MinecraftAuth:5.0.3-SNAPSHOT.
+     Required by:
+         root project 'Blacklist'
+   > Could not find net.blacklist:fastutil4k-more-collections:0.2.10.
+     Required by:
+         root project 'Blacklist'
+   > Could not find net.blacklist:blacklist-cef:1.0.0+26.3.
+     Searched in the following locations:
+       - file:/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/.gradle/loom-cache/remapped_mods/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - file:/home/runner/.gradle/caches/fabric-loom/minecraftMaven/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - file:/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/.gradle/loom-cache/minecraftMaven/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://maven.fabricmc.net/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://libraries.minecraft.net/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://libraries.minecraft.net/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.jar
+       - https://repo.maven.apache.org/maven2/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - file:/home/runner/.m2/repository/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://maven.ccbluex.net/releases/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://maven.ccbluex.net/snapshots/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://jitpack.io/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://repo.viaversion.com/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://api.modrinth.com/maven/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://repo.opencollab.dev/maven-snapshots/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://maven.lenni0451.net/everything/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+       - https://maven.shedaniel.me/net/blacklist/blacklist-cef/1.0.0+26.3/blacklist-cef-1.0.0+26.3.pom
+     Required by:
+         root project 'Blacklist'
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 31s
+3 actionable tasks: 3 executed
+Configuration cache entry stored.
