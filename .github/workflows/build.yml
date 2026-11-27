@@ -2,6 +2,10 @@ name: Build Blacklist Client
 
 on:
   workflow_dispatch: {}
+  push:
+    branches:
+      - arena/1d446cb0-blacklist-client
+      - main
 
 permissions:
   contents: read
