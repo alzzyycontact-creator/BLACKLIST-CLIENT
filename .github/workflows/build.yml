@@ -74,6 +74,7 @@ jobs:
         if: always()
         shell: bash
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: ${{ github.ref_name }}
         run: |
           set -uo pipefail
