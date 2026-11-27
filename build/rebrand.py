@@ -17,7 +17,10 @@ TEXT_EXT = {".kt", ".java", ".json", ".properties", ".xml", ".html", ".js",
 
 # External endpoints / coordinates that MUST stay (functionality + GPL attribution).
 PROTECTED = [
-    "net.ccbluex:liquidbounce-cef",
+    "net.ccbluex:",                      # combined maven coordinates (net.ccbluex:artifact)
+    'group = "net.ccbluex"',             # split maven coordinates in version catalogs
+    "liquidbounce-cef",                  # third-party artifact / version-catalog key
+    "libs.liquidbounce.cef",             # version-catalog accessor in build scripts
     "CCBlueX/LiquidBounce-Addon-CEF",
     "CCBlueX/LiquidBounce",
     "maven.ccbluex.net",
@@ -49,6 +52,7 @@ CONTENT_RULES = [
     ("com.larp.", "com.blacklist."),
     ("com/larp/", "com/blacklist/"),
     ("Liquid Bounce", "Blacklist"),
+    ("LiquidInstruction", "BlacklistInstruction"),
     ("LiquidBounce", "Blacklist"),
     ("LIQUIDBOUNCE", "BLACKLIST"),
     ("Liquidbounce", "Blacklist"),
