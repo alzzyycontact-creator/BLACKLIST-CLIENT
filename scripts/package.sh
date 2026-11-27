@@ -32,6 +32,8 @@ echo "== Verifying jar =="
 python3 - "$TMP/$ARTIFACT_NAME" <<'PY'
 import sys, zipfile
 jar = sys.argv[1]
+# GPL attribution / service URLs that are REQUIRED to stay inside metadata
+ALLOWED = ["liquidbounce.net", "ccbluex.net", "github.com/ccbluex/liquidbounce"]
 with zipfile.ZipFile(jar) as z:
     names = z.namelist()
     bad = [n for n in names if "net/ccbluex" in n or "com/larp" in n
@@ -42,13 +44,14 @@ with zipfile.ZipFile(jar) as z:
     if "fabric.mod.json" not in names:
         print("ERROR: fabric.mod.json missing", file=sys.stderr)
         sys.exit(1)
-    with z.open("fabric.mod.json") as fmj:
-        meta = fmj.read().decode("utf-8", "replace").lower()
-        for brand in ("liquidbounce", "aslera", "larpclient", "ccbluex"):
-            if brand in meta:
-                print(f"ERROR: fabric.mod.json still contains '{brand}'",
-                      file=sys.stderr)
-                sys.exit(1)
+    meta = z.open("fabric.mod.json").read().decode("utf-8", "replace").lower()
+    for allowed in ALLOWED:
+        meta = meta.replace(allowed, "")
+    for brand in ("liquidbounce", "aslera", "larpclient", "ccbluex"):
+        if brand in meta:
+            print(f"ERROR: fabric.mod.json still contains '{brand}'",
+                  file=sys.stderr)
+            sys.exit(1)
     print(f"OK: {len(names)} entries, fabric.mod.json valid")
 PY
 

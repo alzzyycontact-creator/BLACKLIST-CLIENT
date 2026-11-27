@@ -87,6 +87,7 @@ jobs:
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           mkdir -p dist
           rm -rf dist/* 2>/dev/null || true
+          ls -la ../lb/build/libs > dist/libs-listing.txt 2>&1 || true
           if [ -f ../blacklist-client.zip ]; then
             cp ../blacklist-client.zip dist/blacklist-client.zip
             JAR=$(find ../lb/build/libs -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)
