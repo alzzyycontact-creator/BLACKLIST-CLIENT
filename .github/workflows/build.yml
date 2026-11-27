@@ -56,9 +56,9 @@ jobs:
           set -o pipefail
           cd lb
           # regenerate the committed Kotlin ABI dump for the renamed signatures,
-          # then run the full build
-          ./gradlew updateKotlinAbi --no-daemon 2>&1 | tee build.log || true
-          ./gradlew build -x test -x detekt --no-daemon 2>&1 | tee -a build.log
+          # then run the full build (bounded workers/heap to avoid runner OOM kills)
+          ./gradlew updateKotlinAbi --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m" 2>&1 | tee build.log || true
+          ./gradlew build -x test -x detekt --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m" 2>&1 | tee -a build.log
 
       - name: Verify rebrand inside the built jar
         run: |
@@ -95,7 +95,7 @@ jobs:
             echo "PUBLISH_MODE=success" | tee dist/MODE.txt
           else
             tail -n 40 ../lb/build.log 2>/dev/null || true
-            tail -n 250 ../lb/build.log > dist/build-failure.log 2>/dev/null || echo "no build.log" > dist/build-failure.log
+            tail -n 500 ../lb/build.log > dist/build-failure.log 2>/dev/null || echo "no build.log" > dist/build-failure.log
             echo "PUBLISH_MODE=failure" | tee dist/MODE.txt
           fi
           git add -A dist
