@@ -1,0 +1,25 @@
+{
+  "id": "blacklist-menu",
+  "name": "Blacklist Menu",
+  "version": "1.0.0",
+  "authors": [
+    "Blacklist"
+  ],
+  "colors": {
+    "Accent": "#ffffff",
+    "Tint": "#000000"
+  },
+  "screens": [
+    "title",
+    "singleplayer",
+    "multiplayer",
+    "altmanager",
+    "proxymanager",
+    "clickgui"
+  ],
+  "overlays": [],
+  "components": [],
+  "fonts": [],
+  "backgrounds": [],
+  "values": []
+}

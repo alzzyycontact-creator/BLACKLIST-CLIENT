@@ -1,0 +1,77 @@
+name: Build Blacklist Client
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Blacklist repo (scripts + brand assets)
+        uses: actions/checkout@v4
+        with:
+          path: blacklist
+
+      - name: Checkout LiquidBounce pinned commit (upstream base)
+        uses: actions/checkout@v4
+        with:
+          repository: CCBlueX/LiquidBounce
+          ref: 826ee0e1656a11f1f3a57075c81a485b4699a754
+          path: lb
+          fetch-depth: 1
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Rebrand sources (paths + content, protected endpoints kept)
+        run: python3 blacklist/build/rebrand.py lb
+
+      - name: Patch metadata + place brand assets
+        run: python3 blacklist/build/patch_metadata.py lb blacklist/brand
+
+      - name: Grant permissions to src-theme
+        run: sudo chmod -R 777 lb/src-theme
+
+      - name: Build (gradle build = compile + remapJar + theme npm build)
+        env:
+          CI: true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: cd lb && ./gradlew build -x test -x detekt --no-daemon
+
+      - name: Verify rebrand inside the built jar
+        run: |
+          cd lb/build/libs
+          JAR=$(find . -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)
+          [ -n "$JAR" ] || { echo "built jar not found" >&2; ls -la; exit 1; }
+          echo "Built: $JAR"
+          UNRENEAMED=$(unzip -l "$JAR" | grep -E "net/ccbluex|com/larp" | head -5 || true)
+          if [ -n "$UNRENEAMED" ]; then echo "ERROR unrenamed paths:"; echo "$UNRENEAMED"; exit 1; fi
+
+      - name: Package single-jar zip
+        run: bash blacklist/scripts/package.sh lb/build/libs blacklist-client.zip
+
+      - name: Package themes zip
+        run: |
+          cd blacklist
+          zip -r blacklist-themes.zip themes
+
+      - name: Upload client zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: blacklist-client-zip
+          path: blacklist-client.zip
+
+      - name: Upload themes zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: blacklist-themes-zip
+          path: blacklist-themes.zip
