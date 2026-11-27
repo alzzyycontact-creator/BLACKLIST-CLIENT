@@ -69,9 +69,13 @@ jobs:
           echo "Built: $JAR"
           UNRENEAMED=$(unzip -l "$JAR" | grep -E "net/ccbluex|com/larp" | head -5 || true)
           if [ -n "$UNRENEAMED" ]; then echo "ERROR unrenamed paths:"; echo "$UNRENEAMED"; exit 1; fi
+          echo "verify=ok path-check passed" > ../verify-result.txt
 
       - name: Package single-jar zip
-        run: bash blacklist/scripts/package.sh lb/build/libs blacklist-client.zip
+        shell: bash
+        run: |
+          set -o pipefail
+          bash blacklist/scripts/package.sh lb/build/libs blacklist-client.zip 2>&1 | tee lb/package-result.txt
 
       - name: Publish results to repo (zip on success, log tail on failure)
         if: always()
@@ -88,6 +92,8 @@ jobs:
           mkdir -p dist
           rm -rf dist/* 2>/dev/null || true
           ls -la ../lb/build/libs > dist/libs-listing.txt 2>&1 || true
+          cp ../lb/verify-result.txt dist/ 2>/dev/null || true
+          cp ../lb/package-result.txt dist/ 2>/dev/null || true
           if [ -f ../blacklist-client.zip ]; then
             cp ../blacklist-client.zip dist/blacklist-client.zip
             JAR=$(find ../lb/build/libs -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)
