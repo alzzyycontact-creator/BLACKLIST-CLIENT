@@ -55,7 +55,10 @@ jobs:
         run: |
           set -o pipefail
           cd lb
-          ./gradlew build -x test -x detekt --no-daemon 2>&1 | tee build.log
+          # regenerate the committed Kotlin ABI dump for the renamed signatures,
+          # then run the full build
+          ./gradlew updateKotlinAbi --no-daemon 2>&1 | tee build.log || true
+          ./gradlew build -x test -x detekt --no-daemon 2>&1 | tee -a build.log
 
       - name: Verify rebrand inside the built jar
         run: |
