@@ -13,12 +13,16 @@ import sys
 
 TEXT_EXT = {".kt", ".java", ".json", ".properties", ".xml", ".html", ".js",
             ".css", ".svg", ".gradle", ".kts", ".toml", ".txt", ".md",
-            ".yml", ".yaml", ".ts", ".tsx", ".jsx"}
+            ".yml", ".yaml", ".ts", ".tsx", ".jsx", ".svelte"}
 
 # External endpoints / coordinates that MUST stay (functionality + GPL attribution).
 PROTECTED = [
     "net.ccbluex:",                      # combined maven coordinates (net.ccbluex:artifact)
     'group = "net.ccbluex"',             # split maven coordinates in version catalogs
+    "net.ccbluex.fastutil",              # third-party lib package (fastutil4k jar)
+    "net.ccbluex.discordipc",            # third-party lib package (jitpack discord-ipc jar)
+    "com.github.CCBlueX",                # jitpack coordinate for discord-ipc
+    "ccbluex.net",                       # functional endpoints (api/paste) + author emails
     "liquidbounce-cef",                  # third-party artifact / version-catalog key
     "libs.liquidbounce.cef",             # version-catalog accessor in build scripts
     "CCBlueX/LiquidBounce-Addon-CEF",
