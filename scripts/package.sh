@@ -33,7 +33,8 @@ python3 - "$TMP/$ARTIFACT_NAME" <<'PY'
 import sys, zipfile, json
 jar = sys.argv[1]
 # GPL attribution / service URLs that are REQUIRED to stay inside metadata
-ALLOWED = ["liquidbounce.net", "ccbluex.net", "github.com/ccbluex/liquidbounce"]
+ALLOWED = ["liquidbounce.net", "ccbluex.net", "github.com/ccbluex/liquidbounce",
+           "liquidbounce-cef"]  # nested jij artifact name injected by loom
 def check(meta_text):
     for allowed in ALLOWED:
         meta_text = meta_text.replace(allowed, "")

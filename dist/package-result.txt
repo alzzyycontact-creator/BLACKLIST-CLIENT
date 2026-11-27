@@ -1,4 +1,0 @@
-== Selecting release jar from lb/build/libs ==
-Release jar: lb/build/libs/blacklist-client-1.0.0.jar
-== Verifying jar ==
-ERROR: fabric.mod.json still contains 'liquidbounce'

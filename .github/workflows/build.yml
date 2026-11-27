@@ -65,11 +65,14 @@ jobs:
           cd lb/build/libs
           ls -la
           JAR=$(find . -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)
-          [ -n "$JAR" ] || { echo "built jar not found" >&2; exit 1; }
+          [ -n "$JAR" ] || { echo "verify=FAIL no jar" > ../verify-result.txt; echo "built jar not found" >&2; exit 1; }
           echo "Built: $JAR"
           UNRENEAMED=$(unzip -l "$JAR" | grep -E "net/ccbluex|com/larp" | head -5 || true)
-          if [ -n "$UNRENEAMED" ]; then echo "ERROR unrenamed paths:"; echo "$UNRENEAMED"; exit 1; fi
-          echo "verify=ok path-check passed" > ../verify-result.txt
+          if [ -n "$UNRENEAMED" ]; then
+            { echo "verify=FAIL unrenamed paths:"; echo "$UNRENEAMED"; } > ../verify-result.txt
+            echo "ERROR unrenamed paths:"; echo "$UNRENEAMED"; exit 1
+          fi
+          { echo "verify=ok"; echo "path-check passed ($JAR)"; unzip -l "$JAR" | grep -E "META-INF/jars" | head -10; } > ../verify-result.txt
 
       - name: Package single-jar zip
         shell: bash
