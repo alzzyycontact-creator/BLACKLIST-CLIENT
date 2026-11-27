@@ -1,23 +1,30 @@
 # BLACKLIST+ Client
 
-Blacklist client kaynak paketleri. LiquidBounce tabanlı kodlar **GPL-3.0** lisanslıdır
+Blacklist client — tek birleştirilmiş jar. LiquidBounce tabanlı kodlar **GPL-3.0** lisanslıdır
 (https://github.com/CCBlueX/LiquidBounce); türev çalışma aynı lisansla dağıtılmalıdır.
 
-## İçerik
+## Tek client: `blacklist-client.jar`
 
-| Dosya | Açıklama |
+Üç bileşen (client çekirdeği + cosmetics + temalar) tek jar'da birleştirildi:
+
+| Yol (jar içi) | İçerik |
 |---|---|
-| `blacklist-client-src.jar` | Client kaynak kodu (`net.blacklist.client`), decompile edilmiş LiquidBounce 26.3 + Blacklist modülleri |
-| `blacklist-cosmetics-src.jar` | Cosmetics kaynak kodu (`com.blacklist` + `com.blacklistclient`) |
-| `blacklist-theme.jar` | Menü temaları: `blacklist-menu`, `blacklist-premium-menu` |
-| `brand/` | Logo asset'leri: BL monogram ikonu, BLACKLIST+ wordmark (PNG + SVG) |
+| `net/blacklist/client/**` | Client çekirdeği (LiquidBounce 26.3 türevi + Blacklist modülleri) |
+| `com/blacklist/**` | Cosmetics modülü (client tarafından doğrudan import edilir) |
+| `themes/blacklist-menu/**` | Standart menü teması |
+| `themes/blacklist-premium-menu/**` | Premium menü teması |
+| `resources/blacklist/**` | İkonlar (16/32/64) + logo banner |
+| `fabric.mod.json` | Fabric metadata — entrypoint'ler: `net.blacklist.client.Blacklist` + `com.blacklist.BlacklistClient` |
+
+Temalar, client tarafından config klasöründeki `themes/` dizininden yüklenir
+(`ThemeManager.themesFolder`).
 
 ## Rebrand eşlemesi
 
 | Eski | Yeni |
 |---|---|
 | `net.ccbluex.liquidbounce` | `net.blacklist.client` |
-| `com.larpclient` / `com.larp` | `com.blacklist` (+ `com.blacklistclient` yardımcı paket) |
+| `com.larpclient` / `com.larp` | `com.blacklist` |
 | `CLIENT_NAME = "LiquidBounce"` | `CLIENT_NAME = "Blacklist"` |
 | `Aslera*` sınıfları | `Blacklist*` sınıfları |
 | `LarpClient` / `LARPModule` | `BlacklistClient` / `BlacklistModule` |
@@ -26,4 +33,15 @@ Blacklist client kaynak paketleri. LiquidBounce tabanlı kodlar **GPL-3.0** lisa
 | `larpclient.com` | `blacklistclient.com` |
 | Aslera flame/star logosu | BL monogram + BLACKLIST+ wordmark |
 
-Lisans: client çekirdeği GPL-3.0. 
+## Logo asset'leri (`brand/`)
+
+- `blacklist-icon.png` — BL monogram ikonu (512px, şeffaf)
+- `blacklist-star.svg` — yıldız slotu için BL monogram vektörü
+- `blacklist-wordmark.png` / `blacklist-wordmark.svg` — BLACKLIST+ yazı logosu
+
+## Notlar
+
+- Kaynaklar CFR ile decompile edilmiştir; çalışan jar derlemek için gradle build
+  sistemine ve orijinal mixin configlerine ihtiyaç vardır.
+- `blacklistclient.com` yer tutucudur — kendi alan adınızla değiştirin.
+- GPL-3 atıfları (SVG başlıkları) lisans gereği korunmuştur.
