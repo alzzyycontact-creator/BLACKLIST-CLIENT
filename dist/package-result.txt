@@ -4,5 +4,5 @@ Release jar: lb/build/libs/blacklist-client-1.0.0.jar
 OK: 5620 entries, fabric.mod.json valid
 == Creating blacklist-client.zip ==
 OK: blacklist-client.zip contains exactly one jar (1 entry)
--rw-r--r-- 1 runner runner 24278341 Nov 27 23:26 blacklist-client.zip
+-rw-r--r-- 1 runner runner 24230902 Nov 28 11:05 blacklist-client.zip
 DONE: blacklist-client.zip (single mod jar, ready for the mods folder)
