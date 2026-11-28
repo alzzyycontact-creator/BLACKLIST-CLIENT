@@ -116,3 +116,152 @@ for dirpath, _, files in os.walk(src):
             fh.write(s)
         n_files += 1
 print(f"[3] removed ' Nextgen' suffix in {n_files} files")
+
+# --- 4. Android native-library storage -------------------------------------
+# The Android linker namespace ("clns") refuses to dlopen anything from
+# /storage/emulated (FUSE): UnsatisfiedLinkError "is not accessible for the
+# namespace" killed both the CEF browser (libcef.so) and PyTorch (libc10.so).
+# Natives must be unpacked inside app-private storage (/data/data/<pkg>/...).
+# The cef addon resolves its libraries folder through env("LB_BROWSER_LIBRARIES",
+# "net.blacklist.client.browser.libraries") - the env() helper falls back to
+# system properties, so the parent sets that property to an app-private mirror.
+# A crash-guard turns backend start failures into the vanilla-screen fallback
+# instead of crashing the game.
+
+APPS_PRIVATE_KT = '''package net.blacklist.client.utils.client
+
+import net.blacklist.client.config.ConfigSystem
+import java.io.File
+
+/**
+ * On Android the linker namespace refuses to load native libraries from
+ * /storage/emulated (FUSE), so JCEF/PyTorch natives must live inside
+ * app-private storage (/data/data/<package>/...). This resolves a writable
+ * mirror of the client folder inside app-private storage, or null on desktop.
+ */
+object AppPrivateStorage {
+
+    private val logger = clientLogger("AppPrivateStorage")
+
+    val mirror: File? by lazy {
+        runCatching {
+            val external = ConfigSystem.rootFolder.absolutePath
+            val mirrored = external.replaceFirst(Regex("^/storage/emulated/\\\\d+"), "/data/data")
+            if (mirrored == external) {
+                null
+            } else {
+                val candidate = File(mirrored).apply { mkdirs() }
+                if (candidate.isDirectory && candidate.canWrite()) {
+                    logger.info("[DEBUG] App-private storage mirror active: {}", candidate.absolutePath)
+                    candidate
+                } else {
+                    logger.info("[DEBUG] App-private mirror not writable, keeping {}", external)
+                    null
+                }
+            }
+        }.onFailure {
+            logger.info("[DEBUG] App-private storage probe failed: {}", it.message)
+        }.getOrNull()
+    }
+
+    /**
+     * Resolve [relative] inside the app-private mirror, or null when unavailable.
+     */
+    fun resolve(relative: String): File? = mirror?.let { File(it, relative) }
+}
+'''
+
+aps_path = os.path.join(src, "net", "blacklist", "client", "utils", "client",
+                        "AppPrivateStorage.kt")
+os.makedirs(os.path.dirname(aps_path), exist_ok=True)
+with open(aps_path, "w", encoding="utf-8") as fh:
+    fh.write(APPS_PRIVATE_KT)
+print("[4a] AppPrivateStorage.kt written")
+
+bm = os.path.join(src, "net", "blacklist", "client", "integration", "backend",
+                  "BrowserBackendManager.kt")
+with open(bm, encoding="utf-8") as fh:
+    bm_src = fh.read()
+b_edits = 0
+if "import net.blacklist.client.utils.client.AppPrivateStorage" not in bm_src:
+    if "import net.blacklist.client.utils.client.env" in bm_src:
+        bm_src = bm_src.replace(
+            "import net.blacklist.client.utils.client.env",
+            "import net.blacklist.client.utils.client.AppPrivateStorage\n"
+            "import net.blacklist.client.utils.client.env")
+        b_edits += 1
+    else:
+        print("[4b] WARN: env import anchor missing", file=sys.stderr)
+INIT_ANCHOR = "    // Chromium comes from the bundled CEF add-on\n    init {"
+INIT_INJECT = ('    init {\n'
+               '        // Android: point the CEF add-on\'s native-library folder into\n'
+               '        // app-private storage (the linker namespace refuses /storage/emulated).\n'
+               '        AppPrivateStorage.resolve("mcef/libraries")?.let {\n'
+               '            System.setProperty("net.blacklist.client.browser.libraries", it.absolutePath)\n'
+               '        }\n'
+               '    }\n'
+               '\n'
+               '    // Chromium comes from the bundled CEF add-on\n'
+               '    init {')
+if "net.blacklist.client.browser.libraries" not in bm_src and INIT_ANCHOR in bm_src:
+    bm_src = bm_src.replace(INIT_ANCHOR, INIT_INJECT)
+    b_edits += 1
+START_ANCHOR = ("        val browserBackend = backend ?: return\n"
+                "        browserBackend.start()\n")
+START_INJECT = ("        val browserBackend = backend ?: return\n"
+                "        runCatching { browserBackend.start() }.onFailure {\n"
+                "            logger.error(\"[DEBUG] Browser backend failed to start, falling back to vanilla screens\", it)\n"
+                "            backend = null\n"
+                "            isBrowserDisabled = true\n"
+                "            return\n"
+                "        }\n")
+if "Browser backend failed to start" not in bm_src and START_ANCHOR in bm_src:
+    bm_src = bm_src.replace(START_ANCHOR, START_INJECT)
+    b_edits += 1
+with open(bm, "w", encoding="utf-8") as fh:
+    fh.write(bm_src)
+print(f"[4b] BrowserBackendManager storage-bridge + crash-guard edits: {b_edits}")
+if b_edits < 3:
+    print("[4b] WARN: some anchors missing", file=sys.stderr)
+
+dl = os.path.join(src, "net", "blacklist", "client", "deeplearn",
+                  "DeepLearningEngine.kt")
+with open(dl, encoding="utf-8") as fh:
+    dl_src = fh.read()
+d_edits = 0
+if "AppPrivateStorage" not in dl_src:
+    if "import net.blacklist.client.utils.client.env" in dl_src:
+        dl_src = dl_src.replace(
+            "import net.blacklist.client.utils.client.env",
+            "import net.blacklist.client.utils.client.AppPrivateStorage\n"
+            "import net.blacklist.client.utils.client.env")
+    ENG_ANCHOR = '?: deepLearningFolder.resolve("engines")'
+    ENG_INJECT = ('?: AppPrivateStorage.resolve("deeplearning/engines")\n'
+                  '            ?: deepLearningFolder.resolve("engines")')
+    if ENG_ANCHOR in dl_src:
+        dl_src = dl_src.replace(ENG_ANCHOR, ENG_INJECT)
+        d_edits += 1
+    else:
+        print("[4c] WARN: engines folder anchor missing", file=sys.stderr)
+with open(dl, "w", encoding="utf-8") as fh:
+    fh.write(dl_src)
+print(f"[4c] DeepLearningEngine private-storage redirect: {d_edits}")
+
+# --- 5. pin the update-check branch to upstream 'master' --------------------
+# The branch name of this fork (arena/...) is not a valid branch on the
+# upstream API -> GET /version/newest/<branch>/release 404s on every launch.
+# 'master' resolves, and its release version (0.4x) compares lower than our
+# 1.0.0 so no update prompt ever shows.
+bl = os.path.join(src, "net", "blacklist", "client", "Blacklist.kt")
+with open(bl, encoding="utf-8") as fh:
+    bl_src = fh.read()
+BR_ANCHOR = 'val branch = text("Branch", GitInfo.branch())'
+if 'val branch = text("Branch", "master")' in bl_src:
+    print("[5] client branch already pinned to master")
+elif BR_ANCHOR in bl_src:
+    bl_src = bl_src.replace(BR_ANCHOR, 'val branch = text("Branch", "master")')
+    with open(bl, "w", encoding="utf-8") as fh:
+        fh.write(bl_src)
+    print("[5] client branch pinned to 'master' (kills update-check 404 spam)")
+else:
+    print("[5] WARN: branch anchor not found", file=sys.stderr)

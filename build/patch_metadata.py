@@ -99,6 +99,18 @@ if banner_path and os.path.exists(banner_path):
     from PIL import Image
     W, H = 1920, 721
     banner = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    # cinematic background art (user-selected), cover-fit + light scrim
+    bg_path = os.path.join(brand, "splash_bg_ai.png")
+    if os.path.exists(bg_path):
+        bg = Image.open(bg_path).convert("RGBA")
+        bs = max(W / bg.width, H / bg.height)
+        bg = bg.resize((max(1, int(bg.width * bs + 0.5)),
+                        max(1, int(bg.height * bs + 0.5))), Image.LANCZOS)
+        bx, by = (bg.width - W) // 2, (bg.height - H) // 2
+        banner.alpha_composite(bg.crop((bx, by, bx + W, by + H)))
+        banner.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 64)))
+    else:
+        banner.alpha_composite(Image.new("RGBA", (W, H), (10, 10, 12, 255)))
     icon = Image.open(os.path.join(brand, "blacklist-icon.png")).convert("RGBA")
     word = Image.open(os.path.join(brand, "blacklist-wordmark.png")).convert("RGBA")
     # layout at natural size: BL monogram left + BLACKLIST+ wordmark right
@@ -155,6 +167,40 @@ if icon_dir is not None:
         print("jump effect written:", p)
 else:
     print("WARN: jump_effect dir not found", file=sys.stderr)
+
+# 4d. themed-menu background (src-theme/public/backgrounds/background.png,
+#     shipped as resources/blacklist/themes/blacklist/backgrounds/background.png)
+bg_src = os.path.join(brand, "splash_bg_ai.png")
+theme_bg = os.path.join(lb, "src-theme", "public", "backgrounds", "background.png")
+if os.path.exists(bg_src) and os.path.exists(theme_bg):
+    from PIL import Image
+    TW, TH = 2560, 1440
+    bg = Image.open(bg_src).convert("RGBA")
+    bs = max(TW / bg.width, TH / bg.height)
+    bg = bg.resize((max(1, int(bg.width * bs + 0.5)),
+                    max(1, int(bg.height * bs + 0.5))), Image.LANCZOS)
+    bx, by = (bg.width - TW) // 2, (bg.height - TH) // 2
+    out = bg.crop((bx, by, bx + TW, by + TH))
+    out.alpha_composite(Image.new("RGBA", (TW, TH), (0, 0, 0, 46)))
+    out.save(theme_bg)
+    print("theme background written:", theme_bg)
+    # force the image background (drop the shader entry so our art always shows)
+    meta_path = os.path.join(lb, "src-theme", "public", "metadata.json")
+    if os.path.exists(meta_path):
+        import json
+        with open(meta_path, encoding="utf-8") as fh:
+            meta = json.load(fh)
+        changed_meta = False
+        for bg_entry in meta.get("backgrounds", []):
+            if "frag" in bg_entry.get("types", []):
+                bg_entry["types"] = ["png"]
+                changed_meta = True
+        if changed_meta:
+            with open(meta_path, "w", encoding="utf-8") as fh:
+                json.dump(meta, fh, indent=2)
+            print("theme metadata: shader background disabled (png only)")
+else:
+    print("WARN: theme background skipped (art or target missing)", file=sys.stderr)
 REPO = "github.com/alzzyycontact-creator/BLACKLIST-CLIENT"
 url_files = 0
 for dirpath, dirnames, files in os.walk(lb):
