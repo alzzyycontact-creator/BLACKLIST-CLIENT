@@ -51,6 +51,8 @@ CONTENT_RULES = [
     ("net.ccbluex.liquidbounce", "net.blacklist.client"),
     ("net/ccbluex/liquidbounce", "net/blacklist/client"),
     ("net.ccbluex", "net.blacklist"),
+    ("CCBlueX", "Blacklist"),
+    ("CCBLUEX", "BLACKLIST"),
     ("com.larpclient", "com.blacklist"),
     ("com/larpclient", "com/blacklist"),
     ("com.larp.", "com.blacklist."),

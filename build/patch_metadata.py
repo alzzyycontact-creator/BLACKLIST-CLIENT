@@ -65,11 +65,22 @@ for dirpath, _, files in os.walk(os.path.join(lb, "src", "main", "resources")):
 if fmj_path:
     with open(fmj_path, encoding="utf-8") as fh:
         fmj = fh.read()
-    low = fmj.lower()
-    for bad in ("liquidbounce", "aslera", "larpclient", "ccbluex"):
-        if bad in low and "ccbluex/liquidbounce" not in low:  # attribution URLs allowed
-            pass  # handled below by report only
-    print("fabric.mod.json at", fmj_path)
+
+    # 4a. point contact + modmenu links at the Blacklist repo (user-visible in
+    #     launcher mod lists; upstream links would still say LiquidBounce)
+    REPO = "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT"
+    fmj = fmj.replace("https://github.com/CCBlueX/LiquidBounce/issues", REPO + "/issues")
+    fmj = fmj.replace("https://github.com/CCBlueX/LiquidBounce/", REPO + "/")
+    fmj = fmj.replace("https://github.com/CCBlueX/LiquidBounce", REPO)
+    fmj = fmj.replace("https://liquidbounce.net/", REPO)
+    fmj = fmj.replace("https://liquidbounce.net", REPO)
+    fmj = fmj.replace("https://forums.ccbluex.net/", REPO)
+    fmj = fmj.replace("https://forums.ccbluex.net", REPO)
+    fmj = fmj.replace("support@liquidbounce.net", "contact@blacklistclient.com")
+    with open(fmj_path, "w", encoding="utf-8") as fh:
+        fh.write(fmj)
+    print("fabric.mod.json contact/links patched:", fmj_path)
+
     import json
     try:
         meta = json.loads(re.sub(r"\$\{[^}]*\}", "x", fmj))
@@ -78,3 +89,35 @@ if fmj_path:
         print("fabric.mod.json has \${...} placeholders:", e)
 else:
     print("WARN: fabric.mod.json not found", file=sys.stderr)
+
+# 5. runtime-visible upstream repo URLs -> Blacklist repo
+#    (license attribution header lines "This file is part of ..." stay untouched)
+REPO = "github.com/alzzyycontact-creator/BLACKLIST-CLIENT"
+url_files = 0
+for dirpath, dirnames, files in os.walk(lb):
+    if ".git" in dirnames:
+        dirnames.remove(".git")
+    if "node_modules" in dirnames:
+        dirnames.remove("node_modules")
+    for f in files:
+        if not f.endswith((".kt", ".java", ".properties", ".ts", ".svelte",
+                           ".html", ".js", ".json", ".md", ".kts")):
+            continue
+        p = os.path.join(dirpath, f)
+        try:
+            with open(p, encoding="utf-8", errors="surrogateescape") as fh:
+                lines = fh.readlines()
+        except Exception:
+            continue
+        changed = False
+        for i, line in enumerate(lines):
+            if "github.com/CCBlueX/LiquidBounce" in line \
+                    and "This file is part of" not in line:
+                lines[i] = line.replace(
+                    "github.com/CCBlueX/LiquidBounce", REPO)
+                changed = True
+        if changed:
+            with open(p, "w", encoding="utf-8", errors="surrogateescape") as fh:
+                fh.writelines(lines)
+            url_files += 1
+print(f"upstream repo URLs patched in {url_files} files (headers kept)")

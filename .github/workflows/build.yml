@@ -38,11 +38,17 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - name: Install Pillow (brand icon resizing)
+        run: python3 -m pip install --quiet pillow || pip install --quiet --break-system-packages pillow || true
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Rebrand sources (paths + content, protected endpoints kept)
         run: python3 blacklist/build/rebrand.py lb
+
+      - name: Android launcher compatibility patch (Dispatchers.Main fallback)
+        run: python3 blacklist/build/patch_android.py lb
 
       - name: Patch metadata + place brand assets
         run: python3 blacklist/build/patch_metadata.py lb blacklist/brand
@@ -74,11 +80,35 @@ jobs:
           fi
           { echo "verify=ok"; echo "path-check passed ($JAR)"; unzip -l "$JAR" | grep -E "META-INF/jars" | head -10; } > ../verify-result.txt
 
+      - name: Rename nested cef jar inside the built jar
+        run: python3 blacklist/build/rename_nested.py "$(find lb/build/libs -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)"
+
       - name: Package single-jar zip
         shell: bash
         run: |
           set -o pipefail
           bash blacklist/scripts/package.sh lb/build/libs blacklist-client.zip 2>&1 | tee lb/package-result.txt
+
+      - name: Build full zip (jar + source tree)
+        run: |
+          cd lb
+          JAR=$(find build/libs -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)
+          zip -rq blacklist-src.zip src build.gradle.kts settings.gradle.kts gradle.properties gradle/libs.versions.toml LICENSE
+          printf 'Blacklist Client 1.0.0 (Minecraft 26.3, Fabric)\n' > INSTALL.txt
+          printf '================================================\n' >> INSTALL.txt
+          printf '1. Install Fabric Loader with the Minecraft 26.3 profile\n' >> INSTALL.txt
+          printf '2. Add Fabric Language Kotlin to .minecraft/mods (required dependency)\n' >> INSTALL.txt
+          printf '3. Put blacklist-client.jar into .minecraft/mods\n' >> INSTALL.txt
+          printf '4. For 1.21.11 servers add ViaFabricPlus to .minecraft/mods\n\n' >> INSTALL.txt
+          printf 'Android (Aerix/Pojav launchers): supported - the client uses a\n' >> INSTALL.txt
+          printf 'render-thread dispatcher that does not need ServiceLoader.\n\n' >> INSTALL.txt
+          printf 'blacklist-src.zip = full rebranded source tree (GPL-3.0,\n' >> INSTALL.txt
+          printf 'derivative of LiquidBounce by CCBlueX - see LICENSE).\n' >> INSTALL.txt
+          mkdir -p ../full
+          cp "$JAR" ../full/blacklist-client.jar
+          cp blacklist-src.zip ../full/blacklist-src.zip
+          cp INSTALL.txt ../full/INSTALL.txt
+          cd ../full && zip -q ../blacklist-client-full.zip blacklist-client.jar blacklist-src.zip INSTALL.txt && cd ..
 
       - name: Publish results to repo (zip on success, log tail on failure)
         if: always()
@@ -99,6 +129,7 @@ jobs:
           cp ../lb/package-result.txt dist/ 2>/dev/null || true
           if [ -f ../blacklist-client.zip ]; then
             cp ../blacklist-client.zip dist/blacklist-client.zip
+            cp ../blacklist-client-full.zip dist/blacklist-client-full.zip
             JAR=$(find ../lb/build/libs -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)
             cp "$JAR" dist/blacklist-client.jar
             tail -n 60 ../lb/build.log > dist/build-summary.log || true
