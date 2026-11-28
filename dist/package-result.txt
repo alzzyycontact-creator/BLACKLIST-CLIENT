@@ -1,0 +1,8 @@
+== Selecting release jar from lb/build/libs ==
+Release jar: lb/build/libs/blacklist-client-1.0.0.jar
+== Verifying jar ==
+OK: 5620 entries, fabric.mod.json valid
+== Creating blacklist-client.zip ==
+OK: blacklist-client.zip contains exactly one jar (1 entry)
+-rw-r--r-- 1 runner runner 24181576 Nov 28 14:28 blacklist-client.zip
+DONE: blacklist-client.zip (single mod jar, ready for the mods folder)
