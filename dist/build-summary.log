@@ -21,19 +21,19 @@ npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install
 > blacklist-ui@0.0.0 build
 > vite build
 
-2:27:38 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
+7:11:40 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
 
 @jhubbardsf/svelte-sortablejs@1.1.0
 
 Please see https://github.com/sveltejs/vite-plugin-svelte/blob/main/docs/faq.md#missing-exports-condition for details.
 [36mvite v6.4.3 [32mbuilding for production...[36m[39m
+transforming...
 
 > Task :validateAccessWidener
 > Task :check
 > Task :copyZipInclude
 
 > Task :buildTheme
-transforming...
 [32m✓[39m 394 modules transformed.
 rendering chunks...
 computing gzip size...
@@ -45,7 +45,7 @@ computing gzip size...
 [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
 [2mdist/[22m[2massets/[22m[35mindex-L4haHG3G.css  [39m[1m[2m105.29 kB[22m[1m[22m[2m │ gzip:  18.00 kB[22m
 [2mdist/[22m[2massets/[22m[36mindex-DOdovFNT.js   [39m[1m[33m526.19 kB[39m[22m[2m │ gzip: 174.40 kB[22m
-[32m✓ built in 6.63s[39m
+[32m✓ built in 6.32s[39m
 
 > Task :processResources
 > Task :classes
@@ -53,8 +53,8 @@ computing gzip size...
 > Task :jar
 > Task :assemble
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1795876030563.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1795893074323.json
 
-BUILD SUCCESSFUL in 57s
+BUILD SUCCESSFUL in 53s
 16 actionable tasks: 10 executed, 6 up-to-date
 Configuration cache entry stored.
