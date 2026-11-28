@@ -90,8 +90,71 @@ if fmj_path:
 else:
     print("WARN: fabric.mod.json not found", file=sys.stderr)
 
-# 5. runtime-visible upstream repo URLs -> Blacklist repo
-#    (license attribution header lines "This file is part of ..." stay untouched)
+# 4b. splash-screen banner (drawn by ClientLogoTexture on the vanilla
+#     LoadingOverlay) - must be exactly 1920x721 RGBA
+banner_path = None
+if icon_dir is not None:
+    banner_path = os.path.join(icon_dir, "logo_banner.png")
+if banner_path and os.path.exists(banner_path):
+    from PIL import Image
+    W, H = 1920, 721
+    banner = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    icon = Image.open(os.path.join(brand, "blacklist-icon.png")).convert("RGBA")
+    word = Image.open(os.path.join(brand, "blacklist-wordmark.png")).convert("RGBA")
+    # layout at natural size: BL monogram left + BLACKLIST+ wordmark right
+    icon_h = 480
+    icon_w = int(icon.width * icon_h / icon.height)
+    icon_r = icon.resize((icon_w, icon_h), Image.LANCZOS)
+    word_h = 240
+    word_w = int(word.width * word_h / word.height)
+    word_r = word.resize((word_w, word_h), Image.LANCZOS)
+    gap = 90
+    layout_w = icon_w + gap + word_w
+    layout_h = max(icon_h, word_h)
+    layout = Image.new("RGBA", (layout_w, layout_h), (0, 0, 0, 0))
+    layout.alpha_composite(icon_r, (0, (layout_h - icon_h) // 2))
+    layout.alpha_composite(word_r, (icon_w + gap, (layout_h - word_h) // 2))
+    # scale the whole layout to fit the banner with margins
+    scale = min((W * 0.86) / layout_w, (H * 0.66) / layout_h, 1.0)
+    fw, fh = max(1, int(layout_w * scale)), max(1, int(layout_h * scale))
+    canvas = layout.resize((fw, fh), Image.LANCZOS)
+    banner.alpha_composite(canvas, ((W - fw) // 2, (H - fh) // 2))
+    banner.save(banner_path)
+    print("splash banner written:", banner_path)
+else:
+    print("WARN: logo_banner.png not found - splash keeps upstream art",
+          file=sys.stderr)
+
+# 4c. jump-effect images (renamed jump_effect/blacklist*.png, 512x512)
+if icon_dir is not None:
+    from PIL import Image
+    je_dir = os.path.join(icon_dir, "jump_effect")
+    word = Image.open(os.path.join(brand, "blacklist-wordmark.png")).convert("RGBA")
+    icon = Image.open(os.path.join(brand, "blacklist-icon.png")).convert("RGBA")
+    for fname, with_icon in (("blacklist.png", False),
+                             ("blacklist_with_logo.png", True)):
+        p = os.path.join(je_dir, fname)
+        if not os.path.exists(p):
+            continue
+        img = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+        # fit the wordmark inside 80% of the canvas width
+        word_w = int(512 * 0.8)
+        word_h = max(1, int(word.height * word_w / word.width))
+        word_r = word.resize((word_w, word_h), Image.LANCZOS)
+        if with_icon:
+            icon_h = 200
+            icon_w = int(icon.width * icon_h / icon.height)
+            icon_r = icon.resize((icon_w, icon_h), Image.LANCZOS)
+            block_h = icon_h + 30 + word_h
+            y0 = (512 - block_h) // 2
+            img.alpha_composite(icon_r, ((512 - icon_w) // 2, y0))
+            img.alpha_composite(word_r, ((512 - word_w) // 2, y0 + icon_h + 30))
+        else:
+            img.alpha_composite(word_r, ((512 - word_w) // 2, (512 - word_h) // 2))
+        img.save(p)
+        print("jump effect written:", p)
+else:
+    print("WARN: jump_effect dir not found", file=sys.stderr)
 REPO = "github.com/alzzyycontact-creator/BLACKLIST-CLIENT"
 url_files = 0
 for dirpath, dirnames, files in os.walk(lb):
