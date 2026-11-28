@@ -62,6 +62,7 @@ FALLBACK = ("    private fun handleCurrentMinecraftScreen(minecraftScreen: Scree
             "        // No embedded browser available (e.g. Android launchers):\n"
             "        // keep the vanilla screen instead of a blank browser-backed one.\n"
             "        if (isBrowserSkipped || !BrowserBackendManager.isInitialized) {\n"
+            "            logger.info(\"[DEBUG] Browser backend unavailable, keeping vanilla screen: \" + minecraftScreen.javaClass.simpleName)\n"
             "            return false\n"
             "        }\n"
             "        val basicMode = ThemeManager.isBasicMode")
@@ -80,6 +81,24 @@ elif ANCHOR in sm_src:
 else:
     print("[2] WARN: ScreenManager anchor not found - fallback NOT applied",
           file=sys.stderr)
+
+# --- 2b. DEBUG: log registered browser backends ---
+bm = os.path.join(src, "net", "blacklist", "client", "integration", "backend",
+                  "BrowserBackendManager.kt")
+with open(bm, encoding="utf-8") as fh:
+    bm_src = fh.read()
+if "Browser backends registered" in bm_src:
+    print("[2b] BrowserBackendManager debug log already present")
+elif "GlobalBrowserSettings.createBackendChoice(selectableBackends)" in bm_src:
+    bm_src = bm_src.replace(
+        "GlobalBrowserSettings.createBackendChoice(selectableBackends)",
+        'logger.info("[DEBUG] Browser backends registered: " + providers.keys.joinToString())\n'
+        "        GlobalBrowserSettings.createBackendChoice(selectableBackends)")
+    with open(bm, "w", encoding="utf-8") as fh:
+        fh.write(bm_src)
+    print("[2b] BrowserBackendManager debug log injected")
+else:
+    print("[2b] WARN: BrowserBackendManager anchor not found", file=sys.stderr)
 
 # --- 3. drop the " Nextgen" product suffix (user-visible) ---
 n_files = 0

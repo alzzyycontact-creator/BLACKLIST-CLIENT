@@ -83,6 +83,18 @@ jobs:
       - name: Rename nested cef jar inside the built jar
         run: python3 blacklist/build/rename_nested.py "$(find lb/build/libs -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)"
 
+      - name: Validate rewritten nested cef classes (javap)
+        run: |
+          rm -rf /tmp/cefcheck && mkdir -p /tmp/cefcheck && cd /tmp/cefcheck
+          JAR=$(ls /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/libs/blacklist-client-*.jar 2>/dev/null | grep -v sources | head -1)
+          [ -n "$JAR" ] || { echo "jar not found for javap check" >&2; exit 1; }
+          unzip -q -o "$JAR" 'META-INF/jars/blacklist-cef-*.jar' -d .
+          unzip -q -o META-INF/jars/blacklist-cef-*.jar 'net/blacklist/client/cef/*' -d .
+          for CLS in net.blacklist.client.cef.CefAddon net.blacklist.client.cef.backend.CefBrowserBackend net.blacklist.client.cef.browser.CefBackedBrowser net.blacklist.client.cef.CefPlatform; do
+            javap -p -cp . "$CLS" > /dev/null 2>&1 || { echo "javap FAILED for $CLS" >&2; exit 1; }
+          done
+          echo "javap: all sampled nested cef classes are structurally valid"
+
       - name: Package single-jar zip
         shell: bash
         run: |
