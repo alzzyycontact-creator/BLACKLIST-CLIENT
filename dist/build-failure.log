@@ -1,83 +1,134 @@
-  symbol:   method getInner$net_ccbluex_blacklist()
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.6.1-bin.zip
+.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+
+Welcome to Gradle 9.6.1!
+
+Here are the highlights of this release:
+ - Improved Configuration Cache hit rates
+ - Additional CLI rendering options
+ - Important project hierarchy lookup deprecations
+
+For more details see https://docs.gradle.org/9.6.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+Calculating task graph as no cached configuration is available for tasks: updateKotlinAbi
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:compileKotlin
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+
+> Task :buildSrc:jar
+:jar: No valid plugin descriptors were found in META-INF/gradle-plugins
+
+> Configure project :
+Fabric Loom: 1.17.21
+
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin
+
+> Task :compileJava
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:615: error: variable band might not have been initialized
+                        double distance = (normalizedElevation - centers[band]) / AURORA_RIBBON_WIDTHS[band];
+                                                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:727: error: variable $this$drawCustomMesh_u24default$iv might not have been initialized
+        AutoCloseable autoCloseable = $this$drawCustomMesh_u24default$iv.start(pipeline$iv, textures$iv, uniforms$iv);
+                                      ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:759: error: variable pose might not have been initialized
+                INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv2, g$iv2, b$iv2, a$iv));
+                                                                                      ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:856: error: variable $this$addVertex$iv might not have been initialized
+        VertexConsumer var37_22 = $this$addVertex$iv;
+                                  ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:857: error: variable pose$iv might not have been initialized
+        Matrix4f matrix4f = pose$iv.pose();
+                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:860: error: variable x$iv might not have been initialized
+        double var39_24 = x$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:861: error: variable y$iv might not have been initialized
+        double var41_25 = y$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable $this$addVertex$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable pose$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable x$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable y$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:944: error: variable $this$addVertex$iv might not have been initialized
+        VertexConsumer var25_16 = $this$addVertex$iv;
+                                  ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:945: error: variable pose$iv might not have been initialized
+        Matrix4f matrix4f = pose$iv.pose();
+                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:948: error: variable x$iv might not have been initialized
+        double var27_18 = x$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:949: error: variable y$iv might not have been initialized
+        double var29_19 = y$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable $this$addVertex$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable pose$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable x$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable y$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception NoSuchMethodException; must be caught or declared to be thrown
+        Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                              ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception InstantiationException; must be caught or declared to be thrown
+        Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                                                        ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:426: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+            Object value = field.get($this$copyForAfterimage);
+                                    ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:429: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+                Object destination = field.get(snapshot);
+                                              ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:439: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+            field.set(snapshot, value);
+                     ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1043: error: unreported exception IOException; must be caught or declared to be thrown
+        NativeImage nativeImage2 = NativeImage.read((InputStream)$this$readNativeImage$iv);
+                                                   ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:69: error: incompatible types: JsonElement cannot be converted to JsonObject
+                jsonObject = ((JsonElement)object).deepCopy();
+                                                           ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:325: error: cannot find symbol
+                Color4b saved = (Color4b)value.getInner$net_blacklist_blacklist();
+                                              ^
+  symbol:   method getInner$net_blacklist_blacklist()
   location: variable value of type Value<?>
 /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:339: error: cannot find symbol
-            value.setInner$net_ccbluex_blacklist(color4b);
+            value.setInner$net_blacklist_blacklist(color4b);
                  ^
-  symbol:   method setInner$net_ccbluex_blacklist(Color4b)
+  symbol:   method setInner$net_blacklist_blacklist(Color4b)
   location: variable value of type Value<?>
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:304: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-        meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
-                                                                                                                                          ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:505: error: cannot find symbol
-                    phase = (d - 0.58) / 2.561592653589793;
-                    ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:506: error: cannot find symbol
-                    n7 = BlacklistEyeMark.mix(n4, n, Math.exp(-phase * 9.0) * 0.45);
-                                                               ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:507: error: cannot find symbol
-                    n7 = BlacklistEyeMark.mix(n7, n6, BlacklistEyeMark.smooth01((phase - 0.35) / 0.65) * 0.75);
-                                                                                 ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                        n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                     ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                        n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                                                        ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:515: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                    meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                      ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:526: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                  ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:939: error: cannot find symbol
-        Set<String> seenLines = new HashSet<String>();
-        ^
-  symbol:   class Set
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-              ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                     ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                   ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                                                                  ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:999: error: cannot find symbol
-        JsonObject jsonObject = jsonElement.getAsJsonObject().getAsJsonObject("result");
-                                ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-25 errors
+28 errors
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795970886494.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795972380213.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
@@ -86,125 +137,105 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
 > Compilation failed; see the compiler output below.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception NoSuchMethodException; must be caught or declared to be thrown
+          Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                                ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception InstantiationException; must be caught or declared to be thrown
+          Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                                                          ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:426: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+              Object value = field.get($this$copyForAfterimage);
+                                      ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:429: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+                  Object destination = field.get(snapshot);
+                                                ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:439: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+              field.set(snapshot, value);
+                       ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1043: error: unreported exception IOException; must be caught or declared to be thrown
+          NativeImage nativeImage2 = NativeImage.read((InputStream)$this$readNativeImage$iv);
+                                                     ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:615: error: variable band might not have been initialized
+                          double distance = (normalizedElevation - centers[band]) / AURORA_RIBBON_WIDTHS[band];
+                                                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:727: error: variable $this$drawCustomMesh_u24default$iv might not have been initialized
+          AutoCloseable autoCloseable = $this$drawCustomMesh_u24default$iv.start(pipeline$iv, textures$iv, uniforms$iv);
+                                        ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:759: error: variable pose might not have been initialized
+                  INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv2, g$iv2, b$iv2, a$iv));
+                                                                                        ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:856: error: variable $this$addVertex$iv might not have been initialized
+          VertexConsumer var37_22 = $this$addVertex$iv;
+                                    ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:857: error: variable pose$iv might not have been initialized
+          Matrix4f matrix4f = pose$iv.pose();
+                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:860: error: variable x$iv might not have been initialized
+          double var39_24 = x$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:861: error: variable y$iv might not have been initialized
+          double var41_25 = y$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable $this$addVertex$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable pose$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable x$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable y$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:944: error: variable $this$addVertex$iv might not have been initialized
+          VertexConsumer var25_16 = $this$addVertex$iv;
+                                    ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:945: error: variable pose$iv might not have been initialized
+          Matrix4f matrix4f = pose$iv.pose();
+                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:948: error: variable x$iv might not have been initialized
+          double var27_18 = x$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:949: error: variable y$iv might not have been initialized
+          double var29_19 = y$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable $this$addVertex$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable pose$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable x$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable y$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                              ^
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:190: error: incompatible types: ClientUniformDefine cannot be converted to Supplier<String>
-                  blendUniform = ClientUniformDefine.createRingBuffer(ClientUniformDefine.BLEND);
-                                                                                         ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:304: error: incompatible types: Object cannot be converted to Value<?>
-                  BlacklistFocusModule.setInner(entry.getKey(), entry.getValue());
-                                                            ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:304: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-          meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
-                                                                                                                                            ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:515: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                      meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                        ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:526: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                  meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                    ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:723: error: cannot find symbol
-          object = environment;
-          ^
-    symbol:   variable object
-    location: class ModuleSpace
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:68: error: cannot find symbol
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:69: error: incompatible types: JsonElement cannot be converted to JsonObject
                   jsonObject = ((JsonElement)object).deepCopy();
-                                 ^
-    symbol:   class JsonElement
-    location: class ModuleOpsec
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:505: error: cannot find symbol
-                      phase = (d - 0.58) / 2.561592653589793;
-                      ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:506: error: cannot find symbol
-                      n7 = BlacklistEyeMark.mix(n4, n, Math.exp(-phase * 9.0) * 0.45);
-                                                                 ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:507: error: cannot find symbol
-                      n7 = BlacklistEyeMark.mix(n7, n6, BlacklistEyeMark.smooth01((phase - 0.35) / 0.65) * 0.75);
-                                                                                   ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                          n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                       ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                          n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                                                          ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:939: error: cannot find symbol
-          Set<String> seenLines = new HashSet<String>();
-          ^
-    symbol:   class Set
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                       ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                     ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                                                                    ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:999: error: cannot find symbol
-          JsonObject jsonObject = jsonElement.getAsJsonObject().getAsJsonObject("result");
-                                  ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
+                                                             ^
   Note: Recompile with -Xlint:unchecked for details.
   Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
   Note: Some input files use unchecked or unsafe operations.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:347: error: cannot find symbol
-                  object.add("identify");
-                        ^
-    symbol:   method add(String)
-    location: variable object of type Object
   /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:325: error: cannot find symbol
-                  Color4b saved = (Color4b)value.getInner$net_ccbluex_blacklist();
+                  Color4b saved = (Color4b)value.getInner$net_blacklist_blacklist();
                                                 ^
-    symbol:   method getInner$net_ccbluex_blacklist()
+    symbol:   method getInner$net_blacklist_blacklist()
     location: variable value of type Value<?>
   /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:339: error: cannot find symbol
-              value.setInner$net_ccbluex_blacklist(color4b);
+              value.setInner$net_blacklist_blacklist(color4b);
                    ^
-    symbol:   method setInner$net_ccbluex_blacklist(Color4b)
+    symbol:   method setInner$net_blacklist_blacklist(Color4b)
     location: variable value of type Value<?>
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:756: error: variable r$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                  int r$iv = landingColor.r();
-                      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:757: error: variable g$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                  int g$iv = landingColor.g();
-                      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:758: error: variable b$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                  int b$iv = landingColor.b();
-                      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:182: error: variable clientboundEntityEventPacket is already defined in method onPacket(PacketEvent)
-              ClientboundEntityEventPacket clientboundEntityEventPacket = (ClientboundEntityEventPacket)packetEvent.getPacket();
-                                           ^
-  25 errors
+  28 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 5m 28s
+BUILD FAILED in 5m 19s
 5 actionable tasks: 5 executed
 Configuration cache entry stored.
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -233,142 +264,122 @@ Fetched 0 contributors on GitHub CI
 > Task :npmSetup SKIPPED
 
 > Task :compileJava
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:723: error: cannot find symbol
-        object = environment;
-        ^
-  symbol:   variable object
-  location: class ModuleSpace
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:756: error: variable r$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                int r$iv = landingColor.r();
-                    ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:757: error: variable g$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                int g$iv = landingColor.g();
-                    ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:758: error: variable b$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                int b$iv = landingColor.b();
-                    ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:347: error: cannot find symbol
-                object.add("identify");
-                      ^
-  symbol:   method add(String)
-  location: variable object of type Object
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:68: error: cannot find symbol
-                jsonObject = ((JsonElement)object).deepCopy();
-                               ^
-  symbol:   class JsonElement
-  location: class ModuleOpsec
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:190: error: incompatible types: ClientUniformDefine cannot be converted to Supplier<String>
-                blendUniform = ClientUniformDefine.createRingBuffer(ClientUniformDefine.BLEND);
-                                                                                       ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:182: error: variable clientboundEntityEventPacket is already defined in method onPacket(PacketEvent)
-            ClientboundEntityEventPacket clientboundEntityEventPacket = (ClientboundEntityEventPacket)packetEvent.getPacket();
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:615: error: variable band might not have been initialized
+                        double distance = (normalizedElevation - centers[band]) / AURORA_RIBBON_WIDTHS[band];
+                                                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:727: error: variable $this$drawCustomMesh_u24default$iv might not have been initialized
+        AutoCloseable autoCloseable = $this$drawCustomMesh_u24default$iv.start(pipeline$iv, textures$iv, uniforms$iv);
+                                      ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:759: error: variable pose might not have been initialized
+                INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv2, g$iv2, b$iv2, a$iv));
+                                                                                      ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:856: error: variable $this$addVertex$iv might not have been initialized
+        VertexConsumer var37_22 = $this$addVertex$iv;
+                                  ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:857: error: variable pose$iv might not have been initialized
+        Matrix4f matrix4f = pose$iv.pose();
+                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:860: error: variable x$iv might not have been initialized
+        double var39_24 = x$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:861: error: variable y$iv might not have been initialized
+        double var41_25 = y$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable $this$addVertex$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
                                          ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:304: error: incompatible types: Object cannot be converted to Value<?>
-                BlacklistFocusModule.setInner(entry.getKey(), entry.getValue());
-                                                          ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:325: error: cannot find symbol
-                Color4b saved = (Color4b)value.getInner$net_ccbluex_blacklist();
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable pose$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable x$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable y$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:944: error: variable $this$addVertex$iv might not have been initialized
+        VertexConsumer var25_16 = $this$addVertex$iv;
+                                  ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:945: error: variable pose$iv might not have been initialized
+        Matrix4f matrix4f = pose$iv.pose();
+                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:948: error: variable x$iv might not have been initialized
+        double var27_18 = x$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:949: error: variable y$iv might not have been initialized
+        double var29_19 = y$iv;
+                          ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable $this$addVertex$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable pose$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                         ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable x$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable y$iv$iv might not have been initialized
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                            ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception NoSuchMethodException; must be caught or declared to be thrown
+        Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                              ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception InstantiationException; must be caught or declared to be thrown
+        Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                                                        ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:426: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+            Object value = field.get($this$copyForAfterimage);
+                                    ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:429: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+                Object destination = field.get(snapshot);
                                               ^
-  symbol:   method getInner$net_ccbluex_blacklist()
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:439: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+            field.set(snapshot, value);
+                     ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1043: error: unreported exception IOException; must be caught or declared to be thrown
+        NativeImage nativeImage2 = NativeImage.read((InputStream)$this$readNativeImage$iv);
+                                                   ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:69: error: incompatible types: JsonElement cannot be converted to JsonObject
+                jsonObject = ((JsonElement)object).deepCopy();
+                                                           ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:325: error: cannot find symbol
+                Color4b saved = (Color4b)value.getInner$net_blacklist_blacklist();
+                                              ^
+  symbol:   method getInner$net_blacklist_blacklist()
   location: variable value of type Value<?>
 /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:339: error: cannot find symbol
-            value.setInner$net_ccbluex_blacklist(color4b);
+            value.setInner$net_blacklist_blacklist(color4b);
                  ^
-  symbol:   method setInner$net_ccbluex_blacklist(Color4b)
+  symbol:   method setInner$net_blacklist_blacklist(Color4b)
   location: variable value of type Value<?>
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:304: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-        meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
-                                                                                                                                          ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:505: error: cannot find symbol
-                    phase = (d - 0.58) / 2.561592653589793;
-                    ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:506: error: cannot find symbol
-                    n7 = BlacklistEyeMark.mix(n4, n, Math.exp(-phase * 9.0) * 0.45);
-                                                               ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:507: error: cannot find symbol
-                    n7 = BlacklistEyeMark.mix(n7, n6, BlacklistEyeMark.smooth01((phase - 0.35) / 0.65) * 0.75);
-                                                                                 ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                        n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                     ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                        n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                                                        ^
-  symbol:   variable phase
-  location: class BlacklistEyeMark
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:515: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                    meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                      ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:526: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                  ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:939: error: cannot find symbol
-        Set<String> seenLines = new HashSet<String>();
-        ^
-  symbol:   class Set
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-              ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                     ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                   ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-        if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                                                                  ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:999: error: cannot find symbol
-        JsonObject jsonObject = jsonElement.getAsJsonObject().getAsJsonObject("result");
-                                ^
-  symbol:   variable jsonElement
-  location: class BlacklistLyrics
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-25 errors
+28 errors
 
 > Task :compileJava FAILED
 
 > Task :npmInstallTheme
 
-added 77 packages, and audited 78 packages in 6s
+added 77 packages, and audited 78 packages in 5s
 
 14 packages are looking for funding
   run `npm fund` for details
 
 5 vulnerabilities (1 moderate, 4 high)
 
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
 npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
 npm warn install-scripts   @parcel/watcher@2.5.6 (install: node scripts/build-from-source.js)
 npm warn install-scripts   core-js@3.37.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
 npm warn install-scripts   esbuild@0.25.1 (postinstall: node install.js)
 npm warn install-scripts
 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
-To address all issues, run:
-  npm audit fix
-
-Run `npm audit` for details.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795971209913.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795972696009.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
@@ -377,124 +388,104 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
 > Compilation failed; see the compiler output below.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception NoSuchMethodException; must be caught or declared to be thrown
+          Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                                ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:419: error: unreported exception InstantiationException; must be caught or declared to be thrown
+          Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+                                                                                                          ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:426: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+              Object value = field.get($this$copyForAfterimage);
+                                      ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:429: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+                  Object destination = field.get(snapshot);
+                                                ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:439: error: unreported exception IllegalAccessException; must be caught or declared to be thrown
+              field.set(snapshot, value);
+                       ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1043: error: unreported exception IOException; must be caught or declared to be thrown
+          NativeImage nativeImage2 = NativeImage.read((InputStream)$this$readNativeImage$iv);
+                                                     ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:615: error: variable band might not have been initialized
+                          double distance = (normalizedElevation - centers[band]) / AURORA_RIBBON_WIDTHS[band];
+                                                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:727: error: variable $this$drawCustomMesh_u24default$iv might not have been initialized
+          AutoCloseable autoCloseable = $this$drawCustomMesh_u24default$iv.start(pipeline$iv, textures$iv, uniforms$iv);
+                                        ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:759: error: variable pose might not have been initialized
+                  INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv2, g$iv2, b$iv2, a$iv));
+                                                                                        ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:856: error: variable $this$addVertex$iv might not have been initialized
+          VertexConsumer var37_22 = $this$addVertex$iv;
+                                    ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:857: error: variable pose$iv might not have been initialized
+          Matrix4f matrix4f = pose$iv.pose();
+                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:860: error: variable x$iv might not have been initialized
+          double var39_24 = x$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:861: error: variable y$iv might not have been initialized
+          double var41_25 = y$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable $this$addVertex$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable pose$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable x$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:864: error: variable y$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:944: error: variable $this$addVertex$iv might not have been initialized
+          VertexConsumer var25_16 = $this$addVertex$iv;
+                                    ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:945: error: variable pose$iv might not have been initialized
+          Matrix4f matrix4f = pose$iv.pose();
+                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:948: error: variable x$iv might not have been initialized
+          double var27_18 = x$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:949: error: variable y$iv might not have been initialized
+          double var29_19 = y$iv;
+                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable $this$addVertex$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable pose$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                           ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable x$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                              ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:952: error: variable y$iv$iv might not have been initialized
+          VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);
+                                                                                                              ^
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:190: error: incompatible types: ClientUniformDefine cannot be converted to Supplier<String>
-                  blendUniform = ClientUniformDefine.createRingBuffer(ClientUniformDefine.BLEND);
-                                                                                         ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:304: error: incompatible types: Object cannot be converted to Value<?>
-                  BlacklistFocusModule.setInner(entry.getKey(), entry.getValue());
-                                                            ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:304: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-          meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
-                                                                                                                                            ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:515: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                      meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                        ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:526: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
-                  meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());
-                                                                                                                                                    ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:723: error: cannot find symbol
-          object = environment;
-          ^
-    symbol:   variable object
-    location: class ModuleSpace
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:68: error: cannot find symbol
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:69: error: incompatible types: JsonElement cannot be converted to JsonObject
                   jsonObject = ((JsonElement)object).deepCopy();
-                                 ^
-    symbol:   class JsonElement
-    location: class ModuleOpsec
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:505: error: cannot find symbol
-                      phase = (d - 0.58) / 2.561592653589793;
-                      ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:506: error: cannot find symbol
-                      n7 = BlacklistEyeMark.mix(n4, n, Math.exp(-phase * 9.0) * 0.45);
-                                                                 ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:507: error: cannot find symbol
-                      n7 = BlacklistEyeMark.mix(n7, n6, BlacklistEyeMark.smooth01((phase - 0.35) / 0.65) * 0.75);
-                                                                                   ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                          n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                       ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:510: error: cannot find symbol
-                          n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * BlacklistEyeMark.smooth01(phase / 0.18));
-                                                                                                                                          ^
-    symbol:   variable phase
-    location: class BlacklistEyeMark
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:939: error: cannot find symbol
-          Set<String> seenLines = new HashSet<String>();
-          ^
-    symbol:   class Set
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                       ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                     ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:996: error: cannot find symbol
-          if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {
-                                                                                                                    ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:999: error: cannot find symbol
-          JsonObject jsonObject = jsonElement.getAsJsonObject().getAsJsonObject("result");
-                                  ^
-    symbol:   variable jsonElement
-    location: class BlacklistLyrics
+                                                             ^
   Note: Recompile with -Xlint:unchecked for details.
   Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
   Note: Some input files use unchecked or unsafe operations.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:347: error: cannot find symbol
-                  object.add("identify");
-                        ^
-    symbol:   method add(String)
-    location: variable object of type Object
   /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:325: error: cannot find symbol
-                  Color4b saved = (Color4b)value.getInner$net_ccbluex_blacklist();
+                  Color4b saved = (Color4b)value.getInner$net_blacklist_blacklist();
                                                 ^
-    symbol:   method getInner$net_ccbluex_blacklist()
+    symbol:   method getInner$net_blacklist_blacklist()
     location: variable value of type Value<?>
   /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:339: error: cannot find symbol
-              value.setInner$net_ccbluex_blacklist(color4b);
+              value.setInner$net_blacklist_blacklist(color4b);
                    ^
-    symbol:   method setInner$net_ccbluex_blacklist(Color4b)
+    symbol:   method setInner$net_blacklist_blacklist(Color4b)
     location: variable value of type Value<?>
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:756: error: variable r$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                  int r$iv = landingColor.r();
-                      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:757: error: variable g$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                  int g$iv = landingColor.g();
-                      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:758: error: variable b$iv is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-                  int b$iv = landingColor.b();
-                      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistFocusModule.java:182: error: variable clientboundEntityEventPacket is already defined in method onPacket(PacketEvent)
-              ClientboundEntityEventPacket clientboundEntityEventPacket = (ClientboundEntityEventPacket)packetEvent.getPacket();
-                                           ^
-  25 errors
+  28 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 28s
+BUILD FAILED in 25s
 7 actionable tasks: 3 executed, 4 up-to-date
 Configuration cache entry stored.
