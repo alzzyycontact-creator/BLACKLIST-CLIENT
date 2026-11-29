@@ -326,6 +326,15 @@ FILE_FIXUPS = {
             throw new RuntimeException(throwable);
         }'''),
 
+        ('''        pose$iv$iv = pose$iv;
+        x$iv$iv = x$iv;''',
+         '''        pose$iv$iv = pose$iv.pose();
+        x$iv$iv = x$iv;'''),
+        ('''        pose$iv$iv = pose$iv;
+        x$iv$iv = x$iv;''',
+         '''        pose$iv$iv = pose$iv.pose();
+        x$iv$iv = x$iv;'''),
+
     ],
     "ModuleAntiVanish.java": [
         ("this.debugLeaks.computeIfAbsent(leak.id(), n -> new TreeMap()).merge(leak.type(), 1, Integer::sum);",
