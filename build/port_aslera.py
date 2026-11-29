@@ -116,6 +116,25 @@ for path in sorted(ported):
         continue
     final.append(path)
 
+# CFR cannot type Kotlin inline-extension receivers / untyped locals and emits
+# illegal `void x;` declarations. Map each known pattern to its real type
+# (derived from the upstream extension signatures) in a deterministic order.
+VOID_FIXES = [
+    (r"\bvoid (\$this\$drawCustomMesh[\w$]*)\s*;", "WorldRenderEnvironment \\1 = null;"),
+    (r"\bvoid (\$this\$setPipeline[\w$]*)\s*;", "RenderPass \\1 = null;"),
+    (r"\bvoid (\$this\$addVertex[\w$]*)\s*=", "VertexConsumer \\1 ="),
+    (r"\bvoid (\$this\$addVertex[\w$]*)\s*;", "VertexConsumer \\1 = null;"),
+    (r"\bvoid (read\$iv\$iv)\s*;", "boolean \\1 = false;"),
+    (r"\bvoid (pose\d+)\s*;", "PoseStack.Pose \\1 = null;"),
+    (r"\bvoid (center)\s*;", "double \\1 = 0.0;"),
+    (r"\bvoid (var\d+_\d+)\s*=\s*(\$this\$addVertex[\w$]*)\s*;", "VertexConsumer \\1 = \\2;"),
+    (r"\bvoid (var\d+_\d+)\s*=\s*(x\$iv|y\$iv)\s*;", "double \\1 = \\2;"),
+    (r"\bvoid (var15_24)\s*;", "int \\1 = 0;"),
+    (r"\bvoid ([\w$]+)\s*;", "Object \\1 = null;"),
+    (r"\bvoid ([\w$]+)\s*=", "Object \\1 ="),
+]
+fixed_total = 0
+
 print("seed=%d closure=%d ported=%d upstream-dupes-skipped=%d"
       % (len(seed), len(ported), len(final), skipped))
 
@@ -127,12 +146,16 @@ for path in final:
     # strip the CFR banner (license/attribution headers are absent in the
     # decompile; the GPL notice lives in LICENSE + upstream headers)
     src = re.sub(r"^/\*\*+.*?\*\*/\s*", "", src, count=1, flags=re.S)
+    for pat, repl in VOID_FIXES:
+        src, n = re.subn(pat, repl, src)
+        fixed_total += n
     dst = os.path.join(out_root, path)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, "w", encoding="utf-8") as fh:
         fh.write(src)
     written += 1
-print("written %d fork sources into src/main/java" % written)
+print("written %d fork sources into src/main/java (%d void-decl fixes)"
+      % (written, fixed_total))
 
 # every registered fork module must have landed on disk
 missing_on_disk = []
