@@ -243,6 +243,89 @@ FILE_FIXUPS = {
         ('''INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv, g$iv, b$iv, a$iv));''',
          '''INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv2, g$iv2, b$iv2, a$iv));'''),
 
+        ('''    private final LivingEntityRenderState copyForAfterimage(LivingEntityRenderState $this$copyForAfterimage, Vec3 position) {
+        Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);''',
+         '''    private final LivingEntityRenderState copyForAfterimage(LivingEntityRenderState $this$copyForAfterimage, Vec3 position) {
+        try {
+        Object obj = $this$copyForAfterimage.getClass().getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);'''),
+        ('''        snapshot.x = position.x;
+        snapshot.y = position.y;
+        snapshot.z = position.z;
+        return snapshot;
+    }''',
+         '''        snapshot.x = position.x;
+        snapshot.y = position.y;
+        snapshot.z = position.z;
+        return snapshot;
+        }
+        catch (Throwable throwable) {
+            throw new RuntimeException(throwable);
+        }
+    }'''),
+        ('''                        double distance = (normalizedElevation - centers[band]) / AURORA_RIBBON_WIDTHS[band];
+                        d = AURORA_RIBBON_STRENGTHS[band] * Math.exp(-distance * distance);''',
+         '''                        double distance = (normalizedElevation - centers[n2]) / AURORA_RIBBON_WIDTHS[n2];
+                        d = AURORA_RIBBON_STRENGTHS[n2] * Math.exp(-distance * distance);'''),
+        ('''        if (blocks.isEmpty()) {
+            return;
+        }
+        RenderPipeline pipeline$iv = ClientRenderPipelines.quads(false);''',
+         '''        if (blocks.isEmpty()) {
+            return;
+        }
+        $this$drawCustomMesh_u24default$iv = environment;
+        RenderPipeline pipeline$iv = ClientRenderPipelines.quads(false);'''),
+        ('''            PoseStack.Pose reach = pose2;''',
+         '''            pose = pose2;'''),
+        ('''        boolean $i$f$addVertex = false;
+        VertexConsumer var37_22 = $this$addVertex$iv;''',
+         '''        boolean $i$f$addVertex = false;
+        $this$addVertex$iv = $this$quad;
+        pose$iv = pose2;
+        x$iv = d;
+        y$iv = d2;
+        VertexConsumer var37_22 = $this$addVertex$iv;'''),
+        ('''        boolean $i$f$addVertex = false;
+        VertexConsumer var25_16 = $this$addVertex$iv;''',
+         '''        boolean $i$f$addVertex = false;
+        $this$addVertex$iv = $this$line;
+        pose$iv = pose2;
+        x$iv = d;
+        y$iv = d2;
+        VertexConsumer var25_16 = $this$addVertex$iv;'''),
+        ('''        double z$iv$iv = z$iv;
+        boolean $i$f$addVertex2 = false;
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);''',
+         '''        double z$iv$iv = z$iv;
+        boolean $i$f$addVertex2 = false;
+        $this$addVertex$iv$iv = $this$addVertex$iv;
+        pose$iv$iv = pose$iv;
+        x$iv$iv = x$iv;
+        y$iv$iv = y$iv;
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);'''),
+        ('''        double z$iv$iv = z$iv;
+        boolean $i$f$addVertex2 = false;
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);''',
+         '''        double z$iv$iv = z$iv;
+        boolean $i$f$addVertex2 = false;
+        $this$addVertex$iv$iv = $this$addVertex$iv;
+        pose$iv$iv = pose$iv;
+        x$iv$iv = x$iv;
+        y$iv$iv = y$iv;
+        VertexConsumer vertexConsumer2 = $this$addVertex$iv$iv.addVertex(pose$iv$iv, (float)x$iv$iv, (float)y$iv$iv, (float)z$iv$iv);'''),
+        ('''        InputStream $this$readNativeImage$iv = LiquidBounce.resource("particles/glow.png");
+        boolean $i$f$readNativeImage = false;
+        NativeImage nativeImage2 = NativeImage.read((InputStream)$this$readNativeImage$iv);''',
+         '''        InputStream $this$readNativeImage$iv = LiquidBounce.resource("particles/glow.png");
+        boolean $i$f$readNativeImage = false;
+        NativeImage nativeImage2;
+        try {
+            nativeImage2 = NativeImage.read((InputStream)$this$readNativeImage$iv);
+        }
+        catch (Throwable throwable) {
+            throw new RuntimeException(throwable);
+        }'''),
+
     ],
     "ModuleAntiVanish.java": [
         ("this.debugLeaks.computeIfAbsent(leak.id(), n -> new TreeMap()).merge(leak.type(), 1, Integer::sum);",
@@ -629,6 +712,53 @@ import java.util.Set;'''),
         ('''value.setInner$net_ccbluex_liquidbounce(color4b);''',
          '''value.setInner$net_blacklist_blacklist(color4b);'''),
 
+        ('''                        try {
+                Color4b saved = (Color4b)value.getInner$net_blacklist_blacklist();
+                this.savedColors.put(value, saved);
+                AsleraFocusModule.setInner(value, new Color4b(255, 255, 255, saved.a()));
+            }''',
+         '''                        try {
+                Color4b saved = AsleraFocusModule.readInner(value);
+                this.savedColors.put(value, saved);
+                AsleraFocusModule.setInner(value, new Color4b(255, 255, 255, saved.a()));
+            }'''),
+        ('''    private static void setInner(Value<?> value, Color4b color4b) {
+        try {
+            value.setInner$net_blacklist_blacklist(color4b);
+        }
+        catch (Throwable throwable) {
+            // empty catch block
+        }
+    }''',
+         '''    private static void setInner(Value<?> value, Color4b color4b) {
+        try {
+            for (java.lang.reflect.Method method : Value.class.getDeclaredMethods()) {
+                Class<?>[] parameterTypes = method.getParameterTypes();
+                if (!method.getName().startsWith("setInner$") || parameterTypes.length != 1 || parameterTypes[0] != Color4b.class) continue;
+                method.setAccessible(true);
+                method.invoke(value, color4b);
+                return;
+            }
+        }
+        catch (Throwable throwable) {
+            // empty catch block
+        }
+    }
+
+    private static Color4b readInner(Value<?> value) {
+        for (java.lang.reflect.Method method : Value.class.getDeclaredMethods()) {
+            if (!method.getName().startsWith("getInner$") || method.getParameterCount() != 0) continue;
+            try {
+                method.setAccessible(true);
+                return (Color4b)method.invoke(value, new Object[0]);
+            }
+            catch (Throwable throwable) {
+                return null;
+            }
+        }
+        return null;
+    }'''),
+
     ],
     "ModuleCircleStrafe.java": [
         ('if ((d = ModuleCircleStrafe.horizontalDistance((LocalPlayer)(directionalInput = minecraft.player), livingEntity)) > 3.6) {\n            this.closingIn = true;\n        } else if (d < 3.0) {\n            this.closingIn = false;\n        }\n        boolean bl2 = bl = directionalInput.getAttackStrengthScale(0.0f) >= 0.85f;\n',
@@ -644,6 +774,9 @@ import java.util.Set;'''),
         ('''import com.google.gson.JsonObject;''',
          '''import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;'''),
+
+        ('''jsonObject = ((JsonElement)object).deepCopy();''',
+         '''jsonObject = (JsonObject)((JsonElement)object).deepCopy();'''),
 
     ],
 }

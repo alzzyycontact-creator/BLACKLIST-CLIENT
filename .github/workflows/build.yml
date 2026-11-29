@@ -64,9 +64,14 @@ jobs:
         run: |
           set -o pipefail
           cd lb
-          # regenerate the committed Kotlin ABI dump for the renamed signatures,
-          # then run the full build (bounded workers/heap to avoid runner OOM kills)
+          # regenerate the committed Kotlin ABI dump for the renamed signatures
           ./gradlew updateKotlinAbi --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m" 2>&1 | tee build.log || true
+          # probe: compile Kotlin alone, then dump the real internal-accessor names
+          ./gradlew compileKotlin --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m" 2>&1 | tee -a build.log || true
+          echo "=== ACCESSOR PROBE: Value internal accessors ===" | tee -a build.log
+          javap -p -cp build/classes/kotlin/main net.blacklist.client.config.types.Value 2>&1 | grep -E "Inner" | head -12 | tee -a build.log || true
+          echo "=== END ACCESSOR PROBE ===" | tee -a build.log
+          # then run the full build (bounded workers/heap to avoid runner OOM kills)
           ./gradlew build -x test -x detekt --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m" 2>&1 | tee -a build.log
 
       - name: Verify rebrand inside the built jar
