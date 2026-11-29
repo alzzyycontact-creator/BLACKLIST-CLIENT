@@ -688,13 +688,10 @@ def patch_upstream_kt(lb):
     with open(color4b, encoding="utf-8") as fh:
         c_src = fh.read()
     if "ASLERA_PURPLE" not in c_src:
-        c_src = c_src.replace(
-            "    companion object {\n",
-            "    companion object {\n\n"
-            "        @JvmField\n"
-            "        val ASLERA_PURPLE = LIQUID_BOUNCE\n",
-            1,
-        )
+        m4 = re.search(r"(@JvmField\s*\n\s*val LIQUID_BOUNCE = Color4b\([^)]*\)\n)", c_src)
+        if m4:
+            c_src = c_src[:m4.end()] + \
+                "        @JvmField\n        val ASLERA_PURPLE = LIQUID_BOUNCE\n" + c_src[m4.end():]
         with open(color4b, "w", encoding="utf-8") as fh:
             fh.write(c_src)
         print("Color4b.kt: + ASLERA_PURPLE alias")
