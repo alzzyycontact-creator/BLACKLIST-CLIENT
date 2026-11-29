@@ -227,6 +227,22 @@ FILE_FIXUPS = {
          'Color4b landingColor = LANDING_FILL_COLOR;\n                int a$iv = (int)((float)72 * fade);\n                int r$iv = landingColor.r();\n                int g$iv = landingColor.g();\n                int b$iv = landingColor.b();\n'),
         ('Object object = iterator3;\n        block10: while (object.hasNext()) {\n            int n;\n            LandingEffect effect = object.next();\n',
          'Iterator<LandingEffect> landingIterator = iterator3;\n        block10: while (landingIterator.hasNext()) {\n            int n;\n            LandingEffect effect = landingIterator.next();\n'),
+        ('''            return;
+        }
+        object = environment;
+        RenderPipeline pipeline$iv = ClientRenderPipelines.quads(false);''',
+         '''            return;
+        }
+        RenderPipeline pipeline$iv = ClientRenderPipelines.quads(false);'''),
+        ('''                int r$iv = landingColor.r();
+                int g$iv = landingColor.g();
+                int b$iv = landingColor.b();''',
+         '''                int r$iv2 = landingColor.r();
+                int g$iv2 = landingColor.g();
+                int b$iv2 = landingColor.b();'''),
+        ('''INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv, g$iv, b$iv, a$iv));''',
+         '''INSTANCE.drawBlockSurface($this$drawLandingHighlights_u24lambda_u240, pose, minX, minY, minZ, minX + 1.0, minY + 1.0, minZ + 1.0, new Color4b(r$iv2, g$iv2, b$iv2, a$iv));'''),
+
     ],
     "ModuleAntiVanish.java": [
         ("this.debugLeaks.computeIfAbsent(leak.id(), n -> new TreeMap()).merge(leak.type(), 1, Integer::sum);",
@@ -494,6 +510,13 @@ FILE_FIXUPS = {
          '        String[] fields = new String[]{"id", "username", "global_name", "avatar"};\n        int n = fields.length;\n        for (int i = 0; i < n; ++i) {\n            String string = fields[i];'),
         ('if (jsonObject.has("avatar_decoration_data") && jsonObject.get("avatar_decoration_data").isJsonObject() && (object = AsleraDiscordProfile.text(jsonObject.getAsJsonObject("avatar_decoration_data"), "asset")) != null) {\n            jsonObject2.addProperty("decoration", (String)object);\n        }\n',
          'if (jsonObject.has("avatar_decoration_data") && jsonObject.get("avatar_decoration_data").isJsonObject() ) {\n            String decoration = AsleraDiscordProfile.text(jsonObject.getAsJsonObject("avatar_decoration_data"), "asset");\n            if (decoration != null) {\n                jsonObject2.addProperty("decoration", decoration);\n            }\n        }\n'),
+        ('''object = new JsonArray();
+                object.add("identify");
+                jsonObject.add("scopes", (JsonElement)object);''',
+         '''JsonArray jsonArray = new JsonArray();
+                jsonArray.add("identify");
+                jsonObject.add("scopes", jsonArray);'''),
+
     ],
     "AsleraEyeMark.java": [
         ('        VertexConsumer vertexConsumer;\n',
@@ -506,6 +529,18 @@ FILE_FIXUPS = {
          'if (d < 0.58) {\n                    double phase = d / 0.58;\n                    double d3 = 0.82 + 0.18 * Math.sin(d2 * 29.0 + Math.sin(d2 * 7.0) * 2.5) * Math.sin(d2 * 11.0 + phase * 9.0);\n                    n7 = AsleraEyeMark.mix(n3, n2, Math.pow(phase, 2.0));\n                    n7 = AsleraEyeMark.scale(n7, d3);\n                    n7 = AsleraEyeMark.mix(n7, AsleraEyeMark.towardsWhite(n, 0.45), Math.exp(-Math.pow((phase - 0.3) / 0.08, 2.0)) * 0.7);\n                    n7 = AsleraEyeMark.mix(n7, 393740, AsleraEyeMark.smooth01((phase - 0.84) / 0.16) * 0.85);\n                } else {\n                    phase = (d - 0.58) / 2.561592653589793;\n                    n7 = AsleraEyeMark.mix(n4, n, Math.exp(-phase * 9.0) * 0.45);\n                    n7 = AsleraEyeMark.mix(n7, n6, AsleraEyeMark.smooth01((phase - 0.35) / 0.65) * 0.75);\n                    float f = this.veins[i * 512 + j];\n                    if (f > 0.0f) {\n                        n7 = AsleraEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * phase) * AsleraEyeMark.smooth01(phase / 0.18));\n                    }\n                }\n                bufferedImage.setRGB(j, i, 0xFF000000 | n7);\n'),
         ('try (MeshBuildScope meshBuildScope = worldRenderEnvironment.start(this.addQuads, Map.of(), Map.of());){\n            double d13;\n            vertexConsumer = meshBuildScope.getConsumer();\n',
          'try (MeshBuildScope meshBuildScopeQuads = worldRenderEnvironment.start(this.addQuads, Map.of(), Map.of());){\n            double d13;\n            vertexConsumer = meshBuildScopeQuads.getConsumer();\n'),
+        ('''if (d < 0.58) {
+                    double phase = d / 0.58;''',
+         '''double phase = d < 0.58 ? d / 0.58 : (d - 0.58) / 2.561592653589793;
+                if (d < 0.58) {'''),
+        ('''                } else {
+                    phase = (d - 0.58) / 2.561592653589793;
+                    n7 = AsleraEyeMark.mix(n4, n, Math.exp(-phase * 9.0) * 0.45);''',
+         '''                } else {
+                    n7 = AsleraEyeMark.mix(n4, n, Math.exp(-phase * 9.0) * 0.45);'''),
+        ('''worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());''',
+         '''worldRenderEnvironment.start(this.addSprites, Map.of("Sampler0", (AbstractTexture)this.glowTexture), Map.of());'''),
+
     ],
     "ModuleGlassHud.java": [
         ('        int n4;\n        Object object2;\n        boolean bl2 = this.showTags.get();\n        for (Object object2 : ModuleManager.INSTANCE) {\n            String string;\n            if (object2 == this) continue;\n            n4 = ((ToggleableValueGroup)object2).getEnabled() && !((ClientModule)object2).getHidden() ? 1 : 0;\n            Row row3 = this.rows.get(object2);\n            if (row3 == null) {\n                if (n4 == 0) continue;\n                row3 = new Row();\n                this.rows.put((ClientModule)object2, row3);\n            }\n            float f3 = n4 != 0 ? 1.0f : 0.0f;\n            row3.show = row3.show + (f3 - row3.show) * Math.min(1.0f, f2 * (n4 != 0 ? 11.0f : 13.0f));\n            if (Math.abs(f3 - row3.show) < 0.002f) {\n                row3.show = f3;\n            }\n            String string2 = ((Value)object2).getName();\n            String string3 = string = bl2 ? ((ClientModule)object2).getTag() : null;\n            if (string2.equals(row3.name) && Objects.equals(string, row3.tag) && row3.widthScale == n2 * 31 + n) continue;\n            row3.name = string2;\n            row3.tag = string;\n            row3.width = Math.round((float)font.width((FormattedText)ModuleGlassHud.label(string2, string, style)) * f);\n            row3.widthScale = n2 * 31 + n;\n        }\n        Iterator<Object> iterator2 = this.rows.entrySet().iterator();\n        while (iterator2.hasNext()) {\n            object2 = (Map.Entry)iterator2.next();\n            if (!(((Row)object2.getValue()).show <= 0.0f) || ((ClientModule)object2.getKey()).getEnabled()) continue;\n            iterator2.remove();\n        }\n        object2 = new ArrayList<Row>(this.rows.values());\n        object2.sort((row, row2) -> row2.width != row.width ? Integer.compare(row2.width, row.width) : row.name.compareTo(row2.name));',
@@ -532,6 +567,9 @@ FILE_FIXUPS = {
          '        blendUniform = ClientUniformDefine.createRingBuffer(ClientUniformDefine.BLEND);\n'),
         ('try (RenderPass pass = RenderPassExtensionsKt.createRenderPass$default(mainTarget, ModuleMotionBlur::worldRenderHandler$lambda$0$1, null, null, false, 14, null)) {\n',
          'try (RenderPass pass = RenderPassExtensionsKt.createRenderPass(mainTarget, ModuleMotionBlur::worldRenderHandler$lambda$0$1)) {\n'),
+        ('''blendUniform = ClientUniformDefine.createRingBuffer(ClientUniformDefine.BLEND);''',
+         '''blendUniform = ClientUniformDefine.BLEND.createRingBuffer();'''),
+
     ],
     "AsleraLyrics.java": [
         ('double d7 = 0.0;\n        for (Object object2 : arrayList) {\n            double d8 = 0.0;\n            for (n3 = object2[0]; n3 < object2[1]; ++n3) {\n                d8 += placement.glyphWidths[n3] + (n3 > object2[0] ? 0.32 : 0.0);\n            }\n            d7 = Math.max(d7, d8);\n',
@@ -556,6 +594,20 @@ FILE_FIXUPS = {
          'String text = string2.substring(n).strip();\n            Iterator<Long> stampIterator = arrayList2.iterator();\n            while (stampIterator.hasNext()) {\n                long l = (Long)stampIterator.next();\n                arrayList.add(new Stamp(l, text));\n'),
         ('object = new ArrayList();\n            for (String string4 : string3.split("\\\\s+")) {\n                if (string4.isBlank()) continue;\n                object.add(string4);\n            }\n            if (object.isEmpty() || l2 <= l) continue;\n            arrayList3.add(new Line(l, l2, (List<String>)object));\n',
          'ArrayList<String> words = new ArrayList<String>();\n            for (String string4 : string3.split("\\\\s+")) {\n                if (string4.isBlank()) continue;\n                words.add(string4);\n            }\n            if (words.isEmpty() || l2 <= l) continue;\n            arrayList3.add(new Line(l, l2, (List<String>)words));\n'),
+        ('''if (placement.sky) {
+                    meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());''',
+         '''if (placement.sky) {
+                    meshBuildScope = worldRenderEnvironment.start(renderPipeline2, Map.of("Sampler0", (AbstractTexture)placement.textures[i]), Map.of());'''),
+        ('''meshBuildScope = worldRenderEnvironment.start(renderPipeline2, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)((Object)placement.textures[i])), Map.of());''',
+         '''meshBuildScope = worldRenderEnvironment.start(renderPipeline2, Map.of("Sampler0", (AbstractTexture)placement.textures[i]), Map.of());'''),
+        ('''import java.util.Locale;''',
+         '''import java.util.Locale;
+import java.util.Set;'''),
+        ('''if (!(jsonElement != null && jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("result") && jsonElement.getAsJsonObject().get("result").isJsonObject())) {''',
+         '''if (!(fetched != null && fetched.isJsonObject() && fetched.getAsJsonObject().has("result") && fetched.getAsJsonObject().get("result").isJsonObject())) {'''),
+        ('''JsonObject jsonObject = jsonElement.getAsJsonObject().getAsJsonObject("result");''',
+         '''JsonObject jsonObject = fetched.getAsJsonObject().getAsJsonObject("result");'''),
+
     ],
     "AsleraFocusModule.java": [
         ('(Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)dynamicTexture)',
@@ -568,6 +620,15 @@ FILE_FIXUPS = {
          '            try {\n                Color4b saved = (Color4b)value.getInner$net_ccbluex_liquidbounce();\n                this.savedColors.put(value, saved);\n                AsleraFocusModule.setInner(value, new Color4b(255, 255, 255, saved.a()));\n            }\n            catch (Throwable throwable) {\n                // empty catch block\n            }\n            if (!(value instanceof ValueGroup)) continue;\n            this.whitenColors(((ValueGroup)value).getContainedValues());\n'),
         ('private static void setInner(Object object, Color4b color4b) {\n        try {\n            ((Value)object).setInner$net_ccbluex_liquidbounce(color4b);\n',
          'private static void setInner(Value<?> value, Color4b color4b) {\n        try {\n            value.setInner$net_ccbluex_liquidbounce(color4b);\n'),
+        ('''ClientboundEntityEventPacket clientboundEntityEventPacket = (ClientboundEntityEventPacket)packetEvent.getPacket();''',
+         '''clientboundEntityEventPacket = (ClientboundEntityEventPacket)packetEvent.getPacket();'''),
+        ('''AsleraFocusModule.setInner(entry.getKey(), entry.getValue());''',
+         '''AsleraFocusModule.setInner((Value<?>)entry.getKey(), entry.getValue());'''),
+        ('''Color4b saved = (Color4b)value.getInner$net_ccbluex_liquidbounce();''',
+         '''Color4b saved = (Color4b)value.getInner$net_blacklist_blacklist();'''),
+        ('''value.setInner$net_ccbluex_liquidbounce(color4b);''',
+         '''value.setInner$net_blacklist_blacklist(color4b);'''),
+
     ],
     "ModuleCircleStrafe.java": [
         ('if ((d = ModuleCircleStrafe.horizontalDistance((LocalPlayer)(directionalInput = minecraft.player), livingEntity)) > 3.6) {\n            this.closingIn = true;\n        } else if (d < 3.0) {\n            this.closingIn = false;\n        }\n        boolean bl2 = bl = directionalInput.getAttackStrengthScale(0.0f) >= 0.85f;\n',
@@ -580,6 +641,10 @@ FILE_FIXUPS = {
     "ModuleOpsec.java": [
         ('jsonObject = object.deepCopy();\n',
          'jsonObject = ((JsonElement)object).deepCopy();\n'),
+        ('''import com.google.gson.JsonObject;''',
+         '''import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;'''),
+
     ],
 }
 
