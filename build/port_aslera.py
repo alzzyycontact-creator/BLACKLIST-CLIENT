@@ -537,6 +537,9 @@ FILE_FIXUPS = {
          'try (MeshBuildScope meshBuildScope = worldRenderEnvironment.start(renderPipeline, Map.of("Sampler0", dynamicTexture), Map.of());){'),
         ('private static void flushGlow(WorldRenderEnvironment worldRenderEnvironment, List<Quad> list2, List<Sprite> list3) {\n        Object object;\n',
          'private static void flushGlow(WorldRenderEnvironment worldRenderEnvironment, List<Quad> list2, List<Sprite> list3) {\n        MeshBuildScope object;\n'),
+        ('''list4.add(new Sprite((Vec3)object22, (float)(2.3 * d3), AsleraAura.light((int)(28.0f * f), n)));''',
+         '''list4.add(new Sprite((Vec3)centrePos, (float)(2.3 * d3), AsleraAura.light((int)(28.0f * f), n)));'''),
+
     ],
     "ModuleSpotify.java": [
         ("""                this.helper = object = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", path.toString(), "-ParentPid", Long.toString(ProcessHandle.current().pid()), "-CoverFile", this.coverFile.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start();""",
