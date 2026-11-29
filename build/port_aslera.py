@@ -213,6 +213,10 @@ FILE_FIXUPS = {
             throwable = bl3x;
             throw bl3x;
         }"""),
+        ('                    RenderShortcutsKt.drawSquareTexture$default(environment, (AbstractTexture)INSTANCE.getGhostOrbitTexture(), size, INSTANCE.getGhostOrbitColor().alpha(alpha).argb(), AnchorPoint.CENTER, false, 16, null);',
+         '                    RenderShortcutsKt.drawSquareTexture(environment, (AbstractTexture)INSTANCE.getGhostOrbitTexture(), size, INSTANCE.getGhostOrbitColor().alpha(alpha).argb(), AnchorPoint.CENTER, false);'),
+        ('            RenderShortcutsKt.drawSquareTexture$default(environment, (AbstractTexture)this.getGhostOrbitTexture(), size, color.argb(), AnchorPoint.CENTER, false, 16, null);',
+         '            RenderShortcutsKt.drawSquareTexture(environment, (AbstractTexture)this.getGhostOrbitTexture(), size, color.argb(), AnchorPoint.CENTER, false);'),
     ],
     "ModuleAntiVanish.java": [
         ("this.debugLeaks.computeIfAbsent(leak.id(), n -> new TreeMap()).merge(leak.type(), 1, Integer::sum);",
@@ -227,6 +231,10 @@ FILE_FIXUPS = {
                 suggestionList.add((String)entry.text());
             }
             this.completions.add(suggestionList);"""),
+        ('        Object object2 = clientPacketListener.getOnlinePlayers().iterator();\n',
+         ''),
+        ('        while (object2.hasNext()) {\n            object = (PlayerInfo)object2.next();\n            String object3 = object.getProfile().name();\n            this.uuidNames.put(object.getProfile().id(), object3);',
+         '        Iterator<PlayerInfo> playerInfoIterator = clientPacketListener.getOnlinePlayers().iterator();\n        while (playerInfoIterator.hasNext()) {\n            PlayerInfo playerInfo = playerInfoIterator.next();\n            String object3 = playerInfo.getProfile().name();\n            this.uuidNames.put(playerInfo.getProfile().id(), object3);'),
     ],
     "ModuleBaseTool.java": [
         ("""                    object = levelChunkSectionArray[n3];
@@ -257,6 +265,13 @@ FILE_FIXUPS = {
                 this.found.put(chunkPos.pack(), new Found(chunkPos.x(), chunkPos.z(), ground, List.copyOf(arrayList), List.copyOf(arrayList2), List.copyOf(arrayList3)));"""),
         ("                found2 = vec32.scale(2.0);",
          "                Vec3 tracerTarget = vec32.scale(2.0);"),
+        ("""                int n;
+                Found found2;
+                int n2;""",
+         """                int n;
+                int n2;"""),
+        ('(Vec3)(n != 0 ? found2 : null)',
+         '(Vec3)(n != 0 ? tracerTarget : null)'),
     ],
     "ModuleShieldBreaker.java": [
         ("import net.minecraft.client.multiplayer.MultiPlayerGameMode;",
@@ -384,12 +399,26 @@ FILE_FIXUPS = {
                 Vec3 vec311 = wingPlane.at((double)(object3[0] + (vec39[0] - object3[0]) * 0.9), (double)(object3[1] + (vec39[1] - object3[1]) * 0.9));""",
          """                Vec3 vec310 = wingPlane.at((double)(centre[0] + (tipPoint[0] - centre[0]) * 0.3), (double)(centre[1] + (tipPoint[1] - centre[1]) * 0.3));
                 Vec3 vec311 = wingPlane.at((double)(centre[0] + (tipPoint[0] - centre[0]) * 0.9), (double)(centre[1] + (tipPoint[1] - centre[1]) * 0.9));"""),
+        ('        Object object;\n        AsleraAura.ensurePipelines();',
+         '        MeshBuildScope object;\n        AsleraAura.ensurePipelines();'),
+        ('        if ((object = AsleraAura.glowTexture()) != null && !list4.isEmpty()) {\n            AsleraAura.drawSprites(worldRenderEnvironment, spritePipeline, (DynamicTexture)object, list4);',
+         '        DynamicTexture glowTexture2 = AsleraAura.glowTexture();\n        if (glowTexture2 != null && !list4.isEmpty()) {\n            AsleraAura.drawSprites(worldRenderEnvironment, spritePipeline, glowTexture2, list4);'),
+        ('        if ((object = AsleraAura.softGlowTexture()) != null && !list3.isEmpty()) {\n            AsleraAura.drawSprites(worldRenderEnvironment, glowSpritePipeline, (DynamicTexture)object, list3);',
+         '        DynamicTexture softGlowTexture2 = AsleraAura.softGlowTexture();\n        if (softGlowTexture2 != null && !list3.isEmpty()) {\n            AsleraAura.drawSprites(worldRenderEnvironment, glowSpritePipeline, softGlowTexture2, list3);'),
+        ('                    if (j == 0 || j == ((Vec3)object).length - 1) continue;',
+         '                    if (j == 0 || j == tips.length - 1) continue;'),
+        ('                    arrayList3.add(object22.add(vec310.subtract((Vec3)object22).scale(0.62)));',
+         '                    arrayList3.add(centrePos.add(vec310.subtract(centrePos).scale(0.62)));'),
+        ('try (MeshBuildScope meshBuildScope = worldRenderEnvironment.start(renderPipeline, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)dynamicTexture), Map.of());){',
+         'try (MeshBuildScope meshBuildScope = worldRenderEnvironment.start(renderPipeline, Map.of("Sampler0", dynamicTexture), Map.of());){'),
     ],
     "ModuleSpotify.java": [
         ("""                this.helper = object = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", path.toString(), "-ParentPid", Long.toString(ProcessHandle.current().pid()), "-CoverFile", this.coverFile.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start();""",
          """                this.helper = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", path.toString(), "-ParentPid", Long.toString(ProcessHandle.current().pid()), "-CoverFile", this.coverFile.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start();"""),
         ("                try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(((Process)object).getInputStream(), StandardCharsets.UTF_8));){",
          "                try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(this.helper.getInputStream(), StandardCharsets.UTF_8));){"),
+        ('                object = Files.createTempDirectory("aslera-spotify", new FileAttribute[0]);\n                object.toFile().deleteOnExit();\n                this.coverFile = object.resolve("cover.png");',
+         '                Path tempDir = Files.createTempDirectory("aslera-spotify", new FileAttribute[0]);\n                tempDir.toFile().deleteOnExit();\n                this.coverFile = tempDir.resolve("cover.png");'),
     ],
     "ModuleAutoPearl.java": [
         ("""        Minecraft minecraft;
@@ -415,35 +444,56 @@ FILE_FIXUPS = {
          '            List<String> managed = new ArrayList<String>();\n            if (Files.isRegularFile(path3, new LinkOption[0])) {\n                JsonObject managedCfg = JsonParser.parseString((String)Files.readString(path3, StandardCharsets.UTF_8)).getAsJsonObject();\n                if (managedCfg.has("managed")) {\n                    for (String string22 : managedCfg.getAsJsonArray("managed")) {\n                        managed.add(string22.getAsString());\n                    }\n                }\n            }\n            List<String> current = new ArrayList<String>(arrayList);\n            current.removeAll(managed);\n            int n = Runtime.version().feature();\n            string22 = System.getProperty("os.arch", "");\n            long l2 = AsleraOptimizer.totalRamMb();\n            List<String> list2 = AsleraOptimizer.chooseFlags(n, string22, l, l2, current);\n            ArrayList<String> arrayList2 = new ArrayList<String>(current);'),
         ('            if (!arrayList2.equals(arrayList)) {\n                jsonArray = new JsonArray();\n                for (String object : arrayList2) {\n                    jsonArray.add(object);\n                }\n                jsonObject3.add("jvmArgs", (JsonElement)jsonArray);\n                AsleraOptimizer.writeAtomically(path2, GSON.toJson((JsonElement)jsonObject2));\n            }\n            jsonArray = new JsonObject();\n            JsonArray jsonArray2 = new JsonArray();\n            for (String string : list2) {\n                jsonArray2.add(string);\n            }\n            jsonArray.add("managed", (JsonElement)jsonArray2);\n            AsleraOptimizer.writeAtomically(path3, GSON.toJson((JsonElement)jsonArray));',
          '            if (!arrayList2.equals(arrayList)) {\n                JsonArray jvmArgsJson = new JsonArray();\n                for (String flag : arrayList2) {\n                    jvmArgsJson.add(flag);\n                }\n                jsonObject3.add("jvmArgs", (JsonElement)jvmArgsJson);\n                AsleraOptimizer.writeAtomically(path2, GSON.toJson((JsonElement)jsonObject2));\n            }\n            JsonObject managedJson = new JsonObject();\n            JsonArray jsonArray2 = new JsonArray();\n            for (String string : list2) {\n                jsonArray2.add(string);\n            }\n            managedJson.add("managed", (JsonElement)jsonArray2);\n            AsleraOptimizer.writeAtomically(path3, GSON.toJson((JsonElement)managedJson));'),
+        ('            List<String> managed = new ArrayList<String>();\n            if (Files.isRegularFile(path3, new LinkOption[0])) {\n                JsonObject managedCfg = JsonParser.parseString((String)Files.readString(path3, StandardCharsets.UTF_8)).getAsJsonObject();\n                if (managedCfg.has("managed")) {\n                    for (String string22 : managedCfg.getAsJsonArray("managed")) {\n                        managed.add(string22.getAsString());\n                    }\n                }\n            }\n            List<String> current = new ArrayList<String>(arrayList);\n            current.removeAll(managed);\n            int n = Runtime.version().feature();\n            string22 = System.getProperty("os.arch", "");\n            long l2 = AsleraOptimizer.totalRamMb();\n            List<String> list2 = AsleraOptimizer.chooseFlags(n, string22, l, l2, current);\n            ArrayList<String> arrayList2 = new ArrayList<String>(current);',
+         '            List<String> managed = new ArrayList<String>();\n            if (Files.isRegularFile(path3, new LinkOption[0])) {\n                JsonObject managedCfg = JsonParser.parseString((String)Files.readString(path3, StandardCharsets.UTF_8)).getAsJsonObject();\n                if (managedCfg.has("managed")) {\n                    for (JsonElement managedEntry : managedCfg.getAsJsonArray("managed")) {\n                        managed.add(managedEntry.getAsString());\n                    }\n                }\n            }\n            List<String> current = new ArrayList<String>(arrayList);\n            current.removeAll(managed);\n            int javaFeature = Runtime.version().feature();\n            String arch = System.getProperty("os.arch", "");\n            long ramMb = AsleraOptimizer.totalRamMb();\n            List<String> list2 = AsleraOptimizer.chooseFlags(javaFeature, arch, l, ramMb, current);\n            ArrayList<String> arrayList2 = new ArrayList<String>(current);'),
     ],
-    "BlacklistDiscordProfile.java": [
-        ("""        Set<String> set3 = set2 = BlacklistDiscordProfile.tokens().has(string) ? BlacklistDiscordProfile.text(BlacklistDiscordProfile.tokens(), string) : null;
+    "AsleraDiscordProfile.java": [
+        ("""        Set<String> set3 = set2 = AsleraDiscordProfile.tokens().has(string) ? AsleraDiscordProfile.text(AsleraDiscordProfile.tokens(), string) : null;
         if (set2 == null) {
             return;
         }
-        Thread thread = new Thread(() -> BlacklistDiscordProfile.take(BlacklistDiscordProfile.post("/discord/refresh", "refresh_token", set2), false), "Blacklist Discord Refresh");""",
-         """        String token = BlacklistDiscordProfile.tokens().has(string) ? BlacklistDiscordProfile.text(BlacklistDiscordProfile.tokens(), string) : null;
+        Thread thread = new Thread(() -> AsleraDiscordProfile.take(AsleraDiscordProfile.post("/discord/refresh", "refresh_token", set2), false), "Aslera Discord Refresh");""",
+         """        String token = AsleraDiscordProfile.tokens().has(string) ? AsleraDiscordProfile.text(AsleraDiscordProfile.tokens(), string) : null;
         if (token == null) {
             return;
         }
-        Thread thread = new Thread(() -> BlacklistDiscordProfile.take(BlacklistDiscordProfile.post("/discord/refresh", "refresh_token", token), false), "Blacklist Discord Refresh");"""),
-        ("""        object = BlacklistDiscordProfile.text(jsonObject, "code");
+        Thread thread = new Thread(() -> AsleraDiscordProfile.take(AsleraDiscordProfile.post("/discord/refresh", "refresh_token", token), false), "Aslera Discord Refresh");"""),
+        ("""        object = AsleraDiscordProfile.text(jsonObject, "code");
         if (object == null) {
             throw new IOException("AUTHORIZE gave no code");
         }
         return object;""",
-         """        String code = BlacklistDiscordProfile.text(jsonObject, "code");
+         """        String code = AsleraDiscordProfile.text(jsonObject, "code");
         if (code == null) {
             throw new IOException("AUTHORIZE gave no code");
         }
         return code;"""),
+        ('        Object object = new String[]{"id", "username", "global_name", "avatar"};\n        int n = ((String[])object).length;\n        for (int i = 0; i < n; ++i) {\n            String string = object[i];',
+         '        String[] fields = new String[]{"id", "username", "global_name", "avatar"};\n        int n = fields.length;\n        for (int i = 0; i < n; ++i) {\n            String string = fields[i];'),
     ],
-    "ModuleBaseTool.java": [
-        ("""                int n;
-                Found found2;
-                int n2;""",
-         """                int n;
-                int n2;"""),
+    "AsleraEyeMark.java": [
+        ('        VertexConsumer vertexConsumer;\n',
+         '        VertexConsumer vertexConsumer;\n        MeshBuildScope meshBuildScope;\n'),
+        ('(Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture)',
+         'Map.of("Sampler0", this.glowTexture)'),
+        ('(Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.eyeTexture)',
+         'Map.of("Sampler0", this.eyeTexture)'),
+    ],
+    "ModuleGlassHud.java": [
+        ('        int n4;\n        Object object2;\n        boolean bl2 = this.showTags.get();\n        for (Object object2 : ModuleManager.INSTANCE) {\n            String string;\n            if (object2 == this) continue;\n            n4 = ((ToggleableValueGroup)object2).getEnabled() && !((ClientModule)object2).getHidden() ? 1 : 0;\n            Row row3 = this.rows.get(object2);\n            if (row3 == null) {\n                if (n4 == 0) continue;\n                row3 = new Row();\n                this.rows.put((ClientModule)object2, row3);\n            }\n            float f3 = n4 != 0 ? 1.0f : 0.0f;\n            row3.show = row3.show + (f3 - row3.show) * Math.min(1.0f, f2 * (n4 != 0 ? 11.0f : 13.0f));\n            if (Math.abs(f3 - row3.show) < 0.002f) {\n                row3.show = f3;\n            }\n            String string2 = ((Value)object2).getName();\n            String string3 = string = bl2 ? ((ClientModule)object2).getTag() : null;\n            if (string2.equals(row3.name) && Objects.equals(string, row3.tag) && row3.widthScale == n2 * 31 + n) continue;\n            row3.name = string2;\n            row3.tag = string;\n            row3.width = Math.round((float)font.width((FormattedText)ModuleGlassHud.label(string2, string, style)) * f);\n            row3.widthScale = n2 * 31 + n;\n        }\n        Iterator<Object> iterator2 = this.rows.entrySet().iterator();\n        while (iterator2.hasNext()) {\n            object2 = (Map.Entry)iterator2.next();\n            if (!(((Row)object2.getValue()).show <= 0.0f) || ((ClientModule)object2.getKey()).getEnabled()) continue;\n            iterator2.remove();\n        }\n        object2 = new ArrayList<Row>(this.rows.values());\n        object2.sort((row, row2) -> row2.width != row.width ? Integer.compare(row2.width, row.width) : row.name.compareTo(row2.name));',
+         '        int n4;\n        boolean bl2 = this.showTags.get();\n        for (ClientModule module : ModuleManager.INSTANCE) {\n            String string;\n            if (module == this) continue;\n            n4 = module.getEnabled() && !module.getHidden() ? 1 : 0;\n            Row row3 = this.rows.get(module);\n            if (row3 == null) {\n                if (n4 == 0) continue;\n                row3 = new Row();\n                this.rows.put(module, row3);\n            }\n            float f3 = n4 != 0 ? 1.0f : 0.0f;\n            row3.show = row3.show + (f3 - row3.show) * Math.min(1.0f, f2 * (n4 != 0 ? 11.0f : 13.0f));\n            if (Math.abs(f3 - row3.show) < 0.002f) {\n                row3.show = f3;\n            }\n            String string2 = module.getName();\n            String string3 = string = bl2 ? module.getTag() : null;\n            if (string2.equals(row3.name) && Objects.equals(string, row3.tag) && row3.widthScale == n2 * 31 + n) continue;\n            row3.name = string2;\n            row3.tag = string;\n            row3.width = Math.round((float)font.width((FormattedText)ModuleGlassHud.label(string2, string, style)) * f);\n            row3.widthScale = n2 * 31 + n;\n        }\n        Iterator<Map.Entry<ClientModule, Row>> iterator2 = this.rows.entrySet().iterator();\n        while (iterator2.hasNext()) {\n            Map.Entry<ClientModule, Row> entry2 = iterator2.next();\n            if (!(entry2.getValue().show <= 0.0f) || entry2.getKey().getEnabled()) continue;\n            iterator2.remove();\n        }\n        ArrayList<Row> sortedRows = new ArrayList<Row>(this.rows.values());\n        sortedRows.sort((row, row2) -> row2.width != row.width ? Integer.compare(row2.width, row.width) : row.name.compareTo(row2.name));'),
+        ('        Iterator iterator3 = object2.iterator();',
+         '        Iterator<Row> iterator3 = sortedRows.iterator();'),
+    ],
+    "ModuleMotionBlur.java": [
+        ('        super("MotionBlur", ModuleCategories.RENDER, 0, null, false, false, false, false, null, false, 1020, null);',
+         '        super("MotionBlur", ModuleCategories.RENDER, 0, null, false, false, false, false, null, false);'),
+        ('        Object object = new KProperty[]{new PropertyReference1Impl(ModuleMotionBlur.class, "strength", "getStrength()F", 0)};',
+         '        KProperty[] object = new KProperty[]{new PropertyReference1Impl(ModuleMotionBlur.class, "strength", "getStrength()F", 0)};'),
+        ('        object = INSTANCE;\n        Consumer<Event> handler$iv = ModuleMotionBlur::worldChangeHandler$lambda$0;\n        short priority$iv = 0;\n        boolean $i$f$handler = false;\n        worldChangeHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldChangeEvent.class, priority$iv, handler$iv);\n        $this$handler_u24default$iv = INSTANCE;\n        handler$iv = ModuleMotionBlur::worldRenderHandler$lambda$0;\n        priority$iv = 0;\n        $i$f$handler = false;\n        worldRenderHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldRenderEvent.class, priority$iv, handler$iv);',
+         '        $this$handler_u24default$iv = INSTANCE;\n        Consumer<WorldChangeEvent> worldChangeConsumer = ModuleMotionBlur::worldChangeHandler$lambda$0;\n        worldChangeHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldChangeEvent.class, (short)0, worldChangeConsumer);\n        $this$handler_u24default$iv = INSTANCE;\n        Consumer<WorldRenderEvent> renderConsumer = ModuleMotionBlur::worldRenderHandler$lambda$0;\n        worldRenderHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldRenderEvent.class, (short)0, renderConsumer);'),
+        ('        INSTANCE.blit(mainTarget, current);\n        if (historyValid) {\n            boolean read$iv$iv = false;\n            AutoCloseable $this$mapBuffer$iv$iv;\n            Object object;\n            blendUniform.rotate();\n            GpuBufferSlice it = object = blendUniform.currentBuffer().slice();\n            boolean bl = false;\n            Intrinsics.checkNotNull((Object)it);\n            GpuBufferSlice $this$writeStd140$iv = it;\n            boolean $i$f$writeStd140 = false;\n            GpuBufferSlice gpuBufferSlice = $this$writeStd140$iv;\n            boolean bl2 = false;\n            boolean write$iv$iv = true;\n            boolean $i$f$mapBuffer = false;\n            GpuBufferSlice.MappedView mappedView = $this$mapBuffer$iv$iv.map((boolean)read$iv$iv, write$iv$iv);\n            Intrinsics.checkNotNullExpressionValue((Object)mappedView, (String)"map(...)");\n            $this$mapBuffer$iv$iv = (AutoCloseable)mappedView;\n            Throwable throwable = null;\n            try {\n                GpuBufferSlice.MappedView it$iv = (GpuBufferSlice.MappedView)$this$mapBuffer$iv$iv;\n                boolean bl3 = false;\n                ByteBuffer byteBuffer = it$iv.data();\n                Intrinsics.checkNotNullExpressionValue((Object)byteBuffer, (String)"data(...)");\n                ByteBuffer $this$writeStd140$iv$iv = byteBuffer;\n                boolean $i$f$writeStd1402 = false;\n                Std140Builder $this$worldRenderHandler_u24lambda_u240_u240_u240 = Std140Builder.intoBuffer((ByteBuffer)$this$writeStd140$iv$iv);\n                boolean bl4 = false;\n                $this$worldRenderHandler_u24lambda_u240_u240_u240.putVec4(INSTANCE.getStrength(), 0.0f, 0.0f, 0.0f);\n                GpuBufferSlice gpuBufferSlice2 = $this$writeStd140$iv;\n            }\n            catch (Throwable throwable2) {\n                throwable = throwable2;\n                throw throwable2;\n            }\n            finally {\n                AutoCloseableKt.closeFinally((AutoCloseable)$this$mapBuffer$iv$iv, (Throwable)throwable);\n            }\n            GpuBufferSlice gpuBufferSlice3 = object;\n            Intrinsics.checkNotNullExpressionValue((Object)gpuBufferSlice3, (String)"also(...)");\n            GpuBufferSlice uniform = gpuBufferSlice3;\n            AutoCloseable autoCloseable = (AutoCloseable)RenderPassExtensionsKt.createRenderPass$default(mainTarget, ModuleMotionBlur::worldRenderHandler$lambda$0$1, null, null, false, 14, null);\n            object = null;\n            try {\n                RenderPass $this$setPipeline$iv = null;\n                RenderPass pass = (RenderPass)autoCloseable;\n                boolean bl5 = false;\n                $this$writeStd140$iv = pass;\n                RenderPipeline pipeline$iv = ClientRenderPipelines.MotionBlur;\n                boolean $i$f$setPipeline = false;\n                $this$setPipeline$iv.setPipeline(RenderSystem.getCompiledPipeline((RenderPipeline)pipeline$iv));\n                pass.setUniform("texture0", current.getColorTextureView(), sampler);\n                pass.setUniform("history", history.getColorTextureView(), sampler);\n                pass.setUniform(ClientUniformDefine.BLEND.getUboName(), uniform);\n                pass.draw(3, 1, 0, 0);\n                Unit unit = Unit.INSTANCE;\n            }\n            catch (Throwable throwable3) {\n                object = throwable3;\n                throw throwable3;\n            }\n            finally {\n                AutoCloseableKt.closeFinally((AutoCloseable)autoCloseable, (Throwable)object);\n            }\n        }\n        INSTANCE.blit(mainTarget, history);\n        historyValid = true;',
+         '        INSTANCE.blit(mainTarget, current);\n        if (historyValid) {\n            blendUniform.rotate();\n            GpuBufferSlice uniform = blendUniform.currentBuffer().slice();\n            try (GpuBufferSlice.MappedView mappedView = uniform.map(false, true)) {\n                Std140Builder.intoBuffer(mappedView.data()).putVec4(INSTANCE.getStrength(), 0.0f, 0.0f, 0.0f);\n            }\n            try (RenderPass pass = RenderPassExtensionsKt.createRenderPass$default(mainTarget, ModuleMotionBlur::worldRenderHandler$lambda$0$1, null, null, false, 14, null)) {\n                pass.setPipeline(RenderSystem.getCompiledPipeline(ClientRenderPipelines.MotionBlur));\n                pass.setUniform("texture0", current.getColorTextureView(), sampler);\n                pass.setUniform("history", history.getColorTextureView(), sampler);\n                pass.setUniform(ClientUniformDefine.BLEND.getUboName(), uniform);\n                pass.draw(3, 1, 0, 0);\n            }\n        }\n        INSTANCE.blit(mainTarget, history);\n        historyValid = true;'),
     ],
 }
 
@@ -630,6 +680,25 @@ GLOBAL_REGEX_FIXUPS = [
 
 
 def patch_upstream_kt(lb):
+    # fork modules reference Color4b.ASLERA_PURPLE (aliased to LIQUID_BOUNCE in
+    # the fork's Color4b); upstream dropped the alias - restore it so the rebrand
+    # (ASLERA_PURPLE -> BLACKLIST_PURPLE) resolves.
+    color4b = os.path.join(lb, "src", "main", "kotlin", "net", "ccbluex",
+                           "liquidbounce", "render", "engine", "type", "Color4b.kt")
+    with open(color4b, encoding="utf-8") as fh:
+        c_src = fh.read()
+    if "ASLERA_PURPLE" not in c_src:
+        c_src = c_src.replace(
+            "    companion object {\n",
+            "    companion object {\n\n"
+            "        @JvmField\n"
+            "        val ASLERA_PURPLE = LIQUID_BOUNCE\n",
+            1,
+        )
+        with open(color4b, "w", encoding="utf-8") as fh:
+            fh.write(c_src)
+        print("Color4b.kt: + ASLERA_PURPLE alias")
+
     """Re-add fork-only render-pipeline/shader additions that the
     upstream-dup skip removed: ClientRenderPipelines.{Aurora, MotionBlur}
     and ClientShaders.Fragment.MotionBlur (ported modules reference them)."""
