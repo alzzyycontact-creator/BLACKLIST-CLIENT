@@ -1,51 +1,6 @@
-Fetching distribution.
-Downloading https://services.gradle.org/distributions/gradle-9.6.1-bin.zip
-.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
 
-Welcome to Gradle 9.6.1!
-
-Here are the highlights of this release:
- - Improved Configuration Cache hit rates
- - Additional CLI rendering options
- - Important project hierarchy lookup deprecations
-
-For more details see https://docs.gradle.org/9.6.1/release-notes.html
-
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-Configuration on demand is an incubating feature.
-Calculating task graph as no cached configuration is available for tasks: updateKotlinAbi
-> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :buildSrc:pluginDescriptors
-> Task :buildSrc:processResources NO-SOURCE
-> Task :buildSrc:compileKotlin
-> Task :buildSrc:compileJava NO-SOURCE
-> Task :buildSrc:compileGroovy NO-SOURCE
-> Task :buildSrc:classes UP-TO-DATE
-
-> Task :buildSrc:jar
-:jar: No valid plugin descriptors were found in META-INF/gradle-plugins
-
-> Configure project :
-Fabric Loom: 1.17.21
-
-> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :compileKotlin
-
-> Task :compileJava
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
-        catch (Throwable throwable) {
-        ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
-    static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
-    ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
-        try {
-        ^
-3 errors
-
-> Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795960695336.json
+Run `npm audit` for details.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795961717642.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
@@ -54,83 +9,492 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
 > Compilation failed; see the compiler output below.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
-      static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
-      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
-          catch (Throwable throwable) {
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:261: error: method handler in class EventListenerKt cannot be applied to given types;
+          worldChangeHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldChangeEvent.class, priority$iv, handler$iv);
+                                              ^
+    required: EventListener,Class<T>,short,Consumer<T>
+    found:    EventListener,Class<WorldChangeEvent>,short,Consumer<Event>
+    reason: inference variable T has incompatible equality constraints Event,WorldChangeEvent
+    where T is a type-variable:
+      T extends Event declared in method <T>handler(EventListener,Class<T>,short,Consumer<T>)
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:266: error: method handler in class EventListenerKt cannot be applied to given types;
+          worldRenderHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldRenderEvent.class, priority$iv, handler$iv);
+                                              ^
+    required: EventListener,Class<T>,short,Consumer<T>
+    found:    EventListener,Class<WorldRenderEvent>,short,Consumer<Event>
+    reason: inference variable T has incompatible equality constraints Event,WorldRenderEvent
+    where T is a type-variable:
+      T extends Event declared in method <T>handler(EventListener,Class<T>,short,Consumer<T>)
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:251: error: array required, but Object found
+                              object[n2 * 16 + n] = (LevelChunkSection)this.groundTop(levelChunk, chunkPos.getMinBlockX() + n, chunkPos.getMinBlockZ() + n2, mutableBlockPos);
+                                    ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:487: error: array required, but Object found
+              String string = object[i];
+                                    ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:288: error: array required, but Object found
+              for (n3 = object2[0]; n3 < object2[1]; ++n3) {
+                               ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:288: error: array required, but Object found
+              for (n3 = object2[0]; n3 < object2[1]; ++n3) {
+                                                ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:86: error: no suitable constructor found for ClientModule(String,ModuleCategory,int,<null>,boolean,boolean,boolean,boolean,<null>,boolean,int,<null>)
+          super("MotionBlur", ModuleCategories.RENDER, 0, null, false, false, false, false, null, false, 1020, null);
           ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
-          try {
+      constructor ClientModule.ClientModule(String,ModuleCategory,int,BindAction,boolean,boolean,boolean,boolean,List<String>,boolean) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory,int,BindAction,boolean,boolean,boolean,boolean,List<String>) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory,int,BindAction,boolean,boolean,boolean,boolean) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory,int,BindAction,boolean,boolean,boolean) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory,int,BindAction,boolean,boolean) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory,int,BindAction,boolean) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory,int,BindAction) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory,int) is not applicable
+        (actual and formal argument lists differ in length)
+      constructor ClientModule.ClientModule(String,ModuleCategory) is not applicable
+        (actual and formal argument lists differ in length)
+  Note: Recompile with -Xlint:deprecation for details.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:251: error: incompatible types: float cannot be converted to LevelChunkSection
+                              object[n2 * 16 + n] = (LevelChunkSection)this.groundTop(levelChunk, chunkPos.getMinBlockX() + n, chunkPos.getMinBlockZ() + n2, mutableBlockPos);
+                                                                                     ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:91: error: incompatible types: JsonElement cannot be converted to String
+                      for (String string22 : managedCfg.getAsJsonArray("managed")) {
+                                                                      ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:760: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
+          try (MeshBuildScope meshBuildScope = worldRenderEnvironment.start(renderPipeline, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)dynamicTexture), Map.of());){
+                                                                                                                                                               ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:251: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
+          meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
+                                                                                                                                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:282: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
+          meshBuildScope = worldRenderEnvironment.start(this.eyeSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.eyeTexture), Map.of());
+                                                                                                                                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:303: error: incompatible types: Object2ObjectMap<Object,Object> cannot be converted to Map<String,? extends AbstractTexture>
+          meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
+                                                                                                                                            ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleGlassHud.java:245: error: incompatible types: Iterator<Entry<ClientModule,Row>> cannot be converted to Iterator<Object>
+          Iterator<Object> iterator2 = this.rows.entrySet().iterator();
+                                                                    ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:178: error: incompatible types: Object cannot be converted to GpuBufferSlice
+              GpuBufferSlice it = object = blendUniform.currentBuffer().slice();
+                                         ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:210: error: incompatible types: Object cannot be converted to GpuBufferSlice
+              GpuBufferSlice gpuBufferSlice3 = object;
+                                               ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:219: error: incompatible types: RenderPass cannot be converted to GpuBufferSlice
+                  $this$writeStd140$iv = pass;
+                                         ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:248: error: incompatible types: Object cannot be converted to KProperty<Object>[]
+          $$delegatedProperties = object;
+                                  ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:258: error: incompatible types: invalid method reference
+          Consumer<Event> handler$iv = ModuleMotionBlur::worldChangeHandler$lambda$0;
+                                       ^
+      incompatible types: Event cannot be converted to WorldChangeEvent
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:263: error: incompatible types: invalid method reference
+          handler$iv = ModuleMotionBlur::worldRenderHandler$lambda$0;
+                       ^
+      incompatible types: Event cannot be converted to WorldRenderEvent
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:257: error: incompatible types: bad type in conditional expression
+          Set<String> set3 = set2 = BlacklistDiscordProfile.tokens().has(string) ? BlacklistDiscordProfile.text(BlacklistDiscordProfile.tokens(), string) : null;
+                                                                                                               ^
+      String cannot be converted to Set<String>
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:261: error: incompatible types: Set<String> cannot be converted to String
+          Thread thread = new Thread(() -> BlacklistDiscordProfile.take(BlacklistDiscordProfile.post("/discord/refresh", "refresh_token", set2), false), "Blacklist Discord Refresh");
+                                                                                                                                          ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:369: error: incompatible types: Object cannot be converted to String
+          return object;
+                 ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1058: error: cannot find symbol
+          ghostOrbitColor$delegate = INSTANCE.color("GhostColor", Color4b.BLACKLIST_PURPLE);
+                                                                         ^
+    symbol:   variable BLACKLIST_PURPLE
+    location: class Color4b
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1390: error: cannot find symbol
+              $VALUES = orbitPlaneArray = new OrbitPlane[]{OrbitPlane.VERTICAL_XZ, OrbitPlane.VERTICAL_YZ, OrbitPlane.HORIZONTAL};
+                        ^
+    symbol:   variable orbitPlaneArray
+    location: class OrbitPlane
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:353: error: cannot find symbol
+                  found2 = vec32.scale(2.0);
+                  ^
+    symbol:   variable found2
+    location: class ModuleBaseTool
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:359: error: cannot find symbol
+                              ModuleBaseTool.mark(vertexConsumer, matrix4f, vec3, found3.spawners(), this.spawnerColour.get(), (Vec3)(n != 0 ? tracerTarget : null), vec32);
+                                                                                                                                               ^
+    symbol:   variable tracerTarget
+    location: class ModuleBaseTool
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:362: error: cannot find symbol
+                              ModuleBaseTool.mark(vertexConsumer, matrix4f, vec3, found3.shulkers(), this.shulkerColour.get(), (Vec3)(n != 0 ? tracerTarget : null), vec32);
+                                                                                                                                               ^
+    symbol:   variable tracerTarget
+    location: class ModuleBaseTool
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:365: error: cannot find symbol
+                          ModuleBaseTool.mark(vertexConsumer, matrix4f, vec3, found3.chests(), this.chestColour.get(), (Vec3)(n != 0 ? tracerTarget : null), vec32);
+                                                                                                                                       ^
+    symbol:   variable tracerTarget
+    location: class ModuleBaseTool
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:472: error: cannot find symbol
+                      if (j == 0 || j == ((Vec3)object).length - 1) continue;
+                                                       ^
+    symbol:   variable length
+    location: class Vec3
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:251: error: cannot find symbol
+          meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
           ^
-  3 errors
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:253: error: cannot find symbol
+              vertexConsumer = meshBuildScope.getConsumer();
+                               ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:278: error: cannot find symbol
+              if (meshBuildScope != null) {
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:279: error: cannot find symbol
+                  meshBuildScope.close();
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:282: error: cannot find symbol
+          meshBuildScope = worldRenderEnvironment.start(this.eyeSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.eyeTexture), Map.of());
+          ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:284: error: cannot find symbol
+              BlacklistEyeMark.eyeball(meshBuildScope.getConsumer(), matrix4f, vec33, vec36, vec37, vec35, f2);
+                                       ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:287: error: cannot find symbol
+              if (meshBuildScope != null) {
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:288: error: cannot find symbol
+                  meshBuildScope.close();
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:291: error: cannot find symbol
+          meshBuildScope = worldRenderEnvironment.start(this.plainQuads, Map.of(), Map.of());
+          ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:296: error: cannot find symbol
+              BlacklistEyeMark.pupil(meshBuildScope.getConsumer(), matrix4f, vec33, vec36, vec37, vec35, 0.3 * (0.055 + 0.07 * d) * d24, 0.15, (int)(250.0f * f2) << 24 | 0x5020A);
+                                     ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:299: error: cannot find symbol
+              if (meshBuildScope != null) {
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:300: error: cannot find symbol
+                  meshBuildScope.close();
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:303: error: cannot find symbol
+          meshBuildScope = worldRenderEnvironment.start(this.addSprites, (Map<String, ? extends AbstractTexture>)Object2ObjectMaps.singleton((Object)"Sampler0", (Object)this.glowTexture), Map.of());
+          ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:306: error: cannot find symbol
+              BlacklistEyeMark.billboard(meshBuildScope.getConsumer(), worldRenderEnvironment, matrix4f, vec33.add(vec35.scale(0.306)), 0.5f, 0.5f, BlacklistEyeMark.light((int)(110.0 * d * (double)f2), BlacklistEyeMark.towardsWhite(n2, 0.3)));
+                                         ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:309: error: cannot find symbol
+              if (meshBuildScope != null) {
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:310: error: cannot find symbol
+                  meshBuildScope.close();
+                  ^
+    symbol:   variable meshBuildScope
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:497: error: cannot find symbol
+                      var15_14 = d / 0.58;
+                      ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:498: error: cannot find symbol
+                      double d3 = 0.82 + 0.18 * Math.sin(d2 * 29.0 + Math.sin(d2 * 7.0) * 2.5) * Math.sin(d2 * 11.0 + var15_14 * 9.0);
+                                                                                                                      ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:499: error: cannot find symbol
+                      n7 = BlacklistEyeMark.mix(n3, n2, Math.pow(var15_14, 2.0));
+                                                                 ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:501: error: cannot find symbol
+                      n7 = BlacklistEyeMark.mix(n7, BlacklistEyeMark.towardsWhite(n, 0.45), Math.exp(-Math.pow((var15_14 - 0.3) / 0.08, 2.0)) * 0.7);
+                                                                                                                ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:502: error: cannot find symbol
+                      n7 = BlacklistEyeMark.mix(n7, 393740, BlacklistEyeMark.smooth01((var15_14 - 0.84) / 0.16) * 0.85);
+                                                                                       ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:504: error: cannot find symbol
+                      var15_14 = (d - 0.58) / 2.561592653589793;
+                      ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:505: error: cannot find symbol
+                      n7 = BlacklistEyeMark.mix(n4, n, Math.exp(-var15_14 * 9.0) * 0.45);
+                                                                 ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:506: error: cannot find symbol
+                      n7 = BlacklistEyeMark.mix(n7, n6, BlacklistEyeMark.smooth01((var15_14 - 0.35) / 0.65) * 0.75);
+                                                                                   ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:509: error: cannot find symbol
+                          n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * var15_14) * BlacklistEyeMark.smooth01(var15_14 / 0.18));
+                                                                                                       ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistEyeMark.java:509: error: cannot find symbol
+                          n7 = BlacklistEyeMark.mix(n7, n5, (double)Math.min(1.0f, f) * (0.85 - 0.35 * var15_14) * BlacklistEyeMark.smooth01(var15_14 / 0.18));
+                                                                                                                                             ^
+    symbol:   variable var15_14
+    location: class BlacklistEyeMark
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1368: error: classes cannot directly extend java.lang.Enum
+      private static final class OrbitPlane
+                           ^
+  Note: Recompile with -Xlint:unchecked for details.
+  Note: Some input files use or override a deprecated API.
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  Note: Some input files use unchecked or unsafe operations.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:82: error: variable jsonElement32 is already defined in method run()
+                  for (JsonElement jsonElement32 : jsonElement2.getAsJsonArray()) {
+                                   ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:91: error: variable string22 is already defined in method run()
+                      for (String string22 : managedCfg.getAsJsonArray("managed")) {
+                                  ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleGlassHud.java:222: error: variable object2 is already defined in method drawList(GuiGraphicsExtractor,Font,Style,float,int,int,int,float,boolean,List<Runnable>)
+          for (Object object2 : ModuleManager.INSTANCE) {
+                      ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistLyrics.java:286: error: variable object2 is already defined in method place(int,Line,double)
+          for (Object object2 : arrayList) {
+                      ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:523: error: cannot find symbol
+                      RenderShortcutsKt.drawSquareTexture$default(environment, (AbstractTexture)INSTANCE.getGhostOrbitTexture(), size, INSTANCE.getGhostOrbitColor().alpha(alpha).argb(), AnchorPoint.CENTER, false, 16, null);
+                                       ^
+    symbol:   method drawSquareTexture$default(WorldRenderEnvironment,AbstractTexture,float,int,AnchorPoint,boolean,int,<null>)
+    location: class RenderShortcutsKt
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:549: error: cannot find symbol
+              RenderShortcutsKt.drawSquareTexture$default(environment, (AbstractTexture)this.getGhostOrbitTexture(), size, color.argb(), AnchorPoint.CENTER, false, 16, null);
+                               ^
+    symbol:   method drawSquareTexture$default(WorldRenderEnvironment,AbstractTexture,float,int,AnchorPoint,boolean,int,<null>)
+    location: class RenderShortcutsKt
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:685: error: cannot find symbol
+          block10: while (object.hasNext()) {
+                                ^
+    symbol:   method hasNext()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:687: error: cannot find symbol
+              LandingEffect effect = object.next();
+                                           ^
+    symbol:   method next()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:756: error: cannot find symbol
+                  r$iv = $this$iv.r();
+                                 ^
+    symbol:   method r()
+    location: variable $this$iv of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:757: error: cannot find symbol
+                  g$iv = $this$iv.g();
+                                 ^
+    symbol:   method g()
+    location: variable $this$iv of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:758: error: cannot find symbol
+                  b$iv = $this$iv.b();
+                                 ^
+    symbol:   method b()
+    location: variable $this$iv of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1054: error: cannot find symbol
+          auroraEnabled$delegate = ValueGroup.bool$default(INSTANCE, "Aurora", true, null, 4, null);
+                                             ^
+    symbol:   method bool$default(ModuleSpace,String,boolean,<null>,int,<null>)
+    location: class ValueGroup
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1055: error: cannot find symbol
+          fogEnabled$delegate = ValueGroup.bool$default(INSTANCE, "Fog", true, null, 4, null);
+                                          ^
+    symbol:   method bool$default(ModuleSpace,String,boolean,<null>,int,<null>)
+    location: class ValueGroup
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1056: error: cannot find symbol
+          ghostEnabled$delegate = ValueGroup.bool$default(INSTANCE, "Ghost", true, null, 4, null);
+                                            ^
+    symbol:   method bool$default(ModuleSpace,String,boolean,<null>,int,<null>)
+    location: class ValueGroup
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1062: error: cannot find symbol
+          fogStart$delegate = ValueGroup.integer$default((ValueGroup)INSTANCE, "FogStart", 2, new IntRange(0, 16), "blocks", null, 16, null);
+                                        ^
+    symbol:   method integer$default(ValueGroup,String,int,IntRange,String,<null>,int,<null>)
+    location: class ValueGroup
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1063: error: cannot find symbol
+          fogEnd$delegate = ValueGroup.integer$default((ValueGroup)INSTANCE, "FogEnd", 20, new IntRange(8, 64), "blocks", null, 16, null);
+                                      ^
+    symbol:   method integer$default(ValueGroup,String,int,IntRange,String,<null>,int,<null>)
+    location: class ValueGroup
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:205: error: cannot find symbol
+                      if (object == null || object.hasOnlyAir() || !object.getStates().maybeHas(blockState -> this.kind((BlockState)blockState) != 0)) continue;
+                                                  ^
+    symbol:   method hasOnlyAir()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:205: error: cannot find symbol
+                      if (object == null || object.hasOnlyAir() || !object.getStates().maybeHas(blockState -> this.kind((BlockState)blockState) != 0)) continue;
+                                                                          ^
+    symbol:   method getStates()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:210: error: cannot find symbol
+                                  BlockState blockState2 = object.getBlockState(j, n, i);
+                                                                 ^
+    symbol:   method getBlockState(int,int,int)
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpotify.java:178: error: cannot find symbol
+                  object.toFile().deleteOnExit();
+                        ^
+    symbol:   method toFile()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpotify.java:179: error: cannot find symbol
+                  this.coverFile = object.resolve("cover.png");
+                                         ^
+    symbol:   method resolve(String)
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:92: error: cannot find symbol
+                          managed.add(string22.getAsString());
+                                              ^
+    symbol:   method getAsString()
+    location: variable string22 of type String
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:299: error: cannot find symbol
+                  vertexConsumer = object.getConsumer();
+                                         ^
+    symbol:   method getConsumer()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:314: error: cannot find symbol
+                      object.close();
+                            ^
+    symbol:   method close()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:321: error: cannot find symbol
+                  vertexConsumer = object.getConsumer();
+                                         ^
+    symbol:   method getConsumer()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:330: error: cannot find symbol
+                      object.close();
+                            ^
+    symbol:   method close()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:345: error: cannot find symbol
+                  VertexConsumer vertexConsumer = object.getConsumer();
+                                                        ^
+    symbol:   method getConsumer()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:360: error: cannot find symbol
+                      object.close();
+                            ^
+    symbol:   method close()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:483: error: cannot find symbol
+                      arrayList3.add(object22.add(vec310.subtract((Vec3)object22).scale(0.62)));
+                                             ^
+    symbol:   method add(Vec3)
+    location: variable object22 of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:659: error: cannot find symbol
+          while (object2.hasNext()) {
+                        ^
+    symbol:   method hasNext()
+    location: variable object2 of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:660: error: cannot find symbol
+              object = (PlayerInfo)object2.next();
+                                          ^
+    symbol:   method next()
+    location: variable object2 of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:661: error: cannot find symbol
+              String object3 = object.getProfile().name();
+                                     ^
+    symbol:   method getProfile()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:662: error: cannot find symbol
+              this.uuidNames.put(object.getProfile().id(), object3);
+                                       ^
+    symbol:   method getProfile()
+    location: variable object of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleGlassHud.java:248: error: cannot find symbol
+              if (!(((Row)object2.getValue()).show <= 0.0f) || ((ClientModule)object2.getKey()).getEnabled()) continue;
+                                 ^
+    symbol:   method getValue()
+    location: variable object2 of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleGlassHud.java:248: error: cannot find symbol
+              if (!(((Row)object2.getValue()).show <= 0.0f) || ((ClientModule)object2.getKey()).getEnabled()) continue;
+                                                                                     ^
+    symbol:   method getKey()
+    location: variable object2 of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleGlassHud.java:252: error: cannot find symbol
+          object2.sort((row, row2) -> row2.width != row.width ? Integer.compare(row2.width, row.width) : row.name.compareTo(row2.name));
+                 ^
+    symbol:   method sort((row,row2)[...]name))
+    location: variable object2 of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleGlassHud.java:258: error: cannot find symbol
+          Iterator iterator3 = object2.iterator();
+                                      ^
+    symbol:   method iterator()
+    location: variable object2 of type Object
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:116: error: cannot find symbol
+          AutoCloseable autoCloseable = (AutoCloseable)RenderPassExtensionsKt.createRenderPass$default(destination, ModuleMotionBlur::blit$lambda$0, null, null, false, 14, null);
+                                                                             ^
+    symbol:   method createRenderPass$default(RenderTarget,ModuleMoti[...]bda$0,<null>,<null>,boolean,int,<null>)
+    location: class RenderPassExtensionsKt
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:187: error: cannot find symbol
+              GpuBufferSlice.MappedView mappedView = $this$mapBuffer$iv$iv.map((boolean)read$iv$iv, write$iv$iv);
+                                                                          ^
+    symbol:   method map(boolean,boolean)
+    location: variable $this$mapBuffer$iv$iv of type AutoCloseable
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:213: error: cannot find symbol
+              AutoCloseable autoCloseable = (AutoCloseable)RenderPassExtensionsKt.createRenderPass$default(mainTarget, ModuleMotionBlur::worldRenderHandler$lambda$0$1, null, null, false, 14, null);
+                                                                                 ^
+    symbol:   method createRenderPass$default(RenderTarget,ModuleMoti[...]a$0$1,<null>,<null>,boolean,int,<null>)
+    location: class RenderPassExtensionsKt
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:250: error: cannot find symbol
+          strength$delegate = ValueGroup.floating$default((ValueGroup)INSTANCE, "Strength", 0.65f, RangesKt.rangeTo((float)0.0f, (float)0.9f), null, null, 24, null);
+                                        ^
+    symbol:   method floating$default(ValueGroup,String,float,ClosedFloatingPointRange<Float>,<null>,<null>,int,<null>)
+    location: class ValueGroup
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleMotionBlur.java:256: error: cannot find symbol
+          blendUniform = ClientUniformDefine.createRingBuffer$default(ClientUniformDefine.BLEND, null, 1, null);
+                                            ^
+    symbol:   method createRingBuffer$default(ClientUniformDefine,<null>,int,<null>)
+    location: class ClientUniformDefine
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:347: error: cannot find symbol
+                  object.add("identify");
+                        ^
+    symbol:   method add(String)
+    location: variable object of type Object
+  100 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 5m 23s
-5 actionable tasks: 5 executed
-Configuration cache entry stored.
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-Configuration on demand is an incubating feature.
-Calculating task graph as no cached configuration is available for tasks: build
-> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :buildSrc:compileKotlin UP-TO-DATE
-> Task :buildSrc:compileJava NO-SOURCE
-> Task :buildSrc:compileGroovy NO-SOURCE
-> Task :buildSrc:pluginDescriptors UP-TO-DATE
-> Task :buildSrc:processResources NO-SOURCE
-> Task :buildSrc:classes UP-TO-DATE
-> Task :buildSrc:jar UP-TO-DATE
-
-> Configure project :
-Fabric Loom: 1.17.21
-HEAD request to https://api.github.com/repos/Blacklist/Blacklist/contributors?per_page=100 failed with status: 404
-Failed to get GitHub API response for Blacklist:Blacklist (HTTP 404): {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#list-repository-contributors","status":"404"}
-Fetched 0 contributors on GitHub CI
-
-> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :compileKotlin UP-TO-DATE
-
-> Task :compileJava FAILED
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
-        catch (Throwable throwable) {
-        ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
-    static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
-    ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
-        try {
-        ^
-3 errors
-
-> Task :generateGitProperties
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795961014072.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
-      static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
-      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
-          catch (Throwable throwable) {
-          ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
-          try {
-          ^
-  3 errors
-
-* Try:
-> Check your code and dependencies to fix the compilation error(s)
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-
-BUILD FAILED in 18s
-6 actionable tasks: 2 executed, 4 up-to-date
+BUILD FAILED in 27s
+7 actionable tasks: 3 executed, 4 up-to-date
 Configuration cache entry stored.
