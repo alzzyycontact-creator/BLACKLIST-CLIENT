@@ -38,6 +38,11 @@ GUARD = "\u0000PROT%d\u0000"
 PATH_RULES = [
     ("net/ccbluex/liquidbounce", "net/blacklist/client"),
     ("ccbluex", "blacklist"),
+    ("com/larpclient", "com/blacklist"),
+    # content rules turn "PremiumLarp" into "PremiumBlacklist" (the bare
+    # ("Larp", "Blacklist") content rule fires inside the name); mirror that
+    # here so file names and class names stay in sync
+    ("PremiumLarp", "PremiumBlacklist"),
     ("LiquidBounce", "Blacklist"),
     ("liquidbounce", "blacklist"),
     ("LiquidInstruction", "BlacklistInstruction"),
