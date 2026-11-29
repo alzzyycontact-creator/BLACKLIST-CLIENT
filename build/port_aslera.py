@@ -1211,13 +1211,41 @@ ANCHOR = ("        builtin.forEach { module ->\n"
 if "Fork module registrations" in mm_src:
     print("ModuleManager fork registrations already present")
 elif ANCHOR in mm_src:
-    lines = ["", "        // Fork module registrations (from the Aslera premium client)"]
+    # Each fork register() is guarded: a failing module is logged and
+    # skipped instead of aborting initializeClient with a fatal error
+    # screen (ExceptionInInitializerError on Android launchers).
+    lines = ["", "        // Fork module registrations (from the Aslera premium client)",
+             "        // - each guarded so one broken module cannot kill the client"]
     for name in reg_final:
-        lines.append("        %s.register()" % name)
+        lines.append("        try {")
+        lines.append("            %s.register()" % name)
+        lines.append("        } catch (t: Throwable) {")
+        lines.append("            logger.error(\"[Fork] %s.register() failed - module skipped\", t)" % name)
+        lines.append("        }")
+    # modules the original extraction missed: same guarded pattern. The two
+    # Kotlin-object modules have no register() helper - addModule directly.
+    extra_reg = ["BlacklistFocusModule", "ModuleOnlineCounter", "ModuleOpsec",
+                 "ModuleYoruSpace"]
+    for name in extra_reg:
+        lines.append("        try {")
+        lines.append("            %s.register()" % name)
+        lines.append("        } catch (t: Throwable) {")
+        lines.append("            logger.error(\"[Fork] %s.register() failed - module skipped\", t)" % name)
+        lines.append("        }")
+    for name in ["ModuleSpace", "ModuleMotionBlur"]:
+        lines.append("        try {")
+        lines.append("            %s.INSTANCE.let {" % name)
+        lines.append("                addModule(it)")
+        lines.append("                it.walkKeyPath(null)")
+        lines.append("                it.verifyFallbackDescription()")
+        lines.append("            }")
+        lines.append("        } catch (t: Throwable) {")
+        lines.append("            logger.error(\"[Fork] %s registration failed - module skipped\", t)" % name)
+        lines.append("        }")
     mm_src = mm_src.replace(ANCHOR, ANCHOR + "\n".join(lines) + "\n")
     # explicit imports (upstream uses per-class imports, no wildcards)
     import_lines = []
-    for name in reg_final:
+    for name in list(reg_final) + extra_reg + ["ModuleSpace", "ModuleMotionBlur"]:
         hits = [p for p in final
                 if os.path.splitext(os.path.basename(p))[0] == name]
         for h in hits:
