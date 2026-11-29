@@ -44,6 +44,7 @@ PATH_RULES = [
     ("lb-logo", "blacklist-logo"),
     ("aslera-flame", "blacklist-icon"),
     ("aslera-star", "blacklist-star"),
+    ("Aslera", "Blacklist"),
 ]
 
 # Ordered content rules — longest / most specific first.

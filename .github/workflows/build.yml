@@ -44,6 +44,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Port Aslera premium fork additions (before rebrand, original name space)
+        run: python3 blacklist/build/port_aslera.py lb blacklist/aslera-premium-liquidbounce-src.zip
+
       - name: Rebrand sources (paths + content, protected endpoints kept)
         run: python3 blacklist/build/rebrand.py lb
 
