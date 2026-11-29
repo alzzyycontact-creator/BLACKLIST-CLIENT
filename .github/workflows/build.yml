@@ -145,7 +145,7 @@ jobs:
           mkdir -p dist
           rm -rf dist/* 2>/dev/null || true
           ls -la ../lb/build/libs > dist/libs-listing.txt 2>&1 || true
-          cp ../lb/verify-result.txt dist/ 2>/dev/null || true
+          cp ../verify-result.txt dist/ 2>/dev/null || cp ../lb/verify-result.txt dist/ 2>/dev/null || true
           cp ../lb/package-result.txt dist/ 2>/dev/null || true
           if [ -f ../blacklist-client.zip ]; then
             cp ../blacklist-client.zip dist/blacklist-client.zip

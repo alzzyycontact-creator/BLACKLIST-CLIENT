@@ -1135,7 +1135,36 @@ stub_path = os.path.join(out_root, "com", "larpclient", "AsleraPremiumLarp.java"
 os.makedirs(os.path.dirname(stub_path), exist_ok=True)
 with open(stub_path, "w", encoding="utf-8") as fh:
     fh.write(STUB_PREMIUM_LARP)
-print("written %d fork sources into src/main/java (%d fixes, + premium-larp stub)"
+
+# motion_blur.frag: ModuleMotionBlur's pipeline references
+# ClientShaders.Fragment.MotionBlur = "shaders/motion_blur.frag"; upstream has
+# no such resource (Aslera-only feature), so ship it here.
+MOTION_BLUR_FRAG = """#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+layout(location = 0) in vec2 texCoord0;
+layout(location = 0) out vec4 fragColor;
+
+uniform sampler2D texture0;
+uniform sampler2D history;
+
+layout(std140) uniform BlendData {
+    vec4 blend;
+};
+
+void main() {
+    vec4 current = textureLod(texture0, texCoord0, 0.0);
+    vec4 previous = textureLod(history, texCoord0, 0.0);
+    float amount = clamp(blend.x, 0.0, 1.0);
+    fragColor = vec4(mix(current.rgb, previous.rgb, amount), current.a);
+}
+"""
+frag_dir = os.path.join(lb, "src", "main", "resources", "resources", "blacklist",
+                        "shaders")
+os.makedirs(frag_dir, exist_ok=True)
+with open(os.path.join(frag_dir, "motion_blur.frag"), "w", encoding="utf-8") as fh:
+    fh.write(MOTION_BLUR_FRAG)
+print("written %d fork sources into src/main/java (%d fixes, + premium-larp stub, + motion_blur.frag)"
       % (written, fixed_total))
 patch_upstream_kt(lb)
 
