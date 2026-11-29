@@ -1,6 +1,0 @@
-total 38440
-drwxr-xr-x  3 runner runner     4096 Nov 28 19:12 .
-drwxr-xr-x 10 runner runner     4096 Nov 28 19:12 ..
--rw-r--r--  1 runner runner 10693609 Nov 28 19:11 blacklist-client-1.0.0-sources.jar
--rw-r--r--  1 runner runner 28652584 Nov 28 19:12 blacklist-client-1.0.0.jar
-drwxr-xr-x  2 runner runner     4096 Nov 28 19:11 zip
