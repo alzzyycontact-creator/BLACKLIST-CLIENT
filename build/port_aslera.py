@@ -164,6 +164,55 @@ FILE_FIXUPS = {
             position = null;
         }
         return position;"""),
+        ("        Object object = new KProperty[]{", "        KProperty[] object = new KProperty[]{"),
+        ("""        object = INSTANCE;
+        Consumer<Event> handler$iv = ModuleSpace::tickHandler$lambda$0;
+        short priority$iv = 0;
+        boolean $i$f$handler = false;
+        tickHandler = EventListenerKt.handler($this$handler_u24default$iv, GameTickEvent.class, priority$iv, handler$iv);
+        $this$handler_u24default$iv = INSTANCE;
+        handler$iv = ModuleSpace::worldChangeHandler$lambda$0;
+        priority$iv = 0;
+        $i$f$handler = false;
+        worldChangeHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldChangeEvent.class, priority$iv, handler$iv);
+        $this$handler_u24default$iv = INSTANCE;
+        handler$iv = ModuleSpace::renderHandler$lambda$0;
+        priority$iv = 0;
+        $i$f$handler = false;
+        renderHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldRenderEvent.class, priority$iv, handler$iv);""",
+         """        $this$handler_u24default$iv = INSTANCE;
+        Consumer<GameTickEvent> tickConsumer = ModuleSpace::tickHandler$lambda$0;
+        tickHandler = EventListenerKt.handler($this$handler_u24default$iv, GameTickEvent.class, (short)0, tickConsumer);
+        $this$handler_u24default$iv = INSTANCE;
+        Consumer<WorldChangeEvent> worldChangeConsumer = ModuleSpace::worldChangeHandler$lambda$0;
+        worldChangeHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldChangeEvent.class, (short)0, worldChangeConsumer);
+        $this$handler_u24default$iv = INSTANCE;
+        Consumer<WorldRenderEvent> renderConsumer = ModuleSpace::renderHandler$lambda$0;
+        renderHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldRenderEvent.class, (short)0, renderConsumer);"""),
+        ("""        object = new double[3];
+        object[0] = (KProperty)0.14;
+        object[1] = (KProperty)0.16;
+        object[2] = (KProperty)0.12;
+        AURORA_RIBBON_WIDTHS = (double[])object;
+        object = new double[3];
+        object[0] = (KProperty)130.0;
+        object[1] = (KProperty)118.0;
+        object[2] = (KProperty)100.0;
+        AURORA_RIBBON_STRENGTHS = (double[])object;""",
+         """        AURORA_RIBBON_WIDTHS = new double[]{0.14, 0.16, 0.12};
+        AURORA_RIBBON_STRENGTHS = new double[]{130.0, 118.0, 100.0};"""),
+        ("        LANDING_FILL_COLOR = new Color4b(255, 255, 255, 0, 8, null);",
+         "        LANDING_FILL_COLOR = new Color4b(255, 255, 255, 0);"),
+        ("        LANDING_OUTLINE_COLOR = new Color4b(255, 255, 255, 0, 8, null);",
+         "        LANDING_OUTLINE_COLOR = new Color4b(255, 255, 255, 0);"),
+        ("""        catch (Throwable bl3) {
+            throwable = bl3;
+            throw bl3;
+        }""",
+         """        catch (Throwable bl3x) {
+            throwable = bl3x;
+            throw bl3x;
+        }"""),
     ],
     "ModuleAntiVanish.java": [
         ("this.debugLeaks.computeIfAbsent(leak.id(), n -> new TreeMap()).merge(leak.type(), 1, Integer::sum);",
@@ -306,6 +355,96 @@ FILE_FIXUPS = {
         new SecureRandom().nextBytes(randomBytes);
         String string = HexFormat.of().formatHex(randomBytes);"""),
     ],
+    "AsleraAura.java": [
+        ("""            for (Object object22 : list5) {
+                arrayList.add(wingPlane.at(object22[0], object22[1]));
+            }
+            Object object3 = wingShape.centre();
+            object22 = wingPlane.at((double)object3[0], (double)object3[1]);""",
+         """            for (double[] point22 : list5) {
+                arrayList.add(wingPlane.at(point22[0], point22[1]));
+            }
+            double[] centre = wingShape.centre();
+            Vec3 centrePos = wingPlane.at((double)centre[0], (double)centre[1]);"""),
+        ("""                object = (Vec3)arrayList.get(j);
+                Vec3 vec38 = (Vec3)arrayList.get((j + 1) % arrayList.size());
+                list2.add(new Quad((Vec3)object22, (Vec3)object, vec38, vec38, n3, n4, n4, n4));""",
+         """                Vec3 p0 = (Vec3)arrayList.get(j);
+                Vec3 vec38 = (Vec3)arrayList.get((j + 1) % arrayList.size());
+                list2.add(new Quad((Vec3)centrePos, p0, vec38, vec38, n3, n4, n4, n4));"""),
+        ("""            object = wingShape.tips();
+            for (int j = 0; j < ((Vec3)object).length; ++j) {
+                Vec3 vec39 = object[j];""",
+         """            double[][] tips = wingShape.tips();
+            for (int j = 0; j < tips.length; ++j) {
+                double[] tipPoint = tips[j];"""),
+        ("wingPlane.at((double)vec39[0], (double)vec39[1])), 0.012 * d3, n2, 130, list3);",
+         "wingPlane.at((double)tipPoint[0], (double)tipPoint[1])), 0.012 * d3, n2, 130, list3);"),
+        ("""                Vec3 vec310 = wingPlane.at((double)(object3[0] + (vec39[0] - object3[0]) * 0.3), (double)(object3[1] + (vec39[1] - object3[1]) * 0.3));
+                Vec3 vec311 = wingPlane.at((double)(object3[0] + (vec39[0] - object3[0]) * 0.9), (double)(object3[1] + (vec39[1] - object3[1]) * 0.9));""",
+         """                Vec3 vec310 = wingPlane.at((double)(centre[0] + (tipPoint[0] - centre[0]) * 0.3), (double)(centre[1] + (tipPoint[1] - centre[1]) * 0.3));
+                Vec3 vec311 = wingPlane.at((double)(centre[0] + (tipPoint[0] - centre[0]) * 0.9), (double)(centre[1] + (tipPoint[1] - centre[1]) * 0.9));"""),
+    ],
+    "ModuleSpotify.java": [
+        ("""                this.helper = object = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", path.toString(), "-ParentPid", Long.toString(ProcessHandle.current().pid()), "-CoverFile", this.coverFile.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start();""",
+         """                this.helper = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", path.toString(), "-ParentPid", Long.toString(ProcessHandle.current().pid()), "-CoverFile", this.coverFile.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start();"""),
+        ("                try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(((Process)object).getInputStream(), StandardCharsets.UTF_8));){",
+         "                try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(this.helper.getInputStream(), StandardCharsets.UTF_8));){"),
+    ],
+    "ModuleAutoPearl.java": [
+        ("""        Minecraft minecraft;
+        if (!this.throwing || this.resending || packetEvent.getOrigin() != TransferOrigin.OUTGOING || !((minecraft = packetEvent.getPacket()) instanceof ServerboundUseItemPacket) || (serverboundUseItemPacket = (ServerboundUseItemPacket)minecraft).xRot() == this.throwPitch && serverboundUseItemPacket.yRot() == this.throwYaw) {""",
+         """        Minecraft minecraft;
+        Object packet;
+        if (!this.throwing || this.resending || packetEvent.getOrigin() != TransferOrigin.OUTGOING || !((packet = packetEvent.getPacket()) instanceof ServerboundUseItemPacket) || (serverboundUseItemPacket = (ServerboundUseItemPacket)packet).xRot() == this.throwPitch && serverboundUseItemPacket.yRot() == this.throwYaw) {"""),
+    ],
+    "ModuleAutoMace.java": [
+        ("""            player = ModuleAutoMace.chest(livingEntity3).subtract(vec3);
+            double d4 = player.length();
+            double d5 = d4 < 1.0E-4 ? 0.0 : Math.acos(Mth.clamp((double)(player.dot(vec32) / d4), (double)-1.0, (double)1.0));""",
+         """            Vec3 direction = ModuleAutoMace.chest(livingEntity3).subtract(vec3);
+            double d4 = direction.length();
+            double d5 = d4 < 1.0E-4 ? 0.0 : Math.acos(Mth.clamp((double)(direction.dot(vec32) / d4), (double)-1.0, (double)1.0));"""),
+    ],
+    "AsleraKarambitProperty.java": [
+        ("    public static final MapCodec<AsleraKarambitProperty> MAP_CODEC = MapCodec.unit((Object)INSTANCE);",
+         "    public static final MapCodec<AsleraKarambitProperty> MAP_CODEC = MapCodec.unit(INSTANCE);"),
+    ],
+    "AsleraOptimizer.java": [
+        ('            Path path3 = path.resolve("aslera-optimizer.json");\n            jsonElement32 = new ArrayList();\n            if (Files.isRegularFile(path3, new LinkOption[0]) && (jsonObject = JsonParser.parseString((String)Files.readString(path3, StandardCharsets.UTF_8)).getAsJsonObject()).has("managed")) {\n                for (String string22 : jsonObject.getAsJsonArray("managed")) {\n                    jsonElement32.add(string22.getAsString());\n                }\n            }\n            jsonObject = new ArrayList(arrayList);\n            jsonObject.removeAll((Collection<?>)jsonElement32);\n            int n = Runtime.version().feature();\n            string22 = System.getProperty("os.arch", "");\n            long l2 = AsleraOptimizer.totalRamMb();\n            List<String> list2 = AsleraOptimizer.chooseFlags(n, string22, l, l2, (List<String>)jsonObject);\n            ArrayList<String> arrayList2 = new ArrayList<String>((Collection<String>)jsonObject);\n            arrayList2.addAll(list2);\n            boolean bl = ManagementFactory.getRuntimeMXBean().getInputArguments().containsAll(list2);',
+         '            List<String> managed = new ArrayList<String>();\n            if (Files.isRegularFile(path3, new LinkOption[0])) {\n                JsonObject managedCfg = JsonParser.parseString((String)Files.readString(path3, StandardCharsets.UTF_8)).getAsJsonObject();\n                if (managedCfg.has("managed")) {\n                    for (String string22 : managedCfg.getAsJsonArray("managed")) {\n                        managed.add(string22.getAsString());\n                    }\n                }\n            }\n            List<String> current = new ArrayList<String>(arrayList);\n            current.removeAll(managed);\n            int n = Runtime.version().feature();\n            string22 = System.getProperty("os.arch", "");\n            long l2 = AsleraOptimizer.totalRamMb();\n            List<String> list2 = AsleraOptimizer.chooseFlags(n, string22, l, l2, current);\n            ArrayList<String> arrayList2 = new ArrayList<String>(current);'),
+        ('                    jsonArray.add(object);\n                }\n                jsonObject3.add("jvmArgs", (JsonElement)jsonArray);\n                AsleraOptimizer.writeAtomically(path2, GSON.toJson((JsonElement)jsonObject2));\n            }\n            jsonArray = new JsonObject();\n            JsonArray jsonArray2 = new JsonArray();\n            for (String string : list2) {\n                jsonArray2.add(string);\n            }\n            jsonArray.add("managed", (JsonElement)jsonArray2);\n            AsleraOptimizer.writeAtomically(path3, GSON.toJson((JsonElement)jsonArray));\n        }',
+         '            if (!arrayList2.equals(arrayList)) {\n                JsonArray jvmArgsJson = new JsonArray();\n                for (String flag : arrayList2) {\n                    jvmArgsJson.add(flag);\n                }\n                jsonObject3.add("jvmArgs", (JsonElement)jvmArgsJson);\n                AsleraOptimizer.writeAtomically(path2, GSON.toJson((JsonElement)jsonObject2));\n            }\n            JsonObject managedJson = new JsonObject();\n            JsonArray jsonArray2 = new JsonArray();\n            for (String string : list2) {\n                jsonArray2.add(string);\n            }\n            managedJson.add("managed", (JsonElement)jsonArray2);\n            AsleraOptimizer.writeAtomically(path3, GSON.toJson((JsonElement)managedJson));'),
+    ],
+    "BlacklistDiscordProfile.java": [
+        ("""        Set<String> set3 = set2 = BlacklistDiscordProfile.tokens().has(string) ? BlacklistDiscordProfile.text(BlacklistDiscordProfile.tokens(), string) : null;
+        if (set2 == null) {
+            return;
+        }
+        Thread thread = new Thread(() -> BlacklistDiscordProfile.take(BlacklistDiscordProfile.post("/discord/refresh", "refresh_token", set2), false), "Blacklist Discord Refresh");""",
+         """        String token = BlacklistDiscordProfile.tokens().has(string) ? BlacklistDiscordProfile.text(BlacklistDiscordProfile.tokens(), string) : null;
+        if (token == null) {
+            return;
+        }
+        Thread thread = new Thread(() -> BlacklistDiscordProfile.take(BlacklistDiscordProfile.post("/discord/refresh", "refresh_token", token), false), "Blacklist Discord Refresh");"""),
+        ("""        object = BlacklistDiscordProfile.text(jsonObject, "code");
+        if (object == null) {
+            throw new IOException("AUTHORIZE gave no code");
+        }
+        return object;""",
+         """        String code = BlacklistDiscordProfile.text(jsonObject, "code");
+        if (code == null) {
+            throw new IOException("AUTHORIZE gave no code");
+        }
+        return code;"""),
+    ],
+    "ModuleBaseTool.java": [
+        ("""                int n;
+                Found found2;
+                int n2;""",
+         """                int n;
+                int n2;"""),
+    ],
 }
 
 # Regex-based repairs; (pattern, replacement, flags, count). The AntiVanish
@@ -429,7 +568,7 @@ TICK_BODY = """        Minecraft minecraft = Minecraft.getInstance();
         }
         this.findNearby(minecraft, map, string);
         this.debugTick(minecraft, clientPacketListener, map, l);
-        Deque<Long> messageQueue = this.messages;
+        Deque<String> messageQueue = this.messages;
         synchronized (messageQueue) {
             while (!this.messageTimes.isEmpty() && l - this.messageTimes.peekFirst() > 12000L) {
                 this.messageTimes.pollFirst();
@@ -483,6 +622,75 @@ public final class AsleraPremiumLarp {
 }
 """
 
+# Applied to EVERY ported file: CFR emits .is((Object)X) for typed item
+# predicates (ItemStack.is(Item), BlockState.is(TagKey)) - always illegal.
+GLOBAL_REGEX_FIXUPS = [
+    (r"\.is\(\(Object\)", ".is(", 0, 0),
+]
+
+
+def patch_upstream_kt(lb):
+    """Re-add fork-only render-pipeline/shader additions that the
+    upstream-dup skip removed: ClientRenderPipelines.{Aurora, MotionBlur}
+    and ClientShaders.Fragment.MotionBlur (ported modules reference them)."""
+    crp = os.path.join(lb, "src", "main", "kotlin", "net", "ccbluex",
+                       "liquidbounce", "render", "ClientRenderPipelines.kt")
+    with open(crp, encoding="utf-8") as fh:
+        src = fh.read()
+    if "val Aurora" not in src:
+        addition = """
+    // --- Aslera premium fork additions (restored from the decompiled fork) ---
+    @JvmField
+    val Aurora = newPipeline("aurora") {
+        withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+        withBindGroupLayout(BindGroupLayouts.PROJECTION)
+        withVertexShader("core/position_color")
+        withFragmentShader("core/position_color")
+        withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+        withPrimitiveTopology(PrimitiveTopology.QUADS)
+        withCull(false)
+        withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
+        withDepthStencilState(DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
+    }
+
+    @JvmField
+    val MotionBlur = newPipeline("motion_blur") {
+        screenQuadSnippet()
+        withFragmentShader(ClientShaders.Fragment.MotionBlur)
+        withBindGroupLayout {
+            withSampler("texture0")
+            withSampler("history")
+            withUniformBuffer(ClientUniformDefine.BLEND)
+        }
+        withCull(false)
+        withColorTargetState(ColorTargetState.DEFAULT)
+        withDepthStencilState(optional())
+    }
+"""
+        idx = src.rindex("\n}")
+        src = src[:idx] + addition + src[idx:]
+        if "import com.mojang.renderpearl.api.pipeline.CompareOp" not in src:
+            src = src.replace(
+                "import com.mojang.renderpearl.api.pipeline.DepthStencilState",
+                "import com.mojang.renderpearl.api.pipeline.CompareOp\nimport com.mojang.renderpearl.api.pipeline.DepthStencilState")
+        with open(crp, "w", encoding="utf-8") as fh:
+            fh.write(src)
+        print("ClientRenderPipelines.kt: + Aurora, MotionBlur")
+    cs = os.path.join(lb, "src", "main", "kotlin", "net", "ccbluex",
+                      "liquidbounce", "render", "ClientShaders.kt")
+    with open(cs, encoding="utf-8") as fh:
+        src = fh.read()
+    if "MotionBlur" not in src:
+        m = re.search(r"object Fragment : ClientShaders\(ShaderType\.FRAGMENT\) \{\n", src)
+        if m:
+            ins = '\n        @JvmField\n        val MotionBlur = "motion_blur"("shaders/motion_blur.frag")\n'
+            src = src[:m.end()] + ins + src[m.end():]
+            with open(cs, "w", encoding="utf-8") as fh:
+                fh.write(src)
+            print("ClientShaders.kt: + Fragment.MotionBlur")
+    else:
+        print("ClientShaders.kt: MotionBlur already present")
+
 def apply_fixups(src, base):
     applied = 0
     for old, new in FILE_FIXUPS.get(base + ".java", []):
@@ -495,6 +703,10 @@ def apply_fixups(src, base):
     for pat, repl, flags, count in REGEX_FIXUPS.get(base + ".java", []):
         # lambda replacement: repl text is used literally (its backslash
         # sequences such as the java \uXXXX escapes must not be re-processed)
+        src, n = re.subn(pat, lambda _m, _r=repl: _r, src,
+                         count=count, flags=flags)
+        applied += n
+    for pat, repl, flags, count in GLOBAL_REGEX_FIXUPS:
         src, n = re.subn(pat, lambda _m, _r=repl: _r, src,
                          count=count, flags=flags)
         applied += n
@@ -547,6 +759,7 @@ with open(stub_path, "w", encoding="utf-8") as fh:
     fh.write(STUB_PREMIUM_LARP)
 print("written %d fork sources into src/main/java (%d fixes, + premium-larp stub)"
       % (written, fixed_total))
+patch_upstream_kt(lb)
 
 # every registered fork module must have landed on disk
 missing_on_disk = []
