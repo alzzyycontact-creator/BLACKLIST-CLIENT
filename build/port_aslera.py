@@ -1224,7 +1224,7 @@ elif ANCHOR in mm_src:
         lines.append("        }")
     # modules the original extraction missed: same guarded pattern. The two
     # Kotlin-object modules have no register() helper - addModule directly.
-    extra_reg = ["BlacklistFocusModule", "ModuleOnlineCounter", "ModuleOpsec",
+    extra_reg = ["AsleraFocusModule", "ModuleOnlineCounter", "ModuleOpsec",
                  "ModuleYoruSpace"]
     for name in extra_reg:
         lines.append("        try {")
