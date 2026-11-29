@@ -1,500 +1,136 @@
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:476: error: array required, but Vec3 found
-                  Vec3 vec310 = wingPlane.at((double)(object3[0] + (vec39[0] - object3[0]) * 0.3), (double)(object3[1] + (vec39[1] - object3[1]) * 0.3));
-                                                                         ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:476: error: array required, but Object found
-                  Vec3 vec310 = wingPlane.at((double)(object3[0] + (vec39[0] - object3[0]) * 0.3), (double)(object3[1] + (vec39[1] - object3[1]) * 0.3));
-                                                                                      ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:476: error: array required, but Object found
-                  Vec3 vec310 = wingPlane.at((double)(object3[0] + (vec39[0] - object3[0]) * 0.3), (double)(object3[1] + (vec39[1] - object3[1]) * 0.3));
-                                                                                                                   ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1071: error: method handler in class EventListenerKt cannot be applied to given types;
-          tickHandler = EventListenerKt.handler($this$handler_u24default$iv, GameTickEvent.class, priority$iv, handler$iv);
-                                       ^
-    required: EventListener,Class<T>,short,Consumer<T>
-    found:    EventListener,Class<GameTickEvent>,short,Consumer<Event>
-    reason: inference variable T has incompatible equality constraints Event,GameTickEvent
-    where T is a type-variable:
-      T extends Event declared in method <T>handler(EventListener,Class<T>,short,Consumer<T>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1076: error: method handler in class EventListenerKt cannot be applied to given types;
-          worldChangeHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldChangeEvent.class, priority$iv, handler$iv);
-                                              ^
-    required: EventListener,Class<T>,short,Consumer<T>
-    found:    EventListener,Class<WorldChangeEvent>,short,Consumer<Event>
-    reason: inference variable T has incompatible equality constraints Event,WorldChangeEvent
-    where T is a type-variable:
-      T extends Event declared in method <T>handler(EventListener,Class<T>,short,Consumer<T>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1081: error: method handler in class EventListenerKt cannot be applied to given types;
-          renderHandler = EventListenerKt.handler($this$handler_u24default$iv, WorldRenderEvent.class, priority$iv, handler$iv);
-                                         ^
-    required: EventListener,Class<T>,short,Consumer<T>
-    found:    EventListener,Class<WorldRenderEvent>,short,Consumer<Event>
-    reason: inference variable T has incompatible equality constraints Event,WorldRenderEvent
-    where T is a type-variable:
-      T extends Event declared in method <T>handler(EventListener,Class<T>,short,Consumer<T>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleRelog.java:116: error: no suitable method found for is(Object)
-              if (!localPlayer.getInventory().getItem(n).is((Object)Items.COMPASS)) continue;
-                                                        ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1092: error: no suitable constructor found for Color4b(int,int,int,int,int,<null>)
-          LANDING_FILL_COLOR = new Color4b(255, 255, 255, 0, 8, null);
-                               ^
-      constructor Color4b.Color4b(int) is not applicable
-        (actual and formal argument lists differ in length)
-      constructor Color4b.Color4b(int,int,int,int) is not applicable
-        (actual and formal argument lists differ in length)
-      constructor Color4b.Color4b(Color) is not applicable
-        (actual and formal argument lists differ in length)
-      constructor Color4b.Color4b(int,int,int) is not applicable
-        (actual and formal argument lists differ in length)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1093: error: no suitable constructor found for Color4b(int,int,int,int,int,<null>)
-          LANDING_OUTLINE_COLOR = new Color4b(255, 255, 255, 0, 8, null);
-                                  ^
-      constructor Color4b.Color4b(int) is not applicable
-        (actual and formal argument lists differ in length)
-      constructor Color4b.Color4b(int,int,int,int) is not applicable
-        (actual and formal argument lists differ in length)
-      constructor Color4b.Color4b(Color) is not applicable
-        (actual and formal argument lists differ in length)
-      constructor Color4b.Color4b(int,int,int) is not applicable
-        (actual and formal argument lists differ in length)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoPearl.java:261: error: no suitable method found for is(Object)
-          if (inventory.getSelectedItem().is((Object)item)) {
-                                         ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoPearl.java:265: error: no suitable method found for is(Object)
-              if (!inventory.getItem(i).is((Object)item)) continue;
-                                       ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoPearl.java:268: error: no suitable method found for is(Object)
-          return localPlayer.getOffhandItem().is((Object)item) ? -2 : -1;
-                                             ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoMace.java:117: error: no suitable method found for is(Object)
-          if (inventory.getSelectedItem().is((Object)Items.MACE) && inventory.getItem(this.swapBackSlot).is(ItemTags.SWORDS)) {
-                                         ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoMace.java:140: error: no suitable method found for is(Object)
-          boolean bl2 = itemStack.is((Object)Items.MACE);
-                                 ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoMace.java:178: error: no suitable method found for is(Object)
-          if (itemStack.is((Object)Items.MACE) && localPlayer.getAttackStrengthScale(0.0f) >= 1.0f) {
-                       ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoMace.java:237: error: no suitable method found for is(Object)
-              if (!inventory.getItem(i).is((Object)Items.MACE)) continue;
-                                       ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:116: error: no suitable method found for add(String,JsonElement)
-              jsonArray.add("managed", (JsonElement)jsonArray2);
-                       ^
-      method JsonArray.add(Boolean) is not applicable
-        (actual and formal argument lists differ in length)
-      method JsonArray.add(Character) is not applicable
-        (actual and formal argument lists differ in length)
-      method JsonArray.add(Number) is not applicable
-        (actual and formal argument lists differ in length)
-      method JsonArray.add(String) is not applicable
-        (actual and formal argument lists differ in length)
-      method JsonArray.add(JsonElement) is not applicable
-        (actual and formal argument lists differ in length)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistKarambit.java:65: error: no suitable method found for is(Object)
-          return active && itemStack != null && itemStack.is((Object)Items.DIAMOND_SWORD);
-                                                         ^
-      method TypedInstance.is(TagKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to TagKey<Item>)
-      method TypedInstance.is(HolderSet<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to HolderSet<Item>)
-      method TypedInstance.is(Item) is not applicable
-        (argument mismatch; Object cannot be converted to Item)
-      method TypedInstance.is(Holder<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to Holder<Item>)
-      method TypedInstance.is(ResourceKey<Item>) is not applicable
-        (argument mismatch; Object cannot be converted to ResourceKey<Item>)
-      method ItemStack.is(Predicate<Holder<Item>>) is not applicable
-        (argument mismatch; Object cannot be converted to Predicate<Holder<Item>>)
-  Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:587: error: incompatible types: Deque<String> cannot be converted to Deque<Long>
-          Deque<Long> messageQueue = this.messages;
-                                         ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1052: error: incompatible types: Object cannot be converted to KProperty<Object>[]
-          $$delegatedProperties = object;
-                                  ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1068: error: incompatible types: invalid method reference
-          Consumer<Event> handler$iv = ModuleSpace::tickHandler$lambda$0;
-                                       ^
-      incompatible types: Event cannot be converted to GameTickEvent
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1073: error: incompatible types: invalid method reference
-          handler$iv = ModuleSpace::worldChangeHandler$lambda$0;
-                       ^
-      incompatible types: Event cannot be converted to WorldChangeEvent
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1078: error: incompatible types: invalid method reference
-          handler$iv = ModuleSpace::renderHandler$lambda$0;
-                       ^
-      incompatible types: Event cannot be converted to WorldRenderEvent
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1083: error: incompatible types: double cannot be converted to KProperty
-          object[0] = (KProperty)0.14;
-                                 ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1084: error: incompatible types: double cannot be converted to KProperty
-          object[1] = (KProperty)0.16;
-                                 ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1085: error: incompatible types: double cannot be converted to KProperty
-          object[2] = (KProperty)0.12;
-                                 ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1088: error: incompatible types: double cannot be converted to KProperty
-          object[0] = (KProperty)130.0;
-                                 ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1089: error: incompatible types: double cannot be converted to KProperty
-          object[1] = (KProperty)118.0;
-                                 ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1090: error: incompatible types: double cannot be converted to KProperty
-          object[2] = (KProperty)100.0;
-                                 ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoPearl.java:241: error: incompatible types: Packet<CAP#1> cannot be converted to Minecraft
-          if (!this.throwing || this.resending || packetEvent.getOrigin() != TransferOrigin.OUTGOING || !((minecraft = packetEvent.getPacket()) instanceof ServerboundUseItemPacket) || (serverboundUseItemPacket = (ServerboundUseItemPacket)minecraft).xRot() == this.throwPitch && serverboundUseItemPacket.yRot() == this.throwYaw) {
-                                                                                                                                            ^
-    where CAP#1 is a fresh type-variable:
-      CAP#1 extends PacketListener from capture of ?
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoPearl.java:241: error: incompatible types: Minecraft cannot be converted to ServerboundUseItemPacket
-          if (!this.throwing || this.resending || packetEvent.getOrigin() != TransferOrigin.OUTGOING || !((minecraft = packetEvent.getPacket()) instanceof ServerboundUseItemPacket) || (serverboundUseItemPacket = (ServerboundUseItemPacket)minecraft).xRot() == this.throwPitch && serverboundUseItemPacket.yRot() == this.throwYaw) {
-                                                                                                          ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoPearl.java:241: error: incompatible types: Minecraft cannot be converted to ServerboundUseItemPacket
-          if (!this.throwing || this.resending || packetEvent.getOrigin() != TransferOrigin.OUTGOING || !((minecraft = packetEvent.getPacket()) instanceof ServerboundUseItemPacket) || (serverboundUseItemPacket = (ServerboundUseItemPacket)minecraft).xRot() == this.throwPitch && serverboundUseItemPacket.yRot() == this.throwYaw) {
-                                                                                                                                                                                                                                              ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistKarambitProperty.java:25: error: incompatible types: inference variable A has incompatible bounds
-      public static final MapCodec<BlacklistKarambitProperty> MAP_CODEC = MapCodec.unit((Object)INSTANCE);
-                                                                                       ^
-      equality constraints: BlacklistKarambitProperty
-      lower bounds: Object
-    where A is a type-variable:
-      A extends Object declared in method <A>unit(A)
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoMace.java:200: error: incompatible types: Vec3 cannot be converted to Player
-              player = ModuleAutoMace.chest(livingEntity3).subtract(vec3);
-                                                                   ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:257: error: incompatible types: bad type in conditional expression
-          Set<String> set3 = set2 = BlacklistDiscordProfile.tokens().has(string) ? BlacklistDiscordProfile.text(BlacklistDiscordProfile.tokens(), string) : null;
-                                                                                                               ^
-      String cannot be converted to Set<String>
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:261: error: incompatible types: Set<String> cannot be converted to String
-          Thread thread = new Thread(() -> BlacklistDiscordProfile.take(BlacklistDiscordProfile.post("/discord/refresh", "refresh_token", set2), false), "Blacklist Discord Refresh");
-                                                                                                                                          ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:369: error: incompatible types: Object cannot be converted to String
-          return object;
-                 ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:87: error: incompatible types: ArrayList cannot be converted to JsonElement
-              jsonElement32 = new ArrayList();
-                              ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:89: error: incompatible types: JsonElement cannot be converted to String
-                  for (String string22 : jsonObject.getAsJsonArray("managed")) {
-                                                                  ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:93: error: incompatible types: ArrayList cannot be converted to JsonObject
-              jsonObject = new ArrayList(arrayList);
-                           ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:98: error: incompatible types: JsonObject cannot be converted to List<String>
-              List<String> list2 = BlacklistOptimizer.chooseFlags(n, string22, l, l2, (List<String>)jsonObject);
-                                                                                                    ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:99: error: incompatible types: JsonObject cannot be converted to Collection<String>
-              ArrayList<String> arrayList2 = new ArrayList<String>((Collection<String>)jsonObject);
-                                                                                       ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:111: error: incompatible types: JsonObject cannot be converted to JsonArray
-              jsonArray = new JsonObject();
-                          ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpotify.java:188: error: incompatible types: Object cannot be converted to Process
-                  this.helper = object = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", path.toString(), "-ParentPid", Long.toString(ProcessHandle.current().pid()), "-CoverFile", this.coverFile.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start();
-                                       ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:567: error: cannot find symbol
-          RenderPipeline pipeline$iv = ClientRenderPipelines.Aurora;
-                                                            ^
-    symbol:   variable Aurora
-    location: class ClientRenderPipelines
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1058: error: cannot find symbol
-          ghostOrbitColor$delegate = INSTANCE.color("GhostColor", Color4b.BLACKLIST_PURPLE);
-                                                                         ^
-    symbol:   variable BLACKLIST_PURPLE
-    location: class Color4b
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1404: error: cannot find symbol
-              $VALUES = orbitPlaneArray = new OrbitPlane[]{OrbitPlane.VERTICAL_XZ, OrbitPlane.VERTICAL_YZ, OrbitPlane.HORIZONTAL};
-                        ^
-    symbol:   variable orbitPlaneArray
-    location: class OrbitPlane
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:469: error: cannot find symbol
-              for (int j = 0; j < ((Vec3)object).length; ++j) {
-                                                ^
-    symbol:   variable length
-    location: class Vec3
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:472: error: cannot find symbol
-                      if (j == 0 || j == ((Vec3)object).length - 1) continue;
-                                                       ^
-    symbol:   variable length
-    location: class Vec3
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1382: error: classes cannot directly extend java.lang.Enum
-      private static final class OrbitPlane
-                           ^
-  Note: Recompile with -Xlint:unchecked for details.
-  Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-  Note: Some input files use unchecked or unsafe operations.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:659: error: cannot find symbol
-          while (object2.hasNext()) {
-                        ^
-    symbol:   method hasNext()
-    location: variable object2 of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:660: error: cannot find symbol
-              object = (PlayerInfo)object2.next();
-                                          ^
-    symbol:   method next()
-    location: variable object2 of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:661: error: cannot find symbol
-              String object3 = object.getProfile().name();
-                                     ^
-    symbol:   method getProfile()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAntiVanish.java:662: error: cannot find symbol
-              this.uuidNames.put(object.getProfile().id(), object3);
-                                       ^
-    symbol:   method getProfile()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:523: error: cannot find symbol
-                      RenderShortcutsKt.drawSquareTexture$default(environment, (AbstractTexture)INSTANCE.getGhostOrbitTexture(), size, INSTANCE.getGhostOrbitColor().alpha(alpha).argb(), AnchorPoint.CENTER, false, 16, null);
-                                       ^
-    symbol:   method drawSquareTexture$default(WorldRenderEnvironment,AbstractTexture,float,int,AnchorPoint,boolean,int,<null>)
-    location: class RenderShortcutsKt
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:549: error: cannot find symbol
-              RenderShortcutsKt.drawSquareTexture$default(environment, (AbstractTexture)this.getGhostOrbitTexture(), size, color.argb(), AnchorPoint.CENTER, false, 16, null);
-                               ^
-    symbol:   method drawSquareTexture$default(WorldRenderEnvironment,AbstractTexture,float,int,AnchorPoint,boolean,int,<null>)
-    location: class RenderShortcutsKt
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:685: error: cannot find symbol
-          block10: while (object.hasNext()) {
-                                ^
-    symbol:   method hasNext()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:687: error: cannot find symbol
-              LandingEffect effect = object.next();
-                                           ^
-    symbol:   method next()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:756: error: cannot find symbol
-                  r$iv = $this$iv.r();
-                                 ^
-    symbol:   method r()
-    location: variable $this$iv of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:757: error: cannot find symbol
-                  g$iv = $this$iv.g();
-                                 ^
-    symbol:   method g()
-    location: variable $this$iv of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:758: error: cannot find symbol
-                  b$iv = $this$iv.b();
-                                 ^
-    symbol:   method b()
-    location: variable $this$iv of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1054: error: cannot find symbol
-          auroraEnabled$delegate = ValueGroup.bool$default(INSTANCE, "Aurora", true, null, 4, null);
-                                             ^
-    symbol:   method bool$default(ModuleSpace,String,boolean,<null>,int,<null>)
-    location: class ValueGroup
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1055: error: cannot find symbol
-          fogEnabled$delegate = ValueGroup.bool$default(INSTANCE, "Fog", true, null, 4, null);
-                                          ^
-    symbol:   method bool$default(ModuleSpace,String,boolean,<null>,int,<null>)
-    location: class ValueGroup
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1056: error: cannot find symbol
-          ghostEnabled$delegate = ValueGroup.bool$default(INSTANCE, "Ghost", true, null, 4, null);
-                                            ^
-    symbol:   method bool$default(ModuleSpace,String,boolean,<null>,int,<null>)
-    location: class ValueGroup
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1062: error: cannot find symbol
-          fogStart$delegate = ValueGroup.integer$default((ValueGroup)INSTANCE, "FogStart", 2, new IntRange(0, 16), "blocks", null, 16, null);
-                                        ^
-    symbol:   method integer$default(ValueGroup,String,int,IntRange,String,<null>,int,<null>)
-    location: class ValueGroup
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:1063: error: cannot find symbol
-          fogEnd$delegate = ValueGroup.integer$default((ValueGroup)INSTANCE, "FogEnd", 20, new IntRange(8, 64), "blocks", null, 16, null);
-                                      ^
-    symbol:   method integer$default(ValueGroup,String,int,IntRange,String,<null>,int,<null>)
-    location: class ValueGroup
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoMace.java:201: error: cannot find symbol
-              double d4 = player.length();
-                                ^
-    symbol:   method length()
-    location: variable player of type Player
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleAutoMace.java:202: error: cannot find symbol
-              double d5 = d4 < 1.0E-4 ? 0.0 : Math.acos(Mth.clamp((double)(player.dot(vec32) / d4), (double)-1.0, (double)1.0));
-                                                                                 ^
-    symbol:   method dot(Vec3)
-    location: variable player of type Player
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistDiscordProfile.java:347: error: cannot find symbol
-                  object.add("identify");
-                        ^
-    symbol:   method add(String)
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:90: error: cannot find symbol
-                      jsonElement32.add(string22.getAsString());
-                                                ^
-    symbol:   method getAsString()
-    location: variable string22 of type String
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:94: error: cannot find symbol
-              jsonObject.removeAll((Collection<?>)jsonElement32);
-                        ^
-    symbol:   method removeAll(Collection<CAP#1>)
-    location: variable jsonObject of type JsonObject
-    where CAP#1 is a fresh type-variable:
-      CAP#1 extends Object from capture of ?
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpotify.java:178: error: cannot find symbol
-                  object.toFile().deleteOnExit();
-                        ^
-    symbol:   method toFile()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpotify.java:179: error: cannot find symbol
-                  this.coverFile = object.resolve("cover.png");
-                                         ^
-    symbol:   method resolve(String)
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleOpsec.java:68: error: cannot find symbol
-                  jsonObject = object.deepCopy();
-                                     ^
-    symbol:   method deepCopy()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:299: error: cannot find symbol
-                  vertexConsumer = object.getConsumer();
-                                         ^
-    symbol:   method getConsumer()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:314: error: cannot find symbol
-                      object.close();
-                            ^
-    symbol:   method close()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:321: error: cannot find symbol
-                  vertexConsumer = object.getConsumer();
-                                         ^
-    symbol:   method getConsumer()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:330: error: cannot find symbol
-                      object.close();
-                            ^
-    symbol:   method close()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:345: error: cannot find symbol
-                  VertexConsumer vertexConsumer = object.getConsumer();
-                                                        ^
-    symbol:   method getConsumer()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:360: error: cannot find symbol
-                      object.close();
-                            ^
-    symbol:   method close()
-    location: variable object of type Object
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleBaseTool.java:334: error: variable found2 is already defined in method render(WorldRenderEvent)
-                          for (Found found2 : this.found.values()) {
-                                     ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:763: error: variable bl3 is already defined in method drawLandingHighlights(WorldRenderEnvironment,ClientLevel,Vec3)
-          catch (Throwable bl3) {
-                           ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:82: error: variable jsonElement32 is already defined in method run()
-                  for (JsonElement jsonElement32 : jsonElement2.getAsJsonArray()) {
-                                   ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:89: error: variable string22 is already defined in method run()
-                  for (String string22 : jsonObject.getAsJsonArray("managed")) {
-                              ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistAura.java:452: error: variable object22 is already defined in method collectWings(WingStyle,Vec3,double,Vec3,Vec3,double,List<Quad>,List<Quad>,List<Sprite>)
-              for (Object object22 : list5) {
-                          ^
-  100 errors
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.6.1-bin.zip
+.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+
+Welcome to Gradle 9.6.1!
+
+Here are the highlights of this release:
+ - Improved Configuration Cache hit rates
+ - Additional CLI rendering options
+ - Important project hierarchy lookup deprecations
+
+For more details see https://docs.gradle.org/9.6.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+Calculating task graph as no cached configuration is available for tasks: updateKotlinAbi
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:compileKotlin
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+
+> Task :buildSrc:jar
+:jar: No valid plugin descriptors were found in META-INF/gradle-plugins
+
+> Configure project :
+Fabric Loom: 1.17.21
+
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin
+
+> Task :compileJava
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
+        catch (Throwable throwable) {
+        ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
+    static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
+    ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
+        try {
+        ^
+3 errors
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795960695336.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
+      static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
+      ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
+          catch (Throwable throwable) {
+          ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
+          try {
+          ^
+  3 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 22s
-7 actionable tasks: 3 executed, 4 up-to-date
+BUILD FAILED in 5m 23s
+5 actionable tasks: 5 executed
+Configuration cache entry stored.
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+Calculating task graph as no cached configuration is available for tasks: build
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:compileKotlin UP-TO-DATE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+Fabric Loom: 1.17.21
+HEAD request to https://api.github.com/repos/Blacklist/Blacklist/contributors?per_page=100 failed with status: 404
+Failed to get GitHub API response for Blacklist:Blacklist (HTTP 404): {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#list-repository-contributors","status":"404"}
+Fetched 0 contributors on GitHub CI
+
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin UP-TO-DATE
+
+> Task :compileJava FAILED
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
+        catch (Throwable throwable) {
+        ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
+    static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
+    ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
+        try {
+        ^
+3 errors
+
+> Task :generateGitProperties
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795961014072.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:126: error: illegal start of expression
+      static List<String> chooseFlags(int n, String string, long l, long l2, List<String> list2) {
+      ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:121: error: 'catch' without 'try'
+          catch (Throwable throwable) {
+          ^
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistOptimizer.java:62: error: 'try' without 'catch', 'finally' or resource declarations
+          try {
+          ^
+  3 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 18s
+6 actionable tasks: 2 executed, 4 up-to-date
 Configuration cache entry stored.
