@@ -33,20 +33,17 @@ Fabric Loom: 1.17.21
 > Task :compileKotlin
 
 > Task :compileJava
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:875: error: incompatible types: Pose cannot be converted to Matrix4fc
-        pose$iv$iv = pose$iv;
-                     ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:971: error: incompatible types: Pose cannot be converted to Matrix4fc
-        pose$iv$iv = pose$iv;
-                     ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistCapes.java:293: error: unreported exception IOException; must be caught or declared to be thrown
+                inputStream.close();
+                                 ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-2 errors
+1 error
 
 > Task :compileJava FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795973493887.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795974087120.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
@@ -55,23 +52,20 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
 > Compilation failed; see the compiler output below.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistCapes.java:293: error: unreported exception IOException; must be caught or declared to be thrown
+                  inputStream.close();
+                                   ^
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:875: error: incompatible types: Pose cannot be converted to Matrix4fc
-          pose$iv$iv = pose$iv;
-                       ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:971: error: incompatible types: Pose cannot be converted to Matrix4fc
-          pose$iv$iv = pose$iv;
-                       ^
   Note: Recompile with -Xlint:unchecked for details.
   Note: Some input files use or override a deprecated API.
   Note: Some input files use unchecked or unsafe operations.
-  2 errors
+  1 error
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 5m 50s
+BUILD FAILED in 6m 32s
 5 actionable tasks: 5 executed
 Configuration cache entry stored.
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -92,7 +86,7 @@ Fabric Loom: 1.17.21
 
 > Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :compileKotlin UP-TO-DATE
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795973838122.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795974472040.json
 
 BUILD SUCCESSFUL in 18s
 4 actionable tasks: 4 up-to-date
@@ -127,32 +121,23 @@ Fetched 0 contributors on GitHub CI
 > Task :npmSetup SKIPPED
 
 > Task :compileJava
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:875: error: incompatible types: Pose cannot be converted to Matrix4fc
-        pose$iv$iv = pose$iv;
-                     ^
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:971: error: incompatible types: Pose cannot be converted to Matrix4fc
-        pose$iv$iv = pose$iv;
-                     ^
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistCapes.java:293: error: unreported exception IOException; must be caught or declared to be thrown
+                inputStream.close();
+                                 ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
-2 errors
+1 error
 
 > Task :compileJava FAILED
 
 > Task :npmInstallTheme
 
-added 77 packages, and audited 78 packages in 8s
+added 77 packages, and audited 78 packages in 9s
 
 14 packages are looking for funding
   run `npm fund` for details
-npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
-npm warn install-scripts   @parcel/watcher@2.5.6 (install: node scripts/build-from-source.js)
-npm warn install-scripts   core-js@3.37.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
-npm warn install-scripts   esbuild@0.25.1 (postinstall: node install.js)
-npm warn install-scripts
-npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
 
 5 vulnerabilities (1 moderate, 4 high)
 
@@ -160,7 +145,13 @@ To address all issues, run:
   npm audit fix
 
 Run `npm audit` for details.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795973856572.json
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @parcel/watcher@2.5.6 (install: node scripts/build-from-source.js)
+npm warn install-scripts   core-js@3.37.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+npm warn install-scripts   esbuild@0.25.1 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795974492062.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
@@ -169,22 +160,19 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
 > Compilation failed; see the compiler output below.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/BlacklistCapes.java:293: error: unreported exception IOException; must be caught or declared to be thrown
+                  inputStream.close();
+                                   ^
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:875: error: incompatible types: Pose cannot be converted to Matrix4fc
-          pose$iv$iv = pose$iv;
-                       ^
-  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/features/module/modules/render/ModuleSpace.java:971: error: incompatible types: Pose cannot be converted to Matrix4fc
-          pose$iv$iv = pose$iv;
-                       ^
   Note: Recompile with -Xlint:unchecked for details.
   Note: Some input files use or override a deprecated API.
   Note: Some input files use unchecked or unsafe operations.
-  2 errors
+  1 error
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
-BUILD FAILED in 33s
+BUILD FAILED in 36s
 7 actionable tasks: 3 executed, 4 up-to-date
 Configuration cache entry stored.
