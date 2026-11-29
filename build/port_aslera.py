@@ -49,7 +49,7 @@ for root in ("src/main/kotlin", "src/main/java"):
                 for line in fh:
                     m = re.match(r"\s*(?:@\w+(?:\([^)]*\))?\s+)*"
                                  r"(?:internal |private |public |protected )*"
-                                 r"(?:abstract |sealed |open |data |enum |fun |value |inner )*"
+                                 r"(?:abstract |sealed |open |data |enum |fun |value |inner |annotation )*"
                                  r"(?:class|object|interface) (\w+)", line)
                     if m:
                         up.add(m.group(1))
@@ -165,6 +165,22 @@ elif ANCHOR in mm_src:
     for name in reg_final:
         lines.append("        %s.register()" % name)
     mm_src = mm_src.replace(ANCHOR, ANCHOR + "\n".join(lines) + "\n")
+    # explicit imports (upstream uses per-class imports, no wildcards)
+    import_lines = []
+    for name in reg_final:
+        hits = [p for p in final
+                if os.path.splitext(os.path.basename(p))[0] == name]
+        for h in hits:
+            fqn = h[:-len(".java")].replace("/", ".")
+            import_lines.append("import %s" % fqn)
+    if import_lines:
+        mm_lines = mm_src.splitlines(keepends=True)
+        last_import = max(i for i, l in enumerate(mm_lines) if l.startswith("import "))
+        existing = {l.strip() for l in mm_lines if l.startswith("import ")}
+        new_imports = [l + "\n" for l in import_lines if l not in existing]
+        mm_lines[last_import + 1:last_import + 1] = new_imports
+        mm_src = "".join(mm_lines)
+        print("ModuleManager: added %d imports" % len(new_imports))
     with open(mm, "w", encoding="utf-8") as fh:
         fh.write(mm_src)
     print("ModuleManager: registered %d fork modules" % len(reg_final))
