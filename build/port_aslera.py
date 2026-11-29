@@ -47,9 +47,10 @@ for root in ("src/main/kotlin", "src/main/java"):
                 continue
             with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
                 for line in fh:
-                    m = re.match(r"\s*(?:internal |private |public )?"
-                                 r"(?:abstract |sealed |open |data |enum )?"
-                                 r"(?:class|object|interface|annotation class) (\w+)", line)
+                    m = re.match(r"\s*(?:@\w+(?:\([^)]*\))?\s+)*"
+                                 r"(?:internal |private |public |protected )*"
+                                 r"(?:abstract |sealed |open |data |enum |fun |value |inner )*"
+                                 r"(?:class|object|interface) (\w+)", line)
                     if m:
                         up.add(m.group(1))
                         up.add(m.group(1) + "Kt")
