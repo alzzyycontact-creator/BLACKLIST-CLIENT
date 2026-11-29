@@ -31,15 +31,15 @@ Fabric Loom: 1.17.21
 
 > Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :compileKotlin
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt:74:13 Redeclaration:
-class JsonArrayBuilder : Any
-class JsonArrayBuilder : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt:107:13 Redeclaration:
-class JsonObjectBuilder : Any
-class JsonObjectBuilder : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/MarketplaceManager.kt:61:15 Redeclaration:
-fun interface MarketplaceItemHandler : Any
-interface MarketplaceItemHandler : Any
+e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/stategies/ExcludeStrategy.kt:27:18 Redeclaration:
+annotation class Exclude : Annotation
+annotation class Exclude : Annotation
+e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/stategies/ProtocolExcludeStrategy.kt:27:18 Redeclaration:
+annotation class ProtocolExclude : Annotation
+annotation class ProtocolExclude : Annotation
+e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt:70:18 Redeclaration:
+annotation class JsonDsl : Annotation
+annotation class JsonDsl : Annotation
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:722:9 Unresolved reference 'ModuleAura'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:723:9 Unresolved reference 'ModuleSpotify'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:724:9 Unresolved reference 'BlacklistVisualClient'.
@@ -67,54 +67,9 @@ e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:746:9 Unresolved reference 'ModuleGlassLook'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:747:9 Unresolved reference 'ModuleGlassHud'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:748:9 Unresolved reference 'ModuleTargetFx'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/combat/crystalaura/place/PlacementContext.kt:58:15 Redeclaration:
-fun interface PlacementCondition : Any
-interface PlacementCondition : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/misc/ModuleItemScroller.kt:31:15 Redeclaration:
-fun interface MouseClick : Any
-interface MouseClick : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/misc/ModuleItemScroller.kt:35:15 Redeclaration:
-fun interface ClickAction : Any
-interface ClickAction : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/misc/nameprotect/NameProtectMappings.kt:50:15 Redeclaration:
-fun interface ColorGetter : Any
-interface ColorGetter : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/world/scaffold/features/ScaffoldLedgeFeature.kt:67:15 Redeclaration:
-fun interface ScaffoldLedgeExtension : Any
-interface ScaffoldLedgeExtension : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:242:15 Redeclaration:
-fun interface VisibilityPredicate : Any
-interface VisibilityPredicate : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:250:16 Redeclaration:
-data class Block : VisibilityPredicate, Record
-class Block : Record, VisibilityPredicate
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:258:17 Redeclaration:
-data object Outline : VisibilityPredicate
-class Outline : Any, VisibilityPredicate
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:271:17 Redeclaration:
-data object Collider : VisibilityPredicate
-class Collider : Any, VisibilityPredicate
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/item/armor/ArmorComparator.kt:72:13 Redeclaration:
-class ArmorKitParameters : Any
-class ArmorKitParameters : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/kotlin/ValuePairs.kt:27:13 Redeclaration:
-class IntIntValuePair : Any
-class IntIntValuePair : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/kotlin/ValuePairs.kt:48:13 Redeclaration:
-class FloatFloatValuePair : Any
-class FloatFloatValuePair : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/math/ShapeExtensions.kt:62:15 Redeclaration:
-fun interface DoubleFaceConsumer : Any
-interface DoubleFaceConsumer : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/render/RenderExtensions.kt:467:13 Redeclaration:
-class KStd140SizeCalculator : Any
-class KStd140SizeCalculator : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/world/stronghold/StrongholdHypothesisGenerator.kt:37:13 Redeclaration:
-class StrongholdHypothesis : Any
-class StrongholdHypothesis : Any
 
 > Task :compileKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795954777522.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795955496033.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
@@ -126,9 +81,9 @@ Execution failed for task ':compileKotlin' (registered by plugin 'org.jetbrains.
    > Kotlin compiler: CLASSIFIER_REDECLARATION
        Kotlin compiler error
          Redeclaration:
-         class JsonArrayBuilder : Any
-         class JsonArrayBuilder : Any
-         Location: /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt line 74
+         annotation class Exclude : Annotation
+         annotation class Exclude : Annotation
+         Location: /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/stategies/ExcludeStrategy.kt line 27
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -136,7 +91,7 @@ Execution failed for task ':compileKotlin' (registered by plugin 'org.jetbrains.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 4m 31s
+BUILD FAILED in 4m 14s
 4 actionable tasks: 4 executed
 Configuration cache entry stored.
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -165,7 +120,7 @@ Fetched 0 contributors on GitHub CI
 
 > Task :npmInstallTheme
 
-added 77 packages, and audited 78 packages in 11s
+added 77 packages, and audited 78 packages in 9s
 
 14 packages are looking for funding
   run `npm fund` for details
@@ -188,7 +143,7 @@ npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install
 > blacklist-ui@0.0.0 build
 > vite build
 
-12:24:35 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
+12:36:15 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
 
 @jhubbardsf/svelte-sortablejs@1.1.0
 
@@ -202,15 +157,15 @@ transforming...
 [32m✓[39m 394 modules transformed.
 rendering chunks...
 computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2mdist/[22m[2massets/[22m[35mindex-L4haHG3G.css  [39m[1m[2m105.29 kB[22m[1m[22m[2m │ gzip:  18.00 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-DOdovFNT.js   [39m[1m[33m526.19 kB[39m[22m[2m │ gzip: 174.40 kB[22m
 [33m
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
-[2mdist/[22m[2massets/[22m[35mindex-L4haHG3G.css  [39m[1m[2m105.29 kB[22m[1m[22m[2m │ gzip:  18.00 kB[22m
-[2mdist/[22m[2massets/[22m[36mindex-DOdovFNT.js   [39m[1m[33m526.19 kB[39m[22m[2m │ gzip: 174.40 kB[22m
-[32m✓ built in 16.72s[39m
+[32m✓ built in 20.13s[39m
 
 > Task :processResources
 
@@ -222,15 +177,15 @@ computing gzip size...
 > Task :copyZipInclude
 
 > Task :compileKotlin
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt:74:13 Redeclaration:
-class JsonArrayBuilder : Any
-class JsonArrayBuilder : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt:107:13 Redeclaration:
-class JsonObjectBuilder : Any
-class JsonObjectBuilder : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/MarketplaceManager.kt:61:15 Redeclaration:
-fun interface MarketplaceItemHandler : Any
-interface MarketplaceItemHandler : Any
+e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/stategies/ExcludeStrategy.kt:27:18 Redeclaration:
+annotation class Exclude : Annotation
+annotation class Exclude : Annotation
+e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/stategies/ProtocolExcludeStrategy.kt:27:18 Redeclaration:
+annotation class ProtocolExclude : Annotation
+annotation class ProtocolExclude : Annotation
+e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt:70:18 Redeclaration:
+annotation class JsonDsl : Annotation
+annotation class JsonDsl : Annotation
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:722:9 Unresolved reference 'ModuleAura'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:723:9 Unresolved reference 'ModuleSpotify'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:724:9 Unresolved reference 'BlacklistVisualClient'.
@@ -258,54 +213,9 @@ e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:746:9 Unresolved reference 'ModuleGlassLook'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:747:9 Unresolved reference 'ModuleGlassHud'.
 e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/ModuleManager.kt:748:9 Unresolved reference 'ModuleTargetFx'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/combat/crystalaura/place/PlacementContext.kt:58:15 Redeclaration:
-fun interface PlacementCondition : Any
-interface PlacementCondition : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/misc/ModuleItemScroller.kt:31:15 Redeclaration:
-fun interface MouseClick : Any
-interface MouseClick : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/misc/ModuleItemScroller.kt:35:15 Redeclaration:
-fun interface ClickAction : Any
-interface ClickAction : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/misc/nameprotect/NameProtectMappings.kt:50:15 Redeclaration:
-fun interface ColorGetter : Any
-interface ColorGetter : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/world/scaffold/features/ScaffoldLedgeFeature.kt:67:15 Redeclaration:
-fun interface ScaffoldLedgeExtension : Any
-interface ScaffoldLedgeExtension : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:242:15 Redeclaration:
-fun interface VisibilityPredicate : Any
-interface VisibilityPredicate : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:250:16 Redeclaration:
-data class Block : VisibilityPredicate, Record
-class Block : Record, VisibilityPredicate
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:258:17 Redeclaration:
-data object Outline : VisibilityPredicate
-class Outline : Any, VisibilityPredicate
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/aiming/utils/RotationFinding.kt:271:17 Redeclaration:
-data object Collider : VisibilityPredicate
-class Collider : Any, VisibilityPredicate
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/item/armor/ArmorComparator.kt:72:13 Redeclaration:
-class ArmorKitParameters : Any
-class ArmorKitParameters : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/kotlin/ValuePairs.kt:27:13 Redeclaration:
-class IntIntValuePair : Any
-class IntIntValuePair : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/kotlin/ValuePairs.kt:48:13 Redeclaration:
-class FloatFloatValuePair : Any
-class FloatFloatValuePair : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/math/ShapeExtensions.kt:62:15 Redeclaration:
-fun interface DoubleFaceConsumer : Any
-interface DoubleFaceConsumer : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/render/RenderExtensions.kt:467:13 Redeclaration:
-class KStd140SizeCalculator : Any
-class KStd140SizeCalculator : Any
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/utils/world/stronghold/StrongholdHypothesisGenerator.kt:37:13 Redeclaration:
-class StrongholdHypothesis : Any
-class StrongholdHypothesis : Any
 
 > Task :compileKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795955040833.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1795955742759.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
@@ -317,9 +227,9 @@ Execution failed for task ':compileKotlin' (registered by plugin 'org.jetbrains.
    > Kotlin compiler: CLASSIFIER_REDECLARATION
        Kotlin compiler error
          Redeclaration:
-         class JsonArrayBuilder : Any
-         class JsonArrayBuilder : Any
-         Location: /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/util/GsonExtensions.kt line 74
+         annotation class Exclude : Annotation
+         annotation class Exclude : Annotation
+         Location: /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/stategies/ExcludeStrategy.kt line 27
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -327,6 +237,6 @@ Execution failed for task ':compileKotlin' (registered by plugin 'org.jetbrains.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 2m 14s
+BUILD FAILED in 2m 16s
 12 actionable tasks: 9 executed, 3 up-to-date
 Configuration cache entry stored.
