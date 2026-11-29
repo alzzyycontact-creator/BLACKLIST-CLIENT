@@ -265,3 +265,59 @@ elif BR_ANCHOR in bl_src:
     print("[5] client branch pinned to 'master' (kills update-check 404 spam)")
 else:
     print("[5] WARN: branch anchor not found", file=sys.stderr)
+
+# --- 6. fatal-guards around sub-system startup ------------------------------
+# Any exception inside initializeClient is caught by .exceptionally and shows
+# the fatal error screen. On Android (no CEF natives, possibly no Ktor bind)
+# an interop/theme failure must degrade to vanilla screens, not kill the
+# client. Wrap the two risky blocks.
+
+interop = os.path.join(src, "net", "blacklist", "client", "integration",
+                       "interop", "ClientInteropServer.kt")
+with open(interop, encoding="utf-8") as fh:
+    i_src = fh.read()
+I_ANCHOR = ("        val authCode = AUTH_CODE\n"
+            "\n"
+            "        this.PORT = startServer(this.PORT, authCode)\n")
+I_NEW = ("        val authCode = AUTH_CODE\n"
+         "\n"
+         "        // Android/launcher guard: a failed interop server must not\n"
+         "        // abort the whole client (fatal screen) - degrade instead.\n"
+         "        this.PORT = try {\n"
+         "            startServer(this.PORT, authCode)\n"
+         "        } catch (t: Throwable) {\n"
+         "            logger.error(\"Interop server failed to start; continuing without it\", t)\n"
+         "            -1\n"
+         "        }\n")
+if "continuing without it" in i_src:
+    print("[6a] ClientInteropServer guard already present")
+elif I_ANCHOR in i_src:
+    with open(interop, "w", encoding="utf-8") as fh:
+        fh.write(i_src.replace(I_ANCHOR, I_NEW))
+    print("[6a] ClientInteropServer start guard injected")
+else:
+    print("[6a] WARN: interop anchor not found", file=sys.stderr)
+
+bl = os.path.join(src, "net", "blacklist", "client", "Blacklist.kt")
+with open(bl, encoding="utf-8") as fh:
+    b_src = fh.read()
+T_ANCHOR = ("        if (!ClientInteropServer.isSkipping) {\n"
+            "            ThemeManager.init()\n"
+            "            ConfigSystem.load(ThemeManager)\n"
+            "            ThemeManager.load()\n"
+            "        }\n")
+T_NEW = ("        if (!ClientInteropServer.isSkipping) {\n"
+         "            // Android/launcher guard: theme failures degrade to the\n"
+         "            // vanilla screens instead of the fatal error dialog.\n"
+         "            runCatching { ThemeManager.init() }.onFailure { logger.error(\"Theme init failed; fallback rendering\", it) }\n"
+         "            runCatching { ConfigSystem.load(ThemeManager) }.onFailure { logger.error(\"Theme config failed\", it) }\n"
+         "            runCatching { ThemeManager.load() }.onFailure { logger.error(\"Theme load failed; fallback rendering\", it) }\n"
+         "        }\n")
+if "fallback rendering" in b_src:
+    print("[6b] ThemeManager guard already present")
+elif T_ANCHOR in b_src:
+    with open(bl, "w", encoding="utf-8") as fh:
+        fh.write(b_src.replace(T_ANCHOR, T_NEW))
+    print("[6b] ThemeManager init/load guards injected")
+else:
+    print("[6b] WARN: theme anchor not found", file=sys.stderr)

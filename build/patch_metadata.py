@@ -91,51 +91,92 @@ else:
     print("WARN: fabric.mod.json not found", file=sys.stderr)
 
 # 4b. splash-screen banner (drawn by ClientLogoTexture on the vanilla
-#     LoadingOverlay) - must be exactly 1920x721 RGBA
+#     LoadingOverlay, and read by BlacklistLoadingScreen.buildFlame which
+#     crops the opaque bounding box of the LEFT THIRD as the animated
+#     brand sprite). Design v2: fully transparent background so the banner
+#     floats over the vanilla dirt screen; the left third holds ONLY the
+#     opaque BL monogram (clean flame-sprite crop), the wordmark sits in
+#     the right two thirds.
 banner_path = None
 if icon_dir is not None:
     banner_path = os.path.join(icon_dir, "logo_banner.png")
 if banner_path and os.path.exists(banner_path):
     from PIL import Image
+    import math
     W, H = 1920, 721
     banner = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    # cinematic background art (user-selected), cover-fit + light scrim
-    bg_path = os.path.join(brand, "splash_bg_ai.png")
-    if os.path.exists(bg_path):
-        bg = Image.open(bg_path).convert("RGBA")
-        bs = max(W / bg.width, H / bg.height)
-        bg = bg.resize((max(1, int(bg.width * bs + 0.5)),
-                        max(1, int(bg.height * bs + 0.5))), Image.LANCZOS)
-        bx, by = (bg.width - W) // 2, (bg.height - H) // 2
-        banner.alpha_composite(bg.crop((bx, by, bx + W, by + H)))
-        banner.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 64)))
-    else:
-        banner.alpha_composite(Image.new("RGBA", (W, H), (10, 10, 12, 255)))
-    icon = Image.open(os.path.join(brand, "blacklist-icon.png")).convert("RGBA")
+
+    def star_points(cx, cy, outer, inner, points=5):
+        coords = []
+        for i in range(points * 2):
+            ang = -math.pi / 2 + i * math.pi / points
+            r = outer if i % 2 == 0 else inner
+            coords.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+        return coords
+
+    # left third (0..W/3): a single opaque white star glyph, vertically
+    # centred, no glow - BlacklistLoadingScreen.buildFlame crops the opaque
+    # bounding box of the left third as its animated brand sprite, so the
+    # zone must contain ONLY the compact glyph.
+    third = W // 3
+    ss = 4  # supersample for crisp edges
+    star_h = int(H * 0.60)
+    big = Image.new("RGBA", (star_h * ss, star_h * ss), (0, 0, 0, 0))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(big)
+    c = star_h * ss / 2
+    d.polygon(star_points(c, c, c * 0.98, c * 0.45), fill=(255, 255, 255, 255))
+    star = big.resize((star_h, star_h), Image.LANCZOS)
+    banner.alpha_composite(star, ((third - star_h) // 2, (H - star_h) // 2))
+    # right two thirds: BLACKLIST+ wordmark, centred, small gap to the zone
     word = Image.open(os.path.join(brand, "blacklist-wordmark.png")).convert("RGBA")
-    # layout at natural size: BL monogram left + BLACKLIST+ wordmark right
-    icon_h = 480
-    icon_w = int(icon.width * icon_h / icon.height)
-    icon_r = icon.resize((icon_w, icon_h), Image.LANCZOS)
-    word_h = 240
-    word_w = int(word.width * word_h / word.height)
-    word_r = word.resize((word_w, word_h), Image.LANCZOS)
-    gap = 90
-    layout_w = icon_w + gap + word_w
-    layout_h = max(icon_h, word_h)
-    layout = Image.new("RGBA", (layout_w, layout_h), (0, 0, 0, 0))
-    layout.alpha_composite(icon_r, (0, (layout_h - icon_h) // 2))
-    layout.alpha_composite(word_r, (icon_w + gap, (layout_h - word_h) // 2))
-    # scale the whole layout to fit the banner with margins
-    scale = min((W * 0.86) / layout_w, (H * 0.66) / layout_h, 1.0)
-    fw, fh = max(1, int(layout_w * scale)), max(1, int(layout_h * scale))
-    canvas = layout.resize((fw, fh), Image.LANCZOS)
-    banner.alpha_composite(canvas, ((W - fw) // 2, (H - fh) // 2))
+    zone_x0 = third + 70
+    zone_w = W - zone_x0
+    # wordmark is ~10.5:1 - fit by WIDTH so it never spills into the star zone
+    word_w = int(zone_w * 0.92)
+    word_r = word.resize((word_w, max(1, int(word.height * word_w / word.width))),
+                         Image.LANCZOS)
+    banner.alpha_composite(word_r, (zone_x0 + (zone_w - word_r.width) // 2,
+                                    (H - word_r.height) // 2))
     banner.save(banner_path)
-    print("splash banner written:", banner_path)
+    print("splash banner v3 written:", banner_path)
 else:
     print("WARN: logo_banner.png not found - splash keeps upstream art",
           file=sys.stderr)
+
+# 4b-vanilla-font. Best-effort vanilla font provider for the custom
+#     "blacklist:arial_black" FontDescription used by the loading screen
+#     status text. If the MC 26.3 layout ignores it, the default font
+#     renders instead (readable) - shipping is harmless either way.
+if icon_dir is not None:
+    import json as _json
+    # theme fonts live in src-theme/public/fonts during the source stage and
+    # are copied into resources/blacklist/themes/... by the theme npm build.
+    lb_root = icon_dir
+    for _ in range(8):
+        if os.path.exists(os.path.join(lb_root, "gradlew")):
+            break
+        lb_root = os.path.dirname(lb_root)
+    font_src = os.path.join(lb_root, "src-theme", "public", "fonts",
+                            "Inter-Black.ttf")
+    res_root = os.path.dirname(icon_dir)  # .../src/main/resources/resources
+    vanilla_font_dir = os.path.join(os.path.dirname(res_root), "assets",
+                                    "blacklist", "font")
+    if os.path.exists(font_src):
+        os.makedirs(vanilla_font_dir, exist_ok=True)
+        with open(os.path.join(vanilla_font_dir, "arial_black.ttf"), "wb") as d, \
+             open(font_src, "rb") as s:
+            d.write(s.read())
+        provider = {"providers": [{"type": "ttf",
+                                   "file": "blacklist:arial_black.ttf",
+                                   "size": 11.0, "oversample": 4.0,
+                                   "shift": [0.0, 1.0]}]}
+        with open(os.path.join(vanilla_font_dir, "arial_black.json"), "w") as d:
+            _json.dump(provider, d, indent=1)
+        print("vanilla arial_black font provider written:", vanilla_font_dir)
+    else:
+        print("WARN: Inter-Black.ttf not found for arial_black provider",
+              file=sys.stderr)
 
 # 4c. jump-effect images (renamed jump_effect/blacklist*.png, 512x512)
 if icon_dir is not None:

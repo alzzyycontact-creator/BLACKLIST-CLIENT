@@ -472,7 +472,23 @@ FILE_FIXUPS = {
     ],
     "AsleraLoadingScreen.java": [
         ("        shown = new WeakReference<Object>(null);",
-         "        shown = new WeakReference<Screen>(null);"),
+         "        shown = new WeakReference<Screen>(null);"),        ('''        Font font = new Font("Segoe UI", 1, 1);''',
+         '''        Font font = AsleraLoadingScreen.baseAwtFont();'''),
+        ('''    private static void buildPremiumHead(int n) {''',
+         '''    private static Font baseAwtFont() {
+        try (InputStream stream = AsleraLoadingScreen.class.getResourceAsStream("/resources/blacklist/themes/blacklist/fonts/Inter-Black.ttf")) {
+            if (stream != null) {
+                return Font.createFont(Font.TRUETYPE_FONT, stream).deriveFont(Font.BOLD);
+            }
+        }
+        catch (Throwable throwable) {
+            // empty catch block
+        }
+        return new Font("Segoe UI", 1, 1);
+    }
+
+    private static void buildPremiumHead(int n) {'''),
+
     ],
     "ModuleOnlineCounter.java": [
         ("""        Object object;
