@@ -545,6 +545,8 @@ FILE_FIXUPS = {
          "                try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(this.helper.getInputStream(), StandardCharsets.UTF_8));){"),
         ('                object = Files.createTempDirectory("aslera-spotify", new FileAttribute[0]);\n                object.toFile().deleteOnExit();\n                this.coverFile = object.resolve("cover.png");',
          '                Path tempDir = Files.createTempDirectory("aslera-spotify", new FileAttribute[0]);\n                tempDir.toFile().deleteOnExit();\n                this.coverFile = tempDir.resolve("cover.png");'),
+        ('''                    ((Process)object).destroy();''',
+         '''                    this.helper.destroy();'''),
     ],
     "ModuleAutoPearl.java": [
         ("""        Minecraft minecraft;
@@ -801,6 +803,7 @@ import com.google.gson.JsonObject;'''),
             }
             return bufferedImage;'''),
     ],
+
 }
 
 # Regex-based repairs; (pattern, replacement, flags, count). The AntiVanish
