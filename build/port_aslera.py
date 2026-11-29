@@ -786,7 +786,20 @@ import com.google.gson.JsonObject;'''),
 
         ('''jsonObject = ((JsonElement)object).deepCopy();''',
          '''jsonObject = (JsonObject)((JsonElement)object).deepCopy();'''),
+    ],
 
+    "AsleraCapes.java": [
+        ('''                inputStream.close();
+            }
+            return bufferedImage;''',
+         '''                try {
+                    inputStream.close();
+                }
+                catch (Throwable throwable) {
+                    // empty catch block
+                }
+            }
+            return bufferedImage;'''),
     ],
 }
 
