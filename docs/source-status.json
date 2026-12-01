@@ -21,6 +21,19 @@
     "mixed_conditional_boolean_casts": 1,
     "boolean_switch_casts": 12,
     "fx_return_type_overload_repaired": true,
-    "fx_boolean_comparison_repaired": true
+    "fx_boolean_comparison_repaired": true,
+    "qi_illegal_local_record_identifier_repaired": true,
+    "echo_hand_unrepresentable_cast_repaired": true
+  },
+  "full_fabric_build_attempted": true,
+  "last_verified": {
+    "source_commit": "da044e3a0ff5dda7355f831e40feb0072733d0cd",
+    "source_validation_run": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46711300386",
+    "build_run": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46711300470",
+    "source_tests": "success",
+    "independent_javac_probe": "success",
+    "source_bundle": "success",
+    "full_fabric_build": "failure",
+    "observed_remaining_blocker": "duplicate method signatures in recovered sources"
   }
 }

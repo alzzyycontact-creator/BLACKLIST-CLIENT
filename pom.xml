@@ -6,8 +6,9 @@
   <groupId>com.blacklistclient</groupId>
   <artifactId>blacklist-client-source</artifactId>
   <version>2.3.1</version>
-  <!-- This POM validates the recovered source tree. It is NOT a Fabric compiler.
-       Packaging fails explicitly until the decompiled project is restored. -->
+  <!-- Default lifecycle: source checks only, guarded packaging.
+       -Pclient-build invokes an actual Fabric Loom compile/remap via Gradle.
+       Compiler failures propagate to Maven; no reference binary is repackaged. -->
   <packaging>pom</packaging>
   <name>BlackList Client — source migration</name>
   <description>Source checks for the Minecraft 1.21.11 Fabric client; binary build not yet recovered.</description>

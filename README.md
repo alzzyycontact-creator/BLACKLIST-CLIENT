@@ -78,12 +78,13 @@ mvn --batch-mode validate
 mvn --batch-mode test  # kaynak/araç testleri; tam client derlemesi değil
 ```
 
-**`mvn validate` istemciyi derlemez.** `mvn package` bilinen kaynak hatalarını
-raporlayarak başarısız olur; kaynakları eksik bir JAR'a koyup çalışan mod gibi sunmaz.
-POM şu an kaynak doğrulama ve açıkça seçilen kaynak ZIP'i paketleme projesidir;
-Fabric derleyicisi/remapper değildir.
-Testler JDK 21 varsa Minecraft'tan bağımsız AWT logo sınıfını ve offline profil
-saklama sınıfını derleyip kontrol eder; bu, client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
+**`mvn validate` ve profilsiz `mvn test` istemciyi derlemez.** Profilsiz
+`mvn package` doğrulanmamış JAR üretimini reddeder. Gerçek tüm-kaynak
+Fabric/Loom denemesi için **`mvn -Pclient-build package`** kullanılır;
+Java/Gradle hatası Maven'i de başarısız yapar.
+Testler JDK 21 varsa Minecraft'tan bağımsız AWT logo, offline profil saklama
+ve onarılmış `fx` gezinme sınıflarını derleyip kontrol eder; bu, tüm client'ın
+derlendiği veya oyunda çalıştığı anlamına gelmez. Pillow yoksa fotoğraf
 karşılaştırma testleri atlanır. GitHub Actions bu iki bağımlılığı da kuracak şekilde
 ayarlıdır; yeşil sonuç oyun uyumluluğunu göstermez.
 
@@ -127,8 +128,9 @@ komutunu kullanabilirsiniz.
 
 `blacklistsrc.zip` içe aktarıldı (1.012 Java dosyası). Girdi özeti:
 [docs/drive-import.json](docs/drive-import.json). Maven üzerinden tek bağımsız
-sınıfın gerçek derleyici hatalarını almak için `mvn -Pcompile-probe test`
-kullanın. Bu işlem tam Fabric derlemesi değildir ve mevcut kaynakta hata verir.
+sınıfın derlemesini ve regresyon testlerini çalıştırmak için
+`mvn -Pcompile-probe test` kullanın. Onarılmış `fx` bu kontrolden geçer;
+bu işlem tam Fabric derlemesi değildir.
 
 ## Kaynak onarımı ve gerçek Fabric derleme denemesi
 
