@@ -70,6 +70,18 @@ class PhotoDerivedBrandTests(unittest.TestCase):
             self.assertEqual(actual.tobytes(), expected.tobytes(), file)
             self.assertEqual(actual.getpixel((0, 0))[3], 0)
 
+    def test_startup_reveal_uses_photo_pixels_not_platform_font_rasterization(self):
+        from PIL import Image
+        generator = self.generator
+        title = generator.fit(generator.artwork('1796129042308.jpg'), (432, 72))
+        actual = Image.open(ASSETS / 'textures/gui/startup-brand.png').convert('RGBA')
+        for index in range(11):
+            expected = Image.new('RGBA', title.size)
+            width = round(title.width * (index + 1) / 11)
+            expected.alpha_composite(title.crop((0, 0, width, title.height)))
+            row = actual.crop((40, 120 + index * 96, 472, 192 + index * 96))
+            self.assertEqual(row.tobytes(), expected.tobytes(), f'frame {index}')
+
     def test_generated_awt_runs_match_both_photo_masks(self):
         generator = self.generator
         source = (JAVA / 'BlackListBrandShape.java').read_text()

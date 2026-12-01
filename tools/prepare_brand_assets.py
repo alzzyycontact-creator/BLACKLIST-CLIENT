@@ -6,7 +6,7 @@ Requires Pillow (tools/requirements.txt). Does not download any artwork.
 from pathlib import Path
 import json
 import math
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/main/resources/assets/blacklist-client'
@@ -153,14 +153,14 @@ def main():
     fit(emblem, (256, 128), 8).save(ASSETS / 'crosshair/crosshair.png')
     fit(emblem, (100, 100), 6).save(GUI / 'star.png')
     write_brand_shape(emblem, wordmark)
-    # Preserve the original startup atlas layout: eleven 96px text rows,
-    # left baseline origin (88,120), followed by the original white disc slot.
+    # Preserve eleven 96px reveal rows and the white disc slot. Use the supplied
+    # wordmark pixels rather than platform-dependent FreeType text rasterization.
     startup = Image.new('RGBA', (512, 1408))
-    draw = ImageDraw.Draw(startup)
-    font = ImageFont.truetype(str(ASSETS / 'font/semibold.ttf'), 48)
+    title = fit(wordmark, (432, 72))
     for index in range(11):
-        text = 'BlackList Client'[:round((index + 1) * 16 / 11)]
-        draw.text((40, 120 + index * 96), text, font=font, fill='white')
+        width = round(title.width * (index + 1) / 11)
+        startup.alpha_composite(title.crop((0, 0, width, title.height)), (40, 120 + index * 96))
+    draw = ImageDraw.Draw(startup)
     draw.ellipse((0, 1152, 255, 1407), fill='white')
     startup.save(GUI / 'startup-brand.png')
 

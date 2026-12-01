@@ -1,5 +1,7 @@
+import contextlib
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -74,7 +76,7 @@ class DeliveryTests(unittest.TestCase):
                 self.assertEqual(archived, manifest)
 
     def test_probe_reports_missing_compiler_without_claiming_a_build(self):
-        with tempfile.TemporaryDirectory() as directory, patch.object(probe.shutil, 'which', return_value=None):
+        with tempfile.TemporaryDirectory() as directory, patch.object(probe.shutil, 'which', return_value=None), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(probe.run_probe(directory), 2)
             report = json.loads((Path(directory) / 'javac-probe.json').read_text())
             self.assertEqual(report['status'], 'compiler-unavailable')
@@ -82,7 +84,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_probe_preserves_real_compiler_errors(self):
         compiler = subprocess.CompletedProcess([], 1, '', 'error: incompatible types: int cannot be converted to boolean\n')
-        with tempfile.TemporaryDirectory() as directory, patch.object(probe.subprocess, 'run', return_value=compiler):
+        with tempfile.TemporaryDirectory() as directory, patch.object(probe.subprocess, 'run', return_value=compiler), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(probe.run_probe(directory, javac='test-javac'), 1)
             self.assertIn('incompatible types', (Path(directory) / 'javac-probe.log').read_text())
             report = json.loads((Path(directory) / 'javac-probe.json').read_text())

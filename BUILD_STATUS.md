@@ -24,6 +24,13 @@ işlerde çalıştırır. Client kontrolü başarısız olsa da ZIP ve hata kay�
 tek bir decompile sınıfını gerçek `javac` ile deneyip hata kaydı çıkarır; tam client
 inşası yaptığı iddia edilmez. Komutlar: `BUILD_INSTRUCTIONS.md`.
 
+[GitHub Actions JDK 21 kontrolünde](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46666542957)
+Maven `source-bundle` paketlemesi, kaynak ZIP'i yüklemesi ve bağımsız AWT testleri
+başarıyla çalıştı. Gerçek `javac` denemesi `fx.java` içinde dönüş tipi dışında aynı
+imzaya sahip `X()` yöntemlerini, `int` → `boolean` dönüşümlerini ve karşılaştırma/
+aritmetik tip hatalarını raporladı. Bu nedenle engel yalnızca Fabric bağımlılığı
+veya Maven kurulumu değildir; verilen Java kaynaklarının da onarılması gerekir.
+
 ## Kaynak arşivinde saptanan engeller
 
 1. `NewBlacklist.zip`, özgün Java projesi değil, decompile edilmiş 1.007 Java
