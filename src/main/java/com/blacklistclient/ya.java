@@ -99,7 +99,7 @@ public final class ya {
             }
 
             var8.method(var1, var3 == null ? BodyPublishers.noBody() : BodyPublishers.ofByteArray(var7));
-            CompletableFuture var9 = this.c.sendAsync(var8.build(), var0 -> new ya.Type_q(8388608));
+            var var9 = this.c.sendAsync(var8.build(), var0 -> new ya.Type_q(8388608));
             CompletableFuture var10 = new CompletableFuture();
             CompletableFuture.delayedExecutor(this.q.toMillis(), TimeUnit.MILLISECONDS).execute(() -> {
                if (var10.completeExceptionally(new u6(0, "TIMEOUT"))) {

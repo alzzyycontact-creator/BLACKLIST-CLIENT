@@ -102,14 +102,14 @@ public final class yh {
       JsonObject var1 = new JsonObject();
       JsonObject var2 = new JsonObject();
 
-      for (Entry var4 : this.P.entrySet()) {
+      for (var var4 : this.P.entrySet()) {
          var2.addProperty((String)var4.getKey(), (Number)var4.getValue());
       }
 
       var1.add("servers", var2);
       JsonObject var8 = new JsonObject();
 
-      for (Entry var5 : this.R.entrySet()) {
+      for (var var5 : this.R.entrySet()) {
          JsonArray var6 = new JsonArray();
          ((Set)var5.getValue()).forEach(var6::add);
          var8.add((String)var5.getKey(), var6);

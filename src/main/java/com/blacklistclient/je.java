@@ -107,9 +107,9 @@ public final class je {
    public static je M(JsonElement var0) {
       je var1 = new je();
       if (var0 != null && var0.isJsonObject()) {
-         for (Entry var3 : var0.getAsJsonObject().entrySet()) {
+         for (var var3 : var0.getAsJsonObject().entrySet()) {
             if (((JsonElement)var3.getValue()).isJsonObject()) {
-               for (Entry var5 : ((JsonElement)var3.getValue()).getAsJsonObject().entrySet()) {
+               for (var var5 : ((JsonElement)var3.getValue()).getAsJsonObject().entrySet()) {
                   try {
                      if (var1.r() >= 256) {
                         return var1;

@@ -58,7 +58,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
       return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
    }
 
-   public List<lb<?>> T() {
+   public List<lb<?>> appearanceSettings() {
       return List.of(this.O, this.l, this.d, this.B);
    }
 

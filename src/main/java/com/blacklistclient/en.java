@@ -565,7 +565,7 @@ final class en {
                )) {
                this.N(var1);
             } else {
-               for (Entry var5 : var3.entrySet()) {
+               for (var var5 : var3.entrySet()) {
                   if ((Integer)var5.getValue() > this.w.getOrDefault(var5.getKey(), 0)) {
                      int var6 = (Integer)var5.getKey() / 10;
                      int var7 = (Integer)var5.getKey() % 10;

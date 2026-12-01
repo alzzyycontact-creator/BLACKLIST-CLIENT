@@ -104,7 +104,7 @@ public final class zu extends z8 {
 
    @Override
    public List<lb<?>> markerSettings() {
-      ArrayList<com.blacklistclient.module.l3> var1 = new ArrayList<>(super.markerSettings());
+      ArrayList<lb<?>> var1 = new ArrayList<>(super.markerSettings());
       var1.add(this.R);
       var1.add(this.W);
       return List.copyOf(var1);

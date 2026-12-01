@@ -135,7 +135,7 @@ public final class h0 implements AutoCloseable {
    public void close() {
       this.M = true;
       this.Y.shutdownNow();
-      CompletableFuture var1 = this.k;
+      var var1 = this.k;
       if (var1 != null) {
          var1.cancel(true);
       }

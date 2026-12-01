@@ -392,7 +392,7 @@ public final class qr extends q7 {
                   Map<java.lang.Integer, java.lang.Integer> var2 = W(var1);
                   int var3 = 0;
 
-                  for (Entry var5 : var2.entrySet()) {
+                  for (var var5 : var2.entrySet()) {
                      var3 += Math.max(0, (Integer)var5.getValue() - this.z3.getOrDefault(var5.getKey(), 0));
                   }
 

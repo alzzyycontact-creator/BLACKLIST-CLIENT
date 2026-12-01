@@ -75,7 +75,7 @@ public record j1(boolean enabled, int keybind, Map<com.blacklistclient.module.lb
 
       LinkedHashMap var12 = new LinkedHashMap();
 
-      for (Entry var7 : var11.entrySet()) {
+      for (var var7 : var11.entrySet()) {
          com.blacklistclient.module.lb var8 = var0.getSettings().stream().filter(var1x -> var1x.R().equals(var7.getKey())).findFirst().orElse(null);
          if (var8 == null) {
             q8.G("Config", "Unknown setting {}.{} ignored; its value is kept for future saves", var0.getName(), var7.getKey());
@@ -113,7 +113,7 @@ public record j1(boolean enabled, int keybind, Map<com.blacklistclient.module.lb
          RuntimeException var11 = var10;
          var1.setKeyBind(var3);
 
-         for (Entry var7 : var4.entrySet()) {
+         for (var var7 : var4.entrySet()) {
             try {
                ((com.blacklistclient.module.lb)var7.getKey()).setValue(var7.getValue());
             } catch (RuntimeException var9) {

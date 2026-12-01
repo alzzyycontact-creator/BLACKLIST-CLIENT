@@ -397,7 +397,7 @@ public final class MaceModule extends Module {
    }
 
    private static int w(class_1799 var0, class_5321<class_1887> var1) {
-      for (Entry var3 : var0.method_58657().method_57539()) {
+      for (var var3 : var0.method_58657().method_57539()) {
          if (((class_6880)var3.getKey()).method_40225(var1)) {
             return var3.getIntValue();
          }
@@ -436,6 +436,7 @@ public final class MaceModule extends Module {
          }
       }
 
+      class_1309 var20;
       label120: {
          if (this.H && this.P != null && var2.field_1724 != null) {
             int var12 = var2.field_1724.field_6012;
@@ -465,6 +466,7 @@ public final class MaceModule extends Module {
             class_1309 var6;
             int var7;
             boolean var17;
+            boolean var21;
             int var22;
             boolean var10002;
             int var10003;

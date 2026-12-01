@@ -739,7 +739,7 @@ public final class LungeSwapModule extends Module {
             return 0;
          }
 
-         Optional var3 = mc.field_1687.method_30349().method_30530(class_7924.field_41265).method_46746(class_1893.field_63420);
+         var var3 = mc.field_1687.method_30349().method_30530(class_7924.field_41265).method_46746(class_1893.field_63420);
          return var3.<Integer>map(var1x -> class_1890.method_8225(var1x, var2)).orElse(0);
       } else {
          return 0;

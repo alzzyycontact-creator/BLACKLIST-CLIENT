@@ -1006,7 +1006,7 @@ public class q7 {
       ArrayList<java.lang.Integer> var2 = new ArrayList<>();
       Map<java.lang.Integer, java.lang.Integer> var3 = this.e$asMap();
 
-      for (Entry var5 : var3.entrySet()) {
+      for (var var5 : var3.entrySet()) {
          if ((Integer)var5.getValue() > this.ng.getOrDefault(var5.getKey(), 0)) {
             var2.add((Integer)var5.getKey());
          }
@@ -2313,7 +2313,7 @@ public class q7 {
          return var2.U(var1.comp_2315());
       }
 
-      for (Entry var4 : this.q.entrySet()) {
+      for (var var4 : this.q.entrySet()) {
          if (var4.getValue() != null && ((class_9209)var4.getValue()).comp_2315() == var1.comp_2315()) {
             return (Integer)var4.getKey();
          }
@@ -2337,7 +2337,7 @@ public class q7 {
    private boolean u$asboolean() {
       Map<java.lang.Integer, java.lang.Integer> var1 = this.e$asMap();
 
-      for (Entry var3 : var1.entrySet()) {
+      for (var var3 : var1.entrySet()) {
          if ((Integer)var3.getValue() > this.ng.getOrDefault(var3.getKey(), 0)) {
             return true;
          }

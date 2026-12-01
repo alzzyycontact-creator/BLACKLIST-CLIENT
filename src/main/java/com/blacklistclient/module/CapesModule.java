@@ -103,7 +103,7 @@ public final class CapesModule extends Module {
          this.V = null;
          this.m = "Choose a cape";
       } else {
-         CompletableFuture var4 = bt.H(var3);
+         var var4 = bt.H(var3);
          if (var4.isDone() && !var4.isCompletedExceptionally()) {
             this.V = (class_12081)var4.join();
             this.m = var3.label();

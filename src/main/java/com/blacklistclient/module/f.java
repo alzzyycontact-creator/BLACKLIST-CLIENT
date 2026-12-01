@@ -105,7 +105,7 @@ public final class f {
          return true;
       }
 
-      Optional var6 = var3.method_992(var5, var5.method_1019(var0.method_1021(var1)));
+      var var6 = var3.method_992(var5, var5.method_1019(var0.method_1021(var1)));
       return var6.isPresent();
    }
 

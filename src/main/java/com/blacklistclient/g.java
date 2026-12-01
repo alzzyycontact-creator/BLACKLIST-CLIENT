@@ -87,7 +87,7 @@ public final class g {
    }
 
    private static com.blacklistclient.g.h E$asg_h() {
-      Optional var0 = class_310.method_1551().method_1478().method_14486(g);
+      var var0 = class_310.method_1551().method_1478().method_14486(g);
       if (var0.isEmpty()) {
          q8.L("Crosshair", "{} is not in the mod; using BlackList", g);
          return null;

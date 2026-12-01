@@ -628,11 +628,11 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                this.p$asvoid();
                this.I("No suitable blocks in held hands or hotbar");
             } else {
-               List<java.util.List> var3 = this.p$asList();
+               List<List<class_2338>> var3 = this.p$asList();
                ArrayList<com.blacklistclient.module.ScaffoldModule.Type_v> var4 = new ArrayList<>();
 
                label108:
-               for (List var6 : var3) {
+               for (List<class_2338> var6 : var3) {
                   for (class_2338 var8 : var6) {
                      if (fk.v(var8)) {
                         for (class_1792 var10 : var2) {
@@ -682,7 +682,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                      true,
                      this.e.getValue(),
                      () -> this.r() && var24.equals(this.x) && this.P(var24),
-                     () -> var27,
+                     () -> var27 != 0,
                      var2x -> {
                         this.n = mc.field_1724.field_6012 + this.I.getValue().intValue() + 1;
                         if (var2x) {

@@ -119,7 +119,7 @@ public final class ts {
                   Map<java.lang.Integer, com.blacklistclient.iq.k> var10 = iq.T(j, var23, var2 == 0 && var19 < V);
                   k.values().removeIf(var2x -> var2x.until() < var19);
 
-                  for (Entry var12 : new TreeMap(var10).entrySet()) {
+                  for (var var12 : new TreeMap<>(var10).entrySet()) {
                      iq.k var13 = (iq.k)var12.getValue();
                      ts.e var14 = k.get(var13.item());
                      if (var14 != null) {
@@ -174,7 +174,7 @@ public final class ts {
 
    private static boolean B(class_310 var0) {
       if (var0.field_1761 != null && var0.field_1724.field_7512 == var0.field_1724.field_7498 && var0.field_1724.field_7498.method_34255().method_7960()) {
-         for (Entry var2 : new TreeMap<>(j).entrySet()) {
+         for (var var2 : new TreeMap<>(j).entrySet()) {
             int var3 = (Integer)var2.getKey();
             iq.k var4 = (iq.k)var2.getValue();
             if (var3 >= 0 && var3 < 36 && var4.purchased() > 0 && var4.purchased() < var4.count()) {

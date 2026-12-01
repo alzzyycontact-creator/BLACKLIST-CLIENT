@@ -135,7 +135,7 @@ final class UpdateTransport implements AutoCloseable {
 
    private <T> T exchange(HttpRequest var1, long var2, int var4, UpdateTransport.Cancellation var5, UpdateTransport.Body<T> var6) throws IOException {
       var5.check();
-      CompletableFuture var7 = this.http.sendAsync(var1, BodyHandlers.ofInputStream());
+      var var7 = this.http.sendAsync(var1, BodyHandlers.ofInputStream());
       var5.request(var7);
       ScheduledFuture var8 = this.deadlines.schedule(var5::cancel, var4, TimeUnit.SECONDS);
 

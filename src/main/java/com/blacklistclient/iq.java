@@ -22,7 +22,7 @@ public final class iq {
 
       HashMap<java.lang.Integer, com.blacklistclient.iq.k> var6 = new HashMap<>();
 
-      for (Entry var8 : new TreeMap(var1).entrySet()) {
+      for (var var8 : new TreeMap<>(var1).entrySet()) {
          iq.k var9 = (iq.k)var8.getValue();
          iq.k var10 = (iq.k)var0.get(var8.getKey());
          int var11 = Math.max(var9.purchased, var10 != null && var10.item.equals(var9.item) ? Math.min(var9.count, var10.purchased) : 0);
@@ -31,7 +31,7 @@ public final class iq {
          var3.merge(var9.item, -var12, Integer::sum);
       }
 
-      for (Entry var14 : new TreeMap(var6).entrySet()) {
+      for (var var14 : new TreeMap<>(var6).entrySet()) {
          iq.k var15 = (iq.k)var14.getValue();
          iq.k var16 = (iq.k)var0.get(var14.getKey());
          int var17 = var15.count - (var16 != null && var16.item.equals(var15.item) ? var16.count : 0);

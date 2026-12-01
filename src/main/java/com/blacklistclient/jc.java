@@ -380,7 +380,7 @@ public final class jc {
    }
 
    private List<Object> s(jc.n var1, List<jc.Type_h> var2) {
-      ArrayList<com.blacklistclient.jc.Type_h> var3 = new ArrayList<>();
+      ArrayList<Object> var3 = new ArrayList<>();
 
       for (jc.Type_h var5 : var2) {
          if (var5.line() == -2) {

@@ -167,7 +167,7 @@ public final class DamageMarkersModule extends Module {
                   var7 = var6.method_66280();
                }
 
-               int var8 = var5 == this.getPlayer() ? this.a.getValue() : (var7 == this.getPlayer() ? 1 : 0);
+               int var8 = var5 == this.getPlayer() ? (this.a.getValue() ? 1 : 0) : (var7 == this.getPlayer() ? 1 : 0);
                if (var5 != this.getPlayer() && this.W.getValue()) {
                   var8 |= this.Y((class_1297)var7) ? 1 : 0;
                   if (var8 == 0) {

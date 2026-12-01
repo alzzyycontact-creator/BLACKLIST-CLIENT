@@ -456,7 +456,7 @@ public final class gv implements InvocationHandler {
             double var24 = var7.method_23760().method_23761().m31();
             double var17 = var1.S.getValue();
 
-            for (Entry var20 : var12.entrySet()) {
+            for (var var20 : var12.entrySet()) {
                List<net.minecraft.class_777> var21 = List.copyOf((Collection)var20.getValue());
                var0.method_73483(var7, k((class_2960)var20.getKey(), var2, true), (var12x, var13) -> {
                   gv.Type_n var14x = new gv.Type_n(var13, var2, ez.a, var17, var23, var24, var1);

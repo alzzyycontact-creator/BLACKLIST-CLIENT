@@ -263,7 +263,7 @@ public final class PrimeChunkFinderModule extends Module {
          }
       }
 
-      for (Entry var12 : this.Z.entrySet()) {
+      for (var var12 : this.Z.entrySet()) {
          if (var3.method_19455(class_2338.method_10092((Long)var12.getKey())) <= 15 - var2) {
             return true;
          }
@@ -367,7 +367,7 @@ public final class PrimeChunkFinderModule extends Module {
       if (this.isRuntimeActive() && this.isInGame() && this.U == mc.field_1687) {
          int var1 = 0;
 
-         for (Entry var3 : this.P.entrySet()) {
+         for (var var3 : this.P.entrySet()) {
             class_1923 var4 = new class_1923((Long)var3.getKey());
             if (this.E(var4.field_9181, var4.field_9180)) {
                class_243 var5 = new class_243(var4.method_8326() + 8, 63.0, var4.method_8328() + 8);

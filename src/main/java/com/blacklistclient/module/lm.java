@@ -95,7 +95,7 @@ public final class lm {
       class_243 var4 = var0.method_5836(var2);
       class_243 var5 = var0.method_5828(var2);
       class_243 var6 = var4.method_1019(var5.method_1021(var4.method_1022(var3.method_1005()) + var3.method_995()));
-      Optional var7 = var3.method_1014(var1.method_5871()).method_992(var4, var6);
+      var var7 = var3.method_1014(var1.method_5871()).method_992(var4, var6);
       int var8 = (var7.isPresent() ? ei.W(ez.a, -8327246, 0.35) : ei.W(ez.a, -12672, 0.5)) | 0xFF000000;
       class_12180.method_75541(var3, class_12179.method_75536(var8, 2.0F)).method_75533();
       class_243 var9 = var7.orElseGet(() -> A(var4, var5, var3.method_1005()));

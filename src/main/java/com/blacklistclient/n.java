@@ -181,7 +181,7 @@ public final class n {
       );
       LinkedHashMap<java.lang.String, java.lang.Integer> var7 = new LinkedHashMap<>();
 
-      for (Entry var9 : var6) {
+      for (var var9 : var6) {
          var7.put((String)var9.getKey(), (Integer)var9.getValue());
       }
 
@@ -222,11 +222,11 @@ public final class n {
       }
 
       if (var1 != null && !var1.isEmpty()) {
-         TreeMap var3 = new TreeMap(var1);
+         TreeMap var3 = new TreeMap<>(var1);
          StringBuilder var4 = new StringBuilder(var2).append('[');
          byte var5 = 1;
 
-         for (Entry var7 : var3.entrySet()) {
+         for (var var7 : var3.entrySet()) {
             if (var5 == 0) {
                var4.append(',');
             }
@@ -289,7 +289,7 @@ public final class n {
       com.blacklistclient.n.Type_s var5 = new com.blacklistclient.n.Type_s();
       ArrayList<com.blacklistclient.n.Type_q> var6 = new ArrayList<>();
 
-      for (Entry var8 : var4.entrySet()) {
+      for (var var8 : var4.entrySet()) {
          if (var8.getValue() instanceof Map) {
             Map var9 = (Map)var8.getValue();
             Map var10 = c8.O(var9, "Position");
@@ -322,7 +322,7 @@ public final class n {
                   Map var27 = var24.get(var26) instanceof Map var28 ? var28 : Map.of();
                   TreeMap<java.lang.String, java.lang.String> var38 = new TreeMap<>();
 
-                  for (Entry var30 : c8.O(var27, "Properties").entrySet()) {
+                  for (var var30 : c8.O(var27, "Properties").entrySet()) {
                      if (var30.getValue() instanceof String var31) {
                         var38.put((String)var30.getKey(), var31);
                      }
@@ -415,7 +415,7 @@ public final class n {
          com.blacklistclient.n.Type_s var23 = new com.blacklistclient.n.Type_s();
          HashMap<java.lang.Integer, java.lang.Integer> var10 = new HashMap<>();
 
-         for (Entry var12 : var7.entrySet()) {
+         for (var var12 : var7.entrySet()) {
             if (var12.getValue() instanceof Number var13) {
                String var27 = k((String)var12.getKey());
                var10.put(var13.intValue(), y(var27) ? -1 : var23.C(var27));
@@ -570,7 +570,7 @@ public final class n {
 
          HashMap<java.lang.Integer, java.util.Map> var4 = new HashMap<>();
 
-         for (Entry var6 : this.i.entrySet()) {
+         for (var var6 : this.i.entrySet()) {
             Integer var7 = this.Y.get(var6.getKey());
             if (var7 != null) {
                var4.put(var7, (Map)var6.getValue());

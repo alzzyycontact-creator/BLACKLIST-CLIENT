@@ -521,7 +521,7 @@ final class ty extends t6 {
             this.u(new l9(var3));
          }
 
-         List<com.blacklistclient.module.lb> var7 = com.blacklistclient.k.J$asList(var1);
+         List<com.blacklistclient.module.lb<?>> var7 = com.blacklistclient.k.J$asList(var1);
          if (!var7.isEmpty()) {
             this.u(new l5("Appearance"));
          }
@@ -564,7 +564,7 @@ final class ty extends t6 {
          this.Q.reconcile(this::Y);
       }
 
-      for (Entry var5 : this.L.entrySet()) {
+      for (var var5 : this.L.entrySet()) {
          ((ls)var5.getKey()).W = com.blacklistclient.k.B((com.blacklistclient.k.Type_l)var5.getValue());
          ((ls)var5.getKey()).T = com.blacklistclient.k.L((com.blacklistclient.k.Type_l)var5.getValue());
       }

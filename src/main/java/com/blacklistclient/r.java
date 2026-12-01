@@ -64,7 +64,7 @@ public final class r {
       Object var1 = null;
       double var2 = Double.POSITIVE_INFINITY;
 
-      for (Entry var5 : var0.entrySet()) {
+      for (var var5 : var0.entrySet()) {
          if ((Double)var5.getValue() < var2) {
             var1 = var5.getKey();
             var2 = (Double)var5.getValue();

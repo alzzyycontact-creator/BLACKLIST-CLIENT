@@ -457,7 +457,7 @@ public final class il {
             }
          }
 
-         for (Entry var11 : s.entrySet()) {
+         for (var var11 : s.entrySet()) {
             if (((class_1297)var11.getValue()).method_31481()) {
                i(var1, (sk.f)var11.getKey(), class_1799.field_8037);
             }
@@ -642,7 +642,7 @@ public final class il {
             class_1799 var4 = var0.method_7677();
             int var5 = Z(var4);
             if (var5 < 0) {
-               for (Entry var7 : var3.entrySet()) {
+               for (var var7 : var3.entrySet()) {
                   if ((Integer)var7.getValue() == var0.field_7874 && S.Z(var2, (Integer)var7.getKey()) > 0) {
                      var5 = (Integer)var7.getKey();
                      break;

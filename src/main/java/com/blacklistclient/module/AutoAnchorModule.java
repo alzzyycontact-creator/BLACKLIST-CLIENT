@@ -495,11 +495,12 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       int var5 = fk.T(class_1802.field_23141, this.M.getValue()) != -1 ? 1 : 0;
       int var6 = fk.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
       HashSet<net.minecraft.class_2338> var7 = new HashSet<>();
+      record e(class_2338 pos, double bound) {
+      }
+
       ArrayList<e> var8 = new ArrayList<>();
       int var9 = 0;
 
-      record e(class_2338 pos, double bound) {
-      }
 
       for (class_1309 var11 : var1) {
          class_2338 var12 = var11.method_24515();

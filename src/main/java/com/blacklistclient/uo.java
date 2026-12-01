@@ -88,7 +88,7 @@ public final class uo {
          return null;
       }
 
-      Optional var2 = class_7923.field_41175.method_17966(var1);
+      var var2 = class_7923.field_41175.method_17966(var1);
       if (var2.isEmpty()) {
          return null;
       }
@@ -96,7 +96,7 @@ public final class uo {
       class_2680 var3 = ((class_2248)var2.get()).method_9564();
       class_2689 var4 = ((class_2248)var2.get()).method_9595();
 
-      for (Entry var6 : n.F(var0).entrySet()) {
+      for (var var6 : n.F(var0).entrySet()) {
          class_2769 var7 = var4.method_11663((String)var6.getKey());
          if (var7 != null) {
             var3 = I(var3, var7, (String)var6.getValue());

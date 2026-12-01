@@ -60,7 +60,7 @@ final class yj implements AutoCloseable {
          this.H.clear();
       }
 
-      for (Entry var3 : var1.entrySet()) {
+      for (var var3 : var1.entrySet()) {
          try {
             this.u.c((Path)var3.getKey(), (String)var3.getValue());
          } catch (IOException | RuntimeException var10) {

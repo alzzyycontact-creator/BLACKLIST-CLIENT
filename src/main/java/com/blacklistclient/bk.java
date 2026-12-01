@@ -113,7 +113,7 @@ public final class bk {
          class_310 var1 = class_310.method_1551();
          if (var1 != null && var1.field_1687 != null) {
             class_2378 var2 = var1.field_1687.method_30349().method_30530(class_7924.field_41265);
-            Optional var3 = var2.method_31189(class_1893.field_9100);
+            var var3 = var2.method_31189(class_1893.field_9100);
             return var3.isEmpty() ? false : class_1890.method_8225(var2.method_47983((class_1887)var3.get()), var0) >= 3;
          } else {
             return false;

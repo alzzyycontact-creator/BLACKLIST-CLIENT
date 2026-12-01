@@ -186,7 +186,7 @@ final class l {
       ArrayList<com.blacklistclient.l.Type_b> var31 = new ArrayList<>();
       HashMap var33 = new HashMap();
 
-      for (Entry var39 : var6.entrySet()) {
+      for (var var39 : var6.entrySet()) {
          ArrayList<com.blacklistclient.l.Type_b> var41 = (ArrayList)var39.getValue();
          if (var41.size() == 2 && var5[((l.Type_b)var41.get(0)).face] != var5[((l.Type_b)var41.get(1)).face]) {
             for (l.Type_b var16 : var41) {

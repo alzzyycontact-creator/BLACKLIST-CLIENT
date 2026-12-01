@@ -68,7 +68,7 @@ public final class h {
       double var1 = 0.5;
       double var3 = 2.5;
       if (var0.get("ui") instanceof JsonObject var5 && var5.get("hudStyles") instanceof JsonObject var6) {
-         for (Entry var8 : var6.entrySet()) {
+         for (var var8 : var6.entrySet()) {
             if (var8.getValue() instanceof JsonObject var9 && var9.get("scale") instanceof JsonPrimitive var10 && var10.isNumber()) {
                double var16 = var10.getAsDouble();
                if (var16 < var1 || var16 > var3) {
@@ -110,7 +110,7 @@ public final class h {
 
       int var10 = 0;
 
-      for (Entry var8 : var9.getAsJsonObject("modules").entrySet()) {
+      for (var var8 : var9.getAsJsonObject("modules").entrySet()) {
          if (((JsonElement)var8.getValue()).getAsJsonObject().has("enabled") && ((JsonElement)var8.getValue()).getAsJsonObject().get("enabled").getAsBoolean()) {
             var10++;
          }
@@ -155,7 +155,7 @@ public final class h {
          throw new IllegalArgumentException("Too many modules");
       }
 
-      for (Entry var5 : var8.entrySet()) {
+      for (var var5 : var8.entrySet()) {
          JsonObject var6 = Z((JsonElement)var5.getValue());
          g(var6, "enabled", "keybind", "settings", "legacySettings");
          jp.T$asvoid(var6);
@@ -200,7 +200,7 @@ public final class h {
                throw new IllegalArgumentException("Too many profile fields");
             }
 
-            for (Entry var9 : var0.getAsJsonObject().entrySet()) {
+            for (var var9 : var0.getAsJsonObject().entrySet()) {
                String var6 = (String)var9.getKey();
                if (var6.isEmpty() || var6.length() > 128 || var6.chars().anyMatch(Character::isISOControl)) {
                   throw new IllegalArgumentException("Invalid profile field name");
@@ -242,7 +242,7 @@ public final class h {
          }
       }
 
-      for (Entry var12 : var0.entrySet()) {
+      for (var var12 : var0.entrySet()) {
          JsonElement var3 = (JsonElement)var12.getValue();
          switch ((String)var12.getKey()) {
             case "category":
@@ -304,7 +304,7 @@ public final class h {
                   throw new IllegalArgumentException("Too many HUD entries");
                }
 
-               for (Entry var8 : var6.entrySet()) {
+               for (var var8 : var6.entrySet()) {
                   if (((String)var12.getKey()).equals("hud")) {
                      if (!((JsonElement)var8.getValue()).isJsonArray() || ((JsonElement)var8.getValue()).getAsJsonArray().size() != 2) {
                         throw new IllegalArgumentException("Invalid HUD position");

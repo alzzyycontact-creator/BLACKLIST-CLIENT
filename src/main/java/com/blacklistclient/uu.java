@@ -54,7 +54,7 @@ public final class uu {
       this.R = var1;
       this.Q = var3 < 0.0 ? null : r("Highlight Hold", "Seconds to retain the previous placement box", var3, 0.0, 3.0);
       this.x = var5 < 0.0 ? null : r("Highlight Fade", "Seconds for the previous box to fade out", var5, 0.1, 2.0);
-      ArrayList<com.blacklistclient.module.lo> var7 = new ArrayList<>(List.of(this.F, this.g, this.W, this.N, this.w, this.s, this.c, this.J));
+      ArrayList<com.blacklistclient.module.lb<?>> var7 = new ArrayList<>(List.of(this.F, this.g, this.W, this.N, this.w, this.s, this.c, this.J));
       if (this.Q != null) {
          var7.add(this.Q);
          var7.add(this.x);
@@ -113,7 +113,7 @@ public final class uu {
 
    public void U(WorldExtractionContext var1) {
       class_11658 var2 = var1.worldState();
-      var2.setData(this.D, null);
+      ((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var2).setData(this.D, null);
       class_310 var3 = class_310.method_1551();
       if (this.R.isRuntimeActive()
          && this.F.getValue()
@@ -139,7 +139,7 @@ public final class uu {
          class_2338 var6 = fk.f(this.q, var3.field_1687, this.B, var3.field_1724, this.k, var3.field_1724.field_6012) ? this.O : null;
          List<com.blacklistclient.e2.w> var7 = this.I.B(var6, qo.x(), this.Q == null ? 0.06 : this.Q.getValue(), this.x == null ? 0.18 : this.x.getValue());
          if (!var7.isEmpty()) {
-            var2.setData(
+            ((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var2).setData(
                this.D,
                new uu.n(
                   var7,
@@ -157,7 +157,7 @@ public final class uu {
    }
 
    private uu.n u(class_11658 var1) {
-      return (uu.n)var1.getData(this.D);
+      return (uu.n)((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var1).getData(this.D);
    }
 
    public boolean b(class_11658 var1) {

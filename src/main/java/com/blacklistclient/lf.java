@@ -200,7 +200,7 @@ public final class lf implements bq {
       }
 
       try {
-         CompletableFuture var3 = CompletableFuture.supplyAsync(() -> {
+         var var3 = CompletableFuture.supplyAsync(() -> {
             try {
                return var2.getInputStream().readNBytes(16385);
             } catch (IOException var2x) {

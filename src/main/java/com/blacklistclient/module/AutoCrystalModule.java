@@ -542,7 +542,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                         if (var8 instanceof class_1511 var9 && this.t.T(var1, var8.method_5628()) && !(cr.M(var8) > this.r$asdouble())) {
                            AutoCrystalModule.Type_f var10 = this.b(var8.method_73189(), var3);
                            if (var10 != null && (var16 == null || !(var10.value() <= var16.value()))) {
-                              Optional var11 = this.c(var9, null);
+                              var var11 = this.c(var9, null);
                               if (!var11.isEmpty()) {
                                  var14 = var9;
                                  var16 = var10;

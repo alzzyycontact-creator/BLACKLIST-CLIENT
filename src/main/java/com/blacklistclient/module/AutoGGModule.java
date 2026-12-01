@@ -55,7 +55,7 @@ public final class AutoGGModule extends Module {
    }
 
    public List<lb<?>> J() {
-      ArrayList<com.blacklistclient.module.aj> var1 = new ArrayList<>(Arrays.asList(this.A));
+      ArrayList<lb<?>> var1 = new ArrayList<>(Arrays.asList(this.A));
       var1.add(this.C);
       return var1;
    }

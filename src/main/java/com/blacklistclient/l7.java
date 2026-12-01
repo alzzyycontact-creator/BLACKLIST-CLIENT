@@ -111,7 +111,7 @@ public final class l7 {
                JsonObject var2 = JsonParser.parseString(Files.readString(this.a)).getAsJsonObject();
                int var3 = 0;
 
-               for (Entry var5 : var2.getAsJsonObject("worlds").entrySet()) {
+               for (var var5 : var2.getAsJsonObject("worlds").entrySet()) {
                   ArrayList<com.blacklistclient.cy> var6 = new ArrayList<>();
 
                   for (JsonElement var8 : ((JsonElement)var5.getValue()).getAsJsonArray()) {
@@ -183,7 +183,7 @@ public final class l7 {
    private void e() {
       JsonObject var1 = new JsonObject();
 
-      for (Entry var3 : this.U.entrySet()) {
+      for (var var3 : this.U.entrySet()) {
          JsonArray var4 = new JsonArray();
 
          for (cy var6 : (List)var3.getValue()) {

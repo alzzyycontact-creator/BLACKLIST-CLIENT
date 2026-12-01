@@ -68,7 +68,7 @@ public final class HitBoxesModule extends Module {
          class_746 var3 = var2.field_1724;
          if (var3 == null || var0 == var3 || var0.method_73183() != var2.field_1687 || var0.method_5668() == var3.method_5668()) {
             return 0.0F;
-         } else if (!var0 instanceof class_1657 ? var1.j.getValue() : var1.y.getValue()) {
+         } else if (!(var0 instanceof class_1657 ? var1.j.getValue() : var1.y.getValue())) {
             return 0.0F;
          } else {
             return !var1.isRuntimeActive() ? 0.0F : var1.Q.getValue().floatValue();

@@ -225,7 +225,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
             class_310 var4 = getMc();
             if (var4 != null && !var4.method_18854()) {
                if (var2.B == 1 ? J(var0) : var0 instanceof class_2661) {
-                  class_2600.method_11074(var0, var3, var4.method_74186());
+                  class_2600.method_11074((class_2596<class_634>)var0, var3, var4.method_74186());
                }
             }
          }

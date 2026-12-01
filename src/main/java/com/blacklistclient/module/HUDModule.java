@@ -74,7 +74,7 @@ public class HUDModule extends Module {
    }
 
    public List<lb<?>> n() {
-      ArrayList<com.blacklistclient.module.aj> var1 = new ArrayList<>(List.of(this.i, this.z, this.y, this.W));
+      ArrayList<lb<?>> var1 = new ArrayList<>(List.of(this.i, this.z, this.y, this.W));
       var1.addAll(List.of(this.d, this.J, this.e));
       var1.add(this.B);
       var1.add(this.t);
@@ -93,7 +93,7 @@ public class HUDModule extends Module {
          case "cooldowns" -> List.of(this.w, this.l);
          case "staffs" -> List.of(this.l);
          case "keystrokes" -> {
-            ArrayList<com.blacklistclient.module.l3> var5 = new ArrayList<>(this.c());
+            ArrayList<lb<?>> var5 = new ArrayList<>(this.c());
             var5.add(this.l);
             yield List.copyOf(var5);
          }

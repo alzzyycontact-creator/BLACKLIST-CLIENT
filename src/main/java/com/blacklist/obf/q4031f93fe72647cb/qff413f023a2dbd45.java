@@ -36,7 +36,7 @@ public abstract class qff413f023a2dbd45 {
       if (RemovalsModule.o$asRemovalsModule() != null && (RemovalsModule.o$asRemovalsModule().isRuntimeActive() || !this.c.isEmpty())) {
          this.c.retainAll(this.field_18950.keySet());
 
-         for (Entry var3 : this.field_18950.entrySet()) {
+         for (var var3 : this.field_18950.entrySet()) {
             class_1113 var4 = (class_1113)var3.getKey();
             if (RemovalsModule.J(var4.method_4775().toString())) {
                if (this.c.add(var4)) {

@@ -370,7 +370,7 @@ public final class cz {
 
                   HashMap<java.lang.String, java.lang.Integer> var22 = new HashMap<>();
                   if (var6.has("purchased")) {
-                     for (Entry var24 : var6.getAsJsonObject("purchased").entrySet()) {
+                     for (var var24 : var6.getAsJsonObject("purchased").entrySet()) {
                         int var17 = ((JsonElement)var24.getValue()).getAsInt();
                         if (var17 > 0) {
                            var22.put((String)var24.getKey(), var17);
@@ -437,7 +437,7 @@ public final class cz {
                var3.add(var18.toJson());
             }
 
-            for (Entry var19 : this.e.entrySet()) {
+            for (var var19 : this.e.entrySet()) {
                long var8 = (Long)var19.getKey();
                if (!this.S.containsKey(var8) && (Integer)var19.getValue() >= 1) {
                   Deque<com.blacklistclient.cz.Type_v> var10 = this.y.get(var8);
@@ -852,7 +852,7 @@ public final class cz {
    public void Q$asvoid() {
       class_310 var1 = class_310.method_1551();
       if (this.J$asboolean() && var1.field_1724 != null) {
-         for (Entry var3 : new ArrayList<>(this.H.entrySet())) {
+         for (var var3 : new ArrayList<>(this.H.entrySet())) {
             if (this.e.containsKey(var3.getKey())) {
                cz.Type_w var4 = (cz.Type_w)var3.getValue();
                if (var4.hiddenStack != null && !var4.hiddenStack.stack.method_7960()) {
@@ -881,7 +881,7 @@ public final class cz {
                }
             );
 
-         for (Entry var3 : this.j.entrySet()) {
+         for (var var3 : this.j.entrySet()) {
             if (!this.H.values().stream().anyMatch(var1x -> var1x.hiddenStack != null && var1x.hiddenStack.preferredSlot == (Integer)var3.getKey())) {
                class_1799 var4 = var1.field_1724.method_31548().method_5438((Integer)var3.getKey());
                if (var4.method_31574(((class_1799)var3.getValue()).method_7909())
@@ -913,7 +913,7 @@ public final class cz {
                var3.setValue(var5.method_46651(var7));
             }
 
-            for (Entry var10 : this.y.entrySet()) {
+            for (var var10 : this.y.entrySet()) {
                ArrayDeque<com.blacklistclient.cz.Type_v> var11 = new ArrayDeque<>();
 
                for (cz.Type_v var13 : (Deque)var10.getValue()) {
@@ -1109,7 +1109,7 @@ public final class cz {
    private void T$asvoid() {
       class_310 var1 = class_310.method_1551();
 
-      for (Entry var3 : new ArrayList<>(this.W.entrySet())) {
+      for (var var3 : new ArrayList<>(this.W.entrySet())) {
          if (var1.field_1724.field_6012 >= (Integer)var3.getValue()) {
             this.W.remove(var3.getKey());
             this.F(class_2338.method_10092((Long)var3.getKey()));
@@ -1537,7 +1537,7 @@ public final class cz {
          }
 
          if (var2 != null) {
-            for (class_2338 var17 : new ArrayList(var2)) {
+            for (class_2338 var17 : new ArrayList<>(var2)) {
                if (var17 != null) {
                   this.v(var17, var1.method_8320(var17));
                }
@@ -1554,7 +1554,7 @@ public final class cz {
          this.Q(var3);
          this.P();
 
-         for (Entry var5 : this.k.entrySet()) {
+         for (var var5 : this.k.entrySet()) {
             if (var3.field_1687.method_75260() >= (Long)var5.getValue()) {
                this.k.remove(var5.getKey());
                this.F(class_2338.method_10092((Long)var5.getKey()));
@@ -1576,7 +1576,7 @@ public final class cz {
          wu.d();
          this.q$asvoid();
 
-         for (Entry var17 : new ArrayList<>(this.H.entrySet())) {
+         for (var var17 : new ArrayList<>(this.H.entrySet())) {
             if (!this.e.containsKey(var17.getKey()) && System.currentTimeMillis() - ((cz.Type_w)var17.getValue()).createdAtMs > 5000L) {
                this.v(class_2338.method_10092((Long)var17.getKey()), null);
             }
@@ -2428,7 +2428,7 @@ public final class cz {
             int var13 = var3 - var7;
             int var14 = -1;
 
-            for (Entry var17 : var6.entrySet()) {
+            for (var var17 : var6.entrySet()) {
                class_1799 var12 = this.j.get(var17.getKey());
                if (var12 != null
                   && var12.method_7947() == (Integer)var17.getValue()
@@ -2448,7 +2448,7 @@ public final class cz {
 
             ArrayList<com.blacklistclient.wu.Type_l> var16 = new ArrayList<>();
 
-            for (Entry var20 : var6.entrySet()) {
+            for (var var20 : var6.entrySet()) {
                if ((Integer)var20.getKey() != var14) {
                   var16.addAll(
                      wu.F(

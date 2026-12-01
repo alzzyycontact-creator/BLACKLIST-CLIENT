@@ -74,7 +74,7 @@ public final class iv {
 
       int var3 = M.getOrDefault(var2.method_7909(), 0);
 
-      for (Entry var5 : o.entrySet()) {
+      for (var var5 : o.entrySet()) {
          if (((class_1799)var5.getValue()).method_31574(var2.method_7909())) {
             if ((Integer)var5.getKey() == var0) {
                int var6 = var2.method_7947() - Math.min(var3, var2.method_7947());
@@ -363,7 +363,7 @@ public final class iv {
          }
 
          if (var0.field_1724.field_7498.method_34255().method_7960()) {
-            for (Entry var2 : o.entrySet()) {
+            for (var var2 : o.entrySet()) {
                int var3 = (Integer)var2.getKey();
                class_1799 var4 = (class_1799)var2.getValue();
                class_1799 var5 = var0.field_1724.method_31548().method_5438(var3);

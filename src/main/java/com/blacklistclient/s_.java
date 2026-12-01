@@ -105,7 +105,7 @@ final class s_ {
       } else if (this.q != null) {
          String var1 = this.q;
          boolean var2 = var1.equals(this.a.L.d());
-         Optional var3 = this.w.stream().filter(var1x -> h.f(var1x, "name", 32).equals(var1)).findFirst();
+         var var3 = this.w.stream().filter(var1x -> h.f(var1x, "name", 32).equals(var1)).findFirst();
          String var4 = var2 ? "Active config" : "Saved config";
          if (var3.isPresent()) {
             var4 = var4 + (this.y ? " · Experimental copy" : " · Shared, " + t4.V((JsonObject)var3.get()).toLowerCase(Locale.ROOT));

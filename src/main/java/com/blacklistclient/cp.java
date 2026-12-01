@@ -166,7 +166,7 @@ public final class cp {
          }
 
          List<com.blacklistclient.k.Type_i> var10 = var8.stream().filter(var1x -> this.W || !var1x.element().q()).toList();
-         Optional var11 = k.o(var10, this.a);
+         var var11 = k.o(var10, this.a);
          k.Type_l var12 = this.H && var5 == 0
             ? k.A()
                .stream()
@@ -456,7 +456,7 @@ public final class cp {
       }
 
       List<com.blacklistclient.k.Type_i> var12 = k.y();
-      Optional var8 = k.o(var12, this.a);
+      var var8 = k.o(var12, this.a);
       if (this.a != null && var8.isEmpty() && !this.O$asboolean()) {
          this.a = null;
          this.s = null;

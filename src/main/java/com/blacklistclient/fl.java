@@ -82,7 +82,7 @@ public final class fl {
          return List.copyOf(var7);
       } else {
          ArrayList<com.blacklistclient.fl.u> var1 = new ArrayList<>();
-         Set<com.blacklistclient.module.li> var2 = Collections.newSetFromMap(new IdentityHashMap());
+         Set<com.blacklistclient.module.lb<?>> var2 = Collections.newSetFromMap(new IdentityHashMap());
          if (var0.keybindMode() != null) {
             var2.add(var0.keybindMode());
          }
@@ -239,7 +239,7 @@ public final class fl {
          }
 
          if (var0 instanceof CelestialWeatherModule var32) {
-            var1.add(new fl.u("Effect", var32.T()));
+            var1.add(new fl.u("Effect", var32.appearanceSettings()));
             var1.add(new fl.u("Appearance", var32.l()));
             var1.add(fl.u.advanced("Advanced", var32.t()));
          }

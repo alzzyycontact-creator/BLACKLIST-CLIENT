@@ -1176,7 +1176,7 @@ public final class tk extends t1 {
          }
 
          int var8 = this.S3 != null
-            ? this.U.containsWorkspace(var1.comp_4798(), var1.comp_4799())
+            ? (this.U.containsWorkspace(var1.comp_4798(), var1.comp_4799()) ? 1 : 0)
             : (
                this.d$asdouble() > 0.2
                      && (!this.l || this.U.columns())
@@ -1244,7 +1244,7 @@ public final class tk extends t1 {
       }
 
       if (this.n.contains(var1) || this.M.containsValue(var1)) {
-         for (Entry var3 : this.M.entrySet()) {
+         for (var var3 : this.M.entrySet()) {
             if (var3.getValue() == var1) {
                var1 = (lc)var3.getKey();
                break;

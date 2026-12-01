@@ -375,7 +375,7 @@ public final class StaffListModule extends Module {
 
             this.I.keySet().retainAll(var1.keySet());
 
-            for (Entry var12 : var1.entrySet()) {
+            for (var var12 : var1.entrySet()) {
                String var8 = (String)var12.getKey();
                boolean var9 = (Boolean)var12.getValue();
                Boolean var10 = this.a.get(var8);

@@ -74,7 +74,7 @@ public final class lp {
          LinkedHashMap<java.lang.Integer, java.lang.Integer> var6 = new LinkedHashMap<>();
          int var7 = 1;
 
-         for (Entry var10 : var1.entrySet()) {
+         for (var var10 : var1.entrySet()) {
             var6.put((Integer)var10.getKey(), var10.getValue() == 1 ? 3 : var7++);
          }
 

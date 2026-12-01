@@ -278,7 +278,7 @@ final class f3 {
          )) {
          this.t(var1);
       } else {
-         for (Entry var6 : var2.entrySet()) {
+         for (var var6 : var2.entrySet()) {
             if (this.O.contains(var6.getKey()) && (Integer)var6.getValue() > this.r.getOrDefault(var6.getKey(), 0)) {
                int var7 = (Integer)var6.getKey() / 10;
                int var8 = (Integer)var6.getKey() % 10;

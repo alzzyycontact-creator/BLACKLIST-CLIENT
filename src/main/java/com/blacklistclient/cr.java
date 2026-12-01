@@ -312,7 +312,7 @@ public final class cr {
          if (M(var0) > var5 + 1.0E-7) {
             return "range";
          } else {
-            Optional var8 = ug.p(var7, var3, var0.method_5829().method_1014(var0.method_5871()), var5);
+            var var8 = ug.p(var7, var3, var0.method_5829().method_1014(var0.method_5871()), var5);
             if (var8.isEmpty()) {
                return "alignment";
             } else {

@@ -78,7 +78,7 @@ final class u0 {
          }
       });
 
-      for (Entry var13 : var22.entrySet()) {
+      for (var var13 : var22.entrySet()) {
          for (u0.y var15 : (List)var13.getValue()) {
             if ((Integer)var28.get(var13.getKey()) > 0) {
                int var16 = var15.source;
@@ -102,13 +102,13 @@ final class u0 {
          }
       }
 
-      for (Entry var33 : var22.entrySet()) {
+      for (var var33 : var22.entrySet()) {
          ArrayDeque<com.blacklistclient.u0.y> var34 = new ArrayDeque<>((Collection)var33.getValue());
 
          while (!var34.isEmpty()) {
             int var35 = -1;
 
-            for (Entry var39 : var27.entrySet()) {
+            for (var var39 : var27.entrySet()) {
                if (((Integer)var39.getValue()).equals(var33.getKey()) && var25.contains(var39.getKey())) {
                   var35 = (Integer)var39.getKey();
                   break;

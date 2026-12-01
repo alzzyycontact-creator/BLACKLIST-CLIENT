@@ -152,7 +152,7 @@ public final class WingsModule extends Module {
                   }
                } else {
                   int var16 = var2 != null && var2.M(var15.method_5477().getString()) ? 1 : 0;
-                  if (!var16 != 0 ? this.D.getValue() : this.T.getValue() || var6 >= 32) {
+                  if (!(var16 != 0 ? this.D.getValue() : this.T.getValue()) || var6 >= 32) {
                      continue;
                   }
                }

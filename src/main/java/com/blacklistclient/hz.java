@@ -89,7 +89,7 @@ public final class hz {
       l = new hz.j(new hz.v(1.0, 0.05), false, true, false);
       Z = O;
 
-      for (Entry var2 : var0.entrySet()) {
+      for (var var2 : var0.entrySet()) {
          try {
             JsonElement var3 = (JsonElement)var2.getValue();
             switch ((String)var2.getKey()) {
@@ -141,7 +141,7 @@ public final class hz {
                   );
                   break;
                case "hudStyles":
-                  for (Entry var16 : var3.getAsJsonObject().entrySet()) {
+                  for (var var16 : var3.getAsJsonObject().entrySet()) {
                      try {
                         JsonObject var17 = ((JsonElement)var16.getValue()).getAsJsonObject();
                         S.put(
@@ -158,7 +158,7 @@ public final class hz {
                   }
                   break;
                case "hud":
-                  for (Entry var7 : var3.getAsJsonObject().entrySet()) {
+                  for (var var7 : var3.getAsJsonObject().entrySet()) {
                      try {
                         JsonArray var8 = ((JsonElement)var7.getValue()).getAsJsonArray();
                         J.put((String)var7.getKey(), new hz.v(var8.get(0).getAsDouble(), var8.get(1).getAsDouble()));

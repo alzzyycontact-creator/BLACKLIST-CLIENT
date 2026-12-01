@@ -453,7 +453,7 @@ public final class AutoPearlCatchModule extends Module {
    private void f() {
       sf.p var1 = this.b;
       this.O = this.m.method_73189();
-      byte var2 = 0;
+      boolean var7;
       byte var3 = 0;
 
       try {

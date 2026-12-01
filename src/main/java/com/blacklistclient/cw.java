@@ -42,7 +42,7 @@ public final class cw implements AutoCloseable {
          try {
             this.u.a();
 
-            for (Entry var3 : this.p.entrySet()) {
+            for (var var3 : this.p.entrySet()) {
                if (!B((class_1921)var3.getKey())) {
                   tq.Type_l var4 = this.u.a((tq.t)var3.getValue());
                   if (var4 != null) {
@@ -56,7 +56,7 @@ public final class cw implements AutoCloseable {
                }
             }
 
-            for (Entry var10 : this.p.entrySet()) {
+            for (var var10 : this.p.entrySet()) {
                if (B((class_1921)var10.getKey())) {
                   tq.Type_l var11 = this.u.a((tq.t)var10.getValue());
                   if (var11 != null) {

@@ -29,7 +29,7 @@ public final class jk extends class_591 {
 
    public jk(class_630 var1, boolean var2) {
       super(var1, var2);
-      this.Z = new class_572(var1, class_12249::method_76000);
+      this.Z = new class_572<>(var1, class_12249::method_76000);
       this.q = var1.method_32086("head");
       this.G = var1.method_32086("body");
       this.B = var1.method_32086("right_arm");

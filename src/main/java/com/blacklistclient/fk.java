@@ -553,7 +553,7 @@ public final class fk {
          G(var0x.source, "Intent expired or its target, player, world, focus or pause condition changed");
          return true;
       });
-      Optional var0 = T.values()
+      var var0 = T.values()
          .stream()
          .filter(var0x -> var0x.visible && V(var0x) && cr.a(var0x.source))
          .max(Comparator.comparingInt(var0x -> cr.o(var0x.source.getName())));

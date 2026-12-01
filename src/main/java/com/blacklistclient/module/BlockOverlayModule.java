@@ -113,7 +113,7 @@ public final class BlockOverlayModule extends Module {
    public void b(WorldExtractionContext var1, class_239 var2) {
       if (this.isEnabled()) {
          class_11658 var3 = var1.worldState();
-         var3.setData(E, null);
+         ((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var3).setData(E, null);
          if (!this.isRuntimeActive()) {
             this.Z();
          } else {
@@ -159,7 +159,7 @@ public final class BlockOverlayModule extends Module {
                            this.q.getValue()
                         )
                         : null;
-                     var3.setData(E, var9);
+                     ((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var3).setData(E, var9);
                   } catch (RuntimeException var10) {
                      this.O = true;
                      this.e = null;
@@ -183,7 +183,7 @@ public final class BlockOverlayModule extends Module {
    }
 
    private static BlockOverlayModule.Type_x p(class_11658 var0) {
-      return (BlockOverlayModule.Type_x)var0.getData(E);
+      return (BlockOverlayModule.Type_x)((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var0).getData(E);
    }
 
    public boolean n(class_2338 var1, class_11658 var2) {

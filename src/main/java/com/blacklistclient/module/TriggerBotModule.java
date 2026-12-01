@@ -134,7 +134,7 @@ public class TriggerBotModule extends Module {
       for (class_1297 var10 : var5) {
          if (var10 != var0 && var10.method_5863() && !var10.method_7325() && !var10.method_31481() && var10.method_5668() != var0.method_5668()) {
             class_238 var11 = var10.method_5829().method_1014(var10.method_5871());
-            Optional var12 = ug.p(var1, var2, var11, var3);
+            var var12 = ug.p(var1, var2, var11, var3);
             if (!var12.isEmpty()) {
                double var13 = var1.method_1025((class_243)var12.get());
                if (var13 < var7) {

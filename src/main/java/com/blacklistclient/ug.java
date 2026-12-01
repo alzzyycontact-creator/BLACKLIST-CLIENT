@@ -29,7 +29,7 @@ public final class ug {
          return var3 > 1.0E-7;
       }
 
-      Optional var5 = var2.method_992(var0, var1);
+      var var5 = var2.method_992(var0, var1);
       return var5.isPresent() && var0.method_1025((class_243)var5.get()) + 1.0E-7 < var3;
    }
 

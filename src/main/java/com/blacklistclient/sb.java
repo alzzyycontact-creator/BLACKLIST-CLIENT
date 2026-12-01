@@ -2029,7 +2029,7 @@ public final class sb extends s4 implements tc {
    private int v$asint() {
       class_1799 var1 = mc.field_1724.method_6118(class_1304.field_6174);
 
-      for (Entry var3 : var1.method_58657().method_57539()) {
+      for (var var3 : var1.method_58657().method_57539()) {
          if (((class_6880)var3.getKey()).method_40225(class_1893.field_9119)) {
             return var3.getIntValue();
          }

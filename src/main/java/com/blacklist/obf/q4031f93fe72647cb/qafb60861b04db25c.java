@@ -43,7 +43,7 @@ public abstract class qafb60861b04db25c extends class_437 {
 
    @Unique
    private boolean T() {
-      return this.getClass() == class_408.class && this.field_22787.field_1724 != null && this.field_22787.field_1687 != null;
+      return ((Object)this).getClass() == class_408.class && this.field_22787.field_1724 != null && this.field_22787.field_1687 != null;
    }
 
    @Unique

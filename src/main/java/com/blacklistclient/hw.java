@@ -169,7 +169,7 @@ public final class hw {
       for (class_1304 var8 : new class_1304[]{class_1304.field_6169, class_1304.field_6174, class_1304.field_6172, class_1304.field_6166}) {
          class_9304 var9 = (class_9304)var0.method_6118(var8).method_58694(class_9334.field_49633);
          if (var9 != null) {
-            for (Entry var11 : var9.method_57539()) {
+            for (var var11 : var9.method_57539()) {
                if (((class_6880)var11.getKey()).method_40225(class_1893.field_9111)) {
                   var4 += var11.getIntValue();
                }

@@ -158,7 +158,7 @@ public final class hu {
       if (var3 != null && var3.field_1687 != null && var1 != null) {
          String var4 = var3.field_1687.method_27983().method_29177() + ";";
 
-         for (Entry var6 : this.L.entrySet()) {
+         for (var var6 : this.L.entrySet()) {
             if (var6.getValue() == var1 && ((String)var6.getKey()).startsWith(var4)) {
                var2.add((String)var6.getKey());
             }
@@ -281,7 +281,7 @@ public final class hu {
 
             String var8 = var1.field_1687.method_27983().method_29177() + ";";
 
-            for (Entry var4 : new LinkedHashMap<>(this.L).entrySet()) {
+            for (var var4 : new LinkedHashMap<>(this.L).entrySet()) {
                String var5 = (String)var4.getKey();
                if (var5.startsWith(var8)) {
                   class_2338 var6 = this.y(var5);
@@ -406,7 +406,7 @@ public final class hu {
       String var5 = null;
       double var6 = Double.MAX_VALUE;
 
-      for (Entry var9 : this.L.entrySet()) {
+      for (var var9 : this.L.entrySet()) {
          if (var9.getValue() == var1 && ((String)var9.getKey()).startsWith(var2)) {
             class_2338 var10 = this.y((String)var9.getKey());
             if (var10 != null) {
@@ -864,7 +864,7 @@ public final class hu {
 
       Properties var1 = new Properties();
 
-      for (Entry var3 : this.L.entrySet()) {
+      for (var var3 : this.L.entrySet()) {
          var1.setProperty((String)var3.getKey(), ((hu.Type_q)var3.getValue()).j);
       }
 
@@ -894,7 +894,7 @@ public final class hu {
             var20.load(var21);
          }
 
-         for (Entry var23 : this.L.entrySet()) {
+         for (var var23 : this.L.entrySet()) {
             if (!((hu.Type_q)var23.getValue()).j.equalsIgnoreCase(var20.getProperty((String)var23.getKey(), ""))) {
                throw new IOException("verification failed for " + (String)var23.getKey());
             }

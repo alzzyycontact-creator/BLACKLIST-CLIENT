@@ -35,7 +35,7 @@ public final class ym implements sf.k {
 
       for (class_1297 var9 : this.r
          .method_8333(this.m, new class_238(var1, var2).method_1014(1.0), var0 -> var0.method_49108() && !(var0 instanceof class_1676) && !var0.method_7325())) {
-         Optional var10 = var9.method_5829().method_1014(0.3).method_992(var1, var2);
+         var var10 = var9.method_5829().method_1014(0.3).method_992(var1, var2);
          if (var10.isPresent()) {
             var6 = Math.min(var6, var1.method_1022((class_243)var10.get()) / var3);
          }

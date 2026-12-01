@@ -483,7 +483,7 @@ public final class KillFXModule extends Module {
          if (this.isRuntimeActive() && var1.method_73183() == this.a) {
             for (KillFXModule.Type_d var4 : this.d) {
                if (var4.B == var1) {
-                  var2.setData(b, new KillFXModule.Type_p(var1, this.a, this.f));
+                  ((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var2).setData(b, new KillFXModule.Type_p(var1, this.a, this.f));
                   return;
                }
             }
@@ -497,7 +497,7 @@ public final class KillFXModule extends Module {
       }
 
       if (this.isRuntimeActive() && wc.l() && wc.U("KillFX") && !gv.a()) {
-         KillFXModule.Type_p var2 = (KillFXModule.Type_p)var1.getData(b);
+         KillFXModule.Type_p var2 = (KillFXModule.Type_p)((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var1).getData(b);
          if (var2 != null && var2.world == getMc().field_1687 && var2.generation == t_.g) {
             for (KillFXModule.x var4 : this.o) {
                if (var4.owner.B == var2.victim

@@ -591,7 +591,7 @@ public final class AutoCartModule extends Module implements uu.m {
          return false;
       }
 
-      for (Entry var3 : var1.method_57539()) {
+      for (var var3 : var1.method_57539()) {
          if (((class_6880)var3.getKey()).method_40225(class_1893.field_9126)) {
             return true;
          }

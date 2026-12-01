@@ -640,9 +640,9 @@ public final class AutoSellModule extends Module {
       if (var1 != null && var1 == this.x && this.p >= 0) {
          int var2 = var1.method_17388() * 9;
 
-         for (Entry var4 : this.N.entrySet()) {
+         for (var var4 : this.N.entrySet()) {
             class_1799 var5 = var1.method_7611((Integer)var4.getKey()).method_7677();
-            int var6 = var4.getKey() == this.p
+            int var6 = (Integer)var4.getKey() == this.p
                ? (v(var5) && var5.method_7947() == 1 && B(var5, this.p, var2) ? 1 : 0)
                : class_1799.method_7973((class_1799)var4.getValue(), var5);
             if (var6 == 0) {

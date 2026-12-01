@@ -108,7 +108,7 @@ public final class lk {
             b7.x("HOLD swapBusy=" + var2.isSwapActive() + " defer=" + var2.e$asint());
          } else {
             if (this.f && !this.Z.isEmpty()) {
-               for (Entry var7 : var4.entrySet()) {
+               for (var var7 : var4.entrySet()) {
                   int var8 = Math.max(0, (Integer)var7.getValue() - this.L.getOrDefault(var7.getKey(), 0));
 
                   while (var8-- > 0 && !this.Z.isEmpty()) {
@@ -521,7 +521,7 @@ public final class lk {
             return false;
          }
 
-         for (Entry var10 : var7.entrySet()) {
+         for (var var10 : var7.entrySet()) {
             if (this.U.containsKey(var10.getKey())) {
                int var6 = Math.max(0, (Integer)var10.getValue() - this.K.getOrDefault(var10.getKey(), 0));
                if (var6 > 0) {
@@ -532,7 +532,7 @@ public final class lk {
 
          this.K = var7;
 
-         for (Entry var11 : this.U.entrySet()) {
+         for (var var11 : this.U.entrySet()) {
             if (this.s.getOrDefault(var11.getKey(), 0) < (Integer)var11.getValue()) {
                return false;
             }

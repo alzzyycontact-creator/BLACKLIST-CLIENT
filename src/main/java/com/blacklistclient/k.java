@@ -901,13 +901,13 @@ public final class k {
          if (!var1 && Boolean.getBoolean("blacklist.debug")) {
             int var81 = var10 - 15;
 
-            for (Entry var84 : c5.G().entrySet()) {
+            for (var var84 : c5.G().entrySet()) {
                String var86 = (String)var84.getKey() + " " + var84.getValue();
                uw.z(var0, var86, var9 - uw.i(var86) - 5, var81, ez.PH);
                var81 -= 11;
             }
 
-            for (Entry var85 : c5.M().entrySet()) {
+            for (var var85 : c5.M().entrySet()) {
                String var87 = String.format(Locale.ROOT, "%s %.2f ms CPU", var85.getKey(), var85.getValue());
                uw.z(var0, var87, var9 - uw.i(var87) - 5, var81, ez.PH);
                var81 -= 11;

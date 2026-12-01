@@ -2918,7 +2918,7 @@ public final class sh extends s4 implements tc, fk.h {
             }
          }
 
-         for (Entry var4 : this.iU.entrySet()) {
+         for (var var4 : this.iU.entrySet()) {
             if (!((class_2338)var4.getKey()).equals(this.Y) && mc.field_1687.method_8320((class_2338)var4.getKey()).method_26215()) {
                this.iB++;
                this.wQ.put((class_2338)var4.getKey(), (class_2680)var4.getValue());

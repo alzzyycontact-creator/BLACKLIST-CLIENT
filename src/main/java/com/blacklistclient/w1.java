@@ -124,7 +124,7 @@ public final class w1 {
          B = null;
       }
 
-      for (Entry var25 : S.entrySet()) {
+      for (var var25 : S.entrySet()) {
          if (!((co)var25.getKey()).v()) {
             int var28 = ((g_)var25.getValue()).parts().stream().mapToInt(var0 -> var0.vertices().length / 8).sum();
             q8.v(

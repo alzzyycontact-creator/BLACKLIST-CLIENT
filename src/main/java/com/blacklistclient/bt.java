@@ -18,7 +18,7 @@ public final class bt {
    private static class_10538 Y;
 
    public static CompletableFuture<class_12081> H(l6.t var0) {
-      CompletableFuture var1 = W.get(var0.hash());
+      var var1 = W.get(var0.hash());
       if (var1 == null || var1.isCompletedExceptionally() && z(var0)) {
          class_310 var2 = class_310.method_1551();
          if (Y == null) {
@@ -28,7 +28,7 @@ public final class bt {
          class_2960 var3 = class_2960.method_60655("blacklist-client", "capes/" + var0.hash());
          Path var4 = var2.field_1697.toPath().resolve("config/blacklist-client/capes").resolve(var0.hash() + ".png");
          q8.v("Capes", "Loading {} from cache or {}", var0.label(), var0.url());
-         CompletableFuture var5 = Y.method_65861(var3, var4, var0.url(), false).whenCompleteAsync((var2x, var3x) -> {
+         var var5 = Y.method_65861(var3, var4, var0.url(), false).whenCompleteAsync((var2x, var3x) -> {
             if (var3x != null) {
                g(var0, var4, var3x);
             }
@@ -42,7 +42,7 @@ public final class bt {
    }
 
    public static class_12081 e(l6.t var0) {
-      CompletableFuture var1 = H(var0);
+      var var1 = H(var0);
       return var1.isDone() && !var1.isCompletedExceptionally() ? (class_12081)var1.join() : null;
    }
 

@@ -499,7 +499,7 @@ public final class jp {
 
          h.Q(var1, false);
 
-         for (Entry var3 : var1.entrySet()) {
+         for (var var3 : var1.entrySet()) {
             JsonElement var4 = (JsonElement)var3.getValue();
             if (!((String)var3.getKey()).equals("Text List")
                || !var4.isJsonPrimitive()
@@ -638,7 +638,7 @@ public final class jp {
                         "Highlight Fill Opacity",
                         "Highlight Glow"
                      );
-                     return;
+                     break label24;
                   }
 
                   var1 = var2.charAt(var7);

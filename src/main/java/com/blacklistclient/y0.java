@@ -204,7 +204,7 @@ public final class y0 {
    }
 
    public List<String> P(List<String> var1, String var2, String var3) {
-      Stream var4 = var1.stream().filter(var1x -> var1x.toLowerCase(Locale.ROOT).contains(var2.toLowerCase(Locale.ROOT)));
+      var var4 = var1.stream().filter(var1x -> var1x.toLowerCase(Locale.ROOT).contains(var2.toLowerCase(Locale.ROOT)));
       if (var3.equals("Favorites")) {
          var4 = var4.filter(this::i);
       }
@@ -557,7 +557,7 @@ public final class y0 {
       try {
          JsonObject var66 = var0.getAsJsonObject("recent");
          if (var66.size() <= 1000) {
-            for (Entry var74 : var66.entrySet()) {
+            for (var var74 : var66.entrySet()) {
                try {
                   com.blacklistclient.h.X((JsonElement)var74.getValue(), 1.0, 9.223372E18F, true);
                   var1.n((String)var74.getKey(), ((JsonElement)var74.getValue()).getAsLong());
@@ -671,7 +671,7 @@ public final class y0 {
                      b = List.of("Glow", "Tint", "Text", "None");
                      V = List.of("Pill", "Square", "Minimal");
                      D = List.of("Pill", "Minimal", "Classic");
-                     return;
+                     break label24;
                   }
 
                   var1 = var2.charAt(var7);

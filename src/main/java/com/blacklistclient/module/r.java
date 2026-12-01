@@ -64,7 +64,7 @@ public abstract class r extends Module {
    }
 
    public final List<lb<?>> A() {
-      ArrayList<com.blacklistclient.module.lw> var1 = new ArrayList<>();
+      ArrayList<lb<?>> var1 = new ArrayList<>();
 
       for (r.j var3 : this.V) {
          var1.add(var3.key());
@@ -196,7 +196,7 @@ public abstract class r extends Module {
             var1.add(new String[]{"State", "Swapping cards"});
          }
 
-         for (Entry var5 : this.m) {
+         for (var var5 : this.m) {
             int var6 = hu.f$ashu().m((hu.Type_q)var5.getValue()).size();
             var1.add(new String[]{(String)var5.getKey(), var6 == 0 ? "Not selected" : (var6 == 1 ? "Selected" : var6 + " selected")});
          }
@@ -217,7 +217,7 @@ public abstract class r extends Module {
       if (getMc() != null && getMc().field_1687 != null) {
          StringBuilder var1 = new StringBuilder();
 
-         for (Entry var3 : this.m) {
+         for (var var3 : this.m) {
             if (!var1.isEmpty()) {
                var1.append('\n');
             }

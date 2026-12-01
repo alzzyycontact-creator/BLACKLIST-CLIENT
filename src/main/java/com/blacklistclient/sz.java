@@ -1369,7 +1369,7 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private void o(class_2338 var1) {
-      Function var2 = var0 -> class_7923.field_41175.method_10221(mc.field_1687.method_8320(var0).method_26204()).method_12832()
+      Function<class_2338, String> var2 = var0 -> class_7923.field_41175.method_10221(mc.field_1687.method_8320(var0).method_26204()).method_12832()
          + (mc.field_1687.method_8316(var0).method_15769() ? "" : "+fluid");
       q8.G(
          this.getName(),

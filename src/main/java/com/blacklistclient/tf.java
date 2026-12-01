@@ -442,11 +442,11 @@ public final class tf extends t6 {
          this.JP = true;
          this.JK = var1;
          this.build();
-         com.blacklistclient.f.h("API", f.q.M);
+         com.blacklistclient.f.h("API", com.blacklistclient.f.q.M);
          this.o.P(var2, (var3x, var4) -> {
             this.JP = false;
             if (var4 != null) {
-               com.blacklistclient.f.h("API", f.q.t);
+               com.blacklistclient.f.h("API", com.blacklistclient.f.q.t);
                this.JK = this.Jd.v(var4);
                q8.L("API", "Config request failed: {}", this.JK);
                u6 var5 = ja.E(var4);
@@ -465,7 +465,7 @@ public final class tf extends t6 {
             } else {
                try {
                   var3.accept(var3x);
-                  com.blacklistclient.f.h("API", f.q.f);
+                  com.blacklistclient.f.h("API", com.blacklistclient.f.q.f);
                } catch (RuntimeException var6) {
                   this.JK = "Invalid server response. Nothing was loaded locally.";
                   q8.L("API", "Invalid config response: {}", var6.toString());

@@ -68,7 +68,7 @@ public final class q_ {
             this.R = new HashMap<>(var5);
          } else {
             if (this.t && !this.V.isEmpty()) {
-               for (Entry var7 : var4.entrySet()) {
+               for (var var7 : var4.entrySet()) {
                   int var8 = Math.max(0, (Integer)var7.getValue() - this.a.getOrDefault(var7.getKey(), 0));
 
                   while (var8-- > 0 && !this.V.isEmpty()) {
@@ -94,7 +94,7 @@ public final class q_ {
       } else {
          int var3 = 0;
 
-         for (Entry var5 : this.X.entrySet()) {
+         for (var var5 : this.X.entrySet()) {
             int var6 = var2.getOrDefault(var5.getKey(), 0);
             var3 += Math.min((Integer)var5.getValue(), var6);
          }

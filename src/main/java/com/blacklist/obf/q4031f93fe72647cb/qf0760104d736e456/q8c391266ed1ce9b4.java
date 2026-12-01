@@ -41,7 +41,7 @@ public abstract class q8c391266ed1ce9b4 {
          if (!var6.isEmpty()) {
             class_827 var7 = this.field_27741.method_3550((class_2636)var6.iterator().next());
             if (var7 != null) {
-               Collection<net.minecraft.class_2586> var8 = var5.O(this.field_4085, var1.method_71156(), var7.method_33893());
+               Collection<net.minecraft.class_2636> var8 = var5.O(this.field_4085, var1.method_71156(), var7.method_33893());
                LongOpenHashSet var9 = new LongOpenHashSet();
                var3.field_62646.removeIf(var2x -> var5.z(var2x.field_62673) && !var7.method_3563() && !b9.k().method_23093(new class_238(var2x.field_62673)));
 

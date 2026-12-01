@@ -113,7 +113,7 @@ public final class l4 {
                if (var7 != 0) {
                   int var8 = 0;
 
-                  for (Entry var10 : var4.entrySet()) {
+                  for (var var10 : var4.entrySet()) {
                      int var11 = Math.max(0, (Integer)var10.getValue() - this.w.getOrDefault(var10.getKey(), 0));
 
                      while (var11-- > 0 && var8 < var7) {
@@ -552,7 +552,7 @@ public final class l4 {
    private int Q(Map<Integer, Integer> var1) {
       int var2 = 0;
 
-      for (Entry var4 : var1.entrySet()) {
+      for (var var4 : var1.entrySet()) {
          var2 += Math.max(0, (Integer)var4.getValue() - this.e.getOrDefault(var4.getKey(), 0));
       }
 

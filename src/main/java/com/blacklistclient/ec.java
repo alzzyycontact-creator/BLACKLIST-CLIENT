@@ -80,7 +80,7 @@ public final class ec {
       try {
          JsonObject var15 = var0.getAsJsonObject("panels");
          if (var15 != null && var15.size() <= 32) {
-            for (Entry var4 : var15.entrySet()) {
+            for (var var4 : var15.entrySet()) {
                try {
                   JsonObject var5 = ((JsonElement)var4.getValue()).getAsJsonObject();
                   if (var5.get("x").getAsJsonPrimitive().isNumber() && var5.get("y").getAsJsonPrimitive().isNumber()) {

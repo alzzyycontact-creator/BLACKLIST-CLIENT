@@ -194,7 +194,7 @@ public final class wd implements AutoCloseable {
                }
 
                Object var23;
-               if (var23 == null || ((Object[])var23)[2] > 0) {
+               if (var23 == null || ((Number)((Object[])var23)[2]).intValue() > 0) {
                   this.y(var3, (int[])var23);
                }
             } catch (RuntimeException var20) {

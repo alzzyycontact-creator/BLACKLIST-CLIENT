@@ -32,7 +32,7 @@ public final class cg {
          return false;
       }
 
-      Optional var4 = var2.method_992(var0, var1);
+      var var4 = var2.method_992(var0, var1);
       if (var4.isEmpty()) {
          return false;
       }
@@ -44,7 +44,7 @@ public final class cg {
             return false;
          }
 
-         Optional var9 = var8.method_992(var0, var1);
+         var var9 = var8.method_992(var0, var1);
          if (var9.isPresent() && var0.method_1025((class_243)var9.get()) <= var5) {
             return false;
          }

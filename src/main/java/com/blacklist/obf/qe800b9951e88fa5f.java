@@ -152,7 +152,7 @@ final class qe800b9951e88fa5f {
    }
 
    private static Set<Path> m7() {
-      HashSet<java.nio.file.Path> var0 = f3;
+      Set<java.nio.file.Path> var0 = f3;
       if (var0 != null) {
          return var0;
       }

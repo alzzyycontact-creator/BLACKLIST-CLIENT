@@ -34,7 +34,7 @@ final class sk {
          this.q.keySet().removeIf(var2x -> this.D - this.U.getOrDefault(var2x, 0) > 4 || !var1.containsKey(var2x) || ((sk.t)var1.get(var2x)).count == 0);
          LinkedHashSet<com.blacklistclient.sk.f> var2 = new LinkedHashSet<>();
 
-         for (Entry var4 : var1.entrySet()) {
+         for (var var4 : var1.entrySet()) {
             sk.t var5 = this.S.get(var4.getKey());
             sk.t var6 = (sk.t)var4.getValue();
             int var7 = var6.count - (var5 != null && var5.map == var6.map ? var5.count : 0);
@@ -49,7 +49,7 @@ final class sk {
             }
          }
 
-         for (Entry var16 : this.S.entrySet()) {
+         for (var var16 : this.S.entrySet()) {
             sk.f var18 = (sk.f)var16.getKey();
             sk.t var20 = (sk.t)var16.getValue();
             sk.t var22 = (sk.t)var1.get(var18);

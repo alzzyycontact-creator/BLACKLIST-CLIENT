@@ -92,7 +92,7 @@ public final class ud {
             h.put(var23, var15);
          }
 
-         for (Entry var24 : h.entrySet()) {
+         for (var var24 : h.entrySet()) {
             var3.add(new ud.l((String)var24.getKey(), U.getOrDefault(var24.getKey(), 0), (Float)var24.getValue()));
          }
       }

@@ -59,7 +59,7 @@ public final class ja {
    public synchronized CompletableFuture<JsonObject> s() {
       if (this.H == null || this.H.isDone() && System.currentTimeMillis() - this.W >= 60000L) {
          this.W = System.currentTimeMillis();
-         CompletableFuture var1 = this.q.V("/api/status", false);
+         var var1 = this.q.V("/api/status", false);
          this.H = var1.thenApply(var1x -> {
             this.x = t4.L(var1x);
             q8.v("Status", "Service status received");
@@ -89,8 +89,8 @@ public final class ja {
          return CompletableFuture.failedFuture(new u6(403, "FORBIDDEN"));
       }
 
-      CompletableFuture var5 = this.q.E(var1, var2, var3, true, var4);
-      CompletableFuture var6 = var5.whenComplete((var3x, var4x) -> {
+      var var5 = this.q.E(var1, var2, var3, true, var4);
+      var var6 = var5.whenComplete((var3x, var4x) -> {
          if (var4x == null) {
             if (var2.equals("/api/profiles") && var1.equals("GET")) {
                try {

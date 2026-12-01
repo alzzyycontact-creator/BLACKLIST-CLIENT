@@ -34,7 +34,7 @@ final class se<T> {
    }
 
    void K() {
-      CompletableFuture var1 = this.q;
+      var var1 = this.q;
       this.q = null;
       if (var1 != null) {
          var1.cancel(true);

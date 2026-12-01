@@ -65,7 +65,7 @@ public final class iw {
          return var0;
       }
 
-      Optional var5 = var2.method_992(var0, var0.method_1019(var1.method_1021(var3 + 1.0)));
+      var var5 = var2.method_992(var0, var0.method_1019(var1.method_1021(var3 + 1.0)));
       return var5.orElseGet(() -> y(var0.method_1019(var1.method_1021(var0.method_1022(var2.method_1005()))), var2));
    }
 

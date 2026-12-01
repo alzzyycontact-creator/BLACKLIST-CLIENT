@@ -32,7 +32,7 @@ public final class i {
    private static void x(class_310 var0) {
       if (X != var0.field_1687) {
          if (var0.field_1724 != null) {
-            for (Entry var2 : S.entrySet()) {
+            for (var var2 : S.entrySet()) {
                if (var0.field_1724.method_31548().method_5438((Integer)var2.getKey()) == var2.getValue()) {
                   var0.field_1724.method_31548().method_5447((Integer)var2.getKey(), class_1799.field_8037);
                }
@@ -155,7 +155,7 @@ public final class i {
             e(var0);
          }
 
-         for (Entry var2 : new ArrayList<>(S.entrySet())) {
+         for (var var2 : new ArrayList<>(S.entrySet())) {
             int var3 = (Integer)var2.getKey();
             class_1799 var4 = (class_1799)var2.getValue();
             class_1799 var5 = var0.field_1724.method_31548().method_5438(var3);

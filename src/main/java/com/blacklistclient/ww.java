@@ -88,7 +88,7 @@ public final class ww {
                   c5.w("SelfVisuals outline mask", var8);
                   var8 = c5.X();
                   Object var23;
-                  if (var23 == null || ((Object[])var23)[2] > 0) {
+                  if (var23 == null || ((Number)((Object[])var23)[2]).intValue() > 0) {
                      Q(var2.i.getValue(), var2.x.getValue().floatValue(), var2.Y.getValue().floatValue(), var2.F.getValue() ? 0.2F : 0.0F, (int[])var23);
                   }
 

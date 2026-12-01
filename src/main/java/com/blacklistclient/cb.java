@@ -103,13 +103,13 @@ public final class cb {
 
             int var18 = var15.has("turn") ? var15.get("turn").getAsInt() : 0;
 
-            for (Entry var20 : var15.entrySet()) {
+            for (var var20 : var15.entrySet()) {
                if (((JsonElement)var20.getValue()).isJsonObject()) {
                   cb.x var21 = i((String)var20.getKey(), var3);
                   if (var21 == null) {
                      var12.s.add((String)var20.getKey());
                   } else {
-                     for (Entry var23 : ((JsonElement)var20.getValue()).getAsJsonObject().entrySet()) {
+                     for (var var23 : ((JsonElement)var20.getValue()).getAsJsonObject().entrySet()) {
                         int var24 = Arrays.asList(m).indexOf(var23.getKey());
                         if (var24 >= 0 && (var24 != 6 || w(var21)) && (var24 < 7 || var21 == cb.x.B || var24 == 7 && var21 == cb.x.z)) {
                            float var25 = ((JsonElement)var23.getValue()).getAsFloat();

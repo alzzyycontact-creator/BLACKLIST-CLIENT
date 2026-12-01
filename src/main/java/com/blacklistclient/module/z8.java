@@ -317,7 +317,7 @@ public abstract class z8 extends Module {
          Map<java.lang.Long, com.blacklistclient.h5.n> var5 = this.J.v$asMap();
          ArrayList<com.blacklistclient.module.z8.Type_p> var6 = new ArrayList<>(var5.size());
 
-         for (Entry var8 : var5.entrySet()) {
+         for (var var8 : var5.entrySet()) {
             var6.add(new z8.Type_p((Long)var8.getKey(), (h5.n)var8.getValue(), this.k((Long)var8.getKey())));
          }
 

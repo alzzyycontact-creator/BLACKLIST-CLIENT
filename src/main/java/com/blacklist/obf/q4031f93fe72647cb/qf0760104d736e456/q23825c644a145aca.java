@@ -105,7 +105,7 @@ public abstract class q23825c644a145aca {
    private void A() {
       class_310 var1 = class_310.method_1551();
       if (var1.method_18854() && var1.field_1724 != null) {
-         for (Entry var3 : this.m.entrySet()) {
+         for (var var3 : this.m.entrySet()) {
             class_1799 var4 = var3.getKey() == -1
                ? var1.field_1724.field_7512.method_34255()
                : var1.field_1724.method_31548().method_5438((Integer)var3.getKey());

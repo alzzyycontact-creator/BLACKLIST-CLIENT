@@ -587,7 +587,7 @@ public final class qk {
       if (var0 instanceof JsonObject var3 && var1 instanceof JsonObject var4) {
          JsonObject var5 = var3.deepCopy();
 
-         for (Entry var7 : var4.entrySet()) {
+         for (var var7 : var4.entrySet()) {
             JsonElement var8 = var2 instanceof JsonObject var9 ? var9.get((String)var7.getKey()) : null;
             var5.add((String)var7.getKey(), Q(var3.get((String)var7.getKey()), (JsonElement)var7.getValue(), var8));
          }
@@ -657,7 +657,7 @@ public final class qk {
       cj.Q(var4);
       JsonObject var5 = new JsonObject();
 
-      for (Entry var7 : var4.entrySet()) {
+      for (var var7 : var4.entrySet()) {
          String var8 = var2.stream().map(Module::getName).filter(((String)var7.getKey())::equalsIgnoreCase).findFirst().orElse((String)var7.getKey());
          var5.add(var8, (JsonElement)var7.getValue());
       }
@@ -666,7 +666,7 @@ public final class qk {
       var1.add("modules", var4);
       this.c.clear();
 
-      for (Entry var16 : var4.entrySet()) {
+      for (var var16 : var4.entrySet()) {
          String var17 = (String)var16.getKey();
          Module var9 = var2.stream().filter(var1x -> var1x.getName().equalsIgnoreCase(var17)).findFirst().orElse(null);
          if (var9 == null) {

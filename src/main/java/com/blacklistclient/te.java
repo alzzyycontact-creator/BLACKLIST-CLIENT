@@ -706,7 +706,7 @@ public final class te {
       void emit(class_332 var1, int var2) {
          class_12137 var3 = RenderSystem.getSamplerCache().method_75294(this.upright ? FilterMode.NEAREST : FilterMode.LINEAR);
 
-         for (Entry var5 : this.quads.entrySet()) {
+         for (var var5 : this.quads.entrySet()) {
             float var6 = Float.MAX_VALUE;
             float var7 = Float.MAX_VALUE;
             float var8 = -Float.MAX_VALUE;

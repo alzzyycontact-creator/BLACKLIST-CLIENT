@@ -162,7 +162,7 @@ public final class b extends fk.y implements uu.m {
                byte var14 = (byte)var10000;
                var10000 = Integer.signum(var14);
                if ((var10000 | -var10000) >>> 31 == 0) {
-                  var4 = new ArrayList(var6);
+                  var4 = new ArrayList<>(var6);
                }
             }
 

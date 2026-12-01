@@ -713,7 +713,7 @@ public final class s0 extends s4 implements tc, fk.h {
          StringBuilder var3 = new StringBuilder("Needs: ");
          int var4 = 0;
 
-         for (Entry var6 : var2.entrySet()) {
+         for (var var6 : var2.entrySet()) {
             if (var4 == 3) {
                var3.append(", ").append(var2.size() - 3).append(" more");
                break;
@@ -830,7 +830,7 @@ public final class s0 extends s4 implements tc, fk.h {
    private int W(s0.Type_j var1) {
       int var2 = 0;
 
-      for (Entry var4 : this.C(var1).entrySet()) {
+      for (var var4 : this.C(var1).entrySet()) {
          var2 += Math.max(0, (Integer)var4.getValue() - this.R$asint((class_1792)var4.getKey()));
       }
 
@@ -1102,7 +1102,7 @@ public final class s0 extends s4 implements tc, fk.h {
       Map<net.minecraft.class_1792, java.lang.Integer> var2 = this.C(var1);
       this.N("materials for " + this.mV.D() + " (" + var1.l(uo.t.L) + " missing, " + var1.l(uo.t.D) + " wrong blocks, " + var1.l(uo.t.m) + " turned wrong):");
 
-      for (Entry var4 : var2.entrySet()) {
+      for (var var4 : var2.entrySet()) {
          int var5 = this.R$asint((class_1792)var4.getKey());
          this.N(
             "  "
@@ -1124,7 +1124,7 @@ public final class s0 extends s4 implements tc, fk.h {
          }
       }
 
-      for (Entry var10 : var6.entrySet()) {
+      for (var var10 : var6.entrySet()) {
          this.N("  left out: " + var10.getValue() + " " + (String)var10.getKey());
       }
 
@@ -1178,7 +1178,7 @@ public final class s0 extends s4 implements tc, fk.h {
       var7.sort((var0, var1x) -> (Integer)var1x.getValue() - (Integer)var0.getValue());
       LinkedHashMap<net.minecraft.class_1792, java.lang.Integer> var8 = new LinkedHashMap<>();
 
-      for (Entry var10 : var7) {
+      for (var var10 : var7) {
          var8.put((class_1792)var10.getKey(), (Integer)var10.getValue());
       }
 
@@ -1503,7 +1503,7 @@ public final class s0 extends s4 implements tc, fk.h {
                Map<net.minecraft.class_1792, java.lang.Integer> var6 = this.C(var1);
                ArrayList<java.lang.String> var7 = new ArrayList<>();
 
-               for (Entry var9 : var6.entrySet()) {
+               for (var var9 : var6.entrySet()) {
                   int var10 = this.R$asint((class_1792)var9.getKey());
                   if (var10 < (Integer)var9.getValue()) {
                      var7.add((Integer)var9.getValue() - var10 + " " + R$asString((class_1792)var9.getKey()));
@@ -2753,7 +2753,7 @@ public final class s0 extends s4 implements tc, fk.h {
       } else if (!this.J.isEmpty()) {
          ArrayList<java.lang.String> var5 = new ArrayList<>();
 
-         for (Entry var8 : this.J.entrySet()) {
+         for (var var8 : this.J.entrySet()) {
             var5.add(var8.getValue() + " " + (var8.getKey() == null ? "unplaceable" : R$asString((class_1792)var8.getKey())));
          }
 
@@ -5090,7 +5090,7 @@ public final class s0 extends s4 implements tc, fk.h {
    private boolean P$asboolean(s0.Type_j var1) {
       this.c.clear();
 
-      for (Entry var3 : this.C(var1).entrySet()) {
+      for (var var3 : this.C(var1).entrySet()) {
          int var4 = (Integer)var3.getValue() - this.R$asint((class_1792)var3.getKey());
          if (var4 > 0) {
             this.c.put((class_1792)var3.getKey(), var4);
@@ -5142,7 +5142,7 @@ public final class s0 extends s4 implements tc, fk.h {
       fk.N(this);
       ArrayList<java.lang.String> var14 = new ArrayList<>();
 
-      for (Entry var16 : this.c.entrySet()) {
+      for (var var16 : this.c.entrySet()) {
          var14.add(var16.getValue() + " " + R$asString((class_1792)var16.getKey()));
       }
 
@@ -5779,7 +5779,7 @@ public final class s0 extends s4 implements tc, fk.h {
          if (this.mp.isEmpty()) {
             this.v("nothing needs buying");
          } else {
-            for (Entry var9 : this.mp.entrySet()) {
+            for (var var9 : this.mp.entrySet()) {
                this.N("  to buy: " + var9.getValue() + " " + R$asString((class_1792)var9.getKey()));
             }
 
@@ -5791,7 +5791,7 @@ public final class s0 extends s4 implements tc, fk.h {
    static Map<class_1792, Integer> J(Map<class_1792, Integer> var0, Map<class_1792, Integer> var1) {
       LinkedHashMap<net.minecraft.class_1792, java.lang.Integer> var2 = new LinkedHashMap<>();
 
-      for (Entry var4 : var0.entrySet()) {
+      for (var var4 : var0.entrySet()) {
          int var5 = (Integer)var4.getValue() - var1.getOrDefault(var4.getKey(), 0);
          if (var5 > 0) {
             var2.put((class_1792)var4.getKey(), var5);
@@ -5822,7 +5822,7 @@ public final class s0 extends s4 implements tc, fk.h {
          return s0.Type_u.r;
       }
 
-      for (Entry var4 : this.mp.entrySet()) {
+      for (var var4 : this.mp.entrySet()) {
          class_1792 var5 = (class_1792)var4.getKey();
          if ((Integer)var4.getValue() > 0 && !this.kf.contains(var5)) {
             if (this.L3 <= 0) {
@@ -5917,21 +5917,21 @@ public final class s0 extends s4 implements tc, fk.h {
       var3.append(": bought ").append(y(this.gi)).append(" blocks for ").append(wh.y(this.f)).append(", put ").append(y(this.kO)).append(" into the chests");
       this.N(var3 + ".");
 
-      for (Entry var5 : this.gi.entrySet()) {
+      for (var var5 : this.gi.entrySet()) {
          this.N("  bought " + var5.getValue() + " " + R$asString((class_1792)var5.getKey()) + ", put away " + this.kO.getOrDefault(var5.getKey(), 0));
       }
 
       if (!this.D.isEmpty()) {
          ArrayList<java.lang.String> var7 = new ArrayList<>();
 
-         for (Entry var6 : this.D.entrySet()) {
+         for (var var6 : this.D.entrySet()) {
             var7.add(var6.getValue() + " " + R$asString((class_1792)var6.getKey()));
          }
 
          this.N("  still in your inventory, no chest had room: " + String.join(", ", var7));
       }
 
-      for (Entry var10 : this.mp.entrySet()) {
+      for (var var10 : this.mp.entrySet()) {
          String var11 = this.kX.containsKey(var10.getKey())
             ? this.kX.get(var10.getKey())
             : (
@@ -6160,7 +6160,7 @@ public final class s0 extends s4 implements tc, fk.h {
          var4 = var6;
          var5 = 32 - this.R$asint(var6);
       } else {
-         for (Entry var8 : this.C(var1).entrySet()) {
+         for (var var8 : this.C(var1).entrySet()) {
             class_1792 var9 = (class_1792)var8.getKey();
             if (!this.kf.contains(var9) && this.J.containsKey(var9)) {
                int var10 = (Integer)var8.getValue() - this.R$asint(var9);
@@ -6583,7 +6583,7 @@ public final class s0 extends s4 implements tc, fk.h {
       if (!var5.isEmpty()) {
          ArrayList<java.lang.String> var11 = new ArrayList<>();
 
-         for (Entry var9 : var5.entrySet()) {
+         for (var var9 : var5.entrySet()) {
             var11.add(var9.getValue() + " " + (String)var9.getKey());
          }
 

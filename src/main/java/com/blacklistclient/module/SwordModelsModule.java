@@ -96,7 +96,7 @@ public final class SwordModelsModule extends Module {
          return null;
       }
 
-      Optional var2 = class_7923.field_41178.method_10223(var1);
+      var var2 = class_7923.field_41178.method_10223(var1);
       return var2.isPresent() && ((class_6883)var2.get()).method_40220(class_3489.field_42611) ? var1 : null;
    }
 

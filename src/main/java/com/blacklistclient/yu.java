@@ -360,7 +360,7 @@ public final class yu {
             }
          }
 
-         for (Entry var17 : this.P.entrySet()) {
+         for (var var17 : this.P.entrySet()) {
             class_2680 var19 = ((class_2680)var17.getValue()).method_26204() instanceof class_2426
                ? (class_2680)((class_2680)var17.getValue()).method_11657(class_2741.field_12484, true)
                : C((class_2680)var17.getValue());
@@ -383,7 +383,7 @@ public final class yu {
 
    private void h(class_310 var1) {
       if (var1.field_1687 != null && var1.field_1687 == this.s) {
-         for (Entry var3 : this.P.entrySet()) {
+         for (var var3 : this.P.entrySet()) {
             class_2680 var4 = ((class_2680)var3.getValue()).method_26204() instanceof class_2426
                ? (class_2680)((class_2680)var3.getValue()).method_11657(class_2741.field_12484, true)
                : C((class_2680)var3.getValue());
