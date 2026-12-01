@@ -19,6 +19,8 @@ TEXT_EXT = {".kt", ".java", ".json", ".properties", ".xml", ".html", ".js",
 PROTECTED = [
     "net.ccbluex:",                      # combined maven coordinates (net.ccbluex:artifact)
     'group = "net.ccbluex"',             # split maven coordinates in version catalogs
+    "net.ccbluex.liquidbounce.authlib",  # bundled lib package (mc-authlib jar)
+    "net.ccbluex.liquidbounce.mcef",     # bundled lib package (mcef jar)
     "net.ccbluex.fastutil",              # third-party lib package (fastutil4k jar)
     "net.ccbluex.discordipc",            # third-party lib package (jitpack discord-ipc jar)
     "com.github.CCBlueX",                # jitpack coordinate for discord-ipc
