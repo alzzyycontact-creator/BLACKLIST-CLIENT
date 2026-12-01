@@ -87,6 +87,43 @@ class Patch {
             subprocess.run(['javac', '--release', '21', '-d', str(directory / 'classes'), str(source)],
                            check=True, capture_output=True, text=True)
 
+    def test_generic_recovery_is_separate_and_uses_concrete_types(self):
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            tools = directory / 'tools'
+            self.compile_tools(tools, 'RecoverGenericLocals')
+            sources = directory / 'sources'
+            sources.mkdir()
+            source = sources / 'Generics.java'
+            source.write_text('''import java.util.*;
+class Generics {
+  static List<String> values() {
+    ArrayList list = new ArrayList();
+    list.add("x");
+    return list;
+  }
+  static int counts() {
+    HashMap map = new HashMap();
+    map.merge("x", 1, Integer::sum);
+    return (int)map.get("x");
+  }
+  public static void main(String[] args) {
+    if (!values().equals(List.of("x")) || counts() != 1) throw new AssertionError();
+  }
+}''')
+            before = source.read_text()
+            proposal = directory / 'proposed'
+            subprocess.run(['java', '-cp', str(tools), 'RecoverGenericLocals', str(sources), '', str(proposal)],
+                           check=True, capture_output=True, text=True)
+            self.assertEqual(source.read_text(), before)
+            recovered = proposal / 'Generics.java'
+            self.assertIn('ArrayList<java.lang.String>', recovered.read_text())
+            self.assertIn('HashMap<java.lang.String, java.lang.Integer>', recovered.read_text())
+            subprocess.run(['javac', '--release', '21', '-d', str(directory / 'classes'), str(recovered)],
+                           check=True, capture_output=True, text=True)
+            subprocess.run(['java', '-cp', str(directory / 'classes'), 'Generics'],
+                           check=True, capture_output=True, text=True)
+
     def test_no_remaining_illegal_method_or_nested_type_field_collisions(self):
         with tempfile.TemporaryDirectory() as directory:
             self.compile_tools(directory, 'FindMethodCollisions', 'FindTypeFieldCollisions')

@@ -50,30 +50,34 @@ def main():
     # Publish lossless, bounded pages through the GitHub API too, rather than
     # silently dropping the middle of the compiler output. Each page stays below
     # GitHub's 65,535-byte check-output limit, including non-ASCII diagnostics.
-    encoded = text.encode('utf-8')
-    pages = []
-    while encoded:
-        page = encoded[:48000].decode('utf-8', errors='ignore')
-        pages.append(page)
-        encoded = encoded[len(page.encode('utf-8')):]
-    for index, page in enumerate(pages):
-        page_payload = dict(payload)
-        page_payload['name'] = f'Compiler log {index + 1:03d}/{len(pages):03d}'
-        page_payload['output'] = {
-            'title': f'Full compiler log, page {index + 1} of {len(pages)}',
-            # JSON text preserves newlines and backticks without markdown loss.
-            'summary': 'Lossless compiler-log page; decode output.text as JSON.',
-            'text': json.dumps(page, ensure_ascii=False),
-        }
-        path.write_text(json.dumps(page_payload))
-        page_result = subprocess.run(
-            ['gh', 'api', '--method', 'POST',
-             f'repos/{os.environ["GITHUB_REPOSITORY"]}/check-runs',
-             '--input', str(path), '--jq', '.id'], capture_output=True, text=True)
-        if page_result.returncode:
-            print(f'Could not publish compiler page {index + 1}: {page_result.stderr}')
-            break
-        print(f'Published compiler page {index + 1}: {page_result.stdout.strip()}')
+    documents = [('Compiler log', text)]
+    proposal = DIAGNOSTICS / 'source-recovery.patch'
+    if proposal.is_file() and proposal.stat().st_size:
+        documents.append(('Source recovery proposal', proposal.read_text()))
+    for label, document in documents:
+        encoded = document.encode('utf-8')
+        pages = []
+        while encoded:
+            page = encoded[:40000].decode('utf-8', errors='ignore')
+            pages.append(page)
+            encoded = encoded[len(page.encode('utf-8')):]
+        for index, page in enumerate(pages):
+            page_payload = dict(payload)
+            page_payload['name'] = f'{label} {index + 1:03d}/{len(pages):03d}'
+            page_payload['output'] = {
+                'title': f'{label}, page {index + 1} of {len(pages)}',
+                'summary': 'Lossless diagnostic page; decode output.text as JSON. Proposals are not build inputs.',
+                'text': json.dumps(page, ensure_ascii=False),
+            }
+            path.write_text(json.dumps(page_payload))
+            page_result = subprocess.run(
+                ['gh', 'api', '--method', 'POST',
+                 f'repos/{os.environ["GITHUB_REPOSITORY"]}/check-runs',
+                 '--input', str(path), '--jq', '.id'], capture_output=True, text=True)
+            if page_result.returncode:
+                print(f'Could not publish {label} page {index + 1}: {page_result.stderr}')
+                break
+            print(f'Published {label} page {index + 1}: {page_result.stdout.strip()}')
 
 
 if __name__ == '__main__':

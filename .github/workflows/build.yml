@@ -75,6 +75,10 @@ jobs:
           set -o pipefail
           mkdir -p target/diagnostics
           mvn --batch-mode --no-transfer-progress package 2>&1 | tee target/diagnostics/maven-package.log
+      - name: Propose erased generic type recovery without modifying build inputs
+        if: failure()
+        continue-on-error: true
+        run: python3 tools/propose_generic_recovery.py
       - name: Publish readable full compiler diagnostics
         if: always()
         env:
