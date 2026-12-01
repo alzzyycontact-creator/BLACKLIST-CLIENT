@@ -32,3 +32,11 @@ JARs are preserved; no recovered reference-client bytecode is shipped.
 Read [BUILD_STATUS.md](BUILD_STATUS.md) for the current verification boundary.
 Compilation is not a device launch test. Upstream automatic installer and
 unowned service identities are intentionally disabled; see recovery notes.
+
+## Latest verified named build
+
+[Download the compiled JAR artifact](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46754410134/artifacts/15542804124).
+Extract `BlackListClient-1.21.11-2.3.1.jar` from the artifact ZIP.
+This named-source build passed full Maven compilation, 38 tests and an actual-JAR
+check of all assigned class entries and nested mixin registrations. Game launch
+remains untested. Full naming inventory: `recovery/type-names.json`.

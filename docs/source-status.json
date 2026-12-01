@@ -1,5 +1,5 @@
 {
-  "status": "clean-restart-full-source-maven-build-verified",
+  "status": "all-active-java-filenames-assigned-full-source-maven-build-verified",
   "minecraft": "1.21.11",
   "loader": "fabric",
   "java": 21,
@@ -11,10 +11,10 @@
   "game_launch_tested": false,
   "recovery_provenance": "recovery/README.md",
   "semantic_class_names_verified": 6,
-  "unknown_symbols": "retained, not guessed",
+  "unknown_symbols": "All top-level filenames assigned; provisional API/unknown-role names explicitly labeled. Nested names and member names retained.",
   "last_full_compile": {
-    "source_commit": "9d58da4f4abac2b2a17d95434b34bca97a50e494",
-    "workflow_run": 46748584420,
+    "source_commit": "216a73f7cd3998b9967d5899b44b4ea2b18934c8",
+    "workflow_run": 46754410134,
     "source_files": 1009,
     "javac_errors": 0,
     "minecraft_classpath_prepared": true,
@@ -23,13 +23,27 @@
     "game_launch_tested": false,
     "artifact": {
       "name": "BlackListClient-1.21.11-compiled",
-      "id": 15540562879,
-      "url": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46748584420/artifacts/15540562879",
-      "archive_bytes": 18472096,
-      "archive_sha256": "bdf3b842e1616f9bcaf5e991ea00dd91bc348b08a6a75bd11b8669dd6a6980fc",
+      "id": 15542804124,
+      "url": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46754410134/artifacts/15542804124",
+      "archive_bytes": 18525861,
+      "archive_sha256": "8fbfde17648b2fc096ecb1ec2c4c69d36d647671e68a8e8cb8c2fcd29abbd418",
       "jar_filename": "BlackListClient-1.21.11-2.3.1.jar"
     },
-    "regression_tests_passed": 36
+    "regression_tests_passed": 38,
+    "actual_jar_type_and_nested_mixin_names_verified": true
   },
-  "runtime_status": "Original ZIP startup/menu behavior retained. Real device Minecraft/Aerix launch has not been tested."
+  "runtime_status": "Original ZIP startup/menu behavior retained. Real device Minecraft/Aerix launch has not been tested.",
+  "top_level_naming": {
+    "active_java_files": 1009,
+    "renamed_obfuscated_files": 826,
+    "retained_readable_files": 183,
+    "attributed_source_edits": 27177,
+    "remaining_obfuscated_active_filenames": 0,
+    "reviewed_roles": 23,
+    "annotation_target_names": 237,
+    "provisional_api_roles": 341,
+    "provisional_unresolved_roles": 225,
+    "inventory": "recovery/type-names.json",
+    "replay": "recovery/type-name-edits.tsv"
+  }
 }

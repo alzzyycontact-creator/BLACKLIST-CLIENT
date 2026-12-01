@@ -2,18 +2,14 @@
 
 ## Yeni JAR
 
-**Dosya isimlendirmesi sonrası en yeni JAR için bu dalın son başarılı workflow
-artifact’ini kullanın. Aşağıdaki sabit bağlantı, isimlendirme öncesi doğrulanmış
-temiz başlangıç derlemesidir.**
-
 Bu teslim önceki 1.014 dosyalık feature sürümü değildir. Orijinal
 `NewBlacklist.zip` içindeki 1.007 Java girdisinden, açık onarım yaması ve kanıta
 dayalı isim eşlemesiyle yeniden üretildi. İki marka geometrisi yardımcısıyla
 **1.009 aktif Java kaynağı** bulunur.
 
-[Temiz derlemenin JAR artifact'ini indir](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46748584420/artifacts/15540562879).
+[Temiz derlemenin JAR artifact'ini indir](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46754410134/artifacts/15542804124).
 Artifact ZIP'ini açın ve içindeki `BlackListClient-1.21.11-2.3.1.jar` dosyasını alın.
-Bu workflow'da tam Maven derlemesi **0 javac hatasıyla** tamamlandı; **36 test geçti**.
+Bu workflow'da tam Maven derlemesi **0 javac hatasıyla** tamamlandı; **38 test geçti**.
 
 Minecraft **1.21.11**, Fabric Loader **0.19.5**, uyumlu Fabric API ve **Java 21**
 ile önce ayrı, temiz bir test profilinde deneyin. Kaynak ZIP'ini `mods` dizinine
