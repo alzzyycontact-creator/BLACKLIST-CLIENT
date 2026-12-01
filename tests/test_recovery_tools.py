@@ -65,9 +65,12 @@ class RecoveryToolTests(unittest.TestCase):
             source.write_text('''package demo;
 @interface Mixin { Class<?> value(); }
 class Owner { enum Kind { ON } }
+class Worker { int Kind; int Kind() { return 1; } }
 class Fixture {
-  int Owner;
+  Worker Owner;
   Object value() { return Owner.Kind.ON; }
+  Object field() { return Owner.Kind; }
+  Object call() { return Owner.Kind(); }
   String text = "Owner.Kind.ON";
 }
 class Target { }
@@ -81,6 +84,8 @@ class Patch {
                            check=True, capture_output=True, text=True)
             result = source.read_text()
             self.assertIn('return demo.Owner.Kind.ON;', result)
+            self.assertIn('return Owner.Kind;', result)  # An instance field, not the nested enum.
+            self.assertIn('return Owner.Kind();', result)  # An instance method, not a type name.
             self.assertIn('return (Target)(Object)this;', result)
             self.assertIn('return (Object)this == target;', result)
             self.assertIn('"Owner.Kind.ON"', result)

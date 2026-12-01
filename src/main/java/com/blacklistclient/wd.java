@@ -179,6 +179,7 @@ public final class wd implements AutoCloseable {
                RenderSystem.outputColorTextureOverride = this.h.V.method_71639();
                RenderSystem.outputDepthTextureOverride = this.h.V.method_71640();
 
+               int[] maskBounds;
                try {
                   gv.S(this.h.V.field_1482, this.h.V.field_1481);
 
@@ -188,14 +189,13 @@ public final class wd implements AutoCloseable {
 
                   this.U.P();
                } finally {
-                  int[] var8 = gv.E();
+                  maskBounds = gv.E();
                   RenderSystem.outputColorTextureOverride = var5;
                   RenderSystem.outputDepthTextureOverride = var6;
                }
 
-               Object var23;
-               if (var23 == null || ((Number)((Object[])var23)[2]).intValue() > 0) {
-                  this.y(var3, (int[])var23);
+               if (maskBounds == null || maskBounds[2] > 0) {
+                  this.y(var3, maskBounds);
                }
             } catch (RuntimeException var20) {
                this.e("entity mask/composite", var20);
