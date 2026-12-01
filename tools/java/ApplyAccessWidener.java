@@ -11,7 +11,9 @@ import org.objectweb.asm.Opcodes;
 public final class ApplyAccessWidener {
    public static void main(String[] args) throws Exception {
       AccessWidener widener = new AccessWidener();
-      new AccessWidenerReader(widener).read(Files.readAllBytes(Path.of(args[2])), "intermediary");
+      for (int i = 2; i < args.length; i++) {
+         new AccessWidenerReader(widener).read(Files.readAllBytes(Path.of(args[i])), "intermediary");
+      }
       try (ZipFile input = new ZipFile(args[0]); ZipOutputStream output = new ZipOutputStream(Files.newOutputStream(Path.of(args[1])))) {
          var entries = input.entries();
          while (entries.hasMoreElements()) {

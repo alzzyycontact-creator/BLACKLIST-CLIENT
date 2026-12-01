@@ -246,7 +246,7 @@ public final class l9 extends lc {
          long var3 = Double.doubleToLongBits(var8.getValue());
          long var5 = var11 == null ? 0L : Double.doubleToLongBits(var11.getValue());
          if (this.W == null || this.x != var3 || this.v != var5) {
-            this.W = !var8.S() && var11 == null && !var8.L() ? BigDecimal.valueOf(var8.getValue()).stripTrailingZeros().toPlainString() : var8.r();
+            this.W = !var8.S() && var11 == null && !var8.usesCompactNotation() ? BigDecimal.valueOf(var8.getValue()).stripTrailingZeros().toPlainString() : var8.r();
             this.x = var3;
             this.v = var5;
          }
@@ -896,7 +896,7 @@ public final class l9 extends lc {
          return this.C.character(var1);
       }
 
-      int var2 = this.s instanceof com.blacklistclient.module.lo var3 && var3.L() && "kKmMbBtT,$".indexOf(var1) >= 0 ? 1 : 0;
+      int var2 = this.s instanceof com.blacklistclient.module.lo var3 && var3.usesCompactNotation() && "kKmMbBtT,$".indexOf(var1) >= 0 ? 1 : 0;
       if (this.M && this.l && ("0123456789.-+eE".indexOf(var1) >= 0 || var2 != 0)) {
          if (this.V) {
             this.E = "";

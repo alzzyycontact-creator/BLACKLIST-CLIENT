@@ -43,7 +43,7 @@ public final class h7 {
          }
       }
 
-      d.p();
+      d.beginFrame();
       x = false;
       s = false;
       X = false;
@@ -89,7 +89,7 @@ public final class h7 {
    }
 
    public static void c() {
-      d.Q();
+      d.markDepthChanged();
    }
 
    public static GpuTextureView I() {
@@ -116,7 +116,7 @@ public final class h7 {
             d.N();
          }
 
-         if (!d.p()) {
+         if (!d.isColorCurrent()) {
             p(var0, E);
             d.H();
             c5.V("Scene color copies", 1L);
@@ -153,15 +153,15 @@ public final class h7 {
             X();
             F = y("BlackList shared scene depth", var0);
             D = RenderSystem.getDevice().createTextureView(F);
-            d.Q();
+            d.markDepthChanged();
          }
 
          if (var0 != q) {
             q = var0;
-            d.Q();
+            d.markDepthChanged();
          }
 
-         if (!d.Q()) {
+         if (!d.isDepthCurrent()) {
             p(var0, F);
             d.L();
             c5.V("Scene depth copies", 1L);
@@ -209,7 +209,7 @@ public final class h7 {
       return n(E) + n(F) + n(W);
    }
 
-   public static void d() {
+   public static void releaseUnused() {
       long var0 = E == null && F == null ? 0L : System.nanoTime();
       if (X) {
          u = var0;
@@ -275,7 +275,7 @@ public final class h7 {
          }
       }
 
-      d.Q();
+      d.markDepthChanged();
    }
 
    private static void V() {

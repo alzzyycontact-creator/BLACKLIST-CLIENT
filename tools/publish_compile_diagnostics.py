@@ -17,14 +17,22 @@ def main():
     text = log.read_text() if log.exists() else 'No full compiler output; dependency preparation may have failed.'
     report = DIAGNOSTICS / 'client-compile.json'
     compiled = report.exists() and json.loads(report.read_text())['client_compilation_verified']
+    error_file = DIAGNOSTICS / 'client-errors.json'
+    overview = ''
+    if error_file.exists():
+        errors = json.loads(error_file.read_text())
+        focus = [error for error in errors['errors'] if '/account/' in error['file'] or error['file'].endswith('HitFXModule.java')]
+        overview = (f"Total javac errors: {errors['count']}\n\nTop files:\n```json\n"
+                    + json.dumps(dict(list(errors['by_file'].items())[:30]), indent=2)
+                    + '\n```\n\nAccount/HitFX diagnostics:\n```json\n' + json.dumps(focus[:60], indent=2) + '\n```\n\n')
     payload = {
         'name': 'Full client compiler diagnostics', 'head_sha': os.environ['GITHUB_SHA'],
         'status': 'completed', 'conclusion': 'success' if compiled else 'failure',
         'details_url': f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}',
         'output': {
             'title': 'Client compiled (game launch not tested)' if compiled else 'Client build is still failing; no mod artifact',
-            'summary': ('Real Minecraft/Fabric classpath compile. Full log is also available in the diagnostics artifact.\n\n```text\n'
-                        + text[:57000].replace('```', "'''") + '\n```\n' + text[-3000:].replace('```', "'''")),
+            'summary': (overview[:18000] + 'Real Minecraft/Fabric classpath compile. Full log is available in the diagnostics artifact.\n\n```text\n'
+                        + text[:38000].replace('```', "'''") + '\n```\n' + text[-3000:].replace('```', "'''")),
         },
     }
     path = DIAGNOSTICS / 'github-check.json'

@@ -37,7 +37,7 @@ public class lo extends lb<Double> {
       return this;
    }
 
-   public boolean L() {
+   public boolean usesCompactNotation() {
       return this.z;
    }
 

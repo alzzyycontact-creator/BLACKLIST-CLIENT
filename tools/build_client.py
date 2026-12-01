@@ -8,6 +8,8 @@ import argparse
 import hashlib
 import json
 import os
+import re
+from collections import Counter
 from pathlib import Path
 import shutil
 import subprocess
@@ -100,19 +102,6 @@ def prepare_classpath(java, javac):
         except Exception:
             remapped.unlink(missing_ok=True)
             raise
-    aw = ROOT / 'src/main/resources/blacklistclient.accesswidener'
-    aw_library = maven(FABRIC, 'net.fabricmc', 'access-widener', '2.1.0')
-    aw_tool = TARGET / 'aw-tool'
-    aw_tool.mkdir(parents=True, exist_ok=True)
-    tool_classpath = os.pathsep.join(map(str, [aw_library, remapper]))
-    run([javac, '--release', '21', '-cp', tool_classpath, '-d', aw_tool, ROOT / 'tools/java/ApplyAccessWidener.java'], 'compile-aw-tool')
-    widened = CACHE / ('minecraft-intermediary-aw-' + hashlib.sha256(aw.read_bytes()).hexdigest()[:16] + '.jar')
-    if not widened.is_file():
-        try:
-            run([java, '-cp', str(aw_tool) + os.pathsep + tool_classpath, 'ApplyAccessWidener', remapped, widened, aw], 'apply-access-widener')
-        except Exception:
-            widened.unlink(missing_ok=True)
-            raise
     dependencies = [
         maven(FABRIC, 'net.fabricmc', 'fabric-loader', '0.19.5'),
         maven(FABRIC, 'net.fabricmc.fabric-api', 'fabric-api', '0.141.6+1.21.11'),
@@ -126,6 +115,34 @@ def prepare_classpath(java, javac):
     seen = set()
     for dependency in dependencies + sorted((ROOT / 'src/main/resources/META-INF/jars').glob('*.jar')):
         nested.extend(extract_nested(dependency, CACHE / 'nested', seen))
+    # Fabric modules can make game internals public through their own AW files.
+    # Mirror the complete runtime mod set on the compile classpath as Loom would.
+    wideners = [ROOT / 'src/main/resources/blacklistclient.accesswidener']
+    for dependency in nested:
+        with zipfile.ZipFile(dependency) as archive:
+            if 'fabric.mod.json' not in archive.namelist():
+                continue
+            metadata = json.loads(archive.read('fabric.mod.json'))
+            resource = metadata.get('accessWidener')
+            if resource:
+                content = archive.read(resource)
+                file = CACHE / 'wideners' / (hashlib.sha256(content).hexdigest() + '.accesswidener')
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(content)
+                wideners.append(file)
+    widener_digest = hashlib.sha256(b''.join(path.read_bytes() for path in wideners)).hexdigest()
+    aw_library = maven(FABRIC, 'net.fabricmc', 'access-widener', '2.1.0')
+    aw_tool = TARGET / 'aw-tool'
+    aw_tool.mkdir(parents=True, exist_ok=True)
+    tool_classpath = os.pathsep.join(map(str, [aw_library, remapper]))
+    run([javac, '--release', '21', '-cp', tool_classpath, '-d', aw_tool, ROOT / 'tools/java/ApplyAccessWidener.java'], 'compile-aw-tool')
+    widened = CACHE / ('minecraft-intermediary-aw-' + widener_digest[:16] + '.jar')
+    if not widened.is_file():
+        try:
+            run([java, '-cp', str(aw_tool) + os.pathsep + tool_classpath, 'ApplyAccessWidener', remapped, widened, *wideners], 'apply-access-widener')
+        except Exception:
+            widened.unlink(missing_ok=True)
+            raise
     classpath = list(dict.fromkeys([widened, *libraries, *nested]))
     provenance = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in classpath}
     (DIAGNOSTICS / 'compile-classpath.json').write_text(json.dumps(provenance, indent=2) + '\n')
@@ -145,11 +162,17 @@ def compile_sources(javac, classpath):
     result = subprocess.run([javac, '@' + str(argfile)], cwd=ROOT, capture_output=True, text=True)
     text = result.stdout + result.stderr
     (DIAGNOSTICS / 'client-javac.log').write_text(text)
+    errors = [{'file': match[1], 'line': int(match[2]), 'message': match[3]} for match in re.finditer(
+        r'^.*?src/main/java/(.*?):(\d+): error: (.*)$', text, re.MULTILINE)]
+    (DIAGNOSTICS / 'client-errors.json').write_text(json.dumps({
+        'count': len(errors), 'by_file': dict(Counter(error['file'] for error in errors).most_common()),
+        'errors': errors,
+    }, indent=2) + '\n')
     print(text, end='')
     report = {'status': 'compiled' if result.returncode == 0 else 'compile-errors', 'returncode': result.returncode,
               'scope': 'all recovered Java sources against real Minecraft 1.21.11 intermediary + access widener + Fabric libraries',
               'source_files': len(sources), 'client_compilation_verified': result.returncode == 0,
-              'game_launch_tested': False, 'javac': javac, 'release': 21}
+              'game_launch_tested': False, 'javac': javac, 'release': 21, 'error_count': len(errors)}
     (DIAGNOSTICS / 'client-compile.json').write_text(json.dumps(report, indent=2) + '\n')
     if result.returncode:
         raise RuntimeError('Full client javac failed. No mod JAR was produced. See target/diagnostics/client-javac.log')

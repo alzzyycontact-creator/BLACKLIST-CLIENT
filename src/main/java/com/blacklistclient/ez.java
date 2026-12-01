@@ -90,7 +90,7 @@ public final class ez {
    }
 
    public static ez.m G(boolean var0, double var1, boolean var3, ez.j var4) {
-      int[] var5 = v();
+      int[] var5 = paletteSnapshot();
       boolean var6 = b;
       boolean var7 = Y;
       long var8 = w;
@@ -184,7 +184,7 @@ public final class ez {
       return var10;
    }
 
-   private static int[] v() {
+   private static int[] paletteSnapshot() {
       return new int[]{Z, M, K, H, PH, D, C, t, B, p, d, PC, P, I, k, o, J, g, PX, Pi, m, X, V, j, U};
    }
 

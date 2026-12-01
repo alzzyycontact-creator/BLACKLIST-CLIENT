@@ -20,6 +20,18 @@ class CompilerRecoveryTests(unittest.TestCase):
             result = subprocess.run(['java', '-cp', directory, 'BuilderLayoutSmoke'], check=True, capture_output=True, text=True)
             self.assertIn('PASS:', result.stdout)
 
+    def test_recovered_capture_state_and_numeric_settings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            files = ['src/main/java/com/blacklistclient/gp.java',
+                     'src/main/java/com/blacklistclient/module/lb.java',
+                     'src/main/java/com/blacklistclient/module/lo.java', 'tests/java/RecoveredCoreSmoke.java']
+            subprocess.run(['javac', '--release', '21', '-d', directory, *[str(ROOT / file) for file in files]],
+                           check=True, capture_output=True, text=True)
+            result = subprocess.run(['java', '-cp', directory, 'RecoveredCoreSmoke'], check=True, capture_output=True, text=True)
+            self.assertIn('PASS:', result.stdout)
+        self.assertIn('!var8.usesCompactNotation()', (ROOT / 'src/main/java/com/blacklistclient/l9.java').read_text())
+        self.assertIn('h7::releaseUnused', (ROOT / 'src/main/java/com/blacklistclient/wc.java').read_text())
+
     def test_safe_repair_preserves_strings_comments_side_effects_and_unicode_offsets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

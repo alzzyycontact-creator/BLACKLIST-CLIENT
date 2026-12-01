@@ -9,7 +9,7 @@ public final class gp {
    private long Y = -1L;
    private long N = -1L;
 
-   public void p() {
+   public void beginFrame() {
       this.z++;
       this.d = this.j = 0L;
    }
@@ -18,15 +18,15 @@ public final class gp {
       this.d++;
    }
 
-   public void Q() {
+   public void markDepthChanged() {
       this.j++;
    }
 
-   public boolean p() {
+   public boolean isColorCurrent() {
       return this.s == this.z && this.Y == this.d;
    }
 
-   public boolean Q() {
+   public boolean isDepthCurrent() {
       return this.K == this.z && this.N == this.j;
    }
 

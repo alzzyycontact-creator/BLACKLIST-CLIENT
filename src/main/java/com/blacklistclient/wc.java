@@ -766,7 +766,7 @@ public final class wc {
                }
 
                y("Refraction cleanup", gr::z);
-               y("Scene resource cleanup", h7::d);
+               y("Scene resource cleanup", h7::releaseUnused);
             }
          }
       }
