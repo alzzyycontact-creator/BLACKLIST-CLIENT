@@ -33,6 +33,16 @@ class MenuRecoveryTests(unittest.TestCase):
         self.assertIn('this.Z.setInteractionEnabled(FreeCharacterModule.canGrab())', renderer)
         self.assertIn('FreeCharacterModule.characterVisible()', renderer)
 
+    def test_safe_menu_falls_back_for_initialization_and_render_errors(self):
+        menu = (JAVA / 'hh.java').read_text()
+        self.assertIn('Boolean.getBoolean("blacklist.safeMenu")', menu)
+        self.assertIn('return !safeMenu &&', menu)
+        self.assertIn('useSafeMenu(error)', menu)
+        self.assertIn('new net.minecraft.class_442()', menu)
+        hook = (ROOT / 'src/main/java/com/blacklist/obf/q4031f93fe72647cb/q877ac70aaf08ece3.java').read_text()
+        self.assertIn('hh.useSafeMenu(error)', hook)
+        self.assertIn('new class_442()', hook)
+
     @unittest.skipUnless(shutil.which('javac') and shutil.which('java'), 'JDK 21 runs this smoke test in CI')
     def test_real_java_timeline_share_codes_and_drag_physics(self):
         with tempfile.TemporaryDirectory() as directory:

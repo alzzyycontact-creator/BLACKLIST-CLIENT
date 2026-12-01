@@ -24,6 +24,7 @@ public final class hh extends class_437 implements c2 {
    private static final com.blacklistclient.x.i e = new com.blacklistclient.x.i();
    private static final yx.Type_f n = new yx.Type_f();
    private static final String u = "BlackList Client";
+   private static boolean safeMenu = Boolean.getBoolean("blacklist.safeMenu");
    private static final uw.Type_r Z = uw.Type_r.m;
    private static final float z = 0.45F;
    private static final float T = 1.1F;
@@ -51,7 +52,12 @@ public final class hh extends class_437 implements c2 {
 
    public static boolean D$asboolean() {
       BlackListClient var0 = BlackListClient.b();
-      return var0 == null || var0.e() == null || var0.e().F().A;
+      return !safeMenu && (var0 == null || var0.e() == null || var0.e().F().A);
+   }
+
+   public static void useSafeMenu(RuntimeException error) {
+      safeMenu = true;
+      q8.u("Menu", "Custom menu failed; using Minecraft's menu for this session", error);
    }
 
    protected void method_25426() {
@@ -134,7 +140,16 @@ public final class hh extends class_437 implements c2 {
       }
    }
 
-   public void method_25394(class_332 var1, int var2, int var3, float var4) {
+   public void method_25394(class_332 context, int mouseX, int mouseY, float delta) {
+      try {
+         this.renderMainMenu(context, mouseX, mouseY, delta);
+      } catch (RuntimeException error) {
+         useSafeMenu(error);
+         this.field_22787.method_1507(new net.minecraft.class_442());
+      }
+   }
+
+   private void renderMainMenu(class_332 var1, int var2, int var3, float var4) {
       this.b();
       com.blacklistclient.x.Type_v var5 = this.m.p(this.f, this.e());
       if (this.O().l && this.e()) {

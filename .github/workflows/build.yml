@@ -19,13 +19,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Install image test dependency
         run: python3 -m pip install -r tools/requirements.txt
       - name: Test source tree, photos and standalone AWT geometry
-        run: python3 -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p target
+          python3 -m unittest discover -s tests -v 2>&1 | tee target/regression-tests.log
+      - name: Publish readable regression test failures
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/publish_test_diagnostics.py
       - name: Package sources through Maven (not a mod JAR)
         shell: bash
         run: |
@@ -62,9 +73,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Cache pinned Minecraft and Fabric compile dependencies
+        uses: actions/cache@v4
+        with:
+          path: target/dependencies
+          key: mc-fabric-${{ runner.os }}-1.21.11-${{ hashFiles('tools/build_client.py', 'tools/java/ApplyAccessWidener.java', 'pom.xml', 'src/main/resources/blacklistclient.accesswidener') }}
       - name: Collect real javac errors from a Minecraft-independent recovered class
         id: javac-probe
         continue-on-error: true

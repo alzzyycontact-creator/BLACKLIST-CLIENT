@@ -32,7 +32,12 @@ public abstract class q877ac70aaf08ece3 extends class_437 {
          var2.execute(() -> {
             if (var2.field_1755 instanceof class_442) {
                if (hh.D$asboolean()) {
-                  var2.method_1507(new hh());
+                  try {
+                     var2.method_1507(new hh());
+                  } catch (RuntimeException error) {
+                     hh.useSafeMenu(error);
+                     var2.method_1507(new class_442());
+                  }
                }
             }
          });
