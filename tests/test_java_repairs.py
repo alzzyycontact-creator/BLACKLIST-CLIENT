@@ -22,6 +22,16 @@ class JavaRepairTests(unittest.TestCase):
         # be reviewed explicitly rather than hiding it in the old decompiler form.
         self.assertEqual(findings, [])
 
+    def test_recovered_type_placeholders_and_local_names_are_repaired(self):
+        for path in JAVA.rglob('*.java'):
+            text = path.read_text()
+            with self.subTest(path=str(path.relative_to(JAVA))):
+                self.assertNotIn('<unrepresentable>', text)
+                self.assertIsNone(re.search(r'\b(?:record|class|interface|enum)\s+\d+[A-Za-z_]', text))
+        echo = (JAVA / 'com/blacklistclient/module/EchoHandModule.java').read_text()
+        self.assertIn('lo var11 = this.addSetting(new lo(', echo)
+        self.assertIn('public String getValueAsString()', echo)
+
     @unittest.skipUnless(shutil.which('javac') and shutil.which('java'), 'JDK required; exercised in GitHub Maven CI')
     def test_repaired_fx_compiles_and_preserves_traversal(self):
         with tempfile.TemporaryDirectory() as directory:

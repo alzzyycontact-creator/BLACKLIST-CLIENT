@@ -26,7 +26,6 @@ dependencies {
 
 loom {
     accessWidenerPath = file('target/fabric-inputs/blacklistclient.accesswidener')
-    mixin { defaultRefmapName = 'blacklistclient.refmap.json' }
 }
 
 // The source AW has intermediary names. Compile-time names are identical but

@@ -46,7 +46,7 @@ public final class EchoHandModule extends Module {
    }
 
    private lo U(String var1, double var2, double var4, double var6, final double var8, boolean var10) {
-      var var11 = (<unrepresentable>)this.addSetting(new lo(var1, var1 + " of the history material", var2, var4, var6, var8) {
+      lo var11 = this.addSetting(new lo(var1, var1 + " of the history material", var2, var4, var6, var8) {
          @Override
          public String getValueAsString() {
             return String.format(Locale.ROOT, var8 >= 0.5 ? "%.1f" : "%.2f", this.getValue());
