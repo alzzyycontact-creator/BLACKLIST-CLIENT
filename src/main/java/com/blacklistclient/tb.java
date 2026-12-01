@@ -32,7 +32,7 @@ public final class tb {
                String.format(Locale.ROOT, "%.3f", O.rise())
             );
          } catch (IOException | RuntimeException var5) {
-            i = (boolean)1;
+            i = true;
             q8.u("ChinaHat", "Dominus mesh unavailable; Dominus hidden until restart", var5);
          }
 

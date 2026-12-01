@@ -48,7 +48,7 @@ public final class jk extends class_591 {
       this.k.field_53451 = var1.walkSpeed();
       this.k.field_53447 = (float)Math.toDegrees(var1.headYaw());
       this.k.field_53448 = (float)Math.toDegrees(var1.headPitch());
-      this.k.field_53410 = (boolean)(var2 != null && var2.crouch() ? 1 : 0);
+      this.k.field_53410 = (var2 != null && var2.crouch());
       gm.o(this.k, var1);
       this.Z.method_17087(this.k);
       if (var2 != null && !(var2.weight() <= 0.0F)) {
@@ -102,9 +102,9 @@ public final class jk extends class_591 {
    void x(gm.o var1) {
       this.R = var1;
       yv var2 = var1 == null ? null : var1.korblox();
-      this.q.field_3665 = (boolean)(var1 != null && var1.headless() ? 0 : 1);
-      this.M.field_3665 = (boolean)(var2 != null && var2.right() ? 0 : 1);
-      this.U.field_3665 = (boolean)(var2 != null && var2.left() ? 0 : 1);
+      this.q.field_3665 = !(var1 != null && var1.headless());
+      this.M.field_3665 = !(var2 != null && var2.right());
+      this.U.field_3665 = !(var2 != null && var2.left());
    }
 
    gm.o l() {

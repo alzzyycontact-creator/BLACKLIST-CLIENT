@@ -35,12 +35,12 @@ public final class lb {
       if (h && p != null) {
          System.arraycopy(N, 0, m, 0, 4);
          y = p;
-         s = (boolean)1;
+         s = true;
       }
 
-      h = (boolean)0;
+      h = false;
       if (var0 != y) {
-         s = (boolean)0;
+         s = false;
       }
 
       p = var1 == null ? null : var0;
@@ -95,7 +95,7 @@ public final class lb {
          if (!h) {
             N[0] = N[2] = var2;
             N[1] = N[3] = var4;
-            h = (boolean)1;
+            h = true;
          } else {
             N[0] = Math.min(N[0], var2);
             N[1] = Math.min(N[1], var4);
@@ -306,8 +306,8 @@ public final class lb {
          this.c = var2;
          this.j = var3;
          this.d = var4;
-         this.o = (boolean)(var5 == lb.a.A ? 1 : 0);
-         this.n = (boolean)(var5 == lb.a.u ? 1 : 0);
+         this.o = (var5 == lb.a.A);
+         this.n = (var5 == lb.a.u);
          this.V = -1;
          this.l = 0;
          return this;

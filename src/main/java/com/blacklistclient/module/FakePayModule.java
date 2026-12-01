@@ -70,14 +70,14 @@ public final class FakePayModule extends Module {
 
    @Override
    public void enable() {
-      this.E = (boolean)1;
+      this.E = true;
       super.enable();
       this.E = this.isEnabled();
    }
 
    @Override
    public void disable() {
-      this.E = (boolean)0;
+      this.E = false;
       this.p();
       super.disable();
    }
@@ -140,12 +140,12 @@ public final class FakePayModule extends Module {
 
    private void p() {
       this.R = null;
-      this.u = (boolean)0;
-      this.C = (boolean)0;
-      this.M = (boolean)0;
-      this.w = (boolean)0;
+      this.u = false;
+      this.C = false;
+      this.M = false;
+      this.w = false;
       this.U = 0L;
-      this.G = (boolean)0;
+      this.G = false;
       this.o.c(this.p());
    }
 
@@ -153,12 +153,12 @@ public final class FakePayModule extends Module {
       if (this.R != var1) {
          this.o.c(this.p());
          this.R = var1;
-         this.u = (boolean)0;
-         this.C = (boolean)0;
-         this.M = (boolean)0;
-         this.w = (boolean)0;
+         this.u = false;
+         this.C = false;
+         this.M = false;
+         this.w = false;
          this.U = 0L;
-         this.G = (boolean)0;
+         this.G = false;
       }
    }
 
@@ -217,7 +217,7 @@ public final class FakePayModule extends Module {
             var4.c(var5.field_1687);
             class_5250 var6 = var1 == null ? uj.h(var0, var4.o.Z(), var2, var3) : (uj.A(var1, var2, var3) ? uj.U(var0, var4.o.Z()) : var0);
             if (var6 != var0 && !var4.u) {
-               var4.u = (boolean)1;
+               var4.u = true;
                q8.G("FakePay", "Money sidebar row matched; local display override active");
             }
 
@@ -238,7 +238,7 @@ public final class FakePayModule extends Module {
             var1.c(var2.field_1687);
             class_2561 var3 = uj.h(var0, var1.o.Z());
             if (var3 != var0 && !var1.C) {
-               var1.C = (boolean)1;
+               var1.C = true;
                q8.G("FakePay", "Tab footer money matched; shared local balance override active");
             }
 
@@ -260,9 +260,9 @@ public final class FakePayModule extends Module {
             class_2561 var4 = uj.a(var0, var2.o.Z());
             if (var4 != var0 && (var1 ? !var2.w : !var2.M)) {
                if (var1) {
-                  var2.w = (boolean)1;
+                  var2.w = true;
                } else {
-                  var2.M = (boolean)1;
+                  var2.M = true;
                }
 
                q8.G("FakePay", "Balance response matched in {}; shared local balance override active", var1 ? "action bar" : "chat");
@@ -290,7 +290,7 @@ public final class FakePayModule extends Module {
                class_269 var5 = var0.method_1117();
                List var6 = var5.method_1184(var0).stream().filter(var0x -> !var0x.method_55385()).limit(15L).toList();
                if (!var6.isEmpty()) {
-                  var1.G = (boolean)1;
+                  var1.G = true;
                   q8.L("FakePay", "No money row matched after 3 seconds; received sidebar snapshot follows");
 
                   for (class_9011 var8 : var6) {
@@ -360,7 +360,7 @@ public final class FakePayModule extends Module {
    public void onDisable() {
       this.p();
       if (!this.isEnabled()) {
-         this.E = (boolean)0;
+         this.E = false;
       }
 
       q8.v("FakePay", "Runtime released; command guard follows enabled preference");

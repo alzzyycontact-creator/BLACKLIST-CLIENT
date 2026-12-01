@@ -138,7 +138,7 @@ public final class AutoDrainModule extends Module {
 
    private void C() {
       cr.p(this);
-      this.x = (boolean)0;
+      this.x = false;
       this.l = null;
       this.j = null;
       this.M = 0;
@@ -196,7 +196,7 @@ public final class AutoDrainModule extends Module {
                      this.k(this.V > 0 ? "Drained " + this.V : "No water in reach");
                   } else {
                      if (!this.x) {
-                        this.x = (boolean)1;
+                        this.x = true;
                         this.V = 0;
                         this.c = this.O.method_36454();
                         this.G = this.O.method_36455();
@@ -346,7 +346,7 @@ public final class AutoDrainModule extends Module {
 
          t9.O(this, t9.v.w, this.c, this.G, 1.0);
          q8.v("AutoDrain", "Run ended after {} scoops: {}", this.V, var1);
-         this.x = (boolean)0;
+         this.x = false;
          this.l = null;
          this.j = null;
       }

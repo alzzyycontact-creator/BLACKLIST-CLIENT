@@ -33,7 +33,7 @@ public final class iy {
    private static final Map<class_1735, iy.n> v = new IdentityHashMap<>();
    private static final Map<class_1735, class_484> D = new IdentityHashMap<>();
    private static final class_1277 b = new class_1277(1);
-   private static boolean Y = (boolean)1;
+   private static boolean Y = true;
    private static Object X;
    private static long u;
    private static int C = -1;
@@ -43,7 +43,7 @@ public final class iy {
    }
 
    public static void V() {
-      Y = (boolean)1;
+      Y = true;
    }
 
    public static long g() {
@@ -60,9 +60,9 @@ public final class iy {
       D.clear();
       C = -1;
       A = -1;
-      j = (boolean)0;
+      j = false;
       E = new fz();
-      Y = (boolean)1;
+      Y = true;
    }
 
    public static boolean n() {
@@ -71,7 +71,7 @@ public final class iy {
    }
 
    public static void d() {
-      Y = (boolean)1;
+      Y = true;
       u();
    }
 
@@ -91,14 +91,14 @@ public final class iy {
             c = null;
             A = var0.field_1724.method_31548().method_67532();
             o = A;
-            j = (boolean)0;
-            Y = (boolean)1;
+            j = false;
+            Y = true;
             q8.v("FakeSpawner", "Visual inventory initialized; ordinary slot positions retained");
          }
 
          if (X != var0.field_1724.field_7512) {
             X = var0.field_1724.field_7512;
-            Y = (boolean)1;
+            Y = true;
          }
 
          if (Y || c == null) {
@@ -116,7 +116,7 @@ public final class iy {
                   }
                }
 
-               Y = (boolean)0;
+               Y = false;
                int[] var6 = E.g(var1, var3);
                if (var6 != c) {
                   c = var6;
@@ -150,7 +150,7 @@ public final class iy {
 
       if (var0 != A) {
          o = var0;
-         j = (boolean)0;
+         j = false;
       }
 
       A = var0;
@@ -158,7 +158,7 @@ public final class iy {
          return o;
       }
 
-      j = (boolean)0;
+      j = false;
       if (c != null) {
          for (int var1 = 0; var1 < 9; var1++) {
             if (c[var1] == var0) {
@@ -453,7 +453,7 @@ public final class iy {
          } else {
             int var2 = E(var0);
             if (var2 >= 0) {
-               j = (boolean)0;
+               j = false;
                if (var2 < 9) {
                   var1.field_1724.method_31548().method_61496(var2);
                   A = var2;
@@ -509,7 +509,7 @@ public final class iy {
                      var1.field_1724.method_31548().method_61496(var3);
                      A = var3;
                      o = var0;
-                     j = (boolean)1;
+                     j = true;
                      return;
                   }
 
@@ -534,7 +534,7 @@ public final class iy {
                var1.field_1724.method_31548().method_61496(var4);
                A = var4;
                o = var0;
-               j = (boolean)1;
+               j = true;
             }
          }
       }

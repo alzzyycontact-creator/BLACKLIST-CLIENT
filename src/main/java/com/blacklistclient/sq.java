@@ -246,7 +246,7 @@ public final class sq extends s4 {
    private void K() {
       cr.p(this);
       bv.i(this);
-      this.g = this.C = (boolean)0;
+      this.g = this.C = false;
       this.e = this.u = null;
       this.E = null;
       this.I = null;
@@ -264,7 +264,7 @@ public final class sq extends s4 {
 
    @Override
    public void onTick() {
-      this.g = (boolean)0;
+      this.g = false;
       this.F = class_243.field_1353;
       if (this.r() && !this.E()) {
          byte var1 = this.M();

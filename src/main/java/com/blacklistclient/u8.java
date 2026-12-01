@@ -98,7 +98,7 @@ public final class u8 {
       double var8 = this.f();
       if (Double.isFinite(var8) && !(var6 < var8) && !(var1 < this.l)) {
          if (!this.j) {
-            this.j = (boolean)1;
+            this.j = true;
 
             for (int var10 = 0; var10 < 6; var10++) {
                if (this.q == u8.w.v) {
@@ -145,7 +145,7 @@ public final class u8 {
                if (var17 != null) {
                   this.k[var12] = var17.point().method_1020(var16).method_1019(var17.normal().method_1021(var14 + 0.025 + var16.method_1026(var17.normal())));
                   if (var17.normal().field_1351 > 0.5) {
-                     this.F[var12] = (boolean)1;
+                     this.F[var12] = true;
                      this.Z[var12] = class_243.field_1353;
                      this.k[var12] = new class_243(this.k[var12].field_1352, var17.point().field_1351 + (var12 == 0 ? 0.27 : 0.15), this.k[var12].field_1350);
                   } else {

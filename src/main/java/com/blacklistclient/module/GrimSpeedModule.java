@@ -98,7 +98,7 @@ public final class GrimSpeedModule extends Module {
    @Override
    public void onDisable() {
       this.e = 0;
-      this.K = (boolean)0;
+      this.K = false;
       this.l();
       this.C = "Waiting for collision";
    }
@@ -115,7 +115,7 @@ public final class GrimSpeedModule extends Module {
 
    @Override
    public void onTick() {
-      this.K = (boolean)0;
+      this.K = false;
       this.l();
       boolean var2 = false;
       int var1 = this.e;
@@ -236,7 +236,7 @@ public final class GrimSpeedModule extends Module {
                      && mc.field_1687.method_8587(var0, var0.method_5829().method_1012(0.0, 1.3, 0.0))
                   ? 1
                   : 0;
-               var2.K = (boolean)1;
+               var2.K = true;
                return new class_10185(
                   var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162(), var1.comp_3163() || var3 != 0, var1.comp_3164(), true
                );

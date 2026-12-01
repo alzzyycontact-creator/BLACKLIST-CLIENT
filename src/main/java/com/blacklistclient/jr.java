@@ -50,7 +50,7 @@ public final class jr {
    }
 
    public void w() {
-      this.V = (boolean)1;
+      this.V = true;
       this.B = 240.0;
       this.u = ix.g.REST;
    }

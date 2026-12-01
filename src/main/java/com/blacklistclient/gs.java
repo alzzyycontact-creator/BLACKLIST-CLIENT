@@ -16,7 +16,7 @@ public final class gs {
 
    public void l() {
       this.S = null;
-      this.N = this.x = this.Q = this.o = (boolean)0;
+      this.N = this.x = this.Q = this.o = false;
    }
 
    public float m(Object var1, float var2, boolean var3) {
@@ -28,7 +28,7 @@ public final class gs {
       if (var1 != this.S) {
          this.S = var1;
          this.e = 1.0F;
-         this.N = (boolean)1;
+         this.N = true;
       }
 
       if (!this.N) {
@@ -37,7 +37,7 @@ public final class gs {
 
       this.e = Math.min(this.e, var4);
       if (this.e <= 0.01F) {
-         this.N = (boolean)0;
+         this.N = false;
       }
 
       return this.N ? this.e : 0.0F;
@@ -45,7 +45,7 @@ public final class gs {
 
    public void Y(boolean var1, int var2, double var3) {
       int var5 = !this.x || !var1 || this.Q && var2 >= this.q ? 0 : 1;
-      this.x = (boolean)1;
+      this.x = true;
       this.Q = var1;
       this.q = var2;
       if (var5 != 0) {
@@ -62,7 +62,7 @@ public final class gs {
          }
 
          this.g = var3;
-         this.o = (boolean)1;
+         this.o = true;
       }
    }
 
@@ -70,7 +70,7 @@ public final class gs {
       if (!this.o) {
          return 0.0F;
       } else if (this.w(var1) >= 1.0) {
-         this.o = (boolean)0;
+         this.o = false;
          return 0.0F;
       } else {
          return (float)(this.H(var1) % 360.0);

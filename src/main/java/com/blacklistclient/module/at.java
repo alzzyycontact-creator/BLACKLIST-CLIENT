@@ -93,7 +93,7 @@ public final class at {
 
    private static void J() {
       if (!k) {
-         k = (boolean)1;
+         k = true;
          ClientTickEvents.END_CLIENT_TICK.register(at::H);
          WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var0 -> g());
       }

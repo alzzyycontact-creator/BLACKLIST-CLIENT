@@ -42,7 +42,7 @@ public class BlackListClient implements ClientModInitializer {
    public static final String s = "blacklist-client";
    public static final String z = sc.v;
    public static final Logger p = LoggerFactory.getLogger("blacklist-client");
-   public static boolean q = (boolean)0;
+   public static boolean q = false;
    private static BlackListClient P;
    private com.blacklistclient.module.lr e;
    private qk E;
@@ -52,8 +52,8 @@ public class BlackListClient implements ClientModInitializer {
    private class_304 N;
    private final jj<Module> Y = new jj<>(349);
    private final jj<je.w> x = new jj<>(349);
-   private boolean d = (boolean)0;
-   private boolean G = (boolean)0;
+   private boolean d = false;
+   private boolean G = false;
    private volatile boolean V;
    public static final class_11900 J = class_11900.method_74698(class_2960.method_60655("blacklist-client", "main"));
    public static final class_11900 U = class_11900.method_74698(class_2960.method_60655("blacklist-client", "editing"));
@@ -82,7 +82,7 @@ public class BlackListClient implements ClientModInitializer {
       ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)var1 -> {
          this.F.close();
          uf.N();
-         this.V = (boolean)1;
+         this.V = true;
          this.I();
          this.E.r();
          MicrosoftAccounts.INSTANCE.stop();
@@ -237,11 +237,11 @@ public class BlackListClient implements ClientModInitializer {
       c0.v(var1);
       ja.n.x();
       if (var1.field_1755 instanceof class_442) {
-         q = (boolean)1;
+         q = true;
       }
 
       if (!this.G && var1.field_1755 instanceof class_442) {
-         this.G = (boolean)1;
+         this.G = true;
       }
 
       if (this.G && var1.field_1755 instanceof class_442) {
@@ -278,7 +278,7 @@ public class BlackListClient implements ClientModInitializer {
             var1.method_1507(new tj(null));
          } else {
             if (!this.d) {
-               this.d = (boolean)1;
+               this.d = true;
                var1.field_1690.method_42454().method_41748(0.0);
                var1.field_1690.method_42448().method_41748(false);
                q8.G("Startup", "Applied BlackList defaults: dynamic FOV off, view bobbing off");

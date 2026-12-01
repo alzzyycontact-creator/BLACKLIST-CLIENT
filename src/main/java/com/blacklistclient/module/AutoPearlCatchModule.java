@@ -629,7 +629,7 @@ public final class AutoPearlCatchModule extends Module {
 
          if (var2.c == null && !var2.t && var2.u < 0L && var3 != null) {
             var2.c = sf.H(new sf.y(var3.method_73189(), var3.method_18798(), 1 + var3.field_6012), this.i()).N();
-            var2.t = (boolean)1;
+            var2.t = true;
          }
 
          if (var2.u >= 0L && this.N > var2.u) {

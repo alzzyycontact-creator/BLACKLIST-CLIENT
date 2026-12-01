@@ -21,7 +21,7 @@ public final class fp implements AutoCloseable {
    public void close() {
       if (!this.e) {
          Y.set(this.B);
-         this.e = (boolean)1;
+         this.e = true;
       }
    }
 }

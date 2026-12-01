@@ -20,9 +20,9 @@ public final class ic {
    public double z = 28.0;
    public double C = 0.9;
    public double u = 0.35;
-   public boolean G = (boolean)1;
-   public boolean W = (boolean)0;
-   public boolean n = (boolean)1;
+   public boolean G = true;
+   public boolean W = false;
+   public boolean n = true;
    public int w = -2109441;
    public int q = -7873035;
    public ic.u r = ic.u.T;

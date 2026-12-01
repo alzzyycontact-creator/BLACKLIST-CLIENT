@@ -213,7 +213,7 @@ public final class WaypointsModule extends Module {
 
    @Override
    public void onDisable() {
-      this.X = (boolean)0;
+      this.X = false;
    }
 
    @Override

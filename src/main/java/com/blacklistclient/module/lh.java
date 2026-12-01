@@ -80,7 +80,7 @@ public final class lh implements z {
       }
 
       this.N = var2.j;
-      this.P = (boolean)1;
+      this.P = true;
       return this.N;
    }
 
@@ -198,7 +198,7 @@ public final class lh implements z {
 
    @Override
    public void reset() {
-      this.P = (boolean)0;
+      this.P = false;
       this.N = 0.0F;
       this.x = this.I = this.Y = this.L = 0.0F;
       this.y = this.i = 0.0F;

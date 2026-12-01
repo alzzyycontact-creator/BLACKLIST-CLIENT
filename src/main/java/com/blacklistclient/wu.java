@@ -36,7 +36,7 @@ public final class wu {
    public static void q(Runnable var0) {
       if (!e() || M) {
          boolean var1 = M;
-         M = (boolean)1;
+         M = true;
 
          try {
             var0.run();
@@ -154,12 +154,12 @@ public final class wu {
                } else {
                   for (int var1 = 0; var1 < 4 && H < j.size(); var1++) {
                      wu.l var2 = j.get(H++);
-                     M = (boolean)1;
+                     M = true;
 
                      try {
                         var0.field_1761.method_2906(T.field_7763, var2.slot, var2.button, var2.type, var0.field_1724);
                      } finally {
-                        M = (boolean)0;
+                        M = false;
                      }
 
                      M();

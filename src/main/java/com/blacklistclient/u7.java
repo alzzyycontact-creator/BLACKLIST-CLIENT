@@ -28,7 +28,7 @@ public final class u7 {
             if (var0.e >= var1.O) {
                var0.M = 0.0;
                var0.X = bz.o.H;
-               var0.S = (boolean)0;
+               var0.S = false;
             }
             break;
          case H:

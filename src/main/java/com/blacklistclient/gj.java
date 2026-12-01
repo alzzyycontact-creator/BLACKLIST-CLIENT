@@ -398,7 +398,7 @@ public final class gj {
       public double S = 262.0;
       public double Y = Double.NEGATIVE_INFINITY;
       public double W = 0.08;
-      public boolean X = (boolean)1;
+      public boolean X = true;
       public double u = 70.0;
       public int C = 3;
       public double P = 1.45;

@@ -123,7 +123,7 @@ final class t2 extends t6 {
          if (var1 instanceof CustomCrosshairModule var13) {
             this.u(new t2.l(var13));
             ls var3 = this.s("Clear drawing", var13::M);
-            var3.r = (boolean)1;
+            var3.r = true;
             this.c.put(var3, var13::s);
          }
 
@@ -325,7 +325,7 @@ final class t2 extends t6 {
                      this.t = "";
                      this.build();
                   });
-                  var26.r = (boolean)1;
+                  var26.r = true;
                   return;
                }
 
@@ -353,7 +353,7 @@ final class t2 extends t6 {
                });
                this.J.put(var28.title(), var36);
                if (!var15.isEmpty()) {
-                  var36.r = (boolean)1;
+                  var36.r = true;
                }
 
                this.c.put(var36, () -> var28.settings().stream().anyMatch(com.blacklistclient.module.lb::B));
@@ -437,7 +437,7 @@ final class t2 extends t6 {
                this.u = var2;
                this.k = var4.run().get();
             });
-            var5.x = (boolean)1;
+            var5.x = true;
             var5.U = var2;
             var5.w = 24;
             var5.N = var4.available().getAsBoolean();
@@ -537,7 +537,7 @@ final class t2 extends t6 {
       }
 
       if (this.V != null) {
-         this.V.N = (boolean)(!wk.E() ? 1 : 0);
+         this.V.N = (!wk.E());
          this.V.O = this.V.N ? "Start blacklisting" : "Starting...";
       }
    }
@@ -680,8 +680,8 @@ final class t2 extends t6 {
                return false;
             }
 
-            this.Y = (boolean)(var5 == 0 && !this.V.o().J(var6, var7) ? 1 : 0);
-            this.m = (boolean)1;
+            this.Y = (var5 == 0 && !this.V.o().J(var6, var7));
+            this.m = true;
             this.j = var6;
             this.e = var7;
             this.V.k(var6, var7, this.Y);
@@ -716,7 +716,7 @@ final class t2 extends t6 {
       @Override
       public void release() {
          if (this.m) {
-            this.m = (boolean)0;
+            this.m = false;
             q8.G("Crosshair", "Drawing edited: {} cells filled", this.V.o().n());
          }
       }

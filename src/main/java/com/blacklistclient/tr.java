@@ -169,14 +169,14 @@ public final class tr {
    }
 
    private void o() {
-      this.t = (boolean)1;
+      this.t = true;
       this.L = System.nanoTime();
    }
 
    private void I() {
       if (this.t) {
          if (this.d.getAsBoolean()) {
-            this.t = (boolean)0;
+            this.t = false;
             q8.v("ViewModel", "Saved chat hand placement to the active profile");
          } else {
             q8.L("ViewModel", "Hand placement save failed; retrying on the next edit or when chat closes");

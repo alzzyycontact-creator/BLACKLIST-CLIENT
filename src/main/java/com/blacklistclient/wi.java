@@ -62,8 +62,8 @@ public final class wi {
             W(var2 != 0 ? "left the world" : "module turned off");
          }
 
-         r = (boolean)0;
-         B = (boolean)0;
+         r = false;
+         B = false;
          F(false);
       } else {
          if (I == null) {
@@ -76,8 +76,8 @@ public final class wi {
             H(I.y() != null ? "overlay presentation failed (" + I.y() + ")" : "layer rendering failed");
          }
 
-         B = (boolean)(I != null ? 1 : 0);
-         r = (boolean)(B && var1.T() ? 1 : 0);
+         B = (I != null);
+         r = (B && var1.T());
          F(r && var1.K());
       }
    }
@@ -113,7 +113,7 @@ public final class wi {
             P = R(var0);
             q = 0L;
             Y = Long.MAX_VALUE;
-            b = (boolean)0;
+            b = false;
             U = Boolean.getBoolean("blacklist.streamProof.dump") ? 3 : 0;
             q8.G("StreamProof", "Enabled; backend=OpenGL, Windows build={}, display capture exclusion={}", i6.k(), I.z());
             if (!I.z()) {
@@ -386,7 +386,7 @@ public final class wi {
          long var1 = V + 1L;
          int var3 = !X && (U <= 0 || var1 != 1L && var1 != 60L && var1 != 180L) ? 0 : 1;
          if (X) {
-            X = (boolean)0;
+            X = false;
             U = Math.max(U, 1);
          }
 
@@ -407,7 +407,7 @@ public final class wi {
             class_276 var8 = class_310.method_1551().method_1522();
             I.V(true, Y, var8.field_1482, var8.field_1481);
             if (!b && var1 - Y > 240L && I.N() < Y) {
-               b = (boolean)1;
+               b = true;
                q8.L(
                   "StreamProof",
                   "Overlay has not presented a frame after {} submitted frames (presented={}, size {}x{}); read-back delivery or UpdateLayeredWindow is failing",
@@ -426,7 +426,7 @@ public final class wi {
    }
 
    public static void l(String var0) {
-      X = (boolean)1;
+      X = true;
       R = var0;
    }
 

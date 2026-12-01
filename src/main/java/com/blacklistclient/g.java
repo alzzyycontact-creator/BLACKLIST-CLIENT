@@ -36,7 +36,7 @@ public final class g {
 
    public static g.l X(int var0, boolean var1) {
       if (!f) {
-         f = (boolean)1;
+         f = true;
          A = E();
       }
 
@@ -77,7 +77,7 @@ public final class g {
    }
 
    public static void E() {
-      f = (boolean)0;
+      f = false;
       A = null;
       if (K.h != null || m.h != null) {
          class_1060 var0 = class_310.method_1551().method_1531();

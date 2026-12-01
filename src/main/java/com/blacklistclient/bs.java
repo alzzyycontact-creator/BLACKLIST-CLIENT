@@ -48,7 +48,7 @@ final class bs {
          for (cy var3 : var1) {
             ls var4 = new ls(var3.name(), () -> this.b(var3));
             var4.T = this.S.O(var3);
-            var4.j = (boolean)1;
+            var4.j = true;
             var4.w = 34;
             var4.o = var3.id().equals(this.L);
             var4.W = var3.visible();
@@ -76,8 +76,8 @@ final class bs {
       this.F("X Y Z (blank uses your position)", this.C, var1x -> this.C = var1x, 40, this::d);
       this.n.u(new l9(this.K));
       ls var1 = this.n.s("Add waypoint", this::d);
-      var1.v = (boolean)1;
-      var1.N = (boolean)(!this.S.y() ? 1 : 0);
+      var1.v = true;
+      var1.N = (!this.S.y());
       if (!this.G.isEmpty()) {
          this.n.text(this.G);
       }
@@ -89,14 +89,14 @@ final class bs {
       this.n.u(new l9(this.T));
       Object var2 = new Object();
       ls var3 = this.e("Save", var2, () -> this.X(var1));
-      var3.v = (boolean)1;
+      var3.v = true;
       this.e("Use my position", var2, () -> {
          this.l = this.S.C();
          this.s = "";
          this.I();
       });
       ls var4 = this.e(this.F ? "Confirm delete" : "Delete", var2, () -> this.h(var1));
-      var4.L = (boolean)1;
+      var4.L = true;
       var4.v = this.F;
       if (!this.s.isEmpty()) {
          this.n.text(this.s);
@@ -112,7 +112,7 @@ final class bs {
 
    private ls e(String var1, Object var2, Runnable var3) {
       ls var4 = new ls(var1, var3);
-      var4.x = (boolean)1;
+      var4.x = true;
       var4.U = var2;
       var4.w = 24;
       this.n.u(var4);
@@ -133,7 +133,7 @@ final class bs {
    }
 
    private void b(cy var1) {
-      this.F = (boolean)0;
+      this.F = false;
       this.s = "";
       if (var1.id().equals(this.L)) {
          this.L = null;
@@ -148,7 +148,7 @@ final class bs {
    }
 
    private void X(cy var1) {
-      this.F = (boolean)0;
+      this.F = false;
       this.s = this.S.R(var1.id(), this.A, this.l, this.T.getValue());
       if (this.s.isEmpty()) {
          this.L = null;
@@ -159,10 +159,10 @@ final class bs {
 
    private void h(cy var1) {
       if (!this.F) {
-         this.F = (boolean)1;
+         this.F = true;
          this.I();
       } else {
-         this.F = (boolean)0;
+         this.F = false;
          this.L = null;
          this.S.t(var1.id());
          this.I();

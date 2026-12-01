@@ -83,7 +83,7 @@ public final class t_ {
    }
 
    public static void H() {
-      T = (boolean)0;
+      T = false;
       z.clear();
       O(2);
    }
@@ -106,7 +106,7 @@ public final class t_ {
 
    public static void i() {
       if (b > 0) {
-         T = (boolean)1;
+         T = true;
       }
    }
 
@@ -179,7 +179,7 @@ public final class t_ {
             f2.a(var3);
          }
 
-         G = (boolean)1;
+         G = true;
          q8.G("Shader", "Post pipelines initialized");
       }
    }
@@ -399,7 +399,7 @@ public final class t_ {
    }
 
    private static void f(String var0, RuntimeException var1) {
-      K = (boolean)1;
+      K = true;
       q8.u(var0, "Post-processing disabled for this session; see shader/compiler diagnostics", var1);
       b();
    }
@@ -424,7 +424,7 @@ public final class t_ {
          S = null;
       }
 
-      G = (boolean)0;
+      G = false;
       c = -1L;
    }
 
@@ -444,7 +444,7 @@ public final class t_ {
       }
 
       b();
-      K = (boolean)0;
+      K = false;
       q8.G("Shader", "Resources reloaded; post pipelines will be checked on next use");
    }
 

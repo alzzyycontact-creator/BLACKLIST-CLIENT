@@ -66,8 +66,8 @@ public class SpeedModule extends Module {
       this.Z = 0.0;
       this.M = "";
       this.H = 0;
-      this.n = (boolean)0;
-      this.R = (boolean)0;
+      this.n = false;
+      this.R = false;
    }
 
    public static void c(class_746 var0) {

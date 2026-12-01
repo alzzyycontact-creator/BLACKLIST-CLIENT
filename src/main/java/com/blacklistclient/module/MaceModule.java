@@ -258,7 +258,7 @@ public final class MaceModule extends Module {
          q8.G("Mace", "Landed before the server confirmed the smash on {}", T(this.Y));
       }
 
-      this.y = this.l = (boolean)0;
+      this.y = this.l = false;
       this.Y = null;
       this.t = 0;
       this.P = null;
@@ -409,7 +409,7 @@ public final class MaceModule extends Module {
    @Override
    public void onTick() {
       boolean var1 = this.r;
-      this.r = (boolean)0;
+      this.r = false;
       class_310 var2 = getMc();
       if (var2.field_1724 != null) {
          this.G(var2.field_1724);
@@ -565,7 +565,7 @@ public final class MaceModule extends Module {
          if (var7 == j8.i.R && bn.B(var4, var2) && !bn.G(var4)) {
             this.f("raised shield and no axe in the hotbar", var2, var5);
          } else if (this.Y(var2, var4)) {
-            this.r = (boolean)1;
+            this.r = true;
             this.A = var2;
             this.N = var1.field_1687;
             this.f = var2.field_6012;
@@ -620,7 +620,7 @@ public final class MaceModule extends Module {
             } else if (var4 == j8.i.g) {
                this.P = var3;
                this.K = var2.field_6012;
-               this.H = (boolean)0;
+               this.H = false;
                this.g = "Stun Slam";
                q8.G("Mace", "Stun Slam on {}: axe slot {} now, smash next tick", T(var3), var5 + 1);
             } else {
@@ -672,7 +672,7 @@ public final class MaceModule extends Module {
    }
 
    private void K(class_746 var1, class_1309 var2) {
-      this.y = this.l = (boolean)1;
+      this.y = this.l = true;
       this.Y = var2;
       this.z = var1.field_6012;
       this.n = var2.field_6235;
@@ -683,13 +683,13 @@ public final class MaceModule extends Module {
    private void G(class_746 var1) {
       if (this.l && this.Y != null) {
          if (j8.R(this.L, var1.method_18798().field_1351, this.n, this.Y.field_6235)) {
-            this.l = (boolean)0;
+            this.l = false;
             q8.G("Mace", "Smash confirmed on {} after {} ticks", T(this.Y), var1.field_6012 - this.z);
          } else if (var1.field_6012 - this.z >= j8.J(this.S(var1))) {
-            this.l = (boolean)0;
+            this.l = false;
             if (this.t < 1 && !var1.method_24828() && class_9362.method_58659(var1)) {
                this.t++;
-               this.y = (boolean)0;
+               this.y = false;
                q8.G("Mace", "No server confirmation for the smash on {} after {} ticks; retrying once this fall", T(this.Y), var1.field_6012 - this.z);
             } else {
                q8.G("Mace", "No server confirmation for the smash on {}; not retrying ({})", T(this.Y), this.t >= 1 ? "already retried" : "fall ended");
@@ -871,7 +871,7 @@ public final class MaceModule extends Module {
 
    public void r() {
       if (this.isEnabled()) {
-         this.y = (boolean)1;
+         this.y = true;
          this.g = "Smash used this fall";
       }
    }
@@ -956,8 +956,8 @@ public final class MaceModule extends Module {
    }
 
    private void M() {
-      this.y = this.l = (boolean)0;
-      this.r = (boolean)0;
+      this.y = this.l = false;
+      this.r = false;
       this.Y = null;
       this.t = 0;
       this.P = null;

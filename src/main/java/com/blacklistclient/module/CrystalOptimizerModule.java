@@ -56,7 +56,7 @@ public final class CrystalOptimizerModule extends Module {
                   var2.m = "Ready";
                   if (!var2.z) {
                      q8.v("CrystalOptimizer", "First crystal {} removed locally after the attack packet", var3.method_5628());
-                     var2.z = (boolean)1;
+                     var2.z = true;
                   }
                }
             }
@@ -72,7 +72,7 @@ public final class CrystalOptimizerModule extends Module {
    @Override
    public void onEnable() {
       this.m = "Ready";
-      this.z = (boolean)0;
+      this.z = false;
       q8.G("CrystalOptimizer", "Enabled; crystals you break are removed client-side after the native attack");
    }
 }

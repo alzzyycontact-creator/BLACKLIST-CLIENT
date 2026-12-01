@@ -1305,7 +1305,7 @@ public final class k {
          }
 
          if (!var1) {
-            this.m = (boolean)(var2 != null ? 1 : 0);
+            this.m = (var2 != null);
          }
 
          if (this.r != null) {

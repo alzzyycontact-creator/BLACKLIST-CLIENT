@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   source-zip:
@@ -53,7 +54,7 @@ jobs:
           echo 'Read BUILD_INSTRUCTIONS.md. A successful source ZIP job does NOT mean that a Fabric mod was compiled.' >> "$GITHUB_STEP_SUMMARY"
 
   client-readiness:
-    name: Check client compilation blockers (no fake JAR)
+    name: Compile full client against Minecraft and Fabric
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -68,12 +69,23 @@ jobs:
         id: javac-probe
         continue-on-error: true
         run: python3 tools/source_compile_probe.py
-      - name: Check whether the default Maven package can proceed
+      - name: Compile and package client with Maven
         shell: bash
         run: |
           set -o pipefail
           mkdir -p target/diagnostics
           mvn --batch-mode --no-transfer-progress package 2>&1 | tee target/diagnostics/maven-package.log
+      - name: Publish readable full compiler diagnostics
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/publish_compile_diagnostics.py
+      - name: Upload compiled client only if successful
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackListClient-1.21.11-compiled
+          path: target/BlackListClient-1.21.11-2.3.1.jar
+          if-no-files-found: error
       - name: Upload compiler and Maven diagnostics, including on failure
         if: always()
         uses: actions/upload-artifact@v4

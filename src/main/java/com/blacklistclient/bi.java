@@ -55,7 +55,7 @@ public final class bi {
       if (var0.field_1687 != null && var1 != null && var1.isRuntimeActive()) {
          if (n != t_.g) {
             M();
-            W = (boolean)0;
+            W = false;
             n = t_.g;
          }
 
@@ -74,10 +74,10 @@ public final class bi {
             } else {
                z = 0.0F;
                E = 0.0F;
-               P = (boolean)0;
+               P = false;
             }
 
-            B = (boolean)1;
+            B = true;
             A = var8;
             m = var3;
             w = var6;
@@ -90,7 +90,7 @@ public final class bi {
                P = (boolean)(P & (F.F != null ? 1 : 0));
             } else {
                F.close();
-               P = (boolean)0;
+               P = false;
                if (Math.max(Math.abs(E), Math.abs(z)) * var13 < 0.02F) {
                   return;
                }
@@ -146,7 +146,7 @@ public final class bi {
                if (var12) {
                   var16 = "accumulate";
                   if (var49.field_1482 != Y || var49.field_1481 != D) {
-                     P = (boolean)0;
+                     P = false;
                   }
 
                   F.f(var49.field_1482, var49.field_1481, 1, w7.p.z);
@@ -180,7 +180,7 @@ public final class bi {
                   class_6367 var55 = F.d;
                   F.d = F.F;
                   F.F = var55;
-                  P = (boolean)1;
+                  P = true;
                   var16 = "present";
                   RenderPass var23 = var50.createRenderPass(() -> "BlackList MotionBlur present", var49.method_71639(), OptionalInt.empty());
 
@@ -233,7 +233,7 @@ public final class bi {
                   }
                }
             } catch (RuntimeException var47) {
-               W = (boolean)1;
+               W = true;
 
                try {
                   M();
@@ -280,8 +280,8 @@ public final class bi {
    }
 
    private static void v() {
-      P = (boolean)0;
-      B = (boolean)0;
+      P = false;
+      B = false;
       z = 0.0F;
       E = 0.0F;
    }

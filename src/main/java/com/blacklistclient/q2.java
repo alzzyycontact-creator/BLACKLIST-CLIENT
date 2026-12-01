@@ -61,11 +61,11 @@ public final class q2 {
                J = q2.y.parse(JsonParser.parseReader(var0).getAsJsonObject());
             }
 
-            m = (boolean)1;
+            m = true;
             uw.W();
             q8.G("HUD", "Distance-field HUD text and icons ready; native Inter remains the fallback");
          } catch (Exception var5) {
-            S = (boolean)1;
+            S = true;
             J = null;
             q8.u("HUD", "Distance-field HUD text unavailable; native Inter text and icon textures until resource reload", var5);
          }
@@ -74,8 +74,8 @@ public final class q2 {
 
    public static void L() {
       boolean var0 = m;
-      S = (boolean)0;
-      m = (boolean)0;
+      S = false;
+      m = false;
       J = null;
       P.clear();
       E = 0;
@@ -85,7 +85,7 @@ public final class q2 {
    }
 
    private static q2.y a() {
-      l = (boolean)1;
+      l = true;
       return m && ib.o() == uw.r.V ? J : null;
    }
 
@@ -191,7 +191,7 @@ public final class q2 {
          float[] var5 = new float[var1.length() * 16];
          boolean[] var6 = new boolean[1];
          int var7 = f(var0, var1, 0.0F, 0.0F, var2, var5, (var1x, var2x) -> {
-            var6[0] = (boolean)1;
+            var6[0] = true;
             return 0.0F;
          });
          var4 = var6[0] ? w : Arrays.copyOf(var5, var7 * 16);

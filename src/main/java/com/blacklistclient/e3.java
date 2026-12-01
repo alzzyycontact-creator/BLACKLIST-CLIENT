@@ -36,7 +36,7 @@ public final class e3 {
    private boolean U;
    private boolean r;
    private String c = "";
-   private boolean w = (boolean)1;
+   private boolean w = true;
    private double J;
    private double M;
    private double Z;
@@ -118,7 +118,7 @@ public final class e3 {
       this.T = null;
       this.q = null;
       this.R = class_243.field_1353;
-      this.k = this.U = this.r = (boolean)0;
+      this.k = this.U = this.r = false;
       this.c = "";
    }
 
@@ -184,7 +184,7 @@ public final class e3 {
 
    private e3.l h(double var1, ToIntFunction<class_2680> var3, boolean var4, int var5) {
       this.R = class_243.field_1353;
-      this.k = this.U = this.r = this.V = (boolean)0;
+      this.k = this.U = this.r = this.V = false;
       class_310 var6 = class_310.method_1551();
       class_746 var7 = var6.field_1724;
       if (this.L >= this.F.size()) {
@@ -281,16 +281,16 @@ public final class e3 {
             class_243 var41 = var40.method_1020(var35).method_18805(1.0, 0.0, 1.0);
             double var42 = var41.method_1027() < 1.0E-6 ? 0.0 : var7.method_18798().method_18805(1.0, 0.0, 1.0).method_1026(var41.method_1029());
             int var25 = var8.move() == g8.c.b && var35.field_1351 < var8.y() - 0.4 ? 1 : 0;
-            this.U = (boolean)(var39 != 0 && var19 < 0.9 && var8.move() != g8.c.C && var25 == 0 && c(var8.x(), var8.y(), var8.z()) ? 1 : 0);
+            this.U = (var39 != 0 && var19 < 0.9 && var8.move() != g8.c.C && var25 == 0 && c(var8.x(), var8.y(), var8.z()));
             double var26 = !this.w ? var19 + 3.0 : (this.U ? var19 : var19 - 0.1);
             byte var28 = this.Q.V(var26, var42, cr.a(this.K));
             if (var25 != 0) {
                var28 = 1;
-               this.k = (boolean)(var14 < 1.4 ? 1 : 0);
+               this.k = (var14 < 1.4);
             }
 
             if (var7.method_5799() && var8.y() >= Math.floor(var35.field_1351)) {
-               this.k = (boolean)1;
+               this.k = true;
                if (var8.move() == g8.c.J || var14 > 0.2) {
                   var28 = (byte)(var28 == 0 && !(var14 > 0.2) ? 0 : 1);
                }
@@ -305,16 +305,14 @@ public final class e3 {
                }
             }
 
-            this.r = (boolean)(var4
+            this.r = (var4
                   && var28 != 0
                   && !this.U
                   && var29 == 0
                   && (var19 > 2.5 || !this.w)
                   && !var7.method_5799()
-                  && var7.method_7344().method_7586() > 6
-               ? 1
-               : 0);
-            this.V = (boolean)(var28 != 0 && var25 == 0 && var16 != 0 && var36 - this.L >= 4 && var19 > 7.0 && var29 == 0 ? 1 : 0);
+                  && var7.method_7344().method_7586() > 6);
+            this.V = (var28 != 0 && var25 == 0 && var16 != 0 && var36 - this.L >= 4 && var19 > 7.0 && var29 == 0);
             if (var28 != 0 && var5 == 0) {
                this.l++;
                if (var7.method_5624()) {

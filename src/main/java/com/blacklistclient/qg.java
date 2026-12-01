@@ -315,7 +315,7 @@ final class qg {
    }
 
    private void r(double var1, double var3, double var5, double var7) {
-      this.U = (boolean)0;
+      this.U = false;
       double var9 = Math.cos(this.g4);
       double var11 = Math.sin(this.g4);
 
@@ -346,7 +346,7 @@ final class qg {
                var47 /= var24;
                if (var13 == 0) {
                   this.x -= var18;
-                  this.U = (boolean)1;
+                  this.U = true;
                }
 
                double var49 = this.Z - this.e * var47;
@@ -391,8 +391,8 @@ final class qg {
    private void Y() {
       this.g4 = X(this.g4);
       this.Z = this.t = this.e = 0.0;
-      this.B = (boolean)(Math.abs(this.g4) < 0.5 ? 1 : 0);
-      this.gu = (boolean)(!this.B && this.gS > 9.0 ? 1 : 0);
+      this.B = (Math.abs(this.g4) < 0.5);
+      this.gu = (!this.B && this.gS > 9.0);
       this.V = this.g4;
       this.k = this.C;
       this.i = this.x;
@@ -435,12 +435,12 @@ final class qg {
       this.g4 = var9;
       this.C = var11 + 1.15 * var1 * Math.sin(var9);
       this.x = var3 - u(var9) * var1;
-      this.E = (boolean)(this.B && this.gS > 7.0 && var7 < 0.16 ? 1 : 0);
+      this.E = (this.B && this.gS > 7.0 && var7 < 0.16);
       if (!(var7 < 0.55)) {
          this.g4 = 0.0;
          this.C = var11;
          this.x = var3 - 1.15 * var1;
-         this.E = (boolean)0;
+         this.E = false;
          this.A = this.g;
          this.X = 0.0;
          this.Q = Math.signum(var5 - this.C);

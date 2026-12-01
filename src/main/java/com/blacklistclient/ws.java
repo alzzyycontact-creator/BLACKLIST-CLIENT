@@ -64,7 +64,7 @@ public final class ws {
 
    public static RenderPipeline i(RenderPipeline var0) {
       if (L(var0) && var0 != ws.t.o) {
-         c = (boolean)1;
+         c = true;
          if (var0 == ws.t.l) {
             return Y ? ws.t.F : null;
          } else if (!V) {
@@ -84,10 +84,10 @@ public final class ws {
             f2.a(ws.t.b);
             f2.a(ws.t.M);
             f2.a(ws.t.W);
-            h = (boolean)1;
+            h = true;
             q8.G("UI", "Smooth GUI/HUD fills, one-pixel rims, focus rings and soft glows ready; native batching and clipping retained");
          } catch (RuntimeException var5) {
-            A = (boolean)1;
+            A = true;
             q8.u("UI", "Rounded shape pipeline unavailable; smooth texture fallback until resource reload", var5);
          }
       }
@@ -95,10 +95,10 @@ public final class ws {
       if (k && h && !l && !n) {
          try {
             f2.a(ws.t.l);
-            l = (boolean)1;
+            l = true;
             q8.G("UI", "Selected-card contour light ready");
          } catch (RuntimeException var4) {
-            n = (boolean)1;
+            n = true;
             q8.u("UI", "Contour light pipeline unavailable; the selected card keeps its accent contour until resource reload", var4);
          }
       }
@@ -106,10 +106,10 @@ public final class ws {
       if (Z && h && !a && !D) {
          try {
             f2.a(ws.t.o);
-            a = (boolean)1;
+            a = true;
             q8.G("UI", "Rounded click ripples ready");
          } catch (RuntimeException var3) {
-            D = (boolean)1;
+            D = true;
             q8.u("UI", "Ripple pipeline unavailable; module cards show no click ripple until resource reload", var3);
          }
       }
@@ -120,10 +120,10 @@ public final class ws {
             f2.a(ws.t.c);
             f2.a(ws.t.y);
             f2.a(ws.t.k);
-            V = (boolean)1;
+            V = true;
             q8.G("UI", "World Menu rounded shapes ready: split and clipped exactly on the panel");
          } catch (RuntimeException var2) {
-            S = (boolean)1;
+            S = true;
             q8.u("UI", "World Menu shape pipeline unavailable; panel shapes keep their four corners until resource reload", var2);
          }
       }
@@ -131,25 +131,25 @@ public final class ws {
       if (c && V && l && !Y && !L) {
          try {
             f2.a(ws.t.F);
-            Y = (boolean)1;
+            Y = true;
          } catch (RuntimeException var1) {
-            L = (boolean)1;
+            L = true;
             q8.u("UI", "World Menu contour light pipeline unavailable; it keeps its four corners until resource reload", var1);
          }
       }
    }
 
    public static void h() {
-      D = (boolean)0;
-      a = (boolean)0;
-      n = (boolean)0;
-      l = (boolean)0;
-      A = (boolean)0;
-      h = (boolean)0;
-      L = (boolean)0;
-      Y = (boolean)0;
-      S = (boolean)0;
-      V = (boolean)0;
+      D = false;
+      a = false;
+      n = false;
+      l = false;
+      A = false;
+      h = false;
+      L = false;
+      Y = false;
+      S = false;
+      V = false;
    }
 
    public static void r(class_332 var0, float var1, float var2, float var3, float var4, float var5, int var6) {
@@ -158,7 +158,7 @@ public final class ws {
          if (var7 == 0.0F && var1 == (int)var1 && var2 == (int)var2 && var3 == (int)var3 && var4 == (int)var4) {
             gu.Z(var0, (int)var1, (int)var2, (int)var3, (int)var4, var6);
          } else {
-            w = (boolean)1;
+            w = true;
             if (!h) {
                com.blacklistclient.p.S(var0, Math.round(var1), Math.round(var2), Math.round(var3), Math.round(var4), Math.max(1, Math.round(var7)), var6);
             } else {
@@ -186,7 +186,7 @@ public final class ws {
                gu.R(var0, (int)var1, (int)var2, (int)var3, (int)var4, var6, var7);
             } else {
                var8 = N(var8, var3, var4);
-               w = (boolean)1;
+               w = true;
                if (!h) {
                   com.blacklistclient.p.S(
                      var0, Math.round(var1), Math.round(var2), Math.round(var3), Math.round(var4), Math.max(1, Math.round(var8)), ei.W(var6, var7, 0.5)
@@ -219,7 +219,7 @@ public final class ws {
    public static void A(class_332 var0, float var1, float var2, float var3, float var4, float var5, int var6, int var7) {
       if (!(var3 <= 0.0F) && !(var4 <= 0.0F)) {
          float var8 = Math.clamp(var5, 0.5F, Math.max(0.5F, Math.min(var3, var4) * 0.5F));
-         w = (boolean)1;
+         w = true;
          if (!h) {
             com.blacklistclient.p.t(var0, Math.round(var1), Math.round(var2), Math.round(var3), Math.round(var4), Math.max(1, Math.round(var8)), var6);
          } else {
@@ -235,7 +235,7 @@ public final class ws {
    public static void X(class_332 var0, float var1, float var2, float var3, float var4, float var5, int var6) {
       if (!(var3 <= 0.0F) && !(var4 <= 0.0F)) {
          float var7 = Math.clamp(var5, 0.5F, Math.max(0.5F, Math.min(var3, var4) * 0.5F));
-         w = (boolean)1;
+         w = true;
          if (!h) {
             com.blacklistclient.p.t(var0, Math.round(var1), Math.round(var2), Math.round(var3), Math.round(var4), Math.max(1, Math.round(var7)), var6);
          } else {
@@ -266,7 +266,7 @@ public final class ws {
    public static void K(class_332 var0, float var1, float var2, float var3, float var4, float var5, float var6, int var7, int var8) {
       if (!(var3 <= 0.0F) && !(var4 <= 0.0F) && !(var6 <= 0.0F)) {
          float var9 = Math.clamp(var5, 0.5F, Math.max(0.5F, Math.min(var3, var4) * 0.5F));
-         w = (boolean)1;
+         w = true;
          if (h) {
             var7 = fp.R(var7);
             var8 = fp.R(var8);
@@ -298,8 +298,8 @@ public final class ws {
    public static void X(class_332 var0, float var1, float var2, float var3, float var4, float var5, float var6, double var7, int var9) {
       if (!(var3 <= 0.0F) && !(var4 <= 0.0F)) {
          float var10 = Math.clamp(var5, 0.5F, Math.max(0.5F, Math.min(var3, var4) * 0.5F));
-         w = (boolean)1;
-         k = (boolean)1;
+         w = true;
+         k = true;
          if (l) {
             var9 = fp.R(var9);
             if (var9 >>> 24 != 0) {
@@ -331,8 +331,8 @@ public final class ws {
    public static void u(class_332 var0, float var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9) {
       if (!(var3 <= 0.0F) && !(var4 <= 0.0F) && !(var8 <= 0.0F)) {
          float var10 = N(Math.clamp(var5, 0.0F, Math.min(var3, var4) * 0.5F), var3, var4);
-         w = (boolean)1;
-         Z = (boolean)1;
+         w = true;
+         Z = true;
          if (a) {
             var9 = fp.R(var9);
             if (var9 >>> 24 != 0) {

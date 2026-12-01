@@ -26,7 +26,7 @@ public abstract class o implements gt {
       if (!this.e) {
          f2.a(this.k);
          this.load(var1);
-         this.e = (boolean)1;
+         this.e = true;
          q8.G("Sky", "Shader compiled and resources ready: {}", yf.z(this.k));
       }
 
@@ -97,6 +97,6 @@ public abstract class o implements gt {
 
    @Override
    public void close() {
-      this.e = (boolean)0;
+      this.e = false;
    }
 }

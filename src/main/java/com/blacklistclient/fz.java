@@ -25,8 +25,8 @@ public final class fz {
       boolean[] var6 = new boolean[36];
 
       for (int var7 = 0; var7 < 36; var7++) {
-         var5[var7] = (boolean)((var1 & 1L << var7) != 0L ? 1 : 0);
-         var6[var7] = (boolean)((var3 & 1L << var7) != 0L ? 1 : 0);
+         var5[var7] = ((var1 & 1L << var7) != 0L);
+         var6[var7] = ((var3 & 1L << var7) != 0L);
       }
 
       this.z(var5, var6);
@@ -58,10 +58,10 @@ public final class fz {
          for (int var4 = 0; var4 < 36; var4++) {
             int var5 = this.w[var4];
             if (var5 >= 0 && !var2[var5] && !var3[var5]) {
-               var3[var5] = (boolean)1;
+               var3[var5] = true;
             } else {
                this.w[var4] = -1;
-               this.e[var4] = (boolean)0;
+               this.e[var4] = false;
             }
          }
 
@@ -86,7 +86,7 @@ public final class fz {
                }
 
                this.w[var10] = var8;
-               var3[var8] = (boolean)1;
+               var3[var8] = true;
             }
          }
       } else {
@@ -125,19 +125,19 @@ public final class fz {
          for (int var5 = 0; var5 < 36; var5++) {
             if (var5 != var1 && this.w[var5] == var2) {
                this.w[var5] = var3;
-               this.e[var5] = (boolean)0;
+               this.e[var5] = false;
                var4 = 1;
                break;
             }
          }
 
          this.w[var1] = var2;
-         this.e[var1] = (boolean)1;
+         this.e[var1] = true;
          if (var4 == 0 && var3 >= 0 && var3 != var2) {
             int var6 = this.Z();
             if (var6 >= 0) {
                this.w[var6] = var3;
-               this.e[var6] = (boolean)0;
+               this.e[var6] = false;
             }
          }
       }

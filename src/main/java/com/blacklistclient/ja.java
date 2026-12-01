@@ -50,7 +50,7 @@ public final class ja {
 
    public synchronized void x() {
       if (!this.v) {
-         this.v = (boolean)1;
+         this.v = true;
          this.s();
          this.v().exceptionally(var0 -> null);
       }
@@ -95,14 +95,14 @@ public final class ja {
             if (var2.equals("/api/profiles") && var1.equals("GET")) {
                try {
                   t4.J(var3x, true);
-                  this.T = (boolean)1;
+                  this.T = true;
                } catch (RuntimeException var6x) {
-                  this.T = (boolean)0;
+                  this.T = false;
                }
             }
          } else if (E(var4x).M() == 403) {
-            this.L = (boolean)1;
-            this.T = (boolean)0;
+            this.L = true;
+            this.T = false;
          }
       });
       var6.whenComplete((var2x, var3x) -> {

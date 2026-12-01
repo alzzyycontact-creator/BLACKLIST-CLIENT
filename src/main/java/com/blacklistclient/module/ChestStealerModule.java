@@ -46,8 +46,8 @@ public class ChestStealerModule extends Module {
       this.k = null;
       this.Y = null;
       this.p.clear();
-      this.D = (boolean)0;
-      this.P = (boolean)0;
+      this.D = false;
+      this.P = false;
    }
 
    private void R(class_1707 var1, int var2) {
@@ -83,7 +83,7 @@ public class ChestStealerModule extends Module {
          }
 
          this.p.clear();
-         this.D = (boolean)0;
+         this.D = false;
       }
 
       return (boolean)var2;
@@ -135,11 +135,11 @@ public class ChestStealerModule extends Module {
          } else if (mc.field_1761 != null) {
             if (this.J()) {
                if (!this.P) {
-                  this.P = (boolean)1;
+                  this.P = true;
                   q8.v("ChestStealer", "Waiting for the player to stop moving");
                }
             } else {
-               this.P = (boolean)0;
+               this.P = false;
                int var3 = var1.method_17388() * 9;
                byte var4 = 0;
 
@@ -170,7 +170,7 @@ public class ChestStealerModule extends Module {
                   mc.field_1724.method_7346();
                   this.i();
                } else if (!this.D) {
-                  this.D = (boolean)1;
+                  this.D = true;
                   q8.v("ChestStealer", "Waiting for inventory capacity or container update");
                }
             }

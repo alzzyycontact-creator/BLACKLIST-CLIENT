@@ -140,7 +140,7 @@ def main():
             return 2
         # Removing one defect pattern does not establish that a compiler, game
         # mappings and remapping pipeline have been recovered and verified.
-        print('BLOCKED: a verified Fabric compiler/remapper pipeline must be restored before packaging. See BUILD_STATUS.md.', file=sys.stderr)
+        print('BLOCKED: source checks do not establish client compilation. Run mvn package for real Minecraft/Fabric compiler diagnostics. No JAR was produced.', file=sys.stderr)
         return 2
     print('Source checks only: compilation and Minecraft launch have NOT been verified.')
     return 0

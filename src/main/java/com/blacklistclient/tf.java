@@ -117,8 +117,8 @@ public final class tf extends t6 {
             this.E(var4);
          }
       });
-      var5.S = (boolean)1;
-      var5.E = (boolean)1;
+      var5.S = true;
+      var5.E = true;
       var5.T = var2;
       var5.o = var2.equals("Active");
       this.J2.add(var5);
@@ -133,9 +133,9 @@ public final class tf extends t6 {
                this.E(var2);
             }
          });
-         var4.v = (boolean)(!var1.equals("Load") && !var1.equals("Update") ? 0 : 1);
+         var4.v = !(!var1.equals("Load") && !var1.equals("Update"));
          var4.L = var1.equals("Delete");
-         var4.x = (boolean)1;
+         var4.x = true;
          this.JB.computeIfAbsent(var3, var0 -> new ArrayList<>()).add(var4);
          this.K.add(var4);
       }
@@ -147,7 +147,7 @@ public final class tf extends t6 {
             this.E(var2);
          }
       });
-      var3.S = (boolean)1;
+      var3.S = true;
       this.Jx.add(var3);
       this.K.add(var3);
    }
@@ -173,7 +173,7 @@ public final class tf extends t6 {
       this.Jx.clear();
       this.JB.clear();
       this.d = this.J_ = null;
-      this.e = (boolean)(!this.JE && !this.JT && this.c.g == null && this.t == null && this.E.isEmpty() && !this.a() ? 0 : 1);
+      this.e = !(!this.JE && !this.JT && this.c.g == null && this.t == null && this.E.isEmpty() && !this.a());
       this.S("My Configs", !this.M, () -> this.b("My Configs"));
       this.S("Discover", this.M, () -> this.b("Discover"));
       this.JC = new lo(this.M ? "Search this page of configs..." : "Search configs...", var1x -> {
@@ -190,7 +190,7 @@ public final class tf extends t6 {
       if (!this.M) {
          this.z("Save as new config", () -> this.V("New", ""));
          this.z("Import config", () -> {
-            this.JT = (boolean)1;
+            this.JT = true;
             this.f = 0;
             this.build();
             if (this.J_ != null) {
@@ -199,7 +199,7 @@ public final class tf extends t6 {
          });
          if (this.r != null && !this.r.columns()) {
             this.z("More", () -> {
-               this.JE = (boolean)1;
+               this.JE = true;
                this.f = 0;
                this.build();
             });
@@ -230,8 +230,8 @@ public final class tf extends t6 {
                this.u.k();
             }
          });
-         this.Jx.get(1).N = (boolean)(this.u.d > 0 ? 1 : 0);
-         this.Jx.get(2).N = (boolean)(this.u.d + 30 < this.u.T ? 1 : 0);
+         this.Jx.get(1).N = (this.u.d > 0);
+         this.Jx.get(2).N = (this.u.d + 30 < this.u.T);
       }
 
       if (this.M) {
@@ -243,7 +243,7 @@ public final class tf extends t6 {
       if (this.JE) {
          this.m("Shared configs", "");
          this.option("Refresh shared", "Add your uploaded configs to this list", () -> {
-            this.JE = (boolean)0;
+            this.JE = false;
             this.c.c(false);
          });
          if (this.Jd.C()) {
@@ -251,7 +251,7 @@ public final class tf extends t6 {
                this.c.y ? "Regular storage" : "Experimental storage",
                this.c.y ? "Show your regular shared configs" : "Show configs in experimental storage",
                () -> {
-                  this.JE = (boolean)0;
+                  this.JE = false;
                   this.S();
                }
             );
@@ -272,7 +272,7 @@ public final class tf extends t6 {
          }
 
          ls var2 = this.f(this.k, () -> this.I(this.t));
-         var2.v = (boolean)1;
+         var2.v = true;
          var2.L = this.Q;
       } else if (this.c.g != null) {
          this.c.Q();
@@ -280,10 +280,10 @@ public final class tf extends t6 {
          this.m("Import config", "Paste a share code. Nothing loads until you confirm.");
          this.J_ = this.c.J();
          this.f("Cancel", () -> {
-            this.JT = (boolean)0;
+            this.JT = false;
             this.build();
          });
-         this.f("Fetch preview", () -> this.c.u(t4.c(this.c.n))).v = (boolean)1;
+         this.f("Fetch preview", () -> this.c.u(t4.c(this.c.n))).v = true;
       } else if (!this.E.isEmpty()) {
          switch (this.E) {
             case "New":
@@ -301,7 +301,7 @@ public final class tf extends t6 {
             this.E = "";
             this.build();
          });
-         this.f(this.E.equals("Rename") ? "Rename" : "Save", this::V).v = (boolean)1;
+         this.f(this.E.equals("Rename") ? "Rename" : "Save", this::V).v = true;
       } else if (this.M) {
          this.u.p();
       } else {
@@ -322,7 +322,7 @@ public final class tf extends t6 {
    }
 
    private void S() {
-      this.c.y = (boolean)(!this.c.y ? 1 : 0);
+      this.c.y = (!this.c.y);
       this.c.C();
       this.c.w = List.of();
       this.c.c(false);
@@ -380,8 +380,8 @@ public final class tf extends t6 {
          this.W();
          this.M = var1.equals("Discover");
          this.c.g = null;
-         this.JT = (boolean)0;
-         this.JE = (boolean)0;
+         this.JT = false;
+         this.JE = false;
          this.E = "";
          this.t = null;
          this.u.I();
@@ -407,7 +407,7 @@ public final class tf extends t6 {
 
    void W(String var1, String var2, Runnable var3) {
       this.V(var1, var2, var3, "", null);
-      this.Q = (boolean)1;
+      this.Q = true;
       this.build();
    }
 
@@ -415,7 +415,7 @@ public final class tf extends t6 {
       this.Jp = var1;
       this.k = var2;
       this.t = var3;
-      this.Q = (boolean)0;
+      this.Q = false;
       this.q = "Cancel";
       this.Jb = var4;
       this.Y = var5;
@@ -431,7 +431,7 @@ public final class tf extends t6 {
 
    private void I(Runnable var1) {
       this.t = this.Y = null;
-      this.JT = (boolean)0;
+      this.JT = false;
       var1.run();
    }
 
@@ -439,12 +439,12 @@ public final class tf extends t6 {
       if (this.JP) {
          var2.cancel(true);
       } else {
-         this.JP = (boolean)1;
+         this.JP = true;
          this.JK = var1;
          this.build();
          com.blacklistclient.f.h("API", f.q.M);
          this.o.P(var2, (var3x, var4) -> {
-            this.JP = (boolean)0;
+            this.JP = false;
             if (var4 != null) {
                com.blacklistclient.f.h("API", f.q.t);
                this.JK = this.Jd.v(var4);
@@ -514,7 +514,7 @@ public final class tf extends t6 {
       for (int var6 = 0; var6 < this.Jx.size(); var6++) {
          ls var7 = this.Jx.get(var6);
          lz.v var8 = var5.cells().get(var6);
-         var7.x = (boolean)1;
+         var7.x = true;
          var7.bounds(var1 + var8.x(), this.r.bodyTop() + 27 + var8.y(), var8.width());
          var7.w = 24;
       }
@@ -631,13 +631,13 @@ public final class tf extends t6 {
             this.c.q = null;
             this.u.I();
          } else if (this.JE) {
-            this.JE = (boolean)0;
+            this.JE = false;
          } else if (this.t != null) {
             this.t = this.Y = null;
          } else if (this.c.g != null) {
             this.c.g = null;
          } else {
-            this.JT = (boolean)0;
+            this.JT = false;
             this.E = "";
          }
 
@@ -661,7 +661,7 @@ public final class tf extends t6 {
 
    @Override
    void suspend() {
-      this.JP = (boolean)0;
+      this.JP = false;
       this.o.K();
       super.suspend();
    }

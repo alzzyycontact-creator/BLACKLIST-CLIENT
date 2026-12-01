@@ -35,7 +35,7 @@ public final class j4 {
       this.y = List.copyOf(var3);
       this.n = var1;
       this.o = var2;
-      this.j = (boolean)(N == hz.o ? 1 : 0);
+      this.j = (N == hz.o);
       if (this.j) {
          this.r = "Save failed. Retry";
       }
@@ -85,7 +85,7 @@ public final class j4 {
    }
 
    public void s() {
-      this.w = (boolean)1;
+      this.w = true;
    }
 
    public void b(Runnable var1) {
@@ -112,7 +112,7 @@ public final class j4 {
       }
 
       this.j |= var1;
-      this.w = (boolean)0;
+      this.w = false;
       return var1 != 0 ? this.f() : !this.j;
    }
 
@@ -122,7 +122,7 @@ public final class j4 {
       } else {
          this.G++;
          if (this.n.getAsBoolean()) {
-            this.j = (boolean)0;
+            this.j = false;
             N = -1L;
             this.r = "Saved";
             q8.v("HUD editor", "Saved completed workspace edit");
@@ -153,7 +153,7 @@ public final class j4 {
 
       i(var2, j4.g.capture(this.y));
       ((j4.g)var1.removeLast()).restore();
-      this.j = (boolean)1;
+      this.j = true;
       this.f();
       return true;
    }
@@ -181,7 +181,7 @@ public final class j4 {
       hz.j var3 = hz.l;
       if (var3.snapping() != var1 || var3.grid() != var2) {
          hz.l = new hz.j(var3.panel(), var3.collapsed(), var1, var2);
-         this.j = (boolean)1;
+         this.j = true;
          this.f();
       }
    }
@@ -195,7 +195,7 @@ public final class j4 {
       this.C.clear();
       this.b.clear();
       this.O = null;
-      this.j = this.w = (boolean)0;
+      this.j = this.w = false;
       this.r = "Saved";
       this.L = hz.o;
       return true;

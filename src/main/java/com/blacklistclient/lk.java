@@ -80,7 +80,7 @@ public final class lk {
                return;
             }
 
-            this.B = (boolean)0;
+            this.B = false;
             yq.E("Baccarat", "Preset used up; the automatic plan resumes");
          }
 
@@ -89,7 +89,7 @@ public final class lk {
             this.o = this.h(var2, var3);
             if (this.o >= 1) {
                var2.queueForce(this.o);
-               this.k = (boolean)1;
+               this.k = true;
             }
          }
 
@@ -184,9 +184,9 @@ public final class lk {
       this.M = 0;
       this.o = -1;
       this.Z.clear();
-      this.f = (boolean)1;
-      this.t = (boolean)0;
-      this.k = (boolean)0;
+      this.f = true;
+      this.t = false;
+      this.k = false;
       if (var1 != null && var1.field_1724 != null) {
          this.L = this.X(var1);
          this.z = this.N(var1);
@@ -205,7 +205,7 @@ public final class lk {
       this.U.merge(var3, 1, Integer::sum);
       this.M++;
       this.t = this.u();
-      this.k = (boolean)0;
+      this.k = false;
       this.o = -1;
    }
 
@@ -413,13 +413,13 @@ public final class lk {
    }
 
    private void U(qq var1) {
-      this.B = (boolean)0;
+      this.B = false;
       this.E.clear();
       if (var1 != null) {
          var1.clearQueue();
       }
 
-      this.k = (boolean)0;
+      this.k = false;
       this.o = -1;
    }
 
@@ -436,8 +436,8 @@ public final class lk {
       this.z.clear();
       this.Z.clear();
       this.M = 0;
-      this.f = (boolean)0;
-      this.t = (boolean)0;
+      this.f = false;
+      this.t = false;
    }
 
    private Map<Integer, Integer> X(class_310 var1) {
@@ -556,8 +556,8 @@ public final class lk {
       this.J = -1;
       this.Z.clear();
       this.M = 0;
-      this.f = (boolean)0;
-      this.t = (boolean)0;
+      this.f = false;
+      this.t = false;
       this.L = new HashMap<>(var2);
       this.z = this.N(class_310.method_1551());
    }

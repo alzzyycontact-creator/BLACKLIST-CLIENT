@@ -52,7 +52,7 @@ public final class tg {
          if (D != t_.g) {
             d();
             D = t_.g;
-            X = (boolean)0;
+            X = false;
          }
 
          if (X) {
@@ -147,7 +147,7 @@ public final class tg {
                );
             return true;
          } catch (RuntimeException var31) {
-            X = (boolean)1;
+            X = true;
             d();
             q8.u("GUI", var9 + " backdrop unavailable; using the plain dim until resource reload", var31);
             return false;

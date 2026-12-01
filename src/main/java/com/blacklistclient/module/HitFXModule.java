@@ -241,7 +241,7 @@ public final class HitFXModule extends Module {
          this.k.K = ti.y.w;
          this.k.S = var7.groundY();
          this.k.m = var7.ringNormal();
-         this.k.T = this.k.V = (boolean)0;
+         this.k.T = this.k.V = false;
          this.k.H = 1.0;
          this.k.P = Double.NaN;
          double var9 = this.v.getValue() / 18.0;
@@ -269,8 +269,8 @@ public final class HitFXModule extends Module {
             this.k.j = -Math.log(0.98) * 20.0;
             this.k.o = this.k.g = this.k.c = 0.0;
             this.k.v = this.k.y = this.k.X = 0.0;
-            this.k.T = (boolean)1;
-            this.k.V = (boolean)(!this.F.getValue() && this.O.getValue() ? 1 : 0);
+            this.k.T = true;
+            this.k.V = (!this.F.getValue() && this.O.getValue());
             this.k.D = u9.u.W;
             this.k.H = this.S.getValue();
             this.k.W = u9.o.d;
@@ -335,7 +335,7 @@ public final class HitFXModule extends Module {
          }
 
          if (this.l.getValue()) {
-            this.k.T = this.k.V = (boolean)0;
+            this.k.T = this.k.V = false;
             this.k.K = ti.y.w;
             this.k.J = 0.0;
             this.k.H = 1.0;
@@ -396,7 +396,7 @@ public final class HitFXModule extends Module {
          this.k.l = this.k.b = -1;
       }
 
-      this.k.a = (boolean)(this.K.getValue() && var20 == ti.d.l ? 1 : 0);
+      this.k.a = (this.K.getValue() && var20 == ti.d.l);
       this.k.r = var21 != 0 ? 0.65 : 1.0;
       double var23 = var3 != gd.h.P && var3 != gd.h.E ? 0.0 : var14 * 0.95;
       this.k.o = this.Y.field_1352 * var23;

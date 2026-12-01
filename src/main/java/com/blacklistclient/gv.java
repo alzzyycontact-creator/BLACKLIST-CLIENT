@@ -96,22 +96,22 @@ public final class gv implements InvocationHandler {
       var2.H = var1;
       var2.A = var2.r = Float.POSITIVE_INFINITY;
       var2.M = var2.u = Float.NEGATIVE_INFINITY;
-      var2.i = (boolean)(!sm.J(var2.V) ? 1 : 0);
+      var2.i = (!sm.J(var2.V));
       if (var2.i) {
          if (!var2.s) {
-            var2.s = (boolean)1;
+            var2.s = true;
             q8.L("Render", "World projection not captured; model post passes cover the whole screen");
          }
       } else {
          var2.V.mul(RenderSystem.getModelViewMatrix());
-         var2.Z = (boolean)1;
+         var2.Z = true;
          var2.L();
       }
    }
 
    public static int[] E() {
       gv var0 = v;
-      var0.Z = (boolean)0;
+      var0.Z = false;
       if (var0.i) {
          return null;
       }
@@ -133,7 +133,7 @@ public final class gv implements InvocationHandler {
    private void y() {
       if (!(this.k > this.e) && !this.i) {
          if (this.k <= 0.0F && this.e >= 0.0F && this.N <= 0.0F && this.m >= 0.0F && this.q <= 0.0F && this.C >= 0.0F) {
-            this.i = (boolean)1;
+            this.i = true;
          } else {
             byte var1 = 0;
             eg.f var2 = eg.A(new class_238(this.k, this.N, this.q, this.e, this.m, this.C), class_243.field_1353, this.V, this.z, this.H, (boolean)var1);
@@ -159,7 +159,7 @@ public final class gv implements InvocationHandler {
    public static Matrix4f Q(class_10017 var0, class_4587 var1) {
       class_4665 var2 = i(var0, var1, false);
       if (var2 == null && !v.Q) {
-         v.Q = (boolean)1;
+         v.Q = true;
          q8.L(
             "ChinaHat",
             "Native head attachment unavailable for this renderer; cone uses upright fallback and cap is skipped, retry after world/resource cleanup"
@@ -172,7 +172,7 @@ public final class gv implements InvocationHandler {
    public static class_4665 s(class_10017 var0, class_4587 var1) {
       class_4665 var2 = i(var0, var1, true);
       if (var2 == null && !v.l) {
-         v.l = (boolean)1;
+         v.l = true;
          q8.L(
             "Wings",
             "Native body attachment unavailable for this renderer; Luminous uses its upright fallback and Ender Dragon is skipped, retry after world/resource cleanup"
@@ -189,7 +189,7 @@ public final class gv implements InvocationHandler {
       var3.S.field_63078 = var5;
       var3.S.field_63081.set(var4.field_1773.method_19418().method_23767());
       var3.g.method_23760().method_66521(var1.method_23760());
-      var3.b = (boolean)1;
+      var3.b = true;
       var3.c = var2;
       var3.R = null;
 
@@ -200,7 +200,7 @@ public final class gv implements InvocationHandler {
             );
          return var3.R;
       } finally {
-         var3.b = (boolean)0;
+         var3.b = false;
          var3.R = null;
 
          while (!var3.g.method_67795()) {
@@ -210,8 +210,8 @@ public final class gv implements InvocationHandler {
    }
 
    public static void A() {
-      v.Q = (boolean)0;
-      v.l = (boolean)0;
+      v.Q = false;
+      v.l = false;
       E.clear();
       j.clear();
    }
@@ -250,7 +250,7 @@ public final class gv implements InvocationHandler {
       this.f = var6;
       this.x = var8;
       this.T = var9;
-      this.J = (boolean)(var4 == gv.y.s ? 1 : 0);
+      this.J = (var4 == gv.y.s);
       this.a = var8 ? SelfVisualsModule.o() : null;
       class_310 var10 = class_310.method_1551();
       class_243 var11 = var10.field_1773.method_19418().method_71156();
@@ -713,22 +713,22 @@ public final class gv implements InvocationHandler {
          this.T = var4;
          this.w = var6;
          this.y = var8;
-         this.i = (boolean)(gv.b(var2) && var10 != null ? 1 : 0);
+         this.i = (gv.b(var2) && var10 != null);
          this.f = c1.a();
          this.L = c1.N();
          this.U = this.i ? c1.O(var10) : 0.0;
-         this.V = (boolean)(gv.e(var2) && var10 != null ? 1 : 0);
+         this.V = (gv.e(var2) && var10 != null);
          int var11 = this.V ? var10.J() : 0;
          this.W = var11 >> 8 & 65535;
          this.Q = this.V ? var11 & 0xFF | (int)Math.round(var10.A.getValue() * 255.0) << 8 : 0;
          this.a = this.V ? (int)Math.round(var10.w.getValue() * 256.0) : 0;
-         this.E = (boolean)(var2 == gv.y.O && var10 != null ? 1 : 0);
-         this.Y = (boolean)(this.E && var10.d.G("Horizontal") ? 1 : 0);
+         this.E = (var2 == gv.y.O && var10 != null);
+         this.Y = (this.E && var10.d.G("Horizontal"));
          this.N = this.E ? var10.G.getValue() : 0.0;
          this.r = this.V
             ? qo.x() * var10.T.getValue() % 1.0
             : (this.E && !var10.d.G("Static") ? qo.x() * var10.L.getValue() * (var10.d.G("Upward") ? -1 : 1) % 1.0 : 0.0);
-         this.z = (boolean)(!this.E && !this.i && !this.V && var2 != gv.y.s && var2 != gv.y.U && var2 != gv.y.G && var2 != gv.y.J && var2 != gv.y.b ? 0 : 1);
+         this.z = !(!this.E && !this.i && !this.V && var2 != gv.y.s && var2 != gv.y.U && var2 != gv.y.G && var2 != gv.y.J && var2 != gv.y.b);
          int var12 = this.E
             ? 0xFF000000 | (int)(var10.q.getValue() * 255.0) << 16 | (int)(var10.C.getValue() * 255.0) << 8
             : (this.i ? c1.L(var10, 1.0) : (this.V ? var10.N() : var3));

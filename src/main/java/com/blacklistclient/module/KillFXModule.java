@@ -323,7 +323,7 @@ public final class KillFXModule extends Module {
 
                while (var5.i < var6.length && var2 - var5.a.l >= var6[var5.i].time()) {
                   KillFXModule.t var7 = var6[var5.i++];
-                  var5.b = (boolean)1;
+                  var5.b = true;
                   if (!var5.J()) {
                      this.N(var5, var7.event(), var7.pitch());
                   }

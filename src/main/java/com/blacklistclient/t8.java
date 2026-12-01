@@ -118,12 +118,12 @@ public final class t8 extends t1 {
       this.K.add(this.f);
       this.X = this.o("In inventory", () -> {
          this.G();
-         this.g = (boolean)(!this.g ? 1 : 0);
+         this.g = (!this.g);
          this.x = 0;
          this.R();
       });
       this.r = this.o("Selected", () -> {
-         this.c = (boolean)(!this.c ? 1 : 0);
+         this.c = (!this.c);
          this.x = 0;
          this.R();
       });
@@ -156,7 +156,7 @@ public final class t8 extends t1 {
             this.F = var2x.getMessage();
          }
       });
-      this.I.v = (boolean)1;
+      this.I.v = true;
       int var1 = (this.M - 32) / 3;
       this.X.bounds(this.U + 12, this.E + 73, var1);
       this.r.bounds(this.U + 16 + var1, this.E + 73, var1);
@@ -169,7 +169,7 @@ public final class t8 extends t1 {
       this.I.bounds(this.U + 24 + var3 * 3, var2, var3);
       this.R();
       this.G = this.f;
-      this.f.M = (boolean)1;
+      this.f.M = true;
    }
 
    private ls o(String var1, Runnable var2) {
@@ -383,7 +383,7 @@ public final class t8 extends t1 {
          for (lc var3 : t8.this.l) {
             if (var3 instanceof t8.s var4 && var4.L.id.equals(this.L.id)) {
                t8.this.G = var4;
-               var4.M = (boolean)1;
+               var4.M = true;
                var4.q = var1;
                break;
             }

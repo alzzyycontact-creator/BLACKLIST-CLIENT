@@ -30,7 +30,7 @@ public final class e_ {
       j = null;
       Z = null;
       x = null;
-      U = (boolean)0;
+      U = false;
    }
 
    public static void i(float var0) {
@@ -76,7 +76,7 @@ public final class e_ {
             var10.k(var8);
          }
 
-         U = (boolean)1;
+         U = true;
       } else {
          Y();
       }

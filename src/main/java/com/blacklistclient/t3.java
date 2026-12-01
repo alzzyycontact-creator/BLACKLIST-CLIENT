@@ -50,7 +50,7 @@ public final class t3 {
    private t3() {
       this.v = class_1802.field_8279;
       this.t = class_1802.field_8477;
-      this.C = (boolean)0;
+      this.C = false;
 
       for (int var1 = 0; var1 < A.length; var1++) {
          this.q[var1] = A[var1];
@@ -59,8 +59,8 @@ public final class t3 {
          this.X[var1] = new class_1799(A[var1]);
       }
 
-      this.V = (boolean)1;
-      this.Q = (boolean)0;
+      this.V = true;
+      this.Q = false;
       this.T = t3.v.d;
       this.z = "Host";
       this.R = "Viewer";
@@ -270,7 +270,7 @@ public final class t3 {
             this.n.t(var1);
          }
 
-         this.g = (boolean)0;
+         this.g = false;
       }
    }
 
@@ -348,12 +348,12 @@ public final class t3 {
             return false;
          }
 
-         this.l = (boolean)1;
+         this.l = true;
 
          try {
             var1.field_1761.method_2906(var2, var8, var4, var5, var1.field_1724);
          } finally {
-            this.l = (boolean)0;
+            this.l = false;
          }
 
          return true;
@@ -364,7 +364,7 @@ public final class t3 {
 
    private void L() {
       this.n.t(class_310.method_1551());
-      this.g = (boolean)0;
+      this.g = false;
    }
 
    private static boolean j(class_1799 var0, class_1799 var1) {

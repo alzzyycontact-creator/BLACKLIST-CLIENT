@@ -83,7 +83,7 @@ public final class w4 {
 
       public double A(long var1) {
          long var3 = this.W == 0L ? 0L : var1 - this.W;
-         this.m = (boolean)(this.W == 0L || var3 > 0L && var3 <= 250000000L ? 0 : 1);
+         this.m = !(this.W == 0L || var3 > 0L && var3 <= 250000000L);
          this.W = var1;
          return var3 <= 0L ? 0.0 : Math.min(var3 / 1.0E9, 0.05);
       }
@@ -94,7 +94,7 @@ public final class w4 {
 
       public void b() {
          this.W = 0L;
-         this.m = (boolean)0;
+         this.m = false;
       }
    }
 }

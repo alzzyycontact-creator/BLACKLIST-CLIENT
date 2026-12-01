@@ -33,7 +33,7 @@ public final class j2 {
          float var4 = Math.max(0.0F, var0.method_6067());
          if (!(Math.abs(var3 - Math.ceil(var1)) <= 1.0) && !(Math.abs(var3 - Math.ceil(var1 + var4)) <= 1.0)) {
             if (!K) {
-               K = (boolean)1;
+               K = true;
                q8.G("ESP", "Synced health {} disagrees with scoreboard health {}; using scoreboard", var1, var3);
             }
 
@@ -88,7 +88,7 @@ public final class j2 {
          String var3 = var2.getString().toLowerCase(Locale.ROOT);
          this.J = var1;
          this.c = var2;
-         this.i = (boolean)(!var3.contains("❤") && !var3.contains("♥") && !var3.contains("health") && !j2.L.matcher(var3).find() ? 0 : 1);
+         this.i = !(!var3.contains("❤") && !var3.contains("♥") && !var3.contains("health") && !j2.L.matcher(var3).find());
          return this.i;
       }
    }

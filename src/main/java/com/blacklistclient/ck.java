@@ -48,12 +48,12 @@ public final class ck {
    }
 
    public void J() {
-      this.d = (boolean)0;
+      this.d = false;
       this.X = 0.0;
       this.e = 0.0;
 
       for (bz var4 : this.z) {
-         var4.S = (boolean)0;
+         var4.S = false;
          var4.X = bz.o.H;
          var4.M = var4.x = 0.0;
          var4.k = "";
@@ -79,7 +79,7 @@ public final class ck {
          this.K = var2;
          this.p = var4;
          this.u = var6;
-         this.d = (boolean)1;
+         this.d = true;
          this.e = var1.r == ic.u.q ? var8 : 0.0;
       }
 
@@ -127,7 +127,7 @@ public final class ck {
                   var35.J = var35.e = var35.M = 0.0;
                   var35.u = var1.Y * (0.65 + this.r.nextDouble() * 0.7);
                   var35.P = this.R;
-                  var35.S = (boolean)1;
+                  var35.S = true;
                   var35.X = bz.o.B;
                   u7.m(var35, var1, 0.0);
                }

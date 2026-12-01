@@ -326,7 +326,7 @@ public final class AuraModule extends Module {
       this.P.o();
       com.blacklistclient.module.t.g();
       this.M = this.hy = null;
-      c = (boolean)0;
+      c = false;
       this.S = this.w = 0.0F;
       this.p = 0L;
       this.s = Integer.MIN_VALUE;
@@ -346,7 +346,7 @@ public final class AuraModule extends Module {
    @Override
    public void onDisable() {
       this.M = this.hy = null;
-      c = (boolean)0;
+      c = false;
       this.S = this.w = 0.0F;
       this.p = 0L;
       this.s = Integer.MIN_VALUE;
@@ -423,7 +423,7 @@ public final class AuraModule extends Module {
 
             if (this.M == null) {
                this.C();
-               c = (boolean)0;
+               c = false;
                this.V.H(var1);
                this.p = 0L;
                this.M();
@@ -627,7 +627,7 @@ public final class AuraModule extends Module {
       }
 
       this.M = this.hy = null;
-      c = (boolean)0;
+      c = false;
       this.V.H(this.getPlayer());
       this.C();
       this.M();
@@ -882,11 +882,11 @@ public final class AuraModule extends Module {
 
       if (mc.field_1690 != null) {
          mc.field_1690.field_1904.method_23481(false);
-         this.hJ = (boolean)1;
+         this.hJ = true;
       }
 
       mc.field_1761.method_2897(mc.field_1724);
-      this.X = (boolean)1;
+      this.X = true;
       return true;
    }
 
@@ -895,12 +895,12 @@ public final class AuraModule extends Module {
          this.E = 1;
       }
 
-      this.X = (boolean)0;
+      this.X = false;
       this.d();
    }
 
    private void C() {
-      this.X = (boolean)0;
+      this.X = false;
       this.E = 0;
       this.d();
    }
@@ -916,9 +916,9 @@ public final class AuraModule extends Module {
          }
 
          mc.field_1690.field_1904.method_23481((boolean)var2);
-         this.hJ = (boolean)0;
+         this.hJ = false;
       } else {
-         this.hJ = (boolean)0;
+         this.hJ = false;
       }
    }
 

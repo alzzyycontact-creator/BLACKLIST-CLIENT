@@ -45,7 +45,7 @@ public final class gd {
 
       this.p = 0;
       this.d = this.h = 0;
-      this.U = (boolean)0;
+      this.U = false;
    }
 
    public void S(int var1) {
@@ -177,7 +177,7 @@ public final class gd {
 
          var12.U = var2.Q;
          var12.F = var2.K;
-         var12.S = (boolean)0;
+         var12.S = false;
          var12.i = var2.m.field_1352;
          var12.g = var2.m.field_1351;
          var12.P = var2.m.field_1350;
@@ -292,7 +292,7 @@ public final class gd {
             if (!(var8 >= 0.0)) {
                int var10 = !(var7.field_1351 > 0.5) || var0.F != ti.y.o && !(-var8 < 0.55) ? 0 : 1;
                if (var10 != 0) {
-                  var0.S = (boolean)1;
+                  var0.S = true;
                   var0.L = var0.Z = var0.f = 0.0;
                   var0.c = var0.c + var0.O * var0.I;
                   var0.t = var0.t + var0.O * var0.T;
@@ -361,7 +361,7 @@ public final class gd {
    public void c(class_243 var1, float var2, class_4604 var3) {
       long var4 = c5.X();
       this.d = this.h = 0;
-      this.U = (boolean)0;
+      this.U = false;
       byte var6 = 0;
 
       for (int var7 = 0; var7 < this.F; var7++) {
@@ -407,7 +407,7 @@ public final class gd {
                      var35.t = var8.U;
                      var35.u = var8.K;
                      var35.O = var8.q;
-                     var35.V = (boolean)(var8.U != gd.h.g && var8.U != gd.h.f ? 0 : 1);
+                     var35.V = !(var8.U != gd.h.g && var8.U != gd.h.f);
                      var35.w = var17 * var17 + var19 * var19 + var21 * var21;
                      var6 |= var35.u != ti.d.l ? 1 : 0;
                      this.M[this.d++] = var35;

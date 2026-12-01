@@ -41,7 +41,7 @@ public final class lu extends tx {
          ue.c var4 = this.F.card(var1);
          lv var5 = this.T[var1] = this.f(var3.G, () -> this.B.u(var2), var4.x(), var4.y(), var4.width());
          var5.w = var4.height();
-         var5.y = (boolean)1;
+         var5.y = true;
          var5.J = var3x -> this.c(var3x, var2, var3);
       }
 
@@ -58,7 +58,7 @@ public final class lu extends tx {
 
    private lv C(String var1, Runnable var2, ue.c var3) {
       lv var4 = this.f(var1, var2, var3.x(), var3.y(), var3.width());
-      var4.y = (boolean)1;
+      var4.y = true;
       return var4;
    }
 
@@ -69,9 +69,9 @@ public final class lu extends tx {
    private void E() {
       qk var1 = BlackListClient.b().e();
       y0 var2 = var1.F();
-      var2.k = (boolean)(!var2.k ? 1 : 0);
+      var2.k = (!var2.k);
       if (!var1.N()) {
-         var2.k = (boolean)(!var2.k ? 1 : 0);
+         var2.k = (!var2.k);
          this.p = "Could not save motion preference.";
       }
    }
@@ -99,7 +99,7 @@ public final class lu extends tx {
       tl var3 = var2.t;
       boolean var4 = var2.z;
       var2.t = this.B.p();
-      var2.z = (boolean)0;
+      var2.z = false;
       if (!var1.N()) {
          var2.t = var3;
          var2.z = var4;
@@ -126,13 +126,13 @@ public final class lu extends tx {
          for (int var10 = 0; var10 < this.T.length; var10++) {
             lv var11 = this.T[var10];
             this.l[var10] = ix.z(var6, 60 + var10 * 65, 380.0, var5);
-            var11.Y = (boolean)(var10 == this.B.P().ordinal() ? 1 : 0);
+            var11.Y = (var10 == this.B.P().ordinal());
             var11.R = (1.0 - this.l[var10]) * 7.0;
-            var11.N = (boolean)(!this.q() && this.l[var10] > 0.85 ? 1 : 0);
+            var11.N = (!this.q() && this.l[var10] > 0.85);
          }
 
-         this.N.N = (boolean)(!this.q() && this.B.P().ordinal() > 0 ? 1 : 0);
-         this.e.N = (boolean)(!this.q() && this.B.P().ordinal() < 2 ? 1 : 0);
+         this.N.N = (!this.q() && this.B.P().ordinal() > 0);
+         this.e.N = (!this.q() && this.B.P().ordinal() < 2);
          String var18 = this.p.isEmpty() ? "Saved: " + this.B.T().G : this.p;
          uw.N(var1, uw.R(var18, this.W - 104), this.field_22789 / 2, this.F.statusY(), ei.R(this.p.isEmpty() ? ez.PH : -24915, var8));
          double var19 = var5 ? this.a.a(this.B.P().ordinal(), 320) : this.B.P().ordinal();
@@ -162,7 +162,7 @@ public final class lu extends tx {
 
          var6.S = this.b() * var7;
          if (this.q()) {
-            var6.N = (boolean)0;
+            var6.N = false;
          }
 
          var6.render(var1, var2, var3);

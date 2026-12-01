@@ -150,7 +150,7 @@ public final class tw {
    public void u(boolean var1) {
       if (var1 && !this.J) {
          this.X = 0L;
-         this.p = (boolean)0;
+         this.p = false;
       }
 
       this.J = var1;
@@ -262,8 +262,8 @@ public final class tw {
    public void D(class_2338 var1) {
       if (!this.x && this.J && this.e == tw.w.s && var1.equals(this.L())) {
          this.v = var1;
-         this.d = (boolean)1;
-         this.L = (boolean)0;
+         this.d = true;
+         this.L = false;
          this.u = System.nanoTime() + 3000000000L;
       }
    }
@@ -274,7 +274,7 @@ public final class tw {
          if (this.d || var3.f() == hu.q.k && var3.z() == var2.field_7763) {
             this.z = var2;
             this.I.clear();
-            this.d = this.L = this.S = (boolean)0;
+            this.d = this.L = this.S = false;
          }
       }
    }
@@ -288,7 +288,7 @@ public final class tw {
       if (!this.d && this.L && var1 == class_3917.field_17328 && var3.field_1724 != null) {
          this.z = new class_1716(var2, var3.field_1724.method_31548());
          var3.field_1724.field_7512 = this.z;
-         this.L = this.S = (boolean)0;
+         this.L = this.S = false;
          return true;
       } else {
          return false;
@@ -303,7 +303,7 @@ public final class tw {
             this.I.add(var5.method_7972());
          }
 
-         this.S = (boolean)1;
+         this.S = true;
          this.Z(var3);
       }
    }
@@ -402,7 +402,7 @@ public final class tw {
                this.Z(false);
                if (this.e == tw.w.H && this.g(false)) {
                   this.e = tw.w.s;
-                  this.M = (boolean)0;
+                  this.M = false;
                   Arrays.fill(this.s, -1);
                   yq.E("Blackjack FO", "Other cards returned after dispenser draw");
                }
@@ -464,7 +464,7 @@ public final class tw {
       if (this.J && System.nanoTime() >= this.l) {
          int var2 = this.e == tw.w.s ? this.H() : -1;
          if (var2 > 0 && this.x(var2)) {
-            this.p = (boolean)1;
+            this.p = true;
             l4 var4 = l4.K();
             this.Y = var4.S();
             this.P = var4.h();
@@ -508,7 +508,7 @@ public final class tw {
             class_9209 var5 = var4.method_31574(class_1802.field_8204) ? (class_9209)var4.method_58694(class_9334.field_49646) : null;
             int var6 = this.K() ? (var5 == null ? -1 : this.U(var5.comp_2315())) : m[var3];
             if (var6 >= 1 && var6 <= 10) {
-               var1[var6] = (boolean)(var5 != null ? 1 : 0);
+               var1[var6] = (var5 != null);
                if (var1[var6]) {
                   var2 |= 1 << var6;
                }
@@ -517,7 +517,7 @@ public final class tw {
 
          l4 var7 = l4.K();
          if (this.p && (var7.S() != this.Y || !var7.h().equals(this.P))) {
-            this.p = (boolean)0;
+            this.p = false;
          }
 
          tw.k var8 = new tw.k(var7.h(), var7.R(), var7.Y(), var7.i(), var7.c(), var7.S(), var7.X(), var2);
@@ -536,7 +536,7 @@ public final class tw {
 
    public void x(class_2338 var1) {
       if (this.v != null && this.v.equals(var1) && (this.e == tw.w.I || this.e == tw.w.m)) {
-         this.M = (boolean)1;
+         this.M = true;
          if (this.e == tw.w.m) {
             this.l();
          }
@@ -571,7 +571,7 @@ public final class tw {
          Arrays.fill(var11, -1);
          var11[var5] = -2;
          boolean[] var7 = (boolean[])var2.clone();
-         var7[var3] = (boolean)1;
+         var7[var3] = true;
 
          for (int var8 = 0; var8 < 9; var8++) {
             if (var1[var8] && var8 != var5) {
@@ -598,7 +598,7 @@ public final class tw {
                }
 
                var11[var8] = var9;
-               var7[var9] = (boolean)1;
+               var7[var9] = true;
             }
          }
 
@@ -637,14 +637,12 @@ public final class tw {
             class_9209 var14 = var13.method_31574(class_1802.field_8204) ? (class_9209)var13.method_58694(class_9334.field_49646) : null;
             var6[var12] = var14 == null ? -1 : var14.comp_2315();
             int var15 = this.K() ? (var14 == null ? -1 : this.U(var14.comp_2315())) : m[var12];
-            var7[var12] = (boolean)(var13.method_7960()
-                  || var12 != var3 && var14 != null && var15 >= 1 && (this.b ? K(var10, var11, var1, var15) : var9.l(var1, var15))
-               ? 0
-               : 1);
+            var7[var12] = !(var13.method_7960()
+                  || var12 != var3 && var14 != null && var15 >= 1 && (this.b ? K(var10, var11, var1, var15) : var9.l(var1, var15)));
          }
 
          for (int var21 = 0; var21 < 36; var21++) {
-            var8[var21] = (boolean)(this.I.get(b(var21)).method_7960() && var2.field_1724.method_31548().method_5438(var21).method_7960() ? 0 : 1);
+            var8[var21] = !(this.I.get(b(var21)).method_7960() && var2.field_1724.method_31548().method_5438(var21).method_7960());
          }
 
          int[] var22 = P(var6, var7, var8, var2.field_1724.method_31548().method_67532(), var5);
@@ -663,11 +661,11 @@ public final class tw {
 
          this.e = tw.w.I;
          this.F = var1;
-         this.M = (boolean)0;
+         this.M = false;
          this.K = 0;
          this.E = 0;
          this.u = System.nanoTime() + 15000000000L;
-         this.x = (boolean)1;
+         this.x = true;
 
          try {
             for (int var24 = 0; var24 < 9; var24++) {
@@ -679,7 +677,7 @@ public final class tw {
             this.A("removal click failed");
             return false;
          } finally {
-            this.x = (boolean)0;
+            this.x = false;
          }
 
          return true;
@@ -734,7 +732,7 @@ public final class tw {
       class_310 var2 = class_310.method_1551();
       if (var2.field_1724 != null && var2.field_1724.field_7512 == this.z && this.I.size() >= 45) {
          StringBuilder var3 = new StringBuilder();
-         this.x = (boolean)1;
+         this.x = true;
 
          try {
             int var4 = 0;
@@ -757,7 +755,7 @@ public final class tw {
                         }
                      } else if (a(var6, this.f[var5])) {
                         this.U(var5, this.s[var5], true, var2);
-                        this.f[var5] = (boolean)1;
+                        this.f[var5] = true;
                      }
                   }
                }
@@ -765,7 +763,7 @@ public final class tw {
          } catch (RuntimeException var10) {
             this.A("return click failed");
          } finally {
-            this.x = (boolean)0;
+            this.x = false;
          }
 
          if (!var3.isEmpty()) {
@@ -787,7 +785,7 @@ public final class tw {
 
    private void A(String var1) {
       this.e = tw.w.J;
-      this.J = (boolean)0;
+      this.J = false;
       yq.E("Blackjack FO", "Stopped: " + var1 + "; inspect real slots, no automatic replay");
       class_310 var2 = class_310.method_1551();
       if (var2.field_1724 != null && var2.field_1724.field_7512 == this.z) {
@@ -799,15 +797,15 @@ public final class tw {
       if (var1.field_1724 == null || var1.field_1687 == null) {
          this.z = null;
          this.e = tw.w.s;
-         this.L = this.d = this.S = this.G = this.M = (boolean)0;
-         this.a = (boolean)0;
+         this.L = this.d = this.S = this.G = this.M = false;
+         this.a = false;
          this.T = null;
          Arrays.fill(this.s, -1);
       } else if (this.e == tw.w.J) {
          if (var1.field_1724.field_7512 != this.z) {
             this.e = tw.w.s;
             this.z = null;
-            this.S = (boolean)0;
+            this.S = false;
          }
       } else if (this.e != tw.w.s) {
          if (var1.field_1724.field_7512 != this.z) {
@@ -839,7 +837,7 @@ public final class tw {
       } else {
          if (this.z != null && var1.field_1724.field_7512 != this.z) {
             this.z = null;
-            this.S = (boolean)0;
+            this.S = false;
             this.I.clear();
             this.X = 0L;
          }
@@ -849,16 +847,16 @@ public final class tw {
                var1.field_1724.method_7346();
             }
 
-            this.L = (boolean)0;
+            this.L = false;
          } else {
             long var2 = System.nanoTime();
             if (!this.d || var2 >= this.u) {
-               this.d = (boolean)0;
+               this.d = false;
                if (this.z != null && i(this.S, var1.field_1755 != null, var2, this.u)) {
                   var1.field_1724.method_7346();
                   this.z = null;
                   this.I.clear();
-                  this.L = (boolean)0;
+                  this.L = false;
                   this.X = 0L;
                   yq.E("Blackjack FO", "Dispenser opening timed out; reconnecting");
                }
@@ -867,10 +865,10 @@ public final class tw {
                   if (var1.field_1755 == null && var1.field_1724.field_7512 == var1.field_1724.field_7498 && var2 >= this.X) {
                      this.v = this.L();
                      if (this.v != null && !(var1.field_1724.method_5707(class_243.method_24953(this.v)) > 64.0)) {
-                        this.L = (boolean)1;
+                        this.L = true;
                         this.u = System.nanoTime() + 3000000000L;
                         this.X = System.nanoTime() + 3000000000L;
-                        this.x = (boolean)1;
+                        this.x = true;
 
                         try {
                            var1.field_1761
@@ -878,7 +876,7 @@ public final class tw {
                                  var1.field_1724, class_1268.field_5808, new class_3965(class_243.method_24953(this.v), class_2350.field_11036, this.v, false)
                               );
                         } finally {
-                           this.x = (boolean)0;
+                           this.x = false;
                         }
                      }
                   }

@@ -298,8 +298,8 @@ public final class in {
    }
 
    public static final class t {
-      public boolean y = (boolean)1;
-      public boolean e = (boolean)0;
+      public boolean y = true;
+      public boolean e = false;
       public String j = t3.v.d.name();
       public String V = "Host";
       public String X = "Viewer";

@@ -1,77 +1,64 @@
 # Derleme durumu — 1 Aralık 2026
 
-## Teslim sınırı
+**Tam BlackList client derlemesi henüz doğrulanmadı. Oyun açılışı test edilmedi.**
+Kaynak ZIP'i bir mod JAR'ı değildir. Referans alınan eski client bytecode'u yeni
+client'a kopyalanmaz; üçüncü taraf lisansları ve mevcut kaynaklar korunur.
 
-**Çalışan Fabric 1.21.11 JAR'ı üretilmedi. Oyun açılışı test edilmedi.**
-Bu depo şu an BlackList marka dönüşümü yapılmış bir kaynak ağacıdır.
-Maven `validate` yalnızca dosya/metaveri/marka tutarlılığını denetler.
-`package` aşamasındaki koruma bilinen engelleri açıkça göstererek çıkar;
-Maven için Fabric derleme/remap hattının kurulmuş olduğu iddia edilmez.
+## Bu kurtarma adımında düzeltilenler
 
-## Yeni referans JAR ve kaynak teslimi
+- Java parser'ı kullanılarak **269 dosyada 1.746** geçersiz boolean sabit/koşullu
+  dönüşümü düzeltildi. String/yorumlar ve koşulun yan etkileri korunur.
+  Araç: `tools/java/RepairBooleanCasts.java`; varsayılanı salt analizdir.
+- `EchoHandModule` içindeki Java olmayan `<unrepresentable>` tip kaldırıldı.
+- `qi` içindeki geçersiz yerel record adı `RankedModule` olarak düzeltildi.
+- `fx` içindeki yalnızca dönüş tipiyle ayrılan özel `X()` yöntemi `rowMinimum()`
+  oldu; public bounds API'si değişmedi. Boolean/int karşılaştırması düzeltildi.
+  Gerçek `javac --release 21` artık bu sınıfı derliyor. Her iki eksen, dört köşe,
+  şerit kalınlıkları ve katmanlar için ayrı davranış regresyon testi eklendi.
+- Bütün Java kaynakları parser'dan geçiyor. Bu, tip kontrolü/tam derleme değildir.
 
-GitHub'a yüklenen `LarpClient-1.21.11-2.3.1-recovered.jar` incelendi:
-Minecraft `~1.21.11`, Fabric Loader `>=0.19.5`, Java `>=21`, **1.842 sınıf**;
-ZIP bütünlük kontrolü geçti. SHA-256 özeti, verilen kaynak arşivindeki recovered
-JAR özetiyle aynı. Bu nedenle yeni dosya doğru referanstır, ancak kaynak projenin
-geçersiz Java tiplerini veya eksik derleme tanımlarını kendiliğinden düzeltmez.
-Metaveri ve sabit GitHub bağlantısı: `docs/reference-jar.json`.
+## Artık Maven gerçek derleyiciyi çalıştırıyor
 
-`mvn -Psource-bundle package` artık açıkça **kaynak ZIP'i** üretir.
-`.github/workflows/build.yml`, kaynak teslimini ve client hazırlık kontrolünü ayrı
-işlerde çalıştırır. Client kontrolü başarısız olsa da ZIP ve hata kayıtları yüklenir.
-`tools/source_compile_probe.py`, JDK 21 bulunduğunda Minecraft'a bağımlı olmayan
-tek bir decompile sınıfını gerçek `javac` ile deneyip hata kaydı çıkarır; tam client
-inşası yaptığı iddia edilmez. Komutlar: `BUILD_INSTRUCTIONS.md`.
+`mvn package`, eski sabit ret koruması yerine `tools/build_client.py` çalıştırır:
 
-[GitHub Actions JDK 21 kontrolünde](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46666542957)
-Maven `source-bundle` paketlemesi, kaynak ZIP'i yüklemesi ve bağımsız AWT testleri
-başarıyla çalıştı. Gerçek `javac` denemesi `fx.java` içinde dönüş tipi dışında aynı
-imzaya sahip `X()` yöntemlerini, `int` → `boolean` dönüşümlerini ve karşılaştırma/
-aritmetik tip hatalarını raporladı. Bu nedenle engel yalnızca Fabric bağımlılığı
-veya Maven kurulumu değildir; verilen Java kaynaklarının da onarılması gerekir.
+1. Resmî Minecraft 1.21.11 metadata/client/kütüphanelerini indirir; metadata ve
+   Mojang dosyalarının SHA-1 özetlerini doğrular.
+2. Fabric intermediary 1.21.11 mapping'i ve Tiny Remapper ile oyun derleme JAR'ını
+   intermediary adlarına taşır. Projedeki kaynaklar zaten bu adları kullandığından
+   client bytecode'unun named → intermediary olarak tekrar eşlenmesi gerekmez.
+3. Projenin access widener'ını yalnızca oyun derleme classpath'ine uygular.
+4. Sabit sürümlü Fabric Loader/API/Mixin/MixinExtras ve mevcut gömülü bağımlılıkları
+   gerçek classpath'e ekler. Özetler `compile-classpath.json` içinde kaydedilir.
+5. **Tüm Java kaynaklarını** `javac --release 21 -proc:none` ile derler.
+6. Yalnızca javac başarılıysa sınıflar ve resource'lar yeni client JAR'ına girer.
+   Başarısız denemede önceki çıktı silinir; kısmi sınıflar paketlenmez.
 
-## Kaynak arşivinde saptanan engeller
+Yeni hattın uçtan uca sonucu GitHub Actions'ta ayrıca kontrol edilmelidir. Hata
+varsa `target/diagnostics/client-javac.log` gerçek tam compiler çıktısını verir;
+hiç compiler log'u yoksa bağımlılık/mapping hazırlığı daha önce durmuştur.
+Mixin'ler zaten intermediary hedef adları kullandığından annotation processor
+çalıştırılmaz. Mixin/AW yüklemesi ve kaynak çalışma davranışı oyun testi gerektirir.
 
-1. `NewBlacklist.zip`, özgün Java projesi değil, decompile edilmiş 1.007 Java
-   dosyası içeriyor. O arşivde Maven/Gradle derleme tanımı ve client bytecode JAR'ı
-   yoktu. Sonradan GitHub'a eklenen recovered JAR yukarıda ayrıca incelendi.
-2. **259 dosyada 1.591 adet** Java'nın kabul etmediği sayısal→boolean dönüşümü var.
-   Örnek: `src/main/java/com/blacklistclient/BlackListClient.java:45`:
+## Sınırlar ve kalan işler
 
-   ```java
-   public static boolean q = (boolean)0;
-   ```
+Basit sabit dönüşümlerin düzelmesi bütün tip hatalarının giderildiğini göstermez.
+Kaynaklarda hâlâ sayı/boolean değişkenleri, ham generic tipler ve yalnızca dönüş
+tipiyle çakışan başka yöntemler bulunabilir. Gerçek bağımlılıklarla derleyici
+çıktısına göre bu hatalar giderilmelidir. Başarılı javac'dan sonra temiz Fabric
+profiliyle açılış, menü, offline hesaplar, HUD, parçacıklar ve reload testi gerekir.
 
-   Bunlar marka değişiminden önce verilen kaynaklarda da vardı. Bazı basit örnekleri
-   `false/true` yapmak tek başına yeterli değildir: kaynaklarda ayrıca değişken ve
-   ifadeler üzerinden dönüşümler, ham generic tipler ve decompiler kaynaklı tip
-   sorunları var. Kalan hataların tam sayısı derleyiciyle belirlenmedi.
-3. Minecraft sınıfları `net.minecraft.class_...` intermediary adlarıyla geliyor.
-   Derleme için **1.21.11 ile eşleşen oyun sınıfları, Fabric API ve doğru mapping/
-   access-widener işlemleri** gerekir. Sıradan bir Maven `javac` çağrısı veya
-   metaveride sürüm numarasını değiştirmek çalışan Fabric mod üretmez.
-4. Yerel çalışma ortamında JDK 21'in `javac` derleyicisi ve Maven yok. Yalnızca JRE
-   edinilebildi; JRE kaynak derleyemez. Ağ erişimi Fabric/Mojang/Maven depolarını
-   kapsamıyor. Maven yerelde çalıştırılmadı; GitHub Actions JDK 21 ve Maven ile bu
-   komutları çalıştırır. POM XML'i ve çağırdığı Python araçları yerelde kontrol edildi.
+Bu çalışma ortamının ağ erişimi Mojang/Fabric/Maven depolarını kapsamıyor; tam
+bağımlılık hazırlığı GitHub Actions'ta denenir. Yerelde ayrı edinilen derleyiciyle
+`--release 21` ve Java 21 çalışma zamanı üzerinde bağımsız testler çalıştırıldı;
+CI tam JDK 21 kullanır. Kaynak kontrolleri ile gerçek derleme sonucu ayrı tutulur.
 
-## Sonraki adım için gerekenler
+## Girdi ve teslim
 
-Tercihen **decompile edilmemiş, derlenebilir orijinal kaynak proje** ve ona ait
-kilitlenmiş derleme dosyaları/bağımlılık sürümleri gerekir. Bu yoksa:
+Kullanıcının referans JAR'ı Minecraft `~1.21.11`, Fabric Loader `>=0.19.5`, Java
+`>=21` gerektirir ve 1.842 sınıf içerir. SHA-256/provenans:
+`docs/reference-jar.json`. Eski JAR'ın geçerli olması yeni kaynakların derlendiği
+anlamına gelmez.
 
-- Derlemeye esas orijinal 1.21.11 client JAR'ı ve yeniden üretilebilir mapping/
-  bağımlılık listesiyle kaynak kurtarma çalışması yapılmalı.
-- Java tip hataları giderilmeli; hedef oyun ve Fabric API ile tam derleme çalışmalı.
-- Fabric için access widener, mixin işleme ve intermediary remap hattı doğrulanmalı.
-  Fabric Loom kullanılırsa Maven üst giriş noktası üzerinden çağrılabilir;
-  bunun şu anda kurulmuş olduğu iddia edilmiyor.
-- Ancak bundan sonra paketleme koruması gerçek derleme/remap görevleriyle
-  değiştirilip `mvn package` ile JAR üretimi etkinleştirilmeli.
-- Temiz Fabric profiliyle açılış, menü, HUD, JumpFX ve kaynak yeniden yükleme
-  testleri yapılmalı; yeni marka için API/Discord/güncelleme hizmetleri ayrıca kurulmalı.
-
-Arşivin içindeki geçmiş doğrulama raporu, bu değiştirilmiş kaynakların derleme veya
-oyun testiymiş gibi kullanılmadı. Kaynağın SHA-256 özeti ve güncel sınırlı durum
-`docs/source-status.json` dosyasındadır.
+`mvn -Psource-bundle package` yalnızca kaynak ZIP'i üretir. Bağımsız `source-zip`
+işi, tam compile işi başarısız olsa da kaynakları teslim eder. Derleme/test kullanım
+adımları `BUILD_INSTRUCTIONS.md` dosyasındadır.

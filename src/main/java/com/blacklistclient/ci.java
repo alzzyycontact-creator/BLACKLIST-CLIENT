@@ -26,7 +26,7 @@ public final class ci {
          H();
          return false;
       } else {
-         v = (boolean)1;
+         v = true;
          return N.P();
       }
    }
@@ -63,7 +63,7 @@ public final class ci {
 
    public static void H() {
       if (v) {
-         v = (boolean)0;
+         v = false;
          D = null;
          W = null;
          N.close();

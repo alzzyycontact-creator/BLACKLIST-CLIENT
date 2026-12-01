@@ -55,7 +55,7 @@ public class ESPModule extends Module {
    private final l3 c = this.addSetting(new l3("Notifications", "Notify when new player enters range", false));
    private final Set<Integer> R = new HashSet<>();
    private final Set<Integer> T = new HashSet<>();
-   private boolean K = (boolean)1;
+   private boolean K = true;
 
    public ESPModule() {
       super("ESP", "See entities through walls", Category.RENDER, -1);
@@ -73,7 +73,7 @@ public class ESPModule extends Module {
       this.e.clear();
       this.R.clear();
       this.T.clear();
-      this.K = (boolean)1;
+      this.K = true;
    }
 
    public List<lb<?>> w() {
@@ -132,7 +132,7 @@ public class ESPModule extends Module {
          if ((var19 | -var19) >>> 31 == 0) {
             this.R.clear();
             this.T.clear();
-            this.K = (boolean)1;
+            this.K = true;
          } else {
             HashSet var16 = new HashSet();
 
@@ -160,7 +160,7 @@ public class ESPModule extends Module {
             this.R.retainAll(var16);
             this.T.clear();
             this.T.addAll(var16);
-            this.K = (boolean)0;
+            this.K = false;
          }
       }
    }

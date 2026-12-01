@@ -98,7 +98,7 @@ public final class ez {
       ez.j var12 = x;
       x = var4;
       b = var3;
-      Y = (boolean)1;
+      Y = true;
       w = System.currentTimeMillis();
       O = var1;
       if (var0) {

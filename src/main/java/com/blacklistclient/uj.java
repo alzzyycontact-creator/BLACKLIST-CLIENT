@@ -147,7 +147,7 @@ public final class uj {
                int var6 = var4 >> 8 & 0xFF;
                int var7 = var4 & 0xFF;
                if (var6 >= 120 && var6 > var5 * 1.3 && var6 > var7 * 1.3) {
-                  var1[0] = (boolean)1;
+                  var1[0] = true;
                }
             }
 

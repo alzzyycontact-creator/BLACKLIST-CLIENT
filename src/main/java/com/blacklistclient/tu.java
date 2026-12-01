@@ -28,7 +28,7 @@ public final class tu {
             try {
                class_11518 var1 = var0.method_1483().method_4873(d());
                if (!d) {
-                  d = (boolean)1;
+                  d = true;
                   q8.G("ESP", "Notification sound uses Minecraft Master volume; playback={}", var1);
                }
             } catch (RuntimeException var2) {

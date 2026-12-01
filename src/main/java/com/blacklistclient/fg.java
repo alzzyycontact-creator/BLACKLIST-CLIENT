@@ -53,7 +53,7 @@ public final class fg {
                this.M[var2] = new class_630(List.of(var6.upper(var3)), Map.of());
                this.M[var2 + 4] = new class_630(List.of(var6.lower(var3)), Map.of());
                var8.put("layer", this.M[var2 + 4]);
-               this.h[var2 + 4] = (boolean)1;
+               this.h[var2 + 4] = true;
             }
 
             this.S[var2] = new class_630(List.of(var4.lower(var3)), var8);
@@ -65,9 +65,9 @@ public final class fg {
             }
 
             class_630 var9 = new class_630(List.of(var4.upper(var3)), var7);
-            var9.field_3665 = (boolean)0;
+            var9.field_3665 = false;
             this.Y[var2] = var9;
-            this.h[var2] = (boolean)1;
+            this.h[var2] = true;
             ((q2ee3efb11fe52f83)this.T[var2]).blacklistWalkChildren().put("blacklist_walk_joint", var9);
          }
       }
@@ -121,11 +121,11 @@ public final class fg {
 
       for (class_630 var4 : this.Y) {
          if (var4 != null) {
-            var4.field_3665 = (boolean)0;
+            var4.field_3665 = false;
          }
       }
 
-      this.j = (boolean)0;
+      this.j = false;
    }
 
    public void C(class_1306 var1, class_4587 var2) {
@@ -142,13 +142,13 @@ public final class fg {
          for (int var3 = 0; var3 < 8; var3++) {
             if (this.h[var3]) {
                this.X[var3] = this.T[var3].field_38456;
-               this.T[var3].field_38456 = (boolean)1;
+               this.T[var3].field_38456 = true;
             }
          }
 
          for (int var4 = 0; var4 < 4; var4++) {
             if (this.Y[var4] != null) {
-               this.Y[var4].field_3665 = (boolean)1;
+               this.Y[var4].field_3665 = true;
                this.S[var4].field_3654 = var1[var4];
                if (this.M[var4] != null) {
                   this.M[var4].field_3665 = this.M[var4 + 4].field_3665 = this.T[var4 + 4].field_3665;
@@ -156,7 +156,7 @@ public final class fg {
             }
          }
 
-         this.j = (boolean)1;
+         this.j = true;
       }
    }
 

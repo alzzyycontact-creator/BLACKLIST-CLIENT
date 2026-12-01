@@ -49,7 +49,7 @@ public class FreelookModule extends Module {
    public boolean V() {
       if (this.isEnabled()) {
          if (this.E() && this.X()) {
-            this.c = (boolean)1;
+            this.c = true;
             this.enable();
             return this.isEnabled();
          } else {
@@ -69,7 +69,7 @@ public class FreelookModule extends Module {
 
    @Override
    public void disable() {
-      this.c = (boolean)0;
+      this.c = false;
       super.disable();
    }
 
@@ -112,7 +112,7 @@ public class FreelookModule extends Module {
 
    @Override
    public void onDisable() {
-      this.c = (boolean)0;
+      this.c = false;
       wp.k(wp.z.x);
    }
 

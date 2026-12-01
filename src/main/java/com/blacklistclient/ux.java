@@ -195,9 +195,9 @@ public class ux {
                this.e.N(var1);
             }
 
-            this.m = (boolean)0;
+            this.m = false;
          } else {
-            this.m = (boolean)1;
+            this.m = true;
             this.e.J = this.z.ordinal() + 1;
             this.e.I(var1);
          }
@@ -206,7 +206,7 @@ public class ux {
             this.e.N(var1);
          }
 
-         this.m = (boolean)0;
+         this.m = false;
       }
    }
 
@@ -269,12 +269,12 @@ public class ux {
             return false;
          }
 
-         this.Z = (boolean)1;
+         this.Z = true;
 
          try {
             var1.field_1761.method_2906(var2, var12, var4, var5, var1.field_1724);
          } finally {
-            this.Z = (boolean)0;
+            this.Z = false;
          }
 
          return true;

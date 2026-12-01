@@ -43,7 +43,7 @@ public final class b9 {
       f.set(var2);
       V.set(var3);
       y = var0.method_19334();
-      c = (boolean)1;
+      c = true;
    }
 
    public static boolean G() {

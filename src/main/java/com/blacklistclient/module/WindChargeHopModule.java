@@ -151,7 +151,7 @@ public final class WindChargeHopModule extends Module {
       if (I != null && I.isEnabled()) {
          WindChargeHopModule var1 = I;
          if (var1 != null && var1.isRuntimeActive() && var0 > 0 && var0 == var1.v.getValue()) {
-            var1.H = (boolean)1;
+            var1.H = true;
          }
       }
    }
@@ -180,7 +180,7 @@ public final class WindChargeHopModule extends Module {
          }
 
          boolean var1 = this.H;
-         this.H = (boolean)0;
+         this.H = false;
          if (this.p == WindChargeHopModule.g.R) {
             if (var1) {
                this.X();
@@ -351,7 +351,7 @@ public final class WindChargeHopModule extends Module {
             this.s = -1;
             this.j = this.K = var1.method_23318();
             this.S = var1.method_18798().field_1351;
-            this.R = (boolean)0;
+            this.R = false;
             this.N = 40;
             String var8 = this.h();
             int var9 = d.getOrDefault(var8, 0);
@@ -410,7 +410,7 @@ public final class WindChargeHopModule extends Module {
 
       double var7 = var1.method_18798().field_1351;
       if (!this.R && var7 - this.S > 0.5) {
-         this.R = (boolean)1;
+         this.R = true;
          int var8 = (int)(this.c - this.t);
          d.put(this.h(), var8);
          q8.G("WindHop", "Push arrived {} ticks after the throw: vertical speed {} to {}", var8, Y(this.S), Y(var7));

@@ -119,7 +119,7 @@ public final class uf {
       uf var0 = j;
       if (var0 != null) {
          K();
-         var0.u = (boolean)1;
+         var0.u = true;
          var0.L.close();
       }
    }

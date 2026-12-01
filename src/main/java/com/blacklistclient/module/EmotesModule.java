@@ -179,7 +179,7 @@ public final class EmotesModule extends Module {
                   this.b = var2;
                   this.O = var2.label();
                   this.T = this.z = 0;
-                  this.A = (boolean)0;
+                  this.A = false;
                   this.G = var5;
                   this.D = var4.field_1687;
                   this.p = var5.field_6235;
@@ -219,14 +219,14 @@ public final class EmotesModule extends Module {
          }
 
          var2.method_31043(var4);
-         this.L = (boolean)1;
+         this.L = true;
          this.y = var4;
       }
    }
 
    public void M(String var1) {
       if (this.s != null && !this.A) {
-         this.A = (boolean)1;
+         this.A = true;
          this.z = 0;
          if (this.o != null) {
             this.o.B();
@@ -247,7 +247,7 @@ public final class EmotesModule extends Module {
       this.s = null;
       this.b = null;
       this.O = "";
-      this.A = (boolean)0;
+      this.A = false;
       this.G = this.D = null;
    }
 
@@ -289,7 +289,7 @@ public final class EmotesModule extends Module {
          var1.method_31043(this.a);
       }
 
-      this.L = (boolean)0;
+      this.L = false;
    }
 
    private void P() {

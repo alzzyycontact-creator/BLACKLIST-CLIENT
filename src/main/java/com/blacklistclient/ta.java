@@ -34,9 +34,9 @@ public final class ta {
 
    static void E() {
       if (!k) {
-         k = (boolean)1;
+         k = true;
          FabricLoader var0 = FabricLoader.getInstance();
-         I = (boolean)(!var0.isModLoaded("iris") && !var0.isModLoaded("sodium") ? 0 : 1);
+         I = !(!var0.isModLoaded("iris") && !var0.isModLoaded("sodium"));
          if (I) {
             q8.G("SingleColor", "Iris or Sodium is loaded; Single Color Blocks keeps native terrain on 1.21.11");
          }
@@ -62,7 +62,7 @@ public final class ta {
             q8.G("SingleColor", "Resources reloaded; retrying Single Color Blocks");
          }
 
-         Z = (boolean)0;
+         Z = false;
       }
 
       if (!I && !Z && PerformanceModule.w()) {
@@ -105,7 +105,7 @@ public final class ta {
             var0 = "vanilla-compile";
             s(class_10799.field_64225);
             s(class_10799.field_64227);
-            o = (boolean)1;
+            o = true;
          } catch (RuntimeException var7) {
             Z(var0, var7);
          }
@@ -160,13 +160,13 @@ public final class ta {
    }
 
    private static void Z(String var0, RuntimeException var1) {
-      Z = (boolean)1;
-      o = (boolean)0;
+      Z = true;
+      o = false;
       q8.u("SingleColor", "stage=" + var0 + "; keeping native terrain until the next resource reload", var1);
    }
 
    public static void H() {
-      o = (boolean)0;
+      o = false;
       if (A != null) {
          A.close();
          A = null;

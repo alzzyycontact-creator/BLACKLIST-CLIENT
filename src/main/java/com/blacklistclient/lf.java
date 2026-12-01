@@ -45,7 +45,7 @@ public final class lf implements bq {
          } catch (IOException var8) {
             if (!this.I) {
                q8.L("WorldLyrics", "Linux session bus unavailable ({}); trying playerctl", var8.getMessage());
-               this.I = (boolean)1;
+               this.I = true;
             }
 
             return this.w(var8);
@@ -62,17 +62,17 @@ public final class lf implements bq {
 
          if (!this.J) {
             q8.G("WorldLyrics", "Direct Linux MPRIS reader ready on the D-Bus session bus");
-            this.J = (boolean)1;
+            this.J = true;
          }
 
-         this.I = (boolean)0;
+         this.I = false;
       }
 
       try {
          yl var4 = r(var3, var1);
          if (var4 == null && !this.x && Files.exists(Path.of("/.flatpak-info"))) {
             q8.G("WorldLyrics", "Flatpak launcher detected; if Spotify is playing, allow org.mpris.MediaPlayer2.spotify with flatpak override --talk-name");
-            this.x = (boolean)1;
+            this.x = true;
          }
 
          return var4;
@@ -280,7 +280,7 @@ public final class lf implements bq {
       f9 var1;
       Process var2;
       synchronized (this) {
-         this.d = (boolean)1;
+         this.d = true;
          var1 = this.e;
          this.e = null;
          var2 = this.W;

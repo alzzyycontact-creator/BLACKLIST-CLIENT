@@ -48,17 +48,17 @@ public final class gr {
       if (S != t_.g) {
          S = t_.g;
          A.clear();
-         J = (boolean)0;
+         J = false;
 
          try {
             H();
          } catch (RuntimeException var1) {
-            J = (boolean)1;
+            J = true;
             q8.u("Refraction", "Generation cleanup failed; base materials retained until resource reload", var1);
          }
       }
 
-      Y = (boolean)0;
+      Y = false;
       C = 0;
    }
 
@@ -80,7 +80,7 @@ public final class gr {
 
                class_276 var10 = class_310.method_1551().method_1522();
                D.f(var10.field_1482, var10.field_1481, 1, w7.p.r);
-               Y = (boolean)1;
+               Y = true;
                CommandEncoder var11 = RenderSystem.getDevice().createCommandEncoder();
                var11.clearColorTexture(D.V.method_30277(), 0);
                RenderSystem.outputColorTextureOverride = D.V.method_71639();

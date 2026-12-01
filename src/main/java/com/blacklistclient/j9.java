@@ -21,7 +21,7 @@ final class j9 {
       while (var3.hasNext()) {
          j9.c var4 = (j9.c)var3.next();
          if (var4.a == var1 && !var4.R) {
-            var4.R = (boolean)1;
+            var4.R = true;
             return;
          }
       }

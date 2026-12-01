@@ -153,7 +153,7 @@ public final class SkyShaderModule extends Module {
    }
 
    public void g() {
-      this.e = (boolean)0;
+      this.e = false;
    }
 
    public boolean O() {
@@ -204,7 +204,7 @@ public final class SkyShaderModule extends Module {
 
    public boolean g(class_276 var1) {
       if (this.isEnabled()) {
-         this.e = (boolean)0;
+         this.e = false;
          if (!this.g()) {
             return false;
          }
@@ -234,7 +234,7 @@ public final class SkyShaderModule extends Module {
             this.k = var14;
             this.j.X = var1;
             var13.render(this.j);
-            this.e = (boolean)1;
+            this.e = true;
             this.N = var2;
             return true;
          } catch (RuntimeException | IOException var11) {
@@ -259,7 +259,7 @@ public final class SkyShaderModule extends Module {
    }
 
    public void w() {
-      this.e = (boolean)0;
+      this.e = false;
       this.N = null;
       this.I();
       this.D.clear();
@@ -268,6 +268,6 @@ public final class SkyShaderModule extends Module {
       this.I = null;
       this.U = null;
       this.k = Double.NaN;
-      this.s = (boolean)0;
+      this.s = false;
    }
 }

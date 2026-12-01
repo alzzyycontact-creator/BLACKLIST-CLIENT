@@ -21,13 +21,13 @@ public final class cc {
          return false;
       }
 
-      this.y = (boolean)1;
+      this.y = true;
       return true;
    }
 
    public boolean L() {
       boolean var1 = this.y;
-      this.y = (boolean)0;
+      this.y = false;
       return var1;
    }
 
@@ -54,7 +54,7 @@ public final class cc {
          throw new IllegalStateException("Pearl catch already active");
       }
 
-      this.y = (boolean)0;
+      this.y = false;
       this.A = -1L;
       this.R = cc.u.E;
       this.c = var1 + var3;
@@ -96,7 +96,7 @@ public final class cc {
 
    public void v() {
       this.R = cc.u.x;
-      this.y = (boolean)0;
+      this.y = false;
       this.A = -1L;
    }
 

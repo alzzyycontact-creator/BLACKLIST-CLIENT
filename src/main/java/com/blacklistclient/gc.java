@@ -49,7 +49,7 @@ public final class gc {
          }
 
          D = null;
-         h = (boolean)0;
+         h = false;
       }
 
       class_2960 var1 = g ? U : j;
@@ -124,7 +124,7 @@ public final class gc {
          }
 
          if (!h) {
-            h = (boolean)1;
+            h = true;
             q8.G("Menu", "Lit monochrome side waves ready; {} logo slots, shaded folds, Minecraft panorama speed controls motion", 18);
          }
       }
@@ -133,7 +133,7 @@ public final class gc {
    public static void q() {
       k = -1;
       D = null;
-      h = (boolean)0;
+      h = false;
    }
 
    record y(Matrix3x2fc pose, int width, int height, boolean right, double time, float feather, class_8030 scissorArea, class_8030 bounds)

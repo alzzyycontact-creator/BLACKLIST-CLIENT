@@ -120,7 +120,7 @@ public final class iw {
             && !(var15 <= 0.0)) {
             if (var1 != 0.0 || var3 != 0.0) {
                this.d = var19;
-               this.S = (boolean)1;
+               this.S = true;
             }
 
             if (var1 != 0.0) {
@@ -185,7 +185,7 @@ public final class iw {
          this.b = this.z = 0.0;
          this.d = 0L;
          this.e = this.o = 0L;
-         this.S = (boolean)0;
+         this.S = false;
       }
 
       public double a() {

@@ -206,10 +206,10 @@ public class q7 {
       if (this.isSwapBusy()) {
          if (!this.z) {
             yq.R("SWAP " + this.M() + " queue replacement rejected while busy");
-            this.z = (boolean)1;
+            this.z = true;
          }
       } else {
-         this.z = (boolean)0;
+         this.z = false;
          this.n0.clear();
          this.l();
          if (var1 != null) {
@@ -268,7 +268,7 @@ public class q7 {
       this.abortSwap();
       this.n0.clear();
       this.ng.clear();
-      this.z = (boolean)0;
+      this.z = false;
    }
 
    public int getPendingValue() {
@@ -722,14 +722,14 @@ public class q7 {
       class_310 var1 = class_310.method_1551();
       if (var1.field_1724 != null) {
          if (!this.isDealtHandLocked()) {
-            this.Q = (boolean)1;
+            this.Q = true;
             this.nB = var1.field_1724.method_31548().method_67532();
             this.u = null;
             this.F = 0;
             this.B++;
          }
 
-         this.nW = (boolean)0;
+         this.nW = false;
          if (var1.field_1724.method_6047().method_31574(class_1802.field_8204)) {
             this.getDealtHandVisual(var1.field_1724.method_6047());
          }
@@ -756,8 +756,8 @@ public class q7 {
    }
 
    private void k() {
-      this.Q = (boolean)0;
-      this.nW = (boolean)0;
+      this.Q = false;
+      this.nW = false;
       this.nB = -1;
       this.u = null;
    }
@@ -1161,7 +1161,7 @@ public class q7 {
          this.r[var9] = var10.method_7947();
       }
 
-      this.z = (boolean)0;
+      this.z = false;
       class_1716 var12 = this.i(var1);
       if (var12 != null && this.o != null && this.o.j == var12) {
          this.o = this.o.Z();
@@ -1306,7 +1306,7 @@ public class q7 {
       class_310 var1 = class_310.method_1551();
       if (!this.nx && this.o != null && !this.o.l && this.isSwapActive() && var1.field_1724 != null) {
          q7.v var2 = this.Z;
-         this.nx = (boolean)1;
+         this.nx = true;
 
          try {
             if (this.Z == q7.v.G && this.w >= 0) {
@@ -1317,7 +1317,7 @@ public class q7 {
                this.V(var1);
             }
          } finally {
-            this.nx = (boolean)0;
+            this.nx = false;
             if (this.Z != var2) {
                fr.V("PACKET continuation " + this.M() + " " + var2 + " -> " + this.Z + " syncId=" + this.w);
             }
@@ -1821,14 +1821,14 @@ public class q7 {
                && !var1.field_1724.method_5715()
                && !var1.field_1690.field_1904.method_1434()
                && var2.method_17777().equals(this.getAssignedDispenserPosition(var1))) {
-               this.L = (boolean)1;
+               this.L = true;
 
                try {
                   var1.field_1761.method_2896(var1.field_1724, class_1268.field_5808, var2);
                   var3.accept(((q5a3f607535c664c2)var1.field_1687).BlackListRig$getPendingUpdateManager().method_41942());
                   return true;
                } finally {
-                  this.L = (boolean)0;
+                  this.L = false;
                }
             } else {
                return false;
@@ -1940,7 +1940,7 @@ public class q7 {
 
       this.l();
       this.Z = q7.v.I;
-      this.z = (boolean)0;
+      this.z = false;
       if (var1) {
          class_1799 var5 = var3.field_1724.method_6047();
          if (!this.isDealtHandLocked()
@@ -1951,7 +1951,7 @@ public class q7 {
             this.k();
          } else {
             this.u = var5.method_7972();
-            this.nW = (boolean)1;
+            this.nW = true;
          }
       }
 

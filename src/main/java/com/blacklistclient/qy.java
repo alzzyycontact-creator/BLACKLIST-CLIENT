@@ -106,7 +106,7 @@ public final class qy {
             return var0.scaleByPowerOfTen(-var3).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString() + var2;
          }
 
-         qk.F = (boolean)(qk.F ? 0 : 1);
+         qk.F = !(qk.F);
       }
 
       if (var0.compareTo(BigDecimal.valueOf(1000000000L)) >= 0) {

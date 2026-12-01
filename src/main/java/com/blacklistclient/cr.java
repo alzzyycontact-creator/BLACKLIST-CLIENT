@@ -59,13 +59,13 @@ public final class cr {
       I();
       if (var0 != null && var0.isRuntimeActive() && f() && var2.getAsBoolean() && r == null && !F && v.isEmpty() && (k == null || k.equals(var0.getName()))) {
          k = var0.getName();
-         F = (boolean)1;
-         K = (boolean)1;
+         F = true;
+         K = true;
 
          try {
             var1.run();
          } finally {
-            K = (boolean)0;
+            K = false;
          }
 
          return true;
@@ -78,13 +78,13 @@ public final class cr {
       I();
       if (H() && !wp.d() && r == null && !F && v.isEmpty() && k == null) {
          k = "Eating";
-         F = (boolean)1;
-         K = (boolean)1;
+         F = true;
+         K = true;
 
          try {
             var0.run();
          } finally {
-            K = (boolean)0;
+            K = false;
          }
 
          return true;
@@ -108,12 +108,12 @@ public final class cr {
    public static boolean J(Module var0, class_1297 var1, Runnable var2) {
       I();
       if (var0 != null && var1 != null && var0.isRuntimeActive() && o(var0) && r == null && !F && Y(var0.getName(), var1)) {
-         D = (boolean)1;
+         D = true;
 
          try {
             var2.run();
          } finally {
-            D = (boolean)0;
+            D = false;
          }
 
          return true;
@@ -125,12 +125,12 @@ public final class cr {
    public static boolean y(Module var0, class_1297 var1, Runnable var2) {
       I();
       if (var0 != null && var1 != null && var0.isRuntimeActive() && o(var0) && v.contains(var1.method_5628())) {
-         D = (boolean)1;
+         D = true;
 
          try {
             var2.run();
          } finally {
-            D = (boolean)0;
+            D = false;
          }
 
          return true;
@@ -155,9 +155,9 @@ public final class cr {
          } else if (CrystalTapModule.k()) {
             return false;
          } else if (r == null && (k == null || k.equals("Manual"))) {
-            F = (boolean)1;
+            F = true;
             k = "Manual";
-            E = (boolean)1;
+            E = true;
             return true;
          } else {
             return false;
@@ -171,7 +171,7 @@ public final class cr {
    }
 
    public static void E() {
-      E = (boolean)0;
+      E = false;
    }
 
    public static boolean u() {
@@ -225,8 +225,8 @@ public final class cr {
          g = var0;
          v.clear();
          k = null;
-         F = (boolean)0;
-         E = (boolean)0;
+         F = false;
+         E = false;
       }
    }
 
@@ -235,14 +235,14 @@ public final class cr {
       fk.M();
       e.clear();
       Y.clear();
-      F = (boolean)0;
-      E = (boolean)0;
-      K = (boolean)0;
+      F = false;
+      E = false;
+      K = false;
       r = null;
       v.clear();
       k = null;
       g = Long.MIN_VALUE;
-      D = (boolean)0;
+      D = false;
    }
 
    public static void p(Module var0) {
@@ -511,14 +511,14 @@ public final class cr {
             for (cr.m var8 : List.copyOf(Y)) {
                if (o(var8.source) && var8.source.isRuntimeActive() && var8.valid.getAsBoolean() && (k == null || k.equals(var8.source.getName()))) {
                   k = var8.source.getName();
-                  F = (boolean)1;
-                  K = (boolean)1;
+                  F = true;
+                  K = true;
 
                   try {
                      var8.action.run();
                      break;
                   } finally {
-                     K = (boolean)0;
+                     K = false;
                   }
                }
             }
@@ -550,7 +550,7 @@ public final class cr {
          if (v.size() < var0.limit && Y(Z(var0), var0.target)) {
             class_310 var1 = class_310.method_1551();
             int var2 = var0.aim != null ? 1 : 0;
-            D = (boolean)1;
+            D = true;
 
             try {
                if (var2 != 0) {
@@ -562,7 +562,7 @@ public final class cr {
                w6.M(var1.field_1724, class_1268.field_5808);
                var0.completed.run();
             } finally {
-               D = (boolean)0;
+               D = false;
                if (var2 != 0) {
                   var1.field_1724
                      .field_3944

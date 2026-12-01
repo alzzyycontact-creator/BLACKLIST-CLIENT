@@ -42,8 +42,8 @@ public abstract class t1 extends class_437 implements tp {
             }
 
             this.G = var4;
-            var4.M = (boolean)1;
-            var4.q = (boolean)0;
+            var4.M = true;
+            var4.q = false;
             if (var4.click(var1.comp_4798(), var1.comp_4799(), s2.m(var1))) {
                this.y = var4;
                return true;
@@ -93,8 +93,8 @@ public abstract class t1 extends class_437 implements tp {
          lc var5 = this.K.get(var3);
          if (var5.N && var5.I) {
             this.G = var5;
-            var5.M = (boolean)1;
-            var5.q = (boolean)1;
+            var5.M = true;
+            var5.q = true;
             this.focusChanged(var5);
             break;
          }

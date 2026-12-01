@@ -1,7 +1,7 @@
 # BlackList Client
 
 **Hedef:** Minecraft **1.21.11**, Fabric, Java **21**.
-**Durum:** Marka/kaynak dönüşümü; **henüz derlenebilir veya kurulabilir bir mod değildir.**
+**Durum:** Kaynak kurtarma ve gerçek derleyici hattı; **tam derleme/oyun açılışı henüz doğrulanmadı.**
 
 Drive'daki `NewBlacklist.zip` içindeki 1.007 Java dosyası ve kaynaklar bu depoya
 alındı. Proje, decompile edilmiş kod içeriyor; orijinal derleme projesi arşivde yok.
@@ -77,10 +77,11 @@ Maven kuruluysa aynı kaynak kontrolleri:
 mvn --batch-mode validate
 ```
 
-**`mvn validate` istemciyi derlemez.** `mvn package` bilinen kaynak hatalarını
-raporlayarak başarısız olur; kaynakları eksik bir JAR'a koyup çalışan mod gibi sunmaz.
-POM şu an kaynak doğrulama ve açıkça seçilen kaynak ZIP'i paketleme projesidir;
-Fabric derleyicisi/remapper değildir.
+**`mvn validate` istemciyi derlemez.** `mvn package` artık resmî Minecraft/Fabric
+bağımlılıklarını hazırlar, oyunu intermediary mapping ile eşler, access widener
+uygular ve tüm kaynaklarda gerçek `javac --release 21` çalıştırır. Yalnızca derleyici
+başarılıysa JAR oluşturur; hatalı/kısmi bytecode paketlemez. İlk çalıştırma internet
+erişimi gerektirir. Hatalar `target/diagnostics/client-javac.log` içindedir.
 Testler JDK 21 varsa Minecraft'tan bağımsız AWT logo sınıfını ve offline profil
 saklama sınıfını derleyip kontrol eder; bu, client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
 karşılaştırma testleri atlanır. GitHub Actions bu iki bağımlılığı da kuracak şekilde

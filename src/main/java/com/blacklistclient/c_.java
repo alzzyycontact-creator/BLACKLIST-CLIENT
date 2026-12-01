@@ -38,7 +38,7 @@ public final class c_ {
                var1.method_1483().method_4873(W(var0));
             } catch (RuntimeException var4) {
                if (!B) {
-                  B = (boolean)1;
+                  B = true;
                   q8.u("GUI", "GUI sample playback failed; controls remain available", var4);
                }
             }

@@ -6,10 +6,10 @@
   <groupId>com.blacklistclient</groupId>
   <artifactId>blacklist-client-source</artifactId>
   <version>2.3.1</version>
-  <!-- This POM validates the recovered source tree. It is NOT a Fabric compiler.
-       Packaging fails explicitly until the decompiled project is restored. -->
+  <!-- Sources use production intermediary names. The real compiler prepares the
+       Minecraft/Fabric classpath, applies AW, and packages only after javac succeeds. -->
   <packaging>pom</packaging>
-  <name>BlackList Client — source migration</name>
+  <name>BlackList Client</name>
   <description>Source checks for the Minecraft 1.21.11 Fabric client; binary build not yet recovered.</description>
   <url>https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT</url>
   <properties>
@@ -37,7 +37,7 @@
             </configuration>
           </execution>
           <execution>
-            <id>reject-unverified-binary-build</id>
+            <id>compile-intermediary-client</id>
             <phase>compile</phase>
             <goals><goal>exec</goal></goals>
             <configuration>
@@ -45,8 +45,7 @@
               <executable>${python.executable}</executable>
               <workingDirectory>${project.basedir}</workingDirectory>
               <arguments>
-                <argument>tools/validate_project.py</argument>
-                <argument>--require-buildable</argument>
+                <argument>tools/build_client.py</argument>
               </arguments>
             </configuration>
           </execution>

@@ -26,7 +26,7 @@ public class yb {
    }
 
    public void Z() {
-      this.N = (boolean)1;
+      this.N = true;
       this.c.J = 2;
    }
 
@@ -67,17 +67,17 @@ public class yb {
                   this.c.N(var1);
                }
 
-               this.K = (boolean)0;
+               this.K = false;
             } else {
-               this.K = (boolean)1;
+               this.K = true;
                if (this.c.e()) {
-                  this.N = (boolean)0;
+                  this.N = false;
                }
 
                this.c.J = this.N ? 2 : 1;
                this.c.I(var1);
                if (this.c.e()) {
-                  this.N = (boolean)0;
+                  this.N = false;
                }
             }
          } else {
@@ -85,7 +85,7 @@ public class yb {
                this.c.N(var1);
             }
 
-            this.K = (boolean)0;
+            this.K = false;
          }
       }
    }
@@ -151,7 +151,7 @@ public class yb {
             )
           {
             this.c.J(var6, var18);
-            this.G = (boolean)1;
+            this.G = true;
 
             try {
                if (var18 < 9) {
@@ -162,7 +162,7 @@ public class yb {
                   var1.field_1761.method_2906(var2, var3, 40, class_1713.field_7791, var1.field_1724);
                }
             } finally {
-               this.G = (boolean)0;
+               this.G = false;
             }
 
             this.c.I(var1);
@@ -180,12 +180,12 @@ public class yb {
             return false;
          }
 
-         this.G = (boolean)1;
+         this.G = true;
 
          try {
             var1.field_1761.method_2906(var2, var17, var4, var5, var1.field_1724);
          } finally {
-            this.G = (boolean)0;
+            this.G = false;
          }
 
          return true;

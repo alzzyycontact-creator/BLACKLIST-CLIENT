@@ -274,7 +274,7 @@ public final class w {
       this.E = var2.field_1690.field_1903;
       this.E.method_23481(var1);
       this.i = var1;
-      this.u = (boolean)1;
+      this.u = true;
       this.z = var2.field_1724 == null ? Integer.MIN_VALUE : var2.field_1724.field_6012;
    }
 
@@ -283,7 +283,7 @@ public final class w {
          this.E.method_23481(j.W(this.E));
       }
 
-      this.u = (boolean)0;
+      this.u = false;
       this.E = null;
    }
 

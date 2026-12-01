@@ -138,7 +138,7 @@ public final class cz {
    private final Map<Long, cz.a> S = new HashMap<>();
    private final List<JsonElement> l = new ArrayList<>();
    private String a;
-   private boolean K = (boolean)1;
+   private boolean K = true;
    private long L;
    private long z;
    private long t;
@@ -316,7 +316,7 @@ public final class cz {
          if (var2 != null && var3 != null && this.J()) {
             this.a = this.x(var1);
             this.z();
-            this.K = (boolean)1;
+            this.K = true;
          }
       }
    }
@@ -494,12 +494,12 @@ public final class cz {
    }
 
    public void W() {
-      this.K = (boolean)1;
+      this.K = true;
    }
 
    private void Q(class_310 var1) {
       if (this.K && !this.S.isEmpty()) {
-         this.K = (boolean)0;
+         this.K = false;
          byte var2 = 0;
 
          for (cz.a var4 : new ArrayList<>(this.S.values())) {

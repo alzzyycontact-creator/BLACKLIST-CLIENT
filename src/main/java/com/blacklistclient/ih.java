@@ -64,7 +64,7 @@ public final class ih {
    }
 
    static void G() {
-      M = (boolean)1;
+      M = true;
    }
 
    static boolean n() {
@@ -117,7 +117,7 @@ public final class ih {
             GL31C.glBindBufferBase(35345, 30, qs.i());
             return var3;
          } catch (ReflectiveOperationException | IOException | RuntimeException var4) {
-            Y = (boolean)1;
+            Y = true;
             q8.u("TerrainMaterials", "stage=sodium-variant; Wet Ground and Snow Ground keep Sodium output until resource reload", var4);
             qs.O();
             return null;
@@ -145,14 +145,14 @@ public final class ih {
 
    private static synchronized void i() {
       if (!b) {
-         b = (boolean)1;
+         b = true;
          q8.G("TerrainMaterials", "Snow Ground tags Sodium {} chunk meshes; relief follows block corners without subdivision", E());
       }
    }
 
    private static synchronized void T(Throwable var0) {
       if (!E) {
-         E = (boolean)1;
+         E = true;
          q8.u("TerrainMaterials", "stage=sodium-snow-mesh; Snow Ground keeps Sodium output until resource reload", var0);
          class_310 var1 = class_310.method_1551();
          if (var1 != null) {
@@ -186,8 +186,8 @@ public final class ih {
       D.clear();
       G = null;
       y = null;
-      E = (boolean)0;
-      Y = (boolean)0;
+      E = false;
+      Y = false;
    }
 
    public static String b(String var0, String var1, ShaderType var2) {
@@ -259,7 +259,7 @@ public final class ih {
       }
 
       Method var2 = b(var0.getClass(), "createShader", 2);
-      z = (boolean)1;
+      z = true;
 
       Object var3;
       try {
@@ -267,7 +267,7 @@ public final class ih {
       } catch (InvocationTargetException var10) {
          throw var10.getCause() instanceof RuntimeException var5 ? var5 : new IllegalStateException(var10.getCause());
       } finally {
-         z = (boolean)0;
+         z = false;
       }
 
       Object var4 = var3.getClass().getMethod("bindUniformBlockOptional", String.class, int.class).invoke(var3, "BlackListMaterial", 30);

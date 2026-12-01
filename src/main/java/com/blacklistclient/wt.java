@@ -131,7 +131,7 @@ public class wt implements HudElement {
                   int var13 = X(var6.l(var17), var17, var12);
                   int var14 = var8 * 37;
                   if (!var9.k) {
-                     var9.k = (boolean)1;
+                     var9.k = true;
                      var9.C.w(var14 - 14);
                   }
 

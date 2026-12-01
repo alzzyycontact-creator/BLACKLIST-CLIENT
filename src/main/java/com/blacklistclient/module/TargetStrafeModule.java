@@ -119,7 +119,7 @@ public final class TargetStrafeModule extends Module {
       this.R = null;
       this.v = null;
       this.n = null;
-      this.Q = (boolean)0;
+      this.Q = false;
       this.e = "";
       this.V = null;
       this.y = this.O = 0;
@@ -144,7 +144,7 @@ public final class TargetStrafeModule extends Module {
    @Override
    public void onTick() {
       this.x();
-      this.Q = (boolean)0;
+      this.Q = false;
       boolean var3 = false;
       int var2 = this.i;
       if ((-Integer.signum(var2) >>> 31 ^ 1) == 0) {
@@ -412,7 +412,7 @@ public final class TargetStrafeModule extends Module {
                   return var1;
                }
 
-               var2.Q = (boolean)1;
+               var2.Q = true;
                if (!var2.B()) {
                   return var1;
                }

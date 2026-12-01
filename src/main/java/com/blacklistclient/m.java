@@ -112,7 +112,7 @@ public final class m {
    }
 
    private void B(ui var1, String var2) {
-      this.n = (boolean)1;
+      this.n = true;
       String var3 = var1.avatarUrl(128);
       Thread.ofPlatform().daemon().name("BlackList-Discord-Avatar").start(() -> {
          try {
@@ -126,7 +126,7 @@ public final class m {
             this.q = System.nanoTime() + S;
             q8.O("Discord", "Avatar download failed; the account card keeps the game head", var8);
          } finally {
-            this.n = (boolean)0;
+            this.n = false;
          }
       });
    }

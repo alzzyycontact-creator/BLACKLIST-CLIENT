@@ -367,7 +367,7 @@ public final class te {
 
                int[] var24 = l(var22 + 2, var23 + 2);
                if (var24 == null) {
-                  v = (boolean)1;
+                  v = true;
                   var34 = null;
                   break label123;
                }
@@ -510,7 +510,7 @@ public final class te {
    }
 
    private static void Y() {
-      v = (boolean)0;
+      v = false;
       g.clear();
 
       for (GpuTextureView var1 : h) {
@@ -533,7 +533,7 @@ public final class te {
       if (j != t_.g) {
          S();
          j = t_.g;
-         z = (boolean)0;
+         z = false;
 
          try {
             I();
@@ -652,7 +652,7 @@ public final class te {
    }
 
    private static void a(String var0, Exception var1) {
-      z = (boolean)1;
+      z = true;
       q8.u("Font", var0, var1);
       S();
    }

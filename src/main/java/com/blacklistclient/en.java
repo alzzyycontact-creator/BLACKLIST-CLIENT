@@ -63,7 +63,7 @@ final class en {
    private final Map<Integer, Integer> w = new HashMap<>();
    private final Map<Integer, Integer> B = new HashMap<>();
    public int X;
-   public boolean I = (boolean)1;
+   public boolean I = true;
 
    private class_1799 v(class_1799 var1, int var2) {
       class_1799 var3 = var1.method_46651(var2);
@@ -73,19 +73,19 @@ final class en {
 
    public boolean e() {
       boolean var1 = this.j;
-      this.j = (boolean)0;
+      this.j = false;
       return var1;
    }
 
    public static en C() {
       en var0 = new en(true);
-      var0.E = (boolean)1;
+      var0.E = true;
       return var0;
    }
 
    public static en B() {
       en var0 = new en(true);
-      var0.W = (boolean)1;
+      var0.W = true;
       return var0;
    }
 
@@ -487,7 +487,7 @@ final class en {
 
    public void N(class_310 var1) {
       this.G.H();
-      this.j = (boolean)0;
+      this.j = false;
       this.A.F(this.b[0]);
       this.r.clear();
       this.v.clear();
@@ -715,7 +715,7 @@ final class en {
 
          for (wq.l var24 : this.A.u()) {
             if (this.p && var24.display() == 2) {
-               this.j = (boolean)1;
+               this.j = true;
                this.J = 1;
             }
 
@@ -1040,7 +1040,7 @@ final class en {
                && this.H(var1).getOrDefault(var3 * 10 + this.t[var3], 0) > this.B.getOrDefault(var3 * 10 + this.t[var3], 0)) {
                this.N[var3] = var4;
                this.T[var3] = var5;
-               this.S[var3] = (boolean)1;
+               this.S[var3] = true;
             }
          }
       }

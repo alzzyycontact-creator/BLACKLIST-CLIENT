@@ -186,7 +186,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
       this.n = this.A = null;
       this.W = null;
       this.u = 0;
-      this.b = this.t = (boolean)0;
+      this.b = this.t = false;
    }
 
    @Override

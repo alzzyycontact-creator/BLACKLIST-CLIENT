@@ -143,7 +143,7 @@ final class yj implements AutoCloseable {
          this.I();
       } finally {
          synchronized (this) {
-            this.I = (boolean)1;
+            this.I = true;
          }
 
          this.B.shutdown();

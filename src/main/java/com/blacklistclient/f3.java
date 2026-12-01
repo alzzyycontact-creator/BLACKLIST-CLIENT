@@ -45,8 +45,8 @@ final class f3 {
    private int d = -1;
    private final Map<Integer, Integer> r = new HashMap<>();
    private final Map<Integer, Integer> q = new HashMap<>();
-   boolean T = (boolean)1;
-   private boolean V = (boolean)1;
+   boolean T = true;
+   private boolean V = true;
    private boolean s;
    private final Set<class_1799> y = Collections.newSetFromMap(new WeakHashMap<>());
    private class_638 c;
@@ -63,7 +63,7 @@ final class f3 {
       this.b[0] = var3;
       this.b[1] = var4;
       this.c = var1.field_1687;
-      this.T = (boolean)(var2.Y() == t3.v.d ? 1 : 0);
+      this.T = (var2.Y() == t3.v.d);
 
       for (int var6 = 0; var6 < 2; var6++) {
          for (int var7 = 1; var7 <= 9; var7++) {
@@ -76,7 +76,7 @@ final class f3 {
 
       if (var5 != 0 || !this.s) {
          this.t(var1);
-         this.s = (boolean)1;
+         this.s = true;
       }
    }
 
@@ -321,7 +321,7 @@ final class f3 {
 
          for (int var11 = 0; var11 < 2; var11++) {
             if (!this.N[var11] && this.U[var11] > 0 && this.o[var11] > 0) {
-               this.N[var11] = (boolean)1;
+               this.N[var11] = true;
                yq.E("Paper", (var11 == 0 ? "Host: " : "Viewer: ") + yq.R(Integer.toString(this.U[var11]), Integer.toString(this.o[var11]), this.V, true));
             }
          }
@@ -485,7 +485,7 @@ final class f3 {
                && this.h(var1).getOrDefault(var3 * 10 + this.U[var3], 0) > this.q.getOrDefault(var3 * 10 + this.U[var3], 0)) {
                this.B[var3] = var4;
                this.p[var3] = var5;
-               this.W[var3] = (boolean)1;
+               this.W[var3] = true;
             }
          }
       }

@@ -92,7 +92,7 @@ public final class yx {
          var11 = 0.0;
       }
 
-      this.Z = (boolean)(var3 && var6 ? 1 : 0);
+      this.Z = (var3 && var6);
       if (!var6 || !var7.visible()) {
          this.M = null;
       }
@@ -103,11 +103,11 @@ public final class yx {
          }
 
          if (!var4 || !var5) {
-            this.v.s = (boolean)1;
+            this.v.s = true;
          }
 
          if (!this.A && var3) {
-            this.A = (boolean)1;
+            this.A = true;
             this.R = u(var7, var8) / var7.scale();
             var11 = 0.0;
          }
@@ -159,7 +159,7 @@ public final class yx {
                      new yx.k(-90.0F, 0.0F, 0.0F, var21, (float)(var20.speed / 5.0), (float)(this.T * 20.0))
                   );
                } else if (this.U >= var33) {
-                  this.v.s = (boolean)1;
+                  this.v.s = true;
                   return new yx.o(yx.s.o, 0.0, 1.0, new yx.k(var30, var31, var15, 0.0F, 0.0F, (float)(this.T * 20.0)));
                } else {
                   double var22 = var34 - r(this.R);
@@ -245,7 +245,7 @@ public final class yx {
 
    public void e(boolean var1) {
       if (var1) {
-         this.v.s = (boolean)1;
+         this.v.s = true;
       }
 
       this.M = null;
@@ -253,7 +253,7 @@ public final class yx {
    }
 
    public void U() {
-      this.v.s = this.A = (boolean)0;
+      this.v.s = this.A = false;
       this.U = 0.0;
       this.M = null;
       this.w();
@@ -261,7 +261,7 @@ public final class yx {
 
    public void w() {
       this.E = -1L;
-      this.Z = (boolean)0;
+      this.Z = false;
    }
 
    public record e(int left, int top, int side, float shiftX, float shiftY) {

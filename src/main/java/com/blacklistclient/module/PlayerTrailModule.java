@@ -132,7 +132,7 @@ public final class PlayerTrailModule extends Module {
             boolean var9 = false;
             byte var8 = (byte)var10001;
             var10001 = Integer.signum(var8);
-            var3.V = (boolean)((var10001 | -var10001) >>> 31 == 0 ? 1 : 0);
+            var3.V = ((var10001 | -var10001) >>> 31 == 0);
             var3.J = var1;
             int var21 = this.y.G("Ribbon");
             boolean var15 = false;

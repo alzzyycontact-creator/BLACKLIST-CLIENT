@@ -289,7 +289,7 @@ public abstract class r extends Module {
 
    private static void J(q.n var0) {
       if (!y) {
-         y = (boolean)1;
+         y = true;
 
          try {
             List var1;
@@ -308,7 +308,7 @@ public abstract class r extends Module {
                }
             }
          } finally {
-            y = (boolean)0;
+            y = false;
          }
       }
    }

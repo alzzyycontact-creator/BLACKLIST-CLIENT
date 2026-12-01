@@ -357,7 +357,7 @@ public final class ho {
 
          this.s = var1;
          this.r = var6;
-         this.F = (boolean)1;
+         this.F = true;
       }
 
       public void i(float var1) {

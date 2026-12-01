@@ -102,14 +102,14 @@ public final class WorldLyricsModule extends Module {
       }
 
       this.f = this.q = null;
-      this.r = this.u = (boolean)0;
+      this.r = this.u = false;
       this.O = 0L;
       this.Q = 0.0;
    }
 
    public void Y(class_12075 var1) {
       if (this.isEnabled()) {
-         this.r = this.u = (boolean)0;
+         this.r = this.u = false;
          class_310 var2 = getMc();
          if (this.isRuntimeActive() && this.isInGame() && this.getPlayer().method_5805()) {
             if (this.f != var2.field_1687 || this.q != var2.field_1724) {
@@ -186,8 +186,8 @@ public final class WorldLyricsModule extends Module {
                )
                .toList();
             this.o.R(var12, var1);
-            this.r = (boolean)(!var12.isEmpty() ? 1 : 0);
-            this.u = (boolean)(this.r && this.W.getValue() ? 1 : 0);
+            this.r = (!var12.isEmpty());
+            this.u = (this.r && this.W.getValue());
          }
       }
    }

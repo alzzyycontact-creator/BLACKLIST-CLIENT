@@ -129,7 +129,7 @@ public final class PlayerModelModule extends Module {
    }
 
    public void B() {
-      this.v = (boolean)0;
+      this.v = false;
       this.Y = null;
       this.M = this.k = null;
       this.z = this.i = 0L;
@@ -142,7 +142,7 @@ public final class PlayerModelModule extends Module {
 
    public void w(float var1, class_243 var2) {
       if (this.isEnabled()) {
-         this.v = (boolean)0;
+         this.v = false;
          if (this.isRuntimeActive() && this.isInGame() && this.t != t_.g) {
             if (this.q() ? !yr.m() || this.u == null || this.u.R() != yr.Y() : !j_.x() || this.g == null || this.g.a() != j_.S()) {
                this.h();
@@ -164,7 +164,7 @@ public final class PlayerModelModule extends Module {
                      this.G = var3.method_18276();
                      if (this.q()) {
                         this.u(var3, var1, var2);
-                        this.v = (boolean)1;
+                        this.v = true;
                      } else {
                         this.g.f(this.Y.field_53450, this.Y.field_53451);
                         hr.Y(
@@ -177,7 +177,7 @@ public final class PlayerModelModule extends Module {
                            this.x,
                            this.G
                         );
-                        this.v = (boolean)1;
+                        this.v = true;
                      }
                   }
                }
@@ -205,7 +205,7 @@ public final class PlayerModelModule extends Module {
          q8.v("PlayerModel", "Banana emote started");
       }
 
-      this.B = (boolean)(var6 != null ? 1 : 0);
+      this.B = (var6 != null);
       float var10 = var6 != null ? this.Y.field_53446 : Feature3DUIModule.n(var1, class_3532.method_17821(var2, var1.field_6220, var1.field_6283), var2);
       qv.m(
          this.A,

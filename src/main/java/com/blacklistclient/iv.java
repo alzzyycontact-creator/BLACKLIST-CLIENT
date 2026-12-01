@@ -138,8 +138,8 @@ public final class iv {
             }
 
             Q.replaceAll((var0x, var1x) -> y_.o(var1x));
-            F = (boolean)1;
-            E = (boolean)1;
+            F = true;
+            E = true;
             n = Y + 120;
             B = Y + 100;
             var1.field_1724.field_3944.method_45730("shop");
@@ -163,7 +163,7 @@ public final class iv {
          } else {
             z = var2;
             var1.field_1724.field_7512 = var2;
-            F = (boolean)0;
+            F = false;
             B = Y + 100;
             return true;
          }
@@ -177,9 +177,9 @@ public final class iv {
       if (class_310.method_1551().method_18854()) {
          A++;
          if (E && y && !J) {
-            J = (boolean)1;
+            J = true;
             ie.w(0L, () -> {
-               J = (boolean)0;
+               J = false;
                if (E && y) {
                   X(class_310.method_1551());
                }
@@ -236,7 +236,7 @@ public final class iv {
             }
          } else if (var0.field_1724 != null && var0.field_1761 != null) {
             if (var0.field_1755 instanceof class_490) {
-               R = (boolean)1;
+               R = true;
                var0.method_1507(null);
             }
 
@@ -256,7 +256,7 @@ public final class iv {
                      Q.computeIfPresent(m, (var0x, var1) -> var1 - 1);
                      M.merge(m, 64, Integer::sum);
                      n = Y + 20;
-                     y = (boolean)0;
+                     y = false;
                      B = Y + 100;
                   }
 
@@ -264,7 +264,7 @@ public final class iv {
                   if (m == null) {
                      var0.field_1724.method_7346();
                      z = null;
-                     t = (boolean)1;
+                     t = true;
                      B = Y + 100;
                   } else {
                      for (class_1735 var2 : z.field_7761) {
@@ -274,10 +274,10 @@ public final class iv {
                            y_.z var5 = y_.u(var4);
                            if (var5 == y_.z.y) {
                               if (z.method_34255().method_7960() && J(m) >= 64) {
-                                 Z = (boolean)0;
+                                 Z = false;
                                  O = w(m);
                                  x = A;
-                                 y = (boolean)1;
+                                 y = true;
                                  n = Y + 120;
                                  B = Y + 100;
                                  var0.field_1761.method_2906(z.field_7763, var2.field_7874, 0, class_1713.field_7790, var0.field_1724);
@@ -298,7 +298,7 @@ public final class iv {
                               return;
                            }
 
-                           Z = (boolean)1;
+                           Z = true;
                         }
                      }
                   }
@@ -443,13 +443,13 @@ public final class iv {
       d = null;
       a = null;
       r = null;
-      J = (boolean)0;
-      R = (boolean)0;
-      Z = (boolean)0;
-      t = (boolean)0;
-      y = (boolean)0;
-      F = (boolean)0;
-      E = (boolean)0;
+      J = false;
+      R = false;
+      Z = false;
+      t = false;
+      y = false;
+      F = false;
+      E = false;
       s = -1;
       iy.V();
    }

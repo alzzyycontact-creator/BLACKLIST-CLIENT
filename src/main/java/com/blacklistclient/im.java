@@ -154,13 +154,13 @@ public final class im implements AutoCloseable, class_11464 {
                   if (var4) {
                      this.R.translate(1.0F, 1.0F, -0.03F);
                      this.m.g = this.S = ei.D(-15724520, (var9.color() >>> 24) / 255.0 * 0.65 * var5);
-                     this.r = (boolean)1;
+                     this.r = true;
                      var10.text.method_71801(this);
                      this.R.translate(-1.0F, -1.0F, 0.03F);
                   }
 
                   this.m.g = this.S = ei.D(var9.color(), (var9.color() >>> 24) / 255.0 * var5);
-                  this.r = (boolean)0;
+                  this.r = false;
                   var10.text.method_71801(this);
                }
             }
@@ -247,7 +247,7 @@ public final class im implements AutoCloseable, class_11464 {
    }
 
    private void X(RuntimeException var1) {
-      this.F = (boolean)1;
+      this.F = true;
       this.X();
       this.f.clear();
       if (this.W != null) {
@@ -268,7 +268,7 @@ public final class im implements AutoCloseable, class_11464 {
 
       if (this.P != t_.g) {
          this.f.clear();
-         this.F = (boolean)0;
+         this.F = false;
          this.P = t_.g;
 
          for (int var2 = 0; var2 < 3; var2++) {
@@ -348,7 +348,7 @@ public final class im implements AutoCloseable, class_11464 {
                this.b = var4.F == ic.e.i ? 1 : 0;
                this.l(var1, var2, var3, var4, var5, var8, 1.0);
             } catch (RuntimeException var12) {
-               this.F = (boolean)1;
+               this.F = true;
                if (this.W != null) {
                   this.W.close();
                   this.W = null;
@@ -499,7 +499,7 @@ public final class im implements AutoCloseable, class_11464 {
          this.W = null;
       }
 
-      this.F = (boolean)0;
+      this.F = false;
       this.P = -1;
    }
 

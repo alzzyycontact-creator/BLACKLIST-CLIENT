@@ -96,7 +96,7 @@ public class FreecamModule extends Module {
    public boolean I() {
       if (this.isEnabled()) {
          if (this.D() && this.a()) {
-            this.x = (boolean)1;
+            this.x = true;
             this.enable();
             return this.isEnabled();
          } else {
@@ -116,7 +116,7 @@ public class FreecamModule extends Module {
 
    @Override
    public void disable() {
-      this.x = (boolean)0;
+      this.x = false;
       super.disable();
    }
 
@@ -198,9 +198,9 @@ public class FreecamModule extends Module {
             this.a.field_3913.field_54155 = class_10185.field_54098;
          }
       } finally {
-         this.x = (boolean)0;
+         this.x = false;
          this.L = 0.0;
-         this.P = (boolean)0;
+         this.P = false;
          this.a = null;
          this.G = null;
          this.b = null;
@@ -302,16 +302,16 @@ public class FreecamModule extends Module {
       if (this.a != null && this.a.method_31549().field_7478) {
          if (!this.P) {
             this.O = this.a.method_31549().field_7479;
-            this.P = (boolean)1;
+            this.P = true;
          }
 
-         this.a.method_31549().field_7479 = (boolean)0;
+         this.a.method_31549().field_7479 = false;
       }
    }
 
    public static void b() {
       if (Z != null) {
-         Z.P = (boolean)0;
+         Z.P = false;
       }
    }
 

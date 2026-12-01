@@ -240,7 +240,7 @@ public final class AutoClickerModule extends Module {
       class_239 var2 = mc.field_1765;
       boolean var3 = this.k;
       mc.field_1765 = this.G();
-      this.k = (boolean)1;
+      this.k = true;
 
       try {
          var1.run();
@@ -265,7 +265,7 @@ public final class AutoClickerModule extends Module {
          this.C++;
       }
 
-      this.a = (boolean)(!var1 ? 1 : 0);
+      this.a = (!var1);
       this.U = var1 ? "Using" : "Clicking";
       if (var2 - this.B >= 1000000000L) {
          this.B = var2;
@@ -284,7 +284,7 @@ public final class AutoClickerModule extends Module {
       this.G();
       this.C = this.z = 0;
       this.B = 0L;
-      this.a = (boolean)0;
+      this.a = false;
       this.U = "Waiting for input";
       q8.v(
          "AutoClicker",

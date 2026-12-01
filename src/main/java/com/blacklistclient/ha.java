@@ -47,16 +47,16 @@ public final class ha {
    public static boolean g(class_591 var0, boolean var1, int var2, yv var3) {
       int var4 = var1 && var2 != 0 && var0.field_3398.field_3665 ? 1 : 0;
       if (var4 != 0) {
-         var0.field_3398.field_3665 = (boolean)0;
+         var0.field_3398.field_3665 = false;
       }
 
       if (var3 != null) {
          if (var3.right()) {
-            var0.field_3392.field_3665 = (boolean)0;
+            var0.field_3392.field_3665 = false;
          }
 
          if (var3.left()) {
-            var0.field_3397.field_3665 = (boolean)0;
+            var0.field_3397.field_3665 = false;
          }
       }
 

@@ -180,21 +180,21 @@ public final class zu extends z8 {
    @Override
    protected void beginChunk(class_2818 var1) {
       long var2 = this.j.computeIfAbsent(var1.method_12004().method_8324(), var1x -> this.H());
-      this.P = (boolean)(this.H() - var2 >= 200L ? 1 : 0);
+      this.P = (this.H() - var2 >= 200L);
    }
 
    @Override
    protected void beginScan() {
       this.s.m();
-      this.P = (boolean)0;
-      this.A = (boolean)(getMc() != null && getMc().field_1687 != null && getMc().field_1687.method_27983().equals(class_1937.field_25181) ? 1 : 0);
+      this.P = false;
+      this.A = (getMc() != null && getMc().field_1687 != null && getMc().field_1687.method_27983().equals(class_1937.field_25181));
       this.q();
    }
 
    private void q() {
       this.L = this.minimumY();
       this.Q = this.maximumY();
-      this.N = (boolean)(this.l.getValue().equals("Broad") && this.x.getValue() ? 1 : 0);
+      this.N = (this.l.getValue().equals("Broad") && this.x.getValue());
       this.z = this.Z.getValue();
    }
 
@@ -245,7 +245,7 @@ public final class zu extends z8 {
    protected void clearEvidence() {
       this.s.m();
       this.j.clear();
-      this.P = (boolean)0;
+      this.P = false;
       this.q();
       if (this.F != null) {
          this.T("scan reset or lifecycle cleanup");
@@ -262,7 +262,7 @@ public final class zu extends z8 {
       this.f.J();
       this.F = null;
       this.I = 0L;
-      this.v = (boolean)0;
+      this.v = false;
    }
 
    private boolean G(class_638 var1) {
@@ -383,7 +383,7 @@ public final class zu extends z8 {
    }
 
    private void c(RuntimeException var1) {
-      this.v = (boolean)1;
+      this.v = true;
       q8.O("BaseFinding", "Visibility diagnostic failed; observations paused until reset, native updates and Base Finder remain active", var1);
    }
 

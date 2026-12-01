@@ -46,8 +46,8 @@ public final class we {
 
       k.clear();
       j.clear();
-      h = (boolean)0;
-      F = (boolean)0;
+      h = false;
+      F = false;
    }
 
    public static void t(class_1268 var0) {
@@ -107,7 +107,7 @@ public final class we {
          if (var12.m != null) {
             S(var6, var4, var12.j, var12.m, var7, var7 > 0.0F, var3);
          } else if (!h) {
-            h = (boolean)1;
+            h = true;
             q8.v("WeaponTrails", "No usable native sword blade quads; this model keeps ordinary rendering without a guessed trail attachment");
          }
       } else {
@@ -202,7 +202,7 @@ public final class we {
          q8.u("WeaponTrails", "Native blade capture/submission failed; trails suspended until toggle or resource reload", var0);
       }
 
-      F = (boolean)1;
+      F = true;
    }
 
    private we() {

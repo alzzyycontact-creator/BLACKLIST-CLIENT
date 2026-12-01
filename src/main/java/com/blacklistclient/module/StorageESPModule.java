@@ -142,7 +142,7 @@ public class StorageESPModule extends Module {
       WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var1x -> this.T());
       H = this;
       if (!o) {
-         o = (boolean)1;
+         o = true;
          HudElementRegistry.addLast(class_2960.method_60655("blacklist-client", "storage_esp_labels"), (var0, var1x) -> H.b(var0, var1x));
       }
    }

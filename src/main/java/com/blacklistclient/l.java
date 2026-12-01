@@ -44,7 +44,7 @@ final class l {
       boolean[] var2 = new boolean[var1.joints.length];
 
       for (int var3 = 0; var3 < var2.length; var3++) {
-         var2[var3] = (boolean)(var1.joints[var3] == 1 ? 1 : 0);
+         var2[var3] = (var1.joints[var3] == 1);
       }
 
       R = var0;

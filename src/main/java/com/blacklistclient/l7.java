@@ -103,7 +103,7 @@ public final class l7 {
 
    private void L() {
       if (!this.s) {
-         this.s = (boolean)1;
+         this.s = true;
          if (Files.exists(this.a)) {
             byte var1 = 0;
 

@@ -18,14 +18,14 @@ public final class jj<T> {
 
    public void D(int var1) {
       if (var1 > 0 && var1 < this.q.length) {
-         this.q[var1] = (boolean)1;
+         this.q[var1] = true;
       }
    }
 
    public void h(int var1) {
       if (var1 > 0 && var1 < this.q.length) {
-         this.f[var1] = (boolean)1;
-         this.q[var1] = (boolean)0;
+         this.f[var1] = true;
+         this.q[var1] = false;
       }
    }
 

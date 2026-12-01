@@ -118,7 +118,7 @@ public final class AutoElytraSwapModule extends Module {
       this.I = this.p = -1L;
       this.B = null;
       this.m = class_243.field_1353;
-      this.z = (boolean)0;
+      this.z = false;
       w.N(this);
       this.S.n();
    }

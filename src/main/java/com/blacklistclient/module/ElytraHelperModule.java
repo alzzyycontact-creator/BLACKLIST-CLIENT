@@ -74,9 +74,9 @@ public final class ElytraHelperModule extends Module {
    private void W() {
       this.x.L();
       this.v = 0;
-      this.C = (boolean)0;
-      this.c = (boolean)0;
-      this.m = (boolean)0;
+      this.C = false;
+      this.c = false;
+      this.m = false;
    }
 
    private boolean w() {
@@ -107,25 +107,25 @@ public final class ElytraHelperModule extends Module {
          if (this.v != 0) {
             this.m(var1);
          } else if (mc.field_1724.method_24828()) {
-            this.C = (boolean)0;
+            this.C = false;
             if (this.c) {
                int var13 = var1 - this.U;
                byte var10 = 10;
                int var9 = var13;
                if ((-Integer.compare(var9, var10) >>> 31 ^ 1) == 0) {
-                  this.c = (boolean)0;
+                  this.c = false;
                }
             }
 
             if (this.w.getValue() && !this.c) {
                this.x.x();
                this.U = var1;
-               this.c = (boolean)1;
+               this.c = true;
                q8.v("ElytraHelper", "Relaunch jump through the jump key; waiting {} ticks", com.blacklistclient.w.Y(this.n.getValue()));
             }
          } else {
             if (this.c && !this.w.getValue()) {
-               this.c = (boolean)0;
+               this.c = false;
             }
 
             if (this.c) {
@@ -134,12 +134,12 @@ public final class ElytraHelperModule extends Module {
                int var7 = var12;
                if (Integer.compare(var7, var8) >>> 31 == 0) {
                   this.m(this.b.getValue());
-                  this.c = (boolean)0;
-                  this.C = (boolean)1;
+                  this.c = false;
+                  this.C = true;
                }
             } else if (this.J.getValue() && !mc.field_1724.method_6128() && mc.field_1724.field_6017 > 0.0) {
                this.m(this.I.getValue() && !this.C);
-               this.C = (boolean)1;
+               this.C = true;
             } else {
                int var2 = mc.field_1724.method_6128() && s5.m(mc.method_22683().method_4490(), this.q.getValue()) ? 1 : 0;
                if (var2 != 0) {
@@ -190,7 +190,7 @@ public final class ElytraHelperModule extends Module {
             }
 
             this.v = 0;
-            this.m = (boolean)0;
+            this.m = false;
          }
       }
    }

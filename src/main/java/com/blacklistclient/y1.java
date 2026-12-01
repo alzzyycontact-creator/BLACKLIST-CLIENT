@@ -23,7 +23,7 @@ public final class y1 {
    }
 
    public static void t(int var0, float var1) {
-      d = (boolean)0;
+      d = false;
       if (!(var1 <= 0.0F) && (var0 & 16777215) != 16777215 && j != t_.g) {
          try {
             if (X != t_.g || u == null) {
@@ -55,7 +55,7 @@ public final class y1 {
                var3.close();
             }
 
-            d = (boolean)1;
+            d = true;
          } catch (RuntimeException var8) {
             J("prepare", var8);
          }
@@ -114,7 +114,7 @@ public final class y1 {
    }
 
    public static void P() {
-      d = (boolean)0;
+      d = false;
       P = null;
       c = null;
       GpuBuffer var0 = u;

@@ -226,7 +226,7 @@ public final class FakeSpawnerModule extends Module {
 
    public void O() {
       if (Files.exists(this.H())) {
-         this.O = (boolean)1;
+         this.O = true;
 
          try {
             JsonObject var1 = qu.v(this.H());
@@ -262,13 +262,13 @@ public final class FakeSpawnerModule extends Module {
          } catch (Exception var10) {
             q8.u("FakeSpawner", "Local preferences unreadable; valid values retained and file preserved", var10);
          } finally {
-            this.O = (boolean)0;
+            this.O = false;
          }
       }
    }
 
    public void P() {
-      this.O = (boolean)1;
+      this.O = true;
 
       try {
          for (li var4 : this.l) {
@@ -283,7 +283,7 @@ public final class FakeSpawnerModule extends Module {
             var11.T();
          }
       } finally {
-         this.O = (boolean)0;
+         this.O = false;
       }
 
       this.b();

@@ -221,7 +221,7 @@ public final class CrystalTapModule extends Module {
       this.A = null;
       this.L = null;
       this.I = null;
-      this.O = (boolean)0;
+      this.O = false;
       this.R = "Place a crystal";
    }
 

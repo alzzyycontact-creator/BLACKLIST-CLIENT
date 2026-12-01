@@ -53,7 +53,7 @@ public final class cf {
          if (var4 != 0 || var2 != 0.0) {
             if (t != t_.g) {
                P();
-               I = (boolean)0;
+               I = false;
                t = t_.g;
             }
 
@@ -125,7 +125,7 @@ public final class cf {
                      var26.close();
                   }
                } catch (RuntimeException var23) {
-                  I = (boolean)1;
+                  I = true;
                   P();
                   q8.u("WorldColor", "WorldPostRenderer stage=grade framebuffer=scene shader=post/world_color; disabled until reload", var23);
                } finally {

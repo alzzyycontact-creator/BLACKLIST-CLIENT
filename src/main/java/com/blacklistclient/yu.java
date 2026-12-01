@@ -123,7 +123,7 @@ public final class yu {
       }
 
       if (this.F == yu.k.p) {
-         this.Z = (boolean)0;
+         this.Z = false;
       }
    }
 
@@ -149,7 +149,7 @@ public final class yu {
    }
 
    public void T() {
-      this.Z = (boolean)1;
+      this.Z = true;
    }
 
    public boolean i() {
@@ -157,7 +157,7 @@ public final class yu {
    }
 
    public void h() {
-      this.Z = (boolean)0;
+      this.Z = false;
    }
 
    public boolean H() {
@@ -183,7 +183,7 @@ public final class yu {
       } else {
          class_9209 var3 = (class_9209)var2.method_6047().method_57353().method_58694(class_9334.field_49646);
          yh.U().W(var3.comp_2315());
-         this.Z = (boolean)0;
+         this.Z = false;
          yq.E(
             "Arrow Game",
             "X map set to map #" + var3.comp_2315() + " - frames holding this map are the LOSE target, any other item (elytra, block, ...) is the WIN target"
@@ -193,7 +193,7 @@ public final class yu {
 
    public void r() {
       yh.U().W(-1);
-      this.Z = (boolean)0;
+      this.Z = false;
       yq.E("Arrow Game", "X map cleared - falling back to filled=win, empty=lose");
    }
 
@@ -430,7 +430,7 @@ public final class yu {
          }
 
          if (!this.C) {
-            this.Z = (boolean)0;
+            this.Z = false;
             this.d(var1);
          }
 
@@ -871,7 +871,7 @@ public final class yu {
    }
 
    public void o() {
-      this.Z = (boolean)0;
+      this.Z = false;
       this.h(class_310.method_1551());
 
       for (yu.u var2 : this.U) {

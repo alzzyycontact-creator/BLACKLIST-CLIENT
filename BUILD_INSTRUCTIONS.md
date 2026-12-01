@@ -3,10 +3,11 @@
 ## Önce durum
 
 **Bu ZIP kurulabilir Minecraft modu değildir; kaynak teslimidir.**
-İçinde BlackList'e dönüştürülmüş 1.009 Java kaynak dosyası, varlıklar, `pom.xml`,
+İçinde BlackList'e dönüştürülmüş 1.012 Java kaynak dosyası, varlıklar, `pom.xml`,
 testler ve `.github/workflows/build.yml` bulunur. Kaynak dosyalarının bazıları
-geçersiz decompiler çıktısıdır. Tam client için doğrulanmış bir derleyici/remapper
-hattı henüz yoktur. Yalnızca dosyaları Maven'e vermek bu sorunları gidermez.
+geçersiz decompiler çıktısıdır. Maven artık gerçek Minecraft/Fabric
+classpath'ini hazırlayıp tüm kaynakları derlemeyi dener; tam derlemenin başarıya
+ulaştığı henüz doğrulanmamıştır.
 
 GitHub'a eklenen referans JAR 1.21.11/Fabric sürümündedir. SHA-256 doğrulaması ve
 sabit GitHub commit bağlantısı `docs/reference-jar.json` dosyasındadır. Bu dosya
@@ -30,11 +31,12 @@ ZIP'i açın ve `pom.xml` dosyasının olduğu dizinde çalışın:
 mvn --batch-mode validate
 
 # Gerçek JDK derleyici çıktısını tek bir bağımsız kurtarılmış sınıftan toplar.
-# Bu test şu an kaynak hataları nedeniyle başarısız olur; tam client derlemesi değildir.
+# fx.java artık derlenir; bu tek sınıf tam client derlemesi değildir.
 python3 tools/source_compile_probe.py
 
-# Varsayılan paketleme ön kontrolü. Bilinen kaynak hataları nedeniyle şu an durur.
-# Burada oluşmayan bir mod JAR'ını varmış gibi varsaymayın.
+# Gerçek MC 1.21.11 intermediary + access widener + Fabric classpath ile tüm kaynakları derler.
+# İlk çalıştırmada Mojang/Fabric/Maven depolarına internet erişimi gerekir.
+# Yalnızca javac tamamen başarılıysa target/BlackListClient-1.21.11-2.3.1.jar oluşur.
 mvn --batch-mode package
 
 # Açıkça sadece kaynak ZIP'i oluşturur; bytecode üretmez.
@@ -61,8 +63,8 @@ python3 -m unittest discover -s tests -v
 python3 tools/check_generated_assets.py
 ```
 
-JDK 21 varsa testler yalnızca yeni ve Minecraft'tan bağımsız AWT amblem sınıfını
-ayrıca derleyip kontrol eder. Bu testin geçmesi bütün client'ın derlendiği anlamına
+JDK 21 varsa testler Minecraft'tan bağımsız AWT amblemini, offline profil saklamayı,
+builder şerit/katman hesabını ve boolean onarım aracını gerçek derleyiciyle kontrol eder. Bu testin geçmesi bütün client'ın derlendiği anlamına
 gelmez. PNG üretim kontrolü sıkıştırılmış dosya baytları yerine piksel içeriğini
 karşılaştırır; farklı zlib sürümleri anlamsız bir CI hatası üretmez.
 
@@ -83,4 +85,14 @@ karşılaştırır; farklı zlib sürümleri anlamsız bir CI hatası üretmez.
 **Yeşil kaynak ZIP'i işi = kaynak teslimi başarılı. Çalışan mod üretildi demek değildir.**
 `javac-probe.log` dosyası tüm projedeki hataların envanteri değil, Minecraft'a bağımlı
 olmayan tek bir sınıftaki gerçek hata örnekleridir. Yeni API/Discord/güncelleme
-servislerini ayrıca yapılandırmak ve tam Fabric derleme/remap hattını onarmak gerekir.
+servislerini ayrıca yapılandırmak ve tam javac/oyun testindeki hataları onarmak gerekir.
+
+## Tam derleyici kayıtları
+
+`target/diagnostics/client-javac.log` tüm kaynakların gerçek javac çıktısıdır.
+`client-compile.json` kapsamı ve başarı durumunu, `compile-classpath.json` gerçek
+bağımlılıkların SHA-256 özetlerini kaydeder. Bağımlılık önbelleği
+`target/dependencies` altındadır ve Git'e/kaynak ZIP'ine eklenmez.
+GitHub'daki **Full client compiler diagnostics** check'i log'un sınırlandırılmış
+okunabilir kopyasını gösterir. Başarılı derleme olursa ayrıca
+`BlackListClient-1.21.11-compiled` artifact'i yüklenir.

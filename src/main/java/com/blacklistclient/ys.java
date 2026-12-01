@@ -37,7 +37,7 @@ public final class ys {
 
    public void P() {
       this.u.clear();
-      this.Q = (boolean)0;
+      this.Q = false;
       this.d = this.P = this.H = this.p = -2305843009213693952L;
       this.Z = -1L;
       this.B = this.Y = 0;
@@ -65,7 +65,7 @@ public final class ys {
       this.O(var1);
       this.u.addLast(var1);
       this.P = var1;
-      this.Q = (boolean)1;
+      this.Q = true;
       this.d = var1 + 12000L;
    }
 
@@ -86,14 +86,14 @@ public final class ys {
    }
 
    public boolean r(long var1) {
-      this.Q = (boolean)0;
+      this.Q = false;
       this.Y++;
       this.H = Math.max(this.H, var1 + this.o());
       return this.Y >= 5;
    }
 
    public void j(long var1, long var3) {
-      this.Q = (boolean)0;
+      this.Q = false;
       this.Y = 0;
       if (var3 < 0L) {
          this.H = Math.max(this.H, var1 + this.o());
@@ -107,12 +107,12 @@ public final class ys {
    }
 
    public void m(long var1, long var3) {
-      this.Q = (boolean)0;
+      this.Q = false;
       this.H = Math.max(this.H, var1 + var3);
    }
 
    public void U(long var1) {
-      this.Q = (boolean)0;
+      this.Q = false;
       this.Y = this.B = 0;
       this.p = var1;
       this.H = this.Z > 0L ? var1 + this.Z + 600L : -2305843009213693952L;

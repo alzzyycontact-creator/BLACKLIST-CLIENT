@@ -139,7 +139,7 @@ public class ReachModule extends Module {
       ReachModule.i var1 = this.m;
       this.m = null;
       if (var1 != null) {
-         var1.N = (boolean)0;
+         var1.N = false;
          var1.a.execute(var1::g);
       }
    }
@@ -173,7 +173,7 @@ public class ReachModule extends Module {
       final MinecraftServer a;
       final fw Q = new fw();
       final fw q = new fw();
-      volatile boolean N = (boolean)1;
+      volatile boolean N = true;
 
       i(MinecraftServer var1) {
          this.a = var1;

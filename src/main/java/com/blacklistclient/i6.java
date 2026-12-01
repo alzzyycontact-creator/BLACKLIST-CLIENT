@@ -57,7 +57,7 @@ final class i6 {
    private final Thread q;
    private final AtomicReference<i6.r> H = new AtomicReference<>();
    private final AtomicReference<ByteBuffer> A = new AtomicReference<>();
-   private volatile boolean m = (boolean)1;
+   private volatile boolean m = true;
    private volatile long f = -1L;
    private volatile int x;
    private volatile int W;
@@ -180,12 +180,12 @@ final class i6 {
 
          if (!this.l && this.f >= var2) {
             User32.INSTANCE.ShowWindow(this.r, 4);
-            this.l = (boolean)1;
+            this.l = true;
             q8.G("StreamProof", "Overlay shown at {},{} size {}x{}; hidden content now draws here", this.w, this.B, this.j, this.h);
          }
       } else if (this.l) {
          User32.INSTANCE.ShowWindow(this.r, 0);
-         this.l = (boolean)0;
+         this.l = false;
       }
    }
 
@@ -291,7 +291,7 @@ final class i6 {
    }
 
    void X() {
-      this.m = (boolean)0;
+      this.m = false;
       LockSupport.unpark(this.q);
 
       try {

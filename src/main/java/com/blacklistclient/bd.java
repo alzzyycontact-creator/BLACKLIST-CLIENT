@@ -14,7 +14,7 @@ public final class bd {
    private static double j;
    private static double D;
    private static boolean g;
-   private static boolean Q = (boolean)1;
+   private static boolean Q = true;
    private static boolean B;
    private static float J;
    private static float b;
@@ -25,7 +25,7 @@ public final class bd {
          if (var1.method_36172()) {
             J = var1.method_12271(J);
             b = var1.method_12270(b);
-            W = (boolean)1;
+            W = true;
          }
 
          double var3 = var1.method_12268(j);
@@ -38,26 +38,26 @@ public final class bd {
 
          if (var1.method_36171()) {
             j = var3;
-            g = (boolean)1;
+            g = true;
          }
 
          Q = var1.method_12273();
       } else if (var0 instanceof class_2848 var2) {
          if (var2.method_12365() == class_2849.field_12981) {
-            B = (boolean)1;
+            B = true;
          } else if (var2.method_12365() == class_2849.field_12985) {
-            B = (boolean)0;
+            B = false;
          }
       }
    }
 
    public static synchronized void l() {
-      g = (boolean)0;
+      g = false;
       D = 0.0;
       j = 0.0;
-      Q = (boolean)1;
-      B = (boolean)0;
-      W = (boolean)0;
+      Q = true;
+      B = false;
+      W = false;
    }
 
    public static synchronized boolean t(boolean var0) {

@@ -71,7 +71,7 @@ public final class eq {
          }
 
          var1.r = var4;
-         var1.k = (boolean)1;
+         var1.k = true;
          var1.c = var2;
          var1.x = var3.deepCopy();
       } catch (RuntimeException var5) {
@@ -390,30 +390,30 @@ public final class eq {
             this.r = 3;
             this.x = N(var5);
             this.c = h.Y(var3);
-            this.k = (boolean)1;
+            this.k = true;
 
             try {
                if (!var4.getAsBoolean()) {
-                  this.k = (boolean)0;
+                  this.k = false;
                   this.x = null;
                   this.c = "";
                   return false;
                }
             } catch (RuntimeException var13) {
-               this.k = (boolean)0;
+               this.k = false;
                this.x = null;
                this.c = "";
                throw var13;
             }
 
-            this.q = (boolean)1;
+            this.q = true;
 
             try {
                E(var5, null);
             } catch (RuntimeException var12) {
                try {
                   E(X(var5, this.x), this.x);
-                  this.k = this.q = (boolean)0;
+                  this.k = this.q = false;
                } catch (RuntimeException var10) {
                   var12.addSuppressed(var10);
                }
@@ -423,25 +423,25 @@ public final class eq {
             }
          } else {
             List var6 = X(var5, this.x);
-            this.k = (boolean)0;
+            this.k = false;
 
             try {
                if (!var4.getAsBoolean()) {
-                  this.k = (boolean)1;
+                  this.k = true;
                   return false;
                }
             } catch (RuntimeException var14) {
-               this.k = (boolean)1;
+               this.k = true;
                throw var14;
             }
 
             try {
                E(var6, this.x);
-               this.q = (boolean)0;
+               this.q = false;
                this.x = null;
                this.c = "";
             } catch (RuntimeException var11) {
-               this.k = (boolean)1;
+               this.k = true;
 
                try {
                   E(var5, null);
@@ -478,13 +478,13 @@ public final class eq {
 
             try {
                E(var4, null);
-               this.q = (boolean)1;
+               this.q = true;
             } catch (RuntimeException var9) {
                try {
                   E(var5, this.x);
                } catch (RuntimeException var8) {
                   var9.addSuppressed(var8);
-                  this.q = (boolean)1;
+                  this.q = true;
                   q8.u("BlackList Preset", "Preset recovery failed; local restore journal retained for Off retry", var9);
                   return false;
                }
@@ -495,7 +495,7 @@ public final class eq {
             q8.G("BlackList Preset", "Resumed local cosmetic preset for {}", this.c);
             return true;
          } catch (RuntimeException var10) {
-            this.k = this.q = (boolean)0;
+            this.k = this.q = false;
             this.x = null;
             this.c = "";
             s(var3, var10);

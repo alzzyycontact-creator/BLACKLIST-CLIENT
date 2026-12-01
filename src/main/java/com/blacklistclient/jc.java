@@ -64,10 +64,10 @@ public final class jc {
       if (this.W) {
          this.Q();
       } else {
-         this.W = (boolean)1;
-         this.x = (boolean)0;
+         this.W = true;
+         this.x = false;
          this.P = null;
-         this.l = (boolean)0;
+         this.l = false;
          this.q = this.D = 0;
          this.O = jc.u.m;
          this.X();
@@ -82,8 +82,8 @@ public final class jc {
          this.y.cancel(this.b);
       }
 
-      this.W = (boolean)0;
-      this.x = (boolean)0;
+      this.W = false;
+      this.x = false;
       this.P = null;
       this.O = jc.u.m;
       this.X();
@@ -332,7 +332,7 @@ public final class jc {
             List var15 = e(var7, 2);
             var5.add(new jc.h((ue.c)var15.get(0), "Retry", () -> this.y.open(this.b), false, false, 0));
             if (this.y.exists()) {
-               var5.add(new jc.h((ue.c)var15.get(1), "Start new list", () -> this.x = (boolean)1, false, false, 0));
+               var5.add(new jc.h((ue.c)var15.get(1), "Start new list", () -> this.x = true, false, false, 0));
             }
 
             if (S()) {
@@ -346,10 +346,10 @@ public final class jc {
          case Z:
             List var14 = e(var6, 2);
             var5.add(new jc.h((ue.c)var14.get(0), "Start new list", () -> {
-               this.x = (boolean)0;
+               this.x = false;
                this.y.archive(this.b);
             }, true, false, 0));
-            var5.add(new jc.h((ue.c)var14.get(1), "Cancel", () -> this.x = (boolean)0, false, false, 0));
+            var5.add(new jc.h((ue.c)var14.get(1), "Cancel", () -> this.x = false, false, false, 0));
             break;
          case Y:
             List var13 = e(var6, 3);
@@ -411,7 +411,7 @@ public final class jc {
 
    private void K(List<Object> var1) {
       for (lo var3 : List.of(this.H, this.e, this.k, this.E)) {
-         var3.M = (boolean)(this.h >= 0 && this.h < var1.size() && var1.get(this.h) == var3 ? 1 : 0);
+         var3.M = (this.h >= 0 && this.h < var1.size() && var1.get(this.h) == var3);
       }
    }
 
@@ -460,7 +460,7 @@ public final class jc {
    private void C() {
       String var1 = class_310.method_1551().field_1774.method_1460();
       this.H.h = "";
-      this.H.M = (boolean)1;
+      this.H.M = true;
       this.H.v(var1);
       jc.n var2 = this.F();
       List var3 = this.s(var2, this.i(this.V(var2, 0), var2, List.of(), -1));
@@ -511,7 +511,7 @@ public final class jc {
             jc.g var6 = this.V(var4, var5.size());
             this.z = var6.scroll();
             if (var2 != this.R || var3 != this.X) {
-               this.l = (boolean)0;
+               this.l = false;
                this.R = var2;
                this.X = var3;
             }
@@ -739,7 +739,7 @@ public final class jc {
          return true;
       }
 
-      this.l = (boolean)0;
+      this.l = false;
       boolean var5 = e(var2);
       int var6 = var5 ? this.b(var4, var3.size(), (int)var1.comp_4798(), (int)var1.comp_4799()) : -1;
       if (var5 && this.P != null) {
@@ -819,7 +819,7 @@ public final class jc {
       jc.n var3 = this.F();
       if (var2 == 256) {
          if (this.x) {
-            this.x = (boolean)0;
+            this.x = false;
          } else if (this.P != null) {
             this.P = null;
          } else if (var3 == jc.n.Y || var3 == jc.n.T) {
@@ -832,7 +832,7 @@ public final class jc {
 
          return true;
       } else {
-         this.l = (boolean)1;
+         this.l = true;
          List var4 = this.W();
          jc.g var5 = this.V(var3, var4.size());
          int var6 = (var1.comp_4797() & 1) != 0 ? 1 : 0;
@@ -903,7 +903,7 @@ public final class jc {
                   this.K(var9);
                   return true;
                } else if (var10 instanceof lo var17) {
-                  var17.M = (boolean)1;
+                  var17.M = true;
                   var17.key(var2);
                   return true;
                } else {

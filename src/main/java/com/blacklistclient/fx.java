@@ -17,8 +17,8 @@ public final class fx {
       this.M = var1.rowsAlongX();
       int var6 = this.M ? var4 : var5;
       int var7 = this.M ? var5 : var4;
-      this.r = (boolean)(Math.abs(var6 - this.X()) <= Math.abs(var6 - this.U()) ? 1 : 0);
-      this.w = (boolean)(Math.abs(var7 - this.L()) <= Math.abs(var7 - this.x()) ? 1 : 0);
+      this.r = (Math.abs(var6 - this.rowMinimum()) <= Math.abs(var6 - this.U()));
+      this.w = (Math.abs(var7 - this.L()) <= Math.abs(var7 - this.x()));
    }
 
    public fx.o X() {
@@ -50,7 +50,7 @@ public final class fx {
       return var1 <= this.X.maxY && var1 >= this.X.minY ? (this.X.maxY - var1) / this.T : -1;
    }
 
-   private int X() {
+   private int rowMinimum() {
       return this.M ? this.X.minX : this.X.minZ;
    }
 
@@ -86,7 +86,7 @@ public final class fx {
 
    public int l(int var1, int var2) {
       int var3 = var1 + this.r(var2);
-      int var4 = this.r == (var3 % 2 == 0 ? 1 : 0) ? 1 : 0;
+      int var4 = this.r == (var3 % 2 == 0) ? 1 : 0;
       return var4 != 0 ? 1 : -1;
    }
 
@@ -98,7 +98,7 @@ public final class fx {
       int var5 = this.c(var1, var3, var4);
       int var6 = this.M ? var1 : var3;
       int var7 = this.l(var5, var4);
-      int var8 = var7 > 0 ? var6 - this.X() : this.U() - var6;
+      int var8 = var7 > 0 ? var6 - this.rowMinimum() : this.U() - var6;
       int var9 = this.X.maxY - var2;
       return (long)var5 << 40 | (long)var8 << 12 | Math.min(var9, 4095);
    }

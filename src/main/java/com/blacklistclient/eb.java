@@ -52,7 +52,7 @@ public final class eb extends class_437 implements tp {
 
    private void k() {
       if (!this.S) {
-         this.S = (boolean)1;
+         this.S = true;
          List var1 = this.K.f();
          if (this.A >= 0 && !"Empty".equals(var1.get(this.A))) {
             this.K.Y(this.A);

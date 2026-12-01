@@ -129,7 +129,7 @@ public final class ln extends lc {
       }
 
       class_310.method_1551().method_1531().method_4616(p, new class_1043(p::toString, var2));
-      k = (boolean)1;
+      k = true;
       S = var0;
       h = var1;
    }
@@ -143,7 +143,7 @@ public final class ln extends lc {
 
       if (k) {
          class_310.method_1551().method_1531().method_4615(p);
-         k = (boolean)0;
+         k = false;
          S = null;
          h = null;
       }

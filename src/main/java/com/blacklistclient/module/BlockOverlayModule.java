@@ -107,7 +107,7 @@ public final class BlockOverlayModule extends Module {
       this.e = null;
       this.l = this.G = null;
       this.F = null;
-      this.O = this.j = (boolean)0;
+      this.O = this.j = false;
    }
 
    public void b(WorldExtractionContext var1, class_239 var2) {
@@ -140,7 +140,7 @@ public final class BlockOverlayModule extends Module {
                            this.e = var6.comp_4932();
                            var7 = this.Q.bounds().method_996(this.e);
                         } else if (!this.j) {
-                           this.j = (boolean)1;
+                           this.j = true;
                            q8.G("BlockOverlay", "Empty or complex selection shape; keeping native outline (limits: {} edges, {} boxes)", 128, 32);
                         }
                      }
@@ -161,7 +161,7 @@ public final class BlockOverlayModule extends Module {
                         : null;
                      var3.setData(E, var9);
                   } catch (RuntimeException var10) {
-                     this.O = (boolean)1;
+                     this.O = true;
                      this.e = null;
                      q8.u("BlockOverlay", "Selection extraction failed; native outline retained, retry on resource reload", var10);
                   }

@@ -56,7 +56,7 @@ public final class wk {
                   var2 = uc.parse(JsonParser.parseString(Files.readString(var3)).getAsJsonObject());
                }
 
-               R = (boolean)1;
+               R = true;
             }
 
             m(var2, var0, false);

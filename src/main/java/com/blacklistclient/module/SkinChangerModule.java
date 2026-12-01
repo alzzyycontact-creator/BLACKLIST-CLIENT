@@ -87,7 +87,7 @@ public final class SkinChangerModule extends Module {
       });
       this.E.a(var1 -> {
          this.Y.incrementAndGet();
-         this.w = (boolean)1;
+         this.w = true;
          this.C = 0L;
          this.r = var1.strip();
          this.i = System.nanoTime();
@@ -202,16 +202,16 @@ public final class SkinChangerModule extends Module {
          if (this.K()) {
             if (this.D) {
                this.Y.incrementAndGet();
-               this.w = (boolean)1;
+               this.w = true;
             } else {
-               this.w = (boolean)0;
+               this.w = false;
                String var1 = this.E.getValue().strip();
                String var2 = this.v.getValue();
                if (!var1.isEmpty() && !c(var1)) {
                   this.u = "Enter a Minecraft username (1 to 16 characters)";
                } else if (!var1.isEmpty() || !var2.equals("None") && !var2.equals("Default")) {
                   long var3 = this.Y.incrementAndGet();
-                  this.D = (boolean)1;
+                  this.D = true;
                   this.u = var1.isEmpty() ? "Loading " + var2 : "Looking up " + var1 + "...";
                   Path var5 = this.a();
                   h.execute(
@@ -304,7 +304,7 @@ public final class SkinChangerModule extends Module {
                               var6.close();
                            }
 
-                           mc.execute(() -> this.D = (boolean)0);
+                           mc.execute(() -> this.D = false);
                         }
                      }
                   );
@@ -367,7 +367,7 @@ public final class SkinChangerModule extends Module {
 
       if (this.isOperational()) {
          if (!this.B) {
-            this.B = (boolean)1;
+            this.B = true;
             this.A = this.J = "";
             this.C = 0L;
             q8.v("SkinChanger", "Menu preview loading the saved selection without a world");
@@ -377,7 +377,7 @@ public final class SkinChangerModule extends Module {
          return this.r(var1);
       } else {
          if (this.B || this.N != null) {
-            this.B = (boolean)0;
+            this.B = false;
             this.Y.incrementAndGet();
             this.g();
             this.A = this.J = "";

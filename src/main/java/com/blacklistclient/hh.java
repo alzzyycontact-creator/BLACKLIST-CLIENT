@@ -323,7 +323,7 @@ public final class hh extends class_437 implements c2 {
       this.m.h(var1, (boolean)var3, this.e());
       this.D();
       if (!this.D && this.field_22787.method_18506() == null) {
-         this.D = (boolean)1;
+         this.D = true;
          q8.G("Menu", "Launch presentation: {}; Enter, Space or click to enter; another press skips motion", this.m.l());
       }
 
@@ -332,7 +332,7 @@ public final class hh extends class_437 implements c2 {
 
    private void D() {
       if (this.k != null) {
-         this.k.field_22764 = (boolean)(!this.m.W() && this.m.A(this.e()).alpha() > 0.0 ? 1 : 0);
+         this.k.field_22764 = (!this.m.W() && this.m.A(this.e()).alpha() > 0.0);
          this.k.field_22763 = this.m.F();
          this.k.d(this.m.A(this.e()));
 
@@ -340,7 +340,7 @@ public final class hh extends class_437 implements c2 {
             wn var2 = this.q.get(var1);
             x.h var3 = this.m.N(var1);
             var2.d(var3);
-            var2.field_22764 = (boolean)(var3.alpha() > 0.0 ? 1 : 0);
+            var2.field_22764 = (var3.alpha() > 0.0);
             var2.field_22763 = this.m.W();
          }
 
@@ -348,7 +348,7 @@ public final class hh extends class_437 implements c2 {
          if (this.H != null) {
             int var4 = this.m.W() && UpdateRuntime.notice() ? 1 : 0;
             this.H.field_22764 = this.H.field_22763 = (boolean)var4;
-            this.Y.field_22764 = this.Y.field_22763 = (boolean)(var4 != 0 && !this.d.compact() ? 1 : 0);
+            this.Y.field_22764 = this.Y.field_22763 = (var4 != 0 && !this.d.compact());
             this.H.method_25355(class_2561.method_43470(this.d.compact() ? UpdateRuntime.noticeTitle() : UpdateRuntime.noticeAction()));
          }
 
@@ -461,7 +461,7 @@ public final class hh extends class_437 implements c2 {
 
       if (!this.m.W()) {
          if (s2.m(var1) == 0) {
-            this.i = (boolean)1;
+            this.i = true;
             if (this.m.F()) {
                this.k.method_25354(this.field_22787.method_1483());
                this.k();
@@ -473,14 +473,14 @@ public final class hh extends class_437 implements c2 {
 
          return true;
       } else if (s2.m(var1) == 0 && this.p.P(var1.comp_4798(), var1.comp_4799())) {
-         this.O = (boolean)1;
+         this.O = true;
          this.A.Q();
          this.method_48267();
          return true;
       } else if (super.method_25402(var1, var2)) {
          return true;
       } else if (s2.m(var1) == 0 && this.c() && this.A(var1.comp_4798(), var1.comp_4799())) {
-         this.i = (boolean)1;
+         this.i = true;
          this.k.method_25354(this.field_22787.method_1483());
          this.f();
          return true;
@@ -491,13 +491,13 @@ public final class hh extends class_437 implements c2 {
 
    public boolean method_25406(class_11909 var1) {
       if (s2.m(var1) == 0 && this.O) {
-         this.O = (boolean)0;
+         this.O = false;
          this.p.w();
          return true;
       } else if (this.A.M()) {
          return true;
       } else if (this.i && s2.m(var1) == 0) {
-         this.i = (boolean)0;
+         this.i = false;
          return true;
       } else {
          return !this.m.W() || super.method_25406(var1);
@@ -532,7 +532,7 @@ public final class hh extends class_437 implements c2 {
          this.m.j();
       }
 
-      this.O = (boolean)0;
+      this.O = false;
       this.p.k(!this.m.F());
       super.method_25432();
    }

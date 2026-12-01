@@ -487,12 +487,12 @@ public final class f4 {
             class_1799 var8 = var1.field_1724.field_7512.method_34255();
             int var9 = L(var8);
             if (!var8.method_7960() && var9 > 0 && var9 != var6 && this.P.b("player:36", var9) == var6 && var1.field_1724.method_6118(z(var9)).method_7960()) {
-               this.l = (boolean)1;
+               this.l = true;
 
                try {
                   var1.field_1761.method_2906(var2, var9 + 4, var4, var5, var1.field_1724);
                } finally {
-                  this.l = (boolean)0;
+                  this.l = false;
                }
 
                return true;
@@ -506,12 +506,12 @@ public final class f4 {
             }
 
             if (var7 != var6) {
-               this.l = (boolean)1;
+               this.l = true;
 
                try {
                   var1.field_1761.method_2906(var2, var7 + 4, var4, var5, var1.field_1724);
                } finally {
-                  this.l = (boolean)0;
+                  this.l = false;
                }
 
                return true;
@@ -548,7 +548,7 @@ public final class f4 {
                   }
 
                   this.o(var34, "home-return source=" + var3 + " destination=" + var35);
-                  this.l = (boolean)1;
+                  this.l = true;
 
                   try {
                      int var38 = var34.method_7611(var3).method_34266();
@@ -560,7 +560,7 @@ public final class f4 {
                         var1.field_1761.method_2906(var2, var3, 40, class_1713.field_7791, var1.field_1724);
                      }
                   } finally {
-                     this.l = (boolean)0;
+                     this.l = false;
                   }
 
                   this.h(var1);
@@ -580,12 +580,12 @@ public final class f4 {
             return false;
          }
 
-         this.l = (boolean)1;
+         this.l = true;
 
          try {
             var1.field_1761.method_2906(var2, var36, var4, var5, var1.field_1724);
          } finally {
-            this.l = (boolean)0;
+            this.l = false;
          }
 
          return true;

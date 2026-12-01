@@ -32,7 +32,7 @@ public final class i7 {
    }
 
    public static void K() {
-      h = (boolean)1;
+      h = true;
       e = System.nanoTime();
       n = class_243.field_1353;
    }
@@ -42,7 +42,7 @@ public final class i7 {
          return var1;
       }
 
-      h = (boolean)0;
+      h = false;
       long var2 = System.nanoTime() - e;
       class_243 var4 = n;
       n = class_243.field_1353;

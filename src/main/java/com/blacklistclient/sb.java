@@ -211,7 +211,7 @@ public final class sb extends s4 implements tc {
       this.u.O(() -> this.Q.getValue() || this.U.getValue());
       this.aw.O(() -> this.Q.getValue() || this.U.getValue());
       if (!c) {
-         c = (boolean)1;
+         c = true;
          ClientReceiveMessageEvents.GAME.register((Game)(var0, var1) -> {
             sb var2 = az;
             if (!var1 && var2 != null && var2.aJ.x()) {
@@ -537,7 +537,7 @@ public final class sb extends s4 implements tc {
                   if (var4 <= 30.0) {
                      this.c("you are already at the destination");
                   } else {
-                     this.M = (boolean)1;
+                     this.M = true;
                      com.blacklistclient.w.y(this);
                      ArrayList var6 = new ArrayList();
 
@@ -666,7 +666,7 @@ public final class sb extends s4 implements tc {
       this.aQ = 0L;
       this.aa = this.H = 0;
       this.q.clear();
-      this.M = (boolean)0;
+      this.M = false;
       this.v = this.l = this.J = null;
       this.m = null;
       this.ax = sb.w.u;
@@ -679,7 +679,7 @@ public final class sb extends s4 implements tc {
       this.aC = null;
       this.aV = this.a6 = 0;
       this.aj = null;
-      this.aU = this.ao = (boolean)0;
+      this.aU = this.ao = false;
       this.jF = Double.MAX_VALUE;
       this.aB = 0;
       this.V = this.W = this.ak = -1000;
@@ -687,9 +687,9 @@ public final class sb extends s4 implements tc {
       this.K = -1000;
       this.aP = this.b = 0;
       this.g = null;
-      this.aO = (boolean)1;
-      this.i = (boolean)0;
-      this.p = this.at = (boolean)0;
+      this.aO = true;
+      this.i = false;
+      this.p = this.at = false;
       this.aI = Integer.MIN_VALUE;
       this.ac = -1;
       this.a1 = null;
@@ -722,8 +722,8 @@ public final class sb extends s4 implements tc {
    @Override
    public void onTick() {
       this.au.H();
-      this.p = this.at = (boolean)0;
-      this.i = (boolean)0;
+      this.p = this.at = false;
+      this.i = false;
       boolean var2 = false;
       byte var1 = this.M;
       int var10000 = Integer.signum(var1);
@@ -844,7 +844,7 @@ public final class sb extends s4 implements tc {
       }
 
       if (var1 != sb.w.X) {
-         this.ao = (boolean)0;
+         this.ao = false;
       }
 
       if (var1 != this.ax) {
@@ -1037,12 +1037,12 @@ public final class sb extends s4 implements tc {
                double var12 = var6 + 14.0 + Math.max(0.0, var8 - 45.0) * 0.095;
                double var14 = mc.field_1724.method_23318() - var12;
                if (!this.ao && var8 < 170.0 && var10 > 32.0 && (var14 > 22.0 || var8 < 60.0)) {
-                  this.ao = (boolean)1;
+                  this.ao = true;
                   q8.v(this.getName(), "Circling down: {} blocks above the slope, {} across", (int)var14, (int)var8);
                }
 
                if (this.ao && (var10 <= 26.0 || var14 < 8.0 && var8 >= 60.0 || var8 > 260.0)) {
-                  this.ao = (boolean)0;
+                  this.ao = false;
                }
 
                if (this.ao) {
@@ -1061,7 +1061,7 @@ public final class sb extends s4 implements tc {
    private void k() {
       if (mc.field_1724.method_5799()) {
          if (mc.field_1724.method_5869()) {
-            this.at = (boolean)1;
+            this.at = true;
          } else {
             this.J();
          }
@@ -1277,7 +1277,7 @@ public final class sb extends s4 implements tc {
             }
 
             if (this.aJ.L()) {
-               this.A = (boolean)1;
+               this.A = true;
             }
 
             String var4 = var2 != 0 ? "rockets" : "XP bottles";
@@ -1373,7 +1373,7 @@ public final class sb extends s4 implements tc {
       this.m("Arrived");
       if (mc.field_1724.method_5799()) {
          if (mc.field_1724.method_5869()) {
-            this.at = (boolean)1;
+            this.at = true;
          } else if (this.n() > 20) {
             this.C(true, null);
          }
@@ -1419,7 +1419,7 @@ public final class sb extends s4 implements tc {
          this.aX.Y = var8 != 0 ? 35.0 : Double.NEGATIVE_INFINITY;
          this.aX.C = this.av;
          this.aX.W = this.j();
-         this.aX.X = (boolean)(!var7 || this.aR < this.ak || !this.I() && !(mc.field_1724.method_23318() < this.aX.V - 50.0) ? 0 : 1);
+         this.aX.X = !(!var7 || this.aR < this.ak || !this.I() && !(mc.field_1724.method_23318() < this.aX.V - 50.0));
          int var9 = com.blacklistclient.w.A(mc.field_1724);
          this.aX.u = var9 < 12 ? 140.0 : (var9 < 32 ? 95.0 : 70.0);
          this.E = this.jc.S(this::C, this.S, this.y(), this.Z(), this.aX);
@@ -1514,7 +1514,7 @@ public final class sb extends s4 implements tc {
    private void j(float var1, float var2) {
       this.as = var1;
       this.I = class_3532.method_15363(var2, -90.0F, 90.0F);
-      this.i = (boolean)1;
+      this.i = true;
    }
 
    private void j() {
@@ -1817,7 +1817,7 @@ public final class sb extends s4 implements tc {
       }
 
       this.aj = null;
-      this.ao = (boolean)0;
+      this.ao = false;
       this.jF = Double.MAX_VALUE;
    }
 
@@ -2110,7 +2110,7 @@ public final class sb extends s4 implements tc {
          this.C(false, "it was stuck in water and could not reach the shore");
       } else {
          this.m("Swimming to shore");
-         this.at = (boolean)1;
+         this.at = true;
          if (this.aR % 20 == 0 || this.a1 == null) {
             this.a1 = this.b(32);
          }
@@ -2121,7 +2121,7 @@ public final class sb extends s4 implements tc {
             float[] var1 = t9.X(mc.field_1724.method_33571(), this.a1);
             this.j(var1[0], 0.0F);
             if (Math.abs(class_3532.method_15393(var1[0] - mc.field_1724.method_36454())) < 30.0F) {
-               this.p = (boolean)1;
+               this.p = true;
             }
          }
       }
@@ -2266,7 +2266,7 @@ public final class sb extends s4 implements tc {
                || !var1 && !mc.field_1724.method_24828() && !mc.field_1724.method_5799()
             ? 0
             : 1;
-         this.M = (boolean)0;
+         this.M = false;
          this.disable();
          if (var7 != 0) {
             q8.G(this.getName(), "Logging off after the trip");

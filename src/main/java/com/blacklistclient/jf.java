@@ -101,7 +101,7 @@ public final class jf {
       if (I != t_.g) {
          o();
          I = t_.g;
-         B = (boolean)0;
+         B = false;
       }
 
       if (!W()) {
@@ -139,7 +139,7 @@ public final class jf {
             J = var0.field_1724.method_23318();
             E = var0.field_1724.method_23321();
             if (var0.method_1493() != b) {
-               b = (boolean)(!b ? 1 : 0);
+               b = (!b);
                q8.v("EchoHand", "Game {}; history keeps settling", b ? "paused" : "resumed");
             }
 
@@ -154,7 +154,7 @@ public final class jf {
             l.E(var4, var5, var1.v() ? 1.0F : var1.b.getValue().floatValue());
             t_.L(f2.f, var2, W);
             W.method_29329(var2);
-            d = (boolean)1;
+            d = true;
             return true;
          } else {
             o();
@@ -168,7 +168,7 @@ public final class jf {
 
    public static void O() {
       if (d) {
-         d = (boolean)0;
+         d = false;
 
          try {
             EchoHandModule var0 = EchoHandModule.p();
@@ -190,7 +190,7 @@ public final class jf {
    }
 
    public static void x() {
-      d = (boolean)0;
+      d = false;
       o();
    }
 
@@ -282,7 +282,7 @@ public final class jf {
    }
 
    private static void W(String var0, RuntimeException var1) {
-      B = (boolean)1;
+      B = true;
       o();
       q8.u("EchoHand", "stage=" + var0 + "; history disabled until resource reload", var1);
    }
@@ -295,7 +295,7 @@ public final class jf {
       W = null;
       GpuBuffer var1 = u;
       u = null;
-      d = (boolean)0;
+      d = false;
       D = null;
       Z = null;
       O = null;
@@ -358,7 +358,7 @@ public final class jf {
          if (!this.T) {
             this.w = var1;
             this.t = var2;
-            this.T = (boolean)1;
+            this.T = true;
          } else {
             float var4 = class_3532.method_15393(var1 - this.w);
             float var5 = var2 - this.t;
@@ -374,7 +374,7 @@ public final class jf {
       }
 
       public void Z() {
-         this.T = (boolean)0;
+         this.T = false;
          this.d = this.Z = this.w = this.t = this.n = this.O = 0.0F;
       }
    }

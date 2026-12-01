@@ -576,7 +576,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
    }
 
    private void h(class_1297 var1) {
-      this.O = (boolean)(var1 instanceof class_1309 var2 && var2.field_6235 >= this.I.getValue() ? 1 : 0);
+      this.O = (var1 instanceof class_1309 var2 && var2.field_6235 >= this.I.getValue());
       if (this.Q(var1)) {
          if (var1 != this.C) {
             this.K(true, false, false, "Target changed");
@@ -599,7 +599,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       }
 
       this.C = null;
-      this.O = (boolean)0;
+      this.O = false;
       this.b.method_43494(class_243.field_1353);
    }
 
@@ -608,14 +608,14 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       if (var2 == 0) {
          this.K.i();
       } else if (mc.method_1562() != null && this.S()) {
-         this.f = (boolean)1;
+         this.f = true;
 
          try {
             while (!this.J.isEmpty() && this.S()) {
                this.J.removeFirst().run();
             }
          } finally {
-            this.f = (boolean)0;
+            this.f = false;
             this.J.clear();
          }
 
@@ -772,7 +772,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
             long var3 = m();
             long var5 = this.HQ.getValue().longValue();
             int var7 = 0;
-            this.HO = (boolean)1;
+            this.HO = true;
 
             try {
                while (!this.HB.isEmpty() && (var1 || var3 - this.X.peekFirst() >= var5) && this.S()) {
@@ -789,7 +789,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                this.X.clear();
                throw var12;
             } finally {
-               this.HO = (boolean)0;
+               this.HO = false;
             }
 
             if (var7 > 0 && var2 != null) {
@@ -900,7 +900,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
 
    @Override
    public void clear() {
-      this.F = (boolean)0;
+      this.F = false;
       this.D = this.HR = null;
       this.Hc = null;
       this.g = null;
@@ -914,7 +914,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
    @Override
    public void prepare(float var1, class_12075 var2) {
       if (this.isEnabled()) {
-         this.F = (boolean)0;
+         this.F = false;
          this.Hc = null;
          this.c.T();
          if (this.isInGame() && !this.Hd.G("None")) {
@@ -929,7 +929,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                this.D = null;
                this.y = -1;
                this.Hu = 0.0;
-               this.F = (boolean)(this.u >= 0.0 ? 1 : 0);
+               this.F = (this.u >= 0.0);
             } else {
                class_243 var8 = new class_243((var7.field_1323 + var7.field_1320) / 2.0, var7.field_1322, (var7.field_1321 + var7.field_1324) / 2.0);
                int var9 = this.D != null && this.y == this.C.method_5628() && this.g == mc.field_1687 && this.D.method_1025(var8) < 16.0 ? 1 : 0;
@@ -953,7 +953,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                   }
 
                   var11.field_60160 = null;
-                  var11.field_53335 = (boolean)0;
+                  var11.field_53335 = false;
                   var11.field_61823.clear();
                   var11.field_61821 = 0;
                   this.Hc = var11;
@@ -979,7 +979,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                   this.c.k(var2.field_63078);
                }
 
-               this.F = (boolean)1;
+               this.F = true;
             }
          } else {
             this.clear();

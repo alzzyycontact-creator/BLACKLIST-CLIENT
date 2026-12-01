@@ -231,7 +231,7 @@ public class AnimationsModule extends Module {
                break;
             }
 
-            qk.F = (boolean)(qk.F ? 0 : 1);
+            qk.F = !(qk.F);
          case -1085510111:
             String[] var5 = b;
             if (!var2.equals(var5[11])) {

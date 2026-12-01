@@ -106,7 +106,7 @@ public final class wd implements AutoCloseable {
    private boolean a() {
       int var1 = RenderSystem.outputColorTextureOverride == null && RenderSystem.outputDepthTextureOverride == null ? 1 : 0;
       if (var1 == 0 && !this.o) {
-         this.o = (boolean)1;
+         this.o = true;
          q8.L(this.k, "Gradient capture skipped while another renderer owns the output attachments");
       }
 
@@ -117,7 +117,7 @@ public final class wd implements AutoCloseable {
       if (this.A != t_.g) {
          this.close();
          this.A = t_.g;
-         this.e = (boolean)0;
+         this.e = false;
       }
 
       if (!this.e && this.a()) {
@@ -163,7 +163,7 @@ public final class wd implements AutoCloseable {
             GpuTextureView var6 = RenderSystem.outputDepthTextureOverride;
 
             try {
-               this.N = (boolean)1;
+               this.N = true;
                this.d = var4;
                if (h7.J() == null) {
                   throw new IllegalStateException("scene-depth capture unavailable");
@@ -206,14 +206,14 @@ public final class wd implements AutoCloseable {
                   this.U.W();
                }
 
-               this.N = (boolean)0;
+               this.N = false;
             }
          }
       }
    }
 
    public boolean P() {
-      this.p = (boolean)0;
+      this.p = false;
       if (!this.Z()) {
          return false;
       }
@@ -221,11 +221,11 @@ public final class wd implements AutoCloseable {
       try {
          if (!this.n) {
             f2.a(Z);
-            this.n = (boolean)1;
+            this.n = true;
          }
 
          t_.L(f2.f, wi.m(class_310.method_1551().method_1522()), this.M);
-         this.p = (boolean)1;
+         this.p = true;
          return true;
       } catch (RuntimeException var2) {
          this.e("hand scene capture", var2);
@@ -269,7 +269,7 @@ public final class wd implements AutoCloseable {
          return null;
       }
 
-      this.p = (boolean)0;
+      this.p = false;
       if (!this.a()) {
          this.close();
          return null;
@@ -437,15 +437,15 @@ public final class wd implements AutoCloseable {
    }
 
    private void e(String var1, RuntimeException var2) {
-      this.e = (boolean)1;
+      this.e = true;
       this.close();
       q8.u(this.k, "stage=" + var1 + "; gradient pass disabled until resource reload; ordinary models retained", var2);
    }
 
    @Override
    public void close() {
-      this.p = (boolean)0;
-      this.n = (boolean)0;
+      this.p = false;
+      this.n = false;
       this.R = 0L;
       class_6367 var1 = this.M;
       this.M = null;

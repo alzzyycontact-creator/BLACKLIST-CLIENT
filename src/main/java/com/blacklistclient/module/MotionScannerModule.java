@@ -44,11 +44,11 @@ public final class MotionScannerModule extends Module {
       x = this;
       this.D.O(this.L::getValue);
       this.T.O(this.F::getValue);
-      this.a.a(var1 -> this.S = (boolean)1);
+      this.a.a(var1 -> this.S = true);
       ClientChunkEvents.CHUNK_UNLOAD.register((Unload)(var1, var2) -> {
          if (var1 == this.t) {
             this.p.a(var2.method_12004().method_8324());
-            this.S = (boolean)1;
+            this.S = true;
             this.C = this.p.M();
          }
       });
@@ -70,7 +70,7 @@ public final class MotionScannerModule extends Module {
    private void G(class_638 var1) {
       this.p.T();
       this.C = Set.of();
-      this.S = (boolean)0;
+      this.S = false;
       this.t = var1;
       wt.T().w(this.getName());
    }
@@ -145,7 +145,7 @@ public final class MotionScannerModule extends Module {
                }
 
                this.C = this.p.M();
-               this.S = (boolean)0;
+               this.S = false;
                return;
             }
          }

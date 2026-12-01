@@ -9,7 +9,7 @@ public final class l_ extends lc {
    public l_(String var1, String var2) {
       this.e = var1;
       this.G = var2;
-      this.N = (boolean)0;
+      this.N = false;
    }
 
    @Override
