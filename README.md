@@ -7,6 +7,24 @@ Drive'daki `NewBlacklist.zip` içindeki 1.007 Java dosyası ve kaynaklar bu depo
 alındı. Proje, decompile edilmiş kod içeriyor; orijinal derleme projesi arşivde yok.
 Derleme engelleri ve teslim sınırları: [BUILD_STATUS.md](BUILD_STATUS.md).
 
+## Kaynak ZIP'i ve build.yml
+
+GitHub'a eklenen 1.21.11 recovered JAR ayrıca incelendi; raporu
+`docs/reference-jar.json` dosyasındadır. Bu girdi JAR'ı yeni bir BlackList derlemesi
+olarak sunulmaz. Kaynakları Maven ile ZIP'e almak için:
+
+```sh
+mvn --batch-mode -Psource-bundle package
+# Maven olmadan:
+python3 tools/package_sources.py
+```
+
+Çıktı: `target/BlackListClient-1.21.11-sources.zip`.
+GitHub **Actions → Build readiness and source ZIP → Artifacts** bölümünden de
+kaynak ZIP'ini ve ayrı JDK/Maven hata kayıtlarını indirebilirsiniz. Client hazırlık
+kontrolü kırmızı olsa bile kaynak ZIP'i ayrı işte hazırlanır. Bu ZIP henüz derlenebilir
+proje garantisi değildir. Adımlar: [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).
+
 ## Yapılan dönüşüm
 
 - Java paketleri, sınıf/dosya adları, mod kimliği, mixin ayarları ve erişim genişletici
@@ -46,7 +64,8 @@ mvn --batch-mode validate
 
 **`mvn validate` istemciyi derlemez.** `mvn package` bilinen kaynak hatalarını
 raporlayarak başarısız olur; kaynakları eksik bir JAR'a koyup çalışan mod gibi sunmaz.
-POM şu an yalnızca kaynak doğrulama projesidir, Fabric derleyicisi/remapper değildir.
+POM şu an kaynak doğrulama ve açıkça seçilen kaynak ZIP'i paketleme projesidir;
+Fabric derleyicisi/remapper değildir.
 Testler JDK 21 varsa sadece Minecraft'tan bağımsız yeni AWT logo sınıfını derleyip
 kontrol eder; bu, client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
 karşılaştırma testleri atlanır. GitHub Actions bu iki bağımlılığı da kuracak şekilde
@@ -85,3 +104,5 @@ komutunu kullanabilirsiniz.
 - `tools/`: çevrimdışı denetim ve logo üretim araçları
 - `docs/source-status.json`: girdinin SHA-256 özeti ve doğrulanmamış derleme durumu
 - `.github/workflows/source-validation.yml`: Maven ile **yalnızca kaynak** doğrulaması
+- `.github/workflows/build.yml`: kaynak ZIP'i ve ayrı client hazırlık/hata kayıtları
+- `BUILD_INSTRUCTIONS.md`: yerel Maven ve Actions kullanım adımları

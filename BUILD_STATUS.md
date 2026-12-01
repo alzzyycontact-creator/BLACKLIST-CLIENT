@@ -8,10 +8,27 @@ Maven `validate` yalnızca dosya/metaveri/marka tutarlılığını denetler.
 `package` aşamasındaki koruma bilinen engelleri açıkça göstererek çıkar;
 Maven için Fabric derleme/remap hattının kurulmuş olduğu iddia edilmez.
 
+## Yeni referans JAR ve kaynak teslimi
+
+GitHub'a yüklenen `LarpClient-1.21.11-2.3.1-recovered.jar` incelendi:
+Minecraft `~1.21.11`, Fabric Loader `>=0.19.5`, Java `>=21`, **1.842 sınıf**;
+ZIP bütünlük kontrolü geçti. SHA-256 özeti, verilen kaynak arşivindeki recovered
+JAR özetiyle aynı. Bu nedenle yeni dosya doğru referanstır, ancak kaynak projenin
+geçersiz Java tiplerini veya eksik derleme tanımlarını kendiliğinden düzeltmez.
+Metaveri ve sabit GitHub bağlantısı: `docs/reference-jar.json`.
+
+`mvn -Psource-bundle package` artık açıkça **kaynak ZIP'i** üretir.
+`.github/workflows/build.yml`, kaynak teslimini ve client hazırlık kontrolünü ayrı
+işlerde çalıştırır. Client kontrolü başarısız olsa da ZIP ve hata kayıtları yüklenir.
+`tools/source_compile_probe.py`, JDK 21 bulunduğunda Minecraft'a bağımlı olmayan
+tek bir decompile sınıfını gerçek `javac` ile deneyip hata kaydı çıkarır; tam client
+inşası yaptığı iddia edilmez. Komutlar: `BUILD_INSTRUCTIONS.md`.
+
 ## Kaynak arşivinde saptanan engeller
 
 1. `NewBlacklist.zip`, özgün Java projesi değil, decompile edilmiş 1.007 Java
-   dosyası içeriyor. Maven/Gradle derleme tanımı ve özgün client bytecode JAR'ı yok.
+   dosyası içeriyor. O arşivde Maven/Gradle derleme tanımı ve client bytecode JAR'ı
+   yoktu. Sonradan GitHub'a eklenen recovered JAR yukarıda ayrıca incelendi.
 2. **259 dosyada 1.591 adet** Java'nın kabul etmediği sayısal→boolean dönüşümü var.
    Örnek: `src/main/java/com/blacklistclient/BlackListClient.java:45`:
 
@@ -27,9 +44,10 @@ Maven için Fabric derleme/remap hattının kurulmuş olduğu iddia edilmez.
    Derleme için **1.21.11 ile eşleşen oyun sınıfları, Fabric API ve doğru mapping/
    access-widener işlemleri** gerekir. Sıradan bir Maven `javac` çağrısı veya
    metaveride sürüm numarasını değiştirmek çalışan Fabric mod üretmez.
-4. Bu çalışma ortamında `java` ve `mvn` komutları kurulu değil. Ağ erişimi de Fabric/
-   Mojang/Maven depolarını kapsamıyor. Maven komutu burada çalıştırılmadı;
-   POM XML yapısı ve POM'un çağırdığı Python kontrolleri yerel olarak kontrol edildi.
+4. Yerel çalışma ortamında JDK 21'in `javac` derleyicisi ve Maven yok. Yalnızca JRE
+   edinilebildi; JRE kaynak derleyemez. Ağ erişimi Fabric/Mojang/Maven depolarını
+   kapsamıyor. Maven yerelde çalıştırılmadı; GitHub Actions JDK 21 ve Maven ile bu
+   komutları çalıştırır. POM XML'i ve çağırdığı Python araçları yerelde kontrol edildi.
 
 ## Sonraki adım için gerekenler
 

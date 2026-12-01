@@ -17,6 +17,7 @@
     <minecraft.version>1.21.11</minecraft.version>
     <maven.compiler.release>21</maven.compiler.release>
     <python.executable>python3</python.executable>
+    <skip.binary.check>false</skip.binary.check>
   </properties>
   <build>
     <plugins>
@@ -40,6 +41,7 @@
             <phase>compile</phase>
             <goals><goal>exec</goal></goals>
             <configuration>
+              <skip>${skip.binary.check}</skip>
               <executable>${python.executable}</executable>
               <workingDirectory>${project.basedir}</workingDirectory>
               <arguments>
@@ -52,4 +54,31 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>source-bundle</id>
+      <!-- Explicit source ZIP mode. This never creates or claims to create a mod JAR. -->
+      <properties><skip.binary.check>true</skip.binary.check></properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>package-source-zip</id>
+                <phase>package</phase>
+                <goals><goal>exec</goal></goals>
+                <configuration>
+                  <executable>${python.executable}</executable>
+                  <workingDirectory>${project.basedir}</workingDirectory>
+                  <arguments><argument>tools/package_sources.py</argument></arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

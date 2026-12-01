@@ -9,5 +9,7 @@
   "numeric_boolean_cast_occurrences": 1591,
   "affected_source_files": 259,
   "compiled": false,
-  "game_launch_tested": false
+  "game_launch_tested": false,
+  "reference_jar_report": "docs/reference-jar.json",
+  "reference_jar_sha256": "8caea2f11daa6ae5ce0ac74f0135c9b17d050f3e23341b5d8799810e80f5b58e"
 }
