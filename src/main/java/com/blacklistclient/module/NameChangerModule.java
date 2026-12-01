@@ -2,7 +2,7 @@ package com.blacklistclient.module;
 
 public final class NameChangerModule extends Module {
    private static NameChangerModule n;
-   private final aj Q = this.addSetting(new aj("Name", "Shown instead of your username on your screen. Any text works", ""));
+   private final ClientSupport562 Q = this.addSetting(new ClientSupport562("Name", "Shown instead of your username on your screen. Any text works", ""));
 
    public NameChangerModule() {
       super("Name Changer", "Show any name in place of your username. Only you see it", Category.PLAYER, -1);

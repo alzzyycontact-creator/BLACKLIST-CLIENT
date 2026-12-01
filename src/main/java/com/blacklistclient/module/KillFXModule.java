@@ -1,23 +1,23 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.c;
-import com.blacklistclient.c5;
-import com.blacklistclient.cw;
-import com.blacklistclient.ez;
-import com.blacklistclient.f1;
-import com.blacklistclient.g4;
-import com.blacklistclient.gv;
-import com.blacklistclient.i3;
-import com.blacklistclient.im;
-import com.blacklistclient.j_;
-import com.blacklistclient.jo;
-import com.blacklistclient.q8;
-import com.blacklistclient.qm;
-import com.blacklistclient.qo;
-import com.blacklistclient.t_;
-import com.blacklistclient.u8;
-import com.blacklistclient.wc;
-import com.blacklistclient.yt;
+import com.blacklistclient.KillEffectRenderer;
+import com.blacklistclient.ClientSupport277;
+import com.blacklistclient.RenderSystemSupport304;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.WorldEffectRenderer;
+import com.blacklistclient.VectorGeometrySupport389;
+import com.blacklistclient.RenderPipelineSupport415;
+import com.blacklistclient.VectorGeometrySupport447;
+import com.blacklistclient.RenderPipelineSupport466;
+import com.blacklistclient.RenderPipelineSupport491;
+import com.blacklistclient.VectorGeometrySupport506;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport626;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.RenderPipelineSupport686;
+import com.blacklistclient.KillEffectState;
+import com.blacklistclient.RenderSystemSupport765;
+import com.blacklistclient.VectorGeometrySupport819;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -43,8 +43,8 @@ public final class KillFXModule extends Module {
    public static final int X = 4;
    public static final double s = 0.45;
    private static KillFXModule Q;
-   private final li Y = this.addSetting(
-      new li(
+   private final ChoiceSetting Y = this.addSetting(
+      new ChoiceSetting(
          "Style",
          "Choose a finisher or vary each kill",
          "Random",
@@ -60,15 +60,15 @@ public final class KillFXModule extends Module {
          "Rug Pull"
       )
    );
-   private final li Z = this.addSetting(new li("Colors", "Authored palettes, your theme or custom colors", "Style", "Style", "Theme", "Custom"));
-   private final l0 m = this.addSetting(new l0("Primary Color", "Main energy color", -10101505));
-   private final l0 D = this.addSetting(new l0("Secondary Color", "Trail and impact color", -32547));
-   private final l3 u = this.addSetting(new l3("Bloom", "Use the shared world bloom pass", true));
-   private final l3 t = this.addSetting(new l3("Sound", "Local windup and finishing cues", true));
-   private final lo r = this.addSetting(new lo("Volume", "Local sound volume", 0.55, 0.0, 1.0, 0.05));
-   private final lo S = this.addSetting(new lo("Render Distance", "Maximum distance in blocks", 48.0, 8.0, 64.0, 4.0));
-   private final com.blacklistclient.r p = new com.blacklistclient.r();
-   private final qm j = new qm();
+   private final ChoiceSetting Z = this.addSetting(new ChoiceSetting("Colors", "Authored palettes, your theme or custom colors", "Style", "Style", "Theme", "Custom"));
+   private final ClientSupport572 m = this.addSetting(new ClientSupport572("Primary Color", "Main energy color", -10101505));
+   private final ClientSupport572 D = this.addSetting(new ClientSupport572("Secondary Color", "Trail and impact color", -32547));
+   private final BooleanSetting u = this.addSetting(new BooleanSetting("Bloom", "Use the shared world bloom pass", true));
+   private final BooleanSetting t = this.addSetting(new BooleanSetting("Sound", "Local windup and finishing cues", true));
+   private final NumericSetting r = this.addSetting(new NumericSetting("Volume", "Local sound volume", 0.55, 0.0, 1.0, 0.05));
+   private final NumericSetting S = this.addSetting(new NumericSetting("Render Distance", "Maximum distance in blocks", 48.0, 8.0, 64.0, 4.0));
+   private final com.blacklistclient.ClientSupport640 p = new com.blacklistclient.ClientSupport640();
+   private final VectorGeometrySupport626 j = new VectorGeometrySupport626();
    private final ArrayList<KillFXModule.Type_d> d = new ArrayList<>();
    private List<KillFXModule.x> o = List.of();
    private Object a;
@@ -77,7 +77,7 @@ public final class KillFXModule extends Module {
    private int J = -1;
    private long i;
    private class_243 g;
-   private im K;
+   private RenderPipelineSupport466 K;
    private class_12075 h;
    private static final RenderStateDataKey<KillFXModule.Type_p> b = RenderStateDataKey.create(() -> "BlackList KillFX confirmed victim");
 
@@ -89,7 +89,7 @@ public final class KillFXModule extends Module {
       this.r.O(() -> this.t.getValue());
       this.Y.a(var1 -> {
          this.w();
-         q8.G("KillFX", "Style changed: {}; active finishers cleared", var1);
+         ClientLog.G("KillFX", "Style changed: {}; active finishers cleared", var1);
       });
    }
 
@@ -97,19 +97,19 @@ public final class KillFXModule extends Module {
       return Q;
    }
 
-   public List<lb<?>> t() {
+   public List<Setting<?>> t() {
       return List.of(this.Y, this.Z, this.m, this.D);
    }
 
-   public lb<?> b() {
+   public Setting<?> b() {
       return this.Y;
    }
 
-   public List<lb<?>> H() {
+   public List<Setting<?>> H() {
       return List.of(this.u, this.t, this.r);
    }
 
-   public List<lb<?>> x$asList() {
+   public List<Setting<?>> x$asList() {
       return List.of(this.S);
    }
 
@@ -131,7 +131,7 @@ public final class KillFXModule extends Module {
    @Override
    public void onEnable() {
       this.w();
-      q8.G("KillFX", "Enabled: {}; server death events only, four playing finishers maximum", this.Y.getValue());
+      ClientLog.G("KillFX", "Enabled: {}; server death events only, four playing finishers maximum", this.Y.getValue());
    }
 
    @Override
@@ -160,12 +160,12 @@ public final class KillFXModule extends Module {
       if (this.isRuntimeActive() && var1.field_1687 != null && var1.field_1724 != null) {
          if (this.a != var1.field_1687
             || this.R != var1.field_1724
-            || this.f != t_.g
+            || this.f != RenderPipelineSupport686.g
             || this.g != null && this.g.method_1025(var1.field_1724.method_73189()) > 256.0) {
             this.w();
             this.a = var1.field_1687;
             this.R = var1.field_1724;
-            this.f = t_.g;
+            this.f = RenderPipelineSupport686.g;
          }
 
          this.g = var1.field_1724.method_73189();
@@ -182,7 +182,7 @@ public final class KillFXModule extends Module {
             class_310 var2 = getMc();
             class_1297 var3 = var2.field_1687.method_8469(var1.comp_1267());
             if (var3 instanceof class_1657 && var3 != var2.field_1724) {
-               this.p.u(var3, var1.comp_1269() == var2.field_1724.method_5628(), qo.K());
+               this.p.u(var3, var1.comp_1269() == var2.field_1724.method_5628(), ClientSupport628.K());
             }
          }
       }
@@ -197,33 +197,33 @@ public final class KillFXModule extends Module {
                   this.p.y(var4);
                   this.d.removeIf(var1x -> var1x.B == var4);
                   this.o = this.o.stream().filter(var1x -> var1x.owner.B != var4).toList();
-               } else if (var1.method_11470() == 3 && this.p.M(var4, qo.K())) {
+               } else if (var1.method_11470() == 3 && this.p.M(var4, ClientSupport628.K())) {
                   if (!(var4.method_73189().method_1025(var2.field_1724.method_73189()) > this.S.getValue() * this.S.getValue())) {
-                     double var5 = qo.K();
-                     u8.w var7 = this.x$asu8_w();
-                     int var8 = var7 == u8.w.I ? -19633 : (var7 == u8.w.R ? -5144321 : -10101505);
-                     int var9 = var7 == u8.w.I ? -8915729 : (var7 == u8.w.R ? -8328705 : -32547);
-                     if (var7 == u8.w.Y) {
+                     double var5 = ClientSupport628.K();
+                     KillEffectState.w var7 = this.x$asu8_w();
+                     int var8 = var7 == KillEffectState.w.I ? -19633 : (var7 == KillEffectState.w.R ? -5144321 : -10101505);
+                     int var9 = var7 == KillEffectState.w.I ? -8915729 : (var7 == KillEffectState.w.R ? -8328705 : -32547);
+                     if (var7 == KillEffectState.w.Y) {
                         var8 = -8474625;
                         var9 = -1444097;
                      }
 
-                     if (var7 == u8.w.e || var7 == u8.w.K) {
+                     if (var7 == KillEffectState.w.e || var7 == KillEffectState.w.K) {
                         var8 = -18594;
                         var9 = -5188;
                      }
 
-                     if (var7 == u8.w.y) {
+                     if (var7 == KillEffectState.w.y) {
                         var8 = -22842;
                         var9 = -3337;
                      }
 
-                     if (var7 == u8.w.v) {
+                     if (var7 == KillEffectState.w.v) {
                         var8 = -7938817;
                         var9 = -1114881;
                      }
 
-                     if (var7 == u8.w.G) {
+                     if (var7 == KillEffectState.w.G) {
                         var8 = -13242230;
                         var9 = -50360;
                      }
@@ -232,17 +232,17 @@ public final class KillFXModule extends Module {
                         var8 = this.m.getValue();
                         var9 = this.D.getValue();
                      } else if (this.Z.G("Theme")) {
-                        var8 = ez.a;
-                        var9 = ez.f;
+                        var8 = ClientData346.a;
+                        var9 = ClientData346.f;
                      }
 
                      long var10 = var4.method_5667().getMostSignificantBits() ^ var4.method_5667().getLeastSignificantBits() ^ ++this.i;
                      double var12 = Math.toRadians(var4.field_6283);
-                     u8 var14 = new u8(var7, var4.method_73189(), var12, var5, var10, var4.method_52814().comp_1629() == class_7920.field_41122);
+                     KillEffectState var14 = new KillEffectState(var7, var4.method_73189(), var12, var5, var10, var4.method_52814().comp_1629() == class_7920.field_41122);
                      List<com.blacklistclient.module.KillFXModule.Type_d> var15 = this.d.stream().filter(var0 -> !var0.J()).toList();
                      if (var15.size() >= 4) {
                         ((KillFXModule.Type_d)var15.getFirst()).K(var5);
-                        q8.v("KillFX", "Finisher limit reached; retiring the oldest ({}) over {}s", ((KillFXModule.Type_d)var15.getFirst()).a.q, 0.45);
+                        ClientLog.v("KillFX", "Finisher limit reached; retiring the oldest ({}) over {}s", ((KillFXModule.Type_d)var15.getFirst()).a.q, 0.45);
                      }
 
                      while (this.d.size() >= 8) {
@@ -253,24 +253,24 @@ public final class KillFXModule extends Module {
                      this.d.add(var16);
                      this.N(
                         var16,
-                        var7 == u8.w.I
+                        var7 == KillEffectState.w.I
                            ? class_3417.field_15013
                            : (
-                              var7 == u8.w.y
+                              var7 == KillEffectState.w.y
                                  ? class_3417.field_42556
                                  : (
-                                    var7 == u8.w.v
+                                    var7 == KillEffectState.w.v
                                        ? class_3417.field_27853
                                        : (
-                                          var7 == u8.w.G
+                                          var7 == KillEffectState.w.G
                                              ? (class_3414)class_3417.field_14725.comp_349()
-                                             : (var7 == u8.w.K ? class_3417.field_14706 : (var7 == u8.w.e ? class_3417.field_14649 : class_3417.field_43154))
+                                             : (var7 == KillEffectState.w.K ? class_3417.field_14706 : (var7 == KillEffectState.w.e ? class_3417.field_14649 : class_3417.field_43154))
                                        )
                                  )
                            ),
                         0.8F
                      );
-                     q8.v("KillFX", "Confirmed player death: id={}, style={}, source=recent observed server damage", var4.method_5628(), var7);
+                     ClientLog.v("KillFX", "Confirmed player death: id={}, style={}, source=recent observed server damage", var4.method_5628(), var7);
                   }
                }
             }
@@ -278,28 +278,28 @@ public final class KillFXModule extends Module {
       }
    }
 
-   private u8.w x$asu8_w() {
+   private KillEffectState.w x$asu8_w() {
       if (!this.Y.G("Random")) {
          return switch ((String)this.Y.getValue()) {
-            case "Execution" -> u8.w.H;
-            case "Singularity" -> u8.w.R;
-            case "BlackList" -> u8.w.Y;
-            case "Tung Tung" -> u8.w.e;
-            case "Tung Tung Floss" -> u8.w.K;
-            case "Sakura" -> u8.w.y;
-            case "Shatter" -> u8.w.v;
-            case "Rug Pull" -> u8.w.G;
-            default -> u8.w.I;
+            case "Execution" -> KillEffectState.w.H;
+            case "Singularity" -> KillEffectState.w.R;
+            case "BlackList" -> KillEffectState.w.Y;
+            case "Tung Tung" -> KillEffectState.w.e;
+            case "Tung Tung Floss" -> KillEffectState.w.K;
+            case "Sakura" -> KillEffectState.w.y;
+            case "Shatter" -> KillEffectState.w.v;
+            case "Rug Pull" -> KillEffectState.w.G;
+            default -> KillEffectState.w.I;
          };
       } else {
-         int var1 = u8.w.values().length;
-         int var2 = Math.floorMod(this.i * 31L + Double.doubleToLongBits(qo.K()), var1);
+         int var1 = KillEffectState.w.values().length;
+         int var2 = Math.floorMod(this.i * 31L + Double.doubleToLongBits(ClientSupport628.K()), var1);
          if (var2 == this.J) {
             var2 = (var2 + 1) % var1;
          }
 
          this.J = var2;
-         return u8.w.values()[var2];
+         return KillEffectState.w.values()[var2];
       }
    }
 
@@ -307,18 +307,18 @@ public final class KillFXModule extends Module {
       if (this.isEnabled()) {
          if (this.l()) {
             class_310 var1 = getMc();
-            double var2 = qo.K();
+            double var2 = ClientSupport628.K();
             this.p.I(var2, var1x -> var1x instanceof class_1297 var2x && !var2x.method_31481() && var2x.method_73183() == var1.field_1687);
             this.d.removeIf(var2x -> var2x.a.X(var2) || var2x.J() && var2 - var2x.q >= 0.45);
 
             for (KillFXModule.Type_d var5 : this.d) {
                if (var5.p && !var5.B.method_31481() && var5.B.method_5805() && !var5.J()) {
                   var5.K(var2);
-                  q8.v("KillFX", "Victim id={} alive again; retiring its {} finisher", var5.B.method_5628(), var5.a.q);
+                  ClientLog.v("KillFX", "Victim id={} alive again; retiring its {} finisher", var5.B.method_5628(), var5.a.q);
                }
 
                var5.p = (var5.p | !var5.B.method_5805());
-               var5.a.t(var2, (var1x, var2x) -> i3.c(var1.field_1687, var1x, var2x));
+               var5.a.t(var2, (var1x, var2x) -> VectorGeometrySupport447.c(var1.field_1687, var1x, var2x));
                KillFXModule.Type_t[] var6 = v(var5.a.q);
 
                while (var5.i < var6.length && var2 - var5.a.l >= var6[var5.i].time()) {
@@ -333,7 +333,7 @@ public final class KillFXModule extends Module {
       }
    }
 
-   private static KillFXModule.Type_t[] v(u8.w var0) {
+   private static KillFXModule.Type_t[] v(KillEffectState.w var0) {
       return switch (var0) {
          case H -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(0.85, (class_3414)class_3417.field_14896.comp_349(), 1.25F)};
          case R -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(1.9, (class_3414)class_3417.field_23117.comp_349(), 1.25F)};
@@ -384,7 +384,7 @@ public final class KillFXModule extends Module {
          this.h = null;
          this.o = List.of();
          if (this.l() && !this.d.isEmpty()) {
-            ArrayList<com.blacklistclient.im.u> var3 = new ArrayList<>();
+            ArrayList<com.blacklistclient.RenderPipelineSupport466.u> var3 = new ArrayList<>();
             Vector3f var4 = var1.field_63081.transform(new Vector3f(1.0F, 0.0F, 0.0F));
             Vector3f var5 = var1.field_63081.transform(new Vector3f(0.0F, 1.0F, 0.0F));
             class_243 var6 = new class_243(var4.x, var4.y, var4.z);
@@ -395,37 +395,37 @@ public final class KillFXModule extends Module {
             for (KillFXModule.Type_d var10 : this.d) {
                if (!(var10.a.z.method_1025(var2) > this.S.getValue() * this.S.getValue())) {
                   if (var10.z == null) {
-                     if (!(gv.i(var10.B, 1.0F) instanceof class_10055 var12)) {
-                        q8.O("KillFX", "Native avatar snapshot unavailable; leaving original corpse visible", null);
+                     if (!(RenderPipelineSupport415.i(var10.B, 1.0F) instanceof class_10055 var12)) {
+                        ClientLog.O("KillFX", "Native avatar snapshot unavailable; leaving original corpse visible", null);
                         continue;
                      }
 
                      var10.z = var12;
                   }
 
-                  double var20 = Math.max(0.0, qo.x() - var10.a.l);
-                  yt.l var13 = var10.a.q == u8.w.Y ? yt.U(yt.h(var10.a, var20), var2, var6, var7) : (var10.a.E() != null ? var10.a.E().a(var2, qo.x()) : yt.G);
-                  u8.s[] var14 = new u8.s[6];
-                  double var15 = var10.S(qo.x());
+                  double var20 = Math.max(0.0, ClientSupport628.x() - var10.a.l);
+                  VectorGeometrySupport819.l var13 = var10.a.q == KillEffectState.w.Y ? VectorGeometrySupport819.U(VectorGeometrySupport819.h(var10.a, var20), var2, var6, var7) : (var10.a.E() != null ? var10.a.E().a(var2, ClientSupport628.x()) : VectorGeometrySupport819.G);
+                  KillEffectState.s[] var14 = new KillEffectState.s[6];
+                  double var15 = var10.S(ClientSupport628.x());
                   if (var10.a.E() != null) {
                      if (this.K == null) {
-                        this.K = new im();
+                        this.K = new RenderPipelineSupport466();
                      }
 
                      if (this.K.c()) {
                         try {
                            var10.a.E().h(var13, var20, var15, this.K::h, var3);
                         } catch (RuntimeException var19) {
-                           q8.O("KillFX", "Rug Pull chart labels failed; the chart continues without text", var19);
+                           ClientLog.O("KillFX", "Rug Pull chart labels failed; the chart continues without text", var19);
                         }
                      }
                   }
 
                   for (int var17 = 0; var17 < var14.length; var17++) {
-                     u8.s var18 = var10.a.S(var17, var20, qo.C(), var13);
+                     KillEffectState.s var18 = var10.a.S(var17, var20, ClientSupport628.C(), var13);
                      var14[var17] = var15 >= 1.0
                         ? var18
-                        : new u8.s(
+                        : new KillEffectState.s(
                            var18.position(),
                            var18.rx(),
                            var18.ry(),
@@ -439,23 +439,23 @@ public final class KillFXModule extends Module {
                         );
                   }
 
-                  jo.Type_c var21 = null;
-                  g4.Type_j var22 = null;
-                  if (var10.a.q == u8.w.e) {
-                     j_.g();
+                  VectorGeometrySupport506.Type_c var21 = null;
+                  VectorGeometrySupport389.Type_j var22 = null;
+                  if (var10.a.q == KillEffectState.w.e) {
+                     RenderPipelineSupport491.g();
                      if (var10.N == null) {
-                        var10.N = new jo(j_.S());
-                        q8.v("KillFX", "Tung Tung ready: shared Sahur mesh, height={} blocks, articulated bat strike at {}s", 3.6, 1.56);
+                        var10.N = new VectorGeometrySupport506(RenderPipelineSupport491.S());
+                        ClientLog.v("KillFX", "Tung Tung ready: shared Sahur mesh, height={} blocks, articulated bat strike at {}s", 3.6, 1.56);
                      }
 
                      var21 = var10.N.g(var10.a, var20, var2);
                   }
 
-                  if (var10.a.q == u8.w.K) {
-                     j_.g();
+                  if (var10.a.q == KillEffectState.w.K) {
+                     RenderPipelineSupport491.g();
                      if (var10.T == null) {
-                        var10.T = new g4(j_.S());
-                        q8.v("KillFX", "Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", 1.62, 7.5);
+                        var10.T = new VectorGeometrySupport389(RenderPipelineSupport491.S());
+                        ClientLog.v("KillFX", "Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", 1.62, 7.5);
                      }
 
                      var22 = var10.T.a(var10.a, var20, var2);
@@ -496,9 +496,9 @@ public final class KillFXModule extends Module {
          return false;
       }
 
-      if (this.isRuntimeActive() && wc.l() && wc.U("KillFX") && !gv.a()) {
+      if (this.isRuntimeActive() && RenderSystemSupport765.l() && RenderSystemSupport765.U("KillFX") && !RenderPipelineSupport415.a()) {
          KillFXModule.Type_p var2 = (KillFXModule.Type_p)((net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState)(Object)var1).getData(b);
-         if (var2 != null && var2.world == getMc().field_1687 && var2.generation == t_.g) {
+         if (var2 != null && var2.world == getMc().field_1687 && var2.generation == RenderPipelineSupport686.g) {
             for (KillFXModule.x var4 : this.o) {
                if (var4.owner.B == var2.victim
                   && this.d.contains(var4.owner)
@@ -521,24 +521,24 @@ public final class KillFXModule extends Module {
       return !this.isEnabled() ? false : this.isRuntimeActive() && this.o.stream().anyMatch(var0 -> var0.owner.h);
    }
 
-   public void E(f1 var1, class_4587 var2, cw var3, boolean var4) {
+   public void E(WorldEffectRenderer var1, class_4587 var2, RenderSystemSupport304 var3, boolean var4) {
       if (this.isEnabled()) {
          if (this.isRuntimeActive()) {
-            long var5 = c5.X();
+            long var5 = ClientSupport277.X();
 
             try {
                for (KillFXModule.x var8 : this.o) {
-                  if (var8.generation == t_.g && (!var4 || var8.owner.h)) {
+                  if (var8.generation == RenderPipelineSupport686.g && (!var4 || var8.owner.h)) {
                      this.j.T(var8.skin, var8.owner.a, var8.parts, var8.camera, var2, var3, var8.owner.O, var4);
                      if (!var4 && var8.strike != null) {
-                        j_.L(var2, var3, var8.strike.transform(), var8.strike.vertices(), var8.strike.colors(), var8.strike.opacity() * var8.fade);
+                        RenderPipelineSupport491.L(var2, var3, var8.strike.transform(), var8.strike.vertices(), var8.strike.colors(), var8.strike.opacity() * var8.fade);
                      }
 
                      if (!var4 && var8.floss != null) {
-                        j_.L(var2, var3, var8.floss.transform(), var8.floss.vertices(), var8.floss.colors(), var8.floss.opacity() * var8.fade);
+                        RenderPipelineSupport491.L(var2, var3, var8.floss.transform(), var8.floss.vertices(), var8.floss.colors(), var8.floss.opacity() * var8.fade);
                      }
 
-                     c.z(var1, var8.owner.a, var8.parts, var8.age, var8.owner.O, var8.owner.l, var4, var8.fade, var8.starPlane, var8.strike, var8.floss);
+                     KillEffectRenderer.z(var1, var8.owner.a, var8.parts, var8.age, var8.owner.O, var8.owner.l, var4, var8.fade, var8.starPlane, var8.strike, var8.floss);
                   }
                }
 
@@ -546,7 +546,7 @@ public final class KillFXModule extends Module {
                   this.K.A(var2, this.h, false, false, 1.0);
                }
             } finally {
-               c5.w("KillFX", var5);
+               ClientSupport277.w("KillFX", var5);
             }
          }
       }
@@ -554,21 +554,21 @@ public final class KillFXModule extends Module {
 
    private static final class Type_d {
       final class_742 B;
-      final u8 a;
+      final KillEffectState a;
       final int O;
       final int l;
       final boolean h;
       final boolean Z;
       final double w;
       class_10055 z;
-      jo N;
-      g4 T;
+      VectorGeometrySupport506 N;
+      VectorGeometrySupport389 T;
       boolean b;
       boolean p;
       int i;
       double q = Double.NaN;
 
-      Type_d(class_742 var1, u8 var2, int var3, int var4, boolean var5, boolean var6, double var7) {
+      Type_d(class_742 var1, KillEffectState var2, int var3, int var4, boolean var5, boolean var6, double var7) {
          this.B = var1;
          this.a = var2;
          this.O = var3;
@@ -589,7 +589,7 @@ public final class KillFXModule extends Module {
       }
 
       double S(double var1) {
-         return this.J() ? 1.0 - u8.S((var1 - this.q) / 0.45) : 1.0;
+         return this.J() ? 1.0 - KillEffectState.S((var1 - this.q) / 0.45) : 1.0;
       }
    }
 
@@ -600,7 +600,7 @@ public final class KillFXModule extends Module {
    }
 
    private record x(
-      KillFXModule.Type_d owner, class_10055 skin, u8.s[] parts, double age, class_243 camera, yt.l starPlane, jo.Type_c strike, g4.Type_j floss, int generation, double fade
+      KillFXModule.Type_d owner, class_10055 skin, KillEffectState.s[] parts, double age, class_243 camera, VectorGeometrySupport819.l starPlane, VectorGeometrySupport506.Type_c strike, VectorGeometrySupport389.Type_j floss, int generation, double fade
    ) {
    }
 }

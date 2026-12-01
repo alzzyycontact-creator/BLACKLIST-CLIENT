@@ -1,11 +1,11 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.b0;
-import com.blacklistclient.lj;
-import com.blacklistclient.q8;
-import com.blacklistclient.qk;
-import com.blacklistclient.t_;
+import com.blacklistclient.ClientSupport244;
+import com.blacklistclient.RenderPipelineSupport540;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.JsonConfigurationSupport624;
+import com.blacklistclient.RenderPipelineSupport686;
 import java.util.List;
 import net.minecraft.class_4063;
 import net.minecraft.class_4066;
@@ -13,8 +13,8 @@ import net.minecraft.class_6597;
 
 public final class PerformanceModule extends Module {
    private static PerformanceModule G;
-   public final li S = this.addSetting(
-      new li(
+   public final ChoiceSetting S = this.addSetting(
+      new ChoiceSetting(
          "Chunk Updates",
          "Balanced threads terrain updates but keeps player edits immediate; Threaded may delay visible block updates",
          "Balanced",
@@ -23,29 +23,29 @@ public final class PerformanceModule extends Module {
          "Unchanged"
       )
    );
-   public final l3 g = this.addSetting(
-      new l3("Streaming FPS Limit", "Cap gameplay FPS to leave GPU headroom for recording; never raises Minecraft's existing limit", false)
+   public final BooleanSetting g = this.addSetting(
+      new BooleanSetting("Streaming FPS Limit", "Cap gameplay FPS to leave GPU headroom for recording; never raises Minecraft's existing limit", false)
    );
-   public final lo u = this.addSetting(new lo("Streaming FPS", "Gameplay frame limit while recording or streaming", 120.0, 30.0, 240.0, 1.0));
-   public final l3 d = this.addSetting(
-      new l3("Aggressive Mode", "Applies the reductions below together while Performance is on. Your video, effect and module settings stay as saved", false)
+   public final NumericSetting u = this.addSetting(new NumericSetting("Streaming FPS", "Gameplay frame limit while recording or streaming", 120.0, 30.0, 240.0, 1.0));
+   public final BooleanSetting d = this.addSetting(
+      new BooleanSetting("Aggressive Mode", "Applies the reductions below together while Performance is on. Your video, effect and module settings stay as saved", false)
    );
-   public final l3 N = this.addSetting(
-      new l3(
+   public final BooleanSetting N = this.addSetting(
+      new BooleanSetting(
          "Single Color Blocks",
          "Draws solid and cutout terrain in one color with its shapes, face shading and light. Water and glass keep their textures",
          false
       )
    );
-   public final l0 J = this.addSetting(new l0("Block Color", "Terrain color for Single Color Blocks", -4932926));
-   public final li A = this.addSetting(
-      new li("Particles", "Caps Minecraft's particle setting; Unchanged keeps your video setting", "Decreased", "Unchanged", "Decreased", "Minimal")
+   public final ClientSupport572 J = this.addSetting(new ClientSupport572("Block Color", "Terrain color for Single Color Blocks", -4932926));
+   public final ChoiceSetting A = this.addSetting(
+      new ChoiceSetting("Particles", "Caps Minecraft's particle setting; Unchanged keeps your video setting", "Decreased", "Unchanged", "Decreased", "Minimal")
    );
-   public final li M = this.addSetting(
-      new li("Client Effects", "Caps BlackList effect detail and glow; Unchanged keeps your Render quality choices", "Low", "Unchanged", "Low", "Off")
+   public final ChoiceSetting M = this.addSetting(
+      new ChoiceSetting("Client Effects", "Caps BlackList effect detail and glow; Unchanged keeps your Render quality choices", "Low", "Unchanged", "Low", "Off")
    );
-   public final l3 b = this.addSetting(new l3("Hide Clouds", "Skips cloud rendering", true));
-   public final lo R = this.addSetting(new lo("Entity Distance", "Share of your entity render distance; 100 keeps it", 100.0, 25.0, 100.0, 5.0));
+   public final BooleanSetting b = this.addSetting(new BooleanSetting("Hide Clouds", "Skips cloud rendering", true));
+   public final NumericSetting R = this.addSetting(new NumericSetting("Entity Distance", "Share of your entity render distance; 100 keeps it", 100.0, 25.0, 100.0, 5.0));
 
    public PerformanceModule() {
       super(
@@ -60,7 +60,7 @@ public final class PerformanceModule extends Module {
       this.g.a(var1 -> this.b());
       this.u.a(var1 -> this.b());
 
-      for (lb var2 : this.O()) {
+      for (Setting var2 : this.O()) {
          if (var2 != this.d) {
             var2.O(this.d::getValue);
          }
@@ -69,27 +69,27 @@ public final class PerformanceModule extends Module {
       }
 
       this.J.O(() -> this.d.getValue() && this.N.getValue());
-      t_.k = PerformanceModule::t;
+      RenderPipelineSupport686.k = PerformanceModule::t;
    }
 
-   public List<lb<?>> Z() {
+   public List<Setting<?>> Z() {
       return List.of(this.S, this.g, this.u);
    }
 
-   public List<lb<?>> O() {
+   public List<Setting<?>> O() {
       return List.of(this.d, this.N, this.J, this.A, this.M, this.b, this.R);
    }
 
-   public List<lb<?>> m$asList() {
-      li var1 = new li("Bloom", "Glow quality for effects that request bloom", t_.O.name(), "Off", "Low", "Medium", "High", "Ultra");
-      var1.a(var0 -> t_.O = t_.t.valueOf(var0));
-      li var2 = new li("Blur", "Blur quality behind the ClickGUI window and HUD panels", t_.r.name(), "Off", "Low", "Medium", "High", "Ultra");
-      var2.a(var0 -> t_.r = t_.t.valueOf(var0));
-      t_.t var3 = b0.M();
-      li var4 = new li(
+   public List<Setting<?>> m$asList() {
+      ChoiceSetting var1 = new ChoiceSetting("Bloom", "Glow quality for effects that request bloom", RenderPipelineSupport686.O.name(), "Off", "Low", "Medium", "High", "Ultra");
+      var1.a(var0 -> RenderPipelineSupport686.O = RenderPipelineSupport686.t.valueOf(var0));
+      ChoiceSetting var2 = new ChoiceSetting("Blur", "Blur quality behind the ClickGUI window and HUD panels", RenderPipelineSupport686.r.name(), "Off", "Low", "Medium", "High", "Ultra");
+      var2.a(var0 -> RenderPipelineSupport686.r = RenderPipelineSupport686.t.valueOf(var0));
+      RenderPipelineSupport686.t var3 = ClientSupport244.M();
+      ChoiceSetting var4 = new ChoiceSetting(
          "Effects",
          "Particle detail, glow and refraction for trails and weather",
-         var3 == t_.t.Q ? "Balanced" : var3.name(),
+         var3 == RenderPipelineSupport686.t.Q ? "Balanced" : var3.name(),
          "Off",
          "Low",
          "Balanced",
@@ -97,16 +97,16 @@ public final class PerformanceModule extends Module {
          "Ultra"
       );
       var4.a(var1x -> {
-         qk var2x = BlackListClient.b().e();
-         t_.t var3x = var1x.equals("Balanced") ? t_.t.Q : t_.t.valueOf(var1x);
+         JsonConfigurationSupport624 var2x = BlackListClient.b().e();
+         RenderPipelineSupport686.t var3x = var1x.equals("Balanced") ? RenderPipelineSupport686.t.Q : RenderPipelineSupport686.t.valueOf(var1x);
          if (!var2x.I(var3x)) {
-            t_.t var4x = var2x.F().Z;
-            var4.setValue(var4x == t_.t.Q ? "Balanced" : var4x.name());
+            RenderPipelineSupport686.t var4x = var2x.F().Z;
+            var4.setValue(var4x == RenderPipelineSupport686.t.Q ? "Balanced" : var4x.name());
          }
       });
-      l3 var5 = new l3("Soft particles", "Fade glow and smoke where they meet solid surfaces", lj.B);
+      BooleanSetting var5 = new BooleanSetting("Soft particles", "Fade glow and smoke where they meet solid surfaces", RenderPipelineSupport540.B);
       var5.a(var1x -> {
-         qk var2x = BlackListClient.b().e();
+         JsonConfigurationSupport624 var2x = BlackListClient.b().e();
          if (!var2x.p(var1x)) {
             var5.setValue(var2x.F().l);
          }
@@ -180,11 +180,11 @@ public final class PerformanceModule extends Module {
       }
    }
 
-   public static t_.t t() {
+   public static RenderPipelineSupport686.t t() {
       if (G != null && G.isEnabled()) {
          PerformanceModule var0 = m$asPerformanceModule();
          if (var0 != null && !var0.M.G("Unchanged")) {
-            return var0.M.G("Off") ? t_.t.A : t_.t.Y;
+            return var0.M.G("Off") ? RenderPipelineSupport686.t.A : RenderPipelineSupport686.t.Y;
          } else {
             return null;
          }
@@ -209,9 +209,9 @@ public final class PerformanceModule extends Module {
    }
 
    private void p() {
-      q8.G("Performance", "Chunk updates={}; recording FPS limit={}", this.S.getValue(), this.g.getValue() ? this.u.getValue().intValue() : "off");
+      ClientLog.G("Performance", "Chunk updates={}; recording FPS limit={}", this.S.getValue(), this.g.getValue() ? this.u.getValue().intValue() : "off");
       if (this.d.getValue()) {
-         q8.G(
+         ClientLog.G(
             "Performance",
             "Aggressive: single color={} ({}), particles={}, client effects={}, clouds={}, entity distance={}%",
             this.N.getValue(),
@@ -231,6 +231,6 @@ public final class PerformanceModule extends Module {
 
    @Override
    public void onDisable() {
-      q8.G("Performance", "Native render policy released; video preferences retained");
+      ClientLog.G("Performance", "Native render policy released; video preferences retained");
    }
 }

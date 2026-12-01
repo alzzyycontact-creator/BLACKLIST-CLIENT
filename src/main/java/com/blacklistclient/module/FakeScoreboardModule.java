@@ -23,17 +23,17 @@ public final class FakeScoreboardModule extends Module {
    private static final String j = "blacklistclient_fakesb";
    private static final String f = "blacklistclient_sb_";
    private static final String N = "blacklistclient";
-   private final aj g = this.addSetting(A("Title", "Sidebar heading"));
-   private final l3 l = this.addSetting(new l3("Money", "Show the money row", true));
-   private final aj b = this.addSetting(A("Money Amount", "Money text; numbers like 1500 or 2.5m are shortened"));
-   private final l3 X = this.addSetting(new l3("Shards", "Show the shards row", true));
-   private final aj s = this.addSetting(A("Shards Amount", "Shards text"));
-   private final l3 W = this.addSetting(new l3("Kills", "Show the kills row", true));
-   private final aj M = this.addSetting(A("Kills Amount", "Kills text"));
-   private final l3 d = this.addSetting(new l3("Deaths", "Show the deaths row", true));
-   private final aj y = this.addSetting(A("Deaths Amount", "Deaths text"));
-   private final l3 S = this.addSetting(new l3("Playtime", "Show the playtime row", true));
-   private final aj q = this.addSetting(A("Playtime Amount", "Playtime text"));
+   private final ClientSupport562 g = this.addSetting(A("Title", "Sidebar heading"));
+   private final BooleanSetting l = this.addSetting(new BooleanSetting("Money", "Show the money row", true));
+   private final ClientSupport562 b = this.addSetting(A("Money Amount", "Money text; numbers like 1500 or 2.5m are shortened"));
+   private final BooleanSetting X = this.addSetting(new BooleanSetting("Shards", "Show the shards row", true));
+   private final ClientSupport562 s = this.addSetting(A("Shards Amount", "Shards text"));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("Kills", "Show the kills row", true));
+   private final ClientSupport562 M = this.addSetting(A("Kills Amount", "Kills text"));
+   private final BooleanSetting d = this.addSetting(new BooleanSetting("Deaths", "Show the deaths row", true));
+   private final ClientSupport562 y = this.addSetting(A("Deaths Amount", "Deaths text"));
+   private final BooleanSetting S = this.addSetting(new BooleanSetting("Playtime", "Show the playtime row", true));
+   private final ClientSupport562 q = this.addSetting(A("Playtime Amount", "Playtime text"));
    private final List<String> z = new ArrayList<>();
    private class_266 H;
    private long T;
@@ -47,13 +47,13 @@ public final class FakeScoreboardModule extends Module {
       this.q.O(this.S::getValue);
    }
 
-   private static aj A(String var0, String var1) {
-      return new aj(var0, var1, "blacklistclient").A("Text");
+   private static ClientSupport562 A(String var0, String var1) {
+      return new ClientSupport562(var0, var1, "blacklistclient").A("Text");
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.E);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.E);
    }
 
    @Override

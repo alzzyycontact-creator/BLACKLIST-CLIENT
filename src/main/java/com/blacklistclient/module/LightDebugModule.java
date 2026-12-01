@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.e4;
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientData314;
+import com.blacklistclient.ClientLog;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -21,13 +21,13 @@ import net.minecraft.class_638;
 import net.minecraft.class_2338.class_2339;
 
 public final class LightDebugModule extends Module {
-   private final lo W = this.addSetting(new lo("Max Y", "Highest layer to inspect, starting at Y -64", -50.0, -64.0, 16.0, 1.0));
-   private final lo J = this.addSetting(new lo("Chunk Radius", "Loaded square radius around your current chunk", 8.0, 1.0, 12.0, 1.0));
-   private final lo h = this.addSetting(new lo("Alpha", "Opacity of light-strength colored block volumes", 160.0, 0.0, 255.0, 1.0));
-   private final lo G = this.addSetting(
-      new lo("Render Limit", "Nearest chunk light runs drawn per frame; all scan data is retained", 16384.0, 1024.0, 65536.0, 1024.0)
+   private final NumericSetting W = this.addSetting(new NumericSetting("Max Y", "Highest layer to inspect, starting at Y -64", -50.0, -64.0, 16.0, 1.0));
+   private final NumericSetting J = this.addSetting(new NumericSetting("Chunk Radius", "Loaded square radius around your current chunk", 8.0, 1.0, 12.0, 1.0));
+   private final NumericSetting h = this.addSetting(new NumericSetting("Alpha", "Opacity of light-strength colored block volumes", 160.0, 0.0, 255.0, 1.0));
+   private final NumericSetting G = this.addSetting(
+      new NumericSetting("Render Limit", "Nearest chunk light runs drawn per frame; all scan data is retained", 16384.0, 1024.0, 65536.0, 1024.0)
    );
-   private final Map<Long, List<e4.n>> n = new HashMap<>();
+   private final Map<Long, List<ClientData314.n>> n = new HashMap<>();
    private List<LightDebugModule.Type_m> f = List.of();
    private class_638 k;
    private class_1923 U;
@@ -55,11 +55,11 @@ public final class LightDebugModule extends Module {
       });
    }
 
-   public List<lb<?>> b() {
+   public List<Setting<?>> b() {
       return List.of(this.W, this.J);
    }
 
-   public List<lb<?>> V() {
+   public List<Setting<?>> V() {
       return List.of(this.h, this.G);
    }
 
@@ -77,12 +77,12 @@ public final class LightDebugModule extends Module {
    public void onEnable() {
       this.M();
       this.k = getMc().field_1687;
-      q8.G("BaseFinding", "Light Debug active: block light above sky, Y -64..{}, radius {}", this.W.getValue(), this.J.getValue());
+      ClientLog.G("BaseFinding", "Light Debug active: block light above sky, Y -64..{}, radius {}", this.W.getValue(), this.J.getValue());
    }
 
    @Override
    public void onDisable() {
-      q8.v("BaseFinding", "Light Debug cleanup: {} lit chunks", this.n.size());
+      ClientLog.v("BaseFinding", "Light Debug cleanup: {} lit chunks", this.n.size());
       this.M();
       this.k = null;
    }
@@ -177,7 +177,7 @@ public final class LightDebugModule extends Module {
                while (this.m < var5) {
                   this.A.method_10103(var4.method_8326() + (this.m & 15), this.b + (this.m >> 8), var4.method_8328() + (this.m >> 4 & 15));
                   int var6 = this.k.method_8314(class_1944.field_9282, this.A);
-                  if (var6 > 0 && e4.I(var6, this.k.method_8314(class_1944.field_9284, this.A))) {
+                  if (var6 > 0 && ClientData314.I(var6, this.k.method_8314(class_1944.field_9284, this.A))) {
                      this.B[this.m] = (byte)var6;
                   }
 
@@ -185,7 +185,7 @@ public final class LightDebugModule extends Module {
                }
 
                if (this.m == this.B.length) {
-                  List<com.blacklistclient.e4.n> var15 = e4.o(this.B, var4.field_9181, var4.field_9180, this.b);
+                  List<com.blacklistclient.ClientData314.n> var15 = ClientData314.o(this.B, var4.field_9181, var4.field_9180, this.b);
                   if (var15.isEmpty()) {
                      this.n.remove(var4.method_8324());
                   } else {
@@ -219,7 +219,7 @@ public final class LightDebugModule extends Module {
       if (this.U == null) {
          this.f = List.of();
       } else {
-         this.f = this.n.entrySet().stream().sorted(Comparator.<Entry<Long, List<e4.n>>>comparingDouble(var1 -> {
+         this.f = this.n.entrySet().stream().sorted(Comparator.<Entry<Long, List<ClientData314.n>>>comparingDouble(var1 -> {
             class_1923 var2 = new class_1923(var1.getKey());
             double var3 = (double)var2.field_9181 - this.U.field_9181;
             double var5 = (double)var2.field_9180 - this.U.field_9180;
@@ -237,12 +237,12 @@ public final class LightDebugModule extends Module {
             for (LightDebugModule.Type_m var4 : this.f) {
                class_1923 var5 = new class_1923(var4.key());
                if (this.k.method_2935().method_21730(var5.field_9181, var5.field_9180) != null) {
-                  for (e4.n var7 : var4.runs()) {
+                  for (ClientData314.n var7 : var4.runs()) {
                      if (var1++ >= var2) {
                         return;
                      }
 
-                     int var8 = e4.F(var7.light(), this.h.getValue().intValue());
+                     int var8 = ClientData314.F(var7.light(), this.h.getValue().intValue());
                      class_12180.method_75541(
                            new class_238(var7.x(), var7.y(), var7.z(), var7.x() + var7.length(), var7.y() + 1, var7.z() + 1), class_12179.method_75539(var8)
                         )
@@ -251,7 +251,7 @@ public final class LightDebugModule extends Module {
                }
             }
          } catch (RuntimeException var9) {
-            q8.O("BaseFinding", "Light Debug render failed; scan continues", var9);
+            ClientLog.O("BaseFinding", "Light Debug render failed; scan continues", var9);
          }
       }
    }
@@ -261,6 +261,6 @@ public final class LightDebugModule extends Module {
       return this.f.size() + " lit chunks";
    }
 
-   private record Type_m(long key, List<e4.n> runs) {
+   private record Type_m(long key, List<ClientData314.n> runs) {
    }
 }

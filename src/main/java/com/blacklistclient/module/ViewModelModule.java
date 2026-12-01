@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.em;
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientSupport333;
+import com.blacklistclient.ClientLog;
 import java.util.List;
 import net.minecraft.class_1268;
 import net.minecraft.class_4587;
@@ -13,7 +13,7 @@ public final class ViewModelModule extends Module {
    private static final int f = 2;
    private final ViewModelModule.j u = this.X("Main", "main hand");
    private final ViewModelModule.j D = this.X("Off", "offhand");
-   private final lo k = this.r("Swing Speed", "Speed", "How fast your hits animate. 1 is normal, lower is slower, higher is faster", 1.0, 0.25, 3.0, 0.25);
+   private final NumericSetting k = this.r("Swing Speed", "Speed", "How fast your hits animate. 1 is normal, lower is slower, higher is faster", 1.0, 0.25, 3.0, 0.25);
    private static ViewModelModule Z;
 
    public ViewModelModule() {
@@ -25,15 +25,15 @@ public final class ViewModelModule extends Module {
       return Z;
    }
 
-   public List<lb<?>> x() {
+   public List<Setting<?>> x() {
       return List.of(this.k);
    }
 
-   public List<lb<?>> E() {
+   public List<Setting<?>> E() {
       return this.u.settings();
    }
 
-   public List<lb<?>> a() {
+   public List<Setting<?>> a() {
       return this.D.settings();
    }
 
@@ -61,9 +61,9 @@ public final class ViewModelModule extends Module {
       if (this.isEnabled()) {
          ViewModelModule.j var4 = this.E(var2);
          float var5 = var3 ? -1.0F : 1.0F;
-         em.W(var1, class_7833.field_40714.rotationDegrees(var4.pitch().getValue().floatValue()));
-         em.W(var1, class_7833.field_40716.rotationDegrees(var5 * var4.yaw().getValue().floatValue()));
-         em.W(var1, class_7833.field_40718.rotationDegrees(var5 * var4.roll().getValue().floatValue()));
+         ClientSupport333.W(var1, class_7833.field_40714.rotationDegrees(var4.pitch().getValue().floatValue()));
+         ClientSupport333.W(var1, class_7833.field_40716.rotationDegrees(var5 * var4.yaw().getValue().floatValue()));
+         ClientSupport333.W(var1, class_7833.field_40718.rotationDegrees(var5 * var4.roll().getValue().floatValue()));
          float var6 = var4.scale().getValue().floatValue();
          var1.method_22905(var6, var6, var6);
       }
@@ -105,19 +105,19 @@ public final class ViewModelModule extends Module {
    public void x(class_1268 var1) {
       ViewModelModule.j var2 = this.E(var1);
 
-      for (lo var4 : List.of(var2.scale(), var2.x(), var2.y(), var2.z())) {
+      for (NumericSetting var4 : List.of(var2.scale(), var2.x(), var2.y(), var2.z())) {
          var4.T();
       }
    }
 
    @Override
    public void onEnable() {
-      q8.G("ViewModel", "Active: main {}x, offhand {}x, swing speed {}x", this.u.scale().getValue(), this.D.scale().getValue(), this.k.getValue());
+      ClientLog.G("ViewModel", "Active: main {}x, offhand {}x, swing speed {}x", this.u.scale().getValue(), this.D.scale().getValue(), this.k.getValue());
    }
 
    @Override
    public void onDisable() {
-      q8.G("ViewModel", "Hands returned to vanilla placement");
+      ClientLog.G("ViewModel", "Hands returned to vanilla placement");
    }
 
    private ViewModelModule.j X(String var1, String var2) {
@@ -132,14 +132,14 @@ public final class ViewModelModule extends Module {
       );
    }
 
-   private lo r(String var1, String var2, String var3, double var4, double var6, double var8, double var10) {
-      lo var12 = this.addSetting(new lo(var1, var3, var4, var6, var8, var10));
+   private NumericSetting r(String var1, String var2, String var3, double var4, double var6, double var8, double var10) {
+      NumericSetting var12 = this.addSetting(new NumericSetting(var1, var3, var4, var6, var8, var10));
       var12.M(var2);
       return var12;
    }
 
-   private record j(lo scale, lo x, lo y, lo z, lo pitch, lo yaw, lo roll) {
-      List<lb<?>> settings() {
+   private record j(NumericSetting scale, NumericSetting x, NumericSetting y, NumericSetting z, NumericSetting pitch, NumericSetting yaw, NumericSetting roll) {
+      List<Setting<?>> settings() {
          return List.of(this.scale, this.x, this.y, this.z, this.pitch, this.yaw, this.roll);
       }
    }

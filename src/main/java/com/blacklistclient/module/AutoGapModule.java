@@ -1,14 +1,14 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.b_;
-import com.blacklistclient.wv;
+import com.blacklistclient.ClientContract250;
+import com.blacklistclient.MinecraftClientSupport782;
 import net.minecraft.class_1792;
 import net.minecraft.class_1802;
 
 public class AutoGapModule extends Module {
-   private final lo S = this.addSetting(new lo("Health", "Eat below this HP", 14.0, 2.0, 20.0, 1.0));
-   private final l3 r = this.addSetting(new l3("Golden Apple", "Use golden apples", true));
-   private final l3 o = this.addSetting(new l3("Enchanted", "Use enchanted golden apples", true));
+   private final NumericSetting S = this.addSetting(new NumericSetting("Health", "Eat below this HP", 14.0, 2.0, 20.0, 1.0));
+   private final BooleanSetting r = this.addSetting(new BooleanSetting("Golden Apple", "Use golden apples", true));
+   private final BooleanSetting o = this.addSetting(new BooleanSetting("Enchanted", "Use enchanted golden apples", true));
 
    public AutoGapModule() {
       super("AutoGap", "Automatically eat golden apples", Category.PLAYER, -1);
@@ -40,8 +40,8 @@ public class AutoGapModule extends Module {
                }
             }
 
-            wv.D(
-               b_.s.t,
+            MinecraftClientSupport782.D(
+               ClientContract250.s.t,
                var1,
                var1x -> this.r.getValue() && var1x.method_31574(class_1802.field_8463) || this.o.getValue() && var1x.method_31574(class_1802.field_8367)
             );
@@ -54,7 +54,7 @@ public class AutoGapModule extends Module {
 
    @Override
    public void onDisable() {
-      wv.P(b_.s.t);
+      MinecraftClientSupport782.P(ClientContract250.s.t);
    }
 
    private int t(class_1792 var1) {

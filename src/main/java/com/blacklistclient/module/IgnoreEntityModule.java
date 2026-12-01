@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1747;
@@ -43,16 +43,16 @@ public final class IgnoreEntityModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.v("IgnoreEntity", "Placement entity pick filter active");
+      ClientLog.v("IgnoreEntity", "Placement entity pick filter active");
    }
 
    @Override
    public void onDisable() {
-      q8.v("IgnoreEntity", "Placement entity pick filter released");
+      ClientLog.v("IgnoreEntity", "Placement entity pick filter released");
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 }

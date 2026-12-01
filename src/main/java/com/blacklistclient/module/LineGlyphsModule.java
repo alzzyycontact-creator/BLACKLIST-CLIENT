@@ -1,11 +1,11 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cw;
-import com.blacklistclient.ei;
-import com.blacklistclient.ez;
-import com.blacklistclient.jq;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
+import com.blacklistclient.RenderSystemSupport304;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.RenderPipelineSupport508;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
 import java.util.ArrayList;
 import java.util.Random;
 import net.minecraft.class_12075;
@@ -14,9 +14,9 @@ import net.minecraft.class_4587;
 
 public final class LineGlyphsModule extends Module {
    private static LineGlyphsModule l;
-   private final lo H = this.addSetting(new lo("Count", "Active line glyphs", 70.0, 10.0, 200.0, 5.0));
-   private final l3 A = this.addSetting(new l3("Slow Speed", "Slow the segment growth", false));
-   private final li K = this.addSetting(new li("Color", "Glyph palette", "Theme", "Theme", "Rainbow", "Single"));
+   private final NumericSetting H = this.addSetting(new NumericSetting("Count", "Active line glyphs", 70.0, 10.0, 200.0, 5.0));
+   private final BooleanSetting A = this.addSetting(new BooleanSetting("Slow Speed", "Slow the segment growth", false));
+   private final ChoiceSetting K = this.addSetting(new ChoiceSetting("Color", "Glyph palette", "Theme", "Theme", "Rainbow", "Single"));
    private final ArrayList<LineGlyphsModule.v> S = new ArrayList<>();
    private final Random b = new Random(40506L);
    private Object t;
@@ -41,7 +41,7 @@ public final class LineGlyphsModule extends Module {
    @Override
    public void onEnable() {
       this.s();
-      q8.G("LineGlyphs", "Enabled; bounded world-fixed glyphs, count={}", this.H.getValue());
+      ClientLog.G("LineGlyphs", "Enabled; bounded world-fixed glyphs, count={}", this.H.getValue());
    }
 
    @Override
@@ -75,7 +75,7 @@ public final class LineGlyphsModule extends Module {
          this.t = getMc().field_1687;
          this.W = this.getPlayer();
          this.X = var1;
-         double var2 = qo.K();
+         double var2 = ClientSupport628.K();
          this.S.removeIf(var2x -> var2x.R(var2));
          int var4 = this.H.getValue().intValue();
 
@@ -134,14 +134,14 @@ public final class LineGlyphsModule extends Module {
    private class_243 j(LineGlyphsModule.v var1, int var2) {
       class_243 var3 = var1.Y.get(var2);
       return var2 == var1.Y.size() - 1
-         ? var1.Y.get(var2 - 1).method_35590(var3, Math.clamp(1.0 - (var1.F - qo.C() * (this.A.getValue() ? 1 : 2)) / Math.max(1.0, var1.p), 0.0, 1.0))
+         ? var1.Y.get(var2 - 1).method_35590(var3, Math.clamp(1.0 - (var1.F - ClientSupport628.C() * (this.A.getValue() ? 1 : 2)) / Math.max(1.0, var1.p), 0.0, 1.0))
          : var3;
    }
 
-   public void d(class_4587 var1, cw var2, class_12075 var3, double var4, boolean var6) {
+   public void d(class_4587 var1, RenderSystemSupport304 var2, class_12075 var3, double var4, boolean var6) {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.t == getMc().field_1687) {
-            jq var7 = new jq(var1, var2, var3);
+            RenderPipelineSupport508 var7 = new RenderPipelineSupport508(var1, var2, var3);
             int var8 = 0;
 
             for (LineGlyphsModule.v var10 : this.S) {
@@ -154,12 +154,12 @@ public final class LineGlyphsModule extends Module {
                   int var18 = this.k(var8 + var15 * 180, var4, var11 * (0.25 + (var15 - 1.0) / var10.Y.size() / 1.75));
                   int var19 = this.k(var8 + (var15 + 1) * 180, var4, var11 * (0.25 + (double)var15 / var10.Y.size() / 1.75));
                   if (!var6) {
-                     var7.n(var16, var17, var13 * 3.0, ei.R(var18, 0.35), ei.R(var19, 0.35));
+                     var7.n(var16, var17, var13 * 3.0, AwtGeometrySupport329.R(var18, 0.35), AwtGeometrySupport329.R(var19, 0.35));
                   }
 
                   var7.n(var16, var17, var13, var18, var19);
-                  int var20 = ei.W(var18, var18 & 0xFF000000 | 16777215, 0.28);
-                  int var21 = ei.W(var19, var19 & 0xFF000000 | 16777215, var15 == var10.Y.size() - 1 ? 0.6 : 0.35);
+                  int var20 = AwtGeometrySupport329.W(var18, var18 & 0xFF000000 | 16777215, 0.28);
+                  int var21 = AwtGeometrySupport329.W(var19, var19 & 0xFF000000 | 16777215, var15 == var10.Y.size() - 1 ? 0.6 : 0.35);
                   var7.n(var16, var17, var13 * 0.42, var20, var21);
                }
 
@@ -171,9 +171,9 @@ public final class LineGlyphsModule extends Module {
 
    private int k(int var1, double var2, double var4) {
       int var6 = this.K.G("Rainbow")
-         ? ei.X((float)((var2 * 0.1 + var1 / 360.0) % 1.0), 1.0F, 1.0F)
-         : (this.K.G("Single") ? ez.a : ei.W(ez.a, ez.f, 0.5 + 0.5 * Math.sin(var2 * 2.0 + var1 * 0.02)));
-      return ei.D(var6, var4);
+         ? AwtGeometrySupport329.X((float)((var2 * 0.1 + var1 / 360.0) % 1.0), 1.0F, 1.0F)
+         : (this.K.G("Single") ? ClientData346.a : AwtGeometrySupport329.W(ClientData346.a, ClientData346.f, 0.5 + 0.5 * Math.sin(var2 * 2.0 + var1 * 0.02)));
+      return AwtGeometrySupport329.D(var6, var4);
    }
 
    private static final class v {

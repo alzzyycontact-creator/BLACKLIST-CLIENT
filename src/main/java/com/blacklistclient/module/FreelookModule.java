@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.s5;
-import com.blacklistclient.wp;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport647;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Set;
 import net.minecraft.class_310;
 
 public class FreelookModule extends Module {
-   private final lo z = this.addSetting(new lo("Distance", "Camera distance", 4.0, 1.0, 10.0, 0.5));
-   private final li p = this.addSetting(new li("Activation", "Toggle the module key or keep it held to look around", "Toggle", "Toggle", "Hold"));
+   private final NumericSetting z = this.addSetting(new NumericSetting("Distance", "Camera distance", 4.0, 1.0, 10.0, 0.5));
+   private final ChoiceSetting p = this.addSetting(new ChoiceSetting("Activation", "Toggle the module key or keep it held to look around", "Toggle", "Toggle", "Hold"));
    private static FreelookModule s;
    private boolean c;
 
@@ -19,8 +19,8 @@ public class FreelookModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 
    public FreelookModule() {
@@ -39,7 +39,7 @@ public class FreelookModule extends Module {
 
    private boolean X() {
       int var1 = this.getKeyBind();
-      return s5.A(var1) && s5.m(getMc().method_22683().method_4490(), var1);
+      return ClientSupport647.A(var1) && ClientSupport647.m(getMc().method_22683().method_4490(), var1);
    }
 
    public static boolean r(boolean var0, boolean var1, boolean var2, boolean var3) {
@@ -90,7 +90,7 @@ public class FreelookModule extends Module {
          int var3 = var2 != 0 && var1.field_1755 == null && var1.method_18506() == null && var1.method_1569() ? 0 : 1;
          if (!r(((var2) != 0), ((var3) != 0), true, var3 == 0 && var0.X())) {
             var0.setEnabled(false);
-            q8.v("Freelook", "Hold ended by release, screen, focus or world change; camera returned");
+            ClientLog.v("Freelook", "Hold ended by release, screen, focus or world change; camera returned");
          }
       }
    }
@@ -107,13 +107,13 @@ public class FreelookModule extends Module {
    @Override
    public void onEnable() {
       this.Z();
-      q8.v("Freelook", "Camera passes through blocks at the selected orbit distance; activation={}", this.p.getValue());
+      ClientLog.v("Freelook", "Camera passes through blocks at the selected orbit distance; activation={}", this.p.getValue());
    }
 
    @Override
    public void onDisable() {
       this.c = false;
-      wp.k(wp.z.x);
+      VectorGeometrySupport776.k(VectorGeometrySupport776.z.x);
    }
 
    @Override
@@ -125,21 +125,21 @@ public class FreelookModule extends Module {
    }
 
    private void Z() {
-      if (!j.F("Freecam")) {
-         wp.S(wp.z.x);
+      if (!VectorGeometrySupport480.F("Freecam")) {
+         VectorGeometrySupport776.S(VectorGeometrySupport776.z.x);
       }
    }
 
    public static boolean l() {
-      return s != null && s.isEnabled() ? wp.o$aswp_z() == wp.z.x : false;
+      return s != null && s.isEnabled() ? VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.x : false;
    }
 
    public static float O() {
-      return wp.g();
+      return VectorGeometrySupport776.g();
    }
 
    public static float G() {
-      return wp.J();
+      return VectorGeometrySupport776.J();
    }
 
    public static float f() {

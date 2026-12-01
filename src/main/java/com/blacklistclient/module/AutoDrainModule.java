@@ -1,14 +1,14 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q226fb0b431f37244;
-import com.blacklist.obf.q4031f93fe72647cb.qf65e76ba6afee893;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.fs;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.ClientInteractionManagerAccessor025;
+import com.blacklist.obf.q4031f93fe72647cb.MinecraftClientAccessor207;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -39,11 +39,11 @@ public final class AutoDrainModule extends Module {
    private static final double v = 0.4;
    private static final int o = 512;
    private static final Map<class_2338, Long> u = new HashMap<>();
-   private final lo U = this.addSetting(new lo("Range", "Furthest water to scoop, capped by your reach", 4.5, 2.0, 6.0, 0.5));
-   private final lo Q = this.addSetting(new lo("Delay", "Ticks to wait between scoops", 2.0, 0.0, 20.0, 1.0));
-   private final l3 N = this.addSetting(new l3("Waterlogged", "Also drain water inside stairs, slabs and other waterlogged blocks", false));
-   private final l3 g = this.addSetting(new l3("Ignore My Water", "Leave water you emptied yourself in the last two minutes", true));
-   private final fs T = new fs(this);
+   private final NumericSetting U = this.addSetting(new NumericSetting("Range", "Furthest water to scoop, capped by your reach", 4.5, 2.0, 6.0, 0.5));
+   private final NumericSetting Q = this.addSetting(new NumericSetting("Delay", "Ticks to wait between scoops", 2.0, 0.0, 20.0, 1.0));
+   private final BooleanSetting N = this.addSetting(new BooleanSetting("Waterlogged", "Also drain water inside stairs, slabs and other waterlogged blocks", false));
+   private final BooleanSetting g = this.addSetting(new BooleanSetting("Ignore My Water", "Leave water you emptied yourself in the last two minutes", true));
+   private final MinecraftClientSupport376 T = new MinecraftClientSupport376(this);
    private final Map<class_2338, int[]> S = new HashMap<>();
    private final Map<class_2338, Long> y = new HashMap<>();
    private class_746 O;
@@ -98,8 +98,8 @@ public final class AutoDrainModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -113,7 +113,7 @@ public final class AutoDrainModule extends Module {
       this.O = mc.field_1724;
       this.P = mc.field_1687;
       this.I = "Ready";
-      q8.G(
+      ClientLog.G(
          "AutoDrain",
          "Enabled; range {}, delay {} ticks, waterlogged={}, ignore own={}",
          this.U.getValue(),
@@ -137,7 +137,7 @@ public final class AutoDrainModule extends Module {
    }
 
    private void C() {
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       this.x = false;
       this.l = null;
       this.j = null;
@@ -148,8 +148,8 @@ public final class AutoDrainModule extends Module {
    }
 
    private boolean p() {
-      wp.z var1 = wp.o$aswp_z();
-      return !cr.f() || mc.field_1755 != null || var1 != wp.z.D;
+      VectorGeometrySupport776.z var1 = VectorGeometrySupport776.o$aswp_z();
+      return !BooleanControlSupport299.f() || mc.field_1755 != null || var1 != VectorGeometrySupport776.z.D;
    }
 
    @Override
@@ -174,7 +174,7 @@ public final class AutoDrainModule extends Module {
                int var4 = this.M;
                this.M = var4 - var5;
             } else {
-               int var1 = fk.T(class_1802.field_8550, true);
+               int var1 = BooleanControlSupport368.T(class_1802.field_8550, true);
                byte var7 = -1;
                int var6 = var1;
                int var10000 = Integer.compare(var6, var7);
@@ -200,13 +200,13 @@ public final class AutoDrainModule extends Module {
                         this.V = 0;
                         this.c = this.O.method_36454();
                         this.G = this.O.method_36455();
-                        q8.v("AutoDrain", "Run started at {}", this.l);
+                        ClientLog.v("AutoDrain", "Run started at {}", this.l);
                      }
 
                      this.I = "Draining";
-                     float[] var3 = t9.X(this.O.method_33571(), this.j);
-                     t9.O(this, t9.v.w, var3[0], var3[1], 1.0);
-                     cr.y(this, this::s$asvoid, this::N);
+                     float[] var3 = VectorGeometrySupport685.X(this.O.method_33571(), this.j);
+                     VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.w, var3[0], var3[1], 1.0);
+                     BooleanControlSupport299.y(this, this::s$asvoid, this::N);
                   }
                }
             }
@@ -292,12 +292,12 @@ public final class AutoDrainModule extends Module {
    }
 
    private boolean r() {
-      int var1 = fk.T(class_1802.field_8550, true);
-      return var1 == -2 || var1 >= 0 && (var1 == this.O.method_31548().method_67532() || fs.o(this));
+      int var1 = BooleanControlSupport368.T(class_1802.field_8550, true);
+      return var1 == -2 || var1 >= 0 && (var1 == this.O.method_31548().method_67532() || MinecraftClientSupport376.o(this));
    }
 
    private class_1268 K() {
-      int var1 = fk.T(class_1802.field_8550, true);
+      int var1 = BooleanControlSupport368.T(class_1802.field_8550, true);
       if (var1 == -2) {
          return class_1268.field_5810;
       } else if (var1 < 0) {
@@ -316,20 +316,20 @@ public final class AutoDrainModule extends Module {
             this.M = this.Q.getValue().intValue();
             if (!var3) {
                this.I = "Scoop rejected";
-               q8.v("AutoDrain", "Scoop at {} rejected locally", var2);
+               ClientLog.v("AutoDrain", "Scoop at {} rejected locally", var2);
             } else {
-               w6.H(this.O, var1);
-               ((qf65e76ba6afee893)mc).blacklistUseDelay(4);
+               ClientSupport758.H(this.O, var1);
+               ((MinecraftClientAccessor207)mc).blacklistUseDelay(4);
                long var4 = System.currentTimeMillis();
                int[] var6 = this.S.computeIfAbsent(var2, var0 -> new int[1]);
                var6[0]++;
                this.y.put(var2, var4);
                this.V++;
                if (A(var6[0])) {
-                  q8.v("AutoDrain", "{} refills; skipped for {} s", var2, 60L);
+                  ClientLog.v("AutoDrain", "{} refills; skipped for {} s", var2, 60L);
                }
 
-               q8.v("AutoDrain", "Scooped {} ({} this run)", var2, this.V);
+               ClientLog.v("AutoDrain", "Scooped {} ({} this run)", var2, this.V);
             }
          }
       }
@@ -341,11 +341,11 @@ public final class AutoDrainModule extends Module {
          int var2 = this.O.method_31548().method_67532();
          this.T.o(mc, true);
          if (mc.field_1761 != null && var2 != this.O.method_31548().method_67532()) {
-            ((q226fb0b431f37244)mc.field_1761).blacklistSyncCarriedItem();
+            ((ClientInteractionManagerAccessor025)mc.field_1761).blacklistSyncCarriedItem();
          }
 
-         t9.O(this, t9.v.w, this.c, this.G, 1.0);
-         q8.v("AutoDrain", "Run ended after {} scoops: {}", this.V, var1);
+         VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.w, this.c, this.G, 1.0);
+         ClientLog.v("AutoDrain", "Run ended after {} scoops: {}", this.V, var1);
          this.x = false;
          this.l = null;
          this.j = null;

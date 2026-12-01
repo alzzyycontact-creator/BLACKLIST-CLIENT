@@ -1,13 +1,13 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.b9;
-import com.blacklistclient.c5;
-import com.blacklistclient.eg;
-import com.blacklistclient.ei;
-import com.blacklistclient.gu;
-import com.blacklistclient.l2;
-import com.blacklistclient.q8;
-import com.blacklistclient.wi;
+import com.blacklistclient.ClientSupport249;
+import com.blacklistclient.ClientSupport277;
+import com.blacklistclient.VectorGeometrySupport327;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.GuiDrawingSupport414;
+import com.blacklistclient.BooleanControlSupport522;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.BinaryBufferSupport771;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -64,38 +64,38 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class StorageESPModule extends Module {
-   private final l3 G = this.addSetting(new l3("Chests", "Highlight regular and trapped chests", true));
-   private final l3 P = this.addSetting(new l3("Ender Chests", "Highlight ender chests", true));
-   private final l3 j = this.addSetting(new l3("Shulkers", "Highlight shulker boxes", true));
-   private final l3 p = this.addSetting(new l3("Barrels", "Highlight barrels", false));
-   private final l3 x = this.addSetting(new l3("Spawners", "Highlight mob spawners", true));
-   private final l3 N = this.addSetting(new l3("Hoppers", "Highlight hoppers", false));
-   private final l3 s = this.addSetting(new l3("Furnaces", "Highlight furnaces", false));
-   private final l3 a = this.addSetting(new l3("Blast Furnaces", "Highlight blast furnaces", false));
-   private final l3 L = this.addSetting(new l3("Smokers", "Highlight smokers", false));
-   private final l3 q = this.addSetting(new l3("Dispensers", "Highlight dispensers", false));
-   private final l3 w = this.addSetting(new l3("Droppers", "Highlight droppers", false));
-   private final l3 C = this.addSetting(new l3("Crafters", "Highlight crafters", false));
-   private final l3 v = this.addSetting(new l3("Brewing Stands", "Highlight brewing stands", false));
-   private final l3 O = this.addSetting(new l3("Beehives", "Highlight beehives", false));
-   private final l3 Q = this.addSetting(new l3("Decorated Pots", "Highlight decorated pots", false));
-   private final l3 B = this.addSetting(new l3("Chiseled Bookshelves", "Highlight chiseled bookshelves", false));
-   private final l3 r = this.addSetting(new l3("Jukeboxes", "Highlight jukeboxes", false));
-   private final lo c = this.addSetting(new lo("Range", "Loaded storage scan radius", 64.0, 16.0, 128.0, 8.0));
-   private final lo Y = this.addSetting(new lo("Max Blocks", "Nearest storage blocks drawn", 256.0, 16.0, 512.0, 16.0));
-   private final li I = this.addSetting(new li("Mode", "Storage highlight style", "Filled", "Box", "Corners", "Filled"));
-   private final l3 y = this.addSetting(new l3("Labels", "Show storage names above highlighted blocks", true));
-   private final lo u = this.addSetting(new lo("Label Range", "Maximum name-tag distance, within the storage scan range", 128.0, 16.0, 128.0, 8.0));
-   private final lo E = this.addSetting(new lo("Max Labels", "Nearest storage name tags drawn", 64.0, 1.0, 128.0, 1.0));
-   private final lo J = this.addSetting(new lo("Label Scale", "Name-tag size on screen, the same at every distance", 1.0, 0.5, 2.0, 0.1));
-   private final l3 T = this.addSetting(new l3("Label Icons", "Show the block item beside each storage name", true));
-   private final l3 R = this.addSetting(new l3("Hide Overlaps", "Skip farther name tags that would cover nearer ones", true));
-   private final l3 U = this.addSetting(new l3("Boxes", "Draw storage highlight boxes", true));
-   private final l3 W = this.addSetting(new l3("Tracers", "Draw lines to selected storage blocks", false));
-   private final li f = this.addSetting(new li("Tracer Origin", "Start at the camera crosshair or player feet", "Crosshair", "Crosshair", "Feet"));
-   private final lo M = this.addSetting(new lo("Tracer Range", "Maximum line distance, within scan range", 64.0, 16.0, 128.0, 8.0));
-   private final lo h = this.addSetting(new lo("Max Tracers", "Nearest selected storage lines drawn", 64.0, 1.0, 128.0, 1.0));
-   private final l2 d;
+   private final BooleanSetting G = this.addSetting(new BooleanSetting("Chests", "Highlight regular and trapped chests", true));
+   private final BooleanSetting P = this.addSetting(new BooleanSetting("Ender Chests", "Highlight ender chests", true));
+   private final BooleanSetting j = this.addSetting(new BooleanSetting("Shulkers", "Highlight shulker boxes", true));
+   private final BooleanSetting p = this.addSetting(new BooleanSetting("Barrels", "Highlight barrels", false));
+   private final BooleanSetting x = this.addSetting(new BooleanSetting("Spawners", "Highlight mob spawners", true));
+   private final BooleanSetting N = this.addSetting(new BooleanSetting("Hoppers", "Highlight hoppers", false));
+   private final BooleanSetting s = this.addSetting(new BooleanSetting("Furnaces", "Highlight furnaces", false));
+   private final BooleanSetting a = this.addSetting(new BooleanSetting("Blast Furnaces", "Highlight blast furnaces", false));
+   private final BooleanSetting L = this.addSetting(new BooleanSetting("Smokers", "Highlight smokers", false));
+   private final BooleanSetting q = this.addSetting(new BooleanSetting("Dispensers", "Highlight dispensers", false));
+   private final BooleanSetting w = this.addSetting(new BooleanSetting("Droppers", "Highlight droppers", false));
+   private final BooleanSetting C = this.addSetting(new BooleanSetting("Crafters", "Highlight crafters", false));
+   private final BooleanSetting v = this.addSetting(new BooleanSetting("Brewing Stands", "Highlight brewing stands", false));
+   private final BooleanSetting O = this.addSetting(new BooleanSetting("Beehives", "Highlight beehives", false));
+   private final BooleanSetting Q = this.addSetting(new BooleanSetting("Decorated Pots", "Highlight decorated pots", false));
+   private final BooleanSetting B = this.addSetting(new BooleanSetting("Chiseled Bookshelves", "Highlight chiseled bookshelves", false));
+   private final BooleanSetting r = this.addSetting(new BooleanSetting("Jukeboxes", "Highlight jukeboxes", false));
+   private final NumericSetting c = this.addSetting(new NumericSetting("Range", "Loaded storage scan radius", 64.0, 16.0, 128.0, 8.0));
+   private final NumericSetting Y = this.addSetting(new NumericSetting("Max Blocks", "Nearest storage blocks drawn", 256.0, 16.0, 512.0, 16.0));
+   private final ChoiceSetting I = this.addSetting(new ChoiceSetting("Mode", "Storage highlight style", "Filled", "Box", "Corners", "Filled"));
+   private final BooleanSetting y = this.addSetting(new BooleanSetting("Labels", "Show storage names above highlighted blocks", true));
+   private final NumericSetting u = this.addSetting(new NumericSetting("Label Range", "Maximum name-tag distance, within the storage scan range", 128.0, 16.0, 128.0, 8.0));
+   private final NumericSetting E = this.addSetting(new NumericSetting("Max Labels", "Nearest storage name tags drawn", 64.0, 1.0, 128.0, 1.0));
+   private final NumericSetting J = this.addSetting(new NumericSetting("Label Scale", "Name-tag size on screen, the same at every distance", 1.0, 0.5, 2.0, 0.1));
+   private final BooleanSetting T = this.addSetting(new BooleanSetting("Label Icons", "Show the block item beside each storage name", true));
+   private final BooleanSetting R = this.addSetting(new BooleanSetting("Hide Overlaps", "Skip farther name tags that would cover nearer ones", true));
+   private final BooleanSetting U = this.addSetting(new BooleanSetting("Boxes", "Draw storage highlight boxes", true));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("Tracers", "Draw lines to selected storage blocks", false));
+   private final ChoiceSetting f = this.addSetting(new ChoiceSetting("Tracer Origin", "Start at the camera crosshair or player feet", "Crosshair", "Crosshair", "Feet"));
+   private final NumericSetting M = this.addSetting(new NumericSetting("Tracer Range", "Maximum line distance, within scan range", 64.0, 16.0, 128.0, 8.0));
+   private final NumericSetting h = this.addSetting(new NumericSetting("Max Tracers", "Nearest selected storage lines drawn", 64.0, 1.0, 128.0, 1.0));
+   private final BooleanControlSupport522 d;
    private final List<class_2586> g;
    private final Map<class_2248, class_1799> F;
    private class_638 D;
@@ -112,15 +112,15 @@ public class StorageESPModule extends Module {
    public StorageESPModule() {
       super("StorageESP", "Highlight storage blocks", Category.RENDER, -1);
       StorageESPModule var1 = this;
-      this.d = new l2(var1x -> var1.addSetting(var1x));
+      this.d = new BooleanControlSupport522(var1x -> var1.addSetting(var1x));
       this.g = new ArrayList<>();
       this.F = new HashMap<>();
 
-      for (lb var2 : List.of(this.u, this.E, this.J, this.T, this.R)) {
+      for (Setting var2 : List.of(this.u, this.E, this.J, this.T, this.R)) {
          var2.O(this.y::getValue);
       }
 
-      for (lb var6 : List.of(this.f, this.M, this.h)) {
+      for (Setting var6 : List.of(this.f, this.M, this.h)) {
          var6.O(this.W::getValue);
       }
 
@@ -133,8 +133,8 @@ public class StorageESPModule extends Module {
             () -> this.U.getValue() && this.I.G("Filled")
          );
 
-      for (lb var7 : this.X()) {
-         ((l3)var7).a(var1x -> this.I());
+      for (Setting var7 : this.X()) {
+         ((BooleanSetting)var7).a(var1x -> this.I());
       }
 
       this.c.a(var1x -> this.I());
@@ -152,42 +152,42 @@ public class StorageESPModule extends Module {
       this.t = 0;
       this.g.clear();
       this.D = null;
-      q8.v("ESP", "StorageESP enabled; received loaded storage only, tracers={}", this.W.getValue());
+      ClientLog.v("ESP", "StorageESP enabled; received loaded storage only, tracers={}", this.W.getValue());
    }
 
    @Override
    public void onDisable() {
-      q8.v("ESP", "StorageESP cleanup; discarded {} cached blocks", this.g.size());
+      ClientLog.v("ESP", "StorageESP cleanup; discarded {} cached blocks", this.g.size());
       this.g.clear();
       this.F.clear();
       this.D = null;
    }
 
-   public List<lb<?>> X() {
+   public List<Setting<?>> X() {
       return List.of(this.G, this.P, this.j, this.p, this.x, this.N, this.s, this.a, this.L, this.q, this.w, this.C, this.v, this.O, this.Q, this.B, this.r);
    }
 
-   public List<lb<?>> f() {
+   public List<Setting<?>> f() {
       return List.of(this.c, this.Y);
    }
 
-   public List<lb<?>> S() {
+   public List<Setting<?>> S() {
       return List.of(this.c, this.U, this.I, this.y, this.W, this.f);
    }
 
-   public List<lb<?>> V() {
+   public List<Setting<?>> V() {
       return List.of(this.Y, this.u, this.E, this.M, this.h);
    }
 
-   public List<lb<?>> k() {
+   public List<Setting<?>> k() {
       return List.of(this.W, this.f, this.M, this.h);
    }
 
-   public List<lb<?>> u() {
+   public List<Setting<?>> u() {
       return List.of(this.U, this.I);
    }
 
-   public List<lb<?>> b() {
+   public List<Setting<?>> b() {
       ArrayList var1 = new ArrayList<>(this.d.v());
       var1.addAll(this.d.P());
       var1.addAll(this.d.t$asList());
@@ -209,7 +209,7 @@ public class StorageESPModule extends Module {
       return var0.method_1031(var4.x * 0.5, var4.y * 0.5, var4.z * 0.5);
    }
 
-   public List<lb<?>> C() {
+   public List<Setting<?>> C() {
       return List.of(this.y, this.u, this.E, this.J, this.T, this.R);
    }
 
@@ -360,7 +360,7 @@ public class StorageESPModule extends Module {
                   }
                }
             } catch (RuntimeException var11) {
-               q8.O("ESP", "Storage overlay failed", var11);
+               ClientLog.O("ESP", "Storage overlay failed", var11);
             }
          }
       }
@@ -368,14 +368,14 @@ public class StorageESPModule extends Module {
 
    private void b(class_332 var1, class_9779 var2) {
       if (this.y.getValue() && this.isRuntimeActive() && this.isInGame() && this.D == mc.field_1687 && !mc.field_1690.field_1842) {
-         var1 = wi.p(var1, true, false);
+         var1 = BinaryBufferSupport771.p(var1, true, false);
          if (var1 != null) {
-            long var3 = c5.X();
+            long var3 = ClientSupport277.X();
 
             try {
                class_4184 var5 = mc.field_1773.method_19418();
                class_243 var6 = var5.method_71156();
-               Matrix4f var7 = b9.n(new Matrix4f());
+               Matrix4f var7 = ClientSupport249.n(new Matrix4f());
                Vector3f var8 = var5.method_23767().transform(new Vector3f(0.0F, 1.0F, 0.0F));
                int var9 = mc.method_22683().method_4486();
                int var10 = mc.method_22683().method_4502();
@@ -413,7 +413,7 @@ public class StorageESPModule extends Module {
                         class_243 var43 = new class_243(
                            (var23.field_1323 + var23.field_1320) / 2.0, var23.field_1325 + 0.25, (var23.field_1321 + var23.field_1324) / 2.0
                         );
-                        eg.o var44 = eg.y(var43, var6, var7, var8, var9, var10, ((var11) != 0));
+                        VectorGeometrySupport327.o var44 = VectorGeometrySupport327.y(var43, var6, var7, var8, var9, var10, ((var11) != 0));
                         if (var44 != null) {
                            int var26 = this.u(var18, var20);
                            double var27 = (var26 >>> 24) / 255.0;
@@ -447,9 +447,9 @@ public class StorageESPModule extends Module {
                   this.U(var1, (StorageESPModule.Type_f)var16.get(var42), var12);
                }
             } catch (RuntimeException var39) {
-               q8.O("ESP", "Storage name tags failed", var39);
+               ClientLog.O("ESP", "Storage name tags failed", var39);
             } finally {
-               c5.w("StorageESP labels", var3);
+               ClientSupport277.w("StorageESP labels", var3);
             }
          }
       }
@@ -460,7 +460,7 @@ public class StorageESPModule extends Module {
 
       try {
          var1.method_51448().translate(this.S(var2.x() - var2.width() * var3 / 2.0F), this.S(var2.y() - 12.0F * var3)).scale(var3);
-         gu.Z(var1, 0, 0, var2.width(), 12, ei.R(1073741824, var2.alpha()));
+         GuiDrawingSupport414.Z(var1, 0, 0, var2.width(), 12, AwtGeometrySupport329.R(1073741824, var2.alpha()));
          byte var4 = 1;
          if (!var2.icon().method_7960()) {
             if (var2.alpha() > 0.5) {
@@ -473,7 +473,7 @@ public class StorageESPModule extends Module {
             var4 += 12;
          }
 
-         var1.method_51439(mc.field_1772, var2.line(), var4, 2, ei.R(-1, var2.alpha()), true);
+         var1.method_51439(mc.field_1772, var2.line(), var4, 2, AwtGeometrySupport329.R(-1, var2.alpha()), true);
       } finally {
          var1.method_51448().popMatrix();
       }
@@ -502,7 +502,7 @@ public class StorageESPModule extends Module {
          class_1297 var2 = var1.method_11390().method_8283(mc.field_1687, var1.method_11016());
          return var2 == null ? null : var2.method_5864().method_5897().getString();
       } catch (RuntimeException var3) {
-         q8.O("ESP", "Spawner mob name unavailable; tag shows the block name", var3);
+         ClientLog.O("ESP", "Spawner mob name unavailable; tag shows the block name", var3);
          return null;
       }
    }

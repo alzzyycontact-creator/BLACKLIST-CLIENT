@@ -3,7 +3,7 @@ package com.blacklistclient.module;
 import net.minecraft.class_2561;
 
 public class AutoDisconnectModule extends Module {
-   private final lo b = this.addSetting(new lo("Health", "Disconnect below health", 4.0, 1.0, 20.0, 0.5));
+   private final NumericSetting b = this.addSetting(new NumericSetting("Health", "Disconnect below health", 4.0, 1.0, 20.0, 0.5));
 
    public AutoDisconnectModule() {
       super("AutoDisconnect", "Disconnect at low health", Category.PLAYER, -1);

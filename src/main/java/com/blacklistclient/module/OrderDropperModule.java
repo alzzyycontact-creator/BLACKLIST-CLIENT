@@ -1,20 +1,20 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.c5;
-import com.blacklistclient.cr;
-import com.blacklistclient.cw;
-import com.blacklistclient.ei;
-import com.blacklistclient.fk;
-import com.blacklistclient.gv;
-import com.blacklistclient.gz;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
-import com.blacklistclient.s5;
-import com.blacklistclient.t9;
-import com.blacklistclient.ug;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
+import com.blacklistclient.ClientSupport277;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.RenderSystemSupport304;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.RenderPipelineSupport415;
+import com.blacklistclient.ClientState419;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.ClientSupport647;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.VectorGeometrySupport730;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -97,8 +97,8 @@ public final class OrderDropperModule extends Module {
    private static final long mb = 400000000L;
    private static final double V = 0.012;
    private static OrderDropperModule Wx;
-   private final li WW = this.addSetting(
-      new li(
+   private final ChoiceSetting WW = this.addSetting(
+      new ChoiceSetting(
          "Mode",
          "Drop Only drops every page where you stand. Fill Shulkers drops a page at your feet, picks it up, stores it in the selected shulkers and walks back, until the orders are empty",
          "Fill Shulkers",
@@ -106,30 +106,30 @@ public final class OrderDropperModule extends Module {
          "Fill Shulkers"
       )
    );
-   private final aj mh = this.addSetting(
-         new aj("Order Item", "Item whose orders are emptied, such as totem_of_undying. Use the held-item button to fill it in", "")
+   private final ClientSupport562 mh = this.addSetting(
+         new ClientSupport562("Order Item", "Item whose orders are emptied, such as totem_of_undying. Use the held-item button to fill it in", "")
       )
       .A("totem_of_undying");
-   private final lw T = this.addSetting(
-      new lw(
+   private final ClientSupport589 T = this.addSetting(
+      new ClientSupport589(
          "Select Shulker Key",
          "Hold and sweep your crosshair over shulker boxes to select them; a sweep that starts on a selected box removes instead. Tap it for click selection: right-click adds, left-click removes, sneak-click covers an area",
          -1
       )
    );
-   private final lo G = this.addSetting(new lo("Click Delay", "Ticks between menu clicks and item moves", 4.0, 2.0, 20.0, 1.0));
-   private final l3 WB = this.addSetting(
-      new l3("Stop When Hurt", "Stop at once when you take damage. Menus block Auto Totem, so this protects you while it works", true)
+   private final NumericSetting G = this.addSetting(new NumericSetting("Click Delay", "Ticks between menu clicks and item moves", 4.0, 2.0, 20.0, 1.0));
+   private final BooleanSetting WB = this.addSetting(
+      new BooleanSetting("Stop When Hurt", "Stop at once when you take damage. Menus block Auto Totem, so this protects you while it works", true)
    );
-   private final l3 WC = this.addSetting(new l3("Show Messages", "Report orders, pages, trips and the final summary in chat", true));
-   private final lo W5 = this.addSetting(
-      new lo("Fill Delay", "Ticks between shulker transfers. Lower is faster. Reopens the box to verify the result before leaving", 2.0, 1.0, 20.0, 1.0)
+   private final BooleanSetting WC = this.addSetting(new BooleanSetting("Show Messages", "Report orders, pages, trips and the final summary in chat", true));
+   private final NumericSetting W5 = this.addSetting(
+      new NumericSetting("Fill Delay", "Ticks between shulker transfers. Lower is faster. Reopens the box to verify the result before leaving", 2.0, 1.0, 20.0, 1.0)
    );
-   private final l3 Wl = this.addSetting(
-      new l3("AFK Mode", "Release the mouse and keep running when you switch windows. Your pause-on-focus-loss preference is restored when stopped", false)
+   private final BooleanSetting Wl = this.addSetting(
+      new BooleanSetting("AFK Mode", "Release the mouse and keep running when you switch windows. Your pause-on-focus-loss preference is restored when stopped", false)
    );
-   private final li Wk = this.addSetting(
-      new li(
+   private final ChoiceSetting Wk = this.addSetting(
+      new ChoiceSetting(
          "Highlight Style",
          "Material worn by selected shulkers, shared with Self Visuals. Colors follow each box's state",
          "Camo",
@@ -142,7 +142,7 @@ public final class OrderDropperModule extends Module {
          "Ghost"
       )
    );
-   private final lo D = this.addSetting(new lo("Highlight Opacity", "How strongly the material covers selected shulkers", 0.85, 0.2, 1.0, 0.05));
+   private final NumericSetting D = this.addSetting(new NumericSetting("Highlight Opacity", "How strongly the material covers selected shulkers", 0.85, 0.2, 1.0, 0.05));
    private final List<class_2338> A = new ArrayList<>();
    private final Set<class_2338> W9 = new HashSet<>();
    private final Map<class_2338, Integer> Wm = new HashMap<>();
@@ -245,21 +245,21 @@ public final class OrderDropperModule extends Module {
       WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var1 -> this.Q());
    }
 
-   public List<lb<?>> j$asList() {
+   public List<Setting<?>> j$asList() {
       return List.of(this.WW, this.mh);
    }
 
-   public List<lb<?>> E$asList() {
+   public List<Setting<?>> E$asList() {
       return List.of(this.T, this.W5, this.Wk, this.D);
    }
 
-   public List<lb<?>> v$asList() {
+   public List<Setting<?>> v$asList() {
       return List.of(this.G, this.Wl, this.WB, this.WC);
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -277,7 +277,7 @@ public final class OrderDropperModule extends Module {
    }
 
    public String T() {
-      String var1 = gz.X(this.mh.getValue());
+      String var1 = ClientState419.X(this.mh.getValue());
       String var2 = var1.isEmpty() ? "No order item chosen" : "Item: " + var1;
       int var3 = this.J$asList().size();
       return var2
@@ -361,7 +361,7 @@ public final class OrderDropperModule extends Module {
             this.G$asvoid();
          }
 
-         String var1 = gz.X(this.mh.getValue());
+         String var1 = ClientState419.X(this.mh.getValue());
          int var2 = this.Ww && this.n == mc.field_1724 && this.l == mc.field_1687 && this.mq == mc.field_1724.field_3944 && this.m4.equals(var1) && this.V()
             ? 1
             : 0;
@@ -416,7 +416,7 @@ public final class OrderDropperModule extends Module {
                   ? (var2 != 0 ? "Resumed. " : "Started. ") + "Emptying " + this.m4 + " orders into " + this.J$asList().size() + " shulkers."
                   : "Started. Dropping every page of your " + this.m4 + " orders here."
             );
-            q8.G("OrderDropper", "Started mode={} item={} shulkers={} start={}", this.WW.getValue(), this.m4, this.J$asList().size(), this.WS);
+            ClientLog.G("OrderDropper", "Started mode={} item={} shulkers={} start={}", this.WW.getValue(), this.m4, this.J$asList().size(), this.WS);
          }
       }
    }
@@ -496,7 +496,7 @@ public final class OrderDropperModule extends Module {
                         boolean var7 = false;
                         byte var6 = (byte)var10000;
                         var10000 = Integer.signum(var6);
-                        if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && gz.l(mc.field_1755.method_25440().getString()) != gz.a.b) {
+                        if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && ClientState419.l(mc.field_1755.method_25440().getString()) != ClientState419.a.b) {
                            this.W6 = "Closing Orders before continuing";
                            var10000 = ++this.WV;
                            byte var9 = 100;
@@ -612,7 +612,7 @@ public final class OrderDropperModule extends Module {
 
                if (mc.field_1724.method_36455() < 88.0F) {
                   this.W6 = "Looking down";
-                  t9.O(this, t9.v.G, mc.field_1724.method_36454(), 90.0F, 0.5);
+                  VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.G, mc.field_1724.method_36454(), 90.0F, 0.5);
                   return;
                }
             } else if (this.WJ) {
@@ -628,7 +628,7 @@ public final class OrderDropperModule extends Module {
                      this.W6 = "Opening /orders";
                      mc.field_1724.field_3944.method_45730("orders");
                      this.Z = 1;
-                     q8.v("OrderDropper", "Sent /orders (attempt {})", this.i);
+                     ClientLog.v("OrderDropper", "Sent /orders (attempt {})", this.i);
                   }
                }
             }
@@ -657,21 +657,21 @@ public final class OrderDropperModule extends Module {
                      }
                   } else {
                      class_1799 var3 = var2.method_34255();
-                     if (var3.method_7960() || this.l(var3) && gz.l(var1.method_25440().getString()) == gz.a.k) {
+                     if (var3.method_7960() || this.l(var3) && ClientState419.l(var1.method_25440().getString()) == ClientState419.a.k) {
                         this.x = 0;
-                        gz.a var4 = gz.l(var1.method_25440().getString());
+                        ClientState419.a var4 = ClientState419.l(var1.method_25440().getString());
                         if (this.l(var2, var4)) {
                            switch (var4) {
                               case f:
                                  this.W6 = "Opening Your Orders";
-                                 this.Q(var2, gz.w.W, OrderDropperModule.Type_e.q);
+                                 this.Q(var2, ClientState419.w.W, OrderDropperModule.Type_e.q);
                                  break;
                               case i:
                                  this.Q(var2);
                                  break;
                               case V:
                                  this.W6 = "Opening Collect";
-                                 this.Q(var2, gz.w.c, OrderDropperModule.Type_e.q);
+                                 this.Q(var2, ClientState419.w.c, OrderDropperModule.Type_e.q);
                                  break;
                               case k:
                                  this.g(var2);
@@ -709,7 +709,7 @@ public final class OrderDropperModule extends Module {
       this.WI = this.g = this.W = this.WK = 0;
    }
 
-   private boolean l(class_1707 var1, gz.a var2) {
+   private boolean l(class_1707 var1, ClientState419.a var2) {
       int var3 = S(var1);
       if (this.WO == var1 && this.WI == var3) {
          this.g++;
@@ -724,11 +724,11 @@ public final class OrderDropperModule extends Module {
          var4 = "server contents";
       } else if (this.g < 2) {
          var4 = "settled contents";
-      } else if (var2 == gz.a.f && this.p(var1, gz.w.W) == -1) {
+      } else if (var2 == ClientState419.a.f && this.p(var1, ClientState419.w.W) == -1) {
          var4 = "YOUR_ORDERS button";
-      } else if (var2 == gz.a.V && this.p(var1, gz.w.c) == -1) {
+      } else if (var2 == ClientState419.a.V && this.p(var1, ClientState419.w.c) == -1) {
          var4 = "COLLECT button";
-      } else if (var2 == gz.a.i) {
+      } else if (var2 == ClientState419.a.i) {
          byte var5 = 0;
 
          for (int var6 = 0; var6 < Math.min(45, var1.method_17388() * 9); var6++) {
@@ -754,7 +754,7 @@ public final class OrderDropperModule extends Module {
             this.y("The Orders menu did not load " + var4 + " after 3 reloads. Progress retained.");
             return false;
          } else {
-            q8.L(
+            ClientLog.L(
                "OrderDropper",
                "Reloading Orders: missing={} title={} id={} synced={} retry={}/{}",
                var4,
@@ -774,13 +774,13 @@ public final class OrderDropperModule extends Module {
    private void Q(class_1707 var1) {
       for (int var2 = 0; var2 < 45 && var2 < var1.method_17388() * 9; var2++) {
          class_1799 var3 = var1.method_7611(var2).method_7677();
-         if (!var3.method_7960() && gz.k(H(var3), this.m4, A(var3))) {
+         if (!var3.method_7960() && ClientState419.k(H(var3), this.m4, A(var3))) {
             String var4 = s(var3);
             if (!this.Wo.contains(var4)) {
                this.Wn = var4;
                this.WZ = 0;
                this.W6 = "Opening your " + var3.method_7964().getString() + " order";
-               q8.v("OrderDropper", "Opening order in slot {}: {}", var2, var4);
+               ClientLog.v("OrderDropper", "Opening order in slot {}: {}", var2, var4);
                this.J(var1, var2, class_1713.field_7790, OrderDropperModule.Type_e.q);
                return;
             }
@@ -789,7 +789,7 @@ public final class OrderDropperModule extends Module {
 
       this.WJ = true;
       this.j(this.Wo.isEmpty() ? "You have no " + this.m4 + " orders with items to collect." : "All " + this.m4 + " orders are empty.");
-      q8.G("OrderDropper", "Orders finished; emptied={} pages={} taken={}", this.Wo.size(), this.q, this.WL);
+      ClientLog.G("OrderDropper", "Orders finished; emptied={} pages={} taken={}", this.Wo.size(), this.q, this.WL);
       this.I$asvoid();
    }
 
@@ -806,8 +806,8 @@ public final class OrderDropperModule extends Module {
          }
       }
 
-      int var6 = this.p(var1, gz.w.A);
-      int var5 = this.p(var1, gz.w.t);
+      int var6 = this.p(var1, ClientState419.w.A);
+      int var5 = this.p(var1, ClientState419.w.t);
       if (!var1.method_34255().method_7960()) {
          this.X(var1);
       } else if (var2 != 0) {
@@ -817,16 +817,16 @@ public final class OrderDropperModule extends Module {
                this.I$asvoid();
             } else if (this.V() && var2 + this.u$asint() > this.x()) {
                this.j("The selected shulkers have room for " + this.x() + " stacks; this page has " + var2 + ". Select more shulkers to continue.");
-               q8.G("OrderDropper", "Not dropping: page={} carrying={} room={}", var2, this.u$asint(), this.x());
+               ClientLog.G("OrderDropper", "Not dropping: page={} carrying={} room={}", var2, this.u$asint(), this.x());
                this.WJ = true;
                this.Wr = true;
                this.I$asvoid();
             } else {
                this.W6 = "Dropping page " + (this.q + 1);
-               this.Q(var1, gz.w.A, OrderDropperModule.Type_e.D);
+               this.Q(var1, ClientState419.w.A, OrderDropperModule.Type_e.D);
                this.q++;
                this.X = true;
-               q8.v("OrderDropper", "Dropped page {} ({} stacks)", this.q, var2);
+               ClientLog.v("OrderDropper", "Dropped page {} ({} stacks)", this.q, var2);
             }
          } else if (this.q$asint() != 0) {
             this.W6 = "Taking items";
@@ -838,11 +838,11 @@ public final class OrderDropperModule extends Module {
          }
       } else if (var5 >= 0 && ++this.WZ <= 3) {
          this.W6 = "Next page";
-         this.Q(var1, gz.w.t, OrderDropperModule.Type_e.D);
+         this.Q(var1, ClientState419.w.t, OrderDropperModule.Type_e.D);
       } else {
          this.Wo.add(this.Wn);
          this.j("Order emptied.");
-         q8.G("OrderDropper", "Order emptied after {} pages: {}", this.q, this.Wn);
+         ClientLog.G("OrderDropper", "Order emptied after {} pages: {}", this.q, this.Wn);
          this.a$asvoid();
       }
    }
@@ -860,12 +860,12 @@ public final class OrderDropperModule extends Module {
       this.y("No empty inventory slot for the item on the cursor.");
    }
 
-   private int p(class_1707 var1, gz.w var2) {
+   private int p(class_1707 var1, ClientState419.w var2) {
       int var3 = -1;
 
       for (int var4 = var1.method_17388() == 6 ? 45 : 0; var4 < var1.method_17388() * 9; var4++) {
          class_1799 var5 = var1.method_7611(var4).method_7677();
-         if (!var5.method_7960() && gz.N(H(var5), var5.method_7964().getString()) == var2) {
+         if (!var5.method_7960() && ClientState419.N(H(var5), var5.method_7964().getString()) == var2) {
             if (var3 >= 0) {
                return -2;
             }
@@ -877,7 +877,7 @@ public final class OrderDropperModule extends Module {
       return var3;
    }
 
-   private void Q(class_1707 var1, gz.w var2, OrderDropperModule.Type_e var3) {
+   private void Q(class_1707 var1, ClientState419.w var2, OrderDropperModule.Type_e var3) {
       int var4 = this.p(var1, var2);
       if (var4 == -2) {
          this.y("Two " + var2 + " buttons found; this menu layout needs review.");
@@ -890,7 +890,7 @@ public final class OrderDropperModule extends Module {
 
    private void J(class_1703 var1, int var2, class_1713 var3, OrderDropperModule.Type_e var4) {
       class_1799 var5 = var1.method_7611(var2).method_7677();
-      if (var2 < 54 && var1 instanceof class_1707 && gz.N(H(var5), var5.method_7964().getString()) == gz.w.h) {
+      if (var2 < 54 && var1 instanceof class_1707 && ClientState419.N(H(var5), var5.method_7964().getString()) == ClientState419.w.h) {
          this.y("Refused to click a Sell button.");
       } else {
          this.y = var4;
@@ -929,15 +929,15 @@ public final class OrderDropperModule extends Module {
          && mc.field_1724.field_7512 instanceof class_1707 var2
          && var1.method_17577() == var2
          && (var2.method_17388() == 6 || var2.method_17388() == 3)) {
-         gz.a var5 = gz.l(var1.method_25440().getString());
-         return var5 == gz.a.b && !gz.w(var1.method_25440().getString()).startsWith("orders") ? null : var2;
+         ClientState419.a var5 = ClientState419.l(var1.method_25440().getString());
+         return var5 == ClientState419.a.b && !ClientState419.w(var1.method_25440().getString()).startsWith("orders") ? null : var2;
       } else {
          return null;
       }
    }
 
    private boolean v$asboolean() {
-      return mc.field_1755 instanceof class_495 ? this.Wa != null : mc.field_1755 != null && gz.l(mc.field_1755.method_25440().getString()) != gz.a.b;
+      return mc.field_1755 instanceof class_495 ? this.Wa != null : mc.field_1755 != null && ClientState419.l(mc.field_1755.method_25440().getString()) != ClientState419.a.b;
    }
 
    private void s() {
@@ -945,7 +945,7 @@ public final class OrderDropperModule extends Module {
       int var1 = this.c$asint();
       if (this.q$asint() <= 0 || this.K >= 120 || var1 <= 0 && this.K >= 10) {
          if (var1 > 0 && this.q$asint() > 0) {
-            q8.L("OrderDropper", "{} item stacks stayed out of pickup reach", var1);
+            ClientLog.L("OrderDropper", "{} item stacks stayed out of pickup reach", var1);
          }
 
          if (this.q$asint() != 0 && (!this.WJ || !this.E$asboolean())) {
@@ -1017,7 +1017,7 @@ public final class OrderDropperModule extends Module {
          this.Wz = Double.MAX_VALUE;
          this.Q = 0;
          this.w(OrderDropperModule.Type_p.b);
-         q8.v("OrderDropper", "Trip {} to shulker {} carrying {} stacks", this.WY, this.Wa.method_23854(), this.u$asint());
+         ClientLog.v("OrderDropper", "Trip {} to shulker {} carrying {} stacks", this.WY, this.Wa.method_23854(), this.u$asint());
       }
    }
 
@@ -1035,7 +1035,7 @@ public final class OrderDropperModule extends Module {
          } else {
             if (this.Wh != null && this.S(this.Wh) < 0.15 && Math.abs(mc.field_1724.method_23318() - this.Wh.field_1351) < 0.35) {
                this.o.add(this.Wh);
-               q8.v("OrderDropper", "Replanning shulker {} from eye={} after arriving at {}", this.Wa.method_23854(), mc.field_1724.method_33571(), this.Wh);
+               ClientLog.v("OrderDropper", "Replanning shulker {} from eye={} after arriving at {}", this.Wa.method_23854(), mc.field_1724.method_33571(), this.Wh);
                this.Wh = null;
             }
 
@@ -1046,7 +1046,7 @@ public final class OrderDropperModule extends Module {
             }
 
             if (this.Wh == null) {
-               q8.L(
+               ClientLog.L(
                   "OrderDropper",
                   "No visible standing spot for {}: eye={} reach={} tried={}",
                   this.Wa.method_23854(),
@@ -1096,18 +1096,18 @@ public final class OrderDropperModule extends Module {
                   this.w(OrderDropperModule.Type_p.b);
                } else {
                   class_243 var7 = I(this.Wa, var6);
-                  float[] var9 = t9.X(mc.field_1724.method_33571(), var7);
-                  t9.O(this, t9.v.G, var9[0], var9[1], 0.5);
-                  class_3965 var4 = cr.Y(this.Wa, this.B$asdouble());
+                  float[] var9 = VectorGeometrySupport685.X(mc.field_1724.method_33571(), var7);
+                  VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.G, var9[0], var9[1], 0.5);
+                  class_3965 var4 = BooleanControlSupport299.Y(this.Wa, this.B$asdouble());
                   if (var4 == null) {
                      this.W7 = 0;
                      if (this.K > 60) {
                         this.Q("could not be aimed at");
                      }
                   } else if (++this.W7 >= 2 && !mc.field_1724.method_5715()) {
-                     boolean var5 = cr.P(this, () -> {
+                     boolean var5 = BooleanControlSupport299.P(this, () -> {
                         if (mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, var4).method_23665()) {
-                           w6.H(mc.field_1724, class_1268.field_5808);
+                           ClientSupport758.H(mc.field_1724, class_1268.field_5808);
                         }
                      }, () -> mc.field_1755 == null);
                      if (var5) {
@@ -1137,7 +1137,7 @@ public final class OrderDropperModule extends Module {
                   int var4 = this.h(var2);
                   int var5 = Math.max(0, var7 - this.J);
                   this.W1 = this.W1 + Math.max(0, var4 - this.N);
-                  q8.G(
+                  ClientLog.G(
                      "OrderDropper", "Verified shulker {}: items added={} ({} -> {}), carrying={} stacks", this.Wa.method_23854(), var5, this.J, var7, this.u$asint()
                   );
                   this.J = var7;
@@ -1187,7 +1187,7 @@ public final class OrderDropperModule extends Module {
                      }
 
                      mc.field_1724.method_7346();
-                     q8.v("OrderDropper", "Closed shulker {}; full={} carrying={}", this.Wa.method_23854(), var9, this.u$asint());
+                     ClientLog.v("OrderDropper", "Closed shulker {}; full={} carrying={}", this.Wa.method_23854(), var9, this.u$asint());
                      if (var9) {
                         this.F();
                      } else {
@@ -1216,7 +1216,7 @@ public final class OrderDropperModule extends Module {
       this.W7 = this.mm = 0;
       mc.field_1724.method_7346();
       this.w(OrderDropperModule.Type_p.Q);
-      q8.v("OrderDropper", "Reopening {} to verify transfers", this.Wa.method_23854());
+      ClientLog.v("OrderDropper", "Reopening {} to verify transfers", this.Wa.method_23854());
    }
 
    private int F(class_1733 var1) {
@@ -1260,7 +1260,7 @@ public final class OrderDropperModule extends Module {
       this.Wm.remove(this.Wa);
       this.W9.remove(this.Wa);
       this.j("Skipped a shulker that " + var1 + ".");
-      q8.L("OrderDropper", "Shulker {} {}; skipped", this.Wa.method_23854(), var1);
+      ClientLog.L("OrderDropper", "Shulker {} {}; skipped", this.Wa.method_23854(), var1);
       this.F();
    }
 
@@ -1297,11 +1297,11 @@ public final class OrderDropperModule extends Module {
          this.o(
             "Done: " + this.q + " pages dropped, " + this.WL + " stacks taken" + (this.V() ? ", " + this.W1 + " stacks stored in " + this.WY + " trips." : ".")
          );
-         q8.G("OrderDropper", "Finished pages={} taken={} stored={} trips={}", this.q, this.WL, this.W1, this.WY);
+         ClientLog.G("OrderDropper", "Finished pages={} taken={} stored={} trips={}", this.q, this.WL, this.W1, this.WY);
          this.Ww = false;
          this.disable();
       } else {
-         t9.O(this, t9.v.G, this.Wv, this.f, 0.5);
+         VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.G, this.Wv, this.f, 0.5);
       }
    }
 
@@ -1318,7 +1318,7 @@ public final class OrderDropperModule extends Module {
 
          class_243 var6 = var1.method_1020(mc.field_1724.method_73189());
          float var7 = (float)Math.toDegrees(Math.atan2(var6.field_1350, var6.field_1352)) - 90.0F;
-         t9.O(this, t9.v.G, var7, 25.0F, 0.35);
+         VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.G, var7, 25.0F, 0.35);
          this.W2 = (Math.abs(class_3532.method_15393(mc.field_1724.method_36454() - var7)) < 35.0F);
          this.mF = (this.W2 && mc.field_1724.field_5976 && mc.field_1724.method_24828());
          this.j = (var2 > 0.0 && var4 < 1.0);
@@ -1328,7 +1328,7 @@ public final class OrderDropperModule extends Module {
    public static class_10185 d$asclass_10185() {
       if (Wx != null && Wx.isEnabled()) {
          OrderDropperModule var0 = Wx;
-         if (var0 == null || !var0.isRuntimeActive() || getMc().field_1755 != null || wp.d() || t9.I() && !t9.k(t9.v.G)) {
+         if (var0 == null || !var0.isRuntimeActive() || getMc().field_1755 != null || VectorGeometrySupport776.d() || VectorGeometrySupport685.I() && !VectorGeometrySupport685.k(VectorGeometrySupport685.v.G)) {
             return null;
          } else if (!var0.W2) {
             return R$asboolean() ? new class_10185(false, false, false, false, false, false, false) : null;
@@ -1343,11 +1343,11 @@ public final class OrderDropperModule extends Module {
    private boolean d$asboolean() {
       if (mc.field_1755 == null && mc.method_1569()) {
          class_315 var1 = mc.field_1690;
-         return com.blacklistclient.j.W(var1.field_1894)
-            || com.blacklistclient.j.W(var1.field_1881)
-            || com.blacklistclient.j.W(var1.field_1913)
-            || com.blacklistclient.j.W(var1.field_1849)
-            || com.blacklistclient.j.W(var1.field_1903);
+         return com.blacklistclient.VectorGeometrySupport480.W(var1.field_1894)
+            || com.blacklistclient.VectorGeometrySupport480.W(var1.field_1881)
+            || com.blacklistclient.VectorGeometrySupport480.W(var1.field_1913)
+            || com.blacklistclient.VectorGeometrySupport480.W(var1.field_1849)
+            || com.blacklistclient.VectorGeometrySupport480.W(var1.field_1903);
       } else {
          return false;
       }
@@ -1401,7 +1401,7 @@ public final class OrderDropperModule extends Module {
       }
 
       this.C();
-      q8.v("OrderDropper", "Selection started with {} shulkers", this.A.size());
+      ClientLog.v("OrderDropper", "Selection started with {} shulkers", this.A.size());
    }
 
    private void G$asvoid() {
@@ -1409,7 +1409,7 @@ public final class OrderDropperModule extends Module {
       this.b = this.mP = null;
       this.m = this.WQ = this.E = false;
       this.l("Shulker selection saved. " + this.A.size() + " selected.");
-      q8.G("OrderDropper", "Selection finished with {} shulkers", this.A.size());
+      ClientLog.G("OrderDropper", "Selection finished with {} shulkers", this.A.size());
    }
 
    private void C() {
@@ -1417,7 +1417,7 @@ public final class OrderDropperModule extends Module {
       this.l(
          this.A.size()
             + " selected. Right-click adds, left-click removes, hold to sweep, sneak-click for an area. "
-            + (s5.A(var1) ? s5.S(var1) + " or Esc" : "Esc")
+            + (ClientSupport647.A(var1) ? ClientSupport647.S(var1) + " or Esc" : "Esc")
             + " to finish."
       );
    }
@@ -1442,8 +1442,8 @@ public final class OrderDropperModule extends Module {
             if (var1 != 0) {
                this.A(this.b);
             } else {
-               boolean var7 = com.blacklistclient.j.W(mc.field_1690.field_1904);
-               boolean var4 = com.blacklistclient.j.W(mc.field_1690.field_1886);
+               boolean var7 = com.blacklistclient.VectorGeometrySupport480.W(mc.field_1690.field_1904);
+               boolean var4 = com.blacklistclient.VectorGeometrySupport480.W(mc.field_1690.field_1886);
                if (!var7) {
                   this.Wc = true;
                }
@@ -1477,7 +1477,7 @@ public final class OrderDropperModule extends Module {
 
    private void e() {
       int var1 = this.T.getValue();
-      int var2 = s5.A(var1) && mc.field_1755 == null && mc.method_1569() && s5.m(mc.method_22683().method_4490(), var1) ? 1 : 0;
+      int var2 = ClientSupport647.A(var1) && mc.field_1755 == null && mc.method_1569() && ClientSupport647.m(mc.method_22683().method_4490(), var1) ? 1 : 0;
       if (var2 != 0 && !this.We) {
          this.F = this.isRuntimeActive();
          if (this.F) {
@@ -1497,7 +1497,7 @@ public final class OrderDropperModule extends Module {
                this.g();
             }
          } else if (this.mA != null) {
-            q8.G("OrderDropper", "Key sweep {} {} shulkers; total {}", this.mA ? "added" : "removed", this.S, this.A.size());
+            ClientLog.G("OrderDropper", "Key sweep {} {} shulkers; total {}", this.mA ? "added" : "removed", this.S, this.A.size());
          }
       }
 
@@ -1524,9 +1524,9 @@ public final class OrderDropperModule extends Module {
       if (this.b == null) {
          this.l("Look at a placed shulker box.");
       } else {
-         if (com.blacklistclient.j.W(mc.field_1690.field_1832) && this.W4 != null && !this.W4.equals(this.b)) {
+         if (com.blacklistclient.VectorGeometrySupport480.W(mc.field_1690.field_1832) && this.W4 != null && !this.W4.equals(this.b)) {
             this.E = true;
-            List<com.blacklistclient.gz.f> var2 = gz.J(R(this.W4), R(this.b));
+            List<com.blacklistclient.ClientState419.f> var2 = ClientState419.J(R(this.W4), R(this.b));
             if (var2.isEmpty()) {
                this.l("That area is too large. Keep each side within 32 blocks.");
                return;
@@ -1534,7 +1534,7 @@ public final class OrderDropperModule extends Module {
 
             int var3 = 0;
 
-            for (gz.f var5 : var2) {
+            for (ClientState419.f var5 : var2) {
                if (this.P(new class_2338(var5.x(), var5.y(), var5.z()), var1)) {
                   var3++;
                }
@@ -1575,11 +1575,11 @@ public final class OrderDropperModule extends Module {
 
    private void H(boolean var1, int var2) {
       this.l((var1 ? "Added " : "Removed ") + var2 + (var2 == 1 ? " shulker. " : " shulkers. ") + this.A.size() + " selected.");
-      q8.v("OrderDropper", "{} {} shulkers; total {}", var1 ? "Added" : "Removed", var2, this.A.size());
+      ClientLog.v("OrderDropper", "{} {} shulkers; total {}", var1 ? "Added" : "Removed", var2, this.A.size());
    }
 
-   private static gz.f R(class_2338 var0) {
-      return new gz.f(var0.method_10263(), var0.method_10264(), var0.method_10260());
+   private static ClientState419.f R(class_2338 var0) {
+      return new ClientState419.f(var0.method_10263(), var0.method_10264(), var0.method_10260());
    }
 
    private int g(class_2338 var1, boolean var2) {
@@ -1630,7 +1630,7 @@ public final class OrderDropperModule extends Module {
                this.m();
             }
          } catch (RuntimeException var4) {
-            q8.O("OrderDropper", "Shulker highlight failed", var4);
+            ClientLog.O("OrderDropper", "Shulker highlight failed", var4);
          }
       }
    }
@@ -1658,7 +1658,7 @@ public final class OrderDropperModule extends Module {
          } else {
             int var7 = ((OrderDropperModule.Type_j)var4.getValue()).added() ? -13180806 : -1017711;
             class_12180.method_75541(
-                  new class_238((class_2338)var4.getKey()).method_1014(0.02 + 0.06 * (1.0 - var5)), class_12179.method_75539(ei.D(var7, 0.4 * var5))
+                  new class_238((class_2338)var4.getKey()).method_1014(0.02 + 0.06 * (1.0 - var5)), class_12179.method_75539(AwtGeometrySupport329.D(var7, 0.4 * var5))
                )
                .method_75533();
          }
@@ -1667,12 +1667,12 @@ public final class OrderDropperModule extends Module {
 
    private void m() {
       boolean var1 = this.A.contains(this.b);
-      class_12180.method_75541(new class_238(this.b).method_1014(0.012), class_12179.method_75537(-854792, 2.5F, ei.D(var1 ? -1017711 : -13180806, 0.2)))
+      class_12180.method_75541(new class_238(this.b).method_1014(0.012), class_12179.method_75537(-854792, 2.5F, AwtGeometrySupport329.D(var1 ? -1017711 : -13180806, 0.2)))
          .method_75533();
-      if (this.W4 != null && !this.W4.equals(this.b) && !this.We && com.blacklistclient.j.W(mc.field_1690.field_1832)) {
-         int var2 = !gz.J(R(this.W4), R(this.b)).isEmpty() ? 1 : 0;
+      if (this.W4 != null && !this.W4.equals(this.b) && !this.We && com.blacklistclient.VectorGeometrySupport480.W(mc.field_1690.field_1832)) {
+         int var2 = !ClientState419.J(R(this.W4), R(this.b)).isEmpty() ? 1 : 0;
          class_238 var3 = new class_238(this.W4).method_991(new class_238(this.b)).method_1014(0.03);
-         class_12180.method_75541(var3, class_12179.method_75537(var2 != 0 ? -854792 : -1017711, 1.5F, ei.D(var2 != 0 ? -854792 : -1017711, 0.06)))
+         class_12180.method_75541(var3, class_12179.method_75537(var2 != 0 ? -854792 : -1017711, 1.5F, AwtGeometrySupport329.D(var2 != 0 ? -854792 : -1017711, 0.06)))
             .method_75533();
       }
    }
@@ -1681,17 +1681,17 @@ public final class OrderDropperModule extends Module {
       return Wx;
    }
 
-   public void M(class_4587 var1, cw var2, class_243 var3) {
+   public void M(class_4587 var1, RenderSystemSupport304 var2, class_243 var3) {
       if (this.isEnabled()) {
          class_310 var4 = getMc();
          if (var4 != null && var4.field_1687 != null && var4.field_1687 == this.WE && !this.A.isEmpty()) {
-            long var5 = c5.X();
+            long var5 = ClientSupport277.X();
 
             try {
                this.h(this.isRuntimeActive());
-               class_4588 var7 = gv.f(var2, this.L$asgv_y());
+               class_4588 var7 = RenderPipelineSupport415.f(var2, this.L$asgv_y());
                class_4665 var8 = var1.method_23760();
-               double var9 = qo.x();
+               double var9 = ClientSupport628.x();
                double var11 = var9 * 0.08 % 1.0;
                double var13 = 0.5 + 0.5 * Math.sin(var9 * 6.0);
                double var15 = this.D.getValue();
@@ -1703,7 +1703,7 @@ public final class OrderDropperModule extends Module {
 
                   for (int var22 = 0; var22 < 4; var22++) {
                      int var23 = var22 * 5;
-                     gv.X(
+                     RenderPipelineSupport415.X(
                         var7,
                         var8,
                         (float)(var18[var23] - var3.field_1352),
@@ -1724,21 +1724,21 @@ public final class OrderDropperModule extends Module {
                   }
                }
             } finally {
-               c5.w("Order Dropper selection", var5);
+               ClientSupport277.w("Order Dropper selection", var5);
             }
          }
       }
    }
 
-   private gv.Type_y L$asgv_y() {
+   private RenderPipelineSupport415.Type_y L$asgv_y() {
       return switch ((String)this.Wk.getValue()) {
-         case "Glow" -> gv.Type_y.M;
-         case "Metallic" -> gv.Type_y.r;
-         case "Marble" -> gv.Type_y.Z;
-         case "Glitter" -> gv.Type_y.X;
-         case "Solid" -> gv.Type_y.p;
-         case "Ghost" -> gv.Type_y.x;
-         default -> gv.Type_y.y;
+         case "Glow" -> RenderPipelineSupport415.Type_y.M;
+         case "Metallic" -> RenderPipelineSupport415.Type_y.r;
+         case "Marble" -> RenderPipelineSupport415.Type_y.Z;
+         case "Glitter" -> RenderPipelineSupport415.Type_y.X;
+         case "Solid" -> RenderPipelineSupport415.Type_y.p;
+         case "Ghost" -> RenderPipelineSupport415.Type_y.x;
+         default -> RenderPipelineSupport415.Type_y.y;
       };
    }
 
@@ -1813,7 +1813,7 @@ public final class OrderDropperModule extends Module {
 
    private void w(OrderDropperModule.Type_p var1) {
       if (this.e != var1) {
-         q8.v("OrderDropper", "Phase {} -> {}", this.e, var1);
+         ClientLog.v("OrderDropper", "Phase {} -> {}", this.e, var1);
       }
 
       this.e = var1;
@@ -1918,14 +1918,14 @@ public final class OrderDropperModule extends Module {
          this.W9.remove(this.Wa);
       }
 
-      q8.G("OrderDropper", "Scanned shulker {}: free slots={}", this.Wa.method_23854(), var2);
+      ClientLog.G("OrderDropper", "Scanned shulker {}: free slots={}", this.Wa.method_23854(), var2);
    }
 
    private void n() {
       for (class_2338 var2 : this.J$asList()) {
          if (!this.l(var2)) {
             if (this.Wi.add(var2)) {
-               q8.L("OrderDropper", "Selected shulker {} is missing or unloaded; capacity removed", var2.method_23854());
+               ClientLog.L("OrderDropper", "Selected shulker {} is missing or unloaded; capacity removed", var2.method_23854());
             }
 
             this.Wm.remove(var2);
@@ -1979,7 +1979,7 @@ public final class OrderDropperModule extends Module {
          }
 
          for (class_1297 var5 : var4) {
-            if (ug.U(var1x, var3.method_17784(), var5.method_5829())) {
+            if (VectorGeometrySupport730.U(var1x, var3.method_17784(), var5.method_5829())) {
                return null;
             }
          }
@@ -2006,7 +2006,7 @@ public final class OrderDropperModule extends Module {
                + (var1.field_1351 - var6.field_1351) * var10.method_10164()
                + (var1.field_1350 - var6.field_1350) * var10.method_10165();
             if (!(var11 <= 0.5)) {
-               for (class_243 var14 : fk.n(var0, var10)) {
+               for (class_243 var14 : BooleanControlSupport368.n(var0, var10)) {
                   if (var1.method_1025(var14) <= var2 * var2 + 1.0E-7) {
                      var5.add(var14);
                   }
@@ -2022,7 +2022,7 @@ public final class OrderDropperModule extends Module {
                   && var18.method_17783() == class_240.field_1332
                   && var18.method_17777().equals(var0)
                   && !(var1.method_1025(var18.method_17784()) > var2 * var2 + 1.0E-7)) {
-                  float[] var19 = t9.X(var1, I(var0, var18));
+                  float[] var19 = VectorGeometrySupport685.X(var1, I(var0, var18));
                   class_3965 var12 = (class_3965)var4.apply(var1, var1.method_1019(class_243.method_1030(var19[1], var19[0]).method_1021(var2)));
                   if (var12 != null
                      && var12.method_17783() == class_240.field_1332
@@ -2081,7 +2081,7 @@ public final class OrderDropperModule extends Module {
    }
 
    private boolean a$asboolean() {
-      if (!cr.f() || t9.I() && !t9.k(t9.v.G)) {
+      if (!BooleanControlSupport299.f() || VectorGeometrySupport685.I() && !VectorGeometrySupport685.k(VectorGeometrySupport685.v.G)) {
          this.W6 = "Waiting for camera or rotation control";
          this.K = Math.max(0, this.K - 1);
          return true;
@@ -2106,7 +2106,7 @@ public final class OrderDropperModule extends Module {
          if (!this.Ws) {
             this.d = mc.field_1690.field_1837;
             this.Ws = true;
-            q8.G("OrderDropper", "AFK mouse released; pause on focus loss temporarily disabled");
+            ClientLog.G("OrderDropper", "AFK mouse released; pause on focus loss temporarily disabled");
          }
 
          mc.field_1690.field_1837 = false;
@@ -2120,7 +2120,7 @@ public final class OrderDropperModule extends Module {
       if (this.Ws) {
          mc.field_1690.field_1837 = this.d;
          this.Ws = false;
-         q8.G("OrderDropper", "AFK ended; pause on focus loss restored");
+         ClientLog.G("OrderDropper", "AFK ended; pause on focus loss restored");
       }
    }
 
@@ -2160,7 +2160,7 @@ public final class OrderDropperModule extends Module {
       StringBuilder var1 = new StringBuilder(H(var0));
 
       for (String var3 : A(var0)) {
-         if (!gz.w(var3).contains("until")) {
+         if (!ClientState419.w(var3).contains("until")) {
             var1.append('|').append(var3);
          }
       }
@@ -2174,12 +2174,12 @@ public final class OrderDropperModule extends Module {
 
    private void e(String var1) {
       this.o(var1);
-      q8.G("OrderDropper", "Not started: {}", var1);
+      ClientLog.G("OrderDropper", "Not started: {}", var1);
       this.disable();
    }
 
    private void y(String var1) {
-      q8.L("OrderDropper", "Stopped in phase {}: {}", this.e, var1);
+      ClientLog.L("OrderDropper", "Stopped in phase {}: {}", this.e, var1);
       this.o("Stopped: " + var1);
       this.disable();
    }

@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
-import com.blacklistclient.qb;
-import com.blacklistclient.wp;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientState615;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Locale;
@@ -13,20 +13,20 @@ import net.minecraft.class_5498;
 
 public final class GUIAnimationModule extends Module {
    private static GUIAnimationModule U;
-   private final l3 v = this.C("Player List", "Slide the player list in and out", true);
-   private final l3 Q = this.C("Inventory", "Animate container entrances with aligned input", true);
-   private final l3 r = this.C("Camera Zoom", "Smooth changes in camera field of view", false);
-   public final l3 w = this.addSetting(new l3("Chunk Update", "Keep vanilla chunk appearance; turn off to animate newly visible chunks", true) {
+   private final BooleanSetting v = this.C("Player List", "Slide the player list in and out", true);
+   private final BooleanSetting Q = this.C("Inventory", "Animate container entrances with aligned input", true);
+   private final BooleanSetting r = this.C("Camera Zoom", "Smooth changes in camera field of view", false);
+   public final BooleanSetting w = this.addSetting(new BooleanSetting("Chunk Update", "Keep vanilla chunk appearance; turn off to animate newly visible chunks", true) {
       @Override
       public String getDisplayName() {
          return "Native Chunks";
       }
    });
-   private final l3 S = this.C("Perspective Change", "Ease camera distance when switching perspective", false);
-   private final l3 y = this.C("Chat Messages", "Ease received chat, typed chat and client search text into view", true);
-   private final l3 n = this.C("Items", "Animate hovered inventory items", true);
-   private final li e = this.addSetting(new li("Chunk Animation", "Curve for chunk appearance", "Quart", "Quart", "Circ", "Sine", "Cubic"));
-   private final lo J = this.addSetting(new lo("Speed", "Inventory and chunk entrance duration in tenths of a second", 6.0, 2.0, 10.0, 1.0) {
+   private final BooleanSetting S = this.C("Perspective Change", "Ease camera distance when switching perspective", false);
+   private final BooleanSetting y = this.C("Chat Messages", "Ease received chat, typed chat and client search text into view", true);
+   private final BooleanSetting n = this.C("Items", "Animate hovered inventory items", true);
+   private final ChoiceSetting e = this.addSetting(new ChoiceSetting("Chunk Animation", "Curve for chunk appearance", "Quart", "Quart", "Circ", "Sine", "Cubic"));
+   private final NumericSetting J = this.addSetting(new NumericSetting("Speed", "Inventory and chunk entrance duration in tenths of a second", 6.0, 2.0, 10.0, 1.0) {
       @Override
       public String getDisplayName() {
          return "Duration";
@@ -47,8 +47,8 @@ public final class GUIAnimationModule extends Module {
          super.setFromEditString(Double.toString(Double.parseDouble(var1.strip().replace("s", "")) * 10.0));
       }
    });
-   private final qb F = new qb(0.0);
-   private final qb o = new qb(0.0);
+   private final ClientState615 F = new ClientState615(0.0);
+   private final ClientState615 o = new ClientState615(0.0);
    private final Map<class_1735, GUIAnimationModule.Type_v> B = new WeakHashMap<>();
    private Object d;
    private float V = Float.NaN;
@@ -61,23 +61,23 @@ public final class GUIAnimationModule extends Module {
       this.J.O(() -> !this.w.getValue() || this.Q.getValue());
    }
 
-   private l3 C(String var1, String var2, boolean var3) {
-      return this.addSetting(new l3(var1, var2, var3));
+   private BooleanSetting C(String var1, String var2, boolean var3) {
+      return this.addSetting(new BooleanSetting(var1, var2, var3));
    }
 
    public static GUIAnimationModule Z() {
       return U;
    }
 
-   public List<lb<?>> a() {
+   public List<Setting<?>> a() {
       return List.of(this.v, this.Q, this.y, this.n);
    }
 
-   public List<lb<?>> p() {
+   public List<Setting<?>> p() {
       return List.of(this.r, this.S);
    }
 
-   public List<lb<?>> H$asList() {
+   public List<Setting<?>> H$asList() {
       return List.of(this.w, this.e, this.J);
    }
 
@@ -103,7 +103,7 @@ public final class GUIAnimationModule extends Module {
       }
 
       SmoothCameraModule var1 = SmoothCameraModule.L();
-      return this.isRuntimeActive() && this.S.getValue() && wp.o$aswp_z() == wp.z.D && (var1 == null || !var1.isRuntimeActive());
+      return this.isRuntimeActive() && this.S.getValue() && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.D && (var1 == null || !var1.isRuntimeActive());
    }
 
    public float L$asfloat() {
@@ -130,7 +130,7 @@ public final class GUIAnimationModule extends Module {
          }
 
          double var3 = Math.clamp((System.nanoTime() - var1) / (this.H$aslong() * 1000000.0), 0.0, 1.0);
-         return (float)(0.86 + 0.14 * qb.y.y.f(var3));
+         return (float)(0.86 + 0.14 * ClientState615.y.y.f(var3));
       } else {
          return 1.0F;
       }
@@ -185,7 +185,7 @@ public final class GUIAnimationModule extends Module {
 
    public float e(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && this.r.getValue() && wp.o$aswp_z() == wp.z.D) {
+         if (this.isRuntimeActive() && this.r.getValue() && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.D) {
             long var2 = System.nanoTime();
             if (Float.isNaN(this.V)) {
                this.V = var1;
@@ -206,12 +206,12 @@ public final class GUIAnimationModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.v("GUI", "GUI Animation active: chat and typed input={}, native editing remains immediate", this.y.getValue());
+      ClientLog.v("GUI", "GUI Animation active: chat and typed input={}, native editing remains immediate", this.y.getValue());
    }
 
    @Override
    public void onDisable() {
-      q8.v("GUI", "GUI Animation inactive; text motion settles on the next extraction");
+      ClientLog.v("GUI", "GUI Animation inactive; text motion settles on the next extraction");
       this.F.w(0.0);
       this.o.w(0.0);
       this.B.clear();

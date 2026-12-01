@@ -1,18 +1,18 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
-import com.blacklistclient.w;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.BooleanControlSupport751;
 import java.util.Set;
 import net.minecraft.class_243;
 import net.minecraft.class_746;
 
 public class ElytraFlyModule extends Module {
-   private final lo R = this.addSetting(new lo("Speed", "Target flight speed", 1.5, 0.5, 5.0, 0.1));
-   private final li E = this.addSetting(new li("Mode", "Bounded elytra assistance", "Boost", "Boost", "Glide", "Control"));
+   private final NumericSetting R = this.addSetting(new NumericSetting("Speed", "Target flight speed", 1.5, 0.5, 5.0, 0.1));
+   private final ChoiceSetting E = this.addSetting(new ChoiceSetting("Mode", "Bounded elytra assistance", "Boost", "Boost", "Glide", "Control"));
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    public ElytraFlyModule() {
@@ -22,11 +22,11 @@ public class ElytraFlyModule extends Module {
    @Override
    public void onTick() {
       if (this.isInGame() && mc.field_1724.method_6128()) {
-         int var10000 = ((j.k()) ? 1 : 0);
+         int var10000 = ((VectorGeometrySupport480.k()) ? 1 : 0);
          boolean var5 = false;
          byte var4 = (byte)var10000;
          var10000 = Integer.signum(var4);
-         if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !w.o(this)) {
+         if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !BooleanControlSupport751.o(this)) {
             class_243 var1 = mc.field_1724.method_18798();
             class_243 var2 = mc.field_1724.method_5720().method_1021(this.R.getValue());
             int var13 = ((this.E.G("Glide")) ? 1 : 0);
@@ -51,7 +51,7 @@ public class ElytraFlyModule extends Module {
             boolean var11 = false;
             byte var10 = (byte)var10003;
             var10003 = Integer.signum(var10);
-            var16.method_18799(j.N(var1, var2, ((var10003 | -var10003) >>> 31 ^ 1) == 0 ? 0.04 : 0.08));
+            var16.method_18799(VectorGeometrySupport480.N(var1, var2, ((var10003 | -var10003) >>> 31 ^ 1) == 0 ? 0.04 : 0.08));
             return;
          }
       }

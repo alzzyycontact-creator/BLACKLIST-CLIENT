@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.f8;
-import com.blacklistclient.qo;
+import com.blacklistclient.MinecraftClientSupport356;
+import com.blacklistclient.ClientSupport628;
 import java.util.List;
 import net.minecraft.class_310;
 import net.minecraft.class_5636;
@@ -9,45 +9,45 @@ import net.minecraft.class_2874.class_12326;
 
 public class CustomSkyModule extends Module {
    private static CustomSkyModule q;
-   private final li k = this.addSetting(new li("Sky Style", "World sky effect", "Nebula", "Nebula", "Ocean", "Israel Flag"));
-   private final lo a = this.addSetting(new lo("Animation Speed", "Effect motion speed; zero freezes it", 0.5, 0.0, 2.0, 0.1));
-   private final l3 Q = this.addSetting(new l3("Stars", "Keep a star field visible in the custom sky", true));
-   private final lo T = this.addSetting(new lo("Star Brightness", "Star field brightness", 0.65, 0.0, 1.0, 0.05));
-   private final l3 U = this.addSetting(new l3("Clouds", "Show vanilla clouds", false));
-   private final l3 J = this.addSetting(new l3("Match Fog", "Blend atmospheric fog into the horizon", true));
-   private final lo v = this.addSetting(new lo("Fog Distance", "Multiplier of vanilla atmospheric distance", 1.0, 0.1, 10.0, 0.1));
-   private final lo l = this.addSetting(new lo("Nebula Brightness", "Overall nebula exposure", 1.0, 0.2, 2.0, 0.05));
-   private final lo c = this.addSetting(new lo("Nebula Saturation", "Nebula color richness", 0.9, 0.0, 1.5, 0.05));
-   private final lo n = this.addSetting(new lo("Nebula Intensity", "Cloud and highlight strength", 0.85, 0.0, 1.5, 0.05));
-   private final lo h = this.addSetting(new lo("Nebula Animation Speed", "Cloud motion multiplier; zero freezes cloud motion", 1.0, 0.0, 3.0, 0.1));
-   private final li w = this.addSetting(new li("Nebula Motion", "Flowing clouds or the original slow drift", "Flow", "Flow", "Classic"));
-   private final lo j = this.I("Nebula Flow Strength", "Cloud deformation", 0.35, 0.0, 1.0, 0.05);
-   private final lo F = this.I("Nebula Scale", "Cloud pattern scale", 1.0, 0.5, 2.0, 0.05);
-   private final l0 f = this.addSetting(new l0("Nebula Color", "Cloud artwork tint", -1));
-   private final lo o = this.addSetting(new lo("Star Density", "Procedural star field density", 0.45, 0.0, 1.0, 0.05));
-   private final lo O = this.addSetting(new lo("Nebula Rotation Speed", "Degrees per second; zero stops rotation", 0.02, 0.0, 0.15, 0.01));
-   private final l3 K = this.addSetting(new l3("Show Vanilla Sun", "Show Minecraft's sun", false));
-   private final l3 u = this.addSetting(new l3("Show Vanilla Moon", "Show Minecraft's moon", false));
-   private final l3 V = this.addSetting(new l3("Horizon Blend", "Subtle fade into the fog palette", true));
-   private final lo I = this.I("Exposure", "Sky brightness", 1.0, 0.25, 2.0, 0.05);
-   private final lo H = this.I("Rotation Speed", "Degrees per second", 0.02, -0.2, 0.2, 0.01);
-   private final li p = this.addSetting(new li("Sky Quality", "Procedural noise and caustic detail", "High", "Low", "Medium", "High", "Ultra"));
-   private final lo t = this.I("Caustic Scale", "Size of the fluid light cells", 5.0, 2.0, 10.0, 0.25);
-   private final lo X = this.I("Caustic Intensity", "Brightness of converging light", 0.65, 0.0, 1.5, 0.05);
-   private final lo b = this.I("Caustic Distortion", "Fluid warping strength", 0.8, 0.0, 2.0, 0.1);
-   private final l0 C = this.addSetting(new l0("Ocean Base Color", "Deep water color", -16635057));
-   private final l0 z = this.addSetting(new l0("Ocean Highlight Color", "Caustic light color", -12133155));
-   private com.blacklistclient.lw A;
+   private final ChoiceSetting k = this.addSetting(new ChoiceSetting("Sky Style", "World sky effect", "Nebula", "Nebula", "Ocean", "Israel Flag"));
+   private final NumericSetting a = this.addSetting(new NumericSetting("Animation Speed", "Effect motion speed; zero freezes it", 0.5, 0.0, 2.0, 0.1));
+   private final BooleanSetting Q = this.addSetting(new BooleanSetting("Stars", "Keep a star field visible in the custom sky", true));
+   private final NumericSetting T = this.addSetting(new NumericSetting("Star Brightness", "Star field brightness", 0.65, 0.0, 1.0, 0.05));
+   private final BooleanSetting U = this.addSetting(new BooleanSetting("Clouds", "Show vanilla clouds", false));
+   private final BooleanSetting J = this.addSetting(new BooleanSetting("Match Fog", "Blend atmospheric fog into the horizon", true));
+   private final NumericSetting v = this.addSetting(new NumericSetting("Fog Distance", "Multiplier of vanilla atmospheric distance", 1.0, 0.1, 10.0, 0.1));
+   private final NumericSetting l = this.addSetting(new NumericSetting("Nebula Brightness", "Overall nebula exposure", 1.0, 0.2, 2.0, 0.05));
+   private final NumericSetting c = this.addSetting(new NumericSetting("Nebula Saturation", "Nebula color richness", 0.9, 0.0, 1.5, 0.05));
+   private final NumericSetting n = this.addSetting(new NumericSetting("Nebula Intensity", "Cloud and highlight strength", 0.85, 0.0, 1.5, 0.05));
+   private final NumericSetting h = this.addSetting(new NumericSetting("Nebula Animation Speed", "Cloud motion multiplier; zero freezes cloud motion", 1.0, 0.0, 3.0, 0.1));
+   private final ChoiceSetting w = this.addSetting(new ChoiceSetting("Nebula Motion", "Flowing clouds or the original slow drift", "Flow", "Flow", "Classic"));
+   private final NumericSetting j = this.I("Nebula Flow Strength", "Cloud deformation", 0.35, 0.0, 1.0, 0.05);
+   private final NumericSetting F = this.I("Nebula Scale", "Cloud pattern scale", 1.0, 0.5, 2.0, 0.05);
+   private final ClientSupport572 f = this.addSetting(new ClientSupport572("Nebula Color", "Cloud artwork tint", -1));
+   private final NumericSetting o = this.addSetting(new NumericSetting("Star Density", "Procedural star field density", 0.45, 0.0, 1.0, 0.05));
+   private final NumericSetting O = this.addSetting(new NumericSetting("Nebula Rotation Speed", "Degrees per second; zero stops rotation", 0.02, 0.0, 0.15, 0.01));
+   private final BooleanSetting K = this.addSetting(new BooleanSetting("Show Vanilla Sun", "Show Minecraft's sun", false));
+   private final BooleanSetting u = this.addSetting(new BooleanSetting("Show Vanilla Moon", "Show Minecraft's moon", false));
+   private final BooleanSetting V = this.addSetting(new BooleanSetting("Horizon Blend", "Subtle fade into the fog palette", true));
+   private final NumericSetting I = this.I("Exposure", "Sky brightness", 1.0, 0.25, 2.0, 0.05);
+   private final NumericSetting H = this.I("Rotation Speed", "Degrees per second", 0.02, -0.2, 0.2, 0.01);
+   private final ChoiceSetting p = this.addSetting(new ChoiceSetting("Sky Quality", "Procedural noise and caustic detail", "High", "Low", "Medium", "High", "Ultra"));
+   private final NumericSetting t = this.I("Caustic Scale", "Size of the fluid light cells", 5.0, 2.0, 10.0, 0.25);
+   private final NumericSetting X = this.I("Caustic Intensity", "Brightness of converging light", 0.65, 0.0, 1.5, 0.05);
+   private final NumericSetting b = this.I("Caustic Distortion", "Fluid warping strength", 0.8, 0.0, 2.0, 0.1);
+   private final ClientSupport572 C = this.addSetting(new ClientSupport572("Ocean Base Color", "Deep water color", -16635057));
+   private final ClientSupport572 z = this.addSetting(new ClientSupport572("Ocean Highlight Color", "Caustic light color", -12133155));
+   private com.blacklistclient.ClientData553 A;
 
-   private lo I(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting I(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
-   public li r() {
+   public ChoiceSetting r() {
       return this.k;
    }
 
-   public List<lb<?>> O() {
+   public List<Setting<?>> O() {
       return switch (this.V$asString()) {
          case "Nebula" -> List.of(this.l, this.c, this.n, this.w, this.h, this.j, this.F, this.f, this.O);
          case "Ocean" -> List.of(this.t, this.X, this.b, this.C, this.z);
@@ -55,19 +55,19 @@ public class CustomSkyModule extends Module {
       };
    }
 
-   public List<lb<?>> h$asList() {
+   public List<Setting<?>> h$asList() {
       return List.of(this.l, this.c, this.n, this.f, this.X, this.C, this.z, this.I);
    }
 
-   public List<lb<?>> s() {
+   public List<Setting<?>> s() {
       return List.of(this.a, this.w, this.h, this.O, this.H);
    }
 
-   public List<lb<?>> y$asList() {
+   public List<Setting<?>> y$asList() {
       return List.of(this.Q, this.T, this.o, this.U, this.K, this.u, this.V, this.J, this.v);
    }
 
-   public List<lb<?>> C() {
+   public List<Setting<?>> C() {
       return List.of(this.j, this.F, this.t, this.b, this.p);
    }
 
@@ -175,13 +175,13 @@ public class CustomSkyModule extends Module {
       super("CustomSky", "Use animated custom skies", Category.VISUALS, -1);
       q = this;
 
-      for (lb var4 : new lb[]{this.l, this.c, this.n, this.h, this.O, this.w, this.j, this.F, this.f}) {
+      for (Setting var4 : new Setting[]{this.l, this.c, this.n, this.h, this.O, this.w, this.j, this.F, this.f}) {
          var4.O(this::S);
       }
 
       this.j.O(() -> this.S() && this.P$asboolean());
 
-      for (lb var8 : new lb[]{this.t, this.X, this.b, this.C, this.z}) {
+      for (Setting var8 : new Setting[]{this.t, this.X, this.b, this.C, this.z}) {
          var8.O(() -> this.k.G("Ocean"));
       }
 
@@ -197,7 +197,7 @@ public class CustomSkyModule extends Module {
 
    @Override
    public void onEnable() {
-      f8.R();
+      MinecraftClientSupport356.R();
    }
 
    public static CustomSkyModule M$asCustomSkyModule() {
@@ -213,7 +213,7 @@ public class CustomSkyModule extends Module {
          class_310 var0 = class_310.method_1551();
          return q != null
             && q.isOperational()
-            && f8.Y(q.V$asString())
+            && MinecraftClientSupport356.Y(q.V$asString())
             && var0.field_1687 != null
             && z(var0.field_1687.method_8597().comp_5220())
             && var0.field_1773.method_19418().method_19334() == class_5636.field_27888;
@@ -222,15 +222,15 @@ public class CustomSkyModule extends Module {
       }
    }
 
-   private com.blacklistclient.lw D(int var1, int var2) {
+   private com.blacklistclient.ClientData553 D(int var1, int var2) {
       if (this.A == null || this.A.zenith() != var1 || this.A.horizon() != var2) {
-         this.A = new com.blacklistclient.lw(var1, var2);
+         this.A = new com.blacklistclient.ClientData553(var1, var2);
       }
 
       return this.A;
    }
 
-   public com.blacklistclient.lw Y() {
+   public com.blacklistclient.ClientData553 Y() {
       if (this.k.G("Ocean")) {
          return this.D(this.C.getValue(), this.C.getValue());
       } else {
@@ -252,7 +252,7 @@ public class CustomSkyModule extends Module {
    }
 
    public float Q() {
-      return (float)(qo.x() * this.a.getValue());
+      return (float)(ClientSupport628.x() * this.a.getValue());
    }
 
    public float M$asfloat() {

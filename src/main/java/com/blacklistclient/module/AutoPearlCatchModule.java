@@ -1,18 +1,18 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q226fb0b431f37244;
-import com.blacklist.obf.q4031f93fe72647cb.qf65e76ba6afee893;
-import com.blacklistclient.cc;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.fs;
-import com.blacklistclient.gn;
-import com.blacklistclient.q8;
-import com.blacklistclient.sf;
-import com.blacklistclient.t9;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
-import com.blacklistclient.ym;
+import com.blacklist.obf.q4031f93fe72647cb.ClientInteractionManagerAccessor025;
+import com.blacklist.obf.q4031f93fe72647cb.MinecraftClientAccessor207;
+import com.blacklistclient.ClientState284;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientSupport408;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport657;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
+import com.blacklistclient.VectorGeometrySupport812;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -46,12 +46,12 @@ public final class AutoPearlCatchModule extends Module {
    private static final float Q = 0.05F;
    public static final float g = 2.5F;
    private static AutoPearlCatchModule k;
-   private final lw B = this.addSetting(
-      new lw("Catch Bind", "Press for one pearl catch; pressing again while it throws cancels it. Separate from the module toggle", -1)
+   private final ClientSupport589 B = this.addSetting(
+      new ClientSupport589("Catch Bind", "Press for one pearl catch; pressing again while it throws cancels it. Separate from the module toggle", -1)
    );
-   private final li A = this.addSetting(new li("Direction", "Up throws straight up for height; Look throws where you aim for distance", "Up", "Up", "Look"));
-   private final li j = this.addSetting(
-      new li(
+   private final ChoiceSetting A = this.addSetting(new ChoiceSetting("Direction", "Up throws straight up for height; Look throws where you aim for distance", "Up", "Up", "Look"));
+   private final ChoiceSetting j = this.addSetting(
+      new ChoiceSetting(
          "Timing",
          "Instant throws both in one tick for a catch a few blocks out; Solved aims the wind charge a tick or more later for a farther catch; Fixed Delay throws it along the same look after Delay",
          "Instant",
@@ -60,26 +60,26 @@ public final class AutoPearlCatchModule extends Module {
          "Fixed Delay"
       )
    );
-   private final lo q = this.addSetting(
-      new lo("Delay", "Ticks from the pearl to the wind charge; same-look catches work near straight up", 2.0, 1.0, 10.0, 1.0)
+   private final NumericSetting q = this.addSetting(
+      new NumericSetting("Delay", "Ticks from the pearl to the wind charge; same-look catches work near straight up", 2.0, 1.0, 10.0, 1.0)
    );
-   private final lo e = this.addSetting(
-      new lo(
+   private final NumericSetting e = this.addSetting(
+      new NumericSetting(
          "Turn Speed", "Maximum player turn in degrees per tick; your camera stays on your look. 180 with Humanize off turns at once", 90.0, 10.0, 180.0, 5.0
       )
    );
-   private final l3 G = this.addSetting(new l3("Swap Back", "Return to your previous hotbar slot after each throw", true));
-   private final lo F = this.addSetting(
-      new lo("Return Speed", "Most the player turns per tick back to your look after the last throw. 180 returns at once", 40.0, 10.0, 180.0, 5.0)
+   private final BooleanSetting G = this.addSetting(new BooleanSetting("Swap Back", "Return to your previous hotbar slot after each throw", true));
+   private final NumericSetting F = this.addSetting(
+      new NumericSetting("Return Speed", "Most the player turns per tick back to your look after the last throw. 180 returns at once", 40.0, 10.0, 180.0, 5.0)
    );
-   private final l3 J = this.addSetting(
-      new l3(
+   private final BooleanSetting J = this.addSetting(
+      new BooleanSetting(
          "Humanize", "Turn like a hand on a mouse: speed up, ease in, drift a little and move in whole sensitivity steps. Off turns in straight lines", true
       )
    );
-   private final gn d = new gn();
-   private final fs L = new fs(this);
-   private final cc S = new cc();
+   private final ClientSupport408 d = new ClientSupport408();
+   private final MinecraftClientSupport376 L = new MinecraftClientSupport376(this);
+   private final ClientState284 S = new ClientState284();
    private final Set<Integer> p = new HashSet<>();
    private final List<AutoPearlCatchModule.Type_m> z = new ArrayList<>();
    private class_746 m;
@@ -90,7 +90,7 @@ public final class AutoPearlCatchModule extends Module {
    private float[] Y;
    private float E;
    private float t;
-   private List<sf.c> C;
+   private List<VectorGeometrySupport657.c> C;
    private class_243 r;
    private class_243 Z = class_243.field_1353;
    private class_243 H;
@@ -101,8 +101,8 @@ public final class AutoPearlCatchModule extends Module {
    private float D;
    private float u;
    private class_1684 n;
-   private sf.p s;
-   private sf.p b;
+   private VectorGeometrySupport657.p s;
+   private VectorGeometrySupport657.p b;
    private String I = "Set a Catch Bind";
 
    public AutoPearlCatchModule() {
@@ -118,15 +118,15 @@ public final class AutoPearlCatchModule extends Module {
       return k;
    }
 
-   public List<lb<?>> t() {
+   public List<Setting<?>> t() {
       return List.of(this.B, this.A, this.j, this.q);
    }
 
-   public List<lb<?>> x$asList() {
+   public List<Setting<?>> x$asList() {
       return List.of(this.e, this.F, this.J, this.G);
    }
 
-   public gn k() {
+   public ClientSupport408 k() {
       return this.d;
    }
 
@@ -144,8 +144,8 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -192,13 +192,13 @@ public final class AutoPearlCatchModule extends Module {
                this.m.method_36457(var1[1]);
                this.m.field_5982 = var1[0];
                this.m.field_6004 = var1[1];
-               q8.G("PearlCatch", "World changed during a catch; your look (yaw {} pitch {}) restored", V(var1[0]), V(var1[1]));
+               ClientLog.G("PearlCatch", "World changed during a catch; your look (yaw {} pitch {}) restored", V(var1[0]), V(var1[1]));
             }
          }
 
          this.N++;
-         if (wp.o$aswp_z() == wp.z.V) {
-            this.Y = wp.N(wp.g(), wp.J(), mc.field_1690.method_31044().method_31035());
+         if (VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.V) {
+            this.Y = VectorGeometrySupport776.N(VectorGeometrySupport776.g(), VectorGeometrySupport776.J(), mc.field_1690.method_31044().method_31035());
          }
 
          class_243 var13 = this.m.method_73189();
@@ -206,8 +206,8 @@ public final class AutoPearlCatchModule extends Module {
          this.r = var13;
          this.W();
          byte var2 = (byte)((this.S.L()) ? 1 : 0);
-         cc.u var3 = this.S.a();
-         if (var3 == cc.u.x) {
+         ClientState284.u var3 = this.S.a();
+         if (var3 == ClientState284.u.x) {
             boolean var8 = false;
             byte var7 = var2;
             int var15 = Integer.signum(var7);
@@ -231,7 +231,7 @@ public final class AutoPearlCatchModule extends Module {
                this.e(var4);
             } else if (this.S.y(this.N)) {
                String var10001;
-               if (var3 == cc.u.E) {
+               if (var3 == ClientState284.u.E) {
                   var10001 = "The view did not reach the throw angle in time";
                } else {
                   byte var18 = (byte)((this.w$asboolean()) ? 1 : 0);
@@ -245,7 +245,7 @@ public final class AutoPearlCatchModule extends Module {
 
                this.e(var10001);
             } else {
-               if (var3 == cc.u.E) {
+               if (var3 == ClientState284.u.E) {
                   this.r();
                } else {
                   this.N();
@@ -290,7 +290,7 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private float j(class_1792 var1) {
-      int var2 = fk.T(var1, true);
+      int var2 = BooleanControlSupport368.T(var1, true);
       if (var2 == -1) {
          return 0.0F;
       }
@@ -327,9 +327,9 @@ public final class AutoPearlCatchModule extends Module {
          float var4 = var2[1];
          float var5 = this.J() ? -90.0F : var4;
          class_243 var6 = this.m.method_33571();
-         sf.p var7;
+         VectorGeometrySupport657.p var7;
          if (this.U()) {
-            sf.j var8 = sf.S(var6, var3, var5, this.G(), this.i(), 0.6);
+            VectorGeometrySupport657.j var8 = VectorGeometrySupport657.S(var6, var3, var5, this.G(), this.i(), 0.6);
             if (var8 == null) {
                this.C(this.J() ? "No instant catch: clear the space above you" : "No instant catch along this look; clear the space ahead");
                return;
@@ -338,9 +338,9 @@ public final class AutoPearlCatchModule extends Module {
             var5 = var8.pitch();
             var7 = var8.plan();
          } else {
-            class_243 var11 = sf.x(var3, var5);
+            class_243 var11 = VectorGeometrySupport657.x(var3, var5);
             var7 = this.w$asboolean()
-               ? sf.n(this.E(var6, var11, this.G(), this.q.getValue().intValue()), var6, this.G(), var11, this.i())
+               ? VectorGeometrySupport657.n(this.E(var6, var11, this.G(), this.q.getValue().intValue()), var6, this.G(), var11, this.i())
                : this.o(var6, var11, this.G());
             if (var7 == null || var7.reliability() < 0.6) {
                this.C(this.u(var7));
@@ -362,7 +362,7 @@ public final class AutoPearlCatchModule extends Module {
          this.S.k(this.N, 20);
          this.d.z();
          this.I = this.b(var3, var5) ? "Throwing" : "Turning to throw";
-         q8.G(
+         ClientLog.G(
             "PearlCatch",
             "Catch started; direction={}, timing={}, pitch {}{}, forecast catch on step {} at {} ({}/{} samples)",
             this.A.getValue(),
@@ -378,11 +378,11 @@ public final class AutoPearlCatchModule extends Module {
       }
    }
 
-   private sf.p o(class_243 var1, class_243 var2, class_243 var3) {
-      sf.p var4 = null;
+   private VectorGeometrySupport657.p o(class_243 var1, class_243 var2, class_243 var3) {
+      VectorGeometrySupport657.p var4 = null;
 
       for (int var5 = 1; var5 <= 20; var5++) {
-         sf.p var6 = sf.p(this.E(var1, var2, var3, var5), var1, var3, this.i());
+         VectorGeometrySupport657.p var6 = VectorGeometrySupport657.p(this.E(var1, var2, var3, var5), var1, var3, this.i());
          if (var6 != null && var6.reliability() >= 0.6) {
             return var6;
          }
@@ -395,11 +395,11 @@ public final class AutoPearlCatchModule extends Module {
       return var4;
    }
 
-   private List<sf.c> E(class_243 var1, class_243 var2, class_243 var3, int var4) {
-      return sf.T(var1, var2, var3, var4, this.i());
+   private List<VectorGeometrySupport657.c> E(class_243 var1, class_243 var2, class_243 var3, int var4) {
+      return VectorGeometrySupport657.T(var1, var2, var3, var4, this.i());
    }
 
-   private String u(sf.p var1) {
+   private String u(VectorGeometrySupport657.p var1) {
       if (this.w$asboolean() && !this.J()) {
          return "Fixed Delay only catches near straight up; use Instant or Solved for Look";
       } else if (var1 == null) {
@@ -416,16 +416,16 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private void r() {
-      if (cr.a(this)) {
+      if (BooleanControlSupport299.a(this)) {
          this.g(this.D, this.u);
       }
 
-      cr.y(this, this.U() ? this::f : this::n, this::F$asboolean);
+      BooleanControlSupport299.y(this, this.U() ? this::f : this::n, this::F$asboolean);
    }
 
    private boolean F$asboolean() {
       if (!this.isRuntimeActive()
-         || this.S.a() != cc.u.E
+         || this.S.a() != ClientState284.u.E
          || this.d() != null
          || (this.U() ? !this.w(this.D, this.u, 2.5F) : !this.b(this.D, this.u))
          || !this.u(class_1802.field_8634)
@@ -439,8 +439,8 @@ public final class AutoPearlCatchModule extends Module {
          return false;
       } else {
          class_243 var1 = this.m.method_33571();
-         class_243 var2 = sf.x(this.m.method_36454(), this.m.method_36455());
-         sf.p var3 = sf.n(sf.I(var1, var2, this.G(), this.i()), var1, this.G(), var2, this.i());
+         class_243 var2 = VectorGeometrySupport657.x(this.m.method_36454(), this.m.method_36455());
+         VectorGeometrySupport657.p var3 = VectorGeometrySupport657.n(VectorGeometrySupport657.I(var1, var2, this.G(), this.i()), var1, this.G(), var2, this.i());
          if (var3 != null && !(var3.reliability() < 0.6)) {
             this.b = var3;
             return true;
@@ -451,7 +451,7 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private void f() {
-      sf.p var1 = this.b;
+      VectorGeometrySupport657.p var1 = this.b;
       this.O = this.m.method_73189();
       boolean var7;
       byte var3 = 0;
@@ -476,7 +476,7 @@ public final class AutoPearlCatchModule extends Module {
          this.S.m();
          this.H(var1);
          this.I = "Pearl and wind charge thrown together";
-         q8.G(
+         ClientLog.G(
             "PearlCatch",
             "Instant pair thrown at yaw {} pitch {} from {} after a turn of {}; expected catch on step {} at {} ({}/{} samples)",
             V(this.m.method_36454()),
@@ -501,11 +501,11 @@ public final class AutoPearlCatchModule extends Module {
          this.D = this.m.method_36454();
          this.u = this.m.method_36455();
          this.X = var1;
-         this.o = sf.x(this.D, this.u);
+         this.o = VectorGeometrySupport657.x(this.D, this.u);
          this.w = var2;
          this.S.L(this.N, this.w$asboolean() ? this.q.getValue().intValue() + 1 : 21);
          this.I = this.w$asboolean() ? "Pearl thrown; wind charge in " + this.q.getValue().intValue() + " ticks" : "Pearl thrown; aiming the wind charge";
-         q8.G("PearlCatch", "Pearl thrown at yaw {} pitch {} from {} after a turn of {}", V(this.D), V(this.u), s(var1), this.d.E());
+         ClientLog.G("PearlCatch", "Pearl thrown at yaw {} pitch {} from {} after a turn of {}", V(this.D), V(this.u), s(var1), this.d.E());
          this.d.z();
       }
    }
@@ -515,30 +515,30 @@ public final class AutoPearlCatchModule extends Module {
       if (this.n != null && this.n.method_31481()) {
          this.e("The pearl came down before the wind charge");
       } else if (this.w$asboolean()) {
-         if (cr.a(this)) {
+         if (BooleanControlSupport299.a(this)) {
             this.g(this.D, this.u);
          }
 
          if (this.S.z(this.N) >= this.q.getValue().intValue()) {
-            cr.y(this, this::w$asvoid, this::Q);
+            BooleanControlSupport299.y(this, this::w$asvoid, this::Q);
          }
       } else {
-         List<com.blacklistclient.sf.c> var1 = this.V$asList();
+         List<com.blacklistclient.VectorGeometrySupport657.c> var1 = this.V$asList();
          if (this.H == null) {
-            this.H = ((sf.c)var1.get(0)).N();
+            this.H = ((VectorGeometrySupport657.c)var1.get(0)).N();
          }
 
-         sf.p var2 = sf.p(var1, this.m.method_33571(), this.G(), this.i());
+         VectorGeometrySupport657.p var2 = VectorGeometrySupport657.p(var1, this.m.method_33571(), this.G(), this.i());
          if (var2 != null && !(var2.reliability() < 0.6)) {
             this.s = var2;
-            float[] var3 = t9.X(class_243.field_1353, var2.direction());
+            float[] var3 = VectorGeometrySupport685.X(class_243.field_1353, var2.direction());
             this.D = var3[0];
             this.u = class_3532.method_15363(var3[1], -90.0F, 90.0F);
-            if (cr.a(this)) {
+            if (BooleanControlSupport299.a(this)) {
                this.g(this.D, this.u);
             }
 
-            cr.y(this, this::w$asvoid, this::Q);
+            BooleanControlSupport299.y(this, this::w$asvoid, this::Q);
             this.I = "Aiming wind charge";
          } else {
             this.I = "Waiting for a reliable catch line";
@@ -548,13 +548,13 @@ public final class AutoPearlCatchModule extends Module {
 
    private boolean Q() {
       if (this.isRuntimeActive()
-         && this.S.a() == cc.u.v
+         && this.S.a() == ClientState284.u.v
          && this.d() == null
          && this.u(class_1802.field_49098)
          && this.C(class_1802.field_49098)
          && !AuraModule.d$asboolean()) {
-         class_243 var1 = sf.x(this.m.method_36454(), this.m.method_36455());
-         sf.p var2 = sf.n(this.V$asList(), this.m.method_33571(), this.G(), var1, this.i());
+         class_243 var1 = VectorGeometrySupport657.x(this.m.method_36454(), this.m.method_36455());
+         VectorGeometrySupport657.p var2 = VectorGeometrySupport657.n(this.V$asList(), this.m.method_33571(), this.G(), var1, this.i());
          if (this.w$asboolean()) {
             this.b = var2;
             return this.S.z(this.N) == this.q.getValue().intValue() && this.b(this.D, this.u);
@@ -570,7 +570,7 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private void w$asvoid() {
-      sf.p var1 = this.b;
+      VectorGeometrySupport657.p var1 = this.b;
       long var2 = this.S.z(this.N);
       if (!this.X(class_1802.field_49098)) {
          this.e("The wind charge throw was rejected");
@@ -581,9 +581,9 @@ public final class AutoPearlCatchModule extends Module {
          this.H(var1);
          this.I = "Wind charge thrown";
          if (var1 == null) {
-            q8.G("PearlCatch", "Wind charge thrown {} ticks after the pearl; no catch expected along this look", var2);
+            ClientLog.G("PearlCatch", "Wind charge thrown {} ticks after the pearl; no catch expected along this look", var2);
          } else {
-            q8.G(
+            ClientLog.G(
                "PearlCatch",
                "Wind charge thrown {} ticks after the pearl at yaw {} pitch {}; expected catch on step {} at {} ({}/{} samples){}",
                var2,
@@ -599,7 +599,7 @@ public final class AutoPearlCatchModule extends Module {
       }
    }
 
-   private void H(sf.p var1) {
+   private void H(VectorGeometrySupport657.p var1) {
       if (this.z.size() >= 4) {
          this.z.remove(0);
       }
@@ -628,7 +628,7 @@ public final class AutoPearlCatchModule extends Module {
          }
 
          if (var2.c == null && !var2.t && var2.u < 0L && var3 != null) {
-            var2.c = sf.H(new sf.y(var3.method_73189(), var3.method_18798(), 1 + var3.field_6012), this.i()).N();
+            var2.c = VectorGeometrySupport657.H(new VectorGeometrySupport657.y(var3.method_73189(), var3.method_18798(), 1 + var3.field_6012), this.i()).N();
             var2.t = true;
          }
 
@@ -637,7 +637,7 @@ public final class AutoPearlCatchModule extends Module {
             var1.remove();
          } else if (this.N - var2.V >= 0L) {
             String var4 = var3 == null ? "Pearl not seen; the outcome is unknown" : "No catch observed in time";
-            q8.G("PearlCatch", "{}, {} ticks after the wind charge", var4, this.N - var2.p);
+            ClientLog.G("PearlCatch", "{}, {} ticks after the wind charge", var4, this.N - var2.p);
             if (!this.S.E()) {
                this.I = var4;
             }
@@ -685,7 +685,7 @@ public final class AutoPearlCatchModule extends Module {
          var7 = String.format(Locale.ROOT, "Caught %.1f blocks out, %.1f up", var2.method_1022(var1.S), var2.field_1351 - var1.S.field_1351);
       }
 
-      q8.G(
+      ClientLog.G(
          "PearlCatch",
          "{}; now at {}, expected {} ({} blocks off), {} ticks after the wind charge",
          var7,
@@ -699,7 +699,7 @@ public final class AutoPearlCatchModule extends Module {
       }
    }
 
-   private List<sf.c> V$asList() {
+   private List<VectorGeometrySupport657.c> V$asList() {
       if (this.f != this.N || this.C == null) {
          this.C = this.E(this.X, this.o, this.w, (int)Math.max(1L, this.S.z(this.N)));
          this.f = this.N;
@@ -713,7 +713,7 @@ public final class AutoPearlCatchModule extends Module {
          for (class_1297 var2 : mc.field_1687.method_18112()) {
             if (var2 instanceof class_1684 var3 && !var3.method_31481() && var3.method_24921() == this.m && !this.p.contains(var3.method_5628())) {
                this.n = var3;
-               q8.v("PearlCatch", "Own pearl seen {} ticks after the throw, {} client ticks old", this.S.z(this.N), var3.field_6012);
+               ClientLog.v("PearlCatch", "Own pearl seen {} ticks after the throw, {} client ticks old", this.S.z(this.N), var3.field_6012);
                return;
             }
          }
@@ -721,11 +721,11 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private String d() {
-      if (!cr.f() || mc.field_1755 != null) {
+      if (!BooleanControlSupport299.f() || mc.field_1755 != null) {
          return "Paused: a screen is open";
       } else if (!mc.method_1569()) {
          return "Paused: the window lost focus";
-      } else if (wp.o$aswp_z() != wp.z.V && !wp.h(wp.z.V)) {
+      } else if (VectorGeometrySupport776.o$aswp_z() != VectorGeometrySupport776.z.V && !VectorGeometrySupport776.h(VectorGeometrySupport776.z.V)) {
          return "Paused: Freecam or Freelook holds the view";
       } else if (this.m.method_5765()) {
          return "Not while riding";
@@ -739,9 +739,9 @@ public final class AutoPearlCatchModule extends Module {
          return "Stop using your item first";
       } else if (AuraModule.d$asboolean()) {
          return "Paused while Kill Aura lowers your shield";
-      } else if (fk.T(class_1802.field_8634, true) == -1) {
+      } else if (BooleanControlSupport368.T(class_1802.field_8634, true) == -1) {
          return "No ender pearls in your hotbar or hands";
-      } else if (fk.T(class_1802.field_49098, true) == -1) {
+      } else if (BooleanControlSupport368.T(class_1802.field_49098, true) == -1) {
          return "No wind charges in your hotbar or hands";
       } else {
          return !this.m.method_31549().field_7480 && this.m.method_6032() + this.m.method_6067() <= 5.0 ? "The 5 HP pearl hit would be lethal" : null;
@@ -749,7 +749,7 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private boolean u(class_1792 var1) {
-      int var2 = fk.T(var1, true);
+      int var2 = BooleanControlSupport368.T(var1, true);
       if (var2 == -1) {
          return false;
       }
@@ -759,8 +759,8 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private boolean C(class_1792 var1) {
-      int var2 = fk.T(var1, true);
-      return var2 == -2 || var2 == this.m.method_31548().method_67532() || var2 >= 0 && fs.o(this);
+      int var2 = BooleanControlSupport368.T(var1, true);
+      return var2 == -2 || var2 == this.m.method_31548().method_67532() || var2 >= 0 && MinecraftClientSupport376.o(this);
    }
 
    private boolean X(class_1792 var1) {
@@ -772,7 +772,7 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private boolean L(class_1792 var1) {
-      int var2 = fk.T(var1, true);
+      int var2 = BooleanControlSupport368.T(var1, true);
       if (var2 == -1) {
          return false;
       }
@@ -784,8 +784,8 @@ public final class AutoPearlCatchModule extends Module {
 
       boolean var4 = mc.field_1761.method_2919(this.m, var3).method_23665();
       if (var4) {
-         w6.H(this.m, var3);
-         ((qf65e76ba6afee893)mc).blacklistUseDelay(4);
+         ClientSupport758.H(this.m, var3);
+         ((MinecraftClientAccessor207)mc).blacklistUseDelay(4);
       }
 
       return var4;
@@ -796,25 +796,25 @@ public final class AutoPearlCatchModule extends Module {
          int var1 = this.m == null ? -1 : this.m.method_31548().method_67532();
          this.L.o(getMc(), this.G.getValue());
          if (this.m != null && this.m == mc.field_1724 && mc.field_1761 != null && var1 != this.m.method_31548().method_67532()) {
-            ((q226fb0b431f37244)mc.field_1761).blacklistSyncCarriedItem();
+            ((ClientInteractionManagerAccessor025)mc.field_1761).blacklistSyncCarriedItem();
          }
       }
    }
 
    private float[] F$asArrayfloat() {
-      return !wp.Y() ? new float[]{this.m.method_36454(), this.m.method_36455()} : wp.N(wp.g(), wp.J(), mc.field_1690.method_31044().method_31035());
+      return !VectorGeometrySupport776.Y() ? new float[]{this.m.method_36454(), this.m.method_36455()} : VectorGeometrySupport776.N(VectorGeometrySupport776.g(), VectorGeometrySupport776.J(), mc.field_1690.method_31044().method_31035());
    }
 
    private void g(float var1, float var2) {
-      wp.S(wp.z.V);
-      if (wp.o$aswp_z() == wp.z.V) {
+      VectorGeometrySupport776.S(VectorGeometrySupport776.z.V);
+      if (VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.V) {
          float[] var3 = this.d.j(this.m.method_36454(), this.m.method_36455(), var1, var2, this.e.getValue(), this.J.getValue());
-         t9.O(this, t9.v.p, var3[0], var3[1], 1.0);
+         VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.p, var3[0], var3[1], 1.0);
       }
    }
 
    private boolean b(float var1, float var2) {
-      return this.w(var1, var2, gn.l(this.J.getValue(), 0.05F, a_.i()));
+      return this.w(var1, var2, ClientSupport408.l(this.J.getValue(), 0.05F, VectorGeometrySupport561.i()));
    }
 
    private boolean w(float var1, float var2, float var3) {
@@ -831,8 +831,8 @@ public final class AutoPearlCatchModule extends Module {
       return var2 == null ? 0 : Math.max(0, Math.round(var2.method_2959() / 50.0F));
    }
 
-   private sf.k i() {
-      return new ym(this.M, this.m);
+   private VectorGeometrySupport657.k i() {
+      return new VectorGeometrySupport812(this.M, this.m);
    }
 
    private boolean J() {
@@ -857,23 +857,23 @@ public final class AutoPearlCatchModule extends Module {
 
    private void C(String var1) {
       this.I = var1;
-      q8.G("PearlCatch", "Catch refused: {}", var1);
+      ClientLog.G("PearlCatch", "Catch refused: {}", var1);
    }
 
    private void e(String var1) {
       boolean var2 = this.S.E();
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       this.h();
       this.H();
       if (var2) {
          this.I = var1;
-         q8.G("PearlCatch", "Catch cancelled: {}", var1);
+         ClientLog.G("PearlCatch", "Catch cancelled: {}", var1);
       }
    }
 
    private void H() {
       this.S.v();
-      wp.g(wp.z.V, this.d, this.F.getValue(), this.J.getValue());
+      VectorGeometrySupport776.g(VectorGeometrySupport776.z.V, this.d, this.F.getValue(), this.J.getValue());
       this.p.clear();
       this.n = null;
       this.s = this.b = null;
@@ -891,7 +891,7 @@ public final class AutoPearlCatchModule extends Module {
       this.v = Long.MIN_VALUE;
       this.H();
       this.I = this.B.getValue() < 0 ? "Set a Catch Bind" : "Ready";
-      q8.G(
+      ClientLog.G(
          "PearlCatch",
          "Enabled; direction={}, timing={}, delay={}, turn speed={}, return speed={}, humanize={}",
          this.A.getValue(),
@@ -909,13 +909,13 @@ public final class AutoPearlCatchModule extends Module {
       this.z.clear();
       this.m = null;
       this.M = null;
-      q8.G("PearlCatch", "Disabled; pending throws and aim released");
+      ClientLog.G("PearlCatch", "Disabled; pending throws and aim released");
    }
 
    private static final class Type_m {
       final Set<Integer> K;
       final class_243 S;
-      final sf.p q;
+      final VectorGeometrySupport657.p q;
       final long p;
       final long V;
       class_1684 N;
@@ -923,7 +923,7 @@ public final class AutoPearlCatchModule extends Module {
       boolean t;
       long u = -1L;
 
-      Type_m(Set<Integer> var1, class_243 var2, sf.p var3, class_243 var4, long var5, long var7) {
+      Type_m(Set<Integer> var1, class_243 var2, VectorGeometrySupport657.p var3, class_243 var4, long var5, long var7) {
          this.K = var1;
          this.S = var2;
          this.q = var3;

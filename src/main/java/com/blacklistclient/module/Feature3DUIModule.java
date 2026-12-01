@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q58db36eeaf095e51;
-import com.blacklistclient.q8;
-import com.blacklistclient.qb;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.Minecraft465Accessor072;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientState615;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Locale;
 import net.minecraft.class_10042;
 import net.minecraft.class_1297;
@@ -27,19 +27,19 @@ import net.minecraft.class_3959.class_3960;
 
 public final class Feature3DUIModule extends Module {
    private static Feature3DUIModule m;
-   private final li O = this.addSetting(new li("Screens", "Which menus open in 3D", "Inventory", "Inventory", "All Containers"));
-   private final li k = this.addSetting(new li("Side", "Screen side for the menu; the camera moves over the opposite shoulder", "Right", "Right", "Left"));
-   private final lo G = this.addSetting(new lo("Menu Angle", "Degrees the menu turns toward the center of the view", 14.0, 0.0, 45.0, 1.0));
-   private final lo Y = this.addSetting(new lo("Menu Screen Height", "On-screen menu height, tabs included, as a percent of the screen", 76.0, 30.0, 90.0, 1.0));
-   private final lo J = this.addSetting(new lo("Camera Distance", "Camera distance behind the player in blocks", 1.1, 0.6, 4.0, 0.1));
-   private final lo K = this.addSetting(new lo("Camera Offset", "Sideways camera offset in blocks", 0.5, 0.0, 1.5, 0.05));
-   private final lo g = this.addSetting(new lo("Camera Height", "Camera height relative to the torso in blocks", 0.1, -0.6, 0.6, 0.05));
-   private final lo A = this.addSetting(new lo("Camera Pitch", "Camera pitch in degrees; positive looks down", 3.0, -15.0, 40.0, 1.0));
-   private final lo X = this.addSetting(new lo("Transition", "Camera and menu transition in milliseconds", 320.0, 0.0, 800.0, 10.0));
-   private final l3 L = this.addSetting(new l3("Dim Background", "Keep the vanilla darkened backdrop behind the menu", false));
-   private final l3 t = this.addSetting(new l3("Show HUD", "Keep the hotbar and HUD visible while a 3D menu is open", true));
-   private final li R = this.addSetting(
-      new li(
+   private final ChoiceSetting O = this.addSetting(new ChoiceSetting("Screens", "Which menus open in 3D", "Inventory", "Inventory", "All Containers"));
+   private final ChoiceSetting k = this.addSetting(new ChoiceSetting("Side", "Screen side for the menu; the camera moves over the opposite shoulder", "Right", "Right", "Left"));
+   private final NumericSetting G = this.addSetting(new NumericSetting("Menu Angle", "Degrees the menu turns toward the center of the view", 14.0, 0.0, 45.0, 1.0));
+   private final NumericSetting Y = this.addSetting(new NumericSetting("Menu Screen Height", "On-screen menu height, tabs included, as a percent of the screen", 76.0, 30.0, 90.0, 1.0));
+   private final NumericSetting J = this.addSetting(new NumericSetting("Camera Distance", "Camera distance behind the player in blocks", 1.1, 0.6, 4.0, 0.1));
+   private final NumericSetting K = this.addSetting(new NumericSetting("Camera Offset", "Sideways camera offset in blocks", 0.5, 0.0, 1.5, 0.05));
+   private final NumericSetting g = this.addSetting(new NumericSetting("Camera Height", "Camera height relative to the torso in blocks", 0.1, -0.6, 0.6, 0.05));
+   private final NumericSetting A = this.addSetting(new NumericSetting("Camera Pitch", "Camera pitch in degrees; positive looks down", 3.0, -15.0, 40.0, 1.0));
+   private final NumericSetting X = this.addSetting(new NumericSetting("Transition", "Camera and menu transition in milliseconds", 320.0, 0.0, 800.0, 10.0));
+   private final BooleanSetting L = this.addSetting(new BooleanSetting("Dim Background", "Keep the vanilla darkened backdrop behind the menu", false));
+   private final BooleanSetting t = this.addSetting(new BooleanSetting("Show HUD", "Keep the hotbar and HUD visible while a 3D menu is open", true));
+   private final ChoiceSetting R = this.addSetting(
+      new ChoiceSetting(
          "Player Facing",
          "Where your player turns while a 3D menu is open: its own way, around to look at you, or by Player Turn. Only you see it",
          "Forward",
@@ -48,8 +48,8 @@ public final class Feature3DUIModule extends Module {
          "Custom"
       )
    );
-   private final lo e = this.addSetting(new lo("Player Turn", "Degrees your player turns from its own facing; 180 faces the camera", 180.0, -180.0, 180.0, 5.0));
-   private final qb u = new qb(0.0);
+   private final NumericSetting e = this.addSetting(new NumericSetting("Player Turn", "Degrees your player turns from its own facing; 180 faces the camera", 180.0, -180.0, 180.0, 5.0));
+   private final ClientState615 u = new ClientState615(0.0);
    private class_5498 o;
    private boolean d;
    private static final double z = 3.5;
@@ -73,7 +73,7 @@ public final class Feature3DUIModule extends Module {
          && var2.method_5805()
          && !var2.method_6113()
          && !var2.method_7325()
-         && !wp.d()
+         && !VectorGeometrySupport776.d()
          && !FreelookModule.l();
    }
 
@@ -87,7 +87,7 @@ public final class Feature3DUIModule extends Module {
 
    private double X() {
       boolean var1 = this.d(getMc().field_1755);
-      double var2 = this.u.G(var1 ? 1.0 : 0.0, this.X.getValue().intValue(), qb.y.E);
+      double var2 = this.u.G(var1 ? 1.0 : 0.0, this.X.getValue().intValue(), ClientState615.y.E);
       return Math.clamp(var2, 0.0, 1.0);
    }
 
@@ -110,9 +110,9 @@ public final class Feature3DUIModule extends Module {
             class_315 var3 = getMc().field_1690;
             if (this.o == null) {
                this.o = var3.method_31044();
-               q8.v("Camera", "3D UI view engaged from {}", this.o);
+               ClientLog.v("Camera", "3D UI view engaged from {}", this.o);
             } else if (var3.method_31044() != class_5498.field_26665) {
-               q8.v("Camera", "3D UI view yielded to perspective {}", var3.method_31044());
+               ClientLog.v("Camera", "3D UI view yielded to perspective {}", var3.method_31044());
                this.o = null;
                this.u.w(0.0);
                return;
@@ -132,7 +132,7 @@ public final class Feature3DUIModule extends Module {
             var2.method_31043(this.o);
          }
 
-         q8.v("Camera", "3D UI view released ({}), perspective {}", var1, var2.method_31044());
+         ClientLog.v("Camera", "3D UI view released ({}), perspective {}", var1, var2.method_31044());
          this.o = null;
       }
    }
@@ -234,23 +234,23 @@ public final class Feature3DUIModule extends Module {
       }
    }
 
-   public static com.blacklistclient.lb.z q(class_437 var0) {
+   public static com.blacklistclient.GuiDrawingSupport532.z q(class_437 var0) {
       Feature3DUIModule var1 = m;
-      com.blacklistclient.lb.z var2 = var1 == null ? null : var1.n(var0);
-      com.blacklistclient.lb.K(var0, var2);
+      com.blacklistclient.GuiDrawingSupport532.z var2 = var1 == null ? null : var1.n(var0);
+      com.blacklistclient.GuiDrawingSupport532.K(var0, var2);
       return var2;
    }
 
-   private com.blacklistclient.lb.z n(class_437 var1) {
+   private com.blacklistclient.GuiDrawingSupport532.z n(class_437 var1) {
       if (this.o != null && this.d(var1)) {
          double var2 = this.X();
          if (var2 <= 0.001) {
             return null;
          }
 
-         double[] var4 = com.blacklistclient.lb.Q(var1);
+         double[] var4 = com.blacklistclient.GuiDrawingSupport532.Q(var1);
          if (var4 == null) {
-            q58db36eeaf095e51 var5 = (q58db36eeaf095e51)var1;
+            Minecraft465Accessor072 var5 = (Minecraft465Accessor072)var1;
             var4 = new double[]{var5.blacklistLeftPos(), var5.blacklistTopPos(), var5.blacklistLeftPos() + var5.blacklistImageWidth(), var5.blacklistTopPos() + var5.blacklistImageHeight()};
          }
 
@@ -263,7 +263,7 @@ public final class Feature3DUIModule extends Module {
          int var17 = this.k.G("Right") ? 1 : -1;
          double var18 = -var17 * Math.toRadians(this.G.getValue());
          double var20 = 3.5 * Math.max(1.0, (var9 - var41) / 2.0);
-         double[] var22 = com.blacklistclient.lb.z.of(var13, var15, 0.0, 0.0, 1.0, var18, var20).bounds(var41, var7, var9, var11);
+         double[] var22 = com.blacklistclient.GuiDrawingSupport532.z.of(var13, var15, 0.0, 0.0, 1.0, var18, var20).bounds(var41, var7, var9, var11);
          double var23 = 8.0;
          double var25 = var1.field_22789;
          double var27 = var1.field_22790;
@@ -276,7 +276,7 @@ public final class Feature3DUIModule extends Module {
          double var35 = var27 / 2.0 - var29 * (var22[1] + var22[3]) / 2.0;
          if (var2 >= 0.999 && !this.d) {
             this.d = true;
-            q8.v(
+            ClientLog.v(
                "GUI",
                "3D UI menu settled: {} content {}..{} x {}..{} (measured={}), scale {}, target {} {} in {}x{}",
                var1.getClass().getSimpleName(),
@@ -284,7 +284,7 @@ public final class Feature3DUIModule extends Module {
                Math.round(var9),
                Math.round(var7),
                Math.round(var11),
-               com.blacklistclient.lb.Q(var1) != null,
+               com.blacklistclient.GuiDrawingSupport532.Q(var1) != null,
                String.format(Locale.ROOT, "%.2f", var29),
                Math.round(var33),
                Math.round(var35),
@@ -297,7 +297,7 @@ public final class Feature3DUIModule extends Module {
 
          double var37 = var2;
          double var39 = class_3532.method_16436(var37, 1.0, var29);
-         return com.blacklistclient.lb.z.of(
+         return com.blacklistclient.GuiDrawingSupport532.z.of(
             var13, var15, class_3532.method_16436(var37, var13, var33), class_3532.method_16436(var37, var15, var35), var39, var18 * var37, var20 * var39
          );
       } else {
@@ -330,7 +330,7 @@ public final class Feature3DUIModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.v(
+      ClientLog.v(
          "Camera",
          "3D UI active: screens={}, side={}, player facing={}{}",
          this.O.getValue(),
@@ -344,7 +344,7 @@ public final class Feature3DUIModule extends Module {
    public void onDisable() {
       this.j("module inactive");
       this.u.w(0.0);
-      com.blacklistclient.lb.K(null, null);
+      com.blacklistclient.GuiDrawingSupport532.K(null, null);
    }
 
    public record Type_k(double x, double y, double z, float yaw, float pitch) {

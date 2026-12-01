@@ -3,12 +3,12 @@ package com.blacklistclient.module;
 import java.util.Set;
 
 public class AntiKnockbackModule extends Module {
-   private final lo v = this.addSetting(new lo("Horizontal", "Horizontal KB multiplier", 0.0, 0.0, 1.0, 0.05));
-   private final lo R = this.addSetting(new lo("Vertical", "Vertical KB multiplier", 0.0, 0.0, 1.0, 0.05));
+   private final NumericSetting v = this.addSetting(new NumericSetting("Horizontal", "Horizontal KB multiplier", 0.0, 0.0, 1.0, 0.05));
+   private final NumericSetting R = this.addSetting(new NumericSetting("Vertical", "Vertical KB multiplier", 0.0, 0.0, 1.0, 0.05));
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    public AntiKnockbackModule() {

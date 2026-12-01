@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -16,12 +16,12 @@ import net.minecraft.class_8143;
 public final class AutoGGModule extends Module {
    static final int c = 5;
    private static AutoGGModule t;
-   private final aj[] A = this.E();
-   private final li C = this.addSetting(new li("Order", "Which message to use when you have several", "Random", "Random", "In Order"));
-   private final lo L = this.addSetting(new lo("Delay", "Wait this long after the kill before sending", 0.5, 0.0, 5.0, 0.1).m("s"));
-   private final lo f = this.addSetting(new lo("Cooldown", "Kills within this time of your last message get no message", 3.0, 1.0, 30.0, 0.5).m("s"));
-   private final com.blacklistclient.r x = new com.blacklistclient.r();
-   private final l9 K = new l9();
+   private final ClientSupport562[] A = this.E();
+   private final ChoiceSetting C = this.addSetting(new ChoiceSetting("Order", "Which message to use when you have several", "Random", "Random", "In Order"));
+   private final NumericSetting L = this.addSetting(new NumericSetting("Delay", "Wait this long after the kill before sending", 0.5, 0.0, 5.0, 0.1).m("s"));
+   private final NumericSetting f = this.addSetting(new NumericSetting("Cooldown", "Kills within this time of your last message get no message", 3.0, 1.0, 30.0, 0.5).m("s"));
+   private final com.blacklistclient.ClientSupport640 x = new com.blacklistclient.ClientSupport640();
+   private final ClientData577 K = new ClientData577();
    private int T = -1;
 
    public AutoGGModule() {
@@ -30,18 +30,18 @@ public final class AutoGGModule extends Module {
       this.C.O(() -> this.K().size() > 1);
    }
 
-   private aj[] E() {
-      aj[] var1 = new aj[5];
+   private ClientSupport562[] E() {
+      ClientSupport562[] var1 = new ClientSupport562[5];
       var1[0] = this.addSetting(
-         new aj("Message", "Sent after a kill. {player} becomes their name. Start with / to run a command. /pay is not allowed.", "gg {player}")
+         new ClientSupport562("Message", "Sent after a kill. {player} becomes their name. Start with / to run a command. /pay is not allowed.", "gg {player}")
             .A("gg {player}")
-            .Y(l9::Y, "Auto GG cannot send /pay")
+            .Y(ClientData577::Y, "Auto GG cannot send /pay")
       );
 
       for (int var2 = 1; var2 < 5; var2++) {
-         aj var3 = var1[var2 - 1];
-         aj var4 = this.addSetting(
-            new aj("Message " + (var2 + 1), "Another message to mix in. Leave empty to skip.", "").A("Optional").Y(l9::Y, "Auto GG cannot send /pay")
+         ClientSupport562 var3 = var1[var2 - 1];
+         ClientSupport562 var4 = this.addSetting(
+            new ClientSupport562("Message " + (var2 + 1), "Another message to mix in. Leave empty to skip.", "").A("Optional").Y(ClientData577::Y, "Auto GG cannot send /pay")
          );
          var4.O(() -> !var3.getValue().isBlank() || !var4.getValue().isBlank());
          var1[var2] = var4;
@@ -54,13 +54,13 @@ public final class AutoGGModule extends Module {
       return t;
    }
 
-   public List<lb<?>> J() {
-      ArrayList<lb<?>> var1 = new ArrayList<>(Arrays.asList(this.A));
+   public List<Setting<?>> J() {
+      ArrayList<Setting<?>> var1 = new ArrayList<>(Arrays.asList(this.A));
       var1.add(this.C);
       return var1;
    }
 
-   public List<lb<?>> j() {
+   public List<Setting<?>> j() {
       return List.of(this.L, this.f);
    }
 
@@ -70,17 +70,17 @@ public final class AutoGGModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    private List<String> K() {
-      return Arrays.stream(this.A).map(lb::getValue).filter(var0 -> !var0.isBlank()).toList();
+      return Arrays.stream(this.A).map(Setting::getValue).filter(var0 -> !var0.isBlank()).toList();
    }
 
    @Override
    public void onEnable() {
-      q8.G("AutoGG", "Enabled: {} message(s), server-confirmed kills only", this.K().size());
+      ClientLog.G("AutoGG", "Enabled: {} message(s), server-confirmed kills only", this.K().size());
    }
 
    @Override
@@ -95,7 +95,7 @@ public final class AutoGGModule extends Module {
          if (this.isRuntimeActive() && this.isInGame()) {
             class_1297 var3 = var2.field_1687.method_8469(var1.comp_1267());
             if (var3 instanceof class_1657 && var3 != var2.field_1724) {
-               this.x.u(var3, var1.comp_1269() == var2.field_1724.method_5628(), qo.K());
+               this.x.u(var3, var1.comp_1269() == var2.field_1724.method_5628(), ClientSupport628.K());
             }
          }
       }
@@ -109,7 +109,7 @@ public final class AutoGGModule extends Module {
                if (var1.method_11470() == 35) {
                   this.x.y(var3);
                } else {
-                  if (var1.method_11470() == 3 && this.x.M(var3, qo.K())) {
+                  if (var1.method_11470() == 3 && this.x.M(var3, ClientSupport628.K())) {
                      this.A(var3.method_7334().name());
                   }
                }
@@ -119,21 +119,21 @@ public final class AutoGGModule extends Module {
    }
 
    private void A(String var1) {
-      double var2 = qo.K();
+      double var2 = ClientSupport628.K();
       if (!this.K.Z(var2)) {
-         q8.G("AutoGG", "Killed {}; no message because one is waiting or the cooldown is running", var1);
+         ClientLog.G("AutoGG", "Killed {}; no message because one is waiting or the cooldown is running", var1);
       } else {
          List<java.lang.String> var4 = this.K();
          if (var4.isEmpty()) {
-            q8.G("AutoGG", "Killed {}; every message is empty", var1);
+            ClientLog.G("AutoGG", "Killed {}; every message is empty", var1);
          } else {
-            this.T = l9.D(var4.size(), this.T, this.C.G("Random"), ThreadLocalRandom.current()::nextInt);
-            l9.k var5 = l9.b((String)var4.get(this.T), var1);
+            this.T = ClientData577.D(var4.size(), this.T, this.C.G("Random"), ThreadLocalRandom.current()::nextInt);
+            ClientData577.k var5 = ClientData577.b((String)var4.get(this.T), var1);
             if (var5 == null) {
-               q8.G("AutoGG", "Killed {}; message {} has nothing it may send after cleaning (empty or /pay)", var1, this.T + 1);
+               ClientLog.G("AutoGG", "Killed {}; message {} has nothing it may send after cleaning (empty or /pay)", var1, this.T + 1);
             } else {
                this.K.W(var5, var2 + this.L.getValue());
-               q8.G("AutoGG", "Killed {}; {} queued for {}s from now", var1, var5.command() ? "command" : "message", this.L.getValue());
+               ClientLog.G("AutoGG", "Killed {}; {} queued for {}s from now", var1, var5.command() ? "command" : "message", this.L.getValue());
             }
          }
       }
@@ -142,9 +142,9 @@ public final class AutoGGModule extends Module {
    @Override
    public void onTick() {
       class_310 var1 = getMc();
-      double var2 = qo.K();
+      double var2 = ClientSupport628.K();
       this.x.I(var2, var1x -> var1x instanceof class_1297 var2x && !var2x.method_31481() && var2x.method_73183() == var1.field_1687);
-      l9.k var4 = this.K.S(var2, this.f.getValue());
+      ClientData577.k var4 = this.K.S(var2, this.f.getValue());
       if (var4 != null) {
          int var10000 = ((var4.command()) ? 1 : 0);
          boolean var8 = false;
@@ -163,7 +163,7 @@ public final class AutoGGModule extends Module {
          var10005 = Integer.signum(var5);
          var10002[0] = ((var10005 | -var10005) >>> 31 ^ 1) == 0 ? "command" : "message";
          var10002[1] = var4.text().length();
-         q8.G("AutoGG", "Sent {} ({} characters)", var10002);
+         ClientLog.G("AutoGG", "Sent {} ({} characters)", var10002);
       }
    }
 }

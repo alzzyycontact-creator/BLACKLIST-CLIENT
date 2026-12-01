@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.sq;
-import com.blacklistclient.wp;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport668;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
@@ -26,8 +26,8 @@ public final class TargetStrafeModule extends Module {
    private static final double q = 1.0;
    private static final float[] d = new float[]{0.0F, 0.0F};
    private static TargetStrafeModule T;
-   private final li W = this.addSetting(
-      new li(
+   private final ChoiceSetting W = this.addSetting(
+      new ChoiceSetting(
          "Mode",
          "Native presses real movement keys at normal speed for anti-cheat servers; Fast overrides your speed and will flag on them",
          "Native",
@@ -35,14 +35,14 @@ public final class TargetStrafeModule extends Module {
          "Fast"
       )
    );
-   private final lo g = this.addSetting(new lo("Distance", "Distance to hold from the target center, capped inside actual attack reach", 2.4, 1.5, 3.0, 0.1));
-   private final lo b = this.addSetting(new lo("Speed", "Horizontal orbit speed in blocks per tick", 1.0, 0.1, 1.2, 0.1));
-   private final lo w = this.addSetting(new lo("Radius", "Distance from the target center, capped inside actual attack reach", 1.0, 1.0, 3.0, 0.1));
-   private final li U = this.addSetting(
-      new li("Direction", "Starting orbit direction; reverse when the path is blocked", "Clockwise", "Clockwise", "Counterclockwise")
+   private final NumericSetting g = this.addSetting(new NumericSetting("Distance", "Distance to hold from the target center, capped inside actual attack reach", 2.4, 1.5, 3.0, 0.1));
+   private final NumericSetting b = this.addSetting(new NumericSetting("Speed", "Horizontal orbit speed in blocks per tick", 1.0, 0.1, 1.2, 0.1));
+   private final NumericSetting w = this.addSetting(new NumericSetting("Radius", "Distance from the target center, capped inside actual attack reach", 1.0, 1.0, 3.0, 0.1));
+   private final ChoiceSetting U = this.addSetting(
+      new ChoiceSetting("Direction", "Starting orbit direction; reverse when the path is blocked", "Clockwise", "Clockwise", "Counterclockwise")
    );
-   private final l3 P = this.addSetting(new l3("Auto Jump", "Jump while orbiting when grounded with clear headroom", false));
-   private final l3 t = this.addSetting(new l3("Avoid Edges", "Require ground below the orbit path; sneak pauses automatic movement", true));
+   private final BooleanSetting P = this.addSetting(new BooleanSetting("Auto Jump", "Jump while orbiting when grounded with clear headroom", false));
+   private final BooleanSetting t = this.addSetting(new BooleanSetting("Avoid Edges", "Require ground below the orbit path; sneak pauses automatic movement", true));
    private class_746 R;
    private class_746 B;
    private class_638 v;
@@ -81,8 +81,8 @@ public final class TargetStrafeModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -95,7 +95,7 @@ public final class TargetStrafeModule extends Module {
       this.V();
       this.i = 0;
       this.m("Waiting for Kill Aura");
-      q8.v(
+      ClientLog.v(
          "TargetStrafe",
          "Enabled: mode={}, distance={}, fast speed={} blocks/tick, fast radius={}, auto jump={}, edge checks={}",
          this.W.getValue(),
@@ -136,7 +136,7 @@ public final class TargetStrafeModule extends Module {
    private void B(String var1) {
       long var2 = System.nanoTime();
       if (var2 - this.G >= 1000000000L) {
-         q8.v("TargetStrafe", "{}", var1);
+         ClientLog.v("TargetStrafe", "{}", var1);
          this.G = var2;
       }
    }
@@ -189,7 +189,7 @@ public final class TargetStrafeModule extends Module {
    }
 
    private class_1309 u() {
-      if (this.isInGame() && com.blacklistclient.j.k() && mc.method_1569() && mc.field_1755 == null && !mc.method_1493()) {
+      if (this.isInGame() && com.blacklistclient.VectorGeometrySupport480.k() && mc.method_1569() && mc.field_1755 == null && !mc.method_1493()) {
          class_746 var1 = mc.field_1724;
          FlyModule var2 = FlyModule.W();
          AirStuckModule var3 = AirStuckModule.U();
@@ -197,10 +197,10 @@ public final class TargetStrafeModule extends Module {
          if ((var2 == null || !var2.P())
             && (var3 == null || !var3.E())
             && (var4 == null || !var4.k())
-            && sq.U() == null
-            && wp.o$aswp_z() != wp.z.v
-            && wp.o$aswp_z() != wp.z.r
-            && wp.o$aswp_z() != wp.z.J) {
+            && VectorGeometrySupport668.U() == null
+            && VectorGeometrySupport776.o$aswp_z() != VectorGeometrySupport776.z.v
+            && VectorGeometrySupport776.o$aswp_z() != VectorGeometrySupport776.z.r
+            && VectorGeometrySupport776.o$aswp_z() != VectorGeometrySupport776.z.J) {
             if (var1.method_5765()
                || var1.method_7325()
                || var1.method_31549().field_7479
@@ -434,7 +434,7 @@ public final class TargetStrafeModule extends Module {
    }
 
    private void g(String var1, RuntimeException var2) {
-      q8.u("TargetStrafe", "Failed during " + var1 + "; disabling and releasing orbit input", var2);
+      ClientLog.u("TargetStrafe", "Failed during " + var1 + "; disabling and releasing orbit input", var2);
       this.disable();
    }
 
@@ -442,7 +442,7 @@ public final class TargetStrafeModule extends Module {
       TargetStrafeModule var1 = T;
       if (var1 != null && var1.isRuntimeActive() && var0 == getMc().field_1724) {
          if (var1.i == 0) {
-            q8.G("TargetStrafe", "Position correction while active: mode=" + var1.W.getValue() + ", status=" + var1.r + "; pausing for 20 ticks");
+            ClientLog.G("TargetStrafe", "Position correction while active: mode=" + var1.W.getValue() + ", status=" + var1.r + "; pausing for 20 ticks");
          }
 
          var1.V();

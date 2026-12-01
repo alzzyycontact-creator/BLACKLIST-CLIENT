@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import net.minecraft.class_1297;
 import net.minecraft.class_1511;
 import net.minecraft.class_1657;
@@ -55,7 +55,7 @@ public final class CrystalOptimizerModule extends Module {
                   var4.field_1687.method_2945(var3.method_5628(), class_5529.field_26998);
                   var2.m = "Ready";
                   if (!var2.z) {
-                     q8.v("CrystalOptimizer", "First crystal {} removed locally after the attack packet", var3.method_5628());
+                     ClientLog.v("CrystalOptimizer", "First crystal {} removed locally after the attack packet", var3.method_5628());
                      var2.z = true;
                   }
                }
@@ -73,6 +73,6 @@ public final class CrystalOptimizerModule extends Module {
    public void onEnable() {
       this.m = "Ready";
       this.z = false;
-      q8.G("CrystalOptimizer", "Enabled; crystals you break are removed client-side after the native attack");
+      ClientLog.G("CrystalOptimizer", "Enabled; crystals you break are removed client-side after the native attack");
    }
 }

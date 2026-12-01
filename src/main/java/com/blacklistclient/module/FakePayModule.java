@@ -1,10 +1,10 @@
 package com.blacklistclient.module;
 
 import com.google.gson.JsonObject;
-import com.blacklistclient.q8;
-import com.blacklistclient.qy;
-import com.blacklistclient.uj;
-import com.blacklistclient.y5;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientData638;
+import com.blacklistclient.ClientData733;
+import com.blacklistclient.ClientSupport794;
 import java.math.BigDecimal;
 import java.util.List;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
@@ -27,7 +27,7 @@ import net.minecraft.class_9025;
 public final class FakePayModule extends Module {
    private static volatile FakePayModule X;
    private volatile boolean E;
-   private final uj o = new uj();
+   private final ClientData733 o = new ClientData733();
    private Object R;
    private boolean u;
    private boolean C;
@@ -35,18 +35,18 @@ public final class FakePayModule extends Module {
    private boolean w;
    private long U;
    private boolean G;
-   private final l3 O = this.addSetting(new l3("Spoof Money", "Replace sidebar, tab and /bal displays with your local fake balance", false));
-   private final lo s = this.addSetting(new lo("Fake Balance", "Starting fake money; click the value to enter an amount", 1000000.0, 0.0, 1.0E9, 0.01) {
+   private final BooleanSetting O = this.addSetting(new BooleanSetting("Spoof Money", "Replace sidebar, tab and /bal displays with your local fake balance", false));
+   private final NumericSetting s = this.addSetting(new NumericSetting("Fake Balance", "Starting fake money; click the value to enter an amount", 1000000.0, 0.0, 1.0E9, 0.01) {
       @Override
       public String getValueAsString() {
          return BigDecimal.valueOf(this.getValue()).stripTrailingZeros().toPlainString();
       }
    });
-   private final lo r = this.addSetting(new lo("Balance Billions", "Whole billions in the submitted balance", 0.0, 0.0, 10000.0, 1.0));
-   private final l3 F = this.addSetting(new l3("Deduct Payments", "Subtract successful fake payments and reject amounts above the fake balance", true));
-   private final l3 W = this.addSetting(new l3("Action Bar", "Also show the local payment above the hotbar", true));
-   private final l3 d = this.addSetting(new l3("Sound", "Play a local payment confirmation ding", true));
-   private final l3 e = this.addSetting(new l3("Hide Errors", "Hide local feedback for invalid /pay attempts and insufficient fake funds", false));
+   private final NumericSetting r = this.addSetting(new NumericSetting("Balance Billions", "Whole billions in the submitted balance", 0.0, 0.0, 10000.0, 1.0));
+   private final BooleanSetting F = this.addSetting(new BooleanSetting("Deduct Payments", "Subtract successful fake payments and reject amounts above the fake balance", true));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("Action Bar", "Also show the local payment above the hotbar", true));
+   private final BooleanSetting d = this.addSetting(new BooleanSetting("Sound", "Play a local payment confirmation ding", true));
+   private final BooleanSetting e = this.addSetting(new BooleanSetting("Hide Errors", "Hide local feedback for invalid /pay attempts and insufficient fake funds", false));
 
    public FakePayModule() {
       super("FakePay", "Show fake local /pay messages", Category.PLAYER, -1);
@@ -61,11 +61,11 @@ public final class FakePayModule extends Module {
    }
 
    private boolean t(String var1) {
-      return qy.X(this.C(), var1, this::v, FakePayModule::b);
+      return ClientData638.X(this.C(), var1, this::v, FakePayModule::b);
    }
 
    private boolean C() {
-      return this.E && !lf.Y(this);
+      return this.E && !ClientSupport580.Y(this);
    }
 
    @Override
@@ -83,10 +83,10 @@ public final class FakePayModule extends Module {
    }
 
    private static void b(RuntimeException var0) {
-      q8.u("FakePay", "Local simulation failed; payment remains blocked", var0);
+      ClientLog.u("FakePay", "Local simulation failed; payment remains blocked", var0);
    }
 
-   private void v(qy.b var1) {
+   private void v(ClientData638.b var1) {
       class_310 var2 = getMc();
       if (var2 != null && var2.field_1687 != null && var2.field_1724 != null) {
          if (!var1.valid()) {
@@ -95,21 +95,21 @@ public final class FakePayModule extends Module {
                var2.method_44714().method_44736(var5, false);
             }
 
-            q8.v("FakePay", "Invalid payment attempt consumed locally");
+            ClientLog.v("FakePay", "Invalid payment attempt consumed locally");
          } else {
             if (this.O.getValue() && this.F.getValue()) {
                this.c(var2.field_1687);
                if (!this.o.i(var1.amount())) {
-                  class_2561 var4 = this.D("Not enough fake money. Balance: $ " + qy.r(this.o.Z()));
+                  class_2561 var4 = this.D("Not enough fake money. Balance: $ " + ClientData638.r(this.o.Z()));
                   if (var4 != null) {
                      var2.method_44714().method_44736(var4, false);
                   }
 
-                  q8.v("FakePay", "Payment rejected locally: insufficient fake balance");
+                  ClientLog.v("FakePay", "Payment rejected locally: insufficient fake balance");
                   return;
                }
 
-               q8.v("FakePay", "Local fake balance after payment: {}", this.o.Z());
+               ClientLog.v("FakePay", "Local fake balance after payment: {}", this.o.Z());
             }
 
             class_2561 var3 = S(var1);
@@ -122,19 +122,19 @@ public final class FakePayModule extends Module {
                var2.field_1724.method_5783(class_3417.field_15224, 1.0F, 1.0F);
             }
 
-            q8.v("FakePay", "Simulated payment shown locally; nothing sent");
+            ClientLog.v("FakePay", "Simulated payment shown locally; nothing sent");
          }
       }
    }
 
-   public static class_2561 S(qy.b var0) {
+   public static class_2561 S(ClientData638.b var0) {
       if (!var0.valid()) {
          throw new IllegalArgumentException("Invalid simulated payment");
       } else {
          return class_2561.method_43470("You paid " + var0.player() + " ")
             .method_27694(var0x -> var0x.method_36139(16777215))
             .method_10852(class_2561.method_43470("$").method_27694(var0x -> var0x.method_36139(64512)))
-            .method_10852(class_2561.method_43470(" " + qy.r(var0.amount())).method_27694(var0x -> var0x.method_36139(16777215)));
+            .method_10852(class_2561.method_43470(" " + ClientData638.r(var0.amount())).method_27694(var0x -> var0x.method_36139(16777215)));
       }
    }
 
@@ -162,12 +162,12 @@ public final class FakePayModule extends Module {
       }
    }
 
-   public lo Q() {
+   public NumericSetting Q() {
       return this.s;
    }
 
    private BigDecimal p$asBigDecimal() {
-      return BigDecimal.valueOf(this.r.getValue()).scaleByPowerOfTen(9).add(BigDecimal.valueOf(this.s.getValue())).min(uj.y);
+      return BigDecimal.valueOf(this.r.getValue()).scaleByPowerOfTen(9).add(BigDecimal.valueOf(this.s.getValue())).min(ClientData733.y);
    }
 
    public String r() {
@@ -182,7 +182,7 @@ public final class FakePayModule extends Module {
 
    public String s(String var1) {
       try {
-         BigDecimal var2 = uj.Z(var1);
+         BigDecimal var2 = ClientData733.Z(var1);
          BigDecimal var3 = BigDecimal.valueOf(1000000000L);
          this.s.q(var2.remainder(var3).doubleValue());
          this.r.q(var2.divideToIntegralValue(var3).doubleValue());
@@ -198,7 +198,7 @@ public final class FakePayModule extends Module {
          this.c(var1.field_1687);
       }
 
-      return "Balance: $ " + qy.r(this.R == null ? this.p$asBigDecimal() : this.o.Z());
+      return "Balance: $ " + ClientData638.r(this.R == null ? this.p$asBigDecimal() : this.o.Z());
    }
 
    public class_2561 D(String var1) {
@@ -215,10 +215,10 @@ public final class FakePayModule extends Module {
          class_310 var5 = getMc();
          if (var4 != null && var4.C() && var4.O.getValue() && var5 != null && var5.field_1687 != null) {
             var4.c(var5.field_1687);
-            class_5250 var6 = var1 == null ? uj.h(var0, var4.o.Z(), var2, var3) : (uj.A(var1, var2, var3) ? uj.U(var0, var4.o.Z()) : var0);
+            class_5250 var6 = var1 == null ? ClientData733.h(var0, var4.o.Z(), var2, var3) : (ClientData733.A(var1, var2, var3) ? ClientData733.U(var0, var4.o.Z()) : var0);
             if (var6 != var0 && !var4.u) {
                var4.u = true;
-               q8.G("FakePay", "Money sidebar row matched; local display override active");
+               ClientLog.G("FakePay", "Money sidebar row matched; local display override active");
             }
 
             return var6;
@@ -236,10 +236,10 @@ public final class FakePayModule extends Module {
          class_310 var2 = getMc();
          if (var0 != null && var1 != null && var1.C() && var1.O.getValue() && var2 != null && var2.field_1687 != null) {
             var1.c(var2.field_1687);
-            class_2561 var3 = uj.h(var0, var1.o.Z());
+            class_2561 var3 = ClientData733.h(var0, var1.o.Z());
             if (var3 != var0 && !var1.C) {
                var1.C = true;
-               q8.G("FakePay", "Tab footer money matched; shared local balance override active");
+               ClientLog.G("FakePay", "Tab footer money matched; shared local balance override active");
             }
 
             return var3;
@@ -257,7 +257,7 @@ public final class FakePayModule extends Module {
          class_310 var3 = getMc();
          if (var0 != null && var2 != null && var2.C() && var2.O.getValue() && var3 != null && var3.field_1687 != null) {
             var2.c(var3.field_1687);
-            class_2561 var4 = uj.a(var0, var2.o.Z());
+            class_2561 var4 = ClientData733.a(var0, var2.o.Z());
             if (var4 != var0 && (var1 ? !var2.w : !var2.M)) {
                if (var1) {
                   var2.w = true;
@@ -265,7 +265,7 @@ public final class FakePayModule extends Module {
                   var2.M = true;
                }
 
-               q8.G("FakePay", "Balance response matched in {}; shared local balance override active", var1 ? "action bar" : "chat");
+               ClientLog.G("FakePay", "Balance response matched in {}; shared local balance override active", var1 ? "action bar" : "chat");
             }
 
             return var4;
@@ -291,13 +291,13 @@ public final class FakePayModule extends Module {
                List<net.minecraft.class_9011> var6 = var5.method_1184(var0).stream().filter(var0x -> !var0x.method_55385()).limit(15L).toList();
                if (!var6.isEmpty()) {
                   var1.G = true;
-                  q8.L("FakePay", "No money row matched after 3 seconds; received sidebar snapshot follows");
+                  ClientLog.L("FakePay", "No money row matched after 3 seconds; received sidebar snapshot follows");
 
                   for (class_9011 var8 : var6) {
                      class_268 var9 = var5.method_1164(var8.comp_2127());
                      class_5250 var10 = class_268.method_1142(var9, var8.method_55387());
                      class_5250 var11 = var8.method_55386(var0.method_55380(class_9025.field_47567));
-                     q8.G(
+                     ClientLog.G(
                         "FakePay",
                         "Sidebar owner={} team={} label={} value={}",
                         L(var8.comp_2127()),
@@ -327,8 +327,8 @@ public final class FakePayModule extends Module {
    public static boolean L(class_2596<?> var0) {
       FakePayModule var1 = X;
       if (var1 != null && var1.C()) {
-         String var2 = y5.A(var0);
-         return var2 == null ? false : qy.X(true, var2, var1x -> {
+         String var2 = ClientSupport794.A(var0);
+         return var2 == null ? false : ClientData638.X(true, var2, var1x -> {
             class_310 var2x = getMc();
             if (var2x != null) {
                class_638 var3 = var2x.field_1687;
@@ -342,7 +342,7 @@ public final class FakePayModule extends Module {
                      }
                   }
                });
-               q8.v("FakePay", "Final outgoing payment packet blocked");
+               ClientLog.v("FakePay", "Final outgoing payment packet blocked");
             }
          }, FakePayModule::b);
       } else {
@@ -353,7 +353,7 @@ public final class FakePayModule extends Module {
    @Override
    public void onEnable() {
       this.p$asvoid();
-      q8.G("FakePay", "Local /pay simulation active; valid and invalid payment attempts are blocked");
+      ClientLog.G("FakePay", "Local /pay simulation active; valid and invalid payment attempts are blocked");
    }
 
    @Override
@@ -363,6 +363,6 @@ public final class FakePayModule extends Module {
          this.E = false;
       }
 
-      q8.v("FakePay", "Runtime released; command guard follows enabled preference");
+      ClientLog.v("FakePay", "Runtime released; command guard follows enabled preference");
    }
 }

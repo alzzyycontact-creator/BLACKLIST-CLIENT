@@ -18,22 +18,22 @@ class CompilerRecoveryTests(unittest.TestCase):
     def test_builder_layout_real_compilation_and_traversal(self):
         with tempfile.TemporaryDirectory() as directory:
             subprocess.run(['javac', '--release', '21', '-d', directory,
-                            str(ROOT / 'src/main/java/com/blacklistclient/fx.java'),
+                            str(ROOT / 'src/main/java/com/blacklistclient/BuilderTraversalLayout.java'),
                             str(ROOT / 'tests/java/BuilderLayoutSmoke.java')], check=True, capture_output=True, text=True)
             result = subprocess.run(['java', '-cp', directory, 'BuilderLayoutSmoke'], check=True, capture_output=True, text=True)
             self.assertIn('PASS:', result.stdout)
 
     def test_recovered_capture_state_and_numeric_settings(self):
         with tempfile.TemporaryDirectory() as directory:
-            files = ['src/main/java/com/blacklistclient/gp.java',
-                     'src/main/java/com/blacklistclient/module/lb.java',
-                     'src/main/java/com/blacklistclient/module/lo.java', 'tests/java/RecoveredCoreSmoke.java']
+            files = ['src/main/java/com/blacklistclient/FramebufferCaptureState.java',
+                     'src/main/java/com/blacklistclient/module/Setting.java',
+                     'src/main/java/com/blacklistclient/module/NumericSetting.java', 'tests/java/RecoveredCoreSmoke.java']
             subprocess.run(['javac', '--release', '21', '-d', directory, *[str(ROOT / file) for file in files]],
                            check=True, capture_output=True, text=True)
             result = subprocess.run(['java', '-cp', directory, 'RecoveredCoreSmoke'], check=True, capture_output=True, text=True)
             self.assertIn('PASS:', result.stdout)
-        self.assertIn('!var8.usesCompactNotation()', (ROOT / 'src/main/java/com/blacklistclient/l9.java').read_text())
-        self.assertIn('h7::releaseUnused', (ROOT / 'src/main/java/com/blacklistclient/wc.java').read_text())
+        self.assertIn('!var8.usesCompactNotation()', (ROOT / 'src/main/java/com/blacklistclient/GuiDrawingSupport529.java').read_text())
+        self.assertIn('RenderSystemSupport425::releaseUnused', (ROOT / 'src/main/java/com/blacklistclient/RenderSystemSupport765.java').read_text())
 
     def test_safe_repair_preserves_strings_comments_side_effects_and_unicode_offsets(self):
         with tempfile.TemporaryDirectory() as directory:

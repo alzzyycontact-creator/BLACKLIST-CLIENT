@@ -1,18 +1,18 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.b9;
-import com.blacklistclient.bu;
-import com.blacklistclient.ei;
-import com.blacklistclient.ez;
-import com.blacklistclient.fp;
-import com.blacklistclient.gu;
-import com.blacklistclient.lx;
-import com.blacklistclient.q8;
-import com.blacklistclient.qb;
-import com.blacklistclient.s2;
-import com.blacklistclient.tj;
-import com.blacklistclient.tk;
-import com.blacklistclient.tv;
+import com.blacklistclient.ClientSupport249;
+import com.blacklistclient.ClientData268;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.ClientSupport373;
+import com.blacklistclient.GuiDrawingSupport414;
+import com.blacklistclient.GuiDrawingSupport554;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientState615;
+import com.blacklistclient.ClientSupport644;
+import com.blacklistclient.BooleanControlSupport696;
+import com.blacklistclient.GuiDrawingSupport697;
+import com.blacklistclient.ClientData708;
 import java.util.Locale;
 import net.minecraft.class_1041;
 import net.minecraft.class_11905;
@@ -34,14 +34,14 @@ import org.joml.Matrix4f;
 
 public final class WorldMenuModule extends Module {
    private static WorldMenuModule A;
-   private final li T = this.addSetting(
-      new li("Placement", "Pinned stays where you leave it and closes once you walk away; Follow moves along with you", "Pinned", "Pinned", "Follow")
+   private final ChoiceSetting T = this.addSetting(
+      new ChoiceSetting("Placement", "Pinned stays where you leave it and closes once you walk away; Follow moves along with you", "Pinned", "Pinned", "Follow")
    );
-   private final lo n = this.addSetting(new lo("Close Distance", "A pinned menu closes once you are this many blocks from it", 15.0, 4.0, 48.0, 1.0));
-   private final lo N = this.addSetting(
-      new lo("Menu Height", "Share of your view the menu fills when it opens in front of you, in percent", 50.0, 30.0, 90.0, 1.0)
+   private final NumericSetting n = this.addSetting(new NumericSetting("Close Distance", "A pinned menu closes once you are this many blocks from it", 15.0, 4.0, 48.0, 1.0));
+   private final NumericSetting N = this.addSetting(
+      new NumericSetting("Menu Height", "Share of your view the menu fills when it opens in front of you, in percent", 50.0, 30.0, 90.0, 1.0)
    );
-   private final lo t = this.addSetting(new lo("Panel Size", "Height of the menu panel in blocks", 1.5, 0.5, 4.0, 0.1));
+   private final NumericSetting t = this.addSetting(new NumericSetting("Panel Size", "Height of the menu panel in blocks", 1.5, 0.5, 4.0, 0.1));
    private static final double a = 0.5;
    private static final double f = 16.0;
    private static final long D = 50000000L;
@@ -53,10 +53,10 @@ public final class WorldMenuModule extends Module {
    private static final int s = 9;
    private static final int J = 16;
    private static final int l = 22;
-   private tv.h o;
+   private ClientData708.h o;
    private Object C;
-   private tk R;
-   private tk V;
+   private GuiDrawingSupport697 R;
+   private GuiDrawingSupport697 V;
    private class_243 b;
    private boolean X;
    private double Q;
@@ -67,8 +67,8 @@ public final class WorldMenuModule extends Module {
    private long P;
    private int i = -1;
    private WorldMenuModule.Type_h m;
-   private final qb Y = new qb(0.0);
-   private final qb I = new qb(0.0);
+   private final ClientState615 Y = new ClientState615(0.0);
+   private final ClientState615 I = new ClientState615(0.0);
    private double L = 1.0;
    private long O;
 
@@ -96,15 +96,15 @@ public final class WorldMenuModule extends Module {
       return var1.field_1755 == null && var1.method_18506() == null && var1.field_1729.method_1613();
    }
 
-   private double x(tk var1) {
+   private double x(GuiDrawingSupport697 var1) {
       double[] var2 = var1.h();
       return this.t.getValue() / Math.max(1.0, var2[3] - var2[1]);
    }
 
-   private com.blacklistclient.lb.n u(tk var1, tv.h var2) {
+   private com.blacklistclient.GuiDrawingSupport532.n u(GuiDrawingSupport697 var1, ClientData708.h var2) {
       class_4184 var3 = getMc().field_1773.method_19418();
       class_243 var4 = var3.method_71156();
-      return tv.N(
+      return ClientData708.N(
          var2,
          this.x(var1),
          var1.field_22789 / 2.0,
@@ -112,20 +112,20 @@ public final class WorldMenuModule extends Module {
          var4.field_1352,
          var4.field_1351,
          var4.field_1350,
-         b9.n(new Matrix4f()),
+         ClientSupport249.n(new Matrix4f()),
          var1.field_22789,
          var1.field_22790
       );
    }
 
-   private static double x(tk var0, com.blacklistclient.lb.n var1) {
+   private static double x(GuiDrawingSupport697 var0, com.blacklistclient.GuiDrawingSupport532.n var1) {
       double[] var2 = var0.h();
       double[] var3 = var1.bounds(var2[0], var2[1], var2[2], var2[3]);
       if (var3[0] == -10000.0) {
          return 0.0;
       }
 
-      double var4 = b9.U();
+      double var4 = ClientSupport249.U();
       double var6 = ((Integer)getMc().field_1690.method_41808().method_41753()).intValue();
       double var8 = var4 > 1.0 && var4 < 179.0 && var6 > 1.0 && var6 < 179.0
          ? Math.tan(Math.toRadians(var4) / 2.0) / Math.tan(Math.toRadians(var6) / 2.0)
@@ -137,7 +137,7 @@ public final class WorldMenuModule extends Module {
       return this.T.G("Pinned") ? Math.clamp(this.n.getValue() - 1.0, 0.5, 16.0) : 16.0;
    }
 
-   public static boolean a(tk var0) {
+   public static boolean a(GuiDrawingSupport697 var0) {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var1 = A;
          return var1 != null && var1.Y(var0);
@@ -146,7 +146,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private boolean Y(tk var1) {
+   private boolean Y(GuiDrawingSupport697 var1) {
       if (!this.Z()) {
          return false;
       }
@@ -172,19 +172,19 @@ public final class WorldMenuModule extends Module {
       return true;
    }
 
-   private void s(tk var1) {
+   private void s(GuiDrawingSupport697 var1) {
       class_4184 var2 = getMc().field_1773.method_19418();
       class_243 var3 = var2.method_71156();
-      tv.h var4 = tv.I(var3.field_1352, var3.field_1351, var3.field_1350, var2.method_19330(), var2.method_19329(), 1.0);
+      ClientData708.h var4 = ClientData708.I(var3.field_1352, var3.field_1351, var3.field_1350, var2.method_19330(), var2.method_19329(), 1.0);
       double var5 = x(var1, this.u(var1, var4));
       double var7 = var5 > 0.0 ? Math.clamp(var5 / (this.N.getValue() / 100.0), 0.5, 16.0) : 2.0;
-      this.o = tv.I(var3.field_1352, var3.field_1351, var3.field_1350, var2.method_19330(), var2.method_19329(), var7);
+      this.o = ClientData708.I(var3.field_1352, var3.field_1351, var3.field_1350, var2.method_19330(), var2.method_19329(), var7);
       this.C = getMc().field_1687;
       this.b = var3;
       this.Y.w(1.0);
       this.L = 1.0;
       this.O = 0L;
-      q8.v(
+      ClientLog.v(
          "GUI",
          "World Menu opened in the world, {} blocks ahead, yaw {}, pitch {}, {}",
          O(var7),
@@ -220,7 +220,7 @@ public final class WorldMenuModule extends Module {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var0 = A;
          if (var0 != null && var0.R != null && var0.Z()) {
-            q8.v("GUI", "World Menu closed with the menu key");
+            ClientLog.v("GUI", "World Menu closed with the menu key");
             var0.R.method_25419();
             return true;
          } else {
@@ -231,7 +231,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   public static boolean G$asboolean(tk var0) {
+   public static boolean G$asboolean(GuiDrawingSupport697 var0) {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var1 = A;
          return var1 != null && var1.A(var0);
@@ -240,13 +240,13 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private boolean A(tk var1) {
+   private boolean A(GuiDrawingSupport697 var1) {
       if (var1 != null && var1 == this.R) {
          this.R = null;
          this.V = var1;
          this.L();
          var1.method_25432();
-         q8.v("GUI", "World Menu closing {} blocks away", O(this.p()));
+         ClientLog.v("GUI", "World Menu closing {} blocks away", O(this.p()));
          return true;
       } else {
          return false;
@@ -254,19 +254,19 @@ public final class WorldMenuModule extends Module {
    }
 
    private void r(String var1) {
-      tk var2 = this.R;
+      GuiDrawingSupport697 var2 = this.R;
       this.R = this.V = null;
       this.L();
       this.o = null;
       this.C = null;
       this.b = null;
       if (var2 != null) {
-         q8.v("GUI", "World Menu removed its panel ({})", var1);
+         ClientLog.v("GUI", "World Menu removed its panel ({})", var1);
 
          try {
             var2.method_25432();
          } catch (RuntimeException var4) {
-            q8.L("GUI", "World Menu window cleanup failed after {}: {}", var1, var4.toString());
+            ClientLog.L("GUI", "World Menu window cleanup failed after {}: {}", var1, var4.toString());
          }
       }
    }
@@ -279,7 +279,7 @@ public final class WorldMenuModule extends Module {
 
    @Override
    public void onTick() {
-      tk var1 = this.R;
+      GuiDrawingSupport697 var1 = this.R;
       if (var1 != null) {
          int var10000 = ((this.Z()) ? 1 : 0);
          boolean var9 = false;
@@ -302,7 +302,7 @@ public final class WorldMenuModule extends Module {
                      return;
                   }
 
-                  q8.v("GUI", "World Menu closed: you are {} blocks from it, past Close Distance {}", O(var2), this.n.getValue().intValue());
+                  ClientLog.v("GUI", "World Menu closed: you are {} blocks from it, past Close Distance {}", O(var2), this.n.getValue().intValue());
                   var1.method_25419();
                   return;
                }
@@ -324,7 +324,7 @@ public final class WorldMenuModule extends Module {
 
    private void o(class_332 var1, float var2) {
       this.X = false;
-      tk var3 = this.R != null ? this.R : this.V;
+      GuiDrawingSupport697 var3 = this.R != null ? this.R : this.V;
       if (var3 != null) {
          class_310 var4 = getMc();
          if (!this.Z() || this.o == null || this.C != var4.field_1687) {
@@ -339,13 +339,13 @@ public final class WorldMenuModule extends Module {
                }
 
                var3.method_25423(var1.method_51421(), var1.method_51443());
-               q8.v("GUI", "World Menu window laid out again at {}x{}", var3.field_22789, var3.field_22790);
+               ClientLog.v("GUI", "World Menu window laid out again at {}x{}", var3.field_22789, var3.field_22790);
             }
 
-            if (!var4.field_1690.field_1842 && !(var4.field_1755 instanceof tj)) {
+            if (!var4.field_1690.field_1842 && !(var4.field_1755 instanceof BooleanControlSupport696)) {
                class_243 var5 = var4.field_1773.method_19418().method_71156();
                if (this.T.G("Follow") && this.b != null && this.m == null) {
-                  this.o = new tv.h(
+                  this.o = new ClientData708.h(
                      this.o.x() + var5.field_1352 - this.b.field_1352,
                      this.o.y() + var5.field_1351 - this.b.field_1351,
                      this.o.z() + var5.field_1350 - this.b.field_1350,
@@ -362,7 +362,7 @@ public final class WorldMenuModule extends Module {
                if (!this.o.faces(var5.field_1352, var5.field_1351, var5.field_1350)) {
                   this.Y.w(0.0);
                } else {
-                  com.blacklistclient.lb.n var6 = this.u(var3, this.o);
+                  com.blacklistclient.GuiDrawingSupport532.n var6 = this.u(var3, this.o);
                   double[] var7 = var3.h();
                   double[] var8 = var6.bounds(0.0, 0.0, var3.field_22789, Math.max(var3.field_22790, var7[3] + 24.0));
                   if (!(var8[2] < 0.0) && !(var8[3] < 0.0) && !(var8[0] > var3.field_22789) && !(var8[1] > var3.field_22790)) {
@@ -393,10 +393,10 @@ public final class WorldMenuModule extends Module {
                         int var16 = var18 != 0 ? (int)Math.floor(var13[0]) : -10000;
                         int var17 = var18 != 0 ? (int)Math.floor(var13[1]) : -10000;
                         var1.method_71048();
-                        com.blacklistclient.lb.y(var1, var6, false, () -> {
+                        com.blacklistclient.GuiDrawingSupport532.y(var1, var6, false, () -> {
                            var1.method_71048();
 
-                           try (fp var7x = fp.O(var11)) {
+                           try (ClientSupport373 var7x = ClientSupport373.O(var11)) {
                               var3.method_25394(var1, var16, var17, var2);
                            }
                         });
@@ -411,7 +411,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private boolean x(tk var1, double[] var2, class_243 var3) {
+   private boolean x(GuiDrawingSupport697 var1, double[] var2, class_243 var3) {
       class_239 var4 = getMc().field_1765;
       if (var4 != null && var4.method_17783() != class_240.field_1333) {
          double var5 = this.x(var1);
@@ -422,16 +422,16 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private void G$asvoid(tk var1) {
+   private void G$asvoid(GuiDrawingSupport697 var1) {
       class_4184 var2 = getMc().field_1773.method_19418();
-      double[] var3 = tv.o(b9.n(new Matrix4f()), var1.field_22789 / 2.0, var1.field_22790 / 2.0, var1.field_22789, var1.field_22790);
+      double[] var3 = ClientData708.o(ClientSupport249.n(new Matrix4f()), var1.field_22789 / 2.0, var1.field_22790 / 2.0, var1.field_22789, var1.field_22790);
       if (var3 != null) {
          class_243 var4 = var2.method_71156();
-         this.o = tv.D(var4.field_1352, var4.field_1351, var4.field_1350, var3, this.m.distance(), this.m.right(), this.m.up());
+         this.o = ClientData708.D(var4.field_1352, var4.field_1351, var4.field_1350, var3, this.m.distance(), this.m.right(), this.m.up());
       }
    }
 
-   private double D(tk var1, class_243 var2) {
+   private double D(GuiDrawingSupport697 var1, class_243 var2) {
       class_310 var3 = getMc();
       double[] var4 = var1.h();
       double var5 = this.x(var1);
@@ -468,15 +468,15 @@ public final class WorldMenuModule extends Module {
    }
 
    private boolean e(class_11910 var1, int var2) {
-      tk var3 = this.R;
-      int var4 = 1 << Math.clamp(s2.E(var1), 0, 30);
+      GuiDrawingSupport697 var3 = this.R;
+      int var4 = 1 << Math.clamp(ClientSupport644.E(var1), 0, 30);
       if (var2 == 0) {
          if ((this.h & var4) == 0) {
             return false;
          }
 
          this.h &= ~var4;
-         if (s2.E(var1) == 0) {
+         if (ClientSupport644.E(var1) == 0) {
             this.O$asvoid();
          }
 
@@ -493,15 +493,15 @@ public final class WorldMenuModule extends Module {
          if (!this.X) {
             if (var3.R$asboolean()) {
                var3.z$asvoid();
-               q8.v("GUI", "World Menu typing ended by a click in the world");
+               ClientLog.v("GUI", "World Menu typing ended by a click in the world");
             }
 
             return false;
          } else {
             long var5 = class_156.method_658();
-            int var7 = s2.E(var1) == this.i && var5 - this.P < 250L ? 1 : 0;
+            int var7 = ClientSupport644.E(var1) == this.i && var5 - this.P < 250L ? 1 : 0;
             this.P = var5;
-            this.i = s2.E(var1);
+            this.i = ClientSupport644.E(var1);
             this.h |= var4;
             this.y = this.Q;
             this.G = this.q;
@@ -530,7 +530,7 @@ public final class WorldMenuModule extends Module {
    }
 
    private boolean s(double var1) {
-      tk var3 = this.R;
+      GuiDrawingSupport697 var3 = this.R;
       if (var3 == null || !this.Z() || !this.i()) {
          return false;
       }
@@ -548,7 +548,7 @@ public final class WorldMenuModule extends Module {
       return true;
    }
 
-   private boolean y(tk var1) {
+   private boolean y(GuiDrawingSupport697 var1) {
       return var1 != null && var1 == this.R && this.Z() && this.i() && var1.R$asboolean();
    }
 
@@ -565,9 +565,9 @@ public final class WorldMenuModule extends Module {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var2 = A;
          if (var2 != null && var0 != 0 && var2.y(var2.R)) {
-            if (s2.i(var1) == 256) {
+            if (ClientSupport644.i(var1) == 256) {
                var2.R.Q();
-               q8.v("GUI", "World Menu typing ended with Escape");
+               ClientLog.v("GUI", "World Menu typing ended with Escape");
             } else {
                var2.R.method_25404(var1);
             }
@@ -595,7 +595,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   public static boolean X(tk var0) {
+   public static boolean X(GuiDrawingSupport697 var0) {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var1 = A;
          return var1 != null && var0 != null && (var0 == var1.R || var0 == var1.V) && var1.Z();
@@ -604,30 +604,30 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private static int[] v(bu var0) {
+   private static int[] v(ClientData268 var0) {
       return new int[]{var0.left() + (var0.width() - 76) / 2, var0.top() + var0.height() + 9, 76, 6};
    }
 
-   private static boolean J(bu var0, double var1, double var3) {
+   private static boolean J(ClientData268 var0, double var1, double var3) {
       int[] var5 = v(var0);
       return var1 >= var5[0] - 16 && var1 < var5[0] + var5[2] + 16 && var3 >= var5[1] - 9 && var3 < var5[1] + var5[3] + 9;
    }
 
-   private static int[] W(bu var0) {
+   private static int[] W(ClientData268 var0) {
       int[] var1 = v(var0);
       return new int[]{var1[0] + var1[2] + 22, var1[1] + var1[3] / 2 - 8, 16, 16};
    }
 
-   private static boolean v(bu var0, double var1, double var3) {
+   private static boolean v(ClientData268 var0, double var1, double var3) {
       int[] var5 = W(var0);
       return var1 >= var5[0] - 4 && var1 < var5[0] + var5[2] + 4 && var3 >= var5[1] - 4 && var3 < var5[1] + var5[3] + 4;
    }
 
-   public static boolean C(bu var0, double var1, double var3) {
+   public static boolean C(ClientData268 var0, double var1, double var3) {
       return J(var0, var1, var3) || v(var0, var1, var3);
    }
 
-   public static void P(class_332 var0, tk var1, bu var2, int var3, int var4) {
+   public static void P(class_332 var0, GuiDrawingSupport697 var1, ClientData268 var2, int var3, int var4) {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var5 = A;
          if (var5 != null && X(var1)) {
@@ -636,7 +636,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private void I(class_332 var1, tk var2, bu var3, int var4, int var5) {
+   private void I(class_332 var1, GuiDrawingSupport697 var2, ClientData268 var3, int var4, int var5) {
       int var6 = var2 == this.R ? 1 : 0;
       int var7 = var6 != 0 && this.m != null ? 1 : 0;
       int var8 = var7 != 0 || var6 != 0 && J(var3, var4, var5) ? 1 : 0;
@@ -644,15 +644,15 @@ public final class WorldMenuModule extends Module {
       int[] var11 = v(var3);
       int var12 = var11[2] + (int)Math.round(18.0 * var9);
       int var13 = var11[0] - (var12 - var11[2]) / 2;
-      int var14 = var7 != 0 ? ez.X(var13, ez.d) : ei.D(ez.H, 0.34 + 0.42 * var9);
-      gu.N(var1, var13, var11[1], var12, var11[3], var11[3] / 2, var14);
+      int var14 = var7 != 0 ? ClientData346.X(var13, ClientData346.d) : AwtGeometrySupport329.D(ClientData346.H, 0.34 + 0.42 * var9);
+      GuiDrawingSupport414.N(var1, var13, var11[1], var12, var11[3], var11[3] / 2, var14);
       int[] var15 = W(var3);
       int var16 = var6 != 0 && this.m == null && v(var3, var4, var5) ? 1 : 0;
-      gu.N(var1, var15[0], var15[1], var15[2], var15[3], var15[2] / 2, var16 != 0 ? -1750963 : ei.D(ez.H, 0.16));
-      lx.N(var1, lx.n("x"), var15[0] + 3, var15[1] + 3, var15[2] - 6, var16 != 0 ? -1 : ei.D(ez.H, 0.8));
+      GuiDrawingSupport414.N(var1, var15[0], var15[1], var15[2], var15[3], var15[2] / 2, var16 != 0 ? -1750963 : AwtGeometrySupport329.D(ClientData346.H, 0.16));
+      GuiDrawingSupport554.N(var1, GuiDrawingSupport554.n("x"), var15[0] + 3, var15[1] + 3, var15[2] - 6, var16 != 0 ? -1 : AwtGeometrySupport329.D(ClientData346.H, 0.8));
    }
 
-   public static boolean M(tk var0, double var1, double var3, int var5, bu var6) {
+   public static boolean M(GuiDrawingSupport697 var0, double var1, double var3, int var5, ClientData268 var6) {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var7 = A;
          return var7 != null && var7.O(var0, var1, var3, var5, var6);
@@ -661,11 +661,11 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private boolean O(tk var1, double var2, double var4, int var6, bu var7) {
+   private boolean O(GuiDrawingSupport697 var1, double var2, double var4, int var6, ClientData268 var7) {
       if (var6 != 0 || var1 != this.R || !this.Z()) {
          return false;
       } else if (v(var7, var2, var4)) {
-         q8.v("GUI", "World Menu closed with its X");
+         ClientLog.v("GUI", "World Menu closed with its X");
          var1.method_25419();
          return true;
       } else if (J(var7, var2, var4) && this.X) {
@@ -676,7 +676,7 @@ public final class WorldMenuModule extends Module {
          class_243 var15 = getMc().field_1773.method_19418().method_71156();
          double var16 = new class_243(var14[0], var14[1], var14[2]).method_1022(var15);
          this.m = new WorldMenuModule.Type_h(Math.clamp(var16, 0.5, this.x()), var10, var12);
-         q8.v("GUI", "World Menu grabbed {} blocks away", O(var16));
+         ClientLog.v("GUI", "World Menu grabbed {} blocks away", O(var16));
          return true;
       } else {
          return false;
@@ -686,7 +686,7 @@ public final class WorldMenuModule extends Module {
    private void O$asvoid() {
       if (this.m != null) {
          this.m = null;
-         q8.v(
+         ClientLog.v(
             "GUI",
             "World Menu set down {} blocks away, yaw {}, pitch {}",
             O(this.p()),
@@ -698,7 +698,7 @@ public final class WorldMenuModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.v(
+      ClientLog.v(
          "GUI",
          "World Menu active: placement={}, close distance={}, height={}%, size={}",
          this.T.getValue(),

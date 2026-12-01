@@ -1,14 +1,14 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.ei;
-import com.blacklistclient.gu;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.GuiDrawingSupport414;
 import com.blacklistclient.AnimatedMainMenuScreen;
-import com.blacklistclient.it;
-import com.blacklistclient.q8;
-import com.blacklistclient.qb;
-import com.blacklistclient.si;
-import com.blacklistclient.y0;
+import com.blacklistclient.ClientData473;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientState615;
+import com.blacklistclient.RenderSystemSupport660;
+import com.blacklistclient.JsonConfigurationSupport789;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -47,7 +47,7 @@ public final class MenuBackgroundModule extends Module {
       var1.setDaemon(true);
       return var1;
    });
-   private final li W = this.addSetting(new li("Image", "Choose a PNG or JPG from the backgrounds folder", "None", "None") {
+   private final ChoiceSetting W = this.addSetting(new ChoiceSetting("Image", "Choose a PNG or JPG from the backgrounds folder", "None", "None") {
       @Override
       public boolean isSearchable() {
          return true;
@@ -69,16 +69,16 @@ public final class MenuBackgroundModule extends Module {
          super.setValue(var1);
       }
    });
-   private final li Y = this.addSetting(
-      new li("Fit", "Fill covers the screen and crops the edges, Fit shows the whole image, Stretch ignores its shape", "Fill", "Fill", "Fit", "Stretch")
+   private final ChoiceSetting Y = this.addSetting(
+      new ChoiceSetting("Fit", "Fill covers the screen and crops the edges, Fit shows the whole image, Stretch ignores its shape", "Fill", "Fill", "Fit", "Stretch")
    );
-   private final lo m = this.addSetting(new lo("Dim", "Darkens the image so buttons and text stay readable, in percent", 25.0, 0.0, 80.0, 1.0));
-   private final li Q = this.addSetting(
-      new li("Show On", "Main menu only, or every out-of-world client menu such as world and server lists", "Main menu", "Main menu", "All menus")
+   private final NumericSetting m = this.addSetting(new NumericSetting("Dim", "Darkens the image so buttons and text stay readable, in percent", 25.0, 0.0, 80.0, 1.0));
+   private final ChoiceSetting Q = this.addSetting(
+      new ChoiceSetting("Show On", "Main menu only, or every out-of-world client menu such as world and server lists", "Main menu", "Main menu", "All menus")
    );
-   private final l3 f = this.addSetting(new l3("Side Waves", "Keep the menu's monochrome side waves over the image", false));
+   private final BooleanSetting f = this.addSetting(new BooleanSetting("Side Waves", "Keep the menu's monochrome side waves over the image", false));
    private final AtomicLong B = new AtomicLong();
-   private final qb C = new qb(0.0);
+   private final ClientState615 C = new ClientState615(0.0);
    private class_2960 U;
    private int L;
    private int P;
@@ -152,13 +152,13 @@ public final class MenuBackgroundModule extends Module {
             }
 
             if (this.U != null && var2 > 0 && var3 > 0) {
-               y0 var7 = BlackListClient.b().e().F();
+               JsonConfigurationSupport789 var7 = BlackListClient.b().e().F();
                double var8 = (var7.k ? this.C.a(1.0, 260) : 1.0) * Math.clamp(var4, 0.0, 1.0);
                if (var8 <= 0.001) {
                   return true;
                }
 
-               int var10 = ei.D(-1, var8);
+               int var10 = AwtGeometrySupport329.D(-1, var8);
 
                try {
                   switch ((String)this.Y.getValue()) {
@@ -186,13 +186,13 @@ public final class MenuBackgroundModule extends Module {
                         );
                         break;
                      default:
-                        it var13 = it.cover(var2, var3, this.L, this.P, 1.0, 0.0, 0.0);
+                        ClientData473 var13 = ClientData473.cover(var2, var3, this.L, this.P, 1.0, 0.0, 0.0);
                         var1.method_25293(
                            class_10799.field_56883, this.U, 0, 0, var13.u(), var13.v(), var2, var3, var13.width(), var13.height(), this.L, this.P, var10
                         );
                   }
                } catch (RuntimeException var17) {
-                  q8.u("MenuWallpaper", "Draw failed; standard backdrop restored until a new selection", var17);
+                  ClientLog.u("MenuWallpaper", "Draw failed; standard backdrop restored until a new selection", var17);
                   this.w("Draw failed");
                   this.e = var6;
                   this.F = true;
@@ -203,7 +203,7 @@ public final class MenuBackgroundModule extends Module {
 
                double var18 = this.m.getValue() / 100.0 * var8;
                if (var18 > 0.001) {
-                  gu.Z(var1, 0, 0, var2, var3, ei.D(-16777216, var18));
+                  GuiDrawingSupport414.Z(var1, 0, 0, var2, var3, AwtGeometrySupport329.D(-16777216, var18));
                }
 
                return true;
@@ -222,7 +222,7 @@ public final class MenuBackgroundModule extends Module {
             getMc().execute(() -> class_156.method_668().method_60932(var1));
          } catch (Exception var3) {
             this.y = "Could not open the backgrounds folder";
-            q8.u("MenuWallpaper", "Folder stage failed", var3);
+            ClientLog.u("MenuWallpaper", "Folder stage failed", var3);
          }
       });
    }
@@ -262,10 +262,10 @@ public final class MenuBackgroundModule extends Module {
                      this.H = 0L;
                   }
                });
-               q8.G("MenuWallpaper", "Backgrounds folder lists {} image(s)", var2.size());
+               ClientLog.G("MenuWallpaper", "Backgrounds folder lists {} image(s)", var2.size());
             } catch (Exception var8) {
                this.y = "Could not read the backgrounds folder";
-               q8.u("MenuWallpaper", "Library stage failed", var8);
+               ClientLog.u("MenuWallpaper", "Library stage failed", var8);
             }
          }
       );
@@ -292,18 +292,18 @@ public final class MenuBackgroundModule extends Module {
             }
 
             long var16 = System.nanoTime();
-            var5 = si.u(I(var7));
+            var5 = RenderSystemSupport660.u(I(var7));
             List<net.minecraft.class_1011> var10 = var5;
             long var11 = (System.nanoTime() - var16) / 1000000L;
             getMc().execute(() -> this.I(var2, var1, var10, var11));
          } catch (Exception | OutOfMemoryError var15) {
-            si.y(new ArrayList<>(var5));
+            RenderSystemSupport660.y(new ArrayList<>(var5));
             getMc().execute(() -> {
                if (var2 == this.B.get()) {
                   this.F = true;
                   this.H = System.nanoTime() + 30000000000L;
                   this.y = "Could not load " + var1 + ": " + var15.getMessage();
-                  q8.L("MenuWallpaper", "Load failed for {}; standard backdrop kept, retry in 30 s or on refresh: {}", var1, var15.toString());
+                  ClientLog.L("MenuWallpaper", "Load failed for {}; standard backdrop kept, retry in 30 s or on refresh: {}", var1, var15.toString());
                }
             });
          }
@@ -315,7 +315,7 @@ public final class MenuBackgroundModule extends Module {
          if (var1 == this.B.get() && this.isOperational() && var3.equals(this.W.getValue())) {
             class_1011 var7 = (class_1011)var4.getFirst();
             class_2960 var8 = class_2960.method_60655("blacklist-client", "menu-wallpaper/" + var1);
-            si var9 = new si("BlackList menu background " + var3, var4);
+            RenderSystemSupport660 var9 = new RenderSystemSupport660("BlackList menu background " + var3, var4);
             getMc().method_1531().method_4616(var8, var9);
             this.c();
             this.U = var8;
@@ -327,17 +327,17 @@ public final class MenuBackgroundModule extends Module {
 
             this.I = var3;
             this.y = var3 + " (" + this.L + "x" + this.P + ")";
-            q8.G("MenuWallpaper", "Showing {} at {}x{} with {} mip levels; prepared in {} ms", var3, this.L, this.P, var4.size(), var5);
+            ClientLog.G("MenuWallpaper", "Showing {} at {}x{} with {} mip levels; prepared in {} ms", var3, this.L, this.P, var4.size(), var5);
             return;
          }
       } catch (RuntimeException var13) {
          this.F = true;
          this.H = System.nanoTime() + 30000000000L;
          this.y = "Could not upload " + var3;
-         q8.u("MenuWallpaper", "GPU upload failed; previous background kept", var13);
+         ClientLog.u("MenuWallpaper", "GPU upload failed; previous background kept", var13);
          return;
       } finally {
-         si.y(new ArrayList<>(var4));
+         RenderSystemSupport660.y(new ArrayList<>(var4));
       }
    }
 
@@ -349,7 +349,7 @@ public final class MenuBackgroundModule extends Module {
       this.F = false;
       this.H = 0L;
       if (var2 != 0) {
-         q8.G("MenuWallpaper", "Background released: {}", var1);
+         ClientLog.G("MenuWallpaper", "Background released: {}", var1);
       }
    }
 

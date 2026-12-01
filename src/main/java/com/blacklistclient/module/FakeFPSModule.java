@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -8,11 +8,11 @@ public final class FakeFPSModule extends Module {
    private static final long X = 1000L;
    private static final int B = 99999;
    private static FakeFPSModule k;
-   private final li h = this.addSetting(new li("Mode", "How the shown number is made", "Multiply", "Multiply", "Add", "Fixed"));
-   private final lo E = this.addSetting(new lo("Multiplier", "Real FPS is multiplied by this", 2.0, 1.0, 20.0, 0.1));
-   private final lo N = this.addSetting(new lo("Extra FPS", "Added to the real FPS", 200.0, 0.0, 5000.0, 10.0));
-   private final lo v = this.addSetting(new lo("Shown FPS", "Shown instead of the real FPS", 1000.0, 10.0, 10000.0, 10.0));
-   private final lo U = this.addSetting(new lo("Variation", "How far the number drifts each second so it looks measured", 3.0, 0.0, 25.0, 0.5).m("%"));
+   private final ChoiceSetting h = this.addSetting(new ChoiceSetting("Mode", "How the shown number is made", "Multiply", "Multiply", "Add", "Fixed"));
+   private final NumericSetting E = this.addSetting(new NumericSetting("Multiplier", "Real FPS is multiplied by this", 2.0, 1.0, 20.0, 0.1));
+   private final NumericSetting N = this.addSetting(new NumericSetting("Extra FPS", "Added to the real FPS", 200.0, 0.0, 5000.0, 10.0));
+   private final NumericSetting v = this.addSetting(new NumericSetting("Shown FPS", "Shown instead of the real FPS", 1000.0, 10.0, 10000.0, 10.0));
+   private final NumericSetting U = this.addSetting(new NumericSetting("Variation", "How far the number drifts each second so it looks measured", 3.0, 0.0, 25.0, 0.5).m("%"));
    private int u = -1;
    private long p;
    private double g;
@@ -26,14 +26,14 @@ public final class FakeFPSModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.E);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.E);
    }
 
    @Override
    public void onEnable() {
       this.u = -1;
-      q8.G("FakeFps", "Showing {} FPS on the HUD and F3; the real value is unchanged", this.h.getValue());
+      ClientLog.G("FakeFps", "Showing {} FPS on the HUD and F3; the real value is unchanged", this.h.getValue());
    }
 
    public static int l(int var0) {

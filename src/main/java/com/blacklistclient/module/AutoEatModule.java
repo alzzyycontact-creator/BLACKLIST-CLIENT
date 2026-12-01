@@ -1,13 +1,13 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.b_;
-import com.blacklistclient.wv;
+import com.blacklistclient.ClientContract250;
+import com.blacklistclient.MinecraftClientSupport782;
 import net.minecraft.class_1799;
 import net.minecraft.class_4174;
 import net.minecraft.class_9334;
 
 public class AutoEatModule extends Module {
-   private final lo w = this.addSetting(new lo("Hunger", "Eat below this hunger", 14.0, 1.0, 20.0, 1.0));
+   private final NumericSetting w = this.addSetting(new NumericSetting("Hunger", "Eat below this hunger", 14.0, 1.0, 20.0, 1.0));
 
    public AutoEatModule() {
       super("AutoEat", "Automatically eat food", Category.PLAYER, -1);
@@ -33,7 +33,7 @@ public class AutoEatModule extends Module {
                }
             }
 
-            wv.D(b_.s.z, var1, var0 -> var0.method_58694(class_9334.field_50075) != null);
+            MinecraftClientSupport782.D(ClientContract250.s.z, var1, var0 -> var0.method_58694(class_9334.field_50075) != null);
             return;
          }
       }
@@ -43,6 +43,6 @@ public class AutoEatModule extends Module {
 
    @Override
    public void onDisable() {
-      wv.P(b_.s.z);
+      MinecraftClientSupport782.P(ClientContract250.s.z);
    }
 }

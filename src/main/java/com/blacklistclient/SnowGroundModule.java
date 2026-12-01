@@ -15,30 +15,30 @@ import net.minecraft.class_2902.class_2903;
 
 public final class SnowGroundModule extends Module {
    private static SnowGroundModule i;
-   public final com.blacklistclient.module.lo K = this.k("Coverage", "Snow coverage on exposed ground and roofs, percent", 100.0, 0.0, 100.0, 5.0);
-   public final com.blacklistclient.module.lo G = this.k("Depth", "Soft drift relief and snow along upper edges, percent", 75.0, 0.0, 100.0, 5.0);
-   public final com.blacklistclient.module.lo l = this.k("Sparkle", "Small sunlit ice crystals, percent", 30.0, 0.0, 100.0, 5.0);
-   public final com.blacklistclient.module.l3 E = this.addSetting(new com.blacklistclient.module.l3("Snowfall", "Falling snow even in clear server weather", true));
-   public final com.blacklistclient.module.lo q = this.k("Density", "Falling snow density, percent", 85.0, 0.0, 100.0, 5.0);
-   public final com.blacklistclient.module.lo H = this.k("Wind", "Sideways drift and rolling gusts, percent", 35.0, 0.0, 100.0, 5.0);
-   public final com.blacklistclient.module.lo r = this.k("Radius", "Snowfall radius around the camera in blocks", 24.0, 12.0, 40.0, 2.0);
-   public final com.blacklistclient.module.li Q = this.addSetting(
-      new com.blacklistclient.module.li("Quality", "Snow detail and bounded flake count", "High", "Low", "Medium", "High")
+   public final com.blacklistclient.module.NumericSetting K = this.k("Coverage", "Snow coverage on exposed ground and roofs, percent", 100.0, 0.0, 100.0, 5.0);
+   public final com.blacklistclient.module.NumericSetting G = this.k("Depth", "Soft drift relief and snow along upper edges, percent", 75.0, 0.0, 100.0, 5.0);
+   public final com.blacklistclient.module.NumericSetting l = this.k("Sparkle", "Small sunlit ice crystals, percent", 30.0, 0.0, 100.0, 5.0);
+   public final com.blacklistclient.module.BooleanSetting E = this.addSetting(new com.blacklistclient.module.BooleanSetting("Snowfall", "Falling snow even in clear server weather", true));
+   public final com.blacklistclient.module.NumericSetting q = this.k("Density", "Falling snow density, percent", 85.0, 0.0, 100.0, 5.0);
+   public final com.blacklistclient.module.NumericSetting H = this.k("Wind", "Sideways drift and rolling gusts, percent", 35.0, 0.0, 100.0, 5.0);
+   public final com.blacklistclient.module.NumericSetting r = this.k("Radius", "Snowfall radius around the camera in blocks", 24.0, 12.0, 40.0, 2.0);
+   public final com.blacklistclient.module.ChoiceSetting Q = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting("Quality", "Snow detail and bounded flake count", "High", "Low", "Medium", "High")
    );
-   public final com.blacklistclient.module.l3 v = this.addSetting(
-      new com.blacklistclient.module.l3("Footsteps", "Clear powder beneath you and leave a soft walking trail", true)
+   public final com.blacklistclient.module.BooleanSetting v = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting("Footsteps", "Clear powder beneath you and leave a soft walking trail", true)
    );
-   public final com.blacklistclient.module.lo p = this.k("Trail Time", "Seconds before walking trails fill back in", 12.0, 2.0, 30.0, 1.0);
-   private final cs y = new cs();
+   public final com.blacklistclient.module.NumericSetting p = this.k("Trail Time", "Seconds before walking trails fill back in", 12.0, 2.0, 30.0, 1.0);
+   private final BinaryBufferSupport300 y = new BinaryBufferSupport300();
    private class_243 d = class_243.field_1353;
-   private final be J = new be();
+   private final VectorGeometrySupport255 J = new VectorGeometrySupport255();
    private Object I;
    private Object S;
    private int D = -1;
    private int f = -1;
 
-   private com.blacklistclient.module.lo k(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new com.blacklistclient.module.lo(var1, var2, var3, var5, var7, var9));
+   private com.blacklistclient.module.NumericSetting k(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new com.blacklistclient.module.NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
    public SnowGroundModule() {
@@ -52,7 +52,7 @@ public final class SnowGroundModule extends Module {
       this.E.a(var1 -> this.J.l());
       this.Q.a(var1 -> {
          this.J.l();
-         qs.O();
+         RenderPipelineSupport632.O();
       });
       this.r.a(var1 -> this.J.l());
    }
@@ -78,7 +78,7 @@ public final class SnowGroundModule extends Module {
          SnowGroundModule var0 = i;
          return var0 != null
             && K$asboolean()
-            && var0.D != t_.g
+            && var0.D != RenderPipelineSupport686.g
             && var0.E.getValue()
             && var0.q.getValue() > 0.0
             && !NoWeatherModule.b()
@@ -88,7 +88,7 @@ public final class SnowGroundModule extends Module {
       }
    }
 
-   public be b() {
+   public VectorGeometrySupport255 b() {
       return this.J;
    }
 
@@ -99,7 +99,7 @@ public final class SnowGroundModule extends Module {
       this.I = this.S = null;
    }
 
-   public cs M() {
+   public BinaryBufferSupport300 M() {
       return this.y;
    }
 
@@ -112,7 +112,7 @@ public final class SnowGroundModule extends Module {
 
    public void K$asvoid() {
       this.L();
-      this.D = t_.g;
+      this.D = RenderPipelineSupport686.g;
    }
 
    public static boolean e() {
@@ -122,9 +122,9 @@ public final class SnowGroundModule extends Module {
    @Override
    public void onEnable() {
       this.L();
-      qs.w();
-      qs.O();
-      q8.G(
+      RenderPipelineSupport632.w();
+      RenderPipelineSupport632.O();
+      ClientLog.G(
          "SnowGround",
          "Enabled powder and snowfall; quality={}, flake cap={}, radius={} blocks, footsteps={}, trail={} seconds",
          this.Q.getValue(),
@@ -133,33 +133,33 @@ public final class SnowGroundModule extends Module {
          this.v.getValue(),
          this.p.getValue()
       );
-      qs.j(this.w());
+      RenderPipelineSupport632.j(this.w());
       boolean var1 = NoWeatherModule.b();
       if (this.E.getValue() && (var1 || RemovalsModule.o("weather"))) {
-         q8.G("SnowGround", "Snowfall hidden while {} removes weather; powder and footsteps still draw", var1 ? "NoWeather" : "Removals");
+         ClientLog.G("SnowGround", "Snowfall hidden while {} removes weather; powder and footsteps still draw", var1 ? "NoWeather" : "Removals");
       }
    }
 
    @Override
    public void onDisable() {
       this.L();
-      qs.O();
-      qs.B();
+      RenderPipelineSupport632.O();
+      RenderPipelineSupport632.B();
    }
 
    @Override
    public String getStatus() {
-      return this.isRuntimeActive() && qs.c$asboolean() ? "Material fallback" : "";
+      return this.isRuntimeActive() && RenderPipelineSupport632.c$asboolean() ? "Material fallback" : "";
    }
 
    @Override
    public void onTick() {
-      int var3 = t_.g;
+      int var3 = RenderPipelineSupport686.g;
       int var2 = this.f;
       int var10000 = Integer.compare(var2, var3);
       if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
          this.L();
-         this.f = t_.g;
+         this.f = RenderPipelineSupport686.g;
       }
 
       if (!this.isInGame()) {
@@ -203,7 +203,7 @@ public final class SnowGroundModule extends Module {
                   var15 = 0;
                }
 
-               this.y.F(var1, ((var15) != 0), qo.K(), this.p.getValue());
+               this.y.F(var1, ((var15) != 0), ClientSupport628.K(), this.p.getValue());
             } else {
                this.y.V();
             }
@@ -214,10 +214,10 @@ public final class SnowGroundModule extends Module {
                this.J
                   .X(
                      mc.field_1773.method_19418().method_71156(),
-                     new be.o(this.r.getValue(), this.q.getValue() / 100.0, this.H.getValue() / 100.0, J(this.w())),
+                     new VectorGeometrySupport255.o(this.r.getValue(), this.q.getValue() / 100.0, this.H.getValue() / 100.0, J(this.w())),
                      (var0, var1x) -> {
                         if (!mc.field_1687.method_8393(var0 >> 4, var1x >> 4)) {
-                           return be.v.UNAVAILABLE;
+                           return VectorGeometrySupport255.v.UNAVAILABLE;
                         }
 
                         int var2x = mc.field_1687.method_8624(class_2903.field_13197, var0, var1x) - 1;
@@ -226,7 +226,7 @@ public final class SnowGroundModule extends Module {
                         class_265 var5x = var4x.method_26220(mc.field_1687, var3x);
                         double var6x = var2x + (!var5x.method_1110() && var4x.method_26227().method_15769() ? var5x.method_1105(class_2351.field_11052) : 1.0);
                         int var8x = mc.field_1687.method_22339(var3x.method_10084());
-                        return new be.v(var6x, var8x / 15.0);
+                        return new VectorGeometrySupport255.v(var6x, var8x / 15.0);
                      }
                   );
             }
@@ -249,7 +249,7 @@ public final class SnowGroundModule extends Module {
       }
    }
 
-   public void E(f1 var1) {
+   public void E(WorldEffectRenderer var1) {
       if (this.isEnabled()) {
          if (K$asboolean() && p() && this.I == mc.field_1687 && this.S == mc.field_1724) {
             this.J.N(var1);

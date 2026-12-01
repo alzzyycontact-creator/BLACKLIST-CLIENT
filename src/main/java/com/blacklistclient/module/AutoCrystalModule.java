@@ -1,18 +1,18 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.h3;
-import com.blacklistclient.hl;
-import com.blacklistclient.hw;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.ug;
-import com.blacklistclient.uu;
-import com.blacklistclient.w6;
-import com.blacklistclient.wc;
-import com.blacklistclient.wp;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.ClientSupport422;
+import com.blacklistclient.ClientSupport433;
+import com.blacklistclient.VectorGeometrySupport441;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.VectorGeometrySupport730;
+import com.blacklistclient.VectorGeometrySupport744;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.RenderSystemSupport765;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.IdentityHashMap;
@@ -48,31 +48,31 @@ import net.minecraft.class_239.class_240;
 import net.minecraft.class_3959.class_242;
 import net.minecraft.class_3959.class_3960;
 
-public final class AutoCrystalModule extends Module implements uu.m {
-   private final uu A;
+public final class AutoCrystalModule extends Module implements VectorGeometrySupport744.m {
+   private final VectorGeometrySupport744 A;
    private class_746 J;
    private class_638 Z;
-   private final lo Or = this.s("Range", "Maximum crystal interaction distance", 4.5, 2.0, 6.0, 0.5);
-   private final lo OL = this.s("Target Range", "Search distance for opponents", 10.0, 2.0, 16.0, 1.0);
-   private final lo Q = this.s("Break Delay", "Ticks between executed attacks", 2.0, 0.0, 10.0, 1.0);
-   private final lo o = this.s("Place Delay", "Ticks between placement attempts", 2.0, 0.0, 10.0, 1.0);
-   private final lo Om = this.s("Min Damage", "Minimum estimated target damage in HP; a hit that kills or pops always qualifies", 4.0, 0.0, 20.0, 0.5);
-   private final lo T = this.s(
+   private final NumericSetting Or = this.s("Range", "Maximum crystal interaction distance", 4.5, 2.0, 6.0, 0.5);
+   private final NumericSetting OL = this.s("Target Range", "Search distance for opponents", 10.0, 2.0, 16.0, 1.0);
+   private final NumericSetting Q = this.s("Break Delay", "Ticks between executed attacks", 2.0, 0.0, 10.0, 1.0);
+   private final NumericSetting o = this.s("Place Delay", "Ticks between placement attempts", 2.0, 0.0, 10.0, 1.0);
+   private final NumericSetting Om = this.s("Min Damage", "Minimum estimated target damage in HP; a hit that kills or pops always qualifies", 4.0, 0.0, 20.0, 0.5);
+   private final NumericSetting T = this.s(
       "Face Place Health", "Once a target's health and absorption fall to this, crystals down to 1.5 HP qualify; 0 turns it off", 8.0, 0.0, 36.0, 0.5
    );
-   private final lo L = this.s(
+   private final NumericSetting L = this.s(
       "Predict Ticks", "Score new crystals and obsidian against where a moving target will be after this many ticks", 2.0, 0.0, 10.0, 1.0
    );
-   private final lo OT = this.s("Max Self Damage", "Maximum estimated self damage in HP", 6.0, 0.0, 36.0, 0.5);
-   private final l3 k = this.t("Anti Self", "Reject excessive or lethal estimated self damage", true);
-   private final l3 r = this.t("Players", "Target other survival players", true);
-   private final l3 U = this.t("Mobs", "Also target hostile mobs for combat or testing", false);
-   private final l3 O2 = this.t("Auto Switch", "Use hotbar crystals and restore the selected slot", true);
-   private final l3 X = this.t("Pause Using Item", "Pause while eating, drinking or using an item", true);
-   private final l3 P = this.t("Place", "Place crystals on existing obsidian or bedrock", true);
-   private final l3 O1 = this.t("Place Obsidian", "Place an obsidian base first when no existing base is good enough", true);
-   private final li H = this.addSetting(
-      new li(
+   private final NumericSetting OT = this.s("Max Self Damage", "Maximum estimated self damage in HP", 6.0, 0.0, 36.0, 0.5);
+   private final BooleanSetting k = this.t("Anti Self", "Reject excessive or lethal estimated self damage", true);
+   private final BooleanSetting r = this.t("Players", "Target other survival players", true);
+   private final BooleanSetting U = this.t("Mobs", "Also target hostile mobs for combat or testing", false);
+   private final BooleanSetting O2 = this.t("Auto Switch", "Use hotbar crystals and restore the selected slot", true);
+   private final BooleanSetting X = this.t("Pause Using Item", "Pause while eating, drinking or using an item", true);
+   private final BooleanSetting P = this.t("Place", "Place crystals on existing obsidian or bedrock", true);
+   private final BooleanSetting O1 = this.t("Place Obsidian", "Place an obsidian base first when no existing base is good enough", true);
+   private final ChoiceSetting H = this.addSetting(
+      new ChoiceSetting(
          "Obsidian Mode",
          "Best places obsidian when no base qualifies, or when a new one kills or adds Obsidian Gain; Lethal only where its crystal kills or pops; Damage only when no existing base qualifies",
          "Best",
@@ -81,34 +81,34 @@ public final class AutoCrystalModule extends Module implements uu.m {
          "Damage"
       )
    );
-   private final lo v = this.s("Obsidian Gain", "Extra target damage in HP a new obsidian base must add over the best existing base", 3.0, 0.0, 20.0, 0.5);
-   private final lo On = this.s("Obsidian Delay", "Ticks after placing obsidian before the crystal goes on it", 1.0, 0.0, 10.0, 1.0);
-   private final l3 B = this.t("Break", "Attack crystals that can damage a target", true);
-   private final li w = this.addSetting(
-      new li("Rotation", "Visible turns the player while your camera stays free; Crosshair waits for your aim", "Visible", "Visible", "Crosshair")
+   private final NumericSetting v = this.s("Obsidian Gain", "Extra target damage in HP a new obsidian base must add over the best existing base", 3.0, 0.0, 20.0, 0.5);
+   private final NumericSetting On = this.s("Obsidian Delay", "Ticks after placing obsidian before the crystal goes on it", 1.0, 0.0, 10.0, 1.0);
+   private final BooleanSetting B = this.t("Break", "Attack crystals that can damage a target", true);
+   private final ChoiceSetting w = this.addSetting(
+      new ChoiceSetting("Rotation", "Visible turns the player while your camera stays free; Crosshair waits for your aim", "Visible", "Visible", "Crosshair")
    );
-   private final lo C = this.s("Turn Speed", "Maximum visible turn in degrees per tick", 45.0, 5.0, 180.0, 5.0);
-   private final lo b = this.s("Aim Hold", "Consecutive aligned ticks before acting", 1.0, 1.0, 5.0, 1.0);
-   private final lo F = this.s("Place Range", "Placement reach, capped by Range and native block reach", 4.5, 2.0, 6.0, 0.5);
-   private final lo Oy = this.s("Break Range", "Attack reach, capped by Range and native entity reach", 3.0, 2.0, 6.0, 0.5);
-   private final lo d = this.s("Scan Interval", "Ticks to retain a valid selected action before rescoring", 2.0, 1.0, 10.0, 1.0);
-   private final lo Oe = this.s("Response Timeout", "Ticks to wait for server crystal spawn or removal before retrying", 10.0, 2.0, 40.0, 1.0);
-   private final l3 Y = this.t("Pause Weakness", "Pause placement too when weakness prevents crystal attacks", true);
-   private final l3 R = this.t("Pause On Kill", "Stop placing and breaking after a nearby opponent dies, so explosions spare their drops", false);
-   private final lo h = this.s("Kill Pause", "Seconds to stay paused after a kill", 10.0, 1.0, 60.0, 1.0);
-   private final l3 OH = this.t("Work with Crystal", "Start while holding an end crystal", true);
-   private final l3 i = this.t("Work with Sword", "Start while holding a sword", true);
-   private final l3 K = this.t("Work with Totem", "Start while holding a totem", true);
-   private final l3 Oz = this.t("Work with Fist", "Start with an empty main hand", true);
-   private final lo y = this.a("Switch Delay Min", 1.0);
-   private final lo M = this.a("Switch Delay Max", 50.0);
-   private final lo q = this.a("Place Delay Min", 50.0);
-   private final lo OY = this.a("Place Delay Max", 100.0);
-   private final lo a = this.a("Break Delay Min", 50.0);
-   private final lo I = this.a("Break Delay Max", 100.0);
-   private final l3 e = this.t("Swap Back", "Restore your starting slot after releasing use", true);
-   private final lo V = this.a("Swap Back Delay Min", 50.0);
-   private final lo O_ = this.a("Swap Back Delay Max", 100.0);
+   private final NumericSetting C = this.s("Turn Speed", "Maximum visible turn in degrees per tick", 45.0, 5.0, 180.0, 5.0);
+   private final NumericSetting b = this.s("Aim Hold", "Consecutive aligned ticks before acting", 1.0, 1.0, 5.0, 1.0);
+   private final NumericSetting F = this.s("Place Range", "Placement reach, capped by Range and native block reach", 4.5, 2.0, 6.0, 0.5);
+   private final NumericSetting Oy = this.s("Break Range", "Attack reach, capped by Range and native entity reach", 3.0, 2.0, 6.0, 0.5);
+   private final NumericSetting d = this.s("Scan Interval", "Ticks to retain a valid selected action before rescoring", 2.0, 1.0, 10.0, 1.0);
+   private final NumericSetting Oe = this.s("Response Timeout", "Ticks to wait for server crystal spawn or removal before retrying", 10.0, 2.0, 40.0, 1.0);
+   private final BooleanSetting Y = this.t("Pause Weakness", "Pause placement too when weakness prevents crystal attacks", true);
+   private final BooleanSetting R = this.t("Pause On Kill", "Stop placing and breaking after a nearby opponent dies, so explosions spare their drops", false);
+   private final NumericSetting h = this.s("Kill Pause", "Seconds to stay paused after a kill", 10.0, 1.0, 60.0, 1.0);
+   private final BooleanSetting OH = this.t("Work with Crystal", "Start while holding an end crystal", true);
+   private final BooleanSetting i = this.t("Work with Sword", "Start while holding a sword", true);
+   private final BooleanSetting K = this.t("Work with Totem", "Start while holding a totem", true);
+   private final BooleanSetting Oz = this.t("Work with Fist", "Start with an empty main hand", true);
+   private final NumericSetting y = this.a("Switch Delay Min", 1.0);
+   private final NumericSetting M = this.a("Switch Delay Max", 50.0);
+   private final NumericSetting q = this.a("Place Delay Min", 50.0);
+   private final NumericSetting OY = this.a("Place Delay Max", 100.0);
+   private final NumericSetting a = this.a("Break Delay Min", 50.0);
+   private final NumericSetting I = this.a("Break Delay Max", 100.0);
+   private final BooleanSetting e = this.t("Swap Back", "Restore your starting slot after releasing use", true);
+   private final NumericSetting V = this.a("Swap Back Delay Min", 50.0);
+   private final NumericSetting O_ = this.a("Swap Back Delay Max", 100.0);
    private static final double[][] W = new double[][]{{0.5, 0.5}, {0.15, 0.15}, {0.15, 0.85}, {0.85, 0.15}, {0.85, 0.85}};
    private static final class_2350[] N = new class_2350[]{
       class_2350.field_11036, class_2350.field_11043, class_2350.field_11035, class_2350.field_11039, class_2350.field_11034, class_2350.field_11033
@@ -130,13 +130,13 @@ public final class AutoCrystalModule extends Module implements uu.m {
    private class_1309 n;
    private long OG;
    private long f;
-   private final hl O = new hl();
+   private final ClientSupport433 O = new ClientSupport433();
    private static AutoCrystalModule x;
-   private final h3 t = new h3();
+   private final ClientSupport422 t = new ClientSupport422();
    private String u = "Waiting for a target";
 
    @Override
-   public uu placementHighlight() {
+   public VectorGeometrySupport744 placementHighlight() {
       return this.A;
    }
 
@@ -144,23 +144,23 @@ public final class AutoCrystalModule extends Module implements uu.m {
       return x;
    }
 
-   public List<lb<?>> s() {
+   public List<Setting<?>> s() {
       return List.of(this.P, this.B, this.Or, this.F, this.Oy, this.o, this.Q, this.Oe, this.d, this.O2);
    }
 
-   public List<lb<?>> r$asList() {
+   public List<Setting<?>> r$asList() {
       return List.of(this.O1, this.H, this.v, this.On);
    }
 
-   public List<lb<?>> f() {
+   public List<Setting<?>> f() {
       return List.of(this.r, this.U, this.OL, this.L);
    }
 
-   public List<lb<?>> b$asList() {
+   public List<Setting<?>> b$asList() {
       return List.of(this.w, this.C, this.b);
    }
 
-   public List<lb<?>> m$asList() {
+   public List<Setting<?>> m$asList() {
       return List.of(this.Om, this.T, this.k, this.OT, this.X, this.Y, this.R, this.h);
    }
 
@@ -188,23 +188,23 @@ public final class AutoCrystalModule extends Module implements uu.m {
          this.R();
       });
 
-      for (lb var2 : List.of(this.OH, this.i, this.K, this.Oz, this.y, this.M, this.q, this.OY, this.a, this.I, this.e, this.V, this.O_)) {
+      for (Setting var2 : List.of(this.OH, this.i, this.K, this.Oz, this.y, this.M, this.q, this.OY, this.a, this.I, this.e, this.V, this.O_)) {
          var2.O(() -> false);
       }
 
       AutoCrystalModule var3 = this;
-      this.A = new uu(this, var1 -> var3.addSetting(var1), 0.5, 0.3);
+      this.A = new VectorGeometrySupport744(this, var1 -> var3.addSetting(var1), 0.5, 0.3);
    }
 
-   private lo s(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting s(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
-   private l3 t(String var1, String var2, boolean var3) {
-      return this.addSetting(new l3(var1, var2, var3));
+   private BooleanSetting t(String var1, String var2, boolean var3) {
+      return this.addSetting(new BooleanSetting(var1, var2, var3));
    }
 
-   private lo a(String var1, double var2) {
+   private NumericSetting a(String var1, double var2) {
       return this.s(var1, "Random delay endpoint in milliseconds; reversed endpoints are ordered automatically", var2, 0.0, 500.0, 1.0);
    }
 
@@ -220,8 +220,8 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -233,7 +233,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    public void onEnable() {
       this.A();
       this.A.d();
-      q8.G(
+      ClientLog.G(
          "AutoCrystal",
          "Autonomous target selection enabled; native reach, damage limits and final look-ray validation; obsidian bases {}",
          this.O1.getValue() ? this.H.getValue() : "off"
@@ -243,7 +243,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    @Override
    public void onDisable() {
       this.A();
-      q8.G("AutoCrystal", "Autonomous actions cancelled; target and server-response waits cleared");
+      ClientLog.G("AutoCrystal", "Autonomous actions cancelled; target and server-response waits cleared");
    }
 
    private void A() {
@@ -264,7 +264,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    private boolean r$asboolean() {
       return this.isRuntimeActive()
          && this.isInGame()
-         && cr.f()
+         && BooleanControlSupport299.f()
          && mc.method_1569()
          && this.m$asboolean()
          && (!this.X.getValue() || !mc.field_1724.method_6115())
@@ -272,13 +272,13 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    private boolean m$asboolean() {
-      wp.z var1 = wp.o$aswp_z();
-      return this.w.G("Visible") ? wp.h(wp.z.h) : var1 == wp.z.D;
+      VectorGeometrySupport776.z var1 = VectorGeometrySupport776.o$aswp_z();
+      return this.w.G("Visible") ? VectorGeometrySupport776.h(VectorGeometrySupport776.z.h) : var1 == VectorGeometrySupport776.z.D;
    }
 
    private void R() {
       this.p = this.g = null;
-      wp.k(wp.z.h);
+      VectorGeometrySupport776.k(VectorGeometrySupport776.z.h);
    }
 
    public boolean q() {
@@ -300,7 +300,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
 
    public float R(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && wp.o$aswp_z() == wp.z.h) {
+         if (this.isRuntimeActive() && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.h) {
             mc.field_1724.method_5847(mc.field_1724.method_36454());
             return mc.field_1724.method_36454();
          } else {
@@ -383,8 +383,8 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    private AutoCrystalModule.Type_f y(class_243 var1, List<class_1309> var2, AutoCrystalModule.Type_m var3, class_2338 var4, boolean var5, boolean var6) {
-      double var7 = hw.G(mc.field_1724, var1, var4);
-      if (this.k.getValue() && !hw.t(var7, this.OT.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
+      double var7 = VectorGeometrySupport441.G(mc.field_1724, var1, var4);
+      if (this.k.getValue() && !VectorGeometrySupport441.t(var7, this.OT.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
          if (var3 != null) {
             var3.P++;
             var3.m = Math.min(var3.m, var7);
@@ -396,7 +396,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
 
          for (class_1309 var11 : var2) {
             if (this.C(var11)) {
-               double var12 = hw.r(var11, var1, var4, var5 ? this.E(var11) : class_243.field_1353);
+               double var12 = VectorGeometrySupport441.r(var11, var1, var4, var5 ? this.E(var11) : class_243.field_1353);
                if (!(var12 <= 0.0) && !(var12 < this.H(var11))) {
                   if (!var6 || !(var12 < z(var11))) {
                      AutoCrystalModule.Type_f var14 = new AutoCrystalModule.Type_f(var11, var12, var7, var12 >= z(var11));
@@ -418,7 +418,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    private Optional<class_243> c(class_1511 var1, class_243 var2) {
-      return cr.D(var1, this.r$asdouble(), var2 == null ? var1.method_5829().method_1005() : var2, var2);
+      return BooleanControlSupport299.D(var1, this.r$asdouble(), var2 == null ? var1.method_5829().method_1005() : var2, var2);
    }
 
    public static class_238 b(class_2338 var0) {
@@ -480,7 +480,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
          var7 = Integer.signum(var2);
          if ((var7 | -var7) >>> 31 == 0) {
             this.Of = var1;
-            q8.v("AutoCrystal", "Status: {}", this.u);
+            ClientLog.v("AutoCrystal", "Status: {}", this.u);
          }
       }
    }
@@ -509,7 +509,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
             } else {
                this.A.x(this.D);
                if (this.m != null && this.C(this.m)) {
-                  wc.t(this.m);
+                  RenderSystemSupport765.t(this.m);
                }
             }
 
@@ -539,7 +539,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                      class_243 var18 = null;
 
                      for (class_1297 var8 : mc.field_1687.method_18112()) {
-                        if (var8 instanceof class_1511 var9 && this.t.T(var1, var8.method_5628()) && !(cr.M(var8) > this.r$asdouble())) {
+                        if (var8 instanceof class_1511 var9 && this.t.T(var1, var8.method_5628()) && !(BooleanControlSupport299.M(var8) > this.r$asdouble())) {
                            AutoCrystalModule.Type_f var10 = this.b(var8.method_73189(), var3);
                            if (var10 != null && (var16 == null || !(var10.value() <= var16.value()))) {
                               var var11 = this.c(var9, null);
@@ -624,7 +624,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
          return null;
       }
 
-      if (fk.T(class_1802.field_8281, this.O2.getValue()) == -1) {
+      if (BooleanControlSupport368.T(class_1802.field_8281, this.O2.getValue()) == -1) {
          this.c = this.j(var5) + "; no obsidian in hands or hotbar";
          return null;
       }
@@ -647,7 +647,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                   var24 = Math.max(var24, Math.min(z(var21), var7 + this.v.getValue()));
                }
 
-               if (hw.y(var22, 1.0) * 1.5 >= var24) {
+               if (VectorGeometrySupport441.y(var22, 1.0) * 1.5 >= var24) {
                   var18 = Math.min(var18, var22);
                }
             }
@@ -672,7 +672,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
 
          class_2338 var32 = var31.pos();
          if (this.N(var32) && this.n(var32, var9, var10)) {
-            class_3965 var23 = fk.M(var32, class_1802.field_8281, var10, true, this.O2.getValue());
+            class_3965 var23 = BooleanControlSupport368.M(var32, class_1802.field_8281, var10, true, this.O2.getValue());
             if (var23 != null) {
                var26.U++;
                var19++;
@@ -697,13 +697,13 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    private boolean H(class_2338 var1, class_243 var2, double var3) {
-      if (!(var2.method_1025(class_243.method_24953(var1)) > (var3 + 1.0) * (var3 + 1.0)) && fk.v(var1) && mc.field_1687.method_22347(var1.method_10084())) {
-         if (this.B.getValue() && ug.L(var2, b(var1)) > this.r$asdouble()) {
+      if (!(var2.method_1025(class_243.method_24953(var1)) > (var3 + 1.0) * (var3 + 1.0)) && BooleanControlSupport368.v(var1) && mc.field_1687.method_22347(var1.method_10084())) {
+         if (this.B.getValue() && VectorGeometrySupport730.L(var2, b(var1)) > this.r$asdouble()) {
             return false;
          }
 
          for (class_2350 var8 : class_2350.values()) {
-            if (fk.V(var1.method_10093(var8))) {
+            if (BooleanControlSupport368.V(var1.method_10093(var8))) {
                return true;
             }
          }
@@ -731,9 +731,9 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    private class_3965 w(class_3965 var1, class_2338 var2, class_243 var3) {
-      class_3965 var4 = fk.q(var1.method_17777(), var3, this.N());
-      if (var4 != null && var4.method_17780() == var1.method_17780() && fk.V(var4.method_17777())) {
-         fk.p var5 = fk.A(var4, class_1802.field_8281, this.O2.getValue());
+      class_3965 var4 = BooleanControlSupport368.q(var1.method_17777(), var3, this.N());
+      if (var4 != null && var4.method_17780() == var1.method_17780() && BooleanControlSupport368.V(var4.method_17777())) {
+         BooleanControlSupport368.p var5 = BooleanControlSupport368.A(var4, class_1802.field_8281, this.O2.getValue());
          return var5 != null && var5.target().equals(var2) ? var4 : null;
       } else {
          return null;
@@ -761,7 +761,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                this.D = null;
                this.m = null;
                this.u = String.format(Locale.ROOT, "Paused after kill: %.1f s left", this.h.getValue());
-               q8.G(
+               ClientLog.G(
                   "AutoCrystal",
                   "{} died nearby; placing and breaking paused for {} s to protect drops",
                   var2.method_5477().getString(),
@@ -787,7 +787,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       this.z = null;
       this.n = null;
       this.O.z();
-      cr.p(this);
+      BooleanControlSupport299.p(this);
    }
 
    private double N() {
@@ -818,7 +818,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                && this.t.f(var2)
                && var2 >= this.OR
                && this.b$asint() != -1
-               && fk.T(class_1802.field_8281, this.O2.getValue()) != -1
+               && BooleanControlSupport368.T(class_1802.field_8281, this.O2.getValue()) != -1
                && this.H(var1.base(), var4, this.N())
                && this.N(var1.base())
                && this.n(var1.base(), var4, this.N())
@@ -840,28 +840,28 @@ public final class AutoCrystalModule extends Module implements uu.m {
       if (var1.support() != null) {
          return this.w(var1.support(), var1.base(), mc.field_1724.method_5720()) != null;
       } else {
-         return var1.crystal() != null ? cr.B(var1.crystal(), this.r$asdouble()) : cr.Y(var1.base(), this.N()) != null;
+         return var1.crystal() != null ? BooleanControlSupport299.B(var1.crystal(), this.r$asdouble()) : BooleanControlSupport299.Y(var1.base(), this.N()) != null;
       }
    }
 
    public void K() {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.isInGame() && this.S != null && this.OG == mc.field_1687.method_75260()) {
-            if (cr.a(this) && this.E(this.S)) {
+            if (BooleanControlSupport299.a(this) && this.E(this.S)) {
                if (this.w.G("Visible")) {
-                  if (!wp.h(wp.z.h)) {
+                  if (!VectorGeometrySupport776.h(VectorGeometrySupport776.z.h)) {
                      this.O.z();
                      return;
                   }
 
-                  wp.S(wp.z.h);
+                  VectorGeometrySupport776.S(VectorGeometrySupport776.z.h);
                   this.p = mc.field_1724;
                   this.g = mc.field_1687;
                   this.j = mc.field_1724.field_6012;
-                  float[] var1 = t9.X(mc.field_1724.method_33571(), this.S.aim());
-                  float[] var2 = hl.m(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var1[0], var1[1], this.C.getValue());
-                  t9.X(t9.v.y, var2[0], var2[1], 1.0);
-                  t9.d();
+                  float[] var1 = VectorGeometrySupport685.X(mc.field_1724.method_33571(), this.S.aim());
+                  float[] var2 = ClientSupport433.m(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var1[0], var1[1], this.C.getValue());
+                  VectorGeometrySupport685.X(VectorGeometrySupport685.v.y, var2[0], var2[1], 1.0);
+                  VectorGeometrySupport685.d();
                }
 
                this.O.x(mc.field_1724.field_6012, this.O(this.S));
@@ -886,7 +886,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    private void a(AutoCrystalModule.Type_a var1, long var2) {
       class_2338 var4 = var1.base() != null ? var1.base() : var1.crystal().method_24515().method_10074();
       this.A.x(var4);
-      wc.t(var1.victim());
+      RenderSystemSupport765.t(var1.victim());
       this.m = var1.victim();
       this.OG = var2;
       Object var5 = var1.support() != null ? new AutoCrystalModule.Type_n(var1.base()) : (var1.crystal() == null ? var1.base() : var1.crystal());
@@ -897,7 +897,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       this.z = var5;
       this.n = var1.victim();
       if (var1.crystal() != null) {
-         cr.U(this, var1.crystal(), this.r$asdouble(), false, () -> this.G(var1), 1, () -> {
+         BooleanControlSupport299.U(this, var1.crystal(), this.r$asdouble(), false, () -> this.G(var1), 1, () -> {
             this.t.P(mc.field_1687.method_75260(), var1.crystal().method_5628(), this.Q.getValue().intValue(), this.Oe.getValue().intValue());
             this.D = var4;
             this.u = "Waiting for crystal removal";
@@ -908,15 +908,15 @@ public final class AutoCrystalModule extends Module implements uu.m {
             }
          });
       } else if (var1.support() != null) {
-         cr.y(this, () -> this.F(var1), () -> this.G(var1));
+         BooleanControlSupport299.y(this, () -> this.F(var1), () -> this.G(var1));
       } else {
-         cr.y(this, () -> this.K(var1.base()), () -> this.G(var1));
+         BooleanControlSupport299.y(this, () -> this.K(var1.base()), () -> this.G(var1));
       }
    }
 
    private void F(AutoCrystalModule.Type_a var1) {
       class_3965 var2 = this.w(var1.support(), var1.base(), mc.field_1724.method_5720());
-      int var3 = fk.T(class_1802.field_8281, this.O2.getValue());
+      int var3 = BooleanControlSupport368.T(class_1802.field_8281, this.O2.getValue());
       if (var2 != null && var3 != -1) {
          int var4 = mc.field_1724.method_31548().method_67532();
          int var5 = var3 >= 0 && var3 != var4 ? 1 : 0;
@@ -930,11 +930,11 @@ public final class AutoCrystalModule extends Module implements uu.m {
             class_1269 var7 = mc.field_1761.method_2896(mc.field_1724, var6, var2);
             long var8 = mc.field_1687.method_75260();
             if (var7.method_23665()) {
-               w6.H(mc.field_1724, var6);
+               ClientSupport758.H(mc.field_1724, var6);
                this.t.B(var8, this.On.getValue().intValue());
                this.OR = var8 + this.Oe.getValue().intValue();
                this.u = "Placed obsidian; crystal next";
-               q8.v(
+               ClientLog.v(
                   "AutoCrystal", "Obsidian base at {} for {} ({} mode)", var1.base().method_23854(), var1.victim().method_5477().getString(), this.H.getValue()
                );
             } else {
@@ -984,19 +984,19 @@ public final class AutoCrystalModule extends Module implements uu.m {
                return null;
             }
 
-            if (this.B.getValue() && ug.L(var4, b(var1)) > this.r$asdouble()) {
+            if (this.B.getValue() && VectorGeometrySupport730.L(var4, b(var1)) > this.r$asdouble()) {
                return null;
             }
 
             if (var2 != null) {
-               class_3965 var7 = cr.S(var1, var5, var2.method_1020(var4));
+               class_3965 var7 = BooleanControlSupport299.S(var1, var5, var2.method_1020(var4));
                if (var7 != null) {
                   return var7;
                }
             }
 
             for (class_243 var8 : g(var1, var4)) {
-               class_3965 var9 = cr.S(var1, var5, var8.method_1020(var4));
+               class_3965 var9 = BooleanControlSupport299.S(var1, var5, var8.method_1020(var4));
                if (var9 != null) {
                   return var9;
                }
@@ -1012,7 +1012,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    private void K(class_2338 var1) {
-      class_3965 var2 = cr.Y(var1, this.N());
+      class_3965 var2 = BooleanControlSupport299.Y(var1, this.N());
       int var3 = this.b$asint();
       if (var2 != null && var3 != -1 && this.S(var1, var2.method_17784()) != null) {
          int var4 = mc.field_1724.method_31548().method_67532();
@@ -1027,7 +1027,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
             class_1269 var7 = mc.field_1761.method_2896(mc.field_1724, var6, var2);
             this.t.J(mc.field_1687.method_75260(), var1, this.o.getValue().intValue(), var7.method_23665(), this.Oe.getValue().intValue());
             if (var7.method_23665()) {
-               w6.H(mc.field_1724, var6);
+               ClientSupport758.H(mc.field_1724, var6);
                this.D = var1;
                this.OR = 0L;
                this.u = "Waiting for crystal spawn";

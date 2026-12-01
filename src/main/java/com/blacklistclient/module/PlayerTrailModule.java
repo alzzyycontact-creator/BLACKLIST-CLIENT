@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.ce;
-import com.blacklistclient.ei;
-import com.blacklistclient.ez;
-import com.blacklistclient.f0;
-import com.blacklistclient.gd;
-import com.blacklistclient.q8;
-import com.blacklistclient.s9;
-import com.blacklistclient.ti;
-import com.blacklistclient.u9;
-import com.blacklistclient.wc;
+import com.blacklistclient.VectorGeometrySupport286;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.VectorGeometrySupport348;
+import com.blacklistclient.ParticleSimulation;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport651;
+import com.blacklistclient.ParticleSpawnParameters;
+import com.blacklistclient.ClientState722;
+import com.blacklistclient.RenderSystemSupport765;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.class_1297;
@@ -19,39 +19,39 @@ import net.minecraft.class_243;
 
 public final class PlayerTrailModule extends Module {
    private static final int F = 3;
-   private final li y = this.addSetting(new li("Style", "Movement effect", "Ribbon", "Ribbon", "Glow", "Comet", "Ghost Echo", "Helix", "Stardust"));
-   private final li M = this.addSetting(new li("Alpha Curve", "Trail lifetime fade", "LINEAR", "LINEAR", "SMOOTH", "FADE_IN_OUT", "HOLD_FADE", "QUICK_FADE"));
-   private final li o = this.addSetting(new li("Width Curve", "Strand taper", "TAPER_TAIL", "CONSTANT", "TAPER_TAIL", "TAPER_BOTH", "HEAD_HEAVY"));
-   private final lo b = this.addSetting(new lo("Snapshot Interval", "Seconds between frozen poses", 1.2, 0.1, 4.0, 0.1));
-   private final lo n = this.addSetting(new lo("Ghost Lifetime", "Seconds until fully faded", 2.4, 0.3, 8.0, 0.1));
-   private final lo t = this.addSetting(new lo("Maximum Ghosts", "Hard snapshot limit", 6.0, 1.0, 12.0, 1.0));
-   private final lo Y = this.addSetting(new lo("Ghost Opacity", "Starting opacity", 0.45, 0.05, 0.9, 0.05));
-   private final li Z = this.addSetting(
-      new li("Ghost Style", "Snapshot material", "Original", "Original", "Theme Tint", "Custom Tint", "Hologram", "Silhouette")
+   private final ChoiceSetting y = this.addSetting(new ChoiceSetting("Style", "Movement effect", "Ribbon", "Ribbon", "Glow", "Comet", "Ghost Echo", "Helix", "Stardust"));
+   private final ChoiceSetting M = this.addSetting(new ChoiceSetting("Alpha Curve", "Trail lifetime fade", "LINEAR", "LINEAR", "SMOOTH", "FADE_IN_OUT", "HOLD_FADE", "QUICK_FADE"));
+   private final ChoiceSetting o = this.addSetting(new ChoiceSetting("Width Curve", "Strand taper", "TAPER_TAIL", "CONSTANT", "TAPER_TAIL", "TAPER_BOTH", "HEAD_HEAVY"));
+   private final NumericSetting b = this.addSetting(new NumericSetting("Snapshot Interval", "Seconds between frozen poses", 1.2, 0.1, 4.0, 0.1));
+   private final NumericSetting n = this.addSetting(new NumericSetting("Ghost Lifetime", "Seconds until fully faded", 2.4, 0.3, 8.0, 0.1));
+   private final NumericSetting t = this.addSetting(new NumericSetting("Maximum Ghosts", "Hard snapshot limit", 6.0, 1.0, 12.0, 1.0));
+   private final NumericSetting Y = this.addSetting(new NumericSetting("Ghost Opacity", "Starting opacity", 0.45, 0.05, 0.9, 0.05));
+   private final ChoiceSetting Z = this.addSetting(
+      new ChoiceSetting("Ghost Style", "Snapshot material", "Original", "Original", "Theme Tint", "Custom Tint", "Hologram", "Silhouette")
    );
-   private final li P = this.addSetting(new li("Ghost Fade", "Lifetime opacity", "Smooth", "Smooth", "Linear"));
-   private final l3 I = this.addSetting(new l3("Player", "Trail behind yourself", true));
-   private final l3 K = this.addSetting(new l3("Entities", "Nearby living entities", false));
-   private final l3 f = this.addSetting(new l3("Projectiles", "Arrows and projectiles", true));
-   private final l3 E = this.addSetting(new l3("Full Body", "Span the whole body instead of a low band at the feet", true));
-   private final lo T = this.addSetting(new lo("Width", "Strand thickness", 0.12, 0.02, 0.6, 0.01));
-   private final lo N = this.addSetting(new lo("Lifetime", "Seconds", 1.2, 0.2, 5.0, 0.1));
-   private final l3 z = this.addSetting(new l3("Bloom", "Submit glow mask", true));
-   private final l3 W = this.addSetting(new l3("Smoothing", "Smooth trail curves", true));
-   private final l0 X = this.addSetting(new l0("Color", "Head color", ez.a));
-   private final l0 c = this.addSetting(new l0("Gradient", "Tail color", ez.f));
-   private final l3 D = this.addSetting(new l3("Trail Particles", "Style particles shed from the whole body while moving", true));
-   private final lo d = this.addSetting(new lo("Particle Density", "Particles per block travelled", 1.0, 0.25, 3.0, 0.05));
-   private final ti L = new ti();
+   private final ChoiceSetting P = this.addSetting(new ChoiceSetting("Ghost Fade", "Lifetime opacity", "Smooth", "Smooth", "Linear"));
+   private final BooleanSetting I = this.addSetting(new BooleanSetting("Player", "Trail behind yourself", true));
+   private final BooleanSetting K = this.addSetting(new BooleanSetting("Entities", "Nearby living entities", false));
+   private final BooleanSetting f = this.addSetting(new BooleanSetting("Projectiles", "Arrows and projectiles", true));
+   private final BooleanSetting E = this.addSetting(new BooleanSetting("Full Body", "Span the whole body instead of a low band at the feet", true));
+   private final NumericSetting T = this.addSetting(new NumericSetting("Width", "Strand thickness", 0.12, 0.02, 0.6, 0.01));
+   private final NumericSetting N = this.addSetting(new NumericSetting("Lifetime", "Seconds", 1.2, 0.2, 5.0, 0.1));
+   private final BooleanSetting z = this.addSetting(new BooleanSetting("Bloom", "Submit glow mask", true));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("Smoothing", "Smooth trail curves", true));
+   private final ClientSupport572 X = this.addSetting(new ClientSupport572("Color", "Head color", ClientData346.a));
+   private final ClientSupport572 c = this.addSetting(new ClientSupport572("Gradient", "Tail color", ClientData346.f));
+   private final BooleanSetting D = this.addSetting(new BooleanSetting("Trail Particles", "Style particles shed from the whole body while moving", true));
+   private final NumericSetting d = this.addSetting(new NumericSetting("Particle Density", "Particles per block travelled", 1.0, 0.25, 3.0, 0.05));
+   private final ParticleSpawnParameters L = new ParticleSpawnParameters();
 
    public PlayerTrailModule() {
       super("Player Trail", "Leave fading trails and player copies", Category.VISUALS, -1);
 
-      for (lb var4 : new lb[]{this.b, this.n, this.t, this.Y, this.Z, this.P}) {
+      for (Setting var4 : new Setting[]{this.b, this.n, this.t, this.Y, this.Z, this.P}) {
          var4.O(() -> this.y.G("Ghost Echo"));
       }
 
-      for (lb var8 : new lb[]{this.M, this.I, this.K, this.f, this.E, this.T, this.N, this.W, this.c}) {
+      for (Setting var8 : new Setting[]{this.M, this.I, this.K, this.f, this.E, this.T, this.N, this.W, this.c}) {
          var8.O(() -> !this.y.G("Ghost Echo"));
       }
 
@@ -59,34 +59,34 @@ public final class PlayerTrailModule extends Module {
       this.X.O(() -> !this.y.G("Ghost Echo") || this.Z.G("Custom Tint") || this.Z.G("Hologram") || this.Z.G("Silhouette"));
       this.o.O(() -> !this.y.G("Ghost Echo") && !this.y.G("Comet") && !this.y.G("Stardust"));
       this.y.a(var0 -> {
-         wc.i.S(3);
-         wc.L.f();
-         wc.O.d$asvoid();
-         wc.h.e();
-         q8.G("Trails", "Style changed: {}", var0);
+         RenderSystemSupport765.i.S(3);
+         RenderSystemSupport765.L.f();
+         RenderSystemSupport765.O.d$asvoid();
+         RenderSystemSupport765.h.e();
+         ClientLog.G("Trails", "Style changed: {}", var0);
       });
    }
 
-   public List<lb<?>> b() {
+   public List<Setting<?>> b() {
       return List.of(this.y, this.I, this.K, this.f, this.E, this.Z);
    }
 
-   public List<lb<?>> W() {
+   public List<Setting<?>> W() {
       return List.of(this.T, this.X, this.c, this.z, this.Y);
    }
 
-   public List<lb<?>> y() {
+   public List<Setting<?>> y() {
       return List.of(this.N, this.M, this.o, this.W, this.D, this.d, this.b, this.n, this.P);
    }
 
-   public List<lb<?>> u() {
+   public List<Setting<?>> u() {
       return List.of(this.t);
    }
 
    @Override
    public void onEnable() {
-      q8.G("Trails", "Style: {}; full body: {}; particles: {} at density {}", this.y.getValue(), this.E.getValue(), this.D.getValue(), this.d.getValue());
-      q8.G("GhostEcho", "Snapshot interval: {}s; lifetime: {}s; limit: {}", this.b.getValue(), this.n.getValue(), this.t.getValue());
+      ClientLog.G("Trails", "Style: {}; full body: {}; particles: {} at density {}", this.y.getValue(), this.E.getValue(), this.D.getValue(), this.d.getValue());
+      ClientLog.G("GhostEcho", "Snapshot interval: {}s; lifetime: {}s; limit: {}", this.b.getValue(), this.n.getValue(), this.t.getValue());
    }
 
    @Override
@@ -97,7 +97,7 @@ public final class PlayerTrailModule extends Module {
          byte var10 = (byte)var10000;
          var10000 = Integer.signum(var10);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
-            f0 var16 = wc.h;
+            VectorGeometrySupport348 var16 = RenderSystemSupport765.h;
             var16.a = this.b.getValue();
             var16.y = this.n.getValue();
             var16.d = this.t.getValue().intValue();
@@ -115,10 +115,10 @@ public final class PlayerTrailModule extends Module {
                this.a(mc.field_1724, mc.field_1724.method_17682(), 1.0);
             }
          } else {
-            ce.b var1 = this.y.G("Comet") ? ce.b.P : (this.y.G("Stardust") ? ce.b.p : ce.b.valueOf(this.o.getValue()));
-            s9 var2 = wc.O;
+            VectorGeometrySupport286.b var1 = this.y.G("Comet") ? VectorGeometrySupport286.b.P : (this.y.G("Stardust") ? VectorGeometrySupport286.b.p : VectorGeometrySupport286.b.valueOf(this.o.getValue()));
+            VectorGeometrySupport651 var2 = RenderSystemSupport765.O;
             var2.E = this.S();
-            var2.b = u9.u.valueOf(this.M.getValue());
+            var2.b = ClientState722.u.valueOf(this.M.getValue());
             var2.g = var1;
             var2.o = this.T.getValue();
             var2.z = this.N.getValue();
@@ -126,7 +126,7 @@ public final class PlayerTrailModule extends Module {
             var2.a = this.W.getValue();
             var2.k = this.X.getValue();
             var2.l = this.c.getValue();
-            ce var3 = wc.L;
+            VectorGeometrySupport286 var3 = RenderSystemSupport765.L;
             var3.W = var2.b;
             int var10001 = ((this.y.G("Ribbon")) ? 1 : 0);
             boolean var9 = false;
@@ -138,7 +138,7 @@ public final class PlayerTrailModule extends Module {
             boolean var15 = false;
             byte var14 = (byte)var21;
             var21 = Integer.signum(var14);
-            var3.D = ((var21 | -var21) >>> 31 ^ 1) == 0 ? ti.Blend.G : ti.Blend.l;
+            var3.D = ((var21 | -var21) >>> 31 ^ 1) == 0 ? ParticleSpawnParameters.Blend.G : ParticleSpawnParameters.Blend.l;
             var3.d = this.T.getValue();
             var3.K = this.N.getValue();
             var3.R = this.z.getValue();
@@ -169,19 +169,19 @@ public final class PlayerTrailModule extends Module {
       }
    }
 
-   private s9.s S() {
+   private VectorGeometrySupport651.s S() {
       return switch ((String)this.y.getValue()) {
-         case "Glow" -> s9.s.h;
-         case "Comet" -> s9.s.e;
-         case "Helix" -> s9.s.V;
-         case "Stardust" -> s9.s.Z;
-         default -> s9.s.T;
+         case "Glow" -> VectorGeometrySupport651.s.h;
+         case "Comet" -> VectorGeometrySupport651.s.e;
+         case "Helix" -> VectorGeometrySupport651.s.V;
+         case "Stardust" -> VectorGeometrySupport651.s.Z;
+         default -> VectorGeometrySupport651.s.T;
       };
    }
 
    private void E(class_1297 var1, double var2) {
       double var4 = this.E.getValue() ? var1.method_17682() : 0.3;
-      wc.O.F(var1.method_5628(), var1.method_73189(), var4, var1.method_17681());
+      RenderSystemSupport765.O.F(var1.method_5628(), var1.method_73189(), var4, var1.method_17681());
       if (this.D.getValue()) {
          this.a(var1, var4, var2);
       }
@@ -209,7 +209,7 @@ public final class PlayerTrailModule extends Module {
       double var15 = (var11 * var8 + var25) * this.d.getValue() * var4;
       int var17 = (int)var15 + (var10.nextDouble() < var15 - (int)var15 ? 1 : 0);
       if (var17 != 0) {
-         ti var18 = this.L;
+         ParticleSpawnParameters var18 = this.L;
          this.q(var18, var2);
          var18.E = var18.h = var1.method_17681() * 1.15;
          double var19 = this.y.G("Comet") ? 7.0 : (this.y.G("Stardust") ? 1.2 : 3.0);
@@ -220,23 +220,23 @@ public final class PlayerTrailModule extends Module {
          for (int var23 = 0; var23 < Math.min(var17, 24); var23++) {
             var18.Q = this.D(var10.nextDouble());
             class_243 var24 = var7.method_35590(var6, var10.nextDouble()).method_1031(0.0, var2 * var21, 0.0);
-            wc.i.V(var24, var18);
+            RenderSystemSupport765.i.V(var24, var18);
          }
       }
    }
 
-   private void q(ti var1, double var2) {
+   private void q(ParticleSpawnParameters var1, double var2) {
       int var4 = this.X.getValue();
       int var5 = this.c.getValue();
       var1.t = 3;
       var1.G = 1;
-      var1.z = ti.SpawnShape.O;
+      var1.z = ParticleSpawnParameters.SpawnShape.O;
       var1.A = var2;
-      var1.x = ti.Blend.l;
+      var1.x = ParticleSpawnParameters.Blend.l;
       var1.a = this.z.getValue();
       var1.f = (int)Math.round(140.0 + 260.0 * this.d.getValue());
-      var1.l = ei.R(var4, 0.9);
-      var1.b = ei.R(var5, 0.25);
+      var1.l = AwtGeometrySupport329.R(var4, 0.9);
+      var1.b = AwtGeometrySupport329.R(var5, 0.25);
       var1.X = 0.0;
       var1.r = 1.0;
       var1.g = 0.0;
@@ -253,8 +253,8 @@ public final class PlayerTrailModule extends Module {
             var1.R = -0.35;
             var1.j = 1.6;
             var1.v = 0.4;
-            var1.D = u9.u.M;
-            var1.W = u9.o.D;
+            var1.D = ClientState722.u.M;
+            var1.W = ClientState722.o.D;
             break;
          case "Comet":
             var1.A = var2 * 0.5;
@@ -267,9 +267,9 @@ public final class PlayerTrailModule extends Module {
             var1.R = 0.7;
             var1.j = 1.8;
             var1.v = 0.1;
-            var1.D = u9.u.i;
-            var1.W = u9.o.D;
-            var1.b = ei.R(ei.W(var4, var5, 0.6), 0.3);
+            var1.D = ClientState722.u.i;
+            var1.W = ClientState722.o.D;
+            var1.b = AwtGeometrySupport329.R(AwtGeometrySupport329.W(var4, var5, 0.6), 0.3);
             break;
          case "Helix":
             var1.M = 0.02;
@@ -283,8 +283,8 @@ public final class PlayerTrailModule extends Module {
             var1.v = 0.15;
             var1.X = 3.2;
             var1.r = 1.2;
-            var1.D = u9.u.M;
-            var1.W = u9.o.I;
+            var1.D = ClientState722.u.M;
+            var1.W = ClientState722.o.I;
             break;
          case "Stardust":
             var1.M = 0.016;
@@ -297,10 +297,10 @@ public final class PlayerTrailModule extends Module {
             var1.j = 2.5;
             var1.v = 0.15;
             var1.w = 1.2;
-            var1.D = u9.u.b;
-            var1.W = u9.o.G;
-            var1.l = ei.R(ei.W(var4, -1, 0.35), 0.95);
-            var1.b = ei.R(var5, 0.35);
+            var1.D = ClientState722.u.b;
+            var1.W = ClientState722.o.G;
+            var1.l = AwtGeometrySupport329.R(AwtGeometrySupport329.W(var4, -1, 0.35), 0.95);
+            var1.b = AwtGeometrySupport329.R(var5, 0.35);
             break;
          default:
             var1.M = 0.02;
@@ -312,27 +312,27 @@ public final class PlayerTrailModule extends Module {
             var1.R = -0.04;
             var1.j = 2.0;
             var1.v = 0.25;
-            var1.D = u9.u.M;
-            var1.W = u9.o.D;
+            var1.D = ClientState722.u.M;
+            var1.W = ClientState722.o.D;
       }
    }
 
-   private gd.Shape D(double var1) {
+   private ParticleSimulation.Shape D(double var1) {
       return switch ((String)this.y.getValue()) {
-         case "Glow" -> var1 < 0.72 ? gd.Shape.f : gd.Shape.P;
-         case "Comet" -> var1 < 0.6 ? gd.Shape.E : (var1 < 0.85 ? gd.Shape.P : gd.Shape.L);
-         case "Helix" -> var1 < 0.5 ? gd.Shape.t : gd.Shape.f;
-         case "Stardust" -> var1 < 0.5 ? gd.Shape.L : (var1 < 0.75 ? gd.Shape.t : gd.Shape.f);
-         case "Ghost Echo" -> var1 < 0.6 ? gd.Shape.t : gd.Shape.f;
-         default -> var1 < 0.7 ? gd.Shape.x : gd.Shape.f;
+         case "Glow" -> var1 < 0.72 ? ParticleSimulation.Shape.f : ParticleSimulation.Shape.P;
+         case "Comet" -> var1 < 0.6 ? ParticleSimulation.Shape.E : (var1 < 0.85 ? ParticleSimulation.Shape.P : ParticleSimulation.Shape.L);
+         case "Helix" -> var1 < 0.5 ? ParticleSimulation.Shape.t : ParticleSimulation.Shape.f;
+         case "Stardust" -> var1 < 0.5 ? ParticleSimulation.Shape.L : (var1 < 0.75 ? ParticleSimulation.Shape.t : ParticleSimulation.Shape.f);
+         case "Ghost Echo" -> var1 < 0.6 ? ParticleSimulation.Shape.t : ParticleSimulation.Shape.f;
+         default -> var1 < 0.7 ? ParticleSimulation.Shape.x : ParticleSimulation.Shape.f;
       };
    }
 
    @Override
    public void onDisable() {
-      wc.i.S(3);
-      wc.L.f();
-      wc.O.d$asvoid();
-      wc.h.e();
+      RenderSystemSupport765.i.S(3);
+      RenderSystemSupport765.L.f();
+      RenderSystemSupport765.O.d$asvoid();
+      RenderSystemSupport765.h.e();
    }
 }

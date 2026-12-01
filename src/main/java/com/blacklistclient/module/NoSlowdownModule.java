@@ -3,14 +3,14 @@ package com.blacklistclient.module;
 import java.util.Set;
 
 public class NoSlowdownModule extends Module {
-   private final l3 B = this.addSetting(new l3("Items", "No item use slowdown", true));
-   private final l3 R = this.addSetting(new l3("Webs", "No cobweb slowdown", true));
-   private final l3 F = this.addSetting(new l3("Soul Sand", "No soul sand slowdown", true));
+   private final BooleanSetting B = this.addSetting(new BooleanSetting("Items", "No item use slowdown", true));
+   private final BooleanSetting R = this.addSetting(new BooleanSetting("Webs", "No cobweb slowdown", true));
+   private final BooleanSetting F = this.addSetting(new BooleanSetting("Soul Sand", "No soul sand slowdown", true));
    private static NoSlowdownModule s;
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    public NoSlowdownModule() {

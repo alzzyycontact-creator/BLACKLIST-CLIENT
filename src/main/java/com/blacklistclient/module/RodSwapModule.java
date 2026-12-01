@@ -1,16 +1,16 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q226fb0b431f37244;
-import com.blacklist.obf.q4031f93fe72647cb.qf65e76ba6afee893;
-import com.blacklistclient.bn;
-import com.blacklistclient.cr;
-import com.blacklistclient.ew;
-import com.blacklistclient.fs;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.ug;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.ClientInteractionManagerAccessor025;
+import com.blacklist.obf.q4031f93fe72647cb.MinecraftClientAccessor207;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.ClientState343;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.VectorGeometrySupport730;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.class_1268;
@@ -34,21 +34,21 @@ import net.minecraft.class_3959.class_3960;
 
 public final class RodSwapModule extends Module {
    private static RodSwapModule p;
-   private final li E = this.addSetting(
-      new li("Mode", "Cast Only returns once the bobber hits or misses; Hook and Reel pulls a hooked player once", "Cast Only", "Cast Only", "Hook and Reel")
+   private final ChoiceSetting E = this.addSetting(
+      new ChoiceSetting("Mode", "Cast Only returns once the bobber hits or misses; Hook and Reel pulls a hooked player once", "Cast Only", "Cast Only", "Hook and Reel")
    );
-   private final lo H = this.addSetting(
-      new lo("Range", "Farthest player distance for a throw; Kill Aura tracks players this far while a rod is ready", 6.0, 3.0, 8.0, 0.25)
+   private final NumericSetting H = this.addSetting(
+      new NumericSetting("Range", "Farthest player distance for a throw; Kill Aura tracks players this far while a rod is ready", 6.0, 3.0, 8.0, 0.25)
    );
-   private final lo C = this.addSetting(new lo("Delay", "Milliseconds with your weapon back in hand before the next throw", 1000.0, 250.0, 5000.0, 50.0));
-   private final lo o = this.addSetting(new lo("Timeout", "Longest a throw keeps the rod out before returning to your weapon", 1000.0, 250.0, 2000.0, 50.0));
+   private final NumericSetting C = this.addSetting(new NumericSetting("Delay", "Milliseconds with your weapon back in hand before the next throw", 1000.0, 250.0, 5000.0, 50.0));
+   private final NumericSetting o = this.addSetting(new NumericSetting("Timeout", "Longest a throw keeps the rod out before returning to your weapon", 1000.0, 250.0, 2000.0, 50.0));
    private static final int u = 20;
    private static final long X = 250000000L;
    private static final int P = 20;
    private static final double t = 0.5;
-   private final fs i = new fs(this);
-   private final ew h = new ew();
-   private final ew.e N = new ew.e();
+   private final MinecraftClientSupport376 i = new MinecraftClientSupport376(this);
+   private final ClientState343 h = new ClientState343();
+   private final ClientState343.e N = new ClientState343.e();
    private String s;
    private long Z;
    private class_746 j;
@@ -73,11 +73,11 @@ public final class RodSwapModule extends Module {
       return "Auto Rod";
    }
 
-   public List<lb<?>> f() {
+   public List<Setting<?>> f() {
       return List.of(this.E);
    }
 
-   public List<lb<?>> y() {
+   public List<Setting<?>> y() {
       return List.of(this.H, this.C, this.o);
    }
 
@@ -104,8 +104,8 @@ public final class RodSwapModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -122,7 +122,7 @@ public final class RodSwapModule extends Module {
       this.W();
       this.U = "Ready";
       this.s = null;
-      q8.G(
+      ClientLog.G(
          "RodSwap",
          "Auto Rod enabled; mode={}, range={}, delay={}ms, timeout={}ms",
          this.E.getValue(),
@@ -146,14 +146,14 @@ public final class RodSwapModule extends Module {
          && this.j == var1.field_1724
          && this.A != null
          && this.A == var1.field_1687
-         && (bn.q(var1) || bn.x(var1, wp.z.L))
+         && (VectorGeometrySupport261.q(var1) || VectorGeometrySupport261.x(var1, VectorGeometrySupport776.z.L))
          && !this.j.method_7325()
          && this.j.method_5805();
    }
 
    private boolean w() {
       for (class_304 var4 : mc.field_1690.field_1852) {
-         if (bn.M(var4)) {
+         if (VectorGeometrySupport261.M(var4)) {
             return true;
          }
       }
@@ -193,7 +193,7 @@ public final class RodSwapModule extends Module {
    }
 
    private boolean L(class_1297 var1) {
-      return var1 instanceof class_1657 var2 && bn.K(this.j, var2) && !this.j.method_5722(var2) && var2.method_5863();
+      return var1 instanceof class_1657 var2 && VectorGeometrySupport261.K(this.j, var2) && !this.j.method_5722(var2) && var2.method_5863();
    }
 
    private static class_243 s(class_1297 var0) {
@@ -201,11 +201,11 @@ public final class RodSwapModule extends Module {
    }
 
    private double v(class_1657 var1) {
-      return ug.L(this.j.method_33571(), var1.method_5829());
+      return VectorGeometrySupport730.L(this.j.method_33571(), var1.method_5829());
    }
 
    private class_1297 V() {
-      com.blacklistclient.b.k var1 = com.blacklistclient.b.K(this.j.method_33571(), this.j.method_36454(), this.j.method_36455());
+      com.blacklistclient.ProjectileTrajectorySolver.k var1 = com.blacklistclient.ProjectileTrajectorySolver.K(this.j.method_33571(), this.j.method_36454(), this.j.method_36455());
       List<net.minecraft.class_1297> var2 = this.A
          .method_8333(
             this.j,
@@ -221,8 +221,8 @@ public final class RodSwapModule extends Module {
          class_1297 var9 = null;
 
          for (class_1297 var11 : var2) {
-            class_238 var12 = var11.method_5829().method_997(com.blacklistclient.b.K(s(var11), var3)).method_1014(com.blacklistclient.b.z(var3));
-            double var13 = com.blacklistclient.b.g(var4, var5, var12);
+            class_238 var12 = var11.method_5829().method_997(com.blacklistclient.ProjectileTrajectorySolver.K(s(var11), var3)).method_1014(com.blacklistclient.ProjectileTrajectorySolver.z(var3));
+            double var13 = com.blacklistclient.ProjectileTrajectorySolver.g(var4, var5, var12);
             if (var13 < var7) {
                var7 = var13;
                var9 = var11;
@@ -258,7 +258,7 @@ public final class RodSwapModule extends Module {
       if (!var1.equals(this.s) && (this.s == null || var2 - this.Z >= 1000000000L)) {
          this.s = var1;
          this.Z = var2;
-         q8.G("RodSwap", "Waiting: {}", var1);
+         ClientLog.G("RodSwap", "Waiting: {}", var1);
       }
    }
 
@@ -275,12 +275,12 @@ public final class RodSwapModule extends Module {
          return "Manual slot selection";
       } else if (this.j.method_5799()) {
          return "In water";
-      } else if (!bn.R(mc, this.j) || bn.x(mc) || bn.l(mc)) {
+      } else if (!VectorGeometrySupport261.R(mc, this.j) || VectorGeometrySupport261.x(mc) || VectorGeometrySupport261.l(mc)) {
          return "Your hands are busy";
-      } else if (!fs.o(this)) {
+      } else if (!MinecraftClientSupport376.o(this)) {
          return "Another module owns the hotbar";
       } else {
-         return cr.V() ? "Critical hit pending" : null;
+         return BooleanControlSupport299.V() ? "Critical hit pending" : null;
       }
    }
 
@@ -289,9 +289,9 @@ public final class RodSwapModule extends Module {
          && this.d()
          && !this.h.C()
          && this.E(var1) == null
-         && t9.k(t9.v.m)
-         && !bn.w(this.j)
-         && ((qf65e76ba6afee893)mc).blacklistUseDelay() <= 0;
+         && VectorGeometrySupport685.k(VectorGeometrySupport685.v.m)
+         && !VectorGeometrySupport261.w(this.j)
+         && ((MinecraftClientAccessor207)mc).blacklistUseDelay() <= 0;
    }
 
    public static class_243 b(class_1309 var0) {
@@ -315,7 +315,7 @@ public final class RodSwapModule extends Module {
 
             return null;
          } else {
-            com.blacklistclient.b.m var6 = this.T(var2);
+            com.blacklistclient.ProjectileTrajectorySolver.m var6 = this.T(var2);
             if (var6 == null) {
                this.W();
                this.Q("No rod arc reaches " + var2.method_5477().getString());
@@ -328,7 +328,7 @@ public final class RodSwapModule extends Module {
             }
 
             if (++this.w > 20) {
-               q8.G("RodSwap", "Throw at {} did not line up within {} ticks; retrying shortly", var2.method_5477().getString(), 20);
+               ClientLog.G("RodSwap", "Throw at {} did not line up within {} ticks; retrying shortly", var2.method_5477().getString(), 20);
                this.N.n(var3, 250000000L);
                this.W();
                return null;
@@ -379,14 +379,14 @@ public final class RodSwapModule extends Module {
       return var7;
    }
 
-   private com.blacklistclient.b.m T(class_1657 var1) {
+   private com.blacklistclient.ProjectileTrajectorySolver.m T(class_1657 var1) {
       class_243 var2 = this.j.method_33571();
       class_243 var3 = var1.method_5829().method_1005();
       class_243 var4 = s(var1);
-      com.blacklistclient.b.m var5 = com.blacklistclient.b.d(var2, var3, 20);
+      com.blacklistclient.ProjectileTrajectorySolver.m var5 = com.blacklistclient.ProjectileTrajectorySolver.d(var2, var3, 20);
 
       for (int var6 = 0; var6 < 2 && var5 != null; var6++) {
-         var5 = com.blacklistclient.b.d(var2, var3.method_1019(com.blacklistclient.b.K(var4, var5.ticks())), 20);
+         var5 = com.blacklistclient.ProjectileTrajectorySolver.d(var2, var3.method_1019(com.blacklistclient.ProjectileTrajectorySolver.K(var4, var5.ticks())), 20);
       }
 
       return var5;
@@ -419,10 +419,10 @@ public final class RodSwapModule extends Module {
                   this.h.g(System.nanoTime());
                } else if (this.b()
                   && this.d(this.D)
-                  && fs.o(this)
-                  && bn.R(mc, this.j)
-                  && !bn.l(mc)
-                  && !bn.x(mc)
+                  && MinecraftClientSupport376.o(this)
+                  && VectorGeometrySupport261.R(mc, this.j)
+                  && !VectorGeometrySupport261.l(mc)
+                  && !VectorGeometrySupport261.x(mc)
                   && (!mc.field_1690.field_1886.method_1434() || mc.field_1765 == null || mc.field_1765.method_17783() != class_240.field_1332)) {
                   if (!this.L(this.k)) {
                      this.G("Target unavailable", true);
@@ -434,7 +434,7 @@ public final class RodSwapModule extends Module {
                         } else {
                            if (var1 != null && this.c == null) {
                               this.c = var1;
-                              q8.v("RodSwap", "Owned bobber observed; entity={}", this.c.method_5628());
+                              ClientLog.v("RodSwap", "Owned bobber observed; entity={}", this.c.method_5628());
                            }
 
                            class_1297 var2 = var1 == null ? null : var1.method_26957();
@@ -444,7 +444,7 @@ public final class RodSwapModule extends Module {
                                  && var1.method_5858(this.k) > 2.25
                               ? 1
                               : 0;
-                           ew.j var4 = this.h
+                           ClientState343.j var4 = this.h
                               .H(
                                  System.nanoTime(),
                                  var1 != null,
@@ -453,9 +453,9 @@ public final class RodSwapModule extends Module {
                                  var1 != null && var1.method_24828(),
                                  ((var3) != 0)
                               );
-                           if (var4 == ew.j.r) {
+                           if (var4 == ClientState343.j.r) {
                               this.G(var2 == this.k ? "Hit" : "Missed or timed out", true);
-                           } else if (var4 == ew.j.L) {
+                           } else if (var4 == ClientState343.j.L) {
                               this.U = "Player hooked";
                            }
                         }
@@ -485,8 +485,8 @@ public final class RodSwapModule extends Module {
          byte var8 = (byte)var17;
          var17 = Integer.signum(var8);
          if (((var17 | -var17) >>> 31 ^ 1) == 0) {
-            if (this.h.E() == ew.h.E) {
-               cr.y(this, this::m, this::Q);
+            if (this.h.E() == ClientState343.h.E) {
+               BooleanControlSupport299.y(this, this::m, this::Q);
             }
          } else {
             AuraModule var1 = AuraModule.R();
@@ -507,7 +507,7 @@ public final class RodSwapModule extends Module {
                         this.U = "Aiming";
                      } else {
                         int var5 = this.x();
-                        cr.y(
+                        BooleanControlSupport299.y(
                            this,
                            () -> this.c(var2, var5),
                            () -> this.x(System.nanoTime())
@@ -553,11 +553,11 @@ public final class RodSwapModule extends Module {
          if (!var3) {
             this.G("Throw rejected locally", true);
          } else {
-            w6.H(this.j, class_1268.field_5808);
-            ((qf65e76ba6afee893)mc).blacklistUseDelay(4);
+            ClientSupport758.H(this.j, class_1268.field_5808);
+            ((MinecraftClientAccessor207)mc).blacklistUseDelay(4);
             this.U = "Thrown";
             this.s = null;
-            q8.G(
+            ClientLog.G(
                "RodSwap",
                "Throw; mode={}, rodSlot={}, returnSlot={}, target={}, distance={}, yaw={}, pitch={}",
                this.E.getValue(),
@@ -575,16 +575,16 @@ public final class RodSwapModule extends Module {
    private boolean Q() {
       return this.isRuntimeActive()
          && this.d()
-         && this.h.E() == ew.h.E
+         && this.h.E() == ClientState343.h.E
          && this.i.N()
          && this.b()
          && this.d(this.D)
-         && fs.o(this)
-         && bn.R(mc, this.j)
-         && !bn.l(mc)
-         && !bn.x(mc)
-         && !bn.w(this.j)
-         && ((qf65e76ba6afee893)mc).blacklistUseDelay() <= 0
+         && MinecraftClientSupport376.o(this)
+         && VectorGeometrySupport261.R(mc, this.j)
+         && !VectorGeometrySupport261.l(mc)
+         && !VectorGeometrySupport261.x(mc)
+         && !VectorGeometrySupport261.w(this.j)
+         && ((MinecraftClientAccessor207)mc).blacklistUseDelay() <= 0
          && this.c != null
          && this.j.field_7513 == this.c
          && this.c.method_26957() == this.k
@@ -597,23 +597,23 @@ public final class RodSwapModule extends Module {
          if (!mc.field_1761.method_2919(this.j, class_1268.field_5808).method_23665()) {
             this.G("Reel rejected locally", true);
          } else {
-            w6.H(this.j, class_1268.field_5808);
-            ((qf65e76ba6afee893)mc).blacklistUseDelay(4);
+            ClientSupport758.H(this.j, class_1268.field_5808);
+            ((MinecraftClientAccessor207)mc).blacklistUseDelay(4);
             this.U = "Reeled";
-            q8.v("RodSwap", "Reel requested for confirmed target {}; awaiting bobber removal", this.k.method_5628());
+            ClientLog.v("RodSwap", "Reel requested for confirmed target {}; awaiting bobber removal", this.k.method_5628());
          }
       }
    }
 
    private void G(String var1, boolean var2) {
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       int var3 = !this.h.C() && !this.i.I() ? 0 : 1;
-      ew.h var4 = this.h.E();
+      ClientState343.h var4 = this.h.E();
       int var5 = this.j != null && this.j == getMc().field_1724 && this.A == mc.field_1687 && this.j.method_5805() ? 1 : 0;
       int var6 = var5 != 0 ? this.j.method_31548().method_67532() : -1;
       this.i.o(getMc(), var2 && var5 != 0 && this.b());
       if (var5 != 0 && mc.field_1761 != null && var6 != this.j.method_31548().method_67532()) {
-         ((q226fb0b431f37244)mc.field_1761).blacklistSyncCarriedItem();
+         ((ClientInteractionManagerAccessor025)mc.field_1761).blacklistSyncCarriedItem();
       }
 
       if (var3 != 0) {
@@ -628,7 +628,7 @@ public final class RodSwapModule extends Module {
       this.D = -1;
       this.U = var1;
       if (var3 != 0) {
-         q8.G("RodSwap", "Throw ended: {} at {}; weapon slot restored={}", var1, var4, var5 != 0 && var6 != this.j.method_31548().method_67532());
+         ClientLog.G("RodSwap", "Throw ended: {} at {}; weapon slot restored={}", var1, var4, var5 != 0 && var6 != this.j.method_31548().method_67532());
       }
    }
 }

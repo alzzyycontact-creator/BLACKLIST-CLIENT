@@ -1,17 +1,17 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cr;
-import com.blacklistclient.j;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.VectorGeometrySupport480;
 import java.util.Set;
 import net.minecraft.class_746;
 
 public class CriticalsModule extends Module {
-   private final li z = this.addSetting(new li("Mode", "Actual jump assistance; waits for falling eligibility", "Jump", "Jump", "MiniJump"));
+   private final ChoiceSetting z = this.addSetting(new ChoiceSetting("Mode", "Actual jump assistance; waits for falling eligibility", "Jump", "Jump", "MiniJump"));
    private static CriticalsModule t;
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    public CriticalsModule() {
@@ -20,14 +20,14 @@ public class CriticalsModule extends Module {
    }
 
    @Override
-   public Set<l5> getCurrentNetworkImpacts() {
-      return Set.of(this.z.G("Jump") ? l5.Y : l5.F);
+   public Set<ClientState575> getCurrentNetworkImpacts() {
+      return Set.of(this.z.G("Jump") ? ClientState575.Y : ClientState575.F);
    }
 
    public static boolean g() {
       if (t == null || !t.isEnabled()) {
          return false;
-      } else if (t != null && t.isRuntimeActive() && cr.f() && j.t()) {
+      } else if (t != null && t.isRuntimeActive() && BooleanControlSupport299.f() && VectorGeometrySupport480.t()) {
          class_746 var0 = getMc().field_1724;
          return !var0.method_5799()
             && !var0.method_5771()
@@ -92,6 +92,6 @@ public class CriticalsModule extends Module {
 
    @Override
    public void onDisable() {
-      cr.H$asvoid();
+      BooleanControlSupport299.H$asvoid();
    }
 }

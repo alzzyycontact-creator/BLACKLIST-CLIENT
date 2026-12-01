@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import net.minecraft.class_638;
 import net.minecraft.class_746;
 
@@ -20,7 +20,7 @@ public class AutoRespawnModule extends Module {
    @Override
    public void onEnable() {
       this.f();
-      q8.G("AutoRespawn", "Active; waiting for death or respawn confirmation");
+      ClientLog.G("AutoRespawn", "Active; waiting for death or respawn confirmation");
    }
 
    @Override
@@ -54,7 +54,7 @@ public class AutoRespawnModule extends Module {
             this.m = mc.field_1687;
             mc.field_1724.method_7331();
             mc.method_1507(null);
-            q8.G("AutoRespawn", "Requested respawn; waiting for server confirmation");
+            ClientLog.G("AutoRespawn", "Requested respawn; waiting for server confirmation");
             return;
          }
       }

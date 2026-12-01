@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q226fb0b431f37244;
-import com.blacklistclient.q8;
+import com.blacklist.obf.q4031f93fe72647cb.ClientInteractionManagerAccessor025;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_636;
 
@@ -11,8 +11,8 @@ public final class NoBreakDelayModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -22,18 +22,18 @@ public final class NoBreakDelayModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.v("NoBreakDelay", "Enabled; the native post-break delay is cleared each tick");
+      ClientLog.v("NoBreakDelay", "Enabled; the native post-break delay is cleared each tick");
    }
 
    @Override
    public void onTick() {
       class_636 var2 = mc.field_1761;
-      int var10000 = ((var2 instanceof q226fb0b431f37244) ? 1 : 0);
+      int var10000 = ((var2 instanceof ClientInteractionManagerAccessor025) ? 1 : 0);
       boolean var4 = false;
       byte var3 = (byte)var10000;
       var10000 = Integer.signum(var3);
       if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
-         q226fb0b431f37244 var1 = (q226fb0b431f37244)var2;
+         ClientInteractionManagerAccessor025 var1 = (ClientInteractionManagerAccessor025)var2;
          var10000 = var1.blacklistDestroyDelay();
          boolean var6 = false;
          int var5 = var10000;

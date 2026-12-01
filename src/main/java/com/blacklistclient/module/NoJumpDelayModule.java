@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.wp;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Set;
 import net.minecraft.class_1309;
 import net.minecraft.class_310;
 
 public final class NoJumpDelayModule extends Module {
    private static NoJumpDelayModule W;
-   private final lo L = this.addSetting(new lo("Jump Cooldown", "Ticks before a held jump can rearm after a grounded jump", 0.0, 0.0, 10.0, 1.0));
+   private final NumericSetting L = this.addSetting(new NumericSetting("Jump Cooldown", "Ticks before a held jump can rearm after a grounded jump", 0.0, 0.0, 10.0, 1.0));
 
    public NoJumpDelayModule() {
       super("No Jump Delay", "Remove the delay between grounded jumps", Category.MOVEMENT, -1);
@@ -27,8 +27,8 @@ public final class NoJumpDelayModule extends Module {
             class_310 var3 = getMc();
             if (var0 == var3.field_1724
                && var3.field_1724 != null
-               && j.k()
-               && wp.o$aswp_z() == wp.z.D
+               && VectorGeometrySupport480.k()
+               && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.D
                && var3.field_1755 == null
                && var3.method_1569()
                && !var0.method_5765()
@@ -52,13 +52,13 @@ public final class NoJumpDelayModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
    public void onEnable() {
-      q8.v("NoJumpDelay", "Native grounded jump cooldown: {} ticks", this.L.getValue().intValue());
+      ClientLog.v("NoJumpDelay", "Native grounded jump cooldown: {} ticks", this.L.getValue().intValue());
    }
 
    @Override

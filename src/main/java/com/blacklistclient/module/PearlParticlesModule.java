@@ -1,12 +1,12 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cw;
-import com.blacklistclient.ei;
-import com.blacklistclient.ez;
-import com.blacklistclient.jq;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
-import com.blacklistclient.u9;
+import com.blacklistclient.RenderSystemSupport304;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.RenderPipelineSupport508;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.ClientState722;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -20,14 +20,14 @@ import net.minecraft.class_4587;
 
 public final class PearlParticlesModule extends Module {
    private static PearlParticlesModule Q;
-   private final l0 R = this.addSetting(new l0("Color", "Particle tint", -8866817));
-   private final lo I = this.O("Spawn Rate", "Particles per pearl each tick", 10.0, 1.0, 10.0, 1.0);
-   private final lo a = this.O("Size", "Billboard width in blocks", 0.3, 0.05, 0.5, 0.01);
-   private final lo t = this.O("Lifetime", "Seconds", 0.5, 0.5, 3.0, 0.1);
-   private final lo w = this.O("Spread", "Initial velocity spread", 0.2, 0.01, 0.2, 0.01);
-   private final lo A = this.O("Gravity", "Downward acceleration per tick", 0.008, 0.0, 0.03, 0.001);
-   private final lo u = this.O("Fade Speed", "Opacity fade exponent", 2.0, 0.3, 2.0, 0.1);
-   private final l3 o = this.addSetting(new l3("Color Animation", "Animate the theme gradient", false));
+   private final ClientSupport572 R = this.addSetting(new ClientSupport572("Color", "Particle tint", -8866817));
+   private final NumericSetting I = this.O("Spawn Rate", "Particles per pearl each tick", 10.0, 1.0, 10.0, 1.0);
+   private final NumericSetting a = this.O("Size", "Billboard width in blocks", 0.3, 0.05, 0.5, 0.01);
+   private final NumericSetting t = this.O("Lifetime", "Seconds", 0.5, 0.5, 3.0, 0.1);
+   private final NumericSetting w = this.O("Spread", "Initial velocity spread", 0.2, 0.01, 0.2, 0.01);
+   private final NumericSetting A = this.O("Gravity", "Downward acceleration per tick", 0.008, 0.0, 0.03, 0.001);
+   private final NumericSetting u = this.O("Fade Speed", "Opacity fade exponent", 2.0, 0.3, 2.0, 0.1);
+   private final BooleanSetting o = this.addSetting(new BooleanSetting("Color Animation", "Animate the theme gradient", false));
    private final HashMap<Integer, class_1684> e = new HashMap<>();
    private final ArrayList<PearlParticlesModule.Type_a> C = new ArrayList<>();
    private final Random z = new Random();
@@ -42,20 +42,20 @@ public final class PearlParticlesModule extends Module {
       this.R.O(() -> !this.o.getValue());
    }
 
-   public List<lb<?>> B() {
+   public List<Setting<?>> B() {
       return List.of(this.I, this.a, this.t);
    }
 
-   public List<lb<?>> v() {
+   public List<Setting<?>> v() {
       return List.of(this.o, this.R);
    }
 
-   public List<lb<?>> T() {
+   public List<Setting<?>> T() {
       return List.of(this.w, this.A, this.u);
    }
 
-   private lo O(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting O(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
    public static PearlParticlesModule U() {
@@ -73,7 +73,7 @@ public final class PearlParticlesModule extends Module {
    @Override
    public void onEnable() {
       this.R();
-      q8.G("PearlParticles", "Enabled; max 32 observed pearls, 4096 particles; source bloom sprite");
+      ClientLog.G("PearlParticles", "Enabled; max 32 observed pearls, 4096 particles; source bloom sprite");
    }
 
    @Override
@@ -107,7 +107,7 @@ public final class PearlParticlesModule extends Module {
          this.i = getMc().field_1687;
          this.b = this.getPlayer();
          this.x = var1;
-         double var2 = qo.K();
+         double var2 = ClientSupport628.K();
          this.e.entrySet().removeIf(var0 -> getMc().field_1687.method_8469(var0.getKey()) != var0.getValue() || var0.getValue().method_31481());
          HashSet<java.lang.Integer> var4 = new HashSet<>();
          int var5 = 0;
@@ -158,7 +158,7 @@ public final class PearlParticlesModule extends Module {
          if (this.isRuntimeActive() && this.isInGame() && this.i == getMc().field_1687) {
             for (PearlParticlesModule.Type_a var4 : this.C) {
                double var5 = this.h(var4, var1);
-               if (var5 >= 0.001 && ei.R(this.A(var4, var1), var5) >>> 24 != 0) {
+               if (var5 >= 0.001 && AwtGeometrySupport329.R(this.A(var4, var1), var5) >>> 24 != 0) {
                   return true;
                }
             }
@@ -178,22 +178,22 @@ public final class PearlParticlesModule extends Module {
    }
 
    private int A(PearlParticlesModule.Type_a var1, double var2) {
-      return this.o.getValue() ? ei.W(ez.a, ez.f, 0.5 + 0.5 * Math.sin(var2 * 2.0 + var1.H * 0.04)) : this.R.getValue();
+      return this.o.getValue() ? AwtGeometrySupport329.W(ClientData346.a, ClientData346.f, 0.5 + 0.5 * Math.sin(var2 * 2.0 + var1.H * 0.04)) : this.R.getValue();
    }
 
-   public void L(class_4587 var1, cw var2, class_12075 var3, double var4, boolean var6) {
+   public void L(class_4587 var1, RenderSystemSupport304 var2, class_12075 var3, double var4, boolean var6) {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.i == getMc().field_1687) {
-            jq var7 = new jq(var1, var2, var3);
+            RenderPipelineSupport508 var7 = new RenderPipelineSupport508(var1, var2, var3);
 
             for (PearlParticlesModule.Type_a var9 : this.C) {
                double var10 = this.h(var9, var4);
                if (!(var10 < 0.001)) {
-                  class_243 var12 = var9.p.method_35590(var9.o, qo.C());
+                  class_243 var12 = var9.p.method_35590(var9.o, ClientSupport628.C());
                   int var13 = this.A(var9, var4);
                   double var14 = Math.clamp((var4 - var9.T) / this.t.getValue(), 0.0, 1.0);
-                  var13 = ei.W(var13, var13 & 0xFF000000 | 16777215, 0.22 * Math.pow(1.0 - var14, 4.0));
-                  var7.i(var12, m(this.a.getValue(), var14, var9.H), ei.R(var13, var10));
+                  var13 = AwtGeometrySupport329.W(var13, var13 & 0xFF000000 | 16777215, 0.22 * Math.pow(1.0 - var14, 4.0));
+                  var7.i(var12, m(this.a.getValue(), var14, var9.H), AwtGeometrySupport329.R(var13, var10));
                }
             }
          }
@@ -204,7 +204,7 @@ public final class PearlParticlesModule extends Module {
       int var5 = var4 * -1640531527;
       var5 ^= var5 >>> 16;
       double var6 = 0.74 + 0.26 * (var5 >>> 8 & 65535) / 65535.0;
-      return var0 * var6 * (1.0 - 0.55 * u9.L(var2));
+      return var0 * var6 * (1.0 - 0.55 * ClientState722.L(var2));
    }
 
    private static final class Type_a {

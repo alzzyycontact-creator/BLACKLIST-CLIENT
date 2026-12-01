@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.w;
+import com.blacklistclient.BooleanControlSupport751;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.class_10192;
@@ -15,10 +15,10 @@ import net.minecraft.class_1322.class_1323;
 
 public class AutoArmorModule extends Module {
    private int t = 0;
-   private final l3 l = new l3("Diamond", "Equip diamond armor upgrades", true);
-   private final l3 Y = new l3("Netherite", "Equip netherite armor upgrades", true);
-   private final l3 A = new l3("Gold", "Equip gold armor upgrades", true);
-   private final l3 B = new l3("Iron", "Equip iron armor upgrades", true);
+   private final BooleanSetting l = new BooleanSetting("Diamond", "Equip diamond armor upgrades", true);
+   private final BooleanSetting Y = new BooleanSetting("Netherite", "Equip netherite armor upgrades", true);
+   private final BooleanSetting A = new BooleanSetting("Gold", "Equip gold armor upgrades", true);
+   private final BooleanSetting B = new BooleanSetting("Iron", "Equip iron armor upgrades", true);
    private static final Set<class_1792> z = Set.of(class_1802.field_8805, class_1802.field_8058, class_1802.field_8348, class_1802.field_8285);
    private static final Set<class_1792> x = Set.of(class_1802.field_22027, class_1802.field_22028, class_1802.field_22029, class_1802.field_22030);
    private static final Set<class_1792> J = Set.of(class_1802.field_8862, class_1802.field_8678, class_1802.field_8416, class_1802.field_8753);
@@ -43,7 +43,7 @@ public class AutoArmorModule extends Module {
       this.addSetting(this.B);
    }
 
-   public List<lb<?>> b() {
+   public List<Setting<?>> b() {
       return List.of(this.l, this.Y, this.A, this.B);
    }
 
@@ -81,7 +81,7 @@ public class AutoArmorModule extends Module {
                this.t = var15 - var16;
             } else {
                for (class_1304 var4 : new class_1304[]{class_1304.field_6169, class_1304.field_6174, class_1304.field_6172, class_1304.field_6166}) {
-                  if (var4 != class_1304.field_6174 || !w.u()) {
+                  if (var4 != class_1304.field_6174 || !BooleanControlSupport751.u()) {
                      int var5 = this.w(var4);
                      class_1799 var6 = mc.field_1724.method_6118(var4);
                      int var7 = X(var6, var4);

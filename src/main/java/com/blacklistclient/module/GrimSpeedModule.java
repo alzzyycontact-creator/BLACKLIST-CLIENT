@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.sq;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport668;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_10185;
@@ -21,14 +21,14 @@ import net.minecraft.class_746;
 
 public final class GrimSpeedModule extends Module {
    private static GrimSpeedModule V;
-   private final lo p = this.addSetting(new lo("Collision Boost", "Horizontal impulse per colliding entity, up to 0.08 total", 0.02, 0.01, 0.06, 0.01) {
+   private final NumericSetting p = this.addSetting(new NumericSetting("Collision Boost", "Horizontal impulse per colliding entity, up to 0.08 total", 0.02, 0.01, 0.06, 0.01) {
       @Override
       public String getValueAsString() {
          return String.format(Locale.ROOT, "%.2f", this.getValue());
       }
    });
-   private final lo B = this.addSetting(new lo("Collision Limit", "Maximum contributing entities", 1.0, 1.0, 3.0, 1.0));
-   private final l3 f = this.addSetting(new l3("Sprint Jump", "Sprint and jump normally while moving forward, including in open space", true));
+   private final NumericSetting B = this.addSetting(new NumericSetting("Collision Limit", "Maximum contributing entities", 1.0, 1.0, 3.0, 1.0));
+   private final BooleanSetting f = this.addSetting(new BooleanSetting("Sprint Jump", "Sprint and jump normally while moving forward, including in open space", true));
    private int e;
    private String C = "Waiting for collision";
    private class_746 G;
@@ -74,7 +74,7 @@ public final class GrimSpeedModule extends Module {
    public static void u(class_746 var0) {
       if (V != null && V.isRuntimeActive() && var0 == getMc().field_1724) {
          if (V.e == 0) {
-            q8.v("GrimSpeed", "Position correction: suspending sprint assistance and collision boost for 20 ticks");
+            ClientLog.v("GrimSpeed", "Position correction: suspending sprint assistance and collision boost for 20 ticks");
          }
 
          V.e = 20;
@@ -86,7 +86,7 @@ public final class GrimSpeedModule extends Module {
    @Override
    public void onEnable() {
       this.onDisable();
-      q8.v(
+      ClientLog.v(
          "GrimSpeed",
          "Enabled: sprint jump={}, collision boost={}, limit={}, total collision cap=0.08",
          this.f.getValue(),
@@ -104,8 +104,8 @@ public final class GrimSpeedModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -127,7 +127,7 @@ public final class GrimSpeedModule extends Module {
          int var5 = var10;
          var10 = Integer.signum(var5);
          if ((var10 | -var10) >>> 31 == 0) {
-            q8.v("GrimSpeed", "Correction recovery complete; checking contact next tick");
+            ClientLog.v("GrimSpeed", "Correction recovery complete; checking contact next tick");
          }
 
          this.C = "Recovering after correction";
@@ -154,13 +154,13 @@ public final class GrimSpeedModule extends Module {
    }
 
    private boolean i() {
-      if (!this.isInGame() || !j.k()) {
+      if (!this.isInGame() || !VectorGeometrySupport480.k()) {
          this.C = "Movement unavailable";
          return false;
       } else if (TargetStrafeModule.P()) {
          this.C = "Pause: Target Strafe is orbiting";
          return false;
-      } else if (j.F("Speed")) {
+      } else if (VectorGeometrySupport480.F("Speed")) {
          this.C = "Pause: Speed is enabled";
          return false;
       } else {
@@ -220,7 +220,7 @@ public final class GrimSpeedModule extends Module {
             && var2.Q == mc.field_1687
             && var2.H == var0.field_6012) {
             try {
-               if (!var2.i() || !var1.comp_3159() || var1.comp_3160() || var1.comp_3164() || var0.method_7344().method_7586() <= 6 || sq.U() != null) {
+               if (!var2.i() || !var1.comp_3159() || var1.comp_3160() || var1.comp_3164() || var0.method_7344().method_7586() <= 6 || VectorGeometrySupport668.U() != null) {
                   return var1;
                }
 
@@ -241,7 +241,7 @@ public final class GrimSpeedModule extends Module {
                   var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162(), var1.comp_3163() || var3 != 0, var1.comp_3164(), true
                );
             } catch (RuntimeException var4) {
-               q8.u("GrimSpeed", "Input assistance failed; disabling and keeping native input", var4);
+               ClientLog.u("GrimSpeed", "Input assistance failed; disabling and keeping native input", var4);
                var2.disable();
                return var1;
             }
@@ -260,7 +260,7 @@ public final class GrimSpeedModule extends Module {
             try {
                var1.L(var0);
             } catch (RuntimeException var3) {
-               q8.u("GrimSpeed", "Collision phase failed; disabling and clearing pending boost", var3);
+               ClientLog.u("GrimSpeed", "Collision phase failed; disabling and clearing pending boost", var3);
                var1.disable();
             }
          }

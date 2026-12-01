@@ -1,6 +1,6 @@
 package com.blacklistclient.account;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import com.mojang.authlib.minecraft.UserApiService;
 import com.mojang.authlib.minecraft.UserApiService.UserProperties;
 import com.mojang.authlib.yggdrasil.ProfileResult;
@@ -107,18 +107,18 @@ final class ClientAccountState implements AutoCloseable {
          try {
             var2.close();
          } catch (RuntimeException var5) {
-            q8.L("Accounts", "Previous account service cleanup failed ({}); new account remains active", var5.getClass().getSimpleName());
+            ClientLog.L("Accounts", "Previous account service cleanup failed ({}); new account remains active", var5.getClass().getSimpleName());
          }
 
-         q8.G("Accounts", "Game account changed; client ready={}", true);
+         ClientLog.G("Accounts", "Game account changed; client ready={}", true);
 
          try {
             var1.method_24288();
          } catch (RuntimeException var4) {
-            q8.L("Accounts", "Window title refresh failed ({}); account switch completed", var4.getClass().getSimpleName());
+            ClientLog.L("Accounts", "Window title refresh failed ({}); account switch completed", var4.getClass().getSimpleName());
          }
 
-         q8.G("Accounts", "Account applied; profile, signing, privacy, friends and Realms refreshed");
+         ClientLog.G("Accounts", "Account applied; profile, signing, privacy, friends and Realms refreshed");
       } else {
          throw new IllegalStateException("Account switching requires the main menu.");
       }

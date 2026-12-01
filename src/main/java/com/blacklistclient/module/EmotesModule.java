@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cb;
-import com.blacklistclient.eb;
-import com.blacklistclient.fj;
-import com.blacklistclient.fp;
-import com.blacklistclient.q1;
-import com.blacklistclient.q8;
-import com.blacklistclient.s5;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
-import com.blacklistclient.yd;
+import com.blacklistclient.JsonConfigurationSupport283;
+import com.blacklistclient.GuiDrawingSupport322;
+import com.blacklistclient.ResourceLoadingSupport367;
+import com.blacklistclient.ClientSupport373;
+import com.blacklistclient.ClientContract604;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport647;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
+import com.blacklistclient.ClientSupport803;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -31,16 +31,16 @@ public final class EmotesModule extends Module {
    private static final int V = 3;
    private static final int x = 4;
    private static EmotesModule f;
-   public final lw d = this.addSetting(new lw("Wheel Key", "Hold to open the emote wheel, release over an emote to play it", 66));
-   private final li[] I = new li[]{
+   public final ClientSupport589 d = this.addSetting(new ClientSupport589("Wheel Key", "Hold to open the emote wheel, release over an emote to play it", 66));
+   private final ChoiceSetting[] I = new ChoiceSetting[]{
       this.addSetting(new EmotesModule.Type_f("Slot 1", "Top emote on the wheel", "Maybach Bounce")),
       this.addSetting(new EmotesModule.Type_f("Slot 2", "Right emote on the wheel", "Money Spread")),
       this.addSetting(new EmotesModule.Type_f("Slot 3", "Bottom emote on the wheel", "Crypto Mining")),
       this.addSetting(new EmotesModule.Type_f("Slot 4", "Left emote on the wheel", "Floss"))
    };
-   public final l3 B = this.addSetting(new l3("Third Person", "Switch to third person while an emote plays, then switch back", true));
-   public final lo u = this.addSetting(
-      new lo(
+   public final BooleanSetting B = this.addSetting(new BooleanSetting("Third Person", "Switch to third person while an emote plays, then switch back", true));
+   public final NumericSetting u = this.addSetting(
+      new NumericSetting(
          "Music Volume",
          "Loudness of your emote songs from the emote music resource pack; 0% is silent. Players and Master sliders also apply",
          0.3,
@@ -64,8 +64,8 @@ public final class EmotesModule extends Module {
          }
       }
    );
-   private cb s;
-   private fj.g b;
+   private JsonConfigurationSupport283 s;
+   private ResourceLoadingSupport367.g b;
    private String O = "";
    private int T;
    private int z;
@@ -74,12 +74,12 @@ public final class EmotesModule extends Module {
    private boolean L;
    private class_5498 a = class_5498.field_26664;
    private class_5498 y = class_5498.field_26665;
-   private final float[] i = new float[cb.w];
+   private final float[] i = new float[JsonConfigurationSupport283.w];
    private float F;
    private int p;
    private Object G;
    private Object D;
-   private yd o;
+   private ClientSupport803 o;
    public static int X;
    private static final String[] c;
 
@@ -93,12 +93,12 @@ public final class EmotesModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.E);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.E);
    }
 
    public List<String> f() {
-      return Arrays.stream(this.I).map(lb::getValue).toList();
+      return Arrays.stream(this.I).map(Setting::getValue).toList();
    }
 
    public int N() {
@@ -116,12 +116,12 @@ public final class EmotesModule extends Module {
    @Override
    public void onEnable() {
       this.t = this.K();
-      q8.v("Emotes", "Ready; wheel key={}, slots={}", this.d.getValue(), this.f());
+      ClientLog.v("Emotes", "Ready; wheel key={}, slots={}", this.d.getValue(), this.f());
    }
 
    @Override
    public void onDisable() {
-      if (getMc().field_1755 instanceof eb var1) {
+      if (getMc().field_1755 instanceof GuiDrawingSupport322 var1) {
          var1.method_25419();
       }
 
@@ -150,8 +150,8 @@ public final class EmotesModule extends Module {
                byte var9 = (byte)var14;
                var14 = Integer.signum(var9);
                if (((var14 | -var14) >>> 31 ^ 1) == 0) {
-                  var1.method_1507(new eb(this));
-                  q8.v("Emotes", "Wheel opened");
+                  var1.method_1507(new GuiDrawingSupport322(this));
+                  ClientLog.v("Emotes", "Wheel opened");
                }
             }
          }
@@ -163,15 +163,15 @@ public final class EmotesModule extends Module {
 
    private boolean K() {
       class_310 var1 = getMc();
-      return var1.method_22683() != null && s5.m(var1.method_22683().method_4490(), this.d.getValue());
+      return var1.method_22683() != null && ClientSupport647.m(var1.method_22683().method_4490(), this.d.getValue());
    }
 
    public void Y(int var1) {
       if (this.isEnabled()) {
          if (var1 >= 0 && var1 < this.I.length && this.isRuntimeActive() && this.isInGame()) {
-            fj.g var2 = fj.e(this.I[var1].getValue());
+            ResourceLoadingSupport367.g var2 = ResourceLoadingSupport367.e(this.I[var1].getValue());
             if (var2 != null) {
-               cb var3 = fj.i(var2);
+               JsonConfigurationSupport283 var3 = ResourceLoadingSupport367.i(var2);
                if (var3 != null) {
                   class_310 var4 = getMc();
                   class_746 var5 = var4.field_1724;
@@ -200,20 +200,20 @@ public final class EmotesModule extends Module {
 
                   var10002[2] = var10005;
                   var10002[3] = var2.prop() == null ? c[1] : var2.prop();
-                  q8.G(var10000, var10001, var10002);
+                  ClientLog.G(var10000, var10001, var10002);
                }
             }
          }
       }
    }
 
-   private void q(fj.g var1) {
+   private void q(ResourceLoadingSupport367.g var1) {
       class_315 var2 = getMc().field_1690;
       class_5498 var3 = var2.method_31044();
       class_5498 var4 = var1.prop() != null ? class_5498.field_26666 : class_5498.field_26665;
       int var5 = this.L && var3 == this.y ? 1 : 0;
       int var6 = !var3.method_31034() && var5 == 0 && (var1.prop() == null || var3 != class_5498.field_26665) ? 0 : 1;
-      if (this.B.getValue() && wp.o$aswp_z() == wp.z.D && var6 != 0 && var3 != var4) {
+      if (this.B.getValue() && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.D && var6 != 0 && var3 != var4) {
          if (var5 == 0) {
             this.a = var3;
          }
@@ -233,13 +233,13 @@ public final class EmotesModule extends Module {
          }
 
          this.C();
-         q8.G("Emotes", "Stopped {} after {} ticks: {}", this.O, this.T, var1);
+         ClientLog.G("Emotes", "Stopped {} after {} ticks: {}", this.O, this.T, var1);
       }
    }
 
    private void s(String var1) {
       if (this.s != null && !this.A) {
-         q8.G("Emotes", "Stopped {} after {} ticks: {}", this.O, this.T, var1);
+         ClientLog.G("Emotes", "Stopped {} after {} ticks: {}", this.O, this.T, var1);
       }
 
       this.C();
@@ -251,20 +251,20 @@ public final class EmotesModule extends Module {
       this.G = this.D = null;
    }
 
-   private void b(fj.g var1) {
+   private void b(ResourceLoadingSupport367.g var1) {
       this.w();
       if (!(this.u.getValue() <= 0.0)) {
          if (getMc().method_1483().method_4869(var1.music()) == null) {
-            q8.v("Emotes", "No music for {}: add {} with the emote music resource pack", var1.label(), var1.music());
+            ClientLog.v("Emotes", "No music for {}: add {} with the emote music resource pack", var1.label(), var1.music());
          } else {
-            yd var2 = new yd(var1, this.u::getValue, 4);
+            ClientSupport803 var2 = new ClientSupport803(var1, this.u::getValue, 4);
 
             try {
                class_11518 var3 = getMc().method_1483().method_4873(var2);
                this.o = var2;
-               q8.v("Emotes", "Music {} started at {}% volume: {}", var1.music(), Math.round(this.u.getValue() * 100.0), var3);
+               ClientLog.v("Emotes", "Music {} started at {}% volume: {}", var1.music(), Math.round(this.u.getValue() * 100.0), var3);
             } catch (RuntimeException var4) {
-               q8.O("Emotes", "Emote music failed to start; the dance plays silently, reload resources to retry", var4);
+               ClientLog.O("Emotes", "Emote music failed to start; the dance plays silently, reload resources to retry", var4);
             }
          }
       }
@@ -272,13 +272,13 @@ public final class EmotesModule extends Module {
 
    private void w() {
       if (this.o != null) {
-         yd var1 = this.o;
+         ClientSupport803 var1 = this.o;
          this.o = null;
 
          try {
             getMc().method_1483().method_4870(var1);
          } catch (RuntimeException var3) {
-            q8.O("Emotes", "Emote music stop failed; it ends with the sound engine", var3);
+            ClientLog.O("Emotes", "Emote music stop failed; it ends with the sound engine", var3);
          }
       }
    }
@@ -328,7 +328,7 @@ public final class EmotesModule extends Module {
          this.p = var3;
          if (var4 != 0) {
             return "took damage";
-         } else if (w6.l(var1) || var1.method_6115()) {
+         } else if (ClientSupport758.l(var1) || var1.method_6115()) {
             return "attack or item use";
          } else {
             return !var1.method_5765() && !var1.method_6128() && !var1.method_5681() && !var1.method_6113() && !var1.method_31549().field_7479
@@ -340,7 +340,7 @@ public final class EmotesModule extends Module {
 
    public static void V(class_11890 var0, class_10055 var1, float var2) {
       if (f != null && f.isEnabled()) {
-         q1 var3 = (q1)var1;
+         ClientContract604 var3 = (ClientContract604)var1;
          EmotesModule var4 = f;
          if (var4 != null && var4.s != null && var4.isRuntimeActive() && var0 == getMc().field_1724) {
             float var5 = var4.L(var2);
@@ -351,7 +351,7 @@ public final class EmotesModule extends Module {
                var4.s.z(var6, var7, var3.blacklist$emoteSample());
                var3.blacklist$setEmoteProp(var4.b.prop(), var4.s.K(var6, var7));
                class_437 var8 = getMc().field_1755;
-               if (var8 == null || var8 instanceof class_408 || var8 instanceof eb) {
+               if (var8 == null || var8 instanceof class_408 || var8 instanceof GuiDrawingSupport322) {
                   var1.field_53446 = var4.F;
                   var1.field_53447 = 0.0F;
                   var1.field_53448 = 0.0F;
@@ -377,7 +377,7 @@ public final class EmotesModule extends Module {
          class_746 var2 = getMc().field_1724;
          if (var2 != null && var2 == var1.G) {
             var1.s.z(var1.T, var1.A ? 0.0F : var0, var1.i);
-            int var3 = cb.x.B.ordinal() * 10;
+            int var3 = JsonConfigurationSupport283.x.B.ordinal() * 10;
             float[] var4 = new float[7];
 
             for (int var5 = 0; var5 < 7; var5++) {
@@ -407,7 +407,7 @@ public final class EmotesModule extends Module {
    }
 
    public static boolean Q(class_10055 var0) {
-      return f != null && f.isEnabled() ? var0 instanceof q1 var1 && var1.blacklist$emoteWeight() > 0.0F : false;
+      return f != null && f.isEnabled() ? var0 instanceof ClientContract604 var1 && var1.blacklist$emoteWeight() > 0.0F : false;
    }
 
    @Override
@@ -419,7 +419,7 @@ public final class EmotesModule extends Module {
          if (this.n()) {
             return this.O;
          } else {
-            return var1 < 0 ? "Wheel key unbound" : "Hold " + s5.S(var1);
+            return var1 < 0 ? "Wheel key unbound" : "Hold " + ClientSupport647.S(var1);
          }
       }
    }
@@ -499,9 +499,9 @@ public final class EmotesModule extends Module {
       return new String(var10001).intern();
    }
 
-   private static final class Type_f extends li {
+   private static final class Type_f extends ChoiceSetting {
       Type_f(String var1, String var2, String var3) {
-         super(var1, var2, var3, fj.e());
+         super(var1, var2, var3, ResourceLoadingSupport367.e());
       }
 
       public int previewSize() {
@@ -509,10 +509,10 @@ public final class EmotesModule extends Module {
       }
 
       public void drawPreview(class_332 var1, String var2, int var3, int var4, int var5) {
-         fj.g var6 = fj.e(var2);
+         ResourceLoadingSupport367.g var6 = ResourceLoadingSupport367.e(var2);
          if (var6 != null) {
             short var7 = 192;
-            var1.method_25293(class_10799.field_56883, var6.icon(), var3, var4, 0.0F, 0.0F, var5, var5, var7, var7, var7, var7, fp.R(-1));
+            var1.method_25293(class_10799.field_56883, var6.icon(), var3, var4, 0.0F, 0.0F, var5, var5, var7, var7, var7, var7, ClientSupport373.R(-1));
          }
       }
    }

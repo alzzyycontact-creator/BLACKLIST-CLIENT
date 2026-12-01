@@ -1,17 +1,17 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q226fb0b431f37244;
-import com.blacklist.obf.q4031f93fe72647cb.qf65e76ba6afee893;
-import com.blacklistclient.cr;
-import com.blacklistclient.ep;
-import com.blacklistclient.fk;
-import com.blacklistclient.fs;
-import com.blacklistclient.gn;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.uz;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.ClientInteractionManagerAccessor025;
+import com.blacklist.obf.q4031f93fe72647cb.MinecraftClientAccessor207;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.VectorGeometrySupport336;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientSupport408;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.MinecraftClientSupport749;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -43,12 +43,12 @@ public final class WindChargeHopModule extends Module {
    private static final int l = 40;
    private static final int w = 30;
    private static WindChargeHopModule I;
-   private final lw v = this.addSetting(new lw("Hop Bind", "Press for one wind charge hop; separate from the module toggle", -1));
-   private final li P = this.addSetting(
-      new li("Direction", "Up throws straight down for height; Forward throws behind you so the burst pushes you where you look", "Up", "Up", "Forward")
+   private final ClientSupport589 v = this.addSetting(new ClientSupport589("Hop Bind", "Press for one wind charge hop; separate from the module toggle", -1));
+   private final ChoiceSetting P = this.addSetting(
+      new ChoiceSetting("Direction", "Up throws straight down for height; Forward throws behind you so the burst pushes you where you look", "Up", "Up", "Forward")
    );
-   private final li b = this.addSetting(
-      new li(
+   private final ChoiceSetting b = this.addSetting(
+      new ChoiceSetting(
          "Jump",
          "With Throw jumps as you throw, so the push adds to the jump; Timed jumps just before the push arrives, from your ping and measured hops; Off never jumps",
          "With Throw",
@@ -57,9 +57,9 @@ public final class WindChargeHopModule extends Module {
          "Off"
       )
    );
-   private final l3 O = this.addSetting(new l3("Swap Back", "Return to your previous hotbar slot the tick after the throw", true));
-   private final lo C = this.addSetting(
-      new lo(
+   private final BooleanSetting O = this.addSetting(new BooleanSetting("Swap Back", "Return to your previous hotbar slot the tick after the throw", true));
+   private final NumericSetting C = this.addSetting(
+      new NumericSetting(
          "Turn Speed",
          "Most the player turns per tick for the throw; your camera stays on your look. 180 with Humanize off turns at once",
          45.0,
@@ -68,22 +68,22 @@ public final class WindChargeHopModule extends Module {
          5.0
       )
    );
-   private final lo e = this.addSetting(
-      new lo("Return Speed", "Most the player turns per tick back to your look after the throw. 180 returns at once", 35.0, 10.0, 180.0, 5.0)
+   private final NumericSetting e = this.addSetting(
+      new NumericSetting("Return Speed", "Most the player turns per tick back to your look after the throw. 180 returns at once", 35.0, 10.0, 180.0, 5.0)
    );
-   private final l3 y = this.addSetting(
-      new l3(
+   private final BooleanSetting y = this.addSetting(
+      new BooleanSetting(
          "Humanize", "Turn like a hand on a mouse: speed up, ease in, drift a little and move in whole sensitivity steps. Off turns in straight lines", true
       )
    );
-   private final gn V = new gn();
-   private final fs q = new fs(this);
+   private final ClientSupport408 V = new ClientSupport408();
+   private final MinecraftClientSupport376 q = new MinecraftClientSupport376(this);
    private static final Map<String, Integer> d = new HashMap<>();
    private WindChargeHopModule.g p = WindChargeHopModule.g.R;
    private boolean H;
    private class_746 h;
    private class_638 i;
-   private ep.o J;
+   private VectorGeometrySupport336.o J;
    private long c;
    private long t = Long.MIN_VALUE;
    private int W;
@@ -110,7 +110,7 @@ public final class WindChargeHopModule extends Module {
       return I;
    }
 
-   public gn H$asgn() {
+   public ClientSupport408 H$asgn() {
       return this.V;
    }
 
@@ -128,8 +128,8 @@ public final class WindChargeHopModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -199,7 +199,7 @@ public final class WindChargeHopModule extends Module {
             if (var2 != null) {
                this.h(var2);
             } else {
-               ep.o var3 = ep.e(
+               VectorGeometrySupport336.o var3 = VectorGeometrySupport336.e(
                   this.h.method_73189(), this.h.method_5751(), this.h.method_18798(), this.h.method_24828(), this.Z(), this.C()[0], this.x(), this::y
                );
                if (var3 == null) {
@@ -207,7 +207,7 @@ public final class WindChargeHopModule extends Module {
                } else {
                   this.J = var3;
                   this.Q();
-                  cr.y(this, this::H$asvoid, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y$asboolean() && this.N());
+                  BooleanControlSupport299.y(this, this::H$asvoid, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y$asboolean() && this.N());
                   int var10000 = ++this.o;
                   byte var9 = 30;
                   int var8 = var10000;
@@ -232,15 +232,15 @@ public final class WindChargeHopModule extends Module {
 
       if (var1 != null) {
          this.X = var1;
-         q8.G("WindHop", "Hop refused: {}", var1);
+         ClientLog.G("WindHop", "Hop refused: {}", var1);
       } else {
          class_746 var2 = this.h;
          float var3 = this.C()[0];
          int var4 = !this.b.G("Off") && var2.method_24828() ? 1 : 0;
-         this.J = ep.e(var2.method_73189(), var2.method_5751(), var2.method_18798(), var2.method_24828(), this.Z(), var3, this.x(), this::y);
+         this.J = VectorGeometrySupport336.e(var2.method_73189(), var2.method_5751(), var2.method_18798(), var2.method_24828(), this.Z(), var3, this.x(), this::y);
          if (this.J == null) {
             this.X = "No ground close enough for a boost";
-            q8.G("WindHop", "Hop refused: no burst within {} blocks of you", 2.4);
+            ClientLog.G("WindHop", "Hop refused: no burst within {} blocks of you", 2.4);
          } else {
             this.p = WindChargeHopModule.g.q;
             this.o = 0;
@@ -249,7 +249,7 @@ public final class WindChargeHopModule extends Module {
             this.B = this.x() ? (float)(var5.nextDouble() * 4.0 - 2.0) : (float)(-(var5.nextDouble() * 3.0));
             this.V.z();
             this.t$asvoid();
-            q8.G(
+            ClientLog.G(
                "WindHop",
                "Hop: {}, best throw yaw {} pitch {}, burst after {} ticks at {}, predicted push {} up {} along ({} blocks/tick), jump {}; turn {}/tick, return {}/tick, humanize {}",
                this.P.getValue(),
@@ -266,7 +266,7 @@ public final class WindChargeHopModule extends Module {
                this.y.getValue()
             );
             this.Q();
-            cr.y(this, this::H$asvoid, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y$asboolean() && this.N());
+            BooleanControlSupport299.y(this, this::H$asvoid, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y$asboolean() && this.N());
          }
       }
    }
@@ -279,8 +279,8 @@ public final class WindChargeHopModule extends Module {
       return this.b.G("With Throw") && this.h.method_24828();
    }
 
-   private ep.o n() {
-      return ep.O(
+   private VectorGeometrySupport336.o n() {
+      return VectorGeometrySupport336.O(
          this.h.method_73189(),
          this.h.method_5751(),
          this.h.method_18798(),
@@ -293,7 +293,7 @@ public final class WindChargeHopModule extends Module {
    }
 
    private boolean N() {
-      return ep.R(this.J, this.n(), this.C()[0], this.x());
+      return VectorGeometrySupport336.R(this.J, this.n(), this.C()[0], this.x());
    }
 
    private float[] o() {
@@ -303,34 +303,34 @@ public final class WindChargeHopModule extends Module {
    }
 
    private void t$asvoid() {
-      int var1 = fk.T(class_1802.field_49098, true);
+      int var1 = BooleanControlSupport368.T(class_1802.field_49098, true);
       if (var1 >= 0 && var1 != this.h.method_31548().method_67532() && this.q.m(this.h, var1)) {
          if (mc.field_1761 != null) {
-            ((q226fb0b431f37244)mc.field_1761).blacklistSyncCarriedItem();
+            ((ClientInteractionManagerAccessor025)mc.field_1761).blacklistSyncCarriedItem();
          }
       }
    }
 
-   private ep.i y(class_243 var1, class_243 var2) {
+   private VectorGeometrySupport336.i y(class_243 var1, class_243 var2) {
       class_3965 var3 = this.i.method_17742(new class_3959(var1, var2, class_3960.field_17558, class_242.field_1348, this.h));
-      return var3.method_17783() == class_240.field_1333 ? null : new ep.i(var3.method_17784(), class_243.method_24954(var3.method_17780().method_62675()));
+      return var3.method_17783() == class_240.field_1333 ? null : new VectorGeometrySupport336.i(var3.method_17784(), class_243.method_24954(var3.method_17780().method_62675()));
    }
 
    private void Q() {
-      if (cr.a(this)) {
-         wp.S(wp.z.g);
-         if (wp.o$aswp_z() == wp.z.g) {
+      if (BooleanControlSupport299.a(this)) {
+         VectorGeometrySupport776.S(VectorGeometrySupport776.z.g);
+         if (VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.g) {
             float[] var1 = this.o();
             float[] var2 = this.V.j(this.h.method_36454(), this.h.method_36455(), var1[0], var1[1], this.C.getValue(), this.y.getValue());
-            t9.O(this, t9.v.O, var2[0], var2[1], 1.0);
+            VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.O, var2[0], var2[1], 1.0);
          }
       }
    }
 
    private void H$asvoid() {
       class_746 var1 = this.h;
-      ep.o var2 = this.n();
-      if (this.p == WindChargeHopModule.g.q && ep.R(this.J, var2, this.C()[0], this.x())) {
+      VectorGeometrySupport336.o var2 = this.n();
+      if (this.p == WindChargeHopModule.g.q && VectorGeometrySupport336.R(this.J, var2, this.C()[0], this.x())) {
          int var3 = !this.b.G("Off") && var1.method_24828() ? 1 : 0;
          if (this.b.G("With Throw") && var3 != 0) {
             var1.method_6043();
@@ -355,7 +355,7 @@ public final class WindChargeHopModule extends Module {
             this.N = 40;
             String var8 = this.h();
             int var9 = d.getOrDefault(var8, 0);
-            this.W = ep.s(var2.ticks(), this.W$asint(), var9);
+            this.W = VectorGeometrySupport336.s(var2.ticks(), this.W$asint(), var9);
             if (this.b.G("Timed") && var3 != 0 && this.W > 0) {
                this.p = WindChargeHopModule.g.P;
                this.X = "Wind charge thrown; jump in " + this.W + " ticks";
@@ -368,13 +368,13 @@ public final class WindChargeHopModule extends Module {
                this.X = "Wind charge thrown";
             }
 
-            double var10 = ep.T(this.J, this.C()[0], this.x());
-            q8.G(
+            double var10 = VectorGeometrySupport336.T(this.J, this.C()[0], this.x());
+            ClientLog.G(
                "WindHop",
                "Thrown at yaw {} pitch {} ({} of the best push) after a turn of {}; jump {} ({} ticks from {}), round trip {} ticks",
                Y(var1.method_36454()),
                Y(var1.method_36455()),
-               var10 > 0.0 ? String.format(Locale.ROOT, "%.0f%%", 100.0 * ep.T(var2, this.C()[0], this.x()) / var10) : "?",
+               var10 > 0.0 ? String.format(Locale.ROOT, "%.0f%%", 100.0 * VectorGeometrySupport336.T(var2, this.C()[0], this.x()) / var10) : "?",
                this.V.E(),
                var3 != 0 ? this.b.getValue() : "none",
                this.W,
@@ -413,7 +413,7 @@ public final class WindChargeHopModule extends Module {
          this.R = true;
          int var8 = (int)(this.c - this.t);
          d.put(this.h(), var8);
-         q8.G("WindHop", "Push arrived {} ticks after the throw: vertical speed {} to {}", var8, Y(this.S), Y(var7));
+         ClientLog.G("WindHop", "Push arrived {} ticks after the throw: vertical speed {} to {}", var8, Y(this.S), Y(var7));
       }
 
       this.S = var7;
@@ -427,8 +427,8 @@ public final class WindChargeHopModule extends Module {
                   : "no wind charge from you was seen and nothing pushed you: the server may not have spawned the throw (an anticheat or plugin may have cancelled it), or it burst between two ticks and missed you"
             );
          String var5 = !this.R && this.s >= 0 ? "; no push seen, so the burst missed you or this server changes wind charge knockback" : "";
-         String var6 = uz.i();
-         q8.G("WindHop", "Hop result: rose {} blocks; {}{}; server {}", Y(this.K - this.j), var9, var5, var6 == null ? "singleplayer" : var6);
+         String var6 = MinecraftClientSupport749.i();
+         ClientLog.G("WindHop", "Hop result: rose {} blocks; {}{}; server {}", Y(this.K - this.j), var9, var5, var6 == null ? "singleplayer" : var6);
          if (this.p == WindChargeHopModule.g.R) {
             this.X = String.format(Locale.ROOT, "Hopped %.1f blocks", this.K - this.j);
          }
@@ -436,11 +436,11 @@ public final class WindChargeHopModule extends Module {
    }
 
    private String q() {
-      if (!cr.f() || mc.field_1755 != null) {
+      if (!BooleanControlSupport299.f() || mc.field_1755 != null) {
          return "Paused: a screen is open";
       } else if (!mc.method_1569()) {
          return "Paused: the window lost focus";
-      } else if (wp.o$aswp_z() != wp.z.g && !wp.h(wp.z.g)) {
+      } else if (VectorGeometrySupport776.o$aswp_z() != VectorGeometrySupport776.z.g && !VectorGeometrySupport776.h(VectorGeometrySupport776.z.g)) {
          return "Paused: Freecam, Freelook or a pearl catch holds the view";
       } else if (this.h.method_5765()) {
          return "Not while riding";
@@ -457,7 +457,7 @@ public final class WindChargeHopModule extends Module {
       } else if (AuraModule.d$asboolean()) {
          return "Paused while Kill Aura lowers your shield";
       } else {
-         int var1 = fk.T(class_1802.field_49098, true);
+         int var1 = BooleanControlSupport368.T(class_1802.field_49098, true);
          if (var1 == -1) {
             return "No wind charges in your hotbar or hands";
          } else {
@@ -470,7 +470,7 @@ public final class WindChargeHopModule extends Module {
                   class_10130 var4 = (class_10130)var2.method_58694(class_9334.field_53966);
                   return String.format(Locale.ROOT, "Wind charge cooling down (%.2f s)", var3 * (var4 == null ? 10 : var4.method_62860()) / 20.0);
                } else {
-                  return var1 >= 0 && var1 != this.h.method_31548().method_67532() && !fs.o(this) ? "Hotbar busy" : null;
+                  return var1 >= 0 && var1 != this.h.method_31548().method_67532() && !MinecraftClientSupport376.o(this) ? "Hotbar busy" : null;
                }
             }
          }
@@ -482,15 +482,15 @@ public final class WindChargeHopModule extends Module {
    }
 
    private boolean Y$asboolean() {
-      int var1 = fk.T(class_1802.field_49098, true);
+      int var1 = BooleanControlSupport368.T(class_1802.field_49098, true);
       return var1 != -1
          && !this.h.method_7357().method_7904(this.D(var1))
          && !AuraModule.d$asboolean()
-         && (var1 == -2 || var1 == this.h.method_31548().method_67532() || fs.o(this));
+         && (var1 == -2 || var1 == this.h.method_31548().method_67532() || MinecraftClientSupport376.o(this));
    }
 
    private boolean B() {
-      int var1 = fk.T(class_1802.field_49098, true);
+      int var1 = BooleanControlSupport368.T(class_1802.field_49098, true);
       if (var1 == -1) {
          return false;
       }
@@ -502,8 +502,8 @@ public final class WindChargeHopModule extends Module {
 
       boolean var3 = mc.field_1761.method_2919(this.h, var2).method_23665();
       if (var3) {
-         w6.H(this.h, var2);
-         ((qf65e76ba6afee893)mc).blacklistUseDelay(4);
+         ClientSupport758.H(this.h, var2);
+         ((MinecraftClientAccessor207)mc).blacklistUseDelay(4);
       }
 
       return var3;
@@ -514,13 +514,13 @@ public final class WindChargeHopModule extends Module {
          int var1 = this.h == null ? -1 : this.h.method_31548().method_67532();
          this.q.o(getMc(), this.O.getValue());
          if (this.h != null && this.h == mc.field_1724 && mc.field_1761 != null && var1 != this.h.method_31548().method_67532()) {
-            ((q226fb0b431f37244)mc.field_1761).blacklistSyncCarriedItem();
+            ((ClientInteractionManagerAccessor025)mc.field_1761).blacklistSyncCarriedItem();
          }
       }
    }
 
    private float[] C() {
-      return !wp.Y() ? new float[]{this.h.method_36454(), this.h.method_36455()} : wp.N(wp.g(), wp.J(), mc.field_1690.method_31044().method_31035());
+      return !VectorGeometrySupport776.Y() ? new float[]{this.h.method_36454(), this.h.method_36455()} : VectorGeometrySupport776.N(VectorGeometrySupport776.g(), VectorGeometrySupport776.J(), mc.field_1690.method_31044().method_31035());
    }
 
    private int W$asint() {
@@ -536,13 +536,13 @@ public final class WindChargeHopModule extends Module {
 
    private void h(String var1) {
       int var2 = this.p != WindChargeHopModule.g.R ? 1 : 0;
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       this.p();
       this.p = WindChargeHopModule.g.R;
-      wp.g(wp.z.g, this.V, this.e.getValue(), this.y.getValue());
+      VectorGeometrySupport776.g(VectorGeometrySupport776.z.g, this.V, this.e.getValue(), this.y.getValue());
       if (var2 != 0) {
          this.X = var1;
-         q8.G("WindHop", "Hop cancelled: {}", var1);
+         ClientLog.G("WindHop", "Hop cancelled: {}", var1);
       }
    }
 
@@ -562,7 +562,7 @@ public final class WindChargeHopModule extends Module {
       this.t = Long.MIN_VALUE;
       this.N = 0;
       this.X = this.v.getValue() < 0 ? "Set a Hop Bind" : "Ready";
-      q8.G(
+      ClientLog.G(
          "WindHop",
          "Enabled; direction={}, jump={}, swap back={}, turn speed={}, return speed={}, humanize={}",
          this.P.getValue(),
@@ -579,7 +579,7 @@ public final class WindChargeHopModule extends Module {
       this.h("Disabled");
       this.h = null;
       this.i = null;
-      q8.G("WindHop", "Disabled; pending throw and view released");
+      ClientLog.G("WindHop", "Disabled; pending throw and view released");
    }
 
    private enum g {

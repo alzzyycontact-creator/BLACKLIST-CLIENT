@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
+import com.blacklistclient.VectorGeometrySupport480;
 import java.util.Set;
 import net.minecraft.class_1656;
 import net.minecraft.class_243;
 import net.minecraft.class_746;
 
 public class FlyModule extends Module {
-   private final lo f = this.addSetting(new lo("Speed", "Flight speed", 2.0, 0.5, 10.0, 0.1));
-   private final li G = this.addSetting(new li("Mode", "Vanilla flight or gradual glide descent", "Vanilla", "Vanilla", "Glide"));
-   private final lo w = this.addSetting(new lo("Glide Speed", "Target descent speed", 0.02, 0.0, 0.1, 0.005));
+   private final NumericSetting f = this.addSetting(new NumericSetting("Speed", "Flight speed", 2.0, 0.5, 10.0, 0.1));
+   private final ChoiceSetting G = this.addSetting(new ChoiceSetting("Mode", "Vanilla flight or gradual glide descent", "Vanilla", "Vanilla", "Glide"));
+   private final NumericSetting w = this.addSetting(new NumericSetting("Glide Speed", "Target descent speed", 0.02, 0.0, 0.1, 0.005));
    private static FlyModule s;
    private class_746 g;
    private boolean i;
@@ -19,8 +19,8 @@ public class FlyModule extends Module {
    private float H;
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    public FlyModule() {
@@ -48,7 +48,7 @@ public class FlyModule extends Module {
 
    @Override
    public void onTick() {
-      if (this.isInGame() && this.P() && j.k()) {
+      if (this.isInGame() && this.P() && VectorGeometrySupport480.k()) {
          if (this.G.G("Vanilla")) {
             class_1656 var1 = mc.field_1724.method_31549();
             if (this.g != mc.field_1724) {
@@ -95,8 +95,8 @@ public class FlyModule extends Module {
             byte var10 = (byte)var16;
             var16 = Integer.signum(var10);
             if ((var16 | -var16) >>> 31 == 0 && var12.field_1351 < 0.0 && !mc.field_1724.method_5799() && !mc.field_1724.method_5771()) {
-               class_243 var13 = j.i().method_1021(this.f.getValue() * 0.15);
-               class_243 var3 = j.N(new class_243(var12.field_1352, 0.0, var12.field_1350), var13, 0.04);
+               class_243 var13 = VectorGeometrySupport480.i().method_1021(this.f.getValue() * 0.15);
+               class_243 var3 = VectorGeometrySupport480.N(new class_243(var12.field_1352, 0.0, var12.field_1350), var13, 0.04);
                mc.field_1724
                   .method_18800(var3.field_1352, Math.min(0.0, var12.field_1351 + Math.min(0.08, -this.w.getValue() - var12.field_1351)), var3.field_1350);
             }

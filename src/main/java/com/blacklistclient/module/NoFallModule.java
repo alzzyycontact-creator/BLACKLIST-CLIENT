@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.class_1132;
@@ -30,8 +30,8 @@ public class NoFallModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    public static boolean V(boolean var0) {
@@ -81,7 +81,7 @@ public class NoFallModule extends Module {
          this.j = true;
          this.D++;
          if (this.D == 1) {
-            q8.v("No Fall", "Ground report sent after {} blocks of fall", Q(var3));
+            ClientLog.v("No Fall", "Ground report sent after {} blocks of fall", Q(var3));
          }
 
          return true;
@@ -116,7 +116,7 @@ public class NoFallModule extends Module {
          var1.p = null;
          if (var0 == var1.n && var0.field_3944 != null) {
             var0.field_3944.method_52787(var2);
-            q8.v("No Fall", "Glide start sent after the airborne report, so the server accepts it");
+            ClientLog.v("No Fall", "Glide start sent after the airborne report, so the server accepts it");
          }
       }
    }
@@ -126,7 +126,7 @@ public class NoFallModule extends Module {
       if (var1 != null && var0 != null && var0 == var1.n && var1.D != 0 && !var1.v) {
          var1.v = true;
          var1.j = false;
-         q8.G(
+         ClientLog.G(
             "No Fall",
             "Server corrected your position after {} ground report(s) this fall, likely an anticheat (Grim flags airborne ground reports and keeps the damage); real reports until you land",
             var1.D
@@ -136,7 +136,7 @@ public class NoFallModule extends Module {
 
    private void V(String var1) {
       if (this.D > 0 || this.v) {
-         q8.G("No Fall", "Fall {} after {} blocks: {} ground report(s){}", var1, Q(this.R), this.D, this.v ? ", stopped by a server correction" : "");
+         ClientLog.G("No Fall", "Fall {} after {} blocks: {} ground report(s){}", var1, Q(this.R), this.D, this.v ? ", stopped by a server correction" : "");
       }
 
       this.D = 0;

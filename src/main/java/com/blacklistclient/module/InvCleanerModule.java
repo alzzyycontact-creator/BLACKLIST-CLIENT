@@ -6,11 +6,11 @@ import net.minecraft.class_1799;
 import net.minecraft.class_1802;
 
 public class InvCleanerModule extends Module {
-   private final l3 a = this.addSetting(new l3("Dirt", "Drop dirt blocks", true));
-   private final l3 U = this.addSetting(new l3("Cobble", "Drop cobblestone", true));
-   private final l3 X = this.addSetting(new l3("Gravel", "Drop gravel", true));
-   private final l3 D = this.addSetting(new l3("Seeds", "Drop seeds", true));
-   private final l3 I = this.addSetting(new l3("Rotten Flesh", "Drop rotten flesh", true));
+   private final BooleanSetting a = this.addSetting(new BooleanSetting("Dirt", "Drop dirt blocks", true));
+   private final BooleanSetting U = this.addSetting(new BooleanSetting("Cobble", "Drop cobblestone", true));
+   private final BooleanSetting X = this.addSetting(new BooleanSetting("Gravel", "Drop gravel", true));
+   private final BooleanSetting D = this.addSetting(new BooleanSetting("Seeds", "Drop seeds", true));
+   private final BooleanSetting I = this.addSetting(new BooleanSetting("Rotten Flesh", "Drop rotten flesh", true));
    private int V = 0;
 
    public InvCleanerModule() {

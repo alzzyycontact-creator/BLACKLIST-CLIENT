@@ -1,14 +1,14 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.co;
-import com.blacklistclient.fv;
-import com.blacklistclient.gs;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
-import com.blacklistclient.sl;
-import com.blacklistclient.un;
-import com.blacklistclient.w1;
-import com.blacklistclient.w6;
+import com.blacklistclient.ClientState296;
+import com.blacklistclient.ClientData379;
+import com.blacklistclient.ClientSupport412;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.ClientState663;
+import com.blacklistclient.ClientSupport737;
+import com.blacklistclient.MinecraftClientSupport753;
+import com.blacklistclient.ClientSupport758;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -24,24 +24,24 @@ import net.minecraft.class_9334;
 import net.minecraft.class_6880.class_6883;
 
 public final class SwordModelsModule extends Module {
-   public final li e = this.addSetting(
-      new li("Model", "First-person sword replacement", "Bayonet", "Bayonet", "Stiletto", "Butterfly", "Luxury Watch", "Ledger Nano S")
+   public final ChoiceSetting e = this.addSetting(
+      new ChoiceSetting("Model", "First-person sword replacement", "Bayonet", "Bayonet", "Stiletto", "Butterfly", "Luxury Watch", "Ledger Nano S")
    );
-   public final li g = this.addSetting(new li("Finish", "Moving galaxy colors on the blade", "Galaxy", "Galaxy", "Violet", "Rose", "Ice", "Steel"));
-   public final lo R = this.addSetting(new lo("Model Scale", "Knife size or watch case size", 1.0, 0.7, 1.3, 0.05));
-   public final lo N = this.addSetting(new lo("Hand X", "Horizontal hand offset", 0.0, -0.2, 0.2, 0.01));
-   public final lo W = this.addSetting(new lo("Hand Y", "Vertical hand offset", 0.0, -0.2, 0.2, 0.01));
-   public final lo O = this.addSetting(new lo("Hand Z", "Depth of the hand", 0.0, -0.2, 0.15, 0.01));
-   public final lw r = this.addSetting(new lw("Inspect Key", "Inspect main-hand knife or watch, or offhand if main hand is not a sword", 71));
-   public final lo c = this.addSetting(new lo("Inspect Speed", "2 matches the reference showcase tempo", 2.0, 0.5, 2.0, 0.05));
-   public final l3 U = this.addSetting(new l3("Idle Motion", "Subtle breathing motion", true));
-   public final l3 Y = this.addSetting(new l3("Enchantment Glint", "Show enchantment shimmer on the model geometry", true));
-   private final l3 b = this.addSetting(new l3("Reset Defaults", "Restore all Sword Skins settings", false));
+   public final ChoiceSetting g = this.addSetting(new ChoiceSetting("Finish", "Moving galaxy colors on the blade", "Galaxy", "Galaxy", "Violet", "Rose", "Ice", "Steel"));
+   public final NumericSetting R = this.addSetting(new NumericSetting("Model Scale", "Knife size or watch case size", 1.0, 0.7, 1.3, 0.05));
+   public final NumericSetting N = this.addSetting(new NumericSetting("Hand X", "Horizontal hand offset", 0.0, -0.2, 0.2, 0.01));
+   public final NumericSetting W = this.addSetting(new NumericSetting("Hand Y", "Vertical hand offset", 0.0, -0.2, 0.2, 0.01));
+   public final NumericSetting O = this.addSetting(new NumericSetting("Hand Z", "Depth of the hand", 0.0, -0.2, 0.15, 0.01));
+   public final ClientSupport589 r = this.addSetting(new ClientSupport589("Inspect Key", "Inspect main-hand knife or watch, or offhand if main hand is not a sword", 71));
+   public final NumericSetting c = this.addSetting(new NumericSetting("Inspect Speed", "2 matches the reference showcase tempo", 2.0, 0.5, 2.0, 0.05));
+   public final BooleanSetting U = this.addSetting(new BooleanSetting("Idle Motion", "Subtle breathing motion", true));
+   public final BooleanSetting Y = this.addSetting(new BooleanSetting("Enchantment Glint", "Show enchantment shimmer on the model geometry", true));
+   private final BooleanSetting b = this.addSetting(new BooleanSetting("Reset Defaults", "Restore all Sword Skins settings", false));
    private static SwordModelsModule q;
-   private final sl[] J = new sl[]{new sl(), new sl()};
-   private final un[] D = new un[]{new un(), new un()};
-   private final fv[] l = new fv[]{new fv(), new fv()};
-   private final gs[] h = new gs[]{new gs(), new gs()};
+   private final ClientState663[] J = new ClientState663[]{new ClientState663(), new ClientState663()};
+   private final ClientSupport737[] D = new ClientSupport737[]{new ClientSupport737(), new ClientSupport737()};
+   private final ClientData379[] l = new ClientData379[]{new ClientData379(), new ClientData379()};
+   private final ClientSupport412[] h = new ClientSupport412[]{new ClientSupport412(), new ClientSupport412()};
    private final class_1799[] v = new class_1799[]{class_1799.field_8037, class_1799.field_8037};
    private final class_1799[] n = new class_1799[]{class_1799.field_8037, class_1799.field_8037};
    private final Object[] A = new Object[]{new Object(), new Object()};
@@ -59,7 +59,7 @@ public final class SwordModelsModule extends Module {
       this.e.a(var1 -> this.x());
       this.b.a(var1 -> {
          if (var1) {
-            for (lb var3 : this.getSettings()) {
+            for (Setting var3 : this.getSettings()) {
                var3.T();
             }
 
@@ -121,23 +121,23 @@ public final class SwordModelsModule extends Module {
       return this.A[var3];
    }
 
-   public co R() {
-      return co.o(this.e.getValue());
+   public ClientState296 R() {
+      return ClientState296.o(this.e.getValue());
    }
 
-   public sl o(class_1268 var1) {
+   public ClientState663 o(class_1268 var1) {
       return this.J[var1 == class_1268.field_5808 ? 0 : 1];
    }
 
-   public un I(class_1268 var1) {
+   public ClientSupport737 I(class_1268 var1) {
       return this.D[var1 == class_1268.field_5808 ? 0 : 1];
    }
 
-   public fv Y(class_1268 var1) {
+   public ClientData379 Y(class_1268 var1) {
       return this.l[var1 == class_1268.field_5808 ? 0 : 1];
    }
 
-   public gs F(class_1268 var1) {
+   public ClientSupport412 F(class_1268 var1) {
       return this.h[var1 == class_1268.field_5808 ? 0 : 1];
    }
 
@@ -149,7 +149,7 @@ public final class SwordModelsModule extends Module {
    }
 
    public boolean b(class_1799 var1) {
-      return !this.isEnabled() ? false : this.isOperational() && F(var1) && w1.P(this.R()) != null;
+      return !this.isEnabled() ? false : this.isOperational() && F(var1) && MinecraftClientSupport753.P(this.R()) != null;
    }
 
    public int u() {
@@ -214,7 +214,7 @@ public final class SwordModelsModule extends Module {
             }
 
             this.v[var8] = var9;
-            if (w6.z(var1) == var7) {
+            if (ClientSupport758.z(var1) == var7) {
                this.J[var8].L();
             }
          }
@@ -229,9 +229,9 @@ public final class SwordModelsModule extends Module {
             class_2960 var6 = (class_2960)var3.method_58694(class_9334.field_54199);
             if (this.C.add(var1 + "|" + var5 + "|" + var6)) {
                if (var4 != null) {
-                  q8.G("SwordModels", "{} sword swapped to {} drawn with sword model {}; keeping the skin", var1, var5, var4);
+                  ClientLog.G("SwordModels", "{} sword swapped to {} drawn with sword model {}; keeping the skin", var1, var5, var4);
                } else {
-                  q8.G(
+                  ClientLog.G(
                      "SwordModels",
                      "{} sword swapped to {} (item model {}, use {}, using {}); not a sword model, vanilla draws it",
                      var1,
@@ -249,7 +249,7 @@ public final class SwordModelsModule extends Module {
    public void l(class_1268 var1, class_1799 var2) {
       String var3 = class_7923.field_41178.method_10221(var2.method_7909()).toString();
       if (this.C.add("use|" + var1 + "|" + var3)) {
-         q8.G("SwordModels", "{} {} is being used ({}); vanilla draws its use pose instead of {}", var1, var3, var2.method_7976(), this.R().L);
+         ClientLog.G("SwordModels", "{} {} is being used ({}); vanilla draws its use pose instead of {}", var1, var3, var2.method_7976(), this.R().L);
       }
    }
 
@@ -269,11 +269,11 @@ public final class SwordModelsModule extends Module {
             class_1268 var5 = F(var4.method_6047()) ? class_1268.field_5808 : class_1268.field_5810;
             if (this.R().f()
                && this.b(var4.method_5998(var5))
-               && !w6.l(var4)
+               && !ClientSupport758.l(var4)
                && !var4.method_6115()
-               && this.o(var5).o(qo.x(), this.c.getValue())
-               && this.R() == co.F) {
-               q8.v("SwordModels", "Watch inspect started in {} at speed {}", var5, this.c.getValue());
+               && this.o(var5).o(ClientSupport628.x(), this.c.getValue())
+               && this.R() == ClientState296.F) {
+               ClientLog.v("SwordModels", "Watch inspect started in {} at speed {}", var5, this.c.getValue());
             }
          }
       }

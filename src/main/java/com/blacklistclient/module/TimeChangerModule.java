@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 
 public class TimeChangerModule extends Module {
-   private final lo C = this.addSetting(new lo("Time", "Local clock: 6000 is noon, 18000 is midnight", 6000.0, 0.0, 24000.0, 500.0));
+   private final NumericSetting C = this.addSetting(new NumericSetting("Time", "Local clock: 6000 is noon, 18000 is midnight", 6000.0, 0.0, 24000.0, 500.0));
    private static TimeChangerModule s;
 
    public TimeChangerModule() {
@@ -33,11 +33,11 @@ public class TimeChangerModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.G("TimeChanger", "Local overworld clock override enabled; time={}; server clock retained", this.P());
+      ClientLog.G("TimeChanger", "Local overworld clock override enabled; time={}; server clock retained", this.P());
    }
 
    @Override
    public void onDisable() {
-      q8.v("TimeChanger", "Local clock override released; native time resumes");
+      ClientLog.v("TimeChanger", "Local clock override released; native time resumes");
    }
 }

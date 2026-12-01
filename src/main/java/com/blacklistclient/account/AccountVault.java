@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklistclient.id;
+import com.blacklistclient.JsonConfigurationSupport458;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -47,7 +47,7 @@ public final class AccountVault implements AutoCloseable {
    private byte[] wrappedKey;
    private byte[] savedDigest;
    private final LinkedHashMap<UUID, AccountVault.Entry> entries = new LinkedHashMap<>();
-   private final LinkedHashMap<UUID, id> proxies = new LinkedHashMap<>();
+   private final LinkedHashMap<UUID, JsonConfigurationSupport458> proxies = new LinkedHashMap<>();
    private UUID activeProxy;
 
    public AccountVault(Path var1) {
@@ -79,11 +79,11 @@ public final class AccountVault implements AutoCloseable {
       return this.entries.get(var1);
    }
 
-   public synchronized List<id> proxies() {
+   public synchronized List<JsonConfigurationSupport458> proxies() {
       return List.copyOf(this.proxies.values());
    }
 
-   public synchronized id activeProxy() {
+   public synchronized JsonConfigurationSupport458 activeProxy() {
       return this.activeProxy == null ? null : this.proxies.get(this.activeProxy);
    }
 
@@ -146,7 +146,7 @@ public final class AccountVault implements AutoCloseable {
                         }
 
                         for (JsonElement var25 : var22) {
-                           id var26 = id.fromJson(var25.getAsJsonObject());
+                           JsonConfigurationSupport458 var26 = JsonConfigurationSupport458.fromJson(var25.getAsJsonObject());
                            if (this.proxies.putIfAbsent(var26.id(), var26) != null) {
                               throw new AccountVault.Failure("Duplicate saved proxy. Original file retained.");
                            }
@@ -213,9 +213,9 @@ public final class AccountVault implements AutoCloseable {
       this.entries.putAll(var2);
    }
 
-   public synchronized void putProxy(id var1, boolean var2) throws IOException {
+   public synchronized void putProxy(JsonConfigurationSupport458 var1, boolean var2) throws IOException {
       this.requireUnlocked();
-      LinkedHashMap<java.util.UUID, com.blacklistclient.id> var3 = new LinkedHashMap<>(this.proxies);
+      LinkedHashMap<java.util.UUID, com.blacklistclient.JsonConfigurationSupport458> var3 = new LinkedHashMap<>(this.proxies);
       var3.put(var1.id(), var1);
       if (var3.size() > 32) {
          throw new AccountVault.Failure("The proxy list is full (32 proxies).");
@@ -230,7 +230,7 @@ public final class AccountVault implements AutoCloseable {
 
    public synchronized void removeProxy(UUID var1) throws IOException {
       this.requireUnlocked();
-      LinkedHashMap<java.util.UUID, com.blacklistclient.id> var2 = new LinkedHashMap<>(this.proxies);
+      LinkedHashMap<java.util.UUID, com.blacklistclient.JsonConfigurationSupport458> var2 = new LinkedHashMap<>(this.proxies);
       var2.remove(var1);
       UUID var3 = var1.equals(this.activeProxy) ? null : this.activeProxy;
       this.write(this.key, this.wrappedKey, this.entries, var2, var3);
@@ -306,7 +306,7 @@ public final class AccountVault implements AutoCloseable {
       }
    }
 
-   private void write(byte[] var1, byte[] var2, Map<UUID, AccountVault.Entry> var3, Map<UUID, id> var4, UUID var5) throws IOException {
+   private void write(byte[] var1, byte[] var2, Map<UUID, AccountVault.Entry> var3, Map<UUID, JsonConfigurationSupport458> var4, UUID var5) throws IOException {
       this.directory();
       JsonObject var6 = new JsonObject();
       var6.addProperty("schema", 1);
@@ -324,7 +324,7 @@ public final class AccountVault implements AutoCloseable {
       if (!var4.isEmpty()) {
          JsonArray var48 = new JsonArray();
 
-         for (id var52 : var4.values()) {
+         for (JsonConfigurationSupport458 var52 : var4.values()) {
             var48.add(var52.json());
          }
 

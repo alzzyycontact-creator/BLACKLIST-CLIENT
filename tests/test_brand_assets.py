@@ -20,7 +20,7 @@ class BrandWiringTests(unittest.TestCase):
 
     def test_crosshair_choices_and_fallback_use_brand_shapes(self):
         module = (JAVA / 'module/CustomCrosshairModule.java').read_text()
-        rasterizer = (JAVA / 'f6.java').read_text()
+        rasterizer = (JAVA / 'CrosshairRasterizer.java').read_text()
         self.assertIn('"Crosshair geometry", "BlackList"', module)
         self.assertIn('case "BlackList" -> R(BlackListBrandShape.emblem(), var1)', rasterizer)
         self.assertIn('case "BlackList Text" -> R(BlackListBrandShape.wordmark(), var1)', rasterizer)
@@ -30,9 +30,9 @@ class BrandWiringTests(unittest.TestCase):
         self.assertNotIn('Math.sqrt(3.0)', rasterizer)
 
     def test_effects_draw_geometry_not_only_renamed_labels(self):
-        for file in ['c.java', 'module/TargetAuraModule.java']:
-            self.assertIn('for (e6.e edge : BlackListBrandGeometry.EDGES)', (JAVA / file).read_text())
-        self.assertIn('for (BlackListBrandShape.Run run : BlackListBrandShape.EMBLEM_RUNS)', (JAVA / 'jb.java').read_text())
+        for file in ['KillEffectRenderer.java', 'module/TargetAuraModule.java']:
+            self.assertIn('for (WorldOutlineGeometry.e edge : BlackListBrandGeometry.EDGES)', (JAVA / file).read_text())
+        self.assertIn('for (BlackListBrandShape.Run run : BlackListBrandShape.EMBLEM_RUNS)', (JAVA / 'HatEmbroideryRenderer.java').read_text())
         shader = (ASSETS / 'shaders/jump/jumpring.fsh').read_text()
         self.assertIn('sdBlackList(q)', shader)
         self.assertNotIn('sdTri(', shader)

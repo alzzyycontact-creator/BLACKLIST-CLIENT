@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
+import com.blacklistclient.VectorGeometrySupport480;
 import java.util.Set;
 import net.minecraft.class_243;
 
@@ -17,7 +17,7 @@ public final class AirStuckModule extends Module {
    }
 
    public boolean E() {
-      return !this.isEnabled() ? false : this.isRuntimeActive() && this.isInGame() && j.k() && !mc.field_1724.method_5765();
+      return !this.isEnabled() ? false : this.isRuntimeActive() && this.isInGame() && VectorGeometrySupport480.k() && !mc.field_1724.method_5765();
    }
 
    @Override
@@ -26,8 +26,8 @@ public final class AirStuckModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override

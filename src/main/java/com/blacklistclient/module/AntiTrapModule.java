@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_10255;
 import net.minecraft.class_1297;
@@ -17,24 +17,24 @@ import net.minecraft.class_2680;
 
 public final class AntiTrapModule extends Module {
    private static AntiTrapModule N;
-   private final l3 u = this.S("Paintings", true);
-   private final l3 W = this.S("Item Frames", true);
-   private final l3 g = this.S("Minecarts", true);
-   private final l3 f = this.S("Falling Blocks", false);
-   private final l3 o = this.S("Armor Stands", false);
-   private final l3 z = this.S("Banners", false);
-   private final l3 p = this.S("Villagers", false);
-   private final l3 F = this.S("Horses", false);
-   private final l3 B = this.S("Signs", false);
-   private final l3 L = this.S("Boats", false);
+   private final BooleanSetting u = this.S("Paintings", true);
+   private final BooleanSetting W = this.S("Item Frames", true);
+   private final BooleanSetting g = this.S("Minecarts", true);
+   private final BooleanSetting f = this.S("Falling Blocks", false);
+   private final BooleanSetting o = this.S("Armor Stands", false);
+   private final BooleanSetting z = this.S("Banners", false);
+   private final BooleanSetting p = this.S("Villagers", false);
+   private final BooleanSetting F = this.S("Horses", false);
+   private final BooleanSetting B = this.S("Signs", false);
+   private final BooleanSetting L = this.S("Boats", false);
 
    public AntiTrapModule() {
       super("AntiTrap", "Skip interactions with selected trap objects", Category.COMBAT, -1);
       N = this;
    }
 
-   private l3 S(String var1, boolean var2) {
-      return this.addSetting(new l3(var1, "Ignore " + var1.toLowerCase() + " when interacting", var2));
+   private BooleanSetting S(String var1, boolean var2) {
+      return this.addSetting(new BooleanSetting(var1, "Ignore " + var1.toLowerCase() + " when interacting", var2));
    }
 
    public static boolean C(class_1297 var0) {
@@ -72,16 +72,16 @@ public final class AntiTrapModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.v("AntiTrap", "Interaction trap filters active");
+      ClientLog.v("AntiTrap", "Interaction trap filters active");
    }
 
    @Override
    public void onDisable() {
-      q8.v("AntiTrap", "Interaction trap filters released");
+      ClientLog.v("AntiTrap", "Interaction trap filters released");
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 }

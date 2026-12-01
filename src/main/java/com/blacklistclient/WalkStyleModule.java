@@ -8,8 +8,8 @@ import net.minecraft.class_591;
 
 public final class WalkStyleModule extends Module {
    private static WalkStyleModule T;
-   private final com.blacklistclient.module.li E = this.addSetting(
-      new com.blacklistclient.module.li(
+   private final com.blacklistclient.module.ChoiceSetting E = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting(
          "Style",
          "Local walking choreography",
          "Natural",
@@ -24,8 +24,8 @@ public final class WalkStyleModule extends Module {
          "Runway"
       )
    );
-   private final com.blacklistclient.module.lo t = this.addSetting(
-      new com.blacklistclient.module.lo("Strength", "Animation strength in percent", 100.0, 30.0, 150.0, 5.0)
+   private final com.blacklistclient.module.NumericSetting t = this.addSetting(
+      new com.blacklistclient.module.NumericSetting("Strength", "Animation strength in percent", 100.0, 30.0, 150.0, 5.0)
    );
    private int l = Integer.MIN_VALUE;
    private boolean C;
@@ -64,7 +64,7 @@ public final class WalkStyleModule extends Module {
    @Override
    public void onEnable() {
       this.onTick();
-      q8.v("WalkStyle", "Local articulated walking activated");
+      ClientLog.v("WalkStyle", "Local articulated walking activated");
    }
 
    @Override

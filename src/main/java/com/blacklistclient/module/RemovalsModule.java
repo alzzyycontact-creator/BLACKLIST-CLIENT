@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q0;
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientSupport603;
+import com.blacklistclient.ClientLog;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 
 public final class RemovalsModule extends Module {
    private static RemovalsModule z;
-   private final Map<String, l3> j = new LinkedHashMap<>();
+   private final Map<String, BooleanSetting> j = new LinkedHashMap<>();
 
    public RemovalsModule() {
       super("Removals", "Hide screen effects and mute ambient sounds", Category.VISUALS, -1);
@@ -38,7 +38,7 @@ public final class RemovalsModule extends Module {
    }
 
    private void h(String var1, final String var2, String var3, boolean var4) {
-      this.j.put(var1, this.addSetting(new l3(var1, var3, var4) {
+      this.j.put(var1, this.addSetting(new BooleanSetting(var1, var3, var4) {
          @Override
          public String getDisplayName() {
             return var2;
@@ -46,12 +46,12 @@ public final class RemovalsModule extends Module {
       }));
    }
 
-   public List<lb<?>> C() {
-      return q0.n.stream().<lb<?>>map(this.j::get).toList();
+   public List<Setting<?>> C() {
+      return ClientSupport603.n.stream().<Setting<?>>map(this.j::get).toList();
    }
 
-   public List<lb<?>> V() {
-      return q0.V.stream().<lb<?>>map(this.j::get).toList();
+   public List<Setting<?>> V() {
+      return ClientSupport603.V.stream().<Setting<?>>map(this.j::get).toList();
    }
 
    public static RemovalsModule o$asRemovalsModule() {
@@ -62,7 +62,7 @@ public final class RemovalsModule extends Module {
       if (z == null || !z.isEnabled()) {
          return false;
       } else if (z != null && z.isRuntimeActive()) {
-         l3 var1 = z.j.get(var0);
+         BooleanSetting var1 = z.j.get(var0);
          return var1 != null && var1.getValue();
       } else {
          return false;
@@ -70,20 +70,20 @@ public final class RemovalsModule extends Module {
    }
 
    public static boolean o$asboolean() {
-      return z != null && z.isEnabled() ? q0.z(RemovalsModule::o) : false;
+      return z != null && z.isEnabled() ? ClientSupport603.z(RemovalsModule::o) : false;
    }
 
    public static boolean e() {
-      return z != null && z.isEnabled() ? q0.X(RemovalsModule::o) : false;
+      return z != null && z.isEnabled() ? ClientSupport603.X(RemovalsModule::o) : false;
    }
 
    public static boolean J(String var0) {
-      return z != null && z.isEnabled() ? q0.h(var0, RemovalsModule::o) : false;
+      return z != null && z.isEnabled() ? ClientSupport603.h(var0, RemovalsModule::o) : false;
    }
 
    @Override
    public void onEnable() {
-      q8.G(
+      ClientLog.G(
          "Removals",
          "Enabled; selected={}; existing camera and weather preferences retained",
          this.j.entrySet().stream().filter(var0 -> var0.getValue().getValue()).map(Entry::getKey).toList()
@@ -92,6 +92,6 @@ public final class RemovalsModule extends Module {
 
    @Override
    public void onDisable() {
-      q8.G("Removals", "Disabled; native visual and sound decisions restored");
+      ClientLog.G("Removals", "Disabled; native visual and sound decisions restored");
    }
 }

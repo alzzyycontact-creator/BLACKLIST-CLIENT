@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.fq;
-import com.blacklistclient.q8;
-import com.blacklistclient.wt;
+import com.blacklistclient.ClientState374;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.GuiDrawingSupport780;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
@@ -24,16 +24,16 @@ import net.minecraft.class_6606;
 import org.joml.Vector3f;
 
 public final class MotionScannerModule extends Module {
-   private final lo k = this.addSetting(new lo("Opacity", "Opacity of detected chunk volumes", 140.0, 10.0, 255.0, 1.0));
-   private final lo a = this.addSetting(new lo("Sensitivity", "Minimum nearby anomalous chunks required for a discovery", 1.0, 1.0, 5.0, 1.0));
-   private final l3 m = this.addSetting(new l3("HUD Notification", "Show a local discovery notification", true));
-   private final l3 J = this.addSetting(new l3("Sound Notification", "Play the source note-block chime on a discovery", true));
-   private final l3 F = this.addSetting(new l3("Chat Notifications", "Write discoveries to local chat", true));
-   private final l3 T = this.addSetting(new l3("Show Coords", "Include representative chunk-center coordinates in chat", true));
-   private final l3 L = this.addSetting(new l3("Show Tracers", "Draw camera-to-discovery lines", false));
-   private final lo D = this.addSetting(new lo("Tracers Alpha", "Opacity of camera-to-discovery lines", 70.0, 0.0, 255.0, 1.0));
-   private final l0 y = this.addSetting(new l0("Highlight Color", "Detected chunk and tracer color; source blue by default", -14122241));
-   private final fq p = new fq();
+   private final NumericSetting k = this.addSetting(new NumericSetting("Opacity", "Opacity of detected chunk volumes", 140.0, 10.0, 255.0, 1.0));
+   private final NumericSetting a = this.addSetting(new NumericSetting("Sensitivity", "Minimum nearby anomalous chunks required for a discovery", 1.0, 1.0, 5.0, 1.0));
+   private final BooleanSetting m = this.addSetting(new BooleanSetting("HUD Notification", "Show a local discovery notification", true));
+   private final BooleanSetting J = this.addSetting(new BooleanSetting("Sound Notification", "Play the source note-block chime on a discovery", true));
+   private final BooleanSetting F = this.addSetting(new BooleanSetting("Chat Notifications", "Write discoveries to local chat", true));
+   private final BooleanSetting T = this.addSetting(new BooleanSetting("Show Coords", "Include representative chunk-center coordinates in chat", true));
+   private final BooleanSetting L = this.addSetting(new BooleanSetting("Show Tracers", "Draw camera-to-discovery lines", false));
+   private final NumericSetting D = this.addSetting(new NumericSetting("Tracers Alpha", "Opacity of camera-to-discovery lines", 70.0, 0.0, 255.0, 1.0));
+   private final ClientSupport572 y = this.addSetting(new ClientSupport572("Highlight Color", "Detected chunk and tracer color; source blue by default", -14122241));
+   private final ClientState374 p = new ClientState374();
    private Set<Long> C = Set.of();
    private class_638 t;
    private boolean S;
@@ -55,15 +55,15 @@ public final class MotionScannerModule extends Module {
       WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var1 -> this.E());
    }
 
-   public List<lb<?>> K() {
+   public List<Setting<?>> K() {
       return List.of(this.a);
    }
 
-   public List<lb<?>> w() {
+   public List<Setting<?>> w() {
       return List.of(this.m, this.J, this.F, this.T);
    }
 
-   public List<lb<?>> u() {
+   public List<Setting<?>> u() {
       return List.of(this.k, this.y, this.L, this.D);
    }
 
@@ -72,18 +72,18 @@ public final class MotionScannerModule extends Module {
       this.C = Set.of();
       this.S = false;
       this.t = var1;
-      wt.T().w(this.getName());
+      GuiDrawingSupport780.T().w(this.getName());
    }
 
    @Override
    public void onEnable() {
       this.G(getMc().field_1687);
-      q8.G("BaseFinding", "Motion Scanner active: explicit zeroed sky-light sections below Y 62, cluster threshold {}", this.a.getValue());
+      ClientLog.G("BaseFinding", "Motion Scanner active: explicit zeroed sky-light sections below Y 62, cluster threshold {}", this.a.getValue());
    }
 
    @Override
    public void onDisable() {
-      q8.v("BaseFinding", "Motion Scanner cleanup: {} tracked chunks", this.p.R());
+      ClientLog.v("BaseFinding", "Motion Scanner cleanup: {} tracked chunks", this.p.R());
       this.G(null);
    }
 
@@ -99,11 +99,11 @@ public final class MotionScannerModule extends Module {
 
                if (var0.method_2935().method_21730(var1, var2) != null) {
                   try {
-                     List<com.blacklistclient.fq.g> var6 = var3.method_38606().stream().map(fq::k).toList();
+                     List<com.blacklistclient.ClientState374.g> var6 = var3.method_38606().stream().map(ClientState374::k).toList();
                      boolean var7 = var4.p.P(var1, var2, var0.method_32890(), var0.method_32891(), var3.method_38601(), var3.method_38604(), var6);
                      var4.S |= var7;
                   } catch (RuntimeException var8) {
-                     q8.O("BaseFinding", "Motion Scanner packet classification failed; later light updates can recover", var8);
+                     ClientLog.O("BaseFinding", "Motion Scanner packet classification failed; later light updates can recover", var8);
                   }
                }
             }
@@ -156,7 +156,7 @@ public final class MotionScannerModule extends Module {
       class_1923 var3 = new class_1923(var1);
       int var4 = var3.method_8326() + 8;
       int var5 = var3.method_8328() + 8;
-      q8.v("BaseFinding", "Motion Scanner discovery: chunk [{}, {}], center {}, {}", var3.field_9181, var3.field_9180, var4, var5);
+      ClientLog.v("BaseFinding", "Motion Scanner discovery: chunk [{}, {}], center {}, {}", var3.field_9181, var3.field_9180, var4, var5);
       if (this.J.getValue()) {
          mc.field_1724.method_5783((class_3414)class_3417.field_14725.comp_349(), 1.2F, 1.2F);
       }
@@ -167,7 +167,7 @@ public final class MotionScannerModule extends Module {
       }
 
       if (this.m.getValue()) {
-         wt.T().U(this.getName(), "Base detected", wt.s.R);
+         GuiDrawingSupport780.T().U(this.getName(), "Base detected", GuiDrawingSupport780.s.R);
       }
    }
 
@@ -193,7 +193,7 @@ public final class MotionScannerModule extends Module {
                }
             }
          } catch (RuntimeException var11) {
-            q8.O("BaseFinding", "Motion Scanner render failed; evidence retained", var11);
+            ClientLog.O("BaseFinding", "Motion Scanner render failed; evidence retained", var11);
          }
       }
    }

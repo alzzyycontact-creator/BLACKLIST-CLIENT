@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.ei;
-import com.blacklistclient.l2;
-import com.blacklistclient.q8;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.BooleanControlSupport522;
+import com.blacklistclient.ClientLog;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -40,14 +40,14 @@ public class XRayModule extends Module {
    private static volatile String p = "Both";
    private static volatile Set<class_2248> w = Set.of();
    private static volatile boolean G;
-   private final li e = this.addSetting(new li("Mode", "XRay rendering mode", "Both", "See Through", "ESP Outline", "Both"));
-   private final lo u = this.addSetting(new lo("Range", "Scan radius", 32.0, 8.0, 64.0, 4.0));
-   private final Map<String, l3> l = new LinkedHashMap<>();
-   private final l2 H;
-   private final l3 z;
-   private final l3 M;
-   private final li a;
-   private final lo T;
+   private final ChoiceSetting e = this.addSetting(new ChoiceSetting("Mode", "XRay rendering mode", "Both", "See Through", "ESP Outline", "Both"));
+   private final NumericSetting u = this.addSetting(new NumericSetting("Range", "Scan radius", 32.0, 8.0, 64.0, 4.0));
+   private final Map<String, BooleanSetting> l = new LinkedHashMap<>();
+   private final BooleanControlSupport522 H;
+   private final BooleanSetting z;
+   private final BooleanSetting M;
+   private final ChoiceSetting a;
+   private final NumericSetting T;
    private final List<XRayModule.d> m;
    private final PriorityQueue<XRayModule.d> Q;
    private Set<class_2248> R;
@@ -69,11 +69,11 @@ public class XRayModule extends Module {
    public XRayModule() {
       super("XRay", "Highlight ores through blocks", Category.RENDER, -1);
       XRayModule var1 = this;
-      this.H = new l2(var1x -> var1.addSetting(var1x));
-      this.z = this.addSetting(new l3("Ore Colors", "Color each marker by what it is", true));
-      this.M = this.addSetting(new l3("Labels", "Name, vein size and distance above each vein", true));
-      this.a = this.addSetting(new li("Overlay Style", "Ore marker shape", "Box", "Box", "Corners", "Filled"));
-      this.T = this.addSetting(new lo("Max Ores", "Nearest ore markers retained", 512.0, 64.0, 2048.0, 64.0));
+      this.H = new BooleanControlSupport522(var1x -> var1.addSetting(var1x));
+      this.z = this.addSetting(new BooleanSetting("Ore Colors", "Color each marker by what it is", true));
+      this.M = this.addSetting(new BooleanSetting("Labels", "Name, vein size and distance above each vein", true));
+      this.a = this.addSetting(new ChoiceSetting("Overlay Style", "Ore marker shape", "Box", "Box", "Corners", "Filled"));
+      this.T = this.addSetting(new NumericSetting("Max Ores", "Nearest ore markers retained", 512.0, 64.0, 2048.0, 64.0));
       this.m = new ArrayList<>();
       this.Q = new PriorityQueue<>(Comparator.comparingDouble(XRayModule.d::distanceSquared).reversed());
       this.R = Set.of();
@@ -81,7 +81,7 @@ public class XRayModule extends Module {
       Set<java.lang.String> var4 = Set.of("Coal", "Copper", "Quartz");
 
       for (String var3 : new LinkedHashSet<>(O.values())) {
-         this.l.put(var3, this.addSetting(new l3(var3, "Show " + var3.toLowerCase(Locale.ROOT), !var4.contains(var3))));
+         this.l.put(var3, this.addSetting(new BooleanSetting(var3, "Show " + var3.toLowerCase(Locale.ROOT), !var4.contains(var3))));
       }
 
       BooleanSupplier var5 = () -> !this.e.G("See Through");
@@ -112,26 +112,26 @@ public class XRayModule extends Module {
          .getModContainer("sodium")
          .map(var0 -> "Sodium " + var0.getMetadata().getVersion().getFriendlyString())
          .orElse("vanilla");
-      q8.G("XRay", "Enabled in {} mode, {} block types shown, {} terrain", p, w.size(), var1);
+      ClientLog.G("XRay", "Enabled in {} mode, {} block types shown, {} terrain", p, w.size(), var1);
    }
 
-   public List<lb<?>> j() {
+   public List<Setting<?>> j() {
       return List.of(this.e, this.a, this.u);
    }
 
-   public List<lb<?>> E$asList() {
+   public List<Setting<?>> E$asList() {
       return List.copyOf(this.l.values());
    }
 
-   public List<lb<?>> g() {
-      ArrayList<lb<?>> var1 = new ArrayList<>(List.of(this.z, this.M));
+   public List<Setting<?>> g() {
+      ArrayList<Setting<?>> var1 = new ArrayList<>(List.of(this.z, this.M));
       var1.addAll(this.H.v());
       var1.addAll(this.H.P());
       var1.addAll(this.H.t$asList());
       return List.copyOf(var1);
    }
 
-   public List<lb<?>> G() {
+   public List<Setting<?>> G() {
       return List.of(this.T);
    }
 
@@ -173,7 +173,7 @@ public class XRayModule extends Module {
                }
             }
 
-            q8.v("XRay", "Rebuilding terrain: mode {}, filters changed {}", p, Boolean.valueOf(((var3) != 0)));
+            ClientLog.v("XRay", "Rebuilding terrain: mode {}, filters changed {}", p, Boolean.valueOf(((var3) != 0)));
             this.e();
          }
 
@@ -193,7 +193,7 @@ public class XRayModule extends Module {
       int var1 = 0;
       int var2 = 0;
 
-      for (l3 var4 : this.l.values()) {
+      for (BooleanSetting var4 : this.l.values()) {
          if (var4.getValue()) {
             var1 |= 1 << var2;
          }
@@ -361,7 +361,7 @@ public class XRayModule extends Module {
                         break;
                      }
 
-                     int var14 = this.z.getValue() ? ei.R(var8.color(), l2.A(var12, var4)) : this.H.C(var8.color(), var12, var4, 1.0, var9.hashCode());
+                     int var14 = this.z.getValue() ? AwtGeometrySupport329.R(var8.color(), BooleanControlSupport522.A(var12, var4)) : this.H.C(var8.color(), var12, var4, 1.0, var9.hashCode());
                      this.H.X(new class_238(var9).method_1014(0.003), this.a.getValue(), var14);
                      if (this.M.getValue() && var8.vein() > 0 && var3 < 32 && var14 >>> 24 != 0) {
                         var3++;
@@ -372,7 +372,7 @@ public class XRayModule extends Module {
                }
             }
          } catch (RuntimeException var16) {
-            q8.O("ESP", "Ore overlay failed", var16);
+            ClientLog.O("ESP", "Ore overlay failed", var16);
          }
       }
    }
@@ -390,7 +390,7 @@ public class XRayModule extends Module {
    private static void U(boolean var0) {
       if (var0 != G) {
          G = var0;
-         q8.v("XRay", "Terrain see-through {} for chunk rebuilds", var0 ? "admitted" : "withdrawn");
+         ClientLog.v("XRay", "Terrain see-through {} for chunk rebuilds", var0 ? "admitted" : "withdrawn");
       }
    }
 

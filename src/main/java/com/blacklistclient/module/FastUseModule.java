@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cr;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_1747;
 import net.minecraft.class_1776;
@@ -13,12 +13,12 @@ import net.minecraft.class_9463;
 public final class FastUseModule extends Module {
    public static final int b = 4;
    private static FastUseModule t;
-   private final lo D = this.addSetting(new lo("Use Interval", "Ticks between uses while Use is held. Vanilla is 4", 1.0, 1.0, 4.0, 1.0));
-   private final l3 c = this.addSetting(new l3("Blocks", "Place blocks faster", true));
-   private final l3 T = this.addSetting(
-      new l3("Projectiles", "Throw experience bottles, pearls, snowballs, eggs, potions, wind charges and fireworks faster", true)
+   private final NumericSetting D = this.addSetting(new NumericSetting("Use Interval", "Ticks between uses while Use is held. Vanilla is 4", 1.0, 1.0, 4.0, 1.0));
+   private final BooleanSetting c = this.addSetting(new BooleanSetting("Blocks", "Place blocks faster", true));
+   private final BooleanSetting T = this.addSetting(
+      new BooleanSetting("Projectiles", "Throw experience bottles, pearls, snowballs, eggs, potions, wind charges and fireworks faster", true)
    );
-   private final l3 C = this.addSetting(new l3("Other Items", "Use every other item faster", true));
+   private final BooleanSetting C = this.addSetting(new BooleanSetting("Other Items", "Use every other item faster", true));
 
    public FastUseModule() {
       super("Fast Use", "Remove the delay between item uses", Category.PLAYER, -1);
@@ -45,7 +45,7 @@ public final class FastUseModule extends Module {
    public static int q(int var0) {
       if (t != null && t.isEnabled()) {
          FastUseModule var1 = t;
-         if (var1 != null && var1.isRuntimeActive() && !cr.j()) {
+         if (var1 != null && var1.isRuntimeActive() && !BooleanControlSupport299.j()) {
             class_746 var2 = getMc().field_1724;
             if (var2 == null) {
                return var0;
@@ -66,13 +66,13 @@ public final class FastUseModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
    public void onEnable() {
-      q8.v(
+      ClientLog.v(
          "FastUse",
          "Enabled; use interval {} ticks (blocks {}, projectiles {}, other items {})",
          this.D.getValue().intValue(),

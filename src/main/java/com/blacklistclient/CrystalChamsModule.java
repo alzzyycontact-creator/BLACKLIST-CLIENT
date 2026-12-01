@@ -11,21 +11,21 @@ import org.joml.Quaternionf;
 
 public final class CrystalChamsModule extends Module {
    private static CrystalChamsModule J;
-   private final com.blacklistclient.module.li u = this.addSetting(
-      new com.blacklistclient.module.li("Model", "Crystal appearance", "Vanilla", "Vanilla", "Gem", "Orb", "Prism")
+   private final com.blacklistclient.module.ChoiceSetting u = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting("Model", "Crystal appearance", "Vanilla", "Vanilla", "Gem", "Orb", "Prism")
    );
-   private final com.blacklistclient.module.li V = this.addSetting(
-      new com.blacklistclient.module.li("Color mode", "Crystal palette", "Theme", "Theme", "Custom", "Rainbow", "Original")
+   private final com.blacklistclient.module.ChoiceSetting V = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting("Color mode", "Crystal palette", "Theme", "Theme", "Custom", "Rainbow", "Original")
    );
-   private final com.blacklistclient.module.l0 W = this.addSetting(new com.blacklistclient.module.l0("Color", "Custom crystal tint", -1459895));
-   private final com.blacklistclient.module.lo C = this.addSetting(new com.blacklistclient.module.lo("Opacity", "Crystal opacity in percent", 100.0, 10.0, 100.0, 5.0));
-   private final com.blacklistclient.module.l3 y = this.addSetting(new com.blacklistclient.module.l3("Glow", "Full brightness and luminous core", true));
-   private final com.blacklistclient.module.l3 F = this.addSetting(new com.blacklistclient.module.l3("Rings", "Thin orbiting rings", true));
-   private final com.blacklistclient.module.lo P = this.addSetting(new com.blacklistclient.module.lo("Size", "Visual scale in percent", 100.0, 20.0, 300.0, 5.0));
-   private final com.blacklistclient.module.lo I = this.addSetting(new com.blacklistclient.module.lo("Spin rate", "Rotation speed in percent", 100.0, 0.0, 600.0, 10.0));
-   private final com.blacklistclient.module.lo Q = this.addSetting(new com.blacklistclient.module.lo("Bounce", "Bob height in percent", 100.0, 0.0, 300.0, 10.0));
-   private final com.blacklistclient.module.li n = this.addSetting(
-      new com.blacklistclient.module.li("Base", "Base plate visibility", "Default", "Default", "Always", "Never")
+   private final com.blacklistclient.module.ClientSupport572 W = this.addSetting(new com.blacklistclient.module.ClientSupport572("Color", "Custom crystal tint", -1459895));
+   private final com.blacklistclient.module.NumericSetting C = this.addSetting(new com.blacklistclient.module.NumericSetting("Opacity", "Crystal opacity in percent", 100.0, 10.0, 100.0, 5.0));
+   private final com.blacklistclient.module.BooleanSetting y = this.addSetting(new com.blacklistclient.module.BooleanSetting("Glow", "Full brightness and luminous core", true));
+   private final com.blacklistclient.module.BooleanSetting F = this.addSetting(new com.blacklistclient.module.BooleanSetting("Rings", "Thin orbiting rings", true));
+   private final com.blacklistclient.module.NumericSetting P = this.addSetting(new com.blacklistclient.module.NumericSetting("Size", "Visual scale in percent", 100.0, 20.0, 300.0, 5.0));
+   private final com.blacklistclient.module.NumericSetting I = this.addSetting(new com.blacklistclient.module.NumericSetting("Spin rate", "Rotation speed in percent", 100.0, 0.0, 600.0, 10.0));
+   private final com.blacklistclient.module.NumericSetting Q = this.addSetting(new com.blacklistclient.module.NumericSetting("Bounce", "Bob height in percent", 100.0, 0.0, 300.0, 10.0));
+   private final com.blacklistclient.module.ChoiceSetting n = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting("Base", "Base plate visibility", "Default", "Default", "Always", "Never")
    );
    private CrystalChamsModule.f c;
 
@@ -40,15 +40,15 @@ public final class CrystalChamsModule extends Module {
       return J;
    }
 
-   public List<com.blacklistclient.module.lb<?>> e() {
+   public List<com.blacklistclient.module.Setting<?>> e() {
       return List.of(this.u, this.P, this.F, this.n);
    }
 
-   public List<com.blacklistclient.module.lb<?>> L() {
+   public List<com.blacklistclient.module.Setting<?>> L() {
       return List.of(this.V, this.W, this.C, this.y);
    }
 
-   public List<com.blacklistclient.module.lb<?>> v() {
+   public List<com.blacklistclient.module.Setting<?>> v() {
       return List.of(this.I, this.Q);
    }
 
@@ -85,20 +85,20 @@ public final class CrystalChamsModule extends Module {
    }
 
    public int o(int var1) {
-      double var2 = qo.x();
+      double var2 = ClientSupport628.x();
 
       int var4 = switch ((String)this.V.getValue()) {
          case "Custom" -> this.W.getValue();
          case "Original" -> -1;
-         case "Rainbow" -> ei.X((float)((var2 * 0.12 + var1 * 0.13) % 1.0), 0.7F, 1.0F);
-         default -> ei.W(ez.a, ez.f, 0.5 + 0.5 * Math.sin(var2 + var1 * 0.1));
+         case "Rainbow" -> AwtGeometrySupport329.X((float)((var2 * 0.12 + var1 * 0.13) % 1.0), 0.7F, 1.0F);
+         default -> AwtGeometrySupport329.W(ClientData346.a, ClientData346.f, 0.5 + 0.5 * Math.sin(var2 + var1 * 0.1));
       };
-      return ei.D(var4, this.C.getValue() / 100.0);
+      return AwtGeometrySupport329.D(var4, this.C.getValue() / 100.0);
    }
 
    @Override
    public void onEnable() {
-      q8.v("CrystalChams", "Native crystal appearance activated: {}", this.u.getValue());
+      ClientLog.v("CrystalChams", "Native crystal appearance activated: {}", this.u.getValue());
    }
 
    @Override
@@ -113,7 +113,7 @@ public final class CrystalChamsModule extends Module {
    public boolean b(Object var1) {
       if (this.isEnabled()) {
          CrystalChamsModule.f var2 = this.c;
-         return wc.l() && this.O() && var2 != null && var1 instanceof bb var3
+         return RenderSystemSupport765.l() && this.O() && var2 != null && var1 instanceof ClientContract252 var3
             ? var2.crystals.stream().anyMatch(var1x -> var1x.id == var3.blacklistCrystalId())
             : false;
       } else {
@@ -139,7 +139,7 @@ public final class CrystalChamsModule extends Module {
                   class_243 var11 = var5.method_30950(var1);
                   class_243 var12 = var11.method_1031(0.0, 1.2 + var9, 0.0);
                   int var13 = this.V.G("Original")
-                     ? ei.D(-3707905, this.C.getValue() / 100.0)
+                     ? AwtGeometrySupport329.D(-3707905, this.C.getValue() / 100.0)
                      : this.o((int)(var11.field_1352 * 7.0 + var11.field_1350 * 13.0));
                   var2.add(
                      new CrystalChamsModule.d(
@@ -158,39 +158,39 @@ public final class CrystalChamsModule extends Module {
       return !this.isEnabled() ? false : this.c != null && this.c.glow && !this.c.crystals.isEmpty();
    }
 
-   public void u(f1 var1, boolean var2) {
+   public void u(WorldEffectRenderer var1, boolean var2) {
       if (this.isEnabled()) {
          CrystalChamsModule.f var3 = this.c;
          if (var3 != null && (!var2 || var3.glow)) {
             for (CrystalChamsModule.d var5 : var3.crystals) {
                int var7;
-               st var8;
+               VectorGeometrySupport670 var8;
                label105: {
                   int var6 = var5.tint;
-                  var7 = ei.W(var6, ei.D(-1, (var6 >>> 24) / 255.0), 0.35);
-                  var8 = new st(var1, var5.center, new Quaternionf(), var3.scale, var2);
+                  var7 = AwtGeometrySupport329.W(var6, AwtGeometrySupport329.D(-1, (var6 >>> 24) / 255.0), 0.35);
+                  var8 = new VectorGeometrySupport670(var1, var5.center, new Quaternionf(), var3.scale, var2);
                   if (!var2 && var5.base) {
-                     st var9 = new st(var1, var5.foot, new Quaternionf(), 1.0, false);
+                     VectorGeometrySupport670 var9 = new VectorGeometrySupport670(var1, var5.foot, new Quaternionf(), 1.0, false);
                      var9.p(0.0, 0.125, 0.0, 0.375, 0.125, 0.375, -14278098);
                      var9.h(0.27, 0.012, new Quaternionf(), var6);
                   }
 
-                  st var15;
+                  VectorGeometrySupport670 var15;
                   int var16;
                   int var17;
                   switch (var3.model) {
                      case "Gem":
                         var8.F(0.13, 0.24, 0.07, -var5.angle * 1.7, var7);
                         if (!var2) {
-                           var8.F(0.36, 0.6, 0.22, var5.angle, ei.R(var6, 0.85));
+                           var8.F(0.36, 0.6, 0.22, var5.angle, AwtGeometrySupport329.R(var6, 0.85));
                         }
                         break label105;
                      case "Orb":
                         double var24 = 0.85 + 0.15 * Math.sin(var5.age * 0.25);
                         var8.c(0.0, 0.0, 0.0, 0.15 * var24, 0.15 * var24, 0.15 * var24, var7);
                         if (!var2) {
-                           var8.c(0.0, 0.0, 0.0, 0.42, 0.42, 0.42, ei.R(var6, 0.7));
-                           var8.h(0.48, 0.03, new Quaternionf().rotationY((float)var5.angle).rotateX(0.35F), ei.W(var6, -1459895, 0.4));
+                           var8.c(0.0, 0.0, 0.0, 0.42, 0.42, 0.42, AwtGeometrySupport329.R(var6, 0.7));
+                           var8.h(0.48, 0.03, new Quaternionf().rotationY((float)var5.angle).rotateX(0.35F), AwtGeometrySupport329.W(var6, -1459895, 0.4));
                         }
                         break label105;
                      default:
@@ -198,16 +198,16 @@ public final class CrystalChamsModule extends Module {
                         Quaternionf var12 = new Quaternionf().rotationY((float)var5.angle).rotateAxis((float) (Math.PI / 3), var11, 0.0F, var11);
                         Quaternionf var13 = new Quaternionf(var12)
                            .mul(new Quaternionf().setAngleAxis((float) (Math.PI / 3), var11, 0.0F, var11).rotateY((float)var5.angle * 1.4F));
-                        st var14 = new st(var1, var5.center, var13, var3.scale, var2);
+                        VectorGeometrySupport670 var14 = new VectorGeometrySupport670(var1, var5.center, var13, var3.scale, var2);
                         var14.p(0.0, 0.0, 0.0, 0.126, 0.126, 0.126, var7);
                         if (var2) {
                            break label105;
                         }
 
-                        var14.p(0.0, 0.0, 0.0, 0.225, 0.225, 0.225, ei.R(var6, 0.55));
-                        var15 = new st(var1, var5.center, var12, var3.scale, false);
-                        var15.p(0.0, 0.0, 0.0, 0.3, 0.3, 0.3, ei.R(var6, 0.5));
-                        var16 = ei.W(var6, -1459895, 0.55);
+                        var14.p(0.0, 0.0, 0.0, 0.225, 0.225, 0.225, AwtGeometrySupport329.R(var6, 0.55));
+                        var15 = new VectorGeometrySupport670(var1, var5.center, var12, var3.scale, false);
+                        var15.p(0.0, 0.0, 0.0, 0.3, 0.3, 0.3, AwtGeometrySupport329.R(var6, 0.5));
+                        var16 = AwtGeometrySupport329.W(var6, -1459895, 0.55);
                         var17 = 0;
                   }
 
@@ -233,7 +233,7 @@ public final class CrystalChamsModule extends Module {
                         0.62 + var23 * 0.1,
                         0.008,
                         new Quaternionf().rotationY((float)(var5.angle * (var23 == 0 ? 1.6 : -1.2) + var23)).rotateX(0.5F + var23 * 0.6F),
-                        ei.R(var7, 0.9)
+                        AwtGeometrySupport329.R(var7, 0.9)
                      );
                   }
                }

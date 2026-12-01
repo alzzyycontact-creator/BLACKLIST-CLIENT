@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.bt;
-import com.blacklistclient.q8;
+import com.blacklistclient.MinecraftClientSupport267;
+import com.blacklistclient.ClientLog;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.class_10799;
@@ -11,7 +11,7 @@ import net.minecraft.class_12079.class_12081;
 
 public final class CapesModule extends Module {
    private static CapesModule u;
-   private final li H = this.addSetting(new li("Cape", "Official cape to wear. Only your client shows it", "MineCon 2011", com.blacklistclient.l6.E()) {
+   private final ChoiceSetting H = this.addSetting(new ChoiceSetting("Cape", "Official cape to wear. Only your client shows it", "MineCon 2011", com.blacklistclient.ClientData526.E()) {
       @Override
       public boolean isSearchable() {
          return true;
@@ -19,17 +19,17 @@ public final class CapesModule extends Module {
 
       @Override
       public String getModeLabel(String var1) {
-         return com.blacklistclient.l6.s(var1);
+         return com.blacklistclient.ClientData526.s(var1);
       }
 
       @Override
       public int drawModeIcon(class_332 var1, String var2, int var3, int var4) {
-         com.blacklistclient.l6.t var5 = com.blacklistclient.l6.e(var2);
+         com.blacklistclient.ClientData526.t var5 = com.blacklistclient.ClientData526.e(var2);
          if (var5 == null) {
             return 0;
          }
 
-         class_12081 var6 = bt.e(var5);
+         class_12081 var6 = MinecraftClientSupport267.e(var5);
          if (var6 != null) {
             var1.method_25302(class_10799.field_56883, var6.comp_3627(), var3 + 4, var4, 1.0F, 1.0F, 10, 16, 10, 16, 64, 32);
          } else {
@@ -92,18 +92,18 @@ public final class CapesModule extends Module {
       this.V = null;
       this.i = 0L;
       this.m = "Original cape restored";
-      q8.G("Capes", "Disabled; original cape restored");
+      ClientLog.G("Capes", "Disabled; original cape restored");
    }
 
    private void R() {
       this.i = 0L;
       long var1 = ++this.N;
-      com.blacklistclient.l6.t var3 = com.blacklistclient.l6.e(this.H.getValue());
+      com.blacklistclient.ClientData526.t var3 = com.blacklistclient.ClientData526.e(this.H.getValue());
       if (var3 == null) {
          this.V = null;
          this.m = "Choose a cape";
       } else {
-         var var4 = bt.H(var3);
+         var var4 = MinecraftClientSupport267.H(var3);
          if (var4.isDone() && !var4.isCompletedExceptionally()) {
             this.V = (class_12081)var4.join();
             this.m = var3.label();
@@ -117,7 +117,7 @@ public final class CapesModule extends Module {
                   } else {
                      this.V = var4x;
                      this.m = var3.label();
-                     q8.G("Capes", "Wearing {}", var3.label());
+                     ClientLog.G("Capes", "Wearing {}", var3.label());
                   }
                }
             }, getMc());
@@ -128,8 +128,8 @@ public final class CapesModule extends Module {
    public class_8685 E(class_8685 var1) {
       if (this.isEnabled()) {
          if (var1 != null && this.isOperational()) {
-            com.blacklistclient.l6.t var2 = com.blacklistclient.l6.e(this.H.getValue());
-            class_12081 var3 = var2 == null ? null : bt.e(var2);
+            com.blacklistclient.ClientData526.t var2 = com.blacklistclient.ClientData526.e(this.H.getValue());
+            class_12081 var3 = var2 == null ? null : MinecraftClientSupport267.e(var2);
             return var3 == null ? var1 : new class_8685(var1.comp_1626(), var3, null, var1.comp_1629(), var1.comp_1630());
          } else {
             return var1;

@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import com.mojang.authlib.GameProfile;
 import java.util.Set;
 import java.util.UUID;
@@ -38,8 +38,8 @@ public final class FakePlayerModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.E);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.E);
    }
 
    public static void a(class_1297 var0) {
@@ -66,14 +66,14 @@ public final class FakePlayerModule extends Module {
       var3.method_53875(var4);
       this.H = var4;
       this.C = 0;
-      q8.v("FakePlayer", "Spawned at {} {} {}", var2.method_23317(), var2.method_23318(), var2.method_23321());
+      ClientLog.v("FakePlayer", "Spawned at {} {} {}", var2.method_23317(), var2.method_23318(), var2.method_23321());
    }
 
    @Override
    public void onDisable() {
       if (this.H != null) {
          this.H.method_31472();
-         q8.v("FakePlayer", "Removed");
+         ClientLog.v("FakePlayer", "Removed");
       }
 
       this.H = null;
@@ -175,6 +175,6 @@ public final class FakePlayerModule extends Module {
       this.H.method_6033(4.0F);
       this.H.method_6073(12.0F);
       this.C = 1400;
-      q8.v("FakePlayer", "Totem popped");
+      ClientLog.v("FakePlayer", "Totem popped");
    }
 }

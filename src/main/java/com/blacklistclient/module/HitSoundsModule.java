@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.bd;
-import com.blacklistclient.q8;
+import com.blacklistclient.VectorGeometrySupport254;
+import com.blacklistclient.ClientLog;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -50,9 +50,9 @@ public final class HitSoundsModule extends Module {
       "Rust Headshot"
    };
    private static final String H = "Impact";
-   private final li a = this.addSetting(s("Sound", "Choose the hit sound", "Attack Crit", p(false)));
-   private final lo I = this.addSetting(
-      new lo(
+   private final ChoiceSetting a = this.addSetting(s("Sound", "Choose the hit sound", "Attack Crit", p(false)));
+   private final NumericSetting I = this.addSetting(
+      new NumericSetting(
          "Volume",
          "Custom hit sound loudness; 0% is silent, 100% is original volume, 200% boosts playback. Players and Master sliders also apply",
          1.0,
@@ -76,10 +76,10 @@ public final class HitSoundsModule extends Module {
          }
       }
    );
-   private final lo e = this.addSetting(new lo("Pitch", "1 is the original sound; lower is deeper and higher is brighter", 1.0, 0.5, 2.0, 0.05));
-   private final l3 w = this.addSetting(new l3("Mob Sounds", "Also play hit sounds for mobs and other non-player entities", true));
-   private final l3 A = this.addSetting(
-      new l3("Mute normal hit sounds", "Mute vanilla attack impacts, critical hits and sweeps locally; other sounds stay audible", true)
+   private final NumericSetting e = this.addSetting(new NumericSetting("Pitch", "1 is the original sound; lower is deeper and higher is brighter", 1.0, 0.5, 2.0, 0.05));
+   private final BooleanSetting w = this.addSetting(new BooleanSetting("Mob Sounds", "Also play hit sounds for mobs and other non-player entities", true));
+   private final BooleanSetting A = this.addSetting(
+      new BooleanSetting("Mute normal hit sounds", "Mute vanilla attack impacts, critical hits and sweeps locally; other sounds stay audible", true)
    );
    private static final Set<class_2960> l = Set.of(
       class_2960.method_60656("entity.player.attack.strong"),
@@ -89,11 +89,11 @@ public final class HitSoundsModule extends Module {
       class_2960.method_60656("entity.player.attack.knockback"),
       class_2960.method_60656("entity.player.attack.nodamage")
    );
-   private final lo W = this.addSetting(new lo("Pitch Random", "Random pitch variation around the chosen pitch", 0.0, 0.0, 1.0, 0.05));
-   private final l3 d = this.addSetting(new l3("Only Players", "Play feedback only for player targets", false));
-   private final l3 o = this.addSetting(new l3("Only Crit", "Play feedback only for critical attacks", false));
-   private final l3 K = this.addSetting(new l3("Random Sound", "Choose a random sound on each hit", false));
-   private final li B = this.addSetting(s("Second Sound", "Layer an additional hit sound", "None", p(true)));
+   private final NumericSetting W = this.addSetting(new NumericSetting("Pitch Random", "Random pitch variation around the chosen pitch", 0.0, 0.0, 1.0, 0.05));
+   private final BooleanSetting d = this.addSetting(new BooleanSetting("Only Players", "Play feedback only for player targets", false));
+   private final BooleanSetting o = this.addSetting(new BooleanSetting("Only Crit", "Play feedback only for critical attacks", false));
+   private final BooleanSetting K = this.addSetting(new BooleanSetting("Random Sound", "Choose a random sound on each hit", false));
+   private final ChoiceSetting B = this.addSetting(s("Second Sound", "Layer an additional hit sound", "None", p(true)));
    private class_1109 Q;
    private long L;
    private class_1109 U;
@@ -114,8 +114,8 @@ public final class HitSoundsModule extends Module {
       return var1.toArray(String[]::new);
    }
 
-   private static li s(String var0, String var1, String var2, String[] var3) {
-      return new li(var0, var1, var2, var3) {
+   private static ChoiceSetting s(String var0, String var1, String var2, String[] var3) {
+      return new ChoiceSetting(var0, var1, var2, var3) {
          @Override
          public boolean acceptsValue(String var1) {
             return "Impact".equals(var1) || super.acceptsValue(var1);
@@ -133,19 +133,19 @@ public final class HitSoundsModule extends Module {
       F = this;
       this.w.O(() -> !this.d.getValue());
       this.a.O(() -> !this.K.getValue());
-      this.A.a(var0 -> q8.G("HitSounds", "Vanilla attack sounds muted: {}", var0));
-      this.a.a(var0 -> q8.G("HitSounds", "Sound selected: {}", var0));
+      this.A.a(var0 -> ClientLog.G("HitSounds", "Vanilla attack sounds muted: {}", var0));
+      this.a.a(var0 -> ClientLog.G("HitSounds", "Sound selected: {}", var0));
    }
 
    public static HitSoundsModule B() {
       return F;
    }
 
-   public List<lb<?>> S() {
+   public List<Setting<?>> S() {
       return List.of(this.I, this.a, this.e, this.W, this.K, this.B);
    }
 
-   public List<lb<?>> Y() {
+   public List<Setting<?>> Y() {
       return List.of(this.d, this.o, this.A, this.w);
    }
 
@@ -208,7 +208,7 @@ public final class HitSoundsModule extends Module {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.isInGame() && var1 != null && var1 != this.getPlayer() && var1.method_5805() && !var1.method_31481()) {
             if (!this.d.getValue() && this.w.getValue() || var1 instanceof class_1657) {
-               if (!this.o.getValue() || bd.a(this.getPlayer(), var1)) {
+               if (!this.o.getValue() || VectorGeometrySupport254.a(this.getPlayer(), var1)) {
                   class_310 var2 = getMc();
                   this.h();
                   int var3 = var2.field_1724.field_6012;
@@ -221,7 +221,7 @@ public final class HitSoundsModule extends Module {
                         try {
                            this.d(false);
                         } catch (RuntimeException var5) {
-                           q8.u("HitSounds", "Local sound playback failed; disabling Hit Sounds", var5);
+                           ClientLog.u("HitSounds", "Local sound playback failed; disabling Hit Sounds", var5);
                            this.setEnabled(false);
                         }
                      }
@@ -239,7 +239,7 @@ public final class HitSoundsModule extends Module {
             this.h();
             this.d(true);
          } catch (RuntimeException var3) {
-            q8.u("HitSounds", "Sound preview failed; reload resources and retry", var3);
+            ClientLog.u("HitSounds", "Sound preview failed; reload resources and retry", var3);
          }
       }
    }
@@ -286,7 +286,7 @@ public final class HitSoundsModule extends Module {
          + ", resolved pitch="
          + (var5 == null ? 0.0F : this.U.method_4782());
       if (var1) {
-         q8.G("HitSounds", var6);
+         ClientLog.G("HitSounds", var6);
       } else {
          this.C(var6);
       }
@@ -295,7 +295,7 @@ public final class HitSoundsModule extends Module {
    private void C(String var1) {
       if (!this.k) {
          this.k = true;
-         q8.G("HitSounds", var1);
+         ClientLog.G("HitSounds", var1);
       }
    }
 
@@ -303,7 +303,7 @@ public final class HitSoundsModule extends Module {
    public void onEnable() {
       this.r();
       this.k = false;
-      q8.G("HitSounds", "Local attack feedback enabled: sound={}, reference sample gain, paired local voices, Minecraft Players volume", this.a.getValue());
+      ClientLog.G("HitSounds", "Local attack feedback enabled: sound={}, reference sample gain, paired local voices, Minecraft Players volume", this.a.getValue());
    }
 
    @Override

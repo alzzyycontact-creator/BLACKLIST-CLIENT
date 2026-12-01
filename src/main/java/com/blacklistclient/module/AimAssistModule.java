@@ -1,11 +1,11 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.iw;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.w4;
-import com.blacklistclient.wp;
+import com.blacklistclient.VectorGeometrySupport476;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.ClientSupport756;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -27,39 +27,39 @@ import net.minecraft.class_3959.class_3960;
 
 public final class AimAssistModule extends Module {
    private static AimAssistModule J;
-   private final lo z = this.addSetting(new lo("Anubis Range", "Maximum eye-to-hitbox acquisition distance", 4.0, 3.0, 6.0, 0.1) {
+   private final NumericSetting z = this.addSetting(new NumericSetting("Anubis Range", "Maximum eye-to-hitbox acquisition distance", 4.0, 3.0, 6.0, 0.1) {
       @Override
       public String getDisplayName() {
          return "Range";
       }
    });
-   private final lo T = this.addSetting(new lo("Anubis FOV", "Total acquisition width around the crosshair", 60.0, 10.0, 180.0, 5.0) {
+   private final NumericSetting T = this.addSetting(new NumericSetting("Anubis FOV", "Total acquisition width around the crosshair", 60.0, 10.0, 180.0, 5.0) {
       @Override
       public String getDisplayName() {
          return "FOV";
       }
    });
-   private final lo Q = this.addSetting(
-      new lo("Anubis Speed", "Maximum correction in degrees per second, varied slightly for each target", 60.0, 10.0, 180.0, 5.0) {
+   private final NumericSetting Q = this.addSetting(
+      new NumericSetting("Anubis Speed", "Maximum correction in degrees per second, varied slightly for each target", 60.0, 10.0, 180.0, 5.0) {
          @Override
          public String getDisplayName() {
             return "Speed";
          }
       }
    );
-   private final l3 k = this.addSetting(new l3("Anubis Weapons Only", "Require a sword, axe, spear, mace or trident", true) {
+   private final BooleanSetting k = this.addSetting(new BooleanSetting("Anubis Weapons Only", "Require a sword, axe, spear, mace or trident", true) {
       @Override
       public String getDisplayName() {
          return "Weapons Only";
       }
    });
-   private final l3 V = this.addSetting(new l3("Anubis Vertical", "Also ease pitch toward the target's core", true) {
+   private final BooleanSetting V = this.addSetting(new BooleanSetting("Anubis Vertical", "Also ease pitch toward the target's core", true) {
       @Override
       public String getDisplayName() {
          return "Vertical";
       }
    });
-   private final iw.c q = new iw.c();
+   private final VectorGeometrySupport476.c q = new VectorGeometrySupport476.c();
    private class_1657 Z;
    private class_1657 Y;
    private long v;
@@ -73,7 +73,7 @@ public final class AimAssistModule extends Module {
       super("Aim Assist", "Smooth visible aim correction while you actively aim", Category.COMBAT, -1);
       J = this;
 
-      for (lb var2 : this.getSettings()) {
+      for (Setting var2 : this.getSettings()) {
          var2.a(var1 -> this.y("Settings changed"));
       }
 
@@ -81,14 +81,14 @@ public final class AimAssistModule extends Module {
    }
 
    private void z() {
-      for (lb var2 : List.of(
-         new l3("Require Attack", "Retired profile value", true),
-         new l3("Weapons Only", "Retired profile value", true),
-         new l3("Players Only", "Retired profile value", true),
-         new l3("Vertical Assistance", "Retired profile value", false),
-         new lo("Range", "Retired profile value", 3.0, 0.5, 6.0, 0.25),
-         new lo("Aim Cone", "Retired profile value", 60.0, 10.0, 180.0, 5.0),
-         new lo("Correction Speed", "Retired profile value", 60.0, 5.0, 180.0, 5.0)
+      for (Setting var2 : List.of(
+         new BooleanSetting("Require Attack", "Retired profile value", true),
+         new BooleanSetting("Weapons Only", "Retired profile value", true),
+         new BooleanSetting("Players Only", "Retired profile value", true),
+         new BooleanSetting("Vertical Assistance", "Retired profile value", false),
+         new NumericSetting("Range", "Retired profile value", 3.0, 0.5, 6.0, 0.25),
+         new NumericSetting("Aim Cone", "Retired profile value", 60.0, 10.0, 180.0, 5.0),
+         new NumericSetting("Correction Speed", "Retired profile value", 60.0, 5.0, 180.0, 5.0)
       )) {
          this.addSetting(var2).O(() -> false);
       }
@@ -109,7 +109,7 @@ public final class AimAssistModule extends Module {
       }
 
       if (var1.method_1569() && var1.field_1729.method_1613()) {
-         if (var1.method_1560() != var1.field_1724 || wp.o$aswp_z() != wp.z.D || t9.I()) {
+         if (var1.method_1560() != var1.field_1724 || VectorGeometrySupport776.o$aswp_z() != VectorGeometrySupport776.z.D || VectorGeometrySupport685.I()) {
             return "Paused: rotation owned";
          } else if (var1.field_1724.method_6115() || var1.field_1690.field_1904.method_1434()) {
             return "Paused: using an item";
@@ -146,7 +146,7 @@ public final class AimAssistModule extends Module {
       }
    }
 
-   public static iw.u Q(class_746 var0, double var1, double var3, double var5) {
+   public static VectorGeometrySupport476.u Q(class_746 var0, double var1, double var3, double var5) {
       if (J != null && J.isEnabled()) {
          AimAssistModule var7 = J;
          if (var7 != null && var7.isRuntimeActive()) {
@@ -154,19 +154,19 @@ public final class AimAssistModule extends Module {
                return var7.t(var0, var1, var3, var5);
             } catch (RuntimeException var9) {
                var7.y("Paused: aim correction failed");
-               q8.u("AimAssist", "Mouse correction failed; disabling and retaining native input", var9);
+               ClientLog.u("AimAssist", "Mouse correction failed; disabling and retaining native input", var9);
                var7.disable();
-               return iw.u.STILL;
+               return VectorGeometrySupport476.u.STILL;
             }
          } else {
-            return iw.u.STILL;
+            return VectorGeometrySupport476.u.STILL;
          }
       } else {
-         return iw.u.STILL;
+         return VectorGeometrySupport476.u.STILL;
       }
    }
 
-   private iw.u t(class_746 var1, double var2, double var4, double var6) {
+   private VectorGeometrySupport476.u t(class_746 var1, double var2, double var4, double var6) {
       String var8 = this.t$asString();
       if (var8 == null && var1 == mc.field_1724) {
          this.F(var1);
@@ -175,17 +175,17 @@ public final class AimAssistModule extends Module {
          if (var11 == 0) {
             this.q.u();
             this.P("Waiting for mouse movement");
-            return iw.u.STILL;
+            return VectorGeometrySupport476.u.STILL;
          }
 
-         float[] var12 = iw.Q(var1.method_36454(), var1.method_36455(), var2, var4);
+         float[] var12 = VectorGeometrySupport476.Q(var1.method_36454(), var1.method_36455(), var2, var4);
          class_243 var13 = class_243.method_1030(var12[1], var12[0]);
          this.R(this.l(var1, var9, var12[0], var12[1], var13));
-         float[] var14 = this.Z == null ? null : iw.x(var1.method_33571(), var13, iw.C(this.Z.method_5829()), this.z.getValue());
-         double var15 = var14 == null ? 0.0 : w4.X(var14[0] - var12[0]);
+         float[] var14 = this.Z == null ? null : VectorGeometrySupport476.x(var1.method_33571(), var13, VectorGeometrySupport476.C(this.Z.method_5829()), this.z.getValue());
+         double var15 = var14 == null ? 0.0 : ClientSupport756.X(var14[0] - var12[0]);
          double var17 = var14 == null ? 0.0 : var14[1] - var12[1];
-         double var19 = iw.M((Double)mc.field_1690.method_42495().method_41753(), mc.field_1690.method_31044().method_31034(), var1.method_31550());
-         iw.u var21 = this.q.Q(var2, var4, var15, var17, var14 != null, this.V.getValue(), var6, this.Q.getValue(), this.o, var19, var9);
+         double var19 = VectorGeometrySupport476.M((Double)mc.field_1690.method_42495().method_41753(), mc.field_1690.method_31044().method_31034(), var1.method_31550());
+         VectorGeometrySupport476.u var21 = this.q.Q(var2, var4, var15, var17, var14 != null, this.V.getValue(), var6, this.Q.getValue(), this.o, var19, var9);
          if (this.Z == null) {
             this.P("No eligible target");
          } else if (var14 == null) {
@@ -199,7 +199,7 @@ public final class AimAssistModule extends Module {
          return var21;
       } else {
          this.y(var8 == null ? "Waiting for input" : var8);
-         return iw.u.STILL;
+         return VectorGeometrySupport476.u.STILL;
       }
    }
 
@@ -216,35 +216,35 @@ public final class AimAssistModule extends Module {
    }
 
    private class_1657 l(class_746 var1, long var2, float var4, float var5, class_243 var6) {
-      ArrayList<iw.k<class_1657>> var7 = new ArrayList<>(2);
+      ArrayList<VectorGeometrySupport476.k<class_1657>> var7 = new ArrayList<>(2);
       long var8 = var2 - this.v;
       if (var8 >= 0L && var8 <= 1500L) {
-         iw.k var10 = this.e(this.Y, var4, var5, var6);
+         VectorGeometrySupport476.k var10 = this.e(this.Y, var4, var5, var6);
          if (var10 != null) {
             var7.add(var10);
          }
       }
 
-      iw.k var16 = this.e(this.Z, var4, var5, var6);
+      VectorGeometrySupport476.k var16 = this.e(this.Z, var4, var5, var6);
       if (var16 != null) {
          var7.add(var16);
       }
 
-      class_1657 var11 = iw.L(var7, this.Y, var8, this.Z, this.z.getValue(), this.T.getValue());
+      class_1657 var11 = VectorGeometrySupport476.L(var7, this.Y, var8, this.Z, this.z.getValue(), this.T.getValue());
       if (var11 != null) {
          return var11;
       }
 
-      ArrayList<iw.k<class_1657>> var12 = new ArrayList<>();
+      ArrayList<VectorGeometrySupport476.k<class_1657>> var12 = new ArrayList<>();
 
       for (class_1657 var14 : mc.field_1687.method_18467(class_1657.class, var1.method_5829().method_1014(this.z.getValue() + 0.5))) {
-         iw.k var15 = this.e(var14, var4, var5, var6);
+         VectorGeometrySupport476.k var15 = this.e(var14, var4, var5, var6);
          if (var15 != null) {
             var12.add(var15);
          }
       }
 
-      return iw.L(var12, this.Y, var2 - this.v, this.Z, this.z.getValue(), this.T.getValue());
+      return VectorGeometrySupport476.L(var12, this.Y, var2 - this.v, this.Z, this.z.getValue(), this.T.getValue());
    }
 
    private void R(class_1657 var1) {
@@ -255,7 +255,7 @@ public final class AimAssistModule extends Module {
       }
    }
 
-   private iw.k<class_1657> e(class_1657 var1, float var2, float var3, class_243 var4) {
+   private VectorGeometrySupport476.k<class_1657> e(class_1657 var1, float var2, float var3, class_243 var4) {
       if (var1 != null
          && var1 != mc.field_1724
          && var1.method_5805()
@@ -275,23 +275,23 @@ public final class AimAssistModule extends Module {
          }
 
          class_243 var7 = mc.field_1724.method_33571();
-         double var8 = var7.method_1022(iw.y(var7, var1.method_5829()));
+         double var8 = var7.method_1022(VectorGeometrySupport476.y(var7, var1.method_5829()));
          if (var8 > this.z.getValue() + 0.5) {
             return null;
          }
 
-         class_238 var10 = iw.C(var1.method_5829());
-         float[] var11 = iw.x(var7, var4, var10, this.z.getValue());
-         double var12 = iw.b(var2, var3, var11);
+         class_238 var10 = VectorGeometrySupport476.C(var1.method_5829());
+         float[] var11 = VectorGeometrySupport476.x(var7, var4, var10, this.z.getValue());
+         double var12 = VectorGeometrySupport476.b(var2, var3, var11);
          if (var12 > this.T.getValue() / 2.0 * 1.3) {
             return null;
          }
 
-         class_243 var14 = iw.t(var7, var4, var10, this.z.getValue());
+         class_243 var14 = VectorGeometrySupport476.t(var7, var4, var10, this.z.getValue());
          class_3965 var15 = mc.field_1687.method_17742(new class_3959(var7, var14, class_3960.field_17558, class_242.field_1348, mc.field_1724));
          return var15.method_17783() != class_240.field_1333 && var15.method_17784().method_1025(var7) < var14.method_1025(var7) - 0.001
             ? null
-            : new iw.k<>(var1, var8, var12);
+            : new VectorGeometrySupport476.k<>(var1, var8, var12);
       } else {
          return null;
       }
@@ -303,7 +303,7 @@ public final class AimAssistModule extends Module {
          long var2 = System.nanoTime() / 1000000L;
          if (var2 - this.R >= 1000L) {
             this.R = var2;
-            q8.v("AimAssist", "{}", var1);
+            ClientLog.v("AimAssist", "{}", var1);
          }
       }
    }
@@ -349,7 +349,7 @@ public final class AimAssistModule extends Module {
    @Override
    public void onEnable() {
       this.y("Waiting for input");
-      q8.v(
+      ClientLog.v(
          "AimAssist",
          "Aim assistance active; range={}, FOV={}, speed={}, weapons={}, vertical={}",
          this.z.getValue(),
@@ -368,8 +368,8 @@ public final class AimAssistModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 
    @Override

@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
+import com.blacklistclient.VectorGeometrySupport480;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1301;
@@ -12,15 +12,15 @@ import net.minecraft.class_746;
 
 public class SpeedModule extends Module {
    private static SpeedModule i;
-   private final lo G = this.addSetting(new lo("Speed", "Speed multiplier", 1.5, 1.0, 10.0, 0.1));
-   private final li V = this.addSetting(new li("Mode", "Speed method", "Vanilla", "Vanilla", "BHop", "Strafe", "LowHop", "Entity Collision"));
-   private final l3 o = this.addSetting(new l3("Auto Jump", "Jump automatically", true));
-   private final l3 e = this.addSetting(new l3("Only On Ground", "Only boost when grounded", false));
-   private final l3 g = this.addSetting(new l3("Damage Boost", "Speed after taking damage", false));
-   private final lo I = this.addSetting(new lo("Strafe", "Air strafe strength", 0.8, 0.1, 2.0, 0.1));
-   private final l3 O = this.addSetting(new l3("Smooth Accel", "Gradual speed increase", true));
-   private final lo Q = this.addSetting(new lo("Collision Boost", "Entity Collision only: horizontal boost per nearby entity", 0.02, 0.01, 0.06, 0.01));
-   private final lo y = this.addSetting(new lo("Collision Limit", "Entity Collision only: maximum entities contributing to the boost", 1.0, 1.0, 3.0, 1.0));
+   private final NumericSetting G = this.addSetting(new NumericSetting("Speed", "Speed multiplier", 1.5, 1.0, 10.0, 0.1));
+   private final ChoiceSetting V = this.addSetting(new ChoiceSetting("Mode", "Speed method", "Vanilla", "Vanilla", "BHop", "Strafe", "LowHop", "Entity Collision"));
+   private final BooleanSetting o = this.addSetting(new BooleanSetting("Auto Jump", "Jump automatically", true));
+   private final BooleanSetting e = this.addSetting(new BooleanSetting("Only On Ground", "Only boost when grounded", false));
+   private final BooleanSetting g = this.addSetting(new BooleanSetting("Damage Boost", "Speed after taking damage", false));
+   private final NumericSetting I = this.addSetting(new NumericSetting("Strafe", "Air strafe strength", 0.8, 0.1, 2.0, 0.1));
+   private final BooleanSetting O = this.addSetting(new BooleanSetting("Smooth Accel", "Gradual speed increase", true));
+   private final NumericSetting Q = this.addSetting(new NumericSetting("Collision Boost", "Entity Collision only: horizontal boost per nearby entity", 0.02, 0.01, 0.06, 0.01));
+   private final NumericSetting y = this.addSetting(new NumericSetting("Collision Limit", "Entity Collision only: maximum entities contributing to the boost", 1.0, 1.0, 3.0, 1.0));
    private double Z;
    private String M = "";
    private boolean R;
@@ -31,8 +31,8 @@ public class SpeedModule extends Module {
    private int t;
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    public SpeedModule() {
@@ -93,13 +93,13 @@ public class SpeedModule extends Module {
             this.j = this.V.getValue();
          }
 
-         if (com.blacklistclient.j.k()
+         if (com.blacklistclient.VectorGeometrySupport480.k()
             && !TargetStrafeModule.Y()
             && mc.field_1755 == null
             && !mc.field_1724.method_5799()
             && !mc.field_1724.method_5771()
             && !mc.field_1724.method_6101()) {
-            class_243 var2 = com.blacklistclient.j.i();
+            class_243 var2 = com.blacklistclient.VectorGeometrySupport480.i();
             boolean var3 = mc.field_1724.method_24828();
             if (this.V.G("Entity Collision")) {
                if (var1 == 0) {
@@ -158,7 +158,7 @@ public class SpeedModule extends Module {
                   class_243 var10 = var2.method_1021(this.Z);
                   class_243 var11 = new class_243(var9.field_1352, 0.0, var9.field_1350);
                   double var12 = (this.V.G("Strafe") && !var3 ? 0.04 * this.I.getValue() : 0.08) * D(this.G.getValue());
-                  var11 = com.blacklistclient.j.N(var11, var10, var12);
+                  var11 = com.blacklistclient.VectorGeometrySupport480.N(var11, var10, var12);
                   mc.field_1724.method_18800(var11.field_1352, var9.field_1351, var11.field_1350);
                   if (var3 && this.o.getValue() && !this.V.G("Vanilla") && var9.field_1351 <= 0.0) {
                      if (this.V.G("LowHop")) {

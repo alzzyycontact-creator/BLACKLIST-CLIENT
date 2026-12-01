@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.sq;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport668;
 import java.util.Set;
 import net.minecraft.class_10185;
 import net.minecraft.class_746;
@@ -31,10 +31,10 @@ public final class AutoSprintModule extends Module {
          AutoSprintModule var2 = w;
          if (var2 != null && var2.isRuntimeActive() && var0 != null) {
             try {
-               if (var0 != getMc().field_1724 || !j.k()) {
+               if (var0 != getMc().field_1724 || !VectorGeometrySupport480.k()) {
                   var2.O = "Movement unavailable";
                   return var1;
-               } else if (sq.U() != null) {
+               } else if (VectorGeometrySupport668.U() != null) {
                   var2.O = "Pause: AutoTunnel is steering";
                   return var1;
                } else if (AuraModule.N()) {
@@ -45,7 +45,7 @@ public final class AutoSprintModule extends Module {
                   return Y(var1);
                }
             } catch (RuntimeException var4) {
-               q8.u("AutoSprint", "Input assistance failed; disabling and keeping native input", var4);
+               ClientLog.u("AutoSprint", "Input assistance failed; disabling and keeping native input", var4);
                var2.disable();
                return var1;
             }
@@ -60,18 +60,18 @@ public final class AutoSprintModule extends Module {
    @Override
    public void onEnable() {
       this.O = "Waiting for movement";
-      q8.v("AutoSprint", "Enabled: holding sprint input, native sprint eligibility");
+      ClientLog.v("AutoSprint", "Enabled: holding sprint input, native sprint eligibility");
    }
 
    @Override
    public void onDisable() {
       this.O = "Waiting for movement";
-      q8.v("AutoSprint", "Disabled: sprint follows the physical key again");
+      ClientLog.v("AutoSprint", "Disabled: sprint follows the physical key again");
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 
    @Override

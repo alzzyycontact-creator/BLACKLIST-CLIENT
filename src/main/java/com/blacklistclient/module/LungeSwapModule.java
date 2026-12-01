@@ -1,16 +1,16 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q4aba1ac527aae1c6;
+import com.blacklist.obf.q4031f93fe72647cb.LivingEntityAccessor065;
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.bn;
-import com.blacklistclient.cr;
-import com.blacklistclient.fs;
-import com.blacklistclient.ga;
-import com.blacklistclient.q8;
-import com.blacklistclient.s5;
-import com.blacklistclient.th;
-import com.blacklistclient.uz;
-import com.blacklistclient.wp;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientState396;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport647;
+import com.blacklistclient.ClientState694;
+import com.blacklistclient.MinecraftClientSupport749;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
@@ -42,21 +42,21 @@ public final class LungeSwapModule extends Module {
    public static final int A = 10;
    public static final int R = 12;
    public static final double t = 0.4;
-   private final li o = this.addSetting(
-      new li("Mode", "Legit waits for full charges like vanilla; Blatant jabs as soon as the server accepts it", "Legit", "Legit", "Blatant")
+   private final ChoiceSetting o = this.addSetting(
+      new ChoiceSetting("Mode", "Legit waits for full charges like vanilla; Blatant jabs as soon as the server accepts it", "Legit", "Legit", "Blatant")
    );
-   private final lw v = this.addSetting(new lw("Activation Key", "Press to swap to your Lunge spear and jab; separate from the module toggle", 86));
-   private final l3 j = this.addSetting(new l3("Swap Back", "Return after the jab; Blatant always returns", true));
-   private final l3 F = this.addSetting(new l3("Swap Back To Slot", "Return to a fixed hotbar slot instead of your previous one", false));
-   private final lo a = this.addSetting(new lo("Swap Back Slot", "Hotbar slot to return to", 1.0, 1.0, 9.0, 1.0));
-   private final l3 k = this.addSetting(new l3("Hold To Lunge", "Keep jabbing while the activation key is held", false));
-   private final l3 f = this.addSetting(
-      new l3(
+   private final ClientSupport589 v = this.addSetting(new ClientSupport589("Activation Key", "Press to swap to your Lunge spear and jab; separate from the module toggle", 86));
+   private final BooleanSetting j = this.addSetting(new BooleanSetting("Swap Back", "Return after the jab; Blatant always returns", true));
+   private final BooleanSetting F = this.addSetting(new BooleanSetting("Swap Back To Slot", "Return to a fixed hotbar slot instead of your previous one", false));
+   private final NumericSetting a = this.addSetting(new NumericSetting("Swap Back Slot", "Hotbar slot to return to", 1.0, 1.0, 9.0, 1.0));
+   private final BooleanSetting k = this.addSetting(new BooleanSetting("Hold To Lunge", "Keep jabbing while the activation key is held", false));
+   private final BooleanSetting f = this.addSetting(
+      new BooleanSetting(
          "Charge After Swap", "On a server that resets charge on a swap, hold the spear until its own charge is ready. Off always jabs in the swap tick", true
       )
    );
-   private final li x = this.addSetting(
-      new li(
+   private final ChoiceSetting x = this.addSetting(
+      new ChoiceSetting(
          "Swap Rule",
          "How the server treats charge across a swap. Detect jabs in the swap tick and waits for the spear's charge on a server where that did not lunge",
          "Detect",
@@ -65,8 +65,8 @@ public final class LungeSwapModule extends Module {
          "Reset"
       )
    );
-   private final lo q = this.addSetting(
-      new lo(
+   private final NumericSetting q = this.addSetting(
+      new NumericSetting(
          "Jab Delay",
          "Fewest ticks from your press to the swap and jab; your held item keeps charging meanwhile. 0 jabs in the press tick",
          0.0,
@@ -75,13 +75,13 @@ public final class LungeSwapModule extends Module {
          1.0
       )
    );
-   private final lo Y = this.addSetting(new lo("Jab Delay Max", "Most ticks from your press to the swap and jab", 0.0, 0.0, 10.0, 1.0));
-   private final lo X = this.addSetting(
-      new lo("Swap Back Delay", "Fewest ticks after the jab before you return to your slot. 1 is the next tick", 1.0, 1.0, 20.0, 1.0)
+   private final NumericSetting Y = this.addSetting(new NumericSetting("Jab Delay Max", "Most ticks from your press to the swap and jab", 0.0, 0.0, 10.0, 1.0));
+   private final NumericSetting X = this.addSetting(
+      new NumericSetting("Swap Back Delay", "Fewest ticks after the jab before you return to your slot. 1 is the next tick", 1.0, 1.0, 20.0, 1.0)
    );
-   private final lo J = this.addSetting(new lo("Swap Back Delay Max", "Most ticks after the jab before you return to your slot", 1.0, 1.0, 20.0, 1.0));
-   private final lo Z = this.addSetting(new lo("Hold Interval", "Fewest extra ticks between lunges while Hold To Lunge is held", 0.0, 0.0, 40.0, 1.0));
-   private final lo c = this.addSetting(new lo("Hold Interval Max", "Most extra ticks between lunges while Hold To Lunge is held", 0.0, 0.0, 40.0, 1.0));
+   private final NumericSetting J = this.addSetting(new NumericSetting("Swap Back Delay Max", "Most ticks after the jab before you return to your slot", 1.0, 1.0, 20.0, 1.0));
+   private final NumericSetting Z = this.addSetting(new NumericSetting("Hold Interval", "Fewest extra ticks between lunges while Hold To Lunge is held", 0.0, 0.0, 40.0, 1.0));
+   private final NumericSetting c = this.addSetting(new NumericSetting("Hold Interval Max", "Most extra ticks between lunges while Hold To Lunge is held", 0.0, 0.0, 40.0, 1.0));
    private static final Map<String, Boolean> p = new HashMap<>();
    private LungeSwapModule.h P = LungeSwapModule.h.e;
    private boolean N;
@@ -95,7 +95,7 @@ public final class LungeSwapModule extends Module {
    private int m;
    private int K;
    private int i;
-   private th.j n = th.j.A;
+   private ClientState694.j n = ClientState694.j.A;
    private String u = "";
    private String Q = "";
    private float C;
@@ -145,14 +145,14 @@ public final class LungeSwapModule extends Module {
    }
 
    public static int v(boolean var0) {
-      return th.S(var0);
+      return ClientState694.S(var0);
    }
 
    public static int F(double var0, double var2, double var4) {
-      return ga.x((int)var0, (int)var2, var4);
+      return ClientState396.x((int)var0, (int)var2, var4);
    }
 
-   private int A(lo var1, lo var2) {
+   private int A(NumericSetting var1, NumericSetting var2) {
       return F(var1.getValue(), var2.getValue(), ThreadLocalRandom.current().nextDouble());
    }
 
@@ -161,22 +161,22 @@ public final class LungeSwapModule extends Module {
       return var0 && var4 == var5 && var6 >= 0 && var6 < 9 && var6 != var4 ? var6 : -1;
    }
 
-   public static th.j A(boolean var0, String var1, Boolean var2, boolean var3) {
+   public static ClientState694.j A(boolean var0, String var1, Boolean var2, boolean var3) {
       if (!var0 || "Kept".equals(var1)) {
-         return th.j.A;
+         return ClientState694.j.A;
       } else if ("Reset".equals(var1)) {
-         return th.j.E;
+         return ClientState694.j.E;
       } else if (var2 != null) {
-         return var2 ? th.j.E : th.j.A;
+         return var2 ? ClientState694.j.E : ClientState694.j.A;
       } else {
-         return var3 ? th.j.E : th.j.A;
+         return var3 ? ClientState694.j.E : ClientState694.j.A;
       }
    }
 
    public static void T(int var0) {
       if (I != null && I.isEnabled()) {
          LungeSwapModule var1 = I;
-         if (var1 != null && var1.isRuntimeActive() && s5.A(var0) && var0 == var1.v.getValue()) {
+         if (var1 != null && var1.isRuntimeActive() && ClientSupport647.A(var0) && var0 == var1.v.getValue()) {
             var1.N = true;
          }
       }
@@ -192,8 +192,8 @@ public final class LungeSwapModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -201,7 +201,7 @@ public final class LungeSwapModule extends Module {
       if (!this.isEnabled()) {
          return "";
       } else {
-         return this.P == LungeSwapModule.h.e && !this.L.isEmpty() ? s5.S(this.v.getValue()) + " also triggers " + this.L : this.s;
+         return this.P == LungeSwapModule.h.e && !this.L.isEmpty() ? ClientSupport647.S(this.v.getValue()) + " also triggers " + this.L : this.s;
       }
    }
 
@@ -213,7 +213,7 @@ public final class LungeSwapModule extends Module {
       this.s = "Ready";
       this.L = "";
       this.g = 0;
-      q8.G(
+      ClientLog.G(
          "LungeSwap",
          "Enabled; mode={}, activation key={}, hold={}, charge after swap={}, swap rule={}, jab delay {}-{}, swap back delay {}-{}, hold interval {}-{} ticks",
          this.o.getValue(),
@@ -244,7 +244,7 @@ public final class LungeSwapModule extends Module {
          && mc.field_1724.method_5805()
          && !mc.field_1724.method_7325()
          && mc.field_1755 == null
-         && (bn.q(mc) || wp.o$asboolean() && bn.x(mc, wp.z.u));
+         && (VectorGeometrySupport261.q(mc) || VectorGeometrySupport776.o$asboolean() && VectorGeometrySupport261.x(mc, VectorGeometrySupport776.z.u));
    }
 
    @Override
@@ -271,7 +271,7 @@ public final class LungeSwapModule extends Module {
          this.M(true);
          this.s = "Paused";
       } else {
-         boolean var2 = s5.m(mc.method_22683().method_4490(), this.v.getValue());
+         boolean var2 = ClientSupport647.m(mc.method_22683().method_4490(), this.v.getValue());
          boolean var6 = false;
          int var5 = this.M;
          if ((-Integer.signum(var5) >>> 31 ^ 1) == 0 && (!var2 || var1)) {
@@ -319,7 +319,7 @@ public final class LungeSwapModule extends Module {
                }
             }
 
-            if (this.P == LungeSwapModule.h.e && !s5.A(this.v.getValue())) {
+            if (this.P == LungeSwapModule.h.e && !ClientSupport647.A(this.v.getValue())) {
                this.s = "Set an Activation Key";
             }
          }
@@ -327,7 +327,7 @@ public final class LungeSwapModule extends Module {
    }
 
    public static String j(Module var0, int var1, Iterable<Module> var2) {
-      if (!s5.A(var1)) {
+      if (!ClientSupport647.A(var1)) {
          return "";
       }
 
@@ -341,8 +341,8 @@ public final class LungeSwapModule extends Module {
                return var4.getName();
             }
 
-            for (lb var6 : var4.getSettings()) {
-               if (var6 instanceof lw var7 && var7.getValue() == var1) {
+            for (Setting var6 : var4.getSettings()) {
+               if (var6 instanceof ClientSupport589 var7 && var7.getValue() == var1) {
                   return var4.getName();
                }
             }
@@ -357,10 +357,10 @@ public final class LungeSwapModule extends Module {
       int var2 = this.v.getValue();
       String var3 = var1 != null && var1.G() != null ? j(this, var2, var1.G().M()) : "";
       if (!var3.isEmpty() && !var3.equals(this.L)) {
-         q8.L(
+         ClientLog.L(
             "LungeSwap",
             "Activation Key {} is also bound to {}; one press triggers both, and a movement module such as Fly cancels the lunge. Rebind one of them",
-            s5.S(var2),
+            ClientSupport647.S(var2),
             var3
          );
       }
@@ -373,7 +373,7 @@ public final class LungeSwapModule extends Module {
       this.d = Math.max(this.d, var1.method_18798().method_37267());
       if (--this.T <= 0) {
          int var2 = this.d >= 0.4 ? 1 : 0;
-         q8.G(
+         ClientLog.G(
             "LungeSwap",
             "Jab result: peak horizontal speed {} blocks/tick, moved {} blocks in {} ticks ({})",
             String.format(Locale.ROOT, "%.3f", this.d),
@@ -386,9 +386,9 @@ public final class LungeSwapModule extends Module {
             Boolean var4 = p.get(var3);
             p.put(var3, var2 == 0);
             if (var2 == 0 && !Boolean.TRUE.equals(var4)) {
-               q8.G("LungeSwap", "A swap-tick jab did not lunge on {}; later presses there wait for the spear's own charge", var3);
+               ClientLog.G("LungeSwap", "A swap-tick jab did not lunge on {}; later presses there wait for the spear's own charge", var3);
             } else if (var2 != 0 && var4 == null) {
-               q8.G("LungeSwap", "{} keeps the charge across a swap; presses there jab in the swap tick", var3);
+               ClientLog.G("LungeSwap", "{} keeps the charge across a swap; presses there jab in the swap tick", var3);
             }
          }
       }
@@ -404,18 +404,18 @@ public final class LungeSwapModule extends Module {
       if (var2 != null) {
          this.s = var2;
          if (var1) {
-            q8.G("LungeSwap", "Press refused: {}", var2);
+            ClientLog.G("LungeSwap", "Press refused: {}", var2);
          }
       } else if (this.I() == null) {
          this.s = "No Lunge spear in hotbar";
          if (var1) {
-            q8.G("LungeSwap", "Press ignored: no Lunge spear in the hotbar");
+            ClientLog.G("LungeSwap", "Press ignored: no Lunge spear in the hotbar");
          }
       } else {
          this.y = mc.field_1724.method_31548().method_67532();
          this.u = mc.field_1724.method_6047().method_7964().getString();
          this.C = mc.field_1724.method_7261(0.0F);
-         this.n = A(this.f.getValue(), this.x.getValue(), p.get(this.S()), uz.l());
+         this.n = A(this.f.getValue(), this.x.getValue(), p.get(this.S()), MinecraftClientSupport749.l());
          this.b = this.O = 0;
          this.m = -1;
          this.Q = "";
@@ -426,13 +426,13 @@ public final class LungeSwapModule extends Module {
 
    private String T$asString() {
       class_746 var1 = mc.field_1724;
-      return th.P(var1.method_7344().method_7586(), var1.method_31549().field_7477, var1.method_5799(), var1.method_5765(), var1.method_6128());
+      return ClientState694.P(var1.method_7344().method_7586(), var1.method_31549().field_7477, var1.method_5799(), var1.method_5765(), var1.method_6128());
    }
 
-   private th.o I() {
+   private ClientState694.o I() {
       class_746 var1 = mc.field_1724;
       class_1799 var2 = var1.method_6047();
-      ArrayList<com.blacklistclient.th.b> var3 = new ArrayList<>();
+      ArrayList<com.blacklistclient.ClientState694.b> var3 = new ArrayList<>();
 
       for (int var4 = 0; var4 < 9; var4++) {
          int var5 = this.h(var4);
@@ -440,7 +440,7 @@ public final class LungeSwapModule extends Module {
             class_1799 var6 = var1.method_31548().method_5438(var4);
             if (var6.method_45435(this.e.method_45162())) {
                var3.add(
-                  new th.b(
+                  new ClientState694.b(
                      var4,
                      X(var1, var6),
                      (Float)var6.method_58695(class_9334.field_63635, 0.0F),
@@ -454,7 +454,7 @@ public final class LungeSwapModule extends Module {
          }
       }
 
-      return th.T(var3, var1.method_31548().method_67532(), this.n, ((q4aba1ac527aae1c6)var1).blacklistAttackStrengthTicker(), var1.method_7279(), this.f());
+      return ClientState694.T(var3, var1.method_31548().method_67532(), this.n, ((LivingEntityAccessor065)var1).blacklistAttackStrengthTicker(), var1.method_7279(), this.f());
    }
 
    private static float X(class_746 var0, class_1799 var1) {
@@ -502,14 +502,14 @@ public final class LungeSwapModule extends Module {
    }
 
    private void T$asvoid() {
-      th.o var1 = this.I();
+      ClientState694.o var1 = this.I();
       if (var1 == null) {
          this.o$asvoid();
          this.s = "No Lunge spear in hotbar";
       } else {
          if (this.m < 0) {
             this.m = var1.ticks();
-            q8.G(
+            ClientLog.G(
                "LungeSwap",
                "Press: {} rule, slot {} (Lunge {}) from slot {} ({}, charge {}); {}",
                this.n,
@@ -525,11 +525,11 @@ public final class LungeSwapModule extends Module {
          this.D = var1.slot();
          if (this.l > 0) {
             this.l--;
-            this.s = "Lunge in " + th.L(Math.max(this.l + 1, var1.ticks()));
+            this.s = "Lunge in " + ClientState694.L(Math.max(this.l + 1, var1.ticks()));
             this.B("Jab Delay");
          } else if (var1.ticks() > 0 && !var1.resets()) {
             this.b++;
-            this.s = "Lunge in " + th.L(var1.ticks());
+            this.s = "Lunge in " + ClientState694.L(var1.ticks());
             this.B("charge");
             if (this.b > this.m + 10 + 2) {
                this.h("the charge never passed");
@@ -544,18 +544,18 @@ public final class LungeSwapModule extends Module {
                }
             } else {
                this.s = "Lunging";
-               cr.y(this, this::N, () -> this.X() == null && this.P == LungeSwapModule.h.a);
+               BooleanControlSupport299.y(this, this::N, () -> this.X() == null && this.P == LungeSwapModule.h.a);
             }
          }
       }
    }
 
    private boolean w() {
-      if (!wp.o$asboolean()) {
+      if (!VectorGeometrySupport776.o$asboolean()) {
          return false;
       }
 
-      wp.B("a Lunge Swap jab");
+      VectorGeometrySupport776.B("a Lunge Swap jab");
       this.B("your look");
       this.s = "Lunging";
       return true;
@@ -564,11 +564,11 @@ public final class LungeSwapModule extends Module {
    private String X() {
       if (!this.isRuntimeActive() || !this.o$asboolean()) {
          return "the game";
-      } else if (!fs.o(this)) {
+      } else if (!MinecraftClientSupport376.o(this)) {
          return "the hotbar";
-      } else if (!bn.R(mc, mc.field_1724)) {
+      } else if (!VectorGeometrySupport261.R(mc, mc.field_1724)) {
          return "free hands";
-      } else if (this.A() && bn.v(mc) > 0) {
+      } else if (this.A() && VectorGeometrySupport261.v(mc) > 0) {
          return "the miss delay";
       } else if (this.T$asString() != null) {
          return "the Lunge conditions";
@@ -580,29 +580,29 @@ public final class LungeSwapModule extends Module {
    private void B(String var1) {
       if (!var1.equals(this.Q)) {
          this.Q = var1;
-         q8.G("LungeSwap", "Jab held by {}", var1);
+         ClientLog.G("LungeSwap", "Jab held by {}", var1);
       }
    }
 
    private void h(String var1) {
-      q8.G("LungeSwap", "Press lapsed after {} ticks, held by {}", this.b + this.O, var1);
+      ClientLog.G("LungeSwap", "Press lapsed after {} ticks, held by {}", this.b + this.O, var1);
       this.M(true);
       this.s = "Lunge blocked by " + var1;
    }
 
    private void N() {
-      th.o var1 = this.I();
+      ClientState694.o var1 = this.I();
       if (this.P == LungeSwapModule.h.a && var1 != null && (var1.ticks() <= 0 || var1.resets()) && this.X() == null) {
          class_746 var2 = mc.field_1724;
          this.D = var1.slot();
          boolean var3 = var1.swap();
          if (var1.resets()) {
-            this.i = th.U(this.x(this.D), false, this.n, 0, 0.0F, this.f());
+            this.i = ClientState694.U(this.x(this.D), false, this.n, 0, 0.0F, this.f());
             var2.method_31548().method_61496(this.D);
             this.P = LungeSwapModule.h.B;
             this.K = 0;
-            this.s = "Charging spear " + th.L(this.i);
-            q8.G("LungeSwap", "Selected spear slot {}; the server restarts its charge, so the jab waits {} ticks", this.D + 1, this.i);
+            this.s = "Charging spear " + ClientState694.L(this.i);
+            ClientLog.G("LungeSwap", "Selected spear slot {}; the server restarts its charge, so the jab waits {} ticks", this.D + 1, this.i);
          } else {
             this.E = (var3 && !class_1799.method_7984(var2.method_6047(), var2.method_31548().method_5438(this.D)));
             var2.method_31548().method_61496(this.D);
@@ -611,10 +611,10 @@ public final class LungeSwapModule extends Module {
       }
    }
 
-   private th.b x(int var1) {
+   private ClientState694.b x(int var1) {
       class_746 var2 = mc.field_1724;
       class_1799 var3 = var2.method_31548().method_5438(var1);
-      return new th.b(var1, X(var2, var3), (Float)var3.method_58695(class_9334.field_63635, 0.0F), this.h(var1), 0, false, false);
+      return new ClientState694.b(var1, X(var2, var3), (Float)var3.method_58695(class_9334.field_63635, 0.0F), this.h(var1), 0, false, false);
    }
 
    private void K() {
@@ -623,20 +623,20 @@ public final class LungeSwapModule extends Module {
       if (var1.method_31548().method_67532() == this.D && this.A(this.D)) {
          int var2 = this.i - this.K;
          if (var2 > 0) {
-            this.s = "Charging spear " + th.L(var2);
+            this.s = "Charging spear " + ClientState694.L(var2);
          } else if (!this.w()) {
             String var3 = this.X();
             if (var3 != null) {
                this.B(var3);
                this.s = "Waiting for " + var3;
                if (++this.O > 10) {
-                  q8.G("LungeSwap", "Charged jab lapsed, held by {}", var3);
-                  cr.p(this);
+                  ClientLog.G("LungeSwap", "Charged jab lapsed, held by {}", var3);
+                  BooleanControlSupport299.p(this);
                   this.R();
                   this.s = "Lunge blocked by " + var3;
                }
             } else {
-               cr.y(this, () -> {
+               BooleanControlSupport299.y(this, () -> {
                   if (this.P == LungeSwapModule.h.B && this.X() == null) {
                      this.p(true);
                   }
@@ -644,8 +644,8 @@ public final class LungeSwapModule extends Module {
             }
          }
       } else {
-         q8.G("LungeSwap", "Charge interrupted after {} ticks: slot {} selected", this.K, var1.method_31548().method_67532() + 1);
-         cr.p(this);
+         ClientLog.G("LungeSwap", "Charge interrupted after {} ticks: slot {} selected", this.K, var1.method_31548().method_67532() + 1);
+         BooleanControlSupport299.p(this);
          this.o$asvoid();
          this.s = "Swap interrupted";
       }
@@ -670,7 +670,7 @@ public final class LungeSwapModule extends Module {
       int var5 = this.b + this.O + this.K;
       this.P = LungeSwapModule.h.X;
       this.r = this.A(this.X, this.J);
-      q8.G(
+      ClientLog.G(
          "LungeSwap",
          "{}: {} {} rule, slot {} ({}, charge {}) to spear slot {} (Lunge {}) {} ticks after the press{}; food {}, ground {}, sprint {}",
          this.s,
@@ -688,7 +688,7 @@ public final class LungeSwapModule extends Module {
          var2.method_5624()
       );
       if (this.r > 1) {
-         q8.G("LungeSwap", "Swap back in {} ticks", this.r);
+         ClientLog.G("LungeSwap", "Swap back in {} ticks", this.r);
       }
    }
 
@@ -705,9 +705,9 @@ public final class LungeSwapModule extends Module {
    }
 
    private void M(boolean var1) {
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       if (this.P != LungeSwapModule.h.e) {
-         q8.G("LungeSwap", "Cancelled at {}; restore={}, status {}", this.P, var1, this.s);
+         ClientLog.G("LungeSwap", "Cancelled at {}; restore={}, status {}", this.P, var1, this.s);
       }
 
       if (!var1 || this.P != LungeSwapModule.h.X && this.P != LungeSwapModule.h.B) {

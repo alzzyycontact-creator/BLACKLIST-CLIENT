@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.bn;
-import com.blacklistclient.q8;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.ClientLog;
 import java.util.BitSet;
 import net.minecraft.class_10185;
 import net.minecraft.class_1707;
@@ -12,7 +12,7 @@ import net.minecraft.class_1799;
 public class ChestStealerModule extends Module {
    private static final int y = 2;
    private static final int O = Integer.MAX_VALUE;
-   private final lo x = this.addSetting(new lo("Delay", "Ticks between items", 2.0, 0.0, 10.0, 1.0));
+   private final NumericSetting x = this.addSetting(new NumericSetting("Delay", "Ticks between items", 2.0, 0.0, 10.0, 1.0));
    private int z;
    private int b;
    private int I = Integer.MAX_VALUE;
@@ -35,7 +35,7 @@ public class ChestStealerModule extends Module {
 
    private void i() {
       if (this.i > 0) {
-         q8.G("ChestStealer", "Chest finished: {} clicks, {} server corrections", this.i, this.d);
+         ClientLog.G("ChestStealer", "Chest finished: {} clicks, {} server corrections", this.i, this.d);
       }
 
       this.z = 0;
@@ -60,7 +60,7 @@ public class ChestStealerModule extends Module {
       if (this.V(var1) && this.I <= var2) {
          this.z = Math.max(this.z, var2 + 1);
          this.d++;
-         q8.v("ChestStealer", "Server corrected the menu; pausing {} ticks", this.z);
+         ClientLog.v("ChestStealer", "Server corrected the menu; pausing {} ticks", this.z);
       }
    }
 
@@ -117,7 +117,7 @@ public class ChestStealerModule extends Module {
       } else if (AutoSellModule.c(var1)) {
          this.i();
       } else {
-         int var16 = bn.Z(mc.field_1724);
+         int var16 = VectorGeometrySupport261.Z(mc.field_1724);
          if (this.I != Integer.MAX_VALUE) {
             byte var11 = 1;
             int var10 = this.I;
@@ -136,7 +136,7 @@ public class ChestStealerModule extends Module {
             if (this.J()) {
                if (!this.P) {
                   this.P = true;
-                  q8.v("ChestStealer", "Waiting for the player to stop moving");
+                  ClientLog.v("ChestStealer", "Waiting for the player to stop moving");
                }
             } else {
                this.P = false;
@@ -171,7 +171,7 @@ public class ChestStealerModule extends Module {
                   this.i();
                } else if (!this.D) {
                   this.D = true;
-                  q8.v("ChestStealer", "Waiting for inventory capacity or container update");
+                  ClientLog.v("ChestStealer", "Waiting for inventory capacity or container update");
                }
             }
          }

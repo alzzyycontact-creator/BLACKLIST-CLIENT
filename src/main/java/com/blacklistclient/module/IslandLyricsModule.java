@@ -1,14 +1,14 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.gl;
-import com.blacklistclient.h0;
-import com.blacklistclient.q8;
+import com.blacklistclient.GuiDrawingSupport406;
+import com.blacklistclient.AsyncTaskSupport421;
+import com.blacklistclient.ClientLog;
 import net.minecraft.class_332;
 
 public final class IslandLyricsModule extends Module {
    private static IslandLyricsModule X;
-   private final gl k = new gl();
-   private h0 w;
+   private final GuiDrawingSupport406 k = new GuiDrawingSupport406();
+   private AsyncTaskSupport421 w;
 
    public IslandLyricsModule() {
       super(
@@ -40,19 +40,19 @@ public final class IslandLyricsModule extends Module {
    @Override
    public void onEnable() {
       this.e();
-      this.w = h0.C(this);
-      q8.G("IslandLyrics", "Island Lyrics enabled; whole cue lines in the HUD element, shared Spotify worker");
+      this.w = AsyncTaskSupport421.C(this);
+      ClientLog.G("IslandLyrics", "Island Lyrics enabled; whole cue lines in the HUD element, shared Spotify worker");
    }
 
    @Override
    public void onDisable() {
       this.e();
-      q8.v("IslandLyrics", "Released the shared Spotify worker and reset the pill");
+      ClientLog.v("IslandLyrics", "Released the shared Spotify worker and reset the pill");
    }
 
    private void e() {
       if (this.w != null) {
-         h0.w(this);
+         AsyncTaskSupport421.w(this);
          this.w = null;
       }
 

@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.l2;
-import com.blacklistclient.q8;
-import com.blacklistclient.sj;
-import com.blacklistclient.wt;
+import com.blacklistclient.BooleanControlSupport522;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientData661;
+import com.blacklistclient.GuiDrawingSupport780;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.BitSet;
@@ -43,13 +43,13 @@ import net.minecraft.class_6606;
 
 public final class PrimeChunkFinderModule extends Module {
    private static PrimeChunkFinderModule J;
-   private final lo v = this.addSetting(new lo("Scan Radius", "Loaded chunk radius", 8.0, 1.0, 12.0, 1.0));
-   private final l3 e = this.addSetting(new l3("Tracers", "Draw lines to detected chunks", true));
-   private final l3 f = this.addSetting(new l3("Labels", "Show the received activity signal", true));
-   private final l3 E = this.addSetting(new l3("Notifications", "Notify once per discovered chunk", true));
-   private final l3 X = this.addSetting(new l3("Chat Alerts", "Report discovery coordinates in local chat", true));
-   private final l2 L = new l2(var1 -> this.addSetting(var1));
-   private final sj N = new sj();
+   private final NumericSetting v = this.addSetting(new NumericSetting("Scan Radius", "Loaded chunk radius", 8.0, 1.0, 12.0, 1.0));
+   private final BooleanSetting e = this.addSetting(new BooleanSetting("Tracers", "Draw lines to detected chunks", true));
+   private final BooleanSetting f = this.addSetting(new BooleanSetting("Labels", "Show the received activity signal", true));
+   private final BooleanSetting E = this.addSetting(new BooleanSetting("Notifications", "Notify once per discovered chunk", true));
+   private final BooleanSetting X = this.addSetting(new BooleanSetting("Chat Alerts", "Report discovery coordinates in local chat", true));
+   private final BooleanControlSupport522 L = new BooleanControlSupport522(var1 -> this.addSetting(var1));
+   private final ClientData661 N = new ClientData661();
    private final LinkedHashMap<Long, String> P = new LinkedHashMap<>();
    private final Set<Long> D = new HashSet<>();
    private final LinkedHashMap<Long, Long> Z = new LinkedHashMap<>();
@@ -91,7 +91,7 @@ public final class PrimeChunkFinderModule extends Module {
       this.U = var1;
       this.u = 0L;
       this.g = -20L;
-      wt.T().w(this.getName());
+      GuiDrawingSupport780.T().w(this.getName());
       if (var1 != null && getMc().field_1724 != null) {
          class_1923 var2 = mc.field_1724.method_31476();
          int var3 = this.v.getValue().intValue();
@@ -116,12 +116,12 @@ public final class PrimeChunkFinderModule extends Module {
    @Override
    public void onEnable() {
       this.q(getMc().field_1687);
-      q8.G("BaseFinding", "Prime Chunk Finder active: received light/redstone changes below Y0, loaded radius {}, initial light is baseline", this.v.getValue());
+      ClientLog.G("BaseFinding", "Prime Chunk Finder active: received light/redstone changes below Y0, loaded radius {}, initial light is baseline", this.v.getValue());
    }
 
    @Override
    public void onDisable() {
-      q8.v("BaseFinding", "Prime Chunk Finder cleanup: {} light histories, {} findings", this.N.f(), this.P.size());
+      ClientLog.v("BaseFinding", "Prime Chunk Finder cleanup: {} light histories, {} findings", this.N.f(), this.P.size());
       this.q((class_638)null);
    }
 
@@ -149,7 +149,7 @@ public final class PrimeChunkFinderModule extends Module {
                try {
                   var5.N.m(var1, var2, var0.method_2935().method_12130().method_31929(), var3.method_38608(), var3.method_38609(), var3.method_38610(), var4);
                } catch (RuntimeException var7) {
-                  q8.O("BaseFinding", "Prime light capture failed; later received packets can recover", var7);
+                  ClientLog.O("BaseFinding", "Prime light capture failed; later received packets can recover", var7);
                }
             }
          }
@@ -215,7 +215,7 @@ public final class PrimeChunkFinderModule extends Module {
             this.l.remove(var5);
          }
 
-         q8.v("BaseFinding", "Prime discovery: chunk [{}, {}], {}", var1.method_10263() >> 4, var1.method_10260() >> 4, var2);
+         ClientLog.v("BaseFinding", "Prime discovery: chunk [{}, {}], {}", var1.method_10263() >> 4, var1.method_10260() >> 4, var2);
          if (this.E.getValue()) {
             this.l.add(var3);
          }
@@ -227,7 +227,7 @@ public final class PrimeChunkFinderModule extends Module {
       return var2 == null ? class_2246.field_10124.method_9564() : var2.method_8320(var1);
    }
 
-   private boolean H(sj.l var1) {
+   private boolean H(ClientData661.l var1) {
       int var2 = Math.max(var1.before(), var1.after());
       class_2338 var3 = var1.pos();
       int var4 = Math.max(5, 15 - var2);
@@ -331,7 +331,7 @@ public final class PrimeChunkFinderModule extends Module {
             }
          }
 
-         for (sj.l var19 : this.N.W(8)) {
+         for (ClientData661.l var19 : this.N.W(8)) {
             class_2338 var20 = var19.pos();
             long var22 = class_1923.method_8331(var20.method_10263() >> 4, var20.method_10260() >> 4);
             if (!this.g(var22) && !this.P.containsKey(var22) && this.E(var20.method_10263() >> 4, var20.method_10260() >> 4) && !this.H(var19)) {
@@ -352,7 +352,7 @@ public final class PrimeChunkFinderModule extends Module {
                byte var16 = 8;
                int var15 = var10002;
                String var24 = var21 + ": " + var10001 + ", " + (var15 + var16);
-               wt.T().U(this.getName(), var24, wt.s.R);
+               GuiDrawingSupport780.T().U(this.getName(), var24, GuiDrawingSupport780.s.R);
                if (this.X.getValue()) {
                   mc.method_44714().method_44736(class_2561.method_43470("(Prime Chunk Finder) " + var24), false);
                }

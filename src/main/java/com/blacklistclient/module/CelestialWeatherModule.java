@@ -1,12 +1,12 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.b0;
-import com.blacklistclient.b9;
-import com.blacklistclient.ez;
-import com.blacklistclient.f1;
-import com.blacklistclient.i3;
-import com.blacklistclient.js;
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientSupport244;
+import com.blacklistclient.ClientSupport249;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.WorldEffectRenderer;
+import com.blacklistclient.VectorGeometrySupport447;
+import com.blacklistclient.VectorGeometrySupport510;
+import com.blacklistclient.ClientLog;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_2338;
@@ -16,26 +16,26 @@ import net.minecraft.class_638;
 import net.minecraft.class_2874.class_12326;
 import net.minecraft.class_2902.class_2903;
 
-public final class CelestialWeatherModule extends Module implements com.blacklistclient.ll {
+public final class CelestialWeatherModule extends Module implements com.blacklistclient.MinecraftClientSupport542 {
    private static CelestialWeatherModule L;
-   public final li O = this.addSetting(
-      new li("Style", "Local celestial atmosphere", "Meteor Shower", "Meteor Shower", "Stardust", "Astral Rain", "Glowing Snow")
+   public final ChoiceSetting O = this.addSetting(
+      new ChoiceSetting("Style", "Local celestial atmosphere", "Meteor Shower", "Meteor Shower", "Stardust", "Astral Rain", "Glowing Snow")
    );
-   public final lo l = this.g("Density", "Emission strength within the weather budget", 1.0, 0.1, 4.0, 0.1);
-   public final lo d = this.g("Speed", "Flight and floating motion", 1.0, 0.0, 3.0, 0.1);
-   public final lo B = this.g("Size", "Meteor cores, dust, droplets and snowflakes", 1.0, 0.4, 2.5, 0.1);
-   public final l3 o = this.addSetting(new l3("Theme Colors", "Use the current theme palette", true));
-   public final l0 s = this.addSetting(new l0("Color", "Celestial cores and dust", -2561281));
-   public final l0 G = this.addSetting(new l0("Secondary Color", "Celestial tails and contact glow", -6059009));
-   public final l3 z = this.addSetting(new l3("Bloom", "Use shared world glow", true));
-   public final lo C = this.g("Radius", "World-space emission region in blocks", 28.0, 8.0, 48.0, 1.0);
-   public final lo h = this.g("Wind Strength", "Coherent horizontal drift", 0.8, 0.0, 6.0, 0.1);
-   public final l3 j = this.addSetting(new l3("Surface Impacts", "Selected nearby flights contact actual block surfaces", true));
-   public final lo N = this.g("Render Distance", "Fade celestial weather beyond this distance", 80.0, 24.0, 128.0, 4.0);
-   public final li R = this.addSetting(new li("Dimension Filter", "Choose where local weather appears", "Overworld", "Overworld", "All"));
-   public final li X = this.addSetting(new li("Indoors", "Fade weather when the camera is sheltered", "Fade", "Fade", "Allow"));
-   private final js.Type_q k = this::B;
-   private final js e = new js();
+   public final NumericSetting l = this.g("Density", "Emission strength within the weather budget", 1.0, 0.1, 4.0, 0.1);
+   public final NumericSetting d = this.g("Speed", "Flight and floating motion", 1.0, 0.0, 3.0, 0.1);
+   public final NumericSetting B = this.g("Size", "Meteor cores, dust, droplets and snowflakes", 1.0, 0.4, 2.5, 0.1);
+   public final BooleanSetting o = this.addSetting(new BooleanSetting("Theme Colors", "Use the current theme palette", true));
+   public final ClientSupport572 s = this.addSetting(new ClientSupport572("Color", "Celestial cores and dust", -2561281));
+   public final ClientSupport572 G = this.addSetting(new ClientSupport572("Secondary Color", "Celestial tails and contact glow", -6059009));
+   public final BooleanSetting z = this.addSetting(new BooleanSetting("Bloom", "Use shared world glow", true));
+   public final NumericSetting C = this.g("Radius", "World-space emission region in blocks", 28.0, 8.0, 48.0, 1.0);
+   public final NumericSetting h = this.g("Wind Strength", "Coherent horizontal drift", 0.8, 0.0, 6.0, 0.1);
+   public final BooleanSetting j = this.addSetting(new BooleanSetting("Surface Impacts", "Selected nearby flights contact actual block surfaces", true));
+   public final NumericSetting N = this.g("Render Distance", "Fade celestial weather beyond this distance", 80.0, 24.0, 128.0, 4.0);
+   public final ChoiceSetting R = this.addSetting(new ChoiceSetting("Dimension Filter", "Choose where local weather appears", "Overworld", "Overworld", "All"));
+   public final ChoiceSetting X = this.addSetting(new ChoiceSetting("Indoors", "Fade weather when the camera is sheltered", "Fade", "Fade", "Allow"));
+   private final VectorGeometrySupport510.Type_q k = this::B;
+   private final VectorGeometrySupport510 e = new VectorGeometrySupport510();
    private Object n;
    private Object A;
    private class_243 W;
@@ -54,19 +54,19 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
       this.R.a(var1 -> this.clear());
    }
 
-   private lo g(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting g(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
-   public List<lb<?>> appearanceSettings() {
+   public List<Setting<?>> appearanceSettings() {
       return List.of(this.O, this.l, this.d, this.B);
    }
 
-   public List<lb<?>> l() {
+   public List<Setting<?>> l() {
       return List.of(this.o, this.s, this.G, this.z);
    }
 
-   public List<lb<?>> t() {
+   public List<Setting<?>> t() {
       return List.of(this.C, this.h, this.j, this.N, this.R, this.X);
    }
 
@@ -74,13 +74,13 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
       return L;
    }
 
-   public js u() {
+   public VectorGeometrySupport510 u() {
       return this.e;
    }
 
-   public js.a i() {
-      js.Type_s var1 = this.O.G("Stardust") ? js.Type_s.K : (this.O.G("Astral Rain") ? js.Type_s.i : (this.O.G("Glowing Snow") ? js.Type_s.F : js.Type_s.q));
-      return new js.a(
+   public VectorGeometrySupport510.a i() {
+      VectorGeometrySupport510.Type_s var1 = this.O.G("Stardust") ? VectorGeometrySupport510.Type_s.K : (this.O.G("Astral Rain") ? VectorGeometrySupport510.Type_s.i : (this.O.G("Glowing Snow") ? VectorGeometrySupport510.Type_s.F : VectorGeometrySupport510.Type_s.q));
+      return new VectorGeometrySupport510.a(
          var1,
          this.l.getValue(),
          this.C.getValue(),
@@ -88,11 +88,11 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
          this.B.getValue(),
          this.h.getValue(),
          this.N.getValue(),
-         this.o.getValue() ? ez.a : this.s.getValue(),
-         this.o.getValue() ? ez.f : this.G.getValue(),
+         this.o.getValue() ? ClientData346.a : this.s.getValue(),
+         this.o.getValue() ? ClientData346.f : this.G.getValue(),
          this.z.getValue(),
          this.j.getValue(),
-         b0.Y(256)
+         ClientSupport244.Y(256)
       );
    }
 
@@ -112,7 +112,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
                   this.clear();
                   this.n = var1.field_1687;
                   this.A = var1.field_1724;
-                  q8.v(
+                  ClientLog.v(
                      this.effectName(),
                      "World field initialized; style={}; max flights={}; max sprites={}; max terrain queries/tick={}",
                      this.O.getValue(),
@@ -132,13 +132,13 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
                         ? 1
                         : 0;
                      if (var4 != ((this.b) ? 1 : 0)) {
-                        q8.v(this.effectName(), "Exposure changed: {}; doorway fade active", var4 != 0 ? "outdoors" : "sheltered");
+                        ClientLog.v(this.effectName(), "Exposure changed: {}; doorway fade active", var4 != 0 ? "outdoors" : "sheltered");
                      }
 
                      this.b = ((var4) != 0);
                   }
 
-                  this.e.v(var2, this.i(), this.b, (var1x, var2x) -> i3.c(var1.field_1687, var1x, var2x), this.O.G("Glowing Snow") ? this.k : null);
+                  this.e.v(var2, this.i(), this.b, (var1x, var2x) -> VectorGeometrySupport447.c(var1.field_1687, var1x, var2x), this.O.G("Glowing Snow") ? this.k : null);
                }
             }
          } else {
@@ -158,13 +158,13 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
          if (!this.isRuntimeActive()) {
             this.e.a();
          } else {
-            this.e.J(var2.field_63078, this.t ? 1.0F : var1, b9.k());
+            this.e.J(var2.field_63078, this.t ? 1.0F : var1, ClientSupport249.k());
          }
       }
    }
 
    @Override
-   public void render(f1 var1, boolean var2) {
+   public void render(WorldEffectRenderer var1, boolean var2) {
       if (this.isEnabled()) {
          this.e.q(var1, var2);
       }
@@ -192,7 +192,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
    @Override
    public void onEnable() {
       this.clear();
-      q8.G(this.effectName(), "Enabled {}; isolated weather pool; terrain queries capped at {}/tick", this.O.getValue(), 4);
+      ClientLog.G(this.effectName(), "Enabled {}; isolated weather pool; terrain queries capped at {}/tick", this.O.getValue(), 4);
    }
 
    @Override

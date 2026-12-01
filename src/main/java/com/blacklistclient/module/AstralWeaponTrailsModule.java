@@ -1,13 +1,13 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.b0;
-import com.blacklistclient.ez;
-import com.blacklistclient.f1;
-import com.blacklistclient.j3;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
-import com.blacklistclient.t_;
-import com.blacklistclient.we;
+import com.blacklistclient.ClientSupport244;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.WorldEffectRenderer;
+import com.blacklistclient.VectorGeometrySupport484;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.RenderPipelineSupport686;
+import com.blacklistclient.RenderPipelineSupport767;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_1268;
@@ -15,19 +15,19 @@ import net.minecraft.class_1799;
 import net.minecraft.class_243;
 import net.minecraft.class_310;
 
-public final class AstralWeaponTrailsModule extends Module implements com.blacklistclient.ll {
+public final class AstralWeaponTrailsModule extends Module implements com.blacklistclient.MinecraftClientSupport542 {
    private static AstralWeaponTrailsModule C;
-   private final li r = this.addSetting(new li("Style", "Energy ribbon appearance", "Astral", "Astral", "Prismatic", "Void"));
-   private final lo T = this.addSetting(new lo("Trail Duration", "Seconds of recent blade motion", 0.28, 0.1, 0.7, 0.02));
-   private final lo I = this.addSetting(new lo("Width", "Ribbon span along the actual blade", 0.65, 0.15, 1.0, 0.05));
-   private final lo s = this.addSetting(new lo("Intensity", "Body and leading edge brightness", 1.0, 0.2, 2.0, 0.1));
-   private final l3 l = this.addSetting(new l3("Theme Colors", "Use the current theme palette", true));
-   private final l0 o = this.addSetting(new l0("Primary Color", "Leading energy color", -8790017));
-   private final l0 a = this.addSetting(new l0("Secondary Color", "Fading wake color", -9142785));
-   private final l3 Z = this.addSetting(new l3("Bloom", "Soft emissive halo on the native hand ribbon", true));
-   private final l3 m = this.addSetting(new l3("Sparks", "Small streaks separating from the swing", true));
-   private final l3 D = this.addSetting(new l3("First Person", "Show trails on the local rendered weapon", true));
-   private final l3 F = this.addSetting(new l3("Motion Smoothing", "Curve between captured blade poses", true));
+   private final ChoiceSetting r = this.addSetting(new ChoiceSetting("Style", "Energy ribbon appearance", "Astral", "Astral", "Prismatic", "Void"));
+   private final NumericSetting T = this.addSetting(new NumericSetting("Trail Duration", "Seconds of recent blade motion", 0.28, 0.1, 0.7, 0.02));
+   private final NumericSetting I = this.addSetting(new NumericSetting("Width", "Ribbon span along the actual blade", 0.65, 0.15, 1.0, 0.05));
+   private final NumericSetting s = this.addSetting(new NumericSetting("Intensity", "Body and leading edge brightness", 1.0, 0.2, 2.0, 0.1));
+   private final BooleanSetting l = this.addSetting(new BooleanSetting("Theme Colors", "Use the current theme palette", true));
+   private final ClientSupport572 o = this.addSetting(new ClientSupport572("Primary Color", "Leading energy color", -8790017));
+   private final ClientSupport572 a = this.addSetting(new ClientSupport572("Secondary Color", "Fading wake color", -9142785));
+   private final BooleanSetting Z = this.addSetting(new BooleanSetting("Bloom", "Soft emissive halo on the native hand ribbon", true));
+   private final BooleanSetting m = this.addSetting(new BooleanSetting("Sparks", "Small streaks separating from the swing", true));
+   private final BooleanSetting D = this.addSetting(new BooleanSetting("First Person", "Show trails on the local rendered weapon", true));
+   private final BooleanSetting F = this.addSetting(new BooleanSetting("Motion Smoothing", "Curve between captured blade poses", true));
    private Object f;
    private Object d;
    private class_243 u;
@@ -41,44 +41,44 @@ public final class AstralWeaponTrailsModule extends Module implements com.blackl
       this.o.O(() -> !this.l.getValue());
       this.a.O(() -> !this.l.getValue());
       this.r.a(var0 -> {
-         we.K();
-         q8.v("WeaponTrails", "Style changed to {}; history reset", var0);
+         RenderPipelineSupport767.K();
+         ClientLog.v("WeaponTrails", "Style changed to {}; history reset", var0);
       });
-      this.D.a(var0 -> we.K());
+      this.D.a(var0 -> RenderPipelineSupport767.K());
    }
 
    public static AstralWeaponTrailsModule k() {
       return C;
    }
 
-   public List<lb<?>> p() {
+   public List<Setting<?>> p() {
       return List.of(this.r, this.T, this.I, this.s);
    }
 
-   public List<lb<?>> l() {
+   public List<Setting<?>> l() {
       return List.of(this.l, this.o, this.a, this.Z);
    }
 
-   public List<lb<?>> K() {
+   public List<Setting<?>> K() {
       return List.of(this.m, this.D, this.F);
    }
 
    public int i() {
-      return Math.max(16, b0.Y(64));
+      return Math.max(16, ClientSupport244.Y(64));
    }
 
-   public j3.b o() {
-      return new j3.b(
+   public VectorGeometrySupport484.b o() {
+      return new VectorGeometrySupport484.b(
          this.r.getValue(),
          this.T.getValue(),
          this.I.getValue(),
          this.s.getValue(),
-         this.l.getValue() ? ez.a : this.o.getValue(),
-         this.l.getValue() ? ez.f : this.a.getValue(),
-         this.Z.getValue() && b0.r != t_.t.A,
+         this.l.getValue() ? ClientData346.a : this.o.getValue(),
+         this.l.getValue() ? ClientData346.f : this.a.getValue(),
+         this.Z.getValue() && ClientSupport244.r != RenderPipelineSupport686.t.A,
          this.m.getValue(),
          this.F.getValue(),
-         b0.E() ? 3 : 2
+         ClientSupport244.E() ? 3 : 2
       );
    }
 
@@ -106,7 +106,7 @@ public final class AstralWeaponTrailsModule extends Module implements com.blackl
    @Override
    public void onEnable() {
       this.clear();
-      q8.G("WeaponTrails", "Enabled {}; native sword layer and articulated knife blade capture, two hands, at most 128 retained samples", this.r.getValue());
+      ClientLog.G("WeaponTrails", "Enabled {}; native sword layer and articulated knife blade capture, two hands, at most 128 retained samples", this.r.getValue());
    }
 
    @Override
@@ -121,39 +121,39 @@ public final class AstralWeaponTrailsModule extends Module implements com.blackl
             this.clear();
          } else {
             boolean var2 = var1.field_1690.method_31044().method_31034();
-            if (this.f != var1.field_1687 || this.d != var1.field_1724 || this.Y != var2 || this.U != t_.g) {
+            if (this.f != var1.field_1687 || this.d != var1.field_1724 || this.Y != var2 || this.U != RenderPipelineSupport686.g) {
                this.clear();
                this.f = var1.field_1687;
                this.d = var1.field_1724;
                this.Y = var2;
-               this.U = t_.g;
+               this.U = RenderPipelineSupport686.g;
             }
 
             if (var1.field_1724 != null && var1.field_1687 != null && var1.field_1724.method_5805() && var2) {
                class_243 var3 = var1.field_1724.method_73189();
                if (this.u != null && this.u.method_1025(var3) > 64.0) {
-                  we.K();
-                  q8.v("WeaponTrails", "Cleared blade history after player relocation");
+                  RenderPipelineSupport767.K();
+                  ClientLog.v("WeaponTrails", "Cleared blade history after player relocation");
                }
 
                this.u = var3;
                int var4 = var1.field_1724.method_31548().method_67532();
                if (this.i != var4) {
-                  we.t(class_1268.field_5808);
+                  RenderPipelineSupport767.t(class_1268.field_5808);
                }
 
                this.i = var4;
                if (!SwordModelsModule.F(var1.field_1724.method_6047())) {
-                  we.t(class_1268.field_5808);
+                  RenderPipelineSupport767.t(class_1268.field_5808);
                }
 
                if (!SwordModelsModule.F(var1.field_1724.method_6079())) {
-                  we.t(class_1268.field_5810);
+                  RenderPipelineSupport767.t(class_1268.field_5810);
                }
 
-               we.n(qo.K(), this.T.getValue());
+               RenderPipelineSupport767.n(ClientSupport628.K(), this.T.getValue());
             } else {
-               we.K();
+               RenderPipelineSupport767.K();
             }
          }
       }
@@ -167,7 +167,7 @@ public final class AstralWeaponTrailsModule extends Module implements com.blackl
    }
 
    @Override
-   public void render(f1 var1, boolean var2) {
+   public void render(WorldEffectRenderer var1, boolean var2) {
       if (!this.isEnabled()) {
          ;
       }
@@ -180,7 +180,7 @@ public final class AstralWeaponTrailsModule extends Module implements com.blackl
 
    @Override
    public void clear() {
-      we.K();
+      RenderPipelineSupport767.K();
       this.f = this.d = null;
       this.u = null;
       this.i = -1;

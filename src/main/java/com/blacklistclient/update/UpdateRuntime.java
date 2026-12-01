@@ -4,11 +4,11 @@ import com.blacklist.updater.Host;
 import com.blacklist.updater.Identity;
 import com.blacklist.updater.UpdateManifest;
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.ja;
-import com.blacklistclient.q8;
-import com.blacklistclient.qk;
-import com.blacklistclient.sc;
-import com.blacklistclient.y0;
+import com.blacklistclient.HttpTransportSupport492;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.JsonConfigurationSupport624;
+import com.blacklistclient.ResourceLoadingSupport654;
+import com.blacklistclient.JsonConfigurationSupport789;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -47,7 +47,7 @@ public final class UpdateRuntime {
       return unavailable;
    }
 
-   private static y0 preferences() {
+   private static JsonConfigurationSupport789 preferences() {
       return BlackListClient.b().e().F();
    }
 
@@ -60,7 +60,7 @@ public final class UpdateRuntime {
    }
 
    public static boolean automatic(boolean var0) {
-      qk var1 = BlackListClient.b().e();
+      JsonConfigurationSupport624 var1 = BlackListClient.b().e();
       boolean var2 = preferences().N;
       preferences().N = var0;
       if (!var1.N()) {
@@ -77,7 +77,7 @@ public final class UpdateRuntime {
 
    public static boolean skip() {
       if (service != null && service.snapshot().release() != null) {
-         qk var0 = BlackListClient.b().e();
+         JsonConfigurationSupport624 var0 = BlackListClient.b().e();
          String var1 = preferences().o;
          preferences().o = service.snapshot().release().releaseId();
          if (!var0.N()) {
@@ -330,7 +330,7 @@ public final class UpdateRuntime {
          if (!var0.equals(shownReceipt)) {
             shownReceipt = var0;
             if (!var0.equals(preferences().x)) {
-               qk var1 = BlackListClient.b().e();
+               JsonConfigurationSupport624 var1 = BlackListClient.b().e();
                String var2 = preferences().x;
                preferences().x = var0;
                if (!var1.N()) {

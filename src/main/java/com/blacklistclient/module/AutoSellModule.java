@@ -1,11 +1,11 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.i8;
-import com.blacklistclient.ii;
-import com.blacklistclient.q8;
-import com.blacklistclient.t8;
-import com.blacklistclient.uk;
+import com.blacklistclient.JsonConfigurationSupport452;
+import com.blacklistclient.ClientState462;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.GuiDrawingSupport684;
+import com.blacklistclient.ClientState734;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -34,36 +34,36 @@ import net.minecraft.class_9334;
 public final class AutoSellModule extends Module {
    private static final int F = 100;
    private static AutoSellModule z;
-   private final aj m = this.addSetting(new aj("Menu Title", "Exact sell-menu title, ignoring case and surrounding spaces", "Sell"));
-   private final lo S = this.W("Min Cycle Delay", "Minimum ticks between inventory cycles", 1);
-   private final lo u = this.W("Max Cycle Delay", "Maximum ticks between inventory cycles", 3);
-   private final lo q = this.W("Min Click Delay", "Archived reference preference; transfers wait for server acknowledgment", 1);
-   private final lo O = this.W("Max Click Delay", "Archived reference preference; transfers wait for server acknowledgment", 3);
-   private final lo e = this.W("Menu Open Wait", "Ticks before the additional 20-tick server-response grace period", 3);
-   private final l3 K = this.O("Randomize Delays", "Random cycle range and source pause jitter", true);
-   private final l3 Y = this.O("Show Messages", "Report menu opening, transfers, sell clicks and recovery", true);
-   private final l3 i = this.O("Show Stats", "Report attempted confirmations and acknowledged transfers when stopped", true);
-   private final l3 L = this.O("Background Mode", "Archived source preference", true);
-   private final li h = this.addSetting(
-      new li("Item Mode", "Choose selected items or explicitly allow all inventory items; exclusions always win", i8.u.getFirst(), i8.u.toArray(String[]::new))
+   private final ClientSupport562 m = this.addSetting(new ClientSupport562("Menu Title", "Exact sell-menu title, ignoring case and surrounding spaces", "Sell"));
+   private final NumericSetting S = this.W("Min Cycle Delay", "Minimum ticks between inventory cycles", 1);
+   private final NumericSetting u = this.W("Max Cycle Delay", "Maximum ticks between inventory cycles", 3);
+   private final NumericSetting q = this.W("Min Click Delay", "Archived reference preference; transfers wait for server acknowledgment", 1);
+   private final NumericSetting O = this.W("Max Click Delay", "Archived reference preference; transfers wait for server acknowledgment", 3);
+   private final NumericSetting e = this.W("Menu Open Wait", "Ticks before the additional 20-tick server-response grace period", 3);
+   private final BooleanSetting K = this.O("Randomize Delays", "Random cycle range and source pause jitter", true);
+   private final BooleanSetting Y = this.O("Show Messages", "Report menu opening, transfers, sell clicks and recovery", true);
+   private final BooleanSetting i = this.O("Show Stats", "Report attempted confirmations and acknowledged transfers when stopped", true);
+   private final BooleanSetting L = this.O("Background Mode", "Archived source preference", true);
+   private final ChoiceSetting h = this.addSetting(
+      new ChoiceSetting("Item Mode", "Choose selected items or explicitly allow all inventory items; exclusions always win", JsonConfigurationSupport452.u.getFirst(), JsonConfigurationSupport452.u.toArray(String[]::new))
    );
-   private final l3 V = this.O("Protect Hotbar", "Keep items in the nine hotbar slots", true);
-   private final l3 H = this.O("Protect Named Items", "Keep items with a custom name", true);
-   private final l3 M = this.O("Protect Enchanted Items", "Keep enchanted items and enchanted books", true);
-   private final l3 T = this.O("Protect Filled Containers", "Keep containers and bundles that contain items", true);
-   private final aj J = this.L("Selection Version", "1");
-   private final aj W = this.L("Selection Error", "");
-   private final List<aj> I = new ArrayList<>();
-   private final List<aj> d = new ArrayList<>();
-   private final uk n = new uk();
+   private final BooleanSetting V = this.O("Protect Hotbar", "Keep items in the nine hotbar slots", true);
+   private final BooleanSetting H = this.O("Protect Named Items", "Keep items with a custom name", true);
+   private final BooleanSetting M = this.O("Protect Enchanted Items", "Keep enchanted items and enchanted books", true);
+   private final BooleanSetting T = this.O("Protect Filled Containers", "Keep containers and bundles that contain items", true);
+   private final ClientSupport562 J = this.L("Selection Version", "1");
+   private final ClientSupport562 W = this.L("Selection Error", "");
+   private final List<ClientSupport562> I = new ArrayList<>();
+   private final List<ClientSupport562> d = new ArrayList<>();
+   private final ClientState734 n = new ClientState734();
    private Object A;
    private Object t;
    private Object v;
    private class_1707 x;
    private final Map<Integer, class_1799> N = new LinkedHashMap<>();
-   private Map<ii.w, Integer> P = Map.of();
-   private Map<ii.w, Integer> U = Map.of();
-   private ii.c X;
+   private Map<ClientState462.w, Integer> P = Map.of();
+   private Map<ClientState462.w, Integer> U = Map.of();
+   private ClientState462.c X;
    private int g;
    private int p = -1;
    private int G;
@@ -78,7 +78,7 @@ public final class AutoSellModule extends Module {
    private boolean o;
    private boolean k;
    private boolean B;
-   private i8.e y;
+   private JsonConfigurationSupport452.e y;
 
    public AutoSellModule() {
       super("Auto Sell", "Sell chosen inventory items through a validated server sell menu", Category.PLAYER, -1);
@@ -88,72 +88,72 @@ public final class AutoSellModule extends Module {
       this.L.O(() -> false);
 
       for (int var1 = 0; var1 < 32; var1++) {
-         this.I.add(this.L(i8.i(var1), ""));
-         this.d.add(this.L(i8.R(var1), ""));
+         this.I.add(this.L(JsonConfigurationSupport452.i(var1), ""));
+         this.d.add(this.L(JsonConfigurationSupport452.R(var1), ""));
       }
 
-      for (lb var2 : this.getSettings()) {
-         if (i8.f().contains(var2.R())) {
+      for (Setting var2 : this.getSettings()) {
+         if (JsonConfigurationSupport452.f().contains(var2.R())) {
             this.d(var2);
          }
       }
    }
 
-   private void d(lb var1) {
+   private void d(Setting var1) {
       var1.a(var1x -> {
          this.y = null;
          this.Z++;
       });
    }
 
-   private aj L(String var1, String var2) {
-      aj var3 = this.addSetting(new aj(var1, "Auto Sell item selection data", var2));
+   private ClientSupport562 L(String var1, String var2) {
+      ClientSupport562 var3 = this.addSetting(new ClientSupport562(var1, "Auto Sell item selection data", var2));
       var3.O(() -> false);
       return var3;
    }
 
-   private lo W(String var1, String var2, int var3) {
-      return this.addSetting(new lo(var1, var2, var3, 0.0, 20.0, 1.0));
+   private NumericSetting W(String var1, String var2, int var3) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, 0.0, 20.0, 1.0));
    }
 
-   private l3 O(String var1, String var2, boolean var3) {
-      return this.addSetting(new l3(var1, var2, var3));
+   private BooleanSetting O(String var1, String var2, boolean var3) {
+      return this.addSetting(new BooleanSetting(var1, var2, var3));
    }
 
-   public List<lb<?>> t() {
+   public List<Setting<?>> t() {
       return List.of(this.m, this.e);
    }
 
-   public List<lb<?>> J() {
+   public List<Setting<?>> J() {
       return List.of(this.S, this.u, this.q, this.O, this.K);
    }
 
-   public List<lb<?>> m() {
+   public List<Setting<?>> m() {
       return List.of(this.Y, this.i, this.L);
    }
 
-   public List<lb<?>> d() {
+   public List<Setting<?>> d() {
       return List.of(this.h, this.V, this.H, this.M, this.T);
    }
 
-   public i8.e j() {
+   public JsonConfigurationSupport452.e j() {
       if (this.y == null) {
          LinkedHashMap var1 = new LinkedHashMap();
 
-         for (lb var3 : this.getSettings()) {
-            if (i8.f().contains(var3.R())) {
+         for (Setting var3 : this.getSettings()) {
+            if (JsonConfigurationSupport452.f().contains(var3.R())) {
                var1.put(var3.R(), var3.getValue());
             }
          }
 
-         this.y = i8.j(var1);
+         this.y = JsonConfigurationSupport452.j(var1);
       }
 
       return this.y;
    }
 
    public String a() {
-      i8.e var1 = this.j();
+      JsonConfigurationSupport452.e var1 = this.j();
       if (!var1.error().isEmpty()) {
          return var1.error();
       }
@@ -174,16 +174,16 @@ public final class AutoSellModule extends Module {
    }
 
    public void A(boolean var1, Collection<String> var2) {
-      List<java.lang.String> var3 = i8.O(var2);
+      List<java.lang.String> var3 = JsonConfigurationSupport452.O(var2);
       var var4 = var1 ? this.d : this.I;
       if (!this.j().error().isEmpty()) {
-         this.h.setValue(i8.u.getFirst());
+         this.h.setValue(JsonConfigurationSupport452.u.getFirst());
 
-         for (aj var6 : this.I) {
+         for (ClientSupport562 var6 : this.I) {
             var6.Y("");
          }
 
-         for (aj var9 : this.d) {
+         for (ClientSupport562 var9 : this.d) {
             var9.Y("");
          }
 
@@ -194,7 +194,7 @@ public final class AutoSellModule extends Module {
       }
 
       for (int var8 = 0; var8 < var4.size(); var8++) {
-         ((aj)var4.get(var8)).Y(var8 < var3.size() ? (String)var3.get(var8) : "");
+         ((ClientSupport562)var4.get(var8)).Y(var8 < var3.size() ? (String)var3.get(var8) : "");
       }
 
       this.J.Y("1");
@@ -202,7 +202,7 @@ public final class AutoSellModule extends Module {
    }
 
    public void a(class_437 var1, boolean var2) {
-      getMc().method_1507(new t8(var1, this, var2));
+      getMc().method_1507(new GuiDrawingSupport684(var1, this, var2));
    }
 
    public void B(boolean var1) {
@@ -229,8 +229,8 @@ public final class AutoSellModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -239,7 +239,7 @@ public final class AutoSellModule extends Module {
          return "Idle";
       }
 
-      i8.e var1 = this.j();
+      JsonConfigurationSupport452.e var1 = this.j();
       if (!var1.error().isEmpty()) {
          return "Repair item selection";
       }
@@ -274,7 +274,7 @@ public final class AutoSellModule extends Module {
          this.l = System.nanoTime();
          this.c = this.Z;
          this.H(this.j().needsSelection() ? "Choose items to begin; no /sell command will be sent." : "Auto Sell activated.");
-         q8.v("AutoSell", "Activated with policy={}, selected={}, excluded={}", this.h.getValue(), this.L(false).size(), this.L(true).size());
+         ClientLog.v("AutoSell", "Activated with policy={}, selected={}, excluded={}", this.h.getValue(), this.L(false).size(), this.L(true).size());
       }
    }
 
@@ -315,7 +315,7 @@ public final class AutoSellModule extends Module {
          } else if (!mc.field_1724.method_5805()) {
             this.U("Player is no longer alive; sale cancelled.");
          } else {
-            i8.e var1 = this.j();
+            JsonConfigurationSupport452.e var1 = this.j();
             if (!var1.error().isEmpty()) {
                this.U(var1.error());
             } else {
@@ -331,9 +331,9 @@ public final class AutoSellModule extends Module {
                class_1707 var2 = this.p();
                if (this.x != null && var2 != this.x) {
                   if (this.k && this.B && var2 == null && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
-                     ii.j var12 = ii.x(true, ++this.D, mc.field_1724.field_7512.method_34255().method_7960(), this.U, this.l$asMap());
-                     if (var12 != ii.j.j) {
-                        if (var12 == ii.j.Y) {
+                     ClientState462.j var12 = ClientState462.x(true, ++this.D, mc.field_1724.field_7512.method_34255().method_7960(), this.U, this.l$asMap());
+                     if (var12 != ClientState462.j.j) {
+                        if (var12 == ClientState462.j.Y) {
                            this.P = Map.of();
                            this.k = this.B = false;
                            this.D = 0;
@@ -341,8 +341,8 @@ public final class AutoSellModule extends Module {
                            this.N.clear();
                            this.p = -1;
                            this.H("Server closed the menu after confirmation. Checking remaining eligible items.");
-                           q8.v("AutoSell", "Native close settled after confirmation; sale revenue/outcome not measured");
-                           this.A(uk.r.s, this.u());
+                           ClientLog.v("AutoSell", "Native close settled after confirmation; sale revenue/outcome not measured");
+                           this.A(ClientState734.r.s, this.u());
                         } else {
                            this.U("Sell menu closed with returned or changed inventory. Review the result before restarting.");
                         }
@@ -377,7 +377,7 @@ public final class AutoSellModule extends Module {
                               this.o = false;
                               this.R = 0;
                               if (this.H(var2)) {
-                                 this.A(uk.r.h, 1);
+                                 this.A(ClientState734.r.h, 1);
                               }
                            } else if (this.n.P()) {
                               this.o = false;
@@ -389,7 +389,7 @@ public final class AutoSellModule extends Module {
                                  return;
                               }
 
-                              this.A(uk.r.s, this.d(3));
+                              this.A(ClientState734.r.s, this.d(3));
                            }
                            break;
                         case h:
@@ -397,7 +397,7 @@ public final class AutoSellModule extends Module {
                            break;
                         case X:
                            if (this.n.X()) {
-                              this.A(uk.r.o, 0);
+                              this.A(ClientState734.r.o, 0);
                            }
                            break;
                         case o:
@@ -408,8 +408,8 @@ public final class AutoSellModule extends Module {
                               return;
                            }
 
-                           Map<com.blacklistclient.ii.w, java.lang.Integer> var3 = this.V(var2);
-                           if (ii.f(this.G, var2.method_37421(), var3, this.U, this.l$asMap())) {
+                           Map<com.blacklistclient.ClientState462.w, java.lang.Integer> var3 = this.V(var2);
+                           if (ClientState462.f(this.G, var2.method_37421(), var3, this.U, this.l$asMap())) {
                               if (!this.t(var2)) {
                                  this.U("Sell response changed the menu controls; inspect this server layout before restarting.");
                                  return;
@@ -422,10 +422,10 @@ public final class AutoSellModule extends Module {
                               this.P = Map.of();
                               this.H("Server cleared the selected sell items.");
                               if (this.C()) {
-                                 this.A(uk.r.h, this.d(1));
+                                 this.A(ClientState734.r.h, this.d(1));
                               } else {
                                  this.l$asvoid();
-                                 this.A(uk.r.s, this.u());
+                                 this.A(ClientState734.r.s, this.u());
                               }
                            } else {
                               int var10000 = this.n.c();
@@ -440,12 +440,12 @@ public final class AutoSellModule extends Module {
                            if (this.n.X() && !var1.needsSelection()) {
                               if (var2 != null && this.C()) {
                                  if (this.H(var2)) {
-                                    this.A(uk.r.h, 1);
+                                    this.A(ClientState734.r.h, 1);
                                  }
                               } else if (var2 == null && this.C()) {
-                                 this.A(uk.r.u, 0);
+                                 this.A(ClientState734.r.u, 0);
                               } else {
-                                 this.A(uk.r.s, this.u());
+                                 this.A(ClientState734.r.s, this.u());
                               }
                               break;
                            }
@@ -453,7 +453,7 @@ public final class AutoSellModule extends Module {
                            return;
                         case u:
                            if (!this.C()) {
-                              this.A(uk.r.s, this.u());
+                              this.A(ClientState734.r.s, this.u());
                               return;
                            }
 
@@ -461,13 +461,13 @@ public final class AutoSellModule extends Module {
                               this.o = true;
                               mc.field_1724.field_3944.method_45730("sell");
                               this.H("Sent /sell command.");
-                              this.A(uk.r.L, this.d(this.e.getValue().intValue()));
+                              this.A(ClientState734.r.L, this.d(this.e.getValue().intValue()));
                               break;
                            }
 
                            return;
                         default:
-                           this.A(uk.r.s, this.u());
+                           this.A(ClientState734.r.s, this.u());
                      }
                   }
                }
@@ -494,7 +494,7 @@ public final class AutoSellModule extends Module {
 
                this.p = var3;
                this.N.put(var3, var4.method_7972());
-            } else if (ii.z(n(var4), var4.method_7964().getString(), var3, var2)) {
+            } else if (ClientState462.z(n(var4), var4.method_7964().getString(), var3, var2)) {
                this.N.put(var3, var4.method_7972());
             }
          }
@@ -510,7 +510,7 @@ public final class AutoSellModule extends Module {
       } else {
          this.P = Map.of();
          this.c = this.Z;
-         q8.v("AutoSell", "Validated {}-row menu, confirm slot={}, controls={}", var1.method_17388(), this.p + 1, this.N.size());
+         ClientLog.v("AutoSell", "Validated {}-row menu, confirm slot={}, controls={}", var1.method_17388(), this.p + 1, this.N.size());
          return true;
       }
    }
@@ -542,7 +542,7 @@ public final class AutoSellModule extends Module {
          }
       }
 
-      q8.L("AutoSell", "Rejected {}-row menu titled '{}'; nonempty slots:{}", var1.method_17388(), this.m.getValue(), var3.length() == 0 ? " none" : var3);
+      ClientLog.L("AutoSell", "Rejected {}-row menu titled '{}'; nonempty slots:{}", var1.method_17388(), this.m.getValue(), var3.length() == 0 ? " none" : var3);
    }
 
    private void d(class_1707 var1) {
@@ -552,14 +552,14 @@ public final class AutoSellModule extends Module {
             int var6 = var5.method_7960() ? 0 : (t(var5).equals(this.X.key()) ? var5.method_7947() : -1);
             int var4 = this.X.accepted(var1.method_37421(), var6, this.V(var1), this.l$asMap());
             if (var4 > 0) {
-               this.P = ii.c(this.P, this.X.key(), var4);
+               this.P = ClientState462.c(this.P, this.X.key(), var4);
                this.C++;
                this.X = null;
                if (!this.K$asboolean(var1)) {
                   return;
                }
 
-               this.A(uk.r.h, this.d(1));
+               this.A(ClientState734.r.h, this.d(1));
             } else if (this.n.c() >= 100) {
                this.U("Item transfer was rejected, the menu is full, or the server did not respond. No repeat click was sent.");
             }
@@ -569,9 +569,9 @@ public final class AutoSellModule extends Module {
                if (var3.field_7871 == mc.field_1724.method_31548() && this.v(var3.method_7677(), var3.method_34266()) && this.l(var1, var3.method_7677())) {
                   if (this.p() == var1 && mc.field_1724.field_7512 == var1 && var1.method_34255().method_7960() && this.Z == this.c && this.t(var1)) {
                      this.g = var2;
-                     this.X = new ii.c(var1.method_37421(), t(var3.method_7677()), var3.method_7677().method_7947(), this.V(var1), this.l$asMap());
+                     this.X = new ClientState462.c(var1.method_37421(), t(var3.method_7677()), var3.method_7677().method_7947(), this.V(var1), this.l$asMap());
                      mc.field_1761.method_2906(var1.field_7763, var2, 0, class_1713.field_7794, mc.field_1724);
-                     this.A(uk.r.h, 1);
+                     this.A(ClientState734.r.h, 1);
                      return;
                   }
 
@@ -581,9 +581,9 @@ public final class AutoSellModule extends Module {
 
             if (this.P.isEmpty()) {
                this.l$asvoid();
-               this.A(uk.r.s, this.u());
+               this.A(ClientState734.r.s, this.u());
             } else {
-               this.A(uk.r.X, this.d(1));
+               this.A(ClientState734.r.X, this.d(1));
             }
          }
       }
@@ -613,7 +613,7 @@ public final class AutoSellModule extends Module {
          if (!this.N.containsKey(var3)) {
             class_1735 var4 = var1.method_7611(var3);
             class_1799 var5 = var4.method_7677();
-            if (ii.D(var5.method_7960(), t(var2).equals(t(var5)), var4.method_7680(var2), var5.method_7947(), var4.method_7676(var2))) {
+            if (ClientState462.D(var5.method_7960(), t(var2).equals(t(var5)), var4.method_7680(var2), var5.method_7947(), var4.method_7676(var2))) {
                return true;
             }
          }
@@ -631,7 +631,7 @@ public final class AutoSellModule extends Module {
             mc.field_1761.method_2906(var1.field_7763, this.p, 0, class_1713.field_7790, mc.field_1724);
             this.Q++;
             this.H("Sent one confirmation for the selected items.");
-            this.A(uk.r.A, this.d(1));
+            this.A(ClientState734.r.A, this.d(1));
          }
       }
    }
@@ -676,7 +676,7 @@ public final class AutoSellModule extends Module {
    }
 
    private static boolean B(class_1799 var0, int var1, int var2) {
-      return ii.j(n(var0), var0.method_7964().getString(), E(var0), var1, var2);
+      return ClientState462.j(n(var0), var0.method_7964().getString(), E(var0), var1, var2);
    }
 
    private boolean C() {
@@ -693,12 +693,12 @@ public final class AutoSellModule extends Module {
       return this.j().eligible(T(var1, var2));
    }
 
-   public static i8.w T(class_1799 var0, int var1) {
+   public static JsonConfigurationSupport452.w T(class_1799 var0, int var1) {
       class_9288 var2 = (class_9288)var0.method_58694(class_9334.field_49622);
       class_9276 var3 = (class_9276)var0.method_58694(class_9334.field_49650);
       class_9304 var4 = (class_9304)var0.method_58694(class_9334.field_49643);
       int var5 = (var2 == null || !var2.method_59714().iterator().hasNext()) && (var3 == null || var3.method_57429()) ? 0 : 1;
-      return new i8.w(
+      return new JsonConfigurationSupport452.w(
          n(var0),
          var0.method_7947(),
          var1,
@@ -708,7 +708,7 @@ public final class AutoSellModule extends Module {
       );
    }
 
-   private Map<ii.w, Integer> V(class_1707 var1) {
+   private Map<ClientState462.w, Integer> V(class_1707 var1) {
       HashMap var2 = new HashMap();
 
       for (int var3 = 0; var3 < var1.method_17388() * 9; var3++) {
@@ -720,7 +720,7 @@ public final class AutoSellModule extends Module {
       return Map.copyOf(var2);
    }
 
-   private Map<ii.w, Integer> l$asMap() {
+   private Map<ClientState462.w, Integer> l$asMap() {
       HashMap var1 = new HashMap();
 
       for (int var2 = 0; var2 < 36; var2++) {
@@ -730,16 +730,16 @@ public final class AutoSellModule extends Module {
       return Map.copyOf(var1);
    }
 
-   private static void e(Map<ii.w, Integer> var0, class_1799 var1) {
+   private static void e(Map<ClientState462.w, Integer> var0, class_1799 var1) {
       if (!var1.method_7960()) {
          var0.merge(t(var1), var1.method_7947(), Integer::sum);
       }
    }
 
-   public static ii.w t(class_1799 var0) {
+   public static ClientState462.w t(class_1799 var0) {
       class_1799 var1 = var0.method_7972();
       var1.method_57381(class_9334.field_49632);
-      return new ii.w(n(var1), var1.method_57353());
+      return new ClientState462.w(n(var1), var1.method_57353());
    }
 
    private static String n(class_1799 var0) {
@@ -750,7 +750,7 @@ public final class AutoSellModule extends Module {
       return mc.field_1755 instanceof class_476 var1
             && mc.field_1724.field_7512 instanceof class_1707 var2
             && var1.method_17577() == var2
-            && uk.J(var1.method_25440().getString(), this.m.getValue())
+            && ClientState734.J(var1.method_25440().getString(), this.m.getValue())
          ? var2
          : null;
    }
@@ -767,16 +767,16 @@ public final class AutoSellModule extends Module {
       }
    }
 
-   private void A(uk.r var1, int var2) {
+   private void A(ClientState734.r var1, int var2) {
       this.n.I(var1, var2);
    }
 
    private int d(int var1) {
-      return uk.j(var1, this.K.getValue(), ThreadLocalRandom.current());
+      return ClientState734.j(var1, this.K.getValue(), ThreadLocalRandom.current());
    }
 
    private int u() {
-      return uk.C(this.S.getValue().intValue(), this.u.getValue().intValue(), this.K.getValue(), ThreadLocalRandom.current());
+      return ClientState734.C(this.S.getValue().intValue(), this.u.getValue().intValue(), this.K.getValue(), ThreadLocalRandom.current());
    }
 
    private void l$asvoid() {
@@ -791,7 +791,7 @@ public final class AutoSellModule extends Module {
    }
 
    private void U(String var1) {
-      q8.L("AutoSell", "{} Stopped; enable again to retry.", var1);
+      ClientLog.L("AutoSell", "{} Stopped; enable again to retry.", var1);
       this.v(var1);
       this.disable();
    }

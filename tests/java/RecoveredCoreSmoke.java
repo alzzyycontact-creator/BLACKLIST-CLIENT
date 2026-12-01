@@ -1,5 +1,5 @@
-import com.blacklistclient.gp;
-import com.blacklistclient.module.lo;
+import com.blacklistclient.FramebufferCaptureState;
+import com.blacklistclient.module.NumericSetting;
 
 public final class RecoveredCoreSmoke {
    private static void require(boolean ok, String message) {
@@ -7,7 +7,7 @@ public final class RecoveredCoreSmoke {
    }
 
    public static void main(String[] args) {
-      gp state = new gp();
+      FramebufferCaptureState state = new FramebufferCaptureState();
       require(!state.isColorCurrent() && !state.isDepthCurrent(), "Initial capture state");
       state.beginFrame();
       state.H();
@@ -26,7 +26,7 @@ public final class RecoveredCoreSmoke {
       state.D();
       require(!state.isColorCurrent() && !state.isDepthCurrent(), "Explicit invalidation");
 
-      lo number = new lo("Test", "", 3, 0, 10, 0.25);
+      NumericSetting number = new NumericSetting("Test", "", 3, 0, 10, 0.25);
       require(!number.usesCompactNotation(), "Plain numeric setting");
       number.q(20.0);
       require(number.getValue() == 10.0 && number.L() == 1.0, "Upper bound and normalized slider");
@@ -36,7 +36,7 @@ public final class RecoveredCoreSmoke {
       require(number.getValue() == 3.25, "Step snapping");
       try { number.q(Double.NaN); throw new AssertionError("NaN accepted"); }
       catch (IllegalArgumentException expected) { }
-      lo compact = new lo("Money", "", 1, 0, 1_000_000, 1).j();
+      NumericSetting compact = new NumericSetting("Money", "", 1, 0, 1_000_000, 1).j();
       compact.setFromEditString("2.5K");
       require(compact.usesCompactNotation() && compact.getValue() == 2500.0, "Compact editing");
       require(compact.getValueAsString().equals("2.5K"), "Compact display");

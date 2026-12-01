@@ -5,16 +5,16 @@ import com.blacklistclient.SnowGroundModule;
 import com.blacklistclient.WalkStyleModule;
 import com.blacklistclient.WavingFoliageModule;
 import com.blacklistclient.WetGroundModule;
-import com.blacklistclient.q8;
-import com.blacklistclient.wi;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.BinaryBufferSupport771;
 import java.util.Set;
 
 public final class StreamProofModule extends Module {
    public static final String P = "Hide Everything";
    public static final String R = "Keep Visuals";
    private static StreamProofModule k;
-   public final li N = this.addSetting(
-      new li(
+   public final ChoiceSetting N = this.addSetting(
+      new ChoiceSetting(
          "Mode",
          "Hide Everything also hides ESP, tracers, nametags, trails and other effects drawn over the world. Keep Visuals hides menus, HUD and notifications but lets viewers see world effects",
          "Hide Everything",
@@ -24,8 +24,8 @@ public final class StreamProofModule extends Module {
    );
    public static final String F = "Pause";
    public static final String p = "Show";
-   public final li A = this.addSetting(
-      new li(
+   public final ChoiceSetting A = this.addSetting(
+      new ChoiceSetting(
          "Scene Visuals",
          "Fullbright, Time Changer, water and terrain looks, item animations, skins and capes cannot be split from the stream. Pause turns them off while hidden so viewers see vanilla; Show keeps them on and viewers see them too",
          "Pause",
@@ -64,9 +64,9 @@ public final class StreamProofModule extends Module {
    public StreamProofModule() {
       super("Stream Proof", "Hides the client from OBS and Discord capture while you still see and use it. Windows 10 2004 or newer", Category.PLAYER, -1);
       k = this;
-      this.N.a(var0 -> q8.G("StreamProof", "Mode selected: {}", var0));
+      this.N.a(var0 -> ClientLog.G("StreamProof", "Mode selected: {}", var0));
       this.A.O(this::T);
-      this.A.a(var0 -> q8.G("StreamProof", "Scene visuals: {}", var0));
+      this.A.a(var0 -> ClientLog.G("StreamProof", "Scene visuals: {}", var0));
    }
 
    public static StreamProofModule e() {
@@ -83,6 +83,6 @@ public final class StreamProofModule extends Module {
 
    @Override
    public String getStatus() {
-      return wi.r(this);
+      return BinaryBufferSupport771.r(this);
    }
 }

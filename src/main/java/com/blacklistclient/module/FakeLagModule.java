@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.jz;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport517;
+import com.blacklistclient.ClientLog;
 import io.netty.channel.ChannelFutureListener;
 import java.util.Set;
 import net.minecraft.class_243;
@@ -24,9 +24,9 @@ public final class FakeLagModule extends Module {
    public static final int g = 256;
    private static final int j = 10;
    private static final double T = 1.0E-6;
-   private final lo c = this.addSetting(new lo("Delay", "Delay native movement and its input state in milliseconds", 200.0, 0.0, 1000.0, 10.0));
-   private final l3 R = this.addSetting(new l3("Grim Compatibility", "Hold ping and chunk replies with movement. Off flags on Grim", false));
-   private final jz E = new jz(256);
+   private final NumericSetting c = this.addSetting(new NumericSetting("Delay", "Delay native movement and its input state in milliseconds", 200.0, 0.0, 1000.0, 10.0));
+   private final BooleanSetting R = this.addSetting(new BooleanSetting("Grim Compatibility", "Hold ping and chunk replies with movement. Off flags on Grim", false));
+   private final BooleanControlSupport517 E = new BooleanControlSupport517(256);
    private class_634 u;
    private class_638 n;
    private class_746 w;
@@ -51,8 +51,8 @@ public final class FakeLagModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -98,7 +98,7 @@ public final class FakeLagModule extends Module {
       this.i = this.R.getValue();
       this.o = 2;
       this.Y = (a == this.w && U == this.n && I == this.u);
-      q8.G("FakeLag", "Enabled; outgoing delay={} ms, compatibility={}, capacity={}; native packet values and FIFO order retained", this.G, this.i, 256);
+      ClientLog.G("FakeLag", "Enabled; outgoing delay={} ms, compatibility={}, capacity={}; native packet values and FIFO order retained", this.G, this.i, 256);
    }
 
    private boolean g() {
@@ -117,11 +117,11 @@ public final class FakeLagModule extends Module {
             int var2 = this.d;
             this.H("Stopped; preserve live trajectory");
             if (var1 > 0) {
-               q8.G("FakeLag", "Stopped; released {} queued packets including {} movement reports in FIFO order; no new position resend", var1, var2);
+               ClientLog.G("FakeLag", "Stopped; released {} queued packets including {} movement reports in FIFO order; no new position resend", var1, var2);
             }
 
             if (this.L > 0) {
-               q8.G("FakeLag", "Activation summary: {} early in-order releases at interactions, setting changes or capacity; no movement dropped", this.L);
+               ClientLog.G("FakeLag", "Activation summary: {} early in-order releases at interactions, setting changes or capacity; no movement dropped", this.L);
             }
          } else {
             this.N("Stopped after session change");
@@ -170,7 +170,7 @@ public final class FakeLagModule extends Module {
 
             this.C = false;
             this.o = 0;
-            q8.G("FakeLag", "Correction recovery complete; resuming {} ms delay after grounded settling", this.G);
+            ClientLog.G("FakeLag", "Correction recovery complete; resuming {} ms delay after grounded settling", this.G);
          }
 
          this.o = Math.min(2, this.o + 1);
@@ -200,7 +200,7 @@ public final class FakeLagModule extends Module {
       this.E.M(System.nanoTime(), true, this::g);
       this.d = 0;
       if (var2 > 0) {
-         q8.v("FakeLag", "Released or discarded {} held packets: {}", var2, var1);
+         ClientLog.v("FakeLag", "Released or discarded {} held packets: {}", var2, var1);
       }
    }
 
@@ -209,7 +209,7 @@ public final class FakeLagModule extends Module {
          this.L++;
          if (!this.H) {
             this.H = true;
-            q8.G("FakeLag", "Released {} held packets in order before continuing ({}); movement is never dropped at these boundaries", this.E.C(), var1);
+            ClientLog.G("FakeLag", "Released {} held packets in order before continuing ({}); movement is never dropped at these boundaries", this.E.C(), var1);
          }
 
          this.H(var1);
@@ -309,7 +309,7 @@ public final class FakeLagModule extends Module {
                   var4.d++;
                   if (!var4.v) {
                      var4.v = true;
-                     q8.G("FakeLag", "Holding native movement at {} ms; input, sprint changes and airborne reports keep their original order", var4.G);
+                     ClientLog.G("FakeLag", "Holding native movement at {} ms; input, sprint changes and airborne reports keep their original order", var4.G);
                   }
                }
 
@@ -336,7 +336,7 @@ public final class FakeLagModule extends Module {
          var1.o = 0;
          var1.N("Server position correction; discard rejected movement");
          if (var2 != 0) {
-            q8.G(
+            ClientLog.G(
                "FakeLag",
                "Server position correction at {} ms delay; enabled preference retained, native packets pass until {} stationary grounded ticks",
                var1.G,

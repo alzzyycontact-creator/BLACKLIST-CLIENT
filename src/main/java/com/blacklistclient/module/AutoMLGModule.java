@@ -1,14 +1,14 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q226fb0b431f37244;
-import com.blacklist.obf.q4031f93fe72647cb.qf65e76ba6afee893;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.fs;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.ClientInteractionManagerAccessor025;
+import com.blacklist.obf.q4031f93fe72647cb.MinecraftClientAccessor207;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_12206;
@@ -30,9 +30,9 @@ public final class AutoMLGModule extends Module {
    public static final double D = -0.6;
    public static final int U = 3;
    public static final int X = 40;
-   private final lo J = this.addSetting(new lo("Fall Distance", "Blocks fallen before the water bucket is readied", 8.0, 3.0, 40.0, 1.0));
-   private final l3 E = this.addSetting(new l3("Pick Up", "Pick the water back up after landing", true));
-   private final fs d = new fs(this);
+   private final NumericSetting J = this.addSetting(new NumericSetting("Fall Distance", "Blocks fallen before the water bucket is readied", 8.0, 3.0, 40.0, 1.0));
+   private final BooleanSetting E = this.addSetting(new BooleanSetting("Pick Up", "Pick the water back up after landing", true));
+   private final MinecraftClientSupport376 d = new MinecraftClientSupport376(this);
    private AutoMLGModule.Type_g r = AutoMLGModule.Type_g.w;
    private class_746 T;
    private class_638 g;
@@ -58,8 +58,8 @@ public final class AutoMLGModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -73,12 +73,12 @@ public final class AutoMLGModule extends Module {
       this.T = mc.field_1724;
       this.g = mc.field_1687;
       this.N = "Ready";
-      q8.G("AutoMLG", "Enabled; fall distance {} blocks, pick up={}", this.J.getValue().intValue(), this.E.getValue());
+      ClientLog.G("AutoMLG", "Enabled; fall distance {} blocks, pick up={}", this.J.getValue().intValue(), this.E.getValue());
    }
 
    @Override
    public void onDisable() {
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       if (this.r != AutoMLGModule.Type_g.w && this.T != null && this.T == getMc().field_1724) {
          this.d.o(mc, true);
          this.T.method_36457(this.A);
@@ -90,14 +90,14 @@ public final class AutoMLGModule extends Module {
    }
 
    private void u() {
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       this.r = AutoMLGModule.Type_g.w;
       this.K = 0;
    }
 
    private boolean l$asboolean() {
-      wp.z var1 = wp.o$aswp_z();
-      return !cr.f() || mc.field_1755 != null || var1 != wp.z.D;
+      VectorGeometrySupport776.z var1 = VectorGeometrySupport776.o$aswp_z();
+      return !BooleanControlSupport299.f() || mc.field_1755 != null || var1 != VectorGeometrySupport776.z.D;
    }
 
    @Override
@@ -141,7 +141,7 @@ public final class AutoMLGModule extends Module {
          && !this.T.method_6128()
          && !this.T.method_5765()
          && W(this.T.method_24828(), this.T.method_5799(), this.T.field_6017, this.T.method_18798().field_1351, this.J.getValue())) {
-         if (fk.T(class_1802.field_8705, true) == -1) {
+         if (BooleanControlSupport368.T(class_1802.field_8705, true) == -1) {
             this.N = "No water bucket in hotbar or hands";
          } else if ((Boolean)this.g.method_75728().method_75697(class_12206.field_63755, this.T.method_24515())) {
             this.N = "Water evaporates here";
@@ -151,7 +151,7 @@ public final class AutoMLGModule extends Module {
             this.r = AutoMLGModule.Type_g.B;
             this.N = "Falling";
             this.O(class_1802.field_8705);
-            q8.v(
+            ClientLog.v(
                "AutoMLG",
                "Armed after {} blocks at {} blocks per tick",
                String.format(Locale.ROOT, "%.1f", this.T.field_6017),
@@ -167,7 +167,7 @@ public final class AutoMLGModule extends Module {
          this.g();
          this.N = "Falling";
          if (this.N(this.T.method_36454(), 89.5F) != null) {
-            cr.y(this, this::f, this::J);
+            BooleanControlSupport299.y(this, this::f, this::J);
          }
       } else {
          this.r = AutoMLGModule.Type_g.t;
@@ -182,7 +182,7 @@ public final class AutoMLGModule extends Module {
          this.N = "Pick up timed out";
          this.r = AutoMLGModule.Type_g.t;
       } else if (I(this.T.method_24828(), this.T.method_5799(), this.K)) {
-         cr.y(this, this::k, () -> this.r == AutoMLGModule.Type_g.X && this.F(class_1802.field_8550));
+         BooleanControlSupport299.y(this, this::k, () -> this.r == AutoMLGModule.Type_g.X && this.F(class_1802.field_8550));
       }
    }
 
@@ -190,16 +190,16 @@ public final class AutoMLGModule extends Module {
       int var1 = this.T.method_31548().method_67532();
       this.d.o(mc, true);
       if (mc.field_1761 != null && var1 != this.T.method_31548().method_67532()) {
-         ((q226fb0b431f37244)mc.field_1761).blacklistSyncCarriedItem();
+         ((ClientInteractionManagerAccessor025)mc.field_1761).blacklistSyncCarriedItem();
       }
 
-      t9.O(this, t9.v.x, this.T.method_36454(), this.A, 1.0);
+      VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.x, this.T.method_36454(), this.A, 1.0);
       this.u();
       this.N = "Ready";
    }
 
    private void g() {
-      t9.O(this, t9.v.x, this.T.method_36454(), 89.5F, 1.0);
+      VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.x, this.T.method_36454(), 89.5F, 1.0);
    }
 
    private class_243 N(float var1, float var2) {
@@ -220,12 +220,12 @@ public final class AutoMLGModule extends Module {
    }
 
    private boolean F(class_1792 var1) {
-      int var2 = fk.T(var1, true);
-      return var2 == -2 || var2 >= 0 && (var2 == this.T.method_31548().method_67532() || fs.o(this));
+      int var2 = BooleanControlSupport368.T(var1, true);
+      return var2 == -2 || var2 >= 0 && (var2 == this.T.method_31548().method_67532() || MinecraftClientSupport376.o(this));
    }
 
    private class_1268 O(class_1792 var1) {
-      int var2 = fk.T(var1, true);
+      int var2 = BooleanControlSupport368.T(var1, true);
       if (var2 == -2) {
          return class_1268.field_5810;
       } else if (var2 < 0) {
@@ -243,8 +243,8 @@ public final class AutoMLGModule extends Module {
 
       boolean var3 = mc.field_1761.method_2919(this.T, var2).method_23665();
       if (var3) {
-         w6.H(this.T, var2);
-         ((qf65e76ba6afee893)mc).blacklistUseDelay(4);
+         ClientSupport758.H(this.T, var2);
+         ((MinecraftClientAccessor207)mc).blacklistUseDelay(4);
       }
 
       return var3;
@@ -258,7 +258,7 @@ public final class AutoMLGModule extends Module {
             this.r = this.E.getValue() ? AutoMLGModule.Type_g.X : AutoMLGModule.Type_g.t;
             this.K = 0;
             this.N = "Water placed";
-            q8.v("AutoMLG", "Water placed after {} blocks", String.format(Locale.ROOT, "%.1f", this.T.field_6017));
+            ClientLog.v("AutoMLG", "Water placed after {} blocks", String.format(Locale.ROOT, "%.1f", this.T.field_6017));
          }
       }
    }
@@ -267,7 +267,7 @@ public final class AutoMLGModule extends Module {
       boolean var1 = this.Y(class_1802.field_8550);
       this.N = var1 ? "Water picked up" : "Pick up rejected";
       this.r = AutoMLGModule.Type_g.t;
-      q8.v("AutoMLG", "Pick up {}", var1 ? "requested" : "rejected locally");
+      ClientLog.v("AutoMLG", "Pick up {}", var1 ? "requested" : "rejected locally");
    }
 
    public enum Type_g {

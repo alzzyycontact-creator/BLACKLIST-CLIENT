@@ -1,10 +1,10 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cr;
-import com.blacklistclient.g9;
-import com.blacklistclient.q8;
-import com.blacklistclient.ug;
-import com.blacklistclient.y2;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.GuiDrawingSupport394;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport730;
+import com.blacklistclient.ClientSupport791;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.class_1297;
@@ -14,10 +14,10 @@ import net.minecraft.class_238;
 import net.minecraft.class_243;
 
 public class TriggerBotModule extends Module {
-   private final lo v = this.addSetting(new lo("Delay", "Attack delay (ticks)", 0.0, 0.0, 10.0, 1.0));
-   private final l3 r = this.addSetting(new l3("Players Only", "Only attack players", false));
-   private final l3 P = this.addSetting(new l3("Smart Delay", "Wait for attack cooldown", true));
-   private final y2 x = new y2();
+   private final NumericSetting v = this.addSetting(new NumericSetting("Delay", "Attack delay (ticks)", 0.0, 0.0, 10.0, 1.0));
+   private final BooleanSetting r = this.addSetting(new BooleanSetting("Players Only", "Only attack players", false));
+   private final BooleanSetting P = this.addSetting(new BooleanSetting("Smart Delay", "Wait for attack cooldown", true));
+   private final ClientSupport791 x = new ClientSupport791();
    private class_1297 f;
    private String Y = "Waiting for a target";
    private long M;
@@ -28,20 +28,20 @@ public class TriggerBotModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 
    @Override
    public void onDisable() {
       this.j("Waiting for a target");
-      q8.v("TriggerBot", "Released target and queued attack");
+      ClientLog.v("TriggerBot", "Released target and queued attack");
    }
 
    private void j(String var1) {
       this.f = null;
       this.x.N();
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       this.K(var1);
    }
 
@@ -66,7 +66,7 @@ public class TriggerBotModule extends Module {
          if ((var12 | -var12) >>> 31 == 0) {
             this.j("Waiting for a target");
          } else {
-            String var2 = cr.l(var1, mc.field_1724.method_55755(), mc.field_1724.method_5720());
+            String var2 = BooleanControlSupport299.l(var1, mc.field_1724.method_55755(), mc.field_1724.method_5720());
             if (var2 != null) {
                this.j("Waiting: " + var2);
             } else {
@@ -79,7 +79,7 @@ public class TriggerBotModule extends Module {
                   this.K("Waiting for delay");
                } else {
                   if (this.P.getValue()) {
-                     int var16 = ((cr.A()) ? 1 : 0);
+                     int var16 = ((BooleanControlSupport299.A()) ? 1 : 0);
                      boolean var10 = false;
                      byte var9 = (byte)var16;
                      var16 = Integer.signum(var9);
@@ -90,9 +90,9 @@ public class TriggerBotModule extends Module {
                   }
 
                   this.K("Ready");
-                  cr.U(this, var1, mc.field_1724.method_55755(), this.P.getValue(), () -> this.q() && this.f == var1 && this.u(var1), 1, () -> {
+                  BooleanControlSupport299.U(this, var1, mc.field_1724.method_55755(), this.P.getValue(), () -> this.q() && this.f == var1 && this.u(var1), 1, () -> {
                      this.x.F(var1, mc.field_1687.method_75260());
-                     g9.n();
+                     GuiDrawingSupport394.n();
                      this.K("Attacked " + var1.method_5477().getString());
                   }, var1x -> this.K("Waiting: " + var1x));
                }
@@ -103,7 +103,7 @@ public class TriggerBotModule extends Module {
 
    private boolean q() {
       return this.isInGame()
-         && cr.f()
+         && BooleanControlSupport299.f()
          && mc.method_1569()
          && mc.method_18506() == null
          && !mc.field_1724.method_6115()
@@ -134,7 +134,7 @@ public class TriggerBotModule extends Module {
       for (class_1297 var10 : var5) {
          if (var10 != var0 && var10.method_5863() && !var10.method_7325() && !var10.method_31481() && var10.method_5668() != var0.method_5668()) {
             class_238 var11 = var10.method_5829().method_1014(var10.method_5871());
-            var var12 = ug.p(var1, var2, var11, var3);
+            var var12 = VectorGeometrySupport730.p(var1, var2, var11, var3);
             if (!var12.isEmpty()) {
                double var13 = var1.method_1025((class_243)var12.get());
                if (var13 < var7) {
@@ -154,7 +154,7 @@ public class TriggerBotModule extends Module {
          long var2 = System.nanoTime() / 1000000L;
          if (var2 - this.M >= 1000L) {
             this.M = var2;
-            q8.v("TriggerBot", "{}", var1);
+            ClientLog.v("TriggerBot", "{}", var1);
          }
       }
    }
@@ -162,7 +162,7 @@ public class TriggerBotModule extends Module {
    @Override
    public void onEnable() {
       this.j("Waiting for a target");
-      q8.v("TriggerBot", "Fresh body-ray trigger active; delay={}, cooldown={}, players={}", this.v.getValue(), this.P.getValue(), this.r.getValue());
+      ClientLog.v("TriggerBot", "Fresh body-ray trigger active; delay={}, cooldown={}, players={}", this.v.getValue(), this.P.getValue(), this.r.getValue());
    }
 
    @Override

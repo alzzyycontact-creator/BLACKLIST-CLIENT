@@ -5,17 +5,17 @@ import com.blacklistclient.module.Module;
 
 public final class WavingFoliageModule extends Module {
    private static WavingFoliageModule j;
-   public final com.blacklistclient.module.l3 S = this.addSetting(new com.blacklistclient.module.l3("Leaves", "Leaves and vines sway", true));
-   public final com.blacklistclient.module.l3 K = this.addSetting(
-      new com.blacklistclient.module.l3("Trees", "Bend natural trees from their planted base; log buildings stay still", true)
+   public final com.blacklistclient.module.BooleanSetting S = this.addSetting(new com.blacklistclient.module.BooleanSetting("Leaves", "Leaves and vines sway", true));
+   public final com.blacklistclient.module.BooleanSetting K = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting("Trees", "Bend natural trees from their planted base; log buildings stay still", true)
    );
-   public final com.blacklistclient.module.l3 v = this.addSetting(
-      new com.blacklistclient.module.l3("Plants", "Grass, flowers, crops and saplings bend from their base", true)
+   public final com.blacklistclient.module.BooleanSetting v = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting("Plants", "Grass, flowers, crops and saplings bend from their base", true)
    );
-   public final com.blacklistclient.module.lo z = this.addSetting(new com.blacklistclient.module.lo("Strength", "How far foliage sways", 1.0, 0.2, 3.0, 0.1));
-   public final com.blacklistclient.module.lo Q = this.addSetting(new com.blacklistclient.module.lo("Speed", "Wind animation speed", 1.0, 0.2, 3.0, 0.1));
-   public final com.blacklistclient.module.lo G = this.addSetting(
-      new com.blacklistclient.module.lo("Gusts", "Variation in wind strength, percent", 60.0, 0.0, 100.0, 5.0)
+   public final com.blacklistclient.module.NumericSetting z = this.addSetting(new com.blacklistclient.module.NumericSetting("Strength", "How far foliage sways", 1.0, 0.2, 3.0, 0.1));
+   public final com.blacklistclient.module.NumericSetting Q = this.addSetting(new com.blacklistclient.module.NumericSetting("Speed", "Wind animation speed", 1.0, 0.2, 3.0, 0.1));
+   public final com.blacklistclient.module.NumericSetting G = this.addSetting(
+      new com.blacklistclient.module.NumericSetting("Gusts", "Variation in wind strength, percent", 60.0, 0.0, 100.0, 5.0)
    );
 
    public WavingFoliageModule() {
@@ -29,7 +29,7 @@ public final class WavingFoliageModule extends Module {
 
    @Override
    public String getStatus() {
-      return this.isRuntimeActive() && qs.k$asboolean() ? "Material fallback" : "";
+      return this.isRuntimeActive() && RenderPipelineSupport632.k$asboolean() ? "Material fallback" : "";
    }
 
    public static WavingFoliageModule y() {
@@ -37,7 +37,7 @@ public final class WavingFoliageModule extends Module {
    }
 
    private void L() {
-      qs.O();
+      RenderPipelineSupport632.O();
    }
 
    @Override
@@ -48,6 +48,6 @@ public final class WavingFoliageModule extends Module {
    @Override
    public void onDisable() {
       this.L();
-      qs.B();
+      RenderPipelineSupport632.B();
    }
 }

@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.l2;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport522;
+import com.blacklistclient.ClientLog;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
@@ -16,12 +16,12 @@ import net.minecraft.class_4184;
 import org.joml.Vector3f;
 
 public class TracersModule extends Module {
-   private final l3 K = this.addSetting(new l3("Players", "Trace players", true));
-   private final l3 H = this.addSetting(new l3("Mobs", "Trace hostile mobs", false));
-   private final l3 S = this.addSetting(new l3("Animals", "Trace animals", false));
-   private final lo U = this.addSetting(new lo("Range", "Max tracer range", 96.0, 16.0, 256.0, 8.0));
-   private final lo Y = this.addSetting(new lo("Max Entities", "Nearest targets drawn", 64.0, 8.0, 256.0, 8.0));
-   private final l2 d = new l2(var1 -> this.addSetting(var1), false);
+   private final BooleanSetting K = this.addSetting(new BooleanSetting("Players", "Trace players", true));
+   private final BooleanSetting H = this.addSetting(new BooleanSetting("Mobs", "Trace hostile mobs", false));
+   private final BooleanSetting S = this.addSetting(new BooleanSetting("Animals", "Trace animals", false));
+   private final NumericSetting U = this.addSetting(new NumericSetting("Range", "Max tracer range", 96.0, 16.0, 256.0, 8.0));
+   private final NumericSetting Y = this.addSetting(new NumericSetting("Max Entities", "Nearest targets drawn", 64.0, 8.0, 256.0, 8.0));
+   private final BooleanControlSupport522 d = new BooleanControlSupport522(var1 -> this.addSetting(var1), false);
 
    public TracersModule() {
       super("Tracers", "Draw lines to entities", Category.RENDER, -1);
@@ -37,7 +37,7 @@ public class TracersModule extends Module {
             float var4 = mc.method_61966().method_60637(false);
 
             try {
-               for (class_1297 var6 : l2.Q(
+               for (class_1297 var6 : BooleanControlSupport522.Q(
                   mc.field_1687.method_18112(),
                   mc.field_1724,
                   this.U.getValue(),
@@ -50,28 +50,28 @@ public class TracersModule extends Module {
                      )
                )) {
                   int var7 = var6 instanceof class_1657 ? -4221441 : (var6 instanceof class_1569 ? -943189 : -7677757);
-                  int var8 = this.d.C(var7, mc.field_1724.method_5739(var6), this.U.getValue(), l2.l((class_1309)var6), var6.method_5628());
-                  this.d.O(var3, l2.i(var6, var4).method_1031(0.0, var6.method_17682() * 0.5, 0.0), var8);
+                  int var8 = this.d.C(var7, mc.field_1724.method_5739(var6), this.U.getValue(), BooleanControlSupport522.l((class_1309)var6), var6.method_5628());
+                  this.d.O(var3, BooleanControlSupport522.i(var6, var4).method_1031(0.0, var6.method_17682() * 0.5, 0.0), var8);
                }
             } catch (RuntimeException var9) {
-               q8.O("ESP", "Tracer overlay failed", var9);
+               ClientLog.O("ESP", "Tracer overlay failed", var9);
             }
          }
       }
    }
 
-   public List<lb<?>> L() {
+   public List<Setting<?>> L() {
       return List.of(this.K, this.H, this.S);
    }
 
-   public List<lb<?>> O() {
-      ArrayList<lb<?>> var1 = new ArrayList<>(List.of(this.U));
+   public List<Setting<?>> O() {
+      ArrayList<Setting<?>> var1 = new ArrayList<>(List.of(this.U));
       var1.addAll(this.d.v());
       var1.addAll(this.d.P());
       return List.copyOf(var1);
    }
 
-   public List<lb<?>> o() {
+   public List<Setting<?>> o() {
       return List.of(this.Y);
    }
 }

@@ -1,10 +1,10 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.ez;
-import com.blacklistclient.k;
-import com.blacklistclient.q8;
-import com.blacklistclient.wi;
-import com.blacklistclient.ws;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.GuiDrawingSupport518;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.BinaryBufferSupport771;
+import com.blacklistclient.RenderPipelineSupport779;
 import java.util.ArrayDeque;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.class_1297;
@@ -16,12 +16,12 @@ import net.minecraft.class_408;
 public final class ClickPulseModule extends Module {
    private static final int W = 12;
    private static ClickPulseModule C;
-   private final li b = this.addSetting(new li("Trigger", "Which clicks start a pulse", "Both", "Both", "Left", "Right", "On Hit"));
-   private final lo U = this.addSetting(new lo("Size", "Final ring radius", 14.0, 6.0, 40.0, 1.0));
-   private final lo f = this.addSetting(new lo("Duration", "Milliseconds until the ring fades out", 350.0, 120.0, 1000.0, 10.0));
-   private final lo G = this.addSetting(new lo("Thickness", "Ring width in screen pixels", 2.0, 2.0, 8.0, 2.0));
-   private final l3 N = this.addSetting(new l3("Theme Color", "Follow the interface accent color", true));
-   private final l0 v = this.addSetting(new l0("Color", "Ring color and opacity", -1));
+   private final ChoiceSetting b = this.addSetting(new ChoiceSetting("Trigger", "Which clicks start a pulse", "Both", "Both", "Left", "Right", "On Hit"));
+   private final NumericSetting U = this.addSetting(new NumericSetting("Size", "Final ring radius", 14.0, 6.0, 40.0, 1.0));
+   private final NumericSetting f = this.addSetting(new NumericSetting("Duration", "Milliseconds until the ring fades out", 350.0, 120.0, 1000.0, 10.0));
+   private final NumericSetting G = this.addSetting(new NumericSetting("Thickness", "Ring width in screen pixels", 2.0, 2.0, 8.0, 2.0));
+   private final BooleanSetting N = this.addSetting(new BooleanSetting("Theme Color", "Follow the interface accent color", true));
+   private final ClientSupport572 v = this.addSetting(new ClientSupport572("Color", "Ring color and opacity", -1));
    private final ArrayDeque<Long> t = new ArrayDeque<>();
 
    public ClickPulseModule() {
@@ -30,18 +30,18 @@ public final class ClickPulseModule extends Module {
       this.v.O(() -> !this.N.getValue());
       this.b.a(var1 -> {
          this.t.clear();
-         q8.G("ClickPulse", "Trigger selected: {}", var1);
+         ClientLog.G("ClickPulse", "Trigger selected: {}", var1);
       });
       HudElementRegistry.addLast(
          class_2960.method_60655("blacklist-client", "clickpulse"),
          (var1, var2) -> {
             if (!this.t.isEmpty()) {
                class_310 var3 = getMc();
-               var1 = wi.p(var1, false, false);
+               var1 = BinaryBufferSupport771.p(var1, false, false);
                if (var1 == null) {
                   this.t.clear();
                } else {
-                  k.U(var1);
+                  GuiDrawingSupport518.U(var1);
                   if (this.isOperational()
                      && this.isInGame()
                      && !var3.field_1690.field_1842
@@ -49,7 +49,7 @@ public final class ClickPulseModule extends Module {
                      && (var3.field_1755 == null || var3.field_1755.getClass() == class_408.class)) {
                      int var4 = var3.method_22683().method_4486();
                      int var5 = var3.method_22683().method_4502();
-                     k.Type_l var6 = k.m("crosshair");
+                     GuiDrawingSupport518.Type_l var6 = GuiDrawingSupport518.m("crosshair");
                      if (CustomCrosshairModule.y() && !var6.q()) {
                         var6.O(var4, var5);
                         var6.e(var1, var6.l(var4), var6.M(var5));
@@ -115,7 +115,7 @@ public final class ClickPulseModule extends Module {
    }
 
    private int K$asint() {
-      return this.N.getValue() ? ez.a | 0xFF000000 : this.v.getValue();
+      return this.N.getValue() ? ClientData346.a | 0xFF000000 : this.v.getValue();
    }
 
    private void N(class_332 var1, double var2, double var4) {
@@ -153,7 +153,7 @@ public final class ClickPulseModule extends Module {
                         break;
                      }
 
-                     ws.X(var1, -var30, -var30, 2 * var30, 2 * var30, var30, var27);
+                     RenderPipelineSupport779.X(var1, -var30, -var30, 2 * var30, 2 * var30, var30, var27);
                   }
                }
             }

@@ -3,9 +3,9 @@ package com.blacklistclient.module;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklist.obf.q4031f93fe72647cb.q5eca7d3b6cc64742;
-import com.blacklistclient.q8;
-import com.blacklistclient.sp;
+import com.blacklist.obf.q4031f93fe72647cb.Minecraft10538Accessor077;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.BinaryBufferSupport667;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -37,7 +37,7 @@ public final class SkinChangerModule extends Module {
       var1.setDaemon(true);
       return var1;
    });
-   private final li v = this.addSetting(new li("Skin", "Choose a PNG from the skins folder", "None", "None", "Default") {
+   private final ChoiceSetting v = this.addSetting(new ChoiceSetting("Skin", "Choose a PNG from the skins folder", "None", "None", "Default") {
       @Override
       public boolean isSearchable() {
          return true;
@@ -59,8 +59,8 @@ public final class SkinChangerModule extends Module {
          super.setValue(var1);
       }
    });
-   private final li z = this.addSetting(new li("Model", "Auto uses the copied player's arm type", "Auto", "Auto", "Wide", "Slim"));
-   private final aj E = this.addSetting(new aj("Copy Player", "Minecraft username; leave empty to use the selected skin", ""));
+   private final ChoiceSetting z = this.addSetting(new ChoiceSetting("Model", "Auto uses the copied player's arm type", "Auto", "Auto", "Wide", "Slim"));
+   private final ClientSupport562 E = this.addSetting(new ClientSupport562("Copy Player", "Minecraft username; leave empty to use the selected skin", ""));
    private final AtomicLong Y = new AtomicLong();
    private class_2960 N;
    private boolean X;
@@ -115,7 +115,7 @@ public final class SkinChangerModule extends Module {
             mc.execute(() -> class_156.method_668().method_60932(var1));
          } catch (Exception var3) {
             this.u = "Could not open skins folder";
-            q8.u("SkinChanger", "Folder stage failed", var3);
+            ClientLog.u("SkinChanger", "Folder stage failed", var3);
          }
       });
    }
@@ -142,7 +142,7 @@ public final class SkinChangerModule extends Module {
                mc.execute(() -> this.v.k(var9));
             } catch (Exception var8) {
                this.u = "Could not read skins folder";
-               q8.u("SkinChanger", "Library stage failed", var8);
+               ClientLog.u("SkinChanger", "Library stage failed", var8);
             }
          }
       );
@@ -162,7 +162,7 @@ public final class SkinChangerModule extends Module {
       this.g();
       this.A = this.J = "";
       this.u = "Original skin restored";
-      q8.G("SkinChanger", "Disabled; local texture released");
+      ClientLog.G("SkinChanger", "Disabled; local texture released");
    }
 
    @Override
@@ -231,13 +231,13 @@ public final class SkinChangerModule extends Module {
                                  var7 = var27.readNBytes(131073);
                               }
                            } else {
-                              JsonObject var9 = com.blacklistclient.lh.z("https://api.mojang.com/users/profiles/minecraft/" + var1, 8192);
+                              JsonObject var9 = com.blacklistclient.BinaryBufferSupport538.z("https://api.mojang.com/users/profiles/minecraft/" + var1, 8192);
                               String var10 = var9.get("id").getAsString();
                               if (!var10.matches("[a-fA-F0-9]{32}")) {
                                  throw new IllegalArgumentException("Invalid player profile");
                               }
 
-                              JsonObject var11 = com.blacklistclient.lh.z("https://sessionserver.mojang.com/session/minecraft/profile/" + var10, 32768);
+                              JsonObject var11 = com.blacklistclient.BinaryBufferSupport538.z("https://sessionserver.mojang.com/session/minecraft/profile/" + var10, 32768);
                               JsonObject var12 = null;
 
                               for (JsonElement var14 : var11.getAsJsonArray("properties")) {
@@ -262,30 +262,30 @@ public final class SkinChangerModule extends Module {
                               }
 
                               var8 = (byte)(var12.has("metadata") && "slim".equals(var12.getAsJsonObject("metadata").get("model").getAsString()) ? 1 : 0);
-                              var7 = com.blacklistclient.lh.m(var29, 131072);
+                              var7 = com.blacklistclient.BinaryBufferSupport538.m(var29, 131072);
                            }
 
                            J(var7);
                            var6 = class_1011.method_4309(new ByteArrayInputStream(var7));
-                           var6 = q5eca7d3b6cc64742.blacklistProcessSkin(var6, "Skin Changer");
+                           var6 = Minecraft10538Accessor077.blacklistProcessSkin(var6, "Skin Changer");
                            class_1011 var26 = var6;
                            var6 = null;
                            byte var28 = var8;
                            mc.execute(() -> {
                               if (var3 == this.Y.get() && this.K()) {
                                  try {
-                                    class_2960 var7x = sp.r("skin-changer-" + var3, var26);
+                                    class_2960 var7x = BinaryBufferSupport667.r("skin-changer-" + var3, var26);
                                     this.g();
                                     this.N = var7x;
                                     this.X = ((var28) != 0);
                                     this.A = var1;
                                     this.J = var2;
                                     this.u = var1.isEmpty() ? var2 : "Copied " + var1;
-                                    q8.G("SkinChanger", "Skin applied: {}, model={}", this.u, this.z.getValue());
+                                    ClientLog.G("SkinChanger", "Skin applied: {}, model={}", this.u, this.z.getValue());
                                  } catch (RuntimeException var8x) {
                                     var26.close();
                                     this.u = "Texture registration failed";
-                                    q8.u("SkinChanger", "GPU registration failed; previous skin retained", var8x);
+                                    ClientLog.u("SkinChanger", "GPU registration failed; previous skin retained", var8x);
                                  }
                               } else {
                                  var26.close();
@@ -296,7 +296,7 @@ public final class SkinChangerModule extends Module {
                               if (var3 == this.Y.get() && this.K()) {
                                  this.u = "Skin failed: " + var23.getMessage();
                                  this.C = System.nanoTime() + 30000000000L;
-                                 q8.u("SkinChanger", "Resolve/decode failed; original or previous skin retained", var23);
+                                 ClientLog.u("SkinChanger", "Resolve/decode failed; original or previous skin retained", var23);
                               }
                            });
                         } finally {
@@ -352,7 +352,7 @@ public final class SkinChangerModule extends Module {
    }
 
    private void g() {
-      sp.G(this.N);
+      BinaryBufferSupport667.G(this.N);
       this.N = null;
    }
 
@@ -370,7 +370,7 @@ public final class SkinChangerModule extends Module {
             this.B = true;
             this.A = this.J = "";
             this.C = 0L;
-            q8.v("SkinChanger", "Menu preview loading the saved selection without a world");
+            ClientLog.v("SkinChanger", "Menu preview loading the saved selection without a world");
          }
 
          this.onTick();
@@ -381,7 +381,7 @@ public final class SkinChangerModule extends Module {
             this.Y.incrementAndGet();
             this.g();
             this.A = this.J = "";
-            q8.v("SkinChanger", "Menu preview ended; local texture released");
+            ClientLog.v("SkinChanger", "Menu preview ended; local texture released");
          }
 
          return var1;

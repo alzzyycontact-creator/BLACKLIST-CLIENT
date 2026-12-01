@@ -1,20 +1,20 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListBrandGeometry;
-import com.blacklistclient.e6;
-import com.blacklistclient.c3;
-import com.blacklistclient.c5;
-import com.blacklistclient.e5;
-import com.blacklistclient.ei;
-import com.blacklistclient.ez;
-import com.blacklistclient.f1;
-import com.blacklistclient.gd;
-import com.blacklistclient.q8;
-import com.blacklistclient.qd;
-import com.blacklistclient.qo;
-import com.blacklistclient.ti;
-import com.blacklistclient.u9;
-import com.blacklistclient.wc;
+import com.blacklistclient.WorldOutlineGeometry;
+import com.blacklistclient.ClientSupport276;
+import com.blacklistclient.ClientSupport277;
+import com.blacklistclient.MinecraftClientSupport315;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.WorldEffectRenderer;
+import com.blacklistclient.ParticleSimulation;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport617;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.ParticleSpawnParameters;
+import com.blacklistclient.ClientState722;
+import com.blacklistclient.RenderSystemSupport765;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1309;
@@ -24,10 +24,10 @@ import net.minecraft.class_310;
 
 public final class TargetAuraModule extends Module {
    private static TargetAuraModule D;
-   private final li n = this.addSetting(
-      new li("Style", "Composed target effect", "Orbit", "Orbit", "Helix", "Energy", "Halo", "Atom", "Vortex", "Scanner", "BlackList")
+   private final ChoiceSetting n = this.addSetting(
+      new ChoiceSetting("Style", "Composed target effect", "Orbit", "Orbit", "Helix", "Energy", "Halo", "Atom", "Vortex", "Scanner", "BlackList")
    );
-   private final li G = this.addSetting(new li("Source", "Read-only target source", "Auto", "Auto", "Aura", "Combat", "Crosshair") {
+   private final ChoiceSetting G = this.addSetting(new ChoiceSetting("Source", "Read-only target source", "Auto", "Auto", "Aura", "Combat", "Crosshair") {
       @Override
       public void setValue(String var1) {
          super.setValue(TargetAuraModule.A(var1));
@@ -38,19 +38,19 @@ public final class TargetAuraModule extends Module {
          return super.acceptsValue(TargetAuraModule.A(var1));
       }
    });
-   private final lo t = this.addSetting(new lo("Speed", "Cycles per second", 0.65, 0.1, 3.0, 0.05));
-   private final lo R = this.addSetting(new lo("Width", "Trail width", 0.045, 0.01, 0.15, 0.005));
-   private final lo F = this.addSetting(new lo("Particles Per Second", "Persistent aura emission", 18.0, 0.0, 60.0, 1.0));
-   private final l3 y = this.addSetting(new l3("Bloom", "Explicit glow pass", true));
-   private final l3 p = this.addSetting(new l3("Theme Colors", "Follow current theme", true));
-   private final l0 O = this.addSetting(new l0("Color", "Primary color", ez.a));
-   private final l0 i = this.addSetting(new l0("Gradient", "Secondary color", ez.f));
-   private final ti f = new ti();
+   private final NumericSetting t = this.addSetting(new NumericSetting("Speed", "Cycles per second", 0.65, 0.1, 3.0, 0.05));
+   private final NumericSetting R = this.addSetting(new NumericSetting("Width", "Trail width", 0.045, 0.01, 0.15, 0.005));
+   private final NumericSetting F = this.addSetting(new NumericSetting("Particles Per Second", "Persistent aura emission", 18.0, 0.0, 60.0, 1.0));
+   private final BooleanSetting y = this.addSetting(new BooleanSetting("Bloom", "Explicit glow pass", true));
+   private final BooleanSetting p = this.addSetting(new BooleanSetting("Theme Colors", "Follow current theme", true));
+   private final ClientSupport572 O = this.addSetting(new ClientSupport572("Color", "Primary color", ClientData346.a));
+   private final ClientSupport572 i = this.addSetting(new ClientSupport572("Gradient", "Secondary color", ClientData346.f));
+   private final ParticleSpawnParameters f = new ParticleSpawnParameters();
    private final ArrayList<BrandStroke> brandStrokes = new ArrayList<>(576);
    private double r;
    private int m;
-   private final c3 u = new c3();
-   private final qd.x[] V = new qd.x[18];
+   private final ClientSupport276 u = new ClientSupport276();
+   private final VectorGeometrySupport617.x[] V = new VectorGeometrySupport617.x[18];
    private double I;
    private final ArrayList<TargetAuraModule.Type_h> h;
    private final ArrayList<TargetAuraModule.l> b;
@@ -68,7 +68,7 @@ public final class TargetAuraModule extends Module {
       super("TargetAura", "Show glowing effects around your target", Category.VISUALS, -1);
 
       for (int var1 = 0; var1 < this.V.length; var1++) {
-         this.V[var1] = new qd.x(65);
+         this.V[var1] = new VectorGeometrySupport617.x(65);
       }
 
       this.I = Double.NaN;
@@ -78,18 +78,18 @@ public final class TargetAuraModule extends Module {
       D = this;
       this.O.O(() -> !this.p.getValue());
       this.i.O(() -> !this.p.getValue());
-      this.n.a(var0 -> q8.G("TargetAura", "Style changed: {}", var0));
+      this.n.a(var0 -> ClientLog.G("TargetAura", "Style changed: {}", var0));
    }
 
    public static TargetAuraModule p() {
       return D;
    }
 
-   public List<lb<?>> y() {
+   public List<Setting<?>> y() {
       return List.of(this.n, this.G, this.t, this.R, this.F, this.y);
    }
 
-   public List<lb<?>> l() {
+   public List<Setting<?>> l() {
       return List.of(this.p, this.O, this.i);
    }
 
@@ -99,7 +99,7 @@ public final class TargetAuraModule extends Module {
 
    @Override
    public void onEnable() {
-      q8.G(
+      ClientLog.G(
          "TargetAura",
          "Expanded body-height aura: style={}, width={}, particle rate={}/s; readable base with bloom off",
          this.n.getValue(),
@@ -110,7 +110,7 @@ public final class TargetAuraModule extends Module {
 
    @Override
    public void onTick() {
-      class_1309 var1 = e5.U(this.G.getValue());
+      class_1309 var1 = MinecraftClientSupport315.U(this.G.getValue());
       if (var1 == null) {
          this.r = 0.0;
       } else {
@@ -122,8 +122,8 @@ public final class TargetAuraModule extends Module {
          int var4 = var2;
          int var10000 = Integer.signum(var4);
          if ((var10000 | -var10000) >>> 31 != 0) {
-            ti var3 = this.L(var2, var1.method_17681(), var1.method_17682());
-            wc.i.V(var1.method_73189().method_1031(0.0, this.D(var1.method_17682()), 0.0), var3);
+            ParticleSpawnParameters var3 = this.L(var2, var1.method_17681(), var1.method_17682());
+            RenderSystemSupport765.i.V(var1.method_73189().method_1031(0.0, this.D(var1.method_17682()), 0.0), var3);
          }
       }
    }
@@ -136,15 +136,15 @@ public final class TargetAuraModule extends Module {
       }
    }
 
-   public ti L(int var1, double var2, double var4) {
+   public ParticleSpawnParameters L(int var1, double var2, double var4) {
       this.f.t = 2;
       this.f.G = var1;
-      this.f.z = ti.SpawnShape.O;
+      this.f.z = ParticleSpawnParameters.SpawnShape.O;
       boolean var6 = this.n.G("BlackList");
       this.f.E = this.f.h = (var2 * 0.75 + 0.35) * (var6 ? 2.6 : 2.0);
       this.f.A = var4 * (this.n.G("Halo") ? 0.08 : (var6 ? 0.1 : 0.8));
-      this.f.l = this.p.getValue() ? ez.a : this.O.getValue();
-      this.f.b = this.p.getValue() ? ez.f : this.i.getValue();
+      this.f.l = this.p.getValue() ? ClientData346.a : this.O.getValue();
+      this.f.b = this.p.getValue() ? ClientData346.f : this.i.getValue();
       this.f.i = 0.85;
       this.f.B = 1.4;
       this.f.M = 0.055;
@@ -156,8 +156,8 @@ public final class TargetAuraModule extends Module {
       this.f.v = 0.3;
       this.f.X = 1.5;
       this.f.a = this.y.getValue();
-      this.f.Q = gd.Shape.f;
-      this.f.x = ti.Blend.l;
+      this.f.Q = ParticleSimulation.Shape.f;
+      this.f.x = ParticleSpawnParameters.Blend.l;
       this.f.r = 1.0;
       if (var6) {
          this.f.X = 0.6;
@@ -165,11 +165,11 @@ public final class TargetAuraModule extends Module {
       }
 
       if (!this.n.G("Halo")) {
-         this.f.l = ei.R(this.f.l, 0.85);
-         this.f.b = ei.R(this.f.b, 0.65);
+         this.f.l = AwtGeometrySupport329.R(this.f.l, 0.85);
+         this.f.b = AwtGeometrySupport329.R(this.f.b, 0.65);
          this.f.F = 0.11;
          if (++this.m % 9 == 0) {
-            this.f.Q = gd.Shape.P;
+            this.f.Q = ParticleSimulation.Shape.P;
             this.f.M = 0.025;
             this.f.F = 0.045;
             this.f.i = 0.18;
@@ -177,7 +177,7 @@ public final class TargetAuraModule extends Module {
             this.f.O = 0.75;
             this.f.r = 0.35;
             this.f.v = 0.08;
-            this.f.l = ei.W(this.f.l, this.f.l & 0xFF000000 | 16777215, 0.35);
+            this.f.l = AwtGeometrySupport329.W(this.f.l, this.f.l & 0xFF000000 | 16777215, 0.35);
          }
       }
 
@@ -192,13 +192,13 @@ public final class TargetAuraModule extends Module {
          this.b.clear();
          this.brandStrokes.clear();
 
-         for (qd.x var5 : this.V) {
+         for (VectorGeometrySupport617.x var5 : this.V) {
             var5.T();
          }
 
          if (this.isRuntimeActive()) {
-            class_1309 var24 = e5.U(this.G.getValue());
-            double var25 = this.u.u(qo.x(), this.t.getValue());
+            class_1309 var24 = MinecraftClientSupport315.U(this.G.getValue());
+            double var25 = this.u.u(ClientSupport628.x(), this.t.getValue());
             if (var24 == null) {
                this.w = null;
                this.Z = -1;
@@ -209,34 +209,34 @@ public final class TargetAuraModule extends Module {
                this.d = this.y.getValue();
                double var6 = var24.method_17681() * 0.75 + 0.35;
                double var8 = var24.method_17682();
-               int var10 = this.p.getValue() ? ez.a : this.O.getValue();
-               int var11 = this.p.getValue() ? ez.f : this.i.getValue();
+               int var10 = this.p.getValue() ? ClientData346.a : this.O.getValue();
+               int var11 = this.p.getValue() ? ClientData346.f : this.i.getValue();
                if (this.n.G("Orbit") || this.n.G("Helix")) {
                   boolean var27 = this.n.G("Helix");
 
                   for (int var13 = 0; var13 < 2; var13++) {
-                     qd.x var14 = this.V[var13];
+                     VectorGeometrySupport617.x var14 = this.V[var13];
 
                      for (int var15 = 0; var15 <= 64; var15++) {
                         double var16 = var15 / 64.0;
                         class_243 var18 = M(var26, var6, var8, var25, var13, var16, var27);
                         double var19 = var27 ? Math.sin(Math.PI * var16) : W(var16);
                         double var21 = this.R.getValue() * var19 * 3.4;
-                        int var23 = ei.R(ei.W(var11, var10, var16), 0.92 * (var27 ? Math.sin(Math.PI * var16) : Math.pow(var16, 0.65)));
+                        int var23 = AwtGeometrySupport329.R(AwtGeometrySupport329.W(var11, var10, var16), 0.92 * (var27 ? Math.sin(Math.PI * var16) : Math.pow(var16, 0.65)));
                         var14.x(var18, var21, var23);
                      }
 
                      double var31 = var27 ? 0.5 + 0.44 * Math.sin(var25 * 0.33 + var13 * Math.PI) : 1.0;
-                     this.X(M(var26, var6, var8, var25, var13, var31, var27), this.R.getValue() * (var27 ? 1.6 : 2.1), ei.W(var11, var10, var31));
+                     this.X(M(var26, var6, var8, var25, var13, var31, var27), this.R.getValue() * (var27 ? 1.6 : 2.1), AwtGeometrySupport329.W(var11, var10, var31));
                   }
 
-                  this.i(var26.method_1031(0.0, 0.055, 0.0), var6 * 1.05, this.R.getValue() * 2.0, ei.R(var11, 0.55));
+                  this.i(var26.method_1031(0.0, 0.055, 0.0), var6 * 1.05, this.R.getValue() * 2.0, AwtGeometrySupport329.R(var11, 0.55));
                } else if (this.n.G("Energy")) {
                   this.Z(this.V[0], var26, var6, var8 * 0.48, var8, var25, var10, var11);
                   this.Z(this.V[1], var26, var6 * 0.92, var8 * 0.88, var8, -var25 * 0.83 + 2.1, var11, var10);
-                  this.X(W(var26, var6, var8 * 0.48, var8, var25, qo.x(), 1.0), this.R.getValue() * 2.1, var10);
-                  this.X(W(var26, var6 * 0.92, var8 * 0.88, var8, -var25 * 0.83 + 2.1, qo.x(), 1.0), this.R.getValue() * 2.1, var11);
-                  this.i(var26.method_1031(0.0, 0.055, 0.0), var6 * 1.1, this.R.getValue() * 2.5, ei.R(var10, 0.6));
+                  this.X(W(var26, var6, var8 * 0.48, var8, var25, ClientSupport628.x(), 1.0), this.R.getValue() * 2.1, var10);
+                  this.X(W(var26, var6 * 0.92, var8 * 0.88, var8, -var25 * 0.83 + 2.1, ClientSupport628.x(), 1.0), this.R.getValue() * 2.1, var11);
+                  this.i(var26.method_1031(0.0, 0.055, 0.0), var6 * 1.1, this.R.getValue() * 2.5, AwtGeometrySupport329.R(var10, 0.6));
                } else if (this.n.G("Atom")) {
                   this.x(var26, var6, var8, var25, var10, var11);
                } else if (this.n.G("Vortex")) {
@@ -247,16 +247,16 @@ public final class TargetAuraModule extends Module {
                   this.g(var26, var6, var8, var25, var10, var11);
                } else {
                   class_243 var12 = var26.method_1031(0.0, var8 + 0.22 + Math.sin(var25 * 0.6) * 0.045, 0.0);
-                  this.i(var12, var6 * 1.05, this.R.getValue() * 3.0, ei.R(var10, 0.95));
-                  this.i(var12, var6 * 1.05, this.R.getValue() * 6.0, ei.R(var11, 0.25));
+                  this.i(var12, var6 * 1.05, this.R.getValue() * 3.0, AwtGeometrySupport329.R(var10, 0.95));
+                  this.i(var12, var6 * 1.05, this.R.getValue() * 6.0, AwtGeometrySupport329.R(var11, 0.25));
                   this.Z(this.V[0], var26, var6 * 1.05, var12.field_1351 - var26.field_1351, var8 * 0.08, var25 * 0.65, var10, var11);
-                  this.X(W(var26, var6 * 1.05, var12.field_1351 - var26.field_1351, var8 * 0.08, var25 * 0.65, qo.x(), 1.0), this.R.getValue() * 1.8, var10);
-                  this.i(var26.method_1031(0.0, 0.055, 0.0), var6 * 1.05, this.R.getValue() * 2.0, ei.R(var11, 0.55));
+                  this.X(W(var26, var6 * 1.05, var12.field_1351 - var26.field_1351, var8 * 0.08, var25 * 0.65, ClientSupport628.x(), 1.0), this.R.getValue() * 1.8, var10);
+                  this.i(var26.method_1031(0.0, 0.055, 0.0), var6 * 1.05, this.R.getValue() * 2.0, AwtGeometrySupport329.R(var11, 0.55));
                }
 
                class_243 var28 = class_310.method_1551().field_1773.method_19418().method_71156();
 
-               for (qd.x var33 : this.V) {
+               for (VectorGeometrySupport617.x var33 : this.V) {
                   var33.k(var28);
                }
             }
@@ -268,7 +268,7 @@ public final class TargetAuraModule extends Module {
       class_1937 var3 = var1.method_73183();
       if (this.M != var3 || this.Z != var1.method_5628() || this.w != null && this.w.method_1025(var2) > 64.0) {
          this.r = 0.0;
-         wc.i.S(2);
+         RenderSystemSupport765.i.S(2);
       }
 
       this.M = var3;
@@ -281,7 +281,7 @@ public final class TargetAuraModule extends Module {
    }
 
    private void X(class_243 var1, double var2, int var4) {
-      this.b.add(new TargetAuraModule.l(var1, var2, ei.W(var4, var4 & 0xFF000000 | 16777215, 0.55)));
+      this.b.add(new TargetAuraModule.l(var1, var2, AwtGeometrySupport329.W(var4, var4 & 0xFF000000 | 16777215, 0.55)));
    }
 
    public static class_243 M(class_243 var0, double var1, double var3, double var5, int var7, double var8, boolean var10) {
@@ -301,10 +301,10 @@ public final class TargetAuraModule extends Module {
       for (int var15 = 0; var15 < 3; var15++) {
          double var16 = var6 * 0.18 + var15 * Math.PI * 2.0 / 3.0;
          double var18 = var6 * (1.0 + var15 * 0.17) + var15 * 2.1;
-         int var20 = ei.W(var8, var9, var15 / 2.0);
+         int var20 = AwtGeometrySupport329.W(var8, var9, var15 / 2.0);
 
          for (int var21 = 0; var21 <= 48; var21++) {
-            this.V[var15].x(d(var10, var11, var4, var16, var21 / 48.0 * Math.PI * 2.0), var13 * 1.3, ei.R(var20, 0.24));
+            this.V[var15].x(d(var10, var11, var4, var16, var21 / 48.0 * Math.PI * 2.0), var13 * 1.3, AwtGeometrySupport329.R(var20, 0.24));
          }
 
          for (int var24 = 0; var24 <= 32; var24++) {
@@ -313,14 +313,14 @@ public final class TargetAuraModule extends Module {
                .x(
                   d(var10, var11, var4, var16, var18 - (1.0 - var22) * Math.PI * 1.1),
                   var13 * W(var22) * 3.2,
-                  ei.R(ei.W(var9, var8, var22), 0.95 * Math.pow(var22, 0.65))
+                  AwtGeometrySupport329.R(AwtGeometrySupport329.W(var9, var8, var22), 0.95 * Math.pow(var22, 0.65))
                );
          }
 
          this.X(d(var10, var11, var4, var16, var18), var13 * 2.0, var20);
       }
 
-      this.i(var1.method_1031(0.0, 0.055, 0.0), var2 * 1.05, var13 * 2.0, ei.R(var9, 0.5));
+      this.i(var1.method_1031(0.0, 0.055, 0.0), var2 * 1.05, var13 * 2.0, AwtGeometrySupport329.R(var9, 0.5));
    }
 
    public static class_243 d(class_243 var0, double var1, double var3, double var5, double var7) {
@@ -346,15 +346,15 @@ public final class TargetAuraModule extends Module {
                .x(
                   U(var1, var2, var4, var6, var12, var16),
                   var10 * (1.6 + 1.6 * var16) * (1.0 + 0.7 * var20) * var18,
-                  ei.R(ei.W(var8, var9, var16), (0.38 + 0.57 * var20) * var18)
+                  AwtGeometrySupport329.R(AwtGeometrySupport329.W(var8, var9, var16), (0.38 + 0.57 * var20) * var18)
                );
          }
 
-         this.X(U(var1, var2, var4, var6, var12, var13), var10 * 1.9 * s(var13), ei.W(var8, var9, var13));
+         this.X(U(var1, var2, var4, var6, var12, var13), var10 * 1.9 * s(var13), AwtGeometrySupport329.W(var8, var9, var13));
       }
 
-      this.i(var1.method_1031(0.0, 0.055, 0.0), var2 * 0.8, var10 * 2.0, ei.R(var8, 0.55));
-      this.i(var1.method_1031(0.0, var4 * 1.1, 0.0), var2 * 1.36, var10 * 1.6, ei.R(var9, 0.32));
+      this.i(var1.method_1031(0.0, 0.055, 0.0), var2 * 0.8, var10 * 2.0, AwtGeometrySupport329.R(var8, 0.55));
+      this.i(var1.method_1031(0.0, var4 * 1.1, 0.0), var2 * 1.36, var10 * 1.6, AwtGeometrySupport329.R(var9, 0.32));
    }
 
    public static class_243 U(class_243 var0, double var1, double var3, double var5, int var7, double var8) {
@@ -374,8 +374,8 @@ public final class TargetAuraModule extends Module {
       double var16 = Math.sin(var12);
       double var18 = Math.abs(var16) * var4 * 0.32;
       double var20 = Math.min(1.0, var18 * 8.0);
-      this.i(var1.method_1031(0.0, var14, 0.0), var2 * 1.02, var10 * 2.6, ei.R(var8, 0.95));
-      this.i(var1.method_1031(0.0, var14, 0.0), var2 * 1.02, var10 * 7.0, ei.R(var9, 0.28));
+      this.i(var1.method_1031(0.0, var14, 0.0), var2 * 1.02, var10 * 2.6, AwtGeometrySupport329.R(var8, 0.95));
+      this.i(var1.method_1031(0.0, var14, 0.0), var2 * 1.02, var10 * 7.0, AwtGeometrySupport329.R(var9, 0.28));
 
       for (int var22 = 1; var22 <= 6 && var20 > 0.02; var22++) {
          double var23 = var22 / 6.0;
@@ -383,7 +383,7 @@ public final class TargetAuraModule extends Module {
             var1.method_1031(0.0, var14 - Math.signum(var16) * var18 * var23, 0.0),
             var2 * (1.02 - 0.04 * var23),
             var10 * 1.6,
-            ei.R(ei.W(var8, var9, var23), 0.55 * Math.pow(1.0 - var23, 1.4) * var20)
+            AwtGeometrySupport329.R(AwtGeometrySupport329.W(var8, var9, var23), 0.55 * Math.pow(1.0 - var23, 1.4) * var20)
          );
       }
 
@@ -426,8 +426,8 @@ public final class TargetAuraModule extends Module {
          );
       }
 
-      this.i(var26, var16 * 1.12, var10 * 2.4, ei.R(var8, 0.85));
-      this.i(var26, var16 * 1.24, var10 * 1.2, ei.R(var9, 0.45));
+      this.i(var26, var16 * 1.12, var10 * 2.4, AwtGeometrySupport329.R(var8, 0.85));
+      this.i(var26, var16 * 1.24, var10 * 1.2, AwtGeometrySupport329.R(var9, 0.45));
 
       for (int var30 = 1; var30 <= 4 && var24 > 0.02; var30++) {
          double var31 = var30 / 4.0;
@@ -435,7 +435,7 @@ public final class TargetAuraModule extends Module {
             var1.method_1031(0.0, var20 - Math.signum(var14) * var22 * var31, 0.0),
             var16 * 1.12 * (1.0 - 0.04 * var31),
             var10 * 1.4,
-            ei.R(ei.W(var8, var9, var31), 0.4 * Math.pow(1.0 - var31, 1.4) * var24)
+            AwtGeometrySupport329.R(AwtGeometrySupport329.W(var8, var9, var31), 0.4 * Math.pow(1.0 - var31, 1.4) * var24)
          );
       }
    }
@@ -443,9 +443,9 @@ public final class TargetAuraModule extends Module {
    private void m(class_243 center, double scale, double rotation, double time, int primary, int secondary,
                   double opacity, double widthScale, int layer, boolean sparks) {
       int index = 0;
-      for (e6.e edge : BlackListBrandGeometry.EDGES) {
+      for (WorldOutlineGeometry.e edge : BlackListBrandGeometry.EDGES) {
          double progress = (double)index++ / BlackListBrandGeometry.EDGES.size();
-         int color = ei.R(ei.W(primary, secondary, progress), opacity);
+         int color = AwtGeometrySupport329.R(AwtGeometrySupport329.W(primary, secondary, progress), opacity);
          class_243 from = brandPoint(center, edge.from(), scale, rotation);
          class_243 to = brandPoint(center, edge.to(), scale, rotation);
          brandStrokes.add(new BrandStroke(from, to, this.R.getValue() * widthScale, color));
@@ -472,7 +472,7 @@ public final class TargetAuraModule extends Module {
    }
 
    private static double W(double var0) {
-      return (0.12 + 0.88 * Math.pow(var0, 0.8)) * u9.L(var0 / 0.08);
+      return (0.12 + 0.88 * Math.pow(var0, 0.8)) * ClientState722.L(var0 / 0.08);
    }
 
    private static class_243 W(class_243 var0, double var1, double var3, double var5, double var7, double var9, double var11) {
@@ -482,13 +482,13 @@ public final class TargetAuraModule extends Module {
       return var0.method_1031(Math.cos(var13) * var17, var3 + var5 * 0.045 * Math.sin(var13 * 1.6), Math.sin(var13) * var17);
    }
 
-   public void G(f1 var1, float var2, boolean var3) {
+   public void G(WorldEffectRenderer var1, float var2, boolean var3) {
       if (this.isEnabled()) {
          if (this.Y && (!var3 || this.d)) {
-            long var4 = c5.X();
-            var1.blend(ti.Blend.l);
+            long var4 = ClientSupport277.X();
+            var1.blend(ParticleSpawnParameters.Blend.l);
 
-            for (qd.x var9 : this.V) {
+            for (VectorGeometrySupport617.x var9 : this.V) {
                var1.G(var9, true);
             }
 
@@ -496,7 +496,7 @@ public final class TargetAuraModule extends Module {
                class_243 from = stroke.from();
                class_243 to = stroke.to();
                double width = stroke.width() * (var3 ? 1.8 : 1.0);
-               int color = var3 ? ei.R(stroke.color(), 0.45) : stroke.color();
+               int color = var3 ? AwtGeometrySupport329.R(stroke.color(), 0.45) : stroke.color();
                var1.g(from.field_1352, from.field_1351, from.field_1350,
                   to.field_1352, to.field_1351, to.field_1350, width, width, color, color);
             }
@@ -507,24 +507,24 @@ public final class TargetAuraModule extends Module {
 
             for (TargetAuraModule.l var13 : this.b) {
                class_243 var14 = var13.center();
-               var1.V(var14.field_1352, var14.field_1351, var14.field_1350, var13.size() * (var3 ? 1.8 : 2.6), 0.0, ei.R(var13.color(), var3 ? 0.35 : 0.18));
+               var1.V(var14.field_1352, var14.field_1351, var14.field_1350, var13.size() * (var3 ? 1.8 : 2.6), 0.0, AwtGeometrySupport329.R(var13.color(), var3 ? 0.35 : 0.18));
                if (!var3) {
                   var1.V(var14.field_1352, var14.field_1351, var14.field_1350, var13.size(), 0.0, var13.color());
                }
             }
 
-            var1.blend(ti.Blend.G);
-            c5.w("TargetAura", var4);
+            var1.blend(ParticleSpawnParameters.Blend.G);
+            ClientSupport277.w("TargetAura", var4);
          }
       }
    }
 
-   private void Z(qd.x var1, class_243 var2, double var3, double var5, double var7, double var9, int var11, int var12) {
+   private void Z(VectorGeometrySupport617.x var1, class_243 var2, double var3, double var5, double var7, double var9, int var11, int var12) {
       for (int var13 = 0; var13 <= 32; var13++) {
          double var14 = var13 / 32.0;
-         class_243 var16 = W(var2, var3, var5, var7, var9, qo.x(), var14);
+         class_243 var16 = W(var2, var3, var5, var7, var9, ClientSupport628.x(), var14);
          double var17 = this.R.getValue() * W(var14) * 3.4;
-         int var19 = ei.R(ei.W(var12, var11, var14), Math.pow(var14, 0.65));
+         int var19 = AwtGeometrySupport329.R(AwtGeometrySupport329.W(var12, var11, var14), Math.pow(var14, 0.65));
          var1.x(var16, var17, var19);
       }
    }
@@ -542,12 +542,12 @@ public final class TargetAuraModule extends Module {
       this.b.clear();
       this.brandStrokes.clear();
 
-      for (qd.x var4 : this.V) {
+      for (VectorGeometrySupport617.x var4 : this.V) {
          var4.T();
       }
 
       this.u.K();
-      wc.i.S(2);
+      RenderSystemSupport765.i.S(2);
    }
 
    private record BrandStroke(class_243 from, class_243 to, double width, int color) {}

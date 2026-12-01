@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import net.minecraft.class_310;
 import net.minecraft.class_412;
 import net.minecraft.class_419;
@@ -10,7 +10,7 @@ import net.minecraft.class_642;
 
 public final class AutoReconnectModule extends Module {
    private static AutoReconnectModule u;
-   private final lo O = this.addSetting(new lo("Delay", "Seconds to wait before reconnecting", 3.5, 0.0, 60.0, 0.1));
+   private final NumericSetting O = this.addSetting(new NumericSetting("Delay", "Seconds to wait before reconnecting", 3.5, 0.0, 60.0, 0.1));
    private class_639 a;
    private class_642 x;
    private class_437 o;
@@ -66,7 +66,7 @@ public final class AutoReconnectModule extends Module {
 
             if (var4 - this.R >= (long)(this.O.getValue() * 1000.0)) {
                this.V = true;
-               q8.G("AutoReconnect", "Reconnecting to {}", this.x.field_3761);
+               ClientLog.G("AutoReconnect", "Reconnecting to {}", this.x.field_3761);
                class_412.method_36877(var2, var1, this.a, this.x, false, null);
             }
          }

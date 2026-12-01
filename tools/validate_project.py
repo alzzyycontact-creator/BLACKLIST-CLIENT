@@ -57,7 +57,7 @@ def check():
             # exemption for any other legacy text in these files or resources.
             compatibility_literals = {
                 'src/main/java/com/blacklistclient/ProfileShareCode.java': (b'"LARPCLIENT-"', b'"LARP-"'),
-                'src/main/java/com/blacklistclient/h.java': (b'"larpVersion"',),
+                'src/main/java/com/blacklistclient/JsonConfigurationSupport420.java': (b'"larpVersion"',),
             }
             for literal in compatibility_literals.get(name, ()):
                 data = data.replace(literal, b'"legacy-input-alias"')
@@ -92,20 +92,20 @@ def check():
     require('var5 ? BlackListBrandGeometry.EDGES :' in jump, 'JumpFX does not use BL outline')
     require('"BlackList"' in jump, 'Missing JumpFX brand mode')
     geometry = (java / 'com/blacklistclient/BlackListBrandGeometry.java').read_text()
-    edges = geometry.count('new e6.e(')
+    edges = geometry.count('new WorldOutlineGeometry.e(')
     require(6 < edges <= 512, 'Invalid/unbounded BL geometry')
-    require('yy.W' not in jump, 'JumpFX still uses old shared outline')
+    require('SharedOutlineGeometry.W' not in jump, 'JumpFX still uses old shared outline')
     crosshair = (java / 'com/blacklistclient/module/CustomCrosshairModule.java').read_text()
-    rasterizer = (java / 'com/blacklistclient/f6.java').read_text()
+    rasterizer = (java / 'com/blacklistclient/CrosshairRasterizer.java').read_text()
     require('"Crosshair geometry", "BlackList"' in crosshair, 'Missing BL crosshair default')
     require('"BlackList Image"' in crosshair and '"BlackList Text"' in rasterizer, 'Missing branded crosshair choices')
     require('R(BlackListBrandShape.emblem(), var1)' in rasterizer, 'Crosshair must draw actual BL shape')
     require('R(BlackListBrandShape.wordmark(), var1)' in rasterizer, 'Text crosshair must draw actual wordmark')
     aura = (java / 'com/blacklistclient/module/TargetAuraModule.java').read_text()
-    kill = (java / 'com/blacklistclient/c.java').read_text()
-    hat = (java / 'com/blacklistclient/jb.java').read_text()
-    require('for (e6.e edge : BlackListBrandGeometry.EDGES)' in aura, 'TargetAura must draw BL edges')
-    require('for (e6.e edge : BlackListBrandGeometry.EDGES)' in kill, 'KillFX must draw BL edges')
+    kill = (java / 'com/blacklistclient/KillEffectRenderer.java').read_text()
+    hat = (java / 'com/blacklistclient/HatEmbroideryRenderer.java').read_text()
+    require('for (WorldOutlineGeometry.e edge : BlackListBrandGeometry.EDGES)' in aura, 'TargetAura must draw BL edges')
+    require('for (WorldOutlineGeometry.e edge : BlackListBrandGeometry.EDGES)' in kill, 'KillFX must draw BL edges')
     require('for (BlackListBrandShape.Run run : BlackListBrandShape.EMBLEM_RUNS)' in hat, 'Hat embroidery must draw BL fill')
     shader = (base / 'shaders/jump/jumpring.fsh').read_text()
     require('sdBlackList(q)' in shader and 'sdTri' not in shader, 'Rune shader still uses legacy emblem')
@@ -114,7 +114,7 @@ def check():
     require('service.launchInstaller(' not in update, 'Unexpected external installer launch')
     require(not any(base.rglob('*Updater.jar')), 'Bundled legacy installer remains')
     require(not (base / 'updates/root.json').exists(), 'Unconfigured update signing root remains')
-    rpc = (java / 'com/blacklistclient/y8.java').read_text()
+    rpc = (java / 'com/blacklistclient/JsonConfigurationSupport797.java').read_text()
     require('var1 = var1 && !W.isBlank();' in rpc, 'Discord must require an owned application ID')
     if errors:
         raise ValueError('\n'.join(errors))

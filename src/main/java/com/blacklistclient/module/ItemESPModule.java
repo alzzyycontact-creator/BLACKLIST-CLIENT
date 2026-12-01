@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.l2;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport522;
+import com.blacklistclient.ClientLog;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
@@ -13,12 +13,12 @@ import net.minecraft.class_1799;
 import net.minecraft.class_238;
 
 public class ItemESPModule extends Module {
-   private final lo Y = this.addSetting(new lo("Range", "Max render range", 48.0, 8.0, 128.0, 8.0));
-   private final lo s = this.addSetting(new lo("Max Items", "Nearest drops drawn", 128.0, 16.0, 512.0, 16.0));
-   private final li V = this.addSetting(new li("Mode", "Drop highlight style", "Corners", "Box", "Corners", "Filled"));
-   private final l3 z = this.addSetting(new l3("XP Orbs", "Include experience orbs", false));
-   private final l3 b = this.addSetting(new l3("Labels", "Item name, count and distance within 24 blocks", true));
-   private final l2 B = new l2(var1 -> this.addSetting(var1));
+   private final NumericSetting Y = this.addSetting(new NumericSetting("Range", "Max render range", 48.0, 8.0, 128.0, 8.0));
+   private final NumericSetting s = this.addSetting(new NumericSetting("Max Items", "Nearest drops drawn", 128.0, 16.0, 512.0, 16.0));
+   private final ChoiceSetting V = this.addSetting(new ChoiceSetting("Mode", "Drop highlight style", "Corners", "Box", "Corners", "Filled"));
+   private final BooleanSetting z = this.addSetting(new BooleanSetting("XP Orbs", "Include experience orbs", false));
+   private final BooleanSetting b = this.addSetting(new BooleanSetting("Labels", "Item name, count and distance within 24 blocks", true));
+   private final BooleanControlSupport522 B = new BooleanControlSupport522(var1 -> this.addSetting(var1));
 
    public ItemESPModule() {
       super("ItemESP", "Highlight dropped items and experience orbs", Category.RENDER, -1);
@@ -34,7 +34,7 @@ public class ItemESPModule extends Module {
             try {
                int var2 = 0;
 
-               for (class_1297 var4 : l2.Q(
+               for (class_1297 var4 : BooleanControlSupport522.Q(
                   mc.field_1687.method_18112(),
                   mc.field_1724,
                   this.Y.getValue(),
@@ -43,7 +43,7 @@ public class ItemESPModule extends Module {
                )) {
                   double var5 = mc.field_1724.method_5739(var4);
                   int var7 = this.B.C(var4 instanceof class_1542 ? -3627265 : -7677757, var5, this.Y.getValue(), 1.0, var4.method_5628());
-                  class_238 var8 = l2.F(var4, var1);
+                  class_238 var8 = BooleanControlSupport522.F(var4, var1);
                   this.B.X(var8, this.V.getValue(), var7);
                   if (this.b.getValue() && var5 <= 24.0 && var4 instanceof class_1542 var9 && var2++ < 24) {
                      class_1799 var10 = var9.method_6983();
@@ -56,24 +56,24 @@ public class ItemESPModule extends Module {
                   }
                }
             } catch (RuntimeException var11) {
-               q8.O("ESP", "Item overlay failed", var11);
+               ClientLog.O("ESP", "Item overlay failed", var11);
             }
          }
       }
    }
 
-   public List<lb<?>> U() {
+   public List<Setting<?>> U() {
       return List.of(this.V, this.Y, this.z, this.b);
    }
 
-   public List<lb<?>> D() {
+   public List<Setting<?>> D() {
       ArrayList var1 = new ArrayList<>(this.B.v());
       var1.addAll(this.B.P());
       var1.addAll(this.B.t$asList());
       return List.copyOf(var1);
    }
 
-   public List<lb<?>> d() {
+   public List<Setting<?>> d() {
       return List.of(this.s);
    }
 }

@@ -1,16 +1,16 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.c5;
-import com.blacklistclient.cw;
-import com.blacklistclient.ei;
-import com.blacklistclient.ez;
-import com.blacklistclient.f1;
-import com.blacklistclient.gv;
-import com.blacklistclient.ho;
-import com.blacklistclient.i9;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
+import com.blacklistclient.ClientSupport277;
+import com.blacklistclient.RenderSystemSupport304;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.WorldEffectRenderer;
+import com.blacklistclient.RenderPipelineSupport415;
+import com.blacklistclient.VectorGeometrySupport435;
+import com.blacklistclient.VertexDrawingSupport453;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -33,22 +33,22 @@ public final class WingsModule extends Module {
    public static final String h = "Luminous";
    public static final String I = "Ender Dragon";
    private static WingsModule E;
-   private final l3 O = this.addSetting(new l3("Self", "Show your wings in third person", true));
-   private final l3 D = this.addSetting(new l3("Friends", "Show wings on friends", true));
-   private final l3 T = this.addSetting(new l3("Others", "Show wings on other players", false));
-   private final lo x = this.addSetting(new lo("Size", "Wing size", 1.0, 0.75, 1.35, 0.05));
-   private final l3 Q = this.addSetting(new l3("Custom Colors", "Cycle between your two colors", true));
-   private final l0 p = this.addSetting(new l0("Color 1", "First wing color", -52586));
-   private final l0 e = this.addSetting(new l0("Color 2", "Second wing color", -13461761));
-   private final li o = this.addSetting(new li("Style", "Wing design", "Luminous", "Luminous", "Ender Dragon"));
-   private final l0 r = this.addSetting(new l0("Dragon Color", "Tints the Ender Dragon texture; white keeps it vanilla and alpha sets opacity", -1));
+   private final BooleanSetting O = this.addSetting(new BooleanSetting("Self", "Show your wings in third person", true));
+   private final BooleanSetting D = this.addSetting(new BooleanSetting("Friends", "Show wings on friends", true));
+   private final BooleanSetting T = this.addSetting(new BooleanSetting("Others", "Show wings on other players", false));
+   private final NumericSetting x = this.addSetting(new NumericSetting("Size", "Wing size", 1.0, 0.75, 1.35, 0.05));
+   private final BooleanSetting Q = this.addSetting(new BooleanSetting("Custom Colors", "Cycle between your two colors", true));
+   private final ClientSupport572 p = this.addSetting(new ClientSupport572("Color 1", "First wing color", -52586));
+   private final ClientSupport572 e = this.addSetting(new ClientSupport572("Color 2", "Second wing color", -13461761));
+   private final ChoiceSetting o = this.addSetting(new ChoiceSetting("Style", "Wing design", "Luminous", "Luminous", "Ender Dragon"));
+   private final ClientSupport572 r = this.addSetting(new ClientSupport572("Dragon Color", "Tints the Ender Dragon texture; white keeps it vanilla and alpha sets opacity", -1));
    public static final int X = 32;
    private List<WingsModule.Type_o> y = List.of();
    private List<WingsModule.u> S = List.of();
-   private final IdentityHashMap<Object, ho.b> P = new IdentityHashMap<>();
+   private final IdentityHashMap<Object, VectorGeometrySupport435.b> P = new IdentityHashMap<>();
    private class_638 W;
    private class_638 J;
-   private i9.g i;
+   private VertexDrawingSupport453.g i;
    private final class_4587 k = new class_4587();
    private final class_4587 K = new class_4587();
 
@@ -59,18 +59,18 @@ public final class WingsModule extends Module {
       this.p.O(() -> this.o.G("Luminous") && this.Q.getValue());
       this.e.O(() -> this.o.G("Luminous") && this.Q.getValue());
       this.r.O(() -> this.o.G("Ender Dragon"));
-      this.o.a(var0 -> q8.G("Wings", "Style={}", var0));
+      this.o.a(var0 -> ClientLog.G("Wings", "Style={}", var0));
    }
 
    public static WingsModule B() {
       return E;
    }
 
-   public List<lb<?>> r() {
+   public List<Setting<?>> r() {
       return List.of(this.O, this.D, this.T);
    }
 
-   public List<lb<?>> A() {
+   public List<Setting<?>> A() {
       return List.of(this.o, this.x, this.Q, this.p, this.e, this.r);
    }
 
@@ -86,7 +86,7 @@ public final class WingsModule extends Module {
             return this.r.getValue() >>> 24 == 0 ? null : new WingsModule.g(true, this.x.getValue().floatValue(), 0, 0, this.r.getValue());
          } else {
             return new WingsModule.g(
-               false, this.x.getValue().floatValue(), this.Q.getValue() ? this.p.getValue() : ez.a, this.Q.getValue() ? this.e.getValue() : ez.f, 0
+               false, this.x.getValue().floatValue(), this.Q.getValue() ? this.p.getValue() : ClientData346.a, this.Q.getValue() ? this.e.getValue() : ClientData346.f, 0
             );
          }
       } else {
@@ -95,16 +95,16 @@ public final class WingsModule extends Module {
    }
 
    public static int D(int var0, int var1, double var2) {
-      return ei.W(var0, var1, (Math.sin(var2 * 2.0) + 1.0) / 2.0);
+      return AwtGeometrySupport329.W(var0, var1, (Math.sin(var2 * 2.0) + 1.0) / 2.0);
    }
 
    public static int Z(int var0, int var1, double var2) {
-      return ei.W(var0, var1, (Math.sin(var2 * 2.0 + 2.1) + 1.0) / 2.0);
+      return AwtGeometrySupport329.W(var0, var1, (Math.sin(var2 * 2.0 + 2.1) + 1.0) / 2.0);
    }
 
    @Override
    public void onEnable() {
-      q8.G(
+      ClientLog.G(
          "Wings",
          this.j()
             ? "Ender Dragon wings enabled; vanilla dragon wing parts on the native torso, 48 quads per wearer, 32 nearby previews"
@@ -140,10 +140,10 @@ public final class WingsModule extends Module {
             float var7 = this.x.getValue().floatValue();
             boolean var8 = this.j();
             int var9 = this.r.getValue();
-            int var10 = this.Q.getValue() ? this.p.getValue() : ez.a;
-            int var11 = this.Q.getValue() ? this.e.getValue() : ez.f;
-            int var12 = D(var10, var11, qo.x());
-            int var13 = Z(var10, var11, qo.x());
+            int var10 = this.Q.getValue() ? this.p.getValue() : ClientData346.a;
+            int var11 = this.Q.getValue() ? this.e.getValue() : ClientData346.f;
+            int var12 = D(var10, var11, ClientSupport628.x());
+            int var13 = Z(var10, var11, ClientSupport628.x());
 
             for (class_742 var15 : mc.field_1687.method_18456()) {
                if (var15 == mc.field_1724) {
@@ -173,31 +173,31 @@ public final class WingsModule extends Module {
                   float var17 = var15.field_6012 + var1;
                   float var18 = var15.field_42108.method_48570(var1);
                   class_243 var19 = var15.method_30950(var1);
-                  ho.b var20 = this.P.computeIfAbsent(var15, var0 -> new ho.b());
+                  VectorGeometrySupport435.b var20 = this.P.computeIfAbsent(var15, var0 -> new VectorGeometrySupport435.b());
                   var20.R(var17, var15.method_18276(), var18, var15.method_6128(), T(var15), var19);
                   var5.add(var15);
                   if (var8) {
-                     float var31 = i9.s(var20.k(), var15.method_6128(), var15.method_6003() + var1);
-                     var20.i(i9.v(var20.N(), var20.x(), var20.T(), var31));
+                     float var31 = VertexDrawingSupport453.s(var20.k(), var15.method_6128(), var15.method_6003() + var1);
+                     var20.i(VertexDrawingSupport453.v(var20.N(), var20.x(), var20.T(), var31));
                      if (var9 >>> 24 != 0) {
-                        i9.m var32 = i9.y(var20.V() + i9.P(var15.method_5628()), var20.N(), var20.x(), var20.T(), var31);
-                        var4.add(new WingsModule.u(gv.i(var15, var1), var32, var7, var9));
+                        VertexDrawingSupport453.m var32 = VertexDrawingSupport453.y(var20.V() + VertexDrawingSupport453.P(var15.method_5628()), var20.N(), var20.x(), var20.T(), var31);
+                        var4.add(new WingsModule.u(RenderPipelineSupport415.i(var15, var1), var32, var7, var9));
                      }
                   } else {
-                     class_10017 var21 = gv.i(var15, var1);
-                     class_4665 var22 = gv.s(var21, this.K);
+                     class_10017 var21 = RenderPipelineSupport415.i(var15, var1);
+                     class_4665 var22 = RenderPipelineSupport415.s(var21, this.K);
                      int var23 = var21 instanceof class_10034 var24 && var24.field_53410 ? 1 : 0;
-                     float var33 = var22 == null ? var20.k() : i9.s(var20.k(), var15.method_6128(), var15.method_6003() + var1);
-                     ho.Type_z var25 = ho.O(var20.x(), var33, var15.method_6003() + var1, var15.method_5695(var1));
-                     ho.x var26 = ho.M(var17, var20.N(), var20.x(), var33);
+                     float var33 = var22 == null ? var20.k() : VertexDrawingSupport453.s(var20.k(), var15.method_6128(), var15.method_6003() + var1);
+                     VectorGeometrySupport435.Type_z var25 = VectorGeometrySupport435.O(var20.x(), var33, var15.method_6003() + var1, var15.method_5695(var1));
+                     VectorGeometrySupport435.x var26 = VectorGeometrySupport435.M(var17, var20.N(), var20.x(), var33);
                      class_243 var27 = var22 == null ? var19 : mc.field_1773.method_19418().method_71156();
                      Matrix4f var28 = var22 == null
-                        ? ho.o(var25, var30, var17, var20.N(), var7, -1)
-                        : new Matrix4f(var22.method_23761()).mul(ho.d(var25, var17, var20.N(), var7, -1, ((var23) != 0)));
+                        ? VectorGeometrySupport435.o(var25, var30, var17, var20.N(), var7, -1)
+                        : new Matrix4f(var22.method_23761()).mul(VectorGeometrySupport435.d(var25, var17, var20.N(), var7, -1, ((var23) != 0)));
                      Matrix4f var29 = var22 == null
-                        ? ho.o(var25, var30, var17, var20.N(), var7, 1)
-                        : new Matrix4f(var22.method_23761()).mul(ho.d(var25, var17, var20.N(), var7, 1, ((var23) != 0)));
-                     var3.add(new WingsModule.Type_o(ho.e(var27, var28, -1, var26, var12, var13, var7), ho.e(var27, var29, 1, var26, var12, var13, var7)));
+                        ? VectorGeometrySupport435.o(var25, var30, var17, var20.N(), var7, 1)
+                        : new Matrix4f(var22.method_23761()).mul(VectorGeometrySupport435.d(var25, var17, var20.N(), var7, 1, ((var23) != 0)));
+                     var3.add(new WingsModule.Type_o(VectorGeometrySupport435.e(var27, var28, -1, var26, var12, var13, var7), VectorGeometrySupport435.e(var27, var29, 1, var26, var12, var13, var7)));
                   }
                }
             }
@@ -217,45 +217,45 @@ public final class WingsModule extends Module {
       return !var0.method_24828() && !var0.method_5765() && !var0.method_6101() && !var0.method_6128();
    }
 
-   public boolean L(class_4587 var1, cw var2) {
+   public boolean L(class_4587 var1, RenderSystemSupport304 var2) {
       if (!this.isEnabled()) {
          return false;
       }
 
       if (this.isOperational() && this.W == mc.field_1687 && !this.S.isEmpty()) {
          if (this.i == null) {
-            this.i = i9.g.U();
-            q8.G("Wings", "Ender Dragon wing parts ready from the vanilla layer definition; texture={}", i9.k);
+            this.i = VertexDrawingSupport453.g.U();
+            ClientLog.G("Wings", "Ender Dragon wing parts ready from the vanilla layer definition; texture={}", VertexDrawingSupport453.k);
          }
 
-         long var3 = c5.X();
+         long var3 = ClientSupport277.X();
          byte var5 = 0;
 
          for (WingsModule.u var7 : this.S) {
-            class_4665 var8 = gv.s(var7.state, var1);
+            class_4665 var8 = RenderPipelineSupport415.s(var7.state, var1);
             if (var8 != null) {
                this.k.method_23760().method_66521(var8);
                this.i.d(var7.angles);
                int var9 = var7.state instanceof class_10034 var10 && var10.field_53410 ? 1 : 0;
-               this.i.t(this.k, var2.N(i9.z(var7.color)), var7.size, ((var9) != 0), var7.state.field_61820, var7.color);
+               this.i.t(this.k, var2.N(VertexDrawingSupport453.z(var7.color)), var7.size, ((var9) != 0), var7.state.field_61820, var7.color);
                var5 = 1;
             }
          }
 
-         c5.w("Wings Ender Dragon attachment and submission", var3);
+         ClientSupport277.w("Wings Ender Dragon attachment and submission", var3);
          return ((var5) != 0);
       } else {
          return false;
       }
    }
 
-   public void C(f1 var1, cw var2) {
+   public void C(WorldEffectRenderer var1, RenderSystemSupport304 var2) {
       if (this.isEnabled()) {
          if (this.isOperational() && this.W == mc.field_1687) {
-            for (ho.t var6 : ho.t.values()) {
+            for (VectorGeometrySupport435.t var6 : VectorGeometrySupport435.t.values()) {
                for (WingsModule.Type_o var8 : this.y) {
-                  ho.B(var1, var8.left, var6);
-                  ho.B(var1, var8.right, var6);
+                  VectorGeometrySupport435.B(var1, var8.left, var6);
+                  VectorGeometrySupport435.B(var1, var8.right, var6);
                }
 
                var2.P();
@@ -265,15 +265,15 @@ public final class WingsModule extends Module {
    }
 
    public boolean k() {
-      return !this.isEnabled() ? false : this.isOperational() && this.W == mc.field_1687 && this.y.stream().anyMatch(var0 -> ho.v(var0.left));
+      return !this.isEnabled() ? false : this.isOperational() && this.W == mc.field_1687 && this.y.stream().anyMatch(var0 -> VectorGeometrySupport435.v(var0.left));
    }
 
-   public void i(f1 var1, cw var2) {
+   public void i(WorldEffectRenderer var1, RenderSystemSupport304 var2) {
       if (this.isEnabled()) {
          if (this.k()) {
             for (WingsModule.Type_o var4 : this.y) {
-               ho.X(var1, var4.left);
-               ho.X(var1, var4.right);
+               VectorGeometrySupport435.X(var1, var4.left);
+               VectorGeometrySupport435.X(var1, var4.right);
             }
 
             var2.P();
@@ -281,12 +281,12 @@ public final class WingsModule extends Module {
       }
    }
 
-   private record Type_o(ho.o left, ho.o right) {
+   private record Type_o(VectorGeometrySupport435.o left, VectorGeometrySupport435.o right) {
    }
 
    public record g(boolean dragon, float size, int first, int second, int dragonColor) {
    }
 
-   private record u(class_10017 state, i9.m angles, float size, int color) {
+   private record u(class_10017 state, VertexDrawingSupport453.m angles, float size, int color) {
    }
 }

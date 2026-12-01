@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cr;
-import com.blacklistclient.fs;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1802;
@@ -12,8 +12,8 @@ import net.minecraft.class_746;
 
 public final class TotemHitModule extends Module {
    private static TotemHitModule d;
-   private final lo i = this.addSetting(new lo("Switch Delay", "Milliseconds before returning to your totem after the sword hit", 30.0, 10.0, 100.0, 1.0));
-   private final fs Y = new fs(this);
+   private final NumericSetting i = this.addSetting(new NumericSetting("Switch Delay", "Milliseconds before returning to your totem after the sword hit", 30.0, 10.0, 100.0, 1.0));
+   private final MinecraftClientSupport376 Y = new MinecraftClientSupport376(this);
    private long C;
    private String V = "Ready";
 
@@ -39,7 +39,7 @@ public final class TotemHitModule extends Module {
    public static void h(class_746 var0, class_1297 var1) {
       if (d != null && d.isEnabled()) {
          TotemHitModule var2 = d;
-         if (var2 != null && var2.isRuntimeActive() && var1 != null && !cr.C()) {
+         if (var2 != null && var2.isRuntimeActive() && var1 != null && !BooleanControlSupport299.C()) {
             class_310 var3 = getMc();
             if (var0 == var3.field_1724 && !var2.Y.I() && var0.method_6047().method_31574(class_1802.field_8288)) {
                int var4 = r(var0);
@@ -50,7 +50,7 @@ public final class TotemHitModule extends Module {
                } else {
                   var2.C = System.nanoTime();
                   var2.V = "Sword hit";
-                  q8.v("TotemHit", "Hit {} with hotbar sword {}", var1.method_5628(), var4 + 1);
+                  ClientLog.v("TotemHit", "Hit {} with hotbar sword {}", var1.method_5628(), var4 + 1);
                }
             }
          }
@@ -63,8 +63,8 @@ public final class TotemHitModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -75,7 +75,7 @@ public final class TotemHitModule extends Module {
    @Override
    public void onEnable() {
       this.V = "Ready";
-      q8.G("TotemHit", "Enabled; switch delay {} ms", this.i.getValue().intValue());
+      ClientLog.G("TotemHit", "Enabled; switch delay {} ms", this.i.getValue().intValue());
    }
 
    @Override

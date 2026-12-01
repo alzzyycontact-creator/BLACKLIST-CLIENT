@@ -1,12 +1,12 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q219e0ba2e314b7b5;
-import com.blacklist.obf.q4031f93fe72647cb.q586814c6d8f3640b;
-import com.blacklistclient.bn;
-import com.blacklistclient.ga;
-import com.blacklistclient.q8;
-import com.blacklistclient.tp;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.Minecraft304Accessor023;
+import com.blacklist.obf.q4031f93fe72647cb.ClientPlayerEntityAccessor071;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.ClientState396;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientContract702;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.class_10185;
@@ -30,25 +30,25 @@ public final class AutoTotemModule extends Module {
    private Object R;
    private Object i;
    private long h = Long.MIN_VALUE;
-   private final li g = this.addSetting(new li("Mode", "When to protect your offhand", "Health", "Health", "Always"));
-   private final lo v = this.addSetting(new lo("Health", "Equip at or below this health; an empty offhand is always protected", 10.0, 1.0, 20.0, 0.5));
-   private final l3 a = this.addSetting(new l3("Include Absorption", "Count absorption hearts when comparing health", false));
-   private final li K = this.addSetting(new li("Swap Mode", "Route from inventory to offhand", "Direct", "Direct", "Hotbar"));
-   private final li d = this.addSetting(
-      new li("Swap Style", "Legit stops and clicks like a player in the inventory; Instant clicks at once and gets flagged", "Legit", "Legit", "Instant")
+   private final ChoiceSetting g = this.addSetting(new ChoiceSetting("Mode", "When to protect your offhand", "Health", "Health", "Always"));
+   private final NumericSetting v = this.addSetting(new NumericSetting("Health", "Equip at or below this health; an empty offhand is always protected", 10.0, 1.0, 20.0, 0.5));
+   private final BooleanSetting a = this.addSetting(new BooleanSetting("Include Absorption", "Count absorption hearts when comparing health", false));
+   private final ChoiceSetting K = this.addSetting(new ChoiceSetting("Swap Mode", "Route from inventory to offhand", "Direct", "Direct", "Hotbar"));
+   private final ChoiceSetting d = this.addSetting(
+      new ChoiceSetting("Swap Style", "Legit stops and clicks like a player in the inventory; Instant clicks at once and gets flagged", "Legit", "Legit", "Instant")
    );
-   private final lo B = this.addSetting(new lo("Click Delay", "Shortest pause in milliseconds before each legit inventory step", 100.0, 0.0, 1000.0, 10.0));
-   private final lo J = this.addSetting(new lo("Click Delay Max", "Longest pause in milliseconds before each legit inventory step", 200.0, 0.0, 1000.0, 10.0));
-   private final l3 W = this.addSetting(new l3("Offhand Key", "Equip hotbar totems with the swap hands key, which works while moving", true));
-   private final l3 l = this.addSetting(new l3("Open Inventory", "Show the inventory during legit clicks, which also stops camera turns", false));
-   private final lo I = this.addSetting(new lo("Delay", "Milliseconds before equipping", 0.0, 0.0, 1000.0, 10.0));
-   private final lo c = this.addSetting(new lo("Random Delay", "Maximum additional milliseconds, sampled once per equip", 0.0, 0.0, 1000.0, 10.0));
-   private final l3 w = this.addSetting(new l3("Hotbar Refill", "Keep spare totems in empty hotbar slots without replacing items", false));
-   private final lo f = this.addSetting(new lo("Hotbar Reserves", "Desired number of hotbar slots holding spare totems", 1.0, 1.0, 9.0, 1.0));
-   private final l3 o = this.addSetting(new l3("In Inventory", "Allow swaps in the survival inventory when the cursor is empty", true));
-   private final ga.s N = new ga.s();
-   private final ga.o L = new ga.o();
-   private final ga.h V = new ga.h();
+   private final NumericSetting B = this.addSetting(new NumericSetting("Click Delay", "Shortest pause in milliseconds before each legit inventory step", 100.0, 0.0, 1000.0, 10.0));
+   private final NumericSetting J = this.addSetting(new NumericSetting("Click Delay Max", "Longest pause in milliseconds before each legit inventory step", 200.0, 0.0, 1000.0, 10.0));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("Offhand Key", "Equip hotbar totems with the swap hands key, which works while moving", true));
+   private final BooleanSetting l = this.addSetting(new BooleanSetting("Open Inventory", "Show the inventory during legit clicks, which also stops camera turns", false));
+   private final NumericSetting I = this.addSetting(new NumericSetting("Delay", "Milliseconds before equipping", 0.0, 0.0, 1000.0, 10.0));
+   private final NumericSetting c = this.addSetting(new NumericSetting("Random Delay", "Maximum additional milliseconds, sampled once per equip", 0.0, 0.0, 1000.0, 10.0));
+   private final BooleanSetting w = this.addSetting(new BooleanSetting("Hotbar Refill", "Keep spare totems in empty hotbar slots without replacing items", false));
+   private final NumericSetting f = this.addSetting(new NumericSetting("Hotbar Reserves", "Desired number of hotbar slots holding spare totems", 1.0, 1.0, 9.0, 1.0));
+   private final BooleanSetting o = this.addSetting(new BooleanSetting("In Inventory", "Allow swaps in the survival inventory when the cursor is empty", true));
+   private final ClientState396.s N = new ClientState396.s();
+   private final ClientState396.o L = new ClientState396.o();
+   private final ClientState396.h V = new ClientState396.h();
    private class_746 A;
    private Object m;
    private class_437 X;
@@ -67,8 +67,8 @@ public final class AutoTotemModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -112,7 +112,7 @@ public final class AutoTotemModule extends Module {
                && var2.field_1687 != null
                && var3.method_5805()
                && !var3.method_7325()
-               && !wp.d()
+               && !VectorGeometrySupport776.d()
                && var3.field_7512 == var3.field_7498
                && var3.field_7498.method_34255().method_7960()
                && var1.Y(var2.field_1755)) {
@@ -124,7 +124,7 @@ public final class AutoTotemModule extends Module {
                   return true;
                }
 
-               boolean var4 = ga.k(
+               boolean var4 = ClientState396.k(
                   var3.method_6079().method_31574(class_1802.field_8288),
                   var3.method_6079().method_7960(),
                   var1.g.G("Always"),
@@ -145,7 +145,7 @@ public final class AutoTotemModule extends Module {
                   }
                }
 
-               return ga.K(var5, var7, var4, var1.K.G("Hotbar"), var1.w.getValue(), var1.f.getValue().intValue()) != null;
+               return ClientState396.K(var5, var7, var4, var1.K.G("Hotbar"), var1.w.getValue(), var1.f.getValue().intValue()) != null;
             } else {
                return false;
             }
@@ -160,7 +160,7 @@ public final class AutoTotemModule extends Module {
    @Override
    public void onTick() {
       if (this.A != null && (this.A != mc.field_1724 || this.m != mc.field_1687)) {
-         q8.v("AutoTotem", "Player or world changed during a swap; state dropped without packets");
+         ClientLog.v("AutoTotem", "Player or world changed during a swap; state dropped without packets");
          this.J();
       }
 
@@ -169,7 +169,7 @@ public final class AutoTotemModule extends Module {
          boolean var7 = false;
          byte var6 = (byte)var10000;
          var10000 = Integer.signum(var6);
-         if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !mc.field_1724.method_7325() && !wp.d() && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
+         if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !mc.field_1724.method_7325() && !VectorGeometrySupport776.d() && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
             int var16 = ((mc.field_1724.field_7498.method_34255().method_7960()) ? 1 : 0);
             boolean var9 = false;
             byte var8 = (byte)var16;
@@ -189,14 +189,14 @@ public final class AutoTotemModule extends Module {
                if (this.N.v()) {
                   if (mc.field_1724.method_6079().method_31574(class_1802.field_8288)) {
                      this.N.B();
-                     q8.v("AutoTotem", "Server confirmed the swap hands press");
+                     ClientLog.v("AutoTotem", "Server confirmed the swap hands press");
                   } else {
                      if (this.N.p(var1)) {
                         return;
                      }
 
                      this.N.B();
-                     q8.L("AutoTotem", "No totem {} ms after swap hands; the server dropped it or is lagging, retrying", 750L);
+                     ClientLog.L("AutoTotem", "No totem {} ms after swap hands; the server dropped it or is lagging, retrying", 750L);
                   }
                }
 
@@ -205,7 +205,7 @@ public final class AutoTotemModule extends Module {
                   this.N.p();
                }
 
-               ga.r var4 = this.F(var3);
+               ClientState396.r var4 = this.F(var3);
                if (var4 == null) {
                   this.N.p();
                   return;
@@ -217,7 +217,7 @@ public final class AutoTotemModule extends Module {
                   byte var10 = (byte)var18;
                   var18 = Integer.signum(var10);
                   if (((var18 | -var18) >>> 31 ^ 1) == 0 && this.W.getValue() && this.B()) {
-                     var4 = ga.y(var4, this.L(), !this.N(), mc.field_1724.method_6115());
+                     var4 = ClientState396.y(var4, this.L(), !this.N(), mc.field_1724.method_6115());
                   }
                }
 
@@ -261,14 +261,14 @@ public final class AutoTotemModule extends Module {
       this.N.p();
    }
 
-   private void c(long var1, ga.r var3, boolean var4) {
+   private void c(long var1, ClientState396.r var3, boolean var4) {
       class_437 var5 = mc.field_1755;
       if (var3.equips() && var3.source() < 9 && this.W.getValue() && var5 == null) {
          this.A = mc.field_1724;
          this.m = mc.field_1687;
          int var8 = mc.field_1724.method_31548().method_67532();
          this.V.e(var1, var8, var3.source(), this.Z());
-         q8.v("AutoTotem", "Swap hands route: hotbar {} to offhand, selected slot {}", var3.source() + 1, var8 + 1);
+         ClientLog.v("AutoTotem", "Swap hands route: hotbar {} to offhand, selected slot {}", var3.source() + 1, var8 + 1);
          this.V(var1);
       } else {
          boolean var6 = var5 instanceof class_490;
@@ -282,7 +282,7 @@ public final class AutoTotemModule extends Module {
                mc.method_1507(this.X);
             }
 
-            q8.v(
+            ClientLog.v(
                "AutoTotem",
                "Inventory visit for {} from slot {}: {}, waiting for idle input and no sprint",
                var4 ? "equip" : "refill",
@@ -296,19 +296,19 @@ public final class AutoTotemModule extends Module {
 
    private void a(long var1) {
       if (this.X != null && mc.field_1755 != this.X) {
-         q8.v("AutoTotem", "Opened inventory was closed after {} clicks; visit ended", this.L.L());
+         ClientLog.v("AutoTotem", "Opened inventory was closed after {} clicks; visit ended", this.L.L());
          this.X = null;
          this.L.O();
          this.f();
       } else if (this.L.o(var1)) {
-         q8.L("AutoTotem", "Inventory visit timed out in stage {}; closing and releasing input", this.L.T());
+         ClientLog.L("AutoTotem", "Inventory visit timed out in stage {}; closing and releasing input", this.L.T());
          this.p("timed out", true);
       } else {
          boolean var3 = this.N();
          switch (this.L.T()) {
             case w:
                if (this.L.v(var1, var3, this.Z())) {
-                  q8.v("AutoTotem", "Server has idle input and no sprint; first click after a human pause");
+                  ClientLog.v("AutoTotem", "Server has idle input and no sprint; first click after a human pause");
                }
                break;
             case R:
@@ -316,7 +316,7 @@ public final class AutoTotemModule extends Module {
                   return;
                }
 
-               ga.r var4 = this.F(this.F());
+               ClientState396.r var4 = this.F(this.F());
                if (var4 != null && this.U(var4)) {
                   class_1723 var5 = mc.field_1724.field_7498;
                   mc.field_1761.method_2906(var5.field_7763, var4.menuSlot(), var4.button(), class_1713.field_7791, mc.field_1724);
@@ -325,7 +325,7 @@ public final class AutoTotemModule extends Module {
                   this.h = var1;
                   this.N.h(var1, var4.equips());
                   this.L.y(var1, this.Z());
-                  q8.v(
+                  ClientLog.v(
                      "AutoTotem",
                      "Clicked slot {} to {} (state {})",
                      var4.menuSlot(),
@@ -336,9 +336,9 @@ public final class AutoTotemModule extends Module {
                }
 
                if (this.L.s(var1, this.Z())) {
-                  q8.v("AutoTotem", "Clicks done ({}); closing the inventory after a pause", this.L.L());
+                  ClientLog.v("AutoTotem", "Clicks done ({}); closing the inventory after a pause", this.L.L());
                } else {
-                  q8.v("AutoTotem", "Visit ended after {} clicks", this.L.L());
+                  ClientLog.v("AutoTotem", "Visit ended after {} clicks", this.L.L());
                   this.j();
                }
 
@@ -349,7 +349,7 @@ public final class AutoTotemModule extends Module {
                }
 
                this.b();
-               q8.v("AutoTotem", "Closed the inventory while still; input released");
+               ClientLog.v("AutoTotem", "Closed the inventory while still; input released");
                this.j();
                break;
             default:
@@ -362,7 +362,7 @@ public final class AutoTotemModule extends Module {
       class_746 var3 = mc.field_1724;
       class_1661 var4 = var3.method_31548();
       if (this.V.X(var1)) {
-         q8.L("AutoTotem", "Swap hands route timed out in stage {}", this.V.D());
+         ClientLog.L("AutoTotem", "Swap hands route timed out in stage {}", this.V.D());
          this.p("timed out", true);
       } else if (this.V.U(var1)) {
          int var5 = this.V.H();
@@ -371,46 +371,46 @@ public final class AutoTotemModule extends Module {
                if (var4.method_5438(var5).method_31574(class_1802.field_8288) && !var3.method_6079().method_31574(class_1802.field_8288)) {
                   var4.method_61496(var5);
                   this.V.u(var1, this.Z());
-                  q8.v("AutoTotem", "Selected hotbar {}; swap hands follows on a later tick", var5 + 1);
+                  ClientLog.v("AutoTotem", "Selected hotbar {}; swap hands follows on a later tick", var5 + 1);
                   break;
                }
 
-               q8.v("AutoTotem", "Hotbar totem moved before selection; route cancelled");
+               ClientLog.v("AutoTotem", "Hotbar totem moved before selection; route cancelled");
                this.V.z();
                this.f();
                return;
             case Y:
                if (var4.method_67532() != var5) {
-                  q8.v("AutoTotem", "Player changed the selected slot; swap hands route cancelled");
+                  ClientLog.v("AutoTotem", "Player changed the selected slot; swap hands route cancelled");
                   this.V.z();
                   this.f();
                   return;
                }
 
                if (!var3.method_6079().method_31574(class_1802.field_8288) && var4.method_5438(var5).method_31574(class_1802.field_8288)) {
-                  if (this.B() && !bn.M(mc.field_1690.field_1831)) {
-                     ((q219e0ba2e314b7b5)mc.field_1690.field_1831).blacklistSetClickCount(1);
+                  if (this.B() && !VectorGeometrySupport261.M(mc.field_1690.field_1831)) {
+                     ((Minecraft304Accessor023)mc.field_1690.field_1831).blacklistSetClickCount(1);
                      this.R = var3;
                      this.i = mc.field_1687;
                      this.h = var1;
                      this.N.A(var1);
                      this.V.u(var1, this.Z());
-                     q8.v("AutoTotem", "Pressed swap hands for hotbar {}", var5 + 1);
+                     ClientLog.v("AutoTotem", "Pressed swap hands for hotbar {}", var5 + 1);
                      break;
                   }
 
                   return;
                }
 
-               q8.v("AutoTotem", "Offhand or hotbar changed before swap hands; restoring the slot");
+               ClientLog.v("AutoTotem", "Offhand or hotbar changed before swap hands; restoring the slot");
                this.V.u(var1, this.Z());
                return;
             case g:
                if (this.V.k(var4.method_67532())) {
                   var4.method_61496(this.V.j());
-                  q8.v("AutoTotem", "Restored hotbar {}", this.V.j() + 1);
+                  ClientLog.v("AutoTotem", "Restored hotbar {}", this.V.j() + 1);
                } else {
-                  q8.v("AutoTotem", "Player chose another slot; restore skipped");
+                  ClientLog.v("AutoTotem", "Player chose another slot; restore skipped");
                }
 
                this.V.z();
@@ -430,12 +430,12 @@ public final class AutoTotemModule extends Module {
             this.b();
          }
 
-         q8.v("AutoTotem", "Inventory visit stopped ({}) after {} clicks", var1, this.L.L());
+         ClientLog.v("AutoTotem", "Inventory visit stopped ({}) after {} clicks", var1, this.L.L());
       }
 
-      if (this.V.U() && var3 != 0 && this.V.D() != ga.h.c.X && this.V.k(this.A.method_31548().method_67532())) {
+      if (this.V.U() && var3 != 0 && this.V.D() != ClientState396.h.c.X && this.V.k(this.A.method_31548().method_67532())) {
          this.A.method_31548().method_61496(this.V.j());
-         q8.v("AutoTotem", "Swap hands route stopped ({}); restored hotbar {}", var1, this.V.j() + 1);
+         ClientLog.v("AutoTotem", "Swap hands route stopped ({}); restored hotbar {}", var1, this.V.j() + 1);
       }
 
       this.J();
@@ -479,7 +479,7 @@ public final class AutoTotemModule extends Module {
          || this.o.getValue() && var1 instanceof class_490
          || var1 instanceof class_408
          || var1 instanceof class_433
-         || var1 instanceof tp;
+         || var1 instanceof ClientContract702;
    }
 
    private boolean B() {
@@ -499,19 +499,19 @@ public final class AutoTotemModule extends Module {
    }
 
    private boolean N() {
-      q586814c6d8f3640b var1 = (q586814c6d8f3640b)mc.field_1724;
+      ClientPlayerEntityAccessor071 var1 = (ClientPlayerEntityAccessor071)mc.field_1724;
       class_10185 var2 = var1.blacklistLastSentInput();
       return var2 != null
-         && ga.L(var1.blacklistWasSprinting(), var2.comp_3159(), var2.comp_3160(), var2.comp_3161(), var2.comp_3162(), var2.comp_3163(), var2.comp_3164());
+         && ClientState396.L(var1.blacklistWasSprinting(), var2.comp_3159(), var2.comp_3160(), var2.comp_3161(), var2.comp_3162(), var2.comp_3163(), var2.comp_3164());
    }
 
    private int Z() {
-      return ga.x(this.B.getValue().intValue(), this.J.getValue().intValue(), ThreadLocalRandom.current().nextDouble());
+      return ClientState396.x(this.B.getValue().intValue(), this.J.getValue().intValue(), ThreadLocalRandom.current().nextDouble());
    }
 
    private boolean F() {
       class_1799 var1 = mc.field_1724.method_6079();
-      return ga.k(
+      return ClientState396.k(
          var1.method_31574(class_1802.field_8288),
          var1.method_7960(),
          this.g.G("Always"),
@@ -522,7 +522,7 @@ public final class AutoTotemModule extends Module {
       );
    }
 
-   private ga.r F(boolean var1) {
+   private ClientState396.r F(boolean var1) {
       long var2 = 0L;
       int var4 = 0;
 
@@ -535,10 +535,10 @@ public final class AutoTotemModule extends Module {
          }
       }
 
-      return ga.K(var2, var4, var1, this.K.G("Hotbar"), this.w.getValue(), this.f.getValue().intValue());
+      return ClientState396.K(var2, var4, var1, this.K.G("Hotbar"), this.w.getValue(), this.f.getValue().intValue());
    }
 
-   private boolean U(ga.r var1) {
+   private boolean U(ClientState396.r var1) {
       class_1735 var2 = mc.field_1724.field_7498.method_7611(var1.menuSlot());
       return var2.method_7677().method_31574(class_1802.field_8288)
          && var2.method_7674(mc.field_1724)

@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.c5;
-import com.blacklistclient.ez;
-import com.blacklistclient.f1;
-import com.blacklistclient.ip;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
-import com.blacklistclient.qw;
-import com.blacklistclient.t_;
-import com.blacklistclient.wc;
-import com.blacklistclient.wr;
+import com.blacklistclient.ClientSupport277;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.WorldEffectRenderer;
+import com.blacklistclient.BoundingBoxSupport469;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.BoundingBoxSupport636;
+import com.blacklistclient.RenderPipelineSupport686;
+import com.blacklistclient.RenderSystemSupport765;
+import com.blacklistclient.BoundingBoxSupport778;
 import java.util.List;
 import java.util.Locale;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -26,25 +26,25 @@ import net.minecraft.class_239.class_240;
 
 public final class BlockOverlayModule extends Module {
    private static BlockOverlayModule D;
-   private final lo w = this.addSetting(new lo("Transition", "Time to glide to another block, in milliseconds; 0 is instant", 240.0, 0.0, 300.0, 10.0));
-   private final li b = this.addSetting(new li("Color Mode", "Use your interface accent or a custom color", "Theme", "Theme", "Custom"));
-   private final l0 s = this.addSetting(new l0("Color", "Custom highlight color", -1381654));
-   private final lo x = this.addSetting(b("Outline Opacity", "Outline visibility", 0.85, 0.1, 1.0, 0.05));
-   private final lo n = this.addSetting(new lo("Outline Thickness", "Stroke width in blocks", 0.015, 0.005, 0.05, 0.005) {
+   private final NumericSetting w = this.addSetting(new NumericSetting("Transition", "Time to glide to another block, in milliseconds; 0 is instant", 240.0, 0.0, 300.0, 10.0));
+   private final ChoiceSetting b = this.addSetting(new ChoiceSetting("Color Mode", "Use your interface accent or a custom color", "Theme", "Theme", "Custom"));
+   private final ClientSupport572 s = this.addSetting(new ClientSupport572("Color", "Custom highlight color", -1381654));
+   private final NumericSetting x = this.addSetting(b("Outline Opacity", "Outline visibility", 0.85, 0.1, 1.0, 0.05));
+   private final NumericSetting n = this.addSetting(new NumericSetting("Outline Thickness", "Stroke width in blocks", 0.015, 0.005, 0.05, 0.005) {
       @Override
       public String getValueAsString() {
          return String.format(Locale.ROOT, "%.3f", this.getValue());
       }
    });
-   private final l3 X = this.addSetting(new l3("Fill", "Subtle tint over the selected shape", true));
-   private final lo V = this.addSetting(b("Fill Opacity", "Keep the block texture visible", 0.15, 0.01, 0.3, 0.01));
-   private final lo q = this.addSetting(b("Glow", "Soft edge halo and shared quality-controlled bloom", 1.5, 0.0, 1.5, 0.05));
-   private final qw L = new qw();
+   private final BooleanSetting X = this.addSetting(new BooleanSetting("Fill", "Subtle tint over the selected shape", true));
+   private final NumericSetting V = this.addSetting(b("Fill Opacity", "Keep the block texture visible", 0.15, 0.01, 0.3, 0.01));
+   private final NumericSetting q = this.addSetting(b("Glow", "Soft edge halo and shared quality-controlled bloom", 1.5, 0.0, 1.5, 0.05));
+   private final BoundingBoxSupport636 L = new BoundingBoxSupport636();
    private Object l;
    private Object G;
    private class_243 F;
    private class_265 i;
-   private ip Q;
+   private BoundingBoxSupport469 Q;
    private class_2338 e;
    private int u = -1;
    private boolean O;
@@ -58,8 +58,8 @@ public final class BlockOverlayModule extends Module {
       this.V.O(this.X::getValue);
    }
 
-   private static lo b(String var0, String var1, double var2, double var4, double var6, double var8) {
-      return new lo(var0, var1, var2, var4, var6, var8) {
+   private static NumericSetting b(String var0, String var1, double var2, double var4, double var6, double var8) {
+      return new NumericSetting(var0, var1, var2, var4, var6, var8) {
          @Override
          public String getValueAsString() {
             return this.getEditValueAsString() + "%";
@@ -81,18 +81,18 @@ public final class BlockOverlayModule extends Module {
       return D;
    }
 
-   public List<lb<?>> l() {
+   public List<Setting<?>> l() {
       return List.of(this.b, this.s, this.x, this.n, this.X, this.V, this.q);
    }
 
-   public List<lb<?>> o() {
+   public List<Setting<?>> o() {
       return List.of(this.w);
    }
 
    @Override
    public void onEnable() {
       this.Z();
-      q8.G("BlockOverlay", "Selection overlay enabled; cached native shapes, interruptible {} ms transition, shared glow", this.w.getValue());
+      ClientLog.G("BlockOverlay", "Selection overlay enabled; cached native shapes, interruptible {} ms transition, shared glow", this.w.getValue());
    }
 
    @Override
@@ -120,11 +120,11 @@ public final class BlockOverlayModule extends Module {
             class_310 var4 = getMc();
             if (var4.field_1755 == null && !var4.field_1690.field_1842 && var4.method_1569() && var4.field_1724 != null && var4.field_1724.method_5805()) {
                class_243 var5 = var1.camera().method_71156();
-               if (this.l != var1.world() || this.G != var4.field_1724 || this.u != t_.g || this.F != null && this.F.method_1022(var5) > 8.0) {
+               if (this.l != var1.world() || this.G != var4.field_1724 || this.u != RenderPipelineSupport686.g || this.F != null && this.F.method_1022(var5) > 8.0) {
                   this.Z();
                   this.l = var1.world();
                   this.G = var4.field_1724;
-                  this.u = t_.g;
+                  this.u = RenderPipelineSupport686.g;
                }
 
                this.F = var5;
@@ -141,18 +141,18 @@ public final class BlockOverlayModule extends Module {
                            var7 = this.Q.bounds().method_996(this.e);
                         } else if (!this.j) {
                            this.j = true;
-                           q8.G("BlockOverlay", "Empty or complex selection shape; keeping native outline (limits: {} edges, {} boxes)", 128, 32);
+                           ClientLog.G("BlockOverlay", "Empty or complex selection shape; keeping native outline (limits: {} edges, {} boxes)", 128, 32);
                         }
                      }
 
-                     qw.c var11 = this.L.U(var7, qo.x(), this.w.getValue() / 1000.0);
+                     BoundingBoxSupport636.c var11 = this.L.U(var7, ClientSupport628.x(), this.w.getValue() / 1000.0);
                      BlockOverlayModule.Type_x var9 = this.Q != null && var11.bounds() != null
                         ? new BlockOverlayModule.Type_x(
                            this.e,
                            this.Q,
                            var11.bounds().method_1014(0.002),
                            var11.alpha(),
-                           this.b.G("Theme") ? ez.a : this.s.getValue(),
+                           this.b.G("Theme") ? ClientData346.a : this.s.getValue(),
                            this.x.getValue(),
                            this.n.getValue(),
                            this.X.getValue() ? this.V.getValue() : 0.0,
@@ -163,7 +163,7 @@ public final class BlockOverlayModule extends Module {
                   } catch (RuntimeException var10) {
                      this.O = true;
                      this.e = null;
-                     q8.u("BlockOverlay", "Selection extraction failed; native outline retained, retry on resource reload", var10);
+                     ClientLog.u("BlockOverlay", "Selection extraction failed; native outline retained, retry on resource reload", var10);
                   }
                }
             } else {
@@ -173,9 +173,9 @@ public final class BlockOverlayModule extends Module {
       }
    }
 
-   private ip A(class_265 var1) {
+   private BoundingBoxSupport469 A(class_265 var1) {
       if (var1 != this.i) {
-         this.Q = ip.build(var1);
+         this.Q = BoundingBoxSupport469.build(var1);
          this.i = var1;
       }
 
@@ -192,7 +192,7 @@ public final class BlockOverlayModule extends Module {
       }
 
       BlockOverlayModule.Type_x var3 = p(var2);
-      return this.isRuntimeActive() && !this.O && wc.l() && var3 != null && var1.equals(var3.selected);
+      return this.isRuntimeActive() && !this.O && RenderSystemSupport765.l() && var3 != null && var1.equals(var3.selected);
    }
 
    public boolean i(class_11658 var1) {
@@ -204,19 +204,19 @@ public final class BlockOverlayModule extends Module {
       return this.isRuntimeActive() && var2 != null && var2.alpha > 0.001 && var2.glow > 0.0;
    }
 
-   public void E(f1 var1, boolean var2, class_11658 var3) {
+   public void E(WorldEffectRenderer var1, boolean var2, class_11658 var3) {
       if (this.isEnabled()) {
          BlockOverlayModule.Type_x var4 = p(var3);
          if (this.isRuntimeActive() && var4 != null && !(var4.alpha < 0.001) && (!var2 || !(var4.glow <= 0.0))) {
-            long var5 = c5.X();
-            wr.d(var1, var2, var4.geometry, var4.bounds, var4.alpha, var4.color, var4.opacity, var4.width, var4.fillOpacity, var4.glow);
-            c5.w(var2 ? "BlockOverlay glow" : "BlockOverlay base", var5);
+            long var5 = ClientSupport277.X();
+            BoundingBoxSupport778.d(var1, var2, var4.geometry, var4.bounds, var4.alpha, var4.color, var4.opacity, var4.width, var4.fillOpacity, var4.glow);
+            ClientSupport277.w(var2 ? "BlockOverlay glow" : "BlockOverlay base", var5);
          }
       }
    }
 
    private record Type_x(
-      class_2338 selected, ip geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow
+      class_2338 selected, BoundingBoxSupport469 geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow
    ) {
    }
 }

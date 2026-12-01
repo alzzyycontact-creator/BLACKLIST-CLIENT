@@ -1,10 +1,10 @@
 package com.blacklistclient.account;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.gf;
-import com.blacklistclient.id;
-import com.blacklistclient.q8;
-import com.blacklistclient.w9;
+import com.blacklistclient.ClientData401;
+import com.blacklistclient.JsonConfigurationSupport458;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport761;
 import java.io.IOException;
 import java.net.URI;
 import java.net.UnknownHostException;
@@ -57,7 +57,7 @@ public final class MicrosoftAccounts {
    private boolean legacy;
    private boolean stored;
    private List<AccountVault.Entry> snapshot = List.of();
-   private List<id> proxySnapshot = List.of();
+   private List<JsonConfigurationSupport458> proxySnapshot = List.of();
    private UUID activeProxyId;
    private String status = "";
    private String code = "";
@@ -77,12 +77,12 @@ public final class MicrosoftAccounts {
          this.vault = new AccountVault(var2);
          this.proxyMarker = var2.resolve("proxy-enabled");
          if (Files.exists(this.proxyMarker, LinkOption.NOFOLLOW_LINKS)) {
-            gf.W("The saved proxy is still loading. Try again in a moment.");
+            ClientData401.W("The saved proxy is still loading. Try again in a moment.");
 
             try {
                this.worker.execute(this::restoreProxy);
             } catch (RejectedExecutionException var4) {
-               gf.W("The saved proxy could not be loaded. Open the account list to retry or turn the proxy off.");
+               ClientData401.W("The saved proxy could not be loaded. Open the account list to retry or turn the proxy off.");
             }
          }
       }
@@ -120,7 +120,7 @@ public final class MicrosoftAccounts {
       return this.snapshot;
    }
 
-   public List<id> proxies() {
+   public List<JsonConfigurationSupport458> proxies() {
       return this.proxySnapshot;
    }
 
@@ -275,7 +275,7 @@ public final class MicrosoftAccounts {
                               this.vault.put(new AccountVault.Entry(var2, var6.getName(), JavaAuthManager.toJson(var4x)));
                            }
                         } catch (Exception var7) {
-                           q8.L("Accounts", "Could not retain refreshed account state; sign in again if refresh fails");
+                           ClientLog.L("Accounts", "Could not retain refreshed account state; sign in again if refresh fails");
                         }
 
                         throw var8;
@@ -318,7 +318,7 @@ public final class MicrosoftAccounts {
    }
 
    public void archive(class_437 var1) {
-      boolean var2 = gf.Q() != null || gf.D() != null;
+      boolean var2 = ClientData401.Q() != null || ClientData401.D() != null;
       this.run(var1, "Starting a new saved list...", () -> {
          this.vault.archive();
          this.vault.open();
@@ -327,7 +327,7 @@ public final class MicrosoftAccounts {
       }, var2x -> this.message("Previous list kept for recovery. Add your accounts again." + (var2 ? " The proxy is off." : ""), false));
    }
 
-   public void saveProxy(class_437 var1, id var2, Runnable var3) {
+   public void saveProxy(class_437 var1, JsonConfigurationSupport458 var2, Runnable var3) {
       if (this.unlocked() && !this.busy) {
          this.run(var1, "Testing the proxy...", () -> {
             MicrosoftAccounts.Tested var2x = this.test(var2);
@@ -343,7 +343,7 @@ public final class MicrosoftAccounts {
 
    public void useProxy(class_437 var1, UUID var2) {
       if (this.unlocked() && !this.busy) {
-         id var3 = this.proxySnapshot.stream().filter(var1x -> var1x.id().equals(var2)).findFirst().orElse(null);
+         JsonConfigurationSupport458 var3 = this.proxySnapshot.stream().filter(var1x -> var1x.id().equals(var2)).findFirst().orElse(null);
          if (var3 != null) {
             this.run(var1, "Testing the proxy...", () -> {
                MicrosoftAccounts.Tested var3x = this.test(var3);
@@ -358,12 +358,12 @@ public final class MicrosoftAccounts {
    public void proxyOff(class_437 var1) {
       if (!this.busy) {
          if (!this.ready) {
-            gf.A();
+            ClientData401.A();
 
             try {
                this.marker(false);
             } catch (IOException var3) {
-               q8.L("Proxy", "Could not clear the proxy marker ({})", var3.getClass().getSimpleName());
+               ClientLog.L("Proxy", "Could not clear the proxy marker ({})", var3.getClass().getSimpleName());
             }
 
             this.message("Proxy off for this session. The saved choice returns once the account list opens.", false);
@@ -373,7 +373,7 @@ public final class MicrosoftAccounts {
                this.marker(false);
                return null;
             }, var1x -> {
-               gf.A();
+               ClientData401.A();
                this.message("Proxy off. Server traffic connects directly.", false);
             });
          }
@@ -392,7 +392,7 @@ public final class MicrosoftAccounts {
             return null;
          }, var2x -> {
             if (var3) {
-               gf.A();
+               ClientData401.A();
             }
 
             this.message(var3 ? "Proxy removed and turned off. Server traffic connects directly." : "Saved proxy removed.", false);
@@ -400,39 +400,39 @@ public final class MicrosoftAccounts {
       }
    }
 
-   private MicrosoftAccounts.Tested test(id var1) throws Exception {
-      id.u var2;
+   private MicrosoftAccounts.Tested test(JsonConfigurationSupport458 var1) throws Exception {
+      JsonConfigurationSupport458.u var2;
       try {
          var2 = var1.resolve();
       } catch (UnknownHostException var5) {
-         throw new w9.h("Proxy " + var1.label() + ": the proxy host could not be found");
+         throw new ClientSupport761.h("Proxy " + var1.label() + ": the proxy host could not be found");
       }
 
-      long var3 = gf.N(var2);
+      long var3 = ClientData401.N(var2);
       interrupted();
       return new MicrosoftAccounts.Tested(var2, var3);
    }
 
    private void activate(MicrosoftAccounts.Tested var1) {
-      gf.W(var1.proxy());
+      ClientData401.W(var1.proxy());
       this.message("Proxy on: " + var1.proxy().settings().label() + " (" + var1.millis() + " ms). Server traffic now uses it.", false);
    }
 
    private void syncProxy() throws IOException {
-      id var1 = this.vault.activeProxy();
+      JsonConfigurationSupport458 var1 = this.vault.activeProxy();
       if (var1 == null) {
-         gf.A();
+         ClientData401.A();
          this.marker(false);
       } else {
-         id.u var2 = gf.Q();
+         JsonConfigurationSupport458.u var2 = ClientData401.Q();
          if (var2 != null && var2.settings().equals(var1)) {
             this.marker(true);
          } else {
             try {
-               gf.W(var1.resolve());
+               ClientData401.W(var1.resolve());
                this.marker(true);
             } catch (UnknownHostException var4) {
-               gf.W("Proxy " + var1.label() + " could not be found. Choose another proxy or turn it off in the account list.");
+               ClientData401.W("Proxy " + var1.label() + " could not be found. Choose another proxy or turn it off in the account list.");
             }
          }
       }
@@ -443,8 +443,8 @@ public final class MicrosoftAccounts {
          this.vault.open();
          this.syncProxy();
       } catch (Exception var2) {
-         q8.L("Proxy", "Saved proxy could not be loaded ({}); server connections stay paused", var2.getClass().getSimpleName());
-         gf.W("The saved proxy could not be loaded. Open the account list to retry or turn the proxy off.");
+         ClientLog.L("Proxy", "Saved proxy could not be loaded ({}); server connections stay paused", var2.getClass().getSimpleName());
+         ClientData401.W("The saved proxy could not be loaded. Open the account list to retry or turn the proxy off.");
       }
    }
 
@@ -522,7 +522,7 @@ public final class MicrosoftAccounts {
          this.code = "";
          this.verification = null;
          this.message(var2, false);
-         q8.G("Accounts", "Starting {}; explicit user request, local encrypted storage", var2);
+         ClientLog.G("Accounts", "Starting {}; explicit user request, local encrypted storage", var2);
 
          try {
             this.pending = this.worker.submit(() -> {
@@ -576,14 +576,14 @@ public final class MicrosoftAccounts {
 
    private void failed(String var1, Exception var2) {
       this.refreshSnapshot();
-      q8.L("Accounts", "stage={} failed ({}); current Minecraft account retained", var1, var2.getClass().getSimpleName());
+      ClientLog.L("Accounts", "stage={} failed ({}); current Minecraft account retained", var1, var2.getClass().getSimpleName());
       String var3 = var2 instanceof TimeoutException
          ? "Microsoft sign-in expired. Choose Add to try again."
          : (
             var2 instanceof FileAlreadyExistsException
                ? "Another instance created the saved list. Choose Retry."
                : (
-                  !(var2 instanceof AccountVault.Failure) && !(var2 instanceof w9.h)
+                  !(var2 instanceof AccountVault.Failure) && !(var2 instanceof ClientSupport761.h)
                      ? (
                         var1.contains("token")
                            ? "Token sign-in could not finish. Check your connection and that the token still works, then retry."
@@ -616,7 +616,7 @@ public final class MicrosoftAccounts {
       this.stored = this.vault != null && this.vault.exists();
       this.snapshot = this.ready ? this.vault.entries() : List.of();
       this.proxySnapshot = this.ready ? this.vault.proxies() : List.of();
-      id var1 = this.ready ? this.vault.activeProxy() : null;
+      JsonConfigurationSupport458 var1 = this.ready ? this.vault.activeProxy() : null;
       this.activeProxyId = var1 == null ? null : var1.id();
    }
 
@@ -632,7 +632,7 @@ public final class MicrosoftAccounts {
          this.code = "";
          this.verification = null;
          this.message("Cancelled. Your current Minecraft account was retained.", false);
-         q8.G("Accounts", "Pending account operation cancelled; late results will be discarded");
+         ClientLog.G("Accounts", "Pending account operation cancelled; late results will be discarded");
       }
    }
 
@@ -659,6 +659,6 @@ public final class MicrosoftAccounts {
       var1.start();
    }
 
-   private record Tested(id.u proxy, long millis) {
+   private record Tested(JsonConfigurationSupport458.u proxy, long millis) {
    }
 }

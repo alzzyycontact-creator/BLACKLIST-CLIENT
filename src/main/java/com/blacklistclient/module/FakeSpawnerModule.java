@@ -1,17 +1,17 @@
 package com.blacklistclient.module;
 
 import com.google.gson.JsonObject;
-import com.blacklistclient.cz;
-import com.blacklistclient.ie;
-import com.blacklistclient.iv;
-import com.blacklistclient.iy;
-import com.blacklistclient.q8;
-import com.blacklistclient.qh;
-import com.blacklistclient.qu;
-import com.blacklistclient.s3;
-import com.blacklistclient.ts;
-import com.blacklistclient.u2;
-import com.blacklistclient.yp;
+import com.blacklistclient.JsonConfigurationSupport307;
+import com.blacklistclient.ClientData459;
+import com.blacklistclient.MinecraftClientSupport475;
+import com.blacklistclient.MinecraftClientSupport478;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.JsonConfigurationSupport621;
+import com.blacklistclient.JsonConfigurationSupport634;
+import com.blacklistclient.HttpTransportSupport645;
+import com.blacklistclient.MinecraftClientSupport705;
+import com.blacklistclient.MinecraftClientSupport715;
+import com.blacklistclient.MinecraftClientSupport815;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -44,10 +44,10 @@ public final class FakeSpawnerModule extends Module {
       "minecraft:glass"
    );
    private static FakeSpawnerModule u;
-   private final li[] l = new li[3];
-   public final lo y = this.addSetting(new lo("Preview Count", "Count for a standalone menu preview", 1.0, 1.0, 5000.0, 1.0));
-   public final l3 k = this.addSetting(new l3("Enchant Glint", "Show an enchantment glint on spawner items", false));
-   private final Map<String, lo> R = new LinkedHashMap<>();
+   private final ChoiceSetting[] l = new ChoiceSetting[3];
+   public final NumericSetting y = this.addSetting(new NumericSetting("Preview Count", "Count for a standalone menu preview", 1.0, 1.0, 5000.0, 1.0));
+   public final BooleanSetting k = this.addSetting(new BooleanSetting("Enchant Glint", "Show an enchantment glint on spawner items", false));
+   private final Map<String, NumericSetting> R = new LinkedHashMap<>();
    private boolean O;
    private String x = "§dSpawner";
    private String D = "";
@@ -67,9 +67,9 @@ public final class FakeSpawnerModule extends Module {
       u = this;
       String[] var2 = C();
 
-      for (final qh var6 : qh.values()) {
-         this.l[var6.ordinal()] = new li(
-            var6.g + " Block", "Use a different ordinary block for each mob type", var6 == qh.x ? "minecraft:cobblestone" : "None", var2
+      for (final JsonConfigurationSupport621 var6 : JsonConfigurationSupport621.values()) {
+         this.l[var6.ordinal()] = new ChoiceSetting(
+            var6.g + " Block", "Use a different ordinary block for each mob type", var6 == JsonConfigurationSupport621.x ? "minecraft:cobblestone" : "None", var2
          ) {
             private final Map<String, class_1799> z = new HashMap<>();
 
@@ -114,7 +114,7 @@ public final class FakeSpawnerModule extends Module {
             @Override
             public void setValue(String var1) {
                if (!var1.equals("None")) {
-                  for (li var5 : FakeSpawnerModule.this.l) {
+                  for (ChoiceSetting var5 : FakeSpawnerModule.this.l) {
                      if (var5 != null && var5 != this && var5.getValue().equals(var1)) {
                         throw new IllegalArgumentException("Each spawner type needs a different backing block");
                      }
@@ -128,7 +128,7 @@ public final class FakeSpawnerModule extends Module {
       }
 
       for (String var8 : List.of("bone", "arrow", "iron_ingot", "rotten_flesh", "gold_nugget")) {
-         lo var9 = new lo(var8.replace('_', ' ') + " Unit Price", "Cosmetic worth per item; -1 uses server order/API prices", -1.0, -1.0, 1.0E12, 0.01);
+         NumericSetting var9 = new NumericSetting(var8.replace('_', ' ') + " Unit Price", "Cosmetic worth per item; -1 uses server order/API prices", -1.0, -1.0, 1.0E12, 0.01);
          var9.a(var1x -> this.b());
          this.R.put("minecraft:" + var8, var9);
       }
@@ -181,7 +181,7 @@ public final class FakeSpawnerModule extends Module {
    }
 
    public Double E(String var1) {
-      lo var2 = this.R.get(var1);
+      NumericSetting var2 = this.R.get(var1);
       return var2 != null && !(var2.getValue() < 0.0) ? var2.getValue() : null;
    }
 
@@ -208,7 +208,7 @@ public final class FakeSpawnerModule extends Module {
          var1.addProperty("itemName", this.x);
          var1.addProperty("apiKey", this.D);
 
-         for (qh var5 : qh.values()) {
+         for (JsonConfigurationSupport621 var5 : JsonConfigurationSupport621.values()) {
             var1.addProperty(var5.name() + "Block", this.l[var5.ordinal()].getValue());
          }
 
@@ -217,9 +217,9 @@ public final class FakeSpawnerModule extends Module {
          var1.add("prices", var7);
 
          try {
-            qu.d(this.H$asPath(), var1.toString());
+            JsonConfigurationSupport634.d(this.H$asPath(), var1.toString());
          } catch (IOException var6) {
-            q8.u("FakeSpawner", "Local preference save failed", var6);
+            ClientLog.u("FakeSpawner", "Local preference save failed", var6);
          }
       }
    }
@@ -229,13 +229,13 @@ public final class FakeSpawnerModule extends Module {
          this.O = true;
 
          try {
-            JsonObject var1 = qu.v(this.H$asPath());
+            JsonObject var1 = JsonConfigurationSupport634.v(this.H$asPath());
 
-            for (li var5 : this.l) {
+            for (ChoiceSetting var5 : this.l) {
                var5.setValue("None");
             }
 
-            for (qh var15 : qh.values()) {
+            for (JsonConfigurationSupport621 var15 : JsonConfigurationSupport621.values()) {
                String var6 = var15.name() + "Block";
                if (var1.has(var6)) {
                   this.l[var15.ordinal()].setValue(var1.get(var6).getAsString());
@@ -260,7 +260,7 @@ public final class FakeSpawnerModule extends Module {
                this.D = var1.get("apiKey").getAsString();
             }
          } catch (Exception var10) {
-            q8.u("FakeSpawner", "Local preferences unreadable; valid values retained and file preserved", var10);
+            ClientLog.u("FakeSpawner", "Local preferences unreadable; valid values retained and file preserved", var10);
          } finally {
             this.O = false;
          }
@@ -271,15 +271,15 @@ public final class FakeSpawnerModule extends Module {
       this.O = true;
 
       try {
-         for (li var4 : this.l) {
+         for (ChoiceSetting var4 : this.l) {
             var4.setValue("None");
          }
 
-         for (li var13 : this.l) {
+         for (ChoiceSetting var13 : this.l) {
             var13.T();
          }
 
-         for (lo var11 : this.R.values()) {
+         for (NumericSetting var11 : this.R.values()) {
             var11.T();
          }
       } finally {
@@ -289,29 +289,29 @@ public final class FakeSpawnerModule extends Module {
       this.b();
    }
 
-   public List<lb<?>> W() {
+   public List<Setting<?>> W() {
       return List.of(this.l);
    }
 
-   public List<lb<?>> H$asList() {
+   public List<Setting<?>> H$asList() {
       return List.of(this.y, this.k);
    }
 
-   public List<lb<?>> p$asList() {
+   public List<Setting<?>> p$asList() {
       return List.copyOf(this.R.values());
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.E, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.E, ClientState575.F);
    }
 
    @Override
    public void onEnable() {
       this.O();
-      cz.T$ascz().m$asvoid();
-      q8.G("FakeSpawner", "Active: {} / {} / {}; withdrawal purchases validate raw server lore", this.y(0), this.y(1), this.y(2));
-      q8.v(
+      JsonConfigurationSupport307.T$ascz().m$asvoid();
+      ClientLog.G("FakeSpawner", "Active: {} / {} / {}; withdrawal purchases validate raw server lore", this.y(0), this.y(1), this.y(2));
+      ClientLog.v(
          "FakeSpawner",
          "Inventory clicks predict against real backing reservations; compact block choices show native icons and retain saved legacy selections"
       );
@@ -320,23 +320,23 @@ public final class FakeSpawnerModule extends Module {
    @Override
    public void onTick() {
       class_310 var1 = getMc();
-      ts.v();
-      cz.T$ascz().m$asvoid();
-      iv.S(var1);
-      u2.f();
-      iy.d();
-      yp.g();
-      ie.R();
-      s3.T().L();
+      MinecraftClientSupport705.v();
+      JsonConfigurationSupport307.T$ascz().m$asvoid();
+      MinecraftClientSupport475.S(var1);
+      MinecraftClientSupport715.f();
+      MinecraftClientSupport478.d();
+      MinecraftClientSupport815.g();
+      ClientData459.R();
+      HttpTransportSupport645.T().L();
    }
 
    @Override
    public void onDisable() {
-      iv.b();
-      cz.T$ascz().R$asvoid();
-      iy.j();
-      ie.N();
-      yp.z();
-      q8.G("FakeSpawner", "Runtime released; saved piles retained for matching world/player restoration");
+      MinecraftClientSupport475.b();
+      JsonConfigurationSupport307.T$ascz().R$asvoid();
+      MinecraftClientSupport478.j();
+      ClientData459.N();
+      MinecraftClientSupport815.z();
+      ClientLog.G("FakeSpawner", "Runtime released; saved piles retained for matching world/player restoration");
    }
 }

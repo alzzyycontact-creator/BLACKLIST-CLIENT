@@ -2,11 +2,11 @@ package com.blacklistclient.update;
 
 import com.blacklist.updater.UpdateManifest;
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.p;
-import com.blacklistclient.s2;
-import com.blacklistclient.uw;
-import com.blacklistclient.ws;
-import com.blacklistclient.y0;
+import com.blacklistclient.GuiDrawingSupport601;
+import com.blacklistclient.ClientSupport644;
+import com.blacklistclient.GuiDrawingSupport746;
+import com.blacklistclient.RenderPipelineSupport779;
+import com.blacklistclient.JsonConfigurationSupport789;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
@@ -37,7 +37,7 @@ public final class UpdateScreen extends class_437 {
    }
 
    protected void method_25426() {
-      this.consentKeys.begin(var1x -> s2.G(this.field_22787.method_22683(), var1x));
+      this.consentKeys.begin(var1x -> ClientSupport644.G(this.field_22787.method_22683(), var1x));
       this.layout = UpdateLayout.dialog(this.field_22789, this.field_22790);
       int var1 = this.layout.x() + 12;
       int var2 = this.layout.width() - 24;
@@ -53,7 +53,7 @@ public final class UpdateScreen extends class_437 {
       });
       this.button("Later", var1 + var5 + var4, var3 + 24, Math.max(1, var2 - var5 - var4), 22, this::method_25419);
       this.automatic = this.button("Automatic checks", var1, var3 + 48, Math.max(1, var2), 20, () -> {
-         y0 var0 = BlackListClient.b().e().F();
+         JsonConfigurationSupport789 var0 = BlackListClient.b().e().F();
          UpdateRuntime.automatic(!var0.N);
       });
       this.sync();
@@ -71,14 +71,14 @@ public final class UpdateScreen extends class_437 {
             protected void method_75752(class_332 var1, int var2x, int var3x, float var4x) {
                boolean var5x = this.method_25367();
                int var6x = this.field_22763 ? (var5x ? -13224394 : -14474461) : -15132391;
-               ws.r(var1, this.method_46426(), this.method_46427(), this.method_25368(), this.method_25364(), 3.0F, var6x);
+               RenderPipelineSupport779.r(var1, this.method_46426(), this.method_46427(), this.method_25368(), this.method_25364(), 3.0F, var6x);
                if (this.method_25370()) {
-                  p.C(var1, this.method_46426(), this.method_46427(), this.method_25368(), this.method_25364(), 3);
+                  GuiDrawingSupport601.C(var1, this.method_46426(), this.method_46427(), this.method_25368(), this.method_25364(), 3);
                }
 
-               uw.N(
+               GuiDrawingSupport746.N(
                   var1,
-                  uw.R(this.method_25369().getString(), this.method_25368() - 12),
+                  GuiDrawingSupport746.R(this.method_25369().getString(), this.method_25368() - 12),
                   this.method_46426() + this.method_25368() / 2,
                   this.method_46427() + (this.method_25364() - 9) / 2,
                   this.field_22763 ? -1842205 : -8947849
@@ -102,7 +102,7 @@ public final class UpdateScreen extends class_437 {
    }
 
    public void method_25393() {
-      this.consentKeys.reconcile(var1 -> s2.G(this.field_22787.method_22683(), var1));
+      this.consentKeys.reconcile(var1 -> ClientSupport644.G(this.field_22787.method_22683(), var1));
       this.sync();
    }
 
@@ -111,20 +111,20 @@ public final class UpdateScreen extends class_437 {
       int var5 = this.layout.x();
       int var6 = this.layout.y();
       int var7 = this.layout.width();
-      ws.r(var1, var5, var6, var7, this.layout.height(), 7.0F, -182904551);
-      uw.D(var1, "Client updates", var5 + 14, var6 + 13, -1447447, uw.Type_r.M);
+      RenderPipelineSupport779.r(var1, var5, var6, var7, this.layout.height(), 7.0F, -182904551);
+      GuiDrawingSupport746.D(var1, "Client updates", var5 + 14, var6 + 13, -1447447, GuiDrawingSupport746.Type_r.M);
       UpdateService var8 = UpdateRuntime.service();
       UpdateService.Snapshot var9 = var8 == null ? null : var8.snapshot();
       String var10 = var8 == null
          ? "BlackList Client"
          : var8.identity().edition() + " / Minecraft " + var8.identity().minecraft() + " / " + var8.identity().channel();
-      uw.z(var1, uw.R(var10, var7 - 28), var5 + 14, var6 + 29, -5592406);
+      GuiDrawingSupport746.z(var1, GuiDrawingSupport746.R(var10, var7 - 28), var5 + 14, var6 + 29, -5592406);
       String var11 = var8 == null ? "" : "Installed " + var8.identity().version() + (var9.release() == null ? "" : "  |  Release " + var9.release().version());
-      uw.z(var1, uw.R(var11, var7 - 28), var5 + 14, var6 + 45, -3487030);
+      GuiDrawingSupport746.z(var1, GuiDrawingSupport746.R(var11, var7 - 28), var5 + 14, var6 + 45, -3487030);
       String var12 = this.notes(var8, var9);
       if (!var12.equals(this.renderedNotes)) {
          this.renderedNotes = var12;
-         this.lines = this.field_22787.field_1772.method_1728(uw.v(var12, uw.Type_r.n), Math.max(1, var7 - 36));
+         this.lines = this.field_22787.field_1772.method_1728(GuiDrawingSupport746.v(var12, GuiDrawingSupport746.Type_r.n), Math.max(1, var7 - 36));
          this.scroll = 0;
       }
 
@@ -217,7 +217,7 @@ public final class UpdateScreen extends class_437 {
    }
 
    public boolean method_25404(class_11908 var1) {
-      int var2 = s2.i(var1);
+      int var2 = ClientSupport644.i(var1);
       if (var2 == 256) {
          this.method_25419();
          return true;
@@ -232,7 +232,7 @@ public final class UpdateScreen extends class_437 {
    }
 
    public boolean method_16803(class_11908 var1) {
-      this.consentKeys.release(s2.i(var1));
+      this.consentKeys.release(ClientSupport644.i(var1));
       return super.method_16803(var1);
    }
 

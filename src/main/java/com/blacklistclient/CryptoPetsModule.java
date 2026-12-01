@@ -22,13 +22,13 @@ import org.joml.Quaternionf;
 public final class CryptoPetsModule extends Module {
    public static final int J = 12;
    private static CryptoPetsModule L;
-   private final Map<ij.r, com.blacklistclient.module.l3> i = new LinkedHashMap<>();
-   private final com.blacklistclient.module.lo S = this.addSetting(new com.blacklistclient.module.lo("Count", "How many coins circle you", 5.0, 1.0, 12.0, 1.0));
-   private final com.blacklistclient.module.lo u = this.addSetting(new com.blacklistclient.module.lo("Size", "Coin size", 1.3, 0.5, 2.5, 0.05));
-   private final com.blacklistclient.module.lo g = this.addSetting(new com.blacklistclient.module.lo("Radius", "Distance from you in blocks", 1.2, 0.6, 3.0, 0.05));
-   private final com.blacklistclient.module.lo k = this.addSetting(new com.blacklistclient.module.lo("Orbit speed", "How fast the ring turns", 1.0, 0.0, 3.0, 0.05));
-   private final com.blacklistclient.module.l3 W = this.addSetting(new com.blacklistclient.module.l3("Sparkle trail", "Sparks follow each coin", true));
-   private final com.blacklistclient.module.l3 X = this.addSetting(new com.blacklistclient.module.l3("In first person", "Show the coins in first person", true));
+   private final Map<RenderPipelineSupport463.r, com.blacklistclient.module.BooleanSetting> i = new LinkedHashMap<>();
+   private final com.blacklistclient.module.NumericSetting S = this.addSetting(new com.blacklistclient.module.NumericSetting("Count", "How many coins circle you", 5.0, 1.0, 12.0, 1.0));
+   private final com.blacklistclient.module.NumericSetting u = this.addSetting(new com.blacklistclient.module.NumericSetting("Size", "Coin size", 1.3, 0.5, 2.5, 0.05));
+   private final com.blacklistclient.module.NumericSetting g = this.addSetting(new com.blacklistclient.module.NumericSetting("Radius", "Distance from you in blocks", 1.2, 0.6, 3.0, 0.05));
+   private final com.blacklistclient.module.NumericSetting k = this.addSetting(new com.blacklistclient.module.NumericSetting("Orbit speed", "How fast the ring turns", 1.0, 0.0, 3.0, 0.05));
+   private final com.blacklistclient.module.BooleanSetting W = this.addSetting(new com.blacklistclient.module.BooleanSetting("Sparkle trail", "Sparks follow each coin", true));
+   private final com.blacklistclient.module.BooleanSetting X = this.addSetting(new com.blacklistclient.module.BooleanSetting("In first person", "Show the coins in first person", true));
    private Object Y;
    private Object j;
    private final double[] o = new double[12];
@@ -48,8 +48,8 @@ public final class CryptoPetsModule extends Module {
       super("Crypto Pets", "Spinning crypto coins that circle you", Category.RENDER, -1);
       L = this;
 
-      for (ij.r var2 : ij.g) {
-         this.i.put(var2, this.addSetting(new com.blacklistclient.module.l3(var2.style(), "Include " + var2.style() + " coins", true)));
+      for (RenderPipelineSupport463.r var2 : RenderPipelineSupport463.g) {
+         this.i.put(var2, this.addSetting(new com.blacklistclient.module.BooleanSetting(var2.style(), "Include " + var2.style() + " coins", true)));
       }
    }
 
@@ -57,18 +57,18 @@ public final class CryptoPetsModule extends Module {
       return L;
    }
 
-   public List<com.blacklistclient.module.lb<?>> V() {
+   public List<com.blacklistclient.module.Setting<?>> V() {
       return List.copyOf(this.i.values());
    }
 
-   public List<com.blacklistclient.module.lb<?>> w() {
+   public List<com.blacklistclient.module.Setting<?>> w() {
       return List.of(this.S, this.u, this.g, this.k, this.W, this.X);
    }
 
    @Override
    public void onEnable() {
       this.M$asvoid();
-      q8.v("Pets", "Crypto Pets activated: {} coins", this.S.getValue().intValue());
+      ClientLog.v("Pets", "Crypto Pets activated: {} coins", this.S.getValue().intValue());
    }
 
    @Override
@@ -86,12 +86,12 @@ public final class CryptoPetsModule extends Module {
       this.M = this.F = false;
       Arrays.fill(this.o, 0.0);
       Arrays.fill(this.x, 0.0);
-      this.c = qo.x();
+      this.c = ClientSupport628.x();
       this.v.setSeed(1129470288L);
    }
 
-   private List<ij.r> R() {
-      ArrayList<com.blacklistclient.ij.r> var1 = new ArrayList<>();
+   private List<RenderPipelineSupport463.r> R() {
+      ArrayList<com.blacklistclient.RenderPipelineSupport463.r> var1 = new ArrayList<>();
       this.i.forEach((var1x, var2) -> {
          if (var2.getValue()) {
             var1.add(var1x);
@@ -111,10 +111,10 @@ public final class CryptoPetsModule extends Module {
                this.j = var3.field_1724;
             }
 
-            double var4 = Math.clamp(qo.x() - this.c, 0.0, 0.1);
-            this.c = qo.x();
+            double var4 = Math.clamp(ClientSupport628.x() - this.c, 0.0, 0.1);
+            this.c = ClientSupport628.x();
             this.B += var4;
-            List<com.blacklistclient.ij.r> var6 = this.R();
+            List<com.blacklistclient.RenderPipelineSupport463.r> var6 = this.R();
             int var7 = var6.isEmpty() ? 0 : this.S.getValue().intValue();
             double var8 = this.F ? 1.0 - Math.exp(-6.0 * var4) : 1.0;
 
@@ -128,11 +128,11 @@ public final class CryptoPetsModule extends Module {
 
             this.F = true;
             this.h = (this.h + var4 * this.k.getValue() * 0.9) % (Math.PI * 2);
-            if (w6.l(var3.field_1724) && !this.M) {
+            if (ClientSupport758.l(var3.field_1724) && !this.M) {
                this.N = 0.0;
             }
 
-            this.M = w6.l(var3.field_1724);
+            this.M = ClientSupport758.l(var3.field_1724);
             this.N = Math.min(1.0, this.N + var4 / 0.65);
             this.E.removeIf(var1x -> this.B - var1x.birth > var1x.lifetime);
             if (!this.W.getValue()) {
@@ -142,14 +142,14 @@ public final class CryptoPetsModule extends Module {
 
             int var29 = var3.field_1690.method_31044().method_31034() && !this.X.getValue() ? 0 : 1;
             if (var29 != 0 && !var6.isEmpty()) {
-               ij.y();
+               RenderPipelineSupport463.y();
                class_243 var11 = var3.field_1724.method_5836(var1);
                double var12 = this.N < 1.0 ? (1.0 - Math.pow(1.0 - this.N, 3.0)) * Math.PI * 2.0 : 0.0;
                ArrayList<com.blacklistclient.CryptoPetsModule.t> var14 = new ArrayList<>();
 
                for (int var15 = 0; var15 < 12; var15++) {
                   if (!(this.x[var15] < 0.01)) {
-                     ij.r var16 = (ij.r)var6.get(var15 % var6.size());
+                     RenderPipelineSupport463.r var16 = (RenderPipelineSupport463.r)var6.get(var15 % var6.size());
                      double var17 = b(var16, this.u.getValue()) * this.x[var15];
                      double var19 = this.h + this.o[var15];
                      class_243 var21 = var11.method_1031(
@@ -187,7 +187,7 @@ public final class CryptoPetsModule extends Module {
       }
    }
 
-   public static double b(ij.r var0, double var1) {
+   public static double b(RenderPipelineSupport463.r var0, double var1) {
       return var1 * var0.scale();
    }
 
@@ -195,17 +195,17 @@ public final class CryptoPetsModule extends Module {
       return !this.isEnabled() ? false : this.H != null && this.H.glowStrength > 0.0 && !this.H.coins.isEmpty();
    }
 
-   public void m(f1 var1, boolean var2) {
+   public void m(WorldEffectRenderer var1, boolean var2) {
       if (this.isEnabled()) {
          CryptoPetsModule.Type_x var3 = this.H;
          if (var3 != null && (!var2 || !(var3.glowStrength <= 0.0))) {
             for (CryptoPetsModule.t var5 : var3.coins) {
                if (!var2) {
                   if (var5.shadow != null) {
-                     var1.r(var5.shadow, 0.18 * var5.scale, 0.16 * var5.scale, ei.D(-16777216, var5.shadowAlpha));
+                     var1.r(var5.shadow, 0.18 * var5.scale, 0.16 * var5.scale, AwtGeometrySupport329.D(-16777216, var5.shadowAlpha));
                   }
 
-                  ij.U(var1, var5.kind, var5.center, var5.rotation, (float)var5.scale);
+                  RenderPipelineSupport463.U(var1, var5.kind, var5.center, var5.rotation, (float)var5.scale);
                }
             }
 
@@ -217,7 +217,7 @@ public final class CryptoPetsModule extends Module {
                   var9.point.field_1350,
                   0.035 * this.u.getValue() * var6 * var9.scale,
                   var3.time,
-                  ei.D(var9.color, var6 * var6 * var3.glowStrength)
+                  AwtGeometrySupport329.D(var9.color, var6 * var6 * var3.glowStrength)
                );
             }
          }
@@ -230,6 +230,6 @@ public final class CryptoPetsModule extends Module {
    public record Type_x(List<CryptoPetsModule.t> coins, double time, double glowStrength, List<CryptoPetsModule.Type_j> sparks) {
    }
 
-   public record t(ij.r kind, class_243 center, Quaternionf rotation, double scale, class_243 shadow, double shadowAlpha) {
+   public record t(RenderPipelineSupport463.r kind, class_243 center, Quaternionf rotation, double scale, class_243 shadow, double shadowAlpha) {
    }
 }

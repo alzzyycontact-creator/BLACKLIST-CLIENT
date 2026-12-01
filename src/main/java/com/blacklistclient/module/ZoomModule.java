@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.q8;
-import com.blacklistclient.s5;
-import com.blacklistclient.w2;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport647;
+import com.blacklistclient.ClientSupport754;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -11,15 +11,15 @@ import net.minecraft.class_310;
 
 public final class ZoomModule extends Module {
    private static ZoomModule l;
-   public final lw N = this.addSetting(new lw("Zoom Key", "Key used while this module is enabled", 67));
-   public final li n = this.addSetting(new li("Activation", "Hold the zoom key or press it to toggle the zoom", "Hold", "Hold", "Toggle"));
-   public final lo t = this.addSetting(new lo("Magnification", "Optical magnification before scroll adjustment", 4.0, 1.25, 16.0, 0.25));
-   public final l3 a = this.addSetting(new l3("Scroll Zoom", "Adjust magnification with the mouse wheel while zoomed", true));
-   public final l3 H = this.addSetting(new l3("Remember Magnification", "Keep the last wheel adjustment for the next zoom", false));
-   public final l3 E = this.addSetting(new l3("Reduce Sensitivity", "Scale mouse motion with optical magnification", true));
-   public final l3 G = this.addSetting(new l3("Smooth Transition", "Ease into and out of zoom without delaying input", true));
-   public final lo v = this.addSetting(new lo("Transition Time", "Seconds to reach approximately 99 percent of a new zoom", 0.15, 0.0, 0.5, 0.01));
-   private final w2 o = new w2();
+   public final ClientSupport589 N = this.addSetting(new ClientSupport589("Zoom Key", "Key used while this module is enabled", 67));
+   public final ChoiceSetting n = this.addSetting(new ChoiceSetting("Activation", "Hold the zoom key or press it to toggle the zoom", "Hold", "Hold", "Toggle"));
+   public final NumericSetting t = this.addSetting(new NumericSetting("Magnification", "Optical magnification before scroll adjustment", 4.0, 1.25, 16.0, 0.25));
+   public final BooleanSetting a = this.addSetting(new BooleanSetting("Scroll Zoom", "Adjust magnification with the mouse wheel while zoomed", true));
+   public final BooleanSetting H = this.addSetting(new BooleanSetting("Remember Magnification", "Keep the last wheel adjustment for the next zoom", false));
+   public final BooleanSetting E = this.addSetting(new BooleanSetting("Reduce Sensitivity", "Scale mouse motion with optical magnification", true));
+   public final BooleanSetting G = this.addSetting(new BooleanSetting("Smooth Transition", "Ease into and out of zoom without delaying input", true));
+   public final NumericSetting v = this.addSetting(new NumericSetting("Transition Time", "Seconds to reach approximately 99 percent of a new zoom", 0.15, 0.0, 0.5, 0.01));
+   private final ClientSupport754 o = new ClientSupport754();
    private Object z;
    private Object Z;
    private boolean O;
@@ -38,23 +38,23 @@ public final class ZoomModule extends Module {
       return l;
    }
 
-   public List<lb<?>> B() {
+   public List<Setting<?>> B() {
       return List.of(this.N, this.n, this.a, this.H);
    }
 
-   public List<lb<?>> r() {
+   public List<Setting<?>> r() {
       return List.of(this.t, this.E, this.G, this.v);
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.E);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.E);
    }
 
    @Override
    public void onEnable() {
       this.h();
-      q8.v("Zoom", "Ready; activation={}, key={}", this.n.getValue(), this.N.getValue());
+      ClientLog.v("Zoom", "Ready; activation={}, key={}", this.n.getValue(), this.N.getValue());
    }
 
    @Override
@@ -98,11 +98,11 @@ public final class ZoomModule extends Module {
             this.Z = var1.field_1687;
          }
 
-         boolean var2 = s5.m(var1.method_22683().method_4490(), this.N.getValue());
+         boolean var2 = ClientSupport647.m(var1.method_22683().method_4490(), this.N.getValue());
          this.o.R(true, var2, this.n.G("Hold"), this.t.getValue(), this.H.getValue());
          if (this.O != this.o.X()) {
             this.O = this.o.X();
-            q8.v("Zoom", "{}; magnification={}", this.O ? "Engaged" : "Released", this.o.O());
+            ClientLog.v("Zoom", "{}; magnification={}", this.O ? "Engaged" : "Released", this.o.O());
          }
 
          boolean var3 = this.G.getValue();
@@ -120,7 +120,7 @@ public final class ZoomModule extends Module {
          ZoomModule var2 = l;
          if (var2 != null && !var1) {
             var2.W();
-            return w2.q(var0, var2.o.F());
+            return ClientSupport754.q(var0, var2.o.F());
          } else {
             return var0;
          }

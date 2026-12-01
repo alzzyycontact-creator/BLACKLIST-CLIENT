@@ -1,11 +1,11 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.bn;
-import com.blacklistclient.cr;
-import com.blacklistclient.hw;
-import com.blacklistclient.q8;
-import com.blacklistclient.ug;
-import com.blacklistclient.w3;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.VectorGeometrySupport441;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport730;
+import com.blacklistclient.ClientState755;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -25,14 +25,14 @@ import net.minecraft.class_9334;
 
 public final class CrystalTapModule extends Module {
    private static CrystalTapModule a;
-   private final lo k = this.addSetting(
-      new lo("Delay", "Extra ticks to wait once the crystal appears; 0 hits it on the first tick it exists", 0.0, 0.0, 10.0, 1.0)
+   private final NumericSetting k = this.addSetting(
+      new NumericSetting("Delay", "Extra ticks to wait once the crystal appears; 0 hits it on the first tick it exists", 0.0, 0.0, 10.0, 1.0)
    );
-   private final lo Z = this.addSetting(new lo("Random Delay", "Adds up to this many more ticks at random to each hit", 0.0, 0.0, 5.0, 1.0));
-   private final lo j = this.addSetting(new lo("Hit Window", "Ticks your crosshair has to reach a new crystal before it is left alone", 8.0, 1.0, 40.0, 1.0));
-   private final lo G = this.addSetting(new lo("Range", "Hit reach in blocks, capped by your real reach", 3.0, 1.0, 6.0, 0.1));
-   private final l3 p = this.addSetting(new l3("Anti Suicide", "Leave a crystal alone when its blast would kill you", true));
-   private final w3 m = new w3();
+   private final NumericSetting Z = this.addSetting(new NumericSetting("Random Delay", "Adds up to this many more ticks at random to each hit", 0.0, 0.0, 5.0, 1.0));
+   private final NumericSetting j = this.addSetting(new NumericSetting("Hit Window", "Ticks your crosshair has to reach a new crystal before it is left alone", 8.0, 1.0, 40.0, 1.0));
+   private final NumericSetting G = this.addSetting(new NumericSetting("Range", "Hit reach in blocks, capped by your real reach", 3.0, 1.0, 6.0, 0.1));
+   private final BooleanSetting p = this.addSetting(new BooleanSetting("Anti Suicide", "Leave a crystal alone when its blast would kill you", true));
+   private final ClientState755 m = new ClientState755();
    private class_746 L;
    private class_638 I;
    private class_2338 A;
@@ -56,8 +56,8 @@ public final class CrystalTapModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    public static void y(class_746 var0, class_1268 var1, class_3965 var2) {
@@ -65,7 +65,7 @@ public final class CrystalTapModule extends Module {
          CrystalTapModule var3 = a;
          if (var3 != null) {
             var3.A = null;
-            if (var3.isRuntimeActive() && var0 == mc.field_1724 && !cr.j() && var0.method_5998(var1).method_31574(class_1802.field_8301)) {
+            if (var3.isRuntimeActive() && var0 == mc.field_1724 && !BooleanControlSupport299.j() && var0.method_5998(var1).method_31574(class_1802.field_8301)) {
                class_2680 var4 = mc.field_1687.method_8320(var2.method_17777());
                if (var4.method_27852(class_2246.field_10540) || var4.method_27852(class_2246.field_9987)) {
                   var3.A = var2.method_17777().method_10062();
@@ -126,8 +126,8 @@ public final class CrystalTapModule extends Module {
                this.s("Place a crystal");
             }
          } else {
-            double var3 = cr.R(this.G.getValue());
-            cr.U(this, var2.crystal(), var3, false, () -> this.B(var2.crystal()) == null, 1, () -> this.f(var2), var1x -> this.s("Waiting: " + var1x));
+            double var3 = BooleanControlSupport299.R(this.G.getValue());
+            BooleanControlSupport299.U(this, var2.crystal(), var3, false, () -> this.B(var2.crystal()) == null, 1, () -> this.f(var2), var1x -> this.s("Waiting: " + var1x));
          }
       }
    }
@@ -136,7 +136,7 @@ public final class CrystalTapModule extends Module {
       long var2 = this.m.R(var1.base(), mc.field_1724.field_6012);
       this.m.z(var1.base());
       this.s("Hit");
-      q8.v("CrystalTap", "Hit crystal {} on {}, {} ticks after placing it", var1.crystal().method_5628(), var1.base().method_23854(), var2);
+      ClientLog.v("CrystalTap", "Hit crystal {} on {}, {} ticks after placing it", var1.crystal().method_5628(), var1.base().method_23854(), var2);
    }
 
    private CrystalTapModule.q j() {
@@ -146,7 +146,7 @@ public final class CrystalTapModule extends Module {
 
       for (class_2338 var6 : this.m.f()) {
          class_1511 var7 = this.p(var6);
-         if (this.m.W(var6, var7 != null, var1, var3) == w3.s.m) {
+         if (this.m.W(var6, var7 != null, var1, var3) == ClientState755.s.m) {
             String var8 = this.B(var7);
             if (var8 == null) {
                return new CrystalTapModule.q(var6, var7);
@@ -175,11 +175,11 @@ public final class CrystalTapModule extends Module {
 
    private String B(class_1511 var1) {
       class_746 var2 = mc.field_1724;
-      if (!bn.q(mc)) {
+      if (!VectorGeometrySupport261.q(mc)) {
          return "Paused";
-      } else if (!bn.R(mc, var2) || this.O) {
+      } else if (!VectorGeometrySupport261.R(mc, var2) || this.O) {
          return "Your hands are busy";
-      } else if (bn.w(var2)) {
+      } else if (VectorGeometrySupport261.w(var2)) {
          return "You already acted this tick";
       } else {
          class_1799 var3 = var2.method_6047();
@@ -190,15 +190,15 @@ public final class CrystalTapModule extends Module {
          } else if (!CrystalOptimizerModule.A(var2)) {
             return "Your hit deals no damage";
          } else {
-            double var4 = cr.R(this.G.getValue());
-            if (ug.p(var2.method_33571(), var2.method_5720(), var1.method_5829(), var4).isEmpty()) {
+            double var4 = BooleanControlSupport299.R(this.G.getValue());
+            if (VectorGeometrySupport730.p(var2.method_33571(), var2.method_5720(), var1.method_5829(), var4).isEmpty()) {
                return "Aim at the crystal";
             } else {
-               String var6 = cr.l(var1, var4, var2.method_5720());
+               String var6 = BooleanControlSupport299.l(var1, var4, var2.method_5720());
                if (var6 != null) {
                   return "Blocked by " + var6;
                } else {
-                  return this.p.getValue() && !hw.t(hw.d(var2, var1.method_73189()), Double.MAX_VALUE, var2.method_6032() + var2.method_6067())
+                  return this.p.getValue() && !VectorGeometrySupport441.t(VectorGeometrySupport441.d(var2, var1.method_73189()), Double.MAX_VALUE, var2.method_6032() + var2.method_6067())
                      ? "This crystal would kill you"
                      : null;
                }
@@ -211,13 +211,13 @@ public final class CrystalTapModule extends Module {
       this.R = var1;
       if (!var1.equals(this.J)) {
          this.J = var1;
-         q8.v("CrystalTap", "Status: {}", var1);
+         ClientLog.v("CrystalTap", "Status: {}", var1);
       }
    }
 
    private void L() {
       this.m.H();
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       this.A = null;
       this.L = null;
       this.I = null;
@@ -228,13 +228,13 @@ public final class CrystalTapModule extends Module {
    @Override
    public void onEnable() {
       this.L();
-      q8.G("CrystalTap", "Enabled; hits your own placed crystals with the native attack on your real look");
+      ClientLog.G("CrystalTap", "Enabled; hits your own placed crystals with the native attack on your real look");
    }
 
    @Override
    public void onDisable() {
       this.L();
-      q8.v("CrystalTap", "Disabled; tracked placements cleared");
+      ClientLog.v("CrystalTap", "Disabled; tracked placements cleared");
    }
 
    private record q(class_2338 base, class_1511 crystal) {

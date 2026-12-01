@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.EndTick;
 import net.minecraft.class_310;
@@ -43,7 +43,7 @@ public final class NoBlockRotationModule extends Module {
       boolean var0 = J();
       if (var0 != b) {
          b = var0;
-         q8.v("Terrain", "No Block Rotation uniform seed {} for chunk rebuilds", var0 ? "admitted" : "withdrawn");
+         ClientLog.v("Terrain", "No Block Rotation uniform seed {} for chunk rebuilds", var0 ? "admitted" : "withdrawn");
       }
    }
 
@@ -51,7 +51,7 @@ public final class NoBlockRotationModule extends Module {
       class_310 var1 = getMc();
       if (var1 != null && var1.field_1687 != null && var1.field_1769 != null) {
          var1.field_1769.method_3279();
-         q8.v("Terrain", "No Block Rotation: {} uniform seed; rebuilding chunk models", p ? "enabled" : "disabled");
+         ClientLog.v("Terrain", "No Block Rotation: {} uniform seed; rebuilding chunk models", p ? "enabled" : "disabled");
       }
    }
 }

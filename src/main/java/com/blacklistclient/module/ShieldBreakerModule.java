@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.bn;
-import com.blacklistclient.cr;
-import com.blacklistclient.fs;
-import com.blacklistclient.q8;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_1657;
@@ -11,8 +11,8 @@ import net.minecraft.class_746;
 
 public final class ShieldBreakerModule extends Module {
    private static ShieldBreakerModule q;
-   private final l3 i = this.addSetting(new l3("Swap Back", "Return to your previous hotbar slot on the tick after the hit", true));
-   private final fs J = new fs(this);
+   private final BooleanSetting i = this.addSetting(new BooleanSetting("Swap Back", "Return to your previous hotbar slot on the tick after the hit", true));
+   private final MinecraftClientSupport376 J = new MinecraftClientSupport376(this);
    private String t = "Ready";
    private class_1657 a;
    private int p;
@@ -30,29 +30,29 @@ public final class ShieldBreakerModule extends Module {
    public static void x(class_746 var0, class_1297 var1) {
       if (q != null && q.isEnabled()) {
          ShieldBreakerModule var2 = q;
-         if (var2 != null && var2.isRuntimeActive() && !cr.C() && var1 instanceof class_1657 var3) {
-            if (var0 == getMc().field_1724 && !var2.J.I() && bn.B(var3, var0) && !bn.G(var3)) {
+         if (var2 != null && var2.isRuntimeActive() && !BooleanControlSupport299.C() && var1 instanceof class_1657 var3) {
+            if (var0 == getMc().field_1724 && !var2.J.I() && VectorGeometrySupport261.B(var3, var0) && !VectorGeometrySupport261.G(var3)) {
                MaceModule var4 = MaceModule.c();
                if (var4 != null && var4.Z(var0, var3)) {
                   var2.t = "Stun Slam by Auto Mace";
                } else {
-                  int var5 = bn.d(var0);
+                  int var5 = VectorGeometrySupport261.d(var0);
                   if (var5 < 0) {
                      var2.t = "No axe in hotbar";
                   } else if (!var2.J.m(var0, var5)) {
                      var2.t = "Hotbar busy";
                   } else {
-                     bn.f(var3);
+                     VectorGeometrySupport261.f(var3);
                      var2.a = var3;
                      var2.p = var3.field_6012;
                      var2.t = "Shield break hit";
-                     q8.v(
+                     ClientLog.v(
                         "ShieldBreaker",
                         "Hit {} through a raised shield with hotbar slot {}, shield used {} ticks, ping {} ticks",
                         var3.method_5628(),
                         var5 + 1,
                         var3.method_6048(),
-                        bn.Z(var0)
+                        VectorGeometrySupport261.Z(var0)
                      );
                   }
                }
@@ -67,8 +67,8 @@ public final class ShieldBreakerModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -80,7 +80,7 @@ public final class ShieldBreakerModule extends Module {
    public void onEnable() {
       this.t = "Ready";
       this.a = null;
-      q8.G("ShieldBreaker", "Enabled; swap back {}", this.i.getValue());
+      ClientLog.G("ShieldBreaker", "Enabled; swap back {}", this.i.getValue());
    }
 
    @Override
@@ -119,11 +119,11 @@ public final class ShieldBreakerModule extends Module {
             this.a = null;
          } else if (!var1.method_6115()) {
             this.a = null;
-            q8.v("ShieldBreaker", "Shield of {} went down {} ticks after the axe hit", var1.method_5628(), var2);
-         } else if (!bn.G(var1)) {
+            ClientLog.v("ShieldBreaker", "Shield of {} went down {} ticks after the axe hit", var1.method_5628(), var2);
+         } else if (!VectorGeometrySupport261.G(var1)) {
             this.a = null;
             this.t = "Retrying";
-            q8.G("ShieldBreaker", "Shield of {} still up {} ticks after the axe hit; the next hit retries", var1.method_5628(), var2);
+            ClientLog.G("ShieldBreaker", "Shield of {} still up {} ticks after the axe hit; the next hit retries", var1.method_5628(), var2);
          }
       }
    }

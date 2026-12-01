@@ -1,18 +1,18 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
-import com.blacklistclient.uk;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientState734;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.class_2561;
 
 public final class HomeMacroModule extends Module {
-   private final lo O = this.addSetting(new lo("Home Slot", "Numbered home to delete and set again", 1.0, 1.0, 5.0, 1.0));
-   private final l3 m = this.addSetting(new l3("Chat Feedback", "Confirm when the replacement command is sent", true));
+   private final NumericSetting O = this.addSetting(new NumericSetting("Home Slot", "Numbered home to delete and set again", 1.0, 1.0, 5.0, 1.0));
+   private final BooleanSetting m = this.addSetting(new BooleanSetting("Chat Feedback", "Confirm when the replacement command is sent", true));
    private Object T;
    private Object E;
    private Object y;
-   private final uk.t K = new uk.t();
+   private final ClientState734.t K = new ClientState734.t();
    private int s;
 
    public HomeMacroModule() {
@@ -24,13 +24,13 @@ public final class HomeMacroModule extends Module {
       return "Home Macro";
    }
 
-   public List<lb<?>> p() {
+   public List<Setting<?>> p() {
       return List.of(this.O, this.m);
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -48,7 +48,7 @@ public final class HomeMacroModule extends Module {
          this.s = this.O.getValue().intValue();
          this.K.S(this.s, System.nanoTime());
          mc.field_1724.field_3944.method_45730("delhome " + this.s);
-         q8.v("HomeMacro", "Delete sent for home {}; replacement waits one second", this.s);
+         ClientLog.v("HomeMacro", "Delete sent for home {}; replacement waits one second", this.s);
       } else {
          this.disable();
       }
@@ -84,13 +84,13 @@ public final class HomeMacroModule extends Module {
                   mc.method_44714().method_44736(class_2561.method_43470("[BLACKLIST] Home " + this.s + " replacement command sent."), false);
                }
 
-               q8.v("HomeMacro", "Replacement command sent for home {}", this.s);
+               ClientLog.v("HomeMacro", "Replacement command sent for home {}", this.s);
                this.disable();
                return;
             }
          }
 
-         q8.v("HomeMacro", "Replacement cancelled because the active session changed");
+         ClientLog.v("HomeMacro", "Replacement cancelled because the active session changed");
          this.disable();
       }
    }

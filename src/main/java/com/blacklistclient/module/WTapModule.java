@@ -1,13 +1,13 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.cr;
-import com.blacklistclient.g9;
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.sq;
-import com.blacklistclient.wg;
-import com.blacklistclient.wp;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.GuiDrawingSupport394;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport668;
+import com.blacklistclient.ClientSupport769;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Set;
 import net.minecraft.class_10185;
 import net.minecraft.class_1297;
@@ -21,11 +21,11 @@ import net.minecraft.class_746;
 
 public final class WTapModule extends Module {
    private static WTapModule t;
-   private final l3 L = this.addSetting(new l3("Players Only", "Only release forward after attacking a player", true));
-   private final l3 X = this.addSetting(new l3("Weapons Only", "Require a held melee weapon", true));
-   private final lo U = this.addSetting(new lo("Release Duration", "Forward release in native input ticks", 1.0, 1.0, 3.0, 1.0));
-   private final wg.h M = new wg.h();
-   private final wg.q F = new wg.q();
+   private final BooleanSetting L = this.addSetting(new BooleanSetting("Players Only", "Only release forward after attacking a player", true));
+   private final BooleanSetting X = this.addSetting(new BooleanSetting("Weapons Only", "Require a held melee weapon", true));
+   private final NumericSetting U = this.addSetting(new NumericSetting("Release Duration", "Forward release in native input ticks", 1.0, 1.0, 3.0, 1.0));
+   private final ClientSupport769.h M = new ClientSupport769.h();
+   private final ClientSupport769.q F = new ClientSupport769.q();
    private class_746 v;
    private Object a;
    private String q = "Waiting for a sprint attack";
@@ -41,9 +41,9 @@ public final class WTapModule extends Module {
          if (var2 != null && var0 == getMc().field_1724) {
             var2.F.Z();
             if (var2.isRuntimeActive() && var0 == getMc().field_1724 && var0 instanceof class_746 var3) {
-               int var4 = !cr.C() && mc.field_1690.field_1886.method_1434() && mc.field_1765 instanceof class_3966 var5 && var5.method_17782() == var1 ? 1 : 0;
+               int var4 = !BooleanControlSupport299.C() && mc.field_1690.field_1886.method_1434() && mc.field_1765 instanceof class_3966 var5 && var5.method_17782() == var1 ? 1 : 0;
                boolean var7 = var2.l(var1);
-               boolean var8 = wg.n(
+               boolean var8 = ClientSupport769.n(
                   ((var4) != 0),
                   var2.G(var3),
                   var3.method_5624(),
@@ -79,7 +79,7 @@ public final class WTapModule extends Module {
             if (var2.F.e(var0, var1) && var2.isRuntimeActive() && var0 == var2.v && var2.G(var2.v)) {
                var2.M.O(var2.U.getValue().intValue());
                var2.q = "Forward release queued";
-               q8.v("WTap", "Executed manual sprint attack; release queued for {} input ticks", var2.U.getValue().intValue());
+               ClientLog.v("WTap", "Executed manual sprint attack; release queued for {} input ticks", var2.U.getValue().intValue());
             }
          }
       }
@@ -98,10 +98,10 @@ public final class WTapModule extends Module {
             return var1;
          } else {
             var2.q = "Releasing forward";
-            g9.B();
+            GuiDrawingSupport394.B();
             var0.method_5728(false);
-            class_10185 var3 = wg.g(var1);
-            var0.field_3913.field_55868 = wg.F(var3);
+            class_10185 var3 = ClientSupport769.g(var1);
+            var0.field_3913.field_55868 = ClientSupport769.F(var3);
             return var3;
          }
       } else {
@@ -131,10 +131,10 @@ public final class WTapModule extends Module {
    private boolean G(class_746 var1) {
       if (var1 != null
          && var1 == getMc().field_1724
-         && j.k()
-         && cr.u()
+         && VectorGeometrySupport480.k()
+         && BooleanControlSupport299.u()
          && mc.method_1569()
-         && wp.o$aswp_z() == wp.z.D
+         && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.D
          && !var1.method_6115()
          && !var1.method_5799()
          && !var1.method_5771()
@@ -147,7 +147,7 @@ public final class WTapModule extends Module {
          && !var1.field_5960
          && !var1.method_18276()
          && !var1.method_5715()
-         && sq.U() == null) {
+         && VectorGeometrySupport668.U() == null) {
          AirStuckModule var2 = AirStuckModule.U();
          ElytraMotionModule var3 = ElytraMotionModule.N();
          FlyModule var4 = FlyModule.W();
@@ -169,7 +169,7 @@ public final class WTapModule extends Module {
             && !mc.field_1724.method_5722(var1)
             && (!this.L.getValue() || var1 instanceof class_1657)
             && mc.field_1724.method_6057(var1)
-            && !(cr.M(var1) > mc.field_1724.method_55755() + 1.0E-7)
+            && !(BooleanControlSupport299.M(var1) > mc.field_1724.method_55755() + 1.0E-7)
       )) {
          return false;
       } else {
@@ -191,7 +191,7 @@ public final class WTapModule extends Module {
 
    private void r(String var1) {
       if (this.M.c()) {
-         q8.v("WTap", "Release cancelled: {}; native input resumes", var1);
+         ClientLog.v("WTap", "Release cancelled: {}; native input resumes", var1);
       }
 
       this.M.I();
@@ -237,8 +237,8 @@ public final class WTapModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 
    @Override

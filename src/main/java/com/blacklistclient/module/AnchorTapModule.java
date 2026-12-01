@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 import net.minecraft.class_12206;
@@ -20,12 +20,12 @@ import net.minecraft.class_4969;
 
 public final class AnchorTapModule extends Module {
    private static AnchorTapModule Y;
-   private final lo V = this.addSetting(new lo("Delay", "Ticks between executed anchor steps", 0.0, 0.0, 20.0, 1.0));
-   private final l3 e = this.addSetting(new l3("Safe Anchor", "Place an obsidian shield between you and the anchor before detonation", false));
-   private final l3 S = this.addSetting(new l3("Air Replace", "Replace the removed anchor once after detonation", false));
-   private final lo r = this.addSetting(new lo("Range", "Reach capped by native block interaction distance", 4.1, 1.0, 6.0, 0.1));
-   private final li C = this.addSetting(new li("Rotation", "Visible turns the real view; Crosshair waits for your aim", "Visible", "Visible", "Crosshair"));
-   private final l3 I = this.addSetting(new l3("Auto Switch", "Use hotbar items and restore the selected slot after each step", true));
+   private final NumericSetting V = this.addSetting(new NumericSetting("Delay", "Ticks between executed anchor steps", 0.0, 0.0, 20.0, 1.0));
+   private final BooleanSetting e = this.addSetting(new BooleanSetting("Safe Anchor", "Place an obsidian shield between you and the anchor before detonation", false));
+   private final BooleanSetting S = this.addSetting(new BooleanSetting("Air Replace", "Replace the removed anchor once after detonation", false));
+   private final NumericSetting r = this.addSetting(new NumericSetting("Range", "Reach capped by native block interaction distance", 4.1, 1.0, 6.0, 0.1));
+   private final ChoiceSetting C = this.addSetting(new ChoiceSetting("Rotation", "Visible turns the real view; Crosshair waits for your aim", "Visible", "Visible", "Crosshair"));
+   private final BooleanSetting I = this.addSetting(new BooleanSetting("Auto Switch", "Use hotbar items and restore the selected slot after each step", true));
    private AnchorTapModule.f j = AnchorTapModule.f.U;
    private class_2338 y;
    private boolean p;
@@ -41,7 +41,7 @@ public final class AnchorTapModule extends Module {
    public static boolean N() {
       if (Y != null && Y.isEnabled()) {
          AnchorTapModule var0 = Y;
-         if (var0 == null || !var0.isRuntimeActive() || !cr.f()) {
+         if (var0 == null || !var0.isRuntimeActive() || !BooleanControlSupport299.f()) {
             return false;
          } else {
             return var0.j != AnchorTapModule.f.U
@@ -66,14 +66,14 @@ public final class AnchorTapModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
    public void onTick() {
-      fk.N(this);
-      if (cr.f() && mc.method_1569()) {
+      BooleanControlSupport368.N(this);
+      if (BooleanControlSupport299.f() && mc.method_1569()) {
          boolean var1 = mc.field_1690.field_1904.method_1434();
          if (var1) {
             boolean var13 = false;
@@ -87,7 +87,7 @@ public final class AnchorTapModule extends Module {
                this.j = AnchorTapModule.f.v;
                this.U = mc.field_1687.method_75260();
                this.O = 0L;
-               q8.v("AnchorTap", "Anchor cycle started at {}", this.y);
+               ClientLog.v("AnchorTap", "Anchor cycle started at {}", this.y);
             }
          }
 
@@ -135,7 +135,7 @@ public final class AnchorTapModule extends Module {
                         }
 
                         class_2338 var18 = this.g();
-                        if (!fk.v(var18)) {
+                        if (!BooleanControlSupport368.v(var18)) {
                            class_2680 var19 = mc.field_1687.method_8320(var18);
                            if (!var19.method_27852(class_2246.field_10540)
                               && !var19.method_27852(class_2246.field_22423)
@@ -153,7 +153,7 @@ public final class AnchorTapModule extends Module {
                            return;
                         }
 
-                        int var23 = fk.T(class_1802.field_8281, this.I.getValue());
+                        int var23 = BooleanControlSupport368.T(class_1802.field_8281, this.I.getValue());
                         byte var9 = -1;
                         int var8 = var23;
                         var23 = Integer.compare(var8, var9);
@@ -162,7 +162,7 @@ public final class AnchorTapModule extends Module {
                            return;
                         }
 
-                        boolean var7 = fk.a(
+                        boolean var7 = BooleanControlSupport368.a(
                            this,
                            var18,
                            class_1802.field_8281,
@@ -221,7 +221,7 @@ public final class AnchorTapModule extends Module {
                         break;
                      case T:
                         if (!var5) {
-                           if (this.S.getValue() && fk.v(this.y)) {
+                           if (this.S.getValue() && BooleanControlSupport368.v(this.y)) {
                               this.y(AnchorTapModule.f.H);
                            } else {
                               this.I("Anchor cycle complete");
@@ -231,12 +231,12 @@ public final class AnchorTapModule extends Module {
                         }
                         break;
                      case H:
-                        if (!fk.v(this.y)) {
+                        if (!BooleanControlSupport368.v(this.y)) {
                            this.I("Replacement position occupied");
                            return;
                         }
 
-                        int var20 = fk.T(class_1802.field_23141, this.I.getValue());
+                        int var20 = BooleanControlSupport368.T(class_1802.field_23141, this.I.getValue());
                         byte var11 = -1;
                         int var10 = var20;
                         var20 = Integer.compare(var10, var11);
@@ -245,14 +245,14 @@ public final class AnchorTapModule extends Module {
                            return;
                         }
 
-                        boolean var6 = fk.a(
+                        boolean var6 = BooleanControlSupport368.a(
                            this,
                            this.y,
                            class_1802.field_23141,
                            this.r.getValue(),
                            this.C.G("Visible"),
                            this.I.getValue(),
-                           () -> this.j == AnchorTapModule.f.H && fk.v(this.y),
+                           () -> this.j == AnchorTapModule.f.H && BooleanControlSupport368.v(this.y),
                            var1x -> {
                               if (var1x) {
                                  this.y(AnchorTapModule.f.J);
@@ -313,11 +313,11 @@ public final class AnchorTapModule extends Module {
    }
 
    private void H(class_1792 var1, AnchorTapModule.f var2, BooleanSupplier var3) {
-      if (fk.T(var1, this.I.getValue()) == -1) {
+      if (BooleanControlSupport368.T(var1, this.I.getValue()) == -1) {
          this.I("Required anchor item missing from hotbar");
       } else {
          AnchorTapModule.f var4 = this.j;
-         boolean var5 = fk.C(
+         boolean var5 = BooleanControlSupport368.C(
             this, this.y, var1, this.r.getValue(), this.C.G("Visible"), this.I.getValue(), () -> this.j == var4 && var3.getAsBoolean(), var2x -> {
                if (var2x) {
                   this.y(var2);
@@ -340,9 +340,9 @@ public final class AnchorTapModule extends Module {
    }
 
    private void I(String var1) {
-      fk.N(this);
+      BooleanControlSupport368.N(this);
       if (this.j != AnchorTapModule.f.U) {
-         q8.v("AnchorTap", "{}", var1);
+         ClientLog.v("AnchorTap", "{}", var1);
       }
 
       this.j = AnchorTapModule.f.U;
@@ -356,7 +356,7 @@ public final class AnchorTapModule extends Module {
    public void onEnable() {
       this.p = (mc.field_1724 != null && mc.field_1690.field_1904.method_1434());
       this.I("Aim at an anchor and press Use");
-      q8.v("AnchorTap", "Anchor use handler active");
+      ClientLog.v("AnchorTap", "Anchor use handler active");
    }
 
    @Override

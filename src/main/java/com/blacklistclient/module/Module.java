@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
-import com.blacklistclient.qj;
-import com.blacklistclient.s5;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport623;
+import com.blacklistclient.ClientSupport647;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -17,8 +17,8 @@ public abstract class Module {
    private boolean enabled;
    private boolean pendingEnable;
    private boolean heldByBind;
-   private li keybindMode;
-   private final List<lb<?>> settings = new ArrayList<>();
+   private ChoiceSetting keybindMode;
+   private final List<Setting<?>> settings = new ArrayList<>();
    protected static class_310 mc = null;
 
    protected static class_310 getMc() {
@@ -51,7 +51,7 @@ public abstract class Module {
          this.pendingEnable = true;
          this.activatePending();
          if (this.enabled) {
-            q8.G("Module", "Enabled {}", this.name);
+            ClientLog.G("Module", "Enabled {}", this.name);
          }
       }
    }
@@ -83,7 +83,7 @@ public abstract class Module {
             var4.addSuppressed(var3);
          }
 
-         q8.u("Module", "Enable failed: " + this.name, var4);
+         ClientLog.u("Module", "Enable failed: " + this.name, var4);
       }
    }
 
@@ -97,11 +97,11 @@ public abstract class Module {
                this.onDisable();
             }
          } catch (RuntimeException var2) {
-            q8.u("Module", "Disable failed: " + this.name, var2);
+            ClientLog.u("Module", "Disable failed: " + this.name, var2);
          }
 
          this.pendingEnable = false;
-         q8.G("Module", "Disabled {}", this.name);
+         ClientLog.G("Module", "Disabled {}", this.name);
       }
    }
 
@@ -112,7 +112,7 @@ public abstract class Module {
          try {
             this.onDisable();
          } catch (RuntimeException var2) {
-            q8.u("Module", "Disconnect cleanup failed: " + this.name, var2);
+            ClientLog.u("Module", "Disconnect cleanup failed: " + this.name, var2);
          }
 
          this.pendingEnable = true;
@@ -144,12 +144,12 @@ public abstract class Module {
       return Module.p.v;
    }
 
-   protected <T extends lb<?>> T addSetting(T var1) {
+   protected <T extends Setting<?>> T addSetting(T var1) {
       this.settings.add(var1);
       return (T)var1;
    }
 
-   public List<lb<?>> getSettings() {
+   public List<Setting<?>> getSettings() {
       return this.settings;
    }
 
@@ -202,13 +202,13 @@ public abstract class Module {
    public final void offerHoldKeybind() {
       if (this.keybindMode() == null) {
          this.keybindMode = this.addSetting(
-            new li("Keybind Mode", "Toggle switches the module with each press; Hold keeps it on only while the key is held", "Toggle", "Toggle", "Hold")
+            new ChoiceSetting("Keybind Mode", "Toggle switches the module with each press; Hold keeps it on only while the key is held", "Toggle", "Toggle", "Hold")
          );
          this.keybindMode.a(var1 -> this.endHeldBind("Keybind Mode changed"));
       }
    }
 
-   public li keybindMode() {
+   public ChoiceSetting keybindMode() {
       return this.keybindMode;
    }
 
@@ -218,11 +218,11 @@ public abstract class Module {
 
    public boolean activateHeldBind() {
       class_310 var1 = getMc();
-      if (this.holdsKeybind() && var1 != null && var1.method_22683() != null && s5.m(var1.method_22683().method_4490(), this.keyBind)) {
+      if (this.holdsKeybind() && var1 != null && var1.method_22683() != null && ClientSupport647.m(var1.method_22683().method_4490(), this.keyBind)) {
          boolean var2 = this.enabled;
          this.heldByBind = true;
          if (var2) {
-            q8.v("Input", "{} shortcut now holds the enabled module", this.name);
+            ClientLog.v("Input", "{} shortcut now holds the enabled module", this.name);
             return false;
          }
 
@@ -252,7 +252,7 @@ public abstract class Module {
                var2 = "screen opened";
             } else if (!var1.method_1569()) {
                var2 = "window lost focus";
-            } else if (!s5.m(var1.method_22683().method_4490(), this.keyBind)) {
+            } else if (!ClientSupport647.m(var1.method_22683().method_4490(), this.keyBind)) {
                var2 = "key released";
             }
 
@@ -265,7 +265,7 @@ public abstract class Module {
 
    private void endHeldBind(String var1) {
       if (this.heldByBind) {
-         q8.v("Input", "{} hold ended: {}", this.name, var1);
+         ClientLog.v("Input", "{} hold ended: {}", this.name, var1);
          this.disable();
       }
    }
@@ -279,18 +279,18 @@ public abstract class Module {
    }
 
    public boolean isOperational() {
-      return !this.isEnabled() ? false : this.enabled && !lf.Y(this) && !qj.X(this);
+      return !this.isEnabled() ? false : this.enabled && !ClientSupport580.Y(this) && !ClientSupport623.X(this);
    }
 
    public String getStatus() {
       return "";
    }
 
-   public Set<l5> getCurrentNetworkImpacts() {
+   public Set<ClientState575> getCurrentNetworkImpacts() {
       return this.getNetworkImpacts();
    }
 
-   public Set<l5> getNetworkImpacts() {
+   public Set<ClientState575> getNetworkImpacts() {
       return Set.of();
    }
 

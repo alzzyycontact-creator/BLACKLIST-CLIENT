@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q4aba1ac527aae1c6;
-import com.blacklistclient.cr;
-import com.blacklistclient.ff;
-import com.blacklistclient.fk;
-import com.blacklistclient.gw;
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.uu;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.LivingEntityAccessor065;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.MinecraftClientSupport364;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.VectorGeometrySupport416;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.VectorGeometrySupport744;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -40,17 +40,17 @@ import net.minecraft.class_3965;
 import net.minecraft.class_5134;
 import net.minecraft.class_746;
 
-public final class ScaffoldModule extends Module implements fk.h, uu.m {
+public final class ScaffoldModule extends Module implements BooleanControlSupport368.h, VectorGeometrySupport744.m {
    private static ScaffoldModule w;
-   private final l3 e = this.addSetting(new l3("Auto Switch", "Use suitable hotbar blocks and restore your selected slot", true));
-   private final l3 Q = this.addSetting(new l3("Safe Walk", "Sneak at a ledge while grounded so you stop at the edge; jumping stays manual", true));
-   private final l3 E = this.addSetting(new l3("Keep Height", "Build at the height captured when enabled or when this setting changes", false));
-   private final lo y = this.addSetting(new lo("Look Ahead", "Extra footprint prediction in your movement direction, in blocks", 0.35, 0.0, 0.6, 0.05));
-   private final lo H = this.addSetting(new lo("Range", "Placement reach capped by native block reach", 4.1, 1.0, 6.0, 0.1));
-   private final lo I = this.addSetting(new lo("Delay", "Extra ticks between placement attempts; zero allows one per tick", 0.0, 0.0, 10.0, 1.0));
-   private final l3 s = this.addSetting(new l3("Pause Using Item", "Pause while eating or using an item", true));
-   private final l3 J = this.addSetting(new l3("Pause Mining", "Pause while the attack key is held", true));
-   private final uu V = new uu(this, var1 -> this.addSetting(var1));
+   private final BooleanSetting e = this.addSetting(new BooleanSetting("Auto Switch", "Use suitable hotbar blocks and restore your selected slot", true));
+   private final BooleanSetting Q = this.addSetting(new BooleanSetting("Safe Walk", "Sneak at a ledge while grounded so you stop at the edge; jumping stays manual", true));
+   private final BooleanSetting E = this.addSetting(new BooleanSetting("Keep Height", "Build at the height captured when enabled or when this setting changes", false));
+   private final NumericSetting y = this.addSetting(new NumericSetting("Look Ahead", "Extra footprint prediction in your movement direction, in blocks", 0.35, 0.0, 0.6, 0.05));
+   private final NumericSetting H = this.addSetting(new NumericSetting("Range", "Placement reach capped by native block reach", 4.1, 1.0, 6.0, 0.1));
+   private final NumericSetting I = this.addSetting(new NumericSetting("Delay", "Extra ticks between placement attempts; zero allows one per tick", 0.0, 0.0, 10.0, 1.0));
+   private final BooleanSetting s = this.addSetting(new BooleanSetting("Pause Using Item", "Pause while eating or using an item", true));
+   private final BooleanSetting J = this.addSetting(new BooleanSetting("Pause Mining", "Pause while the attack key is held", true));
+   private final VectorGeometrySupport744 V = new VectorGeometrySupport744(this, var1 -> this.addSetting(var1));
    private Object m;
    private Object r;
    private class_2338 x;
@@ -90,7 +90,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.E.a(var1 -> {
          this.p$asvoid();
          if (this.isInGame()) {
-            this.U = gw.v(mc.field_1724.method_23318());
+            this.U = VectorGeometrySupport416.v(mc.field_1724.method_23318());
          }
       });
       this.e.a(var1 -> this.p$asvoid());
@@ -106,12 +106,12 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
-   public uu placementHighlight() {
+   public VectorGeometrySupport744 placementHighlight() {
       return this.V;
    }
 
@@ -125,7 +125,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       return true;
    }
 
-   public List<lb<?>> o() {
+   public List<Setting<?>> o() {
       return List.of(this.e, this.Q, this.E, this.y, this.H, this.I, this.s, this.J);
    }
 
@@ -136,7 +136,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.n = 0;
       this.m = mc.field_1687;
       this.r = mc.field_1724;
-      this.U = this.u = gw.v(mc.field_1724.method_23318());
+      this.U = this.u = VectorGeometrySupport416.v(mc.field_1724.method_23318());
       this.p = "Ready";
       this.M = "";
       this.G = 0L;
@@ -148,7 +148,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.d = false;
       this.T = "";
       this.V.d();
-      q8.G(
+      ClientLog.G(
          this.getName(),
          "Enabled: real instant player aim, free camera (also behind Freelook and Freecam), native placement, safe walk (sneak at ledges)={}, keep height={}; clicks wait until the look already sent reaches the support; selected slot is restored",
          this.Q.getValue(),
@@ -165,7 +165,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.W = false;
       this.d = false;
       if (this.N > 0 || this.t > 0 || this.k > 0 || this.l > 0) {
-         q8.G(
+         ClientLog.G(
             this.getName(),
             "Disabled after {} placed blocks ({} mid-air, {} of those below the feet's layer to support the jump); clicks waited {} ticks for the look already sent; Safe Walk sneaked at a ledge {} times; walked off a ledge unsneaked {} times",
             this.N,
@@ -177,7 +177,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
          );
       }
 
-      q8.v(this.getName(), "Released placement, independent camera and ledge protection");
+      ClientLog.v(this.getName(), "Released placement, independent camera and ledge protection");
    }
 
    private void p$asvoid() {
@@ -186,8 +186,8 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.g = 0;
       this.S = false;
       this.V.p();
-      fk.N(this);
-      wp.k(wp.z.e);
+      BooleanControlSupport368.N(this);
+      VectorGeometrySupport776.k(VectorGeometrySupport776.z.e);
       this.U("placement paused or ended");
    }
 
@@ -234,15 +234,15 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    }
 
    private static boolean P() {
-      wp.z var0 = wp.o$aswp_z();
-      return var0 == wp.z.x || var0 == wp.z.w;
+      VectorGeometrySupport776.z var0 = VectorGeometrySupport776.o$aswp_z();
+      return var0 == VectorGeometrySupport776.z.x || var0 == VectorGeometrySupport776.z.w;
    }
 
    private boolean r() {
-      if (!this.a() || !cr.o(this) || cr.V()) {
+      if (!this.a() || !BooleanControlSupport299.o(this) || BooleanControlSupport299.V()) {
          return false;
       } else {
-         return !P() && !wp.h(wp.z.e) ? false : !D();
+         return !P() && !VectorGeometrySupport776.h(VectorGeometrySupport776.z.e) ? false : !D();
       }
    }
 
@@ -258,7 +258,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       } else if (!var1.method_24828()) {
          return "not on the ground";
       } else {
-         return !wp.d() && mc.field_1690.field_1832.method_1434() ? "you hold Shift" : null;
+         return !VectorGeometrySupport776.d() && mc.field_1690.field_1832.method_1434() ? "you hold Shift" : null;
       }
    }
 
@@ -288,17 +288,17 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    private void m() {
       this.D = mc.field_1724.method_36454();
       this.K = mc.field_1724.method_36455();
-      String var1 = wp.o$aswp_z() == wp.z.w ? "Freecam" : "Freelook";
+      String var1 = VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.w ? "Freecam" : "Freelook";
       if (!this.c) {
          this.c = true;
-         q8.G(
+         ClientLog.G(
             this.getName(),
             "Bridging behind {}: the body turns to place while your keys keep walking toward {} degrees; it faces that way again when bridging pauses or the camera returns",
             var1,
             Math.round(class_3532.method_15393(this.D))
          );
       } else {
-         q8.v(this.getName(), "Holding walking heading {} behind {}", Math.round(class_3532.method_15393(this.D)), var1);
+         ClientLog.v(this.getName(), "Holding walking heading {} behind {}", Math.round(class_3532.method_15393(this.D)), var1);
       }
    }
 
@@ -315,7 +315,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
             var4.method_5847(var5);
             var4.field_5982 = var5;
             var4.field_6004 = var3;
-            q8.v(this.getName(), "Body faces the walking heading again: {}", var1);
+            ClientLog.v(this.getName(), "Body faces the walking heading again: {}", var1);
          }
       }
    }
@@ -327,28 +327,28 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    }
 
    private float u() {
-      return gw.M(com.blacklistclient.j.h(), mc.field_1724.method_36454());
+      return VectorGeometrySupport416.M(com.blacklistclient.VectorGeometrySupport480.h(), mc.field_1724.method_36454());
    }
 
    private class_243 V() {
       class_746 var1 = mc.field_1724;
       class_243 var2 = var1.method_18798();
-      class_243 var3 = gw.J(var2, com.blacklistclient.j.h(), var1.method_24828() ? d(var1) : 0.026);
-      double var4 = gw.K(var2.field_1351, var1.method_24828(), var1.field_3913.field_54155.comp_3163(), var1.method_45325(class_5134.field_23728));
+      class_243 var3 = VectorGeometrySupport416.J(var2, com.blacklistclient.VectorGeometrySupport480.h(), var1.method_24828() ? d(var1) : 0.026);
+      double var4 = VectorGeometrySupport416.K(var2.field_1351, var1.method_24828(), var1.field_3913.field_54155.comp_3163(), var1.method_45325(class_5134.field_23728));
       return var1.method_33571().method_1031(var3.field_1352, var4, var3.field_1350);
    }
 
    private float[] u(class_2338 var1) {
       class_243 var2 = this.V();
       double var3 = this.H.getValue();
-      return gw.n(
+      return VectorGeometrySupport416.n(
          var1,
          mc.field_1724.method_33571(),
          this.u(),
          mc.field_1724.method_36454(),
          mc.field_1724.method_36455(),
-         var5 -> fk.D(this, var1, var5, var3) != null && fk.E(this, var2, var1, var5, var3) != null,
-         var4 -> fk.D(this, var1, var4, var3) != null
+         var5 -> BooleanControlSupport368.D(this, var1, var5, var3) != null && BooleanControlSupport368.E(this, var2, var1, var5, var3) != null,
+         var4 -> BooleanControlSupport368.D(this, var1, var4, var3) != null
       );
    }
 
@@ -357,18 +357,18 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       class_243 var5 = this.V();
       double var6 = this.H.getValue();
       Predicate<class_243> var8 = var5x -> {
-         class_3965 var6x = fk.D(this, var1, var5x, var6);
+         class_3965 var6x = BooleanControlSupport368.D(this, var1, var5x, var6);
          return var6x != null && var6x.method_17780() == var2;
       };
-      return gw.r(
+      return VectorGeometrySupport416.r(
          var1,
          var2,
-         fk.n(var1, var2),
+         BooleanControlSupport368.n(var1, var2),
          mc.field_1724.method_33571(),
          this.u(),
          mc.field_1724.method_36454(),
          mc.field_1724.method_36455(),
-         var7 -> var8.test(var7) && (fk.E(this, var5, var1, var7, var6) != null || gw.G(var4, var5, var7, var6)),
+         var7 -> var8.test(var7) && (BooleanControlSupport368.E(this, var5, var1, var7, var6) != null || VectorGeometrySupport416.G(var4, var5, var7, var6)),
          var8,
          var3
       );
@@ -382,7 +382,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    @Override
    public void aimPlacement(float var1, float var2) {
       if (this.isEnabled()) {
-         if (this.r() && cr.a(this)) {
+         if (this.r() && BooleanControlSupport299.a(this)) {
             float[] var3 = this.F != null ? this.u(this.F) : this.q;
             if (var3 != null) {
                var1 = var3[0];
@@ -390,11 +390,11 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
             }
 
             boolean var4 = P();
-            t9.O(this, t9.v.j, var1, var2, 1.0);
-            if (!t9.k(t9.v.j)) {
+            VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.j, var1, var2, 1.0);
+            if (!VectorGeometrySupport685.k(VectorGeometrySupport685.v.j)) {
                this.S = false;
                if (!var4) {
-                  wp.k(wp.z.e);
+                  VectorGeometrySupport776.k(VectorGeometrySupport776.z.e);
                }
             } else {
                if (var4) {
@@ -402,7 +402,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                      this.m();
                   }
                } else {
-                  wp.S(wp.z.e);
+                  VectorGeometrySupport776.S(VectorGeometrySupport776.z.e);
                }
 
                this.S = true;
@@ -415,7 +415,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    public float V(float var1) {
       if (!this.isEnabled()) {
          return var1;
-      } else if (this.isRuntimeActive() && (wp.o$aswp_z() == wp.z.e || !Float.isNaN(f()))) {
+      } else if (this.isRuntimeActive() && (VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.e || !Float.isNaN(f()))) {
          mc.field_1724.method_5847(mc.field_1724.method_36454());
          return mc.field_1724.method_36454();
       } else {
@@ -439,7 +439,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
             return var1;
          }
 
-         int var3 = var1.comp_3163() && gw.Q(((q4aba1ac527aae1c6)var0).blacklistNoJumpDelay()) ? 1 : 0;
+         int var3 = var1.comp_3163() && VectorGeometrySupport416.Q(((LivingEntityAccessor065)var0).blacklistNoJumpDelay()) ? 1 : 0;
          if (var0 == getMc().field_1724 && var2.isRuntimeActive()) {
             var2.d = true;
             var2.f = var0.method_24828();
@@ -449,13 +449,13 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
          String var4 = N(var0) ? null : (var0 == getMc().field_1724 ? var2.X(var0) : "another player");
          if (!var1.comp_3164() && var3 == 0 && var4 == null) {
             class_241 var5 = var0.field_3913.field_55868;
-            float var6 = ff.e() && !ff.C() ? wp.o$asfloat() : var0.method_36454();
+            float var6 = MinecraftClientSupport364.e() && !MinecraftClientSupport364.C() ? VectorGeometrySupport776.o$asfloat() : var0.method_36454();
             double var7 = Math.toRadians(var6);
             class_243 var9 = new class_243(
                var5.field_1343 * Math.cos(var7) - var5.field_1342 * Math.sin(var7), 0.0, var5.field_1342 * Math.cos(var7) + var5.field_1343 * Math.sin(var7)
             );
-            class_243 var10 = gw.J(var0.method_18798(), var9, d(var0));
-            boolean var11 = gw.X(var0.method_5829(), var10, var0.method_49476(), var1x -> var0.method_73183().method_8587(var0, var1x));
+            class_243 var10 = VectorGeometrySupport416.J(var0.method_18798(), var9, d(var0));
+            boolean var11 = VectorGeometrySupport416.X(var0.method_5829(), var10, var0.method_49476(), var1x -> var0.method_73183().method_8587(var0, var1x));
             var2.L(var11);
             var2.T = var11 ? "sneaked" : "the step looked safe";
             var2.C = var10.method_37267();
@@ -478,7 +478,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
          long var2 = System.nanoTime();
          if (var2 - this.B >= 2000000000L) {
             this.B = var2;
-            q8.G(this.getName(), "Safe Walk sneaked at a ledge ({} times since enable); vanilla sneak keeps you on the edge until a block is placed", this.k);
+            ClientLog.G(this.getName(), "Safe Walk sneaked at a ledge ({} times since enable); vanilla sneak keeps you on the edge until a block is placed", this.k);
          }
       }
 
@@ -535,17 +535,17 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    }
 
    private List<List<class_2338>> p$asList() {
-      class_243 var1 = com.blacklistclient.j.h().method_1021(this.y.getValue());
+      class_243 var1 = com.blacklistclient.VectorGeometrySupport480.h().method_1021(this.y.getValue());
       class_243 var2 = mc.field_1724.method_18798().method_18805(1.0, 0.0, 1.0);
-      int var3 = gw.v(mc.field_1724.method_23318());
-      return gw.u(
+      int var3 = VectorGeometrySupport416.v(mc.field_1724.method_23318());
+      return VectorGeometrySupport416.u(
          mc.field_1724.method_73189(),
          mc.field_1724.method_5829(),
          var1.method_1019(var2),
-         this.E.getValue() ? List.of(this.U) : gw.W(var3, this.u),
+         this.E.getValue() ? List.of(this.U) : VectorGeometrySupport416.W(var3, this.u),
          !mc.field_1724.method_24828(),
-         fk::v,
-         fk::V
+         BooleanControlSupport368::v,
+         BooleanControlSupport368::V
       );
    }
 
@@ -559,7 +559,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       if (!var1.equals(this.M) && var2 - this.G >= 2000000000L) {
          this.M = var1;
          this.G = var2;
-         q8.v(this.getName(), "{}; will retry when the current placement conditions permit", var1);
+         ClientLog.v(this.getName(), "{}; will retry when the current placement conditions permit", var1);
       }
    }
 
@@ -579,13 +579,13 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
             long var2 = System.nanoTime();
             if (var2 - this.j >= 2000000000L) {
                this.j = var2;
-               q8.G(
+               ClientLog.G(
                   this.getName(),
                   "Walked off a ledge without the Safe Walk sneak ({} times since enable): {}{}; camera={}, status={}",
                   this.l,
                   this.T,
                   this.T.equals("the step looked safe") ? String.format(Locale.ROOT, " (travel bound %.3f blocks)", this.C) : "",
-                  wp.o$aswp_z(),
+                  VectorGeometrySupport776.o$aswp_z(),
                   this.p
                );
             }
@@ -597,7 +597,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    public void onTick() {
       this.Z();
       if (mc.field_1724.method_24828()) {
-         this.u = gw.v(mc.field_1724.method_23318());
+         this.u = VectorGeometrySupport416.v(mc.field_1724.method_23318());
       }
 
       if (!Float.isNaN(this.D) && !P()) {
@@ -605,7 +605,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       }
 
       class_2338 var1 = this.x;
-      fk.N(this);
+      BooleanControlSupport368.N(this);
       this.x = this.F = null;
       this.q = null;
       if (!this.r()) {
@@ -613,7 +613,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
          this.I("Paused: screen, movement, item use or another camera owns control");
       } else {
          if (!this.y$asboolean()) {
-            wp.k(wp.z.e);
+            VectorGeometrySupport776.k(VectorGeometrySupport776.z.e);
             this.U("no block to aim at");
          }
 
@@ -634,11 +634,11 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                label108:
                for (List<class_2338> var6 : var3) {
                   for (class_2338 var8 : var6) {
-                     if (fk.v(var8)) {
+                     if (BooleanControlSupport368.v(var8)) {
                         for (class_1792 var10 : var2) {
-                           class_3965 var11 = fk.c(this, var8, var10, this.H.getValue(), true, this.e.getValue());
+                           class_3965 var11 = BooleanControlSupport368.c(this, var8, var10, this.H.getValue(), true, this.e.getValue());
                            if (var11 != null) {
-                              boolean var12 = fk.N(this, var11.method_17777(), this.H.getValue());
+                              boolean var12 = BooleanControlSupport368.N(this, var11.method_17777(), this.H.getValue());
                               var4.add(new ScaffoldModule.Type_v(var8, var10, var11.method_17777(), var11.method_17780(), var12));
                               if (var12) {
                                  break label108;
@@ -654,7 +654,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                   }
                }
 
-               int var21 = gw.J(
+               int var21 = VectorGeometrySupport416.J(
                   var4.stream().map(ScaffoldModule.Type_v::sentAim).toList(), var4.stream().map(ScaffoldModule.Type_v::pos).toList().indexOf(var1)
                );
                if (var21 >= 0) {
@@ -674,7 +674,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                   float[] var26 = var10000;
                   int var27 = var26 != null ? 1 : 0;
                   this.x = var24;
-                  boolean var28 = fk.m(
+                  boolean var28 = BooleanControlSupport368.m(
                      this,
                      var24,
                      var22.item(),
@@ -689,7 +689,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                            this.N++;
                            if (!mc.field_1724.method_24828()) {
                               this.b++;
-                              if (var24.method_10264() < gw.v(mc.field_1724.method_23318())) {
+                              if (var24.method_10264() < VectorGeometrySupport416.v(mc.field_1724.method_23318())) {
                                  this.Z++;
                               }
                            }
@@ -723,15 +723,15 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                }
 
                this.V.x(null);
-               class_2338 var23 = gw.o(
+               class_2338 var23 = VectorGeometrySupport416.o(
                   var3.stream().flatMap(Collection::stream).toList(),
-                  fk::v,
-                  fk::V,
-                  var1x -> fk.D(this, var1x, class_243.method_24953(var1x).method_1020(mc.field_1724.method_33571()), this.H.getValue()) != null
+                  BooleanControlSupport368::v,
+                  BooleanControlSupport368::V,
+                  var1x -> BooleanControlSupport368.D(this, var1x, class_243.method_24953(var1x).method_1020(mc.field_1724.method_33571()), this.H.getValue()) != null
                );
                if (var23 != null) {
                   this.F = var23;
-                  float[] var25 = t9.X(mc.field_1724.method_33571(), class_243.method_24953(var23));
+                  float[] var25 = VectorGeometrySupport685.X(mc.field_1724.method_33571(), class_243.method_24953(var23));
                   this.aimPlacement(var25[0], var25[1]);
                   this.p = "Looking at the next support";
                } else {

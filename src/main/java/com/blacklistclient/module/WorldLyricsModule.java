@@ -1,14 +1,14 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.b9;
-import com.blacklistclient.ei;
-import com.blacklistclient.ez;
-import com.blacklistclient.h0;
-import com.blacklistclient.i3;
-import com.blacklistclient.im;
-import com.blacklistclient.q8;
-import com.blacklistclient.to;
-import com.blacklistclient.yn;
+import com.blacklistclient.ClientSupport249;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.AsyncTaskSupport421;
+import com.blacklistclient.VectorGeometrySupport447;
+import com.blacklistclient.RenderPipelineSupport466;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport701;
+import com.blacklistclient.ClientData813;
 import java.util.List;
 import net.minecraft.class_12075;
 import net.minecraft.class_243;
@@ -20,19 +20,19 @@ import org.joml.Vector3d;
 public final class WorldLyricsModule extends Module {
    private static final double d = 0.75;
    private static WorldLyricsModule N;
-   private final li s = this.addSetting(new li("Style", "Fixed plane tilt for new lyric lines", "Calm", "Calm", "Floating", "Dreamy"));
-   private final li P = this.addSetting(new li("Motion", "How letters enter, move while sung and leave", "Pop", "Pop", "Wave", "Fade"));
-   private final lo w = this.addSetting(new lo("Density", "Length and amount of fading lyric trail", 16.0, 4.0, 32.0, 1.0));
-   private final lo t = this.addSetting(new lo("Size", "World text size", 1.0, 0.5, 2.0, 0.1));
-   private final l0 T = this.addSetting(new l0("Color", "Lyric tint", -724993));
-   private final l3 X = this.addSetting(new l3("Gradient", "Flow the lyric tint into the client accent color", true));
-   private final l3 W = this.addSetting(new l3("Glow", "Soft text bloom", true));
-   private final l3 a = this.addSetting(new l3("Through Walls", "Keep lyrics visible behind blocks and entities", true));
-   private final to m = new to();
-   private final yn g = new yn();
+   private final ChoiceSetting s = this.addSetting(new ChoiceSetting("Style", "Fixed plane tilt for new lyric lines", "Calm", "Calm", "Floating", "Dreamy"));
+   private final ChoiceSetting P = this.addSetting(new ChoiceSetting("Motion", "How letters enter, move while sung and leave", "Pop", "Pop", "Wave", "Fade"));
+   private final NumericSetting w = this.addSetting(new NumericSetting("Density", "Length and amount of fading lyric trail", 16.0, 4.0, 32.0, 1.0));
+   private final NumericSetting t = this.addSetting(new NumericSetting("Size", "World text size", 1.0, 0.5, 2.0, 0.1));
+   private final ClientSupport572 T = this.addSetting(new ClientSupport572("Color", "Lyric tint", -724993));
+   private final BooleanSetting X = this.addSetting(new BooleanSetting("Gradient", "Flow the lyric tint into the client accent color", true));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("Glow", "Soft text bloom", true));
+   private final BooleanSetting a = this.addSetting(new BooleanSetting("Through Walls", "Keep lyrics visible behind blocks and entities", true));
+   private final ClientSupport701 m = new ClientSupport701();
+   private final ClientData813 g = new ClientData813();
    private final Quaterniond k = new Quaterniond();
-   private h0 M;
-   private im o;
+   private AsyncTaskSupport421 M;
+   private RenderPipelineSupport466 o;
    private Object f;
    private Object q;
    private boolean u;
@@ -67,8 +67,8 @@ public final class WorldLyricsModule extends Module {
    @Override
    public void onEnable() {
       this.C();
-      this.M = h0.C(this);
-      q8.G(
+      this.M = AsyncTaskSupport421.C(this);
+      ClientLog.G(
          "WorldLyrics",
          "Spotify World Lyrics enabled; motion="
             + this.P.getValue()
@@ -85,12 +85,12 @@ public final class WorldLyricsModule extends Module {
 
    public void C() {
       if (this.M != null) {
-         h0.w(this);
+         AsyncTaskSupport421.w(this);
          this.M = null;
       }
 
       this.y();
-      q8.v("WorldLyrics", "Stopped playback worker and released world text resources");
+      ClientLog.v("WorldLyrics", "Stopped playback worker and released world text resources");
    }
 
    public void y() {
@@ -116,7 +116,7 @@ public final class WorldLyricsModule extends Module {
                this.y();
                this.f = var2.field_1687;
                this.q = var2.field_1724;
-               q8.G(
+               ClientLog.G(
                   "WorldLyrics",
                   "Lyric planes initialized; player-following placement, per-letter motion, "
                      + (this.a.getValue() ? "drawn through blocks" : "native scene depth with surface-aware birth")
@@ -148,40 +148,40 @@ public final class WorldLyricsModule extends Module {
             }
 
             if (this.o == null) {
-               this.o = new im();
+               this.o = new RenderPipelineSupport466();
             }
 
             double var13 = this.s.G("Floating") ? 1.5 : (this.s.G("Dreamy") ? 2.2 : 0.65);
-            List<com.blacklistclient.yn.Type_u> var9 = this.g
+            List<com.blacklistclient.ClientData813.Type_u> var9 = this.g
                .w(
                   var1.field_63078.field_1352,
                   var1.field_63078.field_1351,
                   var1.field_63078.field_1350,
                   this.k.set(var1.field_63081),
-                  1.0F / b9.v().m00(),
-                  1.0F / b9.v().m11(),
+                  1.0F / ClientSupport249.v().m00(),
+                  1.0F / ClientSupport249.v().m11(),
                   this.t.getValue(),
                   var13,
                   var5,
                   this.o::h
                );
             int var10 = this.P.G("Pop") ? 1 : (this.P.G("Wave") ? 2 : 0);
-            int var11 = this.X.getValue() ? ez.a | 0xFF000000 : 0;
-            List<com.blacklistclient.im.u> var12 = var9.stream()
+            int var11 = this.X.getValue() ? ClientData346.a | 0xFF000000 : 0;
+            List<com.blacklistclient.RenderPipelineSupport466.u> var12 = var9.stream()
                .map(
-                  var3x -> new im.u(
+                  var3x -> new RenderPipelineSupport466.u(
                      var3x.text(),
                      var3x.x(),
                      var3x.y(),
                      var3x.z(),
                      var3x.scale(),
-                     ei.R(this.T.getValue(), var10 == 0 ? var3x.opacity() : 1.0),
+                     AwtGeometrySupport329.R(this.T.getValue(), var10 == 0 ? var3x.opacity() : 1.0),
                      (float)var3x.qx(),
                      (float)var3x.qy(),
                      (float)var3x.qz(),
                      (float)var3x.qw(),
                      true,
-                     var10 == 0 && var11 == 0 ? null : new im.Type_p(var10, Math.min(1.0, var3x.age() / 0.75), var3x.exit(), this.Q, var11)
+                     var10 == 0 && var11 == 0 ? null : new RenderPipelineSupport466.Type_p(var10, Math.min(1.0, var3x.age() / 0.75), var3x.exit(), this.Q, var11)
                   )
                )
                .toList();
@@ -195,7 +195,7 @@ public final class WorldLyricsModule extends Module {
    private double m(class_12075 var1) {
       Vector3d var2 = new Vector3d(0.0, 0.0, -1.0).rotate(this.k.set(var1.field_63081)).normalize();
       class_243 var3 = var1.field_63078.method_1031(var2.x * 7.99, var2.y * 7.99, var2.z * 7.99);
-      i3.j var4 = i3.c(getMc().field_1687, var1.field_63078, var3);
+      VectorGeometrySupport447.j var4 = VectorGeometrySupport447.c(getMc().field_1687, var1.field_63078, var3);
       return var4 == null ? 8.0 : Math.max(0.6, var1.field_63078.method_1022(var4.point()) - 0.35);
    }
 

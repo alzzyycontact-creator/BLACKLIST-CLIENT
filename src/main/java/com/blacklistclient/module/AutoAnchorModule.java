@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.hw;
-import com.blacklistclient.q8;
-import com.blacklistclient.qf;
-import com.blacklistclient.t9;
-import com.blacklistclient.uu;
-import com.blacklistclient.wc;
-import com.blacklistclient.wp;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.VectorGeometrySupport441;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport619;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.VectorGeometrySupport744;
+import com.blacklistclient.RenderSystemSupport765;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -38,28 +38,28 @@ import net.minecraft.class_239.class_240;
 import net.minecraft.class_3959.class_242;
 import net.minecraft.class_3959.class_3960;
 
-public final class AutoAnchorModule extends Module implements uu.m, fk.h {
+public final class AutoAnchorModule extends Module implements VectorGeometrySupport744.m, BooleanControlSupport368.h {
    private static final int l = 12;
    private static final int K = 2;
    private static AutoAnchorModule H;
-   private final lo d = this.J("Range", "Anchor reach, capped by native block interaction distance", 4.5, 2.0, 6.0, 0.1);
-   private final lo L = this.J("Delay", "Ticks between confirmed anchor steps", 0.0, 0.0, 20.0, 1.0);
-   private final l3 M = this.F("Auto Switch", "Use hotbar items and restore the selected slot after each step", true);
-   private final l3 V = this.F("Safe Anchor", "Place a block between you and the anchor before detonating, where it leaves you least exposed", true);
-   private final li y = this.addSetting(
-      new li("Shield Block", "Block placed as the shield; the blast hurts players before it breaks blocks", "Glowstone", "Glowstone", "Obsidian")
+   private final NumericSetting d = this.J("Range", "Anchor reach, capped by native block interaction distance", 4.5, 2.0, 6.0, 0.1);
+   private final NumericSetting L = this.J("Delay", "Ticks between confirmed anchor steps", 0.0, 0.0, 20.0, 1.0);
+   private final BooleanSetting M = this.F("Auto Switch", "Use hotbar items and restore the selected slot after each step", true);
+   private final BooleanSetting V = this.F("Safe Anchor", "Place a block between you and the anchor before detonating, where it leaves you least exposed", true);
+   private final ChoiceSetting y = this.addSetting(
+      new ChoiceSetting("Shield Block", "Block placed as the shield; the blast hurts players before it breaks blocks", "Glowstone", "Glowstone", "Obsidian")
    );
-   private final l3 E = this.F("Players", "Target other survival players", true);
-   private final l3 g = this.F("Mobs", "Also target hostile mobs for combat or testing", false);
-   private final lo G = this.J("Target Range", "Search distance for opponents", 8.0, 2.0, 14.0, 0.5);
-   private final lo b = this.J("Min Damage", "Minimum estimated target damage in HP", 6.0, 0.0, 36.0, 0.5);
-   private final l3 j = this.F("Anti Self", "Reject excessive or lethal estimated self damage", true);
-   private final lo X = this.J("Max Self Damage", "Maximum estimated self damage in HP", 8.0, 0.0, 36.0, 0.5);
-   private final l3 U = this.F("Pause Using Item", "Pause while eating, drinking or using an item", true);
-   private final li p = this.addSetting(
-      new li("Rotation", "Visible turns the player while your camera stays free; Crosshair waits for your aim", "Visible", "Visible", "Crosshair")
+   private final BooleanSetting E = this.F("Players", "Target other survival players", true);
+   private final BooleanSetting g = this.F("Mobs", "Also target hostile mobs for combat or testing", false);
+   private final NumericSetting G = this.J("Target Range", "Search distance for opponents", 8.0, 2.0, 14.0, 0.5);
+   private final NumericSetting b = this.J("Min Damage", "Minimum estimated target damage in HP", 6.0, 0.0, 36.0, 0.5);
+   private final BooleanSetting j = this.F("Anti Self", "Reject excessive or lethal estimated self damage", true);
+   private final NumericSetting X = this.J("Max Self Damage", "Maximum estimated self damage in HP", 8.0, 0.0, 36.0, 0.5);
+   private final BooleanSetting U = this.F("Pause Using Item", "Pause while eating, drinking or using an item", true);
+   private final ChoiceSetting p = this.addSetting(
+      new ChoiceSetting("Rotation", "Visible turns the player while your camera stays free; Crosshair waits for your aim", "Visible", "Visible", "Crosshair")
    );
-   private final uu f;
+   private final VectorGeometrySupport744 f;
    private AutoAnchorModule.Type_e W;
    private String s;
    private String i = "";
@@ -83,39 +83,39 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
          this.N("Rotation changed");
          this.s();
       });
-      this.f = new uu(this, var1 -> this.addSetting(var1), 0.5, 0.3);
+      this.f = new VectorGeometrySupport744(this, var1 -> this.addSetting(var1), 0.5, 0.3);
    }
 
-   private lo J(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting J(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
-   private l3 F(String var1, String var2, boolean var3) {
-      return this.addSetting(new l3(var1, var2, var3));
+   private BooleanSetting F(String var1, String var2, boolean var3) {
+      return this.addSetting(new BooleanSetting(var1, var2, var3));
    }
 
    public static AutoAnchorModule T() {
       return H;
    }
 
-   public List<lb<?>> b() {
+   public List<Setting<?>> b() {
       return List.of(this.d, this.L, this.M, this.V, this.y);
    }
 
-   public List<lb<?>> m() {
+   public List<Setting<?>> m() {
       return List.of(this.E, this.g, this.G);
    }
 
-   public List<lb<?>> C() {
+   public List<Setting<?>> C() {
       return List.of(this.b, this.j, this.X, this.U);
    }
 
-   public List<lb<?>> h() {
+   public List<Setting<?>> h() {
       return List.of(this.p);
    }
 
    @Override
-   public uu placementHighlight() {
+   public VectorGeometrySupport744 placementHighlight() {
       return this.f;
    }
 
@@ -125,8 +125,8 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -139,7 +139,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       this.a = this.z = null;
       this.N("Waiting for a target");
       this.f.d();
-      q8.G(
+      ClientLog.G(
          "AutoAnchor",
          "Enabled; rotation={}, range={}, safeAnchor={}, minDamage={}, maxSelf={}",
          this.p.getValue(),
@@ -156,19 +156,19 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       this.s();
       this.f.p();
       this.a = this.z = null;
-      q8.G("AutoAnchor", "Disabled; anchor intents and server waits cleared");
+      ClientLog.G("AutoAnchor", "Disabled; anchor intents and server waits cleared");
    }
 
    @Override
    public void aimPlacement(float var1, float var2) {
       if (this.isEnabled()) {
-         if (wp.h(wp.z.J)) {
-            t9.X(t9.v.j, var1, var2, 1.0);
-            if (t9.k(t9.v.j)) {
+         if (VectorGeometrySupport776.h(VectorGeometrySupport776.z.J)) {
+            VectorGeometrySupport685.X(VectorGeometrySupport685.v.j, var1, var2, 1.0);
+            if (VectorGeometrySupport685.k(VectorGeometrySupport685.v.j)) {
                this.P = mc.field_1724;
                this.D = mc.field_1687;
                this.R = mc.field_1724.field_6012;
-               wp.S(wp.z.J);
+               VectorGeometrySupport776.S(VectorGeometrySupport776.z.J);
             } else {
                this.s();
             }
@@ -178,7 +178,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
 
    private void s() {
       this.P = this.D = null;
-      wp.k(wp.z.J);
+      VectorGeometrySupport776.k(VectorGeometrySupport776.z.J);
    }
 
    public boolean y$asboolean() {
@@ -196,7 +196,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
 
    public float a(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && wp.o$aswp_z() == wp.z.J && t9.k(t9.v.j)) {
+         if (this.isRuntimeActive() && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.J && VectorGeometrySupport685.k(VectorGeometrySupport685.v.j)) {
             mc.field_1724.method_5847(mc.field_1724.method_36454());
             return mc.field_1724.method_36454();
          } else {
@@ -210,7 +210,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    @Override
    public void onTick() {
       this.f.x(null);
-      fk.N(this);
+      BooleanControlSupport368.N(this);
       if (!this.isInGame()) {
          this.N("Waiting for a world");
       } else {
@@ -229,7 +229,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
             var10000 = Integer.signum(var4);
             if ((var10000 | -var10000) >>> 31 == 0) {
                this.k = this.c;
-               q8.v("AutoAnchor", "Status: {}", this.c);
+               ClientLog.v("AutoAnchor", "Status: {}", this.c);
             }
          }
       }
@@ -240,7 +240,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       if (this.s != null) {
          if (!this.o.getAsBoolean()) {
             if (var1 - this.e > 12L) {
-               q8.G("AutoAnchor", "No server update after {} ticks for: {}; replanning", 12, this.s);
+               ClientLog.G("AutoAnchor", "No server update after {} ticks for: {}; replanning", 12, this.s);
                this.N("Server did not confirm the last step");
                return;
             }
@@ -253,7 +253,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
             return;
          }
 
-         q8.v("AutoAnchor", "Server confirmed: {}", this.s);
+         ClientLog.v("AutoAnchor", "Server confirmed: {}", this.s);
          if (this.s.equals("detonation")) {
             this.W = null;
          }
@@ -288,7 +288,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                this.c = this.i;
             } else {
                this.f.x(this.W.anchor());
-               wc.t(this.W.target());
+               RenderSystemSupport765.t(this.W.target());
                this.z(this.W);
             }
          }
@@ -296,7 +296,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    private String X() {
-      if (!cr.f() || !mc.method_1569()) {
+      if (!BooleanControlSupport299.f() || !mc.method_1569()) {
          return "Paused: screen, focus or detached camera";
       } else if (this.U.getValue() && mc.field_1724.method_6115()) {
          return "Paused while using an item";
@@ -305,7 +305,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       } else if (this.e(mc.field_1724.method_24515())) {
          return "Anchors set spawn here, so they cannot explode";
       } else {
-         return this.p.G("Visible") && !wp.h(wp.z.J) ? "Paused for another camera owner" : null;
+         return this.p.G("Visible") && !VectorGeometrySupport776.h(VectorGeometrySupport776.z.J) ? "Paused for another camera owner" : null;
       }
    }
 
@@ -316,9 +316,9 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
          this.J(true, var3, class_1802.field_23141, "anchor placement", () -> mc.field_1687.method_8320(var3).method_27852(class_2246.field_23152));
       } else if ((Integer)var2.method_11654(class_4969.field_23153) == 0) {
          this.J(false, var3, class_1802.field_8801, "anchor charge", () -> this.R$asint(var3) > 0);
-      } else if (var1.shield() != null && fk.v(var1.shield())) {
+      } else if (var1.shield() != null && BooleanControlSupport368.v(var1.shield())) {
          class_2338 var5 = var1.shield();
-         this.J(true, var5, this.z(), "shield placement", () -> !fk.v(var5));
+         this.J(true, var5, this.z(), "shield placement", () -> !BooleanControlSupport368.v(var5));
       } else {
          if (mc.field_1724.method_6079().method_31574(class_1802.field_8801) && (Integer)var2.method_11654(class_4969.field_23153) < 4) {
             this.c = "Move offhand glowstone before detonation";
@@ -346,7 +346,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
             this.o = var5;
             this.e = mc.field_1687.method_75260();
             if (var4.equals("detonation")) {
-               q8.G(
+               ClientLog.G(
                   "AutoAnchor",
                   "Detonating anchor at {}: {} HP on {}, {} HP to you, {}% exposed{}",
                   var2.method_23854(),
@@ -361,8 +361,8 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       };
       boolean var9 = this.p.G("Visible");
       boolean var10 = var1
-         ? fk.a(this, var2, var3, this.d.getValue(), var9, this.M.getValue(), var7, var8)
-         : fk.C(this, var2, var3, this.d.getValue(), var9, this.M.getValue(), var7, var8);
+         ? BooleanControlSupport368.a(this, var2, var3, this.d.getValue(), var9, this.M.getValue(), var7, var8)
+         : BooleanControlSupport368.C(this, var2, var3, this.d.getValue(), var9, this.M.getValue(), var7, var8);
       this.c = var10
          ? String.format(
             Locale.ROOT,
@@ -448,7 +448,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    private boolean Q(double var1) {
-      return !this.j.getValue() || hw.t(var1, this.X.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067());
+      return !this.j.getValue() || VectorGeometrySupport441.t(var1, this.X.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067());
    }
 
    private AutoAnchorModule.Type_e C(class_2338 var1, class_2338 var2, List<class_1309> var3, double var4, double var6) {
@@ -456,7 +456,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       double var9 = 0.0;
 
       for (class_1309 var12 : var3) {
-         double var13 = qf.Q(var12, var1, var2);
+         double var13 = VectorGeometrySupport619.Q(var12, var1, var2);
          if (var13 > var9) {
             var9 = var13;
             var8 = var12;
@@ -468,13 +468,13 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
 
    private AutoAnchorModule.Type_e L(AutoAnchorModule.Type_e var1, List<class_1309> var2) {
       boolean var3 = mc.field_1687.method_8320(var1.anchor()).method_27852(class_2246.field_23152);
-      if ((var3 || fk.v(var1.anchor())) && !this.e(var1.anchor())) {
+      if ((var3 || BooleanControlSupport368.v(var1.anchor())) && !this.e(var1.anchor())) {
          if (this.e(var1.anchor(), var3) && this.G(var1.anchor(), var3)) {
-            class_2338 var4 = var1.shield() == null || fk.v(var1.shield()) && (!this.R$asboolean(var1.shield()) || !this.E(var1.anchor(), var1.shield()))
+            class_2338 var4 = var1.shield() == null || BooleanControlSupport368.v(var1.shield()) && (!this.R$asboolean(var1.shield()) || !this.E(var1.anchor(), var1.shield()))
                ? null
                : var1.shield();
-            float var5 = qf.W(mc.field_1724, var1.anchor(), var4);
-            double var6 = qf.q(mc.field_1724, var1.anchor(), var5);
+            float var5 = VectorGeometrySupport619.W(mc.field_1724, var1.anchor(), var4);
+            double var6 = VectorGeometrySupport619.q(mc.field_1724, var1.anchor(), var5);
             if (!this.Q(var6)) {
                return null;
             }
@@ -492,8 +492,8 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    private AutoAnchorModule.Type_e A(List<class_1309> var1) {
       class_243 var2 = mc.field_1724.method_33571();
       double var3 = this.S();
-      int var5 = fk.T(class_1802.field_23141, this.M.getValue()) != -1 ? 1 : 0;
-      int var6 = fk.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
+      int var5 = BooleanControlSupport368.T(class_1802.field_23141, this.M.getValue()) != -1 ? 1 : 0;
+      int var6 = BooleanControlSupport368.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
       HashSet<net.minecraft.class_2338> var7 = new HashSet<>();
       record AnchorBound(class_2338 pos, double bound) {
       }
@@ -518,11 +518,11 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                         var9++;
                      }
 
-                     if (var17 ? this.e(var16, true) : var5 != 0 && var6 != 0 && fk.v(var16)) {
+                     if (var17 ? this.e(var16, true) : var5 != 0 && var6 != 0 && BooleanControlSupport368.v(var16)) {
                         double var18 = 0.0;
 
                         for (class_1309 var21 : var1) {
-                           var18 = Math.max(var18, hw.X(var21, hw.d(var21.method_73189().method_1022(class_243.method_24953(var16)), 1.0, 5.0)));
+                           var18 = Math.max(var18, VectorGeometrySupport441.X(var21, VectorGeometrySupport441.d(var21.method_73189().method_1022(class_243.method_24953(var16)), 1.0, 5.0)));
                         }
 
                         if (var18 >= this.b.getValue()) {
@@ -558,12 +558,12 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
          if (var19 != null) {
             var30 = Math.max(var30, var19.damage());
             if (!(var19.damage() < this.b.getValue()) && (var28 == null || !(var19.damage() <= var28.value()))) {
-               float var35 = qf.W(mc.field_1724, var33, null);
+               float var35 = VectorGeometrySupport619.W(mc.field_1724, var33, null);
                ArrayList<com.blacklistclient.module.AutoAnchorModule.Type_f> var36 = new ArrayList<>();
-               if (this.V.getValue() && var35 > 0.0F && fk.T(this.z(), this.M.getValue()) != -1) {
-                  for (class_2338 var23 : qf.n(var33, mc.field_1724.method_33571())) {
-                     if (fk.v(var23)) {
-                        float var24 = qf.W(mc.field_1724, var33, var23);
+               if (this.V.getValue() && var35 > 0.0F && BooleanControlSupport368.T(this.z(), this.M.getValue()) != -1) {
+                  for (class_2338 var23 : VectorGeometrySupport619.n(var33, mc.field_1724.method_33571())) {
+                     if (BooleanControlSupport368.v(var23)) {
+                        float var24 = VectorGeometrySupport619.W(mc.field_1724, var33, var23);
                         if (var24 < var35) {
                            var36.add(new AutoAnchorModule.Type_f(var23, var24));
                         }
@@ -577,7 +577,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                Boolean var37 = null;
 
                for (AutoAnchorModule.Type_f var39 : var36) {
-                  double var25 = qf.q(mc.field_1724, var33, var39.exposure());
+                  double var25 = VectorGeometrySupport619.q(mc.field_1724, var33, var39.exposure());
                   AutoAnchorModule.Type_e var27 = var39.pos() == null
                      ? new AutoAnchorModule.Type_e(var33, null, var19.target(), var19.damage(), var25, var35)
                      : this.C(var33, var39.pos(), var1, var25, var39.exposure());
@@ -612,7 +612,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                   : (this.p.G("Visible") ? "No anchor spot with a reachable face or support" : "Aim at an anchor or at a support beside an anchor spot")
             );
       } else {
-         q8.v(
+         ClientLog.v(
             "AutoAnchor",
             "Planned anchor at {}{}: {} HP on {}, {} HP to you",
             var28.anchor().method_23854(),
@@ -627,24 +627,24 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    private boolean e(class_2338 var1, boolean var2) {
-      int var3 = fk.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
-      return !var2 ? var3 != 0 && fk.T(class_1802.field_23141, this.M.getValue()) != -1 : this.R$asint(var1) > 0 || var3 != 0;
+      int var3 = BooleanControlSupport368.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
+      return !var2 ? var3 != 0 && BooleanControlSupport368.T(class_1802.field_23141, this.M.getValue()) != -1 : this.R$asint(var1) > 0 || var3 != 0;
    }
 
    private boolean G(class_2338 var1, boolean var2) {
       boolean var3 = this.p.G("Visible");
       if (!var2) {
-         return fk.M(var1, class_1802.field_23141, this.d.getValue(), var3, this.M.getValue()) != null;
+         return BooleanControlSupport368.M(var1, class_1802.field_23141, this.d.getValue(), var3, this.M.getValue()) != null;
       }
 
       if (!var3) {
-         return cr.Y(var1, this.S()) != null;
+         return BooleanControlSupport299.Y(var1, this.S()) != null;
       }
 
       class_243 var4 = mc.field_1724.method_33571();
 
       for (class_243 var6 : AutoCrystalModule.g(var1, var4)) {
-         if (cr.S(var1, this.S(), var6.method_1020(var4)) != null) {
+         if (BooleanControlSupport299.S(var1, this.S(), var6.method_1020(var4)) != null) {
             return true;
          }
       }
@@ -653,7 +653,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    private boolean R$asboolean(class_2338 var1) {
-      return fk.M(var1, this.z(), this.d.getValue(), this.p.G("Visible"), this.M.getValue()) != null;
+      return BooleanControlSupport368.M(var1, this.z(), this.d.getValue(), this.p.G("Visible"), this.M.getValue()) != null;
    }
 
    private boolean E(class_2338 var1, class_2338 var2) {
@@ -674,7 +674,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    private void N(String var1) {
-      fk.N(this);
+      BooleanControlSupport368.N(this);
       this.W = null;
       this.s = null;
       this.o = null;

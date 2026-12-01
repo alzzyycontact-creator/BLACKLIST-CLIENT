@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.hn;
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
+import com.blacklistclient.VectorGeometrySupport434;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_10255;
 import net.minecraft.class_243;
@@ -12,16 +12,16 @@ import net.minecraft.class_4970.class_4971;
 
 public final class BoatFlyModule extends Module {
    private static BoatFlyModule j;
-   private final lo i = this.addSetting(new lo("Speed", "Horizontal flight speed", 20.0, 2.0, 80.0, 1.0)).m(" b/s");
-   private final lo l = this.addSetting(new lo("Vertical Speed", "Climb speed while holding Jump and descent speed while holding Sprint", 10.0, 1.0, 40.0, 1.0))
+   private final NumericSetting i = this.addSetting(new NumericSetting("Speed", "Horizontal flight speed", 20.0, 2.0, 80.0, 1.0)).m(" b/s");
+   private final NumericSetting l = this.addSetting(new NumericSetting("Vertical Speed", "Climb speed while holding Jump and descent speed while holding Sprint", 10.0, 1.0, 40.0, 1.0))
       .m(" b/s");
-   private final lo b = this.addSetting(new lo("Fall Speed", "Slow descent with no vertical input; 0 hovers in place", 0.0, 0.0, 10.0, 0.1)).m(" b/s");
-   private final lo T = this.addSetting(new lo("Smoothing", "Ticks to reach full speed or come to a stop; 0 is instant", 3.0, 0.0, 20.0, 1.0));
-   private final l3 V = this.addSetting(
-      new l3("Anti Kick", "Dip slightly every 2 seconds in open air so a vanilla server does not kick you for floating", true)
+   private final NumericSetting b = this.addSetting(new NumericSetting("Fall Speed", "Slow descent with no vertical input; 0 hovers in place", 0.0, 0.0, 10.0, 0.1)).m(" b/s");
+   private final NumericSetting T = this.addSetting(new NumericSetting("Smoothing", "Ticks to reach full speed or come to a stop; 0 is instant", 3.0, 0.0, 20.0, 1.0));
+   private final BooleanSetting V = this.addSetting(
+      new BooleanSetting("Anti Kick", "Dip slightly every 2 seconds in open air so a vanilla server does not kick you for floating", true)
    );
    private class_10255 X;
-   private hn F;
+   private VectorGeometrySupport434 F;
    private double Y;
    private long m;
    private int k;
@@ -38,8 +38,8 @@ public final class BoatFlyModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -50,7 +50,7 @@ public final class BoatFlyModule extends Module {
    @Override
    public void onEnable() {
       this.A(null);
-      q8.v(
+      ClientLog.v(
          "BoatFly",
          "Enabled: speed {} b/s, vertical {} b/s, fall {} b/s, smoothing {}, anti kick {}",
          this.i.getValue(),
@@ -88,7 +88,7 @@ public final class BoatFlyModule extends Module {
                   return false;
                }
             } catch (RuntimeException var3) {
-               q8.u("BoatFly", "Boat control failed; disabling and returning native boat steering", var3);
+               ClientLog.u("BoatFly", "Boat control failed; disabling and returning native boat steering", var3);
                var1.disable();
                return false;
             }
@@ -108,7 +108,7 @@ public final class BoatFlyModule extends Module {
          var0.Q = 40;
          var0.K = "Server corrected the boat; try a lower speed";
          if (var0.k == 1 || var0.k % 20 == 0) {
-            q8.L("BoatFly", "Server corrected the boat position ({} so far, speed {} b/s)", var0.k, var0.i.getValue());
+            ClientLog.L("BoatFly", "Server corrected the boat position ({} so far, speed {} b/s)", var0.k, var0.i.getValue());
          }
       }
    }
@@ -117,23 +117,23 @@ public final class BoatFlyModule extends Module {
       if (var1 != this.X) {
          this.A(this.X == null ? null : "Changed boats");
          this.X = var1;
-         this.F = new hn();
+         this.F = new VectorGeometrySupport434();
          this.Y = var1.method_23318();
-         q8.v("BoatFly", "Flying {} at {}", var1.method_5477().getString(), var1.method_24515().method_23854());
+         ClientLog.v("BoatFly", "Flying {} at {}", var1.method_5477().getString(), var1.method_24515().method_23854());
       }
 
       this.m++;
       this.F.D(var1.method_23318() - this.Y, var1.field_36331 || !this.k(var1));
       this.Y = var1.method_23318();
       class_315 var2 = mc.field_1690;
-      int var3 = mc.field_1755 == null && com.blacklistclient.j.k() ? 1 : 0;
-      class_243 var4 = var3 != 0 ? com.blacklistclient.j.i() : class_243.field_1353;
-      int var5 = var3 == 0 ? 0 : (var2.field_1903.method_1434() ? 1 : 0) - (com.blacklistclient.j.W(var2.field_1867) ? 1 : 0);
+      int var3 = mc.field_1755 == null && com.blacklistclient.VectorGeometrySupport480.k() ? 1 : 0;
+      class_243 var4 = var3 != 0 ? com.blacklistclient.VectorGeometrySupport480.i() : class_243.field_1353;
+      int var5 = var3 == 0 ? 0 : (var2.field_1903.method_1434() ? 1 : 0) - (com.blacklistclient.VectorGeometrySupport480.W(var2.field_1867) ? 1 : 0);
       int var6 = this.F.X();
       class_243 var7 = this.F
          .J(var4, this.i.getValue() / 20.0, this.T.getValue().intValue(), var5, this.l.getValue() / 20.0, this.b.getValue() / 20.0, this.V.getValue());
       if (this.F.X() == 1 && var6 == 0) {
-         q8.v("BoatFly", "Anti Kick dip after {} floating ticks; later dips are not logged", 40);
+         ClientLog.v("BoatFly", "Anti Kick dip after {} floating ticks; later dips are not logged", 40);
       }
 
       var1.method_36456(mc.field_1724.method_36454());
@@ -159,7 +159,7 @@ public final class BoatFlyModule extends Module {
 
    private void A(String var1) {
       if (this.X != null && var1 != null) {
-         q8.v("BoatFly", "{} after {} ticks: {} anti kick dips, {} server corrections", var1, this.m, this.F == null ? 0 : this.F.X(), this.k);
+         ClientLog.v("BoatFly", "{} after {} ticks: {} anti kick dips, {} server corrections", var1, this.m, this.F == null ? 0 : this.F.X(), this.k);
       }
 
       this.X = null;

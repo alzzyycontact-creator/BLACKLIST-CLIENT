@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import net.minecraft.class_1941;
 import net.minecraft.class_2338;
@@ -26,22 +26,22 @@ public final class JesusModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
    public void onEnable() {
       this.B = Long.MIN_VALUE;
       this.r = false;
-      q8.v("Jesus", "Enabled: water surfaces only; sneak and long falls retain normal swimming");
+      ClientLog.v("Jesus", "Enabled: water surfaces only; sneak and long falls retain normal swimming");
    }
 
    @Override
    public void onDisable() {
       this.B = Long.MIN_VALUE;
       this.r = false;
-      q8.v("Jesus", "Released water support; native collision restored");
+      ClientLog.v("Jesus", "Released water support; native collision restored");
    }
 
    @Override
@@ -56,7 +56,7 @@ public final class JesusModule extends Module {
    }
 
    private boolean e() {
-      if (this.isInGame() && j.k()) {
+      if (this.isInGame() && VectorGeometrySupport480.k()) {
          class_746 var1 = mc.field_1724;
          if (!var1.method_7325()
             && !var1.method_5765()
@@ -105,7 +105,7 @@ public final class JesusModule extends Module {
                      var5.B = mc.field_1687.method_75260();
                      if (!var5.r) {
                         var5.r = true;
-                        q8.v("Jesus", "Water support active at native fluid height; no forced motion or extra packets");
+                        ClientLog.v("Jesus", "Water support active at native fluid height; no forced motion or extra packets");
                      }
 
                      return var9;
@@ -119,7 +119,7 @@ public final class JesusModule extends Module {
                return var4;
             }
          } catch (RuntimeException var10) {
-            q8.u("Jesus", "Water collision query failed; disabling and returning native collision", var10);
+            ClientLog.u("Jesus", "Water collision query failed; disabling and returning native collision", var10);
             var5.disable();
             return var4;
          }

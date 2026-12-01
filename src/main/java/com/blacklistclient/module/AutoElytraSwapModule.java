@@ -1,13 +1,13 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q226fb0b431f37244;
-import com.blacklistclient.bn;
-import com.blacklistclient.cr;
-import com.blacklistclient.fs;
-import com.blacklistclient.q8;
-import com.blacklistclient.ug;
-import com.blacklistclient.w;
-import com.blacklistclient.w6;
+import com.blacklist.obf.q4031f93fe72647cb.ClientInteractionManagerAccessor025;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.MinecraftClientSupport376;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport730;
+import com.blacklistclient.BooleanControlSupport751;
+import com.blacklistclient.ClientSupport758;
 import java.util.Set;
 import java.util.function.ToIntFunction;
 import net.minecraft.class_1268;
@@ -41,16 +41,16 @@ public final class AutoElytraSwapModule extends Module {
       class_1802.field_8873,
       class_1802.field_8577
    };
-   private final lo n = this.addSetting(
-      new lo("Swap Range", "How close an opponent must be, in clear view, to swap back to your chestplate", 3.0, 1.0, 6.0, 0.1)
+   private final NumericSetting n = this.addSetting(
+      new NumericSetting("Swap Range", "How close an opponent must be, in clear view, to swap back to your chestplate", 3.0, 1.0, 6.0, 0.1)
    );
-   private final l3 k = this.addSetting(new l3("Start Gliding", "Open the elytra right after equipping it", true));
-   private final l3 O = this.addSetting(new l3("Swap On Landing", "Put your chestplate back when you land without reaching anyone", true));
-   private final l3 r = this.addSetting(
-      new l3("Hotbar Only", "Only swap pieces in your hotbar and never click inventory slots, which anticheats can flag while you move", false)
+   private final BooleanSetting k = this.addSetting(new BooleanSetting("Start Gliding", "Open the elytra right after equipping it", true));
+   private final BooleanSetting O = this.addSetting(new BooleanSetting("Swap On Landing", "Put your chestplate back when you land without reaching anyone", true));
+   private final BooleanSetting r = this.addSetting(
+      new BooleanSetting("Hotbar Only", "Only swap pieces in your hotbar and never click inventory slots, which anticheats can flag while you move", false)
    );
-   private final w S = new w(this);
-   private final fs K = new fs(this);
+   private final BooleanControlSupport751 S = new BooleanControlSupport751(this);
+   private final MinecraftClientSupport376 K = new MinecraftClientSupport376(this);
    private class_746 G;
    private class_638 v;
    private class_1799 U;
@@ -71,8 +71,8 @@ public final class AutoElytraSwapModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -86,7 +86,7 @@ public final class AutoElytraSwapModule extends Module {
       this.G = null;
       this.v = null;
       this.H = "";
-      q8.G(
+      ClientLog.G(
          "ElytraSwap",
          "Enabled; swap range={}, start gliding={}, swap on landing={}, hotbar only={}",
          this.n.getValue(),
@@ -98,13 +98,13 @@ public final class AutoElytraSwapModule extends Module {
 
    @Override
    public void onDisable() {
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       if (this.K.I()) {
          this.K.o(getMc(), true);
       }
 
       if (this.b != AutoElytraSwapModule.a.l) {
-         q8.G("ElytraSwap", "Disabled during a swap; equipment left as worn");
+         ClientLog.G("ElytraSwap", "Disabled during a swap; equipment left as worn");
       }
 
       this.D();
@@ -119,7 +119,7 @@ public final class AutoElytraSwapModule extends Module {
       this.B = null;
       this.m = class_243.field_1353;
       this.z = false;
-      w.N(this);
+      BooleanControlSupport751.N(this);
       this.S.n();
    }
 
@@ -129,7 +129,7 @@ public final class AutoElytraSwapModule extends Module {
          class_746 var1 = mc.field_1724;
          if (var1 != this.G || mc.field_1687 != this.v) {
             if (this.b != AutoElytraSwapModule.a.l) {
-               q8.G("ElytraSwap", "World changed; swap state released");
+               ClientLog.G("ElytraSwap", "World changed; swap state released");
             }
 
             this.D();
@@ -138,13 +138,13 @@ public final class AutoElytraSwapModule extends Module {
          }
 
          this.y++;
-         int var10000 = ((w.o(this)) ? 1 : 0);
+         int var10000 = ((BooleanControlSupport751.o(this)) ? 1 : 0);
          boolean var4 = false;
          byte var3 = (byte)var10000;
          var10000 = Integer.signum(var3);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
             if (this.b != AutoElytraSwapModule.a.l) {
-               q8.G("ElytraSwap", "Elytra Pilot took the flight; swap state released");
+               ClientLog.G("ElytraSwap", "Elytra Pilot took the flight; swap state released");
                this.D();
             }
          } else {
@@ -208,19 +208,19 @@ public final class AutoElytraSwapModule extends Module {
             || var1.method_5771()
             || var1.method_5765()
             || !mc.field_1687.method_8587(var1, var1.method_5829().method_1012(0.0, -1.5, 0.0))) {
-            q8.v("ElytraSwap", "Pearl teleport ended near the ground or in water; no swap");
+            ClientLog.v("ElytraSwap", "Pearl teleport ended near the ground or in water; no swap");
          } else if (this.z(var1)) {
-            q8.G("ElytraSwap", "Caught next to an opponent; keeping the chestplate on");
+            ClientLog.G("ElytraSwap", "Caught next to an opponent; keeping the chestplate on");
          } else {
             this.H = "";
             if (P(var1)) {
                this.D = -1;
                this.f();
-               q8.G("ElytraSwap", "Caught with the elytra already on");
+               ClientLog.G("ElytraSwap", "Caught with the elytra already on");
             } else {
                this.b = AutoElytraSwapModule.a.d;
                this.W = this.y + 10L;
-               q8.G("ElytraSwap", "Pearl catch seen at y {}; equipping the elytra", Math.round(var1.method_23318()));
+               ClientLog.G("ElytraSwap", "Pearl catch seen at y {}; equipping the elytra", Math.round(var1.method_23318()));
             }
          }
       }
@@ -230,25 +230,25 @@ public final class AutoElytraSwapModule extends Module {
       if (this.y > this.W) {
          this.m("Could not equip the elytra in time");
       } else {
-         cr.y(this, this::d, () -> this.b == AutoElytraSwapModule.a.d && this.A());
+         BooleanControlSupport299.y(this, this::d, () -> this.b == AutoElytraSwapModule.a.d && this.A());
       }
    }
 
    private void q(class_746 var1) {
       if (!P(var1)) {
-         q8.G("ElytraSwap", "Elytra was taken off by something else; swap state released");
+         ClientLog.G("ElytraSwap", "Elytra was taken off by something else; swap state released");
          this.C();
       } else {
          boolean var2 = this.z(var1);
          int var3 = this.O.getValue() && var1.method_24828() ? 1 : 0;
          if (!var2 && var3 == 0) {
-            if (this.k.getValue() && this.y > this.E && this.y <= this.I && !var1.method_6128() && !var1.method_24828() && cr.f() && this.S.X()) {
+            if (this.k.getValue() && this.y > this.E && this.y <= this.I && !var1.method_6128() && !var1.method_24828() && BooleanControlSupport299.f() && this.S.X()) {
                this.I = -1L;
             }
          } else if (this.q() < 0) {
             this.H = "No chestplate";
          } else {
-            cr.y(this, () -> this.g(var2 ? "opponent in range" : "landed"), () -> this.b == AutoElytraSwapModule.a.A && this.A());
+            BooleanControlSupport299.y(this, () -> this.g(var2 ? "opponent in range" : "landed"), () -> this.b == AutoElytraSwapModule.a.A && this.A());
          }
       }
    }
@@ -257,20 +257,20 @@ public final class AutoElytraSwapModule extends Module {
       this.b = AutoElytraSwapModule.a.A;
       this.E = this.y;
       this.I = this.y + 5L;
-      w.h(this);
+      BooleanControlSupport751.h(this);
    }
 
    private void C() {
       this.b = AutoElytraSwapModule.a.l;
       this.D = -1;
       this.I = -1L;
-      w.N(this);
+      BooleanControlSupport751.N(this);
    }
 
    private void m(String var1) {
       this.C();
       this.H = var1;
-      q8.G("ElytraSwap", "Elytra not equipped: {}", var1);
+      ClientLog.G("ElytraSwap", "Elytra not equipped: {}", var1);
    }
 
    private void d() {
@@ -283,7 +283,7 @@ public final class AutoElytraSwapModule extends Module {
          if (this.v(var1) && P(var2)) {
             this.D = var3 != 0 ? var1 : -1;
             this.f();
-            q8.G("ElytraSwap", "Elytra equipped from inventory slot {}; chestplate kept there: {}", var1, Boolean.valueOf(((var3) != 0)));
+            ClientLog.G("ElytraSwap", "Elytra equipped from inventory slot {}; chestplate kept there: {}", var1, Boolean.valueOf(((var3) != 0)));
          }
       }
    }
@@ -294,7 +294,7 @@ public final class AutoElytraSwapModule extends Module {
          class_746 var3 = mc.field_1724;
          if (this.v(var2) && !P(var3)) {
             this.C();
-            q8.G("ElytraSwap", "Chestplate back on from inventory slot {}: {}", var2, var1);
+            ClientLog.G("ElytraSwap", "Chestplate back on from inventory slot {}: {}", var2, var1);
          }
       }
    }
@@ -346,7 +346,7 @@ public final class AutoElytraSwapModule extends Module {
       try {
          boolean var3 = mc.field_1761.method_2919(var2, class_1268.field_5808).method_23665();
          if (var3) {
-            w6.H(var2, class_1268.field_5808);
+            ClientSupport758.H(var2, class_1268.field_5808);
          }
 
          return var3;
@@ -355,14 +355,14 @@ public final class AutoElytraSwapModule extends Module {
             int var7 = var2.method_31548().method_67532();
             this.K.o(getMc(), true);
             if (var7 != var2.method_31548().method_67532()) {
-               ((q226fb0b431f37244)mc.field_1761).blacklistSyncCarriedItem();
+               ((ClientInteractionManagerAccessor025)mc.field_1761).blacklistSyncCarriedItem();
             }
          }
       }
    }
 
    private boolean A() {
-      return this.isRuntimeActive() && this.isInGame() && mc.field_1724 == this.G && cr.f() && !mc.field_1724.method_6115() && !AuraModule.d$asboolean();
+      return this.isRuntimeActive() && this.isInGame() && mc.field_1724 == this.G && BooleanControlSupport299.f() && !mc.field_1724.method_6115() && !AuraModule.d$asboolean();
    }
 
    private boolean G() {
@@ -380,7 +380,7 @@ public final class AutoElytraSwapModule extends Module {
       }
 
       for (class_742 var4 : mc.field_1687.method_18456()) {
-         if (var4 != var1 && bn.K(var1, var4) && this.B(var1, var4)) {
+         if (var4 != var1 && VectorGeometrySupport261.K(var1, var4) && this.B(var1, var4)) {
             return true;
          }
       }
@@ -397,7 +397,7 @@ public final class AutoElytraSwapModule extends Module {
    }
 
    static boolean R(class_243 var0, class_243 var1, class_238 var2, double var3) {
-      return Math.min(ug.L(var0, var2), ug.L(var0.method_1019(var1), var2)) <= var3;
+      return Math.min(VectorGeometrySupport730.L(var0, var2), VectorGeometrySupport730.L(var0.method_1019(var1), var2)) <= var3;
    }
 
    static int l(class_1799 var0) {

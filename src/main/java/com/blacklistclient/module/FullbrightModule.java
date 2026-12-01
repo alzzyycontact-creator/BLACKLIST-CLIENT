@@ -4,7 +4,7 @@ import net.minecraft.class_1293;
 import net.minecraft.class_1294;
 
 public class FullbrightModule extends Module {
-   private final li d = this.addSetting(new li("Mode", "Brightness method", "Gamma", "Gamma", "NightVision"));
+   private final ChoiceSetting d = this.addSetting(new ChoiceSetting("Mode", "Brightness method", "Gamma", "Gamma", "NightVision"));
    private static boolean J = false;
    private double i = 1.0;
    private String s = null;

@@ -1,16 +1,16 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q586814c6d8f3640b;
+import com.blacklist.obf.q4031f93fe72647cb.ClientPlayerEntityAccessor071;
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.bd;
-import com.blacklistclient.bn;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.s5;
-import com.blacklistclient.t9;
-import com.blacklistclient.wp;
+import com.blacklistclient.VectorGeometrySupport254;
+import com.blacklistclient.VectorGeometrySupport261;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport647;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -40,12 +40,12 @@ import org.lwjgl.glfw.GLFW;
 public final class AuraModule extends Module {
    private static AuraModule hO;
    public static volatile boolean c;
-   private final li n = (li)this.addSetting(
-         new li("Activation", "Toggle acts until you switch it off; Hold only acts while the module shortcut is held", "Toggle", "Toggle", "Hold")
+   private final ChoiceSetting n = (ChoiceSetting)this.addSetting(
+         new ChoiceSetting("Activation", "Toggle acts until you switch it off; Hold only acts while the module shortcut is held", "Toggle", "Toggle", "Hold")
       )
       .M("Keybind Mode");
-   private final li h1 = this.addSetting(
-      new li("Rotation", "Rotation engine that turns the player toward the aim point", "Sloth", "Sloth", "FunTime", "Polar", "Matrix", "Legit") {
+   private final ChoiceSetting h1 = this.addSetting(
+      new ChoiceSetting("Rotation", "Rotation engine that turns the player toward the aim point", "Sloth", "Sloth", "FunTime", "Polar", "Matrix", "Legit") {
          @Override
          public void setValue(String var1) {
             super.setValue(AuraModule.X(var1));
@@ -57,8 +57,8 @@ public final class AuraModule extends Module {
          }
       }
    );
-   private final li F = this.addSetting(
-      new li("Aura Mode", "Blatant aims and swings on every chance; Normal waits until the attack is about to land", "Normal", "Blatant", "Normal") {
+   private final ChoiceSetting F = this.addSetting(
+      new ChoiceSetting("Aura Mode", "Blatant aims and swings on every chance; Normal waits until the attack is about to land", "Normal", "Blatant", "Normal") {
          @Override
          public void setValue(String var1) {
             super.setValue(AuraModule.q(var1));
@@ -70,7 +70,7 @@ public final class AuraModule extends Module {
          }
       }
    );
-   private final li he = this.addSetting(new li("Combat Version", "1.9+ waits for the attack charge; 1.8 clicks at the CPS range", "1.9", "1.9", "1.8") {
+   private final ChoiceSetting he = this.addSetting(new ChoiceSetting("Combat Version", "1.9+ waits for the attack charge; 1.8 clicks at the CPS range", "1.9", "1.9", "1.8") {
       @Override
       public void setValue(String var1) {
          super.setValue("1.9+".equals(var1) ? "1.9" : var1);
@@ -91,30 +91,30 @@ public final class AuraModule extends Module {
          return this.getModeLabel(this.getValue());
       }
    });
-   private final lo A = this.addSetting(new lo("Attack Range", "Maximum distance to the target box for an attack", 3.0, 2.0, 6.0, 0.1));
-   private final lo H = this.addSetting(new lo("Aim Range", "Extra distance beyond Attack Range where targets are tracked", 1.5, 0.0, 9.0, 0.1));
-   private final lo hC = this.addSetting(new lo("FOV", "Field of view around your camera for new targets", 360.0, 30.0, 360.0, 5.0));
-   private final l3 h6 = this.addSetting(new l3("Players", "Target players", true));
-   private final l3 B = this.addSetting(new l3("Mobs", "Target hostile and neutral mobs", true));
-   private final l3 Y = this.addSetting(new l3("Animals", "Target animals", false));
-   private final l3 T = this.addSetting(new l3("Invisibles", "Target invisible players", true));
-   private final l3 x = this.addSetting(new l3("Naked Players", "Target players without armor", true));
-   private final li u = this.addSetting(
-      new li(
+   private final NumericSetting A = this.addSetting(new NumericSetting("Attack Range", "Maximum distance to the target box for an attack", 3.0, 2.0, 6.0, 0.1));
+   private final NumericSetting H = this.addSetting(new NumericSetting("Aim Range", "Extra distance beyond Attack Range where targets are tracked", 1.5, 0.0, 9.0, 0.1));
+   private final NumericSetting hC = this.addSetting(new NumericSetting("FOV", "Field of view around your camera for new targets", 360.0, 30.0, 360.0, 5.0));
+   private final BooleanSetting h6 = this.addSetting(new BooleanSetting("Players", "Target players", true));
+   private final BooleanSetting B = this.addSetting(new BooleanSetting("Mobs", "Target hostile and neutral mobs", true));
+   private final BooleanSetting Y = this.addSetting(new BooleanSetting("Animals", "Target animals", false));
+   private final BooleanSetting T = this.addSetting(new BooleanSetting("Invisibles", "Target invisible players", true));
+   private final BooleanSetting x = this.addSetting(new BooleanSetting("Naked Players", "Target players without armor", true));
+   private final ChoiceSetting u = this.addSetting(
+      new ChoiceSetting(
          "Criticals", "Adaptive lands criticals when available; Always waits for a falling hit; None ignores them", "Adaptive", "Adaptive", "Always", "None"
       )
    );
-   private final li K = this.addSetting(new li("Aim Point", "Where on the target box to aim", "Nearest", "Nearest", "Center", "Multipoint", "Head", "Body"));
-   private final l3 v = this.addSetting(new l3("Predict", "Lead moving targets", false));
-   private final lo f = this.addSetting(new lo("Predict Value", "Ticks of target motion to lead", 1.0, 0.0, 4.0, 0.1));
-   private final lo t = this.addSetting(new lo("Reach Buffer", "Distance subtracted from Attack Range as a safety margin", 0.2, 0.0, 1.0, 0.05));
-   private final l3 q = this.addSetting(new l3("Rotation ETA", "Retained from the reference, which never reads it; it has no effect", true));
-   private final l3 hv = this.addSetting(new l3("Entity Raycast", "Attack whichever valid entity the final aim ray actually hits", true));
-   private final l3 Z = this.addSetting(new l3("Dynamic Safe Reach", "Shorten reach while the gap to the target is changing quickly, scaled by ping", true));
-   private final l3 N = this.addSetting(new l3("Predict Criticals", "Start the sprint reset a tick or two before the jump arc falls", true));
-   private final l3 i = this.addSetting(new l3("Randomize Timing", "Attack at a randomized charge between 97 and 100 percent", true));
-   private final li r = this.addSetting(
-      new li(
+   private final ChoiceSetting K = this.addSetting(new ChoiceSetting("Aim Point", "Where on the target box to aim", "Nearest", "Nearest", "Center", "Multipoint", "Head", "Body"));
+   private final BooleanSetting v = this.addSetting(new BooleanSetting("Predict", "Lead moving targets", false));
+   private final NumericSetting f = this.addSetting(new NumericSetting("Predict Value", "Ticks of target motion to lead", 1.0, 0.0, 4.0, 0.1));
+   private final NumericSetting t = this.addSetting(new NumericSetting("Reach Buffer", "Distance subtracted from Attack Range as a safety margin", 0.2, 0.0, 1.0, 0.05));
+   private final BooleanSetting q = this.addSetting(new BooleanSetting("Rotation ETA", "Retained from the reference, which never reads it; it has no effect", true));
+   private final BooleanSetting hv = this.addSetting(new BooleanSetting("Entity Raycast", "Attack whichever valid entity the final aim ray actually hits", true));
+   private final BooleanSetting Z = this.addSetting(new BooleanSetting("Dynamic Safe Reach", "Shorten reach while the gap to the target is changing quickly, scaled by ping", true));
+   private final BooleanSetting N = this.addSetting(new BooleanSetting("Predict Criticals", "Start the sprint reset a tick or two before the jump arc falls", true));
+   private final BooleanSetting i = this.addSetting(new BooleanSetting("Randomize Timing", "Attack at a randomized charge between 97 and 100 percent", true));
+   private final ChoiceSetting r = this.addSetting(
+      new ChoiceSetting(
          "Sprint Mode",
          "Legit drops sprint a tick before criticals; Keep Sprint keeps it held; None leaves sprint alone",
          "Legit",
@@ -123,26 +123,26 @@ public final class AuraModule extends Module {
          "None"
       )
    );
-   private final l3 g = this.addSetting(new l3("Through Walls", "Select and attack targets behind blocks", false));
-   private final l3 hu = this.addSetting(
-      new l3("Wall Bypass", "Through-wall attacks that first send break start/abort actions for blocks along the line of sight", false)
+   private final BooleanSetting g = this.addSetting(new BooleanSetting("Through Walls", "Select and attack targets behind blocks", false));
+   private final BooleanSetting hu = this.addSetting(
+      new BooleanSetting("Wall Bypass", "Through-wall attacks that first send break start/abort actions for blocks along the line of sight", false)
    );
-   private final l3 Q = this.addSetting(new l3("Shield Breaker", "Swap to your best hotbar axe for hits on a raised shield, then back next tick", true));
-   private final l3 ha = this.addSetting(new l3("Shield Unpress", "Lower your own shield right before attacking", false));
-   private final l3 hk = this.addSetting(new l3("Raycast", "Require a block-free line to the target for each attack", true));
-   private final l3 I = this.addSetting(new l3("TPS Sync", "Scale timing and prediction to the measured server TPS", true));
-   private final l3 hj = this.addSetting(new l3("Eating", "Do not attack while eating or drinking", true));
-   private final l3 h = this.addSetting(new l3("Breaking", "Do not attack while mining", false));
-   private final l3 L = this.addSetting(new l3("Placing", "Do not attack while placing blocks", false));
-   private final l3 m = this.addSetting(new l3("In Inventory", "Do not attack with a screen open", false));
-   private final l3 hP = this.addSetting(new l3("In Lava", "Do not attack while in lava", false));
-   private final l3 W = this.addSetting(new l3("In Web", "Do not attack while in cobweb", false));
-   private final l3 y = this.addSetting(new l3("In Water", "Do not attack while in water", false));
-   private final li hI = this.addSetting(
-      new li("Movement Reference", "Target follows combat facing; Camera uses Move Fix to follow your view", "Target", "Target", "Camera")
+   private final BooleanSetting Q = this.addSetting(new BooleanSetting("Shield Breaker", "Swap to your best hotbar axe for hits on a raised shield, then back next tick", true));
+   private final BooleanSetting ha = this.addSetting(new BooleanSetting("Shield Unpress", "Lower your own shield right before attacking", false));
+   private final BooleanSetting hk = this.addSetting(new BooleanSetting("Raycast", "Require a block-free line to the target for each attack", true));
+   private final BooleanSetting I = this.addSetting(new BooleanSetting("TPS Sync", "Scale timing and prediction to the measured server TPS", true));
+   private final BooleanSetting hj = this.addSetting(new BooleanSetting("Eating", "Do not attack while eating or drinking", true));
+   private final BooleanSetting h = this.addSetting(new BooleanSetting("Breaking", "Do not attack while mining", false));
+   private final BooleanSetting L = this.addSetting(new BooleanSetting("Placing", "Do not attack while placing blocks", false));
+   private final BooleanSetting m = this.addSetting(new BooleanSetting("In Inventory", "Do not attack with a screen open", false));
+   private final BooleanSetting hP = this.addSetting(new BooleanSetting("In Lava", "Do not attack while in lava", false));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("In Web", "Do not attack while in cobweb", false));
+   private final BooleanSetting y = this.addSetting(new BooleanSetting("In Water", "Do not attack while in water", false));
+   private final ChoiceSetting hI = this.addSetting(
+      new ChoiceSetting("Movement Reference", "Target follows combat facing; Camera uses Move Fix to follow your view", "Target", "Target", "Camera")
    );
-   private final li O = this.addSetting(
-      new li(
+   private final ChoiceSetting O = this.addSetting(
+      new ChoiceSetting(
          "Move Fix",
          "Silent and Free steer your keys toward the camera direction; Targeted walks at the target on W; None moves exactly with the camera",
          "Silent",
@@ -152,38 +152,38 @@ public final class AuraModule extends Module {
          "None"
       )
    );
-   private final lo hU = this.addSetting(new lo("Min CPS", "Lowest 1.8 clicks per second", 8.0, 4.0, 16.0, 0.5));
-   private final lo hH = this.addSetting(new lo("Max CPS", "Highest 1.8 clicks per second", 11.0, 4.0, 16.0, 0.5));
-   private final l3 hL = this.addSetting(new l3("Auto Jump", "Jump to set up criticals", false));
-   private final l3 hz = this.addSetting(new l3("Smart Aim Visibility", "Move the aim point to the nearest visible part of the target", true) {
+   private final NumericSetting hU = this.addSetting(new NumericSetting("Min CPS", "Lowest 1.8 clicks per second", 8.0, 4.0, 16.0, 0.5));
+   private final NumericSetting hH = this.addSetting(new NumericSetting("Max CPS", "Highest 1.8 clicks per second", 11.0, 4.0, 16.0, 0.5));
+   private final BooleanSetting hL = this.addSetting(new BooleanSetting("Auto Jump", "Jump to set up criticals", false));
+   private final BooleanSetting hz = this.addSetting(new BooleanSetting("Smart Aim Visibility", "Move the aim point to the nearest visible part of the target", true) {
       @Override
       public String getDisplayName() {
          return "Smart Aim (Visibility)";
       }
    });
-   private final l3 hX = this.addSetting(new l3("Focus Target", "Keep the current target while it stays valid", true));
-   private final li j = this.addSetting(new li("Sort Mode", "Order for choosing a new target", "Distance", "Distance", "Health", "FOV", "Armor"));
-   private final l3 G = this.addSetting(new l3("Deliberate Miss", "Occasionally swing just past the target", false));
-   private final lo k = this.addSetting(new lo("Miss Threshold", "Average hits between deliberate misses", 28.0, 10.0, 80.0, 1.0));
-   private final l3 hm = this.addSetting(new l3("FOV Cone", "Show the attack range arc on the ground", true));
-   private final lo hb = this.addSetting(new lo("Indicator Width", "Thickness of FOV range lines", 3.5, 1.0, 6.0, 0.5));
-   private final l3 hN = this.addSetting(new l3("Visible Lines", "Keep FOV lines visible over terrain and entities", false));
-   private final l3 h3 = this.addSetting(new l3("Hit Zone", "Terrain positioning guide around the current target", true));
-   private final lo d = this.addSetting(new lo("Zone Width", "Ground boundary stroke width", 2.0, 1.0, 6.0, 0.5));
-   private final lo l = this.addSetting(new lo("Zone Opacity", "Ground guide opacity", 0.65, 0.05, 1.0, 0.05));
-   private final l3 D = this.addSetting(new l3("Zone Fill", "Faint fill on supported collision surfaces", false));
-   private final l3 R = this.addSetting(new l3("Zone Bloom", "Soft glow through the shared visual effects", true));
-   private final l3 a = this.addSetting(new l3("Zone Motion", "Traveling highlights along the terrain boundary", true));
-   private final lz hF = new lz();
-   private final l V = new l(this);
-   private final ax P = new ax();
-   private final ly e = new ly();
-   private final l6 J = new l6();
-   private final lg z = new lg();
-   private final a hw = new a();
-   private final ll h2 = new ll();
-   private final lh b = new lh();
-   private z U;
+   private final BooleanSetting hX = this.addSetting(new BooleanSetting("Focus Target", "Keep the current target while it stays valid", true));
+   private final ChoiceSetting j = this.addSetting(new ChoiceSetting("Sort Mode", "Order for choosing a new target", "Distance", "Distance", "Health", "FOV", "Armor"));
+   private final BooleanSetting G = this.addSetting(new BooleanSetting("Deliberate Miss", "Occasionally swing just past the target", false));
+   private final NumericSetting k = this.addSetting(new NumericSetting("Miss Threshold", "Average hits between deliberate misses", 28.0, 10.0, 80.0, 1.0));
+   private final BooleanSetting hm = this.addSetting(new BooleanSetting("FOV Cone", "Show the attack range arc on the ground", true));
+   private final NumericSetting hb = this.addSetting(new NumericSetting("Indicator Width", "Thickness of FOV range lines", 3.5, 1.0, 6.0, 0.5));
+   private final BooleanSetting hN = this.addSetting(new BooleanSetting("Visible Lines", "Keep FOV lines visible over terrain and entities", false));
+   private final BooleanSetting h3 = this.addSetting(new BooleanSetting("Hit Zone", "Terrain positioning guide around the current target", true));
+   private final NumericSetting d = this.addSetting(new NumericSetting("Zone Width", "Ground boundary stroke width", 2.0, 1.0, 6.0, 0.5));
+   private final NumericSetting l = this.addSetting(new NumericSetting("Zone Opacity", "Ground guide opacity", 0.65, 0.05, 1.0, 0.05));
+   private final BooleanSetting D = this.addSetting(new BooleanSetting("Zone Fill", "Faint fill on supported collision surfaces", false));
+   private final BooleanSetting R = this.addSetting(new BooleanSetting("Zone Bloom", "Soft glow through the shared visual effects", true));
+   private final BooleanSetting a = this.addSetting(new BooleanSetting("Zone Motion", "Traveling highlights along the terrain boundary", true));
+   private final VectorGeometrySupport591 hF = new VectorGeometrySupport591();
+   private final BoundingBoxSupport571 V = new BoundingBoxSupport571(this);
+   private final MinecraftClientSupport567 P = new MinecraftClientSupport567();
+   private final ClientSupport590 e = new ClientSupport590();
+   private final ClientSupport576 J = new ClientSupport576();
+   private final ClientSupport581 z = new ClientSupport581();
+   private final MinecraftClientSupport558 hw = new MinecraftClientSupport558();
+   private final ClientSupport584 h2 = new ClientSupport584();
+   private final VectorGeometrySupport582 b = new VectorGeometrySupport582();
+   private ClientContract594 U;
    private class_1309 M;
    private class_1309 hy;
    private float S;
@@ -232,7 +232,7 @@ public final class AuraModule extends Module {
    }
 
    @Override
-   public li keybindMode() {
+   public ChoiceSetting keybindMode() {
       return this.n;
    }
 
@@ -250,10 +250,10 @@ public final class AuraModule extends Module {
          return true;
       } else {
          int var1 = this.getKeyBind();
-         if (!s5.A(var1) || mc.method_22683() == null) {
+         if (!ClientSupport647.A(var1) || mc.method_22683() == null) {
             return false;
          } else {
-            return mc.field_1755 == null && mc.method_1569() ? s5.m(mc.method_22683().method_4490(), var1) : false;
+            return mc.field_1755 == null && mc.method_1569() ? ClientSupport647.m(mc.method_22683().method_4490(), var1) : false;
          }
       }
    }
@@ -285,35 +285,35 @@ public final class AuraModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
-   public List<lb<?>> t() {
+   public List<Setting<?>> t() {
       return List.of(this.h1, this.F, this.hI, this.O, this.K, this.v, this.f, this.hz, this.q);
    }
 
-   public List<lb<?>> x$asList() {
+   public List<Setting<?>> x$asList() {
       return List.of(this.he, this.A, this.H, this.t, this.Z, this.u, this.N, this.r, this.hL, this.i, this.hU, this.hH, this.hv, this.G, this.k);
    }
 
-   public List<lb<?>> M$asList() {
+   public List<Setting<?>> M$asList() {
       return List.of(this.h6, this.B, this.Y, this.T, this.x);
    }
 
-   public List<lb<?>> u() {
+   public List<Setting<?>> u() {
       return List.of(this.hC, this.j, this.hX);
    }
 
-   public List<lb<?>> m$asList() {
+   public List<Setting<?>> m$asList() {
       return List.of(this.g, this.hu, this.Q, this.ha, this.hk, this.I);
    }
 
-   public List<lb<?>> n$asList() {
+   public List<Setting<?>> n$asList() {
       return List.of(this.hj, this.h, this.L, this.m, this.hP, this.W, this.y);
    }
 
-   public List<lb<?>> y$asList() {
+   public List<Setting<?>> y$asList() {
       return List.of(this.hm, this.hb, this.hN, this.h3, this.d, this.l, this.D, this.R, this.a);
    }
 
@@ -324,7 +324,7 @@ public final class AuraModule extends Module {
       this.V.H();
       this.hF.g();
       this.P.o();
-      com.blacklistclient.module.t.g();
+      com.blacklistclient.module.VectorGeometrySupport593.g();
       this.M = this.hy = null;
       c = false;
       this.S = this.w = 0.0F;
@@ -333,7 +333,7 @@ public final class AuraModule extends Module {
       this.h8 = 1.0;
       this.C();
       this.C = "Idle";
-      q8.G(
+      ClientLog.G(
          "Aura",
          "Movement: Reference="
             + this.hI.getValue()
@@ -363,7 +363,7 @@ public final class AuraModule extends Module {
       this.V.H();
       this.hF.g();
       this.P.o();
-      com.blacklistclient.module.t.g();
+      com.blacklistclient.module.VectorGeometrySupport593.g();
       this.C = "Idle";
    }
 
@@ -374,7 +374,7 @@ public final class AuraModule extends Module {
          class_746 var1 = mc.field_1724;
          if (!this.a()) {
             this.G("Hold released");
-         } else if (cr.o(this) && !var1.method_7325() && var1.method_5805()) {
+         } else if (BooleanControlSupport299.o(this) && !var1.method_7325() && var1.method_5805()) {
             boolean var43 = false;
             int var42 = this.E;
             if ((-Integer.signum(var42) >>> 31 ^ 1) == 0) {
@@ -389,7 +389,7 @@ public final class AuraModule extends Module {
             float var5 = this.V.O(var1, this.i(), this.I.getValue(), this.i.getValue(), var2);
             int var6 = !this.g.getValue() && !this.hu.getValue() ? 0 : 1;
             double var7 = Math.max(this.A.getValue() + this.H.getValue(), RodSwapModule.r());
-            lz.z var9 = new lz.z(
+            VectorGeometrySupport591.z var9 = new VectorGeometrySupport591.z(
                var7,
                this.h6.getValue(),
                this.B.getValue(),
@@ -402,13 +402,13 @@ public final class AuraModule extends Module {
                this.hC.getValue()
             );
             this.M = this.hF.C(var9);
-            l4 var10 = new l4(var1.method_36454(), var1.method_36455());
+            VectorGeometrySupport574 var10 = new VectorGeometrySupport574(var1.method_36454(), var1.method_36455());
             if (this.M != this.hy) {
                if (this.U != null) {
                   this.U.targetChanged(this.M);
                }
 
-               com.blacklistclient.module.t.g();
+               com.blacklistclient.module.VectorGeometrySupport593.g();
                if (this.M != null) {
                   this.p = System.currentTimeMillis();
                   this.V.p();
@@ -429,7 +429,7 @@ public final class AuraModule extends Module {
                this.M$asvoid();
                this.C = "No target";
             } else {
-               z var11 = this.Y$asz();
+               ClientContract594 var11 = this.Y$asz();
                if (var11 != this.U) {
                   if (this.U != null) {
                      this.U.reset();
@@ -440,10 +440,10 @@ public final class AuraModule extends Module {
 
                class_238 var12 = this.M.method_5829();
                double var13 = this.l(this.M);
-               int var15 = com.blacklistclient.module.f.d(var1, var12) <= var13 ? 1 : 0;
+               int var15 = com.blacklistclient.module.VectorGeometrySupport569.d(var1, var12) <= var13 ? 1 : 0;
                float var16 = 1.25F;
                if (var15 != 0) {
-                  l4 var17 = a_.A(com.blacklistclient.module.t.d(var12));
+                  VectorGeometrySupport574 var17 = VectorGeometrySupport561.A(com.blacklistclient.module.VectorGeometrySupport593.d(var12));
                   var16 = Math.max(var16, this.U.ticksToReach(var10, var17) + 0.35F);
                   var16 = Math.max(var16, var2 ? 1.0F : 4.5F);
                }
@@ -481,12 +481,12 @@ public final class AuraModule extends Module {
                   var20 = var21;
                }
 
-               l4 var22;
+               VectorGeometrySupport574 var22;
                byte var66;
                label224: {
                   label223: {
-                     var22 = a_.A(var20);
-                     var19 = !(com.blacklistclient.module.f.d(var1, var12) <= var13) || !var2 && var51 == 0 ? 0 : 1;
+                     var22 = VectorGeometrySupport561.A(var20);
+                     var19 = !(com.blacklistclient.module.VectorGeometrySupport569.d(var1, var12) <= var13) || !var2 && var51 == 0 ? 0 : 1;
                      if (var19 != 0) {
                         if (var4 != 0) {
                            break label223;
@@ -516,16 +516,16 @@ public final class AuraModule extends Module {
                   long var28 = var2 ? 0L : 120L;
                   float var30 = class_3532.method_15363((float)var26 / (float)var28, 0.0F, 1.0F);
                   if (var30 < 1.0F) {
-                     var22 = new l4(var10.j + a_.x(var10.j, var22.j) * var30, var10.l + (var22.l - var10.l) * var30);
+                     var22 = new VectorGeometrySupport574(var10.j + VectorGeometrySupport561.x(var10.j, var22.j) * var30, var10.l + (var22.l - var10.l) * var30);
                   }
                }
 
-               l4 var53 = U(var1);
-               boolean var27 = com.blacklistclient.module.f.n(
+               VectorGeometrySupport574 var53 = U(var1);
+               boolean var27 = com.blacklistclient.module.VectorGeometrySupport569.n(
                   var1, var12.method_1014(this.M.method_5871()), var53.j, var53.l, this.A.getValue() + 1.0, ((var6) != 0)
                );
                int var54 = var19 == 0 && var21 == null ? 0 : 1;
-               l4 var29 = this.U.rotate(var10, var22, this.M, ((var54) != 0), var27);
+               VectorGeometrySupport574 var29 = this.U.rotate(var10, var22, this.M, ((var54) != 0), var27);
                if (var2 && var25 == 0) {
                   this.S += 0.015F;
                   double var56 = this.e.B(this.S, 0.0, 0.0);
@@ -548,24 +548,24 @@ public final class AuraModule extends Module {
                if (this.U == this.b) {
                   var29 = this.b.c(var10, var29);
                } else {
-                  var29 = a_.Z(var10, var29);
+                  var29 = VectorGeometrySupport561.Z(var10, var29);
                }
 
                this.x(var29);
                if (!var24 && !var3 && (!this.G.getValue() || !this.P.X$asboolean())) {
-                  boolean var57 = com.blacklistclient.module.f.n(var1, var12.method_1014(this.M.method_5871()), var29.j, var29.l, var13, ((var6) != 0));
-                  l4 var31 = !var2 && !var57 ? var53 : var29;
+                  boolean var57 = com.blacklistclient.module.VectorGeometrySupport569.n(var1, var12.method_1014(this.M.method_5871()), var29.j, var29.l, var13, ((var6) != 0));
+                  VectorGeometrySupport574 var31 = !var2 && !var57 ? var53 : var29;
                   class_1309 var58 = this.M;
                   class_238 var33 = var12;
                   double var59 = var13;
                   byte var36 = 1;
                   if (this.hv.getValue()) {
-                     class_3966 var37 = com.blacklistclient.module.f.h(var1, var31.j, var31.l, var13, ((var6) != 0));
+                     class_3966 var37 = com.blacklistclient.module.VectorGeometrySupport569.h(var1, var31.j, var31.l, var13, ((var6) != 0));
                      var36 = 0;
                      if (var37 != null && var37.method_17782() instanceof class_1309 var38 && this.hF.X(var38, var9)) {
                         double var62 = this.l(var38);
                         class_238 var41 = var38.method_5829();
-                        if (com.blacklistclient.module.f.d(var1, var41) <= var62) {
+                        if (com.blacklistclient.module.VectorGeometrySupport569.d(var1, var41) <= var62) {
                            var58 = var38;
                            var33 = var41;
                            var59 = var62;
@@ -579,7 +579,7 @@ public final class AuraModule extends Module {
                   boolean var63 = this.V
                      .d(
                         var1,
-                        new com.blacklistclient.module.l.b(
+                        new com.blacklistclient.module.BoundingBoxSupport571.b(
                            var58,
                            var33,
                            var31.j,
@@ -684,19 +684,19 @@ public final class AuraModule extends Module {
       int var5 = this.U == this.b ? 1 : 0;
       int var6 = var5;
       int var7 = this.U == this.b && this.v.getValue() && !var2 ? 1 : 0;
-      class_243 var8 = var7 != 0 ? ap.f(var1, this.F()) : (this.v.getValue() && !var2 && var6 == 0 ? ap.f(var1, this.r()) : var1.method_73189());
+      class_243 var8 = var7 != 0 ? VectorGeometrySupport564.f(var1, this.F()) : (this.v.getValue() && !var2 && var6 == 0 ? VectorGeometrySupport564.f(var1, this.r()) : var1.method_73189());
       class_238 var9 = var1.method_5829()
          .method_989(var8.field_1352 - var1.method_23317(), var8.field_1351 - var1.method_23318(), var8.field_1350 - var1.method_23321());
       class_243 var10;
       if (var6 == 0 && !this.K.G("Center") && (!this.F.G("Normal") || this.K.G("Head") || this.K.G("Body") || this.K.G("Multipoint"))) {
          if (this.K.G("Multipoint")) {
-            var10 = com.blacklistclient.module.t.F(var1, var9, var3);
+            var10 = com.blacklistclient.module.VectorGeometrySupport593.F(var1, var9, var3);
          } else if (this.K.G("Head")) {
             var10 = new class_243(var9.method_1005().field_1352, var9.field_1322 + var9.method_17940() * 0.78F, var9.method_1005().field_1350);
          } else if (this.K.G("Body")) {
             var10 = new class_243(var9.method_1005().field_1352, var9.field_1322 + var9.method_17940() * 0.55F, var9.method_1005().field_1350);
          } else {
-            var10 = com.blacklistclient.module.t.d(var9);
+            var10 = com.blacklistclient.module.VectorGeometrySupport593.d(var9);
          }
       } else {
          var10 = new class_243(var9.method_1005().field_1352, var9.field_1322 + var9.method_17940() * 0.6F, var9.method_1005().field_1350);
@@ -719,7 +719,7 @@ public final class AuraModule extends Module {
       }
 
       if (this.hz.getValue() && !this.g.getValue() && !this.hu.getValue()) {
-         var10 = com.blacklistclient.module.t.a(var9, var10, var3);
+         var10 = com.blacklistclient.module.VectorGeometrySupport593.a(var9, var10, var3);
       }
 
       return var10;
@@ -728,7 +728,7 @@ public final class AuraModule extends Module {
    private double r() {
       double var1 = 1.0;
       if (this.I.getValue()) {
-         float var3 = a1.S();
+         float var3 = ClientSupport559.S();
          if (Float.isFinite(var3) && var3 > 0.0F) {
             var1 = 20.0F / class_3532.method_15363(var3, 10.0F, 20.0F);
          }
@@ -788,7 +788,7 @@ public final class AuraModule extends Module {
       );
    }
 
-   private z Y$asz() {
+   private ClientContract594 Y$asz() {
       return switch ((String)this.h1.getValue()) {
          case "FunTime" -> this.z;
          case "Polar" -> this.hw;
@@ -798,19 +798,19 @@ public final class AuraModule extends Module {
       };
    }
 
-   private com.blacklistclient.module.l.Type_z n$asl_z() {
+   private com.blacklistclient.module.BoundingBoxSupport571.Type_z n$asl_z() {
       return switch ((String)this.u.getValue()) {
-         case "Always" -> com.blacklistclient.module.l.Type_z.R;
-         case "None" -> com.blacklistclient.module.l.Type_z.x;
-         default -> com.blacklistclient.module.l.Type_z.H;
+         case "Always" -> com.blacklistclient.module.BoundingBoxSupport571.Type_z.R;
+         case "None" -> com.blacklistclient.module.BoundingBoxSupport571.Type_z.x;
+         default -> com.blacklistclient.module.BoundingBoxSupport571.Type_z.H;
       };
    }
 
-   private com.blacklistclient.module.l.e p() {
+   private com.blacklistclient.module.BoundingBoxSupport571.e p() {
       return switch ((String)this.r.getValue()) {
-         case "Keep Sprint" -> com.blacklistclient.module.l.e.i;
-         case "None" -> com.blacklistclient.module.l.e.r;
-         default -> com.blacklistclient.module.l.e.s;
+         case "Keep Sprint" -> com.blacklistclient.module.BoundingBoxSupport571.e.i;
+         case "None" -> com.blacklistclient.module.BoundingBoxSupport571.e.r;
+         default -> com.blacklistclient.module.BoundingBoxSupport571.e.s;
       };
    }
 
@@ -820,17 +820,17 @@ public final class AuraModule extends Module {
 
    private boolean b() {
       if (mc.field_1724 != null && mc.field_1687 != null) {
-         g var1 = com.blacklistclient.module.g.K();
-         b var2 = BlackListClient.b().G().b(b.class);
-         if (var1 != null && var1.isRuntimeActive() && fk.b(var1)) {
+         VectorGeometrySupport570 var1 = com.blacklistclient.module.VectorGeometrySupport570.K();
+         VectorGeometrySupport568 var2 = BlackListClient.b().G().b(VectorGeometrySupport568.class);
+         if (var1 != null && var1.isRuntimeActive() && BooleanControlSupport368.b(var1)) {
             return true;
-         } else if (var2 != null && var2.isRuntimeActive() && fk.b(var2)) {
+         } else if (var2 != null && var2.isRuntimeActive() && BooleanControlSupport368.b(var2)) {
             return true;
          } else {
             AutoAnchorModule var3 = AutoAnchorModule.T();
-            if (var3 != null && var3.isRuntimeActive() && fk.b(var3)) {
+            if (var3 != null && var3.isRuntimeActive() && BooleanControlSupport368.b(var3)) {
                return true;
-            } else if (this.hj.getValue() && com.blacklistclient.module.f.X()) {
+            } else if (this.hj.getValue() && com.blacklistclient.module.VectorGeometrySupport569.X()) {
                return true;
             } else if (this.h.getValue() && this.J()) {
                return true;
@@ -841,7 +841,7 @@ public final class AuraModule extends Module {
             } else if (this.hP.getValue() && mc.field_1724.method_5771()) {
                return true;
             } else {
-               return this.W.getValue() && com.blacklistclient.module.f.i()
+               return this.W.getValue() && com.blacklistclient.module.VectorGeometrySupport569.i()
                   ? true
                   : this.y.getValue() && (mc.field_1724.method_5799() || mc.field_1724.method_5869());
             }
@@ -958,29 +958,29 @@ public final class AuraModule extends Module {
       }
    }
 
-   private void x(l4 var1) {
-      if (mc.field_1755 == null && !com.blacklistclient.j.F("Freelook") && !com.blacklistclient.j.F("Freecam")) {
-         wp.S(wp.z.L);
+   private void x(VectorGeometrySupport574 var1) {
+      if (mc.field_1755 == null && !com.blacklistclient.VectorGeometrySupport480.F("Freelook") && !com.blacklistclient.VectorGeometrySupport480.F("Freecam")) {
+         VectorGeometrySupport776.S(VectorGeometrySupport776.z.L);
       }
 
-      t9.O(this, t9.v.m, var1.j, var1.l, 1.0);
+      VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.m, var1.j, var1.l, 1.0);
    }
 
    private void M$asvoid() {
-      wp.k(wp.z.L);
+      VectorGeometrySupport776.k(VectorGeometrySupport776.z.L);
    }
 
-   private static l4 U(class_746 var0) {
-      q586814c6d8f3640b var1 = (q586814c6d8f3640b)var0;
-      return new l4(var1.blacklistYRotLast(), var1.blacklistXRotLast());
+   private static VectorGeometrySupport574 U(class_746 var0) {
+      ClientPlayerEntityAccessor071 var1 = (ClientPlayerEntityAccessor071)var0;
+      return new VectorGeometrySupport574(var1.blacklistYRotLast(), var1.blacklistXRotLast());
    }
 
    public boolean G() {
-      return !this.isEnabled() ? false : this.isRuntimeActive() && this.M != null && cr.W(this);
+      return !this.isEnabled() ? false : this.isRuntimeActive() && this.M != null && BooleanControlSupport299.W(this);
    }
 
    public boolean Z$asboolean() {
-      return !this.isEnabled() ? false : this.G() && this.hI.G("Camera") && this.O.G("None") && wp.o$aswp_z() == wp.z.L;
+      return !this.isEnabled() ? false : this.G() && this.hI.G("Camera") && this.O.G("None") && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.L;
    }
 
    public static class_10185 j(class_746 var0, class_10185 var1) {
@@ -1004,7 +1004,7 @@ public final class AuraModule extends Module {
             class_10185 var5 = new class_10185(
                var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162(), var1.comp_3163(), var1.comp_3164(), ((var4) != 0)
             );
-            if (wp.o$aswp_z() == wp.z.L) {
+            if (VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.L) {
                double var6 = var2.M.method_23317() - var0.method_23317();
                double var8 = var2.M.method_23321() - var0.method_23321();
                double var10 = class_3532.method_15338(Math.toDegrees(Math.atan2(var8, var6)) - 90.0);
@@ -1152,21 +1152,21 @@ public final class AuraModule extends Module {
 
    public static float s() {
       class_310 var0 = class_310.method_1551();
-      return X() ? wp.N(wp.g(), wp.J(), var0.field_1690.method_31044().method_31035())[0] : var0.field_1724.method_36454();
+      return X() ? VectorGeometrySupport776.N(VectorGeometrySupport776.g(), VectorGeometrySupport776.J(), var0.field_1690.method_31044().method_31035())[0] : var0.field_1724.method_36454();
    }
 
    private static boolean X() {
-      wp.z var0 = wp.o$aswp_z();
-      return var0 == wp.z.L || var0 == wp.z.m || var0 == wp.z.u;
+      VectorGeometrySupport776.z var0 = VectorGeometrySupport776.o$aswp_z();
+      return var0 == VectorGeometrySupport776.z.L || var0 == VectorGeometrySupport776.z.m || var0 == VectorGeometrySupport776.z.u;
    }
 
    public static float d$asfloat() {
       class_310 var0 = class_310.method_1551();
-      return X() ? wp.N(wp.g(), wp.J(), var0.field_1690.method_31044().method_31035())[1] : var0.field_1724.method_36455();
+      return X() ? VectorGeometrySupport776.N(VectorGeometrySupport776.g(), VectorGeometrySupport776.J(), var0.field_1690.method_31044().method_31035())[1] : var0.field_1724.method_36455();
    }
 
    public static class_243 e() {
-      return a_.w(s(), d$asfloat());
+      return VectorGeometrySupport561.w(s(), d$asfloat());
    }
 
    public double D() {
@@ -1186,7 +1186,7 @@ public final class AuraModule extends Module {
    }
 
    public double P$asdouble() {
-      return cr.R(this.A());
+      return BooleanControlSupport299.R(this.A());
    }
 
    private double A() {
@@ -1206,7 +1206,7 @@ public final class AuraModule extends Module {
    }
 
    public boolean Y$asboolean() {
-      return !this.isEnabled() ? false : this.isRuntimeActive() && this.M != null && this.h3.getValue() && cr.f() && this.a();
+      return !this.isEnabled() ? false : this.isRuntimeActive() && this.M != null && this.h3.getValue() && BooleanControlSupport299.f() && this.a();
    }
 
    public float Y$asfloat() {
@@ -1231,7 +1231,7 @@ public final class AuraModule extends Module {
 
    public String n$asString() {
       if (this.M != null && mc.field_1724 != null) {
-         String var1 = cr.l(this.M, this.A(), mc.field_1724.method_5720());
+         String var1 = BooleanControlSupport299.l(this.M, this.A(), mc.field_1724.method_5720());
          return "range".equals(var1) ? "Outside reach" : (var1 == null ? "Valid attack ray" : "Inside reach: " + var1);
       } else {
          return "No lock";
@@ -1244,7 +1244,7 @@ public final class AuraModule extends Module {
    }
 
    private void I(String var1) {
-      q8.v("Aura", var1);
+      ClientLog.v("Aura", var1);
    }
 
    public static void e(class_746 var0, String var1) {
@@ -1263,7 +1263,7 @@ public final class AuraModule extends Module {
             class_10185 var3 = var0.field_3913.field_54155;
             class_241 var4 = var0.field_3913.method_3128();
             class_243 var5 = var0.method_18798();
-            l4 var6 = U(var0);
+            VectorGeometrySupport574 var6 = U(var0);
             class_315 var7 = getMc().field_1690;
             class_10185 var8 = new class_10185(
                var7.field_1894.method_1434(),
@@ -1274,7 +1274,7 @@ public final class AuraModule extends Module {
                var7.field_1832.method_1434(),
                var7.field_1867.method_1434()
             );
-            q8.G(
+            ClientLog.G(
                "AuraMovement",
                String.format(
                   Locale.ROOT,
@@ -1288,7 +1288,7 @@ public final class AuraModule extends Module {
                   var2.M.method_5628(),
                   var0.method_24828(),
                   var0.method_5624(),
-                  bd.t(var0.method_5624()),
+                  VectorGeometrySupport254.t(var0.method_5624()),
                   c,
                   var0.method_36454(),
                   var6.j,
@@ -1311,6 +1311,6 @@ public final class AuraModule extends Module {
    }
 
    public static class_10185 U(class_10185 var0) {
-      return bn.I(var0);
+      return VectorGeometrySupport261.I(var0);
    }
 }

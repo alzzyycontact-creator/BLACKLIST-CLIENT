@@ -1,12 +1,12 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.b9;
-import com.blacklistclient.ct;
-import com.blacklistclient.ei;
-import com.blacklistclient.im;
-import com.blacklistclient.q8;
-import com.blacklistclient.qo;
+import com.blacklistclient.ClientSupport249;
+import com.blacklistclient.ClientData301;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.RenderPipelineSupport466;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport628;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,15 +22,15 @@ import org.joml.Vector3f;
 
 public final class DamageMarkersModule extends Module {
    private static DamageMarkersModule x;
-   private final lo Z = this.addSetting(new lo("Size", "Damage text size", 1.0, 0.5, 2.5, 0.1));
-   private final lo A = this.addSetting(new lo("Life Time", "Marker lifetime in milliseconds", 1000.0, 300.0, 2500.0, 100.0));
-   private final l3 a = this.addSetting(new l3("Self Damage", "Show your own health loss", true));
-   private final l3 W = this.addSetting(new l3("Friend Hits", "Show damage attributed to friends", true));
-   private final li B = this.addSetting(new li("Color", "Color by damage or a chosen tint", "Damage", "Damage", "Custom"));
-   private final l0 M = this.addSetting(new l0("Custom Color", "Chosen damage marker tint", -48060));
-   private final ct v = new ct(21463920019784013L);
+   private final NumericSetting Z = this.addSetting(new NumericSetting("Size", "Damage text size", 1.0, 0.5, 2.5, 0.1));
+   private final NumericSetting A = this.addSetting(new NumericSetting("Life Time", "Marker lifetime in milliseconds", 1000.0, 300.0, 2500.0, 100.0));
+   private final BooleanSetting a = this.addSetting(new BooleanSetting("Self Damage", "Show your own health loss", true));
+   private final BooleanSetting W = this.addSetting(new BooleanSetting("Friend Hits", "Show damage attributed to friends", true));
+   private final ChoiceSetting B = this.addSetting(new ChoiceSetting("Color", "Color by damage or a chosen tint", "Damage", "Damage", "Custom"));
+   private final ClientSupport572 M = this.addSetting(new ClientSupport572("Custom Color", "Chosen damage marker tint", -48060));
+   private final ClientData301 v = new ClientData301(21463920019784013L);
    private final HashMap<class_1309, Double> P = new HashMap<>();
-   private im V;
+   private RenderPipelineSupport466 V;
    private Object U;
    private Object t;
    private class_243 s;
@@ -45,18 +45,18 @@ public final class DamageMarkersModule extends Module {
       return x;
    }
 
-   public List<lb<?>> e() {
+   public List<Setting<?>> e() {
       return List.of(this.a, this.W);
    }
 
-   public List<lb<?>> z() {
+   public List<Setting<?>> z() {
       return List.of(this.Z, this.A, this.B, this.M);
    }
 
    @Override
    public void onEnable() {
       this.H();
-      q8.G("DamageMarkers", "Enabled; observed health loss, 8-block trigger range, 256 marker budget");
+      ClientLog.G("DamageMarkers", "Enabled; observed health loss, 8-block trigger range, 256 marker budget");
    }
 
    @Override
@@ -102,7 +102,7 @@ public final class DamageMarkersModule extends Module {
    public void U(class_1297 var1) {
       if (this.isEnabled()) {
          if (this.y() && var1 instanceof class_1309 var2 && var1 != this.getPlayer()) {
-            this.v.m(var1.method_5628(), var1, var2.method_6032(), qo.K());
+            this.v.m(var1.method_5628(), var1, var2.method_6032(), ClientSupport628.K());
          }
       }
    }
@@ -114,7 +114,7 @@ public final class DamageMarkersModule extends Module {
             if (var2 instanceof class_1309 var3 && (var2 != this.getPlayer() || this.a.getValue())) {
                class_1297 var4 = var1.method_49071(getMc().field_1687).method_5529();
                if (var2 == this.getPlayer() || var4 == this.getPlayer() || this.W.getValue() && this.Y(var4)) {
-                  this.v.m(var2.method_5628(), var2, var3.method_6032(), qo.K());
+                  this.v.m(var2.method_5628(), var2, var3.method_6032(), ClientSupport628.K());
                }
             }
          }
@@ -127,7 +127,7 @@ public final class DamageMarkersModule extends Module {
             if (getMc().field_1687.method_8469(var1.method_11269()) instanceof class_1309 var3
                && this.Y(var3)
                && (this.P.size() < 128 || this.P.containsKey(var3))) {
-               this.P.put(var3, qo.K() + 2.5);
+               this.P.put(var3, ClientSupport628.K() + 2.5);
             }
          }
       }
@@ -156,7 +156,7 @@ public final class DamageMarkersModule extends Module {
          }
 
          this.s = var1;
-         double var2 = qo.K();
+         double var2 = ClientSupport628.K();
          this.P.entrySet().removeIf(var2x -> var2 > var2x.getValue() || var2x.getKey().method_31481());
          this.v.E(var2, var0 -> ((class_1297)var0).method_31481());
 
@@ -207,24 +207,24 @@ public final class DamageMarkersModule extends Module {
       if (this.isEnabled()) {
          if (this.y()) {
             if (this.V == null) {
-               this.V = new im();
+               this.V = new RenderPipelineSupport466();
             }
 
-            ArrayList<com.blacklistclient.im.u> var2 = new ArrayList<>();
-            double var3 = qo.x();
+            ArrayList<com.blacklistclient.RenderPipelineSupport466.u> var2 = new ArrayList<>();
+            double var3 = ClientSupport628.x();
             Vector3f var5 = new Vector3f(0.0F, 0.0F, -1.0F).rotate(var1.field_63081);
-            double var6 = Math.max(0.01, Math.abs(b9.v().m11()));
+            double var6 = Math.max(0.01, Math.abs(ClientSupport249.v().m11()));
             double var8 = Math.max(1, getMc().method_22683().method_4502());
 
-            for (ct.t var11 : this.v.Y(var3)) {
+            for (ClientData301.t var11 : this.v.Y(var3)) {
                double var12 = var11.x() - var1.field_63078.field_1352;
                double var14 = var11.y() - var1.field_63078.field_1351;
                double var16 = var11.z() - var1.field_63078.field_1350;
                double var18 = var12 * var5.x + var14 * var5.y + var16 * var5.z;
                if (!(var18 <= 0.05)) {
-                  int var20 = this.B.G("Custom") ? this.M.getValue() : ct.s(var11.damage());
+                  int var20 = this.B.G("Custom") ? this.M.getValue() : ClientData301.s(var11.damage());
                   double var21 = 0.5 * var18 / (var8 * var6 * 0.01890625);
-                  var2.add(new im.u(var11.text(), var11.x(), var11.y(), var11.z(), var21 * this.Z.getValue() * var11.scale(), ei.D(var20, var11.opacity())));
+                  var2.add(new RenderPipelineSupport466.u(var11.text(), var11.x(), var11.y(), var11.z(), var21 * this.Z.getValue() * var11.scale(), AwtGeometrySupport329.D(var20, var11.opacity())));
                }
             }
 

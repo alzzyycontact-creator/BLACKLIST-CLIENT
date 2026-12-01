@@ -1,17 +1,17 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.bd;
-import com.blacklistclient.cg;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.hl;
-import com.blacklistclient.hw;
-import com.blacklistclient.q8;
-import com.blacklistclient.t9;
-import com.blacklistclient.uu;
-import com.blacklistclient.w6;
-import com.blacklistclient.wp;
+import com.blacklistclient.VectorGeometrySupport254;
+import com.blacklistclient.VectorGeometrySupport288;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.ClientSupport433;
+import com.blacklistclient.VectorGeometrySupport441;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport685;
+import com.blacklistclient.VectorGeometrySupport744;
+import com.blacklistclient.ClientSupport758;
+import com.blacklistclient.VectorGeometrySupport776;
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -50,26 +50,26 @@ import net.minecraft.class_239.class_240;
 import net.minecraft.class_3959.class_242;
 import net.minecraft.class_3959.class_3960;
 
-public final class AutoCartModule extends Module implements uu.m {
+public final class AutoCartModule extends Module implements VectorGeometrySupport744.m {
    private static final class_1792[] K = new class_1792[]{class_1802.field_8129, class_1802.field_8848, class_1802.field_8211, class_1802.field_8655};
    private static final int x = 20;
    private static final int D = 40;
    private static AutoCartModule s;
-   private final li J = this.addSetting(
-      new li(
+   private final ChoiceSetting J = this.addSetting(
+      new ChoiceSetting(
          "Rotation", "Visible picks a rail spot by an opponent and turns the real view; Crosshair uses the block you aim at", "Visible", "Visible", "Crosshair"
       )
    );
-   private final lo M = this.x("Turn Speed", "Maximum visible turn in degrees per tick", 60.0, 5.0, 180.0, 5.0);
-   private final lo G = this.x("Charge", "Bow draw ticks before release; 20 is full power", 20.0, 3.0, 20.0, 1.0);
-   private final lo B = this.x("Range", "Rail and cart reach, capped by native block interaction distance", 4.5, 2.0, 6.0, 0.1);
-   private final l3 y = this.U("Players", "Target other survival players", true);
-   private final l3 a = this.U("Mobs", "Also target hostile mobs for combat or testing", false);
-   private final lo N = this.x("Target Range", "Search distance for opponents", 7.0, 2.0, 12.0, 0.5);
-   private final lo W = this.x("Min Damage", "Minimum expected target damage in HP", 6.0, 0.0, 36.0, 0.5);
-   private final l3 O = this.U("Anti Self", "Reject shots whose strongest possible blast is excessive or lethal for you", true);
-   private final lo S = this.x("Max Self Damage", "Maximum self damage from the strongest possible blast, in HP", 10.0, 0.0, 36.0, 0.5);
-   private final uu f;
+   private final NumericSetting M = this.x("Turn Speed", "Maximum visible turn in degrees per tick", 60.0, 5.0, 180.0, 5.0);
+   private final NumericSetting G = this.x("Charge", "Bow draw ticks before release; 20 is full power", 20.0, 3.0, 20.0, 1.0);
+   private final NumericSetting B = this.x("Range", "Rail and cart reach, capped by native block interaction distance", 4.5, 2.0, 6.0, 0.1);
+   private final BooleanSetting y = this.U("Players", "Target other survival players", true);
+   private final BooleanSetting a = this.U("Mobs", "Also target hostile mobs for combat or testing", false);
+   private final NumericSetting N = this.x("Target Range", "Search distance for opponents", 7.0, 2.0, 12.0, 0.5);
+   private final NumericSetting W = this.x("Min Damage", "Minimum expected target damage in HP", 6.0, 0.0, 36.0, 0.5);
+   private final BooleanSetting O = this.U("Anti Self", "Reject shots whose strongest possible blast is excessive or lethal for you", true);
+   private final NumericSetting S = this.x("Max Self Damage", "Maximum self damage from the strongest possible blast, in HP", 10.0, 0.0, 36.0, 0.5);
+   private final VectorGeometrySupport744 f;
    private AutoCartModule.Type_o E = AutoCartModule.Type_o.M;
    private AutoCartModule.Type_k o;
    private AutoCartModule.Type_k V;
@@ -90,42 +90,42 @@ public final class AutoCartModule extends Module implements uu.m {
       s = this;
       this.M.O(this::k);
 
-      for (lb var2 : List.of(this.y, this.a, this.N, this.W)) {
+      for (Setting var2 : List.of(this.y, this.a, this.N, this.W)) {
          var2.O(this::k);
       }
 
       this.S.O(this.O::getValue);
       this.J.a(var1 -> this.i("Rotation changed"));
       AutoCartModule var3 = this;
-      this.f = new uu(this, var1 -> var3.addSetting(var1));
+      this.f = new VectorGeometrySupport744(this, var1 -> var3.addSetting(var1));
    }
 
-   private lo x(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting x(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
-   private l3 U(String var1, String var2, boolean var3) {
-      return this.addSetting(new l3(var1, var2, var3));
+   private BooleanSetting U(String var1, String var2, boolean var3) {
+      return this.addSetting(new BooleanSetting(var1, var2, var3));
    }
 
-   public List<lb<?>> f() {
+   public List<Setting<?>> f() {
       return List.of(this.J, this.M);
    }
 
-   public List<lb<?>> W() {
+   public List<Setting<?>> W() {
       return List.of(this.G, this.B);
    }
 
-   public List<lb<?>> N() {
+   public List<Setting<?>> N() {
       return List.of(this.y, this.a, this.N, this.W);
    }
 
-   public List<lb<?>> M() {
+   public List<Setting<?>> M() {
       return List.of(this.O, this.S);
    }
 
    @Override
-   public uu placementHighlight() {
+   public VectorGeometrySupport744 placementHighlight() {
       return this.f;
    }
 
@@ -135,8 +135,8 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y, l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y, ClientState575.F);
    }
 
    @Override
@@ -167,18 +167,18 @@ public final class AutoCartModule extends Module implements uu.m {
 
          long var1 = mc.field_1687.method_75260();
          if (this.E != AutoCartModule.Type_o.F || !this.j(var1)) {
-            int var10000 = ((cr.f()) ? 1 : 0);
+            int var10000 = ((BooleanControlSupport299.f()) ? 1 : 0);
             boolean var13 = false;
             byte var12 = (byte)var10000;
             var10000 = Integer.signum(var12);
-            if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && mc.method_1569() && wp.o$aswp_z() == wp.z.D) {
+            if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && mc.method_1569() && VectorGeometrySupport776.o$aswp_z() == VectorGeometrySupport776.z.D) {
                int var3 = this.s();
                if (var3 < 0) {
                   this.p("Draw a Flame bow to arm");
                } else {
                   class_1792 var4 = S();
                   if (var4 != null) {
-                     var10000 = fk.T(class_1802.field_8069, true);
+                     var10000 = BooleanControlSupport368.T(class_1802.field_8069, true);
                      byte var15 = -1;
                      int var14 = var10000;
                      var10000 = Integer.compare(var14, var15);
@@ -192,7 +192,7 @@ public final class AutoCartModule extends Module implements uu.m {
                            return;
                         }
 
-                        double[] var5 = cg.G(cg.X(Math.max(var3, this.G.getValue().intValue())));
+                        double[] var5 = VectorGeometrySupport288.G(VectorGeometrySupport288.X(Math.max(var3, this.G.getValue().intValue())));
                         this.o = this.k() ? this.P(var4, var5) : this.O(var4, var5);
                         if (this.o == null) {
                            this.E = AutoCartModule.Type_o.M;
@@ -204,14 +204,14 @@ public final class AutoCartModule extends Module implements uu.m {
                         this.E = AutoCartModule.Type_o.T;
                         this.f.x(this.o.rail());
                         if (this.k()) {
-                           int var22 = ((cr.a(this)) ? 1 : 0);
+                           int var22 = ((BooleanControlSupport299.a(this)) ? 1 : 0);
                            boolean var11 = false;
                            byte var10 = (byte)var22;
                            var22 = Integer.signum(var10);
                            if (((var22 | -var22) >>> 31 ^ 1) == 0) {
-                              float[] var6 = t9.X(mc.field_1724.method_33571(), this.o.aim());
-                              float[] var7 = hl.m(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var6[0], var6[1], this.M.getValue());
-                              t9.O(this, t9.v.B, var7[0], var7[1], 1.0);
+                              float[] var6 = VectorGeometrySupport685.X(mc.field_1724.method_33571(), this.o.aim());
+                              float[] var7 = ClientSupport433.m(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var6[0], var6[1], this.M.getValue());
+                              VectorGeometrySupport685.O(this, VectorGeometrySupport685.v.B, var7[0], var7[1], 1.0);
                            }
                         }
 
@@ -222,7 +222,7 @@ public final class AutoCartModule extends Module implements uu.m {
 
                         this.k = String.format(Locale.ROOT, "Armed; expected %.1f HP, worst self %.1f HP", this.o.damage(), this.o.self());
                         AutoCartModule.Type_k var16 = this.o;
-                        cr.y(this, this::a, () -> this.o == var16 && this.E == AutoCartModule.Type_o.T && this.m());
+                        BooleanControlSupport299.y(this, this::a, () -> this.o == var16 && this.E == AutoCartModule.Type_o.T && this.m());
                         return;
                      }
                   }
@@ -280,7 +280,7 @@ public final class AutoCartModule extends Module implements uu.m {
          return null;
       }
 
-      if (!mc.field_1687.method_8320(var1).method_26164(class_3481.field_15463) && !fk.v(var1)) {
+      if (!mc.field_1687.method_8320(var1).method_26164(class_3481.field_15463) && !BooleanControlSupport368.v(var1)) {
          return null;
       }
 
@@ -320,8 +320,8 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private AutoCartModule.Type_k P(AutoCartModule.Type_i var1, class_243 var2, double[] var3, List<class_1309> var4, boolean var5) {
-      double var6 = hw.b(mc.field_1724, var1.center(), var3[2]);
-      if (this.O.getValue() && !hw.t(var6, this.S.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
+      double var6 = VectorGeometrySupport441.b(mc.field_1724, var1.center(), var3[2]);
+      if (this.O.getValue() && !VectorGeometrySupport441.t(var6, this.S.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
          return this.f(String.format(Locale.ROOT, "Worst-case self damage %.1f HP is over the limit", var6));
       }
 
@@ -329,7 +329,7 @@ public final class AutoCartModule extends Module implements uu.m {
       double var9 = 0.0;
 
       for (class_1309 var12 : var4) {
-         double var13 = cg.S(hw.O(var12, var1.center(), var3));
+         double var13 = VectorGeometrySupport288.S(VectorGeometrySupport441.O(var12, var1.center(), var3));
          if (var13 > var9) {
             var9 = var13;
             var8 = var12;
@@ -355,15 +355,15 @@ public final class AutoCartModule extends Module implements uu.m {
       class_2338 var10;
       class_2680 var11;
       if (var13.method_26164(class_3481.field_15463)) {
-         if (fk.q(var9.method_17777(), var1, var6) == null) {
+         if (BooleanControlSupport368.q(var9.method_17777(), var1, var6) == null) {
             return this.f("That rail is outside native reach");
          }
 
          var10 = var9.method_17777();
          var11 = var13;
       } else {
-         var12 = fk.q(var9.method_17777(), var1, var6);
-         fk.p var14 = var12 == null ? null : fk.A(var12, var4, true);
+         var12 = BooleanControlSupport368.q(var9.method_17777(), var1, var6);
+         BooleanControlSupport368.p var14 = var12 == null ? null : BooleanControlSupport368.A(var12, var4, true);
          if (var14 == null) {
             return this.f("A rail cannot be placed on that support");
          }
@@ -401,7 +401,7 @@ public final class AutoCartModule extends Module implements uu.m {
          var20.add(var22.method_5829());
       }
 
-      if (!cg.t(var17, var18, var25, var20)) {
+      if (!VectorGeometrySupport288.t(var17, var18, var25, var20)) {
          return this.f("The arrow would hit something before the cart");
       } else {
          return !this.v(var17) && !this.v(var24) ? new AutoCartModule.Type_i(var10, var12, var4, var24) : this.f("Rain or water would put out the Flame arrow");
@@ -422,15 +422,15 @@ public final class AutoCartModule extends Module implements uu.m {
          && !AuraModule.d$asboolean()
          && (this.o.target() == null || !this.k() || this.l(this.o.target()))) {
          class_1792 var2 = S();
-         if (var2 != null && fk.T(class_1802.field_8069, true) != -1) {
+         if (var2 != null && BooleanControlSupport368.T(class_1802.field_8069, true) != -1) {
             class_243 var3 = mc.field_1724.method_5720();
-            class_243 var4 = bd.a(var3);
+            class_243 var4 = VectorGeometrySupport254.a(var3);
             AutoCartModule.Type_i var5 = this.r(var3, var4, this.o.rail(), var2);
             if (var5 == null) {
                this.b(var4.method_1026(var3) < Math.cos(Math.toRadians(0.5)) ? "Waiting for the aim to reach the server" : this.A);
                return false;
             } else {
-               double[] var6 = cg.G(cg.X(var1));
+               double[] var6 = VectorGeometrySupport288.G(VectorGeometrySupport288.X(var1));
                AutoCartModule.Type_k var7 = this.P(var5, this.o.aim(), var6, this.o.target() == null ? List.of() : List.of(this.o.target()), this.k());
                if (var7 == null) {
                   this.b(this.A);
@@ -456,8 +456,8 @@ public final class AutoCartModule extends Module implements uu.m {
       if (var1 != null) {
          class_1661 var2 = mc.field_1724.method_31548();
          int var3 = var2.method_67532();
-         int var4 = var1.railHit() == null ? var3 : fk.T(var1.railItem(), true);
-         int var5 = fk.T(class_1802.field_8069, true);
+         int var4 = var1.railHit() == null ? var3 : BooleanControlSupport368.T(var1.railItem(), true);
+         int var5 = BooleanControlSupport368.T(class_1802.field_8069, true);
          if (var4 != -1 && var5 != -1) {
             int var6 = this.s();
 
@@ -468,7 +468,7 @@ public final class AutoCartModule extends Module implements uu.m {
                   return;
                }
 
-               class_3965 var7 = fk.q(var1.rail(), mc.field_1724.method_5720(), this.v());
+               class_3965 var7 = BooleanControlSupport368.q(var1.rail(), mc.field_1724.method_5720(), this.v());
                if (var7 == null || !mc.field_1687.method_8320(var1.rail()).method_26164(class_3481.field_15463)) {
                   this.U("Placed rail is off the look; the arrow flew without a cart");
                   return;
@@ -488,7 +488,7 @@ public final class AutoCartModule extends Module implements uu.m {
             this.P = mc.field_1687.method_75260();
             this.Q = -1.0F;
             this.k = "Released; waiting for detonation";
-            q8.G(
+            ClientLog.G(
                "AutoCart",
                "Released after {} draw ticks into a cart on {}{}; power {} to {}, expected {} HP{}, worst self {} HP",
                var6,
@@ -512,7 +512,7 @@ public final class AutoCartModule extends Module implements uu.m {
       class_1268 var3 = var1 == -2 ? class_1268.field_5810 : class_1268.field_5808;
       boolean var4 = mc.field_1761.method_2896(mc.field_1724, var3, var2).method_23665();
       if (var4) {
-         w6.H(mc.field_1724, var3);
+         ClientSupport758.H(mc.field_1724, var3);
       }
 
       return var4;
@@ -520,7 +520,7 @@ public final class AutoCartModule extends Module implements uu.m {
 
    private boolean j(long var1) {
       if (this.Q >= 0.0F) {
-         q8.G("AutoCart", "Cart on {} detonated {} ticks after release with server power {}", this.e, var1 - this.P, v(this.Q));
+         ClientLog.G("AutoCart", "Cart on {} detonated {} ticks after release with server power {}", this.e, var1 - this.P, v(this.Q));
          this.c(String.format(Locale.ROOT, "Detonated with power %.2f", this.Q));
          return false;
       }
@@ -602,7 +602,7 @@ public final class AutoCartModule extends Module implements uu.m {
 
    private static class_1792 S() {
       for (class_1792 var3 : K) {
-         if (fk.T(var3, true) != -1) {
+         if (BooleanControlSupport368.T(var3, true) != -1) {
             return var3;
          }
       }
@@ -630,7 +630,7 @@ public final class AutoCartModule extends Module implements uu.m {
    private void b(String var1) {
       long var2 = mc.field_1687 == null ? 0L : mc.field_1687.method_75260();
       if (!var1.equals(this.k) && (this.i == Long.MIN_VALUE || var2 < this.i || var2 - this.i >= 40L)) {
-         q8.v("AutoCart", "{}", var1);
+         ClientLog.v("AutoCart", "{}", var1);
          this.i = var2;
       }
 
@@ -645,7 +645,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private void U(String var1) {
-      q8.G("AutoCart", "{}", var1);
+      ClientLog.G("AutoCart", "{}", var1);
       this.c(var1);
    }
 
@@ -660,7 +660,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private void i(String var1) {
-      cr.p(this);
+      BooleanControlSupport299.p(this);
       this.f.p();
       this.c(var1);
    }
@@ -671,14 +671,14 @@ public final class AutoCartModule extends Module implements uu.m {
       this.i = Long.MIN_VALUE;
       this.i("Draw a Flame bow to arm");
       this.f.d();
-      q8.G("AutoCart", "Insta-cart armed; rotation={}, charge={} ticks, range={}", this.J.getValue(), this.G.getValue().intValue(), this.B.getValue());
+      ClientLog.G("AutoCart", "Insta-cart armed; rotation={}, charge={} ticks, range={}", this.J.getValue(), this.G.getValue().intValue(), this.B.getValue());
    }
 
    @Override
    public void onDisable() {
       this.i("Draw a Flame bow to arm");
       this.j = this.Y = null;
-      q8.G("AutoCart", "Insta-cart disarmed; aim, pending release and detonation wait cleared");
+      ClientLog.G("AutoCart", "Insta-cart disarmed; aim, pending release and detonation wait cleared");
    }
 
    private record Type_i(class_2338 rail, class_3965 railHit, class_1792 railItem, class_243 center) {

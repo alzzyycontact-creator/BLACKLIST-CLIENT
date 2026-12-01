@@ -2,7 +2,7 @@ package com.blacklist.obf.q4031f93fe72647cb;
 
 import com.blacklistclient.BlackListClient;
 import com.blacklistclient.StartupBrandResources;
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import com.blacklistclient.StartupOverlayRenderer;
 import com.blacklistclient.StartupTimeline;
 import net.fabricmc.loader.api.FabricLoader;
@@ -60,7 +60,7 @@ public class StartupOverlayMixin {
    private void M(CallbackInfo var1) {
       this.A = !this.field_18219 && !BlackListClient.q;
       if (!this.A) {
-         q8.v("Loading", "Resource reload overlay hidden; vanilla completion retained");
+         ClientLog.v("Loading", "Resource reload overlay hidden; vanilla completion retained");
       }
    }
 
@@ -79,7 +79,7 @@ public class StartupOverlayMixin {
             if (!this.M) {
                this.M = true;
                StartupTimeline.K.a(var2);
-               q8.G("Startup", "Resources ready; finishing logo/title intro before menu reveal");
+               ClientLog.G("Startup", "Resources ready; finishing logo/title intro before menu reveal");
             }
 
             if (!StartupTimeline.K.q$asboolean(var2, a)) {
@@ -89,7 +89,7 @@ public class StartupOverlayMixin {
             this.field_18217.method_1531().method_4615(StartupBrandResources.W);
             this.field_18217.method_1531().method_4615(StartupBrandResources.C);
             BlackListClient.q = true;
-            q8.G("Startup", "Black intro complete; destination visible and input released");
+            ClientLog.G("Startup", "Black intro complete; destination visible and input released");
          }
 
          this.field_18217.method_18502(null);
@@ -111,7 +111,7 @@ public class StartupOverlayMixin {
          long var6 = System.nanoTime();
          StartupTimeline var8 = StartupTimeline.K;
          if (var8.L(var6, a) == StartupTimeline.e.B) {
-            q8.G("Startup", "Black intro started; logo spin, soft glow and typewriter title");
+            ClientLog.G("Startup", "Black intro started; logo spin, soft glow and typewriter title");
          }
 
          var8.n(var6);

@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
-import com.blacklistclient.q9;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.BoundingBoxSupport612;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -30,14 +30,14 @@ public final class HolesESPModule extends Module {
    public static final int L = 2048;
    public static final int b = 65536;
    private static final int p = 8192;
-   private final lo m = this.addSetting(new lo("Opacity", "Fill alpha of passage boxes, from 0 to 255", 60.0, 0.0, 255.0, 1.0));
-   private final l0 r = this.addSetting(new l0("1x1 Color", "One-block-wide enclosed passages", -6283024));
-   private final l0 S = this.addSetting(new l0("3x1 Color", "Three-block-wide enclosed passages", -12058494));
-   private final lo B = this.addSetting(new lo("Marker Limit", "Nearest boxes submitted in dense terrain", 4096.0, 256.0, 16384.0, 256.0));
+   private final NumericSetting m = this.addSetting(new NumericSetting("Opacity", "Fill alpha of passage boxes, from 0 to 255", 60.0, 0.0, 255.0, 1.0));
+   private final ClientSupport572 r = this.addSetting(new ClientSupport572("1x1 Color", "One-block-wide enclosed passages", -6283024));
+   private final ClientSupport572 S = this.addSetting(new ClientSupport572("3x1 Color", "Three-block-wide enclosed passages", -12058494));
+   private final NumericSetting B = this.addSetting(new NumericSetting("Marker Limit", "Nearest boxes submitted in dense terrain", 4096.0, 256.0, 16384.0, 256.0));
    private final Map<Long, Map<class_2338, Integer>> e = new HashMap<>();
    private final Set<Long> U = new HashSet<>();
    private final ArrayDeque<Long> F = new ArrayDeque<>();
-   private final Map<Long, q9.z> I = new HashMap<>();
+   private final Map<Long, BoundingBoxSupport612.z> I = new HashMap<>();
    private final Set<Long> J = new HashSet<>();
    private Map<class_2338, Integer> t;
    private List<HolesESPModule.Type_t> Q = List.of();
@@ -82,31 +82,31 @@ public final class HolesESPModule extends Module {
       });
    }
 
-   public List<lb<?>> i$asList() {
+   public List<Setting<?>> i$asList() {
       return List.of(this.m, this.r, this.S);
    }
 
-   public List<lb<?>> e() {
+   public List<Setting<?>> e() {
       return List.of(this.B);
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.E);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.E);
    }
 
    @Override
    public void onEnable() {
       this.h();
       this.s = getMc().field_1687;
-      q8.G("BaseFinding", "Holes ESP active: four-level collision passages, {} reads/tick", 8192);
+      ClientLog.G("BaseFinding", "Holes ESP active: four-level collision passages, {} reads/tick", 8192);
    }
 
    @Override
    public void onDisable() {
       this.h();
       this.s = null;
-      q8.v("BaseFinding", "Holes ESP released scan and marker state");
+      ClientLog.v("BaseFinding", "Holes ESP released scan and marker state");
    }
 
    private void h() {
@@ -182,24 +182,24 @@ public final class HolesESPModule extends Module {
       }
    }
 
-   private q9.z n(class_2338 var1) {
+   private BoundingBoxSupport612.z n(class_2338 var1) {
       if (this.s.method_31606(var1)) {
-         return q9.z.B;
+         return BoundingBoxSupport612.z.B;
       }
 
-      q9.z var2 = this.I.get(var1.method_10063());
+      BoundingBoxSupport612.z var2 = this.I.get(var1.method_10063());
       if (var2 != null) {
          return var2;
       }
 
       class_2818 var3 = this.s.method_2935().method_21730(var1.method_10263() >> 4, var1.method_10260() >> 4);
       if (var3 == null) {
-         return q9.z.B;
+         return BoundingBoxSupport612.z.B;
       }
 
       this.V++;
       class_265 var4 = var3.method_8320(var1).method_26220(this.s, var1);
-      q9.z var5 = var4.equals(class_259.method_1077()) ? q9.z.S : q9.z.r;
+      BoundingBoxSupport612.z var5 = var4.equals(class_259.method_1077()) ? BoundingBoxSupport612.z.S : BoundingBoxSupport612.z.r;
       this.I.put(var1.method_10063(), var5);
       return var5;
    }
@@ -274,13 +274,13 @@ public final class HolesESPModule extends Module {
                   this.d++;
                   int var7 = var21 / var20;
                   class_2338 var8 = new class_2338(this.j.method_12004().method_8326() + var7 / 16, var5, this.j.method_12004().method_8328() + var7 % 16);
-                  int var9 = q9.z(var8, this.s.method_31600(), this::n);
+                  int var9 = BoundingBoxSupport612.z(var8, this.s.method_31600(), this::n);
                   if (var9 >= 0) {
                      if (this.t.size() < 8192 && this.T + this.t.size() < 65536) {
                         this.t.put(var8, var9);
                      } else if (!this.a) {
                         this.a = true;
-                        q8.G("BaseFinding", "Holes ESP dense-result ceiling reached; nearest retained markers remain visible");
+                        ClientLog.G("BaseFinding", "Holes ESP dense-result ceiling reached; nearest retained markers remain visible");
                      }
                   }
                }
@@ -383,7 +383,7 @@ public final class HolesESPModule extends Module {
                   if (Math.abs((long)(var5.pos().method_10263() >> 4) - var2.field_9181) <= var3
                      && Math.abs((long)(var5.pos().method_10260() >> 4) - var2.field_9180) <= var3) {
                      int var6 = var5.kind() == 0 ? this.r.getValue() : this.S.getValue();
-                     class_12180.method_75541(q9.h(var5.pos(), var5.kind()), class_12179.method_75539(var1 << 24 | var6 & 16777215)).method_75533();
+                     class_12180.method_75541(BoundingBoxSupport612.h(var5.pos(), var5.kind()), class_12179.method_75539(var1 << 24 | var6 & 16777215)).method_75533();
                   }
                }
             }

@@ -18,7 +18,7 @@ def run_probe(output, javac=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     javac = javac or shutil.which('javac')
-    source = ROOT / 'src/main/java/com/blacklistclient/fx.java'
+    source = ROOT / 'src/main/java/com/blacklistclient/BuilderTraversalLayout.java'
     report = {
         'scope': 'one Minecraft-independent recovered Java class, NOT the full client',
         'source': str(source.relative_to(ROOT)),

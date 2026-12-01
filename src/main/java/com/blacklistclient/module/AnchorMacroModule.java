@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.cr;
-import com.blacklistclient.fk;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.BooleanControlSupport368;
+import com.blacklistclient.ClientLog;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -21,11 +21,11 @@ import net.minecraft.class_239.class_240;
 
 public final class AnchorMacroModule extends Module {
    private static AnchorMacroModule H;
-   private final lo A = this.addSetting(new lo("Delay", "Milliseconds to wait after a slot switch before using the anchor", 0.0, 0.0, 500.0, 5.0));
-   private final lo u = this.addSetting(new lo("Charge Delay", "Minimum milliseconds between glowstone charges", 0.0, 0.0, 500.0, 5.0));
-   private final lo p = this.addSetting(new lo("Totem Slot", "Hotbar slot to move to once the anchor is charged", 1.0, 1.0, 9.0, 1.0));
-   private final l3 X = this.addSetting(new l3("Auto Explode", "Detonate the charged anchor from the totem slot", false));
-   private final l3 Z = this.addSetting(new l3("Spam", "Keep working on anchors while Use stays held; off needs a new press for each one", true));
+   private final NumericSetting A = this.addSetting(new NumericSetting("Delay", "Milliseconds to wait after a slot switch before using the anchor", 0.0, 0.0, 500.0, 5.0));
+   private final NumericSetting u = this.addSetting(new NumericSetting("Charge Delay", "Minimum milliseconds between glowstone charges", 0.0, 0.0, 500.0, 5.0));
+   private final NumericSetting p = this.addSetting(new NumericSetting("Totem Slot", "Hotbar slot to move to once the anchor is charged", 1.0, 1.0, 9.0, 1.0));
+   private final BooleanSetting X = this.addSetting(new BooleanSetting("Auto Explode", "Detonate the charged anchor from the totem slot", false));
+   private final BooleanSetting Z = this.addSetting(new BooleanSetting("Spam", "Keep working on anchors while Use stays held; off needs a new press for each one", true));
    private boolean r;
    private boolean m;
    private int l = -1;
@@ -58,14 +58,14 @@ public final class AnchorMacroModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
    public void onTick() {
-      fk.N(this);
-      if (!cr.f() || !mc.method_1569()) {
+      BooleanControlSupport368.N(this);
+      if (!BooleanControlSupport299.f() || !mc.method_1569()) {
          this.K("Anchor interaction suspended");
       } else if (this.C()) {
          this.K("AnchorTap handles anchors while it is enabled");
@@ -122,7 +122,7 @@ public final class AnchorMacroModule extends Module {
          } else {
             this.q(var1, class_1802.field_8801, "Charging anchor", () -> this.J(var1) == 0, var2x -> {
                this.N = System.currentTimeMillis();
-               q8.G("AnchorMacro", "Charge at {}: {}", var1.method_23854(), var2x ? "sent" : "rejected");
+               ClientLog.G("AnchorMacro", "Charge at {}: {}", var1.method_23854(), var2x ? "sent" : "rejected");
             });
          }
       }
@@ -142,7 +142,7 @@ public final class AnchorMacroModule extends Module {
                   this.m = false;
                }
 
-               q8.G("AnchorMacro", "Detonation at {}: {}", var1.method_23854(), var2x ? "sent" : "rejected");
+               ClientLog.G("AnchorMacro", "Detonation at {}: {}", var1.method_23854(), var2x ? "sent" : "rejected");
             });
          } else {
             this.x = "Glowstone in hand blocks detonation";
@@ -151,12 +151,12 @@ public final class AnchorMacroModule extends Module {
    }
 
    private void q(class_2338 var1, class_1792 var2, String var3, BooleanSupplier var4, Consumer<Boolean> var5) {
-      boolean var6 = fk.C(this, var1, var2, mc.field_1724.method_55754(), false, false, var4, var5);
+      boolean var6 = BooleanControlSupport368.C(this, var1, var2, mc.field_1724.method_55754(), false, false, var4, var5);
       this.x = var6 ? var3 : "Aim at the anchor within reach";
    }
 
    private class_3965 V$asclass_3965() {
-      if (cr.f()
+      if (BooleanControlSupport299.f()
          && mc.method_1569()
          && !mc.field_1724.method_6115()
          && !mc.field_1724.method_21823()
@@ -221,7 +221,7 @@ public final class AnchorMacroModule extends Module {
    public void onEnable() {
       this.N = 0L;
       this.K("Hold Use on an anchor");
-      q8.G(
+      ClientLog.G(
          "AnchorMacro",
          "Enabled; totemSlot={}, autoExplode={}, spam={}, delay={}ms, chargeDelay={}ms",
          this.p.getValue().intValue(),
@@ -234,8 +234,8 @@ public final class AnchorMacroModule extends Module {
 
    @Override
    public void onDisable() {
-      fk.N(this);
+      BooleanControlSupport368.N(this);
       this.K("Hold Use on an anchor");
-      q8.v("AnchorMacro", "Anchor intents cleared");
+      ClientLog.v("AnchorMacro", "Anchor intents cleared");
    }
 }

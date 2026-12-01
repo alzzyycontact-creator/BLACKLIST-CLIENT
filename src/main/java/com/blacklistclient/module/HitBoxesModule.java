@@ -1,6 +1,6 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
+import com.blacklistclient.ClientLog;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -12,9 +12,9 @@ import net.minecraft.class_746;
 
 public final class HitBoxesModule extends Module {
    private static HitBoxesModule R;
-   private final lo Q = this.addSetting(new lo("Expand", "Extra blocks added on every side of a hitbox", 0.3, 0.05, 1.0, 0.05));
-   private final l3 j = this.addSetting(new l3("Players", "Expand other players", true));
-   private final l3 y = this.addSetting(new l3("Mobs", "Expand mobs, animals and other living entities", true));
+   private final NumericSetting Q = this.addSetting(new NumericSetting("Expand", "Extra blocks added on every side of a hitbox", 0.3, 0.05, 1.0, 0.05));
+   private final BooleanSetting j = this.addSetting(new BooleanSetting("Players", "Expand other players", true));
+   private final BooleanSetting y = this.addSetting(new BooleanSetting("Mobs", "Expand mobs, animals and other living entities", true));
 
    public HitBoxesModule() {
       super("HitBoxes", "Enlarge other entities' hitboxes for your crosshair; reach is unchanged", Category.COMBAT, -1);
@@ -36,18 +36,18 @@ public final class HitBoxesModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
    public void onEnable() {
-      q8.v("HitBoxes", "Enabled: expand={} players={} mobs={}; pick radius only, range unchanged", this.Q.getValue(), this.j.getValue(), this.y.getValue());
+      ClientLog.v("HitBoxes", "Enabled: expand={} players={} mobs={}; pick radius only, range unchanged", this.Q.getValue(), this.j.getValue(), this.y.getValue());
    }
 
    @Override
    public void onDisable() {
-      q8.v("HitBoxes", "Disabled; native pick radius restored");
+      ClientLog.v("HitBoxes", "Disabled; native pick radius restored");
    }
 
    @Override

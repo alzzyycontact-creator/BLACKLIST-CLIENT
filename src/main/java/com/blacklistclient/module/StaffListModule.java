@@ -1,9 +1,9 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.q8;
-import com.blacklistclient.wt;
-import com.blacklistclient.y4;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.GuiDrawingSupport780;
+import com.blacklistclient.GuiDrawingSupport793;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -25,10 +25,10 @@ import net.minecraft.class_634;
 import net.minecraft.class_640;
 
 public final class StaffListModule extends Module {
-   public final l3 j = this.addSetting(new l3("Player Heads", "Show staff player heads", true));
-   public final l3 C = this.addSetting(new l3("Alerts", "Notify when staff join, leave or go into Vanish", true));
-   public final aj S = this.addSetting(
-      new aj("Staff Names", "Players who always count as staff, separated by commas or spaces. Needed for Vanish and for servers that hide staff ranks", "")
+   public final BooleanSetting j = this.addSetting(new BooleanSetting("Player Heads", "Show staff player heads", true));
+   public final BooleanSetting C = this.addSetting(new BooleanSetting("Alerts", "Notify when staff join, leave or go into Vanish", true));
+   public final ClientSupport562 S = this.addSetting(
+      new ClientSupport562("Staff Names", "Players who always count as staff, separated by commas or spaces. Needed for Vanish and for servers that hide staff ranks", "")
    );
    private static final Pattern f = Pattern.compile("[.*]?[A-Za-z0-9_]{1,16}");
    private static volatile StaffListModule.d b = new StaffListModule.d("", Set.of());
@@ -135,7 +135,7 @@ public final class StaffListModule extends Module {
    }
 
    public static boolean e(String var0) {
-      return y4.x(var0) || M(var0);
+      return GuiDrawingSupport793.x(var0) || M(var0);
    }
 
    public static boolean M(String var0) {
@@ -221,7 +221,7 @@ public final class StaffListModule extends Module {
 
          this.Y.addAll(var3);
          var var8 = var3.stream().limit(16L).map(var0 -> (A(var0) ? "+" : "-") + "'" + var0 + "'").toList();
-         q8.G(
+         ClientLog.G(
             "StaffList",
             "Detected {} staff ({} in Vanish) among {} players ({} real, {} with tab text that hides the name) with {} Staff Names; rank labels seen ({} total, + counts as staff): {}",
             var1.size(),
@@ -243,7 +243,7 @@ public final class StaffListModule extends Module {
             if (f.matcher(var3.method_2966().name()).matches()) {
                for (String var5 : s(var3)) {
                   if (this.Y.add(var5)) {
-                     q8.G(
+                     ClientLog.G(
                         "StaffList",
                         "New rank label '{}' on {} (tab order {}, counts as staff: {})",
                         var5,
@@ -252,7 +252,7 @@ public final class StaffListModule extends Module {
                         A(var5) ? "yes" : "no"
                      );
                      if (this.Y.size() >= 32) {
-                        q8.G("StaffList", "Rank label log limit of {} reached for this world", 32);
+                        ClientLog.G("StaffList", "Rank label log limit of {} reached for this world", 32);
                         return;
                      }
                   }
@@ -285,7 +285,7 @@ public final class StaffListModule extends Module {
                   .findFirst()
                   .map(var0 -> (M(var0) ? "staff symbol in '" : "rank word in '") + var0 + "'")
                   .orElse("rank label");
-            q8.G("StaffList", "{} counts as staff by {}", var4.name(), var6);
+            ClientLog.G("StaffList", "{} counts as staff by {}", var4.name(), var6);
          }
       }
    }
@@ -323,18 +323,18 @@ public final class StaffListModule extends Module {
       byte var9 = (byte)var15;
       var15 = Integer.signum(var9);
       if ((var15 | -var15) >>> 31 != 0) {
-         v("Staff online", var13.online(), wt.s.a, 5000L);
-         v("Staff joined", var13.joined(), wt.s.a, 5000L);
-         v("Staff left", var13.left(), wt.s.R, 4000L);
-         v("Staff in Vanish", var13.vanished(), wt.s.u, 6000L);
+         v("Staff online", var13.online(), GuiDrawingSupport780.s.a, 5000L);
+         v("Staff joined", var13.joined(), GuiDrawingSupport780.s.a, 5000L);
+         v("Staff left", var13.left(), GuiDrawingSupport780.s.R, 4000L);
+         v("Staff in Vanish", var13.vanished(), GuiDrawingSupport780.s.u, 6000L);
       }
    }
 
-   private static void v(String var0, List<String> var1, wt.s var2, long var3) {
+   private static void v(String var0, List<String> var1, GuiDrawingSupport780.s var2, long var3) {
       if (!var1.isEmpty()) {
          String var5 = var1.size() <= 3 ? String.join(", ", var1) : String.join(", ", var1.subList(0, 3)) + " +" + (var1.size() - 3);
-         q8.G("StaffList", "{}: {}", var0, String.join(", ", var1));
-         wt.T().k(var0, var5, var2, var3);
+         ClientLog.G("StaffList", "{}: {}", var0, String.join(", ", var1));
+         GuiDrawingSupport780.T().k(var0, var5, var2, var3);
       }
    }
 

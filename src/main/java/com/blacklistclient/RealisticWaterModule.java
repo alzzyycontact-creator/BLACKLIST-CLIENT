@@ -5,22 +5,22 @@ import com.blacklistclient.module.Module;
 
 public final class RealisticWaterModule extends Module {
    private static RealisticWaterModule g;
-   public final com.blacklistclient.module.lo W = this.addSetting(
-      new com.blacklistclient.module.lo("Intensity", "Strength of the water material, percent", 100.0, 0.0, 100.0, 5.0)
+   public final com.blacklistclient.module.NumericSetting W = this.addSetting(
+      new com.blacklistclient.module.NumericSetting("Intensity", "Strength of the water material, percent", 100.0, 0.0, 100.0, 5.0)
    );
-   public final com.blacklistclient.module.lo Y = this.addSetting(
-      new com.blacklistclient.module.lo("Waves", "Height of rolling surface waves, percent", 60.0, 0.0, 100.0, 5.0)
+   public final com.blacklistclient.module.NumericSetting Y = this.addSetting(
+      new com.blacklistclient.module.NumericSetting("Waves", "Height of rolling surface waves, percent", 60.0, 0.0, 100.0, 5.0)
    );
-   public final com.blacklistclient.module.l3 G = this.addSetting(
-      new com.blacklistclient.module.l3("World reflections", "Reflect visible surroundings; costs GPU time", true)
+   public final com.blacklistclient.module.BooleanSetting G = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting("World reflections", "Reflect visible surroundings; costs GPU time", true)
    );
-   public final com.blacklistclient.module.l3 E = this.addSetting(new com.blacklistclient.module.l3("Foam", "Shoreline foam and waterfall streaks", true));
-   public final com.blacklistclient.module.l3 V = this.addSetting(new com.blacklistclient.module.l3("Caustics", "Sunlight patterns on the bed of shallow water", true));
-   public final com.blacklistclient.module.l3 f = this.addSetting(
-      new com.blacklistclient.module.l3("Underwater", "Clear depth color, light shafts and caustics beneath water", true)
+   public final com.blacklistclient.module.BooleanSetting E = this.addSetting(new com.blacklistclient.module.BooleanSetting("Foam", "Shoreline foam and waterfall streaks", true));
+   public final com.blacklistclient.module.BooleanSetting V = this.addSetting(new com.blacklistclient.module.BooleanSetting("Caustics", "Sunlight patterns on the bed of shallow water", true));
+   public final com.blacklistclient.module.BooleanSetting f = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting("Underwater", "Clear depth color, light shafts and caustics beneath water", true)
    );
-   public final com.blacklistclient.module.l3 M = this.addSetting(
-      new com.blacklistclient.module.l3(
+   public final com.blacklistclient.module.BooleanSetting M = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting(
          "Volumetric", "Poured or newly released water becomes persistent droplets; real fluid still controls swimming and drowning", false
       )
    );
@@ -29,14 +29,14 @@ public final class RealisticWaterModule extends Module {
       super("Realistic Water", "Rolling waves, reflections, refraction, depth color and shoreline foam", Category.RENDER, -1);
       g = this;
       this.M.a(var0 -> {
-         ex.v();
-         qs.O();
+         VectorGeometrySupport344.v();
+         RenderPipelineSupport632.O();
       });
    }
 
    @Override
    public String getStatus() {
-      return this.isRuntimeActive() && qs.k$asboolean() ? "Material fallback" : "";
+      return this.isRuntimeActive() && RenderPipelineSupport632.k$asboolean() ? "Material fallback" : "";
    }
 
    public static RealisticWaterModule C() {
@@ -45,20 +45,20 @@ public final class RealisticWaterModule extends Module {
 
    @Override
    public void onEnable() {
-      qs.O();
+      RenderPipelineSupport632.O();
    }
 
    @Override
    public void onDisable() {
-      ex.v();
-      qs.O();
-      qs.B();
+      VectorGeometrySupport344.v();
+      RenderPipelineSupport632.O();
+      RenderPipelineSupport632.B();
    }
 
    public static boolean d() {
       if (g != null && g.isEnabled()) {
          RealisticWaterModule var0 = g;
-         return var0 != null && var0.isRuntimeActive() && var0.f.getValue() && qs.S();
+         return var0 != null && var0.isRuntimeActive() && var0.f.getValue() && RenderPipelineSupport632.S();
       } else {
          return false;
       }

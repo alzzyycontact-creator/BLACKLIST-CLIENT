@@ -24,31 +24,31 @@ import org.joml.Vector3f;
 
 public final class PetsModule extends Module {
    private static PetsModule X;
-   private final com.blacklistclient.module.li c = this.addSetting(
-      new com.blacklistclient.module.li("Pet", "Companion style", "Tung Tung Tung Sahur", "Dragon", "Jellyfish", "Rune Orb", "Ghost", "Tung Tung Tung Sahur")
+   private final com.blacklistclient.module.ChoiceSetting c = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting("Pet", "Companion style", "Tung Tung Tung Sahur", "Dragon", "Jellyfish", "Rune Orb", "Ghost", "Tung Tung Tung Sahur")
    );
-   private final com.blacklistclient.module.l3 K = this.addSetting(
-      new com.blacklistclient.module.l3("Realism", "Detailed anatomy, natural finishes and reactive gaze", false)
+   private final com.blacklistclient.module.BooleanSetting K = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting("Realism", "Detailed anatomy, natural finishes and reactive gaze", false)
    );
-   private final com.blacklistclient.module.li J = this.addSetting(
-      new com.blacklistclient.module.li(
+   private final com.blacklistclient.module.ChoiceSetting J = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting(
          "Realistic Pet", "Detailed companion style", "Tung Tung Tung Sahur", "Dragon", "Jellyfish", "Rune Orb", "Bee", "Ghost", "Tung Tung Tung Sahur"
       )
    );
-   private final com.blacklistclient.module.lo H = this.addSetting(new com.blacklistclient.module.lo("Realistic Size", "Detailed companion size", 1.0, 0.5, 2.5, 0.05));
-   private final com.blacklistclient.module.lo N = this.addSetting(new com.blacklistclient.module.lo("Size", "Pet size", 1.3, 0.5, 2.5, 0.05));
-   private final com.blacklistclient.module.li L = this.addSetting(
-      new com.blacklistclient.module.li("Position", "Where the companion follows", "Shoulder", "Shoulder", "Orbit", "Behind")
+   private final com.blacklistclient.module.NumericSetting H = this.addSetting(new com.blacklistclient.module.NumericSetting("Realistic Size", "Detailed companion size", 1.0, 0.5, 2.5, 0.05));
+   private final com.blacklistclient.module.NumericSetting N = this.addSetting(new com.blacklistclient.module.NumericSetting("Size", "Pet size", 1.3, 0.5, 2.5, 0.05));
+   private final com.blacklistclient.module.ChoiceSetting L = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting("Position", "Where the companion follows", "Shoulder", "Shoulder", "Orbit", "Behind")
    );
-   private final com.blacklistclient.module.l3 f = this.addSetting(new com.blacklistclient.module.l3("Sparkle trail", "Sparks follow the companion", true));
-   private final com.blacklistclient.module.l3 r = this.addSetting(new com.blacklistclient.module.l3("In first person", "Show the companion in first person", true));
-   private final com.blacklistclient.module.l3 T = this.addSetting(
-      new com.blacklistclient.module.l3("Speech bubbles", "Show notifications above an on-screen companion", true)
+   private final com.blacklistclient.module.BooleanSetting f = this.addSetting(new com.blacklistclient.module.BooleanSetting("Sparkle trail", "Sparks follow the companion", true));
+   private final com.blacklistclient.module.BooleanSetting r = this.addSetting(new com.blacklistclient.module.BooleanSetting("In first person", "Show the companion in first person", true));
+   private final com.blacklistclient.module.BooleanSetting T = this.addSetting(
+      new com.blacklistclient.module.BooleanSetting("Speech bubbles", "Show notifications above an on-screen companion", true)
    );
-   private final com.blacklistclient.module.li Q = this.addSetting(
-      new com.blacklistclient.module.li("Color mode", "Realistic companion palette", "Natural", "Natural", "Theme", "Custom")
+   private final com.blacklistclient.module.ChoiceSetting Q = this.addSetting(
+      new com.blacklistclient.module.ChoiceSetting("Color mode", "Realistic companion palette", "Natural", "Natural", "Theme", "Custom")
    );
-   private final com.blacklistclient.module.l0 P = this.addSetting(new com.blacklistclient.module.l0("Custom color", "Realistic companion glow", -1459895));
+   private final com.blacklistclient.module.ClientSupport572 P = this.addSetting(new com.blacklistclient.module.ClientSupport572("Custom color", "Realistic companion glow", -1459895));
    private final Map<String, PetsModule.Type_a> p = new LinkedHashMap<>();
    private Object R;
    private Object I;
@@ -105,15 +105,15 @@ public final class PetsModule extends Module {
       return X;
    }
 
-   public List<com.blacklistclient.module.lb<?>> k() {
+   public List<com.blacklistclient.module.Setting<?>> k() {
       return List.of(this.K, this.c, this.J, this.N, this.H);
    }
 
-   public List<com.blacklistclient.module.lb<?>> G() {
+   public List<com.blacklistclient.module.Setting<?>> G() {
       return List.of(this.L, this.r, this.f, this.T);
    }
 
-   public List<com.blacklistclient.module.lb<?>> D$asList() {
+   public List<com.blacklistclient.module.Setting<?>> D$asList() {
       ArrayList var1 = new ArrayList<>(List.of(this.Q, this.P));
 
       for (PetsModule.Type_a var3 : this.p.values()) {
@@ -123,7 +123,7 @@ public final class PetsModule extends Module {
       return List.copyOf(var1);
    }
 
-   public List<com.blacklistclient.module.lb<?>> q() {
+   public List<com.blacklistclient.module.Setting<?>> q() {
       ArrayList var1 = new ArrayList();
 
       for (PetsModule.Type_a var3 : this.p.values()) {
@@ -136,7 +136,7 @@ public final class PetsModule extends Module {
    @Override
    public void onEnable() {
       this.p();
-      q8.v("Pets", "Local companion activated: {}", this.c.getValue());
+      ClientLog.v("Pets", "Local companion activated: {}", this.c.getValue());
    }
 
    @Override
@@ -157,7 +157,7 @@ public final class PetsModule extends Module {
       this.d.clear();
       this.E = null;
       this.a = 0L;
-      this.u = qo.x();
+      this.u = ClientSupport628.x();
       this.b = null;
       this.Y = this.G = this.A = this.g = this.w = this.s = this.i = 0.0;
       this.z = 1.0;
@@ -174,7 +174,7 @@ public final class PetsModule extends Module {
       List<com.blacklistclient.PetsModule.Type_o> var4 = List.copyOf(this.d);
       this.E = null;
       this.d.clear();
-      wt var5 = wt.T();
+      GuiDrawingSupport780 var5 = GuiDrawingSupport780.T();
       if (var1 != null) {
          long var6 = var1.duration - (System.nanoTime() - var2) / 1000000L;
          if (var6 > 0L) {
@@ -209,11 +209,11 @@ public final class PetsModule extends Module {
                this.R = var3.field_1687;
                this.I = var3.field_1724;
                this.b = var5 + ":" + var4;
-               this.u = qo.x();
+               this.u = ClientSupport628.x();
             }
 
-            double var7 = Math.clamp(qo.x() - this.u, 0.0, 0.1);
-            this.u = qo.x();
+            double var7 = Math.clamp(ClientSupport628.x() - this.u, 0.0, 0.1);
+            this.u = ClientSupport628.x();
             this.i += var7;
             double var9 = z(var5, var4 ? this.H.getValue() : this.N.getValue());
             class_243 var11 = var3.field_1724.method_5836(var1);
@@ -264,12 +264,12 @@ public final class PetsModule extends Module {
             this.S = var49;
             this.A = Math.max(0.0, this.A - var7 * 1.6);
             this.g = Math.max(0.0, this.g - var7);
-            if (w6.l(var3.field_1724) && !this.F) {
+            if (ClientSupport758.l(var3.field_1724) && !this.F) {
                this.g = Math.max(this.g, 1.1);
                this.z = 0.0;
             }
 
-            this.F = w6.l(var3.field_1724);
+            this.F = ClientSupport758.l(var3.field_1724);
             this.z = Math.min(1.0, this.z + var7 / 0.65);
             this.h = this.h.method_1019(var16.method_1020(this.j).method_1021(26.0 * var7)).method_1021(Math.pow(0.004, var7));
             this.j = this.j.method_1019(this.h.method_1021(var7));
@@ -295,7 +295,7 @@ public final class PetsModule extends Module {
             int var31 = var3.field_1690.method_31044().method_31034() && !this.r.getValue() ? 0 : 1;
             if (var31 != 0) {
                if (var6) {
-                  j_.H();
+                  RenderPipelineSupport491.H();
                }
 
                PetsModule.Type_a var36 = this.p.getOrDefault(var5, this.p.get("Dragon"));
@@ -304,7 +304,7 @@ public final class PetsModule extends Module {
                double var34;
                if (var6) {
                   var32 = -1;
-                  var33 = ez.a;
+                  var33 = ClientData346.a;
                   var34 = this.f.getValue() ? 0.5 : 0.0;
                } else if (var4) {
                   int var37 = switch (var5) {
@@ -317,7 +317,7 @@ public final class PetsModule extends Module {
                   var32 = var37;
 
                   var33 = switch ((String)this.Q.getValue()) {
-                     case "Theme" -> ez.a;
+                     case "Theme" -> ClientData346.a;
                      case "Custom" -> this.P.getValue();
                      default -> var37;
                   };
@@ -354,9 +354,9 @@ public final class PetsModule extends Module {
                   .method_17742(new class_3959(var22, var22.method_1031(0.0, -4.5, 0.0), class_3960.field_17558, class_242.field_1347, var3.field_1724));
                class_243 var53 = var51.method_17783() == class_240.field_1332 ? var51.method_17784().method_1031(0.0, 0.012, 0.0) : null;
                double var55 = var53 == null ? 0.0 : Math.pow(Math.max(0.0, 1.0 - (var22.field_1351 - var53.field_1351) / 4.5), 2.0) * 0.4;
-               Matrix4f var41 = new Matrix4f(b9.v()).mul(b9.T());
+               Matrix4f var41 = new Matrix4f(ClientSupport249.v()).mul(ClientSupport249.T());
                Vector3f var42 = new Quaternionf(var2.field_63081).transform(new Vector3f(0.0F, 1.0F, 0.0F));
-               eg.o var43 = eg.y(
+               VectorGeometrySupport327.o var43 = VectorGeometrySupport327.y(
                   var22.method_1031(0.0, 0.32 * var9, 0.0),
                   var2.field_63078,
                   var41,
@@ -414,15 +414,15 @@ public final class PetsModule extends Module {
       return !this.isEnabled() ? false : this.M != null && this.M.glowStrength > 0.0;
    }
 
-   public void p(f1 var1, boolean var2) {
+   public void p(WorldEffectRenderer var1, boolean var2) {
       if (this.isEnabled()) {
          PetsModule.t var3 = this.M;
          if (var3 != null && (!var2 || !(var3.glowStrength <= 0.0))) {
             if (!var2 && var3.shadow != null) {
-               var1.r(var3.shadow, 0.18 * var3.scale, 0.16 * var3.scale, ei.D(-16777216, var3.shadowAlpha));
+               var1.r(var3.shadow, 0.18 * var3.scale, 0.16 * var3.scale, AwtGeometrySupport329.D(-16777216, var3.shadowAlpha));
             }
 
-            jm.M(var1, var3, var2);
+            VectorGeometrySupport504.M(var1, var3, var2);
 
             for (PetsModule.Type_d var5 : var3.sparks) {
                double var6 = Math.clamp(1.0 - (var3.time - var5.birth) / var5.lifetime, 0.0, 1.0);
@@ -432,24 +432,24 @@ public final class PetsModule extends Module {
                   var5.point.field_1350,
                   0.035 * var3.scale * var6 * var5.scale,
                   var3.time,
-                  ei.D(var3.glow, var6 * var6 * var3.glowStrength)
+                  AwtGeometrySupport329.D(var3.glow, var6 * var6 * var3.glowStrength)
                );
             }
          }
       }
    }
 
-   public boolean P(String var1, String var2, wt.s var3, long var4) {
+   public boolean P(String var1, String var2, GuiDrawingSupport780.s var3, long var4) {
       if (this.isEnabled()) {
          int var6 = switch (var3) {
             case a -> -996986;
             case u -> -1415819;
-            default -> ez.a;
+            default -> ClientData346.a;
          };
          if (this.isRuntimeActive()
-            && wc.l()
+            && RenderSystemSupport765.l()
             && !getMc().field_1690.field_1842
-            && !(getMc().field_1755 instanceof tk)
+            && !(getMc().field_1755 instanceof GuiDrawingSupport697)
             && this.T.getValue()
             && this.M != null
             && this.M.label != null
@@ -501,9 +501,9 @@ public final class PetsModule extends Module {
                double var7 = Math.clamp(var5 / 120.0, 0.0, 1.0) * (1.0 - Math.clamp((var5 - this.E.duration) / 220.0, 0.0, 1.0));
                double var9 = Math.clamp(var5 / 220.0, 0.0, 1.0);
                double var11 = 1.0 + 2.70158 * Math.pow(var9 - 1.0, 3.0) + 1.70158 * Math.pow(var9 - 1.0, 2.0);
-               String var13 = uw.n(this.E.title, 220, uw.Type_r.V);
-               String var14 = uw.n(this.E.text, 220, uw.Type_r.n);
-               int var15 = Math.max(90, Math.max(uw.z(var13, uw.Type_r.V), uw.i(var14)) + 24);
+               String var13 = GuiDrawingSupport746.n(this.E.title, 220, GuiDrawingSupport746.Type_r.V);
+               String var14 = GuiDrawingSupport746.n(this.E.text, 220, GuiDrawingSupport746.Type_r.n);
+               int var15 = Math.max(90, Math.max(GuiDrawingSupport746.z(var13, GuiDrawingSupport746.Type_r.V), GuiDrawingSupport746.i(var14)) + 24);
                int var16 = Math.clamp(Math.round(var2.label.x() - var15 / 2.0F), 4, Math.max(4, getMc().method_22683().method_4486() - var15 - 4));
                int var17 = Math.max(4, Math.round(var2.label.y()) - 42);
                var1.method_51448().pushMatrix();
@@ -512,16 +512,16 @@ public final class PetsModule extends Module {
                   var1.method_51448().translate(var2.label.x(), var2.label.y());
                   var1.method_51448().scale((float)var11, (float)var11);
                   var1.method_51448().translate(-var2.label.x(), -var2.label.y());
-                  gu.N(var1, var16, var17, var15, 34.0F, 7.0F, ei.R(-185207568, var7));
+                  GuiDrawingSupport414.N(var1, var16, var17, var15, 34.0F, 7.0F, AwtGeometrySupport329.R(-185207568, var7));
                   int var18 = Math.clamp(Math.round(var2.label.x()), var16 + 10, var16 + var15 - 10);
 
                   for (int var19 = 0; var19 < 6; var19++) {
-                     var1.method_25294(var18 - 5 + var19, var17 + 34 + var19, var18 + 5 - var19, var17 + 35 + var19, ei.R(-185207568, var7));
+                     var1.method_25294(var18 - 5 + var19, var17 + 34 + var19, var18 + 5 - var19, var17 + 35 + var19, AwtGeometrySupport329.R(-185207568, var7));
                   }
 
-                  gu.N(var1, var16 + 8, var17 + 9, 3.0F, 3.0F, 1.0F, ei.R(this.E.color, var7));
-                  uw.D(var1, var13, var16 + 16, var17 + 5, ei.R(-14539990, var7), uw.Type_r.V);
-                  uw.z(var1, var14, var16 + 8, var17 + 19, ei.R(-11381667, var7));
+                  GuiDrawingSupport414.N(var1, var16 + 8, var17 + 9, 3.0F, 3.0F, 1.0F, AwtGeometrySupport329.R(this.E.color, var7));
+                  GuiDrawingSupport746.D(var1, var13, var16 + 16, var17 + 5, AwtGeometrySupport329.R(-14539990, var7), GuiDrawingSupport746.Type_r.V);
+                  GuiDrawingSupport746.z(var1, var14, var16 + 8, var17 + 19, AwtGeometrySupport329.R(-11381667, var7));
                } finally {
                   var1.method_51448().popMatrix();
                }
@@ -531,18 +531,18 @@ public final class PetsModule extends Module {
    }
 
    private final class Type_a {
-      final com.blacklistclient.module.li j;
-      final com.blacklistclient.module.l3 F;
-      final com.blacklistclient.module.l0 C;
-      final com.blacklistclient.module.lo Q;
-      final com.blacklistclient.module.l0 A;
+      final com.blacklistclient.module.ChoiceSetting j;
+      final com.blacklistclient.module.BooleanSetting F;
+      final com.blacklistclient.module.ClientSupport572 C;
+      final com.blacklistclient.module.NumericSetting Q;
+      final com.blacklistclient.module.ClientSupport572 A;
 
       Type_a(String var2, int var3, String... var4) {
-         this.j = PetsModule.this.addSetting(new com.blacklistclient.module.li(var2 + " finish", "Companion surface finish", var4[0], var4));
-         this.F = PetsModule.this.addSetting(new com.blacklistclient.module.l3(var2 + " natural colours", "Use the finish palette", false));
-         this.C = PetsModule.this.addSetting(new com.blacklistclient.module.l0(var2 + " colour", "Main companion color", -1459895));
-         this.Q = PetsModule.this.addSetting(new com.blacklistclient.module.lo(var2 + " glow", "Magic glow strength in percent", var3, 0.0, 100.0, 5.0));
-         this.A = PetsModule.this.addSetting(new com.blacklistclient.module.l0(var2 + " glow colour", "Companion glow color", -1459895));
+         this.j = PetsModule.this.addSetting(new com.blacklistclient.module.ChoiceSetting(var2 + " finish", "Companion surface finish", var4[0], var4));
+         this.F = PetsModule.this.addSetting(new com.blacklistclient.module.BooleanSetting(var2 + " natural colours", "Use the finish palette", false));
+         this.C = PetsModule.this.addSetting(new com.blacklistclient.module.ClientSupport572(var2 + " colour", "Main companion color", -1459895));
+         this.Q = PetsModule.this.addSetting(new com.blacklistclient.module.NumericSetting(var2 + " glow", "Magic glow strength in percent", var3, 0.0, 100.0, 5.0));
+         this.A = PetsModule.this.addSetting(new com.blacklistclient.module.ClientSupport572(var2 + " glow colour", "Companion glow color", -1459895));
          this.j.O(() -> PetsModule.this.c.G(var2) && !PetsModule.this.K.getValue());
          this.F.O(() -> this.j.B());
          this.C.O(() -> this.j.B() && !this.F.getValue());
@@ -564,26 +564,26 @@ public final class PetsModule extends Module {
                default -> -5054483;
             };
          } else {
-            var1 = this.C.getValue().equals(this.C.O()) ? ez.a : this.C.getValue();
+            var1 = this.C.getValue().equals(this.C.O()) ? ClientData346.a : this.C.getValue();
          }
          return switch ((String)this.j.getValue()) {
-            case "Gold" -> ei.W(var1, -12168, 0.4);
-            case "Obsidian" -> ei.W(var1, -15724259, 0.65);
-            case "Crystal" -> ei.W(var1, -1639937, 0.25);
-            case "Silk" -> ei.W(var1, -1122056, 0.18);
+            case "Gold" -> AwtGeometrySupport329.W(var1, -12168, 0.4);
+            case "Obsidian" -> AwtGeometrySupport329.W(var1, -15724259, 0.65);
+            case "Crystal" -> AwtGeometrySupport329.W(var1, -1639937, 0.25);
+            case "Silk" -> AwtGeometrySupport329.W(var1, -1122056, 0.18);
             default -> var1;
          };
       }
 
       int z() {
-         return this.A.getValue().equals(this.A.O()) ? ez.a : this.A.getValue();
+         return this.A.getValue().equals(this.A.O()) ? ClientData346.a : this.A.getValue();
       }
    }
 
    private record Type_d(class_243 point, double birth, double lifetime, double scale) {
    }
 
-   private record Type_o(String title, String text, int color, long duration, wt.s type) {
+   private record Type_o(String title, String text, int color, long duration, GuiDrawingSupport780.s type) {
    }
 
    public record t(
@@ -606,7 +606,7 @@ public final class PetsModule extends Module {
       class_243 shadow,
       double shadowAlpha,
       List<PetsModule.Type_d> sparks,
-      eg.o label
+      VectorGeometrySupport327.o label
    ) {
    }
 }

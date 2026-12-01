@@ -1,12 +1,12 @@
 package com.blacklistclient.module;
 
 import com.google.gson.JsonObject;
-import com.blacklistclient.c3;
-import com.blacklistclient.em;
-import com.blacklistclient.q8;
-import com.blacklistclient.qk;
-import com.blacklistclient.qo;
-import com.blacklistclient.w8;
+import com.blacklistclient.ClientSupport276;
+import com.blacklistclient.ClientSupport333;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.JsonConfigurationSupport624;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.ClientData760;
 import java.util.List;
 import net.minecraft.class_1306;
 import net.minecraft.class_310;
@@ -15,7 +15,7 @@ import net.minecraft.class_746;
 import net.minecraft.class_7833;
 
 public class AnimationsModule extends Module {
-   private final li g = this.addSetting(new li("Swing", "Swing preset", "Module 6", w8.K) {
+   private final ChoiceSetting g = this.addSetting(new ChoiceSetting("Swing", "Swing preset", "Module 6", ClientData760.K) {
       @Override
       public String getDisplayName() {
          return "Mode";
@@ -26,25 +26,25 @@ public class AnimationsModule extends Module {
          super.setValue(AnimationsModule.q(var1));
       }
    });
-   private final l3 j = this.H("Only with aura", "Use swing presets while Kill Aura has a target", false);
-   private final lo I = this.B("Legacy Strength", "Classic preset strength", 20.0, 20.0, 75.0, 0.1);
-   private final lo H = this.B("Swing Strength", "Preset movement strength", 8.0, 1.0, 10.0, 0.1);
-   private final lo Y = this.B("Angle", "Module 2 and Module 4 angle", 100.0, 0.0, 360.0, 1.0);
-   private final lo o = this.B("Turn", "Shift and Break turn", 0.0, -90.0, 90.0, 0.5);
-   private final lo w = this.B("Down Strength", "Additional downward swing movement", 0.0, 0.0, 1.0, 0.05);
-   private final lo p = this.B("Distance", "Preset depth", 0.25, 0.0, 0.8, 0.01);
-   private final l3 s = this.H("Smooth Motion", "Ease swing progress", true);
-   private final lo R = this.B("Smooth Amount", "Blend cubic easing", 0.65, 0.0, 1.0, 0.05);
-   private final lo G = this.B("Motion Curve", "Progress curve exponent", 1.0, 0.45, 2.5, 0.05);
-   private final l3 P = this.H("Item 360", "Continuously rotate held items", false);
-   private final li Z = this.addSetting(new li("Spin Axis", "Continuous spin axis", "X", "X", "Y", "Z"));
-   private final lo h = this.B("Spin Speed", "Continuous spin speed", 3.6, 0.2, 12.0, 0.1);
-   private final l3 J = this.H("Slow", "Override local hand swing duration", false);
-   private final lo T = this.B("Speed", "Swing duration in ticks", 12.0, 1.0, 50.0, 1.0);
-   private final w8.s n = new w8.s();
+   private final BooleanSetting j = this.H("Only with aura", "Use swing presets while Kill Aura has a target", false);
+   private final NumericSetting I = this.B("Legacy Strength", "Classic preset strength", 20.0, 20.0, 75.0, 0.1);
+   private final NumericSetting H = this.B("Swing Strength", "Preset movement strength", 8.0, 1.0, 10.0, 0.1);
+   private final NumericSetting Y = this.B("Angle", "Module 2 and Module 4 angle", 100.0, 0.0, 360.0, 1.0);
+   private final NumericSetting o = this.B("Turn", "Shift and Break turn", 0.0, -90.0, 90.0, 0.5);
+   private final NumericSetting w = this.B("Down Strength", "Additional downward swing movement", 0.0, 0.0, 1.0, 0.05);
+   private final NumericSetting p = this.B("Distance", "Preset depth", 0.25, 0.0, 0.8, 0.01);
+   private final BooleanSetting s = this.H("Smooth Motion", "Ease swing progress", true);
+   private final NumericSetting R = this.B("Smooth Amount", "Blend cubic easing", 0.65, 0.0, 1.0, 0.05);
+   private final NumericSetting G = this.B("Motion Curve", "Progress curve exponent", 1.0, 0.45, 2.5, 0.05);
+   private final BooleanSetting P = this.H("Item 360", "Continuously rotate held items", false);
+   private final ChoiceSetting Z = this.addSetting(new ChoiceSetting("Spin Axis", "Continuous spin axis", "X", "X", "Y", "Z"));
+   private final NumericSetting h = this.B("Spin Speed", "Continuous spin speed", 3.6, 0.2, 12.0, 0.1);
+   private final BooleanSetting J = this.H("Slow", "Override local hand swing duration", false);
+   private final NumericSetting T = this.B("Speed", "Swing duration in ticks", 12.0, 1.0, 50.0, 1.0);
+   private final ClientData760.s n = new ClientData760.s();
    private Object a;
    private Object t;
-   private final c3 A = new c3();
+   private final ClientSupport276 A = new ClientSupport276();
    private static AnimationsModule r;
    public static int C;
    private static final String[] b;
@@ -85,23 +85,23 @@ public class AnimationsModule extends Module {
       this.H("Animate Offhand", "Retained legacy value", false).O(() -> false);
    }
 
-   private lo B(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting B(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
-   private l3 H(String var1, String var2, boolean var3) {
-      return this.addSetting(new l3(var1, var2, var3));
+   private BooleanSetting H(String var1, String var2, boolean var3) {
+      return this.addSetting(new BooleanSetting(var1, var2, var3));
    }
 
    public static AnimationsModule W() {
       return r;
    }
 
-   public List<lb<?>> O$asList() {
+   public List<Setting<?>> O$asList() {
       return List.of(this.g, this.j, this.I, this.H, this.Y, this.o, this.w, this.p, this.s, this.J, this.T);
    }
 
-   public List<lb<?>> T() {
+   public List<Setting<?>> T() {
       return List.of(this.R, this.G, this.P, this.Z, this.h);
    }
 
@@ -161,12 +161,12 @@ public class AnimationsModule extends Module {
    public void b(class_4587 var1, class_1306 var2, float var3) {
       if (this.isEnabled()) {
          this.O$asvoid();
-         w8.m(
+         ClientData760.m(
             var1,
             this.g.getValue(),
             var2 == class_1306.field_6182,
             var3,
-            new w8.v(
+            new ClientData760.v(
                this.I.getValue().floatValue(),
                this.H.getValue().floatValue(),
                this.Y.getValue().floatValue(),
@@ -186,9 +186,9 @@ public class AnimationsModule extends Module {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.P.getValue()) {
             this.O$asvoid();
-            float var2 = (float)Math.toDegrees(this.A.u(qo.x(), this.h.getValue() / 4.0) % (Math.PI * 2));
+            float var2 = (float)Math.toDegrees(this.A.u(ClientSupport628.x(), this.h.getValue() / 4.0) % (Math.PI * 2));
 
-            em.W(var1, switch ((String)this.Z.getValue()) {
+            ClientSupport333.W(var1, switch ((String)this.Z.getValue()) {
                case "Y" -> class_7833.field_40716.rotationDegrees(var2);
                case "Z" -> class_7833.field_40718.rotationDegrees(var2);
                default -> class_7833.field_40714.rotationDegrees(var2);
@@ -200,13 +200,13 @@ public class AnimationsModule extends Module {
    @Override
    public void onEnable() {
       this.y();
-      q8.G("SwingAnimation", "Activated preset {}", this.g.getValue());
+      ClientLog.G("SwingAnimation", "Activated preset {}", this.g.getValue());
    }
 
    @Override
    public void onDisable() {
       this.y();
-      q8.G("SwingAnimation", "Cleared swing cycle and item spin state");
+      ClientLog.G("SwingAnimation", "Cleared swing cycle and item spin state");
    }
 
    private void y() {
@@ -231,7 +231,7 @@ public class AnimationsModule extends Module {
                break;
             }
 
-            qk.F = !(qk.F);
+            JsonConfigurationSupport624.F = !(JsonConfigurationSupport624.F);
          case -1085510111:
             String[] var5 = b;
             if (!var2.equals(var5[11])) {

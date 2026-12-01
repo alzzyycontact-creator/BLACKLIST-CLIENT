@@ -9,13 +9,13 @@ import java.util.List;
 public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
    private final CustomSkyModule r;
    private final SkyShaderModule h;
-   private final y0 E;
-   private final com.blacklistclient.module.li Y;
+   private final JsonConfigurationSupport789 E;
+   private final com.blacklistclient.module.ChoiceSetting Y;
    private static ChooseASkyEffectAndAdjustItsAppearanceModule M;
    private static List<Module> u = List.of();
    private static List<Module> k = List.of();
 
-   public ChooseASkyEffectAndAdjustItsAppearanceModule(final CustomSkyModule var1, final SkyShaderModule var2, final y0 var3) {
+   public ChooseASkyEffectAndAdjustItsAppearanceModule(final CustomSkyModule var1, final SkyShaderModule var2, final JsonConfigurationSupport789 var3) {
       super(var1.getName(), "Choose a sky effect and adjust its appearance", var1.getCategory(), -1);
       this.r = var1;
       this.h = var2;
@@ -23,7 +23,7 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
       ArrayList<java.lang.String> var4 = new ArrayList<>();
       var1.r().e().forEach(var1x -> var4.add("World: " + var1x));
       var2.i().e().forEach(var1x -> var4.add("Shader: " + var1x));
-      this.Y = new com.blacklistclient.module.li(
+      this.Y = new com.blacklistclient.module.ChoiceSetting(
          "Style", "Choose a sky. Classic and shader skies retain their own appearance settings", "World: Nebula", var4.toArray(String[]::new)
       ) {
          public String getValue() {
@@ -57,13 +57,13 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
                ChooseASkyEffectAndAdjustItsAppearanceModule.this.j(var3x);
             }
 
-            q8.G("Sky", "Selected {}; enabled={}", var1x, var2x);
+            ClientLog.G("Sky", "Selected {}; enabled={}", var1x, var2x);
          }
       };
    }
 
-   private static com.blacklistclient.module.lw U(String var0, Module var1) {
-      com.blacklistclient.module.lw var2 = new com.blacklistclient.module.lw(
+   private static com.blacklistclient.module.ClientSupport589 U(String var0, Module var1) {
+      com.blacklistclient.module.ClientSupport589 var2 = new com.blacklistclient.module.ClientSupport589(
          var0,
          "Retains the original sky shortcut. Takes a key or mouse button; for left or right click, click this field again. Escape/Delete clears it",
          var1.getKeyBind()
@@ -92,11 +92,11 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
       }
    }
 
-   public com.blacklistclient.module.li s() {
+   public com.blacklistclient.module.ChoiceSetting s() {
       return this.Y;
    }
 
-   public List<com.blacklistclient.module.lb<?>> B() {
+   public List<com.blacklistclient.module.Setting<?>> B() {
       return List.of(U("Classic sky keybind", this.r), U("BlackList sky keybind", this.h));
    }
 
@@ -104,9 +104,9 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
       return this.d().equals("World") ? this.r : this.h;
    }
 
-   public List<com.blacklistclient.module.lb<?>> i() {
+   public List<com.blacklistclient.module.Setting<?>> i() {
       Module var1 = this.d().equals("World") ? this.r : this.h;
-      com.blacklistclient.module.li var2 = var1 == this.r ? this.r.r() : this.h.i();
+      com.blacklistclient.module.ChoiceSetting var2 = var1 == this.r ? this.r.r() : this.h.i();
       return var1.getSettings().stream().filter(var1x -> var1x != var2).toList();
    }
 
@@ -121,7 +121,7 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
    }
 
    @Override
-   public List<com.blacklistclient.module.lb<?>> getSettings() {
+   public List<com.blacklistclient.module.Setting<?>> getSettings() {
       ArrayList var1 = new ArrayList<>(this.r.getSettings());
       var1.addAll(this.h.getSettings());
       return var1;
@@ -168,7 +168,7 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
       this.h.disable();
    }
 
-   public static List<Module> C(List<Module> var0, y0 var1) {
+   public static List<Module> C(List<Module> var0, JsonConfigurationSupport789 var1) {
       if (M != null && M.E == var1 && u.equals(var0)) {
          return k;
       }
@@ -209,7 +209,7 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
       }
    }
 
-   public static Module z(Module var0, List<Module> var1, y0 var2) {
+   public static Module z(Module var0, List<Module> var1, JsonConfigurationSupport789 var2) {
       return !(var0 instanceof CustomSkyModule) && !(var0 instanceof SkyShaderModule)
          ? var0
          : C(var1, var2).stream().filter(var0x -> var0x instanceof ChooseASkyEffectAndAdjustItsAppearanceModule).findFirst().orElse(var0);

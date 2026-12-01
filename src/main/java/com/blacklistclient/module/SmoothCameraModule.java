@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
-import com.blacklistclient.wp;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Locale;
 import net.minecraft.class_1309;
 import net.minecraft.class_243;
@@ -11,13 +11,13 @@ import net.minecraft.class_5498;
 
 public final class SmoothCameraModule extends Module {
    private static SmoothCameraModule t;
-   private final li U = this.addSetting(new li("Mode", "How the camera follows movement", "Default", "Default", "Smooth"));
-   private final l3 O = this.addSetting(new l3("Enable First POV", "Also smooth camera movement in first person", false));
-   private final l3 b = this.addSetting(new l3("Reset On Perspective", "Reset smoothing when switching perspective", true));
-   private final lo w = this.i("Horizontal Factor", "Higher values add more horizontal lag", 0.9);
-   private final lo P = this.i("Vertical Factor", "Higher values add more vertical lag", 0.93);
-   private final lo G = this.addSetting(new lo("Smooth Horizontal Speed", "Horizontal follow speed in blocks per second", 2.2, 0.1, 10.0, 0.1));
-   private final lo C = this.addSetting(new lo("Smooth Vertical Speed", "Higher values make vertical movement catch up faster", 1.4, 0.1, 10.0, 0.1));
+   private final ChoiceSetting U = this.addSetting(new ChoiceSetting("Mode", "How the camera follows movement", "Default", "Default", "Smooth"));
+   private final BooleanSetting O = this.addSetting(new BooleanSetting("Enable First POV", "Also smooth camera movement in first person", false));
+   private final BooleanSetting b = this.addSetting(new BooleanSetting("Reset On Perspective", "Reset smoothing when switching perspective", true));
+   private final NumericSetting w = this.i("Horizontal Factor", "Higher values add more horizontal lag", 0.9);
+   private final NumericSetting P = this.i("Vertical Factor", "Higher values add more vertical lag", 0.93);
+   private final NumericSetting G = this.addSetting(new NumericSetting("Smooth Horizontal Speed", "Horizontal follow speed in blocks per second", 2.2, 0.1, 10.0, 0.1));
+   private final NumericSetting C = this.addSetting(new NumericSetting("Smooth Vertical Speed", "Higher values make vertical movement catch up faster", 1.4, 0.1, 10.0, 0.1));
    private final SmoothCameraModule.o D = new SmoothCameraModule.o();
    private Object a;
    private Object Q;
@@ -33,7 +33,7 @@ public final class SmoothCameraModule extends Module {
       this.G.O(() -> this.U.G("Smooth"));
       this.C.O(() -> this.U.G("Smooth"));
 
-      for (lb var2 : this.getSettings()) {
+      for (Setting var2 : this.getSettings()) {
          var2.a(var1 -> this.Y());
       }
    }
@@ -42,21 +42,21 @@ public final class SmoothCameraModule extends Module {
       return t;
    }
 
-   public static boolean l(wp.z var0) {
-      return var0 == wp.z.D
-         || var0 == wp.z.L
-         || var0 == wp.z.v
-         || var0 == wp.z.r
-         || var0 == wp.z.J
-         || var0 == wp.z.m
-         || var0 == wp.z.h
-         || var0 == wp.z.V
-         || var0 == wp.z.g
-         || var0 == wp.z.u;
+   public static boolean l(VectorGeometrySupport776.z var0) {
+      return var0 == VectorGeometrySupport776.z.D
+         || var0 == VectorGeometrySupport776.z.L
+         || var0 == VectorGeometrySupport776.z.v
+         || var0 == VectorGeometrySupport776.z.r
+         || var0 == VectorGeometrySupport776.z.J
+         || var0 == VectorGeometrySupport776.z.m
+         || var0 == VectorGeometrySupport776.z.h
+         || var0 == VectorGeometrySupport776.z.V
+         || var0 == VectorGeometrySupport776.z.g
+         || var0 == VectorGeometrySupport776.z.u;
    }
 
-   private lo i(String var1, String var2, double var3) {
-      return this.addSetting(new lo(var1, var2, var3, 0.0, 1.0, 0.01) {
+   private NumericSetting i(String var1, String var2, double var3) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, 0.0, 1.0, 0.01) {
          @Override
          public String getValueAsString() {
             return String.format(Locale.ROOT, "%.2f", this.getValue());
@@ -78,7 +78,7 @@ public final class SmoothCameraModule extends Module {
          && var1.method_19331() != null
          && !(var1.method_19331() instanceof class_1309 var4 && var4.method_6113())
          && !mc.field_1773.method_35765()
-         && l(wp.o$aswp_z())
+         && l(VectorGeometrySupport776.o$aswp_z())
          && (!var3.field_1690.method_31044().method_31034() || this.O.getValue())) {
          long var10 = System.nanoTime();
          class_5498 var6 = var3.field_1690.method_31044();
@@ -117,7 +117,7 @@ public final class SmoothCameraModule extends Module {
    @Override
    public void onEnable() {
       this.Y();
-      q8.v("SmoothCamera", "Position smoothing enabled; mode={}, first POV={}", this.U.getValue(), this.O.getValue());
+      ClientLog.v("SmoothCamera", "Position smoothing enabled; mode={}, first POV={}", this.U.getValue(), this.O.getValue());
    }
 
    @Override

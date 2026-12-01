@@ -1,11 +1,11 @@
 package com.blacklistclient.module;
 
 import com.google.gson.JsonObject;
-import com.blacklistclient.cr;
-import com.blacklistclient.el;
-import com.blacklistclient.j;
-import com.blacklistclient.q8;
-import com.blacklistclient.wp;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.ClientSupport332;
+import com.blacklistclient.VectorGeometrySupport480;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -18,20 +18,20 @@ import net.minecraft.class_239.class_240;
 
 public final class AutoClickerModule extends Module {
    private static AutoClickerModule b;
-   private final li t = this.addSetting(new li("Activation", "Hold each attack/use bind, or click while the module is enabled", "Hold", "Hold", "Automatic"));
-   private final l3 n = this.addSetting(new l3("Left Click", "Repeat attacks", true));
-   private final l3 Y = this.addSetting(new l3("Right Click", "Repeat item use and placement", false));
-   private final lo d = this.addSetting(new lo("CPS", "Maximum left clicks per second", 10.0, 1.0, 20.0, 1.0));
-   private final lo e = this.addSetting(new lo("Right CPS", "Maximum right clicks per second", 10.0, 1.0, 20.0, 1.0));
-   private final l3 I = this.addSetting(new l3("Randomize CPS", "Choose a rate within each button's range after a click", false));
-   private final lo L = this.addSetting(new lo("Min CPS", "Minimum left rate, capped by CPS", 8.0, 1.0, 20.0, 1.0));
-   private final lo A = this.addSetting(new lo("Min Right CPS", "Minimum right rate, capped by Right CPS", 8.0, 1.0, 20.0, 1.0));
-   private final l3 D = this.addSetting(new l3("Only Weapon", "Only click while holding a weapon", false));
-   private final l3 R = this.addSetting(new l3("Wait Cooldown", "Wait for a fully charged attack", false));
-   private final l3 T = this.addSetting(new l3("Only Entities", "Left clicks require an entity under your actual aim", false));
-   private final l3 G = this.addSetting(new l3("Break Blocks", "Keep native continuous mining while aiming at blocks", true));
-   private final el s = new el();
-   private final el u = new el();
+   private final ChoiceSetting t = this.addSetting(new ChoiceSetting("Activation", "Hold each attack/use bind, or click while the module is enabled", "Hold", "Hold", "Automatic"));
+   private final BooleanSetting n = this.addSetting(new BooleanSetting("Left Click", "Repeat attacks", true));
+   private final BooleanSetting Y = this.addSetting(new BooleanSetting("Right Click", "Repeat item use and placement", false));
+   private final NumericSetting d = this.addSetting(new NumericSetting("CPS", "Maximum left clicks per second", 10.0, 1.0, 20.0, 1.0));
+   private final NumericSetting e = this.addSetting(new NumericSetting("Right CPS", "Maximum right clicks per second", 10.0, 1.0, 20.0, 1.0));
+   private final BooleanSetting I = this.addSetting(new BooleanSetting("Randomize CPS", "Choose a rate within each button's range after a click", false));
+   private final NumericSetting L = this.addSetting(new NumericSetting("Min CPS", "Minimum left rate, capped by CPS", 8.0, 1.0, 20.0, 1.0));
+   private final NumericSetting A = this.addSetting(new NumericSetting("Min Right CPS", "Minimum right rate, capped by Right CPS", 8.0, 1.0, 20.0, 1.0));
+   private final BooleanSetting D = this.addSetting(new BooleanSetting("Only Weapon", "Only click while holding a weapon", false));
+   private final BooleanSetting R = this.addSetting(new BooleanSetting("Wait Cooldown", "Wait for a fully charged attack", false));
+   private final BooleanSetting T = this.addSetting(new BooleanSetting("Only Entities", "Left clicks require an entity under your actual aim", false));
+   private final BooleanSetting G = this.addSetting(new BooleanSetting("Break Blocks", "Keep native continuous mining while aiming at blocks", true));
+   private final ClientSupport332 s = new ClientSupport332();
+   private final ClientSupport332 u = new ClientSupport332();
    private boolean k;
    private boolean a;
    private String U = "Waiting for input";
@@ -50,7 +50,7 @@ public final class AutoClickerModule extends Module {
       this.T.O(this.n::getValue);
       this.G.O(() -> this.n.getValue() && !this.T.getValue());
 
-      for (lb var2 : this.getSettings()) {
+      for (Setting var2 : this.getSettings()) {
          var2.a(var1 -> this.G$asvoid());
       }
    }
@@ -71,19 +71,19 @@ public final class AutoClickerModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 
-   public List<lb<?>> O() {
+   public List<Setting<?>> O() {
       return List.of(this.t, this.n, this.Y, this.D);
    }
 
-   public List<lb<?>> v() {
+   public List<Setting<?>> v() {
       return List.of(this.d, this.e, this.I, this.L, this.A, this.R);
    }
 
-   public List<lb<?>> L() {
+   public List<Setting<?>> L() {
       return List.of(this.T, this.G);
    }
 
@@ -116,13 +116,13 @@ public final class AutoClickerModule extends Module {
    }
 
    private boolean s$asboolean() {
-      return j.F("Aura") || wp.o$aswp_z() != wp.z.D;
+      return VectorGeometrySupport480.F("Aura") || VectorGeometrySupport776.o$aswp_z() != VectorGeometrySupport776.z.D;
    }
 
    private boolean q(boolean var1) {
       return (var1 ? this.h() : this.X())
          && this.C(var1)
-         && cr.f()
+         && BooleanControlSupport299.f()
          && !this.s$asboolean()
          && !mc.field_1724.method_6115()
          && !mc.field_1724.method_3144()
@@ -130,13 +130,13 @@ public final class AutoClickerModule extends Module {
    }
 
    public boolean D() {
-      return !this.isEnabled() ? false : this.h() && this.t.G("Automatic") && !this.s$asboolean() && cr.f() && mc.field_1724.method_6115();
+      return !this.isEnabled() ? false : this.h() && this.t.G("Automatic") && !this.s$asboolean() && BooleanControlSupport299.f() && mc.field_1724.method_6115();
    }
 
    @Override
    public void onTick() {
       if (this.Q()) {
-         int var10000 = ((cr.f()) ? 1 : 0);
+         int var10000 = ((BooleanControlSupport299.f()) ? 1 : 0);
          boolean var9 = false;
          byte var8 = (byte)var10000;
          var10000 = Integer.signum(var8);
@@ -172,7 +172,7 @@ public final class AutoClickerModule extends Module {
                label50:
                if (var5 instanceof class_3966 var6) {
                   if (this.R.getValue()) {
-                     int var20 = ((cr.A()) ? 1 : 0);
+                     int var20 = ((BooleanControlSupport299.A()) ? 1 : 0);
                      boolean var15 = false;
                      byte var14 = (byte)var20;
                      var20 = Integer.signum(var14);
@@ -183,7 +183,7 @@ public final class AutoClickerModule extends Module {
                   }
 
                   class_1297 var7 = var6.method_17782();
-                  cr.U(
+                  BooleanControlSupport299.U(
                      this,
                      var7,
                      mc.field_1724.method_55755(),
@@ -195,10 +195,10 @@ public final class AutoClickerModule extends Module {
                   );
                   var4 = 1;
                } else if (var5.method_17783() == class_240.field_1333 && !this.T.getValue()) {
-                  cr.y(this, () -> this.Q(() -> {
+                  BooleanControlSupport299.y(this, () -> this.Q(() -> {
                      mc.method_1536();
                      this.U(false);
-                  }), () -> this.q(false) && !this.T.getValue() && this.G$asclass_239().method_17783() == class_240.field_1333 && (!this.R.getValue() || cr.A()));
+                  }), () -> this.q(false) && !this.T.getValue() && this.G$asclass_239().method_17783() == class_240.field_1333 && (!this.R.getValue() || BooleanControlSupport299.A()));
                   var4 = 1;
                }
             }
@@ -216,7 +216,7 @@ public final class AutoClickerModule extends Module {
    }
 
    private void b() {
-      cr.y(this, () -> this.Q(() -> {
+      BooleanControlSupport299.y(this, () -> this.Q(() -> {
          mc.method_1583();
          this.U(true);
       }), () -> this.q(true));
@@ -269,14 +269,14 @@ public final class AutoClickerModule extends Module {
       this.U = var1 ? "Using" : "Clicking";
       if (var2 - this.B >= 1000000000L) {
          this.B = var2;
-         q8.v("AutoClicker", "Native clicks: left={}, right={}; activation={}", this.C, this.z, this.t.getValue());
+         ClientLog.v("AutoClicker", "Native clicks: left={}, right={}; activation={}", this.C, this.z, this.t.getValue());
       }
    }
 
    private void G$asvoid() {
       this.s.B();
       this.u.B();
-      cr.p(this);
+      BooleanControlSupport299.p(this);
    }
 
    @Override
@@ -286,7 +286,7 @@ public final class AutoClickerModule extends Module {
       this.B = 0L;
       this.a = false;
       this.U = "Waiting for input";
-      q8.v(
+      ClientLog.v(
          "AutoClicker",
          "Enabled: activation={}, left={} CPS, right={} CPS, cooldown={}",
          this.t.getValue(),
@@ -300,7 +300,7 @@ public final class AutoClickerModule extends Module {
    public void onDisable() {
       this.G$asvoid();
       this.U = "Waiting for input";
-      q8.v("AutoClicker", "Released pending clicks and button timers");
+      ClientLog.v("AutoClicker", "Released pending clicks and button timers");
    }
 
    @Override

@@ -1,4 +1,4 @@
-import com.blacklistclient.fx;
+import com.blacklistclient.BuilderTraversalLayout;
 import java.util.HashSet;
 
 /** Regression coverage for the recovered builder's strip/layer traversal. */
@@ -8,17 +8,17 @@ public final class BuilderLayoutSmoke {
    }
 
    public static void main(String[] args) {
-      for (fx.o bounds : new fx.o[]{new fx.o(-3, 2, -6, 5, 8, 2), new fx.o(-3, 2, -6, 1, 8, 8)}) {
+      for (BuilderTraversalLayout.o bounds : new BuilderTraversalLayout.o[]{new BuilderTraversalLayout.o(-3, 2, -6, 5, 8, 2), new BuilderTraversalLayout.o(-3, 2, -6, 1, 8, 8)}) {
          for (int anchorX : new int[]{bounds.minX(), bounds.maxX()}) {
             for (int anchorZ : new int[]{bounds.minZ(), bounds.maxZ()}) {
                for (int thickness : new int[]{1, 2, 3, 4}) {
-                  fx layout = new fx(bounds, 3, thickness, anchorX, anchorZ);
+                  BuilderTraversalLayout layout = new BuilderTraversalLayout(bounds, 3, thickness, anchorX, anchorZ);
                   require(layout.X().equals(bounds), "Public bounds accessor retained");
                   require(layout.r() == 3, "Layer count");
                   require(layout.J(9) == -1 && layout.J(1) == -1, "Outside vertical bounds");
                   var visited = new HashSet<Long>();
                   for (int layer = 0; layer < layout.r(); layer++) {
-                     fx.i band = layout.V(layer);
+                     BuilderTraversalLayout.i band = layout.V(layer);
                      require(band.height() >= 1 && band.height() <= 3, "Band height");
                      for (int y = band.bottom(); y <= band.top(); y++) {
                         require(layout.J(y) == layer, "Layer inverse");
@@ -41,8 +41,8 @@ public final class BuilderLayoutSmoke {
             }
          }
       }
-      require(fx.C("1, -2, 3")[1] == -2, "Coordinate parser");
-      require(fx.C("bad") == null, "Invalid coordinates accepted");
+      require(BuilderTraversalLayout.C("1, -2, 3")[1] == -2, "Coordinate parser");
+      require(BuilderTraversalLayout.C("bad") == null, "Invalid coordinates accepted");
       System.out.println("PASS: builder layout compiles and covers both axes, corners, strips and layers");
    }
 }

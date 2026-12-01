@@ -1,12 +1,12 @@
 package com.blacklistclient.module;
 
-import com.blacklist.obf.q4031f93fe72647cb.q2d3674fef42ad81e;
-import com.blacklist.obf.q4031f93fe72647cb.qe437be3a37000935;
-import com.blacklistclient.ff;
-import com.blacklistclient.hq;
-import com.blacklistclient.q8;
-import com.blacklistclient.s5;
-import com.blacklistclient.wp;
+import com.blacklist.obf.q4031f93fe72647cb.WorldRendererAccessor032;
+import com.blacklist.obf.q4031f93fe72647cb.ClientNetworkHandlerAccessor174;
+import com.blacklistclient.MinecraftClientSupport364;
+import com.blacklistclient.VectorGeometrySupport436;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.ClientSupport647;
+import com.blacklistclient.VectorGeometrySupport776;
 import java.util.Locale;
 import java.util.Set;
 import net.minecraft.class_10185;
@@ -19,27 +19,27 @@ import net.minecraft.class_638;
 import net.minecraft.class_746;
 
 public class FreecamModule extends Module {
-   private final lo M = this.addSetting(new lo("Speed", "Detached camera speed", 1.0, 0.1, 50.0, 0.1));
-   private final lo Y = this.addSetting(new lo("Vertical", "Vertical speed multiplier", 1.0, 0.2, 5.0, 0.05) {
+   private final NumericSetting M = this.addSetting(new NumericSetting("Speed", "Detached camera speed", 1.0, 0.1, 50.0, 0.1));
+   private final NumericSetting Y = this.addSetting(new NumericSetting("Vertical", "Vertical speed multiplier", 1.0, 0.2, 5.0, 0.05) {
       @Override
       public String getValueAsString() {
          return String.format(Locale.ROOT, "%.2f", this.getValue());
       }
    });
-   private final l3 E = this.addSetting(new l3("Smooth", "Use smooth half-speed camera travel", true));
-   private final l3 v = this.addSetting(new l3("Body", "Show your body from the detached camera", true));
-   private final l3 J = this.addSetting(new l3("Hands", "Show first-person hands while detached", true));
-   private final l3 y = this.addSetting(new l3("Keys Move Body", "Also steer your body with movement keys", false));
-   private final l3 S = this.addSetting(new l3("Keep Walking", "Carry movement held when Freecam starts", true));
-   private final l3 k = this.addSetting(new l3("Scroll Speed", "Adjust camera speed with the mouse wheel", true));
-   private final l3 A = this.addSetting(new l3("Reset Scroll Speed", "Keep wheel changes temporary until Freecam ends", true));
-   private final lo F = this.addSetting(new lo("Chunks", "Client chunk-view radius, within server-provided terrain", 12.0, 2.0, 32.0, 1.0));
-   private final li Q = this.addSetting(new li("Activation", "Toggle the module key or keep it held to use Freecam", "Toggle", "Toggle", "Hold"));
-   private final hq l = new hq();
+   private final BooleanSetting E = this.addSetting(new BooleanSetting("Smooth", "Use smooth half-speed camera travel", true));
+   private final BooleanSetting v = this.addSetting(new BooleanSetting("Body", "Show your body from the detached camera", true));
+   private final BooleanSetting J = this.addSetting(new BooleanSetting("Hands", "Show first-person hands while detached", true));
+   private final BooleanSetting y = this.addSetting(new BooleanSetting("Keys Move Body", "Also steer your body with movement keys", false));
+   private final BooleanSetting S = this.addSetting(new BooleanSetting("Keep Walking", "Carry movement held when Freecam starts", true));
+   private final BooleanSetting k = this.addSetting(new BooleanSetting("Scroll Speed", "Adjust camera speed with the mouse wheel", true));
+   private final BooleanSetting A = this.addSetting(new BooleanSetting("Reset Scroll Speed", "Keep wheel changes temporary until Freecam ends", true));
+   private final NumericSetting F = this.addSetting(new NumericSetting("Chunks", "Client chunk-view radius, within server-provided terrain", 12.0, 2.0, 32.0, 1.0));
+   private final ChoiceSetting Q = this.addSetting(new ChoiceSetting("Activation", "Toggle the module key or keep it held to use Freecam", "Toggle", "Toggle", "Hold"));
+   private final VectorGeometrySupport436 l = new VectorGeometrySupport436();
    private static FreecamModule Z;
    private class_746 a;
    private class_638 G;
-   private hq.c b;
+   private VectorGeometrySupport436.c b;
    private boolean P;
    private boolean O;
    private boolean x;
@@ -51,8 +51,8 @@ public class FreecamModule extends Module {
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.Y);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.Y);
    }
 
    public FreecamModule() {
@@ -78,7 +78,7 @@ public class FreecamModule extends Module {
 
    public void k(double var1) {
       this.L = Math.clamp(var1, 1.0, 40.0);
-      q8.G("Freecam", "Guided camera speed {} blocks/s; Speed setting stays {}", this.L, this.M.getValue());
+      ClientLog.G("Freecam", "Guided camera speed {} blocks/s; Speed setting stays {}", this.L, this.M.getValue());
    }
 
    public void k() {
@@ -90,7 +90,7 @@ public class FreecamModule extends Module {
    }
 
    private boolean a() {
-      return s5.m(getMc().method_22683().method_4490(), this.getKeyBind());
+      return ClientSupport647.m(getMc().method_22683().method_4490(), this.getKeyBind());
    }
 
    public boolean I$asboolean() {
@@ -161,13 +161,13 @@ public class FreecamModule extends Module {
       class_310 var1 = getMc();
       this.a = var1.field_1724;
       this.G = var1.field_1687;
-      boolean var2 = ff.C();
-      wp.S(wp.z.w);
-      this.l.g(var2 ? c() : hq.X(c(), this.a.field_3913.field_54155), this.x(), this.S.getValue());
+      boolean var2 = MinecraftClientSupport364.C();
+      VectorGeometrySupport776.S(VectorGeometrySupport776.z.w);
+      this.l.g(var2 ? c() : VectorGeometrySupport436.X(c(), this.a.field_3913.field_54155), this.x(), this.S.getValue());
       this.O(true, var2);
       this.z$asvoid();
       this.W();
-      q8.G(
+      ClientLog.G(
          "Freecam",
          "Detached camera acquired; activation={}, speed={}, smooth={}, carry={}, body keys={}",
          this.Q.getValue(),
@@ -176,7 +176,7 @@ public class FreecamModule extends Module {
          this.S.getValue(),
          this.y.getValue()
       );
-      q8.v("Freecam", "Terrain visibility starts from loaded columns in view, including across unloaded camera chunks");
+      ClientLog.v("Freecam", "Terrain visibility starts from loaded columns in view, including across unloaded camera chunks");
    }
 
    @Override
@@ -205,12 +205,12 @@ public class FreecamModule extends Module {
          this.G = null;
          this.b = null;
          this.l.W();
-         wp.k(wp.z.w);
+         VectorGeometrySupport776.k(VectorGeometrySupport776.z.w);
          if (var1.field_1687 != null) {
-            ((q2d3674fef42ad81e)var1.field_1769).blacklistOcclusionGraph().method_52817();
+            ((WorldRendererAccessor032)var1.field_1769).blacklistOcclusionGraph().method_52817();
          }
 
-         q8.G("Freecam", "Released camera, body input and chunk view");
+         ClientLog.G("Freecam", "Released camera, body input and chunk view");
       }
    }
 
@@ -218,7 +218,7 @@ public class FreecamModule extends Module {
    public void onTick() {
       H();
       if (this.isRuntimeActive()) {
-         wp.S(wp.z.w);
+         VectorGeometrySupport776.S(VectorGeometrySupport776.z.w);
          this.O(false, false);
          this.z$asvoid();
          double var3;
@@ -226,9 +226,9 @@ public class FreecamModule extends Module {
          boolean var2 = false;
          int var1 = var10000;
          if ((-Integer.signum(var1) >>> 31 ^ 1) == 0) {
-            wp.A(this.L / 20.0, 1.0, false);
+            VectorGeometrySupport776.A(this.L / 20.0, 1.0, false);
          } else {
-            wp.A(this.l.U(this.M.getValue(), this.A.getValue()), this.Y.getValue(), this.E.getValue());
+            VectorGeometrySupport776.A(this.l.U(this.M.getValue(), this.A.getValue()), this.Y.getValue(), this.E.getValue());
          }
 
          this.W();
@@ -236,7 +236,7 @@ public class FreecamModule extends Module {
    }
 
    public static boolean r() {
-      return Z != null && Z.isEnabled() ? wp.d() : false;
+      return Z != null && Z.isEnabled() ? VectorGeometrySupport776.d() : false;
    }
 
    public static boolean z$asboolean() {
@@ -286,7 +286,7 @@ public class FreecamModule extends Module {
          int var4 = !var2 && Float.isNaN(var3) ? 0 : 1;
          this.l
             .Q(
-               var4 != 0 ? c() : hq.X(c(), this.a.field_3913.field_54155),
+               var4 != 0 ? c() : VectorGeometrySupport436.X(c(), this.a.field_3913.field_54155),
                this.S.getValue(),
                this.y.getValue(),
                this.x(),
@@ -318,33 +318,33 @@ public class FreecamModule extends Module {
    private void W() {
       if (this.G != null && this.a != null) {
          class_1923 var1 = this.a.method_31476();
-         hq.c var2 = hq.B(wp.W(1.0F), var1.field_9181, var1.field_9180, this.F.getValue().intValue(), this.I$asint());
+         VectorGeometrySupport436.c var2 = VectorGeometrySupport436.B(VectorGeometrySupport776.W(1.0F), var1.field_9181, var1.field_9180, this.F.getValue().intValue(), this.I$asint());
          class_631 var3 = this.G.method_2935();
          var3.method_20317(var2.x(), var2.z());
          var3.method_20180(var2.radius());
          if (!var2.equals(this.b)) {
-            ((q2d3674fef42ad81e)getMc().field_1769).blacklistOcclusionGraph().method_52817();
+            ((WorldRendererAccessor032)getMc().field_1769).blacklistOcclusionGraph().method_52817();
             this.b = var2;
          }
       }
    }
 
    private int I$asint() {
-      return this.a == null ? getMc().field_1690.method_38521() : ((qe437be3a37000935)this.a.field_3944).blacklistServerChunkRadius();
+      return this.a == null ? getMc().field_1690.method_38521() : ((ClientNetworkHandlerAccessor174)this.a.field_3944).blacklistServerChunkRadius();
    }
 
    public static boolean f(double var0) {
       if (Z != null && Z.isEnabled()) {
          FreecamModule var2 = Z;
          class_310 var3 = class_310.method_1551();
-         if (var2 == null || !wp.d() || !var2.k.getValue() && var2.L <= 0.0 || var3.field_1755 != null || var3.method_18506() != null || !var3.method_1569()) {
+         if (var2 == null || !VectorGeometrySupport776.d() || !var2.k.getValue() && var2.L <= 0.0 || var3.field_1755 != null || var3.method_18506() != null || !var3.method_1569()) {
             return false;
          }
 
          if (var2.L > 0.0) {
             if (Double.isFinite(var0) && var0 != 0.0) {
-               var2.L = hq.W(var2.L, var0);
-               q8.v("Freecam", "Wheel guided camera speed={} blocks/s", var2.L);
+               var2.L = VectorGeometrySupport436.W(var2.L, var0);
+               ClientLog.v("Freecam", "Wheel guided camera speed={} blocks/s", var2.L);
                return true;
             } else {
                return false;
@@ -358,7 +358,7 @@ public class FreecamModule extends Module {
                var2.M.q(var2.M.getValue() * (var0 > 0.0 ? 1.2 : 0.8333333333333334));
             }
 
-            q8.v("Freecam", "Wheel camera speed={}", var2.l.U(var2.M.getValue(), var2.A.getValue()));
+            ClientLog.v("Freecam", "Wheel camera speed={}", var2.l.U(var2.M.getValue(), var2.A.getValue()));
             return true;
          }
       } else {

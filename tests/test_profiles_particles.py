@@ -15,13 +15,13 @@ class OriginalSystemsTests(unittest.TestCase):
         self.assertIn('"Clean", "Clean", "Energy", "Spark", "Petal", "Heavy", "Cash", "Bloom"', hit)
         for extra in ('isBrandPreset', 'BL Emblem', 'BlackList on top'):
             self.assertNotIn(extra, hit)
-        atlas = (JAVA / 'ti.java').read_text()
+        atlas = (JAVA / 'ParticleSpawnParameters.java').read_text()
         for filename in ('effects.png', 'hitfx.png', 'bloom.png'):
             self.assertIn(filename, atlas)
         for filename in ('blacklist-wordmark.png', 'blacklist-emblem.png', 'blacklist-on-top.png'):
             self.assertFalse((ASSETS / 'textures/particles' / filename).exists())
             self.assertNotIn(filename, atlas)
-        self.assertIn('double var21 = 1.0;', (JAVA / 'f1.java').read_text())
+        self.assertIn('double var21 = 1.0;', (JAVA / 'WorldEffectRenderer.java').read_text())
         self.assertNotIn('prepareOffline', (JAVA / 'account/ClientAccountState.java').read_text())
 
     def test_non_brand_original_assets_remain_byte_identical(self):

@@ -1,15 +1,15 @@
 package com.blacklistclient.module;
 
 import com.google.gson.JsonObject;
-import com.blacklistclient.b5;
-import com.blacklistclient.cv;
-import com.blacklistclient.ez;
-import com.blacklistclient.f6;
-import com.blacklistclient.i_;
-import com.blacklistclient.k;
-import com.blacklistclient.q8;
-import com.blacklistclient.tj;
-import com.blacklistclient.wi;
+import com.blacklistclient.GuiDrawingSupport247;
+import com.blacklistclient.ClientData303;
+import com.blacklistclient.ClientData346;
+import com.blacklistclient.CrosshairRasterizer;
+import com.blacklistclient.ClientSupport454;
+import com.blacklistclient.GuiDrawingSupport518;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.BooleanControlSupport696;
+import com.blacklistclient.BinaryBufferSupport771;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -25,8 +25,8 @@ public final class CustomCrosshairModule extends Module {
       "6-7", "BlackList Text", "67", "BlackList Text", "Custom Image", "BlackList Image", "Tung Tung", "BlackList Image"
    );
    private static CustomCrosshairModule Y;
-   private final li X = this.addSetting(
-      new li("Style", "Crosshair geometry", "BlackList", Stream.concat(f6.Y.stream(), Stream.of("BlackList Image")).toArray(String[]::new)) {
+   private final ChoiceSetting X = this.addSetting(
+      new ChoiceSetting("Style", "Crosshair geometry", "BlackList", Stream.concat(CrosshairRasterizer.Y.stream(), Stream.of("BlackList Image")).toArray(String[]::new)) {
          @Override
          public boolean acceptsValue(String var1) {
             return CustomCrosshairModule.V.containsKey(var1) || super.acceptsValue(var1);
@@ -38,25 +38,25 @@ public final class CustomCrosshairModule extends Module {
          }
       }
    );
-   private final aj S = this.addSetting(new aj("Drawing", "Cells of the drawn crosshair", i_.y.q()));
-   private final lo f = this.addSetting(new lo("Size", "Shape radius; half the image width", 7.0, 2.0, 24.0, 1.0));
-   private final lo x = this.addSetting(new lo("Thickness", "Line width", 1.0, 1.0, 5.0, 1.0));
-   private final l3 m = this.addSetting(new l3("Theme Color", "Follow the interface accent color", true));
-   private final l0 b = this.addSetting(new l0("Color", "Crosshair color and opacity", -16737281));
-   private final l3 C = this.addSetting(new l3("Outline", "Thin dark contour for bright and dark scenery", false));
-   private final l3 I = this.addSetting(new l3("Spin", "Continuously rotate the crosshair", true));
-   private final lo E = this.addSetting(new lo("Spin Speed", "Degrees per second", 180.0, 30.0, 720.0, 15.0));
-   private final l3 d = this.addSetting(new l3("Click Spin", "Turn a quarter on each left click", false));
-   private final lo p = this.addSetting(new lo("Click Spin Time", "Milliseconds per quarter turn", 350.0, 100.0, 1000.0, 25.0));
+   private final ClientSupport562 S = this.addSetting(new ClientSupport562("Drawing", "Cells of the drawn crosshair", ClientSupport454.y.q()));
+   private final NumericSetting f = this.addSetting(new NumericSetting("Size", "Shape radius; half the image width", 7.0, 2.0, 24.0, 1.0));
+   private final NumericSetting x = this.addSetting(new NumericSetting("Thickness", "Line width", 1.0, 1.0, 5.0, 1.0));
+   private final BooleanSetting m = this.addSetting(new BooleanSetting("Theme Color", "Follow the interface accent color", true));
+   private final ClientSupport572 b = this.addSetting(new ClientSupport572("Color", "Crosshair color and opacity", -16737281));
+   private final BooleanSetting C = this.addSetting(new BooleanSetting("Outline", "Thin dark contour for bright and dark scenery", false));
+   private final BooleanSetting I = this.addSetting(new BooleanSetting("Spin", "Continuously rotate the crosshair", true));
+   private final NumericSetting E = this.addSetting(new NumericSetting("Spin Speed", "Degrees per second", 180.0, 30.0, 720.0, 15.0));
+   private final BooleanSetting d = this.addSetting(new BooleanSetting("Click Spin", "Turn a quarter on each left click", false));
+   private final NumericSetting p = this.addSetting(new NumericSetting("Click Spin Time", "Milliseconds per quarter turn", 350.0, 100.0, 1000.0, 25.0));
    private double G;
    private long P;
    private double i;
    private double t;
    private double F;
    private long M;
-   private com.blacklistclient.g.l s;
+   private com.blacklistclient.MinecraftClientSupport384.l s;
    private String K;
-   private i_ k = i_.y;
+   private ClientSupport454 k = ClientSupport454.y;
 
    public CustomCrosshairModule() {
       super("CustomCrosshair", "Customize your crosshair", Category.RENDER, -1);
@@ -64,14 +64,14 @@ public final class CustomCrosshairModule extends Module {
       this.E.O(this.I::getValue);
       this.b.O(() -> !this.m.getValue());
       this.p.O(this.d::getValue);
-      this.x.O(() -> f6.b(this.X.getValue()));
+      this.x.O(() -> CrosshairRasterizer.b(this.X.getValue()));
       this.C.O(() -> !this.X.G("BlackList Image"));
       this.S.O(() -> false);
-      this.X.a(var0 -> q8.G("Crosshair", "Style selected: {}", var0));
-      this.I.a(var0 -> q8.G("Crosshair", "Spin {}", var0 ? "enabled" : "disabled"));
+      this.X.a(var0 -> ClientLog.G("Crosshair", "Style selected: {}", var0));
+      this.I.a(var0 -> ClientLog.G("Crosshair", "Spin {}", var0 ? "enabled" : "disabled"));
       this.d.a(var1 -> {
          this.T();
-         q8.G("Crosshair", "Click Spin {}", var1 ? "enabled" : "disabled");
+         ClientLog.G("Crosshair", "Click Spin {}", var1 ? "enabled" : "disabled");
       });
       HudElementRegistry.addLast(
          class_2960.method_60655("blacklist-client", "customcrosshair"),
@@ -81,11 +81,11 @@ public final class CustomCrosshairModule extends Module {
                && this.isInGame()
                && !var3.field_1690.field_1842
                && var3.field_1690.method_31044().method_31034()
-               && (var3.field_1755 == null || var3.field_1755.getClass() == class_408.class || var3.field_1755 instanceof tj var4 && var4.N())) {
-               var1 = wi.p(var1, false, false);
+               && (var3.field_1755 == null || var3.field_1755.getClass() == class_408.class || var3.field_1755 instanceof BooleanControlSupport696 var4 && var4.N())) {
+               var1 = BinaryBufferSupport771.p(var1, false, false);
                if (var1 != null) {
-                  com.blacklistclient.k.U(var1);
-                  com.blacklistclient.k.Type_l var10 = com.blacklistclient.k.m("crosshair");
+                  com.blacklistclient.GuiDrawingSupport518.U(var1);
+                  com.blacklistclient.GuiDrawingSupport518.Type_l var10 = com.blacklistclient.GuiDrawingSupport518.m("crosshair");
                   if (!var10.q()) {
                      var10.O(var3.method_22683().method_4486(), var3.method_22683().method_4502());
                      var10.e(var1, var10.l(var3.method_22683().method_4486()), var10.M(var3.method_22683().method_4502()));
@@ -112,18 +112,18 @@ public final class CustomCrosshairModule extends Module {
       return Y == null ? 10 : Y.I(Y.X.G("BlackList Image") ? Y.s : null);
    }
 
-   private int I(com.blacklistclient.g.l var1) {
+   private int I(com.blacklistclient.MinecraftClientSupport384.l var1) {
       int var2 = this.f.getValue().intValue();
       return var1 != null
-         ? b5.F(var1, var2, this.I.getValue() || this.d.getValue())
-         : f6.e(this.X.getValue(), var2, this.x.getValue().intValue(), this.C.getValue());
+         ? GuiDrawingSupport247.F(var1, var2, this.I.getValue() || this.d.getValue())
+         : CrosshairRasterizer.e(this.X.getValue(), var2, this.x.getValue().intValue(), this.C.getValue());
    }
 
-   public List<lb<?>> W() {
+   public List<Setting<?>> W() {
       return List.of(this.X, this.S, this.f, this.x);
    }
 
-   public List<lb<?>> H() {
+   public List<Setting<?>> H() {
       return List.of(this.m, this.b, this.C, this.I, this.E, this.d, this.p);
    }
 
@@ -135,16 +135,16 @@ public final class CustomCrosshairModule extends Module {
       return this.X.G("Draw Your Own");
    }
 
-   public i_ o() {
+   public ClientSupport454 o() {
       String var1 = this.S.getValue();
       if (!var1.equals(this.K)) {
          this.K = var1;
 
          try {
-            this.k = i_.E(var1);
+            this.k = ClientSupport454.E(var1);
          } catch (IllegalArgumentException var3) {
-            this.k = i_.y;
-            q8.L("Crosshair", "Saved drawing is unreadable ({}); showing the default until it is edited", var3.getMessage());
+            this.k = ClientSupport454.y;
+            ClientLog.L("Crosshair", "Saved drawing is unreadable ({}); showing the default until it is edited", var3.getMessage());
          }
       }
 
@@ -152,29 +152,29 @@ public final class CustomCrosshairModule extends Module {
    }
 
    public void k(int var1, int var2, boolean var3) {
-      i_ var4 = this.o().u(var1, var2, var3);
+      ClientSupport454 var4 = this.o().u(var1, var2, var3);
       if (var4 != this.k) {
          this.S.Y(var4.q());
       }
    }
 
    public void M() {
-      this.S.Y(i_.p.q());
-      q8.G("Crosshair", "Drawing cleared");
+      this.S.Y(ClientSupport454.p.q());
+      ClientLog.G("Crosshair", "Drawing cleared");
    }
 
    public static void H(JsonObject var0) {
       if (!var0.has("Theme Color") && var0.has("Color")) {
          try {
             int var1 = (int)((long)var0.get("Color").getAsDouble());
-            var0.addProperty("Theme Color", var1 == -1381654 || var1 == ez.a);
+            var0.addProperty("Theme Color", var1 == -1381654 || var1 == ClientData346.a);
          } catch (RuntimeException var2) {
          }
       }
    }
 
    private int s$asint() {
-      return this.m.getValue() ? ez.a | 0xFF000000 : this.b.getValue();
+      return this.m.getValue() ? ClientData346.a | 0xFF000000 : this.b.getValue();
    }
 
    public int A() {
@@ -192,7 +192,7 @@ public final class CustomCrosshairModule extends Module {
       this.G = 0.0;
       this.T();
       this.s = null;
-      com.blacklistclient.g.E$asvoid();
+      com.blacklistclient.MinecraftClientSupport384.E$asvoid();
    }
 
    public static void X(int var0) {
@@ -266,10 +266,10 @@ public final class CustomCrosshairModule extends Module {
       int var6 = this.f.getValue().intValue();
       int var7 = this.x.getValue().intValue();
       int var8 = this.s$asint();
-      com.blacklistclient.g.l var9 = null;
+      com.blacklistclient.MinecraftClientSupport384.l var9 = null;
       if (this.X.G("BlackList Image")) {
          double var10 = Math.hypot(var1.method_51448().m00(), var1.method_51448().m01()) * var5.method_22683().method_4495();
-         var9 = com.blacklistclient.g.X((int)Math.ceil(2 * var6 * var10), var4);
+         var9 = com.blacklistclient.MinecraftClientSupport384.X((int)Math.ceil(2 * var6 * var10), var4);
       }
 
       if (!var4) {
@@ -277,11 +277,11 @@ public final class CustomCrosshairModule extends Module {
       }
 
       if (!var4 && var8 >>> 24 != 0) {
-         com.blacklistclient.k.Type_l var12 = com.blacklistclient.k.m("crosshair");
+         com.blacklistclient.GuiDrawingSupport518.Type_l var12 = com.blacklistclient.GuiDrawingSupport518.m("crosshair");
          int var11 = this.I(var9);
-         com.blacklistclient.k.d(
+         com.blacklistclient.GuiDrawingSupport518.d(
             var12,
-            new cv.z(
+            new ClientData303.z(
                var12.l(var5.method_22683().method_4486()) + (int)Math.floor((var12.L / 2.0 - var11) * var12.o()),
                var12.M(var5.method_22683().method_4502()) + (int)Math.floor((var12.F / 2.0 - var11) * var12.o()),
                (int)Math.ceil(2 * var11 * var12.o()),
@@ -292,9 +292,9 @@ public final class CustomCrosshairModule extends Module {
 
       double var13 = this.s$asdouble() + this.J();
       if (var9 != null) {
-         b5.S(var1, var2, var3, var9, var6, var8, var13);
+         GuiDrawingSupport247.S(var1, var2, var3, var9, var6, var8, var13);
       } else {
-         b5.k(var1, var2, var3, this.X.G("BlackList Image") ? "BlackList" : this.X.getValue(), var6, var7, this.o(), var8, this.C.getValue(), var13, var4);
+         GuiDrawingSupport247.k(var1, var2, var3, this.X.G("BlackList Image") ? "BlackList" : this.X.getValue(), var6, var7, this.o(), var8, this.C.getValue(), var13, var4);
       }
    }
 

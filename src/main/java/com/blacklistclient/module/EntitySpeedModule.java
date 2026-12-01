@@ -1,16 +1,16 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.j;
+import com.blacklistclient.VectorGeometrySupport480;
 import java.util.Set;
 import net.minecraft.class_1297;
 import net.minecraft.class_243;
 
 public class EntitySpeedModule extends Module {
-   private final lo c = this.addSetting(new lo("Speed", "Entity speed multiplier", 2.0, 1.0, 5.0, 0.1));
+   private final NumericSetting c = this.addSetting(new NumericSetting("Speed", "Entity speed multiplier", 2.0, 1.0, 5.0, 0.1));
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    public EntitySpeedModule() {
@@ -20,7 +20,7 @@ public class EntitySpeedModule extends Module {
    @Override
    public void onTick() {
       if (this.isInGame()) {
-         if (j.k()) {
+         if (VectorGeometrySupport480.k()) {
             int var10000 = ((mc.field_1724.method_5765()) ? 1 : 0);
             boolean var25 = false;
             byte var24 = (byte)var10000;

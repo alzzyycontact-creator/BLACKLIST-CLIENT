@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.q8;
-import com.blacklistclient.sm;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.RenderPipelineSupport664;
 import java.util.List;
 import net.minecraft.class_1944;
 import net.minecraft.class_2338;
@@ -9,24 +9,24 @@ import net.minecraft.class_2874.class_12326;
 
 public final class FogModule extends Module {
    private static FogModule M;
-   public final lo k = this.D("Start Distance", "Clear range before fog begins, in blocks", 0.0, 0.0, 256.0, 4.0);
-   public final lo K = this.D("End Distance", "Distance where fog reaches full density, in blocks", 48.0, 16.0, 1024.0, 8.0);
-   public final lo z = this.D("Height", "Fog thins above sea level over this many blocks", 256.0, 8.0, 256.0, 4.0);
-   public final lo C = this.D("Sun Glow", "Warm light scattered through the fog toward the sun", 0.45, 0.0, 1.0, 0.05);
-   public final li X = this.addSetting(new li("Color", "Sky follows the native and sky module fog color", "Sky", "Sky", "Custom"));
-   public final l0 R = this.addSetting(new l0("Custom Color", "Fog color when Color is Custom", -4601895));
-   public final lo h = this.D("Sky Height", "Degrees above the horizon the fog covers the sky; zero keeps the sky clear", 30.0, 0.0, 30.0, 1.0);
-   public final l3 j = this.addSetting(new l3("Clear Sky", "Keep vanilla fog from climbing high up the sky", true));
-   public final l3 N = this.addSetting(new l3("Fade Underground", "Fade the fog where the camera cannot see the sky", true));
-   public final li p = this.addSetting(new li("Dimension Filter", "Choose where the fog appears", "Overworld", "Overworld", "All"));
+   public final NumericSetting k = this.D("Start Distance", "Clear range before fog begins, in blocks", 0.0, 0.0, 256.0, 4.0);
+   public final NumericSetting K = this.D("End Distance", "Distance where fog reaches full density, in blocks", 48.0, 16.0, 1024.0, 8.0);
+   public final NumericSetting z = this.D("Height", "Fog thins above sea level over this many blocks", 256.0, 8.0, 256.0, 4.0);
+   public final NumericSetting C = this.D("Sun Glow", "Warm light scattered through the fog toward the sun", 0.45, 0.0, 1.0, 0.05);
+   public final ChoiceSetting X = this.addSetting(new ChoiceSetting("Color", "Sky follows the native and sky module fog color", "Sky", "Sky", "Custom"));
+   public final ClientSupport572 R = this.addSetting(new ClientSupport572("Custom Color", "Fog color when Color is Custom", -4601895));
+   public final NumericSetting h = this.D("Sky Height", "Degrees above the horizon the fog covers the sky; zero keeps the sky clear", 30.0, 0.0, 30.0, 1.0);
+   public final BooleanSetting j = this.addSetting(new BooleanSetting("Clear Sky", "Keep vanilla fog from climbing high up the sky", true));
+   public final BooleanSetting N = this.addSetting(new BooleanSetting("Fade Underground", "Fade the fog where the camera cannot see the sky", true));
+   public final ChoiceSetting p = this.addSetting(new ChoiceSetting("Dimension Filter", "Choose where the fog appears", "Overworld", "Overworld", "All"));
    public static final float c = 512.0F;
    public static final float m = 1.0F;
    private double a = 1.0;
    private double x = 1.0;
    private int d;
 
-   private lo D(String var1, String var2, double var3, double var5, double var7, double var9) {
-      return this.addSetting(new lo(var1, var2, var3, var5, var7, var9));
+   private NumericSetting D(String var1, String var2, double var3, double var5, double var7, double var9) {
+      return this.addSetting(new NumericSetting(var1, var2, var3, var5, var7, var9));
    }
 
    public FogModule() {
@@ -39,19 +39,19 @@ public final class FogModule extends Module {
       return M;
    }
 
-   public List<lb<?>> f() {
+   public List<Setting<?>> f() {
       return List.of(this.k, this.K);
    }
 
-   public List<lb<?>> z() {
+   public List<Setting<?>> z() {
       return List.of(this.z, this.C, this.X, this.R);
    }
 
-   public List<lb<?>> t() {
+   public List<Setting<?>> t() {
       return List.of(this.h, this.j);
    }
 
-   public List<lb<?>> C() {
+   public List<Setting<?>> C() {
       return List.of(this.N, this.p);
    }
 
@@ -111,7 +111,7 @@ public final class FogModule extends Module {
          int var6 = var10000;
          var10000 = Integer.signum(var6);
          if ((var10000 | -var10000) >>> 31 == 0 && Math.abs(var1 - this.a) > 0.5) {
-            q8.v("Fog", "Underground fade toward {}", var1);
+            ClientLog.v("Fog", "Underground fade toward {}", var1);
          }
       }
    }
@@ -120,7 +120,7 @@ public final class FogModule extends Module {
    public void onEnable() {
       this.a = this.x = 1.0;
       this.d = 0;
-      q8.G(
+      ClientLog.G(
          "Fog",
          "Enabled; start={}; end={}; height={}; sky height={} degrees; clear sky={}",
          this.k.getValue(),
@@ -133,6 +133,6 @@ public final class FogModule extends Module {
 
    @Override
    public void onDisable() {
-      sm.X();
+      RenderPipelineSupport664.X();
    }
 }

@@ -1,8 +1,8 @@
 package com.blacklistclient.module;
 
-import com.blacklistclient.cr;
-import com.blacklistclient.e9;
-import com.blacklistclient.q8;
+import com.blacklistclient.BooleanControlSupport299;
+import com.blacklistclient.ClientData319;
+import com.blacklistclient.ClientLog;
 import java.util.ArrayList;
 import net.minecraft.class_1661;
 import net.minecraft.class_1799;
@@ -13,9 +13,9 @@ import net.minecraft.class_239.class_240;
 
 public final class AutoToolModule extends Module {
    private static AutoToolModule X;
-   private final l3 A = this.addSetting(new l3("Switch Back", "Restore the previous slot after mining", true));
-   private final l3 H = this.addSetting(new l3("Protect Tools", "Avoid tools with only one durability remaining", true));
-   private final e9.x M = new e9.x();
+   private final BooleanSetting A = this.addSetting(new BooleanSetting("Switch Back", "Restore the previous slot after mining", true));
+   private final BooleanSetting H = this.addSetting(new BooleanSetting("Protect Tools", "Avoid tools with only one durability remaining", true));
+   private final ClientData319.x M = new ClientData319.x();
    private Object h;
    private Object n;
    private int N = -1;
@@ -33,7 +33,7 @@ public final class AutoToolModule extends Module {
       this.g = null;
       this.h = getMc().field_1687;
       this.n = getMc().field_1724;
-      q8.G("AutoTool", "AutoTool active: hotbar tools, harvestability, Efficiency and durability protection");
+      ClientLog.G("AutoTool", "AutoTool active: hotbar tools, harvestability, Efficiency and durability protection");
    }
 
    @Override
@@ -42,7 +42,7 @@ public final class AutoToolModule extends Module {
    }
 
    private boolean i() {
-      return cr.f()
+      return BooleanControlSupport299.f()
          && !mc.field_1724.method_68878()
          && !mc.field_1724.method_6115()
          && mc.field_1690.field_1886.method_1434()
@@ -84,7 +84,7 @@ public final class AutoToolModule extends Module {
    public static boolean M(class_2338 var0) {
       if (X != null && X.isEnabled()) {
          AutoToolModule var1 = X;
-         if (var1 == null || !var1.isRuntimeActive() || cr.j() || !var1.i()) {
+         if (var1 == null || !var1.isRuntimeActive() || BooleanControlSupport299.j() || !var1.i()) {
             return false;
          }
 
@@ -95,10 +95,10 @@ public final class AutoToolModule extends Module {
                class_2680 var8 = mc.field_1687.method_8320(var0);
                if (!var8.method_26215() && !(var8.method_26214(mc.field_1687, var0) <= 0.0F)) {
                   class_1661 var4 = mc.field_1724.method_31548();
-                  ArrayList<com.blacklistclient.e9.r> var5 = new ArrayList<>(9);
+                  ArrayList<com.blacklistclient.ClientData319.r> var5 = new ArrayList<>(9);
 
                   for (int var6 = 0; var6 < 9; var6++) {
-                     var5.add(e9.s(var4.method_5438(var6), var8, var1.H.getValue()));
+                     var5.add(ClientData319.s(var4.method_5438(var6), var8, var1.H.getValue()));
                   }
 
                   int var9 = var4.method_67532();
@@ -106,7 +106,7 @@ public final class AutoToolModule extends Module {
                      var1.M.D();
                   }
 
-                  int var7 = var1.M.l(var9, e9.J(var5, var9));
+                  int var7 = var1.M.l(var9, ClientData319.J(var5, var9));
                   if (var7 != var9) {
                      var4.method_61496(var7);
                      var1.N = var7;

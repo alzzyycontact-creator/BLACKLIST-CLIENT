@@ -1,1 +1,33 @@
-{"required":true,"minVersion":"0.8","package":"com.blacklist.obf.q4031f93fe72647cb.qf0760104d736e456","compatibilityLevel":"JAVA_21","plugin":"com.blacklist.obf.q4031f93fe72647cb.qf0760104d736e456.q538f66aec2ff9ee8","client":["q027324d5a4da7def","q276f5e65dc7e8eeb","qc3c7ececc057a4dc","q358b9509cf72f095","qa8f5013f725a68fe","q8c391266ed1ce9b4","q11c34aed0442aa55","q2d32fd13422e35e3","qe0ad5ebcf176db70","q26904520fce72369","q1c7adfcfcd3d4b23","q92a2861142176743","q872decc589eb8794","qda2a208273b85291","q7e83a946d21fee0c","q2b392fcad24ae217","q94116ec4d30eb9a0","qcbb6d8c82d67578a","qb55a49573996a04b","q27f5790f37297af8.qc4048a9d804d2441.q6cf5a9a6fb7f97cc","q23825c644a145aca"],"injectors":{"defaultRequire":1}}
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.blacklist.obf.q4031f93fe72647cb.qf0760104d736e456",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.blacklist.obf.q4031f93fe72647cb.qf0760104d736e456.ClientSupport192",
+  "client": [
+    "ClientInteractionManagerMixin182",
+    "Minecraft638Mixin187",
+    "Minecraft1937Mixin200",
+    "Minecraft2818Mixin191",
+    "ClientNetworkHandlerMixin198",
+    "WorldRendererMixin195",
+    "Minecraft853Mixin183",
+    "Minecraft9959Mixin190",
+    "Minecraft10442Mixin203",
+    "Minecraft1799Mixin186",
+    "Minecraft465Mixin184",
+    "Minecraft481Mixin196",
+    "Minecraft329Mixin194",
+    "Minecraft759Mixin202",
+    "Minecraft916Mixin193",
+    "Minecraft10428Mixin189",
+    "MinecraftClientMixin197",
+    "Minecraft312Mixin201",
+    "ClientTargetMixin199",
+    "q27f5790f37297af8.qc4048a9d804d2441.ClientTargetMixin188",
+    "ClientNetworkHandlerMixin185"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

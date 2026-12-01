@@ -1,18 +1,18 @@
 package com.blacklistclient.module;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.c5;
-import com.blacklistclient.ei;
-import com.blacklistclient.f1;
-import com.blacklistclient.gd;
-import com.blacklistclient.gv;
-import com.blacklistclient.q8;
-import com.blacklistclient.qd;
-import com.blacklistclient.qo;
-import com.blacklistclient.ti;
-import com.blacklistclient.u9;
-import com.blacklistclient.wb;
-import com.blacklistclient.wc;
+import com.blacklistclient.ClientSupport277;
+import com.blacklistclient.AwtGeometrySupport329;
+import com.blacklistclient.WorldEffectRenderer;
+import com.blacklistclient.ParticleSimulation;
+import com.blacklistclient.RenderPipelineSupport415;
+import com.blacklistclient.ClientLog;
+import com.blacklistclient.VectorGeometrySupport617;
+import com.blacklistclient.ClientSupport628;
+import com.blacklistclient.ParticleSpawnParameters;
+import com.blacklistclient.ClientState722;
+import com.blacklistclient.BooleanControlSupport764;
+import com.blacklistclient.RenderSystemSupport765;
 import io.netty.channel.ChannelFutureListener;
 import java.util.ArrayDeque;
 import java.util.Locale;
@@ -70,45 +70,45 @@ import net.minecraft.class_8738;
 import net.minecraft.class_8739;
 import net.minecraft.class_9178;
 
-public final class BacktrackModule extends Module implements com.blacklistclient.ll {
+public final class BacktrackModule extends Module implements com.blacklistclient.MinecraftClientSupport542 {
    private static BacktrackModule T;
    private static final int m = 65536;
    private static final long z = System.nanoTime();
-   private final li w = this.addSetting(new li("Version", "Packet delay algorithm", "New", "Old", "New"));
-   private final lo q = this.addSetting(new lo("Range Min", "Lower bound of the box distance to the target", 1.0, 0.0, 10.0, 0.1));
-   private final lo p = this.addSetting(new lo("Range Max", "Upper bound of the box distance to the target", 3.0, 0.0, 10.0, 0.1));
-   private final lo H = this.addSetting(new lo("Delay Min", "Shortest hold window in milliseconds", 280.0, 0.0, 2000.0, 1.0));
-   private final lo V = this.addSetting(new lo("Delay Max", "Longest hold window in milliseconds", 480.0, 0.0, 2000.0, 1.0));
-   private final lo E = this.addSetting(new lo("Next Backtrack Delay Min", "Shortest wait before the next window in milliseconds", 0.0, 0.0, 2000.0, 1.0));
-   private final lo t = this.addSetting(new lo("Next Backtrack Delay Max", "Longest wait before the next window in milliseconds", 10.0, 0.0, 2000.0, 1.0));
-   private final lo Y = this.addSetting(
-      new lo("Tracking Buffer", "Keep windows available after the target leaves range, in milliseconds", 500.0, 0.0, 2000.0, 1.0)
+   private final ChoiceSetting w = this.addSetting(new ChoiceSetting("Version", "Packet delay algorithm", "New", "Old", "New"));
+   private final NumericSetting q = this.addSetting(new NumericSetting("Range Min", "Lower bound of the box distance to the target", 1.0, 0.0, 10.0, 0.1));
+   private final NumericSetting p = this.addSetting(new NumericSetting("Range Max", "Upper bound of the box distance to the target", 3.0, 0.0, 10.0, 0.1));
+   private final NumericSetting H = this.addSetting(new NumericSetting("Delay Min", "Shortest hold window in milliseconds", 280.0, 0.0, 2000.0, 1.0));
+   private final NumericSetting V = this.addSetting(new NumericSetting("Delay Max", "Longest hold window in milliseconds", 480.0, 0.0, 2000.0, 1.0));
+   private final NumericSetting E = this.addSetting(new NumericSetting("Next Backtrack Delay Min", "Shortest wait before the next window in milliseconds", 0.0, 0.0, 2000.0, 1.0));
+   private final NumericSetting t = this.addSetting(new NumericSetting("Next Backtrack Delay Max", "Longest wait before the next window in milliseconds", 10.0, 0.0, 2000.0, 1.0));
+   private final NumericSetting Y = this.addSetting(
+      new NumericSetting("Tracking Buffer", "Keep windows available after the target leaves range, in milliseconds", 500.0, 0.0, 2000.0, 1.0)
    );
-   private final lo j = this.addSetting(new lo("Chance", "Chance that an attack allows windows, in percent", 50.0, 0.0, 100.0, 1.0));
-   private final l3 l = this.addSetting(new l3("Pause On Hurt Time", "Skip windows while the target is hurt", false));
-   private final lo I = this.addSetting(new lo("Hurt Time", "Target hurt time that pauses windows", 3.0, 0.0, 10.0, 1.0));
-   private final li n = this.addSetting(new li("Target Mode", "Use the attacked entity or the nearest one in range", "Attack", "Attack", "Range"));
-   private final lo Hq = this.addSetting(
-      new lo("Time Since Last Attack", "How long an attack keeps windows available, in milliseconds", 1000.0, 0.0, 5000.0, 1.0)
+   private final NumericSetting j = this.addSetting(new NumericSetting("Chance", "Chance that an attack allows windows, in percent", 50.0, 0.0, 100.0, 1.0));
+   private final BooleanSetting l = this.addSetting(new BooleanSetting("Pause On Hurt Time", "Skip windows while the target is hurt", false));
+   private final NumericSetting I = this.addSetting(new NumericSetting("Hurt Time", "Target hurt time that pauses windows", 3.0, 0.0, 10.0, 1.0));
+   private final ChoiceSetting n = this.addSetting(new ChoiceSetting("Target Mode", "Use the attacked entity or the nearest one in range", "Attack", "Attack", "Range"));
+   private final NumericSetting Hq = this.addSetting(
+      new NumericSetting("Time Since Last Attack", "How long an attack keeps windows available, in milliseconds", 1000.0, 0.0, 5000.0, 1.0)
    );
-   private final l3 v = this.addSetting(new l3("Release Out Of Reach", "Release held packets as soon as the target's server position is too far to hit", true));
-   private final lo U = this.addSetting(
-      new lo("Release Distance", "Server position distance from your eyes that releases held packets. Vanilla ignores hits past 6", 6.0, 1.0, 10.0, 0.1)
+   private final BooleanSetting v = this.addSetting(new BooleanSetting("Release Out Of Reach", "Release held packets as soon as the target's server position is too far to hit", true));
+   private final NumericSetting U = this.addSetting(
+      new NumericSetting("Release Distance", "Server position distance from your eyes that releases held packets. Vanilla ignores hits past 6", 6.0, 1.0, 10.0, 0.1)
    );
-   private final li Hd = this.addSetting(new li("ESP", "Draw the target's server position", "Box", "Box", "Wireframe", "Fill", "None"));
-   private final l0 N = this.addSetting(new l0("Color", "Server position box color", -1));
-   private final l0 HT = this.addSetting(new l0("Gradient", "Second ESP color, blended toward the top", -6862849));
-   private final l3 Hb = this.addSetting(new l3("Ghost Model", "Draw a hologram of the target at its server position", true));
-   private final l3 r = this.addSetting(new l3("Tether", "Link the displayed target to its server position", true));
-   private final l3 i = this.addSetting(new l3("Bloom", "Glow pass for the ESP", true));
-   private final l3 HF = this.addSetting(new l3("Through Walls", "Keep a faint outline visible behind blocks", true));
-   private final lo S = this.addSetting(new lo("New Range Min", "Lower bound of the distance to the target player", 0.0, 0.0, 10.0, 0.01));
-   private final lo R = this.addSetting(new lo("New Range Max", "Upper bound of the distance to the target player", 10.0, 0.0, 10.0, 0.01));
-   private final lo HQ = this.addSetting(new lo("New Delay", "How long each held update waits, in milliseconds", 15000.0, 0.0, 15000.0, 1.0));
-   private final l3 h = this.addSetting(new l3("Only Attack", "Release held updates when the target moves closer", true));
+   private final ChoiceSetting Hd = this.addSetting(new ChoiceSetting("ESP", "Draw the target's server position", "Box", "Box", "Wireframe", "Fill", "None"));
+   private final ClientSupport572 N = this.addSetting(new ClientSupport572("Color", "Server position box color", -1));
+   private final ClientSupport572 HT = this.addSetting(new ClientSupport572("Gradient", "Second ESP color, blended toward the top", -6862849));
+   private final BooleanSetting Hb = this.addSetting(new BooleanSetting("Ghost Model", "Draw a hologram of the target at its server position", true));
+   private final BooleanSetting r = this.addSetting(new BooleanSetting("Tether", "Link the displayed target to its server position", true));
+   private final BooleanSetting i = this.addSetting(new BooleanSetting("Bloom", "Glow pass for the ESP", true));
+   private final BooleanSetting HF = this.addSetting(new BooleanSetting("Through Walls", "Keep a faint outline visible behind blocks", true));
+   private final NumericSetting S = this.addSetting(new NumericSetting("New Range Min", "Lower bound of the distance to the target player", 0.0, 0.0, 10.0, 0.01));
+   private final NumericSetting R = this.addSetting(new NumericSetting("New Range Max", "Upper bound of the distance to the target player", 10.0, 0.0, 10.0, 0.01));
+   private final NumericSetting HQ = this.addSetting(new NumericSetting("New Delay", "How long each held update waits, in milliseconds", 15000.0, 0.0, 15000.0, 1.0));
+   private final BooleanSetting h = this.addSetting(new BooleanSetting("Only Attack", "Release held updates when the target moves closer", true));
    private class_1297 C;
    private String HL = "Old";
-   private final wb K = new wb(65536);
+   private final BooleanControlSupport764 K = new BooleanControlSupport764(65536);
    private final ArrayDeque<Runnable> J = new ArrayDeque<>();
    private final class_7422 b = new class_7422();
    private boolean O;
@@ -126,7 +126,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
    private volatile int B;
    private static final double P = 0.55;
    private static final int[][] A = new int[][]{{0, 1}, {2, 3}, {4, 5}, {6, 7}, {0, 2}, {1, 3}, {4, 6}, {5, 7}, {0, 4}, {1, 5}, {2, 6}, {3, 7}};
-   private final qd.x c = new qd.x(25);
+   private final VectorGeometrySupport617.x c = new VectorGeometrySupport617.x(25);
    private boolean F;
    private boolean k;
    private Object g;
@@ -159,18 +159,18 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       this.Hq.m("ms").M("Last Attack Time To Work");
       this.HQ.m("ms");
 
-      for (lb var4 : new lb[]{this.q, this.p, this.H, this.V, this.E, this.t, this.Y, this.j, this.l, this.n, this.Hq}) {
+      for (Setting var4 : new Setting[]{this.q, this.p, this.H, this.V, this.E, this.t, this.Y, this.j, this.l, this.n, this.Hq}) {
          var4.O(() -> this.w.G("Old"));
       }
 
       this.I.O(() -> this.w.G("Old") && this.l.getValue());
       this.U.O(this.v::getValue);
 
-      for (lb var11 : new lb[]{this.N, this.HT, this.Hb, this.r, this.i, this.HF}) {
+      for (Setting var11 : new Setting[]{this.N, this.HT, this.Hb, this.r, this.i, this.HF}) {
          var11.O(() -> !this.Hd.G("None"));
       }
 
-      for (lb var12 : new lb[]{this.S, this.R, this.HQ, this.h}) {
+      for (Setting var12 : new Setting[]{this.S, this.R, this.HQ, this.h}) {
          var12.O(() -> this.w.G("New"));
       }
 
@@ -178,8 +178,8 @@ public final class BacktrackModule extends Module implements com.blacklistclient
    }
 
    @Override
-   public Set<l5> getNetworkImpacts() {
-      return Set.of(l5.F);
+   public Set<ClientState575> getNetworkImpacts() {
+      return Set.of(ClientState575.F);
    }
 
    @Override
@@ -452,7 +452,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
          }
 
          this.K.m(m$aslong(), var8);
-         q8.v("Backtrack", "Old window opened for {} ms", var8);
+         ClientLog.v("Backtrack", "Old window opened for {} ms", var8);
       }
 
       if (this.K.N(var2)) {
@@ -621,7 +621,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
 
          this.K.U(this::S$asboolean);
          if (var1 != null) {
-            q8.v("Backtrack", "Released {} held packets: {}", var2, var1);
+            ClientLog.v("Backtrack", "Released {} held packets: {}", var2, var1);
          }
       } else {
          this.o(var1 + "; session changed");
@@ -633,7 +633,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       this.K.i();
       this.J.clear();
       if (var2 > 0 && var1 != null) {
-         q8.v("Backtrack", "Discarded {} held packets: {}", var2, var1);
+         ClientLog.v("Backtrack", "Discarded {} held packets: {}", var2, var1);
       }
    }
 
@@ -676,7 +676,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
 
       if (this.HB.isEmpty()) {
          this.r();
-         q8.v("Backtrack", "New queue opened with {} ms delay", this.HQ.getValue().longValue());
+         ClientLog.v("Backtrack", "New queue opened with {} ms delay", this.HQ.getValue().longValue());
       }
 
       this.HB.addLast(var2);
@@ -748,7 +748,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
             this.B(true, false, "Target changed");
             this.d = new class_7422();
             this.d.method_43494(var1.method_73189());
-            q8.v("Backtrack", "New target {}", var1.method_5477().getString());
+            ClientLog.v("Backtrack", "New target {}", var1.method_5477().getString());
          }
 
          this.C = var1;
@@ -793,7 +793,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
             }
 
             if (var7 > 0 && var2 != null) {
-               q8.v("Backtrack", "Released {} held updates: {}", var7, var2);
+               ClientLog.v("Backtrack", "Released {} held updates: {}", var7, var2);
             }
          } else {
             this.t(var2 == null ? "Session changed" : var2 + "; session changed");
@@ -806,11 +806,11 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       this.HB.clear();
       this.X.clear();
       if (var2 > 0 && var1 != null) {
-         q8.v("Backtrack", "Discarded {} held updates: {}", var2, var1);
+         ClientLog.v("Backtrack", "Discarded {} held updates: {}", var2, var1);
       }
    }
 
-   static long T(lo var0, lo var1) {
+   static long T(NumericSetting var0, NumericSetting var1) {
       int var2 = Math.round((float)Math.min(var0.getValue(), var1.getValue()));
       int var3 = Math.round((float)Math.max(var0.getValue(), var1.getValue()));
       return var3 > var2 ? ThreadLocalRandom.current().nextInt(var2, var3 + 1) : Math.max(0, var2);
@@ -878,7 +878,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       this.HR = new class_243((var1.field_1323 + var1.field_1320) / 2.0, var1.field_1322, (var1.field_1321 + var1.field_1324) / 2.0);
       this.a = Math.max(var1.method_17939(), var1.method_17941()) / 2.0;
       this.H3 = var1.method_17940();
-      this.x = qo.x();
+      this.x = ClientSupport628.x();
    }
 
    @Override
@@ -918,8 +918,8 @@ public final class BacktrackModule extends Module implements com.blacklistclient
          this.Hc = null;
          this.c.T();
          if (this.isInGame() && !this.Hd.G("None")) {
-            double var3 = qo.x();
-            double var5 = qo.Q();
+            double var3 = ClientSupport628.x();
+            double var5 = ClientSupport628.Q();
             this.k = this.i.getValue();
             this.M = this.N.getValue();
             this.Z = this.HT.getValue();
@@ -941,9 +941,9 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                this.Hn = var7.method_17940();
                this.Hu = this.Hu + ((this.K.r() + this.HB.size() > 0 ? 1 : 0) - this.Hu) * (1.0 - Math.exp(-var5 * 10.0));
                class_243 var10 = this.C.method_30950(var1);
-               this.L = u9.L((var10.method_1022(this.D) - 0.05) / 0.45);
+               this.L = ClientState722.L((var10.method_1022(this.D) - 0.05) / 0.45);
                if (this.Hb.getValue() && this.L > 0.01) {
-                  class_10017 var11 = gv.i(this.C, var1);
+                  class_10017 var11 = RenderPipelineSupport415.i(this.C, var1);
                   var11.field_53325 = this.D.field_1352;
                   var11.field_53326 = this.D.field_1351;
                   var11.field_53327 = this.D.field_1350;
@@ -967,12 +967,12 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                   for (int var15 = 0; var15 <= 24; var15++) {
                      double var16 = var15 / 24.0;
                      double var18 = Math.pow(0.5 + 0.5 * Math.cos((var16 * 2.5 - var3 * 1.6) * Math.PI * 2.0), 6.0);
-                     double var20 = u9.L(var16 / 0.12) * u9.L((1.0 - var16) / 0.12);
+                     double var20 = ClientState722.L(var16 / 0.12) * ClientState722.L((1.0 - var16) / 0.12);
                      this.c
                         .x(
                            var22.method_35590(var23, var16).method_1031(0.0, Math.sin(Math.PI * var16) * var13, 0.0),
                            0.03 * (1.0 + 0.7 * var18) * (0.35 + 0.65 * var20),
-                           ei.R(ei.W(this.M, this.Z, var16), this.L * (0.3 + 0.7 * var18))
+                           AwtGeometrySupport329.R(AwtGeometrySupport329.W(this.M, this.Z, var16), this.L * (0.3 + 0.7 * var18))
                         );
                   }
 
@@ -988,11 +988,11 @@ public final class BacktrackModule extends Module implements com.blacklistclient
    }
 
    @Override
-   public void render(f1 var1, boolean var2) {
+   public void render(WorldEffectRenderer var1, boolean var2) {
       if (this.isEnabled()) {
          if (this.F && (!var2 || this.k)) {
-            long var3 = c5.X();
-            double var5 = qo.x();
+            long var3 = ClientSupport277.X();
+            double var5 = ClientSupport628.x();
             if (this.D != null) {
                double var7 = 0.65 + 0.35 * this.Hu;
                class_238 var9 = new class_238(
@@ -1005,10 +1005,10 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                   )
                   .method_1014(0.03);
                if (this.Hc != null) {
-                  var1.k(this.Hc, gv.Type_y.I, ei.W(this.M, this.Z, 0.4), 0.55 * this.L * (var2 ? 0.5 : 1.0));
+                  var1.k(this.Hc, RenderPipelineSupport415.Type_y.I, AwtGeometrySupport329.W(this.M, this.Z, 0.4), 0.55 * this.L * (var2 ? 0.5 : 1.0));
                }
 
-               var1.blend(ti.Blend.l);
+               var1.blend(ParticleSpawnParameters.Blend.l);
                if (!this.Hd.G("Fill")) {
                   this.Y(var1, var9, var5, var7);
                }
@@ -1023,19 +1023,19 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                   var1.G(this.c, true);
                }
 
-               var1.blend(ti.Blend.G);
+               var1.blend(ParticleSpawnParameters.Blend.G);
                if (!var2 && !this.Hd.G("Wireframe")) {
                   this.Q(var1, var9, var7);
                }
             }
 
             if (this.u >= 0.0) {
-               var1.blend(ti.Blend.l);
+               var1.blend(ParticleSpawnParameters.Blend.l);
                this.C(var1, this.u);
-               var1.blend(ti.Blend.G);
+               var1.blend(ParticleSpawnParameters.Blend.G);
             }
 
-            c5.w("Backtrack ESP", var3);
+            ClientSupport277.w("Backtrack ESP", var3);
          }
       }
    }
@@ -1048,7 +1048,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       );
    }
 
-   private void Y(f1 var1, class_238 var2, double var3, double var5) {
+   private void Y(WorldEffectRenderer var1, class_238 var2, double var3, double var5) {
       class_243 var7 = var2.method_1005();
 
       for (int[] var11 : A) {
@@ -1078,11 +1078,11 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       double var8 = Math.clamp((var3.field_1351 - var1.field_1322) / Math.max(1.0E-6, var1.method_17940()), 0.0, 1.0);
       double var10 = Math.atan2(var3.field_1350 - var2.field_1350, var3.field_1352 - var2.field_1352);
       double var12 = Math.pow(0.5 + 0.5 * Math.cos(var10 * 2.0 + var8 * 4.0 - var4 * 3.2), 10.0);
-      int var14 = ei.W(this.M, this.Z, var8);
-      return ei.R(ei.W(var14, var14 | 16777215, var12 * 0.6), var6 * (0.6 + 0.4 * var12));
+      int var14 = AwtGeometrySupport329.W(this.M, this.Z, var8);
+      return AwtGeometrySupport329.R(AwtGeometrySupport329.W(var14, var14 | 16777215, var12 * 0.6), var6 * (0.6 + 0.4 * var12));
    }
 
-   private void V(f1 var1, class_238 var2, double var3, double var5) {
+   private void V(WorldEffectRenderer var1, class_238 var2, double var3, double var5) {
       double var7 = var3 * 1.6;
       double var9 = 0.5 - 0.5 * Math.cos(var7);
       double var11 = Math.sin(var7);
@@ -1090,7 +1090,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       for (int var13 = 0; var13 < 3; var13++) {
          double var14 = Math.clamp(var9 - Math.signum(var11) * var13 * 0.07, 0.0, 1.0);
          double var16 = var13 == 0 ? 0.85 : 0.4 / var13 * Math.abs(var11);
-         int var18 = ei.R(ei.W(this.M, this.Z, var14), var16 * var5);
+         int var18 = AwtGeometrySupport329.R(AwtGeometrySupport329.W(this.M, this.Z, var14), var16 * var5);
          double var19 = var2.field_1322 + var2.method_17940() * var14;
          double var21 = var13 == 0 ? 0.04 : 0.025;
          var1.I(var2.field_1323, var19, var2.field_1321, var2.field_1320, var19, var2.field_1321, var21, var21, var18, var18);
@@ -1100,31 +1100,31 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       }
    }
 
-   private void i(f1 var1, class_238 var2, double var3, double var5) {
+   private void i(WorldEffectRenderer var1, class_238 var2, double var3, double var5) {
       class_243 var7 = var2.method_1005();
       double var8 = Math.max(var2.method_17939(), var2.method_17941()) * 0.75;
       double var10 = var2.field_1322 + 0.02;
       double var12 = var3 / 1.3 - Math.floor(var3 / 1.3);
-      var1.f(var7.field_1352, var10, var7.field_1350, var8 * (1.0 + 0.04 * Math.sin(var3 * 3.0)), 0.14, ei.R(this.Z, 0.7 * var5));
-      var1.f(var7.field_1352, var10, var7.field_1350, var8 * (1.0 + var12 * 1.1), 0.1, ei.R(this.M, 0.5 * var5 * (1.0 - var12) * (1.0 - var12)));
+      var1.f(var7.field_1352, var10, var7.field_1350, var8 * (1.0 + 0.04 * Math.sin(var3 * 3.0)), 0.14, AwtGeometrySupport329.R(this.Z, 0.7 * var5));
+      var1.f(var7.field_1352, var10, var7.field_1350, var8 * (1.0 + var12 * 1.1), 0.1, AwtGeometrySupport329.R(this.M, 0.5 * var5 * (1.0 - var12) * (1.0 - var12)));
    }
 
-   private void g(f1 var1, class_238 var2, double var3, double var5, boolean var7) {
+   private void g(WorldEffectRenderer var1, class_238 var2, double var3, double var5, boolean var7) {
       for (int var8 = 0; var8 < 8; var8++) {
          class_243 var9 = l(var2, var8);
          double var10 = 0.5 + 0.5 * Math.sin(var3 * 4.5 + var8 * 1.9);
-         int var12 = ei.W((var8 & 2) == 0 ? this.M : this.Z, -1, 0.45);
-         var1.U(var9.field_1352, var9.field_1351, var9.field_1350, var7 ? 0.22 : 0.16, 0.0, ei.R(var12, (var7 ? 0.35 : 0.2) * var5), gd.Shape.f, 0.0, 0.0, 0.0);
+         int var12 = AwtGeometrySupport329.W((var8 & 2) == 0 ? this.M : this.Z, -1, 0.45);
+         var1.U(var9.field_1352, var9.field_1351, var9.field_1350, var7 ? 0.22 : 0.16, 0.0, AwtGeometrySupport329.R(var12, (var7 ? 0.35 : 0.2) * var5), ParticleSimulation.Shape.f, 0.0, 0.0, 0.0);
          if (!var7) {
-            var1.V(var9.field_1352, var9.field_1351, var9.field_1350, 0.05 + 0.035 * var10, var3 * 0.8 + var8, ei.R(var12, var5 * (0.55 + 0.45 * var10)));
+            var1.V(var9.field_1352, var9.field_1351, var9.field_1350, 0.05 + 0.035 * var10, var3 * 0.8 + var8, AwtGeometrySupport329.R(var12, var5 * (0.55 + 0.45 * var10)));
          }
       }
    }
 
-   private void Q(f1 var1, class_238 var2, double var3) {
+   private void Q(WorldEffectRenderer var1, class_238 var2, double var3) {
       double var5 = this.Hd.G("Fill") ? 1.8 : 1.0;
-      int var7 = ei.R(this.M, 0.16 * var5 * var3);
-      int var8 = ei.R(this.Z, 0.035 * var5 * var3);
+      int var7 = AwtGeometrySupport329.R(this.M, 0.16 * var5 * var3);
+      int var8 = AwtGeometrySupport329.R(this.Z, 0.035 * var5 * var3);
       double[][] var9 = new double[][]{
          {var2.field_1323, var2.field_1321, var2.field_1320, var2.field_1321},
          {var2.field_1320, var2.field_1321, var2.field_1320, var2.field_1324},
@@ -1145,19 +1145,19 @@ public final class BacktrackModule extends Module implements com.blacklistclient
       var1.vertex(var2.field_1323, var2.field_1325, var2.field_1324, var8);
    }
 
-   private void C(f1 var1, double var2) {
+   private void C(WorldEffectRenderer var1, double var2) {
       double var4 = 1.0 - Math.pow(1.0 - var2, 3.0);
       double var6 = Math.pow(1.0 - var2, 1.5);
       class_243 var8 = this.HR;
       double var9 = this.a * 1.5 * (1.0 + var4 * 2.2);
       double var11 = var8.field_1351 + 0.03;
-      var1.f(var8.field_1352, var11, var8.field_1350, var9, 0.05 + 0.22 * (1.0 - var2), ei.R(this.M, 0.9 * var6));
-      var1.f(var8.field_1352, var11, var8.field_1350, var9 * 0.7, 0.12, ei.R(this.Z, 0.6 * var6));
+      var1.f(var8.field_1352, var11, var8.field_1350, var9, 0.05 + 0.22 * (1.0 - var2), AwtGeometrySupport329.R(this.M, 0.9 * var6));
+      var1.f(var8.field_1352, var11, var8.field_1350, var9 * 0.7, 0.12, AwtGeometrySupport329.R(this.Z, 0.6 * var6));
       class_238 var13 = new class_238(
             var8.field_1352 - this.a, var8.field_1351, var8.field_1350 - this.a, var8.field_1352 + this.a, var8.field_1351 + this.H3, var8.field_1350 + this.a
          )
          .method_1014(0.35 * var4);
-      int var14 = ei.R(ei.W(this.M, this.Z, 0.5), var6 * var6);
+      int var14 = AwtGeometrySupport329.R(AwtGeometrySupport329.W(this.M, this.Z, 0.5), var6 * var6);
 
       for (int[] var18 : A) {
          class_243 var19 = l(var13, var18[0]);
@@ -1165,7 +1165,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
          var1.I(var19.field_1352, var19.field_1351, var19.field_1350, var20.field_1352, var20.field_1351, var20.field_1350, 0.05, 0.05, var14, var14);
       }
 
-      int var23 = ei.R(ei.W(this.Z, -1, 0.5), var6);
+      int var23 = AwtGeometrySupport329.R(AwtGeometrySupport329.W(this.Z, -1, 0.5), var6);
 
       for (int var24 = 0; var24 < 12; var24++) {
          double var25 = var24 * Math.PI / 6.0 + var2;
@@ -1178,7 +1178,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
             0.02 + 0.06 * (1.0 - var2),
             var25,
             var23,
-            gd.Shape.P,
+            ParticleSimulation.Shape.P,
             var26,
             0.0,
             var21
@@ -1188,7 +1188,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
 
    private void g() {
       if (this.isRuntimeActive() && this.isInGame() && this.C != null && !this.Hd.G("None")) {
-         int var1 = wc.l() && wc.U(this.effectName()) ? 1 : 0;
+         int var1 = RenderSystemSupport765.l() && RenderSystemSupport765.U(this.effectName()) ? 1 : 0;
          class_238 var2 = var1 != 0 && this.D != null && this.y == this.C.method_5628()
             ? new class_238(
                this.D.field_1352 - this.W,
