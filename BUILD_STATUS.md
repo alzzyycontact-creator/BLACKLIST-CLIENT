@@ -7,17 +7,31 @@
 
 - Minecraft **1.21.11**, Fabric Loader **0.19.5**, Fabric API **0.141.6+1.21.11**, JDK **21**.
 - Komut: `mvn --batch-mode --no-transfer-progress package`.
-- Kapsam: **1.012 Java kaynak dosyasının tamamı**, gerçek Minecraft intermediary + access widener + Fabric classpath'i.
+- Kapsam: **1.014 Java kaynak dosyasının tamamı**, gerçek Minecraft intermediary + access widener + Fabric classpath'i.
 - İlk başarılı kaynak commit'i: `259e3a9b1b2d7f9f2adc8b18ab97b8deaa30aa13`.
-- Maven/derleyici ve JAR artifact'i: https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519
+- Son açılış/menü düzeltmelerinin kaynak commit'i: `ae27db75ee5ea2eb357ba7b6508c1070f031b559`.
+- Maven/derleyici ve JAR artifact'i: https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46742010986
 - Çıktı: `target/BlackListClient-1.21.11-2.3.1.jar`.
 - GitHub Actions artifact adı: **BlackListClient-1.21.11-compiled**.
-- Yerel regresyon paketi: **33 test başarılı**; kaynak/marka/varlık doğrulaması başarılı.
+- Yerel regresyon paketi: **37 test başarılı**; kaynak/marka/varlık doğrulaması başarılı.
 
 GitHub Actions sayfasının **Artifacts** bölümündeki compiled artifact'ini indirip
 ZIP içindeki JAR'ı çıkarın. `sources` artifact'i farklıdır; kaynak ZIP'i kurulabilir
 mod değildir. Artifact'ler GitHub'ın saklama süresine tabidir; süresi dolarsa aynı
 dal üzerinde iş akışını yeniden çalıştırın.
+
+## Açılış ekranı düzeltmeleri
+
+Kullanıcının önceki JAR ile bildirdiği bozuk açılış/takılma incelendi. Fotoğraf
+başlık atlası yerine font glyph'leri, doğru satır/UV ölçüleri ve saydam BL monogramı
+kullanılıyor. Intro Minecraft'ın yükleme renderer'ını artık iptal etmiyor; yükleme,
+hata işleme ve overlay kaldırma vanilla tarafından yürütülüyor. Özel menüde bir
+runtime hatası oluşursa oturumluk normal menü yedeği açılıyor.
+
+Free Character modülü ve BL config önek uyumluluğu eklendi. Detaylar ve eski bulut
+servisi sınırları: `docs/menu-and-config-recovery.md`. Maven + 37 test + yeniden
+üretilen görsel kontrolleri başarılı; bu düzeltmelerin kullanıcının cihazında oyun
+başlatma testi yapılmış gibi sunulmuyor.
 
 ## Kurtarma ve hata geçmişi
 

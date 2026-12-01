@@ -3,12 +3,12 @@
 ## Önce durum
 
 **Bu ZIP kurulabilir Minecraft modu değildir; kaynak teslimidir.**
-İçinde BlackList'e dönüştürülmüş 1.012 Java kaynak dosyası, varlıklar, `pom.xml`,
+İçinde BlackList'e dönüştürülmüş 1.014 Java kaynak dosyası, varlıklar, `pom.xml`,
 testler ve `.github/workflows/build.yml` bulunur. Decompiler çıktısındaki derleme
 hataları onarıldı; gerçek Minecraft/Fabric classpath'i üzerinde bütün kaynaklarla
 Maven package başarıyla tamamlandı. Oyun içi açılış testi henüz yapılmadı.
 
-Yeni JAR: [BlackListClient-1.21.11-compiled](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519/artifacts/15533405199).
+Yeni JAR: [BlackListClient-1.21.11-compiled](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46742010986/artifacts/15538846845).
 Artifact ZIP'ini açıp `BlackListClient-1.21.11-2.3.1.jar` dosyasını çıkarın.
 Minecraft 1.21.11 + Fabric Loader 0.19.5 + uyumlu Fabric API + Java 21 profiliyle
 önce temiz bir test ortamında deneyin. Kaynak ZIP'ini `mods` dizinine koymayın.

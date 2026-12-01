@@ -1,14 +1,14 @@
 # BlackList Client
 
 **Hedef:** Minecraft **1.21.11**, Fabric, Java **21**.
-**Durum:** Tam kaynak Maven derlemesi başarılı (**1.012 Java dosyası, 0 derleme hatası**).
+**Durum:** Tam kaynak Maven derlemesi başarılı (**1.014 Java dosyası, 0 derleme hatası**).
 **Oyun içi açılış testi henüz yapılmadı.**
 
 ## Derlenmiş JAR
 
-[Yeni JAR artifact’ini indir](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519/artifacts/15533405199)
+[Yeni JAR artifact’ini indir](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46742010986/artifacts/15538846845)
 — ZIP içinden `BlackListClient-1.21.11-2.3.1.jar` dosyasını çıkarın.
-[Başarılı Maven çalışması](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519).
+[Başarılı Maven çalışması](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46742010986).
 
 Yerelde yeniden derlemek için JDK 21, Maven 3.9+ ve Python 3.11+ ile:
 
@@ -22,6 +22,22 @@ mvn --batch-mode package
 Drive'daki `NewBlacklist.zip` içindeki 1.007 Java dosyası ve kaynaklar bu depoya
 alındı. Proje, decompile edilmiş kod içeriyor; orijinal derleme projesi arşivde yok.
 Doğrulanmış derleme sonucu ve oyun testi sınırları: [BUILD_STATUS.md](BUILD_STATUS.md).
+
+## Açılış düzeltmesi ve Free Character
+
+- Açılışta fotoğraf yazısı yerine fonttan çizilmiş **BlackList Client** typewriter
+  animasyonu, saydam BL monogramı ve yumuşak parlama kullanılır. Atlas satırları
+  yeni yazının uzunluğuyla eşleşir.
+- Özel intro artık Minecraft'ın yükleme renderer'ını veya tamamlanma akışını iptal
+  etmez. Özel menü hata verirse normal Minecraft menüsüne geçer.
+- **Client → Render → Free Character:** sol fareyle tut/sürükle/bırak-fırlat,
+  ekran sınırları, **Hide Name** ve **Show Character** ayarları.
+- Config önekleri `BL-…` olarak standartlaşır; eski önekler yalnızca içe aktarma
+  uyumluluğu için okunur. Eski bulut servisi olmadan koddan veri indirilemez.
+- **37 regresyon testi**, tam kaynak Maven ve yeniden üretilen varlık kontrolleri
+  başarılı. Bu sürümün Aerix/Android üzerinde oyun içi açılışı henüz doğrulanmadı.
+
+[Kullanım, güvenli menü ve eski config sınırları](docs/menu-and-config-recovery.md).
 
 ## Kaynak ZIP'i ve build.yml
 
