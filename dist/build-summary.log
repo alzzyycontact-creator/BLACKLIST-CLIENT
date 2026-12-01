@@ -1,5 +1,5 @@
 
-4:36:34 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
+4:53:37 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
 
 @jhubbardsf/svelte-sortablejs@1.1.0
 
@@ -12,7 +12,7 @@ computing gzip size...
 [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
 [2mdist/[22m[2massets/[22m[35mindex-BAhXhQk-.css  [39m[1m[2m 92.08 kB[22m[1m[22m[2m │ gzip:  15.83 kB[22m
 [2mdist/[22m[2massets/[22m[36mindex-D9hkfA5h.js   [39m[1m[2m494.21 kB[22m[1m[22m[2m │ gzip: 163.35 kB[22m
-[32m✓ built in 18.25s[39m
+[32m✓ built in 12.93s[39m
 
 > Task :bundleTheme
 [36mDeleted resources folder[0m
@@ -55,6 +55,6 @@ Cannot remap baseUrl because it does not exist in any of the targets [] or their
 
 [Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 10m 20s
+BUILD SUCCESSFUL in 9m 57s
 17 actionable tasks: 17 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.0/userguide/configuration_cache_enabling.html
