@@ -1,0 +1,22 @@
+{
+  "kind": "user-supplied-reference-only-not-a-blacklist-build",
+  "github_repository": "alzzyycontact-creator/BLACKLIST-CLIENT",
+  "github_commit": "3eb43c794c80d73e21124ebabc74f10cee192815",
+  "github_path": "LarpClient-1.21.11-2.3.1-recovered.jar",
+  "url": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/blob/3eb43c794c80d73e21124ebabc74f10cee192815/LarpClient-1.21.11-2.3.1-recovered.jar",
+  "sha256": "8caea2f11daa6ae5ce0ac74f0135c9b17d050f3e23341b5d8799810e80f5b58e",
+  "bytes": 19282759,
+  "minecraft_requirement": "~1.21.11",
+  "fabric_loader_requirement": ">=0.19.5",
+  "java_requirement": ">=21",
+  "client_version": "2.3.1",
+  "class_count": 1842,
+  "class_file_major_versions": [
+    65
+  ],
+  "source_project_build_files_present": false,
+  "archive_integrity_error": null,
+  "matches_recovered_jar_sha256_from_supplied_source_archive": true,
+  "new_blacklist_mod_produced": false,
+  "game_launch_tested": false
+}

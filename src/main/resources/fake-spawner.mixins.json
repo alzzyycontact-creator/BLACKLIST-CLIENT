@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.blacklist.obf.q4031f93fe72647cb.qf0760104d736e456",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.blacklist.obf.q4031f93fe72647cb.qf0760104d736e456.ClientSupport192",
+  "client": [
+    "ClientInteractionManagerMixin182",
+    "Minecraft638Mixin187",
+    "Minecraft1937Mixin200",
+    "Minecraft2818Mixin191",
+    "ClientNetworkHandlerMixin198",
+    "WorldRendererMixin195",
+    "Minecraft853Mixin183",
+    "Minecraft9959Mixin190",
+    "Minecraft10442Mixin203",
+    "Minecraft1799Mixin186",
+    "Minecraft465Mixin184",
+    "Minecraft481Mixin196",
+    "Minecraft329Mixin194",
+    "Minecraft759Mixin202",
+    "Minecraft916Mixin193",
+    "Minecraft10428Mixin189",
+    "MinecraftClientMixin197",
+    "Minecraft312Mixin201",
+    "ClientTargetMixin199",
+    "q27f5790f37297af8.qc4048a9d804d2441.ClientTargetMixin188",
+    "ClientNetworkHandlerMixin185"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

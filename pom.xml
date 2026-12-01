@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.blacklistclient</groupId>
+  <artifactId>blacklist-client-source</artifactId>
+  <version>2.3.1</version>
+  <!-- Sources use production intermediary names. The real compiler prepares the
+       Minecraft/Fabric classpath, applies AW, and packages only after javac succeeds. -->
+  <packaging>pom</packaging>
+  <name>BlackList Client</name>
+  <description>Full-source Minecraft 1.21.11 Fabric client build through Maven and the Java 21 compiler.</description>
+  <url>https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT</url>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <minecraft.version>1.21.11</minecraft.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <python.executable>python3</python.executable>
+    <skip.binary.check>false</skip.binary.check>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>validate-source-migration</id>
+            <phase>validate</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>${python.executable}</executable>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <arguments><argument>tools/validate_project.py</argument></arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>compile-intermediary-client</id>
+            <phase>compile</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <skip>${skip.binary.check}</skip>
+              <executable>${python.executable}</executable>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <arguments>
+                <argument>tools/build_client.py</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <profile>
+      <id>source-bundle</id>
+      <!-- Explicit source ZIP mode. This never creates or claims to create a mod JAR. -->
+      <properties><skip.binary.check>true</skip.binary.check></properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>package-source-zip</id>
+                <phase>package</phase>
+                <goals><goal>exec</goal></goals>
+                <configuration>
+                  <executable>${python.executable}</executable>
+                  <workingDirectory>${project.basedir}</workingDirectory>
+                  <arguments><argument>tools/package_sources.py</argument></arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

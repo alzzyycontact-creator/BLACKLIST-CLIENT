@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "blacklist-client",
+  "version": "2.3.1",
+  "name": "BlackList Client",
+  "icon": "assets/blacklist-client/icon.png",
+  "description": "BlackList client for Minecraft 1.21.11; clean ZIP restoration.",
+  "authors": [
+    "Alzzyy"
+  ],
+  "contact": {
+    "homepage": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT",
+    "sources": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT"
+  },
+  "license": "LicenseRef-BlackListClient-EULA",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.blacklistclient.BlackListClient"
+    ]
+  },
+  "mixins": [
+    "blacklistclient.mixins.json",
+    "fake-spawner.mixins.json"
+  ],
+  "accessWidener": "blacklistclient.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/MinecraftAuth-5.0.2.jar"
+    },
+    {
+      "file": "META-INF/jars/gson-1.9.2.jar"
+    },
+    {
+      "file": "META-INF/jars/httpclient-1.9.2.jar"
+    }
+  ]
+}
