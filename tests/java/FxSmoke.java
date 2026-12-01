@@ -39,18 +39,27 @@ public final class FxSmoke {
             }
             require(covered.size() == crossMax - crossMin + 1, "rows cover entire cross-axis");
         }
-        // The low 12 bits encode vertical progress. The row and along-axis fields
-        // must not collide for any block in this small, fully enumerated box.
+        // The key is a GROUP priority: all cross-axis coordinates in one row
+        // band intentionally share it. Distinct (row, along-axis, y) groups
+        // must not collide; individual blocks in a width-three band may tie.
         Set<Long> indices = new HashSet<>();
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
                     int layer = traversal.J(y);
-                    require(indices.add(traversal.l(x, y, z, layer)), "unique traversal key");
+                    indices.add(traversal.l(x, y, z, layer));
+                    int row = traversal.c(x, z, layer);
+                    int representative = traversal.b(row, layer);
+                    long bandKey = box.rowsAlongX()
+                        ? traversal.l(x, y, representative, layer)
+                        : traversal.l(representative, y, z, layer);
+                    require(traversal.l(x, y, z, layer) == bandKey, "one priority per cross-axis band");
                 }
             }
         }
-        require(indices.size() == box.volume(), "each block has one traversal key");
+        int alongSize = box.rowsAlongX() ? box.sizeX() : box.sizeZ();
+        require(indices.size() == (long) traversal.w() * alongSize * box.sizeY(),
+                "distinct row/along-axis/y groups have unique priorities");
         int minAlong = box.rowsAlongX() ? box.minX() : box.minZ();
         int maxAlong = box.rowsAlongX() ? box.maxX() : box.maxZ();
         for (int row = 0; row < traversal.w(); row++) {

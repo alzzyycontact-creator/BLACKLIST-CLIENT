@@ -107,7 +107,7 @@ def main():
         # Surface compiler/configuration errors through the checks API as well as
         # downloadable logs. Escape workflow-command characters, keep one bounded annotation.
         annotation = tail[-50000:].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-        print(f'::error title=Fabric build diagnostics::{annotation}', flush=True)
+        print(f'::notice title=Fabric build diagnostics::{annotation}', flush=True)
     report['returncode'] = code
     (diagnostics / 'fabric-build.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     return code

@@ -40,7 +40,7 @@ class FabricBuildTests(unittest.TestCase):
             builder.development_access_widener('accessWidener v2 named\n')
 
     def test_missing_gradle_fails_without_claiming_a_binary(self):
-        with tempfile.TemporaryDirectory() as directory, patch.object(builder, 'ROOT', Path(directory)), patch.object(builder.shutil, 'which', return_value=None), contextlib.redirect_stderr(io.StringIO()):
+        with tempfile.TemporaryDirectory() as directory, patch.object(builder, 'ROOT', Path(directory)), patch.object(builder.shutil, 'which', return_value=None), contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
             self.assertNotEqual(builder.main(), 0)
             report = json.loads((Path(directory) / 'target/diagnostics/fabric-build.json').read_text())
             self.assertFalse(report['compiled'])
