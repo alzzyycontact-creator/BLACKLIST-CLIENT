@@ -1,0 +1,17 @@
+# Local imports, tools and build products
+.arena/
+.venv/
+.cache/
+google_drive/
+__pycache__/
+*.pyc
+target/
+build/
+.gradle/
+.idea/
+*.iml
+run/
+logs/
+.env
+.env.*
+!.env.example

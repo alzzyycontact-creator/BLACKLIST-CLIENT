@@ -1,0 +1,25 @@
+name: Source and branding validation (not a binary build)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate recovered source tree with Maven
+        run: mvn --batch-mode --no-transfer-progress validate
+      - name: Test validation and packaging guard
+        run: python3 -m unittest discover -s tests -v
+      - name: Explain source-only status
+        run: cat BUILD_STATUS.md >> "$GITHUB_STEP_SUMMARY"

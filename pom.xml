@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.blacklistclient</groupId>
+  <artifactId>blacklist-client-source</artifactId>
+  <version>2.3.1</version>
+  <!-- This POM validates the recovered source tree. It is NOT a Fabric compiler.
+       Packaging fails explicitly until the decompiled project is restored. -->
+  <packaging>pom</packaging>
+  <name>BlackList Client — source migration</name>
+  <description>Source checks for the Minecraft 1.21.11 Fabric client; binary build not yet recovered.</description>
+  <url>https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT</url>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <minecraft.version>1.21.11</minecraft.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <python.executable>python3</python.executable>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>validate-source-migration</id>
+            <phase>validate</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>${python.executable}</executable>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <arguments><argument>tools/validate_project.py</argument></arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>reject-unverified-binary-build</id>
+            <phase>compile</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>${python.executable}</executable>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <arguments>
+                <argument>tools/validate_project.py</argument>
+                <argument>--require-buildable</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
