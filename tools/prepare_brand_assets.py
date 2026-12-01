@@ -189,7 +189,7 @@ def startup_images():
     These dimensions are the c9/sx UV contract, not the old eleven-row atlas.
     """
     font_path = ASSETS / 'font/semibold.ttf'
-    font = ImageFont.truetype(str(font_path), 52)
+    font = ImageFont.truetype(str(font_path), 52, layout_engine=ImageFont.Layout.BASIC)
     atlas = Image.new('RGBA', (512, STARTUP_GLOW_Y + 256))
     draw = ImageDraw.Draw(atlas)
     bounds = draw.textbbox((0, 0), STARTUP_TITLE, font=font)
@@ -203,7 +203,7 @@ def startup_images():
     atlas.alpha_composite(glow, (0, STARTUP_GLOW_Y))
     logo = Image.new('RGBA', (64, 64))
     pen = ImageDraw.Draw(logo)
-    monogram = ImageFont.truetype(str(font_path), 38)
+    monogram = ImageFont.truetype(str(font_path), 38, layout_engine=ImageFont.Layout.BASIC)
     box = pen.textbbox((0, 0), 'BL', font=monogram)
     pen.text(((64 - box[2] + box[0]) / 2 - box[0], (64 - box[3] + box[1]) / 2 - box[1]),
              'BL', font=monogram, fill='white')
