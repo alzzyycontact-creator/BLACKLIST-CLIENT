@@ -55,8 +55,8 @@ jobs:
         run: |
           cd lb
           ls -la build/libs
-          JAR=$(find build/libs -maxdepth 1 -name 'blacklist-client-*.jar' ! -name '*-sources.jar' | head -1)
-          SRC=$(find build/libs -maxdepth 1 -name 'blacklist-client-*-sources.jar' | head -1)
+          JAR=$(find build/libs -maxdepth 1 -name 'blacklist-*.jar' ! -name '*-sources.jar' | head -1)
+          SRC=$(find build/libs -maxdepth 1 -name 'blacklist-*-sources.jar' | head -1)
           [ -n "$JAR" ] || { echo "no jar built" >&2; exit 1; }
           printf 'Blacklist Client 1.0.0 (Minecraft 1.21.11, Fabric)\n' > INSTALL.txt
           printf '====================================================\n' >> INSTALL.txt

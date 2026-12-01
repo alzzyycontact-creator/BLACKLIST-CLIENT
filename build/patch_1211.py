@@ -143,7 +143,10 @@ with open(gp, encoding="utf-8") as fh:
     props = fh.read()
 import re
 props = re.sub(r"(?m)^mod_version=.*$", "mod_version=1.0.0", props)
-props = re.sub(r"(?m)^archives_base_name=.*$", "archives_base_name=blacklist-client", props)
+# archives_base_name MUST stay exactly "blacklist": Kotlin 2.3 (<2.4) derives
+# the internal-accessor suffix (e.g. getInteractionRange$blacklist) from this
+# base name, and the rebranded Java mixin sources reference $blacklist.
+props = re.sub(r"(?m)^archives_base_name=.*$", "archives_base_name=blacklist", props)
 with open(gp, "w", encoding="utf-8") as fh:
     fh.write(props)
-print("[5] gradle.properties: mod_version=1.0.0, archives_base_name=blacklist-client")
+print("[5] gradle.properties: mod_version=1.0.0, archives_base_name=blacklist")
