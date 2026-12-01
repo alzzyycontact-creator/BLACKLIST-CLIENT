@@ -4,12 +4,77 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      rename_all_types:
+        description: 'Generate compiler-attributed names for all remaining obfuscated Java files'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
   checks: write
 
 jobs:
+  name-all-types:
+    if: github.event_name == 'workflow_dispatch' && inputs.rename_all_types
+    name: Assign all source type names with compiler symbol resolution
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/fcc0466e-blacklist-client
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: target/dependencies
+          key: mc-fabric-${{ runner.os }}-1.21.11-${{ hashFiles('tools/build_client.py', 'tools/java/ApplyAccessWidener.java', 'pom.xml', 'src/main/resources/blacklistclient.accesswidener') }}
+      - name: Resolve real Minecraft and Fabric symbols
+        run: python3 tools/build_client.py --prepare-only
+      - name: Rename only compiler-resolved type symbols
+        run: |
+          mkdir -p target/naming-tool
+          javac --release 21 -d target/naming-tool tools/java/RenameSourceTypes.java
+          java -Xmx5g -cp target/naming-tool RenameSourceTypes "$PWD" recovery/type-names.tsv
+          python3 tools/finish_type_names.py
+          python3 tools/restore_clean_sources.py
+      - name: Compile every renamed source before saving changes
+        shell: bash
+        run: |
+          set -o pipefail
+          mvn --batch-mode --no-transfer-progress package 2>&1 | tee target/diagnostics/type-naming-build.log
+      - name: Publish naming compiler diagnostics
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/publish_compile_diagnostics.py
+      - name: Save successful attributed rename only on the active branch
+        run: |
+          git config user.name 'arena-agent'
+          git config user.email '297053741+arena-agent@users.noreply.github.com'
+          git add src/main tools tests recovery
+          git commit -m "Name all 826 remaining obfuscated Java files with compiler-resolved references"
+          git push origin HEAD:arena/fcc0466e-blacklist-client
+      - name: Upload naming diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackList-type-naming-diagnostics
+          path: |
+            target/diagnostics/*
+            recovery/type-name-edits.tsv
+
   source-zip:
     name: Validate and package source ZIP
     runs-on: ubuntu-latest

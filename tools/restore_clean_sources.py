@@ -4,6 +4,7 @@
 No old feature source tree or binary reference is read. The restoration patch
 contains reviewed javac/decompiler repairs and requested artwork substitutions.
 """
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -45,6 +46,32 @@ def restore():
             new_name = tokens.get(source.stem)
             if new_name:
                 source.rename(source.with_name(new_name + '.java'))
+        replay = ROOT / 'recovery/type-name-edits.tsv'
+        if replay.exists():
+            # Replay only compiler-attributed, byte-checked edits. No broad short
+            # name regex can confuse a field/method with a same-spelled class.
+            pending = {}
+            for line in replay.read_text().splitlines():
+                name, start, end, before, after = line.split('\t')
+                if not name.startswith('src/main/java/'):
+                    continue
+                pending.setdefault(name[len('src/main/java/'):], []).append(
+                    (int(start), int(end), base64.b64decode(before), base64.b64decode(after)))
+            for name, changes in pending.items():
+                path = work / name
+                data = path.read_bytes()
+                for start, end, before, after in sorted(changes, reverse=True):
+                    if data[start:end] != before:
+                        raise ValueError(f'Stale attributed edit: {name}:{start}')
+                    data = data[:start] + after + data[end:]
+                path.write_bytes(data)
+            for row in json.loads((ROOT / 'recovery/type-names.json').read_text())['types']:
+                if row['before'] != row['after']:
+                    old = work / (row['before'].replace('.', '/') + '.java')
+                    new = work / (row['after'].replace('.', '/') + '.java')
+                    if new.exists():
+                        raise ValueError(f'Type-name collision: {new}')
+                    old.rename(new)
         target = ROOT / 'src/main/java'
         if target.exists():
             shutil.rmtree(target)
