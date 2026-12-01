@@ -101,6 +101,13 @@ def main():
         print(f'Fabric build failed: {exc}', file=sys.stderr)
         report['error'] = str(exc)
         code = 2
+    if code != 0:
+        log_path = diagnostics / 'fabric-build.log'
+        tail = '\n'.join(log_path.read_text(encoding='utf-8', errors='replace').splitlines()[-160:]) if log_path.exists() else report.get('error', 'Fabric build failed')
+        # Surface compiler/configuration errors through the checks API as well as
+        # downloadable logs. Escape workflow-command characters, keep one bounded annotation.
+        annotation = tail[-50000:].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+        print(f'::error title=Fabric build diagnostics::{annotation}', flush=True)
     report['returncode'] = code
     (diagnostics / 'fabric-build.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     return code
