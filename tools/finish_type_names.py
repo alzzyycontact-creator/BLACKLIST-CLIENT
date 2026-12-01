@@ -38,6 +38,8 @@ def adapt_tool_paths():
     referenced = ['fx', 'gp', 'l9', 'wc', 'h7', 'e6', 'f6', 'jb', 'c', 'yy', 'ti', 'gd', 'f1', 'q8']
     for path in [*sorted((ROOT / 'tests').glob('*.py')), ROOT / 'tools/validate_project.py',
                  ROOT / 'tools/source_compile_probe.py', ROOT / 'tools/prepare_brand_assets.py']:
+        if path.name == 'test_type_naming.py':
+            continue  # Independent same-spelling regression fixture, not client source.
         text = path.read_text()
         # Full source paths, including duplicate short names in the module package.
         for before, after in mapping.items():

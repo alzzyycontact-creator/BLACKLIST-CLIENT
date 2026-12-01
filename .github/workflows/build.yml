@@ -54,7 +54,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          mvn --batch-mode --no-transfer-progress package 2>&1 | tee target/diagnostics/type-naming-build.log
+          python3 tools/build_client.py 2>&1 | tee target/diagnostics/type-naming-build.log
       - name: Publish naming compiler diagnostics
         if: always()
         continue-on-error: true
