@@ -1,0 +1,92 @@
+name: Build readiness and source ZIP
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-zip:
+    name: Validate and package source ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image test dependency
+        run: python3 -m pip install -r tools/requirements.txt
+      - name: Package sources through Maven (not a mod JAR)
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p target
+          mvn --batch-mode --no-transfer-progress -Psource-bundle package 2>&1 | tee target/source-bundle.log
+      - name: Ensure source fallback exists even if validation or Maven failed
+        if: always()
+        run: python3 tools/package_sources.py
+      - name: Upload source ZIP and packaging log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackListClient-1.21.11-sources
+          path: |
+            target/BlackListClient-1.21.11-sources.zip
+            target/source-bundle.log
+            docs/reference-jar.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Explain source artifact
+        if: always()
+        run: |
+          echo '## Source ZIP, not a compiled client' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Download BlackListClient-1.21.11-sources from Artifacts. Its manifest explicitly marks it as source-only.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Read BUILD_INSTRUCTIONS.md. A successful source ZIP job does NOT mean that a Fabric mod was compiled.' >> "$GITHUB_STEP_SUMMARY"
+
+  client-readiness:
+    name: Check client compilation blockers (no fake JAR)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image test dependency
+        run: python3 -m pip install -r tools/requirements.txt
+      - name: Collect real javac errors through Maven (one independent class only)
+        id: javac-probe
+        continue-on-error: true
+        run: mvn --batch-mode --no-transfer-progress -Pcompile-probe test
+      - name: Check whether the default Maven package can proceed
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p target/diagnostics
+          mvn --batch-mode --no-transfer-progress package 2>&1 | tee target/diagnostics/maven-package.log
+      - name: Upload compiler and Maven diagnostics, including on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackListClient-build-diagnostics
+          path: |
+            target/diagnostics/*.log
+            target/diagnostics/*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Explain binary status
+        if: always()
+        run: |
+          cat BUILD_STATUS.md >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This job must not be interpreted as a client build: the source readiness gate currently fails, and no BlackList mod JAR is produced. The separate source-zip job still provides the requested ZIP.' >> "$GITHUB_STEP_SUMMARY"

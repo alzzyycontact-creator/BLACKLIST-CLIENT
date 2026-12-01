@@ -1,0 +1,16 @@
+{
+  "archive_name": "blacklistsrc.zip",
+  "archive_bytes": 16804286,
+  "archive_sha256": "06ec97dd46595fcbfc373c824119dba16594e25653a7a6530c3d6cd2b5df3832",
+  "drive_file_id": "1SWOi9rziB1Z2ANPNfAl3fzUr1gK9T8d6",
+  "imported_on": "2026-12-01",
+  "archive_files": 1361,
+  "java_sources": 1012,
+  "extraction": "Removed single top-level directory; kept existing root files unchanged; excluded .git and traversal paths.",
+  "runnable_mod_verified": false,
+  "notes": [
+    "The archive already targets Minecraft 1.21.11 / Fabric / Java 21.",
+    "Imported POM is source-only, not a Fabric compiler or remapper.",
+    "The root recovered JAR is an existing reference input, not a build output."
+  ]
+}
