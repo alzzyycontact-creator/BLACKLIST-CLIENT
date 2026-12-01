@@ -136,3 +136,25 @@ class Generics {
                 result = subprocess.run(['java', '-cp', directory, tool, str(ROOT / 'src/main/java')],
                                         check=True, capture_output=True, text=True)
                 self.assertEqual(result.stdout, '', tool)
+
+    def test_recovered_module_static_string_initializers(self):
+        expected = {
+            'EmotesModule': ('c', '[Playing {} from slot {} (camera switch={}, prop={}), none, Emotes, none]'),
+            'AnimationsModule': ('b', '[Mode 3, Normal, Swipe, Mode 2, Smooth, Mode 4, None, Module 6, Smooth 2, Spin, Twist, Default, Old, Mode 1, Mode 5]'),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            for name, (field, strings) in expected.items():
+                source = (ROOT / f'src/main/java/com/blacklistclient/module/{name}.java').read_text()
+                start = source.index('   static {')
+                end = source.index('   private static final class Type_f', start) if name == 'EmotesModule' else source.rindex('}')
+                # Compile and execute the actual initializer/decryptors, not a copied implementation.
+                fixture = directory / f'{name}.java'
+                fixture.write_text(f'public class {name} {{ private static final String[] {field};\n'
+                                   + source[start:end]
+                                   + f'public static void main(String[] args) {{ System.out.print(java.util.Arrays.toString({field})); }}\n}}')
+                subprocess.run(['javac', '--release', '21', '-d', str(directory), str(fixture)],
+                               check=True, capture_output=True, text=True)
+                result = subprocess.run(['java', '-cp', str(directory), name], check=True,
+                                        capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.stdout, strings)

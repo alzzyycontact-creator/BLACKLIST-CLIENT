@@ -424,6 +424,81 @@ public final class EmotesModule extends Module {
       }
    }
 
+   static {
+      String[] var5 = new String[4];
+      int var3 = 0;
+      String var2 = "GK]\u001cM7-7\\AEB+%z\u0007O\tK-jlZ\u001cMG8'rU]EW.#cDTX_$f7WN\nTd1j\u000e\u0004yHR\u0000";
+      int var4 = "GK]\u001cM7-7\\AEB+%z\u0007O\tK-jlZ\u001cMG8'rU]EW.#cDTX_$f7WN\nTd1j\u000e\u0004yHR\u0000".length();
+      char var1 = '3';
+      int var7 = -1;
+
+      label24:
+      while (true) {
+         String var10000 = var2.substring(++var7, var7 + var1);
+         byte var10001 = -1;
+
+         while (true) {
+            String var12 = a(a(var10000));
+            switch (var10001) {
+               case 0:
+                  var5[var3++] = var12;
+                  if ((var7 += var1) >= var4) {
+                     c = var5;
+                     break label24;
+                  }
+
+                  var1 = var2.charAt(var7);
+                  break;
+               default:
+                  var5[var3++] = var12;
+                  if ((var7 += var1) < var4) {
+                     var1 = var2.charAt(var7);
+                     continue label24;
+                  }
+
+                  var2 = "RJS\u0011A*\u0004yHR\u0000";
+                  var4 = "RJS\u0011A*\u0004yHR\u0000".length();
+                  var1 = 6;
+                  var7 = -1;
+            }
+
+            var10000 = var2.substring(++var7, var7 + var1);
+            var10001 = 0;
+         }
+      }
+   }
+
+   // $VF: synthetic method
+   private static char[] a(String var0) {
+      char[] var10000 = var0.toCharArray();
+      if (var10000.length < 2) {
+         var10000[0] = (char)(var10000[0] ^ 74);
+      }
+
+      return var10000;
+   }
+
+   // $VF: synthetic method
+   private static String a(char[] var0) {
+      int var10002 = var0.length;
+      char[] var10001 = var0;
+      int var10000 = var10002;
+
+      for (int var1 = 0; var10000 > var1; var1++) {
+         var10001[var1] = (char)(var10001[var1] ^ switch (var1 % 7) {
+            case 0 -> 23;
+            case 1 -> 39;
+            case 2 -> 60;
+            case 3 -> 101;
+            case 4 -> 36;
+            case 5 -> 89;
+            default -> 74;
+         });
+      }
+
+      return new String(var10001).intern();
+   }
+
    private static final class Type_f extends li {
       Type_f(String var1, String var2, String var3) {
          super(var1, var2, var3, fj.e());

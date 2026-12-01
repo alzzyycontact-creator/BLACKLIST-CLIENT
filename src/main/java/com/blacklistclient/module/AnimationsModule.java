@@ -353,4 +353,79 @@ public class AnimationsModule extends Module {
          var0.remove("Swing Speed");
       }
    }
+   static {
+      String[] var5 = new String[15];
+      int var3 = 0;
+      String var2 = "i\fA~j*\u0006j\fWv+u\u0005w\u0014Lk/\u0006i\fA~j+\u0006w\u000eJt>q\u0006i\fA~j-\u0004j\fK~\bi\fAn&|@\u0012\bw\u000eJt>q@\u0016\u0004w\u0013Lu\u0005p\u0014Lh>\u0007`\u0006Cz?u\u0014\u0003k\u000fA";
+      int var4 = "i\fA~j*\u0006j\fWv+u\u0005w\u0014Lk/\u0006i\fA~j+\u0006w\u000eJt>q\u0006i\fA~j-\u0004j\fK~\bi\fAn&|@\u0012\bw\u000eJt>q@\u0016\u0004w\u0013Lu\u0005p\u0014Lh>\u0007`\u0006Cz?u\u0014\u0003k\u000fA"
+         .length();
+      char var1 = 6;
+      int var7 = -1;
+
+      label24:
+      while (true) {
+         String var10000 = var2.substring(++var7, var7 + var1);
+         byte var10001 = -1;
+
+         while (true) {
+            String var12 = a(a(var10000));
+            switch (var10001) {
+               case 0:
+                  var5[var3++] = var12;
+                  if ((var7 += var1) >= var4) {
+                     b = var5;
+                     break label24;
+                  }
+
+                  var1 = var2.charAt(var7);
+                  break;
+               default:
+                  var5[var3++] = var12;
+                  if ((var7 += var1) < var4) {
+                     var1 = var2.charAt(var7);
+                     continue label24;
+                  }
+
+                  var2 = "i\fA~j(\u0006i\fA~j,";
+                  var4 = "i\fA~j(\u0006i\fA~j,".length();
+                  var1 = 6;
+                  var7 = -1;
+            }
+
+            var10000 = var2.substring(++var7, var7 + var1);
+            var10001 = 0;
+         }
+      }
+   }
+
+   // $VF: synthetic method
+   private static char[] a(String var0) {
+      char[] var10000 = var0.toCharArray();
+      if (var10000.length < 2) {
+         var10000[0] = (char)(var10000[0] ^ 96);
+      }
+
+      return var10000;
+   }
+
+   // $VF: synthetic method
+   private static String a(char[] var0) {
+      int var10002 = var0.length;
+      char[] var10001 = var0;
+      int var10000 = var10002;
+
+      for (int var1 = 0; var10000 > var1; var1++) {
+         var10001[var1] = (char)(var10001[var1] ^ switch (var1 % 7) {
+            case 0 -> 36;
+            case 1 -> 99;
+            case 2 -> 37;
+            case 3 -> 27;
+            case 4 -> 74;
+            case 5 -> 25;
+            default -> 96;
+         });
+      }
+
+      return new String(var10001).intern();
+   }
 }
