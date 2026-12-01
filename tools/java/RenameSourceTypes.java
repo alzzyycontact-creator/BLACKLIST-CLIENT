@@ -91,7 +91,12 @@ public final class RenameSourceTypes {
                         String after = replacement(trees.getElement(getCurrentPath()));
                         if (after != null) {
                             long end = positions.getEndPosition(unit, node);
-                            add(file, source, end - node.getIdentifier().length(), end, simple(after));
+                            long start = end - node.getIdentifier().length();
+                            // Attribution synthesizes qualified inferred types for
+                            // var/lambda locals; those nodes have no source token.
+                            if (start >= 0 && end <= source.length()
+                                    && source.substring((int)start, (int)end).equals(node.getIdentifier().toString()))
+                                add(file, source, start, end, simple(after));
                         }
                         return super.visitMemberSelect(node, unused);
                     }
