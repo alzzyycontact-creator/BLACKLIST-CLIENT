@@ -42,10 +42,12 @@ jobs:
       - name: Resolve real Minecraft and Fabric symbols
         run: python3 tools/build_client.py --prepare-only
       - name: Rename only compiler-resolved type symbols
+        shell: bash
         run: |
-          mkdir -p target/naming-tool
+          set -o pipefail
+          mkdir -p target/naming-tool target/diagnostics
           javac --release 21 -d target/naming-tool tools/java/RenameSourceTypes.java
-          java -Xmx5g -cp target/naming-tool RenameSourceTypes "$PWD" recovery/type-names.tsv
+          java -Xmx5g -cp target/naming-tool RenameSourceTypes "$PWD" recovery/type-names.tsv 2>&1 | tee target/diagnostics/client-javac.log
           python3 tools/finish_type_names.py
           python3 tools/restore_clean_sources.py
       - name: Compile every renamed source before saving changes

@@ -115,7 +115,7 @@ public final class RenameSourceTypes {
                             if (!value.equals(after)) {
                                 long start = positions.getStartPosition(unit, node), end = positions.getEndPosition(unit, node);
                                 String raw = source.substring((int)start, (int)end);
-                                String updated = literal(raw);
+                                String updated = raw.equals("\"" + value + "\"") ? "\"" + after + "\"" : literal(raw);
                                 if (raw.equals(updated)) throw new IllegalStateException("Escaped class literal needs review: " + file);
                                 add(file, source, start, end, updated);
                             }
