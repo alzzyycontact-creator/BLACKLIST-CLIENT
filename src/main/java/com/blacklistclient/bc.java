@@ -27,11 +27,11 @@ public final class bc {
             var1 = Math.clamp(Double.parseDouble(var3.group(1)) / 1000.0, -60.0, 60.0);
          }
 
-         ArrayList var4 = new ArrayList();
+         ArrayList<com.blacklistclient.bc.p> var4 = new ArrayList<>();
 
          for (String var8 : var0.split("\\R")) {
             Matcher var9 = O.matcher(var8);
-            ArrayList var10 = new ArrayList();
+            ArrayList<java.lang.Double> var10 = new ArrayList<>();
             int var11 = 0;
 
             while (var9.find()) {
@@ -57,7 +57,7 @@ public final class bc {
          }
 
          var4.sort(Comparator.comparingDouble(bc.p::seconds));
-         ArrayList var16 = new ArrayList();
+         ArrayList<com.blacklistclient.bc.p> var16 = new ArrayList<>();
 
          for (bc.p var18 : var4) {
             if (!var16.isEmpty() && ((bc.p)var16.getLast()).seconds == var18.seconds) {

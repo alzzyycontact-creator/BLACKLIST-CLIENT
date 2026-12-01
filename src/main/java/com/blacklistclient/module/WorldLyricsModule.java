@@ -152,7 +152,7 @@ public final class WorldLyricsModule extends Module {
             }
 
             double var13 = this.s.G("Floating") ? 1.5 : (this.s.G("Dreamy") ? 2.2 : 0.65);
-            List var9 = this.g
+            List<com.blacklistclient.yn.Type_u> var9 = this.g
                .w(
                   var1.field_63078.field_1352,
                   var1.field_63078.field_1351,
@@ -167,7 +167,7 @@ public final class WorldLyricsModule extends Module {
                );
             int var10 = this.P.G("Pop") ? 1 : (this.P.G("Wave") ? 2 : 0);
             int var11 = this.X.getValue() ? ez.a | 0xFF000000 : 0;
-            List var12 = var9.stream()
+            List<com.blacklistclient.im.u> var12 = var9.stream()
                .map(
                   var3x -> new im.u(
                      var3x.text(),

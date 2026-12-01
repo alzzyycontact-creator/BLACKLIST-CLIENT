@@ -382,9 +382,9 @@ public class StorageESPModule extends Module {
                byte var11 = 0;
                float var12 = this.J.getValue().floatValue();
                int var13 = this.E.getValue().intValue();
-               HashSet var14 = new HashSet();
-               ArrayList var15 = new ArrayList();
-               ArrayList var16 = new ArrayList();
+               HashSet<net.minecraft.class_2338> var14 = new HashSet<>();
+               ArrayList<float[]> var15 = new ArrayList<>();
+               ArrayList<com.blacklistclient.module.StorageESPModule.Type_f> var16 = new ArrayList<>();
 
                for (class_2586 var18 : this.g) {
                   if (var16.size() >= var13) {

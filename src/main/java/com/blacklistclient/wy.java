@@ -25,8 +25,8 @@ public final class wy {
       boolean var8 = var0.l();
       int var9 = var8 ? var7.minX() : var7.minZ();
       int var10 = var8 ? var7.maxX() : var7.maxZ();
-      ArrayList var11 = new ArrayList();
-      HashSet var12 = new HashSet();
+      ArrayList<com.blacklistclient.wy.s> var11 = new ArrayList<>();
+      HashSet<java.lang.Long> var12 = new HashSet<>();
       int[] var13 = new int[]{Integer.MIN_VALUE};
       int var14 = var0.w();
       int var15 = var2 - var5;
@@ -44,7 +44,7 @@ public final class wy {
             if (var15 > 0 && var2 <= var6 + 1 && var22 >= var15 + 1) {
                for (int var34 = 1; var34 <= var15; var34++) {
                   int var37 = var2 + 1 - var34;
-                  ArrayList var38 = new ArrayList(3);
+                  ArrayList<com.blacklistclient.wy.y> var38 = new ArrayList<>(3);
 
                   for (int var39 = var37 + 1; var39 >= var37 - 1; var39--) {
                      if (var39 >= var5 && var39 <= var6) {
@@ -69,7 +69,7 @@ public final class wy {
 
             for (int var29 = var27; var29 != var28 + var26; var29 += var26) {
                int var30 = var26 > 0 ? Math.min(var29 - 1, var18) : Math.max(var29 + 1, var18);
-               ArrayList var31 = new ArrayList();
+               ArrayList<com.blacklistclient.wy.y> var31 = new ArrayList<>();
 
                for (int var32 = var6; var32 >= var5; var32--) {
                   wy.y var33 = W(var8, var20, var32, var29);
@@ -94,7 +94,7 @@ public final class wy {
    }
 
    private static wy.s c(wy.f var0, boolean var1, int var2, int var3, int[] var4, int var5, int var6, int var7, boolean var8, Set<Long> var9, int[] var10) {
-      ArrayList var11 = new ArrayList();
+      ArrayList<com.blacklistclient.wy.y> var11 = new ArrayList<>();
       int var12 = var10[0] != Integer.MIN_VALUE && Math.abs(var10[0] - var4[0]) > Math.abs(var10[0] - var4[1]) ? 0 : 1;
 
       for (int var13 = var7; var13 >= var6; var13--) {
@@ -145,7 +145,7 @@ public final class wy {
    }
 
    public static List<wy.a> Z(Collection<Long> var0, int var1, int var2, int var3) {
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.wy.a> var4 = new ArrayList<>();
       int[][] var5 = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
       for (long var7 : var0) {

@@ -79,7 +79,7 @@ public final class gz {
          int var5 = Integer.signum(var1.x() - var0.x());
          int var6 = Integer.signum(var1.y() - var0.y());
          int var7 = Integer.signum(var1.z() - var0.z());
-         ArrayList var8 = new ArrayList((var2 + 1) * (var3 + 1) * (var4 + 1));
+         ArrayList<com.blacklistclient.gz.f> var8 = new ArrayList<>((var2 + 1) * (var3 + 1) * (var4 + 1));
 
          for (int var9 = 0; var9 <= var3; var9++) {
             for (int var10 = 0; var10 <= var2; var10++) {

@@ -7,9 +7,9 @@ import java.util.Map.Entry;
 
 public final class iq {
    public static Map<Integer, iq.k> T(Map<Integer, iq.k> var0, Map<Integer, iq.k> var1, boolean var2) {
-      HashMap var3 = new HashMap();
-      HashMap var4 = new HashMap();
-      HashMap var5 = new HashMap();
+      HashMap<java.lang.String, java.lang.Integer> var3 = new HashMap<>();
+      HashMap<java.lang.String, java.lang.Integer> var4 = new HashMap<>();
+      HashMap<java.lang.String, java.lang.Integer> var5 = new HashMap<>();
       var0.values().forEach(var2x -> {
          var3.merge(var2x.item, var2x.purchased, Integer::sum);
          var4.merge(var2x.item, var2x.count, Integer::sum);
@@ -20,7 +20,7 @@ public final class iq {
          var5.forEach((var2x, var3x) -> var3.merge(var2x, Math.max(0, var3x - var4.getOrDefault(var2x, 0)), Integer::sum));
       }
 
-      HashMap var6 = new HashMap();
+      HashMap<java.lang.Integer, com.blacklistclient.iq.k> var6 = new HashMap<>();
 
       for (Entry var8 : new TreeMap(var1).entrySet()) {
          iq.k var9 = (iq.k)var8.getValue();

@@ -101,7 +101,7 @@ public final class ct {
    }
 
    public List<ct.t> Y(double var1) {
-      ArrayList var3 = new ArrayList(this.w.size());
+      ArrayList<com.blacklistclient.ct.t> var3 = new ArrayList<>(this.w.size());
 
       for (ct.a var5 : this.w) {
          double var6 = Math.clamp((var1 - var5.born) / var5.lifetime, 0.0, 1.0);

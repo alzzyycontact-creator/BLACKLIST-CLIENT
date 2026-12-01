@@ -54,7 +54,7 @@ public final class uu {
       this.R = var1;
       this.Q = var3 < 0.0 ? null : r("Highlight Hold", "Seconds to retain the previous placement box", var3, 0.0, 3.0);
       this.x = var5 < 0.0 ? null : r("Highlight Fade", "Seconds for the previous box to fade out", var5, 0.1, 2.0);
-      ArrayList var7 = new ArrayList<>(List.of(this.F, this.g, this.W, this.N, this.w, this.s, this.c, this.J));
+      ArrayList<com.blacklistclient.module.lo> var7 = new ArrayList<>(List.of(this.F, this.g, this.W, this.N, this.w, this.s, this.c, this.J));
       if (this.Q != null) {
          var7.add(this.Q);
          var7.add(this.x);
@@ -137,7 +137,7 @@ public final class uu {
 
          this.i = var4;
          class_2338 var6 = fk.f(this.q, var3.field_1687, this.B, var3.field_1724, this.k, var3.field_1724.field_6012) ? this.O : null;
-         List var7 = this.I.B(var6, qo.x(), this.Q == null ? 0.06 : this.Q.getValue(), this.x == null ? 0.18 : this.x.getValue());
+         List<com.blacklistclient.e2.w> var7 = this.I.B(var6, qo.x(), this.Q == null ? 0.06 : this.Q.getValue(), this.x == null ? 0.18 : this.x.getValue());
          if (!var7.isEmpty()) {
             var2.setData(
                this.D,

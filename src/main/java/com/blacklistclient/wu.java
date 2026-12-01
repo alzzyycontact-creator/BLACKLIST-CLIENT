@@ -52,7 +52,7 @@ public final class wu {
 
    public static List<wu.Type_l> F(int var0, int var1, int var2, int var3) {
       if (var0 != var1 && var2 > 0 && var2 <= var3 && var3 <= 64) {
-         ArrayList var4 = new ArrayList();
+         ArrayList<com.blacklistclient.wu.Type_l> var4 = new ArrayList<>();
          var4.add(new wu.Type_l(X(var0), 0, class_1713.field_7790));
          if (var2 == var3) {
             var4.add(new wu.Type_l(X(var1), 0, class_1713.field_7790));

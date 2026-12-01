@@ -314,8 +314,8 @@ public abstract class z8 extends Module {
          this.beforeScan();
          this.b.T(this.u, var3, var4, var2, this.g.getValue().intValue());
          this.afterScan();
-         Map var5 = this.J.v$asMap();
-         ArrayList var6 = new ArrayList(var5.size());
+         Map<java.lang.Long, com.blacklistclient.h5.n> var5 = this.J.v$asMap();
+         ArrayList<com.blacklistclient.module.z8.Type_p> var6 = new ArrayList<>(var5.size());
 
          for (Entry var8 : var5.entrySet()) {
             var6.add(new z8.Type_p((Long)var8.getKey(), (h5.n)var8.getValue(), this.k((Long)var8.getKey())));
@@ -346,7 +346,7 @@ public abstract class z8 extends Module {
 
    private void f() {
       if (this.n.getValue()) {
-         Map var1 = this.J.E();
+         Map<java.lang.Long, com.blacklistclient.h5.n> var1 = this.J.E();
 
          while (!this.C.isEmpty()) {
             z8.Type_r var2 = this.C.removeFirst();
@@ -399,7 +399,7 @@ public abstract class z8 extends Module {
    private void c() {
       if (this.isRuntimeActive() && this.isInGame() && this.q == mc.field_1687) {
          try {
-            Map var1 = this.J.v$asMap();
+            Map<java.lang.Long, com.blacklistclient.h5.n> var1 = this.J.v$asMap();
             double var2 = Math.clamp(this.o.getValue(), this.q.method_31607(), this.q.method_31600() - 1);
             double var4 = Math.sqrt(2.0) * (this.c.getValue() + 1.0) * 16.0;
             class_243 var6 = mc.field_1773.method_19418().method_71156();

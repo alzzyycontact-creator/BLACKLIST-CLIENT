@@ -45,12 +45,24 @@ public final class RepairDiagnosticConversions {
                 }.scan(unit,null);
                 List<Edit> edits=new ArrayList<>(); String[] lines=source.split("\n",-1);
                 for(Problem problem:problems.getOrDefault(root.resolve(root.toAbsolutePath().relativize(path)),List.of())) {
+                    if (!problem.message.matches("incompatible types: (boolean|Boolean|byte|short|int|long|float|double|char) cannot be converted to (boolean|byte|short|int|long|float|double|char)")
+                        && !problem.message.matches("incomparable types: (boolean and (byte|short|int|long)|(byte|short|int|long) and boolean)")) continue;
                     if(problem.line>lines.length||!lines[problem.line-1].equals(problem.source))
                         throw new IllegalStateException("Stale diagnostics for "+path+":"+problem.line+"; no changes written");
                     int offset=0;for(int i=0;i<problem.line-1;i++) offset+=lines[i].length()+1;offset+=problem.column;
                     final int at=offset;
                     List<Node> containing=nodes.stream().filter(n->n.start<=at&&n.end>at)
                         .sorted(Comparator.comparingInt(n->n.end-n.start)).toList();
+                    if (problem.message.startsWith("incomparable types:")) {
+                        for (Node node : containing) if (node.tree instanceof BinaryTree binary) {
+                            Tree operand = problem.message.startsWith("incomparable types: boolean") ? binary.getLeftOperand() : binary.getRightOperand();
+                            int start=(int)positions.getStartPosition(unit,operand),end=(int)positions.getEndPosition(unit,operand);
+                            Edit edit=new Edit(start,end,"(("+source.substring(start,end)+") ? 1 : 0)");
+                            if(edits.stream().noneMatch(e->edit.start<e.end&&e.start<edit.end))edits.add(edit);
+                            break;
+                        }
+                        continue;
+                    }
                     Matcher conversion=Pattern.compile("incompatible types: (boolean|Boolean|byte|short|int|long|float|double|char) cannot be converted to (boolean|byte|short|int|long|float|double|char)").matcher(problem.message);
                     if(!conversion.matches())continue;
                     String from=conversion.group(1),to=conversion.group(2);

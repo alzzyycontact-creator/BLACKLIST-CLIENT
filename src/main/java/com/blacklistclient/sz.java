@@ -324,8 +324,8 @@ public final class sz extends s4 implements tc, fk.h {
          return "Join a world first.";
       }
 
-      ArrayList var1 = new ArrayList();
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.String> var1 = new ArrayList<>();
+      ArrayList<java.lang.String> var2 = new ArrayList<>();
       if (mc.field_1687.method_27983() != class_1937.field_25179) {
          var1.add("go to the overworld");
       }
@@ -365,7 +365,7 @@ public final class sz extends s4 implements tc, fk.h {
          return "Join a world first.";
       }
 
-      HashMap var1 = new HashMap();
+      HashMap<java.lang.Long, java.lang.Integer> var1 = new HashMap<>();
       int var2 = this.X(var1);
       this.u1.clear();
       class_243 var3 = mc.field_1724.method_33571();
@@ -439,7 +439,7 @@ public final class sz extends s4 implements tc, fk.h {
             this.O = mc.field_1724.method_6032();
             this.T.V();
             this.H$asvoid();
-            ArrayList var2 = new ArrayList();
+            ArrayList<java.lang.String> var2 = new ArrayList<>();
             if (!this.uq.isEmpty()) {
                var2.add(String.join(", ", this.uq) + (this.uq.size() == 1 ? " is" : " are") + " off while hunting and back on after");
             }
@@ -639,7 +639,7 @@ public final class sz extends s4 implements tc, fk.h {
    private void Z$asvoid() {
       if (!this.uq.isEmpty()) {
          com.blacklistclient.module.lr var1 = BlackListClient.b().G();
-         ArrayList var2 = new ArrayList();
+         ArrayList<java.lang.String> var2 = new ArrayList<>();
 
          for (String var4 : this.uq) {
             Module var5 = var1.j(var4);
@@ -940,7 +940,7 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private Set<String> h() {
-      HashSet var1 = new HashSet();
+      HashSet<java.lang.String> var1 = new HashSet<>();
       if (mc.method_1562() != null) {
          for (class_640 var3 : mc.method_1562().method_2880()) {
             var1.add(var3.method_2966().name().toLowerCase(Locale.ROOT));
@@ -1150,7 +1150,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.X(this.K3);
       this.K3.keySet().removeAll(this.Y);
       class_243 var3 = mc.field_1724.method_33571();
-      List var4 = this.K3
+      List<java.lang.Long> var4 = this.K3
          .keySet()
          .stream()
          .sorted(Comparator.comparingDouble(var1x -> var3.method_1028(g8.x(var1x) + 0.5, g8.T(var1x) + 0.5, g8.G(var1x) + 0.5)))
@@ -1549,7 +1549,7 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private class_1542 U(class_1792 var1, double var2) {
-      List var4 = mc.field_1687
+      List<net.minecraft.class_1542> var4 = mc.field_1687
          .method_8390(class_1542.class, mc.field_1724.method_5829().method_1014(var2), var1x -> var1x.method_5805() && var1x.method_6983().method_31574(var1));
       return var4.stream().min(Comparator.comparingDouble(var0 -> var0.method_5858(mc.field_1724))).orElse(null);
    }
@@ -1891,7 +1891,7 @@ public final class sz extends s4 implements tc, fk.h {
                      && var4.method_7947() == 1) {
                      String var5 = class_7923.field_41178.method_10221(var4.method_7909()).toString();
                      class_9290 var6 = (class_9290)var4.method_58694(class_9334.field_49632);
-                     ArrayList var7 = new ArrayList();
+                     ArrayList<java.lang.String> var7 = new ArrayList<>();
                      if (var6 != null) {
                         for (class_2561 var9 : var6.comp_2400()) {
                            var7.add(var9.getString());
@@ -2100,7 +2100,7 @@ public final class sz extends s4 implements tc, fk.h {
    private boolean V() {
       cm var1 = this.P(this.L);
       ig.b var2 = ig.v(var1, this.L.method_10263(), this.L.method_10264(), this.L.method_10260(), this.u());
-      ArrayList var3 = new ArrayList();
+      ArrayList<net.minecraft.class_243> var3 = new ArrayList<>();
 
       for (ig.Type_z var5 : var2.exposed()) {
          if (var3.size() >= 3) {
@@ -2313,7 +2313,7 @@ public final class sz extends s4 implements tc, fk.h {
 
    private boolean x(long var1) {
       class_746 var3 = mc.field_1724;
-      ArrayList var4 = new ArrayList();
+      ArrayList<net.minecraft.class_1309> var4 = new ArrayList<>();
       byte var5 = 0;
       class_1309 var6 = null;
       double var7 = Math.min(3.0, var3.method_55755());
@@ -2812,7 +2812,7 @@ public final class sz extends s4 implements tc, fk.h {
                class_12180.method_75541(new class_238(this.L).method_1014(0.03), class_12179.method_75537(-14249, 2.5F, 872400983)).method_75533();
             }
 
-            List var12 = this.uP.M();
+            List<com.blacklistclient.g8.p> var12 = this.uP.M();
             double var13 = 0.05;
             class_243 var5 = mc.field_1724.method_73189().method_1031(0.0, var13, 0.0);
 

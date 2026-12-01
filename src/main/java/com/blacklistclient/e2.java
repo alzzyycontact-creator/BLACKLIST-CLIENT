@@ -51,7 +51,7 @@ public final class e2 {
          }
       }
 
-      ArrayList var17 = new ArrayList(this.y.size());
+      ArrayList<com.blacklistclient.e2.w> var17 = new ArrayList<>(this.y.size());
 
       for (e2.c var12 : this.y) {
          double var13 = T(var12, var2, var4, var6);

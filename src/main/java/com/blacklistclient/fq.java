@@ -120,14 +120,14 @@ public final class fq {
 
    public static List<List<Long>> X(Set<Long> var0) {
       TreeSet var1 = new TreeSet(var0);
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.util.List> var2 = new ArrayList<>();
 
       while (!var1.isEmpty()) {
          long var3 = (Long)var1.iterator().next();
          var1.remove(var3);
-         ArrayDeque var5 = new ArrayDeque();
+         ArrayDeque<java.lang.Long> var5 = new ArrayDeque<>();
          var5.add(var3);
-         ArrayList var6 = new ArrayList();
+         ArrayList<java.lang.Long> var6 = new ArrayList<>();
 
          while (!var5.isEmpty()) {
             long var7 = (Long)var5.removeFirst();
@@ -166,7 +166,7 @@ public final class fq {
    }
 
    public List<Long> s(int var1, int var2, int var3) {
-      ArrayList var4 = new ArrayList();
+      ArrayList<java.lang.Long> var4 = new ArrayList<>();
 
       for (List var6 : X(this.h)) {
          if (var6.size() >= var1) {

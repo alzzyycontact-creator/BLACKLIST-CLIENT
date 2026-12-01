@@ -18,7 +18,7 @@ public final class e4 {
          throw new IllegalArgumentException("Incomplete light layers");
       }
 
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.e4.n> var4 = new ArrayList<>();
       int var5 = 0;
 
       while (var5 < var0.length) {

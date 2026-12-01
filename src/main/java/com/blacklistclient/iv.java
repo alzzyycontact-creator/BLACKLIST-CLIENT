@@ -270,7 +270,7 @@ public final class iv {
                      for (class_1735 var2 : z.field_7761) {
                         if (var2.field_7871 != var0.field_1724.method_31548() && var2.method_7677().method_31574(m)) {
                            class_9290 var3 = (class_9290)var2.method_7677().method_58694(class_9334.field_49632);
-                           List var4 = var3 == null ? List.of() : var3.comp_2400().stream().map(class_2561::getString).toList();
+                           List<java.lang.String> var4 = var3 == null ? List.of() : var3.comp_2400().stream().map(class_2561::getString).toList();
                            y_.z var5 = y_.u(var4);
                            if (var5 == y_.z.y) {
                               if (z.method_34255().method_7960() && J(m) >= 64) {
@@ -406,7 +406,7 @@ public final class iv {
       class_310 var1 = class_310.method_1551();
       int var2 = R && var1.field_1724 == r ? 1 : 0;
       if (d != null && var1.field_1724 == r && var1.field_1687 == a) {
-         LinkedHashMap var3 = new LinkedHashMap();
+         LinkedHashMap<net.minecraft.class_1792, java.lang.Integer> var3 = new LinkedHashMap<>();
 
          for (class_1799 var5 : o.values()) {
             var3.merge(var5.method_7909(), var5.method_7947(), Integer::sum);

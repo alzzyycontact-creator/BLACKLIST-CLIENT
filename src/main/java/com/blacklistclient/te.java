@@ -569,7 +569,7 @@ public final class te {
          var1.close();
       }
 
-      HashMap var24 = new HashMap();
+      HashMap<java.lang.String, org.lwjgl.util.freetype.FT_Face> var24 = new HashMap<>();
 
       for (uw.Type_r var5 : uw.Type_r.values()) {
          if (var5.name().startsWith("CLICK_")) {
@@ -675,7 +675,7 @@ public final class te {
       k = 0;
       o = 0;
       J = 0;
-      HashSet var4 = new HashSet();
+      HashSet<java.lang.Long> var4 = new HashSet<>();
 
       for (te.s var2 : O.values()) {
          if (var4.add(var2.face.address())) {

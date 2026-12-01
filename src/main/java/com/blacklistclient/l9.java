@@ -988,7 +988,7 @@ public final class l9 extends lc {
                   return true;
                }
             } else if (this.s instanceof com.blacklistclient.module.li var2 && this.p && (var1 == 264 || var1 == 265)) {
-               List var15 = var2.getVisibleModes();
+               List<java.lang.String> var15 = var2.getVisibleModes();
                int var4 = Math.clamp(var15.indexOf(var2.getValue()) + (var1 == 264 ? 1 : -1), 0, var15.size() - 1);
                this.K(var2, (String)var15.get(var4));
                this.L = Math.max(0, var4 - 2);

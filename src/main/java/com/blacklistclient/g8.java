@@ -21,8 +21,8 @@ public final class g8 {
          return new g8.t(List.of(), true, 0, 0.0);
       }
 
-      HashMap var7 = new HashMap();
-      PriorityQueue var8 = new PriorityQueue();
+      HashMap<java.lang.Long, com.blacklistclient.g8.k> var7 = new HashMap<>();
+      PriorityQueue<com.blacklistclient.g8.k> var8 = new PriorityQueue<>();
       g8.k var9 = new g8.k(M(var1, var2, var3), var1, var2, var3);
       var9.w = var4.estimate(var1, var2, var3);
       var9.K = var9.w;
@@ -56,7 +56,7 @@ public final class g8 {
    }
 
    private static List<g8.p> P(g8.k var0) {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.g8.p> var1 = new ArrayList<>();
 
       for (g8.k var2 = var0; var2.q != null; var2 = var2.q) {
          var1.add(new g8.p(var2.O, var2.i, var2.u, var2.x, var2.l));
@@ -144,7 +144,7 @@ public final class g8 {
 
       private void k(g8.k var1, int var2, int var3, int var4) {
          if (this.P(var2, var3, var4) && this.U(var2, var3, var4)) {
-            ArrayList var5 = new ArrayList(2);
+            ArrayList<com.blacklistclient.g8.v> var5 = new ArrayList<>(2);
             double var6 = 1.0;
             double var8 = this.A(var2, var3 + 1, var4, var5);
             if (!(var8 < 0.0)) {
@@ -159,7 +159,7 @@ public final class g8 {
       private void S(g8.k var1, int var2, int var3) {
          int var4 = var1.i;
          if (this.P(var2, var4 + 1, var3) && this.P(var1.O, var4 + 2, var1.u) && this.q.floor(var2, var4, var3)) {
-            ArrayList var5 = new ArrayList(3);
+            ArrayList<com.blacklistclient.g8.v> var5 = new ArrayList<>(3);
             double var6 = this.A(var1.O, var4 + 2, var1.u, var5);
             if (!(var6 < 0.0)) {
                double var8 = this.A(var2, var4 + 2, var3, var5);

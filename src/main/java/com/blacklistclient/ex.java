@@ -334,7 +334,7 @@ public final class ex {
          for (int var11 = -1; var11 <= 1; var11++) {
             for (int var12 = -1; var12 <= 1; var12++) {
                class_2338 var13 = new class_2338(var7 + var12, var8 + var11, var9 + var10);
-               List var14 = z.get(var13.method_10063());
+               List<net.minecraft.class_238> var14 = z.get(var13.method_10063());
                if (var14 == null) {
                   if (z.size() >= 8192 || !A.method_22340(var13)) {
                      e[var0] = var1;

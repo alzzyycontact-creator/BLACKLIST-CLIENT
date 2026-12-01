@@ -109,7 +109,7 @@ public final class PearlParticlesModule extends Module {
          this.x = var1;
          double var2 = qo.K();
          this.e.entrySet().removeIf(var0 -> getMc().field_1687.method_8469(var0.getKey()) != var0.getValue() || var0.getValue().method_31481());
-         HashSet var4 = new HashSet();
+         HashSet<java.lang.Integer> var4 = new HashSet<>();
          int var5 = 0;
 
          for (class_1297 var7 : getMc().field_1687.method_18112()) {

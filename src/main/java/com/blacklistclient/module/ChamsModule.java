@@ -115,7 +115,7 @@ public class ChamsModule extends Module {
             this.N = mc.field_1724;
             this.F = this.A.getValue();
             this.V = this.h.g(this.L.getValue());
-            ArrayList var2 = new ArrayList();
+            ArrayList<com.blacklistclient.wd.Type_b> var2 = new ArrayList<>();
             if (this.O.getValue() && !mc.field_1690.method_31044().method_31034() && mc.field_1724.method_5805()) {
                var2.add(new wd.Type_b(gv.i(mc.field_1724, var1), this.f(mc.field_1724)));
             }

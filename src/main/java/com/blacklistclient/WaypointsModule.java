@@ -152,7 +152,7 @@ public final class WaypointsModule extends Module {
    }
 
    private String Z$asString() {
-      HashSet var1 = new HashSet();
+      HashSet<java.lang.String> var1 = new HashSet<>();
 
       for (cy var3 : this.Z$asList()) {
          var1.add(var3.name());
@@ -261,7 +261,7 @@ public final class WaypointsModule extends Module {
       if (!var2.isEmpty()) {
          var3.U("Waypoints", var2, wt.s.a);
       } else {
-         List var4 = this.Z$asList();
+         List<com.blacklistclient.cy> var4 = this.Z$asList();
          if (var4.size() > var1) {
             var3.U("Waypoint added", ((cy)var4.getLast()).name(), wt.s.C);
          }
@@ -270,7 +270,7 @@ public final class WaypointsModule extends Module {
 
    private List<cy> V(class_243 var1) {
       String var2 = this.z();
-      ArrayList var3 = new ArrayList();
+      ArrayList<com.blacklistclient.cy> var3 = new ArrayList<>();
 
       for (cy var5 : this.Z$asList()) {
          if (var5.visible() && var5.dimension().equals(var2)) {
@@ -346,7 +346,7 @@ public final class WaypointsModule extends Module {
                   int var9 = mc.method_22683().method_4486();
                   int var10 = mc.method_22683().method_4502();
                   byte var11 = 0;
-                  ArrayList var12 = new ArrayList();
+                  ArrayList<float[]> var12 = new ArrayList<>();
 
                   for (cy var14 : this.V(var6)) {
                      double var15 = var14.x() + 0.5;

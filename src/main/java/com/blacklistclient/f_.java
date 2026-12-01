@@ -84,7 +84,7 @@ public final class f_ {
       ChinaHatModule var2 = M(var0, ChinaHatModule.class);
       JumpFXModule var3 = M(var0, JumpFXModule.class);
       HitFXModule var4 = M(var0, HitFXModule.class);
-      LinkedHashMap var5 = new LinkedHashMap();
+      LinkedHashMap<com.blacklistclient.module.lb, java.lang.Boolean> var5 = new LinkedHashMap<>();
 
       for (com.blacklistclient.module.lb var7 : var2.L()) {
          var5.put(var7, var7.R().equals("Kippah"));
@@ -116,7 +116,7 @@ public final class f_ {
 
    private static List<f_.k> p(List<f_.k> var0, JsonObject var1) {
       if (var1 != null && var1.size() == var0.size()) {
-         ArrayList var2 = new ArrayList();
+         ArrayList<com.blacklistclient.f_.k> var2 = new ArrayList<>();
 
          for (f_.k var4 : var0) {
             JsonObject var5 = var1.getAsJsonObject(var4.module.getName());
@@ -150,7 +150,7 @@ public final class f_ {
          });
          int var4 = var1 != null && !h.o(var1.getAsJsonObject(var3.module.getName()).get("enabled")) ? 0 : 1;
          var3.module.setEnabled(((var4) != 0));
-         if (var3.module.isEnabled() != var4) {
+         if (((var3.module.isEnabled()) ? 1 : 0) != var4) {
             throw new IllegalStateException("Cosmetic activation failed: " + var3.module.getName());
          }
       }
@@ -162,7 +162,7 @@ public final class f_ {
       }
 
       try {
-         List var5 = u(var2);
+         List<com.blacklistclient.f_.k> var5 = u(var2);
          if (var1) {
             this.f = C(var5);
             this.G = h.Y(var3);
@@ -230,7 +230,7 @@ public final class f_ {
                throw new IllegalArgumentException("Active profile changed outside the client");
             }
 
-            List var4 = u(var1);
+            List<com.blacklistclient.f_.k> var4 = u(var1);
             List var5 = p(var4, this.f);
 
             try {

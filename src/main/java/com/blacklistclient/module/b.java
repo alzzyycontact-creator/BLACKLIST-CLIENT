@@ -146,10 +146,10 @@ public final class b extends fk.y implements uu.m {
             this.W("Waiting for a target");
          } else {
             class_243 var3 = g.V(var2, this.G.getValue() && !this.c(var2) ? this.T.getValue() : 0.0);
-            List var4 = g.y(var2, var3);
+            List<net.minecraft.class_2338> var4 = g.y(var2, var3);
             g var5 = g.K();
             if (this.t.getValue() && var5 != null && var5.isRuntimeActive()) {
-               LinkedHashSet var6 = new LinkedHashSet();
+               LinkedHashSet<net.minecraft.class_2338> var6 = new LinkedHashSet<>();
 
                for (class_2338 var8 : var5.r(var2)) {
                   if (var8.method_10264() == ((class_2338)var4.getFirst()).method_10264() - 1) {
@@ -171,8 +171,8 @@ public final class b extends fk.y implements uu.m {
             byte var16 = (byte)var30;
             var30 = Integer.signum(var16);
             class_1792 var22 = ((var30 | -var30) >>> 31 ^ 1) == 0 ? this.x() : null;
-            LinkedHashSet var23 = new LinkedHashSet();
-            LinkedHashSet var24 = new LinkedHashSet();
+            LinkedHashSet<net.minecraft.class_2338> var23 = new LinkedHashSet<>();
+            LinkedHashSet<net.minecraft.class_2338> var24 = new LinkedHashSet<>();
 
             for (class_2338 var10 : var4) {
                if (this.s.getValue()) {

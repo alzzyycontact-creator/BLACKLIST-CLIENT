@@ -25,7 +25,7 @@ public final class jb {
          return var6.quads;
       }
 
-      List var7 = y(var0, var2, var4);
+      List<com.blacklistclient.jb.g> var7 = y(var0, var2, var4);
       H = new jb.x(var0, var2, var4, var7);
       return var7;
    }
@@ -74,7 +74,7 @@ public final class jb {
    }
 
    private static List<jb.g> y(double var0, double var2, double var4) {
-      ArrayList var6 = new ArrayList(816);
+      ArrayList<com.blacklistclient.jb.g> var6 = new ArrayList<>(816);
       double var7 = 0.1308996938995747;
 
       for (int var9 = 0; var9 < 12; var9++) {
@@ -161,7 +161,7 @@ public final class jb {
    }
 
    public static void H(gq var0, Matrix4f var1, double var2, double var4, double var6, int var8, int var9, boolean var10, double var11) {
-      List var13 = J(var2, var4, var6);
+      List<com.blacklistclient.jb.g> var13 = J(var2, var4, var6);
       int var14 = ei.W(var8, var9, 0.72);
       var0.blend(ti.Blend.G);
       var0.solid((var8 >>> 24) / 255.0 >= 0.995);

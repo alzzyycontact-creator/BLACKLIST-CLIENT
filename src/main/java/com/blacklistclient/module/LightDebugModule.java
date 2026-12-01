@@ -92,7 +92,7 @@ public final class LightDebugModule extends Module {
       this.b = Math.max(-64, this.k.method_31607());
       this.y = Math.min(this.W.getValue().intValue(), this.k.method_31600());
       int var2 = this.J.getValue().intValue();
-      ArrayList var3 = new ArrayList();
+      ArrayList<net.minecraft.class_1923> var3 = new ArrayList<>();
       this.n
          .keySet()
          .removeIf(
@@ -185,7 +185,7 @@ public final class LightDebugModule extends Module {
                }
 
                if (this.m == this.B.length) {
-                  List var15 = e4.o(this.B, var4.field_9181, var4.field_9180, this.b);
+                  List<com.blacklistclient.e4.n> var15 = e4.o(this.B, var4.field_9181, var4.field_9180, this.b);
                   if (var15.isEmpty()) {
                      this.n.remove(var4.method_8324());
                   } else {

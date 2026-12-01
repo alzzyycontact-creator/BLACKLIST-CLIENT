@@ -35,7 +35,7 @@ public final class f0 {
          this.A();
       }
 
-      ArrayList var2 = new ArrayList();
+      ArrayList<com.blacklistclient.f0.Type_e> var2 = new ArrayList<>();
       this.P = false;
 
       for (f0.v var4 : this.w) {

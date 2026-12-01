@@ -55,7 +55,7 @@ public final class AutoGGModule extends Module {
    }
 
    public List<lb<?>> J() {
-      ArrayList var1 = new ArrayList<>(Arrays.asList(this.A));
+      ArrayList<com.blacklistclient.module.aj> var1 = new ArrayList<>(Arrays.asList(this.A));
       var1.add(this.C);
       return var1;
    }
@@ -123,7 +123,7 @@ public final class AutoGGModule extends Module {
       if (!this.K.Z(var2)) {
          q8.G("AutoGG", "Killed {}; no message because one is waiting or the cooldown is running", var1);
       } else {
-         List var4 = this.K();
+         List<java.lang.String> var4 = this.K();
          if (var4.isEmpty()) {
             q8.G("AutoGG", "Killed {}; every message is empty", var1);
          } else {

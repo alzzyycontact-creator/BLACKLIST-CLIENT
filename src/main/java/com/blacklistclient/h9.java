@@ -27,7 +27,7 @@ public final class h9<C> {
    public void T(h9.v<C> var1, int var2, int var3, int var4, int var5) {
       if (var4 >= 1 && var4 <= 12 && var5 >= 1 && var5 <= 8) {
          if (this.Z != var4) {
-            ArrayList var6 = new ArrayList();
+            ArrayList<int[]> var6 = new ArrayList<>();
 
             for (int var7 = -var4; var7 <= var4; var7++) {
                for (int var8 = -var4; var8 <= var4; var8++) {

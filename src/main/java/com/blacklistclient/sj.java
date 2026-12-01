@@ -96,7 +96,7 @@ public final class sj {
    }
 
    public List<sj.l> W(int var1) {
-      ArrayList var2 = new ArrayList();
+      ArrayList<com.blacklistclient.sj.l> var2 = new ArrayList<>();
       Iterator var3 = this.k.values().iterator();
 
       while (var2.size() < var1 && var3.hasNext()) {

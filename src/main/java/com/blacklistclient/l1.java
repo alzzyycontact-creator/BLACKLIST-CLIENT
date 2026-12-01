@@ -66,7 +66,7 @@ public final class l1 {
    }
 
    public static List<l1.i> k(List<l1.i> var0, int var1, int var2, int var3, int var4, double var5) {
-      ArrayList var7 = new ArrayList();
+      ArrayList<com.blacklistclient.l1.i> var7 = new ArrayList<>();
       double var8 = var5 * var5;
 
       for (l1.i var11 : var0) {
@@ -162,7 +162,7 @@ public final class l1 {
          return l1.g.none(var1.isEmpty() ? null : "nothing to place the blocks against", var1);
       }
 
-      ArrayList var18 = new ArrayList();
+      ArrayList<com.blacklistclient.l1.i> var18 = new ArrayList<>();
       int var19 = 0;
 
       for (l1.i var21 : var1) {
@@ -183,14 +183,14 @@ public final class l1 {
 
       Boolean var34 = null;
       int var35 = 0;
-      List var22 = k(var1, var17, var3, var4, var5, var6);
+      List<com.blacklistclient.l1.i> var22 = k(var1, var17, var3, var4, var5, var6);
       Comparator var23 = Comparator.comparing(var1x -> !N(var0, var1x));
       if (var15 != null) {
          var23 = var23.thenComparingInt(var1x -> b(var15, var1x));
       }
 
       var22.sort(var23);
-      HashSet var24 = new HashSet();
+      HashSet<java.lang.Long> var24 = new HashSet<>();
 
       for (l1.i var26 : var1) {
          var24.add(g8.M(var26.x(), var26.y(), var26.z()));
@@ -220,7 +220,7 @@ public final class l1 {
                }
 
                if (var16 && var15 != null && b(var15, var38) > 3) {
-                  ArrayList var44 = new ArrayList();
+                  ArrayList<com.blacklistclient.l1.i> var44 = new ArrayList<>();
 
                   for (l1.i var50 : var1) {
                      if (var50.y() == var17 && b(var15, var50) <= 3 && var9.test(var50)) {
@@ -234,8 +234,8 @@ public final class l1 {
                      }
 
                      var44.sort(Comparator.<l1.i>comparingInt(var1x -> b(var15, var1x)).thenComparingDouble(var3x -> j(var3, var4, var5, var3x)));
-                     List var47 = var44.subList(0, Math.min(6, var44.size()));
-                     HashSet var51 = new HashSet();
+                     List<com.blacklistclient.l1.i> var47 = var44.subList(0, Math.min(6, var44.size()));
+                     HashSet<java.lang.Long> var51 = new HashSet<>();
 
                      for (l1.i var55 : var47) {
                         var51.addAll(E(var0, var55, var6, var8, var2.contains(var55.id()), var11, var24));
@@ -259,7 +259,7 @@ public final class l1 {
          return l1.g.none("keep walking", List.of());
       }
 
-      ArrayList var37 = new ArrayList();
+      ArrayList<com.blacklistclient.l1.i> var37 = new ArrayList<>();
 
       for (l1.i var27 : var1) {
          if (var27.y() == var17 && var9.test(var27)) {
@@ -273,8 +273,8 @@ public final class l1 {
       }
 
       var37.sort(var40.thenComparingDouble(var3x -> j(var3, var4, var5, var3x)));
-      List var41 = var37.subList(0, Math.min(6, var37.size()));
-      HashSet var28 = new HashSet();
+      List<com.blacklistclient.l1.i> var41 = var37.subList(0, Math.min(6, var37.size()));
+      HashSet<java.lang.Long> var28 = new HashSet<>();
 
       for (l1.i var30 : var41) {
          var28.addAll(E(var0, var30, var6, var8, var2.contains(var30.id()), var11, var24));
@@ -357,7 +357,7 @@ public final class l1 {
    }
 
    public static Set<Long> E(g8.s var0, l1.i var1, double var2, fx.o var4, boolean var5, l1.Type_b var6, Set<Long> var7) {
-      HashSet var8 = new HashSet();
+      HashSet<java.lang.Long> var8 = new HashSet<>();
       int var9 = (int)Math.ceil(var2);
       double var10 = (var2 - 0.3) * (var2 - 0.3);
 
@@ -419,7 +419,7 @@ public final class l1 {
       double var16 = -1.0;
       int var18 = Integer.MAX_VALUE;
       int var19 = 0;
-      HashSet var20 = new HashSet();
+      HashSet<java.lang.Long> var20 = new HashSet<>();
       int var21 = (int)Math.floor(var6);
 
       for (l1.i var23 : var1) {
@@ -451,7 +451,7 @@ public final class l1 {
                         }
 
                         if (var10.V(var23, var26, var30 + var33, var27)) {
-                           ArrayList var34 = new ArrayList();
+                           ArrayList<com.blacklistclient.l1.i> var34 = new ArrayList<>();
 
                            for (l1.i var36 : var1) {
                               if (var36 == var23 || var10.V(var36, var26, var30 + var33, var27)) {
@@ -515,14 +515,14 @@ public final class l1 {
 
    public static int[] h(g8.s var0, List<l1.i> var1, int var2, int var3, int var4, int var5, double var6, l1.l var8, l1.Type_b var9, Set<Long> var10) {
       int[][] var11 = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-      HashSet var12 = new HashSet(var10);
+      HashSet<java.lang.Long> var12 = new HashSet<>(var10);
       var12.add(g8.M(var2, 0, var4));
-      ArrayList var13 = new ArrayList();
+      ArrayList<int[]> var13 = new ArrayList<>();
       var13.add(new int[]{var2, var4, 0, 0});
       int var14 = 0;
 
       for (int var15 = 1; var15 <= var5; var15++) {
-         ArrayList var16 = new ArrayList();
+         ArrayList<int[]> var16 = new ArrayList<>();
 
          for (int[] var18 : var13) {
             for (int[] var22 : var11) {
@@ -571,12 +571,12 @@ public final class l1 {
 
       for (long var10 : var1) {
          int var12 = g8.T(var10);
-         HashSet var13 = new HashSet<>(Set.of(g8.M(g8.x(var10), 0, g8.G(var10))));
-         ArrayList var14 = new ArrayList();
+         HashSet<java.lang.Long> var13 = new HashSet<>(Set.of(g8.M(g8.x(var10), 0, g8.G(var10))));
+         ArrayList<int[]> var14 = new ArrayList<>();
          var14.add(new int[]{g8.x(var10), g8.G(var10)});
 
          for (int var15 = 0; var15 <= 8 && !var14.isEmpty(); var15++) {
-            ArrayList var16 = new ArrayList();
+            ArrayList<int[]> var16 = new ArrayList<>();
 
             for (int[] var18 : var14) {
                for (int[] var22 : var6) {
@@ -630,15 +630,15 @@ public final class l1 {
    }
 
    public static List<l1.c> M(l1.l var0, l1.l var1, List<l1.i> var2, fx.o var3, double var4) {
-      ArrayList var6 = new ArrayList();
+      ArrayList<com.blacklistclient.l1.c> var6 = new ArrayList<>();
       ArrayList var7 = new ArrayList(var2);
 
       while (!var7.isEmpty()) {
          l1.i var8 = (l1.i)var7.removeFirst();
-         Set var9 = q(var0, var8, var4);
+         Set<java.lang.Long> var9 = q(var0, var8, var4);
          Set var10 = var9.isEmpty() ? null : o(var0, var9, var3);
          if (var10 != null) {
-            ArrayList var11 = new ArrayList<>(List.of(var8));
+            ArrayList<com.blacklistclient.l1.i> var11 = new ArrayList<>(List.of(var8));
             Iterator var12 = var7.iterator();
 
             while (var12.hasNext()) {
@@ -660,7 +660,7 @@ public final class l1 {
    }
 
    static Set<Long> q(l1.l var0, l1.i var1, double var2) {
-      HashSet var4 = new HashSet();
+      HashSet<java.lang.Long> var4 = new HashSet<>();
       if (var0.G(var1.x(), var1.y() + 1, var1.z())) {
          return var4;
       }
@@ -716,8 +716,8 @@ public final class l1 {
 
    private static Set<Long> o(l1.l var0, Set<Long> var1, fx.o var2) {
       int[][] var3 = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-      HashSet var4 = new HashSet(var1);
-      ArrayList var5 = new ArrayList(var1);
+      HashSet<java.lang.Long> var4 = new HashSet<>(var1);
+      ArrayList<java.lang.Long> var5 = new ArrayList<>(var1);
 
       while (!var5.isEmpty()) {
          long var6 = (Long)var5.removeLast();
@@ -791,7 +791,7 @@ public final class l1 {
                   int var24 = ((var21 ? 0 : 1) + (var22 ? 0 : 1)) * 100 + (4 - var23) * 10;
                   if (var24 < var6) {
                      var6 = var24;
-                     ArrayList var25 = new ArrayList();
+                     ArrayList<int[]> var25 = new ArrayList<>();
                      if (!var21) {
                         var25.add(new int[]{var17, var11, var18});
                      }
@@ -818,8 +818,8 @@ public final class l1 {
       g8.s var0, List<l1.i> var1, l1.l var2, l1.l var3, Predicate<l1.i> var4, Set<Long> var5, int var6, int var7, int var8, Predicate<l1.f> var9
    ) {
       int[][] var10 = new int[][]{{0, -1, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}};
-      ArrayList var11 = new ArrayList();
-      HashMap var12 = new HashMap();
+      ArrayList<com.blacklistclient.l1.f> var11 = new ArrayList<>();
+      HashMap<com.blacklistclient.l1.f, java.lang.Integer> var12 = new HashMap<>();
 
       for (l1.i var14 : var1) {
          if (!var5.contains(g8.M(var14.x(), var14.y(), var14.z())) && var4.test(var14)) {
@@ -879,8 +879,8 @@ public final class l1 {
       Set<Long> var13,
       int var14
    ) {
-      ArrayList var15 = new ArrayList();
-      HashMap var16 = new HashMap();
+      ArrayList<com.blacklistclient.l1.i> var15 = new ArrayList<>();
+      HashMap<com.blacklistclient.l1.i, com.blacklistclient.l1.f> var16 = new HashMap<>();
 
       for (l1.i var18 : var1) {
          if (!var12.contains(g8.M(var18.x(), var18.y(), var18.z())) && var10.test(var18)) {

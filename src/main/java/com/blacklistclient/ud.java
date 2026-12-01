@@ -42,7 +42,7 @@ public final class ud {
    }
 
    public static ud.a i(List<up.d> var0, boolean var1, int var2) {
-      ArrayList var3 = new ArrayList();
+      ArrayList<com.blacklistclient.ud.l> var3 = new ArrayList<>();
       byte var4 = 0;
       if (var1) {
          for (up.d var6 : var0) {
@@ -62,7 +62,7 @@ public final class ud {
             return O;
          }
 
-         HashSet var10 = new HashSet();
+         HashSet<java.lang.String> var10 = new HashSet<>();
 
          for (up.d var12 : var0) {
             var10.add(var12.name());
@@ -114,7 +114,7 @@ public final class ud {
 
    public static ud.a D(List<ud.l> var0, int var1, int var2, int var3) {
       int var4 = Math.max(1, var2);
-      ArrayList var5 = new ArrayList();
+      ArrayList<java.util.List> var5 = new ArrayList<>();
 
       for (int var6 = 0; var6 < var0.size(); var6 += var4) {
          var5.add(List.copyOf(var0.subList(var6, Math.min(var0.size(), var6 + var4))));

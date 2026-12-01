@@ -261,7 +261,7 @@ public final class iy {
       if (n() && var0 instanceof class_483 && var1 instanceof class_484 var16) {
          z(var0);
          class_1723 var17 = class_310.method_1551().field_1724.field_7498;
-         HashSet var18 = new HashSet();
+         HashSet<net.minecraft.class_1735> var18 = new HashSet<>();
 
          for (class_1735 var21 : var2) {
             var18.add(a(var21));
@@ -306,7 +306,7 @@ public final class iy {
                      V();
                      u();
                      if (!var2.isEmpty()) {
-                        ArrayList var10 = new ArrayList(var2.size());
+                        ArrayList<net.minecraft.class_1735> var10 = new ArrayList<>(var2.size());
 
                         for (class_1735 var12 : var2) {
                            class_1735 var13 = var12;
@@ -421,7 +421,7 @@ public final class iy {
                         return;
                      }
 
-                     List var9 = List.of(
+                     List<com.blacklistclient.wu.Type_l> var9 = List.of(
                         new wu.Type_l(var1.field_7874, var11, class_1713.field_7791),
                         new wu.Type_l(var8.field_7874, var11, class_1713.field_7791),
                         new wu.Type_l(var1.field_7874, var11, class_1713.field_7791)

@@ -353,7 +353,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       return (boolean)(switch (var0) {
          case "Lethal" -> var6;
          case "Damage" -> 0;
-         default -> var6 == 0 && !(var4 >= var1 + var7) ? 0 : 1;
+         default -> ((var6) ? 1 : 0) == 0 && !(var4 >= var1 + var7) ? 0 : 1;
       });
    }
 
@@ -426,7 +426,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    public static List<class_243> g(class_2338 var0, class_243 var1) {
-      ArrayList var2 = new ArrayList(15);
+      ArrayList<net.minecraft.class_243> var2 = new ArrayList<>(15);
       class_243 var3 = class_243.method_24953(var0);
 
       for (class_2350 var7 : N) {
@@ -517,7 +517,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                this.a(this.S, var1);
             } else {
                this.S = null;
-               ArrayList var3 = new ArrayList();
+               ArrayList<net.minecraft.class_1309> var3 = new ArrayList<>();
 
                for (class_1297 var5 : mc.field_1687.method_18112()) {
                   if (var5 instanceof class_1309 var6 && this.C(var6)) {
@@ -633,7 +633,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       double var10 = this.N();
       int var12 = (int)Math.ceil(var10);
       class_2338 var13 = class_2338.method_49638(var9);
-      ArrayList var14 = new ArrayList();
+      ArrayList<com.blacklistclient.module.AutoCrystalModule.Type_b> var14 = new ArrayList<>();
 
       for (class_2338 var16 : class_2338.method_10097(var13.method_10069(-var12, -var12, -var12), var13.method_10069(var12, var12, var12))) {
          if (this.H(var16, var9, var10)) {

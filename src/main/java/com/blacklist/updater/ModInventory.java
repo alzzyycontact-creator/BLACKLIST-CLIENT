@@ -35,11 +35,11 @@ final class ModInventory {
 
       if (var0.length != 0 && var0.length <= (var1 == 0 ? 134217728L : 33554432L)) {
          ModInventory.Directory var3 = central(var0);
-         Map var4 = var3.entries;
+         Map<java.lang.String, com.blacklist.updater.ModInventory.Central> var4 = var3.entries;
          int var5 = 0;
-         HashSet var6 = new HashSet();
+         HashSet<java.lang.String> var6 = new HashSet<>();
          byte[] var7 = null;
-         LinkedHashMap var8 = new LinkedHashMap();
+         LinkedHashMap<java.lang.String, byte[]> var8 = new LinkedHashMap<>();
 
          try (ZipInputStream var9 = new ZipInputStream(new ByteArrayInputStream(var0), StandardCharsets.UTF_8)) {
             byte[] var10 = new byte[65536];
@@ -126,7 +126,7 @@ final class ModInventory {
                throw StrictJson.fail("Invalid provided mod identifiers");
             }
 
-            HashSet var11 = new HashSet();
+            HashSet<java.lang.String> var11 = new HashSet<>();
 
             for (JsonElement var13 : var10.getAsJsonArray()) {
                if (!var13.isJsonPrimitive() || !var13.getAsJsonPrimitive().isString()) {
@@ -149,7 +149,7 @@ final class ModInventory {
 
          JsonElement var17 = var0.get("jars");
          if (var17.isJsonArray() && var17.getAsJsonArray().size() <= 256) {
-            HashSet var18 = new HashSet();
+            HashSet<java.lang.String> var18 = new HashSet<>();
 
             for (JsonElement var20 : var17.getAsJsonArray()) {
                if (!var20.isJsonObject()) {
@@ -202,8 +202,8 @@ final class ModInventory {
          long var5 = u32(var0, var1 + 16);
          if (var34 != 65535 && var5 + var3 == var1 && var5 <= var0.length && var3 <= var0.length) {
             int var7 = (int)var5;
-            LinkedHashMap var8 = new LinkedHashMap();
-            HashSet var9 = new HashSet();
+            LinkedHashMap<java.lang.String, com.blacklist.updater.ModInventory.Central> var8 = new LinkedHashMap<>();
+            HashSet<java.lang.Long> var9 = new HashSet<>();
             long var10 = 0L;
             int var12 = 0;
 

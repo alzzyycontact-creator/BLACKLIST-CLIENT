@@ -70,7 +70,7 @@ import java.util.Set;
 public final class fl {
    public static List<fl.u> T(Module var0) {
       if (var0 instanceof ChooseASkyEffectAndAdjustItsAppearanceModule var6) {
-         ArrayList var7 = new ArrayList();
+         ArrayList<com.blacklistclient.fl.u> var7 = new ArrayList<>();
          var7.add(new fl.u("Sky", List.of(var6.s())));
          if (var6.H() instanceof CustomSkyModule var80) {
             var7.addAll(q(var80));
@@ -81,8 +81,8 @@ public final class fl {
          var7.add(fl.u.advanced("Existing keybinds", var6.B()));
          return List.copyOf(var7);
       } else {
-         ArrayList var1 = new ArrayList();
-         Set var2 = Collections.newSetFromMap(new IdentityHashMap());
+         ArrayList<com.blacklistclient.fl.u> var1 = new ArrayList<>();
+         Set<com.blacklistclient.module.li> var2 = Collections.newSetFromMap(new IdentityHashMap());
          if (var0.keybindMode() != null) {
             var2.add(var0.keybindMode());
          }

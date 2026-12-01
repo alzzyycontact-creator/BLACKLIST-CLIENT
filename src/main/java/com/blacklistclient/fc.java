@@ -44,7 +44,7 @@ public final class fc {
                var2 = new fc.y(fc.z.Z, this.h);
             }
 
-            this.e = (boolean)(this.e | (this.t.position.method_1025(var1.position) > 1.0E-6 ? 1 : 0));
+            this.e = (this.e | (this.t.position.method_1025(var1.position) > 1.0E-6));
             this.h = null;
          }
 

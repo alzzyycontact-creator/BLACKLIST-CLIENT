@@ -554,7 +554,7 @@ public final class gi {
             return List.of();
          }
 
-         ArrayList var21 = new ArrayList();
+         ArrayList<com.blacklistclient.gi.Type_v> var21 = new ArrayList<>();
          int var22 = var7 - 1;
 
          for (int var13 = var18; var22 >= 0 && var13 > 0; var22--) {
@@ -617,7 +617,7 @@ public final class gi {
          return List.of();
       }
 
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.String> var2 = new ArrayList<>();
 
       for (class_2561 var4 : var1.comp_2400()) {
          var2.add(var4.getString());

@@ -193,7 +193,7 @@ public final class AccountVault implements AutoCloseable {
 
    public synchronized void put(AccountVault.Entry var1) throws IOException {
       this.requireUnlocked();
-      LinkedHashMap var2 = new LinkedHashMap<>(this.entries);
+      LinkedHashMap<java.util.UUID, com.blacklistclient.account.AccountVault.Entry> var2 = new LinkedHashMap<>(this.entries);
       var2.put(var1.id(), var1);
       if (var2.size() > 32) {
          throw new AccountVault.Failure("The account list is full (32 accounts).");
@@ -206,7 +206,7 @@ public final class AccountVault implements AutoCloseable {
 
    public synchronized void remove(UUID var1) throws IOException {
       this.requireUnlocked();
-      LinkedHashMap var2 = new LinkedHashMap<>(this.entries);
+      LinkedHashMap<java.util.UUID, com.blacklistclient.account.AccountVault.Entry> var2 = new LinkedHashMap<>(this.entries);
       var2.remove(var1);
       this.write(this.key, this.wrappedKey, var2, this.proxies, this.activeProxy);
       this.entries.clear();
@@ -215,7 +215,7 @@ public final class AccountVault implements AutoCloseable {
 
    public synchronized void putProxy(id var1, boolean var2) throws IOException {
       this.requireUnlocked();
-      LinkedHashMap var3 = new LinkedHashMap<>(this.proxies);
+      LinkedHashMap<java.util.UUID, com.blacklistclient.id> var3 = new LinkedHashMap<>(this.proxies);
       var3.put(var1.id(), var1);
       if (var3.size() > 32) {
          throw new AccountVault.Failure("The proxy list is full (32 proxies).");
@@ -230,7 +230,7 @@ public final class AccountVault implements AutoCloseable {
 
    public synchronized void removeProxy(UUID var1) throws IOException {
       this.requireUnlocked();
-      LinkedHashMap var2 = new LinkedHashMap<>(this.proxies);
+      LinkedHashMap<java.util.UUID, com.blacklistclient.id> var2 = new LinkedHashMap<>(this.proxies);
       var2.remove(var1);
       UUID var3 = var1.equals(this.activeProxy) ? null : this.activeProxy;
       this.write(this.key, this.wrappedKey, this.entries, var2, var3);

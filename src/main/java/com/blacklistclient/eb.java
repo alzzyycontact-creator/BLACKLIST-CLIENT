@@ -53,7 +53,7 @@ public final class eb extends class_437 implements tp {
    private void k() {
       if (!this.S) {
          this.S = true;
-         List var1 = this.K.f();
+         List<java.lang.String> var1 = this.K.f();
          if (this.A >= 0 && !"Empty".equals(var1.get(this.A))) {
             this.K.Y(this.A);
          } else if (this.A < 0 && this.K.n()) {
@@ -110,7 +110,7 @@ public final class eb extends class_437 implements tp {
 
    public void method_25394(class_332 var1, int var2, int var3, float var4) {
       super.method_25394(var1, var2, var3, var4);
-      List var5 = this.K.f();
+      List<java.lang.String> var5 = this.K.f();
       double var6 = this.F.a(1.0, 240);
       int var8 = this.field_22789 / 2;
       int var9 = this.field_22790 / 2;
@@ -202,7 +202,7 @@ public final class eb extends class_437 implements tp {
       }
 
       uw.c var13 = uw.c.e;
-      List var7 = J(var3, var13, 72);
+      List<java.lang.String> var7 = J(var3, var13, 72);
       int var8 = -(var7.size() * 12 + 11) / 2;
 
       for (String var10 : var7) {

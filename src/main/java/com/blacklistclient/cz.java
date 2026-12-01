@@ -301,7 +301,7 @@ public final class cz {
          this.J = var3;
          this.TW = var4;
          this.X = this.d();
-         HashMap var5 = new HashMap();
+         HashMap<net.minecraft.class_1792, com.blacklistclient.qh> var5 = new HashMap<>();
          FakeSpawnerModule var6 = FakeSpawnerModule.i();
          if (var6 != null) {
             for (qh var10 : qh.values()) {
@@ -357,7 +357,7 @@ public final class cz {
                   qh var9 = qh.valueOf(var6.get("kind").getAsString());
                   int var10 = var6.get("count").getAsInt();
                   long var11 = var6.get("placedAt").getAsLong();
-                  ArrayList var13 = new ArrayList();
+                  ArrayList<com.blacklistclient.cz.Type_s> var13 = new ArrayList<>();
 
                   for (JsonElement var15 : var6.getAsJsonArray("backing")) {
                      JsonObject var16 = var15.getAsJsonObject();
@@ -368,7 +368,7 @@ public final class cz {
                      );
                   }
 
-                  HashMap var22 = new HashMap();
+                  HashMap<java.lang.String, java.lang.Integer> var22 = new HashMap<>();
                   if (var6.has("purchased")) {
                      for (Entry var24 : var6.getAsJsonObject("purchased").entrySet()) {
                         int var17 = ((JsonElement)var24.getValue()).getAsInt();
@@ -440,13 +440,13 @@ public final class cz {
             for (Entry var19 : this.e.entrySet()) {
                long var8 = (Long)var19.getKey();
                if (!this.S.containsKey(var8) && (Integer)var19.getValue() >= 1) {
-                  Deque var10 = this.y.get(var8);
+                  Deque<com.blacklistclient.cz.Type_v> var10 = this.y.get(var8);
                   if (var10 == null) {
                      var10 = new ArrayDeque();
                   }
 
                   if ((Integer)var19.getValue() <= 1 || !var10.isEmpty()) {
-                     ArrayList var11 = new ArrayList();
+                     ArrayList<com.blacklistclient.cz.Type_s> var11 = new ArrayList<>();
 
                      for (cz.Type_v var13 : var10) {
                         class_1799 var14 = this.j.get(var13.preferredSlot);
@@ -466,7 +466,7 @@ public final class cz {
                      }
 
                      if (!var11.isEmpty() || (Integer)var19.getValue() == 1) {
-                        HashMap var20 = new HashMap();
+                        HashMap<java.lang.String, java.lang.Integer> var20 = new HashMap<>();
                         this.N.getOrDefault(var8, Map.of()).forEach((var1x, var2x) -> var20.put(class_7923.field_41178.method_10221(var1x).toString(), var2x));
                         var3.add(
                            new cz.Type_a(
@@ -511,7 +511,7 @@ public final class cz {
                   ? var6.method_38259(var7).method_12254(var5.method_10263() & 15, var5.method_10264() & 15, var5.method_10260() & 15)
                   : class_2246.field_10124.method_9564();
                if (this.V(var8.method_26204().method_8389()) == var4.kind) {
-                  HashMap var9 = new HashMap();
+                  HashMap<java.lang.Integer, net.minecraft.class_1799> var9 = new HashMap<>();
 
                   for (cz.Type_s var11 : var4.backing) {
                      if ((var11.slot < 0 || var11.slot >= 36) && var11.slot != 40
@@ -537,7 +537,7 @@ public final class cz {
                   if (var9.size() == var4.backing.size()) {
                      int var15 = var4.backing.stream().mapToInt(var0 -> Math.min(var0.amount, var0.reserved)).sum();
                      if (var15 == var4.count - 1 || var15 == var4.count) {
-                        ArrayDeque var16 = new ArrayDeque();
+                        ArrayDeque<com.blacklistclient.cz.Type_v> var16 = new ArrayDeque<>();
                         iy.d();
 
                         for (cz.Type_s var13 : var4.backing) {
@@ -550,7 +550,7 @@ public final class cz {
                         this.e.put(var4.pos, var4.count);
                         this.u.put(var4.pos, var4.kind);
                         this.i.put(var4.pos, var4.placedAt);
-                        HashMap var18 = new HashMap();
+                        HashMap<net.minecraft.class_1792, java.lang.Integer> var18 = new HashMap<>();
                         var4.purchased.forEach((var1x, var2x) -> {
                            class_2960 var3 = class_2960.method_12829(var1x);
                            if (var3 != null && class_7923.field_41178.method_63535(var3) != class_1802.field_8162) {
@@ -914,7 +914,7 @@ public final class cz {
             }
 
             for (Entry var10 : this.y.entrySet()) {
-               ArrayDeque var11 = new ArrayDeque();
+               ArrayDeque<com.blacklistclient.cz.Type_v> var11 = new ArrayDeque<>();
 
                for (cz.Type_v var13 : (Deque)var10.getValue()) {
                   int var14 = var13.preferredSlot == var4 ? Math.min(var8, var13.stack.method_7947()) : 0;
@@ -1258,7 +1258,7 @@ public final class cz {
          }
 
          int var6 = Math.min(var2, var5);
-         Deque var7 = this.y.get(var3);
+         Deque<com.blacklistclient.cz.Type_v> var7 = this.y.get(var3);
          if (var7 != null && !var7.isEmpty()) {
             class_1799 var8 = class_310.method_1551().field_1724.method_31548().method_5438(((cz.Type_v)var7.getLast()).preferredSlot);
             int var9 = 0;
@@ -1384,7 +1384,7 @@ public final class cz {
    }
 
    public class_2636 u(class_1937 var1, class_2338 var2) {
-      Map var3 = this.T1;
+      Map<java.lang.Long, net.minecraft.class_2636> var3 = this.T1;
       if (var1 != null && var1 == this.G && this.z(var2) && !this.W.containsKey(var2.method_10063())) {
          long var4 = var2.method_10063();
          class_2636 var6 = (class_2636)var3.get(var4);
@@ -1517,7 +1517,7 @@ public final class cz {
          int var7 = var5 + 15;
          int var8 = var6 + 15;
          class_2339 var9 = new class_2339();
-         HashSet var10 = new HashSet<>(this.e.keySet());
+         HashSet<java.lang.Long> var10 = new HashSet<>(this.e.keySet());
          var10.addAll(this.v);
 
          for (Long var12 : var10) {
@@ -1659,7 +1659,7 @@ public final class cz {
    }
 
    public List<class_2338> F(class_2338 var1, int var2, int var3) {
-      ArrayList var4 = new ArrayList();
+      ArrayList<net.minecraft.class_2338> var4 = new ArrayList<>();
       if (this.J$asboolean() && var1 != null && !this.e.isEmpty()) {
          int var5 = var1.method_10263();
          int var6 = var1.method_10264();
@@ -1688,7 +1688,7 @@ public final class cz {
             return true;
          }
 
-         HashSet var4 = new HashSet<>(this.v);
+         HashSet<java.lang.Long> var4 = new HashSet<>(this.v);
          var4.addAll(this.n.keySet());
 
          for (long var6 : var4) {
@@ -1773,7 +1773,7 @@ public final class cz {
    }
 
    public List<class_2561> Y(class_1799 var1, boolean var2) {
-      ArrayList var3 = new ArrayList();
+      ArrayList<net.minecraft.class_2561> var3 = new ArrayList<>();
       var3.add(var1.method_7964());
       var3.add(this.R$asclass_2561(var1));
       if (!var2) {
@@ -1822,7 +1822,7 @@ public final class cz {
 
    public List<class_2561> v(class_1799 var1, boolean var2, boolean var3) {
       int var4 = var1.method_7947();
-      ArrayList var5 = new ArrayList();
+      ArrayList<net.minecraft.class_2561> var5 = new ArrayList<>();
       var5.add(J(this.V(var1.method_7909()).g, class_124.field_1054));
       if (var2) {
          var5.add(J("~", class_124.field_1063).method_10852(o$asclass_5250("$ ", 65280)).method_10852(J(this.W(var4), class_124.field_1068)));
@@ -1953,7 +1953,7 @@ public final class cz {
       class_310 var1 = class_310.method_1551();
       if (var1.field_1724 != null && var1.field_1755 != null && var1.field_1755.method_25440().getString().toLowerCase(Locale.ROOT).contains("order")) {
          class_1703 var2 = var1.field_1724.field_7512;
-         HashMap var3 = new HashMap();
+         HashMap<net.minecraft.class_1792, java.lang.Double> var3 = new HashMap<>();
 
          for (class_1735 var5 : var2.field_7761) {
             if (var5.field_7871 != var1.field_1724.method_31548()) {
@@ -2248,7 +2248,7 @@ public final class cz {
          int var7 = this.m(var5, var6);
          if (var7 != 0 && var1.method_34255().method_7960()) {
             int var8 = var3 == 0 ? var7 : (var7 + 1) / 2;
-            ArrayList var9 = new ArrayList();
+            ArrayList<com.blacklistclient.wu.Type_l> var9 = new ArrayList<>();
             var9.add(new wu.Type_l(var2.field_7874, 0, class_1713.field_7790));
 
             for (int var10 = 0; var10 < var6.method_7947() - var8; var10++) {
@@ -2387,7 +2387,7 @@ public final class cz {
          return List.of(o$asclass_5250("(0% filled)", 64648));
       }
 
-      ArrayList var5 = new ArrayList();
+      ArrayList<net.minecraft.class_2561> var5 = new ArrayList<>();
       if (var3 > 0) {
          var5.add(o$asclass_5250(var3 + " ", 64648).method_10852(var2.S.method_7864(new class_1799(var2.S)).method_27661().method_27692(class_124.field_1068)));
       }
@@ -2406,9 +2406,9 @@ public final class cz {
          && !wu.e()
          && var4.field_1724.field_7512 == var4.field_1724.field_7498
          && var4.field_1724.field_7498.method_34255().method_7960()) {
-         Deque var5 = this.y.get(var1);
+         Deque<com.blacklistclient.cz.Type_v> var5 = this.y.get(var1);
          if (var5 != null && !var5.isEmpty()) {
-            LinkedHashMap var6 = new LinkedHashMap();
+            LinkedHashMap<java.lang.Integer, java.lang.Integer> var6 = new LinkedHashMap<>();
             int var7 = var3;
 
             for (cz.Type_v var9 : var5.reversed()) {
@@ -2446,7 +2446,7 @@ public final class cz {
                return false;
             }
 
-            ArrayList var16 = new ArrayList();
+            ArrayList<com.blacklistclient.wu.Type_l> var16 = new ArrayList<>();
 
             for (Entry var20 : var6.entrySet()) {
                if ((Integer)var20.getKey() != var14) {
@@ -2549,7 +2549,7 @@ public final class cz {
    }
 
    private cz.Type_v W(long var1, int var3) {
-      Deque var4 = this.y.get(var1);
+      Deque<com.blacklistclient.cz.Type_v> var4 = this.y.get(var1);
       if (var4 != null && !var4.isEmpty() && var3 > 0) {
          int var5 = var3;
          int var6 = -1;

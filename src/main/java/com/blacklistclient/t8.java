@@ -83,7 +83,7 @@ public final class t8 extends t1 {
    }
 
    private void G() {
-      HashSet var1 = new HashSet();
+      HashSet<java.lang.String> var1 = new HashSet<>();
       if (this.field_22787.field_1724 != null) {
          for (int var2 = 0; var2 < 36; var2++) {
             class_1799 var3 = this.field_22787.field_1724.method_31548().method_5438(var2);
@@ -131,7 +131,7 @@ public final class t8 extends t1 {
          if (this.field_22787.field_1724 != null && !this.field_22787.field_1724.method_6047().method_7960()) {
             String var1x = class_7923.field_41178.method_10221(this.field_22787.field_1724.method_6047().method_7909()).toString();
             this.b(() -> {
-               LinkedHashSet var2x = new LinkedHashSet<>(this.Y);
+               LinkedHashSet<java.lang.String> var2x = new LinkedHashSet<>(this.Y);
                var2x.add(var1x);
                this.V(var2x);
             });
@@ -140,7 +140,7 @@ public final class t8 extends t1 {
          }
       });
       this.B = this.o("Select results", () -> this.b(() -> {
-         LinkedHashSet var1x = new LinkedHashSet<>(this.Y);
+         LinkedHashSet<java.lang.String> var1x = new LinkedHashSet<>(this.Y);
          this.O.forEach(var1xx -> var1x.add(var1xx.id));
          this.V(var1x);
       }));
@@ -179,7 +179,7 @@ public final class t8 extends t1 {
    }
 
    private void V(Collection<String> var1) {
-      List var2 = i8.O(var1);
+      List<java.lang.String> var2 = i8.O(var1);
       this.Y.clear();
       this.Y.addAll(var2);
    }
@@ -223,7 +223,7 @@ public final class t8 extends t1 {
          var2 != 0 || var1.filled(),
          ""
       );
-      HashMap var4 = new HashMap();
+      HashMap<java.lang.String, java.lang.Integer> var4 = new HashMap<>();
       if (this.field_22787.field_1724 != null) {
          for (int var5 = 0; var5 < 36; var5++) {
             i8.w var6 = AutoSellModule.T(this.field_22787.field_1724.method_31548().method_5438(var5), var5);
@@ -375,7 +375,7 @@ public final class t8 extends t1 {
       private void s() {
          boolean var1 = this.q;
          t8.this.b(() -> {
-            LinkedHashSet var1x = new LinkedHashSet<>(t8.this.Y);
+            LinkedHashSet<java.lang.String> var1x = new LinkedHashSet<>(t8.this.Y);
             if (!var1x.remove(this.L.id)) {
                var1x.add(this.L.id);
             }

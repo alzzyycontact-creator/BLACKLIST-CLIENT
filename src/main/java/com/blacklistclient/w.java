@@ -142,7 +142,7 @@ public final class w {
 
    public static w.t S(class_746 var0, int var1) {
       class_1661 var2 = var0.method_31548();
-      ArrayList var3 = new ArrayList(9);
+      ArrayList<net.minecraft.class_1799> var3 = new ArrayList<>(9);
 
       for (int var4 = 0; var4 < 9; var4++) {
          var3.add(var2.method_5438(var4));

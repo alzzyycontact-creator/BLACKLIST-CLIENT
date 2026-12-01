@@ -41,7 +41,7 @@ public final class UpdateManifest {
          JsonObject var9 = StrictJson.object(var1);
          StrictJson.fields(var9, "schema", "keys");
          schema(var9);
-         Map var10 = keys(StrictJson.child(var9, "keys"));
+         Map<java.lang.String, java.security.PublicKey> var10 = keys(StrictJson.child(var9, "keys"));
          JsonObject var11 = StrictJson.object(var0);
          StrictJson.fields(var11, "authority", "release");
          JsonObject var12 = signed(StrictJson.child(var11, "authority"), var10, "BlackList update keys v1\n");
@@ -57,7 +57,7 @@ public final class UpdateManifest {
                long var15 = StrictJson.number(var12, "issuedAt", 1L, 9007199254740991L);
                long var17 = StrictJson.number(var12, "expiresAt", 1L, 9007199254740991L);
                time(var15, var17, var4.getEpochSecond(), 31622400L);
-               Map var19 = keys(StrictJson.child(var12, "keys"));
+               Map<java.lang.String, java.security.PublicKey> var19 = keys(StrictJson.child(var12, "keys"));
                JsonObject var20 = signed(StrictJson.child(var11, "release"), var19, "BlackList release v1\n");
                UpdateManifest.Release var21 = release(var20);
                time(var21.issuedAt(), var21.expiresAt(), var4.getEpochSecond(), 2678400L);
@@ -129,7 +129,7 @@ public final class UpdateManifest {
          throw StrictJson.fail("Invalid minimum loader");
       }
 
-      List var3 = strings(var0, "platforms", 2, 32, true);
+      List<java.lang.String> var3 = strings(var0, "platforms", 2, 32, true);
       if (!var3.isEmpty()
          && new HashSet(var3).size() == var3.size()
          && Set.of("any", "linux-x64", "windows-x64").containsAll(var3)
@@ -172,7 +172,7 @@ public final class UpdateManifest {
    private static List<String> strings(JsonObject var0, String var1, int var2, int var3, boolean var4) throws IOException {
       JsonElement var5 = var0.get(var1);
       if (var5 != null && var5.isJsonArray() && var5.getAsJsonArray().size() <= var2) {
-         ArrayList var6 = new ArrayList();
+         ArrayList<java.lang.String> var6 = new ArrayList<>();
 
          for (JsonElement var8 : var5.getAsJsonArray()) {
             JsonObject var9 = new JsonObject();
@@ -244,8 +244,8 @@ public final class UpdateManifest {
 
    private static Map<String, PublicKey> keys(JsonObject var0) throws IOException {
       if (var0.size() >= 1 && var0.size() <= 8) {
-         LinkedHashMap var1 = new LinkedHashMap();
-         HashSet var2 = new HashSet();
+         LinkedHashMap<java.lang.String, java.security.PublicKey> var1 = new LinkedHashMap<>();
+         HashSet<java.lang.String> var2 = new HashSet<>();
 
          for (String var4 : var0.keySet()) {
             if (!StrictJson.IDENTIFIER.matcher(var4).matches()) {

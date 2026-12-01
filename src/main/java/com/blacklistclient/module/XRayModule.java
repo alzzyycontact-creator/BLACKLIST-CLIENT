@@ -78,7 +78,7 @@ public class XRayModule extends Module {
       this.Q = new PriorityQueue<>(Comparator.comparingDouble(XRayModule.d::distanceSquared).reversed());
       this.R = Set.of();
       this.I = -1;
-      Set var4 = Set.of("Coal", "Copper", "Quartz");
+      Set<java.lang.String> var4 = Set.of("Coal", "Copper", "Quartz");
 
       for (String var3 : new LinkedHashSet<>(O.values())) {
          this.l.put(var3, this.addSetting(new l3(var3, "Show " + var3.toLowerCase(Locale.ROOT), !var4.contains(var3))));
@@ -124,7 +124,7 @@ public class XRayModule extends Module {
    }
 
    public List<lb<?>> g() {
-      ArrayList var1 = new ArrayList<>(List.of(this.z, this.M));
+      ArrayList<com.blacklistclient.module.l3> var1 = new ArrayList<>(List.of(this.z, this.M));
       var1.addAll(this.H.v());
       var1.addAll(this.H.P());
       var1.addAll(this.H.t$asList());
@@ -206,8 +206,8 @@ public class XRayModule extends Module {
       }
 
       this.I = var1;
-      HashSet var8 = new HashSet();
-      HashSet var9 = new HashSet();
+      HashSet<net.minecraft.class_2248> var8 = new HashSet<>();
+      HashSet<net.minecraft.class_2248> var9 = new HashSet<>();
 
       for (class_2248 var6 : U.keySet()) {
          String var7 = O.get(var6);
@@ -294,14 +294,14 @@ public class XRayModule extends Module {
    }
 
    private void E$asvoid() {
-      HashMap var1 = new HashMap(this.m.size() * 2);
+      HashMap<net.minecraft.class_2338, java.lang.Integer> var1 = new HashMap<>(this.m.size() * 2);
 
       for (int var2 = 0; var2 < this.m.size(); var2++) {
          var1.put(this.m.get(var2).pos(), var2);
       }
 
       boolean[] var13 = new boolean[this.m.size()];
-      ArrayDeque var3 = new ArrayDeque();
+      ArrayDeque<java.lang.Integer> var3 = new ArrayDeque<>();
 
       for (int var4 = 0; var4 < this.m.size(); var4++) {
          if (!var13[var4]) {

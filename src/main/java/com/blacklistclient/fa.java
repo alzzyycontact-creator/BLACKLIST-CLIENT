@@ -42,7 +42,7 @@ public final class fa {
    }
 
    public Set<Long> T() {
-      Set var1 = Set.copyOf(this.K);
+      Set<java.lang.Long> var1 = Set.copyOf(this.K);
       this.K.clear();
       return var1;
    }

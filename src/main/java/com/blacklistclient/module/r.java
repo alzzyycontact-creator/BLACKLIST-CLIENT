@@ -64,7 +64,7 @@ public abstract class r extends Module {
    }
 
    public final List<lb<?>> A() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.module.lw> var1 = new ArrayList<>();
 
       for (r.j var3 : this.V) {
          var1.add(var3.key());
@@ -185,7 +185,7 @@ public abstract class r extends Module {
    }
 
    public final List<String[]> D$asList() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<java.lang.String[]> var1 = new ArrayList<>();
       if (this.n != q.n.q) {
          q var2 = this.u();
          String var3 = this.getStatus();
@@ -232,7 +232,7 @@ public abstract class r extends Module {
    }
 
    protected static String t$asString(String var0, hu.Type_q var1) {
-      List var2 = hu.f$ashu().m(var1);
+      List<java.lang.String> var2 = hu.f$ashu().m(var1);
       if (var2.isEmpty()) {
          return var0 + ": none selected";
       }

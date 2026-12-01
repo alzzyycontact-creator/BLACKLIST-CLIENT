@@ -32,7 +32,7 @@ public final class je {
    }
 
    public int C(Module var1, com.blacklistclient.module.lb<?> var2) {
-      Map var3 = this.a.get(var1.getName());
+      Map<java.lang.String, java.lang.Integer> var3 = this.a.get(var1.getName());
       return var3 == null ? -1 : var3.getOrDefault(var2.R(), -1);
    }
 
@@ -48,7 +48,7 @@ public final class je {
       String var4 = B(var1.getName());
       String var5 = D(var2.R());
       if (var3 == -1) {
-         Map var6 = this.a.get(var4);
+         Map<java.lang.String, java.lang.Integer> var6 = this.a.get(var4);
          if (var6 != null && var6.remove(var5) != null && var6.isEmpty()) {
             this.a.remove(var4);
          }
@@ -72,10 +72,10 @@ public final class je {
          return this.M;
       }
 
-      ArrayList var2 = new ArrayList();
+      ArrayList<com.blacklistclient.je.w> var2 = new ArrayList<>();
 
       for (Module var4 : var1) {
-         Map var5 = this.a.get(var4.getName());
+         Map<java.lang.String, java.lang.Integer> var5 = this.a.get(var4.getName());
          if (var5 != null) {
             for (com.blacklistclient.module.lb var7 : var4.getSettings()) {
                Integer var8 = (Integer)var5.get(var7.R());

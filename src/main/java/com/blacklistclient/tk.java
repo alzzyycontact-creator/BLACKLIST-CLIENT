@@ -159,7 +159,7 @@ public final class tk extends t1 {
       y0 var1 = BlackListClient.b().e().F();
       String var2 = var1.R;
       if (!var2.equals("Reverse") && var1.k) {
-         ArrayList var3 = new ArrayList();
+         ArrayList<com.blacklistclient.lr.Type_b> var3 = new ArrayList<>();
          float var4 = this.J.m00();
          Vector2f var5 = this.J.transformPosition(this.U.left(), this.U.top(), new Vector2f());
          var3.add(new lr.Type_b(var5.x, var5.y, this.U.width() * var4, this.U.height() * var4, ez.j * var4));
@@ -390,7 +390,7 @@ public final class tk extends t1 {
 
          this.Y.d(220);
          y0 var2x = BlackListClient.b().e().F();
-         if (var2x.I != (var1 == yc.e ? 1 : 0)) {
+         if (((var2x.I) ? 1 : 0) != (var1 == yc.e ? 1 : 0)) {
             var2x.I = (var1 == yc.e);
             this.S5 = true;
             this.g();
@@ -415,7 +415,7 @@ public final class tk extends t1 {
       this.n.clear();
       this.Z.clear();
       this.M.clear();
-      List var1 = yc.A();
+      List<com.blacklistclient.yc> var1 = yc.A();
       this.E = var1.size();
 
       for (yc var3 : var1) {

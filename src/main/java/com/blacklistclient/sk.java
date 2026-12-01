@@ -32,7 +32,7 @@ final class sk {
       if (!this.S.equals(var1)) {
          this.D++;
          this.q.keySet().removeIf(var2x -> this.D - this.U.getOrDefault(var2x, 0) > 4 || !var1.containsKey(var2x) || ((sk.t)var1.get(var2x)).count == 0);
-         LinkedHashSet var2 = new LinkedHashSet();
+         LinkedHashSet<com.blacklistclient.sk.f> var2 = new LinkedHashSet<>();
 
          for (Entry var4 : var1.entrySet()) {
             sk.t var5 = this.S.get(var4.getKey());
@@ -61,12 +61,12 @@ final class sk {
 
                if (var8 > 0) {
                   Integer var9 = this.g.remove(var18);
-                  List var10 = this.O.stream().filter(var2x -> var18.equals(var2x.R) && var2x.o == var20.map).toList();
+                  List<com.blacklistclient.sk.x> var10 = this.O.stream().filter(var2x -> var18.equals(var2x.R) && var2x.o == var20.map).toList();
                   if (var9 != null && var9 == var20.map) {
                      var8 -= Math.min(var8, Math.max(0, var20.count - var10.size()));
                   }
 
-                  ArrayList var11 = new ArrayList(var10);
+                  ArrayList<com.blacklistclient.sk.x> var11 = new ArrayList<>(var10);
                   if (var9 != null) {
                      var11.sort(Comparator.comparingInt(var1x -> var1x.z == var9 ? 0 : 1));
                   }

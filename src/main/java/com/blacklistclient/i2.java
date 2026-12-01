@@ -20,7 +20,7 @@ public record i2(String title, String detail, int x, int y, int z) {
    }
 
    public static i2 spawners(int var0, int var1, h5.n var2) {
-      List var3 = var2.hits();
+      List<com.blacklistclient.h5.v> var3 = var2.hits();
       if (var3.isEmpty()) {
          return new i2(spawnerTitle("Spawner", var2), "", var0 + 8, var2.sampleY(), var1 + 8);
       }
@@ -38,7 +38,7 @@ public record i2(String title, String detail, int x, int y, int z) {
       int var3 = !var1.hits().isEmpty() && var1.hits().size() != var2 ? 0 : 1;
 
       for (h5.v var5 : var1.hits()) {
-         var3 &= var5.name().equals(var0);
+         var3 &= var5.name().equals(var0) ? 1 : 0;
       }
 
       return var3 != 0 ? var0 + " x" + var2 : var0 + " +" + (var2 - 1) + " more";

@@ -218,7 +218,7 @@ public final class fk {
    public static List<class_243> n(class_2338 var0, class_2350 var1) {
       class_243 var2 = class_243.method_24953(var0)
          .method_1019(new class_243(var1.method_10148(), var1.method_10164(), var1.method_10165()).method_1021(0.499));
-      ArrayList var3 = new ArrayList(9);
+      ArrayList<net.minecraft.class_243> var3 = new ArrayList<>(9);
 
       for (double var7 : new double[]{0.0, -0.42, 0.42}) {
          for (double var12 : new double[]{0.0, -0.42, 0.42}) {

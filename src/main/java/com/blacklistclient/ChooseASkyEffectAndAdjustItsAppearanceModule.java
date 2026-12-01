@@ -20,7 +20,7 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
       this.r = var1;
       this.h = var2;
       this.E = var3;
-      ArrayList var4 = new ArrayList();
+      ArrayList<java.lang.String> var4 = new ArrayList<>();
       var1.r().e().forEach(var1x -> var4.add("World: " + var1x));
       var2.i().e().forEach(var1x -> var4.add("Shader: " + var1x));
       this.Y = new com.blacklistclient.module.li(
@@ -191,7 +191,7 @@ public final class ChooseASkyEffectAndAdjustItsAppearanceModule extends Module {
             M = new ChooseASkyEffectAndAdjustItsAppearanceModule(var2, var3, var1);
          }
 
-         ArrayList var7 = new ArrayList(var0.size() - 1);
+         ArrayList<com.blacklistclient.module.Module> var7 = new ArrayList<>(var0.size() - 1);
 
          for (Module var10 : var0) {
             if (var10 == var2) {

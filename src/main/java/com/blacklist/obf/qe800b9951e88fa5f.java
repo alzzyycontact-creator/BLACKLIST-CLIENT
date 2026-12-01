@@ -152,7 +152,7 @@ final class qe800b9951e88fa5f {
    }
 
    private static Set<Path> m7() {
-      HashSet var0 = f3;
+      HashSet<java.nio.file.Path> var0 = f3;
       if (var0 != null) {
          return var0;
       }
@@ -172,7 +172,7 @@ final class qe800b9951e88fa5f {
    }
 
    static String m8(Path var0) throws IOException {
-      Set var1 = m7();
+      Set<java.nio.file.Path> var1 = m7();
       Enumeration var2 = ClassLoader.getSystemClassLoader().getResources("META-INF/MANIFEST.MF");
 
       while (var2.hasMoreElements()) {

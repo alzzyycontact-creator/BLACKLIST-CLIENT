@@ -61,8 +61,8 @@ public final class q_ {
       if (!var3 || var1 == null || var1.field_1724 == null) {
          this.a(var2);
       } else if (!var2.isSwapBusy()) {
-         Map var4 = this.L(var1);
-         Map var5 = this.v(var1);
+         Map<java.lang.Integer, java.lang.Integer> var4 = this.L(var1);
+         Map<java.lang.String, java.lang.Integer> var5 = this.v(var1);
          if (this.a == null) {
             this.a = new HashMap<>(var4);
             this.R = new HashMap<>(var5);
@@ -175,8 +175,8 @@ public final class q_ {
       int var2 = u(this.s);
       int var3 = u(this.O);
       if (var2 <= 9 && var3 < 9) {
-         ArrayList var4 = new ArrayList();
-         ArrayList var5 = new ArrayList();
+         ArrayList<java.lang.Integer> var4 = new ArrayList<>();
+         ArrayList<java.lang.Integer> var5 = new ArrayList<>();
          int var6 = -1;
 
          for (int var7 = 1; var7 <= 9; var7++) {
@@ -231,7 +231,7 @@ public final class q_ {
    }
 
    private Map<Integer, Integer> L(class_310 var1) {
-      HashMap var2 = new HashMap();
+      HashMap<java.lang.Integer, java.lang.Integer> var2 = new HashMap<>();
 
       for (int var3 = 0; var3 < var1.field_1724.method_31548().method_5439(); var3++) {
          y(var2, var1.field_1724.method_31548().method_5438(var3));
@@ -254,7 +254,7 @@ public final class q_ {
    }
 
    private Map<String, Integer> v(class_310 var1) {
-      HashMap var2 = new HashMap();
+      HashMap<java.lang.String, java.lang.Integer> var2 = new HashMap<>();
 
       for (int var3 = 0; var3 < var1.field_1724.method_31548().method_5439(); var3++) {
          class_1799 var4 = var1.field_1724.method_31548().method_5438(var3);

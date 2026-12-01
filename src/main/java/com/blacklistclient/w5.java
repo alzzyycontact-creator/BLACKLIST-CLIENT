@@ -121,7 +121,7 @@ public final class w5 {
          b = var1;
       }
 
-      ArrayList var5 = new ArrayList();
+      ArrayList<com.blacklistclient.w5.Type_r> var5 = new ArrayList<>();
 
       for (Module var7 : BlackListClient.b().G().Y()) {
          HUDModule var8 = HUDModule.y();
@@ -155,10 +155,10 @@ public final class w5 {
    public static w5.w l(boolean var0) {
       com.blacklistclient.module.r var1 = com.blacklistclient.module.r.m$asr();
       String var2 = var1 == null ? "Blackjack" : var1.getDisplayName();
-      List var3 = var1 == null
+      List<java.lang.String[]> var3 = var1 == null
          ? List.of(new String[]{"Drawing", "Dealer"}, new String[]{"Player", "18"}, new String[]{"Dealer", "6"}, new String[]{"Dealer plan", "A"})
          : var1.D$asList();
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.w5.Type_r> var4 = new ArrayList<>();
 
       for (String[] var6 : var3) {
          var4.add(new w5.Type_r(var6[0], var6[1], null, p(I(var6[0]), I(var6[1])), 1.0F));
@@ -177,8 +177,8 @@ public final class w5 {
       }
 
       class_310 var5 = class_310.method_1551();
-      ArrayList var6 = new ArrayList();
-      HashSet var7 = new HashSet();
+      ArrayList<com.blacklistclient.w5.Type_r> var6 = new ArrayList<>();
+      HashSet<net.minecraft.class_2960> var7 = new HashSet<>();
       if (var5.field_1724 != null) {
          for (class_1293 var9 : var5.field_1724.method_6026()) {
             class_2960 var10 = class_7923.field_41174.method_10221((class_1291)var9.method_5579().comp_349());
@@ -255,7 +255,7 @@ public final class w5 {
    }
 
    public static List<cv.z> P(w5.w var0, int var1, int var2, boolean var3) {
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.cv.z> var4 = new ArrayList<>();
       var4.add(new cv.z(var1, var2, var0.width(), var0.height()));
       double var5 = var2 + 39;
 
@@ -271,7 +271,7 @@ public final class w5 {
    public static void J(class_332 var0, w5.w var1, int var2, int var3, boolean var4) {
       int var5 = var1.icon() != null ? 1 : 0;
       y4.R(var0, var2, var3, var1.width(), var1.height(), var1.title(), var5 != 0 ? var1.icon() : (var1.keys() ? "keyboard" : "flask-conical"), true);
-      List var6 = P(var1, var2, var3, var4);
+      List<com.blacklistclient.cv.z> var6 = P(var1, var2, var3, var4);
 
       for (int var7 = 0; var7 < var1.rows().size(); var7++) {
          w5.Type_r var8 = var1.rows().get(var7);
@@ -311,7 +311,7 @@ public final class w5 {
 
    public static float[][] l(float var0, float var1, float var2, float var3, float var4) {
       var4 = Math.max(0.0F, Math.min(var4, Math.min(var2, var3) / 2.0F));
-      ArrayList var5 = new ArrayList();
+      ArrayList<float[]> var5 = new ArrayList<>();
       var5.add(new float[]{var0, var1 + var3 / 2.0F});
       float[][] var6 = new float[][]{
          {var0 + var4, var1 + var4, (float) Math.PI},

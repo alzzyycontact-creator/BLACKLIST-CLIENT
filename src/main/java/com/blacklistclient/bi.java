@@ -87,7 +87,7 @@ public final class bi {
             float var13 = var11 * 0.033333335F;
             if (var12) {
                O.close();
-               P = (boolean)(P & (F.F != null ? 1 : 0));
+               P = (P & (F.F != null));
             } else {
                F.close();
                P = false;

@@ -19,7 +19,7 @@ public final class e6 {
 
    public static List<e6.e> E(class_243 var0, double var1, e6.o var3) {
       double var4 = Math.clamp(var1, 0.5, 8.0);
-      ArrayList var6 = new ArrayList();
+      ArrayList<int[]> var6 = new ArrayList<>();
 
       for (int var7 = (int)Math.floor(var0.field_1352 - var4); var7 <= Math.floor(var0.field_1352 + var4); var7++) {
          for (int var8 = (int)Math.floor(var0.field_1350 - var4); var8 <= Math.floor(var0.field_1350 + var4); var8++) {
@@ -42,9 +42,9 @@ public final class e6 {
 
          int var20 = var10[0];
          int var12 = var10[1];
-         List var13 = var3.d(var20, var12);
+         List<net.minecraft.class_238> var13 = var3.d(var20, var12);
          if (var13.size() <= 32) {
-            List var14 = z(var13, var20, var12, var0.field_1351);
+            List<com.blacklistclient.e6.f> var14 = z(var13, var20, var12, var0.field_1351);
 
             for (e6.f var16 : var14) {
                v(var17, var16, a(var14, var16, 0), 0, var0, var4);
@@ -62,8 +62,8 @@ public final class e6 {
    }
 
    private static List<e6.f> z(List<class_238> var0, int var1, int var2, double var3) {
-      TreeSet var5 = new TreeSet<>(List.of((double)var1, var1 + 1.0));
-      TreeSet var6 = new TreeSet<>(List.of((double)var2, var2 + 1.0));
+      TreeSet<java.lang.Double> var5 = new TreeSet<>(List.of((double)var1, var1 + 1.0));
+      TreeSet<java.lang.Double> var6 = new TreeSet<>(List.of((double)var2, var2 + 1.0));
 
       for (class_238 var8 : var0) {
          var5.add(Math.clamp(var8.field_1323, var1, var1 + 1));
@@ -78,7 +78,7 @@ public final class e6 {
 
       Double[] var14 = var5.toArray(Double[]::new);
       Double[] var15 = var6.toArray(Double[]::new);
-      ArrayList var9 = new ArrayList();
+      ArrayList<com.blacklistclient.e6.f> var9 = new ArrayList<>();
 
       for (int var10 = 0; var10 + 1 < var14.length; var10++) {
          for (int var11 = 0; var11 + 1 < var15.length; var11++) {
@@ -93,7 +93,7 @@ public final class e6 {
    }
 
    public static double s(List<class_238> var0, double var1, double var3, double var5) {
-      ArrayList var7 = new ArrayList();
+      ArrayList<net.minecraft.class_238> var7 = new ArrayList<>();
 
       for (class_238 var9 : var0) {
          if (u(var9, var1, var3)) {

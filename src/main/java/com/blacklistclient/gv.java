@@ -440,7 +440,7 @@ public final class gv implements InvocationHandler {
             int var8 = (Integer)var5[2];
             int var9 = (Integer)var5[3];
             int[] var10 = (int[])((int[])var5[5]).clone();
-            List var11 = List.copyOf(z(var5[6]));
+            List<net.minecraft.class_777> var11 = List.copyOf(z(var5[6]));
             LinkedHashMap var12 = new LinkedHashMap();
 
             for (class_777 var14 : var11) {
@@ -457,7 +457,7 @@ public final class gv implements InvocationHandler {
             double var17 = var1.S.getValue();
 
             for (Entry var20 : var12.entrySet()) {
-               List var21 = List.copyOf((Collection)var20.getValue());
+               List<net.minecraft.class_777> var21 = List.copyOf((Collection)var20.getValue());
                var0.method_73483(var7, k((class_2960)var20.getKey(), var2, true), (var12x, var13) -> {
                   gv.Type_n var14x = new gv.Type_n(var13, var2, ez.a, var17, var23, var24, var1);
 

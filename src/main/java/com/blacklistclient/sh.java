@@ -445,7 +445,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       if (var0 != null && !var0.isEmpty()) {
-         HashSet var4 = new HashSet(var0.size() * 2);
+         HashSet<net.minecraft.class_2338> var4 = new HashSet<>(var0.size() * 2);
 
          for (class_2338 var6 : var0) {
             var4.add(var6.method_10062());
@@ -740,7 +740,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       int var7 = (int)Math.ceil(var1.sizeY() / this.wy.getValue());
-      ArrayList var8 = new ArrayList();
+      ArrayList<java.lang.String> var8 = new ArrayList<>();
 
       for (int var12 : new int[]{var6, var5}) {
          if (var12 >= 0) {
@@ -958,7 +958,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.wS = null;
          this.Q("it stopped earlier because " + var20 + ". Turn it on again to carry on");
       } else if (this.iA != null) {
-         Set var19 = this.iA;
+         Set<net.minecraft.class_2338> var19 = this.iA;
          this.iA = null;
          this.X(var19, this.nH);
       } else {
@@ -1040,7 +1040,7 @@ public final class sh extends s4 implements tc, fk.h {
                                           : ""
                                     );
                                  this.L("mining " + var1.describe() + " in " + this.HU.r() + " layers with " + var15 + var17 + ".");
-                                 ArrayList var18 = new ArrayList();
+                                 ArrayList<java.lang.String> var18 = new ArrayList<>();
                                  if (var16 < 0) {
                                     var18.add("no hotbar item matches Drill Name \"" + this.F.getValue() + "\", so the pickaxe mines everything");
                                  }
@@ -1737,7 +1737,7 @@ public final class sh extends s4 implements tc, fk.h {
       } else {
          this.HW = this.iB;
          this.n5 = var2;
-         ArrayList var3 = new ArrayList();
+         ArrayList<com.blacklistclient.wy.s> var3 = new ArrayList<>();
 
          for (com.blacklistclient.wy.s var5 : this.Hf) {
             if (!this.u(var5, var1)) {
@@ -1759,7 +1759,7 @@ public final class sh extends s4 implements tc, fk.h {
 
    private boolean C(fx.i var1, boolean var2) {
       class_2338 var3 = this.X$asclass_2338();
-      Set var4 = this.u(var1.bottom());
+      Set<java.lang.Long> var4 = this.u(var1.bottom());
       com.blacklistclient.wy.s var5 = com.blacklistclient.wy.x(this.b(var1), var4, var3.method_10263(), var3.method_10260());
       if (var5 == null) {
          return false;
@@ -1826,7 +1826,7 @@ public final class sh extends s4 implements tc, fk.h {
             boolean var10 = this.t(var8);
             boolean var11 = this.t(var9);
             if ((!var10 || !var11) && (var10 || this.c(var8, var2)) && (var11 || this.c(var9, var2))) {
-               ArrayList var12 = new ArrayList(2);
+               ArrayList<com.blacklistclient.wy.y> var12 = new ArrayList<>(2);
                if (!var10) {
                   var12.add(new com.blacklistclient.wy.y(var6, var3 + 1, var7));
                }
@@ -1879,7 +1879,7 @@ public final class sh extends s4 implements tc, fk.h {
             this.Hh = -1;
             int var10 = var3.standX();
             int var11 = var3.standZ();
-            List var12 = this.C(var2.bottom(), (var2x, var3x) -> var2x == var10 && var3x == var11);
+            List<com.blacklistclient.bg.o> var12 = this.C(var2.bottom(), (var2x, var3x) -> var2x == var10 && var3x == var11);
             if (var12 == null) {
                this.G$asvoid();
                this.i8.add(var6);
@@ -1962,7 +1962,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.ns = null;
       double var2 = mc.field_1724.method_23317();
       double var4 = mc.field_1724.method_23321();
-      ArrayList var6 = new ArrayList();
+      ArrayList<net.minecraft.class_2338> var6 = new ArrayList<>();
 
       for (class_2338 var8 : this.j) {
          if (this.c(var8, var1) && this.Y(var8)) {
@@ -2015,7 +2015,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    static List<class_2338> m(class_2338 var0, class_2350 var1) {
-      ArrayList var2 = new ArrayList(9);
+      ArrayList<net.minecraft.class_2338> var2 = new ArrayList<>(9);
       class_2351 var3 = var1.method_10166();
 
       for (int var4 = -1; var4 <= 1; var4++) {
@@ -2213,7 +2213,7 @@ public final class sh extends s4 implements tc, fk.h {
          int var8 = var1.standZ();
          int var9 = var7 + var1.dx();
          int var10 = var8 + var1.dz();
-         ArrayList var11 = new ArrayList();
+         ArrayList<net.minecraft.class_2338> var11 = new ArrayList<>();
 
          for (class_2338 var13 : this.j) {
             Integer var14 = this.w6.get(com.blacklistclient.wy.y(var13.method_10263(), var13.method_10264(), var13.method_10260()));
@@ -2289,7 +2289,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.X = mc.field_1724.field_6012;
          int var7 = var1.standX();
          int var8 = var1.standZ();
-         List var9 = this.C(var2.bottom(), (var2x, var3x) -> var2x == var7 && var3x == var8);
+         List<com.blacklistclient.bg.o> var9 = this.C(var2.bottom(), (var2x, var3x) -> var2x == var7 && var3x == var8);
          if (var9 == null) {
             this.G$asvoid();
             this.Hh = -1;
@@ -2423,7 +2423,7 @@ public final class sh extends s4 implements tc, fk.h {
             this.HO = var2;
             int var8 = var3.standX();
             int var9 = var3.standZ();
-            List var10 = this.C(var2, (var2x, var3x) -> var2x == var8 && var3x == var9);
+            List<com.blacklistclient.bg.o> var10 = this.C(var2, (var2x, var3x) -> var2x == var8 && var3x == var9);
             if (var10 == null) {
                return this.V("no way to the step at " + var8 + ", " + var2 + ", " + var9);
             }
@@ -2653,7 +2653,7 @@ public final class sh extends s4 implements tc, fk.h {
 
          final double var4 = Math.pow(this.Y$asdouble() - 0.4, 2.0);
          final double var6 = mc.field_1724.method_5751();
-         final ArrayList var8 = new ArrayList<>(this.i);
+         final ArrayList<net.minecraft.class_2338> var8 = new ArrayList<>(this.i);
          g8.i var9 = new g8.i() {
             @Override
             public boolean reached(int var1, int var2x, int var3x) {
@@ -2779,8 +2779,8 @@ public final class sh extends s4 implements tc, fk.h {
             Math.max(var6.maxX(), var2.method_10263()) + 2,
             Math.max(var6.maxZ(), var2.method_10260()) + 2
          );
-         HashSet var8 = new HashSet();
-         ArrayDeque var9 = new ArrayDeque();
+         HashSet<java.lang.Long> var8 = new HashSet<>();
+         ArrayDeque<long[]> var9 = new ArrayDeque<>();
          var8.add(var3);
          var9.add(new long[]{var2.method_10263(), var2.method_10260()});
          this.c = (this.U.getValue() && this.HB == null);
@@ -2811,7 +2811,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean b(class_2338 var1, fx.i var2) {
-      Set var3 = this.u(var2.bottom());
+      Set<java.lang.Long> var3 = this.u(var2.bottom());
       if (var3.size() > 4000) {
          return true;
       }
@@ -3157,7 +3157,7 @@ public final class sh extends s4 implements tc, fk.h {
             }
          }
 
-         ArrayList var13 = new ArrayList();
+         ArrayList<net.minecraft.class_2338> var13 = new ArrayList<>();
 
          for (class_2338 var7 : this.j) {
             if (this.c(var7, var1) && this.R(var7) && !(var4.method_1025(class_243.method_24953(var7)) > var2 * var2)) {
@@ -3290,7 +3290,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private class_2338 U(fx.i var1, double var2, class_243 var4) {
-      HashSet var5 = new HashSet();
+      HashSet<java.lang.Long> var5 = new HashSet<>();
 
       for (class_2338 var7 : this.j) {
          if (this.c(var7, var1)) {
@@ -3475,7 +3475,7 @@ public final class sh extends s4 implements tc, fk.h {
          return var5;
       }
 
-      ArrayList var6 = new ArrayList(9);
+      ArrayList<net.minecraft.class_1799> var6 = new ArrayList<>(9);
 
       for (int var7 = 0; var7 < 9; var7++) {
          var6.add(var4.method_5438(var7));
@@ -3499,7 +3499,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    static int r(List<class_1799> var0, class_2680 var1, int var2, int var3, boolean var4, int var5) {
-      ArrayList var6 = new ArrayList(var0.size());
+      ArrayList<com.blacklistclient.e9.r> var6 = new ArrayList<>(var0.size());
 
       for (int var7 = 0; var7 < var0.size(); var7++) {
          class_1799 var8 = (class_1799)var0.get(var7);
@@ -3917,7 +3917,7 @@ public final class sh extends s4 implements tc, fk.h {
          if (!var4.equals(this.iZ) || mc.field_1724.field_6012 - this.X > 40 || this.D.isEmpty() && this.iu == 0) {
             this.iZ = var4;
             this.X = mc.field_1724.field_6012;
-            List var5 = this.C(var2.bottom(), var3 != 0 ? this.X$asbg_i(var4) : this.r(var4, var2));
+            List<com.blacklistclient.bg.o> var5 = this.C(var2.bottom(), var3 != 0 ? this.X$asbg_i(var4) : this.r(var4, var2));
             if ((var5 == null || var5.isEmpty()) && var1.equals(this.ny)) {
                this.n.add(var1.method_10062());
                this.ny = null;
@@ -4122,7 +4122,7 @@ public final class sh extends s4 implements tc, fk.h {
          Math.max(var3.maxZ(), var4.method_10260()) + 2
       );
       this.c = false;
-      List var6 = bg.R(
+      List<com.blacklistclient.bg.o> var6 = bg.R(
          (var3x, var4x) -> this.d(var3x, var1, var4x) || var3x == var4.method_10263() && var4x == var4.method_10260(),
          var4.method_10263(),
          var4.method_10260(),
@@ -4282,7 +4282,7 @@ public final class sh extends s4 implements tc, fk.h {
                || !(mc.field_1724.method_33571().method_1025(class_243.method_24953(this.iZ)) <= 64.0)
                || !(var11 < 1.5) && !j(var24, class_243.method_24953(this.iZ).method_1020(var2))) {
                double var19 = mc.field_1724.method_23320() - (this.D == this.nk ? this.E : 0.6) + 0.12 * Math.sin(mc.field_1724.field_6012 * 0.09 + this.ws);
-               ArrayList var21 = new ArrayList(this.D.size() - this.iu);
+               ArrayList<net.minecraft.class_243> var21 = new ArrayList<>(this.D.size() - this.iu);
 
                for (int var22 = this.iu; var22 < this.D.size(); var22++) {
                   var21.add(new class_243(this.D.get(var22).x() + 0.5, var19, this.D.get(var22).z() + 0.5));
@@ -4470,7 +4470,7 @@ public final class sh extends s4 implements tc, fk.h {
          int var6 = 0;
          int var7 = 0;
          class_2338 var8 = null;
-         ArrayList var9 = new ArrayList();
+         ArrayList<java.lang.String> var9 = new ArrayList<>();
 
          for (int var10 = this.HU.V(this.I).top(); var10 >= var1.minY(); var10--) {
             for (int var11 = var1.minX(); var11 <= var1.maxX(); var11++) {
@@ -4516,7 +4516,7 @@ public final class sh extends s4 implements tc, fk.h {
          if (var2 == 0) {
             var21 = "area cleared in " + var15 + (this.wR >= 0 ? ", " + var19 + " blocks mined" : "");
          } else {
-            ArrayList var22 = new ArrayList();
+            ArrayList<java.lang.String> var22 = new ArrayList<>();
             if (var16 > 0) {
                var22.add(var16 + " next to lava or water, left so the area does not flood");
             }
@@ -4573,7 +4573,7 @@ public final class sh extends s4 implements tc, fk.h {
          return false;
       }
 
-      HashSet var2 = new HashSet();
+      HashSet<net.minecraft.class_2338> var2 = new HashSet<>();
       int var3 = 0;
       int var4 = this.HU.V(this.I).top();
 
@@ -4714,7 +4714,7 @@ public final class sh extends s4 implements tc, fk.h {
       fx.o var1 = this.HU.X();
       int var2 = this.v();
       class_238 var3 = new class_238(var1.minX() - 1, var2 - 1, var1.minZ() - 1, var1.maxX() + 2, var2 + 2, var1.maxZ() + 2);
-      List var4 = mc.field_1687.method_8390(class_1542.class, var3, var1x -> var1x.method_5805() && !this.i3.contains(var1x.method_5628()));
+      List<net.minecraft.class_1542> var4 = mc.field_1687.method_8390(class_1542.class, var3, var1x -> var1x.method_5805() && !this.i3.contains(var1x.method_5628()));
       if (!var4.isEmpty() && ++this.a <= 1200) {
          class_243 var5 = mc.field_1724.method_73189();
          class_1542 var6 = var4.stream().min(Comparator.comparingDouble(var1x -> var1x.method_73189().method_1025(var5))).orElseThrow();
@@ -4730,7 +4730,7 @@ public final class sh extends s4 implements tc, fk.h {
          } else {
             this.w2 = 0;
             if (this.D.isEmpty() || this.iZ == null || !this.iZ.equals(var7)) {
-               List var8 = this.C(var2, (var1x, var2x) -> var1x == var7.method_10263() && var2x == var7.method_10260());
+               List<com.blacklistclient.bg.o> var8 = this.C(var2, (var1x, var2x) -> var1x == var7.method_10263() && var2x == var7.method_10260());
                if (var8 == null || var8.isEmpty()) {
                   this.i3.add(var6.method_5628());
                   this.G$asvoid();
@@ -4769,7 +4769,7 @@ public final class sh extends s4 implements tc, fk.h {
          if (this.wV == null) {
             class_2338 var4 = this.P(this.Hz);
             int var5 = var2.method_10264();
-            List var6 = this.C(
+            List<com.blacklistclient.bg.o> var6 = this.C(
                var5, (var4x, var5x) -> var4x == var4.method_10263() && var5x == var4.method_10260() && this.j(new class_2338(var4x, var5 - 1, var5x), var1)
             );
             if (var6 == null) {

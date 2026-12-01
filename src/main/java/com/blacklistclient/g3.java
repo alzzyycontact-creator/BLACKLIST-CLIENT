@@ -48,8 +48,8 @@ public final class g3 {
    }
 
    public static List<int[]> k(List<String> var0) {
-      ArrayList var1 = new ArrayList();
-      HashSet var2 = new HashSet();
+      ArrayList<int[]> var1 = new ArrayList<>();
+      HashSet<java.lang.Long> var2 = new HashSet<>();
 
       for (String var4 : var0) {
          String var5 = var4.strip();

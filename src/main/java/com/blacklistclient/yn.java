@@ -100,7 +100,7 @@ public final class yn {
    ) {
       var16 = Math.clamp(var16, 0.0, 0.1);
       this.l.set(var1, var3, var5);
-      ArrayList var19 = new ArrayList(5);
+      ArrayList<com.blacklistclient.yn.Type_u> var19 = new ArrayList<>(5);
       double var20 = 0.65 + this.P / 32.0 * 0.65;
       Iterator var22 = this.K.iterator();
 

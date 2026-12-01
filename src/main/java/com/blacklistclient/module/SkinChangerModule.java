@@ -51,7 +51,7 @@ public final class SkinChangerModule extends Module {
       @Override
       public void setValue(String var1) {
          if (!this.e().contains(var1) && SkinChangerModule.Q(var1)) {
-            ArrayList var2 = new ArrayList<>(this.e());
+            ArrayList<java.lang.String> var2 = new ArrayList<>(this.e());
             var2.add(var1);
             this.k(var2);
          }
@@ -137,7 +137,7 @@ public final class SkinChangerModule extends Module {
                      .toList();
                }
 
-               ArrayList var9 = new ArrayList<>(List.of("None", "Default"));
+               ArrayList<java.lang.String> var9 = new ArrayList<>(List.of("None", "Default"));
                var9.addAll(var2);
                mc.execute(() -> this.v.k(var9));
             } catch (Exception var8) {

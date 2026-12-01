@@ -61,7 +61,7 @@ public final class i8 {
    }
 
    private static Set<String> g(Map<String, ?> var0, boolean var1) {
-      LinkedHashSet var2 = new LinkedHashSet();
+      LinkedHashSet<java.lang.String> var2 = new LinkedHashSet<>();
 
       for (int var3 = 0; var3 < 32; var3++) {
          String var4 = a(var0.get(var1 ? R(var3) : i(var3)));
@@ -94,7 +94,7 @@ public final class i8 {
    }
 
    public static List<String> O(Collection<String> var0) {
-      LinkedHashSet var1 = new LinkedHashSet();
+      LinkedHashSet<java.lang.String> var1 = new LinkedHashSet<>();
 
       for (String var3 : var0) {
          if (!d(var3)) {
@@ -112,7 +112,7 @@ public final class i8 {
    }
 
    public static Set<String> f() {
-      LinkedHashSet var0 = new LinkedHashSet<>(
+      LinkedHashSet<java.lang.String> var0 = new LinkedHashSet<>(
          List.of(
             "Selection Version",
             "Selection Error",
@@ -144,7 +144,7 @@ public final class i8 {
                throw new IllegalArgumentException("Unsupported item selection slot");
             }
 
-            LinkedHashMap var2 = new LinkedHashMap();
+            LinkedHashMap<java.lang.String, java.lang.Boolean> var2 = new LinkedHashMap<>();
 
             for (String var4 : f()) {
                JsonElement var5 = var0.get(var4);

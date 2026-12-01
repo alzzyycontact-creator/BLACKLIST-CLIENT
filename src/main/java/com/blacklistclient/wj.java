@@ -224,8 +224,8 @@ public final class wj {
    static String D(Path var0, Path var1, UnaryOperator<String> var2) throws IOException {
       String var3 = X(var0).toLowerCase(Locale.ROOT);
       if (var3.matches("[a-f0-9]{32}") && !var3.equals("0".repeat(32))) {
-         TreeSet var4 = new TreeSet();
-         TreeSet var5 = new TreeSet();
+         TreeSet<java.lang.String> var4 = new TreeSet<>();
+         TreeSet<java.lang.String> var5 = new TreeSet<>();
          int var6 = 0;
          int var7 = 0;
          RuntimeException var8 = null;

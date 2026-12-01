@@ -158,7 +158,7 @@ public class NametagsModule extends Module {
                            int var27 = this.w.getValue() ? ei.D(-15329768, this.x.getValue()) : 0;
                            this.j(var1, var26, -15, -1, var27);
                            if (this.B.getValue()) {
-                              ArrayList var28 = new ArrayList(6);
+                              ArrayList<net.minecraft.class_1799> var28 = new ArrayList<>(6);
 
                               for (class_1304 var32 : new class_1304[]{
                                  class_1304.field_6173,

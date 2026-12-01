@@ -8,7 +8,7 @@ import java.util.Set;
 
 public final class ii {
    public static Map<ii.w, Integer> c(Map<ii.w, Integer> var0, ii.w var1, int var2) {
-      HashMap var3 = new HashMap(var0);
+      HashMap<com.blacklistclient.ii.w, java.lang.Integer> var3 = new HashMap<>(var0);
       int var4 = var3.getOrDefault(var1, 0) + var2;
       if (var4 < 0) {
          return Map.of();

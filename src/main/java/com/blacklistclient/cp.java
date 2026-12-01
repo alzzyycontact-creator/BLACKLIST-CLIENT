@@ -108,7 +108,7 @@ public final class cp {
             return true;
          }
 
-         List var8 = var7.stream().filter(var1x -> this.W || !var1x.element().q()).toList();
+         List<com.blacklistclient.k.Type_i> var8 = var7.stream().filter(var1x -> this.W || !var1x.element().q()).toList();
          return var8.stream().anyMatch(var4 -> var4.bounds().contains(var1, var3, 0))
             ? true
             : this.H
@@ -165,7 +165,7 @@ public final class cp {
             return false;
          }
 
-         List var10 = var8.stream().filter(var1x -> this.W || !var1x.element().q()).toList();
+         List<com.blacklistclient.k.Type_i> var10 = var8.stream().filter(var1x -> this.W || !var1x.element().q()).toList();
          Optional var11 = k.o(var10, this.a);
          k.Type_l var12 = this.H && var5 == 0
             ? k.A()
@@ -333,7 +333,7 @@ public final class cp {
 
       k.J$asvoid(null);
       if (this.O != null) {
-         this.v = (boolean)(this.v | (Objects.equals(this.d, hz.J.get(this.O.s)) && Objects.equals(this.l, hz.S.get(this.O.s)) ? 0 : 1));
+         this.v = (this.v | !(Objects.equals(this.d, hz.J.get(this.O.s)) && Objects.equals(this.l, hz.S.get(this.O.s))));
          q8.v("HUD editor", "Released {} gesture for {}", this.V == null ? "move" : "scale", this.O.s);
       }
 
@@ -455,7 +455,7 @@ public final class cp {
          this.i(var4, var5, this.j);
       }
 
-      List var12 = k.y();
+      List<com.blacklistclient.k.Type_i> var12 = k.y();
       Optional var8 = k.o(var12, this.a);
       if (this.a != null && var8.isEmpty() && !this.O$asboolean()) {
          this.a = null;

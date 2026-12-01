@@ -50,7 +50,7 @@ public final class qf {
 
    public static List<class_2338> n(class_2338 var0, class_243 var1) {
       class_243 var2 = var1.method_1020(class_243.method_24953(var0));
-      ArrayList var3 = new ArrayList(26);
+      ArrayList<net.minecraft.class_2338> var3 = new ArrayList<>(26);
 
       for (int var4 = -1; var4 <= 1; var4++) {
          for (int var5 = -1; var5 <= 1; var5++) {

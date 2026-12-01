@@ -18,7 +18,7 @@ public final class fo {
          this.C = var1;
       }
 
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.Integer> var2 = new ArrayList<>();
       int var3 = this.w[1] + this.w[2] + this.w[3];
 
       for (int var4 = 1; var4 <= 3; var4++) {

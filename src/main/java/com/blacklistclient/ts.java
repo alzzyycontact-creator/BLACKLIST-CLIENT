@@ -96,7 +96,7 @@ public final class ts {
                   var6.forEach((var0x, var1x) -> i.put(var0x, var1x.method_7972()));
                   S = var0.field_1724.field_7512;
                   I = var20;
-                  HashMap var23 = new HashMap();
+                  HashMap<java.lang.Integer, com.blacklistclient.iq.k> var23 = new HashMap<>();
                   var6.forEach((var1x, var2x) -> {
                      String var3 = jn.x(var2x);
                      iq.k var4x = j.get(var1x);
@@ -116,7 +116,7 @@ public final class ts {
                         );
                   }
 
-                  Map var10 = iq.T(j, var23, var2 == 0 && var19 < V);
+                  Map<java.lang.Integer, com.blacklistclient.iq.k> var10 = iq.T(j, var23, var2 == 0 && var19 < V);
                   k.values().removeIf(var2x -> var2x.until() < var19);
 
                   for (Entry var12 : new TreeMap(var10).entrySet()) {
@@ -160,7 +160,7 @@ public final class ts {
    private static void J() {
       try {
          Files.createDirectories(n.getParent());
-         List var0 = j.entrySet()
+         List<java.lang.String> var0 = j.entrySet()
             .stream()
             .filter(var0x -> var0x.getKey() < 1000 && var0x.getValue().purchased() > 0)
             .map(var0x -> var0x.getKey() + "\t" + var0x.getValue().item() + "\t" + var0x.getValue().count() + "\t" + var0x.getValue().purchased())

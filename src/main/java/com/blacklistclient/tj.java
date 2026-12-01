@@ -80,7 +80,7 @@ public final class tj extends t1 {
    protected void method_25426() {
       if (this.x == null) {
          com.blacklistclient.module.lr var1 = BlackListClient.b().G();
-         List var2 = Stream.of(var1.j("HUD"), var1.j("TargetHUD"), var1.j("Staff List"), var1.j("CustomCrosshair")).filter(Objects::nonNull).toList();
+         List<com.blacklistclient.module.Module> var2 = Stream.of(var1.j("HUD"), var1.j("TargetHUD"), var1.j("Staff List"), var1.j("CustomCrosshair")).filter(Objects::nonNull).toList();
          this.x = new j4(() -> this.R().d(this.R().d()), this::W, var2);
          this.g = this.field_22787.field_1687;
          this.Z = s;
@@ -995,7 +995,7 @@ public final class tj extends t1 {
    }
 
    private void C(class_332 var1, int var2, int var3) {
-      List var4 = com.blacklistclient.k.D();
+      List<com.blacklistclient.k.Type_i> var4 = com.blacklistclient.k.D();
       com.blacklistclient.k.Type_i var5 = this.E.canvasContains(var2, var3) ? cv.q(var4, var0 -> true, com.blacklistclient.k.Type_i::bounds, var2, var3) : null;
       if (var5 != null && var5.element() != this.x.t()) {
          F(var1, var5.bounds(), -2137614688);

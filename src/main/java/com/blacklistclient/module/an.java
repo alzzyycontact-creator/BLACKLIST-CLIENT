@@ -90,8 +90,8 @@ public final class an {
             int var9 = (int)Math.floor(var5);
             int var10x = (int)Math.floor(var7);
             long var11x = class_2338.method_10064(var9, 0, var10x);
-            List var13x = var10.computeIfAbsent(var11x, var6x -> {
-               ArrayList var7x = new ArrayList();
+            List<net.minecraft.class_238> var13x = var10.computeIfAbsent(var11x, var6x -> {
+               ArrayList<net.minecraft.class_238> var7x = new ArrayList<>();
 
                for (int var8x = (int)Math.floor(var11 - 2.5); var8x <= Math.ceil(var11 + 3.1); var8x++) {
                   class_2338 var9x = new class_2338(var9, var8x, var10x);

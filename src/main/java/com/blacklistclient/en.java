@@ -199,7 +199,7 @@ final class en {
          return true;
       }
 
-      Map var2 = this.H(var1);
+      Map<java.lang.Integer, java.lang.Integer> var2 = this.H(var1);
 
       for (int var3 = 0; var3 < 2; var3++) {
          if (this.t[var3] > 0 && this.O[var3] > 0 && this.t[var3] != this.O[var3]) {
@@ -312,7 +312,7 @@ final class en {
                throw new IllegalArgumentException("Paper Game slot " + (var13 + 1) + ": cannot read rank from [" + var21 + "].");
             }
 
-            if (u4.r$asboolean(var21) != (this.X == 0 ? 1 : 0)) {
+            if (((u4.r$asboolean(var21)) ? 1 : 0) != (this.X == 0 ? 1 : 0)) {
                throw new IllegalArgumentException(
                   "Paper Game slot " + (var13 + 1) + ": [" + var21 + "] belongs to the " + (this.X == 0 ? "Viewer" : "Host") + " side; change the setup side."
                );
@@ -369,7 +369,7 @@ final class en {
          this.g(var2, this.m);
       }
 
-      HashMap var11 = new HashMap();
+      HashMap<java.lang.Integer, java.lang.Integer> var11 = new HashMap<>();
 
       for (Map var4 : this.d) {
          var4.forEach((var1x, var2x) -> var11.merge(var1x, var2x, Integer::sum));
@@ -410,7 +410,7 @@ final class en {
    }
 
    private void g(class_1716 var1, int var2) {
-      Map var3 = this.d.get(var2);
+      Map<java.lang.Integer, java.lang.Integer> var3 = this.d.get(var2);
       var3.clear();
 
       for (int var4 = 0; var4 < 9; var4++) {
@@ -552,7 +552,7 @@ final class en {
          if (!this.p && !this.W && !this.E) {
             this.a(var1);
             int[] var2 = (int[])this.t.clone();
-            Map var3 = this.H(var1);
+            Map<java.lang.Integer, java.lang.Integer> var3 = this.H(var1);
             if (this.Y
                .n(
                   this.t[0] > 0 && (this.c || this.t[1] > 0),
@@ -620,8 +620,8 @@ final class en {
 
    private void n(class_310 var1) {
       if (this.j() && var1.field_1724 != null && var1.field_1687 != null) {
-         LinkedHashMap var2 = new LinkedHashMap();
-         HashSet var3 = new HashSet();
+         LinkedHashMap<java.lang.String, java.lang.Integer> var2 = new LinkedHashMap<>();
+         HashSet<java.lang.String> var3 = new HashSet<>();
          class_1716 var4 = this.b(var1);
          if (var4 != null) {
             for (int var5 = 0; var5 < 9; var5++) {

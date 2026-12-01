@@ -34,7 +34,7 @@ public final class u4 {
    public static u4.d I(int var0, int var1, boolean var2, int var3) {
       if (var0 >= 1 && var0 <= 9 && var1 >= 1 && var1 <= 9) {
          if (var2 ? var0 <= var1 : var1 <= var0) {
-            ArrayList var4 = new ArrayList();
+            ArrayList<com.blacklistclient.u4.d> var4 = new ArrayList<>();
 
             for (int var5 = 1; var5 <= 9; var5++) {
                for (int var6 = 1; var6 <= 9; var6++) {

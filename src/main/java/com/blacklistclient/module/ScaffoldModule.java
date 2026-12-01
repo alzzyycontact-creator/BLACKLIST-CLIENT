@@ -505,7 +505,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    }
 
    private List<class_1792> J() {
-      LinkedHashSet var1 = new LinkedHashSet();
+      LinkedHashSet<net.minecraft.class_1792> var1 = new LinkedHashSet<>();
       class_1661 var2 = mc.field_1724.method_31548();
       class_1799 var3 = mc.field_1724.method_6047();
       class_1799 var4 = mc.field_1724.method_6079();
@@ -518,7 +518,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       }
 
       if (this.e.getValue()) {
-         ArrayList var5 = new ArrayList();
+         ArrayList<net.minecraft.class_1799> var5 = new ArrayList<>();
 
          for (int var6 = 0; var6 < 9; var6++) {
             class_1799 var7 = var2.method_5438(var6);
@@ -623,13 +623,13 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
             this.V.x(null);
             this.p = "Placement delay";
          } else {
-            List var2 = this.J();
+            List<net.minecraft.class_1792> var2 = this.J();
             if (var2.isEmpty()) {
                this.p$asvoid();
                this.I("No suitable blocks in held hands or hotbar");
             } else {
-               List var3 = this.p$asList();
-               ArrayList var4 = new ArrayList();
+               List<java.util.List> var3 = this.p$asList();
+               ArrayList<com.blacklistclient.module.ScaffoldModule.Type_v> var4 = new ArrayList<>();
 
                label108:
                for (List var6 : var3) {

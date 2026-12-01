@@ -30,7 +30,7 @@ final class yk {
 
    static boolean k(class_1799 var0, class_1799 var1) {
       if (!var0.method_7960() && !var1.method_7960() && var0.method_7909() == var1.method_7909()) {
-         HashSet var2 = new HashSet(var0.method_57353().method_57831());
+         HashSet<net.minecraft.class_9331> var2 = new HashSet<>(var0.method_57353().method_57831());
          var2.addAll(var1.method_57353().method_57831());
 
          for (class_9331 var4 : var2) {

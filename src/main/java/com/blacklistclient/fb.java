@@ -124,7 +124,7 @@ public final class fb {
    }
 
    public List<fb.d> K() {
-      ArrayList var1 = new ArrayList(this.e);
+      ArrayList<com.blacklistclient.fb.d> var1 = new ArrayList<>(this.e);
 
       for (int var2 = 0; var2 < this.e; var2++) {
          var1.add(this.G(var2));

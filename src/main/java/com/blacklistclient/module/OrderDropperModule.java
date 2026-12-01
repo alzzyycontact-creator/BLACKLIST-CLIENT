@@ -1526,7 +1526,7 @@ public final class OrderDropperModule extends Module {
       } else {
          if (com.blacklistclient.j.W(mc.field_1690.field_1832) && this.W4 != null && !this.W4.equals(this.b)) {
             this.E = true;
-            List var2 = gz.J(R(this.W4), R(this.b));
+            List<com.blacklistclient.gz.f> var2 = gz.J(R(this.W4), R(this.b));
             if (var2.isEmpty()) {
                this.l("That area is too large. Keep each side within 32 blocks.");
                return;
@@ -1753,7 +1753,7 @@ public final class OrderDropperModule extends Module {
          this.C = var2;
          this.WN.clear();
          this.Wf.clear();
-         HashSet var36 = new HashSet<>(this.A);
+         HashSet<net.minecraft.class_2338> var36 = new HashSet<>(this.A);
 
          for (class_2338 var6 : this.A) {
             int var7 = this.g(var6, var1);
@@ -1968,7 +1968,7 @@ public final class OrderDropperModule extends Module {
          return null;
       }
 
-      List var4 = mc.field_1687
+      List<net.minecraft.class_1297> var4 = mc.field_1687
          .method_8333(
             mc.field_1724, new class_238(this.Wa).method_991(new class_238(var1, var1)).method_1014(1.0), var0 -> var0.method_5863() && !var0.method_7325()
          );
@@ -1997,7 +1997,7 @@ public final class OrderDropperModule extends Module {
 
    private static class_3965 g(class_2338 var0, class_243 var1, double var2, BiFunction<class_243, class_243, class_3965> var4) {
       if (Double.isFinite(var2) && !(var2 <= 0.0) && !(h(var0, var1) > var2 * var2 + 1.0E-7)) {
-         ArrayList var5 = new ArrayList(28);
+         ArrayList<net.minecraft.class_243> var5 = new ArrayList<>(28);
          var5.add(class_243.method_24953(var0));
          class_243 var6 = class_243.method_24953(var0);
 
@@ -2051,7 +2051,7 @@ public final class OrderDropperModule extends Module {
 
    private static class_243 S(class_2338 var0, class_243 var1, class_238 var2, class_238 var3, Predicate<class_238> var4, Predicate<class_243> var5) {
       class_243 var6 = class_243.method_24955(var0);
-      ArrayList var7 = new ArrayList(72);
+      ArrayList<net.minecraft.class_243> var7 = new ArrayList<>(72);
 
       for (double var11 : new double[]{1.25, 1.8, 2.5}) {
          for (int var16 : new int[]{0, -1, 1}) {
@@ -2147,7 +2147,7 @@ public final class OrderDropperModule extends Module {
          return List.of();
       }
 
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.String> var2 = new ArrayList<>();
 
       for (class_2561 var4 : var1.comp_2400()) {
          var2.add(var4.getString());

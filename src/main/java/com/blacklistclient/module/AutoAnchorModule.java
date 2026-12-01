@@ -271,7 +271,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
             this.f.x(this.W.anchor());
          }
       } else {
-         List var4 = this.w();
+         List<net.minecraft.class_1309> var4 = this.w();
          if (var4.isEmpty()) {
             this.W = null;
             this.c = this.g.getValue() ? "No target in range" : "No target (enable Mobs to test on hostile mobs)";
@@ -431,7 +431,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    private List<class_1309> w() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<net.minecraft.class_1309> var1 = new ArrayList<>();
 
       for (class_1297 var3 : mc.field_1687.method_18112()) {
          if (var3 instanceof class_1309 var4 && this.M(var4)) {
@@ -494,8 +494,8 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       double var3 = this.S();
       int var5 = fk.T(class_1802.field_23141, this.M.getValue()) != -1 ? 1 : 0;
       int var6 = fk.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
-      HashSet var7 = new HashSet();
-      ArrayList var8 = new ArrayList();
+      HashSet<net.minecraft.class_2338> var7 = new HashSet<>();
+      ArrayList<e> var8 = new ArrayList<>();
       int var9 = 0;
 
       record e(class_2338 pos, double bound) {
@@ -558,7 +558,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
             var30 = Math.max(var30, var19.damage());
             if (!(var19.damage() < this.b.getValue()) && (var28 == null || !(var19.damage() <= var28.value()))) {
                float var35 = qf.W(mc.field_1724, var33, null);
-               ArrayList var36 = new ArrayList();
+               ArrayList<com.blacklistclient.module.AutoAnchorModule.Type_f> var36 = new ArrayList<>();
                if (this.V.getValue() && var35 > 0.0F && fk.T(this.z(), this.M.getValue()) != -1) {
                   for (class_2338 var23 : qf.n(var33, mc.field_1724.method_33571())) {
                      if (fk.v(var23)) {

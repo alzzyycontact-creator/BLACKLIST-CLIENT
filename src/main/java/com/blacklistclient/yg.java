@@ -77,7 +77,7 @@ public final class yg {
 
                int var20 = var18.readUnsignedByte();
                if (var20 >= 1 && var20 <= 4) {
-                  ArrayList var21 = new ArrayList();
+                  ArrayList<com.blacklistclient.yg.j> var21 = new ArrayList<>();
                   int var11 = 0;
 
                   for (int var12 = 0; var12 < var20; var12++) {

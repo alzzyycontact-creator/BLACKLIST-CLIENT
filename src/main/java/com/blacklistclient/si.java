@@ -57,7 +57,7 @@ public final class si extends class_1044 {
    }
 
    public static List<class_1011> u(class_1011 var0) {
-      ArrayList var1 = new ArrayList();
+      ArrayList<net.minecraft.class_1011> var1 = new ArrayList<>();
       class_1011 var2 = var0;
 
       try {

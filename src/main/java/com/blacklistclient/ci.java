@@ -39,7 +39,7 @@ public final class ci {
          double var1 = (double)var0.method_4489() / Math.max(1, var0.method_4486());
          float var3 = (float)Math.max(2.0, var1);
          int var4 = (int)Math.ceil(var3 * 2.0F) + 2;
-         ArrayList var5 = new ArrayList(2);
+         ArrayList<com.blacklistclient.wd.Type_e> var5 = new ArrayList<>(2);
 
          for (class_1268 var9 : class_1268.values()) {
             bw.s var10 = bw.n(var9);

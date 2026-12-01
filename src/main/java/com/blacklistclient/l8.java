@@ -262,7 +262,7 @@ public final class l8 {
    }
 
    static {
-      ArrayList var0 = new ArrayList();
+      ArrayList<int[]> var0 = new ArrayList<>();
 
       for (int var1 = 4; var1 <= 30; var1++) {
          for (int var2 = -5; var2 <= 5; var2++) {
@@ -275,7 +275,7 @@ public final class l8 {
       }
 
       P = var0.toArray(int[][]::new);
-      ArrayList var5 = new ArrayList();
+      ArrayList<int[]> var5 = new ArrayList<>();
 
       for (int var6 = -2; var6 <= 2; var6++) {
          for (int var7 = -2; var7 <= 2; var7++) {

@@ -134,7 +134,7 @@ final class f3 {
          this.y(var2, this.d);
       }
 
-      HashMap var11 = new HashMap();
+      HashMap<java.lang.Integer, java.lang.Integer> var11 = new HashMap<>();
 
       for (Map var4 : this.v) {
          var4.forEach((var1x, var2x) -> var11.merge(var1x, var2x, Integer::sum));
@@ -175,7 +175,7 @@ final class f3 {
    }
 
    private void y(class_1716 var1, int var2) {
-      Map var3 = this.v.get(var2);
+      Map<java.lang.Integer, java.lang.Integer> var3 = this.v.get(var2);
       var3.clear();
 
       for (int var4 = 0; var4 < 9; var4++) {
@@ -295,7 +295,7 @@ final class f3 {
          if (this.V && this.o[0] == 0 && (this.U[0] > 0 || this.U[1] > 0)) {
             ThreadLocalRandom var10 = ThreadLocalRandom.current();
             u4.d var12 = u4.I(this.U[0] > 0 ? this.U[0] : var10.nextInt(1, 10), this.U[1] > 0 ? this.U[1] : var10.nextInt(1, 10), this.T, var10.nextInt());
-            ArrayList var13 = new ArrayList();
+            ArrayList<com.blacklistclient.u4.d> var13 = new ArrayList<>();
 
             for (int var14 = 1; var14 <= 9; var14++) {
                for (int var9 = 1; var9 <= 9; var9++) {

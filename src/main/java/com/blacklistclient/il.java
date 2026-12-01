@@ -48,7 +48,7 @@ public final class il {
             var2[var3] = var4.method_7947();
          }
 
-         ArrayList var6 = new ArrayList();
+         ArrayList<com.blacklistclient.u0.y> var6 = new ArrayList<>();
 
          for (sk.x var5 : S.O) {
             if (var5.R != null && var5.R.kind().equals("inventory") && var5.R.slot() < 36) {
@@ -429,7 +429,7 @@ public final class il {
    }
 
    private static Map<sk.f, sk.t> g(class_310 var0) {
-      LinkedHashMap var1 = new LinkedHashMap();
+      LinkedHashMap<com.blacklistclient.sk.f, com.blacklistclient.sk.t> var1 = new LinkedHashMap<>();
       if (var0.field_1724 != null && var0.field_1687 != null) {
          for (int var2 = 0; var2 < var0.field_1724.method_31548().method_5439(); var2++) {
             i(var1, j(var2), var0.field_1724.method_31548().method_5438(var2));
@@ -438,7 +438,7 @@ public final class il {
          i(var1, R(), var0.field_1724.field_7512.method_34255());
          String var7 = z(var0);
          if (var7 != null) {
-            Map var3 = P.computeIfAbsent(var7, var0x -> new HashMap<>());
+            Map<java.lang.Integer, java.lang.Integer> var3 = P.computeIfAbsent(var7, var0x -> new HashMap<>());
 
             for (int var4 = 0; var4 < 9; var4++) {
                class_1799 var5 = var0.field_1724.field_7512.method_7611(var4).method_7677();
@@ -532,7 +532,7 @@ public final class il {
          int var6 = Z(var5);
          int var7 = var0.getTemplateIdForValue(var2);
          if (var6 >= 0 && var7 >= 0 && var6 != var7) {
-            Map var8 = P.computeIfAbsent(var4, var0x -> new HashMap<>());
+            Map<java.lang.Integer, java.lang.Integer> var8 = P.computeIfAbsent(var4, var0x -> new HashMap<>());
 
             for (int var9 = 1; var9 <= 10; var9++) {
                int var10 = var0.getTemplateIdForValue(var9);
@@ -638,7 +638,7 @@ public final class il {
          String var2 = z(var1);
          if (var2 != null && var0.field_7874 >= 0 && var0.field_7874 < 9 && !S.O.isEmpty()) {
             D(var1);
-            Map var3 = P.getOrDefault(var2, Map.of());
+            Map<java.lang.Integer, java.lang.Integer> var3 = P.getOrDefault(var2, Map.of());
             class_1799 var4 = var0.method_7677();
             int var5 = Z(var4);
             if (var5 < 0) {

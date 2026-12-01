@@ -239,7 +239,7 @@ public final class KillFXModule extends Module {
                      long var10 = var4.method_5667().getMostSignificantBits() ^ var4.method_5667().getLeastSignificantBits() ^ ++this.i;
                      double var12 = Math.toRadians(var4.field_6283);
                      u8 var14 = new u8(var7, var4.method_73189(), var12, var5, var10, var4.method_52814().comp_1629() == class_7920.field_41122);
-                     List var15 = this.d.stream().filter(var0 -> !var0.J()).toList();
+                     List<com.blacklistclient.module.KillFXModule.Type_d> var15 = this.d.stream().filter(var0 -> !var0.J()).toList();
                      if (var15.size() >= 4) {
                         ((KillFXModule.Type_d)var15.getFirst()).K(var5);
                         q8.v("KillFX", "Finisher limit reached; retiring the oldest ({}) over {}s", ((KillFXModule.Type_d)var15.getFirst()).a.q, 0.45);
@@ -317,7 +317,7 @@ public final class KillFXModule extends Module {
                   q8.v("KillFX", "Victim id={} alive again; retiring its {} finisher", var5.B.method_5628(), var5.a.q);
                }
 
-               var5.p = (boolean)(var5.p | (!var5.B.method_5805() ? 1 : 0));
+               var5.p = (var5.p | !var5.B.method_5805());
                var5.a.t(var2, (var1x, var2x) -> i3.c(var1.field_1687, var1x, var2x));
                KillFXModule.Type_t[] var6 = v(var5.a.q);
 
@@ -384,13 +384,13 @@ public final class KillFXModule extends Module {
          this.h = null;
          this.o = List.of();
          if (this.l() && !this.d.isEmpty()) {
-            ArrayList var3 = new ArrayList();
+            ArrayList<com.blacklistclient.im.u> var3 = new ArrayList<>();
             Vector3f var4 = var1.field_63081.transform(new Vector3f(1.0F, 0.0F, 0.0F));
             Vector3f var5 = var1.field_63081.transform(new Vector3f(0.0F, 1.0F, 0.0F));
             class_243 var6 = new class_243(var4.x, var4.y, var4.z);
             class_243 var7 = new class_243(var5.x, var5.y, var5.z);
             this.j.t();
-            ArrayList var8 = new ArrayList();
+            ArrayList<com.blacklistclient.module.KillFXModule.x> var8 = new ArrayList<>();
 
             for (KillFXModule.Type_d var10 : this.d) {
                if (!(var10.a.z.method_1025(var2) > this.S.getValue() * this.S.getValue())) {

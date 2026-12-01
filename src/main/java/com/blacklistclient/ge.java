@@ -20,7 +20,7 @@ public final class ge {
    }
 
    private static List<ge.t> E() {
-      ArrayList var0 = new ArrayList();
+      ArrayList<com.blacklistclient.ge.t> var0 = new ArrayList<>();
 
       for (int var1 = 0; var1 < 3; var1++) {
          double var2 = var1 / 3.0;

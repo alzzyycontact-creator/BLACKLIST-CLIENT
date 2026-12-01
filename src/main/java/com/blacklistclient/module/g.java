@@ -206,7 +206,7 @@ public final class g extends fk.y implements uu.m {
       }
 
       class_243 var2 = V(var1, this.h.getValue() ? this.K.getValue() : 0.0);
-      ArrayList var3 = new ArrayList<>(S(y(var1, var2), this.Y.getValue()));
+      ArrayList<net.minecraft.class_2338> var3 = new ArrayList<>(S(y(var1, var2), this.Y.getValue()));
       var3.sort(
          Comparator.comparingInt(class_2382::method_10264)
             .thenComparing(Comparator.<class_2338>comparingDouble(var0 -> class_243.method_24953(var0).method_1025(mc.field_1724.method_33571())).reversed())
@@ -219,7 +219,7 @@ public final class g extends fk.y implements uu.m {
    }
 
    public static List<class_2338> S(List<class_2338> var0, String var1) {
-      LinkedHashSet var2 = new LinkedHashSet();
+      LinkedHashSet<net.minecraft.class_2338> var2 = new LinkedHashSet<>();
       if (!var1.equals("Head")) {
          for (class_2338 var4 : var0) {
             var2.add(var4.method_10074());
@@ -253,7 +253,7 @@ public final class g extends fk.y implements uu.m {
       }
 
       int var1 = var0.stream().mapToInt(class_2382::method_10264).max().orElse(0);
-      LinkedHashSet var2 = new LinkedHashSet();
+      LinkedHashSet<net.minecraft.class_2338> var2 = new LinkedHashSet<>();
 
       for (class_2338 var4 : var0) {
          if (var4.method_10264() == var1) {
@@ -285,7 +285,7 @@ public final class g extends fk.y implements uu.m {
    static List<class_2338> y(class_1657 var0, class_243 var1) {
       class_238 var2 = var0.method_5829().method_997(var1.method_1020(var0.method_73189()));
       int var3 = (int)Math.floor(var1.field_1351 + 0.01);
-      ArrayList var4 = new ArrayList(4);
+      ArrayList<net.minecraft.class_2338> var4 = new ArrayList<>(4);
 
       for (int var5 = (int)Math.floor(var2.field_1323 + 0.001); var5 <= (int)Math.floor(var2.field_1320 - 0.001); var5++) {
          for (int var6 = (int)Math.floor(var2.field_1321 + 0.001); var6 <= (int)Math.floor(var2.field_1324 - 0.001); var6++) {
@@ -302,7 +302,7 @@ public final class g extends fk.y implements uu.m {
    }
 
    private boolean u(class_1657 var1, class_2338 var2) {
-      List var3 = this.r(var1);
+      List<net.minecraft.class_2338> var3 = this.r(var1);
       return var3.contains(var2) || this.u(var3) && x(var3).contains(var2);
    }
 
@@ -362,8 +362,8 @@ public final class g extends fk.y implements uu.m {
                      }
                   }
 
-                  List var2 = this.r(this.k);
-                  ArrayList var3 = new ArrayList(var2);
+                  List<net.minecraft.class_2338> var2 = this.r(this.k);
+                  ArrayList<net.minecraft.class_2338> var3 = new ArrayList<>(var2);
                   if (this.u(var2)) {
                      var3.addAll(Z(var2, mc.field_1724.method_33571()));
                   }

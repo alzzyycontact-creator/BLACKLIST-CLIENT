@@ -327,7 +327,7 @@ public class lr {
          if (!var1) {
             q8.G("Legit mode", "Off; enabled modules resume on the next tick");
          } else {
-            ArrayList var2 = new ArrayList();
+            ArrayList<java.lang.String> var2 = new ArrayList<>();
 
             for (Module var4 : this.z) {
                if (lf.Y(var4) && var4.isEnabled()) {
@@ -347,7 +347,7 @@ public class lr {
    }
 
    public List<Module> Z(Category var1) {
-      ArrayList var2 = new ArrayList();
+      ArrayList<com.blacklistclient.module.Module> var2 = new ArrayList<>();
 
       for (Module var4 : this.z) {
          if (var4.getCategory() == var1) {
@@ -359,7 +359,7 @@ public class lr {
    }
 
    public List<Module> p() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.module.Module> var1 = new ArrayList<>();
 
       for (Module var3 : this.z) {
          if (var3.isEnabled()) {

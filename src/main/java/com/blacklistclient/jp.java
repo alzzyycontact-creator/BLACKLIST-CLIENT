@@ -520,7 +520,7 @@ public final class jp {
    public static void Q(JsonObject var0, JsonObject var1) {
       JsonObject var2 = var0.deepCopy();
       JsonObject var3 = var2.has("modules") ? var2.getAsJsonObject("modules") : var2;
-      ArrayList var4 = new ArrayList();
+      ArrayList<java.lang.String> var4 = new ArrayList<>();
 
       for (String var6 : r) {
          if (var3.remove(var6) != null) {
@@ -660,5 +660,33 @@ public final class jp {
             var10001 = 0;
          }
       }
+   }
+   private static char[] a(String var0) {
+      char[] var10000 = var0.toCharArray();
+      if (var10000.length < 2) {
+         var10000[0] = (char)(var10000[0] ^ 16);
+      }
+
+      return var10000;
+   }
+
+   private static String a(char[] var0) {
+      int var10002 = var0.length;
+      char[] var10001 = var0;
+      int var10000 = var10002;
+
+      for (int var1 = 0; var10000 > var1; var1++) {
+         var10001[var1] = (char)(var10001[var1] ^ switch (var1 % 7) {
+            case 0 -> 30;
+            case 1 -> 54;
+            case 2 -> 52;
+            case 3 -> 94;
+            case 4 -> 95;
+            case 5 -> 7;
+            default -> 16;
+         });
+      }
+
+      return new String(var10001).intern();
    }
 }

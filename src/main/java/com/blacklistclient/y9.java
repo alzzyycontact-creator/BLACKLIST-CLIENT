@@ -147,7 +147,7 @@ public final class y9 {
    }
 
    public List<y9.w> E(int var1) {
-      ArrayList var2 = new ArrayList();
+      ArrayList<com.blacklistclient.y9.w> var2 = new ArrayList<>();
 
       for (int var3 = 0; var3 < Math.max(0, var1) && !this.k.isEmpty(); var3++) {
          var2.add(this.k.removeFirst());

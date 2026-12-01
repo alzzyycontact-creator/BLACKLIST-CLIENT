@@ -111,7 +111,7 @@ public final class j4 {
          this.O = null;
       }
 
-      this.j |= var1;
+      this.j = this.j | (var1 != 0);
       this.w = false;
       return var1 != 0 ? this.f() : !this.j;
    }
@@ -235,7 +235,7 @@ public final class j4 {
          int var8 = Math.min(12, Math.max(0, var0 / 4));
          int var9 = Math.max(1, Math.min(340, var0 - var8 * 2));
          cv.z var10 = new cv.z((var0 - var9) / 2, Math.max(0, var1 - var8 - 42), var9, Math.min(42, var1));
-         ArrayList var11 = new ArrayList();
+         ArrayList<com.blacklistclient.cv.z> var11 = new ArrayList<>();
          int var12 = Math.max(2, var9 - 172);
          int[] var13 = new int[]{var12 / 2 + 4, 28, 28, 28, var12 - var12 / 2 - 4, 56};
          double var14 = Math.min(1.0, (double)Math.max(1, var9 - 32) / Arrays.stream(var13).sum());
@@ -304,7 +304,7 @@ public final class j4 {
 
       public static j4.g capture(List<Module> var0) {
          LinkedHashMap var1 = new LinkedHashMap();
-         LinkedHashMap var2 = new LinkedHashMap();
+         LinkedHashMap<com.blacklistclient.module.Module, java.lang.Boolean> var2 = new LinkedHashMap<>();
 
          for (Module var4 : var0) {
             var2.put(var4, var4.isEnabled());

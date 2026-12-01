@@ -596,8 +596,8 @@ public final class f4 {
 
    public void h(class_310 var1) {
       if (!this.l && this.W && this.P() && var1 != null && var1.field_1724 != null && var1.field_1687 != null) {
-         LinkedHashMap var2 = new LinkedHashMap();
-         HashSet var3 = new HashSet();
+         LinkedHashMap<java.lang.String, java.lang.Integer> var2 = new LinkedHashMap<>();
+         HashSet<java.lang.String> var3 = new HashSet<>();
          class_1716 var4 = this.o(var1);
          if (var4 != null) {
             for (int var5 = 0; var5 < 9; var5++) {

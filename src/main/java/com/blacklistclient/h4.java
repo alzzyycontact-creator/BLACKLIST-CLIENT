@@ -21,13 +21,13 @@ final class h4 {
    static final int c = 65536;
 
    static List<String> n(String var0, Map<String, String> var1) {
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.String> var2 = new ArrayList<>();
       if (var0.toLowerCase(Locale.ROOT).startsWith("windows")) {
          for (int var3 = 0; var3 < 10; var3++) {
             var2.add("\\\\?\\pipe\\discord-ipc-" + var3);
          }
       } else {
-         LinkedHashSet var9 = new LinkedHashSet();
+         LinkedHashSet<java.lang.String> var9 = new LinkedHashSet<>();
 
          for (String var5 : List.of("XDG_RUNTIME_DIR", "TMPDIR", "TMP", "TEMP")) {
             String var6 = (String)var1.get(var5);

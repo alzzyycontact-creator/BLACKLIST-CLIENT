@@ -102,7 +102,7 @@ public final class FakeScoreboardModule extends Module {
          b(var2);
          class_266 var4 = var2.method_1168("blacklistclient_fakesb", class_274.field_1468, z(this.g.getValue()), class_275.field_1472, false, class_9020.field_47557);
          var2.method_1158(class_8646.field_45157, var4);
-         List var5 = this.w();
+         List<net.minecraft.class_2561> var5 = this.w();
 
          for (int var6 = 0; var6 < var5.size(); var6++) {
             String var7 = "blacklistclient_sb_" + var6;
@@ -142,7 +142,7 @@ public final class FakeScoreboardModule extends Module {
    }
 
    private List<class_2561> w() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<net.minecraft.class_2561> var1 = new ArrayList<>();
       if (this.l.getValue()) {
          var1.add(g("$ ", 65280).method_10852(z(s(this.b.getValue()))));
       }

@@ -216,7 +216,7 @@ public final class AimAssistModule extends Module {
    }
 
    private class_1657 l(class_746 var1, long var2, float var4, float var5, class_243 var6) {
-      ArrayList var7 = new ArrayList(2);
+      ArrayList<com.blacklistclient.iw.k> var7 = new ArrayList<>(2);
       long var8 = var2 - this.v;
       if (var8 >= 0L && var8 <= 1500L) {
          iw.k var10 = this.e(this.Y, var4, var5, var6);
@@ -235,7 +235,7 @@ public final class AimAssistModule extends Module {
          return var11;
       }
 
-      ArrayList var12 = new ArrayList();
+      ArrayList<com.blacklistclient.iw.k> var12 = new ArrayList<>();
 
       for (class_1657 var14 : mc.field_1687.method_18467(class_1657.class, var1.method_5829().method_1014(this.z.getValue() + 0.5))) {
          iw.k var15 = this.e(var14, var4, var5, var6);

@@ -375,7 +375,7 @@ public final class cr {
    public static Optional<class_243> D(class_1297 var0, double var1, class_243 var3, class_243 var4) {
       if (f() && var0 != null && !(M(var0) > var1 + 1.0E-7)) {
          class_243 var5 = class_310.method_1551().field_1724.method_33571();
-         List var6 = C(var0, var5);
+         List<net.minecraft.class_1297> var6 = C(var0, var5);
          return s8.l(var0.method_5829(), var5, var3, var4, var5x -> {
             Optional var6x = ug.p(var5, var5x.method_1020(var5), var0.method_5829(), var1);
             return var6x.isPresent() && q(var0, var5, (class_243)var6x.get(), var6);

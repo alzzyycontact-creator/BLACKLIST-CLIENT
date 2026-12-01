@@ -126,7 +126,7 @@ public final class lr {
          float var6 = N.field_1482;
          float var7 = N.field_1481;
          class_11231 var8 = class_11231.method_70900(N.method_71639(), RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST));
-         ArrayList var9 = new ArrayList();
+         ArrayList<com.blacklistclient.lr.v> var9 = new ArrayList<>();
          float var10 = Float.MAX_VALUE;
          float var11 = Float.MAX_VALUE;
          float var12 = -Float.MAX_VALUE;

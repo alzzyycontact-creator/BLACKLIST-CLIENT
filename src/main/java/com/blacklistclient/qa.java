@@ -276,9 +276,9 @@ final class qa {
    }
 
    private static String X(class_1799 var0, class_1799 var1) {
-      HashSet var2 = new HashSet(var0.method_57353().method_57831());
+      HashSet<net.minecraft.class_9331> var2 = new HashSet<>(var0.method_57353().method_57831());
       var2.addAll(var1.method_57353().method_57831());
-      TreeSet var3 = new TreeSet();
+      TreeSet<java.lang.String> var3 = new TreeSet<>();
 
       for (class_9331 var5 : var2) {
          if (!Objects.equals(var0.method_57353().method_58694(var5), var1.method_57353().method_58694(var5))) {

@@ -257,14 +257,14 @@ public class BlackListClient implements ClientModInitializer {
          }
       }
 
-      List var14 = this.Y.Y();
+      List<com.blacklistclient.module.Module> var14 = this.Y.Y();
       this.x.G();
 
       for (je.w var17 : this.E.F().j.i(this.e.Y())) {
          this.x.x(var17, var17.code(), s5.m(var13, var17.code()));
       }
 
-      List var16 = this.x.Y();
+      List<com.blacklistclient.je.w> var16 = this.x.Y();
       int var18 = var1.field_1755 == null && var1.method_18506() == null && var1.method_1569() && !WorldMenuModule.V() ? 1 : 0;
       boolean var7 = this.S.method_1436();
       byte var8 = 0;

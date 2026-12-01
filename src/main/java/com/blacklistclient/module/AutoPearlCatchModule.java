@@ -523,7 +523,7 @@ public final class AutoPearlCatchModule extends Module {
             cr.y(this, this::w$asvoid, this::Q);
          }
       } else {
-         List var1 = this.V$asList();
+         List<com.blacklistclient.sf.c> var1 = this.V$asList();
          if (this.H == null) {
             this.H = ((sf.c)var1.get(0)).N();
          }

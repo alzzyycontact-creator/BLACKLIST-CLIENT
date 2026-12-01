@@ -312,7 +312,7 @@ public final class tf extends t6 {
 
       for (lc var6 : this.K) {
          if (!(var6 instanceof l5)) {
-            var6.N = (boolean)(var6.N & (!this.JP ? 1 : 0));
+            var6.N = (var6.N & !this.JP);
          }
       }
 
@@ -530,7 +530,7 @@ public final class tf extends t6 {
          ls var10 = this.J2.get(var9);
          var10.bounds(var1 + var12.x(var9), this.bodyTop() + var12.y(var9) - var14, var12.cardWidth());
          var10.w = 48;
-         List var11 = this.JB.getOrDefault(var10, List.of());
+         List<com.blacklistclient.ls> var11 = this.JB.getOrDefault(var10, List.of());
          X(var10, var11);
       }
    }

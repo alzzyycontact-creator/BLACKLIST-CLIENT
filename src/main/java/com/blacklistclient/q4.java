@@ -13,7 +13,7 @@ public final class q4 {
    private static final List<q4.y> h = i();
 
    private static List<q4.y> i() {
-      ArrayList var0 = new ArrayList();
+      ArrayList<com.blacklistclient.q4.y> var0 = new ArrayList<>();
 
       for (int var1 = 0; var1 < m.length; var1++) {
          float var2 = (float)Math.toRadians(90 * var1);

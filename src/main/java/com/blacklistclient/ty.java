@@ -521,7 +521,7 @@ final class ty extends t6 {
             this.u(new l9(var3));
          }
 
-         List var7 = com.blacklistclient.k.J$asList(var1);
+         List<com.blacklistclient.module.lb> var7 = com.blacklistclient.k.J$asList(var1);
          if (!var7.isEmpty()) {
             this.u(new l5("Appearance"));
          }

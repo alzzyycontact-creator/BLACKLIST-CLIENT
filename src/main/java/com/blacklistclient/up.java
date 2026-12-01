@@ -32,7 +32,7 @@ public final class up {
 
       Module[] var12 = var1.toArray(Module[]::new);
       boolean[] var13 = new boolean[var12.length];
-      ArrayList var9 = new ArrayList();
+      ArrayList<com.blacklistclient.up.d> var9 = new ArrayList<>();
 
       for (int var10 = 0; var10 < var12.length; var10++) {
          Module var11 = var12[var10];

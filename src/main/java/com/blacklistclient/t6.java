@@ -211,7 +211,7 @@ abstract class t6 extends t1 {
       this.Q(0);
       this.w.bounds(this.j + this.T - 14 - 18 + 4, this.a + 14 - 4, 18);
       int var8 = this.a + this.N - 14 - 20;
-      List var9 = this.x.stream().map(var0 -> Math.max(64, uw.C(var0.O, uw.c.M) + 24)).toList();
+      List<java.lang.Integer> var9 = this.x.stream().map(var0 -> Math.max(64, uw.C(var0.O, uw.c.M) + 24)).toList();
       int var10 = Math.max(0, this.x.size() - 1) * 6;
       int var11 = var9.stream().mapToInt(Integer::intValue).sum();
       double var12 = Math.min(1.0, (double)Math.max(1, this.T - 28 - var10) / Math.max(1, var11));
@@ -265,7 +265,7 @@ abstract class t6 extends t1 {
          if (!var10.I || this.A(var10)) {
             var9++;
          } else if (var10 instanceof l9 var12 && var12.i$asboolean()) {
-            ArrayList var13 = new ArrayList();
+            ArrayList<com.blacklistclient.l9> var13 = new ArrayList<>();
 
             while (var9 < this.F.size()) {
                if (!(this.F.get(var9) instanceof l9 var15) || !var15.i$asboolean()) {
@@ -288,7 +288,7 @@ abstract class t6 extends t1 {
 
             this.R = this.R + var16.height() + 4;
          } else if (var10 instanceof ls var4 && var4.U != null) {
-            ArrayList var5 = new ArrayList();
+            ArrayList<com.blacklistclient.ls> var5 = new ArrayList<>();
 
             while (var9 < this.F.size()) {
                if (!(this.F.get(var9) instanceof ls var6) || var6.U != var4.U) {
@@ -639,7 +639,7 @@ abstract class t6 extends t1 {
       }
 
       if (s2.i(var1) == 258) {
-         List var3 = this.e();
+         List<com.blacklistclient.lc> var3 = this.e();
          int var4 = (var1.comp_4797() & 1) != 0 ? -1 : 1;
          int var5 = this.G == null ? (var4 > 0 ? -1 : 0) : var3.indexOf(this.G);
          this.y();
@@ -658,7 +658,7 @@ abstract class t6 extends t1 {
    }
 
    static List<String> l(String var0, int var1, ToIntFunction<String> var2) {
-      ArrayList var3 = new ArrayList();
+      ArrayList<java.lang.String> var3 = new ArrayList<>();
 
       for (String var7 : var0.split("\n", -1)) {
          String var8 = var7;

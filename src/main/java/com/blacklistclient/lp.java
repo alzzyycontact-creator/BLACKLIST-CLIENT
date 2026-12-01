@@ -40,7 +40,7 @@ public final class lp {
          throw new IllegalArgumentException("Russian Roulette requires nine occupied slots.");
       }
 
-      LinkedHashMap var1 = new LinkedHashMap();
+      LinkedHashMap<java.lang.Integer, java.lang.Integer> var1 = new LinkedHashMap<>();
 
       for (int var5 : var0) {
          var1.merge(var5, 1, Integer::sum);
@@ -64,14 +64,14 @@ public final class lp {
          throw new IllegalArgumentException("45/45/10 requires nine slots.");
       }
 
-      LinkedHashMap var1 = new LinkedHashMap();
+      LinkedHashMap<java.lang.Integer, java.lang.Integer> var1 = new LinkedHashMap<>();
 
       for (int var5 : var0) {
          var1.merge(var5, 1, Integer::sum);
       }
 
       if (var1.size() == 3 && var1.values().stream().filter(var0x -> var0x == 4).count() == 2L && var1.containsValue(1)) {
-         LinkedHashMap var6 = new LinkedHashMap();
+         LinkedHashMap<java.lang.Integer, java.lang.Integer> var6 = new LinkedHashMap<>();
          int var7 = 1;
 
          for (Entry var10 : var1.entrySet()) {

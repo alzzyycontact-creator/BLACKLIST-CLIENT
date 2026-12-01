@@ -92,7 +92,7 @@ public abstract class qafb60861b04db25c extends class_437 {
    @Inject(method = "method_25402", at = @At("RETURN"), cancellable = true)
    private void F(class_11909 var1, boolean var2, CallbackInfoReturnable<Boolean> var3) {
       if (!(Boolean)var3.getReturnValue() && this.T() && this.field_22787.method_1569()) {
-         List var4 = k.y();
+         List<com.blacklistclient.k.Type_i> var4 = k.y();
          boolean var5 = this.w(var1.comp_4798(), var1.comp_4799());
          if (!var5
             && !this.F.B(var1.comp_4798(), var1.comp_4799(), this.field_22789, this.field_22790, var4)

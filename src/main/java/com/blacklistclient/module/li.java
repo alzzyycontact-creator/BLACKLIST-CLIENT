@@ -29,7 +29,7 @@ public class li extends lb<String> {
    }
 
    public void k(List<String> var1) {
-      ArrayList var2 = new ArrayList(var1);
+      ArrayList<java.lang.String> var2 = new ArrayList<>(var1);
       if (!var2.contains(this.getValue())) {
          var2.add(this.getValue());
       }
@@ -82,14 +82,14 @@ public class li extends lb<String> {
    }
 
    public void P() {
-      List var1 = this.getVisibleModes();
+      List<java.lang.String> var1 = this.getVisibleModes();
       int var2 = var1.indexOf(this.getValue());
       int var3 = (var2 + 1) % var1.size();
       this.setValue((String)var1.get(var3));
    }
 
    public void p() {
-      List var1 = this.getVisibleModes();
+      List<java.lang.String> var1 = this.getVisibleModes();
       int var2 = var1.indexOf(this.getValue());
       int var3 = (var2 - 1 + var1.size()) % var1.size();
       this.setValue((String)var1.get(var3));

@@ -99,8 +99,8 @@ public final class lk {
 
    public void Y(class_310 var1, qq var2, boolean var3) {
       if (var3 && var1 != null && var1.field_1724 != null) {
-         Map var4 = this.X(var1);
-         Map var5 = this.N$asMap(var1);
+         Map<java.lang.Integer, java.lang.Integer> var4 = this.X(var1);
+         Map<java.lang.String, java.lang.Integer> var5 = this.N$asMap(var1);
          if (this.L == null) {
             this.L = new HashMap<>(var4);
             this.z = new HashMap<>(var5);
@@ -231,9 +231,9 @@ public final class lk {
 
    private int h(qq var1, lk.Type_r var2) {
       int var3 = Integer.MIN_VALUE;
-      ArrayList var4 = new ArrayList();
-      ArrayList var5 = new ArrayList();
-      ArrayList var6 = new ArrayList();
+      ArrayList<java.lang.Integer> var4 = new ArrayList<>();
+      ArrayList<java.lang.Integer> var5 = new ArrayList<>();
+      ArrayList<java.lang.Integer> var6 = new ArrayList<>();
 
       for (int var7 = 1; var7 <= 9; var7++) {
          if (var1.getTemplateForValue(var7) != null) {
@@ -264,8 +264,8 @@ public final class lk {
    }
 
    private int J(qq var1, lk.Type_r var2, int var3) {
-      ArrayList var4 = new ArrayList<>(this.y);
-      ArrayList var5 = new ArrayList<>(this.x);
+      ArrayList<java.lang.Integer> var4 = new ArrayList<>(this.y);
+      ArrayList<java.lang.Integer> var5 = new ArrayList<>(this.x);
       if (var2 == lk.Type_r.E) {
          var4.add(var3);
       } else {
@@ -308,8 +308,8 @@ public final class lk {
 
       for (int var6 = 1; var6 <= 9; var6++) {
          if (var1.getTemplateForValue(var6) != null) {
-            ArrayList var7 = new ArrayList(var2);
-            ArrayList var8 = new ArrayList(var3);
+            ArrayList<java.lang.Integer> var7 = new ArrayList<>(var2);
+            ArrayList<java.lang.Integer> var8 = new ArrayList<>(var3);
             if (var4 == lk.Type_r.E) {
                var7.add(var6);
             } else {
@@ -441,7 +441,7 @@ public final class lk {
    }
 
    private Map<Integer, Integer> X(class_310 var1) {
-      HashMap var2 = new HashMap();
+      HashMap<java.lang.Integer, java.lang.Integer> var2 = new HashMap<>();
 
       for (int var3 = 0; var3 < var1.field_1724.method_31548().method_5439(); var3++) {
          X(var2, var1.field_1724.method_31548().method_5438(var3));
@@ -464,7 +464,7 @@ public final class lk {
    }
 
    private Map<String, Integer> N$asMap(class_310 var1) {
-      HashMap var2 = new HashMap();
+      HashMap<java.lang.String, java.lang.Integer> var2 = new HashMap<>();
 
       for (int var3 = 0; var3 < var1.field_1724.method_31548().method_5439(); var3++) {
          class_1799 var4 = var1.field_1724.method_31548().method_5438(var3);

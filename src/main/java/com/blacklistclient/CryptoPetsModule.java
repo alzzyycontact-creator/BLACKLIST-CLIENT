@@ -91,7 +91,7 @@ public final class CryptoPetsModule extends Module {
    }
 
    private List<ij.r> R() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.ij.r> var1 = new ArrayList<>();
       this.i.forEach((var1x, var2) -> {
          if (var2.getValue()) {
             var1.add(var1x);
@@ -114,7 +114,7 @@ public final class CryptoPetsModule extends Module {
             double var4 = Math.clamp(qo.x() - this.c, 0.0, 0.1);
             this.c = qo.x();
             this.B += var4;
-            List var6 = this.R();
+            List<com.blacklistclient.ij.r> var6 = this.R();
             int var7 = var6.isEmpty() ? 0 : this.S.getValue().intValue();
             double var8 = this.F ? 1.0 - Math.exp(-6.0 * var4) : 1.0;
 
@@ -145,7 +145,7 @@ public final class CryptoPetsModule extends Module {
                ij.y();
                class_243 var11 = var3.field_1724.method_5836(var1);
                double var12 = this.N < 1.0 ? (1.0 - Math.pow(1.0 - this.N, 3.0)) * Math.PI * 2.0 : 0.0;
-               ArrayList var14 = new ArrayList();
+               ArrayList<com.blacklistclient.CryptoPetsModule.t> var14 = new ArrayList<>();
 
                for (int var15 = 0; var15 < 12; var15++) {
                   if (!(this.x[var15] < 0.01)) {

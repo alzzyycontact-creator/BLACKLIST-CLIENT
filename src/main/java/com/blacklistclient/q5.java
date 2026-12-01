@@ -16,7 +16,7 @@ public final class q5 {
    }
 
    public int h(int var1, int var2) {
-      ArrayDeque var3 = this.p.get(var1);
+      ArrayDeque<java.lang.Integer> var3 = this.p.get(var1);
       return var3 != null && !var3.isEmpty() ? (Integer)var3.removeFirst() : var2;
    }
 
@@ -52,7 +52,7 @@ public final class q5 {
 
          for (int var5 = 0; var5 < var1.length; var5++) {
             if (var1[var5] != -2 && var1[var5] != this.e[var5]) {
-               ArrayDeque var4 = this.p.get(var1[var5]);
+               ArrayDeque<java.lang.Integer> var4 = this.p.get(var1[var5]);
                this.v[var5] = var4 != null && !var4.isEmpty() ? (Integer)var4.removeFirst() : var2[var5];
                this.e[var5] = var1[var5];
             }

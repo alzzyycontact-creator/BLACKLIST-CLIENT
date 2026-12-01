@@ -205,7 +205,7 @@ public final class cb {
    }
 
    private float v(cb.i var1, int var2, float var3, boolean var4) {
-      List var5 = var1.r;
+      List<com.blacklistclient.cb.Type_q> var5 = var1.r;
       int var6 = this.K - this.Y + 1;
       cb.Type_q var7 = null;
       cb.Type_q var8 = null;

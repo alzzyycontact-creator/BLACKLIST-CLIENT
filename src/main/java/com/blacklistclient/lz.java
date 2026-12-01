@@ -11,7 +11,7 @@ public final class lz {
       int var2 = Math.max(1, var0);
       int var3 = 0;
       byte var4 = 0;
-      ArrayList var5 = new ArrayList();
+      ArrayList<com.blacklistclient.lz.v> var5 = new ArrayList<>();
 
       for (int var7 : var1) {
          int var8 = Math.clamp(var7, 1, var2);
@@ -30,7 +30,7 @@ public final class lz {
    public static lz.Type_r b(int var0, List<Integer> var1) {
       int var2 = Math.max(1, var0);
       lz.Type_r var3 = x(var2, var1);
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.lz.v> var4 = new ArrayList<>();
       int var5 = 0;
 
       while (var5 < var3.cells().size()) {

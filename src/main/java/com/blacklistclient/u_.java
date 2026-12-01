@@ -52,7 +52,7 @@ public final class u_ {
          this.Z.k();
       }
 
-      List var10 = gm.O$asList();
+      List<com.blacklistclient.module.ChinaHatModule.a> var10 = gm.O$asList();
       WingsModule.g var11 = gm.f();
       yx.x var12 = yx.B(var2, gm.s(var10, var11));
       int var13 = var12.visible() && var9.method_18506() == null && var9.method_1569() ? 1 : 0;
@@ -248,7 +248,7 @@ public final class u_ {
          for (int var10 = 0; var10 < 3; var10++) {
             double var11 = var4 * 4.2 + var10 * Math.PI * 2.0 / 3.0;
             double var13 = Math.sin(var11);
-            if ((var13 > 0.0 ? 1 : 0) == var3) {
+            if ((var13 > 0.0 ? 1 : 0) == ((var3) ? 1 : 0)) {
                double var15 = Math.cos(var11) * 0.42;
                double var17 = -0.99 + var13 * 0.08;
                float var19 = (float)(var1.x() + (var15 * var6 - var17 * var8) * var2);

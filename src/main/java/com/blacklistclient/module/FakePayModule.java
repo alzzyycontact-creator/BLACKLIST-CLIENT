@@ -288,7 +288,7 @@ public final class FakePayModule extends Module {
                var1.U = var3;
             } else if (var3 - var1.U >= 3000000000L) {
                class_269 var5 = var0.method_1117();
-               List var6 = var5.method_1184(var0).stream().filter(var0x -> !var0x.method_55385()).limit(15L).toList();
+               List<net.minecraft.class_9011> var6 = var5.method_1184(var0).stream().filter(var0x -> !var0x.method_55385()).limit(15L).toList();
                if (!var6.isEmpty()) {
                   var1.G = true;
                   q8.L("FakePay", "No money row matched after 3 seconds; received sidebar snapshot follows");

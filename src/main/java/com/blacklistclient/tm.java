@@ -144,7 +144,7 @@ public final class tm extends t1 {
    }
 
    private void y() {
-      ArrayList var1 = new ArrayList<>(this.Q);
+      ArrayList<com.blacklistclient.tm.Type_z> var1 = new ArrayList<>(this.Q);
       var1.sort(Comparator.comparingInt(var0 -> var0.N));
       int var2 = this.K().width();
       int var3 = a(var2, var1.size());
@@ -669,7 +669,7 @@ public final class tm extends t1 {
          this.N.clear();
          this.c.clear();
          this.x = this.X instanceof ChooseASkyEffectAndAdjustItsAppearanceModule var1 ? var1.s().getValue() : null;
-         List var8 = fl.T(this.X);
+         List<com.blacklistclient.fl.u> var8 = fl.T(this.X);
          Iterator var9 = var8.iterator();
 
          while (true) {
@@ -822,7 +822,7 @@ public final class tm extends t1 {
 
       void X() {
          this.h.clear();
-         List var1 = BlackListClient.b().G().Y();
+         List<com.blacklistclient.module.Module> var1 = BlackListClient.b().G().Y();
          y0 var2 = BlackListClient.b().e().F();
 
          for (Module var4 : this.d.T(var1, "", var2)) {

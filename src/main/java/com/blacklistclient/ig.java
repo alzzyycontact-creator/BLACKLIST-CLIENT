@@ -40,8 +40,8 @@ public final class ig {
    }
 
    public static ig.b v(ig.j var0, int var1, int var2, int var3, ig.h var4) {
-      ArrayList var5 = new ArrayList();
-      ArrayList var6 = new ArrayList();
+      ArrayList<com.blacklistclient.ig.Type_z> var5 = new ArrayList<>();
+      ArrayList<com.blacklistclient.ig.Type_z> var6 = new ArrayList<>();
       int var7 = 0;
       int var8 = 0;
       int var9 = (int)Math.ceil(4.3);

@@ -95,7 +95,7 @@ public final class AutoToolModule extends Module {
                class_2680 var8 = mc.field_1687.method_8320(var0);
                if (!var8.method_26215() && !(var8.method_26214(mc.field_1687, var0) <= 0.0F)) {
                   class_1661 var4 = mc.field_1724.method_31548();
-                  ArrayList var5 = new ArrayList(9);
+                  ArrayList<com.blacklistclient.e9.r> var5 = new ArrayList<>(9);
 
                   for (int var6 = 0; var6 < 9; var6++) {
                      var5.add(e9.s(var4.method_5438(var6), var8, var1.H.getValue()));

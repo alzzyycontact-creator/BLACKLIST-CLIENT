@@ -150,7 +150,7 @@ public final class ln extends lc {
    }
 
    private static int[] l(n var0) {
-      List var1 = var0.a();
+      List<java.lang.String> var1 = var0.a();
       int[] var2 = new int[var1.size()];
 
       for (int var3 = 0; var3 < var2.length; var3++) {

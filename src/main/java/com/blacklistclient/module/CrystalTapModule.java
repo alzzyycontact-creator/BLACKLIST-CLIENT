@@ -169,7 +169,7 @@ public final class CrystalTapModule extends Module {
 
    private class_1511 p(class_2338 var1) {
       class_2338 var2 = var1.method_10084();
-      List var3 = mc.field_1687.method_8390(class_1511.class, new class_238(var2), var1x -> !var1x.method_31481() && var1x.method_24515().equals(var2));
+      List<net.minecraft.class_1511> var3 = mc.field_1687.method_8390(class_1511.class, new class_238(var2), var1x -> !var1x.method_31481() && var1x.method_24515().equals(var2));
       return var3.isEmpty() ? null : (class_1511)var3.getFirst();
    }
 

@@ -18,7 +18,7 @@ public record ey(List<JsonObject> items, int total, int offset, int limit) {
                throw u6.V();
             }
 
-            ArrayList var5 = new ArrayList();
+            ArrayList<com.google.gson.JsonObject> var5 = new ArrayList<>();
 
             for (JsonElement var7 : var4) {
                JsonObject var8 = h.Z(var7).deepCopy();

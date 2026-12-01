@@ -329,7 +329,7 @@ public final class eq {
 
    private static List<eq.g> X(List<eq.g> var0, JsonObject var1) {
       if (var1 != null && var1.size() == var0.size()) {
-         ArrayList var2 = new ArrayList();
+         ArrayList<com.blacklistclient.eq.g> var2 = new ArrayList<>();
 
          for (eq.g var4 : var0) {
             JsonObject var5 = var1.getAsJsonObject(var4.module.getName());
@@ -363,7 +363,7 @@ public final class eq {
          });
          int var4 = var1 != null && !h.o(var1.getAsJsonObject(var3.module.getName()).get("enabled")) ? 0 : 1;
          var3.module.setEnabled(((var4) != 0));
-         if (var3.module.isEnabled() != var4) {
+         if (((var3.module.isEnabled()) ? 1 : 0) != var4) {
             throw new IllegalStateException("Cosmetic activation failed: " + var3.module.getName());
          }
       }
@@ -385,7 +385,7 @@ public final class eq {
       }
 
       try {
-         List var5 = K(var2);
+         List<com.blacklistclient.eq.g> var5 = K(var2);
          if (var1) {
             this.r = 3;
             this.x = N(var5);
@@ -469,7 +469,7 @@ public final class eq {
                throw new IllegalArgumentException("Active profile changed outside the client");
             }
 
-            List var4 = K(var1);
+            List<com.blacklistclient.eq.g> var4 = K(var1);
             if (this.r < 3 && !this.a(var4, var3)) {
                return false;
             }
@@ -509,8 +509,8 @@ public final class eq {
 
    private boolean a(List<eq.g> var1, BooleanSupplier var2) {
       JsonObject var3 = N(var1);
-      Set var4 = Set.of("Sky Style", "Nebula Brightness", "Nebula Saturation", "Nebula Intensity");
-      Set var5 = Set.of("Vertical Travel", "Sideways Travel", "Motion Period", "Maximum Particles");
+      Set<java.lang.String> var4 = Set.of("Sky Style", "Nebula Brightness", "Nebula Saturation", "Nebula Intensity");
+      Set<java.lang.String> var5 = Set.of("Vertical Travel", "Sideways Travel", "Motion Period", "Maximum Particles");
       int var6 = 0;
 
       for (eq.g var8 : var1) {

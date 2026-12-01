@@ -432,7 +432,7 @@ public final class LungeSwapModule extends Module {
    private th.o I() {
       class_746 var1 = mc.field_1724;
       class_1799 var2 = var1.method_6047();
-      ArrayList var3 = new ArrayList();
+      ArrayList<com.blacklistclient.th.b> var3 = new ArrayList<>();
 
       for (int var4 = 0; var4 < 9; var4++) {
          int var5 = this.h(var4);
@@ -463,7 +463,7 @@ public final class LungeSwapModule extends Module {
          return var0.method_7279();
       }
 
-      ArrayList var3 = new ArrayList();
+      ArrayList<net.minecraft.class_1322> var3 = new ArrayList<>();
 
       for (class_1322 var5 : var2.method_6195()) {
          if (!var5.comp_2447().equals(class_1792.field_8001)) {

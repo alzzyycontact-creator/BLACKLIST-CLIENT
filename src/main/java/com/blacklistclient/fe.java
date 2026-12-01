@@ -22,7 +22,7 @@ public record fe(int light, int kelp, int bamboo, int berries, int vines, int dr
    }
 
    public String describe() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<java.lang.String> var1 = new ArrayList<>();
       if (this.light > 0) {
          var1.add(this.light + " low-light clues");
       }

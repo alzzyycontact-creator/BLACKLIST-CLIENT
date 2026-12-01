@@ -196,7 +196,7 @@ public final class g7 {
 
       for (int var8 = 0; var8 < 2; var8++) {
          for (int var9 = 0; var9 < this.O; var9++) {
-            if (this.Z[var9] == (var8 == 1 ? 1 : 0)) {
+            if (((this.Z[var9]) ? 1 : 0) == (var8 == 1 ? 1 : 0)) {
                double var10 = Math.clamp(this.h[var9] / this.I[var9], 0.0F, 1.0F);
                double var12;
                double var14;

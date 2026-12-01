@@ -93,7 +93,7 @@ public final class j5 {
          if (!var6.method_1110()) {
             float var7 = (float)var6.method_1105(class_2351.field_11052);
             boolean var8 = var4.method_8320(var5.method_10084()).method_26206(var4, var5.method_10084(), class_2350.field_11033);
-            ArrayList var9 = new ArrayList();
+            ArrayList<net.minecraft.class_238> var9 = new ArrayList<>();
             if (!var8) {
                for (int var10 = 0; var10 <= 1; var10++) {
                   for (int var11 = -1; var11 <= 1; var11++) {

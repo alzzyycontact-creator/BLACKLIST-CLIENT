@@ -161,7 +161,7 @@ public final class uj {
    private static uj.Type_y v(class_2561 var0) {
       String var1 = V(var0);
       StringBuilder var2 = new StringBuilder();
-      ArrayList var3 = new ArrayList();
+      ArrayList<java.lang.Integer> var3 = new ArrayList<>();
 
       for (int var4 = 0; var4 < var1.length(); var4++) {
          char var5 = var1.charAt(var4);
@@ -195,7 +195,7 @@ public final class uj {
    }
 
    private static class_5250 e(class_2561 var0, int var1, int var2, String var3) {
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.uj.l> var4 = new ArrayList<>();
       int[] var5 = new int[]{0};
       var0.method_27658((var2x, var3x) -> {
          StringBuilder var4x = new StringBuilder();

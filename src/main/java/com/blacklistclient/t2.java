@@ -142,7 +142,7 @@ final class t2 extends t6 {
             this.o(() -> this.k);
          }
 
-         HashMap var15 = new HashMap();
+         HashMap<java.lang.String, com.blacklistclient.tc.v> var15 = new HashMap<>();
          if (var1 instanceof tc var16) {
             tc.b var4 = var16.status();
             if (var4 != null) {

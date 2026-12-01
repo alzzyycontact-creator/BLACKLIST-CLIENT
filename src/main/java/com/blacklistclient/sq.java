@@ -472,7 +472,7 @@ public final class sq extends s4 {
    public static List<class_2338> O(class_2338 var0, class_2350 var1, String var2) {
       boolean var3 = var2.equals("3x3");
       int var4 = H(var2);
-      ArrayList var5 = new ArrayList(var3 ? 9 : var4);
+      ArrayList<net.minecraft.class_2338> var5 = new ArrayList<>(var3 ? 9 : var4);
 
       for (int var6 = 0; var6 < var4; var6++) {
          var5.add(var0.method_10086(var6));
@@ -493,7 +493,7 @@ public final class sq extends s4 {
             break;
          }
 
-         List var6 = this.U(var5, var1).stream().filter(var3 -> this.V(var3, var2)).toList();
+         List<net.minecraft.class_2338> var6 = this.U(var5, var1).stream().filter(var3 -> this.V(var3, var2)).toList();
          if (!var6.isEmpty()) {
             if (this.N != null && var6.contains(this.N)) {
                return this.N;
@@ -794,7 +794,7 @@ public final class sq extends s4 {
          );
       this.i.T(this.K, var1.field_9181, var1.field_9180, var2, 2);
       if (mc.field_1724.field_6012 % 10 == 0) {
-         ArrayList var3 = new ArrayList();
+         ArrayList<net.minecraft.class_2338> var3 = new ArrayList<>();
 
          for (sq.s var5 : this.T.values()) {
             for (class_2338 var7 : var5.positions) {
@@ -818,7 +818,7 @@ public final class sq extends s4 {
          }
 
          for (class_2338 var20 : var3) {
-            ArrayList var21 = new ArrayList();
+            ArrayList<net.minecraft.class_2338> var21 = new ArrayList<>();
             int var8 = Math.floorDiv(var20.method_10263(), 12);
             int var9 = Math.floorDiv(var20.method_10264(), 12);
             int var10 = Math.floorDiv(var20.method_10260(), 12);
@@ -848,7 +848,7 @@ public final class sq extends s4 {
    }
 
    private void l(class_2338 var1, List<class_2338> var2) {
-      TreeMap var3 = new TreeMap();
+      TreeMap<java.lang.String, java.lang.Integer> var3 = new TreeMap<>();
 
       for (class_2338 var5 : var2) {
          var3.merge(class_7923.field_41175.method_10221(mc.field_1687.method_8320(var5).method_26204()).method_12832(), 1, Integer::sum);

@@ -61,7 +61,7 @@ public final class MenuBackgroundModule extends Module {
       @Override
       public void setValue(String var1) {
          if (!this.e().contains(var1) && MenuBackgroundModule.k(var1)) {
-            ArrayList var2 = new ArrayList<>(this.e());
+            ArrayList<java.lang.String> var2 = new ArrayList<>(this.e());
             var2.add(var1);
             this.k(var2);
          }
@@ -251,7 +251,7 @@ public final class MenuBackgroundModule extends Module {
                      .toList();
                }
 
-               ArrayList var9 = new ArrayList();
+               ArrayList<java.lang.String> var9 = new ArrayList<>();
                var9.add("None");
                var9.addAll(var2);
                getMc().execute(() -> {
@@ -293,7 +293,7 @@ public final class MenuBackgroundModule extends Module {
 
             long var16 = System.nanoTime();
             var5 = si.u(I(var7));
-            List var10 = var5;
+            List<net.minecraft.class_1011> var10 = var5;
             long var11 = (System.nanoTime() - var16) / 1000000L;
             getMc().execute(() -> this.I(var2, var1, var10, var11));
          } catch (Exception | OutOfMemoryError var15) {

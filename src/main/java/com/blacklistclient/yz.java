@@ -52,7 +52,7 @@ public final class yz {
    }
 
    public static List<yz.b> b(float var0) {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.yz.b> var1 = new ArrayList<>();
       int var2 = w(var0);
       if (var2 < 0) {
          return var1;
@@ -99,7 +99,7 @@ public final class yz {
    }
 
    public static List<yz.w> Z(float var0) {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.yz.w> var1 = new ArrayList<>();
       int var2 = w(var0);
       if (var2 < 0) {
          return var1;

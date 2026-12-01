@@ -95,7 +95,7 @@ public final class PrimeChunkFinderModule extends Module {
       if (var1 != null && getMc().field_1724 != null) {
          class_1923 var2 = mc.field_1724.method_31476();
          int var3 = this.v.getValue().intValue();
-         ArrayList var4 = new ArrayList();
+         ArrayList<net.minecraft.class_1923> var4 = new ArrayList<>();
 
          for (int var5 = -var3; var5 <= var3; var5++) {
             for (int var6 = -var3; var6 <= var3; var6++) {
@@ -317,7 +317,7 @@ public final class PrimeChunkFinderModule extends Module {
             if (this.E(var3.field_9181, var3.field_9180) && !this.N.c(var3.method_8324())) {
                class_3568 var4 = this.U.method_2935().method_12130();
                BitSet var5 = new BitSet();
-               ArrayList var6 = new ArrayList();
+               ArrayList<byte[]> var6 = new ArrayList<>();
 
                for (int var7 = Math.max(-4, this.U.method_32891()); var7 < 0; var7++) {
                   class_2804 var8 = var4.method_15562(class_1944.field_9282).method_15544(class_4076.method_18676(var3.field_9181, var7, var3.field_9180));

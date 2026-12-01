@@ -153,7 +153,7 @@ public final class hu {
    }
 
    public List<String> m(hu.Type_q var1) {
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.String> var2 = new ArrayList<>();
       class_310 var3 = class_310.method_1551();
       if (var3 != null && var3.field_1687 != null && var1 != null) {
          String var4 = var3.field_1687.method_27983().method_29177() + ";";
@@ -840,7 +840,7 @@ public final class hu {
 
          try (BufferedReader var2 = Files.newBufferedReader(l())) {
             var1.load(var2);
-            LinkedHashMap var3 = new LinkedHashMap();
+            LinkedHashMap<java.lang.String, com.blacklistclient.hu.Type_q> var3 = new LinkedHashMap<>();
 
             for (String var5 : var1.stringPropertyNames()) {
                hu.Type_q var6 = hu.Type_q.Y(var1.getProperty(var5));

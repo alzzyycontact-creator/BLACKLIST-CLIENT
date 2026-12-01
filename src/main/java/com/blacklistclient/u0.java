@@ -16,7 +16,7 @@ final class u0 {
    }
 
    static Map<Integer, u0.i> U(int[] var0, int[] var1, List<u0.y> var2, Map<Integer, u0.i> var3) {
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.u0.y> var4 = new ArrayList<>();
       int[] var5 = new int[var0.length];
 
       for (u0.y var7 : var2) {
@@ -29,7 +29,7 @@ final class u0 {
          }
       }
 
-      ArrayList var20 = new ArrayList();
+      ArrayList<com.blacklistclient.u0.y> var20 = new ArrayList<>();
 
       for (int var21 = 0; var21 < var0.length; var21++) {
          if (var0[var21] >= 0 && var1[var21] > var5[var21]) {
@@ -41,7 +41,7 @@ final class u0 {
       LinkedHashMap var22 = new LinkedHashMap();
 
       for (u0.y var9 : var20) {
-         List var10 = var22.computeIfAbsent(var9.shown, var0x -> new ArrayList());
+         List<com.blacklistclient.u0.y> var10 = var22.computeIfAbsent(var9.shown, var0x -> new ArrayList());
          int var11 = -1;
 
          for (int var12 = 0; var12 < var10.size(); var12++) {
@@ -59,8 +59,8 @@ final class u0 {
          }
       }
 
-      LinkedHashMap var24 = new LinkedHashMap();
-      LinkedHashSet var25 = new LinkedHashSet();
+      LinkedHashMap<java.lang.Integer, com.blacklistclient.u0.i> var24 = new LinkedHashMap<>();
+      LinkedHashSet<java.lang.Integer> var25 = new LinkedHashSet<>();
 
       for (int var26 = 0; var26 < var0.length; var26++) {
          if (var1[var26] == 0 || var0[var26] >= 0) {
@@ -68,8 +68,8 @@ final class u0 {
          }
       }
 
-      LinkedHashMap var27 = new LinkedHashMap();
-      HashMap var28 = new HashMap();
+      LinkedHashMap<java.lang.Integer, java.lang.Integer> var27 = new LinkedHashMap<>();
+      HashMap<java.lang.Integer, java.lang.Integer> var28 = new HashMap<>();
       var22.forEach((var1x, var2x) -> var28.put(var1x, (var2x.stream().mapToInt(u0.y::count).sum() + 63) / 64));
       var3.forEach((var3x, var4x) -> {
          if (var4x.count > 0 && var25.contains(var3x) && var28.getOrDefault(var4x.shown, 0) > 0) {
@@ -103,7 +103,7 @@ final class u0 {
       }
 
       for (Entry var33 : var22.entrySet()) {
-         ArrayDeque var34 = new ArrayDeque((Collection)var33.getValue());
+         ArrayDeque<com.blacklistclient.u0.y> var34 = new ArrayDeque<>((Collection)var33.getValue());
 
          while (!var34.isEmpty()) {
             int var35 = -1;
@@ -133,7 +133,7 @@ final class u0 {
             }
 
             var25.remove(var35);
-            ArrayList var38 = new ArrayList();
+            ArrayList<com.blacklistclient.u0.y> var38 = new ArrayList<>();
             int var41 = 0;
 
             while (!var34.isEmpty() && var41 < 64) {

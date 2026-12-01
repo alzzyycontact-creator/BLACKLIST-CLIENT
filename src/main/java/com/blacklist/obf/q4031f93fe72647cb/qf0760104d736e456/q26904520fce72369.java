@@ -92,7 +92,7 @@ public abstract class q26904520fce72369 implements jn.e, wa.k {
       class_1799 var5 = (class_1799)(Object)this;
       cz var6 = cz.T$ascz();
       if (var6.X(var5)) {
-         ArrayList var7 = new ArrayList();
+         ArrayList<net.minecraft.class_2561> var7 = new ArrayList<>();
          var7.add(var6.Z(var5));
          var7.addAll(var6.v(var5, !gb.j(), var3 != null && var3.method_8035()));
          var4.setReturnValue(var7);

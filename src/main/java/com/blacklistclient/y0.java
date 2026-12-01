@@ -694,4 +694,32 @@ public final class y0 {
          }
       }
    }
+   private static char[] a(String var0) {
+      char[] var10000 = var0.toCharArray();
+      if (var10000.length < 2) {
+         var10000[0] = (char)(var10000[0] ^ 126);
+      }
+
+      return var10000;
+   }
+
+   private static String a(char[] var0) {
+      int var10002 = var0.length;
+      char[] var10001 = var0;
+      int var10000 = var10002;
+
+      for (int var1 = 0; var10000 > var1; var1++) {
+         var10001[var1] = (char)(var10001[var1] ^ switch (var1 % 7) {
+            case 0 -> 98;
+            case 1 -> 17;
+            case 2 -> 35;
+            case 3 -> 117;
+            case 4 -> 102;
+            case 5 -> 50;
+            default -> 126;
+         });
+      }
+
+      return new String(var10001).intern();
+   }
 }

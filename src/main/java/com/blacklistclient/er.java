@@ -105,7 +105,7 @@ public final class er {
       }
 
       String var2 = var0.getString();
-      List var3 = null;
+      List<com.blacklistclient.er.w> var3 = null;
       if (var2.indexOf(167) >= 0) {
          var3 = J(var0);
          StringBuilder var4 = new StringBuilder();
@@ -117,7 +117,7 @@ public final class er {
          var2 = var4.toString();
       }
 
-      ArrayList var12 = new ArrayList();
+      ArrayList<com.blacklistclient.er.e> var12 = new ArrayList<>();
       int var13 = 0;
 
       while (var13 < var2.length()) {
@@ -168,7 +168,7 @@ public final class er {
    }
 
    private static List<er.w> J(class_5348 var0) {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.er.w> var1 = new ArrayList<>();
       int[] var2 = new int[]{0};
       var0.method_27658((var2x, var3) -> {
          if (var3.indexOf(167) < 0) {

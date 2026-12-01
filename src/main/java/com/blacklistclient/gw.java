@@ -26,7 +26,7 @@ public final class gw {
    }
 
    public static List<Integer> W(int var0, int var1) {
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.Integer> var2 = new ArrayList<>();
       int var3 = Math.max(var1, var0 - 4 + 1);
       var2.add(var0);
 
@@ -40,10 +40,10 @@ public final class gw {
    public static List<List<class_2338>> u(
       class_243 var0, class_238 var1, class_243 var2, List<Integer> var3, boolean var4, Predicate<class_2338> var5, Predicate<class_2338> var6
    ) {
-      ArrayList var7 = new ArrayList();
+      ArrayList<java.util.List> var7 = new ArrayList<>();
 
       for (int var9 : var3) {
-         List var10 = W(var0, var1, var2, var9);
+         List<net.minecraft.class_2338> var10 = W(var0, var1, var2, var9);
          var7.add(var10);
          if (var4) {
             List var11 = a(var10, var5, var6);
@@ -57,7 +57,7 @@ public final class gw {
    }
 
    public static List<class_2338> a(List<class_2338> var0, Predicate<class_2338> var1, Predicate<class_2338> var2) {
-      LinkedHashSet var3 = new LinkedHashSet();
+      LinkedHashSet<net.minecraft.class_2338> var3 = new LinkedHashSet<>();
 
       for (class_2338 var5 : var0) {
          if (var1.test(var5) && !h(var5, var2)) {
@@ -91,7 +91,7 @@ public final class gw {
 
       double var5 = Math.clamp(var1.method_17939() * 0.5 - 0.001, 0.0, 0.49);
       double var7 = Math.clamp(var1.method_17941() * 0.5 - 0.001, 0.0, 0.49);
-      LinkedHashSet var9 = new LinkedHashSet();
+      LinkedHashSet<net.minecraft.class_2338> var9 = new LinkedHashSet<>();
       class_2338 var10 = new class_2338(class_3532.method_15357(var0.field_1352), var3, class_3532.method_15357(var0.field_1350));
       var9.add(var10);
 
@@ -105,7 +105,7 @@ public final class gw {
          }
       }
 
-      ArrayList var27 = new ArrayList(var9);
+      ArrayList<net.minecraft.class_2338> var27 = new ArrayList<>(var9);
       var27.remove(var10);
       var27.sort(Comparator.comparingDouble(var1x -> class_243.method_24953(var1x).method_18805(1.0, 0.0, 1.0).method_1025(var0.method_18805(1.0, 0.0, 1.0))));
       var27.addFirst(var10);
@@ -123,7 +123,7 @@ public final class gw {
 
    public static List<class_243> Q(class_2338 var0) {
       class_243 var1 = class_243.method_24953(var0);
-      ArrayList var2 = new ArrayList(27);
+      ArrayList<net.minecraft.class_243> var2 = new ArrayList<>(27);
 
       for (double var6 : new double[]{0.3, 0.0, -0.3}) {
          for (double var11 : new double[]{0.0, -0.3, 0.3}) {
@@ -138,7 +138,7 @@ public final class gw {
 
    public static class_243 G(List<class_243> var0, class_243 var1, float var2, float var3, Predicate<class_243> var4) {
       double[] var5 = new double[var0.size()];
-      ArrayList var6 = new ArrayList(var0.size());
+      ArrayList<java.lang.Integer> var6 = new ArrayList<>(var0.size());
 
       for (int var7 = 0; var7 < var0.size(); var7++) {
          class_243 var8 = ((class_243)var0.get(var7)).method_1020(var1);
@@ -179,7 +179,7 @@ public final class gw {
    }
 
    public static float[] B(class_2338 var0, class_2350 var1, class_243 var2, float var3, float var4, Predicate<class_243> var5) {
-      ArrayList var6 = new ArrayList(n.length);
+      ArrayList<java.lang.Float> var6 = new ArrayList<>(n.length);
 
       for (float var10 : n) {
          var6.add(var3 + var10);
@@ -198,7 +198,7 @@ public final class gw {
    }
 
    private static float g(class_2338 var0, class_2350 var1, class_243 var2, float var3, Predicate<class_243> var4) {
-      ArrayList var5 = new ArrayList();
+      ArrayList<java.lang.Float> var5 = new ArrayList<>();
 
       for (int var6 = 0; var6 <= 180; var6++) {
          float var7 = var6 * 0.5F;
@@ -212,7 +212,7 @@ public final class gw {
          return Float.NaN;
       }
 
-      ArrayList var12 = new ArrayList(6);
+      ArrayList<java.lang.Float> var12 = new ArrayList<>(6);
       double var13 = Math.max(1.0, var5.size() / 6.0);
 
       for (double var9 = var13 / 2.0; var9 < var5.size() && var12.size() < 6; var9 += var13) {
@@ -232,7 +232,7 @@ public final class gw {
    }
 
    public static float[] n(class_2338 var0, class_243 var1, float var2, float var3, float var4, Predicate<class_243> var5, Predicate<class_243> var6) {
-      List var7 = Q(var0);
+      List<net.minecraft.class_243> var7 = Q(var0);
       float[] var8 = b(var0, null, var7, var1, var2, var3, var4, var5);
       return var8 != null ? var8 : b(var0, null, var7, var1, var2, var3, var4, var6);
    }

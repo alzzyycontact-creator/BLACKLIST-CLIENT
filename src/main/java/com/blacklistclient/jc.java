@@ -90,7 +90,7 @@ public final class jc {
    }
 
    public static List<jc.w> V(class_320 var0, class_320 var1, List<AccountVault.Entry> var2, boolean var3) {
-      LinkedHashMap var4 = new LinkedHashMap();
+      LinkedHashMap<java.util.UUID, com.blacklistclient.jc.w> var4 = new LinkedHashMap<>();
       AccountVault.Entry var5 = var2.stream().filter(var1x -> var1x.id().equals(var0.method_44717())).findFirst().orElse(null);
       var4.put(var0.method_44717(), new jc.w(var0.method_44717(), var0.method_1676(), true, var5 != null, false, var5 == null ? "" : v(var5)));
 
@@ -106,7 +106,7 @@ public final class jc {
    }
 
    public static List<jc.w> n(List<id> var0, UUID var1) {
-      ArrayList var2 = new ArrayList();
+      ArrayList<com.blacklistclient.jc.w> var2 = new ArrayList<>();
       var2.add(new jc.w(Z, "No proxy", var1 == null, false, false, "Direct"));
 
       for (id var4 : var0) {
@@ -249,7 +249,7 @@ public final class jc {
 
    private static List<ue.c> e(ue.c var0, int var1) {
       int var2 = (var0.width() - 4 * (var1 - 1)) / var1;
-      ArrayList var3 = new ArrayList();
+      ArrayList<com.blacklistclient.ue.c> var3 = new ArrayList<>();
 
       for (int var4 = 0; var4 < var1; var4++) {
          var3.add(
@@ -261,7 +261,7 @@ public final class jc {
    }
 
    private List<jc.Type_h> i(jc.g var1, jc.n var2, List<jc.w> var3, int var4) {
-      ArrayList var5 = new ArrayList();
+      ArrayList<com.blacklistclient.jc.Type_h> var5 = new ArrayList<>();
       ue.c var6 = var1.footer();
       ue.c var7 = new ue.c(var6.x(), var6.y() - 30, var6.width(), 24);
       switch (var2) {
@@ -306,11 +306,11 @@ public final class jc {
             }
 
             if (var17 != 0) {
-               List var21 = e(var6, 2);
+               List<com.blacklistclient.ue.c> var21 = e(var6, 2);
                var5.add(new jc.Type_h((ue.c)var21.get(0), "+ Add proxy", () -> this.Y(jc.u.H), false, false, var3.size()));
                var5.add(new jc.Type_h((ue.c)var21.get(1), "Back", () -> this.Y(jc.u.m), false, false, var3.size()));
             } else {
-               List var22 = e(var6, 3);
+               List<com.blacklistclient.ue.c> var22 = e(var6, 3);
                var5.add(new jc.Type_h((ue.c)var22.get(0), "+ Microsoft", () -> {
                   this.P = null;
                   this.y.add(this.b);
@@ -323,20 +323,20 @@ public final class jc {
             var5.add(new jc.Type_h(var6, "Cancel", () -> this.y.cancel(this.b), false, false, 0));
             break;
          case J:
-            List var16 = e(var7, 2);
+            List<com.blacklistclient.ue.c> var16 = e(var7, 2);
             var5.add(new jc.Type_h((ue.c)var16.get(0), "Open Microsoft", this.y::openBrowser, false, false, 0));
             var5.add(new jc.Type_h((ue.c)var16.get(1), "Copy code", this.y::copyCode, false, false, 0));
             var5.add(new jc.Type_h(var6, "Cancel", () -> this.y.cancel(this.b), false, false, 0));
             break;
          case M:
-            List var15 = e(var7, 2);
+            List<com.blacklistclient.ue.c> var15 = e(var7, 2);
             var5.add(new jc.Type_h((ue.c)var15.get(0), "Retry", () -> this.y.open(this.b), false, false, 0));
             if (this.y.exists()) {
                var5.add(new jc.Type_h((ue.c)var15.get(1), "Start new list", () -> this.x = true, false, false, 0));
             }
 
             if (S()) {
-               List var19 = e(var6, 2);
+               List<com.blacklistclient.ue.c> var19 = e(var6, 2);
                var5.add(new jc.Type_h((ue.c)var19.get(0), "Proxy off", () -> this.y.proxyOff(this.b), false, false, 0));
                var5.add(new jc.Type_h((ue.c)var19.get(1), "Close", this::Q, false, false, 0));
             } else {
@@ -344,7 +344,7 @@ public final class jc {
             }
             break;
          case Z:
-            List var14 = e(var6, 2);
+            List<com.blacklistclient.ue.c> var14 = e(var6, 2);
             var5.add(new jc.Type_h((ue.c)var14.get(0), "Start new list", () -> {
                this.x = false;
                this.y.archive(this.b);
@@ -352,13 +352,13 @@ public final class jc {
             var5.add(new jc.Type_h((ue.c)var14.get(1), "Cancel", () -> this.x = false, false, false, 0));
             break;
          case Y:
-            List var13 = e(var6, 3);
+            List<com.blacklistclient.ue.c> var13 = e(var6, 3);
             var5.add(new jc.Type_h((ue.c)var13.get(0), "Paste", this::C, false, false, 0));
             var5.add(new jc.Type_h((ue.c)var13.get(1), "Sign in", this::K, false, false, 0));
             var5.add(new jc.Type_h((ue.c)var13.get(2), "Cancel", () -> this.Y(jc.u.m), false, false, 0));
             break;
          case P:
-            List var8 = e(k(var1, var2, 0), 3);
+            List<com.blacklistclient.ue.c> var8 = e(k(var1, var2, 0), 3);
 
             for (com.blacklistclient.id.f var12 : com.blacklistclient.id.f.values()) {
                var5.add(new jc.Type_h((ue.c)var8.get(var12.ordinal()), var12.b, () -> {
@@ -367,7 +367,7 @@ public final class jc {
                }, false, var12 == this.B, -2));
             }
 
-            List var18 = e(var6, 2);
+            List<com.blacklistclient.ue.c> var18 = e(var6, 2);
             var5.add(new jc.Type_h((ue.c)var18.get(0), "Save and use", this::z, false, false, 0));
             var5.add(new jc.Type_h((ue.c)var18.get(1), "Cancel", () -> this.Y(jc.u.s), false, false, 0));
       }
@@ -380,7 +380,7 @@ public final class jc {
    }
 
    private List<Object> s(jc.n var1, List<jc.Type_h> var2) {
-      ArrayList var3 = new ArrayList();
+      ArrayList<com.blacklistclient.jc.Type_h> var3 = new ArrayList<>();
 
       for (jc.Type_h var5 : var2) {
          if (var5.line() == -2) {
@@ -400,7 +400,7 @@ public final class jc {
    }
 
    private void B(jc.g var1, jc.n var2) {
-      List var3 = this.B(var2);
+      List<com.blacklistclient.lo> var3 = this.B(var2);
 
       for (int var4 = 0; var4 < var3.size(); var4++) {
          ue.c var5 = k(var1, var2, var2 == jc.n.P ? var4 + 1 : var4);
@@ -507,7 +507,7 @@ public final class jc {
             this.Q();
          } else {
             jc.n var4 = this.F();
-            List var5 = this.W();
+            List<com.blacklistclient.jc.w> var5 = this.W();
             jc.g var6 = this.V(var4, var5.size());
             this.z = var6.scroll();
             if (var2 != this.R || var3 != this.X) {
@@ -526,7 +526,7 @@ public final class jc {
                }
             }
 
-            List var34 = this.i(var6, var4, var5, var8);
+            List<com.blacklistclient.jc.Type_h> var34 = this.i(var6, var4, var5, var8);
             List var10 = q(var4) ? this.s(var4, var34) : List.of();
             boolean var11 = BlackListClient.b().e().F().k;
             double var12 = var11 ? this.i.a(1.0, 140) : 1.0;
@@ -715,7 +715,7 @@ public final class jc {
 
    private static void z(class_332 var0, String var1, int var2, int var3, int var4, int var5, int var6, double var7) {
       class_310 var9 = class_310.method_1551();
-      List var10 = var9.field_1772.method_1728(uw.v(var1, uw.Type_r.n), var4);
+      List<net.minecraft.class_5481> var10 = var9.field_1772.method_1728(uw.v(var1, uw.Type_r.n), var4);
 
       for (int var11 = 0; var11 < Math.min(var5, var10.size()); var11++) {
          var0.method_51430(var9.field_1772, (class_5481)var10.get(var11), var2, var3 + var11 * 10, ei.R(var6, var7), false);
@@ -728,7 +728,7 @@ public final class jc {
       }
 
       jc.n var2 = this.F();
-      List var3 = this.W();
+      List<com.blacklistclient.jc.w> var3 = this.W();
       jc.g var4 = this.V(var2, var3.size());
       if (!H(var4.panel(), var1.comp_4798(), var1.comp_4799())) {
          this.Q();
@@ -750,7 +750,7 @@ public final class jc {
          }
       }
 
-      List var11 = this.i(var4, var2, var3, var6);
+      List<com.blacklistclient.jc.Type_h> var11 = this.i(var4, var2, var3, var6);
 
       for (jc.Type_h var9 : var11) {
          if (H(var9.box(), var1.comp_4798(), var1.comp_4799())) {
@@ -800,7 +800,7 @@ public final class jc {
       }
 
       jc.n var7 = this.F();
-      List var8 = this.W();
+      List<com.blacklistclient.jc.w> var8 = this.W();
       jc.g var9 = this.V(var7, var8.size());
       if (e(var7) && H(var9.panel(), var1, var3) && var5 != 0.0) {
          this.z = Math.clamp(var9.scroll() + (var5 > 0.0 ? -1 : 1), 0, Math.max(0, var8.size() - var9.capacity()));
@@ -833,7 +833,7 @@ public final class jc {
          return true;
       } else {
          this.l = true;
-         List var4 = this.W();
+         List<com.blacklistclient.jc.w> var4 = this.W();
          jc.g var5 = this.V(var3, var4.size());
          int var6 = (var1.comp_4797() & 1) != 0 ? 1 : 0;
          int var7 = var2 != 257 && var2 != 335 && var2 != 32 ? 0 : 1;
@@ -893,7 +893,7 @@ public final class jc {
 
             return true;
          } else {
-            List var8 = this.i(var5, var3, var4, -1);
+            List<com.blacklistclient.jc.Type_h> var8 = this.i(var5, var3, var4, -1);
             if (q(var3)) {
                List var9 = this.s(var3, var8);
                this.h = Math.clamp(this.h, 0, var9.size() - 1);

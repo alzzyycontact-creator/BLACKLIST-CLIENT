@@ -295,7 +295,7 @@ public final class JumpFXModule extends Module {
       class_638 var3 = getMc().field_1687;
       class_3726 var4 = class_3726.method_16195(this.getPlayer());
       return (var4x, var5) -> {
-         ArrayList var6 = new ArrayList();
+         ArrayList<net.minecraft.class_238> var6 = new ArrayList<>();
          int var7 = (int)Math.floor(var1);
 
          for (int var8 = var7 - 3; var8 <= var7 + 3; var8++) {

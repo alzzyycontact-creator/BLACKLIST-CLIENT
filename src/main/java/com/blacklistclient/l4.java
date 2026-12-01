@@ -83,7 +83,7 @@ public final class l4 {
       if (!var3 || var1 == null || var1.field_1724 == null) {
          this.J();
       } else if (var2 == null || !var2.isSwapBusy()) {
-         Map var4 = this.Z(var1);
+         Map<java.lang.Integer, java.lang.Integer> var4 = this.Z(var1);
          if (!var4.equals(this.i)) {
             this.i = new HashMap<>(var4);
             this.y = 0;
@@ -248,7 +248,7 @@ public final class l4 {
 
    private int[] k(q7 var1) {
       int var2 = this.n == l4.t.R ? 1 : 0;
-      List var3 = var2 != 0 ? this.x : this.v();
+      List<java.lang.Integer> var3 = var2 != 0 ? this.x : this.v();
       if (var3.isEmpty()) {
          return null;
       }
@@ -286,7 +286,7 @@ public final class l4 {
          if (var1.getTemplateForValue(var12) != null) {
             int var15 = l(var3, var12).total;
             if (var15 <= 21 && (var2 == 0 || var15 < 17)) {
-               ArrayList var9 = new ArrayList(var3);
+               ArrayList<java.lang.Integer> var9 = new ArrayList<>(var3);
                var9.add(var12);
 
                for (int var10 = 1; var10 <= 10; var10++) {
@@ -309,7 +309,7 @@ public final class l4 {
          if (var1.getTemplateForValue(var13) != null) {
             int var16 = l(var3, var13).total;
             if (var16 <= 21 && (var2 == 0 || var16 < 17)) {
-               ArrayList var17 = new ArrayList(var3);
+               ArrayList<java.lang.Integer> var17 = new ArrayList<>(var3);
                var17.add(var13);
 
                for (int var18 = 1; var18 <= 10; var18++) {
@@ -333,8 +333,8 @@ public final class l4 {
    }
 
    private int B(q7 var1, List<Integer> var2, int var3) {
-      ArrayList var4 = new ArrayList();
-      ArrayList var5 = new ArrayList();
+      ArrayList<java.lang.Integer> var4 = new ArrayList<>();
+      ArrayList<java.lang.Integer> var5 = new ArrayList<>();
 
       for (int var6 = 1; var6 <= 10; var6++) {
          if (var1.getTemplateForValue(var6) != null) {
@@ -401,8 +401,8 @@ public final class l4 {
          return -1;
       }
 
-      ArrayList var5 = new ArrayList();
-      ArrayList var6 = new ArrayList();
+      ArrayList<java.lang.Integer> var5 = new ArrayList<>();
+      ArrayList<java.lang.Integer> var6 = new ArrayList<>();
 
       for (int var7 = 1; var7 <= 10; var7++) {
          if (var1.getTemplateForValue(var7) != null) {
@@ -427,7 +427,7 @@ public final class l4 {
          return (Integer)var5.get(ThreadLocalRandom.current().nextInt(var5.size()));
       } else {
          if (var4 < 17) {
-            ArrayList var12 = new ArrayList();
+            ArrayList<java.lang.Integer> var12 = new ArrayList<>();
 
             for (int var14 = 1; var14 <= 10; var14++) {
                if (var1.getTemplateForValue(var14) != null) {
@@ -467,7 +467,7 @@ public final class l4 {
    }
 
    private Map<Integer, Integer> Z(class_310 var1) {
-      HashMap var2 = new HashMap();
+      HashMap<java.lang.Integer, java.lang.Integer> var2 = new HashMap<>();
       tw var3 = tw.s();
 
       for (int var4 = 0; var4 < var1.field_1724.method_31548().method_5439(); var4++) {
@@ -591,7 +591,7 @@ public final class l4 {
 
    public int j(boolean[] var1) {
       if (!this.u() && this.N >= this.z * 2 + 1 && this.F <= 0) {
-         List var2 = this.v();
+         List<java.lang.Integer> var2 = this.v();
          int var3 = M(var2).total;
          return var3 >= 12 && var3 < 17 ? W(var2, var1) : -1;
       } else {
@@ -615,8 +615,8 @@ public final class l4 {
 
    public static int W(List<Integer> var0, boolean[] var1) {
       if (!var0.isEmpty() && var1.length >= 11) {
-         ArrayList var2 = new ArrayList();
-         ArrayList var3 = new ArrayList();
+         ArrayList<java.lang.Integer> var2 = new ArrayList<>();
+         ArrayList<java.lang.Integer> var3 = new ArrayList<>();
 
          for (int var4 = 1; var4 <= 10; var4++) {
             if (var1[var4]) {
@@ -664,7 +664,7 @@ public final class l4 {
             }
          }
 
-         ArrayList var16 = new ArrayList();
+         ArrayList<java.lang.Integer> var16 = new ArrayList<>();
          int var5 = -1;
          int var6 = 21;
 
@@ -686,8 +686,8 @@ public final class l4 {
          if (var17 <= 0 || var3 >= 12 && var3 <= 15) {
             int var18 = -1;
             int var9 = -1;
-            ArrayList var10 = new ArrayList();
-            ArrayList var11 = new ArrayList();
+            ArrayList<java.lang.Integer> var10 = new ArrayList<>();
+            ArrayList<java.lang.Integer> var11 = new ArrayList<>();
             boolean[] var12 = (boolean[])var2.clone();
 
             for (int var13 = 1; var13 <= 10; var13++) {
@@ -695,7 +695,7 @@ public final class l4 {
                   int var14 = l(var1, var13).total;
                   if (var14 < 17) {
                      var12[var13] = false;
-                     ArrayList var15 = new ArrayList(var1);
+                     ArrayList<java.lang.Integer> var15 = new ArrayList<>(var1);
                      var15.add(var13);
                      if (R(var15, var12)) {
                         if (var14 >= 12) {
@@ -742,7 +742,7 @@ public final class l4 {
 
             if (var3 < 17) {
                var1[var2] = false;
-               ArrayList var4 = new ArrayList(var0);
+               ArrayList<java.lang.Integer> var4 = new ArrayList<>(var0);
                var4.add(var2);
                boolean var5 = R(var4, var1);
                var1[var2] = true;
@@ -924,7 +924,7 @@ public final class l4 {
    }
 
    private static l4.r l(List<Integer> var0, int var1) {
-      ArrayList var2 = new ArrayList(var0);
+      ArrayList<java.lang.Integer> var2 = new ArrayList<>(var0);
       var2.add(var1);
       return M(var2);
    }

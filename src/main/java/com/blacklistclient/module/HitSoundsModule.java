@@ -104,7 +104,7 @@ public final class HitSoundsModule extends Module {
    private boolean O;
 
    private static String[] p(boolean var0) {
-      ArrayList var1 = new ArrayList<>(List.of(m));
+      ArrayList<java.lang.String> var1 = new ArrayList<>(List.of(m));
       if (var0) {
          var1.addFirst("None");
       } else {

@@ -15,7 +15,7 @@ public final class wq {
    private final List<wq.f> l = new ArrayList<>();
 
    public List<wq.Type_l> u() {
-      List var1 = List.copyOf(this.R);
+      List<com.blacklistclient.wq.Type_l> var1 = List.copyOf(this.R);
       this.R.clear();
       return var1;
    }
@@ -151,14 +151,14 @@ public final class wq {
    }
 
    public void P(Map<String, Integer> var1) {
-      List var2 = this.l
+      List<com.blacklistclient.wq.f> var2 = this.l
          .stream()
          .filter(var0 -> var0.U == 1 && var0.i && var0.d != null && !f(var0.d))
          .sorted(Comparator.comparingInt(var0 -> var0.D == 1 ? 0 : 1))
          .toList();
       if (!var2.isEmpty()) {
-         List var3 = this.l.stream().filter(var0 -> var0.U == 1 && f(var0.d)).toList();
-         TreeSet var4 = new TreeSet();
+         List<com.blacklistclient.wq.f> var3 = this.l.stream().filter(var0 -> var0.U == 1 && f(var0.d)).toList();
+         TreeSet<java.lang.Integer> var4 = new TreeSet<>();
 
          for (wq.f var6 : var2) {
             var4.add(var6.p);
@@ -229,7 +229,7 @@ public final class wq {
          }
       }
 
-      ArrayList var17 = new ArrayList(var1.keySet());
+      ArrayList<java.lang.String> var17 = new ArrayList<>(var1.keySet());
       var17.sort(Comparator.<String, Integer>comparing(var0 -> f(var0) ? 1 : 0).thenComparing(var0 -> (String)var0));
 
       for (String var20 : var17) {
@@ -251,7 +251,7 @@ public final class wq {
             }
 
             if (var22 == null && !var5 && !f(var20)) {
-               ArrayList var24 = new ArrayList();
+               ArrayList<com.blacklistclient.wq.f> var24 = new ArrayList<>();
 
                for (wq.f var13 : this.l) {
                   if (f(var13.d) && var13.U == var21) {
@@ -273,7 +273,7 @@ public final class wq {
                var22.h = false;
                int var27 = var25 != 0 ? var3.getAsInt() : var22.D;
                if (var25 != 0 && var22.D != var27) {
-                  ArrayList var28 = new ArrayList();
+                  ArrayList<com.blacklistclient.wq.f> var28 = new ArrayList<>();
 
                   for (wq.f var15 : this.l) {
                      if (f(var15.d) && var15.D == var27) {

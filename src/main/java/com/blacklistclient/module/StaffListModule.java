@@ -72,7 +72,7 @@ public final class StaffListModule extends Module {
    }
 
    public static Set<String> D(String var0) {
-      LinkedHashSet var1 = new LinkedHashSet();
+      LinkedHashSet<java.lang.String> var1 = new LinkedHashSet<>();
 
       for (String var5 : var0.split("[\\s,;]+")) {
          if (!var5.isEmpty()) {
@@ -85,11 +85,11 @@ public final class StaffListModule extends Module {
 
    public static List<StaffListModule.z> L() {
       class_310 var0 = class_310.method_1551();
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.module.StaffListModule.z> var1 = new ArrayList<>();
       class_634 var2 = var0.method_1562();
       if (var2 != null && var0.field_1687 != null) {
-         Set var3 = J();
-         HashSet var4 = new HashSet();
+         Set<java.lang.String> var3 = J();
+         HashSet<java.lang.String> var4 = new HashSet<>();
 
          for (class_640 var6 : var2.method_2880()) {
             String var7 = var6.method_2966().name();
@@ -170,7 +170,7 @@ public final class StaffListModule extends Module {
    }
 
    private static List<String> s(class_640 var0) {
-      ArrayList var1 = new ArrayList(2);
+      ArrayList<java.lang.String> var1 = new ArrayList<>(2);
       class_268 var2 = var0.method_2955();
       if (var2 != null) {
          var1.add(h(var2.method_1144().getString(), var2.method_1136().getString()));
@@ -268,7 +268,7 @@ public final class StaffListModule extends Module {
    }
 
    private void e(List<StaffListModule.z> var1) {
-      Set var2 = J();
+      Set<java.lang.String> var2 = J();
 
       for (StaffListModule.z var4 : var1) {
          if (this.B.size() >= 256) {
@@ -292,7 +292,7 @@ public final class StaffListModule extends Module {
 
    @Override
    public void onTick() {
-      List var1 = L();
+      List<com.blacklistclient.module.StaffListModule.z> var1 = L();
       byte var6 = 1;
       int var5 = this.R;
       int var10000 = this.R = var5 + var6;
@@ -311,7 +311,7 @@ public final class StaffListModule extends Module {
          }
       }
 
-      LinkedHashMap var2 = new LinkedHashMap();
+      LinkedHashMap<java.lang.String, java.lang.Boolean> var2 = new LinkedHashMap<>();
 
       for (StaffListModule.z var4 : var1) {
          var2.put(var4.name(), var4.vanished());
@@ -353,9 +353,9 @@ public final class StaffListModule extends Module {
 
       public StaffListModule.Type_f.w B(Map<String, Boolean> var1) {
          ArrayList var2 = new ArrayList();
-         ArrayList var3 = new ArrayList();
-         ArrayList var4 = new ArrayList();
-         ArrayList var5 = new ArrayList();
+         ArrayList<java.lang.String> var3 = new ArrayList<>();
+         ArrayList<java.lang.String> var4 = new ArrayList<>();
+         ArrayList<java.lang.String> var5 = new ArrayList<>();
          if (this.E < 40) {
             this.a.clear();
             this.a.putAll(var1);

@@ -33,7 +33,7 @@ public record jv(RenderPipeline pipeline, class_12246 outputTarget, GpuBufferSli
       try {
          GpuBufferSlice var4 = RenderSystem.getDynamicUniforms()
             .method_71106(RenderSystem.getModelViewMatrix(), new Vector4f(1.0F), new Vector3f(), var1.field_63988.method_76030());
-         List var5 = var1.method_75926()
+         List<com.blacklistclient.jv.z> var5 = var1.method_75926()
             .entrySet()
             .stream()
             .map(var0x -> new jv.z((String)var0x.getKey(), ((class_12337)var0x.getValue()).comp_5226(), ((class_12337)var0x.getValue()).comp_5227()))

@@ -162,7 +162,7 @@ public final class f1 implements gq {
          return null;
       }
 
-      List var12 = q4.Z(var2);
+      List<com.blacklistclient.q4.y> var12 = q4.Z(var2);
       int var13 = !var12.isEmpty() && ij.G("ChinaHat") ? 1 : 0;
       if (var13 != 0) {
          Matrix4f var14 = new Matrix4f();

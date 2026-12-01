@@ -16,8 +16,8 @@ public final class bg {
          return List.of();
       }
 
-      HashMap var6 = new HashMap();
-      ArrayDeque var7 = new ArrayDeque();
+      HashMap<java.lang.Long, java.lang.Long> var6 = new HashMap<>();
+      ArrayDeque<long[]> var7 = new ArrayDeque<>();
       long var8 = Y(var1, var2);
       var6.put(var8, var8);
       var7.add(new long[]{var1, var2});
@@ -30,7 +30,7 @@ public final class bg {
          for (int[] var16 : H) {
             int var17 = var11 + var16[0];
             int var18 = var12 + var16[1];
-            List var19 = R(var0, var3, var4, var6, var7, var11, var12, var17, var18, var8);
+            List<com.blacklistclient.bg.o> var19 = R(var0, var3, var4, var6, var7, var11, var12, var17, var18, var8);
             if (var19 != null) {
                return var19;
             }
@@ -40,7 +40,7 @@ public final class bg {
             int var24 = var11 + var23[0];
             int var25 = var12 + var23[1];
             if (b(var0, var4, var11 + var23[0], var12) && b(var0, var4, var11, var12 + var23[1])) {
-               List var26 = R(var0, var3, var4, var6, var7, var11, var12, var24, var25, var8);
+               List<com.blacklistclient.bg.o> var26 = R(var0, var3, var4, var6, var7, var11, var12, var24, var25, var8);
                if (var26 != null) {
                   return var26;
                }
@@ -73,7 +73,7 @@ public final class bg {
    }
 
    private static List<bg.o> e(Map<Long, Long> var0, long var1, long var3) {
-      ArrayList var5 = new ArrayList();
+      ArrayList<com.blacklistclient.bg.o> var5 = new ArrayList<>();
       long var6 = var1;
 
       while (var6 != var3) {

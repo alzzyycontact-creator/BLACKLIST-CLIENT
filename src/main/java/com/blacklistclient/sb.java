@@ -539,7 +539,7 @@ public final class sb extends s4 implements tc {
                   } else {
                      this.M = true;
                      com.blacklistclient.w.y(this);
-                     ArrayList var6 = new ArrayList();
+                     ArrayList<java.lang.String> var6 = new ArrayList<>();
 
                      for (String var8 : List.of("ElytraFly", "ElytraHelper", "ElytraMotion")) {
                         Module var9 = BlackListClient.b().G().j(var8);
@@ -575,7 +575,7 @@ public final class sb extends s4 implements tc {
                            + var3
                            + " rockets."
                      );
-                     ArrayList var13 = new ArrayList();
+                     ArrayList<java.lang.String> var13 = new ArrayList<>();
                      double var14 = var4 / 1000.0 * 2.6 + 5.0;
                      if (var3 < var14 && !this.Q.getValue()) {
                         var13.add("about " + (int)Math.ceil(var14) + " rockets are needed and you have " + var3 + "; it lands safely when they run out");

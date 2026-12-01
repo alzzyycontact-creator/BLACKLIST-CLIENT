@@ -47,8 +47,8 @@ public final class fg {
          if (var4 != null) {
             class_630 var5 = this.T[var2 + 4];
             fg.b var6 = var5.method_41921().equals(class_5603.field_27701) ? fg.b.of(var5) : null;
-            LinkedHashMap var7 = new LinkedHashMap();
-            LinkedHashMap var8 = new LinkedHashMap();
+            LinkedHashMap<java.lang.String, net.minecraft.class_630> var7 = new LinkedHashMap<>();
+            LinkedHashMap<java.lang.String, net.minecraft.class_630> var8 = new LinkedHashMap<>();
             if (var6 != null) {
                this.M[var2] = new class_630(List.of(var6.upper(var3)), Map.of());
                this.M[var2 + 4] = new class_630(List.of(var6.lower(var3)), Map.of());

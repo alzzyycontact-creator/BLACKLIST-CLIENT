@@ -206,7 +206,7 @@ public final class RodSwapModule extends Module {
 
    private class_1297 V() {
       com.blacklistclient.b.k var1 = com.blacklistclient.b.K(this.j.method_33571(), this.j.method_36454(), this.j.method_36455());
-      List var2 = this.A
+      List<net.minecraft.class_1297> var2 = this.A
          .method_8333(
             this.j,
             this.j.method_5829().method_1014(this.H.getValue() + 4.0),

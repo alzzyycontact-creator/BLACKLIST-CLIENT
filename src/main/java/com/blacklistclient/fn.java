@@ -52,7 +52,7 @@ public final class fn extends class_476 {
             List.of(class_2561.method_43470("Click to cancel").method_27695(new class_124[]{class_124.field_1080, class_124.field_1056}))
          )
       );
-      ArrayList var4 = new ArrayList();
+      ArrayList<net.minecraft.class_2561> var4 = new ArrayList<>();
       if (var2 > 0) {
          var4.add(L(var0.S, var2));
       }

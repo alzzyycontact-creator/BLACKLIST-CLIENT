@@ -40,7 +40,7 @@ final class bs {
       } else {
          this.Z();
          this.n.u(new l5(this.S.K() ? "Saved on this server" : "Saved in this world"));
-         List var1 = this.S.Z$asList();
+         List<com.blacklistclient.cy> var1 = this.S.Z$asList();
          if (var1.isEmpty()) {
             this.n.text("Nothing saved yet.");
          }

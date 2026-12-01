@@ -38,7 +38,7 @@ public final class lz {
             this.s = null;
          }
 
-         ArrayList var11 = new ArrayList();
+         ArrayList<net.minecraft.class_1309> var11 = new ArrayList<>();
 
          for (class_1297 var9 : var2.field_1687.method_18112()) {
             if (var9 instanceof class_1309 var10

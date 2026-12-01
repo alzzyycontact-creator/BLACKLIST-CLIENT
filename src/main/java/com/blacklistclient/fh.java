@@ -85,8 +85,8 @@ public final class fh {
       double[] var11 = new double[]{E(var0, var5, var3, var1), E(var0, var6, var3, var1), E(var0, var7, var3, var1)};
       if (!(var11[0] > 0.0) || !(var11[1] > 0.0) || !(var11[2] > 0.0)) {
          if (var9 != null || !(var11[0] <= 0.0) || !(var11[1] <= 0.0) || !(var11[2] <= 0.0)) {
-            ArrayList var12 = new ArrayList(4);
-            ArrayList var13 = new ArrayList(2);
+            ArrayList<net.minecraft.class_243> var12 = new ArrayList<>(4);
+            ArrayList<net.minecraft.class_243> var13 = new ArrayList<>(2);
 
             for (int var14 = 0; var14 < 3; var14++) {
                int var15 = (var14 + 1) % 3;
@@ -120,7 +120,7 @@ public final class fh {
 
       for (int var12 = 0; var12 < 12; var12++) {
          double var13 = (var8 + var10) / 2.0;
-         if ((E(var0, var5.method_35590(var6, var13), var3, var1) <= 0.0 ? 1 : 0) == var7) {
+         if ((E(var0, var5.method_35590(var6, var13), var3, var1) <= 0.0 ? 1 : 0) == ((var7) ? 1 : 0)) {
             var8 = var13;
          } else {
             var10 = var13;

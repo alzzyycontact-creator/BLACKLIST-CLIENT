@@ -64,7 +64,7 @@ public final class zk extends z8 {
 
    @Override
    public List<lb<?>> markerSettings() {
-      ArrayList var1 = new ArrayList<>(super.markerSettings());
+      ArrayList<com.blacklistclient.module.l3> var1 = new ArrayList<>(super.markerSettings());
       var1.add(this.X);
       return List.copyOf(var1);
    }
@@ -217,14 +217,14 @@ public final class zk extends z8 {
 
    @Override
    protected void afterScan() {
-      Map var1 = this.i().z();
-      HashSet var2 = new HashSet();
+      Map<java.lang.Long, com.blacklistclient.h5.n> var1 = this.i().z();
+      HashSet<java.lang.Long> var2 = new HashSet<>();
       var1.forEach((var2x, var3x) -> {
          if (var3x.sus().score() > 0 || this.qualifies(var3x)) {
             var2.add(var2x);
          }
       });
-      ArrayList var3 = new ArrayList();
+      ArrayList<com.blacklistclient.c7.a> var3 = new ArrayList<>();
 
       for (c7.a var5 : c7.L(var2, this.zoneRadius())) {
          fe var6 = fe.EMPTY;
@@ -233,7 +233,7 @@ public final class zk extends z8 {
          for (long var9 : var5.members()) {
             h5.n var11 = (h5.n)var1.get(var9);
             var6 = var6.plus(var11.sus());
-            var7 |= this.qualifies(var11);
+            var7 |= this.qualifies(var11) ? 1 : 0;
          }
 
          int var12 = var7 == 0 && var6.score() < this.u() ? 0 : 1;

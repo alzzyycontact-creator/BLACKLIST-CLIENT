@@ -66,7 +66,7 @@ public final class ur {
 
    private static List<ur.Type_z> z(String var0, String var1, String var2, String var3) {
       HUDModule var4 = HUDModule.y();
-      ArrayList var5 = new ArrayList();
+      ArrayList<com.blacklistclient.ur.Type_z> var5 = new ArrayList<>();
       if (var4 == null || var4.r.getValue()) {
          var5.add(new ur.Type_z(var0, ur.Type_n.g));
       }
@@ -192,7 +192,7 @@ public final class ur {
          gu.W(var0, class_2960.method_60655("blacklist-client", "textures/gui/logo.png"), var16 + 5, var17, 32, 32, 64, 64);
       }
 
-      List var18 = z(var4, var5, var6, var7);
+      List<com.blacklistclient.ur.Type_z> var18 = z(var4, var5, var6, var7);
       int var19 = var9 > 0.01 && !var8.isEmpty() ? 1 : 0;
       if (!var18.isEmpty() || var19 != 0) {
          int var20 = var12 != 0 ? var1 : var1 + 42 + 6;

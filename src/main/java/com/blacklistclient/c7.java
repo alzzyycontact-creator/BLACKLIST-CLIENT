@@ -12,11 +12,11 @@ public final class c7 {
    public static List<c7.a> L(Set<Long> var0, int var1) {
       if (var1 >= 0 && var1 <= 4 && var0.size() <= 1024) {
          TreeSet var2 = new TreeSet(var0);
-         ArrayList var3 = new ArrayList();
+         ArrayList<com.blacklistclient.c7.a> var3 = new ArrayList<>();
 
          while (!var2.isEmpty()) {
-            HashSet var4 = new HashSet();
-            ArrayDeque var5 = new ArrayDeque();
+            HashSet<java.lang.Long> var4 = new HashSet<>();
+            ArrayDeque<java.lang.Long> var5 = new ArrayDeque<>();
             long var6 = (Long)var2.first();
             var2.remove(var6);
             var5.add(var6);

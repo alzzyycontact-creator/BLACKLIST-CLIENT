@@ -99,7 +99,7 @@ public final class l2 {
 
    public static List<class_1297> Q(Iterable<class_1297> var0, class_1297 var1, double var2, int var4, Predicate<class_1297> var5) {
       double var6 = var2 * var2;
-      ArrayList var8 = new ArrayList();
+      ArrayList<net.minecraft.class_1297> var8 = new ArrayList<>();
 
       for (class_1297 var10 : var0) {
          if (var10 != var1 && var10.method_5805() && var1.method_5858(var10) <= var6 && var5.test(var10)) {

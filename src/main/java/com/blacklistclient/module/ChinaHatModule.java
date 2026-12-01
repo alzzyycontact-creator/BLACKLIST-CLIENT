@@ -124,7 +124,7 @@ public final class ChinaHatModule extends Module {
    public static void w(JsonObject var0) {
       JsonElement var1 = var0.remove("Mode");
       if (var1 != null && var1.isJsonPrimitive() && var1.getAsJsonPrimitive().isString()) {
-         List var2 = List.of("Cone", "Kippah", "Crown", "Halo", "Horns", "Dominus");
+         List<java.lang.String> var2 = List.of("Cone", "Kippah", "Crown", "Halo", "Horns", "Dominus");
          String var3 = var1.getAsString();
          if (var2.contains(var3) && !var2.stream().anyMatch(var0::has)) {
             for (String var5 : var2) {
@@ -195,7 +195,7 @@ public final class ChinaHatModule extends Module {
 
    public List<ChinaHatModule.a> Y() {
       if (this.isOperational() && this.e.getValue()) {
-         ArrayList var1 = new ArrayList(6);
+         ArrayList<com.blacklistclient.module.ChinaHatModule.a> var1 = new ArrayList<>(6);
          if (this.b.getValue()) {
             double var2 = this.H.getValue();
             double var4 = (0.24F + g7.s(1.0, this.Q.getValue()) * this.I.getValue()) * var2;
@@ -284,10 +284,10 @@ public final class ChinaHatModule extends Module {
          if (!this.isInGame()) {
             this.w.clear();
          } else {
-            ArrayList var2 = new ArrayList();
+            ArrayList<com.blacklistclient.module.ChinaHatModule.Type_w> var2 = new ArrayList<>();
             JsonObject var3 = this.c();
             var3.addProperty("enabled", this.isEnabled());
-            List var4 = this.X();
+            List<com.blacklistclient.q4.r> var4 = this.X();
             bl.a var5 = this.b.getValue() ? bl.q() : null;
             ChinaHatModule.Type_y var6 = var5 == null ? null : this.B$asChinaHatModule_y();
             int var7 = this.m.getValue() && tb.x() != null ? 1 : 0;

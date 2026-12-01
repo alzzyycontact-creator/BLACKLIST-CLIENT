@@ -337,7 +337,7 @@ public final class yu {
       if (var4.method_26204() instanceof class_2426 && var4.method_11654(class_2426.field_10927) == class_2350.field_11036) {
          this.s = var1.field_1687;
          this.P.put(var3, var4);
-         ArrayDeque var5 = new ArrayDeque();
+         ArrayDeque<net.minecraft.class_2338> var5 = new ArrayDeque<>();
          class_2338 var6 = var3.method_10074();
          var5.add(var6);
 
@@ -535,8 +535,8 @@ public final class yu {
 
    private void Q(class_310 var1, class_2338 var2, yu.Type_k var3) {
       this.N = var1.field_1687;
-      ArrayList var4 = new ArrayList();
-      ArrayList var5 = new ArrayList();
+      ArrayList<net.minecraft.class_1533> var4 = new ArrayList<>();
+      ArrayList<net.minecraft.class_1533> var5 = new ArrayList<>();
       class_243 var6 = new class_243(var2.method_10263() + 0.5, var2.method_10264() + 0.5, var2.method_10260() + 0.5);
       class_238 var7 = N(var6);
       yh var8 = yh.U();
@@ -587,7 +587,7 @@ public final class yu {
          }
       }
 
-      ArrayList var17 = var3 == yu.Type_k.O ? var4 : var5;
+      ArrayList<net.minecraft.class_1533> var17 = var3 == yu.Type_k.O ? var4 : var5;
       if (var17.isEmpty()) {
          yq.E(
             "Arrow Game",
@@ -602,13 +602,13 @@ public final class yu {
                + ")"
          );
       } else {
-         ArrayList var19 = new ArrayList();
+         ArrayList<java.lang.Integer> var19 = new ArrayList<>();
 
          for (yu.u var22 : this.U) {
             var19.add(var22.b);
          }
 
-         ArrayList var21 = new ArrayList();
+         ArrayList<net.minecraft.class_1533> var21 = new ArrayList<>();
 
          for (class_1533 var25 : var17) {
             if (var19.contains(var25.method_5628())) {
@@ -895,7 +895,7 @@ public final class yu {
          if (var4 == null) {
             this.k.merge(var3, 1, Integer::sum);
          } else {
-            ArrayList var5 = new ArrayList();
+            ArrayList<java.lang.Integer> var5 = new ArrayList<>();
 
             for (int var6 = 0; var6 < var4.length; var6++) {
                if (var4[var6] > 0) {
@@ -952,7 +952,7 @@ public final class yu {
                Integer var15 = this.k.remove(var12);
 
                for (int var9 = var15 == null ? 0 : var15; var9 > 0; var9--) {
-                  ArrayList var10 = new ArrayList();
+                  ArrayList<java.lang.Integer> var10 = new ArrayList<>();
 
                   for (int var11 = 0; var11 < var14.length; var11++) {
                      if (var14[var11] > 0) {

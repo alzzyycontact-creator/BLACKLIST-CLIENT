@@ -73,7 +73,7 @@ public final class tw {
       if (var1 != null && var1.field_1724 != null) {
          int[] var2 = new int[11];
          Arrays.fill(var2, -1);
-         HashSet var3 = new HashSet();
+         HashSet<java.lang.Integer> var3 = new HashSet<>();
 
          for (int var4 = 0; var4 < m.length; var4++) {
             int var5 = m.length - 1 - var4;

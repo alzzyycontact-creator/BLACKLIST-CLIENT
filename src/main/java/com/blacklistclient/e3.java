@@ -321,7 +321,7 @@ public final class e3 {
             }
 
             double var43 = var7.method_5751() - 0.6;
-            ArrayList var32 = new ArrayList(this.F.size() - this.L);
+            ArrayList<net.minecraft.class_243> var32 = new ArrayList<>(this.F.size() - this.L);
 
             for (int var33 = this.L; var33 < this.F.size(); var33++) {
                var32.add(new class_243(this.F.get(var33).x() + 0.5, this.F.get(var33).y() + var43, this.F.get(var33).z() + 0.5));

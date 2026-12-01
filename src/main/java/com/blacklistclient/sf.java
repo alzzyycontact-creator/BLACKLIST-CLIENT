@@ -59,7 +59,7 @@ public final class sf {
    }
 
    public static List<sf.c> X(sf.y var0, sf.k var1) {
-      ArrayList var2 = new ArrayList(3);
+      ArrayList<com.blacklistclient.sf.c> var2 = new ArrayList<>(3);
       var2.add(H(var0, var1));
       var2.add(H(var0.step(var1), var1));
       if (var0.age() > 0) {
@@ -70,7 +70,7 @@ public final class sf {
    }
 
    public static List<sf.c> T(class_243 var0, class_243 var1, class_243 var2, int var3, sf.k var4) {
-      List var5 = X(sf.y.thrown(var0, var1, var2).after(var3, var4), var4);
+      List<com.blacklistclient.sf.c> var5 = X(sf.y.thrown(var0, var1, var2).after(var3, var4), var4);
 
       for (int var6 = 1; var6 < z.length; var6++) {
          var5.add(H(sf.y.thrown(var0, var1.method_1019(z[var6]), var2).after(var3, var4), var4));
@@ -80,7 +80,7 @@ public final class sf {
    }
 
    public static List<sf.c> I(class_243 var0, class_243 var1, class_243 var2, sf.k var3) {
-      ArrayList var4 = new ArrayList(z.length);
+      ArrayList<com.blacklistclient.sf.c> var4 = new ArrayList<>(z.length);
 
       for (class_243 var8 : z) {
          var4.add(H(sf.y.thrown(var0, var1.method_1019(var8), var2), var3));
@@ -184,7 +184,7 @@ public final class sf {
    public static sf.p p(List<sf.c> var0, class_243 var1, class_243 var2, sf.k var3) {
       sf.c var4 = (sf.c)var0.get(0);
       class_243 var5 = var1.method_1031(0.0, 0.006249994F, 0.0);
-      ArrayList var6 = new ArrayList();
+      ArrayList<net.minecraft.class_243> var6 = new ArrayList<>();
 
       for (int var7 = 1; var7 < var4.v; var7++) {
          class_243 var8 = var5.method_1019(var2.method_1021(var7));
@@ -210,7 +210,7 @@ public final class sf {
          }
       }
 
-      ArrayList var31 = new ArrayList();
+      ArrayList<com.blacklistclient.sf.p> var31 = new ArrayList<>();
 
       for (class_243 var34 : var6) {
          if (!(var34.method_1027() < 1.0E-12)) {

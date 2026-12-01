@@ -39,7 +39,7 @@ public final class ft {
 
    public static List<class_243> C(class_243 var0, double var1, int var3) {
       int var4 = Math.clamp(var3, 4, 64);
-      ArrayList var5 = new ArrayList(var4);
+      ArrayList<net.minecraft.class_243> var5 = new ArrayList<>(var4);
 
       for (int var6 = 0; var6 < var4; var6++) {
          double var7 = (Math.PI * 2) * var6 / var4;

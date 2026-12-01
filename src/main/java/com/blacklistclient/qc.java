@@ -222,8 +222,8 @@ public class qc extends q7 {
 
    private int L(int var1) {
       class_310 var2 = class_310.method_1551();
-      ArrayList var3 = new ArrayList();
-      ArrayList var4 = new ArrayList();
+      ArrayList<java.lang.Integer> var3 = new ArrayList<>();
+      ArrayList<java.lang.Integer> var4 = new ArrayList<>();
 
       for (int var8 : oX) {
          if (B(var8, var1) && this.getTemplateForValue(var8) != null) {

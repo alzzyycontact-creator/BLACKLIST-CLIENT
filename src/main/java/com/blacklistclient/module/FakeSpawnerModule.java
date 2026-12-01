@@ -88,7 +88,7 @@ public final class FakeSpawnerModule extends Module {
                   return FakeSpawnerModule.B;
                }
 
-               ArrayList var1x = new ArrayList<>(FakeSpawnerModule.B);
+               ArrayList<java.lang.String> var1x = new ArrayList<>(FakeSpawnerModule.B);
                var1x.add(this.getValue());
                return List.copyOf(var1x);
             }
@@ -139,7 +139,7 @@ public final class FakeSpawnerModule extends Module {
    }
 
    private static String[] C() {
-      ArrayList var0 = new ArrayList();
+      ArrayList<java.lang.String> var0 = new ArrayList<>();
       var0.add("None");
       class_7923.field_41178
          .method_10220()

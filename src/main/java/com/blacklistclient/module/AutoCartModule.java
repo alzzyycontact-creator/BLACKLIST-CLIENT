@@ -237,7 +237,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private AutoCartModule.Type_k P(class_1792 var1, double[] var2) {
-      List var3 = this.I();
+      List<net.minecraft.class_1309> var3 = this.I();
       if (var3.isEmpty()) {
          return this.f(this.a.getValue() ? "No target in range" : "No target (enable Mobs to test on hostile mobs)");
       }
@@ -250,7 +250,7 @@ public final class AutoCartModule extends Module implements uu.m {
       }
 
       AutoCartModule.Type_k var13 = null;
-      HashSet var5 = new HashSet();
+      HashSet<net.minecraft.class_2338> var5 = new HashSet<>();
 
       for (class_1309 var7 : var3) {
          for (int var8 = -1; var8 <= 0; var8++) {
@@ -302,7 +302,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private static List<class_243> J(class_2338 var0) {
-      ArrayList var1 = new ArrayList(9);
+      ArrayList<net.minecraft.class_243> var1 = new ArrayList<>(9);
 
       for (double var5 : new double[]{0.0, -0.42, 0.42}) {
          for (double var10 : new double[]{0.0, -0.42, 0.42}) {
@@ -394,7 +394,7 @@ public final class AutoCartModule extends Module implements uu.m {
          var18 = var19.method_17784();
       }
 
-      ArrayList var20 = new ArrayList();
+      ArrayList<net.minecraft.class_238> var20 = new ArrayList<>();
 
       for (class_1297 var22 : mc.field_1687
          .method_8333(mc.field_1724, new class_238(var17, var18).method_1014(1.0), var0 -> var0.method_49108() && !var0.method_7325())) {
@@ -563,7 +563,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private List<class_1309> I() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<net.minecraft.class_1309> var1 = new ArrayList<>();
 
       for (class_1297 var3 : mc.field_1687.method_18112()) {
          if (var3 instanceof class_1309 var4 && this.l(var4)) {

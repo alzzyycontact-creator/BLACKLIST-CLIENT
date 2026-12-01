@@ -131,7 +131,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
                      int var4 = this.X.G("Allow") || this.O.G("Glowing Snow") || var1.field_1687.method_22340(var3) && var1.field_1687.method_8311(var3)
                         ? 1
                         : 0;
-                     if (var4 != this.b) {
+                     if (var4 != ((this.b) ? 1 : 0)) {
                         q8.v(this.effectName(), "Exposure changed: {}; doorway fade active", var4 != 0 ? "outdoors" : "sheltered");
                      }
 

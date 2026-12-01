@@ -48,7 +48,7 @@ final class so {
             this.y.text(var2);
          }
 
-         ArrayList var3 = new ArrayList();
+         ArrayList<java.lang.String> var3 = new ArrayList<>();
          String var4 = h.f(this.U, "minecraftVersion", 160);
          String var5 = h.f(this.U, "blacklistVersion", 160);
          if (!var4.isBlank()) {

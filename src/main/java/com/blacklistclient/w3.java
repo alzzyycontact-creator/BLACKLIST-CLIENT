@@ -19,7 +19,7 @@ public final class w3 {
    }
 
    public List<class_2338> f() {
-      ArrayList var1 = new ArrayList(this.Y.size());
+      ArrayList<net.minecraft.class_2338> var1 = new ArrayList<>(this.Y.size());
 
       for (w3.l var3 : this.Y) {
          var1.add(var3.z);

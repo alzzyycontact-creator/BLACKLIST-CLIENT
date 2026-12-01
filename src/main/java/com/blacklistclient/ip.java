@@ -12,7 +12,7 @@ public record ip(class_238 bounds, List<ip.o> edges, List<class_238> boxes) {
    public static ip build(class_265 var0) {
       if (var0 != null && !var0.method_1110()) {
          class_238 var1 = var0.method_1107();
-         ArrayList var2 = new ArrayList();
+         ArrayList<com.blacklistclient.ip.o> var2 = new ArrayList<>();
          boolean[] var3 = new boolean[]{false};
          var0.method_1104(
             (var3x, var5, var7, var9, var11, var13) -> {
@@ -32,7 +32,7 @@ public record ip(class_238 bounds, List<ip.o> edges, List<class_238> boxes) {
                }
             }
          );
-         ArrayList var4 = new ArrayList();
+         ArrayList<net.minecraft.class_238> var4 = new ArrayList<>();
          var0.method_1089(
             (var3x, var5, var7, var9, var11, var13) -> {
                if (var4.size() >= 32) {

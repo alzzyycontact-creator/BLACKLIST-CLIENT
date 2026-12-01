@@ -112,7 +112,7 @@ final class l {
       int var4 = var0.colors().length;
       int[] var5 = new int[var4 / 3];
       HashMap var6 = new HashMap();
-      HashMap var7 = new HashMap();
+      HashMap<com.blacklistclient.l.n, java.lang.Integer> var7 = new HashMap<>();
 
       for (int var8 = 0; var8 < var5.length; var8++) {
          double var9 = 0.0;
@@ -146,7 +146,7 @@ final class l {
          }
       }
 
-      ArrayList var26 = new ArrayList();
+      ArrayList<java.util.HashSet> var26 = new ArrayList<>();
 
       for (int var27 = 0; var27 < var5.length; var27++) {
          var26.add(new HashSet());
@@ -183,11 +183,11 @@ final class l {
       }
 
       var5 = var29;
-      ArrayList var31 = new ArrayList();
+      ArrayList<com.blacklistclient.l.Type_b> var31 = new ArrayList<>();
       HashMap var33 = new HashMap();
 
       for (Entry var39 : var6.entrySet()) {
-         ArrayList var41 = (ArrayList)var39.getValue();
+         ArrayList<com.blacklistclient.l.Type_b> var41 = (ArrayList)var39.getValue();
          if (var41.size() == 2 && var5[((l.Type_b)var41.get(0)).face] != var5[((l.Type_b)var41.get(1)).face]) {
             for (l.Type_b var16 : var41) {
                if (var5[var16.face] >= 0) {
@@ -206,13 +206,13 @@ final class l {
          throw new IllegalStateException("Sahur articulation exceeds seam budget");
       }
 
-      HashMap var36 = new HashMap();
-      HashSet var40 = new HashSet();
+      HashMap<com.blacklistclient.l.n, float[]> var36 = new HashMap<>();
+      HashSet<com.blacklistclient.l.n> var40 = new HashSet<>();
 
       for (l.n var47 : var33.keySet()) {
          if (var40.add(var47)) {
-            ArrayList var51 = new ArrayList();
-            ArrayDeque var55 = new ArrayDeque();
+            ArrayList<com.blacklistclient.l.n> var51 = new ArrayList<>();
+            ArrayDeque<com.blacklistclient.l.n> var55 = new ArrayDeque<>();
             var55.add(var47);
 
             while (!var55.isEmpty()) {
@@ -240,7 +240,7 @@ final class l {
          }
       }
 
-      ArrayList var43 = new ArrayList();
+      ArrayList<com.blacklistclient.l.a> var43 = new ArrayList<>();
 
       for (l.Type_b var52 : var31) {
          int var56 = var0.colors()[var52.from];

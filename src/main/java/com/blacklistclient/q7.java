@@ -499,8 +499,8 @@ public class q7 {
 
    public boolean scanCurrentContainerTemplateSlots(class_310 var1) {
       if (var1 != null && var1.field_1724 != null && var1.field_1724.field_7512 instanceof class_1716 var2) {
-         Map var11 = this.S$asMap();
-         Map var4 = this.g();
+         Map<java.lang.Integer, java.lang.Integer> var11 = this.S$asMap();
+         Map<java.lang.Integer, java.lang.Integer> var4 = this.g();
          var11.clear();
          var4.clear();
          byte var5 = 0;
@@ -1003,8 +1003,8 @@ public class q7 {
    }
 
    private void k(class_310 var1) {
-      ArrayList var2 = new ArrayList();
-      Map var3 = this.e$asMap();
+      ArrayList<java.lang.Integer> var2 = new ArrayList<>();
+      Map<java.lang.Integer, java.lang.Integer> var3 = this.e$asMap();
 
       for (Entry var5 : var3.entrySet()) {
          if ((Integer)var5.getValue() > this.ng.getOrDefault(var5.getKey(), 0)) {
@@ -1468,9 +1468,9 @@ public class q7 {
                return;
             }
 
-            ArrayList var25 = new ArrayList();
-            ArrayList var26 = new ArrayList();
-            ArrayList var6 = new ArrayList();
+            ArrayList<java.lang.Integer> var25 = new ArrayList<>();
+            ArrayList<java.lang.Integer> var26 = new ArrayList<>();
+            ArrayList<java.lang.Integer> var6 = new ArrayList<>();
             int var7 = this.getTemplateIdForValue(this.R);
             int var8 = var2.Y.get(this.ne).method_7947() == 1 ? 1 : 0;
 
@@ -1546,7 +1546,7 @@ public class q7 {
                for (int var17 : var25) {
                   int var18 = -1;
                   String var19 = null;
-                  LinkedHashMap var20 = new LinkedHashMap();
+                  LinkedHashMap<java.lang.String, java.lang.Integer> var20 = new LinkedHashMap<>();
 
                   for (int var22 : var26) {
                      qa.Type_i var23 = var2.u(var1, var17, var22, var22 == this.ne, true);
@@ -2335,7 +2335,7 @@ public class q7 {
    }
 
    private boolean u$asboolean() {
-      Map var1 = this.e$asMap();
+      Map<java.lang.Integer, java.lang.Integer> var1 = this.e$asMap();
 
       for (Entry var3 : var1.entrySet()) {
          if ((Integer)var3.getValue() > this.ng.getOrDefault(var3.getKey(), 0)) {
@@ -2347,7 +2347,7 @@ public class q7 {
    }
 
    private Map<Integer, Integer> e$asMap() {
-      HashMap var1 = new HashMap();
+      HashMap<java.lang.Integer, java.lang.Integer> var1 = new HashMap<>();
       class_310 var2 = class_310.method_1551();
       if (var2 != null && var2.field_1724 != null) {
          for (int var3 = 0; var3 < var2.field_1724.method_31548().method_5439(); var3++) {

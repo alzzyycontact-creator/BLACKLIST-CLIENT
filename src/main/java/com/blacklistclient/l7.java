@@ -66,7 +66,7 @@ public final class l7 {
 
    public boolean Q(String var1, cy var2) {
       this.L();
-      List var3 = this.U.get(var1);
+      List<com.blacklistclient.cy> var3 = this.U.get(var1);
       if (var3 == null) {
          return false;
       }
@@ -84,7 +84,7 @@ public final class l7 {
 
    public boolean S(String var1, String var2) {
       this.L();
-      List var3 = this.U.get(var1);
+      List<com.blacklistclient.cy> var3 = this.U.get(var1);
       if (var3 != null && var3.removeIf(var1x -> var1x.id().equals(var2))) {
          if (var3.isEmpty()) {
             this.U.remove(var1);
@@ -112,7 +112,7 @@ public final class l7 {
                int var3 = 0;
 
                for (Entry var5 : var2.getAsJsonObject("worlds").entrySet()) {
-                  ArrayList var6 = new ArrayList();
+                  ArrayList<com.blacklistclient.cy> var6 = new ArrayList<>();
 
                   for (JsonElement var8 : ((JsonElement)var5.getValue()).getAsJsonArray()) {
                      try {

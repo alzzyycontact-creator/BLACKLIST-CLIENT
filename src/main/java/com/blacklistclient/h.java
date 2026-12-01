@@ -341,7 +341,7 @@ public final class h {
    }
 
    public static void g(JsonObject var0, String... var1) {
-      Set var2 = Set.of(var1);
+      Set<java.lang.String> var2 = Set.of(var1);
       if (!var2.containsAll(var0.keySet())) {
          throw new IllegalArgumentException("Unsupported config fields");
       }

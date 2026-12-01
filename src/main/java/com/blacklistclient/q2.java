@@ -175,7 +175,7 @@ public final class q2 {
    }
 
    static float[] p(q2.y var0, String var1, float var2) {
-      HashMap var3 = (HashMap)P.get(var2);
+      HashMap<java.lang.String, float[]> var3 = (HashMap)P.get(var2);
       if (var3 == null) {
          P.put(var2, var3 = new HashMap());
       }
@@ -382,7 +382,7 @@ public final class q2 {
          float var2 = var1.get("width").getAsFloat();
          float var3 = var1.get("height").getAsFloat();
          q2.h[] var4 = new q2.h[8704];
-         HashMap var5 = new HashMap();
+         HashMap<java.lang.Integer, com.blacklistclient.q2.h> var5 = new HashMap<>();
 
          for (JsonElement var7 : var0.getAsJsonArray("glyphs")) {
             q2.h var8 = glyph(var7.getAsJsonObject(), var2, var3);
@@ -394,7 +394,7 @@ public final class q2 {
             }
          }
 
-         HashMap var10 = new HashMap();
+         HashMap<java.lang.String, com.blacklistclient.q2.h> var10 = new HashMap<>();
 
          for (JsonElement var12 : var0.getAsJsonArray("icons")) {
             var10.put(var12.getAsJsonObject().get("name").getAsString(), glyph(var12.getAsJsonObject(), var2, var3));

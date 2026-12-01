@@ -128,7 +128,7 @@ public final class HolesESPModule extends Module {
    }
 
    private void P(long var1) {
-      Map var3 = this.e.remove(var1);
+      Map<net.minecraft.class_2338, java.lang.Integer> var3 = this.e.remove(var1);
       if (var3 != null) {
          this.T = this.T - var3.size();
       }
@@ -331,7 +331,7 @@ public final class HolesESPModule extends Module {
       });
       class_1923 var8 = mc.field_1724.method_31476();
       int var9 = this.i$asint();
-      ArrayList var3 = new ArrayList();
+      ArrayList<java.lang.Long> var3 = new ArrayList<>();
 
       for (int var10 = var8.field_9181 - var9; var10 <= var8.field_9181 + var9; var10++) {
          for (int var5 = var8.field_9180 - var9; var5 <= var8.field_9180 + var9; var5++) {

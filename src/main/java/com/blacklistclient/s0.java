@@ -520,7 +520,7 @@ public final class s0 extends s4 implements tc, fk.h {
    private static final Pattern Li = Pattern.compile("(?i)\\.(litematic|schematic|schem)$");
 
    static List<s0.s> T(String var0) {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.s0.s> var1 = new ArrayList<>();
       if (var0 == null) {
          return var1;
       }
@@ -542,7 +542,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    static String N(List<s0.s> var0) {
-      ArrayList var1 = new ArrayList();
+      ArrayList<java.lang.String> var1 = new ArrayList<>();
 
       for (s0.s var3 : var0) {
          var1.add(var3.toString());
@@ -705,7 +705,7 @@ public final class s0 extends s4 implements tc, fk.h {
    public String detail() {
       s0.Type_j var1 = this.l;
       if (var1 != null && var1.k && this.isInGame()) {
-         Map var2 = this.C(var1);
+         Map<net.minecraft.class_1792, java.lang.Integer> var2 = this.C(var1);
          if (var2.isEmpty()) {
             return var1.l(uo.t.L) > 0 ? "Missing blocks cannot be placed yet; List the materials says why." : "";
          }
@@ -851,7 +851,7 @@ public final class s0 extends s4 implements tc, fk.h {
    public void panelTick() {
       if (this.g2-- <= 0) {
          this.g2 = 40;
-         ArrayList var1 = new ArrayList();
+         ArrayList<java.lang.String> var1 = new ArrayList<>();
          var1.add("No schematic");
          var1.addAll(com.blacklistclient.n.R(b$asPath()));
          this.ku.k(var1);
@@ -932,7 +932,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private String K(int var1) {
-      List var2 = com.blacklistclient.n.R(b$asPath());
+      List<java.lang.String> var2 = com.blacklistclient.n.R(b$asPath());
       if (var2.isEmpty()) {
          return "No schematics in " + b$asPath() + ". Put .litematic or .schem files there.";
       }
@@ -1099,7 +1099,7 @@ public final class s0 extends s4 implements tc, fk.h {
          return "Still checking the world; try again in a moment.";
       }
 
-      Map var2 = this.C(var1);
+      Map<net.minecraft.class_1792, java.lang.Integer> var2 = this.C(var1);
       this.N("materials for " + this.mV.D() + " (" + var1.l(uo.t.L) + " missing, " + var1.l(uo.t.D) + " wrong blocks, " + var1.l(uo.t.m) + " turned wrong):");
 
       for (Entry var4 : var2.entrySet()) {
@@ -1115,7 +1115,7 @@ public final class s0 extends s4 implements tc, fk.h {
          );
       }
 
-      TreeMap var6 = new TreeMap();
+      TreeMap<java.lang.String, java.lang.Integer> var6 = new TreeMap<>();
 
       for (int var7 = 0; var7 < var1.n; var7++) {
          String var9 = var1.t[var1.K[var7]];
@@ -1142,7 +1142,7 @@ public final class s0 extends s4 implements tc, fk.h {
             return "Load a schematic and set its origin first.";
          }
 
-         ArrayList var2 = new ArrayList(var1.n);
+         ArrayList<net.minecraft.class_2338> var2 = new ArrayList<>(var1.n);
 
          for (int var3 = 0; var3 < var1.n; var3++) {
             var2.add(var1.P(var3));
@@ -1161,7 +1161,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private Map<class_1792, Integer> C(s0.Type_j var1) {
-      HashMap var2 = new HashMap();
+      HashMap<net.minecraft.class_1747, java.lang.Integer> var2 = new HashMap<>();
 
       for (int var3 = 0; var3 < var1.n; var3++) {
          if (var1.M(var3) == uo.t.L && var1.t[var1.K[var3]] == null && !var1.h(var3)) {
@@ -1174,9 +1174,9 @@ public final class s0 extends s4 implements tc, fk.h {
          }
       }
 
-      ArrayList var7 = new ArrayList(var2.entrySet());
+      ArrayList<java.util.Map.Entry> var7 = new ArrayList<>(var2.entrySet());
       var7.sort((var0, var1x) -> (Integer)var1x.getValue() - (Integer)var0.getValue());
-      LinkedHashMap var8 = new LinkedHashMap();
+      LinkedHashMap<net.minecraft.class_1792, java.lang.Integer> var8 = new LinkedHashMap<>();
 
       for (Entry var10 : var7) {
          var8.put((class_1792)var10.getKey(), (Integer)var10.getValue());
@@ -1499,9 +1499,9 @@ public final class s0 extends s4 implements tc, fk.h {
                this.N(
                   "building " + this.mV.D() + " at " + var1.A.origin() + this.e$asString() + ": " + this.E + " blocks to place, " + var1.l(uo.t.V) + " already done."
                );
-               ArrayList var5 = new ArrayList();
-               Map var6 = this.C(var1);
-               ArrayList var7 = new ArrayList();
+               ArrayList<java.lang.String> var5 = new ArrayList<>();
+               Map<net.minecraft.class_1792, java.lang.Integer> var6 = this.C(var1);
+               ArrayList<java.lang.String> var7 = new ArrayList<>();
 
                for (Entry var9 : var6.entrySet()) {
                   int var10 = this.R$asint((class_1792)var9.getKey());
@@ -2040,7 +2040,7 @@ public final class s0 extends s4 implements tc, fk.h {
             } else if (this.qF == s0.Type_g.C) {
                this.R$asvoid();
             } else {
-               List var3 = this.h(var1);
+               List<com.blacklistclient.l1.i> var3 = this.h(var1);
                if (!this.h(var3)) {
                   if (this.mU != null) {
                      this.k(var1);
@@ -2224,7 +2224,7 @@ public final class s0 extends s4 implements tc, fk.h {
       HashSet var14 = this.w$asboolean() && !this.gN.aims().isEmpty() ? new HashSet<>(this.gN.aims().stream().map(l1.i::id).toList()) : null;
 
       for (int var15 = 0; var15 + 1 < var1.m.length; var15++) {
-         ArrayList var16 = null;
+         ArrayList<com.blacklistclient.l1.i> var16 = null;
          byte var17 = 0;
 
          for (int var18 = var1.m[var15]; var18 < var1.m[var15 + 1]; var18++) {
@@ -2343,7 +2343,7 @@ public final class s0 extends s4 implements tc, fk.h {
       this.gq = new ArrayList<>();
       this.md.clear();
       if (this.ke.getValue() && this.qB.getValue() && (!this.Lq.getValue() || this.Lo == null)) {
-         ArrayList var2 = new ArrayList();
+         ArrayList<com.blacklistclient.l1.i> var2 = new ArrayList<>();
          class_2339 var3 = new class_2339();
 
          for (int var4 = 0; var4 < var1.n; var4++) {
@@ -2354,7 +2354,7 @@ public final class s0 extends s4 implements tc, fk.h {
          }
 
          if (!var2.isEmpty()) {
-            HashSet var10 = new HashSet();
+            HashSet<java.lang.Integer> var10 = new HashSet<>();
 
             for (l1.i var6 : var2) {
                var10.add(var6.id());
@@ -2444,7 +2444,7 @@ public final class s0 extends s4 implements tc, fk.h {
    private boolean q(s0.Type_j var1, l1.g var2) {
       if (this.gN == null && this.mu != null && !var2.stands().isEmpty() && this.kj.isEmpty() && this.gv != this.La) {
          class_2338 var3 = this.H$asclass_2338();
-         HashSet var4 = new HashSet();
+         HashSet<java.lang.Long> var4 = new HashSet<>();
 
          for (long var6 : var2.stands()) {
             if (com.blacklistclient.g8.T(var6) >= var3.method_10264() - 1) {
@@ -2596,7 +2596,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private List<l1.i> k(s0.Type_j var1, List<l1.i> var2) {
-      HashSet var3 = new HashSet();
+      HashSet<java.lang.Long> var3 = new HashSet<>();
 
       for (l1.i var5 : var2) {
          class_2680 var6 = var1.q(var5.id());
@@ -2614,7 +2614,7 @@ public final class s0 extends s4 implements tc, fk.h {
          return var2;
       }
 
-      List var9 = var2.stream().filter(var2x -> uo.z(var1.q(var2x.id())) || !var3.contains(com.blacklistclient.g8.M(var2x.x(), var2x.y(), var2x.z()))).toList();
+      List<com.blacklistclient.l1.i> var9 = var2.stream().filter(var2x -> uo.z(var1.q(var2x.id())) || !var3.contains(com.blacklistclient.g8.M(var2x.x(), var2x.y(), var2x.z()))).toList();
       return var9.stream().anyMatch(var2x -> this.e(var1, var2x)) ? var9 : var2;
    }
 
@@ -2751,7 +2751,7 @@ public final class s0 extends s4 implements tc, fk.h {
       } else if (this.gq != null && !this.gq.isEmpty()) {
          this.L(this.gq.getFirst());
       } else if (!this.J.isEmpty()) {
-         ArrayList var5 = new ArrayList();
+         ArrayList<java.lang.String> var5 = new ArrayList<>();
 
          for (Entry var8 : this.J.entrySet()) {
             var5.add(var8.getValue() + " " + (var8.getKey() == null ? "unplaceable" : R$asString((class_1792)var8.getKey())));
@@ -3029,7 +3029,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
             for (int var8 = 0; var8 < 9; var8++) {
                int var9 = Arrays.binarySearch(var7, var8) >= 0 ? 1 : 0;
-               if (var10.method_54461(var8) != var9) {
+               if (((var10.method_54461(var8)) ? 1 : 0) != var9) {
                   if (var9 != 0 && !var10.method_7611(var8).method_7677().method_7960()) {
                      this.my = null;
                      mc.field_1724.method_7346();
@@ -3137,7 +3137,7 @@ public final class s0 extends s4 implements tc, fk.h {
          }
       }
 
-      Map var12 = this.M$asMap();
+      Map<net.minecraft.class_1792, java.lang.Integer> var12 = this.M$asMap();
 
       for (int var7 = 0; var7 < 9 && var11 < 0; var7++) {
          class_1799 var8 = var3.method_5438(var7);
@@ -3193,7 +3193,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
    private Map<class_1792, Integer> M$asMap() {
       s0.Type_j var1 = this.l;
-      HashMap var2 = new HashMap();
+      HashMap<net.minecraft.class_1792, java.lang.Integer> var2 = new HashMap<>();
       if (var1 == null) {
          return var2;
       }
@@ -3491,7 +3491,7 @@ public final class s0 extends s4 implements tc, fk.h {
          this.v.clear();
       }
 
-      HashSet var5 = new HashSet<>(this.gQ);
+      HashSet<java.lang.Long> var5 = new HashSet<>(this.gQ);
       var5.addAll(this.v);
       var2 = var2.stream().filter(var1x -> !this.h.contains(var1x.id())).toList();
       if (var2.isEmpty()) {
@@ -3539,7 +3539,7 @@ public final class s0 extends s4 implements tc, fk.h {
             class_2338 var6 = new class_2338(var2.x(), var2.y(), var2.z());
             int var7 = (int)Math.floor(this.c$asdouble());
             int var8 = this.m2.getValue().intValue();
-            TreeMap var9 = new TreeMap();
+            TreeMap<java.lang.String, java.lang.Integer> var9 = new TreeMap<>();
             String var10 = null;
 
             for (int var11 = -var7; var11 <= var7; var11++) {
@@ -3650,7 +3650,7 @@ public final class s0 extends s4 implements tc, fk.h {
             this.v.clear();
          }
 
-         HashSet var4 = new HashSet<>(this.gQ);
+         HashSet<java.lang.Long> var4 = new HashSet<>(this.gQ);
          var4.addAll(this.v);
          l1.Type_e var5 = l1.O(new cm(var0 -> -1, false), var2.stands(), var2.walkingFor(), this.m2.getValue().intValue(), var1::Y, var4);
          if (var5 == null) {
@@ -3682,7 +3682,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private List<l1.i> E(s0.Type_j var1, int var2) {
-      ArrayList var3 = new ArrayList();
+      ArrayList<com.blacklistclient.l1.i> var3 = new ArrayList<>();
       class_2339 var4 = new class_2339();
       int var5 = Math.min(this.V + var2, var1.m.length - 1);
 
@@ -3702,7 +3702,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private boolean U(s0.Type_j var1, cm var2, class_2338 var3, double var4) {
-      ArrayList var6 = new ArrayList();
+      ArrayList<com.blacklistclient.l1.i> var6 = new ArrayList<>();
       int var7 = var1.X + this.V;
 
       for (l1.i var9 : this.E(var1, 65)) {
@@ -3713,7 +3713,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
       for (int var12 = var7 + 1; var12 <= var7 + 64; var12++) {
          int var13 = var12;
-         List var10 = this.k(var1, var6.stream().filter(var1x -> var1x.y() == var13).toList());
+         List<com.blacklistclient.l1.i> var10 = this.k(var1, var6.stream().filter(var1x -> var1x.y() == var13).toList());
          if (!var10.isEmpty()) {
             l1.g var11 = l1.O(
                var2,
@@ -3749,7 +3749,7 @@ public final class s0 extends s4 implements tc, fk.h {
       if (var2 != null && this.ke.getValue()) {
          class_2248 var3 = Y(var2);
          class_2338 var4 = this.H$asclass_2338();
-         ArrayList var5 = new ArrayList();
+         ArrayList<net.minecraft.class_2338> var5 = new ArrayList<>();
 
          class_2338 var6;
          for (var6 = var4.method_10074();
@@ -3851,7 +3851,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
          this.kG++;
          class_2338 var4 = this.H$asclass_2338();
-         ArrayList var5 = new ArrayList();
+         ArrayList<com.blacklistclient.l1.i> var5 = new ArrayList<>();
 
          for (l1.i var7 : this.E(var1, 2)) {
             if (this.e(var1, var7)) {
@@ -3859,7 +3859,7 @@ public final class s0 extends s4 implements tc, fk.h {
             }
          }
 
-         HashSet var10 = new HashSet();
+         HashSet<java.lang.Long> var10 = new HashSet<>();
 
          for (class_2338 var8 : this.kj) {
             var10.add(com.blacklistclient.g8.M(var8.method_10263(), 0, var8.method_10260()));
@@ -4200,7 +4200,7 @@ public final class s0 extends s4 implements tc, fk.h {
       }
 
       cm var5 = new cm(var0 -> -1, false);
-      Set var6 = l1.E(var5, var4, this.c$asdouble(), var1.V(), false, (var2x, var3x, var4x, var5x) -> this.R(var2, var3x, var4x, var5x, false), Set.of());
+      Set<java.lang.Long> var6 = l1.E(var5, var4, this.c$asdouble(), var1.V(), false, (var2x, var3x, var4x, var5x) -> this.R(var2, var3x, var4x, var5x, false), Set.of());
       if (var6.isEmpty()) {
          return false;
       }
@@ -4267,7 +4267,7 @@ public final class s0 extends s4 implements tc, fk.h {
             this.v.clear();
          }
 
-         HashSet var5 = new HashSet<>(this.gQ);
+         HashSet<java.lang.Long> var5 = new HashSet<>(this.gQ);
          var5.addAll(this.v);
          l1.Type_e var6 = l1.I(
             new cm(var0 -> -1, false),
@@ -4396,7 +4396,7 @@ public final class s0 extends s4 implements tc, fk.h {
                class_2338 var4 = this.H$asclass_2338();
                l1.i var5 = this.gY.seed();
                double var6 = this.c$asdouble() - 0.3;
-               Set var8 = l1.E(
+               Set<java.lang.Long> var8 = l1.E(
                   new cm(var0 -> -1, false),
                   new l1.i(var3.method_10263(), var3.method_10264(), var3.method_10260(), -1),
                   this.c$asdouble(),
@@ -4537,7 +4537,7 @@ public final class s0 extends s4 implements tc, fk.h {
          if (!this.H(var4)) {
             if (this.LM != s0.Type_a.r) {
                class_2338 var5 = this.H$asclass_2338();
-               Set var6 = l1.E(
+               Set<java.lang.Long> var6 = l1.E(
                   new cm(var0 -> -1, false),
                   new l1.i(var4.method_10263(), var4.method_10264(), var4.method_10260(), -1),
                   this.c$asdouble(),
@@ -4644,7 +4644,7 @@ public final class s0 extends s4 implements tc, fk.h {
             if (!this.H(this.L)) {
                class_2338 var4 = this.H$asclass_2338();
                class_2338 var5 = this.L;
-               Set var6 = l1.E(
+               Set<java.lang.Long> var6 = l1.E(
                   new cm(var0 -> -1, false),
                   new l1.i(var5.method_10263(), var5.method_10264(), var5.method_10260(), -1),
                   this.c$asdouble(),
@@ -4714,7 +4714,7 @@ public final class s0 extends s4 implements tc, fk.h {
       class_2248 var2 = Y(var1 == null ? class_1802.field_8831 : var1);
       this.kY.removeIf(var1x -> !mc.field_1687.method_8320(var1x).method_27852(var2));
       class_2338 var3 = this.H$asclass_2338();
-      ArrayList var4 = new ArrayList<>(this.kY);
+      ArrayList<net.minecraft.class_2338> var4 = new ArrayList<>(this.kY);
       var4.sort(Comparator.<class_2338>comparingInt(var0 -> var0.method_10264()).reversed());
 
       for (class_2338 var6 : var4) {
@@ -5043,7 +5043,7 @@ public final class s0 extends s4 implements tc, fk.h {
       if (mc.field_1765 instanceof class_3965 var1 && var1.method_17783() == class_240.field_1332 && b(mc.field_1687.method_8320(var1.method_17777()))) {
          class_2338 var7 = var1.method_17777();
          s0.s var3 = new s0.s(this.b$asString(), var7.method_10263(), var7.method_10264(), var7.method_10260());
-         List var4 = T(this.O.getValue());
+         List<com.blacklistclient.s0.s> var4 = T(this.O.getValue());
          boolean var5 = var4.remove(var3);
          if (!var5) {
             var4.add(var3);
@@ -5140,7 +5140,7 @@ public final class s0 extends s4 implements tc, fk.h {
       this.L1.i();
       this.Lk = List.of();
       fk.N(this);
-      ArrayList var14 = new ArrayList();
+      ArrayList<java.lang.String> var14 = new ArrayList<>();
 
       for (Entry var16 : this.c.entrySet()) {
          var14.add(var16.getValue() + " " + R$asString((class_1792)var16.getKey()));
@@ -5177,7 +5177,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
    private Set<Long> C(class_2338 var1) {
       cm var2 = new cm(var0 -> -1, false);
-      HashSet var3 = new HashSet();
+      HashSet<java.lang.Long> var3 = new HashSet<>();
       double var4 = (this.c$asdouble() - 0.3) * (this.c$asdouble() - 0.3);
 
       for (int var6 = -4; var6 <= 4; var6++) {
@@ -5217,7 +5217,7 @@ public final class s0 extends s4 implements tc, fk.h {
          } else {
             if (!this.L1.G()) {
                class_2338 var3 = this.H$asclass_2338();
-               Set var4 = this.C(var2);
+               Set<java.lang.Long> var4 = this.C(var2);
                if (var4.isEmpty()) {
                   this.p("no spot to stand at it");
                   return;
@@ -5327,7 +5327,7 @@ public final class s0 extends s4 implements tc, fk.h {
             }
 
             if (this.kF.getValue()) {
-               Map var6 = this.M$asMap();
+               Map<net.minecraft.class_1792, java.lang.Integer> var6 = this.M$asMap();
                class_1792 var7 = this.ke.getValue() ? this.F$asclass_1792() : null;
 
                for (int var8 = var5; var8 < var4.field_7761.size(); var8++) {
@@ -5471,7 +5471,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private List<s0.s> d() {
-      ArrayList var1 = new ArrayList();
+      ArrayList<com.blacklistclient.s0.s> var1 = new ArrayList<>();
       double var2 = this.mw.getValue() * this.mw.getValue();
       String var4 = this.b$asString();
 
@@ -5491,7 +5491,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
       s0.Type_j var1 = this.l;
       if (var1 != null && var1.k) {
-         List var2 = this.d();
+         List<com.blacklistclient.s0.s> var2 = this.d();
          if (var2.isEmpty()) {
             this.x("no material chests are selected within Restock Distance");
          } else {
@@ -5549,7 +5549,7 @@ public final class s0 extends s4 implements tc, fk.h {
                this.v((String)null);
             }
          } else {
-            ArrayList var5 = new ArrayList();
+            ArrayList<com.blacklistclient.s0.s> var5 = new ArrayList<>();
 
             for (s0.s var4 : this.r.keySet()) {
                if (!this.I.contains(var4) && (this.Y.getOrDefault(var4, 0) > 0 || !Collections.disjoint(this.r.get(var4).keySet(), this.D.keySet()))) {
@@ -5669,7 +5669,7 @@ public final class s0 extends s4 implements tc, fk.h {
                }
             }
 
-            HashMap var11 = new HashMap();
+            HashMap<net.minecraft.class_1792, java.lang.Integer> var11 = new HashMap<>();
             int var12 = 0;
 
             for (int var13 = 0; var13 < var4; var13++) {
@@ -5740,13 +5740,13 @@ public final class s0 extends s4 implements tc, fk.h {
       if (var2 == 0) {
          this.x("none of the selected chests could be opened");
       } else {
-         LinkedHashMap var10 = new LinkedHashMap<>(this.C(var1));
+         LinkedHashMap<net.minecraft.class_1792, java.lang.Integer> var10 = new LinkedHashMap<>(this.C(var1));
          class_1792 var11 = this.ke.getValue() ? this.F$asclass_1792() : null;
          if (var11 != null) {
             var10.merge(var11, 32, Integer::sum);
          }
 
-         HashMap var5 = new HashMap();
+         HashMap<net.minecraft.class_1792, java.lang.Integer> var5 = new HashMap<>();
 
          for (Map var7 : this.r.values()) {
             var7.forEach((var1x, var2x) -> var5.merge(var1x, var2x, Integer::sum));
@@ -5789,7 +5789,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    static Map<class_1792, Integer> J(Map<class_1792, Integer> var0, Map<class_1792, Integer> var1) {
-      LinkedHashMap var2 = new LinkedHashMap();
+      LinkedHashMap<net.minecraft.class_1792, java.lang.Integer> var2 = new LinkedHashMap<>();
 
       for (Entry var4 : var0.entrySet()) {
          int var5 = (Integer)var4.getValue() - var1.getOrDefault(var4.getKey(), 0);
@@ -5922,7 +5922,7 @@ public final class s0 extends s4 implements tc, fk.h {
       }
 
       if (!this.D.isEmpty()) {
-         ArrayList var7 = new ArrayList();
+         ArrayList<java.lang.String> var7 = new ArrayList<>();
 
          for (Entry var6 : this.D.entrySet()) {
             var7.add(var6.getValue() + " " + R$asString((class_1792)var6.getKey()));
@@ -5979,12 +5979,12 @@ public final class s0 extends s4 implements tc, fk.h {
       this.LI = null;
       if (var1 != null && !this.m.getValue().isBlank()) {
          try {
-            List var2 = com.blacklistclient.g3.x(this.G$asPath());
+            List<int[]> var2 = com.blacklistclient.g3.x(this.G$asPath());
             if (var2.isEmpty()) {
                return;
             }
 
-            ArrayList var3 = new ArrayList();
+            ArrayList<java.lang.Integer> var3 = new ArrayList<>();
 
             for (int[] var5 : var2) {
                int var6 = var1.M(var5[0], var5[1], var5[2]);
@@ -6085,7 +6085,7 @@ public final class s0 extends s4 implements tc, fk.h {
       s0.Type_j var1 = this.l;
       this.Ld = false;
       if (var1 != null && !this.u.isEmpty()) {
-         ArrayList var2 = new ArrayList();
+         ArrayList<int[]> var2 = new ArrayList<>();
 
          for (int var4 : this.u) {
             var2.add(new int[]{var1.Z.s(var4), var1.Z.r(var4), var1.Z.F(var4)});
@@ -6481,8 +6481,8 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private void N(s0.Type_j var1) {
-      TreeMap var2 = new TreeMap();
-      TreeMap var3 = new TreeMap();
+      TreeMap<java.lang.Integer, java.lang.Integer> var2 = new TreeMap<>();
+      TreeMap<java.lang.String, java.lang.Integer> var3 = new TreeMap<>();
       class_2339 var4 = new class_2339();
       int var5 = 0;
       int var6 = 0;
@@ -6540,7 +6540,7 @@ public final class s0 extends s4 implements tc, fk.h {
          this.kE
       );
       String var4 = sh.w(System.currentTimeMillis() - this.d);
-      TreeMap var5 = new TreeMap();
+      TreeMap<java.lang.String, java.lang.Integer> var5 = new TreeMap<>();
 
       for (String var7 : this.kW.values()) {
          var5.merge(var7, 1, Integer::sum);
@@ -6581,7 +6581,7 @@ public final class s0 extends s4 implements tc, fk.h {
       }
 
       if (!var5.isEmpty()) {
-         ArrayList var11 = new ArrayList();
+         ArrayList<java.lang.String> var11 = new ArrayList<>();
 
          for (Entry var9 : var5.entrySet()) {
             var11.add(var9.getValue() + " " + (String)var9.getKey());
@@ -6855,7 +6855,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private void A() {
-      List var1 = T(this.O.getValue());
+      List<com.blacklistclient.s0.s> var1 = T(this.O.getValue());
       if (!var1.isEmpty()) {
          try {
             String var2 = this.b$asString();
@@ -7049,7 +7049,7 @@ public final class s0 extends s4 implements tc, fk.h {
       boolean Y(int var1, int var2, int var3) {
          if (var1 >= this.S && var1 <= this.E && var2 >= this.X && var2 <= this.D && var3 >= this.N && var3 <= this.M) {
             if (this.f == null) {
-               HashMap var4 = new HashMap(Math.max(16, this.n * 2));
+               HashMap<java.lang.Long, java.lang.Integer> var4 = new HashMap<>(Math.max(16, this.n * 2));
 
                for (int var5 = 0; var5 < this.n; var5++) {
                   var4.put(this.G[var5], var5);
@@ -7075,7 +7075,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
       int M(int var1, int var2, int var3) {
          if (this.z == null) {
-            HashMap var4 = new HashMap(Math.max(16, this.n * 2));
+            HashMap<java.lang.Long, java.lang.Integer> var4 = new HashMap<>(Math.max(16, this.n * 2));
 
             for (int var5 = 0; var5 < this.n; var5++) {
                var4.put(com.blacklistclient.g8.M(this.Z.s(var5), this.Z.r(var5), this.Z.F(var5)), var5);

@@ -249,7 +249,7 @@ public final class qr extends q7 {
    private void L(class_310 var1) {
       if (this.zK && this.z9 == null && var1 != null && var1.field_1724 != null) {
          class_1799[] var2 = Z(var1);
-         Map var3 = n(var2);
+         Map<java.lang.Integer, java.lang.Integer> var3 = n(var2);
          int var4 = -1;
          int var5 = -1;
 
@@ -389,7 +389,7 @@ public final class qr extends q7 {
                }
 
                if (this.z9 == null && !this.zK && this.zV > 0 && this.z3 != null) {
-                  Map var2 = W(var1);
+                  Map<java.lang.Integer, java.lang.Integer> var2 = W(var1);
                   int var3 = 0;
 
                   for (Entry var5 : var2.entrySet()) {
@@ -1211,7 +1211,7 @@ public final class qr extends q7 {
 
    private int T() {
       if (this.zV >= 1 && this.z6 != qr.z.u) {
-         ArrayList var1 = new ArrayList();
+         ArrayList<java.lang.Integer> var1 = new ArrayList<>();
 
          for (int var2 = 1; var2 <= 9; var2++) {
             int var3 = this.z6 == qr.z.a ? (var2 > this.zV ? 1 : 0) : (var2 < this.zV ? 1 : 0);
@@ -1313,7 +1313,7 @@ public final class qr extends q7 {
    }
 
    private static Map<Integer, Integer> n(class_1799[] var0) {
-      HashMap var1 = new HashMap();
+      HashMap<java.lang.Integer, java.lang.Integer> var1 = new HashMap<>();
 
       for (class_1799 var5 : var0) {
          if (D(var5) >= 0) {
@@ -1325,7 +1325,7 @@ public final class qr extends q7 {
    }
 
    private static Map<Integer, Integer> W(class_310 var0) {
-      Map var1 = n(Z(var0));
+      Map<java.lang.Integer, java.lang.Integer> var1 = n(Z(var0));
       class_1799 var2 = var0.field_1724.field_7512.method_34255();
       if (D(var2) >= 0) {
          var1.merge(D(var2), var2.method_7947(), Integer::sum);

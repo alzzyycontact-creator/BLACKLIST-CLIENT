@@ -56,7 +56,7 @@ public final class as extends class_437 implements tp {
       int var8 = (this.field_22790 - var6) / 2;
       var1.method_25294(var7, var8, var7 + var5, var8 + var6, -804253672);
       var1.method_25303(this.field_22793, "Casino log   Scroll to move, C clears, Esc closes", var7 + 8, var8 + 6, -1513232);
-      List var9 = yq.q();
+      List<java.lang.String> var9 = yq.q();
       int var10 = Math.max(1, (var6 - 28) / 11);
       int var11 = Math.max(0, var9.size() - this.A);
       int var12 = Math.max(0, var11 - var10);

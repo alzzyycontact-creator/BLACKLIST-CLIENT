@@ -65,7 +65,7 @@ public class TracersModule extends Module {
    }
 
    public List<lb<?>> O() {
-      ArrayList var1 = new ArrayList<>(List.of(this.U));
+      ArrayList<com.blacklistclient.module.lo> var1 = new ArrayList<>(List.of(this.U));
       var1.addAll(this.d.v());
       var1.addAll(this.d.P());
       return List.copyOf(var1);

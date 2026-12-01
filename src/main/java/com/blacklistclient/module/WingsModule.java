@@ -133,9 +133,9 @@ public final class WingsModule extends Module {
             }
 
             MCFriendModule var2 = BlackListClient.b().G().b(MCFriendModule.class);
-            ArrayList var3 = new ArrayList();
-            ArrayList var4 = new ArrayList();
-            Set var5 = Collections.newSetFromMap(new IdentityHashMap());
+            ArrayList<com.blacklistclient.module.WingsModule.Type_o> var3 = new ArrayList<>();
+            ArrayList<com.blacklistclient.module.WingsModule.u> var4 = new ArrayList<>();
+            Set<net.minecraft.class_742> var5 = Collections.newSetFromMap(new IdentityHashMap());
             int var6 = 0;
             float var7 = this.x.getValue().floatValue();
             boolean var8 = this.j();

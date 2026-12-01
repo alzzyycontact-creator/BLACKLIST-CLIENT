@@ -86,11 +86,11 @@ public final class y4 {
    public static y4.l L(String var0, boolean var1) {
       class_310 var2 = class_310.method_1551();
       HUDModule var3 = HUDModule.y();
-      ArrayList var4 = new ArrayList();
+      ArrayList<com.blacklistclient.y4.z> var4 = new ArrayList<>();
       switch (var0) {
          case "cooldowns":
             if (var2.field_1724 != null) {
-               HashSet var11 = new HashSet();
+               HashSet<net.minecraft.class_2960> var11 = new HashSet<>();
                class_1796 var12 = var2.field_1724.method_7357();
 
                for (int var9 = 0; var9 < var2.field_1724.method_31548().method_5439(); var9++) {

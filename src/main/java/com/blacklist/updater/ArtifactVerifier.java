@@ -118,7 +118,7 @@ public final class ArtifactVerifier {
    private static ArtifactVerifier.Archive inspect(Path var0, UpdateManifest.Release var1) throws IOException {
       BasicFileAttributes var2 = attributes(var0);
       if (var2.size() > 0L && var2.size() <= 134217728L && (var1 == null || var2.size() == var1.size())) {
-         LinkedHashMap var3 = new LinkedHashMap();
+         LinkedHashMap<java.lang.String, com.blacklist.updater.ArtifactVerifier.Central> var3 = new LinkedHashMap<>();
          long var4 = 0L;
 
          try (ZipFile var6 = new ZipFile(var0.toFile(), StandardCharsets.UTF_8)) {
@@ -151,8 +151,8 @@ public final class ArtifactVerifier {
 
          byte[] var39 = null;
          byte[] var40 = null;
-         HashMap var41 = new HashMap();
-         LinkedHashMap var9 = new LinkedHashMap();
+         HashMap<java.lang.String, byte[]> var41 = new HashMap<>();
+         LinkedHashMap<java.lang.String, byte[]> var9 = new LinkedHashMap<>();
          ModInventory.Budget var10 = new ModInventory.Budget();
          var10.entries = var3.size();
          var10.archives = 1;
@@ -195,7 +195,7 @@ public final class ArtifactVerifier {
                }
             };
             DigestInputStream var15 = new DigestInputStream(var14, var12);
-            HashSet var16 = new HashSet();
+            HashSet<java.lang.String> var16 = new HashSet<>();
             long var17 = 0L;
             byte[] var19 = new byte[65536];
             ZipInputStream var20 = new ZipInputStream(var15, StandardCharsets.UTF_8);
@@ -398,7 +398,7 @@ public final class ArtifactVerifier {
             case "fabricloader" -> var2.loaderVersion();
             default -> null;
          };
-         ArrayList var15 = new ArrayList();
+         ArrayList<java.lang.String> var15 = new ArrayList<>();
          JsonElement var16 = var4.get(var6);
          if (var16.isJsonPrimitive() && var16.getAsJsonPrimitive().isString()) {
             var15.add(var16.getAsString());

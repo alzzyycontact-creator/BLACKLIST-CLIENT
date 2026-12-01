@@ -171,7 +171,7 @@ public final class PetsModule extends Module {
    private void C() {
       PetsModule.Type_o var1 = this.E;
       long var2 = this.U;
-      List var4 = List.copyOf(this.d);
+      List<com.blacklistclient.PetsModule.Type_o> var4 = List.copyOf(this.d);
       this.E = null;
       this.d.clear();
       wt var5 = wt.T();

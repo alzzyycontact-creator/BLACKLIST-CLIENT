@@ -88,7 +88,7 @@ public final class wi {
          if (!var0) {
             q8.G("StreamProof", "Scene-altering visuals resume");
          } else {
-            ArrayList var1 = new ArrayList();
+            ArrayList<java.lang.String> var1 = new ArrayList<>();
 
             for (Module var3 : BlackListClient.b().G().M()) {
                if (var3.isEnabled() && StreamProofModule.w.contains(var3.getClass())) {
@@ -301,7 +301,7 @@ public final class wi {
    }
 
    public static class_276 p(class_276 var0) {
-      return r ? com.blacklistclient.w.k(D) : var0;
+      return r ? w.k(D) : var0;
    }
 
    public static void h() {

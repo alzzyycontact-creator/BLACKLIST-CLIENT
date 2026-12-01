@@ -79,12 +79,12 @@ public final class yh {
    }
 
    public boolean m(class_2338 var1) {
-      Set var2 = this.R.get(this.E());
+      Set<java.lang.String> var2 = this.R.get(this.E());
       return var1 != null && var2 != null && var2.contains(this.c(var1));
    }
 
    public int g() {
-      Set var1 = this.R.get(this.E());
+      Set<java.lang.String> var1 = this.R.get(this.E());
       return var1 == null ? 0 : var1.size();
    }
 
@@ -157,7 +157,7 @@ public final class yh {
                   if (var15 != null && var15.isJsonPrimitive() && var15.getAsJsonPrimitive().isString()) {
                      this.R.put(var14, new LinkedHashSet<>(List.of("minecraft:overworld;" + var15.getAsString())));
                   } else if (var15 != null && var15.isJsonArray()) {
-                     LinkedHashSet var8 = new LinkedHashSet();
+                     LinkedHashSet<java.lang.String> var8 = new LinkedHashSet<>();
 
                      for (JsonElement var10 : var15.getAsJsonArray()) {
                         if (var10.isJsonPrimitive() && var10.getAsJsonPrimitive().isString()) {

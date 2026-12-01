@@ -158,7 +158,7 @@ public final class bv {
       }
 
       if (var4 > 0) {
-         ArrayList var15 = new ArrayList();
+         ArrayList<net.minecraft.class_3965> var15 = new ArrayList<>();
 
          for (class_243 var8 : K(var1)) {
             class_3965 var17 = J(var1, var8, var2);
@@ -174,7 +174,7 @@ public final class bv {
          class_243 var6 = var5.field_1724.method_33571();
          double var7 = Math.min(var2, var5.field_1724.method_55754());
          class_265 var9 = var5.field_1687.method_8320(var1).method_26218(var5.field_1687, var1);
-         ArrayList var10 = new ArrayList();
+         ArrayList<net.minecraft.class_243> var10 = new ArrayList<>();
          if (!var9.method_1110()) {
             var10.add(var9.method_1107().method_1005().method_1031(var1.method_10263(), var1.method_10264(), var1.method_10260()));
          }
@@ -213,7 +213,7 @@ public final class bv {
          return null;
       }
 
-      List var7 = f(var4.field_1724.method_33571(), var1, var5);
+      List<com.blacklistclient.bv.s> var7 = f(var4.field_1724.method_33571(), var1, var5);
       if (var0 != null) {
          EnumMap var8 = new EnumMap(class_2350.class);
          var7.removeIf(var3 -> !var8.computeIfAbsent(var3.hit().method_17780(), var2xx -> var0.aimFaceAllowed(var1, var2xx)));
@@ -266,14 +266,14 @@ public final class bv {
 
    private static List<bv.s> f(class_243 var0, class_2338 var1, double var2) {
       class_310 var4 = class_310.method_1551();
-      ArrayList var5 = new ArrayList();
+      ArrayList<com.blacklistclient.bv.s> var5 = new ArrayList<>();
       class_243 var6 = class_243.method_24953(var1);
 
       for (class_2350 var10 : class_2350.values()) {
          class_243 var11 = class_243.method_24954(var10.method_62675());
          class_243 var12 = var6.method_1019(var11.method_1021(0.499));
          if (!(var0.method_1020(var12).method_1026(var11) <= 0.0)) {
-            ArrayList var13 = new ArrayList(9);
+            ArrayList<com.blacklistclient.bv.s> var13 = new ArrayList<>(9);
             int var14 = 0;
 
             for (double var18 : new double[]{0.0, -0.3, 0.3}) {
@@ -313,7 +313,7 @@ public final class bv {
    private static List<class_243> K(class_2338 var0) {
       class_310 var1 = class_310.method_1551();
       class_265 var2 = var1.field_1687.method_8320(var0).method_26218(var1.field_1687, var0);
-      ArrayList var3 = new ArrayList();
+      ArrayList<net.minecraft.class_243> var3 = new ArrayList<>();
       if (!var2.method_1110()) {
          var3.add(var2.method_1107().method_1005().method_1031(var0.method_10263(), var0.method_10264(), var0.method_10260()));
       }

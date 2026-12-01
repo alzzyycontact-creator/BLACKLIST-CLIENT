@@ -454,11 +454,11 @@ public final class uo {
             int var14 = var13 >= m.length ? 1 : 0;
             class_2350 var15 = m[var13 % m.length];
             class_2338 var16 = var14 != 0 ? var3 : var3.method_10093(var15);
-            if ((var14 != 0 ? var12 != 1 : O(var1.method_73183().method_8320(var16)) == (var12 == 1 ? 1 : 0))
+            if ((var14 != 0 ? var12 != 1 : ((O(var1.method_73183().method_8320(var16))) ? 1 : 0) == (var12 == 1 ? 1 : 0))
                && (var14 != 0 ? !var10.method_26218(var1.method_73183(), var3).method_1110() && !var10.method_31709() : t(var1, var16))) {
                class_2350 var17 = var14 != 0 ? var15 : var15.method_10153();
                class_243 var18 = new class_243(var17.method_10148(), var17.method_10164(), var17.method_10165());
-               List var19 = fk.n(var16, var17);
+               List<net.minecraft.class_243> var19 = fk.n(var16, var17);
 
                for (int var20 = 0; var20 < var19.size(); var20++) {
                   class_243 var21 = (class_243)var19.get(var20);

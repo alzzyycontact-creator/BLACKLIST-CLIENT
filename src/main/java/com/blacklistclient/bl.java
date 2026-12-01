@@ -123,7 +123,7 @@ public final class bl {
                   }
 
                   var18[var22 * 3 + var16] = var17;
-                  var15 |= var9[var17];
+                  var15 |= var9[var17] ? 1 : 0;
                }
 
                if (var15 != 0) {

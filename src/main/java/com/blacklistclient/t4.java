@@ -70,7 +70,7 @@ public final class t4 {
 
    public static List<JsonObject> J(JsonObject var0, boolean var1) {
       if (var0.has("items") && var0.get("items").isJsonArray() && var0.getAsJsonArray("items").size() <= 100) {
-         ArrayList var2 = new ArrayList();
+         ArrayList<com.google.gson.JsonObject> var2 = new ArrayList<>();
 
          for (JsonElement var4 : var0.getAsJsonArray("items")) {
             JsonObject var5 = h.Z(var4);
@@ -120,7 +120,7 @@ public final class t4 {
             }
          }
 
-         ArrayList var8 = new ArrayList();
+         ArrayList<java.lang.String> var8 = new ArrayList<>();
          var8.add("BlackList " + var1 + " — " + h.f(var0, "title", 120));
          var8.add(
             h.f(var0, "releaseDate", 10)
@@ -154,7 +154,7 @@ public final class t4 {
          String var1 = h.v(var0.get("state"), "Operational", "Degraded", "Unavailable");
          if (var0.has("services") && var0.get("services").isJsonArray() && var0.getAsJsonArray("services").size() <= 20) {
             byte var2 = 0;
-            ArrayList var3 = new ArrayList();
+            ArrayList<java.lang.String> var3 = new ArrayList<>();
 
             for (JsonElement var5 : var0.getAsJsonArray("services")) {
                JsonObject var6 = h.Z(var5);

@@ -25,7 +25,7 @@ public final class ie {
    public static void R() {
       if (!p.isEmpty()) {
          long var0 = System.currentTimeMillis();
-         ArrayList var2 = new ArrayList();
+         ArrayList<com.blacklistclient.ie.t> var2 = new ArrayList<>();
          p.removeIf(var3 -> {
             if (var3.at <= var0) {
                var2.add(var3);

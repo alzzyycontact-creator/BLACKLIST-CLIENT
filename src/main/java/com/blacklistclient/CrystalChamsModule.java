@@ -125,7 +125,7 @@ public final class CrystalChamsModule extends Module {
       if (this.isEnabled()) {
          this.c = null;
          if (this.O() && this.isInGame()) {
-            ArrayList var2 = new ArrayList();
+            ArrayList<com.blacklistclient.CrystalChamsModule.d> var2 = new ArrayList<>();
 
             for (class_1297 var4 : getMc().field_1687.method_18112()) {
                if (var4 instanceof class_1511 var5 && !(var4.method_5858(getMc().field_1724) > 9216.0)) {

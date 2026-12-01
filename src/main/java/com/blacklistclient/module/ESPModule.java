@@ -134,7 +134,7 @@ public class ESPModule extends Module {
             this.T.clear();
             this.K = true;
          } else {
-            HashSet var16 = new HashSet();
+            HashSet<java.lang.Integer> var16 = new HashSet<>();
 
             for (class_1297 var3 : mc.field_1687.method_18112()) {
                if (var3 != mc.field_1724 && var3 instanceof class_1657 var4 && var4.method_5805()) {
@@ -233,7 +233,7 @@ public class ESPModule extends Module {
             byte var9 = 0;
             float var10 = Y(this.P.F(), var7);
             float var11 = Y(0.5F, var7);
-            List var12 = l2.Q(mc.field_1687.method_18112(), mc.field_1724, this.V.getValue(), this.a.getValue().intValue(), this::m);
+            List<net.minecraft.class_1297> var12 = l2.Q(mc.field_1687.method_18112(), mc.field_1724, this.V.getValue(), this.a.getValue().intValue(), this::m);
 
             for (int var13 = var12.size() - 1; var13 >= 0; var13--) {
                class_1297 var14 = (class_1297)var12.get(var13);
@@ -406,7 +406,7 @@ public class ESPModule extends Module {
          {var35, N(var35, var19, var13 * 0.375, var25)}
       };
       class_243 var37 = var4.method_71156();
-      ArrayList var38 = new ArrayList(var36.length);
+      ArrayList<com.blacklistclient.eg.m> var38 = new ArrayList<>(var36.length);
 
       for (class_243[] var42 : var36) {
          eg.m var43 = eg.b(var42[0], var42[1], var37, var5, var6, var7, var8);

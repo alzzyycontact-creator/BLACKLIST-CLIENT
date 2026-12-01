@@ -174,7 +174,7 @@ public final class AutoSellModule extends Module {
    }
 
    public void A(boolean var1, Collection<String> var2) {
-      List var3 = i8.O(var2);
+      List<java.lang.String> var3 = i8.O(var2);
       List var4 = var1 ? this.d : this.I;
       if (!this.j().error().isEmpty()) {
          this.h.setValue(i8.u.getFirst());
@@ -207,7 +207,7 @@ public final class AutoSellModule extends Module {
 
    public void B(boolean var1) {
       if (this.isInGame() && !mc.field_1724.method_6047().method_7960()) {
-         LinkedHashSet var2 = new LinkedHashSet<>(this.L(var1));
+         LinkedHashSet<java.lang.String> var2 = new LinkedHashSet<>(this.L(var1));
          var2.add(n(mc.field_1724.method_6047()));
          this.A(var1, var2);
          this.T();
@@ -408,7 +408,7 @@ public final class AutoSellModule extends Module {
                               return;
                            }
 
-                           Map var3 = this.V(var2);
+                           Map<com.blacklistclient.ii.w, java.lang.Integer> var3 = this.V(var2);
                            if (ii.f(this.G, var2.method_37421(), var3, this.U, this.l$asMap())) {
                               if (!this.t(var2)) {
                                  this.U("Sell response changed the menu controls; inspect this server layout before restarting.");
@@ -666,7 +666,7 @@ public final class AutoSellModule extends Module {
          return List.of();
       }
 
-      ArrayList var2 = new ArrayList();
+      ArrayList<java.lang.String> var2 = new ArrayList<>();
 
       for (class_2561 var4 : var1.comp_2400()) {
          var2.add(var4.getString());

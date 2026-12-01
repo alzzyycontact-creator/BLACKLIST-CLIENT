@@ -171,7 +171,7 @@ public final class is {
                Q(var0, var2);
             }
 
-            List var3 = var2.prop.H.parts();
+            List<com.blacklistclient.yg.j> var3 = var2.prop.H.parts();
             var0.p(var2.prop.f, var2.bodyOrigin, var2.bodyRotation, var2.scale, ((yg.j)var3.get(0)).vertices(), var2.prop.y[0]);
             var0.p(var2.prop.f, var2.ground, var2.carRotation, var2.scale, ((yg.j)var3.get(1)).vertices(), var2.prop.y[1]);
             c5.V("Emote prop triangles", var2.prop.H.triangles());

@@ -29,7 +29,7 @@ public final class ho {
    public static final float F = 2.0F;
 
    private static List<ho.Type_d> b() {
-      ArrayList var0 = new ArrayList<>(
+      ArrayList<com.blacklistclient.ho.Type_d> var0 = new ArrayList<>(
          List.of(
             new ho.Type_d(0.0F, 0.0F, 0.0F),
             new ho.Type_d(0.21F, 0.29F, -0.015F),
@@ -129,7 +129,7 @@ public final class ho {
    }
 
    public static ho.x M(float var0, float var1, float var2, float var3) {
-      ArrayList var4 = new ArrayList<>(X);
+      ArrayList<com.blacklistclient.ho.Type_d> var4 = new ArrayList<>(X);
       ho.Type_d var5 = (ho.Type_d)var4.get(2);
       float var6 = var0 * 0.12F;
       float var7 = 0.075F + 0.018F * (float)Math.sin(var6 - 0.7F);
@@ -210,7 +210,7 @@ public final class ho {
    }
 
    public static void B(gq var0, ho.o var1, ho.t var2) {
-      List var3 = var1.points;
+      List<net.minecraft.class_243> var3 = var1.points;
       if (var2 != ho.t.w) {
          var0.blend(ti.Blend.l);
          double var9 = (var2 == ho.t.b ? 0.047 : 0.008) * var1.size;
@@ -251,7 +251,7 @@ public final class ho {
    public static void X(f1 var0, ho.o var1) {
       if (v(var1)) {
          var0.blend(ti.Blend.l);
-         List var2 = var1.points;
+         List<net.minecraft.class_243> var2 = var1.points;
 
          for (int var3 = 0; var3 < X.size(); var3++) {
             var0.ribbon(
@@ -308,7 +308,7 @@ public final class ho {
    }
 
    static {
-      ArrayList var0 = new ArrayList();
+      ArrayList<com.blacklistclient.ho.e> var0 = new ArrayList<>();
 
       for (int var1 = 0; var1 < 12; var1++) {
          var0.add(new ho.e(2, 16 + var1, 17 + var1, 2));

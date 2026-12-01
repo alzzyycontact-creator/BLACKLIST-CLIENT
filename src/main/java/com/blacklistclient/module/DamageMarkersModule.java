@@ -169,7 +169,7 @@ public final class DamageMarkersModule extends Module {
 
                int var8 = var5 == this.getPlayer() ? this.a.getValue() : (var7 == this.getPlayer() ? 1 : 0);
                if (var5 != this.getPlayer() && this.W.getValue()) {
-                  var8 |= this.Y((class_1297)var7);
+                  var8 |= this.Y((class_1297)var7) ? 1 : 0;
                   if (var8 == 0) {
                      for (class_1309 var10 : this.P.keySet()) {
                         if (var5.method_5858(var10) <= 16.0) {
@@ -210,7 +210,7 @@ public final class DamageMarkersModule extends Module {
                this.V = new im();
             }
 
-            ArrayList var2 = new ArrayList();
+            ArrayList<com.blacklistclient.im.u> var2 = new ArrayList<>();
             double var3 = qo.x();
             Vector3f var5 = new Vector3f(0.0F, 0.0F, -1.0F).rotate(var1.field_63081);
             double var6 = Math.max(0.01, Math.abs(b9.v().m11()));

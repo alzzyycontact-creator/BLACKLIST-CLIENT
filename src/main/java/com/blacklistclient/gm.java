@@ -242,7 +242,7 @@ public final class gm {
                   ge.l(var0, var4.method_23760().method_23761(), var6.radius(), var6.height(), var6.offset(), var6.top(), var6.rim(), var6.outline());
                }
             } else {
-               List var7 = q4.Z(var6.accessory());
+               List<com.blacklistclient.q4.y> var7 = q4.Z(var6.accessory());
                int var8 = !var7.isEmpty() && ij.G("Menu") ? 1 : 0;
                q4.L(
                   var0, var4.method_23760().method_23761(), var6.accessory(), var6.radius(), (var6.top() >>> 24) / 255.0, ((var8) != 0), 1.0, var3.age() / 20.0
@@ -372,7 +372,7 @@ public final class gm {
 
       List<Vector3f> V() {
          this.r();
-         ArrayList var1 = new ArrayList();
+         ArrayList<org.joml.Vector3f> var1 = new ArrayList<>();
 
          for (gm.k.u var3 : this.f) {
             for (int var4 = 0; var4 < var3.colors.length; var4++) {

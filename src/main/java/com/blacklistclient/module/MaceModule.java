@@ -603,7 +603,7 @@ public final class MaceModule extends Module {
             var1.field_1761.method_2918(var2, var3);
             w6.M(var2, class_1268.field_5808);
             bn.f(var3);
-            if (var7 && this.X.m(var2, var6)) {
+            if (var7 != 0 && this.X.m(var2, var6)) {
                var1.field_1761.method_2918(var2, var3);
                w6.M(var2, class_1268.field_5808);
             }

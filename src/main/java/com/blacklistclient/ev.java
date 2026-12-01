@@ -182,7 +182,7 @@ public final class ev implements AutoCloseable {
       }
 
       if (var1.has("plainLyrics") && !var1.get("plainLyrics").isJsonNull()) {
-         List var3 = var1.get("plainLyrics")
+         List<java.lang.String> var3 = var1.get("plainLyrics")
             .getAsString()
             .lines()
             .map(String::strip)

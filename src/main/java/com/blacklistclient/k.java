@@ -195,7 +195,7 @@ public final class k {
          && B == var0.method_22683().method_4486()
          && V == var0.method_22683().method_4502()
          && !var0.field_1690.field_1842) {
-         ArrayList var1 = new ArrayList();
+         ArrayList<com.blacklistclient.k.Type_i> var1 = new ArrayList<>();
          Q.forEach((var1x, var2) -> {
             if (B(var1x)) {
                for (cv.z var4 : var2) {
@@ -300,7 +300,7 @@ public final class k {
    }
 
    private static List<com.blacklistclient.k.Type_l> N(List<com.blacklistclient.k.Type_l> var0) {
-      ArrayList var1 = new ArrayList(var0);
+      ArrayList<com.blacklistclient.k.Type_l> var1 = new ArrayList<>(var0);
 
       for (com.blacklistclient.k.Type_c var3 : S) {
          var1.add(new com.blacklistclient.k.Type_l(var3.A, 196, 80, 0.5, 0.1));
@@ -446,9 +446,9 @@ public final class k {
       if (var0.field_1687 == null || var0.field_1724 == null || var1 == null || !var1.isOperational()) {
          g.H();
       } else if (!var0.method_1493() && var0.field_1687.method_54719().method_54751()) {
-         com.blacklistclient.g.n(var0.field_1687, var0.field_1724, var0.field_1724.method_23317(), var0.field_1724.method_23321(), var0.field_1687.method_54719().method_54748());
+         g.n(var0.field_1687, var0.field_1724, var0.field_1724.method_23317(), var0.field_1724.method_23321(), var0.field_1687.method_54719().method_54748());
       } else {
-         com.blacklistclient.g.e();
+         g.e();
       }
    }
 
@@ -495,7 +495,7 @@ public final class k {
    private static void N(class_332 var0, boolean var1, com.blacklistclient.k.Type_l var2, boolean var3) {
       class_310 var4 = class_310.method_1551();
       if (var4.field_1724 != null || var1) {
-         ArrayList var5 = var1 ? new ArrayList() : null;
+         ArrayList<com.blacklistclient.k.Type_i> var5 = var1 ? new ArrayList() : null;
          if (var1) {
             z = List.of();
          }
@@ -505,12 +505,12 @@ public final class k {
          int var9 = var4.method_22683().method_4486();
          int var10 = var4.method_22683().method_4502();
          int var11 = !var1 && k() ? 1 : 0;
-         if (!var1 && var11 != v) {
+         if (!var1 && var11 != ((v) ? 1 : 0)) {
             v = ((var11) != 0);
             q8.v("HUD", var11 != 0 ? "Chat open; enabled overlays without content show samples" : "Chat closed; overlay samples removed");
          }
 
-         List var12 = A.b(ChooseASkyEffectAndAdjustItsAppearanceModule.C(BlackListClient.b().G().Y(), BlackListClient.b().e().F()), var4.field_1772, uw.E(), t_.g, w5::I);
+         List<com.blacklistclient.up.d> var12 = A.b(ChooseASkyEffectAndAdjustItsAppearanceModule.C(BlackListClient.b().G().Y(), BlackListClient.b().e().F()), var4.field_1772, uw.E(), t_.g, w5::I);
          int var13 = (var1 || var11 != 0) && var12.isEmpty() ? 1 : 0;
          if (var13 != 0) {
             var12 = List.of(new up.d("Sprint", w5.I("Sprint")), new up.d("Fullbright", w5.I("Fullbright")));
@@ -531,7 +531,7 @@ public final class k {
          }
 
          var14.B = Math.max(0.1, Math.min(4.0, Math.min((var9 - 16.0) / var14.L, (var10 - 16.0) / var14.F)));
-         ArrayList var21 = new ArrayList();
+         ArrayList<net.minecraft.class_1799> var21 = new ArrayList<>();
          if (var4.field_1724 != null && var8 != null) {
             for (class_1304 var25 : y) {
                if (var25 != class_1304.field_6173 && var25 != class_1304.field_6171 || var8.Y.getValue()) {
@@ -593,7 +593,7 @@ public final class k {
          var32.L = ur.U(ur.f(var28, var29, var27, var30), var31, var36);
          var32.F = ur.r(var36);
          int var40 = var11 == 0 || wc.X() != null || p != null && !(h.u() < 0.01) ? 0 : 1;
-         HashMap var41 = new HashMap();
+         HashMap<java.lang.String, com.blacklistclient.y4.l> var41 = new HashMap<>();
 
          for (String var43 : List.of("cooldowns", "staffs", "inventory")) {
             y4.l var44 = y4.L(var43, var1);
@@ -1236,7 +1236,7 @@ public final class k {
       int var7 = var2;
 
       for (int var8 = 0; var8 < 2; var8++) {
-         int var9 = var4 == (var8 == 0 ? 1 : 0) ? 1 : 0;
+         int var9 = ((var4) ? 1 : 0) == (var8 == 0 ? 1 : 0) ? 1 : 0;
          int var10 = var9 != 0 ? 4 : 0;
          int var11 = var9 != 0 ? 6 : 4;
 

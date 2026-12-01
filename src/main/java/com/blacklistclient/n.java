@@ -167,19 +167,19 @@ public final class n {
    }
 
    public Map<String, Integer> S() {
-      HashMap var1 = new HashMap();
+      HashMap<java.lang.String, java.lang.Integer> var1 = new HashMap<>();
 
       for (int var5 : this.l) {
          var1.merge(s(this.R.get(var5)), 1, Integer::sum);
       }
 
-      ArrayList var6 = new ArrayList(var1.entrySet());
+      ArrayList<java.util.Map.Entry> var6 = new ArrayList<>(var1.entrySet());
       var6.sort(
          (var0, var1x) -> ((Integer)var0.getValue()).equals(var1x.getValue())
             ? ((String)var0.getKey()).compareTo((String)var1x.getKey())
             : (Integer)var1x.getValue() - (Integer)var0.getValue()
       );
-      LinkedHashMap var7 = new LinkedHashMap();
+      LinkedHashMap<java.lang.String, java.lang.Integer> var7 = new LinkedHashMap<>();
 
       for (Entry var9 : var6) {
          var7.put((String)var9.getKey(), (Integer)var9.getValue());
@@ -198,7 +198,7 @@ public final class n {
    }
 
    public static Map<String, String> F(String var0) {
-      TreeMap var1 = new TreeMap();
+      TreeMap<java.lang.String, java.lang.String> var1 = new TreeMap<>();
       int var2 = var0.indexOf(91);
       int var3 = var0.lastIndexOf(93);
       if (var2 >= 0 && var3 >= var2) {
@@ -287,7 +287,7 @@ public final class n {
       }
 
       com.blacklistclient.n.Type_s var5 = new com.blacklistclient.n.Type_s();
-      ArrayList var6 = new ArrayList();
+      ArrayList<com.blacklistclient.n.Type_q> var6 = new ArrayList<>();
 
       for (Entry var8 : var4.entrySet()) {
          if (var8.getValue() instanceof Map) {
@@ -320,7 +320,7 @@ public final class n {
 
                for (int var26 = 0; var26 < var24.size(); var26++) {
                   Map var27 = var24.get(var26) instanceof Map var28 ? var28 : Map.of();
-                  TreeMap var38 = new TreeMap();
+                  TreeMap<java.lang.String, java.lang.String> var38 = new TreeMap<>();
 
                   for (Entry var30 : c8.O(var27, "Properties").entrySet()) {
                      if (var30.getValue() instanceof String var31) {
@@ -413,7 +413,7 @@ public final class n {
          }
 
          com.blacklistclient.n.Type_s var23 = new com.blacklistclient.n.Type_s();
-         HashMap var10 = new HashMap();
+         HashMap<java.lang.Integer, java.lang.Integer> var10 = new HashMap<>();
 
          for (Entry var12 : var7.entrySet()) {
             if (var12.getValue() instanceof Number var13) {
@@ -491,7 +491,7 @@ public final class n {
          return List.of();
       }
 
-      ArrayList var1 = new ArrayList();
+      ArrayList<java.lang.String> var1 = new ArrayList<>();
 
       try (Stream var2 = Files.list(var0)) {
          var2.filter(var0x -> Files.isRegularFile(var0x)).map(var0x -> var0x.getFileName().toString()).filter(var0x -> {
@@ -568,7 +568,7 @@ public final class n {
             throw new IOException("this schematic has no blocks");
          }
 
-         HashMap var4 = new HashMap();
+         HashMap<java.lang.Integer, java.util.Map> var4 = new HashMap<>();
 
          for (Entry var6 : this.i.entrySet()) {
             Integer var7 = this.Y.get(var6.getKey());

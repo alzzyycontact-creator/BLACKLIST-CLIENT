@@ -90,7 +90,7 @@ public final class we {
          class_11659 var13 = (class_11659)Proxy.newProxyInstance(class_11659.class.getClassLoader(), new Class[]{class_11659.class}, (var2x, var3x, var4x) -> {
             if (var3x.getName().equals("submitItem")) {
                try {
-                  List var5x = gv.z(var4x[6]);
+                  List<net.minecraft.class_777> var5x = gv.z(var4x[6]);
                   var12.q((class_4587)var4x[0], var5x);
                } catch (RuntimeException var7x) {
                   l(var7x);
@@ -217,7 +217,7 @@ public final class we {
             class_777 var3 = (class_777)var2.getFirst();
             ch.r var4 = we.k.get(var3);
             if (var4 == null) {
-               ArrayList var5 = new ArrayList(Math.min(4096, var2.size() * 4));
+               ArrayList<net.minecraft.class_243> var5 = new ArrayList<>(Math.min(4096, var2.size() * 4));
 
                for (class_777 var7 : var2) {
                   if (var7.comp_3723().method_10166() != class_2351.field_11051) {

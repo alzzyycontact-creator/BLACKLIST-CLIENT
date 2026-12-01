@@ -74,7 +74,7 @@ final class f9 implements AutoCloseable {
    }
 
    static List<String> s(String var0, String var1, String var2) {
-      LinkedHashSet var3 = new LinkedHashSet();
+      LinkedHashSet<java.lang.String> var3 = new LinkedHashSet<>();
       if (var0 != null) {
          for (String var7 : var0.split(";")) {
             int var8 = var7.indexOf(58);

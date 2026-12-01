@@ -99,7 +99,7 @@ public final class MotionScannerModule extends Module {
 
                if (var0.method_2935().method_21730(var1, var2) != null) {
                   try {
-                     List var6 = var3.method_38606().stream().map(fq::k).toList();
+                     List<com.blacklistclient.fq.g> var6 = var3.method_38606().stream().map(fq::k).toList();
                      boolean var7 = var4.p.P(var1, var2, var0.method_32890(), var0.method_32891(), var3.method_38601(), var3.method_38604(), var6);
                      var4.S |= var7;
                   } catch (RuntimeException var8) {

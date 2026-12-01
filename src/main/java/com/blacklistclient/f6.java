@@ -228,7 +228,7 @@ public final class f6 {
       var4.scale(this.M.scale, this.M.scale);
       PathIterator var5 = var1.getPathIterator(var4, 0.02);
       int var6 = var5.getWindingRule() == 0 ? 1 : 0;
-      ArrayList var7 = new ArrayList();
+      ArrayList<double[]> var7 = new ArrayList<>();
       double[] var8 = new double[6];
       double var9 = 0.0;
       double var11 = 0.0;

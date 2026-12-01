@@ -31,7 +31,7 @@ public final class lg extends lc {
             p.B(var1, var7 + 16, this.g + 7 + var10 * 7, Math.max(1, var4 - 22), 4, 2, var9);
          }
 
-         uw.X(var1, var6 != 0 ? "Light" : "Dark", var7 + 4, this.g + 40, var6 == this.k.getAsBoolean() ? ez.H : ez.PH, uw.c.M);
+         uw.X(var1, var6 != 0 ? "Light" : "Dark", var7 + 4, this.g + 40, var6 == ((this.k.getAsBoolean()) ? 1 : 0) ? ez.H : ez.PH, uw.c.M);
       }
 
       if (this.M && this.q) {

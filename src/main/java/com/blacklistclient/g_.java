@@ -76,7 +76,7 @@ public record g_(List<g_.c> parts, float scale, g_.v root, g_.v arm, g_.v armFit
    }
 
    public g_ shaded(int var1, int var2, IntBinaryOperator var3) {
-      ArrayList var4 = new ArrayList(this.parts.size());
+      ArrayList<com.blacklistclient.g_.c> var4 = new ArrayList<>(this.parts.size());
 
       for (g_.c var6 : this.parts) {
          if (!var6.tint()) {
@@ -190,8 +190,8 @@ public record g_(List<g_.c> parts, float scale, g_.v root, g_.v arm, g_.v armFit
             throw new IOException("Unsupported mesh version");
          }
 
-         ArrayList var6 = new ArrayList();
-         HashSet var7 = new HashSet();
+         ArrayList<com.blacklistclient.g_.c> var6 = new ArrayList<>();
+         HashSet<java.lang.String> var7 = new HashSet<>();
          Iterator var8 = var4.getAsJsonArray("parts").iterator();
 
          while (true) {
@@ -289,7 +289,7 @@ public record g_(List<g_.c> parts, float scale, g_.v root, g_.v arm, g_.v armFit
          throw new IOException("Duplicate shared knife part " + var2);
       }
 
-      ArrayList var4 = new ArrayList<>(this.parts);
+      ArrayList<com.blacklistclient.g_.c> var4 = new ArrayList<>(this.parts);
       var4.add(var3);
       return new g_(List.copyOf(var4), this.scale, this.root, this.arm, this.armFit);
    }
