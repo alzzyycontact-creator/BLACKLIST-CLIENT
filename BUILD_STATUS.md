@@ -1,5 +1,31 @@
 # Derleme durumu — 1 Aralık 2026
 
+## Güncel Drive içe aktarımı ve bu daldaki GitHub denemesi
+
+`blacklistsrc.zip` içindeki 1.012 Java dosyası alındı; arşiv SHA-256 ve boyut
+kaydı `docs/drive-import.json` içindedir. Aşağıdaki sonuçlar `fe6775f` commit'ine aittir:
+
+- [Maven kaynak doğrulaması, testler ve yeniden üretilen görseller](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46707569075): **başarılı**.
+- [Kaynak ZIP'i ve istemci hazırlık denemesi](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46707569107):
+  kaynak paketleme işi **başarılı**, istemci hazırlık işi **başarısız**.
+- Gerçek JDK 21 denemesi `fx.java:53` içinde çakışan `X()` metotlarını,
+  `:20–21` içinde int → boolean dönüşümlerini, `:89` içinde boolean/int
+  karşılaştırmasını ve `:101` içinde geçersiz çıkarma işlemini raporladı.
+- Actions çıktıları: `BlackListClient-1.21.11-sources` ve
+  `BlackListClient-build-diagnostics`. Bunlar kaynak ZIP'i/hata kayıtlarıdır;
+  **yeni derlenmiş mod JAR'ı değildir**. Artefakt saklama süresi 14 gündür.
+- Yerelde Pillow kurularak 23 test çalıştırıldı: 21 geçti, JDK gerektiren 2 test
+  atlandı. GitHub JDK 21 ortamında Maven test işi başarılı oldu.
+- Maven'e `test` aşaması ve `-Pcompile-probe test` tanı profili eklendi.
+  Paketleme koruması artık `prepare-package` aşamasındadır. `pom` paketleme
+  türünde `mvn compile` tam Java/Fabric derlemesi yapmaz.
+
+Bu ortamda Maven/JDK yok; bu komutlar GitHub üzerinde çalıştırıldı. Actions
+artefaktlarının varlığı API üzerinden doğrulandı; indirme sunucuları yerel ağ izin
+listesi dışında olduğundan kayıtlar yerelde indirilemedi. Sonuçlar GitHub iş/adım
+ve derleyici açıklamalarından doğrulandı. Aşağıdaki eski girdi bilgileri geçmiş
+kaynak kurtarma bağlamını korur; yeni arşivin özeti `drive-import.json` içindedir.
+
 ## Teslim sınırı
 
 **Çalışan Fabric 1.21.11 JAR'ı üretilmedi. Oyun açılışı test edilmedi.**
