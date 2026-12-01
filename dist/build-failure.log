@@ -1,3 +1,22 @@
+Downloading https://services.gradle.org/distributions/gradle-9.3.0-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.3.0!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.0/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:compileKotlin
 > Task :buildSrc:compileJava NO-SOURCE
 > Task :buildSrc:compileGroovy NO-SOURCE
 > Task :buildSrc:classes UP-TO-DATE
@@ -57,12 +76,12 @@ Cannot remap lithium$CollideMovement because it does not exist in any of the tar
 > Task :npmSetup SKIPPED
 
 > Task :npmInstallTheme
-npm warn deprecated glob@8.1.0: Glob versions prior to v9 are no longer supported
 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@8.1.0: Glob versions prior to v9 are no longer supported
 npm warn tarball tarball data for picomatch@https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz (sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSBlSsuLwJjkCBWqRQUVA==) seems to be corrupted. Trying again.
 npm warn tarball tarball data for picomatch@https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz (sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSBlSsuLwJjkCBWqRQUVA==) seems to be corrupted. Trying again.
 
-added 106 packages, and audited 107 packages in 8s
+added 106 packages, and audited 107 packages in 12s
 
 11 packages are looking for funding
   run `npm fund` for details
@@ -84,7 +103,7 @@ npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install
 > blacklist-ui@0.0.0 build
 > vite build
 
-4:12:18 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
+4:24:49 PM [vite-plugin-svelte] WARNING: The following packages have a svelte field in their package.json but no exports condition for svelte.
 
 @jhubbardsf/svelte-sortablejs@1.1.0
 
@@ -97,7 +116,7 @@ computing gzip size...
 [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.75 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
 [2mdist/[22m[2massets/[22m[35mindex-BAhXhQk-.css  [39m[1m[2m 92.08 kB[22m[1m[22m[2m │ gzip:  15.83 kB[22m
 [2mdist/[22m[2massets/[22m[36mindex-D9hkfA5h.js   [39m[1m[2m494.21 kB[22m[1m[22m[2m │ gzip: 163.35 kB[22m
-[32m✓ built in 11.30s[39m
+[32m✓ built in 17.12s[39m
 
 > Task :bundleTheme
 [36mDeleted resources folder[0m
@@ -112,389 +131,68 @@ computing gzip size...
 [0m
 
 > Task :processResources
-HEAD request to https://api.github.com/repos/Blacklist/Blacklist/contributors?per_page=100 failed with status: 403
-Failed to get GitHub API response for Blacklist:Blacklist (HTTP 403): {"message":"API rate limit exceeded for 3.41.210.82. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)","documentation_url":"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"}
-
+HEAD request to https://api.github.com/repos/Blacklist/Blacklist/contributors?per_page=100 failed with status: 404
+Failed to get GitHub API response for Blacklist:Blacklist (HTTP 404): {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#list-repository-contributors","status":"404"}
 Fetched 0 contributors on GitHub CI
 
 > Task :processIncludeJars
 > Task :sourcesJar
 > Task :remapSourcesJar
-> Task :detekt
+> Task :validateAccessWidener
+> Task :check
+> Task :copyZipInclude
 
-> Task :compileKotlin
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:29:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:30:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:32:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:62:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:129:25 Unresolved reference 'DefaultHeaderInterceptor'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:130:10 Unresolved reference 'build'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:130:18 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:130:23 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:131:13 Unresolved reference 'McefFileUtils'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:132:13 Unresolved reference 'Authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:163:18 Type checking has run into a recursive problem. Easiest workaround: specify the types of your declarations explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:163:32 Unresolved reference 'newBuilder'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:174:27 Unresolved reference 'OkHttpProgressInterceptor'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:187:40 Unresolved reference 'OkHttpProgressInterceptor'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/core/HttpClient.kt:197:27 Unresolved reference 'OkHttpProgressInterceptor'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/marketplace/MarketplaceApi.kt:34:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/marketplace/MarketplaceApi.kt:88:11 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/marketplace/MarketplaceApi.kt:104:11 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/marketplace/MarketplaceApi.kt:162:11 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/marketplace/MarketplaceApi.kt:175:11 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/marketplace/MarketplaceApi.kt:193:11 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/user/UserApi.kt:28:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/services/user/UserApi.kt:50:11 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/OpenAiApi.kt:26:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/OpenAiApi.kt:71:29 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/PlayerSkinApi.kt:25:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/PlayerSkinApi.kt:52:11 Unresolved reference 'toRequestBody'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/translator/providers/GoogleTranslateApi.kt:29:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/translator/providers/GoogleTranslateApi.kt:30:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/translator/providers/GoogleTranslateApi.kt:74:51 Unresolved reference 'array'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/translator/providers/GoogleTranslateApi.kt:75:30 Unresolved reference 'string'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/translator/providers/GoogleTranslateApi.kt:76:40 Unresolved reference 'string'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/api/thirdparty/translator/providers/GoogleTranslateApi.kt:84:54 Unresolved reference 'string'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:27:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:28:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:132:31 Unresolved reference 'string'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:133:9 Inapplicable candidate(s): fun <K> WHEN_CALL(vararg branches: K): K
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:136:28 Unresolved reference 'obj'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:136:44 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:136:44 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:136:50 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:141:28 Unresolved reference 'obj'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:141:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:141:45 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/autoconfig/AutoConfig.kt:141:51 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/GsonInstance.kt:25:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/GsonInstance.kt:170:10 Inapplicable candidate(s): fun registerTypeHierarchyAdapter(p0: Class<*>!, p1: Any!): GsonBuilder!
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/GsonInstance.kt:170:39 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/GsonInstance.kt:170:63 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/GsonInstance.kt:170:63 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
-val <T : Any> KClass<T>.javaObjectType: Class<T>
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/InputBindAdapter.kt:29:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/InputBindAdapter.kt:30:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/InputBindAdapter.kt:70:57 Unresolved reference 'string'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/InputBindAdapter.kt:71:38 Unresolved reference 'array'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/InputBindAdapter.kt:71:106 Cannot infer type for value parameter 'element'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/InputBindAdapter.kt:72:43 Unresolved reference 'asString'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/InputBindAdapter.kt:75:16 None of the following candidates is applicable:
+> Task :compileJava
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/injection/mixins/minecraft/network/MixinPacketWrapper.java:72: error: cannot find symbol
+            InventoryManager.INSTANCE.setInventoryOpenServerSide$blacklist(true);
+                                     ^
+  symbol:   method setInventoryOpenServerSide$blacklist(boolean)
+  location: variable INSTANCE of type InventoryManager
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/injection/mixins/minecraft/entity/MixinPlayer.java:200: error: cannot find symbol
+            return ModuleReach.INSTANCE.getEntity().getInteractionRange$blacklist();
+                                                   ^
+  symbol:   method getInteractionRange$blacklist()
+  location: class RangeValueGroup
+/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/injection/mixins/minecraft/entity/MixinLocalPlayer.java:274: error: cannot find symbol
+            var throughWallsRange = ModuleReach.INSTANCE.getEntity().getInteractionThroughWallsRange$blacklist();
+                                                                    ^
+  symbol:   method getInteractionThroughWallsRange$blacklist()
+  location: class RangeValueGroup
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 errors
 
-constructor(boundKey: InputConstants.Key, action: InputBind.BindAction, modifiers: Set<InputBind.Modifier>): InputBind:
-  Argument type mismatch: actual type is 'String', but 'Set<InputBind.Modifier>' was expected.
+> Task :compileJava FAILED
 
-constructor(type: InputConstants.Type, code: Int, action: InputBind.BindAction): InputBind:
-  Argument type mismatch: actual type is 'InputConstants.Key!', but 'InputConstants.Type' was expected.
-  Argument type mismatch: actual type is 'InputBind.BindAction', but 'Int' was expected.
-  Argument type mismatch: actual type is 'String', but 'InputBind.BindAction' was expected.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:28:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:29:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:32:1 Object 'MinecraftAccountAdapter' is not abstract and does not implement abstract member:
-fun serialize(p0: T!, p1: Type!, p2: JsonSerializationContext!): JsonElement!
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:32:49 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:32:85 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:34:5 'serialize' overrides nothing. Potential signatures for overriding:
-fun serialize(p0: ERROR CLASS: Symbol not found for MinecraftAccount!, p1: Type!, p2: JsonSerializationContext!): JsonElement!
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:34:33 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:35:13 Unresolved reference 'toJson'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:38:9 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/config/gson/adapter/MinecraftAccountAdapter.kt:41:9 Unresolved reference 'CrackedAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:24:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:25:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:26:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:27:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:28:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:29:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:50:18 Property delegate must have a 'getValue(AccountManager, KProperty1<AccountManager, ERROR CLASS: Cannot infer argument for type parameter T>)' method. None of the following functions is applicable:
-fun getValue(u: Any?, property: KProperty<*>): <ERROR TYPE REF: Cannot infer argument for type parameter T>
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:50:21 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:50:21 Cannot infer type for type parameter 'E'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:50:21 Inapplicable candidate(s): fun <T : MutableCollection<E>, reified E> list(name: String, defaultValue: T, valueType: ValueType): ListValue<T, E>
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:50:46 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:82:37 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:83:64 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:84:40 Operator call 'component1()' is ambiguous for destructuring of type 'ERROR CLASS: Unresolved name: login'. Applicable candidates:
-fun <T> Array<out T>.component1(): T
-fun ByteArray.component1(): Byte
-fun ShortArray.component1(): Short
-fun IntArray.component1(): Int
-fun LongArray.component1(): Long
-fun FloatArray.component1(): Float
-fun DoubleArray.component1(): Double
-fun BooleanArray.component1(): Boolean
-fun CharArray.component1(): Char
-fun <T> List<T>.component1(): T
-fun <K, V> Map.Entry<K, V>.component1(): K
-fun UIntArray.component1(): UInt
-fun ULongArray.component1(): ULong
-fun UByteArray.component1(): UByte
-fun UShortArray.component1(): UShort
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:84:40 Operator call 'component2()' is ambiguous for destructuring of type 'ERROR CLASS: Unresolved name: login'. Applicable candidates:
-fun <T> Array<out T>.component2(): T
-fun ByteArray.component2(): Byte
-fun ShortArray.component2(): Short
-fun IntArray.component2(): Int
-fun LongArray.component2(): Long
-fun FloatArray.component2(): Float
-fun DoubleArray.component2(): Double
-fun BooleanArray.component2(): Boolean
-fun CharArray.component2(): Char
-fun <T> List<T>.component2(): T
-fun <K, V> Map.Entry<K, V>.component2(): V
-fun UIntArray.component2(): UInt
-fun ULongArray.component2(): ULong
-fun UByteArray.component2(): UByte
-fun UShortArray.component2(): UShort
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:84:48 Unresolved reference 'login'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:86:27 Unresolved reference 'username'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:86:51 Unresolved reference 'uuid'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:86:71 Unresolved reference 'token'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:88:25 Unresolved reference 'clientIdentifier'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:103:21 Unresolved reference 'createMinecraftSessionService'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:104:21 Unresolved reference 'servicesKeySet'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:105:21 Unresolved reference 'createProfileRepository'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:110:82 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:131:31 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:137:21 Unresolved reference 'CrackedAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:137:54 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:137:59 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:137:64 Unresolved reference 'refresh'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:156:23 Unresolved reference 'CrackedAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:156:56 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:156:61 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:156:66 Unresolved reference 'refresh'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:161:23 Inapplicable candidate(s): fun <K> WHEN_CALL(vararg branches: K): K
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:162:13 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:164:13 Unresolved reference 'SessionAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:164:35 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:164:41 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:165:17 Unresolved reference 'refresh'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:190:28 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:191:39 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:198:93 Unresolved reference 'username'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:217:79 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:219:9 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:219:56 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:233:46 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:235:65 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:238:24 Unresolved reference 'type'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:238:40 Unresolved reference 'type'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:238:51 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:238:80 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:270:21 Unresolved reference 'AlteningAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:270:61 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:270:67 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:271:27 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:271:32 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:278:89 Unresolved reference 'username'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:288:53 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:293:23 Unresolved reference 'AlteningAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:300:7 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:303:7 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:303:17 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:304:26 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:311:85 Unresolved reference 'username'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:328:17 Unresolved reference 'favorite'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:334:17 Unresolved reference 'unfavorite'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:347:15 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:347:30 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:348:14 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:348:38 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:355:33 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:356:32 Unresolved reference 'removeAt'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:356:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:356:51 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:357:73 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:367:22 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:367:41 Inapplicable candidate(s): fun <K> TRY_CALL(vararg branches: K): K
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:368:13 Inapplicable candidate(s): fun <K> WHEN_CALL(vararg branches: K): K
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:369:17 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:372:17 Unresolved reference 'SessionAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:372:39 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:372:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:373:21 Unresolved reference 'refresh'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:381:31 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:389:31 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:389:64 Unresolved reference 'username'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountManager.kt:397:85 Unresolved reference 'username'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:22:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:23:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:24:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:25:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:26:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:36:33 Unresolved reference 'MinecraftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:37:16 Unresolved reference 'MicrosoftAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:38:16 Unresolved reference 'SessionAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:39:16 Unresolved reference 'AlteningAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:40:16 Unresolved reference 'CrackedAccount'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:41:92 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/account/AccountService.kt:41:92 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
-val <T> KClass<T>.java: Class<T>
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/chat/AxochatClient.kt:48:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/chat/AxochatClient.kt:244:32 Unresolved reference 'GameProfileRepository'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/SubscribedItem.kt:31:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/SubscribedItem.kt:135:48 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/SubscribedItem.kt:136:17 Unresolved reference 'OkHttpProgressInterceptor'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/SubscribedItem.kt:136:62 Cannot infer type for value parameter 'bytesRead'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/SubscribedItem.kt:136:73 Cannot infer type for value parameter 'contentLength'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/marketplace/SubscribedItem.kt:136:88 Cannot infer type for implicit value parameter 'it'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/render/ModuleSkinChanger.kt:42:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/render/ModuleSkinChanger.kt:43:29 Unresolved reference 'authlib'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/render/ModuleSkinChanger.kt:149:32 Unresolved reference 'GameProfileRepository'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/render/ModuleSkinChanger.kt:150:28 Unresolved reference 'generateOfflinePlayerUuid'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/features/module/modules/render/ModuleSkinChanger.kt:160:21 Unresolved reference 'GameProfileRepository'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:33:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:34:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:35:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:51:30 Unresolved reference 'MCEFBrowser'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:58:22 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:63:13 Unresolved reference 'MCEFBrowserSettings'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:67:11 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:67:17 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:68:13 Unresolved reference 'addOnPaintListener'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:69:46 Unresolved reference 'width'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:69:56 Unresolved reference 'height'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:71:13 Unresolved reference 'addOnAcceleratedPaintListener'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:72:46 Unresolved reference 'width'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:72:56 Unresolved reference 'height'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:86:24 Unresolved reference 'loadURL'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:89:24 Unresolved reference 'zoomLevel'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:119:39 Unresolved reference 'getViewRect'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:128:24 Unresolved reference 'resize'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:129:24 Unresolved reference 'zoomLevel'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:152:28 Unresolved reference 'url'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:160:24 Unresolved reference 'loadURL'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:165:29 Unresolved reference 'renderer'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:165:67 Unresolved reference 'renderer'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:170:28 Unresolved reference 'renderer'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:173:28 Unresolved reference 'renderer'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:178:20 Unresolved reference 'reloadIgnoreCache'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:182:20 Unresolved reference 'reload'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:186:20 Unresolved reference 'goForward'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:190:20 Unresolved reference 'goBack'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:197:20 Unresolved reference 'close'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:214:27 Unresolved reference 'identifier'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:221:20 Unresolved reference 'setFocus'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:223:20 Unresolved reference 'sendMousePress'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:227:20 Unresolved reference 'setFocus'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:229:20 Unresolved reference 'sendMouseRelease'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:234:20 Unresolved reference 'sendMouseMove'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:239:20 Unresolved reference 'sendMouseWheel'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:243:20 Unresolved reference 'setFocus'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:244:20 Unresolved reference 'sendKeyPress'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:248:20 Unresolved reference 'setFocus'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:249:20 Unresolved reference 'sendKeyRelease'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:253:20 Unresolved reference 'setFocus'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowser.kt:254:20 Unresolved reference 'sendKeyTyped'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:32:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:33:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:71:17 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:71:31 This declaration can only be called on a property literal (e.g. 'Foo::bar').
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:80:14 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:80:28 This declaration can only be called on a property literal (e.g. 'Foo::bar').
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:81:13 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:81:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:81:42 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:82:17 Unresolved reference 'userAgent'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:83:17 Unresolved reference 'cacheDirectory'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:86:17 Unresolved reference 'librariesDirectory'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:89:17 Unresolved reference 'appendCefSwitches'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:92:35 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:158:14 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:158:28 This declaration can only be called on a property literal (e.g. 'Foo::bar').
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:159:13 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:161:13 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:168:13 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:201:23 Unresolved reference 'MCEFAccelerationSupport'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:210:9 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:211:9 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:215:13 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:215:27 This declaration can only be called on a property literal (e.g. 'Foo::bar').
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/backend/backends/cef/CefBrowserBackend.kt:217:17 Unresolved reference 'MCEF'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:44:26 Operator call 'component1()' is ambiguous for destructuring of type 'ERROR CLASS: Unresolved name: next'. Applicable candidates:
-fun <T> Array<out T>.component1(): T
-fun ByteArray.component1(): Byte
-fun ShortArray.component1(): Short
-fun IntArray.component1(): Int
-fun LongArray.component1(): Long
-fun FloatArray.component1(): Float
-fun DoubleArray.component1(): Double
-fun BooleanArray.component1(): Boolean
-fun CharArray.component1(): Char
-fun <T> List<T>.component1(): T
-fun <K, V> Map.Entry<K, V>.component1(): K
-fun UIntArray.component1(): UInt
-fun ULongArray.component1(): ULong
-fun UByteArray.component1(): UByte
-fun UShortArray.component1(): UShort
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:44:26 Operator call 'component2()' is ambiguous for destructuring of type 'ERROR CLASS: Unresolved name: next'. Applicable candidates:
-fun <T> Array<out T>.component2(): T
-fun ByteArray.component2(): Byte
-fun ShortArray.component2(): Short
-fun IntArray.component2(): Int
-fun LongArray.component2(): Long
-fun FloatArray.component2(): Float
-fun DoubleArray.component2(): Double
-fun BooleanArray.component2(): Boolean
-fun CharArray.component2(): Char
-fun <T> List<T>.component2(): T
-fun <K, V> Map.Entry<K, V>.component2(): V
-fun UIntArray.component2(): UInt
-fun ULongArray.component2(): ULong
-fun UByteArray.component2(): UByte
-fun UShortArray.component2(): UShort
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:44:50 Method 'iterator()' is ambiguous for this expression. Applicable candidates:
-fun <T> Enumeration<T>.iterator(): Iterator<T>
-fun <T> Iterator<T>.iterator(): Iterator<T>
-fun <K, V> Map<out K, V>.iterator(): Iterator<Map.Entry<K, V>>
-fun <K, V> MutableMap<K, V>.iterator(): MutableIterator<MutableMap.MutableEntry<K, V>>
-fun CharSequence.iterator(): CharIterator
-fun BufferedInputStream.iterator(): ByteIterator
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:45:31 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:52:56 Unresolved reference 'bans'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:53:41 Unresolved reference 'type'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:54:45 Unresolved reference 'favorite'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:220:31 Unresolved reference 'profile'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/interop/protocol/rest/v1/client/AccountFunctions.kt:225:37 Unresolved reference 'type'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/task/MCEFProgressForwarder.kt:23:29 Unresolved reference 'mcef'.
-e: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/integration/task/MCEFProgressForwarder.kt:25:47 Unresolved reference 'MCEFProgressListener'.
+[Incubating] Problems report is available at: file:///home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/build/reports/problems/problems-report.html
 
-> Task :compileKotlin FAILED
+FAILURE: Build failed with an exception.
 
-> Task :detekt FAILED
-/home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/kotlin/net/blacklist/client/Blacklist.kt:385:1: Line detected, which is longer than the defined maximum line length in the code style. [MaxLineLength]
-
-
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
 * What went wrong:
-Execution failed for task ':compileKotlin'.
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
-   > Compilation error. See log for more details
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: Some input files use or override a deprecated API.
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/injection/mixins/minecraft/network/MixinPacketWrapper.java:72: error: cannot find symbol
+              InventoryManager.INSTANCE.setInventoryOpenServerSide$blacklist(true);
+                                       ^
+    symbol:   method setInventoryOpenServerSide$blacklist(boolean)
+    location: variable INSTANCE of type InventoryManager
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/injection/mixins/minecraft/entity/MixinPlayer.java:200: error: cannot find symbol
+              return ModuleReach.INSTANCE.getEntity().getInteractionRange$blacklist();
+                                                     ^
+    symbol:   method getInteractionRange$blacklist()
+    location: class RangeValueGroup
+  /home/runner/work/BLACKLIST-CLIENT/BLACKLIST-CLIENT/lb/src/main/java/net/blacklist/client/injection/mixins/minecraft/entity/MixinLocalPlayer.java:274: error: cannot find symbol
+              var throughWallsRange = ModuleReach.INSTANCE.getEntity().getInteractionThroughWallsRange$blacklist();
+                                                                      ^
+    symbol:   method getInteractionThroughWallsRange$blacklist()
+    location: class RangeValueGroup
+  3 errors
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
+> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-==============================================================================
 
-2: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':detekt'.
-> Analysis failed with 1 issues.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 6m 45s
-13 actionable tasks: 13 executed
+BUILD FAILED in 9m 5s
+15 actionable tasks: 15 executed
