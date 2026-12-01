@@ -334,34 +334,36 @@ final class t2 extends t6 {
                   break;
                }
 
-               String var32 = (this.g.contains(var28.title()) ? "Hide " : "Show ") + var28.title().toLowerCase(Locale.ROOT);
+               final fl.u collapsedGroup = var28;
+               String var32 = (this.g.contains(collapsedGroup.title()) ? "Hide " : "Show ") + collapsedGroup.title().toLowerCase(Locale.ROOT);
                ls var36 = this.s(var32, () -> {
-                  boolean var3x = this.J.get(var28.title()).q;
+                  boolean var3x = this.J.get(collapsedGroup.title()).q;
                   if (var1 instanceof tc) {
                      this.u = null;
                   }
 
-                  if (!this.g.remove(var28.title())) {
-                     this.g.add(var28.title());
+                  if (!this.g.remove(collapsedGroup.title())) {
+                     this.g.add(collapsedGroup.title());
                   }
 
                   this.build();
                   this.layout();
                   if (var3x) {
-                     this.H(this.J.get(var28.title()));
+                     this.H(this.J.get(collapsedGroup.title()));
                   }
                });
-               this.J.put(var28.title(), var36);
+               this.J.put(collapsedGroup.title(), var36);
                if (!var15.isEmpty()) {
                   var36.r = true;
                }
 
-               this.c.put(var36, () -> var28.settings().stream().anyMatch(com.blacklistclient.module.lb::B));
+               this.c.put(var36, () -> collapsedGroup.settings().stream().anyMatch(com.blacklistclient.module.lb::B));
             } while (!this.g.contains(var28.title()));
 
             tc.v var33 = (tc.v)var15.get(var28.title());
             tc.l var37 = var33 == null ? null : var33.setup();
-            this.u(new l5(var28.title(), () -> var28.settings().stream().anyMatch(com.blacklistclient.module.lb::B), var28.chips()));
+            final fl.u expandedGroup = var28;
+            this.u(new l5(var28.title(), () -> expandedGroup.settings().stream().anyMatch(com.blacklistclient.module.lb::B), var28.chips()));
             if (var37 != null) {
                this.o(var37.value());
                Supplier var38 = var37.value();

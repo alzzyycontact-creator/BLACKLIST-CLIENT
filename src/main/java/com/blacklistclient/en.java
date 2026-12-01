@@ -371,7 +371,7 @@ final class en {
 
       HashMap<java.lang.Integer, java.lang.Integer> var11 = new HashMap<>();
 
-      for (Map var4 : this.d) {
+      for (Map<Integer, Integer> var4 : this.d) {
          var4.forEach((var1x, var2x) -> var11.merge(var1x, var2x, Integer::sum));
       }
 

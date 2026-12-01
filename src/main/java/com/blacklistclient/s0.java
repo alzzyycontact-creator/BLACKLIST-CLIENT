@@ -5748,7 +5748,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
          HashMap<net.minecraft.class_1792, java.lang.Integer> var5 = new HashMap<>();
 
-         for (Map var7 : this.r.values()) {
+         for (Map<class_1792, Integer> var7 : this.r.values()) {
             var7.forEach((var1x, var2x) -> var5.merge(var1x, var2x, Integer::sum));
          }
 

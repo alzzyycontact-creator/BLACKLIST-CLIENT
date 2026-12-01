@@ -495,10 +495,10 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       int var5 = fk.T(class_1802.field_23141, this.M.getValue()) != -1 ? 1 : 0;
       int var6 = fk.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
       HashSet<net.minecraft.class_2338> var7 = new HashSet<>();
-      record e(class_2338 pos, double bound) {
+      record AnchorBound(class_2338 pos, double bound) {
       }
 
-      ArrayList<e> var8 = new ArrayList<>();
+      ArrayList<AnchorBound> var8 = new ArrayList<>();
       int var9 = 0;
 
 
@@ -526,7 +526,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                         }
 
                         if (var18 >= this.b.getValue()) {
-                           var8.add(new e(var16, var18));
+                           var8.add(new AnchorBound(var16, var18));
                         }
                      }
                   }
@@ -542,12 +542,12 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
          return null;
       }
 
-      var8.sort(Comparator.<e>comparingDouble(e::bound).reversed());
+      var8.sort(Comparator.comparingDouble(AnchorBound::bound).reversed());
       AutoAnchorModule.Type_e var28 = null;
       double var29 = Double.MAX_VALUE;
       double var30 = 0.0;
 
-      for (e var32 : var8) {
+      for (AnchorBound var32 : var8) {
          if (var28 != null && var32.bound() <= var28.value()) {
             break;
          }

@@ -184,7 +184,7 @@ public final class l1 {
       Boolean var34 = null;
       int var35 = 0;
       List<com.blacklistclient.l1.i> var22 = k(var1, var17, var3, var4, var5, var6);
-      Comparator<class_2338> var23 = Comparator.comparing(var1x -> !N(var0, var1x));
+      Comparator<l1.i> var23 = Comparator.comparing(var1x -> !N(var0, var1x));
       if (var15 != null) {
          var23 = var23.thenComparingInt(var1x -> b(var15, var1x));
       }
@@ -267,7 +267,7 @@ public final class l1 {
          }
       }
 
-      Comparator<class_2338> var40 = Comparator.comparing(var1x -> !N(var0, var1x));
+      Comparator<l1.i> var40 = Comparator.comparing(var1x -> !N(var0, var1x));
       if (var15 != null) {
          var40 = var40.thenComparingInt(var1x -> b(var15, var1x));
       }

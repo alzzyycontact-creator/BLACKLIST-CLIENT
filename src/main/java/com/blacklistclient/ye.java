@@ -134,7 +134,7 @@ public final class ye {
       this.Z = var2 + 60000L;
       long var4 = this.A;
 
-      CompletableFuture var6;
+      CompletableFuture<JsonObject> var6;
       try {
          var6 = this.n.W(this.p, var1);
       } catch (RuntimeException var8) {

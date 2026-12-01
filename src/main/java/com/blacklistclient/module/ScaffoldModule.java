@@ -356,7 +356,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       class_2338 var4 = var1.method_10093(var2);
       class_243 var5 = this.V();
       double var6 = this.H.getValue();
-      Predicate var8 = var5x -> {
+      Predicate<class_243> var8 = var5x -> {
          class_3965 var6x = fk.D(this, var1, var5x, var6);
          return var6x != null && var6x.method_17780() == var2;
       };

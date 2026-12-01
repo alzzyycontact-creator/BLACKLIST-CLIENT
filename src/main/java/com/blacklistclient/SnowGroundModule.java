@@ -177,7 +177,7 @@ public final class SnowGroundModule extends Module {
             if (this.v.getValue()) {
                int var15;
                label37: {
-                  
+
                   if (mc.field_1724.method_24828()) {
                      var15 = ((mc.field_1724.method_5765()) ? 1 : 0);
                      boolean var5 = false;

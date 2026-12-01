@@ -915,7 +915,7 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private void Y(long var1) {
-      var var4 = null;
+      Set<String> var4 = null;
 
       String var3;
       while ((var3 = this.uW.poll()) != null) {

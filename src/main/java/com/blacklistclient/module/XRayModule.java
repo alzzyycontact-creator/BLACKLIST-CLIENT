@@ -124,7 +124,7 @@ public class XRayModule extends Module {
    }
 
    public List<lb<?>> g() {
-      ArrayList<com.blacklistclient.module.l3> var1 = new ArrayList<>(List.of(this.z, this.M));
+      ArrayList<lb<?>> var1 = new ArrayList<>(List.of(this.z, this.M));
       var1.addAll(this.H.v());
       var1.addAll(this.H.P());
       var1.addAll(this.H.t$asList());

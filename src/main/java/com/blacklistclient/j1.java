@@ -95,7 +95,7 @@ public record j1(boolean enabled, int keybind, Map<com.blacklistclient.module.lb
    public void apply(Module var1) {
       boolean var2 = var1.isEnabled();
       int var3 = var1.getKeyBind();
-      LinkedHashMap var4 = new LinkedHashMap();
+      LinkedHashMap<com.blacklistclient.module.lb<?>, Object> var4 = new LinkedHashMap<>();
 
       for (com.blacklistclient.module.lb var6 : var1.getSettings()) {
          var4.put(var6, var6.getValue());

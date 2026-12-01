@@ -319,7 +319,7 @@ public final class n {
                int[] var25 = new int[var24.size()];
 
                for (int var26 = 0; var26 < var24.size(); var26++) {
-                  var var27 = var24.get(var26) instanceof Map var28 ? var28 : Map.of();
+                  Map<String, Object> var27 = var24.get(var26) instanceof Map var28 ? (Map<String, Object>)var28 : Map.of();
                   TreeMap<java.lang.String, java.lang.String> var38 = new TreeMap<>();
 
                   for (var var30 : c8.O(var27, "Properties").entrySet()) {
@@ -397,7 +397,7 @@ public final class n {
             throw new IOException("this .schem file is too big (" + var4 + " x " + var5 + " x " + var6 + ")");
          }
 
-         Map var7;
+         Map<String, Object> var7;
          byte[] var8;
          if (var3 >= 3) {
             var var9 = c8.O(var2, "Blocks");
