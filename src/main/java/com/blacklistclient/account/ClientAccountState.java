@@ -78,6 +78,21 @@ final class ClientAccountState implements AutoCloseable {
       }
    }
 
+   /** No profile lookup or token exchange: this identity is for offline-mode play only. */
+   static ClientAccountState prepareOffline(class_310 client, class_320 user) throws Exception {
+      YggdrasilAuthenticationService authentication = new YggdrasilAuthenticationService(client.method_1487());
+      class_7497 services = class_7497.method_44143(authentication, client.field_1697);
+      UserApiService api = UserApiService.OFFLINE;
+      ProfileResult profile = new ProfileResult(new com.mojang.authlib.GameProfile(user.method_44717(), user.method_1676()), java.util.Set.of());
+      class_6628 telemetry = new class_6628(client, api, user);
+      try {
+         return new ClientAccountState(client, user, services, profile, api, api.fetchProperties(), new class_5520(client, api), telemetry);
+      } catch (Throwable failure) {
+         telemetry.close();
+         throw failure;
+      }
+   }
+
    static boolean outsideWorld(class_310 var0) {
       return var0.field_1687 == null
          && var0.field_1724 == null

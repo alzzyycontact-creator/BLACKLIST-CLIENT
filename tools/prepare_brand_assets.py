@@ -143,9 +143,44 @@ public final class BlackListBrandShape {
     (JAVA / 'BlackListBrandShape.java').write_text(java)
 
 
+def write_particle_atlases(emblem, wordmark):
+    """Nine-cell atlases matching f1 UVs; no OS fonts or black backgrounds."""
+    directory = ASSETS / 'textures/particles'
+    directory.mkdir(parents=True, exist_ok=True)
+    # Small deterministic block lettering, independent of FreeType versions.
+    glyphs = {
+        'O': ('01110', '10001', '10001', '10001', '10001', '10001', '01110'),
+        'N': ('10001', '11001', '11001', '10101', '10011', '10011', '10001'),
+        'T': ('11111', '00100', '00100', '00100', '00100', '00100', '00100'),
+        'P': ('11110', '10001', '10001', '11110', '10000', '10000', '10000'),
+    }
+    caption = Image.new('RGBA', (41, 7))
+    for index, letter in enumerate('ON TOP'):
+        if letter == ' ':
+            continue
+        for y, row in enumerate(glyphs[letter]):
+            for x, pixel in enumerate(row):
+                if pixel == '1':
+                    caption.putpixel((index * 7 + x, y), (255, 255, 255, 255))
+    on_top = Image.new('RGBA', (256, 96))
+    on_top.alpha_composite(fit(wordmark, (256, 60), 4), (0, 0))
+    on_top.alpha_composite(caption.resize((164, 28), Image.Resampling.NEAREST), (46, 64))
+    tiles = {
+        'blacklist-wordmark.png': fit(wordmark, (256, 64), 4),
+        'blacklist-emblem.png': fit(emblem, (128, 64), 4),
+        'blacklist-on-top.png': on_top,
+    }
+    for filename, tile in tiles.items():
+        atlas = Image.new('RGBA', (tile.width * 9, tile.height))
+        for index in range(9):
+            atlas.alpha_composite(tile, (index * tile.width, 0))
+        atlas.save(directory / filename)
+
+
 def main():
     emblem = artwork('lv_0_20261127153738.jpg')
     wordmark = artwork('1796129042308.jpg')
+    write_particle_atlases(emblem, wordmark)
     fit(emblem, (64, 64), 3).save(ASSETS / 'icon.png')
     fit(emblem, (64, 64), 3).save(GUI / 'logo.png')
     fit(emblem, (512, 512), 24).save(GUI / 'logo-hd.png')

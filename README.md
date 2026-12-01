@@ -47,6 +47,21 @@ proje garantisi değildir. Adımlar: [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.
 - Eski Discord uygulama kimliği kaldırıldı. BlackList'e ait bir kimlik yapılandırılana
   kadar Rich Presence kapalıdır.
 
+## Yeni parçacıklar ve offline profiller
+
+- **HitFX → Preset:** mevcut Cash korunarak `BlackList`, `BL Emblem` ve
+  `BlackList on top` eklendi. Yazılar sağlanan fotoğraftan, saydam olarak üretilir.
+- Ana menüde kullanıcı adına tıklayınca offline profil listesi açılır:
+  Random, Add, Use, Delete, sayfalama, launcher hesabına dönüş ve mevcut
+  Microsoft hesap paneline geçiş.
+- Bağlantı kesilmesi ekranının sol altında **Reconnect** ve **Offline profiles**
+  bulunur. Reconnect mevcut kimliği kullanır; profil seçmek otomatik bağlanmaz.
+- Offline profiller yalnızca singleplayer/offline-mode içindir; Microsoft girişinin
+  veya sunucu erişim kurallarının yerine geçmez.
+
+Kullanım, kayıt konumu ve henüz oyun içinde doğrulanmamış noktalar:
+[Parçacıklar ve offline profiller](docs/particles-and-offline-profiles.md).
+
 ## Kaynak kontrolleri
 
 Python 3.11+ ile, ek bağımlılık olmadan:
@@ -66,8 +81,8 @@ mvn --batch-mode validate
 raporlayarak başarısız olur; kaynakları eksik bir JAR'a koyup çalışan mod gibi sunmaz.
 POM şu an kaynak doğrulama ve açıkça seçilen kaynak ZIP'i paketleme projesidir;
 Fabric derleyicisi/remapper değildir.
-Testler JDK 21 varsa sadece Minecraft'tan bağımsız yeni AWT logo sınıfını derleyip
-kontrol eder; bu, client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
+Testler JDK 21 varsa Minecraft'tan bağımsız AWT logo sınıfını ve offline profil
+saklama sınıfını derleyip kontrol eder; bu, client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
 karşılaştırma testleri atlanır. GitHub Actions bu iki bağımlılığı da kuracak şekilde
 ayarlıdır; yeşil sonuç oyun uyumluluğunu göstermez.
 

@@ -138,7 +138,8 @@ public final class gd {
             var12.e = var12.M = Math.max(var12.e, var2.S + var12.D * 1.2 + 0.002);
          }
 
-         var12.c = var13;
+         // Wide branded badges start nearly upright instead of a random full turn.
+         var12.c = var2.p.aspect == 1.0 ? var13 : this.L(-0.12, 0.12);
          var12.I = this.L(Double.isFinite(var2.P) ? var2.P : -var2.w, var2.w);
          var12.G = var2.T;
          var12.A = var2.V;

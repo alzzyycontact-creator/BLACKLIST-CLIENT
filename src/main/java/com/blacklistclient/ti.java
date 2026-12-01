@@ -66,12 +66,21 @@ public final class ti {
    public enum i {
       P("effects.png"),
       R("hitfx.png"),
-      j("bloom.png");
+      j("bloom.png"),
+      BLACKLIST("blacklist-wordmark.png", 4.0),
+      BL_EMBLEM("blacklist-emblem.png", 2.0),
+      ON_TOP("blacklist-on-top.png", 256.0 / 96.0);
 
       public final String E;
+      public final double aspect;
 
       i(String var3) {
-         this.E = var3;
+         this(var3, 1.0);
+      }
+
+      i(String filename, double aspect) {
+         this.E = filename;
+         this.aspect = aspect;
       }
    }
 

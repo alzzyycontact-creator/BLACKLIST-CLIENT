@@ -14,12 +14,12 @@ spec.loader.exec_module(validator)
 class SourceMigrationTests(unittest.TestCase):
     def test_entire_tree_consistent(self):
         sources, edges = validator.check()
-        self.assertEqual(sources, 1009)
+        self.assertEqual(sources, 1012)
         self.assertEqual(edges, 192)
 
     def test_numeric_casts_are_reported_not_silently_accepted(self):
         findings = validator.build_blockers()
-        self.assertEqual(len(findings), 1591)
+        self.assertEqual(len(findings), 1589)
         self.assertIn('BlackListClient.java', findings[0])
 
     def test_package_guard_fails_instead_of_emitting_fake_mod(self):

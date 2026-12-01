@@ -622,7 +622,7 @@ public final class f1 implements gq {
 
    public void v(double var1, double var3, double var5, double var7, double var9, int var11, gd.h var12, double var13, double var15, double var17, ti.i var19) {
       int var20 = W(var12);
-      double var21 = 1.0;
+      double var21 = var19.aspect;
       if (var12 == gd.h.E || var12 == gd.h.P) {
          var9 = Math.atan2(var13 * this.U.x + var15 * this.U.y + var17 * this.U.z, var13 * this.d.x + var15 * this.d.y + var17 * this.d.z);
          var21 = var12 == gd.h.E ? 3.0 : 1.6;
