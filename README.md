@@ -1,11 +1,27 @@
 # BlackList Client
 
 **Hedef:** Minecraft **1.21.11**, Fabric, Java **21**.
-**Durum:** Kaynak kurtarma ve gerçek derleyici hattı; **tam derleme/oyun açılışı henüz doğrulanmadı.**
+**Durum:** Tam kaynak Maven derlemesi başarılı (**1.012 Java dosyası, 0 derleme hatası**).
+**Oyun içi açılış testi henüz yapılmadı.**
+
+## Derlenmiş JAR
+
+[Yeni JAR artifact’ini indir](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519/artifacts/15533405199)
+— ZIP içinden `BlackListClient-1.21.11-2.3.1.jar` dosyasını çıkarın.
+[Başarılı Maven çalışması](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519).
+
+Yerelde yeniden derlemek için JDK 21, Maven 3.9+ ve Python 3.11+ ile:
+
+```sh
+mvn --batch-mode package
+```
+
+Çıktı: `target/BlackListClient-1.21.11-2.3.1.jar`. Minecraft 1.21.11, Fabric Loader
+0.19.5 ve uyumlu Fabric API gerektirir. İlk oyun testini temiz bir profilde yapın.
 
 Drive'daki `NewBlacklist.zip` içindeki 1.007 Java dosyası ve kaynaklar bu depoya
 alındı. Proje, decompile edilmiş kod içeriyor; orijinal derleme projesi arşivde yok.
-Derleme engelleri ve teslim sınırları: [BUILD_STATUS.md](BUILD_STATUS.md).
+Doğrulanmış derleme sonucu ve oyun testi sınırları: [BUILD_STATUS.md](BUILD_STATUS.md).
 
 ## Kaynak ZIP'i ve build.yml
 
@@ -22,8 +38,8 @@ python3 tools/package_sources.py
 Çıktı: `target/BlackListClient-1.21.11-sources.zip`.
 GitHub **Actions → Build readiness and source ZIP → Artifacts** bölümünden de
 kaynak ZIP'ini ve ayrı JDK/Maven hata kayıtlarını indirebilirsiniz. Client hazırlık
-kontrolü kırmızı olsa bile kaynak ZIP'i ayrı işte hazırlanır. Bu ZIP henüz derlenebilir
-proje garantisi değildir. Adımlar: [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).
+kontrolü başarısız olsa bile kaynak ZIP'i ayrı işte hazırlanır. Kaynak ZIP'i kendi
+başına derleme doğrulaması değildir; yukarıdaki compiled artifact'inden farklıdır. Adımlar: [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md).
 
 ## Yapılan dönüşüm
 

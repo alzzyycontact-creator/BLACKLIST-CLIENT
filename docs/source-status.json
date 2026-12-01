@@ -1,5 +1,5 @@
 {
-  "status": "source-recovery-in-progress",
+  "status": "full-source-maven-build-verified",
   "minecraft": "1.21.11",
   "loader": "fabric",
   "java": 21,
@@ -8,17 +8,28 @@
   "output_java_source_files": 1012,
   "numeric_boolean_cast_occurrences": 0,
   "affected_source_files": 0,
-  "compiled": false,
+  "compiled": true,
   "game_launch_tested": false,
   "reference_jar_report": "docs/reference-jar.json",
   "reference_jar_sha256": "8caea2f11daa6ae5ce0ac74f0135c9b17d050f3e23341b5d8799810e80f5b58e",
   "numeric_boolean_cast_metric": "lines with literal (boolean)0/1 only; not a claim that all type errors are fixed",
   "last_full_compile": {
-    "source_commit": "e8d64df05dffdc13d316631e3db65f1c333e8fdc",
-    "workflow_run": 46679089770,
+    "source_commit": "259e3a9b1b2d7f9f2adc8b18ab97b8deaa30aa13",
+    "workflow_run": 46727436519,
     "source_files": 1012,
-    "javac_errors": 3538,
+    "javac_errors": 0,
     "minecraft_classpath_prepared": true,
-    "compiled": false
+    "compiled": true,
+    "maven_package_successful": true,
+    "game_launch_tested": false,
+    "artifact": {
+      "name": "BlackListClient-1.21.11-compiled",
+      "id": 15533405199,
+      "url": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519/artifacts/15533405199",
+      "archive_bytes": 18578831,
+      "archive_sha256": "7f6ff2a0c2e39d101bb5eed2d5acf3bd74a0284d660c465a72e01e12f24d90a6",
+      "jar_filename": "BlackListClient-1.21.11-2.3.1.jar",
+      "expires_at": "2027-03-01T19:32:15Z"
+    }
   }
 }

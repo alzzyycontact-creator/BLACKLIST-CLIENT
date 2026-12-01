@@ -10,7 +10,7 @@
        Minecraft/Fabric classpath, applies AW, and packages only after javac succeeds. -->
   <packaging>pom</packaging>
   <name>BlackList Client</name>
-  <description>Source checks for the Minecraft 1.21.11 Fabric client; binary build not yet recovered.</description>
+  <description>Full-source Minecraft 1.21.11 Fabric client build through Maven and the Java 21 compiler.</description>
   <url>https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT</url>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

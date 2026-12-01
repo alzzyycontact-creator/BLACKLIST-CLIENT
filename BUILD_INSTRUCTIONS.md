@@ -4,10 +4,14 @@
 
 **Bu ZIP kurulabilir Minecraft modu değildir; kaynak teslimidir.**
 İçinde BlackList'e dönüştürülmüş 1.012 Java kaynak dosyası, varlıklar, `pom.xml`,
-testler ve `.github/workflows/build.yml` bulunur. Kaynak dosyalarının bazıları
-geçersiz decompiler çıktısıdır. Maven artık gerçek Minecraft/Fabric
-classpath'ini hazırlayıp tüm kaynakları derlemeyi dener; tam derlemenin başarıya
-ulaştığı henüz doğrulanmamıştır.
+testler ve `.github/workflows/build.yml` bulunur. Decompiler çıktısındaki derleme
+hataları onarıldı; gerçek Minecraft/Fabric classpath'i üzerinde bütün kaynaklarla
+Maven package başarıyla tamamlandı. Oyun içi açılış testi henüz yapılmadı.
+
+Yeni JAR: [BlackListClient-1.21.11-compiled](https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46727436519/artifacts/15533405199).
+Artifact ZIP'ini açıp `BlackListClient-1.21.11-2.3.1.jar` dosyasını çıkarın.
+Minecraft 1.21.11 + Fabric Loader 0.19.5 + uyumlu Fabric API + Java 21 profiliyle
+önce temiz bir test ortamında deneyin. Kaynak ZIP'ini `mods` dizinine koymayın.
 
 GitHub'a eklenen referans JAR 1.21.11/Fabric sürümündedir. SHA-256 doğrulaması ve
 sabit GitHub commit bağlantısı `docs/reference-jar.json` dosyasındadır. Bu dosya
@@ -78,14 +82,16 @@ karşılaştırır; farklı zlib sürümleri anlamsız bir CI hatası üretmez.
 4. İş akışının **Artifacts** bölümünden:
    - `BlackListClient-1.21.11-sources`: kaynak ZIP'i ve paketleme kaydı;
    - `BlackListClient-build-diagnostics`: JDK derleyici ve Maven hata kayıtları.
-5. `client-readiness` işi mevcut engeller nedeniyle **kırmızı olabilir ve şu an kırmızı
-   olması beklenir**. Ayrı `source-zip` işi yine kaynak ZIP'ini yükler. Maven veya
-   doğrulama başarısız olsa da ZIP için yedek paketleme adımı `always()` ile çalışır.
+   - `BlackListClient-1.21.11-compiled`: yalnızca tam javac/Maven başarılıysa yeni mod JAR'ı.
+5. `client-readiness` işinin Maven ve compiled artifact yükleme adımları yeşil
+   olmalıdır. Sonraki bir değişiklik derlemeyi bozarsa ayrı `source-zip` işi yine
+   kaynakları teslim eder; bu başarısız derlemeyi başarılı göstermez. Artifact'ler
+   süreli saklanır; süresi dolarsa iş akışını yeniden çalıştırın.
 
 **Yeşil kaynak ZIP'i işi = kaynak teslimi başarılı. Çalışan mod üretildi demek değildir.**
 `javac-probe.log` dosyası tüm projedeki hataların envanteri değil, Minecraft'a bağımlı
 olmayan tek bir sınıftaki gerçek hata örnekleridir. Yeni API/Discord/güncelleme
-servislerini ayrıca yapılandırmak ve tam javac/oyun testindeki hataları onarmak gerekir.
+servislerini ayrıca yapılandırmak ve oyun içi davranışı test etmek gerekir.
 
 ## Tam derleyici kayıtları
 

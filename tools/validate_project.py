@@ -142,7 +142,7 @@ def main():
         # mappings and remapping pipeline have been recovered and verified.
         print('BLOCKED: source checks do not establish client compilation. Run mvn package for real Minecraft/Fabric compiler diagnostics. No JAR was produced.', file=sys.stderr)
         return 2
-    print('Source checks only: compilation and Minecraft launch have NOT been verified.')
+    print('Source checks only: this command does not compile the client or test Minecraft launch.')
     return 0
 
 
