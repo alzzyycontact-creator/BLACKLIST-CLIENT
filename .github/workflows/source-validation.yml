@@ -19,7 +19,13 @@ jobs:
           python-version: '3.11'
       - name: Validate recovered source tree with Maven
         run: mvn --batch-mode --no-transfer-progress validate
-      - name: Test validation and packaging guard
+      - name: Install photo-asset test dependency
+        run: python3 -m pip install -r tools/requirements.txt
+      - name: Test source checks, brand assets and standalone AWT shapes
         run: python3 -m unittest discover -s tests -v
+      - name: Check generated brand files are reproducible
+        run: |
+          python3 tools/prepare_brand_assets.py
+          git diff --exit-code -- src/main
       - name: Explain source-only status
         run: cat BUILD_STATUS.md >> "$GITHUB_STEP_SUMMARY"

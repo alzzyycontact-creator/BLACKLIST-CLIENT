@@ -52,7 +52,7 @@ public final class KillFXModule extends Module {
          "Execution",
          "Singularity",
          "Soul Pyre",
-         "Star of David",
+         "BlackList",
          "Tung Tung",
          "Tung Tung Floss",
          "Sakura",
@@ -118,7 +118,7 @@ public final class KillFXModule extends Module {
          case "Execution" -> "Lifts the victim into a double helix, slices the body and drops the skinned pieces onto terrain.";
          case "Singularity" -> "Twists the body into a collapsing star vortex, then releases a sharp ring of light.";
          case "Soul Pyre" -> "Burns the skin away in glowing fragments while spiralling soul embers rise from the body.";
-         case "Star of David" -> "Lifts the body and turns its six skinned parts into two interlocking triangles facing your view.";
+         case "BlackList" -> "Frames a glowing BL emblem with six floating skinned parts facing your view.";
          case "Tung Tung" -> "Summons a towering Tung Tung Sahur, who raises his wooden bat and slams the victim to the ground.";
          case "Tung Tung Floss" -> "Sahur crouches, jumps onto the fallen player and dances the Floss with swinging arms and counter-swaying hips.";
          case "Sakura" -> "A petal shockwave drops the victim, the body blooms into a swirling sphere under a pillar of light, then bursts and settles into a glowing yin-yang seal.";
@@ -283,7 +283,7 @@ public final class KillFXModule extends Module {
          return switch ((String)this.Y.getValue()) {
             case "Execution" -> u8.w.H;
             case "Singularity" -> u8.w.R;
-            case "Star of David" -> u8.w.Y;
+            case "BlackList" -> u8.w.Y;
             case "Tung Tung" -> u8.w.e;
             case "Tung Tung Floss" -> u8.w.K;
             case "Sakura" -> u8.w.y;

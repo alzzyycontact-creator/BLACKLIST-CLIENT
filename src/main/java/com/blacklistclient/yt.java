@@ -52,6 +52,10 @@ public final class yt {
       return new yt.y(Y(var6, var3, var5.from()), Y(var6, var3, var5.to()));
    }
 
+   public static class_243 brandPoint(u8 effect, double age, yt.l plane, class_243 local) {
+      return Y(h(effect, age), plane, local);
+   }
+
    private static class_243 Y(class_243 var0, yt.l var1, class_243 var2) {
       return var0.method_1019(var1.right.method_1021(var2.field_1352 * 1.02)).method_1019(var1.up.method_1021(-var2.field_1350 * 1.02));
    }

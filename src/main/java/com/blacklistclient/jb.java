@@ -139,48 +139,19 @@ public final class jb {
       return new jb.r(var12[0], var12[1], var12[2], r(var12[3], var12[4], var12[5]) * var10);
    }
 
-   private static void i(List<jb.g> var0, double var1, double var3, double var5) {
-      double var7 = 0.58;
-      double var9 = 0.04;
-
-      for (int var11 = 0; var11 < 2; var11++) {
-         for (int var12 = 0; var12 < 3; var12++) {
-            double var13 = (var11 + var12 * 2) * Math.PI / 3.0 + (Math.PI / 2);
-            double var15 = var13 + (Math.PI * 2.0 / 3.0);
-            double var17 = var7 * Math.cos(var13);
-            double var19 = var7 * Math.sin(var13);
-            double var21 = var7 * Math.cos(var15);
-            double var23 = var7 * Math.sin(var15);
-            double var25 = Math.hypot(var21 - var17, var23 - var19);
-            double var27 = -(var23 - var19) / var25 * var9;
-            double var29 = (var21 - var17) / var25 * var9;
-            double var31 = (var21 - var17) / var25 * var9 * 0.6;
-            double var33 = (var23 - var19) / var25 * var9 * 0.6;
-            var17 -= var31;
-            var19 -= var33;
-            var21 += var31;
-            var23 += var33;
-
-            for (int var35 = 0; var35 < 10; var35++) {
-               double var36 = var35 / 10.0;
-               double var38 = (var35 + 1) / 10.0;
-               double var40 = var17 + (var21 - var17) * var36;
-               double var42 = var19 + (var23 - var19) * var36;
-               double var44 = var17 + (var21 - var17) * var38;
-               double var46 = var19 + (var23 - var19) * var38;
-               double var48 = 0.0045 + var11 * 0.0015;
-               var0.add(
-                  new jb.g(
-                     k(var40 + var27, var42 + var29, var1, var3, var5, var48),
-                     k(var44 + var27, var46 + var29, var1, var3, var5, var48),
-                     k(var44 - var27, var46 - var29, var1, var3, var5, var48),
-                     k(var40 - var27, var42 - var29, var1, var3, var5, var48),
-                     true,
-                     false
-                  )
-               );
-            }
-         }
+   private static void i(List<jb.g> quads, double radius, double height, double offset) {
+      for (BlackListBrandShape.Run run : BlackListBrandShape.EMBLEM_RUNS) {
+         double x1 = run.x() * 0.72;
+         double z1 = run.y() * 0.72;
+         double x2 = (run.x() + run.width()) * 0.72;
+         double z2 = (run.y() + run.height()) * 0.72;
+         quads.add(new jb.g(
+            k(x1, z1, radius, height, offset, 0.0045),
+            k(x2, z1, radius, height, offset, 0.0045),
+            k(x2, z2, radius, height, offset, 0.0045),
+            k(x1, z2, radius, height, offset, 0.0045),
+            true, false
+         ));
       }
    }
 

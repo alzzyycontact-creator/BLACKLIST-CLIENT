@@ -64,7 +64,7 @@ public final class g {
             A = null;
             K.k(q);
             m.k(q);
-            q8.u("Crosshair", "Image upload failed; using Star of David until the module is re-enabled", var8);
+            q8.u("Crosshair", "Image upload failed; using BlackList until the module is re-enabled", var8);
             return null;
          }
 
@@ -89,7 +89,7 @@ public final class g {
    private static g.h E() {
       Optional var0 = class_310.method_1551().method_1478().method_14486(g);
       if (var0.isEmpty()) {
-         q8.L("Crosshair", "{} is not in the mod; using Star of David", g);
+         q8.L("Crosshair", "{} is not in the mod; using BlackList", g);
          return null;
       }
 
@@ -98,7 +98,7 @@ public final class g {
          q8.G("Crosshair", "Loaded {} ({}), kept at {}x{}", g, var2.original(), var2.picture().width(), var2.picture().height());
          return var2.picture();
       } catch (IOException | RuntimeException var6) {
-         q8.L("Crosshair", "Could not read {}; using Star of David: {}", g, var6.toString());
+         q8.L("Crosshair", "Could not read {}; using BlackList: {}", g, var6.toString());
          return null;
       }
    }

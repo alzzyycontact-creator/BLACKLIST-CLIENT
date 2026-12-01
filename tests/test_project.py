@@ -14,7 +14,7 @@ spec.loader.exec_module(validator)
 class SourceMigrationTests(unittest.TestCase):
     def test_entire_tree_consistent(self):
         sources, edges = validator.check()
-        self.assertEqual(sources, 1008)
+        self.assertEqual(sources, 1009)
         self.assertEqual(edges, 192)
 
     def test_numeric_casts_are_reported_not_silently_accepted(self):

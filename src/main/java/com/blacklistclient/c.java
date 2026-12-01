@@ -137,19 +137,11 @@ public final class c {
       double var35 = u8.o(var2, 1.75, 2.5);
       double var36 = var9 * var11 * var6 * (0.6 + 0.12 * Math.sin(var2 * 4.0) + var35 * 0.35);
 
-      for (int var37 = 0; var37 < 6; var37++) {
-         yt.y var23 = yt.q(var1, var2, var8, var37);
-         class_243 var39 = var23.center().method_35590(var23.from(), var9);
-         class_243 var25 = var23.center().method_35590(var23.to(), var9);
-         E(var0, var39, var25, 0.065, var4, var5, var36);
-         class_243 var26 = var23.from();
-         var0.V(var26.field_1352, var26.field_1351, var26.field_1350, 0.07 + var35 * 0.055, var2 + var37, ei.R(var5, var36));
-
-         for (int var27 = 0; var27 < 3; var27++) {
-            double var28 = (var2 * 0.45 + var37 * 0.13 + var27 / 3.0) % 1.0;
-            class_243 var30 = var39.method_35590(var25, var28).method_1019(var8.normal().method_1021(0.13));
-            var0.V(var30.field_1352, var30.field_1351, var30.field_1350, 0.025, 0.0, ei.R(var5, var36 * 0.7));
-         }
+      for (e6.e edge : BlackListBrandGeometry.EDGES) {
+         class_243 from = yt.brandPoint(var1, var2, var8, edge.from());
+         class_243 to = yt.brandPoint(var1, var2, var8, edge.to());
+         class_243 center = from.method_35590(to, 0.5);
+         E(var0, center.method_35590(from, var9), center.method_35590(to, var9), 0.025, var4, var5, var36);
       }
 
       double var38 = (var9 * 0.6 + var35 * 0.4) * var11 * var6;

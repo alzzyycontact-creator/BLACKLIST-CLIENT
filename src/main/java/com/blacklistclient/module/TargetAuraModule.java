@@ -1,5 +1,7 @@
 package com.blacklistclient.module;
 
+import com.blacklistclient.BlackListBrandGeometry;
+import com.blacklistclient.e6;
 import com.blacklistclient.c3;
 import com.blacklistclient.c5;
 import com.blacklistclient.e5;
@@ -23,7 +25,7 @@ import net.minecraft.class_310;
 public final class TargetAuraModule extends Module {
    private static TargetAuraModule D;
    private final li n = this.addSetting(
-      new li("Style", "Composed target effect", "Orbit", "Orbit", "Helix", "Energy", "Halo", "Atom", "Vortex", "Scanner", "Star of David")
+      new li("Style", "Composed target effect", "Orbit", "Orbit", "Helix", "Energy", "Halo", "Atom", "Vortex", "Scanner", "BlackList")
    );
    private final li G = this.addSetting(new li("Source", "Read-only target source", "Auto", "Auto", "Aura", "Combat", "Crosshair") {
       @Override
@@ -44,6 +46,7 @@ public final class TargetAuraModule extends Module {
    private final l0 O = this.addSetting(new l0("Color", "Primary color", ez.a));
    private final l0 i = this.addSetting(new l0("Gradient", "Secondary color", ez.f));
    private final ti f = new ti();
+   private final ArrayList<BrandStroke> brandStrokes = new ArrayList<>(576);
    private double r;
    private int m;
    private final c3 u = new c3();
@@ -129,7 +132,7 @@ public final class TargetAuraModule extends Module {
       if (this.n.G("Halo")) {
          return var1 + 0.22;
       } else {
-         return this.n.G("Star of David") && Double.isFinite(this.I) ? this.I : var1 * 0.65;
+         return this.n.G("BlackList") && Double.isFinite(this.I) ? this.I : var1 * 0.65;
       }
    }
 
@@ -137,7 +140,7 @@ public final class TargetAuraModule extends Module {
       this.f.t = 2;
       this.f.G = var1;
       this.f.z = ti.a.O;
-      boolean var6 = this.n.G("Star of David");
+      boolean var6 = this.n.G("BlackList");
       this.f.E = this.f.h = (var2 * 0.75 + 0.35) * (var6 ? 2.6 : 2.0);
       this.f.A = var4 * (this.n.G("Halo") ? 0.08 : (var6 ? 0.1 : 0.8));
       this.f.l = this.p.getValue() ? ez.a : this.O.getValue();
@@ -187,6 +190,7 @@ public final class TargetAuraModule extends Module {
          this.I = Double.NaN;
          this.h.clear();
          this.b.clear();
+         this.brandStrokes.clear();
 
          for (qd.x var5 : this.V) {
             var5.T();
@@ -239,7 +243,7 @@ public final class TargetAuraModule extends Module {
                   this.p(var26, var6, var8, var25, var10, var11);
                } else if (this.n.G("Scanner")) {
                   this.U(var26, var6, var8, var25, var10, var11);
-               } else if (this.n.G("Star of David")) {
+               } else if (this.n.G("BlackList")) {
                   this.g(var26, var6, var8, var25, var10, var11);
                } else {
                   class_243 var12 = var26.method_1031(0.0, var8 + 0.22 + Math.sin(var25 * 0.6) * 0.045, 0.0);
@@ -436,42 +440,27 @@ public final class TargetAuraModule extends Module {
       }
    }
 
-   private void m(class_243 var1, double var2, double var4, double var6, int var8, int var9, double var10, double var12, int var14, boolean var15) {
-      double var16 = this.R.getValue();
-
-      for (int var18 = 0; var18 < 2; var18++) {
-         int var19 = var18 == 0 ? var8 : var9;
-         double var20 = T(var6 * 0.09 * (var18 == 0 ? 1 : -1) + var18 * 0.5);
-
-         for (int var22 = 0; var22 < 3; var22++) {
-            class_243 var23 = q(var1, var2, var4, var18 + var22 * 2);
-            class_243 var24 = q(var1, var2, var4, var18 + var22 * 2 + 2);
-
-            for (int var25 = 0; var25 <= 16; var25++) {
-               double var26 = var25 / 16.0;
-               double var28 = (var22 + var26) / 3.0 - var20;
-               double var30 = Math.exp(-L(var28 - Math.rint(var28)) / 0.006);
-               this.V[var14 + var18 * 3 + var22]
-                  .x(var23.method_35590(var24, var26), var16 * (2.6 + 1.6 * var30) * var12, ei.R(var19, (0.72 + 0.28 * var30) * var10));
-            }
-         }
-
-         if (var15) {
-            int var33 = (int)(var20 * 3.0);
-            this.X(q(var1, var2, var4, var18 + var33 * 2).method_35590(q(var1, var2, var4, var18 + var33 * 2 + 2), var20 * 3.0 - var33), var16 * 2.3, var19);
-         }
-      }
-
-      if (var15) {
-         for (int var32 = 0; var32 < 6; var32++) {
-            this.X(q(var1, var2, var4, var32), var16 * 1.5, var32 % 2 == 0 ? var8 : var9);
+   private void m(class_243 center, double scale, double rotation, double time, int primary, int secondary,
+                  double opacity, double widthScale, int layer, boolean sparks) {
+      int index = 0;
+      for (e6.e edge : BlackListBrandGeometry.EDGES) {
+         double progress = (double)index++ / BlackListBrandGeometry.EDGES.size();
+         int color = ei.R(ei.W(primary, secondary, progress), opacity);
+         class_243 from = brandPoint(center, edge.from(), scale, rotation);
+         class_243 to = brandPoint(center, edge.to(), scale, rotation);
+         brandStrokes.add(new BrandStroke(from, to, this.R.getValue() * widthScale, color));
+         if (sparks && index % 32 == 0) {
+            this.X(from.method_35590(to, T(time * 0.2 + progress)), this.R.getValue() * 1.5, color);
          }
       }
    }
 
-   public static class_243 q(class_243 var0, double var1, double var3, int var5) {
-      double var6 = var3 + Math.floorMod(var5, 6) * Math.PI / 3.0;
-      return var0.method_1031(Math.cos(var6) * var1, 0.0, Math.sin(var6) * var1);
+   private static class_243 brandPoint(class_243 center, class_243 local, double scale, double rotation) {
+      double cos = Math.cos(rotation);
+      double sin = Math.sin(rotation);
+      double x = local.field_1352 * scale;
+      double z = local.field_1350 * scale;
+      return center.method_1031(x * cos - z * sin, 0.0, x * sin + z * cos);
    }
 
    private static double T(double var0) {
@@ -501,6 +490,15 @@ public final class TargetAuraModule extends Module {
 
             for (qd.x var9 : this.V) {
                var1.G(var9, true);
+            }
+
+            for (BrandStroke stroke : brandStrokes) {
+               class_243 from = stroke.from();
+               class_243 to = stroke.to();
+               double width = stroke.width() * (var3 ? 1.8 : 1.0);
+               int color = var3 ? ei.R(stroke.color(), 0.45) : stroke.color();
+               var1.g(from.field_1352, from.field_1351, from.field_1350,
+                  to.field_1352, to.field_1351, to.field_1350, width, width, color, color);
             }
 
             for (TargetAuraModule.h var12 : this.h) {
@@ -542,6 +540,7 @@ public final class TargetAuraModule extends Module {
       this.Z = -1;
       this.h.clear();
       this.b.clear();
+      this.brandStrokes.clear();
 
       for (qd.x var4 : this.V) {
          var4.T();
@@ -550,6 +549,8 @@ public final class TargetAuraModule extends Module {
       this.u.K();
       wc.i.S(2);
    }
+
+   private record BrandStroke(class_243 from, class_243 to, double width, int color) {}
 
    private record h(class_243 center, double radius, double width, int color) {
    }

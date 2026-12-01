@@ -37,7 +37,7 @@ public final class ChinaHatModule extends Module {
    private final l3 b = this.addSetting(new l3("Horns", "Wear the fiery horns", false));
    private final l3 m = this.addSetting(new l3("Dominus", "Wear the Dominus hood", false));
    private final l0 n = this.addSetting(new l0("Kippah Color", "Skullcap fabric color", -15258800));
-   private final l0 U = this.addSetting(new l0("Star Color", "Star of David embroidery", -7517));
+   private final l0 U = this.addSetting(new l0("BlackList Color", "BL emblem embroidery", -7517));
    private final lo s = this.addSetting(S("Kippah Size", "Skullcap radius in blocks", 0.22, 0.15, 0.3, 0.01));
    private final lo z = this.addSetting(S("Kippah Height", "Rounded dome height in blocks", 0.08, 0.03, 0.14, 0.01));
    private final lo v = this.addSetting(new lo("Kippah Offset", "Clearance above the head in blocks", 0.005, 0.0, 0.1, 0.005) {

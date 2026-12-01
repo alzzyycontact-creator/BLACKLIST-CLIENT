@@ -15,8 +15,15 @@ Derleme engelleri ve teslim sınırları: [BUILD_STATUS.md](BUILD_STATUS.md).
   birlikte güncellendi.
 - Depodaki iki fotoğraftan saydam BL ikonları ve BLACKLIST yazı logosu üretildi.
 - Menü ikonu, yüksek çözünürlüklü ikon, başlangıç yazı atlası ve HUD SDF logo yuvası yenilendi.
-- JumpFX'in marka modu `BlackList` oldu; dünya üzerinde BL ambleminin sınır çizgilerini kullanır.
-  Altı parça bekleyen ayrı KillFX geometrisi bozulmasın diye ortak geometri değiştirilmedi.
+- JumpFX ve TargetAura'nın marka modları `BlackList` oldu; dünya üzerinde BL ambleminin
+  fotoğraftan çıkarılan sınır çizgilerini kullanırlar.
+- Custom Crosshair seçenekleri `BlackList` (BL amblemi), `BlackList Text` (BLACKLIST
+  yazı logosu) ve `BlackList Image` (saydam BL resmi) ile yenilendi. Varsayılan,
+  hazır profil ve resim yüklenemediğindeki yedek şekil de BL kullanır.
+- KillFX tam BL çizgilerini gösterir; altı vücut parçası eski sembol yerine amblemin
+  iki yanındaki destek konumlarına yerleşir. Altı parçalık indeks sözleşmesi korundu.
+- Şapka işlemesi gerçek BL dolgusunu kullanır. Rune jump shader'ının merkezindeki
+  eski şekil BL monogramıyla, eski GUI amblem sprite'ı da BL resmiyle değiştirildi.
 - Önceki güncelleme sunucusu, imza kökü ve çalıştırılabilir güncelleyici devreden çıkarıldı.
   Güncelleme ekranı manuel GitHub sürümlerine yönlendirir.
 - Eski Discord uygulama kimliği kaldırıldı. BlackList'e ait bir kimlik yapılandırılana
@@ -37,10 +44,13 @@ Maven kuruluysa aynı kaynak kontrolleri:
 mvn --batch-mode validate
 ```
 
-**Bu komutlar Java derlemesi yapmaz.** `mvn package` bilinen kaynak hatalarını
+**`mvn validate` istemciyi derlemez.** `mvn package` bilinen kaynak hatalarını
 raporlayarak başarısız olur; kaynakları eksik bir JAR'a koyup çalışan mod gibi sunmaz.
 POM şu an yalnızca kaynak doğrulama projesidir, Fabric derleyicisi/remapper değildir.
-GitHub Actions iş akışının yeşil olması da yalnızca kaynak kontrollerini ifade eder.
+Testler JDK 21 varsa sadece Minecraft'tan bağımsız yeni AWT logo sınıfını derleyip
+kontrol eder; bu, client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
+karşılaştırma testleri atlanır. GitHub Actions bu iki bağımlılığı da kuracak şekilde
+ayarlıdır; yeşil sonuç oyun uyumluluğunu göstermez.
 
 ## Görselleri yeniden üretme
 
@@ -53,7 +63,9 @@ python3 tools/validate_project.py
 
 Girdi fotoğrafları depo kökündeki `1796129042308.jpg` (yazı logosu) ve
 `lv_0_20261127153738.jpg` (BL amblemi) dosyalarıdır. Saydam PNG'ler,
-SDF logo yuvası ve JumpFX çizgileri aynı girdilerden üretilir.
+SDF logo yuvası, efekt çizgileri ve crosshair/şapka dolgu geometrileri aynı girdilerden üretilir.
+Tüm fotoğraf testlerini yerelde çalıştırmak için `.venv/bin/python -m unittest discover -s tests -v`
+komutunu kullanabilirsiniz.
 
 ## Entegrasyonlar ve veri uyumluluğu
 

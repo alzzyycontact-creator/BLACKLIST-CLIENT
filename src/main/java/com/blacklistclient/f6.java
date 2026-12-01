@@ -1,25 +1,20 @@
 package com.blacklistclient;
 
 import java.awt.BasicStroke;
-import java.awt.Font;
-import java.awt.FontFormatException;
 import java.awt.Shape;
-import java.awt.font.FontRenderContext;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.PathIterator;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.Path2D.Double;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public final class f6 {
    public static final String h = "Draw Your Own";
-   public static final List<String> Y = List.of("Star of David", "67", "Draw Your Own", "Cross", "Dot", "Heart", "Star", "Crown");
-   private static final List<String> a = List.of("Star of David", "Cross");
+   public static final List<String> Y = List.of("BlackList", "BlackList Text", "Draw Your Own", "Cross", "Dot", "Heart", "Star", "Crown");
+   private static final List<String> a = List.of("Cross");
    private static final double v = 7.0;
    public static final double u = 0.65;
    public static final double X = 1.0;
@@ -27,7 +22,6 @@ public final class f6 {
    public static final double I = 8.0;
    private static final int P = 8;
    static final String y = "/assets/blacklist-client/font/semibold.ttf";
-   private static Shape l;
    private final f6.l M;
    private final double G;
    private final double T;
@@ -81,24 +75,8 @@ public final class f6 {
       double var1 = this.M.size;
 
       return switch (this.M.style) {
-         case "Star of David" -> {
-            double var16 = Math.max(var1 - this.G, var1 / 2.0) / 2.0;
-            double var17 = Math.floor(var16 * this.M.scale) / this.M.scale;
-            double var18 = !(this.M.scale < 1.0) && !(var17 <= 0.0) ? var17 : var16;
-            double var19 = 2.0 * var18;
-            double var13 = var19 * Math.sqrt(3.0) / 2.0;
-            Double var15 = new Double();
-            var15.moveTo(0.0, -var19);
-            var15.lineTo(var13, var18);
-            var15.lineTo(-var13, var18);
-            var15.closePath();
-            var15.moveTo(0.0, var19);
-            var15.lineTo(-var13, -var18);
-            var15.lineTo(var13, -var18);
-            var15.closePath();
-            yield new Area(new BasicStroke((float)this.G, 0, 0, 10.0F).createStrokedShape(var15));
-         }
-         case "67" -> R(t(), var1);
+         case "BlackList" -> R(BlackListBrandShape.emblem(), var1);
+         case "BlackList Text" -> R(BlackListBrandShape.wordmark(), var1);
          case "Draw Your Own" -> this.O();
          case "Cross" -> {
             double var5 = this.U(Math.max(1.0, var1 * 0.3));
@@ -212,23 +190,6 @@ public final class f6 {
       }
 
       return var0;
-   }
-
-   static synchronized Shape t() {
-      if (l != null) {
-         return l;
-      }
-
-      try (InputStream var0 = f6.class.getResourceAsStream("/assets/blacklist-client/font/semibold.ttf")) {
-         if (var0 == null) {
-            throw new IllegalStateException("Missing /assets/blacklist-client/font/semibold.ttf");
-         }
-
-         Font var1 = Font.createFont(0, var0).deriveFont(100.0F);
-         return l = var1.createGlyphVector(new FontRenderContext(null, true, true), "67").getOutline();
-      } catch (IOException | FontFormatException var5) {
-         throw new IllegalStateException("Could not read the 67 font", var5);
-      }
    }
 
    public f6.u K() {

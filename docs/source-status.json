@@ -5,7 +5,7 @@
   "java": 21,
   "input_archive_sha256": "cba3e6c51702ace0568d9a7e253a1cdb78a48924be2de20d0cb5df510ef447a4",
   "input_java_source_files": 1007,
-  "output_java_source_files": 1008,
+  "output_java_source_files": 1009,
   "numeric_boolean_cast_occurrences": 1591,
   "affected_source_files": 259,
   "compiled": false,

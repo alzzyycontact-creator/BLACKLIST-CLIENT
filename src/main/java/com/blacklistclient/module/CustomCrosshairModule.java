@@ -20,11 +20,13 @@ import net.minecraft.class_332;
 import net.minecraft.class_408;
 
 public final class CustomCrosshairModule extends Module {
-   public static final String a = "Tung Tung";
-   private static final Map<String, String> V = Map.of("6-7", "67", "Custom Image", "Tung Tung");
+   public static final String a = "BlackList Image";
+   private static final Map<String, String> V = Map.of(
+      "6-7", "BlackList Text", "67", "BlackList Text", "Custom Image", "BlackList Image", "Tung Tung", "BlackList Image"
+   );
    private static CustomCrosshairModule Y;
    private final li X = this.addSetting(
-      new li("Style", "Crosshair geometry", "Star of David", Stream.concat(f6.Y.stream(), Stream.of("Tung Tung")).toArray(String[]::new)) {
+      new li("Style", "Crosshair geometry", "BlackList", Stream.concat(f6.Y.stream(), Stream.of("BlackList Image")).toArray(String[]::new)) {
          @Override
          public boolean acceptsValue(String var1) {
             return CustomCrosshairModule.V.containsKey(var1) || super.acceptsValue(var1);
@@ -63,7 +65,7 @@ public final class CustomCrosshairModule extends Module {
       this.b.O(() -> !this.m.getValue());
       this.p.O(this.d::getValue);
       this.x.O(() -> f6.b(this.X.getValue()));
-      this.C.O(() -> !this.X.G("Tung Tung"));
+      this.C.O(() -> !this.X.G("BlackList Image"));
       this.S.O(() -> false);
       this.X.a(var0 -> q8.G("Crosshair", "Style selected: {}", var0));
       this.I.a(var0 -> q8.G("Crosshair", "Spin {}", var0 ? "enabled" : "disabled"));
@@ -107,7 +109,7 @@ public final class CustomCrosshairModule extends Module {
    }
 
    public static int X() {
-      return Y == null ? 10 : Y.I(Y.X.G("Tung Tung") ? Y.s : null);
+      return Y == null ? 10 : Y.I(Y.X.G("BlackList Image") ? Y.s : null);
    }
 
    private int I(com.blacklistclient.g.l var1) {
@@ -126,7 +128,7 @@ public final class CustomCrosshairModule extends Module {
    }
 
    public boolean Z() {
-      return this.X.G("Tung Tung");
+      return this.X.G("BlackList Image");
    }
 
    public boolean s() {
@@ -265,7 +267,7 @@ public final class CustomCrosshairModule extends Module {
       int var7 = this.x.getValue().intValue();
       int var8 = this.s();
       com.blacklistclient.g.l var9 = null;
-      if (this.X.G("Tung Tung")) {
+      if (this.X.G("BlackList Image")) {
          double var10 = Math.hypot(var1.method_51448().m00(), var1.method_51448().m01()) * var5.method_22683().method_4495();
          var9 = com.blacklistclient.g.X((int)Math.ceil(2 * var6 * var10), var4);
       }
@@ -292,7 +294,7 @@ public final class CustomCrosshairModule extends Module {
       if (var9 != null) {
          b5.S(var1, var2, var3, var9, var6, var8, var13);
       } else {
-         b5.k(var1, var2, var3, this.X.G("Tung Tung") ? "Star of David" : this.X.getValue(), var6, var7, this.o(), var8, this.C.getValue(), var13, var4);
+         b5.k(var1, var2, var3, this.X.G("BlackList Image") ? "BlackList" : this.X.getValue(), var6, var7, this.o(), var8, this.C.getValue(), var13, var4);
       }
    }
 

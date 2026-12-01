@@ -94,7 +94,7 @@ public final class f_ {
       return List.of(
          new f_.k(var1, Map.of(var1.r(), "Israel Flag")),
          new f_.k(var2, var5),
-         new f_.k(var3, Map.of(var3.K(), "Star of David")),
+         new f_.k(var3, Map.of(var3.K(), "BlackList")),
          new f_.k(var4, Map.of(var4.h(), "Cash", var4.H(), true))
       );
    }

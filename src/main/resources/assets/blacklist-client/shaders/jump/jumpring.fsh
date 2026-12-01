@@ -17,13 +17,22 @@ float hash11(float p) { p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; retur
 float ring(float r, float R, float w) { float x = (r - R) / w; return exp(-x * x); }
 
 
-float sdTri(vec2 p, float s) {
-    const float k = 1.7320508;
-    p.x = abs(p.x) - s;
-    p.y = p.y + s / k;
-    if (p.x + k * p.y > 0.0) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.0;
-    p.x -= clamp(p.x, -2.0 * s, 0.0);
-    return -length(p) * sign(p.y);
+float sdBox(vec2 p, vec2 halfSize) {
+    vec2 d = abs(p) - halfSize;
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+}
+
+// Compact italic BL monogram for the Rune ring's center, not the old emblem.
+float sdBlackList(vec2 p) {
+    p.x -= 0.22 * p.y;
+    float bOuter = min(sdBox(p - vec2(-0.20, -0.105), vec2(0.17, 0.125)),
+                       sdBox(p - vec2(-0.20,  0.105), vec2(0.17, 0.125)));
+    float bHoles = min(sdBox(p - vec2(-0.18, -0.105), vec2(0.065, 0.045)),
+                       sdBox(p - vec2(-0.18,  0.105), vec2(0.065, 0.045)));
+    float b = max(bOuter, -bHoles);
+    float l = min(sdBox(p - vec2(0.085, 0.0), vec2(0.045, 0.23)),
+                  sdBox(p - vec2(0.22, -0.18), vec2(0.18, 0.05)));
+    return min(b, l);
 }
 
 void main() {
@@ -63,8 +72,8 @@ void main() {
 
         float cr = cos(-rot * 1.5), sr = sin(-rot * 1.5);
         vec2  q = mat2(cr, -sr, sr, cr) * uv;
-        float star = min(abs(sdTri(q, 0.44)), abs(sdTri(-q, 0.44)));
-        float lines = smoothstep(px * 1.2, 0.0, star) * step(r, 0.55);
+        float brand = abs(sdBlackList(q));
+        float lines = smoothstep(px * 1.2, 0.0, brand) * step(r, 0.55);
 
         float reveal = step(aw, grow);
         float shape = (outer + glyph * 0.9 + ticks + inner + lines) * reveal;

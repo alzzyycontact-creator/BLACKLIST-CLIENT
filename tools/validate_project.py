@@ -12,6 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src/main'
 OLD = re.compile(b'l' + b'arp', re.IGNORECASE)
+LEGACY_EMBLEM_MODE = re.compile(b'Star of ' + b'David', re.IGNORECASE)
 
 
 def check():
@@ -53,6 +54,7 @@ def check():
                         scan_bytes(archive.read(item), name + '!' + item.filename, depth+1)
         else:
             require(not OLD.search(data), f'Old brand bytes: {name}')
+            require(not LEGACY_EMBLEM_MODE.search(data), f'Legacy emblem mode: {name}')
     for path in sorted(SRC.rglob('*')):
         require(not OLD.search(str(path.relative_to(SRC)).encode()), f'Old brand filename: {path}')
         if path.is_file():
@@ -72,6 +74,7 @@ def check():
         'icon.png': (64,64), 'textures/gui/logo.png': (64,64),
         'textures/gui/logo-hd.png': (512,512), 'textures/gui/startup-brand.png': (512,1408),
         'textures/gui/wordmark.png': (1024,256), 'textures/gui/hud_sdf.png': (1024,1172),
+        'textures/gui/star.png': (100,100), 'crosshair/crosshair.png': (256,128),
     }.items():
         require(png_size(base / name) == size, f'Unexpected texture size: {name}')
     atlas = json.loads((base / 'textures/gui/hud_sdf.json').read_text())
@@ -83,6 +86,20 @@ def check():
     edges = geometry.count('new e6.e(')
     require(6 < edges <= 512, 'Invalid/unbounded BL geometry')
     require('yy.W' not in jump, 'JumpFX still uses old shared outline')
+    crosshair = (java / 'com/blacklistclient/module/CustomCrosshairModule.java').read_text()
+    rasterizer = (java / 'com/blacklistclient/f6.java').read_text()
+    require('"Crosshair geometry", "BlackList"' in crosshair, 'Missing BL crosshair default')
+    require('"BlackList Image"' in crosshair and '"BlackList Text"' in rasterizer, 'Missing branded crosshair choices')
+    require('R(BlackListBrandShape.emblem(), var1)' in rasterizer, 'Crosshair must draw actual BL shape')
+    require('R(BlackListBrandShape.wordmark(), var1)' in rasterizer, 'Text crosshair must draw actual wordmark')
+    aura = (java / 'com/blacklistclient/module/TargetAuraModule.java').read_text()
+    kill = (java / 'com/blacklistclient/c.java').read_text()
+    hat = (java / 'com/blacklistclient/jb.java').read_text()
+    require('for (e6.e edge : BlackListBrandGeometry.EDGES)' in aura, 'TargetAura must draw BL edges')
+    require('for (e6.e edge : BlackListBrandGeometry.EDGES)' in kill, 'KillFX must draw BL edges')
+    require('for (BlackListBrandShape.Run run : BlackListBrandShape.EMBLEM_RUNS)' in hat, 'Hat embroidery must draw BL fill')
+    shader = (base / 'shaders/jump/jumpring.fsh').read_text()
+    require('sdBlackList(q)' in shader and 'sdTri' not in shader, 'Rune shader still uses legacy emblem')
     update = (java / 'com/blacklistclient/update/UpdateRuntime.java').read_text()
     require('service.initialize(' not in update, 'Automatic updater must be unconfigured')
     require('service.launchInstaller(' not in update, 'Unexpected external installer launch')
