@@ -268,7 +268,7 @@ public final class in {
 
    private static void J(t3 var0, String[] var1, boolean var2) {
       if (var1 != null && var1.length >= 9) {
-         class_6903 var3 = class_7887.method_46817().method_57093(JsonOps.INSTANCE);
+         var var3 = class_7887.method_46817().method_57093(JsonOps.INSTANCE);
 
          for (int var4 = 0; var4 < 9; var4++) {
             if (var1[var4] != null && !var1[var4].isBlank()) {
@@ -286,7 +286,7 @@ public final class in {
    }
 
    private static String[] z(t3 var0, boolean var1) {
-      class_6903 var2 = class_7887.method_46817().method_57093(JsonOps.INSTANCE);
+      var var2 = class_7887.method_46817().method_57093(JsonOps.INSTANCE);
       String[] var3 = new String[9];
 
       for (int var4 = 0; var4 < 9; var4++) {

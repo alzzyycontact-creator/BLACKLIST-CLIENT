@@ -223,7 +223,7 @@ public final class t5 {
             return false;
          }
 
-         for (List var3 : this.context) {
+         for (List<String> var3 : this.context) {
             if (var3.stream().noneMatch(var1::contains)) {
                return false;
             }

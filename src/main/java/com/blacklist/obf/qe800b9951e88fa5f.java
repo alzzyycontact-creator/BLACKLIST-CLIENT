@@ -102,7 +102,7 @@ final class qe800b9951e88fa5f {
          } else if (var11.equals("linux")) {
             boolean var13 = var1 != null;
 
-            try (Stream var16 = Files.lines(Path.of("/proc/self/maps"))) {
+            try (var var16 = Files.lines(Path.of("/proc/self/maps"))) {
                String var17 = var16.<String>map(var0x -> var0x.toLowerCase(Locale.ROOT))
                   .filter(var1x -> var1x.contains("/libjdwp.so") || !var13 && var1x.contains("/libinstrument.so"))
                   .findFirst()

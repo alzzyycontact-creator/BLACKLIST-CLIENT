@@ -323,7 +323,7 @@ public final class qk {
             return List.of();
          }
 
-         try (Stream var1 = Files.list(this.u)) {
+         try (var var1 = Files.list(this.u)) {
             return var1.filter(var0 -> var0.toString().endsWith(".json") && Files.isRegularFile(var0, LinkOption.NOFOLLOW_LINKS))
                .map(var0 -> var0.getFileName().toString().replaceFirst("\\.json$", ""))
                .filter(var0 -> {

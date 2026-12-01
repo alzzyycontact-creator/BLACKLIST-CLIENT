@@ -636,7 +636,7 @@ public final class l1 {
       while (!var7.isEmpty()) {
          l1.i var8 = (l1.i)var7.removeFirst();
          Set<java.lang.Long> var9 = q(var0, var8, var4);
-         Set var10 = var9.isEmpty() ? null : o(var0, var9, var3);
+         var var10 = var9.isEmpty() ? null : o(var0, var9, var3);
          if (var10 != null) {
             ArrayList<com.blacklistclient.l1.i> var11 = new ArrayList<>(List.of(var8));
             Iterator var12 = var7.iterator();

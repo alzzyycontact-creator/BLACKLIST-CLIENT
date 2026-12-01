@@ -114,7 +114,7 @@ public final class ud {
 
    public static ud.a D(List<ud.l> var0, int var1, int var2, int var3) {
       int var4 = Math.max(1, var2);
-      ArrayList<java.util.List> var5 = new ArrayList<>();
+      ArrayList<List<ud.l>> var5 = new ArrayList<>();
 
       for (int var6 = 0; var6 < var0.size(); var6 += var4) {
          var5.add(List.copyOf(var0.subList(var6, Math.min(var0.size(), var6 + var4))));
@@ -124,7 +124,7 @@ public final class ud {
       int var7 = Math.max(132, Math.max(var3, 24 + var5.size() * var12 + Math.max(0, var5.size() - 1) * 14));
       double var8 = 0.0;
 
-      for (List var11 : var5) {
+      for (List<ud.l> var11 : var5) {
          var8 = Math.max(var8, var11.stream().mapToDouble(var0x -> 19.0F * var0x.alpha()).sum());
       }
 

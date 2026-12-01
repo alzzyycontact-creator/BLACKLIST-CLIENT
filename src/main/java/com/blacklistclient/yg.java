@@ -276,7 +276,7 @@ public final class yg {
    private static int[] b(float[] var0, int[] var1) {
       int var2 = var1.length / 3;
       float[] var3 = new float[var2 * 3];
-      HashMap var4 = new HashMap();
+      HashMap<Integer, List<Integer>> var4 = new HashMap<>();
 
       for (int var5 = 0; var5 < var2; var5++) {
          int var6 = var5 * 15;
@@ -307,7 +307,7 @@ public final class yg {
             float var21 = 0.0F;
             float var22 = 0.0F;
 
-            for (int var25 : (List)var4.get(var1[var17 * 3 + var19])) {
+            for (int var25 : var4.get(var1[var17 * 3 + var19])) {
                float[] var27 = f(var3[var25 * 3], var3[var25 * 3 + 1], var3[var25 * 3 + 2]);
                if (!(var27[0] * var18[0] + var27[1] * var18[1] + var27[2] * var18[2] < k)) {
                   var20 += var3[var25 * 3];

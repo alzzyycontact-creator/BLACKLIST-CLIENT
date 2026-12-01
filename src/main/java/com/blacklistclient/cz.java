@@ -916,7 +916,7 @@ public final class cz {
             for (var var10 : this.y.entrySet()) {
                ArrayDeque<com.blacklistclient.cz.Type_v> var11 = new ArrayDeque<>();
 
-               for (cz.Type_v var13 : (Deque)var10.getValue()) {
+               for (cz.Type_v var13 : var10.getValue()) {
                   int var14 = var13.preferredSlot == var4 ? Math.min(var8, var13.stack.method_7947()) : 0;
                   var8 -= var14;
                   if (var14 > 0) {
@@ -928,8 +928,8 @@ public final class cz {
                   }
                }
 
-               ((Deque)var10.getValue()).clear();
-               ((Deque)var10.getValue()).addAll(var11);
+               (var10.getValue()).clear();
+               (var10.getValue()).addAll(var11);
             }
 
             q8.v(
@@ -1429,7 +1429,7 @@ public final class cz {
       if (var3 != null) {
          class_2338 var4 = var3.method_11016();
          long var5 = class_1923.method_8331(var4.method_10263() >> 4, var4.method_10260() >> 4);
-         List var7 = (List)this.A.get(var5);
+         var var7 = (List)this.A.get(var5);
          if (var7 != null) {
             var7.remove(var3);
             if (var7.isEmpty()) {
@@ -1449,7 +1449,7 @@ public final class cz {
 
          for (int var9 = var5; var9 <= var6; var9++) {
             for (int var10 = var7; var10 <= var8; var10++) {
-               List var11 = (List)this.A.get(class_1923.method_8331(var9, var10));
+               var var11 = (List)this.A.get(class_1923.method_8331(var9, var10));
                if (var11 != null) {
                   if (var4 == null) {
                      var4 = new ArrayList();
@@ -1869,7 +1869,7 @@ public final class cz {
          int var5 = this.p(var1);
          qh var6 = this.w(var1);
          cz.Type_c var7 = this.I(var3, var5, var6);
-         Map var8 = var1 == null ? Map.of() : this.N.getOrDefault(var1.method_10063(), Map.of());
+         Map<class_1792, Integer> var8 = var1 == null ? Map.of() : this.N.getOrDefault(var1.method_10063(), Map.of());
          var7 = new cz.Type_c(
             Math.max(0, var7.V - var8.getOrDefault(var6.E, 0) - iv.I(var6.E)),
             Math.max(0, var7.f - var8.getOrDefault(var6.S, 0) - iv.I(var6.S)),
@@ -2095,7 +2095,7 @@ public final class cz {
       if (var3 != null && var2.method_31574(var3.method_7909()) && var2.method_7947() >= var3.method_7947() && !class_1799.method_31577(var2, var3)) {
          this.j.put(var1, var2.method_46651(var3.method_7947()));
 
-         for (Deque var5 : this.y.values()) {
+         for (Deque<cz.Type_v> var5 : this.y.values()) {
             ArrayDeque var6 = new ArrayDeque();
 
             for (cz.Type_v var8 : var5) {
@@ -2186,7 +2186,7 @@ public final class cz {
             this.j.remove(var2);
             this.j.put(var1, var4);
 
-            for (Deque var6 : this.y.values()) {
+            for (Deque<cz.Type_v> var6 : this.y.values()) {
                ArrayDeque var7 = new ArrayDeque();
 
                for (cz.Type_v var9 : var6) {

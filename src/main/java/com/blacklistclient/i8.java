@@ -144,7 +144,7 @@ public final class i8 {
                throw new IllegalArgumentException("Unsupported item selection slot");
             }
 
-            LinkedHashMap<java.lang.String, java.lang.Boolean> var2 = new LinkedHashMap<>();
+            LinkedHashMap<String, Object> var2 = new LinkedHashMap<>();
 
             for (String var4 : f()) {
                JsonElement var5 = var0.get(var4);

@@ -238,7 +238,7 @@ public final class uo {
    }
 
    private static <T extends Comparable<T>> int G(class_2769<T> var0, class_2680 var1, class_2680 var2) {
-      List var3 = List.copyOf(var0.method_11898());
+      var var3 = List.copyOf(var0.method_11898());
       int var4 = var3.indexOf(var1.method_11654(var0));
       int var5 = var3.indexOf(var2.method_11654(var0));
       return var4 >= 0 && var5 >= 0 ? Math.floorMod(var5 - var4, var3.size()) : 0;

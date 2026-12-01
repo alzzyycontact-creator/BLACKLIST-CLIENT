@@ -429,7 +429,7 @@ public final class jc {
 
       jc.n var2 = this.F();
       if (q(var2)) {
-         List var3 = this.s(var2, this.i(this.V(var2, 0), var2, List.of(), -1));
+         var var3 = this.s(var2, this.i(this.V(var2, 0), var2, List.of(), -1));
          this.h = var3.indexOf(this.B(var2).getFirst());
          this.K(var3);
       }
@@ -463,7 +463,7 @@ public final class jc {
       this.H.M = true;
       this.H.v(var1);
       jc.n var2 = this.F();
-      List var3 = this.s(var2, this.i(this.V(var2, 0), var2, List.of(), -1));
+      var var3 = this.s(var2, this.i(this.V(var2, 0), var2, List.of(), -1));
       this.h = var3.indexOf(this.H);
       this.K(var3);
    }
@@ -527,7 +527,7 @@ public final class jc {
             }
 
             List<com.blacklistclient.jc.Type_h> var34 = this.i(var6, var4, var5, var8);
-            List var10 = q(var4) ? this.s(var4, var34) : List.of();
+            var var10 = q(var4) ? this.s(var4, var34) : List.of();
             boolean var11 = BlackListClient.b().e().F().k;
             double var12 = var11 ? this.i.a(1.0, 140) : 1.0;
             ue.c var14 = var6.panel();
@@ -761,7 +761,7 @@ public final class jc {
 
       if (q(var2)) {
          this.B(var4, var2);
-         List var12 = this.s(var2, var11);
+         var var12 = this.s(var2, var11);
 
          for (lo var10 : this.B(var2)) {
             if (var10.contains(var1.comp_4798(), var1.comp_4799())) {
@@ -895,7 +895,7 @@ public final class jc {
          } else {
             List<com.blacklistclient.jc.Type_h> var8 = this.i(var5, var3, var4, -1);
             if (q(var3)) {
-               List var9 = this.s(var3, var8);
+               var var9 = this.s(var3, var8);
                this.h = Math.clamp(this.h, 0, var9.size() - 1);
                Object var10 = var9.get(this.h);
                if (var2 == 258) {

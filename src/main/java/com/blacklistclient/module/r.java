@@ -149,7 +149,7 @@ public abstract class r extends Module {
 
    public static void U() {
       q.U().e();
-      List var0;
+      List<r> var0;
       synchronized (R) {
          var0 = List.copyOf(R);
       }
@@ -164,7 +164,7 @@ public abstract class r extends Module {
    }
 
    public static r m$asr() {
-      List var0;
+      List<r> var0;
       synchronized (R) {
          var0 = List.copyOf(R);
       }
@@ -292,7 +292,7 @@ public abstract class r extends Module {
          y = true;
 
          try {
-            List var1;
+            List<r> var1;
             synchronized (R) {
                var1 = List.copyOf(R);
             }

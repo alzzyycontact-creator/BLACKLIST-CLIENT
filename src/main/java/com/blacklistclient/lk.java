@@ -507,7 +507,7 @@ public final class lk {
 
    private boolean b(class_310 var1) {
       if (var1.field_1724.field_7512 instanceof class_1716 var2) {
-         HashMap var7 = new HashMap();
+         HashMap<Integer, Integer> var7 = new HashMap<>();
 
          for (class_1735 var5 : var2.field_7761) {
             if (var5 != null && !(var5.field_7871 instanceof class_1661)) {

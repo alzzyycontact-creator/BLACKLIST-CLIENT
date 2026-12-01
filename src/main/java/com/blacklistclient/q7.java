@@ -2068,7 +2068,7 @@ public class q7 {
          int var4 = this.C(new class_9209(var3));
          if (var4 >= 1) {
             class_310 var5 = class_310.method_1551();
-            Object var6 = var1 == 0 ? var5.field_1724.field_7498 : var5.field_1724.field_7512;
+            class_1703 var6 = var1 == 0 ? var5.field_1724.field_7498 : var5.field_1724.field_7512;
             if (var2 >= 0 && var2 < ((class_1703)var6).field_7761.size()) {
                class_1735 var7 = var6.method_7611(var2);
                if (var7.field_7871 == var5.field_1724.method_31548() && var7.method_34266() < 36) {

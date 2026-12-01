@@ -517,7 +517,7 @@ public final class fl {
                var2.addAll(var82.settings());
             }
 
-            List var78 = var0.getSettings().stream().filter(var1x -> !var2.contains(var1x)).toList();
+            var var78 = var0.getSettings().stream().filter(var1x -> !var2.contains(var1x)).toList();
             if (!var78.isEmpty()) {
                String var83 = var1.isEmpty() ? "Settings" : (var0 instanceof CustomSkyModule ? "General" : "Defaults");
                if (var0 instanceof zu || var0 instanceof StorageESPModule) {

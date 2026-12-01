@@ -120,7 +120,7 @@ public final class fq {
 
    public static List<List<Long>> X(Set<Long> var0) {
       TreeSet var1 = new TreeSet(var0);
-      ArrayList<java.util.List> var2 = new ArrayList<>();
+      ArrayList<List<Long>> var2 = new ArrayList<>();
 
       while (!var1.isEmpty()) {
          long var3 = (Long)var1.iterator().next();

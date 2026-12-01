@@ -107,7 +107,7 @@ public record j1(boolean enabled, int keybind, Map<com.blacklistclient.module.lb
          }
 
          var1.setKeyBind(this.keybind);
-         this.settings.forEach((var0, var1x) -> var0.setValue(var1x));
+         this.settings.forEach((var0, var1x) -> ((com.blacklistclient.module.lb)var0).setValue(var1x));
          var1.setEnabled(this.enabled);
       } catch (RuntimeException var10) {
          RuntimeException var11 = var10;

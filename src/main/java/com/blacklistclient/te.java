@@ -191,7 +191,7 @@ public final class te {
          var14 = Math.max(1, var14);
       }
 
-      HashMap var15 = new HashMap();
+      HashMap<Integer, List<float[]>> var15 = new HashMap<>();
       if (var9 != 0) {
          float var16 = (var7.m00() * (var2 + var4.shiftX) + var7.m20()) * var8;
          float var17 = Math.round((var7.m11() * (var3 + 7 + var4.shiftY) + var7.m21()) * var8);
@@ -712,7 +712,7 @@ public final class te {
             float var8 = -Float.MAX_VALUE;
             float var9 = -Float.MAX_VALUE;
 
-            for (float[] var11 : (List)var5.getValue()) {
+            for (float[] var11 : var5.getValue()) {
                for (int var12 = 0; var12 < 4; var12++) {
                   var6 = Math.min(var6, var11[var12 * 2]);
                   var8 = Math.max(var8, var11[var12 * 2]);

@@ -84,7 +84,7 @@ public final class f_ {
       ChinaHatModule var2 = M(var0, ChinaHatModule.class);
       JumpFXModule var3 = M(var0, JumpFXModule.class);
       HitFXModule var4 = M(var0, HitFXModule.class);
-      LinkedHashMap<com.blacklistclient.module.lb, java.lang.Boolean> var5 = new LinkedHashMap<>();
+      LinkedHashMap<com.blacklistclient.module.lb<?>, Object> var5 = new LinkedHashMap<>();
 
       for (com.blacklistclient.module.lb var7 : var2.L()) {
          var5.put(var7, var7.R().equals("Kippah"));

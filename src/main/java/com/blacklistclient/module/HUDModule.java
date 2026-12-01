@@ -86,7 +86,7 @@ public class HUDModule extends Module {
    }
 
    public List<lb<?>> k(String var1) {
-      List var2 = switch (var1) {
+      var var2 = switch (var1) {
          case "speed" -> this.a();
          case "keybinds" -> List.of(this.C, this.l);
          case "inventory" -> List.of(this.j, this.l);

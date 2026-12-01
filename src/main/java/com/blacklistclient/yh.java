@@ -111,7 +111,7 @@ public final class yh {
 
       for (var var5 : this.R.entrySet()) {
          JsonArray var6 = new JsonArray();
-         ((Set)var5.getValue()).forEach(var6::add);
+         var5.getValue().forEach(var6::add);
          var8.add((String)var5.getKey(), var6);
       }
 

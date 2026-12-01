@@ -186,7 +186,7 @@ public final class l7 {
       for (var var3 : this.U.entrySet()) {
          JsonArray var4 = new JsonArray();
 
-         for (cy var6 : (List)var3.getValue()) {
+         for (cy var6 : var3.getValue()) {
             var4.add(D(var6));
          }
 

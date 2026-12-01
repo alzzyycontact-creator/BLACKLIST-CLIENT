@@ -204,7 +204,7 @@ public final class StaffListModule extends Module {
    private void I(List<StaffListModule.z> var1) {
       class_310 var2 = class_310.method_1551();
       if (var2.method_1562() != null && var2.field_1687 != null) {
-         LinkedHashSet var3 = new LinkedHashSet();
+         LinkedHashSet<String> var3 = new LinkedHashSet<>();
          int var4 = 0;
          int var5 = 0;
 
@@ -220,7 +220,7 @@ public final class StaffListModule extends Module {
          }
 
          this.Y.addAll(var3);
-         List var8 = var3.stream().limit(16L).map(var0 -> (A(var0) ? "+" : "-") + "'" + var0 + "'").toList();
+         var var8 = var3.stream().limit(16L).map(var0 -> (A(var0) ? "+" : "-") + "'" + var0 + "'").toList();
          q8.G(
             "StaffList",
             "Detected {} staff ({} in Vanish) among {} players ({} real, {} with tab text that hides the name) with {} Staff Names; rank labels seen ({} total, + counts as staff): {}",

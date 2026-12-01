@@ -65,7 +65,7 @@ public final class ts {
                   V = 0L;
                }
 
-               HashMap var6 = new HashMap();
+               HashMap<Integer, class_1799> var6 = new HashMap<>();
                class_1661 var7 = var0.field_1724.method_31548();
 
                for (int var8 = 0; var8 < var7.method_5439(); var8++) {

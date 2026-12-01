@@ -832,7 +832,7 @@ public final class gi {
    }
 
    private boolean b$asboolean() {
-      List var1;
+      List<String> var1;
       synchronized (f) {
          var1 = List.copyOf(f);
          f.clear();

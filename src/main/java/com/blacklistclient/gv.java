@@ -418,7 +418,7 @@ public final class gv implements InvocationHandler {
    }
 
    private static Object Y(class_11785 var0, SelfVisualsModule var1, gv.Type_y var2, boolean var3) {
-      Class<class_11659> var4 = var3 ? class_11659.class : class_11785.class;
+      Class<?> var4 = var3 ? class_11659.class : class_11785.class;
       return Proxy.newProxyInstance(var4.getClassLoader(), new Class[]{var4}, (var3x, var4x, var5) -> {
          if (var4x.isDefault()) {
             return InvocationHandler.invokeDefault(var3x, var4x, var5);
@@ -441,7 +441,7 @@ public final class gv implements InvocationHandler {
             int var9 = (Integer)var5[3];
             int[] var10 = (int[])((int[])var5[5]).clone();
             List<net.minecraft.class_777> var11 = List.copyOf(z(var5[6]));
-            LinkedHashMap var12 = new LinkedHashMap();
+            LinkedHashMap<class_2960, List<class_777>> var12 = new LinkedHashMap<>();
 
             for (class_777 var14 : var11) {
                class_12338 var15 = (class_12338)((class_1921)var5[7]).field_64013.field_63987.get("Sampler0");

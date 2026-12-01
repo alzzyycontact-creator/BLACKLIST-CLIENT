@@ -32,7 +32,7 @@ public final class c8 {
       }
 
       String var7 = var5.readUTF();
-      Map var8 = (Map)D(var5, 10, 0);
+      var var8 = (Map)D(var5, 10, 0);
       return new c8.x(var7, var8);
    }
 

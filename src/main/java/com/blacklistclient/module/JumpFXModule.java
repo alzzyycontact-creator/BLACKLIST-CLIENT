@@ -265,7 +265,7 @@ public final class JumpFXModule extends Module {
          }
 
          boolean var5 = this.P.G("BlackList");
-         List var6 = var5 ? BlackListBrandGeometry.EDGES : e6.E(var1, this.E.getValue(), var4);
+         var var6 = var5 ? BlackListBrandGeometry.EDGES : e6.E(var1, this.E.getValue(), var4);
          if (var6.isEmpty()) {
             return null;
          }

@@ -94,12 +94,12 @@ public final class lf implements bq {
    }
 
    static yl r(f9 var0, long var1) throws IOException, InterruptedException {
-      List var3 = var0.s("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "ListNames", var1);
+      var var3 = var0.s("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "ListNames", var1);
       if (var3 != null && var3.size() == 1 && var3.getFirst() instanceof List var4) {
          yl var11 = null;
 
          for (Object var7 : var4.stream().filter(var0x -> var0x instanceof String var1x && O(var1x)).sorted().toList()) {
-            List var8 = var0.s((String)var7, "/org/mpris/MediaPlayer2", "org.freedesktop.DBus.Properties", "GetAll", var1, "org.mpris.MediaPlayer2.Player");
+            var var8 = var0.s((String)var7, "/org/mpris/MediaPlayer2", "org.freedesktop.DBus.Properties", "GetAll", var1, "org.mpris.MediaPlayer2.Player");
             if (var8 != null && var8.size() == 1 && var8.getFirst() instanceof Map var9) {
                yl var12 = c(var9, System.nanoTime());
                if (var12 != null && (var11 == null || var12.playing() && !var11.playing())) {

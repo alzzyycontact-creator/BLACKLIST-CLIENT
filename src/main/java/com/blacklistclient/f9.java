@@ -345,7 +345,7 @@ final class f9 implements AutoCloseable {
          Object var3 = this.X("a(yv)", new int[1], 0);
          if (var3 instanceof List) {
             for (Object var4 : (List)var3) {
-               List var5 = (List)var4;
+               var var5 = (List)var4;
                long var6 = (Long)var5.get(0);
                if (var6 == 5L && var5.get(1) instanceof Long var8) {
                   this.n = var8;

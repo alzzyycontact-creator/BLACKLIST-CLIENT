@@ -126,7 +126,7 @@ public final class n {
    }
 
    public int[] w(int var1) {
-      Map var2 = this.v.get(var1);
+      var var2 = this.v.get(var1);
       return var2 == null ? new int[0] : Arrays.stream(c8.Q(var2, "disabled_slots")).filter(var0 -> var0 >= 0 && var0 < 9).distinct().sorted().toArray();
    }
 
@@ -222,7 +222,7 @@ public final class n {
       }
 
       if (var1 != null && !var1.isEmpty()) {
-         TreeMap var3 = new TreeMap<>(var1);
+         var var3 = new TreeMap<>(var1);
          StringBuilder var4 = new StringBuilder(var2).append('[');
          byte var5 = 1;
 
@@ -275,13 +275,13 @@ public final class n {
    }
 
    public static n I(Map<String, Object> var0, String var1) throws IOException {
-      Map var2 = c8.O(var0, "Metadata");
+      var var2 = c8.O(var0, "Metadata");
       String var3 = c8.J(var2, "Name", "");
       if (var3.isBlank()) {
          var3 = var1;
       }
 
-      Map var4 = c8.O(var0, "Regions");
+      var var4 = c8.O(var0, "Regions");
       if (var4.isEmpty()) {
          throw new IOException("this .litematic file has no regions");
       }
@@ -291,9 +291,9 @@ public final class n {
 
       for (var var8 : var4.entrySet()) {
          if (var8.getValue() instanceof Map) {
-            Map var9 = (Map)var8.getValue();
-            Map var10 = c8.O(var9, "Position");
-            Map var11 = c8.O(var9, "Size");
+            var var9 = (Map<String, Object>)var8.getValue();
+            var var10 = c8.O(var9, "Position");
+            var var11 = c8.O(var9, "Size");
             int var12 = c8.H(var10, "x", 0);
             int var13 = c8.H(var10, "y", 0);
             int var14 = c8.H(var10, "z", 0);
@@ -311,7 +311,7 @@ public final class n {
                int var21 = var15 < 0 ? var12 + var15 + 1 : var12;
                int var22 = var16 < 0 ? var13 + var16 + 1 : var13;
                int var23 = var17 < 0 ? var14 + var17 + 1 : var14;
-               List var24 = c8.U(var9, "BlockStatePalette");
+               var var24 = c8.U(var9, "BlockStatePalette");
                if (var24.isEmpty()) {
                   throw new IOException("region " + (String)var8.getKey() + " has no block palette");
                }
@@ -319,7 +319,7 @@ public final class n {
                int[] var25 = new int[var24.size()];
 
                for (int var26 = 0; var26 < var24.size(); var26++) {
-                  Map var27 = var24.get(var26) instanceof Map var28 ? var28 : Map.of();
+                  var var27 = var24.get(var26) instanceof Map var28 ? var28 : Map.of();
                   TreeMap<java.lang.String, java.lang.String> var38 = new TreeMap<>();
 
                   for (var var30 : c8.O(var27, "Properties").entrySet()) {
@@ -360,7 +360,7 @@ public final class n {
 
                for (Object var46 : c8.U(var9, "TileEntities")) {
                   if (var46 instanceof Map var47) {
-                     Map var48 = var47;
+                     var var48 = var47;
                      var5.H(var21 + c8.H(var48, "x", 0), var22 + c8.H(var48, "y", 0), var23 + c8.H(var48, "z", 0), var48);
                   }
                }
@@ -383,7 +383,7 @@ public final class n {
    }
 
    public static n c(c8.x var0, String var1) throws IOException {
-      Map var2 = var0.tag();
+      var var2 = var0.tag();
       if (c8.o(var2, "Schematic")) {
          var2 = c8.O(var2, "Schematic");
       }
@@ -400,7 +400,7 @@ public final class n {
          Map var7;
          byte[] var8;
          if (var3 >= 3) {
-            Map var9 = c8.O(var2, "Blocks");
+            var var9 = c8.O(var2, "Blocks");
             var7 = c8.O(var9, "Palette");
             var8 = c8.V(var9, "Data");
          } else {
@@ -471,7 +471,7 @@ public final class n {
 
          for (Object var33 : var3 >= 3 ? c8.U(c8.O(var2, "Blocks"), "BlockEntities") : c8.U(var2, "BlockEntities")) {
             if (var33 instanceof Map var34) {
-               Map var35 = var34;
+               var var35 = var34;
                int[] var36 = c8.Q(var35, "Pos");
                if (var36.length == 3) {
                   var23.H(var36[0], var36[1], var36[2], var3 >= 3 && c8.o(var35, "Data") ? c8.O(var35, "Data") : var35);
@@ -493,7 +493,7 @@ public final class n {
 
       ArrayList<java.lang.String> var1 = new ArrayList<>();
 
-      try (Stream var2 = Files.list(var0)) {
+      try (var var2 = Files.list(var0)) {
          var2.filter(var0x -> Files.isRegularFile(var0x)).map(var0x -> var0x.getFileName().toString()).filter(var0x -> {
             String var1x = var0x.toLowerCase(Locale.ROOT);
             return var1x.endsWith(".litematic") || var1x.endsWith(".schem") || var1x.endsWith(".schematic");
@@ -568,12 +568,12 @@ public final class n {
             throw new IOException("this schematic has no blocks");
          }
 
-         HashMap<java.lang.Integer, java.util.Map> var4 = new HashMap<>();
+         HashMap<Integer, Map<String, Object>> var4 = new HashMap<>();
 
          for (var var6 : this.i.entrySet()) {
             Integer var7 = this.Y.get(var6.getKey());
             if (var7 != null) {
-               var4.put(var7, (Map)var6.getValue());
+               var4.put(var7, var6.getValue());
             }
          }
 

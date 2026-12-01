@@ -338,7 +338,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    private void J(boolean var1, class_2338 var2, class_1792 var3, String var4, BooleanSupplier var5) {
       AutoAnchorModule.Type_e var6 = this.W;
       BooleanSupplier var7 = () -> this.W == var6 && this.s == null && this.X() == null;
-      Consumer var8 = var5x -> {
+      Consumer<Boolean> var8 = var5x -> {
          if (!var5x) {
             this.c = "Anchor " + var4 + " rejected; retrying";
          } else {
@@ -542,7 +542,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
          return null;
       }
 
-      var8.sort(Comparator.comparingDouble(e::bound).reversed());
+      var8.sort(Comparator.<e>comparingDouble(e::bound).reversed());
       AutoAnchorModule.Type_e var28 = null;
       double var29 = Double.MAX_VALUE;
       double var30 = 0.0;

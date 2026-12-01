@@ -518,7 +518,7 @@ public final class eq {
             JsonObject var9 = this.x.getAsJsonObject(var8.module.getName());
             h.o(var9.get("enabled"));
             JsonObject var10 = var9.getAsJsonObject("settings");
-            Set var11 = this.r == 1 && var8.module instanceof CustomSkyModule
+            var var11 = this.r == 1 && var8.module instanceof CustomSkyModule
                ? var4
                : var8.values
                   .keySet()

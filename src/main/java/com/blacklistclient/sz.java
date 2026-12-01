@@ -915,7 +915,7 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private void Y(long var1) {
-      Set var4 = null;
+      var var4 = null;
 
       String var3;
       while ((var3 = this.uW.poll()) != null) {
@@ -923,7 +923,7 @@ public final class sz extends s4 implements tc, fk.h {
             var4 = this.h();
          }
 
-         Set var5 = var4;
+         var var5 = var4;
          t5.k var6 = t5.H(var3, var1x -> var5.contains(var1x.toLowerCase(Locale.ROOT)));
          if (this.uN == sz.Type_z.Q && t5.D(var3).contains("sold")) {
             q8.G(this.getName(), "Sell reply: {}", t5.D(var3));

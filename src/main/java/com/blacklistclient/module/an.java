@@ -83,7 +83,7 @@ public final class an {
       double var6 = var1.field_1724.method_5751();
       long var8 = var1.field_1687.method_75260();
       if (s == null || f != var1.field_1687 || h != var2.method_5628() || e != var8 || !var3.equals(J) || a != var4 || I != var6 || Y != var0.q()) {
-         HashMap var10 = new HashMap();
+         HashMap<Long, List<class_238>> var10 = new HashMap<>();
          double var11 = var2.method_23318();
          class_3726 var13 = class_3726.method_16195(var1.field_1724);
          fh.v var14 = (var5, var7) -> {

@@ -111,7 +111,7 @@ final class l {
       float[] var3 = var0.vertices();
       int var4 = var0.colors().length;
       int[] var5 = new int[var4 / 3];
-      HashMap var6 = new HashMap();
+      HashMap<l.h, ArrayList<l.Type_b>> var6 = new HashMap<>();
       HashMap<com.blacklistclient.l.n, java.lang.Integer> var7 = new HashMap<>();
 
       for (int var8 = 0; var8 < var5.length; var8++) {
@@ -146,13 +146,13 @@ final class l {
          }
       }
 
-      ArrayList<java.util.HashSet> var26 = new ArrayList<>();
+      ArrayList<HashSet<Integer>> var26 = new ArrayList<>();
 
       for (int var27 = 0; var27 < var5.length; var27++) {
-         var26.add(new HashSet());
+         var26.add(new HashSet<>());
       }
 
-      for (ArrayList var10 : var6.values()) {
+      for (ArrayList<l.Type_b> var10 : var6.values()) {
          if (var10.size() == 2) {
             ((Set)var26.get(((l.Type_b)var10.get(0)).face)).add(((l.Type_b)var10.get(1)).face);
             ((Set)var26.get(((l.Type_b)var10.get(1)).face)).add(((l.Type_b)var10.get(0)).face);
@@ -162,17 +162,17 @@ final class l {
       int[] var29 = (int[])var5.clone();
 
       for (int var30 = 0; var30 < var5.length; var30++) {
-         int var32 = ((Set)var26.get(var30)).size() == 3 ? 1 : 0;
+         int var32 = (var26.get(var30)).size() == 3 ? 1 : 0;
 
-         for (int var37 : (Set)var26.get(var30)) {
+         for (int var37 : var26.get(var30)) {
             var32 &= var5[var30] != var5[var37] ? 1 : 0;
          }
 
          if (var32 != 0 && (!var1 || var5[var30] >= 0)) {
-            int var34 = var5[((Set)var26.get(var30)).iterator().next()];
+            int var34 = var5[(var26.get(var30)).iterator().next()];
             byte var38 = 1;
 
-            for (int var44 : (Set)var26.get(var30)) {
+            for (int var44 : var26.get(var30)) {
                var38 &= var5[var44] == var34 ? 1 : 0;
             }
 
@@ -184,7 +184,7 @@ final class l {
 
       var5 = var29;
       ArrayList<com.blacklistclient.l.Type_b> var31 = new ArrayList<>();
-      HashMap var33 = new HashMap();
+      HashMap<l.n, Set<l.n>> var33 = new HashMap<>();
 
       for (var var39 : var6.entrySet()) {
          ArrayList<com.blacklistclient.l.Type_b> var41 = (ArrayList)var39.getValue();
@@ -219,7 +219,7 @@ final class l {
                l.n var18 = (l.n)var55.removeFirst();
                var51.add(var18);
 
-               for (l.n var71 : (Set)var33.get(var18)) {
+               for (l.n var71 : var33.get(var18)) {
                   if (var40.add(var71)) {
                      var55.addLast(var71);
                   }

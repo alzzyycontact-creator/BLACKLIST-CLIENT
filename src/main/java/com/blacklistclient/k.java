@@ -69,7 +69,7 @@ public final class k {
       new com.blacklistclient.k.Type_c("miner", "Auto Area Miner", sh::a$assh, new tc.g("Layer 2 of 3", "64%", "Mining toward 120 64 -45", "4m 12s", 0.64)),
       new com.blacklistclient.k.Type_c("builder", "Auto Builder", s0::u$ass0, new tc.g("house", "64%", "Walking to 120 64 -45", "412 placed, 230 missing", 0.64)),
       new com.blacklistclient.k.Type_c(
-         "pilot", "Auto Elytra Pilot", sb::m, new tc.g("12,340 blocks left, about 3m 10s", "64%", "Flying to 1000, -2500", "32 rockets, elytra 412/432", 0.64)
+         "pilot", "Auto Elytra Pilot", sb::getInstance, new tc.g("12,340 blocks left, about 3m 10s", "64%", "Flying to 1000, -2500", "32 rockets, elytra 412/432", 0.64)
       ),
       new com.blacklistclient.k.Type_c("hunter", "Anchor Hunter", sz::Y, new tc.g("4 anchors, 24/h", "4 of 10", "Going to an anchor", "/rtp in 42s", 0.4))
    );
@@ -446,9 +446,9 @@ public final class k {
       if (var0.field_1687 == null || var0.field_1724 == null || var1 == null || !var1.isOperational()) {
          g.H();
       } else if (!var0.method_1493() && var0.field_1687.method_54719().method_54751()) {
-         com.blacklistclient.g.n(var0.field_1687, var0.field_1724, var0.field_1724.method_23317(), var0.field_1724.method_23321(), var0.field_1687.method_54719().method_54748());
+         g.n(var0.field_1687, var0.field_1724, var0.field_1724.method_23317(), var0.field_1724.method_23321(), var0.field_1687.method_54719().method_54748());
       } else {
-         com.blacklistclient.g.e();
+         g.e();
       }
    }
 

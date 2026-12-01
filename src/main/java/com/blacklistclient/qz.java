@@ -167,7 +167,7 @@ final class qz {
       if (this.J && this.G == var1 && !this.Z) {
          class_276 var4 = class_310.method_1551().method_1522();
          this.i$asvoid();
-         Object var5 = var3 ? this.X : var4;
+         class_276 var5 = var3 ? this.X : var4;
 
          try {
             this.q$asvoid();

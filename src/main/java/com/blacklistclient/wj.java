@@ -230,7 +230,7 @@ public final class wj {
          int var7 = 0;
          Throwable var8 = null;
 
-         try (Stream var9 = Files.list(var1)) {
+         try (var var9 = Files.list(var1)) {
             for (Path var11 : var9.toList()) {
                if (Files.isDirectory(var11.resolve("device"))) {
                   var6++;

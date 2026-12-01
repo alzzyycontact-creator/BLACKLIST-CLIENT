@@ -40,7 +40,7 @@ public final class gw {
    public static List<List<class_2338>> u(
       class_243 var0, class_238 var1, class_243 var2, List<Integer> var3, boolean var4, Predicate<class_2338> var5, Predicate<class_2338> var6
    ) {
-      ArrayList<java.util.List> var7 = new ArrayList<>();
+      ArrayList<List<class_2338>> var7 = new ArrayList<>();
 
       for (int var9 : var3) {
          List<net.minecraft.class_2338> var10 = W(var0, var1, var2, var9);

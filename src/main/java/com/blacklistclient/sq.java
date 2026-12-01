@@ -811,7 +811,7 @@ public final class sq extends s4 {
             }
          }
 
-         HashMap var16 = new HashMap();
+         HashMap<String, List<class_2338>> var16 = new HashMap<>();
 
          for (class_2338 var19 : var3) {
             var16.computeIfAbsent(Y(var19.method_10263(), var19.method_10264(), var19.method_10260()), var0 -> new ArrayList<>()).add(var19);

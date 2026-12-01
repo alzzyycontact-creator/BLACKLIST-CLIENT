@@ -45,12 +45,15 @@ public final class RepairTypeQualification {
                     }
                 }.scan(unit,null);
                 Map<Integer,Edit> edits = new TreeMap<>(Comparator.reverseOrder());
-                new TreeScanner<Void,Void>() {
+                new TreePathScanner<Void,Void>() {
                     @Override public Void visitMemberSelect(MemberSelectTree tree, Void unused) {
                         if (tree.getExpression() instanceof IdentifierTree id) {
                             String name=id.getName().toString();
                             String full=imports.getOrDefault(name,unit.getPackageName()+"."+name);
-                            if (shadowNames.contains(name) && types.contains(full+"."+tree.getIdentifier())) {
+                            Tree parent=getCurrentPath().getParentPath().getLeaf();
+                            boolean namespace=(parent instanceof MemberSelectTree select && select.getExpression()==tree)
+                                || (parent instanceof MemberReferenceTree reference && reference.getQualifierExpression()==tree);
+                            if (namespace && shadowNames.contains(name) && types.contains(full+"."+tree.getIdentifier())) {
                                 int start=(int)positions.getStartPosition(unit,id),end=(int)positions.getEndPosition(unit,id);
                                 edits.put(start,new Edit(start,end,full));
                             }

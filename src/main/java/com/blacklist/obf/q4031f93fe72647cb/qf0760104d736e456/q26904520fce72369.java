@@ -108,7 +108,7 @@ public abstract class q26904520fce72369 implements jn.e, wa.k {
       if (var6.J$asboolean() && !t0.V(var5) && !gb.j()) {
          long var7 = t0.u(var5) ? t0.k() : (!qh.I(var5.method_7909()) && !var5.method_57826(class_9334.field_49622) ? 0L : var6.L(var5));
          if (var7 > 0L) {
-            ArrayList var9 = new ArrayList((Collection)var4.getReturnValue());
+            ArrayList<class_2561> var9 = new ArrayList<>(var4.getReturnValue());
             var9.removeIf(var0 -> {
                String var1x = var0.getString().trim().toLowerCase(Locale.ROOT);
                return var1x.startsWith("worth:") || var1x.startsWith("~$") || var1x.contains("$");

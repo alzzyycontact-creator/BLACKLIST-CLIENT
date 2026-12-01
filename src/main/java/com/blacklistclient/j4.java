@@ -319,7 +319,7 @@ public final class j4 {
 
       private static void restoreSetting(com.blacklistclient.module.lb<?> var0, Object var1) {
          if (!Objects.equals(var0.getValue(), var1)) {
-            var0.setValue(var1);
+            ((com.blacklistclient.module.lb)var0).setValue(var1);
          }
       }
 

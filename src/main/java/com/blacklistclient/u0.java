@@ -38,10 +38,10 @@ final class u0 {
       }
 
       var20.addAll(var4);
-      LinkedHashMap var22 = new LinkedHashMap();
+      LinkedHashMap<Integer, List<u0.y>> var22 = new LinkedHashMap<>();
 
       for (u0.y var9 : var20) {
-         List<com.blacklistclient.u0.y> var10 = var22.computeIfAbsent(var9.shown, var0x -> new ArrayList());
+         List<com.blacklistclient.u0.y> var10 = var22.computeIfAbsent(var9.shown, var0x -> new ArrayList<>());
          int var11 = -1;
 
          for (int var12 = 0; var12 < var10.size(); var12++) {
@@ -79,7 +79,7 @@ final class u0 {
       });
 
       for (var var13 : var22.entrySet()) {
-         for (u0.y var15 : (List)var13.getValue()) {
+         for (u0.y var15 : var13.getValue()) {
             if ((Integer)var28.get(var13.getKey()) > 0) {
                int var16 = var15.source;
                if (!var3.isEmpty()) {

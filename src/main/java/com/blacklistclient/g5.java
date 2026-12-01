@@ -92,7 +92,7 @@ final class g5 {
 
    static long r(id.u var0) throws IOException, InterruptedException {
       long var1 = System.nanoTime();
-      CompletableFuture var3 = new CompletableFuture();
+      CompletableFuture<Void> var3 = new CompletableFuture<>();
       ChannelFuture var4 = E(var0, new g5.k(var0, var3)).connect(q(var0, c.getHost()));
       var4.addListener(var1x -> {
          if (!var1x.isSuccess()) {
@@ -119,7 +119,7 @@ final class g5 {
             .set(HttpHeaderNames.ACCEPT, "application/json")
             .set(HttpHeaderNames.USER_AGENT, "Java/" + System.getProperty("java.version"))
             .set(HttpHeaderNames.CONNECTION, HttpHeaderValues.CLOSE);
-         CompletableFuture var5 = new CompletableFuture();
+         CompletableFuture<g5.x> var5 = new CompletableFuture<>();
 
          ChannelFuture var6;
          try {

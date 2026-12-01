@@ -97,7 +97,7 @@ public final class ih {
       G();
       if (!Y && qs.A()) {
          try {
-            Map var2 = D.computeIfAbsent(var0, var0x -> new HashMap<>());
+            var var2 = D.computeIfAbsent(var0, var0x -> new HashMap<>());
             Object var3 = var2.get(var1);
             if (var3 == n) {
                return null;
@@ -172,7 +172,7 @@ public final class ih {
    }
 
    public static void d(Object var0) {
-      Map var1 = D.remove(var0);
+      var var1 = D.remove(var0);
       if (var1 != null) {
          C(var1);
       }

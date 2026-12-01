@@ -208,11 +208,11 @@ public final class g extends fk.y implements uu.m {
       class_243 var2 = V(var1, this.h.getValue() ? this.K.getValue() : 0.0);
       ArrayList<net.minecraft.class_2338> var3 = new ArrayList<>(S(y(var1, var2), this.Y.getValue()));
       var3.sort(
-         Comparator.comparingInt(class_2382::method_10264)
+         Comparator.<class_2338>comparingInt(class_2382::method_10264)
             .thenComparing(Comparator.<class_2338>comparingDouble(var0 -> class_243.method_24953(var0).method_1025(mc.field_1724.method_33571())).reversed())
       );
       if (this.h.getValue() && this.w.getValue()) {
-         var3.sort(Comparator.comparingInt(class_2382::method_10264).thenComparingDouble(var1x -> class_243.method_24953(var1x).method_1025(var2)));
+         var3.sort(Comparator.<class_2338>comparingInt(class_2382::method_10264).thenComparingDouble(var1x -> class_243.method_24953(var1x).method_1025(var2)));
       }
 
       return var3;

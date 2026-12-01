@@ -47,7 +47,7 @@ public final class WalkStyleModule extends Module {
          if (this.isInGame()) {
             var4 = ((getMc().field_1690.method_31044().method_31034()) ? 1 : 0);
             boolean var2 = false;
-            byte var1 = var4;
+            byte var1 = (byte)var4;
             var4 = Integer.signum(var1);
             if ((var4 | -var4) >>> 31 == 0) {
                var4 = 1;

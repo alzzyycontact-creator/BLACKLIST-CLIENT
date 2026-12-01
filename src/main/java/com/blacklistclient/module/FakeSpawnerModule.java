@@ -95,7 +95,7 @@ public final class FakeSpawnerModule extends Module {
 
             @Override
             public class_1799 getModeIcon(String var1) {
-               return var1.equals("None") ? class_1799.field_8037 : this.z.computeIfAbsent(var1, var1x -> var0.method_7854());
+               return var1.equals("None") ? class_1799.field_8037 : this.z.computeIfAbsent(var1, var1x -> net.minecraft.class_7923.field_41178.method_10223(net.minecraft.class_2960.method_60654(var1x)).orElseThrow().comp_349().method_7854());
             }
 
             @Override

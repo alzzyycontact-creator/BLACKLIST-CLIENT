@@ -215,7 +215,7 @@ public final class bv {
 
       List<com.blacklistclient.bv.s> var7 = f(var4.field_1724.method_33571(), var1, var5);
       if (var0 != null) {
-         EnumMap var8 = new EnumMap(class_2350.class);
+         EnumMap<class_2350, Boolean> var8 = new EnumMap<>(class_2350.class);
          var7.removeIf(var3 -> !var8.computeIfAbsent(var3.hit().method_17780(), var2xx -> var0.aimFaceAllowed(var1, var2xx)));
          if (var0.aimsAtFaceCentre(var1)) {
             for (bv.s var10 : var7) {

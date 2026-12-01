@@ -54,7 +54,7 @@ final class yj implements AutoCloseable {
    }
 
    private void a() {
-      LinkedHashMap var1;
+      LinkedHashMap<Path, String> var1;
       synchronized (this) {
          var1 = new LinkedHashMap<>(this.H);
          this.H.clear();

@@ -47,11 +47,11 @@ public final class RemovalsModule extends Module {
    }
 
    public List<lb<?>> C() {
-      return q0.n.stream().map(this.j::get).toList();
+      return q0.n.stream().<lb<?>>map(this.j::get).toList();
    }
 
    public List<lb<?>> V() {
-      return q0.V.stream().map(this.j::get).toList();
+      return q0.V.stream().<lb<?>>map(this.j::get).toList();
    }
 
    public static RemovalsModule o$asRemovalsModule() {

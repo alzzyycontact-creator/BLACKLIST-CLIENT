@@ -242,7 +242,7 @@ public final class MenuBackgroundModule extends Module {
                Files.createDirectories(var1);
 
                List var2;
-               try (Stream var3 = Files.list(var1)) {
+               try (var var3 = Files.list(var1)) {
                   var2 = var3.filter(var0 -> Files.isRegularFile(var0))
                      .map(var0 -> var0.getFileName().toString())
                      .filter(MenuBackgroundModule::k)

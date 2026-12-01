@@ -50,7 +50,7 @@ final class qe {
          return null;
       }
 
-      if (b == null || com.blacklistclient.b.m != var1) {
+      if (b == null || b.m != var1) {
          qe.g var2 = null;
 
          try {

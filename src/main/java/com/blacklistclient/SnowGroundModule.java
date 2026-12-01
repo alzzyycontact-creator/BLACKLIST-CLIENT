@@ -177,11 +177,11 @@ public final class SnowGroundModule extends Module {
             if (this.v.getValue()) {
                int var15;
                label37: {
-                  cs var10 = this.y;
+                  
                   if (mc.field_1724.method_24828()) {
                      var15 = ((mc.field_1724.method_5765()) ? 1 : 0);
                      boolean var5 = false;
-                     byte var4 = var15;
+                     byte var4 = (byte)var15;
                      var15 = Integer.signum(var4);
                      if ((var15 | -var15) >>> 31 == 0) {
                         int var12 = ((mc.field_1724.method_7325()) ? 1 : 0);
@@ -203,7 +203,7 @@ public final class SnowGroundModule extends Module {
                   var15 = 0;
                }
 
-               var10.F(var1, ((var15) != 0), qo.K(), this.p.getValue());
+               this.y.F(var1, ((var15) != 0), qo.K(), this.p.getValue());
             } else {
                this.y.V();
             }
