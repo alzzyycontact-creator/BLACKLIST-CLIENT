@@ -378,7 +378,7 @@ public final class g8 {
          this.u = var5;
       }
 
-      public int z(g8.k var1) {
+      public int compareTo(g8.k var1) {
          int var2 = Double.compare(this.K, var1.K);
          return var2 != 0 ? var2 : Double.compare(this.w, var1.w);
       }

@@ -33,12 +33,12 @@ public class q85ea1f17078aac5b {
       index = 1
    )
    private class_243 A(class_243 var1) {
-      return this instanceof class_746 var2 ? TargetStrafeModule.N(var2, var1) : var1;
+      return ((Object)this) instanceof class_746 var2 ? TargetStrafeModule.N(var2, var1) : var1;
    }
 
    @Inject(method = "method_6007()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1309;method_6070()V"))
    private void w(CallbackInfo var1) {
-      if (this instanceof class_746 var2) {
+      if (((Object)this) instanceof class_746 var2) {
          GrimSpeedModule.c(var2);
       }
    }
@@ -59,7 +59,7 @@ public class q85ea1f17078aac5b {
          var1 = var3.B(var1);
       }
 
-      b var4 = b.e();
+      b var4 = b.getInstance();
       if (var4 != null) {
          var1 = var4.S(var1);
       }

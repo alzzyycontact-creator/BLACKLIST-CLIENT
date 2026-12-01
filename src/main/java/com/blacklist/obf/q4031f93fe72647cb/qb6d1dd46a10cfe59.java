@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class qb6d1dd46a10cfe59 {
    @Inject(method = {"method_8430", "method_8478"}, at = @At("HEAD"), cancellable = true)
    private void y(float var1, CallbackInfoReturnable<Float> var2) {
-      if (this instanceof class_638 && NoWeatherModule.b()) {
+      if (((Object)this) instanceof class_638 && NoWeatherModule.b()) {
          var2.setReturnValue(0.0F);
       }
    }

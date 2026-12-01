@@ -119,11 +119,11 @@ public final class sq extends s4 {
          return var3 == null || sq.mc.field_1724.field_6012 - var3.tick >= 80L;
       }
 
-      public int W(class_2818 var1) {
+      public int sections(class_2818 var1) {
          return var1.method_12006().length;
       }
 
-      public boolean E(class_2818 var1, int var2) {
+      public boolean candidate(class_2818 var1, int var2) {
          class_2826 var3 = var1.method_12006()[var2];
          return !var3.method_38292() && var3.method_19523(sq.this::I);
       }
@@ -133,7 +133,7 @@ public final class sq extends s4 {
          sq.this.B.clear();
       }
 
-      public void K(class_2818 var1, int var2) {
+      public void scan(class_2818 var1, int var2) {
          class_2826 var3 = var1.method_12006()[var2];
 
          for (int var4 = 0; var4 < 16; var4++) {

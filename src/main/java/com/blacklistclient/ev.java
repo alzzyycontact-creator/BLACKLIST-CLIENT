@@ -232,7 +232,7 @@ public final class ev implements AutoCloseable {
          this.E.onSubscribe(var1);
       }
 
-      public void y(List<ByteBuffer> var1) {
+      public void onNext(List<ByteBuffer> var1) {
          for (ByteBuffer var3 : var1) {
             this.R = this.R + var3.remaining();
          }

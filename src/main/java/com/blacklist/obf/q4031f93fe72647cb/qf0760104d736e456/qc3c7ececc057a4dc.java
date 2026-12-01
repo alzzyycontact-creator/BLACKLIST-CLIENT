@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class qc3c7ececc057a4dc {
    @Inject(method = "method_8321", at = @At("HEAD"), cancellable = true)
    private void A(class_2338 var1, CallbackInfoReturnable<class_2586> var2) {
-      if (this instanceof class_638 var3) {
+      if (((Object)this) instanceof class_638 var3) {
          class_2636 var5 = cz.T$ascz().u(var3, var1);
          if (var5 != null) {
             var2.setReturnValue(var5);

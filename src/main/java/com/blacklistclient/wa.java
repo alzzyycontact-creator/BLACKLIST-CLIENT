@@ -7,11 +7,11 @@ public final class wa {
    }
 
    public static boolean x(class_1799 var0) {
-      return var0 != null && var0 instanceof wa.k var1 && var1.fakeSpawner$isWithdrawnBone();
+      return var0 != null && ((Object)var0) instanceof wa.k var1 && var1.fakeSpawner$isWithdrawnBone();
    }
 
    public static void C(class_1799 var0, boolean var1) {
-      if (var0 != null && !var0.method_7960() && var0 instanceof wa.k var2) {
+      if (var0 != null && !var0.method_7960() && ((Object)var0) instanceof wa.k var2) {
          var2.fakeSpawner$setWithdrawnBone(var1);
       }
    }

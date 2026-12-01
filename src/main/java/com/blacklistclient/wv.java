@@ -86,7 +86,7 @@ public final class wv {
                   return var1x != null && var3.field_1761 != null && !var3.field_1761.method_2923() && !var4.method_3144() && var4.field_3944.method_76760()
                      ? cr.l(() -> {
                         class_1269 var4x = var3.field_1761.method_2919(var4, class_1268.field_5808);
-                        q8.G("Eating", "Started {} from slot {} with {} open: {}", var0, var4.method_31548().field_7545, var1.getClass().getSimpleName(), var4x);
+                        q8.G("Eating", "Started {} from slot {} with {} open: {}", var0, var4.method_31548().field_7545, var1x.getClass().getSimpleName(), var4x);
                      })
                      : false;
                }

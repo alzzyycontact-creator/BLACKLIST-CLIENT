@@ -233,7 +233,7 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   public static sb m() {
+   public static sb getInstance() {
       return az;
    }
 
@@ -1306,7 +1306,7 @@ public final class sb extends s4 implements tc {
          return sb.Type_n.b;
       } else {
          int var3 = this.l();
-         int var4 = this.r();
+         int var4 = this.currentCapacity();
          boolean var5 = this.t();
          int var6 = var5 && this.R(wh.Type_z.S) ? 1 : 0;
          if (var3 >= 0 && var3 <= this.s$asint() && (!var5 || this.J$asint() <= 0 && var6 == 0) && this.u$asint() >= 0) {
@@ -1335,7 +1335,7 @@ public final class sb extends s4 implements tc {
 
    private void v$asvoid() {
       int var1 = this.l();
-      int var2 = this.r();
+      int var2 = this.currentCapacity();
       class_1799 var3 = mc.field_1724.method_6118(class_1304.field_6174);
       if (var1 >= 0 && var3.method_7986() && var1 < var2) {
          if (this.aR - this.a8 < 2) {
@@ -1687,7 +1687,7 @@ public final class sb extends s4 implements tc {
 
    private int s$asint() {
       int var1 = this.v$asint();
-      int var2 = this.r();
+      int var2 = this.currentCapacity();
       return Math.max(var1 >= 3 ? 50 : (var1 >= 1 ? 80 : 110), (int)(var2 * (var1 >= 3 ? 0.15 : (var1 >= 1 ? 0.2 : 0.27))));
    }
 
@@ -2021,7 +2021,7 @@ public final class sb extends s4 implements tc {
       return var1.method_31574(class_1802.field_8833) && var1.method_7963() ? var1.method_7936() - var1.method_7919() : -1;
    }
 
-   private int r() {
+   private int currentCapacity() {
       class_1799 var1 = mc.field_1724.method_6118(class_1304.field_6174);
       return var1.method_31574(class_1802.field_8833) ? var1.method_7936() : 432;
    }
@@ -2348,7 +2348,7 @@ public final class sb extends s4 implements tc {
             this.p(),
             var1 < 0.0 ? "" : Math.round(var1 * 100.0) + "%",
             var4 != null && !var4.isBlank() ? var4 : "Starting",
-            com.blacklistclient.w.A(mc.field_1724) + " rockets" + (var3 >= 0 ? ", elytra " + var3 + "/" + this.r() : ""),
+            com.blacklistclient.w.A(mc.field_1724) + " rockets" + (var3 >= 0 ? ", elytra " + var3 + "/" + this.currentCapacity() : ""),
             var1
          );
       } else {

@@ -46,7 +46,7 @@ public final class gw {
          List<net.minecraft.class_2338> var10 = W(var0, var1, var2, var9);
          var7.add(var10);
          if (var4) {
-            List var11 = a(var10, var5, var6);
+            List<net.minecraft.class_2338> var11 = a(var10, var5, var6);
             if (!var11.isEmpty()) {
                var7.add(var11);
             }

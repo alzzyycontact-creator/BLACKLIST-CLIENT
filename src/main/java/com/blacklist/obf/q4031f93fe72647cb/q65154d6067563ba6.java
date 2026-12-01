@@ -111,7 +111,7 @@ public abstract class q65154d6067563ba6 implements q3, qx {
    @Unique
    private void j(class_332 var1, int var2, int var3, float var4, Operation<Void> var5) {
       GUIAnimationModule var6 = GUIAnimationModule.Z();
-      this.y = this instanceof class_465 && var6 != null && var6.w();
+      this.y = ((Object)this) instanceof class_465 && var6 != null && var6.w();
       this.R = this.y ? var6.s(this.K) : 1.0F;
       if (!this.y) {
          var5.call(new Object[]{var1, var2, var3, var4});

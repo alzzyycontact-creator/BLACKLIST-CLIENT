@@ -61,7 +61,7 @@ public final class b extends fk.y implements uu.m {
       });
    }
 
-   public static b e() {
+   public static b getInstance() {
       return D;
    }
 

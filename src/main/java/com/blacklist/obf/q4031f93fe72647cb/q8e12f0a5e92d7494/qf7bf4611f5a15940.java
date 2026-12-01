@@ -18,7 +18,7 @@ public abstract class qf7bf4611f5a15940 {
 
    @Inject(method = "method_25402", at = @At("HEAD"), cancellable = true)
    private void W(class_11909 var1, boolean var2, CallbackInfoReturnable<Boolean> var3) {
-      if (sh.p$asboolean() && this instanceof class_490) {
+      if (sh.p$asboolean() && ((Object)this) instanceof class_490) {
          var3.setReturnValue(true);
          if (this.field_2787 != null && this.field_2787.method_7681()) {
             sh.R(this.field_2787.method_7677());

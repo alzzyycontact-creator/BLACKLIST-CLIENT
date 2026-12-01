@@ -163,20 +163,20 @@ public class q7 {
          return var3;
       } else if (var4.isDealtHandLocked()) {
          return var4;
-      } else if (var0.m()) {
+      } else if (var0.hasLocalSwapState()) {
          return var0;
-      } else if (var1.m()) {
+      } else if (var1.hasLocalSwapState()) {
          return var1;
-      } else if (var2.m()) {
+      } else if (var2.hasLocalSwapState()) {
          return var2;
-      } else if (var3.m()) {
+      } else if (var3.hasLocalSwapState()) {
          return var3;
       } else {
-         return var4.m() ? var4 : var0;
+         return var4.hasLocalSwapState() ? var4 : var0;
       }
    }
 
-   private boolean m() {
+   final boolean hasLocalSwapState() {
       return this.Z != q7.Type_v.I || this.n5 >= 0 || this.T >= 1 || this.V >= 0;
    }
 
@@ -191,7 +191,7 @@ public class q7 {
       }
 
       qq var1 = qq.f();
-      return var1.o != null ? var1 : qr.h();
+      return ((q7)var1).o != null ? var1 : qr.h();
    }
 
    private boolean X() {

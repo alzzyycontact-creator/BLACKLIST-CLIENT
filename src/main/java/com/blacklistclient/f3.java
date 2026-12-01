@@ -310,7 +310,7 @@ final class f3 {
                   return;
                }
 
-               List var15 = var13.stream().filter(var1x -> var1x.host() == this.U[0] || var1x.viewer() == this.U[1]).toList();
+               List<com.blacklistclient.u4.d> var15 = var13.stream().filter(var1x -> var1x.host() == this.U[0] || var1x.viewer() == this.U[1]).toList();
                List var16 = var15.isEmpty() ? var13 : var15;
                var12 = (u4.d)var16.get(var10.nextInt(var16.size()));
             }

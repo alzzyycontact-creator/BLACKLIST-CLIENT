@@ -200,7 +200,7 @@ public final class ya {
          var1.request(1L);
       }
 
-      public void r(List<ByteBuffer> var1) {
+      public void onNext(List<ByteBuffer> var1) {
          for (ByteBuffer var3 : var1) {
             if (this.M.size() + var3.remaining() > this.F) {
                this.H.cancel();

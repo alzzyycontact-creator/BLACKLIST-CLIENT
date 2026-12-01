@@ -10,7 +10,7 @@ import net.minecraft.class_9334;
 
 public final class jn {
    public static void Y(class_1799 var0, boolean var1) {
-      if (!var0.method_7960() && var0 instanceof jn.e var2) {
+      if (!var0.method_7960() && ((Object)var0) instanceof jn.e var2) {
          var2.fakeElytra$setRealPurchase(var1);
       }
    }
@@ -19,7 +19,7 @@ public final class jn {
    }
 
    public static class_1799 Q(class_1799 var0) {
-      if (!var0.method_7960() && var0 instanceof jn.e var1) {
+      if (!var0.method_7960() && ((Object)var0) instanceof jn.e var1) {
          var1.fakeSpawner$setPreview(true);
       }
 
@@ -27,7 +27,7 @@ public final class jn {
    }
 
    public static boolean Z(class_1799 var0) {
-      return var0 != null && !var0.method_7960() && var0 instanceof jn.e var1 && var1.fakeSpawner$isPreview();
+      return var0 != null && !var0.method_7960() && ((Object)var0) instanceof jn.e var1 && var1.fakeSpawner$isPreview();
    }
 
    public static String x(class_1799 var0) {
@@ -55,7 +55,7 @@ public final class jn {
    }
 
    public static boolean N(class_1799 var0) {
-      return var0 != null && !var0.method_7960() && var0 instanceof jn.e var1 && var1.fakeElytra$isRealPurchase();
+      return var0 != null && !var0.method_7960() && ((Object)var0) instanceof jn.e var1 && var1.fakeElytra$isRealPurchase();
    }
 
    public interface e {

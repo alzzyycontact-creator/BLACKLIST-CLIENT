@@ -68,7 +68,7 @@ public final class fg {
             var9.field_3665 = false;
             this.Y[var2] = var9;
             this.h[var2] = true;
-            ((q2ee3efb11fe52f83)this.T[var2]).blacklistWalkChildren().put("blacklist_walk_joint", var9);
+            ((q2ee3efb11fe52f83)(Object)this.T[var2]).blacklistWalkChildren().put("blacklist_walk_joint", var9);
          }
       }
    }
@@ -164,7 +164,7 @@ public final class fg {
       int u, int v, float x, float y, float z, float w, float h, float d, float growX, float growY, float growZ, boolean mirror, float texW, float texH
    ) {
       static fg.b of(class_630 var0) {
-         return of(((q2ee3efb11fe52f83)var0).blacklistWalkCubes());
+         return of(((q2ee3efb11fe52f83)(Object)var0).blacklistWalkCubes());
       }
 
       static fg.b of(List<class_628> var0) {

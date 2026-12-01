@@ -68,7 +68,7 @@ public final class lh {
          var1.request(1L);
       }
 
-      public void T(List<ByteBuffer> var1) {
+      public void onNext(List<ByteBuffer> var1) {
          for (ByteBuffer var3 : var1) {
             if (var3.remaining() > this.L - this.C.size()) {
                this.K.cancel();

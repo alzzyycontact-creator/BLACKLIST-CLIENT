@@ -189,7 +189,7 @@ public final class f_ {
                throw var12;
             }
          } else {
-            List var6 = p(var5, this.f);
+            List<com.blacklistclient.f_.k> var6 = p(var5, this.f);
             this.u = false;
             if (!var4.getAsBoolean()) {
                this.u = true;
@@ -231,7 +231,7 @@ public final class f_ {
             }
 
             List<com.blacklistclient.f_.k> var4 = u(var1);
-            List var5 = p(var4, this.f);
+            List<com.blacklistclient.f_.k> var5 = p(var4, this.f);
 
             try {
                T(var4, null);

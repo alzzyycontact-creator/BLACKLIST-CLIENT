@@ -273,11 +273,11 @@ public final class k {
       }
 
       int var2 = switch (var0.s) {
-         case "notifications" -> wt.T().h();
+         case "notifications" -> wt.T().h() ? 1 : 0;
          case "target" -> wc.X() == null && (p == null || !(h.u() > 0.01)) ? 0 : 1;
          case "effects" -> !var1.field_1724.method_6026().isEmpty() ? 1 : 0;
          case "keybinds" -> 1;
-         case "modules" -> BlackListClient.b().G().M().stream().anyMatch(var0x -> var0x.isOperational());
+         case "modules" -> BlackListClient.b().G().M().stream().anyMatch(var0x -> var0x.isOperational()) ? 1 : 0;
          case "armor" -> {
             HUDModule var5 = HUDModule.y();
             yield var5 != null
@@ -287,9 +287,9 @@ public final class k {
                ? 1
                : 0;
          }
-         case "cooldowns", "staffs" -> y4.p(var0.s, y4.L(var0.s, false));
-         case "crosshair" -> var1.field_1690.method_31044().method_31034();
-         case "island" -> IslandLyricsModule.S();
+         case "cooldowns", "staffs" -> y4.p(var0.s, y4.L(var0.s, false)) ? 1 : 0;
+         case "crosshair" -> var1.field_1690.method_31044().method_31034() ? 1 : 0;
+         case "island" -> IslandLyricsModule.S() ? 1 : 0;
          default -> 1;
       };
       return var2 != 0 ? "Visible" : "Waiting for content";
@@ -446,9 +446,9 @@ public final class k {
       if (var0.field_1687 == null || var0.field_1724 == null || var1 == null || !var1.isOperational()) {
          g.H();
       } else if (!var0.method_1493() && var0.field_1687.method_54719().method_54751()) {
-         g.n(var0.field_1687, var0.field_1724, var0.field_1724.method_23317(), var0.field_1724.method_23321(), var0.field_1687.method_54719().method_54748());
+         com.blacklistclient.g.n(var0.field_1687, var0.field_1724, var0.field_1724.method_23317(), var0.field_1724.method_23321(), var0.field_1687.method_54719().method_54748());
       } else {
-         g.e();
+         com.blacklistclient.g.e();
       }
    }
 

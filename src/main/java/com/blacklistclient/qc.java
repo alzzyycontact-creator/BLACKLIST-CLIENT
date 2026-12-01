@@ -47,7 +47,7 @@ public class qc extends q7 {
 
    public void R(int var1) {
       int var2 = a(var1);
-      int var3 = this.L(var2);
+      int var3 = this.selectSafeSlot(var2);
       if (!c(var3)) {
          this.clearQueue();
       } else {
@@ -111,7 +111,7 @@ public class qc extends q7 {
       }
 
       if (this.getPendingValue() == -1) {
-         int var2 = this.L(this.oT);
+         int var2 = this.selectSafeSlot(this.oT);
          if (c(var2)) {
             this.o9 = this.oT;
             super.queueForceSequence(var2);
@@ -220,7 +220,7 @@ public class qc extends q7 {
       return c(var2) && var1 == this.containerIndexForValue(var2);
    }
 
-   private int L(int var1) {
+   private int selectSafeSlot(int var1) {
       class_310 var2 = class_310.method_1551();
       ArrayList<java.lang.Integer> var3 = new ArrayList<>();
       ArrayList<java.lang.Integer> var4 = new ArrayList<>();

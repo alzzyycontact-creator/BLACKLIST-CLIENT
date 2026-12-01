@@ -239,7 +239,7 @@ public final class wp {
       }
 
       if (W.p == wp.z.r) {
-         com.blacklistclient.module.b var2 = com.blacklistclient.module.b.e();
+         com.blacklistclient.module.b var2 = com.blacklistclient.module.b.getInstance();
          if (!z() || var2 == null || !var2.F()) {
             k(wp.z.r);
          }

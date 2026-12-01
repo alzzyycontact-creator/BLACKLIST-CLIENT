@@ -20,7 +20,7 @@ public abstract class qc402d46f82bdf47d {
          float var4 = var3.blacklist$emoteWeight();
          if (!(var4 <= 0.0F)) {
             ej.F((class_572<?>)(Object)this, var3.blacklist$emoteSample(), var4);
-            if (this instanceof class_591 && var1 instanceof class_10055 var5) {
+            if (((Object)this) instanceof class_591 && var1 instanceof class_10055 var5) {
                float[] var6 = ej.y(var3.blacklist$emoteSample(), var4);
                if (var6 != null) {
                   ((wm)(Object)this).blacklistApplyJoints(var6, var5);

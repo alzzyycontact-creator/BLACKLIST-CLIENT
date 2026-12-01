@@ -301,7 +301,7 @@ public final class wi {
    }
 
    public static class_276 p(class_276 var0) {
-      return r ? w.k(D) : var0;
+      return r ? com.blacklistclient.w.k(D) : var0;
    }
 
    public static void h() {
@@ -393,7 +393,7 @@ public final class wi {
          int var4 = var3 != 0 && w.G() ? 1 : 0;
          i6 var5 = I;
          qz.Type_j var6 = var3 == 0 ? var5::L : (var3x, var5x, var6x, var7x) -> {
-            y(var3x, var5x, var6x, var7x, var4, var0);
+            y(var3x, var5x, var6x, var7x, var4 != 0, var0 != 0);
             var5.L(var3x, var5x, var6x, var7x);
          };
          boolean var7 = w.o(D, var1, ((var0) != 0), w::n, var6);

@@ -282,7 +282,7 @@ public final class l1 {
 
       var28.remove(g8.M(var3, var4, var5));
       var28.removeAll(var14);
-      List var45 = var41;
+      List<com.blacklistclient.l1.i> var45 = var41;
 
       for (byte var48 = 6; var28.isEmpty() && var16 && var48 < Math.min(var37.size(), 48); var48 += 6) {
          var41 = var37.subList(var48, Math.min(var48 + 6, var37.size()));

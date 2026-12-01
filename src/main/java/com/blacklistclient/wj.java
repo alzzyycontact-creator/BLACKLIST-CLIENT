@@ -228,7 +228,7 @@ public final class wj {
          TreeSet<java.lang.String> var5 = new TreeSet<>();
          int var6 = 0;
          int var7 = 0;
-         RuntimeException var8 = null;
+         Throwable var8 = null;
 
          try (Stream var9 = Files.list(var1)) {
             for (Path var11 : var9.toList()) {

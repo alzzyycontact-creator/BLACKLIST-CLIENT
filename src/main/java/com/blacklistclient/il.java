@@ -56,7 +56,7 @@ public final class il {
             }
          }
 
-         Map var8 = u0.U(var1, var2, var6, d);
+         Map<java.lang.Integer, com.blacklistclient.u0.i> var8 = u0.U(var1, var2, var6, d);
          if (!var8.equals(d)) {
             d = var8;
             C.clear();

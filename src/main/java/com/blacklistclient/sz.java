@@ -369,7 +369,7 @@ public final class sz extends s4 implements tc, fk.h {
       int var2 = this.X(var1);
       this.u1.clear();
       class_243 var3 = mc.field_1724.method_33571();
-      List var4 = var1.keySet()
+      List<net.minecraft.class_2338> var4 = var1.keySet()
          .stream()
          .map(var0 -> new class_2338(g8.x(var0), g8.T(var0), g8.G(var0)))
          .sorted(Comparator.comparingDouble(var1x -> var3.method_1025(class_243.method_24953(var1x))))
@@ -779,7 +779,7 @@ public final class sz extends s4 implements tc, fk.h {
                                     this.m$asvoid();
                                     break;
                                  case Q:
-                                    this.r();
+                                    this.resetInternalState();
                                     break;
                                  case u:
                                     this.uQ = true;
@@ -1857,7 +1857,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.ur = this.uC;
    }
 
-   private void r() {
+   private void resetInternalState() {
       if (this.uC - this.ur > 200) {
          this.R("the Sell menu took too long (step " + (this.ue + 1) + ")");
       } else {

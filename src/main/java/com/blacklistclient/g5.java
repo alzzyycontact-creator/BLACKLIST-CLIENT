@@ -211,7 +211,7 @@ final class g5 {
          var1.writeAndFlush(this.p.retain());
       }
 
-      protected void y(ChannelHandlerContext var1, FullHttpResponse var2) {
+      protected void channelRead0(ChannelHandlerContext var1, FullHttpResponse var2) {
          this.N.complete(new g5.x(var2.status().code(), var2.content().toString(StandardCharsets.UTF_8)));
          var1.close();
       }

@@ -13,7 +13,7 @@ public class q8aa931314e3410c7 {
    @Inject(method = "method_8532", at = @At("RETURN"), cancellable = true)
    private void S(CallbackInfoReturnable<Long> var1) {
       TimeChangerModule var2 = TimeChangerModule.e();
-      if (this instanceof class_638 && var2 != null) {
+      if (((Object)this) instanceof class_638 && var2 != null) {
          long var3 = (Long)var1.getReturnValue();
          long var5 = var2.A(var3);
          if (var5 != var3) {

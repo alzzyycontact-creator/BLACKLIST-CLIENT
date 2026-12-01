@@ -65,6 +65,16 @@ public final class RepairTypeQualification {
                         }
                         return super.visitTypeCast(tree,unused);
                     }
+                    @Override public Void visitInstanceOf(InstanceOfTree tree, Void unused) {
+                        ExpressionTree expression=tree.getExpression();
+                        boolean mixinThis=source.contains("@Mixin(") && expression instanceof IdentifierTree id && id.getName().contentEquals("this");
+                        boolean finalItemAccessor=tree.getType()!=null && Set.of("jn.e","wa.k").contains(tree.getType().toString());
+                        if((mixinThis || finalItemAccessor) && !expression.toString().contains("(Object)")) {
+                            int start=(int)positions.getStartPosition(unit,expression),end=(int)positions.getEndPosition(unit,expression);
+                            edits.put(start,new Edit(start,end,"((Object)"+source.substring(start,end)+")"));
+                        }
+                        return super.visitInstanceOf(tree,unused);
+                    }
                     @Override public Void visitBinary(BinaryTree tree, Void unused) {
                         if (source.contains("@Mixin(") && (tree.getKind()==Tree.Kind.EQUAL_TO || tree.getKind()==Tree.Kind.NOT_EQUAL_TO)) {
                             for (var operand : List.of(tree.getLeftOperand(),tree.getRightOperand())) {

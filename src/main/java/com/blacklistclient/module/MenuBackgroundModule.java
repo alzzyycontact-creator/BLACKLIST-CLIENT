@@ -278,7 +278,7 @@ public final class MenuBackgroundModule extends Module {
       this.y = "Loading " + var1;
       Path var4 = W();
       x.execute(() -> {
-         List var5 = List.of();
+         List<net.minecraft.class_1011> var5 = List.of();
 
          try {
             Path var6 = var4.resolve(var1).normalize();

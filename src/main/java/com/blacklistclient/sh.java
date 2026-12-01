@@ -1319,7 +1319,7 @@ public final class sh extends s4 implements tc, fk.h {
                         } else {
                            this.P();
                            this.s$asvoid();
-                           this.r();
+                           this.resetInternalState();
                            if (this.wR >= 0 && mc.field_1724.field_6012 - this.wd >= 100) {
                               this.wd = mc.field_1724.field_6012;
                               this.HS = this.C();
@@ -2545,7 +2545,7 @@ public final class sh extends s4 implements tc, fk.h {
       } else {
          this.P();
          this.s$asvoid();
-         this.r();
+         this.resetInternalState();
          if (mc.field_1724.field_6012 - this.wd >= 100) {
             this.wd = mc.field_1724.field_6012;
             this.HS = this.q$asint();
@@ -2881,7 +2881,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void r() {
+   private void resetInternalState() {
       if (this.Y != null && !bv.P(this.Y)) {
          if (mc.field_1687.method_8320(this.Y).method_26215()) {
             this.iB++;

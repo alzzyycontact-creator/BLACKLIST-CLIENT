@@ -168,8 +168,8 @@ public final class wq {
             var4.add(Integer.parseInt(var13.d.substring(6)));
          }
 
-         List var12 = var4.stream().filter(var1x -> var1.getOrDefault("stock:" + var1x, -1) < 1).toList();
-         List var14 = var4.stream().filter(var1x -> var1.getOrDefault("stock:" + var1x, -1) == 1).toList();
+         List<java.lang.Integer> var12 = var4.stream().filter(var1x -> var1.getOrDefault("stock:" + var1x, -1) < 1).toList();
+         List<java.lang.Integer> var14 = var4.stream().filter(var1x -> var1.getOrDefault("stock:" + var1x, -1) == 1).toList();
          if (var12.size() == var2.size() && var14.size() == var3.size()) {
             wq.f var7 = this.l.stream().filter(var0 -> var0.U == 2 && var0.D == 1 && f(var0.d)).findFirst().orElse(null);
             int var8 = var7 == null ? -1 : Integer.parseInt(var7.d.substring(6));

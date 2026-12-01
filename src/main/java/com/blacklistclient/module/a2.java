@@ -108,7 +108,7 @@ public final class a2 {
 
       public Type_n() {
          super("45-45-10", "Shows a chosen item of the 45/45/10 table as the winner, visually only", com.blacklistclient.q.n.P);
-         this.o("Side Bind", "Cycle first, second and middle winner", this::j);
+         this.o("Side Bind", "Cycle first, second and middle winner", this::cycleWinner);
          this.o("From Hand Bind", "Store the item in your hand as the item of the current Winner", () -> this.M());
          this.t$aslw("Dispenser Bind", hu.Type_q.g);
          this.e("Select table", hu.Type_q.g);
@@ -140,7 +140,7 @@ public final class a2 {
          m(var1.f);
       }
 
-      private void j() {
+      private void cycleWinner() {
          this.a.setValue(this.a.G("First") ? "Second" : (this.a.G("Second") ? "Middle" : "First"));
          m("45/45/10 winner: " + this.a.getValue());
       }
@@ -298,7 +298,7 @@ public final class a2 {
       public g() {
          super("Arrow Game", "Shows the arrow dispenser and item frames for a win or a loss, visually only", com.blacklistclient.q.n.X);
          this.o("Side Bind", "Switch between win and lose", this::Z);
-         this.o("Note Block Bind", "Look at a note block and press to bind it as the fake press trigger", this::j);
+         this.o("Note Block Bind", "Look at a note block and press to bind it as the fake press trigger", this::bindNoteBlock);
          this.o("X Map Bind", "Hold the filled map used as the X mark and press to store it", () -> {
             yu.o$asyu().M();
             m("Arrow Game: X map stored");
@@ -348,7 +348,7 @@ public final class a2 {
          this.x.a(var1 -> this.applySettings());
       }
 
-      private void j() {
+      private void bindNoteBlock() {
          class_310 var1 = class_310.method_1551();
          if (var1.field_1687 != null
             && var1.field_1765 instanceof class_3965 var2
@@ -518,7 +518,7 @@ public final class a2 {
 
       public l() {
          super("Blackjack Force Only", "Prepares the dispenser for the draw you want; the server decides what drops", com.blacklistclient.q.n.x);
-         this.O("Side Bind", "Cycle Auto, Player and Dealer", this::u, true);
+         this.O("Side Bind", "Cycle Auto, Player and Dealer", this::cycleDrawSide, true);
          this.o("Import Hotbar Bind", "Read the card map templates from your hotbar", this::D);
          this.t$aslw("Dispenser Bind", hu.Type_q.k);
          this.e("Select table", hu.Type_q.k);
@@ -550,7 +550,7 @@ public final class a2 {
          }
       }
 
-      private void u() {
+      private void cycleDrawSide() {
          this.J.P();
          m("Blackjack Force Only draws for: " + this.J.getValue());
       }
@@ -701,7 +701,7 @@ public final class a2 {
 
       public s() {
          super("Paper", "Shows the chosen table's paper draw as the higher one, visually only", com.blacklistclient.q.n.C);
-         this.o("Side Bind", "Switch the target between host and viewer", this::A);
+         this.o("Side Bind", "Switch the target between host and viewer", this::cyclePaperSide);
          this.t$aslw("Host Dispenser Bind", hu.Type_q.U);
          this.e("Select host table", hu.Type_q.U);
          this.t$aslw("Viewer Dispenser Bind", hu.Type_q.o);
@@ -721,7 +721,7 @@ public final class a2 {
          this.e.a(var1 -> this.applySettings());
       }
 
-      private void A() {
+      private void cyclePaperSide() {
          this.T.setValue(this.T.G("Host") ? "Viewer" : "Host");
          m("Paper: " + this.T.getValue());
       }

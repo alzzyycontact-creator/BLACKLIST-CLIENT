@@ -20,7 +20,7 @@ public class q9cd26b18a2be4ed3 {
       at = @At("RETURN")
    )
    private void b(CallbackInfo var1) {
-      if (this instanceof class_746 var2) {
+      if (((Object)this) instanceof class_746 var2) {
          SpeedModule.c(var2);
          TargetStrafeModule.r(var2);
          GrimSpeedModule.u(var2);

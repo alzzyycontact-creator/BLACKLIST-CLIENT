@@ -422,7 +422,7 @@ public final class eq {
                throw var12;
             }
          } else {
-            List var6 = X(var5, this.x);
+            List<com.blacklistclient.eq.g> var6 = X(var5, this.x);
             this.k = false;
 
             try {
@@ -474,7 +474,7 @@ public final class eq {
                return false;
             }
 
-            List var5 = X(var4, this.x);
+            List<com.blacklistclient.eq.g> var5 = X(var4, this.x);
 
             try {
                E(var4, null);

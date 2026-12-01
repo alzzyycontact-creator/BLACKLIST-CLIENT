@@ -62,7 +62,7 @@ public abstract class z8 extends Module {
          return z8.this.J.p(class_1923.method_8331(var1, var2), z8.this.a, z8.this.D.getValue().longValue() * 20L);
       }
 
-      public int x(class_2818 var1) {
+      public int sections(class_2818 var1) {
          return var1.method_12006().length;
       }
 
@@ -73,17 +73,17 @@ public abstract class z8 extends Module {
          z8.this.beginScan();
       }
 
-      public void c(class_2818 var1) {
+      public void begin(class_2818 var1) {
          this.begin();
          z8.this.beginChunk(var1);
       }
 
-      public boolean u(class_2818 var1, int var2) {
+      public boolean candidate(class_2818 var1, int var2) {
          int var3 = var1.method_31607() + var2 * 16;
          return var3 + 15L >= z8.this.minimumY() && var3 <= z8.this.maximumY() && z8.this.sectionCandidate(var1, var2);
       }
 
-      public void x(class_2818 var1, int var2) {
+      public void scan(class_2818 var1, int var2) {
          int var3 = var1.method_31607() + var2 * 16;
          class_2826 var4 = var1.method_12006()[var2];
          int var5 = (int)Math.min(15L, (long)z8.this.maximumY() - var3);

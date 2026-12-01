@@ -88,7 +88,7 @@ public final class cv {
 
    public static <T> T q(List<T> var0, Predicate<T> var1, Function<T, cv.z> var2, double var3, double var5) {
       for (int var7 = var0.size() - 1; var7 >= 0; var7--) {
-         Object var8 = var0.get(var7);
+         T var8 = var0.get(var7);
          if (var1.test(var8) && ((cv.z)var2.apply(var8)).contains(var3, var5, 12)) {
             return (T)var8;
          }
