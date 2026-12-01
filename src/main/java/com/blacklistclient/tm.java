@@ -707,15 +707,16 @@ public final class tm extends t1 {
                }
 
                var3 = (fl.u)var9.next();
-               var4 = () -> var3.settings().stream().anyMatch(com.blacklistclient.module.lb::B);
-               if (!var3.collapsed()) {
+               final fl.u group = var3;
+               var4 = () -> group.settings().stream().anyMatch(com.blacklistclient.module.lb::B);
+               if (!group.collapsed()) {
                   break;
                }
 
-               String var5 = var3.title().toLowerCase(Locale.ROOT);
-               tm.Type_k var6 = new tm.Type_k(() -> (this.r.contains(var3.title()) ? "Hide " : "Show ") + var5, () -> {
-                  if (!this.r.remove(var3.title())) {
-                     this.r.add(var3.title());
+               String var5 = group.title().toLowerCase(Locale.ROOT);
+               tm.Type_k var6 = new tm.Type_k(() -> (this.r.contains(group.title()) ? "Hide " : "Show ") + var5, () -> {
+                  if (!this.r.remove(group.title())) {
+                     this.r.add(group.title());
                   }
 
                   this.e();
