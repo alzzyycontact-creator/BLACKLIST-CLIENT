@@ -90,7 +90,7 @@ public final class h {
 
    public static h.s y(JsonObject var0, List<Module> var1) {
       String var2 = Y(f(var0, "name", 32));
-      String var3 = f(var0, var0.has("blacklistVersion") ? "blacklistVersion" : "larpVersion", 40);
+      String var3 = f(var0, "blacklistVersion", 40);
       String var4 = f(var0, "minecraftVersion", 40);
 
       for (String var6 : List.of(var3, var4)) {

@@ -257,7 +257,7 @@ public final class sh extends s4 implements tc, fk.h {
    private int HP = -1000000000;
    private int R;
    private double ws;
-   static final double wo = 0.035;
+   static final double StartupTimeline = 0.035;
    static final int i5 = 80;
    static final double u = 6.0;
    private final Set<class_2338> n = new HashSet<>();

@@ -1,7 +1,6 @@
 package com.blacklistclient;
 
 import com.blacklistclient.module.WingsModule;
-import com.blacklistclient.module.FreeCharacterModule;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.class_10799;
@@ -49,7 +48,6 @@ public final class u_ {
    public void W(class_332 var1, hc var2, x var3, ht var4, int var5, int var6, boolean var7, boolean var8) {
       class_310 var9 = class_310.method_1551();
       this.q = null;
-      this.Z.setInteractionEnabled(FreeCharacterModule.canGrab());
       if (this.Z.c() && GLFW.glfwGetMouseButton(var9.method_22683().method_4490(), 0) != 1) {
          this.Z.k();
       }
@@ -57,12 +55,12 @@ public final class u_ {
       List<com.blacklistclient.module.ChinaHatModule.a> var10 = gm.O$asList();
       WingsModule.g var11 = gm.f();
       yx.x var12 = yx.B(var2, gm.s(var10, var11));
-      int var13 = FreeCharacterModule.characterVisible() && var12.visible() && var9.method_18506() == null && var9.method_1569() ? 1 : 0;
+      int var13 = var12.visible() && var9.method_18506() == null && var9.method_1569() ? 1 : 0;
       long var14 = System.nanoTime();
       yx.o var16 = this.Z.K(var14, ((var13) != 0), var7, var8, var3.W(), var12, var2.width(), var5, var6);
       this.K = var16.nameOpacity();
       this.B(var16);
-      if (FreeCharacterModule.characterVisible() && var12.visible() && var16.stage() != yx.s.g) {
+      if (var12.visible() && var16.stage() != yx.s.g) {
          yx.g var17 = var16.toy();
          if (var17 != null) {
             this.O(var9, var17, var14);

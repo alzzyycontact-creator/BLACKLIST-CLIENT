@@ -3,7 +3,7 @@ package com.blacklistclient.module;
 import com.blacklistclient.BlackListClient;
 import com.blacklistclient.ei;
 import com.blacklistclient.gu;
-import com.blacklistclient.hh;
+import com.blacklistclient.AnimatedMainMenuScreen;
 import com.blacklistclient.it;
 import com.blacklistclient.q8;
 import com.blacklistclient.qb;
@@ -147,7 +147,7 @@ public final class MenuBackgroundModule extends Module {
                this.g(var6);
             }
 
-            if (this.Q.G("Main menu") && !(getMc().field_1755 instanceof hh)) {
+            if (this.Q.G("Main menu") && !(getMc().field_1755 instanceof AnimatedMainMenuScreen)) {
                return false;
             }
 

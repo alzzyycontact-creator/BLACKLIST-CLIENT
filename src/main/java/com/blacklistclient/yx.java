@@ -10,7 +10,7 @@ public final class yx {
    private long E = -1L;
    private boolean Z;
    private boolean A;
-   private boolean interactionEnabled = true;
+   private boolean t;
    private double U;
    private double T;
    private double R;
@@ -80,7 +80,7 @@ public final class yx {
       yx.o var11 = this.f(var1, var3, var4, var5, var6, var7, var8, var9, var10);
       this.G = var11.stage();
       this.N = var7;
-
+      this.t = var4;
       this.P = var11.pose().bodyYaw();
       return var11;
    }
@@ -98,7 +98,7 @@ public final class yx {
       }
 
       if (var6 && var7.visible()) {
-         if (!this.interactionEnabled) {
+         if (!var4) {
             this.M = null;
          }
 
@@ -202,13 +202,8 @@ public final class yx {
       return var0 * var0 * var0 * (var0 * (var0 * 6.0 - 15.0) + 10.0);
    }
 
-   public void setInteractionEnabled(boolean enabled) {
-      this.interactionEnabled = enabled;
-      if (!enabled) this.M = null;
-   }
-
    public boolean I(double var1, double var3) {
-      if (this.N == null || !this.N.visible() || !this.interactionEnabled || !this.v.s) {
+      if (this.N == null || !this.N.visible() || !this.t || !this.v.s) {
          return false;
       } else if (this.M == null) {
          return this.G != yx.s.o ? false : qg.G((var1 - this.N.centerX()) / this.N.scale(), (var3 - this.N.floorY()) / this.N.scale() + 1.15, false);

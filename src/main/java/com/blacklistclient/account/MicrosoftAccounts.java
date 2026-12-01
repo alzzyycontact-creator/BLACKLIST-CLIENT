@@ -129,7 +129,7 @@ public final class MicrosoftAccounts {
    }
 
    public boolean canReturn(class_310 var1) {
-      return this.launcherUser != null && var1.method_1548() != this.launcherUser;
+      return this.launcherUser != null && var1.method_1548() != this.launcherUser && !this.launcherUser.method_1674().equals("0");
    }
 
    public class_320 launcher() {
@@ -292,9 +292,7 @@ public final class MicrosoftAccounts {
       class_310 var2 = class_310.method_1551();
       if (this.canReturn(var2)) {
          class_320 var3 = var2.method_1548();
-         this.run(var1, "Preparing the launcher account...", () -> this.launcherUser.method_1674().equals("0")
-            ? ClientAccountState.prepareOffline(var2, this.launcherUser)
-            : ClientAccountState.prepare(var2, this.launcherUser), var3x -> this.apply(var1, var3, var3x));
+         this.run(var1, "Preparing the launcher account...", () -> ClientAccountState.prepare(var2, this.launcherUser), var3x -> this.apply(var1, var3, var3x));
       }
    }
 

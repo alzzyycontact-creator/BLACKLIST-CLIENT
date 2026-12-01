@@ -79,7 +79,7 @@ public final class si extends class_1044 {
          int var5 = h(var10.method_4307(), var10.method_4323());
 
          for (int var11 = 1; var11 < var5; var11++) {
-            var1.add(ca.x((class_1011)var1.getLast()));
+            var1.add(StartupTextureLoader.x((class_1011)var1.getLast()));
          }
 
          return var1;

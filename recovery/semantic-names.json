@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "policy": "Only class roles demonstrated by the supplied source are named. Unknown symbols retain their recovered spelling; original proprietary names are not asserted.",
+  "classes": {
+    "com.blacklistclient.c4": "com.blacklistclient.StartupBrandResources",
+    "com.blacklistclient.ca": "com.blacklistclient.StartupTextureLoader",
+    "com.blacklistclient.sx": "com.blacklistclient.StartupOverlayRenderer",
+    "com.blacklistclient.wo": "com.blacklistclient.StartupTimeline",
+    "com.blacklistclient.hh": "com.blacklistclient.AnimatedMainMenuScreen",
+    "com.blacklist.obf.q4031f93fe72647cb.q547eec88caa7047d": "com.blacklist.obf.q4031f93fe72647cb.StartupOverlayMixin"
+  },
+  "evidence": {
+    "StartupBrandResources": "Startup resource identifiers and motion preference loader, subclass of texture loader.",
+    "StartupTextureLoader": "Loads and uploads startup image/typography textures.",
+    "StartupOverlayRenderer": "Splash overlay drawing entrypoint called by startup mixin.",
+    "StartupTimeline": "Shared startup animation timestamps/state read by original mixin and renderer.",
+    "AnimatedMainMenuScreen": "Original screen renders logo, animated title and main menu controls.",
+    "StartupOverlayMixin": "Mixin targeting Minecraft class_425 splash overlay with original injection points."
+  }
+}

@@ -1,3 +1,7 @@
+"""Clean restart contract: retain the supplied menu and splash behavior."""
+import hashlib
+import importlib.util
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,47 +12,66 @@ ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / 'src/main/java/com/blacklistclient'
 
 
-class MenuRecoveryTests(unittest.TestCase):
-    def test_splash_is_presentation_only_and_cannot_cancel_vanilla_completion(self):
-        source = (ROOT / 'src/main/java/com/blacklist/obf/q4031f93fe72647cb/q547eec88caa7047d.java').read_text()
-        self.assertIn('@Inject(method = "method_25394", at = @At("TAIL"))', source)
-        self.assertNotIn('cancellable = true', source)
-        self.assertNotIn('.cancel()', source)
-        self.assertNotIn('method_18502(', source)  # overlay removal belongs to Minecraft
-        self.assertNotIn('method_74218', source)  # never override vanilla grace/error handling
-        self.assertIn('catch (RuntimeException error)', source)
+class CleanRestartTests(unittest.TestCase):
+    def test_verified_original_inputs_and_complete_restoration(self):
+        manifest = json.loads((ROOT / 'recovery/upstream-manifest.json').read_text())
+        sources = list((ROOT / 'upstream/java').rglob('*.java'))
+        self.assertEqual(len(sources), 1007)
+        for path in sources:
+            rel = path.relative_to(ROOT / 'upstream/java').as_posix()
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), manifest['files'][rel], rel)
+        self.assertEqual(len(list((ROOT / 'src/main/java').rglob('*.java'))), 1009)
 
-    def test_free_character_registered_and_name_hidden_without_disabling_profiles(self):
-        self.assertIn('new FreeCharacterModule()', (JAVA / 'module/lr.java').read_text())
-        module = (JAVA / 'module/FreeCharacterModule.java').read_text()
-        self.assertIn('"Free Character"', module)
-        self.assertIn('"Hide Name"', module)
-        self.assertIn('"Show Character"', module)
-        self.assertIn('instance.isOperational()', module)  # works out of world, honors module restrictions
-        menu = (JAVA / 'hh.java').read_text()
-        self.assertIn('FreeCharacterModule.nameHidden() ? "Profiles"', menu)
-        self.assertIn('this.accountLabel()', menu)
-        self.assertIn('new com.blacklistclient.account.OfflineAccountsScreen', menu)
-        renderer = (JAVA / 'u_.java').read_text()
-        self.assertIn('this.Z.setInteractionEnabled(FreeCharacterModule.canGrab())', renderer)
-        self.assertIn('FreeCharacterModule.characterVisible()', renderer)
+    def test_original_splash_injection_contract_preserved(self):
+        original = (ROOT / 'upstream/java/com/larp/obf/q4031f93fe72647cb/q547eec88caa7047d.java').read_text()
+        source = (ROOT / 'src/main/java/com/blacklist/obf/q4031f93fe72647cb/StartupOverlayMixin.java').read_text()
+        import re
+        self.assertEqual(re.findall(r'@Inject\([^\n]+', source), re.findall(r'@Inject\([^\n]+', original))
+        self.assertEqual(source.count('.cancel()'), original.count('.cancel()'))
+        self.assertIn('@Mixin(class_425.class)', source)
+        self.assertIn('StartupOverlayRenderer.z(', source)
+        self.assertIn('StartupTimeline.K.', source)
+        self.assertIn('method_18502(', source)
 
-    def test_safe_menu_falls_back_for_initialization_and_render_errors(self):
-        menu = (JAVA / 'hh.java').read_text()
-        self.assertIn('Boolean.getBoolean("blacklist.safeMenu")', menu)
-        self.assertIn('return !safeMenu &&', menu)
-        self.assertIn('useSafeMenu(error)', menu)
-        self.assertIn('new net.minecraft.class_442()', menu)
-        hook = (ROOT / 'src/main/java/com/blacklist/obf/q4031f93fe72647cb/q877ac70aaf08ece3.java').read_text()
-        self.assertIn('hh.useSafeMenu(error)', hook)
-        self.assertIn('new class_442()', hook)
+    def test_no_previous_feature_or_safe_menu_code_is_carried_forward(self):
+        for path in ('module/FreeCharacterModule.java', 'account/OfflineProfiles.java',
+                     'account/OfflineAccountsScreen.java', 'ProfileShareCode.java'):
+            self.assertFalse((JAVA / path).exists(), path)
+        menu = (JAVA / 'AnimatedMainMenuScreen.java').read_text()
+        self.assertIn('Switch Microsoft account:', menu)
+        self.assertIn('this.A::a', menu)
+        self.assertNotIn('safeMenu', menu)
+        self.assertNotIn('FreeCharacter', menu)
+        self.assertNotIn('OfflineAccountsScreen', menu)
+        self.assertNotIn('BlackListDisconnectScreenMixin', (ROOT / 'src/main/resources/blacklistclient.mixins.json').read_text())
 
-    @unittest.skipUnless(shutil.which('javac') and shutil.which('java'), 'JDK 21 runs this smoke test in CI')
-    def test_real_java_timeline_share_codes_and_drag_physics(self):
+    def test_semantic_names_are_resolved_in_java_and_mixin_resources(self):
+        mapping = json.loads((ROOT / 'recovery/semantic-names.json').read_text())['classes']
+        import re
+        sources = '\n'.join(p.read_text() for p in (ROOT / 'src/main/java').rglob('*.java'))
+        for before, after in mapping.items():
+            self.assertTrue((ROOT / 'src/main/java' / (after.replace('.', '/') + '.java')).exists())
+            self.assertNotRegex(sources, r'\b' + re.escape(before.rsplit('.', 1)[-1]) + r'\b')
+        self.assertIn('StartupOverlayMixin', (ROOT / 'src/main/resources/blacklistclient.mixins.json').read_text())
+
+    def test_source_restoration_is_byte_reproducible(self):
+        expected = {p.relative_to(ROOT / 'src/main/java').as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in (ROOT / 'src/main/java').rglob('*.java')}
+        subprocess.run(['python3', str(ROOT / 'tools/restore_clean_sources.py')], check=True, capture_output=True)
+        actual = {p.relative_to(ROOT / 'src/main/java').as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in (ROOT / 'src/main/java').rglob('*.java')}
+        self.assertEqual(actual, expected)
+
+    @unittest.skipUnless(shutil.which('javac') and shutil.which('java'), 'JDK 21 required')
+    def test_real_original_timeline_with_longer_blacklist_title(self):
         with tempfile.TemporaryDirectory() as directory:
-            sources = [JAVA / f'{name}.java' for name in ('wo', 'c9', 'hc', 'ue', 'yx', 'qg', 'ProfileShareCode')]
-            subprocess.run(['javac', '--release', '21', '-d', directory, *map(str, sources),
-                            str(ROOT / 'tests/java/MenuRecoverySmoke.java')], check=True, capture_output=True, text=True)
-            result = subprocess.run(['java', '-cp', directory, 'com.blacklistclient.MenuRecoverySmoke'],
-                                    check=True, capture_output=True, text=True, timeout=30)
+            subprocess.run(['javac', '--release', '21', '-d', directory,
+                            str(JAVA / 'StartupTimeline.java'), str(ROOT / 'tests/java/CleanStartupSmoke.java')],
+                           check=True, capture_output=True, text=True)
+            result = subprocess.run(['java', '-cp', directory, 'com.blacklistclient.CleanStartupSmoke'],
+                                    check=True, capture_output=True, text=True)
             self.assertIn('PASS:', result.stdout)
+
+
+if __name__ == '__main__':
+    unittest.main()

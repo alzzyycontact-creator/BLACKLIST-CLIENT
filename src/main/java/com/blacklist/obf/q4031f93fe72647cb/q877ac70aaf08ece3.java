@@ -1,7 +1,7 @@
 package com.blacklist.obf.q4031f93fe72647cb;
 
 import com.blacklistclient.BlackListClient;
-import com.blacklistclient.hh;
+import com.blacklistclient.AnimatedMainMenuScreen;
 import com.blacklistclient.tm;
 import net.minecraft.class_2561;
 import net.minecraft.class_310;
@@ -23,7 +23,7 @@ public abstract class q877ac70aaf08ece3 extends class_437 {
    private void Y(CallbackInfo var1) {
       class_310 var2 = class_310.method_1551();
       BlackListClient.q = true;
-      if (!hh.D$asboolean()) {
+      if (!AnimatedMainMenuScreen.D$asboolean()) {
          class_437 var3 = this;
          this.method_37063(
             class_4185.method_46430(class_2561.method_43470("BlackList client"), var2x -> var2.method_1507(tm.y(var3))).method_46434(4, 4, 90, 20).method_46431()
@@ -31,13 +31,8 @@ public abstract class q877ac70aaf08ece3 extends class_437 {
       } else {
          var2.execute(() -> {
             if (var2.field_1755 instanceof class_442) {
-               if (hh.D$asboolean()) {
-                  try {
-                     var2.method_1507(new hh());
-                  } catch (RuntimeException error) {
-                     hh.useSafeMenu(error);
-                     var2.method_1507(new class_442());
-                  }
+               if (AnimatedMainMenuScreen.D$asboolean()) {
+                  var2.method_1507(new AnimatedMainMenuScreen());
                }
             }
          });

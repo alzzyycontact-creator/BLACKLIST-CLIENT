@@ -20,7 +20,7 @@ public final class HitFXModule extends Module {
    private static HitFXModule L;
    private final li b = this.addSetting(
       new li(
-         "Preset", "Choose a complete impact style; its behavior is explained below", "Clean", "Clean", "Energy", "Spark", "Petal", "Heavy", "Cash", "Bloom", "BlackList", "BL Emblem", "BlackList on top"
+         "Preset", "Choose a complete impact style; its behavior is explained below", "Clean", "Clean", "Energy", "Spark", "Petal", "Heavy", "Cash", "Bloom"
       )
    );
    private final l3 U = this.addSetting(new l3("Screen Impact", "Brief subtle exposure and edge pulse", false));
@@ -156,9 +156,6 @@ public final class HitFXModule extends Module {
          case "Energy" -> "Energy: bright energy flares, drifting light and a delayed second ring.";
          case "Spark" -> "Spark: a dense spray of narrow sparks and streaks that slow and fade around the hit.";
          case "Petal" -> "Petal: a cloud of gently turning petals with light sparks and a soft glow.";
-         case "BlackList" -> "BlackList: the supplied outline wordmark, floating and fading in theme colors.";
-         case "BL Emblem" -> "BL Emblem: compact photo-derived BL logos on impact.";
-         case "BlackList on top" -> "BlackList on top: wordmark and ON TOP badges with a gentle upward drift.";
          case "Cash" -> "Cash: tumbling $100 bills with printed fronts and backs, curved paper and a gentle falling flutter.";
          case "Heavy" -> "Heavy: chunky tumbling shards, stronger outward motion and a delayed second ring.";
          default -> "Clean: a full, balanced burst of colorful accents with light sparks. Particle Type changes its accent shape.";
@@ -277,11 +274,6 @@ public final class HitFXModule extends Module {
             this.k.P = Math.toRadians(20.0);
             this.k.w = Math.toRadians(80.0);
             var1.V(var2.method_1031(0.0, var5 * 0.5 + 0.1, 0.0), this.k);
-         } else if (this.A.getValue() && this.isBrandPreset()) {
-            this.k.p = this.b.G("BL Emblem") ? ti.Atlas.BL_EMBLEM : (this.b.G("BlackList on top") ? ti.Atlas.ON_TOP : ti.Atlas.BLACKLIST);
-            this.Z(var1, var8, gd.Shape.g, 8.0 * var9, 0.10 * var11, 0.16 * var11,
-               0.9 * var13, 1.5 * var13, 0.65, -0.12, 0.12, ti.Blend.G);
-            // Readable badges: no full-spin text, no additive overexposure.
          } else if (this.A.getValue() && this.b.G("Cash")) {
             this.Z(var1, var8, gd.Shape.m, 18.0 * var9, 0.17 * var11, 0.25 * var11, 0.9 * var13, 1.5 * var13, 1.25, 1.15, 0.22, ti.Blend.G);
          } else if (this.A.getValue()) {
@@ -330,7 +322,6 @@ public final class HitFXModule extends Module {
          }
 
          if (this.A.getValue() && this.M.getValue() && !this.b.G("Bloom")) {
-            this.k.p = var17 ? ti.Atlas.R : ti.Atlas.P;
             this.Z(var1, var8, gd.Shape.E, 6.0 * var9, 0.025 * var11, 0.055 * var11, 0.25 * var13, 0.5 * var13, 3.0, 0.1, 0.0, ti.Blend.l);
          }
 
@@ -364,10 +355,6 @@ public final class HitFXModule extends Module {
             cf.I(this.m());
          }
       }
-   }
-
-   private boolean isBrandPreset() {
-      return this.b.G("BlackList") || this.b.G("BL Emblem") || this.b.G("BlackList on top");
    }
 
    private void Z(
@@ -416,10 +403,6 @@ public final class HitFXModule extends Module {
       this.k.w = var3 == gd.Shape.m ? 3.2 : (var3 == gd.Shape.e ? 2.1 : (var3 == gd.Shape.n ? 5.0 : 3.0));
       this.k.D = var22 != 0 ? u9.u.i : u9.u.b;
       this.k.W = var22 != 0 ? u9.o.I : (var21 != 0 ? u9.o.D : u9.o.d);
-      if (this.isBrandPreset() && var3 == gd.Shape.g) {
-         this.k.P = 0.0;
-         this.k.w = 0.18;
-      }
       var1.V(var2, this.k);
    }
 

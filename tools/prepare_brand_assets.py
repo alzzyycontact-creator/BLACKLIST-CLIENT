@@ -219,7 +219,6 @@ def write_startup_assets():
 def main():
     emblem = artwork('lv_0_20261127153738.jpg')
     wordmark = artwork('1796129042308.jpg')
-    write_particle_atlases(emblem, wordmark)
     fit(emblem, (64, 64), 3).save(ASSETS / 'icon.png')
     fit(emblem, (64, 64), 3).save(GUI / 'logo.png')
     fit(emblem, (512, 512), 24).save(GUI / 'logo-hd.png')

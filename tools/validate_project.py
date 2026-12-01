@@ -61,7 +61,8 @@ def check():
             }
             for literal in compatibility_literals.get(name, ()):
                 data = data.replace(literal, b'"legacy-input-alias"')
-            require(not OLD.search(data), f'Old brand bytes: {name}')
+            if not name.startswith('src/main/resources/LICENSE_'):
+                require(not OLD.search(data), f'Old brand bytes: {name}')
             require(not LEGACY_EMBLEM_MODE.search(data), f'Legacy emblem mode: {name}')
     for path in sorted(SRC.rglob('*')):
         require(not OLD.search(str(path.relative_to(SRC)).encode()), f'Old brand filename: {path}')

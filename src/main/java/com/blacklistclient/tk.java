@@ -141,7 +141,7 @@ public final class tk extends t1 {
             this.V = this.field_22787.field_1687;
             m = this;
             this.o = this.H$aslr();
-            if (this.O instanceof hh && !BlackListClient.b().e().F().A) {
+            if (this.O instanceof AnimatedMainMenuScreen && !BlackListClient.b().e().F().A) {
                q8.G("GUI", "Custom main menu disabled; returning to the vanilla title screen");
                this.field_22787.method_1507(new class_442());
             } else {

@@ -66,21 +66,12 @@ public final class ti {
    public enum Atlas {
       P("effects.png"),
       R("hitfx.png"),
-      j("bloom.png"),
-      BLACKLIST("blacklist-wordmark.png", 4.0),
-      BL_EMBLEM("blacklist-emblem.png", 2.0),
-      ON_TOP("blacklist-on-top.png", 256.0 / 96.0);
+      j("bloom.png");
 
       public final String E;
-      public final double aspect;
 
       Atlas(String var3) {
-         this(var3, 1.0);
-      }
-
-      Atlas(String filename, double aspect) {
-         this.E = filename;
-         this.aspect = aspect;
+         this.E = var3;
       }
    }
 

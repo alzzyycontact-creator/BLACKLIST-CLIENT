@@ -30,21 +30,6 @@ public final class AutoReconnectModule extends Module {
       }
    }
 
-   public static boolean canReconnect() {
-      return u != null && u.a != null && u.x != null;
-   }
-
-   /** Explicit retry using the current identity, independent of the auto-retry toggle. */
-   public static void reconnect(class_437 screen) {
-      class_310 client = class_310.method_1551();
-      if (canReconnect() && client.field_1755 == screen && screen instanceof class_419
-         && client.field_1687 == null && client.method_1562() == null) {
-         u.V = true;
-         q8.G("AutoReconnect", "Manual reconnect to {}", u.x.field_3761);
-         class_412.method_36877(screen, client, u.a, u.x, false, null);
-      }
-   }
-
    public static void A(class_310 var0) {
       if (u != null && u.isEnabled()) {
          AutoReconnectModule var1 = u;

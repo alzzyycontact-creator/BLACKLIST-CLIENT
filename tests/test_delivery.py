@@ -66,7 +66,7 @@ class DeliveryTests(unittest.TestCase):
             self.assertIn('BUILD_INSTRUCTIONS.md', files)
             self.assertIn('tools/package_sources.py', files)
             self.assertIn('src/main/java/com/blacklistclient/module/CustomCrosshairModule.java', files)
-            self.assertEqual(sum(p.startswith('src/main/java/') and p.endswith('.java') for p in files), 1014)
+            self.assertEqual(sum(p.startswith('src/main/java/') and p.endswith('.java') for p in files), 1009)
             jars = [p for p in files if p.endswith('.jar')]
             self.assertEqual(len(jars), 3)  # preserved third-party dependencies only
             self.assertTrue(all(p.startswith('src/main/resources/META-INF/jars/') for p in jars))

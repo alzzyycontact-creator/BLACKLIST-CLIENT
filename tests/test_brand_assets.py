@@ -84,7 +84,7 @@ class PhotoDerivedBrandTests(unittest.TestCase):
         glow = actual.crop((0, generator.STARTUP_GLOW_Y, 256, generator.STARTUP_GLOW_Y + 256))
         self.assertEqual(glow.getpixel((0, 0))[3], 0)
         self.assertGreater(glow.getpixel((128, 128))[3], 150)
-        loader = (JAVA / 'c4.java').read_text()
+        loader = (JAVA / 'StartupBrandResources.java').read_text()
         self.assertIn('"textures/gui/startup-logo.png"', loader)
         self.assertNotIn('"textures/gui/logo-hd.png"', loader)
 

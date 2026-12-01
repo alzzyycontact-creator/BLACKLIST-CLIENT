@@ -170,8 +170,6 @@ final class qg {
          return null;
       }
 
-      this.contain(var3, var7, var5);
-
       float var34 = (float)this.g;
       float var35 = (float)this.gj;
       float var22 = (float)this.J;
@@ -322,7 +320,7 @@ final class qg {
       double var11 = Math.sin(this.g4);
 
       for (int var13 = 0; var13 < 4; var13++) {
-         { // All four screen edges apply even while the mouse is holding the character.
+         if (var13 == 0 || this.z != yx.s.X) {
             double var14 = var13 == 2 ? 1.0 : (var13 == 3 ? -1.0 : 0.0);
             double var16 = var13 == 0 ? -1.0 : (var13 == 1 ? 1.0 : 0.0);
             double var18 = 0.0;
@@ -637,21 +635,6 @@ final class qg {
       }
 
       return Math.clamp(var0, -var12, Math.max(-var12, var6 - var14));
-   }
-
-   private void contain(double scale, double width, double floor) {
-      double minX = Double.POSITIVE_INFINITY, minY = Double.POSITIVE_INFINITY;
-      double maxX = Double.NEGATIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
-      for (double[] point : this.X$asArraydouble(scale)) {
-         minX = Math.min(minX, point[0]); maxX = Math.max(maxX, point[0]);
-         minY = Math.min(minY, point[1]); maxY = Math.max(maxY, point[1]);
-      }
-      double dx = minX < 0 ? -minX : (maxX > width ? width - maxX : 0);
-      double dy = minY < 0 ? -minY : (maxY > floor ? floor - maxY : 0);
-      this.C += dx;
-      this.x += dy;
-      if (dx * this.Z < 0) this.Z *= -0.35;
-      if (dy * this.t < 0) this.t *= -0.35;
    }
 
    double[][] X$asArraydouble(double var1) {
