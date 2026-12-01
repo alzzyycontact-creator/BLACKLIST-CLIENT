@@ -6,7 +6,7 @@ Requires Pillow (tools/requirements.txt). Does not download any artwork.
 from pathlib import Path
 import json
 import math
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw, ImageOps, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/main/resources/assets/blacklist-client'
@@ -177,6 +177,45 @@ def write_particle_atlases(emblem, wordmark):
         atlas.save(directory / filename)
 
 
+STARTUP_TITLE = 'BlackList Client'
+STARTUP_ROW_HEIGHT = 96
+STARTUP_GLOW_Y = (len(STARTUP_TITLE) + 1) * STARTUP_ROW_HEIGHT
+
+
+def startup_images():
+    """Font-rendered typewriter frames, independent of the supplied photographs.
+
+    Row zero is blank. Row N contains exactly N glyphs at the SAME origin.
+    These dimensions are the c9/sx UV contract, not the old eleven-row atlas.
+    """
+    font_path = ASSETS / 'font/semibold.ttf'
+    font = ImageFont.truetype(str(font_path), 52)
+    atlas = Image.new('RGBA', (512, STARTUP_GLOW_Y + 256))
+    draw = ImageDraw.Draw(atlas)
+    bounds = draw.textbbox((0, 0), STARTUP_TITLE, font=font)
+    x = (512 - (bounds[2] - bounds[0])) // 2 - bounds[0]
+    y = (STARTUP_ROW_HEIGHT - (bounds[3] - bounds[1])) // 2 - bounds[1]
+    for count in range(1, len(STARTUP_TITLE) + 1):
+        draw.text((x, count * STARTUP_ROW_HEIGHT + y), STARTUP_TITLE[:count], font=font, fill='white')
+    glow = Image.new('RGBA', (256, 256))
+    glow.putdata([(255, 255, 255, round(160 * max(0, 1 - math.hypot(px - 127.5, py - 127.5) / 127.5) ** 2))
+                  for py in range(256) for px in range(256)])
+    atlas.alpha_composite(glow, (0, STARTUP_GLOW_Y))
+    logo = Image.new('RGBA', (64, 64))
+    pen = ImageDraw.Draw(logo)
+    monogram = ImageFont.truetype(str(font_path), 38)
+    box = pen.textbbox((0, 0), 'BL', font=monogram)
+    pen.text(((64 - box[2] + box[0]) / 2 - box[0], (64 - box[3] + box[1]) / 2 - box[1]),
+             'BL', font=monogram, fill='white')
+    return atlas, logo
+
+
+def write_startup_assets():
+    atlas, logo = startup_images()
+    atlas.save(GUI / 'startup-brand.png')
+    logo.save(GUI / 'startup-logo.png')
+
+
 def main():
     emblem = artwork('lv_0_20261127153738.jpg')
     wordmark = artwork('1796129042308.jpg')
@@ -188,16 +227,7 @@ def main():
     fit(emblem, (256, 128), 8).save(ASSETS / 'crosshair/crosshair.png')
     fit(emblem, (100, 100), 6).save(GUI / 'star.png')
     write_brand_shape(emblem, wordmark)
-    # Preserve eleven 96px reveal rows and the white disc slot. Use the supplied
-    # wordmark pixels rather than platform-dependent FreeType text rasterization.
-    startup = Image.new('RGBA', (512, 1408))
-    title = fit(wordmark, (432, 72))
-    for index in range(11):
-        width = round(title.width * (index + 1) / 11)
-        startup.alpha_composite(title.crop((0, 0, width, title.height)), (40, 120 + index * 96))
-    draw = ImageDraw.Draw(startup)
-    draw.ellipse((0, 1152, 255, 1407), fill='white')
-    startup.save(GUI / 'startup-brand.png')
+    write_startup_assets()
 
     metadata = json.loads((GUI / 'hud_sdf.json').read_text())
     logo = next(icon for icon in metadata['icons'] if icon['name'] == 'logo')

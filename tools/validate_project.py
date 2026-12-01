@@ -53,6 +53,14 @@ def check():
                     if not item.is_dir():
                         scan_bytes(archive.read(item), name + '!' + item.filename, depth+1)
         else:
+            # Exact read-only aliases required to import existing profiles. No
+            # exemption for any other legacy text in these files or resources.
+            compatibility_literals = {
+                'src/main/java/com/blacklistclient/ProfileShareCode.java': (b'"LARPCLIENT-"', b'"LARP-"'),
+                'src/main/java/com/blacklistclient/h.java': (b'"larpVersion"',),
+            }
+            for literal in compatibility_literals.get(name, ()):
+                data = data.replace(literal, b'"legacy-input-alias"')
             require(not OLD.search(data), f'Old brand bytes: {name}')
             require(not LEGACY_EMBLEM_MODE.search(data), f'Legacy emblem mode: {name}')
     for path in sorted(SRC.rglob('*')):
@@ -72,7 +80,7 @@ def check():
     base = resources / 'assets/blacklist-client'
     for name, size in {
         'icon.png': (64,64), 'textures/gui/logo.png': (64,64),
-        'textures/gui/logo-hd.png': (512,512), 'textures/gui/startup-brand.png': (512,1408),
+        'textures/gui/logo-hd.png': (512,512), 'textures/gui/startup-brand.png': (512,1888), 'textures/gui/startup-logo.png': (64,64),
         'textures/gui/wordmark.png': (1024,256), 'textures/gui/hud_sdf.png': (1024,1172),
         'textures/gui/star.png': (100,100), 'crosshair/crosshair.png': (256,128),
     }.items():

@@ -34,7 +34,7 @@ final class s_ {
    }
 
    lo J() {
-      return this.a.w("BLACKLIST-XXXXXXXXXXXXXXXX", this.n, 32, var1 -> this.n = var1);
+      return this.a.w("BL-XXXXXXXXXXXXXXXX", this.n, 64, var1 -> this.n = var1);
    }
 
    void Q() {

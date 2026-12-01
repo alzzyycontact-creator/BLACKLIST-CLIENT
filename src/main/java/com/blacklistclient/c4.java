@@ -44,7 +44,7 @@ public final class c4 extends ca {
    }
 
    public c4() {
-      this(W, "textures/gui/logo-hd.png", true);
+      this(W, "textures/gui/startup-logo.png", false);
    }
 
    public c4(class_2960 var1, String var2) {

@@ -1,5 +1,6 @@
 package com.blacklistclient;
 
+import com.blacklistclient.module.FreeCharacterModule;
 import com.blacklistclient.update.UpdateLayout;
 import com.blacklistclient.update.UpdateRuntime;
 import java.util.ArrayList;
@@ -72,7 +73,7 @@ public final class hh extends class_437 implements c2 {
       yx.x var1 = u_.d(this.f);
       this.r = (wn)this.method_37063(
          new wn(
-            class_2561.method_43470("Switch account: " + this.field_22787.method_1548().method_1676()),
+            class_2561.method_43470(this.accountLabel()),
             wn.Type_c.J,
             () -> this.field_22787.method_1507(new com.blacklistclient.account.OfflineAccountsScreen(this, this.A::a)),
             var1.visible() ? var1.name() : this.f.account()
@@ -80,7 +81,7 @@ public final class hh extends class_437 implements c2 {
       );
       this.A.W(new ue.c(this.r.method_46426(), this.r.method_46427(), this.r.method_25368(), this.r.method_25364()));
       this.r.G = var1x -> {
-         String var2 = uw.n(this.field_22787.method_1548().method_1676(), this.r.method_25368() - 32, uw.Type_r.M);
+         String var2 = uw.n(FreeCharacterModule.nameHidden() ? "Profiles" : this.field_22787.method_1548().method_1676(), this.r.method_25368() - 32, uw.Type_r.M);
          int var3x = uw.z(var2, uw.Type_r.M);
          int var4x = this.r.method_46426() + (this.r.method_25368() - var3x - 14) / 2;
          uw.D(var1x, var2, var4x, this.r.method_46427() + 4, ei.R(-1513240, this.r.G()), uw.Type_r.M);
@@ -365,12 +366,16 @@ public final class hh extends class_437 implements c2 {
       }
    }
 
+   private String accountLabel() {
+      return FreeCharacterModule.nameHidden() ? "Offline profiles" : "Switch account: " + this.field_22787.method_1548().method_1676();
+   }
+
    private void a() {
       if (this.r != null) {
-         int var1 = !this.m.W() || yx.O(this.f).visible() && this.p.l() != 1.0 ? 0 : 1;
+         int var1 = !this.m.W() || !FreeCharacterModule.nameHidden() && FreeCharacterModule.characterVisible() && yx.O(this.f).visible() && this.p.l() != 1.0 ? 0 : 1;
          this.r.field_22764 = this.r.field_22763 = ((var1) != 0);
          this.r.d(com.blacklistclient.x.h.REST);
-         this.r.method_25355(class_2561.method_43470("Switch account: " + this.field_22787.method_1548().method_1676()));
+         this.r.method_25355(class_2561.method_43470(this.accountLabel()));
       }
    }
 

@@ -57,6 +57,7 @@ public final class lf {
       PlayerModelModule.class,
       SkinChangerModule.class,
       MenuBackgroundModule.class,
+      FreeCharacterModule.class,
       CapesModule.class,
       JumpFXModule.class,
       BlockOverlayModule.class,

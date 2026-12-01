@@ -143,6 +143,7 @@ public class lr {
       this.R(new PlayerModelModule());
       this.R(new SkinChangerModule());
       this.R(new MenuBackgroundModule());
+      this.R(new FreeCharacterModule());
       this.R(new CapesModule());
       this.R(new JumpFXModule());
       this.R(new BlockOverlayModule());

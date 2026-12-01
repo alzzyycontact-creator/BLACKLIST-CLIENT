@@ -70,17 +70,23 @@ class PhotoDerivedBrandTests(unittest.TestCase):
             self.assertEqual(actual.tobytes(), expected.tobytes(), file)
             self.assertEqual(actual.getpixel((0, 0))[3], 0)
 
-    def test_startup_reveal_uses_photo_pixels_not_platform_font_rasterization(self):
+    def test_startup_uses_real_glyph_rows_and_matches_runtime_uv_contract(self):
         from PIL import Image
         generator = self.generator
-        title = generator.fit(generator.artwork('1796129042308.jpg'), (432, 72))
+        expected, logo = generator.startup_images()
         actual = Image.open(ASSETS / 'textures/gui/startup-brand.png').convert('RGBA')
-        for index in range(11):
-            expected = Image.new('RGBA', title.size)
-            width = round(title.width * (index + 1) / 11)
-            expected.alpha_composite(title.crop((0, 0, width, title.height)))
-            row = actual.crop((40, 120 + index * 96, 472, 192 + index * 96))
-            self.assertEqual(row.tobytes(), expected.tobytes(), f'frame {index}')
+        self.assertEqual(actual.size, (512, (len(generator.STARTUP_TITLE) + 1) * 96 + 256))
+        self.assertEqual(actual.tobytes(), expected.tobytes())
+        self.assertIsNone(actual.crop((0, 0, 512, 96)).getbbox())
+        for count in range(1, len(generator.STARTUP_TITLE) + 1):
+            self.assertIsNotNone(actual.crop((0, count * 96, 512, (count + 1) * 96)).getbbox())
+        self.assertEqual(Image.open(ASSETS / 'textures/gui/startup-logo.png').convert('RGBA').tobytes(), logo.tobytes())
+        glow = actual.crop((0, generator.STARTUP_GLOW_Y, 256, generator.STARTUP_GLOW_Y + 256))
+        self.assertEqual(glow.getpixel((0, 0))[3], 0)
+        self.assertGreater(glow.getpixel((128, 128))[3], 150)
+        loader = (JAVA / 'c4.java').read_text()
+        self.assertIn('"textures/gui/startup-logo.png"', loader)
+        self.assertNotIn('"textures/gui/logo-hd.png"', loader)
 
     def test_generated_awt_runs_match_both_photo_masks(self):
         generator = self.generator

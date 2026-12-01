@@ -18,22 +18,12 @@ public final class t4 {
       }
    }
 
-   public static String c(String var0) {
-      var0 = var0.trim().toUpperCase(Locale.ROOT);
-      if (!var0.matches("(?:BLACKLIST-)?[A-F0-9]{16}")) {
-         throw new IllegalArgumentException("Enter a BLACKLIST share code with 16 hexadecimal characters.");
-      } else {
-         return var0.startsWith("BLACKLIST-") ? var0 : "BLACKLIST-" + var0;
-      }
+   public static String c(String value) {
+      return ProfileShareCode.normalize(value);
    }
 
-   public static String F(JsonObject var0) {
-      String var1 = h.f(var0, "shareCode", 21);
-      if (!var1.matches("BLACKLIST-[A-F0-9]{16}")) {
-         throw u6.V();
-      } else {
-         return var1;
-      }
+   public static String F(JsonObject value) {
+      return ProfileShareCode.normalize(h.f(value, "shareCode", 64));
    }
 
    public static String n(JsonObject var0) {

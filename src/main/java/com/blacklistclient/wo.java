@@ -2,12 +2,12 @@ package com.blacklistclient;
 
 public final class wo {
    public static final wo K = new wo();
-   public static final int P = 900;
-   public static final int E = 750;
-   public static final int W = 75;
-   public static final int M = 750 + "BlackList Client".length() * 75 + 425;
-   public static final int H = 400;
-   public static final int G = 500;
+   public static final int P = 450;
+   public static final int E = 250;
+   public static final int W = 45;
+   public static final int M = E + c9.w.length() * W + 200;
+   public static final int H = 250;
+   public static final int G = 350;
    private long z = -1L;
    private long L = -1L;
 
@@ -40,26 +40,26 @@ public final class wo {
    }
 
    public double q$asdouble(long var1, boolean var3) {
-      return var3 ? 0.82 + 0.18 * a(this.R(var1) / 900.0) : 1.0;
+      return var3 ? 0.82 + 0.18 * a(this.R(var1) / (double)P) : 1.0;
    }
 
    public double S(long var1, boolean var3) {
-      return var3 ? (-Math.PI * 2) * (1.0 - a(this.R(var1) / 900.0)) : 0.0;
+      return var3 ? (-Math.PI * 2) * (1.0 - a(this.R(var1) / (double)P)) : 0.0;
    }
 
    public int c(long var1, boolean var3) {
-      return var3 ? Math.clamp((int)((this.R(var1) - 750.0) / 75.0), 0, "BlackList Client".length()) : "BlackList Client".length();
+      return var3 ? Math.clamp((int)((this.R(var1) - E) / W), 0, c9.w.length()) : c9.w.length();
    }
 
    public double P(long var1, boolean var3) {
-      return this.L < 0L ? 1.0 : (var3 ? 1.0 - C(this.Q(var1) / 400.0) : 0.0);
+      return this.L < 0L ? 1.0 : (var3 ? 1.0 - C(this.Q(var1) / (double)H) : 0.0);
    }
 
    public double z(long var1, boolean var3) {
       if (this.L < 0L) {
          return 0.0;
       } else {
-         return var3 ? C((this.Q(var1) - 400.0) / 500.0) : 1.0;
+         return var3 ? C((this.Q(var1) - H) / (double)G) : 1.0;
       }
    }
 
