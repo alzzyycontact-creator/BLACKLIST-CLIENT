@@ -82,8 +82,9 @@ bağımlılıklarını hazırlar, oyunu intermediary mapping ile eşler, access 
 uygular ve tüm kaynaklarda gerçek `javac --release 21` çalıştırır. Yalnızca derleyici
 başarılıysa JAR oluşturur; hatalı/kısmi bytecode paketlemez. İlk çalıştırma internet
 erişimi gerektirir. Hatalar `target/diagnostics/client-javac.log` içindedir.
-Testler JDK 21 varsa Minecraft'tan bağımsız AWT logo sınıfını ve offline profil
-saklama sınıfını derleyip kontrol eder; bu, client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
+Testler JDK 21 varsa Minecraft'tan bağımsız AWT, offline profiller, builder
+şerit/katman hesabı, capture durumları, sayısal ayarlar ve kaynak onarım aracını
+derleyip kontrol eder; bu, tam client derlemesi veya oyun testi değildir. Pillow yoksa fotoğraf
 karşılaştırma testleri atlanır. GitHub Actions bu iki bağımlılığı da kuracak şekilde
 ayarlıdır; yeşil sonuç oyun uyumluluğunu göstermez.
 

@@ -11,5 +11,14 @@
   "compiled": false,
   "game_launch_tested": false,
   "reference_jar_report": "docs/reference-jar.json",
-  "reference_jar_sha256": "8caea2f11daa6ae5ce0ac74f0135c9b17d050f3e23341b5d8799810e80f5b58e"
+  "reference_jar_sha256": "8caea2f11daa6ae5ce0ac74f0135c9b17d050f3e23341b5d8799810e80f5b58e",
+  "numeric_boolean_cast_metric": "lines with literal (boolean)0/1 only; not a claim that all type errors are fixed",
+  "last_full_compile": {
+    "source_commit": "e8d64df05dffdc13d316631e3db65f1c333e8fdc",
+    "workflow_run": 46679089770,
+    "source_files": 1012,
+    "javac_errors": 3538,
+    "minecraft_classpath_prepared": true,
+    "compiled": false
+  }
 }

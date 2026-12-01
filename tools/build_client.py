@@ -204,6 +204,8 @@ def main():
     DIAGNOSTICS.mkdir(exist_ok=True)
     output = TARGET / 'BlackListClient-1.21.11-2.3.1.jar'
     output.unlink(missing_ok=True) # A failed build must not leave a stale artifact claiming success.
+    for name in ['client-compile.json', 'client-errors.json', 'client-javac.log']:
+        (DIAGNOSTICS / name).unlink(missing_ok=True)
     try:
         java, javac = shutil.which('java'), shutil.which('javac')
         if not java or not javac:
@@ -219,6 +221,11 @@ def main():
     except Exception as error:
         print(str(error), file=sys.stderr)
         (DIAGNOSTICS / 'build-error.log').write_text(str(error) + '\n')
+        if not (DIAGNOSTICS / 'client-compile.json').exists():
+            (DIAGNOSTICS / 'client-compile.json').write_text(json.dumps({
+                'status': 'preparation-failed', 'client_compilation_verified': False,
+                'game_launch_tested': False, 'error': str(error),
+            }, indent=2) + '\n')
         return 1
 
 

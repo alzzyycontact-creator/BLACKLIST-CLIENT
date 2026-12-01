@@ -33,11 +33,38 @@ client'a kopyalanmaz; üçüncü taraf lisansları ve mevcut kaynaklar korunur.
 6. Yalnızca javac başarılıysa sınıflar ve resource'lar yeni client JAR'ına girer.
    Başarısız denemede önceki çıktı silinir; kısmi sınıflar paketlenmez.
 
-Yeni hattın uçtan uca sonucu GitHub Actions'ta ayrıca kontrol edilmelidir. Hata
+Yeni hat gerçek GitHub Actions JDK 21 çalışmasında bağımlılık/mapping/AW
+hazırlığını tamamlayıp 1.012 Java kaynağında javac aşamasına ulaştı. Hata
 varsa `target/diagnostics/client-javac.log` gerçek tam compiler çıktısını verir;
 hiç compiler log'u yoksa bağımlılık/mapping hazırlığı daha önce durmuştur.
 Mixin'ler zaten intermediary hedef adları kullandığından annotation processor
 çalıştırılmaz. Mixin/AW yüklemesi ve kaynak çalışma davranışı oyun testi gerektirir.
+
+
+## Doğrulanmış tam derleme sonucu
+
+- İlk gerçek tam derleme (`723ed60`) **3.882 javac hatası** raporladı.
+- İkinci deneme (`5eeff96`) **3.798**; en son kaynak denemesi (`e8d64df`)
+  **3.538** hata raporladı.
+- Son deneme: https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46679089770
+- Okunabilir compiler check: https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/runs/142755876017
+- Bu son denemede hesap paketinden veya HitFX'ten compiler hatası raporlanmadı;
+  bu, bunların oyun içinde doğru çalıştığı veya tüm client'ın derlendiği anlamına
+  gelmez. Toplam 3.538 hata yüzünden yeni mod JAR'ı oluşturulmadı.
+
+Ek düzeltmeler: sayısal ayarın boolean biçim bayrağı ile slider oranı ayrıldı;
+render capture durumunun çakışan yöntemleri ve çağıran kodları adlandırıldı;
+parçacık enum'larının alanlarla çakışan adları `SpawnShape/Blend/Atlas/Collision`
+oldu; `gd.Shape` ve GUI render tipleri ayrıldı. HitFX getter/settings/açıklama
+yöntemleri ayrıldı; Microsoft callback ve macOS Keychain generic tipleri onarıldı.
+Fabric modüllerinin kendi access widener'ları da gerçek compile classpath'ine
+uygulanır. Bu özellikleri veya modülleri silerek hata sayısı düşürülmedi.
+
+Parser tabanlı envanterde hâlâ **357** aynı sınıf içinde yöntem imzası çakışması
+ve **205** olası nested-type/field adı çakışması bulunuyor. Bunlar javac toplamı
+ile aynı metrik değildir; aynı kök sorun birden çok compiler hatasına yol açabilir.
+Envanter araçları `tools/java/FindMethodCollisions.java` ve
+`tools/java/FindTypeFieldCollisions.java` dosyalarıdır; otomatik isim tahmini yapmazlar.
 
 ## Sınırlar ve kalan işler
 

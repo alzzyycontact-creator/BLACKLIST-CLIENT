@@ -101,4 +101,4 @@ jobs:
         run: |
           cat BUILD_STATUS.md >> "$GITHUB_STEP_SUMMARY"
           echo '' >> "$GITHUB_STEP_SUMMARY"
-          echo 'This job must not be interpreted as a client build: the source readiness gate currently fails, and no BlackList mod JAR is produced. The separate source-zip job still provides the requested ZIP.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This job attempts a real full-client compile. Only a successful compiler stage can produce the compiled artifact. A green source-zip job does not establish a client build; inspect client-compile.json and client-javac.log.' >> "$GITHUB_STEP_SUMMARY"

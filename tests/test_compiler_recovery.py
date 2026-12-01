@@ -1,4 +1,7 @@
+import contextlib
 import importlib.util
+import io
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -92,10 +95,28 @@ class FullBuildSafetyTests(unittest.TestCase):
             with patch.object(builder, 'ROOT', root), patch.object(builder, 'TARGET', root / 'target'), \
                  patch.object(builder, 'DIAGNOSTICS', root / 'target/diagnostics'), \
                  patch.object(builder.subprocess, 'run', return_value=result):
-                with self.assertRaisesRegex(RuntimeError, 'No mod JAR was produced'):
+                with self.assertRaisesRegex(RuntimeError, 'No mod JAR was produced'), contextlib.redirect_stdout(io.StringIO()):
                     builder.compile_sources('javac', [])
                 self.assertIn('a real compiler error', (root / 'target/diagnostics/client-javac.log').read_text())
                 self.assertFalse(list((root / 'target').glob('*.jar')))
+
+    def test_preparation_failure_clears_stale_jar_and_success_report(self):
+        builder = self.load_builder()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / 'target'
+            diagnostics = target / 'diagnostics'
+            diagnostics.mkdir(parents=True)
+            output = target / 'BlackListClient-1.21.11-2.3.1.jar'
+            output.write_bytes(b'stale artifact')
+            (diagnostics / 'client-compile.json').write_text('{"client_compilation_verified": true}')
+            (diagnostics / 'client-javac.log').write_text('old success')
+            with patch.object(builder, 'TARGET', target), patch.object(builder, 'DIAGNOSTICS', diagnostics), \
+                 patch.object(builder.shutil, 'which', return_value=None), patch('sys.argv', ['build_client.py']), \
+                 contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(builder.main(), 1)
+            self.assertFalse(output.exists())
+            self.assertFalse((diagnostics / 'client-javac.log').exists())
+            self.assertFalse(json.loads((diagnostics / 'client-compile.json').read_text())['client_compilation_verified'])
 
     def test_no_old_reference_bytecode_used_as_compile_classpath(self):
         script = (ROOT / 'tools/build_client.py').read_text()
