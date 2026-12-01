@@ -82,7 +82,8 @@ public final class RenameSourceTypes {
                         String after = replacement(trees.getElement(getCurrentPath()));
                         if (after != null) {
                             long start = positions.getStartPosition(unit, node), end = positions.getEndPosition(unit, node);
-                            if (start >= 0 && source.substring((int)start, (int)end).equals(node.getName().toString()))
+                            if (start >= 0 && end >= start && end <= source.length()
+                                    && source.substring((int)start, (int)end).equals(node.getName().toString()))
                                 add(file, source, start, end, simple(after));
                         }
                         return super.visitIdentifier(node, unused);
