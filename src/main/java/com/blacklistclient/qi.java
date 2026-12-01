@@ -111,15 +111,15 @@ public final class qi {
    }
 
    public static List<String> E(List<Module> var0, String var1) {
-      record 1t(Module module, int rank) {
+      record RankedModule(Module module, int rank) {
       }
 
       return !var1.isBlank() && !var0.stream().anyMatch(var1x -> var1x.getDisplayName().equalsIgnoreCase(var1.trim()))
          ? var0.stream()
-            .map(var1x -> new 1t(var1x, H(var1x, var1)))
+            .map(var1x -> new RankedModule(var1x, H(var1x, var1)))
             .filter(var0x -> var0x.rank() != Integer.MAX_VALUE)
             .sorted(
-               Comparator.comparingInt(1t::rank)
+               Comparator.comparingInt(RankedModule::rank)
                   .thenComparing(var0x -> var0x.module().getDisplayName(), String.CASE_INSENSITIVE_ORDER)
                   .thenComparing(var0x -> var0x.module().getName())
             )

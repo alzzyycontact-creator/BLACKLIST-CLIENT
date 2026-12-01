@@ -30,8 +30,12 @@ class JavaRepairTests(unittest.TestCase):
                 str(JAVA / 'com/blacklistclient/fx.java'),
                 str(ROOT / 'tests/java/FxSmoke.java'),
             ], capture_output=True, text=True)
+            if compiled.returncode != 0:
+                print('::error title=fx compile regression::' + (compiled.stdout + compiled.stderr).replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D'), flush=True)
             self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
             result = subprocess.run(['java', '-cp', directory, 'FxSmoke'], capture_output=True, text=True)
+            if result.returncode != 0:
+                print('::error title=fx behavior regression::' + (result.stdout + result.stderr).replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D'), flush=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn('PASS: fx traversal', result.stdout)
 
