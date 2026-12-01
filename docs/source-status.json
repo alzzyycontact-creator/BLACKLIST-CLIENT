@@ -1,22 +1,21 @@
 {
-  "status": "full-source-maven-build-verified",
+  "status": "clean-restart-full-source-maven-build-verified",
   "minecraft": "1.21.11",
   "loader": "fabric",
   "java": 21,
   "input_archive_sha256": "cba3e6c51702ace0568d9a7e253a1cdb78a48924be2de20d0cb5df510ef447a4",
   "input_java_source_files": 1007,
-  "output_java_source_files": 1014,
+  "output_java_source_files": 1009,
   "numeric_boolean_cast_occurrences": 0,
-  "affected_source_files": 0,
   "compiled": true,
   "game_launch_tested": false,
-  "reference_jar_report": "docs/reference-jar.json",
-  "reference_jar_sha256": "8caea2f11daa6ae5ce0ac74f0135c9b17d050f3e23341b5d8799810e80f5b58e",
-  "numeric_boolean_cast_metric": "lines with literal (boolean)0/1 only; not a claim that all type errors are fixed",
+  "recovery_provenance": "recovery/README.md",
+  "semantic_class_names_verified": 6,
+  "unknown_symbols": "retained, not guessed",
   "last_full_compile": {
-    "source_commit": "ae27db75ee5ea2eb357ba7b6508c1070f031b559",
-    "workflow_run": 46742010986,
-    "source_files": 1014,
+    "source_commit": "9d58da4f4abac2b2a17d95434b34bca97a50e494",
+    "workflow_run": 46748584420,
+    "source_files": 1009,
     "javac_errors": 0,
     "minecraft_classpath_prepared": true,
     "compiled": true,
@@ -24,14 +23,13 @@
     "game_launch_tested": false,
     "artifact": {
       "name": "BlackListClient-1.21.11-compiled",
-      "id": 15538846845,
-      "url": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46742010986/artifacts/15538846845",
-      "archive_bytes": 18519252,
-      "archive_sha256": "a1daba99ee1c822c4fb982ab8dd953af4919bb7052f3b49b024cbc9a07833603",
-      "jar_filename": "BlackListClient-1.21.11-2.3.1.jar",
-      "expires_at": "2027-03-01T20:49:29Z"
+      "id": 15540562879,
+      "url": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/46748584420/artifacts/15540562879",
+      "archive_bytes": 18472096,
+      "archive_sha256": "bdf3b842e1616f9bcaf5e991ea00dd91bc348b08a6a75bd11b8669dd6a6980fc",
+      "jar_filename": "BlackListClient-1.21.11-2.3.1.jar"
     },
-    "regression_tests_passed": 37
+    "regression_tests_passed": 36
   },
-  "runtime_status": "Previous opening-screen rendering/stall reported by user; intro lifecycle and menu recovery repaired, device launch retest still required."
+  "runtime_status": "Original ZIP startup/menu behavior retained. Real device Minecraft/Aerix launch has not been tested."
 }

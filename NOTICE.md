@@ -4,9 +4,11 @@ The owner supplied the source archive through Drive and stated that they have th
 rights to modify and rebrand the client. This migration does not independently
 verify that statement or grant rights to third-party material.
 
-The client license supplied in the archive has been retained with the requested
-BlackList branding in `LICENSE` and
-`src/main/resources/LICENSE_BlackListClient-1.21.11`.
+The client license supplied in the archive has been retained in `LICENSE` and
+`src/main/resources/LICENSE_BlackListClient-1.21.11`. Original legal attribution
+in the resource license is preserved, not treated as in-game product branding.
+Original Java audit inputs under `upstream/java` also intentionally retain their
+original names; they are not compiled or included in the mod JAR.
 
 Third-party asset notices are retained alongside the assets, including:
 
