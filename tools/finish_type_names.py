@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def update_resources(root=ROOT):
     rows = json.loads((root / 'recovery/type-names.json').read_text())['types']
     mapping = {row['before']: row['after'] for row in rows if row['before'] != row['after']}
+    def binary_name(name):
+        outer, separator, nested = name.partition('$')
+        return mapping.get(outer, outer) + (separator + nested if separator else '')
+
     resources = root / 'src/main/resources'
     for path in resources.rglob('*'):
         if not path.is_file() or path.suffix not in ('.json', '.accesswidener', '.properties', '.mcmeta', '.txt'):
@@ -20,9 +24,9 @@ def update_resources(root=ROOT):
             package = config['package']
             for key in ('client', 'mixins', 'server'):
                 if key in config:
-                    config[key] = [mapping.get(package + '.' + name, package + '.' + name)[len(package) + 1:] for name in config[key]]
+                    config[key] = [binary_name(package + '.' + name)[len(package) + 1:] for name in config[key]]
             if 'plugin' in config:
-                config['plugin'] = mapping.get(config['plugin'], config['plugin'])
+                config['plugin'] = binary_name(config['plugin'])
             text = json.dumps(config, indent=2) + '\n'
         for before, after in mapping.items():
             text = re.sub(re.escape(before) + r'(?=$|[.$;"\s])', lambda _: after, text)

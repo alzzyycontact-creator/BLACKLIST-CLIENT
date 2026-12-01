@@ -40,3 +40,34 @@ preserved and is not considered product UI branding.
 APIs before packaging. No reference-client classes, stubs or stripped module set
 are permitted. A successful build does not establish Minecraft/Aerix/GPU runtime
 compatibility; that requires a real game launch test.
+
+## All active Java filenames assigned (follow-up)
+
+`type-names.json` inventories **all 1,009 active Java files**. The remaining
+**826 obfuscated top-level filenames** have now been renamed; 183 already-readable
+names are retained. Classification is explicit:
+
+- 23 reviewed implementation roles;
+- 237 names based on the actual mixin annotation target/accessor role;
+- 341 provisional names based on APIs used by the implementation;
+- 225 unresolved-role types with explicit provisional support/data/contract names.
+
+The last two categories are assigned maintenance names, **not a claim that their
+original proprietary names or full semantics have been recovered**. The inventory
+includes evidence and a reversible old/new mapping. Original archive audit input
+filenames remain unchanged under `upstream/java` by design.
+
+`RenameSourceTypes.java` ran against the complete real Minecraft/Fabric classpath
+using javac's `Trees.getElement`, applying **27,177 attributed source edits**.
+This includes constructors, imported/qualified type references, Java smoke tests,
+and class-name reflection literals. Same-spelled fields and methods are not
+renamed. `type-name-edits.tsv` is an exact UTF-8-offset/old-byte-checked replay;
+`restore_clean_sources.py` applies it after the initial restoration. The replay
+lets an offline source restoration reproduce the named source without re-inferring
+or guessing types. Resources use the corresponding binary names, including
+`RenamedOuter$OriginalNested` mixins. Nested type/member names and Minecraft
+intermediary symbols are outside the top-level filename naming scope.
+
+`verify_named_jar.py` checks the actual compiled JAR for all 1,009 new top-level
+class entries, every registered nested mixin, and absence of renamed old class
+entries before CI uploads it.

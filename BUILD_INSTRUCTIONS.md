@@ -2,6 +2,10 @@
 
 ## Yeni JAR
 
+**Dosya isimlendirmesi sonrası en yeni JAR için bu dalın son başarılı workflow
+artifact’ini kullanın. Aşağıdaki sabit bağlantı, isimlendirme öncesi doğrulanmış
+temiz başlangıç derlemesidir.**
+
 Bu teslim önceki 1.014 dosyalık feature sürümü değildir. Orijinal
 `NewBlacklist.zip` içindeki 1.007 Java girdisinden, açık onarım yaması ve kanıta
 dayalı isim eşlemesiyle yeniden üretildi. İki marka geometrisi yardımcısıyla
@@ -22,7 +26,11 @@ koymayın. Gerçek Minecraft/Aerix/GPU açılışı bu ortamda test edilmedi.
 - `recovery/source-restoration.patch`: derleyici/decompiler onarımları ve istenen
   BlackList geometri değişikliklerini açıkça gösterir.
 - `recovery/semantic-names.json`: görevi kanıtlanan altı sınıfın anlamlı adları ve
-  gerekçeleri. Tüm eski özel isimlerin çözüldüğü iddia edilmez.
+  gerekçeleri. Ek olarak `recovery/type-names.json`, bütün 1.009 aktif Java
+  dosyasını listeler: kalan 826 obfuscate dosya adı değiştirilmiştir. Doğrulanmış
+  roller ile geçici API/görev adları ayrıdır; özgün özel adların tümünün çözüldüğü
+  iddia edilmez. `type-name-edits.tsv` 27.177 derleyici-doğrulanmış düzenlemeyi
+  bayt kontrolüyle yeniden uygular.
 - `src/main`: tam derlenen aktif client ve korunmuş kaynaklar.
 - `recovery/README.md`: bilinçli servis istisnaları ve kapsam dışı eski eklemeler.
 

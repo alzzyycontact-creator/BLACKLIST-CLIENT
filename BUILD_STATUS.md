@@ -24,3 +24,14 @@ No real Minecraft/Aerix launch or GPU test has been performed for this restart.
 
 These are the new clean-restart artifacts, not the earlier 1,014-source build.
 This documentation/test-fixture cleanup does not change active Java/resources.
+
+## Follow-up: all Java file names
+
+All 826 remaining obfuscated active top-level filenames have assigned names;
+183 existing readable filenames remain. There are still 1,009 active files.
+27,177 attributed edits preserve same-spelled fields/methods. Review the complete
+inventory and explicit provisional-name classifications in `recovery/type-names.json`.
+38 local regression tests and regenerated-asset verification pass after naming.
+The named sources compiled fully in the one-off generation workflow; the current
+revision's normal full Maven job plus actual-JAR class/mixin verification is the
+release gate. The earlier fixed artifact above predates this naming follow-up.

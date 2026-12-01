@@ -78,6 +78,8 @@ def infer(source, index):
     return f'{role}{index:03d}', 'provisional-unresolved', 'No narrower role established; explicitly provisional, not a claim of semantic deobfuscation.'
 
 def main():
+    if (ROOT / 'recovery/type-name-edits.tsv').exists():
+        raise SystemExit('All file names have already been assigned. Use the existing map and restore_clean_sources.py; do not overwrite the attributed replay inventory.')
     rows = []
     used = set()
     index = 0

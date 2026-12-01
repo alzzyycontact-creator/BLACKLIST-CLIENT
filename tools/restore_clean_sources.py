@@ -80,4 +80,4 @@ def restore():
 
 if __name__ == '__main__':
     restore()
-    print('Restored original 1007 Java inputs with explicit repairs and six evidence-based class names.')
+    print('Restored 1007 original Java inputs, compiler repairs, initial semantic names and attributed naming for all 1009 active files.')

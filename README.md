@@ -5,7 +5,9 @@ Minecraft **1.21.11**, Fabric, Java **21**, Maven full-source build.
 This implementation starts from the original `NewBlacklist.zip`, not the earlier
 feature-modified client. The original 1,007 Java inputs are preserved verbatim in
 `upstream/java`. Active sources are reproducible with an explicit restoration
-patch and an evidence-based semantic name map; unknown names are not guessed.
+patch, an initial semantic map and a full 1,009-file naming inventory. All 826
+remaining obfuscated top-level filenames now have assigned names; provisional
+API-role/unknown-role labels are clearly distinguished from reviewed roles.
 See [recovery notes](recovery/README.md).
 
 ```sh
