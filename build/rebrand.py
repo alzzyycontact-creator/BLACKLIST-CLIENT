@@ -12,6 +12,7 @@ import re
 import sys
 
 TEXT_EXT = {".kt", ".java", ".json", ".properties", ".xml", ".html", ".js",
+            ".cjs", ".mjs",
             ".css", ".svg", ".gradle", ".kts", ".toml", ".txt", ".md",
             ".yml", ".yaml", ".ts", ".tsx", ".jsx", ".svelte"}
 
