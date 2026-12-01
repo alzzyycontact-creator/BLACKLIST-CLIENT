@@ -18,7 +18,7 @@ import org.lwjgl.system.MemoryStack;
 public final class lj {
    private static GpuBuffer s;
    private static int L = -1;
-   public static boolean B = (boolean)1;
+   public static boolean B = true;
    private static boolean h;
    private static boolean X;
    private static boolean a;
@@ -32,13 +32,13 @@ public final class lj {
    }
 
    public static void s(boolean var0) {
-      h = (boolean)0;
+      h = false;
 
       try {
          if (L != t_.g) {
             m();
-            a = (boolean)0;
-            X = (boolean)0;
+            a = false;
+            X = false;
             L = t_.g;
          }
 
@@ -58,7 +58,7 @@ public final class lj {
 
          if (!a) {
             f1.P();
-            a = (boolean)1;
+            a = true;
          }
 
          if (h7.J() == null) {
@@ -93,10 +93,10 @@ public final class lj {
             var3.close();
          }
 
-         h = (boolean)1;
+         h = true;
          c5.L("Soft particle depth consumers", 1L);
       } catch (RuntimeException var9) {
-         X = (boolean)1;
+         X = true;
 
          try {
             m();
@@ -172,7 +172,7 @@ public final class lj {
             var6.close();
          }
       } catch (RuntimeException var13) {
-         X = (boolean)1;
+         X = true;
 
          try {
             m();
@@ -187,7 +187,7 @@ public final class lj {
    }
 
    public static void m() {
-      h = (boolean)0;
+      h = false;
       if (s != null) {
          AutoCloseable[] var0 = new AutoCloseable[]{s};
          s = null;

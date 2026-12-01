@@ -70,6 +70,32 @@
   </build>
   <profiles>
     <profile>
+      <id>client-build</id>
+      <!-- Replace the readiness gate only with an actual Loom compile/remap.
+           Failure of javac/Gradle propagates to Maven; no reference JAR copying. -->
+      <properties><skip.binary.check>true</skip.binary.check></properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>compile-and-remap-fabric-client</id>
+                <phase>compile</phase>
+                <goals><goal>exec</goal></goals>
+                <configuration>
+                  <executable>${python.executable}</executable>
+                  <workingDirectory>${project.basedir}</workingDirectory>
+                  <arguments><argument>tools/build_client.py</argument></arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
       <id>compile-probe</id>
       <!-- A real javac diagnostic for ONE independent class, not a Fabric build. -->
       <build>

@@ -35,7 +35,7 @@ public final class g8 {
       while (!var8.isEmpty()) {
          g8.k var13 = (g8.k)var8.poll();
          if (!var13.a) {
-            var13.a = (boolean)1;
+            var13.a = true;
             if (var4.reached(var13.O, var13.i, var13.u)) {
                return new g8.t(P(var13), true, var11, var13.v);
             }

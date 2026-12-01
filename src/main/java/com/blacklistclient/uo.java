@@ -517,15 +517,15 @@ public final class uo {
    }
 
    public static boolean B(class_2350 var0, double var1, double var3, double var5, double var7) {
-      return (boolean)(switch (var0) {
-         case field_11036 -> var5 > var1 + 0.03 ? 1 : 0;
-         case field_11033 -> var5 < var1 - 0.03 ? 1 : 0;
-         case field_11034 -> var3 > var1 + 0.03 ? 1 : 0;
-         case field_11039 -> var3 < var1 - 0.03 ? 1 : 0;
-         case field_11035 -> var7 > var1 + 0.03 ? 1 : 0;
-         case field_11043 -> var7 < var1 - 0.03 ? 1 : 0;
+      return switch (var0) {
+         case field_11036 -> (var5 > var1 + 0.03);
+         case field_11033 -> (var5 < var1 - 0.03);
+         case field_11034 -> (var3 > var1 + 0.03);
+         case field_11039 -> (var3 < var1 - 0.03);
+         case field_11035 -> (var7 > var1 + 0.03);
+         case field_11043 -> (var7 < var1 - 0.03);
          default -> throw new MatchException(null, null);
-      });
+      };
    }
 
    public static boolean u(class_1657 var0, class_3965 var1) {

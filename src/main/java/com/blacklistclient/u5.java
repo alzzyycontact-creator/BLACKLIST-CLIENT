@@ -62,7 +62,7 @@ public final class u5 {
 
    public void k() {
       this.G = this.m = 0.0F;
-      this.H = this.u = (boolean)0;
+      this.H = this.u = false;
       this.W = -1;
       this.Z = Integer.MIN_VALUE;
       this.p = this.o();
@@ -74,7 +74,7 @@ public final class u5 {
       this.v = this.C = Float.NaN;
       this.j = this.Y = this.P = this.k = 0.0F;
       this.y = this.V = 0;
-      this.c = (boolean)0;
+      this.c = false;
       this.F = this.S = 0.0F;
    }
 
@@ -92,15 +92,15 @@ public final class u5 {
       float var8 = class_3532.method_15363(var4, -90.0F, 90.0F) - var2;
       float var9 = (float)Math.hypot(var7, var8);
       if (!var5 || !(var9 <= this.p) && (!this.H || !(var9 <= 3.5F))) {
-         this.H = (boolean)0;
+         this.H = false;
          int var10 = var9 < 6.0F ? 1 : 0;
          this.h.c();
-         float var11 = this.h.v(var9, (boolean)var10);
+         float var11 = this.h.v(var9, (var10 != 0));
          this.G = A(
-            var7, this.G, 12.0F * this.h.M(com.blacklistclient.module.lq.g.h, (boolean)var10) * var11, 3.0F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.h) * 0.08F
+            var7, this.G, 12.0F * this.h.M(com.blacklistclient.module.lq.g.h, (var10 != 0)) * var11, 3.0F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.h) * 0.08F
          );
          this.m = A(
-            var8, this.m, 9.0F * this.h.M(com.blacklistclient.module.lq.g.u, (boolean)var10) * var11, 2.25F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.u) * 0.06F
+            var8, this.m, 9.0F * this.h.M(com.blacklistclient.module.lq.g.u, (var10 != 0)) * var11, 2.25F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.u) * 0.06F
          );
          this.m = U(this.m + this.h.f(this.G), var8);
          com.blacklistclient.module.l4 var12 = this.t.E(new com.blacklistclient.module.l4(var1, var2), new com.blacklistclient.module.l4(var1 + this.G, var2 + this.m));
@@ -111,7 +111,7 @@ public final class u5 {
          this.p = this.o();
       }
 
-      this.H = (boolean)1;
+      this.H = true;
       this.G = this.m = 0.0F;
       return new float[]{var1, var2};
    }
@@ -129,7 +129,7 @@ public final class u5 {
       float var7;
       if (var5) {
          if (!this.c) {
-            this.c = (boolean)1;
+            this.c = true;
             float var8 = this.L ? 0.0F : 4.0F;
             this.F = class_3532.method_15363(class_3532.method_15393(var1 - var3), -var8, var8);
             this.S = class_3532.method_15363(var2 - var4, -var8, var8);
@@ -156,7 +156,7 @@ public final class u5 {
          var6 = var31 < 1.0E-4F ? 0.0F : var27 / var31 * var12;
          var7 = var31 < 1.0E-4F ? 0.0F : var9 / var31 * var12;
       } else {
-         this.c = (boolean)0;
+         this.c = false;
          if (this.V > 0) {
             this.V--;
             return new float[]{var1, var2};
@@ -225,7 +225,7 @@ public final class u5 {
 
       this.j = this.Y = 0.0F;
       this.y = 0;
-      this.c = (boolean)0;
+      this.c = false;
       this.V = this.l > 8.0F ? this.B.nextInt(3) : 0;
    }
 
@@ -246,13 +246,13 @@ public final class u5 {
       if (var5 && !(var1 <= 0.0)) {
          if (this.u) {
             if (var1 <= W(var3) + 0.04) {
-               this.u = (boolean)0;
+               this.u = false;
             }
          } else if (var1 > 0.4) {
             if (this.W < 0) {
                this.W = this.B.nextInt(1, 5);
             } else if (--this.W <= 0) {
-               this.u = (boolean)1;
+               this.u = true;
                this.W = -1;
             }
          } else {
@@ -261,7 +261,7 @@ public final class u5 {
 
          return this.u;
       } else {
-         this.u = (boolean)0;
+         this.u = false;
          this.W = -1;
          return false;
       }

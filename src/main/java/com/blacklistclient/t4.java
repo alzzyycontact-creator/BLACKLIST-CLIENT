@@ -167,7 +167,7 @@ public final class t4 {
                var3.add(h.f(var6, "name", 120) + ": " + var8);
             }
 
-            return new t4.u(var1, (boolean)var2, List.copyOf(var3));
+            return new t4.u(var1, (var2 != 0), List.copyOf(var3));
          } else {
             throw u6.V();
          }

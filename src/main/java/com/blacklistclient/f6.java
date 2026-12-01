@@ -38,7 +38,7 @@ public final class f6 {
       double var6 = var1.size / 7.0;
       long var8 = (long)Math.floor(var6 * var2 + 1.0E-9);
       this.j = var2 >= 1.0 && var8 >= 1L ? var8 / var2 : var6;
-      this.J = (boolean)((!b(var1.style) || var4 % 2L != 1L) && (!"Draw Your Own".equals(var1.style) || !(var2 >= 1.0) || var8 % 2L != 1L) ? 0 : 1);
+      this.J = !((!b(var1.style) || var4 % 2L != 1L) && (!"Draw Your Own".equals(var1.style) || !(var2 >= 1.0) || var8 % 2L != 1L));
       this.U = this.l();
    }
 

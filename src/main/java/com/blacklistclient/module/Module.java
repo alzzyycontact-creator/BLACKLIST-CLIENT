@@ -34,7 +34,7 @@ public abstract class Module {
       this.description = var2;
       this.category = var3;
       this.keyBind = var4;
-      this.enabled = (boolean)0;
+      this.enabled = false;
    }
 
    public void toggle() {
@@ -47,8 +47,8 @@ public abstract class Module {
 
    public void enable() {
       if (!this.enabled) {
-         this.enabled = (boolean)1;
-         this.pendingEnable = (boolean)1;
+         this.enabled = true;
+         this.pendingEnable = true;
          this.activatePending();
          if (this.enabled) {
             q8.G("Module", "Enabled {}", this.name);
@@ -70,12 +70,12 @@ public abstract class Module {
    }
 
    private void invokeActivation() {
-      this.pendingEnable = (boolean)0;
+      this.pendingEnable = false;
 
       try {
          this.onEnable();
       } catch (RuntimeException var4) {
-         this.enabled = (boolean)0;
+         this.enabled = false;
 
          try {
             this.onDisable();
@@ -88,9 +88,9 @@ public abstract class Module {
    }
 
    public void disable() {
-      this.heldByBind = (boolean)0;
+      this.heldByBind = false;
       if (this.enabled) {
-         this.enabled = (boolean)0;
+         this.enabled = false;
 
          try {
             if (!this.pendingEnable) {
@@ -100,7 +100,7 @@ public abstract class Module {
             q8.u("Module", "Disable failed: " + this.name, var2);
          }
 
-         this.pendingEnable = (boolean)0;
+         this.pendingEnable = false;
          q8.G("Module", "Disabled {}", this.name);
       }
    }
@@ -115,7 +115,7 @@ public abstract class Module {
             q8.u("Module", "Disconnect cleanup failed: " + this.name, var2);
          }
 
-         this.pendingEnable = (boolean)1;
+         this.pendingEnable = true;
       }
    }
 
@@ -220,7 +220,7 @@ public abstract class Module {
       class_310 var1 = getMc();
       if (this.holdsKeybind() && var1 != null && var1.method_22683() != null && s5.m(var1.method_22683().method_4490(), this.keyBind)) {
          boolean var2 = this.enabled;
-         this.heldByBind = (boolean)1;
+         this.heldByBind = true;
          if (var2) {
             q8.v("Input", "{} shortcut now holds the enabled module", this.name);
             return false;
@@ -228,7 +228,7 @@ public abstract class Module {
 
          this.enable();
          if (!this.enabled) {
-            this.heldByBind = (boolean)0;
+            this.heldByBind = false;
          }
 
          return this.enabled;
@@ -240,7 +240,7 @@ public abstract class Module {
    public void validateHeldBind() {
       if (this.heldByBind) {
          if (!this.enabled) {
-            this.heldByBind = (boolean)0;
+            this.heldByBind = false;
          } else {
             class_310 var1 = getMc();
             String var2 = null;

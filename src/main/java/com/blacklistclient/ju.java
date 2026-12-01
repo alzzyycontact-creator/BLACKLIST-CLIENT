@@ -34,7 +34,7 @@ public final class ju {
    private boolean u;
    public class_1792 H = class_1802.field_8279;
    public class_1792 W = class_1802.field_8477;
-   public boolean X = (boolean)1;
+   public boolean X = true;
    private int b = -1;
    private int r = -1;
    private int O = -1;
@@ -93,7 +93,7 @@ public final class ju {
 
    public void k(int var1) {
       if ((!this.g() || this.w == ju.a.g) && var1 >= 1 && var1 <= 2) {
-         this.X = (boolean)(var1 == 1 ? 1 : 0);
+         this.X = (var1 == 1);
       }
    }
 
@@ -109,7 +109,7 @@ public final class ju {
       if (!this.g() && var3 != null) {
          this.v = var2;
          this.K = var3.method_10062();
-         this.j = (boolean)0;
+         this.j = false;
       }
    }
 
@@ -118,8 +118,8 @@ public final class ju {
       if (this.k && var1 == class_3917.field_17328 && var3.field_1724 != null) {
          this.v = new class_1716(var2, var3.field_1724.method_31548());
          var3.field_1724.field_7512 = this.v;
-         this.k = (boolean)0;
-         this.j = (boolean)0;
+         this.k = false;
+         this.j = false;
          return true;
       } else {
          return false;
@@ -153,7 +153,7 @@ public final class ju {
 
    public void k(int var1, List<class_1799> var2, class_1799 var3) {
       if (this.v != null && var1 == this.v.field_7763 && var2.size() == this.v.field_7761.size()) {
-         this.j = (boolean)1;
+         this.j = true;
          if (this.w == ju.a.p) {
             int[] var4 = q(var2);
             if (var4 != null) {
@@ -255,14 +255,14 @@ public final class ju {
    }
 
    private void o(int var1, int var2) {
-      this.y = this.u = (boolean)0;
+      this.y = this.u = false;
       class_310 var3 = class_310.method_1551();
-      this.D = (boolean)1;
+      this.D = true;
 
       try {
          var3.field_1761.method_2906(this.v.field_7763, var1, var2, class_1713.field_7791, var3.field_1724);
       } finally {
-         this.D = (boolean)0;
+         this.D = false;
       }
    }
 
@@ -320,7 +320,7 @@ public final class ju {
       if (this.K != null && this.K.equals(var1)) {
          int var3 = var2.method_28498(class_2315.field_10920) && var2.method_11654(class_2315.field_10920) ? 1 : 0;
          int var4 = var3 != 0 && !this.Y ? 1 : 0;
-         this.Y = (boolean)var3;
+         this.Y = (var3 != 0);
          if (var4 != 0 && this.U && this.a() && !this.g()) {
             this.J(class_310.method_1551());
          }
@@ -358,7 +358,7 @@ public final class ju {
 
    private void z(String var1) {
       this.w = ju.a.H;
-      this.U = (boolean)0;
+      this.U = false;
       this.b = -1;
       yq.E("50/50", "Stopped: " + var1 + "; held item remains real, no replay");
       class_310 var2 = class_310.method_1551();
@@ -371,13 +371,13 @@ public final class ju {
       if (var1.field_1724 == null || var1.field_1687 == null) {
          this.v = null;
          this.w = ju.a.p;
-         this.k = this.j = this.Y = (boolean)0;
+         this.k = this.j = this.Y = false;
          this.b = -1;
       } else if (this.w == ju.a.H) {
          if (var1.field_1724.field_7512 != this.v) {
             this.w = ju.a.p;
             this.v = null;
-            this.j = (boolean)0;
+            this.j = false;
          }
       } else if (this.g()) {
          if (var1.field_1724.field_7512 != this.v) {
@@ -394,7 +394,7 @@ public final class ju {
       } else {
          if (this.v != null && var1.field_1724.field_7512 != this.v) {
             this.v = null;
-            this.j = (boolean)0;
+            this.j = false;
          }
 
          if (!this.U) {
@@ -402,17 +402,17 @@ public final class ju {
                var1.field_1724.method_7346();
             }
 
-            this.k = (boolean)0;
+            this.k = false;
          } else if (!this.a()) {
             if ((!this.k || System.nanoTime() >= this.V) && var1.field_1755 == null && var1.field_1724.field_7512 == var1.field_1724.field_7498) {
                if (System.nanoTime() >= this.R) {
                   this.K = this.r();
                   if (this.K != null && !(var1.field_1724.method_5707(class_243.method_24953(this.K)) > 16.0)) {
-                     this.k = (boolean)1;
-                     this.j = (boolean)0;
+                     this.k = true;
+                     this.j = false;
                      this.V = System.nanoTime() + 5000000000L;
                      this.R = System.nanoTime() + 5000000000L;
-                     this.D = (boolean)1;
+                     this.D = true;
 
                      try {
                         var1.field_1761
@@ -420,7 +420,7 @@ public final class ju {
                               var1.field_1724, class_1268.field_5808, new class_3965(class_243.method_24953(this.K), class_2350.field_11036, this.K, false)
                            );
                      } finally {
-                        this.D = (boolean)0;
+                        this.D = false;
                      }
                   }
                }

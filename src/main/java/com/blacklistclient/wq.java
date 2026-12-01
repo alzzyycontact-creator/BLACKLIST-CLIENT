@@ -187,7 +187,7 @@ public final class wq {
             for (int var16 = 0; var16 < var2.size(); var16++) {
                wq.f var17 = (wq.f)var2.get(var16);
                var17.p = (Integer)var12.get(var16);
-               var17.i = (boolean)0;
+               var17.i = false;
                if (var17.D == 2 && var8 >= 0) {
                   this.d(var17.p, var8);
                }
@@ -200,7 +200,7 @@ public final class wq {
       if (var5) {
          for (wq.f var7 : this.l) {
             if (var7.d != null && !f(var7.d) && var7.p >= 0 && var7.i) {
-               var7.i = (boolean)0;
+               var7.i = false;
                String var8 = "stock:" + var7.p;
                if (this.K(var8) == null && var1.getOrDefault(var8, -1) == var7.U) {
                   for (wq.f var10 : this.l) {
@@ -222,7 +222,7 @@ public final class wq {
             var18.h = f(var18.d);
             if (var18.h) {
                var18.p = Integer.parseInt(var18.d.substring(6));
-               var18.i = (boolean)0;
+               var18.i = false;
             }
 
             var18.d = null;
@@ -261,8 +261,8 @@ public final class wq {
 
                if (!var24.isEmpty()) {
                   var22 = (wq.f)var24.get(Math.floorMod(var4, var24.size()));
-                  var22.h = (boolean)1;
-                  var22.i = (boolean)1;
+                  var22.h = true;
+                  var22.i = true;
                   var22.p = Integer.parseInt(var22.d.substring(6));
                }
             }
@@ -270,7 +270,7 @@ public final class wq {
             if (var22 != null) {
                int var25 = var22.h && var2.contains(var20) ? 1 : 0;
                var22.d = var20;
-               var22.h = (boolean)0;
+               var22.h = false;
                int var27 = var25 != 0 ? var3.getAsInt() : var22.D;
                if (var25 != 0 && var22.D != var27) {
                   ArrayList var28 = new ArrayList();

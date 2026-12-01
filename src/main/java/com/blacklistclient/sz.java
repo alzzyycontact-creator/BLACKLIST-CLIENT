@@ -231,7 +231,7 @@ public final class sz extends s4 implements tc, fk.h {
       E = this;
       this.uZ.M("Stop After (anchors, 0 never)");
       if (!J) {
-         J = (boolean)1;
+         J = true;
          WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var0 -> {
             sz var1 = E;
             if (var1 != null) {
@@ -401,7 +401,7 @@ public final class sz extends s4 implements tc, fk.h {
          long var1 = System.currentTimeMillis() - this.i;
          this.i = -1L;
          if (this.m() == this.uB && this.uB != null && var1 <= 60000L && mc.field_1724.method_5805()) {
-            this.um = (boolean)1;
+            this.um = true;
             this.m = mc.field_1687;
             this.z = mc.field_1724;
             q8.G(this.getName(), "Teleport landed in a new world after {} ms; carrying on", var1);
@@ -429,7 +429,7 @@ public final class sz extends s4 implements tc, fk.h {
             this.D("bring food in your hotbar; you are hungry");
          } else if (this.Q() || this.A.getValue() && this.y() && this.e(class_1802.field_23141) > 0) {
             this.a();
-            this.um = (boolean)1;
+            this.um = true;
             this.ul = null;
             this.m = mc.field_1687;
             this.z = mc.field_1724;
@@ -512,7 +512,7 @@ public final class sz extends s4 implements tc, fk.h {
             this.K(this.uS);
          } else {
             this.i = System.currentTimeMillis();
-            this.um = (boolean)0;
+            this.um = false;
             q8.G(this.getName(), "World changed while waiting for /rtp; waiting for the new world");
          }
       }
@@ -532,7 +532,7 @@ public final class sz extends s4 implements tc, fk.h {
          );
       }
 
-      this.um = (boolean)0;
+      this.um = false;
       this.m = this.z = this.uB = null;
       this.uW.clear();
    }
@@ -551,7 +551,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.uN = sz.z.H;
       this.uv = sz.z.t;
       this.uC = this.d = 0;
-      this.uF = (boolean)0;
+      this.uF = false;
       this.F = -1L;
       this.uI = null;
       this.ux = this.u7 = this.I = this.KG = 0;
@@ -565,7 +565,7 @@ public final class sz extends s4 implements tc, fk.h {
    private void M() {
       this.K3.clear();
       this.Y.clear();
-      this.uQ = this.u5 = this.uV = (boolean)0;
+      this.uQ = this.u5 = this.uV = false;
       this.ud = null;
       this.uY = "";
       this.u4 = Double.MAX_VALUE;
@@ -580,7 +580,7 @@ public final class sz extends s4 implements tc, fk.h {
    private void t() {
       this.L = null;
       this.uD = this.V = this.X = this.p = this.Kt = this.u8 = this.ug = 0;
-      this.uz = this.a = (boolean)0;
+      this.uz = this.a = false;
       this.uw.clear();
       this.u9.clear();
       this.uP.i();
@@ -591,7 +591,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.uP.i();
       bv.i(this);
       this.b = class_243.field_1353;
-      this.u6 = this.K7 = this.uy = (boolean)0;
+      this.u6 = this.K7 = this.uy = false;
    }
 
    private Object m() {
@@ -672,7 +672,7 @@ public final class sz extends s4 implements tc, fk.h {
    @Override
    public void onTick() {
       this.b = class_243.field_1353;
-      this.u6 = this.K7 = this.uy = (boolean)0;
+      this.u6 = this.K7 = this.uy = false;
       boolean var8 = false;
       byte var7 = this.um;
       int var10000 = Integer.signum(var7);
@@ -699,7 +699,7 @@ public final class sz extends s4 implements tc, fk.h {
                      if (var4 != null) {
                         this.c();
                         this.T.K();
-                        this.u6 = (boolean)1;
+                        this.u6 = true;
                         this.m(var4 + ": swimming up");
                      } else if (!this.x(var1)) {
                         boolean var12 = false;
@@ -782,7 +782,7 @@ public final class sz extends s4 implements tc, fk.h {
                                     this.r();
                                     break;
                                  case u:
-                                    this.uQ = (boolean)1;
+                                    this.uQ = true;
                                     this.Q("the area is protected");
                                     break;
                                  case w:
@@ -889,7 +889,7 @@ public final class sz extends s4 implements tc, fk.h {
             mc.field_1724.field_3944.method_45730("rtp " + this.uI);
             this.Kp.M(var1);
             this.uk = var1;
-            this.uF = (boolean)0;
+            this.uF = false;
             this.u7++;
             this.Kq = mc.field_1724.method_73189();
             q8.G(this.getName(), "Sent /rtp {} ({} so far)", this.uI, this.u7);
@@ -960,7 +960,7 @@ public final class sz extends s4 implements tc, fk.h {
             break;
          case A:
             if (var4) {
-               this.uF = (boolean)1;
+               this.uF = true;
                this.F = var2;
                if (this.uN == sz.z.M) {
                   this.V(sz.z.j, "countdown");
@@ -997,7 +997,7 @@ public final class sz extends s4 implements tc, fk.h {
          case z:
             if (var4 || this.uF) {
                this.Kp.m(var2, 3000L);
-               this.uF = (boolean)0;
+               this.uF = false;
                this.W(var1.kind() == t5.v.z ? "unsafe spot" : "teleport cancelled");
             }
             break;
@@ -1042,7 +1042,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.Kp.U(var1);
       this.e.R(this.uI);
       this.I++;
-      this.uF = (boolean)0;
+      this.uF = false;
       this.M();
       this.c();
       this.K9 = var1;
@@ -1244,9 +1244,9 @@ public final class sz extends s4 implements tc, fk.h {
       } else if (this.V < 3 && this.uP.R() - this.KC <= 40 && var1 - this.uK <= 120000L) {
          double var3 = Math.hypot(this.L.method_10263() + 0.5 - mc.field_1724.method_23317(), this.L.method_10260() + 0.5 - mc.field_1724.method_23321());
          if (!this.a && var3 > 28.0) {
-            this.a = (boolean)1;
+            this.a = true;
          } else if (this.a && var3 <= 22.0) {
-            this.a = (boolean)0;
+            this.a = false;
             this.uP.i();
          }
 
@@ -1346,7 +1346,7 @@ public final class sz extends s4 implements tc, fk.h {
          return false;
       } else if (var3.steps().isEmpty()) {
          if (this.a) {
-            this.a = (boolean)0;
+            this.a = false;
          }
 
          return false;
@@ -1429,7 +1429,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.uP.i();
       this.X = 0;
       this.u8 = 0;
-      this.uz = (boolean)0;
+      this.uz = false;
       this.ui = this.e(class_1802.field_23141);
       this.uJ = var1;
       this.V(sz.z.o, "at a standing spot");
@@ -1443,7 +1443,7 @@ public final class sz extends s4 implements tc, fk.h {
          if (!var3.method_27852(class_2246.field_23152)) {
             bv.i(this);
             if (!this.uz) {
-               this.uz = (boolean)1;
+               this.uz = true;
                this.p = 0;
             }
 
@@ -1454,7 +1454,7 @@ public final class sz extends s4 implements tc, fk.h {
             }
          } else {
             if (this.uz) {
-               this.uz = (boolean)0;
+               this.uz = false;
                if (++this.Kt >= 2) {
                   q8.G(this.getName(), "The anchor at {} came back twice", this.L.method_23854());
                   this.V(sz.z.u, "anchor came back twice");
@@ -1593,7 +1593,7 @@ public final class sz extends s4 implements tc, fk.h {
       class_243 var2 = var1.method_1020(mc.field_1724.method_73189()).method_18805(1.0, 0.0, 1.0);
       double var3 = var2.method_1033();
       double var5 = var3 < 1.0E-6 ? 0.0 : mc.field_1724.method_18798().method_18805(1.0, 0.0, 1.0).method_1026(var2.method_1029());
-      this.K7 = (boolean)1;
+      this.K7 = true;
       boolean var7 = this.K.V(var3, var5, cr.a(this));
       this.b = var7 ? var2 : class_243.field_1353;
    }
@@ -2206,7 +2206,7 @@ public final class sz extends s4 implements tc, fk.h {
       if (var4 != null) {
          this.uY = var4;
          if (!this.u5) {
-            this.u5 = (boolean)1;
+            this.u5 = true;
             q8.G(this.getName(), "{} is {} blocks away; leaving by the next /rtp", var4, (int)this.u4);
             this.r(sz.w.t, "Player " + var4 + " is " + (int)Math.round(this.u4) + " blocks away, leaving");
          }
@@ -2323,13 +2323,13 @@ public final class sz extends s4 implements tc, fk.h {
          byte var11 = var10 instanceof class_1548;
          int var12 = !(var10 instanceof class_1603) && !(var10 instanceof class_3745) ? 0 : 1;
          double var13 = var10.method_5739(var3);
-         if (this.u2.getValue() && ys.F((boolean)var11, (boolean)var12, var3.method_6032())) {
-            if (ys.y((boolean)var11, (boolean)var12, cr.M(var10), var7, var3.method_6032())
+         if (this.u2.getValue() && ys.F((var11 != 0), (var12 != 0), var3.method_6032())) {
+            if (ys.y((var11 != 0), (var12 != 0), cr.M(var10), var7, var3.method_6032())
                && var3.method_6057(var10)
                && (var6 == null || var13 < var6.method_5739(var3))) {
                var6 = var10;
             }
-         } else if (ys.t(var13, (boolean)var11, var3.method_6057(var10), var3.method_6032(), this.uV)) {
+         } else if (ys.t(var13, (var11 != 0), var3.method_6057(var10), var3.method_6032(), this.uV)) {
             var4.add(var10);
             var5 |= var11;
          }
@@ -2347,7 +2347,7 @@ public final class sz extends s4 implements tc, fk.h {
 
       if (var4.isEmpty()) {
          if (this.uV) {
-            this.uV = (boolean)0;
+            this.uV = false;
             this.uP.i();
             this.o = null;
             q8.G(this.getName(), "Away from the mobs; carrying on");
@@ -2356,7 +2356,7 @@ public final class sz extends s4 implements tc, fk.h {
          return false;
       } else {
          if (!this.uV) {
-            this.uV = (boolean)1;
+            this.uV = true;
             if (this.L != null && ++this.ug >= 3) {
                q8.G(this.getName(), "Ran from mobs three times on the way to {}; leaving it", this.L.method_23854());
                this.e("mobs keep guarding it");
@@ -2480,7 +2480,7 @@ public final class sz extends s4 implements tc, fk.h {
 
          if (var6 != 0) {
             this.b = new class_243(var1[0] - mc.field_1724.method_23317(), 0.0, var1[1] - mc.field_1724.method_23321());
-            this.uy = (boolean)(mc.field_1724.method_7344().method_7586() > 6 ? 1 : 0);
+            this.uy = (mc.field_1724.method_7344().method_7586() > 6);
          }
       }
    }
@@ -2698,7 +2698,7 @@ public final class sz extends s4 implements tc, fk.h {
             float[] var3 = t9.X(mc.field_1724.method_33571(), var1);
             class_2338 var4 = this.uP.y() != null ? this.uP.y() : (this.uN == sz.z.o ? this.L : null);
             int var5 = var4 != null && bv.L(var4, this.c()) != null ? 1 : 0;
-            float[] var6 = this.K.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], (boolean)var5);
+            float[] var6 = this.K.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], (var5 != 0));
             t9.O(this, t9.v.e, var6[0], var6[1], 1.0);
          }
       }

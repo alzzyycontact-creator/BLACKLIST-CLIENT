@@ -70,7 +70,7 @@ public final class ZoomModule extends Module {
    private void h() {
       this.o.V(true);
       this.z = this.Z = null;
-      this.O = (boolean)0;
+      this.O = false;
    }
 
    private boolean Q() {

@@ -64,9 +64,9 @@ public final class qs {
 
    public static void e() {
       if (!W) {
-         W = (boolean)1;
-         v = (boolean)(!FabricLoader.getInstance().isModLoaded("sodium") && !FabricLoader.getInstance().isModLoaded("iris") ? 0 : 1);
-         t = (boolean)(v && ih.x() ? 1 : 0);
+         W = true;
+         v = !(!FabricLoader.getInstance().isModLoaded("sodium") && !FabricLoader.getInstance().isModLoaded("iris"));
+         t = (v && ih.x());
          ta.E();
          if (t) {
             q8.G(
@@ -166,7 +166,7 @@ public final class qs {
       class_310 var0 = class_310.method_1551();
       int var1 = !W(WavingFoliageModule.y()) && !W(RealisticWaterModule.C()) && !W(SnowGroundModule.R()) ? 0 : 1;
       if (var0 != null && (var1 != 0 || w)) {
-         w = (boolean)var1;
+         w = (var1 != 0);
          var0.execute(() -> {
             if (var0.field_1687 != null) {
                var0.field_1769.method_3279();
@@ -183,7 +183,7 @@ public final class qs {
 
    private static void b(class_11658 var0) {
       z = var0;
-      K = (boolean)0;
+      K = false;
       class_310 var1 = class_310.method_1551();
       if (P != var1.field_1687) {
          W();
@@ -195,7 +195,7 @@ public final class qs {
 
       if (s != t_.g) {
          W();
-         H = (boolean)0;
+         H = false;
          s = t_.g;
          n.clear();
          A.clear();
@@ -230,7 +230,7 @@ public final class qs {
                ih.i(j5.N());
             }
 
-            T = (boolean)1;
+            T = true;
          } catch (RuntimeException var8) {
             N(t ? "sodium-prepare" : "prepare", var8);
          } finally {
@@ -394,7 +394,7 @@ public final class qs {
       if (S() && W(RealisticWaterModule.C())) {
          try {
             D.H(class_310.method_1551().method_1522());
-            K = (boolean)1;
+            K = true;
             a(z);
          } catch (RuntimeException var1) {
             N("capture-water-scene", var1);
@@ -408,7 +408,7 @@ public final class qs {
          try {
             class_276 var1 = class_310.method_1551().method_1522();
             D.H(var1);
-            K = (boolean)1;
+            K = true;
             a(z);
             p(F, var1);
          } catch (RuntimeException var2) {
@@ -423,7 +423,7 @@ public final class qs {
          try {
             class_276 var1 = class_310.method_1551().method_1522();
             D.H(var1);
-            K = (boolean)1;
+            K = true;
             a(z);
             p(C, var1);
          } catch (RuntimeException var2) {
@@ -477,7 +477,7 @@ public final class qs {
 
    static void F() {
       D.H(class_310.method_1551().method_1522());
-      K = (boolean)1;
+      K = true;
       a(z);
    }
 
@@ -505,15 +505,15 @@ public final class qs {
    }
 
    private static void N(String var0, RuntimeException var1) {
-      H = (boolean)1;
+      H = true;
       W();
       O();
       q8.u("TerrainMaterials", "stage=" + var0 + "; restored vanilla terrain; retry after resource reload", var1);
    }
 
    public static void W() {
-      K = (boolean)0;
-      T = (boolean)0;
+      K = false;
+      T = false;
       if (j != null) {
          j.close();
          j = null;

@@ -9,7 +9,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class MCFriendModule extends Module {
    private final Set<String> y = new HashSet<>();
-   private boolean p = (boolean)0;
+   private boolean p = false;
 
    public MCFriendModule() {
       super("MCFriend", "Add friends with middle click", Category.PLAYER, -1);
@@ -50,7 +50,7 @@ public class MCFriendModule extends Module {
             }
          }
 
-         this.p = (boolean)var3;
+         this.p = (var3 != 0);
       }
    }
 

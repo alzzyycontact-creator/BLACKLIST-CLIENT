@@ -255,7 +255,7 @@ public final class te {
          }
       }
 
-      return new te.i(var15, (boolean)var9);
+      return new te.i(var15, (var9 != 0));
    }
 
    private static float h(Matrix3x2fc var0, float var1, float var2) {
@@ -280,7 +280,7 @@ public final class te {
       }
 
       int var5 = FreeType.FT_Get_Char_Index(var0.face, var1) != 0 ? 1 : 0;
-      I.put(var2, Boolean.valueOf((boolean)var5));
+      I.put(var2, Boolean.valueOf((var5 != 0)));
       return var5 != 0 ? 1 : 0;
    }
 
@@ -367,7 +367,7 @@ public final class te {
 
                int[] var24 = l(var22 + 2, var23 + 2);
                if (var24 == null) {
-                  v = (boolean)1;
+                  v = true;
                   var34 = null;
                   break label123;
                }
@@ -510,7 +510,7 @@ public final class te {
    }
 
    private static void Y() {
-      v = (boolean)0;
+      v = false;
       g.clear();
 
       for (GpuTextureView var1 : h) {
@@ -533,7 +533,7 @@ public final class te {
       if (j != t_.g) {
          S();
          j = t_.g;
-         z = (boolean)0;
+         z = false;
 
          try {
             I();
@@ -652,7 +652,7 @@ public final class te {
    }
 
    private static void a(String var0, Exception var1) {
-      z = (boolean)1;
+      z = true;
       q8.u("Font", var0, var1);
       S();
    }

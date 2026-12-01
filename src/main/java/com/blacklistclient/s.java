@@ -67,7 +67,7 @@ public final class s implements AutoCloseable {
       if (!this.h) {
          this.L.set(var1.deepCopy());
          if (!this.W) {
-            this.W = (boolean)1;
+            this.W = true;
             this.Z.execute(this::Z);
          }
       }
@@ -79,7 +79,7 @@ public final class s implements AutoCloseable {
          synchronized (this) {
             var1 = this.L.getAndSet(null);
             if (var1 == null) {
-               this.W = (boolean)0;
+               this.W = false;
                return;
             }
          }
@@ -125,7 +125,7 @@ public final class s implements AutoCloseable {
 
    @Override
    public synchronized void close() {
-      this.h = (boolean)1;
+      this.h = true;
       this.Z.shutdown();
    }
 }

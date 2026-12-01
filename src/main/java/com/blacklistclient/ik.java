@@ -44,7 +44,7 @@ public final class ik {
       if (var9 != null && var9.b(var2) && var0 == var10.field_1724 && !var0.method_31550()) {
          co var11 = var9.R();
          int var12 = var0.method_52814().comp_1629() == class_7920.field_41122 ? 1 : 0;
-         g_ var13 = w1.n(var11, (boolean)var12);
+         g_ var13 = w1.n(var11, (var12 != 0));
          if (var13 == null) {
             return false;
          }
@@ -166,7 +166,7 @@ public final class ik {
                var19.Y(w6.z(var0) == var1, w6.P(var0), var15);
                var17 = var3 * var19.f(var15);
                int var20 = !SwordModelsModule.Z(var4, var0.method_5998(var1)) ? 1 : 0;
-               var18 = sn.a(var3, var19.m(var11.x(var1, var4), var6, (boolean)var20), var11.R.getValue().floatValue());
+               var18 = sn.a(var3, var19.m(var11.x(var1, var4), var6, (var20 != 0)), var11.R.getValue().floatValue());
             } else {
                var18 = sn.n(var3, var5, var6);
             }
@@ -248,7 +248,7 @@ public final class ik {
 
       try {
          int var9 = var0.method_52814().comp_1629() == class_7920.field_41122 ? 1 : 0;
-         sy.M(var5, var4, var3, (boolean)var9);
+         sy.M(var5, var4, var3, (var9 != 0));
          class_2960 var10 = var0.method_52814().comp_1626().comp_3627();
          if (var2 == class_1306.field_6183) {
             var8.method_4220(var5, var6, var7, var10, var0.method_74091(class_1664.field_7570));

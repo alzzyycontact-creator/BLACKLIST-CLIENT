@@ -92,7 +92,7 @@ final class qa {
          }
 
          this.Q = var2.method_7972();
-         this.V = (boolean)1;
+         this.V = true;
          this.O.O(this.j, ++this.v, true, -1, true);
       }
    }
@@ -160,7 +160,7 @@ final class qa {
          && (!this.d || this.O.K())
          && this.d()) {
          if (this.H == null) {
-            this.R = (boolean)0;
+            this.R = false;
             return true;
          }
 
@@ -174,14 +174,14 @@ final class qa {
             this.Z = class_1799.field_8037;
             this.H = null;
             this.O.v(this.j, this.a, this.u, this.v);
-            this.l = this.i = (boolean)1;
+            this.l = this.i = true;
 
             try {
                this.X.accept(this.a, 0);
             } catch (RuntimeException var7) {
                this.w = "surplus click failed; no replay: " + var7.getClass().getSimpleName();
             } finally {
-               this.l = this.i = (boolean)0;
+               this.l = this.i = false;
                this.X = null;
             }
 
@@ -231,7 +231,7 @@ final class qa {
             var3,
             var8.method_7947(),
             var9.method_7947(),
-            (boolean)var14,
+            (var14 != 0),
             Math.min(var6.method_7676(var8), var8.method_7914()),
             Math.min(var7.method_7676(var8), var8.method_7914())
          );
@@ -240,7 +240,7 @@ final class qa {
             var3,
             var10.method_7947(),
             var11.method_7947(),
-            (boolean)var14,
+            (var14 != 0),
             Math.min(var6.method_7676(var10), var10.method_7914()),
             Math.min(var7.method_7676(var10), var10.method_7914())
          );
@@ -371,7 +371,7 @@ final class qa {
          class_1799 var8 = this.Y.get(var2);
          class_1799 var9 = this.j.method_7611(var1).method_7677().method_7972();
          class_1799 var10 = this.j.method_7611(var2).method_7677().method_7972();
-         this.d = (boolean)(!var6 || var8.method_7960() || class_1799.method_31577(var7, var8) && class_1799.method_31577(var9, var10) ? 0 : 1);
+         this.d = !(!var6 || var8.method_7960() || class_1799.method_31577(var7, var8) && class_1799.method_31577(var9, var10));
          if (!this.d || (class_1799.method_31577(var7, var8) || yk.M(var7, var8)) && (class_1799.method_31577(var9, var10) || yk.M(var9, var10))) {
             if (this.C.isEmpty()) {
                for (class_1799 var12 : this.Y) {
@@ -389,12 +389,12 @@ final class qa {
             this.a = var1;
             this.u = var2;
             this.k("issue " + var4 + " source=" + var1 + " destination=" + var2 + " clicks=" + var3.clicks());
-            this.R = this.y = (boolean)1;
+            this.R = this.y = true;
             this.O.v(this.j, var1, var2, this.v);
             return var3.execute(
                   var7x -> {
-                     this.l = (boolean)1;
-                     this.i = (boolean)(var7x == (this.d ? 1 : var3.clicks() - 1) ? 1 : 0);
+                     this.l = true;
+                     this.i = (var7x == (this.d ? 1 : var3.clicks() - 1));
 
                      try {
                         this.k("click call index=" + var7x + " probe=" + this.i + " revision=" + this.j.method_37421());
@@ -403,7 +403,7 @@ final class qa {
                         this.w = "batch click failed; no replay: " + var13.getClass().getSimpleName();
                         return false;
                      } finally {
-                        this.l = this.i = (boolean)0;
+                        this.l = this.i = false;
                      }
 
                      if (this.d && var7x == 1) {

@@ -350,11 +350,11 @@ public final class AutoCrystalModule extends Module implements uu.m {
          return false;
       }
 
-      return (boolean)(switch (var0) {
+      return switch (var0) {
          case "Lethal" -> var6;
-         case "Damage" -> 0;
-         default -> var6 == 0 && !(var4 >= var1 + var7) ? 0 : 1;
-      });
+         case "Damage" -> false;
+         default -> var6 || var4 >= var1 + var7;
+      };
    }
 
    private AutoCrystalModule.f b(class_243 var1, List<class_1309> var2) {

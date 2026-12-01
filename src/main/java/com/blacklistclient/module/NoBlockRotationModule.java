@@ -27,14 +27,14 @@ public final class NoBlockRotationModule extends Module {
 
    @Override
    public void onEnable() {
-      p = (boolean)1;
+      p = true;
       M();
       this.Z();
    }
 
    @Override
    public void onDisable() {
-      p = (boolean)0;
+      p = false;
       M();
       this.Z();
    }

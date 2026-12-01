@@ -79,7 +79,7 @@ public final class l9 extends lc {
       }
 
       l9 var1 = new l9(var0);
-      var1.F = (boolean)1;
+      var1.F = true;
       var1.w = 24;
       return var1;
    }
@@ -108,7 +108,7 @@ public final class l9 extends lc {
 
    private Module h() {
       if (!this.P) {
-         this.P = (boolean)1;
+         this.P = true;
          BlackListClient var1 = BlackListClient.b();
          if (var1 != null && var1.G() != null && je.O(this.s)) {
             this.j = je.S(var1.G().M(), this.s);
@@ -162,8 +162,8 @@ public final class l9 extends lc {
    }
 
    public void f() {
-      this.p = (boolean)0;
-      this.R = (boolean)0;
+      this.p = false;
+      this.R = false;
       this.B.w(0.0);
       if (this.C != null) {
          this.C.blur();
@@ -632,7 +632,7 @@ public final class l9 extends lc {
          c_.b(c_.d.q);
       } else if (this.s instanceof com.blacklistclient.module.l0) {
          this.y = Math.clamp((int)(var3 - this.b - 6.0) / 18, 0, 3);
-         this.R = (boolean)1;
+         this.R = true;
          this.drag(var1, var3);
       }
 
@@ -665,33 +665,33 @@ public final class l9 extends lc {
          return false;
       }
 
-      this.M = (boolean)1;
+      this.M = true;
       if (this.e && (var5 == 0 || var5 == 1) && this.s instanceof com.blacklistclient.module.lw var6 && var6.D()) {
          if (System.nanoTime() - this.U < 300000000L) {
             return true;
          }
 
          var6.J(s5.K(var5));
-         this.e = (boolean)0;
+         this.e = false;
          c_.b(c_.d.q);
          return true;
       } else if (var5 == 2 && this.h() != null && !this.Y) {
-         this.l = (boolean)0;
-         this.n = (boolean)0;
-         this.e = (boolean)0;
+         this.l = false;
+         this.n = false;
+         this.e = false;
          this.f();
          if (this.t != null) {
             this.t.blur();
          }
 
-         this.Y = (boolean)1;
+         this.Y = true;
          c_.b(c_.d.q);
          return true;
       } else if (var5 == 1) {
-         this.l = (boolean)0;
-         this.n = (boolean)0;
-         this.e = (boolean)0;
-         this.Y = (boolean)0;
+         this.l = false;
+         this.n = false;
+         this.e = false;
+         this.Y = false;
          if (this.t != null) {
             this.t.blur();
          }
@@ -714,7 +714,7 @@ public final class l9 extends lc {
          }
 
          if (this.Y) {
-            this.Y = (boolean)0;
+            this.Y = false;
             return true;
          }
 
@@ -726,22 +726,22 @@ public final class l9 extends lc {
                if (var3 >= this.g + 22) {
                   double var16 = this.G(var1);
                   this.K = Math.abs(var16 - var13.getValue()) > Math.abs(var16 - this.A().getValue()) ? 2 : 1;
-                  this.R = (boolean)1;
+                  this.R = true;
                   this.drag(var1, var3);
                }
             } else if (this.u() ? !(var3 < this.g + 24) || !(var1 >= this.w() - 4) : !(var1 >= this.w() - 4)) {
                if (this.u() ? var3 >= this.g + 22 : var1 >= this.k() - 4) {
                   this.N();
-                  this.R = (boolean)1;
+                  this.R = true;
                   this.drag(var1, var3);
                }
             } else {
                this.E = var13.getEditValueAsString();
-               this.l = (boolean)1;
-               this.V = (boolean)1;
+               this.l = true;
+               this.V = true;
             }
          } else if (this.s instanceof com.blacklistclient.module.li var8) {
-            this.p = (boolean)(!this.p ? 1 : 0);
+            this.p = (!this.p);
             c_.b(this.p ? c_.d.D : c_.d.g);
             if (this.C != null) {
                this.C.h = "";
@@ -753,17 +753,17 @@ public final class l9 extends lc {
             this.L = Math.max(0, this.S - 2);
             this.Z(this.X, this.a);
          } else if (this.s instanceof com.blacklistclient.module.l0) {
-            this.p = (boolean)(!this.p ? 1 : 0);
+            this.p = (!this.p);
             c_.b(this.p ? c_.d.D : c_.d.g);
          } else if (this.s instanceof aj) {
             this.t.bounds(this.k(), this.g + 2, this.n());
             this.t.w = 20;
             this.t.h = this.w();
-            this.n = (boolean)1;
+            this.n = true;
             this.t.click(this.k() + 2, this.g + 4, 0);
             this.t.T();
          } else if (this.s instanceof com.blacklistclient.module.lw) {
-            this.e = (boolean)1;
+            this.e = true;
             this.U = System.nanoTime();
             c_.b(c_.d.q);
          }
@@ -830,7 +830,7 @@ public final class l9 extends lc {
          } catch (IllegalArgumentException var2) {
          }
 
-         this.l = (boolean)0;
+         this.l = false;
       }
    }
 
@@ -841,21 +841,21 @@ public final class l9 extends lc {
          } catch (IllegalArgumentException var3) {
          }
 
-         this.n = (boolean)0;
+         this.n = false;
          this.t.blur();
       }
    }
 
    @Override
    public void release() {
-      this.R = (boolean)0;
+      this.R = false;
    }
 
    @Override
    public void blur() {
       super.blur();
-      this.e = (boolean)0;
-      this.Y = (boolean)0;
+      this.e = false;
+      this.Y = false;
       this.f();
       this.N();
       this.w();
@@ -871,11 +871,11 @@ public final class l9 extends lc {
          int var2 = s5.K(var1);
          if (this.e && this.s instanceof com.blacklistclient.module.lw var3) {
             var3.J(var2);
-            this.e = (boolean)0;
+            this.e = false;
             c_.b(c_.d.q);
             return true;
          } else if (this.Y) {
-            this.Y = (boolean)0;
+            this.Y = false;
             this.r(var2);
             return true;
          } else {
@@ -900,7 +900,7 @@ public final class l9 extends lc {
       if (this.M && this.l && ("0123456789.-+eE".indexOf(var1) >= 0 || var2 != 0)) {
          if (this.V) {
             this.E = "";
-            this.V = (boolean)0;
+            this.V = false;
          }
 
          if (this.E.length() < 24) {
@@ -922,7 +922,7 @@ public final class l9 extends lc {
 
       if (this.n) {
          if (var1 == 256) {
-            this.n = (boolean)0;
+            this.n = false;
             this.t.blur();
             return true;
          }
@@ -936,24 +936,24 @@ public final class l9 extends lc {
       } else {
          if (this.e && this.s instanceof com.blacklistclient.module.lw var8) {
             var8.J(var1 != 256 && var1 != 261 ? var1 : -1);
-            this.e = (boolean)0;
+            this.e = false;
             return true;
          }
 
          if (this.Y) {
-            this.Y = (boolean)0;
+            this.Y = false;
             this.r(var1 != 256 && var1 != 261 ? var1 : -1);
             return true;
          }
 
          if (this.l) {
             if (var1 == 256) {
-               this.l = (boolean)0;
+               this.l = false;
             } else if (var1 == 257) {
                this.N();
             } else if (var1 == 259) {
                this.E = !this.V && !this.E.isEmpty() ? this.E.substring(0, this.E.length() - 1) : "";
-               this.V = (boolean)0;
+               this.V = false;
             }
 
             return true;

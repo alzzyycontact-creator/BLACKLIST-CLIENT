@@ -58,7 +58,7 @@ public final class WalkStyleModule extends Module {
          var4 = 0;
       }
 
-      this.C = (boolean)var4;
+      this.C = (var4 != 0);
    }
 
    @Override

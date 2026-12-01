@@ -1,7 +1,7 @@
 package com.blacklistclient.module;
 
 public class NoWeatherModule extends Module {
-   private static boolean a = (boolean)0;
+   private static boolean a = false;
 
    public NoWeatherModule() {
       super("NoWeather", "Hide rain and snow", Category.RENDER, -1);
@@ -9,12 +9,12 @@ public class NoWeatherModule extends Module {
 
    @Override
    public void onEnable() {
-      a = (boolean)1;
+      a = true;
    }
 
    @Override
    public void onDisable() {
-      a = (boolean)0;
+      a = false;
    }
 
    public static boolean b() {

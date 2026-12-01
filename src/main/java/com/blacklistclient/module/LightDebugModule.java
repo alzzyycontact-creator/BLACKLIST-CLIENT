@@ -70,7 +70,7 @@ public final class LightDebugModule extends Module {
       this.B = null;
       this.U = null;
       this.T = this.m = this.e = 0;
-      this.s = (boolean)1;
+      this.s = true;
    }
 
    @Override
@@ -122,7 +122,7 @@ public final class LightDebugModule extends Module {
       this.t = List.copyOf(var3);
       this.T = this.m = 0;
       this.B = null;
-      this.s = (boolean)0;
+      this.s = false;
       this.N();
    }
 
@@ -140,7 +140,7 @@ public final class LightDebugModule extends Module {
          int var13 = var10000;
          var10000 = Integer.signum(var13);
          if ((var10000 | -var10000) >>> 31 == 0) {
-            this.s = (boolean)1;
+            this.s = true;
          }
 
          if (!var1.equals(this.U)) {

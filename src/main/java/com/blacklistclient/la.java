@@ -18,7 +18,7 @@ public final class la {
 
    public static void p() {
       if (!i) {
-         i = (boolean)1;
+         i = true;
          ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((AfterClientWorldChange)(var0, var1) -> L(var1));
          ClientChunkEvents.CHUNK_UNLOAD.register((Unload)(var0, var1) -> {
             if (var0 == b) {

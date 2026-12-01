@@ -311,7 +311,7 @@ final class f9 implements AutoCloseable {
 
    @Override
    public void close() {
-      this.L = (boolean)1;
+      this.L = true;
 
       try {
          this.N.close();

@@ -1,7 +1,7 @@
 # BlackList Client
 
 **Hedef:** Minecraft **1.21.11**, Fabric, Java **21**.
-**Durum:** Marka/kaynak dönüşümü; **henüz derlenebilir veya kurulabilir bir mod değildir.**
+**Durum:** Kaynak onarımı ve Maven → Fabric Loom derleme denemesi; **kurulabilir mod henüz doğrulanmadı.**
 
 Drive'daki `NewBlacklist.zip` içindeki 1.007 Java dosyası ve kaynaklar bu depoya
 alındı. Proje, decompile edilmiş kod içeriyor; orijinal derleme projesi arşivde yok.
@@ -129,3 +129,15 @@ komutunu kullanabilirsiniz.
 [docs/drive-import.json](docs/drive-import.json). Maven üzerinden tek bağımsız
 sınıfın gerçek derleyici hatalarını almak için `mvn -Pcompile-probe test`
 kullanın. Bu işlem tam Fabric derlemesi değildir ve mevcut kaynakta hata verir.
+
+## Kaynak onarımı ve gerçek Fabric derleme denemesi
+
+1.953 boolean cast ifadesi ve `fx.java` metot/tip çakışmaları düzeltildi.
+Gerçek tüm-kaynak derleme denemesi: **`mvn -Pclient-build package`**
+(JDK 21, Gradle 9.2.1 ve ağ erişimi gerekir). Maven, Fabric Loom'u çağırır;
+Gradle başarısızsa Maven de başarısız olur. Bu komut sadece kaynak ZIP'i
+hazırlamak veya eski client JAR'ını kopyalamak değildir.
+
+`mvn -Pcompile-probe test` onarılmış bağımsız `fx` sınıfını ve regresyon
+testlerini doğrular; tam istemciyle karıştırılmamalıdır. Güncel sınırlamalar
+ve önceki denemeler `BUILD_STATUS.md` dosyasındadır.

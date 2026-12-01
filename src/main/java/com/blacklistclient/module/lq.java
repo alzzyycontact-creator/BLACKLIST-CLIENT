@@ -35,7 +35,7 @@ public final class lq {
       this.G(this.m, 1.0F);
       this.G(this.f, 0.86F);
       this.j = this.l(-this.y.wristLimit(), this.y.wristLimit());
-      this.H = (boolean)0;
+      this.H = false;
       this.B = 0.0F;
       this.L = 1.0F;
    }
@@ -78,7 +78,7 @@ public final class lq {
    public float v(float var1, boolean var2) {
       if (!var2 && Float.isFinite(var1)) {
          if (var1 > this.y.subMovementThreshold() && !this.H && this.Z.nextDouble() < this.y.subMovementProbability()) {
-            this.H = (boolean)1;
+            this.H = true;
             this.B = 0.0F;
             this.L = this.y.ballisticMinimum() + (float)this.Z.nextDouble() * this.y.ballisticRange();
          }
@@ -133,7 +133,7 @@ public final class lq {
    }
 
    private void O() {
-      this.H = (boolean)0;
+      this.H = false;
       this.B = 0.0F;
       this.L = 1.0F;
    }

@@ -135,7 +135,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
                         q8.v(this.effectName(), "Exposure changed: {}; doorway fade active", var4 != 0 ? "outdoors" : "sheltered");
                      }
 
-                     this.b = (boolean)var4;
+                     this.b = (var4 != 0);
                   }
 
                   this.e.v(var2, this.i(), this.b, (var1x, var2x) -> i3.c(var1.field_1687, var1x, var2x), this.O.G("Glowing Snow") ? this.k : null);
@@ -186,7 +186,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
       this.n = this.A = null;
       this.W = null;
       this.u = 0;
-      this.b = this.t = (boolean)0;
+      this.b = this.t = false;
    }
 
    @Override

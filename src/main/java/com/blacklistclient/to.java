@@ -43,7 +43,7 @@ public final class to implements d {
          }
       }
 
-      this.Y = (boolean)(this.T.equals(var7) && this.F == var5 && var8 >= this.Q && var8 <= this.Q + 1 && !(Math.abs(var10 - this.p) > 1.25) ? 0 : 1);
+      this.Y = !(this.T.equals(var7) && this.F == var5 && var8 >= this.Q && var8 <= this.Q + 1 && !(Math.abs(var10 - this.p) > 1.25));
       this.p = var10;
       if (this.T.equals(var7) && this.F == var5 && this.Q == var8 && this.N.equals(var9)) {
          return false;
@@ -102,6 +102,6 @@ public final class to implements d {
       this.q = "";
       this.p = this.B = 0.0;
       this.H = 4.0;
-      this.Y = (boolean)0;
+      this.Y = false;
    }
 }

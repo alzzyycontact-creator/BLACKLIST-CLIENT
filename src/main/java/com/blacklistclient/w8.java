@@ -234,27 +234,27 @@ public final class w8 {
    }
 
    public static final class s {
-      private boolean x = (boolean)1;
+      private boolean x = true;
       private int D;
       private int C;
 
       public float W(float var1, float var2) {
          if (var1 < 0.03F) {
-            this.x = (boolean)1;
+            this.x = true;
             return this.D * 120.0F;
          }
 
          if (this.x && var1 > 0.08F) {
             this.C = this.D;
             this.D = (this.D + 1) % 3;
-            this.x = (boolean)0;
+            this.x = false;
          }
 
          return this.C * 120.0F + var2 * 120.0F;
       }
 
       public void T() {
-         this.x = (boolean)1;
+         this.x = true;
          this.D = this.C = 0;
       }
    }

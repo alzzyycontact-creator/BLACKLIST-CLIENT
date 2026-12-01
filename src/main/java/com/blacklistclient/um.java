@@ -19,7 +19,7 @@ public final class um {
    public void W() {
       this.W = null;
       this.L = this.B = null;
-      this.k = (boolean)0;
+      this.k = false;
    }
 
    public void K(class_2338 var1, Object var2, Object var3, int var4) {
@@ -28,7 +28,7 @@ public final class um {
          this.L = var2;
          this.B = var3;
          this.i = var4;
-         this.k = (boolean)0;
+         this.k = false;
       }
 
       this.a = var4;
@@ -40,12 +40,12 @@ public final class um {
       }
 
       if (!var3) {
-         this.k = (boolean)0;
+         this.k = false;
          return false;
       }
 
       if (!this.k) {
-         this.k = (boolean)1;
+         this.k = true;
          this.N = var1;
       }
 

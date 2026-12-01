@@ -451,7 +451,7 @@ public final class RodSwapModule extends Module {
                                  var2 == this.k,
                                  var2 != null && var2 != this.k,
                                  var1 != null && var1.method_24828(),
-                                 (boolean)var3
+                                 (var3 != 0)
                               );
                            if (var4 == ew.j.r) {
                               this.G(var2 == this.k ? "Hit" : "Missed or timed out", true);

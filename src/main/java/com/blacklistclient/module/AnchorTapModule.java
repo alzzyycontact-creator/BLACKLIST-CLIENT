@@ -354,7 +354,7 @@ public final class AnchorTapModule extends Module {
 
    @Override
    public void onEnable() {
-      this.p = (boolean)(mc.field_1724 != null && mc.field_1690.field_1904.method_1434() ? 1 : 0);
+      this.p = (mc.field_1724 != null && mc.field_1690.field_1904.method_1434());
       this.I("Aim at an anchor and press Use");
       q8.v("AnchorTap", "Anchor use handler active");
    }
@@ -362,7 +362,7 @@ public final class AnchorTapModule extends Module {
    @Override
    public void onDisable() {
       this.I("Anchor intents cleared");
-      this.p = (boolean)0;
+      this.p = false;
    }
 
    private enum f {

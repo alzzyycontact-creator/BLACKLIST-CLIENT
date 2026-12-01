@@ -33,14 +33,14 @@ public final class JesusModule extends Module {
    @Override
    public void onEnable() {
       this.B = Long.MIN_VALUE;
-      this.r = (boolean)0;
+      this.r = false;
       q8.v("Jesus", "Enabled: water surfaces only; sneak and long falls retain normal swimming");
    }
 
    @Override
    public void onDisable() {
       this.B = Long.MIN_VALUE;
-      this.r = (boolean)0;
+      this.r = false;
       q8.v("Jesus", "Released water support; native collision restored");
    }
 
@@ -104,7 +104,7 @@ public final class JesusModule extends Module {
 
                      var5.B = mc.field_1687.method_75260();
                      if (!var5.r) {
-                        var5.r = (boolean)1;
+                        var5.r = true;
                         q8.v("Jesus", "Water support active at native fluid height; no forced motion or extra packets");
                      }
 

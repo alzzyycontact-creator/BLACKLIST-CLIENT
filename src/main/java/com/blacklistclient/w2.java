@@ -14,7 +14,7 @@ public final class w2 {
    public void V(boolean var1) {
       this.l = var1;
       this.Q = var1;
-      this.N = this.L = (boolean)0;
+      this.N = this.L = false;
       this.E = Double.NaN;
       this.q = 1.0;
       this.J = 0L;
@@ -31,16 +31,16 @@ public final class w2 {
          }
 
          if (!var2) {
-            this.l = (boolean)0;
+            this.l = false;
          }
 
          if (this.l) {
             this.Q = var2;
-            this.L = (boolean)0;
+            this.L = false;
          } else {
             int var9 = var2 && !this.Q ? 1 : 0;
             if (!var3 && var9 != 0) {
-               this.N = (boolean)(!this.N ? 1 : 0);
+               this.N = (!this.N);
             }
 
             boolean var10 = var3 ? var2 : this.N;

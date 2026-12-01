@@ -86,10 +86,10 @@ public final class FakeLagModule extends Module {
    public void onEnable() {
       this.E.x();
       this.d = 0;
-      this.v = (boolean)0;
-      this.H = (boolean)0;
+      this.v = false;
+      this.H = false;
       this.L = 0;
-      this.C = (boolean)0;
+      this.C = false;
       this.r = 0;
       this.u = mc.method_1562();
       this.n = mc.field_1687;
@@ -97,7 +97,7 @@ public final class FakeLagModule extends Module {
       this.G = this.c.getValue().intValue();
       this.i = this.R.getValue();
       this.o = 2;
-      this.Y = (boolean)(a == this.w && U == this.n && I == this.u ? 1 : 0);
+      this.Y = (a == this.w && U == this.n && I == this.u);
       q8.G("FakeLag", "Enabled; outgoing delay={} ms, compatibility={}, capacity={}; native packet values and FIFO order retained", this.G, this.i, 256);
    }
 
@@ -136,9 +136,9 @@ public final class FakeLagModule extends Module {
          this.u = null;
          this.n = null;
          this.w = null;
-         this.Y = (boolean)0;
+         this.Y = false;
          this.o = 0;
-         this.C = (boolean)0;
+         this.C = false;
          this.r = 0;
       }
    }
@@ -168,7 +168,7 @@ public final class FakeLagModule extends Module {
                return;
             }
 
-            this.C = (boolean)0;
+            this.C = false;
             this.o = 0;
             q8.G("FakeLag", "Correction recovery complete; resuming {} ms delay after grounded settling", this.G);
          }
@@ -208,7 +208,7 @@ public final class FakeLagModule extends Module {
       if (this.E.C() != 0) {
          this.L++;
          if (!this.H) {
-            this.H = (boolean)1;
+            this.H = true;
             q8.G("FakeLag", "Released {} held packets in order before continuing ({}); movement is never dropped at these boundaries", this.E.C(), var1);
          }
 
@@ -222,7 +222,7 @@ public final class FakeLagModule extends Module {
          a = this.w;
          U = this.n;
          I = this.u;
-         this.Y = (boolean)1;
+         this.Y = true;
       }
 
       this.H(var1);
@@ -308,7 +308,7 @@ public final class FakeLagModule extends Module {
                if (var1 instanceof class_2828) {
                   var4.d++;
                   if (!var4.v) {
-                     var4.v = (boolean)1;
+                     var4.v = true;
                      q8.G("FakeLag", "Holding native movement at {} ms; input, sprint changes and airborne reports keep their original order", var4.G);
                   }
                }
@@ -317,7 +317,7 @@ public final class FakeLagModule extends Module {
             }
          } else {
             if (var1 instanceof class_9836 && a == null) {
-               var4.Y = (boolean)0;
+               var4.Y = false;
             }
 
             return false;
@@ -331,7 +331,7 @@ public final class FakeLagModule extends Module {
       FakeLagModule var1 = P;
       if (var1 != null && var1.isRuntimeActive() && var0 == var1.w) {
          int var2 = !var1.C ? 1 : 0;
-         var1.C = (boolean)1;
+         var1.C = true;
          var1.r = 0;
          var1.o = 0;
          var1.N("Server position correction; discard rejected movement");

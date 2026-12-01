@@ -21,7 +21,7 @@ public final class f0 {
    public double H = 0.45;
    public int d = 6;
    public int i = -8798209;
-   public boolean D = (boolean)1;
+   public boolean D = true;
    public String U = "Original";
    public String e = "Smooth";
 
@@ -31,12 +31,12 @@ public final class f0 {
 
    public void c(class_243 var1) {
       if (this.A) {
-         this.A = (boolean)0;
+         this.A = false;
          this.A();
       }
 
       ArrayList var2 = new ArrayList();
-      this.P = (boolean)0;
+      this.P = false;
 
       for (f0.v var4 : this.w) {
          class_10017 var5 = var4.state;
@@ -75,7 +75,7 @@ public final class f0 {
    }
 
    public void Z() {
-      this.A = (boolean)1;
+      this.A = true;
    }
 
    private void A() {
@@ -120,7 +120,7 @@ public final class f0 {
    public void e() {
       this.w.clear();
       this.E = List.of();
-      this.P = this.A = (boolean)0;
+      this.P = this.A = false;
       this.X = null;
       this.o = -100.0;
    }

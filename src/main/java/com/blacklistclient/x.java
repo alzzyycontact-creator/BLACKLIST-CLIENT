@@ -67,7 +67,7 @@ public final class x {
 
    public boolean z(boolean var1) {
       if (this.R && this.F()) {
-         this.g.v = (boolean)1;
+         this.g.v = true;
          this.f = var1 ? x.a.h : x.a.f;
          this.A = 0.0;
          return true;
@@ -97,7 +97,7 @@ public final class x {
    }
 
    public void a() {
-      this.g.v = (boolean)1;
+      this.g.v = true;
       this.f = x.a.f;
       this.A = 1420.0;
    }

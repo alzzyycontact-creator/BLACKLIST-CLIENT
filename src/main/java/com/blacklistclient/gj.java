@@ -277,7 +277,7 @@ public final class gj {
          }
       }
 
-      return new gj.o(var18, var19, var16, (boolean)var20);
+      return new gj.o(var18, var19, var16, (var20 != 0));
    }
 
    double[] x(gj.a var1, gj.k var2, wf.w var3, float var4, float var5, int var6, float var7, double var8, double var10, double var12, int var14, double var15) {
@@ -398,7 +398,7 @@ public final class gj {
       public double S = 262.0;
       public double Y = Double.NEGATIVE_INFINITY;
       public double W = 0.08;
-      public boolean X = (boolean)1;
+      public boolean X = true;
       public double u = 70.0;
       public int C = 3;
       public double P = 1.45;

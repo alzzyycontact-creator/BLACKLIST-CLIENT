@@ -149,7 +149,7 @@ public final class ls extends lc {
          } else {
             if (!this.F && this.W != null) {
                this.c.w(this.W ? 1.0 : 0.0);
-               this.F = (boolean)1;
+               this.F = true;
             }
 
             double var10 = this.c.a(Boolean.TRUE.equals(this.W) ? 1.0 : 0.0, 180);

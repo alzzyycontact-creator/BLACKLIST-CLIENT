@@ -35,7 +35,7 @@ public final class ax {
 
    public void X() {
       if (!this.v && this.c >= this.z) {
-         this.v = (boolean)1;
+         this.v = true;
          this.E = System.currentTimeMillis();
          this.c = 0;
          this.V = 0;
@@ -56,7 +56,7 @@ public final class ax {
          }
 
          if (var5 >= 350L) {
-            this.v = (boolean)0;
+            this.v = false;
             this.X = 0.0F;
             this.k = 0.0F;
          }
@@ -76,7 +76,7 @@ public final class ax {
 
    public void o() {
       this.c = 0;
-      this.v = (boolean)0;
+      this.v = false;
       this.V = 0;
       this.X = 0.0F;
       this.k = 0.0F;

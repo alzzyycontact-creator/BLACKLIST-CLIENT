@@ -47,7 +47,7 @@ public abstract class tx extends t1 implements c2 {
 
    protected void Z(class_332 var1) {
       if (!this.r) {
-         this.r = (boolean)1;
+         this.r = true;
          this.J.w(0.0);
       }
 
@@ -72,7 +72,7 @@ public abstract class tx extends t1 implements c2 {
             }
 
             if (this.s) {
-               var5.N = (boolean)0;
+               var5.N = false;
             }
 
             var5.render(var1, var2, var3);
@@ -85,12 +85,12 @@ public abstract class tx extends t1 implements c2 {
          if (!BlackListClient.b().e().F().k) {
             this.field_22787.method_1507(this.U);
          } else {
-            this.s = (boolean)1;
+            this.s = true;
             this.u = this.Z;
             this.R = System.nanoTime();
 
             for (lc var2 : this.K) {
-               var2.N = (boolean)0;
+               var2.N = false;
             }
          }
       }

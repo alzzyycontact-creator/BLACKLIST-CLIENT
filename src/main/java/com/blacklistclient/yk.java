@@ -106,7 +106,7 @@ final class yk {
                   && var10.equals(var1.method_10855().get(var9 - 1))
                ? 1
                : 0;
-            if (!R((class_2561)var0.method_10855().get(var9), (class_2561)var1.method_10855().get(var9), var2 + 1, (boolean)var13)) {
+            if (!R((class_2561)var0.method_10855().get(var9), (class_2561)var1.method_10855().get(var9), var2 + 1, (var13 != 0))) {
                return false;
             }
          }

@@ -17,10 +17,8 @@ class SourceMigrationTests(unittest.TestCase):
         self.assertEqual(sources, 1012)
         self.assertEqual(edges, 192)
 
-    def test_numeric_casts_are_reported_not_silently_accepted(self):
-        findings = validator.build_blockers()
-        self.assertEqual(len(findings), 1589)
-        self.assertIn('BlackListClient.java', findings[0])
+    def test_repaired_tree_has_no_known_numeric_literal_casts(self):
+        self.assertEqual(validator.build_blockers(), [])
 
     def test_package_guard_fails_instead_of_emitting_fake_mod(self):
         result = subprocess.run(

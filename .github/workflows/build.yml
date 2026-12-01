@@ -51,7 +51,7 @@ jobs:
           echo 'Read BUILD_INSTRUCTIONS.md. A successful source ZIP job does NOT mean that a Fabric mod was compiled.' >> "$GITHUB_STEP_SUMMARY"
 
   client-readiness:
-    name: Check client compilation blockers (no fake JAR)
+    name: Compile Java regressions and attempt full Fabric build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -64,16 +64,19 @@ jobs:
           python-version: '3.11'
       - name: Install image test dependency
         run: python3 -m pip install -r tools/requirements.txt
-      - name: Collect real javac errors through Maven (one independent class only)
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Compile repaired fx and run regression tests through Maven
         id: javac-probe
-        continue-on-error: true
         run: mvn --batch-mode --no-transfer-progress -Pcompile-probe test
-      - name: Check whether the default Maven package can proceed
+      - name: Attempt full Fabric compilation and remapping through Maven
+        if: always()
         shell: bash
         run: |
           set -o pipefail
           mkdir -p target/diagnostics
-          mvn --batch-mode --no-transfer-progress package 2>&1 | tee target/diagnostics/maven-package.log
+          mvn --batch-mode --no-transfer-progress -Pclient-build package 2>&1 | tee target/diagnostics/maven-package.log
       - name: Upload compiler and Maven diagnostics, including on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,9 +87,21 @@ jobs:
             target/diagnostics/*.json
           if-no-files-found: warn
           retention-days: 14
+      - name: Upload remapped client only after a successful build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackListClient-1.21.11-client
+          path: target/fabric/libs/BlackListClient-1.21.11-2.3.1.jar
+          if-no-files-found: error
+          retention-days: 14
       - name: Explain binary status
         if: always()
         run: |
-          cat BUILD_STATUS.md >> "$GITHUB_STEP_SUMMARY"
-          echo '' >> "$GITHUB_STEP_SUMMARY"
-          echo 'This job must not be interpreted as a client build: the source readiness gate currently fails, and no BlackList mod JAR is produced. The separate source-zip job still provides the requested ZIP.' >> "$GITHUB_STEP_SUMMARY"
+          echo '## Actual Maven / Loom build attempt' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Source ZIP success is not a client build. See the full Fabric step and fabric-build.json for its current result; game launch is not tested.' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f target/diagnostics/fabric-build.json ]; then
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat target/diagnostics/fabric-build.json >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi

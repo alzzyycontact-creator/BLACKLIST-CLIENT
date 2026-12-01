@@ -59,7 +59,7 @@ public final class bl {
                String.format(Locale.ROOT, "%.3f", Y.rise())
             );
          } catch (IOException | RuntimeException var5) {
-            m = (boolean)1;
+            m = true;
             q8.u("ChinaHat", "Horns mesh unavailable; horns hidden until restart", var5);
          }
 
@@ -105,7 +105,7 @@ public final class bl {
                float var21 = (var2.get() & 0xFF) / 255.0F;
                var7[var12] = P(var19 + (1.0F - var19) * var21);
                var8[var12] = P((float)Math.pow(var21, 1.2) * 0.9F);
-               var9[var12] = (boolean)(var21 > 0.0F ? 1 : 0);
+               var9[var12] = (var21 > 0.0F);
                var10 = Math.max(var10, var5[var12 * 3 + 1]);
                var11 += var5[var12 * 3 + 2];
             }

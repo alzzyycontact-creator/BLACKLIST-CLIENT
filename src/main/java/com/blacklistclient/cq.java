@@ -15,12 +15,12 @@ public final class cq {
    public void H() {
       this.w = this.z = 0;
       this.g = 0.0;
-      this.D = (boolean)0;
+      this.D = false;
       this.Z = this.q = null;
    }
 
    public void e() {
-      this.D = (boolean)0;
+      this.D = false;
    }
 
    public void n(Object var1, Object var2, double var3, double var5, double var7) {
@@ -34,7 +34,7 @@ public final class cq {
          if (!this.D) {
             this.G = var3;
             this.Y = var5;
-            this.D = (boolean)1;
+            this.D = true;
          } else {
             double var9 = Math.hypot(var3 - this.G, var5 - this.Y);
             this.G = var3;

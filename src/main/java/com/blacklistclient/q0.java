@@ -51,7 +51,7 @@ public final class q0 {
 
          var2 = var0.substring(var3 + 1);
       }
-      return (boolean)(switch (var2) {
+      return switch (var2) {
          case "block.beacon.activate", "block.beacon.ambient", "block.beacon.power_select", "block.beacon.deactivate" -> var1.test("beacon");
          case "weather.rain", "weather.rain.above", "entity.lightning_bolt.thunder" -> var1.test("weatherSound");
          case "entity.parrot.imitate.phantom", "entity.phantom.ambient", "entity.phantom.bite", "entity.phantom.flap", "entity.phantom.death", "entity.phantom.hurt", "entity.phantom.swoop" -> var1.test(
@@ -61,7 +61,7 @@ public final class q0 {
             "waterSound"
          );
          case "block.lava.ambient", "block.lava.pop" -> var1.test("lavaSound");
-         default -> 0;
-      });
+         default -> false;
+      };
    }
 }

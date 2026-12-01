@@ -186,7 +186,7 @@ public final class TargetAuraModule extends Module {
 
    public void G(float var1) {
       if (this.isEnabled()) {
-         this.Y = (boolean)0;
+         this.Y = false;
          this.I = Double.NaN;
          this.h.clear();
          this.b.clear();
@@ -205,7 +205,7 @@ public final class TargetAuraModule extends Module {
             } else {
                class_243 var26 = var24.method_30950(var1);
                this.m(var24, var26);
-               this.Y = (boolean)1;
+               this.Y = true;
                this.d = this.y.getValue();
                double var6 = var24.method_17681() * 0.75 + 0.35;
                double var8 = var24.method_17682();
@@ -533,7 +533,7 @@ public final class TargetAuraModule extends Module {
    public void onDisable() {
       this.r = 0.0;
       this.m = 0;
-      this.Y = (boolean)0;
+      this.Y = false;
       this.I = Double.NaN;
       this.w = null;
       this.M = null;

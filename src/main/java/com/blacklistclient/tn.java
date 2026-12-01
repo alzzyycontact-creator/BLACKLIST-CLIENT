@@ -44,7 +44,7 @@ public final class tn {
       }
 
       this.g = null;
-      this.l = this.W = (boolean)0;
+      this.l = this.W = false;
       this.I = 20;
       this.j = -100;
    }
@@ -79,7 +79,7 @@ public final class tn {
          this.I = var3;
       }
 
-      this.W = (boolean)(var4 && this.g != null ? 1 : 0);
+      this.W = (var4 && this.g != null);
       if (var3 > this.I) {
          this.I = var3;
       }
@@ -132,7 +132,7 @@ public final class tn {
       }
 
       this.g = null;
-      this.W = (boolean)0;
+      this.W = false;
    }
 
    private static int O() {
@@ -188,7 +188,7 @@ public final class tn {
          class_1799 var5 = var4.method_31548().method_5438(var1);
          int var6 = p(var5);
          if (var6 == Integer.MAX_VALUE) {
-            this.l = (boolean)0;
+            this.l = false;
             return tn.b.Q;
          }
 
@@ -198,7 +198,7 @@ public final class tn {
                q8.G(this.z.getName(), "Tool repaired to {} uses", var6);
             }
 
-            this.l = (boolean)0;
+            this.l = false;
             return tn.b.Q;
          } else {
             int var8 = h(var0 -> var0.method_31574(class_1802.field_8287));
@@ -207,7 +207,7 @@ public final class tn {
                   q8.G(this.z.getName(), "Repairing tool at {} uses with XP bottles", var6);
                }
 
-               this.l = (boolean)1;
+               this.l = true;
                if (var4.method_31548().method_67532() != var1) {
                   var4.method_31548().method_61496(var1);
                }
@@ -242,12 +242,12 @@ public final class tn {
                   q8.G(this.z.getName(), "Stopped repairing at {} uses: {}", var6, S(var5) ? "no XP bottles left in the hotbar" : "no Mending");
                }
 
-               this.l = (boolean)0;
+               this.l = false;
                return var6 <= var2 ? tn.b.p : tn.b.Q;
             }
          }
       } else {
-         this.l = (boolean)0;
+         this.l = false;
          return tn.b.Q;
       }
    }

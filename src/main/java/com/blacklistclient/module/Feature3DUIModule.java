@@ -275,7 +275,7 @@ public final class Feature3DUIModule extends Module {
          var33 = var17 > 0 ? Math.min(var33, var25 - var23 - var29 * var22[2]) : Math.max(var33, var23 - var29 * var22[0]);
          double var35 = var27 / 2.0 - var29 * (var22[1] + var22[3]) / 2.0;
          if (var2 >= 0.999 && !this.d) {
-            this.d = (boolean)1;
+            this.d = true;
             q8.v(
                "GUI",
                "3D UI menu settled: {} content {}..{} x {}..{} (measured={}), scale {}, target {} {} in {}x{}",
@@ -292,7 +292,7 @@ public final class Feature3DUIModule extends Module {
                var1.field_22790
             );
          } else if (var2 < 0.5) {
-            this.d = (boolean)0;
+            this.d = false;
          }
 
          double var37 = var2;

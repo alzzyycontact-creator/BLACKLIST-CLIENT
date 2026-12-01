@@ -55,7 +55,7 @@ public class ESPModule extends Module {
    private final l3 c = this.addSetting(new l3("Notifications", "Notify when new player enters range", false));
    private final Set<Integer> R = new HashSet<>();
    private final Set<Integer> T = new HashSet<>();
-   private boolean K = (boolean)1;
+   private boolean K = true;
 
    public ESPModule() {
       super("ESP", "See entities through walls", Category.RENDER, -1);
@@ -73,7 +73,7 @@ public class ESPModule extends Module {
       this.e.clear();
       this.R.clear();
       this.T.clear();
-      this.K = (boolean)1;
+      this.K = true;
    }
 
    public List<lb<?>> w() {
@@ -132,7 +132,7 @@ public class ESPModule extends Module {
          if ((var19 | -var19) >>> 31 == 0) {
             this.R.clear();
             this.T.clear();
-            this.K = (boolean)1;
+            this.K = true;
          } else {
             HashSet var16 = new HashSet();
 
@@ -160,7 +160,7 @@ public class ESPModule extends Module {
             this.R.retainAll(var16);
             this.T.clear();
             this.T.addAll(var16);
-            this.K = (boolean)0;
+            this.K = false;
          }
       }
    }
@@ -238,7 +238,7 @@ public class ESPModule extends Module {
             for (int var13 = var12.size() - 1; var13 >= 0; var13--) {
                class_1297 var14 = (class_1297)var12.get(var13);
                if (this.P.L() || this.e.computeIfAbsent(var14.method_5628(), var1x -> mc.field_1724.method_6057(var14))) {
-                  eg.f var15 = eg.A(l2.F(var14, var8), var3.method_71156(), var4, var5, var6, (boolean)var9);
+                  eg.f var15 = eg.A(l2.F(var14, var8), var3.method_71156(), var4, var5, var6, (var9 != 0));
                   if (var15 != null) {
                      float var16 = p(var15.left(), var7);
                      float var17 = p(var15.top(), var7);
@@ -286,7 +286,7 @@ public class ESPModule extends Module {
 
                            if (this.d.G("Skeleton")) {
                               try {
-                                 this.G(var1, var20, var8, var3, var4, var5, var6, (boolean)var9, var21, var10, var11);
+                                 this.G(var1, var20, var8, var3, var4, var5, var6, (var9 != 0), var21, var10, var11);
                               } catch (RuntimeException var37) {
                                  q8.O("ESP", "Skeleton overlay failed", var37);
                               }

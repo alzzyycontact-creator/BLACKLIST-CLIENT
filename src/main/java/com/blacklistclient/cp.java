@@ -30,7 +30,7 @@ public final class cp {
    private double N;
    private String S = "";
    private boolean H;
-   private final ua I = new ua(() -> this.v = (boolean)1, this::g);
+   private final ua I = new ua(() -> this.v = true, this::g);
    private final u1 i = new u1();
    private double L;
    private double t;
@@ -57,7 +57,7 @@ public final class cp {
             .method_1743()
             .method_1812(class_2561.method_43470("HUD save failed. Right-click an overlay and choose Retry save. See the client log."))
       );
-      this.H = (boolean)1;
+      this.H = true;
       this.g = var0 -> BlackListClient.b().e().F().j(var0.s);
    }
 
@@ -68,7 +68,7 @@ public final class cp {
    }
 
    public void b(Predicate<k.l> var1) {
-      this.W = (boolean)1;
+      this.W = true;
       this.g = Objects.requireNonNull(var1);
    }
 
@@ -141,7 +141,7 @@ public final class cp {
          switch (var15) {
             case 0:
                this.a.a(true);
-               this.v = (boolean)1;
+               this.v = true;
                this.g();
                this.a = null;
                break;
@@ -151,7 +151,7 @@ public final class cp {
                break;
             case 2:
                this.a.x();
-               this.v = (boolean)1;
+               this.v = true;
                this.g();
                break;
             case 3:
@@ -235,7 +235,7 @@ public final class cp {
                this.i.z(this.a.l(var6), this.a.M(var7));
                this.L = var1;
                this.t = var3;
-               this.j = (boolean)0;
+               this.j = false;
                this.c = System.nanoTime();
             }
 
@@ -333,7 +333,7 @@ public final class cp {
 
       k.J(null);
       if (this.O != null) {
-         this.v = (boolean)(this.v | (Objects.equals(this.d, hz.J.get(this.O.s)) && Objects.equals(this.l, hz.S.get(this.O.s)) ? 0 : 1));
+         this.v = this.v | !(Objects.equals(this.d, hz.J.get(this.O.s)) && Objects.equals(this.l, hz.S.get(this.O.s)));
          q8.v("HUD editor", "Released {} gesture for {}", this.V == null ? "move" : "scale", this.O.s);
       }
 
@@ -349,7 +349,7 @@ public final class cp {
    private void g() {
       if (this.v) {
          if (this.w.getAsBoolean()) {
-            this.v = (boolean)0;
+            this.v = false;
             this.S = "";
             q8.v("HUD editor", "Committed {} edit to active profile", this.W ? "workspace" : "chat");
          } else {
@@ -369,7 +369,7 @@ public final class cp {
          this.O = null;
          this.D = null;
          this.V = null;
-         this.v = (boolean)0;
+         this.v = false;
          this.S = "";
          k.J(null);
          this.J = this.U = -1;
@@ -380,13 +380,13 @@ public final class cp {
       }
 
       if (var1 && var2) {
-         this.Q = (boolean)0;
+         this.Q = false;
       } else {
          if (!this.Q) {
             this.u();
          }
 
-         this.Q = (boolean)1;
+         this.Q = true;
       }
    }
 

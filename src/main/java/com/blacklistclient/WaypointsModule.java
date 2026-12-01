@@ -213,7 +213,7 @@ public final class WaypointsModule extends Module {
 
    @Override
    public void onDisable() {
-      this.X = (boolean)0;
+      this.X = false;
    }
 
    @Override
@@ -251,7 +251,7 @@ public final class WaypointsModule extends Module {
          }
       }
 
-      this.X = (boolean)var2;
+      this.X = (var2 != 0);
    }
 
    private void x() {
@@ -354,7 +354,7 @@ public final class WaypointsModule extends Module {
                      double var19 = var14.z() + 0.5;
                      double var21 = Math.sqrt(var6.method_1028(var15, var17, var19));
                      double var23 = qp.w(var21);
-                     eg.o var25 = eg.y(C(var6, var15, var17, var19, var23), var6, var7, var8, var9, var10, (boolean)var11);
+                     eg.o var25 = eg.y(C(var6, var15, var17, var19, var23), var6, var7, var8, var9, var10, (var11 != 0));
                      if (var25 != null) {
                         this.U(var1, var14, var25, var21, var12);
                      }

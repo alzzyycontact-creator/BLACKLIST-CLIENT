@@ -88,7 +88,7 @@ public final class ec {
                      double var8 = var5.get("y").getAsDouble();
                      if (var6 == Math.rint(var6) && var8 == Math.rint(var8)) {
                         int var10 = var5.has("open") && !h.o(var5.get("open")) ? 0 : 1;
-                        var1.A((String)var4.getKey(), new ec.y((int)var6, (int)var8, (boolean)var10));
+                        var1.A((String)var4.getKey(), new ec.y((int)var6, (int)var8, (var10 != 0)));
                      }
                   }
                } catch (RuntimeException var13) {

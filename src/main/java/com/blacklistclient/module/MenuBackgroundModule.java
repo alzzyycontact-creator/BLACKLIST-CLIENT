@@ -95,7 +95,7 @@ public final class MenuBackgroundModule extends Module {
       a = this;
       this.W.a(var1 -> {
          this.H = 0L;
-         this.F = (boolean)0;
+         this.F = false;
          this.e = "";
       });
    }
@@ -130,7 +130,7 @@ public final class MenuBackgroundModule extends Module {
          return false;
       } else {
          if (!this.d) {
-            this.d = (boolean)1;
+            this.d = true;
             this.A();
          }
 
@@ -195,7 +195,7 @@ public final class MenuBackgroundModule extends Module {
                   q8.u("MenuWallpaper", "Draw failed; standard backdrop restored until a new selection", var17);
                   this.w("Draw failed");
                   this.e = var6;
-                  this.F = (boolean)1;
+                  this.F = true;
                   this.H = Long.MAX_VALUE;
                   this.y = "Could not draw " + var6;
                   return false;
@@ -258,7 +258,7 @@ public final class MenuBackgroundModule extends Module {
                   this.W.k(var9);
                   if (this.e.equals(this.W.getValue()) && !this.e.equals("None")) {
                      this.e = "";
-                     this.F = (boolean)0;
+                     this.F = false;
                      this.H = 0L;
                   }
                });
@@ -273,7 +273,7 @@ public final class MenuBackgroundModule extends Module {
 
    private void g(String var1) {
       this.e = var1;
-      this.F = (boolean)0;
+      this.F = false;
       long var2 = this.B.incrementAndGet();
       this.y = "Loading " + var1;
       Path var4 = W();
@@ -300,7 +300,7 @@ public final class MenuBackgroundModule extends Module {
             si.y(new ArrayList<>(var5));
             getMc().execute(() -> {
                if (var2 == this.B.get()) {
-                  this.F = (boolean)1;
+                  this.F = true;
                   this.H = System.nanoTime() + 30000000000L;
                   this.y = "Could not load " + var1 + ": " + var15.getMessage();
                   q8.L("MenuWallpaper", "Load failed for {}; standard backdrop kept, retry in 30 s or on refresh: {}", var1, var15.toString());
@@ -331,7 +331,7 @@ public final class MenuBackgroundModule extends Module {
             return;
          }
       } catch (RuntimeException var13) {
-         this.F = (boolean)1;
+         this.F = true;
          this.H = System.nanoTime() + 30000000000L;
          this.y = "Could not upload " + var3;
          q8.u("MenuWallpaper", "GPU upload failed; previous background kept", var13);
@@ -346,7 +346,7 @@ public final class MenuBackgroundModule extends Module {
       int var2 = this.U != null ? 1 : 0;
       this.c();
       this.e = this.I = "";
-      this.F = (boolean)0;
+      this.F = false;
       this.H = 0L;
       if (var2 != 0) {
          q8.G("MenuWallpaper", "Background released: {}", var1);

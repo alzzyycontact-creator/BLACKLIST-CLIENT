@@ -212,7 +212,7 @@ public final class ur {
             int var29 = var23 - 30;
             var25 = var12 != 0 ? var24 - var26 : var20;
             int var30 = var12 != 0 ? var24 - var27 : var20;
-            boolean[] var31 = m(var26, var27, (boolean)var12);
+            boolean[] var31 = m(var26, var27, (var12 != 0));
             float var32 = var0.method_51448().m11();
             float var33 = var0.method_51448().m21();
             float var34 = J(var28, var32, var33);

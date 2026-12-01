@@ -50,7 +50,7 @@ public final class ww {
       if (var3 != 0) {
          if (y != t_.g) {
             E();
-            C = (boolean)0;
+            C = false;
             y = t_.g;
          }
 
@@ -95,7 +95,7 @@ public final class ww {
                   c5.w("SelfVisuals outline composite", var8);
                }
             } catch (RuntimeException var20) {
-               C = (boolean)1;
+               C = true;
                q8.u("SelfVisuals", "EntityMaskRenderer stage=mask/composite framebuffer=entity mask shader=post/entity_halo; disabled until reload", var20);
                E();
             } finally {

@@ -34,6 +34,8 @@ def run_probe(output, javac=None):
         command = [javac, '--release', '21', '-encoding', 'UTF-8', '-Xmaxerrs', '50', '-d', str(classes), str(source)]
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
         text = result.stdout + result.stderr
+        if result.returncode == 0:
+            text += 'PASS: repaired fx.java compiled with --release 21 (not the full Fabric client).\n'
         report.update(status='compiled' if result.returncode == 0 else 'compile-errors', returncode=result.returncode)
     (output / 'javac-probe.log').write_text(text)
     (output / 'javac-probe.json').write_text(json.dumps(report, indent=2) + '\n')

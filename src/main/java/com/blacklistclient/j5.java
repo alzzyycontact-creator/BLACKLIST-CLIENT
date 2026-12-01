@@ -66,15 +66,15 @@ public final class j5 {
 
    public static void e() {
       SnowGroundModule var0 = SnowGroundModule.R();
-      f = (boolean)(var0 != null && var0.isRuntimeActive() ? 1 : 0);
+      f = (var0 != null && var0.isRuntimeActive());
       b = var0 != null && var0.w() >= 2 ? 3 : 2;
       WavingFoliageModule var1 = WavingFoliageModule.y();
-      s = (boolean)(var1 != null && var1.isRuntimeActive() ? 1 : 0);
-      V = (boolean)(s && var1.S.getValue() ? 1 : 0);
-      W = (boolean)(V && var1.K.getValue() ? 1 : 0);
-      G = (boolean)(s && var1.v.getValue() ? 1 : 0);
+      s = (var1 != null && var1.isRuntimeActive());
+      V = (s && var1.S.getValue());
+      W = (V && var1.K.getValue());
+      G = (s && var1.v.getValue());
       RealisticWaterModule var2 = RealisticWaterModule.C();
-      a = (boolean)(var2 != null && var2.isRuntimeActive() ? 1 : 0);
+      a = (var2 != null && var2.isRuntimeActive());
    }
 
    public static boolean f(class_2680 var0, float var1, class_1922 var2, class_2338 var3) {
@@ -131,7 +131,7 @@ public final class j5 {
             }
 
             int var19 = var0.method_28498(class_2741.field_12533) && var0.method_11654(class_2741.field_12533) == class_2756.field_12609 ? 1 : 0;
-            y.set(new j5.r(var17, var2, var18, (boolean)var19));
+            y.set(new j5.r(var17, var2, var18, (var19 != 0)));
             return true;
          } else {
             return true;

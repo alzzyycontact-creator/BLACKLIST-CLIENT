@@ -27,7 +27,7 @@ public final class lo extends lc {
    public int H = -1;
 
    public lo d() {
-      this.S = (boolean)1;
+      this.S = true;
       return this;
    }
 
@@ -46,7 +46,7 @@ public final class lo extends lc {
          if (!this.h.equals(this.k)) {
             this.k = this.h;
             this.t = 0;
-            this.A = (boolean)0;
+            this.A = false;
             this.T = this.e.apply(this.h).stream().filter(var1 -> var1.length() <= this.V).filter(var1 -> !var1.equalsIgnoreCase(this.h)).limit(6L).toList();
          }
 
@@ -67,16 +67,16 @@ public final class lo extends lc {
       }
 
       this.h = var1;
-      this.Q = (boolean)0;
+      this.Q = false;
       this.t();
-      this.A = (boolean)1;
+      this.A = true;
       this.k = this.h;
       return true;
    }
 
    private void t() {
       this.k = null;
-      this.A = (boolean)0;
+      this.A = false;
       this.K.accept(this.h);
    }
 
@@ -87,7 +87,7 @@ public final class lo extends lc {
 
       if ((var1 == 264 || var1 == 265 || var1 == 256) && !this.J().isEmpty()) {
          if (var1 == 256) {
-            this.A = (boolean)1;
+            this.A = true;
          } else {
             this.t = Math.floorMod(this.t + (var1 == 265 ? -1 : 1), this.T.size());
          }
@@ -99,7 +99,7 @@ public final class lo extends lc {
    }
 
    public void T() {
-      this.Q = (boolean)1;
+      this.Q = true;
    }
 
    public lo T(Runnable var1) {
@@ -191,8 +191,8 @@ public final class lo extends lc {
 
    @Override
    public boolean click(double var1, double var3, int var5) {
-      this.Q = (boolean)0;
-      this.M = (boolean)(var5 == 0 && this.contains(var1, var3) ? 1 : 0);
+      this.Q = false;
+      this.M = (var5 == 0 && this.contains(var1, var3));
       return this.M;
    }
 
@@ -201,7 +201,7 @@ public final class lo extends lc {
       if (this.M && !Character.isISOControl(var1)) {
          if (this.Q) {
             this.h = "";
-            this.Q = (boolean)0;
+            this.Q = false;
          }
 
          if (this.h.length() + Character.charCount(var1) > this.V) {
@@ -238,12 +238,12 @@ public final class lo extends lc {
       if (var5 != 0 && var1 == 86) {
          this.v(var2.field_1774.method_1460());
       } else if (var5 != 0 && var1 == 65) {
-         this.Q = (boolean)1;
+         this.Q = true;
       } else if (var1 == 259 && !this.h.isEmpty()) {
          c_.b(c_.d.Q);
          if (this.Q) {
             this.h = "";
-            this.Q = (boolean)0;
+            this.Q = false;
             this.t();
             return true;
          }
@@ -251,7 +251,7 @@ public final class lo extends lc {
          this.h = this.h.substring(0, this.h.offsetByCodePoints(this.h.length(), -1));
          this.t();
       } else if (var1 == 256) {
-         this.M = (boolean)0;
+         this.M = false;
       }
 
       return true;
@@ -262,7 +262,7 @@ public final class lo extends lc {
          String var2 = var1.replaceAll("[\\p{Cntrl}]", " ");
          if (this.Q) {
             this.h = "";
-            this.Q = (boolean)0;
+            this.Q = false;
          }
 
          int var3 = Math.min(var2.length(), Math.max(0, this.V - this.h.length()));

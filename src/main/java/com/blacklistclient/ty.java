@@ -137,7 +137,7 @@ final class ty extends t6 {
 
    private ls E(Object var1, Runnable var2) {
       ls var3 = new ls("", var2);
-      var3.x = (boolean)1;
+      var3.x = true;
       var3.U = var1;
       var3.w = 24;
       this.u(var3);
@@ -191,7 +191,7 @@ final class ty extends t6 {
          ez.f = -6250336;
          this.build();
       });
-      var4.r = (boolean)1;
+      var4.r = true;
       com.blacklistclient.module.l3 var5 = new com.blacklistclient.module.l3("Animation gradient", "Animate the GUI accent between primary and secondary", var1.O);
       var5.a(var2x -> this.r(() -> var1.O = var2x));
       this.T("Accent color", "Accent colors of the GUI.", new l3(var1x -> {
@@ -293,7 +293,7 @@ final class ty extends t6 {
       );
       var26.a(var2x -> this.r(() -> var1.f = var2x / 100.0));
       ls var27 = new ls("Reset scale", () -> var26.q(100.0));
-      var27.r = (boolean)1;
+      var27.r = true;
       this.T("ClickUI", "Shortcut and size of the client interface.", new l9(var25), new l9(var26), var27);
       com.blacklistclient.module.l3 var28 = new com.blacklistclient.module.l3(
          "Custom main menu", "Use the client title screen and menu backgrounds instead of vanilla", var1.A
@@ -317,7 +317,7 @@ final class ty extends t6 {
       );
       var30.a(var2x -> this.r(() -> var1.M.b = var2x));
       ls var31 = new ls("Reset panel layout", () -> this.r(var1.M::k));
-      var31.r = (boolean)1;
+      var31.r = true;
       this.T("Legacy ClickGUI", "Classic panels with drop-down settings.", new l9(var29), new l9(var30), var31);
       if (!com.blacklistclient.module.lf.l()) {
          com.blacklistclient.module.l3 var32 = new com.blacklistclient.module.l3(
@@ -443,7 +443,7 @@ final class ty extends t6 {
                this.build();
             });
             var11.T = com.blacklistclient.k.L(var8);
-            var11.j = (boolean)1;
+            var11.j = true;
             var11.w = 34;
             var11.W = com.blacklistclient.k.B(var8);
             var11.Y = () -> {
@@ -570,7 +570,7 @@ final class ty extends t6 {
       }
 
       if (this.k != null && this.M != null) {
-         this.o = (boolean)1;
+         this.o = true;
 
          try {
             this.M.q((double)this.k.l(this.field_22789));
@@ -579,7 +579,7 @@ final class ty extends t6 {
             this.t.setValue(com.blacklistclient.k.B(this.k));
             this.E.setValue(G(this.k));
          } finally {
-            this.o = (boolean)0;
+            this.o = false;
          }
       }
    }

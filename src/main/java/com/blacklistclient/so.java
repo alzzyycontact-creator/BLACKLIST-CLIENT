@@ -63,14 +63,14 @@ final class so {
             this.y.text(String.join(" · ", var3));
          }
 
-         this.y.f("Preview import", () -> this.y.c.u(t4.F(this.U))).v = (boolean)1;
+         this.y.f("Preview import", () -> this.y.c.u(t4.F(this.U))).v = true;
       }
    }
 
    void k() {
       this.y.f = 0;
       this.U = null;
-      this.f = (boolean)0;
+      this.f = false;
       this.b = List.of();
       this.y.y("Loading marketplace...", this.y.Jd.q.V("/api/configs?limit=30&offset=" + this.d, false).thenApply(var0 -> {
          ey.validate(var0);
@@ -78,7 +78,7 @@ final class so {
       }), var1 -> {
          this.b = ey.validate(var1).items();
          this.T = var1.get("total").getAsInt();
-         this.f = (boolean)1;
+         this.f = true;
          this.y.JK = "Search filters this loaded page (" + this.b.size() + " of " + this.T + ").";
       });
    }

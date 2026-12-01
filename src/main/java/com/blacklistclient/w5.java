@@ -126,7 +126,7 @@ public final class w5 {
       for (Module var7 : BlackListClient.b().G().Y()) {
          HUDModule var8 = HUDModule.y();
          int var9 = var7.getKeyBind() < 0 || !var7.isEnabled() && (var8 == null || !var8.C.G("Always")) ? 0 : 1;
-         float var10 = var0 ? (var9 != 0 ? 1 : 0) : P(R.getOrDefault(var7, 0.0F), (boolean)var9, var3);
+         float var10 = var0 ? (var9 != 0 ? 1 : 0) : P(R.getOrDefault(var7, 0.0F), (var9 != 0), var3);
          if (var10 < 0.05F && var9 == 0) {
             if (!var0) {
                R.remove(var7);

@@ -68,7 +68,7 @@ public final class js {
       this.n = this.s = this.C = 0.0;
       this.v = null;
       this.Q = null;
-      this.e = this.W = (boolean)0;
+      this.e = this.W = false;
       this.t = 0;
    }
 
@@ -130,7 +130,7 @@ public final class js {
             this.H(var15);
          } else {
             if (var2.style == js.s.q && !var17.S && var17.Y >= var17.I * 0.62) {
-               var17.S = (boolean)1;
+               var17.S = true;
                if (var17.Z > 0.65) {
                   this.m(var17);
                   var17.I = Math.min(var17.I, var17.Y + 0.28);
@@ -169,7 +169,7 @@ public final class js {
          }
       } else if (var2.style == js.s.F) {
          if (!this.W && this.s >= 1.0) {
-            this.W = (boolean)1;
+            this.W = true;
             var9 += (int)Math.min(var19 * 0.6, var18 * 3.0);
          }
 
@@ -202,7 +202,7 @@ public final class js {
    private void x() {
       js.b var1 = this.F[this.k++];
       int var2 = this.Q.style == js.s.q ? 1 : 0;
-      var1.m = (boolean)(this.Q.impacts && this.b.nextDouble() < (var2 != 0 ? 0.23 : 0.16) ? 1 : 0);
+      var1.m = (this.Q.impacts && this.b.nextDouble() < (var2 != 0 ? 0.23 : 0.16));
       double var3 = 0.65 + (this.b.nextDouble() - 0.5) * (var2 != 0 ? 0.17 : 0.08);
       double var5 = this.Q.wind;
       var1.d = var2 != 0
@@ -226,7 +226,7 @@ public final class js {
       var1.I = var2 != 0 ? 1.6 + this.b.nextDouble() * 1.8 : 2.3 + this.b.nextDouble() * 1.3;
       var1.M = this.Q.size * (var2 != 0 ? 0.055 : 0.014) * (0.65 + this.b.nextDouble() * 0.7);
       var1.Z = this.b.nextDouble();
-      var1.S = (boolean)0;
+      var1.S = false;
       var1.X = null;
       var1.O = 0.0;
       var1.j = Double.POSITIVE_INFINITY;
@@ -365,7 +365,7 @@ public final class js {
       this.q = var1;
       this.r = Math.clamp(var2, 0.0F, 1.0F);
       this.z = 0;
-      this.e = (boolean)0;
+      this.e = false;
       this.G.c(var1, this.r, var3);
       if (this.Q != null) {
          double var6 = this.C + (this.s - this.C) * this.r;
@@ -383,7 +383,7 @@ public final class js {
                if (var3 == null || var3.method_23093(new class_238(var10, var18).method_1014(var19))) {
                   js.t var21 = this.S[this.z++];
                   var21.V = var9.M;
-                  var21.L = (boolean)var17;
+                  var21.L = (var17 != 0);
                   var21.g = ei.R(ei.W(this.Q.primary, this.Q.primary & 0xFF000000 | 16777215, var17 != 0 ? 0.55 : 0.18), var15 * (var17 != 0 ? 0.95 : 0.6));
                   var21.R = ei.R(this.Q.secondary, var15 * (var17 != 0 ? 0.6 : 0.3));
                   if (var21.g >>> 24 == 0 && var21.R >>> 24 == 0) {
@@ -403,7 +403,7 @@ public final class js {
             }
          }
 
-         this.e = (boolean)(!this.Q.bloom || this.z <= 0 && !this.G.o() ? 0 : 1);
+         this.e = !(!this.Q.bloom || this.z <= 0 && !this.G.o());
          c5.V("Celestial prepared flights", this.z);
          c5.V("Celestial ribbon segments", this.A());
          c5.V("Celestial culled flights", this.k - this.z);

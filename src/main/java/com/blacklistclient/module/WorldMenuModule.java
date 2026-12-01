@@ -274,7 +274,7 @@ public final class WorldMenuModule extends Module {
    private void L() {
       this.h = 0;
       this.m = null;
-      this.X = (boolean)0;
+      this.X = false;
    }
 
    @Override
@@ -323,7 +323,7 @@ public final class WorldMenuModule extends Module {
    }
 
    private void o(class_332 var1, float var2) {
-      this.X = (boolean)0;
+      this.X = false;
       tk var3 = this.R != null ? this.R : this.V;
       if (var3 != null) {
          class_310 var4 = getMc();
@@ -376,7 +376,7 @@ public final class WorldMenuModule extends Module {
                      if (!(var11 < 0.01)) {
                         double[] var13 = var6.inverse(var3.field_22789 / 2.0, var3.field_22790 / 2.0);
                         int var14 = var3 == this.R && var13[0] != -10000.0 ? 1 : 0;
-                        this.X = (boolean)(var14 != 0 && var11 > 0.5 && this.i() && var3.V(var13[0], var13[1]) && !this.x(var3, var13, var5) ? 1 : 0);
+                        this.X = (var14 != 0 && var11 > 0.5 && this.i() && var3.V(var13[0], var13[1]) && !this.x(var3, var13, var5));
                         if (this.X) {
                            this.Q = var13[0];
                            this.q = var13[1];
@@ -505,7 +505,7 @@ public final class WorldMenuModule extends Module {
             this.h |= var4;
             this.y = this.Q;
             this.G = this.q;
-            var3.method_25402(new class_11909(this.Q, this.q, var1), (boolean)var7);
+            var3.method_25402(new class_11909(this.Q, this.q, var1), (var7 != 0));
             return true;
          }
       }

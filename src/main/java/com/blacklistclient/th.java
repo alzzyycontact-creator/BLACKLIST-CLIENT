@@ -44,8 +44,8 @@ public final class th {
 
       for (th.b var9 : var0) {
          int var10 = var9.slot() == var1 ? 1 : 0;
-         int var11 = U(var9, (boolean)var10, var2, var3, var4, var5);
-         if (var6 == null || a(var9, (boolean)var10, var11, var6, var6.slot() == var1, var7)) {
+         int var11 = U(var9, (var10 != 0), var2, var3, var4, var5);
+         if (var6 == null || a(var9, (var10 != 0), var11, var6, var6.slot() == var1, var7)) {
             var6 = var9;
             var7 = var11;
          }

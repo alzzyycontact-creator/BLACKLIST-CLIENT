@@ -162,7 +162,7 @@ public final class ex {
          if (t + 1000 > 4096) {
             if (!O) {
                q8.G("TerrainMaterials", "Volumetric water capacity reached ({} droplets); further pours retain native water", 4096);
-               O = (boolean)1;
+               O = true;
             }
          } else {
             for (int var2 = 0; var2 < 10; var2++) {
@@ -439,7 +439,7 @@ public final class ex {
       int var0 = !v.isEmpty() ? 1 : 0;
       t = 0;
       P = 0L;
-      O = (boolean)0;
+      O = false;
       v.clear();
       z.clear();
       X.clear();

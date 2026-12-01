@@ -35,7 +35,7 @@ public final class l4 {
    private int F;
    private boolean D;
    private boolean M;
-   private boolean d = (boolean)1;
+   private boolean d = true;
    private boolean p;
    private long o;
    private int N;
@@ -66,7 +66,7 @@ public final class l4 {
          this.h = -1;
          this.m = 0;
          this.u = 0;
-         this.D = (boolean)1;
+         this.D = true;
          this.M = var2;
          if (this.e == null && var1 != null && var1.field_1724 != null) {
             this.e = this.Z(var1);
@@ -156,7 +156,7 @@ public final class l4 {
                this.m = 0;
                this.u = 0;
                this.F = 0;
-               this.D = (boolean)0;
+               this.D = false;
                if (this.n != l4.t.z || this.g != 0) {
                   this.n = l4.t.z;
                   this.g = 0;
@@ -570,8 +570,8 @@ public final class l4 {
       this.m = 0;
       this.u = 0;
       this.F = 0;
-      this.D = (boolean)0;
-      this.M = (boolean)0;
+      this.D = false;
+      this.M = false;
       this.N = 0;
       this.G = -1;
       this.h = -1;
@@ -694,7 +694,7 @@ public final class l4 {
                if (var12[var13]) {
                   int var14 = l(var1, var13).total;
                   if (var14 < 17) {
-                     var12[var13] = (boolean)0;
+                     var12[var13] = false;
                      ArrayList var15 = new ArrayList(var1);
                      var15.add(var13);
                      if (R(var15, var12)) {
@@ -712,7 +712,7 @@ public final class l4 {
                         }
                      }
 
-                     var12[var13] = (boolean)1;
+                     var12[var13] = true;
                   }
                }
             }
@@ -741,11 +741,11 @@ public final class l4 {
             }
 
             if (var3 < 17) {
-               var1[var2] = (boolean)0;
+               var1[var2] = false;
                ArrayList var4 = new ArrayList(var0);
                var4.add(var2);
                boolean var5 = R(var4, var1);
-               var1[var2] = (boolean)1;
+               var1[var2] = true;
                if (var5) {
                   return true;
                }

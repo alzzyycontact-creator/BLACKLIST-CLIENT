@@ -78,7 +78,7 @@ public final class f1 implements gq {
    }
 
    public void I(boolean var1) {
-      this.Q = (boolean)(var1 && lj.x() ? 1 : 0);
+      this.Q = (var1 && lj.x());
    }
 
    public void s() {
@@ -172,7 +172,7 @@ public final class f1 implements gq {
          }
       }
 
-      q4.L(this, var11, var2, var3, var5, (boolean)var13, var7, var9);
+      q4.L(this, var11, var2, var3, var5, (var13 != 0), var7, var9);
       return var11;
    }
 

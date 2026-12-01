@@ -302,7 +302,7 @@ public final class AutoSellModule extends Module {
       this.X = null;
       this.p = -1;
       this.G = this.C = this.Q = this.f = this.R = this.D = 0;
-      this.o = this.k = this.B = (boolean)0;
+      this.o = this.k = this.B = false;
       this.l = 0L;
    }
 
@@ -335,7 +335,7 @@ public final class AutoSellModule extends Module {
                      if (var12 != ii.j.j) {
                         if (var12 == ii.j.Y) {
                            this.P = Map.of();
-                           this.k = this.B = (boolean)0;
+                           this.k = this.B = false;
                            this.D = 0;
                            this.x = null;
                            this.N.clear();
@@ -374,13 +374,13 @@ public final class AutoSellModule extends Module {
                      switch (this.n.o()) {
                         case L:
                            if (var2 != null) {
-                              this.o = (boolean)0;
+                              this.o = false;
                               this.R = 0;
                               if (this.H(var2)) {
                                  this.A(uk.r.h, 1);
                               }
                            } else if (this.n.P()) {
-                              this.o = (boolean)0;
+                              this.o = false;
                               int var13 = ++this.R;
                               byte var11 = 3;
                               int var10 = var13;
@@ -415,7 +415,7 @@ public final class AutoSellModule extends Module {
                                  return;
                               }
 
-                              this.k = (boolean)0;
+                              this.k = false;
                               byte var9 = 1;
                               int var8 = this.f;
                               this.f = var8 + var9;
@@ -458,7 +458,7 @@ public final class AutoSellModule extends Module {
                            }
 
                            if (mc.field_1755 == null && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
-                              this.o = (boolean)1;
+                              this.o = true;
                               mc.field_1724.field_3944.method_45730("sell");
                               this.H("Sent /sell command.");
                               this.A(uk.r.L, this.d(this.e.getValue().intValue()));
@@ -627,7 +627,7 @@ public final class AutoSellModule extends Module {
          if (this.K(var1) && this.t(var1) && this.p() == var1 && var1.method_34255().method_7960() && mc.field_1724.field_7512 == var1 && this.Z == this.c) {
             this.G = var1.method_37421();
             this.U = this.l();
-            this.k = (boolean)1;
+            this.k = true;
             mc.field_1761.method_2906(var1.field_7763, this.p, 0, class_1713.field_7790, mc.field_1724);
             this.Q++;
             this.H("Sent one confirmation for the selected items.");
@@ -704,7 +704,7 @@ public final class AutoSellModule extends Module {
          var1,
          var0.method_57826(class_9334.field_49631),
          var0.method_7942() || var4 != null && !var4.method_57543(),
-         (boolean)var5
+         (var5 != 0)
       );
    }
 
@@ -762,7 +762,7 @@ public final class AutoSellModule extends Module {
    public static void K(int var0) {
       AutoSellModule var1 = z;
       if (var1 != null && var1.isRuntimeActive() && var1.x != null && var1.k && var1.x.field_7763 == var0) {
-         var1.B = (boolean)1;
+         var1.B = true;
          var1.D = 0;
       }
    }
@@ -787,7 +787,7 @@ public final class AutoSellModule extends Module {
       this.x = null;
       this.N.clear();
       this.p = -1;
-      this.o = this.k = (boolean)0;
+      this.o = this.k = false;
    }
 
    private void U(String var1) {

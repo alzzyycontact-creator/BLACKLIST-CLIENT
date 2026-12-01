@@ -42,14 +42,14 @@ public final class tj extends t1 {
    private com.blacklistclient.module.li W;
    private com.blacklistclient.module.l3 X;
    private com.blacklistclient.module.l3 f;
-   private boolean L = (boolean)1;
+   private boolean L = true;
    private boolean H;
    private boolean A;
    private boolean I;
-   private boolean D = (boolean)1;
+   private boolean D = true;
    private boolean Z;
    private boolean h;
-   private boolean m = (boolean)1;
+   private boolean m = true;
    private double P;
    private double k;
    private int r;
@@ -110,7 +110,7 @@ public final class tj extends t1 {
 
    private void K(String var1, Runnable var2, boolean var3, boolean var4) {
       ls var5 = new ls(var1, var2);
-      var5.S = (boolean)1;
+      var5.S = true;
       var5.L = var4;
       var5.w = 28;
       this.v.add(var5);
@@ -141,16 +141,16 @@ public final class tj extends t1 {
          this.O();
          this.x.g();
       }, () -> false);
-      this.a.S = (boolean)1;
+      this.a.S = true;
       this.n.add(this.a);
       this.o = this.R("Redo (Ctrl+Shift+Z)", "rotate-ccw", () -> {
          this.O();
          this.x.n();
       }, () -> false);
-      this.o.S = this.o.Q = (boolean)1;
+      this.o.S = this.o.Q = true;
       this.n.add(this.o);
       tj.f var1 = this.R("Editor options", "settings", () -> this.S(j4.k.X), () -> this.u == j4.k.X);
-      var1.S = (boolean)1;
+      var1.S = true;
       this.n.add(var1);
       this.M = this.R("Edit", "paintbrush", () -> {
          if (this.x.t() != null) {
@@ -163,7 +163,7 @@ public final class tj extends t1 {
       }, () -> this.u == j4.k.Q || this.u == j4.k.A);
       this.n.add(this.M);
       tj.f var2 = this.R("Done", "", this::method_25419, () -> false);
-      var2.F = (boolean)1;
+      var2.F = true;
       this.n.add(var2);
       this.p = this.R("Save failed. Retry", "rotate-ccw", () -> {
          this.x.f();
@@ -171,7 +171,7 @@ public final class tj extends t1 {
       }, () -> false);
       if (this.u != j4.k.G) {
          tj.f var3 = this.R("Close panel", "x", () -> this.c(j4.k.G), () -> false);
-         var3.S = (boolean)1;
+         var3.S = true;
          this.w.add(var3);
          if (this.u == j4.k.d) {
             this.J = new lo("Search widgets", var1x -> {
@@ -284,8 +284,8 @@ public final class tj extends t1 {
    private void c(j4.k var1) {
       this.O();
       this.x.v();
-      this.h = (boolean)0;
-      this.L = (boolean)1;
+      this.h = false;
+      this.L = true;
       if (this.u == j4.k.G || var1 == j4.k.d || var1 == j4.k.X) {
          this.V = this.N = -1;
       }
@@ -309,7 +309,7 @@ public final class tj extends t1 {
       }
 
       this.u = j4.k.Q;
-      this.L = (boolean)1;
+      this.L = true;
       this.r = 0;
       this.t.w(this.m ? 0.0 : 1.0);
       this.t.a(1.0, 160);
@@ -327,7 +327,7 @@ public final class tj extends t1 {
 
    private void o(k.l var1) {
       if (this.A && com.blacklistclient.k.o(com.blacklistclient.k.D(), var1).isEmpty()) {
-         this.A = (boolean)0;
+         this.A = false;
       }
    }
 
@@ -338,7 +338,7 @@ public final class tj extends t1 {
    }
 
    private void s() {
-      this.Z = s = (boolean)(!this.R().N() ? 1 : 0);
+      this.Z = s = (!this.R().N());
    }
 
    private boolean T(k.l var1) {
@@ -360,7 +360,7 @@ public final class tj extends t1 {
 
       for (int var1 = 0; var1 < this.n.size(); var1++) {
          tj.f var2 = this.n.get(var1);
-         var2.I = (boolean)(this.E.dock() != null ? 1 : 0);
+         var2.I = (this.E.dock() != null);
          if (var2.I) {
             d(var2, this.E.tools().get(var1));
          }
@@ -368,8 +368,8 @@ public final class tj extends t1 {
 
       this.a.N = this.x.l();
       this.o.N = this.x.y();
-      this.M.N = (boolean)(this.x.t() != null ? 1 : 0);
-      this.p.I = (boolean)(this.E.retry() != null ? 1 : 0);
+      this.M.N = (this.x.t() != null);
+      this.p.I = (this.E.retry() != null);
       if (this.p.I) {
          d(this.p, this.E.retry());
       }
@@ -378,7 +378,7 @@ public final class tj extends t1 {
       cv.z var10 = this.E.body();
 
       for (tj.f var4 : this.w) {
-         var4.I = (boolean)(var9 != null ? 1 : 0);
+         var4.I = (var9 != null);
       }
 
       if (var9 != null && !this.w.isEmpty()) {
@@ -395,7 +395,7 @@ public final class tj extends t1 {
       }
 
       if (this.J != null) {
-         this.J.I = (boolean)(var9 != null ? 1 : 0);
+         this.J.I = (var9 != null);
          if (var9 != null) {
             this.J.bounds(var9.x() + 10, var9.y() + 43, var9.width() - 20);
             this.J.w = 25;
@@ -408,8 +408,8 @@ public final class tj extends t1 {
 
       for (lc var6 : this.v) {
          int var7 = this.b(var6) && this.t(var6) ? 1 : 0;
-         var6.I = (boolean)(var10 != null && var7 != 0 && var14 + var6.w > var10.y() && var14 < var10.y() + var10.height() ? 1 : 0);
-         var6.N = (boolean)(this.d.contains(var6) && this.x.t() != null && this.W(this.x.t()) ? 0 : 1);
+         var6.I = (var10 != null && var7 != 0 && var14 + var6.w > var10.y() && var14 < var10.y() + var10.height());
+         var6.N = !(this.d.contains(var6) && this.x.t() != null && this.W(this.x.t()));
          if (var10 != null && var7 != 0) {
             var6.bounds(var10.x(), var14, var10.width());
             if (var6 instanceof l9 var8) {
@@ -471,7 +471,7 @@ public final class tj extends t1 {
    private void h() {
       k.l var1 = this.x.t();
       if (var1 != null) {
-         this.I = (boolean)1;
+         this.I = true;
 
          try {
             if (this.R != null) {
@@ -498,7 +498,7 @@ public final class tj extends t1 {
                this.f.setValue(this.W(var1));
             }
          } finally {
-            this.I = (boolean)0;
+            this.I = false;
          }
       }
    }
@@ -527,7 +527,7 @@ public final class tj extends t1 {
       this.i.clear();
       com.blacklistclient.k.O();
       this.u = j4.k.G;
-      this.h = (boolean)0;
+      this.h = false;
       this.r = 0;
    }
 
@@ -583,8 +583,8 @@ public final class tj extends t1 {
          if (var6 != null) {
             this.M();
             this.G = var6;
-            var6.M = (boolean)1;
-            var6.q = (boolean)0;
+            var6.M = true;
+            var6.q = false;
             if (var6.click(var1.comp_4798(), var1.comp_4799(), s2.m(var1))) {
                if (this.K.contains(var6)) {
                   this.y = var6;
@@ -600,7 +600,7 @@ public final class tj extends t1 {
             return true;
          } else if (this.E.panelContains(var1.comp_4798(), var1.comp_4799())) {
             if (s2.m(var1) == 0 && var1.comp_4799() < this.E.panel().y() + 39) {
-               this.h = (boolean)1;
+               this.h = true;
                this.P = var1.comp_4798() - this.E.panel().x();
                this.k = var1.comp_4799() - this.E.panel().y();
             }
@@ -679,7 +679,7 @@ public final class tj extends t1 {
          return true;
       }
 
-      this.h = (boolean)0;
+      this.h = false;
       this.x.j().u(s2.m(var1));
       super.method_25406(var1);
       if (!this.l()) {
@@ -766,8 +766,8 @@ public final class tj extends t1 {
             this.O();
             this.x.v();
             this.u = j4.k.G;
-            this.h = (boolean)0;
-            this.L = (boolean)(!this.L ? 1 : 0);
+            this.h = false;
+            this.L = (!this.L);
             this.i();
             return true;
          }
@@ -817,7 +817,7 @@ public final class tj extends t1 {
    }
 
    private void e() {
-      this.h = (boolean)0;
+      this.h = false;
       this.O();
       this.x.v();
    }

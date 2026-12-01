@@ -75,7 +75,7 @@ public final class lr {
       if (U != t_.g) {
          v();
          U = t_.g;
-         Y = (boolean)0;
+         Y = false;
       }
 
       if (Y) {
@@ -96,7 +96,7 @@ public final class lr {
 
          return true;
       } catch (RuntimeException var1) {
-         Y = (boolean)1;
+         Y = true;
          v();
          q8.u("GUI", "Close effect unavailable; ClickGUI plays its reverse motion until resource reload", var1);
          return false;
@@ -156,7 +156,7 @@ public final class lr {
          }
 
          if (!this.B) {
-            this.B = (boolean)1;
+            this.B = true;
             q8.v("GUI", "{} close effect drawing {} of {} pieces at {}", this.c, var9.size(), this.h.size(), String.format(Locale.ROOT, "%.2f", var2));
          }
 

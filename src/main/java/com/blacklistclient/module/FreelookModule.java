@@ -49,7 +49,7 @@ public class FreelookModule extends Module {
    public boolean V() {
       if (this.isEnabled()) {
          if (this.E() && this.X()) {
-            this.c = (boolean)1;
+            this.c = true;
             this.enable();
             return this.isEnabled();
          } else {
@@ -69,7 +69,7 @@ public class FreelookModule extends Module {
 
    @Override
    public void disable() {
-      this.c = (boolean)0;
+      this.c = false;
       super.disable();
    }
 
@@ -88,7 +88,7 @@ public class FreelookModule extends Module {
          class_310 var1 = getMc();
          int var2 = var1 != null && var1.field_1724 != null && var1.field_1687 != null && var1.field_1724.method_5805() ? 1 : 0;
          int var3 = var2 != 0 && var1.field_1755 == null && var1.method_18506() == null && var1.method_1569() ? 0 : 1;
-         if (!r((boolean)var2, (boolean)var3, true, var3 == 0 && var0.X())) {
+         if (!r((var2 != 0), (var3 != 0), true, var3 == 0 && var0.X())) {
             var0.setEnabled(false);
             q8.v("Freelook", "Hold ended by release, screen, focus or world change; camera returned");
          }
@@ -112,7 +112,7 @@ public class FreelookModule extends Module {
 
    @Override
    public void onDisable() {
-      this.c = (boolean)0;
+      this.c = false;
       wp.k(wp.z.x);
    }
 

@@ -73,8 +73,8 @@ public final class ElytraMotionModule extends Module {
 
    @Override
    public void onEnable() {
-      this.I = (boolean)0;
-      this.l = (boolean)0;
+      this.I = false;
+      this.l = false;
       this.d();
       this.J = mc.field_1724;
       this.o = mc.field_1687;
@@ -97,8 +97,8 @@ public final class ElytraMotionModule extends Module {
          q8.L("ElytraMotion", "Cleanup kept current equipment: owned swap no longer verifiable");
       }
 
-      this.I = (boolean)0;
-      this.l = (boolean)0;
+      this.I = false;
+      this.l = false;
       this.d();
       this.J = null;
       this.o = null;
@@ -108,15 +108,15 @@ public final class ElytraMotionModule extends Module {
    public void onTick() {
       if (!this.z()) {
          cr.p(this);
-         this.I = (boolean)0;
-         this.l = (boolean)0;
+         this.I = false;
+         this.l = false;
          this.d();
       } else if (j.k()) {
          boolean var5 = false;
          int var4 = this.y;
          if (Integer.signum(var4) >>> 31 == 0 && !this.E()) {
             this.d();
-            this.I = (boolean)0;
+            this.I = false;
             q8.v("ElytraMotion", "Equipment changed externally; released swap ownership");
          }
 
@@ -127,7 +127,7 @@ public final class ElytraMotionModule extends Module {
                q8.v("ElytraMotion", "Holding near Aura target");
             }
 
-            this.I = (boolean)1;
+            this.I = true;
             if (this.C.getValue()) {
                boolean var7 = false;
                int var6 = this.y;
@@ -141,8 +141,8 @@ public final class ElytraMotionModule extends Module {
             }
          } else {
             if (this.I) {
-               this.I = (boolean)0;
-               this.l = (boolean)(this.y >= 0 ? 1 : 0);
+               this.I = false;
+               this.l = (this.y >= 0);
                q8.v("ElytraMotion", "Target left hold range; restoring flight");
             }
 
@@ -156,7 +156,7 @@ public final class ElytraMotionModule extends Module {
                int var10000 = Integer.signum(var8);
                if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && this.y < 0) {
                   if (!this.h()) {
-                     this.l = (boolean)0;
+                     this.l = false;
                      return;
                   }
 
@@ -167,7 +167,7 @@ public final class ElytraMotionModule extends Module {
                            this.Y.Y(4.0, 0, () -> {});
                         }
 
-                        this.l = (boolean)0;
+                        this.l = false;
                         q8.v("ElytraMotion", "Flight restored; firework={}", this.M.getValue());
                      }
                   }, this::h);

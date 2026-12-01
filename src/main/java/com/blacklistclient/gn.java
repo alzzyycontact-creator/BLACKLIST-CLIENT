@@ -59,7 +59,7 @@ public final class gn {
       float var9 = (float)Math.hypot(var7, var8);
       if (var9 < 1.0E-4F) {
          this.t = 0.0F;
-         this.v = (boolean)0;
+         this.v = false;
          return new float[]{var1, var2};
       }
 
@@ -67,7 +67,7 @@ public final class gn {
          float var10 = (float)(0.02 + this.k.nextDouble() * 0.04);
          this.G = var7 * var10;
          this.N = var8 * var10;
-         this.v = (boolean)1;
+         this.v = true;
       }
 
       if (this.v) {
@@ -75,7 +75,7 @@ public final class gn {
          float var11 = class_3532.method_15363(var4 + this.N, -90.0F, 90.0F) - var2;
          float var12 = (float)Math.hypot(var18, var11);
          if (var12 <= 1.5F) {
-            this.v = (boolean)0;
+            this.v = false;
          } else {
             var7 = var18;
             var8 = var11;
@@ -85,9 +85,9 @@ public final class gn {
 
       int var19 = var9 < 6.0F ? 1 : 0;
       this.K.c();
-      float var20 = this.K.v(var9, (boolean)var19);
-      float var21 = this.K.M(com.blacklistclient.module.lq.g.h, (boolean)var19) + this.K.Y(com.blacklistclient.module.lq.g.h) * 0.05F;
-      float var13 = this.K.M(com.blacklistclient.module.lq.g.u, (boolean)var19) + this.K.Y(com.blacklistclient.module.lq.g.u) * 0.05F;
+      float var20 = this.K.v(var9, (var19 != 0));
+      float var21 = this.K.M(com.blacklistclient.module.lq.g.h, (var19 != 0)) + this.K.Y(com.blacklistclient.module.lq.g.h) * 0.05F;
+      float var13 = this.K.M(com.blacklistclient.module.lq.g.u, (var19 != 0)) + this.K.Y(com.blacklistclient.module.lq.g.u) * 0.05F;
       float var14;
       float var15;
       if (var9 <= 1.0F) {
@@ -134,7 +134,7 @@ public final class gn {
       this.K.A();
       this.T.Y();
       this.t = this.G = this.N = 0.0F;
-      this.v = (boolean)0;
+      this.v = false;
    }
 
    public void z() {

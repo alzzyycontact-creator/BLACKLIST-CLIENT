@@ -34,14 +34,14 @@ public final class f8 implements AutoCloseable {
    }
 
    public static void R() {
-      f = (boolean)1;
+      f = true;
    }
 
    public static void m() {
       if (f || E != t_.g) {
          g.clear();
          E = t_.g;
-         f = (boolean)0;
+         f = false;
          if (j != null) {
             j.x();
          }

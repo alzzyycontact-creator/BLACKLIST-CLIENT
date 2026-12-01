@@ -74,7 +74,7 @@ public final class ly {
          if (C != t_.g) {
             y();
             C = t_.g;
-            Y = (boolean)0;
+            Y = false;
          }
 
          byte var9 = 0;
@@ -175,7 +175,7 @@ public final class ly {
                   );
                var9 = 1;
             } catch (RuntimeException var29) {
-               Y = (boolean)1;
+               Y = true;
                y();
                q8.u("Menu", "Nebula unavailable; using dark blue fallback until resource reload", var29);
             }

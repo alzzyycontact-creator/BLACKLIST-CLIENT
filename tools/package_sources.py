@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ('src', 'tools', 'tests', 'docs', '.github')
 FILES = (
-    'pom.xml', 'README.md', 'BUILD_STATUS.md', 'BUILD_INSTRUCTIONS.md',
+    'pom.xml', 'build.gradle', 'settings.gradle', 'README.md', 'BUILD_STATUS.md', 'BUILD_INSTRUCTIONS.md',
     'LICENSE', 'NOTICE.md', '.gitignore', '1796129042308.jpg', 'lv_0_20261127153738.jpg',
 )
 PREFIX = 'BlackListClient-1.21.11-source'

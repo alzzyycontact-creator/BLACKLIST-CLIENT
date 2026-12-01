@@ -76,17 +76,17 @@ public final class y0 {
 
    public y0() {
       this.t = tl.t;
-      this.k = (boolean)1;
-      this.N = (boolean)1;
+      this.k = true;
+      this.N = true;
       this.o = "";
       this.x = "";
-      this.G4 = (boolean)1;
+      this.G4 = true;
       this.e = 47;
       this.s = td.a.E;
       this.U = td.r.g;
       this.w = 0.33;
-      this.z = (boolean)1;
-      this.A = (boolean)1;
+      this.z = true;
+      this.A = true;
       this.K = "Fade";
       this.R = "Reverse";
       this.G = 280;
@@ -101,10 +101,10 @@ public final class y0 {
       this.y = "Pill";
       this.GE = "Pill";
       this.P = 1.0;
-      this.S = (boolean)1;
-      this.i = (boolean)1;
-      this.g = (boolean)1;
-      this.l = (boolean)1;
+      this.S = true;
+      this.i = true;
+      this.g = true;
+      this.l = true;
       this.Z = t_.t.Q;
       this.m = "World";
       this.B = new f_();
@@ -275,7 +275,7 @@ public final class y0 {
       var2.add(var7[44], this.j.y());
       var2.add(var7[19], this.M.t());
       if (var1 != 0) {
-         qk.F = (boolean)(qk.F ? 0 : 1);
+         qk.F = !(qk.F);
       }
 
       return var2;

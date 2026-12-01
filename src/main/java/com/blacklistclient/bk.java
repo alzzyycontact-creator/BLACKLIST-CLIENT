@@ -36,11 +36,11 @@ public final class bk {
    }
 
    public void m() {
-      this.R = (boolean)(!this.R ? 1 : 0);
+      this.R = (!this.R);
    }
 
    public void U(boolean var1) {
-      this.U = (boolean)(var1 && !hu.f().N() ? 1 : 0);
+      this.U = (var1 && !hu.f().N());
    }
 
    public void e() {
@@ -52,11 +52,11 @@ public final class bk {
    }
 
    public void i() {
-      this.q = (boolean)1;
+      this.q = true;
    }
 
    public void R() {
-      this.q = (boolean)0;
+      this.q = false;
    }
 
    public boolean g() {
@@ -231,12 +231,12 @@ public final class bk {
          }
 
          if (var12 >= 0) {
-            this.T = (boolean)1;
+            this.T = true;
 
             try {
                var1.field_1761.method_2906(var1.field_1724.field_7512.field_7763, var12, var4, class_1713.field_7791, var1.field_1724);
             } finally {
-               this.T = (boolean)0;
+               this.T = false;
             }
          }
       }

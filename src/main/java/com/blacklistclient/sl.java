@@ -63,7 +63,7 @@ public final class sl {
 
       this.k = var3;
       var5 = Float.isFinite(var5) ? Math.clamp(var5, 0.0F, 1.0F) : 0.0F;
-      this.X.P = (boolean)(var7 == 0 || this.b != sl.a.G && !(var5 > 0.0F) ? 0 : 1);
+      this.X.P = !(var7 == 0 || this.b != sl.a.G && !(var5 > 0.0F));
       if (var5 > 0.0F) {
          this.b = sl.a.G;
       } else if (this.b == sl.a.G) {
@@ -113,7 +113,7 @@ public final class sl {
       private void M() {
          this.t = this.J = 0.0F;
          this.L = 0;
-         this.P = (boolean)0;
+         this.P = false;
       }
    }
 }

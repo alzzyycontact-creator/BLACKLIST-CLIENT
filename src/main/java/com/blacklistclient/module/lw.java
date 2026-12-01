@@ -3,14 +3,14 @@ package com.blacklistclient.module;
 import com.blacklistclient.s5;
 
 public final class lw extends lb<Integer> {
-   private boolean H = (boolean)1;
+   private boolean H = true;
 
    public lw(String var1, String var2, int var3) {
       super(var1, var2, var3);
    }
 
    public lw P() {
-      this.H = (boolean)0;
+      this.H = false;
       return this;
    }
 

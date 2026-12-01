@@ -97,7 +97,7 @@ public final class AnchorMacroModule extends Module {
 
             class_3965 var1 = this.V();
             if (var1 != null) {
-               this.r = this.m = (boolean)1;
+               this.r = this.m = true;
                class_2338 var2 = var1.method_17777().method_10062();
                long var3 = System.currentTimeMillis();
                if (this.J(var2) == 0) {
@@ -132,14 +132,14 @@ public final class AnchorMacroModule extends Module {
       if (!this.A(this.p.getValue().intValue() - 1, var2)) {
          this.x = "Waiting for Delay";
       } else if (!this.X.getValue()) {
-         this.m = (boolean)0;
+         this.m = false;
          this.x = "Holding totem slot";
       } else {
          class_1799 var4 = mc.field_1724.method_6047();
          if (!var4.method_31574(class_1802.field_8801) && !mc.field_1724.method_6079().method_31574(class_1802.field_8801)) {
             this.q(var1, var4.method_7960() ? class_1802.field_8162 : var4.method_7909(), "Detonating anchor", () -> this.J(var1) > 0, var2x -> {
                if (var2x) {
-                  this.m = (boolean)0;
+                  this.m = false;
                }
 
                q8.G("AnchorMacro", "Detonation at {}: {}", var1.method_23854(), var2x ? "sent" : "rejected");
@@ -211,7 +211,7 @@ public final class AnchorMacroModule extends Module {
    }
 
    private void K(String var1) {
-      this.r = this.m = (boolean)0;
+      this.r = this.m = false;
       this.l = -1;
       this.f = 0L;
       this.x = var1;

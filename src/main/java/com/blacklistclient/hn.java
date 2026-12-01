@@ -44,7 +44,7 @@ public final class hn {
          this.s++;
       }
 
-      this.o = (boolean)(this.z > 0 ? 1 : 0);
+      this.o = (this.z > 0);
       if (this.o) {
          this.z--;
          if (var17 > -0.04) {

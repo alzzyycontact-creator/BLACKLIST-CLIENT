@@ -592,7 +592,7 @@ public final class bv {
          class_310 var1 = class_310.method_1551();
 
          try {
-            i = (boolean)1;
+            i = true;
             if (var1.field_1687 == p && var1.field_1724 == B && var1.field_1761 != null) {
                if (!var1.field_1690.field_1886.method_1434()) {
                   if (m != null) {
@@ -612,7 +612,7 @@ public final class bv {
                }
             }
          } finally {
-            i = (boolean)0;
+            i = false;
             l = null;
             m = null;
             p = null;

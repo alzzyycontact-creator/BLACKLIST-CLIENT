@@ -74,15 +74,15 @@ public class FlyModule extends Module {
             byte var6 = var1.field_7478;
             var10000 = Integer.signum(var6);
             if ((var10000 | -var10000) >>> 31 == 0) {
-               this.t = (boolean)0;
+               this.t = false;
             }
 
             boolean var9 = false;
             byte var8 = var1.field_7479;
             var10000 = Integer.signum(var8);
             int var2 = (var10000 | -var10000) >>> 31 == 0 ? 1 : 0;
-            var1.field_7478 = (boolean)1;
-            var1.field_7479 = this.L = (boolean)1;
+            var1.field_7478 = true;
+            var1.field_7479 = this.L = true;
             var1.field_7481 = this.H = this.f.getValue().floatValue() * 0.05F;
             if (var2 != 0) {
                mc.field_1724.method_7355();
@@ -115,7 +115,7 @@ public class FlyModule extends Module {
          }
 
          if (var1.field_7479 == this.L) {
-            var1.field_7479 = (boolean)(var1.field_7478 && this.i ? 1 : 0);
+            var1.field_7479 = (var1.field_7478 && this.i);
          }
 
          if (var1.field_7481 == this.H) {

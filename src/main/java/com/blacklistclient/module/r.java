@@ -289,7 +289,7 @@ public abstract class r extends Module {
 
    private static void J(q.n var0) {
       if (!y) {
-         y = (boolean)1;
+         y = true;
 
          try {
             List var1;
@@ -308,7 +308,7 @@ public abstract class r extends Module {
                }
             }
          } finally {
-            y = (boolean)0;
+            y = false;
          }
       }
    }
@@ -363,7 +363,7 @@ public abstract class r extends Module {
             int var7 = var6.key().getValue();
             int var8 = var7 > 0 && s5.m(var3, var7) ? 1 : 0;
             boolean var9 = this.l.getOrDefault(var6.key(), false);
-            this.l.put(var6.key(), Boolean.valueOf((boolean)var8));
+            this.l.put(var6.key(), Boolean.valueOf((var8 != 0)));
             if (var8 != 0 && !var9 && (var2 == 0 || var6.inScreen() || this.screenAllowsBinds(var1))) {
                try {
                   var6.action().run();

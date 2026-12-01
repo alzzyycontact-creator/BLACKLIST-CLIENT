@@ -32,7 +32,7 @@ public final class yn {
    private double y = 8.0;
 
    public void I() {
-      this.u = (boolean)0;
+      this.u = false;
       this.s = this.h = 0.0;
       this.C = "";
       this.A = -1;
@@ -81,7 +81,7 @@ public final class yn {
          this.X = 0.17 + 0.035 * Math.sin(this.V * 2.399);
          this.O = Math.min(7.5 + 0.6 * Math.sin(this.V * 1.7), this.y);
          this.s = this.h = 0.0;
-         this.u = (boolean)0;
+         this.u = false;
          this.H = null;
       }
    }
@@ -134,7 +134,7 @@ public final class yn {
          var30 = Math.min(var30, 1.3 * var36 * this.O / (0.01890625 * Math.max(1.0, var18.applyAsDouble(this.C))));
          var30 = Math.min(var30, 0.154 * this.O / 0.75625);
          this.r = new yn.u(this.C, this.R.x, this.R.y, this.R.z, var30, 1.0, this.N.x, this.N.y, this.N.z, this.N.w, 0.0, 0.0);
-         this.u = (boolean)1;
+         this.u = true;
       }
 
       this.s = Math.min(1.0, this.s + var16 / 0.28);

@@ -33,7 +33,7 @@ public final class w1 {
    }
 
    public static void J() {
-      J = (boolean)0;
+      J = false;
       S.clear();
       B = null;
 
@@ -119,7 +119,7 @@ public final class w1 {
          }
       }
 
-      J = (boolean)1;
+      J = true;
       if (!S.containsKey(co.F)) {
          B = null;
       }

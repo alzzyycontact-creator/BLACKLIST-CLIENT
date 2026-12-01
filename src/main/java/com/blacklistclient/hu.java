@@ -130,7 +130,7 @@ public final class hu {
          && var1.field_1687.method_8320(var3.method_17777()).method_26204() instanceof class_2315) {
          String var5 = this.N(var1, var3.method_17777());
          this.o = var5;
-         this.w = (boolean)0;
+         this.w = false;
          return this.J(var5, var2);
       } else {
          return new hu.x(false, "Look at a dispenser first.");
@@ -143,8 +143,8 @@ public final class hu {
       this.d = -1;
       this.v = -1;
       this.s = 0;
-      this.w = (boolean)0;
-      this.x = (boolean)0;
+      this.w = false;
+      this.x = false;
       this.G = null;
    }
 
@@ -212,7 +212,7 @@ public final class hu {
             hu.q var4 = var3 == null ? null : this.L.get(var3);
             if (var4 != null) {
                if (var2.field_7763 != this.v || !var3.equals(this.J)) {
-                  this.x = (boolean)0;
+                  this.x = false;
                   this.J = var3;
                   this.d = var2.field_7763;
                   this.N = -1;
@@ -302,8 +302,8 @@ public final class hu {
             }
          }
       } else {
-         this.w = (boolean)0;
-         this.x = (boolean)0;
+         this.w = false;
+         this.x = false;
       }
    }
 
@@ -323,14 +323,14 @@ public final class hu {
          hu.q var5 = this.L.get(var4);
          if (var5 == hu.q.G || var5 == hu.q.k || var5 == hu.q.R || var5 == hu.q.q || var5 == hu.q.E || var5 == hu.q.m || var5 == hu.q.C || o(var5)) {
             int var6 = var3.method_26204() instanceof class_2315 && this.h(var3) ? 1 : 0;
-            if (this.N(var4, (boolean)var6)) {
+            if (this.N(var4, (var6 != 0))) {
                com.blacklistclient.q var7 = com.blacklistclient.q.U();
                if (!this.w && var7 != null) {
                   if (o(var5)) {
                      if (var7.Z() && t3.c().C) {
                         int var12 = var5 == hu.q.U ? 1 : 0;
                         yq.E("Paper", (var12 != 0 ? "Host" : "Viewer") + " dispenser trigger detected at " + var4);
-                        t3.c().N(var1, (boolean)var12, var2);
+                        t3.c().N(var1, (var12 != 0), var2);
                      }
                   } else if (var5 == hu.q.G) {
                      q7 var11 = q7.u();
@@ -587,16 +587,16 @@ public final class hu {
          if (var1.field_1765 instanceof class_3965 var2 && var2.method_17783() == class_240.field_1332) {
             class_2248 var7 = var1.field_1687.method_8320(var2.method_17777()).method_26204();
             if (var7 instanceof class_2428) {
-               this.x = (boolean)1;
-               this.w = (boolean)0;
+               this.x = true;
+               this.w = false;
             } else if (!(var7 instanceof class_2315)) {
-               this.w = (boolean)0;
+               this.w = false;
             } else {
-               this.x = (boolean)0;
+               this.x = false;
                String var4 = this.N(var1, var2.method_17777());
                tw var5 = tw.s();
                int var6 = var5.j() && var5.m() && this.f() == hu.q.k ? 1 : 0;
-               this.w = (boolean)(!this.L.containsKey(var4) && var6 == 0 ? 1 : 0);
+               this.w = (!this.L.containsKey(var4) && var6 == 0);
                if (this.L.containsKey(var4)) {
                   this.o = var4;
                   if (!var4.equals(this.J)) {
@@ -607,7 +607,7 @@ public final class hu {
                }
             }
          } else {
-            this.w = (boolean)0;
+            this.w = false;
          }
       }
    }

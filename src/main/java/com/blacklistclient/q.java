@@ -40,7 +40,7 @@ public final class q {
 
    public synchronized void a() {
       if (!this.I) {
-         this.I = (boolean)1;
+         this.I = true;
          in.n(this);
          ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)var1 -> in.l(this));
          ClientTickEvents.END_CLIENT_TICK.register((EndTick)var0 -> {
@@ -76,7 +76,7 @@ public final class q {
       } else if (this.M != var1 || !this.X) {
          q.n var2 = this.D();
          this.M = var1;
-         this.X = (boolean)1;
+         this.X = true;
          this.q();
          q8.G("Rig", "Active game: {} (was {})", var1.N, var2.N);
          this.G();
@@ -85,7 +85,7 @@ public final class q {
 
    public void x() {
       boolean var1 = this.X;
-      this.X = (boolean)0;
+      this.X = false;
       this.q();
       this.r();
       if (var1) {
@@ -112,15 +112,15 @@ public final class q {
    }
 
    private void r() {
-      this.B = (boolean)0;
-      this.R = (boolean)0;
+      this.B = false;
+      this.R = false;
       il.A();
       q7.u().clearQueue();
       qr.h().clearQueue();
       qc.i().clearQueue();
       qq.f().clearQueue();
       ql.Y().clearQueue();
-      yb.b().N = (boolean)0;
+      yb.b().N = false;
    }
 
    private void l(q.n var1) {
@@ -128,18 +128,18 @@ public final class q {
       tw.s().u(var1 == q.n.x);
       f4.H.a(var1 == q.n.d);
       f4.Y.a(var1 == q.n.e);
-      t3.c().C = (boolean)(var1 == q.n.C ? 1 : 0);
-      ux.o().n = (boolean)(var1 == q.n.P ? 1 : 0);
-      j0.g().W = (boolean)(var1 == q.n.W ? 1 : 0);
-      hs.B().p = (boolean)(var1 == q.n.S ? 1 : 0);
-      fd.h().v = (boolean)(var1 == q.n.g ? 1 : 0);
-      v.D().V = (boolean)(var1 == q.n.j ? 1 : 0);
-      s1.j().e = (boolean)(var1 == q.n.m ? 1 : 0);
-      yu.o().C = (boolean)(var1 == q.n.X ? 1 : 0);
+      t3.c().C = (var1 == q.n.C);
+      ux.o().n = (var1 == q.n.P);
+      j0.g().W = (var1 == q.n.W);
+      hs.B().p = (var1 == q.n.S);
+      fd.h().v = (var1 == q.n.g);
+      v.D().V = (var1 == q.n.j);
+      s1.j().e = (var1 == q.n.m);
+      yu.o().C = (var1 == q.n.X);
       yb var2 = yb.b();
-      var2.j = (boolean)(var1 == q.n.y ? 1 : 0);
+      var2.j = (var1 == q.n.y);
       if (!var2.j) {
-         var2.N = (boolean)0;
+         var2.N = false;
       }
    }
 
@@ -171,7 +171,7 @@ public final class q {
          long var2 = var1.field_1687.method_75260() * 31L + System.identityHashCode(var1.field_1687);
          if (var2 != this.O) {
             this.O = var2;
-            this.j = (boolean)1;
+            this.j = true;
             hu.f().u(var1);
             this.m();
             bk.W().I(var1);
@@ -184,7 +184,7 @@ public final class q {
 
    public void Y() {
       if (this.j) {
-         this.j = (boolean)0;
+         this.j = false;
          this.O = Long.MIN_VALUE;
          this.r();
          il.A();
@@ -197,7 +197,7 @@ public final class q {
    private void m() {
       boolean var1 = hu.f().N();
       if (var1 && this.X && !this.B) {
-         this.B = (boolean)1;
+         this.B = true;
          this.R = bk.W().U;
          bk.W().U(false);
          il.A();
@@ -206,13 +206,13 @@ public final class q {
          this.q();
          q8.G("Rig", "Looking at an unassigned dispenser; games paused");
       } else if (!var1 && this.B) {
-         this.B = (boolean)0;
+         this.B = false;
          this.q();
          if (this.R) {
             bk.W().U(true);
          }
 
-         this.R = (boolean)0;
+         this.R = false;
          q8.G("Rig", "Games resumed");
       }
    }
@@ -227,7 +227,7 @@ public final class q {
       int var3 = this.Z() && j0.g().W ? 1 : 0;
       int var4 = this.Z() && tw.s().j() ? 1 : 0;
       q7 var5 = q7.u();
-      l4.K().P((boolean)var3);
+      l4.K().P((var3 != 0));
       if (var3 != 0) {
          var5.tick(var1);
       } else if (var5.isSwapActive()) {
@@ -318,7 +318,7 @@ public final class q {
             yb var4 = yb.b();
             this.C(q.n.y);
             if (var4.N) {
-               var4.N = (boolean)0;
+               var4.N = false;
             } else {
                var4.Z();
             }
@@ -335,7 +335,7 @@ public final class q {
          case d:
          case e:
             int var2 = var1 == q.n.d ? 1 : 0;
-            this.C((boolean)var2, (var2 != 0 ? f4.H : f4.Y).l());
+            this.C((var2 != 0), (var2 != 0 ? f4.H : f4.Y).l());
       }
 
       return this.k(var1);

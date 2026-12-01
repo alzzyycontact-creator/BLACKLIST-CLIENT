@@ -29,24 +29,24 @@ public final class h7 {
    public static void x() {
       if (a != t_.g) {
          a = t_.g;
-         c = (boolean)0;
-         O = (boolean)0;
-         i = (boolean)0;
+         c = false;
+         O = false;
+         i = false;
 
          try {
             Q();
          } catch (RuntimeException var1) {
-            c = (boolean)1;
-            O = (boolean)1;
-            i = (boolean)1;
+            c = true;
+            O = true;
+            i = true;
             q8.u("Scene resources", "Generation cleanup failed; geometric materials retained until resource reload", var1);
          }
       }
 
       d.p();
-      x = (boolean)0;
-      s = (boolean)0;
-      X = (boolean)0;
+      x = false;
+      s = false;
+      X = false;
    }
 
    public static void S() {
@@ -64,10 +64,10 @@ public final class h7 {
             }
 
             p(var0, W);
-            x = (boolean)1;
+            x = true;
             c5.V("Scene depth copies", 1L);
          } catch (RuntimeException var3) {
-            c = (boolean)1;
+            c = true;
 
             try {
                V();
@@ -93,7 +93,7 @@ public final class h7 {
    }
 
    public static GpuTextureView I() {
-      X = (boolean)1;
+      X = true;
       if (i) {
          return null;
       }
@@ -124,7 +124,7 @@ public final class h7 {
 
          return S;
       } catch (RuntimeException var3) {
-         i = (boolean)1;
+         i = true;
 
          try {
             n();
@@ -138,7 +138,7 @@ public final class h7 {
    }
 
    public static GpuTextureView J() {
-      s = (boolean)1;
+      s = true;
       if (O) {
          return null;
       }
@@ -169,7 +169,7 @@ public final class h7 {
 
          return D;
       } catch (RuntimeException var3) {
-         O = (boolean)1;
+         O = true;
 
          try {
             X();
@@ -283,7 +283,7 @@ public final class h7 {
       GpuTexture var1 = W;
       C = null;
       W = null;
-      x = (boolean)0;
+      x = false;
 
       try {
          if (var0 != null) {

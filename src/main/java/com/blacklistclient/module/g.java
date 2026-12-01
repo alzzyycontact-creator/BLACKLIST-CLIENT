@@ -405,7 +405,7 @@ public final class g extends fk.y implements uu.m {
                                  && Math.abs(var2x[1] - mc.field_1724.method_36455()) < 2.0F
                               ? 1
                               : 0;
-                           return (!this.s() || wp.o() == wp.z.v) && this.x(mc.field_1724.field_6012, this.e(), (boolean)var3x);
+                           return (!this.s() || wp.o() == wp.z.v) && this.x(mc.field_1724.field_6012, this.e(), (var3x != 0));
                         },
                         var2x -> {
                            this.V(var2x);

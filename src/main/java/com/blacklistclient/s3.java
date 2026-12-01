@@ -63,7 +63,7 @@ public final class s3 {
    public void L() {
       class_310 var1 = class_310.method_1551();
       int var2 = var1 != null && var1.field_1724 != null && var1.field_1687 != null ? 1 : 0;
-      this.A = (boolean)var2;
+      this.A = (var2 != 0);
       if (var2 != 0) {
          if (this.C()) {
             long var3 = System.currentTimeMillis();

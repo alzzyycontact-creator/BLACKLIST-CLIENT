@@ -19,8 +19,8 @@ public final class s9 {
    public u9.u b = u9.u.W;
    public double z = 1.2;
    public double o = 0.12;
-   public boolean q = (boolean)1;
-   public boolean a = (boolean)1;
+   public boolean q = true;
+   public boolean a = true;
    public int k = ez.a;
    public int l;
 
@@ -48,7 +48,7 @@ public final class s9 {
    public void d() {
       this.x.clear();
       this.S = 0L;
-      this.Y = (boolean)0;
+      this.Y = false;
    }
 
    public void n() {
@@ -111,12 +111,12 @@ public final class s9 {
    }
 
    public void n(class_243 var1, float var2) {
-      this.Y = (boolean)0;
+      this.Y = false;
       this.v = this.E == s9.s.T ? ti.d.G : ti.d.l;
       double var3 = qo.x();
 
       for (s9.g var6 : this.x.values()) {
-         var6.L = (boolean)0;
+         var6.L = false;
          var6.Q = var6.A = 0;
          this.Y(var6, var2);
          if (var6.W >= 2) {
@@ -149,7 +149,7 @@ public final class s9 {
             }
 
             if (this.q && var6.L) {
-               this.Y = (boolean)1;
+               this.Y = true;
             }
          }
       }

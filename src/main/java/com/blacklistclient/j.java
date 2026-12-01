@@ -38,11 +38,11 @@ public final class j {
          return false;
       }
 
-      return (boolean)(switch (var2.method_1442()) {
-         case field_1668 -> GLFW.glfwGetKey(var1.method_22683().method_4490(), s2.H(var2.method_1444())) == 1 ? 1 : 0;
-         case field_1672 -> GLFW.glfwGetMouseButton(var1.method_22683().method_4490(), s2.I(var2.method_1444())) == 1 ? 1 : 0;
-         default -> 0;
-      });
+      return switch (var2.method_1442()) {
+         case field_1668 -> (GLFW.glfwGetKey(var1.method_22683().method_4490(), s2.H(var2.method_1444())) == 1);
+         case field_1672 -> (GLFW.glfwGetMouseButton(var1.method_22683().method_4490(), s2.I(var2.method_1444())) == 1);
+         default -> false;
+      };
    }
 
    public static class_243 i() {

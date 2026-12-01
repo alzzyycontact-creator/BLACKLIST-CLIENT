@@ -47,7 +47,7 @@ public final class ti {
    public boolean V;
    public double H = 1.0;
    public double P = Double.NaN;
-   public boolean a = (boolean)1;
+   public boolean a = true;
 
    public enum a {
       G,

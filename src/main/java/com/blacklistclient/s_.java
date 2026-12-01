@@ -55,10 +55,10 @@ final class s_ {
       this.a.w("Local config name", this.E, 32, var1 -> this.E = var1);
       this.a.f("Cancel", () -> {
          this.g = null;
-         this.a.JT = (boolean)0;
+         this.a.JT = false;
          this.a.build();
       });
-      this.a.f("Save locally", () -> this.A(false)).v = (boolean)1;
+      this.a.f("Save locally", () -> this.A(false)).v = true;
    }
 
    void t() {
@@ -494,7 +494,7 @@ final class s_ {
             this.a.L.c(this.E, this.g.config(), var1, this.a.P());
             String var2 = this.E;
             this.g = null;
-            this.a.JT = (boolean)0;
+            this.a.JT = false;
             this.q = var2;
             this.a.U("Saved as “" + var2 + "”\nLoad it now and replace your live settings?", "Load", () -> {
                this.a.JK = this.a.L.G(var2) ? "Loaded local profile" : "Load failed. Config remains saved locally.";

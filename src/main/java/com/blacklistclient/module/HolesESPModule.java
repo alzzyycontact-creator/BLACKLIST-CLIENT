@@ -117,7 +117,7 @@ public final class HolesESPModule extends Module {
       this.J.clear();
       this.Q = List.of();
       this.T = this.X = 0;
-      this.a = (boolean)0;
+      this.a = false;
       this.F();
    }
 
@@ -279,7 +279,7 @@ public final class HolesESPModule extends Module {
                      if (this.t.size() < 8192 && this.T + this.t.size() < 65536) {
                         this.t.put(var8, var9);
                      } else if (!this.a) {
-                        this.a = (boolean)1;
+                        this.a = true;
                         q8.G("BaseFinding", "Holes ESP dense-result ceiling reached; nearest retained markers remain visible");
                      }
                   }
@@ -327,7 +327,7 @@ public final class HolesESPModule extends Module {
             this.U.remove(var1);
          }
 
-         return (boolean)var3x;
+         return (var3x != 0);
       });
       class_1923 var8 = mc.field_1724.method_31476();
       int var9 = this.i();

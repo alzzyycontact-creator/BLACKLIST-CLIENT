@@ -34,13 +34,13 @@ public final class b_ {
                this.f = var2.selected();
                this.k = var3;
                this.U = var2.tick();
-               this.v = this.F = (boolean)0;
+               this.v = this.F = false;
                var2.select(this.k);
                var2.holdUse(true);
             }
          } else if (!this.r.manualUse() && this.r.selected() == this.k && this.r.usable(this.k)) {
             if (this.r.usingItem()) {
-               this.v = (boolean)1;
+               this.v = true;
             } else {
                if (this.v || this.r.tick() - this.U >= 8) {
                   this.r();
@@ -73,7 +73,7 @@ public final class b_ {
       int var3 = this.k;
       this.E = null;
       this.r = null;
-      this.v = (boolean)0;
+      this.v = false;
       if (var1 != null) {
          try {
             var1.releaseUse();

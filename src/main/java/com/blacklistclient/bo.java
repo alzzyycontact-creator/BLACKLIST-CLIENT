@@ -20,7 +20,7 @@ final class bo {
    }
 
    void v() {
-      this.r = (boolean)1;
+      this.r = true;
    }
 
    boolean V() {

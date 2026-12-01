@@ -196,7 +196,7 @@ public final class SnowGroundModule extends Module {
                   var15 = 0;
                }
 
-               var10.F(var1, (boolean)var15, qo.K(), this.p.getValue());
+               var10.F(var1, (var15 != 0), qo.K(), this.p.getValue());
             } else {
                this.y.V();
             }

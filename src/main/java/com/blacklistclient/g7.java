@@ -143,7 +143,7 @@ public final class g7 {
                   double var57 = ((var46 != 0 ? 0.95 : 0.85) + this.c.nextDouble() * 0.3) * var17 * var15;
                   double var59 = 0.09 * var15 * this.c.nextDouble();
                   int var61 = this.O++;
-                  this.Z[var61] = (boolean)var46;
+                  this.Z[var61] = (var46 != 0);
                   this.J[var61] = this.v + (var3 - this.v) * var47 + (var32 * var53 + var40 * var55) * var49;
                   this.o[var61] = this.F + (var5 - this.F) * var47 + (var34 * var53 + var42 * var55) * var49;
                   this.H[var61] = this.t + (var7 - this.t) * var47 + (var36 * var53 + var44 * var55) * var49;

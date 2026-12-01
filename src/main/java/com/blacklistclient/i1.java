@@ -13,7 +13,7 @@ public final class i1<T> {
          this.K = var2;
          this.a = var4;
          this.m = (T)var5;
-         this.L = (boolean)0;
+         this.L = false;
       }
    }
 
@@ -37,13 +37,13 @@ public final class i1<T> {
 
    public void a(T var1) {
       if (this.m != null && var1 == this.m) {
-         this.L = (boolean)1;
+         this.L = true;
       }
    }
 
    public void n() {
       this.x = null;
       this.m = null;
-      this.L = (boolean)0;
+      this.L = false;
    }
 }

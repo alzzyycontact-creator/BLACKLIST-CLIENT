@@ -79,7 +79,7 @@ public class h_ extends class_476 {
       }
 
       if (this.m && System.currentTimeMillis() >= this.u) {
-         this.m = (boolean)0;
+         this.m = false;
          this.field_22787.method_1507(new fn(this.z, cz.T().w(this.z), this.Y, this.v));
       } else {
          if (this.field_22787.field_1724 != null) {
@@ -135,7 +135,7 @@ public class h_ extends class_476 {
                      this.Y = var9;
                      this.v = var10;
                      this.u = this.S + 50L;
-                     this.m = (boolean)1;
+                     this.m = true;
                   }
                } else if (var3 == 49 && this.field_22787.field_1724.field_7498.method_34255().method_7960()) {
                   this.J(var3);

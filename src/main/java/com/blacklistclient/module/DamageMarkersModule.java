@@ -194,7 +194,7 @@ public final class DamageMarkersModule extends Module {
                      var15.field_1351,
                      var15.field_1350,
                      var6.method_17682(),
-                     (boolean)var8,
+                     (var8 != 0),
                      var2,
                      this.A.getValue() / 1000.0
                   );

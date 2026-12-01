@@ -137,7 +137,7 @@ public final class w {
          }
       }
 
-      return var5 < 0 ? new w.t(null, (boolean)var4) : new w.t(new w.f(class_1268.field_5808, var5, E((class_1799)var1.get(var5))), false);
+      return var5 < 0 ? new w.t(null, (var4 != 0)) : new w.t(new w.f(class_1268.field_5808, var5, E((class_1799)var1.get(var5))), false);
    }
 
    public static w.t S(class_746 var0, int var1) {
@@ -274,7 +274,7 @@ public final class w {
       this.E = var2.field_1690.field_1903;
       this.E.method_23481(var1);
       this.i = var1;
-      this.u = (boolean)1;
+      this.u = true;
       this.z = var2.field_1724 == null ? Integer.MIN_VALUE : var2.field_1724.field_6012;
    }
 
@@ -283,7 +283,7 @@ public final class w {
          this.E.method_23481(j.W(this.E));
       }
 
-      this.u = (boolean)0;
+      this.u = false;
       this.E = null;
    }
 

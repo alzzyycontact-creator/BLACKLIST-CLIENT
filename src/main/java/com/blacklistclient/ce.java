@@ -27,8 +27,8 @@ public final class ce {
       this.D = ti.d.G;
       this.K = 1.2;
       this.d = 0.12;
-      this.R = (boolean)1;
-      this.L = (boolean)1;
+      this.R = true;
+      this.L = true;
       this.T = ez.a;
       this.m = ez.f;
       q8.G("Trails", "Ribbon engine initialized: 32 sources, 128 points per source");
@@ -63,7 +63,7 @@ public final class ce {
    public void f() {
       this.l.clear();
       this.Q = 0L;
-      this.c = (boolean)0;
+      this.c = false;
    }
 
    public void T(int var1) {
@@ -122,7 +122,7 @@ public final class ce {
    }
 
    public void j(class_243 var1, float var2) {
-      this.c = (boolean)0;
+      this.c = false;
       double var3 = qo.x();
 
       for (ce.m var6 : this.l.values()) {
@@ -176,7 +176,7 @@ public final class ce {
          var6.t.k(var1);
          var6.Q = q(var6.t, var1);
          if (var6.k && var6.Q) {
-            this.c = (boolean)1;
+            this.c = true;
          }
       }
    }

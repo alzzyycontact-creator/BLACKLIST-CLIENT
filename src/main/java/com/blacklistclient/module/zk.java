@@ -239,7 +239,7 @@ public final class zk extends z8 {
          int var12 = var7 == 0 && var6.score() < this.u() ? 0 : 1;
 
          for (long var10 : var5.members()) {
-            this.m(var10, (h5.n)var1.get(var10), (boolean)var12);
+            this.m(var10, (h5.n)var1.get(var10), (var12 != 0));
          }
 
          if (var12 != 0) {

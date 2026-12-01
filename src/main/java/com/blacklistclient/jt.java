@@ -50,7 +50,7 @@ public final class jt implements bq {
          ) {
             if (!this.C) {
                q8.G("WorldLyrics", "Direct Windows media-session reader ready through JNA");
-               this.C = (boolean)1;
+               this.C = true;
             }
 
             try (jt.t var7 = this.c(var6)) {
@@ -249,7 +249,7 @@ public final class jt implements bq {
 
    @Override
    public void close() {
-      this.w = (boolean)1;
+      this.w = true;
    }
 
    private static String y(int var0) {

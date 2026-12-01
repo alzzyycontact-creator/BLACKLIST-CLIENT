@@ -163,7 +163,7 @@ public final class PetsModule extends Module {
       this.z = 1.0;
       this.o = 6.5;
       this.S = 0;
-      this.F = (boolean)0;
+      this.F = false;
       this.C = 0.0;
       this.v.setSeed(1279349328L);
    }

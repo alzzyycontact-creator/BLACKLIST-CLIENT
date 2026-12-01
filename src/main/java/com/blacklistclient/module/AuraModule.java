@@ -326,7 +326,7 @@ public final class AuraModule extends Module {
       this.P.o();
       com.blacklistclient.module.t.g();
       this.M = this.hy = null;
-      c = (boolean)0;
+      c = false;
       this.S = this.w = 0.0F;
       this.p = 0L;
       this.s = Integer.MIN_VALUE;
@@ -346,7 +346,7 @@ public final class AuraModule extends Module {
    @Override
    public void onDisable() {
       this.M = this.hy = null;
-      c = (boolean)0;
+      c = false;
       this.S = this.w = 0.0F;
       this.p = 0L;
       this.s = Integer.MIN_VALUE;
@@ -397,7 +397,7 @@ public final class AuraModule extends Module {
                this.T.getValue(),
                this.x.getValue(),
                this.hX.getValue(),
-               (boolean)var6,
+               (var6 != 0),
                this.j.getValue(),
                this.hC.getValue()
             );
@@ -423,7 +423,7 @@ public final class AuraModule extends Module {
 
             if (this.M == null) {
                this.C();
-               c = (boolean)0;
+               c = false;
                this.V.H(var1);
                this.p = 0L;
                this.M();
@@ -475,7 +475,7 @@ public final class AuraModule extends Module {
                }
 
                int var19 = var64;
-               class_243 var20 = this.e(this.M, (boolean)var19);
+               class_243 var20 = this.e(this.M, (var19 != 0));
                class_243 var21 = RodSwapModule.b(this.M);
                if (var21 != null) {
                   var20 = var21;
@@ -508,7 +508,7 @@ public final class AuraModule extends Module {
                }
 
                byte var23 = var66;
-               boolean var24 = this.K((boolean)var23);
+               boolean var24 = this.K((var23 != 0));
                int var25 = this.U == this.b ? 1 : 0;
                if (this.p > 0L && var19 == 0 && var25 == 0) {
                   long var26 = System.currentTimeMillis() - this.p;
@@ -521,10 +521,10 @@ public final class AuraModule extends Module {
 
                l4 var53 = U(var1);
                boolean var27 = com.blacklistclient.module.f.n(
-                  var1, var12.method_1014(this.M.method_5871()), var53.j, var53.l, this.A.getValue() + 1.0, (boolean)var6
+                  var1, var12.method_1014(this.M.method_5871()), var53.j, var53.l, this.A.getValue() + 1.0, (var6 != 0)
                );
                int var54 = var19 == 0 && var21 == null ? 0 : 1;
-               l4 var29 = this.U.rotate(var10, var22, this.M, (boolean)var54, var27);
+               l4 var29 = this.U.rotate(var10, var22, this.M, (var54 != 0), var27);
                if (var2 && var25 == 0) {
                   this.S += 0.015F;
                   double var56 = this.e.B(this.S, 0.0, 0.0);
@@ -552,14 +552,14 @@ public final class AuraModule extends Module {
 
                this.x(var29);
                if (!var24 && !var3 && (!this.G.getValue() || !this.P.X())) {
-                  boolean var57 = com.blacklistclient.module.f.n(var1, var12.method_1014(this.M.method_5871()), var29.j, var29.l, var13, (boolean)var6);
+                  boolean var57 = com.blacklistclient.module.f.n(var1, var12.method_1014(this.M.method_5871()), var29.j, var29.l, var13, (var6 != 0));
                   l4 var31 = !var2 && !var57 ? var53 : var29;
                   class_1309 var58 = this.M;
                   class_238 var33 = var12;
                   double var59 = var13;
                   byte var36 = 1;
                   if (this.hv.getValue()) {
-                     class_3966 var37 = com.blacklistclient.module.f.h(var1, var31.j, var31.l, var13, (boolean)var6);
+                     class_3966 var37 = com.blacklistclient.module.f.h(var1, var31.j, var31.l, var13, (var6 != 0));
                      var36 = 0;
                      if (var37 != null && var37.method_17782() instanceof class_1309 var38 && this.hF.X(var38, var9)) {
                         double var62 = this.l(var38);
@@ -584,13 +584,13 @@ public final class AuraModule extends Module {
                            var31.j,
                            var31.l,
                            var59,
-                           (boolean)var6,
+                           (var6 != 0),
                            this.n(),
                            this.p(),
                            this.Q.getValue(),
                            this.hj.getValue(),
                            this.hk.getValue() && var6 == 0,
-                           (boolean)var36,
+                           (var36 != 0),
                            this.hL.getValue(),
                            this.N.getValue(),
                            var61,
@@ -627,7 +627,7 @@ public final class AuraModule extends Module {
       }
 
       this.M = this.hy = null;
-      c = (boolean)0;
+      c = false;
       this.V.H(this.getPlayer());
       this.C();
       this.M();
@@ -882,11 +882,11 @@ public final class AuraModule extends Module {
 
       if (mc.field_1690 != null) {
          mc.field_1690.field_1904.method_23481(false);
-         this.hJ = (boolean)1;
+         this.hJ = true;
       }
 
       mc.field_1761.method_2897(mc.field_1724);
-      this.X = (boolean)1;
+      this.X = true;
       return true;
    }
 
@@ -895,12 +895,12 @@ public final class AuraModule extends Module {
          this.E = 1;
       }
 
-      this.X = (boolean)0;
+      this.X = false;
       this.d();
    }
 
    private void C() {
-      this.X = (boolean)0;
+      this.X = false;
       this.E = 0;
       this.d();
    }
@@ -915,10 +915,10 @@ public final class AuraModule extends Module {
             var2 = mc.field_1690.field_1904.method_1434();
          }
 
-         mc.field_1690.field_1904.method_23481((boolean)var2);
-         this.hJ = (boolean)0;
+         mc.field_1690.field_1904.method_23481((var2 != 0));
+         this.hJ = false;
       } else {
-         this.hJ = (boolean)0;
+         this.hJ = false;
       }
    }
 
@@ -1001,7 +1001,7 @@ public final class AuraModule extends Module {
             }
 
             class_10185 var5 = new class_10185(
-               var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162(), var1.comp_3163(), var1.comp_3164(), (boolean)var4
+               var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162(), var1.comp_3163(), var1.comp_3164(), (var4 != 0)
             );
             if (wp.o() == wp.z.L) {
                double var6 = var2.M.method_23317() - var0.method_23317();

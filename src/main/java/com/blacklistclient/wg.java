@@ -38,7 +38,7 @@ public final class wg {
 
          if (var1 != this.Y) {
             this.Y = var1;
-            this.N = (boolean)(this.A > 0 ? 1 : 0);
+            this.N = (this.A > 0);
             if (this.N) {
                this.A--;
             }
@@ -57,7 +57,7 @@ public final class wg {
 
       public void I() {
          this.A = 0;
-         this.N = (boolean)0;
+         this.N = false;
          this.Y = Integer.MIN_VALUE;
       }
    }
@@ -72,24 +72,24 @@ public final class wg {
          this.c = var1;
          this.P = var2;
          this.T = var3;
-         this.V = (boolean)0;
+         this.V = false;
       }
 
       public void D(Object var1, Object var2) {
          if (this.c == var1 && this.P == var2) {
-            this.V = (boolean)1;
+            this.V = true;
          }
       }
 
       public boolean e(Object var1, Object var2) {
          int var3 = this.T && this.V && this.c == var1 && this.P == var2 ? 1 : 0;
          this.Z();
-         return (boolean)var3;
+         return (var3 != 0);
       }
 
       public void Z() {
          this.c = this.P = null;
-         this.T = this.V = (boolean)0;
+         this.T = this.V = false;
       }
    }
 }

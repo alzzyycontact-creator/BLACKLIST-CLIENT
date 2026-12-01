@@ -117,13 +117,13 @@ public final class il {
          u0.i var2 = W().get(B);
          int var3 = var2 != null && !var2.portions().isEmpty() ? var2.portions().getFirst().source() : B;
          if (var3 < 9 && var3 != var1) {
-            k = (boolean)1;
+            k = true;
 
             try {
                var0.field_1724.method_31548().method_61496(var3);
                c = var3;
             } finally {
-               k = (boolean)0;
+               k = false;
             }
          }
 
@@ -238,7 +238,7 @@ public final class il {
                      }
 
                      if (var8 >= 0 && m(var3) >= 0) {
-                        J = (boolean)1;
+                        J = true;
 
                         try {
                            h(m(var3), 0, class_1713.field_7790);
@@ -252,7 +252,7 @@ public final class il {
                               h(m(var3), 0, class_1713.field_7790);
                            }
                         } finally {
-                           J = (boolean)0;
+                           J = false;
                         }
 
                         return;
@@ -283,7 +283,7 @@ public final class il {
                   return true;
                }
 
-               J = (boolean)1;
+               J = true;
 
                try {
                   if (!var5.method_34255().method_7960()) {
@@ -386,7 +386,7 @@ public final class il {
                      return true;
                   }
                } finally {
-                  J = (boolean)0;
+                  J = false;
                }
             } else {
                return false;

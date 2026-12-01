@@ -132,7 +132,7 @@ public final class w9 extends ChannelDuplexHandler {
       if (this.G) {
          var1.flush();
       } else {
-         this.K = (boolean)1;
+         this.K = true;
       }
    }
 
@@ -368,7 +368,7 @@ public final class w9 extends ChannelDuplexHandler {
          this.R.cancel(false);
       }
 
-      this.G = (boolean)1;
+      this.G = true;
       ByteBuf var2 = this.l;
       this.l = Unpooled.EMPTY_BUFFER;
       if (!this.r.trySuccess()) {
@@ -393,7 +393,7 @@ public final class w9 extends ChannelDuplexHandler {
 
    private void R(ChannelHandlerContext var1, Throwable var2) {
       if (!this.G && !this.H) {
-         this.H = (boolean)1;
+         this.H = true;
          if (this.R != null) {
             this.R.cancel(false);
          }

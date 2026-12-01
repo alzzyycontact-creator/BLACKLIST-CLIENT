@@ -20,7 +20,7 @@ public final class e7 {
          g = var1;
          r = var2;
          e = B.field_6012;
-         X = (boolean)0;
+         X = false;
          H = -1;
       }
    }
@@ -34,7 +34,7 @@ public final class e7 {
          return var0.method_36454();
       }
 
-      X = (boolean)1;
+      X = true;
       class_243 var1 = g.method_17784().method_1020(var0.method_33571());
       return (float)Math.toDegrees(Math.atan2(-var1.field_1352, var1.field_1350));
    }
@@ -76,7 +76,7 @@ public final class e7 {
       B = null;
       g = null;
       r = null;
-      X = (boolean)0;
+      X = false;
       H = -1;
    }
 }

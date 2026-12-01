@@ -1,5 +1,20 @@
 # Derleme durumu — 1 Aralık 2026
 
+## Son kaynak onarımı (önceki raporların yerini alır)
+
+1.953 sayısal/karışık boolean cast ifadesi giderildi. `fx.java` içindeki
+çakışan private `X()` metodu `minAlongRow()` olarak ayrıldı; public `X():fx.o`
+arayüzü korundu. Yön hesabındaki boolean/int karşılaştırması düzeltildi.
+`FxSmoke`, her iki eksen ve başlangıç yönünde katmanları, satırları, benzersiz
+gezinme anahtarlarını ve koordinat ayrıştırmayı sınar.
+
+Gerçek Fabric derleme denemesi için `mvn -Pclient-build package` eklendi.
+Bu profil yalnızca sabit bir koruma hatası vermez: Gradle 9.2.1 / Loom 1.15.5
+ile tüm kaynakları derlemeyi ve remap etmeyi dener. Hatalar Maven'e yansır;
+eski recovered JAR çıktı diye kopyalanmaz. Tüm kaynakların onarıldığı veya
+oyunun açıldığı henüz doğrulanmış değildir. Aşağıdaki eski başarısızlıklar
+onarım öncesindeki commit ve kaynak sayılarını anlatır.
+
 ## Güncel Drive içe aktarımı ve bu daldaki GitHub denemesi
 
 `blacklistsrc.zip` içindeki 1.012 Java dosyası alındı; arşiv SHA-256 ve boyut

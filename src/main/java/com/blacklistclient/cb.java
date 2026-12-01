@@ -90,7 +90,7 @@ public final class cb {
       if (var7 == 0 || var8 >= 0 && var8 <= var6) {
          int var10 = var4.has("degrees") && !var4.get("degrees").getAsBoolean() ? 0 : 1;
          int var11 = var4.has("easeBeforeKeyframe") && var4.get("easeBeforeKeyframe").getAsBoolean() ? 1 : 0;
-         cb var12 = new cb(g(var2, "name"), g(var2, "author"), var5, var6, var9, (boolean)var7, var8, (boolean)var11);
+         cb var12 = new cb(g(var2, "name"), g(var2, "author"), var5, var6, var9, (var7 != 0), var8, (var11 != 0));
 
          for (JsonElement var14 : var4.getAsJsonArray("moves")) {
             JsonObject var15 = var14.getAsJsonObject();

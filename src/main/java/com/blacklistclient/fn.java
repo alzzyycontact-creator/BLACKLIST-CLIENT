@@ -136,7 +136,7 @@ public final class fn extends class_476 {
                   cz.T().R(this.K, this.N.E, this.D);
                   cz.T().R(this.K, this.N.S, this.U);
                   yp.K(this.m);
-                  this.V = (boolean)1;
+                  this.V = true;
                }
 
                this.O = var6;

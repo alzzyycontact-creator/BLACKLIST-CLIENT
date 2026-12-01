@@ -183,7 +183,7 @@ public final class ga {
       public void O() {
          this.r = ga.o.a.t;
          this.W = 0;
-         this.X = (boolean)0;
+         this.X = false;
       }
 
       public enum a {

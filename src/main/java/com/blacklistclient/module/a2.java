@@ -265,7 +265,7 @@ public final class a2 {
       private static void H() {
          yb var0 = yb.b();
          if (var0.N) {
-            var0.N = (boolean)0;
+            var0.N = false;
          } else {
             var0.Z();
          }

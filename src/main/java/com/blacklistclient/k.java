@@ -350,27 +350,27 @@ public final class k {
 
       HUDModule var1 = HUDModule.y();
 
-      return (boolean)(switch (var0.s) {
+      return switch (var0.s) {
          case "crosshair" -> CustomCrosshairModule.y();
-         case "notifications" -> 1;
+         case "notifications" -> true;
          case "target" -> {
             TargetHUDModule var4 = BlackListClient.b().G().b(TargetHUDModule.class);
-            yield var4 != null && var4.isOperational() ? 1 : 0;
+            yield (var4 != null && var4.isOperational());
          }
-         case "watermark" -> var1 != null && var1.j() ? 1 : 0;
-         case "info" -> var1 != null && var1.M() ? 1 : 0;
-         case "modules" -> var1 != null && var1.T() ? 1 : 0;
-         case "armor" -> var1 != null && var1.I() ? 1 : 0;
-         case "keybinds" -> var1 != null && var1.S() ? 1 : 0;
-         case "effects" -> var1 != null && var1.b() ? 1 : 0;
-         case "speed" -> var1 != null && var1.x() ? 1 : 0;
-         case "miner", "builder", "pilot", "hunter" -> r(var0.s).P() != null ? 1 : 0;
+         case "watermark" -> (var1 != null && var1.j());
+         case "info" -> (var1 != null && var1.M());
+         case "modules" -> (var1 != null && var1.T());
+         case "armor" -> (var1 != null && var1.I());
+         case "keybinds" -> (var1 != null && var1.S());
+         case "effects" -> (var1 != null && var1.b());
+         case "speed" -> (var1 != null && var1.x());
+         case "miner", "builder", "pilot", "hunter" -> (r(var0.s).P() != null);
          case "staffs" -> StaffListModule.a();
          case "island" -> IslandLyricsModule.t();
-         case "casino" -> com.blacklistclient.module.r.m() != null ? 1 : 0;
-         case "cooldowns", "inventory", "keystrokes" -> var1 != null && var1.u(var0.s) ? 1 : 0;
-         default -> var1 != null && var1.isOperational() ? 1 : 0;
-      });
+         case "casino" -> (com.blacklistclient.module.r.m() != null);
+         case "cooldowns", "inventory", "keystrokes" -> (var1 != null && var1.u(var0.s));
+         default -> (var1 != null && var1.isOperational());
+      };
    }
 
    public static void V() {
@@ -506,7 +506,7 @@ public final class k {
          int var10 = var4.method_22683().method_4502();
          int var11 = !var1 && k() ? 1 : 0;
          if (!var1 && var11 != v) {
-            v = (boolean)var11;
+            v = (var11 != 0);
             q8.v("HUD", var11 != 0 ? "Chat open; enabled overlays without content show samples" : "Chat closed; overlay samples removed");
          }
 
@@ -656,7 +656,7 @@ public final class k {
                                     continue;
                                  }
 
-                                 var93.I(var0, var48, var49, var47.L, (boolean)var51);
+                                 var93.I(var0, var48, var49, var47.L, (var51 != 0));
                                  break;
                               case "keystrokes":
                                  if (var8 == null) {
@@ -686,7 +686,7 @@ public final class k {
 
                                  ur.B(var0, var48, var49, var47.L, var28, var29, var27, var30, var31, var36);
                                  if (var35 != 0) {
-                                    cv.z var92 = ur.Y(var48, var49, var47.L, (boolean)var38, var31);
+                                    cv.z var92 = ur.Y(var48, var49, var47.L, (var38 != 0), var31);
                                     var39 = new cv.z(
                                        var48 + (int)Math.floor((var92.x() - var48) * var47.o()),
                                        var49 + (int)Math.floor((var92.y() - var49) * var47.o()),
@@ -769,7 +769,7 @@ public final class k {
                                           J(var0, var106, var107, var105, 17);
                                        }
 
-                                       ur.p(var0, var98, var62, var104, var107, (boolean)var103);
+                                       ur.p(var0, var98, var62, var104, var107, (var103 != 0));
                                        if (!var1) {
                                           d(
                                              var47,
@@ -801,14 +801,14 @@ public final class k {
                                  w5.w var89 = var47.s.equals("keybinds") ? var76 : (var47.s.equals("casino") ? var78 : var77);
                                  int var94 = var48 + var47.N() / 2 > var9 / 2 ? 1 : 0;
                                  if (var8 != null && var8.K() && !(var4.field_1755 instanceof tk)) {
-                                    for (cv.z var99 : w5.P(var89, var48, var49, (boolean)var94)) {
+                                    for (cv.z var99 : w5.P(var89, var48, var49, (var94 != 0))) {
                                        J(var0, var99.x(), var99.y(), var99.width(), var99.height());
                                     }
                                  }
 
-                                 w5.J(var0, var89, var48, var49, (boolean)var94);
+                                 w5.J(var0, var89, var48, var49, (var94 != 0));
                                  if (!var1) {
-                                    for (cv.z var100 : w5.P(var89, var48, var49, (boolean)var94)) {
+                                    for (cv.z var100 : w5.P(var89, var48, var49, (var94 != 0))) {
                                        d(
                                           var47,
                                           new cv.z(
@@ -1178,7 +1178,7 @@ public final class k {
          int var62 = ei.R(-6645086, var10);
          double var63 = var25;
 
-         for (k.z var38 : z((boolean)var56, (boolean)var58)) {
+         for (k.z var38 : z((var56 != 0), (var58 != 0))) {
             int var39 = (int)Math.round(var63);
             switch (var38) {
                case J:
@@ -1197,7 +1197,7 @@ public final class k {
                   }
 
                   if (var3 instanceof class_742) {
-                     Q(var0, var3, var61 - 79, var39, (boolean)var60, var10);
+                     Q(var0, var3, var61 - 79, var39, (var60 != 0), var10);
                   }
                   break;
                case w:
@@ -1305,7 +1305,7 @@ public final class k {
          }
 
          if (!var1) {
-            this.m = (boolean)(var2 != null ? 1 : 0);
+            this.m = (var2 != null);
          }
 
          if (this.r != null) {

@@ -88,7 +88,7 @@ public final class tk extends t1 {
 
    public static tk W(class_437 var0, String var1, boolean var2) {
       tk var3 = new tk(var0);
-      var3.A = (boolean)1;
+      var3.A = true;
       var3.s = "Configs";
       var3.H = new tf(var3);
       if (var1 != null) {
@@ -101,13 +101,13 @@ public final class tk extends t1 {
 
    public static tk a(class_437 var0) {
       tk var1 = W(var0, null, false);
-      var1.Q = (boolean)1;
+      var1.Q = true;
       return var1;
    }
 
    public static tk Q(class_437 var0, String var1) {
       tk var2 = new tk(var0);
-      var2.A = (boolean)1;
+      var2.A = true;
       var2.s = "Settings";
       var2.j.C(var1);
       return var2;
@@ -135,7 +135,7 @@ public final class tk extends t1 {
 
          this.T.y();
          c_.b(c_.d.Y);
-         this.D = (boolean)1;
+         this.D = true;
          this.d.a(0.0, this.v());
          if (!WorldMenuModule.G(this)) {
             this.V = this.field_22787.field_1687;
@@ -250,7 +250,7 @@ public final class tk extends t1 {
             this.e = yc.w(this.b);
          }
 
-         this.A = (boolean)1;
+         this.A = true;
       }
 
       if (!yc.A().contains(this.e)) {
@@ -264,15 +264,15 @@ public final class tk extends t1 {
       this.U = this.s.equals("Modules")
          ? bu.calculateModules(this.w.width(), this.w.height(), this.b == null ? 0.0 : 1.0)
          : bu.calculate(this.w.width(), this.w.height());
-      this.D = (boolean)0;
+      this.D = false;
       this.d.w(this.p == null ? 0.0 : 1.0);
       this.d.a(1.0, this.v());
       if (!this.g) {
-         this.g = (boolean)1;
+         this.g = true;
          c_.b(c_.d.R);
       }
 
-      this.l = (boolean)0;
+      this.l = false;
       this.F.w(this.b == null ? 0.0 : 1.0);
       this.v.w(this.c);
       this.d();
@@ -316,7 +316,7 @@ public final class tk extends t1 {
       }
 
       if (this.Q && this.S3 == this.H) {
-         this.Q = (boolean)0;
+         this.Q = false;
          this.H.b("Discover");
       }
    }
@@ -328,7 +328,7 @@ public final class tk extends t1 {
 
       if (this.l) {
          this.b = null;
-         this.l = (boolean)0;
+         this.l = false;
          this.F.w(0.0);
       }
 
@@ -368,7 +368,7 @@ public final class tk extends t1 {
    void H() {
       if (this.b != null && !this.l) {
          c_.b(c_.d.g);
-         this.l = (boolean)1;
+         this.l = true;
          this.T.y();
          this.F.a(0.0, 270);
       }
@@ -377,7 +377,7 @@ public final class tk extends t1 {
    private void w() {
       if (this.l && this.F.u() == 0.0) {
          this.b = null;
-         this.l = (boolean)0;
+         this.l = false;
          this.T.suspend();
       }
    }
@@ -391,8 +391,8 @@ public final class tk extends t1 {
          this.Y.d(220);
          y0 var2x = BlackListClient.b().e().F();
          if (var2x.I != (var1 == yc.e ? 1 : 0)) {
-            var2x.I = (boolean)(var1 == yc.e ? 1 : 0);
-            this.S5 = (boolean)1;
+            var2x.I = (var1 == yc.e);
+            this.S5 = true;
             this.g();
          }
 
@@ -400,7 +400,7 @@ public final class tk extends t1 {
          this.c = 0;
          this.v.w(0.0);
          this.b = null;
-         this.l = (boolean)0;
+         this.l = false;
          this.I = "";
          this.N("Modules");
       });
@@ -422,8 +422,8 @@ public final class tk extends t1 {
          ls var4 = new ls(var3.t, () -> this.B(var3));
          var4.X = null;
          var4.n = var3.W;
-         var4.S = (boolean)1;
-         var4.t = (boolean)1;
+         var4.S = true;
+         var4.t = true;
          this.u.add(var4);
          this.K.add(var4);
       }
@@ -438,8 +438,8 @@ public final class tk extends t1 {
          });
          var6.X = null;
          var6.n = var5.equals("Editor") ? "panels-top-left" : (var5.equals("Configs") ? "folder" : "settings");
-         var6.S = (boolean)1;
-         var6.t = (boolean)1;
+         var6.S = true;
+         var6.t = true;
          this.u.add(var6);
          this.K.add(var6);
       }
@@ -450,10 +450,10 @@ public final class tk extends t1 {
       });
       this.K.add(this.B);
       this.q = new ls("Israel mode", this::Z);
-      this.q.S = (boolean)1;
+      this.q.S = true;
       this.K.add(this.q);
       this.k = new ls("BlackList Preset", this::c);
-      this.k.S = (boolean)1;
+      this.k.S = true;
       this.K.add(this.k);
       this.W = new lo("Search modules...", var1x -> {
          this.I = var1x;
@@ -467,14 +467,14 @@ public final class tk extends t1 {
       this.K.add(this.W);
       this.z = new ls("", this::H);
       this.z.n = "x";
-      this.z.S = (boolean)1;
+      this.z.S = true;
       this.K.add(this.z);
       this.z.X = null;
       this.K();
    }
 
    private void K() {
-      this.R = (boolean)0;
+      this.R = false;
       int var1 = -1;
       int var2 = this.G != null && this.G.q ? 1 : 0;
       byte var3 = 0;
@@ -513,7 +513,7 @@ public final class tk extends t1 {
                c_.b(c_.d.D);
             }
 
-            this.l = (boolean)0;
+            this.l = false;
             this.b = var8;
             if (var2x != 0) {
                this.T.J(this, this.U.moduleInspector(this.i));
@@ -527,7 +527,7 @@ public final class tk extends t1 {
             this.M();
          });
          var11.X = null;
-         var11.j = var11.i = (boolean)1;
+         var11.j = var11.i = true;
          var11.Y = () -> {
             var8.toggle();
             c_.b(var8.isEnabled() ? c_.d.d : c_.d.n);
@@ -541,9 +541,9 @@ public final class tk extends t1 {
 
          li var12 = new li(() -> var13.H(var8.getName()), () -> {
             var13.p(var8.getName(), !var13.H(var8.getName()));
-            this.S5 = (boolean)1;
+            this.S5 = true;
             this.g();
-            this.R = (boolean)1;
+            this.R = true;
             this.a = System.nanoTime() + 160000000L;
          });
          this.M.put(var11, var12);
@@ -563,17 +563,17 @@ public final class tk extends t1 {
          }
 
          this.G = var3 != 0 ? this.M.get(var14) : var14;
-         this.G.M = this.G.q = (boolean)1;
+         this.G.M = this.G.q = true;
          this.focusChanged(this.G);
       } else if (var1 >= 0 && var2 != 0) {
          this.G = this.W;
-         this.G.M = this.G.q = (boolean)1;
+         this.G.M = this.G.q = true;
       }
    }
 
    private boolean g() {
       BlackListClient.b().e().g();
-      this.S5 = (boolean)0;
+      this.S5 = false;
       return true;
    }
 
@@ -715,7 +715,7 @@ public final class tk extends t1 {
       var5 = this.U.bodyTop() - (int)Math.round(this.v.a(this.c, 150));
 
       for (ls var20 : this.n) {
-         var20.I = (boolean)(this.s.equals("Modules") && !this.J() ? 1 : 0);
+         var20.I = (this.s.equals("Modules") && !this.J());
          var20.g += var5;
          var20.w = 34;
          this.M.get(var20).V(var20);
@@ -726,7 +726,7 @@ public final class tk extends t1 {
          }
       }
 
-      this.z.I = (boolean)(this.s.equals("Modules") && this.b != null ? 1 : 0);
+      this.z.I = (this.s.equals("Modules") && this.b != null);
       bu var19 = this.U.moduleInspector(this.i);
       this.z.bounds(var19.right() - 30, var19.bodyTop() + 1, 22);
       this.z.w = 22;
@@ -798,7 +798,7 @@ public final class tk extends t1 {
 
                for (ls var127 : this.n) {
                   Module var18 = this.Z.get(var127);
-                  var127.o = (boolean)(var18 == this.b ? 1 : 0);
+                  var127.o = (var18 == this.b);
                   var127.W = var18.isEnabled();
                   var127.T = this.I.isBlank() ? var18.getDescription() : yc.w(var18).t + " · " + var18.getDescription();
                   if (var127.g + var127.w > this.U.bodyTop() && var127.g < this.U.bottom()) {
@@ -1100,7 +1100,7 @@ public final class tk extends t1 {
          int var5 = var2.g - this.U.navigationTop() + this.S;
          if (!this.C) {
             this.X.w(var5);
-            this.C = (boolean)1;
+            this.C = true;
          }
 
          this.X.a(var5, 200);
@@ -1136,7 +1136,7 @@ public final class tk extends t1 {
          return true;
       }
 
-      this.h = (boolean)1;
+      this.h = true;
       var1 = this.w(var1);
       this.M();
       t6 var3 = this.z();
@@ -1327,7 +1327,7 @@ public final class tk extends t1 {
          lc var7 = (lc)var3.get(Math.floorMod(var6 + var5, var3.size()));
          if (this.K.contains(var7)) {
             this.G = var7;
-            var7.M = var7.q = (boolean)1;
+            var7.M = var7.q = true;
             this.focusChanged(var7);
          } else {
             var2.H(var7);
@@ -1364,7 +1364,7 @@ public final class tk extends t1 {
 
    @Override
    public boolean method_25406(class_11909 var1) {
-      this.h = (boolean)0;
+      this.h = false;
       var1 = this.w(var1);
       if (this.z() != null) {
          this.z().method_25406(var1);
@@ -1376,7 +1376,7 @@ public final class tk extends t1 {
    public void method_25393() {
       this.w();
       if (this.R && System.nanoTime() >= this.a) {
-         this.R = (boolean)0;
+         this.R = false;
          this.K();
       }
 

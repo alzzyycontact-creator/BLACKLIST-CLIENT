@@ -10,6 +10,6 @@ public final class cu {
       this.J = var1;
       this.m = var2;
       this.A = var3;
-      return (boolean)var4;
+      return (var4 != 0);
    }
 }

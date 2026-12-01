@@ -335,7 +335,7 @@ public final class OrderDropperModule extends Module {
       this.W9.clear();
       this.Wi.clear();
       this.W8.clear();
-      this.Ww = (boolean)0;
+      this.Ww = false;
    }
 
    public void r() {
@@ -367,7 +367,7 @@ public final class OrderDropperModule extends Module {
             : 0;
          if (var2 == 0) {
             this.i();
-            this.Ww = (boolean)0;
+            this.Ww = false;
          }
 
          this.m4 = var1;
@@ -395,14 +395,14 @@ public final class OrderDropperModule extends Module {
 
             this.I = this.p();
             if (var2 != 0 && this.Wr) {
-               this.WJ = (boolean)0;
-               this.Wr = (boolean)0;
+               this.WJ = false;
+               this.Wr = false;
             }
 
             this.Ww = this.V();
             this.Wi.clear();
             this.n();
-            this.WH = (boolean)(this.V() && this.J().stream().anyMatch(var1x -> !this.Wm.containsKey(var1x) && !this.Wi.contains(var1x)) ? 1 : 0);
+            this.WH = (this.V() && this.J().stream().anyMatch(var1x -> !this.Wm.containsKey(var1x) && !this.Wi.contains(var1x)));
             if (this.WH) {
                this.F();
             } else if (var2 != 0 && this.E()) {
@@ -438,10 +438,10 @@ public final class OrderDropperModule extends Module {
 
       this.M();
       this.e = null;
-      this.W2 = this.mF = this.j = (boolean)0;
+      this.W2 = this.mF = this.j = false;
       this.y = null;
       this.WG = 0;
-      this.H = this.WA = (boolean)0;
+      this.H = this.WA = false;
       this.WV = this.mQ = this.Z = this.i = this.Wg = 0;
       this.Wa = null;
       this.Wh = null;
@@ -456,16 +456,16 @@ public final class OrderDropperModule extends Module {
       this.W6 = "Idle";
       this.Wo.clear();
       this.WR.clear();
-      this.WJ = this.X = this.H = this.WA = (boolean)0;
+      this.WJ = this.X = this.H = this.WA = false;
       this.WV = this.x = this.WG = this.K = this.mQ = this.Z = this.i = this.Wg = this.WZ = 0;
       this.y = null;
       this.z = 0;
       this.Wa = null;
       this.Wn = "";
       this.Q = this.W7 = this.p = this.mm = 0;
-      this.W2 = this.mF = this.j = (boolean)0;
+      this.W2 = this.mF = this.j = false;
       this.q = this.WL = this.W1 = this.WY = 0;
-      this.WH = this.c = this.Wt = this.Wr = (boolean)0;
+      this.WH = this.c = this.Wt = this.Wr = false;
       this.Wh = null;
       this.J = this.N = this.P = this.mk = this.WF = this.r = 0;
       this.o.clear();
@@ -474,7 +474,7 @@ public final class OrderDropperModule extends Module {
 
    @Override
    public void onTick() {
-      this.W2 = this.mF = this.j = (boolean)0;
+      this.W2 = this.mF = this.j = false;
       if (this.e != null && this.isInGame() && mc.field_1724.field_3944 != null) {
          if (mc.field_1724 == this.n && mc.field_1687 == this.l && mc.field_1724.field_3944 == this.mq) {
             this.u();
@@ -576,7 +576,7 @@ public final class OrderDropperModule extends Module {
                return;
             }
 
-            this.WA = (boolean)0;
+            this.WA = false;
          }
 
          if (var1 == null) {
@@ -787,7 +787,7 @@ public final class OrderDropperModule extends Module {
          }
       }
 
-      this.WJ = (boolean)1;
+      this.WJ = true;
       this.j(this.Wo.isEmpty() ? "You have no " + this.m4 + " orders with items to collect." : "All " + this.m4 + " orders are empty.");
       q8.G("OrderDropper", "Orders finished; emptied={} pages={} taken={}", this.Wo.size(), this.q, this.WL);
       this.I();
@@ -818,14 +818,14 @@ public final class OrderDropperModule extends Module {
             } else if (this.V() && var2 + this.u() > this.x()) {
                this.j("The selected shulkers have room for " + this.x() + " stacks; this page has " + var2 + ". Select more shulkers to continue.");
                q8.G("OrderDropper", "Not dropping: page={} carrying={} room={}", var2, this.u(), this.x());
-               this.WJ = (boolean)1;
-               this.Wr = (boolean)1;
+               this.WJ = true;
+               this.Wr = true;
                this.I();
             } else {
                this.W6 = "Dropping page " + (this.q + 1);
                this.Q(var1, gz.w.A, OrderDropperModule.e.D);
                this.q++;
-               this.X = (boolean)1;
+               this.X = true;
                q8.v("OrderDropper", "Dropped page {} ({} stacks)", this.q, var2);
             }
          } else if (this.q() != 0) {
@@ -909,7 +909,7 @@ public final class OrderDropperModule extends Module {
    }
 
    private void I() {
-      this.WA = (boolean)1;
+      this.WA = true;
       this.WV = 0;
       this.y = null;
       this.mQ = 0;
@@ -963,7 +963,7 @@ public final class OrderDropperModule extends Module {
    }
 
    private void d() {
-      this.X = (boolean)0;
+      this.X = false;
       this.w(OrderDropperModule.p.A);
    }
 
@@ -993,14 +993,14 @@ public final class OrderDropperModule extends Module {
 
       if (this.Wa == null) {
          if (this.WH) {
-            this.WH = (boolean)0;
+            this.WH = false;
             this.w(OrderDropperModule.p.s);
          } else {
-            this.Wr = (boolean)1;
+            this.Wr = true;
             if (this.S(this.WS) > 0.4) {
                this.w(OrderDropperModule.p.s);
                this.j("No usable shulkers remain; walking back.");
-               this.WJ = (boolean)1;
+               this.WJ = true;
             } else {
                this.y("No usable shulkers remain. Select more or rescan, then enable again.");
             }
@@ -1010,7 +1010,7 @@ public final class OrderDropperModule extends Module {
             this.WY++;
          }
 
-         this.c = this.Wt = (boolean)0;
+         this.c = this.Wt = false;
          this.P = this.mk = this.WF = this.r = 0;
          this.Wh = null;
          this.o.clear();
@@ -1030,7 +1030,7 @@ public final class OrderDropperModule extends Module {
          this.W6 = this.WH ? "Walking to scan shulker" : "Walking to shulker";
          if (this.z() && this.N(mc.field_1724.method_33571()) != null) {
             this.W7 = this.mm = 0;
-            this.H = (boolean)0;
+            this.H = false;
             this.w(OrderDropperModule.p.Q);
          } else {
             if (this.Wh != null && this.S(this.Wh) < 0.15 && Math.abs(mc.field_1724.method_23318() - this.Wh.field_1351) < 0.35) {
@@ -1066,7 +1066,7 @@ public final class OrderDropperModule extends Module {
       if (!this.l(this.Wa)) {
          this.Q("is missing or unloaded");
       } else if (mc.field_1755 instanceof class_495 var1 && mc.field_1724.field_7512 instanceof class_1733 var2 && var1.method_17577() == var2) {
-         this.H = (boolean)0;
+         this.H = false;
          this.WG = this.G();
          this.w(OrderDropperModule.p.k);
       } else if (!this.z() && !this.H) {
@@ -1081,7 +1081,7 @@ public final class OrderDropperModule extends Module {
                return;
             }
 
-            this.H = (boolean)0;
+            this.H = false;
             if (++this.mm >= 3) {
                this.Q("did not open");
                return;
@@ -1111,7 +1111,7 @@ public final class OrderDropperModule extends Module {
                         }
                      }, () -> mc.field_1755 == null);
                      if (var5) {
-                        this.H = (boolean)1;
+                        this.H = true;
                         this.p = 0;
                      }
                   }
@@ -1143,7 +1143,7 @@ public final class OrderDropperModule extends Module {
                   this.J = var7;
                   this.N = var4;
                   this.I(var2);
-                  this.c = (boolean)0;
+                  this.c = false;
                   this.mk = 0;
                   if (var5 > 0) {
                      this.WF = 0;
@@ -1156,7 +1156,7 @@ public final class OrderDropperModule extends Module {
                if (!this.Wt) {
                   this.J = this.F(var2);
                   this.N = this.h(var2);
-                  this.Wt = (boolean)1;
+                  this.Wt = true;
                }
 
                if (this.mk >= 36) {
@@ -1211,8 +1211,8 @@ public final class OrderDropperModule extends Module {
    }
 
    private void c() {
-      this.c = (boolean)1;
-      this.H = (boolean)0;
+      this.c = true;
+      this.H = false;
       this.W7 = this.mm = 0;
       mc.field_1724.method_7346();
       this.w(OrderDropperModule.p.Q);
@@ -1298,7 +1298,7 @@ public final class OrderDropperModule extends Module {
             "Done: " + this.q + " pages dropped, " + this.WL + " stacks taken" + (this.V() ? ", " + this.W1 + " stacks stored in " + this.WY + " trips." : ".")
          );
          q8.G("OrderDropper", "Finished pages={} taken={} stored={} trips={}", this.q, this.WL, this.W1, this.WY);
-         this.Ww = (boolean)0;
+         this.Ww = false;
          this.disable();
       } else {
          t9.O(this, t9.v.G, this.Wv, this.f, 0.5);
@@ -1319,9 +1319,9 @@ public final class OrderDropperModule extends Module {
          class_243 var6 = var1.method_1020(mc.field_1724.method_73189());
          float var7 = (float)Math.toDegrees(Math.atan2(var6.field_1350, var6.field_1352)) - 90.0F;
          t9.O(this, t9.v.G, var7, 25.0F, 0.35);
-         this.W2 = (boolean)(Math.abs(class_3532.method_15393(mc.field_1724.method_36454() - var7)) < 35.0F ? 1 : 0);
-         this.mF = (boolean)(this.W2 && mc.field_1724.field_5976 && mc.field_1724.method_24828() ? 1 : 0);
-         this.j = (boolean)(var2 > 0.0 && var4 < 1.0 ? 1 : 0);
+         this.W2 = (Math.abs(class_3532.method_15393(mc.field_1724.method_36454() - var7)) < 35.0F);
+         this.mF = (this.W2 && mc.field_1724.field_5976 && mc.field_1724.method_24828());
+         this.j = (var2 > 0.0 && var4 < 1.0);
       }
    }
 
@@ -1357,7 +1357,7 @@ public final class OrderDropperModule extends Module {
       class_310 var1 = getMc();
       if (var1 != null && var1.method_22683() != null) {
          if (this.WE != null && var1.field_1687 != this.WE && !this.isRuntimeActive()) {
-            this.h = (boolean)0;
+            this.h = false;
             this.b = null;
             this.Z();
             this.A.clear();
@@ -1368,7 +1368,7 @@ public final class OrderDropperModule extends Module {
 
          if (this.h) {
             if (!this.isInGame() || var1.field_1687 != this.WE) {
-               this.h = (boolean)0;
+               this.h = false;
                this.b = null;
             } else if (!this.isRuntimeActive() && var1.field_1755 == null) {
                if (System.nanoTime() - this.Wu > 2000000000L) {
@@ -1393,9 +1393,9 @@ public final class OrderDropperModule extends Module {
 
    private void g() {
       this.L();
-      this.h = (boolean)1;
+      this.h = true;
       this.W4 = this.mP = this.b = null;
-      this.Wc = this.WT = this.m = this.WQ = this.E = (boolean)0;
+      this.Wc = this.WT = this.m = this.WQ = this.E = false;
       if (mc.field_1761 != null) {
          mc.field_1761.method_2925();
       }
@@ -1405,9 +1405,9 @@ public final class OrderDropperModule extends Module {
    }
 
    private void G() {
-      this.h = (boolean)0;
+      this.h = false;
       this.b = this.mP = null;
-      this.m = this.WQ = this.E = (boolean)0;
+      this.m = this.WQ = this.E = false;
       this.l("Shulker selection saved. " + this.A.size() + " selected.");
       q8.G("OrderDropper", "Selection finished with {} shulkers", this.A.size());
    }
@@ -1430,7 +1430,7 @@ public final class OrderDropperModule extends Module {
    private void z() {
       if (!this.isInGame()) {
          this.b = null;
-         this.We = (boolean)0;
+         this.We = false;
       } else {
          this.e();
          int var1 = this.We && !this.F ? 1 : 0;
@@ -1445,29 +1445,29 @@ public final class OrderDropperModule extends Module {
                boolean var7 = com.blacklistclient.j.W(mc.field_1690.field_1904);
                boolean var4 = com.blacklistclient.j.W(mc.field_1690.field_1886);
                if (!var7) {
-                  this.Wc = (boolean)1;
+                  this.Wc = true;
                }
 
                if (!var4) {
-                  this.WT = (boolean)1;
+                  this.WT = true;
                }
 
                int var5 = var7 && this.Wc ? 1 : 0;
                int var6 = var4 && this.WT && var5 == 0 ? 1 : 0;
                if ((var5 == 0 || this.m) && (var6 == 0 || this.WQ)) {
                   if ((var5 != 0 || var6 != 0) && !this.E && this.b != null && !this.b.equals(this.mP)) {
-                     if (this.P(this.b, (boolean)var5)) {
-                        this.H((boolean)var5, 1);
+                     if (this.P(this.b, (var5 != 0))) {
+                        this.H((var5 != 0), 1);
                      }
 
                      this.mP = this.W4 = this.b;
                   }
                } else {
-                  this.k((boolean)var5);
+                  this.k((var5 != 0));
                }
 
-               this.m = (boolean)var5;
-               this.WQ = (boolean)var6;
+               this.m = (var5 != 0);
+               this.WQ = (var6 != 0);
             }
          } else {
             this.b = null;
@@ -1501,7 +1501,7 @@ public final class OrderDropperModule extends Module {
          }
       }
 
-      this.We = (boolean)var2;
+      this.We = (var2 != 0);
    }
 
    private void A(class_2338 var1) {
@@ -1520,12 +1520,12 @@ public final class OrderDropperModule extends Module {
 
    private void k(boolean var1) {
       this.mP = null;
-      this.E = (boolean)0;
+      this.E = false;
       if (this.b == null) {
          this.l("Look at a placed shulker box.");
       } else {
          if (com.blacklistclient.j.W(mc.field_1690.field_1832) && this.W4 != null && !this.W4.equals(this.b)) {
-            this.E = (boolean)1;
+            this.E = true;
             List var2 = gz.J(R(this.W4), R(this.b));
             if (var2.isEmpty()) {
                this.l("That area is too large. Keep each side within 32 blocks.");
@@ -2105,11 +2105,11 @@ public final class OrderDropperModule extends Module {
       } else {
          if (!this.Ws) {
             this.d = mc.field_1690.field_1837;
-            this.Ws = (boolean)1;
+            this.Ws = true;
             q8.G("OrderDropper", "AFK mouse released; pause on focus loss temporarily disabled");
          }
 
-         mc.field_1690.field_1837 = (boolean)0;
+         mc.field_1690.field_1837 = false;
          if (mc.field_1729.method_1613()) {
             mc.field_1729.method_1610();
          }
@@ -2119,7 +2119,7 @@ public final class OrderDropperModule extends Module {
    private void M() {
       if (this.Ws) {
          mc.field_1690.field_1837 = this.d;
-         this.Ws = (boolean)0;
+         this.Ws = false;
          q8.G("OrderDropper", "AFK ended; pause on focus loss restored");
       }
    }

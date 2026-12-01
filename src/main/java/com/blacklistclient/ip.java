@@ -17,7 +17,7 @@ public record ip(class_238 bounds, List<ip.o> edges, List<class_238> boxes) {
          var0.method_1104(
             (var3x, var5, var7, var9, var11, var13) -> {
                if (var2.size() >= 128) {
-                  var3[0] = (boolean)1;
+                  var3[0] = true;
                } else {
                   var2.add(
                      new ip.o(
@@ -36,7 +36,7 @@ public record ip(class_238 bounds, List<ip.o> edges, List<class_238> boxes) {
          var0.method_1089(
             (var3x, var5, var7, var9, var11, var13) -> {
                if (var4.size() >= 32) {
-                  var3[0] = (boolean)1;
+                  var3[0] = true;
                } else {
                   var4.add(
                      new class_238(

@@ -66,8 +66,8 @@ public class SpeedModule extends Module {
       this.Z = 0.0;
       this.M = "";
       this.H = 0;
-      this.n = (boolean)0;
-      this.R = (boolean)0;
+      this.n = false;
+      this.R = false;
    }
 
    public static void c(class_746 var0) {
@@ -123,7 +123,7 @@ public class SpeedModule extends Module {
 
                int var25;
                label120: {
-                  this.n = (boolean)var4;
+                  this.n = (var4 != 0);
                   if (this.g.getValue()) {
                      var25 = this.H;
                      byte var17 = 1;
@@ -138,7 +138,7 @@ public class SpeedModule extends Module {
                   var25 = 0;
                }
 
-               this.R = (boolean)var25;
+               this.R = (var25 != 0);
                boolean var21 = false;
                int var20 = this.H;
                if ((Integer.signum(var20) >>> 31 ^ 1) == 0) {

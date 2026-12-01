@@ -194,7 +194,7 @@ public final class fq {
          }
       }
 
-      return (boolean)var2;
+      return (var2 != 0);
    }
 
    public enum g {

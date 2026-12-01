@@ -98,3 +98,37 @@ denemesini Maven üzerinden yapar; kaynak hatası varsa başarısız olur. Paket
 koruması testlere izin vermek için `prepare-package` aşamasındadır.
 `mvn compile` bu `pom` projesinde Java derlemez; `mvn test` yeşil olsa dahi
 Fabric istemcisi derlenmiş sayılmaz.
+
+## Kaynak onarımından sonraki gerçek derleme komutu
+
+JDK 21 ve **Gradle 9.2.1** kurulu olmalıdır. Maven ana giriş noktasıdır;
+Fabric işlemlerini **Fabric Loom 1.15.5** yürütür:
+
+```sh
+# fx.java ve bağımsız davranış testleri
+mvn --batch-mode -Pcompile-probe test
+
+# TÜM kaynaklar için gerçek Fabric derleme/remap DENEMESİ
+mvn --batch-mode -Pclient-build package
+```
+
+`client-build` profili hazır-olma koruması yerine gerçek Gradle/Loom derlemesini
+çalıştırır. Derleyici hatası Maven'i de başarısız yapar. Komutun eklenmesi tüm
+kaynakların derlendiği anlamına gelmez. Profilsiz `mvn package` hâlâ doğrulanmamış
+JAR üretimini reddeder.
+
+- Hedefler: Minecraft 1.21.11, Loader 0.19.5, Fabric API 0.141.6+1.21.11.
+- `tools/build_client.py`, aynı 1.21.11 intermediary eşlemesinden named sütunu
+  üretir; kaynakta kullanılan `class_...` / `method_...` adları korunur.
+- Geliştirme access widener'ı `target/fabric-inputs/` altında hazırlanır; kaynak
+  AW değiştirilmez. Loom başarılı olursa çıktı AW tekrar intermediary olur.
+- Kayıtlar: `target/diagnostics/fabric-build.log`, `fabric-build.json`,
+  `maven-package.log`. Başarılı çıktı yolu:
+  `target/fabric/libs/BlackListClient-1.21.11-2.3.1.jar`.
+- Kök recovered JAR ne classpath'e alınır ne çıktı diye kopyalanır.
+- Tam derleme başarılı olsa bile oyun açılışı ayrıca test edilmelidir.
+
+Önceki run bağlantıları eski girdinin sonuçlarıdır. Son kaynak onarımında
+1.953 boolean cast ifadesi giderildi; `fx` için eksen/yön/katman ve sıralama
+testleri eklendi. Diğer sınıflardaki çakışmaların tamamının çözüldüğü henüz
+iddia edilmiyor.

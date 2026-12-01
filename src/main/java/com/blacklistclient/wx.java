@@ -29,7 +29,7 @@ public final class wx {
 
    public wx() {
       this.e.l = 1536;
-      this.I.V = (boolean)1;
+      this.I.V = true;
       this.m.f = 1536;
       this.m.t = 4;
       this.m.R = this.m.j = this.m.d = 0.0;
@@ -50,7 +50,7 @@ public final class wx {
       Arrays.fill(this.r, 0);
       Arrays.fill(this.Q, null);
       this.b = 0;
-      this.n = (boolean)0;
+      this.n = false;
       this.O = 0.0;
       this.K = 0;
       this.W = null;
@@ -189,7 +189,7 @@ public final class wx {
       this.e.c(var1, var2, var3);
       this.I.j(var1, var2);
       this.b = 0;
-      this.n = (boolean)0;
+      this.n = false;
       if (this.C != null) {
          double var4 = this.C.radius * 2.0 + this.C.height + 8.0;
 
@@ -219,7 +219,7 @@ public final class wx {
             }
          }
 
-         this.n = (boolean)(this.b > 0 && this.C.bloom ? 1 : 0);
+         this.n = (this.b > 0 && this.C.bloom);
       }
    }
 

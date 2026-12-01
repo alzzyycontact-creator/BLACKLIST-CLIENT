@@ -18,13 +18,13 @@ public final class ew {
 
    public void g(long var1) {
       this.l();
-      this.b = (boolean)1;
+      this.b = true;
       this.x = var1 + 250000000L;
    }
 
    public boolean S(long var1) {
       if (this.b && var1 - this.x >= 0L) {
-         this.b = (boolean)0;
+         this.b = false;
       }
 
       return !this.b;
@@ -88,7 +88,7 @@ public final class ew {
 
    public void l() {
       this.U = ew.h.u;
-      this.b = (boolean)0;
+      this.b = false;
       this.R = 0;
    }
 
@@ -102,16 +102,16 @@ public final class ew {
 
       public void S(long var1, long var3) {
          this.h = var1 + var3;
-         this.r = (boolean)1;
+         this.r = true;
       }
 
       public void n(long var1, long var3) {
          this.h = var1 + var3;
-         this.r = (boolean)1;
+         this.r = true;
       }
 
       public void n() {
-         this.r = (boolean)0;
+         this.r = false;
       }
    }
 

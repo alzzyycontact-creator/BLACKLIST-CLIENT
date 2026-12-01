@@ -177,7 +177,7 @@ public final class LungeSwapModule extends Module {
       if (I != null && I.isEnabled()) {
          LungeSwapModule var1 = I;
          if (var1 != null && var1.isRuntimeActive() && s5.A(var0) && var0 == var1.v.getValue()) {
-            var1.N = (boolean)1;
+            var1.N = true;
          }
       }
    }
@@ -250,7 +250,7 @@ public final class LungeSwapModule extends Module {
    @Override
    public void onTick() {
       boolean var1 = this.N;
-      this.N = (boolean)0;
+      this.N = false;
       if (--this.g <= 0) {
          this.g = 20;
          this.q();
@@ -604,7 +604,7 @@ public final class LungeSwapModule extends Module {
             this.s = "Charging spear " + th.L(this.i);
             q8.G("LungeSwap", "Selected spear slot {}; the server restarts its charge, so the jab waits {} ticks", this.D + 1, this.i);
          } else {
-            this.E = (boolean)(var3 && !class_1799.method_7984(var2.method_6047(), var2.method_31548().method_5438(this.D)) ? 1 : 0);
+            this.E = (var3 && !class_1799.method_7984(var2.method_6047(), var2.method_31548().method_5438(this.D)));
             var2.method_31548().method_61496(this.D);
             this.p(var3);
          }
@@ -662,7 +662,7 @@ public final class LungeSwapModule extends Module {
          this.T = 12;
          this.d = 0.0;
          this.z = var2.method_73189();
-         this.S = (boolean)(var4 != 0 && this.E ? 1 : 0);
+         this.S = (var4 != 0 && this.E);
       } else {
          this.s = "Spear not enabled here";
       }
@@ -719,12 +719,12 @@ public final class LungeSwapModule extends Module {
 
    private void o() {
       this.P = LungeSwapModule.h.e;
-      this.E = (boolean)0;
+      this.E = false;
       this.y = this.D = -1;
       this.l = this.r = 0;
       this.b = this.O = this.K = this.i = 0;
       this.m = -1;
-      this.N = (boolean)0;
+      this.N = false;
       this.Q = "";
    }
 

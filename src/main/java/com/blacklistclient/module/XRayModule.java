@@ -36,7 +36,7 @@ public class XRayModule extends Module {
    private static final Map<class_2248, String> O = new LinkedHashMap<>();
    private static final String s = "Base Blocks";
    private static final int f = 32;
-   private static volatile boolean h = (boolean)0;
+   private static volatile boolean h = false;
    private static volatile String p = "Both";
    private static volatile Set<class_2248> w = Set.of();
    private static volatile boolean G;
@@ -101,7 +101,7 @@ public class XRayModule extends Module {
    public void onEnable() {
       p = this.e.getValue();
       this.p();
-      h = (boolean)1;
+      h = true;
       T();
       this.x();
       if (y()) {
@@ -137,7 +137,7 @@ public class XRayModule extends Module {
 
    @Override
    public void onDisable() {
-      h = (boolean)0;
+      h = false;
       T();
       this.x();
       this.e();
@@ -160,7 +160,7 @@ public class XRayModule extends Module {
 
          label31: {
             byte var4 = y();
-            U((boolean)var4);
+            U((var4 != 0));
             byte var8 = var4;
             byte var7 = var2;
             var10000 = Integer.compare(var7, var8);
@@ -173,7 +173,7 @@ public class XRayModule extends Module {
                }
             }
 
-            q8.v("XRay", "Rebuilding terrain: mode {}, filters changed {}", p, Boolean.valueOf((boolean)var3));
+            q8.v("XRay", "Rebuilding terrain: mode {}, filters changed {}", p, Boolean.valueOf((var3 != 0)));
             this.e();
          }
 
@@ -231,7 +231,7 @@ public class XRayModule extends Module {
       this.Z = null;
       this.y = null;
       this.c = this.r = 0;
-      this.S = (boolean)0;
+      this.S = false;
    }
 
    private void N() {
@@ -285,7 +285,7 @@ public class XRayModule extends Module {
          }
 
          if (this.c >= var4) {
-            this.S = (boolean)1;
+            this.S = true;
             this.c = 0;
             this.Q.clear();
             this.r = 10;
@@ -305,7 +305,7 @@ public class XRayModule extends Module {
 
       for (int var4 = 0; var4 < this.m.size(); var4++) {
          if (!var13[var4]) {
-            var13[var4] = (boolean)1;
+            var13[var4] = true;
             XRayModule.d var5 = this.m.get(var4);
             String var6 = y(var5.block());
             int var7 = 0;
@@ -320,7 +320,7 @@ public class XRayModule extends Module {
                      for (int var11 = -1; var11 <= 1; var11++) {
                         Integer var12 = (Integer)var1.get(var8.method_10069(var9, var10, var11));
                         if (var12 != null && !var13[var12] && y(this.m.get(var12).block()).equals(var6)) {
-                           var13[var12] = (boolean)1;
+                           var13[var12] = true;
                            var3.add(var12);
                         }
                      }

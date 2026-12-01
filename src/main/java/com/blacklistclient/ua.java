@@ -43,7 +43,7 @@ public final class ua {
       this.s.clear();
       this.w = null;
       this.U = null;
-      this.H = (boolean)0;
+      this.H = false;
       this.R = 0;
    }
 
@@ -56,7 +56,7 @@ public final class ua {
          this.s.clear();
          this.w = null;
          this.U = null;
-         this.H = (boolean)0;
+         this.H = false;
          this.R = 0;
          this.D.run();
       }
@@ -69,7 +69,7 @@ public final class ua {
       for (k.l var6 : k.A()) {
          ls var7 = new ls(k.L(var6.s), () -> {
             int var2x = !k.B(var6) ? 1 : 0;
-            k.F(var6, (boolean)var2x);
+            k.F(var6, (var2x != 0));
             this.e.run();
             this.D.run();
             c_.b(var2x != 0 ? c_.d.d : c_.d.n);
@@ -161,7 +161,7 @@ public final class ua {
             c_.b(c_.d.g);
             this.z();
          } else if (var5 == 0) {
-            this.H = (boolean)1;
+            this.H = true;
             this.h = var1 - this.w.x();
             this.Z = var3 - this.w.y();
          }
@@ -236,14 +236,14 @@ public final class ua {
 
    public boolean A() {
       int var1 = !this.H && this.U == null ? 0 : 1;
-      this.H = (boolean)0;
+      this.H = false;
       if (this.U != null) {
          this.U.release();
          this.U = null;
          this.D.run();
       }
 
-      return (boolean)var1;
+      return (var1 != 0);
    }
 
    public boolean Q(int var1) {
@@ -314,7 +314,7 @@ public final class ua {
                   lc var8 = this.s.get(var7);
                   if (var8.g + var8.w >= this.w.y() + 39 && var8.g < this.w.y() + this.w.height() - 7) {
                      if (this.G == null && var8 instanceof ls var9) {
-                        var9.S = (boolean)1;
+                        var9.S = true;
                         var9.o = k.B(k.A().get(var7));
                         var9.W = var9.o;
                      }

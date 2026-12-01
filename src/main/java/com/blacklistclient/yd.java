@@ -16,8 +16,8 @@ public final class yd extends class_1101 {
       super(class_3414.method_47908(var1.music()), class_3419.field_15248, class_1113.method_43221());
       this.M = var2;
       this.T = Math.max(1, var3);
-      this.field_5446 = (boolean)1;
-      this.field_18936 = (boolean)1;
+      this.field_5446 = true;
+      this.field_18936 = true;
       this.field_5440 = class_1114.field_5478;
       this.field_5442 = (float)var2.getAsDouble();
    }

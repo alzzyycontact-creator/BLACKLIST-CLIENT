@@ -61,7 +61,7 @@ public final class f_ {
             ChinaHatModule.w(var5);
          }
 
-         var1.u = (boolean)1;
+         var1.u = true;
          var1.G = var2;
          var1.f = var3.deepCopy();
       } catch (RuntimeException var7) {
@@ -149,7 +149,7 @@ public final class f_ {
             }
          });
          int var4 = var1 != null && !h.o(var1.getAsJsonObject(var3.module.getName()).get("enabled")) ? 0 : 1;
-         var3.module.setEnabled((boolean)var4);
+         var3.module.setEnabled((var4 != 0));
          if (var3.module.isEnabled() != var4) {
             throw new IllegalStateException("Cosmetic activation failed: " + var3.module.getName());
          }
@@ -166,21 +166,21 @@ public final class f_ {
          if (var1) {
             this.f = C(var5);
             this.G = h.Y(var3);
-            this.u = (boolean)1;
+            this.u = true;
             if (!var4.getAsBoolean()) {
-               this.u = (boolean)0;
+               this.u = false;
                this.f = null;
                return false;
             }
 
-            this.V = (boolean)1;
+            this.V = true;
 
             try {
                T(var5, null);
             } catch (RuntimeException var12) {
                try {
                   T(p(var5, this.f), this.f);
-                  this.u = this.V = (boolean)0;
+                  this.u = this.V = false;
                } catch (RuntimeException var10) {
                   var12.addSuppressed(var10);
                }
@@ -190,19 +190,19 @@ public final class f_ {
             }
          } else {
             List var6 = p(var5, this.f);
-            this.u = (boolean)0;
+            this.u = false;
             if (!var4.getAsBoolean()) {
-               this.u = (boolean)1;
+               this.u = true;
                return false;
             }
 
             try {
                T(var6, this.f);
-               this.V = (boolean)0;
+               this.V = false;
                this.f = null;
                this.G = "";
             } catch (RuntimeException var11) {
-               this.u = (boolean)1;
+               this.u = true;
 
                try {
                   T(var5, null);
@@ -235,13 +235,13 @@ public final class f_ {
 
             try {
                T(var4, null);
-               this.V = (boolean)1;
+               this.V = true;
             } catch (RuntimeException var9) {
                try {
                   T(var5, this.f);
                } catch (RuntimeException var8) {
                   var9.addSuppressed(var8);
-                  this.V = (boolean)1;
+                  this.V = true;
                   q8.u("Israel mode", "Preset recovery failed; local restore journal retained for Off retry", var9);
                   return false;
                }
@@ -252,7 +252,7 @@ public final class f_ {
             q8.G("Israel mode", "Resumed local cosmetic preset for {}", this.G);
             return true;
          } catch (RuntimeException var10) {
-            this.u = this.V = (boolean)0;
+            this.u = this.V = false;
             this.f = null;
             this.G = "";
             var3.getAsBoolean();

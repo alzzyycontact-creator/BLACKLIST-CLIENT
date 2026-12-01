@@ -19,7 +19,7 @@ public final class e9 {
       }
 
       int var8 = var2 && var0.method_7963() && var0.method_7936() - var0.method_7919() <= 1 ? 0 : 1;
-      return new e9.r(var3, !var1.method_29291() || var0.method_7951(var1), (boolean)var8);
+      return new e9.r(var3, !var1.method_29291() || var0.method_7951(var1), (var8 != 0));
    }
 
    public static int J(List<e9.r> var0, int var1) {
@@ -49,7 +49,7 @@ public final class e9 {
 
       public void D() {
          this.q = this.M = -1;
-         this.z = (boolean)1;
+         this.z = true;
       }
 
       public int l(int var1, int var2) {
@@ -72,7 +72,7 @@ public final class e9 {
       public int G(int var1, boolean var2) {
          int var3 = var2 && var1 == this.M && this.q >= 0 ? this.q : var1;
          this.q = this.M = -1;
-         this.z = (boolean)0;
+         this.z = false;
          return var3;
       }
    }

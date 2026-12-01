@@ -105,7 +105,7 @@ public final class ye {
                this.d.clear();
             }
 
-            this.z = (boolean)0;
+            this.z = false;
          }
 
          this.z = var3;
@@ -130,7 +130,7 @@ public final class ye {
    }
 
    private void C(JsonObject var1, long var2) {
-      this.x = (boolean)1;
+      this.x = true;
       this.Z = var2 + 60000L;
       long var4 = this.A;
 
@@ -144,7 +144,7 @@ public final class ye {
       var6.whenComplete((var6x, var7) -> {
          synchronized (this) {
             if (var4 == this.A) {
-               this.x = (boolean)0;
+               this.x = false;
                this.R++;
                long var9 = Math.max(var2, this.U);
                if (var7 != null) {
@@ -156,7 +156,7 @@ public final class ye {
 
                   u6 var16 = ja.E(var7);
                   if (var16.M() == 401 || var16.M() == 403) {
-                     this.W = (boolean)0;
+                     this.W = false;
                      this.j();
                      this.i = 0L;
                   } else if (var1 != null && (var16.M() == 400 || var16.M() == 409 || var16.M() == 413)) {
@@ -242,7 +242,7 @@ public final class ye {
       }
 
       this.F = var8;
-      this.W = (boolean)var5;
+      this.W = (var5 != 0);
       this.i = var2 + 120000L;
       this.s = var6;
       this.y = var2;
@@ -274,7 +274,7 @@ public final class ye {
 
    public synchronized void G() {
       this.j();
-      this.z = (boolean)0;
+      this.z = false;
       this.E = null;
       this.T = null;
    }
@@ -297,7 +297,7 @@ public final class ye {
          this.d.clear();
       }
 
-      this.z = (boolean)0;
+      this.z = false;
    }
 
    private void Y() {
@@ -308,12 +308,12 @@ public final class ye {
       this.d.clear();
       this.J = "";
       this.F = "";
-      this.W = (boolean)0;
-      this.x = (boolean)0;
+      this.W = false;
+      this.x = false;
       this.i = 0L;
       this.Z = 0L;
       this.I = 0;
-      this.z = (boolean)0;
+      this.z = false;
       this.U = -1L;
       this.E = null;
       this.T = null;

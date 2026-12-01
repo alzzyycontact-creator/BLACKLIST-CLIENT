@@ -83,7 +83,7 @@ public final class CryptoPetsModule extends Module {
       this.C = 0.0;
       this.B = this.h = 0.0;
       this.N = 1.0;
-      this.M = this.F = (boolean)0;
+      this.M = this.F = false;
       Arrays.fill(this.o, 0.0);
       Arrays.fill(this.x, 0.0);
       this.c = qo.x();
@@ -126,7 +126,7 @@ public final class CryptoPetsModule extends Module {
                this.x[var10] = this.x[var10] + ((var10 < var7 ? 1 : 0) - this.x[var10]) * var8;
             }
 
-            this.F = (boolean)1;
+            this.F = true;
             this.h = (this.h + var4 * this.k.getValue() * 0.9) % (Math.PI * 2);
             if (w6.l(var3.field_1724) && !this.M) {
                this.N = 0.0;

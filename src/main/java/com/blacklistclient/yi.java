@@ -12,7 +12,7 @@ final class yi implements ByteChannel {
    private final HANDLE B;
    private final IntByReference i = new IntByReference();
    private final IntByReference f = new IntByReference();
-   private volatile boolean Y = (boolean)1;
+   private volatile boolean Y = true;
 
    yi(String var1) throws IOException {
       this.B = Kernel32.INSTANCE.CreateFile(var1, -1073741824, 0, null, 3, 0, null);
@@ -79,7 +79,7 @@ final class yi implements ByteChannel {
    @Override
    public synchronized void close() throws IOException {
       if (this.Y) {
-         this.Y = (boolean)0;
+         this.Y = false;
          if (!Kernel32.INSTANCE.CloseHandle(this.B)) {
             throw G("close");
          }

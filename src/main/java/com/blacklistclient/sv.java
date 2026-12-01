@@ -23,7 +23,7 @@ public final class sv {
             var4 |= var10 == var3 - 1 ? 1 : 0;
          }
 
-         return (boolean)var4;
+         return (var4 != 0);
       } else {
          return false;
       }

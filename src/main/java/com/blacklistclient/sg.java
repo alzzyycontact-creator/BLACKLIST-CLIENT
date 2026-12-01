@@ -44,7 +44,7 @@ public final class sg {
       g = null;
       f = null;
       m = null;
-      y = (boolean)0;
+      y = false;
    }
 
    public static void N() {
@@ -105,7 +105,7 @@ public final class sg {
                   var11.v();
                }
 
-               y = (boolean)1;
+               y = true;
                q8.u("FlameHands", "Hand particle submission failed; suspended until disable or resource reload", var12);
             }
          }

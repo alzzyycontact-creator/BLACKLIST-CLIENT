@@ -1,0 +1,53 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.15.5'
+}
+
+group = 'com.blacklistclient'
+version = '2.3.1'
+base { archivesName = 'BlackListClient-1.21.11' }
+layout.buildDirectory = file('target/fabric')
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    // The recovered sources use intermediary identifiers. The generated Tiny v2
+    // mapping has identical intermediary/named columns, NOT another MC version.
+    mappings files('target/fabric-inputs/intermediary-named.jar')
+    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+    implementation files(fileTree('src/main/resources/META-INF/jars') { include '*.jar' })
+    implementation 'net.java.dev.jna:jna:5.17.0'
+    implementation 'net.java.dev.jna:jna-platform:5.17.0'
+    implementation 'org.lwjgl:lwjgl-freetype:3.3.3'
+    implementation 'io.github.llamalad7:mixinextras-fabric:0.5.0'
+    annotationProcessor 'io.github.llamalad7:mixinextras-fabric:0.5.0'
+}
+
+loom {
+    accessWidenerPath = file('target/fabric-inputs/blacklistclient.accesswidener')
+    mixin { defaultRefmapName = 'blacklistclient.refmap.json' }
+}
+
+// The source AW has intermediary names. Compile-time names are identical but
+// Loom requires the development AW header to be named. remapJar converts back.
+processResources {
+    exclude 'blacklistclient.accesswidener'
+    doLast {
+        copy {
+            from('target/fabric-inputs/blacklistclient.accesswidener')
+            into(destinationDir)
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+jar { from('LICENSE') }

@@ -10,7 +10,7 @@ public final class fc {
 
    public void g() {
       this.t = null;
-      this.N = this.e = (boolean)0;
+      this.N = this.e = false;
       this.h = null;
    }
 
@@ -36,15 +36,15 @@ public final class fc {
                var2 = new fc.y(fc.z.W, var1.position);
             }
 
-            this.N = (boolean)1;
-            this.e = (boolean)0;
+            this.N = true;
+            this.e = false;
             this.h = null;
          } else if (this.N) {
             if (this.h != null && var1.position.field_1351 > this.h.field_1351 + 0.001) {
                var2 = new fc.y(fc.z.Z, this.h);
             }
 
-            this.e = (boolean)(this.e | (this.t.position.method_1025(var1.position) > 1.0E-6 ? 1 : 0));
+            this.e = this.e | (this.t.position.method_1025(var1.position) > 1.0E-6);
             this.h = null;
          }
 

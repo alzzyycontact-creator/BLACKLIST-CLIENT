@@ -51,7 +51,7 @@ public final class q_ {
             this.h = var5 >= 1 ? var5 : this.x(var2);
             if (this.h >= 1) {
                var2.queueForce(this.h);
-               this.J = (boolean)1;
+               this.J = true;
             }
          }
       }
@@ -150,8 +150,8 @@ public final class q_ {
       this.h = -1;
       this.V.clear();
       this.Y = 0;
-      this.t = (boolean)1;
-      this.J = (boolean)0;
+      this.t = true;
+      this.J = false;
       if (var1 != null && var1.field_1724 != null) {
          this.a = this.L(var1);
          this.R = this.v(var1);
@@ -167,7 +167,7 @@ public final class q_ {
       }
 
       this.X.merge(var3, 1, Integer::sum);
-      this.J = (boolean)0;
+      this.J = false;
       this.h = -1;
    }
 
@@ -213,7 +213,7 @@ public final class q_ {
          var1.clearQueue();
       }
 
-      this.J = (boolean)0;
+      this.J = false;
       this.h = -1;
    }
 
@@ -227,7 +227,7 @@ public final class q_ {
       this.R.clear();
       this.V.clear();
       this.Y = 0;
-      this.t = (boolean)0;
+      this.t = false;
    }
 
    private Map<Integer, Integer> L(class_310 var1) {
@@ -302,7 +302,7 @@ public final class q_ {
       this.X.clear();
       this.V.clear();
       this.Y = 0;
-      this.t = (boolean)0;
+      this.t = false;
       this.a = new HashMap<>(var2);
       this.R = this.v(class_310.method_1551());
    }

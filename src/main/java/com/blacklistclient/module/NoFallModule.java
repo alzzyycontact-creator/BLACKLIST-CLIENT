@@ -51,7 +51,7 @@ public class NoFallModule extends Module {
 
       double var3 = var1.field_6017;
       this.R = Math.max(this.R, var3);
-      this.j = (boolean)0;
+      this.j = false;
       int var5 = !var2
             && !var1.method_5799()
             && !var1.method_5771()
@@ -78,7 +78,7 @@ public class NoFallModule extends Module {
          }
 
          this.q = var3;
-         this.j = (boolean)1;
+         this.j = true;
          this.D++;
          if (this.D == 1) {
             q8.v("No Fall", "Ground report sent after {} blocks of fall", Q(var3));
@@ -124,8 +124,8 @@ public class NoFallModule extends Module {
    public static void M(class_746 var0) {
       NoFallModule var1 = F;
       if (var1 != null && var0 != null && var0 == var1.n && var1.D != 0 && !var1.v) {
-         var1.v = (boolean)1;
-         var1.j = (boolean)0;
+         var1.v = true;
+         var1.j = false;
          q8.G(
             "No Fall",
             "Server corrected your position after {} ground report(s) this fall, likely an anticheat (Grim flags airborne ground reports and keeps the damage); real reports until you land",
@@ -141,16 +141,16 @@ public class NoFallModule extends Module {
 
       this.D = 0;
       this.R = 0.0;
-      this.v = (boolean)0;
+      this.v = false;
    }
 
    private void s(class_746 var1) {
       this.n = var1;
       this.q = 0.0;
-      this.j = (boolean)0;
+      this.j = false;
       this.D = 0;
       this.R = 0.0;
-      this.v = (boolean)0;
+      this.v = false;
       this.p = null;
    }
 

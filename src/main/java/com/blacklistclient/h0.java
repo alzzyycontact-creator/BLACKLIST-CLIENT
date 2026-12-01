@@ -133,7 +133,7 @@ public final class h0 implements AutoCloseable {
 
    @Override
    public void close() {
-      this.M = (boolean)1;
+      this.M = true;
       this.Y.shutdownNow();
       CompletableFuture var1 = this.k;
       if (var1 != null) {

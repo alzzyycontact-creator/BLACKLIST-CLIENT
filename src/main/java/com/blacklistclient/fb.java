@@ -24,7 +24,7 @@ public final class fb {
    public void p() {
       Arrays.fill(this.Y, null);
       this.k = this.e = this.S = 0;
-      this.o = (boolean)0;
+      this.o = false;
       this.j = Double.NaN;
       this.u = null;
    }
@@ -59,7 +59,7 @@ public final class fb {
                this.S++;
             }
 
-            this.o = (boolean)1;
+            this.o = true;
             this.X = var6;
             fb.d var12 = this.e > 0 ? this.G(this.e - 1) : null;
             if (var12 != null && var12.stroke() == this.S) {
@@ -92,13 +92,13 @@ public final class fb {
                this.p();
                this.u = var1;
                this.S++;
-               this.o = (boolean)1;
+               this.o = true;
             }
 
             this.V(new fb.d(var2, var3, var4, this.S, ++this.b), var10);
             return true;
          } else {
-            this.o = (boolean)0;
+            this.o = false;
             return false;
          }
       } else {

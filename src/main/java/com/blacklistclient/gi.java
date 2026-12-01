@@ -100,7 +100,7 @@ public final class gi {
       this.c = null;
       this.e = "";
       this.Y = -1L;
-      this.O = (boolean)0;
+      this.O = false;
       this.t(var1, var2, var3, var5);
    }
 
@@ -108,7 +108,7 @@ public final class gi {
       this.c = var1;
       this.e = new class_1799(var1).method_7964().getString();
       this.Y = var5;
-      this.O = (boolean)1;
+      this.O = true;
       this.t(null, var2, var3 * 64L, var7);
    }
 
@@ -123,10 +123,10 @@ public final class gi {
       this.y = null;
       this.X = "";
       this.d = this.L = -1;
-      this.P = (boolean)0;
-      this.i = (boolean)0;
-      this.k = (boolean)(this.c != null ? 1 : 0);
-      this.x = (boolean)0;
+      this.P = false;
+      this.i = false;
+      this.k = (this.c != null);
+      this.x = false;
       this.B.clear();
       this.F.clear();
       this.r = this.v = 0;
@@ -220,7 +220,7 @@ public final class gi {
          int var5 = var4 instanceof class_1707 var6 && var6.method_17388() == 6 && wh.b(var3) > 0 ? 1 : 0;
          switch (this.R) {
             case N:
-               this.o(var1, var2 != null, (boolean)var5);
+               this.o(var1, var2 != null, (var5 != 0));
                break;
             case n:
             case i:
@@ -266,11 +266,11 @@ public final class gi {
                if (var2 instanceof class_11473 var7) {
                   this.L(var1, var7, var3);
                } else {
-                  this.S(var1, var2 != null, (boolean)var5, var3, var4);
+                  this.S(var1, var2 != null, (var5 != 0), var3, var4);
                }
                break;
             case j:
-               this.k(var1, (boolean)var5, var2 != null, var3);
+               this.k(var1, (var5 != 0), var2 != null, var3);
          }
 
          return this.H;
@@ -283,7 +283,7 @@ public final class gi {
       if (var3 && this.P && !this.x) {
          this.m(gi.r.n);
       } else if (this.U == 1) {
-         this.x = (boolean)0;
+         this.x = false;
          if (var2) {
             var1.field_1724.method_7346();
          }
@@ -293,7 +293,7 @@ public final class gi {
          } else {
             this.I = 0;
             var1.field_1724.field_3944.method_45730(this.b());
-            this.P = (boolean)1;
+            this.P = true;
             q8.v(this.K, "Sent /{}", this.b());
          }
       } else if (var3) {
@@ -414,7 +414,7 @@ public final class gi {
                this.T(var1, var2, var6);
                this.m(gi.r.i);
             } else {
-               this.k = (boolean)0;
+               this.k = false;
                this.v++;
                this.F.clear();
                this.F.addAll(g(this.B, var5, var4, this.n < 0L ? -1L : this.n - this.m));
@@ -444,7 +444,7 @@ public final class gi {
                      wh.y((var22 + var14 - 1L) / var14),
                      var14 < var5 ? "; " + var5 + " were needed, the budget covers no more" : ""
                   );
-                  this.x = (boolean)1;
+                  this.x = true;
                   this.m(gi.r.N);
                }
             }
@@ -467,10 +467,10 @@ public final class gi {
                this.m(gi.r.i);
             } else if (this.v < 3) {
                q8.G(this.K, "{} planned listings of {} were gone; reading /ah again for the {} still needed", this.F.size(), this.c(), var5);
-               this.k = (boolean)1;
+               this.k = true;
                this.B.clear();
                this.F.clear();
-               this.x = (boolean)1;
+               this.x = true;
                this.m(gi.r.N);
             } else {
                this.c(this.s > 0 ? gi.a.X : gi.a.a, "the listings kept changing; bought " + this.s + " of " + this.j);
@@ -526,7 +526,7 @@ public final class gi {
                      long var15 = var8[var14 - var11] + var12;
                      if (var15 < var8[var14]) {
                         var8[var14] = var15;
-                        var9[var10][var14] = (boolean)1;
+                        var9[var10][var14] = true;
                      }
                   }
                }
@@ -723,7 +723,7 @@ public final class gi {
                   this.K,
                   "Unrecognized confirm screen '{}': listing shown {}, confirm slot {}, cancel buttons {}",
                   var4,
-                  Boolean.valueOf((boolean)var8),
+                  Boolean.valueOf((var8 != 0)),
                   var6,
                   var7
                );
@@ -849,7 +849,7 @@ public final class gi {
                   this.m(gi.r.N);
                   return true;
                case D:
-                  this.i = (boolean)1;
+                  this.i = true;
                   this.c(this.s > 0 ? gi.a.X : gi.a.a, "not enough money");
                   return true;
                case j:
@@ -930,7 +930,7 @@ public final class gi {
          var3.field_1724.method_7346();
       }
 
-      this.P = (boolean)0;
+      this.P = false;
       q8.G(this.K, "Buying {} ended: {}{}; bought {} for {}", this.c(), var1, this.X.isEmpty() ? "" : " (" + this.X + ")", this.s, wh.y(this.m));
       return this.H;
    }

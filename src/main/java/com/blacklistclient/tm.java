@@ -92,9 +92,9 @@ public final class tm extends t1 {
    protected void method_25426() {
       this.P = this.K();
       this.t.set(this.P.transform());
-      this.B = (boolean)0;
+      this.B = false;
       if (!this.n) {
-         this.n = (boolean)1;
+         this.n = true;
          this.L.w(0.0);
          c_.b(c_.d.R);
       }
@@ -155,7 +155,7 @@ public final class tm extends t1 {
          int[] var7 = var6 == null ? E(var4, var3, var2) : new int[]{var6.x(), var6.y()};
          var5.l = var7[0];
          var5.F = var7[1];
-         var5.G = (boolean)(var6 != null && !var6.open() ? 0 : 1);
+         var5.G = !(var6 != null && !var6.open());
          var5.X();
       }
    }
@@ -163,7 +163,7 @@ public final class tm extends t1 {
    private void i() {
       U().k();
       this.y();
-      this.o = (boolean)1;
+      this.o = true;
       this.L();
       c_.b(c_.d.q);
       q8.G("GUI", "Legacy ClickGUI panel layout reset to the default row");
@@ -171,9 +171,9 @@ public final class tm extends t1 {
 
    private void s() {
       if (U().Z) {
-         U().Z = (boolean)0;
+         U().Z = false;
          this.C = System.nanoTime();
-         this.o = (boolean)1;
+         this.o = true;
          this.L();
          c_.b(c_.d.n);
          q8.G("GUI", "Legacy ClickGUI disabled from the footer switch");
@@ -199,19 +199,19 @@ public final class tm extends t1 {
          q8.L("GUI", "Legacy panel {} place not saved: {}", var1.d.name(), var3.getMessage());
       }
 
-      this.o = (boolean)1;
+      this.o = true;
    }
 
    private void L() {
       if (this.o) {
          BlackListClient.b().e().g();
-         this.o = (boolean)0;
+         this.o = false;
       }
    }
 
    public void method_25419() {
       if (!this.B) {
-         this.B = (boolean)1;
+         this.B = true;
          this.W();
          c_.b(c_.d.Y);
          this.field_22787.method_1507(this.D);
@@ -228,7 +228,7 @@ public final class tm extends t1 {
    public void method_25393() {
       int var1 = this.C != 0L && System.nanoTime() - this.C < 100000000L ? 1 : 0;
       if (!this.B && var1 == 0 && !U().Z) {
-         this.B = (boolean)1;
+         this.B = true;
          q8.G("GUI", "Legacy ClickGUI turned off; opening the workspace ClickGUI");
          this.field_22787.method_1507(new tk(this.D));
       } else {
@@ -434,8 +434,8 @@ public final class tm extends t1 {
       }
 
       this.G = var1;
-      var1.M = (boolean)1;
-      var1.q = (boolean)0;
+      var1.M = true;
+      var1.q = false;
    }
 
    @Override
@@ -654,7 +654,7 @@ public final class tm extends t1 {
                c_.b(this.X.isEnabled() ? c_.d.d : c_.d.n);
                break;
             case 1:
-               this.Q = (boolean)(!this.Q ? 1 : 0);
+               this.Q = (!this.Q);
                if (this.Q) {
                   this.e();
                } else if (this.N.contains(tm.this.G)) {
@@ -834,7 +834,7 @@ public final class tm extends t1 {
       int E;
       int q;
       int I;
-      boolean G = (boolean)1;
+      boolean G = true;
 
       z(yc var2) {
          this.d = var2;
@@ -877,7 +877,7 @@ public final class tm extends t1 {
 
          for (tm.r var6 : this.h) {
             for (lc var8 : var6.N) {
-               var8.I = (boolean)(this.G && var6.Q && var6.f(var8) ? 1 : 0);
+               var8.I = (this.G && var6.Q && var6.f(var8));
             }
 
             this.I = this.I + 14 + (var6.Q ? var6.z() : 0);
@@ -1032,7 +1032,7 @@ public final class tm extends t1 {
                tm.this.a = (int)Math.round(var1) - this.l;
                tm.this.u = (int)Math.round(var3) - this.F;
             } else if (var5 == 1) {
-               this.G = (boolean)(!this.G ? 1 : 0);
+               this.G = (!this.G);
                tm.this.i(this);
                tm.this.L();
                c_.b(this.G ? c_.d.D : c_.d.g);

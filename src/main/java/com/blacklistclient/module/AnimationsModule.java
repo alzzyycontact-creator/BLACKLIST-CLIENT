@@ -54,22 +54,22 @@ public class AnimationsModule extends Module {
       r = this;
       this.I.O(() -> this.g.G("Mode 2") || this.g.G("Mode 3") || this.g.G("Mode 4"));
       this.H.O(() -> {
-         return (boolean)(switch ((String)this.g.getValue()) {
-            case "Module 1", "Module 2", "Module 3", "Module 4", "Module 6", "Module 7", "Shift", "Break", "Lunge", "Spear", "Jelly", "Shake" -> 1;
-            default -> 0;
-         });
+         return switch ((String)this.g.getValue()) {
+            case "Module 1", "Module 2", "Module 3", "Module 4", "Module 6", "Module 7", "Shift", "Break", "Lunge", "Spear", "Jelly", "Shake" -> true;
+            default -> false;
+         };
       });
       this.w.O(() -> {
-         return (boolean)(switch ((String)this.g.getValue()) {
-            case "Mode 1", "Mode 2", "Mode 3", "Mode 4", "Mode 5", "Module 8" -> 0;
-            default -> 1;
-         });
+         return switch ((String)this.g.getValue()) {
+            case "Mode 1", "Mode 2", "Mode 3", "Mode 4", "Mode 5", "Module 8" -> false;
+            default -> true;
+         };
       });
       this.p.O(() -> {
-         return (boolean)(switch ((String)this.g.getValue()) {
-            case "Module 2", "Module 4", "Slant", "Triangle", "Shift", "Break", "Lunge", "Spear", "Down", "Jelly", "Shake" -> 1;
-            default -> 0;
-         });
+         return switch ((String)this.g.getValue()) {
+            case "Module 2", "Module 4", "Slant", "Triangle", "Shift", "Break", "Lunge", "Spear", "Down", "Jelly", "Shake" -> true;
+            default -> false;
+         };
       });
       this.Y.O(() -> this.g.G("Module 2") || this.g.G("Module 4"));
       this.o.O(() -> this.g.G("Shift") || this.g.G("Break"));
@@ -231,7 +231,7 @@ public class AnimationsModule extends Module {
                break;
             }
 
-            qk.F = (boolean)(qk.F ? 0 : 1);
+            qk.F = !(qk.F);
          case -1085510111:
             String[] var5 = b;
             if (!var2.equals(var5[11])) {

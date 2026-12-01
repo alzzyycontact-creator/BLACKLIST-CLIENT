@@ -56,7 +56,7 @@ public final class wk {
                   var2 = uc.parse(JsonParser.parseString(Files.readString(var3)).getAsJsonObject());
                }
 
-               R = (boolean)1;
+               R = true;
             }
 
             m(var2, var0, false);
@@ -163,7 +163,7 @@ public final class wk {
                      new uc(
                         K(var15, true),
                         var6.has("CAPE") ? K(var6.getAsJsonObject("CAPE"), false) : "",
-                        (boolean)var16,
+                        (var16 != 0),
                         !var6.has("CAPE"),
                         var3.get("name").getAsString(),
                         new JsonObject()

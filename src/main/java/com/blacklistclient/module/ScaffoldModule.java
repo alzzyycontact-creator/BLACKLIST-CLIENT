@@ -141,11 +141,11 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.M = "";
       this.G = 0L;
       this.N = this.t = this.k = this.l = this.b = this.Z = 0;
-      this.W = (boolean)0;
+      this.W = false;
       this.B = this.j = 0L;
       this.D = Float.NaN;
-      this.c = (boolean)0;
-      this.d = (boolean)0;
+      this.c = false;
+      this.d = false;
       this.T = "";
       this.V.d();
       q8.G(
@@ -162,8 +162,8 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.m = this.r = null;
       this.n = 0;
       this.p = "Inactive";
-      this.W = (boolean)0;
-      this.d = (boolean)0;
+      this.W = false;
+      this.d = false;
       if (this.N > 0 || this.t > 0 || this.k > 0 || this.l > 0) {
          q8.G(
             this.getName(),
@@ -184,7 +184,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.x = this.F = null;
       this.q = null;
       this.g = 0;
-      this.S = (boolean)0;
+      this.S = false;
       this.V.p();
       fk.N(this);
       wp.k(wp.z.e);
@@ -290,7 +290,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.K = mc.field_1724.method_36455();
       String var1 = wp.o() == wp.z.w ? "Freecam" : "Freelook";
       if (!this.c) {
-         this.c = (boolean)1;
+         this.c = true;
          q8.G(
             this.getName(),
             "Bridging behind {}: the body turns to place while your keys keep walking toward {} degrees; it faces that way again when bridging pauses or the camera returns",
@@ -392,7 +392,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
             boolean var4 = P();
             t9.O(this, t9.v.j, var1, var2, 1.0);
             if (!t9.k(t9.v.j)) {
-               this.S = (boolean)0;
+               this.S = false;
                if (!var4) {
                   wp.k(wp.z.e);
                }
@@ -405,7 +405,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                   wp.S(wp.z.e);
                }
 
-               this.S = (boolean)1;
+               this.S = true;
                this.O = mc.field_1724.field_6012;
             }
          }
@@ -441,9 +441,9 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
 
          int var3 = var1.comp_3163() && gw.Q(((q4aba1ac527aae1c6)var0).blacklistNoJumpDelay()) ? 1 : 0;
          if (var0 == getMc().field_1724 && var2.isRuntimeActive()) {
-            var2.d = (boolean)1;
+            var2.d = true;
             var2.f = var0.method_24828();
-            var2.v = (boolean)(!var1.comp_3164() && var3 == 0 ? 0 : 1);
+            var2.v = !(!var1.comp_3164() && var3 == 0);
          }
 
          String var4 = N(var0) ? null : (var0 == getMc().field_1724 ? var2.X(var0) : "another player");
@@ -463,7 +463,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                ? new class_10185(var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162(), var1.comp_3163(), true, var1.comp_3165())
                : var1;
          } else {
-            var2.W = (boolean)0;
+            var2.W = false;
             var2.T = var1.comp_3164() ? "the body already sneaks" : (var3 != 0 ? "a jump" : var4);
             return var1;
          }
@@ -565,7 +565,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
 
    private void Z() {
       if (this.d) {
-         this.d = (boolean)0;
+         this.d = false;
          class_746 var1 = mc.field_1724;
          if (var1 != null
             && var1 == this.r

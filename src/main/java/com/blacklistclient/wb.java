@@ -22,7 +22,7 @@ public final class wb {
    public void m(long var1, long var3) {
       if (!this.F && !this.r && this.C.isEmpty() && var3 >= 0L) {
          this.m = var1 + var3;
-         this.F = (boolean)1;
+         this.F = true;
       } else {
          throw new IllegalStateException("Invalid hold start");
       }
@@ -55,8 +55,8 @@ public final class wb {
 
    public void U(BooleanSupplier var1) {
       if (!this.r) {
-         this.F = (boolean)0;
-         this.r = (boolean)1;
+         this.F = false;
+         this.r = true;
 
          try {
             while (!this.C.isEmpty() && var1.getAsBoolean()) {
@@ -64,7 +64,7 @@ public final class wb {
             }
          } finally {
             this.C.clear();
-            this.r = (boolean)0;
+            this.r = false;
             this.m = 0L;
          }
       }
@@ -72,7 +72,7 @@ public final class wb {
 
    public void i() {
       this.C.clear();
-      this.F = (boolean)0;
+      this.F = false;
       this.m = 0L;
    }
 }

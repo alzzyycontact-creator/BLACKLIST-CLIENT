@@ -139,7 +139,7 @@ public final class BoatFlyModule extends Module {
       var1.method_36456(mc.field_1724.method_36454());
       var1.method_18799(var7);
       int var8 = this.F.N().method_1027() > 1.0E-4 ? 1 : 0;
-      var1.method_64490((boolean)var8, (boolean)var8);
+      var1.method_64490((var8 != 0), (var8 != 0));
       if (this.Q > 0) {
          this.Q--;
       } else {

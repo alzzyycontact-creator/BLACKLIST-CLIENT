@@ -42,7 +42,7 @@ public final class jz {
 
    public void M(long var1, boolean var3, BooleanSupplier var4) {
       if (!this.x) {
-         this.x = (boolean)1;
+         this.x = true;
 
          try {
             while (!this.l.isEmpty() && var4.getAsBoolean() && (var3 || var1 - this.l.peekFirst().deadline() >= 0L)) {
@@ -56,7 +56,7 @@ public final class jz {
             this.l.clear();
             throw var9;
          } finally {
-            this.x = (boolean)0;
+            this.x = false;
          }
       }
    }

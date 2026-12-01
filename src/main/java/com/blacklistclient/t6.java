@@ -56,10 +56,10 @@ abstract class t6 extends t1 {
    t6(String var1) {
       super(var1);
       this.v = var1;
-      this.w.S = (boolean)1;
+      this.w.S = true;
       this.w.n = "x";
       this.w.w = 18;
-      this.w.I = (boolean)0;
+      this.w.I = false;
    }
 
    final void J(tk var1, bu var2) {
@@ -71,7 +71,7 @@ abstract class t6 extends t1 {
 
    void L(bu var1) {
       if (this.r == null || this.r.width() != var1.width() || this.r.height() != var1.height()) {
-         this.p = (boolean)0;
+         this.p = false;
       }
 
       this.r = var1;
@@ -99,7 +99,7 @@ abstract class t6 extends t1 {
 
    protected ls k(String var1, Runnable var2) {
       ls var3 = new ls(var1, var2);
-      var3.x = (boolean)1;
+      var3.x = true;
       var3.w = 20;
       this.x.add(var3);
       this.u(var3);
@@ -108,8 +108,8 @@ abstract class t6 extends t1 {
 
    protected ls option(String var1, String var2, Runnable var3) {
       ls var4 = this.s(var1, var3);
-      var4.S = (boolean)1;
-      var4.v = (boolean)0;
+      var4.S = true;
+      var4.v = false;
       var4.T = var2;
       var4.w = 30;
       this.n.add(var4);
@@ -147,7 +147,7 @@ abstract class t6 extends t1 {
 
    protected ls s(String var1, Runnable var2) {
       ls var3 = new ls(var1, var2);
-      var3.v = (boolean)(!var1.equals("Load") && !var1.startsWith("Save") && !var1.equals("Fetch preview") ? 0 : 1);
+      var3.v = !(!var1.equals("Load") && !var1.startsWith("Save") && !var1.equals("Fetch preview"));
       var3.L = var1.startsWith("Delete");
       this.u(var3);
       return var3;
@@ -155,8 +155,8 @@ abstract class t6 extends t1 {
 
    protected void S(String var1, boolean var2, Runnable var3) {
       ls var4 = new ls(var1, var3);
-      var4.S = (boolean)1;
-      var4.V = (boolean)1;
+      var4.S = true;
+      var4.V = true;
       var4.o = var2;
       this.S.add(var4);
       this.K.add(var4);
@@ -324,7 +324,7 @@ abstract class t6 extends t1 {
       this.f = Math.clamp(this.f, 0, Math.max(0, var2));
       if (!this.p) {
          this.I.w(this.f);
-         this.p = (boolean)1;
+         this.p = true;
       }
 
       int var3 = (int)Math.round(this.I.a(this.f, 150));
@@ -384,7 +384,7 @@ abstract class t6 extends t1 {
             if (!this.W) {
                this.D.w(var6.D);
                this.z.w(var6.d);
-               this.W = (boolean)1;
+               this.W = true;
             }
 
             int var7 = (int)Math.round(this.D.a(var6.D, 200));
@@ -576,7 +576,7 @@ abstract class t6 extends t1 {
 
    protected void p(lc var1) {
       this.G = var1;
-      var1.M = var1.q = (boolean)1;
+      var1.M = var1.q = true;
    }
 
    protected boolean horizontalInput(double var1) {
@@ -713,7 +713,7 @@ abstract class t6 extends t1 {
          this.R = var1;
          this.X = var2;
          this.L = var3;
-         this.N = (boolean)0;
+         this.N = false;
       }
 
       void t() {
@@ -745,7 +745,7 @@ abstract class t6 extends t1 {
 
    private static final class y extends lc {
       y() {
-         this.N = (boolean)0;
+         this.N = false;
          this.w = 5;
       }
 

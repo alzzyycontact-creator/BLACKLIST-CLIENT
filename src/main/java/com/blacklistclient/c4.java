@@ -23,7 +23,7 @@ public final class c4 extends ca {
    public static c4.i p(Path var0) {
       byte var1 = 1;
       if (!Files.exists(var0)) {
-         return new c4.i((boolean)var1);
+         return new c4.i((var1 != 0));
       }
 
       try {
@@ -40,7 +40,7 @@ public final class c4 extends ca {
          LoggerFactory.getLogger("BlackList/Startup").warn("Startup motion preferences unavailable; using default motion", var4);
       }
 
-      return new c4.i((boolean)var1);
+      return new c4.i((var1 != 0));
    }
 
    public c4() {

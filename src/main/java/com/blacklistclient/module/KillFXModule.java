@@ -317,13 +317,13 @@ public final class KillFXModule extends Module {
                   q8.v("KillFX", "Victim id={} alive again; retiring its {} finisher", var5.B.method_5628(), var5.a.q);
                }
 
-               var5.p = (boolean)(var5.p | (!var5.B.method_5805() ? 1 : 0));
+               var5.p = var5.p | !var5.B.method_5805();
                var5.a.t(var2, (var1x, var2x) -> i3.c(var1.field_1687, var1x, var2x));
                KillFXModule.t[] var6 = v(var5.a.q);
 
                while (var5.i < var6.length && var2 - var5.a.l >= var6[var5.i].time()) {
                   KillFXModule.t var7 = var6[var5.i++];
-                  var5.b = (boolean)1;
+                  var5.b = true;
                   if (!var5.J()) {
                      this.N(var5, var7.event(), var7.pitch());
                   }

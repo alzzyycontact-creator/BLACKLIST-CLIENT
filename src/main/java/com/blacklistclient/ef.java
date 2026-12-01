@@ -330,7 +330,7 @@ public final class ef {
          this.h = var2;
          this.F();
          this.C();
-         this.O = (boolean)1;
+         this.O = true;
       }
    }
 

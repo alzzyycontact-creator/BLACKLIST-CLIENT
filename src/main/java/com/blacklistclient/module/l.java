@@ -26,7 +26,7 @@ public final class l {
    private long z;
    private long I;
    private long V;
-   private boolean h = (boolean)1;
+   private boolean h = true;
 
    public l(Module var1) {
       this.E = var1;
@@ -45,7 +45,7 @@ public final class l {
 
    public void H(class_746 var1) {
       this.z = 0L;
-      AuraModule.c = (boolean)0;
+      AuraModule.c = false;
    }
 
    public boolean q(class_746 var1) {
@@ -96,7 +96,7 @@ public final class l {
 
          if (this.o(var1, var2.legacy(), var2.tpsSync(), var2.randomize(), var2.blatant()) && var2.entityHit()) {
             int var8 = var2.ignoreWalls() && !var2.raycastWalls() ? 1 : 0;
-            if (!f.n(var1, var4, var2.yaw(), var2.pitch(), var2.range(), (boolean)var8)) {
+            if (!f.n(var1, var4, var2.yaw(), var2.pitch(), var2.range(), (var8 != 0))) {
                if (!var5 && !this.q(var1)) {
                   this.H(var1);
                }
@@ -119,10 +119,10 @@ public final class l {
                      q8.v("Aura", "Attack deferred: waiting for vanilla sprint report; localSprint=" + var1.method_5624());
                   }
 
-                  this.P = (boolean)1;
+                  this.P = true;
                   return false;
                } else {
-                  this.P = (boolean)0;
+                  this.P = false;
                   boolean var7 = cr.J(this.E, var3, () -> {
                      if (var2.beforeAttack() != null) {
                         var2.beforeAttack().run();
@@ -139,7 +139,7 @@ public final class l {
                      this.w(var2.minCps(), var2.maxCps(), var2.tpsSync(), var2.blatant());
                   }
 
-                  AuraModule.c = (boolean)0;
+                  AuraModule.c = false;
                   this.z = 0L;
                   return true;
                }
@@ -171,12 +171,12 @@ public final class l {
       var4.field_1761.method_2918(var1, var2);
       AuraModule.e(var1, "attack-after");
       w6.M(var1, class_1268.field_5808);
-      this.h = (boolean)0;
+      this.h = false;
       this.L++;
    }
 
    public void p() {
-      this.h = (boolean)1;
+      this.h = true;
       this.I = 0L;
    }
 
@@ -230,7 +230,7 @@ public final class l {
 
    private void V(class_746 var1) {
       this.z = System.currentTimeMillis() + 1200L;
-      AuraModule.c = (boolean)1;
+      AuraModule.c = true;
       g(var1);
    }
 
@@ -383,11 +383,11 @@ public final class l {
 
    public void H() {
       this.L = 0;
-      this.h = (boolean)1;
+      this.h = true;
       this.U = 0L;
-      this.P = (boolean)0;
+      this.P = false;
       this.z = 0L;
-      AuraModule.c = (boolean)0;
+      AuraModule.c = false;
    }
 
    public record b(

@@ -294,7 +294,7 @@ public final class HitSoundsModule extends Module {
 
    private void C(String var1) {
       if (!this.k) {
-         this.k = (boolean)1;
+         this.k = true;
          q8.G("HitSounds", var1);
       }
    }
@@ -302,7 +302,7 @@ public final class HitSoundsModule extends Module {
    @Override
    public void onEnable() {
       this.r();
-      this.k = (boolean)0;
+      this.k = false;
       q8.G("HitSounds", "Local attack feedback enabled: sound={}, reference sample gain, paired local voices, Minecraft Players volume", this.a.getValue());
    }
 
@@ -335,7 +335,7 @@ public final class HitSoundsModule extends Module {
       this.Q = null;
       this.L = 0L;
       this.U = null;
-      this.O = (boolean)0;
+      this.O = false;
       this.b = null;
       this.u = null;
       this.N = Integer.MIN_VALUE;

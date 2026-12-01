@@ -7,8 +7,8 @@ public abstract class lc {
    public int g;
    public int d;
    public int w = 24;
-   public boolean I = (boolean)1;
-   public boolean N = (boolean)1;
+   public boolean I = true;
+   public boolean N = true;
    public boolean M;
    public boolean q;
 
@@ -47,8 +47,8 @@ public abstract class lc {
    }
 
    public void blur() {
-      this.M = (boolean)0;
-      this.q = (boolean)0;
+      this.M = false;
+      this.q = false;
       this.release();
    }
 }

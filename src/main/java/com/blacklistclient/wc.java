@@ -166,7 +166,7 @@ public final class wc {
    private static void U(WorldExtractionContext var0) {
       b9.W(var0.frustum());
       g = var0.worldState();
-      B = (boolean)0;
+      B = false;
 
       for (uu var2 : q) {
          y(var2.V(), () -> var2.U(var0));
@@ -256,7 +256,7 @@ public final class wc {
       K = null;
       SelfVisualsModule var16 = SelfVisualsModule.o();
       d = null;
-      u = (boolean)0;
+      u = false;
       k = 0.0;
       if (var16 != null && var16.Q() && var16.T()) {
          y("SelfVisuals", () -> {
@@ -265,7 +265,7 @@ public final class wc {
             S = var16.S();
             t = ez.a;
             k = var16.d() && var16.j.getValue() ? var16.r.getValue() : 0.0;
-            u = (boolean)(!var16.s() || !var16.z.getValue() || var16.d() && b0.r == t_.t.A ? 0 : 1);
+            u = !(!var16.s() || !var16.z.getValue() || var16.d() && b0.r == t_.t.A);
          });
       }
    }
@@ -514,7 +514,7 @@ public final class wc {
 
    private static void X(WorldRenderContext var0) {
       if (j != t_.g) {
-         c = (boolean)0;
+         c = false;
       }
 
       if (!c && var0.matrices() != null && var0.worldState() == g) {
@@ -529,7 +529,7 @@ public final class wc {
 
             try {
                H();
-               B = (boolean)1;
+               B = true;
                class_10017 var4 = K;
                var3 = "SelfVisuals outline mask / player material before translucent terrain";
                m(var0, var4);
@@ -545,7 +545,7 @@ public final class wc {
                   h7.S();
                }
             } catch (RuntimeException var9) {
-               c = (boolean)1;
+               c = true;
                q8.u("Render", "VisualRuntime stage=" + var3 + "; output attachments restored; retry on resource reload", var9);
             } finally {
                RenderSystem.outputColorTextureOverride = var1;
@@ -591,7 +591,7 @@ public final class wc {
 
    private static void B(WorldRenderContext var0) {
       if (j != t_.g) {
-         c = (boolean)0;
+         c = false;
       }
 
       if (!c && var0.matrices() != null && var0.worldState() == g) {
@@ -746,7 +746,7 @@ public final class wc {
                   t_.s();
                }
             } catch (RuntimeException var28) {
-               c = (boolean)1;
+               c = true;
                q8.u("Render", "VisualRuntime stage=" + var4 + "; output attachments restored; retry on resource reload", var28);
             } finally {
                RenderSystem.outputColorTextureOverride = var2;

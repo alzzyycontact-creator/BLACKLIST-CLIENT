@@ -33,7 +33,7 @@ public class lo extends lb<Double> {
    }
 
    public lo j() {
-      this.z = (boolean)1;
+      this.z = true;
       return this;
    }
 

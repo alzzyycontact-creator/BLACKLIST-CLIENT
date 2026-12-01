@@ -28,7 +28,7 @@ public final class l5 extends lc {
       this.p = var3;
       this.S = var4;
       this.w = var3 ? 16 : (var4 ? 26 : 22);
-      this.N = (boolean)0;
+      this.N = false;
    }
 
    public static l5 q(String var0) {

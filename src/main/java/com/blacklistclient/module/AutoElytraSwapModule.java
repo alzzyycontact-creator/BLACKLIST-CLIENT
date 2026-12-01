@@ -118,7 +118,7 @@ public final class AutoElytraSwapModule extends Module {
       this.I = this.p = -1L;
       this.B = null;
       this.m = class_243.field_1353;
-      this.z = (boolean)0;
+      this.z = false;
       w.N(this);
       this.S.n();
    }
@@ -178,7 +178,7 @@ public final class AutoElytraSwapModule extends Module {
       int var3 = this.B != null && w(var2.method_1020(this.B), this.m) ? 1 : 0;
       this.B = var2;
       this.m = var1.method_18798();
-      return (boolean)var3;
+      return (var3 != 0);
    }
 
    private void E(class_746 var1) {
@@ -283,7 +283,7 @@ public final class AutoElytraSwapModule extends Module {
          if (this.v(var1) && P(var2)) {
             this.D = var3 != 0 ? var1 : -1;
             this.f();
-            q8.G("ElytraSwap", "Elytra equipped from inventory slot {}; chestplate kept there: {}", var1, Boolean.valueOf((boolean)var3));
+            q8.G("ElytraSwap", "Elytra equipped from inventory slot {}; chestplate kept there: {}", var1, Boolean.valueOf((var3 != 0)));
          }
       }
    }

@@ -5,7 +5,7 @@ import net.minecraft.class_1294;
 
 public class FullbrightModule extends Module {
    private final li d = this.addSetting(new li("Mode", "Brightness method", "Gamma", "Gamma", "NightVision"));
-   private static boolean J = (boolean)0;
+   private static boolean J = false;
    private double i = 1.0;
    private String s = null;
 
@@ -15,7 +15,7 @@ public class FullbrightModule extends Module {
 
    @Override
    public void onEnable() {
-      J = (boolean)1;
+      J = true;
       this.s = null;
    }
 
@@ -53,7 +53,7 @@ public class FullbrightModule extends Module {
 
    @Override
    public void onDisable() {
-      J = (boolean)0;
+      J = false;
       if ("Gamma".equals(this.s)) {
          this.p(this.i);
       } else if (this.isInGame()) {

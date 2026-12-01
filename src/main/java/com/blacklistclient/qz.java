@@ -110,17 +110,17 @@ final class qz {
 
    boolean G() {
       boolean[] var1 = new boolean[]{false};
-      this.z.method_71060(var1x -> var1[0] = (boolean)1, class_11325.field_60315);
+      this.z.method_71060(var1x -> var1[0] = true, class_11325.field_60315);
       if (!var1[0]) {
-         this.z.method_71068(var1x -> var1[0] = (boolean)1);
+         this.z.method_71068(var1x -> var1[0] = true);
       }
 
       if (!var1[0]) {
-         this.z.method_71064(var1x -> var1[0] = (boolean)1);
+         this.z.method_71064(var1x -> var1[0] = true);
       }
 
       if (!var1[0]) {
-         this.z.method_71071(var1x -> var1[0] = (boolean)1);
+         this.z.method_71071(var1x -> var1[0] = true);
       }
 
       return var1[0];
@@ -133,8 +133,8 @@ final class qz {
          CommandEncoder var4 = RenderSystem.getDevice().createCommandEncoder();
          var4.clearColorTexture(this.X.method_30277(), 0);
          this.G = var1;
-         this.D = (boolean)0;
-         this.J = (boolean)0;
+         this.D = false;
+         this.J = false;
       }
    }
 
@@ -147,7 +147,7 @@ final class qz {
    private void i() {
       if (!this.D) {
          this.X.method_29329(class_310.method_1551().method_1522());
-         this.D = (boolean)1;
+         this.D = true;
       }
    }
 
@@ -157,7 +157,7 @@ final class qz {
       this.E = m(this.E, "BlackList Stream Proof sky", var3.field_1482, var3.field_1481, true);
       if (!this.J) {
          RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(this.E.method_30277(), 0, this.E.method_30278(), 1.0);
-         this.J = (boolean)1;
+         this.J = true;
       }
 
       return this.E;
@@ -550,7 +550,7 @@ final class qz {
          return false;
       } else {
          qz.a var9 = var6;
-         var9.d = (boolean)1;
+         var9.d = true;
          RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(this.j.method_30277(), var9.U, 0L, () -> {
             try {
                if (!var9.e && var1 > this.s) {
@@ -579,7 +579,7 @@ final class qz {
             } catch (RuntimeException var17) {
                q8.O("StreamProof", "Read-back delivery failed; the overlay keeps its previous frame", var17);
             } finally {
-               var9.d = (boolean)0;
+               var9.d = false;
                if (var9.e && var9.U != null) {
                   var9.U.close();
                   var9.U = null;
@@ -620,13 +620,13 @@ final class qz {
             f2.a(var4);
          }
 
-         this.T = (boolean)1;
+         this.T = true;
          q8.G("StreamProof", "Layer pipelines compiled");
       }
    }
 
    private void S(String var1, RuntimeException var2) {
-      this.Z = (boolean)1;
+      this.Z = true;
       q8.u("StreamProof", "Layer stage=" + var1 + " failed; Stream Proof falls back to normal drawing until it is re-enabled", var2);
    }
 
@@ -656,16 +656,16 @@ final class qz {
       }
 
       this.t = this.X = this.E = this.B = this.L = this.j = null;
-      this.n = (boolean)0;
+      this.n = false;
       this.a = null;
       this.y = -1L;
-      this.D = this.J = (boolean)0;
+      this.D = this.J = false;
 
       for (int var5 = 0; var5 < 3; var5++) {
          qz.a var6 = this.Q[var5];
          if (var6 != null) {
             if (var6.d) {
-               var6.e = (boolean)1;
+               var6.e = true;
             } else if (var6.U != null) {
                var6.U.close();
             }
@@ -677,8 +677,8 @@ final class qz {
       this.G = -1L;
       this.s = -1L;
       this.C = 0;
-      this.Z = (boolean)0;
-      this.T = (boolean)0;
+      this.Z = false;
+      this.T = false;
    }
 
    private static RenderPipeline s(String var0, String... var1) {

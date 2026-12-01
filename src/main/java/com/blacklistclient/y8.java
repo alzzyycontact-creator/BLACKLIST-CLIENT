@@ -120,8 +120,8 @@ public final class y8 implements AutoCloseable {
    @Override
    public void close() {
       synchronized (this.j) {
-         this.I = (boolean)1;
-         this.T = (boolean)0;
+         this.I = true;
+         this.T = false;
          this.U++;
          bh.publish(bh.d.k, null);
          this.j.notifyAll();
@@ -227,7 +227,7 @@ public final class y8 implements AutoCloseable {
                         }
 
                         var35.o = Long.MAX_VALUE;
-                        var35.y = (boolean)1;
+                        var35.y = true;
                         var1 = 0;
                         bh.publish(bh.d.f, var6);
                         this.b

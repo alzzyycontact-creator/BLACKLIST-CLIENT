@@ -118,7 +118,7 @@ public final class qr extends q7 {
 
    @Override
    public void clearQueue() {
-      this.zK = (boolean)0;
+      this.zK = false;
       this.zm = -1;
       if (this.z9 != null) {
          this.abortSwap();
@@ -233,7 +233,7 @@ public final class qr extends q7 {
             this.zb = var5 == null ? null : var5.method_10062();
             this.zm = this.T();
             this.zd = this.f(this.zm);
-            this.zK = (boolean)1;
+            this.zK = true;
             this.zU = 0;
             this.zR = "no map change";
             yq.R("HigherLower Activation target=" + this.zq.B() + " reference=" + this.zp + " recommendation=" + this.zm);
@@ -320,7 +320,7 @@ public final class qr extends q7 {
                   var18.X.put(var13, var17.method_46651(var18.J[var13].method_7947() + 1));
                   this.z9 = var18;
                   var18.x = 1;
-                  this.zK = (boolean)0;
+                  this.zK = false;
                   this.q(var1);
                   yq.E(
                      "HigherLower",
@@ -361,7 +361,7 @@ public final class qr extends q7 {
       this.zV = var1;
       this.zg = var2;
       this.zH = class_310.method_1551().field_1724.method_31548().method_5438(var2).method_46651(1);
-      this.zK = (boolean)0;
+      this.zK = false;
       this.zm = -1;
       this.zA.clear();
    }
@@ -454,7 +454,7 @@ public final class qr extends q7 {
                   }
 
                   yq.R("HigherLower Click confirmed " + c(var2));
-                  var2.b = (boolean)0;
+                  var2.b = false;
                   if (!var2.m && var2.g == 3) {
                      var2.X.put(var2.y, var2.l.get(var2.C).method_7972());
                   }
@@ -639,7 +639,7 @@ public final class qr extends q7 {
                var4,
                var10.method_7947(),
                var11.method_7947(),
-               (boolean)var12,
+               (var12 != 0),
                Math.min(var26.method_7676(var10), var10.method_7914()),
                Math.min(var7.method_7676(var10), var10.method_7914())
             );
@@ -648,7 +648,7 @@ public final class qr extends q7 {
                var4,
                var8.method_7947(),
                var9.method_7947(),
-               (boolean)var12,
+               (var12 != 0),
                Math.min(var26.method_7676(var8), var8.method_7914()),
                Math.min(var7.method_7676(var8), var8.method_7914())
             );
@@ -663,7 +663,7 @@ public final class qr extends q7 {
                var5.C = var4;
                var5.n = (var11.method_7960() ? var10 : var11).method_46651(var13.placement().slotCount());
                var5.Z = class_1799.field_8037;
-               var5.b = (boolean)1;
+               var5.b = true;
                var5.F = 0;
                class_634 var15 = var1.method_1562();
                class_640 var16 = var15 == null ? null : var15.method_2871(var1.field_1724.method_5667());
@@ -675,12 +675,12 @@ public final class qr extends q7 {
                   int var18 = var17 == 1 ? var4 : var3;
                   int var19 = var17 == 0 ? var13.pickupButton() : (var17 == 1 ? 1 : 0);
                   var5.r = var19;
-                  this.za = (boolean)(var17 == var13.clicks() - 1 ? 1 : 0);
+                  this.za = (var17 == var13.clicks() - 1);
 
                   try {
                      var1.field_1761.method_2906(var2.field_7763, var18, var19, class_1713.field_7790, var1.field_1724);
                   } finally {
-                     this.za = (boolean)0;
+                     this.za = false;
                   }
 
                   int var20 = var17 == 2 ? var13.returned().slotCount() : var13.pickup().slotCount();
@@ -724,18 +724,18 @@ public final class qr extends q7 {
          } else {
             var5.n = (var6.method_7960() ? var7 : var6).method_46651(var8.slotCount());
             var5.Z = (var7.method_7960() ? var6 : var7).method_46651(var8.cursorCount());
-            var5.b = (boolean)1;
+            var5.b = true;
             var5.C = var3;
             var5.r = var4;
             var5.F = 0;
             var5.V.Q(var2, var3, this.z2);
             var5.P = var5.D = var5.G = "none";
-            this.za = (boolean)1;
+            this.za = true;
 
             try {
                var1.field_1761.method_2906(var2.field_7763, var3, var4, class_1713.field_7790, var1.field_1724);
             } finally {
-               this.za = (boolean)0;
+               this.za = false;
             }
 
             yq.R("HigherLower Click issued " + c(var5));
@@ -781,7 +781,7 @@ public final class qr extends q7 {
 
          var7.s = var3.method_7972();
          var7.D = var7.G = "full";
-         var7.Y = (boolean)1;
+         var7.Y = true;
          var7.a.v();
          if (var7.b) {
             var7.V.O(var7.c, var4, true, -1, true);
@@ -958,10 +958,10 @@ public final class qr extends q7 {
 
    private void V(class_310 var1, class_1703 var2, qr.j var3) {
       var3.X.clear();
-      var3.b = (boolean)0;
+      var3.b = false;
       this.zL = -1;
       if (!var3.K) {
-         var3.K = (boolean)1;
+         var3.K = true;
          yq.E("HigherLower", "Manual recovery required: clear cursor, restore baseline slots and return any source surplus");
       }
 
@@ -972,7 +972,7 @@ public final class qr extends q7 {
 
    private void c(String var1) {
       if (this.z9 != null && !this.z9.m) {
-         this.z9.m = (boolean)1;
+         this.z9.m = true;
          this.z9.L = var1;
          yq.E("HigherLower", "Exchange failed: " + var1 + "; parking cursor without replay");
       }
@@ -994,7 +994,7 @@ public final class qr extends q7 {
          if (var2) {
             yq.X("HigherLower", var3.W, var3.B, this.getTemplateIdForValue(var3.B));
             this.n(var3.B, var3.y);
-            this.zF = (boolean)1;
+            this.zF = true;
             if (var1.field_1773.field_4012 instanceof l0 var5) {
                var5.blacklistRig$releaseHeldMap(this, var1.field_1724.method_6047());
             }
@@ -1021,7 +1021,7 @@ public final class qr extends q7 {
       if (var1.field_1761 != null && var1.method_1562() != null && !var1.field_1724.method_5715() && !var1.field_1690.field_1904.method_1434()) {
          class_3965 var3 = T(var1, var2.d);
          if (var3 != null) {
-            var2.A = (boolean)1;
+            var2.A = true;
             this.U(var1, var3, var1x -> var2.a.L(var1x, var2.x));
          }
       }
@@ -1044,12 +1044,12 @@ public final class qr extends q7 {
    private void z() {
       class_310 var1 = class_310.method_1551();
       if (!this.zw && !this.za && this.z9 != null && var1.field_1724 != null && var1.field_1687 != null) {
-         this.zw = (boolean)1;
+         this.zw = true;
 
          try {
             this.G(var1);
          } finally {
-            this.zw = (boolean)0;
+            this.zw = false;
          }
       }
    }
@@ -1082,12 +1082,12 @@ public final class qr extends q7 {
          yq.R("HigherLower Dispenser opened sync=" + var2 + " " + var3.a.E());
          if (var4 != 0) {
             this.c("unsolicited or mid-transfer container replacement");
-            var3.b = (boolean)0;
+            var3.b = false;
          }
 
          var3.q = var2;
          var3.H = System.nanoTime();
-         var3.Y = (boolean)0;
+         var3.Y = false;
          var3.c = class_310.method_1551().field_1724.field_7512;
          var3.V.Q(var3.c, -1, this.z2);
          var3.F = 0;
@@ -1168,7 +1168,7 @@ public final class qr extends q7 {
       }
 
       this.zL = var2;
-      this.zF = (boolean)0;
+      this.zF = false;
       this.z5 = this.projectSlot(var2, var1.field_1724.method_6047()).method_7972();
    }
 

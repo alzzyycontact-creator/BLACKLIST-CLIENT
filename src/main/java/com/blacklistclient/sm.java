@@ -73,7 +73,7 @@ public final class sm {
    }
 
    public static void O() {
-      WorldRenderEvents.START_MAIN.register((StartMain)var0 -> a = (boolean)0);
+      WorldRenderEvents.START_MAIN.register((StartMain)var0 -> a = false);
       WorldRenderEvents.BEFORE_TRANSLUCENT.addPhaseOrdering(v, Event.DEFAULT_PHASE);
       WorldRenderEvents.BEFORE_TRANSLUCENT.register(v, sm::C);
       WorldRenderEvents.END_MAIN.addPhaseOrdering(v, Event.DEFAULT_PHASE);
@@ -82,7 +82,7 @@ public final class sm {
 
    public static void x(Matrix4f var0) {
       U.set(var0);
-      i = (boolean)1;
+      i = true;
    }
 
    public static boolean J(Matrix4f var0) {
@@ -94,7 +94,7 @@ public final class sm {
    }
 
    private static void C(WorldRenderContext var0) {
-      a = (boolean)0;
+      a = false;
       if (!n && !wi.E()) {
          a = y(var0, sm.y.u);
       }
@@ -102,7 +102,7 @@ public final class sm {
 
    private static void E(WorldRenderContext var0) {
       sm.y var1 = a && x != null ? sm.y.L : sm.y.x;
-      a = (boolean)0;
+      a = false;
       if (y(var0, var1)) {
          String var2 = var1 == sm.y.L
             ? "before translucent terrain, then translucent surfaces by their own depth"
@@ -149,8 +149,8 @@ public final class sm {
 
          if (F != t_.g) {
             X();
-            n = (boolean)0;
-            J = (boolean)0;
+            n = false;
+            J = false;
             F = t_.g;
          }
 
@@ -183,7 +183,7 @@ public final class sm {
 
             var8 = "parameters";
             if (!i && !r) {
-               r = (boolean)1;
+               r = true;
                q8.L("Fog", "World projection was not captured; using the unbobbed camera projection");
             }
 
@@ -259,7 +259,7 @@ public final class sm {
             c5.V("Distance fog passes", 1L);
             return true;
          } catch (RuntimeException var39) {
-            J = (boolean)1;
+            J = true;
 
             try {
                X();
@@ -296,7 +296,7 @@ public final class sm {
          RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(var1, b, 0, 0, 0, 0, 0, var1.getWidth(0), var1.getHeight(0));
          return true;
       } catch (RuntimeException var4) {
-         n = (boolean)1;
+         n = true;
 
          try {
             o();
@@ -373,18 +373,18 @@ public final class sm {
          Object var0 = Class.forName("net.irisshaders.iris.api.v0.IrisApi").getMethod("getInstance").invoke(null);
          boolean var1 = (Boolean)var0.getClass().getMethod("isShaderPackInUse").invoke(var0);
          if (var1 && !X) {
-            X = (boolean)1;
+            X = true;
             q8.G("Fog", "Iris shader pack in use; fog paused");
          }
 
          if (!var1) {
-            X = (boolean)0;
+            X = false;
          }
 
          return var1;
       } catch (ReflectiveOperationException | RuntimeException var2) {
          if (!X) {
-            X = (boolean)1;
+            X = true;
             q8.L("Fog", "Iris detected without its API; fog paused");
          }
 
@@ -393,7 +393,7 @@ public final class sm {
    }
 
    public static void X() {
-      a = (boolean)0;
+      a = false;
 
       try {
          for (int var0 = 0; var0 < R.length; var0++) {
