@@ -21,14 +21,14 @@ import net.minecraft.class_8015;
 
 public final class hh extends class_437 implements c2 {
    private static final x.i e = new x.i();
-   private static final yx.f n = new yx.f();
+   private static final yx.Type_f n = new yx.Type_f();
    private static final String u = "BlackList Client";
-   private static final uw.r Z = uw.r.m;
+   private static final uw.Type_r Z = uw.Type_r.m;
    private static final float z = 0.45F;
    private static final float T = 1.1F;
    private final x m = e.J();
    private final List<wn> q = new ArrayList<>();
-   private final List<hh.d> C = new ArrayList<>();
+   private final List<hh.Type_d> C = new ArrayList<>();
    private hc f;
    private wn j;
    private wn k;
@@ -48,7 +48,7 @@ public final class hh extends class_437 implements c2 {
       super(class_2561.method_43470("BlackList Client"));
    }
 
-   public static boolean D() {
+   public static boolean D$asboolean() {
       BlackListClient var0 = BlackListClient.b();
       return var0 == null || var0.e() == null || var0.e().F().A;
    }
@@ -61,29 +61,29 @@ public final class hh extends class_437 implements c2 {
          this.m.a();
       }
 
-      this.j = (wn)this.method_37063(new wn(class_2561.method_43471("menu.singleplayer"), wn.c.H, () -> this.G(new class_526(this)), this.f.navigation(0)));
-      this.method_37063(new wn(class_2561.method_43471("menu.multiplayer"), wn.c.H, () -> this.G(new class_500(this)), this.f.navigation(1)));
-      this.method_37063(new wn(class_2561.method_43471("menu.online"), wn.c.H, () -> this.G(new class_4325(this)), this.f.navigation(2)));
+      this.j = (wn)this.method_37063(new wn(class_2561.method_43471("menu.singleplayer"), wn.Type_c.H, () -> this.G(new class_526(this)), this.f.navigation(0)));
+      this.method_37063(new wn(class_2561.method_43471("menu.multiplayer"), wn.Type_c.H, () -> this.G(new class_500(this)), this.f.navigation(1)));
+      this.method_37063(new wn(class_2561.method_43471("menu.online"), wn.Type_c.H, () -> this.G(new class_4325(this)), this.f.navigation(2)));
       this.method_37063(
-         new wn(class_2561.method_43470("Minecraft Settings"), wn.c.i, () -> this.G(new class_429(this, this.field_22787.field_1690)), this.f.navigation(3))
+         new wn(class_2561.method_43470("Minecraft Settings"), wn.Type_c.i, () -> this.G(new class_429(this, this.field_22787.field_1690)), this.f.navigation(3))
       );
-      this.method_37063(new wn(class_2561.method_43470("Client"), wn.c.i, () -> this.G(tm.y(this)), this.f.navigation(4)));
-      this.method_37063(new wn(class_2561.method_43471("menu.quit"), wn.c.j, this.field_22787::method_1592, this.f.navigation(5)));
+      this.method_37063(new wn(class_2561.method_43470("Client"), wn.Type_c.i, () -> this.G(tm.y(this)), this.f.navigation(4)));
+      this.method_37063(new wn(class_2561.method_43471("menu.quit"), wn.Type_c.j, this.field_22787::method_1592, this.f.navigation(5)));
       yx.x var1 = u_.d(this.f);
       this.r = (wn)this.method_37063(
          new wn(
             class_2561.method_43470("Switch account: " + this.field_22787.method_1548().method_1676()),
-            wn.c.J,
+            wn.Type_c.J,
             () -> this.field_22787.method_1507(new com.blacklistclient.account.OfflineAccountsScreen(this, this.A::a)),
             var1.visible() ? var1.name() : this.f.account()
          )
       );
       this.A.W(new ue.c(this.r.method_46426(), this.r.method_46427(), this.r.method_25368(), this.r.method_25364()));
       this.r.G = var1x -> {
-         String var2 = uw.n(this.field_22787.method_1548().method_1676(), this.r.method_25368() - 32, uw.r.M);
-         int var3x = uw.z(var2, uw.r.M);
+         String var2 = uw.n(this.field_22787.method_1548().method_1676(), this.r.method_25368() - 32, uw.Type_r.M);
+         int var3x = uw.z(var2, uw.Type_r.M);
          int var4x = this.r.method_46426() + (this.r.method_25368() - var3x - 14) / 2;
-         uw.D(var1x, var2, var4x, this.r.method_46427() + 4, ei.R(-1513240, this.r.G()), uw.r.M);
+         uw.D(var1x, var2, var4x, this.r.method_46427() + 4, ei.R(-1513240, this.r.G()), uw.Type_r.M);
          lx.N(var1x, lx.n(this.A.M() ? "chevron-up" : "chevron-down"), var4x + var3x + 5, this.r.method_46427() + 4, 9, ei.R(-5592406, this.r.G()));
          double var5 = this.r.s();
          wn.I(
@@ -101,14 +101,14 @@ public final class hh extends class_437 implements c2 {
          }
       }
 
-      this.k = (wn)this.method_37063(new wn(class_2561.method_43470("Press to enter"), wn.c.H, this::k, com.blacklistclient.x.g(this.field_22789, this.field_22790)));
+      this.k = (wn)this.method_37063(new wn(class_2561.method_43470("Press to enter"), wn.Type_c.H, this::k, com.blacklistclient.x.g(this.field_22789, this.field_22790)));
       this.d = UpdateLayout.notice(this.field_22789, this.field_22790);
-      this.H = (wn)this.method_37063(new wn(class_2561.method_43470("View update"), wn.c.i, () -> {
+      this.H = (wn)this.method_37063(new wn(class_2561.method_43470("View update"), wn.Type_c.i, () -> {
          UpdateRuntime.later();
          this.G(tk.Q(this, "Updates"));
       }, this.d.open()));
-      this.Y = (wn)this.method_37063(new wn(class_2561.method_43470("Later"), wn.c.j, UpdateRuntime::later, this.d.later()));
-      this.D();
+      this.Y = (wn)this.method_37063(new wn(class_2561.method_43470("Later"), wn.Type_c.j, UpdateRuntime::later, this.d.later()));
+      this.D$asvoid();
       q8.v(
          "Menu",
          "Text navigation initialized at {}x{}; bordered labels, Realms under Multiplayer, direct Minecraft options",
@@ -135,7 +135,7 @@ public final class hh extends class_437 implements c2 {
 
    public void method_25394(class_332 var1, int var2, int var3, float var4) {
       this.b();
-      x.v var5 = this.m.p(this.f, this.e());
+      x.Type_v var5 = this.m.p(this.f, this.e());
       if (this.O().l && this.e()) {
          this.o(var1);
       }
@@ -210,7 +210,7 @@ public final class hh extends class_437 implements c2 {
          if (!this.d.compact()) {
             ue.c var2 = this.d.surface();
             ws.r(var1, var2.x(), var2.y(), var2.width(), var2.height(), 5.0F, -451208421);
-            uw.D(var1, uw.R(UpdateRuntime.noticeTitle(), var2.width() - 16), var2.x() + 8, var2.y() + 9, -2171170, uw.r.V);
+            uw.D(var1, uw.R(UpdateRuntime.noticeTitle(), var2.width() - 16), var2.x() + 8, var2.y() + 9, -2171170, uw.Type_r.V);
             String var3 = UpdateRuntime.noticeDetail();
             uw.z(var1, uw.R(var3, var2.width() - 16), var2.x() + 8, var2.y() + 25, -6513508);
          }
@@ -235,7 +235,7 @@ public final class hh extends class_437 implements c2 {
       float var4 = this.f.brandScale() * 1.375F;
       float var5 = (float)(var3.y() + var3.height() / 2.0 - 4.6F * var4 + var2.lift());
       if (!(var2.clip() <= var2.x()) && !this.C.isEmpty()) {
-         for (hh.d var7 : this.C) {
+         for (hh.Type_d var7 : this.C) {
             double var8 = var2.x() + var7.x() * var4;
             double var10 = Math.max(1.0F, var7.width() * var4);
             double var12 = Math.clamp((var8 + var10 - var2.clip()) / var10, 0.0, 1.0);
@@ -271,7 +271,7 @@ public final class hh extends class_437 implements c2 {
          String var4 = "BlackList Client".substring(var2, var2 + Character.charCount(var3));
          var2 += var4.length();
          float var5 = uw.t(var4, Z);
-         this.C.add(new hh.d(var4, var1, var5));
+         this.C.add(new hh.Type_d(var4, var1, var5));
          var1 += var5;
       }
    }
@@ -321,7 +321,7 @@ public final class hh extends class_437 implements c2 {
       long var1 = System.nanoTime();
       int var3 = this.field_22787.method_18506() == null && this.field_22787.method_1569() ? 1 : 0;
       this.m.h(var1, (boolean)var3, this.e());
-      this.D();
+      this.D$asvoid();
       if (!this.D && this.field_22787.method_18506() == null) {
          this.D = true;
          q8.G("Menu", "Launch presentation: {}; Enter, Space or click to enter; another press skips motion", this.m.l());
@@ -330,7 +330,7 @@ public final class hh extends class_437 implements c2 {
       return this.m;
    }
 
-   private void D() {
+   private void D$asvoid() {
       if (this.k != null) {
          this.k.field_22764 = (!this.m.W() && this.m.A(this.e()).alpha() > 0.0);
          this.k.field_22763 = this.m.F();
@@ -378,7 +378,7 @@ public final class hh extends class_437 implements c2 {
       this.b();
       if (this.m.z(this.e())) {
          this.method_48267();
-         this.D();
+         this.D$asvoid();
          q8.G("Menu", "Entry accepted; logo anticipation and side arc into the lockup, then the wordmark slides out from behind it while the menu staggers in");
       }
    }
@@ -403,7 +403,7 @@ public final class hh extends class_437 implements c2 {
          this.A.Q();
          this.method_48267();
          this.p.k();
-         this.D();
+         this.D$asvoid();
          q8.G("Menu", "Logo clicked; rewinding the entrance to the welcome pose ({})", this.e() ? "animated" : "reduced motion");
       }
    }
@@ -431,7 +431,7 @@ public final class hh extends class_437 implements c2 {
                this.k();
             } else {
                this.m.j();
-               this.D();
+               this.D$asvoid();
             }
 
             return true;
@@ -439,7 +439,7 @@ public final class hh extends class_437 implements c2 {
 
          if (!this.m.F()) {
             this.m.j();
-            this.D();
+            this.D$asvoid();
          }
 
          if (this.m.F()) {
@@ -467,12 +467,12 @@ public final class hh extends class_437 implements c2 {
                this.k();
             } else {
                this.m.j();
-               this.D();
+               this.D$asvoid();
             }
          }
 
          return true;
-      } else if (s2.m(var1) == 0 && this.p.P(var1.comp_4798(), var1.comp_4799())) {
+      } else if (s2.m(var1) == 0 && this.p.P$asboolean(var1.comp_4798(), var1.comp_4799())) {
          this.O = true;
          this.A.Q();
          this.method_48267();
@@ -505,12 +505,12 @@ public final class hh extends class_437 implements c2 {
    }
 
    public void method_16014(double var1, double var3) {
-      this.p.P(var1, var3);
+      this.p.P$asvoid(var1, var3);
       super.method_16014(var1, var3);
    }
 
    public boolean method_25403(class_11909 var1, double var2, double var4) {
-      this.p.P(var1.comp_4798(), var1.comp_4799());
+      this.p.P$asvoid(var1.comp_4798(), var1.comp_4799());
       return this.p.y() || super.method_25403(var1, var2, var4);
    }
 
@@ -549,6 +549,6 @@ public final class hh extends class_437 implements c2 {
       return false;
    }
 
-   private record d(String text, float x, float width) {
+   private record Type_d(String text, float x, float width) {
    }
 }

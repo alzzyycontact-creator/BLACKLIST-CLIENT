@@ -49,7 +49,7 @@ public final class BlockOverlayModule extends Module {
    private int u = -1;
    private boolean O;
    private boolean j;
-   private static final RenderStateDataKey<BlockOverlayModule.x> E = RenderStateDataKey.create(() -> "BlackList block overlay");
+   private static final RenderStateDataKey<BlockOverlayModule.Type_x> E = RenderStateDataKey.create(() -> "BlackList block overlay");
 
    public BlockOverlayModule() {
       super("Block Overlay", "Highlight the block you aim at", Category.VISUALS, -1);
@@ -146,8 +146,8 @@ public final class BlockOverlayModule extends Module {
                      }
 
                      qw.c var11 = this.L.U(var7, qo.x(), this.w.getValue() / 1000.0);
-                     BlockOverlayModule.x var9 = this.Q != null && var11.bounds() != null
-                        ? new BlockOverlayModule.x(
+                     BlockOverlayModule.Type_x var9 = this.Q != null && var11.bounds() != null
+                        ? new BlockOverlayModule.Type_x(
                            this.e,
                            this.Q,
                            var11.bounds().method_1014(0.002),
@@ -182,8 +182,8 @@ public final class BlockOverlayModule extends Module {
       return this.Q;
    }
 
-   private static BlockOverlayModule.x p(class_11658 var0) {
-      return (BlockOverlayModule.x)var0.getData(E);
+   private static BlockOverlayModule.Type_x p(class_11658 var0) {
+      return (BlockOverlayModule.Type_x)var0.getData(E);
    }
 
    public boolean n(class_2338 var1, class_11658 var2) {
@@ -191,7 +191,7 @@ public final class BlockOverlayModule extends Module {
          return false;
       }
 
-      BlockOverlayModule.x var3 = p(var2);
+      BlockOverlayModule.Type_x var3 = p(var2);
       return this.isRuntimeActive() && !this.O && wc.l() && var3 != null && var1.equals(var3.selected);
    }
 
@@ -200,13 +200,13 @@ public final class BlockOverlayModule extends Module {
          return false;
       }
 
-      BlockOverlayModule.x var2 = p(var1);
+      BlockOverlayModule.Type_x var2 = p(var1);
       return this.isRuntimeActive() && var2 != null && var2.alpha > 0.001 && var2.glow > 0.0;
    }
 
    public void E(f1 var1, boolean var2, class_11658 var3) {
       if (this.isEnabled()) {
-         BlockOverlayModule.x var4 = p(var3);
+         BlockOverlayModule.Type_x var4 = p(var3);
          if (this.isRuntimeActive() && var4 != null && !(var4.alpha < 0.001) && (!var2 || !(var4.glow <= 0.0))) {
             long var5 = c5.X();
             wr.d(var1, var2, var4.geometry, var4.bounds, var4.alpha, var4.color, var4.opacity, var4.width, var4.fillOpacity, var4.glow);
@@ -215,6 +215,8 @@ public final class BlockOverlayModule extends Module {
       }
    }
 
-   private record x(class_2338 selected, ip geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow) {
+   private record Type_x(
+      class_2338 selected, ip geometry, class_238 bounds, double alpha, int color, double opacity, double width, double fillOpacity, double glow
+   ) {
    }
 }

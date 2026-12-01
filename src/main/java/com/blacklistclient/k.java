@@ -45,52 +45,52 @@ import org.joml.Vector2f;
 import org.joml.Vector3f;
 
 public final class k {
-   private static final Map<k.l, List<cv.z>> Q = new LinkedHashMap<>();
+   private static final Map<k.Type_l, List<cv.z>> Q = new LinkedHashMap<>();
    private static Object d;
    private static Object n;
    private static int B;
    private static int V;
    private static long m;
-   private static List<k.i> z = List.of();
+   private static List<k.Type_i> z = List.of();
    private static long R;
    private static boolean v;
    public static final int U = 8;
    public static final int j = 220;
    private static final qb H = new qb(0.0);
    private static long x = Long.MIN_VALUE;
-   private static k.l W;
+   private static k.Type_l W;
    private static boolean a;
    private static final int L = 224;
    private static final int K = 52;
    private static final int o = 36;
    private static final int E = 12;
    private static final int b = 79;
-   private static final List<k.c> S = List.of(
-      new k.c("miner", "Auto Area Miner", sh::a, new tc.g("Layer 2 of 3", "64%", "Mining toward 120 64 -45", "4m 12s", 0.64)),
-      new k.c("builder", "Auto Builder", s0::u, new tc.g("house", "64%", "Walking to 120 64 -45", "412 placed, 230 missing", 0.64)),
-      new k.c(
+   private static final List<k.Type_c> S = List.of(
+      new k.Type_c("miner", "Auto Area Miner", sh::a$assh, new tc.g("Layer 2 of 3", "64%", "Mining toward 120 64 -45", "4m 12s", 0.64)),
+      new k.Type_c("builder", "Auto Builder", s0::u$ass0, new tc.g("house", "64%", "Walking to 120 64 -45", "412 placed, 230 missing", 0.64)),
+      new k.Type_c(
          "pilot", "Auto Elytra Pilot", sb::m, new tc.g("12,340 blocks left, about 3m 10s", "64%", "Flying to 1000, -2500", "32 rockets, elytra 412/432", 0.64)
       ),
-      new k.c("hunter", "Anchor Hunter", sz::Y, new tc.g("4 anchors, 24/h", "4 of 10", "Going to an anchor", "/rtp in 42s", 0.4))
+      new k.Type_c("hunter", "Anchor Hunter", sz::Y, new tc.g("4 anchors, 24/h", "4 of 10", "Going to an anchor", "/rtp in 42s", 0.4))
    );
-   public static final List<k.l> u = N(
+   public static final List<k.Type_l> u = N(
       List.of(
-         new k.l("watermark", 170, 22, 0.015, 0.02),
-         new k.l("info", 178, 27, 0.015, 0.85),
-         new k.l("modules", 130, 100, 0.98, 0.06),
-         new k.l("target", 224, 52, 0.55, 0.62),
-         new k.l("effects", 150, 58, 0.015, 0.7),
-         new k.l("keybinds", 120, 58, 0.015, 0.35),
-         new k.l("armor", 84, 22, 0.5, 0.9),
-         new k.l("notifications", 260, 178, 0.98, 0.08),
-         new k.l("crosshair", 84, 84, 0.5, 0.5),
-         new k.l("speed", 172, 72, 0.015, 0.55),
-         new k.l("cooldowns", 168, 48, 0.78, 0.08),
-         new k.l("staffs", 168, 48, 0.35, 0.65),
-         new k.l("inventory", 207, 94, 0.04, 0.48),
-         new k.l("keystrokes", 81, 98, 0.985, 0.93),
-         new k.l("island", 300, 20, 0.5, 0.015),
-         new k.l("casino", 168, 140, 0.98, 0.5)
+         new k.Type_l("watermark", 170, 22, 0.015, 0.02),
+         new k.Type_l("info", 178, 27, 0.015, 0.85),
+         new k.Type_l("modules", 130, 100, 0.98, 0.06),
+         new k.Type_l("target", 224, 52, 0.55, 0.62),
+         new k.Type_l("effects", 150, 58, 0.015, 0.7),
+         new k.Type_l("keybinds", 120, 58, 0.015, 0.35),
+         new k.Type_l("armor", 84, 22, 0.5, 0.9),
+         new k.Type_l("notifications", 260, 178, 0.98, 0.08),
+         new k.Type_l("crosshair", 84, 84, 0.5, 0.5),
+         new k.Type_l("speed", 172, 72, 0.015, 0.55),
+         new k.Type_l("cooldowns", 168, 48, 0.78, 0.08),
+         new k.Type_l("staffs", 168, 48, 0.35, 0.65),
+         new k.Type_l("inventory", 207, 94, 0.04, 0.48),
+         new k.Type_l("keystrokes", 81, 98, 0.985, 0.93),
+         new k.Type_l("island", 300, 20, 0.5, 0.015),
+         new k.Type_l("casino", 168, 140, 0.98, 0.5)
       )
    );
    private static final qb k = new qb(1.0);
@@ -109,7 +109,7 @@ public final class k {
       class_1304.field_6169, class_1304.field_6174, class_1304.field_6172, class_1304.field_6166, class_1304.field_6173, class_1304.field_6171
    };
    private static final Set<String> s = Set.of("target", "staffs", "casino", "miner", "builder", "pilot", "hunter");
-   private static final List<k.l> G = u.stream().filter(var0 -> !s.contains(var0.s)).toList();
+   private static final List<k.Type_l> G = u.stream().filter(var0 -> !s.contains(var0.s)).toList();
    private static final cq g = new cq();
    private static final up A = new up();
    private static List<class_1799> C;
@@ -144,7 +144,7 @@ public final class k {
       }
    }
 
-   public static void d(k.l var0, cv.z var1) {
+   public static void d(k.Type_l var0, cv.z var1) {
       if (var1.width() > 0 && var1.height() > 0) {
          Q.computeIfAbsent(var0, var0x -> new ArrayList<>()).add(var1);
       }
@@ -154,20 +154,20 @@ public final class k {
       return "info".equals(var0) ? "watermark" : null;
    }
 
-   public static boolean k(k.l var0) {
+   public static boolean k(k.Type_l var0) {
       String var1 = W(var0.s);
       return var1 != null && var1.equals(var0.m());
    }
 
-   public static void J(k.l var0) {
+   public static void J$asvoid(k.Type_l var0) {
       W = var0;
    }
 
-   public static k.l e() {
+   public static k.Type_l e() {
       return W;
    }
 
-   public static boolean J(k.l var0, int var1, int var2) {
+   public static boolean J(k.Type_l var0, int var1, int var2) {
       String var3 = W(var0.s);
       if (var3 != null && a) {
          cv.z var4 = m(var3).k(var1, var2);
@@ -182,12 +182,12 @@ public final class k {
       return var1 >= var0.x() - 8 && var1 <= var0.x() + var0.width() + 8 && var3 >= var0.y() - 8 && var3 <= var0.y() + var0.height() + 8;
    }
 
-   private static boolean V(k.l var0, boolean var1, boolean var2, k.l var3) {
+   private static boolean V(k.Type_l var0, boolean var1, boolean var2, k.Type_l var3) {
       boolean var4 = B(var0);
       return var1 ? cv.C(var4, var2, var3 == var0) : var4;
    }
 
-   public static List<k.i> y() {
+   public static List<k.Type_i> y() {
       class_310 var0 = class_310.method_1551();
       if (n == var0.field_1687
          && m == hz.o
@@ -199,7 +199,7 @@ public final class k {
          Q.forEach((var1x, var2) -> {
             if (B(var1x)) {
                for (cv.z var4 : var2) {
-                  var1.add(new k.i(var1x, var4));
+                  var1.add(new k.Type_i(var1x, var4));
                }
             }
          });
@@ -209,10 +209,10 @@ public final class k {
       }
    }
 
-   public static Optional<cv.z> o(List<k.i> var0, k.l var1) {
+   public static Optional<cv.z> o(List<k.Type_i> var0, k.Type_l var1) {
       return var0.stream()
          .filter(var1x -> var1x.element() == var1)
-         .map(k.i::bounds)
+         .map(k.Type_i::bounds)
          .reduce(
             (var0x, var1x) -> new cv.z(
                Math.min(var0x.x(), var1x.x()),
@@ -223,7 +223,7 @@ public final class k {
          );
    }
 
-   public static List<com.blacklistclient.module.lb<?>> J(k.l var0) {
+   public static List<com.blacklistclient.module.lb<?>> J$asList(k.Type_l var0) {
       if (var0.s.equals("crosshair")) {
          com.blacklistclient.module.lr var5 = BlackListClient.b().G();
          Module var7 = var5.j("CustomCrosshair");
@@ -258,7 +258,7 @@ public final class k {
       return var0.stream().anyMatch(var0x -> !var0x.method_7960());
    }
 
-   public static String L(k.l var0) {
+   public static String L(k.Type_l var0) {
       if (var0.q()) {
          return "Hidden";
       }
@@ -295,25 +295,25 @@ public final class k {
       return var2 != 0 ? "Visible" : "Waiting for content";
    }
 
-   private static k.c r(String var0) {
+   private static k.Type_c r(String var0) {
       return S.stream().filter(var1 -> var1.A.equals(var0)).findFirst().orElseThrow();
    }
 
-   private static List<k.l> N(List<k.l> var0) {
+   private static List<k.Type_l> N(List<k.Type_l> var0) {
       ArrayList var1 = new ArrayList(var0);
 
-      for (k.c var3 : S) {
-         var1.add(new k.l(var3.A, 196, 80, 0.5, 0.1));
+      for (k.Type_c var3 : S) {
+         var1.add(new k.Type_l(var3.A, 196, 80, 0.5, 0.1));
       }
 
       return List.copyOf(var1);
    }
 
-   public static List<k.l> A() {
+   public static List<k.Type_l> A() {
       return com.blacklistclient.module.lf.l() ? G : u;
    }
 
-   public static k.l m(String var0) {
+   public static k.Type_l m(String var0) {
       return u.stream().filter(var1 -> var1.s.equals(var0)).findFirst().orElseThrow();
    }
 
@@ -343,7 +343,7 @@ public final class k {
       };
    }
 
-   public static boolean B(k.l var0) {
+   public static boolean B(k.Type_l var0) {
       if (var0.q()) {
          return false;
       }
@@ -367,7 +367,7 @@ public final class k {
          case "miner", "builder", "pilot", "hunter" -> r(var0.s).P() != null ? 1 : 0;
          case "staffs" -> StaffListModule.a();
          case "island" -> IslandLyricsModule.t();
-         case "casino" -> com.blacklistclient.module.r.m() != null ? 1 : 0;
+         case "casino" -> com.blacklistclient.module.r.m$asr() != null ? 1 : 0;
          case "cooldowns", "inventory", "keystrokes" -> var1 != null && var1.u(var0.s) ? 1 : 0;
          default -> var1 != null && var1.isOperational() ? 1 : 0;
       });
@@ -377,8 +377,8 @@ public final class k {
       z(var0 -> true);
    }
 
-   public static void z(Predicate<k.l> var0) {
-      for (k.l var2 : u) {
+   public static void z(Predicate<k.Type_l> var0) {
+      for (k.Type_l var2 : u) {
          if (var0.test(var2)) {
             hz.J.remove(var2.s);
             hz.s var3 = hz.S.get(var2.s);
@@ -389,11 +389,11 @@ public final class k {
       }
    }
 
-   public static void F(k.l var0, boolean var1) {
+   public static void F(k.Type_l var0, boolean var1) {
       K(var0, var1, var0x -> BlackListClient.b().G().j(var0x));
    }
 
-   public static void K(k.l var0, boolean var1, Function<String, Module> var2) {
+   public static void K(k.Type_l var0, boolean var1, Function<String, Module> var2) {
       var0.a(!var1);
       if (var1 && !var0.s.equals("notifications")) {
          Module var3 = (Module)var2.apply(
@@ -469,11 +469,11 @@ public final class k {
       N(var0, var1, null, false);
    }
 
-   public static void d(class_332 var0, k.l var1, boolean var2) {
+   public static void d(class_332 var0, k.Type_l var1, boolean var2) {
       N(var0, true, var1, var2);
    }
 
-   public static List<k.i> D() {
+   public static List<k.Type_i> D() {
       return R == hz.o ? z : List.of();
    }
 
@@ -481,7 +481,7 @@ public final class k {
       z = List.of();
    }
 
-   public static void C(class_332 var0, k.l var1, boolean var2, boolean var3) {
+   public static void C(class_332 var0, k.Type_l var1, boolean var2, boolean var3) {
       if (var3) {
          U(var0);
          s(var0, false);
@@ -492,7 +492,7 @@ public final class k {
       }
    }
 
-   private static void N(class_332 var0, boolean var1, k.l var2, boolean var3) {
+   private static void N(class_332 var0, boolean var1, k.Type_l var2, boolean var3) {
       class_310 var4 = class_310.method_1551();
       if (var4.field_1724 != null || var1) {
          ArrayList var5 = var1 ? new ArrayList() : null;
@@ -516,7 +516,7 @@ public final class k {
             var12 = List.of(new up.d("Sprint", w5.I("Sprint")), new up.d("Fullbright", w5.I("Fullbright")));
          }
 
-         k.l var14 = m("modules");
+         k.Type_l var14 = m("modules");
          double var15 = var14.S();
          int var17 = Math.max(1, (int)((var10 - 24) / var15 / 17.0));
          int var18 = Math.max(1, (var12.size() + var17 - 1) / var17);
@@ -577,8 +577,8 @@ public final class k {
             ? "128.0, 64.0, -32.0"
             : String.format(Locale.ROOT, "%.1f, %.1f, %.1f", var4.field_1724.method_23317(), var4.field_1724.method_23318(), var4.field_1724.method_23321());
          m("info").L = ur.m(var31);
-         k.l var32 = m("watermark");
-         k.l var33 = m("info");
+         k.Type_l var32 = m("watermark");
+         k.Type_l var33 = m("info");
          boolean var34 = V(var32, var1, var3, var2);
          int var35 = !var34 || !V(var33, var1, var3, var2) || !k(var33) && W != var33 ? 0 : 1;
          if (x != hz.o) {
@@ -613,7 +613,7 @@ public final class k {
          m("casino").L = var78.width();
          m("casino").F = var78.height();
 
-         for (k.c var46 : S) {
+         for (k.Type_c var46 : S) {
             var46.F(var1);
          }
 
@@ -627,7 +627,7 @@ public final class k {
          m("effects").L = var77.width();
          m("effects").F = var77.height();
 
-         for (k.l var47 : A()) {
+         for (k.Type_l var47 : A()) {
             var47.O(var9, var10);
             int var48 = var47.l(var9);
             int var49 = var47.M(var10);
@@ -702,7 +702,7 @@ public final class k {
                               case "builder":
                               case "pilot":
                               case "hunter":
-                                 k.c var91 = r(var47.s);
+                                 k.Type_c var91 = r(var47.s);
                                  if (var91.r == null) {
                                     continue;
                                  }
@@ -874,7 +874,7 @@ public final class k {
                         }
 
                         if (var1) {
-                           var5.add(new k.i(var47, var47.k(var9, var10)));
+                           var5.add(new k.Type_i(var47, var47.k(var9, var10)));
                         }
 
                         if (var1 && !var50) {
@@ -883,7 +883,7 @@ public final class k {
                         }
                      } else if (var39 != null) {
                         if (var1) {
-                           var5.add(new k.i(var47, var39));
+                           var5.add(new k.Type_i(var47, var39));
                         } else {
                            d(var47, var39);
                         }
@@ -996,7 +996,7 @@ public final class k {
             return;
          }
 
-         k.l var12 = m("target");
+         k.Type_l var12 = m("target");
          double var13 = 0.92 + 0.08 * var10;
          d(var12, b(var1, var2, var12.o(), var13, new cv.z(0, 0, 224, 52)));
          double var15 = Math.clamp(var9 / Math.max(1.0F, p.method_6063()), 0.0F, 1.0F);
@@ -1083,11 +1083,11 @@ public final class k {
       }
    }
 
-   public static List<k.z> z(boolean var0, boolean var1) {
+   public static List<k.Type_z> z(boolean var0, boolean var1) {
       if (var1) {
-         return var0 ? List.of(k.z.S, k.z.w, k.z.J) : List.of(k.z.w, k.z.J, k.z.S);
+         return var0 ? List.of(k.Type_z.S, k.Type_z.w, k.Type_z.J) : List.of(k.Type_z.w, k.Type_z.J, k.Type_z.S);
       } else {
-         return var0 ? List.of(k.z.J, k.z.S, k.z.w) : List.of(k.z.J, k.z.w, k.z.S);
+         return var0 ? List.of(k.Type_z.J, k.Type_z.S, k.Type_z.w) : List.of(k.Type_z.J, k.Type_z.w, k.Type_z.S);
       }
    }
 
@@ -1178,7 +1178,7 @@ public final class k {
          int var62 = ei.R(-6645086, var10);
          double var63 = var25;
 
-         for (k.z var38 : z((boolean)var56, (boolean)var58)) {
+         for (k.Type_z var38 : z((boolean)var56, (boolean)var58)) {
             int var39 = (int)Math.round(var63);
             switch (var38) {
                case J:
@@ -1270,7 +1270,7 @@ public final class k {
       }
    }
 
-   private static final class c {
+   private static final class Type_c {
       final String A;
       final String M;
       final Supplier<? extends tc> s;
@@ -1280,7 +1280,7 @@ public final class k {
       tc.g r;
       double E;
 
-      c(String var1, String var2, Supplier<? extends tc> var3, tc.g var4) {
+      Type_c(String var1, String var2, Supplier<? extends tc> var3, tc.g var4) {
          this.A = var1;
          this.M = var2;
          this.s = var3;
@@ -1314,17 +1314,17 @@ public final class k {
       }
    }
 
-   public record i(k.l element, cv.z bounds) {
+   public record Type_i(k.Type_l element, cv.z bounds) {
    }
 
-   public static final class l {
+   public static final class Type_l {
       public final String s;
       public int L;
       public int F;
       private double B = 4.0;
       private final hz.v M;
 
-      l(String var1, int var2, int var3, double var4, double var6) {
+      Type_l(String var1, int var2, int var3, double var4, double var6) {
          this.s = var1;
          this.L = var2;
          this.F = var3;
@@ -1441,14 +1441,14 @@ public final class k {
       }
    }
 
-   public enum z {
+   public enum Type_z {
       J(14),
       S(14),
       w(5);
 
       public final int s;
 
-      z(int var3) {
+      Type_z(int var3) {
          this.s = var3;
       }
    }

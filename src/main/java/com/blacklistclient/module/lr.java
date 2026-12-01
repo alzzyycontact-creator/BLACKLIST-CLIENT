@@ -219,7 +219,7 @@ public class lr {
       this.R(new FakeSpawnerModule());
       this.R(new SpinBotModule());
       this.R(new a2.s());
-      this.R(new a2.n());
+      this.R(new a2.Type_n());
       this.R(new a2.b());
       this.R(new a2.t());
       this.R(new a2.l());
@@ -256,7 +256,7 @@ public class lr {
          wv.K();
          wp.B();
          t9.N();
-         cr.H();
+         cr.H$asvoid();
          bn.L();
       }
 
@@ -269,7 +269,7 @@ public class lr {
          wv.K();
          wp.B();
          t9.N();
-         cr.H();
+         cr.H$asvoid();
          bn.L();
       }
    }
@@ -339,7 +339,7 @@ public class lr {
             wv.K();
             wp.B();
             t9.N();
-            cr.H();
+            cr.H$asvoid();
             bn.L();
             q8.G("Legit mode", "On; suspended {} and kept their preferences", var2);
          }

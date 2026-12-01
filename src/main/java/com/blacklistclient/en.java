@@ -302,7 +302,7 @@ final class en {
       } else {
          for (int var13 = 0; var13 < 9; var13++) {
             class_1799 var15 = var3.method_7611(var13).method_7677();
-            int var17 = u4.r(var15.method_7964().getString());
+            int var17 = u4.r$asint(var15.method_7964().getString());
             String var21 = var15.method_7964().getString();
             if (var15.method_7960()) {
                throw new IllegalArgumentException("Paper Game slot " + (var13 + 1) + " is empty.");
@@ -312,7 +312,7 @@ final class en {
                throw new IllegalArgumentException("Paper Game slot " + (var13 + 1) + ": cannot read rank from [" + var21 + "].");
             }
 
-            if (u4.r(var21) != (this.X == 0 ? 1 : 0)) {
+            if (u4.r$asboolean(var21) != (this.X == 0 ? 1 : 0)) {
                throw new IllegalArgumentException(
                   "Paper Game slot " + (var13 + 1) + ": [" + var21 + "] belongs to the " + (this.X == 0 ? "Viewer" : "Host") + " side; change the setup side."
                );
@@ -353,12 +353,12 @@ final class en {
          return -1;
       } else {
          String var2 = var1.method_7964().getString();
-         int var3 = u4.r(var2);
+         int var3 = u4.r$asint(var2);
          if (var3 < 1) {
             return -1;
          }
 
-         int var4 = u4.r(var2) ? 0 : 1;
+         int var4 = u4.r$asboolean(var2) ? 0 : 1;
          class_1799 var5 = this.L[var4][var3];
          return this.J(var4) && var5 != null && var1.method_31574(var5.method_7909()) ? var4 * 10 + var3 : -1;
       }
@@ -713,7 +713,7 @@ final class en {
             this.G.H();
          }
 
-         for (wq.l var24 : this.A.u()) {
+         for (wq.Type_l var24 : this.A.u()) {
             if (this.p && var24.display() == 2) {
                this.j = true;
                this.J = 1;
@@ -890,11 +890,11 @@ final class en {
    }
 
    public class_1799 i(class_310 var1, class_1716 var2, int var3, int var4) {
-      class_1799 var5 = this.U(var1, var2, var3, var4);
+      class_1799 var5 = this.U$asclass_1799(var1, var2, var3, var4);
       return var5.method_7960() ? var5 : this.v(var5, var5.method_7947());
    }
 
-   private class_1799 U(class_310 var1, class_1716 var2, int var3, int var4) {
+   private class_1799 U$asclass_1799(class_310 var1, class_1716 var2, int var3, int var4) {
       class_1799 var5 = var2.method_7611(var4).method_7677();
       if (!this.p && !this.W && !this.E) {
          class_1799 var18 = this.a(var5, var3, false);
@@ -1077,7 +1077,7 @@ final class en {
       }
    }
 
-   public int U(class_310 var1, class_1716 var2, int var3, int var4) {
+   public int U$asint(class_310 var1, class_1716 var2, int var3, int var4) {
       if (!this.p && !this.W && !this.E) {
          this.M(var1, var2, var3);
          if (this.c && this.S[var3]) {

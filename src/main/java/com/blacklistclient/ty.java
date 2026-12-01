@@ -23,17 +23,17 @@ final class ty extends t6 {
    private ls J;
    private ls Y;
    private final UpdateConsentKeys Q = new UpdateConsentKeys();
-   private final List<ty.u> q = new ArrayList<>();
+   private final List<ty.Type_u> q = new ArrayList<>();
    private final qb c = new qb(0.0);
-   private k.l k;
-   private final Map<ls, k.l> L = new LinkedHashMap<>();
+   private k.Type_l k;
+   private final Map<ls, k.Type_l> L = new LinkedHashMap<>();
    private com.blacklistclient.module.lo M;
    private com.blacklistclient.module.lo g;
    private com.blacklistclient.module.lo d;
    private com.blacklistclient.module.l3 t;
    private com.blacklistclient.module.li E;
 
-   void A(k.l var1) {
+   void A(k.Type_l var1) {
       this.k = var1;
    }
 
@@ -92,7 +92,7 @@ final class ty extends t6 {
    }
 
    private void P() {
-      this.d("Minecraft", () -> this.X.c().method_1548().method_1676());
+      this.d("Minecraft", () -> this.X.c$asclass_310().method_1548().method_1676());
       this.d("BlackList account", () -> "".isBlank() ? "Signed in" : "");
       this.u(new l5("Discord"));
       qk var1 = BlackListClient.b().e();
@@ -154,7 +154,7 @@ final class ty extends t6 {
    }
 
    private boolean Y(int var1) {
-      return class_3675.method_15987(this.X.c().method_22683(), var1);
+      return class_3675.method_15987(this.X.c$asclass_310().method_22683(), var1);
    }
 
    @Override
@@ -176,7 +176,7 @@ final class ty extends t6 {
          this.u(var8);
       }
 
-      this.q.add(new ty.u(var4, List.of(var3)));
+      this.q.add(new ty.Type_u(var4, List.of(var3)));
    }
 
    private void m() {
@@ -386,7 +386,7 @@ final class ty extends t6 {
          int[] var5 = new int[this.q.size()];
 
          for (int var6 = 0; var6 < this.q.size(); var6++) {
-            ty.u var7 = this.q.get(var6);
+            ty.Type_u var7 = this.q.get(var6);
             int var8 = var2 == 3 ? f(var6, var2) : q(var3);
             var5[var6] = var8;
             var7.panel.w = 40 + var7.controls.stream().mapToInt(var0 -> var0.w + 4).sum();
@@ -399,7 +399,7 @@ final class ty extends t6 {
          Arrays.fill(var3, 0);
 
          for (int var17 = 0; var17 < this.q.size(); var17++) {
-            ty.u var18 = this.q.get(var17);
+            ty.Type_u var18 = this.q.get(var17);
             int var9 = var5[var17];
             int var10 = this.C + 8;
 
@@ -432,10 +432,10 @@ final class ty extends t6 {
    private void v() {
       this.v = this.k == null ? "HUD overlays" : "HUD / " + com.blacklistclient.k.L(this.k.s);
       if (this.k == null) {
-         this.s("Open HUD editor", () -> this.X.R());
+         this.s("Open HUD editor", () -> this.X.R$asvoid());
          this.text("Use Editor for placement and previews. Chat dragging remains available.");
 
-         for (k.l var8 : com.blacklistclient.k.A()) {
+         for (k.Type_l var8 : com.blacklistclient.k.A()) {
             ls var11 = this.s(com.blacklistclient.k.L(var8.s), () -> {
                this.k = var8;
                this.f = 0;
@@ -461,7 +461,7 @@ final class ty extends t6 {
          var9.a(var0 -> hz.l = new hz.j(hz.l.panel(), hz.l.collapsed(), hz.l.snapping(), var0));
          this.u(new l9(var9));
       } else {
-         k.l var1 = this.k;
+         k.Type_l var1 = this.k;
          var1.O(this.field_22789, this.field_22790);
          this.s("All HUD overlays", () -> {
             this.k = null;
@@ -521,7 +521,7 @@ final class ty extends t6 {
             this.u(new l9(var3));
          }
 
-         List var7 = com.blacklistclient.k.J(var1);
+         List var7 = com.blacklistclient.k.J$asList(var1);
          if (!var7.isEmpty()) {
             this.u(new l5("Appearance"));
          }
@@ -544,7 +544,7 @@ final class ty extends t6 {
       }
    }
 
-   private static String G(k.l var0) {
+   private static String G(k.Type_l var0) {
       hz.v var1 = hz.J.get(var0.s);
       if (var1 == null) {
          return var0.s.equals("crosshair") ? "Center" : "Free";
@@ -565,8 +565,8 @@ final class ty extends t6 {
       }
 
       for (Entry var5 : this.L.entrySet()) {
-         ((ls)var5.getKey()).W = com.blacklistclient.k.B((k.l)var5.getValue());
-         ((ls)var5.getKey()).T = com.blacklistclient.k.L((k.l)var5.getValue());
+         ((ls)var5.getKey()).W = com.blacklistclient.k.B((k.Type_l)var5.getValue());
+         ((ls)var5.getKey()).T = com.blacklistclient.k.L((k.Type_l)var5.getValue());
       }
 
       if (this.k != null && this.M != null) {
@@ -608,6 +608,6 @@ final class ty extends t6 {
       return this.u.equals("Updates") && !this.Q.press(var1.comp_4795()) ? true : super.method_25404(var1);
    }
 
-   private record u(l_ panel, List<lc> controls) {
+   private record Type_u(l_ panel, List<lc> controls) {
    }
 }

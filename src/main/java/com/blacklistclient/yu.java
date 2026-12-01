@@ -65,12 +65,12 @@ public final class yu {
    private static final double w = 64.0;
    private static final double o = 4.0;
    public boolean C;
-   private yu.k F = yu.k.p;
+   private yu.Type_k F = yu.Type_k.p;
    private final Random a = new Random();
    private final List<yu.u> U = new ArrayList<>();
    private class_2338 i;
    private class_2680 H;
-   private final List<yu.m> q = new ArrayList<>();
+   private final List<yu.Type_m> q = new ArrayList<>();
    private class_638 N;
    private long I = -1L;
    private long g = -1L;
@@ -107,33 +107,33 @@ public final class yu {
    private yu() {
    }
 
-   public static yu o() {
+   public static yu o$asyu() {
       return M;
    }
 
    public void q(String var1) {
       if (var1 == null) {
-         this.F = yu.k.p;
+         this.F = yu.Type_k.p;
       } else if ("win".equalsIgnoreCase(var1)) {
-         this.F = yu.k.O;
+         this.F = yu.Type_k.O;
       } else if ("lose".equalsIgnoreCase(var1)) {
-         this.F = yu.k.w;
+         this.F = yu.Type_k.w;
       } else {
-         this.F = yu.k.p;
+         this.F = yu.Type_k.p;
       }
 
-      if (this.F == yu.k.p) {
+      if (this.F == yu.Type_k.p) {
          this.Z = false;
       }
    }
 
    public void d() {
       this.F = switch (this.F) {
-         case p -> yu.k.O;
-         case O -> yu.k.w;
-         case w -> yu.k.p;
+         case p -> yu.Type_k.O;
+         case O -> yu.Type_k.w;
+         case w -> yu.Type_k.p;
       };
-      if (this.F == yu.k.p) {
+      if (this.F == yu.Type_k.p) {
          yq.E("Arrow Game", "Target off");
       } else {
          yq.E("Arrow Game", "Target " + this.F.U);
@@ -221,7 +221,7 @@ public final class yu {
    }
 
    public boolean o(class_310 var1, class_2338 var2) {
-      if (!this.C || this.F == yu.k.p) {
+      if (!this.C || this.F == yu.Type_k.p) {
          return false;
       }
 
@@ -231,7 +231,7 @@ public final class yu {
             return false;
          }
 
-         class_2338 var4 = hu.f().F(hu.q.Y);
+         class_2338 var4 = hu.f$ashu().F(hu.Type_q.Y);
          if (var4 == null) {
             return false;
          }
@@ -271,7 +271,7 @@ public final class yu {
    }
 
    public boolean K(class_310 var1, class_2338 var2) {
-      if (!this.C || this.F == yu.k.p) {
+      if (!this.C || this.F == yu.Type_k.p) {
          return false;
       }
 
@@ -288,13 +288,13 @@ public final class yu {
          return false;
       }
 
-      class_2338 var4 = hu.f().F(hu.q.Y);
+      class_2338 var4 = hu.f$ashu().F(hu.Type_q.Y);
       if (var4 == null) {
          return false;
       }
 
       if (this.N != var1.field_1687) {
-         this.o();
+         this.o$asvoid();
       }
 
       long var5 = var1.field_1687.method_75260();
@@ -306,7 +306,7 @@ public final class yu {
       this.q(var1, var3, var2);
       this.s(var1, var2);
       this.N = var1.field_1687;
-      this.q.add(new yu.m(var4.method_10062(), this.F, var1.field_1687.method_75260() + 6L));
+      this.q.add(new yu.Type_m(var4.method_10062(), this.F, var1.field_1687.method_75260() + 6L));
       return true;
    }
 
@@ -420,7 +420,7 @@ public final class yu {
    public void L(class_310 var1) {
       com.blacklistclient.i.r(var1);
       if (this.N != var1.field_1687) {
-         this.o();
+         this.o$asvoid();
          this.N = var1.field_1687;
       }
 
@@ -437,7 +437,7 @@ public final class yu {
          Iterator var2 = this.q.iterator();
 
          while (var2.hasNext()) {
-            yu.m var3 = (yu.m)var2.next();
+            yu.Type_m var3 = (yu.Type_m)var2.next();
             if (var1.field_1687.method_75260() >= var3.due()) {
                var2.remove();
                this.Q(var1, var3.dispenser(), var3.target());
@@ -533,7 +533,7 @@ public final class yu {
       this.Q(var1, var2, this.F);
    }
 
-   private void Q(class_310 var1, class_2338 var2, yu.k var3) {
+   private void Q(class_310 var1, class_2338 var2, yu.Type_k var3) {
       this.N = var1.field_1687;
       ArrayList var4 = new ArrayList();
       ArrayList var5 = new ArrayList();
@@ -587,7 +587,7 @@ public final class yu {
          }
       }
 
-      ArrayList var17 = var3 == yu.k.O ? var4 : var5;
+      ArrayList var17 = var3 == yu.Type_k.O ? var4 : var5;
       if (var17.isEmpty()) {
          yq.E(
             "Arrow Game",
@@ -836,11 +836,11 @@ public final class yu {
       }
 
       if (yh.U().A()) {
-         return this.F == yu.k.O ? z(var1) : c(var1);
+         return this.F == yu.Type_k.O ? z(var1) : c(var1);
       }
 
       byte var2 = W(var1);
-      return (boolean)(this.F == yu.k.O ? var2 : var2 == 0);
+      return (boolean)(this.F == yu.Type_k.O ? var2 : var2 == 0);
    }
 
    private void s(class_310 var1, class_2338 var2, class_2680 var3) {
@@ -870,7 +870,7 @@ public final class yu {
       }
    }
 
-   public void o() {
+   public void o$asvoid() {
       this.Z = false;
       this.h(class_310.method_1551());
 
@@ -890,7 +890,7 @@ public final class yu {
 
    public void O(class_310 var1, class_2338 var2) {
       if (var1 != null && var1.field_1687 != null && var2 != null) {
-         String var3 = hu.f().N(var1, var2);
+         String var3 = hu.f$ashu().N(var1, var2);
          int[] var4 = this.l.get(var3);
          if (var4 == null) {
             this.k.merge(var3, 1, Integer::sum);
@@ -929,7 +929,7 @@ public final class yu {
          }
 
          if (var4 != 0) {
-            String var12 = hu.f().W();
+            String var12 = hu.f$ashu().W();
             if (var12 != null) {
                int[] var13 = this.J.get(var12);
                this.J.put(var12, var3);
@@ -1059,7 +1059,7 @@ public final class yu {
       }
 
       if (var2 >= 0 && var2 <= 8) {
-         hu var4 = hu.f();
+         hu var4 = hu.f$ashu();
          String var5 = var4.W();
          if (var5 == null) {
             return null;
@@ -1126,7 +1126,7 @@ public final class yu {
    }
 
    public boolean p() {
-      return this.C && this.F != yu.k.p;
+      return this.C && this.F != yu.Type_k.p;
    }
 
    private static boolean S(class_1799 var0) {
@@ -1140,7 +1140,7 @@ public final class yu {
       return var2 * var2 + var3 * var3 + var4 * var4;
    }
 
-   public enum k {
+   public enum Type_k {
       p("off", "Off"),
       O("win", "Win (filled frames)"),
       w("lose", "Lose (empty frames)");
@@ -1148,13 +1148,13 @@ public final class yu {
       public final String U;
       public final String m;
 
-      k(String var3, String var4) {
+      Type_k(String var3, String var4) {
          this.U = var3;
          this.m = var4;
       }
    }
 
-   private record m(class_2338 dispenser, yu.k target, long due) {
+   private record Type_m(class_2338 dispenser, yu.Type_k target, long due) {
    }
 
    private static final class n {

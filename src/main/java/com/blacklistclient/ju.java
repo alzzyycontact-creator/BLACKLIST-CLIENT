@@ -101,8 +101,8 @@ public final class ju {
       this.U = var1;
    }
 
-   private class_2338 r() {
-      return hu.f().F(hu.q.A);
+   private class_2338 r$asclass_2338() {
+      return hu.f$ashu().F(hu.Type_q.A);
    }
 
    public void o(class_310 var1, class_1716 var2, class_2338 var3) {
@@ -274,7 +274,7 @@ public final class ju {
       return this.g() && !this.D && this.w != ju.a.H;
    }
 
-   public boolean r() {
+   public boolean r$asboolean() {
       return this.w == ju.a.g;
    }
 
@@ -284,7 +284,7 @@ public final class ju {
       }
 
       class_310 var1 = class_310.method_1551();
-      return !this.r()
+      return !this.r$asboolean()
          || !(
             var1.field_1765 instanceof class_3965 var2
                && var1.field_1687.method_8320(var2.method_17777()).method_27852(class_2246.field_10363)
@@ -383,7 +383,7 @@ public final class ju {
          if (var1.field_1724.field_7512 != this.v) {
             this.z("container closed during transfer");
          } else {
-            if (this.r()) {
+            if (this.r$asboolean()) {
                if (!this.U || this.K() != this.s || System.nanoTime() > this.V) {
                   this.Z();
                }
@@ -406,7 +406,7 @@ public final class ju {
          } else if (!this.a()) {
             if ((!this.k || System.nanoTime() >= this.V) && var1.field_1755 == null && var1.field_1724.field_7512 == var1.field_1724.field_7498) {
                if (System.nanoTime() >= this.R) {
-                  this.K = this.r();
+                  this.K = this.r$asclass_2338();
                   if (this.K != null && !(var1.field_1724.method_5707(class_243.method_24953(this.K)) > 16.0)) {
                      this.k = true;
                      this.j = false;

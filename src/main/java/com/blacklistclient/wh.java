@@ -22,8 +22,8 @@ public final class wh {
       return "ah " + H(var0);
    }
 
-   public static String O(wh.z var0) {
-      return var0 == wh.z.Z ? "ah firework rocket" : "ah bottle o' enchanting";
+   public static String O(wh.Type_z var0) {
+      return var0 == wh.Type_z.Z ? "ah firework rocket" : "ah bottle o' enchanting";
    }
 
    public static int b(String var0) {
@@ -202,8 +202,8 @@ public final class wh {
       }
    }
 
-   public static long L(String var0, wh.z var1) {
-      int var2 = var1 == wh.z.Z ? 1 : 0;
+   public static long L(String var0, wh.Type_z var1) {
+      int var2 = var1 == wh.Type_z.Z ? 1 : 0;
 
       return switch (var0) {
          case "Cheap" -> var2 != 0 ? 35000L : 320000L;
@@ -233,6 +233,11 @@ public final class wh {
       return var0 == null ? "" : var0.replaceAll("§.", "").replace(' ', ' ').trim().toLowerCase(Locale.ROOT);
    }
 
+   public enum Type_z {
+      Z,
+      S;
+   }
+
    public enum c {
       R,
       U,
@@ -251,10 +256,5 @@ public final class wh {
       D,
       j,
       q;
-   }
-
-   public enum z {
-      Z,
-      S;
    }
 }

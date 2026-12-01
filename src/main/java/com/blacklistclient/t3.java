@@ -40,7 +40,7 @@ public final class t3 {
    private boolean V;
    private boolean Q;
    private long M;
-   private t3.v T;
+   private t3.Type_v T;
    private String z;
    private String R;
    private final f3 n = new f3();
@@ -61,16 +61,16 @@ public final class t3 {
 
       this.V = true;
       this.Q = false;
-      this.T = t3.v.d;
+      this.T = t3.Type_v.d;
       this.z = "Host";
       this.R = "Viewer";
    }
 
-   public static t3 c() {
+   public static t3 c$ast3() {
       return H;
    }
 
-   public t3.v Y() {
+   public t3.Type_v Y() {
       return this.T;
    }
 
@@ -86,7 +86,7 @@ public final class t3 {
       return this.T.V();
    }
 
-   public boolean J(t3.v var1) {
+   public boolean J(t3.Type_v var1) {
       if (var1 != null && this.T != var1) {
          this.T = var1;
          this.L();
@@ -103,14 +103,14 @@ public final class t3 {
       }
 
       return (boolean)(switch (var1.trim().toLowerCase(Locale.ROOT)) {
-         case "host" -> this.J(t3.v.d);
-         case "viewer" -> this.J(t3.v.a);
+         case "host" -> this.J(t3.Type_v.d);
+         case "viewer" -> this.J(t3.Type_v.a);
          default -> 0;
       });
    }
 
    public void M() {
-      this.J(this.T == t3.v.d ? t3.v.a : t3.v.d);
+      this.J(this.T == t3.Type_v.d ? t3.Type_v.a : t3.Type_v.d);
    }
 
    public boolean x() {
@@ -147,7 +147,7 @@ public final class t3 {
       this.Q = var1;
    }
 
-   public String c() {
+   public String c$asString() {
       return this.z;
    }
 
@@ -240,8 +240,8 @@ public final class t3 {
 
    public boolean F(boolean var1, int var2, class_1799 var3) {
       if (!var3.method_7960() && !this.n.d()) {
-         int var4 = u4.r(var3.method_7964().getString());
-         if (var4 > 0 && u4.r(var3.method_7964().getString()) != var1) {
+         int var4 = u4.r$asint(var3.method_7964().getString());
+         if (var4 > 0 && u4.r$asboolean(var3.method_7964().getString()) != var1) {
             return false;
          }
 
@@ -261,8 +261,8 @@ public final class t3 {
 
    public void O(class_310 var1) {
       if (var1 != null && var1.field_1724 != null && var1.field_1687 != null) {
-         hu var2 = hu.f();
-         this.n.t(var1, this, var2.F(hu.q.U), var2.F(hu.q.o));
+         hu var2 = hu.f$ashu();
+         this.n.t(var1, this, var2.F(hu.Type_q.U), var2.F(hu.Type_q.o));
          this.g = this.C;
          this.n.B(var1);
       } else {
@@ -294,7 +294,7 @@ public final class t3 {
    }
 
    private int K(class_310 var1, class_1716 var2) {
-      hu var3 = hu.f();
+      hu var3 = hu.f$ashu();
       if (this.C && var1 != null && var1.field_1724 != null && var2 == var1.field_1724.field_7512 && var2.field_7763 == var3.z()) {
          for (int var4 = 0; var4 < 2; var4++) {
             class_2338 var5 = this.n.b[var4];
@@ -310,8 +310,8 @@ public final class t3 {
    }
 
    public void Y(class_310 var1, class_1716 var2) {
-      hu var3 = hu.f();
-      this.n.t(var1, this, var3.F(hu.q.U), var3.F(hu.q.o));
+      hu var3 = hu.f$ashu();
+      this.n.t(var1, this, var3.F(hu.Type_q.U), var3.F(hu.Type_q.o));
       int var4 = this.K(var1, var2);
       if (var4 >= 0) {
          this.n.K(var2, var4, true);
@@ -390,14 +390,14 @@ public final class t3 {
       return var1;
    }
 
-   public enum v {
+   public enum Type_v {
       d("host", "Host"),
       a("viewer", "Viewer");
 
       private final String u;
       private final String b;
 
-      v(String var3, String var4) {
+      Type_v(String var3, String var4) {
          this.u = var3;
          this.b = var4;
       }

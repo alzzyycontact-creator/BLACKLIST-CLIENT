@@ -96,7 +96,7 @@ public final class uj {
          return null;
       }
 
-      uj.y var2 = v(var0);
+      uj.Type_y var2 = v(var0);
       Matcher var3 = N.matcher(var2.text());
       return (class_2561)(!var3.find() ? var0 : e(var0, var2.positions().get(var3.start(1)), var2.positions().get(var3.end(1) - 1) + 1, qy.r(var1)));
    }
@@ -106,13 +106,13 @@ public final class uj {
          return null;
       }
 
-      uj.y var2 = v(var0);
+      uj.Type_y var2 = v(var0);
       Matcher var3 = w.matcher(var2.text());
       return (class_2561)(!var3.matches() ? var0 : e(var0, var2.positions().get(var3.start(1)), var2.positions().get(var3.end(1) - 1) + 1, qy.r(var1)));
    }
 
    public static class_5250 A(class_5250 var0, BigDecimal var1) {
-      uj.y var2 = v(var0);
+      uj.Type_y var2 = v(var0);
       Matcher var3 = S.matcher(var2.text());
       return !var3.matches() ? var0 : e(var0, var2.positions().get(var3.start(1)), var2.positions().get(var3.end(1) - 1) + 1, qy.r(var1));
    }
@@ -122,7 +122,7 @@ public final class uj {
       if (var4 != var0) {
          return var4;
       } else {
-         uj.y var5 = v(var0);
+         uj.Type_y var5 = v(var0);
          boolean var6 = I(var2, var3);
          if (var6 && W.matcher(var5.text()).matches()) {
             return U(var0, var1);
@@ -158,7 +158,7 @@ public final class uj {
       return var1[0];
    }
 
-   private static uj.y v(class_2561 var0) {
+   private static uj.Type_y v(class_2561 var0) {
       String var1 = V(var0);
       StringBuilder var2 = new StringBuilder();
       ArrayList var3 = new ArrayList();
@@ -182,7 +182,7 @@ public final class uj {
          }
       }
 
-      return new uj.y(var2.toString(), var3);
+      return new uj.Type_y(var2.toString(), var3);
    }
 
    public static class_5250 U(class_5250 var0, BigDecimal var1) {
@@ -247,9 +247,9 @@ public final class uj {
       }
    }
 
-   private record l(int start, int end, String text, class_2583 style) {
+   private record Type_y(String text, List<Integer> positions) {
    }
 
-   private record y(String text, List<Integer> positions) {
+   private record l(int start, int end, String text, class_2583 style) {
    }
 }

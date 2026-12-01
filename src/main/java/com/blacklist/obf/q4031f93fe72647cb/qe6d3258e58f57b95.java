@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class qe6d3258e58f57b95 {
    @Inject(method = "method_1612()V", at = @At("HEAD"), cancellable = true)
    private void L(CallbackInfo var1) {
-      if (OrderDropperModule.R()) {
+      if (OrderDropperModule.R$asboolean()) {
          var1.cancel();
       }
    }

@@ -108,7 +108,7 @@ public final class lj {
       }
    }
 
-   static boolean s(jv var0, tq.l var1) {
+   static boolean s(jv var0, tq.Type_l var1) {
       if (!var0.pipeline().getShaderDefines().comp_3104().contains("SOFT_PARTICLE")) {
          return false;
       }

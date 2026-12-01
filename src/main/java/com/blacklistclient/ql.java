@@ -98,7 +98,7 @@ public class ql extends q7 {
 
    @Override
    protected class_2338 getAssignedDispenserPosition(class_310 var1) {
-      return hu.f().F(hu.q.m);
+      return hu.f$ashu().F(hu.Type_q.m);
    }
 
    @Override

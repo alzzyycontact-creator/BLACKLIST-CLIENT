@@ -40,12 +40,12 @@ public record cy(String id, String name, int x, int y, int z, String dimension, 
       return new cy(this.id, this.name, this.x, this.y, this.z, this.dimension, this.color, var1);
    }
 
-   public cy edited(String var1, qp.w var2, int var3) {
+   public cy edited(String var1, qp.Type_w var2, int var3) {
       return new cy(this.id, var1, var2.x(), var2.y(), var2.z(), this.dimension, var3, this.visible);
    }
 
-   public qp.w position() {
-      return new qp.w(this.x, this.y, this.z);
+   public qp.Type_w position() {
+      return new qp.Type_w(this.x, this.y, this.z);
    }
 
    public static String cleanName(String var0) {

@@ -35,8 +35,8 @@ public final class g4 {
    private final double k;
    private final Matrix4f j = new Matrix4f();
    private final Matrix4f t = new Matrix4f();
-   private final g4.v[] P = new g4.v[]{new g4.v(), new g4.v()};
-   private final g4.v[] h = new g4.v[]{new g4.v(), new g4.v()};
+   private final g4.Type_v[] P = new g4.Type_v[]{new g4.Type_v(), new g4.Type_v()};
+   private final g4.Type_v[] h = new g4.Type_v[]{new g4.Type_v(), new g4.Type_v()};
    private final Vector3f Q = new Vector3f();
    private final Vector3f V = new Vector3f();
 
@@ -56,7 +56,7 @@ public final class g4 {
       return var0 + (var2 - var0) * var4;
    }
 
-   public static g4.s k(double var0) {
+   public static g4.Type_s k(double var0) {
       double var2 = Math.max(0.0, var0);
       double var4 = Math.clamp((var2 - 0.78) / 0.8400000000000001, 0.0, 1.0);
       double var6 = I(var4);
@@ -91,7 +91,7 @@ public final class g4 {
          var37[var38] = var48.method_35590(var43, var16);
       }
 
-      return new g4.s(
+      return new g4.Type_s(
          new class_243(0.0, 0.42 * var6 + 1.75 * var8, J(-1.48, 0.84, var6)), var31, var29, var33, -var25 * 0.045 * var16, var35, var37[0], var37[1], var16
       );
    }
@@ -101,8 +101,8 @@ public final class g4 {
       return new class_243(var2.x, var2.y, var2.z);
    }
 
-   public g4.j a(u8 var1, double var2, class_243 var4) {
-      g4.s var5 = k(var2);
+   public g4.Type_j a(u8 var1, double var2, class_243 var4) {
+      g4.Type_s var5 = k(var2);
       this.j
          .identity()
          .translate((float)(b.field_1352 + var5.hipShift), (float)(b.field_1351 - var5.compression), (float)b.field_1350)
@@ -140,7 +140,7 @@ public final class g4 {
             this.Q.lerp(this.V, (float)I((var11 - 0.105) / 0.07));
          } else {
             int var13 = var9 >= 3 ? 1 : 0;
-            g4.v var14 = (var13 != 0 ? this.h : this.P)[(var9 - 1) % 2];
+            g4.Type_v var14 = (var13 != 0 ? this.h : this.P)[(var9 - 1) % 2];
             var14.z.transformPosition(this.Q);
             var14.A.transformPosition(this.V);
             this.Q.lerp(this.V, (float)I(((var13 != 0 ? -0.194 : 0.002) + 0.013 - var11) / 0.026));
@@ -168,7 +168,7 @@ public final class g4 {
          .scale((float)this.k)
          .translate(-0.028F, -this.g.minimumY(), 0.062F);
       double var21 = I(var2 / 0.3) * I((7.5 - var2) / 0.65);
-      return new g4.j(
+      return new g4.Type_j(
          this.O,
          this.g.colors(),
          var20,
@@ -199,7 +199,7 @@ public final class g4 {
       return new u8.s(var18, -var6, 0.0, 0.0, 1.0, var21, var19, var4 >= 1.0);
    }
 
-   public record j(
+   public record Type_j(
       float[] vertices,
       int[] colors,
       Matrix4f transform,
@@ -212,12 +212,12 @@ public final class g4 {
    ) {
    }
 
-   public record s(
+   public record Type_s(
       class_243 root, double compression, double hipShift, double lean, double roll, double tuck, class_243 rightHand, class_243 leftHand, double dance
    ) {
    }
 
-   private static final class v {
+   private static final class Type_v {
       final Matrix4f z = new Matrix4f();
       final Matrix4f A = new Matrix4f();
       final Matrix4f l = new Matrix4f();

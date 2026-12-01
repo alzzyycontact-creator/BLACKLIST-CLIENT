@@ -57,7 +57,7 @@ public final class SnowGroundModule extends Module {
       this.r.a(var1 -> this.J.l());
    }
 
-   public static boolean K() {
+   public static boolean K$asboolean() {
       return i != null && i.isEnabled() ? i != null && i.isRuntimeActive() : false;
    }
 
@@ -76,7 +76,13 @@ public final class SnowGroundModule extends Module {
    public static boolean p() {
       if (i != null && i.isEnabled()) {
          SnowGroundModule var0 = i;
-         return var0 != null && K() && var0.D != t_.g && var0.E.getValue() && var0.q.getValue() > 0.0 && !NoWeatherModule.b() && !RemovalsModule.o("weather");
+         return var0 != null
+            && K$asboolean()
+            && var0.D != t_.g
+            && var0.E.getValue()
+            && var0.q.getValue() > 0.0
+            && !NoWeatherModule.b()
+            && !RemovalsModule.o("weather");
       } else {
          return false;
       }
@@ -99,11 +105,12 @@ public final class SnowGroundModule extends Module {
 
    public void D(ByteBuffer var1, class_243 var2, double var3, boolean var5) {
       if (this.isEnabled()) {
-         this.y.G(var1, var2, this.d, var3, this.p.getValue(), var5 && K() && this.v.getValue() && this.I == mc.field_1687 && this.S == mc.field_1724);
+         this.y
+            .G(var1, var2, this.d, var3, this.p.getValue(), var5 && K$asboolean() && this.v.getValue() && this.I == mc.field_1687 && this.S == mc.field_1724);
       }
    }
 
-   public void K() {
+   public void K$asvoid() {
       this.L();
       this.D = t_.g;
    }
@@ -142,7 +149,7 @@ public final class SnowGroundModule extends Module {
 
    @Override
    public String getStatus() {
-      return this.isRuntimeActive() && qs.c() ? "Material fallback" : "";
+      return this.isRuntimeActive() && qs.c$asboolean() ? "Material fallback" : "";
    }
 
    @Override
@@ -229,7 +236,7 @@ public final class SnowGroundModule extends Module {
 
    public void J(float var1, class_12075 var2) {
       if (this.isEnabled()) {
-         if (K() && this.I == mc.field_1687 && this.S == mc.field_1724) {
+         if (K$asboolean() && this.I == mc.field_1687 && this.S == mc.field_1724) {
             this.d = mc.field_1724.method_5836(var1).method_1023(0.0, mc.field_1724.method_5751(), 0.0);
             if (!p()) {
                this.J.l();
@@ -244,7 +251,7 @@ public final class SnowGroundModule extends Module {
 
    public void E(f1 var1) {
       if (this.isEnabled()) {
-         if (K() && p() && this.I == mc.field_1687 && this.S == mc.field_1724) {
+         if (K$asboolean() && p() && this.I == mc.field_1687 && this.S == mc.field_1724) {
             this.J.N(var1);
          }
       }

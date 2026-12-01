@@ -207,13 +207,13 @@ final class qa {
       return this.u(var1, var2, var3, false, true).batch();
    }
 
-   qa.i q(class_310 var1, int var2, int var3, boolean var4) {
+   qa.Type_i q(class_310 var1, int var2, int var3, boolean var4) {
       return this.u(var1, var2, var3, var4, false);
    }
 
-   qa.i u(class_310 var1, int var2, int var3, boolean var4, boolean var5) {
+   qa.Type_i u(class_310 var1, int var2, int var3, boolean var4, boolean var5) {
       if (!this.V) {
-         return new qa.i(null, "authoritative inventory missing");
+         return new qa.Type_i(null, "authoritative inventory missing");
       }
 
       if (var2 >= 0 && var3 >= 0 && var2 < this.Y.size() && var3 < this.Y.size()) {
@@ -269,9 +269,9 @@ final class qa {
             var17 = "source remainder insert permission denied (local stack)";
          }
 
-         return new qa.i(var17 == null ? var15 : null, var17 == null ? "ok" : var17);
+         return new qa.Type_i(var17 == null ? var15 : null, var17 == null ? "ok" : var17);
       } else {
-         return new qa.i(null, "source/destination slot unavailable");
+         return new qa.Type_i(null, "source/destination slot unavailable");
       }
    }
 
@@ -434,6 +434,6 @@ final class qa {
       }
    }
 
-   record i(t.p batch, String reason) {
+   record Type_i(t.p batch, String reason) {
    }
 }

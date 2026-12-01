@@ -38,20 +38,20 @@ public final class tm extends t1 {
    private static final int h = -401337324;
    private static final int R = -16119286;
    private final class_437 D;
-   private final List<tm.z> Q = new ArrayList<>();
+   private final List<tm.Type_z> Q = new ArrayList<>();
    private final qb L = new qb(0.0);
    private final Matrix3x2f t = new Matrix3x2f();
    private eh P;
    private lo Y;
-   private tm.k g;
-   private tm.k l;
-   private tm.t c;
+   private tm.Type_k g;
+   private tm.Type_k l;
+   private tm.Type_t c;
    private String M = "";
    private String i = "";
    private int k;
    private int r;
    private long C;
-   private tm.z b;
+   private tm.Type_z b;
    private int a;
    private int u;
    private boolean B;
@@ -109,16 +109,16 @@ public final class tm extends t1 {
       this.Y = new lo("Search modules...", var1x -> {
          this.M = var1x;
 
-         for (tm.z var3 : this.Q) {
+         for (tm.Type_z var3 : this.Q) {
             var3.X();
             var3.E = 0;
          }
       }, 64);
       this.Y.R = "search";
       this.Y.h = var1 == null ? this.M : var1;
-      this.g = new tm.k(() -> "Settings", this::N, true);
-      this.l = new tm.k(() -> "Reset layout", this::i, true);
-      this.c = new tm.t(this::s);
+      this.g = new tm.Type_k(() -> "Settings", this::N, true);
+      this.l = new tm.Type_k(() -> "Reset layout", this::i, true);
+      this.c = new tm.Type_t(this::s$asvoid);
       this.h();
       q8.v("GUI", "Legacy ClickGUI opened, {} panels, workspace {}x{}", this.Q.size(), this.P.width(), this.P.height());
    }
@@ -136,11 +136,11 @@ public final class tm extends t1 {
 
       for (yc var4 : yc.values()) {
          if (var4 != yc.e) {
-            this.Q.add(new tm.z(var4));
+            this.Q.add(new tm.Type_z(var4));
          }
       }
 
-      this.Q.add(new tm.z(yc.e));
+      this.Q.add(new tm.Type_z(yc.e));
    }
 
    private void y() {
@@ -150,7 +150,7 @@ public final class tm extends t1 {
       int var3 = a(var2, var1.size());
 
       for (int var4 = 0; var4 < var1.size(); var4++) {
-         tm.z var5 = (tm.z)var1.get(var4);
+         tm.Type_z var5 = (tm.Type_z)var1.get(var4);
          ec.y var6 = U().F(var5.d.name());
          int[] var7 = var6 == null ? E(var4, var3, var2) : new int[]{var6.x(), var6.y()};
          var5.l = var7[0];
@@ -169,7 +169,7 @@ public final class tm extends t1 {
       q8.G("GUI", "Legacy ClickGUI panel layout reset to the default row");
    }
 
-   private void s() {
+   private void s$asvoid() {
       if (U().Z) {
          U().Z = false;
          this.C = System.nanoTime();
@@ -192,7 +192,7 @@ public final class tm extends t1 {
       this.field_22787.method_1507(new tk(this));
    }
 
-   private void i(tm.z var1) {
+   private void i(tm.Type_z var1) {
       try {
          U().A(var1.d.name(), new ec.y(var1.l, var1.F, var1.G));
       } catch (IllegalArgumentException var3) {
@@ -232,8 +232,8 @@ public final class tm extends t1 {
          q8.G("GUI", "Legacy ClickGUI turned off; opening the workspace ClickGUI");
          this.field_22787.method_1507(new tk(this.D));
       } else {
-         for (tm.z var3 : this.Q) {
-            for (tm.r var5 : var3.h) {
+         for (tm.Type_z var3 : this.Q) {
+            for (tm.Type_r var5 : var3.h) {
                var5.p();
             }
          }
@@ -262,7 +262,7 @@ public final class tm extends t1 {
       this.l.bounds(this.g.D + this.g.d + 4, 8, 72);
       this.l.w = 20;
       this.i = s5.S(BlackListClient.b().V());
-      this.r = uw.O(this.i, uw.r.M) + uw.O(" = menu", uw.r.M) + 22;
+      this.r = uw.O(this.i, uw.Type_r.M) + uw.O(" = menu", uw.Type_r.M) + 22;
       int var3 = this.c.k();
       this.k = (this.P.width() - this.r - 6 - var3) / 2;
       this.c.bounds(this.k + this.r + 6, this.u(), var3);
@@ -273,7 +273,7 @@ public final class tm extends t1 {
       this.K.add(this.l);
       this.K.add(this.c);
 
-      for (tm.z var5 : this.Q) {
+      for (tm.Type_z var5 : this.Q) {
          int[] var6 = p(var5.l, var5.F, var5.u, this.P.width(), this.P.height());
          if (var5 != this.b) {
             var5.l = var6[0];
@@ -282,7 +282,7 @@ public final class tm extends t1 {
 
          var5.S(var2, this.P.height());
          if (var5.Y()) {
-            for (tm.r var8 : var5.h) {
+            for (tm.Type_r var8 : var5.h) {
                if (var8.Q) {
                   for (lc var10 : var8.N) {
                      if (var10.I) {
@@ -326,10 +326,10 @@ public final class tm extends t1 {
          this.Y.render(var1, var2, var3);
          this.g.render(var1, var2, var3);
          this.l.render(var1, var2, var3);
-         tm.z var13 = this.O(var2, var3);
+         tm.Type_z var13 = this.O(var2, var3);
          this.c.render(var1, var13 == null ? var2 : -1, var3);
 
-         for (tm.z var15 : this.Q) {
+         for (tm.Type_z var15 : this.Q) {
             if (var15.Y()) {
                var15.M(var1, var15 == var13 ? var2 : -1, var3, var12);
             }
@@ -358,7 +358,7 @@ public final class tm extends t1 {
       int var5 = uw.r(var4);
       int var6 = this.u();
       uw.G(var1, var4, (this.P.width() - var5) / 2, var6 - 13, ez.PH);
-      uw.r var7 = uw.r.M;
+      uw.Type_r var7 = uw.Type_r.M;
       int var8 = this.k;
       int var9 = this.r;
       gu.N(var1, var8 - 1, var6 - 1, var9 + 2, 20.0F, 10.0F, var3 | 0xFF000000);
@@ -367,7 +367,7 @@ public final class tm extends t1 {
       uw.N(var1, " = menu", var8 + 11 + uw.O(this.i, var7), var6 + 5, -1, var7);
    }
 
-   private tm.z O(double var1, double var3) {
+   private tm.Type_z O(double var1, double var3) {
       for (int var5 = this.Q.size() - 1; var5 >= 0; var5--) {
          if (this.Q.get(var5).Y() && this.Q.get(var5).S(var1, var3)) {
             return this.Q.get(var5);
@@ -377,7 +377,7 @@ public final class tm extends t1 {
       return null;
    }
 
-   private void I(tm.z var1) {
+   private void I(tm.Type_z var1) {
       this.Q.remove(var1);
       this.Q.add(var1);
    }
@@ -409,7 +409,7 @@ public final class tm extends t1 {
 
          return true;
       } else {
-         tm.z var12 = this.O(var4, var6);
+         tm.Type_z var12 = this.O(var4, var6);
          if (var12 != null) {
             this.I(var12);
             return var12.N(var4, var6, var8);
@@ -484,7 +484,7 @@ public final class tm extends t1 {
             var10.V(var7);
             return true;
          } else {
-            tm.z var12 = this.O(var9.x, var9.y);
+            tm.Type_z var12 = this.O(var9.x, var9.y);
             if (var12 == null) {
                return false;
             }
@@ -496,7 +496,7 @@ public final class tm extends t1 {
       }
    }
 
-   public boolean s() {
+   public boolean s$asboolean() {
       return tk.Z(this.G);
    }
 
@@ -525,8 +525,8 @@ public final class tm extends t1 {
 
    @Override
    protected void focusChanged(lc var1) {
-      for (tm.z var3 : this.Q) {
-         for (tm.r var5 : var3.h) {
+      for (tm.Type_z var3 : this.Q) {
+         for (tm.Type_r var5 : var3.h) {
             if (var5.Q && var5.N.contains(var1)) {
                if (var1.g < var3.Z()) {
                   var3.E = var3.E - (var3.Z() - var1.g);
@@ -541,33 +541,12 @@ public final class tm extends t1 {
       }
    }
 
-   private static final class f extends lc {
-      private final String S;
-
-      f(String var1) {
-         this.S = var1;
-         this.w = 12;
-      }
-
-      @Override
-      public boolean contains(double var1, double var3) {
-         return false;
-      }
-
-      @Override
-      public void render(class_332 var1, int var2, int var3) {
-         if (this.I) {
-            uw.X(var1, uw.X(this.S.toUpperCase(Locale.ROOT), this.d - 4, uw.c.H), this.D + 2, this.g + 2, ez.t, uw.c.H);
-         }
-      }
-   }
-
-   private static final class k extends lc {
+   private static final class Type_k extends lc {
       private final Supplier<String> B;
       private final Runnable k;
       private final boolean J;
 
-      k(Supplier<String> var1, Runnable var2, boolean var3) {
+      Type_k(Supplier<String> var1, Runnable var2, boolean var3) {
          this.B = var1;
          this.k = var2;
          this.J = var3;
@@ -617,7 +596,7 @@ public final class tm extends t1 {
       }
    }
 
-   private final class r {
+   private final class Type_r {
       final Module X;
       final List<lc> N = new ArrayList<>();
       final Map<lc, BooleanSupplier> c = new IdentityHashMap<>();
@@ -626,7 +605,7 @@ public final class tm extends t1 {
       int Y;
       String x;
 
-      r(Module var2) {
+      Type_r(Module var2) {
          this.X = var2;
       }
 
@@ -668,7 +647,7 @@ public final class tm extends t1 {
                var2.p(this.X.getName(), !var2.H(this.X.getName()));
                BlackListClient.b().e().g();
 
-               for (tm.z var4 : tm.this.Q) {
+               for (tm.Type_z var4 : tm.this.Q) {
                   var4.X();
                }
 
@@ -711,7 +690,7 @@ public final class tm extends t1 {
                      }
                   }
 
-                  this.G(new tm.k(() -> "Reset settings", () -> {
+                  this.G(new tm.Type_k(() -> "Reset settings", () -> {
                      for (com.blacklistclient.module.lb var2 : this.X.getSettings()) {
                         var2.T();
                      }
@@ -723,7 +702,7 @@ public final class tm extends t1 {
                      this.e();
                      c_.b(c_.d.q);
                   }, false), null);
-                  this.G(new tm.k(() -> "Open full editor", () -> tm.this.L(this.X), false), null);
+                  this.G(new tm.Type_k(() -> "Open full editor", () -> tm.this.L(this.X), false), null);
                   return;
                }
 
@@ -734,7 +713,7 @@ public final class tm extends t1 {
                }
 
                String var5 = var3.title().toLowerCase(Locale.ROOT);
-               tm.k var6 = new tm.k(() -> (this.r.contains(var3.title()) ? "Hide " : "Show ") + var5, () -> {
+               tm.Type_k var6 = new tm.Type_k(() -> (this.r.contains(var3.title()) ? "Hide " : "Show ") + var5, () -> {
                   if (!this.r.remove(var3.title())) {
                      this.r.add(var3.title());
                   }
@@ -765,20 +744,20 @@ public final class tm extends t1 {
       }
    }
 
-   private static final class t extends lc {
+   private static final class Type_t extends lc {
       private static final String e = "Legacy";
       private static final int J = 18;
       private static final int y = 10;
       private final Runnable Y;
       private final qb H = new qb(1.0);
 
-      t(Runnable var1) {
+      Type_t(Runnable var1) {
          this.Y = var1;
          this.w = 18;
       }
 
       int k() {
-         return 11 + uw.O("Legacy", uw.r.M) + 6 + 18 + 8;
+         return 11 + uw.O("Legacy", uw.Type_r.M) + 6 + 18 + 8;
       }
 
       @Override
@@ -791,7 +770,7 @@ public final class tm extends t1 {
             gu.a(var1, this.D, this.g, this.d, this.w, ez.H);
          }
 
-         uw.N(var1, "Legacy", this.D + 11, this.g + 5, var4 ? -1 : ez.PH, uw.r.M);
+         uw.N(var1, "Legacy", this.D + 11, this.g + 5, var4 ? -1 : ez.PH, uw.Type_r.M);
          int var7 = this.D + this.d - 8 - 18;
          int var8 = this.g + (this.w - 10) / 2;
          int var9 = tm.U().b | 0xFF000000;
@@ -820,10 +799,10 @@ public final class tm extends t1 {
       }
    }
 
-   private final class z {
+   private final class Type_z {
       final yc d;
-      final Map<Module, tm.r> W = new IdentityHashMap<>();
-      final List<tm.r> h = new ArrayList<>();
+      final Map<Module, tm.Type_r> W = new IdentityHashMap<>();
+      final List<tm.Type_r> h = new ArrayList<>();
       final qb w = new qb(-1.0);
       final qb j = new qb(0.0);
       final qb V = new qb(0.0);
@@ -836,7 +815,7 @@ public final class tm extends t1 {
       int I;
       boolean G = true;
 
-      z(yc var2) {
+      Type_z(yc var2) {
          this.d = var2;
          this.N = tm.this.Q.size();
       }
@@ -848,7 +827,7 @@ public final class tm extends t1 {
 
          for (Module var4 : this.d.T(var1, "", var2)) {
             if (tm.this.M.isBlank() || qi.H(var4, tm.this.M) != Integer.MAX_VALUE) {
-               this.h.add(this.W.computeIfAbsent(var4, var1x -> tm.this.new r(var1x)));
+               this.h.add(this.W.computeIfAbsent(var4, var1x -> tm.this.new Type_r(var1x)));
             }
          }
       }
@@ -875,7 +854,7 @@ public final class tm extends t1 {
          this.u = (int)Math.round(this.w.a(var4, 200));
          this.I = 0;
 
-         for (tm.r var6 : this.h) {
+         for (tm.Type_r var6 : this.h) {
             for (lc var8 : var6.N) {
                var8.I = (this.G && var6.Q && var6.f(var8));
             }
@@ -888,7 +867,7 @@ public final class tm extends t1 {
          this.E = Math.clamp(this.E, 0, Math.max(0, this.I - (this.q - this.Z())));
          int var13 = this.Z() - this.E;
 
-         for (tm.r var16 : this.h) {
+         for (tm.Type_r var16 : this.h) {
             var16.Y = var13;
             var13 += 14;
             if (var16.Q) {
@@ -914,22 +893,22 @@ public final class tm extends t1 {
          int var5 = 20 + this.q - this.Z();
          gu.Z(var1, this.l - 1, this.F - 1, this.u + 2, var5 + 2, -16119286);
          gu.Z(var1, this.l, this.F, this.u, var5, -401337324);
-         String var6 = uw.H(this.d.t, (int)((this.u - 10) / 1.2F), uw.r.V);
+         String var6 = uw.H(this.d.t, (int)((this.u - 10) / 1.2F), uw.Type_r.V);
          var1.method_51448().pushMatrix();
 
          try {
             var1.method_51448().translate(this.l + this.u / 2.0F, this.F + 5);
             var1.method_51448().scale(1.2F, 1.2F);
-            uw.N(var1, var6, -uw.O(var6, uw.r.V) / 2, 0, -1, uw.r.V);
+            uw.N(var1, var6, -uw.O(var6, uw.Type_r.V) / 2, 0, -1, uw.Type_r.V);
          } finally {
             var1.method_51448().popMatrix();
          }
 
          if (this.G) {
             int var7 = var3 >= this.Z() && var3 < this.q ? 1 : 0;
-            tm.r var8 = null;
+            tm.Type_r var8 = null;
             if (var7 != 0) {
-               for (tm.r var10 : this.h) {
+               for (tm.Type_r var10 : this.h) {
                   if (gu.X(var2, var3, this.l, var10.Y, this.u, 14)) {
                      var8 = var10;
                      break;
@@ -952,7 +931,7 @@ public final class tm extends t1 {
             try {
                y0 var12 = BlackListClient.b().e().F();
 
-               for (tm.r var14 : this.h) {
+               for (tm.Type_r var14 : this.h) {
                   int var15 = var14.Y + 14 + (var14.Q ? var14.z() : 0);
                   if (var15 >= this.Z() && var14.Y <= this.q && var14.X.isEnabled()) {
                      gu.Z(var1, this.l, var14.Y, this.u, 14, var4 | 0xFF000000);
@@ -963,7 +942,7 @@ public final class tm extends t1 {
                   gu.Z(var1, this.l, var29 + (int)Math.round(this.j.u()), this.u, 14, ei.R(419430399, var30));
                }
 
-               for (tm.r var34 : this.h) {
+               for (tm.Type_r var34 : this.h) {
                   int var36 = var34.Y + 14 + (var34.Q ? var34.z() : 0);
                   if (var36 >= this.Z() && var34.Y <= this.q) {
                      boolean var16 = var34.X.isEnabled();
@@ -1006,7 +985,7 @@ public final class tm extends t1 {
             return "Drag to move · Right click folds " + this.d.t;
          }
 
-         for (tm.r var4 : this.h) {
+         for (tm.Type_r var4 : this.h) {
             if (gu.X(var1, var2, this.l, var4.Y, this.u, 14)) {
                String var8 = var4.X.getDescription();
                return var8.isBlank() ? var4.X.getDisplayName() : var8;
@@ -1040,7 +1019,7 @@ public final class tm extends t1 {
 
             return true;
          } else if (this.G && !(var3 >= this.q)) {
-            for (tm.r var7 : this.h) {
+            for (tm.Type_r var7 : this.h) {
                if (gu.X(var1, var3, this.l, var7.Y, this.u, 14)) {
                   var7.A(var5);
                   return true;
@@ -1064,6 +1043,27 @@ public final class tm extends t1 {
             return true;
          } else {
             return true;
+         }
+      }
+   }
+
+   private static final class f extends lc {
+      private final String S;
+
+      f(String var1) {
+         this.S = var1;
+         this.w = 12;
+      }
+
+      @Override
+      public boolean contains(double var1, double var3) {
+         return false;
+      }
+
+      @Override
+      public void render(class_332 var1, int var2, int var3) {
+         if (this.I) {
+            uw.X(var1, uw.X(this.S.toUpperCase(Locale.ROOT), this.d - 4, uw.c.H), this.D + 2, this.g + 2, ez.t, uw.c.H);
          }
       }
    }

@@ -49,14 +49,14 @@ import net.minecraft.class_4587.class_4665;
 import org.joml.Matrix4f;
 
 public final class gv implements InvocationHandler {
-   private static final Map<gv.c, class_1921> E = new LinkedHashMap<>();
-   private static final Map<gv.z, RenderPipeline> j = new HashMap<>();
+   private static final Map<gv.Type_c, class_1921> E = new LinkedHashMap<>();
+   private static final Map<gv.Type_z, RenderPipeline> j = new HashMap<>();
    private static final gv v = new gv();
    private final class_11659 y = (class_11659)Proxy.newProxyInstance(class_11659.class.getClassLoader(), new Class[]{class_11659.class}, this);
    private final class_4587 g = new class_4587();
    private final class_12075 S = new class_12075();
    private cw W;
-   private gv.y I;
+   private gv.Type_y I;
    private int t;
    private double f;
    private double n;
@@ -88,7 +88,7 @@ public final class gv implements InvocationHandler {
    private float C;
    private final Matrix4f V = new Matrix4f();
    private static final class_2960 P = class_2960.method_60655("minecraft", "textures/block/white_concrete.png");
-   private static final EnumSet<gv.y> G = EnumSet.range(gv.y.p, gv.y.x);
+   private static final EnumSet<gv.Type_y> G = EnumSet.range(gv.Type_y.p, gv.Type_y.x);
 
    public static void S(int var0, int var1) {
       gv var2 = v;
@@ -222,23 +222,23 @@ public final class gv implements InvocationHandler {
          v.Y = t_.g;
       }
 
-      gv.y var10 = var7 > 0.0 ? (var9 ? gv.y.n : gv.y.A) : gv.y.K;
+      gv.Type_y var10 = var7 > 0.0 ? (var9 ? gv.Type_y.n : gv.Type_y.A) : gv.Type_y.K;
       if (!var9 || !(var7 <= 0.0)) {
-         gv.n var11 = new gv.n(var2.N(k(var3, var10, false)), var10, var4, var5, 0.0, 0.0, null);
+         gv.Type_n var11 = new gv.Type_n(var2.N(k(var3, var10, false)), var10, var4, var5, 0.0, 0.0, null);
          var11.J = (int)(Math.clamp(var7, 0.0, 1.0) * 4096.0);
          var0.method_22698(var1, var11, 15728880, class_4608.field_21444);
       }
    }
 
-   public static void x(class_10017 var0, class_4587 var1, cw var2, gv.y var3, int var4, double var5, boolean var7) {
+   public static void x(class_10017 var0, class_4587 var1, cw var2, gv.Type_y var3, int var4, double var5, boolean var7) {
       o(var0, var1, var2, var3, var4, var5, var7, true);
    }
 
-   public static void o(class_10017 var0, class_4587 var1, cw var2, gv.y var3, int var4, double var5, boolean var7, boolean var8) {
+   public static void o(class_10017 var0, class_4587 var1, cw var2, gv.Type_y var3, int var4, double var5, boolean var7, boolean var8) {
       v.D(var0, var1, var2, var3, var4, var5, var7, var8);
    }
 
-   private void D(class_10017 var1, class_4587 var2, cw var3, gv.y var4, int var5, double var6, boolean var8, boolean var9) {
+   private void D(class_10017 var1, class_4587 var2, cw var3, gv.Type_y var4, int var5, double var6, boolean var8, boolean var9) {
       if (this.Y != t_.g) {
          A();
          this.Y = t_.g;
@@ -250,7 +250,7 @@ public final class gv implements InvocationHandler {
       this.f = var6;
       this.x = var8;
       this.T = var9;
-      this.J = (var4 == gv.y.s);
+      this.J = (var4 == gv.Type_y.s);
       this.a = var8 ? SelfVisualsModule.o() : null;
       class_310 var10 = class_310.method_1551();
       class_243 var11 = var10.field_1773.method_19418().method_71156();
@@ -410,14 +410,14 @@ public final class gv implements InvocationHandler {
    public static class_11659 m(class_11659 var0) {
       SelfVisualsModule var1 = SelfVisualsModule.o();
       if (var1 != null && var1.isOperational() && var1.s() && !var1.d() && var1.P.getValue()) {
-         gv.y var2 = var1.A();
+         gv.Type_y var2 = var1.A();
          return var2 == null ? var0 : (class_11659)Y(var0, var1, var2, true);
       } else {
          return var0;
       }
    }
 
-   private static Object Y(class_11785 var0, SelfVisualsModule var1, gv.y var2, boolean var3) {
+   private static Object Y(class_11785 var0, SelfVisualsModule var1, gv.Type_y var2, boolean var3) {
       Class<class_11659> var4 = var3 ? class_11659.class : class_11785.class;
       return Proxy.newProxyInstance(var4.getClassLoader(), new Class[]{var4}, (var3x, var4x, var5) -> {
          if (var4x.isDefault()) {
@@ -459,7 +459,7 @@ public final class gv implements InvocationHandler {
             for (Entry var20 : var12.entrySet()) {
                List var21 = List.copyOf((Collection)var20.getValue());
                var0.method_73483(var7, k((class_2960)var20.getKey(), var2, true), (var12x, var13) -> {
-                  gv.n var14x = new gv.n(var13, var2, ez.a, var17, var23, var24, var1);
+                  gv.Type_n var14x = new gv.Type_n(var13, var2, ez.a, var17, var23, var24, var1);
 
                   for (class_777 var16 : var21) {
                      int var17x = var16.comp_3722();
@@ -481,14 +481,14 @@ public final class gv implements InvocationHandler {
             return false;
          }
 
-         gv.y var9 = var7.A() == null ? gv.y.V : var7.A();
+         gv.Type_y var9 = var7.A() == null ? gv.Type_y.V : var7.A();
          double var10 = var1.method_23760().method_23761().m31();
          double var12 = var1.method_23760().method_23761().m30();
          var2.method_73483(var1, k(var8.comp_5228(), var9, true), (var10x, var11) -> {
             long var12x = c5.X();
             class_4587 var14 = new class_4587();
             var14.method_23760().method_66521(var10x);
-            class_4588 var15 = new gv.n(var11, var9, ez.a, var7.S(), var12, var10, var7);
+            class_4588 var15 = new gv.Type_n(var11, var9, ez.a, var7.S(), var12, var10, var7);
             if (var6 != null) {
                var15 = var6.method_24108(var15);
             }
@@ -512,7 +512,7 @@ public final class gv implements InvocationHandler {
       }
    }
 
-   public static class_4588 f(cw var0, gv.y var1) {
+   public static class_4588 f(cw var0, gv.Type_y var1) {
       if (!e(var1)) {
          throw new IllegalArgumentException("World surfaces use chams styles, not " + var1);
       }
@@ -552,20 +552,20 @@ public final class gv implements InvocationHandler {
    }
 
    public static void F() {
-      k(class_2960.method_60655("minecraft", "textures/entity/player/wide/steve.png"), gv.y.D, true);
+      k(class_2960.method_60655("minecraft", "textures/entity/player/wide/steve.png"), gv.Type_y.D, true);
    }
 
-   public static boolean b(gv.y var0) {
-      return var0 == gv.y.D || var0 == gv.y.C || var0 == gv.y.w;
+   public static boolean b(gv.Type_y var0) {
+      return var0 == gv.Type_y.D || var0 == gv.Type_y.C || var0 == gv.Type_y.w;
    }
 
-   public static boolean e(gv.y var0) {
+   public static boolean e(gv.Type_y var0) {
       return G.contains(var0);
    }
 
    private class_4588 I(class_2960 var1) {
-      return new gv.n(
-         this.W.N(k(var1, this.I, this.I == gv.y.J || this.x && !this.J && this.I != gv.y.C && this.I != gv.y.w)),
+      return new gv.Type_n(
+         this.W.N(k(var1, this.I, this.I == gv.Type_y.J || this.x && !this.J && this.I != gv.Type_y.C && this.I != gv.Type_y.w)),
          this.I,
          this.t,
          this.f,
@@ -575,8 +575,8 @@ public final class gv implements InvocationHandler {
       );
    }
 
-   static boolean L(gv.y var0, boolean var1, boolean var2) {
-      return var1 && var2 && (var0 == gv.y.O || var0 == gv.y.I || var0 == gv.y.V || var0 == gv.y.K || var0 == gv.y.D || e(var0) && var0 != gv.y.x);
+   static boolean L(gv.Type_y var0, boolean var1, boolean var2) {
+      return var1 && var2 && (var0 == gv.Type_y.O || var0 == gv.Type_y.I || var0 == gv.Type_y.V || var0 == gv.Type_y.K || var0 == gv.Type_y.D || e(var0) && var0 != gv.Type_y.x);
    }
 
    private class_4588 y(class_1921 var1) {
@@ -588,8 +588,8 @@ public final class gv implements InvocationHandler {
       return var2 == null ? null : this.I(var2.comp_5228());
    }
 
-   private static class_1921 k(class_2960 var0, gv.y var1, boolean var2) {
-      gv.c var3 = new gv.c(var0, var1, var2);
+   private static class_1921 k(class_2960 var0, gv.Type_y var1, boolean var2) {
+      gv.Type_c var3 = new gv.Type_c(var0, var1, var2);
       class_1921 var4 = E.get(var3);
       if (var4 != null) {
          return var4;
@@ -599,7 +599,7 @@ public final class gv implements InvocationHandler {
          E.clear();
       }
 
-      gv.z var5 = new gv.z(var1, var2);
+      gv.Type_z var5 = new gv.Type_z(var1, var2);
       RenderPipeline var6 = j.get(var5);
       if (var6 == null) {
          Builder var7 = RenderPipeline.builder(new Snippet[]{class_10799.field_56864})
@@ -607,10 +607,10 @@ public final class gv implements InvocationHandler {
             .withFragmentShader(class_2960.method_60655("blacklist-client", "model/material"))
             .withVertexShader(class_2960.method_60655("blacklist-client", "model/material"))
             .withVertexFormat(class_290.field_1580, class_5596.field_27382)
-            .withDepthTestFunction(var1 == gv.y.b ? DepthTestFunction.GREATER_DEPTH_TEST : DepthTestFunction.LEQUAL_DEPTH_TEST)
+            .withDepthTestFunction(var1 == gv.Type_y.b ? DepthTestFunction.GREATER_DEPTH_TEST : DepthTestFunction.LEQUAL_DEPTH_TEST)
             .withDepthWrite(var2)
-            .withCull(var1 != gv.y.s && var1 != gv.y.J);
-         if (var1 == gv.y.J) {
+            .withCull(var1 != gv.Type_y.s && var1 != gv.Type_y.J);
+         if (var1 == gv.Type_y.J) {
             var7.withoutBlend();
             var7.withShaderDefine("CHAMS_SURFACE");
          }
@@ -619,31 +619,31 @@ public final class gv implements InvocationHandler {
             var7.withShaderDefine("LIQUID_GLASS");
          }
 
-         if (var1 == gv.y.C) {
+         if (var1 == gv.Type_y.C) {
             var7.withShaderDefine("GLASS_MASK");
          }
 
-         if (var1 == gv.y.w) {
+         if (var1 == gv.Type_y.w) {
             var7.withShaderDefine("GLASS_GLOW");
          }
 
-         if (var1 == gv.y.C) {
+         if (var1 == gv.Type_y.C) {
             var7.withoutBlend();
          }
 
-         if (var1 == gv.y.O) {
+         if (var1 == gv.Type_y.O) {
             var7.withShaderDefine("RAINBOW");
          }
 
-         if (var1 == gv.y.s || var1 == gv.y.U || var1 == gv.y.G || var1 == gv.y.b) {
+         if (var1 == gv.Type_y.s || var1 == gv.Type_y.U || var1 == gv.Type_y.G || var1 == gv.Type_y.b) {
             var7.withShaderDefine("SILHOUETTE");
          }
 
-         if (var1 == gv.y.I) {
+         if (var1 == gv.Type_y.I) {
             var7.withShaderDefine("HOLOGRAM");
          }
 
-         if (var1 == gv.y.s) {
+         if (var1 == gv.Type_y.s) {
             var7.withShaderDefine("DEPTH_BIAS");
          }
 
@@ -652,15 +652,15 @@ public final class gv implements InvocationHandler {
             var7.withShaderDefine("STYLE_" + var1.name().substring("CHAMS_".length()));
          }
 
-         if (var1 == gv.y.G || var1 == gv.y.b) {
+         if (var1 == gv.Type_y.G || var1 == gv.Type_y.b) {
             var7.withShaderDefine("CHAMS");
          }
 
-         if (var1 == gv.y.A || var1 == gv.y.n) {
+         if (var1 == gv.Type_y.A || var1 == gv.Type_y.n) {
             var7.withShaderDefine("DISSOLVE");
          }
 
-         if (var1 == gv.y.n) {
+         if (var1 == gv.Type_y.n) {
             var7.withShaderDefine("DISSOLVE_GLOW");
          }
 
@@ -677,12 +677,12 @@ public final class gv implements InvocationHandler {
       return var8;
    }
 
-   private record c(class_2960 texture, gv.y material, boolean depthWrite) {
+   private record Type_c(class_2960 texture, gv.Type_y material, boolean depthWrite) {
    }
 
-   static final class n implements class_4588 {
+   static final class Type_n implements class_4588 {
       private final class_4588 M;
-      private final gv.y R;
+      private final gv.Type_y R;
       private final int O;
       private final double T;
       private final double w;
@@ -706,7 +706,7 @@ public final class gv implements InvocationHandler {
       private int J;
       private int K = -1;
 
-      n(class_4588 var1, gv.y var2, int var3, double var4, double var6, double var8, SelfVisualsModule var10) {
+      Type_n(class_4588 var1, gv.Type_y var2, int var3, double var4, double var6, double var8, SelfVisualsModule var10) {
          this.M = var1;
          this.R = var2;
          this.O = var3;
@@ -722,16 +722,16 @@ public final class gv implements InvocationHandler {
          this.W = var11 >> 8 & 65535;
          this.Q = this.V ? var11 & 0xFF | (int)Math.round(var10.A.getValue() * 255.0) << 8 : 0;
          this.a = this.V ? (int)Math.round(var10.w.getValue() * 256.0) : 0;
-         this.E = (var2 == gv.y.O && var10 != null);
+         this.E = (var2 == gv.Type_y.O && var10 != null);
          this.Y = (this.E && var10.d.G("Horizontal"));
          this.N = this.E ? var10.G.getValue() : 0.0;
          this.r = this.V
             ? qo.x() * var10.T.getValue() % 1.0
             : (this.E && !var10.d.G("Static") ? qo.x() * var10.L.getValue() * (var10.d.G("Upward") ? -1 : 1) % 1.0 : 0.0);
-         this.z = !(!this.E && !this.i && !this.V && var2 != gv.y.s && var2 != gv.y.U && var2 != gv.y.G && var2 != gv.y.J && var2 != gv.y.b);
+         this.z = !(!this.E && !this.i && !this.V && var2 != gv.Type_y.s && var2 != gv.Type_y.U && var2 != gv.Type_y.G && var2 != gv.Type_y.J && var2 != gv.Type_y.b);
          int var12 = this.E
             ? 0xFF000000 | (int)(var10.q.getValue() * 255.0) << 16 | (int)(var10.C.getValue() * 255.0) << 8
-            : (this.i ? c1.L(var10, 1.0) : (this.V ? var10.N() : var3));
+            : (this.i ? c1.L(var10, 1.0) : (this.V ? var10.N$asint() : var3));
          this.v = ei.R(var12, var4);
       }
 
@@ -774,7 +774,7 @@ public final class gv implements InvocationHandler {
 
          int var7 = this.K & 3;
          this.M.method_22921(var2, this.i ? (var7 == 2 ? 3 : (var7 == 3 ? 2 : var7)) : (this.V ? this.a : 0));
-         this.M.method_39415(this.z ? this.v : ei.R(this.R == gv.y.K ? var1 : ei.W(var1, this.O, 0.85), this.T));
+         this.M.method_39415(this.z ? this.v : ei.R(this.R == gv.Type_y.K ? var1 : ei.W(var1, this.O, 0.85), this.T));
          return this;
       }
 
@@ -802,7 +802,7 @@ public final class gv implements InvocationHandler {
       }
    }
 
-   public enum y {
+   public enum Type_y {
       K,
       V,
       I,
@@ -826,6 +826,6 @@ public final class gv implements InvocationHandler {
       x;
    }
 
-   private record z(gv.y material, boolean depthWrite) {
+   private record Type_z(gv.Type_y material, boolean depthWrite) {
    }
 }

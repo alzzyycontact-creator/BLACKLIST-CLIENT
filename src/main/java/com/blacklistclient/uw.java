@@ -13,9 +13,9 @@ import net.minecraft.class_11719.class_11721;
 public final class uw {
    private static int b;
    private static final ir H = new ir();
-   private static final class_2583[] l = Arrays.stream(uw.r.values())
+   private static final class_2583[] l = Arrays.stream(uw.Type_r.values())
       .map(
-         var0 -> var0 == uw.r.r
+         var0 -> var0 == uw.Type_r.r
             ? class_2583.field_24360
             : class_2583.field_24360.method_27704(new class_11721(class_2960.method_60655("blacklist-client", var0.name().toLowerCase(Locale.ROOT))))
       )
@@ -76,62 +76,62 @@ public final class uw {
       return var0 != null && var0.field_1705 != null && var0.field_1755 instanceof tk;
    }
 
-   private static uw.r U(uw.r var0) {
+   private static uw.Type_r U(uw.Type_r var0) {
       if (!l()) {
          return var0;
       }
 
       return switch (var0) {
-         case n -> uw.r.x;
-         case V -> uw.r.m;
-         case M -> uw.r.m;
+         case n -> uw.Type_r.x;
+         case V -> uw.Type_r.m;
+         case M -> uw.Type_r.m;
          default -> var0;
       };
    }
 
    public static int r(String var0) {
-      return O(var0, uw.r.n);
+      return O(var0, uw.Type_r.n);
    }
 
-   public static int O(String var0, uw.r var1) {
+   public static int O(String var0, uw.Type_r var1) {
       return z(var0, U(var1));
    }
 
    public static void G(class_332 var0, String var1, int var2, int var3, int var4) {
-      N(var0, var1, var2, var3, var4, uw.r.n);
+      N(var0, var1, var2, var3, var4, uw.Type_r.n);
    }
 
-   public static void N(class_332 var0, String var1, int var2, int var3, int var4, uw.r var5) {
+   public static void N(class_332 var0, String var1, int var2, int var3, int var4, uw.Type_r var5) {
       D(var0, var1, var2, var3, var4, U(var5));
    }
 
    public static String J(String var0, int var1) {
-      return H(var0, var1, uw.r.n);
+      return H(var0, var1, uw.Type_r.n);
    }
 
-   public static String H(String var0, int var1, uw.r var2) {
+   public static String H(String var0, int var1, uw.Type_r var2) {
       return n(var0, var1, U(var2));
    }
 
-   public static class_2561 v(String var0, uw.r var1) {
+   public static class_2561 v(String var0, uw.Type_r var1) {
       return class_2561.method_43470(var0).method_10862(l[var1.ordinal()]);
    }
 
    public static int i(String var0) {
-      return z(var0, uw.r.n);
+      return z(var0, uw.Type_r.n);
    }
 
-   public static int z(String var0, uw.r var1) {
+   public static int z(String var0, uw.Type_r var1) {
       class_327 var2 = class_310.method_1551().field_1772;
       H.t(var2, t_.g);
       return H.C(var0, var1.ordinal(), () -> te.e(var1, var0) ? te.N(var0, var1) : var2.method_27525(v(var0, var1)));
    }
 
    public static void z(class_332 var0, String var1, int var2, int var3, int var4) {
-      D(var0, var1, var2, var3, var4, uw.r.n);
+      D(var0, var1, var2, var3, var4, uw.Type_r.n);
    }
 
-   public static void D(class_332 var0, String var1, int var2, int var3, int var4, uw.r var5) {
+   public static void D(class_332 var0, String var1, int var2, int var3, int var4, uw.Type_r var5) {
       var4 = fp.R(var4);
       if (var4 >>> 24 >= 4) {
          if (!te.C(var0, var1, var2, var3, var4, var5)) {
@@ -140,7 +140,7 @@ public final class uw {
       }
    }
 
-   public static void S(class_332 var0, String var1, int var2, int var3, int var4, int var5, float var6, uw.r var7) {
+   public static void S(class_332 var0, String var1, int var2, int var3, int var4, int var5, float var6, uw.Type_r var7) {
       var4 = fp.R(var4);
       var5 = fp.R(var5);
       if (var4 >>> 24 >= 4) {
@@ -164,14 +164,14 @@ public final class uw {
       }
    }
 
-   public static void A(class_332 var0, String var1, int var2, int var3, int var4, float var5, uw.r var6) {
+   public static void A(class_332 var0, String var1, int var2, int var3, int var4, float var5, uw.Type_r var6) {
       var4 = fp.R(var4);
       if (var4 >>> 24 >= 2) {
          te.u(var0, var1, var2, var3, var4, var6, var5);
       }
    }
 
-   public static float t(String var0, uw.r var1) {
+   public static float t(String var0, uw.Type_r var1) {
       return te.e(var1, var0) ? te.I(var0, var1) : class_310.method_1551().field_1772.method_27527().method_27488(v(var0, var1));
    }
 
@@ -180,10 +180,10 @@ public final class uw {
    }
 
    public static String R(String var0, int var1) {
-      return n(var0, var1, uw.r.n);
+      return n(var0, var1, uw.Type_r.n);
    }
 
-   public static String n(String var0, int var1, uw.r var2) {
+   public static String n(String var0, int var1, uw.Type_r var2) {
       H.t(class_310.method_1551().field_1772, t_.g);
       return H.x(var0, var2.ordinal(), var1, () -> {
          if (z(var0, var2) <= var1) {
@@ -207,37 +207,7 @@ public final class uw {
       );
    }
 
-   public enum c {
-      Y(uw.r.M, 1.2F, uw.r.K),
-      v(uw.r.M, 1.15F, uw.r.b),
-      e(uw.r.V, 1.0F, uw.r.q),
-      o(uw.r.n, 1.0F, uw.r.A),
-      t(uw.r.V, 0.9F, uw.r.Q),
-      E(uw.r.V, 0.9F, uw.r.O),
-      M(uw.r.n, 0.85F, uw.r.g),
-      H(uw.r.M, 0.8F, uw.r.e);
-
-      public final uw.r B;
-      public final float g;
-      final uw.r T;
-
-      c(uw.r var3, float var4, uw.r var5) {
-         this.B = var3;
-         this.g = var4;
-         this.T = var5;
-      }
-
-      public int b() {
-         return (int)Math.ceil(9.0F * this.g);
-      }
-   }
-
-   public interface h extends AutoCloseable {
-      @Override
-      void close();
-   }
-
-   public enum r {
+   public enum Type_r {
       n,
       V,
       M,
@@ -256,5 +226,35 @@ public final class uw {
       g,
       e,
       r;
+   }
+
+   public enum c {
+      Y(uw.Type_r.M, 1.2F, uw.Type_r.K),
+      v(uw.Type_r.M, 1.15F, uw.Type_r.b),
+      e(uw.Type_r.V, 1.0F, uw.Type_r.q),
+      o(uw.Type_r.n, 1.0F, uw.Type_r.A),
+      t(uw.Type_r.V, 0.9F, uw.Type_r.Q),
+      E(uw.Type_r.V, 0.9F, uw.Type_r.O),
+      M(uw.Type_r.n, 0.85F, uw.Type_r.g),
+      H(uw.Type_r.M, 0.8F, uw.Type_r.e);
+
+      public final uw.Type_r B;
+      public final float g;
+      final uw.Type_r T;
+
+      c(uw.Type_r var3, float var4, uw.Type_r var5) {
+         this.B = var3;
+         this.g = var4;
+         this.T = var5;
+      }
+
+      public int b() {
+         return (int)Math.ceil(9.0F * this.g);
+      }
+   }
+
+   public interface h extends AutoCloseable {
+      @Override
+      void close();
    }
 }

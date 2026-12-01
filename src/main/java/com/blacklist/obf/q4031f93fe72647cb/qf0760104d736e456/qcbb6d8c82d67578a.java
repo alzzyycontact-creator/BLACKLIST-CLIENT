@@ -21,6 +21,6 @@ public abstract class qcbb6d8c82d67578a {
 
    @WrapOperation(method = "method_1598", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1661;method_67532()I"))
    private int J(class_1661 var1, Operation<Integer> var2) {
-      return iy.p((Integer)var2.call(new Object[]{var1}));
+      return iy.p$asint((Integer)var2.call(new Object[]{var1}));
    }
 }

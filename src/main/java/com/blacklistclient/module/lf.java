@@ -104,9 +104,9 @@ public final class lf {
       } else if (var0 instanceof class_408) {
          return var0.method_25399() instanceof class_342 var4 && var4.method_1882().matches("/*");
       } else if (var0 instanceof tk var3) {
-         return !var3.R();
+         return !var3.R$asboolean();
       } else {
-         return var0 instanceof tm var1 ? !var1.s() : var0 instanceof class_433 || var0 instanceof class_465 && !(var0 instanceof class_481);
+         return var0 instanceof tm var1 ? !var1.s$asboolean() : var0 instanceof class_433 || var0 instanceof class_465 && !(var0 instanceof class_481);
       }
    }
 

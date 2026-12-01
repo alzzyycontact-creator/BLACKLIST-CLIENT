@@ -20,8 +20,8 @@ public final class g9 {
    public static final double T = 12.0;
    public static final long N = 90000000L;
    private static final Map<String, Float> q = new HashMap<>();
-   private static final g9.r H = new g9.r();
-   private static final g9.r g = new g9.r();
+   private static final g9.Type_r H = new g9.Type_r();
+   private static final g9.Type_r g = new g9.Type_r();
    private static Object M;
    private static long J;
    private static long r;
@@ -170,7 +170,7 @@ public final class g9 {
       }
    }
 
-   public static final class r {
+   public static final class Type_r {
       public static final long C = 1000000000L;
       private final ArrayDeque<Long> p = new ArrayDeque<>();
 

@@ -93,7 +93,7 @@ public class FreecamModule extends Module {
       return s5.m(getMc().method_22683().method_4490(), this.getKeyBind());
    }
 
-   public boolean I() {
+   public boolean I$asboolean() {
       if (this.isEnabled()) {
          if (this.D() && this.a()) {
             this.x = true;
@@ -165,7 +165,7 @@ public class FreecamModule extends Module {
       wp.S(wp.z.w);
       this.l.g(var2 ? c() : hq.X(c(), this.a.field_3913.field_54155), this.x(), this.S.getValue());
       this.O(true, var2);
-      this.z();
+      this.z$asvoid();
       this.W();
       q8.G(
          "Freecam",
@@ -187,7 +187,7 @@ public class FreecamModule extends Module {
          if (this.G != null && this.a != null) {
             class_1923 var2 = this.a.method_31476();
             this.G.method_2935().method_20317(var2.field_9181, var2.field_9180);
-            this.G.method_2935().method_20180(this.I());
+            this.G.method_2935().method_20180(this.I$asint());
          }
 
          if (this.a == var1.field_1724 && this.G == var1.field_1687 && this.a != null && this.a.method_5805()) {
@@ -220,7 +220,7 @@ public class FreecamModule extends Module {
       if (this.isRuntimeActive()) {
          wp.S(wp.z.w);
          this.O(false, false);
-         this.z();
+         this.z$asvoid();
          double var3;
          int var10000 = (var3 = this.L - 0.0) == 0.0 ? 0 : (var3 < 0.0 ? -1 : 1);
          boolean var2 = false;
@@ -239,7 +239,7 @@ public class FreecamModule extends Module {
       return Z != null && Z.isEnabled() ? wp.d() : false;
    }
 
-   public static boolean z() {
+   public static boolean z$asboolean() {
       return Z != null && Z.isEnabled() ? Z != null && Z.v.getValue() : false;
    }
 
@@ -270,7 +270,7 @@ public class FreecamModule extends Module {
       );
    }
 
-   public static class_10185 b() {
+   public static class_10185 b$asclass_10185() {
       FreecamModule var0 = Z;
       class_310 var1 = class_310.method_1551();
       return var0 != null && var1.field_1755 == null && var1.method_1569() ? var0.l.i(c(), var0.y.getValue()) : class_10185.field_54098;
@@ -298,7 +298,7 @@ public class FreecamModule extends Module {
       }
    }
 
-   private void z() {
+   private void z$asvoid() {
       if (this.a != null && this.a.method_31549().field_7478) {
          if (!this.P) {
             this.O = this.a.method_31549().field_7479;
@@ -309,7 +309,7 @@ public class FreecamModule extends Module {
       }
    }
 
-   public static void b() {
+   public static void b$asvoid() {
       if (Z != null) {
          Z.P = false;
       }
@@ -318,7 +318,7 @@ public class FreecamModule extends Module {
    private void W() {
       if (this.G != null && this.a != null) {
          class_1923 var1 = this.a.method_31476();
-         hq.c var2 = hq.B(wp.W(1.0F), var1.field_9181, var1.field_9180, this.F.getValue().intValue(), this.I());
+         hq.c var2 = hq.B(wp.W(1.0F), var1.field_9181, var1.field_9180, this.F.getValue().intValue(), this.I$asint());
          class_631 var3 = this.G.method_2935();
          var3.method_20317(var2.x(), var2.z());
          var3.method_20180(var2.radius());
@@ -329,7 +329,7 @@ public class FreecamModule extends Module {
       }
    }
 
-   private int I() {
+   private int I$asint() {
       return this.a == null ? getMc().field_1690.method_38521() : ((qe437be3a37000935)this.a.field_3944).blacklistServerChunkRadius();
    }
 

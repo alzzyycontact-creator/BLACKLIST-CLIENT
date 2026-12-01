@@ -14,7 +14,7 @@ public final class f0 {
    private double o = -100.0;
    private class_243 X;
    private boolean A;
-   private List<f0.e> E = List.of();
+   private List<f0.Type_e> E = List.of();
    private boolean P;
    public double a = 1.2;
    public double y = 2.4;
@@ -47,13 +47,13 @@ public final class f0 {
             double var12 = Math.clamp((qo.x() - var4.born) / var4.lifetime, 0.0, 1.0);
             double var14 = this.H * (this.e.equals("Linear") ? 1.0 - var12 : u9.L(1.0 - var12));
             if (!(var14 <= 0.0)) {
-               gv.y var16 = switch (this.U) {
-                  case "Original" -> gv.y.K;
-                  case "Silhouette" -> gv.y.U;
-                  case "Hologram" -> gv.y.I;
-                  default -> gv.y.V;
+               gv.Type_y var16 = switch (this.U) {
+                  case "Original" -> gv.Type_y.K;
+                  case "Silhouette" -> gv.Type_y.U;
+                  case "Hologram" -> gv.Type_y.I;
+                  default -> gv.Type_y.V;
                };
-               var2.add(new f0.e(var5, var16, this.U.equals("Theme Tint") ? ez.a : this.i, var14, this.D));
+               var2.add(new f0.Type_e(var5, var16, this.U.equals("Theme Tint") ? ez.a : this.i, var14, this.D));
                this.P = this.P | this.D;
             }
          }
@@ -128,7 +128,7 @@ public final class f0 {
    public void I(class_4587 var1, cw var2, boolean var3) {
       long var4 = c5.X();
 
-      for (f0.e var7 : this.E) {
+      for (f0.Type_e var7 : this.E) {
          if (!var3 || var7.bloom) {
             gv.x(var7.state, var1, var2, var7.material, var7.color, var7.alpha * (var3 ? 0.5 : 1.0), false);
          }
@@ -137,7 +137,7 @@ public final class f0 {
       c5.w("GhostEcho", var4);
    }
 
-   private record e(class_10017 state, gv.y material, int color, double alpha, boolean bloom) {
+   private record Type_e(class_10017 state, gv.Type_y material, int color, double alpha, boolean bloom) {
    }
 
    private record v(class_10017 state, double born, double lifetime) {

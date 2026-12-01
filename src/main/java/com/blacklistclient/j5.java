@@ -122,7 +122,7 @@ public final class j5 {
          }
       }
 
-      if (s && !qs.k()) {
+      if (s && !qs.k$asboolean()) {
          int var17 = f(var0);
          if ((var17 != 1 && var17 != 2 || V) && (var17 != 3 || G) && (var17 != 4 || W) && var17 != 0) {
             float var18 = !W || var17 != 4 && var17 != 1 ? -1.0F : V(var0, var17, var4, var5);
@@ -258,7 +258,7 @@ public final class j5 {
       }
 
       M.remove();
-      if (!qs.k() && var2.method_15767(class_3486.field_15517)) {
+      if (!qs.k$asboolean() && var2.method_15767(class_3486.field_15517)) {
          short var3;
          if (ex.P(var1)) {
             var3 = 150;

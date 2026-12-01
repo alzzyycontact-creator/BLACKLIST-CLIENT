@@ -25,7 +25,7 @@ final class bs {
    bs(WaypointsModule var1, t2 var2) {
       this.S = var1;
       this.n = var2;
-      this.K = W(var1.C());
+      this.K = W(var1.C$asint());
    }
 
    private static com.blacklistclient.module.l0 W(int var0) {
@@ -40,7 +40,7 @@ final class bs {
       } else {
          this.Z();
          this.n.u(new l5(this.S.K() ? "Saved on this server" : "Saved in this world"));
-         List var1 = this.S.Z();
+         List var1 = this.S.Z$asList();
          if (var1.isEmpty()) {
             this.n.text("Nothing saved yet.");
          }
@@ -91,7 +91,7 @@ final class bs {
       ls var3 = this.e("Save", var2, () -> this.X(var1));
       var3.v = true;
       this.e("Use my position", var2, () -> {
-         this.l = this.S.C();
+         this.l = this.S.C$asString();
          this.s = "";
          this.I();
       });
@@ -123,7 +123,7 @@ final class bs {
       String var1 = this.S.D(this.H, this.C, this.K.getValue());
       if (var1.isEmpty()) {
          this.H = this.C = "";
-         this.K = W(this.S.C());
+         this.K = W(this.S.C$asint());
          this.G = this.S.isEnabled() ? "Waypoint added." : "Waypoint added. Turn the module on to see it.";
       } else {
          this.G = var1;

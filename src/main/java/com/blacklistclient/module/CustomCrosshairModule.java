@@ -85,7 +85,7 @@ public final class CustomCrosshairModule extends Module {
                var1 = wi.p(var1, false, false);
                if (var1 != null) {
                   com.blacklistclient.k.U(var1);
-                  k.l var10 = com.blacklistclient.k.m("crosshair");
+                  k.Type_l var10 = com.blacklistclient.k.m("crosshair");
                   if (!var10.q()) {
                      var10.O(var3.method_22683().method_4486(), var3.method_22683().method_4502());
                      var10.e(var1, var10.l(var3.method_22683().method_4486()), var10.M(var3.method_22683().method_4502()));
@@ -131,7 +131,7 @@ public final class CustomCrosshairModule extends Module {
       return this.X.G("BlackList Image");
    }
 
-   public boolean s() {
+   public boolean s$asboolean() {
       return this.X.G("Draw Your Own");
    }
 
@@ -173,12 +173,12 @@ public final class CustomCrosshairModule extends Module {
       }
    }
 
-   private int s() {
+   private int s$asint() {
       return this.m.getValue() ? ez.a | 0xFF000000 : this.b.getValue();
    }
 
    public int A() {
-      return this.s() | 0xFF000000;
+      return this.s$asint() | 0xFF000000;
    }
 
    @Override
@@ -192,7 +192,7 @@ public final class CustomCrosshairModule extends Module {
       this.G = 0.0;
       this.T();
       this.s = null;
-      com.blacklistclient.g.E();
+      com.blacklistclient.g.E$asvoid();
    }
 
    public static void X(int var0) {
@@ -243,7 +243,7 @@ public final class CustomCrosshairModule extends Module {
       }
    }
 
-   private double s() {
+   private double s$asdouble() {
       long var1 = System.nanoTime();
       if (!this.I.getValue()) {
          this.G = 0.0;
@@ -265,7 +265,7 @@ public final class CustomCrosshairModule extends Module {
       class_310 var5 = getMc();
       int var6 = this.f.getValue().intValue();
       int var7 = this.x.getValue().intValue();
-      int var8 = this.s();
+      int var8 = this.s$asint();
       com.blacklistclient.g.l var9 = null;
       if (this.X.G("BlackList Image")) {
          double var10 = Math.hypot(var1.method_51448().m00(), var1.method_51448().m01()) * var5.method_22683().method_4495();
@@ -277,7 +277,7 @@ public final class CustomCrosshairModule extends Module {
       }
 
       if (!var4 && var8 >>> 24 != 0) {
-         k.l var12 = com.blacklistclient.k.m("crosshair");
+         k.Type_l var12 = com.blacklistclient.k.m("crosshair");
          int var11 = this.I(var9);
          com.blacklistclient.k.d(
             var12,
@@ -290,7 +290,7 @@ public final class CustomCrosshairModule extends Module {
          );
       }
 
-      double var13 = this.s() + this.J();
+      double var13 = this.s$asdouble() + this.J();
       if (var9 != null) {
          b5.S(var1, var2, var3, var9, var6, var8, var13);
       } else {

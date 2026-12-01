@@ -198,9 +198,9 @@ public final class TargetStrafeModule extends Module {
             && (var3 == null || !var3.E())
             && (var4 == null || !var4.k())
             && sq.U() == null
-            && wp.o() != wp.z.v
-            && wp.o() != wp.z.r
-            && wp.o() != wp.z.J) {
+            && wp.o$aswp_z() != wp.z.v
+            && wp.o$aswp_z() != wp.z.r
+            && wp.o$aswp_z() != wp.z.J) {
             if (var1.method_5765()
                || var1.method_7325()
                || var1.method_31549().field_7479
@@ -222,11 +222,11 @@ public final class TargetStrafeModule extends Module {
                return null;
             } else {
                AuraModule var5 = AuraModule.R();
-               class_1309 var6 = var5 == null ? null : var5.B();
+               class_1309 var6 = var5 == null ? null : var5.B$asclass_1309();
                if (var6 == null) {
                   this.m("Waiting for Kill Aura target");
                   return null;
-               } else if (l(var1.method_33571(), var6.method_5829(), this.A(), var5.P()) <= 0.0) {
+               } else if (l(var1.method_33571(), var6.method_5829(), this.A(), var5.P$asdouble()) <= 0.0) {
                   this.m("Target is outside vertical attack reach");
                   return null;
                } else {
@@ -458,7 +458,7 @@ public final class TargetStrafeModule extends Module {
          this.O--;
       }
 
-      double var3 = l(var1.method_33571(), this.n.method_5829(), this.g.getValue(), AuraModule.R().P());
+      double var3 = l(var1.method_33571(), this.n.method_5829(), this.g.getValue(), AuraModule.R().P$asdouble());
       if (var3 <= 0.0) {
          this.V = null;
          return d;
@@ -511,7 +511,7 @@ public final class TargetStrafeModule extends Module {
 
    private class_243 a() {
       class_746 var1 = mc.field_1724;
-      double var2 = l(var1.method_33571(), this.n.method_5829(), this.w.getValue(), AuraModule.R().P());
+      double var2 = l(var1.method_33571(), this.n.method_5829(), this.w.getValue(), AuraModule.R().P$asdouble());
       if (var2 <= 0.0) {
          return class_243.field_1353;
       } else {

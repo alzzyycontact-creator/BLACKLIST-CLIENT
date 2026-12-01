@@ -179,7 +179,7 @@ public final class MaceModule extends Module {
       return this.R;
    }
 
-   public double L() {
+   public double L$asdouble() {
       return this.Z.getValue();
    }
 
@@ -243,7 +243,7 @@ public final class MaceModule extends Module {
             var0.N = null;
             var0.f = Integer.MIN_VALUE;
             if (var1.field_1724 != null && var1.field_1724.method_24828()) {
-               var0.L();
+               var0.L$asvoid();
             }
 
             if (var0.P == null) {
@@ -253,7 +253,7 @@ public final class MaceModule extends Module {
       }
    }
 
-   private void L() {
+   private void L$asvoid() {
       if (this.l) {
          q8.G("Mace", "Landed before the server confirmed the smash on {}", T(this.Y));
       }
@@ -750,7 +750,7 @@ public final class MaceModule extends Module {
       }
    }
 
-   public class_1309 O() {
+   public class_1309 O$asclass_1309() {
       if (!this.isEnabled()) {
          return null;
       } else {
@@ -821,7 +821,7 @@ public final class MaceModule extends Module {
 
          this.v = var2;
          wp.S(wp.z.m);
-         if (wp.o() != wp.z.m) {
+         if (wp.o$aswp_z() != wp.z.m) {
             this.v = null;
          } else {
             l4 var6 = new l4(var3.method_36454(), var3.method_36455());
@@ -913,7 +913,7 @@ public final class MaceModule extends Module {
       );
    }
 
-   public static boolean O() {
+   public static boolean O$asboolean() {
       if (a != null && a.isEnabled()) {
          MaceModule var0 = a;
          if (var0 != null && var0.isRuntimeActive() && var0.a()) {
@@ -921,7 +921,7 @@ public final class MaceModule extends Module {
             if (var1.field_1724 == null) {
                return false;
             } else {
-               return wp.o() == wp.z.m
+               return wp.o$aswp_z() == wp.z.m
                   ? true
                   : var1.field_1724 == var0.A
                      && var1.field_1687 == var0.N
@@ -940,7 +940,7 @@ public final class MaceModule extends Module {
    public static class_10185 p(class_746 var0, class_10185 var1) {
       if (a != null && a.isEnabled()) {
          MaceModule var2 = a;
-         if (var2 != null && var2.isRuntimeActive() && var0 != null && var0 == getMc().field_1724 && wp.o() == wp.z.m) {
+         if (var2 != null && var2.isRuntimeActive() && var0 != null && var0 == getMc().field_1724 && wp.o$aswp_z() == wp.z.m) {
             if (var0.method_5624()) {
                var0.method_5728(false);
                q8.v("Mace", "Silent Aim lock released sprint");

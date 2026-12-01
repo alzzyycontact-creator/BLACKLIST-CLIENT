@@ -86,7 +86,7 @@ public final class SelfVisualsModule extends Module {
       return this.Q.G("Camo") || this.Q.G("Marble") || this.Q.G("Glitter");
    }
 
-   public int N() {
+   public int N$asint() {
       return this.D.getValue() ? ez.a : this.f.getValue();
    }
 
@@ -94,19 +94,19 @@ public final class SelfVisualsModule extends Module {
       return this.D.getValue() ? ez.f : this.X.getValue();
    }
 
-   public gv.y A() {
+   public gv.Type_y A() {
       if (this.isEnabled()) {
          return switch ((String)this.Q.getValue()) {
-            case "Rainbow Outline" -> gv.y.O;
-            case "Hologram" -> gv.y.I;
-            case "Liquid Glass" -> gv.y.D;
-            case "Solid" -> gv.y.p;
-            case "Glow" -> gv.y.M;
-            case "Metallic" -> gv.y.r;
-            case "Camo" -> gv.y.y;
-            case "Marble" -> gv.y.Z;
-            case "Glitter" -> gv.y.X;
-            case "Ghost" -> gv.y.x;
+            case "Rainbow Outline" -> gv.Type_y.O;
+            case "Hologram" -> gv.Type_y.I;
+            case "Liquid Glass" -> gv.Type_y.D;
+            case "Solid" -> gv.Type_y.p;
+            case "Glow" -> gv.Type_y.M;
+            case "Metallic" -> gv.Type_y.r;
+            case "Camo" -> gv.Type_y.y;
+            case "Marble" -> gv.Type_y.Z;
+            case "Glitter" -> gv.Type_y.X;
+            case "Ghost" -> gv.Type_y.x;
             default -> null;
          };
       } else {
@@ -211,7 +211,7 @@ public final class SelfVisualsModule extends Module {
       );
    }
 
-   public List<lb<?>> N() {
+   public List<lb<?>> N$asList() {
       return List.of(this.d, this.L, this.T, this.W, this.s, this.u, this.h);
    }
 
@@ -229,7 +229,7 @@ public final class SelfVisualsModule extends Module {
          : wc.l()
             && wc.U("SelfVisuals")
             && this.isOperational()
-            && (!this.d() || PlayerModelModule.h() == null || !PlayerModelModule.h().X())
+            && (!this.d() || PlayerModelModule.h$asPlayerModelModule() == null || !PlayerModelModule.h$asPlayerModelModule().X$asboolean())
             && this.e.getValue()
             && this.isInGame()
             && !mc.field_1690.method_31044().method_31034();
@@ -241,7 +241,7 @@ public final class SelfVisualsModule extends Module {
          return var1 != null
             && var1.Q()
             && var1.s()
-            && !wi.E()
+            && !wi.E$asboolean()
             && wc.L(var0)
             && (!var1.d() || c1.s())
             && var0 instanceof class_10055 var2

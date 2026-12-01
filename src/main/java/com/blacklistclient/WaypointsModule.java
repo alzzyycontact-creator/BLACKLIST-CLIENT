@@ -98,7 +98,7 @@ public final class WaypointsModule extends Module {
       return this.isInGame() && mc.method_1576() == null;
    }
 
-   public List<cy> Z() {
+   public List<cy> Z$asList() {
       String var1 = this.e();
       return var1 == null ? List.of() : this.N().l(var1);
    }
@@ -117,17 +117,17 @@ public final class WaypointsModule extends Module {
       return this.N().u();
    }
 
-   public int C() {
-      return B[this.Z().size() % B.length];
+   public int C$asint() {
+      return B[this.Z$asList().size() % B.length];
    }
 
-   public String C() {
+   public String C$asString() {
       return this.isInGame() ? qp.N(this.D()) : "";
    }
 
-   private qp.w D() {
+   private qp.Type_w D() {
       class_2338 var1 = this.getPlayer().method_24515();
-      return new qp.w(var1.method_10263(), var1.method_10264(), var1.method_10260());
+      return new qp.Type_w(var1.method_10263(), var1.method_10264(), var1.method_10260());
    }
 
    private String z() {
@@ -141,9 +141,9 @@ public final class WaypointsModule extends Module {
       }
 
       try {
-         qp.w var5 = qp.b(var2, this.D());
+         qp.Type_w var5 = qp.b(var2, this.D());
          String var6 = cy.cleanName(var1);
-         this.N().S(var4, new cy(UUID.randomUUID().toString(), var6.isEmpty() ? this.Z() : var6, var5.x(), var5.y(), var5.z(), this.z(), var3, true));
+         this.N().S(var4, new cy(UUID.randomUUID().toString(), var6.isEmpty() ? this.Z$asString() : var6, var5.x(), var5.y(), var5.z(), this.z(), var3, true));
          q8.G("Waypoints", "Added a waypoint in {}", this.z());
          return this.N().u();
       } catch (IllegalArgumentException var7) {
@@ -151,14 +151,14 @@ public final class WaypointsModule extends Module {
       }
    }
 
-   private String Z() {
+   private String Z$asString() {
       HashSet var1 = new HashSet();
 
-      for (cy var3 : this.Z()) {
+      for (cy var3 : this.Z$asList()) {
          var1.add(var3.name());
       }
 
-      int var4 = this.Z().size() + 1;
+      int var4 = this.Z$asList().size() + 1;
 
       while (var1.contains("Waypoint " + var4)) {
          var4++;
@@ -255,13 +255,13 @@ public final class WaypointsModule extends Module {
    }
 
    private void x() {
-      int var1 = this.Z().size();
-      String var2 = this.D("", "", this.C());
+      int var1 = this.Z$asList().size();
+      String var2 = this.D("", "", this.C$asint());
       wt var3 = wt.T();
       if (!var2.isEmpty()) {
          var3.U("Waypoints", var2, wt.s.a);
       } else {
-         List var4 = this.Z();
+         List var4 = this.Z$asList();
          if (var4.size() > var1) {
             var3.U("Waypoint added", ((cy)var4.getLast()).name(), wt.s.C);
          }
@@ -272,7 +272,7 @@ public final class WaypointsModule extends Module {
       String var2 = this.z();
       ArrayList var3 = new ArrayList();
 
-      for (cy var5 : this.Z()) {
+      for (cy var5 : this.Z$asList()) {
          if (var5.visible() && var5.dimension().equals(var2)) {
             var3.add(var5);
          }

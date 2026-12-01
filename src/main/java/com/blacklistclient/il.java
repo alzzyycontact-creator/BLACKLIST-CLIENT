@@ -26,7 +26,7 @@ public final class il {
    private static final Map<String, Map<Integer, Integer>> P = new HashMap<>();
    private static final Map<Integer, class_1799> v = new HashMap<>();
    private static final Map<sk.f, class_1297> s = new HashMap<>();
-   private static final Map<sk.x, il.s> u = new IdentityHashMap<>();
+   private static final Map<sk.x, il.Type_s> u = new IdentityHashMap<>();
    private static class_638 Y;
    private static long H = Long.MIN_VALUE;
    private static Map<Integer, u0.i> d = Map.of();
@@ -424,7 +424,7 @@ public final class il {
    }
 
    private static String z(class_310 var0) {
-      hu var1 = hu.f();
+      hu var1 = hu.f$ashu();
       return var0.field_1724 != null && var0.field_1724.field_7512 instanceof class_1716 var2 && var1.z() == var2.field_7763 ? var1.W() : null;
    }
 
@@ -565,14 +565,14 @@ public final class il {
          return null;
       }
 
-      il.s var3 = u.get(var2);
+      il.Type_s var3 = u.get(var2);
       if (var3 != null && class_1799.method_7973(var3.actual(), var1)) {
          return var3.visual();
       }
 
       class_1799 var4 = var1.method_7972();
       var4.method_57379(class_9334.field_49646, new class_9209(var2.z));
-      u.put(var2, new il.s(var1.method_7972(), var4));
+      u.put(var2, new il.Type_s(var1.method_7972(), var4));
       return var4;
    }
 
@@ -689,6 +689,6 @@ public final class il {
       }
    }
 
-   private record s(class_1799 actual, class_1799 visual) {
+   private record Type_s(class_1799 actual, class_1799 visual) {
    }
 }

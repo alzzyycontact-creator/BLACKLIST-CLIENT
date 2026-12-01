@@ -21,7 +21,7 @@ public abstract class q92a2861142176743 {
 
    @WrapMethod(method = "method_2383")
    private void Z(class_1735 var1, int var2, int var3, class_1713 var4, Operation<Void> var5) {
-      cz var6 = cz.T();
+      cz var6 = cz.T$ascz();
       if (!iy.n()) {
          var5.call(new Object[]{var1, var2, var3, var4});
       } else if (!iy.m()) {

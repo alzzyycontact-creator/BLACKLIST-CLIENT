@@ -78,7 +78,7 @@ public final class ww {
                   gv.S(var7.field_1482, var7.field_1481);
 
                   try {
-                     gv.x(var1, var0, m, gv.y.s, -1, 1.0, true);
+                     gv.x(var1, var0, m, gv.Type_y.s, -1, 1.0, true);
                   } finally {
                      int[] var10 = gv.E();
                   }

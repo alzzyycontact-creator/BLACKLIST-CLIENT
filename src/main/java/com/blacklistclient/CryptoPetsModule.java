@@ -40,9 +40,9 @@ public final class CryptoPetsModule extends Module {
    private double C;
    private boolean M;
    private boolean F;
-   private final ArrayDeque<CryptoPetsModule.j> E = new ArrayDeque<>();
+   private final ArrayDeque<CryptoPetsModule.Type_j> E = new ArrayDeque<>();
    private final Random v = new Random(1129470288L);
-   private CryptoPetsModule.x H;
+   private CryptoPetsModule.Type_x H;
 
    public CryptoPetsModule() {
       super("Crypto Pets", "Spinning crypto coins that circle you", Category.RENDER, -1);
@@ -53,7 +53,7 @@ public final class CryptoPetsModule extends Module {
       }
    }
 
-   public static CryptoPetsModule M() {
+   public static CryptoPetsModule M$asCryptoPetsModule() {
       return L;
    }
 
@@ -67,16 +67,16 @@ public final class CryptoPetsModule extends Module {
 
    @Override
    public void onEnable() {
-      this.M();
+      this.M$asvoid();
       q8.v("Pets", "Crypto Pets activated: {} coins", this.S.getValue().intValue());
    }
 
    @Override
    public void onDisable() {
-      this.M();
+      this.M$asvoid();
    }
 
-   public void M() {
+   public void M$asvoid() {
       this.H = null;
       this.Y = this.j = null;
       this.E.clear();
@@ -106,7 +106,7 @@ public final class CryptoPetsModule extends Module {
          if (this.isRuntimeActive() && this.isInGame()) {
             class_310 var3 = getMc();
             if (this.Y != var3.field_1687 || this.j != var3.field_1724) {
-               this.M();
+               this.M$asvoid();
                this.Y = var3.field_1687;
                this.j = var3.field_1724;
             }
@@ -171,7 +171,8 @@ public final class CryptoPetsModule extends Module {
                         class_243 var28 = var21.method_1031(
                            this.v.nextGaussian() * 0.06 * var17, this.v.nextGaussian() * 0.06 * var17, this.v.nextGaussian() * 0.06 * var17
                         );
-                        this.E.addLast(new CryptoPetsModule.j(var28, this.B, 0.8 + this.v.nextDouble() * 0.8, 0.8 + this.v.nextDouble() * 0.8, var16.spark()));
+                        this.E
+                           .addLast(new CryptoPetsModule.Type_j(var28, this.B, 0.8 + this.v.nextDouble() * 0.8, 0.8 + this.v.nextDouble() * 0.8, var16.spark()));
 
                         while (this.E.size() > 96) {
                            this.E.removeFirst();
@@ -180,7 +181,7 @@ public final class CryptoPetsModule extends Module {
                   }
                }
 
-               this.H = new CryptoPetsModule.x(List.copyOf(var14), this.B, this.W.getValue() ? 0.5 : 0.0, List.copyOf(this.E));
+               this.H = new CryptoPetsModule.Type_x(List.copyOf(var14), this.B, this.W.getValue() ? 0.5 : 0.0, List.copyOf(this.E));
             }
          }
       }
@@ -196,7 +197,7 @@ public final class CryptoPetsModule extends Module {
 
    public void m(f1 var1, boolean var2) {
       if (this.isEnabled()) {
-         CryptoPetsModule.x var3 = this.H;
+         CryptoPetsModule.Type_x var3 = this.H;
          if (var3 != null && (!var2 || !(var3.glowStrength <= 0.0))) {
             for (CryptoPetsModule.t var5 : var3.coins) {
                if (!var2) {
@@ -208,7 +209,7 @@ public final class CryptoPetsModule extends Module {
                }
             }
 
-            for (CryptoPetsModule.j var9 : var3.sparks) {
+            for (CryptoPetsModule.Type_j var9 : var3.sparks) {
                double var6 = Math.clamp(1.0 - (var3.time - var9.birth) / var9.lifetime, 0.0, 1.0);
                var1.V(
                   var9.point.field_1352,
@@ -223,12 +224,12 @@ public final class CryptoPetsModule extends Module {
       }
    }
 
-   private record j(class_243 point, double birth, double lifetime, double scale, int color) {
+   private record Type_j(class_243 point, double birth, double lifetime, double scale, int color) {
+   }
+
+   public record Type_x(List<CryptoPetsModule.t> coins, double time, double glowStrength, List<CryptoPetsModule.Type_j> sparks) {
    }
 
    public record t(ij.r kind, class_243 center, Quaternionf rotation, double scale, class_243 shadow, double shadowAlpha) {
-   }
-
-   public record x(List<CryptoPetsModule.t> coins, double time, double glowStrength, List<CryptoPetsModule.j> sparks) {
    }
 }

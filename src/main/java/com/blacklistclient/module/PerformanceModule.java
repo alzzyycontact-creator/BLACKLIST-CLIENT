@@ -80,7 +80,7 @@ public final class PerformanceModule extends Module {
       return List.of(this.d, this.N, this.J, this.A, this.M, this.b, this.R);
    }
 
-   public List<lb<?>> m() {
+   public List<lb<?>> m$asList() {
       li var1 = new li("Bloom", "Glow quality for effects that request bloom", t_.O.name(), "Off", "Low", "Medium", "High", "Ultra");
       var1.a(var0 -> t_.O = t_.t.valueOf(var0));
       li var2 = new li("Blur", "Blur quality behind the ClickGUI window and HUD panels", t_.r.name(), "Off", "Low", "Medium", "High", "Ultra");
@@ -129,14 +129,14 @@ public final class PerformanceModule extends Module {
       }
    }
 
-   private static PerformanceModule m() {
+   private static PerformanceModule m$asPerformanceModule() {
       PerformanceModule var0 = G;
       return var0 != null && var0.isRuntimeActive() && var0.d.getValue() ? var0 : null;
    }
 
    public static boolean w() {
       if (G != null && G.isEnabled()) {
-         PerformanceModule var0 = m();
+         PerformanceModule var0 = m$asPerformanceModule();
          return var0 != null && var0.N.getValue();
       } else {
          return false;
@@ -150,7 +150,7 @@ public final class PerformanceModule extends Module {
 
    public static class_4066 Y(class_4066 var0) {
       if (G != null && G.isEnabled()) {
-         PerformanceModule var1 = m();
+         PerformanceModule var1 = m$asPerformanceModule();
          if (var1 != null && !var1.A.G("Unchanged")) {
             class_4066 var2 = var1.A.G("Minimal") ? class_4066.field_18199 : class_4066.field_18198;
             return var0.ordinal() >= var2.ordinal() ? var0 : var2;
@@ -164,7 +164,7 @@ public final class PerformanceModule extends Module {
 
    public static class_4063 D(class_4063 var0) {
       if (G != null && G.isEnabled()) {
-         PerformanceModule var1 = m();
+         PerformanceModule var1 = m$asPerformanceModule();
          return var1 != null && var1.b.getValue() ? class_4063.field_18162 : var0;
       } else {
          return var0;
@@ -173,7 +173,7 @@ public final class PerformanceModule extends Module {
 
    public static double z(double var0) {
       if (G != null && G.isEnabled()) {
-         PerformanceModule var2 = m();
+         PerformanceModule var2 = m$asPerformanceModule();
          return var2 == null ? var0 : var0 * var2.R.getValue() / 100.0;
       } else {
          return var0;
@@ -182,7 +182,7 @@ public final class PerformanceModule extends Module {
 
    public static t_.t t() {
       if (G != null && G.isEnabled()) {
-         PerformanceModule var0 = m();
+         PerformanceModule var0 = m$asPerformanceModule();
          if (var0 != null && !var0.M.G("Unchanged")) {
             return var0.M.G("Off") ? t_.t.A : t_.t.Y;
          } else {

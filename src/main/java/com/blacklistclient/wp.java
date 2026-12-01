@@ -34,13 +34,13 @@ public final class wp {
    private static int N;
 
    public static boolean h(wp.z var0) {
-      o();
+      o$aswp_z();
       return W.G(var0);
    }
 
    public static void S(wp.z var0) {
       class_310 var1 = class_310.method_1551();
-      o();
+      o$aswp_z();
       if (W.G(var0)) {
          if (W.p == var0) {
             if (!r(var0)) {
@@ -130,7 +130,7 @@ public final class wp {
    }
 
    public static void s() {
-      if (o() == wp.z.u) {
+      if (o$aswp_z() == wp.z.u) {
          class_310 var0 = class_310.method_1551();
          class_746 var1 = var0.field_1724;
          float[] var2 = N(m, C, var0.field_1690.method_31044().method_31035());
@@ -175,7 +175,7 @@ public final class wp {
       return var0.method_1434() || ((q219e0ba2e314b7b5)var0).blacklistClickCount() > 0;
    }
 
-   public static boolean o() {
+   public static boolean o$asboolean() {
       return W.p == wp.z.u;
    }
 
@@ -223,10 +223,10 @@ public final class wp {
       m = 0.0F;
    }
 
-   public static wp.z o() {
+   public static wp.z o$aswp_z() {
       if (W.p == wp.z.e) {
-         ScaffoldModule var0 = ScaffoldModule.y();
-         if (!z() || var0 == null || !var0.y()) {
+         ScaffoldModule var0 = ScaffoldModule.y$asScaffoldModule();
+         if (!z() || var0 == null || !var0.y$asboolean()) {
             k(wp.z.e);
          }
       }
@@ -247,7 +247,7 @@ public final class wp {
 
       if (W.p == wp.z.J) {
          AutoAnchorModule var3 = AutoAnchorModule.T();
-         if (!z() || var3 == null || !var3.y()) {
+         if (!z() || var3 == null || !var3.y$asboolean()) {
             k(wp.z.J);
          }
       }
@@ -264,7 +264,7 @@ public final class wp {
          if (!z() || var5 == null) {
             k(wp.z.m);
          } else if (!var5.l()) {
-            g(wp.z.m, var5.A(), var5.L(), true);
+            g(wp.z.m, var5.A(), var5.L$asdouble(), true);
          }
       }
 
@@ -276,11 +276,11 @@ public final class wp {
       }
 
       if (W.p == wp.z.V) {
-         AutoPearlCatchModule var7 = AutoPearlCatchModule.M();
+         AutoPearlCatchModule var7 = AutoPearlCatchModule.M$asAutoPearlCatchModule();
          if (!z() || var7 == null) {
             k(wp.z.V);
          } else if (!var7.l()) {
-            g(wp.z.V, var7.k(), var7.x(), var7.X());
+            g(wp.z.V, var7.k(), var7.x$asdouble(), var7.X());
          }
       }
 
@@ -289,16 +289,16 @@ public final class wp {
          if (!z() || var8 == null) {
             k(wp.z.g);
          } else if (!var8.u()) {
-            g(wp.z.g, var8.H(), var8.t(), var8.J());
+            g(wp.z.g, var8.H$asgn(), var8.t$asdouble(), var8.J());
          }
       }
 
       if (W.p == wp.z.M) {
-         s0 var9 = s0.u();
+         s0 var9 = s0.u$ass0();
          if (!z() || var9 == null) {
             k(wp.z.M);
-         } else if (!var9.m()) {
-            g(wp.z.M, var9.F(), var9.M(), true);
+         } else if (!var9.m$asboolean()) {
+            g(wp.z.M, var9.F$asgn(), var9.M$asdouble(), true);
          }
       }
 
@@ -333,7 +333,7 @@ public final class wp {
    }
 
    public static boolean Y() {
-      return r(o());
+      return r(o$aswp_z());
    }
 
    private static void F() {
@@ -347,7 +347,7 @@ public final class wp {
    }
 
    public static boolean d() {
-      return o() == wp.z.w;
+      return o$aswp_z() == wp.z.w;
    }
 
    public static float R(float var0) {
@@ -388,7 +388,7 @@ public final class wp {
       return m;
    }
 
-   public static float o() {
+   public static float o$asfloat() {
       return class_310.method_1551().field_1690.method_31044().method_31035() ? m - 180.0F : m;
    }
 
@@ -411,7 +411,7 @@ public final class wp {
    private static void X(wp.z var0) {
       class_310 var1 = class_310.method_1551();
       class_5498 var2 = j == null ? var1.field_1690.method_31044() : j;
-      class_5498 var3 = var0 == wp.z.w ? (FreecamModule.z() && var2.method_31034() ? class_5498.field_26665 : var2) : class_5498.field_26665;
+      class_5498 var3 = var0 == wp.z.w ? (FreecamModule.z$asboolean() && var2.method_31034() ? class_5498.field_26665 : var2) : class_5498.field_26665;
       if (var1.field_1690.method_31044() != var3) {
          var1.field_1690.method_31043(var3);
       }

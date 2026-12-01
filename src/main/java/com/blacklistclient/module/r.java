@@ -27,7 +27,7 @@ public abstract class r extends Module {
    private final List<r.j> V = new ArrayList<>();
    private final Map<lw, Boolean> l = new IdentityHashMap<>();
    private final List<r.d> F = new ArrayList<>();
-   private final List<Entry<String, hu.q>> m = new ArrayList<>();
+   private final List<Entry<String, hu.Type_q>> m = new ArrayList<>();
 
    protected r(String var1, String var2, q.n var3) {
       super(var1, var2, Category.PLAYER, -1);
@@ -37,7 +37,7 @@ public abstract class r extends Module {
       }
    }
 
-   public final q.n m() {
+   public final q.n m$asq_n() {
       return this.n;
    }
 
@@ -55,8 +55,8 @@ public abstract class r extends Module {
       return var5;
    }
 
-   protected final lw t(String var1, hu.q var2) {
-      return this.o(var1, "Look at a dispenser and press to assign it as the " + var2.c + " table", () -> y(hu.f().H(getMc(), var2)));
+   protected final lw t$aslw(String var1, hu.Type_q var2) {
+      return this.o(var1, "Look at a dispenser and press to assign it as the " + var2.c + " table", () -> y(hu.f$ashu().H(getMc(), var2)));
    }
 
    public final List<r.d> z() {
@@ -87,7 +87,7 @@ public abstract class r extends Module {
       return var1 != null && !var1.isBlank() ? var3 + ": " + var1 : var3;
    }
 
-   protected final void e(String var1, hu.q var2) {
+   protected final void e(String var1, hu.Type_q var2) {
       String var3 = var1.startsWith("Select ") ? var1.substring(7) : var1;
       this.m.add(Map.entry(Character.toUpperCase(var3.charAt(0)) + var3.substring(1), var2));
       this.B(
@@ -97,13 +97,13 @@ public abstract class r extends Module {
             var0x -> var0x.method_26204() instanceof class_2315,
             "That is not a dispenser",
             var1x -> {
-               hu var2x = hu.f();
-               hu.x var3x = var2x.J(var2x.N(getMc(), var1x), var2);
+               hu var2x = hu.f$ashu();
+               hu.Type_x var3x = var2x.J(var2x.N(getMc(), var1x), var2);
                return var3x.message();
             }
          ),
          () -> {
-            int var2x = hu.f().m(var2).size();
+            int var2x = hu.f$ashu().m(var2).size();
             if (var2x == 0) {
                return var1;
             }
@@ -119,7 +119,7 @@ public abstract class r extends Module {
          "Remove a table",
          () -> at.Q(
             "Right-click the dispenser to remove (Esc cancels)", var0 -> var0.method_26204() instanceof class_2315, "That is not a dispenser", var0 -> {
-               hu var1 = hu.f();
+               hu var1 = hu.f$ashu();
                return var1.d(var1.N(getMc(), var0)).message();
             }
          )
@@ -163,7 +163,7 @@ public abstract class r extends Module {
       m("All casino games stopped");
    }
 
-   public static r m() {
+   public static r m$asr() {
       List var0;
       synchronized (R) {
          var0 = List.copyOf(R);
@@ -184,20 +184,20 @@ public abstract class r extends Module {
       return var5;
    }
 
-   public final List<String[]> D() {
+   public final List<String[]> D$asList() {
       ArrayList var1 = new ArrayList();
       if (this.n != q.n.q) {
          q var2 = this.u();
          String var3 = this.getStatus();
          var1.add(new String[]{this.targetName(), var3.isEmpty() ? "-" : var3});
-         if (var2.y()) {
+         if (var2.y$asboolean()) {
             var1.add(new String[]{"State", "Paused: unassigned dispenser"});
          } else if (q.K()) {
             var1.add(new String[]{"State", "Swapping cards"});
          }
 
          for (Entry var5 : this.m) {
-            int var6 = hu.f().m((hu.q)var5.getValue()).size();
+            int var6 = hu.f$ashu().m((hu.Type_q)var5.getValue()).size();
             var1.add(new String[]{(String)var5.getKey(), var6 == 0 ? "Not selected" : (var6 == 1 ? "Selected" : var6 + " selected")});
          }
       }
@@ -222,7 +222,7 @@ public abstract class r extends Module {
                var1.append('\n');
             }
 
-            var1.append(t((String)var3.getKey(), (hu.q)var3.getValue()));
+            var1.append(t$asString((String)var3.getKey(), (hu.Type_q)var3.getValue()));
          }
 
          return var1.toString();
@@ -231,8 +231,8 @@ public abstract class r extends Module {
       }
    }
 
-   protected static String t(String var0, hu.q var1) {
-      List var2 = hu.f().m(var1);
+   protected static String t$asString(String var0, hu.Type_q var1) {
+      List var2 = hu.f$ashu().m(var1);
       if (var2.isEmpty()) {
          return var0 + ": none selected";
       }
@@ -240,7 +240,7 @@ public abstract class r extends Module {
       StringBuilder var3 = new StringBuilder(var0).append(": ");
 
       for (int var4 = 0; var4 < var2.size(); var4++) {
-         class_2338 var5 = hu.f().j((String)var2.get(var4));
+         class_2338 var5 = hu.f$ashu().j((String)var2.get(var4));
          if (var4 > 0) {
             var3.append(", ");
          }
@@ -261,18 +261,18 @@ public abstract class r extends Module {
    }
 
    protected final lw j() {
-      return this.o("Remove Bind", "Look at an assigned dispenser and press to remove its game assignment", () -> y(hu.f().E(getMc())));
+      return this.o("Remove Bind", "Look at an assigned dispenser and press to remove its game assignment", () -> y(hu.f$ashu().E(getMc())));
    }
 
    protected final lw x() {
       return this.o("Log Bind", "Open the recent game log", as::t);
    }
 
-   protected final lw D() {
+   protected final lw D$aslw() {
       return this.O("Stop Bind", "Stop every casino game and drop pending actions", r::U, true);
    }
 
-   private static void y(hu.x var0) {
+   private static void y(hu.Type_x var0) {
       m(var0.message());
    }
 
@@ -331,7 +331,7 @@ public abstract class r extends Module {
       q var1 = this.u();
       if (this.n != q.n.q && var1.D() == this.n) {
          var1.x();
-         hu.f().D();
+         hu.f$ashu().D();
          q8.G("Rig", "{} disabled; game state released", this.getName());
       }
 

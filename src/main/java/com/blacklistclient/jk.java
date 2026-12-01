@@ -38,11 +38,11 @@ public final class jk extends class_591 {
       this.U = var1.method_32086("left_leg");
    }
 
-   public void W(yx.k var1) {
+   public void W(yx.Type_k var1) {
       this.o(var1, null);
    }
 
-   public void o(yx.k var1, yx.h var2) {
+   public void o(yx.Type_k var1, yx.h var2) {
       this.k.field_53328 = var1.ageInTicks();
       this.k.field_53450 = var1.walkPosition();
       this.k.field_53451 = var1.walkSpeed();
@@ -83,7 +83,7 @@ public final class jk extends class_591 {
       return this.k;
    }
 
-   class_630 l() {
+   class_630 l$asclass_630() {
       return this.q;
    }
 
@@ -107,7 +107,7 @@ public final class jk extends class_591 {
       this.U.field_3665 = !(var2 != null && var2.left());
    }
 
-   gm.o l() {
+   gm.o l$asgm_o() {
       return this.R;
    }
 }

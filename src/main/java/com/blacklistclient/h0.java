@@ -16,7 +16,7 @@ public final class h0 implements AutoCloseable {
    private final ev h;
    private final ScheduledExecutorService Y;
    private final LinkedHashMap<String, h0.g> t = new LinkedHashMap<>(16, 0.75F, true);
-   private volatile h0.s s = new h0.s(null, null, "Looking for Spotify desktop…");
+   private volatile h0.Type_s s = new h0.Type_s(null, null, "Looking for Spotify desktop…");
    private volatile boolean M;
    private volatile CompletableFuture<jy> k;
    private String C;
@@ -39,7 +39,7 @@ public final class h0 implements AutoCloseable {
       this.Y.scheduleWithFixedDelay(this::a, 0L, var3, TimeUnit.MILLISECONDS);
    }
 
-   public h0.s v() {
+   public h0.Type_s v() {
       return this.s;
    }
 
@@ -87,7 +87,7 @@ public final class h0 implements AutoCloseable {
             }
 
             if (var14 == null) {
-               this.h(new h0.s(null, null, "Open Spotify desktop and play a song"));
+               this.h(new h0.Type_s(null, null, "Open Spotify desktop and play a song"));
                return;
             }
 
@@ -110,18 +110,18 @@ public final class h0 implements AutoCloseable {
                var7 = "Spotify paused: " + var7;
             }
 
-            this.h(new h0.s(var14, var16, var7));
+            this.h(new h0.Type_s(var14, var16, var7));
          } catch (InterruptedException var12) {
             Thread.currentThread().interrupt();
          } catch (Exception var13) {
             if (!this.M) {
-               this.h(new h0.s(null, null, var13 instanceof IOException ? var13.getMessage() : "Spotify lyrics unavailable"));
+               this.h(new h0.Type_s(null, null, var13 instanceof IOException ? var13.getMessage() : "Spotify lyrics unavailable"));
             }
          }
       }
    }
 
-   private void h(h0.s var1) {
+   private void h(h0.Type_s var1) {
       if (!this.M) {
          if (!this.s.status.equals(var1.status)) {
             q8.G("WorldLyrics", "{}", var1.status);
@@ -142,12 +142,12 @@ public final class h0 implements AutoCloseable {
 
       this.x.close();
       this.h.close();
-      this.s = new h0.s(null, null, "Spotify lyrics stopped");
+      this.s = new h0.Type_s(null, null, "Spotify lyrics stopped");
+   }
+
+   public record Type_s(yl playback, jy lyrics, String status) {
    }
 
    private record g(jy value, long expires) {
-   }
-
-   public record s(yl playback, jy lyrics, String status) {
    }
 }

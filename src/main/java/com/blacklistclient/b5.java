@@ -154,7 +154,7 @@ public final class b5 {
       final f6.l W;
       final int p;
       final int x;
-      final f6.u w;
+      final f6.Type_u w;
 
       w(class_2960 var1, f6.l var2) {
          super(var1);

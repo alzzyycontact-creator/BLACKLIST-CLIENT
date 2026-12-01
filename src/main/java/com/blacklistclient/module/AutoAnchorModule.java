@@ -60,7 +60,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       new li("Rotation", "Visible turns the player while your camera stays free; Crosshair waits for your aim", "Visible", "Visible", "Crosshair")
    );
    private final uu f;
-   private AutoAnchorModule.e W;
+   private AutoAnchorModule.Type_e W;
    private String s;
    private String i = "";
    private String k = "";
@@ -181,7 +181,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       wp.k(wp.z.J);
    }
 
-   public boolean y() {
+   public boolean y$asboolean() {
       return !this.isEnabled()
          ? false
          : this.isRuntimeActive()
@@ -196,7 +196,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
 
    public float a(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && wp.o() == wp.z.J && t9.k(t9.v.j)) {
+         if (this.isRuntimeActive() && wp.o$aswp_z() == wp.z.J && t9.k(t9.v.j)) {
             mc.field_1724.method_5847(mc.field_1724.method_36454());
             return mc.field_1724.method_36454();
          } else {
@@ -309,13 +309,13 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       }
    }
 
-   private void z(AutoAnchorModule.e var1) {
+   private void z(AutoAnchorModule.Type_e var1) {
       class_2680 var2 = mc.field_1687.method_8320(var1.anchor());
       class_2338 var3 = var1.anchor();
       if (!var2.method_27852(class_2246.field_23152)) {
          this.J(true, var3, class_1802.field_23141, "anchor placement", () -> mc.field_1687.method_8320(var3).method_27852(class_2246.field_23152));
       } else if ((Integer)var2.method_11654(class_4969.field_23153) == 0) {
-         this.J(false, var3, class_1802.field_8801, "anchor charge", () -> this.R(var3) > 0);
+         this.J(false, var3, class_1802.field_8801, "anchor charge", () -> this.R$asint(var3) > 0);
       } else if (var1.shield() != null && fk.v(var1.shield())) {
          class_2338 var5 = var1.shield();
          this.J(true, var5, this.z(), "shield placement", () -> !fk.v(var5));
@@ -325,7 +325,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
             return;
          }
 
-         class_1792 var4 = this.y();
+         class_1792 var4 = this.y$asclass_1792();
          if (var4 == null) {
             this.c = "A hotbar item other than glowstone is required to detonate";
             return;
@@ -336,7 +336,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
    }
 
    private void J(boolean var1, class_2338 var2, class_1792 var3, String var4, BooleanSupplier var5) {
-      AutoAnchorModule.e var6 = this.W;
+      AutoAnchorModule.Type_e var6 = this.W;
       BooleanSupplier var7 = () -> this.W == var6 && this.s == null && this.X() == null;
       Consumer var8 = var5x -> {
          if (!var5x) {
@@ -379,7 +379,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       return Boolean.TRUE.equals(mc.field_1687.method_75728().method_75697(class_12206.field_63757, var1));
    }
 
-   private int R(class_2338 var1) {
+   private int R$asint(class_2338 var1) {
       class_2680 var2 = mc.field_1687.method_8320(var1);
       return var2.method_27852(class_2246.field_23152) ? (Integer)var2.method_11654(class_4969.field_23153) : 0;
    }
@@ -388,7 +388,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       return this.y.G("Obsidian") ? class_1802.field_8281 : class_1802.field_8801;
    }
 
-   private class_1792 y() {
+   private class_1792 y$asclass_1792() {
       class_1799 var1 = mc.field_1724.method_6079();
       class_1799 var2 = mc.field_1724.method_6047();
       if (!var2.method_31574(class_1802.field_8801)) {
@@ -451,7 +451,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       return !this.j.getValue() || hw.t(var1, this.X.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067());
    }
 
-   private AutoAnchorModule.e C(class_2338 var1, class_2338 var2, List<class_1309> var3, double var4, double var6) {
+   private AutoAnchorModule.Type_e C(class_2338 var1, class_2338 var2, List<class_1309> var3, double var4, double var6) {
       class_1309 var8 = null;
       double var9 = 0.0;
 
@@ -463,14 +463,14 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
          }
       }
 
-      return var8 == null ? null : new AutoAnchorModule.e(var1, var2, var8, var9, var4, var6);
+      return var8 == null ? null : new AutoAnchorModule.Type_e(var1, var2, var8, var9, var4, var6);
    }
 
-   private AutoAnchorModule.e L(AutoAnchorModule.e var1, List<class_1309> var2) {
+   private AutoAnchorModule.Type_e L(AutoAnchorModule.Type_e var1, List<class_1309> var2) {
       boolean var3 = mc.field_1687.method_8320(var1.anchor()).method_27852(class_2246.field_23152);
       if ((var3 || fk.v(var1.anchor())) && !this.e(var1.anchor())) {
          if (this.e(var1.anchor(), var3) && this.G(var1.anchor(), var3)) {
-            class_2338 var4 = var1.shield() == null || fk.v(var1.shield()) && (!this.R(var1.shield()) || !this.E(var1.anchor(), var1.shield()))
+            class_2338 var4 = var1.shield() == null || fk.v(var1.shield()) && (!this.R$asboolean(var1.shield()) || !this.E(var1.anchor(), var1.shield()))
                ? null
                : var1.shield();
             float var5 = qf.W(mc.field_1724, var1.anchor(), var4);
@@ -479,7 +479,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                return null;
             }
 
-            AutoAnchorModule.e var8 = this.C(var1.anchor(), var4, var2, var6, var5);
+            AutoAnchorModule.Type_e var8 = this.C(var1.anchor(), var4, var2, var6, var5);
             return var8 != null && var8.damage() >= this.b.getValue() ? var8 : null;
          } else {
             return null;
@@ -489,7 +489,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       }
    }
 
-   private AutoAnchorModule.e A(List<class_1309> var1) {
+   private AutoAnchorModule.Type_e A(List<class_1309> var1) {
       class_243 var2 = mc.field_1724.method_33571();
       double var3 = this.S();
       int var5 = fk.T(class_1802.field_23141, this.M.getValue()) != -1 ? 1 : 0;
@@ -542,7 +542,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       }
 
       var8.sort(Comparator.comparingDouble(e::bound).reversed());
-      AutoAnchorModule.e var28 = null;
+      AutoAnchorModule.Type_e var28 = null;
       double var29 = Double.MAX_VALUE;
       double var30 = 0.0;
 
@@ -553,7 +553,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
 
          class_2338 var33 = var32.pos();
          boolean var34 = mc.field_1687.method_8320(var33).method_27852(class_2246.field_23152);
-         AutoAnchorModule.e var19 = this.C(var33, null, var1, 0.0, 0.0);
+         AutoAnchorModule.Type_e var19 = this.C(var33, null, var1, 0.0, 0.0);
          if (var19 != null) {
             var30 = Math.max(var30, var19.damage());
             if (!(var19.damage() < this.b.getValue()) && (var28 == null || !(var19.damage() <= var28.value()))) {
@@ -564,21 +564,21 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                      if (fk.v(var23)) {
                         float var24 = qf.W(mc.field_1724, var33, var23);
                         if (var24 < var35) {
-                           var36.add(new AutoAnchorModule.f(var23, var24));
+                           var36.add(new AutoAnchorModule.Type_f(var23, var24));
                         }
                      }
                   }
 
-                  var36.sort(Comparator.comparingDouble(AutoAnchorModule.f::exposure));
+                  var36.sort(Comparator.comparingDouble(AutoAnchorModule.Type_f::exposure));
                }
 
-               var36.add(new AutoAnchorModule.f(null, var35));
+               var36.add(new AutoAnchorModule.Type_f(null, var35));
                Boolean var37 = null;
 
-               for (AutoAnchorModule.f var39 : var36) {
+               for (AutoAnchorModule.Type_f var39 : var36) {
                   double var25 = qf.q(mc.field_1724, var33, var39.exposure());
-                  AutoAnchorModule.e var27 = var39.pos() == null
-                     ? new AutoAnchorModule.e(var33, null, var19.target(), var19.damage(), var25, var35)
+                  AutoAnchorModule.Type_e var27 = var39.pos() == null
+                     ? new AutoAnchorModule.Type_e(var33, null, var19.target(), var19.damage(), var25, var35)
                      : this.C(var33, var39.pos(), var1, var25, var39.exposure());
                   if (var27 != null) {
                      var29 = Math.min(var29, var27.self());
@@ -591,7 +591,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
                            break;
                         }
 
-                        if (var27.shield() == null || this.R(var27.shield()) && this.E(var33, var27.shield())) {
+                        if (var27.shield() == null || this.R$asboolean(var27.shield()) && this.E(var33, var27.shield())) {
                            var28 = var27;
                            break;
                         }
@@ -627,7 +627,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
 
    private boolean e(class_2338 var1, boolean var2) {
       int var3 = fk.T(class_1802.field_8801, this.M.getValue()) != -1 ? 1 : 0;
-      return !var2 ? var3 != 0 && fk.T(class_1802.field_23141, this.M.getValue()) != -1 : this.R(var1) > 0 || var3 != 0;
+      return !var2 ? var3 != 0 && fk.T(class_1802.field_23141, this.M.getValue()) != -1 : this.R$asint(var1) > 0 || var3 != 0;
    }
 
    private boolean G(class_2338 var1, boolean var2) {
@@ -651,7 +651,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       return false;
    }
 
-   private boolean R(class_2338 var1) {
+   private boolean R$asboolean(class_2338 var1) {
       return fk.M(var1, this.z(), this.d.getValue(), this.p.G("Visible"), this.M.getValue()) != null;
    }
 
@@ -681,12 +681,12 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
       this.c = var1;
    }
 
-   private record e(class_2338 anchor, class_2338 shield, class_1309 target, double damage, double self, double exposure) {
+   private record Type_e(class_2338 anchor, class_2338 shield, class_1309 target, double damage, double self, double exposure) {
       double value() {
          return this.damage - this.self * 0.25;
       }
    }
 
-   private record f(class_2338 pos, float exposure) {
+   private record Type_f(class_2338 pos, float exposure) {
    }
 }

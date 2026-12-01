@@ -15,8 +15,8 @@ import net.minecraft.class_274.class_275;
 
 public final class j2 {
    private static final Pattern L = Pattern.compile("\\bhp\\b");
-   private static final j2.s H = new j2.s();
-   private static final j2.s s = new j2.s();
+   private static final j2.Type_s H = new j2.Type_s();
+   private static final j2.Type_s s = new j2.Type_s();
    private static boolean K;
 
    private j2() {
@@ -61,7 +61,7 @@ public final class j2 {
       return var3 > 0 ? var3 : X(var2, var2.method_1189(class_8646.field_45156), s, var0);
    }
 
-   private static int X(class_269 var0, class_266 var1, j2.s var2, class_1657 var3) {
+   private static int X(class_269 var0, class_266 var1, j2.Type_s var2, class_1657 var3) {
       if (var1 != null && var2.y(var1)) {
          class_9013 var4 = var0.method_55430(var3, var1);
          return var4 == null ? -1 : var4.method_55397();
@@ -70,7 +70,7 @@ public final class j2 {
       }
    }
 
-   private static final class s {
+   private static final class Type_s {
       private class_266 J;
       private class_2561 c;
       private boolean i;

@@ -18,12 +18,12 @@ public abstract class q94116ec4d30eb9a0 {
       boolean var3 = (Boolean)var2.call(new Object[]{var1});
       class_310 var4 = class_310.method_1551();
       if (var3 && iy.n()) {
-         cz var5 = cz.T();
-         boolean var6 = var5.W(var4.field_1724.method_31548().method_67532());
+         cz var5 = cz.T$ascz();
+         boolean var6 = var5.W$asboolean(var4.field_1724.method_31548().method_67532());
          if (var1 == var4.field_1690.field_1869 && var6) {
             return false;
          } else {
-            return var1 != var4.field_1690.field_1831 || !var6 && !var5.W(40) && !wu.e() ? var3 : false;
+            return var1 != var4.field_1690.field_1831 || !var6 && !var5.W$asboolean(40) && !wu.e() ? var3 : false;
          }
       } else {
          return var3;

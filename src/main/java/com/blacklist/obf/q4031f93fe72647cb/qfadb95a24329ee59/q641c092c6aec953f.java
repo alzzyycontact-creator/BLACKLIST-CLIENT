@@ -19,7 +19,7 @@ public abstract class q641c092c6aec953f {
 
    @ModifyVariable(method = "method_51432(Lnet/minecraft/class_327;Lnet/minecraft/class_1799;IILjava/lang/String;)V", at = @At("HEAD"), argsOnly = true)
    private String A(String var1, class_327 var2, class_1799 var3, int var4, int var5, String var6) {
-      var1 = ux.o().M(var3, var1);
+      var1 = ux.o$asux().M(var3, var1);
       int var7 = var3.method_7947();
       if (var7 > 1) {
          var1 = String.valueOf(var7);

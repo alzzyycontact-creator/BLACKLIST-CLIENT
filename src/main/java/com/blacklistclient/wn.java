@@ -7,7 +7,7 @@ import net.minecraft.class_332;
 import net.minecraft.class_4185;
 
 public final class wn extends class_4185 {
-   private final wn.c C;
+   private final wn.Type_c C;
    private final qb c = new qb(0.0);
    private x.h e = x.h.REST;
    private double O;
@@ -17,7 +17,7 @@ public final class wn extends class_4185 {
    public Consumer<class_332> G;
    public static final int q = -16777216;
    public static final float S = 0.55F;
-   public static final uw.r r = uw.r.x;
+   public static final uw.Type_r r = uw.Type_r.x;
    public static final float m = 1.375F;
    public static final float a = 4.6F;
    public static final float U = 10.2F;
@@ -27,12 +27,12 @@ public final class wn extends class_4185 {
    public static final float s = 56.0F;
    public static final float Z = 90.0F;
 
-   public wn(class_2561 var1, wn.c var2, Runnable var3, ue.c var4) {
+   public wn(class_2561 var1, wn.Type_c var2, Runnable var3, ue.c var4) {
       super(var4.x(), var4.y(), var4.width(), var4.height(), var1, var1x -> var3.run(), field_40754);
       this.C = var2;
    }
 
-   public static int O(wn.c var0, double var1) {
+   public static int O(wn.Type_c var0, double var1) {
       int var3 = switch (var0) {
          case H -> -2171170;
          case i -> -5592406;
@@ -46,7 +46,7 @@ public final class wn extends class_4185 {
       return var2 ? -657931 : ei.D(-3092272, var0 * 0.65);
    }
 
-   public static float l(wn.c var0) {
+   public static float l(wn.Type_c var0) {
       return switch (var0) {
          case H -> 1.2F;
          case i -> 1.12F;
@@ -214,7 +214,7 @@ public final class wn extends class_4185 {
       }
    }
 
-   public enum c {
+   public enum Type_c {
       H,
       i,
       j,

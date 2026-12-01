@@ -33,7 +33,7 @@ public abstract class qff413f023a2dbd45 {
 
    @Inject(method = "method_4857", at = @At("TAIL"))
    private void S(CallbackInfo var1) {
-      if (RemovalsModule.o() != null && (RemovalsModule.o().isRuntimeActive() || !this.c.isEmpty())) {
+      if (RemovalsModule.o$asRemovalsModule() != null && (RemovalsModule.o$asRemovalsModule().isRuntimeActive() || !this.c.isEmpty())) {
          this.c.retainAll(this.field_18950.keySet());
 
          for (Entry var3 : this.field_18950.entrySet()) {

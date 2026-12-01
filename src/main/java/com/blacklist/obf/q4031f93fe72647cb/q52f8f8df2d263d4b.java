@@ -136,7 +136,7 @@ public abstract class q52f8f8df2d263d4b {
       if (var2 != null) {
          class_4184 var3 = (class_4184)this;
          float var4 = var3.method_55437();
-         Feature3DUIModule.k var5 = var2.T(
+         Feature3DUIModule.Type_k var5 = var2.T(
             var3.method_71156(),
             var3.method_19330(),
             var3.method_19329(),

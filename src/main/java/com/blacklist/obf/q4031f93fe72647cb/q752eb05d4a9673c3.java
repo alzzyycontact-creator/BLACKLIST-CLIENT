@@ -26,7 +26,7 @@ public abstract class q752eb05d4a9673c3 {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_898;method_3950(Lnet/minecraft/class_1297;Lnet/minecraft/class_4604;DDD)Z")
    )
    private boolean j(class_898 var1, class_1297 var2, class_4604 var3, double var4, double var6, double var8, Operation<Boolean> var10) {
-      return (!wp.d() || FreecamModule.z() || var2 != class_310.method_1551().field_1724)
+      return (!wp.d() || FreecamModule.z$asboolean() || var2 != class_310.method_1551().field_1724)
          && (Boolean)var10.call(new Object[]{var1, var2, var3, var4, var6, var8});
    }
 

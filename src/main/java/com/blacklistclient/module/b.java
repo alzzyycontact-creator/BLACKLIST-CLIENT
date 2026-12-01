@@ -103,7 +103,7 @@ public final class b extends fk.y implements uu.m {
 
    public float S(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && wp.o() == wp.z.r && t9.k(t9.v.j)) {
+         if (this.isRuntimeActive() && wp.o$aswp_z() == wp.z.r && t9.k(t9.v.j)) {
             mc.field_1724.method_5847(mc.field_1724.method_36454());
             return mc.field_1724.method_36454();
          } else {

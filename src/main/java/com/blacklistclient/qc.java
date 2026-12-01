@@ -33,7 +33,7 @@ public class qc extends q7 {
       return oW;
    }
 
-   public void A() {
+   public void A$asvoid() {
       this.R(0);
    }
 
@@ -75,7 +75,7 @@ public class qc extends q7 {
    @Override
    public void queueForce(int var1) {
       if (var1 == 1) {
-         this.A();
+         this.A$asvoid();
       } else if (var1 == 2) {
          this.P();
       }
@@ -169,7 +169,7 @@ public class qc extends q7 {
    }
 
    public void E() {
-      if (hs.B().p) {
+      if (hs.B$ashs().p) {
          this.oG = 40;
       }
    }
@@ -202,7 +202,7 @@ public class qc extends q7 {
 
    @Override
    protected class_2338 getAssignedDispenserPosition(class_310 var1) {
-      return hu.f().F(hu.q.C);
+      return hu.f$ashu().F(hu.Type_q.C);
    }
 
    @Override
@@ -260,7 +260,7 @@ public class qc extends q7 {
       return var0 == 1 ? 1 : 0;
    }
 
-   public int[] A() {
+   public int[] A$asArrayint() {
       return (int[])oF.clone();
    }
 

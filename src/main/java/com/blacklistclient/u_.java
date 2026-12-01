@@ -42,7 +42,7 @@ public final class u_ {
    }
 
    public static yx.x d(hc var0) {
-      return yx.B(var0, gm.s(gm.O(), gm.f()));
+      return yx.B(var0, gm.s(gm.O$asList(), gm.f()));
    }
 
    public void W(class_332 var1, hc var2, x var3, ht var4, int var5, int var6, boolean var7, boolean var8) {
@@ -52,7 +52,7 @@ public final class u_ {
          this.Z.k();
       }
 
-      List var10 = gm.O();
+      List var10 = gm.O$asList();
       WingsModule.g var11 = gm.f();
       yx.x var12 = yx.B(var2, gm.s(var10, var11));
       int var13 = var12.visible() && var9.method_18506() == null && var9.method_1569() ? 1 : 0;
@@ -93,7 +93,7 @@ public final class u_ {
             class_8685 var25 = gm.b(var9.method_53462().id(), var4.z());
             jk var26 = var25.comp_1629() == class_7920.field_41122 ? this.h : this.g;
             var26.o(var16.pose(), var17 == null ? null : var17.limbs());
-            yv var27 = gm.O();
+            yv var27 = gm.O$asyv();
             if (var27 != null && !lm.R()) {
                var27 = null;
             }
@@ -146,7 +146,7 @@ public final class u_ {
          );
          double var9 = this.q.pose().ageInTicks() / 20.0;
          l(var1, var2, var4, false, var9);
-         yx.e var11 = yx.e.of(var2, var4, this.c);
+         yx.Type_e var11 = yx.Type_e.of(var2, var4, this.c);
          this.w.C(var2.roll(), var11.shiftX(), var11.shiftY());
          var1.method_70854(
             this.w, this.W, var4, 0.0F, this.q.pose().bodyYaw(), -1.0625F, var11.left(), var11.top(), var11.left() + var11.side(), var11.top() + var11.side()
@@ -168,11 +168,11 @@ public final class u_ {
       return this.Z.c();
    }
 
-   public void P(double var1, double var3) {
+   public void P$asvoid(double var1, double var3) {
       this.Z.f(var1, var3);
    }
 
-   public boolean P(double var1, double var3) {
+   public boolean P$asboolean(double var1, double var3) {
       if (!this.Z.r(var1, var3)) {
          return false;
       }

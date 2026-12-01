@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class qae7fa711c9d6bb4a {
    @Inject(method = "method_62945(Lnet/minecraft/class_10151$class_10153;Lnet/minecraft/class_3300;Lnet/minecraft/class_3695;)V", at = @At("TAIL"))
    private void c(CallbackInfo var1) {
-      t_.P();
+      t_.P$asvoid();
       sg.E();
       jf.o();
       w1.J();

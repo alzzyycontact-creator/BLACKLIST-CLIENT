@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public class q5778ea07366201f6 {
    @WrapOperation(method = "method_1598", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1661;method_67532()I"))
    private int V(class_1661 var1, Operation<Integer> var2) {
-      return bk.W().E() ? bk.W().i() : il.I();
+      return bk.W().E() ? bk.W().i$asint() : il.I();
    }
 }

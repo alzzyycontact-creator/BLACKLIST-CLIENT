@@ -279,7 +279,7 @@ public final class e8 {
       List<im.u> var0, String var1, class_243 var2, double var3, int var5, double var6, double var8, double var10, double var12, Quaternionf var14
    ) {
       if (!(var6 <= 0.0) && !(var8 >= 1.0) && !(var12 <= 0.004)) {
-         im.p var15 = new im.p(3, Math.min(1.0, var6), var8, var10, 0);
+         im.Type_p var15 = new im.Type_p(3, Math.min(1.0, var6), var8, var10, 0);
          var0.add(
             new im.u(var1, var2.field_1352, var2.field_1351, var2.field_1350, var3 / 0.605, ei.R(var5, var12), var14.x, var14.y, var14.z, var14.w, true, var15)
          );

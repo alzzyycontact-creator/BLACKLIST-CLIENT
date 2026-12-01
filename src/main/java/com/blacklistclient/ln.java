@@ -41,16 +41,16 @@ public final class ln extends lc {
    @Override
    public void bounds(int var1, int var2, int var3) {
       super.bounds(var1, var2, var3);
-      this.w = this.Y.C() == null ? 46 : 130;
+      this.w = this.Y.C$asn() == null ? 46 : 130;
    }
 
    @Override
    public void render(class_332 var1, int var2, int var3) {
-      n var4 = this.Y.C();
+      n var4 = this.Y.C$asn();
       if (var4 == null) {
          J();
          int var15 = uw.c.o.b();
-         uw.X(var1, uw.X(this.Y.k(), this.d - 12, uw.c.o), this.D + 6 + 2, this.g + 6 + 2, -2630430, uw.c.o);
+         uw.X(var1, uw.X(this.Y.k$asString(), this.d - 12, uw.c.o), this.D + 6 + 2, this.g + 6 + 2, -2630430, uw.c.o);
          uw.X(var1, uw.X("Choose a file in the list above", this.d - 12, uw.c.M), this.D + 6 + 2, this.g + 6 + 6 + var15, -6643287, uw.c.M);
       } else {
          int var5 = Math.max(1, this.d - 12);
@@ -81,7 +81,7 @@ public final class ln extends lc {
 
    @Override
    public boolean click(double var1, double var3, int var5) {
-      if (var5 == 0 && this.Y.C() != null && this.contains(var1, var3)) {
+      if (var5 == 0 && this.Y.C$asn() != null && this.contains(var1, var3)) {
          V = (V + 1) % 4;
          c_.b(c_.d.q);
          return true;

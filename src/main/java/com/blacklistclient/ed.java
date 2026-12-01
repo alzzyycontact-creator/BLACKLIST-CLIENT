@@ -126,7 +126,7 @@ public final class ed {
    }
 
    public static float[] q(float var0) {
-      ed.z var1 = new ed.z();
+      ed.Type_z var1 = new ed.Type_z();
       int var2 = f(var0, 0);
       if (var2 >= 0) {
          float var3 = t(var0, var2);
@@ -203,7 +203,7 @@ public final class ed {
    }
 
    public static float[] s(float var0, Vector3f var1) {
-      ed.z var2 = new ed.z();
+      ed.Type_z var2 = new ed.Type_z();
 
       for (int var3 = 0; var3 < 4; var3++) {
          int var4 = f(var0, var3);
@@ -223,7 +223,7 @@ public final class ed {
       return var2.f();
    }
 
-   private static void H(ed.z var0, Vector3f var1, Quaternionf var2, float var3, float var4, float var5, float var6) {
+   private static void H(ed.Type_z var0, Vector3f var1, Quaternionf var2, float var3, float var4, float var5, float var6) {
       float[][] var7 = new float[][]{{1.0F, 0.0F, 0.0F}, {-1.0F, 0.0F, 0.0F}, {0.0F, 1.0F, 0.0F}, {0.0F, -1.0F, 0.0F}, {0.0F, 0.0F, 1.0F}, {0.0F, 0.0F, -1.0F}};
       float[] var8 = new float[]{var3, var4, var5};
 
@@ -251,7 +251,7 @@ public final class ed {
       }
    }
 
-   private static final class z {
+   private static final class Type_z {
       private float[] K = new float[512];
       private int J;
 

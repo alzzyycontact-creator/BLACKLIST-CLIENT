@@ -26,8 +26,8 @@ public final class ia extends o {
 
    @Override
    protected void advance(gx var1) {
-      this.y = this.y + var1.t * var1.w.P();
-      this.T = (this.T + var1.t * Math.toRadians(var1.w.D())) % (Math.PI * 2);
+      this.y = this.y + var1.t * var1.w.P$asfloat();
+      this.T = (this.T + var1.t * Math.toRadians(var1.w.D$asfloat())) % (Math.PI * 2);
    }
 
    @Override
@@ -36,11 +36,11 @@ public final class ia extends o {
       lw var4 = var3.Y();
       L(var2, var4.zenith());
       L(var2, var4.horizon());
-      J(var2, var3.Q(), 0.0F, var3.M(), 0.0F);
+      J(var2, var3.Q(), 0.0F, var3.M$asfloat(), 0.0F);
       J(var2, var3.g(), var3.c(), var3.v(), var3.N());
       J(var2, (float)this.y, (float)this.T, 0.0F, 0.0F);
-      J(var2, var3.P() ? 1.0F : 0.0F, var3.X(), var3.R(), 0.0F);
-      L(var2, var3.y());
+      J(var2, var3.P$asboolean() ? 1.0F : 0.0F, var3.X(), var3.R(), 0.0F);
+      L(var2, var3.y$asint());
    }
 
    @Override

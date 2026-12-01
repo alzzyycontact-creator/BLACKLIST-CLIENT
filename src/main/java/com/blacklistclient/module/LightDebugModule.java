@@ -28,7 +28,7 @@ public final class LightDebugModule extends Module {
       new lo("Render Limit", "Nearest chunk light runs drawn per frame; all scan data is retained", 16384.0, 1024.0, 65536.0, 1024.0)
    );
    private final Map<Long, List<e4.n>> n = new HashMap<>();
-   private List<LightDebugModule.m> f = List.of();
+   private List<LightDebugModule.Type_m> f = List.of();
    private class_638 k;
    private class_1923 U;
    private int e;
@@ -224,7 +224,7 @@ public final class LightDebugModule extends Module {
             double var3 = (double)var2.field_9181 - this.U.field_9181;
             double var5 = (double)var2.field_9180 - this.U.field_9180;
             return var3 * var3 + var5 * var5;
-         }).thenComparingLong(Entry::getKey)).map(var0 -> new LightDebugModule.m(var0.getKey(), var0.getValue())).toList();
+         }).thenComparingLong(Entry::getKey)).map(var0 -> new LightDebugModule.Type_m(var0.getKey(), var0.getValue())).toList();
       }
    }
 
@@ -234,7 +234,7 @@ public final class LightDebugModule extends Module {
             int var1 = 0;
             int var2 = this.G.getValue().intValue();
 
-            for (LightDebugModule.m var4 : this.f) {
+            for (LightDebugModule.Type_m var4 : this.f) {
                class_1923 var5 = new class_1923(var4.key());
                if (this.k.method_2935().method_21730(var5.field_9181, var5.field_9180) != null) {
                   for (e4.n var7 : var4.runs()) {
@@ -261,6 +261,6 @@ public final class LightDebugModule extends Module {
       return this.f.size() + " lit chunks";
    }
 
-   private record m(long key, List<e4.n> runs) {
+   private record Type_m(long key, List<e4.n> runs) {
    }
 }

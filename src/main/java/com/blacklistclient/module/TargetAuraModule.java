@@ -52,7 +52,7 @@ public final class TargetAuraModule extends Module {
    private final c3 u = new c3();
    private final qd.x[] V = new qd.x[18];
    private double I;
-   private final ArrayList<TargetAuraModule.h> h;
+   private final ArrayList<TargetAuraModule.Type_h> h;
    private final ArrayList<TargetAuraModule.l> b;
    private boolean Y;
    private boolean d;
@@ -277,7 +277,7 @@ public final class TargetAuraModule extends Module {
    }
 
    private void i(class_243 var1, double var2, double var4, int var6) {
-      this.h.add(new TargetAuraModule.h(var1, var2, var4, var6));
+      this.h.add(new TargetAuraModule.Type_h(var1, var2, var4, var6));
    }
 
    private void X(class_243 var1, double var2, int var4) {
@@ -501,7 +501,7 @@ public final class TargetAuraModule extends Module {
                   to.field_1352, to.field_1351, to.field_1350, width, width, color, color);
             }
 
-            for (TargetAuraModule.h var12 : this.h) {
+            for (TargetAuraModule.Type_h var12 : this.h) {
                var1.r(var12.center(), var12.radius(), var12.width(), var12.color());
             }
 
@@ -552,7 +552,7 @@ public final class TargetAuraModule extends Module {
 
    private record BrandStroke(class_243 from, class_243 to, double width, int color) {}
 
-   private record h(class_243 center, double radius, double width, int color) {
+   private record Type_h(class_243 center, double radius, double width, int color) {
    }
 
    private record l(class_243 center, double size, int color) {

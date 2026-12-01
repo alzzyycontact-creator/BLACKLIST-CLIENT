@@ -78,7 +78,7 @@ public final class SmoothCameraModule extends Module {
          && var1.method_19331() != null
          && !(var1.method_19331() instanceof class_1309 var4 && var4.method_6113())
          && !mc.field_1773.method_35765()
-         && l(wp.o())
+         && l(wp.o$aswp_z())
          && (!var3.field_1690.method_31044().method_31034() || this.O.getValue())) {
          long var10 = System.nanoTime();
          class_5498 var6 = var3.field_1690.method_31044();

@@ -16,6 +16,6 @@ public abstract class q2d32fd13422e35e3 {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_2248;method_9531(I)Lnet/minecraft/class_2680;", ordinal = 0)
    )
    private class_2680 L(int var1, Operation<class_2680> var2, int var3, class_2338 var4, int var5) {
-      return cz.T().G(var4, (class_2680)var2.call(new Object[]{var1}));
+      return cz.T$ascz().G(var4, (class_2680)var2.call(new Object[]{var1}));
    }
 }

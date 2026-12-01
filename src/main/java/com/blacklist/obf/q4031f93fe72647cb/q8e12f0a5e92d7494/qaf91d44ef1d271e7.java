@@ -17,17 +17,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class qaf91d44ef1d271e7 extends class_744 {
    @Inject(method = "method_3129", at = @At("TAIL"))
    private void v(CallbackInfo var1) {
-      class_10185 var2 = sb.O();
+      class_10185 var2 = sb.O$asclass_10185();
       if (var2 == null) {
-         var2 = sz.e();
+         var2 = sz.e$asclass_10185();
       }
 
       if (var2 == null) {
-         var2 = sh.k();
+         var2 = sh.k$asclass_10185();
       }
 
       if (var2 == null) {
-         var2 = s0.e();
+         var2 = s0.e$asclass_10185();
       }
 
       if (var2 != null) {

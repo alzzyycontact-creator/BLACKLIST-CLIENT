@@ -10,7 +10,7 @@ public final class ua {
    private final Runnable e;
    private final Runnable D;
    private cv.z w;
-   private k.l G;
+   private k.Type_l G;
    private lc U;
    private boolean H;
    private double h;
@@ -66,7 +66,7 @@ public final class ua {
       this.z();
       this.G = null;
 
-      for (k.l var6 : k.A()) {
+      for (k.Type_l var6 : k.A()) {
          ls var7 = new ls(k.L(var6.s), () -> {
             int var2x = !k.B(var6) ? 1 : 0;
             k.F(var6, (boolean)var2x);
@@ -82,7 +82,7 @@ public final class ua {
       this.A(var1, var2, 220, var3, var4);
    }
 
-   public void R(k.l var1, int var2, int var3, int var4, int var5) {
+   public void R(k.Type_l var1, int var2, int var3, int var4, int var5) {
       this.z();
       this.G = var1;
       com.blacklistclient.module.lo var6 = new com.blacklistclient.module.lo("Widget Size", "Scale this HUD widget", var1.S(), 0.2, 4.0, 0.02);
@@ -92,7 +92,7 @@ public final class ua {
       });
       this.s.add(new l9(var6, true));
 
-      for (com.blacklistclient.module.lb var8 : k.J(var1)) {
+      for (com.blacklistclient.module.lb var8 : k.J$asList(var1)) {
          this.s.add(new l9(var8, true));
       }
 

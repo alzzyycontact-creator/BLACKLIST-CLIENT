@@ -45,7 +45,7 @@ public final class q {
          ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)var1 -> in.l(this));
          ClientTickEvents.END_CLIENT_TICK.register((EndTick)var0 -> {
             if (var0.field_1687 != null) {
-               yu.o().L(var0);
+               yu.o$asyu().L(var0);
                il.D(var0);
                il.C(var0);
             }
@@ -59,7 +59,7 @@ public final class q {
    }
 
    public boolean Z() {
-      return this.X && !hu.f().N();
+      return this.X && !hu.f$ashu().N();
    }
 
    public int[] n() {
@@ -98,7 +98,7 @@ public final class q {
    public void e() {
       il.A();
       this.x();
-      q7.u().clearQueue();
+      q7.u$asq7().clearQueue();
       qr.h().clearQueue();
       bk.W().U(false);
       q8.G("Rig", "All games stopped");
@@ -115,7 +115,7 @@ public final class q {
       this.B = false;
       this.R = false;
       il.A();
-      q7.u().clearQueue();
+      q7.u$asq7().clearQueue();
       qr.h().clearQueue();
       qc.i().clearQueue();
       qq.f().clearQueue();
@@ -128,14 +128,14 @@ public final class q {
       tw.s().u(var1 == q.n.x);
       f4.H.a(var1 == q.n.d);
       f4.Y.a(var1 == q.n.e);
-      t3.c().C = (var1 == q.n.C);
-      ux.o().n = (var1 == q.n.P);
+      t3.c$ast3().C = (var1 == q.n.C);
+      ux.o$asux().n = (var1 == q.n.P);
       j0.g().W = (var1 == q.n.W);
-      hs.B().p = (var1 == q.n.S);
+      hs.B$ashs().p = (var1 == q.n.S);
       fd.h().v = (var1 == q.n.g);
       v.D().V = (var1 == q.n.j);
       s1.j().e = (var1 == q.n.m);
-      yu.o().C = (var1 == q.n.X);
+      yu.o$asyu().C = (var1 == q.n.X);
       yb var2 = yb.b();
       var2.j = (var1 == q.n.y);
       if (!var2.j) {
@@ -162,7 +162,7 @@ public final class q {
       }
    }
 
-   public boolean y() {
+   public boolean y$asboolean() {
       return this.B;
    }
 
@@ -172,7 +172,7 @@ public final class q {
          if (var2 != this.O) {
             this.O = var2;
             this.j = true;
-            hu.f().u(var1);
+            hu.f$ashu().u(var1);
             this.m();
             bk.W().I(var1);
             this.J(var1);
@@ -188,20 +188,20 @@ public final class q {
          this.O = Long.MIN_VALUE;
          this.r();
          il.A();
-         q7.u().clearQueue();
-         t3.c().O((class_310)null);
+         q7.u$asq7().clearQueue();
+         t3.c$ast3().O((class_310)null);
          q8.G("Rig", "Game context lost; pending actions cleared");
       }
    }
 
    private void m() {
-      boolean var1 = hu.f().N();
+      boolean var1 = hu.f$ashu().N();
       if (var1 && this.X && !this.B) {
          this.B = true;
          this.R = bk.W().U;
          bk.W().U(false);
          il.A();
-         q7.u().clearQueue();
+         q7.u$asq7().clearQueue();
          qr.h().clearQueue();
          this.q();
          q8.G("Rig", "Looking at an unassigned dispenser; games paused");
@@ -220,14 +220,14 @@ public final class q {
    private void J(class_310 var1) {
       f4.H.A(var1);
       f4.Y.A(var1);
-      t3.c().O(var1);
-      ux.o().h(var1);
+      t3.c$ast3().O(var1);
+      ux.o$asux().h(var1);
       yb.b().e(var1);
-      hu var2 = hu.f();
+      hu var2 = hu.f$ashu();
       int var3 = this.Z() && j0.g().W ? 1 : 0;
       int var4 = this.Z() && tw.s().j() ? 1 : 0;
-      q7 var5 = q7.u();
-      l4.K().P((boolean)var3);
+      q7 var5 = q7.u$asq7();
+      l4.K$asl4().P((boolean)var3);
       if (var3 != 0) {
          var5.tick(var1);
       } else if (var5.isSwapActive()) {
@@ -237,26 +237,26 @@ public final class q {
          var5.clearQueue();
       }
 
-      l4.K().Q(var1, var5, var3 != 0 || var2.E(hu.q.G) || var4 != 0 && var2.E(hu.q.k));
-      hs.B().u(var1);
+      l4.K$asl4().Q(var1, var5, var3 != 0 || var2.E(hu.Type_q.G) || var4 != 0 && var2.E(hu.Type_q.k));
+      hs.B$ashs().u(var1);
       fd.h().m(var1);
       ju.b().q(var1);
       tw.s().L(var1);
       v.D().A(var1);
-      lk.k().Y(var1, qq.f(), v.D().V || var2.E(hu.q.q) || var2.E(hu.q.E));
+      lk.k().Y(var1, qq.f(), v.D().V || var2.E(hu.Type_q.q) || var2.E(hu.Type_q.E));
       s1.j().F(var1);
-      q_.j().s(var1, ql.Y(), s1.j().e || var2.E(hu.q.m));
+      q_.j$asq_().s(var1, ql.Y(), s1.j().e || var2.E(hu.Type_q.m));
    }
 
    public String p(q.n var1) {
       switch (var1) {
          case C:
-            t3 var10 = t3.c();
+            t3 var10 = t3.c$ast3();
             this.C(q.n.C);
             var10.M();
             break;
          case P:
-            ux var9 = ux.o();
+            ux var9 = ux.o$asux();
             if (!var9.n) {
                var9.z = ux.k.L;
                this.C(q.n.P);
@@ -281,14 +281,14 @@ public final class q {
             break;
          case W:
             this.C(q.n.W);
-            l4.K().X();
+            l4.K$asl4().X$asvoid();
             break;
          case x:
             this.C(q.n.x);
             break;
          case S:
             qc var7 = qc.i();
-            if (!hs.B().p) {
+            if (!hs.B$ashs().p) {
                var7.p(0);
                this.C(q.n.S);
             } else {
@@ -312,7 +312,7 @@ public final class q {
             break;
          case m:
             this.C(q.n.m);
-            q_.j().B(ql.Y());
+            q_.j$asq_().B(ql.Y());
             break;
          case y:
             yb var4 = yb.b();
@@ -324,7 +324,7 @@ public final class q {
             }
             break;
          case X:
-            yu var3 = yu.o();
+            yu var3 = yu.o$asyu();
             if (var3.C && !"off".equals(var3.B())) {
                var3.q("win".equals(var3.B()) ? "lose" : "win");
             } else {
@@ -362,17 +362,17 @@ public final class q {
 
    public String k(q.n var1) {
       return switch (var1) {
-         case C -> t3.c().B();
-         case P -> ux.o().z.g;
+         case C -> t3.c$ast3().B();
+         case P -> ux.o$asux().z.g;
          case O -> ju.b().K() == 1 ? "First" : "Second";
-         case W -> l4.K().Z();
-         case x -> (l4.K().F() ? "Auto: " : "") + l4.K().Z();
+         case W -> l4.K$asl4().Z();
+         case x -> (l4.K$asl4().F() ? "Auto: " : "") + l4.K$asl4().Z();
          case S -> qc.i().h();
          case g -> R(qr.h().p());
          case j -> R(lk.k().m());
-         case m -> R(q_.j().v()) + " draws";
+         case m -> R(q_.j$asq_().v()) + " draws";
          case y -> yb.b().N ? "Armed" : "Normal";
-         case X -> yu.o().A();
+         case X -> yu.o$asyu().A();
          case d -> f4.H.q(f4.H.e());
          case e -> f4.Y.f(f4.Y.e());
          default -> "";
@@ -384,18 +384,18 @@ public final class q {
    }
 
    public boolean C() {
-      return j0.g().W || hs.B().p || fd.h().v || v.D().V || s1.j().e;
+      return j0.g().W || hs.B$ashs().p || fd.h().v || v.D().V || s1.j().e;
    }
 
    public q7 R() {
       if (fd.h().v) {
          return qr.h();
-      } else if (hs.B().p) {
+      } else if (hs.B$ashs().p) {
          return qc.i();
       } else if (v.D().V) {
          return qq.f();
       } else {
-         return s1.j().e ? ql.Y() : q7.u();
+         return s1.j().e ? ql.Y() : q7.u$asq7();
       }
    }
 
@@ -411,7 +411,7 @@ public final class q {
             var1 = var2;
          }
 
-         var1 = ux.o().X(var1);
+         var1 = ux.o$asux().X(var1);
          return yb.b().U(var1);
       } else {
          return var1;
@@ -428,7 +428,7 @@ public final class q {
                case C:
                   return new q.z(false, "Paper learns items from its assigned dispensers");
                case P:
-                  ux var6 = ux.o();
+                  ux var6 = ux.o$asux();
                   switch (var6.z) {
                      case L:
                         var6.Q = var4;
@@ -440,7 +440,7 @@ public final class q {
                         var6.S = var4;
                   }
 
-                  this.y();
+                  this.y$asvoid();
                   return new q.z(true, "45/45/10: " + var6.z.g + " item set to " + var3.method_7964().getString());
                case O:
                default:
@@ -458,12 +458,12 @@ public final class q {
                   yb var5 = yb.b();
                   if (var5.N) {
                      var5.P = var4;
-                     this.y();
+                     this.y$asvoid();
                      return new q.z(true, "Russian Roulette: trigger item set to " + var3.method_7964().getString());
                   }
 
                   var5.Y = var4;
-                  this.y();
+                  this.y$asvoid();
                   return new q.z(true, "Russian Roulette: normal item set to " + var3.method_7964().getString() + " (arm first to set the trigger item)");
                case X:
                   return new q.z(false, "Arrow Game uses detected item frames and a held map");
@@ -476,7 +476,7 @@ public final class q {
       }
    }
 
-   public void y() {
+   public void y$asvoid() {
       in.l(this);
    }
 

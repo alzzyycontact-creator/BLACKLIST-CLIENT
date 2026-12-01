@@ -29,7 +29,7 @@ public final class y8 implements AutoCloseable {
    private static final long g = TimeUnit.SECONDS.toNanos(10L);
    private final Object j = new Object();
    private final List<String> u;
-   private final y8.u E;
+   private final y8.Type_u E;
    private final Consumer<String> b;
    private final long H;
    private final long e;
@@ -41,7 +41,7 @@ public final class y8 implements AutoCloseable {
    private volatile boolean I;
    private volatile long U;
    private volatile String n = "In the menus";
-   private volatile y8.g l;
+   private volatile y8.Type_g l;
    private Thread X;
 
    public y8(boolean var1) {
@@ -49,7 +49,7 @@ public final class y8 implements AutoCloseable {
       this.O(var1);
    }
 
-   y8(List<String> var1, y8.u var2, Consumer<String> var3, long var4, long var6) {
+   y8(List<String> var1, y8.Type_u var2, Consumer<String> var3, long var4, long var6) {
       this.u = List.copyOf(var1);
       this.E = var2;
       this.b = var3;
@@ -131,12 +131,12 @@ public final class y8 implements AutoCloseable {
       }
    }
 
-   private boolean s(y8.g var1) {
+   private boolean s(y8.Type_g var1) {
       return !this.I && this.T && var1.P == this.U;
    }
 
    private void r() {
-      y8.g var1 = this.l;
+      y8.Type_g var1 = this.l;
       if (var1 != null) {
          if (this.s(var1) && System.nanoTime() <= var1.o) {
             String var2 = this.n;
@@ -154,7 +154,7 @@ public final class y8 implements AutoCloseable {
       }
    }
 
-   private void s(y8.g var1, String var2) throws IOException {
+   private void s(y8.Type_g var1, String var2) throws IOException {
       var1.L = var2;
       var1.q = System.nanoTime();
       F(var1, 1, i(this.i, UUID.randomUUID().toString(), var2));
@@ -178,7 +178,7 @@ public final class y8 implements AutoCloseable {
                }
             }
 
-            y8.g var35 = new y8.g(this.U);
+            y8.Type_g var35 = new y8.Type_g(this.U);
             this.l = var35;
             String var3 = "desktop discovery";
 
@@ -273,7 +273,7 @@ public final class y8 implements AutoCloseable {
       } catch (InterruptedException var33) {
          Thread.currentThread().interrupt();
       } finally {
-         y8.g var13 = this.l;
+         y8.Type_g var13 = this.l;
          if (var13 != null) {
             var13.close();
          }
@@ -312,17 +312,17 @@ public final class y8 implements AutoCloseable {
       return var10;
    }
 
-   private static void F(y8.g var0, int var1, JsonObject var2) throws IOException {
+   private static void F(y8.Type_g var0, int var1, JsonObject var2) throws IOException {
       f(var0, var1, var2.toString().getBytes(StandardCharsets.UTF_8));
    }
 
-   private static void f(y8.g var0, int var1, byte[] var2) throws IOException {
+   private static void f(y8.Type_g var0, int var1, byte[] var2) throws IOException {
       synchronized (var0.J) {
          h4.I(var0.K, var1, var2);
       }
    }
 
-   private static JsonObject j(y8.g var0) throws IOException {
+   private static JsonObject j(y8.Type_g var0) throws IOException {
       while (true) {
          h4.y var1 = h4.E(var0.K);
          if (var1.opcode() == 3) {
@@ -352,7 +352,7 @@ public final class y8 implements AutoCloseable {
       return var2 != null && var2.isJsonPrimitive() && var2.getAsJsonPrimitive().isString() ? var2.getAsString() : "";
    }
 
-   private static final class g implements AutoCloseable {
+   private static final class Type_g implements AutoCloseable {
       final long P;
       final Object J = new Object();
       volatile ByteChannel K;
@@ -361,7 +361,7 @@ public final class y8 implements AutoCloseable {
       volatile String L;
       volatile long q;
 
-      g(long var1) {
+      Type_g(long var1) {
          this.P = var1;
       }
 
@@ -378,7 +378,7 @@ public final class y8 implements AutoCloseable {
    }
 
    @FunctionalInterface
-   interface u {
+   interface Type_u {
       ByteChannel x(String var1) throws IOException;
    }
 }

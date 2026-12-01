@@ -16,8 +16,8 @@ public final class js {
    private final Random b;
    private final gd G = new gd();
    private final ti N = new ti();
-   private final js.b[] F = new js.b[256];
-   private final js.t[] S = new js.t[256];
+   private final js.Type_b[] F = new js.Type_b[256];
+   private final js.Type_t[] S = new js.Type_t[256];
    private int k;
    private int z;
    private int Z;
@@ -46,19 +46,19 @@ public final class js {
       this.N.t = 7;
 
       for (int var2 = 0; var2 < this.F.length; var2++) {
-         this.F[var2] = new js.b();
-         this.S[var2] = new js.t();
+         this.F[var2] = new js.Type_b();
+         this.S[var2] = new js.Type_t();
       }
    }
 
    public void a() {
-      for (js.b var4 : this.F) {
+      for (js.Type_b var4 : this.F) {
          Arrays.fill(var4.e, null);
          var4.R = var4.s = var4.d = null;
          var4.X = null;
       }
 
-      for (js.t var8 : this.S) {
+      for (js.Type_t var8 : this.S) {
          Arrays.fill(var8.k, null);
          var8.l = 0;
       }
@@ -76,7 +76,7 @@ public final class js {
       this.v(var1, var2, var3, var4, null);
    }
 
-   public void v(class_243 var1, js.a var2, boolean var3, i3.k var4, js.q var5) {
+   public void v(class_243 var1, js.a var2, boolean var3, i3.k var4, js.Type_q var5) {
       if (this.Q != null && (this.Q.style != var2.style || this.v.method_1025(var1) > 4096.0)) {
          this.a();
       }
@@ -102,7 +102,7 @@ public final class js {
                this.Z = 0;
             }
 
-            js.b var7 = this.F[this.Z++];
+            js.Type_b var7 = this.F[this.Z++];
             if (var7.m && var7.X == null && !(var7.O > var7.Y + 0.15)) {
                double var8 = var7.d.method_1033() * var2.speed;
                double var10 = Math.min(var7.I, var7.Y + 7.5 / Math.max(0.01, var8));
@@ -121,7 +121,7 @@ public final class js {
       int var15 = 0;
 
       while (var15 < this.k) {
-         js.b var17 = this.F[var15];
+         js.Type_b var17 = this.F[var15];
          var17.s = var17.R;
          var17.Y += 0.05;
          var17.R = var17.R.method_1019(var17.d.method_1021(0.05 * var2.speed));
@@ -129,7 +129,7 @@ public final class js {
             this.R(var17.X, var17.M);
             this.H(var15);
          } else {
-            if (var2.style == js.s.q && !var17.S && var17.Y >= var17.I * 0.62) {
+            if (var2.style == js.Type_s.q && !var17.S && var17.Y >= var17.I * 0.62) {
                var17.S = true;
                if (var17.Z > 0.65) {
                   this.m(var17);
@@ -138,7 +138,7 @@ public final class js {
             }
 
             if (!(var17.Y >= var17.I) && !(var17.R.method_1025(this.v) > Math.pow(var2.distance * 1.3, 2.0))) {
-               if (var2.style == js.s.q) {
+               if (var2.style == js.Type_s.q) {
                   System.arraycopy(var17.e, 0, var17.e, 1, 11);
                   var17.e[0] = var17.s;
                   var17.a = Math.min(12, var17.a + 1);
@@ -151,7 +151,7 @@ public final class js {
          }
       }
 
-      var15 = var2.style == js.s.q ? Math.min(32, Math.max(1, var2.maximum * 32 / 256)) : Math.min(var2.maximum, 256);
+      var15 = var2.style == js.Type_s.q ? Math.min(32, Math.max(1, var2.maximum * 32 / 256)) : Math.min(var2.maximum, 256);
 
       double var18 = var2.density * switch (var2.style) {
          case q -> 2.5;
@@ -163,11 +163,11 @@ public final class js {
       int var9 = (int)this.n;
       this.n -= var9;
       int var19 = Math.min(928, Math.max(32, var2.maximum * 3));
-      if (var2.style == js.s.K) {
+      if (var2.style == js.Type_s.K) {
          for (int var11 = 0; var11 < var9 && this.G.I() < var19; var11++) {
             this.O();
          }
-      } else if (var2.style == js.s.F) {
+      } else if (var2.style == js.Type_s.F) {
          if (!this.W && this.s >= 1.0) {
             this.W = true;
             var9 += (int)Math.min(var19 * 0.6, var18 * 3.0);
@@ -185,13 +185,13 @@ public final class js {
       c5.V("Celestial active flights", this.k);
       c5.V("Celestial sprites", this.G.I());
       c5.V("Celestial terrain queries", this.Y);
-      if (var2.style == js.s.F) {
+      if (var2.style == js.Type_s.F) {
          c5.V("Celestial roofed snow columns", this.t);
       }
    }
 
    private void H(int var1) {
-      js.b var2 = this.F[var1];
+      js.Type_b var2 = this.F[var1];
       this.F[var1] = this.F[--this.k];
       this.F[this.k] = var2;
       var2.X = null;
@@ -200,8 +200,8 @@ public final class js {
    }
 
    private void x() {
-      js.b var1 = this.F[this.k++];
-      int var2 = this.Q.style == js.s.q ? 1 : 0;
+      js.Type_b var1 = this.F[this.k++];
+      int var2 = this.Q.style == js.Type_s.q ? 1 : 0;
       var1.m = (this.Q.impacts && this.b.nextDouble() < (var2 != 0 ? 0.23 : 0.16));
       double var3 = 0.65 + (this.b.nextDouble() - 0.5) * (var2 != 0 ? 0.17 : 0.08);
       double var5 = this.Q.wind;
@@ -264,7 +264,7 @@ public final class js {
       this.G.V(wx.c(this.v, var1 != 0 ? Math.min(3.0, this.Q.radius * 0.16) : this.Q.radius, var1 != 0 ? 4.0 : Math.min(20.0, this.Q.radius), this.b), this.N);
    }
 
-   private void C(js.q var1) {
+   private void C(js.Type_q var1) {
       this.v();
       double var2 = this.b.nextDouble();
       int var4 = var2 < 0.06 ? 1 : 0;
@@ -313,7 +313,7 @@ public final class js {
       this.G.V(var8, this.N);
    }
 
-   private void m(js.b var1) {
+   private void m(js.Type_b var1) {
       this.v();
       this.N.Q = gd.Shape.P;
       this.N.G = 3;
@@ -371,17 +371,17 @@ public final class js {
          double var6 = this.C + (this.s - this.C) * this.r;
 
          for (int var8 = 0; var8 < this.k; var8++) {
-            js.b var9 = this.F[var8];
+            js.Type_b var9 = this.F[var8];
             class_243 var10 = var9.s.method_35590(var9.R, this.r);
             double var11 = Math.max(0.0, var9.Y - 0.05 + this.r * 0.05);
             double var13 = var10.method_1022(var1);
             double var15 = m(var11, var9.I) * u9.L((this.Q.distance - var13) / Math.max(2.0, this.Q.distance * 0.18)) * var6;
             if (!(var15 < 0.005)) {
-               int var17 = this.Q.style == js.s.q ? 1 : 0;
+               int var17 = this.Q.style == js.Type_s.q ? 1 : 0;
                class_243 var18 = var17 != 0 && var9.a > 0 ? var9.e[var9.a - 1] : var10.method_1020(var9.d.method_1021(0.045 + var9.Z * 0.025));
                double var19 = Math.max(0.1, var9.M * 3.0);
                if (var3 == null || var3.method_23093(new class_238(var10, var18).method_1014(var19))) {
-                  js.t var21 = this.S[this.z++];
+                  js.Type_t var21 = this.S[this.z++];
                   var21.V = var9.M;
                   var21.L = (boolean)var17;
                   var21.g = ei.R(ei.W(this.Q.primary, this.Q.primary & 0xFF000000 | 16777215, var17 != 0 ? 0.55 : 0.18), var15 * (var17 != 0 ? 0.95 : 0.6));
@@ -415,7 +415,7 @@ public final class js {
       return u9.L(var0 / 0.22) * u9.L((var2 - var0) / 0.45);
    }
 
-   public boolean y() {
+   public boolean y$asboolean() {
       return this.e;
    }
 
@@ -429,7 +429,7 @@ public final class js {
          var1.blend(ti.Blend.l);
 
          for (int var3 = 0; var3 < this.z; var3++) {
-            js.t var4 = this.S[var3];
+            js.Type_t var4 = this.S[var3];
 
             for (int var5 = 1; var5 < var4.l; var5++) {
                class_243 var6 = var4.k[var5 - 1];
@@ -523,7 +523,7 @@ public final class js {
       return this.w;
    }
 
-   public int y() {
+   public int y$asint() {
       return this.I;
    }
 
@@ -535,23 +535,9 @@ public final class js {
       return this.F[var1].d;
    }
 
-   public record a(
-      js.s style,
-      double density,
-      double radius,
-      double speed,
-      double size,
-      double wind,
-      double distance,
-      int primary,
-      int secondary,
-      boolean bloom,
-      boolean impacts,
-      int maximum
-   ) {
-   }
 
-   private static final class b {
+
+   private static final class Type_b {
       class_243 R;
       class_243 s;
       class_243 d;
@@ -569,23 +555,38 @@ public final class js {
    }
 
    @FunctionalInterface
-   public interface q {
+   public interface Type_q {
       double t(int var1, int var2);
    }
 
-   public enum s {
+   public enum Type_s {
       q,
       K,
       i,
       F;
    }
 
-   private static final class t {
+   private static final class Type_t {
       final class_243[] k = new class_243[13];
       int l;
       int g;
       int R;
       double V;
       boolean L;
+   }
+   public record a(
+      js.Type_s style,
+      double density,
+      double radius,
+      double speed,
+      double size,
+      double wind,
+      double distance,
+      int primary,
+      int secondary,
+      boolean bloom,
+      boolean impacts,
+      int maximum
+   ) {
    }
 }

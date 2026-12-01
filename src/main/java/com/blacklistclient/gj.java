@@ -30,12 +30,12 @@ public final class gj {
       return this.a;
    }
 
-   public gj.f S(gj.a var1, wf.w var2, int var3, boolean var4, gj.d var5) {
+   public gj.Type_f S(gj.Type_a var1, wf.w var2, int var3, boolean var4, gj.d var5) {
       this.a = 0;
       float var6 = wf.F(var2.P, var2.b, var5.h, var5.A);
       float var7 = var2.j + class_3532.method_15393(var6 - var2.j);
       this.t = this.N(var1, var2.P, var2.b, var6, var5) + var5.j + 4.0;
-      gj.f var8 = this.x(var1, var2, var3, var4, var5, var7, u, false, null);
+      gj.Type_f var8 = this.x(var1, var2, var3, var4, var5, var7, u, false, null);
       if (q(var8, var5, var2)) {
          var8 = this.x(var1, var2, var3, var4, var5, var7, U, true, var8);
       }
@@ -43,16 +43,16 @@ public final class gj {
       return var8;
    }
 
-   private gj.f x(gj.a var1, wf.w var2, int var3, boolean var4, gj.d var5, float var6, float[] var7, boolean var8, gj.f var9) {
+   private gj.Type_f x(gj.Type_a var1, wf.w var2, int var3, boolean var4, gj.d var5, float var6, float[] var7, boolean var8, gj.Type_f var9) {
       int var10 = var4 && var5.X && var3 <= 0 ? 1 : 0;
 
       for (float var14 : var7) {
          for (float var18 : V) {
             for (int var19 = 0; var19 < (var10 != 0 ? 2 : 1); var19++) {
-               gj.f var20 = this.H(var1, var2, var3, var19 == 1, var5, var6 + var14, var18, var8);
+               gj.Type_f var20 = this.H(var1, var2, var3, var19 == 1, var5, var6 + var14, var18, var8);
                double var21 = var20.cost() + Math.abs(var14) * 0.08;
                if (var9 == null || var21 < var9.cost()) {
-                  var9 = new gj.f(
+                  var9 = new gj.Type_f(
                      var20.yaw(), var20.pitch(), var20.rocket(), var21, var20.hitsGround(), var20.minClearance(), var20.endY(), var20.endSpeed(), var8
                   );
                }
@@ -63,12 +63,12 @@ public final class gj {
       return var9;
    }
 
-   static boolean q(gj.f var0, gj.d var1, wf.w var2) {
+   static boolean q(gj.Type_f var0, gj.d var1, wf.w var2) {
       double var3 = var1.A(var1.u(var2.P, var2.b));
       return var0.hitsGround() || var0.minClearance() < var3 * 0.6 || var0.cost() > 400.0 || var0.endSpeed() < 0.45 && var0.minClearance() < 40.0;
    }
 
-   gj.f H(gj.a var1, wf.w var2, int var3, boolean var4, gj.d var5, float var6, float var7, boolean var8) {
+   gj.Type_f H(gj.Type_a var1, wf.w var2, int var3, boolean var4, gj.d var5, float var6, float var7, boolean var8) {
       wf.w var9 = this.l.P(var2);
       int var10 = var4 ? wf.A(var5.C) : Math.max(0, var3);
       double var11 = var5.u(var9.P, var9.b);
@@ -159,7 +159,7 @@ public final class gj {
          }
       }
 
-      return new gj.f(var6, var7, var4, var34, var27 >= 0, var27 >= 0 ? -1.0 : var13, var9.G, var30, var8);
+      return new gj.Type_f(var6, var7, var4, var34, var27 >= 0, var27 >= 0 ? -1.0 : var13, var9.G, var30, var8);
    }
 
    double j(gj.d var1, double var2) {
@@ -190,7 +190,7 @@ public final class gj {
       return var0 * var0 / 0.16 * 0.8;
    }
 
-   int e(gj.a var1, double var2, double var4, gj.d var6) {
+   int e(gj.Type_a var1, double var2, double var4, gj.d var6) {
       int var7 = Integer.MIN_VALUE;
       byte var8 = 0;
 
@@ -213,7 +213,7 @@ public final class gj {
       return var7 == Integer.MIN_VALUE ? -100000 : var7;
    }
 
-   double N(gj.a var1, double var2, double var4, float var6, gj.d var7) {
+   double N(gj.Type_a var1, double var2, double var4, float var6, gj.d var7) {
       double var8 = var7.u(var2, var4);
       double var10 = Math.min(320.0, var7.O() ? Math.max(0.0, var8 - 27.0) : var8 + 24.0);
       double var12 = wf.x(var6, 0.0F);
@@ -237,7 +237,7 @@ public final class gj {
       return var16 == Double.NEGATIVE_INFINITY ? -100000.0 : var16;
    }
 
-   public gj.o Q(gj.a var1, gj.k var2, wf.w var3, double var4, double var6, double var8, int var10, double var11) {
+   public gj.Type_o Q(gj.Type_a var1, gj.k var2, wf.w var3, double var4, double var6, double var8, int var10, double var11) {
       double var13 = Math.hypot(var4 - var3.P, var8 - var3.b);
       float var15 = var13 > 2.5 ? var3.j + class_3532.method_15393(wf.F(var3.P, var3.b, var4, var8) - var3.j) : var3.j;
       double var16 = Double.MAX_VALUE;
@@ -277,10 +277,12 @@ public final class gj {
          }
       }
 
-      return new gj.o(var18, var19, var16, (boolean)var20);
+      return new gj.Type_o(var18, var19, var16, (boolean)var20);
    }
 
-   double[] x(gj.a var1, gj.k var2, wf.w var3, float var4, float var5, int var6, float var7, double var8, double var10, double var12, int var14, double var15) {
+   double[] x(
+      gj.Type_a var1, gj.k var2, wf.w var3, float var4, float var5, int var6, float var7, double var8, double var10, double var12, int var14, double var15
+   ) {
       wf.w var17 = this.l.P(var3);
       int var18 = Math.max(0, var14);
       double var19 = 0.0;
@@ -355,12 +357,12 @@ public final class gj {
       };
    }
 
-   private int q(gj.a var1, double var2, double var4) {
+   private int q(gj.Type_a var1, double var2, double var4) {
       this.a++;
       return var1.E(class_3532.method_15357(var2), class_3532.method_15357(var4));
    }
 
-   double x(gj.a var1, double var2, double var4, double var6, double var8, double var10) {
+   double x(gj.Type_a var1, double var2, double var4, double var6, double var8, double var10) {
       for (int var12 = 0; var12 < 14; var12++) {
          var2 += var8;
          var6 += var10;
@@ -383,10 +385,18 @@ public final class gj {
       return 0.0;
    }
 
-   public interface a {
+   public interface Type_a {
       int Z = Integer.MIN_VALUE;
 
       int E(int var1, int var2);
+   }
+
+   public record Type_f(
+      float yaw, float pitch, boolean rocket, double cost, boolean hitsGround, double minClearance, double endY, double endSpeed, boolean wide
+   ) {
+   }
+
+   public record Type_o(float yaw, float pitch, double cost, boolean onTarget) {
    }
 
    public static final class d {
@@ -420,13 +430,7 @@ public final class gj {
       }
    }
 
-   public record f(float yaw, float pitch, boolean rocket, double cost, boolean hitsGround, double minClearance, double endY, double endSpeed, boolean wide) {
-   }
-
    public interface k {
       boolean t(int var1, int var2, int var3);
-   }
-
-   public record o(float yaw, float pitch, double cost, boolean onTarget) {
    }
 }

@@ -15,12 +15,12 @@ public final class t7 {
    private static final float o = 0.24F;
    private static final float j = 0.08F;
    private static final float W = 0.4F;
-   private static t7.o v;
+   private static t7.Type_o v;
 
    private t7() {
    }
 
-   public static synchronized t7.o v() {
+   public static synchronized t7.Type_o v() {
       if (v == null) {
          v = Y();
       }
@@ -28,7 +28,7 @@ public final class t7 {
       return v;
    }
 
-   static t7.o Y() {
+   static t7.Type_o Y() {
       t7.h var0 = new t7.h();
       var0.M(0.3F, -0.05F, 0.05F, 1.0F, 0.9F, 0.95F, 8, 5, 11);
       var0.M(-0.45F, 0.4F, -0.1F, 0.6F, 0.55F, 0.58F, 7, 4, 23);
@@ -127,7 +127,7 @@ public final class t7 {
       return 2.846154F;
    }
 
-   public static void i(t7.o var0, int var1, double var2, double var4, boolean var6, float[] var7) {
+   public static void i(t7.Type_o var0, int var1, double var2, double var4, boolean var6, float[] var7) {
       float var8 = var0.positions[var1 * 3];
       float var9 = var0.positions[var1 * 3 + 1];
       float var10 = var0.positions[var1 * 3 + 2];
@@ -226,6 +226,16 @@ public final class t7 {
    private static int o(float var0) {
       int var1 = Math.round(Math.clamp(var0, 0.0F, 1.0F) * 255.0F);
       return 0xFF000000 | var1 << 16 | var1 << 8 | var1;
+   }
+
+   public record Type_o(float[] positions, float[] normals, float[] uvs, float[] gradient, float[] stretch, int[] quads) {
+      public int vertices() {
+         return this.gradient.length;
+      }
+
+      public int faces() {
+         return this.quads.length / 4;
+      }
    }
 
    private static final class h {
@@ -342,8 +352,8 @@ public final class t7 {
          }
       }
 
-      t7.o U() {
-         return new t7.o(
+      t7.Type_o U() {
+         return new t7.Type_o(
             Arrays.copyOf(this.K, this.m * 3),
             Arrays.copyOf(this.Q, this.m * 3),
             Arrays.copyOf(this.e, this.m * 2),
@@ -351,16 +361,6 @@ public final class t7 {
             Arrays.copyOf(this.R, this.m),
             Arrays.copyOf(this.o, this.v * 4)
          );
-      }
-   }
-
-   public record o(float[] positions, float[] normals, float[] uvs, float[] gradient, float[] stretch, int[] quads) {
-      public int vertices() {
-         return this.gradient.length;
-      }
-
-      public int faces() {
-         return this.quads.length / 4;
       }
    }
 }

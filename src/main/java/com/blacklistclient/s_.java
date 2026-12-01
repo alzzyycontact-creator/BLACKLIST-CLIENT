@@ -61,10 +61,10 @@ final class s_ {
       this.a.f("Save locally", () -> this.A(false)).v = true;
    }
 
-   void t() {
+   void t$asvoid() {
       String var1 = this.a.U.toLowerCase(Locale.ROOT);
 
-      for (String var3 : this.a.L.h()) {
+      for (String var3 : this.a.L.h$asList()) {
          if (var3.toLowerCase(Locale.ROOT).contains(var1)) {
             this.a.I(var3, var3.equals(this.a.L.d()) ? "Active" : "Local", this.M == null && var3.equals(this.q), () -> {
                this.M = null;
@@ -331,11 +331,11 @@ final class s_ {
                .option(
                   "Download preview",
                   "Review the server copy before saving it",
-                  () -> this.a.y("Downloading...", this.a.Jd.u("GET", this.t(), null, null), this::M)
+                  () -> this.a.y("Downloading...", this.a.Jd.u("GET", this.t$asString(), null, null), this::M)
                );
             this.a.option("Check revision", "Compare with the server's latest revision", () -> {
                String var1x = t4.a(this.M, "revision");
-               this.a.y("Checking revision...", this.a.Jd.u("GET", this.t() + "/revision", null, null), var2x -> {
+               this.a.y("Checking revision...", this.a.Jd.u("GET", this.t$asString() + "/revision", null, null), var2x -> {
                   if (!var1x.equals(t4.a(var2x, "revision"))) {
                      this.a.JK = "Server revision changed. Review the refreshed item.";
                      this.c(true);
@@ -363,7 +363,7 @@ final class s_ {
                      .W(
                         "Delete this experimental profile?\nThe server copy is removed. This cannot be undone.",
                         "Delete",
-                        () -> this.a.y("Deleting...", this.a.Jd.u("DELETE", this.t(), null, t4.a(this.M, "revision")), var1x -> {
+                        () -> this.a.y("Deleting...", this.a.Jd.u("DELETE", this.t$asString(), null, t4.a(this.M, "revision")), var1x -> {
                            y(var1x);
                            this.c(false);
                         })
@@ -373,7 +373,7 @@ final class s_ {
       }
    }
 
-   private String t() {
+   private String t$asString() {
       return "/api/profiles/" + t4.a(this.M, "id");
    }
 
@@ -381,7 +381,7 @@ final class s_ {
       try {
          JsonObject var1 = h.D(this.q, this.a.L.Y(this.q), this.a.P());
          var1.addProperty("revision", t4.a(this.M, "revision"));
-         this.a.y("Replacing server copy...", this.a.Jd.u("PUT", this.t(), var1, null), var1x -> {
+         this.a.y("Replacing server copy...", this.a.Jd.u("PUT", this.t$asString(), var1, null), var1x -> {
             t4.a(var1x, "revision");
             this.c(false);
          });

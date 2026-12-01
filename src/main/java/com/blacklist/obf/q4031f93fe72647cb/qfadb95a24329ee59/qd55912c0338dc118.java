@@ -117,7 +117,7 @@ public class qd55912c0338dc118 {
       }
 
       class_1799 var12 = var9.g(var1);
-      var12 = t3.c().Z(var10, var12);
+      var12 = t3.c$ast3().Z(var10, var12);
       return bk.W().c(var10, var12);
    }
 
@@ -147,7 +147,7 @@ public class qd55912c0338dc118 {
 
    @WrapOperation(method = "method_1759", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1661;method_67532()I"))
    private int k(class_1661 var1, Operation<Integer> var2) {
-      return bk.W().E() ? bk.W().i() : il.I();
+      return bk.W().E() ? bk.W().i$asint() : il.I();
    }
 
    @Inject(method = "method_1749", at = @At("HEAD"))
@@ -166,7 +166,7 @@ public class qd55912c0338dc118 {
             }
 
             this.field_2031 = f4.L().U(this.field_2031);
-            this.field_2031 = t3.c().Z(var5, this.field_2031);
+            this.field_2031 = t3.c$ast3().Z(var5, this.field_2031);
             this.field_2031 = bk.W().c(var5, this.field_2031);
          }
       }

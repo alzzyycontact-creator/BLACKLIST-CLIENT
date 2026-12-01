@@ -6,7 +6,7 @@ public final class yx {
    private static final double k = 3.8;
    private static final double I = 0.14;
    private static final double e = 0.22;
-   private final yx.f v;
+   private final yx.Type_f v;
    private long E = -1L;
    private boolean Z;
    private boolean A;
@@ -24,10 +24,10 @@ public final class yx {
    static final double f = 0.15963829787234074;
 
    public yx() {
-      this(new yx.f());
+      this(new yx.Type_f());
    }
 
-   private yx(yx.f var1) {
+   private yx(yx.Type_f var1) {
       this.v = var1;
    }
 
@@ -139,60 +139,60 @@ public final class yx {
          }
 
          if (this.v.s) {
-            return new yx.o(yx.s.o, 0.0, 1.0, new yx.k(var30, var31, var15, 0.0F, 0.0F, (float)(this.T * 20.0)));
+            return new yx.o(yx.s.o, 0.0, 1.0, new yx.Type_k(var30, var31, var15, 0.0F, 0.0F, (float)(this.T * 20.0)));
          } else if (!this.A) {
-            return new yx.o(yx.s.g, 0.0, 0.0, new yx.k(-90.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+            return new yx.o(yx.s.g, 0.0, 0.0, new yx.Type_k(-90.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
          } else {
             double var33 = 0.12 + r(this.R) + 0.48;
             this.U = Math.min(this.U + var11, var33);
             double var34 = this.U - 0.12;
             if (var34 < 0.0) {
-               return new yx.o(yx.s.g, 0.0, 0.0, new yx.k(-90.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float)(this.T * 20.0)));
+               return new yx.o(yx.s.g, 0.0, 0.0, new yx.Type_k(-90.0F, 0.0F, 0.0F, 0.0F, 0.0F, (float)(this.T * 20.0)));
             } else {
-               yx.v var20 = z(var34, this.R);
+               yx.Type_v var20 = z(var34, this.R);
                float var21 = (float)(var20.distance * 4.0);
                if (var34 < r(this.R)) {
                   return new yx.o(
                      yx.s.j,
                      u(var7, var8) * (1.0 - var20.distance / this.R),
                      0.0,
-                     new yx.k(-90.0F, 0.0F, 0.0F, var21, (float)(var20.speed / 5.0), (float)(this.T * 20.0))
+                     new yx.Type_k(-90.0F, 0.0F, 0.0F, var21, (float)(var20.speed / 5.0), (float)(this.T * 20.0))
                   );
                } else if (this.U >= var33) {
                   this.v.s = true;
-                  return new yx.o(yx.s.o, 0.0, 1.0, new yx.k(var30, var31, var15, 0.0F, 0.0F, (float)(this.T * 20.0)));
+                  return new yx.o(yx.s.o, 0.0, 1.0, new yx.Type_k(var30, var31, var15, 0.0F, 0.0F, (float)(this.T * 20.0)));
                } else {
                   double var22 = var34 - r(this.R);
                   double var24 = R(var22 / 0.48);
                   double var26 = R(var22 / 0.33599999999999997);
                   float var28 = (float)(-90.0 + (var30 + 90.0F) * var24);
                   float var29 = (float)(Math.clamp(Math.toRadians(var28 - var30) + var31, -0.75, 0.75) * var26);
-                  return new yx.o(yx.s.w, 0.0, 0.0, new yx.k(var28, var29, (float)(var15 * var26), var21, 0.0F, (float)(this.T * 20.0)));
+                  return new yx.o(yx.s.w, 0.0, 0.0, new yx.Type_k(var28, var29, (float)(var15 * var26), var21, 0.0F, (float)(this.T * 20.0)));
                }
             }
          }
       } else {
-         return new yx.o(yx.s.g, 0.0, 0.0, new yx.k(-90.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+         return new yx.o(yx.s.g, 0.0, 0.0, new yx.Type_k(-90.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
       }
    }
 
-   private static yx.v z(double var0, double var2) {
+   private static yx.Type_v z(double var0, double var2) {
       double var4 = Math.max(0.0, var2 / 3.8 - 0.18);
       if (var0 >= r(var2)) {
-         return new yx.v(var2, 0.0);
+         return new yx.Type_v(var2, 0.0);
       }
 
       if (var0 < 0.14) {
          double var8 = Math.max(0.0, var0);
-         return new yx.v(3.8 * (var8 / 2.0 - 0.02228169203286535 * Math.sin(Math.PI * var8 / 0.14)), 3.8 * (0.5 - 0.5 * Math.cos(Math.PI * var8 / 0.14)));
+         return new yx.Type_v(3.8 * (var8 / 2.0 - 0.02228169203286535 * Math.sin(Math.PI * var8 / 0.14)), 3.8 * (0.5 - 0.5 * Math.cos(Math.PI * var8 / 0.14)));
       }
 
       if (var0 < 0.14 + var4) {
-         return new yx.v(3.8 * (0.07 + var0 - 0.14), 3.8);
+         return new yx.Type_v(3.8 * (0.07 + var0 - 0.14), 3.8);
       }
 
       double var6 = var0 - 0.14 - var4;
-      return new yx.v(
+      return new yx.Type_v(
          3.8 * (0.07 + var4 + var6 / 2.0 + 0.03501408748021698 * Math.sin(Math.PI * var6 / 0.22)), 3.8 * (0.5 + 0.5 * Math.cos(Math.PI * var6 / 0.22))
       );
    }
@@ -240,7 +240,7 @@ public final class yx {
    }
 
    public double[][] p() {
-      return this.M != null && this.N != null ? this.M.X(this.N.scale()) : null;
+      return this.M != null && this.N != null ? this.M.X$asArraydouble(this.N.scale()) : null;
    }
 
    public void e(boolean var1) {
@@ -264,17 +264,17 @@ public final class yx {
       this.Z = false;
    }
 
-   public record e(int left, int top, int side, float shiftX, float shiftY) {
-      public static yx.e of(yx.g var0, float var1, double var2) {
+   public record Type_e(int left, int top, int side, float shiftX, float shiftY) {
+      public static yx.Type_e of(yx.g var0, float var1, double var2) {
          int var4 = (int)Math.ceil(2.0 * var2 * var1) + 2;
          int var5 = (int)Math.floor(var0.x() - var4 / 2.0);
          int var6 = (int)Math.floor(var0.y() - var4 / 2.0);
          float var7 = -1.251F;
-         return new yx.e(var5, var6, var4, (float)((var0.x() - var5 - var4 / 2.0) / var1), (float)((var0.y() - var6 - var4) / var1) - var7);
+         return new yx.Type_e(var5, var6, var4, (float)((var0.x() - var5 - var4 / 2.0) / var1), (float)((var0.y() - var6 - var4) / var1) - var7);
       }
    }
 
-   public static final class f {
+   public static final class Type_f {
       private boolean s;
 
       public yx F() {
@@ -300,11 +300,10 @@ public final class yx {
    ) {
    }
 
-   public record k(float bodyYaw, float headYaw, float headPitch, float walkPosition, float walkSpeed, float ageInTicks) {
-   }
 
-   public record o(yx.s stage, double xOffset, double nameOpacity, yx.k pose, yx.g toy) {
-      public o(yx.s var1, double var2, double var4, yx.k var6) {
+
+   public record o(yx.s stage, double xOffset, double nameOpacity, yx.Type_k pose, yx.g toy) {
+      public o(yx.s var1, double var2, double var4, yx.Type_k var6) {
          this(var1, var2, var4, var6, null);
       }
    }
@@ -323,8 +322,7 @@ public final class yx {
       b;
    }
 
-   private record v(double distance, double speed) {
-   }
+
 
    public record x(ue.c model, ue.c name, float scale, int floorY, boolean visible) {
       public float centerX() {
@@ -334,5 +332,9 @@ public final class yx {
       public int renderWidth() {
          return Math.max(this.model.width(), (int)Math.ceil(this.scale * 2.3));
       }
+   }
+   public record Type_k(float bodyYaw, float headYaw, float headPitch, float walkPosition, float walkSpeed, float ageInTicks) {
+   }
+   private record Type_v(double distance, double speed) {
    }
 }

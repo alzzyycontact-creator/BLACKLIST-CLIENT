@@ -10,7 +10,7 @@ public final class jd {
    }
 
    public boolean a(bz var1, bz[] var2, ic var3, RandomGenerator var4, double var5, boolean var7) {
-      double var8 = var3.V * (var3.g == ic.z.y ? 1.2 : 1.0);
+      double var8 = var3.V * (var3.g == ic.Type_z.y ? 1.2 : 1.0);
 
       for (int var10 = 0; var10 < 96; var10++) {
          double var11;

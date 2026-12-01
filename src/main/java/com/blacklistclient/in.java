@@ -110,13 +110,13 @@ public final class in {
    }
 
    public static void u(q var0, in.t var1) {
-      t3 var2 = t3.c();
-      ux var3 = ux.o();
+      t3 var2 = t3.c$ast3();
+      ux var3 = ux.o$asux();
       yb var4 = yb.b();
       var1.y = var2.x();
       var1.e = var2.R();
       var1.j = var2.Y().name();
-      var1.V = var2.c();
+      var1.V = var2.c$asString();
       var1.X = var2.G();
       var1.Z = J(var2.v);
       var1.M = J(var2.t);
@@ -128,17 +128,17 @@ public final class in {
       var1.P = J(var3.D);
       var1.Q = J(var3.S);
       var1.O = var3.z.name();
-      var1.b = var3.o();
+      var1.b = var3.o$asArrayint();
       var1.A = J(var4.P);
       var1.S = J(var4.Y);
-      q7 var5 = q7.u();
+      q7 var5 = q7.u$asq7();
       var1.o = new int[10];
 
       for (int var6 = 1; var6 <= 10; var6++) {
          var1.o[var6 - 1] = i(var6) ? var5.getTemplateIdForValue(var6) : -1;
       }
 
-      var1.E = tw.s().p();
+      var1.E = tw.s().p$asArrayint();
       qc var9 = qc.i();
       int[] var7 = var9.S();
       var1.f = new int[var7.length];
@@ -154,12 +154,12 @@ public final class in {
    }
 
    public static void C(q var0, in.t var1) {
-      t3 var2 = t3.c();
-      ux var3 = ux.o();
+      t3 var2 = t3.c$ast3();
+      ux var3 = ux.o$asux();
       yb var4 = yb.b();
       var2.b(var1.V);
       var2.f(var1.X);
-      var2.O(var1.j == null ? t3.v.d.name().toLowerCase() : var1.j.toLowerCase());
+      var2.O(var1.j == null ? t3.Type_v.d.name().toLowerCase() : var1.j.toLowerCase());
       var2.e(var1.e);
       var2.v = F(var1.Z, var2.v);
       var2.t = F(var1.M, var2.t);
@@ -178,7 +178,7 @@ public final class in {
       var3.g(var1.b);
       var4.P = F(var1.A, var4.P);
       var4.Y = F(var1.S, var4.Y);
-      q7 var5 = q7.u();
+      q7 var5 = q7.u$asq7();
 
       for (int var6 = 1; var6 <= 10; var6++) {
          int var7 = i(var6) && var1.o != null && var1.o.length >= var6 ? var1.o[var6 - 1] : -1;
@@ -300,7 +300,7 @@ public final class in {
    public static final class t {
       public boolean y = true;
       public boolean e = false;
-      public String j = t3.v.d.name();
+      public String j = t3.Type_v.d.name();
       public String V = "Host";
       public String X = "Viewer";
       public String Z = "minecraft:apple";

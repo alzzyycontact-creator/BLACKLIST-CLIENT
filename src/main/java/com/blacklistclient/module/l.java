@@ -103,7 +103,7 @@ public final class l {
 
                return false;
             } else {
-               if (var2.autoJump() && var2.crit() != l.z.x && n(var1)) {
+               if (var2.autoJump() && var2.crit() != l.Type_z.x && n(var1)) {
                   var1.method_6043();
                   return false;
                }
@@ -234,8 +234,8 @@ public final class l {
       g(var1);
    }
 
-   private void T(class_746 var1, l.z var2, l.e var3) {
-      if (var3 != l.e.r && var2 != l.z.x && !var1.method_6047().method_31574(class_1802.field_49814)) {
+   private void T(class_746 var1, l.Type_z var2, l.e var3) {
+      if (var3 != l.e.r && var2 != l.Type_z.x && !var1.method_6047().method_31574(class_1802.field_49814)) {
          if (this.q(var1)) {
             g(var1);
          }
@@ -284,10 +284,10 @@ public final class l {
       this.U = System.nanoTime() + var8;
    }
 
-   private static boolean Z(class_746 var0, l.z var1) {
-      if (!var0.method_6047().method_31574(class_1802.field_49814) && var1 != l.z.x && f.m(var0)) {
+   private static boolean Z(class_746 var0, l.Type_z var1) {
+      if (!var0.method_6047().method_31574(class_1802.field_49814) && var1 != l.Type_z.x && f.m(var0)) {
          boolean var2 = f.c(var0);
-         if (var1 == l.z.R) {
+         if (var1 == l.Type_z.R) {
             return var2;
          }
 
@@ -306,8 +306,8 @@ public final class l {
       }
    }
 
-   private boolean L(class_746 var1, l.z var2, boolean var3, boolean var4) {
-      if (var2 == l.z.x || var1.method_6047().method_31574(class_1802.field_49814)) {
+   private boolean L(class_746 var1, l.Type_z var2, boolean var3, boolean var4) {
+      if (var2 == l.Type_z.x || var1.method_6047().method_31574(class_1802.field_49814)) {
          return false;
       }
 
@@ -390,6 +390,12 @@ public final class l {
       AuraModule.c = false;
    }
 
+   public enum Type_z {
+      x,
+      H,
+      R;
+   }
+
    public record b(
       class_1309 target,
       class_238 box,
@@ -397,7 +403,7 @@ public final class l {
       float pitch,
       double range,
       boolean ignoreWalls,
-      l.z crit,
+      l.Type_z crit,
       l.e sprint,
       boolean shieldBreaker,
       boolean pauseWhileEating,
@@ -419,11 +425,5 @@ public final class l {
       s,
       i,
       r;
-   }
-
-   public enum z {
-      x,
-      H,
-      R;
    }
 }

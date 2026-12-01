@@ -67,8 +67,8 @@ public final class ChinaHatModule extends Module {
    private final lo I = this.addSetting(S("Fire Size", "Width and height of the fire between the horns", 1.0, 0.5, 2.0, 0.05));
    private final lo Q = this.addSetting(S("Fire Heat", "How fast and high the flames rise", 1.0, 0.5, 2.0, 0.05));
    private final l0 u = this.addSetting(new l0("Dominus Color", "Tints the hood and wings; white keeps the original shading", -1));
-   private final List<ChinaHatModule.v> S = new ArrayList<>();
-   private List<ChinaHatModule.w> R = List.of();
+   private final List<ChinaHatModule.Type_v> S = new ArrayList<>();
+   private List<ChinaHatModule.Type_w> R = List.of();
    private class_638 q;
    private final Map<Integer, g7> w = new HashMap<>();
    private final Set<Integer> Z = new HashSet<>();
@@ -151,9 +151,9 @@ public final class ChinaHatModule extends Module {
       }
    }
 
-   private ChinaHatModule.y B() {
+   private ChinaHatModule.Type_y B$asChinaHatModule_y() {
       int var1 = this.L.getValue() ? ez.a : this.A.getValue();
-      return new ChinaHatModule.y(
+      return new ChinaHatModule.Type_y(
          this.C.getValue() ? ez.f : this.M.getValue(), var1, this.L.getValue() ? bl.G(ez.a) : this.p.getValue(), this.I.getValue(), this.Q.getValue()
       );
    }
@@ -162,7 +162,7 @@ public final class ChinaHatModule extends Module {
       return List.of(this.P, this.g, this.D, this.J, this.b, this.m);
    }
 
-   public lb<?> B() {
+   public lb<?> B$aslb() {
       return this.e;
    }
 
@@ -199,7 +199,7 @@ public final class ChinaHatModule extends Module {
          if (this.b.getValue()) {
             double var2 = this.H.getValue();
             double var4 = (0.24F + g7.s(1.0, this.Q.getValue()) * this.I.getValue()) * var2;
-            var1.add(new ChinaHatModule.a(false, var2, Math.max(bl.A(var2), var4), 0.0, -1, 0, false, null, this.B()));
+            var1.add(new ChinaHatModule.a(false, var2, Math.max(bl.A(var2), var4), 0.0, -1, 0, false, null, this.B$asChinaHatModule_y()));
          }
 
          if (this.m.getValue()) {
@@ -289,7 +289,7 @@ public final class ChinaHatModule extends Module {
             var3.addProperty("enabled", this.isEnabled());
             List var4 = this.X();
             bl.a var5 = this.b.getValue() ? bl.q() : null;
-            ChinaHatModule.y var6 = var5 == null ? null : this.B();
+            ChinaHatModule.Type_y var6 = var5 == null ? null : this.B$asChinaHatModule_y();
             int var7 = this.m.getValue() && tb.x() != null ? 1 : 0;
             int var8 = var4.size() + (var5 != null ? 1 : 0) + (var7 != 0 ? 1 : 0) + (this.g.getValue() ? 1 : 0);
             int var9 = 0;
@@ -324,12 +324,14 @@ public final class ChinaHatModule extends Module {
                         if (var15 != 0) {
                            if (var5 != null) {
                               g7 var19 = this.w.computeIfAbsent(var11.method_5628(), var0 -> new g7(var0.intValue()));
-                              var2.add(new ChinaHatModule.w(false, null, var16, this.H.getValue(), 0.0, 0.0, -1, 0, false, null, var6, var19, false, var17));
+                              var2.add(
+                                 new ChinaHatModule.Type_w(false, null, var16, this.H.getValue(), 0.0, 0.0, -1, 0, false, null, var6, var19, false, var17)
+                              );
                            }
 
                            if (var7 != 0) {
                               var2.add(
-                                 new ChinaHatModule.w(
+                                 new ChinaHatModule.Type_w(
                                     false, null, var16, this.H.getValue(), 0.0, 0.0, this.u.getValue() | 0xFF000000, 0, false, null, null, null, true, var17
                                  )
                               );
@@ -338,7 +340,7 @@ public final class ChinaHatModule extends Module {
 
                            for (q4.r var20 : var4) {
                               var2.add(
-                                 new ChinaHatModule.w(
+                                 new ChinaHatModule.Type_w(
                                     false,
                                     null,
                                     var16,
@@ -360,7 +362,7 @@ public final class ChinaHatModule extends Module {
                            if (this.g.getValue()) {
                               double var22 = this.i.getValue();
                               var2.add(
-                                 new ChinaHatModule.w(
+                                 new ChinaHatModule.Type_w(
                                     true,
                                     null,
                                     var16,
@@ -379,7 +381,7 @@ public final class ChinaHatModule extends Module {
                         if (this.P.getValue()) {
                            class_243 var23 = var11.method_30950(var1).method_1031(0.0, var11.method_17682() + var12.get("offset").getAsDouble(), 0.0);
                            var2.add(
-                              new ChinaHatModule.w(
+                              new ChinaHatModule.Type_w(
                                  false,
                                  var23,
                                  var16,
@@ -414,7 +416,7 @@ public final class ChinaHatModule extends Module {
             double var3 = qo.x();
             byte var5 = 0;
 
-            for (ChinaHatModule.w var7 : this.R) {
+            for (ChinaHatModule.Type_w var7 : this.R) {
                if (var7.dominus) {
                   if (var7.model != null) {
                      var1.i(var7.model, var7.radius, var7.top);
@@ -432,7 +434,7 @@ public final class ChinaHatModule extends Module {
                      double var8 = (var7.top >>> 24) / 255.0;
                      Matrix4f var10 = var1.f(var7.model, var7.accessory, var7.radius, var8, var7.lit, var3);
                      if (var10 != null && var7.accessory == q4.r.s) {
-                        this.S.add(new ChinaHatModule.v(var10, var7.radius, var8));
+                        this.S.add(new ChinaHatModule.Type_v(var10, var7.radius, var8));
                         this.Y = this.K;
                      }
                   }
@@ -443,7 +445,7 @@ public final class ChinaHatModule extends Module {
                }
             }
 
-            for (ChinaHatModule.w var12 : this.R) {
+            for (ChinaHatModule.Type_w var12 : this.R) {
                if (var12.fire != null && var12.fire.l == this.K) {
                   var1.X(var12.fire, var12.fire.r, var12.radius, var12.horns.size(), var12.horns.heat(), var12.horns.fire(), var12.horns.core(), var3);
                }
@@ -461,17 +463,17 @@ public final class ChinaHatModule extends Module {
          if (this.p()) {
             double var3 = qo.x();
 
-            for (ChinaHatModule.v var6 : this.S) {
+            for (ChinaHatModule.Type_v var6 : this.S) {
                var1.v(var6.head, var6.scale, var6.opacity, var3);
             }
 
-            for (ChinaHatModule.w var9 : this.R) {
+            for (ChinaHatModule.Type_w var9 : this.R) {
                if (var9.fire != null && var9.fire.l == this.K) {
                   var1.B(var9.fire.r, var9.radius);
                }
             }
 
-            for (ChinaHatModule.w var10 : this.R) {
+            for (ChinaHatModule.Type_w var10 : this.R) {
                if (var10.fire != null && var10.fire.l == this.K) {
                   var1.j(var10.fire, var10.horns.fire(), var10.horns.core(), 0.6);
                }
@@ -482,34 +484,10 @@ public final class ChinaHatModule extends Module {
       }
    }
 
-   public record a(
-      boolean kippah, double radius, double height, double offset, int top, int rim, boolean outline, q4.r accessory, ChinaHatModule.y horns, boolean dominus
-   ) {
-      public a(boolean var1, double var2, double var4, double var6, int var8, int var9, boolean var10) {
-         this(var1, var2, var4, var6, var8, var9, var10, null, null, false);
-      }
-
-      public a(boolean var1, double var2, double var4, double var6, int var8, int var9, boolean var10, q4.r var11) {
-         this(var1, var2, var4, var6, var8, var9, var10, var11, null, false);
-      }
-
-      public a(boolean var1, double var2, double var4, double var6, int var8, int var9, boolean var10, q4.r var11, ChinaHatModule.y var12) {
-         this(var1, var2, var4, var6, var8, var9, var10, var11, var12, false);
-      }
-
-      public double rise() {
-         return this.offset + this.height;
-      }
-
-      public String label() {
-         return this.dominus ? "Dominus" : (this.horns != null ? "Horns" : (this.accessory != null ? this.accessory.X : (this.kippah ? "Kippah" : "Cone")));
-      }
+   private record Type_v(Matrix4f head, double scale, double opacity) {
    }
 
-   private record v(Matrix4f head, double scale, double opacity) {
-   }
-
-   private record w(
+   private record Type_w(
       boolean kippah,
       class_243 base,
       class_10017 model,
@@ -520,16 +498,49 @@ public final class ChinaHatModule extends Module {
       int rim,
       boolean outline,
       q4.r accessory,
-      ChinaHatModule.y horns,
+      ChinaHatModule.Type_y horns,
       g7 fire,
       boolean dominus,
       double lit
    ) {
-      w(boolean var1, class_243 var2, class_10017 var3, double var4, double var6, double var8, int var10, int var11, boolean var12, double var13) {
+      Type_w(boolean var1, class_243 var2, class_10017 var3, double var4, double var6, double var8, int var10, int var11, boolean var12, double var13) {
          this(var1, var2, var3, var4, var6, var8, var10, var11, var12, null, null, null, false, var13);
       }
    }
 
-   public record y(int horn, int fire, int core, double size, double heat) {
+   public record Type_y(int horn, int fire, int core, double size, double heat) {
+   }
+
+   public record a(
+      boolean kippah,
+      double radius,
+      double height,
+      double offset,
+      int top,
+      int rim,
+      boolean outline,
+      q4.r accessory,
+      ChinaHatModule.Type_y horns,
+      boolean dominus
+   ) {
+      public a(boolean var1, double var2, double var4, double var6, int var8, int var9, boolean var10) {
+         this(var1, var2, var4, var6, var8, var9, var10, null, null, false);
+      }
+
+      public a(boolean var1, double var2, double var4, double var6, int var8, int var9, boolean var10, q4.r var11) {
+         this(var1, var2, var4, var6, var8, var9, var10, var11, null, false);
+      }
+
+      public a(boolean var1, double var2, double var4, double var6, int var8, int var9, boolean var10, q4.r var11, ChinaHatModule.Type_y var12) {
+         this(var1, var2, var4, var6, var8, var9, var10, var11, var12, false);
+      }
+
+      public double rise() {
+         return this.offset + this.height;
+      }
+
+      public String label() {
+         return this.dominus ? "Dominus" : (this.horns != null ? "Horns" : (this.accessory != null ? this.accessory.X : (this.kippah ? "Kippah" : "Cone")));
+      }
    }
 }

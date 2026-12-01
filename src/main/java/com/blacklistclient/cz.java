@@ -106,10 +106,10 @@ public final class cz {
    private final Map<Long, Map<class_1792, Integer>> N = new HashMap<>();
    private final Map<Long, Integer> e = new ConcurrentHashMap<>();
    private final Set<Long> v = ConcurrentHashMap.newKeySet();
-   private final Map<Long, cz.w> H = new HashMap<>();
-   private final Map<Long, Deque<cz.v>> y = new HashMap<>();
+   private final Map<Long, cz.Type_w> H = new HashMap<>();
+   private final Map<Long, Deque<cz.Type_v>> y = new HashMap<>();
    private final Map<Integer, class_1799> j = new HashMap<>();
-   private final Map<Long, cz.f> d = new HashMap<>();
+   private final Map<Long, cz.Type_f> d = new HashMap<>();
    private volatile Map<Long, class_2636> T1 = new ConcurrentHashMap<>();
    private final Long2ObjectMap<List<class_2636>> A = new Long2ObjectOpenHashMap();
    private final Map<Long, Long> r = new HashMap<>();
@@ -117,7 +117,7 @@ public final class cz {
    private final Map<Long, Integer> Tm = new HashMap<>();
    private int O;
    private final Set<Integer> p = new HashSet<>();
-   private final Map<Integer, cz.p> P = new HashMap<>();
+   private final Map<Integer, cz.Type_p> P = new HashMap<>();
    private class_2338 Z;
    private int V = -1;
    private final Map<Long, Integer> TN = new HashMap<>();
@@ -135,7 +135,7 @@ public final class cz {
    private volatile LongSet c = LongSets.EMPTY_SET;
    private final Map<Long, Long> k = new ConcurrentHashMap<>();
    private final Map<Long, qh> u = new ConcurrentHashMap<>();
-   private final Map<Long, cz.a> S = new HashMap<>();
+   private final Map<Long, cz.Type_a> S = new HashMap<>();
    private final List<JsonElement> l = new ArrayList<>();
    private String a;
    private boolean K = true;
@@ -207,21 +207,21 @@ public final class cz {
    }
 
    public boolean B(class_1799 var1) {
-      if (!this.J()) {
+      if (!this.J$asboolean()) {
          return false;
       }
 
       class_746 var2 = class_310.method_1551().field_1724;
-      return var2 != null && (var1 == var2.method_6047() && this.W(var2.method_31548().method_67532()) || var1 == var2.method_6079() && this.W(40));
+      return var2 != null && (var1 == var2.method_6047() && this.W$asboolean(var2.method_31548().method_67532()) || var1 == var2.method_6079() && this.W$asboolean(40));
    }
 
-   public void R() {
+   public void R$asvoid() {
       class_310 var1 = class_310.method_1551();
       if (var1 != null && !var1.method_18854()) {
          throw new IllegalStateException("Fake spawner reset must run on the client thread");
       }
 
-      this.V();
+      this.V$asvoid();
       wu.k("controller cleanup");
       iy.j();
       this.b.clear();
@@ -294,9 +294,9 @@ public final class cz {
 
       class_638 var2 = var1 == null ? null : var1.field_1687;
       class_746 var3 = var1 == null ? null : var1.field_1724;
-      class_1792 var4 = this.V();
-      if (var2 != this.G || var3 != this.J || !this.d().equals(this.X) || !this.J()) {
-         this.R();
+      class_1792 var4 = this.V$asclass_1792();
+      if (var2 != this.G || var3 != this.J || !this.d().equals(this.X) || !this.J$asboolean()) {
+         this.R$asvoid();
          this.G = var2;
          this.J = var3;
          this.TW = var4;
@@ -313,9 +313,9 @@ public final class cz {
          }
 
          this.D = Map.copyOf(var5);
-         if (var2 != null && var3 != null && this.J()) {
+         if (var2 != null && var3 != null && this.J$asboolean()) {
             this.a = this.x(var1);
-            this.z();
+            this.z$asvoid();
             this.K = true;
          }
       }
@@ -328,7 +328,7 @@ public final class cz {
       return var2 == null ? null : var2 + "|" + var1.field_1687.method_27983().method_29177() + "|" + var1.field_1724.method_5667();
    }
 
-   private void z() {
+   private void z$asvoid() {
       if (this.a != null) {
          this.s(l());
       }
@@ -362,7 +362,7 @@ public final class cz {
                   for (JsonElement var15 : var6.getAsJsonArray("backing")) {
                      JsonObject var16 = var15.getAsJsonObject();
                      var13.add(
-                        new cz.s(
+                        new cz.Type_s(
                            var16.get("slot").getAsInt(), var16.get("item").getAsString(), var16.get("amount").getAsInt(), var16.get("reserved").getAsInt()
                         )
                      );
@@ -382,7 +382,7 @@ public final class cz {
                      throw new IllegalArgumentException("Invalid or conflicting saved pile");
                   }
 
-                  this.S.put(var7, new cz.a(var7, var9, var10, var11, var13, var22));
+                  this.S.put(var7, new cz.Type_a(var7, var9, var10, var11, var13, var22));
                } catch (RuntimeException var18) {
                   var20++;
                   this.l.add(var5.deepCopy());
@@ -398,7 +398,7 @@ public final class cz {
       }
    }
 
-   private void V() {
+   private void V$asvoid() {
       if (this.a != null) {
          this.F(l());
       }
@@ -433,7 +433,7 @@ public final class cz {
                var2.add("quarantined", var4);
             }
 
-            for (cz.a var18 : this.S.values()) {
+            for (cz.Type_a var18 : this.S.values()) {
                var3.add(var18.toJson());
             }
 
@@ -448,7 +448,7 @@ public final class cz {
                   if ((Integer)var19.getValue() <= 1 || !var10.isEmpty()) {
                      ArrayList var11 = new ArrayList();
 
-                     for (cz.v var13 : var10) {
+                     for (cz.Type_v var13 : var10) {
                         class_1799 var14 = this.j.get(var13.preferredSlot);
                         if (var14 == null || var14.method_7960()) {
                            var11.clear();
@@ -456,7 +456,7 @@ public final class cz {
                         }
 
                         var11.add(
-                           new cz.s(
+                           new cz.Type_s(
                               var13.preferredSlot,
                               class_7923.field_41178.method_10221(var13.stack.method_7909()).toString(),
                               var13.stack.method_7947(),
@@ -469,7 +469,7 @@ public final class cz {
                         HashMap var20 = new HashMap();
                         this.N.getOrDefault(var8, Map.of()).forEach((var1x, var2x) -> var20.put(class_7923.field_41178.method_10221(var1x).toString(), var2x));
                         var3.add(
-                           new cz.a(
+                           new cz.Type_a(
                                  var8,
                                  this.w(class_2338.method_10092(var8)),
                                  (Integer)var19.getValue(),
@@ -502,7 +502,7 @@ public final class cz {
          this.K = false;
          byte var2 = 0;
 
-         for (cz.a var4 : new ArrayList<>(this.S.values())) {
+         for (cz.Type_a var4 : new ArrayList<>(this.S.values())) {
             class_2338 var5 = class_2338.method_10092(var4.pos);
             if (var1.field_1687.method_22340(var5)) {
                class_2818 var6 = var1.field_1687.method_8500(var5);
@@ -513,14 +513,14 @@ public final class cz {
                if (this.V(var8.method_26204().method_8389()) == var4.kind) {
                   HashMap var9 = new HashMap();
 
-                  for (cz.s var11 : var4.backing) {
+                  for (cz.Type_s var11 : var4.backing) {
                      if ((var11.slot < 0 || var11.slot >= 36) && var11.slot != 40
                         || var11.amount < 1
                         || var11.reserved < 1
                         || var11.amount > var11.reserved + 1
                         || var11.reserved > 64
                         || var9.containsKey(var11.slot)
-                        || this.W(var11.slot)) {
+                        || this.W$asboolean(var11.slot)) {
                         break;
                      }
 
@@ -540,10 +540,10 @@ public final class cz {
                         ArrayDeque var16 = new ArrayDeque();
                         iy.d();
 
-                        for (cz.s var13 : var4.backing) {
+                        for (cz.Type_s var13 : var4.backing) {
                            class_1799 var14 = (class_1799)var9.get(var13.slot);
                            this.j.put(var13.slot, var14);
-                           var16.addLast(new cz.v(var13.slot, var14.method_46651(Math.min(var13.amount, var13.reserved))));
+                           var16.addLast(new cz.Type_v(var13.slot, var14.method_46651(Math.min(var13.amount, var13.reserved))));
                         }
 
                         this.y.put(var4.pos, var16);
@@ -574,7 +574,7 @@ public final class cz {
          }
 
          if (var2 != 0) {
-            this.V();
+            this.V$asvoid();
          }
       }
    }
@@ -582,17 +582,17 @@ public final class cz {
    private cz() {
    }
 
-   public static cz T() {
+   public static cz T$ascz() {
       return h;
    }
 
-   public boolean J() {
+   public boolean J$asboolean() {
       FakeSpawnerModule var1 = FakeSpawnerModule.i();
       return var1 != null && var1.isEnabled() && var1.isRuntimeActive();
    }
 
    public boolean X(class_1799 var1) {
-      return this.J() && this.b(var1);
+      return this.J$asboolean() && this.b(var1);
    }
 
    public boolean b(class_1799 var1) {
@@ -629,9 +629,9 @@ public final class cz {
       return g(FakeSpawnerModule.i().y(this.w(class_2338.method_10092(var1)).ordinal()));
    }
 
-   public class_1792 V() {
+   public class_1792 V$asclass_1792() {
       FakeSpawnerModule var1 = FakeSpawnerModule.i();
-      return g(var1 == null ? null : var1.x());
+      return g(var1 == null ? null : var1.x$asString());
    }
 
    public static class_1792 g(String var0) {
@@ -646,12 +646,12 @@ public final class cz {
          : class_1802.field_20412;
    }
 
-   private class_2248 z() {
-      return this.V() instanceof class_1747 var1 ? var1.method_7711() : class_2246.field_10445;
+   private class_2248 z$asclass_2248() {
+      return this.V$asclass_1792() instanceof class_1747 var1 ? var1.method_7711() : class_2246.field_10445;
    }
 
    public boolean u(class_2680 var1) {
-      return this.J() && var1 != null ? this.V(var1.method_26204().method_8389()) != null || var1.method_27852(class_2246.field_10260) : false;
+      return this.J$asboolean() && var1 != null ? this.V(var1.method_26204().method_8389()) != null || var1.method_27852(class_2246.field_10260) : false;
    }
 
    public void E(class_2338 var1) {
@@ -667,7 +667,7 @@ public final class cz {
    }
 
    public class_2680 O(long var1, class_2680 var3) {
-      if (!this.T.contains(var1) || !this.m() || var3 == null || this.o.contains(var1)) {
+      if (!this.T.contains(var1) || !this.m$asboolean() || var3 == null || this.o.contains(var1)) {
          return var3;
       }
 
@@ -693,8 +693,8 @@ public final class cz {
       }
    }
 
-   public boolean m() {
-      return (!this.e.isEmpty() || !this.v.isEmpty() || !this.W.isEmpty()) && this.J() && this.G == class_310.method_1551().field_1687;
+   public boolean m$asboolean() {
+      return (!this.e.isEmpty() || !this.v.isEmpty() || !this.W.isEmpty()) && this.J$asboolean() && this.G == class_310.method_1551().field_1687;
    }
 
    private void L() {
@@ -746,14 +746,14 @@ public final class cz {
                this.O = 0;
             }
 
-            this.d.put(var3, new cz.f(var1.method_10062(), System.currentTimeMillis() + 10000L));
+            this.d.put(var3, new cz.Type_f(var1.method_10062(), System.currentTimeMillis() + 10000L));
             this.v.remove(var3);
             this.F(var1);
          }
 
          int var5 = this.e.getOrDefault(var3, 0);
          if (var2 != null && !var2.method_26215()) {
-            if (this.J()) {
+            if (this.J$asboolean()) {
                if (this.u(var2)) {
                   if (var5 <= 0 && !this.H.containsKey(var3)) {
                      return;
@@ -765,7 +765,7 @@ public final class cz {
                   }
 
                   this.i.putIfAbsent(var3, System.currentTimeMillis());
-                  cz.w var7 = this.H.remove(var3);
+                  cz.Type_w var7 = this.H.remove(var3);
                   int var8 = var7 == null ? this.e.getOrDefault(var3, 1) : Math.max(1, var7.stackCount);
                   this.e.put(var3, Math.max(1, var8));
                   this.s(
@@ -776,7 +776,7 @@ public final class cz {
                   }
 
                   if (var7 != null) {
-                     this.V();
+                     this.V$asvoid();
                   }
 
                   this.u(class_310.method_1551() == null ? null : class_310.method_1551().field_1687, var1);
@@ -823,8 +823,8 @@ public final class cz {
 
    public void Q(class_2338 var1, class_1799 var2, int var3, boolean var4) {
       this.N();
-      if (this.J() && var1 != null && this.b(var2)) {
-         cz.a var5 = this.S.remove(var1.method_10063());
+      if (this.J$asboolean() && var1 != null && this.b(var2)) {
+         cz.Type_a var5 = this.S.remove(var1.method_10063());
          if (var5 != null) {
             this.l.add(var5.toJson());
             this.C("New placement at {} archives a superseded saved pile for recovery", var1);
@@ -833,13 +833,13 @@ public final class cz {
          this.u.put(var1.method_10063(), this.V(var2.method_7909()));
          class_1799 var6 = var4 ? var2.method_7972() : class_1799.field_8037;
          int var7 = var4 ? var2.method_7947() : 1;
-         this.H.put(var1.method_10063(), new cz.w(var7, new cz.v(var3, var6), System.currentTimeMillis()));
+         this.H.put(var1.method_10063(), new cz.Type_w(var7, new cz.Type_v(var3, var6), System.currentTimeMillis()));
       }
    }
 
    public void Z(class_2338 var1, class_2680 var2) {
       this.N();
-      cz.w var3 = this.H.get(var1.method_10063());
+      cz.Type_w var3 = this.H.get(var1.method_10063());
       if (var3 != null && this.u(var2)) {
          this.v.remove(var1.method_10063());
          this.e.put(var1.method_10063(), var3.stackCount);
@@ -849,12 +849,12 @@ public final class cz {
       }
    }
 
-   public void Q() {
+   public void Q$asvoid() {
       class_310 var1 = class_310.method_1551();
-      if (this.J() && var1.field_1724 != null) {
+      if (this.J$asboolean() && var1.field_1724 != null) {
          for (Entry var3 : new ArrayList<>(this.H.entrySet())) {
             if (this.e.containsKey(var3.getKey())) {
-               cz.w var4 = (cz.w)var3.getValue();
+               cz.Type_w var4 = (cz.Type_w)var3.getValue();
                if (var4.hiddenStack != null && !var4.hiddenStack.stack.method_7960()) {
                   this.l((Long)var3.getKey(), var4.hiddenStack, true);
                }
@@ -865,16 +865,16 @@ public final class cz {
       }
    }
 
-   public void q() {
+   public void q$asvoid() {
       class_310 var1 = class_310.method_1551();
-      if (var1.method_18854() && var1.field_1724 != null && this.J() && var1.field_1687 == this.G && var1.field_1724 == this.J && !wu.e()) {
+      if (var1.method_18854() && var1.field_1724 != null && this.J$asboolean() && var1.field_1687 == this.G && var1.field_1724 == this.J && !wu.e()) {
          this.b(var1.field_1724.method_31548());
          this.P
             .entrySet()
             .removeIf(
                var1x -> {
                   class_1799 var2 = var1.field_1724.method_31548().method_5438(var1x.getKey());
-                  cz.p var3x = var1x.getValue();
+                  cz.Type_p var3x = var1x.getValue();
                   return var1.field_1724.field_6012 >= var3x.expires
                      || !var2.method_7960() && !var2.method_31574(var3x.stack.method_7909())
                      || var2.method_31574(var3x.stack.method_7909()) && var2.method_7947() >= var3x.expected;
@@ -916,7 +916,7 @@ public final class cz {
             for (Entry var10 : this.y.entrySet()) {
                ArrayDeque var11 = new ArrayDeque();
 
-               for (cz.v var13 : (Deque)var10.getValue()) {
+               for (cz.Type_v var13 : (Deque)var10.getValue()) {
                   int var14 = var13.preferredSlot == var4 ? Math.min(var8, var13.stack.method_7947()) : 0;
                   var8 -= var14;
                   if (var14 > 0) {
@@ -924,7 +924,7 @@ public final class cz {
                   }
 
                   if (var13.stack.method_7947() > var14) {
-                     var11.addLast(new cz.v(var13.preferredSlot, var13.stack.method_46651(var13.stack.method_7947() - var14)));
+                     var11.addLast(new cz.Type_v(var13.preferredSlot, var13.stack.method_46651(var13.stack.method_7947() - var14)));
                   }
                }
 
@@ -947,7 +947,7 @@ public final class cz {
 
    private boolean s(int var1, int var2) {
       class_310 var3 = class_310.method_1551();
-      int var4 = this.T();
+      int var4 = this.T$asint();
       return var4 >= 0 && var3.field_1724 != null
          ? wu.D("separate reservation surplus", wu.F(var1, var4, var2, var3.field_1724.method_31548().method_5438(var1).method_7947()), iy::V, iy::V)
          : false;
@@ -958,7 +958,7 @@ public final class cz {
    }
 
    public boolean Y(class_2338 var1) {
-      return this.J() && this.G == class_310.method_1551().field_1687 && var1 != null && this.v.contains(var1.method_10063());
+      return this.J$asboolean() && this.G == class_310.method_1551().field_1687 && var1 != null && this.v.contains(var1.method_10063());
    }
 
    public void R(class_1268 var1) {
@@ -972,7 +972,7 @@ public final class cz {
 
    public boolean H(class_1268 var1) {
       class_746 var2 = class_310.method_1551().field_1724;
-      return this.J()
+      return this.J$asboolean()
          && var2 == this.J
          && var1 == this.F
          && var2.field_6012 <= this.s
@@ -982,7 +982,7 @@ public final class cz {
 
    public void l(class_2338 var1) {
       class_310 var2 = class_310.method_1551();
-      if (this.J() && var2.field_1687 != null && var2.field_1687.method_8320(var1).method_26215()) {
+      if (this.J$asboolean() && var2.field_1687 != null && var2.field_1687.method_8320(var1).method_26215()) {
          if (this.k.put(var1.method_10063(), var2.field_1687.method_75260() + 10L) == null) {
             this.F(var1);
          }
@@ -994,25 +994,25 @@ public final class cz {
    }
 
    public class_2680 r(long var1, class_2680 var3) {
-      return this.c.contains(var1) && var3.method_26215() && this.J() && this.G == class_310.method_1551().field_1687
+      return this.c.contains(var1) && var3.method_26215() && this.J$asboolean() && this.G == class_310.method_1551().field_1687
          ? class_2246.field_10260.method_9564()
          : var3;
    }
 
    public boolean T(class_2338 var1, class_1799 var2, int var3, boolean var4) {
       this.N();
-      if (this.J()
+      if (this.J$asboolean()
          && var1 != null
          && !this.C(var1)
          && this.s(var1) > 0
          && this.b(var2)
          && this.V(var2.method_7909()) == this.w(var1)
-         && !this.W(var3)
+         && !this.W$asboolean(var3)
          && !wu.e()) {
          long var5 = var1.method_10063();
          int var7 = var4 ? var2.method_7947() : 1;
          if (var7 < var2.method_7947()) {
-            int var8 = this.T();
+            int var8 = this.T$asint();
             if (var8 < 0) {
                return false;
             }
@@ -1034,7 +1034,7 @@ public final class cz {
    }
 
    private boolean h(long var1, int var3, class_1799 var4, int var5) {
-      if (!this.l(var1, new cz.v(var3, var4.method_7972()), false)) {
+      if (!this.l(var1, new cz.Type_v(var3, var4.method_7972()), false)) {
          return false;
       }
 
@@ -1043,7 +1043,7 @@ public final class cz {
       this.i.putIfAbsent(var1, System.currentTimeMillis());
       this.H(class_310.method_1551().field_1687, class_2338.method_10092(var1));
       this.f("You just added another spawner! There are now " + var6 + " spawners in the stack.");
-      this.V();
+      this.V$asvoid();
       return true;
    }
 
@@ -1106,7 +1106,7 @@ public final class cz {
       return true;
    }
 
-   private void T() {
+   private void T$asvoid() {
       class_310 var1 = class_310.method_1551();
 
       for (Entry var3 : new ArrayList<>(this.W.entrySet())) {
@@ -1143,8 +1143,8 @@ public final class cz {
       }
 
       class_310 var2 = class_310.method_1551();
-      if (this.J() && var2 != null && var2.field_1687 != null && var2.field_1724 != null && var1 != null) {
-         if (this.u(var2.field_1687.method_8320(var1)) && this.s(var1) > this.R()) {
+      if (this.J$asboolean() && var2 != null && var2.field_1687 != null && var2.field_1724 != null && var1 != null) {
+         if (this.u(var2.field_1687.method_8320(var1)) && this.s(var1) > this.R$asint()) {
             long var3 = var1.method_10063();
             this.n.putIfAbsent(var3, 0.0F);
             this.B(var2, var1, null, 0.0);
@@ -1163,12 +1163,12 @@ public final class cz {
       }
 
       class_310 var3 = class_310.method_1551();
-      if (this.J() && var3 != null && var3.field_1687 != null && var3.field_1724 != null && var1 != null) {
+      if (this.J$asboolean() && var3 != null && var3.field_1687 != null && var3.field_1724 != null && var1 != null) {
          if (this.z(var1) && var3.field_1724.field_6012 < this.O) {
             return true;
          }
 
-         if (this.u(var3.field_1687.method_8320(var1)) && this.s(var1) > this.R()) {
+         if (this.u(var3.field_1687.method_8320(var1)) && this.s(var1) > this.R$asint()) {
             long var4 = var1.method_10063();
             int var6 = var3.field_1724.field_6012;
             if (this.Tm.getOrDefault(var4, -1) == var6) {
@@ -1183,7 +1183,7 @@ public final class cz {
             this.n.put(var4, var8);
             this.B(var3, var1, var2, var8);
             if (var8 >= 1.0F) {
-               if (this.B(var1, this.R())) {
+               if (this.B(var1, this.R$asint())) {
                   this.O = var6 + 5;
                   this.v(var1, true);
                }
@@ -1220,13 +1220,13 @@ public final class cz {
       }
 
       if (var1 != null && this.v.contains(var1.method_10063())) {
-         this.d.put(var1.method_10063(), new cz.f(var1.method_10062(), System.currentTimeMillis() + 10000L));
+         this.d.put(var1.method_10063(), new cz.Type_f(var1.method_10062(), System.currentTimeMillis() + 10000L));
       }
 
       if (var1 != null && this.s(var1) > 0) {
-         this.d.put(var1.method_10063(), new cz.f(var1.method_10062(), System.currentTimeMillis() + 10000L));
+         this.d.put(var1.method_10063(), new cz.Type_f(var1.method_10062(), System.currentTimeMillis() + 10000L));
          int var2 = this.e.getOrDefault(var1.method_10063(), 0);
-         cz.v var3 = this.W(var1.method_10063(), var2);
+         cz.Type_v var3 = this.W(var1.method_10063(), var2);
          this.Z(var1.method_10063(), var2);
          this.G(new class_1799(this.y(var1.method_10063()), 1), 1);
          iy.V();
@@ -1236,7 +1236,7 @@ public final class cz {
       }
    }
 
-   private int R() {
+   private int R$asint() {
       class_310 var1 = class_310.method_1551();
       return var1.field_1724 == null || !var1.field_1724.method_5715() && !var1.field_1690.field_1832.method_1434() ? 1 : 64;
    }
@@ -1260,10 +1260,10 @@ public final class cz {
          int var6 = Math.min(var2, var5);
          Deque var7 = this.y.get(var3);
          if (var7 != null && !var7.isEmpty()) {
-            class_1799 var8 = class_310.method_1551().field_1724.method_31548().method_5438(((cz.v)var7.getLast()).preferredSlot);
+            class_1799 var8 = class_310.method_1551().field_1724.method_31548().method_5438(((cz.Type_v)var7.getLast()).preferredSlot);
             int var9 = 0;
 
-            for (cz.v var11 : var7.reversed()) {
+            for (cz.Type_v var11 : var7.reversed()) {
                if (!class_1799.method_31577(var8, class_310.method_1551().field_1724.method_31548().method_5438(var11.preferredSlot))) {
                   break;
                }
@@ -1307,8 +1307,8 @@ public final class cz {
          }
       }
 
-      this.d.put(var1, new cz.f(var5.method_10062(), System.currentTimeMillis() + 10000L));
-      this.V();
+      this.d.put(var1, new cz.Type_f(var5.method_10062(), System.currentTimeMillis() + 10000L));
+      this.V$asvoid();
    }
 
    public boolean z(class_2338 var1) {
@@ -1317,10 +1317,10 @@ public final class cz {
       }
 
       long var2 = var1.method_10063();
-      return this.e.getOrDefault(var2, 0) > 0 && !this.o.contains(var2) && this.G == class_310.method_1551().field_1687 && this.J();
+      return this.e.getOrDefault(var2, 0) > 0 && !this.o.contains(var2) && this.G == class_310.method_1551().field_1687 && this.J$asboolean();
    }
 
-   public cz.l y(class_2338 var1, class_3414 var2, float var3, float var4) {
+   public cz.Type_l y(class_2338 var1, class_3414 var2, float var3, float var4) {
       if (var1 != null && var2 != null && this.z(var1)) {
          class_2680 var5 = ((class_1747)this.y(var1.method_10063())).method_7711().method_9564();
          if (var5 == null) {
@@ -1329,11 +1329,11 @@ public final class cz {
             class_2498 var6 = var5.method_26231();
             class_2498 var7 = class_2246.field_10260.method_9564().method_26231();
             if (H(var2, var6.method_10598())) {
-               return new cz.l(var7.method_10598(), (var7.method_10597() + 1.0F) / 2.0F, var7.method_10599() * 0.8F);
+               return new cz.Type_l(var7.method_10598(), (var7.method_10597() + 1.0F) / 2.0F, var7.method_10599() * 0.8F);
             } else if (H(var2, var6.method_10595())) {
-               return new cz.l(var7.method_10595(), (var7.method_10597() + 1.0F) / 2.0F, var7.method_10599() * 0.8F);
+               return new cz.Type_l(var7.method_10595(), (var7.method_10597() + 1.0F) / 2.0F, var7.method_10599() * 0.8F);
             } else {
-               return H(var2, var6.method_10596()) ? new cz.l(var7.method_10596(), (var7.method_10597() + 1.0F) / 8.0F, var7.method_10599() * 0.5F) : null;
+               return H(var2, var6.method_10596()) ? new cz.Type_l(var7.method_10596(), (var7.method_10597() + 1.0F) / 8.0F, var7.method_10599() * 0.5F) : null;
             }
          }
       } else {
@@ -1421,7 +1421,7 @@ public final class cz {
    }
 
    public Collection<class_2636> c(class_1937 var1) {
-      return var1 == this.G && this.J() ? this.T1.values() : List.of();
+      return var1 == this.G && this.J$asboolean() ? this.T1.values() : List.of();
    }
 
    private void i(long var1) {
@@ -1440,7 +1440,7 @@ public final class cz {
    }
 
    public Collection<class_2636> O(class_1937 var1, class_243 var2, int var3) {
-      if (var1 == this.G && this.J() && !this.A.isEmpty()) {
+      if (var1 == this.G && this.J$asboolean() && !this.A.isEmpty()) {
          ArrayList var4 = null;
          int var5 = class_3532.method_15357(var2.field_1352 - var3) >> 4;
          int var6 = class_3532.method_15357(var2.field_1352 + var3) >> 4;
@@ -1509,7 +1509,7 @@ public final class cz {
    public void a(class_2818 var1, Collection<class_2338> var2) {
       this.N();
       this.W();
-      if (this.J() && var1 != null) {
+      if (this.J$asboolean() && var1 != null) {
          int var3 = var1.method_12004().field_9181;
          int var4 = var1.method_12004().field_9180;
          int var5 = var3 << 4;
@@ -1546,11 +1546,11 @@ public final class cz {
       }
    }
 
-   public void m() {
+   public void m$asvoid() {
       long var1 = Boolean.getBoolean("blacklist.debug") ? System.nanoTime() : 0L;
       this.N();
       class_310 var3 = class_310.method_1551();
-      if (var3 != null && var3.field_1687 != null && var3.field_1724 != null && this.J()) {
+      if (var3 != null && var3.field_1687 != null && var3.field_1724 != null && this.J$asboolean()) {
          this.Q(var3);
          this.P();
 
@@ -1561,7 +1561,7 @@ public final class cz {
             }
          }
 
-         this.T();
+         this.T$asvoid();
          if (!this.d.isEmpty() || !this.n.isEmpty() || !this.v.isEmpty()) {
             for (class_1297 var6 : var3.field_1687.method_18112()) {
                if (var6 instanceof class_1542 var8) {
@@ -1574,10 +1574,10 @@ public final class cz {
          this.d.entrySet().removeIf(var0 -> var0.getValue().untilMs < System.currentTimeMillis());
          this.p.removeIf(var1x -> !(var3.field_1687.method_8469(var1x) instanceof class_1542));
          wu.d();
-         this.q();
+         this.q$asvoid();
 
          for (Entry var17 : new ArrayList<>(this.H.entrySet())) {
-            if (!this.e.containsKey(var17.getKey()) && System.currentTimeMillis() - ((cz.w)var17.getValue()).createdAtMs > 5000L) {
+            if (!this.e.containsKey(var17.getKey()) && System.currentTimeMillis() - ((cz.Type_w)var17.getValue()).createdAtMs > 5000L) {
                this.v(class_2338.method_10092((Long)var17.getKey()), null);
             }
          }
@@ -1599,7 +1599,7 @@ public final class cz {
             }
          }
 
-         if (var3 != null && var3.field_1687 != null && var3.field_1724 != null && this.J()) {
+         if (var3 != null && var3.field_1687 != null && var3.field_1724 != null && this.J$asboolean()) {
             for (class_2586 var21 : this.O(var3.field_1687, var3.field_1724.method_73189(), 32)) {
                if (var21 instanceof class_2636 var23
                   && var23.method_11016() != null
@@ -1650,7 +1650,7 @@ public final class cz {
             }
          }
       } else {
-         this.R();
+         this.R$asvoid();
       }
    }
 
@@ -1660,7 +1660,7 @@ public final class cz {
 
    public List<class_2338> F(class_2338 var1, int var2, int var3) {
       ArrayList var4 = new ArrayList();
-      if (this.J() && var1 != null && !this.e.isEmpty()) {
+      if (this.J$asboolean() && var1 != null && !this.e.isEmpty()) {
          int var5 = var1.method_10263();
          int var6 = var1.method_10264();
          int var7 = var1.method_10260();
@@ -1682,7 +1682,7 @@ public final class cz {
    }
 
    public boolean Q(class_1542 var1) {
-      if (this.J() && var1 != null && this.P(var1.method_6983()) && !jn.N(var1.method_6983())) {
+      if (this.J$asboolean() && var1 != null && this.P(var1.method_6983()) && !jn.N(var1.method_6983())) {
          long var2 = System.currentTimeMillis();
          if (this.p.contains(var1.method_5628())) {
             return true;
@@ -1701,7 +1701,7 @@ public final class cz {
 
          this.d.entrySet().removeIf(var2x -> var2x.getValue().untilMs < var2);
 
-         for (cz.f var14 : this.d.values()) {
+         for (cz.Type_f var14 : this.d.values()) {
             double var7 = var14.pos.method_10263() + 0.5 - var1.method_23317();
             double var9 = var14.pos.method_10264() + 0.5 - var1.method_23318();
             double var11 = var14.pos.method_10260() + 0.5 - var1.method_23321();
@@ -1741,19 +1741,19 @@ public final class cz {
    }
 
    public boolean G(class_1799 var1) {
-      return this.J() && var1 != null && !var1.method_7960() && !t0.V(var1) && this.j(var1) && this.R(var1) > 0L;
+      return this.J$asboolean() && var1 != null && !var1.method_7960() && !t0.V(var1) && this.j(var1) && this.R$aslong(var1) > 0L;
    }
 
    public class_2561 E(long var1) {
-      return J("~", class_124.field_1063).method_10852(o("$ ", 65280)).method_10852(J(this.s(var1), class_124.field_1068));
+      return J("~", class_124.field_1063).method_10852(o$asclass_5250("$ ", 65280)).method_10852(J(this.s(var1), class_124.field_1068));
    }
 
-   public class_2561 R(class_1799 var1) {
+   public class_2561 R$asclass_2561(class_1799 var1) {
       return this.r(this.L(var1));
    }
 
    public class_2561 u(class_1799 var1) {
-      long var2 = this.R(var1);
+      long var2 = this.R$aslong(var1);
       long var4 = Math.max(1L, (var2 + 63L) / 64L);
       return J("Contains: " + var4 + " stack(s)", class_124.field_1068);
    }
@@ -1768,14 +1768,14 @@ public final class cz {
          .method_10852(J("view contents", class_124.field_1068));
    }
 
-   public class_2561 Q() {
+   public class_2561 Q$asclass_2561() {
       return J("Left Control", class_124.field_1065).method_10852(J(": ", class_124.field_1065)).method_10852(J("lock tooltip", class_124.field_1068));
    }
 
    public List<class_2561> Y(class_1799 var1, boolean var2) {
       ArrayList var3 = new ArrayList();
       var3.add(var1.method_7964());
-      var3.add(this.R(var1));
+      var3.add(this.R$asclass_2561(var1));
       if (!var2) {
          return var3;
       } else {
@@ -1785,12 +1785,12 @@ public final class cz {
          if (var4) {
             return var3;
          } else if (var5 && var6) {
-            var3.add(this.Q());
+            var3.add(this.Q$asclass_2561());
             return var3;
          } else if (var5) {
             var3.add(this.u(var1));
             var3.add(this.M());
-            var3.add(this.Q());
+            var3.add(this.Q$asclass_2561());
             return var3;
          } else {
             var3.add(this.u(var1));
@@ -1800,9 +1800,9 @@ public final class cz {
       }
    }
 
-   public class_2561 J() {
+   public class_2561 J$asclass_2561() {
       FakeSpawnerModule var1 = FakeSpawnerModule.i();
-      String var2 = var1 != null ? var1.H() : "§dSpawner";
+      String var2 = var1 != null ? var1.H$asString() : "§dSpawner";
       return J(var2);
    }
 
@@ -1817,7 +1817,7 @@ public final class cz {
    }
 
    public List<class_2561> V(int var1, boolean var2, boolean var3) {
-      return this.v(new class_1799(this.V(), var1), var2, var3);
+      return this.v(new class_1799(this.V$asclass_1792(), var1), var2, var3);
    }
 
    public List<class_2561> v(class_1799 var1, boolean var2, boolean var3) {
@@ -1825,7 +1825,7 @@ public final class cz {
       ArrayList var5 = new ArrayList();
       var5.add(J(this.V(var1.method_7909()).g, class_124.field_1054));
       if (var2) {
-         var5.add(J("~", class_124.field_1063).method_10852(o("$ ", 65280)).method_10852(J(this.W((long)var4), class_124.field_1068)));
+         var5.add(J("~", class_124.field_1063).method_10852(o$asclass_5250("$ ", 65280)).method_10852(J(this.W(var4), class_124.field_1068)));
       }
 
       var5.add(class_2561.method_43473());
@@ -1839,7 +1839,7 @@ public final class cz {
       return var5;
    }
 
-   public boolean q() {
+   public boolean q$asboolean() {
       class_310 var1 = class_310.method_1551();
       if (var1 == null) {
          return false;
@@ -1853,7 +1853,7 @@ public final class cz {
 
    public boolean p() {
       FakeSpawnerModule var1 = FakeSpawnerModule.i();
-      return var1 != null && var1.x();
+      return var1 != null && var1.x$asboolean();
    }
 
    public void n() {
@@ -1863,14 +1863,14 @@ public final class cz {
    public void S(class_2338 var1) {
       this.N();
       class_310 var2 = class_310.method_1551();
-      if (this.J() && var2 != null && var2.field_1687 != null && var2.field_1724 != null) {
+      if (this.J$asboolean() && var2 != null && var2.field_1687 != null && var2.field_1724 != null) {
          this.Z = var1 == null ? null : var1.method_10062();
          long var3 = this.o(var1);
          int var5 = this.p(var1);
          qh var6 = this.w(var1);
-         cz.c var7 = this.I(var3, var5, var6);
+         cz.Type_c var7 = this.I(var3, var5, var6);
          Map var8 = var1 == null ? Map.of() : this.N.getOrDefault(var1.method_10063(), Map.of());
-         var7 = new cz.c(
+         var7 = new cz.Type_c(
             Math.max(0, var7.V - var8.getOrDefault(var6.E, 0) - iv.I(var6.E)),
             Math.max(0, var7.f - var8.getOrDefault(var6.S, 0) - iv.I(var6.S)),
             var7.g,
@@ -1889,7 +1889,7 @@ public final class cz {
                List.of(J("Click to sell all loot", class_124.field_1080).method_27692(class_124.field_1056))
             )
          );
-         var10.method_5447(49, M(var6.u(), o(var5 + " " + var6.g.toLowerCase(Locale.ROOT) + " spawner" + (var5 == 1 ? "" : "s"), 64648), this.x(var7, var6)));
+         var10.method_5447(49, M(var6.u(), o$asclass_2561(var5 + " " + var6.g.toLowerCase(Locale.ROOT) + " spawner" + (var5 == 1 ? "" : "s"), 64648), this.x(var7, var6)));
          var10.method_5447(
             50,
             M(
@@ -1910,7 +1910,7 @@ public final class cz {
    }
 
    public long L(class_1799 var1) {
-      if (!this.J() || var1.method_7960() || t0.V(var1)) {
+      if (!this.J$asboolean() || var1.method_7960() || t0.V(var1)) {
          return 0L;
       }
 
@@ -1929,7 +1929,7 @@ public final class cz {
    public class_2561 r(long var1) {
       double var3 = var1 >= 1000000000L ? 1.0E9 : (var1 >= 1000000L ? 1000000.0 : (var1 >= 1000L ? 1000.0 : 1.0));
       String var5 = var3 == 1.0E9 ? "B" : (var3 == 1000000.0 ? "M" : (var3 == 1000.0 ? "K" : ""));
-      return J("~", class_124.field_1063).method_10852(o("$ ", 65280)).method_10852(J(H(var1 / var3, var3 == 1.0 ? 0 : 1) + var5, class_124.field_1068));
+      return J("~", class_124.field_1063).method_10852(o$asclass_5250("$ ", 65280)).method_10852(J(H(var1 / var3, var3 == 1.0 ? 0 : 1) + var5, class_124.field_1068));
    }
 
    public long k(int var1) {
@@ -1989,7 +1989,7 @@ public final class cz {
       }
    }
 
-   public int q() {
+   public int q$asint() {
       return this.O(class_1802.field_8606);
    }
 
@@ -2012,7 +2012,7 @@ public final class cz {
 
    private int O(class_1792 var1) {
       class_310 var2 = class_310.method_1551();
-      if (this.J() && var2.field_1724 != null) {
+      if (this.J$asboolean() && var2.field_1724 != null) {
          int var3 = -1;
          int var4 = 0;
 
@@ -2056,7 +2056,7 @@ public final class cz {
    }
 
    public class_2680 Z(class_1937 var1, class_2338 var2, class_2680 var3) {
-      if (this.J() && var1 == this.G && this.e.getOrDefault(var2.method_10063(), 0) > 0 && var1 instanceof class_638 var4) {
+      if (this.J$asboolean() && var1 == this.G && this.e.getOrDefault(var2.method_10063(), 0) > 0 && var1 instanceof class_638 var4) {
          if (var1.method_31606(var2)) {
             return class_2246.field_10124.method_9564();
          }
@@ -2071,7 +2071,7 @@ public final class cz {
 
    public void u(Runnable var1) {
       class_310 var2 = class_310.method_1551();
-      if (this.J() && var2.field_1724 != null && var2.method_18854()) {
+      if (this.J$asboolean() && var2.field_1724 != null && var2.method_18854()) {
          try {
             this.r(var2.field_1724.method_31548(), var1);
          } finally {
@@ -2098,10 +2098,10 @@ public final class cz {
          for (Deque var5 : this.y.values()) {
             ArrayDeque var6 = new ArrayDeque();
 
-            for (cz.v var8 : var5) {
+            for (cz.Type_v var8 : var5) {
                var6.addLast(
                   var8.preferredSlot == var1 && var8.stack.method_31574(var2.method_7909())
-                     ? new cz.v(var1, var2.method_46651(var8.stack.method_7947()))
+                     ? new cz.Type_v(var1, var2.method_46651(var8.stack.method_7947()))
                      : var8
                );
             }
@@ -2113,11 +2113,11 @@ public final class cz {
    }
 
    public boolean H(class_1799 var1) {
-      return this.J() && !var1.method_7960() && this.j.values().stream().anyMatch(var1x -> class_1799.method_31577(var1, var1x));
+      return this.J$asboolean() && !var1.method_7960() && this.j.values().stream().anyMatch(var1x -> class_1799.method_31577(var1, var1x));
    }
 
    public boolean J(int var1, int var2, int var3, class_1713 var4) {
-      if (!this.J() || wu.C()) {
+      if (!this.J$asboolean() || wu.C()) {
          return true;
       }
 
@@ -2130,7 +2130,7 @@ public final class cz {
    }
 
    public boolean n(class_1703 var1, int var2, int var3, class_1713 var4) {
-      if (!this.J() || wu.C()) {
+      if (!this.J$asboolean() || wu.C()) {
          return true;
       }
 
@@ -2149,12 +2149,12 @@ public final class cz {
 
       if (var2 >= 0 && var2 < var1.field_7761.size()) {
          class_1735 var6 = var1.method_7611(var2);
-         if (var6.field_7871 == var5.method_31548() && (this.W(var6.method_34266()) || iv.m(var6.method_34266()) || this.V(var6.method_34266()))) {
+         if (var6.field_7871 == var5.method_31548() && (this.W$asboolean(var6.method_34266()) || iv.m(var6.method_34266()) || this.V(var6.method_34266()))) {
             return false;
          }
       }
 
-      return var4 != class_1713.field_7791 || !this.W(var3) && !iv.m(var3) && !this.V(var3)
+      return var4 != class_1713.field_7791 || !this.W$asboolean(var3) && !iv.m(var3) && !this.V(var3)
          ? var4 != class_1713.field_7793 || !this.H(var1.method_34255())
          : false;
    }
@@ -2174,7 +2174,7 @@ public final class cz {
          && var3.field_1761 != null
          && var1 >= 9
          && var1 < 36
-         && !this.W(var1)
+         && !this.W$asboolean(var1)
          && var3.field_1724.field_7498.method_34255().method_7960()
          && var3.field_1724.field_7512 == var3.field_1724.field_7498) {
          if (this.f(var3.field_1724.method_31548().method_5438(var1))) {
@@ -2189,8 +2189,8 @@ public final class cz {
             for (Deque var6 : this.y.values()) {
                ArrayDeque var7 = new ArrayDeque();
 
-               for (cz.v var9 : var6) {
-                  var7.addLast(var9.preferredSlot == var2 ? new cz.v(var1, var9.stack) : var9);
+               for (cz.Type_v var9 : var6) {
+                  var7.addLast(var9.preferredSlot == var2 ? new cz.Type_v(var1, var9.stack) : var9);
                }
 
                var6.clear();
@@ -2206,17 +2206,17 @@ public final class cz {
       }
    }
 
-   public boolean W(int var1) {
-      return this.J() && this.j.containsKey(var1) && !this.j.get(var1).method_7960();
+   public boolean W$asboolean(int var1) {
+      return this.J$asboolean() && this.j.containsKey(var1) && !this.j.get(var1).method_7960();
    }
 
    public int m(int var1, class_1799 var2) {
       class_1799 var3 = this.j.get(var1);
-      return this.J() && var3 != null && var2.method_31574(var3.method_7909()) ? Math.max(0, var2.method_7947() - var3.method_7947()) : 0;
+      return this.J$asboolean() && var3 != null && var2.method_31574(var3.method_7909()) ? Math.max(0, var2.method_7947() - var3.method_7947()) : 0;
    }
 
    public class_1799 T(int var1, class_1799 var2) {
-      if (!this.W(var1)) {
+      if (!this.W$asboolean(var1)) {
          return var2;
       }
 
@@ -2224,11 +2224,11 @@ public final class cz {
       return var3 == 0 ? class_1799.field_8037 : jn.Q(var2.method_46651(var3));
    }
 
-   public boolean R(class_1703 var1, List<wu.l> var2) {
+   public boolean R(class_1703 var1, List<wu.Type_l> var2) {
       class_310 var3 = class_310.method_1551();
       if (var3.field_1724 != null && var1 == var3.field_1724.field_7498 && var3.field_1724.method_56992() && var3.field_1724.field_7512 instanceof class_483) {
          this.u(() -> {
-            for (wu.l var4 : var2) {
+            for (wu.Type_l var4 : var2) {
                var1.method_7593(var4.slot(), var4.button(), var4.type(), var3.field_1724);
             }
 
@@ -2249,10 +2249,10 @@ public final class cz {
          if (var7 != 0 && var1.method_34255().method_7960()) {
             int var8 = var3 == 0 ? var7 : (var7 + 1) / 2;
             ArrayList var9 = new ArrayList();
-            var9.add(new wu.l(var2.field_7874, 0, class_1713.field_7790));
+            var9.add(new wu.Type_l(var2.field_7874, 0, class_1713.field_7790));
 
             for (int var10 = 0; var10 < var6.method_7947() - var8; var10++) {
-               var9.add(new wu.l(var2.field_7874, 1, class_1713.field_7790));
+               var9.add(new wu.Type_l(var2.field_7874, 1, class_1713.field_7790));
             }
 
             int var11 = var6.method_7947() - var7;
@@ -2271,11 +2271,11 @@ public final class cz {
       }
    }
 
-   private int T() {
+   private int T$asint() {
       class_1661 var1 = class_310.method_1551().field_1724.method_31548();
 
       for (int var2 = 0; var2 < 36; var2++) {
-         if (!this.W(var2) && !this.V(var2) && var1.method_5438(var2).method_7960()) {
+         if (!this.W$asboolean(var2) && !this.V(var2) && var1.method_5438(var2).method_7960()) {
             return var2;
          }
       }
@@ -2283,7 +2283,7 @@ public final class cz {
       return -1;
    }
 
-   public int W(int var1) {
+   public int W$asint(int var1) {
       return this.m(class_1802.field_8606, var1);
    }
 
@@ -2325,7 +2325,7 @@ public final class cz {
    }
 
    public void W(class_2561 var1, class_1703 var2) {
-      if (this.J() && this.g(var1, var2)) {
+      if (this.J$asboolean() && this.g(var1, var2)) {
          long var3 = 0L;
 
          for (int var5 = 0; var5 < Math.max(0, var2.field_7761.size() - 36); var5++) {
@@ -2347,16 +2347,16 @@ public final class cz {
       return var1 == null ? Math.max(1, FakeSpawnerModule.i().B()) : Math.max(1, this.e.getOrDefault(var1.method_10063(), 1));
    }
 
-   private cz.c h(long var1, int var3) {
+   private cz.Type_c h(long var1, int var3) {
       return this.I(var1, var3, qh.x);
    }
 
-   private cz.c I(long var1, int var3, qh var4) {
+   private cz.Type_c I(long var1, int var3, qh var4) {
       double var5 = this.B(var3);
       double var7 = var4.S == class_1802.field_8162 ? 0.0 : Math.max(0.15, var5 * 0.33);
       long var9 = Math.max(0L, System.currentTimeMillis() - var1);
       long var11 = var9 / 60000L;
-      return new cz.c(Math.max(0, (int)(var11 * var5)), Math.max(0, (int)(var11 * var7)), var5, var7);
+      return new cz.Type_c(Math.max(0, (int)(var11 * var5)), Math.max(0, (int)(var11 * var7)), var5, var7);
    }
 
    private double B(int var1) {
@@ -2380,23 +2380,23 @@ public final class cz {
       return var1;
    }
 
-   private List<class_2561> x(cz.c var1, qh var2) {
+   private List<class_2561> x(cz.Type_c var1, qh var2) {
       int var3 = var1 == null ? 0 : Math.max(0, var1.f);
       int var4 = var1 == null ? 0 : Math.max(0, var1.V);
       if (var3 <= 0 && var4 <= 0) {
-         return List.of(o("(0% filled)", 64648));
+         return List.of(o$asclass_5250("(0% filled)", 64648));
       }
 
       ArrayList var5 = new ArrayList();
       if (var3 > 0) {
-         var5.add(o(var3 + " ", 64648).method_10852(var2.S.method_7864(new class_1799(var2.S)).method_27661().method_27692(class_124.field_1068)));
+         var5.add(o$asclass_5250(var3 + " ", 64648).method_10852(var2.S.method_7864(new class_1799(var2.S)).method_27661().method_27692(class_124.field_1068)));
       }
 
       if (var4 > 0) {
-         var5.add(o(var4 + " ", 64648).method_10852(var2.E.method_7864(new class_1799(var2.E)).method_27661().method_27692(class_124.field_1068)));
+         var5.add(o$asclass_5250(var4 + " ", 64648).method_10852(var2.E.method_7864(new class_1799(var2.E)).method_27661().method_27692(class_124.field_1068)));
       }
 
-      var5.add(o("(0% filled)", 64648));
+      var5.add(o$asclass_5250("(0% filled)", 64648));
       return var5;
    }
 
@@ -2411,7 +2411,7 @@ public final class cz {
             LinkedHashMap var6 = new LinkedHashMap();
             int var7 = var3;
 
-            for (cz.v var9 : var5.reversed()) {
+            for (cz.Type_v var9 : var5.reversed()) {
                class_1799 var10 = var4.field_1724.method_31548().method_5438(var9.preferredSlot);
                if (!var10.method_31574(var9.stack.method_7909()) || var10.method_7947() < var9.stack.method_7947()) {
                   return false;
@@ -2439,7 +2439,7 @@ public final class cz {
             }
 
             if (var14 < 0) {
-               var14 = this.T();
+               var14 = this.T$asint();
             }
 
             if (var14 < 0) {
@@ -2482,7 +2482,7 @@ public final class cz {
                   this.v(class_2338.method_10092(var1), true);
                   iy.V();
                   this.C("Mining return predicted pile={} physical={} amount={} worldPending={}", var1, var19, var13, var21);
-               }, () -> this.q());
+               }, () -> this.q$asvoid());
                return false;
             }
          } else {
@@ -2500,9 +2500,9 @@ public final class cz {
          int var4 = -1;
 
          for (int var5 = 0; var5 < 36; var5++) {
-            if (!this.W(var5)) {
+            if (!this.W$asboolean(var5)) {
                class_1799 var6 = var3.method_5438(var5);
-               cz.p var7 = this.P.get(var5);
+               cz.Type_p var7 = this.P.get(var5);
                if (var7 != null && class_1799.method_31577(var7.stack, var1) && var7.expected + var2 <= var1.method_7914()) {
                   var4 = var5;
                   break;
@@ -2516,7 +2516,7 @@ public final class cz {
          }
 
          if (var4 < 0) {
-            var4 = this.T();
+            var4 = this.T$asint();
          }
 
          if (var4 >= 0) {
@@ -2531,10 +2531,10 @@ public final class cz {
 
    private void n(int var1, class_1799 var2, int var3, int var4) {
       if (var4 > 0) {
-         cz.p var5 = this.P.get(var1);
+         cz.Type_p var5 = this.P.get(var1);
          int var6 = class_310.method_1551().field_1724.method_31548().method_5438(var1).method_7947();
          int var7 = var5 != null && class_1799.method_31577(var5.stack, var2) ? Math.max(var5.expected + var3, var6) : var6;
-         this.P.put(var1, new cz.p(var2.method_46651(1), var7 + var4, class_310.method_1551().field_1724.field_6012 + 100));
+         this.P.put(var1, new cz.Type_p(var2.method_46651(1), var7 + var4, class_310.method_1551().field_1724.field_6012 + 100));
          iy.d();
       }
    }
@@ -2544,11 +2544,11 @@ public final class cz {
    }
 
    public class_1799 x(int var1, class_1799 var2) {
-      cz.p var3 = this.P.get(var1);
+      cz.Type_p var3 = this.P.get(var1);
       return var3 != null && var2.method_7960() ? jn.Q(var3.stack.method_46651(var3.expected)) : var2;
    }
 
-   private cz.v W(long var1, int var3) {
+   private cz.Type_v W(long var1, int var3) {
       Deque var4 = this.y.get(var1);
       if (var4 != null && !var4.isEmpty() && var3 > 0) {
          int var5 = var3;
@@ -2556,7 +2556,7 @@ public final class cz {
          class_1799 var7 = class_1799.field_8037;
 
          while (var5 > 0 && !var4.isEmpty()) {
-            cz.v var8 = (cz.v)var4.removeLast();
+            cz.Type_v var8 = (cz.Type_v)var4.removeLast();
             if (var8 != null && var8.stack != null && !var8.stack.method_7960()) {
                if (var6 < 0) {
                   var6 = var8.preferredSlot;
@@ -2579,7 +2579,7 @@ public final class cz {
                var5 -= var9;
                int var11 = var8.stack.method_7947() - var9;
                if (var11 > 0) {
-                  var4.addLast(new cz.v(var8.preferredSlot, var8.stack.method_46651(var11)));
+                  var4.addLast(new cz.Type_v(var8.preferredSlot, var8.stack.method_46651(var11)));
                }
             }
          }
@@ -2588,13 +2588,13 @@ public final class cz {
             this.y.remove(var1);
          }
 
-         return var7.method_7960() ? null : new cz.v(var6, var7.method_46651(var3));
+         return var7.method_7960() ? null : new cz.Type_v(var6, var7.method_46651(var3));
       } else {
          return null;
       }
    }
 
-   private boolean l(long var1, cz.v var3, boolean var4) {
+   private boolean l(long var1, cz.Type_v var3, boolean var4) {
       if (var3 != null && !var3.stack.method_7960()) {
          class_310 var5 = class_310.method_1551();
          if (var5.field_1724 == null) {
@@ -2610,7 +2610,7 @@ public final class cz {
                return true;
             } else if (var7.method_31574(var3.stack.method_7909()) && var7.method_7947() >= var9) {
                this.j.put(var6, var7.method_46651(var9));
-               this.y.computeIfAbsent(var1, var0 -> new ArrayDeque<>()).addFirst(new cz.v(var6, var7.method_46651(var9)));
+               this.y.computeIfAbsent(var1, var0 -> new ArrayDeque<>()).addFirst(new cz.Type_v(var6, var7.method_46651(var9)));
                iy.V();
                q8.v(
                   "FakeSpawner",
@@ -2704,8 +2704,8 @@ public final class cz {
    private void f(String var1) {
       class_310 var2 = class_310.method_1551();
       if (var2 != null && var2.field_1724 != null && var1 != null && !var1.isBlank()) {
-         b1.q(o(var1, 16711680), false);
-         b1.q(o(var1, 16711680), true);
+         b1.q(o$asclass_5250(var1, 16711680), false);
+         b1.q(o$asclass_5250(var1, 16711680), true);
       }
    }
 
@@ -2743,11 +2743,11 @@ public final class cz {
       return class_2561.method_43470(var0).method_10862(class_2583.field_24360.method_27706(var1).method_10978(false));
    }
 
-   private static class_2561 o(String var0, int var1) {
-      return o(p(var0), var1);
+   private static class_2561 o$asclass_2561(String var0, int var1) {
+      return o$asclass_5250(p(var0), var1);
    }
 
-   private static class_5250 o(String var0, int var1) {
+   private static class_5250 o$asclass_5250(String var0, int var1) {
       return class_2561.method_43470(var0).method_10862(class_2583.field_24360.method_27703(class_5251.method_27717(var1)).method_10978(false));
    }
 
@@ -2870,7 +2870,7 @@ public final class cz {
       return var1 != null && !var1.method_7960() ? var1.method_7909() instanceof class_1747 var2 && var2.method_7711() instanceof class_2480 : false;
    }
 
-   private long R(class_1799 var1) {
+   private long R$aslong(class_1799 var1) {
       if (var1 != null && !var1.method_7960()) {
          long var2 = 0L;
          class_9288 var4 = (class_9288)var1.method_58694(class_9334.field_49622);
@@ -2903,7 +2903,7 @@ public final class cz {
       return var2 != null && var2.method_22683() != null ? s2.G(var2.method_22683(), var1) : false;
    }
 
-   private record a(long pos, qh kind, int count, long placedAt, List<cz.s> backing, Map<String, Integer> purchased) {
+   private record Type_a(long pos, qh kind, int count, long placedAt, List<cz.Type_s> backing, Map<String, Integer> purchased) {
       JsonObject toJson() {
          JsonObject var1 = new JsonObject();
          var1.addProperty("pos", this.pos);
@@ -2912,7 +2912,7 @@ public final class cz {
          var1.addProperty("placedAt", this.placedAt);
          JsonArray var2 = new JsonArray();
 
-         for (cz.s var4 : this.backing) {
+         for (cz.Type_s var4 : this.backing) {
             JsonObject var5 = new JsonObject();
             var5.addProperty("slot", var4.slot);
             var5.addProperty("item", var4.item);
@@ -2929,13 +2929,13 @@ public final class cz {
       }
    }
 
-   public static final class c {
+   public static final class Type_c {
       public final int V;
       public final int f;
       public final double g;
       public final double m;
 
-      public c(int var1, int var2, double var3, double var5) {
+      public Type_c(int var1, int var2, double var3, double var5) {
          this.V = Math.max(0, var1);
          this.f = Math.max(0, var2);
          this.g = Math.max(0.0, var3);
@@ -2943,21 +2943,21 @@ public final class cz {
       }
    }
 
-   private record f(class_2338 pos, long untilMs) {
+   private record Type_f(class_2338 pos, long untilMs) {
    }
 
-   public record l(class_3414 event, float volume, float pitch) {
+   public record Type_l(class_3414 event, float volume, float pitch) {
    }
 
-   private record p(class_1799 stack, int expected, int expires) {
+   private record Type_p(class_1799 stack, int expected, int expires) {
    }
 
-   private record s(int slot, String item, int amount, int reserved) {
+   private record Type_s(int slot, String item, int amount, int reserved) {
    }
 
-   private record v(int preferredSlot, class_1799 stack) {
+   private record Type_v(int preferredSlot, class_1799 stack) {
    }
 
-   private record w(int stackCount, cz.v hiddenStack, long createdAtMs) {
+   private record Type_w(int stackCount, cz.Type_v hiddenStack, long createdAtMs) {
    }
 }

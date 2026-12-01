@@ -114,10 +114,10 @@ public final class fl {
 
          if (var0 instanceof AutoCrystalModule var12) {
             var1.add(new fl.u("Actions", var12.s()));
-            var1.add(new fl.u("Obsidian bases", var12.r()));
+            var1.add(new fl.u("Obsidian bases", var12.r$asList()));
             var1.add(new fl.u("Targets", var12.f()));
-            var1.add(new fl.u("Aim", var12.b()));
-            var1.add(new fl.u("Damage and pauses", var12.m()));
+            var1.add(new fl.u("Aim", var12.b$asList()));
+            var1.add(new fl.u("Damage and pauses", var12.m$asList()));
          }
 
          if (var0 instanceof AutoAnchorModule var13) {
@@ -136,11 +136,11 @@ public final class fl {
 
          if (var0 instanceof AutoPearlCatchModule var15) {
             var1.add(new fl.u("Catch", var15.t()));
-            var1.add(new fl.u("Aim", var15.x()));
+            var1.add(new fl.u("Aim", var15.x$asList()));
          }
 
          if (var0 instanceof PerformanceModule var16) {
-            var1.add(new fl.u("Render quality", var16.m()));
+            var1.add(new fl.u("Render quality", var16.m$asList()));
             var1.add(new fl.u("Chunks and frame rate", var16.Z()));
             var1.add(new fl.u("Aggressive", var16.O()));
          }
@@ -151,12 +151,12 @@ public final class fl {
 
          if (var0 instanceof AuraModule var18) {
             var1.add(new fl.u("Rotation", var18.t()));
-            var1.add(new fl.u("Attack", var18.x()));
-            var1.add(new fl.u("Targets", var18.M(), true));
+            var1.add(new fl.u("Attack", var18.x$asList()));
+            var1.add(new fl.u("Targets", var18.M$asList(), true));
             var1.add(new fl.u("Selection", var18.u()));
-            var1.add(new fl.u("Utils", var18.m(), true));
-            var1.add(new fl.u("No Attack When", var18.n(), true));
-            var1.add(new fl.u("Indicators", var18.y()));
+            var1.add(new fl.u("Utils", var18.m$asList(), true));
+            var1.add(new fl.u("No Attack When", var18.n$asList(), true));
+            var1.add(new fl.u("Indicators", var18.y$asList()));
          }
 
          if (var0 instanceof HitSoundsModule var19) {
@@ -174,7 +174,7 @@ public final class fl {
          if (var0 instanceof KillFXModule var21) {
             var1.add(new fl.u("Finisher", var21.t()));
             var1.add(new fl.u("Feedback", var21.H()));
-            var1.add(fl.u.advanced("Distance", var21.x()));
+            var1.add(fl.u.advanced("Distance", var21.x$asList()));
          }
 
          if (var0 instanceof CustomSkyModule var22) {
@@ -254,13 +254,13 @@ public final class fl {
          if (var0 instanceof SelfVisualsModule var34) {
             var1.add(new fl.u("Body effect", var34.I()));
             var1.add(new fl.u("Appearance", var34.i()));
-            var1.add(new fl.u("Motion", var34.N()));
+            var1.add(new fl.u("Motion", var34.N$asList()));
             var1.add(fl.u.advanced("Refraction", var34.h()));
          }
 
          if (var0 instanceof JumpFXModule var35) {
             var1.add(new fl.u("Jump effect", var35.l()));
-            var1.add(new fl.u("Shape and timing", var35.i()));
+            var1.add(new fl.u("Shape and timing", var35.i$asList()));
             var1.add(new fl.u("Appearance", var35.d()));
          }
 
@@ -305,12 +305,12 @@ public final class fl {
          if (var0 instanceof GUIAnimationModule var43) {
             var1.add(new fl.u("Interface", var43.a(), true));
             var1.add(new fl.u("Camera", var43.p(), true));
-            var1.add(new fl.u("World and timing", var43.H()));
+            var1.add(new fl.u("World and timing", var43.H$asList()));
          }
 
          if (var0 instanceof ChamsModule var44) {
             var1.add(new fl.u("Entities", var44.F(), true));
-            var1.add(new fl.u("Colors", var44.d()));
+            var1.add(new fl.u("Colors", var44.d$asList()));
             var1.add(new fl.u("Outline and fill", var44.h.c()));
             var1.add(new fl.u("Glow", var44.h.k()));
             var1.add(new fl.u("Gradient motion", var44.h.m()));
@@ -354,7 +354,7 @@ public final class fl {
 
          if (var0 instanceof XRayModule var50) {
             var1.add(new fl.u("Ore view", var50.j()));
-            var1.add(new fl.u("Show", var50.E(), true));
+            var1.add(new fl.u("Show", var50.E$asList(), true));
             var1.add(new fl.u("Markers", var50.g()));
             var1.add(fl.u.advanced("Marker limit", var50.G()));
          }
@@ -368,7 +368,7 @@ public final class fl {
          if (var0 instanceof PetsModule var52) {
             var1.add(new fl.u("Companion", var52.k()));
             var1.add(new fl.u("Follow", var52.G()));
-            var1.add(new fl.u("Finish", var52.D()));
+            var1.add(new fl.u("Finish", var52.D$asList()));
             var1.add(new fl.u("Glow", var52.q()));
          }
 
@@ -448,9 +448,9 @@ public final class fl {
          }
 
          if (var0 instanceof OrderDropperModule var66) {
-            var1.add(new fl.u("Orders", var66.j()));
-            var1.add(new fl.u("Shulkers", var66.E()));
-            var1.add(new fl.u("Timing and safety", var66.v()));
+            var1.add(new fl.u("Orders", var66.j$asList()));
+            var1.add(new fl.u("Shulkers", var66.E$asList()));
+            var1.add(new fl.u("Timing and safety", var66.v$asList()));
          }
 
          if (var0 instanceof LightDebugModule var67) {
@@ -459,7 +459,7 @@ public final class fl {
          }
 
          if (var0 instanceof HolesESPModule var68) {
-            var1.add(new fl.u("Passage colors", var68.i()));
+            var1.add(new fl.u("Passage colors", var68.i$asList()));
             var1.add(new fl.u("Rendering", var68.e()));
          }
 
@@ -474,7 +474,7 @@ public final class fl {
             return List.of(new fl.u("Widgets", var79.l(), true), new fl.u("Panels", var79.U()));
          } else {
             if (var0 instanceof AnimationsModule var70) {
-               var1.add(new fl.u("Swing", var70.O()));
+               var1.add(new fl.u("Swing", var70.O$asList()));
                var1.add(fl.u.advanced("Fine tuning", var70.T()));
             }
 
@@ -492,8 +492,8 @@ public final class fl {
 
             if (var0 instanceof FakeSpawnerModule var73) {
                var1.add(new fl.u("Backing blocks", var73.W()));
-               var1.add(new fl.u("Appearance", var73.H()));
-               var1.add(new fl.u("Loot worth", var73.p()));
+               var1.add(new fl.u("Appearance", var73.H$asList()));
+               var1.add(new fl.u("Loot worth", var73.p$asList()));
             }
 
             if (var0 instanceof com.blacklistclient.module.g var74) {
@@ -538,7 +538,10 @@ public final class fl {
 
    private static List<fl.u> q(CustomSkyModule var0) {
       return List.of(
-         new fl.u("Appearance", var0.h()), new fl.u("Motion", var0.s()), new fl.u("Atmosphere", var0.y()), fl.u.advanced("Detail and placement", var0.C())
+         new fl.u("Appearance", var0.h$asList()),
+         new fl.u("Motion", var0.s()),
+         new fl.u("Atmosphere", var0.y$asList()),
+         fl.u.advanced("Detail and placement", var0.C())
       );
    }
 

@@ -49,7 +49,7 @@ public final class GUIAnimationModule extends Module {
    });
    private final qb F = new qb(0.0);
    private final qb o = new qb(0.0);
-   private final Map<class_1735, GUIAnimationModule.v> B = new WeakHashMap<>();
+   private final Map<class_1735, GUIAnimationModule.Type_v> B = new WeakHashMap<>();
    private Object d;
    private float V = Float.NaN;
    private long x;
@@ -77,7 +77,7 @@ public final class GUIAnimationModule extends Module {
       return List.of(this.r, this.S);
    }
 
-   public List<lb<?>> H() {
+   public List<lb<?>> H$asList() {
       return List.of(this.w, this.e, this.J);
    }
 
@@ -85,7 +85,7 @@ public final class GUIAnimationModule extends Module {
       return !this.isEnabled() ? false : this.isRuntimeActive() && this.Q.getValue();
    }
 
-   public boolean L() {
+   public boolean L$asboolean() {
       return !this.isEnabled() ? false : this.isRuntimeActive() && this.n.getValue();
    }
 
@@ -103,10 +103,10 @@ public final class GUIAnimationModule extends Module {
       }
 
       SmoothCameraModule var1 = SmoothCameraModule.L();
-      return this.isRuntimeActive() && this.S.getValue() && wp.o() == wp.z.D && (var1 == null || !var1.isRuntimeActive());
+      return this.isRuntimeActive() && this.S.getValue() && wp.o$aswp_z() == wp.z.D && (var1 == null || !var1.isRuntimeActive());
    }
 
-   public float L() {
+   public float L$asfloat() {
       if (this.isRuntimeActive() && this.v.getValue()) {
          boolean var1 = getMc().field_1690.field_1907.method_1434();
          return (float)Math.clamp(this.F.a(var1 ? 1.0 : 0.0, var1 ? 240 : 190), 0.0, 1.0);
@@ -119,7 +119,7 @@ public final class GUIAnimationModule extends Module {
       return !this.isEnabled() ? false : this.isRuntimeActive() && this.v.getValue();
    }
 
-   public long H() {
+   public long H$aslong() {
       return Math.round(this.J.getValue() * 100.0);
    }
 
@@ -129,7 +129,7 @@ public final class GUIAnimationModule extends Module {
             return 1.0F;
          }
 
-         double var3 = Math.clamp((System.nanoTime() - var1) / (this.H() * 1000000.0), 0.0, 1.0);
+         double var3 = Math.clamp((System.nanoTime() - var1) / (this.H$aslong() * 1000000.0), 0.0, 1.0);
          return (float)(0.86 + 0.14 * qb.y.y.f(var3));
       } else {
          return 1.0F;
@@ -143,11 +143,11 @@ public final class GUIAnimationModule extends Module {
    public float R(class_1735 var1, boolean var2) {
       if (this.isEnabled()) {
          long var3 = System.nanoTime();
-         GUIAnimationModule.v var5 = this.B.get(var1);
+         GUIAnimationModule.Type_v var5 = this.B.get(var1);
          float var6 = var5 == null ? 1.0F : var5.scale;
          double var7 = var5 == null ? 0.0 : Math.clamp((var3 - var5.time) * 1.0E-9, 0.0, 0.1);
          float var9 = (float)(var6 + ((var2 ? 1.12 : 1.0) - var6) * (1.0 - Math.exp(-(var2 ? 6.5 : 5.0) * var7)));
-         this.B.put(var1, new GUIAnimationModule.v(var9, var3));
+         this.B.put(var1, new GUIAnimationModule.Type_v(var9, var3));
          return var9;
       } else {
          return 1.0F;
@@ -185,7 +185,7 @@ public final class GUIAnimationModule extends Module {
 
    public float e(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && this.r.getValue() && wp.o() == wp.z.D) {
+         if (this.isRuntimeActive() && this.r.getValue() && wp.o$aswp_z() == wp.z.D) {
             long var2 = System.nanoTime();
             if (Float.isNaN(this.V)) {
                this.V = var1;
@@ -220,6 +220,6 @@ public final class GUIAnimationModule extends Module {
       this.x = 0L;
    }
 
-   private record v(float scale, long time) {
+   private record Type_v(float scale, long time) {
    }
 }

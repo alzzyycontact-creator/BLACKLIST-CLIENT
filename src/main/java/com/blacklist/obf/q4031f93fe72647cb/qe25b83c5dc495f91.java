@@ -36,7 +36,7 @@ public class qe25b83c5dc495f91 {
       var2.field_3913.field_54155 = MaceModule.p(var2, var2.field_3913.field_54155);
       var2.field_3913.field_54155 = ff.j(var2, var2.field_3913.field_54155);
       var2.field_3913.field_54155 = ScaffoldModule.F(var2, var2.field_3913.field_54155);
-      if (MaceModule.O() || AuraModule.N()) {
+      if (MaceModule.O$asboolean() || AuraModule.N()) {
          var2.field_3913.field_54155 = bn.I(var2.field_3913.field_54155);
       }
 
@@ -57,7 +57,7 @@ public class qe25b83c5dc495f91 {
 
    @Inject(method = "method_48300", at = @At("HEAD"), cancellable = true)
    private void X(CallbackInfoReturnable<Boolean> var1) {
-      if (WTapModule.C() || MaceModule.O() || AuraModule.N()) {
+      if (WTapModule.C() || MaceModule.O$asboolean() || AuraModule.N()) {
          var1.setReturnValue(false);
       }
    }

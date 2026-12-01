@@ -32,7 +32,7 @@ public final class q_ {
    private q_() {
    }
 
-   public static q_ j() {
+   public static q_ j$asq_() {
       return r;
    }
 
@@ -159,7 +159,7 @@ public final class q_ {
    }
 
    private void v(q_.y var1, int var2, int var3) {
-      ql.Y().S(var2, var3);
+      ql.Y().S$asvoid(var2, var3);
       if (var1 == q_.y.t) {
          this.s.add(var2);
       } else {
@@ -348,7 +348,7 @@ public final class q_ {
       return u(this.s);
    }
 
-   public int j() {
+   public int j$asint() {
       return u(this.O);
    }
 

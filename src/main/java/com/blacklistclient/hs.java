@@ -18,12 +18,12 @@ public class hs {
    private hs() {
    }
 
-   public static hs B() {
+   public static hs B$ashs() {
       return S;
    }
 
    public void H() {
-      qc.i().A();
+      qc.i().A$asvoid();
    }
 
    public void K() {
@@ -34,7 +34,7 @@ public class hs {
       qc.i().clearQueue();
    }
 
-   public String B() {
+   public String B$asString() {
       return qc.i().pendingLabel();
    }
 
@@ -48,7 +48,7 @@ public class hs {
                boolean var8 = var5.method_31574(class_1802.field_8791);
                if (!this.p && var7 > 0 || var8) {
                   String var9 = var8 ? "Wither Skull (Lose)" : Integer.toString(var7);
-                  yq.M(var1, hu.q.C, "Odd/Even", var4, var9, var9, this.p);
+                  yq.M(var1, hu.Type_q.C, "Odd/Even", var4, var9, var9, this.p);
                }
             }
          }

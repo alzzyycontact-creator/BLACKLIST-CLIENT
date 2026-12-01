@@ -26,7 +26,7 @@ public final class li extends lc {
       this.N = var1.N;
    }
 
-   public String P() {
+   public String P$asString() {
       return this.W.getAsBoolean() ? "Remove from favorites" : "Add to favorites";
    }
 
@@ -68,7 +68,7 @@ public final class li extends lc {
    }
 
    public void n(class_332 var1, int var2, int var3) {
-      String var4 = uw.J(this.P(), var2 - 22);
+      String var4 = uw.J(this.P$asString(), var2 - 22);
       int var5 = uw.r(var4) + 14;
       int var6 = Math.clamp(this.D + this.d / 2 - var5 / 2, 4, Math.max(4, var2 - var5 - 4));
       int var7 = Math.clamp(this.g - 23, 4, Math.max(4, var3 - 23));
@@ -76,7 +76,7 @@ public final class li extends lc {
       uw.G(var1, var4, var6 + 7, var7 + 5, ez.H);
    }
 
-   private void P() {
+   private void P$asvoid() {
       this.t = System.nanoTime() + 110000000L;
       this.x.run();
       c_.b(c_.d.q);
@@ -85,7 +85,7 @@ public final class li extends lc {
    @Override
    public boolean click(double var1, double var3, int var5) {
       if (this.contains(var1, var3) && var5 == 0) {
-         this.P();
+         this.P$asvoid();
          return true;
       } else {
          return false;
@@ -95,7 +95,7 @@ public final class li extends lc {
    @Override
    public boolean key(int var1) {
       if (this.I && this.N && this.M && (var1 == 257 || var1 == 32)) {
-         this.P();
+         this.P$asvoid();
          return true;
       } else {
          return false;

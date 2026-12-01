@@ -22,8 +22,8 @@ public abstract class qe7fc61813b426f7e {
    @Inject(method = "method_25426", at = @At("TAIL"))
    private void m(CallbackInfo var1) {
       if (this.field_2797 instanceof class_1716 var2) {
-         v.D().T();
-         hu.f().M(class_310.method_1551(), var2);
+         v.D().T$asvoid();
+         hu.f$ashu().M(class_310.method_1551(), var2);
       }
    }
 }

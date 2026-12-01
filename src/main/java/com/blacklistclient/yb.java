@@ -48,7 +48,7 @@ public class yb {
    }
 
    private boolean U(class_310 var1, class_1716 var2) {
-      hu var3 = hu.f();
+      hu var3 = hu.f$ashu();
       class_2338 var4 = this.c.P(0);
       return this.j
          && var4 != null
@@ -175,7 +175,7 @@ public class yb {
             return false;
          }
 
-         int var17 = this.c.U(var1, var6, 0, var3);
+         int var17 = this.c.U$asint(var1, var6, 0, var3);
          if (var17 == var3) {
             return false;
          }

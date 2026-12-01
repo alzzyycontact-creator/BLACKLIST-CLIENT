@@ -174,7 +174,7 @@ final class f9 implements AutoCloseable {
       this.v(n(var8, var1, var2, var3, var4, var7), var5);
 
       while (System.nanoTime() - var5 < 0L) {
-         f9.y var9 = new f9.y(this.B(var5));
+         f9.Type_y var9 = new f9.Type_y(this.B(var5));
          if (var9.n == var8 && (var9.e == 2 || var9.e == 3)) {
             return var9.e == 3 ? null : var9.G();
          }
@@ -324,7 +324,7 @@ final class f9 implements AutoCloseable {
       }
    }
 
-   static final class y {
+   static final class Type_y {
       private final ByteBuffer a;
       private final int g;
       private int D;
@@ -333,7 +333,7 @@ final class f9 implements AutoCloseable {
       long n;
       private String f = "";
 
-      y(ByteBuffer var1) throws IOException {
+      Type_y(ByteBuffer var1) throws IOException {
          this.a = var1;
          if (var1.limit() < 16) {
             throw i();

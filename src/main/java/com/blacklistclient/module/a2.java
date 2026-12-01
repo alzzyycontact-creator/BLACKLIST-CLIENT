@@ -54,15 +54,141 @@ public final class a2 {
    }
 
    private static void B(List<String[]> var0, int var1) {
-      com.blacklistclient.l4 var2 = com.blacklistclient.l4.K();
+      com.blacklistclient.l4 var2 = com.blacklistclient.l4.K$asl4();
 
       for (int var3 = 0; var3 < var1; var3++) {
          var0.add(new String[]{var1 == 1 ? "Player" : "Hand " + (var3 + 1), var2.a(var3)});
       }
 
       var0.add(new String[]{"Dealer", var2.a(-1)});
-      int var4 = q7.u().countTemplates();
+      int var4 = q7.u$asq7().countTemplates();
       var0.add(new String[]{"Cards learned", var4 == 0 ? "None, open the table once" : Integer.toString(var4)});
+   }
+
+   public static final class Type_n extends r {
+      private final li a = this.addSetting(new li("Winner", "Which item is shown as the winning one", "First", "First", "Second", "Middle"));
+      private final aj h = this.addSetting(
+         new aj("Slot Targets", "Nine digits, one per dispenser slot from top left: 1 first item, 2 second item, 3 middle item", "112132122").A("112132122")
+      );
+
+      @Override
+      public String setupSummary() {
+         ux var1 = ux.o$asux();
+         String var2 = this.h.getValue() == null ? "" : this.h.getValue().trim();
+         String var3;
+         if (B(var2)) {
+            var3 = "Slot targets: " + var2.substring(0, 3) + " / " + var2.substring(3, 6) + " / " + var2.substring(6);
+         } else {
+            int[] var4 = var1.o$asArrayint();
+            StringBuilder var5 = new StringBuilder();
+
+            for (int var6 = 0; var6 < 9; var6++) {
+               var5.append(var6 > 0 && var6 % 3 == 0 ? " / " : "").append(var4[var6]);
+            }
+
+            var3 = "Slot Targets needs exactly 9 digits, each 1, 2 or 3. Still using " + var5;
+         }
+
+         return super.setupSummary() + "\nFirst: " + a(var1.Q) + ", second: " + a(var1.D) + ", middle: " + a(var1.S) + "\n" + var3;
+      }
+
+      @Override
+      public String getDisplayName() {
+         return "45/45/10";
+      }
+
+      @Override
+      public List<String> getSearchAliases() {
+         return List.of("45/45/10", "forty five");
+      }
+
+      private static boolean B(String var0) {
+         return var0.matches("[123]{9}");
+      }
+
+      public Type_n() {
+         super("45-45-10", "Shows a chosen item of the 45/45/10 table as the winner, visually only", com.blacklistclient.q.n.P);
+         this.o("Side Bind", "Cycle first, second and middle winner", this::j);
+         this.o("From Hand Bind", "Store the item in your hand as the item of the current Winner", () -> this.M());
+         this.t$aslw("Dispenser Bind", hu.Type_q.g);
+         this.e("Select table", hu.Type_q.g);
+         this.j();
+         this.x();
+         this.D$aslw();
+         this.b("Select first item", "first (45%) item", var0 -> true, "Pick an item", var1 -> {
+            ux.o$asux().Q = var1.method_7909();
+            this.u().y$asvoid();
+            return "45/45/10 first item: " + var1.method_7964().getString();
+         }, () -> a(ux.o$asux().Q));
+         this.b("Select second item", "second (45%) item", var0 -> true, "Pick an item", var1 -> {
+            ux.o$asux().D = var1.method_7909();
+            this.u().y$asvoid();
+            return "45/45/10 second item: " + var1.method_7964().getString();
+         }, () -> a(ux.o$asux().D));
+         this.b("Select middle item", "middle (10%) item", var0 -> true, "Pick an item", var1 -> {
+            ux.o$asux().S = var1.method_7909();
+            this.u().y$asvoid();
+            return "45/45/10 middle item: " + var1.method_7964().getString();
+         }, () -> a(ux.o$asux().S));
+         this.q();
+         this.a.a(var1 -> this.applySettings());
+         this.h.a(var1 -> this.applySettings());
+      }
+
+      private void M() {
+         com.blacklistclient.q.z var1 = this.u().T(com.blacklistclient.q.n.P);
+         m(var1.f);
+      }
+
+      private void j() {
+         this.a.setValue(this.a.G("First") ? "Second" : (this.a.G("Second") ? "Middle" : "First"));
+         m("45/45/10 winner: " + this.a.getValue());
+      }
+
+      @Override
+      protected void applySettings() {
+         if (this.isEnabled()) {
+            ux var1 = ux.o$asux();
+
+            var1.z = switch ((String)this.a.getValue()) {
+               case "Second" -> ux.k.l;
+               case "Middle" -> ux.k.V;
+               default -> ux.k.L;
+            };
+            String var5 = this.h.getValue() == null ? "" : this.h.getValue().trim();
+            if (B(var5)) {
+               int[] var6 = new int[9];
+
+               for (int var4 = 0; var4 < 9; var4++) {
+                  var6[var4] = var5.charAt(var4) - '0';
+               }
+
+               var1.g(var6);
+            }
+
+            this.u().y$asvoid();
+         }
+      }
+
+      @Override
+      protected String targetName() {
+         return "Winner";
+      }
+
+      @Override
+      protected void addHudRows(List<String[]> var1) {
+         ux var2 = ux.o$asux();
+
+         class_1792 var3 = switch (var2.z) {
+            case L -> var2.Q;
+            case l -> var2.D;
+            case V -> var2.S;
+         };
+         var1.add(new String[]{"Winner item", a(var3)});
+         if (!B(this.h.getValue() == null ? "" : this.h.getValue().trim())) {
+            var1.add(new String[]{"Slot Targets", "Invalid, see settings"});
+         }
+      }
    }
 
    public static final class b extends r {
@@ -86,11 +212,11 @@ public final class a2 {
       public b() {
          super("50-50", "Shows one of the two 50/50 items as the winner and keeps the real pull intact", com.blacklistclient.q.n.O);
          this.O("Side Bind", "Switch the winning item", this::Q, true);
-         this.t("Dispenser Bind", hu.q.A);
-         this.e("Select table", hu.q.A);
+         this.t$aslw("Dispenser Bind", hu.Type_q.A);
+         this.e("Select table", hu.Type_q.A);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.N.a(var1 -> this.applySettings());
       }
@@ -129,11 +255,11 @@ public final class a2 {
       public f() {
          super("Higher or Lower", "Prepares the next card to read higher or lower than the reference", com.blacklistclient.q.n.g);
          this.o("Side Bind", "Switch between higher and lower", this::d);
-         this.t("Dispenser Bind", hu.q.R);
-         this.e("Select table", hu.q.R);
+         this.t$aslw("Dispenser Bind", hu.Type_q.R);
+         this.e("Select table", hu.Type_q.R);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.C.a(var1 -> this.applySettings());
       }
@@ -166,7 +292,7 @@ public final class a2 {
 
       @Override
       public String setupSummary() {
-         return super.setupSummary() + "\nX map: " + (yu.o().H() ? "selected" : "none");
+         return super.setupSummary() + "\nX map: " + (yu.o$asyu().H() ? "selected" : "none");
       }
 
       public g() {
@@ -174,18 +300,18 @@ public final class a2 {
          this.o("Side Bind", "Switch between win and lose", this::Z);
          this.o("Note Block Bind", "Look at a note block and press to bind it as the fake press trigger", this::j);
          this.o("X Map Bind", "Hold the filled map used as the X mark and press to store it", () -> {
-            yu.o().M();
+            yu.o$asyu().M();
             m("Arrow Game: X map stored");
          });
          this.o("Clear X Map Bind", "Forget the stored X map", () -> {
-            yu.o().r();
+            yu.o$asyu().r();
             m("Arrow Game: X map cleared");
          });
-         this.t("Dispenser Bind", hu.q.Y);
-         this.e("Select table", hu.q.Y);
+         this.t$aslw("Dispenser Bind", hu.Type_q.Y);
+         this.e("Select table", hu.Type_q.Y);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.b(
             "Select X map",
             "filled map used as the X mark",
@@ -196,7 +322,7 @@ public final class a2 {
                yh.U().W(var1);
                return "Arrow Game X map: map #" + var1;
             },
-            () -> yu.o().H() ? "" : null
+            () -> yu.o$asyu().H() ? "" : null
          );
          this.B(
             "Select note block",
@@ -205,7 +331,7 @@ public final class a2 {
                var0 -> var0.method_26204() instanceof class_2428,
                "That is not a note block",
                var0 -> {
-                  yu.o().f(class_310.method_1551(), var0);
+                  yu.o$asyu().f(class_310.method_1551(), var0);
                   return "Arrow Game note block selected";
                }
             ),
@@ -215,9 +341,9 @@ public final class a2 {
             }
          );
          this.B("Clear X map", () -> {
-            yu.o().r();
+            yu.o$asyu().r();
             m("Arrow Game: X map cleared");
-         }, () -> yu.o().H() ? "Clear X map" : "No X map to clear");
+         }, () -> yu.o$asyu().H() ? "Clear X map" : "No X map to clear");
          this.q();
          this.x.a(var1 -> this.applySettings());
       }
@@ -228,7 +354,7 @@ public final class a2 {
             && var1.field_1765 instanceof class_3965 var2
             && var2.method_17783() == class_240.field_1332
             && var1.field_1687.method_8320(var2.method_17777()).method_26204() instanceof class_2428) {
-            yu.o().f(var1, var2.method_17777());
+            yu.o$asyu().f(var1, var2.method_17777());
             m("Arrow Game: note block bound");
          } else {
             m("Look at a note block first");
@@ -243,7 +369,7 @@ public final class a2 {
       @Override
       protected void applySettings() {
          if (this.isEnabled()) {
-            yu.o().q(this.x.getValue().toLowerCase(Locale.ROOT));
+            yu.o$asyu().q(this.x.getValue().toLowerCase(Locale.ROOT));
          }
       }
 
@@ -251,7 +377,7 @@ public final class a2 {
       protected void addHudRows(List<String[]> var1) {
          int var2 = yh.U().g();
          var1.add(new String[]{"Note block", var2 == 0 ? "Not selected" : (var2 == 1 ? "Selected" : var2 + " selected")});
-         var1.add(new String[]{"X map", yu.o().H() ? "Selected" : "Not selected"});
+         var1.add(new String[]{"X map", yu.o$asyu().H() ? "Selected" : "Not selected"});
       }
    }
 
@@ -289,19 +415,19 @@ public final class a2 {
          super("Russian Roulette", "Swaps the normal item for the trigger item when armed, visually only", com.blacklistclient.q.n.y);
          this.o("Arm Bind", "Arm or disarm the trigger item", a2.i::H);
          this.o("From Hand Bind", "Store your hand item as the trigger item when armed, else the normal item", () -> m(this.u().T(com.blacklistclient.q.n.y).f));
-         this.t("Dispenser Bind", hu.q.X);
-         this.e("Select table", hu.q.X);
+         this.t$aslw("Dispenser Bind", hu.Type_q.X);
+         this.e("Select table", hu.Type_q.X);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.b("Select normal item", "normal item", var0 -> true, "Pick an item", var1 -> {
             yb.b().Y = var1.method_7909();
-            this.u().y();
+            this.u().y$asvoid();
             return "Russian Roulette normal item: " + var1.method_7964().getString();
          }, () -> a(yb.b().Y));
          this.b("Select trigger item", "trigger item", var0 -> true, "Pick an item", var1 -> {
             yb.b().P = var1.method_7909();
-            this.u().y();
+            this.u().y$asvoid();
             return "Russian Roulette trigger item: " + var1.method_7964().getString();
          }, () -> a(yb.b().P));
          this.B("Arm or disarm", () -> {
@@ -339,11 +465,11 @@ public final class a2 {
          super("Mexican Jack", "Counts both hands and prepares the dealer's draws", com.blacklistclient.q.n.m);
          this.q.M("Drawing");
          this.o("Side Bind", "Switch between player and dealer drawing", this::K);
-         this.t("Dispenser Bind", hu.q.m);
-         this.e("Select table", hu.q.m);
+         this.t$aslw("Dispenser Bind", hu.Type_q.m);
+         this.e("Select table", hu.Type_q.m);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.q.a(var1 -> this.applySettings());
       }
@@ -356,7 +482,7 @@ public final class a2 {
       @Override
       protected void applySettings() {
          if (this.isEnabled()) {
-            q_.j().p(this.q.getValue().toLowerCase(Locale.ROOT), ql.Y());
+            q_.j$asq_().p(this.q.getValue().toLowerCase(Locale.ROOT), ql.Y());
          }
       }
 
@@ -367,7 +493,7 @@ public final class a2 {
 
       @Override
       protected void addHudRows(List<String[]> var1) {
-         q_ var2 = q_.j();
+         q_ var2 = q_.j$asq_();
          var1.add(new String[]{"Player", var2.e()});
          var1.add(new String[]{"Dealer", var2.c()});
          int var3 = var2.S();
@@ -394,11 +520,11 @@ public final class a2 {
          super("Blackjack Force Only", "Prepares the dispenser for the draw you want; the server decides what drops", com.blacklistclient.q.n.x);
          this.O("Side Bind", "Cycle Auto, Player and Dealer", this::u, true);
          this.o("Import Hotbar Bind", "Read the card map templates from your hotbar", this::D);
-         this.t("Dispenser Bind", hu.q.k);
-         this.e("Select table", hu.q.k);
+         this.t$aslw("Dispenser Bind", hu.Type_q.k);
+         this.e("Select table", hu.Type_q.k);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.B("Import hotbar cards", this::D, () -> tw.s().K() ? "Hotbar cards imported" : "Import hotbar cards");
          this.q();
          this.J.a(var1 -> this.applySettings());
@@ -420,7 +546,7 @@ public final class a2 {
          String var1 = tw.s().u(class_310.method_1551());
          m(var1 == null ? "Blackjack Force Only: hotbar card maps imported" : "Hotbar import failed: " + var1);
          if (var1 == null) {
-            this.u().y();
+            this.u().y$asvoid();
          }
       }
 
@@ -432,7 +558,7 @@ public final class a2 {
       @Override
       protected void applySettings() {
          if (this.isEnabled()) {
-            com.blacklistclient.l4 var1 = com.blacklistclient.l4.K();
+            com.blacklistclient.l4 var1 = com.blacklistclient.l4.K$asl4();
             var1.B((int)Math.round(this.w.getValue()));
             var1.s(this.J.getValue());
          }
@@ -441,138 +567,12 @@ public final class a2 {
       @Override
       public void onDisable() {
          super.onDisable();
-         com.blacklistclient.l4.K().s("auto");
+         com.blacklistclient.l4.K$asl4().s("auto");
       }
 
       @Override
       protected boolean screenAllowsBinds(class_310 var1) {
          return tw.s().N(var1);
-      }
-   }
-
-   public static final class n extends r {
-      private final li a = this.addSetting(new li("Winner", "Which item is shown as the winning one", "First", "First", "Second", "Middle"));
-      private final aj h = this.addSetting(
-         new aj("Slot Targets", "Nine digits, one per dispenser slot from top left: 1 first item, 2 second item, 3 middle item", "112132122").A("112132122")
-      );
-
-      @Override
-      public String setupSummary() {
-         ux var1 = ux.o();
-         String var2 = this.h.getValue() == null ? "" : this.h.getValue().trim();
-         String var3;
-         if (B(var2)) {
-            var3 = "Slot targets: " + var2.substring(0, 3) + " / " + var2.substring(3, 6) + " / " + var2.substring(6);
-         } else {
-            int[] var4 = var1.o();
-            StringBuilder var5 = new StringBuilder();
-
-            for (int var6 = 0; var6 < 9; var6++) {
-               var5.append(var6 > 0 && var6 % 3 == 0 ? " / " : "").append(var4[var6]);
-            }
-
-            var3 = "Slot Targets needs exactly 9 digits, each 1, 2 or 3. Still using " + var5;
-         }
-
-         return super.setupSummary() + "\nFirst: " + a(var1.Q) + ", second: " + a(var1.D) + ", middle: " + a(var1.S) + "\n" + var3;
-      }
-
-      @Override
-      public String getDisplayName() {
-         return "45/45/10";
-      }
-
-      @Override
-      public List<String> getSearchAliases() {
-         return List.of("45/45/10", "forty five");
-      }
-
-      private static boolean B(String var0) {
-         return var0.matches("[123]{9}");
-      }
-
-      public n() {
-         super("45-45-10", "Shows a chosen item of the 45/45/10 table as the winner, visually only", com.blacklistclient.q.n.P);
-         this.o("Side Bind", "Cycle first, second and middle winner", this::j);
-         this.o("From Hand Bind", "Store the item in your hand as the item of the current Winner", () -> this.M());
-         this.t("Dispenser Bind", hu.q.g);
-         this.e("Select table", hu.q.g);
-         this.j();
-         this.x();
-         this.D();
-         this.b("Select first item", "first (45%) item", var0 -> true, "Pick an item", var1 -> {
-            ux.o().Q = var1.method_7909();
-            this.u().y();
-            return "45/45/10 first item: " + var1.method_7964().getString();
-         }, () -> a(ux.o().Q));
-         this.b("Select second item", "second (45%) item", var0 -> true, "Pick an item", var1 -> {
-            ux.o().D = var1.method_7909();
-            this.u().y();
-            return "45/45/10 second item: " + var1.method_7964().getString();
-         }, () -> a(ux.o().D));
-         this.b("Select middle item", "middle (10%) item", var0 -> true, "Pick an item", var1 -> {
-            ux.o().S = var1.method_7909();
-            this.u().y();
-            return "45/45/10 middle item: " + var1.method_7964().getString();
-         }, () -> a(ux.o().S));
-         this.q();
-         this.a.a(var1 -> this.applySettings());
-         this.h.a(var1 -> this.applySettings());
-      }
-
-      private void M() {
-         com.blacklistclient.q.z var1 = this.u().T(com.blacklistclient.q.n.P);
-         m(var1.f);
-      }
-
-      private void j() {
-         this.a.setValue(this.a.G("First") ? "Second" : (this.a.G("Second") ? "Middle" : "First"));
-         m("45/45/10 winner: " + this.a.getValue());
-      }
-
-      @Override
-      protected void applySettings() {
-         if (this.isEnabled()) {
-            ux var1 = ux.o();
-
-            var1.z = switch ((String)this.a.getValue()) {
-               case "Second" -> ux.k.l;
-               case "Middle" -> ux.k.V;
-               default -> ux.k.L;
-            };
-            String var5 = this.h.getValue() == null ? "" : this.h.getValue().trim();
-            if (B(var5)) {
-               int[] var6 = new int[9];
-
-               for (int var4 = 0; var4 < 9; var4++) {
-                  var6[var4] = var5.charAt(var4) - '0';
-               }
-
-               var1.g(var6);
-            }
-
-            this.u().y();
-         }
-      }
-
-      @Override
-      protected String targetName() {
-         return "Winner";
-      }
-
-      @Override
-      protected void addHudRows(List<String[]> var1) {
-         ux var2 = ux.o();
-
-         class_1792 var3 = switch (var2.z) {
-            case L -> var2.Q;
-            case l -> var2.D;
-            case V -> var2.S;
-         };
-         var1.add(new String[]{"Winner item", a(var3)});
-         if (!B(this.h.getValue() == null ? "" : this.h.getValue().trim())) {
-            var1.add(new String[]{"Slot Targets", "Invalid, see settings"});
-         }
       }
    }
 
@@ -586,16 +586,16 @@ public final class a2 {
       public o() {
          super("Fishing Game", "Silently casts a lure 3 rod from your inventory when you use any rod", com.blacklistclient.q.n.q);
          this.o("Hide Rod Bind", "Hide or show the rig rod in your inventory display", () -> {
-            bk.W().m();
+            bk.W().m$asvoid();
             m("Fishing Game: rod " + (bk.W().R ? "hidden" : "visible"));
          });
          this.B("Hide or show rig rod", () -> {
-            bk.W().m();
+            bk.W().m$asvoid();
             m("Fishing Game: rod " + (bk.W().R ? "hidden" : "visible"));
          }, () -> bk.W().R ? "Rig rod hidden: press to show" : "Hide rig rod");
          this.y("Open game log", as::O);
          this.x();
-         this.D();
+         this.D$aslw();
       }
 
       @Override
@@ -638,7 +638,7 @@ public final class a2 {
       private final int e;
       private final li T;
 
-      q(String var1, String var2, com.blacklistclient.q.n var3, f4 var4, int var5, hu.q var6) {
+      q(String var1, String var2, com.blacklistclient.q.n var3, f4 var4, int var5, hu.Type_q var6) {
          super(var1, var2, var3);
          this.G = var4;
          this.e = var5;
@@ -655,11 +655,11 @@ public final class a2 {
             }
          });
          this.o("Side Bind", "Advance to the next winner", this::k);
-         this.t("Dispenser Bind", var6);
+         this.t$aslw("Dispenser Bind", var6);
          this.e("Select table", var6);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.T.a(var1x -> this.applySettings());
       }
@@ -702,13 +702,13 @@ public final class a2 {
       public s() {
          super("Paper", "Shows the chosen table's paper draw as the higher one, visually only", com.blacklistclient.q.n.C);
          this.o("Side Bind", "Switch the target between host and viewer", this::A);
-         this.t("Host Dispenser Bind", hu.q.U);
-         this.e("Select host table", hu.q.U);
-         this.t("Viewer Dispenser Bind", hu.q.o);
-         this.e("Select viewer table", hu.q.o);
+         this.t$aslw("Host Dispenser Bind", hu.Type_q.U);
+         this.e("Select host table", hu.Type_q.U);
+         this.t$aslw("Viewer Dispenser Bind", hu.Type_q.o);
+         this.e("Select viewer table", hu.Type_q.o);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.T.a(var1 -> this.applySettings());
          this.N.a(var1 -> {
@@ -729,9 +729,9 @@ public final class a2 {
       @Override
       protected void applySettings() {
          if (this.isEnabled()) {
-            t3 var1 = t3.c();
+            t3 var1 = t3.c$ast3();
             if (var1.z(this.N.getValue())) {
-               this.u().y();
+               this.u().y$asvoid();
             }
 
             var1.b(this.r.getValue());
@@ -771,11 +771,11 @@ public final class a2 {
       public t() {
          super("Blackjack", "Counts every hand and prepares the dealer's draws to beat the best player hand", com.blacklistclient.q.n.W);
          this.o("Side Bind", "Move to the next hand, then the dealer", this::i);
-         this.t("Dispenser Bind", hu.q.G);
-         this.e("Select table", hu.q.G);
+         this.t$aslw("Dispenser Bind", hu.Type_q.G);
+         this.e("Select table", hu.Type_q.G);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.d.a(var1 -> this.applySettings());
          this.M.a(var1 -> {
@@ -799,7 +799,7 @@ public final class a2 {
       @Override
       protected void applySettings() {
          if (this.isEnabled()) {
-            com.blacklistclient.l4 var1 = com.blacklistclient.l4.K();
+            com.blacklistclient.l4 var1 = com.blacklistclient.l4.K$asl4();
             var1.B(this.d());
             var1.h(a2.p(this.d.getValue()));
          }
@@ -807,7 +807,7 @@ public final class a2 {
 
       @Override
       protected void afterTick(class_310 var1) {
-         String var2 = a2.g(com.blacklistclient.l4.K().k());
+         String var2 = a2.g(com.blacklistclient.l4.K$asl4().k$asint());
          if (!this.d.G(var2) && this.d.acceptsValue(var2)) {
             this.d.setValue(var2);
          }
@@ -821,7 +821,7 @@ public final class a2 {
       @Override
       protected void addHudRows(List<String[]> var1) {
          a2.B(var1, this.d());
-         var1.add(new String[]{"Dealer plan", com.blacklistclient.l4.K().n()});
+         var1.add(new String[]{"Dealer plan", com.blacklistclient.l4.K$asl4().n()});
       }
    }
 
@@ -840,10 +840,10 @@ public final class a2 {
       public v() {
          super("Baccarat", "Counts the hands and queues card values for the next draws", com.blacklistclient.q.n.j);
          this.o("Side Bind", "Switch between player and banker", this::H);
-         this.t("Player Dispenser Bind", hu.q.q);
-         this.e("Select player table", hu.q.q);
-         this.t("Banker Dispenser Bind", hu.q.E);
-         this.e("Select banker table", hu.q.E);
+         this.t$aslw("Player Dispenser Bind", hu.Type_q.q);
+         this.e("Select player table", hu.Type_q.q);
+         this.t$aslw("Banker Dispenser Bind", hu.Type_q.E);
+         this.e("Select banker table", hu.Type_q.E);
          this.j();
 
          for (int var1 = 0; var1 < 5; var1++) {
@@ -854,7 +854,7 @@ public final class a2 {
          }
 
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.T.a(var1x -> this.applySettings());
       }
@@ -976,13 +976,13 @@ public final class a2 {
 
    public static final class w extends a2.q {
       public w() {
-         super("Horse Racing", "Shows the chosen horse armor as the winner", com.blacklistclient.q.n.d, f4.H, 3, hu.q.w);
+         super("Horse Racing", "Shows the chosen horse armor as the winner", com.blacklistclient.q.n.d, f4.H, 3, hu.Type_q.w);
       }
    }
 
    public static final class x extends a2.q {
       public x() {
-         super("Armor Game", "Shows the chosen armor piece as the winner", com.blacklistclient.q.n.e, f4.Y, 4, hu.q.J);
+         super("Armor Game", "Shows the chosen armor piece as the winner", com.blacklistclient.q.n.e, f4.Y, 4, hu.Type_q.J);
       }
    }
 
@@ -992,11 +992,11 @@ public final class a2 {
       public z() {
          super("Even or Odd", "Swaps the dealt map card for one of the chosen parity", com.blacklistclient.q.n.S);
          this.o("Side Bind", "Switch between odd and even", this::S);
-         this.t("Dispenser Bind", hu.q.C);
-         this.e("Select table", hu.q.C);
+         this.t$aslw("Dispenser Bind", hu.Type_q.C);
+         this.e("Select table", hu.Type_q.C);
          this.j();
          this.x();
-         this.D();
+         this.D$aslw();
          this.q();
          this.v.a(var1 -> this.applySettings());
       }
@@ -1012,7 +1012,7 @@ public final class a2 {
             qc var1 = qc.i();
             var1.p(this.v.G("Even") ? 1 : 0);
             var1.clearQueue();
-            this.u().y();
+            this.u().y$asvoid();
          }
       }
 

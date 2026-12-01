@@ -82,7 +82,7 @@ public class q547eec88caa7047d {
                q8.G("Startup", "Resources ready; finishing logo/title intro before menu reveal");
             }
 
-            if (!wo.K.q(var2, a)) {
+            if (!wo.K.q$asboolean(var2, a)) {
                return;
             }
 

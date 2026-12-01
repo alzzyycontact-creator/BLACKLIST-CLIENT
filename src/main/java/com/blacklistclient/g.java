@@ -37,7 +37,7 @@ public final class g {
    public static g.l X(int var0, boolean var1) {
       if (!f) {
          f = true;
-         A = E();
+         A = E$asg_h();
       }
 
       if (A == null) {
@@ -76,7 +76,7 @@ public final class g {
       return new g.l(var3.V, var3.h.c.width(), var3.h.c.height());
    }
 
-   public static void E() {
+   public static void E$asvoid() {
       f = false;
       A = null;
       if (K.h != null || m.h != null) {
@@ -86,7 +86,7 @@ public final class g {
       }
    }
 
-   private static g.h E() {
+   private static g.h E$asg_h() {
       Optional var0 = class_310.method_1551().method_1478().method_14486(g);
       if (var0.isEmpty()) {
          q8.L("Crosshair", "{} is not in the mod; using BlackList", g);

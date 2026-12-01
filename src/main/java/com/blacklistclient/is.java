@@ -40,9 +40,9 @@ public final class is {
       .withoutBlend()
       .withCull(true)
       .build();
-   private static final Map<String, is.m> j = new HashMap<>();
+   private static final Map<String, is.Type_m> j = new HashMap<>();
    private static final Map<String, class_1921> w = new HashMap<>();
-   private static is.e u;
+   private static is.Type_e u;
 
    private static class_2960 G(String var0) {
       return class_2960.method_60655("blacklist-client", var0);
@@ -55,8 +55,8 @@ public final class is {
       u = null;
    }
 
-   private static is.m V(String var0) {
-      is.m var1 = j.get(var0);
+   private static is.Type_m V(String var0) {
+      is.Type_m var1 = j.get(var0);
       if (var1 != null && var1.q == t_.g) {
          return var1;
       }
@@ -75,7 +75,7 @@ public final class is {
          class_1921 var6 = w.computeIfAbsent(
             var0, var1x -> class_1921.method_75940("blacklist_emote_prop_" + var1x, class_12247.method_75927(L).method_75934("Sampler0", var3).method_75938())
          );
-         var1 = new is.m(var5, var6, t_.g);
+         var1 = new is.Type_m(var5, var6, t_.g);
          j.put(var0, var1);
          q8.G("Emotes", "Prop {} ready: {} triangles, resource generation {}", var0, var5.triangles(), var1.q);
          return var1;
@@ -93,7 +93,7 @@ public final class is {
          float var4 = var1.stopping() ? Math.min(1.0F, var1.stopAge() / 4.0F) : var3;
          float var5 = var1.stopping() ? (1.0F - var4) * 0.45F : (var3 < 1.0F ? (1.0F - var3) * (1.0F - var3) * 0.55F : 0.0F);
          if (!(var2 < 0.001F) || !(var5 <= 0.0F)) {
-            is.m var6 = V(var1.prop());
+            is.Type_m var6 = V(var1.prop());
             float[] var7 = var1.track();
             Quaternionf var8 = new Quaternionf().rotationY((float)Math.toRadians(180.0F - var1.facing()));
             Quaternionf var9 = new Quaternionf(var8).rotateY(var7[4]);
@@ -111,7 +111,7 @@ public final class is {
             }
 
             R(var6, var17);
-            u = new is.e(
+            u = new is.Type_e(
                var6,
                var14,
                var9,
@@ -133,7 +133,7 @@ public final class is {
       return 0.22F + 0.78F * (float)Math.pow(var0 / 15.0, 1.3);
    }
 
-   private static void R(is.m var0, int var1) {
+   private static void R(is.Type_m var0, int var1) {
       if (var0.c != var1) {
          float var2 = e(var1);
 
@@ -152,7 +152,7 @@ public final class is {
    }
 
    public static void j(f1 var0, boolean var1) {
-      is.e var2 = u;
+      is.Type_e var2 = u;
       if (var2 != null && !var1) {
          if (var2.puffAlpha > 0.0F) {
             var0.f(
@@ -182,7 +182,7 @@ public final class is {
       }
    }
 
-   private static void u(f1 var0, is.e var1) {
+   private static void u(f1 var0, is.Type_e var1) {
       float var2 = yz.a(var1.effectsAge);
       if (var2 >= 0.0F && var2 < 3.0F) {
          class_243 var3 = W(var1, -0.3672F, 0.37802F, 0.43596F);
@@ -223,12 +223,12 @@ public final class is {
       }
    }
 
-   private static class_243 W(is.e var0, float var1, float var2, float var3) {
+   private static class_243 W(is.Type_e var0, float var1, float var2, float var3) {
       Vector3f var4 = var0.carRotation.transform(new Vector3f(var1, var2, var3).mul(var0.scale));
       return var0.ground.method_1031(var4.x, var4.y, var4.z);
    }
 
-   private static void Q(f1 var0, is.e var1) {
+   private static void Q(f1 var0, is.Type_e var1) {
       int var2 = var1.effectsAge >= 0.0F ? 1 : 0;
       float var3 = 0.32F * var1.scale;
       float var4 = (var2 != 0 ? 0.66F : 0.86F) * var1.scale;
@@ -248,20 +248,20 @@ public final class is {
       }
    }
 
-   private static void d(f1 var0, is.e var1, float[] var2, int var3, float[] var4, int var5, float[] var6, int var7, float[] var8, int var9) {
+   private static void d(f1 var0, is.Type_e var1, float[] var2, int var3, float[] var4, int var5, float[] var6, int var7, float[] var8, int var9) {
       d(var0, var1, var2, var3);
       d(var0, var1, var4, var5);
       d(var0, var1, var6, var7);
       d(var0, var1, var8, var9);
    }
 
-   private static void d(f1 var0, is.e var1, float[] var2, int var3) {
+   private static void d(f1 var0, is.Type_e var1, float[] var2, int var3) {
       Vector3f var4 = var1.carRotation.transform(new Vector3f(var2[0], 0.0F, var2[1]));
       var0.vertex(var1.ground.field_1352 + var4.x, var1.ground.field_1351 + 0.015, var1.ground.field_1350 + var4.z, var3);
    }
 
-   private record e(
-      is.m prop,
+   private record Type_e(
+      is.Type_m prop,
       class_243 ground,
       Quaternionf carRotation,
       Quaternionf bodyRotation,
@@ -276,14 +276,14 @@ public final class is {
    ) {
    }
 
-   private static final class m {
+   private static final class Type_m {
       final yg.e H;
       final class_1921 f;
       final long q;
       final int[][] y;
       int c = -1;
 
-      m(yg.e var1, class_1921 var2, long var3) {
+      Type_m(yg.e var1, class_1921 var2, long var3) {
          this.H = var1;
          this.f = var2;
          this.q = var3;

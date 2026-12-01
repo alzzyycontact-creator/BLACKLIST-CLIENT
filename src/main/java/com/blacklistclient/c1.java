@@ -5,7 +5,7 @@ import net.minecraft.class_12075;
 import org.joml.Vector4fc;
 
 public final class c1 {
-   private static c1.e e = new c1.e(0.65, 0.78, 0.8, 0.18, false);
+   private static c1.Type_e e = new c1.Type_e(0.65, 0.78, 0.8, 0.18, false);
    private static double i;
    private static int b = -7891281;
    private static int p = -1;
@@ -13,7 +13,7 @@ public final class c1 {
    public static void u(class_12075 var0) {
       SelfVisualsModule var1 = SelfVisualsModule.o();
       if (var1 != null) {
-         e = new c1.e(var1.h.getValue(), var1.B.getValue(), var1.K.getValue(), var1.v.getValue(), var1.I.getValue());
+         e = new c1.Type_e(var1.h.getValue(), var1.B.getValue(), var1.K.getValue(), var1.v.getValue(), var1.I.getValue());
       }
 
       i = qo.x();
@@ -69,6 +69,6 @@ public final class c1 {
    private c1() {
    }
 
-   private record e(double flow, double gloss, double edge, double iridescence, boolean armor) {
+   private record Type_e(double flow, double gloss, double edge, double iridescence, boolean armor) {
    }
 }

@@ -156,7 +156,7 @@ public final class g extends fk.y implements uu.m {
 
    public float B(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && wp.o() == wp.z.v && t9.k(t9.v.j)) {
+         if (this.isRuntimeActive() && wp.o$aswp_z() == wp.z.v && t9.k(t9.v.j)) {
             mc.field_1724.method_5847(mc.field_1724.method_36454());
             return mc.field_1724.method_36454();
          } else {
@@ -313,7 +313,7 @@ public final class g extends fk.y implements uu.m {
       if (!this.g()) {
          this.b.W();
          this.I.H();
-      } else if (this.s() && wp.o() != wp.z.D && wp.o() != wp.z.v) {
+      } else if (this.s() && wp.o$aswp_z() != wp.z.D && wp.o$aswp_z() != wp.z.v) {
          this.b.W();
          this.I.H();
          this.W("Waiting for camera control");
@@ -405,7 +405,7 @@ public final class g extends fk.y implements uu.m {
                                  && Math.abs(var2x[1] - mc.field_1724.method_36455()) < 2.0F
                               ? 1
                               : 0;
-                           return (!this.s() || wp.o() == wp.z.v) && this.x(mc.field_1724.field_6012, this.e(), (boolean)var3x);
+                           return (!this.s() || wp.o$aswp_z() == wp.z.v) && this.x(mc.field_1724.field_6012, this.e(), (boolean)var3x);
                         },
                         var2x -> {
                            this.V(var2x);

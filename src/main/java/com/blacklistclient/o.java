@@ -57,7 +57,7 @@ public abstract class o implements gt {
 
    protected void advance(gx var1) {
       this.y = this.y + var1.t * var1.w.L();
-      this.T = (this.T + var1.t * Math.toRadians(var1.w.o())) % (Math.PI * 2);
+      this.T = (this.T + var1.t * Math.toRadians(var1.w.o$asfloat())) % (Math.PI * 2);
    }
 
    protected void load(gx var1) throws IOException {
@@ -76,10 +76,10 @@ public abstract class o implements gt {
       CustomSkyModule var5 = var1.w;
       L(var2, var5.Y().zenith());
       L(var2, var5.Y().horizon());
-      J(var2, (float)this.y, (float)this.T, var5.U(), var5.D() ? 1.0F : 0.0F);
-      J(var2, var5.M() * var3, var5.N() * var4, 0.0F, var5.E());
-      L(var2, var5.P());
-      L(var2, var5.V());
+      J(var2, (float)this.y, (float)this.T, var5.U(), var5.D$asboolean() ? 1.0F : 0.0F);
+      J(var2, var5.M$asfloat() * var3, var5.N() * var4, 0.0F, var5.E());
+      L(var2, var5.P$asint());
+      L(var2, var5.V$asint());
    }
 
    protected static void J(ByteBuffer var0, float var1, float var2, float var3, float var4) {

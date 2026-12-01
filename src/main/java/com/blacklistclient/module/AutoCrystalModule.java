@@ -116,7 +116,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    private static final int s = 24;
    private static final int G = 96;
    public static final double l = 1.5;
-   private AutoCrystalModule.a S;
+   private AutoCrystalModule.Type_a S;
    private long OR;
    private String c = "";
    private final Map<class_1309, class_243> E = new IdentityHashMap<>();
@@ -148,7 +148,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       return List.of(this.P, this.B, this.Or, this.F, this.Oy, this.o, this.Q, this.Oe, this.d, this.O2);
    }
 
-   public List<lb<?>> r() {
+   public List<lb<?>> r$asList() {
       return List.of(this.O1, this.H, this.v, this.On);
    }
 
@@ -156,11 +156,11 @@ public final class AutoCrystalModule extends Module implements uu.m {
       return List.of(this.r, this.U, this.OL, this.L);
    }
 
-   public List<lb<?>> b() {
+   public List<lb<?>> b$asList() {
       return List.of(this.w, this.C, this.b);
    }
 
-   public List<lb<?>> m() {
+   public List<lb<?>> m$asList() {
       return List.of(this.Om, this.T, this.k, this.OT, this.X, this.Y, this.R, this.h);
    }
 
@@ -261,18 +261,18 @@ public final class AutoCrystalModule extends Module implements uu.m {
       this.u = "Waiting for a target";
    }
 
-   private boolean r() {
+   private boolean r$asboolean() {
       return this.isRuntimeActive()
          && this.isInGame()
          && cr.f()
          && mc.method_1569()
-         && this.m()
+         && this.m$asboolean()
          && (!this.X.getValue() || !mc.field_1724.method_6115())
          && (!this.Y.getValue() || !this.a());
    }
 
-   private boolean m() {
-      wp.z var1 = wp.o();
+   private boolean m$asboolean() {
+      wp.z var1 = wp.o$aswp_z();
       return this.w.G("Visible") ? wp.h(wp.z.h) : var1 == wp.z.D;
    }
 
@@ -300,7 +300,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
 
    public float R(float var1) {
       if (this.isEnabled()) {
-         if (this.isRuntimeActive() && wp.o() == wp.z.h) {
+         if (this.isRuntimeActive() && wp.o$aswp_z() == wp.z.h) {
             mc.field_1724.method_5847(mc.field_1724.method_36454());
             return mc.field_1724.method_36454();
          } else {
@@ -357,7 +357,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       });
    }
 
-   private AutoCrystalModule.f b(class_243 var1, List<class_1309> var2) {
+   private AutoCrystalModule.Type_f b(class_243 var1, List<class_1309> var2) {
       return this.y(var1, var2, null, null, false, false);
    }
 
@@ -382,7 +382,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       });
    }
 
-   private AutoCrystalModule.f y(class_243 var1, List<class_1309> var2, AutoCrystalModule.m var3, class_2338 var4, boolean var5, boolean var6) {
+   private AutoCrystalModule.Type_f y(class_243 var1, List<class_1309> var2, AutoCrystalModule.Type_m var3, class_2338 var4, boolean var5, boolean var6) {
       double var7 = hw.G(mc.field_1724, var1, var4);
       if (this.k.getValue() && !hw.t(var7, this.OT.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
          if (var3 != null) {
@@ -392,14 +392,14 @@ public final class AutoCrystalModule extends Module implements uu.m {
 
          return null;
       } else {
-         AutoCrystalModule.f var9 = null;
+         AutoCrystalModule.Type_f var9 = null;
 
          for (class_1309 var11 : var2) {
             if (this.C(var11)) {
                double var12 = hw.r(var11, var1, var4, var5 ? this.E(var11) : class_243.field_1353);
                if (!(var12 <= 0.0) && !(var12 < this.H(var11))) {
                   if (!var6 || !(var12 < z(var11))) {
-                     AutoCrystalModule.f var14 = new AutoCrystalModule.f(var11, var12, var7, var12 >= z(var11));
+                     AutoCrystalModule.Type_f var14 = new AutoCrystalModule.Type_f(var11, var12, var7, var12 >= z(var11));
                      if (var9 == null || var14.value() > var9.value()) {
                         var9 = var14;
                      }
@@ -418,7 +418,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
    }
 
    private Optional<class_243> c(class_1511 var1, class_243 var2) {
-      return cr.D(var1, this.r(), var2 == null ? var1.method_5829().method_1005() : var2, var2);
+      return cr.D(var1, this.r$asdouble(), var2 == null ? var1.method_5829().method_1005() : var2, var2);
    }
 
    public static class_238 b(class_2338 var0) {
@@ -487,7 +487,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
 
    private void c() {
       this.E.clear();
-      if (!this.r()) {
+      if (!this.r$asboolean()) {
          this.x();
          this.u = "Paused: held-use optimizer, screen, focus, camera, item use or weakness";
       } else {
@@ -535,12 +535,12 @@ public final class AutoCrystalModule extends Module implements uu.m {
                } else {
                   if (this.B.getValue() && !this.a()) {
                      class_1511 var14 = null;
-                     AutoCrystalModule.f var16 = null;
+                     AutoCrystalModule.Type_f var16 = null;
                      class_243 var18 = null;
 
                      for (class_1297 var8 : mc.field_1687.method_18112()) {
-                        if (var8 instanceof class_1511 var9 && this.t.T(var1, var8.method_5628()) && !(cr.M(var8) > this.r())) {
-                           AutoCrystalModule.f var10 = this.b(var8.method_73189(), var3);
+                        if (var8 instanceof class_1511 var9 && this.t.T(var1, var8.method_5628()) && !(cr.M(var8) > this.r$asdouble())) {
+                           AutoCrystalModule.Type_f var10 = this.b(var8.method_73189(), var3);
                            if (var10 != null && (var16 == null || !(var10.value() <= var16.value()))) {
                               Optional var11 = this.c(var9, null);
                               if (!var11.isEmpty()) {
@@ -553,7 +553,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                      }
 
                      if (var14 != null) {
-                        this.S = new AutoCrystalModule.a(null, var14, var16.target(), var1, var18, null);
+                        this.S = new AutoCrystalModule.Type_a(null, var14, var16.target(), var1, var18, null);
                         this.a(this.S, var1);
                         return;
                      }
@@ -567,12 +567,12 @@ public final class AutoCrystalModule extends Module implements uu.m {
                      this.u = "Waiting for crystal spawn";
                   } else if (!this.t.f(var1)) {
                      this.u = "Placement cooldown";
-                  } else if (this.b() == -1) {
+                  } else if (this.b$asint() == -1) {
                      this.u = "No crystals in hands or hotbar";
                   } else {
                      class_3965 var15 = null;
-                     AutoCrystalModule.f var17 = null;
-                     AutoCrystalModule.m var19 = new AutoCrystalModule.m();
+                     AutoCrystalModule.Type_f var17 = null;
+                     AutoCrystalModule.Type_m var19 = new AutoCrystalModule.Type_m();
                      int var20 = (int)Math.ceil(this.N());
                      class_2338 var21 = class_2338.method_49638(mc.field_1724.method_33571());
 
@@ -581,7 +581,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                         class_3965 var12 = this.S(var25, null);
                         if (var12 != null) {
                            var19.U++;
-                           AutoCrystalModule.f var13 = this.y(class_243.method_24955(var25.method_10084()), var3, var19, null, true, false);
+                           AutoCrystalModule.Type_f var13 = this.y(class_243.method_24955(var25.method_10084()), var3, var19, null, true, false);
                            if (var13 != null && (var17 == null || var13.value() > var17.value())) {
                               var15 = var12;
                               var17 = var13;
@@ -590,7 +590,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                      }
 
                      if (this.O1.getValue() && (var17 == null || !var17.lethal() && !this.H.G("Damage"))) {
-                        AutoCrystalModule.a var23 = this.u(var3, var17, var1, var19);
+                        AutoCrystalModule.Type_a var23 = this.u(var3, var17, var1, var19);
                         if (var23 != null) {
                            this.S = var23;
                            this.a(this.S, var1);
@@ -606,7 +606,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                      if (var15 == null) {
                         this.u = this.j(var19);
                      } else {
-                        this.S = new AutoCrystalModule.a(var15.method_17777(), null, var17.target(), var1, var15.method_17784(), null);
+                        this.S = new AutoCrystalModule.Type_a(var15.method_17777(), null, var17.target(), var1, var15.method_17784(), null);
                         this.a(this.S, var1);
                      }
                   }
@@ -616,7 +616,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private AutoCrystalModule.a u(List<class_1309> var1, AutoCrystalModule.f var2, long var3, AutoCrystalModule.m var5) {
+   private AutoCrystalModule.Type_a u(List<class_1309> var1, AutoCrystalModule.Type_f var2, long var3, AutoCrystalModule.Type_m var5) {
       boolean var6 = this.H.G("Lethal");
       double var7 = var2 == null ? Double.NaN : var2.damage();
       if (var3 < this.OR) {
@@ -653,19 +653,19 @@ public final class AutoCrystalModule extends Module implements uu.m {
             }
 
             if (var18 < Double.MAX_VALUE) {
-               var14.add(new AutoCrystalModule.b(var16.method_10062(), var18));
+               var14.add(new AutoCrystalModule.Type_b(var16.method_10062(), var18));
             }
          }
       }
 
-      var14.sort(Comparator.comparingDouble(AutoCrystalModule.b::distance));
-      AutoCrystalModule.m var26 = new AutoCrystalModule.m();
-      AutoCrystalModule.f var27 = null;
+      var14.sort(Comparator.comparingDouble(AutoCrystalModule.Type_b::distance));
+      AutoCrystalModule.Type_m var26 = new AutoCrystalModule.Type_m();
+      AutoCrystalModule.Type_f var27 = null;
       class_3965 var28 = null;
       class_2338 var29 = null;
       int var19 = 0;
 
-      for (AutoCrystalModule.b var31 : var14.subList(0, Math.min(96, var14.size()))) {
+      for (AutoCrystalModule.Type_b var31 : var14.subList(0, Math.min(96, var14.size()))) {
          if (var19 >= 24) {
             break;
          }
@@ -676,7 +676,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
             if (var23 != null) {
                var26.U++;
                var19++;
-               AutoCrystalModule.f var33 = this.y(class_243.method_24955(var32.method_10084()), var1, var26, var32, true, var6);
+               AutoCrystalModule.Type_f var33 = this.y(class_243.method_24955(var32.method_10084()), var1, var26, var32, true, var6);
                if (var33 != null
                   && y(this.H.getValue(), var7, false, var33.damage(), var33.lethal(), this.v.getValue())
                   && (var27 == null || !(var33.value() <= var27.value()))) {
@@ -692,13 +692,13 @@ public final class AutoCrystalModule extends Module implements uu.m {
          this.c = this.Z(var26, var6);
          return null;
       } else {
-         return new AutoCrystalModule.a(var29, null, var27.target(), var3, var28.method_17784(), var28);
+         return new AutoCrystalModule.Type_a(var29, null, var27.target(), var3, var28.method_17784(), var28);
       }
    }
 
    private boolean H(class_2338 var1, class_243 var2, double var3) {
       if (!(var2.method_1025(class_243.method_24953(var1)) > (var3 + 1.0) * (var3 + 1.0)) && fk.v(var1) && mc.field_1687.method_22347(var1.method_10084())) {
-         if (this.B.getValue() && ug.L(var2, b(var1)) > this.r()) {
+         if (this.B.getValue() && ug.L(var2, b(var1)) > this.r$asdouble()) {
             return false;
          }
 
@@ -740,7 +740,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private String Z(AutoCrystalModule.m var1, boolean var2) {
+   private String Z(AutoCrystalModule.Type_m var1, boolean var2) {
       if (var1.U == 0) {
          return "No reachable obsidian or bedrock base, or open spot to place one";
       } else {
@@ -772,7 +772,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private String j(AutoCrystalModule.m var1) {
+   private String j(AutoCrystalModule.Type_m var1) {
       if (var1.U == 0) {
          return "No reachable obsidian or bedrock base";
       } else {
@@ -794,7 +794,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       return Math.min(this.Or.getValue(), Math.min(this.F.getValue(), mc.field_1724.method_55754()));
    }
 
-   private double r() {
+   private double r$asdouble() {
       return Math.min(this.Or.getValue(), Math.min(this.Oy.getValue(), mc.field_1724.method_55755()));
    }
 
@@ -802,8 +802,8 @@ public final class AutoCrystalModule extends Module implements uu.m {
       return mc.field_1724.method_6059(class_1294.field_5911) && mc.field_1724.method_45325(class_5134.field_23721) <= 0.0;
    }
 
-   private boolean E(AutoCrystalModule.a var1) {
-      if (this.r() && this.C(var1.victim())) {
+   private boolean E(AutoCrystalModule.Type_a var1) {
+      if (this.r$asboolean() && this.C(var1.victim())) {
          long var2 = mc.field_1687.method_75260();
          if (var1.crystal() != null) {
             return this.B.getValue()
@@ -817,7 +817,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                && this.O1.getValue()
                && this.t.f(var2)
                && var2 >= this.OR
-               && this.b() != -1
+               && this.b$asint() != -1
                && fk.T(class_1802.field_8281, this.O2.getValue()) != -1
                && this.H(var1.base(), var4, this.N())
                && this.N(var1.base())
@@ -827,7 +827,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
          } else {
             return this.P.getValue()
                && this.t.f(var2)
-               && this.b() != -1
+               && this.b$asint() != -1
                && this.S(var1.base(), var1.aim()) != null
                && this.y(class_243.method_24955(var1.base().method_10084()), List.of(var1.victim()), null, null, true, false) != null;
          }
@@ -836,11 +836,11 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private boolean O(AutoCrystalModule.a var1) {
+   private boolean O(AutoCrystalModule.Type_a var1) {
       if (var1.support() != null) {
          return this.w(var1.support(), var1.base(), mc.field_1724.method_5720()) != null;
       } else {
-         return var1.crystal() != null ? cr.B(var1.crystal(), this.r()) : cr.Y(var1.base(), this.N()) != null;
+         return var1.crystal() != null ? cr.B(var1.crystal(), this.r$asdouble()) : cr.Y(var1.base(), this.N()) != null;
       }
    }
 
@@ -875,7 +875,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private boolean G(AutoCrystalModule.a var1) {
+   private boolean G(AutoCrystalModule.Type_a var1) {
       return this.S == var1
          && this.OG == mc.field_1687.method_75260()
          && this.E(var1)
@@ -883,13 +883,13 @@ public final class AutoCrystalModule extends Module implements uu.m {
          && this.O(var1);
    }
 
-   private void a(AutoCrystalModule.a var1, long var2) {
+   private void a(AutoCrystalModule.Type_a var1, long var2) {
       class_2338 var4 = var1.base() != null ? var1.base() : var1.crystal().method_24515().method_10074();
       this.A.x(var4);
       wc.t(var1.victim());
       this.m = var1.victim();
       this.OG = var2;
-      Object var5 = var1.support() != null ? new AutoCrystalModule.n(var1.base()) : (var1.crystal() == null ? var1.base() : var1.crystal());
+      Object var5 = var1.support() != null ? new AutoCrystalModule.Type_n(var1.base()) : (var1.crystal() == null ? var1.base() : var1.crystal());
       if (!Objects.equals(this.z, var5) || this.n != var1.victim()) {
          this.O.z();
       }
@@ -897,7 +897,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       this.z = var5;
       this.n = var1.victim();
       if (var1.crystal() != null) {
-         cr.U(this, var1.crystal(), this.r(), false, () -> this.G(var1), 1, () -> {
+         cr.U(this, var1.crystal(), this.r$asdouble(), false, () -> this.G(var1), 1, () -> {
             this.t.P(mc.field_1687.method_75260(), var1.crystal().method_5628(), this.Q.getValue().intValue(), this.Oe.getValue().intValue());
             this.D = var4;
             this.u = "Waiting for crystal removal";
@@ -914,7 +914,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private void F(AutoCrystalModule.a var1) {
+   private void F(AutoCrystalModule.Type_a var1) {
       class_3965 var2 = this.w(var1.support(), var1.base(), mc.field_1724.method_5720());
       int var3 = fk.T(class_1802.field_8281, this.O2.getValue());
       if (var2 != null && var3 != -1) {
@@ -951,7 +951,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private int b() {
+   private int b$asint() {
       if (mc.field_1724.method_6079().method_31574(class_1802.field_8301)) {
          return -2;
       }
@@ -984,7 +984,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
                return null;
             }
 
-            if (this.B.getValue() && ug.L(var4, b(var1)) > this.r()) {
+            if (this.B.getValue() && ug.L(var4, b(var1)) > this.r$asdouble()) {
                return null;
             }
 
@@ -1013,7 +1013,7 @@ public final class AutoCrystalModule extends Module implements uu.m {
 
    private void K(class_2338 var1) {
       class_3965 var2 = cr.Y(var1, this.N());
-      int var3 = this.b();
+      int var3 = this.b$asint();
       if (var2 != null && var3 != -1 && this.S(var1, var2.method_17784()) != null) {
          int var4 = mc.field_1724.method_31548().method_67532();
          int var5 = var3 >= 0 && var3 != var4 ? 1 : 0;
@@ -1044,19 +1044,19 @@ public final class AutoCrystalModule extends Module implements uu.m {
       }
    }
 
-   private record a(class_2338 base, class_1511 crystal, class_1309 victim, long created, class_243 aim, class_3965 support) {
+   private record Type_a(class_2338 base, class_1511 crystal, class_1309 victim, long created, class_243 aim, class_3965 support) {
    }
 
-   private record b(class_2338 pos, double distance) {
+   private record Type_b(class_2338 pos, double distance) {
    }
 
-   private record f(class_1309 target, double damage, double self, boolean lethal) {
+   private record Type_f(class_1309 target, double damage, double self, boolean lethal) {
       double value() {
          return this.lethal ? 1000.0 - this.self : this.damage - this.self * 0.25;
       }
    }
 
-   private static final class m {
+   private static final class Type_m {
       int U;
       int P;
       double m = Double.MAX_VALUE;
@@ -1065,6 +1065,6 @@ public final class AutoCrystalModule extends Module implements uu.m {
       double q = Double.NaN;
    }
 
-   private record n(class_2338 pos) {
+   private record Type_n(class_2338 pos) {
    }
 }

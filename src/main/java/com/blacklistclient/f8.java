@@ -47,7 +47,7 @@ public final class f8 implements AutoCloseable {
          }
       }
 
-      CustomSkyModule var0 = CustomSkyModule.M();
+      CustomSkyModule var0 = CustomSkyModule.M$asCustomSkyModule();
       if (j != null && (var0 == null || !var0.isOperational() || class_310.method_1551().field_1687 == null) && j.t != null) {
          j.close();
          q8.G("Sky", "Sky renderer disabled; GPU resources released");
@@ -55,7 +55,7 @@ public final class f8 implements AutoCloseable {
    }
 
    public boolean J(class_276 var1, CustomSkyModule var2) {
-      if (!Y(var2.V())) {
+      if (!Y(var2.V$asString())) {
          return false;
       }
 
@@ -66,13 +66,13 @@ public final class f8 implements AutoCloseable {
             this.x();
          }
 
-         if (!var2.V().equals(this.h)) {
+         if (!var2.V$asString().equals(this.h)) {
             if (this.t != null) {
                this.t.close();
             }
 
             this.y = Double.NaN;
-            this.h = var2.V();
+            this.h = var2.V$asString();
             this.t = this.M.computeIfAbsent(this.h, var0 -> {
                return switch (var0) {
                   case "Ocean" -> new iu();
@@ -91,10 +91,10 @@ public final class f8 implements AutoCloseable {
          this.t.render(this.F);
          return true;
       } catch (RuntimeException | IOException var11) {
-         g.add(var2.V());
+         g.add(var2.V$asString());
          E = t_.g;
          this.close();
-         q8.u("Sky", var2.V() + " failed; using vanilla sky until F3+T or disable/enable; generation=" + this.q, var11);
+         q8.u("Sky", var2.V$asString() + " failed; using vanilla sky until F3+T or disable/enable; generation=" + this.q, var11);
          return false;
       } finally {
          this.F.X = null;

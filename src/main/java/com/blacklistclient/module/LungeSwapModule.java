@@ -207,7 +207,7 @@ public final class LungeSwapModule extends Module {
 
    @Override
    public void onEnable() {
-      this.o();
+      this.o$asvoid();
       this.V = mc.field_1724;
       this.e = mc.field_1687;
       this.s = "Ready";
@@ -237,14 +237,14 @@ public final class LungeSwapModule extends Module {
       this.e = null;
    }
 
-   private boolean o() {
+   private boolean o$asboolean() {
       return this.isInGame()
          && this.V == mc.field_1724
          && this.e == mc.field_1687
          && mc.field_1724.method_5805()
          && !mc.field_1724.method_7325()
          && mc.field_1755 == null
-         && (bn.q(mc) || wp.o() && bn.x(mc, wp.z.u));
+         && (bn.q(mc) || wp.o$asboolean() && bn.x(mc, wp.z.u));
    }
 
    @Override
@@ -267,7 +267,7 @@ public final class LungeSwapModule extends Module {
          this.x();
       }
 
-      if (!this.o()) {
+      if (!this.o$asboolean()) {
          this.M(true);
          this.s = "Paused";
       } else {
@@ -300,7 +300,7 @@ public final class LungeSwapModule extends Module {
          }
 
          if (this.P == LungeSwapModule.h.a) {
-            this.T();
+            this.T$asvoid();
          } else if (this.P == LungeSwapModule.h.B) {
             this.K();
          } else {
@@ -400,7 +400,7 @@ public final class LungeSwapModule extends Module {
    }
 
    private void K(boolean var1) {
-      String var2 = this.T();
+      String var2 = this.T$asString();
       if (var2 != null) {
          this.s = var2;
          if (var1) {
@@ -424,7 +424,7 @@ public final class LungeSwapModule extends Module {
       }
    }
 
-   private String T() {
+   private String T$asString() {
       class_746 var1 = mc.field_1724;
       return th.P(var1.method_7344().method_7586(), var1.method_31549().field_7477, var1.method_5799(), var1.method_5765(), var1.method_6128());
    }
@@ -501,10 +501,10 @@ public final class LungeSwapModule extends Module {
       return (float)(1.0 / ((class_1320)var2.method_6198().comp_349()).method_6165(var6) * 20.0);
    }
 
-   private void T() {
+   private void T$asvoid() {
       th.o var1 = this.I();
       if (var1 == null) {
-         this.o();
+         this.o$asvoid();
          this.s = "No Lunge spear in hotbar";
       } else {
          if (this.m < 0) {
@@ -551,7 +551,7 @@ public final class LungeSwapModule extends Module {
    }
 
    private boolean w() {
-      if (!wp.o()) {
+      if (!wp.o$asboolean()) {
          return false;
       }
 
@@ -562,7 +562,7 @@ public final class LungeSwapModule extends Module {
    }
 
    private String X() {
-      if (!this.isRuntimeActive() || !this.o()) {
+      if (!this.isRuntimeActive() || !this.o$asboolean()) {
          return "the game";
       } else if (!fs.o(this)) {
          return "the hotbar";
@@ -570,7 +570,7 @@ public final class LungeSwapModule extends Module {
          return "free hands";
       } else if (this.A() && bn.v(mc) > 0) {
          return "the miss delay";
-      } else if (this.T() != null) {
+      } else if (this.T$asString() != null) {
          return "the Lunge conditions";
       } else {
          return this.D >= 0 && this.A(this.D) ? null : "the spear";
@@ -646,7 +646,7 @@ public final class LungeSwapModule extends Module {
       } else {
          q8.G("LungeSwap", "Charge interrupted after {} ticks: slot {} selected", this.K, var1.method_31548().method_67532() + 1);
          cr.p(this);
-         this.o();
+         this.o$asvoid();
          this.s = "Swap interrupted";
       }
    }
@@ -701,7 +701,7 @@ public final class LungeSwapModule extends Module {
          }
       }
 
-      this.o();
+      this.o$asvoid();
    }
 
    private void M(boolean var1) {
@@ -711,13 +711,13 @@ public final class LungeSwapModule extends Module {
       }
 
       if (!var1 || this.P != LungeSwapModule.h.X && this.P != LungeSwapModule.h.B) {
-         this.o();
+         this.o$asvoid();
       } else {
          this.R();
       }
    }
 
-   private void o() {
+   private void o$asvoid() {
       this.P = LungeSwapModule.h.e;
       this.E = false;
       this.y = this.D = -1;

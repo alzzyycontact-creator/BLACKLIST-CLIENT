@@ -54,7 +54,7 @@ public final class RemovalsModule extends Module {
       return q0.V.stream().map(this.j::get).toList();
    }
 
-   public static RemovalsModule o() {
+   public static RemovalsModule o$asRemovalsModule() {
       return z;
    }
 
@@ -69,7 +69,7 @@ public final class RemovalsModule extends Module {
       }
    }
 
-   public static boolean o() {
+   public static boolean o$asboolean() {
       return z != null && z.isEnabled() ? q0.z(RemovalsModule::o) : false;
    }
 

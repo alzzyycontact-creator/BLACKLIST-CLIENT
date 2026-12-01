@@ -198,48 +198,11 @@ final class g5 {
       return new SslHandler(var1);
    }
 
-   static final class j extends ChannelInitializer<Channel> {
-      private final id.u j;
-      private final String n;
-      private final FullHttpRequest D;
-      private final CompletableFuture<g5.x> p;
-
-      j(id.u var1, String var2, FullHttpRequest var3, CompletableFuture<g5.x> var4) {
-         this.j = var1;
-         this.n = var2;
-         this.D = var3;
-         this.p = var4;
-      }
-
-      protected void initChannel(Channel var1) throws Exception {
-         var1.pipeline()
-            .addLast("blacklist_proxy", new w9(this.j))
-            .addLast("tls", g5.C(this.n))
-            .addLast("http", new HttpClientCodec())
-            .addLast("aggregate", new HttpObjectAggregator(65536))
-            .addLast("blacklist_response", new g5.q(this.D, this.p));
-      }
-   }
-
-   static final class k extends ChannelInitializer<Channel> {
-      private final id.u l;
-      private final CompletableFuture<Void> e;
-
-      k(id.u var1, CompletableFuture<Void> var2) {
-         this.l = var1;
-         this.e = var2;
-      }
-
-      protected void initChannel(Channel var1) {
-         var1.pipeline().addLast("blacklist_proxy", new w9(this.l)).addLast("blacklist_probe", new g5.w(this.e));
-      }
-   }
-
-   static final class q extends SimpleChannelInboundHandler<FullHttpResponse> {
+   static final class Type_q extends SimpleChannelInboundHandler<FullHttpResponse> {
       private final FullHttpRequest p;
       private final CompletableFuture<g5.x> N;
 
-      q(FullHttpRequest var1, CompletableFuture<g5.x> var2) {
+      Type_q(FullHttpRequest var1, CompletableFuture<g5.x> var2) {
          this.p = var1;
          this.N = var2;
       }
@@ -266,6 +229,43 @@ final class g5 {
          if (this.p.refCnt() > 0) {
             this.p.release();
          }
+      }
+   }
+
+   static final class j extends ChannelInitializer<Channel> {
+      private final id.u j;
+      private final String n;
+      private final FullHttpRequest D;
+      private final CompletableFuture<g5.x> p;
+
+      j(id.u var1, String var2, FullHttpRequest var3, CompletableFuture<g5.x> var4) {
+         this.j = var1;
+         this.n = var2;
+         this.D = var3;
+         this.p = var4;
+      }
+
+      protected void initChannel(Channel var1) throws Exception {
+         var1.pipeline()
+            .addLast("blacklist_proxy", new w9(this.j))
+            .addLast("tls", g5.C(this.n))
+            .addLast("http", new HttpClientCodec())
+            .addLast("aggregate", new HttpObjectAggregator(65536))
+            .addLast("blacklist_response", new g5.Type_q(this.D, this.p));
+      }
+   }
+
+   static final class k extends ChannelInitializer<Channel> {
+      private final id.u l;
+      private final CompletableFuture<Void> e;
+
+      k(id.u var1, CompletableFuture<Void> var2) {
+         this.l = var1;
+         this.e = var2;
+      }
+
+      protected void initChannel(Channel var1) {
+         var1.pipeline().addLast("blacklist_proxy", new w9(this.l)).addLast("blacklist_probe", new g5.w(this.e));
       }
    }
 

@@ -33,7 +33,7 @@ public final class AutoMLGModule extends Module {
    private final lo J = this.addSetting(new lo("Fall Distance", "Blocks fallen before the water bucket is readied", 8.0, 3.0, 40.0, 1.0));
    private final l3 E = this.addSetting(new l3("Pick Up", "Pick the water back up after landing", true));
    private final fs d = new fs(this);
-   private AutoMLGModule.g r = AutoMLGModule.g.w;
+   private AutoMLGModule.Type_g r = AutoMLGModule.Type_g.w;
    private class_746 T;
    private class_638 g;
    private float A;
@@ -79,7 +79,7 @@ public final class AutoMLGModule extends Module {
    @Override
    public void onDisable() {
       cr.p(this);
-      if (this.r != AutoMLGModule.g.w && this.T != null && this.T == getMc().field_1724) {
+      if (this.r != AutoMLGModule.Type_g.w && this.T != null && this.T == getMc().field_1724) {
          this.d.o(mc, true);
          this.T.method_36457(this.A);
       }
@@ -91,12 +91,12 @@ public final class AutoMLGModule extends Module {
 
    private void u() {
       cr.p(this);
-      this.r = AutoMLGModule.g.w;
+      this.r = AutoMLGModule.Type_g.w;
       this.K = 0;
    }
 
-   private boolean l() {
-      wp.z var1 = wp.o();
+   private boolean l$asboolean() {
+      wp.z var1 = wp.o$aswp_z();
       return !cr.f() || mc.field_1755 != null || var1 != wp.z.D;
    }
 
@@ -109,18 +109,18 @@ public final class AutoMLGModule extends Module {
          this.g = mc.field_1687;
       }
 
-      int var10000 = this.l();
+      int var10000 = this.l$asboolean();
       boolean var2 = false;
       byte var1 = (byte)var10000;
       var10000 = Integer.signum(var1);
       if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
-         if (this.r != AutoMLGModule.g.w) {
+         if (this.r != AutoMLGModule.Type_g.w) {
             this.N = "Paused";
          }
       } else {
          switch (this.r) {
             case w:
-               this.l();
+               this.l$asvoid();
                break;
             case B:
                this.B();
@@ -134,7 +134,7 @@ public final class AutoMLGModule extends Module {
       }
    }
 
-   private void l() {
+   private void l$asvoid() {
       class_1656 var1 = this.T.method_31549();
       if (!var1.field_7479
          && !var1.field_7480
@@ -148,7 +148,7 @@ public final class AutoMLGModule extends Module {
          } else {
             this.A = this.T.method_36455();
             this.K = 0;
-            this.r = AutoMLGModule.g.B;
+            this.r = AutoMLGModule.Type_g.B;
             this.N = "Falling";
             this.O(class_1802.field_8705);
             q8.v(
@@ -170,7 +170,7 @@ public final class AutoMLGModule extends Module {
             cr.y(this, this::f, this::J);
          }
       } else {
-         this.r = AutoMLGModule.g.t;
+         this.r = AutoMLGModule.Type_g.t;
          this.R();
       }
    }
@@ -180,9 +180,9 @@ public final class AutoMLGModule extends Module {
       this.K++;
       if (this.K > 40) {
          this.N = "Pick up timed out";
-         this.r = AutoMLGModule.g.t;
+         this.r = AutoMLGModule.Type_g.t;
       } else if (I(this.T.method_24828(), this.T.method_5799(), this.K)) {
-         cr.y(this, this::k, () -> this.r == AutoMLGModule.g.X && this.F(class_1802.field_8550));
+         cr.y(this, this::k, () -> this.r == AutoMLGModule.Type_g.X && this.F(class_1802.field_8550));
       }
    }
 
@@ -210,7 +210,7 @@ public final class AutoMLGModule extends Module {
    }
 
    private boolean J() {
-      return this.r == AutoMLGModule.g.B
+      return this.r == AutoMLGModule.Type_g.B
          && !this.T.method_24828()
          && !this.T.method_5799()
          && Math.abs(this.T.method_36455() - 89.5F) < 0.5F
@@ -255,7 +255,7 @@ public final class AutoMLGModule extends Module {
          if (!this.Y(class_1802.field_8705)) {
             this.N = "Water placement rejected";
          } else {
-            this.r = this.E.getValue() ? AutoMLGModule.g.X : AutoMLGModule.g.t;
+            this.r = this.E.getValue() ? AutoMLGModule.Type_g.X : AutoMLGModule.Type_g.t;
             this.K = 0;
             this.N = "Water placed";
             q8.v("AutoMLG", "Water placed after {} blocks", String.format(Locale.ROOT, "%.1f", this.T.field_6017));
@@ -266,11 +266,11 @@ public final class AutoMLGModule extends Module {
    private void k() {
       boolean var1 = this.Y(class_1802.field_8550);
       this.N = var1 ? "Water picked up" : "Pick up rejected";
-      this.r = AutoMLGModule.g.t;
+      this.r = AutoMLGModule.Type_g.t;
       q8.v("AutoMLG", "Pick up {}", var1 ? "requested" : "rejected locally");
    }
 
-   public enum g {
+   public enum Type_g {
       w,
       B,
       X,

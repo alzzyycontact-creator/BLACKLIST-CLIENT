@@ -29,7 +29,7 @@ public final class WavingFoliageModule extends Module {
 
    @Override
    public String getStatus() {
-      return this.isRuntimeActive() && qs.k() ? "Material fallback" : "";
+      return this.isRuntimeActive() && qs.k$asboolean() ? "Material fallback" : "";
    }
 
    public static WavingFoliageModule y() {

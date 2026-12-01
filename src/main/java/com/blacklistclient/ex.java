@@ -53,9 +53,9 @@ public final class ex {
    private static long P;
    private static boolean O;
 
-   private static boolean n() {
+   private static boolean n$asboolean() {
       RealisticWaterModule var0 = RealisticWaterModule.C();
-      return var0 != null && var0.isRuntimeActive() && var0.M.getValue() && !qs.k();
+      return var0 != null && var0.isRuntimeActive() && var0.M.getValue() && !qs.k$asboolean();
    }
 
    public static int s() {
@@ -63,7 +63,7 @@ public final class ex {
    }
 
    public static boolean P(class_2338 var0) {
-      return n() && v.contains(var0.method_10063());
+      return n$asboolean() && v.contains(var0.method_10063());
    }
 
    public static double c() {
@@ -83,7 +83,7 @@ public final class ex {
    }
 
    public static void V(class_2338 var0, class_2680 var1, class_2680 var2) {
-      if (n()) {
+      if (n$asboolean()) {
          class_310 var3 = class_310.method_1551();
          if (var3 != null
             && var3.field_1687 != null
@@ -185,7 +185,7 @@ public final class ex {
    }
 
    public static void o(class_310 var0) {
-      if (!n()) {
+      if (!n$asboolean()) {
          if (t > 0 || !v.isEmpty()) {
             v();
          }
@@ -233,7 +233,7 @@ public final class ex {
       }
 
       for (int var27 = 0; var27 < 2; var27++) {
-         n();
+         n$asvoid();
          Arrays.fill(s, 0, t, 0.0);
          Arrays.fill(I, 0, t, 0.0);
          Arrays.fill(c, 0, t, 0.0);
@@ -307,7 +307,7 @@ public final class ex {
       }
    }
 
-   private static void n() {
+   private static void n$asvoid() {
       Arrays.fill(g, -1);
       int var0 = 0;
 

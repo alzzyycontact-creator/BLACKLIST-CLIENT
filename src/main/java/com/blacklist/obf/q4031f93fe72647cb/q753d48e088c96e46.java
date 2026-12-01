@@ -21,7 +21,7 @@ public abstract class q753d48e088c96e46 {
    @Inject(method = "method_2385", at = @At("HEAD"))
    private void x(class_332 var1, class_1735 var2, int var3, int var4, CallbackInfo var5) {
       GUIAnimationModule var6 = GUIAnimationModule.Z();
-      this.l = var6 != null && var6.L();
+      this.l = var6 != null && var6.L$asboolean();
       if (this.l) {
          float var7 = var6.R(var2, var2 == this.field_2787 && var2.method_7682());
          var1.method_51448().pushMatrix();

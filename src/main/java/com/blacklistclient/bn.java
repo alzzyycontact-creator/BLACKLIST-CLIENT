@@ -66,7 +66,7 @@ public final class bn {
    }
 
    public static boolean x(class_310 var0, wp.z var1) {
-      wp.z var2 = wp.o();
+      wp.z var2 = wp.o$aswp_z();
       return cr.f()
          && var0.method_18506() == null
          && var0.method_1569()

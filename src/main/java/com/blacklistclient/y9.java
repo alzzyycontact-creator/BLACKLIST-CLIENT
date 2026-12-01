@@ -46,9 +46,9 @@ public final class y9 {
       return this.y < 2048;
    }
 
-   public void X(y9.b var1, long var2) {
+   public void X(y9.Type_b var1, long var2) {
       this.F = this.F + Math.max(0L, var2);
-      if (var1 == y9.b.E) {
+      if (var1 == y9.Type_b.E) {
          this.j = this.j + Math.max(0L, var2);
       }
    }
@@ -62,8 +62,8 @@ public final class y9 {
       this.k.addLast(var1);
    }
 
-   public void U(long var1, long var3, String var5, boolean var6, boolean var7, y9.b var8, long var9) {
-      if (var8 == y9.b.E) {
+   public void U(long var1, long var3, String var5, boolean var6, boolean var7, y9.Type_b var8, long var9) {
+      if (var8 == y9.Type_b.E) {
          this.j++;
       }
 
@@ -156,19 +156,16 @@ public final class y9 {
       return List.copyOf(var2);
    }
 
-   public y9.s V() {
-      return new y9.s(this.r, this.j, this.e, this.b, this.f, this.F, this.Z, this.z, this.V, this.M.size());
+   public y9.Type_s V() {
+      return new y9.Type_s(this.r, this.j, this.e, this.b, this.f, this.F, this.Z, this.z, this.V, this.M.size());
    }
 
-   public enum b {
+   public enum Type_b {
       u,
       E;
    }
 
-   private record d(long chunk, String identity, boolean clue, long tick) {
-   }
-
-   public record s(
+   public record Type_s(
       long chunks,
       long updates,
       long clues,
@@ -182,6 +179,9 @@ public final class y9 {
    ) {
    }
 
-   public record w(long position, long chunk, String before, String after, String transition, y9.b source, long tick) {
+   private record d(long chunk, String identity, boolean clue, long tick) {
+   }
+
+   public record w(long position, long chunk, String before, String after, String transition, y9.Type_b source, long tick) {
    }
 }

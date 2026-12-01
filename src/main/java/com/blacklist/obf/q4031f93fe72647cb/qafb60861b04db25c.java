@@ -79,7 +79,7 @@ public abstract class qafb60861b04db25c extends class_437 {
    @Inject(method = "method_25402", at = @At("HEAD"), cancellable = true)
    private void v(class_11909 var1, boolean var2, CallbackInfoReturnable<Boolean> var3) {
       this.F.P(this.field_22787.method_1569(), this.m == this.field_22787.field_1687);
-      if (!this.T() || !this.F.O() && !this.r.y()) {
+      if (!this.T() || !this.F.O$asboolean() && !this.r.y()) {
          if (this.T() && this.w(var1.comp_4798(), var1.comp_4799())) {
             this.F.o();
             this.r.K();

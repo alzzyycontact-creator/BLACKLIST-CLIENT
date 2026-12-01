@@ -9,7 +9,7 @@ public final class l8 {
    private static final int[][] a = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
    private static final int[][] P;
    private static final int[][] L;
-   private final l8.h y;
+   private final l8.Type_h y;
    private final Map<Long, Integer> e = new HashMap<>();
    private final Map<Long, l8.g> S = new HashMap<>();
    private final double X;
@@ -25,7 +25,7 @@ public final class l8 {
    static final double H = 0.25;
    static final int r = 24;
 
-   private l8(l8.h var1, double var2, double var4, double var6, double var8, int var10, boolean var11, boolean var12) {
+   private l8(l8.Type_h var1, double var2, double var4, double var6, double var8, int var10, boolean var11, boolean var12) {
       this.y = var1;
       this.X = var2;
       this.K = var4;
@@ -36,7 +36,7 @@ public final class l8 {
       this.E = var12;
    }
 
-   public static l8.c b(l8.h var0, double var1, double var3, double var5, double var7, int var9, boolean var10, boolean var11) {
+   public static l8.c b(l8.Type_h var0, double var1, double var3, double var5, double var7, int var9, boolean var10, boolean var11) {
       if (var0 != null && Double.isFinite(var1) && Double.isFinite(var3)) {
          l8 var12 = new l8(var0, var1, var3, var5, var7, Math.clamp(var9, 0, 512), var10, var11);
          return var12.l();
@@ -293,6 +293,12 @@ public final class l8 {
       }
    }
 
+   public interface Type_h {
+      int surface(int var1, int var2);
+
+      l8.g ground(int var1, int var2, int var3);
+   }
+
    public record c(int x, int y, int z, double score, boolean water) {
    }
 
@@ -303,11 +309,5 @@ public final class l8 {
       e,
       C,
       q;
-   }
-
-   public interface h {
-      int surface(int var1, int var2);
-
-      l8.g ground(int var1, int var2, int var3);
    }
 }

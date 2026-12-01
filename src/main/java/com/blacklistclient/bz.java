@@ -1,7 +1,7 @@
 package com.blacklistclient;
 
 public final class bz {
-   public bz.o X = bz.o.H;
+   public bz.Type_o X = bz.Type_o.H;
    public String k = "";
    public double p;
    public double A;
@@ -27,14 +27,14 @@ public final class bz {
    public boolean S;
 
    public void g() {
-      if (this.X == bz.o.B || this.X == bz.o.x) {
+      if (this.X == bz.Type_o.B || this.X == bz.Type_o.x) {
          this.Q = this.M;
          this.e = 0.0;
-         this.X = bz.o.X;
+         this.X = bz.Type_o.X;
       }
    }
 
-   public enum o {
+   public enum Type_o {
       B,
       x,
       X,

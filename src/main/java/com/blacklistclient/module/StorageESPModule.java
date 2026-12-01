@@ -190,7 +190,7 @@ public class StorageESPModule extends Module {
    public List<lb<?>> b() {
       ArrayList var1 = new ArrayList<>(this.d.v());
       var1.addAll(this.d.P());
-      var1.addAll(this.d.t());
+      var1.addAll(this.d.t$asList());
       var1.addAll(List.of(this.J, this.T, this.R));
       return List.copyOf(var1);
    }
@@ -309,7 +309,7 @@ public class StorageESPModule extends Module {
       }
    }
 
-   private boolean p(class_2586 var1) {
+   private boolean p$asboolean(class_2586 var1) {
       if (!var1.method_11015() && this.w(var1)) {
          class_2338 var2 = var1.method_11016();
          class_2818 var3 = mc.field_1687.method_2935().method_21730(var2.method_10263() >> 4, var2.method_10260() >> 4);
@@ -340,7 +340,7 @@ public class StorageESPModule extends Module {
                class_243 var4 = this.W.getValue() ? J(var3.method_71156(), var3.method_23767(), mc.field_1724.method_73189(), this.f.getValue()) : null;
 
                for (class_2586 var6 : this.g) {
-                  if (this.p(var6)) {
+                  if (this.p$asboolean(var6)) {
                      double var7 = mc.field_1724.method_73189().method_1022(class_243.method_24953(var6.method_11016()));
                      if (!(var7 >= this.c.getValue())) {
                         if (var1++ >= this.Y.getValue().intValue()) {
@@ -391,7 +391,7 @@ public class StorageESPModule extends Module {
                      break;
                   }
 
-                  if (this.p(var18)) {
+                  if (this.p$asboolean(var18)) {
                      class_2338 var19 = var18.method_11016();
                      double var20 = mc.field_1724.method_73189().method_1022(class_243.method_24953(var19));
                      if (!(var20 >= this.c.getValue()) && !(var20 > this.u.getValue())) {
@@ -402,7 +402,7 @@ public class StorageESPModule extends Module {
                               continue;
                            }
 
-                           if (mc.field_1687.method_8321(var22) instanceof class_2595 var24 && this.p(var24)) {
+                           if (mc.field_1687.method_8321(var22) instanceof class_2595 var24 && this.p$asboolean(var24)) {
                               var23 = var23.method_991(this.Y(var24));
                            } else {
                               var22 = null;
@@ -421,7 +421,7 @@ public class StorageESPModule extends Module {
                               String var29 = var18 instanceof class_2636 var30 ? this.G(var30) : null;
                               class_5250 var45 = class_2561.method_43470(this.c(K(var18, var22 != null)) + " ")
                                  .method_10852(class_2561.method_43470(w(var29, var20)).method_54663(14211288));
-                              class_1799 var31 = this.T.getValue() ? this.p(var18) : class_1799.field_8037;
+                              class_1799 var31 = this.T.getValue() ? this.p$asclass_1799(var18) : class_1799.field_8037;
                               int var32 = 1 + (var31.method_7960() ? 0 : 12) + mc.field_1772.method_27525(var45) + 1;
                               float var33 = var44.x() - var32 * var12 / 2.0F;
                               float var34 = var44.y() - 12.0F * var12;
@@ -435,7 +435,7 @@ public class StorageESPModule extends Module {
                                           && var35[3] + 1.0F > var1x[1]
                                     )) {
                                  var15.add(var35);
-                                 var16.add(new StorageESPModule.f(var44.x(), var44.y(), var32, var45, var31, var27));
+                                 var16.add(new StorageESPModule.Type_f(var44.x(), var44.y(), var32, var45, var31, var27));
                               }
                            }
                         }
@@ -444,7 +444,7 @@ public class StorageESPModule extends Module {
                }
 
                for (int var42 = var16.size() - 1; var42 >= 0; var42--) {
-                  this.U(var1, (StorageESPModule.f)var16.get(var42), var12);
+                  this.U(var1, (StorageESPModule.Type_f)var16.get(var42), var12);
                }
             } catch (RuntimeException var39) {
                q8.O("ESP", "Storage name tags failed", var39);
@@ -455,7 +455,7 @@ public class StorageESPModule extends Module {
       }
    }
 
-   private void U(class_332 var1, StorageESPModule.f var2, float var3) {
+   private void U(class_332 var1, StorageESPModule.Type_f var2, float var3) {
       var1.method_51448().pushMatrix();
 
       try {
@@ -493,7 +493,7 @@ public class StorageESPModule extends Module {
       return var5.method_17783() != class_240.field_1332 ? false : !var5.method_17777().equals(var3) && !var5.method_17777().equals(var4);
    }
 
-   private class_1799 p(class_2586 var1) {
+   private class_1799 p$asclass_1799(class_2586 var1) {
       return this.F.computeIfAbsent(var1.method_11010().method_26204(), var0 -> new class_1799(var0.method_8389()));
    }
 
@@ -507,6 +507,6 @@ public class StorageESPModule extends Module {
       }
    }
 
-   private record f(float x, float y, int width, class_2561 line, class_1799 icon, double alpha) {
+   private record Type_f(float x, float y, int width, class_2561 line, class_1799 icon, double alpha) {
    }
 }

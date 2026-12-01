@@ -127,7 +127,7 @@ public final class x {
       return (int)Math.clamp(var0 * 0.16, 30.0, 86.0);
    }
 
-   public x.v p(hc var1, boolean var2) {
+   public x.Type_v p(hc var1, boolean var2) {
       ue.c var3 = var1.logo();
       double var4 = var1.width() / 2.0;
       double var6 = var1.height() * 0.48;
@@ -135,24 +135,24 @@ public final class x {
       double var10 = var3.y() + var3.height() / 2.0;
       double var12 = P(var1.height());
       if (this.W()) {
-         return new x.v(var8, var10, var3.width(), 1.0, 0.0);
+         return new x.Type_v(var8, var10, var3.width(), 1.0, 0.0);
       }
 
       double var14 = var2 ? Math.sin(this.T / 1800.0) * 0.025 : 0.0;
       if (this.F()) {
-         return new x.v(var4, var6, var12, 1.0, var14);
+         return new x.Type_v(var4, var6, var12, 1.0, var14);
       }
 
       double var16 = Math.pow(Math.sin(Math.PI * e(this.A / 150.0)), 2.0);
       if (this.A < 150.0) {
-         return new x.v(var4, var6 + 5.0 * var16, var12 * (1.0 + 0.06 * var16), 1.0 - 0.15 * var16, var14 - 0.055 * var16);
+         return new x.Type_v(var4, var6 + 5.0 * var16, var12 * (1.0 + 0.06 * var16), 1.0 - 0.15 * var16, var14 - 0.055 * var16);
       }
 
       double var18 = e((this.A - 150.0) / 610.0);
       double var20 = P(var18);
       double var22 = Math.sin(Math.PI * var20);
       double var24 = Math.sin((Math.PI * 2) * var18) * Math.pow(1.0 - var18, 2.0);
-      return new x.v(
+      return new x.Type_v(
          var4 + (var8 - var4) * var20 + Math.min(42.0, var1.width() * 0.06) * var22,
          var6 + (var10 - var6) * var20 - 24.0 * var22,
          var12 + (var3.width() - var12) * var20,
@@ -164,7 +164,7 @@ public final class x {
    public x.q I(hc var1, boolean var2) {
       ue.c var3 = var1.logo();
       ue.c var4 = var1.title();
-      x.v var5 = this.p(var1, var2);
+      x.Type_v var5 = this.p(var1, var2);
       double var6 = var5.x() + var5.size() * 0.28;
       if (this.W()) {
          return new x.q(var4.x(), 0.0, var6, 1.0);
@@ -246,6 +246,9 @@ public final class x {
       return 1.0 + 2.4 * var2 * var2 * var2 + 1.4 * var2 * var2;
    }
 
+   public record Type_v(double x, double y, double size, double stretch, double rotation) {
+   }
+
    public enum a {
       m,
       h,
@@ -269,8 +272,5 @@ public final class x {
    }
 
    public record q(double x, double lift, double clip, double alpha) {
-   }
-
-   public record v(double x, double y, double size, double stretch, double rotation) {
    }
 }

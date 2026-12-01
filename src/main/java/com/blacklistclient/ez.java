@@ -59,9 +59,9 @@ public final class ez {
    private static boolean Y;
    private static long w;
    private static double O = 1.0;
-   private static ez.j x = ez.j.DEFAULT;
+   private static ez.Type_j x = ez.Type_j.DEFAULT;
 
-   public static ez.m F(boolean var0, double var1) {
+   public static ez.Type_m F(boolean var0, double var1) {
       return Q(var0, var1, false);
    }
 
@@ -81,21 +81,21 @@ public final class ez {
       return b ? V(0.5 + 0.5 * Math.sin(w / 800.0 + var0 * 0.008)) : a;
    }
 
-   public static ez.j x() {
+   public static ez.Type_j x() {
       return x;
    }
 
-   public static ez.m Q(boolean var0, double var1, boolean var3) {
-      return G(var0, var1, var3, ez.j.DEFAULT);
+   public static ez.Type_m Q(boolean var0, double var1, boolean var3) {
+      return G(var0, var1, var3, ez.Type_j.DEFAULT);
    }
 
-   public static ez.m G(boolean var0, double var1, boolean var3, ez.j var4) {
+   public static ez.Type_m G(boolean var0, double var1, boolean var3, ez.Type_j var4) {
       int[] var5 = paletteSnapshot();
       boolean var6 = b;
       boolean var7 = Y;
       long var8 = w;
       double var10 = O;
-      ez.j var12 = x;
+      ez.Type_j var12 = x;
       x = var4;
       b = var3;
       Y = true;
@@ -156,7 +156,7 @@ public final class ez {
       V = L(7, var16);
       j = L(16, var16);
       U = L(10, var16);
-      return new ez.m(var5, var6, var7, var8, var10, var12);
+      return new ez.Type_m(var5, var6, var7, var8, var10, var12);
    }
 
    public static double v() {
@@ -204,11 +204,11 @@ public final class ez {
       return ei.W(a, f, var0);
    }
 
-   public record j(String card, String enabled, String switches, String slider, double rounding, boolean accentGlow, boolean ripple, boolean hoverLift) {
-      public static final ez.j DEFAULT = new ez.j("Filled", "Glow", "Pill", "Pill", 1.0, true, true, true);
+   public record Type_j(String card, String enabled, String switches, String slider, double rounding, boolean accentGlow, boolean ripple, boolean hoverLift) {
+      public static final ez.Type_j DEFAULT = new ez.Type_j("Filled", "Glow", "Pill", "Pill", 1.0, true, true, true);
    }
 
-   public record m(int[] previous, boolean animatedAccent, boolean style, long millis, double opacity, ez.j look) implements AutoCloseable {
+   public record Type_m(int[] previous, boolean animatedAccent, boolean style, long millis, double opacity, ez.Type_j look) implements AutoCloseable {
       @Override
       public void close() {
          ez.Z = this.previous[0];

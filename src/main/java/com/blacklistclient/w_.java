@@ -38,12 +38,12 @@ public final class w_ {
    private static final float[] B = new float[128];
    private static final float[] a = new float[128];
    private static final float[] M = new float[256];
-   private static final w_.u R = W();
+   private static final w_.Type_u R = W();
 
    private w_() {
    }
 
-   public static w_.u i() {
+   public static w_.Type_u i() {
       return R;
    }
 
@@ -66,7 +66,7 @@ public final class w_ {
       var13 /= var16;
       var14 /= var16;
       var15 /= var16;
-      w_.u var17 = R;
+      w_.Type_u var17 = R;
       float[] var18 = var17.points;
       float[] var19 = var17.normals;
       float[] var20 = var17.shade;
@@ -145,8 +145,8 @@ public final class w_ {
       return new double[]{var8, var10, var12 / var16, var14 / var16};
    }
 
-   private static w_.u W() {
-      w_.x var0 = new w_.x();
+   private static w_.Type_u W() {
+      w_.Type_x var0 = new w_.Type_x();
       c(var0);
       P(var0);
       I(var0);
@@ -171,7 +171,7 @@ public final class w_ {
       return var0.q();
    }
 
-   private static void c(w_.x var0) {
+   private static void c(w_.Type_x var0) {
       double[][] var1 = new double[][]{
          {-0.012, -0.086, 0.55},
          {0.004, -0.092, 0.75},
@@ -213,7 +213,7 @@ public final class w_ {
       }
    }
 
-   private static void D(w_.x var0, double[] var1, double[] var2, double[] var3) {
+   private static void D(w_.Type_x var0, double[] var1, double[] var2, double[] var3) {
       var0.W(
          var1[0] * 0.303F + var1[2] * var2[0],
          var2[1],
@@ -227,7 +227,7 @@ public final class w_ {
       );
    }
 
-   private static void P(w_.x var0) {
+   private static void P(w_.Type_x var0) {
       byte var1 = 5;
       byte var2 = 32;
       double[][][] var3 = new double[var1 + 1][var2 + 1][];
@@ -327,7 +327,7 @@ public final class w_ {
       return new double[]{var14, var16, var18};
    }
 
-   private static void I(w_.x var0) {
+   private static void I(w_.Type_x var0) {
       short var1 = 144;
       double var2 = -0.016;
 
@@ -367,14 +367,14 @@ public final class w_ {
       }
    }
 
-   private static void O(w_.x var0, double var1, double var3, double var5, double var7) {
+   private static void O(w_.Type_x var0, double var1, double var3, double var5, double var7) {
       double[] var9 = B(var1, var3, var5);
       double[] var10 = y(var1, var3, var5);
       double var11 = 0.8 + 0.2 * Math.min(1.0, var3 * 2.2);
       var0.W(var9[0], var9[1], var9[2], var10[0] * var7, var10[1] * var7, var10[2] * var7, var11, (byte)0, false);
    }
 
-   private static void W(w_.x var0, double var1, double var3, double var5, double var7, int var9, int var10, byte var11) {
+   private static void W(w_.Type_x var0, double var1, double var3, double var5, double var7, int var9, int var10, byte var11) {
       for (int var12 = 0; var12 < var10; var12++) {
          for (int var13 = 0; var13 < var9; var13++) {
             for (int[] var17 : new int[][]{{var12, var13}, {var12 + 1, var13}, {var12 + 1, var13 + 1}, {var12, var13 + 1}}) {
@@ -389,7 +389,7 @@ public final class w_ {
       }
    }
 
-   private static void h(w_.x var0, double var1, double var3, double var5, double var7, double var9, double var11, double var13, int var15, int var16) {
+   private static void h(w_.Type_x var0, double var1, double var3, double var5, double var7, double var9, double var11, double var13, int var15, int var16) {
       double var17 = -var9;
       double var19 = var7;
 
@@ -425,7 +425,7 @@ public final class w_ {
       }
    }
 
-   private static void H(w_.x var0, double var1, double var3, double var5, double var7, double var9, double var11, byte var13, boolean var14) {
+   private static void H(w_.Type_x var0, double var1, double var3, double var5, double var7, double var9, double var11, byte var13, boolean var14) {
       byte var15 = 12;
       byte var16 = 3;
       double var17 = -var9;
@@ -472,13 +472,13 @@ public final class w_ {
       }
    }
 
-   public record u(float[] points, float[] normals, float[] shade, byte[] material, boolean[] slotGem, float rise) {
+   public record Type_u(float[] points, float[] normals, float[] shade, byte[] material, boolean[] slotGem, float rise) {
       public int quads() {
          return this.shade.length / 4;
       }
    }
 
-   private static final class x {
+   private static final class Type_x {
       float[] b = new float[48000];
       float[] N = new float[48000];
       float[] h = new float[16000];
@@ -512,14 +512,14 @@ public final class w_ {
          this.T[this.C++] = var16;
       }
 
-      w_.u q() {
+      w_.Type_u q() {
          float var1 = 0.0F;
 
          for (byte var2 = 1; var2 < this.C * 3; var2 += 3) {
             var1 = Math.max(var1, this.b[var2]);
          }
 
-         return new w_.u(
+         return new w_.Type_u(
             Arrays.copyOf(this.b, this.C * 3),
             Arrays.copyOf(this.N, this.C * 3),
             Arrays.copyOf(this.h, this.C),

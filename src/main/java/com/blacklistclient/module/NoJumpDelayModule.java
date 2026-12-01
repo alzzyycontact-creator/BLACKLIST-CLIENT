@@ -28,7 +28,7 @@ public final class NoJumpDelayModule extends Module {
             if (var0 == var3.field_1724
                && var3.field_1724 != null
                && j.k()
-               && wp.o() == wp.z.D
+               && wp.o$aswp_z() == wp.z.D
                && var3.field_1755 == null
                && var3.method_1569()
                && !var0.method_5765()

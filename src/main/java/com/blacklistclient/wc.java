@@ -60,7 +60,7 @@ public final class wc {
    private static class_11658 g;
    private static float U;
    private static class_10017 K;
-   private static gv.y d;
+   private static gv.Type_y d;
    private static double S;
    private static double k;
    private static int t;
@@ -104,9 +104,9 @@ public final class wc {
             }
 
             if (var0.equals("CryptoPets")) {
-               CryptoPetsModule var7 = CryptoPetsModule.M();
+               CryptoPetsModule var7 = CryptoPetsModule.M$asCryptoPetsModule();
                if (var7 != null) {
-                  var7.M();
+                  var7.M$asvoid();
                }
             }
 
@@ -115,16 +115,16 @@ public final class wc {
             }
 
             if (var0.equals("PlayerModel")) {
-               PlayerModelModule var8 = PlayerModelModule.h();
+               PlayerModelModule var8 = PlayerModelModule.h$asPlayerModelModule();
                if (var8 != null) {
-                  var8.X();
+                  var8.X$asvoid();
                }
             }
 
             if (var0.equals("SnowGround")) {
                SnowGroundModule var9 = SnowGroundModule.R();
                if (var9 != null) {
-                  var9.K();
+                  var9.K$asvoid();
                }
             }
 
@@ -176,7 +176,7 @@ public final class wc {
       class_12075 var17 = g.field_63082;
       c1.u(var17);
       f5.i(U, var17);
-      PlayerModelModule var18 = PlayerModelModule.h();
+      PlayerModelModule var18 = PlayerModelModule.h$asPlayerModelModule();
       if (var18 != null) {
          y("PlayerModel", () -> var18.w(U, var17.field_63078));
       }
@@ -201,7 +201,7 @@ public final class wc {
          y("Pets", () -> var6.V(U, var17));
       }
 
-      CryptoPetsModule var7 = CryptoPetsModule.M();
+      CryptoPetsModule var7 = CryptoPetsModule.M$asCryptoPetsModule();
       if (var7 != null) {
          y("CryptoPets", () -> var7.I(U, var17));
       }
@@ -261,7 +261,7 @@ public final class wc {
       if (var16 != null && var16.Q() && var16.T()) {
          y("SelfVisuals", () -> {
             K = gv.i(class_310.method_1551().field_1724, U);
-            d = !var16.s() ? null : (var16.A() == null ? gv.y.V : var16.A());
+            d = !var16.s() ? null : (var16.A() == null ? gv.Type_y.V : var16.A());
             S = var16.S();
             t = ez.a;
             k = var16.d() && var16.j.getValue() ? var16.r.getValue() : 0.0;
@@ -298,7 +298,7 @@ public final class wc {
             y("Scene resource cleanup", h7::Q);
             y("Refraction cleanup", gr::H);
             jf.o();
-            hi.c();
+            hi.c$asvoid();
             sg.E();
             CrystalChamsModule var1 = CrystalChamsModule.X();
             if (var1 != null) {
@@ -310,9 +310,9 @@ public final class wc {
                var2.p();
             }
 
-            CryptoPetsModule var3 = CryptoPetsModule.M();
+            CryptoPetsModule var3 = CryptoPetsModule.M$asCryptoPetsModule();
             if (var3 != null) {
-               var3.M();
+               var3.M$asvoid();
             }
 
             DamageMarkersModule var4 = DamageMarkersModule.g();
@@ -336,7 +336,7 @@ public final class wc {
             K = null;
             i.q();
             L.f();
-            O.d();
+            O.d$asvoid();
             h.e();
             e_.Y();
             AmbientParticlesModule var7 = AmbientParticlesModule.q();
@@ -366,7 +366,7 @@ public final class wc {
                var10.n();
             }
 
-            PlayerModelModule var11 = PlayerModelModule.h();
+            PlayerModelModule var11 = PlayerModelModule.h$asPlayerModelModule();
             if (var11 != null) {
                var11.B();
             }
@@ -385,7 +385,7 @@ public final class wc {
             O.n();
             KillFXModule var12 = KillFXModule.y();
             if (var12 != null) {
-               y("KillFX", () -> var12.j());
+               y("KillFX", () -> var12.j$asvoid());
             }
          }
       });
@@ -397,7 +397,7 @@ public final class wc {
       });
       WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((BeforeBlockOutline)(var0, var1) -> {
          BlockOverlayModule var2 = BlockOverlayModule.Q();
-         return var2 == null || wi.E() || !var2.n(var1.comp_4932(), var0.worldState());
+         return var2 == null || wi.E$asboolean() || !var2.n(var1.comp_4932(), var0.worldState());
       });
       WorldRenderEvents.END_EXTRACTION.register(wc::U);
       WorldRenderEvents.BEFORE_ENTITIES.register((BeforeEntities)var0 -> wi.I());
@@ -566,10 +566,10 @@ public final class wc {
       }
 
       y("SelfVisuals outline", () -> ww.I(var0.matrices(), var1));
-      if (var1 != null && d == gv.y.D && k > 0.0 && c1.s()) {
+      if (var1 != null && d == gv.Type_y.D && k > 0.0 && c1.s()) {
          y("Liquid Glass refraction", () -> gr.b("Liquid Glass", () -> {
             try {
-               gv.o(var1, var0.matrices(), M, gv.y.C, -1, S, true, false);
+               gv.o(var1, var0.matrices(), M, gv.Type_y.C, -1, S, true, false);
                M.P();
             } finally {
                M.j();
@@ -577,7 +577,7 @@ public final class wc {
          }, k));
       }
 
-      if (var1 != null && d != null && (d != gv.y.D || c1.s())) {
+      if (var1 != null && d != null && (d != gv.Type_y.D || c1.s())) {
          y("SelfVisuals", () -> {
             long var2 = c5.X();
             gv.x(var1, var0.matrices(), M, d, t, S, true);
@@ -632,12 +632,12 @@ public final class wc {
                lj.s(!w.contains("Particles") && i.A() || var9 != 0 && var8.r().y() || f5.s());
                var4 = "Particles/Trails/Body Trails/TargetAura/GhostEcho/Comets/HitZone/BlockOverlay base geometry";
                o(var0, var6, var5, false);
-               PlayerModelModule var10 = PlayerModelModule.h();
+               PlayerModelModule var10 = PlayerModelModule.h$asPlayerModelModule();
                if (var10 != null) {
                   y("PlayerModel", () -> var10.J(var0.matrices(), M));
                }
 
-               OrderDropperModule var11 = OrderDropperModule.I();
+               OrderDropperModule var11 = OrderDropperModule.I$asOrderDropperModule();
                if (var11 != null) {
                   y("Order Dropper", () -> var11.M(var0.matrices(), M, var0.worldState().field_63082.field_63078));
                }
@@ -704,7 +704,7 @@ public final class wc {
                      && (w.contains("ChinaHat") || var20 == null || !var20.p())
                      && (w.contains("WorldLyrics") || var16 == null || !var16.S())
                   ? null
-                  : t_.m();
+                  : t_.m$asclass_276();
                var4 = "explicit bloom mask / composite";
                if (var21 != null) {
                   RenderSystem.outputColorTextureOverride = var21.method_71639();
@@ -736,7 +736,7 @@ public final class wc {
 
                   if (var13 != null && u) {
                      y("SelfVisuals bloom", () -> {
-                        gv.o(var13, var0.matrices(), M, d == gv.y.D ? gv.y.w : d, t, d == gv.y.D ? S * 0.25 : 0.25, true, false);
+                        gv.o(var13, var0.matrices(), M, d == gv.Type_y.D ? gv.Type_y.w : d, t, d == gv.Type_y.D ? S * 0.25 : 0.25, true, false);
                         M.P();
                      });
                   }
@@ -786,8 +786,8 @@ public final class wc {
       PearlParticlesModule var3 = PearlParticlesModule.U();
       CrystalChamsModule var4 = CrystalChamsModule.X();
       PetsModule var5 = PetsModule.F();
-      CryptoPetsModule var6 = CryptoPetsModule.M();
-      return !w.contains("Pets") && var5 != null && var5.D()
+      CryptoPetsModule var6 = CryptoPetsModule.M$asCryptoPetsModule();
+      return !w.contains("Pets") && var5 != null && var5.D$asboolean()
          || !w.contains("CryptoPets") && var6 != null && var6.r()
          || !w.contains("CrystalChams") && var4 != null && var4.U()
          || !w.contains("LineGlyphs") && var2 != null && var2.D(var0)
@@ -817,7 +817,7 @@ public final class wc {
          v("Pets", var1, () -> var7.p(var1, var3));
       }
 
-      CryptoPetsModule var8 = CryptoPetsModule.M();
+      CryptoPetsModule var8 = CryptoPetsModule.M$asCryptoPetsModule();
       if (var8 != null) {
          v("CryptoPets", var1, () -> var8.m(var1, var3));
       }

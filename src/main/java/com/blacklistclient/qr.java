@@ -134,8 +134,8 @@ public final class qr extends q7 {
 
    @Override
    protected class_2338 getAssignedDispenserPosition(class_310 var1) {
-      hu var2 = hu.f();
-      return var2.m(hu.q.R).contains(this.O()) ? var2.j(this.O()) : null;
+      hu var2 = hu.f$ashu();
+      return var2.m(hu.Type_q.R).contains(this.O()) ? var2.j(this.O()) : null;
    }
 
    @Override

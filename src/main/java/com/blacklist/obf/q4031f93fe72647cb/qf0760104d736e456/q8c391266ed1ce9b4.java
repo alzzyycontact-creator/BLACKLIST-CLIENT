@@ -35,8 +35,8 @@ public abstract class q8c391266ed1ce9b4 {
    @WrapMethod(method = "method_74314")
    private void R(class_4184 var1, float var2, class_11658 var3, Operation<Void> var4) {
       var4.call(new Object[]{var1, var2, var3});
-      cz var5 = cz.T();
-      if (this.field_4085 != null && var5.J()) {
+      cz var5 = cz.T$ascz();
+      if (this.field_4085 != null && var5.J$asboolean()) {
          Collection var6 = var5.c(this.field_4085);
          if (!var6.isEmpty()) {
             class_827 var7 = this.field_27741.method_3550((class_2636)var6.iterator().next());

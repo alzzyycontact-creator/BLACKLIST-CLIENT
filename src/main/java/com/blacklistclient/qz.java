@@ -50,8 +50,8 @@ final class qz {
    static final RenderPipeline w = s("streamproof_pack", "Interface", "Effects");
    static final RenderPipeline v = s("streamproof_pack_interface", "Interface");
    static final RenderPipeline P = s("streamproof_opaque_blur", "Source");
-   static final RenderPipeline k = G("streamproof_hand_cover", i(), "Scene", "Depth");
-   static final RenderPipeline o = G("streamproof_sky", i(), "Sky", "Depth");
+   static final RenderPipeline k = G("streamproof_hand_cover", i$asBlendFunction(), "Scene", "Depth");
+   static final RenderPipeline o = G("streamproof_sky", i$asBlendFunction(), "Sky", "Depth");
    private final class_11246 z = new class_11246();
    private class_11228 c;
    private class_6367 t;
@@ -63,7 +63,7 @@ final class qz {
    private boolean n;
    private GpuBufferSlice a;
    private long y = -1L;
-   private final qz.a[] Q = new qz.a[3];
+   private final qz.Type_a[] Q = new qz.Type_a[3];
    private boolean T;
    private boolean Z;
    private boolean D;
@@ -72,7 +72,7 @@ final class qz {
    private long s = -1L;
    private int C;
 
-   private static BlendFunction i() {
+   private static BlendFunction i$asBlendFunction() {
       return new BlendFunction(SourceFactor.ONE_MINUS_DST_ALPHA, DestFactor.ONE, SourceFactor.ONE_MINUS_DST_ALPHA, DestFactor.ONE);
    }
 
@@ -88,7 +88,7 @@ final class qz {
       this.a = var1;
    }
 
-   class_276 q() {
+   class_276 q$asclass_276() {
       return this.t;
    }
 
@@ -104,7 +104,7 @@ final class qz {
       return this.G == var1;
    }
 
-   class_276 O() {
+   class_276 O$asclass_276() {
       return this.C > 0 ? this.X : null;
    }
 
@@ -140,11 +140,11 @@ final class qz {
 
    class_276 k(long var1) {
       this.d(var1);
-      this.i();
+      this.i$asvoid();
       return this.X;
    }
 
-   private void i() {
+   private void i$asvoid() {
       if (!this.D) {
          this.X.method_29329(class_310.method_1551().method_1522());
          this.D = true;
@@ -166,11 +166,11 @@ final class qz {
    void H(long var1, boolean var3) {
       if (this.J && this.G == var1 && !this.Z) {
          class_276 var4 = class_310.method_1551().method_1522();
-         this.i();
+         this.i$asvoid();
          Object var5 = var3 ? this.X : var4;
 
          try {
-            this.q();
+            this.q$asvoid();
             class_12137 var6 = RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST);
             RenderPass var7 = RenderSystem.getDevice()
                .createCommandEncoder()
@@ -220,7 +220,7 @@ final class qz {
          class_276 var3 = class_310.method_1551().method_1522();
 
          try {
-            this.q();
+            this.q$asvoid();
             class_12137 var4 = RenderSystem.getSamplerCache().method_75294(FilterMode.NEAREST);
             CommandEncoder var5 = RenderSystem.getDevice().createCommandEncoder();
             RenderPass var6 = var5.createRenderPass(() -> "BlackList Stream Proof hand cover", this.X.method_71639(), OptionalInt.empty());
@@ -314,7 +314,7 @@ final class qz {
 
    void B(long var1, Runnable var3) {
       this.d(var1);
-      this.i();
+      this.i$asvoid();
       GpuTextureView var4 = RenderSystem.outputColorTextureOverride;
       GpuTextureView var5 = RenderSystem.outputDepthTextureOverride;
       class_276 var6 = t_.X;
@@ -357,7 +357,7 @@ final class qz {
       }
    }
 
-   boolean o(long var1, long var3, boolean var5, Consumer<class_276> var6, qz.j var7) {
+   boolean o(long var1, long var3, boolean var5, Consumer<class_276> var6, qz.Type_j var7) {
       if (this.Z) {
          this.z.method_70926();
          return false;
@@ -368,7 +368,7 @@ final class qz {
       long var10 = c5.X();
 
       try {
-         this.q();
+         this.q$asvoid();
          int var12 = var8.field_1482;
          int var13 = var8.field_1481;
          this.t = m(this.t, "BlackList Stream Proof interface", var12, var13, true);
@@ -424,15 +424,15 @@ final class qz {
       }
    }
 
-   void O() {
+   void O$asvoid() {
       this.z.method_70926();
    }
 
    void n(class_276 var1) {
-      if (t_.i()) {
+      if (t_.i$asboolean()) {
          this.l(var1, null);
       } else {
-         for (int[] var3 : t_.m()) {
+         for (int[] var3 : t_.m$asList()) {
             this.l(var1, var3);
          }
       }
@@ -450,7 +450,7 @@ final class qz {
    private void l(class_276 var1, int[] var2) {
       GpuTextureView var3 = t_.I();
       if (var3 != null) {
-         this.q();
+         this.q$asvoid();
          RenderPass var4 = RenderSystem.getDevice()
             .createCommandEncoder()
             .createRenderPass(() -> "BlackList Stream Proof blur", var1.method_71639(), OptionalInt.empty());
@@ -520,15 +520,15 @@ final class qz {
       }
    }
 
-   private boolean N(long var1, int var3, int var4, qz.j var5) {
-      qz.a var6 = null;
+   private boolean N(long var1, int var3, int var4, qz.Type_j var5) {
+      qz.Type_a var6 = null;
 
       for (int var7 = 0; var7 < 3; var7++) {
          if (this.Q[var7] == null) {
-            this.Q[var7] = new qz.a();
+            this.Q[var7] = new qz.Type_a();
          }
 
-         qz.a var8 = this.Q[var7];
+         qz.Type_a var8 = this.Q[var7];
          if (!var8.d) {
             if (var8.U == null || var8.R != var3 || var8.X != var4) {
                if (var8.U != null) {
@@ -549,7 +549,7 @@ final class qz {
          c5.V("Stream Proof skipped read-backs", 1L);
          return false;
       } else {
-         qz.a var9 = var6;
+         qz.Type_a var9 = var6;
          var9.d = true;
          RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(this.j.method_30277(), var9.U, 0L, () -> {
             try {
@@ -614,7 +614,7 @@ final class qz {
       return this.c;
    }
 
-   private void q() {
+   private void q$asvoid() {
       if (!this.T) {
          for (RenderPipeline var4 : new RenderPipeline[]{w, v, P, k, o}) {
             f2.a(var4);
@@ -662,7 +662,7 @@ final class qz {
       this.D = this.J = false;
 
       for (int var5 = 0; var5 < 3; var5++) {
-         qz.a var6 = this.Q[var5];
+         qz.Type_a var6 = this.Q[var5];
          if (var6 != null) {
             if (var6.d) {
                var6.e = true;
@@ -708,7 +708,7 @@ final class qz {
          .build();
    }
 
-   private static final class a {
+   private static final class Type_a {
       GpuBuffer U;
       int R;
       int X;
@@ -716,7 +716,7 @@ final class qz {
       boolean e;
    }
 
-   interface j {
+   interface Type_j {
       void p(long var1, int var3, int var4, ByteBuffer var5);
    }
 }

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class q336b9fb1a3ee8491 extends class_744 {
    @Inject(method = "method_3129", at = @At("TAIL"))
    private void v(CallbackInfo var1) {
-      class_10185 var2 = OrderDropperModule.d();
+      class_10185 var2 = OrderDropperModule.d$asclass_10185();
       if (var2 != null) {
          this.field_54155 = var2;
          this.field_55868 = u5.R(var2);

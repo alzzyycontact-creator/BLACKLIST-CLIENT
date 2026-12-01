@@ -64,7 +64,7 @@ public final class yg {
             DataInputStream var18 = new DataInputStream(new ByteArrayInputStream(var4));
             int var19 = var18.readUnsignedByte();
             if (var19 >= 1 && var19 <= 32) {
-               yg.d[] var8 = new yg.d[var19];
+               yg.Type_d[] var8 = new yg.Type_d[var19];
 
                for (int var9 = 0; var9 < var19; var9++) {
                   int var10 = var18.readUnsignedByte();
@@ -72,7 +72,7 @@ public final class yg {
                      throw new IOException("Invalid prop material");
                   }
 
-                  var8[var9] = new yg.d(var10, T(var18.readFloat()), T(var18.readFloat()), T(var18.readFloat()), T(var18.readFloat()));
+                  var8[var9] = new yg.Type_d(var10, T(var18.readFloat()), T(var18.readFloat()), T(var18.readFloat()), T(var18.readFloat()));
                }
 
                int var20 = var18.readUnsignedByte();
@@ -109,7 +109,7 @@ public final class yg {
       }
    }
 
-   private static yg.j G(DataInputStream var0, yg.d[] var1) throws IOException {
+   private static yg.j G(DataInputStream var0, yg.Type_d[] var1) throws IOException {
       int var2 = var0.readUnsignedByte();
       if (var2 > 1) {
          throw new IOException("Invalid prop part flags");
@@ -214,7 +214,7 @@ public final class yg {
       }
    }
 
-   private static yg.j q(float[] var0, int[] var1, int[] var2, yg.d[] var3, boolean var4, float[][] var5) throws IOException {
+   private static yg.j q(float[] var0, int[] var1, int[] var2, yg.Type_d[] var3, boolean var4, float[][] var5) throws IOException {
       int var6 = var0.length / 3;
       int var7 = var2.length;
       int var8 = var4 ? 2 : 1;
@@ -229,7 +229,7 @@ public final class yg {
             float var16 = var15 != 0 ? -1.0F : 1.0F;
 
             for (int var17 = 0; var17 < var7; var17++) {
-               yg.d var18 = var3[var2[var17]];
+               yg.Type_d var18 = var3[var2[var17]];
 
                for (int var19 = 0; var19 < 3; var19++) {
                   int var20 = var1[var17 * 3 + (var15 != 0 ? (3 - var19) % 3 : var19)];
@@ -350,7 +350,7 @@ public final class yg {
    private yg() {
    }
 
-   private record d(int kind, float a, float b, float c, float d) {
+   private record Type_d(int kind, float a, float b, float c, float d) {
    }
 
    public record e(List<yg.j> parts) {

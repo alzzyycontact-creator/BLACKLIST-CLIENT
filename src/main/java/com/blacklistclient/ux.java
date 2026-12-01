@@ -30,7 +30,7 @@ public class ux {
       this.x();
    }
 
-   public static ux o() {
+   public static ux o$asux() {
       return L;
    }
 
@@ -98,7 +98,7 @@ public class ux {
             }
          }
 
-         this.e.f(var1, var2, var3, this.Q, this.D, this.S, this.o());
+         this.e.f(var1, var2, var3, this.Q, this.D, this.S, this.o$asArrayint());
          return true;
       } else {
          return false;
@@ -123,7 +123,7 @@ public class ux {
       this.m(var1, null);
    }
 
-   public int[] o() {
+   public int[] o$asArrayint() {
       int[] var1 = new int[9];
 
       for (int var2 = 0; var2 < 9; var2++) {
@@ -177,7 +177,7 @@ public class ux {
    }
 
    private boolean n(class_310 var1, class_1716 var2) {
-      hu var3 = hu.f();
+      hu var3 = hu.f$ashu();
       class_2338 var4 = this.e.P(0);
       return this.n
          && var4 != null
@@ -259,7 +259,7 @@ public class ux {
          && var3 >= 0
          && var3 < 9
          && this.n(var1, var6)) {
-         int var12 = this.e.U(var1, var6, 0, var3);
+         int var12 = this.e.U$asint(var1, var6, 0, var3);
          int var8 = var5 == class_1713.field_7791 && var4 >= 0 && var4 < 9 ? var4 : (var5 == class_1713.field_7790 && var4 == 0 ? 36 : -1);
          if (var8 >= 0 && this.e.g(var1, var6, var12, var8)) {
             return true;

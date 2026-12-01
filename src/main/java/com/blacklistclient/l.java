@@ -141,7 +141,7 @@ final class l {
             var7.putIfAbsent(var23, var21);
             if (!var22.equals(var23)) {
                l.h var24 = A(var22, var23) < 0 ? new l.h(var22, var23) : new l.h(var23, var22);
-               var6.computeIfAbsent(var24, var0x -> new ArrayList<>()).add(new l.b(var8, var70, var21));
+               var6.computeIfAbsent(var24, var0x -> new ArrayList<>()).add(new l.Type_b(var8, var70, var21));
             }
          }
       }
@@ -154,8 +154,8 @@ final class l {
 
       for (ArrayList var10 : var6.values()) {
          if (var10.size() == 2) {
-            ((Set)var26.get(((l.b)var10.get(0)).face)).add(((l.b)var10.get(1)).face);
-            ((Set)var26.get(((l.b)var10.get(1)).face)).add(((l.b)var10.get(0)).face);
+            ((Set)var26.get(((l.Type_b)var10.get(0)).face)).add(((l.Type_b)var10.get(1)).face);
+            ((Set)var26.get(((l.Type_b)var10.get(1)).face)).add(((l.Type_b)var10.get(0)).face);
          }
       }
 
@@ -188,8 +188,8 @@ final class l {
 
       for (Entry var39 : var6.entrySet()) {
          ArrayList var41 = (ArrayList)var39.getValue();
-         if (var41.size() == 2 && var5[((l.b)var41.get(0)).face] != var5[((l.b)var41.get(1)).face]) {
-            for (l.b var16 : var41) {
+         if (var41.size() == 2 && var5[((l.Type_b)var41.get(0)).face] != var5[((l.Type_b)var41.get(1)).face]) {
+            for (l.Type_b var16 : var41) {
                if (var5[var16.face] >= 0) {
                   var31.add(var16);
                }
@@ -242,7 +242,7 @@ final class l {
 
       ArrayList var43 = new ArrayList();
 
-      for (l.b var52 : var31) {
+      for (l.Type_b var52 : var31) {
          int var56 = var0.colors()[var52.from];
          int var60 = -16777216;
 
@@ -296,10 +296,10 @@ final class l {
    private l() {
    }
 
-   private record a(int from, int to, float[] center, int color, int joint) {
+   private record Type_b(int face, int from, int to) {
    }
 
-   private record b(int face, int from, int to) {
+   private record a(int from, int to, float[] center, int color, int joint) {
    }
 
    private record h(l.n a, l.n b) {

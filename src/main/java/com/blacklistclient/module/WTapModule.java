@@ -134,7 +134,7 @@ public final class WTapModule extends Module {
          && j.k()
          && cr.u()
          && mc.method_1569()
-         && wp.o() == wp.z.D
+         && wp.o$aswp_z() == wp.z.D
          && !var1.method_6115()
          && !var1.method_5799()
          && !var1.method_5771()

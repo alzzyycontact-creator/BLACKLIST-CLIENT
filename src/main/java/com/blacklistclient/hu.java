@@ -43,7 +43,7 @@ import net.minecraft.class_239.class_240;
 
 public final class hu {
    private static final hu q = new hu();
-   private final Map<String, hu.q> L = new LinkedHashMap<>();
+   private final Map<String, hu.Type_q> L = new LinkedHashMap<>();
    private final Map<String, Boolean> X = new HashMap<>();
    private String J;
    private int d = -1;
@@ -63,16 +63,16 @@ public final class hu {
       this.S();
    }
 
-   public static hu f() {
+   public static hu f$ashu() {
       return q;
    }
 
-   public hu.q f() {
+   public hu.Type_q f$ashu_q() {
       return this.J == null ? null : this.L.get(this.J);
    }
 
-   public hu.q Y() {
-      return this.x ? hu.q.Y : this.f();
+   public hu.Type_q Y() {
+      return this.x ? hu.Type_q.Y : this.f$ashu_q();
    }
 
    public boolean N() {
@@ -87,7 +87,7 @@ public final class hu {
       return this.d;
    }
 
-   public boolean t(class_310 var1, hu.q var2) {
+   public boolean t(class_310 var1, hu.Type_q var2) {
       if (var1 != null && var1.field_1724 != null && var1.field_1687 != null && var1.field_1765 instanceof class_3965 var3) {
          class_2338 var7 = var3.method_17777().method_10062();
          class_2680 var5 = var1.field_1687.method_8320(var7);
@@ -103,17 +103,17 @@ public final class hu {
       }
    }
 
-   public hu.x E(class_310 var1) {
+   public hu.Type_x E(class_310 var1) {
       return var1 != null
             && var1.field_1724 != null
             && var1.field_1687 != null
             && var1.field_1765 instanceof class_3965 var2
             && var1.field_1687.method_8320(var2.method_17777()).method_26204() instanceof class_2315
          ? this.d(this.N(var1, var2.method_17777()))
-         : new hu.x(false, "Look at a dispenser first.");
+         : new hu.Type_x(false, "Look at a dispenser first.");
    }
 
-   public hu.q h(class_310 var1) {
+   public hu.Type_q h(class_310 var1) {
       return var1 != null
             && var1.field_1687 != null
             && var1.field_1765 instanceof class_3965 var2
@@ -122,7 +122,7 @@ public final class hu {
          : null;
    }
 
-   public hu.x H(class_310 var1, hu.q var2) {
+   public hu.Type_x H(class_310 var1, hu.Type_q var2) {
       if (var1 != null
          && var1.field_1724 != null
          && var1.field_1687 != null
@@ -133,7 +133,7 @@ public final class hu {
          this.w = false;
          return this.J(var5, var2);
       } else {
-         return new hu.x(false, "Look at a dispenser first.");
+         return new hu.Type_x(false, "Look at a dispenser first.");
       }
    }
 
@@ -148,11 +148,11 @@ public final class hu {
       this.G = null;
    }
 
-   public Map<String, hu.q> C() {
+   public Map<String, hu.Type_q> C() {
       return Collections.unmodifiableMap(this.L);
    }
 
-   public List<String> m(hu.q var1) {
+   public List<String> m(hu.Type_q var1) {
       ArrayList var2 = new ArrayList();
       class_310 var3 = class_310.method_1551();
       if (var3 != null && var3.field_1687 != null && var1 != null) {
@@ -170,19 +170,19 @@ public final class hu {
       }
    }
 
-   public hu.x J(String var1, hu.q var2) {
+   public hu.Type_x J(String var1, hu.Type_q var2) {
       if (var1 != null && var2 != null) {
-         hu.q var3 = this.L.get(var1);
+         hu.Type_q var3 = this.L.get(var1);
          if (var3 == var2) {
             boolean var5 = this.v();
-            return new hu.x(var5, var5 ? "This dispenser is set and saved as " + var2.c + "." : "This dispenser is set, but saving failed.");
+            return new hu.Type_x(var5, var5 ? "This dispenser is set and saved as " + var2.c + "." : "This dispenser is set, but saving failed.");
          }
 
          this.L.put(var1, var2);
          this.o = var1;
          this.X.remove(var1);
          if (!this.v()) {
-            return new hu.x(false, "Could not save dispenser assignment. Check the BlackList log.");
+            return new hu.Type_x(false, "Could not save dispenser assignment. Check the BlackList log.");
          }
 
          String var4 = var3 == null ? "Dispenser set to " + var2.c + "." : "Dispenser moved from " + var3.c + " to " + var2.c + ".";
@@ -190,17 +190,17 @@ public final class hu {
             var4 = var4 + " Open it manually to refresh all item templates.";
          }
 
-         return new hu.x(true, var4);
+         return new hu.Type_x(true, var4);
       } else {
-         return new hu.x(false, "Invalid dispenser assignment.");
+         return new hu.Type_x(false, "Invalid dispenser assignment.");
       }
    }
 
-   public hu.x d(String var1) {
-      hu.q var2 = this.L.remove(var1);
+   public hu.Type_x d(String var1) {
+      hu.Type_q var2 = this.L.remove(var1);
       this.X.remove(var1);
       boolean var3 = this.v();
-      return new hu.x(
+      return new hu.Type_x(
          var3, !var3 ? "Could not save dispenser assignment." : (var2 == null ? "This dispenser was not assigned." : "Removed " + var2.c + " dispenser.")
       );
    }
@@ -209,7 +209,7 @@ public final class hu {
       if (var1 != null && var1.field_1724 != null && var1.field_1687 != null && var2 != null) {
          if (!this.w && !q7.L().isSwapActive()) {
             String var3 = this.K(var1);
-            hu.q var4 = var3 == null ? null : this.L.get(var3);
+            hu.Type_q var4 = var3 == null ? null : this.L.get(var3);
             if (var4 != null) {
                if (var2.field_7763 != this.v || !var3.equals(this.J)) {
                   this.x = false;
@@ -217,11 +217,11 @@ public final class hu {
                   this.d = var2.field_7763;
                   this.N = -1;
                   this.v = var2.field_7763;
-                  this.s = !o(var4) && var4 != hu.q.g && var4 != hu.q.X && f4.O(var4) == null ? 20 : 0;
+                  this.s = !o(var4) && var4 != hu.Type_q.g && var4 != hu.Type_q.X && f4.O(var4) == null ? 20 : 0;
                   switch (var4) {
                      case G:
                      case k:
-                        q7.u().setContainerContext(var3);
+                        q7.u$asq7().setContainerContext(var3);
                         break;
                      case C:
                         qc.i().setContainerContext(var3);
@@ -241,11 +241,11 @@ public final class hu {
                      default:
                         break;
                      case Y:
-                        yu.o().C(var1, var2);
+                        yu.o$asyu().C(var1, var2);
                   }
 
                   this.D(var1, var4);
-                  if (!o(var4) && var4 != hu.q.X && f4.O(var4) == null && this.l(var1, var2, var4)) {
+                  if (!o(var4) && var4 != hu.Type_q.X && f4.O(var4) == null && this.l(var1, var2, var4)) {
                      this.s = 0;
                   }
                }
@@ -268,11 +268,11 @@ public final class hu {
             }
 
             if (this.s > 0 && var1.field_1724.field_7512 instanceof class_1716 var7 && var7.field_7763 == this.d) {
-               hu.q var10 = this.L.get(this.J);
+               hu.Type_q var10 = this.L.get(this.J);
                if (var10 != null && !o(var10) && this.l(var1, var7, var10)) {
                   this.s = 0;
-                  if (var10 == hu.q.G) {
-                     yq.E("Blackjack", "Templates imported manually from " + this.J + " - registry now holds " + q7.u().countTemplates() + " cards");
+                  if (var10 == hu.Type_q.G) {
+                     yq.E("Blackjack", "Templates imported manually from " + this.J + " - registry now holds " + q7.u$asq7().countTemplates() + " cards");
                   }
                } else {
                   this.s--;
@@ -287,14 +287,14 @@ public final class hu {
                   class_2338 var6 = this.y(var5);
                   if (var6 != null
                      && (
-                        var4.getValue() == hu.q.R
-                           || var4.getValue() == hu.q.G
-                           || var4.getValue() == hu.q.k
-                           || var4.getValue() == hu.q.q
-                           || var4.getValue() == hu.q.E
-                           || var4.getValue() == hu.q.m
-                           || var4.getValue() == hu.q.C
-                           || o((hu.q)var4.getValue())
+                        var4.getValue() == hu.Type_q.R
+                           || var4.getValue() == hu.Type_q.G
+                           || var4.getValue() == hu.Type_q.k
+                           || var4.getValue() == hu.Type_q.q
+                           || var4.getValue() == hu.Type_q.E
+                           || var4.getValue() == hu.Type_q.m
+                           || var4.getValue() == hu.Type_q.C
+                           || o((hu.Type_q)var4.getValue())
                      )) {
                      this.E(var1, var6, var1.field_1687.method_8320(var6));
                   }
@@ -320,43 +320,43 @@ public final class hu {
       if (var1 != null && var1.method_18854() && var1.field_1724 != null && var1.field_1687 != null) {
          this.o(var1);
          String var4 = this.N(var1, var2);
-         hu.q var5 = this.L.get(var4);
-         if (var5 == hu.q.G || var5 == hu.q.k || var5 == hu.q.R || var5 == hu.q.q || var5 == hu.q.E || var5 == hu.q.m || var5 == hu.q.C || o(var5)) {
+         hu.Type_q var5 = this.L.get(var4);
+         if (var5 == hu.Type_q.G || var5 == hu.Type_q.k || var5 == hu.Type_q.R || var5 == hu.Type_q.q || var5 == hu.Type_q.E || var5 == hu.Type_q.m || var5 == hu.Type_q.C || o(var5)) {
             int var6 = var3.method_26204() instanceof class_2315 && this.h(var3) ? 1 : 0;
             if (this.N(var4, (boolean)var6)) {
-               com.blacklistclient.q var7 = com.blacklistclient.q.U();
+               q var7 = com.blacklistclient.q.U();
                if (!this.w && var7 != null) {
                   if (o(var5)) {
-                     if (var7.Z() && t3.c().C) {
-                        int var12 = var5 == hu.q.U ? 1 : 0;
+                     if (var7.Z() && t3.c$ast3().C) {
+                        int var12 = var5 == hu.Type_q.U ? 1 : 0;
                         yq.E("Paper", (var12 != 0 ? "Host" : "Viewer") + " dispenser trigger detected at " + var4);
-                        t3.c().N(var1, (boolean)var12, var2);
+                        t3.c$ast3().N(var1, (boolean)var12, var2);
                      }
-                  } else if (var5 == hu.q.G) {
-                     q7 var11 = q7.u();
+                  } else if (var5 == hu.Type_q.G) {
+                     q7 var11 = q7.u$asq7();
                      if (!var11.isSwapActive()) {
                         var11.setContainerContext(var4);
                      }
 
-                     l4.K().H(var1, false);
-                  } else if (var5 == hu.q.k) {
+                     l4.K$asl4().H(var1, false);
+                  } else if (var5 == hu.Type_q.k) {
                      tw.s().d(var2, var3);
-                     l4.K().H(var1, true);
-                  } else if (var5 == hu.q.q || var5 == hu.q.E) {
+                     l4.K$asl4().H(var1, true);
+                  } else if (var5 == hu.Type_q.q || var5 == hu.Type_q.E) {
                      qq var10 = qq.f();
                      if (!var10.isSwapActive()) {
                         var10.setContainerContext(var4);
                      }
 
-                     lk.k().f(var1, var10, var5 == hu.q.q ? lk.r.E : lk.r.l);
-                  } else if (var5 == hu.q.m) {
+                     lk.k().f(var1, var10, var5 == hu.Type_q.q ? lk.Type_r.E : lk.Type_r.l);
+                  } else if (var5 == hu.Type_q.m) {
                      ql var9 = ql.Y();
                      if (!var9.isSwapActive()) {
                         var9.setContainerContext(var4);
                      }
 
-                     q_.j().C(var1, var9);
-                  } else if (var5 == hu.q.C) {
+                     q_.j$asq_().C(var1, var9);
+                  } else if (var5 == hu.Type_q.C) {
                      qc.i().E();
                   } else if (var7.Z() && fd.h().v) {
                      qr var8 = qr.h();
@@ -371,7 +371,7 @@ public final class hu {
       }
    }
 
-   public boolean E(hu.q var1) {
+   public boolean E(hu.Type_q var1) {
       return !this.w && !this.m(var1).isEmpty();
    }
 
@@ -380,7 +380,7 @@ public final class hu {
       return var2 && !Boolean.TRUE.equals(var3);
    }
 
-   public String x(hu.q var1) {
+   public String x(hu.Type_q var1) {
       class_310 var2 = class_310.method_1551();
       if (var2 != null && var2.field_1687 != null && var1 != null) {
          String var3 = var2.field_1687.method_27983().method_29177() + ";";
@@ -402,7 +402,7 @@ public final class hu {
       }
    }
 
-   String p(hu.q var1, String var2, class_243 var3, String var4) {
+   String p(hu.Type_q var1, String var2, class_243 var3, String var4) {
       String var5 = null;
       double var6 = Double.MAX_VALUE;
 
@@ -430,7 +430,7 @@ public final class hu {
       return var1 == null ? null : this.y(var1);
    }
 
-   public boolean w(hu.q var1, double var2) {
+   public boolean w(hu.Type_q var1, double var2) {
       class_310 var4 = class_310.method_1551();
       if (var4 != null && var4.field_1724 != null && var4.field_1687 != null && var1 != null) {
          class_2338 var5 = this.F(var1);
@@ -448,23 +448,23 @@ public final class hu {
    public void S(int var1) {
       class_310 var2 = class_310.method_1551();
       if (var2 != null && var2.field_1724 != null && var1 == this.d && var2.field_1724.field_7512 instanceof class_1716 var3 && var3.field_7763 == var1) {
-         hu.q var6 = this.L.get(this.J);
-         if (var6 == hu.q.A) {
+         hu.Type_q var6 = this.L.get(this.J);
+         if (var6 == hu.Type_q.A) {
             ju.b().o(var2, var3, this.j(this.J));
          }
 
          f4 var5 = f4.O(var6);
          if (var5 != null) {
             var5.B(var2, var3, this.j(this.J));
-         } else if (var6 == hu.q.g || var6 == hu.q.X) {
+         } else if (var6 == hu.Type_q.g || var6 == hu.Type_q.X) {
             this.l(var2, var3, var6);
-         } else if (var6 == hu.q.Y) {
-            yu.o().C(var2, var3);
+         } else if (var6 == hu.Type_q.Y) {
+            yu.o$asyu().C(var2, var3);
          } else if (o(var6) && this.N != var1) {
             this.N = var1;
-            t3.c().Y(var2, var3);
+            t3.c$ast3().Y(var2, var3);
             if (this.l(var2, var3, var6)) {
-               yq.E("Paper", (var6 == hu.q.U ? "Host" : "Viewer") + " templates refreshed from manually opened dispenser " + this.J);
+               yq.E("Paper", (var6 == hu.Type_q.U ? "Host" : "Viewer") + " templates refreshed from manually opened dispenser " + this.J);
             }
          }
       }
@@ -479,66 +479,66 @@ public final class hu {
          && var2 < 9
          && var3.field_1724.field_7512 instanceof class_1716 var4
          && var4.field_7763 == var1
-         && o(this.f())) {
+         && o(this.f$ashu_q())) {
          class_1799 var7 = var4.method_7611(var2).method_7677();
-         if (!var7.method_7960() && t3.c().F(this.f() == hu.q.U, var2, var7)) {
-            com.blacklistclient.q var6 = com.blacklistclient.q.U();
+         if (!var7.method_7960() && t3.c$ast3().F(this.f$ashu_q() == hu.Type_q.U, var2, var7)) {
+            q var6 = com.blacklistclient.q.U();
             if (var6 != null) {
-               var6.y();
+               var6.y$asvoid();
             }
          }
       }
    }
 
-   private static boolean o(hu.q var0) {
-      return var0 == hu.q.U || var0 == hu.q.o;
+   private static boolean o(hu.Type_q var0) {
+      return var0 == hu.Type_q.U || var0 == hu.Type_q.o;
    }
 
-   private void D(class_310 var1, hu.q var2) {
-      com.blacklistclient.q var3 = com.blacklistclient.q.U();
+   private void D(class_310 var1, hu.Type_q var2) {
+      q var3 = com.blacklistclient.q.U();
       if (var3 != null && var2 != null) {
          if (var3.Z()) {
             switch (var2) {
                case U:
                case o:
-                  var3.C(com.blacklistclient.q.n.C);
+                  var3.C(q.n.C);
                   break;
                case g:
-                  var3.C(com.blacklistclient.q.n.P);
+                  var3.C(q.n.P);
                   break;
                case A:
-                  var3.C(com.blacklistclient.q.n.O);
+                  var3.C(q.n.O);
                   break;
                case G:
-                  var3.C(com.blacklistclient.q.n.W);
+                  var3.C(q.n.W);
                   break;
                case k:
-                  var3.C(com.blacklistclient.q.n.x);
+                  var3.C(q.n.x);
                   break;
                case C:
-                  var3.C(com.blacklistclient.q.n.S);
+                  var3.C(q.n.S);
                   break;
                case R:
-                  var3.C(com.blacklistclient.q.n.g);
+                  var3.C(q.n.g);
                   break;
                case q:
                case E:
-                  var3.C(com.blacklistclient.q.n.j);
+                  var3.C(q.n.j);
                   break;
                case m:
-                  var3.C(com.blacklistclient.q.n.m);
+                  var3.C(q.n.m);
                   break;
                case X:
-                  var3.C(com.blacklistclient.q.n.y);
+                  var3.C(q.n.y);
                   break;
                case w:
-                  var3.C(com.blacklistclient.q.n.d);
+                  var3.C(q.n.d);
                   break;
                case J:
-                  var3.C(com.blacklistclient.q.n.e);
+                  var3.C(q.n.e);
                   break;
                case Y:
-                  var3.C(com.blacklistclient.q.n.X);
+                  var3.C(q.n.X);
             }
          }
       }
@@ -595,7 +595,7 @@ public final class hu {
                this.x = false;
                String var4 = this.N(var1, var2.method_17777());
                tw var5 = tw.s();
-               int var6 = var5.j() && var5.m() && this.f() == hu.q.k ? 1 : 0;
+               int var6 = var5.j() && var5.m() && this.f$ashu_q() == hu.Type_q.k ? 1 : 0;
                this.w = (!this.L.containsKey(var4) && var6 == 0);
                if (this.L.containsKey(var4)) {
                   this.o = var4;
@@ -612,14 +612,14 @@ public final class hu {
       }
    }
 
-   private boolean l(class_310 var1, class_1716 var2, hu.q var3) {
+   private boolean l(class_310 var1, class_1716 var2, hu.Type_q var3) {
       int var4 = switch (var3) {
          case U -> this.H(var2, true);
          case o -> this.H(var2, false);
          case g -> this.D(var2);
          case A, w, J, Y -> 0;
-         case G -> this.H(var2, q7.u(), new int[]{1, 3, 4, 5, 6, 7, 8, 9, 10});
-         case k -> tw.s().K() ? 0 : this.H(var2, q7.u(), new int[]{1, 3, 4, 5, 6, 7, 8, 9, 10});
+         case G -> this.H(var2, q7.u$asq7(), new int[]{1, 3, 4, 5, 6, 7, 8, 9, 10});
+         case k -> tw.s().K() ? 0 : this.H(var2, q7.u$asq7(), new int[]{1, 3, 4, 5, 6, 7, 8, 9, 10});
          case C -> this.E(var2);
          case R -> this.E(var2, qr.h(), 9);
          case q, E -> this.E(var2, qq.f(), 9);
@@ -630,12 +630,12 @@ public final class hu {
          return false;
       }
 
-      com.blacklistclient.q var5 = com.blacklistclient.q.U();
+      q var5 = com.blacklistclient.q.U();
       if (var5 != null) {
-         var5.y();
+         var5.y$asvoid();
       }
 
-      if (var3 == hu.q.X) {
+      if (var3 == hu.Type_q.X) {
          yb var6 = yb.b();
          yq.E(
             "Russian Roulette",
@@ -664,7 +664,7 @@ public final class hu {
       }
 
       if (var4 >= 9 && var5 > 0) {
-         t3 var9 = t3.c();
+         t3 var9 = t3.c$ast3();
          byte var10 = 0;
 
          for (int var11 = 0; var11 < var3.length; var11++) {
@@ -686,7 +686,7 @@ public final class hu {
    }
 
    private int D(class_1716 var1) {
-      return ux.o().k(class_310.method_1551(), this.j(this.J), var1) ? 9 : 0;
+      return ux.o$asux().k(class_310.method_1551(), this.j(this.J), var1) ? 9 : 0;
    }
 
    private int E(class_1716 var1, q7 var2, int var3) {
@@ -830,7 +830,7 @@ public final class hu {
       }
    }
 
-   public class_2338 F(hu.q var1) {
+   public class_2338 F(hu.Type_q var1) {
       return this.j(this.x(var1));
    }
 
@@ -843,7 +843,7 @@ public final class hu {
             LinkedHashMap var3 = new LinkedHashMap();
 
             for (String var5 : var1.stringPropertyNames()) {
-               hu.q var6 = hu.q.Y(var1.getProperty(var5));
+               hu.Type_q var6 = hu.Type_q.Y(var1.getProperty(var5));
                if (var6 != null) {
                   var3.put(var5, var6);
                }
@@ -865,7 +865,7 @@ public final class hu {
       Properties var1 = new Properties();
 
       for (Entry var3 : this.L.entrySet()) {
-         var1.setProperty((String)var3.getKey(), ((hu.q)var3.getValue()).j);
+         var1.setProperty((String)var3.getKey(), ((hu.Type_q)var3.getValue()).j);
       }
 
       try {
@@ -895,7 +895,7 @@ public final class hu {
          }
 
          for (Entry var23 : this.L.entrySet()) {
-            if (!((hu.q)var23.getValue()).j.equalsIgnoreCase(var20.getProperty((String)var23.getKey(), ""))) {
+            if (!((hu.Type_q)var23.getValue()).j.equalsIgnoreCase(var20.getProperty((String)var23.getKey(), ""))) {
                throw new IOException("verification failed for " + (String)var23.getKey());
             }
          }
@@ -907,7 +907,7 @@ public final class hu {
       }
    }
 
-   public enum q {
+   public enum Type_q {
       U("paper_host", "Paper host"),
       o("paper_viewer", "Paper viewer"),
       g("forty_five_ten", "45/45/10"),
@@ -927,12 +927,12 @@ public final class hu {
       public final String j;
       public final String c;
 
-      q(String var3, String var4) {
+      Type_q(String var3, String var4) {
          this.j = var3;
          this.c = var4;
       }
 
-      private static hu.q Y(String var0) {
+      private static hu.Type_q Y(String var0) {
          if (var0 == null) {
             return null;
          }
@@ -947,7 +947,7 @@ public final class hu {
          }
 
          if (!"blackjack_force".equalsIgnoreCase(var1) && !"blackjack_normal".equalsIgnoreCase(var1)) {
-            for (hu.q var5 : values()) {
+            for (hu.Type_q var5 : values()) {
                if (var5.j.equalsIgnoreCase(var1)) {
                   return var5;
                }
@@ -960,6 +960,6 @@ public final class hu {
       }
    }
 
-   public record x(boolean success, String message) {
+   public record Type_x(boolean success, String message) {
    }
 }

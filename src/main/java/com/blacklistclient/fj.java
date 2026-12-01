@@ -69,8 +69,8 @@ public final class fj {
       }
    }
 
-   public record g(String label, String file, cb.p loop, String prop) {
-      public g(String var1, String var2, cb.p var3) {
+   public record g(String label, String file, cb.Type_p loop, String prop) {
+      public g(String var1, String var2, cb.Type_p var3) {
          this(var1, var2, var3, null);
       }
 

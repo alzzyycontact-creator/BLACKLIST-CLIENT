@@ -10,7 +10,7 @@ public final class ho {
    public static final int z = 73;
    private static final int[] L = new int[]{4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0};
    private static final float[] D = new float[]{0.27F, 0.2F, 0.2F, 0.1F};
-   public static final List<ho.d> X = b();
+   public static final List<ho.Type_d> X = b();
    public static final List<ho.e> P;
    public static final List<ho.w> d = List.of(
       new ho.w(0, 1, 0.028F, true),
@@ -28,32 +28,32 @@ public final class ho {
    public static final float O = 0.16F;
    public static final float F = 2.0F;
 
-   private static List<ho.d> b() {
+   private static List<ho.Type_d> b() {
       ArrayList var0 = new ArrayList<>(
          List.of(
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(0.21F, 0.29F, -0.015F),
-            new ho.d(0.48F, 0.47F, 0.045F),
-            new ho.d(1.14F, 0.49F, 0.05F),
-            new ho.d(1.52F, 0.12F, 0.08F),
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(1.18F, -0.45F, 0.06F),
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(0.68F, -0.55F, 0.03F),
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(0.1F, -0.7F, 0.005F),
-            new ho.d(0.0F, 0.0F, 0.0F),
-            new ho.d(0.0F, 0.0F, 0.0F)
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(0.21F, 0.29F, -0.015F),
+            new ho.Type_d(0.48F, 0.47F, 0.045F),
+            new ho.Type_d(1.14F, 0.49F, 0.05F),
+            new ho.Type_d(1.52F, 0.12F, 0.08F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(1.18F, -0.45F, 0.06F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(0.68F, -0.55F, 0.03F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(0.1F, -0.7F, 0.005F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F),
+            new ho.Type_d(0.0F, 0.0F, 0.0F)
          )
       );
 
       for (int var1 = 0; var1 < 4; var1++) {
-         ho.d var2 = (ho.d)var0.get(L[var1 * 3]);
-         ho.d var3 = (ho.d)var0.get(L[var1 * 3 + 3]);
-         ho.d var4 = M(M(var2, var3, 0.5F), (ho.d)var0.get(2), D[var1] * 2.0F);
+         ho.Type_d var2 = (ho.Type_d)var0.get(L[var1 * 3]);
+         ho.Type_d var3 = (ho.Type_d)var0.get(L[var1 * 3 + 3]);
+         ho.Type_d var4 = M(M(var2, var3, 0.5F), (ho.Type_d)var0.get(2), D[var1] * 2.0F);
 
          for (int var5 = 1; var5 < 3; var5++) {
             float var6 = var5 / 3.0F;
@@ -64,15 +64,15 @@ public final class ho {
       return List.copyOf(var0);
    }
 
-   public static ho.z n(boolean var0, boolean var1, float var2, float var3) {
+   public static ho.Type_z n(boolean var0, boolean var1, float var2, float var3) {
       return O(var0 ? 1.0F : 0.0F, var1 ? 1.0F : 0.0F, var2, var3);
    }
 
-   public static ho.z O(float var0, float var1, float var2, float var3) {
+   public static ho.Type_z O(float var0, float var1, float var2, float var3) {
       float var4 = Math.clamp(var0, 0.0F, 1.0F);
       float var5 = Math.clamp(var1, 0.0F, 1.0F);
       float var6 = Math.clamp(var2 * var2 / 100.0F, 0.0F, 1.0F) * (-90.0F - var3);
-      return new ho.z(
+      return new ho.Type_z(
          0.34F * var5,
          0.46F * var5,
          (1.38F - 0.42F * var4) * (1.0F - var5),
@@ -90,7 +90,7 @@ public final class ho {
       );
    }
 
-   public static Matrix4f o(ho.z var0, float var1, float var2, float var3, float var4, int var5) {
+   public static Matrix4f o(ho.Type_z var0, float var1, float var2, float var3, float var4, int var5) {
       return q(
          new Matrix4f().rotateY(R(180.0F - var1)).translate(0.0F, var0.preY, var0.preZ).rotateX(R(var0.pitch)).translate(0.0F, var0.anchorY, var0.anchorZ),
          var0,
@@ -101,7 +101,7 @@ public final class ho {
       );
    }
 
-   public static Matrix4f d(ho.z var0, float var1, float var2, float var3, int var4, boolean var5) {
+   public static Matrix4f d(ho.Type_z var0, float var1, float var2, float var3, int var4, boolean var5) {
       return q(
          new Matrix4f()
             .translate(0.0F, var5 ? 0.125F : 0.0F, 0.0F)
@@ -117,7 +117,7 @@ public final class ho {
       );
    }
 
-   private static Matrix4f q(Matrix4f var0, ho.z var1, float var2, float var3, float var4, int var5) {
+   private static Matrix4f q(Matrix4f var0, ho.Type_z var1, float var2, float var3, float var4, int var5) {
       float var6 = var2 * var1.frequency;
       float var7 = (float)(Math.sin(var6) + 0.16 * Math.sin(var6 * 2.0F)) * var1.amplitude;
       float var8 = (18.0F + var7 + Math.clamp(var3, 0.0F, 1.0F) * var1.walkSpread) * var1.openScale;
@@ -130,13 +130,13 @@ public final class ho {
 
    public static ho.x M(float var0, float var1, float var2, float var3) {
       ArrayList var4 = new ArrayList<>(X);
-      ho.d var5 = (ho.d)var4.get(2);
+      ho.Type_d var5 = (ho.Type_d)var4.get(2);
       float var6 = var0 * 0.12F;
       float var7 = 0.075F + 0.018F * (float)Math.sin(var6 - 0.7F);
 
       for (int var8 = 0; var8 < 13; var8++) {
-         ho.d var9 = M(var5, (ho.d)var4.get(L[var8]), 0.5F);
-         var4.add(new ho.d(var9.x, var9.y, var9.z + (var8 % 3 != 0 ? var7 : 0.008F)));
+         ho.Type_d var9 = M(var5, (ho.Type_d)var4.get(L[var8]), 0.5F);
+         var4.add(new ho.Type_d(var9.x, var9.y, var9.z + (var8 % 3 != 0 ? var7 : 0.008F)));
       }
 
       float var21 = R(8.0F + 7.0F * (float)Math.sin(var6 - 0.65F) + 5.0F * Math.clamp(var1, 0.0F, 1.0F) + 7.0F * var2);
@@ -145,7 +145,7 @@ public final class ho {
 
       for (int var11 = 0; var11 < var4.size(); var11++) {
          if (var11 != 0 && var11 != 1 && var11 != 2) {
-            ho.d var12 = (ho.d)var4.get(var11);
+            ho.Type_d var12 = (ho.Type_d)var4.get(var11);
             float var13 = Math.clamp(var12.x / 0.48F, 0.0F, 1.0F);
             float var14 = var21 * var13 * var10;
             float var15 = var22 * var13 * var10;
@@ -156,7 +156,7 @@ public final class ho {
             float var20 = -var16 * (float)Math.sin(var14) + var18 * (float)Math.cos(var14);
             var4.set(
                var11,
-               new ho.d(
+               new ho.Type_d(
                   var5.x + var19 * (float)Math.cos(var15) - var17 * (float)Math.sin(var15),
                   var5.y + var19 * (float)Math.sin(var15) + var17 * (float)Math.cos(var15),
                   var5.z + var20
@@ -168,7 +168,7 @@ public final class ho {
       return new ho.x(List.copyOf(var4), 0.88F + 0.12F * (float)Math.sin(var6 - 0.25F));
    }
 
-   public static class_243 C(class_243 var0, Matrix4f var1, int var2, ho.d var3) {
+   public static class_243 C(class_243 var0, Matrix4f var1, int var2, ho.Type_d var3) {
       float var4 = var2 * var3.x;
       float var5 = var3.y;
       float var6 = var3.z;
@@ -288,8 +288,8 @@ public final class ho {
       f(var0, var1.method_1020(var9), var7);
    }
 
-   private static ho.d M(ho.d var0, ho.d var1, float var2) {
-      return new ho.d(var0.x + (var1.x - var0.x) * var2, var0.y + (var1.y - var0.y) * var2, var0.z + (var1.z - var0.z) * var2);
+   private static ho.Type_d M(ho.Type_d var0, ho.Type_d var1, float var2) {
+      return new ho.Type_d(var0.x + (var1.x - var0.x) * var2, var0.y + (var1.y - var0.y) * var2, var0.z + (var1.z - var0.z) * var2);
    }
 
    private static void f(gq var0, class_243 var1, int var2) {
@@ -318,6 +318,27 @@ public final class ho {
       var0.add(new ho.e(0, 1, 2, 28));
       var0.add(new ho.e(2, 3, 4, 16));
       P = List.copyOf(var0);
+   }
+
+   public record Type_d(float x, float y, float z) {
+   }
+
+   public record Type_z(
+      float preY,
+      float preZ,
+      float anchorY,
+      float anchorZ,
+      float pitch,
+      float openScale,
+      float scale,
+      float walkSpread,
+      float amplitude,
+      float hingeX,
+      float hingeZ,
+      float splay,
+      float wingPitch,
+      float frequency
+   ) {
    }
 
    public static final class b {
@@ -385,9 +406,6 @@ public final class ho {
       }
    }
 
-   public record d(float x, float y, float z) {
-   }
-
    public record e(int a, int b, int c, int d) {
    }
 
@@ -403,24 +421,6 @@ public final class ho {
    public record w(int a, int b, float width, boolean ridge) {
    }
 
-   public record x(List<ho.d> points, float pulse) {
-   }
-
-   public record z(
-      float preY,
-      float preZ,
-      float anchorY,
-      float anchorZ,
-      float pitch,
-      float openScale,
-      float scale,
-      float walkSpread,
-      float amplitude,
-      float hingeX,
-      float hingeZ,
-      float splay,
-      float wingPitch,
-      float frequency
-   ) {
+   public record x(List<ho.Type_d> points, float pulse) {
    }
 }

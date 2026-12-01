@@ -8,7 +8,7 @@ import net.minecraft.class_243;
 public final class ce {
    private static final int t = 128;
    private static final int i = 32;
-   private final Map<Integer, ce.m> l = new LinkedHashMap<>();
+   private final Map<Integer, ce.Type_m> l = new LinkedHashMap<>();
    private long Q;
    public ce.b J = ce.b.p;
    public u9.u W;
@@ -35,7 +35,7 @@ public final class ce {
    }
 
    public boolean j() {
-      for (ce.m var2 : this.l.values()) {
+      for (ce.Type_m var2 : this.l.values()) {
          if (var2.X == null ? this.R : var2.X.glow()) {
             return true;
          }
@@ -83,13 +83,13 @@ public final class ce {
    }
 
    public void W(int var1, class_243 var2) {
-      ce.m var3 = this.l.get(var1);
+      ce.Type_m var3 = this.l.get(var1);
       if (var3 == null) {
          if (this.l.size() >= 32) {
             return;
          }
 
-         var3 = new ce.m();
+         var3 = new ce.Type_m();
          this.l.put(var1, var3);
       }
 
@@ -115,7 +115,7 @@ public final class ce {
 
    public void i(int var1, class_243 var2, ce.y var3) {
       this.W(var1, var2);
-      ce.m var4 = this.l.get(var1);
+      ce.Type_m var4 = this.l.get(var1);
       if (var4 != null) {
          var4.X = var3;
       }
@@ -125,7 +125,7 @@ public final class ce {
       this.c = false;
       double var3 = qo.x();
 
-      for (ce.m var6 : this.l.values()) {
+      for (ce.Type_m var6 : this.l.values()) {
          var6.t.T();
          var6.t.C = 4096.0;
          ce.y var7 = var6.X;
@@ -208,7 +208,7 @@ public final class ce {
    public void t(f1 var1, float var2, boolean var3) {
       long var4 = c5.X();
 
-      for (ce.m var7 : this.l.values()) {
+      for (ce.Type_m var7 : this.l.values()) {
          if (var7.Q && (!var3 || var7.k)) {
             var1.blend(var7.n);
             var1.G(var7.t, var7.i);
@@ -228,14 +228,9 @@ public final class ce {
       };
    }
 
-   public enum b {
-      J,
-      p,
-      w,
-      P;
-   }
 
-   private static final class m {
+
+   private static final class Type_m {
       final class_243[] T = new class_243[128];
       final long[] f = new long[128];
       int A;
@@ -268,5 +263,11 @@ public final class ce {
             throw new IllegalArgumentException("Trail lifetime and width must be finite and positive");
          }
       }
+   }
+   public enum b {
+      J,
+      p,
+      w,
+      P;
    }
 }

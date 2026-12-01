@@ -175,7 +175,7 @@ public class q3428ab506a8579c2 {
 
    @Redirect(method = "method_11149", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1324;method_6192(D)V"))
    private void W(class_1324 var1, double var2) {
-      ReachModule var4 = ReachModule.b();
+      ReachModule var4 = ReachModule.b$asReachModule();
       if (var4 != null) {
          var4.w(var1);
       }
@@ -190,6 +190,6 @@ public class q3428ab506a8579c2 {
          var3.q();
       }
 
-      FreecamModule.b();
+      FreecamModule.b$asvoid();
    }
 }

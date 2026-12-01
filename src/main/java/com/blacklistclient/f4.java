@@ -81,12 +81,12 @@ public final class f4 {
       return H.W ? H : Y;
    }
 
-   public static f4 O(hu.q var0) {
-      return var0 == hu.q.w ? H : (var0 == hu.q.J ? Y : null);
+   public static f4 O(hu.Type_q var0) {
+      return var0 == hu.Type_q.w ? H : (var0 == hu.Type_q.J ? Y : null);
    }
 
-   private hu.q H() {
-      return this.M ? hu.q.w : hu.q.J;
+   private hu.Type_q H() {
+      return this.M ? hu.Type_q.w : hu.Type_q.J;
    }
 
    public int W() {
@@ -343,7 +343,7 @@ public final class f4 {
 
    public void A(class_310 var1) {
       if (var1 != null && var1.field_1687 != null && this.w == var1.field_1687) {
-         hu var2 = hu.f();
+         hu var2 = hu.f$ashu();
          if (this.N != null && !Objects.equals(this.N, var2.F(this.H()))) {
             this.N = null;
             Arrays.fill(this.a, class_1799.field_8037);
@@ -406,13 +406,13 @@ public final class f4 {
    }
 
    private class_1716 o(class_310 var1) {
-      hu var2 = hu.f();
+      hu var2 = hu.f$ashu();
       return var1 != null
             && var1.field_1724 != null
             && this.f != null
             && var1.field_1724.field_7512 == this.f
             && var2.z() == this.f.field_7763
-            && var2.f() == this.H()
+            && var2.f$ashu_q() == this.H()
             && Objects.equals(this.N, var2.j(var2.W()))
          ? this.f
          : null;
@@ -691,7 +691,7 @@ public final class f4 {
             this.D.H();
          }
 
-         for (wq.l var26 : this.P.u()) {
+         for (wq.Type_l var26 : this.P.u()) {
             this.U(var26.actual(), var26.display());
          }
 

@@ -20,7 +20,7 @@ public class q94b43960d87093d4 {
       )
    )
    private void Z(class_3881<class_10017> var1, class_10017 var2, class_1306 var3, class_4587 var4) {
-      PlayerModelModule var5 = PlayerModelModule.h();
+      PlayerModelModule var5 = PlayerModelModule.h$asPlayerModelModule();
       if (var5 == null || !var5.o(var2, var3, var4)) {
          var1.method_2803(var2, var3, var4);
       }

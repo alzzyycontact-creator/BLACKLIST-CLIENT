@@ -29,7 +29,7 @@ public final class h5 {
       return Map.copyOf(this.T);
    }
 
-   public Map<Long, h5.n> v() {
+   public Map<Long, h5.n> v$asMap() {
       return this.S;
    }
 
@@ -37,7 +37,7 @@ public final class h5 {
       return this.T.size();
    }
 
-   public int v() {
+   public int v$asint() {
       return this.y.size();
    }
 

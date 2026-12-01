@@ -94,7 +94,7 @@ public final class lm {
 
    static void s(class_4665 var0, class_4588 var1, yv var2, int var3, int var4, boolean var5, boolean var6) {
       long var7 = c5.X();
-      t7.o var9 = t7.v();
+      t7.Type_o var9 = t7.v();
       float[] var10 = var9.uvs();
       float[] var11 = var9.gradient();
       float[] var12 = new float[6];

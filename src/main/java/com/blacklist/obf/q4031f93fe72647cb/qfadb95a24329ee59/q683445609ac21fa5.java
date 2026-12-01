@@ -35,12 +35,12 @@ public abstract class q683445609ac21fa5 {
          return class_1799.field_8037;
       }
 
-      class_1799 var6 = t3.c().p(var5, var1);
+      class_1799 var6 = t3.c$ast3().p(var5, var1);
       if (var5 == class_310.method_1551().field_1724) {
          var6 = f4.L().U(var6);
       }
 
-      var6 = ux.o().z(var5, var6);
+      var6 = ux.o$asux().z(var5, var6);
       var6 = yb.b().C(var5, var6);
       class_1799 var7 = q7.L().getVisualOverride(var6);
       if (var7 != null) {
@@ -58,8 +58,8 @@ public abstract class q683445609ac21fa5 {
    private class_1799 Q(class_1799 var1, class_10444 var2, class_1799 var3, class_811 var4, class_1297 var5) {
       if (var5 instanceof class_1542 var6) {
          var1 = f4.L().h(var6, var1);
-         var1 = t3.c().C(var6, var1);
-         var1 = ux.o().V(var6, var1);
+         var1 = t3.c$ast3().C(var6, var1);
+         var1 = ux.o$asux().V(var6, var1);
          var1 = yb.b().E(var6, var1);
       }
 

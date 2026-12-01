@@ -16,14 +16,14 @@ public final class ci {
       D = var1;
    }
 
-   private static boolean H() {
+   private static boolean H$asboolean() {
       class_310 var0 = class_310.method_1551();
       return bw.f() && var0.field_1690.method_31044().method_31034() && !var0.field_1690.field_1842;
    }
 
    public static boolean V() {
-      if (!H()) {
-         H();
+      if (!H$asboolean()) {
+         H$asvoid();
          return false;
       } else {
          v = true;
@@ -32,8 +32,8 @@ public final class ci {
    }
 
    public static void q() {
-      if (!H()) {
-         H();
+      if (!H$asboolean()) {
+         H$asvoid();
       } else {
          class_1041 var0 = class_310.method_1551().method_22683();
          double var1 = (double)var0.method_4489() / Math.max(1, var0.method_4486());
@@ -46,7 +46,7 @@ public final class ci {
             if (var10 != null) {
                int var11 = var9 == W ? ei.D(ez.a, 0.95) : (var9 == D ? -922746881 : 1627389951);
                var5.add(
-                  new wd.e(
+                  new wd.Type_e(
                      (int)Math.floor(var10.x() * var1) - var4,
                      (int)Math.floor(var10.y() * var1) - var4,
                      (int)Math.ceil(var10.width() * var1) + var4 * 2,
@@ -61,7 +61,7 @@ public final class ci {
       }
    }
 
-   public static void H() {
+   public static void H$asvoid() {
       if (v) {
          v = false;
          D = null;

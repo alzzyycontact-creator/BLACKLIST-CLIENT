@@ -49,7 +49,7 @@ public class q85ea1f17078aac5b {
          return var1;
       }
 
-      ScaffoldModule var2 = ScaffoldModule.y();
+      ScaffoldModule var2 = ScaffoldModule.y$asScaffoldModule();
       if (var2 != null) {
          var1 = var2.V(var1);
       }
@@ -79,7 +79,7 @@ public class q85ea1f17078aac5b {
          AuraModule.e((class_746)this, "jump-before");
          JumpFXModule var2 = JumpFXModule.p();
          if (var2 != null) {
-            var2.i();
+            var2.i$asvoid();
          }
       }
    }
@@ -100,7 +100,7 @@ public class q85ea1f17078aac5b {
          if (!Float.isNaN(var2)) {
             return var2;
          } else {
-            return wp.o() == wp.z.e ? wp.o() : var1.method_36454();
+            return wp.o$aswp_z() == wp.z.e ? wp.o$asfloat() : var1.method_36454();
          }
       }
    }

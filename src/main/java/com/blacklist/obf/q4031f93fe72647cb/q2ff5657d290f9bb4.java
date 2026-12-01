@@ -34,7 +34,7 @@ public class q2ff5657d290f9bb4 {
       f8.m();
       SkyShaderModule var4 = SkyShaderModule.y();
       if (var4 != null) {
-         var4.g();
+         var4.g$asvoid();
       }
    }
 
@@ -88,6 +88,6 @@ public class q2ff5657d290f9bb4 {
       at = @At(value = "INVOKE", shift = Shift.AFTER, target = "Lnet/minecraft/class_11228;method_70890(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V")
    )
    private void m(CallbackInfo var1) {
-      wi.E();
+      wi.E$asvoid();
    }
 }

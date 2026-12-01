@@ -42,7 +42,7 @@ public final class u2 {
 
    public static void X(class_1542 var0) {
       q();
-      if (var0 != null && cz.T().V(var0.method_6983().method_7909()) != null) {
+      if (var0 != null && cz.T$ascz().V(var0.method_6983().method_7909()) != null) {
          for (class_2338 var2 : M.keySet()) {
             if (var0.method_5649(var2.method_10263() + 0.5, var2.method_10264() + 0.5, var2.method_10260() + 0.5) < 4.0) {
                jn.Y(var0.method_6983(), true);

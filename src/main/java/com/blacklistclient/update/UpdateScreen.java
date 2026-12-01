@@ -112,7 +112,7 @@ public final class UpdateScreen extends class_437 {
       int var6 = this.layout.y();
       int var7 = this.layout.width();
       ws.r(var1, var5, var6, var7, this.layout.height(), 7.0F, -182904551);
-      uw.D(var1, "Client updates", var5 + 14, var6 + 13, -1447447, uw.r.M);
+      uw.D(var1, "Client updates", var5 + 14, var6 + 13, -1447447, uw.Type_r.M);
       UpdateService var8 = UpdateRuntime.service();
       UpdateService.Snapshot var9 = var8 == null ? null : var8.snapshot();
       String var10 = var8 == null
@@ -124,7 +124,7 @@ public final class UpdateScreen extends class_437 {
       String var12 = this.notes(var8, var9);
       if (!var12.equals(this.renderedNotes)) {
          this.renderedNotes = var12;
-         this.lines = this.field_22787.field_1772.method_1728(uw.v(var12, uw.r.n), Math.max(1, var7 - 36));
+         this.lines = this.field_22787.field_1772.method_1728(uw.v(var12, uw.Type_r.n), Math.max(1, var7 - 36));
          this.scroll = 0;
       }
 

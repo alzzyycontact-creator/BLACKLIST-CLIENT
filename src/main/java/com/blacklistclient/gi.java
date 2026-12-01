@@ -46,9 +46,9 @@ public final class gi {
    static final int M = 3;
    private static final List<String> f = new ArrayList<>();
    private final String K;
-   private gi.a H = gi.a.J;
-   private gi.r R = gi.r.N;
-   private wh.z h;
+   private gi.Type_a H = gi.Type_a.J;
+   private gi.Type_r R = gi.Type_r.N;
+   private wh.Type_z h;
    private int j;
    private int s;
    private int z;
@@ -65,7 +65,7 @@ public final class gi {
    private int d = -1;
    private int L = -1;
    private int G;
-   private gi.v y;
+   private gi.Type_v y;
    private final Set<String> S = new HashSet<>();
    private String X = "";
    private boolean i;
@@ -75,8 +75,8 @@ public final class gi {
    private long Y = -1L;
    private boolean O;
    private boolean k;
-   private final List<gi.v> B = new ArrayList<>();
-   private final List<gi.v> F = new ArrayList<>();
+   private final List<gi.Type_v> B = new ArrayList<>();
+   private final List<gi.Type_v> F = new ArrayList<>();
    private int r;
    private int v;
    private boolean x;
@@ -96,7 +96,7 @@ public final class gi {
       }
    }
 
-   public void u(wh.z var1, int var2, long var3, long var5) {
+   public void u(wh.Type_z var1, int var2, long var3, long var5) {
       this.c = null;
       this.e = "";
       this.Y = -1L;
@@ -112,7 +112,7 @@ public final class gi {
       this.t(null, var2, var3 * 64L, var7);
    }
 
-   private void t(wh.z var1, int var2, long var3, long var5) {
+   private void t(wh.Type_z var1, int var2, long var3, long var5) {
       this.h = var1;
       this.j = var2;
       this.T = var3;
@@ -135,8 +135,8 @@ public final class gi {
          f.clear();
       }
 
-      this.H = gi.a.D;
-      this.m(gi.r.N);
+      this.H = gi.Type_a.D;
+      this.m(gi.Type_r.N);
       if (this.c != null) {
          q8.G(
             this.K,
@@ -152,7 +152,7 @@ public final class gi {
       }
    }
 
-   public gi.a b() {
+   public gi.Type_a b$asgi_a() {
       return this.H;
    }
 
@@ -173,7 +173,7 @@ public final class gi {
    }
 
    public boolean x() {
-      return this.H == gi.a.D;
+      return this.H == gi.Type_a.D;
    }
 
    public long u() {
@@ -181,12 +181,12 @@ public final class gi {
    }
 
    public void O(String var1) {
-      if (this.H == gi.a.D) {
-         this.c(gi.a.a, var1);
+      if (this.H == gi.Type_a.D) {
+         this.c(gi.Type_a.a, var1);
       }
    }
 
-   private void m(gi.r var1) {
+   private void m(gi.Type_r var1) {
       this.R = var1;
       this.U = 0;
       this.E = 0;
@@ -194,15 +194,15 @@ public final class gi {
    }
 
    private String c() {
-      return this.c != null ? this.e : (this.h == wh.z.Z ? "Flight Duration 3 rockets" : "XP bottles");
+      return this.c != null ? this.e : (this.h == wh.Type_z.Z ? "Flight Duration 3 rockets" : "XP bottles");
    }
 
-   private String b() {
+   private String b$asString() {
       return this.c != null ? wh.W(this.e) : wh.O(this.h);
    }
 
-   public gi.a Z() {
-      if (this.H != gi.a.D) {
+   public gi.Type_a Z() {
+      if (this.H != gi.Type_a.D) {
          return this.H;
       }
 
@@ -210,8 +210,8 @@ public final class gi {
       if (var1.field_1724 != null && var1.field_1761 != null && var1.method_1562() != null) {
          this.J++;
          this.U++;
-         if (!var1.field_1724.field_7512.method_34255().method_7960() && this.R != gi.r.I && this.R != gi.r.j && this.J - this.w > 40) {
-            return this.c(gi.a.a, "the cursor holds an item");
+         if (!var1.field_1724.field_7512.method_34255().method_7960() && this.R != gi.Type_r.I && this.R != gi.Type_r.j && this.J - this.w > 40) {
+            return this.c(gi.Type_a.a, "the cursor holds an item");
          }
 
          class_437 var2 = cm.j();
@@ -226,16 +226,16 @@ public final class gi {
             case i:
                if (var5 == 0) {
                   if (var2 != null && !this.P) {
-                     return this.c(gi.a.a, "another menu opened: " + var3);
+                     return this.c(gi.Type_a.a, "another menu opened: " + var3);
                   }
 
                   if (var2 == null && this.U > 50) {
-                     this.m(gi.r.N);
+                     this.m(gi.Type_r.N);
                      return this.H;
                   }
 
                   if (var2 != null) {
-                     return this.c(gi.a.a, "an unexpected menu opened: " + var3);
+                     return this.c(gi.Type_a.a, "an unexpected menu opened: " + var3);
                   }
 
                   return this.H;
@@ -246,9 +246,9 @@ public final class gi {
                }
 
                int var8 = wh.b(var3);
-               if (this.R == gi.r.i && var8 <= this.L) {
+               if (this.R == gi.Type_r.i && var8 <= this.L) {
                   if (this.U > 100) {
-                     return this.c(gi.a.a, "the next page did not open");
+                     return this.c(gi.Type_a.a, "the next page did not open");
                   }
 
                   return this.H;
@@ -256,8 +256,8 @@ public final class gi {
 
                this.d = var4.field_7763;
                this.L = var8;
-               if (this.R == gi.r.i) {
-                  this.m(gi.r.n);
+               if (this.R == gi.Type_r.i) {
+                  this.m(gi.Type_r.n);
                }
 
                this.W(var1, (class_1707)var4, var8);
@@ -275,13 +275,13 @@ public final class gi {
 
          return this.H;
       } else {
-         return this.c(gi.a.a, "the world went away");
+         return this.c(gi.Type_a.a, "the world went away");
       }
    }
 
    private void o(class_310 var1, boolean var2, boolean var3) {
       if (var3 && this.P && !this.x) {
-         this.m(gi.r.n);
+         this.m(gi.Type_r.n);
       } else if (this.U == 1) {
          this.x = false;
          if (var2) {
@@ -289,18 +289,18 @@ public final class gi {
          }
 
          if (++this.z > 12 + this.g) {
-            this.c(gi.a.a, "searched /ah " + this.z + " times without finishing");
+            this.c(gi.Type_a.a, "searched /ah " + this.z + " times without finishing");
          } else {
             this.I = 0;
-            var1.field_1724.field_3944.method_45730(this.b());
+            var1.field_1724.field_3944.method_45730(this.b$asString());
             this.P = true;
-            q8.v(this.K, "Sent /{}", this.b());
+            q8.v(this.K, "Sent /{}", this.b$asString());
          }
       } else if (var3) {
-         this.m(gi.r.n);
+         this.m(gi.Type_r.n);
       } else {
          if (this.U > 100) {
-            this.c(gi.a.a, "/ah did not open");
+            this.c(gi.Type_a.a, "/ah did not open");
          }
       }
    }
@@ -324,20 +324,20 @@ public final class gi {
 
    private void W(class_310 var1, class_1707 var2, int var3) {
       if (this.s >= this.j) {
-         this.c(gi.a.X, "");
+         this.c(gi.Type_a.X, "");
       } else if (this.g >= 192) {
-         this.c(gi.a.X, "at the purchase limit for one stop");
+         this.c(gi.Type_a.X, "at the purchase limit for one stop");
       } else if (this.J - this.w >= 6) {
          if (this.c != null) {
             this.c(var1, var2, var3);
          } else if (h(var1) == 0) {
-            this.c(this.s > 0 ? gi.a.X : gi.a.a, "no free hotbar slot for more " + this.c());
+            this.c(this.s > 0 ? gi.Type_a.X : gi.Type_a.a, "no free hotbar slot for more " + this.c());
          } else {
-            gi.v var4 = null;
+            gi.Type_v var4 = null;
             long var5 = Long.MAX_VALUE;
 
             for (int var7 = 0; var7 < 45; var7++) {
-               gi.v var8 = this.q(var2, var7, var3);
+               gi.Type_v var8 = this.q(var2, var7, var3);
                if (var8 != null
                   && !this.S.contains(G(var8))
                   && wh.x(var8.price(), var8.count(), this.T)
@@ -357,10 +357,10 @@ public final class gi {
                int var11 = this.I(var2, wh.d.H);
                if (var11 >= 0 && ++this.I <= 5) {
                   this.T(var1, var2, var11);
-                  this.m(gi.r.i);
+                  this.m(gi.Type_r.i);
                } else {
                   this.c(
-                     this.s > 0 ? gi.a.X : gi.a.a,
+                     this.s > 0 ? gi.Type_a.X : gi.Type_a.a,
                      this.n >= 0L && this.m > 0L
                         ? "no listing fits the price limit and the budget left"
                         : "no listing under the price limit (" + wh.y(this.T) + " per 64)"
@@ -375,7 +375,7 @@ public final class gi {
       int var4 = this.L(var1);
       int var5 = Math.min(this.j - this.s, var4);
       if (var5 <= 0) {
-         this.c(this.s > 0 ? gi.a.X : gi.a.a, "no free inventory room for more " + this.c());
+         this.c(this.s > 0 ? gi.Type_a.X : gi.Type_a.a, "no free inventory room for more " + this.c());
       } else {
          int var6 = this.I(var2, wh.d.H);
          if (this.k) {
@@ -384,10 +384,10 @@ public final class gi {
             for (int var18 = 0; var18 < 45; var18++) {
                class_1799 var10 = var2.method_7611(var18).method_7677();
                if (!var10.method_7960()) {
-                  var17 = Math.max(var17, wh.t(H(var10)));
+                  var17 = Math.max(var17, wh.t(H$asList(var10)));
                }
 
-               gi.v var11 = this.q(var2, var18, var3);
+               gi.Type_v var11 = this.q(var2, var18, var3);
                if (var11 != null) {
                   long var12 = (var11.price() + var11.count() - 1L) / var11.count();
                   if (this.o < 0L || var12 < this.o) {
@@ -403,7 +403,7 @@ public final class gi {
             int var19 = new class_1799(this.c).method_7914();
             long var20 = 0L;
 
-            for (gi.v var13 : this.B) {
+            for (gi.Type_v var13 : this.B) {
                if (var17 > 0L && var13.price() * var19 <= var17 * var13.count()) {
                   var20 += var13.count();
                }
@@ -412,20 +412,20 @@ public final class gi {
             if (var20 < var5 && var6 >= 0 && this.I < 16) {
                this.I++;
                this.T(var1, var2, var6);
-               this.m(gi.r.i);
+               this.m(gi.Type_r.i);
             } else {
                this.k = false;
                this.v++;
                this.F.clear();
                this.F.addAll(g(this.B, var5, var4, this.n < 0L ? -1L : this.n - this.m));
                if (this.F.isEmpty()) {
-                  this.c(this.s > 0 ? gi.a.X : gi.a.a, this.X());
+                  this.c(this.s > 0 ? gi.Type_a.X : gi.Type_a.a, this.X());
                } else {
                   this.r = 0;
                   long var22 = 0L;
                   int var14 = 0;
 
-                  for (gi.v var16 : this.F) {
+                  for (gi.Type_v var16 : this.F) {
                      this.r = Math.max(this.r, var16.page());
                      var22 += var16.price();
                      var14 += var16.count();
@@ -445,12 +445,12 @@ public final class gi {
                      var14 < var5 ? "; " + var5 + " were needed, the budget covers no more" : ""
                   );
                   this.x = true;
-                  this.m(gi.r.N);
+                  this.m(gi.Type_r.N);
                }
             }
          } else {
             for (int var7 = 0; var7 < 45; var7++) {
-               gi.v var8 = this.q(var2, var7, var3);
+               gi.Type_v var8 = this.q(var2, var7, var3);
                if (var8 != null && !this.S.contains(G(var8))) {
                   int var9 = this.j(var8);
                   if (var9 >= 0 && (this.n < 0L || this.m + var8.price() <= this.n)) {
@@ -464,16 +464,16 @@ public final class gi {
             if (!this.F.isEmpty() && var6 >= 0 && var3 < this.r + 1 && this.I < 16) {
                this.I++;
                this.T(var1, var2, var6);
-               this.m(gi.r.i);
+               this.m(gi.Type_r.i);
             } else if (this.v < 3) {
                q8.G(this.K, "{} planned listings of {} were gone; reading /ah again for the {} still needed", this.F.size(), this.c(), var5);
                this.k = true;
                this.B.clear();
                this.F.clear();
                this.x = true;
-               this.m(gi.r.N);
+               this.m(gi.Type_r.N);
             } else {
-               this.c(this.s > 0 ? gi.a.X : gi.a.a, "the listings kept changing; bought " + this.s + " of " + this.j);
+               this.c(this.s > 0 ? gi.Type_a.X : gi.Type_a.a, "the listings kept changing; bought " + this.s + " of " + this.j);
             }
          }
       }
@@ -489,7 +489,7 @@ public final class gi {
             + (this.o >= 0L ? " (the cheapest was " + wh.y(this.o) + " each)" : "");
    }
 
-   private int j(gi.v var1) {
+   private int j(gi.Type_v var1) {
       for (int var2 = 0; var2 < this.F.size(); var2++) {
          if (this.F.get(var2).count() == var1.count() && this.F.get(var2).price() == var1.price()) {
             return var2;
@@ -499,15 +499,15 @@ public final class gi {
       return -1;
    }
 
-   private void R(class_310 var1, class_1707 var2, gi.v var3, int var4) {
+   private void R(class_310 var1, class_1707 var2, gi.Type_v var3, int var4) {
       this.y = var3;
       this.G = this.b(var1);
       this.T(var1, var2, var3.slot());
       q8.G(this.K, "Buying {} {} for {} (page {}, slot {})", var3.count(), this.c(), wh.y(var3.price()), var4, var3.slot());
-      this.m(gi.r.I);
+      this.m(gi.Type_r.I);
    }
 
-   static List<gi.v> g(List<gi.v> var0, int var1, int var2, long var3) {
+   static List<gi.Type_v> g(List<gi.Type_v> var0, int var1, int var2, long var3) {
       var1 = Math.min(var1, var2);
       if (var1 > 0 && !var0.isEmpty()) {
          long var5 = 2305843009213693951L;
@@ -518,8 +518,8 @@ public final class gi {
          boolean[][] var9 = new boolean[var7][var2 + 1];
 
          for (int var10 = 0; var10 < var7; var10++) {
-            int var11 = ((gi.v)var0.get(var10)).count();
-            long var12 = ((gi.v)var0.get(var10)).price();
+            int var11 = ((gi.Type_v)var0.get(var10)).count();
+            long var12 = ((gi.Type_v)var0.get(var10)).price();
             if (var11 > 0 && var11 <= var2 && var12 > 0L) {
                for (int var14 = var2; var14 >= var11; var14--) {
                   if (var8[var14 - var11] != 2305843009213693951L) {
@@ -559,12 +559,12 @@ public final class gi {
 
          for (int var13 = var18; var22 >= 0 && var13 > 0; var22--) {
             if (var9[var22][var13]) {
-               var21.add((gi.v)var0.get(var22));
-               var13 -= ((gi.v)var0.get(var22)).count();
+               var21.add((gi.Type_v)var0.get(var22));
+               var13 -= ((gi.Type_v)var0.get(var22)).count();
             }
          }
 
-         var21.sort(Comparator.comparingInt(gi.v::page).thenComparingInt(gi.v::slot));
+         var21.sort(Comparator.comparingInt(gi.Type_v::page).thenComparingInt(gi.Type_v::slot));
          return var21;
       } else {
          return List.of();
@@ -580,7 +580,7 @@ public final class gi {
          class_1799 var6 = var4.method_5438(var5);
          if (var6.method_7960()) {
             var3 += var2;
-         } else if (this.H(var6) && var6.method_57380().method_57848()) {
+         } else if (this.H$asboolean(var6) && var6.method_57380().method_57848()) {
             var3 += Math.max(0, var2 - var6.method_7947());
          }
       }
@@ -588,30 +588,30 @@ public final class gi {
       return var3;
    }
 
-   gi.v q(class_1707 var1, int var2, int var3) {
+   gi.Type_v q(class_1707 var1, int var2, int var3) {
       class_1799 var4 = var1.method_7611(var2).method_7677();
-      if (!this.H(var4)) {
+      if (!this.H$asboolean(var4)) {
          return null;
       }
 
-      long var5 = wh.t(H(var4));
-      return var5 <= 0L ? null : new gi.v(var2, var4.method_7947(), var5, var3);
+      long var5 = wh.t(H$asList(var4));
+      return var5 <= 0L ? null : new gi.Type_v(var2, var4.method_7947(), var5, var3);
    }
 
-   private boolean H(class_1799 var1) {
+   private boolean H$asboolean(class_1799 var1) {
       if (var1.method_7960()) {
          return false;
       } else if (this.c != null) {
          class_9288 var2 = (class_9288)var1.method_58694(class_9334.field_49622);
          return var1.method_31574(this.c) && (var2 == null || var2.method_59712().findAny().isEmpty());
       } else {
-         return this.h != wh.z.Z
+         return this.h != wh.Type_z.Z
             ? var1.method_31574(class_1802.field_8287)
             : var1.method_31574(class_1802.field_8639) && com.blacklistclient.w.P(var1) && com.blacklistclient.w.E(var1) == 3;
       }
    }
 
-   private static List<String> H(class_1799 var0) {
+   private static List<String> H$asList(class_1799 var0) {
       class_9290 var1 = (class_9290)var0.method_58694(class_9334.field_49632);
       if (var1 == null) {
          return List.of();
@@ -626,7 +626,7 @@ public final class gi {
       return var2;
    }
 
-   private static String G(gi.v var0) {
+   private static String G(gi.Type_v var0) {
       return var0.page() + ":" + var0.slot() + ":" + var0.count() + ":" + var0.price();
    }
 
@@ -648,22 +648,22 @@ public final class gi {
    }
 
    private void S(class_310 var1, boolean var2, boolean var3, String var4, class_1703 var5) {
-      if (!this.b()) {
+      if (!this.b$asboolean()) {
          if (this.b(var1) > this.G) {
-            this.m(gi.r.j);
+            this.m(gi.Type_r.j);
          } else if (var3) {
             if (this.U > 60) {
                this.S.add(G(this.y));
                q8.G(this.K, "No confirm screen for that listing; trying another");
-               this.m(gi.r.n);
+               this.m(gi.Type_r.n);
             }
          } else if (!var2) {
             if (this.U > 60) {
-               this.c(gi.a.a, "the confirm screen never opened");
+               this.c(gi.Type_a.a, "the confirm screen never opened");
             }
          } else if (!this.Y(var5)) {
             if (this.U > 60) {
-               this.c(gi.a.a, "the confirm screen kept changing");
+               this.c(gi.Type_a.a, "the confirm screen kept changing");
             }
          } else if (this.J - this.w >= 6) {
             int var6 = -1;
@@ -679,14 +679,14 @@ public final class gi {
                      String var13 = var12.method_7964().getString();
                      String var14 = class_7923.field_41178.method_10221(var12.method_7909()).toString();
                      if (wh.H(var13).contains("sell")) {
-                        this.c(gi.a.a, "the confirm screen has a selling button: " + var4);
+                        this.c(gi.Type_a.a, "the confirm screen has a selling button: " + var4);
                         return;
                      }
 
-                     if (this.H(var12)) {
-                        long var15 = wh.t(H(var12));
+                     if (this.H$asboolean(var12)) {
+                        long var15 = wh.t(H$asList(var12));
                         if (var12.method_7947() != this.y.count() || var15 >= 0L && var15 != this.y.price()) {
-                           this.c(gi.a.a, "the confirm screen shows " + var12.method_7947() + " for " + wh.y(var15) + ", not the chosen listing");
+                           this.c(gi.Type_a.a, "the confirm screen shows " + var12.method_7947() + " for " + wh.y(var15) + ", not the chosen listing");
                            return;
                         }
 
@@ -700,7 +700,7 @@ public final class gi {
                         if (var17 == wh.c.R) {
                            String var16 = var14 + "|" + wh.H(var13);
                            if (var9 != null && !var9.equals(var16)) {
-                              this.c(gi.a.a, "the confirm screen has two different confirm buttons: " + var4);
+                              this.c(gi.Type_a.a, "the confirm screen has two different confirm buttons: " + var4);
                               return;
                            }
 
@@ -717,7 +717,7 @@ public final class gi {
             if (var8 != 0 && var6 >= 0 && var7 != 0) {
                this.T(var1, var5, var6);
                q8.v(this.K, "Confirmed on '{}' slot {}", var4, var6);
-               this.m(gi.r.j);
+               this.m(gi.Type_r.j);
             } else {
                q8.G(
                   this.K,
@@ -727,14 +727,14 @@ public final class gi {
                   var6,
                   var7
                );
-               this.c(gi.a.a, "the confirm screen was not recognized (" + var4 + ")");
+               this.c(gi.Type_a.a, "the confirm screen was not recognized (" + var4 + ")");
             }
          }
       }
    }
 
    private void L(class_310 var1, class_11473<?> var2, String var3) {
-      if (!this.b()) {
+      if (!this.b$asboolean()) {
          if (this.J - this.w >= 6) {
             class_11419 var4 = ((q313984e4ec8a45e1)var2).blacklist$dialog();
             class_11519 var5 = null;
@@ -756,9 +756,9 @@ public final class gi {
                class_11417 var17 = var4.comp_4305();
                String var18 = wh.H(var17.comp_4301().getString());
                if (!wh.y(var18)) {
-                  this.c(gi.a.a, "an unexpected dialog opened: " + var17.comp_4301().getString());
+                  this.c(gi.Type_a.a, "an unexpected dialog opened: " + var17.comp_4301().getString());
                } else if (!var17.comp_4394().isEmpty()) {
-                  this.c(gi.a.a, "the purchase dialog asks for input");
+                  this.c(gi.Type_a.a, "the purchase dialog asks for input");
                } else {
                   int var19 = 0;
                   long var20 = -1L;
@@ -766,9 +766,9 @@ public final class gi {
                   for (class_11432 var12 : var17.comp_4304()) {
                      if (var12 instanceof class_11434 var13) {
                         class_1799 var21 = var13.comp_4324();
-                        if (!this.H(var21) || var21.method_7947() != this.y.count()) {
+                        if (!this.H$asboolean(var21) || var21.method_7947() != this.y.count()) {
                            this.c(
-                              gi.a.a, "the purchase dialog shows " + var21.method_7947() + " " + var21.method_7964().getString() + ", not the chosen listing"
+                              gi.Type_a.a, "the purchase dialog shows " + var21.method_7947() + " " + var21.method_7964().getString() + ", not the chosen listing"
                            );
                            return;
                         }
@@ -789,22 +789,22 @@ public final class gi {
                      var2.method_72141(var5.comp_4391().flatMap(var0 -> var0.method_72068(Map.of())));
                      this.w = this.J;
                      q8.G(this.K, "Answered Yes to '{}' for {} {} at {}", var17.comp_4301().getString(), this.y.count(), this.c(), wh.y(this.y.price()));
-                     this.m(gi.r.j);
+                     this.m(gi.Type_r.j);
                   } else {
                      q8.G(this.K, "Purchase dialog '{}' did not match: items {}, price {} for listing {}", var17.comp_4301().getString(), var19, var20, this.y);
-                     this.c(gi.a.a, "the purchase dialog did not show the chosen listing and its price");
+                     this.c(gi.Type_a.a, "the purchase dialog did not show the chosen listing and its price");
                   }
                }
             } else {
                q8.G(this.K, "Unrecognized dialog '{}': {}", var3, var4 == null ? "none" : var4.getClass().getSimpleName() + " " + var4);
-               this.c(gi.a.a, "an unexpected dialog opened: " + var3);
+               this.c(gi.Type_a.a, "an unexpected dialog opened: " + var3);
             }
          }
       }
    }
 
    private void k(class_310 var1, boolean var2, boolean var3, String var4) {
-      if (!this.b()) {
+      if (!this.b$asboolean()) {
          int var5 = this.b(var1);
          if (var5 >= this.G + this.y.count() || var5 > this.G && this.U > 20) {
             int var6 = var5 - this.G;
@@ -815,23 +815,23 @@ public final class gi {
             q8.G(this.K, "Bought {} {} for {}; {} of {} wanted, {} spent", var6, this.c(), wh.y(this.y.price()), this.s, this.j, wh.y(this.m));
             this.y = null;
             if (this.s >= this.j) {
-               this.c(gi.a.X, "");
+               this.c(gi.Type_a.X, "");
             } else {
-               this.m(var2 ? gi.r.n : gi.r.N);
+               this.m(var2 ? gi.Type_r.n : gi.Type_r.N);
             }
          } else if (var3 && !var2 && this.U > 10 && !wh.H(var4).isEmpty()) {
             if (this.U > 100) {
-               this.c(gi.a.a, "the purchase was not confirmed (still on " + var4 + ")");
+               this.c(gi.Type_a.a, "the purchase was not confirmed (still on " + var4 + ")");
             }
          } else {
             if (this.U > 100) {
-               this.c(gi.a.a, "the items never arrived after confirming");
+               this.c(gi.Type_a.a, "the items never arrived after confirming");
             }
          }
       }
    }
 
-   private boolean b() {
+   private boolean b$asboolean() {
       List var1;
       synchronized (f) {
          var1 = List.copyOf(f);
@@ -846,19 +846,19 @@ public final class gi {
                case E:
                   this.S.add(G(this.y));
                   this.y = null;
-                  this.m(gi.r.N);
+                  this.m(gi.Type_r.N);
                   return true;
                case D:
                   this.i = true;
-                  this.c(this.s > 0 ? gi.a.X : gi.a.a, "not enough money");
+                  this.c(this.s > 0 ? gi.Type_a.X : gi.Type_a.a, "not enough money");
                   return true;
                case j:
-                  this.c(this.s > 0 ? gi.a.X : gi.a.a, "the inventory is full");
+                  this.c(this.s > 0 ? gi.Type_a.X : gi.Type_a.a, "the inventory is full");
                   return true;
                case q:
                   long var5 = wh.z(var3);
                   if (this.y != null && var5 > this.y.price()) {
-                     this.c(gi.a.a, "the receipt says " + wh.y(var5) + ", more than the listing's " + wh.y(this.y.price()));
+                     this.c(gi.Type_a.a, "the receipt says " + wh.y(var5) + ", more than the listing's " + wh.y(this.y.price()));
                      return true;
                   }
             }
@@ -871,7 +871,7 @@ public final class gi {
    private void T(class_310 var1, class_1703 var2, int var3) {
       class_1799 var4 = var2.method_7611(var3).method_7677();
       if (wh.H(var4.method_7964().getString()).contains("sell")) {
-         this.c(gi.a.a, "refused to click a selling button");
+         this.c(gi.Type_a.a, "refused to click a selling button");
       } else {
          var1.field_1761.method_2906(var2.field_7763, var3, 0, class_1713.field_7790, var1.field_1724);
          this.w = this.J;
@@ -883,12 +883,12 @@ public final class gi {
       class_1661 var3 = var1.field_1724.method_31548();
 
       for (int var4 = 0; var4 < 36; var4++) {
-         if (this.H(var3.method_5438(var4))) {
+         if (this.H$asboolean(var3.method_5438(var4))) {
             var2 += var3.method_5438(var4).method_7947();
          }
       }
 
-      if (this.H(var1.field_1724.method_6079())) {
+      if (this.H$asboolean(var1.field_1724.method_6079())) {
          var2 += var1.field_1724.method_6079().method_7947();
       }
 
@@ -919,7 +919,7 @@ public final class gi {
       return var1;
    }
 
-   private gi.a c(gi.a var1, String var2) {
+   private gi.Type_a c(gi.Type_a var1, String var2) {
       this.H = var1;
       this.X = var2 == null ? "" : var2;
       class_310 var3 = class_310.method_1551();
@@ -935,14 +935,14 @@ public final class gi {
       return this.H;
    }
 
-   public enum a {
+   public enum Type_a {
       J,
       D,
       X,
       a;
    }
 
-   private enum r {
+   private enum Type_r {
       N,
       n,
       i,
@@ -950,6 +950,6 @@ public final class gi {
       j;
    }
 
-   record v(int slot, int count, long price, int page) {
+   record Type_v(int slot, int count, long price, int page) {
    }
 }

@@ -79,7 +79,7 @@ public final class p {
 
    public static void T(class_332 var0, int var1, int var2, int var3, int var4) {
       int var5 = class_310.method_1551().field_1687 != null ? 1 : 0;
-      int var6 = var5 != 0 && !lb.T() && t_.P() ? 1 : 0;
+      int var6 = var5 != 0 && !lb.T() && t_.P$asboolean() ? 1 : 0;
       if (var6 != 0) {
          Vector2f var7 = var0.method_51448().transformPosition(var1, var2, new Vector2f());
          float var8 = var3 * var0.method_51448().m00();

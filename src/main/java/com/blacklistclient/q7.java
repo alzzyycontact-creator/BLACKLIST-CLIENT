@@ -71,7 +71,7 @@ public class q7 {
    private int[] r;
    private boolean z;
    private String G;
-   private q7.v Z = q7.v.I;
+   private q7.Type_v Z = q7.Type_v.I;
    private int R = -1;
    private int l = -1;
    private int n1 = -1;
@@ -117,16 +117,16 @@ public class q7 {
    protected q7() {
    }
 
-   public static q7 u() {
+   public static q7 u$asq7() {
       return A;
    }
 
-   public static boolean M() {
+   public static boolean M$asboolean() {
       return L().isSwapActive();
    }
 
    public static q7 L() {
-      q7 var0 = u();
+      q7 var0 = u$asq7();
       qr var1 = qr.h();
       qq var2 = qq.f();
       qc var3 = qc.i();
@@ -177,7 +177,7 @@ public class q7 {
    }
 
    private boolean m() {
-      return this.Z != q7.v.I || this.n5 >= 0 || this.T >= 1 || this.V >= 0;
+      return this.Z != q7.Type_v.I || this.n5 >= 0 || this.T >= 1 || this.V >= 0;
    }
 
    public static q7 B() {
@@ -195,7 +195,7 @@ public class q7 {
    }
 
    private boolean X() {
-      return this.Z == q7.v.I && this.n5 < 0 && this.T < 1 && !this.n0.isEmpty();
+      return this.Z == q7.Type_v.I && this.n5 < 0 && this.T < 1 && !this.n0.isEmpty();
    }
 
    public void queueForce(int var1) {
@@ -205,7 +205,7 @@ public class q7 {
    public void queueForceSequence(int... var1) {
       if (this.isSwapBusy()) {
          if (!this.z) {
-            yq.R("SWAP " + this.M() + " queue replacement rejected while busy");
+            yq.R("SWAP " + this.M$asString() + " queue replacement rejected while busy");
             this.z = true;
          }
       } else {
@@ -235,7 +235,7 @@ public class q7 {
    }
 
    private void C() {
-      this.ng = this.e();
+      this.ng = this.e$asMap();
       class_310 var1 = class_310.method_1551();
 
       for (int var2 = 0; var2 < 36; var2++) {
@@ -248,7 +248,7 @@ public class q7 {
    }
 
    private int d(class_310 var1, int var2) {
-      if (this.e().getOrDefault(var2, 0) <= this.ng.getOrDefault(var2, 0)) {
+      if (this.e$asMap().getOrDefault(var2, 0) <= this.ng.getOrDefault(var2, 0)) {
          return -1;
       }
 
@@ -338,7 +338,7 @@ public class q7 {
             this.a--;
          }
 
-         if (this.Z != q7.v.I) {
+         if (this.Z != q7.Type_v.I) {
             this.v(var1);
          } else {
             if (this.nd > 0 && --this.nd == 0) {
@@ -356,7 +356,7 @@ public class q7 {
                } else if (this.a <= 0) {
                   if (var3 == var4) {
                      this.G(var3, var3);
-                     yq.R("SWAP " + this.M() + " deferred deal already matched " + this.m(var4));
+                     yq.R("SWAP " + this.M$asString() + " deferred deal already matched " + this.m(var4));
                      this.H();
                      this.l();
                      this.c();
@@ -365,7 +365,7 @@ public class q7 {
 
                   if (!this.swapWorthwhile(var3, var4)) {
                      this.G(var3, var3);
-                     yq.R("SWAP " + this.M() + " deferred skip real=" + this.m(var3) + " armed=" + this.m(var4));
+                     yq.R("SWAP " + this.M$asString() + " deferred skip real=" + this.m(var3) + " armed=" + this.m(var4));
                      this.H();
                      this.l();
                      this.c();
@@ -382,7 +382,7 @@ public class q7 {
                }
             }
 
-            if (this.Z == q7.v.I && this.n5 >= 0 && this.V < 0 && this.N(var1, this.n5) < 0) {
+            if (this.Z == q7.Type_v.I && this.n5 >= 0 && this.V < 0 && this.N(var1, this.n5) < 0) {
                this.l();
             }
 
@@ -391,9 +391,9 @@ public class q7 {
             }
 
             if (!this.n0.isEmpty()) {
-               if (this.u()) {
+               if (this.u$asboolean()) {
                   this.k(var1);
-               } else if (this.n5 >= 0 && this.Z == q7.v.I && this.V < 0 && this.a <= 0) {
+               } else if (this.n5 >= 0 && this.Z == q7.Type_v.I && this.V < 0 && this.a <= 0) {
                   this.g(var1);
                }
             }
@@ -414,7 +414,7 @@ public class q7 {
             this.l();
          } else {
             int var4 = this.n0.peekFirst();
-            yq.R("SWAP " + this.M() + " deal real=" + this.m(var3) + " (visual) map=" + var2 + " pending=" + this.m(var4));
+            yq.R("SWAP " + this.M$asString() + " deal real=" + this.m(var3) + " (visual) map=" + var2 + " pending=" + this.m(var4));
             if (var3 == var4) {
                this.G(var3, var3);
                this.l();
@@ -494,12 +494,12 @@ public class q7 {
    }
 
    public int f(int var1) {
-      return this.S().getOrDefault(var1, -1);
+      return this.S$asMap().getOrDefault(var1, -1);
    }
 
    public boolean scanCurrentContainerTemplateSlots(class_310 var1) {
       if (var1 != null && var1.field_1724 != null && var1.field_1724.field_7512 instanceof class_1716 var2) {
-         Map var11 = this.S();
+         Map var11 = this.S$asMap();
          Map var4 = this.g();
          var11.clear();
          var4.clear();
@@ -560,13 +560,13 @@ public class q7 {
    }
 
    private void i(int var1, int var2, boolean var3) {
-      yq.x(this.M(), var1, var2, this.getTemplateIdForValue(var2), var3);
+      yq.x(this.M$asString(), var1, var2, this.getTemplateIdForValue(var2), var3);
       if (this.getClass() == q7.class || this instanceof qq || this instanceof ql) {
          this.n3.merge(this.getTemplateIdForValue(var3 ? var1 : var2), 1, Integer::sum);
       }
    }
 
-   public void S(int var1, int var2) {
+   public void S$asvoid(int var1, int var2) {
       int var3 = this.n3.getOrDefault(var2, 0);
       if (var3 > 0) {
          if (var3 == 1) {
@@ -575,7 +575,7 @@ public class q7 {
             this.n3.put(var2, var3 - 1);
          }
       } else {
-         yq.E(this.M(), yq.R(yq.k(this.M(), var1), Integer.toString(var1), false, false));
+         yq.E(this.M$asString(), yq.R(yq.k(this.M$asString(), var1), Integer.toString(var1), false, false));
       }
    }
 
@@ -583,7 +583,7 @@ public class q7 {
       this.n3.clear();
    }
 
-   protected String M() {
+   protected String M$asString() {
       if (this instanceof qr) {
          return "Higher/Lower";
       } else if (this instanceof qc) {
@@ -604,7 +604,7 @@ public class q7 {
    }
 
    public boolean isSwapActive() {
-      return this.Z != q7.v.I;
+      return this.Z != q7.Type_v.I;
    }
 
    public boolean isSwapJuggling() {
@@ -635,12 +635,12 @@ public class q7 {
          class_1799 var3 = var2.field_1724.method_6047();
          if (var3.method_31574(class_1802.field_8204)
             && var1.method_6940().method_7960()
-            && this.Z != q7.v.I
+            && this.Z != q7.Type_v.I
             && this.A(var3) == this.getTemplateIdForValue(this.R)) {
             this.s = var1.method_5628();
          }
 
-         this.M();
+         this.M$asvoid();
          this.k();
          this.F = 40;
          fr.V("PLACEMENT frame=" + var1.method_5628() + " map=" + this.A(var3) + " phase=" + this.Z + " vanilla animation");
@@ -671,7 +671,7 @@ public class q7 {
    }
 
    public boolean isSwapSuppressing() {
-      return this.Z != q7.v.I ? true : this.w >= 0 && !this.n0.isEmpty();
+      return this.Z != q7.Type_v.I ? true : this.w >= 0 && !this.n0.isEmpty();
    }
 
    public boolean isDealBobAllowed(class_1799 var1) {
@@ -689,7 +689,7 @@ public class q7 {
             return false;
          }
 
-         if (this.Z != q7.v.I) {
+         if (this.Z != q7.Type_v.I) {
             return false;
          }
 
@@ -736,7 +736,7 @@ public class q7 {
       }
    }
 
-   private void M() {
+   private void M$asvoid() {
       class_310 var1 = class_310.method_1551();
       if (var1.field_1724 != null && var1.field_1773.field_4012 instanceof l0 var2) {
          var2.blacklistRig$releaseHeldMap(this, var1.field_1724.method_6047());
@@ -799,7 +799,7 @@ public class q7 {
             if (this.u == null || this.A(this.u) != this.A(var4)) {
                this.u = var4.method_7972();
             }
-         } else if (this.Z == q7.v.I && this.v == 0 && this.T < 1 && this.V < 0) {
+         } else if (this.Z == q7.Type_v.I && this.v == 0 && this.T < 1 && this.V < 0) {
             this.k();
             return var1;
          }
@@ -824,7 +824,7 @@ public class q7 {
       return this.n1;
    }
 
-   public int e() {
+   public int e$asint() {
       return this.V;
    }
 
@@ -841,7 +841,7 @@ public class q7 {
 
          int var4 = -1;
          int var3;
-         if (this.Z != q7.v.I) {
+         if (this.Z != q7.Type_v.I) {
             var3 = this.getTemplateIdForValue(this.R);
             var4 = this.l;
          } else {
@@ -957,10 +957,10 @@ public class q7 {
                } else {
                   class_310 var3 = class_310.method_1551();
                   this.o = var3.field_1724 == null ? null : new qa(var3.field_1724.field_7512);
-                  q7.v var4 = this.Z;
+                  q7.Type_v var4 = this.Z;
                   this.w = var2;
                   fr.V("OPEN arrived syncId=" + var2 + " phase=" + var4 + " clicksSinceOpen=0");
-                  yq.R("SWAP " + this.M() + " container opened syncId=" + var2);
+                  yq.R("SWAP " + this.M$asString() + " container opened syncId=" + var2);
                }
             }
          }
@@ -971,7 +971,7 @@ public class q7 {
       this.k();
       if (this.o != null && this.o.y && this.isSwapActive()) {
          this.j(class_310.method_1551(), "cancelled after transfer; no replay");
-      } else if (this.Z == q7.v.I) {
+      } else if (this.Z == q7.Type_v.I) {
          if (this.w >= 0) {
             this.z(class_310.method_1551());
          }
@@ -982,10 +982,10 @@ public class q7 {
          this.j(3, "abort");
       } else {
          this.z(class_310.method_1551());
-         this.Z = q7.v.I;
+         this.Z = q7.Type_v.I;
          this.l();
          this.v = 0;
-         yq.R("SWAP " + this.M() + " aborted");
+         yq.R("SWAP " + this.M$asString() + " aborted");
       }
    }
 
@@ -995,16 +995,16 @@ public class q7 {
 
    protected class_2338 getAssignedDispenserPosition(class_310 var1) {
       if (this instanceof qq) {
-         class_2338 var2 = hu.f().j(this.O());
-         return var2 != null ? var2 : hu.f().F(hu.q.q);
+         class_2338 var2 = hu.f$ashu().j(this.O());
+         return var2 != null ? var2 : hu.f$ashu().F(hu.Type_q.q);
       } else {
-         return this instanceof qr ? hu.f().F(hu.q.R) : hu.f().F(hu.q.G);
+         return this instanceof qr ? hu.f$ashu().F(hu.Type_q.R) : hu.f$ashu().F(hu.Type_q.G);
       }
    }
 
    private void k(class_310 var1) {
       ArrayList var2 = new ArrayList();
-      Map var3 = this.e();
+      Map var3 = this.e$asMap();
 
       for (Entry var5 : var3.entrySet()) {
          if ((Integer)var5.getValue() > this.ng.getOrDefault(var5.getKey(), 0)) {
@@ -1014,7 +1014,7 @@ public class q7 {
 
       if (!var2.isEmpty()) {
          if (this.n0.isEmpty()) {
-            yq.R("SWAP " + this.M() + " rise ignored (no plan armed) increased=" + var2 + " queue=" + this.pendingLabel());
+            yq.R("SWAP " + this.M$asString() + " rise ignored (no plan armed) increased=" + var2 + " queue=" + this.pendingLabel());
          } else {
             int var7 = this.n0.peekFirst();
             int var8;
@@ -1035,7 +1035,7 @@ public class q7 {
             } else {
                yq.R(
                   "SWAP "
-                     + this.M()
+                     + this.M$asString()
                      + " deal real="
                      + this.m(var6)
                      + " (map "
@@ -1052,7 +1052,7 @@ public class q7 {
                   this.c();
                } else if (!this.swapWorthwhile(var6, var7)) {
                   this.G(var6, var6);
-                  yq.R("SWAP " + this.M() + " skip (dealer already wins) real=" + this.m(var6) + " armed=" + this.m(var7) + " queue=" + this.pendingLabel());
+                  yq.R("SWAP " + this.M$asString() + " skip (dealer already wins) real=" + this.m(var6) + " armed=" + this.m(var7) + " queue=" + this.pendingLabel());
                   this.l();
                   this.c();
                } else {
@@ -1077,7 +1077,7 @@ public class q7 {
    }
 
    protected boolean swapWorthwhile(int var1, int var2) {
-      return l4.K().K(var1, var2);
+      return l4.K$asl4().K(var1, var2);
    }
 
    private boolean o(class_310 var1, int var2, int var3) {
@@ -1149,7 +1149,7 @@ public class q7 {
       this.n1 = var2;
       this.l = var3;
       this.R = var5;
-      this.b = this.e();
+      this.b = this.e$asMap();
       this.b.merge(var2, -1, Integer::sum);
       this.b.merge(this.getTemplateIdForValue(var5), 1, Integer::sum);
       this.h = new int[36];
@@ -1196,10 +1196,10 @@ public class q7 {
          this.S >= 0 && this.r[this.S] > 0 && this.S != var7 ? var1.field_1724.method_31548().method_5438(this.S) : var11,
          class_1799::method_46651
       );
-      this.Y(q7.v.V);
+      this.Y(q7.Type_v.V);
       this.H = 0;
       this.f = -20;
-      yq.R("SWAP BEGIN " + this.M() + " real=" + this.m(var3) + " ->" + this.m(var5));
+      yq.R("SWAP BEGIN " + this.M$asString() + " real=" + this.m(var3) + " ->" + this.m(var5));
       this.s("swap begin");
       this.v(var1);
       return true;
@@ -1209,10 +1209,10 @@ public class q7 {
       this.i(var1, var2, true);
       this.H();
       this.l();
-      this.M();
+      this.M$asvoid();
       this.k();
       this.c();
-      yq.R("VISUAL " + this.M() + " real=" + var1 + " shown=" + var2);
+      yq.R("VISUAL " + this.M$asString() + " real=" + var1 + " shown=" + var2);
    }
 
    public void onInventorySynchronized(int var1, List<class_1799> var2, class_1799 var3) {
@@ -1294,7 +1294,7 @@ public class q7 {
    }
 
    public void onBlockInteractionAcknowledged(int var1) {
-      if (this.Z == q7.v.G) {
+      if (this.Z == q7.Type_v.G) {
          fr.V("OPEN ACK seq=" + var1 + " " + this.M.E());
       }
 
@@ -1305,12 +1305,12 @@ public class q7 {
    private void i() {
       class_310 var1 = class_310.method_1551();
       if (!this.nx && this.o != null && !this.o.l && this.isSwapActive() && var1.field_1724 != null) {
-         q7.v var2 = this.Z;
+         q7.Type_v var2 = this.Z;
          this.nx = true;
 
          try {
-            if (this.Z == q7.v.G && this.w >= 0) {
-               this.Y(q7.v.W);
+            if (this.Z == q7.Type_v.G && this.w >= 0) {
+               this.Y(q7.Type_v.W);
             }
 
             if (this.isSwapJuggling()) {
@@ -1319,7 +1319,7 @@ public class q7 {
          } finally {
             this.nx = false;
             if (this.Z != var2) {
-               fr.V("PACKET continuation " + this.M() + " " + var2 + " -> " + this.Z + " syncId=" + this.w);
+               fr.V("PACKET continuation " + this.M$asString() + " " + var2 + " -> " + this.Z + " syncId=" + this.w);
             }
          }
       }
@@ -1334,7 +1334,7 @@ public class q7 {
    }
 
    public boolean allowsRecoveryOpen(class_2338 var1) {
-      return this.Z == q7.v.G && this.w < 0 && this.o == null && var1 != null && var1.equals(this.N);
+      return this.Z == q7.Type_v.G && this.w < 0 && this.o == null && var1 != null && var1.equals(this.N);
    }
 
    public boolean blocksClose() {
@@ -1392,25 +1392,25 @@ public class q7 {
 
    public void L(int var1) {
       if (this.isSwapActive()) {
-         fr.V("SERVER CLOSE " + this.M() + " sync=" + var1 + " " + this.q(class_310.method_1551()));
+         fr.V("SERVER CLOSE " + this.M$asString() + " sync=" + var1 + " " + this.q(class_310.method_1551()));
       }
    }
 
    private void j(class_310 var1, String var2) {
-      fr.V("BATCH RECOVERY " + this.M() + " reason=" + var2 + " " + this.q(var1) + " " + (this.o == null ? "batch=null" : this.o.r()));
-      yq.E(this.M(), "Manual recovery required: " + var2 + " [phase=" + this.Z + "; details: swap-open.log]");
+      fr.V("BATCH RECOVERY " + this.M$asString() + " reason=" + var2 + " " + this.q(var1) + " " + (this.o == null ? "batch=null" : this.o.r()));
+      yq.E(this.M$asString(), "Manual recovery required: " + var2 + " [phase=" + this.Z + "; details: swap-open.log]");
       class_1703 var3 = this.o == null ? null : this.o.j;
       this.o = null;
       this.w = -1;
-      this.Z = q7.v.I;
+      this.Z = q7.Type_v.I;
       this.n0.clear();
       this.ng.clear();
       this.H();
       this.l();
-      this.M();
+      this.M$asvoid();
       this.k();
       if (var1.field_1724 != null && var1.field_1724.field_7512 instanceof class_1716 var4 && (var4 == var3 || var1.field_1755 == null)) {
-         var1.method_1507(new class_480(var4, var1.field_1724.method_31548(), class_2561.method_43470(this.M() + " recovery: " + var2)));
+         var1.method_1507(new class_480(var4, var1.field_1724.method_31548(), class_2561.method_43470(this.M$asString() + " recovery: " + var2)));
       }
    }
 
@@ -1433,12 +1433,12 @@ public class q7 {
       } else if (!var2.y && il.K(var1)) {
          if (var2.K() && il.S(this, this.U, this.R)) {
             this.z(var1);
-            this.Z = q7.v.I;
+            this.Z = q7.Type_v.I;
             this.D(this.l, this.R);
          }
       } else {
          class_1716 var3 = (class_1716)var2.j;
-         if (this.Z == q7.v.W) {
+         if (this.Z == q7.Type_v.W) {
             this.ne = -1;
             this.g = -1;
 
@@ -1549,7 +1549,7 @@ public class q7 {
                   LinkedHashMap var20 = new LinkedHashMap();
 
                   for (int var22 : var26) {
-                     qa.i var23 = var2.u(var1, var17, var22, var22 == this.ne, true);
+                     qa.Type_i var23 = var2.u(var1, var17, var22, var22 == this.ne, true);
                      if (var23.batch() != null) {
                         var18 = var22;
                         break;
@@ -1577,7 +1577,7 @@ public class q7 {
 
                   for (class_1735 var35 : var3.field_7761) {
                      if (!(var35.field_7871 instanceof class_1661)) {
-                        qa.i var36 = var2.u(var1, this.ne, var35.field_7874, false, true);
+                        qa.Type_i var36 = var2.u(var1, this.ne, var35.field_7874, false, true);
                         String var24 = var35.field_7874 == var17
                            ? "excluded chosen source"
                            : (!var6.contains(var35.field_7874) ? "ineligible return (not real-map/empty); planner=" + var36.reason() : var36.reason());
@@ -1620,11 +1620,11 @@ public class q7 {
                this.S != this.U && !var2.Y.get(this.g).method_7960() ? var2.Y.get(this.g) : var2.Y.get(this.k),
                class_1799::method_46651
             );
-            this.Y(q7.v.w);
-            var2.T(var1, this.ne, this.nj, this.M() + " RETURN_REAL", true);
-         } else if (this.Z == q7.v.w) {
-            this.Y(q7.v.g);
-            var2.T(var1, this.k, this.g, this.M() + " DELIVER_ARMED", true);
+            this.Y(q7.Type_v.w);
+            var2.T(var1, this.ne, this.nj, this.M$asString() + " RETURN_REAL", true);
+         } else if (this.Z == q7.Type_v.w) {
+            this.Y(q7.Type_v.g);
+            var2.T(var1, this.k, this.g, this.M$asString() + " DELIVER_ARMED", true);
          } else {
             if (!var2.d()) {
                this.j(var1, "final quantity ledger changed");
@@ -1643,7 +1643,7 @@ public class q7 {
    private void v(class_310 var1, qa var2, String var3, String var4) {
       StringBuilder var5 = new StringBuilder(
          "SWAP "
-            + this.M()
+            + this.M$asString()
             + " PREFLIGHT REJECT sync="
             + var2.j.field_7763
             + " revision="
@@ -1687,7 +1687,7 @@ public class q7 {
    }
 
    private void v(class_310 var1) {
-      if (this.Z != q7.v.W && this.Z != q7.v.w && this.Z != q7.v.g && this.Z != q7.v.o) {
+      if (this.Z != q7.Type_v.W && this.Z != q7.Type_v.w && this.Z != q7.Type_v.g && this.Z != q7.Type_v.o) {
          this.H++;
          if (this.H > 1200) {
             this.S(false, "whole-swap timeout");
@@ -1698,17 +1698,17 @@ public class q7 {
                   if (this.w >= 0) {
                      if (this.i(var1) != null) {
                         fr.V("REQUEST retained harness live syncId=" + this.w + " tick=" + this.Y);
-                        this.Y(q7.v.W);
+                        this.Y(q7.Type_v.W);
                         this.V(var1);
                      } else if (var1.field_1724 != null && var1.field_1724.field_7512 instanceof class_1716 var2) {
                         this.w = var2.field_7763;
                         fr.V("REQUEST adopting live open syncId=" + var2.field_7763 + " tick=" + this.Y + " screenOpen=" + (var1.field_1755 != null));
-                        yq.R("SWAP " + this.M() + " retained harness vanished - adopting live open syncId=" + var2.field_7763);
-                        this.Y(q7.v.G);
+                        yq.R("SWAP " + this.M$asString() + " retained harness vanished - adopting live open syncId=" + var2.field_7763);
+                        this.Y(q7.Type_v.G);
                      } else if (!P(var1.field_1755)) {
                         this.w = -1;
                         fr.V("REQUEST retained harness gone - reopening tick=" + this.Y);
-                        yq.R("SWAP " + this.M() + " retained harness vanished - reopening");
+                        yq.R("SWAP " + this.M$asString() + " retained harness vanished - reopening");
                         this.a(var1);
                      } else {
                         fr.V(
@@ -1729,8 +1729,8 @@ public class q7 {
                   this.Y++;
                   if (this.w >= 0) {
                      fr.V("WAIT_OPEN open arrived tick=" + this.Y + " syncId=" + this.w);
-                     yq.R("SWAP " + this.M() + " open-arrived tick=" + this.Y + " syncId=" + this.w);
-                     this.Y(q7.v.W);
+                     yq.R("SWAP " + this.M$asString() + " open-arrived tick=" + this.Y + " syncId=" + this.w);
+                     this.Y(q7.Type_v.W);
                      this.V(var1);
                   } else if (this.Y >= 100 && this.o == null) {
                      this.S(false, "dispenser did not open; no cards moved");
@@ -1744,7 +1744,7 @@ public class q7 {
                   }
                   break;
                default:
-                  this.Z = q7.v.I;
+                  this.Z = q7.Type_v.I;
             }
          }
       } else {
@@ -1757,7 +1757,7 @@ public class q7 {
          this.S(false, "dispenser unknown");
       } else {
          this.Z(var1);
-         this.Y(q7.v.G);
+         this.Y(q7.Type_v.G);
       }
    }
 
@@ -1786,7 +1786,7 @@ public class q7 {
                );
                yq.R(
                   "SWAP "
-                     + this.M()
+                     + this.M$asString()
                      + " open-issue phase="
                      + this.Z
                      + " tick="
@@ -1837,7 +1837,7 @@ public class q7 {
       );
    }
 
-   static int S(int var0, int var1) {
+   static int S$asint(int var0, int var1) {
       return var0 >= 0 && var0 < 9 ? var0 : var1;
    }
 
@@ -1877,7 +1877,7 @@ public class q7 {
       if (this.c < 6) {
          this.c++;
          fr.V("retry (" + var1 + ") pass=" + this.c + " phase=" + this.Z + " tick=" + this.Y);
-         yq.R("SWAP " + this.M() + " retry (" + var1 + ")");
+         yq.R("SWAP " + this.M$asString() + " retry (" + var1 + ")");
          this.j(1, "retry " + var1);
       } else {
          fr.V("CRITICAL fail (" + var1 + ") after pass=" + this.c);
@@ -1904,10 +1904,10 @@ public class q7 {
 
    private void S(boolean var1, String var2) {
       if (!var1) {
-         yq.E(this.M(), "Swap failed: " + var2);
+         yq.E(this.M$asString(), "Swap failed: " + var2);
       }
 
-      yq.R("SWAP " + this.M() + " " + (var1 ? "OK" : "FAIL") + " (" + var2 + ") real=" + this.m(this.l) + " ->" + this.m(this.R));
+      yq.R("SWAP " + this.M$asString() + " " + (var1 ? "OK" : "FAIL") + " (" + var2 + ") real=" + this.m(this.l) + " ->" + this.m(this.R));
       if (!var1 && this.m(class_310.method_1551())) {
          this.j(2, "cleanup " + var2);
       } else {
@@ -1919,7 +1919,7 @@ public class q7 {
       class_310 var3 = class_310.method_1551();
       qa var4 = this.o;
       if (var4 != null) {
-         fr.V("BATCH TRACE " + this.M() + " " + this.q(var3) + " " + var4.r());
+         fr.V("BATCH TRACE " + this.M$asString() + " " + this.q(var3) + " " + var4.r());
       }
 
       fr.V("finishSwapDecided ok=" + var1 + " reason=" + var2 + " syncId=" + this.w + " queue=" + this.pendingLabel() + " phase=" + this.Z);
@@ -1939,7 +1939,7 @@ public class q7 {
       }
 
       this.l();
-      this.Z = q7.v.I;
+      this.Z = q7.Type_v.I;
       this.z = false;
       if (var1) {
          class_1799 var5 = var3.field_1724.method_6047();
@@ -1947,7 +1947,7 @@ public class q7 {
             || !var5.method_31574(class_1802.field_8204)
             || this.A(var5) < 0
             || (this.u == null || this.A(var5) != this.A(this.u)) && this.A(var5) != this.getTemplateIdForValue(this.R)) {
-            this.M();
+            this.M$asvoid();
             this.k();
          } else {
             this.u = var5.method_7972();
@@ -1956,7 +1956,7 @@ public class q7 {
       }
 
       if (!var1) {
-         this.M();
+         this.M$asvoid();
          this.k();
       }
 
@@ -1965,7 +1965,7 @@ public class q7 {
       if (this.V >= 0 && !this.n0.isEmpty() && this.n0.peekFirst() == this.I) {
          this.n5 = this.V;
          this.T = this.I;
-         this.S();
+         this.S$asvoid();
       } else {
          this.H();
          this.l();
@@ -1988,16 +1988,16 @@ public class q7 {
             this.E = 0;
             this.w = -1;
             this.Y = 1;
-            this.Z = q7.v.V;
+            this.Z = q7.Type_v.V;
             break;
          case 2:
             this.G(false, var3);
             break;
          default:
             this.z(var1);
-            this.Z = q7.v.I;
+            this.Z = q7.Type_v.I;
             this.l();
-            yq.R("SWAP " + this.M() + " aborted");
+            yq.R("SWAP " + this.M$asString() + " aborted");
       }
    }
 
@@ -2008,11 +2008,11 @@ public class q7 {
 
    private void c() {
       if (!this.n0.isEmpty()) {
-         yq.R("PLAYED " + this.M() + " next=" + this.n0.peekFirst());
+         yq.R("PLAYED " + this.M$asString() + " next=" + this.n0.peekFirst());
          this.n0.pollFirst();
          if (this.n0.isEmpty()) {
             this.ng.clear();
-            if (this.Z == q7.v.I && this.w >= 0) {
+            if (this.Z == q7.Type_v.I && this.w >= 0) {
                if (this.o != null && this.o.K()) {
                   this.z(class_310.method_1551());
                } else {
@@ -2025,7 +2025,7 @@ public class q7 {
       }
    }
 
-   private void Y(q7.v var1) {
+   private void Y(q7.Type_v var1) {
       this.Z = var1;
       if (this.o != null) {
          this.o.k(this.q(class_310.method_1551()));
@@ -2053,7 +2053,7 @@ public class q7 {
       return this.w;
    }
 
-   private void S() {
+   private void S$asvoid() {
       this.P = -1;
       if (this.n5 >= 0) {
          class_310 var1 = class_310.method_1551();
@@ -2073,25 +2073,25 @@ public class q7 {
                class_1735 var7 = var6.method_7611(var2);
                if (var7.field_7871 == var5.field_1724.method_31548() && var7.method_34266() < 36) {
                   this.m = var7.method_34266();
-                  if (this.n0.isEmpty() || this.Z != q7.v.I || this.d(var5, var3) >= 0) {
+                  if (this.n0.isEmpty() || this.Z != q7.Type_v.I || this.d(var5, var3) >= 0) {
                      if (this.n0.isEmpty()) {
                         this.n5 = var3;
-                        this.S();
-                        yq.R("SWAP " + this.M() + " slot-update sync=" + var1 + " slot=" + var2 + " real=" + this.m(var4) + " (no plan armed)");
-                     } else if (this.Z == q7.v.I) {
+                        this.S$asvoid();
+                        yq.R("SWAP " + this.M$asString() + " slot-update sync=" + var1 + " slot=" + var2 + " real=" + this.m(var4) + " (no plan armed)");
+                     } else if (this.Z == q7.Type_v.I) {
                         int var8 = this.n0.peekFirst();
                         if (var4 == var8) {
-                           yq.R("SWAP " + this.M() + " slot-update real=" + this.m(var4) + " == pending (no swap needed)");
+                           yq.R("SWAP " + this.M$asString() + " slot-update real=" + this.m(var4) + " == pending (no swap needed)");
                         } else {
                            this.n5 = var3;
                            this.T = var8;
-                           this.S();
+                           this.S$asvoid();
                            this.s();
                            if (!this.swapWorthwhile(var4, var8)) {
                               this.G(var4, var4);
                               yq.R(
                                  "SWAP "
-                                    + this.M()
+                                    + this.M$asString()
                                     + " skip (dealer already wins) real="
                                     + this.m(var4)
                                     + " armed="
@@ -2294,7 +2294,7 @@ public class q7 {
             }
          }
 
-         yq.R("DUMP " + this.M() + " " + var1 + " selected=" + var4 + " cards=[" + var3 + "]");
+         yq.R("DUMP " + this.M$asString() + " " + var1 + " selected=" + var4 + " cards=[" + var3 + "]");
       }
    }
 
@@ -2322,7 +2322,7 @@ public class q7 {
       return -1;
    }
 
-   private Map<Integer, Integer> S() {
+   private Map<Integer, Integer> S$asMap() {
       return this.p.computeIfAbsent(this.P(), var0 -> new HashMap<>());
    }
 
@@ -2334,8 +2334,8 @@ public class q7 {
       return this.G == null ? "" : this.G;
    }
 
-   private boolean u() {
-      Map var1 = this.e();
+   private boolean u$asboolean() {
+      Map var1 = this.e$asMap();
 
       for (Entry var3 : var1.entrySet()) {
          if ((Integer)var3.getValue() > this.ng.getOrDefault(var3.getKey(), 0)) {
@@ -2346,7 +2346,7 @@ public class q7 {
       return false;
    }
 
-   private Map<Integer, Integer> e() {
+   private Map<Integer, Integer> e$asMap() {
       HashMap var1 = new HashMap();
       class_310 var2 = class_310.method_1551();
       if (var2 != null && var2.field_1724 != null) {
@@ -2375,7 +2375,7 @@ public class q7 {
       }
    }
 
-   public enum v {
+   public enum Type_v {
       I,
       V,
       G,

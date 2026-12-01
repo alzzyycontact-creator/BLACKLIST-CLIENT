@@ -10,8 +10,8 @@ import java.util.stream.Collectors;
 
 public final class y7 {
    private static final Set<GpuTexture> w = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
-   private static final Set<String> H = Arrays.stream(uw.r.values())
-      .filter(var0 -> var0 != uw.r.J)
+   private static final Set<String> H = Arrays.stream(uw.Type_r.values())
+      .filter(var0 -> var0 != uw.Type_r.J)
       .map(var0 -> var0.name().toLowerCase(Locale.ROOT))
       .collect(Collectors.toUnmodifiableSet());
 

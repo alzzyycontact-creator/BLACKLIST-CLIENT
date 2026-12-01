@@ -32,7 +32,7 @@ public final class StaffListModule extends Module {
    );
    private static final Pattern f = Pattern.compile("[.*]?[A-Za-z0-9_]{1,16}");
    private static volatile StaffListModule.d b = new StaffListModule.d("", Set.of());
-   private final StaffListModule.f F = new StaffListModule.f();
+   private final StaffListModule.Type_f F = new StaffListModule.Type_f();
    private final Set<String> Y = new HashSet<>();
    private static final int v = 32;
    private static final int u = 20;
@@ -317,7 +317,7 @@ public final class StaffListModule extends Module {
          var2.put(var4.name(), var4.vanished());
       }
 
-      StaffListModule.f.w var13 = this.F.B(var2);
+      StaffListModule.Type_f.w var13 = this.F.B(var2);
       int var15 = this.C.getValue();
       boolean var10 = false;
       byte var9 = (byte)var15;
@@ -338,10 +338,7 @@ public final class StaffListModule extends Module {
       }
    }
 
-   private record d(String raw, Set<String> lowerCase) {
-   }
-
-   public static final class f {
+   public static final class Type_f {
       public static final int R = 40;
       public static final int U = 40;
       private final Map<String, Boolean> a = new LinkedHashMap<>();
@@ -354,7 +351,7 @@ public final class StaffListModule extends Module {
          this.E = 0;
       }
 
-      public StaffListModule.f.w B(Map<String, Boolean> var1) {
+      public StaffListModule.Type_f.w B(Map<String, Boolean> var1) {
          ArrayList var2 = new ArrayList();
          ArrayList var3 = new ArrayList();
          ArrayList var4 = new ArrayList();
@@ -367,7 +364,7 @@ public final class StaffListModule extends Module {
                var1.forEach((var2x, var3x) -> (var3x ? var5 : var2).add(var2x));
             }
 
-            return new StaffListModule.f.w(var2, var3, var4, var5);
+            return new StaffListModule.Type_f.w(var2, var3, var4, var5);
          } else {
             for (String var7 : List.copyOf(this.a.keySet())) {
                if (!var1.containsKey(var7)) {
@@ -397,12 +394,15 @@ public final class StaffListModule extends Module {
                }
             }
 
-            return new StaffListModule.f.w(var2, var3, var4, var5);
+            return new StaffListModule.Type_f.w(var2, var3, var4, var5);
          }
       }
 
       public record w(List<String> online, List<String> joined, List<String> left, List<String> vanished) {
       }
+   }
+
+   private record d(String raw, Set<String> lowerCase) {
    }
 
    public enum n {

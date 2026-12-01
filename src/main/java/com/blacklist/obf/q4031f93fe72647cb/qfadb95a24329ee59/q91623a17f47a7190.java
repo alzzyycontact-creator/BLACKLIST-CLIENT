@@ -94,8 +94,8 @@ public class q91623a17f47a7190 {
          return false;
       }
 
-      hu var3 = hu.f();
-      return var3.f() == hu.q.Y && var3.z() == var2.field_7763;
+      hu var3 = hu.f$ashu();
+      return var3.f$ashu_q() == hu.Type_q.Y && var3.z() == var2.field_7763;
    }
 
    @ModifyVariable(method = "method_2385", at = @At("STORE"), ordinal = 0)
@@ -110,10 +110,10 @@ public class q91623a17f47a7190 {
          class_1799 var8 = tw.s().k(var1);
          var8 = ju.b().q(var8);
          var8 = f4.L().U(var8);
-         var8 = t3.c().Z(var3.method_34266(), var8);
-         var8 = ux.o().X(var8);
+         var8 = t3.c$ast3().Z(var3.method_34266(), var8);
+         var8 = ux.o$asux().X(var8);
          var8 = yb.b().U(var8);
-         class_1799 var9 = yu.o().H(var3.method_34266(), var8);
+         class_1799 var9 = yu.o$asyu().H(var3.method_34266(), var8);
          if (var9 != null) {
             var8 = var9;
          }
@@ -175,11 +175,11 @@ public class q91623a17f47a7190 {
          }
 
          if (var12 == null) {
-            var12 = t3.c().X(class_310.method_1551(), var2);
+            var12 = t3.c$ast3().X(class_310.method_1551(), var2);
          }
 
          if (var12 == null) {
-            var12 = ux.o().g(class_310.method_1551(), var2);
+            var12 = ux.o$asux().g(class_310.method_1551(), var2);
          }
 
          if (var12 == null) {
@@ -187,7 +187,7 @@ public class q91623a17f47a7190 {
          }
 
          if (var12 == null && !(var2.field_7871 instanceof class_1661) && this.I(var2)) {
-            class_1799 var13 = yu.o().t(class_310.method_1551(), var2.method_34266(), var2.method_7677());
+            class_1799 var13 = yu.o$asyu().t(class_310.method_1551(), var2.method_34266(), var2.method_7677());
             if (var13 != null) {
                var12 = var13;
             }
@@ -251,7 +251,7 @@ public class q91623a17f47a7190 {
       } else if (var1 != null && var1.field_7871 instanceof class_1661) {
          bk var6 = bk.W();
          if (var6.E() && var1.method_34266() == var6.n()) {
-            if (var4 == class_1713.field_7790 && !var6.i().method_7960()) {
+            if (var4 == class_1713.field_7790 && !var6.i$asclass_1799().method_7960()) {
                var6.h();
             }
 
@@ -263,7 +263,7 @@ public class q91623a17f47a7190 {
    @Inject(method = "method_2383(Lnet/minecraft/class_1735;IILnet/minecraft/class_1713;)V", at = @At("HEAD"))
    private void R(class_1735 var1, int var2, int var3, class_1713 var4, CallbackInfo var5) {
       if (var4 == class_1713.field_7796 && var1 != null) {
-         yu var6 = yu.o();
+         yu var6 = yu.o$asyu();
          class_310 var7 = class_310.method_1551();
          if (var1.field_7871 instanceof class_1661) {
             var6.c(var1.method_7677(), var6.H(var1.method_34266(), var1.method_7677()));
@@ -294,9 +294,9 @@ public class q91623a17f47a7190 {
       }
 
       class_1799 var3 = f4.L().U(il.Y((class_1799)var2.call(new Object[]{var1})));
-      var3 = t3.c().o(var3);
-      var3 = yu.o().z(var3);
-      return yb.b().U(ux.o().V(var3));
+      var3 = t3.c$ast3().o(var3);
+      var3 = yu.o$asyu().z(var3);
+      return yb.b().U(ux.o$asux().V(var3));
    }
 
    @WrapOperation(method = "method_2380", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1703;method_34255()Lnet/minecraft/class_1799;"))
@@ -306,9 +306,9 @@ public class q91623a17f47a7190 {
       }
 
       class_1799 var3 = f4.L().U(il.Y((class_1799)var2.call(new Object[]{var1})));
-      var3 = t3.c().o(var3);
-      var3 = yu.o().z(var3);
-      return yb.b().U(ux.o().V(var3));
+      var3 = t3.c$ast3().o(var3);
+      var3 = yu.o$asyu().z(var3);
+      return yb.b().U(ux.o$asux().V(var3));
    }
 
    @Inject(method = "method_2380", at = @At("HEAD"), cancellable = true)
@@ -329,11 +329,11 @@ public class q91623a17f47a7190 {
          }
 
          if (var6 == null) {
-            var6 = t3.c().X(var5, this.field_2787);
+            var6 = t3.c$ast3().X(var5, this.field_2787);
          }
 
          if (var6 == null) {
-            var6 = ux.o().g(var5, this.field_2787);
+            var6 = ux.o$asux().g(var5, this.field_2787);
          }
 
          if (var6 == null) {
@@ -370,11 +370,11 @@ public class q91623a17f47a7190 {
          if (this.field_2787 != null) {
             var3 = f4.L().y(class_310.method_1551(), this.field_2787);
             if (var3 == null) {
-               var3 = t3.c().X(class_310.method_1551(), this.field_2787);
+               var3 = t3.c$ast3().X(class_310.method_1551(), this.field_2787);
             }
 
             if (var3 == null) {
-               var3 = ux.o().g(class_310.method_1551(), this.field_2787);
+               var3 = ux.o$asux().g(class_310.method_1551(), this.field_2787);
             }
 
             if (var3 == null) {
@@ -382,28 +382,28 @@ public class q91623a17f47a7190 {
             }
 
             if (var3 == null && this.field_2787.field_7871 instanceof class_1661) {
-               class_1799 var4 = t3.c().Z(this.field_2787.method_34266(), var1);
+               class_1799 var4 = t3.c$ast3().Z(this.field_2787.method_34266(), var1);
                var4 = f4.L().U(var4);
                class_1799 var5 = q7.L().getVisualOverride(var4);
                if (var5 != null) {
                   var4 = var5;
                }
 
-               var4 = ux.o().X(var4);
+               var4 = ux.o$asux().X(var4);
                var4 = yb.b().U(var4);
                var4 = bk.W().c(this.field_2787.method_34266(), var4);
                if (var4 != var1) {
                   var3 = var4;
                }
 
-               class_1799 var6 = yu.o().H(this.field_2787.method_34266(), var1);
+               class_1799 var6 = yu.o$asyu().H(this.field_2787.method_34266(), var1);
                if (var3 == null && var6 != null) {
                   var3 = var6;
                }
             }
 
             if (var3 == null && this.I(this.field_2787)) {
-               var3 = yu.o().t(class_310.method_1551(), this.field_2787.method_34266(), var1);
+               var3 = yu.o$asyu().t(class_310.method_1551(), this.field_2787.method_34266(), var1);
             }
          }
 

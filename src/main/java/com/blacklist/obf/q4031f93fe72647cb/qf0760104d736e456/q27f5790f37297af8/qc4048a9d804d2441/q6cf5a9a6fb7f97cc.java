@@ -20,7 +20,7 @@ public abstract class q6cf5a9a6fb7f97cc {
       remap = false
    )
    private void V(int var1, int var2, int var3, CallbackInfoReturnable<class_2680> var4) {
-      cz var5 = cz.T();
+      cz var5 = cz.T$ascz();
       long var6 = class_2338.method_10064(var1, var2, var3);
       var4.setReturnValue(var5.r(var6, var5.O(var6, (class_2680)var4.getReturnValue())));
    }

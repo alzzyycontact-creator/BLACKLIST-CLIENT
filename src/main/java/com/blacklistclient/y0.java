@@ -117,8 +117,8 @@ public final class y0 {
       this.GV = new LinkedHashMap<>();
    }
 
-   public ez.j S() {
-      return new ez.j(this.F, this.J, this.y, this.GE, this.P, this.S, this.i, this.g);
+   public ez.Type_j S() {
+      return new ez.Type_j(this.F, this.J, this.y, this.GE, this.P, this.S, this.i, this.g);
    }
 
    public boolean j(String var1) {

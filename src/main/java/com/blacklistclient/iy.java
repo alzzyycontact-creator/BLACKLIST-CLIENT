@@ -67,7 +67,7 @@ public final class iy {
 
    public static boolean n() {
       class_310 var0 = class_310.method_1551();
-      return var0.field_1724 != null && cz.T().J();
+      return var0.field_1724 != null && cz.T$ascz().J$asboolean();
    }
 
    public static void d() {
@@ -107,11 +107,11 @@ public final class iy {
                long var3 = 0L;
 
                for (int var5 = 0; var5 < 36; var5++) {
-                  if (!var0.field_1724.method_31548().method_5438(var5).method_7960() || iv.m(var5) || cz.T().V(var5)) {
+                  if (!var0.field_1724.method_31548().method_5438(var5).method_7960() || iv.m(var5) || cz.T$ascz().V(var5)) {
                      var1 |= 1L << var5;
                   }
 
-                  if (cz.T().W(var5) && cz.T().m(var5, var0.field_1724.method_31548().method_5438(var5)) == 0) {
+                  if (cz.T$ascz().W$asboolean(var5) && cz.T$ascz().m(var5, var0.field_1724.method_31548().method_5438(var5)) == 0) {
                      var3 |= 1L << var5;
                   }
                }
@@ -133,16 +133,16 @@ public final class iy {
       return c != null && var0 >= 0 && var0 < 36 ? c[var0] : var0;
    }
 
-   public static class_1799 p(int var0) {
+   public static class_1799 p$asclass_1799(int var0) {
       int var1 = E(var0);
       return var1 < 0 ? class_1799.field_8037 : I(var1, class_310.method_1551().field_1724.method_31548().method_5438(var1));
    }
 
    public static class_1799 I(int var0, class_1799 var1) {
-      return cz.T().W(var0) ? cz.T().T(var0, var1) : cz.T().x(var0, iv.y(var0, var1));
+      return cz.T$ascz().W$asboolean(var0) ? cz.T$ascz().T(var0, var1) : cz.T$ascz().x(var0, iv.y(var0, var1));
    }
 
-   public static int p(int var0) {
+   public static int p$asint(int var0) {
       u();
       if (!n()) {
          return var0;
@@ -176,7 +176,7 @@ public final class iy {
 
       for (int var0 = 0; var0 < 36; var0++) {
          int var1 = c == null ? var0 : c[var0];
-         if (var1 < 0 || class_310.method_1551().field_1724.method_31548().method_5438(var1).method_7960() && !cz.T().V(var1) && !iv.m(var1)) {
+         if (var1 < 0 || class_310.method_1551().field_1724.method_31548().method_5438(var1).method_7960() && !cz.T$ascz().V(var1) && !iv.m(var1)) {
             return var0;
          }
       }
@@ -370,7 +370,7 @@ public final class iy {
    }
 
    private static boolean U(int var0, class_1799 var1) {
-      return var0 < 0 || cz.T().W(var0) || iv.m(var0) || cz.T().V(var0);
+      return var0 < 0 || cz.T$ascz().W$asboolean(var0) || iv.m(var0) || cz.T$ascz().V(var0);
    }
 
    public static boolean l(class_1735 var0) {
@@ -405,7 +405,7 @@ public final class iy {
                   )
                   && (var1.method_7677().method_7960() || var5.method_7680(var1.method_7677()))) {
                   if (var4 < 9) {
-                     if (!cz.T().R(var0, List.of(new wu.l(var1.field_7874, var4, class_1713.field_7791)))) {
+                     if (!cz.T$ascz().R(var0, List.of(new wu.Type_l(var1.field_7874, var4, class_1713.field_7791)))) {
                         var3.field_1761.method_2906(var0.field_7763, var1.field_7874, var4, class_1713.field_7791, var3.field_1724);
                      }
                   } else {
@@ -417,16 +417,16 @@ public final class iy {
 
                      int var11 = var10;
                      class_1735 var8 = var5;
-                     if (cz.T().W(var11)) {
+                     if (cz.T$ascz().W$asboolean(var11)) {
                         return;
                      }
 
                      List var9 = List.of(
-                        new wu.l(var1.field_7874, var11, class_1713.field_7791),
-                        new wu.l(var8.field_7874, var11, class_1713.field_7791),
-                        new wu.l(var1.field_7874, var11, class_1713.field_7791)
+                        new wu.Type_l(var1.field_7874, var11, class_1713.field_7791),
+                        new wu.Type_l(var8.field_7874, var11, class_1713.field_7791),
+                        new wu.Type_l(var1.field_7874, var11, class_1713.field_7791)
                      );
-                     if (!cz.T().R(var0, var9)) {
+                     if (!cz.T$ascz().R(var0, var9)) {
                         wu.o(var0, "visual number-key swap", var9, iy::V, iy::V);
                      }
                   }
@@ -462,8 +462,8 @@ public final class iy {
                   && var1.field_1724.field_7512 == var1.field_1724.field_7498
                   && var1.field_1724.field_7498.method_34255().method_7960()) {
                   for (int var6 = 0; var6 < 9; var6++) {
-                     if (!cz.T().W(var6)) {
-                        cz var8 = cz.T();
+                     if (!cz.T$ascz().W$asboolean(var6)) {
+                        cz var8 = cz.T$ascz();
                         if (var1.field_1724.method_31548().method_5438(var2).method_31574(class_1802.field_8606)) {
                            var8.e(var6);
                         }
@@ -482,7 +482,7 @@ public final class iy {
                      }
                   }
 
-                  if (cz.T().q(var2, var0)) {
+                  if (cz.T$ascz().q(var2, var0)) {
                      E.f(var2, var0);
                      E.s(var0, var0);
                      var1.field_1724.method_31548().method_61496(var0);
@@ -500,7 +500,7 @@ public final class iy {
                      var3 = var0;
 
                      for (int var7 = 0; var7 < 9; var7++) {
-                        if (cz.T().W(var7)) {
+                        if (cz.T$ascz().W$asboolean(var7)) {
                            var3 = var7;
                            break;
                         }
@@ -520,7 +520,7 @@ public final class iy {
                      }
 
                      var4 = var0;
-                     if (cz.T().q(var3, var4)) {
+                     if (cz.T$ascz().q(var3, var4)) {
                         E.f(var3, var4);
                         E.s(var0, var4);
                         V();
@@ -560,7 +560,7 @@ public final class iy {
       }
 
       public boolean method_7674(class_1657 var1) {
-         return this.n != null && (!iy.l(this) || cz.T().m(this.n.method_34266(), this.n.method_7677()) > 0) && this.n.method_7674(var1);
+         return this.n != null && (!iy.l(this) || cz.T$ascz().m(this.n.method_34266(), this.n.method_7677()) > 0) && this.n.method_7674(var1);
       }
 
       public int method_7675() {

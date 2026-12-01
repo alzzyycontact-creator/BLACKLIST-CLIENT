@@ -188,7 +188,7 @@ public final class wi {
       z = List.of();
    }
 
-   public static boolean V() {
+   public static boolean V$asboolean() {
       return I != null;
    }
 
@@ -210,11 +210,11 @@ public final class wi {
 
    public static class_332 p(class_332 var0, boolean var1, boolean var2) {
       boolean var3 = var1 ? r : B;
-      return !var3 ? var0 : W();
+      return !var3 ? var0 : W$asclass_332();
    }
 
-   public static class_332 E() {
-      return W();
+   public static class_332 E$asclass_332() {
+      return W$asclass_332();
    }
 
    public static boolean x(Object var0) {
@@ -222,7 +222,7 @@ public final class wi {
    }
 
    public static class_276 V(Object var0) {
-      return w.T(var0) ? w.q() : null;
+      return w.T(var0) ? w.q$asclass_276() : null;
    }
 
    public static void Y(Object var0, GpuBufferSlice var1) {
@@ -231,7 +231,7 @@ public final class wi {
       }
    }
 
-   private static class_332 W() {
+   private static class_332 W$asclass_332() {
       if (H != D) {
          class_310 var0 = class_310.method_1551();
          int var1 = (int)Math.round(var0.field_1729.method_68879(var0.method_22683()));
@@ -248,7 +248,7 @@ public final class wi {
    }
 
    public static boolean g(class_276 var0) {
-      class_276 var1 = w.q();
+      class_276 var1 = w.q$asclass_276();
       if (B && var1 != null && var1.field_1482 == var0.field_1482 && var1.field_1481 == var0.field_1481) {
          t_.L(f2.f, var1, var0);
          return true;
@@ -257,7 +257,7 @@ public final class wi {
       }
    }
 
-   public static boolean W() {
+   public static boolean W$asboolean() {
       return B;
    }
 
@@ -269,7 +269,7 @@ public final class wi {
       return B;
    }
 
-   public static boolean E() {
+   public static boolean E$asboolean() {
       return r;
    }
 
@@ -311,7 +311,7 @@ public final class wi {
    }
 
    private static boolean k() {
-      if (CustomSkyModule.h() && !CustomSkyModule.M().w()) {
+      if (CustomSkyModule.h$asboolean() && !CustomSkyModule.M$asCustomSkyModule().w()) {
          return true;
       }
 
@@ -338,7 +338,7 @@ public final class wi {
       w.m(D, var0);
    }
 
-   public static void V() {
+   public static void V$asvoid() {
       w.b(false);
    }
 
@@ -377,9 +377,9 @@ public final class wi {
       return List.of();
    }
 
-   public static void E() {
+   public static void E$asvoid() {
       if (I == null) {
-         w.O();
+         w.O$asvoid();
          z = List.of();
       } else {
          int var0 = r && w.m(D) ? 1 : 0;
@@ -392,7 +392,7 @@ public final class wi {
 
          int var4 = var3 != 0 && w.G() ? 1 : 0;
          i6 var5 = I;
-         qz.j var6 = var3 == 0 ? var5::L : (var3x, var5x, var6x, var7x) -> {
+         qz.Type_j var6 = var3 == 0 ? var5::L : (var3x, var5x, var6x, var7x) -> {
             y(var3x, var5x, var6x, var7x, var4, var0);
             var5.L(var3x, var5x, var6x, var7x);
          };

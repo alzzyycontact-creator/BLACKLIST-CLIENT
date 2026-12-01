@@ -22,12 +22,12 @@ public abstract class q11c34aed0442aa55 {
 
    @Inject(method = "method_8320", at = @At("RETURN"), cancellable = true)
    private void s(class_2338 var1, CallbackInfoReturnable<class_2680> var2) {
-      var2.setReturnValue(cz.T().i(var1, cz.T().G(var1, (class_2680)var2.getReturnValue())));
+      var2.setReturnValue(cz.T$ascz().i(var1, cz.T$ascz().G(var1, (class_2680)var2.getReturnValue())));
    }
 
    @Inject(method = "method_8321", at = @At("HEAD"), cancellable = true)
    private void S(class_2338 var1, CallbackInfoReturnable<class_2586> var2) {
-      class_2636 var3 = cz.T().u(this.field_4490, var1);
+      class_2636 var3 = cz.T$ascz().u(this.field_4490, var1);
       if (var3 != null) {
          var2.setReturnValue(var3);
       }

@@ -151,7 +151,7 @@ public final class sh extends s4 implements tc, fk.h {
    private int Hz;
    private boolean H1;
    private boolean in;
-   private sh.e nD = sh.e.R;
+   private sh.Type_e nD = sh.Type_e.R;
    private final List<class_2338> j = new ArrayList<>();
    private final List<class_2338> wT = new ArrayList<>();
    private int ie = -1000000000;
@@ -298,7 +298,7 @@ public final class sh extends s4 implements tc, fk.h {
    private int wi;
    private int w8;
    private boolean B;
-   private final u5 iN = new u5(u5.p.QUICK);
+   private final u5 iN = new u5(u5.Type_p.QUICK);
    private final tn iJ = new tn(this);
    private String wS;
    private String HY;
@@ -419,13 +419,13 @@ public final class sh extends s4 implements tc, fk.h {
          ClientTickEvents.END_CLIENT_TICK.register((EndTick)var0 -> {
             sh var1 = ih;
             if (var1 != null) {
-               var1.a();
+               var1.a$asvoid();
             }
          });
       }
    }
 
-   public static sh a() {
+   public static sh a$assh() {
       return ih;
    }
 
@@ -473,12 +473,12 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   public static boolean N() {
+   public static boolean N$asboolean() {
       sh var0 = ih;
       return var0 != null && var0.isRuntimeActive() && var0.HB != null && !var0.nT;
    }
 
-   public static int S() {
+   public static int S$asint() {
       sh var0 = ih;
       return var0 != null && var0.HB != null && !var0.nT ? Math.max(0, var0.HS) : -1;
    }
@@ -498,11 +498,11 @@ public final class sh extends s4 implements tc, fk.h {
    @Override
    public List<tc.k> commands() {
       return List.of(
-         new tc.k("Area", "Select the area with a free camera", this::l),
-         new tc.k("Area", "Show the area", this::N),
-         new tc.k("Area", "Clear corners", this::g),
-         new tc.k("Drill", "Use the item in your hand", this::L),
-         new tc.k("Drill", "Pick it from your inventory", this::p),
+         new tc.k("Area", "Select the area with a free camera", this::l$asString),
+         new tc.k("Area", "Show the area", this::N$asString),
+         new tc.k("Area", "Clear corners", this::g$asString),
+         new tc.k("Drill", "Use the item in your hand", this::L$asString),
+         new tc.k("Drill", "Pick it from your inventory", this::p$asString),
          new tc.k("Drill", "No drill, pickaxe only", this::h)
       );
    }
@@ -518,14 +518,14 @@ public final class sh extends s4 implements tc, fk.h {
          return "Drill: any item named like \"" + var1 + "\".";
       }
 
-      int var2 = this.R();
+      int var2 = this.R$asint();
       return var2 >= 0
          ? "Drill: " + mc.field_1724.method_31548().method_5438(var2).method_7964().getString() + " (hotbar slot " + (var2 + 1) + ")."
          : "Drill: \"" + var1 + "\" is not in your hotbar, so the pickaxe mines everything.";
    }
 
-   private String N() {
-      fx.o var1 = this.s();
+   private String N$asString() {
+      fx.o var1 = this.s$asfx_o();
       if (var1 == null) {
          return "Set both corners first.";
       }
@@ -538,7 +538,7 @@ public final class sh extends s4 implements tc, fk.h {
       return "Showing " + var1.describe() + " for 15 seconds.";
    }
 
-   private String l() {
+   private String l$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -547,7 +547,7 @@ public final class sh extends s4 implements tc, fk.h {
       return var1 != null ? var1 : "Fly around and aim: left click sets corner 1, right click sets corner 2, Esc finishes.";
    }
 
-   private String L() {
+   private String L$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -556,7 +556,7 @@ public final class sh extends s4 implements tc, fk.h {
       return var1.method_7960() ? "Hold your drill first." : this.Z(var1);
    }
 
-   private String p() {
+   private String p$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -575,7 +575,7 @@ public final class sh extends s4 implements tc, fk.h {
 
    private String h() {
       this.F.Y("");
-      this.S();
+      this.S$asvoid();
       return "No drill: your best pickaxe mines everything.";
    }
 
@@ -586,7 +586,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       this.F.Y(var2);
-      this.S();
+      this.S$asvoid();
       q8.G(this.getName(), "Drill set to {}", var2);
       return "Drill set to " + var2 + ".";
    }
@@ -606,12 +606,12 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   public static boolean p() {
+   public static boolean p$asboolean() {
       sh var0 = ih;
       return var0 != null && var0.w1;
    }
 
-   private String g() {
+   private String g$asString() {
       if (this.isRuntimeActive()) {
          return "Turn the miner off before clearing the corners.";
       }
@@ -619,11 +619,11 @@ public final class sh extends s4 implements tc, fk.h {
       this.wY.Y("");
       this.Hw.Y("");
       this.wk = 0L;
-      this.S();
+      this.S$asvoid();
       return "Corners cleared.";
    }
 
-   private void S() {
+   private void S$asvoid() {
       BlackListClient var1 = BlackListClient.b();
       if (var1 != null && var1.e() != null) {
          var1.e().U();
@@ -633,16 +633,16 @@ public final class sh extends s4 implements tc, fk.h {
    @Override
    public String summary() {
       if (this.HB != null && this.HU != null && this.isRuntimeActive()) {
-         return "Mining out " + this.nI + ": " + this.HU.X().describe() + ". " + this.U() + ".";
+         return "Mining out " + this.nI + ": " + this.HU.X().describe() + ". " + this.U$asString() + ".";
       }
 
-      fx.o var1 = this.s();
+      fx.o var1 = this.s$asfx_o();
       if (var1 == null) {
          return "Set both corners to choose the area.";
       }
 
       String var2 = "Area: " + var1.describe();
-      return this.isRuntimeActive() && this.HU != null ? var2 + ". " + this.U() + "." : var2 + ". Stand on top of it and turn the miner on.";
+      return this.isRuntimeActive() && this.HU != null ? var2 + ". " + this.U$asString() + "." : var2 + ". Stand on top of it and turn the miner on.";
    }
 
    @Override
@@ -651,12 +651,12 @@ public final class sh extends s4 implements tc, fk.h {
          new tc.v("Area", List.of(this.na, this.ib))
             .with(
                new tc.l(
-                  this::a,
+                  this::a$asString,
                   List.of(
                      List.of(
                         this.g("Pick with camera", "Select the area with a free camera"),
-                        this.g("Show", "Show the area").availableWhen(() -> this.s() != null),
-                        this.g("Clear", "Clear corners").availableWhen(() -> this.s() != null)
+                        this.g("Show", "Show the area").availableWhen(() -> this.s$asfx_o() != null),
+                        this.g("Clear", "Clear corners").availableWhen(() -> this.s$asfx_o() != null)
                      )
                   )
                )
@@ -664,7 +664,7 @@ public final class sh extends s4 implements tc, fk.h {
          new tc.v("Drill", List.of(this.F, this.wP))
             .with(
                new tc.l(
-                  this::G,
+                  this::G$asString,
                   List.of(
                      List.of(
                         this.g("Held item", "Use the item in your hand"),
@@ -681,17 +681,17 @@ public final class sh extends s4 implements tc, fk.h {
       );
    }
 
-   private String a() {
-      fx.o var1 = this.s();
+   private String a$asString() {
+      fx.o var1 = this.s$asfx_o();
       return var1 == null ? "Not set. Pick two opposite corners." : var1.describe() + (e(var1) != null ? ", too wide to mine" : "");
    }
 
-   private String G() {
+   private String G$asString() {
       if (!this.isInGame()) {
          return this.detail();
       }
 
-      int var1 = this.i();
+      int var1 = this.i$asint();
       return this.detail()
          + (var1 >= 0 ? " Pickaxe: " + mc.field_1724.method_31548().method_5438(var1).method_7964().getString() + "." : " No pickaxe in your hotbar.");
    }
@@ -699,10 +699,10 @@ public final class sh extends s4 implements tc, fk.h {
    @Override
    public tc.b status() {
       if (this.isRuntimeActive()) {
-         return new tc.b(this.HU == null ? "Starting." : (this.HB != null ? "Mining out " + this.nI + ". " : "") + this.U() + ".", false);
+         return new tc.b(this.HU == null ? "Starting." : (this.HB != null ? "Mining out " + this.nI + ". " : "") + this.U$asString() + ".", false);
       }
 
-      fx.o var1 = this.s();
+      fx.o var1 = this.s$asfx_o();
       if (var1 == null) {
          return new tc.b("Set the area, then turn the module on.", false);
       }
@@ -720,7 +720,7 @@ public final class sh extends s4 implements tc, fk.h {
          return new tc.b(var2 + " is running. One bot runs at a time.", true);
       }
 
-      class_2338 var3 = this.X();
+      class_2338 var3 = this.X$asclass_2338();
       int var4 = Math.max(
          Math.max(var1.minX() - var3.method_10263(), var3.method_10263() - var1.maxX()),
          Math.max(var1.minZ() - var3.method_10260(), var3.method_10260() - var1.maxZ())
@@ -733,8 +733,8 @@ public final class sh extends s4 implements tc, fk.h {
          return new tc.b("You are below the area. Stand on top of it or inside it.", true);
       }
 
-      int var5 = this.i();
-      int var6 = this.R();
+      int var5 = this.i$asint();
+      int var6 = this.R$asint();
       if (var5 < 0 && var6 < 0) {
          return new tc.b("Put a pickaxe or your drill in your hotbar.", true);
       }
@@ -751,7 +751,7 @@ public final class sh extends s4 implements tc, fk.h {
       StringBuilder var13 = new StringBuilder(
          "Will clear " + var1.describe() + " in " + var7 + (var7 == 1 ? " layer" : " layers") + " with " + String.join(" and ", var8) + "."
       );
-      if (this.U.getValue() && this.g() < 0) {
+      if (this.U.getValue() && this.g$asint() < 0) {
          var13.append(" No blocks in your hotbar for bridging or plugging lava.");
       }
 
@@ -762,7 +762,7 @@ public final class sh extends s4 implements tc, fk.h {
       return new tc.b(var13.toString(), false);
    }
 
-   private fx.o s() {
+   private fx.o s$asfx_o() {
       int[] var1 = fx.C(this.wY.getValue());
       int[] var2 = fx.C(this.Hw.getValue());
       return var1 != null && var2 != null ? fx.o.of(var1, var2) : null;
@@ -781,7 +781,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.iy[0] = this.iy[1] = false;
       this.wc = null;
       mc.method_1507(null);
-      FreecamModule var1 = this.y();
+      FreecamModule var1 = this.y$asFreecamModule();
       if (var1 != null && (var1.isEnabled() || !var1.D())) {
          var1.k(this.na.getValue());
          if (!var1.isEnabled()) {
@@ -803,7 +803,7 @@ public final class sh extends s4 implements tc, fk.h {
       return null;
    }
 
-   private FreecamModule y() {
+   private FreecamModule y$asFreecamModule() {
       return BlackListClient.b().G().b(FreecamModule.class);
    }
 
@@ -824,7 +824,7 @@ public final class sh extends s4 implements tc, fk.h {
       if (this.Hx) {
          this.Hx = false;
          this.wc = null;
-         FreecamModule var2 = this.y();
+         FreecamModule var2 = this.y$asFreecamModule();
          if (var2 != null) {
             var2.k();
             if (this.iE && var2.isEnabled()) {
@@ -833,8 +833,8 @@ public final class sh extends s4 implements tc, fk.h {
          }
 
          this.iE = false;
-         this.S();
-         fx.o var3 = this.s();
+         this.S$asvoid();
+         fx.o var3 = this.s$asfx_o();
          if (var3 != null) {
             this.wk = System.currentTimeMillis() + 15000L;
          }
@@ -882,7 +882,7 @@ public final class sh extends s4 implements tc, fk.h {
    public static void e(int var0) {
       sh var1 = ih;
       if (var1 != null && var1.Hx && var1.isInGame()) {
-         class_2338 var2 = var1.i();
+         class_2338 var2 = var1.i$asclass_2338();
          if (var2 == null) {
             var1.L("aim at a block to set a corner.");
          } else {
@@ -894,7 +894,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private class_2338 i() {
+   private class_2338 i$asclass_2338() {
       boolean var1 = com.blacklistclient.wp.d();
       class_243 var2 = var1 ? com.blacklistclient.wp.W(1.0F) : mc.field_1724.method_33571();
       float var3 = var1 ? com.blacklistclient.wp.g() : mc.field_1724.method_36454();
@@ -904,12 +904,12 @@ public final class sh extends s4 implements tc, fk.h {
       return var6.method_17783() == class_240.field_1332 ? var6.method_17777().method_10062() : null;
    }
 
-   private void a() {
+   private void a$asvoid() {
       if (!this.isInGame()) {
          if (this.Hx) {
             this.Hx = false;
             this.iE = false;
-            FreecamModule var3 = this.y();
+            FreecamModule var3 = this.y$asFreecamModule();
             if (var3 != null) {
                var3.k();
             }
@@ -939,7 +939,7 @@ public final class sh extends s4 implements tc, fk.h {
             if (mc.field_1755 != null) {
                this.S("menu opened");
             } else {
-               this.wc = this.i();
+               this.wc = this.i$asclass_2338();
             }
          }
       }
@@ -948,7 +948,7 @@ public final class sh extends s4 implements tc, fk.h {
    @Override
    public void onEnable() {
       super.onEnable();
-      this.k();
+      this.k$asvoid();
       if (this.Hx) {
          this.S("miner turned on");
       }
@@ -962,7 +962,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.iA = null;
          this.X(var19, this.nH);
       } else {
-         fx.o var1 = this.s();
+         fx.o var1 = this.s$asfx_o();
          if (var1 == null) {
             this.Q("set both corners first");
          } else {
@@ -974,7 +974,7 @@ public final class sh extends s4 implements tc, fk.h {
                if (var3 != null) {
                   this.Q("turn off " + var3 + " first; one bot runs at a time");
                } else {
-                  class_2338 var4 = this.X();
+                  class_2338 var4 = this.X$asclass_2338();
                   double var5 = Math.max(
                      Math.max(var1.minX() - var4.method_10263(), var4.method_10263() - var1.maxX()),
                      Math.max(var1.minZ() - var4.method_10260(), var4.method_10260() - var1.maxZ())
@@ -984,19 +984,19 @@ public final class sh extends s4 implements tc, fk.h {
                   } else if (var4.method_10264() < var1.minY()) {
                      this.Q("you are below the area; stand on top of it or inside it");
                   } else {
-                     int var7 = this.i();
-                     int var8 = var7 < 0 && this.R() >= 0 ? 1 : 0;
+                     int var7 = this.i$asint();
+                     int var8 = var7 < 0 && this.R$asint() >= 0 ? 1 : 0;
                      if (var7 < 0 && var8 == 0) {
                         this.Q("put a pickaxe or your drill in your hotbar");
                      } else {
-                        class_1799 var9 = mc.field_1724.method_31548().method_5438(var8 != 0 ? this.R() : var7);
+                        class_1799 var9 = mc.field_1724.method_31548().method_5438(var8 != 0 ? this.R$asint() : var7);
                         this.HU = new fx(var1, this.wy.getValue().intValue(), this.nu.getValue().intValue(), var4.method_10263(), var4.method_10260());
                         this.He = mc.field_1687;
                         this.nB = mc.field_1724;
                         this.iJ.V();
-                        this.H1 = (this.R() < 0);
+                        this.H1 = (this.R$asint() < 0);
                         int var10 = var4.method_10264() > var1.maxY() ? 0 : Math.max(0, this.HU.J(var4.method_10264()));
-                        int var11 = var10 <= 0 || (!this.S().equals(this.wE) || var10 < this.HF) && !this.h(var4) ? 0 : 1;
+                        int var11 = var10 <= 0 || (!this.S$asString().equals(this.wE) || var10 < this.HF) && !this.h(var4) ? 0 : 1;
                         int var12 = var11 != 0 ? var10 : this.I();
                         if (var12 == -1) {
                            q8.G(this.getName(), "Nothing to mine in {}", var1.describe());
@@ -1006,7 +1006,7 @@ public final class sh extends s4 implements tc, fk.h {
                         } else {
                            int var13 = var12 >= 0 && var12 < var10 ? 1 : 0;
                            int var14 = var13 != 0 ? this.m(this.HU.V(var10).top()) : 0;
-                           if (var13 == 0 || this.U.getValue() && this.g() >= 0) {
+                           if (var13 == 0 || this.U.getValue() && this.g$asint() >= 0) {
                               if (var13 != 0 && var5 > 2.0) {
                                  this.Q(
                                     "the layers above you still have "
@@ -1023,7 +1023,7 @@ public final class sh extends s4 implements tc, fk.h {
                                  this.wd = mc.field_1724.field_6012;
                                  this.wk = 0L;
                                  StringBuilder var15 = new StringBuilder(var9.method_7964().getString());
-                                 int var16 = this.R();
+                                 int var16 = this.R$asint();
                                  if (var16 >= 0 && var8 == 0) {
                                     var15.insert(0, mc.field_1724.method_31548().method_5438(var16).method_7964().getString() + " and ");
                                  }
@@ -1051,7 +1051,7 @@ public final class sh extends s4 implements tc, fk.h {
                                     );
                                  }
 
-                                 if (this.U.getValue() && this.g() < 0) {
+                                 if (this.U.getValue() && this.g$asint() < 0) {
                                     var18.add("no solid blocks in the hotbar to pillar, bridge or plug lava with");
                                  }
 
@@ -1108,22 +1108,22 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       if (this.HU != null && this.HB == null && this.Hs) {
-         this.wE = this.nM ? null : this.S();
+         this.wE = this.nM ? null : this.S$asString();
          this.HF = this.nM ? -1 : this.Hz;
       }
 
       super.onDisable();
       fk.N(this);
       this.iJ.E();
-      this.k();
+      this.k$asvoid();
    }
 
-   private void k() {
+   private void k$asvoid() {
       this.HU = null;
       this.He = this.nB = null;
       this.Hz = 0;
       this.H1 = this.in = false;
-      this.nD = sh.e.R;
+      this.nD = sh.Type_e.R;
       this.j.clear();
       this.wT.clear();
       this.ie = -1000000000;
@@ -1145,7 +1145,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.iW = null;
       this.iU.clear();
       this.iK = false;
-      this.G();
+      this.G$asvoid();
       this.T = null;
       this.nk = List.of();
       this.wj = null;
@@ -1220,7 +1220,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.Hp = 88.0F;
    }
 
-   private void G() {
+   private void G$asvoid() {
       this.D = List.of();
       this.iu = 0;
       this.Hn = 0;
@@ -1251,7 +1251,7 @@ public final class sh extends s4 implements tc, fk.h {
          int var3 = mc.field_1724.field_6012;
          if (var3 - this.n_ >= 200) {
             this.n_ = var3;
-            this.w();
+            this.w$asvoid();
             if (this.Hb != 0) {
                q8.G(
                   this.getName(),
@@ -1286,11 +1286,11 @@ public final class sh extends s4 implements tc, fk.h {
                fk.N(this);
                this.m("Eating");
             } else if (this.wu != null) {
-               this.y();
+               this.y$asvoid();
             } else {
                String var2 = this.m();
                if (var2 != null) {
-                  this.L();
+                  this.L$asvoid();
                   this.m(var2);
                   if (!var2.equals(this.HY)) {
                      this.HY = var2;
@@ -1298,27 +1298,27 @@ public final class sh extends s4 implements tc, fk.h {
                   }
                } else {
                   this.HY = null;
-                  if (this.U()) {
-                     this.L();
+                  if (this.U$asboolean()) {
+                     this.L$asvoid();
                      this.iN.k();
                      this.m("Paused for manual movement");
                   } else if (mc.field_1755 instanceof class_465) {
-                     this.L();
+                     this.L$asvoid();
                      this.m("Holding still while an inventory menu is open");
                   } else if (!this.wM.getValue() || !this.M()) {
-                     if (!this.q()) {
+                     if (!this.q$asboolean()) {
                         bv.i(this);
                         this.iT = class_243.field_1353;
                         this.m("Waiting for the area to load");
-                     } else if (!this.n()) {
+                     } else if (!this.n$asboolean()) {
                         if (this.HB != null) {
-                           this.Y();
+                           this.Y$asvoid();
                         } else if (!mc.field_1724.method_24828()) {
                            bv.i(this);
                            this.m("Waiting to land");
                         } else {
                            this.P();
-                           this.s();
+                           this.s$asvoid();
                            this.r();
                            if (this.wR >= 0 && mc.field_1724.field_6012 - this.wd >= 100) {
                               this.wd = mc.field_1724.field_6012;
@@ -1335,13 +1335,13 @@ public final class sh extends s4 implements tc, fk.h {
                               }
 
                               if (var4 > var3.bottom()) {
-                                 this.nD = sh.e.M;
+                                 this.nD = sh.Type_e.M;
                                  this.u(var3);
                               } else if (var4 < var3.bottom()) {
-                                 this.nD = sh.e.w;
+                                 this.nD = sh.Type_e.w;
                                  this.N(var3);
                               } else {
-                                 this.nD = sh.e.R;
+                                 this.nD = sh.Type_e.R;
                                  this.z(var3);
                               }
                            }
@@ -1356,13 +1356,13 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void L() {
+   private void L$asvoid() {
       bv.i(this);
       fk.N(this);
       this.iT = class_243.field_1353;
    }
 
-   private boolean U() {
+   private boolean U$asboolean() {
       return mc.method_1569()
          && mc.field_1755 == null
          && (
@@ -1378,7 +1378,7 @@ public final class sh extends s4 implements tc, fk.h {
    private boolean M() {
       int var1 = this.wI.getValue().intValue();
 
-      for (int var5 : new int[]{this.iR, this.R()}) {
+      for (int var5 : new int[]{this.iR, this.R$asint()}) {
          if (var5 >= 0 && !this.v(var5)) {
             class_1799 var6 = mc.field_1724.method_31548().method_5438(var5);
             if (tn.p(var6) <= var1 || this.iJ.s()) {
@@ -1409,7 +1409,7 @@ public final class sh extends s4 implements tc, fk.h {
    private void z(fx.i var1) {
       if (!this.in) {
          this.in = true;
-         class_2338 var2 = this.X();
+         class_2338 var2 = this.X$asclass_2338();
          if (this.HU.X().containsColumn(var2.method_10263(), var2.method_10260())) {
             this.wB.add(this.C(var2.method_10263(), var2.method_10260()));
          }
@@ -1425,7 +1425,7 @@ public final class sh extends s4 implements tc, fk.h {
          if (!this.i(var1)) {
             class_2338 var7 = this.D(var1);
             if (var7 != null) {
-               this.G();
+               this.G$asvoid();
                if (this.iK) {
                   this.b(var7, true);
                } else {
@@ -1451,7 +1451,7 @@ public final class sh extends s4 implements tc, fk.h {
                      if (var4 != 0) {
                         this.nO = this.iB;
                         q8.v(this.getName(), "Retrying blocks set aside in layer {}", this.Hz + 1);
-                        this.G();
+                        this.G$asvoid();
                      } else {
                         this.X(var1);
                      }
@@ -1527,12 +1527,12 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean O() {
+   private boolean O$asboolean() {
       return this.HU != null && this.HB == null && !this.Hu && this.nK == this.Hz;
    }
 
    private boolean i(fx.i var1) {
-      if (!this.O()) {
+      if (!this.O$asboolean()) {
          return false;
       }
 
@@ -1553,7 +1553,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       if (var2 < this.nY) {
-         this.n();
+         this.n$asvoid();
          return true;
       }
 
@@ -1584,16 +1584,16 @@ public final class sh extends s4 implements tc, fk.h {
          );
          return false;
       } else {
-         class_2338 var3 = this.X();
+         class_2338 var3 = this.X$asclass_2338();
          if (var3.method_10263() != this.wC.get(this.iX).standX() || var3.method_10260() != this.wC.get(this.iX).standZ()) {
             this.W(var1);
          }
 
          wy.s var4 = this.wC.get(this.iX);
          if (var3.method_10263() == var4.standX() && var3.method_10260() == var4.standZ()) {
-            this.G();
+            this.G$asvoid();
             this.H8 = e3.c(var4.standX(), var1.bottom(), var4.standZ());
-            if (this.L() && this.F(var4, var1)) {
+            if (this.L$asboolean() && this.F(var4, var1)) {
                this.HJ = true;
                if (this.R(var4) && bv.P(new class_2338(var4.standX() + var4.dx(), var1.bottom(), var4.standZ() + var4.dz()))) {
                   this.iT = new class_243(var4.dx(), 0.0, var4.dz());
@@ -1629,7 +1629,7 @@ public final class sh extends s4 implements tc, fk.h {
 
             class_2338 var5 = this.i(var4, var1, false);
             if (var5 != null) {
-               this.G();
+               this.G$asvoid();
                this.T(var5, null);
                return true;
             }
@@ -1647,7 +1647,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean k(wy.s var1, class_2338 var2, fx.i var3) {
-      if (var1.kind() == wy.f.D && var1.drill() && this.L() && this.R(var1) && var2.method_10264() == var3.bottom()) {
+      if (var1.kind() == wy.f.D && var1.drill() && this.L$asboolean() && this.R(var1) && var2.method_10264() == var3.bottom()) {
          int var4 = (var1.standX() - var2.method_10263()) * var1.dx() + (var1.standZ() - var2.method_10260()) * var1.dz();
          int var5 = var1.dx() != 0 ? (var2.method_10260() == var1.standZ() ? 1 : 0) : (var2.method_10263() == var1.standX() ? 1 : 0);
          if (var5 != 0 && var4 >= 1 && var4 <= 3) {
@@ -1671,7 +1671,7 @@ public final class sh extends s4 implements tc, fk.h {
                this.HJ = true;
             }
 
-            this.G();
+            this.G$asvoid();
             this.iT = new class_243(var1.dx(), 0.0, var1.dz());
             return true;
          } else {
@@ -1715,7 +1715,7 @@ public final class sh extends s4 implements tc, fk.h {
 
    private void W(fx.i var1) {
       wy.s var2 = this.wC.get(this.iX);
-      class_2338 var3 = this.X();
+      class_2338 var3 = this.X$asclass_2338();
       int var4 = mc.field_1724.field_6012;
       int var5 = this.iX == this.nP && this.wC == this.i9 ? 0 : 1;
       boolean var6 = this.u(var1.bottom()).contains(bg.Y(var2.standX(), var2.standZ()));
@@ -1758,7 +1758,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean C(fx.i var1, boolean var2) {
-      class_2338 var3 = this.X();
+      class_2338 var3 = this.X$asclass_2338();
       Set var4 = this.u(var1.bottom());
       wy.s var5 = com.blacklistclient.wy.x(this.b(var1), var4, var3.method_10263(), var3.method_10260());
       if (var5 == null) {
@@ -1850,12 +1850,12 @@ public final class sh extends s4 implements tc, fk.h {
          return false;
       }
 
-      class_2338 var4 = this.X();
+      class_2338 var4 = this.X$asclass_2338();
       wy.y var5 = var3.cells().getFirst();
       long var6 = bg.Y(var5.x(), var5.z());
       if (var4.method_10263() == var3.standX() && var4.method_10260() == var3.standZ()) {
-         this.G();
-         if (this.L() && this.h(var3, var2)) {
+         this.G$asvoid();
+         if (this.L$asboolean() && this.h(var3, var2)) {
             this.HJ = true;
             return true;
          } else {
@@ -1881,7 +1881,7 @@ public final class sh extends s4 implements tc, fk.h {
             int var11 = var3.standZ();
             List var12 = this.C(var2.bottom(), (var2x, var3x) -> var2x == var10 && var3x == var11);
             if (var12 == null) {
-               this.G();
+               this.G$asvoid();
                this.i8.add(var6);
                this.p = -1;
                return true;
@@ -1916,7 +1916,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private String K(class_2338 var1) {
+   private String K$asString(class_2338 var1) {
       return class_7923.field_41175.method_10221(mc.field_1687.method_8320(var1).method_26204()).method_12832();
    }
 
@@ -1930,13 +1930,13 @@ public final class sh extends s4 implements tc, fk.h {
          var1.kind(),
          var1.standX(),
          var1.standZ(),
-         this.X().method_23854(),
+         this.X$asclass_2338().method_23854(),
          this.u(var2.bottom()).size(),
-         this.K(var3),
-         this.X(var3) ? " (set aside)" : "",
-         this.K(var3.method_10084()),
-         this.X(var3.method_10084()) ? " (set aside)" : "",
-         this.K(var3.method_10074())
+         this.K$asString(var3),
+         this.X$asboolean(var3) ? " (set aside)" : "",
+         this.K$asString(var3.method_10084()),
+         this.X$asboolean(var3.method_10084()) ? " (set aside)" : "",
+         this.K$asString(var3.method_10074())
       );
    }
 
@@ -2010,8 +2010,8 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean L() {
-      return this.R() >= 0 && this.R();
+   private boolean L$asboolean() {
+      return this.R$asint() >= 0 && this.R$asboolean();
    }
 
    static List<class_2338> m(class_2338 var0, class_2350 var1) {
@@ -2036,7 +2036,7 @@ public final class sh extends s4 implements tc, fk.h {
 
       for (class_2338 var6 : m(var1, var2)) {
          if (bv.P(var6)) {
-            if (!this.u(var6) || var6.method_10264() < var3 || this.K(var6) || this.S(var6)) {
+            if (!this.u(var6) || var6.method_10264() < var3 || this.K$asboolean(var6) || this.S(var6)) {
                return -1;
             }
 
@@ -2050,8 +2050,8 @@ public final class sh extends s4 implements tc, fk.h {
    private boolean S(class_2338 var1, int var2) {
       class_2680 var3 = mc.field_1687.method_8320(var1);
       class_1661 var4 = mc.field_1724.method_31548();
-      class_1799 var5 = var4.method_5438(this.R());
-      class_1799 var6 = var4.method_5438(Math.max(0, this.n(var3, this.R())));
+      class_1799 var5 = var4.method_5438(this.R$asint());
+      class_1799 var6 = var4.method_5438(Math.max(0, this.n(var3, this.R$asint())));
       return var5.method_7924(var3) * var2 >= var6.method_7924(var3) && (!var3.method_29291() || var5.method_7951(var3));
    }
 
@@ -2067,7 +2067,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.HH = var1.method_10062();
       this.HL = var2;
       this.nU = var4;
-      class_3965 var5 = bv.z(this, var1, this.Y());
+      class_3965 var5 = bv.z(this, var1, this.Y$asdouble());
       if (var5 != null && var5.method_17780() == var2) {
          this.iK = true;
          this.iU.clear();
@@ -2088,8 +2088,8 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private void Q(class_2338 var1, String var2) {
-      if (this.L()) {
-         class_3965 var3 = bv.z(this, var1, this.Y());
+      if (this.L$asboolean()) {
+         class_3965 var3 = bv.z(this, var1, this.Y$asdouble());
          if (var3 != null) {
             int var4 = this.G(var1, var3.method_17780(), this.v());
             if (var4 >= 2 && this.S(var1, var4) && this.F(var1, var3.method_17780(), "Cutting a 3x3 at " + var1.method_23854() + " (" + var4 + " blocks)")) {
@@ -2117,7 +2117,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean q(wy.s var1, class_2338 var2) {
-      if (!this.iw.getValue() && var1.drill() && !this.H1 && this.R() >= 0) {
+      if (!this.iw.getValue() && var1.drill() && !this.H1 && this.R$asint() >= 0) {
          wy.y var3 = var1.drillCentre();
          return var2.method_10263() != var3.x() || var2.method_10260() != var3.z() || var2.method_10264() > var3.y();
       } else {
@@ -2141,7 +2141,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.v.clear();
       if (var2 != 0) {
          this.Hq++;
-         if (this.iV.nextDouble() < 0.035 && (this.H1 || this.R() < 0)) {
+         if (this.iV.nextDouble() < 0.035 && (this.H1 || this.R$asint() < 0)) {
             this.nY = mc.field_1724.field_6012 + this.iV.nextInt(8, 22);
             this.HG = mc.field_1724.method_36454() + (float)((this.iV.nextBoolean() ? 1 : -1) * (20.0 + this.iV.nextDouble() * 45.0));
             this.d = class_3532.method_15363(mc.field_1724.method_36455() - 12.0F + (float)this.iV.nextDouble() * 24.0F, -30.0F, 60.0F);
@@ -2149,7 +2149,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void n() {
+   private void n$asvoid() {
       bv.i(this);
       this.iT = class_243.field_1353;
       this.aimAt(mc.field_1724.method_33571().method_1019(class_243.method_1030(this.d, this.HG).method_1021(6.0)), 12.0F);
@@ -2169,7 +2169,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private class_2338 i(wy.s var1, fx.i var2, boolean var3) {
-      double var4 = this.Y();
+      double var4 = this.Y$asdouble();
       int var6 = 0;
 
       for (wy.y var8 : var1.cells()) {
@@ -2207,7 +2207,7 @@ public final class sh extends s4 implements tc, fk.h {
 
       Integer var3 = this.w6.get(var1.cells().getFirst().key());
       if (var3 != null && var3 != 0) {
-         double var4 = this.Y();
+         double var4 = this.Y$asdouble();
          class_243 var6 = mc.field_1724.method_33571();
          int var7 = var1.standX();
          int var8 = var1.standZ();
@@ -2291,7 +2291,7 @@ public final class sh extends s4 implements tc, fk.h {
          int var8 = var1.standZ();
          List var9 = this.C(var2.bottom(), (var2x, var3x) -> var2x == var7 && var3x == var8);
          if (var9 == null) {
-            this.G();
+            this.G$asvoid();
             this.Hh = -1;
             this.J = this.iX;
             this.wA = mc.field_1724.field_6012;
@@ -2353,7 +2353,7 @@ public final class sh extends s4 implements tc, fk.h {
          return true;
       }
 
-      class_2338 var13 = this.X();
+      class_2338 var13 = this.X$asclass_2338();
       int var14 = var3.standX() + var3.dx();
       int var6 = var3.standZ() + var3.dz();
       class_2338 var7 = var3.cells().isEmpty()
@@ -2365,7 +2365,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       if (var13.method_10263() == var3.standX() && var13.method_10260() == var3.standZ()) {
-         this.G();
+         this.G$asvoid();
 
          for (int var15 = var2 - 1; var15 <= var2 + 1; var15++) {
             if (!var1.contains(var15) && !this.t(new class_2338(var14, var15, var6))) {
@@ -2459,7 +2459,7 @@ public final class sh extends s4 implements tc, fk.h {
 
    private boolean V(String var1) {
       this.Hg = true;
-      this.G();
+      this.G$asvoid();
       this.H8 = false;
       q8.G(this.getName(), "Layer {}: the stair down is not used ({}); digging down at the corner instead", this.Hz + 1, var1);
       return false;
@@ -2480,7 +2480,7 @@ public final class sh extends s4 implements tc, fk.h {
 
       fx.o var12 = fx.o.of(var3, var4);
       this.nI = var2.isBlank() ? "the block set" : var2;
-      class_2338 var13 = this.X();
+      class_2338 var13 = this.X$asclass_2338();
       double var7 = Math.max(
          Math.max(var12.minX() - var13.method_10263(), var13.method_10263() - var12.maxX()),
          Math.max(var12.minZ() - var13.method_10260(), var13.method_10260() - var12.maxZ())
@@ -2488,8 +2488,8 @@ public final class sh extends s4 implements tc, fk.h {
       if (var7 > 24.0) {
          this.Q("stand next to " + this.nI + " to mine it out (you are " + (int)var7 + " blocks away)");
       } else {
-         int var9 = this.i();
-         int var10 = var9 < 0 && this.R() >= 0 ? 1 : 0;
+         int var9 = this.i$asint();
+         int var10 = var9 < 0 && this.R$asint() >= 0 ? 1 : 0;
          if (var9 < 0 && var10 == 0) {
             this.Q("put a pickaxe in your hotbar");
          } else {
@@ -2501,10 +2501,10 @@ public final class sh extends s4 implements tc, fk.h {
             this.H1 = true;
             this.Hz = this.I = 0;
             this.w = System.currentTimeMillis();
-            this.wR = this.HS = this.q();
+            this.wR = this.HS = this.q$asint();
             this.wd = mc.field_1724.field_6012;
             this.wk = 0L;
-            String var11 = mc.field_1724.method_31548().method_5438(var10 != 0 ? this.R() : var9).method_7964().getString();
+            String var11 = mc.field_1724.method_31548().method_5438(var10 != 0 ? this.R$asint() : var9).method_7964().getString();
             this.L(
                "mining out "
                   + this.nI
@@ -2526,7 +2526,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private int q() {
+   private int q$asint() {
       int var1 = 0;
 
       for (class_2338 var3 : this.HB) {
@@ -2538,17 +2538,17 @@ public final class sh extends s4 implements tc, fk.h {
       return var1;
    }
 
-   private void Y() {
+   private void Y$asvoid() {
       if (!mc.field_1724.method_24828() && !mc.field_1724.method_5799() && !this.w0.G()) {
          bv.i(this);
          this.m("Waiting to land");
       } else {
          this.P();
-         this.s();
+         this.s$asvoid();
          this.r();
          if (mc.field_1724.field_6012 - this.wd >= 100) {
             this.wd = mc.field_1724.field_6012;
-            this.HS = this.q();
+            this.HS = this.q$asint();
          }
 
          if (this.Hr) {
@@ -2558,7 +2558,7 @@ public final class sh extends s4 implements tc, fk.h {
                this.x();
             }
 
-            int var1 = this.a();
+            int var1 = this.a$asint();
             if (var1 < 0) {
                if (mc.field_1724.field_6012 - this.ie > 2) {
                   this.x();
@@ -2577,13 +2577,13 @@ public final class sh extends s4 implements tc, fk.h {
                      this.w0.i();
                   } else {
                      this.w0.i();
-                     this.HS = this.q();
+                     this.HS = this.q$asint();
                      if (this.n7.getValue()) {
                         this.Hr = true;
                         this.m("Picking up drops");
                         q8.G(this.getName(), "Picking up drops around {}", this.nI);
                      } else {
-                        this.N();
+                        this.N$asvoid();
                      }
                   }
                }
@@ -2623,7 +2623,7 @@ public final class sh extends s4 implements tc, fk.h {
          );
    }
 
-   private int a() {
+   private int a$asint() {
       for (class_2338 var2 : this.j) {
          int var3 = this.HU.J(var2.method_10264());
          if (var3 >= 0 && this.c(var2, this.HU.V(var3))) {
@@ -2651,7 +2651,7 @@ public final class sh extends s4 implements tc, fk.h {
             return;
          }
 
-         final double var4 = Math.pow(this.Y() - 0.4, 2.0);
+         final double var4 = Math.pow(this.Y$asdouble() - 0.4, 2.0);
          final double var6 = mc.field_1724.method_5751();
          final ArrayList var8 = new ArrayList<>(this.i);
          g8.i var9 = new g8.i() {
@@ -2698,7 +2698,7 @@ public final class sh extends s4 implements tc, fk.h {
             Math.max(var10.maxY(), var2.method_10264()) + 4,
             Math.max(var10.maxZ(), var2.method_10260()) + 8
          );
-         cm var12 = new cm(var1x -> this.n(var1x, this.R()), false);
+         cm var12 = new cm(var1x -> this.n(var1x, this.R$asint()), false);
          if (this.nT) {
             var12.M(this.HZ.X().minX(), this.HZ.X().minY(), this.HZ.X().minZ(), this.HZ.X().maxX(), this.HZ.X().maxY(), this.HZ.X().maxZ());
          } else {
@@ -2715,7 +2715,7 @@ public final class sh extends s4 implements tc, fk.h {
             }
 
             q8.v(this.getName(), "Block set: {} for {} cells near {}", var14, this.i.size(), this.i.getFirst().method_23854());
-            if (this.O() >= 3) {
+            if (this.O$asint() >= 3) {
                this.e(var1, var14);
             }
 
@@ -2727,16 +2727,16 @@ public final class sh extends s4 implements tc, fk.h {
          q8.v(this.getName(), "Block set route of {} steps toward {}", var13.steps().size(), this.i.getFirst().method_23854());
       }
 
-      e3.l var17 = this.w0.d(this.Y(), var1x -> this.n(var1x, this.R()), this.H2.getValue());
+      e3.Type_l var17 = this.w0.d(this.Y$asdouble(), var1x -> this.n(var1x, this.R$asint()), this.H2.getValue());
       this.iT = this.w0.g();
       this.HE = this.w0.t();
       this.i4 = this.w0.V();
       this.wx = this.w0.C();
       this.m("Walking to " + (this.i.isEmpty() ? "the next block" : this.i.getFirst().method_23854()));
-      if (var17 == e3.l.L) {
+      if (var17 == e3.Type_l.L) {
          this.w0.i();
          this.iG = 0;
-      } else if (var17 == e3.l.s) {
+      } else if (var17 == e3.Type_l.s) {
          q8.v(this.getName(), "Block set route stuck: {}", this.w0.D());
          this.w0.i();
          if (++this.iG >= 3) {
@@ -2749,7 +2749,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void w() {
+   private void w$asvoid() {
       if (this.nz > 0) {
          q8.G(this.getName(), "Gave up on {} blocks in the last 10 s (first {}): {}", this.nz, this.Hy, this.io);
          this.nz = 0;
@@ -2764,7 +2764,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private Set<Long> u(int var1) {
-      class_2338 var2 = this.X();
+      class_2338 var2 = this.X$asclass_2338();
       long var3 = bg.Y(var2.method_10263(), var2.method_10260());
       int var5 = mc.field_1724.field_6012;
       if (var1 != this.ir || this.iB != this.W || var5 - this.H9 >= 40 || var3 != this.HD && !this.n9.contains(var3)) {
@@ -2816,7 +2816,7 @@ public final class sh extends s4 implements tc, fk.h {
          return true;
       }
 
-      double var4 = this.Y() - 0.4;
+      double var4 = this.Y$asdouble() - 0.4;
       double var6 = var2.bottom() + mc.field_1724.method_5751();
       class_243 var8 = class_243.method_24953(var1);
 
@@ -2832,7 +2832,7 @@ public final class sh extends s4 implements tc, fk.h {
       return false;
    }
 
-   private int O() {
+   private int O$asint() {
       if (this.iB != this.nW) {
          this.nW = this.iB;
          this.wK = 0;
@@ -2873,7 +2873,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       if (var3 != 0) {
-         int var6 = this.U.getValue() && this.g() >= 0 ? 1 : 0;
+         int var6 = this.U.getValue() && this.g$asint() >= 0 ? 1 : 0;
          String var7 = var2 + (var6 != 0 ? "" : ", and there are no blocks in the hotbar to pillar up with");
          q8.G(this.getName(), "Leaving {} blocks of {} at Y {} to {}: {}", var3, this.nI, var1.bottom(), var1.top(), var7);
          this.L("left " + var3 + " blocks at Y " + var1.bottom() + " to " + var1.top() + ": " + var7 + ".");
@@ -2909,7 +2909,7 @@ public final class sh extends s4 implements tc, fk.h {
                      )
                   );
                this.wn = var1;
-               if (this.iK && this.iU.size() > 1 && this.R()) {
+               if (this.iK && this.iU.size() > 1 && this.R$asboolean()) {
                   this.nd = var1 + 2 + this.iV.nextInt(3);
                   this.HT.clear();
                   this.HT.addAll(this.iU.keySet());
@@ -2995,7 +2995,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean n() {
+   private boolean n$asboolean() {
       int var1 = mc.field_1724.field_6012;
       if (var1 - this.iS >= 600) {
          this.iS = var1;
@@ -3077,7 +3077,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean X(class_2338 var1) {
+   private boolean X$asboolean(class_2338 var1) {
       Integer var2 = this.wt.get(var1);
       return var2 != null && var2 > mc.field_1724.field_6012 || this.nc.contains(var1);
    }
@@ -3125,7 +3125,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private class_2338 D(fx.i var1) {
-      double var2 = this.Y();
+      double var2 = this.Y$asdouble();
       class_243 var4 = mc.field_1724.method_33571();
       if (this.Y == null
          || !this.c(this.Y, var1)
@@ -3135,7 +3135,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.iW = null;
          this.iK = false;
          this.iU.clear();
-         if (!this.H1 && this.R() >= 0) {
+         if (!this.H1 && this.R$asint() >= 0) {
             class_2338 var5 = this.U(var1, var2, var4);
             if (var5 != null) {
                this.iK = true;
@@ -3228,10 +3228,10 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean c(class_2338 var1, fx.i var2) {
-      return var2.contains(var1.method_10264()) && this.u(var1) && bv.P(var1) && !this.X(var1) && !this.S(var1) && !this.K(var1);
+      return var2.contains(var1.method_10264()) && this.u(var1) && bv.P(var1) && !this.X$asboolean(var1) && !this.S(var1) && !this.K$asboolean(var1);
    }
 
-   private boolean K(class_2338 var1) {
+   private boolean K$asboolean(class_2338 var1) {
       class_238 var2 = mc.field_1724.method_5829();
       return var1.method_10264() == this.v() - 1
          && var2.field_1320 > var1.method_10263()
@@ -3240,7 +3240,7 @@ public final class sh extends s4 implements tc, fk.h {
          && var2.field_1321 < var1.method_10260() + 1;
    }
 
-   private int R() {
+   private int R$asint() {
       String var1 = this.F.getValue().trim().toLowerCase(Locale.ROOT);
       if (!var1.isEmpty() && this.isInGame()) {
          class_1661 var2 = mc.field_1724.method_31548();
@@ -3279,12 +3279,12 @@ public final class sh extends s4 implements tc, fk.h {
          return this.v(var1);
       }
 
-      class_3965 var2 = bv.z(this, var1, this.Y());
+      class_3965 var2 = bv.z(this, var1, this.Y$asdouble());
       return var2 != null && var2.method_17780() == this.HL;
    }
 
    private boolean v(class_2338 var1) {
-      class_3965 var2 = bv.z(this, var1, this.Y());
+      class_3965 var2 = bv.z(this, var1, this.Y$asdouble());
       int var3 = this.HU.c(var1.method_10263(), var1.method_10260(), this.Hz);
       return var2 != null && var2.method_17780() == this.O(var3);
    }
@@ -3299,7 +3299,7 @@ public final class sh extends s4 implements tc, fk.h {
                long var9 = this.C(var7.method_10263(), var7.method_10260());
                if (var5.add(var9)) {
                   class_2338 var11 = this.P(var8, this.HU.l() ? var7.method_10263() : var7.method_10260(), var1);
-                  if (this.nc.contains(var11) || !this.X(var11) || !bv.P(var11)) {
+                  if (this.nc.contains(var11) || !this.X$asboolean(var11) || !bv.P(var11)) {
                      if (this.c(var11, var1)) {
                         if (!(var4.method_1025(class_243.method_24953(var11)) > var2 * var2) && this.v(var11)) {
                            return var11;
@@ -3318,7 +3318,7 @@ public final class sh extends s4 implements tc, fk.h {
       return null;
    }
 
-   private double Y() {
+   private double Y$asdouble() {
       return Math.min(this.it.getValue(), mc.field_1724.method_55754());
    }
 
@@ -3327,7 +3327,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private void K(class_2338 var1, boolean var2, String var3) {
-      int var4 = this.R();
+      int var4 = this.R$asint();
       class_2338 var5 = var1.method_10062();
       if (!this.V(var5)) {
          bv.i(this);
@@ -3346,7 +3346,7 @@ public final class sh extends s4 implements tc, fk.h {
             }
 
             if (++this.im > 200) {
-               class_3965 var6 = bv.L(var5, this.Y());
+               class_3965 var6 = bv.L(var5, this.Y$asdouble());
                q8.G(
                   this.getName(),
                   "Could not break {} ({}) in {} ticks; crosshair {}, distance {}, phase {}",
@@ -3374,7 +3374,7 @@ public final class sh extends s4 implements tc, fk.h {
             boolean var7 = bv.q(
                this,
                var5,
-               this.Y(),
+               this.Y$asdouble(),
                true,
                12.0F,
                var4x -> {
@@ -3390,12 +3390,12 @@ public final class sh extends s4 implements tc, fk.h {
                   }
 
                   if (var5x == var4 && this.wP.G("Auto") && this.Z == null && this.H7 == null) {
-                     this.p(var5);
+                     this.p$asvoid(var5);
                   }
 
                   return var5x;
                },
-               () -> !this.U() && !this.S(var5) && this.C(var5) && this.i(var5)
+               () -> !this.U$asboolean() && !this.S(var5) && this.C(var5) && this.i(var5)
             );
             this.m(!var7 ? "Waiting for a reachable face" : (var3 != null ? var3 : (var2 ? "Cutting a 3x3 face at " : "Mining ") + var5.method_23854()));
             if (!var7) {
@@ -3438,7 +3438,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       if (this.HP == -1000000000) {
-         if (bv.L(var1, this.Y()) == null) {
+         if (bv.L(var1, this.Y$asdouble()) == null) {
             return false;
          }
 
@@ -3454,21 +3454,21 @@ public final class sh extends s4 implements tc, fk.h {
 
    private boolean i(class_2338 var1) {
       if (this.HH != null && var1.equals(this.HH)) {
-         class_3965 var2 = bv.L(var1, this.Y());
+         class_3965 var2 = bv.L(var1, this.Y$asdouble());
          return var2 != null && var2.method_17780() == this.HL;
       } else {
          return true;
       }
    }
 
-   private int i() {
+   private int i$asint() {
       class_2680 var1 = class_2246.field_10340.method_9564();
-      int var2 = this.h(var1, this.R());
+      int var2 = this.h(var1, this.R$asint());
       return var2 >= 0 && mc.field_1724.method_31548().method_5438(var2).method_7951(var1) ? var2 : -1;
    }
 
    private int n(class_2680 var1, int var2) {
-      int var3 = this.i();
+      int var3 = this.i$asint();
       class_1661 var4 = mc.field_1724.method_31548();
       int var5 = var3 >= 0 ? var3 : (var2 >= 0 ? var2 : var4.method_67532());
       if (!this.wl.getValue()) {
@@ -3481,7 +3481,7 @@ public final class sh extends s4 implements tc, fk.h {
          var6.add(var4.method_5438(var7));
       }
 
-      int var9 = r(var6, var1, var2, var5, var3 < 0, this.n());
+      int var9 = r(var6, var1, var2, var5, var3 < 0, this.n$asint());
       int var8 = var4.method_67532();
       return var8 != var9 && var8 >= 0 && var8 < 9 && this.h((class_1799)var6.get(var8), (class_1799)var6.get(var9), var1, var8 == var2 && var3 >= 0)
          ? var8
@@ -3489,7 +3489,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean h(class_1799 var1, class_1799 var2, class_2680 var3, boolean var4) {
-      if (!var1.method_7960() && var1.method_7963() && !var4 && !var1.method_31573(class_3489.field_42611) && tn.p(var1) > this.n()) {
+      if (!var1.method_7960() && var1.method_7963() && !var4 && !var1.method_31573(class_3489.field_42611) && tn.p(var1) > this.n$asint()) {
          e9.r var5 = e9.s(var1, var3, true);
          e9.r var6 = e9.s(var2, var3, true);
          return var5.usable() && var5.harvest() == var6.harvest() && var5.speed() >= var6.speed();
@@ -3511,19 +3511,19 @@ public final class sh extends s4 implements tc, fk.h {
       return e9.J(var6, var3);
    }
 
-   private int n() {
+   private int n$asint() {
       return this.wM.getValue() ? this.wI.getValue().intValue() : 1;
    }
 
    private boolean v(int var1) {
-      return var1 != this.R() && var1 != this.i();
+      return var1 != this.R$asint() && var1 != this.i$asint();
    }
 
    private boolean D() {
-      return this.R() >= 0 && this.i() < 0;
+      return this.R$asint() >= 0 && this.i$asint() < 0;
    }
 
-   private boolean R() {
+   private boolean R$asboolean() {
       if (this.wP.G("3x3")) {
          return true;
       } else {
@@ -3541,8 +3541,8 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void p(class_2338 var1) {
-      class_3965 var2 = bv.L(var1, this.Y());
+   private void p$asvoid(class_2338 var1) {
+      class_3965 var2 = bv.L(var1, this.Y$asdouble());
       class_2350 var3 = var2 != null ? var2.method_17780() : class_2350.field_11036;
       this.H7 = var1;
       this.w5.clear();
@@ -3566,7 +3566,7 @@ public final class sh extends s4 implements tc, fk.h {
       q8.v(this.getName(), "Watching the first drill hit at {} on {} ({} blocks around it)", var1.method_23854(), var3, this.w5.size());
    }
 
-   private void s() {
+   private void s$asvoid() {
       if (this.H7 != null) {
          if (this.w5.isEmpty()) {
             this.H7 = null;
@@ -3651,8 +3651,8 @@ public final class sh extends s4 implements tc, fk.h {
          return false;
       }
 
-      if (this.D() && this.R() && !this.W(var1, var2.method_17780())) {
-         if (this.n(mc.field_1687.method_8320(var1), this.R()) != this.R()) {
+      if (this.D() && this.R$asboolean() && !this.W(var1, var2.method_17780())) {
+         if (this.n(mc.field_1687.method_8320(var1), this.R$asint()) != this.R$asint()) {
             return true;
          }
 
@@ -3687,9 +3687,9 @@ public final class sh extends s4 implements tc, fk.h {
          return false;
       }
 
-      double var2 = this.Y();
+      double var2 = this.Y$asdouble();
       class_243 var4 = mc.field_1724.method_33571();
-      int var5 = this.g();
+      int var5 = this.g$asint();
 
       for (class_2338 var7 : this.wT) {
          if (!mc.field_1687.method_8316(var7).method_15769()
@@ -3725,7 +3725,7 @@ public final class sh extends s4 implements tc, fk.h {
                   var2,
                   true,
                   true,
-                  () -> !mc.field_1687.method_8316(var9).method_15769() && !this.U(),
+                  () -> !mc.field_1687.method_8316(var9).method_15769() && !this.U$asboolean(),
                   () -> this.t(var9, var8, true),
                   var2x -> {
                      this.e(var9);
@@ -3788,7 +3788,7 @@ public final class sh extends s4 implements tc, fk.h {
       if (this.C != var4) {
          this.C = var4;
          int var5 = var3 && !(mc.field_1724.method_18798().method_37268() < 4.0E-4) ? 0 : 1;
-         int var6 = var5 != 0 && this.E() <= 1.5F && fk.c(this, var1, var2, this.Y(), false, true) != null ? 1 : 0;
+         int var6 = var5 != 0 && this.E() <= 1.5F && fk.c(this, var1, var2, this.Y$asdouble(), false, true) != null ? 1 : 0;
          this.nx = var6 != 0 ? this.nx + 1 : 0;
       }
 
@@ -3822,9 +3822,9 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private int g() {
+   private int g$asint() {
       class_1661 var1 = mc.field_1724.method_31548();
-      int var2 = this.R();
+      int var2 = this.R$asint();
 
       for (int var3 = 0; var3 < 9; var3++) {
          if (var3 != var2) {
@@ -3868,7 +3868,7 @@ public final class sh extends s4 implements tc, fk.h {
       double var4 = 36.0;
       double var6 = mc.field_1724.method_23317();
       double var8 = mc.field_1724.method_23321();
-      int var10 = !this.H1 && this.R() >= 0 ? 1 : 0;
+      int var10 = !this.H1 && this.R$asint() >= 0 ? 1 : 0;
 
       for (class_2338 var12 : this.j) {
          double var13 = var12.method_10263() + 0.5 - var6;
@@ -3908,20 +3908,20 @@ public final class sh extends s4 implements tc, fk.h {
       if (!this.b(var1, var2)) {
          this.j(var1, "no way to walk within reach");
          this.N(var1, var2, "no way to walk within reach");
-         this.G();
+         this.G$asvoid();
       } else {
-         int var3 = !this.H1 && this.R() >= 0 && !this.R(var1) ? 1 : 0;
+         int var3 = !this.H1 && this.R$asint() >= 0 && !this.R(var1) ? 1 : 0;
          class_2338 var4 = var3 != 0
             ? this.P(this.HU.c(var1.method_10263(), var1.method_10260(), this.Hz), this.HU.l() ? var1.method_10263() : var1.method_10260(), var2)
             : var1;
          if (!var4.equals(this.iZ) || mc.field_1724.field_6012 - this.X > 40 || this.D.isEmpty() && this.iu == 0) {
             this.iZ = var4;
             this.X = mc.field_1724.field_6012;
-            List var5 = this.C(var2.bottom(), var3 != 0 ? this.X(var4) : this.r(var4, var2));
+            List var5 = this.C(var2.bottom(), var3 != 0 ? this.X$asbg_i(var4) : this.r(var4, var2));
             if ((var5 == null || var5.isEmpty()) && var1.equals(this.ny)) {
                this.n.add(var1.method_10062());
                this.ny = null;
-               this.G();
+               this.G$asvoid();
                return;
             }
 
@@ -3933,10 +3933,10 @@ public final class sh extends s4 implements tc, fk.h {
                   );
                } else {
                   if (var5 != null
-                     && this.v(mc.field_1724.method_33571(), var1, this.Y()) instanceof class_2338 var6
+                     && this.v(mc.field_1724.method_33571(), var1, this.Y$asdouble()) instanceof class_2338 var6
                      && this.c(var6, var2)
-                     && this.W(var6, bv.z(this, var6, this.Y()))) {
-                     this.G();
+                     && this.W(var6, bv.z(this, var6, this.Y$asdouble()))) {
+                     this.G$asvoid();
                      this.c(var6);
                      this.iK = false;
                      this.b(var6, false);
@@ -3951,14 +3951,14 @@ public final class sh extends s4 implements tc, fk.h {
                      ? "no way to walk within reach"
                      : (this.w_.contains(var1) ? "the drill would cut outside the area" : "not visible from any standing spot nearby");
                   this.j(var1, var8);
-                  if (this.O() >= 2) {
+                  if (this.O$asint() >= 2) {
                      this.N(var1, var2, var8);
                   }
 
                   this.wK++;
                }
 
-               this.G();
+               this.G$asvoid();
                return;
             }
 
@@ -4041,7 +4041,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private bg.i r(class_2338 var1, fx.i var2) {
-      double var3 = this.Y() - 0.4;
+      double var3 = this.Y$asdouble() - 0.4;
       class_243 var5 = class_243.method_24953(var1);
       double var6 = var2.bottom() + mc.field_1724.method_5751();
       return (var6x, var7) -> {
@@ -4054,15 +4054,15 @@ public final class sh extends s4 implements tc, fk.h {
       };
    }
 
-   private bg.i X(class_2338 var1) {
+   private bg.i X$asbg_i(class_2338 var1) {
       int var2 = this.HU.c(var1.method_10263(), var1.method_10260(), this.Hz);
       int var3 = this.HU.l(var2, this.Hz);
       int var4 = this.HU.b(var2, this.Hz);
       int var5 = this.HU.l() ? var1.method_10263() : var1.method_10260();
-      int var6 = Math.max(1, (int)Math.floor(this.Y() - 0.5));
+      int var6 = Math.max(1, (int)Math.floor(this.Y$asdouble() - 0.5));
       class_2350 var7 = this.O(var2);
       double var8 = var1.method_10264() - 1 + mc.field_1724.method_5751();
-      double var10 = this.Y() - 0.4;
+      double var10 = this.Y$asdouble() - 0.4;
       class_243 var12 = class_243.method_24953(var1);
       return (var12x, var13) -> {
          int var14 = this.HU.l() ? var13 : var12x;
@@ -4090,9 +4090,9 @@ public final class sh extends s4 implements tc, fk.h {
       };
    }
 
-   private boolean q() {
+   private boolean q$asboolean() {
       fx.o var1 = this.HU.X();
-      class_2338 var2 = this.X();
+      class_2338 var2 = this.X$asclass_2338();
       byte var3 = 3;
       int var4 = var2.method_10263() >> 4;
       int var5 = var2.method_10260() >> 4;
@@ -4114,7 +4114,7 @@ public final class sh extends s4 implements tc, fk.h {
 
    private List<bg.o> C(int var1, bg.i var2) {
       fx.o var3 = this.HU.X();
-      class_2338 var4 = this.X();
+      class_2338 var4 = this.X$asclass_2338();
       bg.t var5 = new bg.t(
          Math.min(var3.minX(), var4.method_10263()) - 2,
          Math.min(var3.minZ(), var4.method_10260()) - 2,
@@ -4195,7 +4195,7 @@ public final class sh extends s4 implements tc, fk.h {
       return a(mc.field_1724.method_23318());
    }
 
-   private class_2338 X() {
+   private class_2338 X$asclass_2338() {
       return new class_2338(mc.field_1724.method_31477(), this.v(), mc.field_1724.method_31479());
    }
 
@@ -4220,12 +4220,12 @@ public final class sh extends s4 implements tc, fk.h {
       }
 
       class_2338 var5 = var4.method_10074();
-      return this.t(var4) && this.t(var4.method_10084()) && (this.x(var5) || this.Z(var5) && this.g() >= 0);
+      return this.t(var4) && this.t(var4.method_10084()) && (this.x(var5) || this.Z(var5) && this.g$asint() >= 0);
    }
 
    private void I(fx.i var1) {
       if (this.iu >= this.D.size()) {
-         this.G();
+         this.G$asvoid();
       } else {
          class_243 var2 = mc.field_1724.method_73189();
          int var3 = this.U(var2, var1.bottom());
@@ -4242,7 +4242,7 @@ public final class sh extends s4 implements tc, fk.h {
          if (var2.method_1025(var6) < (var7 != 0 ? var8 * var8 : (var4 != 0 ? 0.49 : 0.12))) {
             this.iu++;
             if (this.iu >= this.D.size()) {
-               this.G();
+               this.G$asvoid();
                this.m("Arrived; looking for the next block");
                return;
             }
@@ -4256,7 +4256,7 @@ public final class sh extends s4 implements tc, fk.h {
          if (var10.equals(this.HK) && mc.field_1724.field_6012 < this.nZ) {
             this.m("Waiting for the placed block to land");
          } else if (!this.x(var10)) {
-            if (!this.p(var10)) {
+            if (!this.p$asboolean(var10)) {
                this.x.add(var10.method_10062());
                this.s("could not bridge the gap at " + var10.method_23854());
             }
@@ -4348,8 +4348,8 @@ public final class sh extends s4 implements tc, fk.h {
       this.X = -1000000000;
    }
 
-   private boolean p(class_2338 var1) {
-      int var2 = this.g();
+   private boolean p$asboolean(class_2338 var1) {
+      int var2 = this.g$asint();
       if (var2 >= 0 && this.U.getValue()) {
          this.i4 = true;
          if (this.U("bridge a gap")) {
@@ -4366,7 +4366,7 @@ public final class sh extends s4 implements tc, fk.h {
                this.m("Steadying before the next block");
                return true;
             } else {
-               boolean var5 = fk.m(this, var4, var3, this.Y(), true, true, () -> fk.v(var4) && !this.U(), () -> this.t(var4, var3, true), var2x -> {
+               boolean var5 = fk.m(this, var4, var3, this.Y$asdouble(), true, true, () -> fk.v(var4) && !this.U$asboolean(), () -> this.t(var4, var3, true), var2x -> {
                   this.e(var4);
                   q8.v(this.getName(), "Bridge block at {} {}", var4.method_23854(), var2x ? "placed" : "rejected");
                });
@@ -4380,7 +4380,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private void X(fx.i var1) {
-      if (!this.H1 && this.R() >= 0) {
+      if (!this.H1 && this.R$asint() >= 0) {
          this.H1 = true;
          if (this.iw.getValue()) {
             q8.G(this.getName(), "Layer {}: drill faces done, sweeping leftovers", this.Hz + 1);
@@ -4399,7 +4399,7 @@ public final class sh extends s4 implements tc, fk.h {
 
       q8.G(this.getName(), "Layer {} of {} done; {} blocks left (held back fluid, unreachable, set aside or not swept)", this.Hz + 1, this.HU.r(), var2);
       this.Hz++;
-      this.H1 = (this.R() < 0);
+      this.H1 = (this.R$asint() < 0);
       this.in = false;
       this.nO = -1;
       this.wV = null;
@@ -4407,7 +4407,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.wT.clear();
       this.ie = -1000000000;
       this.Y = this.iZ = null;
-      this.G();
+      this.G$asvoid();
       if (this.Hz >= this.HU.r()) {
          this.Hz = this.HU.r() - 1;
          if (this.n7.getValue()) {
@@ -4415,27 +4415,27 @@ public final class sh extends s4 implements tc, fk.h {
             this.m("Picking up drops");
             q8.G(this.getName(), "Picking up drops in the area");
          } else {
-            this.N();
+            this.N$asvoid();
          }
       } else {
          this.m("Moving down to layer " + (this.Hz + 1));
       }
    }
 
-   private void N() {
+   private void N$asvoid() {
       if (this.nT) {
          this.HB = null;
          this.HU = this.HZ;
          this.I = 0;
          this.wR = this.ik;
-      } else if (this.HB == null && this.F()) {
+      } else if (this.HB == null && this.F$asboolean()) {
          return;
       }
 
       fx.o var1 = this.HU.X();
       int var2 = 0;
       if (this.HB != null) {
-         var2 = this.q();
+         var2 = this.q$asint();
       } else {
          for (int var3 = var1.minY(); var3 <= this.HU.V(this.I).top(); var3++) {
             for (int var4 = var1.minX(); var4 <= var1.maxX(); var4++) {
@@ -4567,7 +4567,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean F() {
+   private boolean F$asboolean() {
       fx.o var1 = this.HU.X();
       if (var1.volume() > 2000000L) {
          return false;
@@ -4602,7 +4602,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.nT = true;
          this.HB = var2;
          this.nI = "the area's leftovers";
-         class_2338 var12 = this.X();
+         class_2338 var12 = this.X$asclass_2338();
          int[] var13 = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
          int[] var14 = new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
 
@@ -4623,7 +4623,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.ie = -1000000000;
          this.Y = this.iZ = null;
          this.iW = null;
-         this.G();
+         this.G$asvoid();
          this.Hr = false;
          this.a = this.w2 = 0;
          this.i3.clear();
@@ -4636,7 +4636,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.H4 = -1000000000;
          this.iG = 0;
          this.i.clear();
-         this.HS = this.q();
+         this.HS = this.q$asint();
          this.wd = mc.field_1724.field_6012;
          this.m("Going back for " + var2.size() + " blocks");
          return true;
@@ -4645,7 +4645,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private String S() {
+   private String S$asString() {
       return this.wY.getValue().trim() + "|" + this.Hw.getValue().trim() + "|" + this.wy.getValue().intValue();
    }
 
@@ -4733,7 +4733,7 @@ public final class sh extends s4 implements tc, fk.h {
                List var8 = this.C(var2, (var1x, var2x) -> var1x == var7.method_10263() && var2x == var7.method_10260());
                if (var8 == null || var8.isEmpty()) {
                   this.i3.add(var6.method_5628());
-                  this.G();
+                  this.G$asvoid();
                   return;
                }
 
@@ -4750,7 +4750,7 @@ public final class sh extends s4 implements tc, fk.h {
             q8.G(this.getName(), "Left {} drops after {} ticks of picking up", var4.size(), 1200);
          }
 
-         this.N();
+         this.N$asvoid();
       }
    }
 
@@ -4763,8 +4763,8 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private void u(fx.i var1) {
-      if (!this.O() || this.Hg || !this.wC.stream().anyMatch(var0 -> var0.kind() == wy.f.Z) || !this.q(var1)) {
-         class_2338 var2 = this.X();
+      if (!this.O$asboolean() || this.Hg || !this.wC.stream().anyMatch(var0 -> var0.kind() == wy.f.Z) || !this.q(var1)) {
+         class_2338 var2 = this.X$asclass_2338();
          class_2338 var3 = var2.method_10074();
          if (this.wV == null) {
             class_2338 var4 = this.P(this.Hz);
@@ -4790,7 +4790,7 @@ public final class sh extends s4 implements tc, fk.h {
          }
 
          if (var2.method_10263() == this.wV.method_10263() && var2.method_10260() == this.wV.method_10260()) {
-            this.G();
+            this.G$asvoid();
             if (!this.j(var3, var1)) {
                this.wV = null;
                this.m("Looking for a safe place to dig down");
@@ -4810,7 +4810,7 @@ public final class sh extends s4 implements tc, fk.h {
             }
          } else if (this.D.isEmpty()) {
             this.wV = null;
-            this.G();
+            this.G$asvoid();
          } else {
             this.T(var2.method_10264());
          }
@@ -4823,8 +4823,8 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean j(class_2338 var1, fx.i var2) {
-      if (this.HU.X().contains(var1.method_10263(), var1.method_10264(), var1.method_10260()) && mc.field_1687.method_22340(var1) && !this.X(var1)) {
-         if (this.D() && this.R() && bv.P(var1) && !this.W(var1, class_2350.field_11036)) {
+      if (this.HU.X().contains(var1.method_10263(), var1.method_10264(), var1.method_10260()) && mc.field_1687.method_22340(var1) && !this.X$asboolean(var1)) {
+         if (this.D() && this.R$asboolean() && bv.P(var1) && !this.W(var1, class_2350.field_11036)) {
             return false;
          }
 
@@ -4869,10 +4869,10 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private void N(fx.i var1) {
-      class_2338 var2 = this.X();
+      class_2338 var2 = this.X$asclass_2338();
       if (!this.U.getValue()) {
          this.Q("you are below layer " + (this.Hz + 1) + "; turn on Place Blocks to pillar up, or climb back up");
-      } else if (this.g() < 0) {
+      } else if (this.g$asint() < 0) {
          this.Q("you are below layer " + (this.Hz + 1) + " and there is no solid block in your hotbar to pillar up with");
       } else {
          class_2338 var3 = var2.method_10086(2);
@@ -4884,7 +4884,7 @@ public final class sh extends s4 implements tc, fk.h {
             } else {
                bv.i(this);
                if (!this.U("pillar up")) {
-                  if (!this.h(this.g())) {
+                  if (!this.h(this.g$asint())) {
                      this.m("Taking out a block to pillar up");
                   } else if (mc.field_1724.method_36455() < 84.0F || this.E() > 1.5F) {
                      this.z();
@@ -4914,10 +4914,10 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void y() {
+   private void y$asvoid() {
       this.z();
       this.i4 = false;
-      int var1 = this.g();
+      int var1 = this.g$asint();
       if (!this.B
          && var1 >= 0
          && !mc.field_1724.method_24828()
@@ -4930,7 +4930,7 @@ public final class sh extends s4 implements tc, fk.h {
             this,
             var3,
             var2,
-            this.Y(),
+            this.Y$asdouble(),
             true,
             true,
             () -> fk.v(var3) && mc.field_1724.method_23318() >= var3.method_10264() + 1,
@@ -4986,9 +4986,9 @@ public final class sh extends s4 implements tc, fk.h {
 
    @Override
    public boolean aimsAtOpenFaces(class_2338 var1) {
-      if (this.O()) {
+      if (this.O$asboolean()) {
          return true;
-      } else if (this.HU != null && this.Hz < this.HU.r() && !this.H1 && this.R() >= 0 && !this.R(var1)) {
+      } else if (this.HU != null && this.Hz < this.HU.r() && !this.H1 && this.R$asint() >= 0 && !this.R(var1)) {
          int var2 = this.HU.c(var1.method_10263(), var1.method_10260(), this.Hz);
          return !var1.equals(this.P(var2, this.HU.l() ? var1.method_10263() : var1.method_10260(), this.HU.V(this.Hz)));
       } else {
@@ -5017,8 +5017,8 @@ public final class sh extends s4 implements tc, fk.h {
          return var2 == this.HL;
       }
 
-      if (this.HU != null && this.D() && this.R()) {
-         if (this.n(mc.field_1687.method_8320(var1), this.R()) == this.R() && !this.W(var1, var2)) {
+      if (this.HU != null && this.D() && this.R$asboolean()) {
+         if (this.n(mc.field_1687.method_8320(var1), this.R$asint()) == this.R$asint() && !this.W(var1, var2)) {
             this.w_.add(var1.method_10062());
             return false;
          } else {
@@ -5030,7 +5030,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private boolean V(class_2338 var1) {
-      double var2 = this.Y();
+      double var2 = this.Y$asdouble();
       return mc.field_1724.method_33571().method_1025(class_243.method_24953(var1)) <= var2 * var2;
    }
 
@@ -5067,7 +5067,7 @@ public final class sh extends s4 implements tc, fk.h {
             }
 
             float[] var3 = t9.X(mc.field_1724.method_33571(), var1);
-            class_3965 var4 = this.Y == null ? null : bv.L(this.Y, this.Y());
+            class_3965 var4 = this.Y == null ? null : bv.L(this.Y, this.Y$asdouble());
             int var5 = var4 == null || this.HH != null && this.Y.equals(this.HH) && var4.method_17780() != this.HL ? 0 : 1;
             float[] var6 = this.iN.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], (boolean)var5);
             t9.O(this, t9.v.e, var6[0], var6[1], 1.0);
@@ -5083,7 +5083,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   public static class_10185 k() {
+   public static class_10185 k$asclass_10185() {
       if (ih != null && ih.isEnabled()) {
          sh var0 = ih;
          class_310 var1 = class_310.method_1551();
@@ -5172,16 +5172,16 @@ public final class sh extends s4 implements tc, fk.h {
                q8.O(this.getName(), "Area overlay failed", var8);
             }
          } else {
-            this.F();
+            this.F$asvoid();
          }
       }
    }
 
-   private void F() {
+   private void F$asvoid() {
       if (this.Hx) {
-         this.X();
+         this.X$asvoid();
       } else if (System.currentTimeMillis() <= this.wk) {
-         fx.o var1 = this.s();
+         fx.o var1 = this.s$asfx_o();
          if (var1 != null) {
             try {
                int var2 = ez.V(0.25);
@@ -5208,7 +5208,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void X() {
+   private void X$asvoid() {
       try {
          int var1 = ez.V(0.25);
          int[] var2 = fx.C(this.wY.getValue());
@@ -5245,10 +5245,10 @@ public final class sh extends s4 implements tc, fk.h {
 
    private int C() {
       if (this.HB != null) {
-         return this.q();
+         return this.q$asint();
       }
 
-      fx.o var1 = this.HU == null ? this.s() : this.HU.X();
+      fx.o var1 = this.HU == null ? this.s$asfx_o() : this.HU.X();
       if (var1 != null && var1.volume() <= 200000L) {
          int var2 = 0;
          class_2339 var3 = new class_2339();
@@ -5270,17 +5270,17 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private String U() {
+   private String U$asString() {
       StringBuilder var1 = new StringBuilder("Layer ").append(Math.min(this.Hz + 1, this.HU.r())).append(" of ").append(this.HU.r());
       if (this.wR > 0 && this.HS >= 0) {
-         var1.append(", ").append(this.l()).append("% done");
+         var1.append(", ").append(this.l$asint()).append("% done");
       }
 
       var1.append(", ").append(w(System.currentTimeMillis() - this.w));
       return var1.toString();
    }
 
-   private int l() {
+   private int l$asint() {
       return this.wR > 0 && this.HS >= 0 ? Math.clamp(Math.round(100.0 * (this.wR - this.HS) / this.wR), 0, 100) : 0;
    }
 
@@ -5299,7 +5299,7 @@ public final class sh extends s4 implements tc, fk.h {
          String var7 = this.getStatus();
          return new tc.g(
             "Layer " + Math.min(this.Hz + 1, this.HU.r()) + " of " + this.HU.r(),
-            var6 != 0 ? this.l() + "%" : "",
+            var6 != 0 ? this.l$asint() + "%" : "",
             var7 != null && !var7.isBlank() ? var7 : "Starting",
             w(System.currentTimeMillis() - this.w),
             var6 != 0 ? Math.clamp((double)(this.wR - this.HS) / this.wR, 0.0, 1.0) : -1.0
@@ -5310,9 +5310,9 @@ public final class sh extends s4 implements tc, fk.h {
          return null;
       }
 
-      fx.o var1 = this.s();
+      fx.o var1 = this.s$asfx_o();
       int var2 = (this.iy[0] ? 1 : 0) + (this.iy[1] ? 1 : 0);
-      FreecamModule var3 = this.y();
+      FreecamModule var3 = this.y$asFreecamModule();
       double var4 = var3 == null ? 0.0 : var3.R();
       return new tc.g(
          var1 == null ? "Choose the area" : var1.describe(),
@@ -5327,15 +5327,15 @@ public final class sh extends s4 implements tc, fk.h {
       return this.HU;
    }
 
-   public int y() {
+   public int y$asint() {
       return this.Hz;
    }
 
-   public String w() {
+   public String w$asString() {
       return this.nD.name();
    }
 
-   private enum e {
+   private enum Type_e {
       R,
       M,
       w;

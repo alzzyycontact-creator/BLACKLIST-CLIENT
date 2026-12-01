@@ -44,7 +44,7 @@ public final class cw implements AutoCloseable {
 
             for (Entry var3 : this.p.entrySet()) {
                if (!B((class_1921)var3.getKey())) {
-                  tq.l var4 = this.u.a((tq.t)var3.getValue());
+                  tq.Type_l var4 = this.u.a((tq.t)var3.getValue());
                   if (var4 != null) {
                      jv var5 = var1.apply(jv.prepare((class_1921)var3.getKey()));
                      if (!jg.g(var5, var4) && !lj.s(var5, var4)) {
@@ -58,7 +58,7 @@ public final class cw implements AutoCloseable {
 
             for (Entry var10 : this.p.entrySet()) {
                if (B((class_1921)var10.getKey())) {
-                  tq.l var11 = this.u.a((tq.t)var10.getValue());
+                  tq.Type_l var11 = this.u.a((tq.t)var10.getValue());
                   if (var11 != null) {
                      jv var12 = var1.apply(jv.prepare((class_1921)var10.getKey()));
                      if (!jg.g(var12, var11) && !lj.s(var12, var11)) {

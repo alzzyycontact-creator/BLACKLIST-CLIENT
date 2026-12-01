@@ -20,7 +20,7 @@ public final class u5 {
    static final float x = 1.4F;
    static final float E = 0.35F;
    static final float D = 0.3F;
-   private final u5.p O;
+   private final u5.Type_p O;
    private final com.blacklistclient.module.lq h = new com.blacklistclient.module.lq(com.blacklistclient.module.lq.u);
    private final com.blacklistclient.module.ld t = new com.blacklistclient.module.ld();
    private final SplittableRandom B = new SplittableRandom();
@@ -52,10 +52,10 @@ public final class u5 {
    private int Z = Integer.MIN_VALUE;
 
    public u5() {
-      this(u5.p.STEADY);
+      this(u5.Type_p.STEADY);
    }
 
-   public u5(u5.p var1) {
+   public u5(u5.Type_p var1) {
       this.O = var1;
       this.k();
    }
@@ -170,7 +170,7 @@ public final class u5 {
             var28 = class_3532.method_15393(var3 - var1);
             var30 = var4 - var2;
             var32 = (float)Math.hypot(var28, var30);
-            if (this.O == u5.p.QUICK && var32 > 1.5F && !this.L) {
+            if (this.O == u5.Type_p.QUICK && var32 > 1.5F && !this.L) {
                this.X *= 0.35F;
                this.V = this.B.nextInt(2);
                this.l = var32;
@@ -209,7 +209,7 @@ public final class u5 {
       int var7 = var6 > 0.0F && var6 > Math.abs(var5) * 0.5F ? 1 : 0;
       this.s = (0.88F + (float)this.B.nextDouble() * 0.24F) * (var7 != 0 ? 0.92F : 1.0F);
       this.N = (float)(this.B.nextDouble() * 2.0 - 1.0) * 0.16F;
-      if (this.O == u5.p.QUICK && this.l > 2.0F && !this.L) {
+      if (this.O == u5.Type_p.QUICK && this.l > 2.0F && !this.L) {
          double var14 = this.B.nextDouble() < 0.85 ? -(0.02 + this.B.nextDouble() * 0.1) * (var7 != 0 ? 1.3 : 1.0) : this.B.nextDouble() * 0.03;
          var14 = class_3532.method_15350(var14 * this.l, -6.0, 1.2F);
          double var10 = (this.B.nextDouble() * 2.0 - 1.0) * Math.abs(var14) / 2.25;
@@ -313,8 +313,8 @@ public final class u5 {
       return new class_243(var2.method_10148() * 1.5 + var3.method_10148() * var4, 0.0, var2.method_10165() * 1.5 + var3.method_10165() * var4);
    }
 
-   public record p(float speed, float acceleration, float braking, float share, boolean glide) {
-      public static final u5.p STEADY = new u5.p(12.0F, 3.0F, 3.0F, 0.32F, false);
-      public static final u5.p QUICK = new u5.p(18.0F, 4.5F, 4.0F, 0.45F, true);
+   public record Type_p(float speed, float acceleration, float braking, float share, boolean glide) {
+      public static final u5.Type_p STEADY = new u5.Type_p(12.0F, 3.0F, 3.0F, 0.32F, false);
+      public static final u5.Type_p QUICK = new u5.Type_p(18.0F, 4.5F, 4.0F, 0.45F, true);
    }
 }

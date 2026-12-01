@@ -206,7 +206,7 @@ public final class g0 {
       return Math.atan2(var0.x, var0.z);
    }
 
-   public g0.k Q(int var1, double var2) {
+   public g0.Type_k Q(int var1, double var2) {
       Vector3f var4 = new Vector3f();
       double var5 = 1.0 - u8.S((var2 - 3.45 - 0.45 * this.N[var1]) / 0.6);
       if (var2 < 1.32) {
@@ -219,7 +219,7 @@ public final class g0 {
          double var60 = f(var4) + (this.m[var1] - 0.5) * 0.7;
          double var61 = h(var4) + (this.N[var1] - 0.5) * 0.6;
          double var62 = this.d[var1] * var59;
-         return new g0.k(
+         return new g0.Type_k(
             var9.method_1031(var4.x * var62 * 0.35, var4.y * var62 * 0.35, var4.z * var62 * 0.35), var60, var61, (this.m[var1] - 0.5) * 0.4, var62, 1.0, false
          );
       } else {
@@ -289,7 +289,7 @@ public final class g0 {
             var44 = var44.method_1031(0.0, (com.blacklistclient.e.k(var28, var55, var57) - var32) * var47, 0.0);
          }
 
-         return new g0.k(var44, var65, var51, var53, var28, var5, var47 >= 1.0);
+         return new g0.Type_k(var44, var65, var51, var53, var28, var5, var47 >= 1.0);
       }
    }
 
@@ -369,7 +369,7 @@ public final class g0 {
       var1.blend(var8 ? ti.Blend.l : ti.Blend.G);
 
       for (int var42 = 0; var42 < 102; var42++) {
-         g0.k var29 = this.Q(var42, var2);
+         g0.Type_k var29 = this.Q(var42, var2);
          if (var29 != null && !(var29.alpha() <= 0.001) && !(var29.size() <= 0.001)) {
             double var45 = var29.alpha() * (var8 ? 0.3 * var6 : 0.82);
             var1.X(
@@ -388,7 +388,7 @@ public final class g0 {
       var1.blend(ti.Blend.l);
       if (var26 > 0.3) {
          for (byte var43 = 0; var43 < 102; var43 += 3) {
-            g0.k var44 = this.Q(var43, var2);
+            g0.Type_k var44 = this.Q(var43, var2);
             if (var44 != null && var44.rest()) {
                double var46 = Math.pow(Math.max(0.0, Math.sin(var2 * 4.5 + var43 * 1.7)), 12.0) * var44.alpha() * var6;
                if (var46 > 0.02) {
@@ -442,6 +442,6 @@ public final class g0 {
       }
    }
 
-   public record k(class_243 position, double yaw, double pitch, double roll, double size, double alpha, boolean rest) {
+   public record Type_k(class_243 position, double yaw, double pitch, double roll, double size, double alpha, boolean rest) {
    }
 }

@@ -26,9 +26,9 @@ public final class t8 extends t1 {
    private final AutoSellModule w;
    private final boolean D;
    private final LinkedHashSet<String> Y;
-   private final List<t8.w> e = new ArrayList<>();
+   private final List<t8.Type_w> e = new ArrayList<>();
    private final List<lc> l = new ArrayList<>();
-   private List<t8.w> O = List.of();
+   private List<t8.Type_w> O = List.of();
    private lo f;
    private ls X;
    private ls r;
@@ -66,17 +66,17 @@ public final class t8 extends t1 {
          if (!var6.method_7960()) {
             String var7 = class_7923.field_41178.method_10221(var5).toString();
             String var8 = var6.method_7964().getString();
-            this.e.add(new t8.w(var7, var8, var6, (var8 + " " + var7).toLowerCase(Locale.ROOT).replace('_', ' ')));
+            this.e.add(new t8.Type_w(var7, var8, var6, (var8 + " " + var7).toLowerCase(Locale.ROOT).replace('_', ' ')));
          }
       }
 
       for (String var10 : this.Y) {
          if (this.e.stream().noneMatch(var1x -> var1x.id.equals(var10))) {
-            this.e.add(new t8.w(var10, var10 + " (unavailable)", class_1799.field_8037, var10.replace('_', ' ')));
+            this.e.add(new t8.Type_w(var10, var10 + " (unavailable)", class_1799.field_8037, var10.replace('_', ' ')));
          }
       }
 
-      this.e.sort(Comparator.comparing(t8.w::name, String.CASE_INSENSITIVE_ORDER).thenComparing(t8.w::id));
+      this.e.sort(Comparator.comparing(t8.Type_w::name, String.CASE_INSENSITIVE_ORDER).thenComparing(t8.Type_w::id));
       this.G();
       this.A.a(1.0, 200);
       q8.v("AutoSell", "Opened {} item picker; draft size={}", var3 ? "excluded" : "selected", this.Y.size());
@@ -334,11 +334,14 @@ public final class t8 extends t1 {
       this.field_22787.method_1507(this.u);
    }
 
+   private record Type_w(String id, String name, class_1799 icon, String search) {
+   }
+
    private final class s extends lc {
-      private final t8.w L;
+      private final t8.Type_w L;
       private final qb b = new qb(0.0);
 
-      s(t8.w var2) {
+      s(t8.Type_w var2) {
          this.L = var2;
       }
 
@@ -411,8 +414,5 @@ public final class t8 extends t1 {
             return false;
          }
       }
-   }
-
-   private record w(String id, String name, class_1799 icon, String search) {
    }
 }

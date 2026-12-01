@@ -52,7 +52,7 @@ public record jv(RenderPipeline pipeline, class_12246 outputTarget, GpuBufferSli
       }
    }
 
-   public void drawFromBuffer(tq.l var1) {
+   public void drawFromBuffer(tq.Type_l var1) {
       class_276 var2 = this.outputTarget.method_75921();
       GpuTextureView var3 = RenderSystem.outputColorTextureOverride != null ? RenderSystem.outputColorTextureOverride : var2.method_71639();
       GpuTextureView var4 = !var2.field_1478

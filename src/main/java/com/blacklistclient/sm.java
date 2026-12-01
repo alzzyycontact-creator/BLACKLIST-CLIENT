@@ -95,7 +95,7 @@ public final class sm {
 
    private static void C(WorldRenderContext var0) {
       a = false;
-      if (!n && !wi.E()) {
+      if (!n && !wi.E$asboolean()) {
          a = y(var0, sm.y.u);
       }
    }
@@ -107,7 +107,7 @@ public final class sm {
          String var2 = var1 == sm.y.L
             ? "before translucent terrain, then translucent surfaces by their own depth"
             : "once from the final depth ("
-               + (wi.E() ? "Stream Proof Hide Everything" : (n ? "opaque depth copy failed" : "no draw before translucent terrain"))
+               + (wi.E$asboolean() ? "Stream Proof Hide Everything" : (n ? "opaque depth copy failed" : "no draw before translucent terrain"))
                + ")";
          if (!var2.equals(S)) {
             S = var2;
@@ -350,13 +350,13 @@ public final class sm {
    }
 
    private static Integer z() {
-      CustomSkyModule var0 = CustomSkyModule.M();
-      if (CustomSkyModule.h()) {
+      CustomSkyModule var0 = CustomSkyModule.M$asCustomSkyModule();
+      if (CustomSkyModule.h$asboolean()) {
          return var0.z() ? var0.Y().horizon() : null;
       }
 
       SkyShaderModule var1 = SkyShaderModule.y();
-      return var1 != null && var1.g() ? var1.u() : null;
+      return var1 != null && var1.g$asboolean() ? var1.u() : null;
    }
 
    static float L(float var0, float var1, float var2) {

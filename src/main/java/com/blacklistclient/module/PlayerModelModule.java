@@ -63,7 +63,7 @@ public final class PlayerModelModule extends Module {
       });
    }
 
-   public static PlayerModelModule h() {
+   public static PlayerModelModule h$asPlayerModelModule() {
       return c;
    }
 
@@ -79,12 +79,12 @@ public final class PlayerModelModule extends Module {
       return "Banana".equals(this.n.getValue());
    }
 
-   public boolean X() {
+   public boolean X$asboolean() {
       return !this.isEnabled() ? false : this.isRuntimeActive() && this.t != t_.g && (this.q() ? yr.m() && this.u != null : j_.x());
    }
 
    public boolean g(class_10017 var1) {
-      return !this.isEnabled() ? false : this.X() && this.Y == var1;
+      return !this.isEnabled() ? false : this.X$asboolean() && this.Y == var1;
    }
 
    public void S(class_10042 var1) {
@@ -98,14 +98,14 @@ public final class PlayerModelModule extends Module {
       this.B();
 
       try {
-         this.h();
+         this.h$asvoid();
       } catch (Exception var2) {
          q8.u("PlayerModel", "Mesh stage failed; retaining native body", var2);
          this.setEnabled(false);
       }
    }
 
-   private void h() {
+   private void h$asvoid() {
       if (this.q()) {
          yr.g();
          if (this.u == null || this.u.R() != yr.Y()) {
@@ -135,7 +135,7 @@ public final class PlayerModelModule extends Module {
       this.z = this.i = 0L;
    }
 
-   public void X() {
+   public void X$asvoid() {
       this.B();
       this.t = t_.g;
    }
@@ -145,10 +145,10 @@ public final class PlayerModelModule extends Module {
          this.v = false;
          if (this.isRuntimeActive() && this.isInGame() && this.t != t_.g) {
             if (this.q() ? !yr.m() || this.u == null || this.u.R() != yr.Y() : !j_.x() || this.g == null || this.g.a() != j_.S()) {
-               this.h();
+               this.h$asvoid();
             }
 
-            if (this.X() && this.isInGame()) {
+            if (this.X$asboolean() && this.isInGame()) {
                class_746 var3 = mc.field_1724;
                if (this.M != var3 || this.k != mc.field_1687) {
                   class_10042 var4 = this.Y;
@@ -225,7 +225,7 @@ public final class PlayerModelModule extends Module {
 
    public void J(class_4587 var1, cw var2) {
       if (this.isEnabled()) {
-         if (this.v && this.X() && this.M == mc.field_1724 && this.k == mc.field_1687) {
+         if (this.v && this.X$asboolean() && this.M == mc.field_1724 && this.k == mc.field_1687) {
             long var3 = System.nanoTime();
 
             try {

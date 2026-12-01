@@ -33,7 +33,7 @@ public class q10f2b460e30886ad {
 
    @Inject(method = {"method_2896", "method_2919", "method_2905", "method_2917"}, at = @At("HEAD"), cancellable = true)
    private void P(CallbackInfoReturnable<class_1269> var1) {
-      if (AuraModule.d() || !cr.l()) {
+      if (AuraModule.d$asboolean() || !cr.l()) {
          var1.setReturnValue(class_1269.field_5811);
       }
    }

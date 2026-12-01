@@ -116,7 +116,7 @@ public final class sb extends s4 implements tc {
       new com.blacklistclient.module.li("Trip Budget", "Most money it spends on one trip", "$2M", wh.x.toArray(String[]::new))
    );
    private final gi aJ = new gi(this.getName());
-   private final com.blacklistclient.w au = new com.blacklistclient.w(this).n(true);
+   private final w au = new w(this).n(true);
    private final gj jc = new gj();
    private final gj.d aX = new gj.d();
    private final wf.w S = new wf.w();
@@ -125,9 +125,9 @@ public final class sb extends s4 implements tc {
    private final Map<Long, Integer> ae = new HashMap<>();
    private final List<class_243> ag = new ArrayList<>();
    private final List<class_243> aK = new ArrayList<>();
-   private sb.w ax = sb.w.u;
-   private sb.e aS = sb.e.g;
-   private sb.n f = sb.n.Y;
+   private sb.Type_w ax = sb.Type_w.u;
+   private sb.Type_e aS = sb.Type_e.g;
+   private sb.Type_n f = sb.Type_n.Y;
    private double ab;
    private double aA;
    private boolean M;
@@ -141,8 +141,8 @@ public final class sb extends s4 implements tc {
    private int an = -1000;
    private int aL = -1000;
    private int a0;
-   private gj.f E;
-   private gj.o aC;
+   private gj.Type_f E;
+   private gj.Type_o aC;
    private int O = -1000;
    private int aV;
    private int a6;
@@ -189,12 +189,12 @@ public final class sb extends s4 implements tc {
    private long aQ;
    private int aa;
    private int H;
-   private final EnumSet<wh.z> q = EnumSet.noneOf(wh.z.class);
+   private final EnumSet<wh.Type_z> q = EnumSet.noneOf(wh.Type_z.class);
    private String aH = "";
    private int aE = -10000;
    private int a5;
    private int Y;
-   private final List<wh.z> w = new ArrayList<>();
+   private final List<wh.Type_z> w = new ArrayList<>();
    private long ad;
    private int L;
    private boolean A;
@@ -221,7 +221,7 @@ public final class sb extends s4 implements tc {
          ClientTickEvents.END_CLIENT_TICK.register((EndTick)var0 -> {
             sb var1 = az;
             if (var1 != null) {
-               var1.B();
+               var1.B$asvoid();
             }
          });
          WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var0 -> {
@@ -286,14 +286,14 @@ public final class sb extends s4 implements tc {
    @Override
    public List<tc.k> commands() {
       return List.of(
-         new tc.k("Set the destination", "Fly to where you look", this::Z),
-         new tc.k("Set the destination", "Remember where you stand", this::O),
-         new tc.k("Set the destination", "Clear destination", this::w),
-         new tc.k("Buying on DonutSMP", "Buy rockets and XP now", this::W)
+         new tc.k("Set the destination", "Fly to where you look", this::Z$asString),
+         new tc.k("Set the destination", "Remember where you stand", this::O$asString),
+         new tc.k("Set the destination", "Clear destination", this::w$asString),
+         new tc.k("Buying on DonutSMP", "Buy rockets and XP now", this::W$asString)
       );
    }
 
-   private String Z() {
+   private String Z$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -323,13 +323,13 @@ public final class sb extends s4 implements tc {
       }
 
       this.F.Y(s(var6.field_1352, var6.field_1350));
-      this.g();
+      this.g$asvoid();
       double var10 = Math.hypot(var6.field_1352 - mc.field_1724.method_23317(), var6.field_1350 - mc.field_1724.method_23321());
       q8.G(this.getName(), "Destination set from the view to {} ({} blocks)", this.F.getValue(), N(var10));
       return "Destination " + this.F.getValue().replace(' ', ',').replace(",", ", ") + ", " + var7 + ", " + N(var10) + " blocks away.";
    }
 
-   private String O() {
+   private String O$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -339,11 +339,11 @@ public final class sb extends s4 implements tc {
       }
 
       this.F.Y(s(mc.field_1724.method_23317(), mc.field_1724.method_23321()));
-      this.g();
+      this.g$asvoid();
       return "Destination set to where you stand: " + this.F.getValue().replace(" ", ", ") + ". Fly away and turn the pilot on to come back.";
    }
 
-   private String W() {
+   private String W$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -362,11 +362,11 @@ public final class sb extends s4 implements tc {
 
       if (mc.field_1724.method_24828() && !(mc.field_1724.method_18798().method_37267() > 0.01)) {
          if (this.Q.getValue()) {
-            this.w.add(wh.z.Z);
+            this.w.add(wh.Type_z.Z);
          }
 
          if (this.U.getValue()) {
-            this.w.add(wh.z.S);
+            this.w.add(wh.Type_z.S);
          }
 
          this.ad = 0L;
@@ -386,7 +386,7 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   private void B() {
+   private void B$asvoid() {
       if (!this.w.isEmpty()) {
          if (!this.isInGame() || this.isRuntimeActive()) {
             this.aJ.O("the restock was interrupted");
@@ -395,11 +395,11 @@ public final class sb extends s4 implements tc {
             this.aJ.O("you moved");
             this.z("Stopped buying: you moved.");
          } else {
-            wh.z var1 = this.w.getFirst();
-            int var2 = var1 == wh.z.Z ? 1 : 0;
+            wh.Type_z var1 = this.w.getFirst();
+            int var2 = var1 == wh.Type_z.Z ? 1 : 0;
             if (!this.aJ.x()) {
-               int var9 = var2 != 0 ? com.blacklistclient.w.A(mc.field_1724) : this.J();
-               int var4 = (var2 != 0 ? this.b() : this.D()) - var9;
+               int var9 = var2 != 0 ? com.blacklistclient.w.A(mc.field_1724) : this.J$asint();
+               int var4 = (var2 != 0 ? this.b$asint() : this.D$asint()) - var9;
                long var5 = wh.C(this.aw.getValue());
                long var7 = var5 < 0L ? -1L : Math.max(0L, var5 - this.ad);
                if (var4 > 0 && var7 != 0L) {
@@ -410,7 +410,7 @@ public final class sb extends s4 implements tc {
                      this.z(null);
                   }
                }
-            } else if (this.aJ.Z() != gi.a.D) {
+            } else if (this.aJ.Z() != gi.Type_a.D) {
                this.ad = this.ad + this.aJ.G();
                this.L = this.L + this.aJ.U();
                String var3 = var2 != 0 ? "rockets" : "XP bottles";
@@ -418,7 +418,7 @@ public final class sb extends s4 implements tc {
                   this.b(wt.s.C, "Bought " + this.aJ.U() + " " + var3 + " for " + wh.y(this.aJ.G()));
                }
 
-               if (this.aJ.b() == gi.a.a) {
+               if (this.aJ.b$asgi_a() == gi.Type_a.a) {
                   this.b(wt.s.a, "Could not buy " + var3 + ": " + this.aJ.n());
                }
 
@@ -438,17 +438,17 @@ public final class sb extends s4 implements tc {
       this.v(var2.substring(0, 1).toLowerCase(Locale.ROOT) + var2.substring(1));
    }
 
-   private String w() {
+   private String w$asString() {
       if (this.isRuntimeActive()) {
          return "Turn the pilot off before clearing the destination.";
       }
 
       this.F.Y("");
-      this.g();
+      this.g$asvoid();
       return "Destination cleared.";
    }
 
-   private void g() {
+   private void g$asvoid() {
       BlackListClient var1 = BlackListClient.b();
       if (var1 != null && var1.e() != null) {
          var1.e().U();
@@ -482,8 +482,8 @@ public final class sb extends s4 implements tc {
       class_1799 var1 = mc.field_1724.method_6118(class_1304.field_6174);
       String var2 = var1.method_31574(class_1802.field_8833)
          ? "elytra " + tn.p(var1) + " of " + var1.method_7936() + " uses" + (tn.S(var1) ? " (Mending)" : "")
-         : (this.u() >= 0 ? "elytra in your hotbar, not worn yet" : "no elytra worn");
-      return "Rockets " + com.blacklistclient.w.A(mc.field_1724) + ", XP bottles " + this.J() + ", " + var2 + ".";
+         : (this.u$asint() >= 0 ? "elytra in your hotbar, not worn yet" : "no elytra worn");
+      return "Rockets " + com.blacklistclient.w.A(mc.field_1724) + ", XP bottles " + this.J$asint() + ", " + var2 + ".";
    }
 
    @Override
@@ -500,7 +500,7 @@ public final class sb extends s4 implements tc {
    @Override
    public void onEnable() {
       super.onEnable();
-      this.e();
+      this.e$asvoid();
       if (this.N != null) {
          String var11 = this.N;
          this.N = null;
@@ -515,17 +515,17 @@ public final class sb extends s4 implements tc {
                this.c("turn off " + var2 + " first; one bot runs at a time");
             } else if (mc.field_1687.method_27983() == class_1937.field_25180) {
                this.c("it flies in the Overworld and the End, not the Nether");
-            } else if (!this.d() && this.u() < 0) {
+            } else if (!this.d$asboolean() && this.u$asint() < 0) {
                this.c("wear an elytra, or put one in your hotbar");
             } else {
                int var3 = com.blacklistclient.w.A(mc.field_1724);
                if (var3 == 0 && !this.Q.getValue()) {
-                  com.blacklistclient.w.t var12 = com.blacklistclient.w.S(mc.field_1724, 0);
+                  w.t var12 = com.blacklistclient.w.S(mc.field_1724, 0);
                   this.c(
                      var12.starsOnly()
                         ? "your rockets have firework stars, which hurt when boosting; use plain rockets"
                         : (
-                           this.B()
+                           this.B$asboolean()
                               ? "put firework rockets in your offhand or hotbar; the pilot never clicks inventory slots"
                               : "you need firework rockets in your offhand or hotbar"
                         )
@@ -533,7 +533,7 @@ public final class sb extends s4 implements tc {
                } else {
                   this.ab = Math.floor(var1[0]) + 0.5;
                   this.aA = Math.floor(var1[1]) + 0.5;
-                  double var4 = this.e();
+                  double var4 = this.e$asdouble();
                   if (var4 <= 30.0) {
                      this.c("you are already at the destination");
                   } else {
@@ -562,7 +562,7 @@ public final class sb extends s4 implements tc {
                      this.aG = mc.field_1724.method_6032();
                      this.aN = mc.field_1724.method_73189();
                      this.o.V();
-                     this.k(sb.w.u);
+                     this.k(sb.Type_w.u);
                      this.b(wt.s.R, "Flying to " + s(this.ab, this.aA).replace(" ", ", ") + " (" + N(var4) + " blocks)");
                      this.v(
                         "flying to "
@@ -581,7 +581,7 @@ public final class sb extends s4 implements tc {
                         var13.add("about " + (int)Math.ceil(var14) + " rockets are needed and you have " + var3 + "; it lands safely when they run out");
                      }
 
-                     if (this.B()) {
+                     if (this.B$asboolean()) {
                         var13.add("rockets in your main inventory are not used, only the offhand and hotbar");
                      }
 
@@ -593,13 +593,13 @@ public final class sb extends s4 implements tc {
                      if (this.e.getValue()
                         && var10.method_31574(class_1802.field_8833)
                         && tn.S(var10)
-                        && this.J() == 0
+                        && this.J$asint() == 0
                         && !this.U.getValue()
-                        && tn.p(var10) < i(var4) / (1 + this.v()) + this.s()) {
+                        && tn.p(var10) < i(var4) / (1 + this.v$asint()) + this.s$asint()) {
                         var13.add("no XP bottles in the hotbar to mend the elytra with on the way");
                      }
 
-                     if (var10.method_31574(class_1802.field_8833) && !tn.S(var10) && this.u() < 0 && tn.p(var10) < i(var4)) {
+                     if (var10.method_31574(class_1802.field_8833) && !tn.S(var10) && this.u$asint() < 0 && tn.p(var10) < i(var4)) {
                         var13.add("the elytra has " + tn.p(var10) + " uses left, no Mending and no spare, so it may land early");
                      }
 
@@ -653,14 +653,14 @@ public final class sb extends s4 implements tc {
       super.onDisable();
       this.o.E();
       this.au.n();
-      this.e();
+      this.e$asvoid();
       if (this.aY != null) {
          this.m(this.aY);
          this.aY = null;
       }
    }
 
-   private void e() {
+   private void e$asvoid() {
       com.blacklistclient.w.l(this);
       this.aJ.O("the trip ended");
       this.aQ = 0L;
@@ -669,9 +669,9 @@ public final class sb extends s4 implements tc {
       this.M = false;
       this.v = this.l = this.J = null;
       this.m = null;
-      this.ax = sb.w.u;
-      this.aS = sb.e.g;
-      this.f = sb.n.Y;
+      this.ax = sb.Type_w.u;
+      this.aS = sb.Type_e.g;
+      this.f = sb.Type_n.Y;
       this.aR = this.al = this.a8 = 0;
       this.an = this.aL = this.O = -1000;
       this.a0 = 0;
@@ -750,10 +750,10 @@ public final class sb extends s4 implements tc {
                      this.D.k();
                      this.m("Paused while you steer");
                   } else {
-                     if (!this.k() && !this.U()) {
+                     if (!this.k$asboolean() && !this.U$asboolean()) {
                         switch (this.ax) {
                            case u:
-                              this.s();
+                              this.s$asvoid();
                               break;
                            case K:
                               this.Y();
@@ -765,16 +765,16 @@ public final class sb extends s4 implements tc {
                               this.X();
                               break;
                            case X:
-                              this.d();
+                              this.d$asvoid();
                               break;
                            case T:
-                              this.k();
+                              this.k$asvoid();
                               break;
                            case y:
                               this.q();
                               break;
                            case A:
-                              this.K();
+                              this.K$asvoid();
                               break;
                            case z:
                               this.G();
@@ -786,7 +786,7 @@ public final class sb extends s4 implements tc {
                         byte var7 = this.M;
                         var9 = Integer.signum(var7);
                         if (((var9 | -var9) >>> 31 ^ 1) == 0) {
-                           this.j();
+                           this.j$asvoid();
                         }
                      }
                   }
@@ -810,18 +810,18 @@ public final class sb extends s4 implements tc {
          );
    }
 
-   private void k(sb.w var1) {
-      if (var1 == sb.w.T && this.ax != sb.w.T) {
+   private void k(sb.Type_w var1) {
+      if (var1 == sb.Type_w.T && this.ax != sb.Type_w.T) {
          this.O = -1000;
          this.aV = 0;
       }
 
-      if (var1 == sb.w.y && this.ax != sb.w.y) {
-         this.f = sb.n.Y;
+      if (var1 == sb.Type_w.y && this.ax != sb.Type_w.y) {
+         this.f = sb.Type_n.Y;
          this.q.clear();
       }
 
-      if (var1 == sb.w.K) {
+      if (var1 == sb.Type_w.K) {
          this.aP = 0;
          this.b++;
          this.g = null;
@@ -829,59 +829,59 @@ public final class sb extends s4 implements tc {
          this.a6 = 0;
          this.aL = -1000;
          this.a0 = 0;
-         if (this.aS != sb.e.w) {
-            this.aS = sb.e.g;
+         if (this.aS != sb.Type_e.w) {
+            this.aS = sb.Type_e.g;
          }
       }
 
-      if (var1 == sb.w.r) {
+      if (var1 == sb.Type_w.r) {
          this.b = 0;
       }
 
-      if (var1 == sb.w.X && this.ax != sb.w.X) {
+      if (var1 == sb.Type_w.X && this.ax != sb.Type_w.X) {
          this.jF = Double.MAX_VALUE;
          this.aB = this.aR;
       }
 
-      if (var1 != sb.w.X) {
+      if (var1 != sb.Type_w.X) {
          this.ao = false;
       }
 
       if (var1 != this.ax) {
-         q8.G(this.getName(), "{} -> {} at {} ({} blocks to go, job {})", this.ax, var1, mc.field_1724.method_24515().method_23854(), N(this.e()), this.aS);
+         q8.G(this.getName(), "{} -> {} at {} ({} blocks to go, job {})", this.ax, var1, mc.field_1724.method_24515().method_23854(), N(this.e$asdouble()), this.aS);
       }
 
       this.ax = var1;
       this.al = this.aR;
    }
 
-   private int n() {
+   private int n$asint() {
       return this.aR - this.al;
    }
 
-   private void s() {
+   private void s$asvoid() {
       if (mc.field_1724.method_5799()) {
-         this.N();
-      } else if (this.n()) {
-         this.k(sb.w.Q);
+         this.N$asvoid();
+      } else if (this.n$asboolean()) {
+         this.k(sb.Type_w.Q);
       } else if (!mc.field_1724.method_24828()) {
          this.m("Waiting to land");
       } else {
          this.m("Getting ready");
-         if (!this.d()) {
+         if (!this.d$asboolean()) {
             if (!this.E()) {
                this.C(false, "there is no usable elytra left");
             }
-         } else if (this.e() <= 30.0) {
-            this.aS = sb.e.g;
-            this.k(sb.w.A);
-         } else if (this.n() >= 4) {
-            sb.n var1 = this.F(true);
-            if (var1 != sb.n.Y) {
-               this.aS = sb.e.I;
-               this.k(sb.w.y);
+         } else if (this.e$asdouble() <= 30.0) {
+            this.aS = sb.Type_e.g;
+            this.k(sb.Type_w.A);
+         } else if (this.n$asint() >= 4) {
+            sb.Type_n var1 = this.F(true);
+            if (var1 != sb.Type_n.Y) {
+               this.aS = sb.Type_e.I;
+               this.k(sb.Type_w.y);
             } else if (com.blacklistclient.w.A(mc.field_1724) == 0) {
-               this.C(false, this.U());
+               this.C(false, this.U$asString());
             } else {
                int var2 = this.l();
                if (var2 >= 0 && var2 < 30) {
@@ -889,8 +889,8 @@ public final class sb extends s4 implements tc {
                } else if (this.b >= 6) {
                   this.C(false, "it could not take off here; it needs open sky above you");
                } else {
-                  this.aS = sb.e.g;
-                  this.k(sb.w.K);
+                  this.aS = sb.Type_e.g;
+                  this.k(sb.Type_w.K);
                }
             }
          }
@@ -899,13 +899,13 @@ public final class sb extends s4 implements tc {
 
    private void Y() {
       if (mc.field_1724.method_5799()) {
-         this.N();
-      } else if (this.n()) {
-         this.k(sb.w.Q);
-      } else if (!this.d()) {
-         this.k(sb.w.u);
+         this.N$asvoid();
+      } else if (this.n$asboolean()) {
+         this.k(sb.Type_w.Q);
+      } else if (!this.d$asboolean()) {
+         this.k(sb.Type_w.u);
       } else if (!this.au.N()) {
-         this.k(sb.w.u);
+         this.k(sb.Type_w.u);
       } else {
          this.m("Taking off");
          if (mc.field_1724.method_24828()) {
@@ -915,7 +915,7 @@ public final class sb extends s4 implements tc {
                } else {
                   this.aO = this.K(16);
                   if (!this.aO) {
-                     this.g = this.y();
+                     this.g = this.y$asFloat();
                      if (this.g == null) {
                         this.C(false, "there is no open sky to take off from; stand somewhere open");
                         return;
@@ -955,18 +955,18 @@ public final class sb extends s4 implements tc {
    }
 
    private void V() {
-      if (this.y()) {
-         double var1 = this.e();
+      if (this.y$asboolean()) {
+         double var1 = this.e$asdouble();
          this.aX.V = this.O(var1);
-         if (!this.K()) {
+         if (!this.K$asboolean()) {
             double var3 = mc.field_1724.method_23318();
-            boolean var5 = this.u();
+            boolean var5 = this.u$asboolean();
             this.m("Climbing to " + (int)(Math.round(this.aX.V / 10.0) * 10L));
-            if (var3 >= this.aX.V - 15.0 || !var5 && this.n() > 600) {
-               this.k(var1 <= this.T() ? sb.w.X : sb.w.r);
+            if (var3 >= this.aX.V - 15.0 || !var5 && this.n$asint() > 600) {
+               this.k(var1 <= this.T$asdouble() ? sb.Type_w.X : sb.Type_w.r);
             } else if (var5) {
                this.j(mc.field_1724.method_36454(), -80.0F);
-               if (this.Z() && mc.field_1724.method_36455() < -60.0F) {
+               if (this.Z$asboolean() && mc.field_1724.method_36455() < -60.0F) {
                   this.x();
                }
             } else {
@@ -977,28 +977,28 @@ public final class sb extends s4 implements tc {
    }
 
    private void X() {
-      if (this.y()) {
-         double var1 = this.e();
+      if (this.y$asboolean()) {
+         double var1 = this.e$asdouble();
          this.aX.V = this.O(var1);
-         if (!this.K()) {
-            if (var1 <= this.T()) {
-               this.aS = sb.e.g;
+         if (!this.K$asboolean()) {
+            if (var1 <= this.T$asdouble()) {
+               this.aS = sb.Type_e.g;
                this.aj = null;
                this.a6 = 0;
-               this.k(sb.w.X);
+               this.k(sb.Type_w.X);
             } else {
                this.m("Flying to " + s(this.ab, this.aA).replace(" ", ", "));
-               this.b();
+               this.b$asvoid();
                this.g(this.ab, this.aA, Double.NaN, true);
             }
          }
       }
    }
 
-   private void d() {
-      if (this.y()) {
-         if (this.aS != sb.e.g || !this.K()) {
-            int var1 = this.aS != sb.e.g ? 1 : 0;
+   private void d$asvoid() {
+      if (this.y$asboolean()) {
+         if (this.aS != sb.Type_e.g || !this.K$asboolean()) {
+            int var1 = this.aS != sb.Type_e.g ? 1 : 0;
             if (this.aj == null && this.aR - this.aL >= (var1 != 0 ? 10 : 20)) {
                this.z((boolean)var1);
             }
@@ -1008,13 +1008,13 @@ public final class sb extends s4 implements tc {
             double var6 = this.aj != null ? this.aj.field_1351 : this.p(var2, var4);
             double var8 = Math.hypot(var2 - mc.field_1724.method_23317(), var4 - mc.field_1724.method_23321());
             double var10 = mc.field_1724.method_23318() - var6;
-            this.aX.V = this.O(this.e());
+            this.aX.V = this.O(this.e$asdouble());
             this.m(
-               this.aS == sb.e.g
+               this.aS == sb.Type_e.g
                   ? (this.aj == null ? "Descending, looking for a landing spot" : "Descending to land")
-                  : (this.aS == sb.e.I ? "Landing for a stop" : "Landing to stop safely")
+                  : (this.aS == sb.Type_e.I ? "Landing for a stop" : "Landing to stop safely")
             );
-            if (this.aj == null && this.aS != sb.e.g) {
+            if (this.aj == null && this.aS != sb.Type_e.g) {
                this.g(this.ab, this.aA, Double.NaN, var1 == 0 || com.blacklistclient.w.A(mc.field_1724) > 3);
             } else {
                if (this.aj != null) {
@@ -1023,13 +1023,13 @@ public final class sb extends s4 implements tc {
                      this.aB = this.aR;
                   } else if (this.aR - this.aB > 700) {
                      this.b(wt.s.R, "Cannot get down to this landing spot, picking another");
-                     this.D();
+                     this.D$asvoid();
                      this.aB = this.aR;
                      return;
                   }
 
                   if (var8 <= 50.0 && var10 <= 28.0 && var10 >= -1.0) {
-                     this.k(sb.w.T);
+                     this.k(sb.Type_w.T);
                      return;
                   }
                }
@@ -1058,31 +1058,31 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   private void k() {
+   private void k$asvoid() {
       if (mc.field_1724.method_5799()) {
          if (mc.field_1724.method_5869()) {
             this.at = true;
          } else {
-            this.J();
+            this.J$asvoid();
          }
-      } else if (mc.field_1724.method_24828() && !this.n()) {
-         this.J();
-      } else if (!this.n()) {
+      } else if (mc.field_1724.method_24828() && !this.n$asboolean()) {
+         this.J$asvoid();
+      } else if (!this.n$asboolean()) {
          this.m("Landing");
          if (mc.field_1724.method_18798().field_1351 < -0.3 && !mc.field_1724.method_6059(class_1294.field_5902)) {
             this.o();
          }
       } else if (this.aj == null) {
-         this.k(sb.w.X);
+         this.k(sb.Type_w.X);
       } else {
          double var1 = Math.hypot(this.aj.field_1352 - mc.field_1724.method_23317(), this.aj.field_1350 - mc.field_1724.method_23321());
          double var3 = mc.field_1724.method_23318() - this.aj.field_1351;
-         if (!(var3 < -4.0) && this.n() <= 700 && this.aV <= 24 && !(var1 > 90.0)) {
+         if (!(var3 < -4.0) && this.n$asint() <= 700 && this.aV <= 24 && !(var1 > 90.0)) {
             this.m("Landing (" + (int)var1 + " blocks out, " + (int)Math.max(0.0, var3) + " up)");
             if (this.aR - this.O >= 2 || this.aC == null) {
                this.O = this.aR;
                this.F();
-               this.aC = this.jc.Q(this::C, this::B, this.S, this.aj.field_1352, this.aj.field_1351, this.aj.field_1350, this.y(), this.j());
+               this.aC = this.jc.Q(this::C, this::B, this.S, this.aj.field_1352, this.aj.field_1351, this.aj.field_1350, this.y$asint(), this.j$asdouble());
                this.aV = this.aC.cost() >= 900.0 ? this.aV + 1 : 0;
             }
 
@@ -1093,32 +1093,32 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   private void J() {
-      if (this.aS == sb.e.g) {
+   private void J$asvoid() {
+      if (this.aS == sb.Type_e.g) {
          double var1 = this.aj == null ? Double.MAX_VALUE : Math.hypot(this.aj.field_1352 - this.ab, this.aj.field_1350 - this.aA);
          double var3 = this.aj == null
             ? Double.MAX_VALUE
             : Math.hypot(this.aj.field_1352 - mc.field_1724.method_23317(), this.aj.field_1350 - mc.field_1724.method_23321());
-         if (this.e() <= 72.0 || var3 <= 25.0 || this.e() <= var1 + 20.0) {
-            this.k(sb.w.A);
+         if (this.e$asdouble() <= 72.0 || var3 <= 25.0 || this.e$asdouble() <= var1 + 20.0) {
+            this.k(sb.Type_w.A);
             return;
          }
 
          q8.G(this.getName(), "Touched down {} blocks short of the spot; taking off again", N(var3));
          if (this.aj != null) {
-            this.D();
+            this.D$asvoid();
          }
 
-         this.k(sb.w.u);
-      } else if (this.aS == sb.e.w) {
-         if (this.e() <= 72.0) {
+         this.k(sb.Type_w.u);
+      } else if (this.aS == sb.Type_e.w) {
+         if (this.e$asdouble() <= 72.0) {
             q8.G(this.getName(), "Stopped at the destination; counting it as arrived ({})", this.B);
-            this.k(sb.w.A);
+            this.k(sb.Type_w.A);
          } else {
-            this.k(sb.w.z);
+            this.k(sb.Type_w.z);
          }
       } else {
-         this.k(sb.w.y);
+         this.k(sb.Type_w.y);
       }
    }
 
@@ -1126,37 +1126,37 @@ public final class sb extends s4 implements tc {
       this.a6++;
       this.b(wt.s.R, "Go-around (" + var1 + ")");
       if (this.a6 >= 4) {
-         this.D();
+         this.D$asvoid();
          this.a6 = 0;
       }
 
-      this.k(sb.w.X);
+      this.k(sb.Type_w.X);
    }
 
    private void q() {
       if (mc.field_1724.method_5799()) {
-         this.N();
-      } else if (this.n()) {
-         this.k(sb.w.T);
+         this.N$asvoid();
+      } else if (this.n$asboolean()) {
+         this.k(sb.Type_w.T);
       } else if (!mc.field_1724.method_24828()) {
          this.m("Waiting to land");
       } else if (this.C()) {
          this.o.K();
          this.aJ.O("a threat at the stop");
-         int var3 = com.blacklistclient.w.A(mc.field_1724) < 2 || !this.d() || this.l() >= 0 && this.l() < 30 ? 0 : 1;
+         int var3 = com.blacklistclient.w.A(mc.field_1724) < 2 || !this.d$asboolean() || this.l() >= 0 && this.l() < 30 ? 0 : 1;
          if (var3 != 0) {
             this.b(wt.s.a, "Danger at the landing spot, taking off");
             this.ag.add(mc.field_1724.method_73189());
-            this.k(sb.w.K);
+            this.k(sb.Type_w.K);
          } else {
             this.C(false, "a mob reached the stop and there was no way to take off");
          }
       } else {
-         if (this.f == sb.n.Y) {
+         if (this.f == sb.Type_n.Y) {
             this.f = this.F(false);
             this.a8 = this.aR;
-            if (this.f == sb.n.Y) {
-               if (!this.d()) {
+            if (this.f == sb.Type_n.Y) {
+               if (!this.d$asboolean()) {
                   if (this.E()) {
                      return;
                   }
@@ -1166,7 +1166,7 @@ public final class sb extends s4 implements tc {
                }
 
                if (com.blacklistclient.w.A(mc.field_1724) == 0) {
-                  this.C(false, this.U());
+                  this.C(false, this.U$asString());
                   return;
                }
 
@@ -1176,99 +1176,99 @@ public final class sb extends s4 implements tc {
                   return;
                }
 
-               if (this.e() <= 30.0) {
-                  this.aS = sb.e.g;
-                  this.k(sb.w.A);
+               if (this.e$asdouble() <= 30.0) {
+                  this.aS = sb.Type_e.g;
+                  this.k(sb.Type_w.A);
                   return;
                }
 
-               this.aS = sb.e.g;
-               this.b(wt.s.C, "Stop done: " + com.blacklistclient.w.A(mc.field_1724) + " rockets, " + this.J() + " XP bottles");
-               this.k(sb.w.K);
+               this.aS = sb.Type_e.g;
+               this.b(wt.s.C, "Stop done: " + com.blacklistclient.w.A(mc.field_1724) + " rockets, " + this.J$asint() + " XP bottles");
+               this.k(sb.Type_w.K);
                return;
             }
 
             q8.G(this.getName(), "Stop task: {}", this.f);
          }
 
-         int var1 = this.f != sb.n.M && this.f != sb.n.n ? 0 : 1;
+         int var1 = this.f != sb.Type_n.M && this.f != sb.Type_n.n ? 0 : 1;
          if (this.aR - this.a8 > (var1 != 0 ? 3600 : 400)) {
             q8.G(this.getName(), "Stop task {} timed out", this.f);
             if (var1 != 0) {
                this.aJ.O("it took too long");
-               this.q.add(this.f == sb.n.M ? wh.z.Z : wh.z.S);
+               this.q.add(this.f == sb.Type_n.M ? wh.Type_z.Z : wh.Type_z.S);
             }
 
-            this.u();
+            this.u$asvoid();
          } else {
             switch (this.f) {
                case b:
                   this.m("Eating");
                   if (!this.o.d(4)) {
-                     this.u();
+                     this.u$asvoid();
                   }
                   break;
                case i:
-                  this.v();
+                  this.v$asvoid();
                   break;
                case v:
                   this.m("Putting on the spare elytra");
                   if (!this.E()) {
-                     this.u();
+                     this.u$asvoid();
                   }
                   break;
                case M:
-                  this.g(wh.z.Z);
+                  this.g(wh.Type_z.Z);
                   break;
                case n:
-                  this.g(wh.z.S);
+                  this.g(wh.Type_z.S);
                   break;
                default:
-                  this.f = sb.n.Y;
+                  this.f = sb.Type_n.Y;
             }
          }
       }
    }
 
-   private void u() {
+   private void u$asvoid() {
       this.o.K();
-      this.f = sb.n.Y;
+      this.f = sb.Type_n.Y;
    }
 
-   private boolean R(wh.z var1) {
-      boolean var2 = var1 == wh.z.Z ? this.Q.getValue() : this.U.getValue();
-      return var2 && !this.q.contains(var1) && !this.A && this.W() > 0L;
+   private boolean R(wh.Type_z var1) {
+      boolean var2 = var1 == wh.Type_z.Z ? this.Q.getValue() : this.U.getValue();
+      return var2 && !this.q.contains(var1) && !this.A && this.W$aslong() > 0L;
    }
 
-   private long W() {
+   private long W$aslong() {
       long var1 = wh.C(this.aw.getValue());
       return var1 < 0L ? Long.MAX_VALUE : Math.max(0L, var1 - this.aQ);
    }
 
-   private int b() {
+   private int b$asint() {
       return this.X.getValue().intValue() * 64;
    }
 
-   private int D() {
+   private int D$asint() {
       return this.ay.getValue().intValue() * 64;
    }
 
-   private void g(wh.z var1) {
-      int var2 = var1 == wh.z.Z ? 1 : 0;
+   private void g(wh.Type_z var1) {
+      int var2 = var1 == wh.Type_z.Z ? 1 : 0;
       if (!this.aJ.x()) {
-         int var7 = var2 != 0 ? com.blacklistclient.w.A(mc.field_1724) : this.J();
-         int var8 = (var2 != 0 ? this.b() : this.D()) - var7;
+         int var7 = var2 != 0 ? com.blacklistclient.w.A(mc.field_1724) : this.J$asint();
+         int var8 = (var2 != 0 ? this.b$asint() : this.D$asint()) - var7;
          if (var8 <= 0) {
-            this.u();
+            this.u$asvoid();
          } else {
-            long var5 = this.W();
+            long var5 = this.W$aslong();
             this.aJ.u(var1, var8, wh.L(this.u.getValue(), var1), var5 == Long.MAX_VALUE ? -1L : var5);
             this.m("Buying " + (var2 != 0 ? "rockets" : "XP bottles") + " on /ah");
          }
       } else {
-         gi.a var3 = this.aJ.Z();
+         gi.Type_a var3 = this.aJ.Z();
          this.m("Buying " + (var2 != 0 ? "rockets" : "XP bottles") + " on /ah: " + this.aJ.U() + " so far");
-         if (var3 != gi.a.D) {
+         if (var3 != gi.Type_a.D) {
             this.aQ = this.aQ + this.aJ.G();
             if (var2 != 0) {
                this.aa = this.aa + this.aJ.U();
@@ -1285,55 +1285,55 @@ public final class sb extends s4 implements tc {
                this.b(wt.s.C, "Bought " + this.aJ.U() + " " + var4 + " for " + wh.y(this.aJ.G()) + (this.aJ.n().isEmpty() ? "" : " (" + this.aJ.n() + ")"));
             }
 
-            if (var3 == gi.a.a || !this.aJ.n().isEmpty()) {
+            if (var3 == gi.Type_a.a || !this.aJ.n().isEmpty()) {
                this.q.add(var1);
             }
 
-            if (var3 == gi.a.a) {
+            if (var3 == gi.Type_a.a) {
                this.b(wt.s.a, "Could not buy " + var4 + ": " + this.aJ.n());
             }
 
-            this.u();
+            this.u$asvoid();
          }
       }
    }
 
-   private sb.n F(boolean var1) {
+   private sb.Type_n F(boolean var1) {
       class_746 var2 = mc.field_1724;
       if ((var2.method_7344().method_7586() <= 10 || var2.method_6032() < 15.0F && var2.method_7344().method_7586() < 20)
          && tn.h(var0 -> var0.method_58694(class_9334.field_50075) != null) >= 0
-         && this.s()) {
-         return sb.n.b;
+         && this.s$asboolean()) {
+         return sb.Type_n.b;
       } else {
          int var3 = this.l();
          int var4 = this.r();
          boolean var5 = this.t();
-         int var6 = var5 && this.R(wh.z.S) ? 1 : 0;
-         if (var3 >= 0 && var3 <= this.s() && (!var5 || this.J() <= 0 && var6 == 0) && this.u() >= 0) {
-            return sb.n.v;
+         int var6 = var5 && this.R(wh.Type_z.S) ? 1 : 0;
+         if (var3 >= 0 && var3 <= this.s$asint() && (!var5 || this.J$asint() <= 0 && var6 == 0) && this.u$asint() >= 0) {
+            return sb.Type_n.v;
          } else {
             int var7 = var5 && var3 >= 0 && var3 < var4 * (var1 ? 0.9 : 0.97) ? 1 : 0;
             int var8 = com.blacklistclient.w.A(mc.field_1724);
-            if (var7 != 0 && this.J() == 0 && var6 != 0) {
-               return sb.n.n;
-            } else if (var7 != 0 && this.J() > 0) {
-               return sb.n.i;
-            } else if (this.e() < 1500.0 && var8 >= 4) {
-               return sb.n.Y;
-            } else if (var8 < this.b() / 2 && this.R(wh.z.Z)) {
-               return sb.n.M;
+            if (var7 != 0 && this.J$asint() == 0 && var6 != 0) {
+               return sb.Type_n.n;
+            } else if (var7 != 0 && this.J$asint() > 0) {
+               return sb.Type_n.i;
+            } else if (this.e$asdouble() < 1500.0 && var8 >= 4) {
+               return sb.Type_n.Y;
+            } else if (var8 < this.b$asint() / 2 && this.R(wh.Type_z.Z)) {
+               return sb.Type_n.M;
             } else {
-               return var6 != 0 && this.J() < this.D() / 2 ? sb.n.n : sb.n.Y;
+               return var6 != 0 && this.J$asint() < this.D$asint() / 2 ? sb.Type_n.n : sb.Type_n.Y;
             }
          }
       }
    }
 
-   private boolean s() {
+   private boolean s$asboolean() {
       return !mc.field_1724.method_6115() || mc.field_1724.method_6030().method_58694(class_9334.field_50075) != null;
    }
 
-   private void v() {
+   private void v$asvoid() {
       int var1 = this.l();
       int var2 = this.r();
       class_1799 var3 = mc.field_1724.method_6118(class_1304.field_6174);
@@ -1351,12 +1351,12 @@ public final class sb extends s4 implements tc {
          if (this.aR - this.Z > 200) {
             this.h++;
             this.b(wt.s.a, "Mending stopped working here (other Mending gear may be taking the XP)");
-            this.u();
+            this.u$asvoid();
          } else {
             this.m("Mending the elytra: " + var1 * 10 / Math.max(1, var2) * 10 + "%");
             if (!this.o.Q(() -> this.jM++)) {
                q8.G(this.getName(), "Mending ended at {} of {} uses: no XP bottles left in the hotbar", var1, var2);
-               this.u();
+               this.u$asvoid();
             }
          }
       } else {
@@ -1365,26 +1365,26 @@ public final class sb extends s4 implements tc {
             this.b(wt.s.C, "Elytra repaired");
          }
 
-         this.u();
+         this.u$asvoid();
       }
    }
 
-   private void K() {
+   private void K$asvoid() {
       this.m("Arrived");
       if (mc.field_1724.method_5799()) {
          if (mc.field_1724.method_5869()) {
             this.at = true;
-         } else if (this.n() > 20) {
+         } else if (this.n$asint() > 20) {
             this.C(true, null);
          }
       } else if (!mc.field_1724.method_24828()) {
-         if (this.n()) {
-            this.aS = sb.e.g;
-            this.k(sb.w.T);
+         if (this.n$asboolean()) {
+            this.aS = sb.Type_e.g;
+            this.k(sb.Type_w.T);
          }
       } else {
          class_243 var1 = mc.field_1724.method_18798();
-         if (this.n() >= 10 || Math.hypot(var1.field_1352, var1.field_1350) <= 0.03) {
+         if (this.n$asint() >= 10 || Math.hypot(var1.field_1352, var1.field_1350) <= 0.03) {
             this.C(true, null);
          }
       }
@@ -1393,8 +1393,8 @@ public final class sb extends s4 implements tc {
    private void G() {
       this.m("Stopping: " + this.B);
       if (!mc.field_1724.method_24828() && !mc.field_1724.method_5799()) {
-         if (this.n()) {
-            this.k(sb.w.T);
+         if (this.n$asboolean()) {
+            this.k(sb.Type_w.T);
          }
       } else {
          this.C(false, this.B.isEmpty() ? "the trip could not go on" : this.B);
@@ -1413,32 +1413,32 @@ public final class sb extends s4 implements tc {
          int var8 = this.m == class_1937.field_25181 ? 1 : 0;
          this.aX.S = var8 != 0 ? 185.0 : 262.0;
          if (!Double.isNaN(var5)) {
-            this.aX.S = Math.min(this.aX.S, Math.max(this.w(), var5) + 48.0);
+            this.aX.S = Math.min(this.aX.S, Math.max(this.w$asint(), var5) + 48.0);
          }
 
          this.aX.Y = var8 != 0 ? 35.0 : Double.NEGATIVE_INFINITY;
          this.aX.C = this.av;
-         this.aX.W = this.j();
+         this.aX.W = this.j$asdouble();
          this.aX.X = !(!var7 || this.aR < this.ak || !this.I() && !(mc.field_1724.method_23318() < this.aX.V - 50.0));
          int var9 = com.blacklistclient.w.A(mc.field_1724);
          this.aX.u = var9 < 12 ? 140.0 : (var9 < 32 ? 95.0 : 70.0);
-         this.E = this.jc.S(this::C, this.S, this.y(), this.Z(), this.aX);
-         this.T();
+         this.E = this.jc.S(this::C, this.S, this.y$asint(), this.Z$asboolean(), this.aX);
+         this.T$asvoid();
       }
 
       this.j(this.E.yaw(), this.E.pitch());
       if (this.E.rocket()
-         && this.Z()
+         && this.Z$asboolean()
          && Math.abs(mc.field_1724.method_36455() - this.E.pitch()) < 20.0F
          && Math.abs(class_3532.method_15393(this.E.yaw() - mc.field_1724.method_36454())) < 30.0F) {
          this.x();
       }
    }
 
-   private void T() {
+   private void T$asvoid() {
       this.aK.clear();
       wf.w var1 = new wf.w().P(this.S);
-      int var2 = this.E.rocket() ? wf.A(this.aX.C) : this.y();
+      int var2 = this.E.rocket() ? wf.A(this.aX.C) : this.y$asint();
 
       for (int var3 = 0; var3 < 60; var3++) {
          var1.j = wf.a(var1.j, this.E.yaw(), 12.0F);
@@ -1470,7 +1470,7 @@ public final class sb extends s4 implements tc {
          );
    }
 
-   private double j() {
+   private double j$asdouble() {
       return mc.field_1724.method_6059(class_1294.field_5906) && mc.field_1724.method_18798().field_1351 <= 0.0 ? 0.01 : 0.08;
    }
 
@@ -1491,19 +1491,19 @@ public final class sb extends s4 implements tc {
          .isEmpty();
    }
 
-   private int y() {
+   private int y$asint() {
       return this.f() ? Math.max(0, this.W - this.aR) : 0;
    }
 
-   private boolean Z() {
-      return this.n() && this.au.N() && this.aR - this.V >= 10 && !this.f() && !mc.field_1724.method_6115() && this.allowsScreenInteractions();
+   private boolean Z$asboolean() {
+      return this.n$asboolean() && this.au.N() && this.aR - this.V >= 10 && !this.f() && !mc.field_1724.method_6115() && this.allowsScreenInteractions();
    }
 
    private void x() {
       this.au.z(3);
-      com.blacklistclient.w.t var1 = com.blacklistclient.w.S(mc.field_1724, 3);
+      w.t var1 = com.blacklistclient.w.S(mc.field_1724, 3);
       int var2 = var1.rocket() == null ? 3 : Math.max(1, var1.rocket().duration());
-      this.au.q(() -> this.isRuntimeActive() && this.M && this.n() && mc.field_1724 == this.l, 10.0, 3, () -> {
+      this.au.q(() -> this.isRuntimeActive() && this.M && this.n$asboolean() && mc.field_1724 == this.l, 10.0, 3, () -> {
          this.V = this.aR;
          this.av = var2;
          this.W = this.aR + wf.A(var2);
@@ -1517,7 +1517,7 @@ public final class sb extends s4 implements tc {
       this.i = true;
    }
 
-   private void j() {
+   private void j$asvoid() {
       if (this.i && cr.a(this)) {
          float var1 = Math.abs(class_3532.method_15393(this.as - mc.field_1724.method_36454())) + Math.abs(this.I - mc.field_1724.method_36455());
          float[] var2 = this.D.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), this.as, this.I, var1 < 1.5F);
@@ -1525,18 +1525,18 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   private boolean n() {
+   private boolean n$asboolean() {
       return mc.field_1724.method_6128() && !mc.field_1724.method_5799();
    }
 
-   private boolean y() {
-      if (this.n()) {
+   private boolean y$asboolean() {
+      if (this.n$asboolean()) {
          return true;
       }
 
       if (!mc.field_1724.method_24828()) {
          if (mc.field_1724.method_5799()) {
-            this.k(sb.w.u);
+            this.k(sb.Type_w.u);
             return false;
          }
 
@@ -1547,22 +1547,22 @@ public final class sb extends s4 implements tc {
 
          return false;
       } else {
-         if (this.ax != sb.w.T && this.ax != sb.w.X) {
-            this.k(sb.w.u);
+         if (this.ax != sb.Type_w.T && this.ax != sb.Type_w.X) {
+            this.k(sb.Type_w.u);
          } else {
-            this.J();
+            this.J$asvoid();
          }
 
          return false;
       }
    }
 
-   private boolean U() {
-      if (this.ax == sb.w.K || this.n() || mc.field_1724.method_24828() || mc.field_1724.method_6059(class_1294.field_5902)) {
+   private boolean U$asboolean() {
+      if (this.ax == sb.Type_w.K || this.n$asboolean() || mc.field_1724.method_24828() || mc.field_1724.method_6059(class_1294.field_5902)) {
          return false;
       }
 
-      if (!this.d() || mc.field_1724.method_6101() || mc.field_1724.method_5799()) {
+      if (!this.d$asboolean() || mc.field_1724.method_6101() || mc.field_1724.method_5799()) {
          return false;
       }
 
@@ -1592,11 +1592,11 @@ public final class sb extends s4 implements tc {
       return true;
    }
 
-   private boolean k() {
+   private boolean k$asboolean() {
       int var1 = this.l();
-      if (this.n() && var1 >= 0 && var1 <= 6 && this.aR - this.a >= 6) {
+      if (this.n$asboolean() && var1 >= 0 && var1 <= 6 && this.aR - this.a >= 6) {
          this.a = this.aR;
-         if (this.u() < 0) {
+         if (this.u$asint() < 0) {
             return false;
          }
 
@@ -1607,7 +1607,7 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   private void b() {
+   private void b$asvoid() {
       int var1 = mc.field_1724.method_7344().method_7586();
       if (var1 > 10 && !mc.field_1724.method_6115()) {
          this.o.K();
@@ -1618,15 +1618,15 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   private boolean K() {
-      if (this.ax == sb.w.X && this.aS != sb.e.g) {
+   private boolean K$asboolean() {
+      if (this.ax == sb.Type_w.X && this.aS != sb.Type_e.g) {
          return false;
       }
 
       int var1 = this.l();
       int var2 = com.blacklistclient.w.A(mc.field_1724);
-      double var3 = this.e();
-      int var5 = this.v();
+      double var3 = this.e$asdouble();
+      int var5 = this.v$asint();
       int var6 = (var1 < 0 || var1 > i(var3) / (1 + var5) * 1.35 + 25.0) && var2 > var3 / 1000.0 * 2.6 + 5.0 ? 1 : 0;
       int var7 = var1 >= 0 && var1 <= (var5 >= 1 ? 40 : 60) ? 1 : 0;
       int var8 = var2 <= 3 ? 1 : 0;
@@ -1634,40 +1634,40 @@ public final class sb extends s4 implements tc {
          return false;
       }
 
-      int var9 = var1 >= 0 && var1 <= this.s() ? 1 : 0;
-      int var10 = !this.t() || this.J() <= 0 && !this.R(wh.z.S) ? 0 : 1;
-      boolean var11 = this.R(wh.z.Z);
-      sb.e var12 = null;
-      if (var9 == 0 || var10 == 0 && this.u() < 0) {
+      int var9 = var1 >= 0 && var1 <= this.s$asint() ? 1 : 0;
+      int var10 = !this.t() || this.J$asint() <= 0 && !this.R(wh.Type_z.S) ? 0 : 1;
+      boolean var11 = this.R(wh.Type_z.Z);
+      sb.Type_e var12 = null;
+      if (var9 == 0 || var10 == 0 && this.u$asint() < 0) {
          if (var9 != 0 && var1 <= 40) {
-            var12 = sb.e.w;
+            var12 = sb.Type_e.w;
          }
       } else {
-         var12 = sb.e.I;
+         var12 = sb.Type_e.I;
       }
 
       if (var12 == null && var2 <= 20 && var11) {
-         var12 = sb.e.I;
+         var12 = sb.Type_e.I;
       }
 
       if (var12 == null && var2 <= 6) {
-         var12 = sb.e.w;
+         var12 = sb.Type_e.w;
       }
 
       if (var12 == null && var7 != 0) {
-         var12 = var10 == 0 && this.u() < 0 ? sb.e.w : sb.e.I;
+         var12 = var10 == 0 && this.u$asint() < 0 ? sb.Type_e.w : sb.Type_e.I;
       }
 
       if (var12 == null && var8 != 0) {
-         var12 = var11 ? sb.e.I : sb.e.w;
+         var12 = var11 ? sb.Type_e.I : sb.Type_e.w;
       }
 
       if (var12 == null) {
          return false;
       }
 
-      if (var12 == sb.e.w && this.B.isEmpty()) {
-         this.B = var2 <= 6 ? this.U() : "the elytra is worn out and cannot be mended";
+      if (var12 == sb.Type_e.w && this.B.isEmpty()) {
+         this.B = var2 <= 6 ? this.U$asString() : "the elytra is worn out and cannot be mended";
       }
 
       this.aS = var12;
@@ -1675,9 +1675,9 @@ public final class sb extends s4 implements tc {
       this.a6 = 0;
       this.aL = -1000;
       this.b(
-         wt.s.R, var12 == sb.e.I ? "Landing for a stop (" + (var9 != 0 ? "mend or swap the elytra" : "elytra low") + ")" : "Landing to stop safely: " + this.B
+         wt.s.R, var12 == sb.Type_e.I ? "Landing for a stop (" + (var9 != 0 ? "mend or swap the elytra" : "elytra low") + ")" : "Landing to stop safely: " + this.B
       );
-      this.k(sb.w.X);
+      this.k(sb.Type_w.X);
       return true;
    }
 
@@ -1685,8 +1685,8 @@ public final class sb extends s4 implements tc {
       return var0 / 27.0 + 50.0;
    }
 
-   private int s() {
-      int var1 = this.v();
+   private int s$asint() {
+      int var1 = this.v$asint();
       int var2 = this.r();
       return Math.max(var1 >= 3 ? 50 : (var1 >= 1 ? 80 : 110), (int)(var2 * (var1 >= 3 ? 0.15 : (var1 >= 1 ? 0.2 : 0.27))));
    }
@@ -1695,7 +1695,7 @@ public final class sb extends s4 implements tc {
       return this.e.getValue() && tn.S(mc.field_1724.method_6118(class_1304.field_6174)) && this.h < 3;
    }
 
-   private String U() {
+   private String U$asString() {
       int var1 = com.blacklistclient.w.A(mc.field_1724);
       return var1 == 0 ? "it ran out of rockets" : "only " + var1 + " rockets are left";
    }
@@ -1720,7 +1720,7 @@ public final class sb extends s4 implements tc {
       this.aL = this.aR;
       double var2 = mc.field_1724.method_23317();
       double var4 = mc.field_1724.method_23321();
-      l8.h var7 = new l8.h() {
+      l8.Type_h var7 = new l8.Type_h() {
          @Override
          public int surface(int var1, int var2x) {
             return sb.this.C(var1, var2x);
@@ -1732,7 +1732,7 @@ public final class sb extends s4 implements tc {
          }
       };
       l8.c var6;
-      if (this.aS == sb.e.g) {
+      if (this.aS == sb.Type_e.g) {
          if (this.C(class_3532.method_15357(this.ab), class_3532.method_15357(this.aA)) == Integer.MIN_VALUE) {
             return;
          }
@@ -1761,7 +1761,7 @@ public final class sb extends s4 implements tc {
 
          if (var6 == null && this.a0 >= 40) {
             this.B = "there is no safe place to land near the destination";
-            this.aS = sb.e.w;
+            this.aS = sb.Type_e.w;
             return;
          }
       } else {
@@ -1781,7 +1781,7 @@ public final class sb extends s4 implements tc {
 
       for (int var15 = 0; var6 != null && var15 < 4 && this.U(var6); var15++) {
          double var16 = Math.toRadians(90 * var15 + 45);
-         var6 = l8.b(var7, var6.x() + Math.cos(var16) * 60.0, var6.z() + Math.sin(var16) * 60.0, var2, var4, 90, this.aS != sb.e.g && var1, true);
+         var6 = l8.b(var7, var6.x() + Math.cos(var16) * 60.0, var6.z() + Math.sin(var16) * 60.0, var2, var4, 90, this.aS != sb.Type_e.g && var1, true);
       }
 
       if (var6 != null && !this.U(var6)) {
@@ -1810,7 +1810,7 @@ public final class sb extends s4 implements tc {
       return false;
    }
 
-   private void D() {
+   private void D$asvoid() {
       if (this.aj != null) {
          this.ag.add(this.aj);
          q8.G(this.getName(), "Landing spot {} set aside", class_2338.method_49638(this.aj).method_23854());
@@ -1823,7 +1823,7 @@ public final class sb extends s4 implements tc {
 
    private boolean B(int var1, int var2, int var3) {
       l8.g var4 = this.C(var1, var2, var3);
-      return var4 == l8.g.M ? this.aU || this.aS == sb.e.w : var4 != l8.g.e && var4 != l8.g.C;
+      return var4 == l8.g.M ? this.aU || this.aS == sb.Type_e.w : var4 != l8.g.e && var4 != l8.g.C;
    }
 
    int C(int var1, int var2) {
@@ -1915,7 +1915,7 @@ public final class sb extends s4 implements tc {
       return mc.field_1687.method_2935().method_2857(var5 >> 4, var6 >> 4, class_2806.field_12803, false) != null;
    }
 
-   private int w() {
+   private int w$asint() {
       if (this.aR - this.ah >= 20 || this.a9 == Integer.MIN_VALUE) {
          this.ah = this.aR;
          int var1 = mc.field_1724.method_31477();
@@ -1937,7 +1937,7 @@ public final class sb extends s4 implements tc {
       return this.a9;
    }
 
-   private boolean u() {
+   private boolean u$asboolean() {
       int var1 = mc.field_1724.method_31477();
       int var2 = mc.field_1724.method_31479();
       int var3 = Integer.MIN_VALUE;
@@ -1948,7 +1948,7 @@ public final class sb extends s4 implements tc {
          }
       }
 
-      return var3 != Integer.MIN_VALUE && mc.field_1724.method_23318() < var3 + 20 && this.n() < 200;
+      return var3 != Integer.MIN_VALUE && mc.field_1724.method_23318() < var3 + 20 && this.n$asint() < 200;
    }
 
    private boolean K(int var1) {
@@ -1969,7 +1969,7 @@ public final class sb extends s4 implements tc {
       return true;
    }
 
-   private Float y() {
+   private Float y$asFloat() {
       class_243 var1 = mc.field_1724.method_33571();
       if (this.A(var1, new class_243(0.0, 1.0, 0.0), 2.2)) {
          return null;
@@ -2011,7 +2011,7 @@ public final class sb extends s4 implements tc {
       return var5.method_17783() == class_240.field_1332;
    }
 
-   private boolean d() {
+   private boolean d$asboolean() {
       class_1799 var1 = mc.field_1724.method_6118(class_1304.field_6174);
       return var1.method_31574(class_1802.field_8833) && class_1309.method_63624(var1, class_1304.field_6174);
    }
@@ -2026,7 +2026,7 @@ public final class sb extends s4 implements tc {
       return var1.method_31574(class_1802.field_8833) ? var1.method_7936() : 432;
    }
 
-   private int v() {
+   private int v$asint() {
       class_1799 var1 = mc.field_1724.method_6118(class_1304.field_6174);
 
       for (Entry var3 : var1.method_58657().method_57539()) {
@@ -2038,7 +2038,7 @@ public final class sb extends s4 implements tc {
       return 0;
    }
 
-   private int u() {
+   private int u$asint() {
       int var1 = Math.max(0, this.l());
       int var2 = -1;
       int var3 = var1;
@@ -2058,13 +2058,13 @@ public final class sb extends s4 implements tc {
    }
 
    private boolean E() {
-      int var1 = this.u();
+      int var1 = this.u$asint();
       if (var1 < 0) {
          return false;
       }
 
       cr.y(this, () -> {
-         int var1x = this.u();
+         int var1x = this.u$asint();
          if (var1x >= 0) {
             class_1661 var2 = mc.field_1724.method_31548();
             var2.method_61496(var1x);
@@ -2078,7 +2078,7 @@ public final class sb extends s4 implements tc {
       return true;
    }
 
-   private int J() {
+   private int J$asint() {
       int var1 = 0;
 
       for (int var2 = 0; var2 < 9; var2++) {
@@ -2091,7 +2091,7 @@ public final class sb extends s4 implements tc {
       return var1;
    }
 
-   private boolean B() {
+   private boolean B$asboolean() {
       for (int var1 = 9; var1 < 36; var1++) {
          if (com.blacklistclient.w.P(mc.field_1724.method_31548().method_5438(var1))) {
             return true;
@@ -2101,7 +2101,7 @@ public final class sb extends s4 implements tc {
       return false;
    }
 
-   private void N() {
+   private void N$asvoid() {
       if (this.ac < 0) {
          this.ac = this.aR;
       }
@@ -2149,7 +2149,7 @@ public final class sb extends s4 implements tc {
       return var4;
    }
 
-   public static class_10185 O() {
+   public static class_10185 O$asclass_10185() {
       if (az != null && az.isEnabled()) {
          sb var0 = az;
          class_310 var1 = class_310.method_1551();
@@ -2170,7 +2170,7 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   private double e() {
+   private double e$asdouble() {
       return Math.hypot(this.ab - mc.field_1724.method_23317(), this.aA - mc.field_1724.method_23321());
    }
 
@@ -2180,7 +2180,7 @@ public final class sb extends s4 implements tc {
       return Math.max(this.m == class_1937.field_25181 ? 150.0 : 140.0, Math.min(this.aD.getValue(), var5));
    }
 
-   private double T() {
+   private double T$asdouble() {
       double var1 = this.p(this.ab, this.aA);
       double var3 = Math.max(0.0, mc.field_1724.method_23318() - var1 - 14.0);
       return 45.0 + var3 / 0.095 + 60.0;
@@ -2190,7 +2190,7 @@ public final class sb extends s4 implements tc {
       class_243 var1 = mc.field_1724.method_73189();
       if (this.aN != null) {
          double var2 = Math.hypot(var1.field_1352 - this.aN.field_1352, var1.field_1350 - this.aN.field_1350);
-         if (this.ap != null && var1.method_1022(this.aN.method_1019(this.ap)) > 4.0 && this.n()) {
+         if (this.ap != null && var1.method_1022(this.aN.method_1019(this.ap)) > 4.0 && this.n$asboolean()) {
             if (this.aR - this.r > 200) {
                this.r = this.aR;
                this.R = 0;
@@ -2205,7 +2205,7 @@ public final class sb extends s4 implements tc {
             this.d += var2;
          }
 
-         double var4 = (Math.hypot(this.ab - this.aN.field_1352, this.aA - this.aN.field_1350) - this.e()) * 20.0;
+         double var4 = (Math.hypot(this.ab - this.aN.field_1352, this.aA - this.aN.field_1350) - this.e$asdouble()) * 20.0;
          this.C = this.C == 0.0 ? var4 : this.C * 0.97 + var4 * 0.03;
       }
 
@@ -2220,9 +2220,9 @@ public final class sb extends s4 implements tc {
    }
 
    private String p() {
-      double var1 = this.e();
+      double var1 = this.e$asdouble();
       StringBuilder var3 = new StringBuilder(N(var1)).append(" blocks left");
-      if (this.C > 2.0 && this.ax != sb.w.A) {
+      if (this.C > 2.0 && this.ax != sb.Type_w.A) {
          var3.append(", about ").append(tc.T((long)(var1 / this.C * 1000.0)));
       }
 
@@ -2310,7 +2310,7 @@ public final class sb extends s4 implements tc {
             class_12180.method_75546(new class_243(this.ab, var2, this.aA), new class_243(this.ab, var2 + 256.0, this.aA), ei.D(var1, 0.9), 3.0F)
                .method_75533();
             class_243 var4 = mc.field_1724.method_73189();
-            if (!this.aK.isEmpty() && this.ax != sb.w.T && mc.field_1724.method_6128()) {
+            if (!this.aK.isEmpty() && this.ax != sb.Type_w.T && mc.field_1724.method_6128()) {
                for (class_243 var6 : this.aK) {
                   class_12180.method_75546(var4, var6, ei.D(var1, 0.8), 2.0F).method_75533();
                   var4 = var6;
@@ -2341,7 +2341,7 @@ public final class sb extends s4 implements tc {
    @Override
    public tc.g hudCard() {
       if (this.isInGame() && this.ar.getValue() && this.isRuntimeActive() && this.M && mc.field_1687 == this.v) {
-         double var1 = this.af <= 0.0 ? -1.0 : Math.clamp(1.0 - this.e() / this.af, 0.0, 1.0);
+         double var1 = this.af <= 0.0 ? -1.0 : Math.clamp(1.0 - this.e$asdouble() / this.af, 0.0, 1.0);
          int var3 = this.l();
          String var4 = this.getStatus();
          return new tc.g(
@@ -2356,19 +2356,19 @@ public final class sb extends s4 implements tc {
       }
    }
 
-   public sb.w z() {
+   public sb.Type_w z() {
       return this.ax;
    }
 
-   public boolean N() {
+   public boolean N$asboolean() {
       return this.M;
    }
 
-   public double g() {
-      return this.M && mc != null && mc.field_1724 != null ? this.e() : -1.0;
+   public double g$asdouble() {
+      return this.M && mc != null && mc.field_1724 != null ? this.e$asdouble() : -1.0;
    }
 
-   public int Z() {
+   public int Z$asint() {
       return this.Y;
    }
 
@@ -2376,13 +2376,13 @@ public final class sb extends s4 implements tc {
       return this.aj;
    }
 
-   enum e {
+   enum Type_e {
       g,
       I,
       w;
    }
 
-   enum n {
+   enum Type_n {
       Y,
       b,
       i,
@@ -2391,7 +2391,7 @@ public final class sb extends s4 implements tc {
       n;
    }
 
-   public enum w {
+   public enum Type_w {
       u,
       K,
       Q,

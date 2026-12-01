@@ -14,7 +14,7 @@ public class qbadd2a05e36ac0a0 {
    private void s(double var1, double var3, CallbackInfo var5) {
       class_1297 var6 = (class_1297)this;
       class_310 var7 = class_310.method_1551();
-      if (wp.o() != wp.z.D && var6 == var7.field_1724) {
+      if (wp.o$aswp_z() != wp.z.D && var6 == var7.field_1724) {
          wp.E(var1, var3);
          var5.cancel();
       }

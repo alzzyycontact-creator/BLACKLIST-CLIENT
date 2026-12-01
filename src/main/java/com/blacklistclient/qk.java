@@ -199,7 +199,7 @@ public final class qk {
       } else {
          String var1;
          try {
-            var1 = D(this.Z());
+            var1 = D$asString(this.Z());
          } catch (IllegalArgumentException var3) {
             q8.u("Config", "Profile " + this.J + " was not saved; its previous saved copy is unchanged", var3);
             return;
@@ -317,7 +317,7 @@ public final class qk {
       return this.u.resolve(var1 + ".json");
    }
 
-   public List<String> h() {
+   public List<String> h$asList() {
       try {
          if (!Files.isDirectory(this.u)) {
             return List.of();
@@ -343,7 +343,7 @@ public final class qk {
       }
    }
 
-   public void h() {
+   public void h$asvoid() {
       if (this.cI != null) {
          this.v();
       } else {
@@ -355,7 +355,7 @@ public final class qk {
       try {
          this.j.I();
          Path var2 = this.n(var1);
-         r(var2, D(this.Z()));
+         r(var2, D$asString(this.Z()));
          r(this.cK, var1);
          this.a.B.e(this.J, var1);
          this.a.d.s(this.J, var1);
@@ -387,7 +387,7 @@ public final class qk {
          r(this.cK, var1);
 
          try {
-            this.D(var3);
+            this.D$asvoid(var3);
          } catch (RuntimeException var6) {
             r(this.cK, var4);
             throw var6;
@@ -439,9 +439,9 @@ public final class qk {
          } else {
             Path var2 = this.b.resolve("modules.json");
             if (Files.exists(var2)) {
-               this.D(this.p(var2));
+               this.D$asvoid(this.p(var2));
                q8.G("Config", "Migrated legacy {} to schema 2", var2);
-               this.h();
+               this.h$asvoid();
             }
          }
       } catch (Exception var4) {
@@ -467,7 +467,7 @@ public final class qk {
             Path var2 = Files.createTempFile(this.u, "blacklist-recovery-", ".tmp");
 
             try {
-               Files.writeString(var2, D(this.Z()));
+               Files.writeString(var2, D$asString(this.Z()));
                long var3 = 1L;
 
                String var5;
@@ -548,7 +548,7 @@ public final class qk {
             throw new FileAlreadyExistsException("Choose a new profile name or explicitly confirm replacement.");
          }
 
-         String var6 = D(var2);
+         String var6 = D$asString(var2);
          if (var3) {
             r(var5, var6);
          } else {
@@ -573,7 +573,7 @@ public final class qk {
       return this.U(H());
    }
 
-   private static String D(JsonObject var0) {
+   private static String D$asString(JsonObject var0) {
       com.blacklistclient.h.E(var0);
       String var1 = M.toJson(var0);
       return var1.getBytes(StandardCharsets.UTF_8).length <= 131072 ? var1 : var0.toString();
@@ -628,7 +628,7 @@ public final class qk {
       return var2;
    }
 
-   private void D(JsonObject var1) {
+   private void D$asvoid(JsonObject var1) {
       this.J(var1, H());
    }
 

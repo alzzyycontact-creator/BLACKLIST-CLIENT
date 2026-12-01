@@ -33,7 +33,7 @@ public final class ax {
       this.z = this.o + (int)((Math.random() - 0.5) * 2.0 * var1);
    }
 
-   public void X() {
+   public void X$asvoid() {
       if (!this.v && this.c >= this.z) {
          this.v = true;
          this.E = System.currentTimeMillis();
@@ -83,7 +83,7 @@ public final class ax {
       this.U();
    }
 
-   public boolean X() {
+   public boolean X$asboolean() {
       return this.v;
    }
 }

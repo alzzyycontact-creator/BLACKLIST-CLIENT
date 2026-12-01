@@ -56,7 +56,7 @@ public final class lo extends lc {
       }
    }
 
-   public boolean T() {
+   public boolean T$asboolean() {
       if (!this.M) {
          return false;
       }
@@ -82,7 +82,7 @@ public final class lo extends lc {
 
    private boolean j(int var1) {
       if (var1 == 262) {
-         return this.T();
+         return this.T$asboolean();
       }
 
       if ((var1 == 264 || var1 == 265 || var1 == 256) && !this.J().isEmpty()) {
@@ -98,7 +98,7 @@ public final class lo extends lc {
       }
    }
 
-   public void T() {
+   public void T$asvoid() {
       this.Q = true;
    }
 

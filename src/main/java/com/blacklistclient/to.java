@@ -16,7 +16,7 @@ public final class to implements d {
    private double H = 4.0;
    private boolean Y;
 
-   public boolean i(h0.s var1, long var2) {
+   public boolean i(h0.Type_s var1, long var2) {
       yl var4 = var1.playback();
       jy var5 = var1.lyrics();
       int var6 = var4 != null && var2 - var4.observedAt() > 4000000000L ? 1 : 0;

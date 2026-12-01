@@ -22,7 +22,7 @@ public class q3a486acf2532a142 {
       this.Y = var6 != null && var6.c();
       if (this.Y) {
          var1.method_51448().pushMatrix();
-         var1.method_51448().translate(0.0F, -var1.method_51443() * (1.0F - var6.L()));
+         var1.method_51448().translate(0.0F, -var1.method_51443() * (1.0F - var6.L$asfloat()));
       }
    }
 

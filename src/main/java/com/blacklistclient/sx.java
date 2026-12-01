@@ -28,7 +28,7 @@ public final class sx {
          try {
             var0.method_51448().translate(var13.x() + var13.width() / 2.0F, var13.y() + var13.height() / 2.0F);
             var0.method_51448().rotate((float)var4.S(var1, var3));
-            float var14 = (float)var4.q(var1, var3);
+            float var14 = (float)var4.q$asdouble(var1, var3);
             var0.method_51448().scale(var14, var14);
             var0.method_25293(
                class_10799.field_56883,

@@ -54,7 +54,7 @@ public final class ck {
 
       for (bz var4 : this.z) {
          var4.S = false;
-         var4.X = bz.o.H;
+         var4.X = bz.Type_o.H;
          var4.M = var4.x = 0.0;
          var4.k = "";
       }
@@ -80,7 +80,7 @@ public final class ck {
          this.p = var4;
          this.u = var6;
          this.d = true;
-         this.e = var1.r == ic.u.q ? var8 : 0.0;
+         this.e = var1.r == ic.Type_u.q ? var8 : 0.0;
       }
 
       this.B = var2;
@@ -90,7 +90,7 @@ public final class ck {
       this.K = this.K + (var2 - this.K) * var25;
       this.p = this.p + (var4 - this.p) * var25;
       this.u = this.u + (var6 - this.u) * var25;
-      double var27 = var1.r == ic.u.T ? 0.0 : var8;
+      double var27 = var1.r == ic.Type_u.T ? 0.0 : var8;
       this.e = J(this.e + J(var27 - this.e) * h(2.5, var16));
       this.X += var16;
       int var29 = var12 * var12 + var14 * var14 > 1.0E-4 ? 1 : 0;
@@ -104,11 +104,11 @@ public final class ck {
             var35.g();
          }
 
-         if (var35.X != bz.o.H) {
+         if (var35.X != bz.Type_o.H) {
             u7.m(var35, var1, var16);
          }
 
-         if (var35.X == bz.o.H && var34 < var33) {
+         if (var35.X == bz.Type_o.H && var34 < var33) {
             var35.x -= var16;
             if (!(var35.x > 0.0)) {
                String var36 = this.Z.next(this.X, this.r);
@@ -128,7 +128,7 @@ public final class ck {
                   var35.u = var1.Y * (0.65 + this.r.nextDouble() * 0.7);
                   var35.P = this.R;
                   var35.S = true;
-                  var35.X = bz.o.B;
+                  var35.X = bz.Type_o.B;
                   u7.m(var35, var1, 0.0);
                }
             }

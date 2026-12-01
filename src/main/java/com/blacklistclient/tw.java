@@ -104,7 +104,7 @@ public final class tw {
       }
    }
 
-   public int[] p() {
+   public int[] p$asArrayint() {
       return (int[])this.h.clone();
    }
 
@@ -256,7 +256,7 @@ public final class tw {
    }
 
    private class_2338 L() {
-      return hu.f().F(hu.q.k);
+      return hu.f$ashu().F(hu.Type_q.k);
    }
 
    public void D(class_2338 var1) {
@@ -270,8 +270,8 @@ public final class tw {
 
    public void c(class_1703 var1) {
       if (var1 instanceof class_1716 var2) {
-         hu var3 = hu.f();
-         if (this.d || var3.f() == hu.q.k && var3.z() == var2.field_7763) {
+         hu var3 = hu.f$ashu();
+         if (this.d || var3.f$ashu_q() == hu.Type_q.k && var3.z() == var2.field_7763) {
             this.z = var2;
             this.I.clear();
             this.d = this.L = this.S = false;
@@ -374,7 +374,7 @@ public final class tw {
       return true;
    }
 
-   private boolean p() {
+   private boolean p$asboolean() {
       if (this.I.size() < 9) {
          return false;
       }
@@ -392,12 +392,12 @@ public final class tw {
       if (var1.method_7960()) {
          if (this.e == tw.w.I && this.g(true)) {
             this.e = tw.w.m;
-            if (!this.p() && !this.M && this.J && l4.K().u() == this.b) {
+            if (!this.p$asboolean() && !this.M && this.J && l4.K$asl4().u() == this.b) {
                yq.E("Blackjack FO", (this.b ? "Dealer" : "Player") + " draw ready");
             } else {
                this.l();
             }
-         } else if (this.e != tw.w.m || !this.p() && !this.M && this.g(true)) {
+         } else if (this.e != tw.w.m || !this.p$asboolean() && !this.M && this.g(true)) {
             if (this.e == tw.w.H) {
                this.Z(false);
                if (this.e == tw.w.H && this.g(false)) {
@@ -465,15 +465,15 @@ public final class tw {
          int var2 = this.e == tw.w.s ? this.H() : -1;
          if (var2 > 0 && this.x(var2)) {
             this.p = true;
-            l4 var4 = l4.K();
+            l4 var4 = l4.K$asl4();
             this.Y = var4.S();
             this.P = var4.h();
             yq.E(
                "Blackjack FO",
                "Started rigging " + var2 + " for " + (var4.u() ? "dealer" : "player") + " on " + var1 + ": player=" + var4.R() + " dealer=" + var4.Y()
             );
-         } else if (this.e == tw.w.s && (l4.K().u() || l4.K().R() >= 12)) {
-            l4 var3 = l4.K();
+         } else if (this.e == tw.w.s && (l4.K$asl4().u() || l4.K$asl4().R() >= 12)) {
+            l4 var3 = l4.K$asl4();
             yq.E(
                "Blackjack FO",
                (var3.u() ? "Dealer" : "Player")
@@ -488,7 +488,7 @@ public final class tw {
                   + " cards="
                   + var3.S()
                   + " pending="
-                  + var3.X()
+                  + var3.X$asint()
                   + " player="
                   + var3.R()
                   + " dealer="
@@ -515,12 +515,12 @@ public final class tw {
             }
          }
 
-         l4 var7 = l4.K();
+         l4 var7 = l4.K$asl4();
          if (this.p && (var7.S() != this.Y || !var7.h().equals(this.P))) {
             this.p = false;
          }
 
-         tw.k var8 = new tw.k(var7.h(), var7.R(), var7.Y(), var7.i(), var7.c(), var7.S(), var7.X(), var2);
+         tw.k var8 = new tw.k(var7.h(), var7.R(), var7.Y(), var7.i(), var7.c(), var7.S(), var7.X$asint(), var2);
          if (!var8.equals(this.g)) {
             this.g = var8;
             this.i = var7.u() ? var7.V(var1) : var7.j(var1);
@@ -627,7 +627,7 @@ public final class tw {
          int[] var6 = new int[9];
          boolean[] var7 = new boolean[9];
          boolean[] var8 = new boolean[36];
-         l4 var9 = l4.K();
+         l4 var9 = l4.K$asl4();
          this.b = var9.u();
          int var10 = var9.Y();
          boolean var11 = var9.c();
@@ -811,7 +811,7 @@ public final class tw {
          if (var1.field_1724.field_7512 != this.z) {
             this.A("container closed during transfer");
          } else {
-            if (this.e != tw.w.m || this.J && l4.K().u() == this.b && (this.v == null || !(var1.field_1724.method_5707(class_243.method_24953(this.v)) > 64.0))
+            if (this.e != tw.w.m || this.J && l4.K$asl4().u() == this.b && (this.v == null || !(var1.field_1724.method_5707(class_243.method_24953(this.v)) > 64.0))
                )
              {
                if (this.e != tw.w.m && System.nanoTime() > this.u) {

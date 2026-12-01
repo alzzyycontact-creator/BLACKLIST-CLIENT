@@ -44,7 +44,7 @@ public final class l4 {
    private l4() {
    }
 
-   public static l4 K() {
+   public static l4 K$asl4() {
       return K;
    }
 
@@ -58,7 +58,7 @@ public final class l4 {
 
    public void H(class_310 var1, boolean var2) {
       if (!this.D) {
-         q7.u().U();
+         q7.u$asq7().U();
          this.H.clear();
          this.x.clear();
          this.N = 0;
@@ -119,7 +119,7 @@ public final class l4 {
                      while (var11-- > 0 && var8 < var7) {
                         int var12 = this.B(var1, var2, (Integer)var10.getKey());
                         if (var12 >= 1 && var12 <= 10) {
-                           var2.S(var12, (Integer)var10.getKey());
+                           var2.S$asvoid(var12, (Integer)var10.getKey());
                            this.G(var12);
                            this.F--;
                            var8++;
@@ -356,7 +356,7 @@ public final class l4 {
       }
    }
 
-   private int T() {
+   private int T$asint() {
       int var1 = 0;
 
       for (List var3 : this.H) {
@@ -502,7 +502,7 @@ public final class l4 {
 
    private int k(class_9209 var1) {
       tw var2 = tw.s();
-      return this.M && var2.K() ? var2.U(var1.comp_2315()) : q7.u().c(var1);
+      return this.M && var2.K() ? var2.U(var1.comp_2315()) : q7.u$asq7().c(var1);
    }
 
    private int B(class_310 var1, q7 var2, int var3) {
@@ -511,7 +511,7 @@ public final class l4 {
          if (var5 != null && !var5.method_7960() && var5.method_31574(class_1802.field_8204)) {
             class_9209 var6 = (class_9209)var5.method_57353().method_58694(class_9334.field_49646);
             if (var6 != null && var6.comp_2315() == var3) {
-               if (hu.f().E(hu.q.k)) {
+               if (hu.f$ashu().E(hu.Type_q.k)) {
                   return this.k(var6);
                }
 
@@ -531,7 +531,7 @@ public final class l4 {
                if (var7 != null && !var7.method_7960() && var7.method_31574(class_1802.field_8204)) {
                   class_9209 var8 = (class_9209)var7.method_57353().method_58694(class_9334.field_49646);
                   if (var8 != null && var8.comp_2315() == var3) {
-                     if (hu.f().E(hu.q.k)) {
+                     if (hu.f$ashu().E(hu.Type_q.k)) {
                         return this.k(var8);
                      }
 
@@ -560,7 +560,7 @@ public final class l4 {
    }
 
    private void J() {
-      q7.u().U();
+      q7.u$asq7().U();
       this.H.clear();
       this.x.clear();
       this.e = null;
@@ -578,7 +578,7 @@ public final class l4 {
    }
 
    public int R() {
-      return this.T();
+      return this.T$asint();
    }
 
    public int Y() {
@@ -795,7 +795,7 @@ public final class l4 {
       }
    }
 
-   public void X() {
+   public void X$asvoid() {
       this.G = -1;
       this.h = -1;
       if (this.n == l4.t.R) {
@@ -831,7 +831,7 @@ public final class l4 {
       }
    }
 
-   public int k() {
+   public int k$asint() {
       return this.n == l4.t.R ? -1 : this.g;
    }
 
@@ -882,11 +882,11 @@ public final class l4 {
       return this.G;
    }
 
-   public int K() {
+   public int K$asint() {
       return this.h;
    }
 
-   public String T() {
+   public String T$asString() {
       return this.G < 1 ? "-1" : this.A();
    }
 
@@ -915,11 +915,11 @@ public final class l4 {
       return this.N;
    }
 
-   public int X() {
+   public int X$asint() {
       return this.F;
    }
 
-   public boolean k() {
+   public boolean k$asboolean() {
       return this.d;
    }
 

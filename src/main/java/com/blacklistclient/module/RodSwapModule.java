@@ -491,7 +491,7 @@ public final class RodSwapModule extends Module {
          } else {
             AuraModule var1 = AuraModule.R();
             if (var1 != null && var1.isRuntimeActive()) {
-               class_1309 var3 = var1.B();
+               class_1309 var3 = var1.B$asclass_1309();
                int var19 = var3 instanceof class_1657;
                boolean var11 = false;
                byte var10 = (byte)var19;
@@ -510,7 +510,12 @@ public final class RodSwapModule extends Module {
                         cr.y(
                            this,
                            () -> this.c(var2, var5),
-                           () -> this.x(System.nanoTime()) && this.d(var5) && this.L(var2) && this.L == var2 && var1.B() == var2 && this.V() == var2
+                           () -> this.x(System.nanoTime())
+                              && this.d(var5)
+                              && this.L(var2)
+                              && this.L == var2
+                              && var1.B$asclass_1309() == var2
+                              && this.V() == var2
                         );
                      }
                   }

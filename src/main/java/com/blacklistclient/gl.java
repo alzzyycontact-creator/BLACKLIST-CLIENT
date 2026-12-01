@@ -16,18 +16,18 @@ public final class gl {
    private static final int R = -4671294;
    private static final int L = 805306368;
    private static final class_2960 s = class_2960.method_60655("blacklist-client", "textures/gui/logo.png");
-   private static final gl.z y = new gl.z(gl.s.g, "Island Lyrics preview line", "sample", true, 0.0);
+   private static final gl.Type_z y = new gl.Type_z(gl.Type_s.g, "Island Lyrics preview line", "sample", true, 0.0);
    private final gl.r z = new gl.r(44.0F, 170.0F, 19.0F);
    private final gl.r u = new gl.r(14.0F, 170.0F, 19.0F);
    private final gl.r v = new gl.r(0.0F, 90.0F, 18.0F);
    private final gl.r F = new gl.r(0.0F, 120.0F, 20.0F);
-   private gl.z n = gl.z.IDLE;
-   private gl.z I = gl.z.IDLE;
+   private gl.Type_z n = gl.Type_z.IDLE;
+   private gl.Type_z I = gl.Type_z.IDLE;
    private long p;
    private long Q;
    private double A;
 
-   static gl.z h(h0.s var0, long var1) {
+   static gl.Type_z h(h0.Type_s var0, long var1) {
       yl var3 = var0 == null ? null : var0.playback();
       if (var3 != null && var1 - var3.observedAt() <= 4000000000L) {
          String var4 = var3.key();
@@ -40,23 +40,23 @@ public final class gl {
                double var10 = var5.S().get(var8).seconds();
                double var12 = var8 + 1 < var5.S().size() ? var5.S().get(var8 + 1).seconds() : var3.duration();
                double var14 = Math.clamp((var6 - var10) / Math.clamp(var12 - var10, 0.2, 18.0), 0.0, 1.0);
-               return new gl.z(gl.s.g, var9, "l" + var4 + "\u001f" + var8, true, var14);
+               return new gl.Type_z(gl.Type_s.g, var9, "l" + var4 + "\u001f" + var8, true, var14);
             }
          }
 
          String var16 = var3.artist().isBlank() ? var3.title() : var3.title() + "  ·  " + var3.artist();
-         return new gl.z(gl.s.Z, var16, "s" + var4, var3.playing(), 0.0);
+         return new gl.Type_z(gl.Type_s.Z, var16, "s" + var4, var3.playing(), 0.0);
       } else {
-         return gl.z.IDLE;
+         return gl.Type_z.IDLE;
       }
    }
 
-   public boolean I(h0.s var1, long var2) {
-      return h(var1, var2).kind != gl.s.X || this.F.t >= 0.02F;
+   public boolean I(h0.Type_s var1, long var2) {
+      return h(var1, var2).kind != gl.Type_s.X || this.F.t >= 0.02F;
    }
 
    public void K() {
-      this.n = this.I = gl.z.IDLE;
+      this.n = this.I = gl.Type_z.IDLE;
       this.z.H(44.0F);
       this.u.H(14.0F);
       this.v.H(0.0F);
@@ -65,15 +65,15 @@ public final class gl {
       this.A = 0.0;
    }
 
-   public void B(class_332 var1, int var2, int var3, int var4, h0.s var5, long var6) {
+   public void B(class_332 var1, int var2, int var3, int var4, h0.Type_s var5, long var6) {
       float var8 = this.Q == 0L ? 0.0F : Math.min(0.05F, (float)(var6 - this.Q) / 1.0E9F);
       this.Q = var6;
-      gl.z var9 = h(var5, var6);
+      gl.Type_z var9 = h(var5, var6);
       if (!var9.key.equals(this.n.key)) {
          this.I = this.n;
          this.n = var9;
          this.p = var6;
-         if (var9.kind == gl.s.g) {
+         if (var9.kind == gl.Type_s.g) {
             this.v.H(0.0F);
          }
       } else {
@@ -84,14 +84,14 @@ public final class gl {
          this.A = (this.A + var8 * 1.6 * Math.PI * 2.0) % (Math.PI * 2);
       }
 
-      float var10 = this.n.kind == gl.s.X ? 44.0F : B(this.n, var4);
-      float var11 = this.F.h(this.n.kind == gl.s.X ? 0.0F : 1.0F, var8);
+      float var10 = this.n.kind == gl.Type_s.X ? 44.0F : B(this.n, var4);
+      float var11 = this.F.h(this.n.kind == gl.Type_s.X ? 0.0F : 1.0F, var8);
       float var12 = this.z.h(var10, var8);
-      float var13 = this.u.h(this.n.kind == gl.s.X ? 14.0F : 20.0F, var8);
+      float var13 = this.u.h(this.n.kind == gl.Type_s.X ? 14.0F : 20.0F, var8);
       if (!(var11 < 0.02F)) {
          float var14 = u(Math.clamp((float)(var6 - this.p) / 3.8E8F, 0.0F, 1.0F));
          float var15 = 0.0F;
-         if (this.n.kind == gl.s.g) {
+         if (this.n.kind == gl.Type_s.g) {
             float var16 = q2.U(this.n.text, 10.0) - (Math.round(var12) - 50);
             var15 = this.v.h(var16 <= 0.0F ? 0.0F : (float)Math.clamp(this.n.progress * (var16 + 30.0F) - 15.0, 0.0, var16), var8);
          }
@@ -102,7 +102,7 @@ public final class gl {
    }
 
    public void p(class_332 var1, int var2, int var3, int var4, long var5) {
-      gl.z var7 = this.n;
+      gl.Type_z var7 = this.n;
       this.n = y;
 
       try {
@@ -112,7 +112,7 @@ public final class gl {
       }
    }
 
-   private static float B(gl.z var0, int var1) {
+   private static float B(gl.Type_z var0, int var1) {
       return Math.clamp(q2.U(var0.text, 10.0) + 62.0F, 110.0F, Math.max(110, var1));
    }
 
@@ -127,7 +127,7 @@ public final class gl {
          var1.method_44379(var13 + 2, var14, var13 + var5 - 2, var14 + var6);
 
          try {
-            if (var8 < 1.0F && this.I.kind != gl.s.X) {
+            if (var8 < 1.0F && this.I.kind != gl.Type_s.X) {
                try (fp var17 = fp.O((1.0F - var8) * 0.5)) {
                   int var18 = Math.round(var8 * 3.0F);
                   this.X(var1, this.I, var13 - var18, var14, var5, var6, var11, 0.0F, 1.0F);
@@ -136,7 +136,7 @@ public final class gl {
             }
 
             try (fp var35 = fp.O(var8)) {
-               if (this.n.kind == gl.s.X) {
+               if (this.n.kind == gl.Type_s.X) {
                   double var36 = 0.5 + 0.5 * Math.sin(var11 / 9.0E8);
                   A(var1, var13 + var5 / 2.0F, var14 + var6 / 2.0F, 2.2F, ei.R(ez.a, 0.55 + 0.35 * var36));
                } else {
@@ -149,14 +149,14 @@ public final class gl {
       }
    }
 
-   private void X(class_332 var1, gl.z var2, int var3, int var4, int var5, int var6, long var7, float var9, float var10) {
+   private void X(class_332 var1, gl.Type_z var2, int var3, int var4, int var5, int var6, long var7, float var9, float var10) {
       float var11 = var4 + var6 / 2.0F;
       this.z(var1, var3 + 12, var11);
       D(var1, var3 + var5 - 22, var11, var2.playing, var7);
       int var12 = var3 + 23;
       int var13 = var5 - 50;
       double var14 = q2.e(var4, var6, 10.0);
-      if (var2.kind == gl.s.g) {
+      if (var2.kind == gl.Type_s.g) {
          var1.method_44379(var12 - 1, var4, var12 + var13 + 1, var4 + var6);
 
          try {
@@ -239,6 +239,16 @@ public final class gl {
       return 1.0F - var1 * var1 * var1;
    }
 
+   enum Type_s {
+      X,
+      Z,
+      g;
+   }
+
+   record Type_z(gl.Type_s kind, String text, String key, boolean playing, double progress) {
+      static final gl.Type_z IDLE = new gl.Type_z(gl.Type_s.X, "", "i", false, 0.0);
+   }
+
    static final class r {
       float t;
       float K;
@@ -268,15 +278,5 @@ public final class gl {
          this.t = var1;
          this.K = 0.0F;
       }
-   }
-
-   enum s {
-      X,
-      Z,
-      g;
-   }
-
-   record z(gl.s kind, String text, String key, boolean playing, double progress) {
-      static final gl.z IDLE = new gl.z(gl.s.X, "", "i", false, 0.0);
    }
 }

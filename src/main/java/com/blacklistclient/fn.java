@@ -38,7 +38,7 @@ public final class fn extends class_476 {
       this.N = var2;
       this.D = var3;
       this.U = var4;
-      cz var5 = cz.T();
+      cz var5 = cz.T$ascz();
       this.m = var5.x(var2.E, var3) + var5.x(var2.S, var4);
    }
 
@@ -62,12 +62,12 @@ public final class fn extends class_476 {
       }
 
       var3.method_5447(13, Q(var0.u(), class_2561.method_43470("Loot").method_27692(class_124.field_1068), var4));
-      long var5 = cz.T().x(var0.E, var1) + cz.T().x(var0.S, var2);
+      long var5 = cz.T$ascz().x(var0.E, var1) + cz.T$ascz().x(var0.S, var2);
       var3.method_5447(
          15,
          Q(
             new class_1799(class_1802.field_8581),
-            cz.T().r(var5),
+            cz.T$ascz().r(var5),
             List.of(class_2561.method_43470("Click to sell items").method_27695(new class_124[]{class_124.field_1080, class_124.field_1056}))
          )
       );
@@ -96,7 +96,7 @@ public final class fn extends class_476 {
    private void m() {
       ((class_1707)this.field_2797).method_34254(class_1799.field_8037);
       this.field_22787.method_1507(null);
-      cz.T().S(this.K);
+      cz.T$ascz().S(this.K);
    }
 
    public void method_25394(class_332 var1, int var2, int var3, float var4) {
@@ -133,8 +133,8 @@ public final class fn extends class_476 {
                      return true;
                   }
 
-                  cz.T().R(this.K, this.N.E, this.D);
-                  cz.T().R(this.K, this.N.S, this.U);
+                  cz.T$ascz().R(this.K, this.N.E, this.D);
+                  cz.T$ascz().R(this.K, this.N.S, this.U);
                   yp.K(this.m);
                   this.V = true;
                }

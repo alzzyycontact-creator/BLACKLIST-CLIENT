@@ -36,7 +36,7 @@ public final class yw {
       q1 var5 = (q1)var1;
       float var6 = var5.blacklist$emoteWeight();
       if (!(var6 <= 0.0F) && "ak47".equals(var5.blacklist$emoteProp())) {
-         PlayerModelModule var7 = PlayerModelModule.h();
+         PlayerModelModule var7 = PlayerModelModule.h$asPlayerModelModule();
          if (var7 != null && var7.g(var1)) {
             return false;
          }

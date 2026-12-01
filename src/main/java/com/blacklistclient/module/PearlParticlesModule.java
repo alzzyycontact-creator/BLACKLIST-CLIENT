@@ -29,7 +29,7 @@ public final class PearlParticlesModule extends Module {
    private final lo u = this.O("Fade Speed", "Opacity fade exponent", 2.0, 0.3, 2.0, 0.1);
    private final l3 o = this.addSetting(new l3("Color Animation", "Animate the theme gradient", false));
    private final HashMap<Integer, class_1684> e = new HashMap<>();
-   private final ArrayList<PearlParticlesModule.a> C = new ArrayList<>();
+   private final ArrayList<PearlParticlesModule.Type_a> C = new ArrayList<>();
    private final Random z = new Random();
    private Object i;
    private Object b;
@@ -125,7 +125,7 @@ public final class PearlParticlesModule extends Module {
                   for (int var11 = 0; var11 < this.I.getValue().intValue() && this.C.size() < 4096; var11++) {
                      this.C
                         .add(
-                           new PearlParticlesModule.a(
+                           new PearlParticlesModule.Type_a(
                               var8.method_73189(),
                               new class_243(
                                  (this.z.nextDouble() * 2.0 - 1.0) * var9,
@@ -156,7 +156,7 @@ public final class PearlParticlesModule extends Module {
    public boolean l(double var1) {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.isInGame() && this.i == getMc().field_1687) {
-            for (PearlParticlesModule.a var4 : this.C) {
+            for (PearlParticlesModule.Type_a var4 : this.C) {
                double var5 = this.h(var4, var1);
                if (var5 >= 0.001 && ei.R(this.A(var4, var1), var5) >>> 24 != 0) {
                   return true;
@@ -172,12 +172,12 @@ public final class PearlParticlesModule extends Module {
       }
    }
 
-   private double h(PearlParticlesModule.a var1, double var2) {
+   private double h(PearlParticlesModule.Type_a var1, double var2) {
       double var4 = Math.clamp((var2 - var1.T) / this.t.getValue(), 0.0, 1.0);
       return Math.pow(1.0 - var4, this.u.getValue());
    }
 
-   private int A(PearlParticlesModule.a var1, double var2) {
+   private int A(PearlParticlesModule.Type_a var1, double var2) {
       return this.o.getValue() ? ei.W(ez.a, ez.f, 0.5 + 0.5 * Math.sin(var2 * 2.0 + var1.H * 0.04)) : this.R.getValue();
    }
 
@@ -186,7 +186,7 @@ public final class PearlParticlesModule extends Module {
          if (this.isRuntimeActive() && this.i == getMc().field_1687) {
             jq var7 = new jq(var1, var2, var3);
 
-            for (PearlParticlesModule.a var9 : this.C) {
+            for (PearlParticlesModule.Type_a var9 : this.C) {
                double var10 = this.h(var9, var4);
                if (!(var10 < 0.001)) {
                   class_243 var12 = var9.p.method_35590(var9.o, qo.C());
@@ -207,7 +207,7 @@ public final class PearlParticlesModule extends Module {
       return var0 * var6 * (1.0 - 0.55 * u9.L(var2));
    }
 
-   private static final class a {
+   private static final class Type_a {
       class_243 o;
       class_243 p;
       class_243 A;
@@ -215,7 +215,7 @@ public final class PearlParticlesModule extends Module {
       final double T;
       final int H;
 
-      a(class_243 var1, class_243 var2, double var3, double var5, int var7) {
+      Type_a(class_243 var1, class_243 var2, double var3, double var5, int var7) {
          this.o = this.p = var1;
          this.A = var2;
          this.O = var3;

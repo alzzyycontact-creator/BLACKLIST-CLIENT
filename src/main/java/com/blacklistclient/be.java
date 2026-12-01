@@ -23,7 +23,7 @@ public final class be {
    private final double[] y = new double[3200];
    private final double[] e = new double[3200];
    private final int[] Y = new int[3200];
-   private final HashMap<Long, be.u> C = new HashMap<>();
+   private final HashMap<Long, be.Type_u> C = new HashMap<>();
    private final Random M = new Random(1397641047L);
    private class_243 N;
    private be.o O;
@@ -99,7 +99,7 @@ public final class be {
          this.E[var10] = this.E[var10] + 0.05 * (this.O.wind() * 2.8 * var8 + Math.sin(var16 * 1.4 + this.x[var10]) * 0.22);
          this.l[var10] = this.l[var10] + 0.05 * (this.O.wind() * 0.9 * var8 + Math.cos(var16 * 0.9 + this.x[var10]) * 0.16);
          this.u[var10] = this.u[var10] - this.P[var10] * 0.05;
-         be.u var11 = this.C.get(a((int)Math.floor(this.E[var10]), (int)Math.floor(this.l[var10])));
+         be.Type_u var11 = this.C.get(a((int)Math.floor(this.E[var10]), (int)Math.floor(this.l[var10])));
          double var12 = this.E[var10] - var1.field_1352;
          double var14 = this.l[var10] - var1.field_1350;
          if (var12 * var12 + var14 * var14 > this.O.radius() * this.O.radius()
@@ -120,9 +120,9 @@ public final class be {
       while (this.a > 0 && var18++ < this.a && var17 < 128) {
          int var19 = this.b++ % this.a;
          long var13 = a((int)Math.floor(this.E[var19]), (int)Math.floor(this.l[var19]));
-         be.u var15 = this.C.get(var13);
+         be.Type_u var15 = this.C.get(var13);
          if ((var15 == null || this.U - var15.tick() > 20L) && this.C.size() < 8192) {
-            this.C.put(var13, new be.u(var3.t((int)Math.floor(this.E[var19]), (int)Math.floor(this.l[var19])), this.U));
+            this.C.put(var13, new be.Type_u(var3.t((int)Math.floor(this.E[var19]), (int)Math.floor(this.l[var19])), this.U));
             var17++;
          }
       }
@@ -146,7 +146,7 @@ public final class be {
             double var8 = this.Z[var7] + (this.E[var7] - this.Z[var7]) * var3;
             double var10 = this.q[var7] + (this.u[var7] - this.q[var7]) * var3;
             double var12 = this.p[var7] + (this.l[var7] - this.p[var7]) * var3;
-            be.u var14 = this.C.get(a((int)Math.floor(var8), (int)Math.floor(var12)));
+            be.Type_u var14 = this.C.get(a((int)Math.floor(var8), (int)Math.floor(var12)));
             if (var14 != null && this.U - var14.tick() <= 20L && !(var10 <= var14.roof.height() + 0.16)) {
                double var15 = Math.sqrt(
                   (var8 - var1.field_1352) * (var8 - var1.field_1352)
@@ -194,6 +194,9 @@ public final class be {
       }
    }
 
+   private record Type_u(be.v roof, long tick) {
+   }
+
    @FunctionalInterface
    public interface h {
       be.v t(int var1, int var2);
@@ -218,9 +221,6 @@ public final class be {
       public int count() {
          return (int)Math.round(this.limit * this.density);
       }
-   }
-
-   private record u(be.v roof, long tick) {
    }
 
    public record v(double height, double light) {

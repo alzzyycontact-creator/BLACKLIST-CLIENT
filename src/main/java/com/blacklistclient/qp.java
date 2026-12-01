@@ -13,7 +13,7 @@ public final class qp {
    private qp() {
    }
 
-   public static qp.w b(String var0, qp.w var1) {
+   public static qp.Type_w b(String var0, qp.Type_w var1) {
       String var2 = var0 == null ? "" : var0.strip().replaceAll("^[(\\[]+|[)\\]]+$", "").strip();
       if (var2.isEmpty()) {
          return var1;
@@ -27,7 +27,7 @@ public final class qp {
       int var4 = s(var3[0], var1.x(), 30000000);
       int var5 = var3.length == 3 ? s(var3[1], var1.y(), 4096) : var1.y();
       int var6 = s(var3[var3.length - 1], var1.z(), 30000000);
-      return new qp.w(var4, var5, var6);
+      return new qp.Type_w(var4, var5, var6);
    }
 
    private static int s(String var0, int var1, int var2) {
@@ -47,7 +47,7 @@ public final class qp {
       }
    }
 
-   public static String N(qp.w var0) {
+   public static String N(qp.Type_w var0) {
       return var0.x() + " " + var0.y() + " " + var0.z();
    }
 
@@ -83,6 +83,6 @@ public final class qp {
       return var0 + (var2 - var0) * var4;
    }
 
-   public record w(int x, int y, int z) {
+   public record Type_w(int x, int y, int z) {
    }
 }

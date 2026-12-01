@@ -39,7 +39,7 @@ public final class wo {
       return var3 ? C(this.R(var1) / 450.0) : 1.0;
    }
 
-   public double q(long var1, boolean var3) {
+   public double q$asdouble(long var1, boolean var3) {
       return var3 ? 0.82 + 0.18 * a(this.R(var1) / 900.0) : 1.0;
    }
 
@@ -63,7 +63,7 @@ public final class wo {
       }
    }
 
-   public boolean q(long var1, boolean var3) {
+   public boolean q$asboolean(long var1, boolean var3) {
       return this.z(var1, var3) >= 1.0;
    }
 
@@ -76,7 +76,7 @@ public final class wo {
          if (this.P(var1, var3) > 0.0) {
             return wo.e.x;
          } else {
-            return this.q(var1, var3) ? wo.e.a : wo.e.m;
+            return this.q$asboolean(var1, var3) ? wo.e.a : wo.e.m;
          }
       } else {
          return wo.e.T;

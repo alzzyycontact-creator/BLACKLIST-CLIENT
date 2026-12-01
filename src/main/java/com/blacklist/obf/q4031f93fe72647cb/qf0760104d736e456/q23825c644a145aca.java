@@ -61,7 +61,7 @@ public abstract class q23825c644a145aca {
       boolean var16 = var15 != null
          && var14.method_11912() == var15.method_5628()
          && var1.method_8469(var14.method_11915()) instanceof class_1542 var17
-         && cz.T().Q(var17);
+         && cz.T$ascz().Q(var17);
       if (!var16) {
          var13.call(new Object[]{var1, var2, var4, var6, var8, var9, var10, var11, var12});
       }
@@ -121,16 +121,16 @@ public abstract class q23825c644a145aca {
    @Inject(method = {"method_11153", "method_11109", "method_61188", "method_61187"}, at = @At("RETURN"))
    private void a(CallbackInfo var1) {
       this.A();
-      cz.T().D();
+      cz.T$ascz().D();
       wu.n();
-      cz.T().P();
+      cz.T$ascz().P();
       iv.c();
       ts.v();
    }
 
    @Inject(method = "method_43596", at = @At("HEAD"), cancellable = true)
    private void E(class_7439 var1, CallbackInfo var2) {
-      if (cz.T().J()) {
+      if (cz.T$ascz().J$asboolean()) {
          s3.T().W(var1.comp_763());
       }
 
@@ -141,7 +141,7 @@ public abstract class q23825c644a145aca {
 
    @Inject(method = "method_45724", at = @At("HEAD"), cancellable = true)
    private void U(class_7827 var1, CallbackInfo var2) {
-      if (cz.T().J()) {
+      if (cz.T$ascz().J$asboolean()) {
          s3.T().W(var1.comp_1097());
       }
 

@@ -53,7 +53,7 @@ public final class FakeSpawnerModule extends Module {
    private String D = "";
    private final Path a;
 
-   private Path H() {
+   private Path H$asPath() {
       return this.a != null ? this.a : FabricLoader.getInstance().getConfigDir().resolve("blacklist-client/fake-spawner-local.json");
    }
 
@@ -164,7 +164,7 @@ public final class FakeSpawnerModule extends Module {
       return var2.equals("None") ? "" : var2;
    }
 
-   public String x() {
+   public String x$asString() {
       return this.y(0);
    }
 
@@ -172,11 +172,11 @@ public final class FakeSpawnerModule extends Module {
       return this.y.getValue().intValue();
    }
 
-   public String H() {
+   public String H$asString() {
       return this.x;
    }
 
-   public boolean x() {
+   public boolean x$asboolean() {
       return this.k.getValue();
    }
 
@@ -193,7 +193,7 @@ public final class FakeSpawnerModule extends Module {
       this.D = var1 == null ? "" : var1.trim();
    }
 
-   public String p() {
+   public String p$asString() {
       return this.x;
    }
 
@@ -217,7 +217,7 @@ public final class FakeSpawnerModule extends Module {
          var1.add("prices", var7);
 
          try {
-            qu.d(this.H(), var1.toString());
+            qu.d(this.H$asPath(), var1.toString());
          } catch (IOException var6) {
             q8.u("FakeSpawner", "Local preference save failed", var6);
          }
@@ -225,11 +225,11 @@ public final class FakeSpawnerModule extends Module {
    }
 
    public void O() {
-      if (Files.exists(this.H())) {
+      if (Files.exists(this.H$asPath())) {
          this.O = true;
 
          try {
-            JsonObject var1 = qu.v(this.H());
+            JsonObject var1 = qu.v(this.H$asPath());
 
             for (li var5 : this.l) {
                var5.setValue("None");
@@ -293,11 +293,11 @@ public final class FakeSpawnerModule extends Module {
       return List.of(this.l);
    }
 
-   public List<lb<?>> H() {
+   public List<lb<?>> H$asList() {
       return List.of(this.y, this.k);
    }
 
-   public List<lb<?>> p() {
+   public List<lb<?>> p$asList() {
       return List.copyOf(this.R.values());
    }
 
@@ -309,7 +309,7 @@ public final class FakeSpawnerModule extends Module {
    @Override
    public void onEnable() {
       this.O();
-      cz.T().m();
+      cz.T$ascz().m$asvoid();
       q8.G("FakeSpawner", "Active: {} / {} / {}; withdrawal purchases validate raw server lore", this.y(0), this.y(1), this.y(2));
       q8.v(
          "FakeSpawner",
@@ -321,7 +321,7 @@ public final class FakeSpawnerModule extends Module {
    public void onTick() {
       class_310 var1 = getMc();
       ts.v();
-      cz.T().m();
+      cz.T$ascz().m$asvoid();
       iv.S(var1);
       u2.f();
       iy.d();
@@ -333,7 +333,7 @@ public final class FakeSpawnerModule extends Module {
    @Override
    public void onDisable() {
       iv.b();
-      cz.T().R();
+      cz.T$ascz().R$asvoid();
       iy.j();
       ie.N();
       yp.z();

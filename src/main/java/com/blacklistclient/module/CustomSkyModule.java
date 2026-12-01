@@ -48,14 +48,14 @@ public class CustomSkyModule extends Module {
    }
 
    public List<lb<?>> O() {
-      return switch (this.V()) {
+      return switch (this.V$asString()) {
          case "Nebula" -> List.of(this.l, this.c, this.n, this.w, this.h, this.j, this.F, this.f, this.O);
          case "Ocean" -> List.of(this.t, this.X, this.b, this.C, this.z);
          default -> List.of();
       };
    }
 
-   public List<lb<?>> h() {
+   public List<lb<?>> h$asList() {
       return List.of(this.l, this.c, this.n, this.f, this.X, this.C, this.z, this.I);
    }
 
@@ -63,7 +63,7 @@ public class CustomSkyModule extends Module {
       return List.of(this.a, this.w, this.h, this.O, this.H);
    }
 
-   public List<lb<?>> y() {
+   public List<lb<?>> y$asList() {
       return List.of(this.Q, this.T, this.o, this.U, this.K, this.u, this.V, this.J, this.v);
    }
 
@@ -71,7 +71,7 @@ public class CustomSkyModule extends Module {
       return List.of(this.j, this.F, this.t, this.b, this.p);
    }
 
-   public String V() {
+   public String V$asString() {
       return this.k.getValue();
    }
 
@@ -79,7 +79,7 @@ public class CustomSkyModule extends Module {
       return this.a.getValue().floatValue();
    }
 
-   public float o() {
+   public float o$asfloat() {
       return this.H.getValue().floatValue();
    }
 
@@ -87,7 +87,7 @@ public class CustomSkyModule extends Module {
       return this.I.getValue().floatValue();
    }
 
-   public boolean D() {
+   public boolean D$asboolean() {
       return this.V.getValue();
    }
 
@@ -107,15 +107,15 @@ public class CustomSkyModule extends Module {
       return this.b.getValue().floatValue();
    }
 
-   public int P() {
+   public int P$asint() {
       return this.C.getValue();
    }
 
-   public int V() {
+   public int V$asint() {
       return this.z.getValue();
    }
 
-   public boolean o() {
+   public boolean o$asboolean() {
       return this.K.getValue();
    }
 
@@ -147,15 +147,15 @@ public class CustomSkyModule extends Module {
       return this.o.getValue().floatValue();
    }
 
-   public float P() {
+   public float P$asfloat() {
       return this.h.getValue().floatValue();
    }
 
-   public float D() {
+   public float D$asfloat() {
       return this.O.getValue().floatValue();
    }
 
-   public boolean P() {
+   public boolean P$asboolean() {
       return this.w.G("Flow");
    }
 
@@ -167,7 +167,7 @@ public class CustomSkyModule extends Module {
       return this.F.getValue().floatValue();
    }
 
-   public int y() {
+   public int y$asint() {
       return this.f.getValue();
    }
 
@@ -179,7 +179,7 @@ public class CustomSkyModule extends Module {
          var4.O(this::S);
       }
 
-      this.j.O(() -> this.S() && this.P());
+      this.j.O(() -> this.S() && this.P$asboolean());
 
       for (lb var8 : new lb[]{this.t, this.X, this.b, this.C, this.z}) {
          var8.O(() -> this.k.G("Ocean"));
@@ -200,7 +200,7 @@ public class CustomSkyModule extends Module {
       f8.R();
    }
 
-   public static CustomSkyModule M() {
+   public static CustomSkyModule M$asCustomSkyModule() {
       return q;
    }
 
@@ -208,12 +208,12 @@ public class CustomSkyModule extends Module {
       return var0 == class_12326.field_64386 || var0 == class_12326.field_64387;
    }
 
-   public static boolean h() {
+   public static boolean h$asboolean() {
       if (q != null && q.isEnabled()) {
          class_310 var0 = class_310.method_1551();
          return q != null
             && q.isOperational()
-            && f8.Y(q.V())
+            && f8.Y(q.V$asString())
             && var0.field_1687 != null
             && z(var0.field_1687.method_8597().comp_5220())
             && var0.field_1773.method_19418().method_19334() == class_5636.field_27888;
@@ -255,7 +255,7 @@ public class CustomSkyModule extends Module {
       return (float)(qo.x() * this.a.getValue());
    }
 
-   public float M() {
+   public float M$asfloat() {
       return !this.k.G("Israel Flag") && this.Q.getValue() ? this.T.getValue().floatValue() : 0.0F;
    }
 

@@ -192,7 +192,7 @@ public final class f6 {
       return var0;
    }
 
-   public f6.u K() {
+   public f6.Type_u K() {
       double var1 = this.M.scale;
       double var3 = ("Draw Your Own".equals(this.M.style) ? 15.0 * this.j / 2.0 : Math.max(this.M.size + this.G / 2.0, this.M.size / 2.0 + this.G)) + this.T;
       int var5 = (int)Math.ceil(var3 * var1) + 2;
@@ -215,7 +215,7 @@ public final class f6 {
          var14[var6 * var7 + var11] = var13 - var12 << 24 | 16777215;
       }
 
-      return new f6.u(var6, var7, var1, var14);
+      return new f6.Type_u(var6, var7, var1, var14);
    }
 
    private static int O(float var0) {
@@ -344,6 +344,7 @@ public final class f6 {
       }
    }
 
-   public record u(int width, int height, double scale, int[] pixels) {
+
+   public record Type_u(int width, int height, double scale, int[] pixels) {
    }
 }

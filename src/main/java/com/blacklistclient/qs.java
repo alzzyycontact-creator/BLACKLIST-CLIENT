@@ -44,10 +44,10 @@ import org.lwjgl.system.MemoryStack;
 public final class qs {
    private static final IdentityHashMap<RenderPipeline, RenderPipeline> n = new IdentityHashMap<>();
    private static final IdentityHashMap<RenderPipeline, RenderPipeline> A = new IdentityHashMap<>();
-   private static final RenderPipeline F = u("wet_reflection");
-   private static final RenderPipeline C = u("underwater");
+   private static final RenderPipeline F = u$asRenderPipeline("wet_reflection");
+   private static final RenderPipeline C = u$asRenderPipeline("underwater");
    public static final int S = 1088;
-   private static final qs.z D = new qs.z();
+   private static final qs.Type_z D = new qs.Type_z();
    private static GpuBuffer j;
    private static boolean W;
    private static boolean H;
@@ -90,32 +90,32 @@ public final class qs {
                }
             }
 
-            k();
+            k$asvoid();
          });
          ClientTickEvents.END_CLIENT_TICK.register(ex::o);
-         ClientPlayConnectionEvents.DISCONNECT.register((Disconnect)(var0, var1) -> c());
-         ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)var0 -> c());
+         ClientPlayConnectionEvents.DISCONNECT.register((Disconnect)(var0, var1) -> c$asvoid());
+         ClientLifecycleEvents.CLIENT_STOPPING.register((ClientStopping)var0 -> c$asvoid());
       }
    }
 
-   public static boolean k() {
+   public static boolean k$asboolean() {
       return H || v;
    }
 
    public static boolean S() {
-      return T && !k();
+      return T && !k$asboolean();
    }
 
    public static boolean M() {
-      return H || v && (!t || ih.n() || ih.p());
+      return H || v && (!t || ih.n() || ih.p$asboolean());
    }
 
-   public static boolean c() {
+   public static boolean c$asboolean() {
       return M() || v && (ih.m() || ih.e());
    }
 
    static boolean Y() {
-      return !H && (!v || t && !ih.p() && !ih.m());
+      return !H && (!v || t && !ih.p$asboolean() && !ih.m());
    }
 
    private static boolean f() {
@@ -199,7 +199,7 @@ public final class qs {
          s = t_.g;
          n.clear();
          A.clear();
-         ih.p();
+         ih.p$asvoid();
          O();
       }
 
@@ -254,9 +254,9 @@ public final class qs {
                   var0x -> {
                      int var1x = var0x == class_10799.field_56895 ? 1 : 0;
                      Builder var2 = f2.i(var0x)
-                        .withLocation(u("pipeline/temple/" + var0x.getLocation().method_12832()))
-                        .withVertexShader(u("temple/terrain"))
-                        .withFragmentShader(u("temple/terrain"))
+                        .withLocation(u$asclass_2960("pipeline/temple/" + var0x.getLocation().method_12832()))
+                        .withVertexShader(u$asclass_2960("temple/terrain"))
+                        .withFragmentShader(u$asclass_2960("temple/terrain"))
                         .withUniform("BlackListMaterial", class_10789.field_60031);
                      if (var1x != 0) {
                         var2.withSampler("SceneColor").withSampler("SceneDepth");
@@ -282,8 +282,8 @@ public final class qs {
          var0,
          var0x -> {
             Builder var1 = f2.i(var0x)
-               .withLocation(u("pipeline/temple/decode/" + var0x.getLocation().method_12832()))
-               .withVertexShader(u("temple/terrain_decode"));
+               .withLocation(u$asclass_2960("pipeline/temple/decode/" + var0x.getLocation().method_12832()))
+               .withVertexShader(u$asclass_2960("temple/terrain_decode"));
             RenderPipeline var2 = var1.build();
             f2.a(var2);
             return var2;
@@ -417,7 +417,7 @@ public final class qs {
       }
    }
 
-   private static void k() {
+   private static void k$asvoid() {
       RealisticWaterModule var0 = RealisticWaterModule.C();
       if (S() && W(var0) && var0.f.getValue() && b9.B() == class_5636.field_27886) {
          try {
@@ -481,11 +481,11 @@ public final class qs {
       a(z);
    }
 
-   private static RenderPipeline u(String var0) {
+   private static RenderPipeline u$asRenderPipeline(String var0) {
       return RenderPipeline.builder(new Snippet[0])
-         .withLocation(u("pipeline/temple/" + var0))
-         .withVertexShader(u("post/fullscreen"))
-         .withFragmentShader(u("temple/" + var0))
+         .withLocation(u$asclass_2960("pipeline/temple/" + var0))
+         .withVertexShader(u$asclass_2960("post/fullscreen"))
+         .withFragmentShader(u$asclass_2960("temple/" + var0))
          .withUniform("BlackListMaterial", class_10789.field_60031)
          .withSampler("SceneColor")
          .withSampler("SceneDepth")
@@ -500,7 +500,7 @@ public final class qs {
       var0.putFloat(var1).putFloat(var2).putFloat(var3).putFloat(var4);
    }
 
-   private static class_2960 u(String var0) {
+   private static class_2960 u$asclass_2960(String var0) {
       return class_2960.method_60655("blacklist-client", var0);
    }
 
@@ -523,7 +523,7 @@ public final class qs {
       eu.n();
    }
 
-   public static void c() {
+   public static void c$asvoid() {
       ex.v();
       W();
       z = null;
@@ -535,7 +535,7 @@ public final class qs {
    private qs() {
    }
 
-   private static final class z {
+   private static final class Type_z {
       private GpuTexture X;
       private GpuTexture s;
       private GpuTextureView U;

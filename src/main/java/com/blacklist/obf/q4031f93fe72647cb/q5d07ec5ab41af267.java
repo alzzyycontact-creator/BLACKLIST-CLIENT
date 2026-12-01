@@ -64,12 +64,12 @@ public abstract class q5d07ec5ab41af267 {
 
    @Unique
    private static boolean J(class_437 var0) {
-      return hh.D() ? true : var0.getClass().getName().startsWith("com.blacklistclient.") && !(var0 instanceof tk);
+      return hh.D$asboolean() ? true : var0.getClass().getName().startsWith("com.blacklistclient.") && !(var0 instanceof tk);
    }
 
    @Inject(method = "method_57737", at = @At("HEAD"), cancellable = true)
    private static void L(class_332 var0, class_2960 var1, int var2, int var3, float var4, float var5, int var6, int var7, CallbackInfo var8) {
-      if (class_310.method_1551().field_1687 == null && hh.D()) {
+      if (class_310.method_1551().field_1687 == null && hh.D$asboolean()) {
          gu.Z(var0, var2, var3, var6, var7, ez.C);
          var8.cancel();
       }

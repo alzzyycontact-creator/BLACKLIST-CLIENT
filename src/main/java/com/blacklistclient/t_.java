@@ -49,7 +49,7 @@ public final class t_ {
       return var0 != null && var0.ordinal() < O.ordinal() ? var0 : O;
    }
 
-   private static class_276 i() {
+   private static class_276 i$asclass_276() {
       return X != null ? X : class_310.method_1551().method_1522();
    }
 
@@ -100,11 +100,11 @@ public final class t_ {
       F = b >= 3 ? 1 : 0;
    }
 
-   public static boolean P() {
+   public static boolean P$asboolean() {
       return r != t_.t.A && b > 0;
    }
 
-   public static void i() {
+   public static void i$asvoid() {
       if (b > 0) {
          T = true;
       }
@@ -142,11 +142,11 @@ public final class t_ {
       return O() ? I.d.method_71639() : null;
    }
 
-   public static boolean i() {
+   public static boolean i$asboolean() {
       return T;
    }
 
-   public static List<int[]> m() {
+   public static List<int[]> m$asList() {
       return Collections.unmodifiableList(z);
    }
 
@@ -173,7 +173,7 @@ public final class t_ {
       }
    }
 
-   private static void m() {
+   private static void m$asvoid() {
       if (!G) {
          for (RenderPipeline var3 : new RenderPipeline[]{f2.y, f2.D, f2.f, f2.X}) {
             f2.a(var3);
@@ -250,7 +250,7 @@ public final class t_ {
    }
 
    public static void B(class_276 var0) {
-      m();
+      m$asvoid();
       L(f2.f, class_310.method_1551().method_1522(), var0);
    }
 
@@ -272,11 +272,11 @@ public final class t_ {
       }
    }
 
-   public static class_276 m() {
+   public static class_276 m$asclass_276() {
       t_.t var0 = x();
       if (!K && var0 != t_.t.A) {
          try {
-            m();
+            m$asvoid();
             class_276 var1 = class_310.method_1551().method_1522();
             J.V(var1.field_1482, var1.field_1481, var0.V, true);
             J.V.method_29329(var1);
@@ -298,7 +298,7 @@ public final class t_ {
 
          try {
             S(J.V, J, var0, f);
-            class_276 var3 = i();
+            class_276 var3 = i$asclass_276();
             L(f2.X, J.d, var3);
             if (var0.ordinal() >= t_.t.Q.ordinal()) {
                B.V(var3.field_1482, var3.field_1481, Math.max(4, var0.V * 2), false);
@@ -331,7 +331,7 @@ public final class t_ {
       long var0 = c5.X();
 
       try {
-         m();
+         m$asvoid();
          class_276 var2 = class_310.method_1551().method_1522();
          I.V(var2.field_1482, var2.field_1481, r.V, false);
          H(var2, I, r, n, F);
@@ -412,7 +412,7 @@ public final class t_ {
       cf.P();
       bi.M();
       ww.E();
-      hi.c();
+      hi.c$asvoid();
       ChamsModule var0 = ChamsModule.K();
       if (var0 != null) {
          var0.n();
@@ -428,7 +428,7 @@ public final class t_ {
       c = -1L;
    }
 
-   public static void P() {
+   public static void P$asvoid() {
       g++;
       wi.R();
       f5.V();

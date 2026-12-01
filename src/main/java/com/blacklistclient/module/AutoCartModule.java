@@ -70,10 +70,10 @@ public final class AutoCartModule extends Module implements uu.m {
    private final l3 O = this.U("Anti Self", "Reject shots whose strongest possible blast is excessive or lethal for you", true);
    private final lo S = this.x("Max Self Damage", "Maximum self damage from the strongest possible blast, in HP", 10.0, 0.0, 36.0, 0.5);
    private final uu f;
-   private AutoCartModule.o E = AutoCartModule.o.M;
-   private AutoCartModule.k o;
-   private AutoCartModule.k V;
-   private AutoCartModule.i d;
+   private AutoCartModule.Type_o E = AutoCartModule.Type_o.M;
+   private AutoCartModule.Type_k o;
+   private AutoCartModule.Type_k V;
+   private AutoCartModule.Type_i d;
    private double[] T;
    private class_2338 e;
    private class_243 z;
@@ -147,7 +147,7 @@ public final class AutoCartModule extends Module implements uu.m {
    public static void w(class_243 var0, float var1) {
       if (s != null && s.isEnabled()) {
          AutoCartModule var2 = s;
-         if (var2 != null && var2.E == AutoCartModule.o.F && var2.z != null && var0.method_1025(var2.z) < 1.0) {
+         if (var2 != null && var2.E == AutoCartModule.Type_o.F && var2.z != null && var0.method_1025(var2.z) < 1.0) {
             var2.Q = var1;
          }
       }
@@ -166,12 +166,12 @@ public final class AutoCartModule extends Module implements uu.m {
          }
 
          long var1 = mc.field_1687.method_75260();
-         if (this.E != AutoCartModule.o.F || !this.j(var1)) {
+         if (this.E != AutoCartModule.Type_o.F || !this.j(var1)) {
             int var10000 = cr.f();
             boolean var13 = false;
             byte var12 = (byte)var10000;
             var10000 = Integer.signum(var12);
-            if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && mc.method_1569() && wp.o() == wp.z.D) {
+            if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && mc.method_1569() && wp.o$aswp_z() == wp.z.D) {
                int var3 = this.s();
                if (var3 < 0) {
                   this.p("Draw a Flame bow to arm");
@@ -183,7 +183,7 @@ public final class AutoCartModule extends Module implements uu.m {
                      int var14 = var10000;
                      var10000 = Integer.compare(var14, var15);
                      if ((var10000 | -var10000) >>> 31 != 0) {
-                        int var20 = AuraModule.d();
+                        int var20 = AuraModule.d$asboolean();
                         boolean var9 = false;
                         byte var8 = (byte)var20;
                         var20 = Integer.signum(var8);
@@ -195,13 +195,13 @@ public final class AutoCartModule extends Module implements uu.m {
                         double[] var5 = cg.G(cg.X(Math.max(var3, this.G.getValue().intValue())));
                         this.o = this.k() ? this.P(var4, var5) : this.O(var4, var5);
                         if (this.o == null) {
-                           this.E = AutoCartModule.o.M;
+                           this.E = AutoCartModule.Type_o.M;
                            this.d = null;
                            this.b(this.A);
                            return;
                         }
 
-                        this.E = AutoCartModule.o.T;
+                        this.E = AutoCartModule.Type_o.T;
                         this.f.x(this.o.rail());
                         if (this.k()) {
                            int var22 = cr.a(this);
@@ -221,8 +221,8 @@ public final class AutoCartModule extends Module implements uu.m {
                         }
 
                         this.k = String.format(Locale.ROOT, "Armed; expected %.1f HP, worst self %.1f HP", this.o.damage(), this.o.self());
-                        AutoCartModule.k var16 = this.o;
-                        cr.y(this, this::a, () -> this.o == var16 && this.E == AutoCartModule.o.T && this.m());
+                        AutoCartModule.Type_k var16 = this.o;
+                        cr.y(this, this::a, () -> this.o == var16 && this.E == AutoCartModule.Type_o.T && this.m());
                         return;
                      }
                   }
@@ -236,20 +236,20 @@ public final class AutoCartModule extends Module implements uu.m {
       }
    }
 
-   private AutoCartModule.k P(class_1792 var1, double[] var2) {
+   private AutoCartModule.Type_k P(class_1792 var1, double[] var2) {
       List var3 = this.I();
       if (var3.isEmpty()) {
          return this.f(this.a.getValue() ? "No target in range" : "No target (enable Mobs to test on hostile mobs)");
       }
 
       if (this.o != null && this.o.target() != null && var3.contains(this.o.target())) {
-         AutoCartModule.k var4 = this.P(this.o.rail(), this.o.aim(), var1, var2, var3);
+         AutoCartModule.Type_k var4 = this.P(this.o.rail(), this.o.aim(), var1, var2, var3);
          if (var4 != null) {
             return var4;
          }
       }
 
-      AutoCartModule.k var13 = null;
+      AutoCartModule.Type_k var13 = null;
       HashSet var5 = new HashSet();
 
       for (class_1309 var7 : var3) {
@@ -258,7 +258,7 @@ public final class AutoCartModule extends Module implements uu.m {
                for (int var10 = -1; var10 <= 1; var10++) {
                   class_2338 var11 = var7.method_24515().method_10069(var9, var8, var10);
                   if (var5.add(var11)) {
-                     AutoCartModule.k var12 = this.P(var11, null, var1, var2, var3);
+                     AutoCartModule.Type_k var12 = this.P(var11, null, var1, var2, var3);
                      if (var12 != null && (var13 == null || f(var12) > f(var13))) {
                         var13 = var12;
                      }
@@ -271,11 +271,11 @@ public final class AutoCartModule extends Module implements uu.m {
       return var13 != null ? var13 : this.f("No reachable rail spot meets the damage limits");
    }
 
-   private static double f(AutoCartModule.k var0) {
+   private static double f(AutoCartModule.Type_k var0) {
       return var0.damage() - var0.self() * 0.25;
    }
 
-   private AutoCartModule.k P(class_2338 var1, class_243 var2, class_1792 var3, double[] var4, List<class_1309> var5) {
+   private AutoCartModule.Type_k P(class_2338 var1, class_243 var2, class_1792 var3, double[] var4, List<class_1309> var5) {
       if (!mc.field_1687.method_22340(var1)) {
          return null;
       }
@@ -292,7 +292,7 @@ public final class AutoCartModule extends Module implements uu.m {
 
       for (class_243 var10 : var2 != null ? List.of(var2) : J(var1)) {
          class_243 var11 = var10.method_1020(var6);
-         AutoCartModule.i var12 = this.r(var11, var11, var1, var3);
+         AutoCartModule.Type_i var12 = this.r(var11, var11, var1, var3);
          if (var12 != null) {
             return this.P(var12, var10, var4, var5, true);
          }
@@ -313,13 +313,13 @@ public final class AutoCartModule extends Module implements uu.m {
       return var1;
    }
 
-   private AutoCartModule.k O(class_1792 var1, double[] var2) {
+   private AutoCartModule.Type_k O(class_1792 var1, double[] var2) {
       class_243 var3 = mc.field_1724.method_5720();
-      AutoCartModule.i var4 = this.r(var3, var3, null, var1);
+      AutoCartModule.Type_i var4 = this.r(var3, var3, null, var1);
       return var4 == null ? null : this.P(var4, var4.center(), var2, this.I(), false);
    }
 
-   private AutoCartModule.k P(AutoCartModule.i var1, class_243 var2, double[] var3, List<class_1309> var4, boolean var5) {
+   private AutoCartModule.Type_k P(AutoCartModule.Type_i var1, class_243 var2, double[] var3, List<class_1309> var4, boolean var5) {
       double var6 = hw.b(mc.field_1724, var1.center(), var3[2]);
       if (this.O.getValue() && !hw.t(var6, this.S.getValue(), mc.field_1724.method_6032() + mc.field_1724.method_6067())) {
          return this.f(String.format(Locale.ROOT, "Worst-case self damage %.1f HP is over the limit", var6));
@@ -337,11 +337,11 @@ public final class AutoCartModule extends Module implements uu.m {
       }
 
       return !var5 || var8 != null && !(var9 < this.W.getValue())
-         ? new AutoCartModule.k(var1.rail(), var2, var8, var9, var6)
+         ? new AutoCartModule.Type_k(var1.rail(), var2, var8, var9, var6)
          : this.f(String.format(Locale.ROOT, "Expected %.1f HP is below Min Damage", var9));
    }
 
-   private AutoCartModule.i r(class_243 var1, class_243 var2, class_2338 var3, class_1792 var4) {
+   private AutoCartModule.Type_i r(class_243 var1, class_243 var2, class_2338 var3, class_1792 var4) {
       class_243 var5 = mc.field_1724.method_33571();
       double var6 = this.v();
       class_243 var8 = var5.method_1019(var1.method_1029().method_1021(var6));
@@ -404,7 +404,7 @@ public final class AutoCartModule extends Module implements uu.m {
       if (!cg.t(var17, var18, var25, var20)) {
          return this.f("The arrow would hit something before the cart");
       } else {
-         return !this.v(var17) && !this.v(var24) ? new AutoCartModule.i(var10, var12, var4, var24) : this.f("Rain or water would put out the Flame arrow");
+         return !this.v(var17) && !this.v(var24) ? new AutoCartModule.Type_i(var10, var12, var4, var24) : this.f("Rain or water would put out the Flame arrow");
       }
    }
 
@@ -419,19 +419,19 @@ public final class AutoCartModule extends Module implements uu.m {
       if (this.isRuntimeActive()
          && this.o != null
          && !(var1 < this.G.getValue())
-         && !AuraModule.d()
+         && !AuraModule.d$asboolean()
          && (this.o.target() == null || !this.k() || this.l(this.o.target()))) {
          class_1792 var2 = S();
          if (var2 != null && fk.T(class_1802.field_8069, true) != -1) {
             class_243 var3 = mc.field_1724.method_5720();
             class_243 var4 = bd.a(var3);
-            AutoCartModule.i var5 = this.r(var3, var4, this.o.rail(), var2);
+            AutoCartModule.Type_i var5 = this.r(var3, var4, this.o.rail(), var2);
             if (var5 == null) {
                this.b(var4.method_1026(var3) < Math.cos(Math.toRadians(0.5)) ? "Waiting for the aim to reach the server" : this.A);
                return false;
             } else {
                double[] var6 = cg.G(cg.X(var1));
-               AutoCartModule.k var7 = this.P(var5, this.o.aim(), var6, this.o.target() == null ? List.of() : List.of(this.o.target()), this.k());
+               AutoCartModule.Type_k var7 = this.P(var5, this.o.aim(), var6, this.o.target() == null ? List.of() : List.of(this.o.target()), this.k());
                if (var7 == null) {
                   this.b(this.A);
                   return false;
@@ -451,7 +451,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private void a() {
-      AutoCartModule.i var1 = this.d;
+      AutoCartModule.Type_i var1 = this.d;
       this.d = null;
       if (var1 != null) {
          class_1661 var2 = mc.field_1724.method_31548();
@@ -482,7 +482,7 @@ public final class AutoCartModule extends Module implements uu.m {
                var2.method_61496(var3);
             }
 
-            this.E = AutoCartModule.o.F;
+            this.E = AutoCartModule.Type_o.F;
             this.e = var1.rail();
             this.z = var1.center();
             this.P = mc.field_1687.method_75260();
@@ -638,7 +638,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private void p(String var1) {
-      this.E = AutoCartModule.o.M;
+      this.E = AutoCartModule.Type_o.M;
       this.o = null;
       this.d = null;
       this.b(var1);
@@ -650,7 +650,7 @@ public final class AutoCartModule extends Module implements uu.m {
    }
 
    private void c(String var1) {
-      this.E = AutoCartModule.o.M;
+      this.E = AutoCartModule.Type_o.M;
       this.o = null;
       this.d = null;
       this.e = null;
@@ -681,13 +681,13 @@ public final class AutoCartModule extends Module implements uu.m {
       q8.G("AutoCart", "Insta-cart disarmed; aim, pending release and detonation wait cleared");
    }
 
-   private record i(class_2338 rail, class_3965 railHit, class_1792 railItem, class_243 center) {
+   private record Type_i(class_2338 rail, class_3965 railHit, class_1792 railItem, class_243 center) {
    }
 
-   private record k(class_2338 rail, class_243 aim, class_1309 target, double damage, double self) {
+   private record Type_k(class_2338 rail, class_243 aim, class_1309 target, double damage, double self) {
    }
 
-   private enum o {
+   private enum Type_o {
       M,
       T,
       F;

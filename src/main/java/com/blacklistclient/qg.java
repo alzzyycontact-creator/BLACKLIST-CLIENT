@@ -202,7 +202,7 @@ final class qg {
          this.z,
          this.C - var9,
          0.0,
-         new yx.k(var34, var35, var22, (float)this.gr, (float)this.P, var14),
+         new yx.Type_k(var34, var35, var22, (float)this.gr, (float)this.P, var14),
          new yx.g(this.C, this.x, (float)(this.g4 + var37), Math.max(0.0, var29), var31, (float)var27, this.S, this.Z / var3, this.t / var3, (float)this.e)
       );
    }
@@ -218,7 +218,7 @@ final class qg {
             break;
          case E:
             if (this.I >= this.j) {
-               this.V = X(this.g4);
+               this.V = X$asdouble(this.g4);
                this.k = this.C;
                this.i = this.x;
                this.Q(yx.s.T);
@@ -300,7 +300,7 @@ final class qg {
       this.e = Math.clamp(this.e, -22.0, 22.0);
       this.C = this.C + this.Z * var1;
       this.x = this.x + this.t * var1;
-      this.g4 = X(this.g4 + this.e * var1);
+      this.g4 = X$asdouble(this.g4 + this.e * var1);
       this.r(var3, var5, var7, var15);
       double var50 = (var5 - (this.x + u(this.g4) * var3)) / var3;
       double var51 = this.z == yx.s.e ? (this.U ? 0 : 1) : I((var50 - 0.04) / 0.46);
@@ -389,7 +389,7 @@ final class qg {
    }
 
    private void Y() {
-      this.g4 = X(this.g4);
+      this.g4 = X$asdouble(this.g4);
       this.Z = this.t = this.e = 0.0;
       this.B = (Math.abs(this.g4) < 0.5);
       this.gu = (!this.B && this.gS > 9.0);
@@ -508,7 +508,7 @@ final class qg {
                -var35 * Math.sin(this.gN + 0.3),
                -(0.06 + 0.1 * this.D)
             );
-            this.o[8] = Math.clamp(-X(this.g4) * 0.45, -0.6, 0.6) * this.D;
+            this.o[8] = Math.clamp(-X$asdouble(this.g4) * 0.45, -0.6, 0.6) * this.D;
             var15 = 1.0;
             break;
          case e:
@@ -637,7 +637,7 @@ final class qg {
       return Math.clamp(var0, -var12, Math.max(-var12, var6 - var14));
    }
 
-   double[][] X(double var1) {
+   double[][] X$asArraydouble(double var1) {
       double var3 = Math.cos(this.g4);
       double var5 = Math.sin(this.g4);
       double[][] var7 = new double[O.length][];
@@ -649,7 +649,7 @@ final class qg {
       return var7;
    }
 
-   private static double X(double var0) {
+   private static double X$asdouble(double var0) {
       return Math.IEEEremainder(var0, Math.PI * 2);
    }
 

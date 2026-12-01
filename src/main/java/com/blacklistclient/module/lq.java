@@ -12,8 +12,8 @@ public final class lq {
    );
    private final SplittableRandom Z;
    private final lq.s y;
-   private final lq.u m;
-   private final lq.u f;
+   private final lq.Type_u m;
+   private final lq.Type_u f;
    private float j;
    private boolean H;
    private float B;
@@ -26,8 +26,8 @@ public final class lq {
    public lq(lq.s var1, SplittableRandom var2) {
       this.Z = var2;
       this.y = var1;
-      this.m = new lq.u(var1.noiseSources());
-      this.f = new lq.u(var1.noiseSources());
+      this.m = new lq.Type_u(var1.noiseSources());
+      this.f = new lq.Type_u(var1.noiseSources());
       this.A();
    }
 
@@ -41,7 +41,7 @@ public final class lq {
    }
 
    public float Y(lq.g var1) {
-      lq.u var2 = this.I(var1);
+      lq.Type_u var2 = this.I(var1);
       this.K(var2);
       if (this.Z.nextDouble() < this.y.additionalNoiseRefreshChance()) {
          this.K(var2);
@@ -57,7 +57,7 @@ public final class lq {
    }
 
    public float M(lq.g var1, boolean var2) {
-      lq.u var3 = this.I(var1);
+      lq.Type_u var3 = this.I(var1);
       if (var3.K <= 0) {
          float var4 = var1 == lq.g.u ? 0.86F : 1.0F;
          var3.D = 1.0F + (this.l(this.y.minimumGain(), this.y.maximumGain()) - 1.0F) * var4;
@@ -114,7 +114,7 @@ public final class lq {
       }
    }
 
-   private void G(lq.u var1, float var2) {
+   private void G(lq.Type_u var1, float var2) {
       for (int var3 = 0; var3 < var1.R.length; var3++) {
          var1.R[var3] = this.G();
       }
@@ -124,11 +124,11 @@ public final class lq {
       var1.K = this.Z.nextInt(this.y.minimumGainDuration(), this.y.maximumGainDuration() + 1);
    }
 
-   private void K(lq.u var1) {
+   private void K(lq.Type_u var1) {
       var1.R[this.Z.nextInt(var1.R.length)] = this.G();
    }
 
-   private lq.u I(lq.g var1) {
+   private lq.Type_u I(lq.g var1) {
       return var1 == lq.g.h ? this.m : this.f;
    }
 
@@ -144,6 +144,17 @@ public final class lq {
 
    private float l(float var1, float var2) {
       return var1 + (float)this.Z.nextDouble() * (var2 - var1);
+   }
+
+   private static final class Type_u {
+      final float[] R;
+      float J;
+      float D;
+      int K;
+
+      Type_u(int var1) {
+         this.R = new float[var1];
+      }
    }
 
    public enum g {
@@ -173,16 +184,5 @@ public final class lq {
       float wristLimit,
       float wristPitchCoupling
    ) {
-   }
-
-   private static final class u {
-      final float[] R;
-      float J;
-      float D;
-      int K;
-
-      u(int var1) {
-         this.R = new float[var1];
-      }
    }
 }

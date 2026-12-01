@@ -71,7 +71,7 @@ public final class ih {
       return !M && j >= 600;
    }
 
-   static boolean p() {
+   static boolean p$asboolean() {
       return Y;
    }
 
@@ -130,8 +130,8 @@ public final class ih {
    public static void k(Object var0) {
       if (!E && j5.K()) {
          try {
-            for (Object var4 : (Object[])ih.a.b.get(var0)) {
-               ih.a.f.setInt(var4, j5.y(ih.a.f.getInt(var4), ih.a.I.getFloat(var4), ih.a.P.getFloat(var4), ih.a.D.getFloat(var4)));
+            for (Object var4 : (Object[])ih.Type_a.b.get(var0)) {
+               ih.Type_a.f.setInt(var4, j5.y(ih.Type_a.f.getInt(var4), ih.Type_a.I.getFloat(var4), ih.Type_a.P.getFloat(var4), ih.Type_a.D.getFloat(var4)));
             }
 
             if (!b) {
@@ -178,7 +178,7 @@ public final class ih {
       }
    }
 
-   static void p() {
+   static void p$asvoid() {
       for (Map var1 : D.values()) {
          C(var1);
       }
@@ -340,7 +340,7 @@ public final class ih {
    private ih() {
    }
 
-   private static final class a {
+   private static final class Type_a {
       static final String X = "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer";
       static final String j = "net.caffeinemc.mods.sodium.client.render.chunk.vertex.format.ChunkVertexEncoder$Vertex";
       static final Field b;

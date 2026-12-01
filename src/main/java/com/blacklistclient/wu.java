@@ -11,7 +11,7 @@ public final class wu {
    private static class_1703 T;
    private static Object d;
    private static Object f;
-   private static List<wu.l> j = List.of();
+   private static List<wu.Type_l> j = List.of();
    private static List<class_1799> x = List.of();
    private static class_1799 P = class_1799.field_8037;
    private static class_1799 e = class_1799.field_8037;
@@ -50,18 +50,18 @@ public final class wu {
       return var0 == 40 ? 45 : (var0 < 9 ? var0 + 36 : var0);
    }
 
-   public static List<wu.l> F(int var0, int var1, int var2, int var3) {
+   public static List<wu.Type_l> F(int var0, int var1, int var2, int var3) {
       if (var0 != var1 && var2 > 0 && var2 <= var3 && var3 <= 64) {
          ArrayList var4 = new ArrayList();
-         var4.add(new wu.l(X(var0), 0, class_1713.field_7790));
+         var4.add(new wu.Type_l(X(var0), 0, class_1713.field_7790));
          if (var2 == var3) {
-            var4.add(new wu.l(X(var1), 0, class_1713.field_7790));
+            var4.add(new wu.Type_l(X(var1), 0, class_1713.field_7790));
          } else {
             for (int var5 = 0; var5 < var2; var5++) {
-               var4.add(new wu.l(X(var1), 1, class_1713.field_7790));
+               var4.add(new wu.Type_l(X(var1), 1, class_1713.field_7790));
             }
 
-            var4.add(new wu.l(X(var0), 0, class_1713.field_7790));
+            var4.add(new wu.Type_l(X(var0), 0, class_1713.field_7790));
          }
 
          return var4;
@@ -70,16 +70,16 @@ public final class wu {
       }
    }
 
-   public static boolean D(String var0, List<wu.l> var1, Runnable var2, Runnable var3) {
+   public static boolean D(String var0, List<wu.Type_l> var1, Runnable var2, Runnable var3) {
       class_310 var4 = class_310.method_1551();
       return var4.field_1724 != null && o(var4.field_1724.field_7498, var0, var1, var2, var3);
    }
 
-   public static boolean o(class_1703 var0, String var1, List<wu.l> var2, Runnable var3, Runnable var4) {
+   public static boolean o(class_1703 var0, String var1, List<wu.Type_l> var2, Runnable var3, Runnable var4) {
       return x(var0, var1, var2, class_1799.field_8037, var3, var4);
    }
 
-   public static boolean x(class_1703 var0, String var1, List<wu.l> var2, class_1799 var3, Runnable var4, Runnable var5) {
+   public static boolean x(class_1703 var0, String var1, List<wu.Type_l> var2, class_1799 var3, Runnable var4, Runnable var5) {
       class_310 var6 = class_310.method_1551();
       if (!e()
          && !var2.isEmpty()
@@ -136,7 +136,7 @@ public final class wu {
    public static void d() {
       if (e()) {
          class_310 var0 = class_310.method_1551();
-         if (var0.field_1724 == d && var0.field_1687 == f && var0.field_1724.field_7512 == T && var0.field_1724.method_5805() && cz.T().J()) {
+         if (var0.field_1724 == d && var0.field_1687 == f && var0.field_1724.field_7512 == T && var0.field_1724.method_5805() && cz.T$ascz().J$asboolean()) {
             if (++l <= 200 && M(T, x, P)) {
                if (H == j.size()) {
                   if (!class_1799.method_7973(T.method_34255(), e)) {
@@ -153,7 +153,7 @@ public final class wu {
                   }
                } else {
                   for (int var1 = 0; var1 < 4 && H < j.size(); var1++) {
-                     wu.l var2 = j.get(H++);
+                     wu.Type_l var2 = j.get(H++);
                      M = true;
 
                      try {
@@ -208,6 +208,6 @@ public final class wu {
       H = 0;
    }
 
-   public record l(int slot, int button, class_1713 type) {
+   public record Type_l(int slot, int button, class_1713 type) {
    }
 }

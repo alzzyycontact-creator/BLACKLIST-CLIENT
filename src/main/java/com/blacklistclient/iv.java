@@ -105,7 +105,7 @@ public final class iv {
 
          for (int var3 = 0; var3 < 36; var3++) {
             int var4 = iy.E(var3);
-            if (var4 >= 0 && !cz.T().W(var4) && var2.field_1724.method_31548().method_5438(var4).method_7960()) {
+            if (var4 >= 0 && !cz.T$ascz().W$asboolean(var4) && var2.field_1724.method_31548().method_5438(var4).method_7960()) {
                class_1799 var5 = o.get(var4);
                if (var5 == null || var5.method_31574(var0) && var5.method_7947() < 64) {
                   int var6 = Math.min(var1, 64 - (var5 == null ? 0 : var5.method_7947()));
@@ -229,7 +229,7 @@ public final class iv {
    }
 
    private static void X(class_310 var0) {
-      if (r == null || r == var0.field_1724 && a == var0.field_1687 && cz.T().J()) {
+      if (r == null || r == var0.field_1724 && a == var0.field_1687 && cz.T$ascz().J$asboolean()) {
          if (!E) {
             if (!o.isEmpty() && !(var0.field_1755 instanceof h_)) {
                B();
@@ -333,7 +333,7 @@ public final class iv {
       int var2 = 0;
 
       for (int var3 = 0; var3 < 36; var3++) {
-         if (!cz.T().W(var3)) {
+         if (!cz.T$ascz().W$asboolean(var3)) {
             class_1799 var4 = var1.method_5438(var3);
             if (var4.method_7960()) {
                var2 += 64;
@@ -412,7 +412,7 @@ public final class iv {
             var3.merge(var5.method_7909(), var5.method_7947(), Integer::sum);
          }
 
-         var3.forEach((var0x, var1x) -> cz.T().R(d, var0x, Math.min(var1x, M.getOrDefault(var0x, 0))));
+         var3.forEach((var0x, var1x) -> cz.T$ascz().R(d, var0x, Math.min(var1x, M.getOrDefault(var0x, 0))));
       }
 
       if (var1.field_1724 == r && z != null && var1.field_1724.field_7512 == z) {

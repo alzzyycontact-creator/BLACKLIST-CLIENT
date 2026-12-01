@@ -252,7 +252,7 @@ public final class f1 implements gq {
       h(this.X, var1, var2, var3, var4);
    }
 
-   public void k(class_10017 var1, gv.y var2, int var3, double var4) {
+   public void k(class_10017 var1, gv.Type_y var2, int var3, double var4) {
       gv.x(var1, this.r, this.X, var2, var3, var4, false);
    }
 

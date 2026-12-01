@@ -18,8 +18,8 @@ public abstract class qa8f5013f725a68fe {
 
    @Inject(method = "method_38539", at = @At("TAIL"))
    private void U(int var1, int var2, class_6603 var3, CallbackInfo var4) {
-      cz var5 = cz.T();
-      if (this.field_3699 != null && var5.J()) {
+      cz var5 = cz.T$ascz();
+      if (this.field_3699 != null && var5.J$asboolean()) {
          class_2818 var6 = this.field_3699.method_8497(var1, var2);
          var5.a(var6, var6.method_12214().keySet());
       }

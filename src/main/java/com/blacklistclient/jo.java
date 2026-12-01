@@ -125,7 +125,7 @@ public final class jo {
       return this.p(var1, this.N(A, var2));
    }
 
-   public jo.c g(u8 var1, double var2, class_243 var4) {
+   public jo.Type_c g(u8 var1, double var2, class_243 var4) {
       this.H(this.G(var2), g(var2), N(var2));
       float[] var5 = this.J.vertices();
 
@@ -163,7 +163,7 @@ public final class jo {
       }
 
       double var22 = u8.S(var2 / 0.42) * u8.S((4.6 - var2) / 1.15);
-      return new jo.c(this.T, this.J.colors(), var19, var22, var18, this.F(var1, var2), this.T(var1, var2), var20);
+      return new jo.Type_c(this.T, this.J.colors(), var19, var22, var18, this.F(var1, var2), this.T(var1, var2), var20);
    }
 
    public static u8.s f(u8 var0, int var1, double var2) {
@@ -180,6 +180,6 @@ public final class jo {
       return new u8.s(var18, -var6, 0.0, 0.0, 1.0, var19, var21, var4 >= 1.0);
    }
 
-   public record c(float[] vertices, int[] colors, Matrix4f transform, double opacity, class_243 feet, class_243 grip, class_243 tip, class_243[] trail) {
+   public record Type_c(float[] vertices, int[] colors, Matrix4f transform, double opacity, class_243 feet, class_243 grip, class_243 tip, class_243[] trail) {
    }
 }

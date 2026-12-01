@@ -24,7 +24,7 @@ public abstract class qc86f69e0e3a21b5a {
 
    @Inject(method = "method_74450", at = @At("HEAD"), cancellable = true)
    private void w(CallbackInfo var1) {
-      if (!BacktrackModule.m()) {
+      if (!BacktrackModule.m$asboolean()) {
          if (BacktrackModule.r(this.comp_4822, this.comp_4821, this::method_74450)) {
             var1.cancel();
          }

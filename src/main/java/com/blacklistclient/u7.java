@@ -13,7 +13,7 @@ public final class u7 {
          case B:
             var0.M = T(var0.e / var1.f);
             if (var0.e >= var1.f) {
-               var0.X = bz.o.x;
+               var0.X = bz.Type_o.x;
                var0.e = 0.0;
             }
             break;
@@ -27,7 +27,7 @@ public final class u7 {
             var0.M = var0.Q * (1.0 - T(var0.e / var1.O));
             if (var0.e >= var1.O) {
                var0.M = 0.0;
-               var0.X = bz.o.H;
+               var0.X = bz.Type_o.H;
                var0.S = false;
             }
             break;
@@ -41,14 +41,14 @@ public final class u7 {
          case y -> 0.8;
          case h -> 2.0;
       };
-      double var6 = var0.J * var0.a * var1.E * (var1.g == ic.z.y ? 0.5 : 1.0) + var0.o;
+      double var6 = var0.J * var0.a * var1.E * (var1.g == ic.Type_z.y ? 0.5 : 1.0) + var0.o;
       var0.l = Math.sin(var6) * var1.o * var4;
       var0.m = Math.sin(var6 * 0.63) * var1.o * var4 * 0.35;
       var0.q = Math.cos(var6 * 0.77) * var1.o * var4 * 0.25;
       var0.c = Math.sin(var6 * 0.7) * Math.toRadians(var1.J) * var4;
-      double var8 = var1.g == ic.z.y ? 0.045 : 0.012;
+      double var8 = var1.g == ic.Type_z.y ? 0.045 : 0.012;
       var0.O = (0.7 + 0.3 * var0.M) * (1.0 + Math.sin(var6 * 0.65) * var8 * var4);
-      if (var1.g != ic.z.i) {
+      if (var1.g != ic.Type_z.i) {
          var0.l = var0.l - (1.0 - var0.M) * 0.12;
       }
    }

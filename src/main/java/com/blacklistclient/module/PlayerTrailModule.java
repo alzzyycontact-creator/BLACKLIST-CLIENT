@@ -61,7 +61,7 @@ public final class PlayerTrailModule extends Module {
       this.y.a(var0 -> {
          wc.i.S(3);
          wc.L.f();
-         wc.O.d();
+         wc.O.d$asvoid();
          wc.h.e();
          q8.G("Trails", "Style changed: {}", var0);
       });
@@ -332,7 +332,7 @@ public final class PlayerTrailModule extends Module {
    public void onDisable() {
       wc.i.S(3);
       wc.L.f();
-      wc.O.d();
+      wc.O.d$asvoid();
       wc.h.e();
    }
 }

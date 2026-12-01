@@ -60,7 +60,7 @@ public final class tf extends t6 {
    }
 
    class_310 Z() {
-      return this.X.c();
+      return this.X.c$asclass_310();
    }
 
    void z(lc var1) {
@@ -182,7 +182,7 @@ public final class tf extends t6 {
             this.u.g = System.currentTimeMillis() + 180L;
          } else {
             this.U = var1x;
-            this.M();
+            this.M$asvoid();
          }
       }, 80);
       this.JC.h = this.M ? this.u.X : this.U;
@@ -237,7 +237,7 @@ public final class tf extends t6 {
       if (this.M) {
          this.u.C();
       } else {
-         this.c.t();
+         this.c.t$asvoid();
       }
 
       if (this.JE) {
@@ -329,10 +329,10 @@ public final class tf extends t6 {
    }
 
    void F() {
-      this.M();
+      this.M$asvoid();
    }
 
-   private void M() {
+   private void M$asvoid() {
       int var1 = this.JC != null && this.JC.M ? 1 : 0;
       this.Ja = 0;
       this.build();
@@ -492,7 +492,7 @@ public final class tf extends t6 {
       return this.r.bodyTop() + this.Jg;
    }
 
-   private int M() {
+   private int M$asint() {
       return this.r.right();
    }
 
@@ -508,7 +508,7 @@ public final class tf extends t6 {
       int var4 = Math.min(180, Math.max(1, var2 - var3));
       this.JC.bounds(var1 + var3, this.r.bodyTop(), var4);
       this.JC.w = 20;
-      lz.r var5 = lz.x(var2, this.Jx.stream().map(var0 -> uw.C(var0.O, uw.c.M) + 12).toList());
+      lz.Type_r var5 = lz.x(var2, this.Jx.stream().map(var0 -> uw.C(var0.O, uw.c.M) + 12).toList());
       this.Jg = 27 + var5.height() + 8;
 
       for (int var6 = 0; var6 < this.Jx.size(); var6++) {
@@ -561,7 +561,7 @@ public final class tf extends t6 {
          var5.render(var1, var2, var3);
       }
 
-      var1.method_44379(this.r.contentX(), this.bodyTop(), this.M(), this.r.bottom());
+      var1.method_44379(this.r.contentX(), this.bodyTop(), this.M$asint(), this.r.bottom());
 
       try {
          int var12 = var3 >= this.bodyTop() && var3 < this.r.bottom() ? var2 : -1;
@@ -579,7 +579,7 @@ public final class tf extends t6 {
          var1.method_44380();
       }
 
-      com.blacklistclient.p.t(var1, this.M() - 3, this.bodyTop(), Math.max(1, this.r.bottom() - this.bodyTop()), this.g, (int)Math.round(this.V.u()));
+      com.blacklistclient.p.t(var1, this.M$asint() - 3, this.bodyTop(), Math.max(1, this.r.bottom() - this.bodyTop()), this.g, (int)Math.round(this.V.u()));
       if (this.J2.isEmpty()) {
          uw.G(var1, this.JP ? "Loading..." : "No configs found", this.r.contentX() + 8, this.bodyTop() + 8, ez.PH);
       }
@@ -592,7 +592,7 @@ public final class tf extends t6 {
       } else {
          return !this.J2.contains(var1) && !this.JB.values().stream().anyMatch(var1x -> var1x.contains(var1))
             ? super.accepts(var1, var2, var4)
-            : !this.e && var1.contains(var2, var4) && var4 >= this.bodyTop() && var4 < this.r.bottom() && var2 < this.M();
+            : !this.e && var1.contains(var2, var4) && var4 >= this.bodyTop() && var4 < this.r.bottom() && var2 < this.M$asint();
       }
    }
 
@@ -614,7 +614,12 @@ public final class tf extends t6 {
 
    @Override
    public boolean method_25401(double var1, double var3, double var5, double var7) {
-      if (!this.N() && (this.r.columns() || !this.a()) && var1 >= this.r.contentX() && var1 < this.M() && var3 >= this.bodyTop() && var3 < this.r.bottom()) {
+      if (!this.N()
+         && (this.r.columns() || !this.a())
+         && var1 >= this.r.contentX()
+         && var1 < this.M$asint()
+         && var3 >= this.bodyTop()
+         && var3 < this.r.bottom()) {
          this.Ja -= (int)(var7 * 27.0);
          this.layout();
          return true;

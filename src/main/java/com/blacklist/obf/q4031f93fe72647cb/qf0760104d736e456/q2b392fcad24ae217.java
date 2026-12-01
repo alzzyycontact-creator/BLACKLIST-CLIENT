@@ -11,6 +11,6 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class q2b392fcad24ae217 {
    @ModifyVariable(method = "method_65581", at = @At("HEAD"), argsOnly = true, ordinal = 0)
    private class_1799 I(class_1799 var1) {
-      return cz.T().i(var1);
+      return cz.T$ascz().i(var1);
    }
 }

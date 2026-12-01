@@ -64,7 +64,7 @@ public final class ig {
                      } else if (var0.water(var11, var10, var12) || var0.water(var11, var10 + 1, var12)) {
                         var8++;
                      } else if (var4 != null && var4.T(var13, var15, var17, var1, var2, var3)) {
-                        var5.add(new ig.z(var11, var10, var12, true, 0, E(var0, var11, var10, var12, var1, var2, var3)));
+                        var5.add(new ig.Type_z(var11, var10, var12, true, 0, E(var0, var11, var10, var12, var1, var2, var3)));
                      }
                   }
                }
@@ -95,7 +95,7 @@ public final class ig {
                   }
 
                   if (var20 != 0 && var19 != 0) {
-                     var6.add(new ig.z(var16, var28, var18, false, var19, 2 + var19 + E(var0, var16, var28, var18, var1, var2, var3)));
+                     var6.add(new ig.Type_z(var16, var28, var18, false, var19, 2 + var19 + E(var0, var16, var28, var18, var1, var2, var3)));
                   }
                } else {
                   var7++;
@@ -104,7 +104,10 @@ public final class ig {
          }
       }
 
-      Comparator var24 = Comparator.comparingDouble(ig.z::cost).thenComparingInt(ig.z::y).thenComparingInt(ig.z::x).thenComparingInt(ig.z::z);
+      Comparator var24 = Comparator.comparingDouble(ig.Type_z::cost)
+         .thenComparingInt(ig.Type_z::y)
+         .thenComparingInt(ig.Type_z::x)
+         .thenComparingInt(ig.Type_z::z);
       var5.sort(var24);
       var6.sort(var24);
       return new ig.b(List.copyOf(var5), List.copyOf(var6), var7, var8);
@@ -274,8 +277,11 @@ public final class ig {
    private ig() {
    }
 
-   public record b(List<ig.z> exposed, List<ig.z> dig, int nextToLava, int wet) {
-      public List<ig.z> usable(boolean var1) {
+   public record Type_z(int x, int y, int z, boolean exposed, int digs, double cost) {
+   }
+
+   public record b(List<ig.Type_z> exposed, List<ig.Type_z> dig, int nextToLava, int wet) {
+      public List<ig.Type_z> usable(boolean var1) {
          return this.exposed.isEmpty() && var1 ? this.dig : this.exposed;
       }
    }
@@ -296,8 +302,5 @@ public final class ig {
       boolean maybeHasAnchor();
 
       class_2680 state(int var1, int var2, int var3);
-   }
-
-   public record z(int x, int y, int z, boolean exposed, int digs, double cost) {
    }
 }

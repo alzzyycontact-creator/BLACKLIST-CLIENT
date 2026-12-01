@@ -46,11 +46,11 @@ public final class lr {
    private final String c;
    private final long C;
    private final double e;
-   private final List<lr.b> z;
-   private final List<lr.a> h = new ArrayList<>();
+   private final List<lr.Type_b> z;
+   private final List<lr.Type_a> h = new ArrayList<>();
    private boolean B;
 
-   private lr(String var1, List<lr.b> var2, int var3) {
+   private lr(String var1, List<lr.Type_b> var2, int var3) {
       this.c = var1;
       this.z = List.copyOf(var2);
       this.C = System.nanoTime();
@@ -58,11 +58,11 @@ public final class lr {
       Random var4 = new Random(this.C);
 
       for (int var5 = 0; var5 < var2.size(); var5++) {
-         this.x(var5, (lr.b)var2.get(var5), var4);
+         this.x(var5, (lr.Type_b)var2.get(var5), var4);
       }
    }
 
-   static lr w(String var0, List<lr.b> var1, int var2) {
+   static lr w(String var0, List<lr.Type_b> var1, int var2) {
       if (!var1.isEmpty() && P()) {
          q8.G("GUI", "{} close effect over {} window(s), {} ms", var0, var1.size(), Math.round(var2 * (var0.equals("CRT") ? 1.6 : 2.0)));
          return new lr(var0, var1, var2);
@@ -132,10 +132,10 @@ public final class lr {
          float var12 = -Float.MAX_VALUE;
          float var13 = -Float.MAX_VALUE;
 
-         for (lr.a var15 : this.h) {
+         for (lr.Type_a var15 : this.h) {
             float[] var16 = var15.at(this, var2);
             if (var16 != null) {
-               lr.b var17 = this.z.get(var15.window);
+               lr.Type_b var17 = this.z.get(var15.window);
                float var18 = var17.x + var17.width / 2.0F;
                float var19 = var17.y + var17.height / 2.0F;
                lr.v var20 = new lr.v(new float[16], var16[8], var17);
@@ -164,7 +164,7 @@ public final class lr {
             int var22 = (int)Math.floor(var10);
             int var23 = (int)Math.floor(var11);
             class_8030 var24 = new class_8030(var22, var23, (int)Math.ceil(var12) - var22 + 1, (int)Math.ceil(var13) - var23 + 1);
-            var1.field_59826.method_70919(new lr.e(var8, List.copyOf(var9), var5, var6, var7, var24));
+            var1.field_59826.method_70919(new lr.Type_e(var8, List.copyOf(var9), var5, var6, var7, var24));
          }
 
          if (this.c.equals("CRT")) {
@@ -177,7 +177,7 @@ public final class lr {
       double var4 = Math.min(1.0, var2 / 0.55);
       double var6 = 0.9 * var4 * (1.0 - A(0.85, 1.0, var2));
       if (!(var6 < 0.01)) {
-         for (lr.b var9 : this.z) {
+         for (lr.Type_b var9 : this.z) {
             float[] var10 = z(var2);
             float var11 = var9.x + var9.width / 2.0F;
             float var12 = var9.y + var9.height / 2.0F;
@@ -200,7 +200,7 @@ public final class lr {
       return var6 * var6 * (3.0 - 2.0 * var6);
    }
 
-   private void x(int var1, lr.b var2, Random var3) {
+   private void x(int var1, lr.Type_b var2, Random var3) {
       switch (this.c) {
          case "Shatter":
             this.Q(var1, var2, var3);
@@ -213,7 +213,7 @@ public final class lr {
                float var19 = var2.y + var2.height * (var17 + 1) / var16;
                this.h
                   .add(
-                     new lr.a(
+                     new lr.Type_a(
                         var1,
                         new float[]{var2.x, var2.x, var2.x + var2.width, var2.x + var2.width},
                         new float[]{var18, var19, var19, var18},
@@ -241,7 +241,7 @@ public final class lr {
                   float var15 = this.c.equals("Crumble") ? 0.42F * (1.0F - (var9 + 0.5F) / var8) + 0.12F * var3.nextFloat() : 0.22F * var3.nextFloat();
                   this.h
                      .add(
-                        new lr.a(
+                        new lr.Type_a(
                            var1,
                            new float[]{var11, var11, var12, var12},
                            new float[]{var13, var14, var14, var13},
@@ -258,7 +258,7 @@ public final class lr {
          default:
             this.h
                .add(
-                  new lr.a(
+                  new lr.Type_a(
                      var1,
                      new float[]{var2.x, var2.x, var2.x + var2.width, var2.x + var2.width},
                      new float[]{var2.y, var2.y + var2.height, var2.y + var2.height, var2.y},
@@ -272,7 +272,7 @@ public final class lr {
       }
    }
 
-   private void Q(int var1, lr.b var2, Random var3) {
+   private void Q(int var1, lr.Type_b var2, Random var3) {
       int var4 = Math.clamp(Math.round(5.0F * var2.width / Math.max(1.0F, var2.height)), 3, 9);
       byte var5 = 5;
       float[][] var6 = new float[var5 + 1][var4 + 1];
@@ -318,7 +318,7 @@ public final class lr {
 
                this.h
                   .add(
-                     new lr.a(
+                     new lr.Type_a(
                         var1,
                         var21,
                         var22,
@@ -334,10 +334,10 @@ public final class lr {
       }
    }
 
-   private record a(int window, float[] xs, float[] ys, float dirX, float dirY, float spin, float delay, float speed) {
+   private record Type_a(int window, float[] xs, float[] ys, float dirX, float dirY, float spin, float delay, float speed) {
       float[] at(lr var1, double var2) {
          double var4 = Math.clamp((var2 - this.delay) / Math.max(0.001, 1.0F - this.delay), 0.0, 1.0);
-         lr.b var6 = var1.z.get(this.window);
+         lr.Type_b var6 = var1.z.get(this.window);
          float var7 = 0.0F;
          float var8 = 0.0F;
          int var9 = this.xs[2] == this.xs[3] && this.ys[2] == this.ys[3] ? 3 : 4;
@@ -424,10 +424,10 @@ public final class lr {
       }
    }
 
-   record b(float x, float y, float width, float height, float radius) {
+   record Type_b(float x, float y, float width, float height, float radius) {
    }
 
-   private record e(class_11231 textureSetup, List<lr.v> quads, float guiScale, float textureWidth, float textureHeight, class_8030 bounds)
+   private record Type_e(class_11231 textureSetup, List<lr.v> quads, float guiScale, float textureWidth, float textureHeight, class_8030 bounds)
       implements class_11244 {
       public RenderPipeline comp_4055() {
          return lr.w;
@@ -439,7 +439,7 @@ public final class lr {
 
       public void method_70917(class_4588 var1) {
          for (lr.v var3 : this.quads) {
-            lr.b var4 = var3.window;
+            lr.Type_b var4 = var3.window;
             float var5 = var4.x() + var4.width() / 2.0F;
             float var6 = var4.y() + var4.height() / 2.0F;
             int var7 = Math.clamp(Math.round(var3.alpha * 255.0F), 0, 255) << 24 | 16777215;
@@ -471,6 +471,6 @@ public final class lr {
       }
    }
 
-   private record v(float[] data, float alpha, lr.b window) {
+   private record v(float[] data, float alpha, lr.Type_b window) {
    }
 }

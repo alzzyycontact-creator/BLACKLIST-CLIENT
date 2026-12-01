@@ -287,7 +287,7 @@ public final class AutoSellModule extends Module {
       }
 
       if (this.P.isEmpty() && this.X == null && !this.k && (this.x == null || this.V(this.x).isEmpty())) {
-         this.l();
+         this.l$asvoid();
       }
 
       this.N();
@@ -331,7 +331,7 @@ public final class AutoSellModule extends Module {
                class_1707 var2 = this.p();
                if (this.x != null && var2 != this.x) {
                   if (this.k && this.B && var2 == null && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
-                     ii.j var12 = ii.x(true, ++this.D, mc.field_1724.field_7512.method_34255().method_7960(), this.U, this.l());
+                     ii.j var12 = ii.x(true, ++this.D, mc.field_1724.field_7512.method_34255().method_7960(), this.U, this.l$asMap());
                      if (var12 != ii.j.j) {
                         if (var12 == ii.j.Y) {
                            this.P = Map.of();
@@ -401,7 +401,7 @@ public final class AutoSellModule extends Module {
                            }
                            break;
                         case o:
-                           this.K(var2);
+                           this.K$asvoid(var2);
                            break;
                         case A:
                            if (!this.n.X()) {
@@ -409,7 +409,7 @@ public final class AutoSellModule extends Module {
                            }
 
                            Map var3 = this.V(var2);
-                           if (ii.f(this.G, var2.method_37421(), var3, this.U, this.l())) {
+                           if (ii.f(this.G, var2.method_37421(), var3, this.U, this.l$asMap())) {
                               if (!this.t(var2)) {
                                  this.U("Sell response changed the menu controls; inspect this server layout before restarting.");
                                  return;
@@ -424,7 +424,7 @@ public final class AutoSellModule extends Module {
                               if (this.C()) {
                                  this.A(uk.r.h, this.d(1));
                               } else {
-                                 this.l();
+                                 this.l$asvoid();
                                  this.A(uk.r.s, this.u());
                               }
                            } else {
@@ -550,12 +550,12 @@ public final class AutoSellModule extends Module {
          if (this.X != null) {
             class_1799 var5 = var1.method_7611(this.g).method_7677();
             int var6 = var5.method_7960() ? 0 : (t(var5).equals(this.X.key()) ? var5.method_7947() : -1);
-            int var4 = this.X.accepted(var1.method_37421(), var6, this.V(var1), this.l());
+            int var4 = this.X.accepted(var1.method_37421(), var6, this.V(var1), this.l$asMap());
             if (var4 > 0) {
                this.P = ii.c(this.P, this.X.key(), var4);
                this.C++;
                this.X = null;
-               if (!this.K(var1)) {
+               if (!this.K$asboolean(var1)) {
                   return;
                }
 
@@ -563,13 +563,13 @@ public final class AutoSellModule extends Module {
             } else if (this.n.c() >= 100) {
                this.U("Item transfer was rejected, the menu is full, or the server did not respond. No repeat click was sent.");
             }
-         } else if (this.n.X() && this.K(var1)) {
+         } else if (this.n.X() && this.K$asboolean(var1)) {
             for (int var2 = var1.method_17388() * 9; var2 < var1.field_7761.size(); var2++) {
                class_1735 var3 = var1.method_7611(var2);
                if (var3.field_7871 == mc.field_1724.method_31548() && this.v(var3.method_7677(), var3.method_34266()) && this.l(var1, var3.method_7677())) {
                   if (this.p() == var1 && mc.field_1724.field_7512 == var1 && var1.method_34255().method_7960() && this.Z == this.c && this.t(var1)) {
                      this.g = var2;
-                     this.X = new ii.c(var1.method_37421(), t(var3.method_7677()), var3.method_7677().method_7947(), this.V(var1), this.l());
+                     this.X = new ii.c(var1.method_37421(), t(var3.method_7677()), var3.method_7677().method_7947(), this.V(var1), this.l$asMap());
                      mc.field_1761.method_2906(var1.field_7763, var2, 0, class_1713.field_7794, mc.field_1724);
                      this.A(uk.r.h, 1);
                      return;
@@ -580,7 +580,7 @@ public final class AutoSellModule extends Module {
             }
 
             if (this.P.isEmpty()) {
-               this.l();
+               this.l$asvoid();
                this.A(uk.r.s, this.u());
             } else {
                this.A(uk.r.X, this.d(1));
@@ -589,7 +589,7 @@ public final class AutoSellModule extends Module {
       }
    }
 
-   private boolean K(class_1707 var1) {
+   private boolean K$asboolean(class_1707 var1) {
       if (!this.V(var1).equals(this.P)) {
          this.U("Unexplained or returned items in the sell menu. Review them manually; no confirmation was sent.");
          return false;
@@ -622,11 +622,11 @@ public final class AutoSellModule extends Module {
       return false;
    }
 
-   private void K(class_1707 var1) {
+   private void K$asvoid(class_1707 var1) {
       if (var1 != null && mc.field_1761 != null && !this.k && !this.P.isEmpty()) {
-         if (this.K(var1) && this.t(var1) && this.p() == var1 && var1.method_34255().method_7960() && mc.field_1724.field_7512 == var1 && this.Z == this.c) {
+         if (this.K$asboolean(var1) && this.t(var1) && this.p() == var1 && var1.method_34255().method_7960() && mc.field_1724.field_7512 == var1 && this.Z == this.c) {
             this.G = var1.method_37421();
-            this.U = this.l();
+            this.U = this.l$asMap();
             this.k = true;
             mc.field_1761.method_2906(var1.field_7763, this.p, 0, class_1713.field_7790, mc.field_1724);
             this.Q++;
@@ -720,7 +720,7 @@ public final class AutoSellModule extends Module {
       return Map.copyOf(var2);
    }
 
-   private Map<ii.w, Integer> l() {
+   private Map<ii.w, Integer> l$asMap() {
       HashMap var1 = new HashMap();
 
       for (int var2 = 0; var2 < 36; var2++) {
@@ -779,7 +779,7 @@ public final class AutoSellModule extends Module {
       return uk.C(this.S.getValue().intValue(), this.u.getValue().intValue(), this.K.getValue(), ThreadLocalRandom.current());
    }
 
-   private void l() {
+   private void l$asvoid() {
       if (this.x != null && this.isInGame() && mc.field_1724 == this.A && mc.field_1687 == this.t && mc.field_1724.field_7512 == this.x) {
          mc.field_1724.method_7346();
       }

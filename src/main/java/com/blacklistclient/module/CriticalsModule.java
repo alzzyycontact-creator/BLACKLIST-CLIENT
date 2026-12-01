@@ -92,6 +92,6 @@ public class CriticalsModule extends Module {
 
    @Override
    public void onDisable() {
-      cr.H();
+      cr.H$asvoid();
    }
 }

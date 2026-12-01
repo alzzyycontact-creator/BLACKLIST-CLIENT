@@ -181,7 +181,7 @@ public final class WorldLyricsModule extends Module {
                      (float)var3x.qz(),
                      (float)var3x.qw(),
                      true,
-                     var10 == 0 && var11 == 0 ? null : new im.p(var10, Math.min(1.0, var3x.age() / 0.75), var3x.exit(), this.Q, var11)
+                     var10 == 0 && var11 == 0 ? null : new im.Type_p(var10, Math.min(1.0, var3x.age() / 0.75), var3x.exit(), this.Q, var11)
                   )
                )
                .toList();

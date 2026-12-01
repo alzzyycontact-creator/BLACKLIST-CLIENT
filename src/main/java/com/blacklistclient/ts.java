@@ -199,7 +199,7 @@ public final class ts {
                   int var9 = var5 + 36;
                }
 
-               if (!cz.T().W(var3)) {
+               if (!cz.T$ascz().W$asboolean(var3)) {
                   int var8 = var5;
                   return wu.D("separate purchased backing", wu.F(var3, var8, var4.purchased(), var4.count()), () -> {
                      jn.Y(var0.field_1724.method_31548().method_5438(var8), true);
@@ -224,7 +224,7 @@ public final class ts {
    private static void B(Map<Integer, class_1799> var0, int var1, class_1799 var2) {
       if (!var2.method_7960()) {
          String var3 = var2.method_7909().method_40131().method_40237().method_29177().toString();
-         if (cz.T().V(var2.method_7909()) != null) {
+         if (cz.T$ascz().V(var2.method_7909()) != null) {
             var0.put(var1, var2);
          }
       }

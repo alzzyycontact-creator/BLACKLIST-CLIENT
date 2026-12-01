@@ -44,16 +44,16 @@ public final class an {
          float var3 = var2.method_61966().method_60637(false);
          if (var1.V()) {
             class_243 var4 = var2.field_1724.method_30950(var3).method_1031(0.0, 0.12, 0.0);
-            double var5 = var2.field_1724.method_36454() - var1.B() / 2.0;
-            int var7 = Math.max(8, (int)Math.ceil(var1.B() / 6.0));
+            double var5 = var2.field_1724.method_36454() - var1.B$asdouble() / 2.0;
+            int var7 = Math.max(8, (int)Math.ceil(var1.B$asdouble() / 6.0));
 
             for (int var8 = 0; var8 < var7; var8++) {
-               h(var1, X(var4, var5 + var1.B() * var8 / var7, var1.P()), X(var4, var5 + var1.B() * (var8 + 1) / var7, var1.P()), ei.W(ez.a, -1, 0.3), var1.Z());
+               h(var1, X(var4, var5 + var1.B$asdouble() * var8 / var7, var1.P$asdouble()), X(var4, var5 + var1.B$asdouble() * (var8 + 1) / var7, var1.P$asdouble()), ei.W(ez.a, -1, 0.3), var1.Z$asfloat());
             }
 
-            if (var1.B() < 360.0) {
-               h(var1, var4, X(var4, var5, var1.P()), ei.W(ez.a, -1, 0.3), var1.Z());
-               h(var1, var4, X(var4, var5 + var1.B(), var1.P()), ei.W(ez.a, -1, 0.3), var1.Z());
+            if (var1.B$asdouble() < 360.0) {
+               h(var1, var4, X(var4, var5, var1.P$asdouble()), ei.W(ez.a, -1, 0.3), var1.Z$asfloat());
+               h(var1, var4, X(var4, var5 + var1.B$asdouble(), var1.P$asdouble()), ei.W(ez.a, -1, 0.3), var1.Z$asfloat());
             }
          }
       }
@@ -62,9 +62,9 @@ public final class an {
    public static void h() {
       AuraModule var0 = AuraModule.R();
       class_310 var1 = class_310.method_1551();
-      if (var0 != null && var0.Y() && var1.field_1687 != null && var1.field_1724 != null && var1.field_1755 == null && !var1.field_1690.field_1842) {
+      if (var0 != null && var0.Y$asboolean() && var1.field_1687 != null && var1.field_1724 != null && var1.field_1755 == null && !var1.field_1690.field_1842) {
          o(var0, var1);
-         String var2 = var0.n();
+         String var2 = var0.n$asString();
          int var3 = var2.equals("Valid attack ray")
             ? ei.W(ez.a, -8327246, 0.35)
             : (var2.equals("Outside reach") ? ei.W(ez.a, -1277295, 0.55) : ei.W(ez.a, -12672, 0.5));
@@ -77,9 +77,9 @@ public final class an {
    }
 
    private static void o(AuraModule var0, class_310 var1) {
-      class_1309 var2 = var0.B();
+      class_1309 var2 = var0.B$asclass_1309();
       class_238 var3 = var2.method_5829();
-      double var4 = var0.P();
+      double var4 = var0.P$asdouble();
       double var6 = var1.field_1724.method_5751();
       long var8 = var1.field_1687.method_75260();
       if (s == null || f != var1.field_1687 || h != var2.method_5628() || e != var8 || !var3.equals(J) || a != var4 || I != var6 || Y != var0.q()) {
@@ -132,19 +132,19 @@ public final class an {
       AuraModule var2 = AuraModule.R();
       if (s != null && var2 != null && (!var1 || var2.f())) {
          double var3 = var2.w() * (var1 ? 0.65 : 1.0);
-         double var5 = var2.Y() * 0.035;
-         double var7 = var2.m() ? qo.x() : 0.0;
+         double var5 = var2.Y$asfloat() * 0.035;
+         double var7 = var2.m$asboolean() ? qo.x() : 0.0;
          var0.blend(ti.Blend.l);
 
          for (fh.t var10 : s.outline()) {
             class_243 var11 = var10.from();
             class_243 var12 = var10.to();
-            int var13 = S(var11, var7, var3, var2.m());
-            int var14 = S(var12, var7, var3, var2.m());
+            int var13 = S(var11, var7, var3, var2.m$asboolean());
+            int var14 = S(var12, var7, var3, var2.m$asboolean());
             var0.I(var11.field_1352, var11.field_1351, var11.field_1350, var12.field_1352, var12.field_1351, var12.field_1350, var5, var5, var13, var14);
          }
 
-         if (var2.m()) {
+         if (var2.m$asboolean()) {
             for (int var42 = 0; var42 < 3; var42++) {
                double var44 = var7 * 0.55 + var42 * Math.PI * 2.0 / 3.0;
                double var47 = Math.cos(var44);

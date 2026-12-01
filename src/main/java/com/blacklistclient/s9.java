@@ -10,7 +10,7 @@ public final class s9 {
    static final int N = 8;
    static final int Q = 3;
    static final int i = 382;
-   private final Map<Integer, s9.g> x = new LinkedHashMap<>();
+   private final Map<Integer, s9.Type_g> x = new LinkedHashMap<>();
    private long S;
    private boolean Y;
    private ti.Blend v = ti.Blend.l;
@@ -33,7 +33,7 @@ public final class s9 {
       return this.x.isEmpty();
    }
 
-   public int d() {
+   public int d$asint() {
       return this.x.size();
    }
 
@@ -45,7 +45,7 @@ public final class s9 {
       return this.Y;
    }
 
-   public void d() {
+   public void d$asvoid() {
       this.x.clear();
       this.S = 0L;
       this.Y = false;
@@ -71,13 +71,13 @@ public final class s9 {
          && Double.isFinite(var5)) {
          var3 = Math.clamp(var3, 0.1, 6.0);
          var5 = Math.clamp(var5, 0.1, 4.0);
-         s9.g var7 = this.x.get(var1);
+         s9.Type_g var7 = this.x.get(var1);
          if (var7 == null) {
             if (this.x.size() >= 16) {
                return;
             }
 
-            var7 = new s9.g();
+            var7 = new s9.Type_g();
             this.x.put(var1, var7);
          }
 
@@ -115,7 +115,7 @@ public final class s9 {
       this.v = this.E == s9.s.T ? ti.Blend.G : ti.Blend.l;
       double var3 = qo.x();
 
-      for (s9.g var6 : this.x.values()) {
+      for (s9.Type_g var6 : this.x.values()) {
          var6.L = false;
          var6.Q = var6.A = 0;
          this.Y(var6, var2);
@@ -160,7 +160,7 @@ public final class s9 {
          long var3 = c5.X();
          var1.blend(this.v);
 
-         for (s9.g var6 : this.x.values()) {
+         for (s9.Type_g var6 : this.x.values()) {
             if (var6.L) {
                for (int var7 = 0; var7 < var6.Q; var7++) {
                   if (var6.s[var7]) {
@@ -176,7 +176,7 @@ public final class s9 {
 
          var1.blend(ti.Blend.l);
 
-         for (s9.g var13 : this.x.values()) {
+         for (s9.Type_g var13 : this.x.values()) {
             if (var13.L) {
                for (int var14 = 0; var14 < var13.A; var14++) {
                   class_243 var8 = var13.E[var14];
@@ -195,7 +195,7 @@ public final class s9 {
       }
    }
 
-   private void Y(s9.g var1, float var2) {
+   private void Y(s9.Type_g var1, float var2) {
       var1.W = 0;
       if (var1.k != 0) {
          int var3 = this.a ? 3 : 1;
@@ -258,7 +258,7 @@ public final class s9 {
       }
    }
 
-   private void x(s9.g var1, class_243 var2, double var3, double var5, double var7, double var9) {
+   private void x(s9.Type_g var1, class_243 var2, double var3, double var5, double var7, double var9) {
       int var11 = var1.W++;
       var1.J[var11] = var2;
       var1.R[var11] = var3;
@@ -271,7 +271,7 @@ public final class s9 {
       return Math.clamp(1.0 - ((float)this.S + var3 - (float)var1) / (this.z * 20.0), 0.0, 1.0);
    }
 
-   private void Q(s9.g var1, class_243 var2, double var3) {
+   private void Q(s9.Type_g var1, class_243 var2, double var3) {
       this.H(var1, var2, 4, 0.1, 0.0, 0.0, var3, false);
       double[] var5 = new double[]{0.16, 0.52, 0.88};
 
@@ -291,7 +291,7 @@ public final class s9 {
       }
    }
 
-   private void B(s9.g var1, class_243 var2, double var3) {
+   private void B(s9.Type_g var1, class_243 var2, double var3) {
       this.H(var1, var2, 6, 0.24, 3.2, 5.0, var3, true);
 
       for (int var5 = 0; var5 < 2; var5++) {
@@ -309,7 +309,7 @@ public final class s9 {
       }
    }
 
-   private void D(s9.g var1, class_243 var2, double var3) {
+   private void D(s9.Type_g var1, class_243 var2, double var3) {
       double[] var5 = new double[]{-1.0, 0.0, 1.0};
 
       for (double var9 : var5) {
@@ -357,7 +357,7 @@ public final class s9 {
       this.h(var1, var1.J[var23].method_1031(0.0, var1.R[var23] * 0.55, 0.0), this.k, var1.R[var23] * 0.3, var2);
    }
 
-   private void Z(s9.g var1, class_243 var2, double var3) {
+   private void Z(s9.Type_g var1, class_243 var2, double var3) {
       qd.x var5 = this.E(var1, 0.0, false);
 
       for (int var6 = 0; var6 < var1.W; var6++) {
@@ -400,11 +400,11 @@ public final class s9 {
       }
    }
 
-   private void L(s9.g var1, class_243 var2, double var3) {
+   private void L(s9.Type_g var1, class_243 var2, double var3) {
       this.H(var1, var2, 4, 0.07, 7.0, 3.0, var3, true);
    }
 
-   private void H(s9.g var1, class_243 var2, int var3, double var4, double var6, double var8, double var10, boolean var12) {
+   private void H(s9.Type_g var1, class_243 var2, int var3, double var4, double var6, double var8, double var10, boolean var12) {
       for (int var13 = 0; var13 < var3; var13++) {
          qd.x var14 = this.E(var1, 0.0, false);
          double var15 = (var13 + 0.5) / var3;
@@ -423,7 +423,7 @@ public final class s9 {
       }
    }
 
-   private qd.x E(s9.g var1, double var2, boolean var4) {
+   private qd.x E(s9.Type_g var1, double var2, boolean var4) {
       int var5 = var1.Q++;
       if (var1.F[var5] == null) {
          var1.F[var5] = new qd.x(382);
@@ -437,14 +437,14 @@ public final class s9 {
       return var6;
    }
 
-   private void A(qd.x var1, s9.g var2, int var3, double var4, double var6, double var8, int var10, double var11, class_243 var13) {
+   private void A(qd.x var1, s9.Type_g var2, int var3, double var4, double var6, double var8, int var10, double var11, class_243 var13) {
       class_243 var14 = var2.h[var3];
       class_243 var15 = var2.J[var3];
       class_243 var16 = new class_243(var15.field_1352 + var14.field_1352 * var6, var15.field_1351 + var4, var15.field_1350 + var14.field_1350 * var6);
       var1.x(var16, Math.max(0.0, var8), ei.R(var10, Math.clamp(var11, 0.0, 1.0) * n(var16, var13)));
    }
 
-   private void h(s9.g var1, class_243 var2, int var3, double var4, class_243 var6) {
+   private void h(s9.Type_g var1, class_243 var2, int var3, double var4, class_243 var6) {
       double var7 = n(var2, var6);
       if (!(var7 <= 0.0) && var1.A < var1.E.length) {
          int var9 = var1.A++;
@@ -485,16 +485,16 @@ public final class s9 {
    }
 
    qd.x N(int var1, int var2) {
-      s9.g var3 = this.x.get(var1);
+      s9.Type_g var3 = this.x.get(var1);
       return var3 != null && var2 < var3.Q ? var3.F[var2] : null;
    }
 
    int a(int var1) {
-      s9.g var2 = this.x.get(var1);
+      s9.Type_g var2 = this.x.get(var1);
       return var2 == null ? 0 : var2.Q;
    }
 
-   private static final class g {
+   private static final class Type_g {
       final class_243[] m = new class_243[128];
       final double[] M = new double[128];
       final double[] D = new double[128];

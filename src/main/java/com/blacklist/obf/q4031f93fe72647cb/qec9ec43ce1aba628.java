@@ -27,7 +27,7 @@ public abstract class qec9ec43ce1aba628 {
             }
          }
       };
-      if (BacktrackModule.m() || !BacktrackModule.r(var1, var2, var3)) {
+      if (BacktrackModule.m$asboolean() || !BacktrackModule.r(var1, var2, var3)) {
          var1.method_65081(var2);
       }
    }

@@ -33,10 +33,10 @@ public final class EmotesModule extends Module {
    private static EmotesModule f;
    public final lw d = this.addSetting(new lw("Wheel Key", "Hold to open the emote wheel, release over an emote to play it", 66));
    private final li[] I = new li[]{
-      this.addSetting(new EmotesModule.f("Slot 1", "Top emote on the wheel", "Maybach Bounce")),
-      this.addSetting(new EmotesModule.f("Slot 2", "Right emote on the wheel", "Money Spread")),
-      this.addSetting(new EmotesModule.f("Slot 3", "Bottom emote on the wheel", "Crypto Mining")),
-      this.addSetting(new EmotesModule.f("Slot 4", "Left emote on the wheel", "Floss"))
+      this.addSetting(new EmotesModule.Type_f("Slot 1", "Top emote on the wheel", "Maybach Bounce")),
+      this.addSetting(new EmotesModule.Type_f("Slot 2", "Right emote on the wheel", "Money Spread")),
+      this.addSetting(new EmotesModule.Type_f("Slot 3", "Bottom emote on the wheel", "Crypto Mining")),
+      this.addSetting(new EmotesModule.Type_f("Slot 4", "Left emote on the wheel", "Floss"))
    };
    public final l3 B = this.addSetting(new l3("Third Person", "Switch to third person while an emote plays, then switch back", true));
    public final lo u = this.addSetting(
@@ -213,7 +213,7 @@ public final class EmotesModule extends Module {
       class_5498 var4 = var1.prop() != null ? class_5498.field_26666 : class_5498.field_26665;
       int var5 = this.L && var3 == this.y ? 1 : 0;
       int var6 = !var3.method_31034() && var5 == 0 && (var1.prop() == null || var3 != class_5498.field_26665) ? 0 : 1;
-      if (this.B.getValue() && wp.o() == wp.z.D && var6 != 0 && var3 != var4) {
+      if (this.B.getValue() && wp.o$aswp_z() == wp.z.D && var6 != 0 && var3 != var4) {
          if (var5 == 0) {
             this.a = var3;
          }
@@ -424,8 +424,8 @@ public final class EmotesModule extends Module {
       }
    }
 
-   private static final class f extends li {
-      f(String var1, String var2, String var3) {
+   private static final class Type_f extends li {
+      Type_f(String var1, String var2, String var3) {
          super(var1, var2, var3, fj.e());
       }
 

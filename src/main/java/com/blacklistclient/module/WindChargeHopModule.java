@@ -110,11 +110,11 @@ public final class WindChargeHopModule extends Module {
       return I;
    }
 
-   public gn H() {
+   public gn H$asgn() {
       return this.V;
    }
 
-   public double t() {
+   public double t$asdouble() {
       return this.e.getValue();
    }
 
@@ -172,7 +172,7 @@ public final class WindChargeHopModule extends Module {
          boolean var5 = false;
          int var4 = this.N;
          if ((-Integer.signum(var4) >>> 31 ^ 1) == 0) {
-            this.W();
+            this.W$asvoid();
          }
 
          if (this.p != WindChargeHopModule.g.q && this.q.I() && this.c > this.t) {
@@ -193,7 +193,7 @@ public final class WindChargeHopModule extends Module {
                }
             }
          } else if (this.p == WindChargeHopModule.g.P) {
-            this.Y();
+            this.Y$asvoid();
          } else {
             String var2 = this.q();
             if (var2 != null) {
@@ -207,7 +207,7 @@ public final class WindChargeHopModule extends Module {
                } else {
                   this.J = var3;
                   this.Q();
-                  cr.y(this, this::H, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y() && this.N());
+                  cr.y(this, this::H$asvoid, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y$asboolean() && this.N());
                   int var10000 = ++this.o;
                   byte var9 = 30;
                   int var8 = var10000;
@@ -248,7 +248,7 @@ public final class WindChargeHopModule extends Module {
             this.f = this.x() ? (float)(var5.nextDouble() * 6.0 - 3.0) : 0.0F;
             this.B = this.x() ? (float)(var5.nextDouble() * 4.0 - 2.0) : (float)(-(var5.nextDouble() * 3.0));
             this.V.z();
-            this.t();
+            this.t$asvoid();
             q8.G(
                "WindHop",
                "Hop: {}, best throw yaw {} pitch {}, burst after {} ticks at {}, predicted push {} up {} along ({} blocks/tick), jump {}; turn {}/tick, return {}/tick, humanize {}",
@@ -266,7 +266,7 @@ public final class WindChargeHopModule extends Module {
                this.y.getValue()
             );
             this.Q();
-            cr.y(this, this::H, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y() && this.N());
+            cr.y(this, this::H$asvoid, () -> this.p == WindChargeHopModule.g.q && this.q() == null && this.Y$asboolean() && this.N());
          }
       }
    }
@@ -302,7 +302,7 @@ public final class WindChargeHopModule extends Module {
          : new float[]{this.J.yaw() + this.f, class_3532.method_15363(this.J.pitch() + this.B, -90.0F, 90.0F)};
    }
 
-   private void t() {
+   private void t$asvoid() {
       int var1 = fk.T(class_1802.field_49098, true);
       if (var1 >= 0 && var1 != this.h.method_31548().method_67532() && this.q.m(this.h, var1)) {
          if (mc.field_1761 != null) {
@@ -319,7 +319,7 @@ public final class WindChargeHopModule extends Module {
    private void Q() {
       if (cr.a(this)) {
          wp.S(wp.z.g);
-         if (wp.o() == wp.z.g) {
+         if (wp.o$aswp_z() == wp.z.g) {
             float[] var1 = this.o();
             float[] var2 = this.V.j(this.h.method_36454(), this.h.method_36455(), var1[0], var1[1], this.C.getValue(), this.y.getValue());
             t9.O(this, t9.v.O, var2[0], var2[1], 1.0);
@@ -327,7 +327,7 @@ public final class WindChargeHopModule extends Module {
       }
    }
 
-   private void H() {
+   private void H$asvoid() {
       class_746 var1 = this.h;
       ep.o var2 = this.n();
       if (this.p == WindChargeHopModule.g.q && ep.R(this.J, var2, this.C()[0], this.x())) {
@@ -355,7 +355,7 @@ public final class WindChargeHopModule extends Module {
             this.N = 40;
             String var8 = this.h();
             int var9 = d.getOrDefault(var8, 0);
-            this.W = ep.s(var2.ticks(), this.W(), var9);
+            this.W = ep.s(var2.ticks(), this.W$asint(), var9);
             if (this.b.G("Timed") && var3 != 0 && this.W > 0) {
                this.p = WindChargeHopModule.g.P;
                this.X = "Wind charge thrown; jump in " + this.W + " ticks";
@@ -379,13 +379,13 @@ public final class WindChargeHopModule extends Module {
                var3 != 0 ? this.b.getValue() : "none",
                this.W,
                var9 > 0 ? "measured hops" : "ping",
-               this.W()
+               this.W$asint()
             );
          }
       }
    }
 
-   private void Y() {
+   private void Y$asvoid() {
       if (this.c - this.t >= this.W) {
          this.p = WindChargeHopModule.g.R;
          if (this.h.method_24828() && !this.R) {
@@ -397,7 +397,7 @@ public final class WindChargeHopModule extends Module {
       }
    }
 
-   private void W() {
+   private void W$asvoid() {
       class_746 var1 = this.h;
       if (this.s < 0) {
          for (class_1297 var4 : mc.field_1687.method_18112()) {
@@ -440,7 +440,7 @@ public final class WindChargeHopModule extends Module {
          return "Paused: a screen is open";
       } else if (!mc.method_1569()) {
          return "Paused: the window lost focus";
-      } else if (wp.o() != wp.z.g && !wp.h(wp.z.g)) {
+      } else if (wp.o$aswp_z() != wp.z.g && !wp.h(wp.z.g)) {
          return "Paused: Freecam, Freelook or a pearl catch holds the view";
       } else if (this.h.method_5765()) {
          return "Not while riding";
@@ -454,7 +454,7 @@ public final class WindChargeHopModule extends Module {
    private String A() {
       if (this.h.method_6115()) {
          return "Stop using your item first";
-      } else if (AuraModule.d()) {
+      } else if (AuraModule.d$asboolean()) {
          return "Paused while Kill Aura lowers your shield";
       } else {
          int var1 = fk.T(class_1802.field_49098, true);
@@ -481,11 +481,11 @@ public final class WindChargeHopModule extends Module {
       return var1 == -2 ? this.h.method_6079() : this.h.method_31548().method_5438(var1);
    }
 
-   private boolean Y() {
+   private boolean Y$asboolean() {
       int var1 = fk.T(class_1802.field_49098, true);
       return var1 != -1
          && !this.h.method_7357().method_7904(this.D(var1))
-         && !AuraModule.d()
+         && !AuraModule.d$asboolean()
          && (var1 == -2 || var1 == this.h.method_31548().method_67532() || fs.o(this));
    }
 
@@ -523,7 +523,7 @@ public final class WindChargeHopModule extends Module {
       return !wp.Y() ? new float[]{this.h.method_36454(), this.h.method_36455()} : wp.N(wp.g(), wp.J(), mc.field_1690.method_31044().method_31035());
    }
 
-   private int W() {
+   private int W$asint() {
       class_634 var1 = mc.method_1562();
       class_640 var2 = var1 != null && this.h != null ? var1.method_2871(this.h.method_5667()) : null;
       return var2 == null ? 0 : Math.max(0, Math.round(var2.method_2959() / 50.0F));

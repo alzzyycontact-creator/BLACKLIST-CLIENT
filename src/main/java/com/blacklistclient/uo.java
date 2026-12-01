@@ -110,7 +110,7 @@ public final class uo {
       return var1.method_11900(var2).map(var2x -> (class_2680)var0.method_11657(var1, var2x)).orElse(var0);
    }
 
-   public static class_2680 q(class_2680 var0, n.v var1) {
+   public static class_2680 q(class_2680 var0, n.Type_v var1) {
       class_2680 var2 = switch (var1.mirror()) {
          case I -> var0.method_26185(class_2415.field_11301);
          case J -> var0.method_26185(class_2415.field_11300);
@@ -128,7 +128,7 @@ public final class uo {
       };
    }
 
-   public static class_1747 w(class_2680 var0) {
+   public static class_1747 w$asclass_1747(class_2680 var0) {
       return !(var0.method_26204().method_8389() instanceof class_1747 var1 && (var1.method_7711() == var0.method_26204() || var1 instanceof class_1827))
          ? null
          : var1;
@@ -158,7 +158,7 @@ public final class uo {
       if (var0.method_26204() instanceof class_2404) {
          return "fluids are not placed";
       } else {
-         return w(var0) == null ? "no item places it directly" : null;
+         return w$asclass_1747(var0) == null ? "no item places it directly" : null;
       }
    }
 
@@ -368,7 +368,9 @@ public final class uo {
 
       boolean var8 = d(var5);
       float var9 = z(var5) ? 9.0F : 3.0F;
-      float[][] var10 = var8 ? new float[][]{{0.0F, 0.0F}, {var9, 0.0F}, {-var9, 0.0F}, {0.0F, w(var5)}, {0.0F, -w(var5)}} : new float[][]{{0.0F, 0.0F}};
+      float[][] var10 = var8
+         ? new float[][]{{0.0F, 0.0F}, {var9, 0.0F}, {-var9, 0.0F}, {0.0F, w$asfloat(var5)}, {0.0F, -w$asfloat(var5)}}
+         : new float[][]{{0.0F, 0.0F}};
 
       for (float[] var14 : var10) {
          class_2680 var15 = w(var0, var1, var2, var3 + var14[0], class_3532.method_15363(var4 + var14[1], -90.0F, 90.0F));
@@ -380,7 +382,7 @@ public final class uo {
       return true;
    }
 
-   private static float w(class_2680 var0) {
+   private static float w$asfloat(class_2680 var0) {
       if (var0.method_28498(class_2741.field_12525) && ((class_2350)var0.method_11654(class_2741.field_12525)).method_10166().method_10178()) {
          return !z(var0) && !(var0.method_26204() instanceof class_2426) ? 3.0F : 10.0F;
       } else {
@@ -488,7 +490,7 @@ public final class uo {
       return null;
    }
 
-   public static boolean w(class_2680 var0) {
+   public static boolean w$asboolean(class_2680 var0) {
       class_2248 var1 = var0.method_26204();
       return var1 instanceof class_2323
          || var1 instanceof class_2533
@@ -513,7 +515,7 @@ public final class uo {
    }
 
    public static boolean O(class_2680 var0) {
-      return var0.method_31709() || w(var0) || var0.method_26204() instanceof class_4969 || var0.method_26204() instanceof class_2304;
+      return var0.method_31709() || w$asboolean(var0) || var0.method_26204() instanceof class_4969 || var0.method_26204() instanceof class_2304;
    }
 
    public static boolean B(class_2350 var0, double var1, double var3, double var5, double var7) {

@@ -66,7 +66,7 @@ public final class WorldMenuModule extends Module {
    private double G;
    private long P;
    private int i = -1;
-   private WorldMenuModule.h m;
+   private WorldMenuModule.Type_h m;
    private final qb Y = new qb(0.0);
    private final qb I = new qb(0.0);
    private double L = 1.0;
@@ -155,7 +155,7 @@ public final class WorldMenuModule extends Module {
          return true;
       }
 
-      if (var1.n() != null) {
+      if (var1.n$asclass_437() != null) {
          return false;
       }
 
@@ -207,7 +207,7 @@ public final class WorldMenuModule extends Module {
       return String.format(Locale.ROOT, "%.2f", var0);
    }
 
-   public static boolean O() {
+   public static boolean O$asboolean() {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var0 = A;
          return var0 != null && var0.R != null && var0.Z();
@@ -231,7 +231,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   public static boolean G(tk var0) {
+   public static boolean G$asboolean(tk var0) {
       if (A != null && A.isEnabled()) {
          WorldMenuModule var1 = A;
          return var1 != null && var1.A(var0);
@@ -356,7 +356,7 @@ public final class WorldMenuModule extends Module {
 
                this.b = var5;
                if (this.m != null) {
-                  this.G(var3);
+                  this.G$asvoid(var3);
                }
 
                if (!this.o.faces(var5.field_1352, var5.field_1351, var5.field_1350)) {
@@ -422,7 +422,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private void G(tk var1) {
+   private void G$asvoid(tk var1) {
       class_4184 var2 = getMc().field_1773.method_19418();
       double[] var3 = tv.o(b9.n(new Matrix4f()), var1.field_22789 / 2.0, var1.field_22790 / 2.0, var1.field_22789, var1.field_22790);
       if (var3 != null) {
@@ -477,7 +477,7 @@ public final class WorldMenuModule extends Module {
 
          this.h &= ~var4;
          if (s2.E(var1) == 0) {
-            this.O();
+            this.O$asvoid();
          }
 
          if (var3 != null) {
@@ -491,8 +491,8 @@ public final class WorldMenuModule extends Module {
          }
 
          if (!this.X) {
-            if (var3.R()) {
-               var3.z();
+            if (var3.R$asboolean()) {
+               var3.z$asvoid();
                q8.v("GUI", "World Menu typing ended by a click in the world");
             }
 
@@ -536,7 +536,7 @@ public final class WorldMenuModule extends Module {
       }
 
       if (this.m != null) {
-         this.m = new WorldMenuModule.h(Math.clamp(this.m.distance() * Math.pow(1.12, var1), 0.5, this.x()), this.m.right(), this.m.up());
+         this.m = new WorldMenuModule.Type_h(Math.clamp(this.m.distance() * Math.pow(1.12, var1), 0.5, this.x()), this.m.right(), this.m.up());
          return true;
       }
 
@@ -549,7 +549,7 @@ public final class WorldMenuModule extends Module {
    }
 
    private boolean y(tk var1) {
-      return var1 != null && var1 == this.R && this.Z() && this.i() && var1.R();
+      return var1 != null && var1 == this.R && this.Z() && this.i() && var1.R$asboolean();
    }
 
    public static boolean V() {
@@ -675,7 +675,7 @@ public final class WorldMenuModule extends Module {
          double[] var14 = this.o.point(var10, var12);
          class_243 var15 = getMc().field_1773.method_19418().method_71156();
          double var16 = new class_243(var14[0], var14[1], var14[2]).method_1022(var15);
-         this.m = new WorldMenuModule.h(Math.clamp(var16, 0.5, this.x()), var10, var12);
+         this.m = new WorldMenuModule.Type_h(Math.clamp(var16, 0.5, this.x()), var10, var12);
          q8.v("GUI", "World Menu grabbed {} blocks away", O(var16));
          return true;
       } else {
@@ -683,7 +683,7 @@ public final class WorldMenuModule extends Module {
       }
    }
 
-   private void O() {
+   private void O$asvoid() {
       if (this.m != null) {
          this.m = null;
          q8.v(
@@ -714,6 +714,6 @@ public final class WorldMenuModule extends Module {
       this.Y.w(0.0);
    }
 
-   private record h(double distance, double right, double up) {
+   private record Type_h(double distance, double right, double up) {
    }
 }

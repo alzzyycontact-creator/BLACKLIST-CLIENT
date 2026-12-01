@@ -8,9 +8,9 @@ import net.minecraft.class_8030;
 public final class lb {
    public static final class_8030 Z = new class_8030(0, 0, 1, 1);
    private static final double v = -10000.0;
-   private static lb.m Q;
+   private static lb.Type_m Q;
    private static Object p;
-   private static lb.m W;
+   private static lb.Type_m W;
    private static boolean j;
    private static int r;
    private static int A = -1;
@@ -31,7 +31,7 @@ public final class lb {
       return (int)Math.clamp(var0, 0.0, Math.max(1, var2));
    }
 
-   public static void K(Object var0, lb.m var1) {
+   public static void K(Object var0, lb.Type_m var1) {
       if (h && p != null) {
          System.arraycopy(N, 0, m, 0, 4);
          y = p;
@@ -47,7 +47,7 @@ public final class lb {
       Q = var1;
    }
 
-   public static void y(class_332 var0, lb.m var1, boolean var2, Runnable var3) {
+   public static void y(class_332 var0, lb.Type_m var1, boolean var2, Runnable var3) {
       lb.o var4 = (lb.o)((q678a9f2b892508e5)var0).blacklistGuiRenderState();
       var4.blacklistWarpBegin(var1, var2);
       r++;
@@ -74,17 +74,17 @@ public final class lb {
       return s && var0 == y ? (double[])m.clone() : null;
    }
 
-   public static lb.m X(Object var0) {
+   public static lb.Type_m X(Object var0) {
       return var0 != null && var0 == p ? Q : null;
    }
 
-   public static void r(int var0, lb.m var1, boolean var2) {
+   public static void r(int var0, lb.Type_m var1, boolean var2) {
       A = var1 == null ? -1 : var0;
       W = var1;
       j = var2;
    }
 
-   public static lb.m Y() {
+   public static lb.Type_m Y() {
       return A >= 0 ? W : null;
    }
 
@@ -105,21 +105,15 @@ public final class lb {
       }
    }
 
-   public static lb.w m(class_4588 var0, lb.m var1, boolean var2) {
+   public static lb.w m(class_4588 var0, lb.Type_m var1, boolean var2) {
       return S(var0, var1, var2, null, lb.a.I);
    }
 
-   public static lb.w S(class_4588 var0, lb.m var1, boolean var2, class_8030 var3, lb.a var4) {
+   public static lb.w S(class_4588 var0, lb.Type_m var1, boolean var2, class_8030 var3, lb.a var4) {
       return B.P(var0, var1, var2, var1.clipsFlat() && var4 != lb.a.A ? var3 : null, var4);
    }
 
-   public enum a {
-      I,
-      A,
-      u;
-   }
-
-   public interface m {
+   public interface Type_m {
       double[] forward(double var1, double var3);
 
       double[] inverse(double var1, double var3);
@@ -148,7 +142,13 @@ public final class lb {
       }
    }
 
-   public static final class n implements lb.m {
+   public enum a {
+      I,
+      A,
+      u;
+   }
+
+   public static final class n implements lb.Type_m {
       public static final double q = 0.02;
       private final double L;
       private final double e;
@@ -263,7 +263,7 @@ public final class lb {
    }
 
    public interface o {
-      void blacklistWarpBegin(lb.m var1, boolean var2);
+      void blacklistWarpBegin(lb.Type_m var1, boolean var2);
 
       void blacklistWarpEnd();
    }
@@ -277,7 +277,7 @@ public final class lb {
       private static final int t = 16;
       private static final int F = 32;
       private class_4588 u;
-      private lb.m c;
+      private lb.Type_m c;
       private class_8030 d;
       private boolean j;
       private boolean o;
@@ -301,7 +301,7 @@ public final class lb {
       private float h;
       private float I;
 
-      private lb.w P(class_4588 var1, lb.m var2, boolean var3, class_8030 var4, lb.a var5) {
+      private lb.w P(class_4588 var1, lb.Type_m var2, boolean var3, class_8030 var4, lb.a var5) {
          this.u = var1;
          this.c = var2;
          this.j = var3;
@@ -618,7 +618,7 @@ public final class lb {
       }
    }
 
-   public record z(double pivotX, double pivotY, double targetX, double targetY, double scale, double sin, double cos, double focal) implements lb.m {
+   public record z(double pivotX, double pivotY, double targetX, double targetY, double scale, double sin, double cos, double focal) implements lb.Type_m {
       public static lb.z of(double var0, double var2, double var4, double var6, double var8, double var10, double var12) {
          return new lb.z(var0, var2, var4, var6, var8, Math.sin(var10), Math.cos(var10), var12);
       }

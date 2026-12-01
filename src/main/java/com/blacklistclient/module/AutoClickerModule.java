@@ -51,11 +51,11 @@ public final class AutoClickerModule extends Module {
       this.G.O(() -> this.n.getValue() && !this.T.getValue());
 
       for (lb var2 : this.getSettings()) {
-         var2.a(var1 -> this.G());
+         var2.a(var1 -> this.G$asvoid());
       }
    }
 
-   public static AutoClickerModule s() {
+   public static AutoClickerModule s$asAutoClickerModule() {
       return b;
    }
 
@@ -115,22 +115,22 @@ public final class AutoClickerModule extends Module {
       return this.t.G("Automatic") || (var1 ? mc.field_1690.field_1904 : mc.field_1690.field_1886).method_1434();
    }
 
-   private boolean s() {
-      return j.F("Aura") || wp.o() != wp.z.D;
+   private boolean s$asboolean() {
+      return j.F("Aura") || wp.o$aswp_z() != wp.z.D;
    }
 
    private boolean q(boolean var1) {
       return (var1 ? this.h() : this.X())
          && this.C(var1)
          && cr.f()
-         && !this.s()
+         && !this.s$asboolean()
          && !mc.field_1724.method_6115()
          && !mc.field_1724.method_3144()
          && (var1 || !mc.field_1690.field_1904.method_1434());
    }
 
    public boolean D() {
-      return !this.isEnabled() ? false : this.h() && this.t.G("Automatic") && !this.s() && cr.f() && mc.field_1724.method_6115();
+      return !this.isEnabled() ? false : this.h() && this.t.G("Automatic") && !this.s$asboolean() && cr.f() && mc.field_1724.method_6115();
    }
 
    @Override
@@ -140,7 +140,7 @@ public final class AutoClickerModule extends Module {
          boolean var9 = false;
          byte var8 = (byte)var10000;
          var10000 = Integer.signum(var8);
-         if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !this.s()) {
+         if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !this.s$asboolean()) {
             long var1 = System.nanoTime();
             this.U = mc.field_1724.method_6115() ? "Using held item" : "Waiting for input";
             if (!this.q(false)) {
@@ -168,7 +168,7 @@ public final class AutoClickerModule extends Module {
 
             byte var4 = 0;
             if (this.q(false) && this.s.E(var1)) {
-               class_239 var5 = this.G();
+               class_239 var5 = this.G$asclass_239();
                label50:
                if (var5 instanceof class_3966 var6) {
                   if (this.R.getValue()) {
@@ -188,7 +188,7 @@ public final class AutoClickerModule extends Module {
                      var7,
                      mc.field_1724.method_55755(),
                      this.R.getValue(),
-                     () -> this.q(false) && this.G() instanceof class_3966 var2 && var2.method_17782() == var7,
+                     () -> this.q(false) && this.G$asclass_239() instanceof class_3966 var2 && var2.method_17782() == var7,
                      1,
                      () -> this.U(false),
                      var1x -> this.U = "Waiting: " + var1x
@@ -198,7 +198,7 @@ public final class AutoClickerModule extends Module {
                   cr.y(this, () -> this.Q(() -> {
                      mc.method_1536();
                      this.U(false);
-                  }), () -> this.q(false) && !this.T.getValue() && this.G().method_17783() == class_240.field_1333 && (!this.R.getValue() || cr.A()));
+                  }), () -> this.q(false) && !this.T.getValue() && this.G$asclass_239().method_17783() == class_240.field_1333 && (!this.R.getValue() || cr.A()));
                   var4 = 1;
                }
             }
@@ -211,7 +211,7 @@ public final class AutoClickerModule extends Module {
          }
       }
 
-      this.G();
+      this.G$asvoid();
       this.U = "Paused: camera or input unavailable";
    }
 
@@ -239,7 +239,7 @@ public final class AutoClickerModule extends Module {
    private void Q(Runnable var1) {
       class_239 var2 = mc.field_1765;
       boolean var3 = this.k;
-      mc.field_1765 = this.G();
+      mc.field_1765 = this.G$asclass_239();
       this.k = true;
 
       try {
@@ -250,7 +250,7 @@ public final class AutoClickerModule extends Module {
       }
    }
 
-   private class_239 G() {
+   private class_239 G$asclass_239() {
       return mc.field_1724.method_76762(1.0F, mc.field_1724);
    }
 
@@ -273,7 +273,7 @@ public final class AutoClickerModule extends Module {
       }
    }
 
-   private void G() {
+   private void G$asvoid() {
       this.s.B();
       this.u.B();
       cr.p(this);
@@ -281,7 +281,7 @@ public final class AutoClickerModule extends Module {
 
    @Override
    public void onEnable() {
-      this.G();
+      this.G$asvoid();
       this.C = this.z = 0;
       this.B = 0L;
       this.a = false;
@@ -298,7 +298,7 @@ public final class AutoClickerModule extends Module {
 
    @Override
    public void onDisable() {
-      this.G();
+      this.G$asvoid();
       this.U = "Waiting for input";
       q8.v("AutoClicker", "Released pending clicks and button timers");
    }

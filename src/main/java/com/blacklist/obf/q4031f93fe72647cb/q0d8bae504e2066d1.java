@@ -16,10 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class q0d8bae504e2066d1 {
    @Inject(method = "method_62604(Lnet/minecraft/class_11890;Lnet/minecraft/class_10055;F)V", at = @At("TAIL"))
    private void O(class_11890 var1, class_10055 var2, float var3, CallbackInfo var4) {
-      PlayerModelModule var5 = PlayerModelModule.h();
+      PlayerModelModule var5 = PlayerModelModule.h$asPlayerModelModule();
       if (var5 != null && var1 == class_310.method_1551().field_1724) {
          var5.S(null);
-         if (var5.X()) {
+         if (var5.X$asboolean()) {
             var2.field_53333 = true;
             var2.field_53461 = true;
             var2.field_55309 = var2.field_53419 = var2.field_53420 = class_1799.field_8037;

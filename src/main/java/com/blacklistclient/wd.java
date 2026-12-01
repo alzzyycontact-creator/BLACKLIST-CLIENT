@@ -148,7 +148,7 @@ public final class wd implements AutoCloseable {
       }
    }
 
-   public void f(List<wd.b> var1, class_4587 var2, ba.e var3, boolean var4) {
+   public void f(List<wd.Type_b> var1, class_4587 var2, ba.e var3, boolean var4) {
       if (var1.isEmpty()) {
          long var22 = System.nanoTime();
          if (this.R == 0L) {
@@ -182,8 +182,8 @@ public final class wd implements AutoCloseable {
                try {
                   gv.S(this.h.V.field_1482, this.h.V.field_1481);
 
-                  for (wd.b var10 : var1) {
-                     gv.o(var10.state, var2, this.U, gv.y.J, var10.color, 1.0, false, false);
+                  for (wd.Type_b var10 : var1) {
+                     gv.o(var10.state, var2, this.U, gv.Type_y.J, var10.color, 1.0, false, false);
                   }
 
                   this.U.P();
@@ -244,13 +244,13 @@ public final class wd implements AutoCloseable {
       }
    }
 
-   public void b(List<wd.e> var1) {
+   public void b(List<wd.Type_e> var1) {
       class_276 var2 = this.E();
       if (var2 != null) {
          long var3 = c5.X();
 
          try {
-            for (wd.e var6 : var1) {
+            for (wd.Type_e var6 : var1) {
                this.Z(I, this.h.V, this.M, var6.frame(), 0.0F, 0.0F, var6);
                this.Z(V, this.M, var2, var6.frame(), 0.0F, 0.0F, var6);
             }
@@ -328,13 +328,13 @@ public final class wd implements AutoCloseable {
       return new int[]{var0[0] - var1, var0[1] - var1, var0[2] + 2 * var1, var0[3] + 2 * var1};
    }
 
-   private static wd.e l(int[][] var0, int var1, ba.e var2) {
+   private static wd.Type_e l(int[][] var0, int var1, ba.e var2) {
       if (var0 == null) {
          return null;
       }
 
       int[] var3 = var0[var1];
-      return new wd.e(var3[0], var3[1], var3[2], var3[3], var2);
+      return new wd.Type_e(var3[0], var3[1], var3[2], var3[3], var2);
    }
 
    private void y(ba.e var1, int[] var2) {
@@ -359,7 +359,7 @@ public final class wd implements AutoCloseable {
       }
    }
 
-   private void Z(RenderPipeline var1, class_276 var2, class_276 var3, ba.e var4, float var5, float var6, wd.e var7) {
+   private void Z(RenderPipeline var1, class_276 var2, class_276 var3, ba.e var4, float var5, float var6, wd.Type_e var7) {
       CommandEncoder var8 = RenderSystem.getDevice().createCommandEncoder();
       MemoryStack var9 = MemoryStack.stackPush();
 
@@ -488,9 +488,9 @@ public final class wd implements AutoCloseable {
       return class_2960.method_60655("blacklist-client", var0);
    }
 
-   public record b(class_10017 state, int color) {
+   public record Type_b(class_10017 state, int color) {
    }
 
-   public record e(int x, int y, int width, int height, ba.e frame) {
+   public record Type_e(int x, int y, int width, int height, ba.e frame) {
    }
 }

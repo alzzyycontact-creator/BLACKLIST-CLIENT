@@ -16,7 +16,7 @@ public final class ye {
    public static final long b = 60000L;
    public static final long M = 120000L;
    public static final int K = 32;
-   private final ye.y n;
+   private final ye.Type_y n;
    private final Consumer<String> l;
    private final LinkedHashMap<String, JsonObject> D = new LinkedHashMap<>();
    private final Map<UUID, Long> d = new LinkedHashMap<>();
@@ -39,7 +39,7 @@ public final class ye {
    private String E;
    private JsonObject o;
 
-   public ye(ye.y var1, Consumer<String> var2, JsonObject var3) {
+   public ye(ye.Type_y var1, Consumer<String> var2, JsonObject var3) {
       this.n = var1;
       this.l = var2;
       this.o = var3;
@@ -398,6 +398,10 @@ public final class ye {
       }
    }
 
+   public interface Type_y {
+      CompletableFuture<JsonObject> W(String var1, JsonObject var2);
+   }
+
    private static final class u {
       final String I = UUID.randomUUID().toString();
       final String G;
@@ -422,9 +426,5 @@ public final class ye {
          var1.addProperty("kills", this.z);
          return var1;
       }
-   }
-
-   public interface y {
-      CompletableFuture<JsonObject> W(String var1, JsonObject var2);
    }
 }

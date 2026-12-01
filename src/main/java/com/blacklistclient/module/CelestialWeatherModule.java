@@ -34,7 +34,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
    public final lo N = this.g("Render Distance", "Fade celestial weather beyond this distance", 80.0, 24.0, 128.0, 4.0);
    public final li R = this.addSetting(new li("Dimension Filter", "Choose where local weather appears", "Overworld", "Overworld", "All"));
    public final li X = this.addSetting(new li("Indoors", "Fade weather when the camera is sheltered", "Fade", "Fade", "Allow"));
-   private final js.q k = this::B;
+   private final js.Type_q k = this::B;
    private final js e = new js();
    private Object n;
    private Object A;
@@ -79,7 +79,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
    }
 
    public js.a i() {
-      js.s var1 = this.O.G("Stardust") ? js.s.K : (this.O.G("Astral Rain") ? js.s.i : (this.O.G("Glowing Snow") ? js.s.F : js.s.q));
+      js.Type_s var1 = this.O.G("Stardust") ? js.Type_s.K : (this.O.G("Astral Rain") ? js.Type_s.i : (this.O.G("Glowing Snow") ? js.Type_s.F : js.Type_s.q));
       return new js.a(
          var1,
          this.l.getValue(),
@@ -172,7 +172,7 @@ public final class CelestialWeatherModule extends Module implements com.blacklis
 
    @Override
    public boolean glowing() {
-      return this.isEnabled() ? this.e.y() : false;
+      return this.isEnabled() ? this.e.y$asboolean() : false;
    }
 
    @Override

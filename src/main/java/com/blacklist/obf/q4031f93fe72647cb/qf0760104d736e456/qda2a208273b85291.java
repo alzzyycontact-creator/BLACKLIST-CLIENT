@@ -21,7 +21,7 @@ public abstract class qda2a208273b85291 {
 
    @Inject(method = "method_3215", at = @At("HEAD"), cancellable = true)
    private void M(class_1268 var1, CallbackInfo var2) {
-      if (cz.T().H(var1)) {
+      if (cz.T$ascz().H(var1)) {
          class_746 var3 = class_310.method_1551().field_1724;
          if (var1 == class_1268.field_5808) {
             this.field_4047 = var3.method_6047();
@@ -35,7 +35,7 @@ public abstract class qda2a208273b85291 {
 
    @Inject(method = "method_3220", at = @At("HEAD"))
    private void G(CallbackInfo var1) {
-      cz var2 = cz.T();
+      cz var2 = cz.T$ascz();
       class_746 var3 = class_310.method_1551().field_1724;
       if (var2.H(class_1268.field_5808)) {
          this.field_4047 = var3.method_6047();

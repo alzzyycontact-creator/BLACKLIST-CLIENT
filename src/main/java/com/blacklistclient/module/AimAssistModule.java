@@ -94,7 +94,7 @@ public final class AimAssistModule extends Module {
       }
    }
 
-   private String t() {
+   private String t$asString() {
       class_310 var1 = getMc();
       if (var1.field_1724 == null || var1.field_1687 == null || var1.field_1761 == null) {
          return "Waiting for world";
@@ -109,7 +109,7 @@ public final class AimAssistModule extends Module {
       }
 
       if (var1.method_1569() && var1.field_1729.method_1613()) {
-         if (var1.method_1560() != var1.field_1724 || wp.o() != wp.z.D || t9.I()) {
+         if (var1.method_1560() != var1.field_1724 || wp.o$aswp_z() != wp.z.D || t9.I()) {
             return "Paused: rotation owned";
          } else if (var1.field_1724.method_6115() || var1.field_1690.field_1904.method_1434()) {
             return "Paused: using an item";
@@ -167,7 +167,7 @@ public final class AimAssistModule extends Module {
    }
 
    private iw.u t(class_746 var1, double var2, double var4, double var6) {
-      String var8 = this.t();
+      String var8 = this.t$asString();
       if (var8 == null && var1 == mc.field_1724) {
          this.F(var1);
          long var9 = System.nanoTime() / 1000000L;
@@ -321,7 +321,7 @@ public final class AimAssistModule extends Module {
       }
    }
 
-   public static void t() {
+   public static void t$asvoid() {
       AimAssistModule var0 = J;
       if (var0 != null) {
          class_310 var1 = getMc();
@@ -333,7 +333,7 @@ public final class AimAssistModule extends Module {
          if (!var0.isRuntimeActive()) {
             var0.y("Waiting for input");
          } else {
-            String var2 = var0.t();
+            String var2 = var0.t$asString();
             if (var2 != null || var0.X != var1.field_1724 || var0.h != var1.field_1687) {
                var0.y(var2 == null ? "Waiting for input" : var2);
             }
@@ -343,7 +343,7 @@ public final class AimAssistModule extends Module {
 
    @Override
    public void onTick() {
-      t();
+      t$asvoid();
    }
 
    @Override

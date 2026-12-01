@@ -57,7 +57,7 @@ public final class ys {
       return var3;
    }
 
-   public boolean D(long var1) {
+   public boolean D$asboolean(long var1) {
       return !this.Q && var1 >= this.w(var1);
    }
 
@@ -77,7 +77,7 @@ public final class ys {
       return this.Q && var1 >= this.d;
    }
 
-   public void D(long var1) {
+   public void D$asvoid(long var1) {
       if (this.Q) {
          this.d = Math.max(this.d, var1 + 15000L);
       }
@@ -190,15 +190,7 @@ public final class ys {
       return !var4.isEmpty() && !(var19 < 1.0E-9) ? new double[]{var0 + var7 / var19 * var5, var2 + var9 / var19 * var5} : null;
    }
 
-   public enum k {
-      A,
-      P,
-      I,
-      x,
-      y;
-   }
-
-   public static final class v {
+   public static final class Type_v {
       private final Map<String, Integer> y = new HashMap<>();
       private int m;
 
@@ -238,5 +230,13 @@ public final class ys {
             this.y.remove(var1);
          }
       }
+   }
+
+   public enum k {
+      A,
+      P,
+      I,
+      x,
+      y;
    }
 }

@@ -222,7 +222,7 @@ public final class ElytraHelperModule extends Module {
 
    static class_1309 d() {
       AuraModule var0 = AuraModule.R();
-      class_1309 var1 = var0 == null ? null : var0.B();
+      class_1309 var1 = var0 == null ? null : var0.B$asclass_1309();
       return var1 != null && var1.method_5805() && !var1.method_31481() && var1.method_73183() == getMc().field_1687 ? var1 : null;
    }
 

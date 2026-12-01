@@ -31,7 +31,7 @@ public final class s3 {
    private static final Pattern T = Pattern.compile("(?<![A-Za-z0-9])[A-Za-z0-9]{16,}(?![A-Za-z0-9])");
    private final HttpClient S = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10L)).build();
    private final Map<String, s3.c> d = new HashMap<>();
-   private final ArrayDeque<s3.d> y = new ArrayDeque<>();
+   private final ArrayDeque<s3.Type_d> y = new ArrayDeque<>();
    private long f;
    private boolean A;
 
@@ -68,7 +68,7 @@ public final class s3 {
          if (this.C()) {
             long var3 = System.currentTimeMillis();
             if (var3 - this.f >= 600L && !this.y.isEmpty()) {
-               s3.d var5 = this.y.poll();
+               s3.Type_d var5 = this.y.poll();
                this.f = var3;
                this.G(var1, var5, 0);
             }
@@ -88,14 +88,14 @@ public final class s3 {
          if (var4 != null && System.currentTimeMillis() - var4.at() < 10000L) {
             var2.accept(var4.price());
          } else {
-            for (s3.d var6 : this.y) {
+            for (s3.Type_d var6 : this.y) {
                if (var6.term().equals(var3)) {
                   return;
                }
             }
 
             if (!FakeSpawnerModule.i().w().isBlank()) {
-               this.X(new s3.d(var3, var2));
+               this.X(new s3.Type_d(var3, var2));
             }
          }
       }
@@ -106,11 +106,11 @@ public final class s3 {
       return var2 == null ? 0L : var2.price();
    }
 
-   private void X(s3.d var1) {
+   private void X(s3.Type_d var1) {
       this.y.add(var1);
    }
 
-   private void G(class_310 var1, s3.d var2, int var3) {
+   private void G(class_310 var1, s3.Type_d var2, int var3) {
       String var4 = FakeSpawnerModule.i().w();
       if (var4 != null && !var4.isBlank() && var3 <= 1) {
          Builder var5 = HttpRequest.newBuilder(URI.create("https://api.donutsmp.net/v1/auction/list/1"))
@@ -258,9 +258,9 @@ public final class s3 {
       }
    }
 
-   private record c(long price, long at) {
+   private record Type_d(String term, Consumer<Long> onResult) {
    }
 
-   private record d(String term, Consumer<Long> onResult) {
+   private record c(long price, long at) {
    }
 }

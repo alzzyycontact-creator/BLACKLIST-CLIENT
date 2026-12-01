@@ -119,7 +119,7 @@ public class XRayModule extends Module {
       return List.of(this.e, this.a, this.u);
    }
 
-   public List<lb<?>> E() {
+   public List<lb<?>> E$asList() {
       return List.copyOf(this.l.values());
    }
 
@@ -127,7 +127,7 @@ public class XRayModule extends Module {
       ArrayList var1 = new ArrayList<>(List.of(this.z, this.M));
       var1.addAll(this.H.v());
       var1.addAll(this.H.P());
-      var1.addAll(this.H.t());
+      var1.addAll(this.H.t$asList());
       return List.copyOf(var1);
    }
 
@@ -281,7 +281,7 @@ public class XRayModule extends Module {
             this.m.clear();
             this.m.addAll(this.Q);
             this.m.sort(Comparator.comparingDouble(XRayModule.d::distanceSquared));
-            this.E();
+            this.E$asvoid();
          }
 
          if (this.c >= var4) {
@@ -293,7 +293,7 @@ public class XRayModule extends Module {
       }
    }
 
-   private void E() {
+   private void E$asvoid() {
       HashMap var1 = new HashMap(this.m.size() * 2);
 
       for (int var2 = 0; var2 < this.m.size(); var2++) {

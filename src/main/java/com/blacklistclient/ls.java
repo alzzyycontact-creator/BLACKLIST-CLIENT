@@ -158,7 +158,7 @@ public final class ls extends lc {
             try {
                if (this.j && ez.d()) {
                   this.e = jx.at(var10, var4, ez.P(this.D));
-                  ez.j var39 = ez.x();
+                  ez.Type_j var39 = ez.x();
                   int var43 = this.e.accent();
                   boolean var45 = var39.enabled().equals("Glow");
                   int var47 = !var45 && !var39.enabled().equals("Tint") ? 0 : 1;

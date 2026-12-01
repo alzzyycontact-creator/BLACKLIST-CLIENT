@@ -3,21 +3,21 @@ package com.blacklistclient;
 import com.blacklistclient.module.HUDModule;
 
 public final class ib {
-   public static uw.r D(String var0) {
+   public static uw.Type_r D(String var0) {
       return switch (var0) {
-         case "SF Pro" -> uw.r.d;
-         case "Minecraft" -> uw.r.r;
-         default -> uw.r.V;
+         case "SF Pro" -> uw.Type_r.d;
+         case "Minecraft" -> uw.Type_r.r;
+         default -> uw.Type_r.V;
       };
    }
 
-   public static uw.r o() {
+   public static uw.Type_r o() {
       HUDModule var0 = HUDModule.y();
       return D(var0 == null ? "Inter" : var0.a.getValue());
    }
 
    public static double g() {
-      return o() == uw.r.r ? 9.0 : 11.0;
+      return o() == uw.Type_r.r ? 9.0 : 11.0;
    }
 
    public static int x(String var0, double var1) {

@@ -33,7 +33,7 @@ public class ChamsModule extends Module {
    private final l3 L;
    private final wd B;
    private static ChamsModule l;
-   private List<wd.b> C;
+   private List<wd.Type_b> C;
    private ba.e V;
    private Object d;
    private Object N;
@@ -70,7 +70,7 @@ public class ChamsModule extends Module {
       return List.of(this.X, this.K, this.O);
    }
 
-   public List<lb<?>> d() {
+   public List<lb<?>> d$asList() {
       return List.of(this.L, this.h.P, this.h.f);
    }
 
@@ -82,7 +82,7 @@ public class ChamsModule extends Module {
       return List.of(this.I, this.U);
    }
 
-   public boolean d() {
+   public boolean d$asboolean() {
       return !this.isEnabled() ? false : this.isOperational() && this.X.getValue();
    }
 
@@ -117,7 +117,7 @@ public class ChamsModule extends Module {
             this.V = this.h.g(this.L.getValue());
             ArrayList var2 = new ArrayList();
             if (this.O.getValue() && !mc.field_1690.method_31044().method_31034() && mc.field_1724.method_5805()) {
-               var2.add(new wd.b(gv.i(mc.field_1724, var1), this.f(mc.field_1724)));
+               var2.add(new wd.Type_b(gv.i(mc.field_1724, var1), this.f(mc.field_1724)));
             }
 
             for (class_1297 var4 : l2.Q(
@@ -127,7 +127,7 @@ public class ChamsModule extends Module {
                this.U.getValue().intValue() - var2.size(),
                var1x -> var1x instanceof class_1309 var2x && var2x.method_5805() && var1x instanceof class_1657 ? this.X.getValue() : this.K.getValue()
             )) {
-               var2.add(new wd.b(gv.i(var4, var1), ei.R(this.f(var4), l2.A(mc.field_1724.method_5739(var4), this.I.getValue()))));
+               var2.add(new wd.Type_b(gv.i(var4, var1), ei.R(this.f(var4), l2.A(mc.field_1724.method_5739(var4), this.I.getValue()))));
             }
 
             this.C = List.copyOf(var2);

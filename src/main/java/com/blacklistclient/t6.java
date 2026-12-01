@@ -201,7 +201,7 @@ abstract class t6 extends t1 {
       this.H = this.h.isEmpty() ? List.of() : l(this.h, var4, var0 -> uw.C(var0, uw.c.v));
       this.s = this.B.isEmpty() ? List.of() : l(this.B, var4, var0 -> uw.C(var0, uw.c.M));
       int var5 = 14 + Math.max(14, this.H.size() * (uw.c.v.b() + 3) + (this.s.isEmpty() ? 0 : 1 + this.s.size() * (uw.c.M.b() + 3))) + 8;
-      this.c();
+      this.c$asvoid();
       int var6 = Math.max(0, this.R - 4);
       int var7 = this.x.isEmpty() ? 10 : 46;
       this.N = Math.min(var2, var5 + var6 + var7);
@@ -227,12 +227,12 @@ abstract class t6 extends t1 {
 
    protected final void q() {
       if (!this.layoutCustomContent()) {
-         this.c();
+         this.c$asvoid();
          this.Q((int)Math.round((1.0 - this.revealAmount()) * 6.0));
       }
    }
 
-   private void c() {
+   private void c$asvoid() {
       this.R = 0;
 
       for (lc var2 : this.F) {
@@ -264,11 +264,11 @@ abstract class t6 extends t1 {
          lc var10 = this.F.get(var9);
          if (!var10.I || this.A(var10)) {
             var9++;
-         } else if (var10 instanceof l9 var12 && var12.i()) {
+         } else if (var10 instanceof l9 var12 && var12.i$asboolean()) {
             ArrayList var13 = new ArrayList();
 
             while (var9 < this.F.size()) {
-               if (!(this.F.get(var9) instanceof l9 var15) || !var15.i()) {
+               if (!(this.F.get(var9) instanceof l9 var15) || !var15.i$asboolean()) {
                   break;
                }
 
@@ -279,7 +279,7 @@ abstract class t6 extends t1 {
                var9++;
             }
 
-            lz.r var16 = lz.x(Math.max(1, this.A - this.C - 20), var13.stream().map(l9::O).toList());
+            lz.Type_r var16 = lz.x(Math.max(1, this.A - this.C - 20), var13.stream().map(l9::O).toList());
 
             for (int var19 = 0; var19 < var13.size(); var19++) {
                lz.v var20 = var16.cells().get(var19);
@@ -302,7 +302,7 @@ abstract class t6 extends t1 {
                var9++;
             }
 
-            lz.r var14 = lz.b(Math.max(1, this.A - this.C - 20), var5.stream().map(var0 -> uw.C(var0.O, uw.c.o) + 18).toList());
+            lz.Type_r var14 = lz.b(Math.max(1, this.A - this.C - 20), var5.stream().map(var0 -> uw.C(var0.O, uw.c.o) + 18).toList());
 
             for (int var17 = 0; var17 < var5.size(); var17++) {
                lz.v var8 = var14.cells().get(var17);
@@ -587,7 +587,7 @@ abstract class t6 extends t1 {
       return this.K.stream().filter(var1 -> var1.I && var1.N && (!this.F.contains(var1) || this.contentShown()) && (!this.e || this.F.contains(var1))).toList();
    }
 
-   lc c() {
+   lc c$aslc() {
       return this.G;
    }
 

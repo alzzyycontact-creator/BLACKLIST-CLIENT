@@ -97,7 +97,7 @@ public class AnimationsModule extends Module {
       return r;
    }
 
-   public List<lb<?>> O() {
+   public List<lb<?>> O$asList() {
       return List.of(this.g, this.j, this.I, this.H, this.Y, this.o, this.w, this.p, this.s, this.J, this.T);
    }
 
@@ -116,7 +116,7 @@ public class AnimationsModule extends Module {
 
    private boolean g() {
       AuraModule var1 = AuraModule.R();
-      return var1 != null && var1.B() != null;
+      return var1 != null && var1.B$asclass_1309() != null;
    }
 
    public boolean A(class_1306 var1) {
@@ -148,7 +148,7 @@ public class AnimationsModule extends Module {
       }
    }
 
-   private void O() {
+   private void O$asvoid() {
       class_310 var1 = getMc();
       if (this.a != var1.field_1724 || this.t != var1.field_1687) {
          this.n.T();
@@ -160,7 +160,7 @@ public class AnimationsModule extends Module {
 
    public void b(class_4587 var1, class_1306 var2, float var3) {
       if (this.isEnabled()) {
-         this.O();
+         this.O$asvoid();
          w8.m(
             var1,
             this.g.getValue(),
@@ -185,7 +185,7 @@ public class AnimationsModule extends Module {
    public void g(class_4587 var1) {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.P.getValue()) {
-            this.O();
+            this.O$asvoid();
             float var2 = (float)Math.toDegrees(this.A.u(qo.x(), this.h.getValue() / 4.0) % (Math.PI * 2));
 
             em.W(var1, switch ((String)this.Z.getValue()) {

@@ -52,8 +52,8 @@ public abstract class q027324d5a4da7def {
    @Inject(method = "method_2919", at = @At("HEAD"), cancellable = true)
    private void t(class_1657 var1, class_1268 var2, CallbackInfoReturnable<class_1269> var3) {
       if (var1 == class_310.method_1551().field_1724) {
-         cz var4 = cz.T();
-         if (var4.W(var2 == class_1268.field_5808 ? var1.method_31548().method_67532() : 40) || wu.e()) {
+         cz var4 = cz.T$ascz();
+         if (var4.W$asboolean(var2 == class_1268.field_5808 ? var1.method_31548().method_67532() : 40) || wu.e()) {
             var3.setReturnValue(class_1269.field_5811);
          }
       }
@@ -62,8 +62,8 @@ public abstract class q027324d5a4da7def {
    @WrapMethod(method = "method_2906")
    private void s(int var1, int var2, int var3, class_1713 var4, class_1657 var5, Operation<Void> var6) {
       if (var1 >= 0 && var5 == class_310.method_1551().field_1724) {
-         if (cz.T().J(var1, var2, var3, var4)) {
-            cz.T().u(() -> var6.call(new Object[]{var1, var2, var3, var4, var5}));
+         if (cz.T$ascz().J(var1, var2, var3, var4)) {
+            cz.T$ascz().u(() -> var6.call(new Object[]{var1, var2, var3, var4, var5}));
          }
       } else {
          var6.call(new Object[]{var1, var2, var3, var4, var5});
@@ -77,9 +77,9 @@ public abstract class q027324d5a4da7def {
 
    @Inject(method = "method_2910", at = @At("HEAD"), cancellable = true)
    private void a(class_2338 var1, class_2350 var2, CallbackInfoReturnable<Boolean> var3) {
-      cz var4 = cz.T();
+      cz var4 = cz.T$ascz();
       if (!var4.Y(var1) && (!var4.z(var1) || !var4.C(var1))) {
-         if (var4.J() && var4.e(var1)) {
+         if (var4.J$asboolean() && var4.e(var1)) {
             var3.setReturnValue(true);
          }
       } else {
@@ -89,10 +89,10 @@ public abstract class q027324d5a4da7def {
 
    @Inject(method = "method_2902", at = @At("HEAD"), cancellable = true)
    private void q(class_2338 var1, class_2350 var2, CallbackInfoReturnable<Boolean> var3) {
-      cz var4 = cz.T();
+      cz var4 = cz.T$ascz();
       boolean var5 = var4.z(var1);
       if (!var4.Y(var1) && (!var5 || !var4.C(var1))) {
-         if (var4.J() && var4.j(var1, var2)) {
+         if (var4.J$asboolean() && var4.j(var1, var2)) {
             if (var5 && !var4.z(var1)) {
                class_310.method_1551().field_1769.method_18145(var1.method_10263() >> 4, var1.method_10264() >> 4, var1.method_10260() >> 4);
             }
@@ -106,9 +106,9 @@ public abstract class q027324d5a4da7def {
 
    @Inject(method = "method_2896", at = @At("HEAD"), cancellable = true)
    private void z(class_746 var1, class_1268 var2, class_3965 var3, CallbackInfoReturnable<class_1269> var4) {
-      cz var5 = cz.T();
-      if (var5.J() && var1 != null && var3 != null) {
-         if (wu.e() || var5.W(var2 == class_1268.field_5808 ? var1.method_31548().method_67532() : 40)) {
+      cz var5 = cz.T$ascz();
+      if (var5.J$asboolean() && var1 != null && var3 != null) {
+         if (wu.e() || var5.W$asboolean(var2 == class_1268.field_5808 ? var1.method_31548().method_67532() : 40)) {
             var4.setReturnValue(class_1269.field_5811);
             return;
          }
@@ -158,9 +158,9 @@ public abstract class q027324d5a4da7def {
 
    @Inject(method = "method_2896", at = @At("RETURN"))
    private void M(class_746 var1, class_1268 var2, class_3965 var3, CallbackInfoReturnable<class_1269> var4) {
-      cz var5 = cz.T();
+      cz var5 = cz.T$ascz();
       if (((class_1269)var4.getReturnValue()).method_23665()) {
-         var5.Q();
+         var5.Q$asvoid();
       }
 
       boolean var6 = var5.X(var1.method_5998(var2));
@@ -175,8 +175,8 @@ public abstract class q027324d5a4da7def {
 
    @Inject(method = "method_2899", at = @At("RETURN"))
    private void L(class_2338 var1, CallbackInfoReturnable<Boolean> var2) {
-      cz var3 = cz.T();
-      if (var3.J() && (Boolean)var2.getReturnValue()) {
+      cz var3 = cz.T$ascz();
+      if (var3.J$asboolean() && (Boolean)var2.getReturnValue()) {
          var3.m(var1);
       }
    }
@@ -186,7 +186,7 @@ public abstract class q027324d5a4da7def {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_638;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;")
    )
    private class_2680 v(class_638 var1, class_2338 var2, Operation<class_2680> var3) {
-      return cz.T().Z(var1, var2, (class_2680)var3.call(new Object[]{var1, var2}));
+      return cz.T$ascz().Z(var1, var2, (class_2680)var3.call(new Object[]{var1, var2}));
    }
 
    @WrapOperation(
@@ -194,7 +194,7 @@ public abstract class q027324d5a4da7def {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1937;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;")
    )
    private class_2680 D(class_1937 var1, class_2338 var2, Operation<class_2680> var3) {
-      return cz.T().Z(var1, var2, (class_2680)var3.call(new Object[]{var1, var2}));
+      return cz.T$ascz().Z(var1, var2, (class_2680)var3.call(new Object[]{var1, var2}));
    }
 
    @Inject(method = "method_2906", at = @At("HEAD"), cancellable = true)

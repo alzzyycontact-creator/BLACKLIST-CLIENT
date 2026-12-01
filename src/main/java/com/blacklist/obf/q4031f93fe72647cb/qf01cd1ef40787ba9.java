@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class qf01cd1ef40787ba9 {
    @Inject(method = "method_26190(Lnet/minecraft/class_2338;)J", at = @At("HEAD"), cancellable = true)
    private void M(class_2338 var1, CallbackInfoReturnable<Long> var2) {
-      if (NoBlockRotationModule.M()) {
+      if (NoBlockRotationModule.M$asboolean()) {
          var2.setReturnValue(42L);
       }
    }

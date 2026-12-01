@@ -57,8 +57,8 @@ public final class l9 extends lc {
    public l9(com.blacklistclient.module.lb<?> var1, boolean var2) {
       this.A = var2;
       this.s = var1;
-      this.C = var1 instanceof com.blacklistclient.module.li var3 && var3.isSearchable() ? new lo("Search options...", var1x -> this.X(), 96) : null;
-      this.t = var1 instanceof aj var4 ? new lo(var4.m(), var0 -> {}, 128).T(this::w) : null;
+      this.C = var1 instanceof com.blacklistclient.module.li var3 && var3.isSearchable() ? new lo("Search options...", var1x -> this.X$asvoid(), 96) : null;
+      this.t = var1 instanceof aj var4 ? new lo(var4.m(), var0 -> {}, 128).T(this::w$asvoid) : null;
       if (var1 instanceof com.blacklistclient.module.li var5) {
          this.r = var5.getVisibleModes();
       }
@@ -84,7 +84,7 @@ public final class l9 extends lc {
       return var1;
    }
 
-   public boolean i() {
+   public boolean i$asboolean() {
       return this.F;
    }
 
@@ -174,7 +174,7 @@ public final class l9 extends lc {
       return this.C == null ? 0 : Math.min(24, this.T);
    }
 
-   private int X() {
+   private int X$asint() {
       return Math.max(0, (this.T - this.o()) / this.T());
    }
 
@@ -186,7 +186,7 @@ public final class l9 extends lc {
       return this.Q() > 0 ? 30 : 20;
    }
 
-   private void X() {
+   private void X$asvoid() {
       this.r = ((com.blacklistclient.module.li)this.s).j(this.C.h);
       this.L = this.S = 0;
       this.Z(this.X, this.a);
@@ -213,14 +213,14 @@ public final class l9 extends lc {
    }
 
    private int R() {
-      return Math.max(1, this.u() ? this.d - 12 : this.n() - this.i() - 14);
+      return Math.max(1, this.u() ? this.d - 12 : this.n() - this.i$asint() - 14);
    }
 
    private com.blacklistclient.module.lo A() {
       return this.s instanceof com.blacklistclient.module.lo var1 ? var1.k() : null;
    }
 
-   private int i() {
+   private int i$asint() {
       if (!this.u()) {
          return 44;
       }
@@ -236,11 +236,11 @@ public final class l9 extends lc {
       return this.u;
    }
 
-   private int w() {
-      return this.D + this.d - 4 - this.i();
+   private int w$asint() {
+      return this.D + this.d - 4 - this.i$asint();
    }
 
-   private String w() {
+   private String w$asString() {
       if (this.s instanceof com.blacklistclient.module.lo var8) {
          com.blacklistclient.module.lo var11 = var8.k();
          long var3 = Double.doubleToLongBits(var8.getValue());
@@ -273,7 +273,7 @@ public final class l9 extends lc {
       int var6 = (int)Math.round((1.0 - this.B.a(this.p ? 1.0 : 0.0, 160)) * 4.0);
       this.b = Math.clamp(this.g + this.w + var6, var1, Math.max(var1, var2 - this.T));
       if (this.s instanceof com.blacklistclient.module.li) {
-         this.L = Math.clamp(this.L, 0, Math.max(0, this.r.size() - Math.max(1, this.X())));
+         this.L = Math.clamp(this.L, 0, Math.max(0, this.r.size() - Math.max(1, this.X$asint())));
       }
 
       if (this.C != null) {
@@ -325,7 +325,7 @@ public final class l9 extends lc {
 
             this.O(
                var1,
-               this.s instanceof com.blacklistclient.module.l3 ? this.d - 42 : (this.u() ? this.d - this.i() - 16 : this.d / 2 - 12 - var23),
+               this.s instanceof com.blacklistclient.module.l3 ? this.d - 42 : (this.u() ? this.d - this.i$asint() - 16 : this.d / 2 - 12 - var23),
                this.D + 4 + var23,
                var10 + 7,
                ez.H,
@@ -339,9 +339,9 @@ public final class l9 extends lc {
 
                com.blacklistclient.p.s(var1, this.D + this.d - 28, this.g + 6, this.c.a(var27.getValue() ? 1.0 : 0.0, 180));
             } else if (this.s instanceof com.blacklistclient.module.lo var13) {
-               com.blacklistclient.p.x(var1, this.w(), this.g + 3, this.i(), 20, !this.l && var25 == 0 ? var5 * 0.3 : 1.0);
-               String var31 = uw.J(this.l ? this.E + "_" : this.w(), this.i() - 10);
-               uw.G(var1, var31, this.w() + this.i() - 6 - uw.r(var31), this.g + 7, this.l ? ez.H : ei.W(ez.PH, ez.H, var5));
+               com.blacklistclient.p.x(var1, this.w$asint(), this.g + 3, this.i$asint(), 20, !this.l && var25 == 0 ? var5 * 0.3 : 1.0);
+               String var31 = uw.J(this.l ? this.E + "_" : this.w$asString(), this.i$asint() - 10);
+               uw.G(var1, var31, this.w$asint() + this.i$asint() - 6 - uw.r(var31), this.g + 7, this.l ? ez.H : ei.W(ez.PH, ez.H, var5));
                if (this.R) {
                   this.m.w(var13.L());
                }
@@ -386,7 +386,7 @@ public final class l9 extends lc {
                   this.t.bounds(var32, this.g + 2, var34);
                   this.t.w = 20;
                   if (!this.n) {
-                     this.t.h = this.w();
+                     this.t.h = this.w$asString();
                   }
 
                   this.t.render(var1, var2, var3);
@@ -398,7 +398,7 @@ public final class l9 extends lc {
                   int var36 = this.s instanceof com.blacklistclient.module.li var38 ? A(var1, var38, var38.getValue(), var32 + 6, var10 + 4) : 0;
                   int var39 = this.s instanceof com.blacklistclient.module.lw var40 && var40.getValue() < 0 ? 1 : 0;
                   String var41 = this.s instanceof com.blacklistclient.module.lw var43 && var43.D() ? "Press or click…" : "Press key…";
-                  uw.G(var1, uw.J(this.e ? var41 : this.w(), var34 - 22 - var36), var32 + 6 + var36, var10 + 6, this.e ? var7 : (var39 != 0 ? ez.PH : ez.H));
+                  uw.G(var1, uw.J(this.e ? var41 : this.w$asString(), var34 - 22 - var36), var32 + 6 + var36, var10 + 6, this.e ? var7 : (var39 != 0 ? ez.PH : ez.H));
                   if (this.s instanceof com.blacklistclient.module.li) {
                      lx.N(var1, this.p ? lx.G : lx.s, this.D + this.d - 20, var10 + 5, 14, ez.PH);
                   }
@@ -520,9 +520,9 @@ public final class l9 extends lc {
                   }
 
                   int var27 = this.b + this.o();
-                  int var28 = Math.min(this.r.size() - this.L, this.X());
+                  int var28 = Math.min(this.r.size() - this.L, this.X$asint());
                   int var29 = this.T();
-                  if (this.r.isEmpty() && this.X() > 0) {
+                  if (this.r.isEmpty() && this.X$asint() > 0) {
                      uw.G(var1, "No matching blocks", this.H + 8, var27 + 6, ez.PH);
                   }
 
@@ -555,7 +555,7 @@ public final class l9 extends lc {
                      );
                   }
 
-                  com.blacklistclient.p.t(var1, this.H + this.k - 3, var27, this.X() * var29, this.r.size() * var29, this.L * var29);
+                  com.blacklistclient.p.t(var1, this.H + this.k - 3, var27, this.X$asint() * var29, this.r.size() * var29, this.L * var29);
                } else if (this.s instanceof com.blacklistclient.module.l0 var7) {
                   float[] var26 = Color.RGBtoHSB(var7.getValue() >> 16 & 0xFF, var7.getValue() >> 8 & 0xFF, var7.getValue() & 0xFF, null);
                   String[] var9 = new String[]{"H", "S", "V", "A"};
@@ -623,7 +623,7 @@ public final class l9 extends lc {
          }
 
          int var8 = (int)(var3 - this.b - this.o()) / this.T();
-         if (var8 < 0 || var8 >= this.X() || var8 + this.L >= this.r.size()) {
+         if (var8 < 0 || var8 >= this.X$asint() || var8 + this.L >= this.r.size()) {
             return true;
          }
 
@@ -729,7 +729,7 @@ public final class l9 extends lc {
                   this.R = true;
                   this.drag(var1, var3);
                }
-            } else if (this.u() ? !(var3 < this.g + 24) || !(var1 >= this.w() - 4) : !(var1 >= this.w() - 4)) {
+            } else if (this.u() ? !(var3 < this.g + 24) || !(var1 >= this.w$asint() - 4) : !(var1 >= this.w$asint() - 4)) {
                if (this.u() ? var3 >= this.g + 22 : var1 >= this.k() - 4) {
                   this.N();
                   this.R = true;
@@ -758,10 +758,10 @@ public final class l9 extends lc {
          } else if (this.s instanceof aj) {
             this.t.bounds(this.k(), this.g + 2, this.n());
             this.t.w = 20;
-            this.t.h = this.w();
+            this.t.h = this.w$asString();
             this.n = true;
             this.t.click(this.k() + 2, this.g + 4, 0);
-            this.t.T();
+            this.t.T$asvoid();
          } else if (this.s instanceof com.blacklistclient.module.lw) {
             this.e = true;
             this.U = System.nanoTime();
@@ -834,7 +834,7 @@ public final class l9 extends lc {
       }
    }
 
-   private void w() {
+   private void w$asvoid() {
       if (this.n && this.s instanceof aj var1) {
          try {
             var1.Y(this.t.h);
@@ -858,7 +858,7 @@ public final class l9 extends lc {
       this.Y = false;
       this.f();
       this.N();
-      this.w();
+      this.w$asvoid();
    }
 
    public boolean P() {
@@ -931,7 +931,7 @@ public final class l9 extends lc {
             return this.t.key(var1);
          }
 
-         this.w();
+         this.w$asvoid();
          return true;
       } else {
          if (this.e && this.s instanceof com.blacklistclient.module.lw var8) {
@@ -968,8 +968,8 @@ public final class l9 extends lc {
                   this.S = Math.clamp(this.S + (var1 == 264 ? 1 : -1), 0, Math.max(0, this.r.size() - 1));
                   if (this.S < this.L) {
                      this.L = this.S;
-                  } else if (this.S >= this.L + Math.max(1, this.X())) {
-                     this.L = this.S - Math.max(1, this.X()) + 1;
+                  } else if (this.S >= this.L + Math.max(1, this.X$asint())) {
+                     this.L = this.S - Math.max(1, this.X$asint()) + 1;
                   }
 
                   this.Z(this.X, this.a);

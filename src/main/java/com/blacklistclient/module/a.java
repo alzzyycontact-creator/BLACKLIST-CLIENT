@@ -100,7 +100,7 @@ public final class a implements z {
 
    @Override
    public void reset() {
-      Arrays.fill(this.e, z() ? AuraModule.d() : 0.0F);
+      Arrays.fill(this.e, z() ? AuraModule.d$asfloat() : 0.0F);
       this.G = 0;
       this.q = 0;
       this.l = 0;
@@ -113,7 +113,7 @@ public final class a implements z {
 
    @Override
    public void targetChanged(class_1309 var1) {
-      Arrays.fill(this.e, z() ? AuraModule.d() : 0.0F);
+      Arrays.fill(this.e, z() ? AuraModule.d$asfloat() : 0.0F);
       this.G = 0;
    }
 }

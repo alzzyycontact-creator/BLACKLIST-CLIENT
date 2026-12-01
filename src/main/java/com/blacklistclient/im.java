@@ -30,15 +30,15 @@ public final class im implements AutoCloseable, class_11464 {
    private static final double N = 0.55;
    private static final int C = 15728880;
    private static final int q = 256;
-   private static final Comparator<im.m> K = Comparator.<im.m>comparingDouble(var0 -> var0.D).reversed();
-   private final im.m[] i = new im.m[256];
-   private final im.m[] d = new im.m[256];
+   private static final Comparator<im.Type_m> K = Comparator.<im.Type_m>comparingDouble(var0 -> var0.D).reversed();
+   private final im.Type_m[] i = new im.Type_m[256];
+   private final im.Type_m[] d = new im.Type_m[256];
    private int g;
    private static final double j = 0.01890625;
-   private final LinkedHashMap<String, im.r> f = new LinkedHashMap<>(64, 0.75F, true);
+   private final LinkedHashMap<String, im.Type_r> f = new LinkedHashMap<>(64, 0.75F, true);
    private final Matrix4f R = new Matrix4f();
    private final Matrix4f G = new Matrix4f();
-   private im.p k;
+   private im.Type_p k;
    private int S;
    private int T;
    private float s;
@@ -96,10 +96,10 @@ public final class im implements AutoCloseable, class_11464 {
                      && Float.isFinite(var4.qw())
                      && !(var4.qx() * var4.qx() + var4.qy() * var4.qy() + var4.qz() * var4.qz() + var4.qw() * var4.qw() < 1.0E-4F)
             )) {
-            im.r var5 = this.m(var4.text());
-            im.m var6 = this.i[this.g];
+            im.Type_r var5 = this.m(var4.text());
+            im.Type_m var6 = this.i[this.g];
             if (var6 == null) {
-               this.i[this.g] = var6 = new im.m();
+               this.i[this.g] = var6 = new im.Type_m();
             }
 
             var6.G = var4;
@@ -136,9 +136,9 @@ public final class im implements AutoCloseable, class_11464 {
             this.H.set(0.0F, 0.0F, -1.0F).rotate(var2.field_63081);
 
             for (int var7 = 0; var7 < this.g; var7++) {
-               im.m var8 = this.d[var7];
+               im.Type_m var8 = this.d[var7];
                im.u var9 = var8.G;
-               im.r var10 = var8.v;
+               im.Type_r var10 = var8.v;
                double var11 = var9.x() - var2.field_63078.field_1352;
                double var13 = var9.y() - var2.field_63078.field_1351;
                double var15 = var9.z() - var2.field_63078.field_1350;
@@ -176,7 +176,7 @@ public final class im implements AutoCloseable, class_11464 {
    }
 
    private boolean x(class_11767 var1) {
-      im.p var2 = this.k;
+      im.Type_p var2 = this.k;
       float var3 = (var1.method_71829() + var1.method_71831()) * 0.5F;
       float var4 = (var1.method_71830() + var1.method_71832()) * 0.5F;
       double var5 = this.T <= 0 ? 0.0 : Math.clamp((var3 + this.T * 0.5) / this.T, 0.0, 1.0);
@@ -300,8 +300,8 @@ public final class im implements AutoCloseable, class_11464 {
       }
    }
 
-   private im.r m(String var1) {
-      im.r var2 = this.f.get(var1);
+   private im.Type_r m(String var1) {
+      im.Type_r var2 = this.f.get(var1);
       if (var2 != null) {
          return var2;
       }
@@ -310,7 +310,7 @@ public final class im implements AutoCloseable, class_11464 {
       int var4 = this.J.method_27525(var3);
       class_11465 var5 = this.J.method_71795(var3.method_30937(), -var4 / 2.0F, 0.0F, -1, false, false, 0);
       class_8030 var6 = var5.method_71800();
-      im.r var7 = new im.r(var5, var4, var6 == null ? 32 : var6.comp_1197(), var6 == null ? 16.0F : var6.method_49618() + var6.comp_1197() / 2.0F);
+      im.Type_r var7 = new im.Type_r(var5, var4, var6 == null ? 32 : var6.comp_1197(), var6 == null ? 16.0F : var6.method_49618() + var6.comp_1197() / 2.0F);
       if (this.f.size() >= 256) {
          this.f.remove(this.f.keySet().iterator().next());
       }
@@ -340,12 +340,12 @@ public final class im implements AutoCloseable, class_11464 {
             try {
                this.W();
                int var8 = this.c;
-               if (var4.F == ic.e.v) {
+               if (var4.F == ic.Type_e.v) {
                   this.b = 2;
                   this.l(var1, var2, var3, var4, var5, var8, 0.18);
                }
 
-               this.b = var4.F == ic.e.i ? 1 : 0;
+               this.b = var4.F == ic.Type_e.i ? 1 : 0;
                this.l(var1, var2, var3, var4, var5, var8, 1.0);
             } catch (RuntimeException var12) {
                this.F = true;
@@ -420,7 +420,7 @@ public final class im implements AutoCloseable, class_11464 {
             };
             var38 = ei.R(var38, var18);
             if (var38 >>> 24 >= 1) {
-               im.r var21 = this.m(var15.k);
+               im.Type_r var21 = this.m(var15.k);
                double var22 = var15.p + var15.m;
                double var24 = var15.K + var15.q;
                double var26 = var3.K + var22 * var11 + var24 * var9 - var13.field_1352;
@@ -440,7 +440,7 @@ public final class im implements AutoCloseable, class_11464 {
                         this.R.rotateY((float)var15.W).rotateX((float)var15.Y);
                   }
 
-                  double var34 = var4.g == ic.z.i ? 0.0 : var15.c;
+                  double var34 = var4.g == ic.Type_z.i ? 0.0 : var15.c;
                   this.R.rotateZ((float)(var15.d + var34));
                   float var36 = (float)(0.01890625 * var4.s * (1.0 + var15.w * var4.k) * var15.O);
                   this.R.scale(var36, -var36, var36).translate(0.0F, -var21.centerY, 0.0F);
@@ -503,13 +503,13 @@ public final class im implements AutoCloseable, class_11464 {
       this.P = -1;
    }
 
-   private static final class m {
+   private static final class Type_m {
       im.u G;
-      im.r v;
+      im.Type_r v;
       double D;
    }
 
-   public record p(int kind, double reveal, double exit, double time, int accent) {
+   public record Type_p(int kind, double reveal, double exit, double time, int accent) {
       public static final int FADE = 0;
       public static final int POP = 1;
       public static final int WAVE = 2;
@@ -517,11 +517,11 @@ public final class im implements AutoCloseable, class_11464 {
       public static final double FALL_HEIGHT = 12.0;
    }
 
-   private record r(class_11465 text, int width, int height, float centerY) {
+   private record Type_r(class_11465 text, int width, int height, float centerY) {
    }
 
    public record u(
-      String text, double x, double y, double z, double scale, int color, float qx, float qy, float qz, float qw, boolean worldAligned, im.p motion
+      String text, double x, double y, double z, double scale, int color, float qx, float qy, float qz, float qw, boolean worldAligned, im.Type_p motion
    ) {
       public u(String var1, double var2, double var4, double var6, double var8, int var10) {
          this(var1, var2, var4, var6, var8, var10, 0.0F, 0.0F, 0.0F, 1.0F, false);

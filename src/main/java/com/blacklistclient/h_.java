@@ -80,7 +80,7 @@ public class h_ extends class_476 {
 
       if (this.m && System.currentTimeMillis() >= this.u) {
          this.m = false;
-         this.field_22787.method_1507(new fn(this.z, cz.T().w(this.z), this.Y, this.v));
+         this.field_22787.method_1507(new fn(this.z, cz.T$ascz().w(this.z), this.Y, this.v));
       } else {
          if (this.field_22787.field_1724 != null) {
             ((class_1707)this.field_2797).method_34254(this.q.method_7960() ? this.field_22787.field_1724.field_7498.method_34255() : this.q);
@@ -112,7 +112,7 @@ public class h_ extends class_476 {
             int var5 = this.field_2776 + var4.field_7873;
             int var6 = this.field_2800 + var4.field_7872;
             if (!(var1.comp_4798() < var5) && !(var1.comp_4798() >= var5 + 16) && !(var1.comp_4799() < var6) && !(var1.comp_4799() >= var6 + 16)) {
-               cz var7 = cz.T();
+               cz var7 = cz.T$ascz();
                if (var3 < 45 && qh.I(var4.method_7677().method_7909())) {
                   int var11 = !this.field_22787.field_1690.field_1832.method_1434() && !this.field_22787.field_1724.method_5715() ? 0 : 1;
                   int var12 = var11 != 0

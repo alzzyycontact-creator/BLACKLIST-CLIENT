@@ -62,7 +62,7 @@ public abstract class q1c22855490f8905a {
          at = @At(value = "INVOKE", target = "Lnet/minecraft/class_11228;method_70890(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V")
       )
       private void f(class_9779 var1, boolean var2, CallbackInfo var3) {
-         if (tk.n()) {
+         if (tk.n$asboolean()) {
             tk.h(new class_332(this.field_4015, wi.p(this.field_59966), -10000, -10000), var1.method_60637(false));
          }
       }

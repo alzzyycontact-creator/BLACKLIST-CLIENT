@@ -113,13 +113,13 @@ public final class tk extends t1 {
       return var2;
    }
 
-   public static tk V(class_437 var0, k.l var1) {
+   public static tk V(class_437 var0, k.Type_l var1) {
       tk var2 = Q(var0, "HUD");
       var2.j.A(var1);
       return var2;
    }
 
-   class_310 c() {
+   class_310 c$asclass_310() {
       return this.field_22787;
    }
 
@@ -137,10 +137,10 @@ public final class tk extends t1 {
          c_.b(c_.d.Y);
          this.D = true;
          this.d.a(0.0, this.v());
-         if (!WorldMenuModule.G(this)) {
+         if (!WorldMenuModule.G$asboolean(this)) {
             this.V = this.field_22787.field_1687;
             m = this;
-            this.o = this.H();
+            this.o = this.H$aslr();
             if (this.O instanceof hh && !BlackListClient.b().e().F().A) {
                q8.G("GUI", "Custom main menu disabled; returning to the vanilla title screen");
                this.field_22787.method_1507(new class_442());
@@ -155,18 +155,18 @@ public final class tk extends t1 {
       return BlackListClient.b().e().F().G;
    }
 
-   private lr H() {
+   private lr H$aslr() {
       y0 var1 = BlackListClient.b().e().F();
       String var2 = var1.R;
       if (!var2.equals("Reverse") && var1.k) {
          ArrayList var3 = new ArrayList();
          float var4 = this.J.m00();
          Vector2f var5 = this.J.transformPosition(this.U.left(), this.U.top(), new Vector2f());
-         var3.add(new lr.b(var5.x, var5.y, this.U.width() * var4, this.U.height() * var4, ez.j * var4));
-         if (this.b != null && this.S3 == null && this.U.detachedInspector() && this.d() > 0.5) {
+         var3.add(new lr.Type_b(var5.x, var5.y, this.U.width() * var4, this.U.height() * var4, ez.j * var4));
+         if (this.b != null && this.S3 == null && this.U.detachedInspector() && this.d$asdouble() > 0.5) {
             bu var6 = this.U.moduleInspector(this.i);
             Vector2f var7 = this.J.transformPosition(var6.inspectorX(), var6.top(), new Vector2f());
-            var3.add(new lr.b(var7.x, var7.y, (var6.right() - var6.inspectorX()) * var4, var6.height() * var4, ez.j * var4));
+            var3.add(new lr.Type_b(var7.x, var7.y, (var6.right() - var6.inspectorX()) * var4, var6.height() * var4, ez.j * var4));
          }
 
          return lr.w(var2, var3, this.v());
@@ -175,7 +175,7 @@ public final class tk extends t1 {
       }
    }
 
-   public static boolean n() {
+   public static boolean n$asboolean() {
       return m != null;
    }
 
@@ -196,7 +196,7 @@ public final class tk extends t1 {
                if (var4 != null) {
                   y0 var5 = BlackListClient.b().e().F();
 
-                  try (ez.m var6 = ez.Q(var5.Gr, var5.G7, var5.O)) {
+                  try (ez.Type_m var6 = ez.Q(var5.Gr, var5.G7, var5.O)) {
                      i(var0, var0.method_51421(), var0.method_51443(), 1.0 - var4.X(), var5);
                   }
 
@@ -275,7 +275,7 @@ public final class tk extends t1 {
       this.l = false;
       this.F.w(this.b == null ? 0.0 : 1.0);
       this.v.w(this.c);
-      this.d();
+      this.d$asvoid();
       this.v.w(this.c);
       if (this.b != null) {
          int var2 = this.T.r == null ? hz.Z.settingScroll() : this.T.f;
@@ -285,7 +285,7 @@ public final class tk extends t1 {
          this.F.w(1.0);
       }
 
-      this.J();
+      this.J$asvoid();
       q8.v(
          "GUI",
          "ClickGUI opened, native {}x{} at GUI scale {}, workspace {}x{} / factor {} / {}",
@@ -299,7 +299,7 @@ public final class tk extends t1 {
       );
    }
 
-   private void J() {
+   private void J$asvoid() {
       this.S3 = switch (this.s) {
          case "Configs" -> {
             if (this.H == null) {
@@ -338,8 +338,8 @@ public final class tk extends t1 {
 
       this.T.suspend();
       this.s = var1;
-      this.d();
-      this.J();
+      this.d$asvoid();
+      this.J$asvoid();
       if (this.S3 == null && this.b != null) {
          this.T.J(this, this.U);
          this.T.T(this.b);
@@ -356,7 +356,7 @@ public final class tk extends t1 {
       this.N("Settings");
    }
 
-   void R() {
+   void R$asvoid() {
       if (this.field_22787.field_1724 != null && this.field_22787.field_1687 != null) {
          this.D();
          this.field_22787.method_1507(new tj(this));
@@ -365,7 +365,7 @@ public final class tk extends t1 {
       }
    }
 
-   void H() {
+   void H$asvoid() {
       if (this.b != null && !this.l) {
          c_.b(c_.d.g);
          this.l = true;
@@ -409,7 +409,7 @@ public final class tk extends t1 {
       }
    }
 
-   private void d() {
+   private void d$asvoid() {
       this.t();
       this.u.clear();
       this.n.clear();
@@ -431,7 +431,7 @@ public final class tk extends t1 {
       for (String var5 : new String[]{"Editor", "Configs", "Settings"}) {
          ls var6 = new ls(var5, () -> {
             if (var5.equals("Editor")) {
-               this.R();
+               this.R$asvoid();
             } else {
                this.N(var5);
             }
@@ -452,7 +452,7 @@ public final class tk extends t1 {
       this.q = new ls("Israel mode", this::Z);
       this.q.S = true;
       this.K.add(this.q);
-      this.k = new ls("BlackList Preset", this::c);
+      this.k = new ls("BlackList Preset", this::c$asvoid);
       this.k.S = true;
       this.K.add(this.k);
       this.W = new lo("Search modules...", var1x -> {
@@ -465,7 +465,7 @@ public final class tk extends t1 {
       this.W.h = this.I;
       this.W.R = "search";
       this.K.add(this.W);
-      this.z = new ls("", this::H);
+      this.z = new ls("", this::H$asvoid);
       this.z.n = "x";
       this.z.S = true;
       this.K.add(this.z);
@@ -594,7 +594,7 @@ public final class tk extends t1 {
       }
    }
 
-   private void c() {
+   private void c$asvoid() {
       BlackListClient var1 = BlackListClient.b();
       qk var2 = var1.e();
       if (!var2.h(!var2.F().d.C(), var1.G().M())) {
@@ -618,11 +618,11 @@ public final class tk extends t1 {
       return new class_11909(var2.x, var2.y, var1.comp_4800());
    }
 
-   private t6 z() {
+   private t6 z$ast6() {
       return this.S3 != null ? this.S3 : (this.b != null ? this.T : null);
    }
 
-   private boolean J() {
+   private boolean J$asboolean() {
       return this.S3 == null && this.b != null && !this.l && !this.U.columns();
    }
 
@@ -630,11 +630,11 @@ public final class tk extends t1 {
       return this.U.moduleListRight(this.i);
    }
 
-   private double d() {
+   private double d$asdouble() {
       return this.U.detachedInspector() ? Math.clamp(this.i * 2.0 - 1.0, 0.0, 1.0) : this.i;
    }
 
-   private int z() {
+   private int z$asint() {
       return this.U.detachedInspector() ? this.U.top() : this.U.bodyTop();
    }
 
@@ -715,7 +715,7 @@ public final class tk extends t1 {
       var5 = this.U.bodyTop() - (int)Math.round(this.v.a(this.c, 150));
 
       for (ls var20 : this.n) {
-         var20.I = (this.s.equals("Modules") && !this.J());
+         var20.I = (this.s.equals("Modules") && !this.J$asboolean());
          var20.g += var5;
          var20.w = 34;
          this.M.get(var20).V(var20);
@@ -747,7 +747,7 @@ public final class tk extends t1 {
       boolean var10 = WorldMenuModule.X(this);
       t_.O(var9.p);
       if (!var10 && this.field_22787.field_1687 != null && var9.T.equals("Everywhere")) {
-         t_.i();
+         t_.i$asvoid();
       }
 
       if (!var10) {
@@ -770,7 +770,7 @@ public final class tk extends t1 {
       var1.method_51448().mul(this.J);
 
       try (
-         ez.m var12 = ez.G(var9.Gr, var10 ? 1.0 : var9.G7, var9.O, var9.S());
+         ez.Type_m var12 = ez.G(var9.Gr, var10 ? 1.0 : var9.G7, var9.O, var9.S());
          uw.h var13 = uw.S();
          fp var14 = fp.O(sd.Q(var9.K, var7));
       ) {
@@ -779,10 +779,10 @@ public final class tk extends t1 {
          }
 
          com.blacklistclient.p.T(var1, this.U.left(), this.U.top(), this.U.width(), this.U.height());
-         this.k(var1, this.z() != null && this.z().N() ? -1 : var2, var3);
+         this.k(var1, this.z$ast6() != null && this.z$ast6().N() ? -1 : var2, var3);
          com.blacklistclient.p.Y(var1, this.U.left(), this.U.top(), this.U.width(), this.U.height());
-         this.q.render(var1, this.z() != null && this.z().N() ? -1 : var2, var3);
-         this.k.render(var1, this.z() != null && this.z().N() ? -1 : var2, var3);
+         this.q.render(var1, this.z$ast6() != null && this.z$ast6().N() ? -1 : var2, var3);
+         this.k.render(var1, this.z$ast6() != null && this.z$ast6().N() ? -1 : var2, var3);
          if (this.S3 != null) {
             this.S3.method_25394(var1, var2, var3, var4);
          } else {
@@ -808,7 +808,7 @@ public final class tk extends t1 {
                   }
                }
 
-               if (this.n.isEmpty() && !this.J()) {
+               if (this.n.isEmpty() && !this.J$asboolean()) {
                   String var123 = this.e == yc.e && this.I.isBlank() ? "Star a module to add it here." : "No matches";
                   uw.G(var1, uw.J(var123, this.T() - this.U.contentX() - 16), this.U.moduleListLeft(this.L) + 8, this.U.bodyTop() + 12, ez.PH);
                }
@@ -816,7 +816,7 @@ public final class tk extends t1 {
                var1.method_44380();
             }
 
-            if (!this.J()) {
+            if (!this.J$asboolean()) {
                com.blacklistclient.p.t(
                   var1, this.U.moduleScrollbarX(this.i), this.U.bodyTop(), Math.max(1, this.U.bottom() - this.U.bodyTop()), this.N, (int)Math.round(this.v.u())
                );
@@ -825,14 +825,14 @@ public final class tk extends t1 {
             if (this.b != null) {
                bu var118 = this.U.moduleInspector(this.i);
                int var124 = this.U.columns() ? var118.inspectorX() : var118.contentX();
-               double var128 = this.d();
+               double var128 = this.d$asdouble();
                if (this.U.detachedInspector()) {
                   try (fp var133 = fp.O(var128)) {
                      com.blacklistclient.p.W(var1, var124, var118.top(), var118.right() - var124, var118.height());
                   }
                }
 
-               var1.method_44379(this.U.moduleInspectorClipLeft(this.i), this.z(), var118.right(), this.E());
+               var1.method_44379(this.U.moduleInspectorClipLeft(this.i), this.z$asint(), var118.right(), this.E());
 
                try (fp var134 = fp.O(var128)) {
                   if (!this.U.detachedInspector()) {
@@ -857,7 +857,7 @@ public final class tk extends t1 {
             for (ls var125 : this.n) {
                li var129 = this.M.get(var125);
                boolean var131 = this.accepts(var129, var2, var3);
-               if ((this.z() == null || !this.z().N())
+               if ((this.z$ast6() == null || !this.z$ast6().N())
                   && var129.I
                   && (var131 || var129.M && var129.q)
                   && var129.g >= this.U.bodyTop()
@@ -868,7 +868,7 @@ public final class tk extends t1 {
             }
          }
 
-         t6 var120 = this.z();
+         t6 var120 = this.z$ast6();
          String var126 = x(var120, var120 == null ? "" : var120.S(var2, var3));
          String var130 = BlackListClient.b().e().n();
          if (!var130.isBlank()) {
@@ -915,7 +915,7 @@ public final class tk extends t1 {
       return new double[]{this.U.left() * var1, this.U.top() * var1, (this.U.left() + this.U.width()) * var1, (this.U.top() + this.U.height()) * var1};
    }
 
-   public class_437 n() {
+   public class_437 n$asclass_437() {
       return this.O;
    }
 
@@ -929,7 +929,7 @@ public final class tk extends t1 {
          return true;
       }
 
-      if (this.b != null && this.U.detachedInspector() && this.d() > 0.2) {
+      if (this.b != null && this.U.detachedInspector() && this.d$asdouble() > 0.2) {
          bu var6 = this.U.moduleInspector(this.i);
          if (var5.x >= var6.inspectorX() && var5.x < var6.right() && var5.y >= var6.top() && var5.y < var6.top() + var6.height()) {
             return true;
@@ -939,9 +939,9 @@ public final class tk extends t1 {
       return WorldMenuModule.C(this.U, var5.x, var5.y);
    }
 
-   public boolean R() {
-      t6 var1 = this.z();
-      return Z(this.G) || var1 != null && Z(var1.c());
+   public boolean R$asboolean() {
+      t6 var1 = this.z$ast6();
+      return Z(this.G) || var1 != null && Z(var1.c$aslc());
    }
 
    static boolean Z(lc var0) {
@@ -949,8 +949,8 @@ public final class tk extends t1 {
    }
 
    public void Q() {
-      t6 var1 = this.z();
-      lc var2 = var1 == null ? null : var1.c();
+      t6 var1 = this.z$ast6();
+      lc var2 = var1 == null ? null : var1.c$aslc();
       if (var2 != null) {
          var2.key(256);
       }
@@ -959,11 +959,11 @@ public final class tk extends t1 {
          this.G.key(256);
       }
 
-      this.z();
+      this.z$asvoid();
    }
 
-   public void z() {
-      t6 var1 = this.z();
+   public void z$asvoid() {
+      t6 var1 = this.z$ast6();
       if (var1 != null) {
          var1.y();
       }
@@ -1069,7 +1069,7 @@ public final class tk extends t1 {
          try (fp var54 = fp.O(1.0)) {
             int var55 = Math.max(1, var4 - 40);
             String var10 = var53.account() != null ? var53.account().name() : this.field_22787.method_1548().method_1676();
-            uw.N(var1, uw.H(var10, var55, uw.r.V), this.U.left() + 34, this.B.g + 6, ez.H, uw.r.V);
+            uw.N(var1, uw.H(var10, var55, uw.Type_r.V), this.U.left() + 34, this.B.g + 6, ez.H, uw.Type_r.V);
             uw.X(var1, uw.X(var53.state().V(), var55, uw.c.M), this.U.left() + 34, this.B.g + 18, ez.PH, uw.c.M);
          }
 
@@ -1126,7 +1126,7 @@ public final class tk extends t1 {
       } else {
          return !this.n.contains(var1) && !this.M.containsValue(var1)
             ? true
-            : !this.J() && var4 >= this.U.bodyTop() && var4 < this.U.bottom() && var2 >= this.U.contentX() && var2 < this.T();
+            : !this.J$asboolean() && var4 >= this.U.bodyTop() && var4 < this.U.bottom() && var2 >= this.U.contentX() && var2 < this.T();
       }
    }
 
@@ -1139,8 +1139,8 @@ public final class tk extends t1 {
       this.h = true;
       var1 = this.w(var1);
       this.M();
-      t6 var3 = this.z();
-      lc var4 = var3 == null ? null : var3.c();
+      t6 var3 = this.z$ast6();
+      lc var4 = var3 == null ? null : var3.c$aslc();
       if (var4 != null && var4.captureMouse(s2.m(var1))) {
          return true;
       }
@@ -1171,18 +1171,18 @@ public final class tk extends t1 {
             }
          }
 
-         if (this.d() > 0.2 && this.z.contains(var1.comp_4798(), var1.comp_4799()) && var1.comp_4798() < this.U.moduleInspector(this.i).right()) {
+         if (this.d$asdouble() > 0.2 && this.z.contains(var1.comp_4798(), var1.comp_4799()) && var1.comp_4798() < this.U.moduleInspector(this.i).right()) {
             return super.method_25402(var1, var2);
          }
 
          int var8 = this.S3 != null
             ? this.U.containsWorkspace(var1.comp_4798(), var1.comp_4799())
             : (
-               this.d() > 0.2
+               this.d$asdouble() > 0.2
                      && (!this.l || this.U.columns())
                      && var1.comp_4798() >= this.U.moduleInspectorClipLeft(this.i)
                      && var1.comp_4798() < this.U.moduleInspector(this.i).right()
-                     && var1.comp_4799() >= this.z()
+                     && var1.comp_4799() >= this.z$asint()
                      && var1.comp_4799() < this.E()
                   ? 1
                   : 0
@@ -1212,14 +1212,14 @@ public final class tk extends t1 {
          var1 = var9.x;
          var3 = var9.y;
          this.M();
-         t6 var10 = this.z();
+         t6 var10 = this.z$ast6();
          if ((var10 == null || !var10.N()) && this.U.containsNavigation(var1, var3) && var3 >= this.U.navigationTop() && var3 < this.U.navigationBottom()) {
             this.S -= (int)(var7 * 28.0);
             this.M();
             return true;
-         } else if (var10 != null && !this.l && (!this.U.detachedInspector() || this.d() > 0.2) && var10.method_25401(var1, var3, var5, var7)) {
+         } else if (var10 != null && !this.l && (!this.U.detachedInspector() || this.d$asdouble() > 0.2) && var10.method_25401(var1, var3, var5, var7)) {
             return true;
-         } else if (this.s.equals("Modules") && !this.J() && var1 >= this.U.contentX() && var1 < this.T() && var3 >= this.U.bodyTop() && var3 < this.U.bottom()
+         } else if (this.s.equals("Modules") && !this.J$asboolean() && var1 >= this.U.contentX() && var1 < this.T() && var3 >= this.U.bodyTop() && var3 < this.U.bottom()
             )
           {
             this.c -= (int)(var7 * 27.0);
@@ -1286,8 +1286,8 @@ public final class tk extends t1 {
          return true;
       }
 
-      t6 var2 = this.z();
-      if (A(s2.i(var1), var2 == null ? null : var2.c(), this.G, this::method_25419)) {
+      t6 var2 = this.z$ast6();
+      if (A(s2.i(var1), var2 == null ? null : var2.c$aslc(), this.G, this::method_25419)) {
          return true;
       }
 
@@ -1297,21 +1297,21 @@ public final class tk extends t1 {
          && (var2 == null || !var2.N())
          && s2.i(var1) == 258
          && (var1.comp_4797() & 1) == 0
-         && this.W.T()) {
+         && this.W.T$asboolean()) {
          return true;
       }
 
       if (s2.i(var1) != 258 || var2 != null && var2.N()) {
-         return var2 == null || var2.c() == null && !var2.N() ? super.method_25404(var1) : var2.method_25404(var1);
+         return var2 == null || var2.c$aslc() == null && !var2.N() ? super.method_25404(var1) : var2.method_25404(var1);
       }
 
       ArrayList var3 = new ArrayList();
       this.K.stream().filter(var0 -> var0.I && var0.N).forEach(var3::add);
-      if (var2 != null && !this.l && (!this.U.detachedInspector() || this.d() > 0.2)) {
+      if (var2 != null && !this.l && (!this.U.detachedInspector() || this.d$asdouble() > 0.2)) {
          var3.addAll(var2.e());
       }
 
-      lc var4 = var2 != null && var2.c() != null ? var2.c() : this.G;
+      lc var4 = var2 != null && var2.c$aslc() != null ? var2.c$aslc() : this.G;
       int var5 = (var1.comp_4797() & 1) != 0 ? -1 : 1;
       int var6 = var4 == null ? (var5 > 0 ? -1 : 0) : var3.indexOf(var4);
       if (this.G != null) {
@@ -1343,8 +1343,8 @@ public final class tk extends t1 {
          return true;
       }
 
-      t6 var2 = this.z();
-      return var2 != null && var2.c() != null ? var2.method_25400(var1) : super.method_25400(var1);
+      t6 var2 = this.z$ast6();
+      return var2 != null && var2.c$aslc() != null ? var2.method_25400(var1) : super.method_25400(var1);
    }
 
    @Override
@@ -1355,7 +1355,7 @@ public final class tk extends t1 {
          var1 = this.w(var1);
          var2 = var6.x - var7.x;
          var4 = var6.y - var7.y;
-         t6 var8 = this.z();
+         t6 var8 = this.z$ast6();
          return var8 != null && var8.method_25403(var1, var2, var4) || super.method_25403(var1, var2, var4);
       } else {
          return true;
@@ -1366,8 +1366,8 @@ public final class tk extends t1 {
    public boolean method_25406(class_11909 var1) {
       this.h = false;
       var1 = this.w(var1);
-      if (this.z() != null) {
-         this.z().method_25406(var1);
+      if (this.z$ast6() != null) {
+         this.z$ast6().method_25406(var1);
       }
 
       return super.method_25406(var1);
@@ -1380,8 +1380,8 @@ public final class tk extends t1 {
          this.K();
       }
 
-      if (!this.D && this.z() != null) {
-         this.z().method_25393();
+      if (!this.D && this.z$ast6() != null) {
+         this.z$ast6().method_25393();
       }
    }
 

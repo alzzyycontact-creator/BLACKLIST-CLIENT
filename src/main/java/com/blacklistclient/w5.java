@@ -31,7 +31,7 @@ public final class w5 {
    private static Object N;
    private static long b;
    private static long B;
-   private static final Map<class_2960, w5.r> a = new HashMap<>();
+   private static final Map<class_2960, w5.Type_r> a = new HashMap<>();
    public static final int l = 196;
    public static final int f = 300;
    public static final int O = 80;
@@ -101,11 +101,11 @@ public final class w5 {
       return var1 ? "∞" : String.format(Locale.ROOT, "%d:%02d", var2 / 60, var2 % 60);
    }
 
-   private static w5.w H(String var0, List<w5.r> var1, boolean var2) {
+   private static w5.w H(String var0, List<w5.Type_r> var1, boolean var2) {
       int var3 = Math.max(168, I(var0) + 28 + 24);
       double var4 = 48.0;
 
-      for (w5.r var7 : var1) {
+      for (w5.Type_r var7 : var1) {
          var3 = Math.max(var3, var7.width());
          var4 += (var2 ? 22 : 23) * var7.alpha();
       }
@@ -139,29 +139,29 @@ public final class w5 {
             if (!(var10 <= 0.05F)) {
                String var11 = var7.getDisplayName();
                String var12 = var7.getKeyBind() < 0 ? "None" : s5.S(var7.getKeyBind()).toUpperCase(Locale.ROOT);
-               var5.add(new w5.r(var11, var12, null, p(I(var11), I(var12)), var10));
+               var5.add(new w5.Type_r(var11, var12, null, p(I(var11), I(var12)), var10));
             }
          }
       }
 
       if (var0 && var5.isEmpty()) {
-         var5.add(new w5.r("Backtrack", "R", null, p(I("Backtrack"), I("R")), 1.0F));
-         var5.add(new w5.r("Speed", "V", null, p(I("Speed"), I("V")), 1.0F));
+         var5.add(new w5.Type_r("Backtrack", "R", null, p(I("Backtrack"), I("R")), 1.0F));
+         var5.add(new w5.Type_r("Speed", "V", null, p(I("Speed"), I("V")), 1.0F));
       }
 
       return H("KeyBinds", var5, true);
    }
 
    public static w5.w l(boolean var0) {
-      com.blacklistclient.module.r var1 = com.blacklistclient.module.r.m();
+      com.blacklistclient.module.r var1 = com.blacklistclient.module.r.m$asr();
       String var2 = var1 == null ? "Blackjack" : var1.getDisplayName();
       List var3 = var1 == null
          ? List.of(new String[]{"Drawing", "Dealer"}, new String[]{"Player", "18"}, new String[]{"Dealer", "6"}, new String[]{"Dealer plan", "A"})
-         : var1.D();
+         : var1.D$asList();
       ArrayList var4 = new ArrayList();
 
       for (String[] var6 : var3) {
-         var4.add(new w5.r(var6[0], var6[1], null, p(I(var6[0]), I(var6[1])), 1.0F));
+         var4.add(new w5.Type_r(var6[0], var6[1], null, p(I(var6[0]), I(var6[1])), 1.0F));
       }
 
       w5.w var7 = H(var2, var4, true);
@@ -192,7 +192,7 @@ public final class w5 {
                + (var9.method_5578() > 0 ? " " + (var9.method_5578() + 1) : "");
             String var13 = A(var9.method_5584(), var9.method_48559());
             class_2960 var14 = class_2960.method_60655(var10.method_12836(), "mob_effect/" + var10.method_12832());
-            w5.r var15 = new w5.r(var12, var13, var14, w(I(var12), I(var13), I(">")), var11);
+            w5.Type_r var15 = new w5.Type_r(var12, var13, var14, w(I(var12), I(var13), I(">")), var11);
             var6.add(var15);
             if (!var0) {
                a.put(var10, var15);
@@ -212,9 +212,9 @@ public final class w5 {
                   a.remove(var18.getKey());
                } else {
                   var18.setValue(var20);
-                  w5.r var21 = a.get(var18.getKey());
+                  w5.Type_r var21 = a.get(var18.getKey());
                   if (var21 != null) {
-                     var6.add(new w5.r(var21.label(), var21.value(), var21.icon(), var21.width(), var20));
+                     var6.add(new w5.Type_r(var21.label(), var21.value(), var21.icon(), var21.width(), var20));
                   }
                }
             }
@@ -223,11 +223,11 @@ public final class w5 {
 
       if (var0 && var6.isEmpty()) {
          for (String[] var19 : List.of(new String[]{"Speed 2", "0:45", "speed"}, new String[]{"Strength", "0:30", "strength"})) {
-            var6.add(new w5.r(var19[0], var19[1], class_2960.method_60656("mob_effect/" + var19[2]), w(I(var19[0]), I(var19[1]), I(">")), 1.0F));
+            var6.add(new w5.Type_r(var19[0], var19[1], class_2960.method_60656("mob_effect/" + var19[2]), w(I(var19[0]), I(var19[1]), I(">")), 1.0F));
          }
       }
 
-      var6.sort(Comparator.comparingInt(w5.r::width).reversed());
+      var6.sort(Comparator.comparingInt(w5.Type_r::width).reversed());
       return H("Potions", var6, false);
    }
 
@@ -259,7 +259,7 @@ public final class w5 {
       var4.add(new cv.z(var1, var2, var0.width(), var0.height()));
       double var5 = var2 + 39;
 
-      for (w5.r var8 : var0.rows()) {
+      for (w5.Type_r var8 : var0.rows()) {
          int var9 = var0.keys() ? 22 : 23;
          var4.add(new cv.z(var1, (int)Math.floor(var5), var0.width(), (int)Math.ceil(var9 * var8.alpha())));
          var5 += var9 * var8.alpha();
@@ -274,7 +274,7 @@ public final class w5 {
       List var6 = P(var1, var2, var3, var4);
 
       for (int var7 = 0; var7 < var1.rows().size(); var7++) {
-         w5.r var8 = var1.rows().get(var7);
+         w5.Type_r var8 = var1.rows().get(var7);
          cv.z var9 = (cv.z)var6.get(var7 + 1);
          int var10 = var9.y();
          int var11 = var9.height();
@@ -398,11 +398,11 @@ public final class w5 {
       }
    }
 
-   public record r(String label, String value, class_2960 icon, int width, float alpha) {
+   public record Type_r(String label, String value, class_2960 icon, int width, float alpha) {
    }
 
-   public record w(String title, List<w5.r> rows, int width, int height, boolean keys, String icon) {
-      public w(String var1, List<w5.r> var2, int var3, int var4, boolean var5) {
+   public record w(String title, List<w5.Type_r> rows, int width, int height, boolean keys, String icon) {
+      public w(String var1, List<w5.Type_r> var2, int var3, int var4, boolean var5) {
          this(var1, var2, var3, var4, var5, null);
       }
    }

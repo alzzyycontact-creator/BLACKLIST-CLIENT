@@ -5,7 +5,7 @@ import java.util.Objects;
 import java.util.function.BooleanSupplier;
 
 public final class jz {
-   private final ArrayDeque<jz.x> l = new ArrayDeque<>();
+   private final ArrayDeque<jz.Type_x> l = new ArrayDeque<>();
    private final int k;
    private boolean x;
 
@@ -21,7 +21,7 @@ public final class jz {
       if (var3 < 0L) {
          throw new IllegalArgumentException("duration");
       } else if (!this.x && this.l.size() < this.k) {
-         this.l.addLast(new jz.x(var1 + var3, Objects.requireNonNull(var5)));
+         this.l.addLast(new jz.Type_x(var1 + var3, Objects.requireNonNull(var5)));
          return true;
       } else {
          return false;
@@ -61,6 +61,6 @@ public final class jz {
       }
    }
 
-   private record x(long deadline, Runnable action) {
+   private record Type_x(long deadline, Runnable action) {
    }
 }

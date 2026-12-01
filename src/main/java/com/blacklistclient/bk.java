@@ -35,12 +35,12 @@ public final class bk {
       return I;
    }
 
-   public void m() {
+   public void m$asvoid() {
       this.R = (!this.R);
    }
 
    public void U(boolean var1) {
-      this.U = (var1 && !hu.f().N());
+      this.U = (var1 && !hu.f$ashu().N());
    }
 
    public void e() {
@@ -51,7 +51,7 @@ public final class bk {
       return this.q;
    }
 
-   public void i() {
+   public void i$asvoid() {
       this.q = true;
    }
 
@@ -82,7 +82,7 @@ public final class bk {
       this.E = var1;
    }
 
-   public int i() {
+   public int i$asint() {
       class_310 var1 = class_310.method_1551();
       if (var1 == null || var1.field_1724 == null) {
          return 0;
@@ -151,7 +151,7 @@ public final class bk {
       }
    }
 
-   public class_1799 i() {
+   public class_1799 i$asclass_1799() {
       return this.k;
    }
 
@@ -178,7 +178,7 @@ public final class bk {
       return !this.R && !this.U ? var2 : F(var2);
    }
 
-   public boolean m() {
+   public boolean m$asboolean() {
       class_310 var1 = class_310.method_1551();
       if (var1 != null && var1.field_1724 != null) {
          return var1.field_1724.method_31548().method_67532() == this.n() ? false : E(var1.field_1724.method_6047());

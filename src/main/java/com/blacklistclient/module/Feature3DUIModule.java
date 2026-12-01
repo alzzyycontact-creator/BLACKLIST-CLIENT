@@ -137,7 +137,7 @@ public final class Feature3DUIModule extends Module {
       }
    }
 
-   public Feature3DUIModule.k T(class_243 var1, float var2, float var3, class_1297 var4, float var5, float var6) {
+   public Feature3DUIModule.Type_k T(class_243 var1, float var2, float var3, class_1297 var4, float var5, float var6) {
       if (this.isEnabled()) {
          if (this.o != null && var4 != null) {
             double var7 = this.X();
@@ -166,7 +166,7 @@ public final class Feature3DUIModule extends Module {
 
             float var29 = (float)var7;
             class_243 var30 = var10.method_35590(var23, var29);
-            return new Feature3DUIModule.k(
+            return new Feature3DUIModule.Type_k(
                var30.field_1352,
                var30.field_1351,
                var30.field_1350,
@@ -347,9 +347,9 @@ public final class Feature3DUIModule extends Module {
       com.blacklistclient.lb.K(null, null);
    }
 
-   private record c(float yaw, float pitch, float weight) {
+   public record Type_k(double x, double y, double z, float yaw, float pitch) {
    }
 
-   public record k(double x, double y, double z, float yaw, float pitch) {
+   private record c(float yaw, float pitch, float weight) {
    }
 }

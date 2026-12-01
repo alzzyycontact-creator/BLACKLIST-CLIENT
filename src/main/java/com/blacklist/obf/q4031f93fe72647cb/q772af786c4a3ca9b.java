@@ -27,7 +27,7 @@ public abstract class q772af786c4a3ca9b implements lb.o {
    @Unique
    private final int[] x = new int[4];
    @Unique
-   private final lb.m[] o = new lb.m[4];
+   private final lb.Type_m[] o = new lb.Type_m[4];
    @Unique
    private final boolean[] X = new boolean[4];
    @Unique
@@ -38,7 +38,7 @@ public abstract class q772af786c4a3ca9b implements lb.o {
    private static boolean E;
 
    @Override
-   public void blacklistWarpBegin(lb.m var1, boolean var2) {
+   public void blacklistWarpBegin(lb.Type_m var1, boolean var2) {
       if (this.S == 4) {
          this.R++;
          if (!E) {

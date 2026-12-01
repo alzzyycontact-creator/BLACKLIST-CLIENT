@@ -19,11 +19,11 @@ public final class ff {
 
    public static class_241 B(class_241 var0) {
       class_310 var1 = class_310.method_1551();
-      return var1.field_1724 != null && !TargetStrafeModule.b() && e() && !C() ? z(var0, wp.o(), var1.field_1724.method_36454()) : var0;
+      return var1.field_1724 != null && !TargetStrafeModule.b() && e() && !C() ? z(var0, wp.o$asfloat(), var1.field_1724.method_36454()) : var0;
    }
 
    public static boolean e() {
-      wp.z var0 = wp.o();
+      wp.z var0 = wp.o$aswp_z();
       if (var0 != wp.z.v
          && var0 != wp.z.r
          && var0 != wp.z.e
@@ -35,7 +35,7 @@ public final class ff {
          && var0 != wp.z.u
          && var0 != wp.z.M) {
          AuraModule var1 = AuraModule.R();
-         return var1 != null && var1.Z();
+         return var1 != null && var1.Z$asboolean();
       } else {
          return true;
       }
@@ -46,7 +46,7 @@ public final class ff {
          return true;
       }
 
-      wp.z var0 = wp.o();
+      wp.z var0 = wp.o$aswp_z();
       return (
             var0 == wp.z.m
                || var0 == wp.z.v
@@ -80,7 +80,7 @@ public final class ff {
 
    private static float v() {
       float var0 = ScaffoldModule.f();
-      return Float.isNaN(var0) ? wp.o() : var0;
+      return Float.isNaN(var0) ? wp.o$asfloat() : var0;
    }
 
    public static float H(float var0) {
@@ -88,7 +88,7 @@ public final class ff {
       if (!Float.isNaN(var1)) {
          return var1;
       } else {
-         return e() ? wp.o() : var0;
+         return e() ? wp.o$asfloat() : var0;
       }
    }
 

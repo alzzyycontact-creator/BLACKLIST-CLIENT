@@ -86,7 +86,7 @@ public final class we {
       int var11
    ) {
       if (u(var4) && var5.method_29998() && !F) {
-         we.k var12 = new we.k();
+         we.Type_k var12 = new we.Type_k();
          class_11659 var13 = (class_11659)Proxy.newProxyInstance(class_11659.class.getClassLoader(), new Class[]{class_11659.class}, (var2x, var3x, var4x) -> {
             if (var3x.getName().equals("submitItem")) {
                try {
@@ -208,7 +208,7 @@ public final class we {
    private we() {
    }
 
-   private static final class k {
+   private static final class Type_k {
       ch.r m;
       ch.r j;
 

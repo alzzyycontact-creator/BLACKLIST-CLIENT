@@ -57,8 +57,8 @@ public final class te {
    private static final int b = 63;
    private static long F;
    private static final List<ByteBuffer> T = new ArrayList<>();
-   private static final Map<uw.r, te.s> O = new EnumMap<>(uw.r.class);
-   private static final Map<Long, te.v> g = new HashMap<>();
+   private static final Map<uw.Type_r, te.s> O = new EnumMap<>(uw.Type_r.class);
+   private static final Map<Long, te.Type_v> g = new HashMap<>();
    private static final Map<Long, Float> d = new HashMap<>();
    private static final Map<Long, Boolean> I = new HashMap<>();
    private static final List<GpuTexture> Y = new ArrayList<>();
@@ -74,7 +74,7 @@ public final class te {
    private te() {
    }
 
-   static boolean e(uw.r var0, String var1) {
+   static boolean e(uw.Type_r var0, String var1) {
       if (var0.name().startsWith("CLICK_") && class_310.method_1551() != null) {
          if (i() && !var1.isEmpty() && var1.indexOf(167) < 0) {
             te.s var2 = O.get(var0);
@@ -101,11 +101,11 @@ public final class te {
       }
    }
 
-   static int N(String var0, uw.r var1) {
+   static int N(String var0, uw.Type_r var1) {
       return (int)Math.ceil(I(var0, var1));
    }
 
-   static float I(String var0, uw.r var1) {
+   static float I(String var0, uw.Type_r var1) {
       te.s var2 = O.get(var1);
       float var3 = 0.0F;
       int var4 = 0;
@@ -119,11 +119,11 @@ public final class te {
       return var3;
    }
 
-   static boolean C(class_332 var0, String var1, int var2, int var3, int var4, uw.r var5) {
+   static boolean C(class_332 var0, String var1, int var2, int var3, int var4, uw.Type_r var5) {
       return b(var0, var1, var2, var3, var4, var5, 0, 0.0F);
    }
 
-   static boolean b(class_332 var0, String var1, int var2, int var3, int var4, uw.r var5, int var6, float var7) {
+   static boolean b(class_332 var0, String var1, int var2, int var3, int var4, uw.Type_r var5, int var6, float var7) {
       if (!e(var5, var1)) {
          return false;
       }
@@ -155,7 +155,7 @@ public final class te {
       }
    }
 
-   static boolean u(class_332 var0, String var1, int var2, int var3, int var4, uw.r var5, float var6) {
+   static boolean u(class_332 var0, String var1, int var2, int var3, int var4, uw.Type_r var5, float var6) {
       if (var4 >>> 24 != 0 && !(var6 <= 0.0F) && e(var5, var1)) {
          try {
             te.i var7 = A(var0, var1, var2, var3, O.get(var5), var6, true);
@@ -202,7 +202,7 @@ public final class te {
             var18 += Character.charCount(var19);
             float var20 = (float)Math.floor(var16);
             int var21 = Math.min(3, (int)((var16 - var20) * 4.0F));
-            te.v var22 = O(var4, var12, var19, var21, var14, var6);
+            te.Type_v var22 = O(var4, var12, var19, var21, var14, var6);
             if (var22 == null) {
                return null;
             }
@@ -225,7 +225,7 @@ public final class te {
          while (var29 < var1.length()) {
             int var30 = var1.codePointAt(var29);
             var29 += Character.charCount(var30);
-            te.v var31 = O(var4, var12, var30, 0, var14, var6);
+            te.Type_v var31 = O(var4, var12, var30, 0, var14, var6);
             if (var31 == null) {
                return null;
             }
@@ -266,7 +266,7 @@ public final class te {
       return var0.m01() * var1 + var0.m11() * var2 + var0.m21();
    }
 
-   private static float[] H(te.v var0, float var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8) {
+   private static float[] H(te.Type_v var0, float var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8) {
       return new float[]{
          var1, var2, var3, var4, var5, var6, var7, var8, var0.u / 512.0F, var0.v / 512.0F, (var0.u + var0.width) / 512.0F, (var0.v + var0.height) / 512.0F
       };
@@ -319,9 +319,9 @@ public final class te {
       return var5;
    }
 
-   private static te.v O(te.s var0, int var1, int var2, int var3, int var4, boolean var5) {
+   private static te.Type_v O(te.s var0, int var1, int var2, int var3, int var4, boolean var5) {
       long var6 = (long)var0.index << 60 | (var5 ? 4503599627370496L : 0L) | (long)(var1 & 1048575) << 32 | (long)var4 << 26 | (long)var3 << 24 | var2;
-      te.v var8 = g.get(var6);
+      te.Type_v var8 = g.get(var6);
       if (var8 != null) {
          return var8;
       }
@@ -336,7 +336,7 @@ public final class te {
 
       Object var34;
       label123: {
-         te.v var10;
+         te.Type_v var10;
          try {
             FT_Vector var12 = FT_Vector.malloc(var11).x(var3 * 64 / 4).y(0L);
             FreeType.FT_Set_Transform(var0.face, null, var12);
@@ -395,9 +395,9 @@ public final class te {
                }
 
                var25.close();
-               var10 = new te.v(var24[0], var24[1] + 1, var24[2] + 1, var22, var23, var13.bitmap_left() - var33, var13.bitmap_top() + var33);
+               var10 = new te.Type_v(var24[0], var24[1] + 1, var24[2] + 1, var22, var23, var13.bitmap_left() - var33, var13.bitmap_top() + var33);
             } else {
-               var10 = new te.v(0, 0, 0, 0, 0, 0, 0);
+               var10 = new te.Type_v(0, 0, 0, 0, 0, 0, 0);
             }
          } catch (Throwable var31) {
             if (var11 != null) {
@@ -423,7 +423,7 @@ public final class te {
          var11.close();
       }
 
-      return (te.v)var34;
+      return (te.Type_v)var34;
    }
 
    public static int[] Y(int[] var0, int var1, int var2, int var3, float var4) {
@@ -571,7 +571,7 @@ public final class te {
 
       HashMap var24 = new HashMap();
 
-      for (uw.r var5 : uw.r.values()) {
+      for (uw.Type_r var5 : uw.Type_r.values()) {
          if (var5.name().startsWith("CLICK_")) {
             String var6 = var5.name().toLowerCase(Locale.ROOT);
             class_3298 var7 = var0.getResourceOrThrow(class_2960.method_60655("blacklist-client", "font/" + var6 + ".json"));
@@ -696,6 +696,12 @@ public final class te {
       T.clear();
    }
 
+   private record Type_v(int page, int u, int v, int width, int height, int left, int top) {
+      boolean empty() {
+         return this.width == 0 || this.height == 0;
+      }
+   }
+
    private record i(Map<Integer, List<float[]>> quads, boolean upright) {
       void emit(class_332 var1, int var2) {
          class_12137 var3 = RenderSystem.getSamplerCache().method_75294(this.upright ? FilterMode.NEAREST : FilterMode.LINEAR);
@@ -734,12 +740,6 @@ public final class te {
    }
 
    private record s(int index, FT_Face face, float size, float shiftX, float shiftY, int unitsPerEm) {
-   }
-
-   private record v(int page, int u, int v, int width, int height, int left, int top) {
-      boolean empty() {
-         return this.width == 0 || this.height == 0;
-      }
    }
 
    private record w(class_11231 textureSetup, List<float[]> quads, int color, class_8030 scissorArea, class_8030 bounds) implements class_11244 {

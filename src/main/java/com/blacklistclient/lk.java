@@ -22,7 +22,7 @@ public final class lk {
    private static final lk g = new lk();
    private final List<Integer> y = new ArrayList<>();
    private final List<Integer> x = new ArrayList<>();
-   private final Deque<lk.r> Z = new ArrayDeque<>();
+   private final Deque<lk.Type_r> Z = new ArrayDeque<>();
    private final Map<Integer, Integer> U = new HashMap<>();
    private final Map<Integer, Integer> s = new HashMap<>();
    private Map<Integer, Integer> K = new HashMap<>();
@@ -45,7 +45,7 @@ public final class lk {
       return g;
    }
 
-   public void f(class_310 var1, qq var2, lk.r var3) {
+   public void f(class_310 var1, qq var2, lk.Type_r var3) {
       b7.x(
          "DISP side="
             + var3
@@ -63,7 +63,7 @@ public final class lk {
             + v.D().V
       );
       if (!this.f || this.t) {
-         this.N(var1);
+         this.N$asvoid(var1);
       }
 
       if (var2.isSwapBusy()) {
@@ -100,12 +100,12 @@ public final class lk {
    public void Y(class_310 var1, qq var2, boolean var3) {
       if (var3 && var1 != null && var1.field_1724 != null) {
          Map var4 = this.X(var1);
-         Map var5 = this.N(var1);
+         Map var5 = this.N$asMap(var1);
          if (this.L == null) {
             this.L = new HashMap<>(var4);
             this.z = new HashMap<>(var5);
          } else if (var2.isSwapBusy()) {
-            b7.x("HOLD swapBusy=" + var2.isSwapActive() + " defer=" + var2.e());
+            b7.x("HOLD swapBusy=" + var2.isSwapActive() + " defer=" + var2.e$asint());
          } else {
             if (this.f && !this.Z.isEmpty()) {
                for (Entry var7 : var4.entrySet()) {
@@ -173,7 +173,7 @@ public final class lk {
       }
    }
 
-   private void N(class_310 var1) {
+   private void N$asvoid(class_310 var1) {
       qq.f().U();
       this.y.clear();
       this.x.clear();
@@ -189,14 +189,14 @@ public final class lk {
       this.k = false;
       if (var1 != null && var1.field_1724 != null) {
          this.L = this.X(var1);
-         this.z = this.N(var1);
+         this.z = this.N$asMap(var1);
       }
    }
 
-   private void t(lk.r var1, int var2, int var3) {
-      qq.f().S(var2, var3);
+   private void t(lk.Type_r var1, int var2, int var3) {
+      qq.f().S$asvoid(var2, var3);
       b7.x("RECORD side=" + var1 + " value=" + var2 + " mapId=" + var3 + " player=" + this.y + " banker=" + this.x);
-      if (var1 == lk.r.E) {
+      if (var1 == lk.Type_r.E) {
          this.y.add(var2);
       } else {
          this.x.add(var2);
@@ -225,11 +225,11 @@ public final class lk {
       }
    }
 
-   private int n(lk.r var1) {
-      return var1 == lk.r.E ? this.y.size() : this.x.size();
+   private int n(lk.Type_r var1) {
+      return var1 == lk.Type_r.E ? this.y.size() : this.x.size();
    }
 
-   private int h(qq var1, lk.r var2) {
+   private int h(qq var1, lk.Type_r var2) {
       int var3 = Integer.MIN_VALUE;
       ArrayList var4 = new ArrayList();
       ArrayList var5 = new ArrayList();
@@ -263,10 +263,10 @@ public final class lk {
       }
    }
 
-   private int J(qq var1, lk.r var2, int var3) {
+   private int J(qq var1, lk.Type_r var2, int var3) {
       ArrayList var4 = new ArrayList<>(this.y);
       ArrayList var5 = new ArrayList<>(this.x);
-      if (var2 == lk.r.E) {
+      if (var2 == lk.Type_r.E) {
          var4.add(var3);
       } else {
          var5.add(var3);
@@ -275,7 +275,7 @@ public final class lk {
       int var6 = this.j(var1, var4, var5);
       if (var4.size() == 2 && var5.size() == 2) {
          int var7 = this.r == lk.p.F ? j(var4) - j(var5) : j(var5) - j(var4);
-         if ((var2 == lk.r.E && this.r == lk.p.F || var2 == lk.r.l && this.r == lk.p.J) && var7 > 0) {
+         if ((var2 == lk.Type_r.E && this.r == lk.p.F || var2 == lk.Type_r.l && this.r == lk.p.J) && var7 > 0) {
             var6 += 1000 + var7;
          }
       }
@@ -291,26 +291,26 @@ public final class lk {
             if (var4 >= 8 || var5 >= 8) {
                return this.g(var4, var5);
             } else if (var4 <= 5) {
-               return this.p(var1, var2, var3, lk.r.E);
+               return this.p(var1, var2, var3, lk.Type_r.E);
             } else {
-               return var5 <= 5 ? this.p(var1, var2, var3, lk.r.l) : this.g(var4, var5);
+               return var5 <= 5 ? this.p(var1, var2, var3, lk.Type_r.l) : this.g(var4, var5);
             }
          } else {
-            return var2.size() >= 3 && var3.size() == 2 && var5 <= 5 ? this.p(var1, var2, var3, lk.r.l) : this.g(var4, var5);
+            return var2.size() >= 3 && var3.size() == 2 && var5 <= 5 ? this.p(var1, var2, var3, lk.Type_r.l) : this.g(var4, var5);
          }
       } else {
          return this.g(j(var2), j(var3));
       }
    }
 
-   private int p(qq var1, List<Integer> var2, List<Integer> var3, lk.r var4) {
+   private int p(qq var1, List<Integer> var2, List<Integer> var3, lk.Type_r var4) {
       int var5 = Integer.MIN_VALUE;
 
       for (int var6 = 1; var6 <= 9; var6++) {
          if (var1.getTemplateForValue(var6) != null) {
             ArrayList var7 = new ArrayList(var2);
             ArrayList var8 = new ArrayList(var3);
-            if (var4 == lk.r.E) {
+            if (var4 == lk.Type_r.E) {
                var7.add(var6);
             } else {
                var8.add(var6);
@@ -334,7 +334,7 @@ public final class lk {
 
    public boolean w(qq var1, int var2, int var3) {
       if (this.r != lk.p.y && var2 >= 1 && var3 >= 1) {
-         lk.r var4 = this.Z.peekFirst();
+         lk.Type_r var4 = this.Z.peekFirst();
          if (var4 == null) {
             return true;
          }
@@ -463,7 +463,7 @@ public final class lk {
       }
    }
 
-   private Map<String, Integer> N(class_310 var1) {
+   private Map<String, Integer> N$asMap(class_310 var1) {
       HashMap var2 = new HashMap();
 
       for (int var3 = 0; var3 < var1.field_1724.method_31548().method_5439(); var3++) {
@@ -559,7 +559,7 @@ public final class lk {
       this.f = false;
       this.t = false;
       this.L = new HashMap<>(var2);
-      this.z = this.N(class_310.method_1551());
+      this.z = this.N$asMap(class_310.method_1551());
    }
 
    private static int j(List<Integer> var0) {
@@ -592,14 +592,14 @@ public final class lk {
       return this.r.name().toLowerCase(Locale.ROOT);
    }
 
+   public enum Type_r {
+      E,
+      l;
+   }
+
    private enum p {
       y,
       F,
       J;
-   }
-
-   public enum r {
-      E,
-      l;
    }
 }

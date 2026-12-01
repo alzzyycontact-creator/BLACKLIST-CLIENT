@@ -25,16 +25,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class q276f5e65dc7e8eeb {
    @Inject(method = "method_30092", at = @At("RETURN"))
    private void L(class_2338 var1, class_2680 var2, int var3, int var4, CallbackInfoReturnable<Boolean> var5) {
-      cz var6 = cz.T();
-      if ((Boolean)var5.getReturnValue() && var6.J()) {
+      cz var6 = cz.T$ascz();
+      if ((Boolean)var5.getReturnValue() && var6.J$asboolean()) {
          var6.Z(var1, var2);
       }
    }
 
    @Inject(method = "method_41926", at = @At("HEAD"))
    private void z(class_2338 var1, class_2680 var2, class_243 var3, CallbackInfo var4) {
-      cz var5 = cz.T();
-      if (var5.J()) {
+      cz var5 = cz.T$ascz();
+      if (var5.J$asboolean()) {
          var5.v(var1, var2);
       }
    }
@@ -44,7 +44,7 @@ public abstract class q276f5e65dc7e8eeb {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_638;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;")
    )
    private class_2680 P(class_638 var1, class_2338 var2) {
-      if (!cz.T().J()) {
+      if (!cz.T$ascz().J$asboolean()) {
          return var1.method_8320(var2);
       }
 
@@ -59,15 +59,15 @@ public abstract class q276f5e65dc7e8eeb {
 
    @Inject(method = "method_41928", at = @At("HEAD"))
    private void Y(class_2338 var1, class_2680 var2, int var3, CallbackInfo var4) {
-      cz var5 = cz.T();
-      if (var5.J()) {
+      cz var5 = cz.T$ascz();
+      if (var5.J$asboolean()) {
          var5.v(var1, var2);
       }
    }
 
    @ModifyVariable(method = "method_31595", at = @At("HEAD"), argsOnly = true, ordinal = 0)
    private class_2680 e(class_2680 var1, class_2338 var2, class_2680 var3) {
-      return cz.T().G(var2, var1);
+      return cz.T$ascz().G(var2, var1);
    }
 
    @Redirect(
@@ -75,7 +75,7 @@ public abstract class q276f5e65dc7e8eeb {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_638;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;")
    )
    private class_2680 R(class_638 var1, class_2338 var2) {
-      return cz.T().G(var2, var1.method_8320(var2));
+      return cz.T$ascz().G(var2, var1.method_8320(var2));
    }
 
    @Inject(method = "method_8465(Lnet/minecraft/class_1297;DDDLnet/minecraft/class_6880;Lnet/minecraft/class_3419;FFJ)V", at = @At("HEAD"), cancellable = true)
@@ -93,8 +93,8 @@ public abstract class q276f5e65dc7e8eeb {
    ) {
       class_310 var15 = class_310.method_1551();
       if (var15.method_18854() && var9 == class_3419.field_15245) {
-         cz var16 = cz.T();
-         cz.l var17 = var16.y(class_2338.method_49637(var2, var4, var6), (class_3414)var8.comp_349(), var10, var11);
+         cz var16 = cz.T$ascz();
+         cz.Type_l var17 = var16.y(class_2338.method_49637(var2, var4, var6), (class_3414)var8.comp_349(), var10, var11);
          if (var17 != null) {
             var14.cancel();
             ((class_638)this)

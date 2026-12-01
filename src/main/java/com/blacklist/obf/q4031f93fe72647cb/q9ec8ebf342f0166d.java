@@ -33,7 +33,7 @@ public abstract class q9ec8ebf342f0166d {
 
    @WrapOperation(method = "method_71287", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_11244;method_70917(Lnet/minecraft/class_4588;)V"))
    private void Q(class_11244 var1, class_4588 var2, Operation<Void> var3) {
-      lb.m var4 = lb.Y();
+      lb.Type_m var4 = lb.Y();
       if (var4 == null) {
          var3.call(new Object[]{var1, var2});
       } else {
@@ -51,7 +51,7 @@ public abstract class q9ec8ebf342f0166d {
 
    @WrapOperation(method = "method_71287", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_11244;comp_4069()Lnet/minecraft/class_8030;"))
    private class_8030 h(class_11244 var1, Operation<class_8030> var2) {
-      lb.m var3 = lb.Y();
+      lb.Type_m var3 = lb.Y();
       class_8030 var4 = (class_8030)var2.call(new Object[]{var1});
       if (var3 != null && var4 != null) {
          class_1041 var5 = class_310.method_1551().method_22683();

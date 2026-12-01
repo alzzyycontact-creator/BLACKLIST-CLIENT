@@ -130,10 +130,10 @@ public final class sz extends s4 implements tc, fk.h {
    private final tn T = new tn(this);
    private final e3 uP = new e3(this, this.K, this::D);
    private final ys Kp = new ys();
-   private final ys.v e = new ys.v();
+   private final ys.Type_v e = new ys.Type_v();
    private final ConcurrentLinkedQueue<String> uW = new ConcurrentLinkedQueue<>();
-   private sz.z uN = sz.z.H;
-   private sz.z uv = sz.z.t;
+   private sz.Type_z uN = sz.Type_z.H;
+   private sz.Type_z uv = sz.Type_z.t;
    private boolean um;
    private Object m;
    private Object z;
@@ -209,7 +209,7 @@ public final class sz extends s4 implements tc, fk.h {
    private int uh;
    private long uM;
    static final long c = 300000L;
-   private sz.h U = sz.h.Z;
+   private sz.Type_h U = sz.Type_h.Z;
    private float KX;
    private float R;
    private class_243 k;
@@ -235,7 +235,7 @@ public final class sz extends s4 implements tc, fk.h {
          WorldRenderEvents.BEFORE_DEBUG_RENDER.register((DebugRender)var0 -> {
             sz var1 = E;
             if (var1 != null) {
-               var1.v();
+               var1.v$asvoid();
             }
          });
          ClientReceiveMessageEvents.GAME.register((Game)(var0, var1) -> g(var0.getString()));
@@ -257,11 +257,11 @@ public final class sz extends s4 implements tc, fk.h {
 
    @Override
    public boolean allowsScreenInteractions() {
-      return mc == null || !(cm.j() instanceof class_465) || this.b();
+      return mc == null || !(cm.j() instanceof class_465) || this.b$asboolean();
    }
 
-   private boolean b() {
-      return this.um && (this.uN == sz.z.s || this.uN == sz.z.Q) && mc != null && mc.field_1724 != null && mc.field_1724.field_7512 instanceof class_1707;
+   private boolean b$asboolean() {
+      return this.um && (this.uN == sz.Type_z.s || this.uN == sz.Type_z.Q) && mc != null && mc.field_1724 != null && mc.field_1724.field_7512 instanceof class_1707;
    }
 
    @Override
@@ -277,7 +277,7 @@ public final class sz extends s4 implements tc, fk.h {
 
    @Override
    public List<tc.k> commands() {
-      return List.of(new tc.k("Before you start", "Check my setup", this::Q), new tc.k("Before you start", "Find anchors near me", this::a));
+      return List.of(new tc.k("Before you start", "Check my setup", this::Q$asString), new tc.k("Before you start", "Find anchors near me", this::a$asString));
    }
 
    @Override
@@ -302,9 +302,9 @@ public final class sz extends s4 implements tc, fk.h {
          + ". Ender chest "
          + (tn.h(var0 -> var0.method_31574(class_1802.field_8466)) >= 0 ? "yes" : "no")
          + ", Silk Touch pickaxe "
-         + (this.i() >= 0 ? "yes" : "no")
+         + (this.i$asint() >= 0 ? "yes" : "no")
          + ", pearls "
-         + this.b()
+         + this.b$asint()
          + ".";
    }
 
@@ -319,7 +319,7 @@ public final class sz extends s4 implements tc, fk.h {
       );
    }
 
-   private String Q() {
+   private String Q$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -338,7 +338,7 @@ public final class sz extends s4 implements tc, fk.h {
          var2.add("no food in the hotbar");
       }
 
-      if (!this.Q()) {
+      if (!this.Q$asboolean()) {
          if (this.A.getValue() && this.y()) {
             var2.add("your inventory is full, so it stashes in the ender chest first");
          } else {
@@ -350,7 +350,7 @@ public final class sz extends s4 implements tc, fk.h {
          var2.add("no ender chest and Silk Touch pickaxe in the hotbar, so a full inventory stops the run");
       }
 
-      if (this.Kh.getValue() && this.b() == 0) {
+      if (this.Kh.getValue() && this.b$asint() == 0) {
          var2.add("no ender pearls in the hotbar, so it walks everywhere");
       } else if (this.Kh.getValue() && mc.field_1724.method_6096() < 12) {
          var2.add("wear armour (12 points or more) for pearl travel");
@@ -360,7 +360,7 @@ public final class sz extends s4 implements tc, fk.h {
       return var2.isEmpty() ? var3 : var3 + " Note: " + String.join("; ", var2) + ".";
    }
 
-   private String a() {
+   private String a$asString() {
       if (!this.isInGame()) {
          return "Join a world first.";
       }
@@ -400,7 +400,7 @@ public final class sz extends s4 implements tc, fk.h {
       if (this.i >= 0L) {
          long var1 = System.currentTimeMillis() - this.i;
          this.i = -1L;
-         if (this.m() == this.uB && this.uB != null && var1 <= 60000L && mc.field_1724.method_5805()) {
+         if (this.m$asObject() == this.uB && this.uB != null && var1 <= 60000L && mc.field_1724.method_5805()) {
             this.um = true;
             this.m = mc.field_1687;
             this.z = mc.field_1724;
@@ -427,18 +427,18 @@ public final class sz extends s4 implements tc, fk.h {
             this.D("put a diamond or netherite pickaxe with uses left in your hotbar");
          } else if (mc.field_1724.method_7344().method_7586() < 10 && tn.h(sz::H) < 0) {
             this.D("bring food in your hotbar; you are hungry");
-         } else if (this.Q() || this.A.getValue() && this.y() && this.e(class_1802.field_23141) > 0) {
-            this.a();
+         } else if (this.Q$asboolean() || this.A.getValue() && this.y() && this.e(class_1802.field_23141) > 0) {
+            this.a$asvoid();
             this.um = true;
             this.ul = null;
             this.m = mc.field_1687;
             this.z = mc.field_1724;
-            this.uB = this.m();
+            this.uB = this.m$asObject();
             this.H = mc.method_1542();
             this.u_ = System.currentTimeMillis();
             this.O = mc.field_1724.method_6032();
             this.T.V();
-            this.H();
+            this.H$asvoid();
             ArrayList var2 = new ArrayList();
             if (!this.uq.isEmpty()) {
                var2.add(String.join(", ", this.uq) + (this.uq.size() == 1 ? " is" : " are") + " off while hunting and back on after");
@@ -452,7 +452,7 @@ public final class sz extends s4 implements tc, fk.h {
                var2.add("no ender chest and Silk Touch pickaxe in the hotbar, so a full inventory ends the run");
             }
 
-            if (this.Kh.getValue() && this.b() == 0) {
+            if (this.Kh.getValue() && this.b$asint() == 0) {
                var2.add("no pearls in the hotbar, so it walks to far anchors");
             }
 
@@ -479,9 +479,9 @@ public final class sz extends s4 implements tc, fk.h {
             );
             if (this.H) {
                this.K9 = this.u_;
-               this.V(sz.z.K, "start");
+               this.V(sz.Type_z.K, "start");
             } else {
-               this.V(sz.z.V, "start");
+               this.V(sz.Type_z.V, "start");
             }
          } else {
             this.D("your inventory is full; make room first");
@@ -492,7 +492,7 @@ public final class sz extends s4 implements tc, fk.h {
    @Override
    public void onDisable() {
       int var1 = this.isEnabled() && this.um ? 1 : 0;
-      this.c();
+      this.c$asvoid();
       super.onDisable();
       this.T.E();
       fk.N(this);
@@ -506,7 +506,7 @@ public final class sz extends s4 implements tc, fk.h {
          }
       } else {
          int var2 = mc != null && mc.field_1724 != null && mc.field_1724.method_5805() ? 1 : 0;
-         if (var2 == 0 || this.m() != this.uB || this.uB == null || !this.Kp.c() && this.uN != sz.z.M && this.uN != sz.z.j) {
+         if (var2 == 0 || this.m$asObject() != this.uB || this.uB == null || !this.Kp.c() && this.uN != sz.Type_z.M && this.uN != sz.Type_z.j) {
             this.uS = var2 != 0 ? "the world, the player or the connection changed" : "you died";
             q8.G(this.getName(), "Interrupted in {} after {} anchors: {}", this.uN, this.ux, this.uS);
             this.K(this.uS);
@@ -519,7 +519,7 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private void K(String var1) {
-      this.Z();
+      this.Z$asvoid();
       if (this.um || var1 != null) {
          q8.G(
             this.getName(),
@@ -537,7 +537,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.uW.clear();
    }
 
-   private void a() {
+   private void a$asvoid() {
       this.Kp.P();
       this.e.g();
       this.uW.clear();
@@ -548,8 +548,8 @@ public final class sz extends s4 implements tc, fk.h {
       this.uM = 0L;
       this.ue = 0;
       this.r = -1;
-      this.uN = sz.z.H;
-      this.uv = sz.z.t;
+      this.uN = sz.Type_z.H;
+      this.uv = sz.Type_z.t;
       this.uC = this.d = 0;
       this.uF = false;
       this.F = -1L;
@@ -558,11 +558,11 @@ public final class sz extends s4 implements tc, fk.h {
       this.uk = -2305843009213693952L;
       this.Kq = null;
       this.i = -1L;
-      this.M();
+      this.M$asvoid();
       this.K.k();
    }
 
-   private void M() {
+   private void M$asvoid() {
       this.K3.clear();
       this.Y.clear();
       this.uQ = this.u5 = this.uV = false;
@@ -572,7 +572,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.M.clear();
       this.o = null;
       this.t();
-      this.U = sz.h.Z;
+      this.U = sz.Type_h.Z;
       this.h = 0;
       this.l = null;
    }
@@ -587,37 +587,37 @@ public final class sz extends s4 implements tc, fk.h {
       this.w = -1000;
    }
 
-   private void c() {
+   private void c$asvoid() {
       this.uP.i();
       bv.i(this);
       this.b = class_243.field_1353;
       this.u6 = this.K7 = this.uy = false;
    }
 
-   private Object m() {
+   private Object m$asObject() {
       return mc != null && mc.method_1562() != null ? mc.method_1562().method_48296() : null;
    }
 
    private void D(String var1) {
       q8.G(this.getName(), "Not started: {}", var1);
       this.r("not started, " + var1 + ".");
-      wt.T().U("Anchor Hunter", U(var1), wt.s.a);
+      wt.T().U("Anchor Hunter", U$asString(var1), wt.s.a);
       this.ul = "Not started: " + var1;
       this.m(this.ul);
       this.disable();
    }
 
-   private void U(String var1) {
+   private void U$asvoid(String var1) {
       String var2 = this.ux + " anchors in " + tc.T(System.currentTimeMillis() - this.u_) + ", " + this.u7 + " teleports";
       q8.G(this.getName(), "Stopped: {} ({})", var1, var2);
-      this.r(sz.w.d, U(var1) + ". " + U(var2) + ".");
+      this.r(sz.Type_w.d, U$asString(var1) + ". " + U$asString(var2) + ".");
       this.ul = "Stopped: " + var1;
       this.m(this.ul);
-      this.uN = sz.z.L;
+      this.uN = sz.Type_z.L;
       this.disable();
    }
 
-   private void H() {
+   private void H$asvoid() {
       this.uq.clear();
       com.blacklistclient.module.lr var1 = BlackListClient.b().G();
 
@@ -636,7 +636,7 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private void Z() {
+   private void Z$asvoid() {
       if (!this.uq.isEmpty()) {
          com.blacklistclient.module.lr var1 = BlackListClient.b().G();
          ArrayList var2 = new ArrayList();
@@ -656,7 +656,7 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private String b() {
+   private String b$asString() {
       com.blacklistclient.module.lr var1 = BlackListClient.b().G();
 
       for (String var3 : uL) {
@@ -684,20 +684,20 @@ public final class sz extends s4 implements tc, fk.h {
             this.uO = mc.field_1724.field_6012;
             long var1 = System.currentTimeMillis();
             if (!mc.field_1724.method_5805()) {
-               this.U("you died");
+               this.U$asvoid("you died");
             } else {
-               String var3 = this.b();
+               String var3 = this.b$asString();
                if (var3 != null) {
-                  this.U(var3 + " was turned on");
+                  this.U$asvoid(var3 + " was turned on");
                } else {
                   this.Y(var1);
-                  if (this.um && this.uN != sz.z.L) {
+                  if (this.um && this.uN != sz.Type_z.L) {
                      this.e(var1);
                      this.U(var1);
                      this.q();
                      String var4 = tn.b();
                      if (var4 != null) {
-                        this.c();
+                        this.c$asvoid();
                         this.T.K();
                         this.u6 = true;
                         this.m(var4 + ": swimming up");
@@ -707,30 +707,30 @@ public final class sz extends s4 implements tc, fk.h {
                         var10000 = Integer.signum(var11);
                         if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
                            this.T(var1);
-                        } else if (this.j() instanceof String var5) {
-                           if (this.uN == sz.z.s && mc.field_1724.field_7512 instanceof class_1707) {
+                        } else if (this.j$asString() instanceof String var5) {
+                           if (this.uN == sz.Type_z.s && mc.field_1724.field_7512 instanceof class_1707) {
                               mc.field_1724.method_7346();
                            }
 
-                           if (this.uN != sz.z.f) {
-                              this.uv = this.uN != sz.z.s && this.uN != sz.z.o ? this.uN : sz.z.q;
-                              this.V(sz.z.f, var5);
+                           if (this.uN != sz.Type_z.f) {
+                              this.uv = this.uN != sz.Type_z.s && this.uN != sz.Type_z.o ? this.uN : sz.Type_z.q;
+                              this.V(sz.Type_z.f, var5);
                            }
 
-                           this.c();
-                           if (!this.b() && cm.j() instanceof class_465) {
+                           this.c$asvoid();
+                           if (!this.b$asboolean() && cm.j() instanceof class_465) {
                               fk.N(this);
                            }
 
                            this.m("Paused: " + var5);
                         } else {
-                           if (this.uN == sz.z.f) {
+                           if (this.uN == sz.Type_z.f) {
                               this.K.k();
                               this.V(this.uv, "resumed");
                            }
 
-                           if (this.H() && this.T.d(4)) {
-                              this.c();
+                           if (this.H$asboolean() && this.T.d(4)) {
+                              this.c$asvoid();
                               this.m("Eating");
                            } else {
                               if (this.w()) {
@@ -746,15 +746,15 @@ public final class sz extends s4 implements tc, fk.h {
                               switch (this.uN) {
                                  case H:
                                  case V:
-                                    this.O(var1);
+                                    this.O$asvoid(var1);
                                     break;
                                  case M:
                                  case j:
                                     this.o(var1);
                                     break;
                                  case G:
-                                    if (this.Kp.D(var1)) {
-                                       this.O(var1);
+                                    if (this.Kp.D$asboolean(var1)) {
+                                       this.O$asvoid(var1);
                                     }
                                     break;
                                  case K:
@@ -773,10 +773,10 @@ public final class sz extends s4 implements tc, fk.h {
                                     this.P(var1);
                                     break;
                                  case n:
-                                    this.i();
+                                    this.i$asvoid();
                                     break;
                                  case s:
-                                    this.m();
+                                    this.m$asvoid();
                                     break;
                                  case Q:
                                     this.r();
@@ -786,12 +786,12 @@ public final class sz extends s4 implements tc, fk.h {
                                     this.Q("the area is protected");
                                     break;
                                  case w:
-                                    this.V(this.Kp.c() ? sz.z.M : sz.z.V, "nobody near now");
+                                    this.V(this.Kp.c() ? sz.Type_z.M : sz.Type_z.V, "nobody near now");
                                  case f:
                                  case L:
                               }
 
-                              if (this.um && this.uN != sz.z.L) {
+                              if (this.um && this.uN != sz.Type_z.L) {
                                  this.m(this.I(var1));
                               }
                            }
@@ -801,19 +801,19 @@ public final class sz extends s4 implements tc, fk.h {
                }
             }
          } else {
-            this.U("the world or the player changed");
+            this.U$asvoid("the world or the player changed");
          }
       }
    }
 
    private String I(long var1) {
       return switch (this.uN) {
-         case G -> "Waiting for /rtp (" + O(this.Kp.n(var1)) + ")";
+         case G -> "Waiting for /rtp (" + O$asString(this.Kp.n(var1)) + ")";
          default -> this.uN.m;
-         case q -> this.U == sz.h.y
+         case q -> this.U == sz.Type_h.y
             ? "Aiming a pearl at the anchor"
             : (
-               this.U == sz.h.H
+               this.U == sz.Type_h.H
                   ? "Pearling to an anchor"
                   : (
                      this.uP.y() != null
@@ -830,17 +830,17 @@ public final class sz extends s4 implements tc, fk.h {
       return (int)Math.sqrt(mc.field_1724.method_5707(class_243.method_24953(var1)));
    }
 
-   private String j() {
+   private String j$asString() {
       if (wp.d()) {
          return "Freecam is on";
-      } else if (this.j()) {
+      } else if (this.j$asboolean()) {
          return "you are steering";
       } else {
-         return cm.j() instanceof class_465 && !this.b() ? "an inventory is open" : null;
+         return cm.j() instanceof class_465 && !this.b$asboolean() ? "an inventory is open" : null;
       }
    }
 
-   private boolean j() {
+   private boolean j$asboolean() {
       return mc.method_1569()
          && cm.j() == null
          && (
@@ -853,20 +853,20 @@ public final class sz extends s4 implements tc, fk.h {
          );
    }
 
-   private boolean H() {
-      return this.uN == sz.z.G
-         || this.uN == sz.z.K
-         || this.uN == sz.z.t
-         || this.uN == sz.z.X
-         || this.uN == sz.z.q && !this.uP.G()
-         || this.uN == sz.z.o && mc.field_1724.method_7344().method_7586() <= 6;
+   private boolean H$asboolean() {
+      return this.uN == sz.Type_z.G
+         || this.uN == sz.Type_z.K
+         || this.uN == sz.Type_z.t
+         || this.uN == sz.Type_z.X
+         || this.uN == sz.Type_z.q && !this.uP.G()
+         || this.uN == sz.Type_z.o && mc.field_1724.method_7344().method_7586() <= 6;
    }
 
    private boolean w() {
-      return this.uN == sz.z.t || this.uN == sz.z.X || this.uN == sz.z.q || this.uN == sz.z.o || this.uN == sz.z.n;
+      return this.uN == sz.Type_z.t || this.uN == sz.Type_z.X || this.uN == sz.Type_z.q || this.uN == sz.Type_z.o || this.uN == sz.Type_z.n;
    }
 
-   private void V(sz.z var1, String var2) {
+   private void V(sz.Type_z var1, String var2) {
       if (var1 != this.uN) {
          q8.v(this.getName(), "{} -> {} ({})", this.uN, var1, var2);
          this.uN = var1;
@@ -875,13 +875,13 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private void O(long var1) {
+   private void O$asvoid(long var1) {
       if (this.H) {
          this.h("mined every anchor it can reach around you (singleplayer has no /rtp)");
-      } else if (!this.Kp.D(var1)) {
-         this.V(sz.z.G, "rtp not ready");
+      } else if (!this.Kp.D$asboolean(var1)) {
+         this.V(sz.Type_z.G, "rtp not ready");
       } else {
-         this.c();
+         this.c$asvoid();
          if (!mc.field_1724.method_24828() && !mc.field_1724.method_5799()) {
             this.m("Landing before /rtp");
          } else {
@@ -893,7 +893,7 @@ public final class sz extends s4 implements tc, fk.h {
             this.u7++;
             this.Kq = mc.field_1724.method_73189();
             q8.G(this.getName(), "Sent /rtp {} ({} so far)", this.uI, this.u7);
-            this.V(sz.z.M, "rtp " + this.uI);
+            this.V(sz.Type_z.M, "rtp " + this.uI);
          }
       }
    }
@@ -902,14 +902,14 @@ public final class sz extends s4 implements tc, fk.h {
       if (this.Kp.B(var1)) {
          this.e.D(this.uI);
          if (this.Kp.r(var1)) {
-            this.U("/rtp did not answer 5 times in a row");
+            this.U$asvoid("/rtp did not answer 5 times in a row");
          } else {
-            q8.G(this.getName(), "/rtp {} got no answer; trying again in {}", this.uI, O(this.Kp.n(var1)));
-            this.V(sz.z.G, "rtp silent");
+            q8.G(this.getName(), "/rtp {} got no answer; trying again in {}", this.uI, O$asString(this.Kp.n(var1)));
+            this.V(sz.Type_z.G, "rtp silent");
          }
       } else {
          if (!this.Kp.c()) {
-            this.V(sz.z.G, "rtp answered");
+            this.V(sz.Type_z.G, "rtp answered");
          }
       }
    }
@@ -925,14 +925,14 @@ public final class sz extends s4 implements tc, fk.h {
 
          Set var5 = var4;
          t5.k var6 = t5.H(var3, var1x -> var5.contains(var1x.toLowerCase(Locale.ROOT)));
-         if (this.uN == sz.z.Q && t5.D(var3).contains("sold")) {
+         if (this.uN == sz.Type_z.Q && t5.D(var3).contains("sold")) {
             q8.G(this.getName(), "Sell reply: {}", t5.D(var3));
          }
 
          if (var6.kind() != t5.v.M) {
             q8.G(this.getName(), "Server reply {} ({} ms wait): {}", var6.kind(), var6.waitMs(), t5.D(var3));
             this.T(var6, var1);
-            if (!this.um || this.uN == sz.z.L) {
+            if (!this.um || this.uN == sz.Type_z.L) {
                return;
             }
          }
@@ -956,14 +956,14 @@ public final class sz extends s4 implements tc, fk.h {
       switch (var1.kind()) {
          case E:
          case s:
-            this.Kp.D(var2);
+            this.Kp.D$asvoid(var2);
             break;
          case A:
             if (var4) {
                this.uF = true;
                this.F = var2;
-               if (this.uN == sz.z.M) {
-                  this.V(sz.z.j, "countdown");
+               if (this.uN == sz.Type_z.M) {
+                  this.V(sz.Type_z.j, "countdown");
                }
             }
             break;
@@ -973,7 +973,7 @@ public final class sz extends s4 implements tc, fk.h {
             }
 
             this.Kp.j(var2, var1.waitMs());
-            q8.G(this.getName(), "/rtp is cooling down; next in {}", O(this.Kp.n(var2)));
+            q8.G(this.getName(), "/rtp is cooling down; next in {}", O$asString(this.Kp.n(var2)));
             this.W("rtp cooldown");
             break;
          case O:
@@ -990,7 +990,7 @@ public final class sz extends s4 implements tc, fk.h {
             break;
          case y:
             if (var4 && var5 != 0) {
-               this.U("this server has no /rtp");
+               this.U$asvoid("this server has no /rtp");
             }
             break;
          case j:
@@ -1009,12 +1009,12 @@ public final class sz extends s4 implements tc, fk.h {
             }
             break;
          case v:
-            if (this.uN == sz.z.s) {
+            if (this.uN == sz.Type_z.s) {
                this.uH = "the area is protected";
-            } else if ((this.uN == sz.z.o || this.uN == sz.z.q) && var2 - this.uJ <= 3000L) {
-               this.c();
+            } else if ((this.uN == sz.Type_z.o || this.uN == sz.Type_z.q) && var2 - this.uJ <= 3000L) {
+               this.c$asvoid();
                q8.G(this.getName(), "The server says {} is protected", this.L == null ? "this spot" : this.L.method_23854());
-               this.V(sz.z.u, "protected area");
+               this.V(sz.Type_z.u, "protected area");
             }
          case Q:
          case M:
@@ -1022,8 +1022,8 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private void W(String var1) {
-      if (this.uN == sz.z.M || this.uN == sz.z.j || this.uN == sz.z.w) {
-         this.V(sz.z.G, var1);
+      if (this.uN == sz.Type_z.M || this.uN == sz.Type_z.j || this.uN == sz.Type_z.w) {
+         this.V(sz.Type_z.G, var1);
       }
    }
 
@@ -1043,37 +1043,37 @@ public final class sz extends s4 implements tc, fk.h {
       this.e.R(this.uI);
       this.I++;
       this.uF = false;
-      this.M();
-      this.c();
+      this.M$asvoid();
+      this.c$asvoid();
       this.K9 = var1;
       this.Kq = mc.field_1724.method_73189();
       q8.G(this.getName(), "Teleported ({}) to {}; spot {}", var3, mc.field_1724.method_24515().method_23854(), this.I);
-      this.V(sz.z.K, "teleported");
+      this.V(sz.Type_z.K, "teleported");
    }
 
    private void Q(String var1) {
-      this.c();
+      this.c$asvoid();
       this.t();
       q8.G(this.getName(), "Leaving this spot: {}", var1);
       if (this.H) {
          this.h("mined every anchor it can reach around you (singleplayer has no /rtp)");
       } else {
-         this.V(this.Kp.D(System.currentTimeMillis()) ? sz.z.V : sz.z.G, var1);
+         this.V(this.Kp.D$asboolean(System.currentTimeMillis()) ? sz.Type_z.V : sz.Type_z.G, var1);
       }
    }
 
-   private int S() {
+   private int S$asint() {
       return Math.clamp(mc.field_1690.method_38521(), 2, 12);
    }
 
    private void a(long var1) {
       if (mc.field_1687.method_27983() != class_1937.field_25179) {
          if (var1 - this.uG > 10000L) {
-            this.U("the /rtp sent you out of the overworld");
+            this.U$asvoid("the /rtp sent you out of the overworld");
          }
       } else {
          int var3 = !mc.field_1724.method_24828() && !mc.field_1724.method_5799() ? 0 : 1;
-         int var4 = this.S();
+         int var4 = this.S$asint();
          int var5 = 0;
          int var6 = 0;
          int var7 = mc.field_1724.method_31477() >> 4;
@@ -1091,13 +1091,13 @@ public final class sz extends s4 implements tc, fk.h {
          double var11 = var6 == 0 ? 0.0 : (double)var5 / var6;
          if (var3 != 0 && var1 - this.uG >= 1000L && var11 >= 0.9 || var1 - this.uG > 8000L) {
             q8.v(this.getName(), "Landed; {}% of {} chunks loaded", Math.round(var11 * 100.0), var6);
-            this.V(sz.z.t, "landed");
+            this.V(sz.Type_z.t, "landed");
          }
       }
    }
 
    private int X(Map<Long, Integer> var1) {
-      int var2 = this.S();
+      int var2 = this.S$asint();
       int var3 = 0;
       int var4 = mc.field_1724.method_31477() >> 4;
       int var5 = mc.field_1724.method_31479() >> 4;
@@ -1141,8 +1141,8 @@ public final class sz extends s4 implements tc, fk.h {
          this.KG++;
          this.Q("no anchors here");
       } else {
-         this.r(sz.w.g, this.K3.size() + (this.K3.size() == 1 ? " anchor" : " anchors") + " in sight of the chunks here");
-         this.V(sz.z.X, this.K3.size() + " anchors");
+         this.r(sz.Type_w.g, this.K3.size() + (this.K3.size() == 1 ? " anchor" : " anchors") + " in sight of the chunks here");
+         this.V(sz.Type_z.X, this.K3.size() + " anchors");
       }
    }
 
@@ -1217,7 +1217,7 @@ public final class sz extends s4 implements tc, fk.h {
          this.uD,
          (int)Math.sqrt(mc.field_1724.method_5707(class_243.method_24953(this.L)))
       );
-      this.V(sz.z.q, "target " + this.L.method_23854());
+      this.V(sz.Type_z.q, "target " + this.L.method_23854());
    }
 
    private void e(String var1) {
@@ -1226,20 +1226,20 @@ public final class sz extends s4 implements tc, fk.h {
          q8.G(this.getName(), "Gave up on the anchor at {}: {}", this.L.method_23854(), var1);
       }
 
-      this.c();
+      this.c$asvoid();
       this.t();
-      this.V(sz.z.X, var1);
+      this.V(sz.Type_z.X, var1);
    }
 
    private void L(long var1) {
       if (this.L == null) {
-         this.V(sz.z.X, "no target");
+         this.V(sz.Type_z.X, "no target");
       } else if (!mc.field_1687.method_8320(this.L).method_27852(class_2246.field_23152)) {
          this.K3.remove(g8.M(this.L.method_10263(), this.L.method_10264(), this.L.method_10260()));
          q8.v(this.getName(), "The anchor at {} is gone", this.L.method_23854());
          this.t();
-         this.V(sz.z.X, "anchor gone");
-      } else if (!this.Q()) {
+         this.V(sz.Type_z.X, "anchor gone");
+      } else if (!this.Q$asboolean()) {
          this.A();
       } else if (this.V < 3 && this.uP.R() - this.KC <= 40 && var1 - this.uK <= 120000L) {
          double var3 = Math.hypot(this.L.method_10263() + 0.5 - mc.field_1724.method_23317(), this.L.method_10260() + 0.5 - mc.field_1724.method_23321());
@@ -1250,16 +1250,16 @@ public final class sz extends s4 implements tc, fk.h {
             this.uP.i();
          }
 
-         if (this.U == sz.h.Z && (!this.a || !this.Kh.getValue()) || !this.B()) {
+         if (this.U == sz.Type_h.Z && (!this.a || !this.Kh.getValue()) || !this.B()) {
             if (this.uP.G() && (!this.a || this.uC - this.w <= 100) && (!this.uP.W() || this.uP.M().size() > 4 || this.uC - this.w <= 10)
-               || this.e()
+               || this.e$asboolean()
                || this.uP.G()) {
-               e3.l var5 = this.uP.d(this.c(), this::G, true);
+               e3.Type_l var5 = this.uP.d(this.c$asdouble(), this::G, true);
                this.E();
                switch (var5) {
                   case L:
                      this.uP.i();
-                     if (!this.a && this.uw.contains(this.M())) {
+                     if (!this.a && this.uw.contains(this.M$aslong())) {
                         this.t(var1);
                      }
                      break;
@@ -1275,10 +1275,10 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean e() {
+   private boolean e$asboolean() {
       this.w = this.uC;
       cm var1 = this.P(this.L);
-      class_2338 var2 = this.Z();
+      class_2338 var2 = this.Z$asclass_2338();
       g8.t var3;
       if (this.a) {
          g8.l var4 = g8.l.around(
@@ -1304,7 +1304,7 @@ public final class sz extends s4 implements tc, fk.h {
 
          this.uw.clear();
 
-         for (ig.z var7 : var10.usable(this.D.getValue())) {
+         for (ig.Type_z var7 : var10.usable(this.D.getValue())) {
             long var8 = g8.M(var7.x(), var7.y(), var7.z());
             if (!this.u9.contains(var8)) {
                this.uw.add(var8);
@@ -1316,7 +1316,7 @@ public final class sz extends s4 implements tc, fk.h {
             return false;
          }
 
-         if (this.uw.contains(this.M())) {
+         if (this.uw.contains(this.M$aslong())) {
             this.t(System.currentTimeMillis());
             return false;
          }
@@ -1364,7 +1364,7 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private class_2338 Z() {
+   private class_2338 Z$asclass_2338() {
       return class_2338.method_49637(mc.field_1724.method_23317(), mc.field_1724.method_23318() + 0.2, mc.field_1724.method_23321());
    }
 
@@ -1384,13 +1384,13 @@ public final class sz extends s4 implements tc, fk.h {
       );
    }
 
-   private long M() {
-      class_2338 var1 = this.Z();
+   private long M$aslong() {
+      class_2338 var1 = this.Z$asclass_2338();
       return g8.M(var1.method_10263(), var1.method_10264(), var1.method_10260());
    }
 
    private cm P(class_2338 var1) {
-      cm var2 = new cm(this::G, this.i());
+      cm var2 = new cm(this::G, this.i$asboolean());
       if (var1 != null) {
          var2.D(var1);
       }
@@ -1432,12 +1432,12 @@ public final class sz extends s4 implements tc, fk.h {
       this.uz = false;
       this.ui = this.e(class_1802.field_23141);
       this.uJ = var1;
-      this.V(sz.z.o, "at a standing spot");
+      this.V(sz.Type_z.o, "at a standing spot");
    }
 
    private void P(long var1) {
       if (this.L == null) {
-         this.V(sz.z.X, "no target");
+         this.V(sz.Type_z.X, "no target");
       } else {
          class_2680 var3 = mc.field_1687.method_8320(this.L);
          if (!var3.method_27852(class_2246.field_23152)) {
@@ -1450,37 +1450,37 @@ public final class sz extends s4 implements tc, fk.h {
             if (++this.p >= 3) {
                this.uU = this.uC;
                this.K3.remove(g8.M(this.L.method_10263(), this.L.method_10264(), this.L.method_10260()));
-               this.V(sz.z.n, "anchor broken");
+               this.V(sz.Type_z.n, "anchor broken");
             }
          } else {
             if (this.uz) {
                this.uz = false;
                if (++this.Kt >= 2) {
                   q8.G(this.getName(), "The anchor at {} came back twice", this.L.method_23854());
-                  this.V(sz.z.u, "anchor came back twice");
+                  this.V(sz.Type_z.u, "anchor came back twice");
                   return;
                }
             }
 
-            if (!this.Q()) {
+            if (!this.Q$asboolean()) {
                this.A();
             } else if (++this.X > 900) {
                this.e("took too long to mine");
             } else {
-               double var4 = this.c();
+               double var4 = this.c$asdouble();
                if (mc.field_1724.method_33571().method_1022(class_243.method_24953(this.L)) > var4 + 0.2) {
-                  this.V(sz.z.q, "out of reach");
-               } else if (this.i() && this.L(this.L)) {
+                  this.V(sz.Type_z.q, "out of reach");
+               } else if (this.i$asboolean() && this.L(this.L)) {
                   this.e("water or lava next to it and your pickaxe may cut 3x3");
                } else {
                   class_2338 var6 = this.L;
                   this.k();
-                  boolean var7 = bv.q(this, var6, var4, true, 12.0F, this::T, () -> !this.j());
+                  boolean var7 = bv.q(this, var6, var4, true, 12.0F, this::T, () -> !this.j$asboolean());
                   if (var7) {
                      this.u8 = 0;
                   } else {
                      if (++this.u8 > 20) {
-                        this.u9.add(this.M());
+                        this.u9.add(this.M$aslong());
                         this.u8 = 0;
                         if (this.u9.size() >= 3) {
                            this.e("no clear view");
@@ -1494,7 +1494,7 @@ public final class sz extends s4 implements tc, fk.h {
                            mc.field_1724.method_24515().method_23854()
                         );
                         this.uP.i();
-                        this.V(sz.z.q, "lost sight");
+                        this.V(sz.Type_z.q, "lost sight");
                      }
                   }
                }
@@ -1503,15 +1503,15 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private void i() {
+   private void i$asvoid() {
       this.T();
       int var1 = this.e(class_1802.field_23141);
       if (var1 > this.ui) {
          int var4 = var1 - this.ui;
          this.ux += var4;
          q8.G(this.getName(), "Picked up {} anchor{} ({} total){}", var4, var4 == 1 ? "" : "s", this.ux, this.uD > 0 ? ", it had " + this.uD + " charges" : "");
-         this.r(sz.w.q, "+" + var4 + " anchor" + (var4 == 1 ? "" : "s") + " (" + this.ux + " total)");
-         this.c();
+         this.r(sz.Type_w.q, "+" + var4 + " anchor" + (var4 == 1 ? "" : "s") + " (" + this.ux + " total)");
+         this.c$asvoid();
          this.t();
          if (this.q.getValue() && !this.H && System.currentTimeMillis() >= this.uM) {
             this.X();
@@ -1520,16 +1520,16 @@ public final class sz extends s4 implements tc, fk.h {
             if (var5 > 0 && this.ux >= var5) {
                this.h("collected " + this.ux + " anchors");
             } else {
-               this.V(sz.z.X, "picked up");
+               this.V(sz.Type_z.X, "picked up");
             }
          }
       } else {
          int var2 = this.uC - this.uU;
          if (var2 > 200) {
             q8.G(this.getName(), "Lost the drop of the anchor at {}", this.L == null ? "?" : this.L.method_23854());
-            this.c();
+            this.c$asvoid();
             this.t();
-            this.V(sz.z.X, "drop lost");
+            this.V(sz.Type_z.X, "drop lost");
          } else if (var2 >= 10) {
             class_1542 var3 = this.U(class_1802.field_23141, 8.0);
             if (var3 != null) {
@@ -1541,10 +1541,10 @@ public final class sz extends s4 implements tc, fk.h {
 
    private void h(String var1) {
       q8.G(this.getName(), "Done: {}", var1);
-      this.r(sz.w.q, "Done, " + var1 + ".");
+      this.r(sz.Type_w.q, "Done, " + var1 + ".");
       this.ul = "Done: " + var1;
       this.m(this.ul);
-      this.uN = sz.z.L;
+      this.uN = sz.Type_z.L;
       this.disable();
    }
 
@@ -1556,7 +1556,7 @@ public final class sz extends s4 implements tc, fk.h {
 
    private void P(class_1542 var1) {
       class_2338 var2 = class_2338.method_49638(var1.method_73189());
-      class_2338 var3 = this.Z();
+      class_2338 var3 = this.Z$asclass_2338();
       if (!(Math.hypot(var1.method_23317() - mc.field_1724.method_23317(), var1.method_23321() - mc.field_1724.method_23321()) < 0.6)) {
          if (!this.uP.G() || this.uC - this.w > 20) {
             this.w = this.uC;
@@ -1580,9 +1580,9 @@ public final class sz extends s4 implements tc, fk.h {
             this.uP.X(var5.steps());
          }
 
-         e3.l var6 = this.uP.d(this.c(), this::G, false);
+         e3.Type_l var6 = this.uP.d(this.c$asdouble(), this::G, false);
          this.E();
-         if (var6 == e3.l.L || var6 == e3.l.s) {
+         if (var6 == e3.Type_l.L || var6 == e3.Type_l.s) {
             this.uP.i();
             this.F(var1.method_73189());
          }
@@ -1606,9 +1606,9 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private void A() {
-      this.c();
+      this.c$asvoid();
       if (this.A.getValue() && this.y() && this.e(class_1802.field_23141) > 0) {
-         this.uv = this.L != null ? sz.z.q : sz.z.X;
+         this.uv = this.L != null ? sz.Type_z.q : sz.Type_z.X;
          this.h = 0;
          this.v = this.uC;
          this.up = 0;
@@ -1619,13 +1619,13 @@ public final class sz extends s4 implements tc, fk.h {
 
          this.u0 = this.e(class_1802.field_23141);
          q8.G(this.getName(), "Inventory full with {} anchors; stashing them in the ender chest", this.u0);
-         this.V(sz.z.s, "inventory full");
+         this.V(sz.Type_z.s, "inventory full");
       } else {
-         this.U(this.e(class_1802.field_23141) > 0 ? "your inventory is full" : "your inventory is full of other things; make room for anchors");
+         this.U$asvoid(this.e(class_1802.field_23141) > 0 ? "your inventory is full" : "your inventory is full of other things; make room for anchors");
       }
    }
 
-   private void m() {
+   private void m$asvoid() {
       if (this.uH != null && this.h <= 1) {
          this.p(this.uH);
       } else if (this.uC - this.v > 300) {
@@ -1633,19 +1633,19 @@ public final class sz extends s4 implements tc, fk.h {
       } else if (mc.field_1724.method_24828()) {
          switch (this.h) {
             case 0:
-               this.O();
+               this.O$asvoid();
                break;
             case 1:
-               this.S();
+               this.S$asvoid();
                break;
             case 2:
-               this.L();
+               this.L$asvoid();
                break;
             case 3:
                this.D();
                break;
             case 4:
-               this.l();
+               this.l$asvoid();
                break;
             case 5:
                this.f();
@@ -1661,12 +1661,12 @@ public final class sz extends s4 implements tc, fk.h {
       this.v = this.uC;
    }
 
-   private void O() {
+   private void O$asvoid() {
       if (this.l != null && mc.field_1687.method_8320(this.l).method_27852(class_2246.field_10443)) {
          this.W(1);
       } else {
          if (this.l == null) {
-            class_2338 var1 = this.Z();
+            class_2338 var1 = this.Z$asclass_2338();
             int[] var2 = ig.v(this.P(this.L), var1.method_10263(), var1.method_10264(), var1.method_10260());
             if (var2 == null) {
                this.p("no room to place the ender chest");
@@ -1687,7 +1687,7 @@ public final class sz extends s4 implements tc, fk.h {
                this,
                var5,
                class_1802.field_8466,
-               this.c(),
+               this.c$asdouble(),
                true,
                true,
                () -> fk.v(var5),
@@ -1704,7 +1704,7 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private void S() {
+   private void S$asvoid() {
       if (mc.field_1724.field_7512 instanceof class_1707) {
          this.W(2);
       } else if (!mc.field_1687.method_8320(this.l).method_27852(class_2246.field_10443)) {
@@ -1721,7 +1721,7 @@ public final class sz extends s4 implements tc, fk.h {
                this,
                this.l,
                var1.method_7909(),
-               this.c(),
+               this.c$asdouble(),
                true,
                false,
                () -> cm.j() == null,
@@ -1731,7 +1731,7 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private void L() {
+   private void L$asvoid() {
       if (!(mc.field_1724.field_7512 instanceof class_1707 var1)) {
          this.W(1);
       } else if (!(mc.field_1724.method_18798().method_37268() > 1.0E-4)) {
@@ -1776,17 +1776,17 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private void l() {
+   private void l$asvoid() {
       if (!mc.field_1687.method_8320(this.l).method_27852(class_2246.field_10443)) {
          this.uU = this.uC;
          this.W(5);
       } else if (!this.b(new class_1799(class_1802.field_8466))) {
          this.p("no room to pick the ender chest back up");
-      } else if (this.i() < 0) {
+      } else if (this.i$asint() < 0) {
          this.p("no Silk Touch pickaxe in the hotbar");
       } else {
          class_2338 var1 = this.l;
-         if (!bv.q(this, var1, this.c(), true, 12.0F, var1x -> this.i(), () -> true) && this.uC - this.v > 60) {
+         if (!bv.q(this, var1, this.c$asdouble(), true, 12.0F, var1x -> this.i$asint(), () -> true) && this.uC - this.v > 60) {
             this.p("cannot reach the ender chest to take it back");
          }
       }
@@ -1797,9 +1797,9 @@ public final class sz extends s4 implements tc, fk.h {
          bv.i(this);
          int var2 = Math.max(0, this.u0 - this.e(class_1802.field_23141));
          if (this.uH != null && var2 == 0) {
-            this.U("your inventory is full and " + this.uH);
+            this.U$asvoid("your inventory is full and " + this.uH);
          } else {
-            this.r(sz.w.q, var2 + " anchors stored in your ender chest");
+            this.r(sz.Type_w.q, var2 + " anchors stored in your ender chest");
             this.l = null;
             this.V(this.uv, "stashed");
          }
@@ -1816,13 +1816,13 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private void p(String var1) {
-      this.c();
+      this.c$asvoid();
       if (mc.field_1724.field_7512 instanceof class_1707) {
          mc.field_1724.method_7346();
       }
 
       q8.G(this.getName(), "Ender chest stash failed: {}", var1);
-      this.U("your inventory is full (" + var1 + ")");
+      this.U$asvoid("your inventory is full (" + var1 + ")");
    }
 
    private boolean H(int var1) {
@@ -1849,7 +1849,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.r = -1;
       this.uA = this.e(class_1802.field_23141);
       q8.G(this.getName(), "Selling {} anchors with /sell", this.uA);
-      this.V(sz.z.Q, "selling");
+      this.V(sz.Type_z.Q, "selling");
    }
 
    private void v(int var1) {
@@ -1868,7 +1868,7 @@ public final class sz extends s4 implements tc, fk.h {
                }
 
                if (this.e(class_1802.field_23141) == 0) {
-                  this.b();
+                  this.b$asvoid();
                   return;
                }
 
@@ -1876,7 +1876,7 @@ public final class sz extends s4 implements tc, fk.h {
                this.v(1);
                break;
             case 1:
-               class_1707 var12 = this.l();
+               class_1707 var12 = this.l$asclass_1707();
                if (var12 == null) {
                   return;
                }
@@ -1924,7 +1924,7 @@ public final class sz extends s4 implements tc, fk.h {
                this.v(2);
                break;
             case 2:
-               class_1707 var11 = this.l();
+               class_1707 var11 = this.l$asclass_1707();
                if (var11 == null) {
                   this.R("the Sell menu closed");
                   return;
@@ -1955,7 +1955,7 @@ public final class sz extends s4 implements tc, fk.h {
                this.v(3);
                break;
             case 3:
-               class_1707 var10 = this.l();
+               class_1707 var10 = this.l$asclass_1707();
                if (var10 == null) {
                   this.R("the Sell menu closed before selling");
                   return;
@@ -1970,7 +1970,7 @@ public final class sz extends s4 implements tc, fk.h {
                this.v(4);
                break;
             default:
-               class_1707 var1 = this.l();
+               class_1707 var1 = this.l$asclass_1707();
                if (var1 != null && this.j(var1) > 0) {
                   if (this.uC - this.ur > 100) {
                      this.R("the server did not take the anchors");
@@ -1983,7 +1983,7 @@ public final class sz extends s4 implements tc, fk.h {
                   mc.field_1724.method_7346();
                }
 
-               this.b();
+               this.b$asvoid();
          }
       }
    }
@@ -2002,7 +2002,7 @@ public final class sz extends s4 implements tc, fk.h {
       return var2;
    }
 
-   private class_1707 l() {
+   private class_1707 l$asclass_1707() {
       return cm.j() instanceof class_476 var1
             && mc.field_1724.field_7512 instanceof class_1707 var2
             && var1.method_17577() == var2
@@ -2011,19 +2011,19 @@ public final class sz extends s4 implements tc, fk.h {
          : null;
    }
 
-   private void b() {
+   private void b$asvoid() {
       int var1 = Math.max(0, this.uA - this.e(class_1802.field_23141));
       this.uh += var1;
       q8.G(this.getName(), "Sold {} anchors ({} this run)", var1, this.uh);
       if (var1 > 0) {
-         this.r(sz.w.q, "Sold " + var1 + " anchor" + (var1 == 1 ? "" : "s") + " (" + this.uh + " this run)");
+         this.r(sz.Type_w.q, "Sold " + var1 + " anchor" + (var1 == 1 ? "" : "s") + " (" + this.uh + " this run)");
       }
 
       int var2 = this.uZ.getValue().intValue();
       if (var2 > 0 && this.ux >= var2) {
          this.h("collected " + this.ux + " anchors");
       } else {
-         this.V(sz.z.X, "sold");
+         this.V(sz.Type_z.X, "sold");
       }
    }
 
@@ -2034,12 +2034,12 @@ public final class sz extends s4 implements tc, fk.h {
 
       this.uM = System.currentTimeMillis() + 300000L;
       q8.G(this.getName(), "Selling stopped: {}; trying again in five minutes", var1);
-      this.r(sz.w.t, "Could not sell anchors: " + var1);
+      this.r(sz.Type_w.t, "Could not sell anchors: " + var1);
       int var2 = this.uZ.getValue().intValue();
       if (var2 > 0 && this.ux >= var2) {
          this.h("collected " + this.ux + " anchors");
       } else {
-         this.V(sz.z.X, "sell failed");
+         this.V(sz.Type_z.X, "sell failed");
       }
    }
 
@@ -2047,8 +2047,8 @@ public final class sz extends s4 implements tc, fk.h {
       class_746 var1 = mc.field_1724;
       switch (this.U) {
          case y:
-            if (this.uC - this.W > 40 || !this.M()) {
-               this.U = sz.h.Z;
+            if (this.uC - this.W > 40 || !this.M$asboolean()) {
+               this.U = sz.Type_h.Z;
                this.Z = this.uC + 60;
                return false;
             } else if (!cr.a(this)) {
@@ -2067,28 +2067,28 @@ public final class sz extends s4 implements tc, fk.h {
             int var2 = var1.method_73189().method_1022(this.uu) > 4.0 && var1.method_24828() ? 1 : 0;
             if (var2 != 0 || this.uC - this.W > 100) {
                q8.G(this.getName(), var2 != 0 ? "Pearl landed at {}" : "Pearl throw from {} did not arrive", var1.method_24515().method_23854());
-               this.U = sz.h.Z;
+               this.U = sz.Type_h.Z;
                this.Z = this.uC + 20;
                this.uP.i();
             }
 
             return true;
          default:
-            if (this.uC < this.Z || !this.M() || !var1.method_24828()) {
+            if (this.uC < this.Z || !this.M$asboolean() || !var1.method_24828()) {
                return false;
             } else if (!this.V()) {
                this.Z = this.uC + 100;
                return false;
             } else {
-               this.c();
-               this.U = sz.h.y;
+               this.c$asvoid();
+               this.U = sz.Type_h.y;
                this.W = this.uC;
                return true;
             }
       }
    }
 
-   private boolean M() {
+   private boolean M$asboolean() {
       class_746 var1 = mc.field_1724;
       int var2 = tn.h(var0 -> var0.method_31574(class_1802.field_8634));
       return var2 >= 0
@@ -2102,7 +2102,7 @@ public final class sz extends s4 implements tc, fk.h {
       ig.b var2 = ig.v(var1, this.L.method_10263(), this.L.method_10264(), this.L.method_10260(), this.u());
       ArrayList var3 = new ArrayList();
 
-      for (ig.z var5 : var2.exposed()) {
+      for (ig.Type_z var5 : var2.exposed()) {
          if (var3.size() >= 3) {
             break;
          }
@@ -2168,7 +2168,7 @@ public final class sz extends s4 implements tc, fk.h {
             try {
                if (mc.field_1761.method_2919(var1, class_1268.field_5808).method_23665()) {
                   w6.H(var1, class_1268.field_5808);
-                  this.U = sz.h.H;
+                  this.U = sz.Type_h.H;
                   this.W = this.uC;
                }
             } finally {
@@ -2177,7 +2177,7 @@ public final class sz extends s4 implements tc, fk.h {
                }
             }
          }
-      }, () -> mc.field_1724 == var1 && this.isRuntimeActive() && this.U == sz.h.y);
+      }, () -> mc.field_1724 == var1 && this.isRuntimeActive() && this.U == sz.Type_h.y);
    }
 
    private void q() {
@@ -2208,7 +2208,7 @@ public final class sz extends s4 implements tc, fk.h {
          if (!this.u5) {
             this.u5 = true;
             q8.G(this.getName(), "{} is {} blocks away; leaving by the next /rtp", var4, (int)this.u4);
-            this.r(sz.w.t, "Player " + var4 + " is " + (int)Math.round(this.u4) + " blocks away, leaving");
+            this.r(sz.Type_w.t, "Player " + var4 + " is " + (int)Math.round(this.u4) + " blocks away, leaving");
          }
       }
    }
@@ -2233,23 +2233,23 @@ public final class sz extends s4 implements tc, fk.h {
          mc.field_1724.method_7346();
       }
 
-      if (this.uN != sz.z.w && this.uN != sz.z.M && this.uN != sz.z.j) {
-         this.V(sz.z.w, "player " + this.uY);
+      if (this.uN != sz.Type_z.w && this.uN != sz.Type_z.M && this.uN != sz.Type_z.j) {
+         this.V(sz.Type_z.w, "player " + this.uY);
       }
 
       if (this.Kp.B(var1)) {
          this.e.D(this.uI);
          if (this.Kp.r(var1)) {
-            this.U("/rtp did not answer 5 times in a row");
+            this.U$asvoid("/rtp did not answer 5 times in a row");
             return;
          }
       }
 
       double var3 = this.M.isEmpty() ? 64.0 : this.u4;
-      ys.k var5 = ys.S(true, this.Kp.D(var1), this.Kp.c(), this.uF, var3, this.Kp.n(var1), this.ut.getValue(), this.ua < 0L ? -1L : var1 - this.ua);
+      ys.k var5 = ys.S(true, this.Kp.D$asboolean(var1), this.Kp.c(), this.uF, var3, this.Kp.n(var1), this.ut.getValue(), this.ua < 0L ? -1L : var1 - this.ua);
       switch (var5) {
          case P:
-            this.O(var1);
+            this.O$asvoid(var1);
             break;
          case y:
             this.y("a player came within " + (int)Math.round(var3) + " blocks during the /rtp cooldown");
@@ -2258,13 +2258,13 @@ public final class sz extends s4 implements tc, fk.h {
             this.m("Player nearby, standing still for the teleport");
             break;
          case I:
-            this.Q();
-            this.m("Player nearby, running (/rtp " + (this.Kp.c() ? "pending" : "in " + O(this.Kp.n(var1))) + ")");
+            this.Q$asvoid();
+            this.m("Player nearby, running (/rtp " + (this.Kp.c() ? "pending" : "in " + O$asString(this.Kp.n(var1))) + ")");
          case A:
       }
    }
 
-   private void Q() {
+   private void Q$asvoid() {
       this.R(24.0, 40);
    }
 
@@ -2277,7 +2277,7 @@ public final class sz extends s4 implements tc, fk.h {
             }
 
             this.o = ys.q(mc.field_1724.method_23317(), mc.field_1724.method_23321(), this.M, var1);
-            class_2338 var4 = this.Z();
+            class_2338 var4 = this.Z$asclass_2338();
             g8.l var5 = g8.l.around(
                var4.method_10263(),
                var4.method_10264(),
@@ -2303,9 +2303,9 @@ public final class sz extends s4 implements tc, fk.h {
             }
          }
 
-         e3.l var7 = this.uP.d(this.c(), this::G, true);
+         e3.Type_l var7 = this.uP.d(this.c$asdouble(), this::G, true);
          this.E();
-         if (var7 == e3.l.L || var7 == e3.l.s) {
+         if (var7 == e3.Type_l.L || var7 == e3.Type_l.s) {
             this.uP.i();
          }
       }
@@ -2381,9 +2381,9 @@ public final class sz extends s4 implements tc, fk.h {
             var3.method_7346();
          }
 
-         if (!this.H && this.Kp.D(var1)) {
+         if (!this.H && this.Kp.D$asboolean(var1)) {
             int var16 = this.u7;
-            this.O(var1);
+            this.O$asvoid(var1);
             if (this.u7 > var16) {
                q8.G(this.getName(), "{} close; left by /rtp", var5 != 0 ? "Creeper" : "Hostile mob");
             }
@@ -2463,7 +2463,7 @@ public final class sz extends s4 implements tc, fk.h {
       double[] var1 = ys.q(mc.field_1724.method_23317(), mc.field_1724.method_23321(), this.M, 3.0);
       if (var1 != null) {
          cm var2 = this.P((class_2338)null);
-         class_2338 var3 = this.Z();
+         class_2338 var3 = this.Z$asclass_2338();
          int var4 = (int)Math.floor(var1[0]);
          int var5 = (int)Math.floor(var1[1]);
          byte var6 = 0;
@@ -2489,7 +2489,7 @@ public final class sz extends s4 implements tc, fk.h {
       q8.G(this.getName(), "Logging out: {}", var1);
       String var2 = "BlackList Anchor Hunter: " + var1 + ". " + this.ux + " anchors collected.";
       class_634 var3 = mc.method_1562();
-      this.U("logged out, " + var1);
+      this.U$asvoid("logged out, " + var1);
       if (var3 != null && !mc.method_1542()) {
          var3.method_48296().method_10747(class_2561.method_43470(var2));
       }
@@ -2521,7 +2521,7 @@ public final class sz extends s4 implements tc, fk.h {
       return var3;
    }
 
-   private boolean Q() {
+   private boolean Q$asboolean() {
       return this.b(new class_1799(class_1802.field_23141));
    }
 
@@ -2538,7 +2538,7 @@ public final class sz extends s4 implements tc, fk.h {
       return false;
    }
 
-   private int b() {
+   private int b$asint() {
       return this.isInGame() ? this.x(class_1802.field_8634) : 0;
    }
 
@@ -2556,7 +2556,7 @@ public final class sz extends s4 implements tc, fk.h {
    }
 
    private boolean y() {
-      return tn.h(var0 -> var0.method_31574(class_1802.field_8466)) >= 0 && this.i() >= 0;
+      return tn.h(var0 -> var0.method_31574(class_1802.field_8466)) >= 0 && this.i$asint() >= 0;
    }
 
    static boolean x(class_1799 var0) {
@@ -2569,7 +2569,7 @@ public final class sz extends s4 implements tc, fk.h {
       return false;
    }
 
-   private int i() {
+   private int i$asint() {
       if (!this.isInGame()) {
          return -1;
       }
@@ -2630,14 +2630,14 @@ public final class sz extends s4 implements tc, fk.h {
       return var3;
    }
 
-   private boolean i() {
+   private boolean i$asboolean() {
       int var1 = this.T(class_2246.field_23152.method_9564());
       return var1 >= 0 && mc.field_1724.method_31548().method_5438(var1).method_57826(class_9334.field_49631) && !Boolean.FALSE.equals(this.u);
    }
 
    private void k() {
-      if (this.u == null && this.ub.isEmpty() && this.i()) {
-         class_3965 var1 = bv.L(this.L, this.c());
+      if (this.u == null && this.ub.isEmpty() && this.i$asboolean()) {
+         class_3965 var1 = bv.L(this.L, this.c$asdouble());
          if (var1 != null) {
             class_2351 var2 = var1.method_17780().method_10166();
 
@@ -2687,7 +2687,7 @@ public final class sz extends s4 implements tc, fk.h {
       return false;
    }
 
-   private double c() {
+   private double c$asdouble() {
       return Math.min(4.5, mc.field_1724.method_55754());
    }
 
@@ -2696,8 +2696,8 @@ public final class sz extends s4 implements tc, fk.h {
       if (this.isEnabled()) {
          if (cr.a(this)) {
             float[] var3 = t9.X(mc.field_1724.method_33571(), var1);
-            class_2338 var4 = this.uP.y() != null ? this.uP.y() : (this.uN == sz.z.o ? this.L : null);
-            int var5 = var4 != null && bv.L(var4, this.c()) != null ? 1 : 0;
+            class_2338 var4 = this.uP.y() != null ? this.uP.y() : (this.uN == sz.Type_z.o ? this.L : null);
+            int var5 = var4 != null && bv.L(var4, this.c$asdouble()) != null ? 1 : 0;
             float[] var6 = this.K.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], (boolean)var5);
             t9.O(this, t9.v.e, var6[0], var6[1], 1.0);
          }
@@ -2720,7 +2720,7 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   public static class_10185 e() {
+   public static class_10185 e$asclass_10185() {
       if (E != null && E.isEnabled()) {
          sz var0 = E;
          class_310 var1 = class_310.method_1551();
@@ -2755,15 +2755,15 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private void r(sz.w var1, String var2) {
+   private void r(sz.Type_w var1, String var2) {
       q8.v(this.getName(), "Notice {}: {}", var1, var2);
-      if (var1 != sz.w.g) {
+      if (var1 != sz.Type_w.g) {
          long var3 = System.currentTimeMillis();
-         if (var1 == sz.w.d || !var2.equals(this.B) || var3 - this.KU >= 30000L) {
+         if (var1 == sz.Type_w.d || !var2.equals(this.B) || var3 - this.KU >= 30000L) {
             this.B = var2;
             this.KU = var3;
             String var5 = this.uR.getValue();
-            if (!var5.equals("Off") || var1 == sz.w.d) {
+            if (!var5.equals("Off") || var1 == sz.Type_w.d) {
                if (!var5.equals("Chat") && !var5.equals("Off")) {
                   wt.s var6 = switch (var1) {
                      case q -> wt.s.C;
@@ -2771,7 +2771,7 @@ public final class sz extends s4 implements tc, fk.h {
                      default -> wt.s.R;
                   };
                   wt.T().k("Anchor Hunter", var2, var6, 5000L);
-                  if (var1 == sz.w.d) {
+                  if (var1 == sz.Type_w.d) {
                      this.r(var2.substring(0, 1).toLowerCase(Locale.ROOT) + var2.substring(1));
                   }
                } else {
@@ -2782,7 +2782,7 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   private static String U(String var0) {
+   private static String U$asString(String var0) {
       return var0.isEmpty() ? var0 : var0.substring(0, 1).toUpperCase(Locale.ROOT) + var0.substring(1);
    }
 
@@ -2790,11 +2790,11 @@ public final class sz extends s4 implements tc, fk.h {
       return var0 + " " + var1 + (var0 == 1 ? "" : "s");
    }
 
-   static String O(long var0) {
+   static String O$asString(long var0) {
       return (var0 + 999L) / 1000L + "s";
    }
 
-   private void v() {
+   private void v$asvoid() {
       if (this.isInGame()) {
          try {
             int var1 = ez.V(0.25);
@@ -2829,7 +2829,7 @@ public final class sz extends s4 implements tc, fk.h {
                }
             }
 
-            if (this.U == sz.h.y && this.k != null) {
+            if (this.U == sz.Type_h.y && this.k != null) {
                class_12180.method_75541(
                      new class_238(
                         this.k.field_1352 - 0.5,
@@ -2858,7 +2858,7 @@ public final class sz extends s4 implements tc, fk.h {
          String var6 = this.u5
             ? "Player " + this.uY + " nearby"
             : B(this.ux, "anchor") + (var1 - this.u_ > 60000L ? ", " + Math.round(this.ux / var3) + "/h" : "");
-         String var7 = this.H ? "Singleplayer" : (this.Kp.c() ? "/rtp waiting" : (this.Kp.D(var1) ? "/rtp ready" : "/rtp in " + O(this.Kp.n(var1))));
+         String var7 = this.H ? "Singleplayer" : (this.Kp.c() ? "/rtp waiting" : (this.Kp.D$asboolean(var1) ? "/rtp ready" : "/rtp in " + O$asString(this.Kp.n(var1))));
          String var8 = this.getStatus();
          return new tc.g(
             var6,
@@ -2873,15 +2873,15 @@ public final class sz extends s4 implements tc, fk.h {
       }
    }
 
-   public sz.z O() {
+   public sz.Type_z O$assz_z() {
       return this.uN;
    }
 
-   public boolean L() {
+   public boolean L$asboolean() {
       return this.um;
    }
 
-   public int L() {
+   public int L$asint() {
       return this.ux;
    }
 
@@ -2889,7 +2889,7 @@ public final class sz extends s4 implements tc, fk.h {
       return this.L;
    }
 
-   public int v() {
+   public int v$asint() {
       return this.uP.R();
    }
 
@@ -2897,20 +2897,20 @@ public final class sz extends s4 implements tc, fk.h {
       return this.uP.F();
    }
 
-   private enum h {
+   private enum Type_h {
       Z,
       y,
       H;
    }
 
-   enum w {
+   enum Type_w {
       g,
       q,
       t,
       d;
    }
 
-   public enum z {
+   public enum Type_z {
       H("Getting ready"),
       V("Sending /rtp"),
       M("Waiting for the teleport"),
@@ -2931,7 +2931,7 @@ public final class sz extends s4 implements tc, fk.h {
 
       final String m;
 
-      z(String var3) {
+      Type_z(String var3) {
          this.m = var3;
       }
    }

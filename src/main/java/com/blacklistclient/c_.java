@@ -24,7 +24,7 @@ public final class c_ {
    public static void b(c_.d var0) {
       if (var0 != null) {
          class_310 var1 = class_310.method_1551();
-         if (var1 != null && var1.field_1705 != null && (tm.K(var1.field_1755) || var1.field_1755 instanceof class_408 || WorldMenuModule.O())) {
+         if (var1 != null && var1.field_1705 != null && (tm.K(var1.field_1755) || var1.field_1755 instanceof class_408 || WorldMenuModule.O$asboolean())) {
             if (var0 == c_.d.E) {
                long var2 = System.nanoTime();
                if (var2 - u < 40000000L) {

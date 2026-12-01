@@ -305,7 +305,7 @@ public final class zu extends z8 {
          || var0.method_27852(class_2246.field_10471);
    }
 
-   private void T(class_2338 var1, class_2680 var2, y9.b var3) {
+   private void T(class_2338 var1, class_2680 var2, y9.Type_b var3) {
       if (this.R(var1)) {
          if (!this.f.B(this.I)) {
             this.f.X(var3, 1L);
@@ -340,20 +340,20 @@ public final class zu extends z8 {
 
          for (long var6 : this.f.U(var4.method_8324())) {
             class_2338 var8 = class_2338.method_10092(var6);
-            this.T(var8, var2.method_8320(var8), y9.b.u);
+            this.T(var8, var2.method_8320(var8), y9.Type_b.u);
          }
 
          int var10 = 0;
 
          for (class_2586 var7 : var2.method_12214().values()) {
             if (var10 == 256) {
-               this.f.X(y9.b.u, var2.method_12214().size() - var10);
+               this.f.X(y9.Type_b.u, var2.method_12214().size() - var10);
                break;
             }
 
             var10++;
             if (!var7.method_11015()) {
-               this.T(var7.method_11016(), var7.method_11010(), y9.b.u);
+               this.T(var7.method_11016(), var7.method_11010(), y9.Type_b.u);
             }
          }
       } catch (RuntimeException var9) {
@@ -374,7 +374,7 @@ public final class zu extends z8 {
                   return;
                }
 
-               var3.T(var1, var2, y9.b.E);
+               var3.T(var1, var2, y9.Type_b.E);
             } catch (RuntimeException var5) {
                var3.c(var5);
             }

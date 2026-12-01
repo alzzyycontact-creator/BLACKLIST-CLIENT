@@ -45,7 +45,7 @@ public final class at {
       class_310 var4 = class_310.method_1551();
       if (var4.field_1724 != null && var4.field_1687 != null) {
          J();
-         O = new at.j(var0, var1, var2, var3);
+         O = new at.Type_j(var0, var1, var2, var3);
          g(var4);
          var4.method_1507(null);
       } else {
@@ -105,12 +105,12 @@ public final class at {
             long var1 = System.nanoTime();
             if (var1 > v) {
                L("timed out");
-            } else if (O instanceof at.j && var0.field_1755 != null) {
+            } else if (O instanceof at.Type_j && var0.field_1755 != null) {
                L("cancelled");
             } else if (O instanceof at.r && !(var0.field_1755 instanceof class_465)) {
                L("cancelled");
             } else {
-               if (O instanceof at.j && var1 - x > 1500000000L) {
+               if (O instanceof at.Type_j && var1 - x > 1500000000L) {
                   x = var1;
                   G(var0, O.prompt());
                }
@@ -135,7 +135,7 @@ public final class at {
    private static void g() {
       class_310 var0 = class_310.method_1551();
       if (var0.field_1687 != null) {
-         if (O instanceof at.j var1 && var0.field_1765 instanceof class_3965 var2 && var2.method_17783() == class_240.field_1332) {
+         if (O instanceof at.Type_j var1 && var0.field_1765 instanceof class_3965 var2 && var2.method_17783() == class_240.field_1332) {
             boolean var6 = var1.valid().test(var0.field_1687.method_8320(var2.method_17777()));
             class_12180.method_75541(s(var2.method_17777()), class_12179.method_75536(var6 ? -13180806 : -2074034, 2.5F)).method_75533();
          }
@@ -151,7 +151,7 @@ public final class at {
    }
 
    public static boolean i(class_310 var0) {
-      if (!(O instanceof at.j var1 && var0.field_1687 != null)) {
+      if (!(O instanceof at.Type_j var1 && var0.field_1687 != null)) {
          return false;
       } else if (var0.field_1765 instanceof class_3965 var5 && var5.method_17783() == class_240.field_1332) {
          class_2338 var6 = var5.method_17777().method_10062();
@@ -219,11 +219,11 @@ public final class at {
       }
    }
 
-   private sealed interface h permits at.j, at.r {
-      String prompt();
+   private record Type_j(String prompt, Predicate<class_2680> valid, String invalid, Function<class_2338, String> apply) implements at.h {
    }
 
-   private record j(String prompt, Predicate<class_2680> valid, String invalid, Function<class_2338, String> apply) implements at.h {
+   private sealed interface h permits at.Type_j, at.r {
+      String prompt();
    }
 
    private record r(String prompt, Predicate<class_1799> valid, String invalid, Function<class_1799, String> apply) implements at.h {

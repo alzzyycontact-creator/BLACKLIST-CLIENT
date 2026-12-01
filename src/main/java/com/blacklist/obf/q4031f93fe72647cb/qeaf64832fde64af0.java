@@ -30,6 +30,6 @@ public class qeaf64832fde64af0 {
       allow = 2
    )
    private boolean T(class_11400 var1, class_5636 var2, class_1297 var3) {
-      return (!(var1 instanceof class_7286) || !RemovalsModule.o()) && var1.method_42593(var2, var3);
+      return (!(var1 instanceof class_7286) || !RemovalsModule.o$asboolean()) && var1.method_42593(var2, var3);
    }
 }

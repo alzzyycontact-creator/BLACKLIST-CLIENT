@@ -40,7 +40,7 @@ public final class HolesESPModule extends Module {
    private final Map<Long, q9.z> I = new HashMap<>();
    private final Set<Long> J = new HashSet<>();
    private Map<class_2338, Integer> t;
-   private List<HolesESPModule.t> Q = List.of();
+   private List<HolesESPModule.Type_t> Q = List.of();
    private class_638 s;
    private class_2818 j;
    private long M;
@@ -82,7 +82,7 @@ public final class HolesESPModule extends Module {
       });
    }
 
-   public List<lb<?>> i() {
+   public List<lb<?>> i$asList() {
       return List.of(this.m, this.r, this.S);
    }
 
@@ -134,13 +134,13 @@ public final class HolesESPModule extends Module {
       }
    }
 
-   private int i() {
+   private int i$asint() {
       return Math.clamp(((Integer)getMc().field_1690.method_42503().method_41753()).intValue(), 1, 32);
    }
 
    private boolean C(class_1923 var1) {
       class_1923 var2 = getMc().field_1724.method_31476();
-      int var3 = this.i();
+      int var3 = this.i$asint();
       return Math.abs((long)var1.field_9181 - var2.field_9181) <= var3 && Math.abs((long)var1.field_9180 - var2.field_9180) <= var3;
    }
 
@@ -330,7 +330,7 @@ public final class HolesESPModule extends Module {
          return (boolean)var3x;
       });
       class_1923 var8 = mc.field_1724.method_31476();
-      int var9 = this.i();
+      int var9 = this.i$asint();
       ArrayList var3 = new ArrayList();
 
       for (int var10 = var8.field_9181 - var9; var10 <= var8.field_9181 + var9; var10++) {
@@ -362,7 +362,7 @@ public final class HolesESPModule extends Module {
             .values()
             .stream()
             .flatMap(var0 -> var0.entrySet().stream())
-            .map(var0 -> new HolesESPModule.t(var0.getKey(), var0.getValue()))
+            .map(var0 -> new HolesESPModule.Type_t(var0.getKey(), var0.getValue()))
             .sorted(Comparator.comparingDouble(var1x -> var1x.pos().method_19770(var1)))
             .limit(this.B.getValue().longValue())
             .toList();
@@ -377,9 +377,9 @@ public final class HolesESPModule extends Module {
             int var1 = Math.clamp(this.m.getValue().intValue(), 0, 255);
             if (var1 != 0) {
                class_1923 var2 = mc.field_1724.method_31476();
-               int var3 = this.i();
+               int var3 = this.i$asint();
 
-               for (HolesESPModule.t var5 : this.Q) {
+               for (HolesESPModule.Type_t var5 : this.Q) {
                   if (Math.abs((long)(var5.pos().method_10263() >> 4) - var2.field_9181) <= var3
                      && Math.abs((long)(var5.pos().method_10260() >> 4) - var2.field_9180) <= var3) {
                      int var6 = var5.kind() == 0 ? this.r.getValue() : this.S.getValue();
@@ -396,6 +396,6 @@ public final class HolesESPModule extends Module {
       return this.T + " passages";
    }
 
-   private record t(class_2338 pos, int kind) {
+   private record Type_t(class_2338 pos, int kind) {
    }
 }

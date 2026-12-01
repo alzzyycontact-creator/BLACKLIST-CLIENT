@@ -148,7 +148,7 @@ public final class AutoDrainModule extends Module {
    }
 
    private boolean p() {
-      wp.z var1 = wp.o();
+      wp.z var1 = wp.o$aswp_z();
       return !cr.f() || mc.field_1755 != null || var1 != wp.z.D;
    }
 
@@ -192,7 +192,7 @@ public final class AutoDrainModule extends Module {
                   var10001 = Integer.compare(var10, var11);
                   if (!b(var10000, ((var10001 | -var10001) >>> 31 ^ 1) == 0)) {
                      this.k("Inventory full");
-                  } else if (!this.s()) {
+                  } else if (!this.s$asboolean()) {
                      this.k(this.V > 0 ? "Drained " + this.V : "No water in reach");
                   } else {
                      if (!this.x) {
@@ -206,7 +206,7 @@ public final class AutoDrainModule extends Module {
                      this.I = "Draining";
                      float[] var3 = t9.X(this.O.method_33571(), this.j);
                      t9.O(this, t9.v.w, var3[0], var3[1], 1.0);
-                     cr.y(this, this::s, this::N);
+                     cr.y(this, this::s$asvoid, this::N);
                   }
                }
             }
@@ -214,7 +214,7 @@ public final class AutoDrainModule extends Module {
       }
    }
 
-   private boolean s() {
+   private boolean s$asboolean() {
       double var1 = Math.min(this.U.getValue(), this.O.method_55754());
       class_243 var3 = this.O.method_33571();
       int var4 = (int)Math.ceil(var1);
@@ -307,7 +307,7 @@ public final class AutoDrainModule extends Module {
       }
    }
 
-   private void s() {
+   private void s$asvoid() {
       if (this.N()) {
          class_1268 var1 = this.K();
          if (var1 != null) {

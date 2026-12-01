@@ -52,13 +52,13 @@ public abstract class qd83e4308433096ef {
    private void e(class_2626 var1, CallbackInfo var2) {
       ju.b().H(var1.method_11309(), var1.method_11308());
       tw.s().d(var1.method_11309(), var1.method_11308());
-      hu.f().E(class_310.method_1551(), var1.method_11309(), var1.method_11308());
+      hu.f$ashu().E(class_310.method_1551(), var1.method_11309(), var1.method_11308());
    }
 
    @Inject(method = "method_11100", at = @At("TAIL"))
    private void q(class_2637 var1, CallbackInfo var2) {
       class_310 var3 = class_310.method_1551();
-      hu var4 = hu.f();
+      hu var4 = hu.f$ashu();
       var1.method_30621((var2x, var3x) -> {
          ju.b().H(var2x, var3x);
          tw.s().d(var2x, var3x);
@@ -82,7 +82,7 @@ public abstract class qd83e4308433096ef {
    private void E(class_2649 var1, CallbackInfo var2) {
       if (var1 != null) {
          q7.B().onInventorySynchronized(var1.comp_3837(), var1.comp_3839(), var1.comp_3840());
-         hu.f().S(var1.comp_3837());
+         hu.f$ashu().S(var1.comp_3837());
          il.z(var1.comp_3837());
          ju.b().k(var1.comp_3837(), var1.comp_3839(), var1.comp_3840());
          tw.s().s(var1.comp_3837(), var1.comp_3839(), var1.comp_3840());
@@ -123,10 +123,10 @@ public abstract class qd83e4308433096ef {
          boolean var3 = !(q7.B() instanceof qr) && q7.B().isSwapJuggling();
          q7.B().onServerSlot(var1.method_11452(), var1.method_11450(), var1.method_11449());
          il.g(var1.method_11452(), var1.method_11450());
-         hu var4 = hu.f();
+         hu var4 = hu.f$ashu();
          var4.V(var1.method_11452(), var1.method_11450());
-         yu var5 = yu.o();
-         if (var4.f() == hu.q.Y && var4.z() == var1.method_11452()) {
+         yu var5 = yu.o$asyu();
+         if (var4.f$ashu_q() == hu.Type_q.Y && var4.z() == var1.method_11452()) {
             int var6 = var1.method_11450();
             if (var6 >= 0 && var6 <= 44) {
                var5.r(var4.W(), var6, var1.method_11449());
@@ -164,7 +164,7 @@ public abstract class qd83e4308433096ef {
    private void p(class_2775 var1, CallbackInfo var2) {
       class_310 var3 = class_310.method_1551();
       if (var1 != null && var3 != null && var3.field_1724 != null) {
-         t3.c().n(var3, var1.method_11915(), var1.method_11912(), var1.method_11913());
+         t3.c$ast3().n(var3, var1.method_11915(), var1.method_11912(), var1.method_11913());
       }
    }
 
@@ -177,9 +177,9 @@ public abstract class qd83e4308433096ef {
             if (var4 == class_3417.field_14585 || var4 == class_3417.field_14770) {
                class_310 var5 = class_310.method_1551();
                if (var5 != null && var5.field_1687 != null) {
-                  yu var6 = yu.o();
+                  yu var6 = yu.o$asyu();
                   if (var6.C && !"off".equals(var6.B())) {
-                     class_2338 var7 = hu.f().F(hu.q.Y);
+                     class_2338 var7 = hu.f$ashu().F(hu.Type_q.Y);
                      if (var7 != null) {
                         double var8 = var1.method_11890() - (var7.method_10263() + 0.5);
                         double var10 = var1.method_11889() - (var7.method_10264() + 0.5);

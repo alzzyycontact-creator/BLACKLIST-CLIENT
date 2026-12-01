@@ -25,12 +25,12 @@ public final class ic {
    public boolean n = true;
    public int w = -2109441;
    public int q = -7873035;
-   public ic.u r = ic.u.T;
+   public ic.Type_u r = ic.Type_u.T;
    public ic.h m = ic.h.M;
    public ic.p a = ic.p.n;
-   public ic.z g = ic.z.H;
-   public ic.e F = ic.e.L;
-   public ic.s e = ic.s.z;
+   public ic.Type_z g = ic.Type_z.H;
+   public ic.Type_e F = ic.Type_e.L;
+   public ic.Type_s e = ic.Type_s.z;
 
    public double g() {
       return Math.min(this.Q, this.I);
@@ -48,10 +48,29 @@ public final class ic {
       return Math.max(this.D, this.v);
    }
 
-   public enum e {
+   public enum Type_e {
       L,
       i,
       v;
+   }
+
+   public enum Type_s {
+      u,
+      z,
+      J;
+   }
+
+   public enum Type_u {
+      T,
+      q;
+   }
+
+   public enum Type_z {
+      H,
+      u,
+      y,
+      h,
+      i;
    }
 
    public enum h {
@@ -64,24 +83,5 @@ public final class ic {
       n,
       M,
       v;
-   }
-
-   public enum s {
-      u,
-      z,
-      J;
-   }
-
-   public enum u {
-      T,
-      q;
-   }
-
-   public enum z {
-      H,
-      u,
-      y,
-      h,
-      i;
    }
 }

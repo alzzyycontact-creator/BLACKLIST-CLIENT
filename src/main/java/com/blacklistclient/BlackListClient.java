@@ -138,7 +138,7 @@ public class BlackListClient implements ClientModInitializer {
          var2.suspendForDisconnect();
       }
 
-      this.E.h();
+      this.E.h$asvoid();
    }
 
    public boolean z(int var1) {
@@ -228,7 +228,7 @@ public class BlackListClient implements ClientModInitializer {
 
       this.e.Z();
       AutoReconnectModule.A(var1);
-      AimAssistModule.t();
+      AimAssistModule.t$asvoid();
       WTapModule.K();
       k.c(var1);
       uf.i(var1);
@@ -297,7 +297,7 @@ public class BlackListClient implements ClientModInitializer {
             if (var18 != 0 && !var7 && var1.field_1755 == null) {
                for (Module var21 : var14) {
                   if (var21 instanceof FreecamModule var24 && var24.D()) {
-                     if (!var24.I()) {
+                     if (!var24.I$asboolean()) {
                         continue;
                      }
                   } else if (var21 instanceof FreelookModule var12 && var12.E()) {

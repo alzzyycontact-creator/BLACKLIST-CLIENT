@@ -49,7 +49,7 @@ public final class ClickPulseModule extends Module {
                      && (var3.field_1755 == null || var3.field_1755.getClass() == class_408.class)) {
                      int var4 = var3.method_22683().method_4486();
                      int var5 = var3.method_22683().method_4502();
-                     k.l var6 = k.m("crosshair");
+                     k.Type_l var6 = k.m("crosshair");
                      if (CustomCrosshairModule.y() && !var6.q()) {
                         var6.O(var4, var5);
                         var6.e(var1, var6.l(var4), var6.M(var5));
@@ -90,7 +90,7 @@ public final class ClickPulseModule extends Module {
          ClickPulseModule var1 = C;
          if (var1 != null && var0 <= 1 && !var1.b.G("On Hit")) {
             if ((!var1.b.G("Left") || var0 == 0) && (!var1.b.G("Right") || var0 == 1)) {
-               var1.K();
+               var1.K$asvoid();
             }
          }
       }
@@ -99,12 +99,12 @@ public final class ClickPulseModule extends Module {
    public void y(class_1297 var1) {
       if (this.isEnabled()) {
          if (var1 != null && this.b.G("On Hit")) {
-            this.K();
+            this.K$asvoid();
          }
       }
    }
 
-   private void K() {
+   private void K$asvoid() {
       if (this.isOperational() && getMc().field_1724 != null && getMc().field_1755 == null) {
          if (this.t.size() >= 12) {
             this.t.removeFirst();
@@ -114,7 +114,7 @@ public final class ClickPulseModule extends Module {
       }
    }
 
-   private int K() {
+   private int K$asint() {
       return this.N.getValue() ? ez.a | 0xFF000000 : this.v.getValue();
    }
 
@@ -126,7 +126,7 @@ public final class ClickPulseModule extends Module {
          this.t.removeFirst();
       }
 
-      int var10 = this.K();
+      int var10 = this.K$asint();
       int var11 = var10 >>> 24;
       if (!this.t.isEmpty() && var11 != 0) {
          double var12 = Math.hypot(var1.method_51448().m00(), var1.method_51448().m01()) * getMc().method_22683().method_4495();

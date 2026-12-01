@@ -131,7 +131,7 @@ public class FreelookModule extends Module {
    }
 
    public static boolean l() {
-      return s != null && s.isEnabled() ? wp.o() == wp.z.x : false;
+      return s != null && s.isEnabled() ? wp.o$aswp_z() == wp.z.x : false;
    }
 
    public static float O() {

@@ -13,7 +13,7 @@ public final class t0 {
    }
 
    public static class_1799 Y(class_1799 var0) {
-      cz var1 = cz.T();
+      cz var1 = cz.T$ascz();
       return var1.B(var0) ? class_1799.field_8037 : var1.i(var0);
    }
 
@@ -51,7 +51,7 @@ public final class t0 {
 
    public static boolean u(class_1799 var0) {
       class_310 var1 = class_310.method_1551();
-      if (cz.T().J() && var1.field_1755 != null && var1.field_1755.method_25440().getString().toLowerCase(Locale.ROOT).contains("sell")) {
+      if (cz.T$ascz().J$asboolean() && var1.field_1755 != null && var1.field_1755.method_25440().getString().toLowerCase(Locale.ROOT).contains("sell")) {
          class_9290 var2 = (class_9290)var0.method_58694(class_9334.field_49632);
          return var2 != null && var2.comp_2400().stream().anyMatch(var0x -> var0x.getString().toUpperCase(Locale.ROOT).contains("CLICK TO SELL ITEMS"));
       } else {
@@ -63,7 +63,12 @@ public final class t0 {
       class_746 var0 = class_310.method_1551().field_1724;
       return var0 == null
          ? 0L
-         : var0.field_7512.field_7761.stream().filter(var1 -> var1.field_7871 != var0.method_31548()).mapToLong(var0x -> cz.T().L(var0x.method_7677())).sum();
+         : var0.field_7512
+            .field_7761
+            .stream()
+            .filter(var1 -> var1.field_7871 != var0.method_31548())
+            .mapToLong(var0x -> cz.T$ascz().L(var0x.method_7677()))
+            .sum();
    }
 
    public static String e(long var0) {

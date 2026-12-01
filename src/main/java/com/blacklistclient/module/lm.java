@@ -84,7 +84,7 @@ public final class lm {
    }
 
    private static void v(MaceModule var0, class_746 var1, float var2) {
-      class_1309 var3 = var0.O();
+      class_1309 var3 = var0.O$asclass_1309();
       if (var3 != null) {
          n(var1, var3, var2);
       }

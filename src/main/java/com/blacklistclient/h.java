@@ -158,7 +158,7 @@ public final class h {
       for (Entry var5 : var8.entrySet()) {
          JsonObject var6 = Z((JsonElement)var5.getValue());
          g(var6, "enabled", "keybind", "settings", "legacySettings");
-         jp.T(var6);
+         jp.T$asvoid(var6);
          if (var6.has("enabled")) {
             o(var6.get("enabled"));
          }

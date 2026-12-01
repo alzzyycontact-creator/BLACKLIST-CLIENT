@@ -42,8 +42,8 @@ public abstract class z8 extends Module {
    private final l2 h = new l2(var1x -> this.addSetting(var1x));
    private final h9<class_2818> b = new h9<>();
    private final h5 J = new h5();
-   private final ArrayDeque<z8.r> C = new ArrayDeque<>();
-   private List<z8.p> K = List.of();
+   private final ArrayDeque<z8.Type_r> C = new ArrayDeque<>();
+   private List<z8.Type_p> K = List.of();
    private final Map<Long, Long> M = new HashMap<>();
    private class_638 q;
    private long a;
@@ -251,7 +251,7 @@ public abstract class z8 extends Module {
    }
 
    protected final void m(String var1) {
-      if (this.J.v() > 0 || !this.C.isEmpty()) {
+      if (this.J.v$asint() > 0 || !this.C.isEmpty()) {
          q8.v("BaseFinding", "{} cleanup: {} ({} flags)", this.getName(), var1, this.J.d());
       }
 
@@ -285,7 +285,7 @@ public abstract class z8 extends Module {
       q8.v("BaseFinding", "{} found chunk [{}, {}]: {}", this.getName(), var4.field_9181, var4.field_9180, this.describe(var3));
       if (this.n.getValue()) {
          if (this.C.size() < 64) {
-            this.C.addLast(new z8.r(var1, var3));
+            this.C.addLast(new z8.Type_r(var1, var3));
          } else {
             this.e++;
          }
@@ -314,11 +314,11 @@ public abstract class z8 extends Module {
          this.beforeScan();
          this.b.T(this.u, var3, var4, var2, this.g.getValue().intValue());
          this.afterScan();
-         Map var5 = this.J.v();
+         Map var5 = this.J.v$asMap();
          ArrayList var6 = new ArrayList(var5.size());
 
          for (Entry var8 : var5.entrySet()) {
-            var6.add(new z8.p((Long)var8.getKey(), (h5.n)var8.getValue(), this.k((Long)var8.getKey())));
+            var6.add(new z8.Type_p((Long)var8.getKey(), (h5.n)var8.getValue(), this.k((Long)var8.getKey())));
          }
 
          var6.sort(Comparator.comparingDouble(var0 -> var0.A));
@@ -349,7 +349,7 @@ public abstract class z8 extends Module {
          Map var1 = this.J.E();
 
          while (!this.C.isEmpty()) {
-            z8.r var2 = this.C.removeFirst();
+            z8.Type_r var2 = this.C.removeFirst();
             if (var1.containsKey(var2.key())) {
                class_1923 var3 = new class_1923(var2.key());
                c7.a var4 = c7.L(var1.keySet(), this.zoneRadius()).stream().filter(var1x -> var1x.members().contains(var2.key())).findFirst().orElseThrow();
@@ -399,14 +399,14 @@ public abstract class z8 extends Module {
    private void c() {
       if (this.isRuntimeActive() && this.isInGame() && this.q == mc.field_1687) {
          try {
-            Map var1 = this.J.v();
+            Map var1 = this.J.v$asMap();
             double var2 = Math.clamp(this.o.getValue(), this.q.method_31607(), this.q.method_31600() - 1);
             double var4 = Math.sqrt(2.0) * (this.c.getValue() + 1.0) * 16.0;
             class_243 var6 = mc.field_1773.method_19418().method_71156();
             int var7 = 0;
             this.beginDraw();
 
-            for (z8.p var9 : this.K) {
+            for (z8.Type_p var9 : this.K) {
                long var10 = var9.N;
                h5.n var12 = (h5.n)var1.get(var10);
                class_1923 var13 = new class_1923(var10);
@@ -434,7 +434,7 @@ public abstract class z8 extends Module {
       }
    }
 
-   private String W(z8.p var1, h5.n var2) {
+   private String W(z8.Type_p var1, h5.n var2) {
       if (var1.J != var2) {
          return this.describe(var2);
       }
@@ -451,19 +451,19 @@ public abstract class z8 extends Module {
       return this.J.d() + " chunks";
    }
 
-   private static final class p {
+   private static final class Type_p {
       final long N;
       final h5.n J;
       final double A;
       String p;
 
-      p(long var1, h5.n var3, double var4) {
+      Type_p(long var1, h5.n var3, double var4) {
          this.N = var1;
          this.J = var3;
          this.A = var4;
       }
    }
 
-   private record r(long key, h5.n evidence) {
+   private record Type_r(long key, h5.n evidence) {
    }
 }

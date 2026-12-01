@@ -27,7 +27,7 @@ public final class n {
    private final int[] J;
    private final int[] s;
    private final int[] l;
-   private final List<n.q> a;
+   private final List<n.Type_q> a;
    private final Map<Integer, Map<String, Object>> v;
    private final int X;
    private final int k;
@@ -37,7 +37,7 @@ public final class n {
    private final int u;
 
    private n(
-      String var1, String var2, List<String> var3, int[] var4, int[] var5, int[] var6, int[] var7, List<n.q> var8, Map<Integer, Map<String, Object>> var9
+      String var1, String var2, List<String> var3, int[] var4, int[] var5, int[] var6, int[] var7, List<n.Type_q> var8, Map<Integer, Map<String, Object>> var9
    ) {
       this.q = var1;
       this.r = var2;
@@ -93,7 +93,7 @@ public final class n {
       return this.R;
    }
 
-   public List<n.q> Y() {
+   public List<n.Type_q> Y() {
       return this.a;
    }
 
@@ -146,7 +146,7 @@ public final class n {
       return this.K;
    }
 
-   public int E() {
+   public int E$asint() {
       return this.H;
    }
 
@@ -188,7 +188,7 @@ public final class n {
       return var7;
    }
 
-   public String E() {
+   public String E$asString() {
       return String.format(Locale.ROOT, "%s, %d x %d x %d, %,d blocks", this.q, this.r(), this.C(), this.X(), this.I());
    }
 
@@ -286,7 +286,7 @@ public final class n {
          throw new IOException("this .litematic file has no regions");
       }
 
-      n.s var5 = new n.s();
+      n.Type_s var5 = new n.Type_s();
       ArrayList var6 = new ArrayList();
 
       for (Entry var8 : var4.entrySet()) {
@@ -365,7 +365,7 @@ public final class n {
                   }
                }
 
-               var6.add(new n.q((String)var8.getKey(), var21, var22, var23, var18, var19, var20, var42));
+               var6.add(new n.Type_q((String)var8.getKey(), var21, var22, var23, var18, var19, var20, var42));
             }
          }
       }
@@ -412,7 +412,7 @@ public final class n {
             throw new IOException("this .schem file has no block palette");
          }
 
-         n.s var23 = new n.s();
+         n.Type_s var23 = new n.Type_s();
          HashMap var10 = new HashMap();
 
          for (Entry var12 : var7.entrySet()) {
@@ -479,7 +479,7 @@ public final class n {
             }
          }
 
-         n.q var31 = new n.q("Main", 0, 0, 0, var4, var5, var6, var28);
+         n.Type_q var31 = new n.Type_q("Main", 0, 0, 0, var4, var5, var6, var28);
          return var23.l(var24, "Sponge v" + var3, List.of(var31));
       } else {
          throw new IOException("this .schem file has no size");
@@ -506,16 +506,16 @@ public final class n {
       return var1;
    }
 
-   public enum k {
+   public enum Type_k {
       M,
       I,
       J;
    }
 
-   public record q(String name, int x, int y, int z, int sizeX, int sizeY, int sizeZ, int cells) {
+   public record Type_q(String name, int x, int y, int z, int sizeX, int sizeY, int sizeZ, int cells) {
    }
 
-   private static final class s {
+   private static final class Type_s {
       final List<String> s = new ArrayList<>();
       final Map<String, Integer> z = new HashMap<>();
       final Map<Long, Integer> Y = new HashMap<>();
@@ -563,7 +563,7 @@ public final class n {
          this.i.put(g8.M(var1, var2, var3), var4);
       }
 
-      n l(String var1, String var2, List<n.q> var3) throws IOException {
+      n l(String var1, String var2, List<n.Type_q> var3) throws IOException {
          if (this.v == 0) {
             throw new IOException("this schematic has no blocks");
          }
@@ -591,11 +591,11 @@ public final class n {
       }
    }
 
-   public record v(int originX, int originY, int originZ, int rotation, n.k mirror) {
-      public v(int originX, int originY, int originZ, int rotation, n.k mirror) {
+   public record Type_v(int originX, int originY, int originZ, int rotation, n.Type_k mirror) {
+      public Type_v(int originX, int originY, int originZ, int rotation, n.Type_k mirror) {
          rotation = Math.floorMod(rotation, 360) / 90 * 90;
          if (mirror == null) {
-            mirror = n.k.M;
+            mirror = n.Type_k.M;
          }
 
          this.originX = originX;
@@ -606,9 +606,9 @@ public final class n {
       }
 
       public int[] world(int var1, int var2, int var3) {
-         if (this.mirror == n.k.I) {
+         if (this.mirror == n.Type_k.I) {
             var1 = -var1;
-         } else if (this.mirror == n.k.J) {
+         } else if (this.mirror == n.Type_k.J) {
             var3 = -var3;
          }
 
@@ -635,13 +635,13 @@ public final class n {
          return new int[]{this.originX + var4, this.originY + var2, this.originZ + var5};
       }
 
-      public n.v moved(int var1, int var2, int var3) {
-         return new n.v(this.originX + var1, this.originY + var2, this.originZ + var3, this.rotation, this.mirror);
+      public n.Type_v moved(int var1, int var2, int var3) {
+         return new n.Type_v(this.originX + var1, this.originY + var2, this.originZ + var3, this.rotation, this.mirror);
       }
 
       public int[] bounds(n var1) {
          int[] var2 = this.world(var1.i(), var1.p(), var1.Q());
-         int[] var3 = this.world(var1.N(), var1.E(), var1.h());
+         int[] var3 = this.world(var1.N(), var1.E$asint(), var1.h());
          return new int[]{
             Math.min(var2[0], var3[0]),
             Math.min(var2[1], var3[1]),

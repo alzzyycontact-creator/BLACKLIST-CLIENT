@@ -51,10 +51,10 @@ public final class FakePayModule extends Module {
    public FakePayModule() {
       super("FakePay", "Show fake local /pay messages", Category.PLAYER, -1);
       X = this;
-      this.s.O(this.O::getValue).a(var1 -> this.p());
-      this.r.O(() -> false).a(var1 -> this.p());
+      this.s.O(this.O::getValue).a(var1 -> this.p$asvoid());
+      this.r.O(() -> false).a(var1 -> this.p$asvoid());
       this.F.O(this.O::getValue);
-      this.O.a(var1 -> this.p());
+      this.O.a(var1 -> this.p$asvoid());
       ClientSendMessageEvents.ALLOW_COMMAND.register((AllowCommand)var1 -> !this.t(var1));
       ClientSendMessageEvents.ALLOW_CHAT.register((AllowChat)var1 -> !var1.strip().startsWith("/") || !this.t(var1));
       ClientReceiveMessageEvents.MODIFY_GAME.register(FakePayModule::X);
@@ -78,7 +78,7 @@ public final class FakePayModule extends Module {
    @Override
    public void disable() {
       this.E = false;
-      this.p();
+      this.p$asvoid();
       super.disable();
    }
 
@@ -138,7 +138,7 @@ public final class FakePayModule extends Module {
       }
    }
 
-   private void p() {
+   private void p$asvoid() {
       this.R = null;
       this.u = false;
       this.C = false;
@@ -146,12 +146,12 @@ public final class FakePayModule extends Module {
       this.w = false;
       this.U = 0L;
       this.G = false;
-      this.o.c(this.p());
+      this.o.c(this.p$asBigDecimal());
    }
 
    private void c(Object var1) {
       if (this.R != var1) {
-         this.o.c(this.p());
+         this.o.c(this.p$asBigDecimal());
          this.R = var1;
          this.u = false;
          this.C = false;
@@ -166,12 +166,12 @@ public final class FakePayModule extends Module {
       return this.s;
    }
 
-   private BigDecimal p() {
+   private BigDecimal p$asBigDecimal() {
       return BigDecimal.valueOf(this.r.getValue()).scaleByPowerOfTen(9).add(BigDecimal.valueOf(this.s.getValue())).min(uj.y);
    }
 
    public String r() {
-      return this.p().stripTrailingZeros().toPlainString();
+      return this.p$asBigDecimal().stripTrailingZeros().toPlainString();
    }
 
    public static void H(JsonObject var0) {
@@ -198,7 +198,7 @@ public final class FakePayModule extends Module {
          this.c(var1.field_1687);
       }
 
-      return "Balance: $ " + qy.r(this.R == null ? this.p() : this.o.Z());
+      return "Balance: $ " + qy.r(this.R == null ? this.p$asBigDecimal() : this.o.Z());
    }
 
    public class_2561 D(String var1) {
@@ -352,13 +352,13 @@ public final class FakePayModule extends Module {
 
    @Override
    public void onEnable() {
-      this.p();
+      this.p$asvoid();
       q8.G("FakePay", "Local /pay simulation active; valid and invalid payment attempts are blocked");
    }
 
    @Override
    public void onDisable() {
-      this.p();
+      this.p$asvoid();
       if (!this.isEnabled()) {
          this.E = false;
       }

@@ -81,7 +81,7 @@ public final class AutoPearlCatchModule extends Module {
    private final fs L = new fs(this);
    private final cc S = new cc();
    private final Set<Integer> p = new HashSet<>();
-   private final List<AutoPearlCatchModule.m> z = new ArrayList<>();
+   private final List<AutoPearlCatchModule.Type_m> z = new ArrayList<>();
    private class_746 m;
    private class_638 M;
    private long N;
@@ -108,13 +108,13 @@ public final class AutoPearlCatchModule extends Module {
    public AutoPearlCatchModule() {
       super("Auto Pearl Catch", "Throw a pearl, then a wind charge it hits in flight, to teleport mid-air", Category.MOVEMENT, -1);
       k = this;
-      this.q.O(this::w);
+      this.q.O(this::w$asboolean);
       this.A.a(var1 -> this.e("Direction changed"));
       this.j.a(var1 -> this.e("Timing changed"));
       this.B.a(var1 -> this.e("Bind changed"));
    }
 
-   public static AutoPearlCatchModule M() {
+   public static AutoPearlCatchModule M$asAutoPearlCatchModule() {
       return k;
    }
 
@@ -122,7 +122,7 @@ public final class AutoPearlCatchModule extends Module {
       return List.of(this.B, this.A, this.j, this.q);
    }
 
-   public List<lb<?>> x() {
+   public List<lb<?>> x$asList() {
       return List.of(this.e, this.F, this.J, this.G);
    }
 
@@ -130,7 +130,7 @@ public final class AutoPearlCatchModule extends Module {
       return this.d;
    }
 
-   public double x() {
+   public double x$asdouble() {
       return this.F.getValue();
    }
 
@@ -197,7 +197,7 @@ public final class AutoPearlCatchModule extends Module {
          }
 
          this.N++;
-         if (wp.o() == wp.z.V) {
+         if (wp.o$aswp_z() == wp.z.V) {
             this.Y = wp.N(wp.g(), wp.J(), mc.field_1690.method_31044().method_31035());
          }
 
@@ -223,7 +223,7 @@ public final class AutoPearlCatchModule extends Module {
             }
 
             if (this.S.C()) {
-               this.M();
+               this.M$asvoid();
             }
          } else {
             String var4 = this.d();
@@ -234,7 +234,7 @@ public final class AutoPearlCatchModule extends Module {
                if (var3 == cc.u.E) {
                   var10001 = "The view did not reach the throw angle in time";
                } else {
-                  byte var18 = this.w();
+                  byte var18 = this.w$asboolean();
                   boolean var6 = false;
                   byte var5 = var18;
                   int var19 = Integer.signum(var5);
@@ -255,7 +255,7 @@ public final class AutoPearlCatchModule extends Module {
       }
    }
 
-   private void M() {
+   private void M$asvoid() {
       String var1 = this.d();
       if (var1 == null) {
          var1 = this.L();
@@ -265,7 +265,7 @@ public final class AutoPearlCatchModule extends Module {
          this.S.Z();
          this.C(var1);
       } else {
-         int var2 = this.V();
+         int var2 = this.V$asint();
          if (var2 > 0) {
             if (var2 <= 30 && !this.S.A(this.N)) {
                this.I = String.format(Locale.ROOT, "Catch in %.2f s (cooldown)", var2 / 20.0);
@@ -275,12 +275,12 @@ public final class AutoPearlCatchModule extends Module {
             }
          } else {
             this.S.Z();
-            this.x();
+            this.x$asvoid();
          }
       }
    }
 
-   private int V() {
+   private int V$asint() {
       float var1 = this.j(class_1802.field_8634);
       float var2 = this.j(class_1802.field_49098);
       int var3 = Math.max(h(var1, this.E, class_1802.field_8634), h(var2, this.t, class_1802.field_49098));
@@ -313,7 +313,7 @@ public final class AutoPearlCatchModule extends Module {
       return (int)Math.ceil(var0 * (var4 == null ? 20 : var4.method_62860()));
    }
 
-   private void x() {
+   private void x$asvoid() {
       String var1 = this.d();
       if (var1 == null) {
          var1 = this.L();
@@ -322,7 +322,7 @@ public final class AutoPearlCatchModule extends Module {
       if (var1 != null) {
          this.C(var1);
       } else {
-         float[] var2 = this.F();
+         float[] var2 = this.F$asArrayfloat();
          float var3 = var2[0];
          float var4 = var2[1];
          float var5 = this.J() ? -90.0F : var4;
@@ -339,7 +339,7 @@ public final class AutoPearlCatchModule extends Module {
             var7 = var8.plan();
          } else {
             class_243 var11 = sf.x(var3, var5);
-            var7 = this.w()
+            var7 = this.w$asboolean()
                ? sf.n(this.E(var6, var11, this.G(), this.q.getValue().intValue()), var6, this.G(), var11, this.i())
                : this.o(var6, var11, this.G());
             if (var7 == null || var7.reliability() < 0.6) {
@@ -400,7 +400,7 @@ public final class AutoPearlCatchModule extends Module {
    }
 
    private String u(sf.p var1) {
-      if (this.w() && !this.J()) {
+      if (this.w$asboolean() && !this.J()) {
          return "Fixed Delay only catches near straight up; use Instant or Solved for Look";
       } else if (var1 == null) {
          return this.J() ? "No catch: the pearl would come down first, so clear the space above you" : "No catch at this angle; aim higher or use Instant";
@@ -410,7 +410,7 @@ public final class AutoPearlCatchModule extends Module {
             "Only %d of %d samples catch here; %s",
             var1.score(),
             var1.samples(),
-            this.w() ? "try another Delay or Instant" : (this.J() ? "clear the space above you" : "aim higher or use Instant")
+            this.w$asboolean() ? "try another Delay or Instant" : (this.J() ? "clear the space above you" : "aim higher or use Instant")
          );
       }
    }
@@ -420,10 +420,10 @@ public final class AutoPearlCatchModule extends Module {
          this.g(this.D, this.u);
       }
 
-      cr.y(this, this.U() ? this::f : this::n, this::F);
+      cr.y(this, this.U() ? this::f : this::n, this::F$asboolean);
    }
 
-   private boolean F() {
+   private boolean F$asboolean() {
       if (!this.isRuntimeActive()
          || this.S.a() != cc.u.E
          || this.d() != null
@@ -431,7 +431,7 @@ public final class AutoPearlCatchModule extends Module {
          || !this.u(class_1802.field_8634)
          || !this.u(class_1802.field_49098)
          || !this.C(class_1802.field_8634)
-         || AuraModule.d()) {
+         || AuraModule.d$asboolean()) {
          return false;
       } else if (!this.U()) {
          return true;
@@ -503,8 +503,8 @@ public final class AutoPearlCatchModule extends Module {
          this.X = var1;
          this.o = sf.x(this.D, this.u);
          this.w = var2;
-         this.S.L(this.N, this.w() ? this.q.getValue().intValue() + 1 : 21);
-         this.I = this.w() ? "Pearl thrown; wind charge in " + this.q.getValue().intValue() + " ticks" : "Pearl thrown; aiming the wind charge";
+         this.S.L(this.N, this.w$asboolean() ? this.q.getValue().intValue() + 1 : 21);
+         this.I = this.w$asboolean() ? "Pearl thrown; wind charge in " + this.q.getValue().intValue() + " ticks" : "Pearl thrown; aiming the wind charge";
          q8.G("PearlCatch", "Pearl thrown at yaw {} pitch {} from {} after a turn of {}", V(this.D), V(this.u), s(var1), this.d.E());
          this.d.z();
       }
@@ -514,16 +514,16 @@ public final class AutoPearlCatchModule extends Module {
       this.m();
       if (this.n != null && this.n.method_31481()) {
          this.e("The pearl came down before the wind charge");
-      } else if (this.w()) {
+      } else if (this.w$asboolean()) {
          if (cr.a(this)) {
             this.g(this.D, this.u);
          }
 
          if (this.S.z(this.N) >= this.q.getValue().intValue()) {
-            cr.y(this, this::w, this::Q);
+            cr.y(this, this::w$asvoid, this::Q);
          }
       } else {
-         List var1 = this.V();
+         List var1 = this.V$asList();
          if (this.H == null) {
             this.H = ((sf.c)var1.get(0)).N();
          }
@@ -538,7 +538,7 @@ public final class AutoPearlCatchModule extends Module {
                this.g(this.D, this.u);
             }
 
-            cr.y(this, this::w, this::Q);
+            cr.y(this, this::w$asvoid, this::Q);
             this.I = "Aiming wind charge";
          } else {
             this.I = "Waiting for a reliable catch line";
@@ -552,10 +552,10 @@ public final class AutoPearlCatchModule extends Module {
          && this.d() == null
          && this.u(class_1802.field_49098)
          && this.C(class_1802.field_49098)
-         && !AuraModule.d()) {
+         && !AuraModule.d$asboolean()) {
          class_243 var1 = sf.x(this.m.method_36454(), this.m.method_36455());
-         sf.p var2 = sf.n(this.V(), this.m.method_33571(), this.G(), var1, this.i());
-         if (this.w()) {
+         sf.p var2 = sf.n(this.V$asList(), this.m.method_33571(), this.G(), var1, this.i());
+         if (this.w$asboolean()) {
             this.b = var2;
             return this.S.z(this.N) == this.q.getValue().intValue() && this.b(this.D, this.u);
          } else if (var2 != null && !(var2.reliability() < 0.6)) {
@@ -569,7 +569,7 @@ public final class AutoPearlCatchModule extends Module {
       }
    }
 
-   private void w() {
+   private void w$asvoid() {
       sf.p var1 = this.b;
       long var2 = this.S.z(this.N);
       if (!this.X(class_1802.field_49098)) {
@@ -605,7 +605,7 @@ public final class AutoPearlCatchModule extends Module {
       }
 
       int var2 = (var1 == null ? 60 : var1.nominal().tick()) + this.A() + 20;
-      AutoPearlCatchModule.m var3 = new AutoPearlCatchModule.m(new HashSet<>(this.p), this.O, var1, this.H, this.N, this.N + var2);
+      AutoPearlCatchModule.Type_m var3 = new AutoPearlCatchModule.Type_m(new HashSet<>(this.p), this.O, var1, this.H, this.N, this.N + var2);
       var3.N = this.n;
       this.z.add(var3);
       this.n = null;
@@ -617,7 +617,7 @@ public final class AutoPearlCatchModule extends Module {
       Iterator var1 = this.z.iterator();
 
       while (var1.hasNext()) {
-         AutoPearlCatchModule.m var2 = (AutoPearlCatchModule.m)var1.next();
+         AutoPearlCatchModule.Type_m var2 = (AutoPearlCatchModule.Type_m)var1.next();
          if (var2.N == null) {
             var2.N = this.v(var2.K);
          }
@@ -661,7 +661,7 @@ public final class AutoPearlCatchModule extends Module {
       return null;
    }
 
-   private void h(AutoPearlCatchModule.m var1) {
+   private void h(AutoPearlCatchModule.Type_m var1) {
       class_243 var2 = this.m.method_73189();
       class_243 var3 = var1.q == null ? null : var1.q.nominal().point();
       double var4 = var3 == null ? Double.NaN : var2.method_1022(var3);
@@ -699,7 +699,7 @@ public final class AutoPearlCatchModule extends Module {
       }
    }
 
-   private List<sf.c> V() {
+   private List<sf.c> V$asList() {
       if (this.f != this.N || this.C == null) {
          this.C = this.E(this.X, this.o, this.w, (int)Math.max(1L, this.S.z(this.N)));
          this.f = this.N;
@@ -725,7 +725,7 @@ public final class AutoPearlCatchModule extends Module {
          return "Paused: a screen is open";
       } else if (!mc.method_1569()) {
          return "Paused: the window lost focus";
-      } else if (wp.o() != wp.z.V && !wp.h(wp.z.V)) {
+      } else if (wp.o$aswp_z() != wp.z.V && !wp.h(wp.z.V)) {
          return "Paused: Freecam or Freelook holds the view";
       } else if (this.m.method_5765()) {
          return "Not while riding";
@@ -737,7 +737,7 @@ public final class AutoPearlCatchModule extends Module {
    private String L() {
       if (this.m.method_6115()) {
          return "Stop using your item first";
-      } else if (AuraModule.d()) {
+      } else if (AuraModule.d$asboolean()) {
          return "Paused while Kill Aura lowers your shield";
       } else if (fk.T(class_1802.field_8634, true) == -1) {
          return "No ender pearls in your hotbar or hands";
@@ -801,13 +801,13 @@ public final class AutoPearlCatchModule extends Module {
       }
    }
 
-   private float[] F() {
+   private float[] F$asArrayfloat() {
       return !wp.Y() ? new float[]{this.m.method_36454(), this.m.method_36455()} : wp.N(wp.g(), wp.J(), mc.field_1690.method_31044().method_31035());
    }
 
    private void g(float var1, float var2) {
       wp.S(wp.z.V);
-      if (wp.o() == wp.z.V) {
+      if (wp.o$aswp_z() == wp.z.V) {
          float[] var3 = this.d.j(this.m.method_36454(), this.m.method_36455(), var1, var2, this.e.getValue(), this.J.getValue());
          t9.O(this, t9.v.p, var3[0], var3[1], 1.0);
       }
@@ -839,7 +839,7 @@ public final class AutoPearlCatchModule extends Module {
       return this.A.G("Up");
    }
 
-   private boolean w() {
+   private boolean w$asboolean() {
       return this.j.G("Fixed Delay");
    }
 
@@ -912,7 +912,7 @@ public final class AutoPearlCatchModule extends Module {
       q8.G("PearlCatch", "Disabled; pending throws and aim released");
    }
 
-   private static final class m {
+   private static final class Type_m {
       final Set<Integer> K;
       final class_243 S;
       final sf.p q;
@@ -923,7 +923,7 @@ public final class AutoPearlCatchModule extends Module {
       boolean t;
       long u = -1L;
 
-      m(Set<Integer> var1, class_243 var2, sf.p var3, class_243 var4, long var5, long var7) {
+      Type_m(Set<Integer> var1, class_243 var2, sf.p var3, class_243 var4, long var5, long var7) {
          this.K = var1;
          this.S = var2;
          this.q = var3;

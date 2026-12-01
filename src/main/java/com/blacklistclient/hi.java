@@ -9,7 +9,7 @@ public final class hi {
    private static Object J;
    private static Object H;
 
-   public static boolean c() {
+   public static boolean c$asboolean() {
       class_310 var0 = class_310.method_1551();
       HandChamsModule var1 = HandChamsModule.Z();
       return var1 != null
@@ -23,14 +23,14 @@ public final class hi {
    }
 
    public static boolean Y() {
-      if (!c()) {
-         c();
+      if (!c$asboolean()) {
+         c$asvoid();
          return false;
       }
 
       class_310 var0 = class_310.method_1551();
       if (J != var0.field_1687 || H != var0.field_1724) {
-         c();
+         c$asvoid();
       }
 
       J = var0.field_1687;
@@ -46,23 +46,23 @@ public final class hi {
 
    public static void J() {
       if (j != null) {
-         if (c() && J == class_310.method_1551().field_1687 && H == class_310.method_1551().field_1724) {
+         if (c$asboolean() && J == class_310.method_1551().field_1687 && H == class_310.method_1551().field_1724) {
             ba.e var0 = j;
             j = null;
             E.H(var0);
          } else {
-            c();
+            c$asvoid();
          }
       }
    }
 
    public static void P() {
-      if (!c() || J != null && (J != class_310.method_1551().field_1687 || H != class_310.method_1551().field_1724)) {
-         c();
+      if (!c$asboolean() || J != null && (J != class_310.method_1551().field_1687 || H != class_310.method_1551().field_1724)) {
+         c$asvoid();
       }
    }
 
-   public static void c() {
+   public static void c$asvoid() {
       j = null;
       H = null;
       J = null;

@@ -146,7 +146,7 @@ public class NametagsModule extends Module {
                         try {
                            var1.method_51448().translate(var23.x(), var23.y()).scale(var23.scale());
                            class_5250 var26 = class_2561.method_43473()
-                              .method_10852(uw.v(uw.n(he.n(var15.method_5667(), var15.method_5477().getString()), 160, uw.r.V), uw.r.V));
+                              .method_10852(uw.v(uw.n(he.n(var15.method_5667(), var15.method_5477().getString()), 160, uw.Type_r.V), uw.Type_r.V));
                            if (var24 != null) {
                               var26.method_10852(Y(" [", -4934470)).method_10852(Y(var24, -41892)).method_10852(Y("]", -4934470));
                            }
@@ -205,7 +205,7 @@ public class NametagsModule extends Module {
    }
 
    private static class_5250 Y(String var0, int var1) {
-      return uw.v(var0, uw.r.n).method_27661().method_54663(var1 & 16777215);
+      return uw.v(var0, uw.Type_r.n).method_27661().method_54663(var1 & 16777215);
    }
 
    private void j(class_332 var1, class_2561 var2, int var3, int var4, int var5) {

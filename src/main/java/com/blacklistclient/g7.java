@@ -190,7 +190,7 @@ public final class g7 {
       this.Z[var1] = this.Z[var2];
    }
 
-   public void F(g7.r var1, int var2, int var3, double var4) {
+   public void F(g7.Type_r var1, int var2, int var3, double var4) {
       int var6 = ei.W(var2, -13631488, 0.3);
       int var7 = ei.W(var3, -1, 0.35);
 
@@ -226,15 +226,15 @@ public final class g7 {
    }
 
    public static class_1921 p() {
-      if (g7.j.u != t_.g) {
-         f2.a(g7.j.v);
-         g7.j.u = t_.g;
+      if (g7.Type_j.u != t_.g) {
+         f2.a(g7.Type_j.v);
+         g7.Type_j.u = t_.g;
       }
 
-      return g7.j.h;
+      return g7.Type_j.h;
    }
 
-   private static final class j {
+   private static final class Type_j {
       static final RenderPipeline v = RenderPipeline.builder(new Snippet[]{class_10799.field_56864})
          .withLocation(class_2960.method_60655("blacklist-client", "china_hat_fire"))
          .withFragmentShader(class_2960.method_60655("blacklist-client", "particle/sprite"))
@@ -251,7 +251,7 @@ public final class g7 {
    }
 
    @FunctionalInterface
-   public interface r {
+   public interface Type_r {
       void Z(double var1, double var3, double var5, double var7, double var9, double var11, int var13);
    }
 }

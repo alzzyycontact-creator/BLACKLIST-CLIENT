@@ -55,7 +55,7 @@ public final class j {
          return i();
       }
 
-      class_10185 var0 = FreecamModule.b();
+      class_10185 var0 = FreecamModule.b$asclass_10185();
       return I(var0.comp_3159(), var0.comp_3160(), var0.comp_3161(), var0.comp_3162());
    }
 

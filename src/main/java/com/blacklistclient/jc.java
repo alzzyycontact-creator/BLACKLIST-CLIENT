@@ -260,7 +260,7 @@ public final class jc {
       return var3;
    }
 
-   private List<jc.h> i(jc.g var1, jc.n var2, List<jc.w> var3, int var4) {
+   private List<jc.Type_h> i(jc.g var1, jc.n var2, List<jc.w> var3, int var4) {
       ArrayList var5 = new ArrayList();
       ue.c var6 = var1.footer();
       ue.c var7 = new ue.c(var6.x(), var6.y() - 30, var6.width(), 24);
@@ -273,7 +273,7 @@ public final class jc {
                ue.c var23 = var1.row(var4);
                int var24 = var23.x() + var23.width() - 4;
                if (var20.id().equals(this.P)) {
-                  var5.add(new jc.h(new ue.c(var24 - 124, var23.y() + 4, 64, 24), "Remove?", () -> {
+                  var5.add(new jc.Type_h(new ue.c(var24 - 124, var23.y() + 4, 64, 24), "Remove?", () -> {
                      this.P = null;
                      if (var17) {
                         this.y.removeProxy(this.b, var20.id());
@@ -281,10 +281,10 @@ public final class jc {
                         this.y.remove(this.b, var20.id());
                      }
                   }, true, false, var4));
-                  var5.add(new jc.h(new ue.c(var24 - 56, var23.y() + 4, 56, 24), "Cancel", () -> this.P = null, false, false, var4));
+                  var5.add(new jc.Type_h(new ue.c(var24 - 56, var23.y() + 4, 56, 24), "Cancel", () -> this.P = null, false, false, var4));
                } else {
                   if (!var20.current()) {
-                     var5.add(new jc.h(new ue.c(var24 - (var20.saved() ? 124 : 56), var23.y() + 4, 56, 24), var17 != 0 ? "Use" : "Switch", () -> {
+                     var5.add(new jc.Type_h(new ue.c(var24 - (var20.saved() ? 124 : 56), var23.y() + 4, 56, 24), var17 != 0 ? "Use" : "Switch", () -> {
                         if (var17) {
                            if (var20.id().equals(Z)) {
                               this.y.proxyOff(this.b);
@@ -300,76 +300,76 @@ public final class jc {
                   }
 
                   if (var20.saved()) {
-                     var5.add(new jc.h(new ue.c(var24 - 64, var23.y() + 4, 64, 24), "Remove", () -> this.P = var20.id(), true, false, var4));
+                     var5.add(new jc.Type_h(new ue.c(var24 - 64, var23.y() + 4, 64, 24), "Remove", () -> this.P = var20.id(), true, false, var4));
                   }
                }
             }
 
             if (var17 != 0) {
                List var21 = e(var6, 2);
-               var5.add(new jc.h((ue.c)var21.get(0), "+ Add proxy", () -> this.Y(jc.u.H), false, false, var3.size()));
-               var5.add(new jc.h((ue.c)var21.get(1), "Back", () -> this.Y(jc.u.m), false, false, var3.size()));
+               var5.add(new jc.Type_h((ue.c)var21.get(0), "+ Add proxy", () -> this.Y(jc.u.H), false, false, var3.size()));
+               var5.add(new jc.Type_h((ue.c)var21.get(1), "Back", () -> this.Y(jc.u.m), false, false, var3.size()));
             } else {
                List var22 = e(var6, 3);
-               var5.add(new jc.h((ue.c)var22.get(0), "+ Microsoft", () -> {
+               var5.add(new jc.Type_h((ue.c)var22.get(0), "+ Microsoft", () -> {
                   this.P = null;
                   this.y.add(this.b);
                }, false, false, var3.size()));
-               var5.add(new jc.h((ue.c)var22.get(1), "+ Token", () -> this.Y(jc.u.Z), false, false, var3.size()));
-               var5.add(new jc.h((ue.c)var22.get(2), b(), () -> this.Y(jc.u.s), false, S(), var3.size()));
+               var5.add(new jc.Type_h((ue.c)var22.get(1), "+ Token", () -> this.Y(jc.u.Z), false, false, var3.size()));
+               var5.add(new jc.Type_h((ue.c)var22.get(2), b(), () -> this.Y(jc.u.s), false, S(), var3.size()));
             }
             break;
          case F:
-            var5.add(new jc.h(var6, "Cancel", () -> this.y.cancel(this.b), false, false, 0));
+            var5.add(new jc.Type_h(var6, "Cancel", () -> this.y.cancel(this.b), false, false, 0));
             break;
          case J:
             List var16 = e(var7, 2);
-            var5.add(new jc.h((ue.c)var16.get(0), "Open Microsoft", this.y::openBrowser, false, false, 0));
-            var5.add(new jc.h((ue.c)var16.get(1), "Copy code", this.y::copyCode, false, false, 0));
-            var5.add(new jc.h(var6, "Cancel", () -> this.y.cancel(this.b), false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var16.get(0), "Open Microsoft", this.y::openBrowser, false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var16.get(1), "Copy code", this.y::copyCode, false, false, 0));
+            var5.add(new jc.Type_h(var6, "Cancel", () -> this.y.cancel(this.b), false, false, 0));
             break;
          case M:
             List var15 = e(var7, 2);
-            var5.add(new jc.h((ue.c)var15.get(0), "Retry", () -> this.y.open(this.b), false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var15.get(0), "Retry", () -> this.y.open(this.b), false, false, 0));
             if (this.y.exists()) {
-               var5.add(new jc.h((ue.c)var15.get(1), "Start new list", () -> this.x = true, false, false, 0));
+               var5.add(new jc.Type_h((ue.c)var15.get(1), "Start new list", () -> this.x = true, false, false, 0));
             }
 
             if (S()) {
                List var19 = e(var6, 2);
-               var5.add(new jc.h((ue.c)var19.get(0), "Proxy off", () -> this.y.proxyOff(this.b), false, false, 0));
-               var5.add(new jc.h((ue.c)var19.get(1), "Close", this::Q, false, false, 0));
+               var5.add(new jc.Type_h((ue.c)var19.get(0), "Proxy off", () -> this.y.proxyOff(this.b), false, false, 0));
+               var5.add(new jc.Type_h((ue.c)var19.get(1), "Close", this::Q, false, false, 0));
             } else {
-               var5.add(new jc.h(var6, "Close", this::Q, false, false, 0));
+               var5.add(new jc.Type_h(var6, "Close", this::Q, false, false, 0));
             }
             break;
          case Z:
             List var14 = e(var6, 2);
-            var5.add(new jc.h((ue.c)var14.get(0), "Start new list", () -> {
+            var5.add(new jc.Type_h((ue.c)var14.get(0), "Start new list", () -> {
                this.x = false;
                this.y.archive(this.b);
             }, true, false, 0));
-            var5.add(new jc.h((ue.c)var14.get(1), "Cancel", () -> this.x = false, false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var14.get(1), "Cancel", () -> this.x = false, false, false, 0));
             break;
          case Y:
             List var13 = e(var6, 3);
-            var5.add(new jc.h((ue.c)var13.get(0), "Paste", this::C, false, false, 0));
-            var5.add(new jc.h((ue.c)var13.get(1), "Sign in", this::K, false, false, 0));
-            var5.add(new jc.h((ue.c)var13.get(2), "Cancel", () -> this.Y(jc.u.m), false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var13.get(0), "Paste", this::C, false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var13.get(1), "Sign in", this::K, false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var13.get(2), "Cancel", () -> this.Y(jc.u.m), false, false, 0));
             break;
          case P:
             List var8 = e(k(var1, var2, 0), 3);
 
             for (id.f var12 : id.f.values()) {
-               var5.add(new jc.h((ue.c)var8.get(var12.ordinal()), var12.b, () -> {
+               var5.add(new jc.Type_h((ue.c)var8.get(var12.ordinal()), var12.b, () -> {
                   this.B = var12;
                   this.Q = "";
                }, false, var12 == this.B, -2));
             }
 
             List var18 = e(var6, 2);
-            var5.add(new jc.h((ue.c)var18.get(0), "Save and use", this::z, false, false, 0));
-            var5.add(new jc.h((ue.c)var18.get(1), "Cancel", () -> this.Y(jc.u.s), false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var18.get(0), "Save and use", this::z, false, false, 0));
+            var5.add(new jc.Type_h((ue.c)var18.get(1), "Cancel", () -> this.Y(jc.u.s), false, false, 0));
       }
 
       return var5;
@@ -379,10 +379,10 @@ public final class jc {
       return var1 == jc.n.Y ? List.of(this.H) : (var1 == jc.n.P ? List.of(this.e, this.k, this.E) : List.of());
    }
 
-   private List<Object> s(jc.n var1, List<jc.h> var2) {
+   private List<Object> s(jc.n var1, List<jc.Type_h> var2) {
       ArrayList var3 = new ArrayList();
 
-      for (jc.h var5 : var2) {
+      for (jc.Type_h var5 : var2) {
          if (var5.line() == -2) {
             var3.add(var5);
          }
@@ -390,7 +390,7 @@ public final class jc {
 
       var3.addAll(this.B(var1));
 
-      for (jc.h var7 : var2) {
+      for (jc.Type_h var7 : var2) {
          if (var7.line() != -2) {
             var3.add(var7);
          }
@@ -552,7 +552,7 @@ public final class jc {
                      String var22 = var38.current() ? (var4 == jc.n.T ? "Active" : "Current") : var38.note();
                      int var23 = !var22.isEmpty() && var21 == 0 ? uw.i(var22) + 18 : 14;
                      if (var21 != 0) {
-                        for (jc.h var25 : var34) {
+                        for (jc.Type_h var25 : var34) {
                            if (var25.line() == var35) {
                               var23 = Math.max(var23, var41.x() + var41.width() - var25.box().x() + 8);
                            }
@@ -565,7 +565,7 @@ public final class jc {
                         var41.x() + 8,
                         var41.y() + 11,
                         ei.R(var38.current() ? ez.H : ez.PH, var12),
-                        var38.current() ? uw.r.V : uw.r.n
+                        var38.current() ? uw.Type_r.V : uw.Type_r.n
                      );
                      if (!var22.isEmpty() && var21 == 0) {
                         uw.z(var1, var22, var41.x() + var41.width() - 8 - uw.i(var22), var41.y() + 11, ei.R("Expired".equals(var22) ? -24915 : ez.t, var12));
@@ -654,7 +654,7 @@ public final class jc {
                }
 
                for (int var37 = 0; var37 < var34.size(); var37++) {
-                  jc.h var40 = (jc.h)var34.get(var37);
+                  jc.Type_h var40 = (jc.Type_h)var34.get(var37);
                   ue.c var43 = var40.box();
                   int var44 = this.l && this.n(var4, var34, var10, var37) ? 1 : 0;
                   int var45 = !this.l && H(var43, var2, var3) ? 1 : 0;
@@ -685,20 +685,20 @@ public final class jc {
       }
    }
 
-   private boolean n(jc.n var1, List<jc.h> var2, List<Object> var3, int var4) {
+   private boolean n(jc.n var1, List<jc.Type_h> var2, List<Object> var3, int var4) {
       if (!q(var1)) {
          if (!e(var1)) {
             return this.D == var4;
          }
 
-         int var5 = ((jc.h)var2.get(var4)).line();
+         int var5 = ((jc.Type_h)var2.get(var4)).line();
          int var6 = 0;
          if (var5 != this.q) {
             return false;
          }
 
          for (int var7 = 0; var7 < var4; var7++) {
-            if (((jc.h)var2.get(var7)).line() == var5) {
+            if (((jc.Type_h)var2.get(var7)).line() == var5) {
                var6++;
             }
          }
@@ -715,7 +715,7 @@ public final class jc {
 
    private static void z(class_332 var0, String var1, int var2, int var3, int var4, int var5, int var6, double var7) {
       class_310 var9 = class_310.method_1551();
-      List var10 = var9.field_1772.method_1728(uw.v(var1, uw.r.n), var4);
+      List var10 = var9.field_1772.method_1728(uw.v(var1, uw.Type_r.n), var4);
 
       for (int var11 = 0; var11 < Math.min(var5, var10.size()); var11++) {
          var0.method_51430(var9.field_1772, (class_5481)var10.get(var11), var2, var3 + var11 * 10, ei.R(var6, var7), false);
@@ -752,7 +752,7 @@ public final class jc {
 
       List var11 = this.i(var4, var2, var3, var6);
 
-      for (jc.h var9 : var11) {
+      for (jc.Type_h var9 : var11) {
          if (H(var9.box(), var1.comp_4798(), var1.comp_4799())) {
             var9.action().run();
             return true;
@@ -883,7 +883,7 @@ public final class jc {
                var5 = this.V(var3, var4.size());
                int var16 = 0;
 
-               for (jc.h var12 : this.i(var5, var3, var4, this.q)) {
+               for (jc.Type_h var12 : this.i(var5, var3, var4, this.q)) {
                   if (var12.line() == this.q && var16++ == this.D) {
                      var12.action().run();
                      break;
@@ -908,7 +908,7 @@ public final class jc {
                   return true;
                } else {
                   if (var2 != 264 && var2 != 262 && var2 != 265 && var2 != 263) {
-                     if (var7 != 0 && var10 instanceof jc.h var11) {
+                     if (var7 != 0 && var10 instanceof jc.Type_h var11) {
                         var11.action().run();
                      }
                   } else {
@@ -924,7 +924,7 @@ public final class jc {
                }
 
                if (var7 != 0 && this.D >= 0 && this.D < var8.size()) {
-                  ((jc.h)var8.get(this.D)).action().run();
+                  ((jc.Type_h)var8.get(this.D)).action().run();
                }
 
                return true;
@@ -933,10 +933,10 @@ public final class jc {
       }
    }
 
-   private static int E(List<jc.h> var0, int var1) {
+   private static int E(List<jc.Type_h> var0, int var1) {
       int var2 = 0;
 
-      for (jc.h var4 : var0) {
+      for (jc.Type_h var4 : var0) {
          if (var4.line() == var1) {
             var2++;
          }
@@ -949,9 +949,7 @@ public final class jc {
       public ue.c row(int var1) {
          return new ue.c(this.panel.x() + 6, this.panel.y() + 6 + (var1 - this.scroll) * 32, this.panel.width() - 12, 32);
       }
-   }
 
-   private record h(ue.c box, String label, Runnable action, boolean destructive, boolean selected, int line) {
    }
 
    public enum n {
@@ -973,5 +971,7 @@ public final class jc {
    }
 
    public record w(UUID id, String name, boolean current, boolean saved, boolean launcher, String note) {
+   }
+   private record Type_h(ue.c box, String label, Runnable action, boolean destructive, boolean selected, int line) {
    }
 }

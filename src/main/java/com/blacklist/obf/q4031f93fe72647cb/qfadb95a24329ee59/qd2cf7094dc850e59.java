@@ -65,8 +65,8 @@ public class qd2cf7094dc850e59 {
                if (var7 != null && var7.field_1724 != null && var7.field_1724.field_7512 != null) {
                   if (var7.field_1724.field_7512.field_7763 == var1) {
                      if (f4.L().g(var7, var1, var2, var3, var4)
-                        || t3.c().T(var7, var1, var2, var3, var4)
-                        || ux.o().L(var7, var1, var2, var3, var4)
+                        || t3.c$ast3().T(var7, var1, var2, var3, var4)
+                        || ux.o$asux().L(var7, var1, var2, var3, var4)
                         || yb.b().e(var7, var1, var2, var3, var4)) {
                         var6.cancel();
                      }
@@ -141,7 +141,7 @@ public class qd2cf7094dc850e59 {
             tw.s().l(var3.method_17777());
          }
 
-         if (ux.o().c(var1.method_5998(var2)) && var1.method_73183().method_8320(var3.method_17777()).method_26204() instanceof class_2275) {
+         if (ux.o$asux().c(var1.method_5998(var2)) && var1.method_73183().method_8320(var3.method_17777()).method_26204() instanceof class_2275) {
             var4.setReturnValue(class_1269.field_5814);
          } else if (ju.b().X(class_310.method_1551(), var2, var3)) {
             var4.setReturnValue(class_1269.field_5812);
@@ -150,7 +150,7 @@ public class qd2cf7094dc850e59 {
             && qc.i().Z(var3.method_17777())) {
             if (var2 == class_1268.field_5808) {
                class_310 var5 = class_310.method_1551();
-               yu var6 = yu.o();
+               yu var6 = yu.o$asyu();
                if (var6.o(var5, var3.method_17777()) || var6.K(var5, var3.method_17777())) {
                   var4.setReturnValue(class_1269.field_5812);
                }
@@ -167,7 +167,7 @@ public class qd2cf7094dc850e59 {
          var3.setReturnValue(class_1269.field_5814);
       } else if (var2 == class_1268.field_5808 && !il.p()) {
          var3.setReturnValue(class_1269.field_5814);
-      } else if (q7.L().blocksUserInteraction() || ux.o().c(var1.method_5998(var2))) {
+      } else if (q7.L().blocksUserInteraction() || ux.o$asux().c(var1.method_5998(var2))) {
          var3.setReturnValue(class_1269.field_5814);
       } else if (var2 == class_1268.field_5808) {
          bk var4 = bk.W();
@@ -177,7 +177,7 @@ public class qd2cf7094dc850e59 {
             if (var6 >= 0 && var6 <= 8) {
                int var7 = var1.method_31548().method_67532();
                if (var7 != var6) {
-                  var4.i();
+                  var4.i$asvoid();
 
                   try {
                      var5.method_1562().method_52787(new class_2868(var6));

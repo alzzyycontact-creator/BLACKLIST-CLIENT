@@ -55,7 +55,7 @@ final class i6 {
    private final WindowProc C;
    private final boolean D;
    private final Thread q;
-   private final AtomicReference<i6.r> H = new AtomicReference<>();
+   private final AtomicReference<i6.Type_r> H = new AtomicReference<>();
    private final AtomicReference<ByteBuffer> A = new AtomicReference<>();
    private volatile boolean m = true;
    private volatile long f = -1L;
@@ -197,7 +197,7 @@ final class i6 {
       }
 
       MemoryUtil.memCopy(MemoryUtil.memAddress(var5), MemoryUtil.memAddress(var7), var6);
-      i6.r var8 = this.H.getAndSet(new i6.r(var1, var3, var4, var7));
+      i6.Type_r var8 = this.H.getAndSet(new i6.Type_r(var1, var3, var4, var7));
       if (var8 != null) {
          this.A.compareAndSet(null, var8.pixels());
       }
@@ -226,7 +226,7 @@ final class i6 {
          }
 
          while (this.m) {
-            i6.r var10 = this.H.getAndSet(null);
+            i6.Type_r var10 = this.H.getAndSet(null);
             if (var10 == null) {
                LockSupport.parkNanos(50000000L);
             } else {
@@ -332,6 +332,6 @@ final class i6 {
       }
    }
 
-   private record r(long sequence, int width, int height, ByteBuffer pixels) {
+   private record Type_r(long sequence, int width, int height, ByteBuffer pixels) {
    }
 }

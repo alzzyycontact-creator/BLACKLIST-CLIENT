@@ -16,7 +16,7 @@ public final class u4 {
       return Normalizer.normalize(var0, Form.NFKC).replaceAll("[§&][0-9a-fk-orxA-FK-ORX]", "").replaceAll("\\p{Cf}", "").strip();
    }
 
-   public static int r(String var0) {
+   public static int r$asint(String var0) {
       Matcher var1 = y.matcher(Z(var0));
       if (!var1.find()) {
          return -1;
@@ -26,9 +26,9 @@ public final class u4 {
       return var1.find() ? -1 : var2;
    }
 
-   public static boolean r(String var0) {
+   public static boolean r$asboolean(String var0) {
       Matcher var1 = y.matcher(Z(var0));
-      return r(var0) > 0 && var1.find() && var1.group(2) != null;
+      return r$asint(var0) > 0 && var1.find() && var1.group(2) != null;
    }
 
    public static u4.d I(int var0, int var1, boolean var2, int var3) {

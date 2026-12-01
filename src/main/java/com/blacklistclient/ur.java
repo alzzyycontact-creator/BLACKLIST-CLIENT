@@ -64,23 +64,23 @@ public final class ur {
       w5.Y(var0, var1, var7 + (var5 ? 5 : 7), q2.e(var4, 17.0, 13.0), ez.a);
    }
 
-   private static List<ur.z> z(String var0, String var1, String var2, String var3) {
+   private static List<ur.Type_z> z(String var0, String var1, String var2, String var3) {
       HUDModule var4 = HUDModule.y();
       ArrayList var5 = new ArrayList();
       if (var4 == null || var4.r.getValue()) {
-         var5.add(new ur.z(var0, ur.n.g));
+         var5.add(new ur.Type_z(var0, ur.Type_n.g));
       }
 
       if (var4 == null || var4.U.getValue()) {
-         var5.add(new ur.z(var1, ur.n.G));
+         var5.add(new ur.Type_z(var1, ur.Type_n.G));
       }
 
       if (var4 == null || var4.D.getValue()) {
-         var5.add(new ur.z(var2, ur.n.o));
+         var5.add(new ur.Type_z(var2, ur.Type_n.o));
       }
 
       if (!var3.isEmpty() && (var4 == null || var4.f.getValue())) {
-         var5.add(new ur.z(var3, ur.n.r));
+         var5.add(new ur.Type_z(var3, ur.Type_n.r));
       }
 
       return var5;
@@ -91,7 +91,7 @@ public final class ur {
    }
 
    public static int f(String var0, String var1, String var2, String var3) {
-      return J(z(var0, var1, var2, var3).stream().mapToInt(ur.z::width).toArray());
+      return J(z(var0, var1, var2, var3).stream().mapToInt(ur.Type_z::width).toArray());
    }
 
    public static int r(double var0) {
@@ -244,7 +244,7 @@ public final class ur {
          int var44 = var25 + 12;
          double var45 = q2.g(var22, 30.0, 13.0);
 
-         for (ur.z var47 : var18) {
+         for (ur.Type_z var47 : var18) {
             int var48 = var44;
             switch (var47.kind()) {
                case g:
@@ -259,7 +259,7 @@ public final class ur {
                   var44 += 17;
             }
 
-            if (var47.kind() == ur.n.r) {
+            if (var47.kind() == ur.Type_n.r) {
                X(var0, var47.label(), var44, var45, var13);
             } else {
                w5.y(var0, var47.label(), var44, var45, 13.0, -1);
@@ -487,14 +487,14 @@ public final class ur {
       return var1 > 150.0 ? -15197408 : -986637;
    }
 
-   private enum n {
+   private enum Type_n {
       g,
       G,
       o,
       r;
    }
 
-   private record z(String label, ur.n kind) {
+   private record Type_z(String label, ur.Type_n kind) {
       int width() {
          int var1 = w5.A(this.label, 13.0);
 

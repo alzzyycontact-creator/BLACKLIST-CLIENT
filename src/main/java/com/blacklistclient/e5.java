@@ -12,7 +12,7 @@ public final class e5 {
       if (var0.equals("Auto") || var0.equals("Aura")) {
          AuraModule var3 = AuraModule.R();
          if (var3 != null) {
-            var2 = var3.B();
+            var2 = var3.B$asclass_1309();
          }
       }
 

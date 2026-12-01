@@ -86,7 +86,7 @@ public final class q2 {
 
    private static q2.y a() {
       l = true;
-      return m && ib.o() == uw.r.V ? J : null;
+      return m && ib.o() == uw.Type_r.V ? J : null;
    }
 
    public static double e(double var0, double var2, double var4) {
@@ -134,7 +134,7 @@ public final class q2 {
    }
 
    private static float f(String var0) {
-      return uw.z(var0, uw.r.V);
+      return uw.z(var0, uw.Type_r.V);
    }
 
    public static String K(String var0, double var1, double var3) {
@@ -202,7 +202,7 @@ public final class q2 {
       return var4 == w ? null : var4;
    }
 
-   public static int f(q2.y var0, String var1, float var2, float var3, float var4, float[] var5, q2.v var6) {
+   public static int f(q2.y var0, String var1, float var2, float var3, float var4, float[] var5, q2.Type_v var6) {
       int var7 = 0;
       int var8 = -1;
       float var9 = var2;
@@ -362,10 +362,7 @@ public final class q2 {
       boolean visible() {
          return this.u1 > this.u0;
       }
-   }
 
-   public interface v {
-      float d(String var1, float var2);
    }
 
    private static final class x {
@@ -428,5 +425,9 @@ public final class q2 {
             (var7 + var5.get(3).getAsFloat()) / var2
          );
       }
+   }
+   @FunctionalInterface
+   public interface Type_v {
+      float d(String var1, float var2);
    }
 }

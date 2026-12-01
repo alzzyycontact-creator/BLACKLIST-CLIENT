@@ -14,6 +14,6 @@ public class q2388611a7fbfbb9f {
    @ModifyReturnValue(method = "method_76298", at = @At("RETURN"))
    private float Z(float var1, long var2) {
       GUIAnimationModule var4 = GUIAnimationModule.Z();
-      return var4 != null && var4.isEnabled() && !var4.w.getValue() && var4.O() ? (float)var4.I((double)(var2 - this.field_64231) / var4.H()) : var1;
+      return var4 != null && var4.isEnabled() && !var4.w.getValue() && var4.O() ? (float)var4.I((double)(var2 - this.field_64231) / var4.H$aslong()) : var1;
    }
 }

@@ -30,13 +30,13 @@ public class q7d34209f1f454971 {
       class_1542 var4 = (class_1542)var1;
       var2 = il.o(var4, var2);
       var2 = f4.L().h(var4, var2);
-      var2 = t3.c().C(var4, var2);
+      var2 = t3.c$ast3().C(var4, var2);
       class_1799 var5 = q7.L().getVisualOverride(var2);
       if (var5 != null) {
          var2 = var5;
       }
 
-      var2 = ux.o().V(var4, var2);
+      var2 = ux.o$asux().V(var4, var2);
       var2 = yb.b().E(var4, var2);
       return bk.W().f(var4.method_5628(), var2);
    }

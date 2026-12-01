@@ -9,6 +9,6 @@ public final class i4 extends o {
 
    @Override
    protected void write(gx var1, ByteBuffer var2) {
-      J(var2, (float)this.T, var1.w.U(), var1.w.D() ? 1.0F : 0.0F, 0.0F);
+      J(var2, (float)this.T, var1.w.U(), var1.w.D$asboolean() ? 1.0F : 0.0F, 0.0F);
    }
 }

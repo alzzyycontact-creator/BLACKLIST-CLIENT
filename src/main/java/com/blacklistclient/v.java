@@ -24,7 +24,7 @@ public class v {
       qq.f().queueForceSequence(var1);
    }
 
-   public void T() {
+   public void T$asvoid() {
       qq.f().clearQueue();
    }
 
@@ -32,7 +32,7 @@ public class v {
       return qq.f().getPendingValue() != -1;
    }
 
-   public int T() {
+   public int T$asint() {
       return qq.f().getPendingValue();
    }
 

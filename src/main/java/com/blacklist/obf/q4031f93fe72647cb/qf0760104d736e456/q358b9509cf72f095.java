@@ -24,7 +24,7 @@ public abstract class q358b9509cf72f095 {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_2818;method_8320(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;")
    )
    private class_2680 t(class_2818 var1, class_2338 var2) {
-      if (this.field_12858 instanceof class_638 && cz.T().z(var2)) {
+      if (this.field_12858 instanceof class_638 && cz.T$ascz().z(var2)) {
          int var3 = var1.method_31602(var2.method_10264());
          return var3 >= 0 && var3 < var1.method_12006().length
             ? var1.method_38259(var3).method_12254(var2.method_10263() & 15, var2.method_10264() & 15, var2.method_10260() & 15)

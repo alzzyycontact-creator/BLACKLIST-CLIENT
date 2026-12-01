@@ -49,7 +49,7 @@ public final class PetsModule extends Module {
       new com.blacklistclient.module.li("Color mode", "Realistic companion palette", "Natural", "Natural", "Theme", "Custom")
    );
    private final com.blacklistclient.module.l0 P = this.addSetting(new com.blacklistclient.module.l0("Custom color", "Realistic companion glow", -1459895));
-   private final Map<String, PetsModule.a> p = new LinkedHashMap<>();
+   private final Map<String, PetsModule.Type_a> p = new LinkedHashMap<>();
    private Object R;
    private Object I;
    private class_243 j;
@@ -70,9 +70,9 @@ public final class PetsModule extends Module {
    private int S;
    private boolean F;
    private String b;
-   private final ArrayDeque<PetsModule.d> O = new ArrayDeque<>();
-   private final ArrayDeque<PetsModule.o> d = new ArrayDeque<>();
-   private PetsModule.o E;
+   private final ArrayDeque<PetsModule.Type_d> O = new ArrayDeque<>();
+   private final ArrayDeque<PetsModule.Type_o> d = new ArrayDeque<>();
+   private PetsModule.Type_o E;
    private long U;
    private long a;
    private PetsModule.t M;
@@ -86,10 +86,10 @@ public final class PetsModule extends Module {
       this.N.O(() -> !this.K.getValue());
       this.J.O(() -> this.K.getValue());
       this.H.O(() -> this.K.getValue());
-      this.p.put("Dragon", new PetsModule.a("Dragon", 50, "Scales", "Obsidian", "Gold"));
-      this.p.put("Jellyfish", new PetsModule.a("Jellyfish", 70, "Glass", "Energy", "Crystal"));
-      this.p.put("Rune Orb", new PetsModule.a("Rune Orb", 70, "Glass", "Crystal", "Obsidian"));
-      this.p.put("Ghost", new PetsModule.a("Ghost", 50, "Wisp", "Silk", "Glass"));
+      this.p.put("Dragon", new PetsModule.Type_a("Dragon", 50, "Scales", "Obsidian", "Gold"));
+      this.p.put("Jellyfish", new PetsModule.Type_a("Jellyfish", 70, "Glass", "Energy", "Crystal"));
+      this.p.put("Rune Orb", new PetsModule.Type_a("Rune Orb", 70, "Glass", "Crystal", "Obsidian"));
+      this.p.put("Ghost", new PetsModule.Type_a("Ghost", 50, "Wisp", "Silk", "Glass"));
       this.T.a(var1 -> {
          if (!var1) {
             this.C();
@@ -113,10 +113,10 @@ public final class PetsModule extends Module {
       return List.of(this.L, this.r, this.f, this.T);
    }
 
-   public List<com.blacklistclient.module.lb<?>> D() {
+   public List<com.blacklistclient.module.lb<?>> D$asList() {
       ArrayList var1 = new ArrayList<>(List.of(this.Q, this.P));
 
-      for (PetsModule.a var3 : this.p.values()) {
+      for (PetsModule.Type_a var3 : this.p.values()) {
          var1.addAll(List.of(var3.j, var3.F, var3.C));
       }
 
@@ -126,7 +126,7 @@ public final class PetsModule extends Module {
    public List<com.blacklistclient.module.lb<?>> q() {
       ArrayList var1 = new ArrayList();
 
-      for (PetsModule.a var3 : this.p.values()) {
+      for (PetsModule.Type_a var3 : this.p.values()) {
          var1.addAll(List.of(var3.Q, var3.A));
       }
 
@@ -169,7 +169,7 @@ public final class PetsModule extends Module {
    }
 
    private void C() {
-      PetsModule.o var1 = this.E;
+      PetsModule.Type_o var1 = this.E;
       long var2 = this.U;
       List var4 = List.copyOf(this.d);
       this.E = null;
@@ -182,7 +182,7 @@ public final class PetsModule extends Module {
          }
       }
 
-      for (PetsModule.o var7 : var4) {
+      for (PetsModule.Type_o var7 : var4) {
          var5.z(var7.title, var7.text, var7.type, var7.duration);
       }
    }
@@ -298,7 +298,7 @@ public final class PetsModule extends Module {
                   j_.H();
                }
 
-               PetsModule.a var36 = this.p.getOrDefault(var5, this.p.get("Dragon"));
+               PetsModule.Type_a var36 = this.p.getOrDefault(var5, this.p.get("Dragon"));
                int var32;
                int var33;
                double var34;
@@ -337,7 +337,7 @@ public final class PetsModule extends Module {
                      class_243 var50 = var22.method_1031(
                         this.v.nextGaussian() * 0.06 * var9, this.v.nextGaussian() * 0.06 * var9, this.v.nextGaussian() * 0.06 * var9
                      );
-                     this.O.addLast(new PetsModule.d(var50, this.i, 0.8 + this.v.nextDouble() * 0.8, 0.8 + this.v.nextDouble() * 0.8));
+                     this.O.addLast(new PetsModule.Type_d(var50, this.i, 0.8 + this.v.nextDouble() * 0.8, 0.8 + this.v.nextDouble() * 0.8));
 
                      while (this.O.size() > 96) {
                         this.O.removeFirst();
@@ -410,7 +410,7 @@ public final class PetsModule extends Module {
       return var0.equals("Tung Tung Tung Sahur");
    }
 
-   public boolean D() {
+   public boolean D$asboolean() {
       return !this.isEnabled() ? false : this.M != null && this.M.glowStrength > 0.0;
    }
 
@@ -424,7 +424,7 @@ public final class PetsModule extends Module {
 
             jm.M(var1, var3, var2);
 
-            for (PetsModule.d var5 : var3.sparks) {
+            for (PetsModule.Type_d var5 : var3.sparks) {
                double var6 = Math.clamp(1.0 - (var3.time - var5.birth) / var5.lifetime, 0.0, 1.0);
                var1.V(
                   var5.point.field_1352,
@@ -459,7 +459,7 @@ public final class PetsModule extends Module {
                this.E = null;
             }
 
-            this.d.addLast(new PetsModule.o(var1, var2 == null ? "" : var2, var6, Math.max(0L, var4), var3));
+            this.d.addLast(new PetsModule.Type_o(var1, var2 == null ? "" : var2, var6, Math.max(0L, var4), var3));
 
             while (this.d.size() > 4) {
                this.d.removeFirst();
@@ -501,9 +501,9 @@ public final class PetsModule extends Module {
                double var7 = Math.clamp(var5 / 120.0, 0.0, 1.0) * (1.0 - Math.clamp((var5 - this.E.duration) / 220.0, 0.0, 1.0));
                double var9 = Math.clamp(var5 / 220.0, 0.0, 1.0);
                double var11 = 1.0 + 2.70158 * Math.pow(var9 - 1.0, 3.0) + 1.70158 * Math.pow(var9 - 1.0, 2.0);
-               String var13 = uw.n(this.E.title, 220, uw.r.V);
-               String var14 = uw.n(this.E.text, 220, uw.r.n);
-               int var15 = Math.max(90, Math.max(uw.z(var13, uw.r.V), uw.i(var14)) + 24);
+               String var13 = uw.n(this.E.title, 220, uw.Type_r.V);
+               String var14 = uw.n(this.E.text, 220, uw.Type_r.n);
+               int var15 = Math.max(90, Math.max(uw.z(var13, uw.Type_r.V), uw.i(var14)) + 24);
                int var16 = Math.clamp(Math.round(var2.label.x() - var15 / 2.0F), 4, Math.max(4, getMc().method_22683().method_4486() - var15 - 4));
                int var17 = Math.max(4, Math.round(var2.label.y()) - 42);
                var1.method_51448().pushMatrix();
@@ -520,7 +520,7 @@ public final class PetsModule extends Module {
                   }
 
                   gu.N(var1, var16 + 8, var17 + 9, 3.0F, 3.0F, 1.0F, ei.R(this.E.color, var7));
-                  uw.D(var1, var13, var16 + 16, var17 + 5, ei.R(-14539990, var7), uw.r.V);
+                  uw.D(var1, var13, var16 + 16, var17 + 5, ei.R(-14539990, var7), uw.Type_r.V);
                   uw.z(var1, var14, var16 + 8, var17 + 19, ei.R(-11381667, var7));
                } finally {
                   var1.method_51448().popMatrix();
@@ -530,14 +530,14 @@ public final class PetsModule extends Module {
       }
    }
 
-   private final class a {
+   private final class Type_a {
       final com.blacklistclient.module.li j;
       final com.blacklistclient.module.l3 F;
       final com.blacklistclient.module.l0 C;
       final com.blacklistclient.module.lo Q;
       final com.blacklistclient.module.l0 A;
 
-      a(String var2, int var3, String... var4) {
+      Type_a(String var2, int var3, String... var4) {
          this.j = PetsModule.this.addSetting(new com.blacklistclient.module.li(var2 + " finish", "Companion surface finish", var4[0], var4));
          this.F = PetsModule.this.addSetting(new com.blacklistclient.module.l3(var2 + " natural colours", "Use the finish palette", false));
          this.C = PetsModule.this.addSetting(new com.blacklistclient.module.l0(var2 + " colour", "Main companion color", -1459895));
@@ -580,10 +580,10 @@ public final class PetsModule extends Module {
       }
    }
 
-   private record d(class_243 point, double birth, double lifetime, double scale) {
+   private record Type_d(class_243 point, double birth, double lifetime, double scale) {
    }
 
-   private record o(String title, String text, int color, long duration, wt.s type) {
+   private record Type_o(String title, String text, int color, long duration, wt.s type) {
    }
 
    public record t(
@@ -605,7 +605,7 @@ public final class PetsModule extends Module {
       double glowStrength,
       class_243 shadow,
       double shadowAlpha,
-      List<PetsModule.d> sparks,
+      List<PetsModule.Type_d> sparks,
       eg.o label
    ) {
    }

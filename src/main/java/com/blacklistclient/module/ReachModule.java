@@ -34,7 +34,7 @@ public class ReachModule extends Module {
       Z = this;
    }
 
-   public static ReachModule b() {
+   public static ReachModule b$asReachModule() {
       return Z;
    }
 
@@ -161,7 +161,7 @@ public class ReachModule extends Module {
       return this.K();
    }
 
-   public double b() {
+   public double b$asdouble() {
       return getMc().field_1724 == null ? 4.5 : getMc().field_1724.method_55754();
    }
 

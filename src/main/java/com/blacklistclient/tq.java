@@ -91,7 +91,7 @@ public final class tq implements AutoCloseable {
                   var9 = var5.method_60822().comp_753();
                }
 
-               var4.O = new tq.l(var4.Q, var8, var9, var5.method_60822().comp_751(), 0, 0);
+               var4.O = new tq.Type_l(var4.Q, var8, var9, var5.method_60822().comp_751(), 0, 0);
             } catch (Throwable var13) {
                if (var6 != null) {
                   try {
@@ -111,7 +111,7 @@ public final class tq implements AutoCloseable {
       }
    }
 
-   public tq.l a(tq.t var1) {
+   public tq.Type_l a(tq.t var1) {
       return var1.O;
    }
 
@@ -147,7 +147,7 @@ public final class tq implements AutoCloseable {
       this.q = 0;
    }
 
-   public record l(GpuBuffer vertexBuffer, GpuBuffer indexBuffer, class_5595 indexType, int indexCount, int firstIndex, int baseVertex) {
+   public record Type_l(GpuBuffer vertexBuffer, GpuBuffer indexBuffer, class_5595 indexType, int indexCount, int firstIndex, int baseVertex) {
    }
 
    public static final class t {
@@ -156,7 +156,7 @@ public final class tq implements AutoCloseable {
       class_8251 F;
       GpuBuffer Q;
       GpuBuffer a;
-      tq.l O;
+      tq.Type_l O;
 
       t(int var1) {
          this.J = new class_9799(var1);

@@ -60,7 +60,7 @@ public final class l2 {
       return List.of(this.O, this.W);
    }
 
-   public List<com.blacklistclient.module.lb<?>> t() {
+   public List<com.blacklistclient.module.lb<?>> t$asList() {
       return List.of(this.T);
    }
 
@@ -68,7 +68,7 @@ public final class l2 {
       return this.W.getValue();
    }
 
-   public double t() {
+   public double t$asdouble() {
       return this.T.getValue();
    }
 

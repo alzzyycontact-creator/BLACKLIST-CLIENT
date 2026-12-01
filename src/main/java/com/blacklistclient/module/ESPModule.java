@@ -90,7 +90,7 @@ public class ESPModule extends Module {
 
    public List<lb<?>> D() {
       ArrayList var1 = new ArrayList<>(this.P.P());
-      var1.addAll(this.P.t());
+      var1.addAll(this.P.t$asList());
       return List.copyOf(var1);
    }
 
@@ -274,7 +274,7 @@ public class ESPModule extends Module {
                               }
                            } else {
                               if (this.d.G("Filled")) {
-                                 int var25 = ei.R(var21, this.P.t());
+                                 int var25 = ei.R(var21, this.P.t$asdouble());
                                  gu.i(
                                     var1, var16 + var10 + var11, var17 + var10 + var11, var18 - var10 - var11, var19 - var10 - var11, var25, ei.R(var25, 0.45)
                                  );

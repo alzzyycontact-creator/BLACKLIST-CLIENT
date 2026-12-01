@@ -96,7 +96,7 @@ public final class y4 {
                for (int var9 = 0; var9 < var2.field_1724.method_31548().method_5439(); var9++) {
                   class_1799 var10 = var2.field_1724.method_31548().method_5438(var9);
                   if (!var10.method_7960()
-                     && (var3 == null || !var3.w.G("Combat") || y4.w.j.contains(var10.method_7909()))
+                     && (var3 == null || !var3.w.G("Combat") || y4.Type_w.j.contains(var10.method_7909()))
                      && var12.method_7904(var10)
                      && var11.add(var12.method_62836(var10))) {
                      var4.add(
@@ -255,11 +255,11 @@ public final class y4 {
       }
    }
 
-   public record l(String title, String icon, int width, int height, List<y4.z> rows) {
+   private static final class Type_w {
+      static final Set<class_1792> j = Set.of(class_1802.field_8634, class_1802.field_8233, class_1802.field_8463, class_1802.field_8367, class_1802.field_8255);
    }
 
-   private static final class w {
-      static final Set<class_1792> j = Set.of(class_1802.field_8634, class_1802.field_8233, class_1802.field_8463, class_1802.field_8367, class_1802.field_8255);
+   public record l(String title, String icon, int width, int height, List<y4.z> rows) {
    }
 
    public record z(String label, String value, class_1799 item, class_640 player, int tint) {

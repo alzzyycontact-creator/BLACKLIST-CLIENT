@@ -88,15 +88,15 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       super("Scaffold", "Bridge beneath your feet with visible player aim and free mouse look", Category.MOVEMENT, -1);
       w = this;
       this.E.a(var1 -> {
-         this.p();
+         this.p$asvoid();
          if (this.isInGame()) {
             this.U = gw.v(mc.field_1724.method_23318());
          }
       });
-      this.e.a(var1 -> this.p());
+      this.e.a(var1 -> this.p$asvoid());
    }
 
-   public static ScaffoldModule y() {
+   public static ScaffoldModule y$asScaffoldModule() {
       return w;
    }
 
@@ -132,7 +132,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    @Override
    public void onEnable() {
       getMc();
-      this.p();
+      this.p$asvoid();
       this.n = 0;
       this.m = mc.field_1687;
       this.r = mc.field_1724;
@@ -158,7 +158,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
 
    @Override
    public void onDisable() {
-      this.p();
+      this.p$asvoid();
       this.m = this.r = null;
       this.n = 0;
       this.p = "Inactive";
@@ -180,7 +180,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       q8.v(this.getName(), "Released placement, independent camera and ledge protection");
    }
 
-   private void p() {
+   private void p$asvoid() {
       this.x = this.F = null;
       this.q = null;
       this.g = 0;
@@ -234,7 +234,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    }
 
    private static boolean P() {
-      wp.z var0 = wp.o();
+      wp.z var0 = wp.o$aswp_z();
       return var0 == wp.z.x || var0 == wp.z.w;
    }
 
@@ -288,7 +288,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    private void m() {
       this.D = mc.field_1724.method_36454();
       this.K = mc.field_1724.method_36455();
-      String var1 = wp.o() == wp.z.w ? "Freecam" : "Freelook";
+      String var1 = wp.o$aswp_z() == wp.z.w ? "Freecam" : "Freelook";
       if (!this.c) {
          this.c = true;
          q8.G(
@@ -320,7 +320,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       }
    }
 
-   public boolean y() {
+   public boolean y$asboolean() {
       return !this.isEnabled()
          ? false
          : this.a() && (this.x != null || this.S && mc.field_1724.field_6012 - this.O >= 0 && mc.field_1724.field_6012 - this.O <= 3);
@@ -415,7 +415,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    public float V(float var1) {
       if (!this.isEnabled()) {
          return var1;
-      } else if (this.isRuntimeActive() && (wp.o() == wp.z.e || !Float.isNaN(f()))) {
+      } else if (this.isRuntimeActive() && (wp.o$aswp_z() == wp.z.e || !Float.isNaN(f()))) {
          mc.field_1724.method_5847(mc.field_1724.method_36454());
          return mc.field_1724.method_36454();
       } else {
@@ -449,7 +449,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
          String var4 = N(var0) ? null : (var0 == getMc().field_1724 ? var2.X(var0) : "another player");
          if (!var1.comp_3164() && var3 == 0 && var4 == null) {
             class_241 var5 = var0.field_3913.field_55868;
-            float var6 = ff.e() && !ff.C() ? wp.o() : var0.method_36454();
+            float var6 = ff.e() && !ff.C() ? wp.o$asfloat() : var0.method_36454();
             double var7 = Math.toRadians(var6);
             class_243 var9 = new class_243(
                var5.field_1343 * Math.cos(var7) - var5.field_1342 * Math.sin(var7), 0.0, var5.field_1342 * Math.cos(var7) + var5.field_1343 * Math.sin(var7)
@@ -534,7 +534,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       return List.copyOf(var1);
    }
 
-   private List<List<class_2338>> p() {
+   private List<List<class_2338>> p$asList() {
       class_243 var1 = com.blacklistclient.j.h().method_1021(this.y.getValue());
       class_243 var2 = mc.field_1724.method_18798().method_18805(1.0, 0.0, 1.0);
       int var3 = gw.v(mc.field_1724.method_23318());
@@ -550,7 +550,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
    }
 
    private boolean P(class_2338 var1) {
-      return this.p().stream().anyMatch(var1x -> var1x.contains(var1));
+      return this.p$asList().stream().anyMatch(var1x -> var1x.contains(var1));
    }
 
    private void I(String var1) {
@@ -585,7 +585,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                   this.l,
                   this.T,
                   this.T.equals("the step looked safe") ? String.format(Locale.ROOT, " (travel bound %.3f blocks)", this.C) : "",
-                  wp.o(),
+                  wp.o$aswp_z(),
                   this.p
                );
             }
@@ -609,10 +609,10 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       this.x = this.F = null;
       this.q = null;
       if (!this.r()) {
-         this.p();
+         this.p$asvoid();
          this.I("Paused: screen, movement, item use or another camera owns control");
       } else {
-         if (!this.y()) {
+         if (!this.y$asboolean()) {
             wp.k(wp.z.e);
             this.U("no block to aim at");
          }
@@ -625,10 +625,10 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
          } else {
             List var2 = this.J();
             if (var2.isEmpty()) {
-               this.p();
+               this.p$asvoid();
                this.I("No suitable blocks in held hands or hotbar");
             } else {
-               List var3 = this.p();
+               List var3 = this.p$asList();
                ArrayList var4 = new ArrayList();
 
                label108:
@@ -639,7 +639,7 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                            class_3965 var11 = fk.c(this, var8, var10, this.H.getValue(), true, this.e.getValue());
                            if (var11 != null) {
                               boolean var12 = fk.N(this, var11.method_17777(), this.H.getValue());
-                              var4.add(new ScaffoldModule.v(var8, var10, var11.method_17777(), var11.method_17780(), var12));
+                              var4.add(new ScaffoldModule.Type_v(var8, var10, var11.method_17777(), var11.method_17780(), var12));
                               if (var12) {
                                  break label108;
                               }
@@ -654,9 +654,11 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
                   }
                }
 
-               int var21 = gw.J(var4.stream().map(ScaffoldModule.v::sentAim).toList(), var4.stream().map(ScaffoldModule.v::pos).toList().indexOf(var1));
+               int var21 = gw.J(
+                  var4.stream().map(ScaffoldModule.Type_v::sentAim).toList(), var4.stream().map(ScaffoldModule.Type_v::pos).toList().indexOf(var1)
+               );
                if (var21 >= 0) {
-                  ScaffoldModule.v var22 = (ScaffoldModule.v)var4.get(var21);
+                  ScaffoldModule.Type_v var22 = (ScaffoldModule.Type_v)var4.get(var21);
                   class_2338 var24 = var22.pos();
                   float[] var10000;
                   if (var22.sentAim()) {
@@ -740,6 +742,6 @@ public final class ScaffoldModule extends Module implements fk.h, uu.m {
       }
    }
 
-   private record v(class_2338 pos, class_1792 item, class_2338 support, class_2350 face, boolean sentAim) {
+   private record Type_v(class_2338 pos, class_1792 item, class_2338 support, class_2350 face, boolean sentAim) {
    }
 }

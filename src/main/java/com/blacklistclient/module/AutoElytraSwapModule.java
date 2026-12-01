@@ -362,7 +362,7 @@ public final class AutoElytraSwapModule extends Module {
    }
 
    private boolean A() {
-      return this.isRuntimeActive() && this.isInGame() && mc.field_1724 == this.G && cr.f() && !mc.field_1724.method_6115() && !AuraModule.d();
+      return this.isRuntimeActive() && this.isInGame() && mc.field_1724 == this.G && cr.f() && !mc.field_1724.method_6115() && !AuraModule.d$asboolean();
    }
 
    private boolean G() {

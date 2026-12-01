@@ -31,7 +31,7 @@ public abstract class qc9511e836f99c012 {
          return new double[]{var0, var2};
       }
 
-      lb.m var5 = lb.X(var4);
+      lb.Type_m var5 = lb.X(var4);
       if (var5 != null) {
          double[] var6 = var5.inverse(var0, var2);
          var0 = var6[0];

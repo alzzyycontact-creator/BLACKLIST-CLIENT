@@ -43,7 +43,7 @@ public final class WingsModule extends Module {
    private final li o = this.addSetting(new li("Style", "Wing design", "Luminous", "Luminous", "Ender Dragon"));
    private final l0 r = this.addSetting(new l0("Dragon Color", "Tints the Ender Dragon texture; white keeps it vanilla and alpha sets opacity", -1));
    public static final int X = 32;
-   private List<WingsModule.o> y = List.of();
+   private List<WingsModule.Type_o> y = List.of();
    private List<WingsModule.u> S = List.of();
    private final IdentityHashMap<Object, ho.b> P = new IdentityHashMap<>();
    private class_638 W;
@@ -188,7 +188,7 @@ public final class WingsModule extends Module {
                      class_4665 var22 = gv.s(var21, this.K);
                      int var23 = var21 instanceof class_10034 var24 && var24.field_53410 ? 1 : 0;
                      float var33 = var22 == null ? var20.k() : i9.s(var20.k(), var15.method_6128(), var15.method_6003() + var1);
-                     ho.z var25 = ho.O(var20.x(), var33, var15.method_6003() + var1, var15.method_5695(var1));
+                     ho.Type_z var25 = ho.O(var20.x(), var33, var15.method_6003() + var1, var15.method_5695(var1));
                      ho.x var26 = ho.M(var17, var20.N(), var20.x(), var33);
                      class_243 var27 = var22 == null ? var19 : mc.field_1773.method_19418().method_71156();
                      Matrix4f var28 = var22 == null
@@ -197,7 +197,7 @@ public final class WingsModule extends Module {
                      Matrix4f var29 = var22 == null
                         ? ho.o(var25, var30, var17, var20.N(), var7, 1)
                         : new Matrix4f(var22.method_23761()).mul(ho.d(var25, var17, var20.N(), var7, 1, (boolean)var23));
-                     var3.add(new WingsModule.o(ho.e(var27, var28, -1, var26, var12, var13, var7), ho.e(var27, var29, 1, var26, var12, var13, var7)));
+                     var3.add(new WingsModule.Type_o(ho.e(var27, var28, -1, var26, var12, var13, var7), ho.e(var27, var29, 1, var26, var12, var13, var7)));
                   }
                }
             }
@@ -253,7 +253,7 @@ public final class WingsModule extends Module {
       if (this.isEnabled()) {
          if (this.isOperational() && this.W == mc.field_1687) {
             for (ho.t var6 : ho.t.values()) {
-               for (WingsModule.o var8 : this.y) {
+               for (WingsModule.Type_o var8 : this.y) {
                   ho.B(var1, var8.left, var6);
                   ho.B(var1, var8.right, var6);
                }
@@ -271,7 +271,7 @@ public final class WingsModule extends Module {
    public void i(f1 var1, cw var2) {
       if (this.isEnabled()) {
          if (this.k()) {
-            for (WingsModule.o var4 : this.y) {
+            for (WingsModule.Type_o var4 : this.y) {
                ho.X(var1, var4.left);
                ho.X(var1, var4.right);
             }
@@ -281,10 +281,10 @@ public final class WingsModule extends Module {
       }
    }
 
-   public record g(boolean dragon, float size, int first, int second, int dragonColor) {
+   private record Type_o(ho.o left, ho.o right) {
    }
 
-   private record o(ho.o left, ho.o right) {
+   public record g(boolean dragon, float size, int first, int second, int dragonColor) {
    }
 
    private record u(class_10017 state, i9.m angles, float size, int color) {

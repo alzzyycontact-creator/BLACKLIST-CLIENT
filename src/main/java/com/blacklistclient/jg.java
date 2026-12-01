@@ -74,7 +74,7 @@ public final class jg {
       return G[var0][var6];
    }
 
-   public static boolean g(jv var0, tq.l var1) {
+   public static boolean g(jv var0, tq.Type_l var1) {
       if (!var0.pipeline().getShaderDefines().comp_3104().contains("CLARITY_JUMP")) {
          return false;
       }

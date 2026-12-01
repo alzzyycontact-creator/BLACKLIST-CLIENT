@@ -31,7 +31,7 @@ public record j1(boolean enabled, int keybind, Map<com.blacklistclient.module.lb
          var1 = jp.G(var1);
       }
 
-      jp.T(var1);
+      jp.T$asvoid(var1);
       boolean var2 = var1.has("enabled") ? h.o(var1.get("enabled")) : var0.isEnabled();
       int var3 = var0.getKeyBind();
       if (var1.has("keybind")) {

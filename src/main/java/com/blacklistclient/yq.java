@@ -63,9 +63,9 @@ public final class yq {
       }
    }
 
-   public static void M(class_310 var0, hu.q var1, String var2, class_1542 var3, String var4, String var5, boolean var6) {
+   public static void M(class_310 var0, hu.Type_q var1, String var2, class_1542 var3, String var4, String var5, boolean var6) {
       if (var0 != null && var0.field_1687 != null && var3.field_6012 <= 20 && !var3.method_31481()) {
-         hu var7 = hu.f();
+         hu var7 = hu.f$ashu();
          if (!var7.N()) {
             class_2338 var8 = var7.F(var1);
             if (var8 != null) {

@@ -120,7 +120,7 @@ public final class SkyShaderModule extends Module {
       return this.G.getValue().floatValue();
    }
 
-   public float g() {
+   public float g$asfloat() {
       return this.H() ? 1.0F : this.Q.getValue().floatValue();
    }
 
@@ -138,12 +138,12 @@ public final class SkyShaderModule extends Module {
       return this.p;
    }
 
-   public boolean g() {
+   public boolean g$asboolean() {
       if (!this.isEnabled()) {
          return false;
       }
 
-      CustomSkyModule var1 = CustomSkyModule.M();
+      CustomSkyModule var1 = CustomSkyModule.M$asCustomSkyModule();
       return this.isRuntimeActive()
          && this.isInGame()
          && (var1 == null || !var1.isOperational())
@@ -152,12 +152,12 @@ public final class SkyShaderModule extends Module {
          && (this.v != t_.g || !this.H.contains(this.M.getValue()));
    }
 
-   public void g() {
+   public void g$asvoid() {
       this.e = false;
    }
 
    public boolean O() {
-      return !this.isEnabled() ? false : this.e && this.g() && this.M.getValue().equals(this.N);
+      return !this.isEnabled() ? false : this.e && this.g$asboolean() && this.M.getValue().equals(this.N);
    }
 
    @Override
@@ -178,7 +178,7 @@ public final class SkyShaderModule extends Module {
          this.I = getMc().field_1687;
       }
 
-      CustomSkyModule var1 = CustomSkyModule.M();
+      CustomSkyModule var1 = CustomSkyModule.M$asCustomSkyModule();
       int var2 = var1 != null && var1.isOperational() ? 1 : 0;
       boolean var4 = false;
       int var3 = var2;
@@ -205,7 +205,7 @@ public final class SkyShaderModule extends Module {
    public boolean g(class_276 var1) {
       if (this.isEnabled()) {
          this.e = false;
-         if (!this.g()) {
+         if (!this.g$asboolean()) {
             return false;
          }
 

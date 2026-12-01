@@ -17,7 +17,7 @@ public final class yn {
    private final Vector3d l = new Vector3d();
    private final Vector3d R = new Vector3d();
    private String C = "";
-   private yn.u H;
+   private yn.Type_u H;
    private int P = 16;
    private int V;
    private int A = -1;
@@ -28,7 +28,7 @@ public final class yn {
    private double E;
    private double X;
    private double O = 8.0;
-   private yn.u r;
+   private yn.Type_u r;
    private double y = 8.0;
 
    public void I() {
@@ -86,7 +86,7 @@ public final class yn {
       }
    }
 
-   public List<yn.u> w(
+   public List<yn.Type_u> w(
       double var1,
       double var3,
       double var5,
@@ -111,7 +111,7 @@ public final class yn {
             var22.remove();
          } else {
             double var24 = u7.T(var23.r / var20);
-            yn.u var26 = var23.p;
+            yn.Type_u var26 = var23.p;
             double var27 = var26.opacity * (1.0 - var24);
             if (var27 >= 0.00392156862745098) {
                var19.add(this.N(var26, var27, var26.age, var23.r / var20));
@@ -133,13 +133,13 @@ public final class yn {
          double var30 = 0.098 * this.O / 0.75625 * var12;
          var30 = Math.min(var30, 1.3 * var36 * this.O / (0.01890625 * Math.max(1.0, var18.applyAsDouble(this.C))));
          var30 = Math.min(var30, 0.154 * this.O / 0.75625);
-         this.r = new yn.u(this.C, this.R.x, this.R.y, this.R.z, var30, 1.0, this.N.x, this.N.y, this.N.z, this.N.w, 0.0, 0.0);
+         this.r = new yn.Type_u(this.C, this.R.x, this.R.y, this.R.z, var30, 1.0, this.N.x, this.N.y, this.N.z, this.N.w, 0.0, 0.0);
          this.u = true;
       }
 
       this.s = Math.min(1.0, this.s + var16 / 0.28);
       this.h += var16;
-      yn.u var34 = new yn.u(this.C, this.r.x, this.r.y, this.r.z, this.r.scale, u7.T(this.s), this.r.qx, this.r.qy, this.r.qz, this.r.qw, this.h, 0.0);
+      yn.Type_u var34 = new yn.Type_u(this.C, this.r.x, this.r.y, this.r.z, this.r.scale, u7.T(this.s), this.r.qx, this.r.qy, this.r.qz, this.r.qw, this.h, 0.0);
       this.H = var34;
       if (var34.opacity >= 0.00392156862745098) {
          var19.add(this.N(var34, var34.opacity, this.h, 0.0));
@@ -148,19 +148,22 @@ public final class yn {
       return List.copyOf(var19);
    }
 
-   private yn.u N(yn.u var1, double var2, double var4, double var6) {
-      return new yn.u(var1.text, this.l.x + var1.x, this.l.y + var1.y, this.l.z + var1.z, var1.scale, var2, var1.qx, var1.qy, var1.qz, var1.qw, var4, var6);
+   private yn.Type_u N(yn.Type_u var1, double var2, double var4, double var6) {
+      return new yn.Type_u(var1.text, this.l.x + var1.x, this.l.y + var1.y, this.l.z + var1.z, var1.scale, var2, var1.qx, var1.qy, var1.qz, var1.qw, var4, var6);
    }
 
    private static final class q {
-      final yn.u p;
+      final yn.Type_u p;
       double r;
 
-      q(yn.u var1) {
+      q(yn.Type_u var1) {
          this.p = var1;
       }
    }
 
-   public record u(String text, double x, double y, double z, double scale, double opacity, double qx, double qy, double qz, double qw, double age, double exit) {
+
+   public record Type_u(
+      String text, double x, double y, double z, double scale, double opacity, double qx, double qy, double qz, double qw, double age, double exit
+   ) {
    }
 }

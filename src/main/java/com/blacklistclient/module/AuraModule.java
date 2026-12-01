@@ -227,7 +227,7 @@ public final class AuraModule extends Module {
       return "Kill Aura";
    }
 
-   public boolean y() {
+   public boolean y$asboolean() {
       return this.n.G("Hold");
    }
 
@@ -238,7 +238,7 @@ public final class AuraModule extends Module {
 
    @Override
    public void toggle() {
-      if (this.y() && mc != null && mc.field_1705 != null && mc.field_1755 == null) {
+      if (this.y$asboolean() && mc != null && mc.field_1705 != null && mc.field_1755 == null) {
          this.setEnabled(true);
       } else {
          super.toggle();
@@ -246,7 +246,7 @@ public final class AuraModule extends Module {
    }
 
    private boolean a() {
-      if (!this.y()) {
+      if (!this.y$asboolean()) {
          return true;
       } else {
          int var1 = this.getKeyBind();
@@ -293,11 +293,11 @@ public final class AuraModule extends Module {
       return List.of(this.h1, this.F, this.hI, this.O, this.K, this.v, this.f, this.hz, this.q);
    }
 
-   public List<lb<?>> x() {
+   public List<lb<?>> x$asList() {
       return List.of(this.he, this.A, this.H, this.t, this.Z, this.u, this.N, this.r, this.hL, this.i, this.hU, this.hH, this.hv, this.G, this.k);
    }
 
-   public List<lb<?>> M() {
+   public List<lb<?>> M$asList() {
       return List.of(this.h6, this.B, this.Y, this.T, this.x);
    }
 
@@ -305,15 +305,15 @@ public final class AuraModule extends Module {
       return List.of(this.hC, this.j, this.hX);
    }
 
-   public List<lb<?>> m() {
+   public List<lb<?>> m$asList() {
       return List.of(this.g, this.hu, this.Q, this.ha, this.hk, this.I);
    }
 
-   public List<lb<?>> n() {
+   public List<lb<?>> n$asList() {
       return List.of(this.hj, this.h, this.L, this.m, this.hP, this.W, this.y);
    }
 
-   public List<lb<?>> y() {
+   public List<lb<?>> y$asList() {
       return List.of(this.hm, this.hb, this.hN, this.h3, this.d, this.l, this.D, this.R, this.a);
    }
 
@@ -352,7 +352,7 @@ public final class AuraModule extends Module {
       this.s = Integer.MIN_VALUE;
       this.h8 = 1.0;
       this.C();
-      this.M();
+      this.M$asvoid();
       if (this.U != null) {
          this.U.reset();
       }
@@ -414,7 +414,7 @@ public final class AuraModule extends Module {
                   this.V.p();
                   this.I("Target acquired: entity=" + this.M.method_5628());
                } else {
-                  this.M();
+                  this.M$asvoid();
                   this.I("Target lost");
                }
 
@@ -426,10 +426,10 @@ public final class AuraModule extends Module {
                c = false;
                this.V.H(var1);
                this.p = 0L;
-               this.M();
+               this.M$asvoid();
                this.C = "No target";
             } else {
-               z var11 = this.Y();
+               z var11 = this.Y$asz();
                if (var11 != this.U) {
                   if (this.U != null) {
                      this.U.reset();
@@ -536,8 +536,8 @@ public final class AuraModule extends Module {
 
                if (this.G.getValue()) {
                   this.P.F(this.k.getValue().intValue());
-                  this.P.X();
-                  if (this.P.X()) {
+                  this.P.X$asvoid();
+                  if (this.P.X$asboolean()) {
                      var29 = this.P.u(var29);
                   }
                } else {
@@ -551,7 +551,7 @@ public final class AuraModule extends Module {
                }
 
                this.x(var29);
-               if (!var24 && !var3 && (!this.G.getValue() || !this.P.X())) {
+               if (!var24 && !var3 && (!this.G.getValue() || !this.P.X$asboolean())) {
                   boolean var57 = com.blacklistclient.module.f.n(var1, var12.method_1014(this.M.method_5871()), var29.j, var29.l, var13, (boolean)var6);
                   l4 var31 = !var2 && !var57 ? var53 : var29;
                   class_1309 var58 = this.M;
@@ -585,7 +585,7 @@ public final class AuraModule extends Module {
                            var31.l,
                            var59,
                            (boolean)var6,
-                           this.n(),
+                           this.n$asl_z(),
                            this.p(),
                            this.Q.getValue(),
                            this.hj.getValue(),
@@ -602,7 +602,7 @@ public final class AuraModule extends Module {
                            this.hH.getValue().floatValue()
                         )
                      );
-                  this.P();
+                  this.P$asvoid();
                   if (var63) {
                      this.I("Attack executed: entity=" + var58.method_5628());
                      if (this.G.getValue()) {
@@ -630,7 +630,7 @@ public final class AuraModule extends Module {
       c = false;
       this.V.H(this.getPlayer());
       this.C();
-      this.M();
+      this.M$asvoid();
       this.C = var1;
    }
 
@@ -652,7 +652,7 @@ public final class AuraModule extends Module {
          class_243 var14 = var1.method_18798();
          double var15 = Math.abs((var14.field_1352 - var13.field_1352) * var5 + (var14.field_1350 - var13.field_1350) * var7);
          boolean var17 = this.F.G("Blatant");
-         double var18 = var15 * this.y() * (var17 ? 0.15 : 0.4);
+         double var18 = var15 * this.y$asdouble() * (var17 ? 0.15 : 0.4);
          double var20 = class_3532.method_15350(var18, 0.0, var17 ? 0.08 : 0.25);
          return Math.max(0.0, var2 - var20);
       } else {
@@ -660,7 +660,7 @@ public final class AuraModule extends Module {
       }
    }
 
-   private double y() {
+   private double y$asdouble() {
       int var1 = mc.field_1724.field_6012;
       if (this.s == Integer.MIN_VALUE || var1 < this.s || var1 - this.s >= 20) {
          double var2 = 1.0;
@@ -787,7 +787,7 @@ public final class AuraModule extends Module {
       );
    }
 
-   private z Y() {
+   private z Y$asz() {
       return switch ((String)this.h1.getValue()) {
          case "FunTime" -> this.z;
          case "Polar" -> this.hw;
@@ -797,11 +797,11 @@ public final class AuraModule extends Module {
       };
    }
 
-   private l.z n() {
+   private l.Type_z n$asl_z() {
       return switch ((String)this.u.getValue()) {
-         case "Always" -> l.z.R;
-         case "None" -> l.z.x;
-         default -> l.z.H;
+         case "Always" -> l.Type_z.R;
+         case "None" -> l.Type_z.x;
+         default -> l.Type_z.H;
       };
    }
 
@@ -833,7 +833,7 @@ public final class AuraModule extends Module {
                return true;
             } else if (this.h.getValue() && this.J()) {
                return true;
-            } else if (this.L.getValue() && this.n()) {
+            } else if (this.L.getValue() && this.n$asboolean()) {
                return true;
             } else if (this.m.getValue() && mc.field_1755 != null) {
                return true;
@@ -856,7 +856,7 @@ public final class AuraModule extends Module {
          : mc.field_1690 != null && mc.field_1690.field_1886.method_1434() && mc.field_1765 != null && mc.field_1765.method_17783() == class_240.field_1332;
    }
 
-   private boolean n() {
+   private boolean n$asboolean() {
       return mc.field_1690 != null && mc.field_1690.field_1904.method_1434()
          ? mc.field_1724.method_6047().method_7909() instanceof class_1747 || mc.field_1724.method_6079().method_7909() instanceof class_1747
          : false;
@@ -890,24 +890,24 @@ public final class AuraModule extends Module {
       return true;
    }
 
-   private void P() {
+   private void P$asvoid() {
       if (this.X) {
          this.E = 1;
       }
 
       this.X = false;
-      this.d();
+      this.d$asvoid();
    }
 
    private void C() {
       this.X = false;
       this.E = 0;
-      this.d();
+      this.d$asvoid();
    }
 
-   private void d() {
+   private void d$asvoid() {
       if (this.hJ && mc.field_1690 != null) {
-         int var1 = this.M();
+         int var1 = this.M$asint();
          int var2;
          if (var1 >= 0 && mc.method_22683() != null) {
             var2 = GLFW.glfwGetMouseButton(mc.method_22683().method_4490(), var1) == 1 ? 1 : 0;
@@ -922,7 +922,7 @@ public final class AuraModule extends Module {
       }
    }
 
-   private int M() {
+   private int M$asint() {
       if (mc.field_1690 == null) {
          return -1;
       }
@@ -965,7 +965,7 @@ public final class AuraModule extends Module {
       t9.O(this, t9.v.m, var1.j, var1.l, 1.0);
    }
 
-   private void M() {
+   private void M$asvoid() {
       wp.k(wp.z.L);
    }
 
@@ -978,8 +978,8 @@ public final class AuraModule extends Module {
       return !this.isEnabled() ? false : this.isRuntimeActive() && this.M != null && cr.W(this);
    }
 
-   public boolean Z() {
-      return !this.isEnabled() ? false : this.G() && this.hI.G("Camera") && this.O.G("None") && wp.o() == wp.z.L;
+   public boolean Z$asboolean() {
+      return !this.isEnabled() ? false : this.G() && this.hI.G("Camera") && this.O.G("None") && wp.o$aswp_z() == wp.z.L;
    }
 
    public static class_10185 j(class_746 var0, class_10185 var1) {
@@ -1003,7 +1003,7 @@ public final class AuraModule extends Module {
             class_10185 var5 = new class_10185(
                var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162(), var1.comp_3163(), var1.comp_3164(), (boolean)var4
             );
-            if (wp.o() == wp.z.L) {
+            if (wp.o$aswp_z() == wp.z.L) {
                double var6 = var2.M.method_23317() - var0.method_23317();
                double var8 = var2.M.method_23321() - var0.method_23321();
                double var10 = class_3532.method_15338(Math.toDegrees(Math.atan2(var8, var6)) - 90.0);
@@ -1084,10 +1084,10 @@ public final class AuraModule extends Module {
       }
    }
 
-   public static boolean d() {
+   public static boolean d$asboolean() {
       if (hO != null && hO.isEnabled()) {
          AuraModule var0 = hO;
-         return var0 != null && var0.isRuntimeActive() && var0.ha.getValue() && x() != null && (var0.X || var0.E > 0);
+         return var0 != null && var0.isRuntimeActive() && var0.ha.getValue() && x$asclass_746() != null && (var0.X || var0.E > 0);
       } else {
          return false;
       }
@@ -1120,7 +1120,7 @@ public final class AuraModule extends Module {
    }
 
    private boolean k() {
-      class_746 var1 = x();
+      class_746 var1 = x$asclass_746();
       if (this.hI.G("Camera") && this.O.G("Targeted") && var1 != null && var1.field_3913 != null && this.M != null) {
          class_241 var2 = var1.field_3913.method_3128();
          if (!(var2.field_1342 <= 0.0F) && !(Math.abs(var2.field_1343) > 0.05F)) {
@@ -1136,7 +1136,7 @@ public final class AuraModule extends Module {
       }
    }
 
-   private static class_746 x() {
+   private static class_746 x$asclass_746() {
       return getMc().field_1724;
    }
 
@@ -1155,24 +1155,24 @@ public final class AuraModule extends Module {
    }
 
    private static boolean X() {
-      wp.z var0 = wp.o();
+      wp.z var0 = wp.o$aswp_z();
       return var0 == wp.z.L || var0 == wp.z.m || var0 == wp.z.u;
    }
 
-   public static float d() {
+   public static float d$asfloat() {
       class_310 var0 = class_310.method_1551();
       return X() ? wp.N(wp.g(), wp.J(), var0.field_1690.method_31044().method_31035())[1] : var0.field_1724.method_36455();
    }
 
    public static class_243 e() {
-      return a_.w(s(), d());
+      return a_.w(s(), d$asfloat());
    }
 
    public double D() {
       return this.A.getValue();
    }
 
-   public class_1309 B() {
+   public class_1309 B$asclass_1309() {
       if (this.isEnabled()) {
          return this.isRuntimeActive() ? this.M : null;
       } else {
@@ -1180,11 +1180,11 @@ public final class AuraModule extends Module {
       }
    }
 
-   public double B() {
+   public double B$asdouble() {
       return this.hC.getValue();
    }
 
-   public double P() {
+   public double P$asdouble() {
       return cr.R(this.A());
    }
 
@@ -1196,7 +1196,7 @@ public final class AuraModule extends Module {
       return !this.isEnabled() ? false : this.isOperational() && this.isInGame() && mc.field_1755 == null && this.hm.getValue() && this.a();
    }
 
-   public float Z() {
+   public float Z$asfloat() {
       return this.hb.getValue().floatValue();
    }
 
@@ -1204,11 +1204,11 @@ public final class AuraModule extends Module {
       return this.hN.getValue();
    }
 
-   public boolean Y() {
+   public boolean Y$asboolean() {
       return !this.isEnabled() ? false : this.isRuntimeActive() && this.M != null && this.h3.getValue() && cr.f() && this.a();
    }
 
-   public float Y() {
+   public float Y$asfloat() {
       return this.d.getValue().floatValue();
    }
 
@@ -1224,11 +1224,11 @@ public final class AuraModule extends Module {
       return this.R.getValue();
    }
 
-   public boolean m() {
+   public boolean m$asboolean() {
       return this.a.getValue();
    }
 
-   public String n() {
+   public String n$asString() {
       if (this.M != null && mc.field_1724 != null) {
          String var1 = cr.l(this.M, this.A(), mc.field_1724.method_5720());
          return "range".equals(var1) ? "Outside reach" : (var1 == null ? "Valid attack ray" : "Inside reach: " + var1);

@@ -69,7 +69,7 @@ public class ItemESPModule extends Module {
    public List<lb<?>> D() {
       ArrayList var1 = new ArrayList<>(this.B.v());
       var1.addAll(this.B.P());
-      var1.addAll(this.B.t());
+      var1.addAll(this.B.t$asList());
       return List.copyOf(var1);
    }
 

@@ -69,7 +69,7 @@ public final class KillFXModule extends Module {
    private final lo S = this.addSetting(new lo("Render Distance", "Maximum distance in blocks", 48.0, 8.0, 64.0, 4.0));
    private final com.blacklistclient.r p = new com.blacklistclient.r();
    private final qm j = new qm();
-   private final ArrayList<KillFXModule.d> d = new ArrayList<>();
+   private final ArrayList<KillFXModule.Type_d> d = new ArrayList<>();
    private List<KillFXModule.x> o = List.of();
    private Object a;
    private Object R;
@@ -79,7 +79,7 @@ public final class KillFXModule extends Module {
    private class_243 g;
    private im K;
    private class_12075 h;
-   private static final RenderStateDataKey<KillFXModule.p> b = RenderStateDataKey.create(() -> "BlackList KillFX confirmed victim");
+   private static final RenderStateDataKey<KillFXModule.Type_p> b = RenderStateDataKey.create(() -> "BlackList KillFX confirmed victim");
 
    public KillFXModule() {
       super("KillFX", "Play cinematic finishers when a player you damaged dies", Category.VISUALS, -1);
@@ -109,11 +109,11 @@ public final class KillFXModule extends Module {
       return List.of(this.u, this.t, this.r);
    }
 
-   public List<lb<?>> x() {
+   public List<lb<?>> x$asList() {
       return List.of(this.S);
    }
 
-   public String j() {
+   public String j$asString() {
       return switch ((String)this.Y.getValue()) {
          case "Execution" -> "Lifts the victim into a double helix, slices the body and drops the skinned pieces onto terrain.";
          case "Singularity" -> "Twists the body into a collapsing star vortex, then releases a sharp ring of light.";
@@ -200,7 +200,7 @@ public final class KillFXModule extends Module {
                } else if (var1.method_11470() == 3 && this.p.M(var4, qo.K())) {
                   if (!(var4.method_73189().method_1025(var2.field_1724.method_73189()) > this.S.getValue() * this.S.getValue())) {
                      double var5 = qo.K();
-                     u8.w var7 = this.x();
+                     u8.w var7 = this.x$asu8_w();
                      int var8 = var7 == u8.w.I ? -19633 : (var7 == u8.w.R ? -5144321 : -10101505);
                      int var9 = var7 == u8.w.I ? -8915729 : (var7 == u8.w.R ? -8328705 : -32547);
                      if (var7 == u8.w.Y) {
@@ -241,15 +241,15 @@ public final class KillFXModule extends Module {
                      u8 var14 = new u8(var7, var4.method_73189(), var12, var5, var10, var4.method_52814().comp_1629() == class_7920.field_41122);
                      List var15 = this.d.stream().filter(var0 -> !var0.J()).toList();
                      if (var15.size() >= 4) {
-                        ((KillFXModule.d)var15.getFirst()).K(var5);
-                        q8.v("KillFX", "Finisher limit reached; retiring the oldest ({}) over {}s", ((KillFXModule.d)var15.getFirst()).a.q, 0.45);
+                        ((KillFXModule.Type_d)var15.getFirst()).K(var5);
+                        q8.v("KillFX", "Finisher limit reached; retiring the oldest ({}) over {}s", ((KillFXModule.Type_d)var15.getFirst()).a.q, 0.45);
                      }
 
                      while (this.d.size() >= 8) {
                         this.d.removeFirst();
                      }
 
-                     KillFXModule.d var16 = new KillFXModule.d(var4, var14, var8, var9, this.u.getValue(), this.t.getValue(), this.r.getValue());
+                     KillFXModule.Type_d var16 = new KillFXModule.Type_d(var4, var14, var8, var9, this.u.getValue(), this.t.getValue(), this.r.getValue());
                      this.d.add(var16);
                      this.N(
                         var16,
@@ -278,7 +278,7 @@ public final class KillFXModule extends Module {
       }
    }
 
-   private u8.w x() {
+   private u8.w x$asu8_w() {
       if (!this.Y.G("Random")) {
          return switch ((String)this.Y.getValue()) {
             case "Execution" -> u8.w.H;
@@ -303,7 +303,7 @@ public final class KillFXModule extends Module {
       }
    }
 
-   public void j() {
+   public void j$asvoid() {
       if (this.isEnabled()) {
          if (this.l()) {
             class_310 var1 = getMc();
@@ -311,7 +311,7 @@ public final class KillFXModule extends Module {
             this.p.I(var2, var1x -> var1x instanceof class_1297 var2x && !var2x.method_31481() && var2x.method_73183() == var1.field_1687);
             this.d.removeIf(var2x -> var2x.a.X(var2) || var2x.J() && var2 - var2x.q >= 0.45);
 
-            for (KillFXModule.d var5 : this.d) {
+            for (KillFXModule.Type_d var5 : this.d) {
                if (var5.p && !var5.B.method_31481() && var5.B.method_5805() && !var5.J()) {
                   var5.K(var2);
                   q8.v("KillFX", "Victim id={} alive again; retiring its {} finisher", var5.B.method_5628(), var5.a.q);
@@ -319,10 +319,10 @@ public final class KillFXModule extends Module {
 
                var5.p = (boolean)(var5.p | (!var5.B.method_5805() ? 1 : 0));
                var5.a.t(var2, (var1x, var2x) -> i3.c(var1.field_1687, var1x, var2x));
-               KillFXModule.t[] var6 = v(var5.a.q);
+               KillFXModule.Type_t[] var6 = v(var5.a.q);
 
                while (var5.i < var6.length && var2 - var5.a.l >= var6[var5.i].time()) {
-                  KillFXModule.t var7 = var6[var5.i++];
+                  KillFXModule.Type_t var7 = var6[var5.i++];
                   var5.b = true;
                   if (!var5.J()) {
                      this.N(var5, var7.event(), var7.pitch());
@@ -333,40 +333,40 @@ public final class KillFXModule extends Module {
       }
    }
 
-   private static KillFXModule.t[] v(u8.w var0) {
+   private static KillFXModule.Type_t[] v(u8.w var0) {
       return switch (var0) {
-         case H -> new KillFXModule.t[]{new KillFXModule.t(0.85, (class_3414)class_3417.field_14896.comp_349(), 1.25F)};
-         case R -> new KillFXModule.t[]{new KillFXModule.t(1.9, (class_3414)class_3417.field_23117.comp_349(), 1.25F)};
-         case K -> new KillFXModule.t[]{new KillFXModule.t(1.62, class_3417.field_14794, 1.25F)};
-         case e -> new KillFXModule.t[]{new KillFXModule.t(1.56, class_3417.field_14833, 1.25F)};
-         case Y -> new KillFXModule.t[]{new KillFXModule.t(1.85, class_3417.field_43154, 1.25F)};
-         case I -> new KillFXModule.t[]{new KillFXModule.t(1.25, class_3417.field_19344, 1.25F)};
-         case y -> new KillFXModule.t[]{
-            new KillFXModule.t(1.0, class_3417.field_14703, 1.4F),
-            new KillFXModule.t(3.2, (class_3414)class_3417.field_49049.comp_349(), 1.1F),
-            new KillFXModule.t(5.0, class_3417.field_26980, 0.9F)
+         case H -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(0.85, (class_3414)class_3417.field_14896.comp_349(), 1.25F)};
+         case R -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(1.9, (class_3414)class_3417.field_23117.comp_349(), 1.25F)};
+         case K -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(1.62, class_3417.field_14794, 1.25F)};
+         case e -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(1.56, class_3417.field_14833, 1.25F)};
+         case Y -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(1.85, class_3417.field_43154, 1.25F)};
+         case I -> new KillFXModule.Type_t[]{new KillFXModule.Type_t(1.25, class_3417.field_19344, 1.25F)};
+         case y -> new KillFXModule.Type_t[]{
+            new KillFXModule.Type_t(1.0, class_3417.field_14703, 1.4F),
+            new KillFXModule.Type_t(3.2, (class_3414)class_3417.field_49049.comp_349(), 1.1F),
+            new KillFXModule.Type_t(5.0, class_3417.field_26980, 0.9F)
          };
-         case v -> new KillFXModule.t[]{
-            new KillFXModule.t(0.95, class_3417.field_26980, 1.6F),
-            new KillFXModule.t(1.32, class_3417.field_15081, 0.75F),
-            new KillFXModule.t(1.87, class_3417.field_26943, 1.3F)
+         case v -> new KillFXModule.Type_t[]{
+            new KillFXModule.Type_t(0.95, class_3417.field_26980, 1.6F),
+            new KillFXModule.Type_t(1.32, class_3417.field_15081, 0.75F),
+            new KillFXModule.Type_t(1.87, class_3417.field_26943, 1.3F)
          };
-         case G -> new KillFXModule.t[]{
-            new KillFXModule.t(0.7, (class_3414)class_3417.field_14725.comp_349(), 0.75F),
-            new KillFXModule.t(1.1, (class_3414)class_3417.field_14725.comp_349(), 0.9F),
-            new KillFXModule.t(1.45, (class_3414)class_3417.field_14725.comp_349(), 1.05F),
-            new KillFXModule.t(1.75, (class_3414)class_3417.field_14725.comp_349(), 1.25F),
-            new KillFXModule.t(2.0, (class_3414)class_3417.field_14725.comp_349(), 1.5F),
-            new KillFXModule.t(2.3, class_3417.field_14627, 1.6F),
-            new KillFXModule.t(2.6, (class_3414)class_3417.field_14624.comp_349(), 0.5F),
-            new KillFXModule.t(2.64, (class_3414)class_3417.field_18310.comp_349(), 0.5F),
-            new KillFXModule.t(2.82, class_3417.field_49924, 0.8F),
-            new KillFXModule.t(3.25, class_3417.field_15008, 0.85F)
+         case G -> new KillFXModule.Type_t[]{
+            new KillFXModule.Type_t(0.7, (class_3414)class_3417.field_14725.comp_349(), 0.75F),
+            new KillFXModule.Type_t(1.1, (class_3414)class_3417.field_14725.comp_349(), 0.9F),
+            new KillFXModule.Type_t(1.45, (class_3414)class_3417.field_14725.comp_349(), 1.05F),
+            new KillFXModule.Type_t(1.75, (class_3414)class_3417.field_14725.comp_349(), 1.25F),
+            new KillFXModule.Type_t(2.0, (class_3414)class_3417.field_14725.comp_349(), 1.5F),
+            new KillFXModule.Type_t(2.3, class_3417.field_14627, 1.6F),
+            new KillFXModule.Type_t(2.6, (class_3414)class_3417.field_14624.comp_349(), 0.5F),
+            new KillFXModule.Type_t(2.64, (class_3414)class_3417.field_18310.comp_349(), 0.5F),
+            new KillFXModule.Type_t(2.82, class_3417.field_49924, 0.8F),
+            new KillFXModule.Type_t(3.25, class_3417.field_15008, 0.85F)
          };
       };
    }
 
-   private void N(KillFXModule.d var1, class_3414 var2, float var3) {
+   private void N(KillFXModule.Type_d var1, class_3414 var2, float var3) {
       if (var1.Z && !(var1.w <= 0.0) && getMc().field_1687 != null) {
          class_243 var4 = var1.a.z;
          float var10006 = (float)var1.w;
@@ -392,7 +392,7 @@ public final class KillFXModule extends Module {
             this.j.t();
             ArrayList var8 = new ArrayList();
 
-            for (KillFXModule.d var10 : this.d) {
+            for (KillFXModule.Type_d var10 : this.d) {
                if (!(var10.a.z.method_1025(var2) > this.S.getValue() * this.S.getValue())) {
                   if (var10.z == null) {
                      if (!(gv.i(var10.B, 1.0F) instanceof class_10055 var12)) {
@@ -439,8 +439,8 @@ public final class KillFXModule extends Module {
                         );
                   }
 
-                  jo.c var21 = null;
-                  g4.j var22 = null;
+                  jo.Type_c var21 = null;
+                  g4.Type_j var22 = null;
                   if (var10.a.q == u8.w.e) {
                      j_.g();
                      if (var10.N == null) {
@@ -481,9 +481,9 @@ public final class KillFXModule extends Module {
    public void H(class_1297 var1, class_10017 var2) {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && var1.method_73183() == this.a) {
-            for (KillFXModule.d var4 : this.d) {
+            for (KillFXModule.Type_d var4 : this.d) {
                if (var4.B == var1) {
-                  var2.setData(b, new KillFXModule.p(var1, this.a, this.f));
+                  var2.setData(b, new KillFXModule.Type_p(var1, this.a, this.f));
                   return;
                }
             }
@@ -497,7 +497,7 @@ public final class KillFXModule extends Module {
       }
 
       if (this.isRuntimeActive() && wc.l() && wc.U("KillFX") && !gv.a()) {
-         KillFXModule.p var2 = (KillFXModule.p)var1.getData(b);
+         KillFXModule.Type_p var2 = (KillFXModule.Type_p)var1.getData(b);
          if (var2 != null && var2.world == getMc().field_1687 && var2.generation == t_.g) {
             for (KillFXModule.x var4 : this.o) {
                if (var4.owner.B == var2.victim
@@ -552,7 +552,7 @@ public final class KillFXModule extends Module {
       }
    }
 
-   private static final class d {
+   private static final class Type_d {
       final class_742 B;
       final u8 a;
       final int O;
@@ -568,7 +568,7 @@ public final class KillFXModule extends Module {
       int i;
       double q = Double.NaN;
 
-      d(class_742 var1, u8 var2, int var3, int var4, boolean var5, boolean var6, double var7) {
+      Type_d(class_742 var1, u8 var2, int var3, int var4, boolean var5, boolean var6, double var7) {
          this.B = var1;
          this.a = var2;
          this.O = var3;
@@ -593,14 +593,14 @@ public final class KillFXModule extends Module {
       }
    }
 
-   private record p(Object victim, Object world, int generation) {
+   private record Type_p(Object victim, Object world, int generation) {
    }
 
-   private record t(double time, class_3414 event, float pitch) {
+   private record Type_t(double time, class_3414 event, float pitch) {
    }
 
    private record x(
-      KillFXModule.d owner, class_10055 skin, u8.s[] parts, double age, class_243 camera, yt.l starPlane, jo.c strike, g4.j floss, int generation, double fade
+      KillFXModule.Type_d owner, class_10055 skin, u8.s[] parts, double age, class_243 camera, yt.l starPlane, jo.Type_c strike, g4.Type_j floss, int generation, double fade
    ) {
    }
 }

@@ -53,7 +53,7 @@ public abstract class q1c7adfcfcd3d4b23 {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1799;method_46651(I)Lnet/minecraft/class_1799;")
    )
    private class_1799 a(class_1799 var1, int var2, Operation<class_1799> var3) {
-      return cz.T().K(var1, (class_1799)var3.call(new Object[]{var1, var2}));
+      return cz.T$ascz().K(var1, (class_1799)var3.call(new Object[]{var1, var2}));
    }
 
    @Inject(method = "method_64508", at = @At("TAIL"))
@@ -67,12 +67,12 @@ public abstract class q1c7adfcfcd3d4b23 {
    private void O(class_1735 var1, int var2, int var3, class_1713 var4, CallbackInfo var5) {
       if (iy.m()) {
          var5.cancel();
-      } else if (var4 == class_1713.field_7790 && cz.T().h(this.field_2797, var1, var3)) {
+      } else if (var4 == class_1713.field_7790 && cz.T$ascz().h(this.field_2797, var1, var3)) {
          var5.cancel();
       } else if (iy.l(var1)) {
          b1.q(class_2561.method_43470("This slot is reserved or awaiting real items. Free a physical slot or finish the operation first."), true);
          var5.cancel();
-      } else if (var4 == class_1713.field_7793 && cz.T().H(this.field_2797.method_34255())) {
+      } else if (var4 == class_1713.field_7793 && cz.T$ascz().H(this.field_2797.method_34255())) {
          b1.q(class_2561.method_43470("These backing stacks are reserved by placed spawners. Move visible stacks individually."), true);
          var5.cancel();
       } else if (var4 == class_1713.field_7791 && var3 >= 0 && var3 < 9 && iy.n()) {
@@ -80,21 +80,21 @@ public abstract class q1c7adfcfcd3d4b23 {
          var5.cancel();
       } else {
          if (var4 == class_1713.field_7794) {
-            cz.T().C(var1);
+            cz.T$ascz().C(var1);
          }
 
          if (var4 == class_1713.field_7791 && var1 != null && var1.method_7677().method_31574(class_1802.field_8606) && var3 >= 0 && var3 < 9) {
-            cz.T().e(iy.E(var3));
+            cz.T$ascz().e(iy.E(var3));
          }
 
-         cz.T().q(this.field_2797, var1);
+         cz.T$ascz().q(this.field_2797, var1);
          iy.U(var1);
       }
    }
 
    @Inject(method = "method_25432", at = @At("HEAD"))
    private void f(CallbackInfo var1) {
-      cz.T().W(((class_437)this).method_25440(), this.field_2797);
+      cz.T$ascz().W(((class_437)this).method_25440(), this.field_2797);
    }
 
    @Inject(method = "method_2383(Lnet/minecraft/class_1735;IILnet/minecraft/class_1713;)V", at = @At("HEAD"))

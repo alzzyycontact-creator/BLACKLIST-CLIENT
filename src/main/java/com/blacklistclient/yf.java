@@ -31,7 +31,7 @@ public final class yf {
       return var0.getFragmentShader();
    }
 
-   public static void o(jv var0, tq.l var1) {
+   public static void o(jv var0, tq.Type_l var1) {
       var0.drawFromBuffer(var1);
    }
 

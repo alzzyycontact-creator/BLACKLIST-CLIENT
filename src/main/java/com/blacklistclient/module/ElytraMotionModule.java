@@ -75,7 +75,7 @@ public final class ElytraMotionModule extends Module {
    public void onEnable() {
       this.I = false;
       this.l = false;
-      this.d();
+      this.d$asvoid();
       this.J = mc.field_1724;
       this.o = mc.field_1687;
    }
@@ -99,7 +99,7 @@ public final class ElytraMotionModule extends Module {
 
       this.I = false;
       this.l = false;
-      this.d();
+      this.d$asvoid();
       this.J = null;
       this.o = null;
    }
@@ -110,12 +110,12 @@ public final class ElytraMotionModule extends Module {
          cr.p(this);
          this.I = false;
          this.l = false;
-         this.d();
+         this.d$asvoid();
       } else if (j.k()) {
          boolean var5 = false;
          int var4 = this.y;
          if (Integer.signum(var4) >>> 31 == 0 && !this.E()) {
-            this.d();
+            this.d$asvoid();
             this.I = false;
             q8.v("ElytraMotion", "Equipment changed externally; released swap ownership");
          }
@@ -131,11 +131,11 @@ public final class ElytraMotionModule extends Module {
             if (this.C.getValue()) {
                boolean var7 = false;
                int var6 = this.y;
-               if ((Integer.signum(var6) >>> 31 ^ 1) == 0 && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833) && this.d()) {
+               if ((Integer.signum(var6) >>> 31 ^ 1) == 0 && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833) && this.d$asboolean()) {
                   cr.y(
                      this,
                      this::M,
-                     () -> this.k() && this.C.getValue() && this.d() && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
+                     () -> this.k() && this.C.getValue() && this.d$asboolean() && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
                   );
                }
             }
@@ -148,8 +148,8 @@ public final class ElytraMotionModule extends Module {
 
             boolean var3 = false;
             int var2 = this.y;
-            if (Integer.signum(var2) >>> 31 == 0 && this.d()) {
-               cr.y(this, this::e, () -> !this.k() && this.E() && this.d());
+            if (Integer.signum(var2) >>> 31 == 0 && this.d$asboolean()) {
+               cr.y(this, this::e, () -> !this.k() && this.E() && this.d$asboolean());
             } else {
                boolean var9 = false;
                byte var8 = this.l;
@@ -192,7 +192,7 @@ public final class ElytraMotionModule extends Module {
          && (var1 == null || !var1.E());
    }
 
-   private boolean d() {
+   private boolean d$asboolean() {
       return this.C() && cr.f();
    }
 
@@ -259,7 +259,7 @@ public final class ElytraMotionModule extends Module {
          O(this.y);
          if (mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)) {
             q8.v("ElytraMotion", "Restored owned elytra");
-            this.d();
+            this.d$asvoid();
          } else {
             q8.L("ElytraMotion", "Elytra restore prediction differed; retaining ownership for retry");
          }
@@ -274,7 +274,7 @@ public final class ElytraMotionModule extends Module {
       var1.field_1761.method_2906(var2, var0, 0, class_1713.field_7790, var1.field_1724);
    }
 
-   private void d() {
+   private void d$asvoid() {
       this.y = -1;
       this.X = class_1799.field_8037;
       this.E = class_1799.field_8037;

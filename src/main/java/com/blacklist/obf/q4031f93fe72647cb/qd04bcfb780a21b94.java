@@ -20,8 +20,8 @@ public class qd04bcfb780a21b94 {
    @Inject(method = "method_42591", at = @At("RETURN"))
    private void A(class_7285 var1, class_4184 var2, class_638 var3, float var4, class_9779 var5, CallbackInfo var6) {
       if (!wi.s()) {
-         CustomSkyModule var7 = CustomSkyModule.M();
-         if (CustomSkyModule.h()) {
+         CustomSkyModule var7 = CustomSkyModule.M$asCustomSkyModule();
+         if (CustomSkyModule.h$asboolean()) {
             float var8 = var7.f();
             var1.field_60582 *= var8;
             var1.field_60584 *= var8;
@@ -40,15 +40,15 @@ public class qd04bcfb780a21b94 {
    @Inject(method = "method_71654", at = @At("RETURN"), cancellable = true)
    private void O(class_638 var1, class_4184 var2, int var3, float var4, CallbackInfoReturnable<Integer> var5) {
       if (!wi.s()) {
-         CustomSkyModule var6 = CustomSkyModule.M();
+         CustomSkyModule var6 = CustomSkyModule.M$asCustomSkyModule();
          SkyShaderModule var7 = SkyShaderModule.y();
-         if (CustomSkyModule.h()) {
+         if (CustomSkyModule.h$asboolean()) {
             if (!var6.z()) {
                return;
             }
 
             var5.setReturnValue(var6.Y().horizon());
-         } else if (var7 != null && var7.g()) {
+         } else if (var7 != null && var7.g$asboolean()) {
             var5.setReturnValue(var7.u());
          }
       }

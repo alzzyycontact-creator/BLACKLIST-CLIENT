@@ -108,7 +108,7 @@ public class wt implements HudElement {
          wc.G(var1);
          int var17 = var3.method_22683().method_4486();
          int var18 = var3.method_22683().method_4502();
-         k.l var6 = com.blacklistclient.k.m("notifications");
+         k.Type_l var6 = com.blacklistclient.k.m("notifications");
          var6.L = 260;
          var6.F = 178;
          var6.O(var17, var18);
@@ -149,7 +149,7 @@ public class wt implements HudElement {
       }
    }
 
-   private static void V(class_332 var0, k.l var1, int var2, int var3, int var4, int var5, int var6, String var7, String var8, wt.s var9, double var10) {
+   private static void V(class_332 var0, k.Type_l var1, int var2, int var3, int var4, int var5, int var6, String var7, String var8, wt.s var9, double var10) {
       var1.e(var0, var1.l(var2), var1.M(var3));
 
       try {
@@ -190,12 +190,12 @@ public class wt implements HudElement {
       return Math.min(260, 52 + Z(var0, var1) + 14);
    }
 
-   private static wt.a X(String var0) {
-      return "Enabled".equals(var0) ? wt.a.q : ("Disabled".equals(var0) ? wt.a.V : wt.a.N);
+   private static wt.Type_a X(String var0) {
+      return "Enabled".equals(var0) ? wt.Type_a.q : ("Disabled".equals(var0) ? wt.Type_a.V : wt.Type_a.N);
    }
 
    private static String T(String var0, wt.s var1) {
-      if (X(var0) != wt.a.N) {
+      if (X(var0) != wt.Type_a.N) {
          return "power";
       }
 
@@ -207,9 +207,9 @@ public class wt implements HudElement {
    }
 
    private static int o(String var0, wt.s var1) {
-      wt.a var2 = X(var0);
-      if (var2 != wt.a.N) {
-         return var2 == wt.a.q ? ez.a : -6908266;
+      wt.Type_a var2 = X(var0);
+      if (var2 != wt.Type_a.N) {
+         return var2 == wt.Type_a.q ? ez.a : -6908266;
       }
 
       return switch (var1) {
@@ -242,7 +242,7 @@ public class wt implements HudElement {
       }
    }
 
-   private enum a {
+   private enum Type_a {
       N,
       q,
       V;

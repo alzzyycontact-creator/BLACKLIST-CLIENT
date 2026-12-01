@@ -39,7 +39,7 @@ public final class gm {
    private static int G = -1;
    private static final g7 g = new g7(0L);
 
-   static List<ChinaHatModule.a> O() {
+   static List<ChinaHatModule.a> O$asList() {
       ChinaHatModule var0 = ChinaHatModule.h();
       return var0 == null ? List.of() : var0.Y();
    }
@@ -51,10 +51,10 @@ public final class gm {
 
    static boolean i() {
       HeadlessKorbloxModule var0 = HeadlessKorbloxModule.e();
-      return var0 != null && var0.s() || O().stream().anyMatch(ChinaHatModule.a::dominus);
+      return var0 != null && var0.s() || O$asList().stream().anyMatch(ChinaHatModule.a::dominus);
    }
 
-   static yv O() {
+   static yv O$asyv() {
       HeadlessKorbloxModule var0 = HeadlessKorbloxModule.e();
       return var0 == null ? null : var0.w();
    }
@@ -98,7 +98,7 @@ public final class gm {
       return var4 == null ? var2 : var4.E(var2);
    }
 
-   static void o(class_10055 var0, yx.k var1) {
+   static void o(class_10055 var0, yx.Type_k var1) {
       float var2 = var1.walkSpeed() / 4.0F;
       var0.field_53537 = Math.clamp(var2 * 300.0F, 0.0F, 150.0F);
       var0.field_53538 = 0.0F;
@@ -111,11 +111,11 @@ public final class gm {
       return var0.comp_1627() != null && class_310.method_1551().field_1690.method_32594(class_1664.field_7559) ? var0.comp_1627().comp_3627() : null;
    }
 
-   gm.o w(class_2960 var1, List<ChinaHatModule.a> var2, WingsModule.g var3, yx.k var4, class_9950 var5) {
+   gm.o w(class_2960 var1, List<ChinaHatModule.a> var2, WingsModule.g var3, yx.Type_k var4, class_9950 var5) {
       return this.T(var1, var2, var3, false, null, var4, var5);
    }
 
-   gm.o T(class_2960 var1, List<ChinaHatModule.a> var2, WingsModule.g var3, boolean var4, yv var5, yx.k var6, class_9950 var7) {
+   gm.o T(class_2960 var1, List<ChinaHatModule.a> var2, WingsModule.g var3, boolean var4, yv var5, yx.Type_k var6, class_9950 var7) {
       if (var7 == null) {
          var1 = null;
       }
@@ -165,10 +165,10 @@ public final class gm {
    }
 
    public static void i(class_11255 var0, Matrix4fc var1, class_4587 var2, class_4598 var3) {
-      if (var0.comp_4141() instanceof jk var4 && var4.l() != null) {
+      if (var0.comp_4141() instanceof jk var4 && var4.l$asgm_o() != null) {
          int var13 = t_.g;
          if (G != var13) {
-            gm.o var6 = var4.l();
+            gm.o var6 = var4.l$asgm_o();
 
             try {
                if (var6.cape() != null) {
@@ -217,7 +217,7 @@ public final class gm {
       if (!var3.hats().isEmpty()) {
          class_4587 var4 = new class_4587();
          var4.method_23760().method_23761().set(var2);
-         var1.l().method_22703(var4);
+         var1.l$asclass_630().method_22703(var4);
          var0.blend(ti.Blend.G);
 
          for (ChinaHatModule.a var6 : var3.hats()) {
@@ -265,7 +265,7 @@ public final class gm {
       class_4587 var5 = new class_4587();
       var5.method_23760().method_23761().set(var2);
       var1.v().method_22703(var5);
-      ho.z var6 = ho.O(0.0F, 0.0F, 0.0F, 0.0F);
+      ho.Type_z var6 = ho.O(0.0F, 0.0F, 0.0F, 0.0F);
       ho.x var7 = ho.M(var3.age(), var3.walking(), 0.0F, 0.0F);
       ho.o[] var8 = new ho.o[2];
       byte var9 = -1;
@@ -321,7 +321,7 @@ public final class gm {
          this.e.add(new gm.k.n(var1, var2));
       }
 
-      void U(Matrix4f var1, double var2, ChinaHatModule.y var4, g7 var5) {
+      void U(Matrix4f var1, double var2, ChinaHatModule.Type_y var4, g7 var5) {
          this.Y = new gm.k.c(new Matrix4f(var1), var2, var4, var5);
       }
 
@@ -483,7 +483,7 @@ public final class gm {
          }
       }
 
-      private record c(Matrix4f head, double scale, ChinaHatModule.y look, g7 fire) {
+      private record c(Matrix4f head, double scale, ChinaHatModule.Type_y look, g7 fire) {
       }
 
       private record n(int coin, Matrix4f transform) {

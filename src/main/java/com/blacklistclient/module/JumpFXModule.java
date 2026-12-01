@@ -116,7 +116,7 @@ public final class JumpFXModule extends Module {
       return List.of(this.P, this.D, this.K);
    }
 
-   public List<lb<?>> i() {
+   public List<lb<?>> i$asList() {
       return List.of(this.E, this.u, this.m, this.H, this.h, this.S, this.T, this.p, this.B);
    }
 
@@ -203,7 +203,7 @@ public final class JumpFXModule extends Module {
       return new fc.n(this.d, var1, var1.method_73189(), var1.method_24828(), this.h());
    }
 
-   public void i() {
+   public void i$asvoid() {
       if (this.isEnabled()) {
          if (this.isRuntimeActive() && this.isInGame()) {
             this.K(this.l.M(this.Q()));

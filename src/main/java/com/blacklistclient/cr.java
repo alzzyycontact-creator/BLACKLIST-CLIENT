@@ -76,7 +76,7 @@ public final class cr {
 
    public static boolean l(Runnable var0) {
       I();
-      if (H() && !wp.d() && r == null && !F && v.isEmpty() && k == null) {
+      if (H$asboolean() && !wp.d() && r == null && !F && v.isEmpty() && k == null) {
          k = "Eating";
          F = true;
          K = true;
@@ -175,10 +175,10 @@ public final class cr {
    }
 
    public static boolean u() {
-      return H() && class_310.method_1551().field_1755 == null;
+      return H$asboolean() && class_310.method_1551().field_1755 == null;
    }
 
-   private static boolean H() {
+   private static boolean H$asboolean() {
       class_310 var0 = class_310.method_1551();
       return var0.field_1724 != null && var0.field_1687 != null && var0.field_1761 != null && var0.field_1724.method_5805() && !var0.field_1724.method_7325();
    }
@@ -196,7 +196,7 @@ public final class cr {
    }
 
    public static boolean W(Module var0) {
-      return H() && l(class_310.method_1551().field_1755 != null, var0);
+      return H$asboolean() && l(class_310.method_1551().field_1755 != null, var0);
    }
 
    public static boolean l(boolean var0, Module var1) {
@@ -230,7 +230,7 @@ public final class cr {
       }
    }
 
-   public static void H() {
+   public static void H$asvoid() {
       bd.l();
       fk.M();
       e.clear();
@@ -417,7 +417,7 @@ public final class cr {
 
    public static void Q() {
       I();
-      if (H()) {
+      if (H$asboolean()) {
          AutoCrystalModule var0 = AutoCrystalModule.l();
          if (u() && var0 != null && !wp.d()) {
             var0.K();
@@ -448,7 +448,7 @@ public final class cr {
 
    public static void p() {
       I();
-      if (H() && (!wp.d() || !Y.stream().noneMatch(var0x -> Y(var0x.source)))) {
+      if (H$asboolean() && (!wp.d() || !Y.stream().noneMatch(var0x -> Y(var0x.source)))) {
          if (wp.d()) {
             e.clear();
             r = null;
@@ -526,7 +526,7 @@ public final class cr {
 
          Y.clear();
       } else {
-         H();
+         H$asvoid();
       }
    }
 

@@ -59,7 +59,7 @@ public final class cb {
       this.u = var8;
    }
 
-   public static cb A(Reader var0, cb.p var1) {
+   public static cb A(Reader var0, cb.Type_p var1) {
       JsonObject var2 = JsonParser.parseReader(var0).getAsJsonObject();
       if (!var2.has("emote")) {
          throw new IllegalArgumentException("Only Emotecraft JSON emotes are supported");
@@ -207,13 +207,13 @@ public final class cb {
    private float v(cb.i var1, int var2, float var3, boolean var4) {
       List var5 = var1.r;
       int var6 = this.K - this.Y + 1;
-      cb.q var7 = null;
-      cb.q var8 = null;
+      cb.Type_q var7 = null;
+      cb.Type_q var8 = null;
       int var9 = 0;
       int var10 = 0;
 
       for (int var11 = var5.size() - 1; var11 >= 0; var11--) {
-         cb.q var12 = (cb.q)var5.get(var11);
+         cb.Type_q var12 = (cb.Type_q)var5.get(var11);
          if (var12.tick <= var2 && (!this.M || var12.tick <= this.K) && (!var4 || var12.tick >= this.Y)) {
             var7 = var12;
             var9 = var12.tick;
@@ -221,7 +221,7 @@ public final class cb {
          }
       }
 
-      for (cb.q var15 : var5) {
+      for (cb.Type_q var15 : var5) {
          if (var15.tick > var2 && (!this.M || var15.tick <= this.K)) {
             var8 = var15;
             var10 = var15.tick;
@@ -244,7 +244,7 @@ public final class cb {
       }
 
       if (var7 == null) {
-         var7 = new cb.q(this.E, var1.m, var1.m, cb.a.k);
+         var7 = new cb.Type_q(this.E, var1.m, var1.m, cb.a.k);
          var9 = this.E;
       }
 
@@ -261,8 +261,8 @@ public final class cb {
       return var7.depart + (var8.arrive - var7.depart) * var16;
    }
 
-   private cb.q i(List<cb.q> var1) {
-      for (cb.q var3 : var1) {
+   private cb.Type_q i(List<cb.Type_q> var1) {
+      for (cb.Type_q var3 : var1) {
          if (var3.tick >= this.Y && var3.tick <= this.K) {
             return var3;
          }
@@ -271,15 +271,21 @@ public final class cb {
       return null;
    }
 
-   private cb.q O(List<cb.q> var1) {
+   private cb.Type_q O(List<cb.Type_q> var1) {
       for (int var2 = var1.size() - 1; var2 >= 0; var2--) {
-         cb.q var3 = (cb.q)var1.get(var2);
+         cb.Type_q var3 = (cb.Type_q)var1.get(var2);
          if (var3.tick >= this.Y && var3.tick <= this.K) {
             return var3;
          }
       }
 
       return null;
+   }
+
+   public record Type_p(int returnTick, int endTick) {
+   }
+
+   private record Type_q(int tick, float arrive, float depart, cb.a ease) {
    }
 
    public enum a {
@@ -405,7 +411,7 @@ public final class cb {
 
    private static final class i {
       final float m;
-      final List<cb.q> r = new ArrayList<>();
+      final List<cb.Type_q> r = new ArrayList<>();
 
       i(float var1) {
          this.m = var1;
@@ -419,17 +425,11 @@ public final class cb {
          }
 
          if (var5 < this.r.size() && this.r.get(var5).tick == var1) {
-            this.r.set(var5, new cb.q(var1, this.r.get(var5).arrive, var3, var4));
+            this.r.set(var5, new cb.Type_q(var1, this.r.get(var5).arrive, var3, var4));
          } else {
-            this.r.add(var5, new cb.q(var1, var2, var3, var4));
+            this.r.add(var5, new cb.Type_q(var1, var2, var3, var4));
          }
       }
-   }
-
-   public record p(int returnTick, int endTick) {
-   }
-
-   private record q(int tick, float arrive, float depart, cb.a ease) {
    }
 
    public enum x {

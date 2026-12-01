@@ -178,18 +178,18 @@ public final class e3 {
       return this.r;
    }
 
-   public e3.l d(double var1, ToIntFunction<class_2680> var3, boolean var4) {
+   public e3.Type_l d(double var1, ToIntFunction<class_2680> var3, boolean var4) {
       return this.h(var1, var3, var4, 0);
    }
 
-   private e3.l h(double var1, ToIntFunction<class_2680> var3, boolean var4, int var5) {
+   private e3.Type_l h(double var1, ToIntFunction<class_2680> var3, boolean var4, int var5) {
       this.R = class_243.field_1353;
       this.k = this.U = this.r = this.V = false;
       class_310 var6 = class_310.method_1551();
       class_746 var7 = var6.field_1724;
       if (this.L >= this.F.size()) {
          this.X();
-         return e3.l.L;
+         return e3.Type_l.L;
       }
 
       g8.p var8 = this.F.get(this.L);
@@ -215,7 +215,7 @@ public final class e3 {
                return this.R("no face of " + var11.method_23854() + " in reach");
             }
 
-            return e3.l.U;
+            return e3.Type_l.U;
          }
       }
 
@@ -245,7 +245,7 @@ public final class e3 {
          }
 
          this.q = var35;
-         return e3.l.v;
+         return e3.Type_l.v;
       } else {
          int var36;
          for (var36 = this.C(var35); this.L < var36 && this.n(var35, this.L, var36); this.Y = 0) {
@@ -335,14 +335,14 @@ public final class e3 {
             }
 
             this.q = var35;
-            return this.Y > 40 ? this.R("movement blocked near " + class_2338.method_49638(var35).method_23854()) : e3.l.t;
+            return this.Y > 40 ? this.R("movement blocked near " + class_2338.method_49638(var35).method_23854()) : e3.Type_l.t;
          } else {
             this.L++;
             this.Y = 0;
             if (this.L >= this.F.size()) {
-               return e3.l.L;
+               return e3.Type_l.L;
             } else {
-               return var5 < 4 ? this.h(var1, var3, var4, var5 + 1) : e3.l.t;
+               return var5 < 4 ? this.h(var1, var3, var4, var5 + 1) : e3.Type_l.t;
             }
          }
       }
@@ -452,11 +452,11 @@ public final class e3 {
       return this.l == 0 ? 0.0 : (double)this.O / this.l;
    }
 
-   private e3.l R(String var1) {
+   private e3.Type_l R(String var1) {
       this.X();
       this.c = var1;
       this.R = class_243.field_1353;
-      return e3.l.s;
+      return e3.Type_l.s;
    }
 
    private void X() {
@@ -468,7 +468,7 @@ public final class e3 {
       this.d = this.j = 0;
    }
 
-   public enum l {
+   public enum Type_l {
       t,
       U,
       v,

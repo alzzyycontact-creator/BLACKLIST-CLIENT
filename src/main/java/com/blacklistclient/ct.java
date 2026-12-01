@@ -13,7 +13,7 @@ public final class ct {
    public static final int c = 256;
    public static final double C = 2.5;
    private final HashMap<Integer, ct.x> G = new HashMap<>();
-   private final HashMap<Integer, ct.m> m = new HashMap<>();
+   private final HashMap<Integer, ct.Type_m> m = new HashMap<>();
    private final ArrayList<ct.a> w = new ArrayList<>();
    private final Random r;
 
@@ -42,7 +42,7 @@ public final class ct {
    public void m(int var1, Object var2, float var3, double var4) {
       if (var2 != null && Float.isFinite(var3) && Double.isFinite(var4)) {
          if (this.m.size() < 512 || this.m.containsKey(var1)) {
-            this.m.put(var1, new ct.m(var2, var4 + 2.5));
+            this.m.put(var1, new ct.Type_m(var2, var4 + 2.5));
             ct.x var6 = this.G.get(var1);
             if ((var6 == null || var6.identity != var2) && this.G.size() < 512) {
                this.G.put(var1, new ct.x(var2, var3, var4));
@@ -66,7 +66,7 @@ public final class ct {
             this.G.put(var1, new ct.x(var2, var3, var13));
             if (var17 != null && var17.identity == var2) {
                float var18 = var17.value - var3;
-               ct.m var19 = this.m.get(var1);
+               ct.Type_m var19 = this.m.get(var1);
                int var20 = var19 != null && var19.identity == var2 && var13 <= var19.until ? 1 : 0;
                if (var18 > 0.0F && (var12 || var20 != 0)) {
                   if (this.w.size() >= 256) {
@@ -121,10 +121,10 @@ public final class ct {
       return var0 >= 5.0F ? -48060 : (var0 >= 3.0F ? -22016 : (var0 >= 1.0F ? -171 : -11141291));
    }
 
-   private record a(Object owner, String text, float damage, double x, double y, double z, double born, double lifetime) {
+   private record Type_m(Object identity, double until) {
    }
 
-   private record m(Object identity, double until) {
+   private record a(Object owner, String text, float damage, double x, double y, double z, double born, double lifetime) {
    }
 
    public record t(String text, float damage, double x, double y, double z, double opacity, double scale) {

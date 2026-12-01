@@ -24,7 +24,7 @@ public final class HandChamsModule extends Module {
 
    @Override
    public void onDisable() {
-      hi.c();
+      hi.c$asvoid();
       this.C.B();
    }
 

@@ -30,7 +30,7 @@ public final class fd {
                int var7 = qr.h().c(var6);
                if (!this.v && var7 > 0) {
                   String var8 = Integer.toString(var7);
-                  yq.M(var1, hu.q.R, "HigherLower", var4, var8, var8, this.v);
+                  yq.M(var1, hu.Type_q.R, "HigherLower", var4, var8, var8, this.v);
                }
             }
          }

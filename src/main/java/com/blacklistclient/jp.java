@@ -29,7 +29,7 @@ public final class jp {
       for (String var6 : new String[]{"Base Finder", "SusChunkFinder"}) {
          if (var2.has(var6) && var2.get(var6).isJsonObject()) {
             JsonObject var7 = var2.getAsJsonObject(var6);
-            JsonObject var8 = T(var7);
+            JsonObject var8 = T$asJsonObject(var7);
             int var9 = var6.equals("Base Finder") ? 320 : 128;
 
             for (String var13 : new String[]{"Min Scan Y", "Max Scan Y"}) {
@@ -49,8 +49,8 @@ public final class jp {
          JsonObject var17 = var2.remove("AltLook").getAsJsonObject();
          boolean var22 = var2.has("Freelook");
          JsonObject var27 = var22 ? var2.getAsJsonObject("Freelook") : var17.deepCopy();
-         JsonObject var30 = T(var27);
-         JsonObject var33 = T(var17);
+         JsonObject var30 = T$asJsonObject(var27);
+         JsonObject var33 = T$asJsonObject(var17);
          if (var22) {
             if (var17.has("enabled")) {
                v(var27, "AltLook Enabled", var17.get("enabled"));
@@ -81,7 +81,7 @@ public final class jp {
       j(var2, "Reach", "Mode", "Backtrack", "Normal");
       if (var2.has("Reach") && var2.get("Reach").isJsonObject()) {
          JsonObject var18 = var2.getAsJsonObject("Reach");
-         JsonObject var23 = T(var18);
+         JsonObject var23 = T$asJsonObject(var18);
 
          for (String var36 : new String[]{"LagComp", "PacketSpoof", "Backtrack"}) {
             if (var23.has(var36)) {
@@ -93,7 +93,7 @@ public final class jp {
       h(var2);
       if (var2.has("Animations") && var2.get("Animations").isJsonObject()) {
          JsonObject var19 = var2.getAsJsonObject("Animations");
-         JsonObject var24 = T(var19);
+         JsonObject var24 = T$asJsonObject(var19);
          if (var24.has("Swing") && var24.get("Swing").isJsonPrimitive() && var24.getAsJsonPrimitive("Swing").isString()) {
             String var29 = var24.get("Swing").getAsString();
             String var32 = AnimationsModule.q(var29);
@@ -263,7 +263,7 @@ public final class jp {
 
    public static JsonObject t(JsonObject var0) {
       JsonObject var1 = var0.deepCopy();
-      JsonObject var2 = T(var1);
+      JsonObject var2 = T$asJsonObject(var1);
       JsonElement var3 = var2.remove("Mode");
       if (var3 != null) {
          if (var3.isJsonPrimitive() && var3.toString().length() <= 128 && (!var3.getAsJsonPrimitive().isNumber() || Double.isFinite(var3.getAsDouble()))) {
@@ -278,7 +278,7 @@ public final class jp {
 
    public static JsonObject G(JsonObject var0) {
       JsonObject var1 = var0.deepCopy();
-      JsonElement var2 = T(var1).remove("Mode");
+      JsonElement var2 = T$asJsonObject(var1).remove("Mode");
       if (var2 == null
          || !var2.isJsonPrimitive()
          || var2.toString().length() > 128
@@ -295,7 +295,7 @@ public final class jp {
 
    public static JsonObject S(JsonObject var0) {
       JsonObject var1 = var0.deepCopy();
-      JsonObject var2 = T(var1);
+      JsonObject var2 = T$asJsonObject(var1);
 
       for (String var4 : List.of("Model", "Through Walls")) {
          JsonElement var5 = var2.remove(var4);
@@ -463,7 +463,7 @@ public final class jp {
       }
    }
 
-   private static JsonObject T(JsonObject var0) {
+   private static JsonObject T$asJsonObject(JsonObject var0) {
       if (!var0.has("settings")) {
          var0.add("settings", new JsonObject());
       }
@@ -474,7 +474,7 @@ public final class jp {
    private static void j(JsonObject var0, String var1, String var2, String var3, String var4) {
       if (var0.has(var1) && var0.get(var1).isJsonObject()) {
          JsonObject var5 = var0.getAsJsonObject(var1);
-         JsonObject var6 = T(var5);
+         JsonObject var6 = T$asJsonObject(var5);
          if (var6.has(var2) && var6.get(var2).isJsonPrimitive() && var6.get(var2).getAsJsonPrimitive().isString() && var6.get(var2).getAsString().equals(var3)) {
             v(var5, var2, var6.get(var2));
             var6.addProperty(var2, var4);
@@ -490,7 +490,7 @@ public final class jp {
       var0.getAsJsonObject("legacySettings").add(var1, var2.deepCopy());
    }
 
-   public static void T(JsonObject var0) {
+   public static void T$asvoid(JsonObject var0) {
       if (var0.has("legacySettings")) {
          JsonObject var1 = h.Z(var0.get("legacySettings"));
          if (var1.size() > 200) {

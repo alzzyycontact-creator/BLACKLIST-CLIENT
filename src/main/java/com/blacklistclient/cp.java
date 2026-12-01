@@ -12,10 +12,10 @@ import net.minecraft.class_332;
 
 public final class cp {
    private final BooleanSupplier w;
-   private final Consumer<k.l> b;
+   private final Consumer<k.Type_l> b;
    private final Runnable p;
-   private k.l a;
-   private k.l O;
+   private k.Type_l a;
+   private k.Type_l O;
    private cv.f D;
    private cv.b V;
    private hz.v d;
@@ -37,7 +37,7 @@ public final class cp {
    private boolean j;
    private long c;
    private boolean W;
-   private Predicate<k.l> g = var0 -> false;
+   private Predicate<k.Type_l> g = var0 -> false;
    private int y;
    private int R;
    private int G = -1;
@@ -61,19 +61,19 @@ public final class cp {
       this.g = var0 -> BlackListClient.b().e().F().j(var0.s);
    }
 
-   public cp(BooleanSupplier var1, Consumer<k.l> var2, Runnable var3) {
+   public cp(BooleanSupplier var1, Consumer<k.Type_l> var2, Runnable var3) {
       this.w = var1;
       this.b = var2;
       this.p = var3;
    }
 
-   public void b(Predicate<k.l> var1) {
+   public void b(Predicate<k.Type_l> var1) {
       this.W = true;
       this.g = Objects.requireNonNull(var1);
    }
 
-   public void H(k.l var1) {
-      if (this.O()) {
+   public void H(k.Type_l var1) {
+      if (this.O$asboolean()) {
          this.U();
       }
 
@@ -85,11 +85,11 @@ public final class cp {
       return this.J;
    }
 
-   public int O() {
+   public int O$asint() {
       return this.U;
    }
 
-   public k.l r() {
+   public k.Type_l r() {
       return this.a;
    }
 
@@ -98,12 +98,12 @@ public final class cp {
       this.I.z();
    }
 
-   public boolean O() {
+   public boolean O$asboolean() {
       return this.O != null;
    }
 
-   public boolean B(double var1, double var3, int var5, int var6, List<k.i> var7) {
-      if (!this.O() && (this.s == null || !this.s.contains(var1, var3, 0))) {
+   public boolean B(double var1, double var3, int var5, int var6, List<k.Type_i> var7) {
+      if (!this.O$asboolean() && (this.s == null || !this.s.contains(var1, var3, 0))) {
          if (this.H && this.I.q() && this.I.j().contains(var1, var3, 0)) {
             return true;
          }
@@ -121,8 +121,8 @@ public final class cp {
       }
    }
 
-   public boolean F(double var1, double var3, int var5, int var6, int var7, List<k.i> var8, boolean var9) {
-      if (this.O()) {
+   public boolean F(double var1, double var3, int var5, int var6, int var7, List<k.Type_i> var8, boolean var9) {
+      if (this.O$asboolean()) {
          return true;
       }
 
@@ -167,7 +167,7 @@ public final class cp {
 
          List var10 = var8.stream().filter(var1x -> this.W || !var1x.element().q()).toList();
          Optional var11 = k.o(var10, this.a);
-         k.l var12 = this.H && var5 == 0
+         k.Type_l var12 = this.H && var5 == 0
             ? k.A()
                .stream()
                .filter(var1x -> !this.g.test(var1x) && !k.k(var1x))
@@ -196,7 +196,7 @@ public final class cp {
             return true;
          }
 
-         k.i var13 = cv.q(var10, var0 -> true, k.i::bounds, var1, var3);
+         k.Type_i var13 = cv.q(var10, var0 -> true, k.Type_i::bounds, var1, var3);
          if (var13 == null) {
             this.a = null;
             if (this.H && var5 == 1) {
@@ -225,7 +225,7 @@ public final class cp {
                if (k.k(this.a)) {
                   this.a.e(var13.bounds().x(), var13.bounds().y(), var6, var7);
                   this.a.w(null);
-                  k.J(this.a);
+                  k.J$asvoid(this.a);
                   q8.v("HUD editor", "Lifted {} out of {}", this.a.s, k.W(this.a.s));
                }
 
@@ -244,7 +244,7 @@ public final class cp {
       }
    }
 
-   private void x(k.l var1) {
+   private void x(k.Type_l var1) {
       this.O = var1;
       this.G = -1;
       this.d = hz.J.get(var1.s);
@@ -260,7 +260,7 @@ public final class cp {
          return true;
       }
 
-      if (this.O() && var5 == 0) {
+      if (this.O$asboolean() && var5 == 0) {
          if (this.V != null) {
             this.O.V(this.H ? u1.l(this.V, var1, var3) : this.V.scale(var1, var3));
             this.O.e((int)Math.round(this.V.bounds().x() - this.n * this.O.o()), (int)Math.round(this.V.bounds().y() - this.N * this.O.o()), var6, var7);
@@ -306,7 +306,7 @@ public final class cp {
    private void i(int var1, int var2, boolean var3) {
       if (this.O != null && k.W(this.O.s) != null) {
          int var4 = this.V == null && !var3 && k.J(this.O, var1, var2) ? 1 : 0;
-         k.J(var4 != 0 ? this.O : null);
+         k.J$asvoid(var4 != 0 ? this.O : null);
          if (var4 != 0) {
             this.J = this.U = -1;
          }
@@ -316,7 +316,7 @@ public final class cp {
    public boolean u(int var1) {
       if (this.H && var1 == 0 && this.I.A()) {
          return true;
-      } else if (this.O() && var1 == 0) {
+      } else if (this.O$asboolean() && var1 == 0) {
          this.U();
          return true;
       } else {
@@ -331,7 +331,7 @@ public final class cp {
          q8.G("HUD editor", "Merged {} into {}", this.O.s, var1);
       }
 
-      k.J(null);
+      k.J$asvoid(null);
       if (this.O != null) {
          this.v = (boolean)(this.v | (Objects.equals(this.d, hz.J.get(this.O.s)) && Objects.equals(this.l, hz.S.get(this.O.s)) ? 0 : 1));
          q8.v("HUD editor", "Released {} gesture for {}", this.V == null ? "move" : "scale", this.O.s);
@@ -371,7 +371,7 @@ public final class cp {
          this.V = null;
          this.v = false;
          this.S = "";
-         k.J(null);
+         k.J$asvoid(null);
          this.J = this.U = -1;
          this.a = null;
          this.s = null;
@@ -457,12 +457,12 @@ public final class cp {
 
       List var12 = k.y();
       Optional var8 = k.o(var12, this.a);
-      if (this.a != null && var8.isEmpty() && !this.O()) {
+      if (this.a != null && var8.isEmpty() && !this.O$asboolean()) {
          this.a = null;
          this.s = null;
       }
 
-      k.i var13 = var6 ? null : cv.q(var12, var0 -> true, k.i::bounds, var2, var3);
+      k.Type_i var13 = var6 ? null : cv.q(var12, var0 -> true, k.Type_i::bounds, var2, var3);
       if (var13 != null && var13.element() != this.a) {
          b(var1, var13.bounds(), 1620481696);
       }
@@ -476,7 +476,7 @@ public final class cp {
          }
       }
 
-      if (this.O()) {
+      if (this.O$asboolean()) {
          if (this.H) {
             W(var1, var4, var5, var5 - 14, 20, 4, 268435455, 587202559);
          }
@@ -485,7 +485,7 @@ public final class cp {
       }
 
       if (this.H) {
-         for (k.l var17 : k.A()) {
+         for (k.Type_l var17 : k.A()) {
             if (!this.g.test(var17) && !k.k(var17)) {
                k.o(var12, var17).ifPresent(var5x -> {
                   cv.z var6x = cv.n(var5x, var4, var5);

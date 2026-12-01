@@ -90,7 +90,7 @@ public final class f_ {
          var5.put(var7, var7.R().equals("Kippah"));
       }
 
-      var5.put(var2.B(), true);
+      var5.put(var2.B$aslb(), true);
       return List.of(
          new f_.k(var1, Map.of(var1.r(), "Israel Flag")),
          new f_.k(var2, var5),

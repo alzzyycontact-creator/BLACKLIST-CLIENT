@@ -40,12 +40,12 @@ public class q69bb83b6ff6b2751 {
       class_276 var1 = class_310.method_1551().method_1522();
       class_276 var2 = wi.A(var1);
       boolean var3 = var2 != var1;
-      if (CustomSkyModule.h()) {
-         return this.B.J(var2, CustomSkyModule.M()) && !var3;
+      if (CustomSkyModule.h$asboolean()) {
+         return this.B.J(var2, CustomSkyModule.M$asCustomSkyModule()) && !var3;
       }
 
       SkyShaderModule var4 = SkyShaderModule.y();
-      return var4 != null && var4.g() && var4.g(var2) && !var3;
+      return var4 != null && var4.g$asboolean() && var4.g(var2) && !var3;
    }
 
    @Unique
@@ -66,8 +66,8 @@ public class q69bb83b6ff6b2751 {
    @Inject(method = "method_74926", at = @At("RETURN"))
    private void K(class_638 var1, float var2, class_4184 var3, class_12076 var4, CallbackInfo var5) {
       if (!wi.s()) {
-         if (CustomSkyModule.h()) {
-            var4.field_63094 = CustomSkyModule.M().H() ? 0.0F : CustomSkyModule.M().M() * var4.field_63093;
+         if (CustomSkyModule.h$asboolean()) {
+            var4.field_63094 = CustomSkyModule.M$asCustomSkyModule().H() ? 0.0F : CustomSkyModule.M$asCustomSkyModule().M$asfloat() * var4.field_63093;
          }
       }
    }
@@ -75,7 +75,7 @@ public class q69bb83b6ff6b2751 {
    @Inject(method = "method_62303", at = @At("HEAD"), cancellable = true)
    private void R(CallbackInfo var1) {
       if (!wi.s()) {
-         if (CustomSkyModule.h() && !CustomSkyModule.M().o()) {
+         if (CustomSkyModule.h$asboolean() && !CustomSkyModule.M$asCustomSkyModule().o$asboolean()) {
             var1.cancel();
          }
       }
@@ -84,7 +84,7 @@ public class q69bb83b6ff6b2751 {
    @Inject(method = "method_62304", at = @At("HEAD"), cancellable = true)
    private void j(CallbackInfo var1) {
       if (!wi.s()) {
-         if (CustomSkyModule.h() && !CustomSkyModule.M().T()) {
+         if (CustomSkyModule.h$asboolean() && !CustomSkyModule.M$asCustomSkyModule().T()) {
             var1.cancel();
          }
       }
@@ -93,7 +93,7 @@ public class q69bb83b6ff6b2751 {
    @Inject(method = "method_62305", at = @At("HEAD"), cancellable = true)
    private void F(CallbackInfo var1) {
       if (!wi.s()) {
-         if (CustomSkyModule.h() || x()) {
+         if (CustomSkyModule.h$asboolean() || x()) {
             var1.cancel();
          }
       }
@@ -102,7 +102,7 @@ public class q69bb83b6ff6b2751 {
    @Inject(method = "method_62306", at = @At("HEAD"), cancellable = true)
    private void p(CallbackInfo var1) {
       if (!wi.s()) {
-         if (CustomSkyModule.h() || x()) {
+         if (CustomSkyModule.h$asboolean() || x()) {
             var1.cancel();
          }
       }

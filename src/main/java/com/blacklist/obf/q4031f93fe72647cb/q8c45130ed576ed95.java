@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class q8c45130ed576ed95 {
    @Inject(method = "method_62204", at = @At("HEAD"), cancellable = true)
    private void x(class_9909 var1, class_4063 var2, class_243 var3, long var4, float var6, int var7, float var8, CallbackInfo var9) {
-      if (CustomSkyModule.h() && !CustomSkyModule.M().w() && !wi.s()) {
+      if (CustomSkyModule.h$asboolean() && !CustomSkyModule.M$asCustomSkyModule().w() && !wi.s()) {
          var9.cancel();
       }
    }

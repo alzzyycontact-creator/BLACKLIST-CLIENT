@@ -3,11 +3,11 @@ package com.blacklistclient;
 import net.minecraft.class_243;
 
 public final class c {
-   public static void J(f1 var0, u8 var1, u8.s[] var2, double var3, int var5, int var6, boolean var7, yt.l var8, jo.c var9, g4.j var10) {
+   public static void J(f1 var0, u8 var1, u8.s[] var2, double var3, int var5, int var6, boolean var7, yt.l var8, jo.Type_c var9, g4.Type_j var10) {
       z(var0, var1, var2, var3, var5, var6, var7, 1.0, var8, var9, var10);
    }
 
-   public static void z(f1 var0, u8 var1, u8.s[] var2, double var3, int var5, int var6, boolean var7, double var8, yt.l var10, jo.c var11, g4.j var12) {
+   public static void z(f1 var0, u8 var1, u8.s[] var2, double var3, int var5, int var6, boolean var7, double var8, yt.l var10, jo.Type_c var11, g4.Type_j var12) {
       var0.blend(ti.Blend.l);
       double var13 = (var7 ? 0.55 : 1.0) * Math.clamp(var8, 0.0, 1.0);
       switch (var1.q) {
@@ -40,7 +40,7 @@ public final class c {
       }
    }
 
-   private static void i(f1 var0, u8 var1, g4.j var2, double var3, int var5, int var6, double var7) {
+   private static void i(f1 var0, u8 var1, g4.Type_j var2, double var3, int var5, int var6, double var7) {
       if (var2 != null) {
          double var9 = u8.o(var3, 0.0, 0.78) * var7;
          u(var0, var2.feet().method_1031(0.0, 0.025, 0.0), 0.52, 0.025, var5, var9 * 0.7);
@@ -69,7 +69,7 @@ public final class c {
       }
    }
 
-   private static void i(f1 var0, u8 var1, jo.c var2, double var3, int var5, int var6, double var7) {
+   private static void i(f1 var0, u8 var1, jo.Type_c var2, double var3, int var5, int var6, double var7) {
       if (var2 != null) {
          double var9 = u8.o(var3, 0.0, 1.8) * var7;
          u(var0, var2.feet().method_1031(0.0, 0.035, 0.0), 0.72, 0.024, var5, var9 * 0.65);

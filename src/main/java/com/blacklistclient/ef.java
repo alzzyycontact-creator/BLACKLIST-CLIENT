@@ -32,7 +32,7 @@ public final class ef {
    private static final float q = 0.35F;
    private static final float U = 0.8F;
    private static final float F = 0.48F;
-   private final ef.b D;
+   private final ef.Type_b D;
    private final float[] b;
    private final float[] n;
    private final float[] Z;
@@ -50,7 +50,7 @@ public final class ef {
    private float B;
    private boolean O;
 
-   public static ef.b g(InputStream var0) throws IOException {
+   public static ef.Type_b g(InputStream var0) throws IOException {
       if (var0 == null) {
          throw new IOException("Banana mesh missing");
       }
@@ -162,7 +162,7 @@ public final class ef {
             if (var1.read() != -1) {
                throw new IOException("Unexpected Banana mesh trailer");
             } else if (!(Math.abs(var10) > 0.001F) && !(var11 - var10 < 0.5F)) {
-               return new ef.b(var2, var17, var5, var6, var7, var9, var8, var22, var11 - var10);
+               return new ef.Type_b(var2, var17, var5, var6, var7, var9, var8, var22, var11 - var10);
             } else {
                throw new IOException("Banana mesh must stand on y=0");
             }
@@ -274,7 +274,7 @@ public final class ef {
       var0[var1.ordinal() * 10 + var2] += var3;
    }
 
-   public ef(ef.b var1) {
+   public ef(ef.Type_b var1) {
       this.b = new float[cb.w];
       this.n = new float[cb.w];
       this.Z = new float[176];
@@ -307,7 +307,7 @@ public final class ef {
       this.A = Arrays.copyOf(var3, var6);
    }
 
-   public ef.b R() {
+   public ef.Type_b R() {
       return this.D;
    }
 
@@ -483,7 +483,9 @@ public final class ef {
       return this.d(var1 ? 4 : 6, this.D.palm(var1));
    }
 
-   public record b(float[] pivots, float[] palms, float[] positions, float[] normals, float[] uvs, byte[] bones, float[] weights, int[] indices, float height) {
+   public record Type_b(
+      float[] pivots, float[] palms, float[] positions, float[] normals, float[] uvs, byte[] bones, float[] weights, int[] indices, float height
+   ) {
       public int vertices() {
          return this.positions.length / 3;
       }

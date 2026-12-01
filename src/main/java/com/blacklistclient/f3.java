@@ -63,7 +63,7 @@ final class f3 {
       this.b[0] = var3;
       this.b[1] = var4;
       this.c = var1.field_1687;
-      this.T = (var2.Y() == t3.v.d);
+      this.T = (var2.Y() == t3.Type_v.d);
 
       for (int var6 = 0; var6 < 2; var6++) {
          for (int var7 = 1; var7 <= 9; var7++) {
@@ -104,7 +104,7 @@ final class f3 {
       }
 
       String var2 = var1.method_7964().getString();
-      int var3 = u4.r(var2);
+      int var3 = u4.r$asint(var2);
       if (var3 < 1) {
          int var8 = -1;
 
@@ -123,7 +123,7 @@ final class f3 {
 
          return var8;
       } else {
-         int var4 = u4.r(var2) ? 0 : 1;
+         int var4 = u4.r$asboolean(var2) ? 0 : 1;
          class_1799 var5 = this.E[var4][var3];
          return this.w(var4) && var5 != null && !var5.method_7960() && var1.method_31574(var5.method_7909()) ? var4 * 10 + var3 : -1;
       }

@@ -34,14 +34,14 @@ public final class yr {
          .method_75934("Sampler0", class_2960.method_60655("blacklist-client", "models/player/banana/albedo.png"))
          .method_75938()
    );
-   private static ef.b C;
+   private static ef.Type_b C;
    private static long w = -1L;
 
    public static boolean m() {
       return C != null && w == t_.g;
    }
 
-   public static ef.b Y() {
+   public static ef.Type_b Y() {
       if (!m()) {
          throw new IllegalStateException("Banana asset is not prepared");
       } else {
@@ -54,7 +54,7 @@ public final class yr {
          C = null;
 
          try (InputStream var0 = class_310.method_1551().method_1478().getResourceOrThrow(c).method_14482()) {
-            ef.b var1 = ef.g(var0);
+            ef.Type_b var1 = ef.g(var0);
             f2.a(d.method_73243());
             C = var1;
             w = t_.g;

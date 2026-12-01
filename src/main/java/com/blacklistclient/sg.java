@@ -29,7 +29,7 @@ public final class sg {
    public static final int c = 768;
    private static final class_2960 v = class_2960.method_60655("blacklist-client", "textures/particles/flame.png");
    private static final class_2960 u = class_2960.method_60655("blacklist-client", "textures/particles/flame_glow.png");
-   private static final sg.g[] D = new sg.g[]{new sg.g(new Random()), new sg.g(new Random())};
+   private static final sg.Type_g[] D = new sg.Type_g[]{new sg.Type_g(new Random()), new sg.Type_g(new Random())};
    private static Object f;
    private static Object g;
    private static int k = -1;
@@ -37,7 +37,7 @@ public final class sg {
    private static class_243 m;
 
    public static void E() {
-      for (sg.g var3 : D) {
+      for (sg.Type_g var3 : D) {
          var3.v();
       }
 
@@ -59,7 +59,7 @@ public final class sg {
       if (var0.field_1724 != null) {
          class_243 var1 = var0.field_1724.method_73189();
          if (m != null && m.method_1025(var1) > 64.0) {
-            for (sg.g var5 : D) {
+            for (sg.Type_g var5 : D) {
                var5.v();
             }
 
@@ -70,7 +70,7 @@ public final class sg {
       }
 
       if (var0.field_1724 == null || var0.field_1687 == null || !var0.field_1690.method_31044().method_31034()) {
-         for (sg.g var9 : D) {
+         for (sg.Type_g var9 : D) {
             var9.v();
          }
       }
@@ -81,7 +81,7 @@ public final class sg {
       class_310 var5 = class_310.method_1551();
       if (var4 != null && var4.isRuntimeActive() && var5.field_1724 != null && var5.field_1687 != null && var5.field_1690.method_31044().method_31034()) {
          N();
-         sg.g var6 = D[var0 == class_1306.field_6183 ? 0 : 1];
+         sg.Type_g var6 = D[var0 == class_1306.field_6183 ? 0 : 1];
          if (!var4.K(var0 == var5.field_1724.method_6068(), var3)) {
             var6.v();
          } else if (!y) {
@@ -101,7 +101,7 @@ public final class sg {
                var2.method_73529(2).method_73483(new class_4587(), sg.n.s(var4.T.G("Glow")), (var1x, var2x) -> b(var16, var1x, var2x));
                c5.L("Flame hand particles", var16.length / 6);
             } catch (RuntimeException var12) {
-               for (sg.g var11 : D) {
+               for (sg.Type_g var11 : D) {
                   var11.v();
                }
 
@@ -160,7 +160,7 @@ public final class sg {
    private sg() {
    }
 
-   private static final class c {
+   private static final class Type_c {
       float Y;
       float F;
       float G;
@@ -175,15 +175,15 @@ public final class sg {
       int Q;
    }
 
-   public static final class g {
+   public static final class Type_g {
       private final RandomGenerator C;
-      private final ArrayList<sg.c> V = new ArrayList<>();
+      private final ArrayList<sg.Type_c> V = new ArrayList<>();
       private double M = Double.NaN;
       private double A;
       private float s;
       private float o;
 
-      public g(RandomGenerator var1) {
+      public Type_g(RandomGenerator var1) {
          this.C = var1;
       }
 
@@ -217,7 +217,7 @@ public final class sg {
                float var19 = var9.turbulence * 0.008F;
 
                for (int var20 = 0; var20 < this.V.size(); var20++) {
-                  sg.c var21 = this.V.get(var20);
+                  sg.Type_c var21 = this.V.get(var20);
                   if (var1 - var21.o >= var21.H) {
                      this.V.remove(var20--);
                   } else {
@@ -239,7 +239,7 @@ public final class sg {
                   float var22 = this.C.nextFloat();
                   float var23 = var8 ? 0.45F : 0.15F;
                   float var24 = var8 ? 0.06F : 0.04F;
-                  sg.c var25 = new sg.c();
+                  sg.Type_c var25 = new sg.Type_c();
                   var25.Y = this.z(-var24, var24);
                   var25.F = var22 * var23 + this.z(-0.015F, 0.015F);
                   var25.G = -var22 * var23 * 0.35F + this.z(-0.015F, 0.015F);
@@ -275,7 +275,7 @@ public final class sg {
          double[] var3 = new double[this.V.size() * 6];
          int var4 = 0;
 
-         for (sg.c var6 : this.V) {
+         for (sg.Type_c var6 : this.V) {
             Vector3f var7 = new Vector3f(var6.Y, var6.F, var6.G);
             var1.transformPosition(var7);
             float var8 = (float)Math.clamp((this.M - var6.o) / var6.H, 0.0, 1.0);

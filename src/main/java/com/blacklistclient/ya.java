@@ -99,7 +99,7 @@ public final class ya {
             }
 
             var8.method(var1, var3 == null ? BodyPublishers.noBody() : BodyPublishers.ofByteArray(var7));
-            CompletableFuture var9 = this.c.sendAsync(var8.build(), var0 -> new ya.q(8388608));
+            CompletableFuture var9 = this.c.sendAsync(var8.build(), var0 -> new ya.Type_q(8388608));
             CompletableFuture var10 = new CompletableFuture();
             CompletableFuture.delayedExecutor(this.q.toMillis(), TimeUnit.MILLISECONDS).execute(() -> {
                if (var10.completeExceptionally(new u6(0, "TIMEOUT"))) {
@@ -179,13 +179,13 @@ public final class ya {
       }
    }
 
-   private static final class q implements BodySubscriber<String> {
+   private static final class Type_q implements BodySubscriber<String> {
       private final CompletableFuture<String> k = new CompletableFuture<>();
       private final ByteArrayOutputStream M = new ByteArrayOutputStream();
       private final int F;
       private Subscription H;
 
-      q(int var1) {
+      Type_q(int var1) {
          this.F = var1;
       }
 

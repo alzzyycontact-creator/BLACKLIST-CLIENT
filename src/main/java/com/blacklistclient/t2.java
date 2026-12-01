@@ -124,7 +124,7 @@ final class t2 extends t6 {
             this.u(new t2.l(var13));
             ls var3 = this.s("Clear drawing", var13::M);
             var3.r = true;
-            this.c.put(var3, var13::s);
+            this.c.put(var3, var13::s$asboolean);
          }
 
          if (var1 instanceof AutoSellModule var14) {
@@ -200,7 +200,7 @@ final class t2 extends t6 {
             );
             this.s("Select shulkers", () -> {
                try {
-                  var18.p();
+                  var18.p$asvoid();
                   this.k = "";
                } catch (IllegalArgumentException var3x) {
                   this.k = var3x.getMessage();
@@ -208,7 +208,7 @@ final class t2 extends t6 {
             });
             this.s("Clear selected shulkers", () -> {
                try {
-                  var18.J();
+                  var18.J$asvoid();
                   this.k = "Shulker selection cleared.";
                } catch (IllegalArgumentException var3x) {
                   this.k = var3x.getMessage();
@@ -216,7 +216,7 @@ final class t2 extends t6 {
             });
             this.s("Rescan selected shulkers", () -> {
                try {
-                  var18.r();
+                  var18.r$asvoid();
                   this.k = "Shulkers will be scanned when enabled. Run progress retained.";
                } catch (IllegalArgumentException var3x) {
                   this.k = var3x.getMessage();
@@ -251,7 +251,7 @@ final class t2 extends t6 {
             do {
                if (!var20.hasNext()) {
                   if (var1 instanceof HUDModule) {
-                     this.s("Open HUD editor", () -> this.X.R());
+                     this.s("Open HUD editor", () -> this.X.R$asvoid());
                   }
 
                   if (var1 instanceof SkinChangerModule var21) {
@@ -399,7 +399,7 @@ final class t2 extends t6 {
                   }
 
                   if (var1 instanceof KillFXModule var43 && var40 == var43.b()) {
-                     this.o(var43::j);
+                     this.o(var43::j$asString);
                   }
                }
             }
@@ -515,7 +515,7 @@ final class t2 extends t6 {
          var1.a();
       }
 
-      this.X.H();
+      this.X.H$asvoid();
    }
 
    public void method_25393() {
@@ -565,8 +565,8 @@ final class t2 extends t6 {
       @Override
       public void bounds(int var1, int var2, int var3) {
          super.bounds(var1, var2, var3);
-         this.w = this.V.s() ? 12 + 15 * this.r() + 14 : 88;
-         if (!this.V.s()) {
+         this.w = this.V.s$asboolean() ? 12 + 15 * this.r() + 14 : 88;
+         if (!this.V.s$asboolean()) {
             this.release();
          }
       }
@@ -605,7 +605,7 @@ final class t2 extends t6 {
 
       @Override
       public void render(class_332 var1, int var2, int var3) {
-         if (!this.V.s()) {
+         if (!this.V.s$asboolean()) {
             int var18 = this.d / 2;
             this.e(var1, this.D, this.g, var18 - 4, this.w, true);
             this.e(var1, this.D + var18, this.g, var18 - 4, this.w, false);
@@ -673,7 +673,7 @@ final class t2 extends t6 {
 
       @Override
       public boolean click(double var1, double var3, int var5) {
-         if (this.V.s() && var5 <= 1) {
+         if (this.V.s$asboolean() && var5 <= 1) {
             int var6 = this.Q(var1);
             int var7 = this.e(var3);
             if (!Z(var6, var7)) {
@@ -693,7 +693,7 @@ final class t2 extends t6 {
 
       @Override
       public void drag(double var1, double var3) {
-         if (this.m && this.V.s()) {
+         if (this.m && this.V.s$asboolean()) {
             int var5 = this.Q(var1);
             int var6 = this.e(var3);
             int var7 = var5 - this.j;

@@ -17,8 +17,8 @@ public abstract class q501d9e945edac274 {
    private void v(class_757 var1, float var2, boolean var3, Matrix4f var4, Operation<Void> var5) {
       if (var1.method_35765()) {
          jf.o();
-         hi.c();
-         ci.H();
+         hi.c$asvoid();
+         ci.H$asvoid();
       }
 
       boolean var6 = !var1.method_35765() && wi.p();
@@ -50,7 +50,7 @@ public abstract class q501d9e945edac274 {
             if (var10) {
                hi.J();
             } else {
-               hi.c();
+               hi.c$asvoid();
             }
          }
 
@@ -66,12 +66,12 @@ public abstract class q501d9e945edac274 {
             if (var10) {
                ci.q();
             } else {
-               ci.H();
+               ci.H$asvoid();
             }
          }
 
          if (var6) {
-            wi.V();
+            wi.V$asvoid();
          }
       }
    }

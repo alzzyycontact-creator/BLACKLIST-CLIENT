@@ -7,7 +7,7 @@ public final class lz {
    public static final int B = 24;
    public static final int r = 6;
 
-   public static lz.r x(int var0, List<Integer> var1) {
+   public static lz.Type_r x(int var0, List<Integer> var1) {
       int var2 = Math.max(1, var0);
       int var3 = 0;
       byte var4 = 0;
@@ -24,12 +24,12 @@ public final class lz {
          var3 += var8 + 6;
       }
 
-      return new lz.r(List.copyOf(var5), var5.isEmpty() ? 0 : var4 + 24);
+      return new lz.Type_r(List.copyOf(var5), var5.isEmpty() ? 0 : var4 + 24);
    }
 
-   public static lz.r b(int var0, List<Integer> var1) {
+   public static lz.Type_r b(int var0, List<Integer> var1) {
       int var2 = Math.max(1, var0);
-      lz.r var3 = x(var2, var1);
+      lz.Type_r var3 = x(var2, var1);
       ArrayList var4 = new ArrayList();
       int var5 = 0;
 
@@ -55,13 +55,13 @@ public final class lz {
          var5 = var7;
       }
 
-      return new lz.r(List.copyOf(var4), var3.height());
+      return new lz.Type_r(List.copyOf(var4), var3.height());
    }
 
    private lz() {
    }
 
-   public record r(List<lz.v> cells, int height) {
+   public record Type_r(List<lz.v> cells, int height) {
    }
 
    public record v(int x, int y, int width) {

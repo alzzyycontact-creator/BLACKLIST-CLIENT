@@ -93,8 +93,8 @@ public final class l1 {
       double var6,
       fx.o var8,
       Predicate<l1.i> var9,
-      l1.b var10,
-      l1.b var11,
+      l1.Type_b var10,
+      l1.Type_b var11,
       int var12
    ) {
       return r(var0, var1, var2, var3, var4, var5, var6, var8, var9, var10, var11, var12, true, Set.of(), null);
@@ -110,8 +110,8 @@ public final class l1 {
       double var6,
       fx.o var8,
       Predicate<l1.i> var9,
-      l1.b var10,
-      l1.b var11,
+      l1.Type_b var10,
+      l1.Type_b var11,
       int var12,
       boolean var13,
       Set<Long> var14
@@ -129,8 +129,8 @@ public final class l1 {
       double var6,
       fx.o var8,
       Predicate<l1.i> var9,
-      l1.b var10,
-      l1.b var11,
+      l1.Type_b var10,
+      l1.Type_b var11,
       int var12,
       boolean var13,
       Set<Long> var14,
@@ -149,8 +149,8 @@ public final class l1 {
       double var6,
       fx.o var8,
       Predicate<l1.i> var9,
-      l1.b var10,
-      l1.b var11,
+      l1.Type_b var10,
+      l1.Type_b var11,
       int var12,
       boolean var13,
       Set<Long> var14,
@@ -311,7 +311,7 @@ public final class l1 {
       }
    }
 
-   static l1.i A(g8.s var0, List<l1.i> var1, l1.i var2, int var3, int var4, int var5, Predicate<l1.i> var6, l1.b var7, fx.o var8, Boolean var9) {
+   static l1.i A(g8.s var0, List<l1.i> var1, l1.i var2, int var3, int var4, int var5, Predicate<l1.i> var6, l1.Type_b var7, fx.o var8, Boolean var9) {
       int[][] var10 = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
       for (int[] var14 : var10) {
@@ -356,7 +356,7 @@ public final class l1 {
       return null;
    }
 
-   public static Set<Long> E(g8.s var0, l1.i var1, double var2, fx.o var4, boolean var5, l1.b var6, Set<Long> var7) {
+   public static Set<Long> E(g8.s var0, l1.i var1, double var2, fx.o var4, boolean var5, l1.Type_b var6, Set<Long> var7) {
       HashSet var8 = new HashSet();
       int var9 = (int)Math.ceil(var2);
       double var10 = (var2 - 0.3) * (var2 - 0.3);
@@ -386,18 +386,20 @@ public final class l1 {
       return var8.isEmpty() && !var7.isEmpty() && var1.y() < var4.maxY() ? E(var0, var1, var2, var4, var5, var6, Set.of()) : var8;
    }
 
-   public static l1.e k(g8.s var0, List<l1.i> var1, int var2, int var3, int var4, double var5, int var7, l1.l var8, l1.b var9, Set<Long> var10, int var11) {
+   public static l1.Type_e k(
+      g8.s var0, List<l1.i> var1, int var2, int var3, int var4, double var5, int var7, l1.l var8, l1.Type_b var9, Set<Long> var10, int var11
+   ) {
       return q(var0, var1, var1, var2, var3, var4, var5, var7, var8, var9, var10, var11);
    }
 
-   public static l1.e q(
-      g8.s var0, List<l1.i> var1, List<l1.i> var2, int var3, int var4, int var5, double var6, int var8, l1.l var9, l1.b var10, Set<Long> var11, int var12
+   public static l1.Type_e q(
+      g8.s var0, List<l1.i> var1, List<l1.i> var2, int var3, int var4, int var5, double var6, int var8, l1.l var9, l1.Type_b var10, Set<Long> var11, int var12
    ) {
-      l1.e var13 = Q(var0, var1, var2, var3, var4, var5, var6, var8, var9, var10, var11, var12, false, var4 + 1);
+      l1.Type_e var13 = Q(var0, var1, var2, var3, var4, var5, var6, var8, var9, var10, var11, var12, false, var4 + 1);
       return var13 != null ? var13 : Q(var0, var1, var2, var3, var4, var5, var6, var8, var9, var10, var11, var12, true, var4 + 1);
    }
 
-   private static l1.e Q(
+   private static l1.Type_e Q(
       g8.s var0,
       List<l1.i> var1,
       List<l1.i> var2,
@@ -407,13 +409,13 @@ public final class l1 {
       double var6,
       int var8,
       l1.l var9,
-      l1.b var10,
+      l1.Type_b var10,
       Set<Long> var11,
       int var12,
       boolean var13,
       int var14
    ) {
-      l1.e var15 = null;
+      l1.Type_e var15 = null;
       double var16 = -1.0;
       int var18 = Integer.MAX_VALUE;
       int var19 = 0;
@@ -471,7 +473,7 @@ public final class l1 {
                            int var40 = Math.abs(var26 - var3) + Math.abs(var27 - var5) + Math.abs(var30 - var4);
                            int var41 = Math.abs(var45 - var16) < 1.0E-9 ? 1 : 0;
                            if (var45 > var16 && var41 == 0 || var41 != 0 && (var33 < var15.height() || var33 == var15.height() && var40 < var18)) {
-                              var15 = new l1.e(var26, var30, var27, var33, var34);
+                              var15 = new l1.Type_e(var26, var30, var27, var33, var34);
                               var16 = var45;
                               var18 = var40;
                            }
@@ -487,7 +489,7 @@ public final class l1 {
       return var15;
    }
 
-   public static int m(g8.s var0, List<l1.i> var1, l1.e var2, int var3, int var4, l1.l var5, l1.b var6) {
+   public static int m(g8.s var0, List<l1.i> var1, l1.Type_e var2, int var3, int var4, l1.l var5, l1.Type_b var6) {
       int var7 = Math.min(var3, var2.height() + Math.min(2, var4));
 
       for (int var8 = var2.height() + 1; var8 <= var7; var8++) {
@@ -507,11 +509,11 @@ public final class l1 {
       return 0;
    }
 
-   public static int[] l(g8.s var0, List<l1.i> var1, int var2, int var3, int var4, int var5, double var6, l1.l var8, l1.b var9) {
+   public static int[] l(g8.s var0, List<l1.i> var1, int var2, int var3, int var4, int var5, double var6, l1.l var8, l1.Type_b var9) {
       return h(var0, var1, var2, var3, var4, var5, var6, var8, var9, Set.of());
    }
 
-   public static int[] h(g8.s var0, List<l1.i> var1, int var2, int var3, int var4, int var5, double var6, l1.l var8, l1.b var9, Set<Long> var10) {
+   public static int[] h(g8.s var0, List<l1.i> var1, int var2, int var3, int var4, int var5, double var6, l1.l var8, l1.Type_b var9, Set<Long> var10) {
       int[][] var11 = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
       HashSet var12 = new HashSet(var10);
       var12.add(g8.M(var2, 0, var4));
@@ -562,9 +564,9 @@ public final class l1 {
       return !var0.loaded(var1, var2 - 1, var3) ? false : var0.floor(var1, var2 - 1, var3) || var0.open(var1, var2 - 1, var3) && !var4.G(var1, var2 - 1, var3);
    }
 
-   public static l1.e O(g8.s var0, Set<Long> var1, List<l1.i> var2, int var3, l1.l var4, Set<Long> var5) {
+   public static l1.Type_e O(g8.s var0, Set<Long> var1, List<l1.i> var2, int var3, l1.l var4, Set<Long> var5) {
       int[][] var6 = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-      l1.e var7 = null;
+      l1.Type_e var7 = null;
       int var8 = Integer.MAX_VALUE;
 
       for (long var10 : var1) {
@@ -593,7 +595,7 @@ public final class l1 {
                            int var26 = (var12 - var25) * 4 + var15;
                            if (var26 < var8) {
                               var8 = var26;
-                              var7 = new l1.e(var23, var25, var24, var12 - var25, var2);
+                              var7 = new l1.Type_e(var23, var25, var24, var12 - var25, var2);
                            }
                         }
                      }
@@ -608,9 +610,9 @@ public final class l1 {
       return var7;
    }
 
-   public static l1.e e(g8.s var0, l1.c var1, int var2, l1.l var3, List<l1.i> var4) {
+   public static l1.Type_e e(g8.s var0, l1.c var1, int var2, l1.l var3, List<l1.i> var4) {
       int var5 = Z(var0, var1.outX(), var1.outY(), var1.outZ(), var2, var3);
-      return var5 == Integer.MIN_VALUE ? null : new l1.e(var1.outX(), var5, var1.outZ(), var1.outY() - var5, var4);
+      return var5 == Integer.MIN_VALUE ? null : new l1.Type_e(var1.outX(), var5, var1.outZ(), var1.outY() - var5, var4);
    }
 
    private static int Z(g8.s var0, int var1, int var2, int var3, int var4, l1.l var5) {
@@ -861,7 +863,7 @@ public final class l1 {
       return var5 == 0 && var0.height() == 1 || var2 + 1.62 > var4.y() + 0.05;
    }
 
-   public static l1.e I(
+   public static l1.Type_e I(
       g8.s var0,
       List<l1.i> var1,
       int var2,
@@ -997,17 +999,17 @@ public final class l1 {
       };
    }
 
-   public interface b {
+   public interface Type_b {
       boolean V(l1.i var1, int var2, int var3, int var4);
    }
 
-   public record c(List<int[]> cells, int outX, int outY, int outZ, List<l1.i> aims, Set<Long> space) {
-   }
-
-   public record e(int x, int ground, int z, int height, List<l1.i> unlocks) {
+   public record Type_e(int x, int ground, int z, int height, List<l1.i> unlocks) {
       public int topY() {
          return this.ground + this.height;
       }
+   }
+
+   public record c(List<int[]> cells, int outX, int outY, int outZ, List<l1.i> aims, Set<Long> space) {
    }
 
    public record f(l1.i seed, int x, int ground, int z, int height) {

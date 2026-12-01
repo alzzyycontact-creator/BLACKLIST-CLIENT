@@ -10,11 +10,11 @@ import java.util.TreeSet;
 import java.util.function.IntSupplier;
 
 public final class wq {
-   private final ArrayDeque<wq.l> R = new ArrayDeque<>();
+   private final ArrayDeque<wq.Type_l> R = new ArrayDeque<>();
    private final int[] Y = new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8};
    private final List<wq.f> l = new ArrayList<>();
 
-   public List<wq.l> u() {
+   public List<wq.Type_l> u() {
       List var1 = List.copyOf(this.R);
       this.R.clear();
       return var1;
@@ -295,11 +295,14 @@ public final class wq {
                      this.R.removeFirst();
                   }
 
-                  this.R.addLast(new wq.l(var22.U, var22.D));
+                  this.R.addLast(new wq.Type_l(var22.U, var22.D));
                }
             }
          }
       }
+   }
+
+   public record Type_l(int actual, int display) {
    }
 
    private static final class f {
@@ -315,8 +318,5 @@ public final class wq {
          this.D = var1;
          this.d = var2;
       }
-   }
-
-   public record l(int actual, int display) {
    }
 }

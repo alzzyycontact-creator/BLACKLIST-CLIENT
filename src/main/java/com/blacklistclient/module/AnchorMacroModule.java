@@ -41,7 +41,7 @@ public final class AnchorMacroModule extends Module {
    public static boolean R() {
       if (H != null && H.isEnabled()) {
          AnchorMacroModule var0 = H;
-         return var0 != null && var0.isRuntimeActive() && !var0.C() ? var0.r || mc.field_1690.field_1904.method_1434() && var0.V() != null : false;
+         return var0 != null && var0.isRuntimeActive() && !var0.C() ? var0.r || mc.field_1690.field_1904.method_1434() && var0.V$asclass_3965() != null : false;
       } else {
          return false;
       }
@@ -95,7 +95,7 @@ public final class AnchorMacroModule extends Module {
                }
             }
 
-            class_3965 var1 = this.V();
+            class_3965 var1 = this.V$asclass_3965();
             if (var1 != null) {
                this.r = this.m = true;
                class_2338 var2 = var1.method_17777().method_10062();
@@ -114,7 +114,7 @@ public final class AnchorMacroModule extends Module {
       if (var2 - this.N < Math.round(this.u.getValue())) {
          this.x = "Waiting for Charge Delay";
       } else {
-         int var4 = this.V();
+         int var4 = this.V$asint();
          if (var4 == -1) {
             this.x = "No glowstone in hotbar";
          } else if (!this.A(var4, var2)) {
@@ -155,7 +155,7 @@ public final class AnchorMacroModule extends Module {
       this.x = var6 ? var3 : "Aim at the anchor within reach";
    }
 
-   private class_3965 V() {
+   private class_3965 V$asclass_3965() {
       if (cr.f()
          && mc.method_1569()
          && !mc.field_1724.method_6115()
@@ -177,7 +177,7 @@ public final class AnchorMacroModule extends Module {
       return var2.method_27852(class_2246.field_23152) ? (Integer)var2.method_11654(class_4969.field_23153) : 0;
    }
 
-   private int V() {
+   private int V$asint() {
       class_1661 var1 = mc.field_1724.method_31548();
       if (mc.field_1724.method_6047().method_31574(class_1802.field_8801)) {
          return var1.method_67532();

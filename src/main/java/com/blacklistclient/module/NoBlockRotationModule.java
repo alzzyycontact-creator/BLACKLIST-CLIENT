@@ -13,7 +13,7 @@ public final class NoBlockRotationModule extends Module {
 
    public NoBlockRotationModule() {
       super("No Block Rotation", "Keep randomized block textures facing consistently", Category.RENDER, -1);
-      ClientTickEvents.END_CLIENT_TICK.register((EndTick)var0 -> M());
+      ClientTickEvents.END_CLIENT_TICK.register((EndTick)var0 -> M$asvoid());
       j = this;
    }
 
@@ -21,25 +21,25 @@ public final class NoBlockRotationModule extends Module {
       return j != null && j.isEnabled() ? p : false;
    }
 
-   public static boolean M() {
+   public static boolean M$asboolean() {
       return b;
    }
 
    @Override
    public void onEnable() {
       p = true;
-      M();
+      M$asvoid();
       this.Z();
    }
 
    @Override
    public void onDisable() {
       p = false;
-      M();
+      M$asvoid();
       this.Z();
    }
 
-   private static void M() {
+   private static void M$asvoid() {
       boolean var0 = J();
       if (var0 != b) {
          b = var0;
