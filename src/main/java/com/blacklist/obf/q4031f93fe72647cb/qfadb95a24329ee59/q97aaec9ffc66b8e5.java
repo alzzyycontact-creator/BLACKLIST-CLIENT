@@ -23,6 +23,6 @@ public class q97aaec9ffc66b8e5 {
 
    @Inject(method = "method_3136", at = @At("RETURN"))
    private void j(CallbackInfo var1) {
-      e7.u((class_746)this);
+      e7.u((class_746)(Object)this);
    }
 }

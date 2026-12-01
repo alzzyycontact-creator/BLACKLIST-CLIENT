@@ -147,9 +147,9 @@ public class XRayModule extends Module {
    public void onTick() {
       if (this.isInGame()) {
          String var1 = this.e.getValue();
-         byte var2 = y();
-         byte var3 = this.p();
-         int var10000 = var1.equals(p);
+         byte var2 = (byte)((y()) ? 1 : 0);
+         byte var3 = (byte)((this.p()) ? 1 : 0);
+         int var10000 = ((var1.equals(p)) ? 1 : 0);
          boolean var6 = false;
          byte var5 = (byte)var10000;
          var10000 = Integer.signum(var5);
@@ -159,8 +159,8 @@ public class XRayModule extends Module {
          }
 
          label31: {
-            byte var4 = y();
-            U((boolean)var4);
+            byte var4 = (byte)((y()) ? 1 : 0);
+            U(((var4) != 0));
             byte var8 = var4;
             byte var7 = var2;
             var10000 = Integer.compare(var7, var8);
@@ -173,11 +173,11 @@ public class XRayModule extends Module {
                }
             }
 
-            q8.v("XRay", "Rebuilding terrain: mode {}, filters changed {}", p, Boolean.valueOf((boolean)var3));
+            q8.v("XRay", "Rebuilding terrain: mode {}, filters changed {}", p, Boolean.valueOf(((var3) != 0)));
             this.e();
          }
 
-         int var16 = S();
+         int var16 = ((S()) ? 1 : 0);
          boolean var12 = false;
          byte var11 = (byte)var16;
          var16 = Integer.signum(var11);

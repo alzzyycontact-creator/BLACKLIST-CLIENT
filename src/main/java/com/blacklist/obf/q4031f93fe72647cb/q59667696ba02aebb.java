@@ -27,7 +27,7 @@ public abstract class q59667696ba02aebb implements q6 {
    @Inject(method = "method_62110(Lnet/minecraft/class_10055;)V", at = @At("HEAD"))
    private void h(class_10055 var1, CallbackInfo var2) {
       if (this.Y) {
-         ((class_591)this).field_3398.field_3665 = true;
+         ((class_591)(Object)this).field_3398.field_3665 = true;
          this.Y = false;
       }
    }
@@ -35,7 +35,7 @@ public abstract class q59667696ba02aebb implements q6 {
    @Inject(method = "method_62110(Lnet/minecraft/class_10055;)V", at = @At("TAIL"))
    private void e(class_10055 var1, CallbackInfo var2) {
       g1 var3 = (g1)var1;
-      if (ha.g((class_591)this, this.N, var3.blacklist$headless(), var3.blacklist$korblox())) {
+      if (ha.g((class_591)(Object)this, this.N, var3.blacklist$headless(), var3.blacklist$korblox())) {
          this.Y = true;
       }
    }

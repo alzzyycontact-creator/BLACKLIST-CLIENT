@@ -92,7 +92,7 @@ public final class PlayerTrailModule extends Module {
    @Override
    public void onTick() {
       if (this.isInGame()) {
-         int var10000 = this.y.G("Ghost Echo");
+         int var10000 = ((this.y.G("Ghost Echo")) ? 1 : 0);
          boolean var11 = false;
          byte var10 = (byte)var10000;
          var10000 = Integer.signum(var10);
@@ -107,7 +107,7 @@ public final class PlayerTrailModule extends Module {
             var16.D = this.z.getValue();
             var16.i = this.X.getValue();
             var16.Z();
-            int var18 = this.D.getValue();
+            int var18 = ((this.D.getValue()) ? 1 : 0);
             boolean var13 = false;
             byte var12 = (byte)var18;
             var18 = Integer.signum(var12);
@@ -128,13 +128,13 @@ public final class PlayerTrailModule extends Module {
             var2.l = this.c.getValue();
             ce var3 = wc.L;
             var3.W = var2.b;
-            int var10001 = this.y.G("Ribbon");
+            int var10001 = ((this.y.G("Ribbon")) ? 1 : 0);
             boolean var9 = false;
             byte var8 = (byte)var10001;
             var10001 = Integer.signum(var8);
             var3.V = ((var10001 | -var10001) >>> 31 == 0);
             var3.J = var1;
-            int var21 = this.y.G("Ribbon");
+            int var21 = ((this.y.G("Ribbon")) ? 1 : 0);
             boolean var15 = false;
             byte var14 = (byte)var21;
             var21 = Integer.signum(var14);

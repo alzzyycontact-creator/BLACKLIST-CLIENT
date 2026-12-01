@@ -405,7 +405,7 @@ public final class g extends fk.y implements uu.m {
                                  && Math.abs(var2x[1] - mc.field_1724.method_36455()) < 2.0F
                               ? 1
                               : 0;
-                           return (!this.s() || wp.o$aswp_z() == wp.z.v) && this.x(mc.field_1724.field_6012, this.e(), (boolean)var3x);
+                           return (!this.s() || wp.o$aswp_z() == wp.z.v) && this.x(mc.field_1724.field_6012, this.e(), ((var3x) != 0));
                         },
                         var2x -> {
                            this.V(var2x);
@@ -427,7 +427,7 @@ public final class g extends fk.y implements uu.m {
                   this.b.W();
                   this.I.H();
                   boolean var17 = var2.stream().noneMatch(fk::v);
-                  int var23 = this.Y.G("Legs");
+                  int var23 = ((this.Y.G("Legs")) ? 1 : 0);
                   boolean var16 = false;
                   byte var15 = (byte)var23;
                   var23 = Integer.signum(var15);

@@ -185,14 +185,14 @@ public final class SkyShaderModule extends Module {
       int var10000 = Integer.signum(var3);
       if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
          boolean var6 = false;
-         byte var5 = this.s;
+         byte var5 = (byte)((this.s) ? 1 : 0);
          var10000 = Integer.signum(var5);
          if ((var10000 | -var10000) >>> 31 == 0) {
             q8.G("SkyShader", "CustomSky is enabled; BlackList sky is suspended without changing either preference");
          }
       }
 
-      this.s = (boolean)var2;
+      this.s = ((var2) != 0);
       boolean var8 = false;
       int var7 = var2;
       var10000 = Integer.signum(var7);

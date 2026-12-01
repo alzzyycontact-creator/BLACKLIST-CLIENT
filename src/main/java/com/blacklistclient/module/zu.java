@@ -410,7 +410,7 @@ public final class zu extends z8 {
    @Override
    public void onTick() {
       super.onTick();
-      int var10000 = this.G(getMc().field_1687);
+      int var10000 = ((this.G(getMc().field_1687)) ? 1 : 0);
       boolean var2 = false;
       byte var1 = (byte)var10000;
       var10000 = Integer.signum(var1);

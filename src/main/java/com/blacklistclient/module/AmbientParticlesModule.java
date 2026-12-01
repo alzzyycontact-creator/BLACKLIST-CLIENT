@@ -87,7 +87,7 @@ public final class AmbientParticlesModule extends Module {
    @Override
    public void onTick() {
       if (this.isInGame()) {
-         int var10000 = mc.method_1493();
+         int var10000 = ((mc.method_1493()) ? 1 : 0);
          boolean var2 = false;
          byte var1 = (byte)var10000;
          var10000 = Integer.signum(var1);

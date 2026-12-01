@@ -24,7 +24,7 @@ public final class s7 extends s4 {
 
    @Override
    public void onTick() {
-      int var10000 = this.r();
+      int var10000 = ((this.r()) ? 1 : 0);
       boolean var13 = false;
       byte var12 = (byte)var10000;
       var10000 = Integer.signum(var12);

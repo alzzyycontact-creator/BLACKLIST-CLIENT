@@ -45,7 +45,7 @@ public final class WalkStyleModule extends Module {
       label17: {
          this.l = this.isInGame() ? getMc().field_1724.method_5628() : Integer.MIN_VALUE;
          if (this.isInGame()) {
-            var4 = getMc().field_1690.method_31044().method_31034();
+            var4 = ((getMc().field_1690.method_31044().method_31034()) ? 1 : 0);
             boolean var2 = false;
             byte var1 = var4;
             var4 = Integer.signum(var1);
@@ -58,7 +58,7 @@ public final class WalkStyleModule extends Module {
          var4 = 0;
       }
 
-      this.C = (boolean)var4;
+      this.C = ((var4) != 0);
    }
 
    @Override

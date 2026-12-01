@@ -27,7 +27,7 @@ public final class n {
    private final int[] J;
    private final int[] s;
    private final int[] l;
-   private final List<n.Type_q> a;
+   private final List<com.blacklistclient.n.Type_q> a;
    private final Map<Integer, Map<String, Object>> v;
    private final int X;
    private final int k;
@@ -37,7 +37,7 @@ public final class n {
    private final int u;
 
    private n(
-      String var1, String var2, List<String> var3, int[] var4, int[] var5, int[] var6, int[] var7, List<n.Type_q> var8, Map<Integer, Map<String, Object>> var9
+      String var1, String var2, List<String> var3, int[] var4, int[] var5, int[] var6, int[] var7, List<com.blacklistclient.n.Type_q> var8, Map<Integer, Map<String, Object>> var9
    ) {
       this.q = var1;
       this.r = var2;
@@ -93,7 +93,7 @@ public final class n {
       return this.R;
    }
 
-   public List<n.Type_q> Y() {
+   public List<com.blacklistclient.n.Type_q> Y() {
       return this.a;
    }
 
@@ -286,7 +286,7 @@ public final class n {
          throw new IOException("this .litematic file has no regions");
       }
 
-      n.Type_s var5 = new n.Type_s();
+      com.blacklistclient.n.Type_s var5 = new com.blacklistclient.n.Type_s();
       ArrayList var6 = new ArrayList();
 
       for (Entry var8 : var4.entrySet()) {
@@ -365,7 +365,7 @@ public final class n {
                   }
                }
 
-               var6.add(new n.Type_q((String)var8.getKey(), var21, var22, var23, var18, var19, var20, var42));
+               var6.add(new com.blacklistclient.n.Type_q((String)var8.getKey(), var21, var22, var23, var18, var19, var20, var42));
             }
          }
       }
@@ -412,7 +412,7 @@ public final class n {
             throw new IOException("this .schem file has no block palette");
          }
 
-         n.Type_s var23 = new n.Type_s();
+         com.blacklistclient.n.Type_s var23 = new com.blacklistclient.n.Type_s();
          HashMap var10 = new HashMap();
 
          for (Entry var12 : var7.entrySet()) {
@@ -479,7 +479,7 @@ public final class n {
             }
          }
 
-         n.Type_q var31 = new n.Type_q("Main", 0, 0, 0, var4, var5, var6, var28);
+         com.blacklistclient.n.Type_q var31 = new com.blacklistclient.n.Type_q("Main", 0, 0, 0, var4, var5, var6, var28);
          return var23.l(var24, "Sponge v" + var3, List.of(var31));
       } else {
          throw new IOException("this .schem file has no size");
@@ -563,7 +563,7 @@ public final class n {
          this.i.put(g8.M(var1, var2, var3), var4);
       }
 
-      n l(String var1, String var2, List<n.Type_q> var3) throws IOException {
+      n l(String var1, String var2, List<com.blacklistclient.n.Type_q> var3) throws IOException {
          if (this.v == 0) {
             throw new IOException("this schematic has no blocks");
          }
@@ -591,11 +591,11 @@ public final class n {
       }
    }
 
-   public record Type_v(int originX, int originY, int originZ, int rotation, n.Type_k mirror) {
-      public Type_v(int originX, int originY, int originZ, int rotation, n.Type_k mirror) {
+   public record Type_v(int originX, int originY, int originZ, int rotation, com.blacklistclient.n.Type_k mirror) {
+      public Type_v(int originX, int originY, int originZ, int rotation, com.blacklistclient.n.Type_k mirror) {
          rotation = Math.floorMod(rotation, 360) / 90 * 90;
          if (mirror == null) {
-            mirror = n.Type_k.M;
+            mirror = com.blacklistclient.n.Type_k.M;
          }
 
          this.originX = originX;
@@ -606,9 +606,9 @@ public final class n {
       }
 
       public int[] world(int var1, int var2, int var3) {
-         if (this.mirror == n.Type_k.I) {
+         if (this.mirror == com.blacklistclient.n.Type_k.I) {
             var1 = -var1;
-         } else if (this.mirror == n.Type_k.J) {
+         } else if (this.mirror == com.blacklistclient.n.Type_k.J) {
             var3 = -var3;
          }
 
@@ -635,8 +635,8 @@ public final class n {
          return new int[]{this.originX + var4, this.originY + var2, this.originZ + var5};
       }
 
-      public n.Type_v moved(int var1, int var2, int var3) {
-         return new n.Type_v(this.originX + var1, this.originY + var2, this.originZ + var3, this.rotation, this.mirror);
+      public com.blacklistclient.n.Type_v moved(int var1, int var2, int var3) {
+         return new com.blacklistclient.n.Type_v(this.originX + var1, this.originY + var2, this.originZ + var3, this.rotation, this.mirror);
       }
 
       public int[] bounds(n var1) {

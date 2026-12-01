@@ -267,8 +267,8 @@ public final class PlayerModelModule extends Module {
                qv.e(
                   var3,
                   this.u.R(),
-                  this.u.W((boolean)var4),
-                  (boolean)var4,
+                  this.u.W(((var4) != 0)),
+                  ((var4) != 0),
                   this.x,
                   this.G,
                   this.Y.field_53453,
@@ -277,7 +277,7 @@ public final class PlayerModelModule extends Module {
                );
                return true;
             } else {
-               hr.D(var3, j_.S(), (boolean)var4, this.g.x((boolean)var4, hr.m((boolean)var4)), this.x, this.G, this.Y.field_53453);
+               hr.D(var3, j_.S(), ((var4) != 0), this.g.x(((var4) != 0), hr.m(((var4) != 0))), this.x, this.G, this.Y.field_53453);
                return true;
             }
          } else {

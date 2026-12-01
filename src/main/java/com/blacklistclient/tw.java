@@ -452,7 +452,7 @@ public final class tw {
          } else if (this.v.equals(var1)) {
             int var3 = var2.method_26204() instanceof class_2315 && var2.method_11654(class_2315.field_10920) ? 1 : 0;
             int var4 = var3 != 0 && !this.G ? 1 : 0;
-            this.G = (boolean)var3;
+            this.G = ((var3) != 0);
             if (var4 != 0) {
                this.U("dispenser");
             }

@@ -422,7 +422,7 @@ public final class ChinaHatModule extends Module {
                      var1.i(var7.model, var7.radius, var7.top);
                   }
                } else if (var7.horns != null) {
-                  if (var5 != 0 || (var5 = bl.i(var7.horns.horn(), var7.horns.fire(), var7.horns.core())) != 0) {
+                  if (var5 != 0 || (var5 = (byte)((bl.i(var7.horns.horn(), var7.horns.fire(), var7.horns.core())) ? 1 : 0)) != 0) {
                      Matrix4f var13 = var7.model == null ? null : var1.x(var7.model, var7.radius);
                      if (var13 != null) {
                         var7.fire.r.set(var13);

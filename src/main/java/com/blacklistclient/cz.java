@@ -1132,7 +1132,7 @@ public final class cz {
                this.u(class_2338.method_10092(var2));
             }
 
-            return (boolean)var3x;
+            return ((var3x) != 0);
          });
       }
    }

@@ -135,7 +135,7 @@ public final class DamageMarkersModule extends Module {
 
    @Override
    public void onTick() {
-      int var10000 = this.y();
+      int var10000 = ((this.y()) ? 1 : 0);
       boolean var12 = false;
       byte var11 = (byte)var10000;
       var10000 = Integer.signum(var11);
@@ -194,7 +194,7 @@ public final class DamageMarkersModule extends Module {
                      var15.field_1351,
                      var15.field_1350,
                      var6.method_17682(),
-                     (boolean)var8,
+                     ((var8) != 0),
                      var2,
                      this.A.getValue() / 1000.0
                   );

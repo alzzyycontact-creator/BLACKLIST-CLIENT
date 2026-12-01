@@ -70,7 +70,7 @@ public final class AnchorMacroModule extends Module {
       } else if (this.C()) {
          this.K("AnchorTap handles anchors while it is enabled");
       } else {
-         int var10000 = mc.field_1690.field_1904.method_1434();
+         int var10000 = ((mc.field_1690.field_1904.method_1434()) ? 1 : 0);
          boolean var6 = false;
          byte var5 = (byte)var10000;
          var10000 = Integer.signum(var5);
@@ -78,14 +78,14 @@ public final class AnchorMacroModule extends Module {
             this.K("Hold Use on an anchor");
          } else {
             boolean var8 = false;
-            byte var7 = this.r;
+            byte var7 = (byte)((this.r) ? 1 : 0);
             var10000 = Integer.signum(var7);
             if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
                boolean var10 = false;
-               byte var9 = this.m;
+               byte var9 = (byte)((this.m) ? 1 : 0);
                var10000 = Integer.signum(var9);
                if ((var10000 | -var10000) >>> 31 == 0) {
-                  int var16 = this.Z.getValue();
+                  int var16 = ((this.Z.getValue()) ? 1 : 0);
                   boolean var12 = false;
                   byte var11 = (byte)var16;
                   var16 = Integer.signum(var11);

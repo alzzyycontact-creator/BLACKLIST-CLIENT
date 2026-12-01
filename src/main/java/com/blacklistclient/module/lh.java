@@ -32,7 +32,7 @@ public final class lh implements z {
          double var8 = var3.method_23317() - var6.method_23317();
          double var10 = var3.method_23321() - var6.method_23321();
          double var12 = var8 * var8 + var10 * var10;
-         float var14 = a_.H(var1.j, this.U(var1, var2, var12, (boolean)var7));
+         float var14 = a_.H(var1.j, this.U(var1, var2, var12, ((var7) != 0)));
          float var15 = class_3532.method_15363(var2.l, -90.0F, 90.0F);
          float var16 = var14 - var1.j;
          float var17 = var15 - var1.l;
@@ -53,13 +53,13 @@ public final class lh implements z {
          float var19 = var7 != 0 ? 0.0F : this.P(var18, var12, var4, var5);
          this.F(var19);
          this.k(var3, var14 + this.Q, var15, var19);
-         float var20 = this.e.v(var18, (boolean)var7);
+         float var20 = this.e.v(var18, ((var7) != 0));
          float var21 = this.e.Y(lq.g.h) * 0.07F;
          float var22 = this.e.Y(lq.g.u) * 0.055F;
-         float var23 = this.e.M(lq.g.h, (boolean)var7);
-         float var24 = this.e.M(lq.g.u, (boolean)var7);
-         float var25 = this.J(this.y - var1.j, 20.0F, 54.0F, 42.0F, var20, var21, var23, (boolean)var7, var5);
-         float var26 = this.J(this.i - var1.l, 14.0F, 42.0F, 28.0F, var20, var22, var24, (boolean)var7, var5);
+         float var23 = this.e.M(lq.g.h, ((var7) != 0));
+         float var24 = this.e.M(lq.g.u, ((var7) != 0));
+         float var25 = this.J(this.y - var1.j, 20.0F, 54.0F, 42.0F, var20, var21, var23, ((var7) != 0), var5);
+         float var26 = this.J(this.i - var1.l, 14.0F, 42.0F, 28.0F, var20, var22, var24, ((var7) != 0), var5);
          if (var7 == 0) {
             var26 += this.e.f(var25);
          }

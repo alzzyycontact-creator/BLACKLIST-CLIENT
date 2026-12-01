@@ -180,7 +180,7 @@ public final class wu {
          class_310 var1 = class_310.method_1551();
          Runnable var2 = n;
          int var3 = var1.field_1724 == d && var1.field_1687 == f && var1.field_1724.field_7512 == T ? 1 : 0;
-         q8.v("FakeSpawner", "Transaction cancelled: {} step={}/{} reason={}; native cursor recovery={}", q, H, j.size(), var0, Boolean.valueOf((boolean)var3));
+         q8.v("FakeSpawner", "Transaction cancelled: {} step={}/{} reason={}; native cursor recovery={}", q, H, j.size(), var0, Boolean.valueOf(((var3) != 0)));
          w();
          if (var3 != 0) {
             var1.field_1724.method_7346();

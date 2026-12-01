@@ -212,7 +212,7 @@ public final class WindChargeHopModule extends Module {
                   byte var9 = 30;
                   int var8 = var10000;
                   if ((-Integer.compare(var8, var9) >>> 31 ^ 1) == 0) {
-                     int var10001 = this.N();
+                     int var10001 = ((this.N()) ? 1 : 0);
                      boolean var11 = false;
                      byte var10 = (byte)var10001;
                      var10001 = Integer.signum(var10);

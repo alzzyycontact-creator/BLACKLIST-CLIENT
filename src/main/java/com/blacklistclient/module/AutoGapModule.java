@@ -22,7 +22,7 @@ public class AutoGapModule extends Module {
          boolean var3 = false;
          int var2 = var10000;
          if ((-Integer.signum(var2) >>> 31 ^ 1) != 0) {
-            int var10 = this.o.getValue();
+            int var10 = ((this.o.getValue()) ? 1 : 0);
             boolean var9 = false;
             byte var8 = (byte)var10;
             var10 = Integer.signum(var8);
@@ -31,7 +31,7 @@ public class AutoGapModule extends Module {
             int var4 = var1;
             var10 = Integer.compare(var4, var5);
             if ((var10 | -var10) >>> 31 == 0) {
-               int var13 = this.r.getValue();
+               int var13 = ((this.r.getValue()) ? 1 : 0);
                boolean var7 = false;
                byte var6 = (byte)var13;
                var13 = Integer.signum(var6);

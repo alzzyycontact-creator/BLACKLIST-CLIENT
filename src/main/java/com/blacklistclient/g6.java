@@ -23,7 +23,7 @@ public final class g6 {
    private float P;
 
    public g6(tt.r var1) {
-      l.i var2 = com.blacklistclient.l.J(var1);
+      com.blacklistclient.l.i var2 = com.blacklistclient.l.J(var1);
       this.i = var1;
       this.s = var2.mesh();
       this.l = var2.joints();

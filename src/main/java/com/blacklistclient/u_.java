@@ -57,7 +57,7 @@ public final class u_ {
       yx.x var12 = yx.B(var2, gm.s(var10, var11));
       int var13 = var12.visible() && var9.method_18506() == null && var9.method_1569() ? 1 : 0;
       long var14 = System.nanoTime();
-      yx.o var16 = this.Z.K(var14, (boolean)var13, var7, var8, var3.W(), var12, var2.width(), var5, var6);
+      yx.o var16 = this.Z.K(var14, ((var13) != 0), var7, var8, var3.W(), var12, var2.width(), var5, var6);
       this.K = var16.nameOpacity();
       this.B(var16);
       if (var12.visible() && var16.stage() != yx.s.g) {

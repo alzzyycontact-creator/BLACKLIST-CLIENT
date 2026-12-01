@@ -561,7 +561,7 @@ public final class yu {
                      var13 = "item";
                   }
                } else {
-                  byte var14 = W(var11);
+                  byte var14 = (byte)((W(var11)) ? 1 : 0);
                   var12 = var14;
                   var13 = "filled=" + var14;
                }
@@ -839,7 +839,7 @@ public final class yu {
          return this.F == yu.Type_k.O ? z(var1) : c(var1);
       }
 
-      byte var2 = W(var1);
+      byte var2 = (byte)((W(var1)) ? 1 : 0);
       return (boolean)(this.F == yu.Type_k.O ? var2 : var2 == 0);
    }
 
@@ -851,7 +851,7 @@ public final class yu {
 
       int var4 = !var3.method_11654(class_2741.field_12484) ? 1 : 0;
       if (var1.field_1687 != null) {
-         var1.field_1687.method_8501(var2, (class_2680)var3.method_11657(class_2741.field_12484, Boolean.valueOf((boolean)var4)));
+         var1.field_1687.method_8501(var2, (class_2680)var3.method_11657(class_2741.field_12484, Boolean.valueOf(((var4) != 0))));
       }
 
       if (var1.field_1724 != null) {

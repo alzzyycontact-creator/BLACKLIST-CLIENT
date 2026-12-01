@@ -51,7 +51,7 @@ public class TriggerBotModule extends Module {
 
    @Override
    public void onTick() {
-      int var10000 = this.q();
+      int var10000 = ((this.q()) ? 1 : 0);
       boolean var4 = false;
       byte var3 = (byte)var10000;
       var10000 = Integer.signum(var3);
@@ -59,7 +59,7 @@ public class TriggerBotModule extends Module {
          this.j("Paused: input unavailable");
       } else {
          class_1297 var1 = this.r();
-         int var12 = this.u(var1);
+         int var12 = ((this.u(var1)) ? 1 : 0);
          boolean var6 = false;
          byte var5 = (byte)var12;
          var12 = Integer.signum(var5);
@@ -71,7 +71,7 @@ public class TriggerBotModule extends Module {
                this.j("Waiting: " + var2);
             } else {
                this.f = var1;
-               int var14 = this.x.n(var1, mc.field_1687.method_75260(), this.v.getValue().intValue());
+               int var14 = ((this.x.n(var1, mc.field_1687.method_75260(), this.v.getValue().intValue())) ? 1 : 0);
                boolean var8 = false;
                byte var7 = (byte)var14;
                var14 = Integer.signum(var7);
@@ -79,7 +79,7 @@ public class TriggerBotModule extends Module {
                   this.K("Waiting for delay");
                } else {
                   if (this.P.getValue()) {
-                     int var16 = cr.A();
+                     int var16 = ((cr.A()) ? 1 : 0);
                      boolean var10 = false;
                      byte var9 = (byte)var16;
                      var16 = Integer.signum(var9);

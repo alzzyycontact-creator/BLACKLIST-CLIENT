@@ -90,7 +90,7 @@ public abstract class q65154d6067563ba6 implements q3, qx {
          }
       }
 
-      lb.z var16 = Feature3DUIModule.q((class_437)this);
+      lb.z var16 = Feature3DUIModule.q((class_437)(Object)this);
       if (var16 == null) {
          this.j(var1, var2, var3, var4, var5);
       } else {

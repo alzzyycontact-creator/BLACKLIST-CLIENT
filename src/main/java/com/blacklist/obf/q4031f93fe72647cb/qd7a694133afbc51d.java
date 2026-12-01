@@ -15,7 +15,7 @@ public abstract class qd7a694133afbc51d {
 
    @Inject(method = "method_64482", at = @At("HEAD"), cancellable = true)
    private void O(CallbackInfo var1) {
-      if (BoatFlyModule.r((class_10255)this)) {
+      if (BoatFlyModule.r((class_10255)(Object)this)) {
          this.field_54456 = 0.0F;
          var1.cancel();
       }

@@ -29,14 +29,14 @@ public class MCFriendModule extends Module {
          var10000 = Integer.signum(var7);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
             boolean var10 = false;
-            byte var9 = this.p;
+            byte var9 = (byte)((this.p) ? 1 : 0);
             var10000 = Integer.signum(var9);
             if ((var10000 | -var10000) >>> 31 == 0
                && mc.field_1755 == null
                && mc.field_1765 instanceof class_3966 var4
                && var4.method_17782() instanceof class_1657 var15) {
                String var16 = var15.method_5477().getString();
-               int var20 = this.y.contains(var16);
+               int var20 = ((this.y.contains(var16)) ? 1 : 0);
                boolean var12 = false;
                byte var11 = (byte)var20;
                var20 = Integer.signum(var11);
@@ -50,7 +50,7 @@ public class MCFriendModule extends Module {
             }
          }
 
-         this.p = (boolean)var3;
+         this.p = ((var3) != 0);
       }
    }
 

@@ -60,7 +60,7 @@ public final class ha {
          }
       }
 
-      return (boolean)var4;
+      return ((var4) != 0);
    }
 
    public static void m(class_10055 var0) {

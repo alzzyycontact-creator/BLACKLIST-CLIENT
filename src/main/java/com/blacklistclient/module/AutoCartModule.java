@@ -167,7 +167,7 @@ public final class AutoCartModule extends Module implements uu.m {
 
          long var1 = mc.field_1687.method_75260();
          if (this.E != AutoCartModule.Type_o.F || !this.j(var1)) {
-            int var10000 = cr.f();
+            int var10000 = ((cr.f()) ? 1 : 0);
             boolean var13 = false;
             byte var12 = (byte)var10000;
             var10000 = Integer.signum(var12);
@@ -183,7 +183,7 @@ public final class AutoCartModule extends Module implements uu.m {
                      int var14 = var10000;
                      var10000 = Integer.compare(var14, var15);
                      if ((var10000 | -var10000) >>> 31 != 0) {
-                        int var20 = AuraModule.d$asboolean();
+                        int var20 = ((AuraModule.d$asboolean()) ? 1 : 0);
                         boolean var9 = false;
                         byte var8 = (byte)var20;
                         var20 = Integer.signum(var8);
@@ -204,7 +204,7 @@ public final class AutoCartModule extends Module implements uu.m {
                         this.E = AutoCartModule.Type_o.T;
                         this.f.x(this.o.rail());
                         if (this.k()) {
-                           int var22 = cr.a(this);
+                           int var22 = ((cr.a(this)) ? 1 : 0);
                            boolean var11 = false;
                            byte var10 = (byte)var22;
                            var22 = Integer.signum(var10);

@@ -469,12 +469,12 @@ public final class AutoCrystalModule extends Module implements uu.m {
          }
 
          this.c();
-         int var10000 = this.u.contains(":");
+         int var10000 = ((this.u.contains(":")) ? 1 : 0);
          boolean var5 = false;
          byte var4 = (byte)var10000;
          var10000 = Integer.signum(var4);
          String var1 = ((var10000 | -var10000) >>> 31 ^ 1) == 0 ? this.u.substring(0, this.u.indexOf(58)) : this.u;
-         int var7 = var1.equals(this.Of);
+         int var7 = ((var1.equals(this.Of)) ? 1 : 0);
          boolean var3 = false;
          byte var2 = (byte)var7;
          var7 = Integer.signum(var2);

@@ -113,7 +113,7 @@ public final class tk extends t1 {
       return var2;
    }
 
-   public static tk V(class_437 var0, k.Type_l var1) {
+   public static tk V(class_437 var0, com.blacklistclient.k.Type_l var1) {
       tk var2 = Q(var0, "HUD");
       var2.j.A(var1);
       return var2;

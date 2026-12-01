@@ -87,12 +87,12 @@ public final class TotemHitModule extends Module {
 
    @Override
    public void onTick() {
-      int var10000 = this.Y.I();
+      int var10000 = ((this.Y.I()) ? 1 : 0);
       boolean var2 = false;
       byte var1 = (byte)var10000;
       var10000 = Integer.signum(var1);
       if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
-         int var6 = H(this.C, System.nanoTime(), this.i.getValue());
+         int var6 = ((H(this.C, System.nanoTime(), this.i.getValue())) ? 1 : 0);
          boolean var4 = false;
          byte var3 = (byte)var6;
          var6 = Integer.signum(var3);

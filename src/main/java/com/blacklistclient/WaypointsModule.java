@@ -225,7 +225,7 @@ public final class WaypointsModule extends Module {
          int var3 = var1;
          var13 = Integer.compare(var3, var4);
          if (((var13 | -var13) >>> 31 ^ 1) == 0 && mc.field_1755 == null) {
-            int var11 = mc.method_1569();
+            int var11 = ((mc.method_1569()) ? 1 : 0);
             boolean var6 = false;
             byte var5 = (byte)var11;
             var11 = Integer.signum(var5);
@@ -244,14 +244,14 @@ public final class WaypointsModule extends Module {
       var13 = Integer.signum(var7);
       if (((var13 | -var13) >>> 31 ^ 1) == 0) {
          boolean var10 = false;
-         byte var9 = this.X;
+         byte var9 = (byte)((this.X) ? 1 : 0);
          var13 = Integer.signum(var9);
          if ((var13 | -var13) >>> 31 == 0) {
             this.x();
          }
       }
 
-      this.X = (boolean)var2;
+      this.X = ((var2) != 0);
    }
 
    private void x() {
@@ -354,7 +354,7 @@ public final class WaypointsModule extends Module {
                      double var19 = var14.z() + 0.5;
                      double var21 = Math.sqrt(var6.method_1028(var15, var17, var19));
                      double var23 = qp.w(var21);
-                     eg.o var25 = eg.y(C(var6, var15, var17, var19, var23), var6, var7, var8, var9, var10, (boolean)var11);
+                     eg.o var25 = eg.y(C(var6, var15, var17, var19, var23), var6, var7, var8, var9, var10, ((var11) != 0));
                      if (var25 != null) {
                         this.U(var1, var14, var25, var21, var12);
                      }

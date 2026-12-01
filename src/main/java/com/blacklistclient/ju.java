@@ -320,7 +320,7 @@ public final class ju {
       if (this.K != null && this.K.equals(var1)) {
          int var3 = var2.method_28498(class_2315.field_10920) && var2.method_11654(class_2315.field_10920) ? 1 : 0;
          int var4 = var3 != 0 && !this.Y ? 1 : 0;
-         this.Y = (boolean)var3;
+         this.Y = ((var3) != 0);
          if (var4 != 0 && this.U && this.a() && !this.g()) {
             this.J(class_310.method_1551());
          }

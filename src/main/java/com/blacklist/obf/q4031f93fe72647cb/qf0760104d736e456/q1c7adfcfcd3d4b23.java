@@ -94,7 +94,7 @@ public abstract class q1c7adfcfcd3d4b23 {
 
    @Inject(method = "method_25432", at = @At("HEAD"))
    private void f(CallbackInfo var1) {
-      cz.T$ascz().W(((class_437)this).method_25440(), this.field_2797);
+      cz.T$ascz().W(((class_437)(Object)this).method_25440(), this.field_2797);
    }
 
    @Inject(method = "method_2383(Lnet/minecraft/class_1735;IILnet/minecraft/class_1713;)V", at = @At("HEAD"))

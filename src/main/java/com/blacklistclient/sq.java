@@ -237,7 +237,7 @@ public final class sq extends s4 {
 
             float[] var9 = t9.X(mc.field_1724.method_33571(), var5);
             int var7 = this.N != null && bv.L(this.N, var3) == null ? 0 : 1;
-            float[] var8 = this.f.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var9[0], var9[1], (boolean)var7);
+            float[] var8 = this.f.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var9[0], var9[1], ((var7) != 0));
             t9.O(this, t9.v.g, var8[0], var8[1], 1.0);
          }
       }
@@ -267,12 +267,12 @@ public final class sq extends s4 {
       this.g = false;
       this.F = class_243.field_1353;
       if (this.r() && !this.E()) {
-         byte var1 = this.M();
-         byte var12 = this.C;
+         byte var1 = (byte)((this.M()) ? 1 : 0);
+         byte var12 = (byte)((this.C) ? 1 : 0);
          byte var11 = var1;
          int var10000 = Integer.compare(var11, var12);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
-            this.C = (boolean)var1;
+            this.C = ((var1) != 0);
             q8.G(
                this.getName(),
                var1 != 0
@@ -299,7 +299,7 @@ public final class sq extends s4 {
             this.J("Low health");
          } else {
             if (this.R.G("1x1")) {
-               int var20 = mc.field_1724.method_20448();
+               int var20 = ((mc.field_1724.method_20448()) ? 1 : 0);
                boolean var16 = false;
                byte var15 = (byte)var20;
                var20 = Integer.signum(var15);
@@ -359,7 +359,7 @@ public final class sq extends s4 {
                   class_2338 var7 = var6;
                   class_2350 var8 = var2;
                   class_2338 var9 = this.l;
-                  int var10005 = this.x.getValue();
+                  int var10005 = ((this.x.getValue()) ? 1 : 0);
                   boolean var18 = false;
                   byte var17 = (byte)var10005;
                   var10005 = Integer.signum(var17);
@@ -399,7 +399,7 @@ public final class sq extends s4 {
       class_243 var10 = u5.z(mc.field_1724.method_73189(), var3, var1);
       boolean var11 = this.f.O();
       int var12 = cr.a(this) && !this.C && !ff.e() && this.u(U(var10)) ? 1 : 0;
-      this.g = this.f.V(var5, var8, (boolean)var12);
+      this.g = this.f.V(var5, var8, ((var12) != 0));
       this.F = this.g ? var10 : class_243.field_1353;
       if (this.g != var11) {
          q8.v(this.getName(), this.g ? "Walk keys pressed; {} clear ahead" : "Walk keys released; {} clear ahead", String.format(Locale.ROOT, "%.2f", var5));

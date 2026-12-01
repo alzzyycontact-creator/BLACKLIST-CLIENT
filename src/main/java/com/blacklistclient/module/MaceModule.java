@@ -418,7 +418,7 @@ public final class MaceModule extends Module {
       String var18;
       if (this.y) {
          boolean var10 = false;
-         byte var9 = this.l;
+         byte var9 = (byte)((this.l) ? 1 : 0);
          int var10001 = Integer.signum(var9);
          var18 = ((var10001 | -var10001) >>> 31 ^ 1) == 0 ? "Waiting for the server" : "Smash used this fall";
       } else {
@@ -428,7 +428,7 @@ public final class MaceModule extends Module {
       this.g = var18;
       if (this.P != null) {
          boolean var14 = false;
-         byte var13 = this.H;
+         byte var13 = (byte)((this.H) ? 1 : 0);
          int var10000 = Integer.signum(var13);
          if ((var10000 | -var10000) >>> 31 == 0) {
             this.s(var2);
@@ -489,7 +489,7 @@ public final class MaceModule extends Module {
                var10008 = this.k.getValue();
                if (this.y) {
                   boolean var16 = false;
-                  byte var15 = this.l;
+                  byte var15 = (byte)((this.l) ? 1 : 0);
                   var22 = Integer.signum(var15);
                   if ((var22 | -var22) >>> 31 == 0) {
                      var22 = 1;
@@ -504,13 +504,13 @@ public final class MaceModule extends Module {
                var17,
                var21,
                var10002,
-               (boolean)var10003,
+               ((var10003) != 0),
                var10004,
-               (boolean)var10005,
+               ((var10005) != 0),
                var10006,
                var10007,
                var10008,
-               (boolean)var22,
+               ((var22) != 0),
                this.l,
                var6 != null && this.I(var4, var6) >= 0,
                var6 != null
@@ -829,7 +829,7 @@ public final class MaceModule extends Module {
             int var9 = ug.L(var3.method_33571(), var5) <= var7 ? 1 : 0;
             q586814c6d8f3640b var10 = (q586814c6d8f3640b)var3;
             boolean var11 = com.blacklistclient.module.f.n(var3, var5.method_1014(var2.method_5871()), var10.blacklistYRotLast(), var10.blacklistXRotLast(), var7 + 1.0, false);
-            l4 var12 = this.h.rotate(var6, a_.A(T(var3, var2)), var2, (boolean)var9, var11);
+            l4 var12 = this.h.rotate(var6, a_.A(T(var3, var2)), var2, ((var9) != 0), var11);
             float[] var13 = hl.m(var6.j, var6.l, var12.j, var12.l, this.W.getValue());
             var12 = new l4(var13[0], var13[1]);
             var12 = this.h == this.b ? this.b.c(var6, var12) : a_.Z(var6, var12);
@@ -891,7 +891,7 @@ public final class MaceModule extends Module {
             && this.Z(var1, var2, true) >= 0
          ? 1
          : 0;
-      return j8.Q(this.isRuntimeActive(), this.y, class_9362.method_58659(var1), var1.field_6017, this.k.getValue(), var3, this.J.getValue(), (boolean)var4);
+      return j8.Q(this.isRuntimeActive(), this.y, class_9362.method_58659(var1), var1.field_6017, this.k.getValue(), var3, this.J.getValue(), ((var4) != 0));
    }
 
    public boolean Y(class_746 var1, class_1309 var2) {

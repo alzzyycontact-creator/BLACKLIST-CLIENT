@@ -29,7 +29,7 @@ public final class jc {
    private final lo E;
    private ue.c J = new ue.c(8, 8, 120, 22);
    private jc.u O = jc.u.m;
-   private id.f B = id.f.J;
+   private com.blacklistclient.id.f B = com.blacklistclient.id.f.J;
    private boolean W;
    private boolean l;
    private boolean x;
@@ -275,7 +275,7 @@ public final class jc {
                if (var20.id().equals(this.P)) {
                   var5.add(new jc.Type_h(new ue.c(var24 - 124, var23.y() + 4, 64, 24), "Remove?", () -> {
                      this.P = null;
-                     if (var17) {
+                     if (((var17) != 0)) {
                         this.y.removeProxy(this.b, var20.id());
                      } else {
                         this.y.remove(this.b, var20.id());
@@ -285,7 +285,7 @@ public final class jc {
                } else {
                   if (!var20.current()) {
                      var5.add(new jc.Type_h(new ue.c(var24 - (var20.saved() ? 124 : 56), var23.y() + 4, 56, 24), var17 != 0 ? "Use" : "Switch", () -> {
-                        if (var17) {
+                        if (((var17) != 0)) {
                            if (var20.id().equals(Z)) {
                               this.y.proxyOff(this.b);
                            } else {
@@ -360,7 +360,7 @@ public final class jc {
          case P:
             List var8 = e(k(var1, var2, 0), 3);
 
-            for (id.f var12 : id.f.values()) {
+            for (com.blacklistclient.id.f var12 : com.blacklistclient.id.f.values()) {
                var5.add(new jc.Type_h((ue.c)var8.get(var12.ordinal()), var12.b, () -> {
                   this.B = var12;
                   this.Q = "";
@@ -444,7 +444,7 @@ public final class jc {
       this.a = 0;
       this.h = 0;
       this.Q = "";
-      this.B = id.f.J;
+      this.B = com.blacklistclient.id.f.J;
    }
 
    private void K() {
@@ -488,7 +488,7 @@ public final class jc {
       int var2 = this.a;
       this.a = var1.length();
       if (var1.length() - var2 > 1) {
-         id.s var3 = id.split(var1, this.B);
+         com.blacklistclient.id.s var3 = id.split(var1, this.B);
          if (var3 != null) {
             this.B = var3.type();
             this.e.h = var3.address();

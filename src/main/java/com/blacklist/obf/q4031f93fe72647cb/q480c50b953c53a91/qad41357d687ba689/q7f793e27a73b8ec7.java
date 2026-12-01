@@ -30,7 +30,7 @@ public abstract class q7f793e27a73b8ec7 implements wm {
    @Override
    public void blacklistApplyJoints(float[] var1, class_10055 var2) {
       if (this.d == null) {
-         this.d = new fg((class_591)this);
+         this.d = new fg((class_591)(Object)this);
       }
 
       this.d.E(var1, var2);
@@ -54,7 +54,7 @@ public abstract class q7f793e27a73b8ec7 implements wm {
    private void H(class_10055 var1, CallbackInfo var2) {
       WalkStyleModule var3 = WalkStyleModule.T();
       if (var3 != null) {
-         class_591 var4 = (class_591)this;
+         class_591 var4 = (class_591)(Object)this;
          float[] var5 = var3.S(var4, var1);
          if (var5 != null) {
             if (this.d == null) {

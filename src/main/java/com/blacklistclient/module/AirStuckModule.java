@@ -32,7 +32,7 @@ public final class AirStuckModule extends Module {
 
    @Override
    public void onTick() {
-      int var10000 = this.E();
+      int var10000 = ((this.E()) ? 1 : 0);
       boolean var2 = false;
       byte var1 = (byte)var10000;
       var10000 = Integer.signum(var1);

@@ -137,7 +137,7 @@ public final class w {
          }
       }
 
-      return var5 < 0 ? new w.t(null, (boolean)var4) : new w.t(new w.f(class_1268.field_5808, var5, E((class_1799)var1.get(var5))), false);
+      return var5 < 0 ? new w.t(null, ((var4) != 0)) : new w.t(new w.f(class_1268.field_5808, var5, E((class_1799)var1.get(var5))), false);
    }
 
    public static w.t S(class_746 var0, int var1) {

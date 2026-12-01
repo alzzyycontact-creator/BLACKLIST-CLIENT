@@ -472,7 +472,7 @@ public final class cr {
                   && e.stream().noneMatch(var0x -> I(var0x) && o(Z(var0x)) > o(Z(r)))
                ? 1
                : 0;
-            switch (qn.c(var0.field_1724.field_6012 - o, (boolean)var1, CriticalsModule.o())) {
+            switch (qn.c(var0.field_1724.field_6012 - o, ((var1) != 0), CriticalsModule.o())) {
                case M:
                   r.rejected.accept("critical delay cancelled");
                   r = null;

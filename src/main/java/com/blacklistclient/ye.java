@@ -242,7 +242,7 @@ public final class ye {
       }
 
       this.F = var8;
-      this.W = (boolean)var5;
+      this.W = ((var5) != 0);
       this.i = var2 + 120000L;
       this.s = var6;
       this.y = var2;

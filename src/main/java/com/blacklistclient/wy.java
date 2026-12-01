@@ -132,7 +132,7 @@ public final class wy {
       int var6 = Integer.MAX_VALUE;
 
       for (wy.s var8 : var0) {
-         byte var9 = var1.contains(bg.Y(var8.standX(), var8.standZ()));
+         byte var9 = (byte)((var1.contains(bg.Y(var8.standX(), var8.standZ()))) ? 1 : 0);
          int var10 = Math.abs(var8.standX() - var2) + Math.abs(var8.standZ() - var3);
          if (var4 == null || var9 != 0 && var5 == 0 || var9 == var5 && var10 < var6) {
             var4 = var8;

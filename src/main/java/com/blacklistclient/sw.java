@@ -31,12 +31,12 @@ public final class sw extends s4 {
          int var11 = this.c;
          int var10 = mc.field_1724.field_6012;
          if (Integer.compare(var10, var11) >>> 31 == 0) {
-            int var10000 = mc.field_1724.method_6047().method_7909() instanceof class_1747;
+            int var10000 = ((mc.field_1724.method_6047().method_7909() instanceof class_1747) ? 1 : 0);
             boolean var13 = false;
             byte var12 = (byte)var10000;
             var10000 = Integer.signum(var12);
             if ((var10000 | -var10000) >>> 31 != 0) {
-               int var29 = this.N.getValue();
+               int var29 = ((this.N.getValue()) ? 1 : 0);
                boolean var15 = false;
                byte var14 = (byte)var29;
                var29 = Integer.signum(var14);
@@ -63,7 +63,7 @@ public final class sw extends s4 {
 
                class_2338 var1 = null;
                class_239 var3 = mc.field_1765;
-               int var31 = var3 instanceof class_3965;
+               int var31 = ((var3 instanceof class_3965) ? 1 : 0);
                boolean var17 = false;
                byte var16 = (byte)var31;
                var31 = Integer.signum(var16);

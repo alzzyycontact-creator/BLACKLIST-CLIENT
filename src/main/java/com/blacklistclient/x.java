@@ -13,29 +13,29 @@ public final class x {
    private static final double J = 0.28;
    public static final int Z = 12;
    private static final double Q = 1.4;
-   private final x.i g;
-   private x.a f;
+   private final com.blacklistclient.x.i g;
+   private com.blacklistclient.x.a f;
    private long t = -1L;
    private double T;
    private double A;
    private boolean R;
    private final Set<Integer> X = new HashSet<>();
 
-   private x(x.i var1, boolean var2) {
+   private x(com.blacklistclient.x.i var1, boolean var2) {
       this.g = var1;
-      this.f = var2 ? x.a.m : x.a.f;
+      this.f = var2 ? com.blacklistclient.x.a.m : com.blacklistclient.x.a.f;
    }
 
-   public x.a l() {
+   public com.blacklistclient.x.a l() {
       return this.f;
    }
 
    public boolean F() {
-      return this.f == x.a.m;
+      return this.f == com.blacklistclient.x.a.m;
    }
 
    public boolean W() {
-      return this.f == x.a.f;
+      return this.f == com.blacklistclient.x.a.f;
    }
 
    public double D() {
@@ -48,19 +48,19 @@ public final class x {
       if (var3 && this.R) {
          if (this.F()) {
             this.T += var5;
-         } else if (this.f == x.a.h) {
+         } else if (this.f == com.blacklistclient.x.a.h) {
             this.A += var5;
-         } else if (this.f == x.a.C) {
+         } else if (this.f == com.blacklistclient.x.a.C) {
             this.A -= var5 * 1.4;
          }
       }
 
       this.R = var3;
-      if (this.f == x.a.h && (!var4 || this.A >= 1420.0)) {
+      if (this.f == com.blacklistclient.x.a.h && (!var4 || this.A >= 1420.0)) {
          this.j();
       }
 
-      if (this.f == x.a.C && (!var4 || this.A <= 0.0)) {
+      if (this.f == com.blacklistclient.x.a.C && (!var4 || this.A <= 0.0)) {
          this.j();
       }
    }
@@ -68,7 +68,7 @@ public final class x {
    public boolean z(boolean var1) {
       if (this.R && this.F()) {
          this.g.v = true;
-         this.f = var1 ? x.a.h : x.a.f;
+         this.f = var1 ? com.blacklistclient.x.a.h : com.blacklistclient.x.a.f;
          this.A = 0.0;
          return true;
       } else {
@@ -78,7 +78,7 @@ public final class x {
 
    public boolean e(boolean var1) {
       if (this.R && this.W()) {
-         this.f = var1 ? x.a.C : x.a.m;
+         this.f = var1 ? com.blacklistclient.x.a.C : com.blacklistclient.x.a.m;
          this.A = var1 ? 1420.0 : 0.0;
          return true;
       } else {
@@ -87,18 +87,18 @@ public final class x {
    }
 
    public void j() {
-      if (this.f == x.a.C) {
-         this.f = x.a.m;
+      if (this.f == com.blacklistclient.x.a.C) {
+         this.f = com.blacklistclient.x.a.m;
          this.A = 0.0;
       } else if (!this.F()) {
-         this.f = x.a.f;
+         this.f = com.blacklistclient.x.a.f;
          this.A = 1420.0;
       }
    }
 
    public void a() {
       this.g.v = true;
-      this.f = x.a.f;
+      this.f = com.blacklistclient.x.a.f;
       this.A = 1420.0;
    }
 
@@ -127,7 +127,7 @@ public final class x {
       return (int)Math.clamp(var0 * 0.16, 30.0, 86.0);
    }
 
-   public x.Type_v p(hc var1, boolean var2) {
+   public com.blacklistclient.x.Type_v p(hc var1, boolean var2) {
       ue.c var3 = var1.logo();
       double var4 = var1.width() / 2.0;
       double var6 = var1.height() * 0.48;
@@ -135,24 +135,24 @@ public final class x {
       double var10 = var3.y() + var3.height() / 2.0;
       double var12 = P(var1.height());
       if (this.W()) {
-         return new x.Type_v(var8, var10, var3.width(), 1.0, 0.0);
+         return new com.blacklistclient.x.Type_v(var8, var10, var3.width(), 1.0, 0.0);
       }
 
       double var14 = var2 ? Math.sin(this.T / 1800.0) * 0.025 : 0.0;
       if (this.F()) {
-         return new x.Type_v(var4, var6, var12, 1.0, var14);
+         return new com.blacklistclient.x.Type_v(var4, var6, var12, 1.0, var14);
       }
 
       double var16 = Math.pow(Math.sin(Math.PI * e(this.A / 150.0)), 2.0);
       if (this.A < 150.0) {
-         return new x.Type_v(var4, var6 + 5.0 * var16, var12 * (1.0 + 0.06 * var16), 1.0 - 0.15 * var16, var14 - 0.055 * var16);
+         return new com.blacklistclient.x.Type_v(var4, var6 + 5.0 * var16, var12 * (1.0 + 0.06 * var16), 1.0 - 0.15 * var16, var14 - 0.055 * var16);
       }
 
       double var18 = e((this.A - 150.0) / 610.0);
       double var20 = P(var18);
       double var22 = Math.sin(Math.PI * var20);
       double var24 = Math.sin((Math.PI * 2) * var18) * Math.pow(1.0 - var18, 2.0);
-      return new x.Type_v(
+      return new com.blacklistclient.x.Type_v(
          var4 + (var8 - var4) * var20 + Math.min(42.0, var1.width() * 0.06) * var22,
          var6 + (var10 - var6) * var20 - 24.0 * var22,
          var12 + (var3.width() - var12) * var20,
@@ -161,13 +161,13 @@ public final class x {
       );
    }
 
-   public x.q I(hc var1, boolean var2) {
+   public com.blacklistclient.x.q I(hc var1, boolean var2) {
       ue.c var3 = var1.logo();
       ue.c var4 = var1.title();
-      x.Type_v var5 = this.p(var1, var2);
+      com.blacklistclient.x.Type_v var5 = this.p(var1, var2);
       double var6 = var5.x() + var5.size() * 0.28;
       if (this.W()) {
-         return new x.q(var4.x(), 0.0, var6, 1.0);
+         return new com.blacklistclient.x.q(var4.x(), 0.0, var6, 1.0);
       }
 
       double var8 = this.F() ? 0.0 : e((this.A - 720.0) / 600.0);
@@ -175,20 +175,20 @@ public final class x {
       double var12 = var3.width() * 0.28 - var4.width() - 2.0;
       double var14 = var4.x() - (var3.x() + var3.width() / 2.0);
       double var16 = var5.y() - (var3.y() + var3.height() / 2.0);
-      return new x.q(var5.x() + var12 + (var14 - var12) * var10, var16, var6, o(var8 / 0.25));
+      return new com.blacklistclient.x.q(var5.x() + var12 + (var14 - var12) * var10, var16, var6, o(var8 / 0.25));
    }
 
-   public x.h U(boolean var1) {
+   public com.blacklistclient.x.h U(boolean var1) {
       double var2 = this.F() ? 1.0 : 1.0 - o(this.A / 150.0);
-      return new x.h(0.0, 0.0, 1.0, 1.0, 0.0, var2);
+      return new com.blacklistclient.x.h(0.0, 0.0, 1.0, 1.0, 0.0, var2);
    }
 
-   public x.h A(boolean var1) {
+   public com.blacklistclient.x.h A(boolean var1) {
       double var2 = this.F() ? (var1 ? 0.78 + 0.12 * Math.sin(this.T / 900.0) : 1.0) : 1.0 - o(this.A / 110.0);
-      return new x.h(0.0, 0.0, 1.0, 1.0, 0.0, var2);
+      return new com.blacklistclient.x.h(0.0, 0.0, 1.0, 1.0, 0.0, var2);
    }
 
-   public x.h N(int var1) {
+   public com.blacklistclient.x.h N(int var1) {
       int var2 = var1 == 5 ? 1 : 0;
       int var3 = var1 < 3 ? 1 : 0;
       return this.f(
@@ -200,30 +200,30 @@ public final class x {
       );
    }
 
-   private x.h f(double var1, double var3, double var5, double var7, double var9) {
+   private com.blacklistclient.x.h f(double var1, double var3, double var5, double var7, double var9) {
       if (this.W()) {
-         return x.h.REST;
+         return com.blacklistclient.x.h.REST;
       }
 
       double var11 = this.F() ? 0.0 : e((this.A - var1) / var3);
       double var13 = o(var11 / 0.42);
       double var15 = t(var11);
       double var17 = Math.sin(Math.PI * var11) * (1.0 - var11);
-      return new x.h(var7 * var17, var5 * (1.0 - var15), var9 + (1.0 - var9) * var15, var9 + (1.0 - var9) * var15, 0.022 * var7 / 10.0 * var17, var13);
+      return new com.blacklistclient.x.h(var7 * var17, var5 * (1.0 - var15), var9 + (1.0 - var9) * var15, var9 + (1.0 - var9) * var15, 0.022 * var7 / 10.0 * var17, var13);
    }
 
    public double Y() {
       return this.W() ? 1.0 : (this.F() ? 0.12 : 0.12 + 0.88 * P((this.A - 110.0) / 820.0));
    }
 
-   public x.d l(int var1, hc var2) {
+   public com.blacklistclient.x.d l(int var1, hc var2) {
       double var3 = !this.F() && !this.W() ? e((this.A - 180.0 - var1 % 3 * 20) / 660.0) : 0.0;
       double var5 = var1 % 2 == 0 ? -1.0 : 1.0;
       double var7 = -0.9 + var1 / 2.0 * 0.29;
       double var9 = Math.min(var2.width() * 0.43, 270.0) * (1.0 - Math.pow(1.0 - var3, 3.0));
       double var11 = var2.width() / 2.0 + var5 * (20.0 + var9 * Math.cos(var7));
       double var13 = var2.height() * 0.48 + var9 * 0.35 * Math.sin(var7) - 44.0 * Math.sin(Math.PI * var3) + 35.0 * var3 * var3;
-      return new x.d(var11, var13, (3 + var1 % 3 * 2) * (1.0 - 0.6 * var3), var5 * var3 * 2.3, 0.32 * o(var3 / 0.15) * (1.0 - o((var3 - 0.35) / 0.65)));
+      return new com.blacklistclient.x.d(var11, var13, (3 + var1 % 3 * 2) * (1.0 - 0.6 * var3), var5 * var3 * 2.3, 0.32 * o(var3 / 0.15) * (1.0 - o((var3 - 0.35) / 0.65)));
    }
 
    public static double e(double var0) {
@@ -260,7 +260,7 @@ public final class x {
    }
 
    public record h(double x, double y, double scaleX, double scaleY, double rotation, double alpha) {
-      public static final x.h REST = new x.h(0.0, 0.0, 1.0, 1.0, 0.0, 1.0);
+      public static final com.blacklistclient.x.h REST = new com.blacklistclient.x.h(0.0, 0.0, 1.0, 1.0, 0.0, 1.0);
    }
 
    public static final class i {

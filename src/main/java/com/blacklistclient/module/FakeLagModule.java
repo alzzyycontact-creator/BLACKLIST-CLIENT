@@ -150,7 +150,7 @@ public final class FakeLagModule extends Module {
       } else {
          this.T();
          boolean var9 = false;
-         byte var8 = this.C;
+         byte var8 = (byte)((this.C) ? 1 : 0);
          int var10000 = Integer.signum(var8);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
             class_243 var1 = this.w.method_18798();

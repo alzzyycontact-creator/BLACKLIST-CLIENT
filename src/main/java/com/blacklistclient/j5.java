@@ -131,7 +131,7 @@ public final class j5 {
             }
 
             int var19 = var0.method_28498(class_2741.field_12533) && var0.method_11654(class_2741.field_12533) == class_2756.field_12609 ? 1 : 0;
-            y.set(new j5.r(var17, var2, var18, (boolean)var19));
+            y.set(new j5.r(var17, var2, var18, ((var19) != 0)));
             return true;
          } else {
             return true;

@@ -95,13 +95,13 @@ public final class ShieldBreakerModule extends Module {
    @Override
    public void onTick() {
       this.m();
-      int var10000 = this.J.I();
+      int var10000 = ((this.J.I()) ? 1 : 0);
       boolean var2 = false;
       byte var1 = (byte)var10000;
       var10000 = Integer.signum(var1);
       if ((var10000 | -var10000) >>> 31 != 0) {
          this.J.u(mc, this.i.getValue());
-         int var6 = this.J.I();
+         int var6 = ((this.J.I()) ? 1 : 0);
          boolean var4 = false;
          byte var3 = (byte)var6;
          var6 = Integer.signum(var3);

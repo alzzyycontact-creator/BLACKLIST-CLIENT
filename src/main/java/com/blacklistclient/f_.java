@@ -149,7 +149,7 @@ public final class f_ {
             }
          });
          int var4 = var1 != null && !h.o(var1.getAsJsonObject(var3.module.getName()).get("enabled")) ? 0 : 1;
-         var3.module.setEnabled((boolean)var4);
+         var3.module.setEnabled(((var4) != 0));
          if (var3.module.isEnabled() != var4) {
             throw new IllegalStateException("Cosmetic activation failed: " + var3.module.getName());
          }

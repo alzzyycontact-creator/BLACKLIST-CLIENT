@@ -206,12 +206,12 @@ public final class sh extends s4 implements tc, fk.h {
    static final double w4 = 0.015;
    static final int Hd = 20;
    static final int m = 50;
-   private List<wy.s> wC = List.of();
-   private List<wy.s> Hf = List.of();
-   private List<wy.s> np = List.of();
-   private List<wy.s> i9;
-   private final Set<wy.s> HV = new HashSet<>();
-   private List<wy.s> HX = List.of();
+   private List<com.blacklistclient.wy.s> wC = List.of();
+   private List<com.blacklistclient.wy.s> Hf = List.of();
+   private List<com.blacklistclient.wy.s> np = List.of();
+   private List<com.blacklistclient.wy.s> i9;
+   private final Set<com.blacklistclient.wy.s> HV = new HashSet<>();
+   private List<com.blacklistclient.wy.s> HX = List.of();
    private int HW = -1;
    private int n5 = -1000000000;
    private int nP = -1;
@@ -339,7 +339,7 @@ public final class sh extends s4 implements tc, fk.h {
    private String nJ = "";
    static final long H = 5000000L;
    static final int nl = 6;
-   private wy.s h;
+   private com.blacklistclient.wy.s h;
    private int wN = -1;
    private int p = -1;
    private int nw;
@@ -934,7 +934,7 @@ public final class sh extends s4 implements tc, fk.h {
             }
          }
 
-         this.ig = (boolean)var1;
+         this.ig = ((var1) != 0);
          if (this.Hx) {
             if (mc.field_1755 != null) {
                this.S("menu opened");
@@ -1498,7 +1498,7 @@ public final class sh extends s4 implements tc, fk.h {
             this.wC = this.Hf = com.blacklistclient.wy.k(this.HU, this.Hz, var2);
             this.np = com.blacklistclient.wy.B(this.HU, this.Hz, var1.bottom(), true);
             this.T();
-            long var3 = this.wC.stream().filter(var0 -> var0.kind() == wy.f.Z).count();
+            long var3 = this.wC.stream().filter(var0 -> var0.kind() == com.blacklistclient.wy.f.Z).count();
             String var5 = var3 > 0L
                ? "a " + var3 + " block stair down from the corner"
                : (var2 > var1.bottom() ? "the first lane is too short for a stair, so it digs down at the corner" : "standing on the layer's floor");
@@ -1520,8 +1520,8 @@ public final class sh extends s4 implements tc, fk.h {
       this.w6.clear();
       int var1 = 0;
 
-      for (wy.s var3 : this.wC) {
-         for (wy.y var5 : var3.cells()) {
+      for (com.blacklistclient.wy.s var3 : this.wC) {
+         for (com.blacklistclient.wy.y var5 : var3.cells()) {
             this.w6.putIfAbsent(var5.key(), var1++);
          }
       }
@@ -1589,7 +1589,7 @@ public final class sh extends s4 implements tc, fk.h {
             this.W(var1);
          }
 
-         wy.s var4 = this.wC.get(this.iX);
+         com.blacklistclient.wy.s var4 = this.wC.get(this.iX);
          if (var3.method_10263() == var4.standX() && var3.method_10260() == var4.standZ()) {
             this.G$asvoid();
             this.H8 = e3.c(var4.standX(), var1.bottom(), var4.standZ());
@@ -1646,8 +1646,8 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean k(wy.s var1, class_2338 var2, fx.i var3) {
-      if (var1.kind() == wy.f.D && var1.drill() && this.L$asboolean() && this.R(var1) && var2.method_10264() == var3.bottom()) {
+   private boolean k(com.blacklistclient.wy.s var1, class_2338 var2, fx.i var3) {
+      if (var1.kind() == com.blacklistclient.wy.f.D && var1.drill() && this.L$asboolean() && this.R(var1) && var2.method_10264() == var3.bottom()) {
          int var4 = (var1.standX() - var2.method_10263()) * var1.dx() + (var1.standZ() - var2.method_10260()) * var1.dz();
          int var5 = var1.dx() != 0 ? (var2.method_10260() == var1.standZ() ? 1 : 0) : (var2.method_10263() == var1.standX() ? 1 : 0);
          if (var5 != 0 && var4 >= 1 && var4 <= 3) {
@@ -1661,7 +1661,7 @@ public final class sh extends s4 implements tc, fk.h {
                }
             }
 
-            wy.y var8 = var1.drillCentre();
+            com.blacklistclient.wy.y var8 = var1.drillCentre();
             class_2338 var9 = new class_2338(var8.x(), var8.y(), var8.z());
             if (!bv.P(var9.method_10074())) {
                return false;
@@ -1682,11 +1682,11 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean R(wy.s var1) {
+   private boolean R(com.blacklistclient.wy.s var1) {
       return Math.abs(class_3532.method_15393(mc.field_1724.method_36454() - s(var1).method_10144())) <= 25.0F;
    }
 
-   private void C(wy.s var1) {
+   private void C(com.blacklistclient.wy.s var1) {
       long var2 = var1.dx() + 2L << 40 ^ var1.dz() + 2L << 36 ^ (var1.dx() != 0 ? var1.standZ() : var1.standX()) & 4294967295L;
       if (var2 != this.V) {
          this.V = var2;
@@ -1709,12 +1709,12 @@ public final class sh extends s4 implements tc, fk.h {
       return var5 != 0 ? new class_243(var6, var13, var11) : new class_243(var11, var13, var6);
    }
 
-   private boolean u(wy.s var1, fx.i var2) {
+   private boolean u(com.blacklistclient.wy.s var1, fx.i var2) {
       return this.HV.contains(var1) || this.y(var1, var2);
    }
 
    private void W(fx.i var1) {
-      wy.s var2 = this.wC.get(this.iX);
+      com.blacklistclient.wy.s var2 = this.wC.get(this.iX);
       class_2338 var3 = this.X$asclass_2338();
       int var4 = mc.field_1724.field_6012;
       int var5 = this.iX == this.nP && this.wC == this.i9 ? 0 : 1;
@@ -1730,7 +1730,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private List<wy.s> b(fx.i var1) {
+   private List<com.blacklistclient.wy.s> b(fx.i var1) {
       int var2 = mc.field_1724.field_6012;
       if (this.HW == this.iB && var2 - this.n5 < 40) {
          this.HX.removeIf(this.HV::contains);
@@ -1739,13 +1739,13 @@ public final class sh extends s4 implements tc, fk.h {
          this.n5 = var2;
          ArrayList var3 = new ArrayList();
 
-         for (wy.s var5 : this.Hf) {
+         for (com.blacklistclient.wy.s var5 : this.Hf) {
             if (!this.u(var5, var1)) {
                var3.add(var5);
             }
          }
 
-         for (wy.s var7 : this.np) {
+         for (com.blacklistclient.wy.s var7 : this.np) {
             if (!this.u(var7, var1)) {
                var3.add(var7);
             }
@@ -1760,7 +1760,7 @@ public final class sh extends s4 implements tc, fk.h {
    private boolean C(fx.i var1, boolean var2) {
       class_2338 var3 = this.X$asclass_2338();
       Set var4 = this.u(var1.bottom());
-      wy.s var5 = com.blacklistclient.wy.x(this.b(var1), var4, var3.method_10263(), var3.method_10260());
+      com.blacklistclient.wy.s var5 = com.blacklistclient.wy.x(this.b(var1), var4, var3.method_10263(), var3.method_10260());
       if (var5 == null) {
          return false;
       }
@@ -1803,7 +1803,7 @@ public final class sh extends s4 implements tc, fk.h {
       return true;
    }
 
-   private wy.s r(wy.s var1, fx.i var2) {
+   private com.blacklistclient.wy.s r(com.blacklistclient.wy.s var1, fx.i var2) {
       if (this.wN != this.iX) {
          this.i8.clear();
       }
@@ -1817,7 +1817,7 @@ public final class sh extends s4 implements tc, fk.h {
       this.h = null;
       int var3 = var2.bottom();
 
-      for (wy.a var5 : com.blacklistclient.wy.Z(this.u(var3), var1.standX(), var1.standZ(), 32)) {
+      for (com.blacklistclient.wy.a var5 : com.blacklistclient.wy.Z(this.u(var3), var1.standX(), var1.standZ(), 32)) {
          int var6 = var5.x() + var5.dx();
          int var7 = var5.z() + var5.dz();
          if (!this.i8.contains(bg.Y(var6, var7)) && this.x(new class_2338(var6, var3 - 1, var7))) {
@@ -1828,14 +1828,14 @@ public final class sh extends s4 implements tc, fk.h {
             if ((!var10 || !var11) && (var10 || this.c(var8, var2)) && (var11 || this.c(var9, var2))) {
                ArrayList var12 = new ArrayList(2);
                if (!var10) {
-                  var12.add(new wy.y(var6, var3 + 1, var7));
+                  var12.add(new com.blacklistclient.wy.y(var6, var3 + 1, var7));
                }
 
                if (!var11) {
-                  var12.add(new wy.y(var6, var3, var7));
+                  var12.add(new com.blacklistclient.wy.y(var6, var3, var7));
                }
 
-               this.h = new wy.s(wy.f.H, var5.x(), var3, var5.z(), var5.dx(), var5.dz(), var12, false);
+               this.h = new com.blacklistclient.wy.s(com.blacklistclient.wy.f.H, var5.x(), var3, var5.z(), var5.dx(), var5.dz(), var12, false);
                break;
             }
          }
@@ -1844,14 +1844,14 @@ public final class sh extends s4 implements tc, fk.h {
       return this.h;
    }
 
-   private boolean Z(wy.s var1, fx.i var2) {
-      wy.s var3 = this.r(var1, var2);
+   private boolean Z(com.blacklistclient.wy.s var1, fx.i var2) {
+      com.blacklistclient.wy.s var3 = this.r(var1, var2);
       if (var3 == null) {
          return false;
       }
 
       class_2338 var4 = this.X$asclass_2338();
-      wy.y var5 = var3.cells().getFirst();
+      com.blacklistclient.wy.y var5 = var3.cells().getFirst();
       long var6 = bg.Y(var5.x(), var5.z());
       if (var4.method_10263() == var3.standX() && var4.method_10260() == var3.standZ()) {
          this.G$asvoid();
@@ -1904,8 +1904,8 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private boolean h(wy.s var1, fx.i var2) {
-      wy.y var3 = var1.drillCentre();
+   private boolean h(com.blacklistclient.wy.s var1, fx.i var2) {
+      com.blacklistclient.wy.y var3 = var1.drillCentre();
       class_2338 var4 = new class_2338(var3.x(), var3.y(), var3.z());
       if (!this.v.contains(var4) && this.c(var4, var2)) {
          class_2350 var5 = s(var1).method_10153();
@@ -1920,7 +1920,7 @@ public final class sh extends s4 implements tc, fk.h {
       return class_7923.field_41175.method_10221(mc.field_1687.method_8320(var1).method_26204()).method_12832();
    }
 
-   private String t(wy.s var1, fx.i var2) {
+   private String t(com.blacklistclient.wy.s var1, fx.i var2) {
       class_2338 var3 = new class_2338(var1.standX(), var2.bottom(), var1.standZ());
       return String.format(
          Locale.ROOT,
@@ -1940,14 +1940,14 @@ public final class sh extends s4 implements tc, fk.h {
       );
    }
 
-   private void D(wy.s var1, fx.i var2) {
+   private void D(com.blacklistclient.wy.s var1, fx.i var2) {
       if (this.wN != this.iX && this.nw < 3) {
          this.nw++;
          q8.G(this.getName(), "Layer {}: {}; digging a way to it", this.Hz + 1, this.t(var1, var2));
       }
    }
 
-   private void v(wy.s var1, fx.i var2) {
+   private void v(com.blacklistclient.wy.s var1, fx.i var2) {
       if (this.l++ < 3) {
          q8.G(this.getName(), "Layer {}: no way to dig to {}; passed over", this.Hz + 1, this.t(var1, var2));
       }
@@ -1987,17 +1987,17 @@ public final class sh extends s4 implements tc, fk.h {
       return this.ns;
    }
 
-   static class_2350 s(wy.s var0) {
+   static class_2350 s(com.blacklistclient.wy.s var0) {
       return var0.dx() > 0
          ? class_2350.field_11034
          : (var0.dx() < 0 ? class_2350.field_11039 : (var0.dz() > 0 ? class_2350.field_11035 : class_2350.field_11043));
    }
 
-   private boolean F(wy.s var1, fx.i var2) {
-      if (var1.kind() != wy.f.D && var1.kind() != wy.f.S) {
+   private boolean F(com.blacklistclient.wy.s var1, fx.i var2) {
+      if (var1.kind() != com.blacklistclient.wy.f.D && var1.kind() != com.blacklistclient.wy.f.S) {
          return false;
       } else {
-         wy.y var3 = var1.drillCentre();
+         com.blacklistclient.wy.y var3 = var1.drillCentre();
          class_2338 var4 = new class_2338(var3.x(), var3.y(), var3.z());
          if (!this.v.contains(var4) && this.c(var4, var2)) {
             class_2350 var5 = s(var1).method_10153();
@@ -2101,12 +2101,12 @@ public final class sh extends s4 implements tc, fk.h {
       this.T(var1, var2);
    }
 
-   private boolean y(wy.s var1, fx.i var2) {
-      if (var1.kind() == wy.f.Z) {
+   private boolean y(com.blacklistclient.wy.s var1, fx.i var2) {
+      if (var1.kind() == com.blacklistclient.wy.f.Z) {
          return true;
       }
 
-      for (wy.y var4 : var1.cells()) {
+      for (com.blacklistclient.wy.y var4 : var1.cells()) {
          class_2338 var5 = new class_2338(var4.x(), var4.y(), var4.z());
          if (!this.v.contains(var5) && this.c(var5, var2) && !this.q(var1, var5)) {
             return false;
@@ -2116,9 +2116,9 @@ public final class sh extends s4 implements tc, fk.h {
       return true;
    }
 
-   private boolean q(wy.s var1, class_2338 var2) {
+   private boolean q(com.blacklistclient.wy.s var1, class_2338 var2) {
       if (!this.iw.getValue() && var1.drill() && !this.H1 && this.R$asint() >= 0) {
-         wy.y var3 = var1.drillCentre();
+         com.blacklistclient.wy.y var3 = var1.drillCentre();
          return var2.method_10263() != var3.x() || var2.method_10260() != var3.z() || var2.method_10264() > var3.y();
       } else {
          return false;
@@ -2168,11 +2168,11 @@ public final class sh extends s4 implements tc, fk.h {
       return true;
    }
 
-   private class_2338 i(wy.s var1, fx.i var2, boolean var3) {
+   private class_2338 i(com.blacklistclient.wy.s var1, fx.i var2, boolean var3) {
       double var4 = this.Y$asdouble();
       int var6 = 0;
 
-      for (wy.y var8 : var1.cells()) {
+      for (com.blacklistclient.wy.y var8 : var1.cells()) {
          class_2338 var9 = new class_2338(var8.x(), var8.y(), var8.z());
          if (!this.v.contains(var9) && this.c(var9, var2) && !this.q(var1, var9)) {
             if (!this.V(var9)) {
@@ -2200,7 +2200,7 @@ public final class sh extends s4 implements tc, fk.h {
       return null;
    }
 
-   private class_2338 a(wy.s var1, fx.i var2) {
+   private class_2338 a(com.blacklistclient.wy.s var1, fx.i var2) {
       if (var1.cells().isEmpty()) {
          return null;
       }
@@ -2265,10 +2265,10 @@ public final class sh extends s4 implements tc, fk.h {
       this.K(var1, false, var2);
    }
 
-   private boolean V(wy.s var1, fx.i var2) {
+   private boolean V(com.blacklistclient.wy.s var1, fx.i var2) {
       class_2338 var3 = null;
 
-      for (wy.y var5 : var1.cells()) {
+      for (com.blacklistclient.wy.y var5 : var1.cells()) {
          class_2338 var6 = new class_2338(var5.x(), var5.y(), var5.z());
          if (this.c(var6, var2)) {
             var3 = var6;
@@ -2315,7 +2315,7 @@ public final class sh extends s4 implements tc, fk.h {
       return true;
    }
 
-   private void M(fx.i var1, wy.s var2) {
+   private void M(fx.i var1, com.blacklistclient.wy.s var2) {
       this.nk = this.D;
       this.wj = null;
       bg.o var3 = this.D.getLast();
@@ -2331,10 +2331,10 @@ public final class sh extends s4 implements tc, fk.h {
 
    private boolean q(fx.i var1) {
       int var2 = this.v();
-      wy.s var3 = null;
+      com.blacklistclient.wy.s var3 = null;
 
-      for (wy.s var5 : this.wC) {
-         if (var5.kind() == wy.f.Z && var5.standY() == var2) {
+      for (com.blacklistclient.wy.s var5 : this.wC) {
+         if (var5.kind() == com.blacklistclient.wy.f.Z && var5.standY() == var2) {
             var3 = var5;
             break;
          }
@@ -2379,7 +2379,7 @@ public final class sh extends s4 implements tc, fk.h {
 
          class_2338 var16 = new class_2338(var14, var2 - 1, var6);
 
-         for (wy.y var18 : var3.cells()) {
+         for (com.blacklistclient.wy.y var18 : var3.cells()) {
             class_2338 var11 = new class_2338(var18.x(), var18.y(), var18.z());
             if (!this.t(var11)) {
                class_238 var12 = mc.field_1724.method_5829();
@@ -2442,7 +2442,7 @@ public final class sh extends s4 implements tc, fk.h {
       }
    }
 
-   private void M(wy.s var1, int var2) {
+   private void M(com.blacklistclient.wy.s var1, int var2) {
       bv.i(this);
       this.n3 = 0;
       int var3 = var1.standX() + var1.dx();
@@ -4460,7 +4460,7 @@ public final class sh extends s4 implements tc, fk.h {
          this.L(var17 + ".");
          q8.G(this.getName(), "Block set done: {}", var17);
          if (this.iF.getValue()) {
-            com.blacklistclient.wt.T().k("Auto Area Miner", this.nI + " mined out in " + var15 + (var2 > 0 ? ", " + var2 + " left" : ""), wt.s.C, 8000L);
+            com.blacklistclient.wt.T().k("Auto Area Miner", this.nI + " mined out in " + var15 + (var2 > 0 ? ", " + var2 + " left" : ""), com.blacklistclient.wt.s.C, 8000L);
          }
 
          this.disable();
@@ -4557,7 +4557,7 @@ public final class sh extends s4 implements tc, fk.h {
                .k(
                   "Auto Area Miner",
                   var2 == 0 ? "Area cleared in " + var15 : "Finished with " + var2 + " blocks still standing",
-                  var2 == 0 ? wt.s.C : wt.s.a,
+                  var2 == 0 ? com.blacklistclient.wt.s.C : com.blacklistclient.wt.s.a,
                   8000L
                );
          }
@@ -4763,7 +4763,7 @@ public final class sh extends s4 implements tc, fk.h {
    }
 
    private void u(fx.i var1) {
-      if (!this.O$asboolean() || this.Hg || !this.wC.stream().anyMatch(var0 -> var0.kind() == wy.f.Z) || !this.q(var1)) {
+      if (!this.O$asboolean() || this.Hg || !this.wC.stream().anyMatch(var0 -> var0.kind() == com.blacklistclient.wy.f.Z) || !this.q(var1)) {
          class_2338 var2 = this.X$asclass_2338();
          class_2338 var3 = var2.method_10074();
          if (this.wV == null) {
@@ -5069,7 +5069,7 @@ public final class sh extends s4 implements tc, fk.h {
             float[] var3 = t9.X(mc.field_1724.method_33571(), var1);
             class_3965 var4 = this.Y == null ? null : bv.L(this.Y, this.Y$asdouble());
             int var5 = var4 == null || this.HH != null && this.Y.equals(this.HH) && var4.method_17780() != this.HL ? 0 : 1;
-            float[] var6 = this.iN.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], (boolean)var5);
+            float[] var6 = this.iN.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], ((var5) != 0));
             t9.O(this, t9.v.e, var6[0], var6[1], 1.0);
          }
       }
@@ -5123,7 +5123,7 @@ public final class sh extends s4 implements tc, fk.h {
    private void Q(String var1) {
       q8.G(this.getName(), "Stopped: {}", var1);
       this.L("stopped, " + var1 + ".");
-      com.blacklistclient.wt.T().U("Auto Area Miner stopped", var1.substring(0, 1).toUpperCase(Locale.ROOT) + var1.substring(1), wt.s.a);
+      com.blacklistclient.wt.T().U("Auto Area Miner stopped", var1.substring(0, 1).toUpperCase(Locale.ROOT) + var1.substring(1), com.blacklistclient.wt.s.a);
       this.m("Stopped: " + var1);
       this.disable();
    }

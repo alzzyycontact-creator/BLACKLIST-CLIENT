@@ -76,7 +76,7 @@ public class ReachModule extends Module {
 
    @Override
    public void onTick() {
-      int var10000 = this.w();
+      int var10000 = ((this.w()) ? 1 : 0);
       boolean var11 = false;
       byte var10 = (byte)var10000;
       var10000 = Integer.signum(var10);
@@ -84,7 +84,7 @@ public class ReachModule extends Module {
          this.onDisable();
       } else {
          double var1 = this.K.getValue();
-         int var18 = this.l.G("Dynamic");
+         int var18 = ((this.l.G("Dynamic")) ? 1 : 0);
          boolean var13 = false;
          byte var12 = (byte)var18;
          var18 = Integer.signum(var12);

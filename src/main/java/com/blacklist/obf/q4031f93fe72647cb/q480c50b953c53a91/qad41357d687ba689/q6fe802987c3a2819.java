@@ -18,6 +18,6 @@ public class q6fe802987c3a2819 {
       at = @At("HEAD")
    )
    private void L(class_4587 var1, class_11659 var2, int var3, class_2960 var4, class_630 var5, boolean var6, CallbackInfo var7) {
-      ((wm)((class_1007)this).method_4038()).blacklistRestoreWalkRig();
+      ((wm)((class_1007)(Object)this).method_4038()).blacklistRestoreWalkRig();
    }
 }

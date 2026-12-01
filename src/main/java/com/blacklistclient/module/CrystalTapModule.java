@@ -111,14 +111,14 @@ public final class CrystalTapModule extends Module {
          }
 
          boolean var1 = mc.field_1761.method_2923();
-         int var10000 = this.m.C();
+         int var10000 = ((this.m.C()) ? 1 : 0);
          boolean var8 = false;
          byte var7 = (byte)var10000;
          var10000 = Integer.signum(var7);
          CrystalTapModule.q var2 = ((var10000 | -var10000) >>> 31 ^ 1) == 0 ? null : this.j();
          this.O = var1;
          if (var2 == null) {
-            int var10 = this.m.C();
+            int var10 = ((this.m.C()) ? 1 : 0);
             boolean var6 = false;
             byte var5 = (byte)var10;
             var10 = Integer.signum(var5);

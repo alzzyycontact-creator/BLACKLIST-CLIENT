@@ -125,7 +125,7 @@ public class BlackListClient implements ClientModInitializer {
             this.r = var6;
             this.Z = var2;
             this.c = var5;
-            this.F.z(y8.z((boolean)var3, var4, var2 != null && var2.method_52811(), var2 != null && var2.method_2994(), var5));
+            this.F.z(y8.z(((var3) != 0), var4, var2 != null && var2.method_52811(), var2 != null && var2.method_2994(), var5));
          }
       }
    }

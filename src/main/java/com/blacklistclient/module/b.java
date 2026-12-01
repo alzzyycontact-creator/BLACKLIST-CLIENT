@@ -157,7 +157,7 @@ public final class b extends fk.y implements uu.m {
                   }
                }
 
-               int var10000 = var6.isEmpty();
+               int var10000 = ((var6.isEmpty()) ? 1 : 0);
                boolean var15 = false;
                byte var14 = (byte)var10000;
                var10000 = Integer.signum(var14);
@@ -166,7 +166,7 @@ public final class b extends fk.y implements uu.m {
                }
             }
 
-            int var30 = this.h.getValue();
+            int var30 = ((this.h.getValue()) ? 1 : 0);
             boolean var17 = false;
             byte var16 = (byte)var30;
             var30 = Integer.signum(var16);

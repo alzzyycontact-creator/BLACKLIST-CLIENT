@@ -15,11 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class q470079dd10657b13 {
    @Inject(method = "method_5784", at = @At("HEAD"), cancellable = true)
    private void d(class_1313 var1, class_243 var2, CallbackInfo var3) {
-      if (this == class_310.method_1551().field_1724) {
+      if ((Object)this == class_310.method_1551().field_1724) {
          AirStuckModule var4 = AirStuckModule.U();
          ElytraMotionModule var5 = ElytraMotionModule.N();
          if (var4 != null && var4.E() || var5 != null && var5.k()) {
-            ((class_1297)this).method_18799(class_243.field_1353);
+            ((class_1297)(Object)this).method_18799(class_243.field_1353);
             var3.cancel();
          }
       }

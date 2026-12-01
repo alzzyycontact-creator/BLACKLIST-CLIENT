@@ -73,7 +73,7 @@ public class q547eec88caa7047d {
 
    @Inject(method = "method_74217", at = @At("TAIL"))
    private void w(CallbackInfo var1) {
-      if (this.field_17771 >= 0L && this.field_18217.method_18506() == this && (!this.A || E)) {
+      if (this.field_17771 >= 0L && this.field_18217.method_18506() == (Object)this && (!this.A || E)) {
          if (this.A) {
             long var2 = System.nanoTime();
             if (!this.M) {

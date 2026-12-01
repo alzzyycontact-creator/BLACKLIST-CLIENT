@@ -27,7 +27,7 @@ public abstract class q32dd0e248bb0cf78 {
       class_1920 var1, List<class_10889> var2, class_2680 var3, class_2338 var4, class_4587 var5, class_4588 var6, boolean var7, int var8, CallbackInfo var9
    ) {
       if (XRayModule.m() && XRayModule.r(var3.method_26204())) {
-         ((class_778)this).method_3373(var1, var2, var3, var4, var5, var6, var7, var8);
+         ((class_778)(Object)this).method_3373(var1, var2, var3, var4, var5, var6, var7, var8);
          var9.cancel();
       }
    }

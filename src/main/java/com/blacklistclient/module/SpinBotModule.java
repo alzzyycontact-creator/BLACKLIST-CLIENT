@@ -38,7 +38,7 @@ public final class SpinBotModule extends Module {
       this.k = this.P;
       float var10001 = this.P;
       float var10002 = this.V.getValue().floatValue() / 20.0F;
-      int var10003 = this.g.G("Clockwise");
+      int var10003 = ((this.g.G("Clockwise")) ? 1 : 0);
       boolean var2 = false;
       byte var1 = (byte)var10003;
       var10003 = Integer.signum(var1);

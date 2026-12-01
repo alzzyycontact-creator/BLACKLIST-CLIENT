@@ -136,7 +136,7 @@ public final class gv implements InvocationHandler {
             this.i = true;
          } else {
             byte var1 = 0;
-            eg.f var2 = eg.A(new class_238(this.k, this.N, this.q, this.e, this.m, this.C), class_243.field_1353, this.V, this.z, this.H, (boolean)var1);
+            eg.f var2 = eg.A(new class_238(this.k, this.N, this.q, this.e, this.m, this.C), class_243.field_1353, this.V, this.z, this.H, ((var1) != 0));
             this.L();
             if (var2 != null) {
                this.A = Math.min(this.A, var2.left());

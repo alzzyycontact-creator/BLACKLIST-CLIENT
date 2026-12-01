@@ -20,9 +20,9 @@ public class qf9eb6baae55286d0 {
       if (!BacktrackModule.b()) {
          if (FakePayModule.L(var1)) {
             var4.cancel();
-         } else if (BacktrackModule.p() && BacktrackModule.N((class_2535)this, var1, var2, var3)) {
+         } else if (BacktrackModule.p() && BacktrackModule.N((class_2535)(Object)this, var1, var2, var3)) {
             var4.cancel();
-         } else if (FakeLagModule.X() && FakeLagModule.P((class_2535)this, var1, var2, var3)) {
+         } else if (FakeLagModule.X() && FakeLagModule.P((class_2535)(Object)this, var1, var2, var3)) {
             var4.cancel();
          } else {
             bd.I(var1);

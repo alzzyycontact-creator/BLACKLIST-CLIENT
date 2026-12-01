@@ -22,14 +22,14 @@ public class ElytraFlyModule extends Module {
    @Override
    public void onTick() {
       if (this.isInGame() && mc.field_1724.method_6128()) {
-         int var10000 = j.k();
+         int var10000 = ((j.k()) ? 1 : 0);
          boolean var5 = false;
          byte var4 = (byte)var10000;
          var10000 = Integer.signum(var4);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !w.o(this)) {
             class_243 var1 = mc.field_1724.method_18798();
             class_243 var2 = mc.field_1724.method_5720().method_1021(this.R.getValue());
-            int var13 = this.E.G("Glide");
+            int var13 = ((this.E.G("Glide")) ? 1 : 0);
             boolean var7 = false;
             byte var6 = (byte)var13;
             var13 = Integer.signum(var6);
@@ -47,7 +47,7 @@ public class ElytraFlyModule extends Module {
             }
 
             class_746 var16 = mc.field_1724;
-            int var10003 = this.E.G("Boost");
+            int var10003 = ((this.E.G("Boost")) ? 1 : 0);
             boolean var11 = false;
             byte var10 = (byte)var10003;
             var10003 = Integer.signum(var10);

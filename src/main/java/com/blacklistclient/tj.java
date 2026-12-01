@@ -73,7 +73,7 @@ public final class tj extends t1 {
       return BlackListClient.b().e();
    }
 
-   private boolean W(k.Type_l var1) {
+   private boolean W(com.blacklistclient.k.Type_l var1) {
       return this.R().F().j(var1.s);
    }
 
@@ -182,7 +182,7 @@ public final class tj extends t1 {
             this.J.h = this.Q;
             this.K.add(this.J);
 
-            for (k.Type_l var5 : com.blacklistclient.k.A()) {
+            for (com.blacklistclient.k.Type_l var5 : com.blacklistclient.k.A()) {
                tj.Type_z var6 = new tj.Type_z(var5);
                this.v.add(var6);
                this.K.add(var6);
@@ -208,7 +208,7 @@ public final class tj extends t1 {
          } else if (this.x.t() != null) {
             this.w.add(this.R("Appearance", "", () -> this.c(j4.k.Q), () -> this.u == j4.k.Q));
             this.w.add(this.R("Position", "", () -> this.c(j4.k.A), () -> this.u == j4.k.A));
-            k.Type_l var8 = this.x.t();
+            com.blacklistclient.k.Type_l var8 = this.x.t();
             if (this.u == j4.k.Q) {
                this.X = new com.blacklistclient.module.l3("Show widget", "Keep this widget visible in gameplay", com.blacklistclient.k.B(var8));
                this.X.a(var2x -> {
@@ -267,7 +267,7 @@ public final class tj extends t1 {
       this.I();
    }
 
-   private void H(k.Type_l var1) {
+   private void H(com.blacklistclient.k.Type_l var1) {
       this.j = new com.blacklistclient.module.lo("Size", "Uniform widget scale", var1.S(), 0.2, 4.0, 0.01);
       this.j.a(var2 -> {
          if (!this.I && !this.W(var1)) {
@@ -297,7 +297,7 @@ public final class tj extends t1 {
       this.i();
    }
 
-   private void j(k.Type_l var1) {
+   private void j(com.blacklistclient.k.Type_l var1) {
       this.O();
       this.x.V(var1);
       this.o(var1);
@@ -316,7 +316,7 @@ public final class tj extends t1 {
       this.i();
    }
 
-   private void c(k.Type_l var1) {
+   private void c(com.blacklistclient.k.Type_l var1) {
       this.O();
       this.x.V(var1);
       this.o(var1);
@@ -325,13 +325,13 @@ public final class tj extends t1 {
       this.i();
    }
 
-   private void o(k.Type_l var1) {
+   private void o(com.blacklistclient.k.Type_l var1) {
       if (this.A && com.blacklistclient.k.o(com.blacklistclient.k.D(), var1).isEmpty()) {
          this.A = false;
       }
    }
 
-   private void Y(k.Type_l var1, boolean var2) {
+   private void Y(com.blacklistclient.k.Type_l var1, boolean var2) {
       this.x.v();
       this.R().F().J(var1.s, var2);
       this.s();
@@ -341,7 +341,7 @@ public final class tj extends t1 {
       this.Z = s = (!this.R().N());
    }
 
-   private boolean T(k.Type_l var1) {
+   private boolean T(com.blacklistclient.k.Type_l var1) {
       return this.Q.isBlank() || (com.blacklistclient.k.L(var1.s) + " " + var1.s).toLowerCase(Locale.ROOT).contains(this.Q.toLowerCase(Locale.ROOT));
    }
 
@@ -455,7 +455,7 @@ public final class tj extends t1 {
       }
    }
 
-   private static String Q(k.Type_l var0) {
+   private static String Q(com.blacklistclient.k.Type_l var0) {
       hz.v var1 = hz.J.get(var0.s);
       if (var1 == null) {
          return var0.s.equals("crosshair") ? "Center" : "Free";
@@ -469,7 +469,7 @@ public final class tj extends t1 {
    }
 
    private void h() {
-      k.Type_l var1 = this.x.t();
+      com.blacklistclient.k.Type_l var1 = this.x.t();
       if (var1 != null) {
          this.I = true;
 
@@ -616,7 +616,7 @@ public final class tj extends t1 {
             }
 
             if (this.E.canvasContains(var1.comp_4798(), var1.comp_4799())) {
-               k.Type_i var7 = cv.q(com.blacklistclient.k.D(), var0 -> true, k.Type_i::bounds, var1.comp_4798(), var1.comp_4799());
+               com.blacklistclient.k.Type_i var7 = cv.q(com.blacklistclient.k.D(), var0 -> true, com.blacklistclient.k.Type_i::bounds, var1.comp_4798(), var1.comp_4799());
                if (s2.m(var1) == 1) {
                   if (var7 == null) {
                      this.c(j4.k.d);
@@ -778,7 +778,7 @@ public final class tj extends t1 {
                return true;
             }
 
-            k.Type_l var5 = this.x.t();
+            com.blacklistclient.k.Type_l var5 = this.x.t();
             if (var2 == 69 && var3 == 0 && var5 != null) {
                this.j(var5);
                return true;
@@ -996,12 +996,12 @@ public final class tj extends t1 {
 
    private void C(class_332 var1, int var2, int var3) {
       List var4 = com.blacklistclient.k.D();
-      k.Type_i var5 = this.E.canvasContains(var2, var3) ? cv.q(var4, var0 -> true, k.Type_i::bounds, var2, var3) : null;
+      com.blacklistclient.k.Type_i var5 = this.E.canvasContains(var2, var3) ? cv.q(var4, var0 -> true, com.blacklistclient.k.Type_i::bounds, var2, var3) : null;
       if (var5 != null && var5.element() != this.x.t()) {
          F(var1, var5.bounds(), -2137614688);
       }
 
-      k.Type_l var6 = this.x.t();
+      com.blacklistclient.k.Type_l var6 = this.x.t();
       com.blacklistclient.k.o(var4, var6).ifPresent(var3x -> {
          F(var1, var3x, ei.D(ez.a, 0.85));
          if (!this.W(var6) && !com.blacklistclient.k.k(var6)) {
@@ -1123,11 +1123,11 @@ public final class tj extends t1 {
    }
 
    private final class Type_z extends lc {
-      final k.Type_l k;
+      final com.blacklistclient.k.Type_l k;
       private final qb f = new qb(0.0);
       private final qb A = new qb(0.0);
 
-      Type_z(k.Type_l var2) {
+      Type_z(com.blacklistclient.k.Type_l var2) {
          this.k = var2;
          this.w = 36;
          this.A.w(com.blacklistclient.k.B(var2) ? 1.0 : 0.0);

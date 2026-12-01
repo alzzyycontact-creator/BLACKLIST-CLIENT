@@ -21,19 +21,19 @@ public class q9252b0aa10c6223f {
 
    @ModifyVariable(method = "method_61496", at = @At("HEAD"), argsOnly = true)
    private int I(int var1) {
-      return ((class_1661)this).field_7546 == class_310.method_1551().field_1724 && !bk.W().E() ? il.L(var1) : var1;
+      return ((class_1661)(Object)this).field_7546 == class_310.method_1551().field_1724 && !bk.W().E() ? il.L(var1) : var1;
    }
 
    @Inject(method = "method_37417", at = @At("HEAD"))
    private void N(boolean var1, CallbackInfoReturnable<class_1799> var2) {
-      if (((class_1661)this).field_7546 == class_310.method_1551().field_1724) {
+      if (((class_1661)(Object)this).field_7546 == class_310.method_1551().field_1724) {
          il.w();
       }
    }
 
    @Inject(method = "method_37417", at = @At("RETURN"))
    private void x(boolean var1, CallbackInfoReturnable<class_1799> var2) {
-      class_1661 var3 = (class_1661)this;
+      class_1661 var3 = (class_1661)(Object)this;
       if (var3.field_7546 == class_310.method_1551().field_1724 && !((class_1799)var2.getReturnValue()).method_7960()) {
          q7.L().I(var3.method_67532());
       }
@@ -51,7 +51,7 @@ public class q9252b0aa10c6223f {
                this.H = true;
 
                try {
-                  ((class_1661)this).method_61496(var4);
+                  ((class_1661)(Object)this).method_61496(var4);
                } finally {
                   this.H = false;
                }

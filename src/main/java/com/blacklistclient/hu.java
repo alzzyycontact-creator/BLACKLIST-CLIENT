@@ -323,14 +323,14 @@ public final class hu {
          hu.Type_q var5 = this.L.get(var4);
          if (var5 == hu.Type_q.G || var5 == hu.Type_q.k || var5 == hu.Type_q.R || var5 == hu.Type_q.q || var5 == hu.Type_q.E || var5 == hu.Type_q.m || var5 == hu.Type_q.C || o(var5)) {
             int var6 = var3.method_26204() instanceof class_2315 && this.h(var3) ? 1 : 0;
-            if (this.N(var4, (boolean)var6)) {
+            if (this.N(var4, ((var6) != 0))) {
                q var7 = com.blacklistclient.q.U();
                if (!this.w && var7 != null) {
                   if (o(var5)) {
                      if (var7.Z() && t3.c$ast3().C) {
                         int var12 = var5 == hu.Type_q.U ? 1 : 0;
                         yq.E("Paper", (var12 != 0 ? "Host" : "Viewer") + " dispenser trigger detected at " + var4);
-                        t3.c$ast3().N(var1, (boolean)var12, var2);
+                        t3.c$ast3().N(var1, ((var12) != 0), var2);
                      }
                   } else if (var5 == hu.Type_q.G) {
                      q7 var11 = q7.u$asq7();
@@ -501,44 +501,44 @@ public final class hu {
             switch (var2) {
                case U:
                case o:
-                  var3.C(q.n.C);
+                  var3.C(com.blacklistclient.q.n.C);
                   break;
                case g:
-                  var3.C(q.n.P);
+                  var3.C(com.blacklistclient.q.n.P);
                   break;
                case A:
-                  var3.C(q.n.O);
+                  var3.C(com.blacklistclient.q.n.O);
                   break;
                case G:
-                  var3.C(q.n.W);
+                  var3.C(com.blacklistclient.q.n.W);
                   break;
                case k:
-                  var3.C(q.n.x);
+                  var3.C(com.blacklistclient.q.n.x);
                   break;
                case C:
-                  var3.C(q.n.S);
+                  var3.C(com.blacklistclient.q.n.S);
                   break;
                case R:
-                  var3.C(q.n.g);
+                  var3.C(com.blacklistclient.q.n.g);
                   break;
                case q:
                case E:
-                  var3.C(q.n.j);
+                  var3.C(com.blacklistclient.q.n.j);
                   break;
                case m:
-                  var3.C(q.n.m);
+                  var3.C(com.blacklistclient.q.n.m);
                   break;
                case X:
-                  var3.C(q.n.y);
+                  var3.C(com.blacklistclient.q.n.y);
                   break;
                case w:
-                  var3.C(q.n.d);
+                  var3.C(com.blacklistclient.q.n.d);
                   break;
                case J:
-                  var3.C(q.n.e);
+                  var3.C(com.blacklistclient.q.n.e);
                   break;
                case Y:
-                  var3.C(q.n.X);
+                  var3.C(com.blacklistclient.q.n.X);
             }
          }
       }

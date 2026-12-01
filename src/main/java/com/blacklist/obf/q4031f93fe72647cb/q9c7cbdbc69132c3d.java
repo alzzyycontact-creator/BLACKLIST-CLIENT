@@ -20,9 +20,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class q9c7cbdbc69132c3d {
    @Inject(method = "<init>(Lnet/minecraft/class_5617$class_5618;Z)V", at = @At("TAIL"))
    private void H(class_5618 var1, boolean var2, CallbackInfo var3) {
-      class_1007 var4 = (class_1007)this;
+      class_1007 var4 = (class_1007)(Object)this;
       ((q6)var4.method_4038()).blacklist$markSkin();
-      ((q03091a017f3d0273)this).blacklist$addLayer(new io(var4));
+      ((q03091a017f3d0273)(Object)this).blacklist$addLayer(new io(var4));
    }
 
    @Inject(method = "method_62604(Lnet/minecraft/class_11890;Lnet/minecraft/class_10055;F)V", at = @At("TAIL"))

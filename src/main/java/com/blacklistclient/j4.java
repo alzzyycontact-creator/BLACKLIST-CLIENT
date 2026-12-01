@@ -100,7 +100,7 @@ public final class j4 {
          return true;
       }
 
-      byte var1 = this.w;
+      byte var1 = (byte)((this.w) ? 1 : 0);
       if (this.O != null) {
          if (!this.O.equals(j4.g.capture(this.y))) {
             i(this.C, this.O);

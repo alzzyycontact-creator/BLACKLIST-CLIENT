@@ -223,7 +223,7 @@ public final class AutoAnchorModule extends Module implements uu.m, fk.h {
          try {
             this.G();
          } finally {
-            int var10000 = this.c.equals(this.k);
+            int var10000 = ((this.c.equals(this.k)) ? 1 : 0);
             boolean var5 = false;
             byte var4 = (byte)var10000;
             var10000 = Integer.signum(var4);

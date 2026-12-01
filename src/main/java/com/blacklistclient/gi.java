@@ -220,7 +220,7 @@ public final class gi {
          int var5 = var4 instanceof class_1707 var6 && var6.method_17388() == 6 && wh.b(var3) > 0 ? 1 : 0;
          switch (this.R) {
             case N:
-               this.o(var1, var2 != null, (boolean)var5);
+               this.o(var1, var2 != null, ((var5) != 0));
                break;
             case n:
             case i:
@@ -266,11 +266,11 @@ public final class gi {
                if (var2 instanceof class_11473 var7) {
                   this.L(var1, var7, var3);
                } else {
-                  this.S(var1, var2 != null, (boolean)var5, var3, var4);
+                  this.S(var1, var2 != null, ((var5) != 0), var3, var4);
                }
                break;
             case j:
-               this.k(var1, (boolean)var5, var2 != null, var3);
+               this.k(var1, ((var5) != 0), var2 != null, var3);
          }
 
          return this.H;
@@ -723,7 +723,7 @@ public final class gi {
                   this.K,
                   "Unrecognized confirm screen '{}': listing shown {}, confirm slot {}, cancel buttons {}",
                   var4,
-                  Boolean.valueOf((boolean)var8),
+                  Boolean.valueOf(((var8) != 0)),
                   var6,
                   var7
                );

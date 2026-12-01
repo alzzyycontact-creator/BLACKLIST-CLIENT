@@ -19,7 +19,7 @@ public class qb26679d9472385ad {
 
    @Inject(method = "method_3136", at = @At("HEAD"))
    private void P(CallbackInfo var1) {
-      if (FakeLagModule.h((class_746)this)) {
+      if (FakeLagModule.h((class_746)(Object)this)) {
          this.field_3923 = 20;
          this.field_3925 = Float.NaN;
          this.field_3941 = Float.NaN;

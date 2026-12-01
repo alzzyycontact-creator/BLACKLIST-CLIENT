@@ -54,22 +54,22 @@ public class AnimationsModule extends Module {
       r = this;
       this.I.O(() -> this.g.G("Mode 2") || this.g.G("Mode 3") || this.g.G("Mode 4"));
       this.H.O(() -> {
-         return (boolean)(switch ((String)this.g.getValue()) {
+         return (((switch ((String)this.g.getValue()) {
             case "Module 1", "Module 2", "Module 3", "Module 4", "Module 6", "Module 7", "Shift", "Break", "Lunge", "Spear", "Jelly", "Shake" -> 1;
             default -> 0;
-         });
+         })) != 0);
       });
       this.w.O(() -> {
-         return (boolean)(switch ((String)this.g.getValue()) {
+         return (((switch ((String)this.g.getValue()) {
             case "Mode 1", "Mode 2", "Mode 3", "Mode 4", "Mode 5", "Module 8" -> 0;
             default -> 1;
-         });
+         })) != 0);
       });
       this.p.O(() -> {
-         return (boolean)(switch ((String)this.g.getValue()) {
+         return (((switch ((String)this.g.getValue()) {
             case "Module 2", "Module 4", "Slant", "Triangle", "Shift", "Break", "Lunge", "Spear", "Down", "Jelly", "Shake" -> 1;
             default -> 0;
-         });
+         })) != 0);
       });
       this.Y.O(() -> this.g.G("Module 2") || this.g.G("Module 4"));
       this.o.O(() -> this.g.G("Shift") || this.g.G("Break"));

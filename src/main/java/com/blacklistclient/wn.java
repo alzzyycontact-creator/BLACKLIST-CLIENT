@@ -150,7 +150,7 @@ public final class wn extends class_4185 {
                var11 + var13 / 2.0F + this.D,
                (int)Math.min(var21 + 10.2F * var17, var12 + var14 - 1),
                (float)(var19 * var9),
-               ei.R(O(var9, (boolean)var6), var15)
+               ei.R(O(var9, ((var6) != 0)), var15)
             );
          }
       }

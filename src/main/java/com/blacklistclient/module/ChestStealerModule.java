@@ -86,7 +86,7 @@ public class ChestStealerModule extends Module {
          this.D = false;
       }
 
-      return (boolean)var2;
+      return ((var2) != 0);
    }
 
    private boolean I(class_1707 var1, class_1799 var2, int var3) {

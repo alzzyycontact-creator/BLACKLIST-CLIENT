@@ -109,7 +109,7 @@ public final class AutoMLGModule extends Module {
          this.g = mc.field_1687;
       }
 
-      int var10000 = this.l$asboolean();
+      int var10000 = ((this.l$asboolean()) ? 1 : 0);
       boolean var2 = false;
       byte var1 = (byte)var10000;
       var10000 = Integer.signum(var1);

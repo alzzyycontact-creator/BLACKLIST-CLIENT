@@ -56,13 +56,13 @@ public final class HomeMacroModule extends Module {
 
    @Override
    public void onTick() {
-      int var10000 = this.K.v();
+      int var10000 = ((this.K.v()) ? 1 : 0);
       boolean var3 = false;
       byte var2 = (byte)var10000;
       var10000 = Integer.signum(var2);
       if ((var10000 | -var10000) >>> 31 != 0) {
          if (this.isInGame() && mc.field_1724 == this.T && mc.field_1687 == this.E && mc.field_1724.field_3944 == this.y) {
-            int var11 = mc.field_1724.method_5805();
+            int var11 = ((mc.field_1724.method_5805()) ? 1 : 0);
             boolean var9 = false;
             byte var8 = (byte)var11;
             var11 = Integer.signum(var8);
@@ -76,7 +76,7 @@ public final class HomeMacroModule extends Module {
                }
 
                mc.field_1724.field_3944.method_45730("sethome " + this.s);
-               int var14 = this.m.getValue();
+               int var14 = ((this.m.getValue()) ? 1 : 0);
                boolean var5 = false;
                byte var4 = (byte)var14;
                var14 = Integer.signum(var4);

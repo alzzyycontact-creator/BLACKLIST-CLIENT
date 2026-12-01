@@ -18,7 +18,7 @@ public class q5f276f3dfca5ecea {
    @Inject(method = "method_6028", at = @At("RETURN"), cancellable = true)
    private void N(CallbackInfoReturnable<Integer> var1) {
       if (this instanceof class_746 var2) {
-         if (this == class_310.method_1551().field_1724) {
+         if ((Object)this == class_310.method_1551().field_1724) {
             SwordModelsModule var9 = SwordModelsModule.X();
             class_1268 var4 = w6.z(var2);
             class_1268 var5 = var4 == null ? class_1268.field_5808 : var4;

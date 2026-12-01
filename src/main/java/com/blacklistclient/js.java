@@ -383,7 +383,7 @@ public final class js {
                if (var3 == null || var3.method_23093(new class_238(var10, var18).method_1014(var19))) {
                   js.Type_t var21 = this.S[this.z++];
                   var21.V = var9.M;
-                  var21.L = (boolean)var17;
+                  var21.L = ((var17) != 0);
                   var21.g = ei.R(ei.W(this.Q.primary, this.Q.primary & 0xFF000000 | 16777215, var17 != 0 ? 0.55 : 0.18), var15 * (var17 != 0 ? 0.95 : 0.6));
                   var21.R = ei.R(this.Q.secondary, var15 * (var17 != 0 ? 0.6 : 0.3));
                   if (var21.g >>> 24 == 0 && var21.R >>> 24 == 0) {

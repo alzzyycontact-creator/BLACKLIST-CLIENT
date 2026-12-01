@@ -77,7 +77,7 @@ public final class AnchorTapModule extends Module {
          boolean var1 = mc.field_1690.field_1904.method_1434();
          if (var1) {
             boolean var13 = false;
-            byte var12 = this.p;
+            byte var12 = (byte)((this.p) ? 1 : 0);
             int var10000 = Integer.signum(var12);
             if ((var10000 | -var10000) >>> 31 == 0
                && this.j == AnchorTapModule.f.U

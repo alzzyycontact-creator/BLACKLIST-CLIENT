@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class qf7615556a76595cc {
    @Inject(method = "method_5851", at = @At("RETURN"), cancellable = true)
    private void K(CallbackInfoReturnable<Boolean> var1) {
-      if (((class_1297)this).method_73183().method_8608() && RemovalsModule.o("glowing")) {
+      if (((class_1297)(Object)this).method_73183().method_8608() && RemovalsModule.o("glowing")) {
          var1.setReturnValue(false);
       }
    }

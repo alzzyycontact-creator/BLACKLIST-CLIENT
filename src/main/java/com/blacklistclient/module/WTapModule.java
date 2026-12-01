@@ -44,7 +44,7 @@ public final class WTapModule extends Module {
                int var4 = !cr.C() && mc.field_1690.field_1886.method_1434() && mc.field_1765 instanceof class_3966 var5 && var5.method_17782() == var1 ? 1 : 0;
                boolean var7 = var2.l(var1);
                boolean var8 = wg.n(
-                  (boolean)var4,
+                  ((var4) != 0),
                   var2.G(var3),
                   var3.method_5624(),
                   mc.field_1690.field_1894.method_1434(),

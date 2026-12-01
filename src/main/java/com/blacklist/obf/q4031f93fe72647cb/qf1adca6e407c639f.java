@@ -11,6 +11,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class qf1adca6e407c639f {
    @Inject(method = "method_75124", at = @At("RETURN"))
    private void e(CallbackInfo var1) {
-      bn.b((class_1657)this);
+      bn.b((class_1657)(Object)this);
    }
 }

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class q1ba4eae92e59b30d {
    @Inject(method = "method_5756", at = @At("HEAD"), cancellable = true)
    private void c(class_1657 var1, CallbackInfoReturnable<Boolean> var2) {
-      if (wp.d() && FreecamModule.z$asboolean() && this == class_310.method_1551().field_1724 && var1 == this) {
+      if (wp.d() && FreecamModule.z$asboolean() && (Object)this == class_310.method_1551().field_1724 && var1 == (Object)this) {
          var2.setReturnValue(false);
       }
    }

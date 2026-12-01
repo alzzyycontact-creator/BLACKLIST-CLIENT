@@ -131,21 +131,21 @@ public final class EmotesModule extends Module {
    @Override
    public void onTick() {
       class_310 var1 = getMc();
-      byte var2 = this.K();
+      byte var2 = (byte)((this.K()) ? 1 : 0);
       boolean var4 = false;
       byte var3 = var2;
       int var10000 = Integer.signum(var3);
       if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
          boolean var6 = false;
-         byte var5 = this.t;
+         byte var5 = (byte)((this.t) ? 1 : 0);
          var10000 = Integer.signum(var5);
          if ((var10000 | -var10000) >>> 31 == 0 && var1.field_1755 == null && var1.method_18506() == null) {
-            int var12 = var1.method_1569();
+            int var12 = ((var1.method_1569()) ? 1 : 0);
             boolean var8 = false;
             byte var7 = (byte)var12;
             var12 = Integer.signum(var7);
             if (((var12 | -var12) >>> 31 ^ 1) == 0 && var1.field_1724 != null) {
-               int var14 = var1.field_1724.method_5805();
+               int var14 = ((var1.field_1724.method_5805()) ? 1 : 0);
                boolean var10 = false;
                byte var9 = (byte)var14;
                var14 = Integer.signum(var9);
@@ -157,7 +157,7 @@ public final class EmotesModule extends Module {
          }
       }
 
-      this.t = (boolean)var2;
+      this.t = ((var2) != 0);
       this.P();
    }
 

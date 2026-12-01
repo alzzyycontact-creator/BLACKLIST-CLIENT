@@ -118,10 +118,10 @@ public final class MotionScannerModule extends Module {
             this.G(mc.field_1687);
          }
 
-         int var10000 = this.p.j(var1x -> {
+         int var10000 = ((this.p.j(var1x -> {
             class_1923 var3x = new class_1923(var1x);
             return this.t.method_2935().method_21730(var3x.field_9181, var3x.field_9180) != null;
-         });
+         })) ? 1 : 0);
          boolean var6 = false;
          byte var5 = (byte)var10000;
          var10000 = Integer.signum(var5);
@@ -135,7 +135,7 @@ public final class MotionScannerModule extends Module {
          int var7 = var10000;
          if (Integer.signum(var7) >>> 31 == 0) {
             boolean var10 = false;
-            byte var9 = this.S;
+            byte var9 = (byte)((this.S) ? 1 : 0);
             var10000 = Integer.signum(var9);
             if ((var10000 | -var10000) >>> 31 != 0) {
                class_1923 var1 = mc.field_1724.method_31476();

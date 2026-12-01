@@ -160,7 +160,7 @@ public final class TargetStrafeModule extends Module {
          } else {
             label28: {
                if (var1 == this.n) {
-                  int var10000 = this.U.getValue().equals(this.e);
+                  int var10000 = ((this.U.getValue().equals(this.e)) ? 1 : 0);
                   boolean var7 = false;
                   byte var6 = (byte)var10000;
                   var10000 = Integer.signum(var6);
@@ -169,7 +169,7 @@ public final class TargetStrafeModule extends Module {
                   }
                }
 
-               int var10001 = this.U.G("Clockwise");
+               int var10001 = ((this.U.G("Clockwise")) ? 1 : 0);
                boolean var9 = false;
                byte var8 = (byte)var10001;
                var10001 = Integer.signum(var8);
@@ -342,11 +342,11 @@ public final class TargetStrafeModule extends Module {
          var2,
          new class_241(var3[1], var3[0]).method_35581(),
          new class_10185(
-            (boolean)var4,
+            ((var4) != 0),
             var3[0] < 0.0F,
             var3[1] > 0.0F,
             var3[1] < 0.0F,
-            var2.comp_3163() || this.G(var1, (boolean)var5),
+            var2.comp_3163() || this.G(var1, ((var5) != 0)),
             var2.comp_3164(),
             var4 != 0 && !var1.field_5976
          )

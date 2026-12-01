@@ -85,9 +85,9 @@ public final class gn {
 
       int var19 = var9 < 6.0F ? 1 : 0;
       this.K.c();
-      float var20 = this.K.v(var9, (boolean)var19);
-      float var21 = this.K.M(com.blacklistclient.module.lq.g.h, (boolean)var19) + this.K.Y(com.blacklistclient.module.lq.g.h) * 0.05F;
-      float var13 = this.K.M(com.blacklistclient.module.lq.g.u, (boolean)var19) + this.K.Y(com.blacklistclient.module.lq.g.u) * 0.05F;
+      float var20 = this.K.v(var9, ((var19) != 0));
+      float var21 = this.K.M(com.blacklistclient.module.lq.g.h, ((var19) != 0)) + this.K.Y(com.blacklistclient.module.lq.g.h) * 0.05F;
+      float var13 = this.K.M(com.blacklistclient.module.lq.g.u, ((var19) != 0)) + this.K.Y(com.blacklistclient.module.lq.g.u) * 0.05F;
       float var14;
       float var15;
       if (var9 <= 1.0F) {

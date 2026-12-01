@@ -10,10 +10,10 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
-public record id(UUID id, id.f type, String host, int port, String username, String password) {
+public record id(UUID id, com.blacklistclient.id.f type, String host, int port, String username, String password) {
    public static final int MAX_CREDENTIAL = 255;
 
-   public id(UUID id, id.f type, String host, int port, String username, String password) {
+   public id(UUID id, com.blacklistclient.id.f type, String host, int port, String username, String password) {
       Objects.requireNonNull(id);
       Objects.requireNonNull(type);
       host = host(host);
@@ -28,11 +28,11 @@ public record id(UUID id, id.f type, String host, int port, String username, Str
             throw new IllegalArgumentException("Proxy credentials cannot contain control characters.");
          }
 
-         if (type == id.f.h && !password.isEmpty()) {
+         if (type == com.blacklistclient.id.f.h && !password.isEmpty()) {
             throw new IllegalArgumentException("SOCKS4 proxies use a user ID only, without a password.");
          }
 
-         if (type == id.f.M && username.contains(":")) {
+         if (type == com.blacklistclient.id.f.M && username.contains(":")) {
             throw new IllegalArgumentException("HTTP proxy usernames cannot contain a colon.");
          }
 
@@ -64,8 +64,8 @@ public record id(UUID id, id.f type, String host, int port, String username, Str
       return "Saved proxy " + this.label();
    }
 
-   public id.u resolve() throws UnknownHostException {
-      return new id.u(this, new InetSocketAddress(InetAddress.getByName(this.host), this.port));
+   public com.blacklistclient.id.u resolve() throws UnknownHostException {
+      return new com.blacklistclient.id.u(this, new InetSocketAddress(InetAddress.getByName(this.host), this.port));
    }
 
    public JsonObject json() {
@@ -88,7 +88,7 @@ public record id(UUID id, id.f type, String host, int port, String username, Str
    public static id fromJson(JsonObject var0) {
       return new id(
          UUID.fromString(var0.get("id").getAsString()),
-         id.f.valueOf(var0.get("type").getAsString()),
+         com.blacklistclient.id.f.valueOf(var0.get("type").getAsString()),
          var0.get("host").getAsString(),
          var0.get("port").getAsInt(),
          var0.has("username") ? var0.get("username").getAsString() : "",
@@ -96,7 +96,7 @@ public record id(UUID id, id.f type, String host, int port, String username, Str
       );
    }
 
-   public static id parse(id.f var0, String var1, String var2, String var3) {
+   public static id parse(com.blacklistclient.id.f var0, String var1, String var2, String var3) {
       String var4 = var1 == null ? "" : var1.strip();
       if (var4.isEmpty()) {
          throw new IllegalArgumentException("Enter the proxy host and port.");
@@ -127,15 +127,15 @@ public record id(UUID id, id.f type, String host, int port, String username, Str
       return new id(UUID.randomUUID(), var0, var5, var6, var2 == null ? "" : var2.strip(), var3 == null ? "" : var3);
    }
 
-   public static id.s split(String var0, id.f var1) {
+   public static com.blacklistclient.id.s split(String var0, com.blacklistclient.id.f var1) {
       String var2 = var0 == null ? "" : var0.strip();
-      id.f var3 = var1;
+      com.blacklistclient.id.f var3 = var1;
       int var4 = var2.indexOf("://");
       if (var4 > 0) {
          var3 = switch (var2.substring(0, var4).toLowerCase(Locale.ROOT)) {
-            case "socks5", "socks5h", "socks" -> id.f.J;
-            case "socks4", "socks4a" -> id.f.h;
-            case "http", "https" -> id.f.M;
+            case "socks5", "socks5h", "socks" -> com.blacklistclient.id.f.J;
+            case "socks4", "socks4a" -> com.blacklistclient.id.f.h;
+            case "http", "https" -> com.blacklistclient.id.f.M;
             default -> null;
          };
          if (var3 == null) {
@@ -152,17 +152,17 @@ public record id(UUID id, id.f type, String host, int port, String username, Str
       if (var8 > 0) {
          String var10 = var2.substring(0, var8);
          int var7 = var10.indexOf(58);
-         return new id.s(var3, var2.substring(var8 + 1), var7 < 0 ? var10 : var10.substring(0, var7), var7 < 0 ? "" : var10.substring(var7 + 1));
+         return new com.blacklistclient.id.s(var3, var2.substring(var8 + 1), var7 < 0 ? var10 : var10.substring(0, var7), var7 < 0 ? "" : var10.substring(var7 + 1));
       }
 
       if (!var2.startsWith("[")) {
          String[] var9 = var2.split(":", 4);
          if (var9.length == 4) {
-            return new id.s(var3, var9[0] + ":" + var9[1], var9[2], var9[3]);
+            return new com.blacklistclient.id.s(var3, var9[0] + ":" + var9[1], var9[2], var9[3]);
          }
       }
 
-      return var4 > 0 ? new id.s(var3, var2, "", "") : null;
+      return var4 > 0 ? new com.blacklistclient.id.s(var3, var2, "", "") : null;
    }
 
    private static int port(String var0) {
@@ -223,7 +223,7 @@ public record id(UUID id, id.f type, String host, int port, String username, Str
       }
    }
 
-   public record s(id.f type, String address, String username, String password) {
+   public record s(com.blacklistclient.id.f type, String address, String username, String password) {
    }
 
    public record u(id settings, InetSocketAddress address) {

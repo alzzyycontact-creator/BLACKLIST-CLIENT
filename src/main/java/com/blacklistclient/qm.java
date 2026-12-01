@@ -54,7 +54,7 @@ public final class qm {
                var5.method_22903();
 
                try {
-                  V(var5, var13, var2.y, var18, (boolean)var9, var4);
+                  V(var5, var13, var2.y, var18, ((var9) != 0), var4);
                   gv.A(var17[var18], var5, var6, var1.field_53520.comp_1626().comp_3627(), var7, var13.alpha(), var13.dissolve(), var8);
                } finally {
                   var5.method_22909();

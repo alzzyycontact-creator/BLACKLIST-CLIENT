@@ -358,7 +358,7 @@ public final class lk {
                + " swap="
                + var7
          );
-         return (boolean)var7;
+         return ((var7) != 0);
       } else {
          return true;
       }

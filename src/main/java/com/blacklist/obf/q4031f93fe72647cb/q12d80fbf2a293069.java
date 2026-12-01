@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class q12d80fbf2a293069 {
    @Inject(method = "method_5705(F)F", at = @At("HEAD"), cancellable = true, require = 1)
    private void u(float var1, CallbackInfoReturnable<Float> var2) {
-      float var3 = t9.r((class_746)this, var1);
+      float var3 = t9.r((class_746)(Object)this, var1);
       if (!Float.isNaN(var3)) {
          var2.setReturnValue(var3);
       }
@@ -19,7 +19,7 @@ public abstract class q12d80fbf2a293069 {
 
    @Inject(method = "method_5695(F)F", at = @At("HEAD"), cancellable = true, require = 1)
    private void b(float var1, CallbackInfoReturnable<Float> var2) {
-      float var3 = t9.u((class_746)this, var1);
+      float var3 = t9.u((class_746)(Object)this, var1);
       if (!Float.isNaN(var3)) {
          var2.setReturnValue(var3);
       }

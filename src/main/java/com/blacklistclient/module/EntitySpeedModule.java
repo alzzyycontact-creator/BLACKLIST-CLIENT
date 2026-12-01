@@ -21,7 +21,7 @@ public class EntitySpeedModule extends Module {
    public void onTick() {
       if (this.isInGame()) {
          if (j.k()) {
-            int var10000 = mc.field_1724.method_5765();
+            int var10000 = ((mc.field_1724.method_5765()) ? 1 : 0);
             boolean var25 = false;
             byte var24 = (byte)var10000;
             var10000 = Integer.signum(var24);
@@ -40,7 +40,7 @@ public class EntitySpeedModule extends Module {
                      var5--;
                   }
 
-                  int var27 = mc.field_1690.field_1913.method_1434();
+                  int var27 = ((mc.field_1690.field_1913.method_1434()) ? 1 : 0);
                   boolean var19 = false;
                   byte var18 = (byte)var27;
                   var27 = Integer.signum(var18);
@@ -48,7 +48,7 @@ public class EntitySpeedModule extends Module {
                      var7++;
                   }
 
-                  int var29 = mc.field_1690.field_1849.method_1434();
+                  int var29 = ((mc.field_1690.field_1849.method_1434()) ? 1 : 0);
                   boolean var21 = false;
                   byte var20 = (byte)var29;
                   var29 = Integer.signum(var20);

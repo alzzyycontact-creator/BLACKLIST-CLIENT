@@ -494,12 +494,12 @@ public final class bv {
                               }
 
                               m = var10;
-                              int var11x = var8 ? var6.applyAsInt(var14) : -1;
+                              int var11x = ((var8) != 0) ? var6.applyAsInt(var14) : -1;
                               e = var11x >= 0 && var11x < 9 ? var11x : var9.field_1724.method_31548().method_67532();
                               j = var9.field_1724.method_31548().method_5438(e);
                            }
 
-                           if (var8) {
+                           if (((var8) != 0)) {
                               var9.field_1724.method_31548().method_61496(e);
                            }
 

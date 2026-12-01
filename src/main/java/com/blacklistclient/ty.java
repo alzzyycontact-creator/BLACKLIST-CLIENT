@@ -25,15 +25,15 @@ final class ty extends t6 {
    private final UpdateConsentKeys Q = new UpdateConsentKeys();
    private final List<ty.Type_u> q = new ArrayList<>();
    private final qb c = new qb(0.0);
-   private k.Type_l k;
-   private final Map<ls, k.Type_l> L = new LinkedHashMap<>();
+   private com.blacklistclient.k.Type_l k;
+   private final Map<ls, com.blacklistclient.k.Type_l> L = new LinkedHashMap<>();
    private com.blacklistclient.module.lo M;
    private com.blacklistclient.module.lo g;
    private com.blacklistclient.module.lo d;
    private com.blacklistclient.module.l3 t;
    private com.blacklistclient.module.li E;
 
-   void A(k.Type_l var1) {
+   void A(com.blacklistclient.k.Type_l var1) {
       this.k = var1;
    }
 
@@ -435,7 +435,7 @@ final class ty extends t6 {
          this.s("Open HUD editor", () -> this.X.R$asvoid());
          this.text("Use Editor for placement and previews. Chat dragging remains available.");
 
-         for (k.Type_l var8 : com.blacklistclient.k.A()) {
+         for (com.blacklistclient.k.Type_l var8 : com.blacklistclient.k.A()) {
             ls var11 = this.s(com.blacklistclient.k.L(var8.s), () -> {
                this.k = var8;
                this.f = 0;
@@ -461,7 +461,7 @@ final class ty extends t6 {
          var9.a(var0 -> hz.l = new hz.j(hz.l.panel(), hz.l.collapsed(), hz.l.snapping(), var0));
          this.u(new l9(var9));
       } else {
-         k.Type_l var1 = this.k;
+         com.blacklistclient.k.Type_l var1 = this.k;
          var1.O(this.field_22789, this.field_22790);
          this.s("All HUD overlays", () -> {
             this.k = null;
@@ -544,7 +544,7 @@ final class ty extends t6 {
       }
    }
 
-   private static String G(k.Type_l var0) {
+   private static String G(com.blacklistclient.k.Type_l var0) {
       hz.v var1 = hz.J.get(var0.s);
       if (var1 == null) {
          return var0.s.equals("crosshair") ? "Center" : "Free";
@@ -565,8 +565,8 @@ final class ty extends t6 {
       }
 
       for (Entry var5 : this.L.entrySet()) {
-         ((ls)var5.getKey()).W = com.blacklistclient.k.B((k.Type_l)var5.getValue());
-         ((ls)var5.getKey()).T = com.blacklistclient.k.L((k.Type_l)var5.getValue());
+         ((ls)var5.getKey()).W = com.blacklistclient.k.B((com.blacklistclient.k.Type_l)var5.getValue());
+         ((ls)var5.getKey()).T = com.blacklistclient.k.L((com.blacklistclient.k.Type_l)var5.getValue());
       }
 
       if (this.k != null && this.M != null) {

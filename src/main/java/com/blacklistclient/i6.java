@@ -147,8 +147,8 @@ final class i6 {
          );
       }
 
-      q8.G("StreamProof", "Overlay window created; display capture exclusion={}", Boolean.valueOf((boolean)var9));
-      return new i6(var4, var14, var5, var6, (boolean)var9);
+      q8.G("StreamProof", "Overlay window created; display capture exclusion={}", Boolean.valueOf(((var9) != 0)));
+      return new i6(var4, var14, var5, var6, ((var9) != 0));
    }
 
    boolean z() {

@@ -25,16 +25,16 @@ public final class g {
    static final int J = 4096;
    static final int P = 512;
    static final int t = 16777216;
-   private static final g.r K = new g.r("live");
-   private static final g.r m = new g.r("preview");
-   private static g.h A;
+   private static final com.blacklistclient.g.r K = new com.blacklistclient.g.r("live");
+   private static final com.blacklistclient.g.r m = new com.blacklistclient.g.r("preview");
+   private static com.blacklistclient.g.h A;
    private static boolean f;
    private static class_1060 q;
 
    private g() {
    }
 
-   public static g.l X(int var0, boolean var1) {
+   public static com.blacklistclient.g.l X(int var0, boolean var1) {
       if (!f) {
          f = true;
          A = E$asg_h();
@@ -51,11 +51,11 @@ public final class g {
          q = var2;
       }
 
-      g.r var3 = var1 ? m : K;
+      com.blacklistclient.g.r var3 = var1 ? m : K;
       int var4 = Math.clamp(var0, 1, 512);
       int var5 = l(A, var4);
       if (var3.h == null || var5 != var3.r) {
-         g.n var6 = new g.n(var3.V, b(A, var4));
+         com.blacklistclient.g.n var6 = new com.blacklistclient.g.n(var3.V, b(A, var4));
 
          try {
             q.method_65876(var3.V, var6);
@@ -73,7 +73,7 @@ public final class g {
          q8.v("Crosshair", "Prepared image at {}x{} for {} pixels", var6.c.width(), var6.c.height(), var4);
       }
 
-      return new g.l(var3.V, var3.h.c.width(), var3.h.c.height());
+      return new com.blacklistclient.g.l(var3.V, var3.h.c.width(), var3.h.c.height());
    }
 
    public static void E$asvoid() {
@@ -86,7 +86,7 @@ public final class g {
       }
    }
 
-   private static g.h E$asg_h() {
+   private static com.blacklistclient.g.h E$asg_h() {
       Optional var0 = class_310.method_1551().method_1478().method_14486(g);
       if (var0.isEmpty()) {
          q8.L("Crosshair", "{} is not in the mod; using BlackList", g);
@@ -94,7 +94,7 @@ public final class g {
       }
 
       try (InputStream var1 = ((class_3298)var0.get()).method_14482()) {
-         g.e var2 = H(var1);
+         com.blacklistclient.g.e var2 = H(var1);
          q8.G("Crosshair", "Loaded {} ({}), kept at {}x{}", g, var2.original(), var2.picture().width(), var2.picture().height());
          return var2.picture();
       } catch (IOException | RuntimeException var6) {
@@ -103,7 +103,7 @@ public final class g {
       }
    }
 
-   public static g.e H(InputStream var0) throws IOException {
+   public static com.blacklistclient.g.e H(InputStream var0) throws IOException {
       byte[] var1 = var0.readNBytes(16777217);
       if (var1.length > 16777216) {
          throw new IOException("file is larger than 16 MB");
@@ -138,16 +138,16 @@ public final class g {
 
       int var15 = var2.getWidth();
       int var16 = var2.getHeight();
-      g.h var17 = new g.h(var15, var16, var2.getRGB(0, 0, var15, var16, null, 0, var15));
+      com.blacklistclient.g.h var17 = new com.blacklistclient.g.h(var15, var16, var2.getRGB(0, 0, var15, var16, null, 0, var15));
 
       while (Math.max(var17.width(), var17.height()) > 512) {
          var17 = s(var17);
       }
 
-      return new g.e(F(var17), var15 + "x" + var16);
+      return new com.blacklistclient.g.e(F(var17), var15 + "x" + var16);
    }
 
-   public static int l(g.h var0, int var1) {
+   public static int l(com.blacklistclient.g.h var0, int var1) {
       int var2 = 0;
       int var3 = Math.max(var0.width(), var0.height());
 
@@ -159,8 +159,8 @@ public final class g {
       return var2;
    }
 
-   public static g.h b(g.h var0, int var1) {
-      g.h var2 = var0;
+   public static com.blacklistclient.g.h b(com.blacklistclient.g.h var0, int var1) {
+      com.blacklistclient.g.h var2 = var0;
 
       for (int var3 = l(var0, var1); var3 > 0; var3--) {
          var2 = s(var2);
@@ -169,7 +169,7 @@ public final class g {
       return var2 == var0 ? var0 : F(var2);
    }
 
-   private static g.h s(g.h var0) {
+   private static com.blacklistclient.g.h s(com.blacklistclient.g.h var0) {
       int var1 = Math.max(1, var0.width() / 2);
       int var2 = Math.max(1, var0.height() / 2);
       int[] var3 = new int[var1 * var2];
@@ -198,10 +198,10 @@ public final class g {
          }
       }
 
-      return new g.h(var1, var2, var3);
+      return new com.blacklistclient.g.h(var1, var2, var3);
    }
 
-   private static g.h F(g.h var0) {
+   private static com.blacklistclient.g.h F(com.blacklistclient.g.h var0) {
       int var1 = var0.width();
       int var2 = var0.height();
       int[] var3 = (int[])var0.pixels().clone();
@@ -224,10 +224,10 @@ public final class g {
          }
       }
 
-      return new g.h(var1, var2, var3);
+      return new com.blacklistclient.g.h(var1, var2, var3);
    }
 
-   public record e(g.h picture, String original) {
+   public record e(com.blacklistclient.g.h picture, String original) {
    }
 
    public record h(int width, int height, int[] pixels) {
@@ -237,9 +237,9 @@ public final class g {
    }
 
    private static final class n extends class_10537 {
-      final g.h c;
+      final com.blacklistclient.g.h c;
 
-      n(class_2960 var1, g.h var2) {
+      n(class_2960 var1, com.blacklistclient.g.h var2) {
          super(var1);
          this.c = var2;
       }
@@ -264,7 +264,7 @@ public final class g {
 
    private static final class r {
       final class_2960 V;
-      g.n h;
+      com.blacklistclient.g.n h;
       int r = -1;
 
       r(String var1) {

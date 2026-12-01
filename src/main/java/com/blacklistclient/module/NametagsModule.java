@@ -132,7 +132,7 @@ public class NametagsModule extends Module {
                         var8,
                         var9,
                         var10,
-                        (boolean)var11
+                        ((var11) != 0)
                      );
                      if (var23 != null) {
                         if (++var13 > 128) {

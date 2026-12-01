@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class q132a7ec48ededcae {
    @Inject(method = "method_7324(Lnet/minecraft/class_1297;)V", at = @At("HEAD"))
    private void B(class_1297 var1, CallbackInfo var2) {
-      WTapModule.w((class_1657)this, var1);
+      WTapModule.w((class_1657)(Object)this, var1);
    }
 
    @Inject(
@@ -23,12 +23,12 @@ public class q132a7ec48ededcae {
       allow = 1
    )
    private void z(class_1297 var1, CallbackInfo var2) {
-      WTapModule.x((class_1657)this, var1);
-      AimAssistModule.Z((class_1657)this, var1);
+      WTapModule.x((class_1657)(Object)this, var1);
+      AimAssistModule.Z((class_1657)(Object)this, var1);
    }
 
    @Inject(method = "method_7324(Lnet/minecraft/class_1297;)V", at = @At("RETURN"))
    private void f(class_1297 var1, CallbackInfo var2) {
-      WTapModule.K((class_1657)this, var1);
+      WTapModule.K((class_1657)(Object)this, var1);
    }
 }

@@ -301,7 +301,7 @@ public final class wi {
    }
 
    public static class_276 p(class_276 var0) {
-      return r ? w.k(D) : var0;
+      return r ? com.blacklistclient.w.k(D) : var0;
    }
 
    public static void h() {
@@ -396,7 +396,7 @@ public final class wi {
             y(var3x, var5x, var6x, var7x, var4, var0);
             var5.L(var3x, var5x, var6x, var7x);
          };
-         boolean var7 = w.o(D, var1, (boolean)var0, w::n, var6);
+         boolean var7 = w.o(D, var1, ((var0) != 0), w::n, var6);
          z = List.of();
          if (var7) {
             V = var1;

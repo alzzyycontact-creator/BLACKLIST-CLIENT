@@ -62,7 +62,7 @@ public class q91623a17f47a7190 {
    private void m(CallbackInfo var1) {
       ju var2 = ju.b();
       class_310 var3 = class_310.method_1551();
-      class_465 var4 = (class_465)this;
+      class_465 var4 = (class_465)(Object)this;
       if (tw.s().E(var4.method_17577())) {
          var3.method_1507(null);
          var1.cancel();
@@ -71,7 +71,7 @@ public class q91623a17f47a7190 {
          var1.cancel();
       } else {
          q7 var5 = q7.L();
-         if (var5.Y(((class_465)this).method_17577())) {
+         if (var5.Y(((class_465)(Object)this).method_17577())) {
             class_310.method_1551().method_1507(null);
             var1.cancel();
          } else if (var5.blocksClose()) {
@@ -89,7 +89,7 @@ public class q91623a17f47a7190 {
          return false;
       }
 
-      class_1703 var2 = ((class_465)this).method_17577();
+      class_1703 var2 = ((class_465)(Object)this).method_17577();
       if (!(var2 instanceof class_1716)) {
          return false;
       }
@@ -154,7 +154,7 @@ public class q91623a17f47a7190 {
             }
 
             if (var9 || this.l) {
-               class_1799 var10 = ((class_465)this).method_17577().method_34255();
+               class_1799 var10 = ((class_465)(Object)this).method_17577().method_34255();
                if (!var10.method_7960()) {
                   class_1799 var11 = this.T(var10);
                   var1.method_51427(var11, var2.field_7873, var2.field_7872);
@@ -165,9 +165,9 @@ public class q91623a17f47a7190 {
             }
          }
 
-         class_1799 var12 = tw.s().I(class_310.method_1551(), ((class_465)this).method_17577(), var2);
+         class_1799 var12 = tw.s().I(class_310.method_1551(), ((class_465)(Object)this).method_17577(), var2);
          if (var12 == null) {
-            var12 = ju.b().Y(class_310.method_1551(), ((class_465)this).method_17577(), var2);
+            var12 = ju.b().Y(class_310.method_1551(), ((class_465)(Object)this).method_17577(), var2);
          }
 
          if (var12 == null) {
@@ -222,7 +222,7 @@ public class q91623a17f47a7190 {
          int var4 = var3.n();
          class_1735 var5 = null;
 
-         for (class_1735 var7 : ((class_465)this).method_17577().field_7761) {
+         for (class_1735 var7 : ((class_465)(Object)this).method_17577().field_7761) {
             if (var7.field_7871 instanceof class_1661 && var7.method_34266() == var4) {
                var5 = var7;
                break;
@@ -234,7 +234,7 @@ public class q91623a17f47a7190 {
                && var1.comp_4798() - this.field_2776 < var5.field_7873 + 16
                && var1.comp_4799() - this.field_2800 >= var5.field_7872
                && var1.comp_4799() - this.field_2800 < var5.field_7872 + 16) {
-               class_1799 var8 = ((class_465)this).method_17577().method_34255();
+               class_1799 var8 = ((class_465)(Object)this).method_17577().method_34255();
                if (!var8.method_7960()) {
                   var3.u(this.T(var8));
                }
@@ -245,8 +245,8 @@ public class q91623a17f47a7190 {
 
    @Inject(method = "method_2383(Lnet/minecraft/class_1735;IILnet/minecraft/class_1713;)V", at = @At("HEAD"), cancellable = true)
    private void W(class_1735 var1, int var2, int var3, class_1713 var4, CallbackInfo var5) {
-      q7.L().t(((class_465)this).method_17577());
-      if (q7.L().blocksUserInteraction() || q7.L().Y(((class_465)this).method_17577())) {
+      q7.L().t(((class_465)(Object)this).method_17577());
+      if (q7.L().blocksUserInteraction() || q7.L().Y(((class_465)(Object)this).method_17577())) {
          var5.cancel();
       } else if (var1 != null && var1.field_7871 instanceof class_1661) {
          bk var6 = bk.W();
@@ -315,9 +315,9 @@ public class q91623a17f47a7190 {
    private void R(class_332 var1, int var2, int var3, CallbackInfo var4) {
       class_310 var5 = class_310.method_1551();
       if (var5.field_1724 != null && this.field_2787 != null) {
-         class_1799 var6 = tw.s().I(var5, ((class_465)this).method_17577(), this.field_2787);
+         class_1799 var6 = tw.s().I(var5, ((class_465)(Object)this).method_17577(), this.field_2787);
          if (var6 == null) {
-            var6 = ju.b().Y(var5, ((class_465)this).method_17577(), this.field_2787);
+            var6 = ju.b().Y(var5, ((class_465)(Object)this).method_17577(), this.field_2787);
          }
 
          if (var6 == null) {
@@ -345,7 +345,7 @@ public class q91623a17f47a7190 {
          }
 
          if (var6 != null) {
-            class_1703 var7 = ((class_465)this).method_17577();
+            class_1703 var7 = ((class_465)(Object)this).method_17577();
             if (!var6.method_7960() && (var7.method_34255().method_7960() || q7.L().hidesCursor(var7))) {
                this.w = true;
 

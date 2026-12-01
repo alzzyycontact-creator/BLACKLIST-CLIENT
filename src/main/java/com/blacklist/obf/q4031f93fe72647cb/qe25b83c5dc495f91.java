@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class qe25b83c5dc495f91 {
    @Inject(method = "method_6007()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_744;method_3129()V", shift = Shift.AFTER))
    private void C(CallbackInfo var1) {
-      class_746 var2 = (class_746)this;
+      class_746 var2 = (class_746)(Object)this;
       var2.field_3913.field_54155 = AutoSprintModule.f(var2, var2.field_3913.field_54155);
       var2.field_3913.field_54155 = AuraModule.j(var2, var2.field_3913.field_54155);
       var2.field_3913.field_54155 = TargetStrafeModule.P(var2, var2.field_3913.field_54155);
@@ -71,7 +71,7 @@ public class qe25b83c5dc495f91 {
 
    @Inject(method = "method_5773", at = @At("RETURN"))
    private void e(CallbackInfo var1) {
-      AuraModule.e((class_746)this, "tick-end");
+      AuraModule.e((class_746)(Object)this, "tick-end");
    }
 
    @Inject(method = "method_67270", at = @At("RETURN"), cancellable = true)

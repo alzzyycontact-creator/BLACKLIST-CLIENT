@@ -97,7 +97,7 @@ public abstract class q276f5e65dc7e8eeb {
          cz.Type_l var17 = var16.y(class_2338.method_49637(var2, var4, var6), (class_3414)var8.comp_349(), var10, var11);
          if (var17 != null) {
             var14.cancel();
-            ((class_638)this)
+            ((class_638)(Object)this)
                .method_8465(var1, var2, var4, var6, class_7923.field_41172.method_47983(var17.event()), var9, var17.volume(), var17.pitch(), var12);
          }
       }

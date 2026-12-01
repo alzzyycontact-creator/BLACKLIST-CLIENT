@@ -520,7 +520,7 @@ public final class sb extends s4 implements tc {
             } else {
                int var3 = com.blacklistclient.w.A(mc.field_1724);
                if (var3 == 0 && !this.Q.getValue()) {
-                  w.t var12 = com.blacklistclient.w.S(mc.field_1724, 0);
+                  com.blacklistclient.w.t var12 = com.blacklistclient.w.S(mc.field_1724, 0);
                   this.c(
                      var12.starsOnly()
                         ? "your rockets have firework stars, which hurt when boosting; use plain rockets"
@@ -725,14 +725,14 @@ public final class sb extends s4 implements tc {
       this.p = this.at = false;
       this.i = false;
       boolean var2 = false;
-      byte var1 = this.M;
+      byte var1 = (byte)((this.M) ? 1 : 0);
       int var10000 = Integer.signum(var1);
       if ((var10000 | -var10000) >>> 31 != 0) {
          if (mc.field_1687 == this.v && mc.field_1724 == this.l) {
             if (mc.field_1687.method_27983() != this.m) {
                this.C(false, "you changed dimension");
             } else {
-               int var9 = mc.field_1724.method_5805();
+               int var9 = ((mc.field_1724.method_5805()) ? 1 : 0);
                boolean var4 = false;
                byte var3 = (byte)var9;
                var9 = Integer.signum(var3);
@@ -783,7 +783,7 @@ public final class sb extends s4 implements tc {
 
                      if (this.isEnabled()) {
                         boolean var8 = false;
-                        byte var7 = this.M;
+                        byte var7 = (byte)((this.M) ? 1 : 0);
                         var9 = Integer.signum(var7);
                         if (((var9 | -var9) >>> 31 ^ 1) == 0) {
                            this.j$asvoid();
@@ -1000,7 +1000,7 @@ public final class sb extends s4 implements tc {
          if (this.aS != sb.Type_e.g || !this.K$asboolean()) {
             int var1 = this.aS != sb.Type_e.g ? 1 : 0;
             if (this.aj == null && this.aR - this.aL >= (var1 != 0 ? 10 : 20)) {
-               this.z((boolean)var1);
+               this.z(((var1) != 0));
             }
 
             double var2 = this.aj != null ? this.aj.field_1352 : this.ab;
@@ -1501,7 +1501,7 @@ public final class sb extends s4 implements tc {
 
    private void x() {
       this.au.z(3);
-      w.t var1 = com.blacklistclient.w.S(mc.field_1724, 3);
+      com.blacklistclient.w.t var1 = com.blacklistclient.w.S(mc.field_1724, 3);
       int var2 = var1.rocket() == null ? 3 : Math.max(1, var1.rocket().duration());
       this.au.q(() -> this.isRuntimeActive() && this.M && this.n$asboolean() && mc.field_1724 == this.l, 10.0, 3, () -> {
          this.V = this.aR;

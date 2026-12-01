@@ -73,7 +73,7 @@ public abstract class q26904520fce72369 implements jn.e, wa.k {
    @Inject(method = "method_7964", at = @At("HEAD"), cancellable = true)
    private void L(CallbackInfoReturnable<class_2561> var1) {
       cz var2 = cz.T$ascz();
-      class_1799 var3 = (class_1799)this;
+      class_1799 var3 = (class_1799)(Object)this;
       if (var2.X(var3)) {
          var1.setReturnValue(var2.Z(var3));
       }
@@ -82,14 +82,14 @@ public abstract class q26904520fce72369 implements jn.e, wa.k {
    @Inject(method = "method_7958", at = @At("HEAD"), cancellable = true)
    private void v(CallbackInfoReturnable<Boolean> var1) {
       cz var2 = cz.T$ascz();
-      if (var2.X((class_1799)this)) {
+      if (var2.X((class_1799)(Object)this)) {
          var1.setReturnValue(var2.p());
       }
    }
 
    @Inject(method = "method_7950", at = @At("HEAD"), cancellable = true)
    private void k(class_9635 var1, class_1657 var2, class_1836 var3, CallbackInfoReturnable<List<class_2561>> var4) {
-      class_1799 var5 = (class_1799)this;
+      class_1799 var5 = (class_1799)(Object)this;
       cz var6 = cz.T$ascz();
       if (var6.X(var5)) {
          ArrayList var7 = new ArrayList();
@@ -103,7 +103,7 @@ public abstract class q26904520fce72369 implements jn.e, wa.k {
 
    @Inject(method = "method_7950", at = @At("RETURN"), cancellable = true)
    private void n(class_9635 var1, class_1657 var2, class_1836 var3, CallbackInfoReturnable<List<class_2561>> var4) {
-      class_1799 var5 = (class_1799)this;
+      class_1799 var5 = (class_1799)(Object)this;
       cz var6 = cz.T$ascz();
       if (var6.J$asboolean() && !t0.V(var5) && !gb.j()) {
          long var7 = t0.u(var5) ? t0.k() : (!qh.I(var5.method_7909()) && !var5.method_57826(class_9334.field_49622) ? 0L : var6.L(var5));

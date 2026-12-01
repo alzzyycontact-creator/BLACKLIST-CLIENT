@@ -327,7 +327,7 @@ public final class HolesESPModule extends Module {
             this.U.remove(var1);
          }
 
-         return (boolean)var3x;
+         return ((var3x) != 0);
       });
       class_1923 var8 = mc.field_1724.method_31476();
       int var9 = this.i$asint();

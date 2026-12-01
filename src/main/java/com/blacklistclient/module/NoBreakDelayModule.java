@@ -28,7 +28,7 @@ public final class NoBreakDelayModule extends Module {
    @Override
    public void onTick() {
       class_636 var2 = mc.field_1761;
-      int var10000 = var2 instanceof q226fb0b431f37244;
+      int var10000 = ((var2 instanceof q226fb0b431f37244) ? 1 : 0);
       boolean var4 = false;
       byte var3 = (byte)var10000;
       var10000 = Integer.signum(var3);

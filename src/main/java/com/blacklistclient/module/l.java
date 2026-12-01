@@ -96,7 +96,7 @@ public final class l {
 
          if (this.o(var1, var2.legacy(), var2.tpsSync(), var2.randomize(), var2.blatant()) && var2.entityHit()) {
             int var8 = var2.ignoreWalls() && !var2.raycastWalls() ? 1 : 0;
-            if (!f.n(var1, var4, var2.yaw(), var2.pitch(), var2.range(), (boolean)var8)) {
+            if (!f.n(var1, var4, var2.yaw(), var2.pitch(), var2.range(), ((var8) != 0))) {
                if (!var5 && !this.q(var1)) {
                   this.H(var1);
                }

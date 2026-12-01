@@ -46,7 +46,7 @@ public class q37fc3886079b0d58 {
 
    @Inject(method = "method_3196", at = @At("RETURN"), cancellable = true)
    private void q(class_4184 var1, float var2, boolean var3, CallbackInfoReturnable<Float> var4) {
-      class_757 var5 = (class_757)this;
+      class_757 var5 = (class_757)(Object)this;
       if (!var5.method_35765()) {
          if (RemovalsModule.o("fov")) {
             var4.setReturnValue(CustomFOVModule.W(var3 ? ((Integer)class_310.method_1551().field_1690.method_41808().method_41753()).floatValue() : 70.0F));

@@ -138,7 +138,7 @@ public final class AutoElytraSwapModule extends Module {
          }
 
          this.y++;
-         int var10000 = w.o(this);
+         int var10000 = ((w.o(this)) ? 1 : 0);
          boolean var4 = false;
          byte var3 = (byte)var10000;
          var10000 = Integer.signum(var3);
@@ -148,7 +148,7 @@ public final class AutoElytraSwapModule extends Module {
                this.D();
             }
          } else {
-            byte var2 = this.h(var1);
+            byte var2 = (byte)((this.h(var1)) ? 1 : 0);
             this.E(var1);
             boolean var6 = false;
             byte var5 = var2;
@@ -178,7 +178,7 @@ public final class AutoElytraSwapModule extends Module {
       int var3 = this.B != null && w(var2.method_1020(this.B), this.m) ? 1 : 0;
       this.B = var2;
       this.m = var1.method_18798();
-      return (boolean)var3;
+      return ((var3) != 0);
    }
 
    private void E(class_746 var1) {
@@ -283,7 +283,7 @@ public final class AutoElytraSwapModule extends Module {
          if (this.v(var1) && P(var2)) {
             this.D = var3 != 0 ? var1 : -1;
             this.f();
-            q8.G("ElytraSwap", "Elytra equipped from inventory slot {}; chestplate kept there: {}", var1, Boolean.valueOf((boolean)var3));
+            q8.G("ElytraSwap", "Elytra equipped from inventory slot {}; chestplate kept there: {}", var1, Boolean.valueOf(((var3) != 0)));
          }
       }
    }

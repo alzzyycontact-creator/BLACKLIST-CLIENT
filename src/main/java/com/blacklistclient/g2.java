@@ -592,7 +592,7 @@ public final class g2 {
                var30 * var50,
                var32 * var50,
                ei.R(var18, var14 * var7),
-               gd.Shape.e
+               com.blacklistclient.gd.Shape.e
             );
          }
       }
@@ -661,14 +661,14 @@ public final class g2 {
             var20 * var22,
             var16 * var18 * var22,
             var13,
-            gd.Shape.e
+            com.blacklistclient.gd.Shape.e
          );
       }
    }
 
    private static void v(f1 var0, class_243 var1, double var2, int var4) {
       if (var4 >>> 24 > 0) {
-         var0.U(var1.field_1352, var1.field_1351, var1.field_1350, var2, 0.0, var4, gd.Shape.f, 0.0, 0.0, 0.0);
+         var0.U(var1.field_1352, var1.field_1351, var1.field_1350, var2, 0.0, var4, com.blacklistclient.gd.Shape.f, 0.0, 0.0, 0.0);
       }
    }
 

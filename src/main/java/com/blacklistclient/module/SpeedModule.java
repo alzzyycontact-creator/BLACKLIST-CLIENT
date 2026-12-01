@@ -114,7 +114,7 @@ public class SpeedModule extends Module {
                int var4 = mc.field_1724.field_6235 > 0 ? 1 : 0;
                if (this.g.getValue() && var4 != 0) {
                   boolean var15 = false;
-                  byte var14 = this.n;
+                  byte var14 = (byte)((this.n) ? 1 : 0);
                   int var10000 = Integer.signum(var14);
                   if ((var10000 | -var10000) >>> 31 == 0) {
                      this.H = 10;
@@ -123,7 +123,7 @@ public class SpeedModule extends Module {
 
                int var25;
                label120: {
-                  this.n = (boolean)var4;
+                  this.n = ((var4) != 0);
                   if (this.g.getValue()) {
                      var25 = this.H;
                      byte var17 = 1;
@@ -138,7 +138,7 @@ public class SpeedModule extends Module {
                   var25 = 0;
                }
 
-               this.R = (boolean)var25;
+               this.R = ((var25) != 0);
                boolean var21 = false;
                int var20 = this.H;
                if ((Integer.signum(var20) >>> 31 ^ 1) == 0) {

@@ -15,8 +15,8 @@ import net.minecraft.class_310;
 @Environment(EnvType.CLIENT)
 public final class q {
    private static final q T = new q();
-   private final List<q.y> d = new ArrayList<>();
-   private q.n M = q.n.q;
+   private final List<com.blacklistclient.q.y> d = new ArrayList<>();
+   private com.blacklistclient.q.n M = com.blacklistclient.q.n.q;
    private boolean X;
    private boolean I;
    private long O = Long.MIN_VALUE;
@@ -32,7 +32,7 @@ public final class q {
       return T;
    }
 
-   public void y(q.y var1) {
+   public void y(com.blacklistclient.q.y var1) {
       if (!this.d.contains(var1)) {
          this.d.add(var1);
       }
@@ -54,8 +54,8 @@ public final class q {
       }
    }
 
-   public q.n D() {
-      return this.X ? this.M : q.n.q;
+   public com.blacklistclient.q.n D() {
+      return this.X ? this.M : com.blacklistclient.q.n.q;
    }
 
    public boolean Z() {
@@ -70,11 +70,11 @@ public final class q {
       this.f = in.L(var1);
    }
 
-   public void C(q.n var1) {
-      if (var1 == null || var1 == q.n.q) {
+   public void C(com.blacklistclient.q.n var1) {
+      if (var1 == null || var1 == com.blacklistclient.q.n.q) {
          this.x();
       } else if (this.M != var1 || !this.X) {
-         q.n var2 = this.D();
+         com.blacklistclient.q.n var2 = this.D();
          this.M = var1;
          this.X = true;
          this.q();
@@ -92,7 +92,7 @@ public final class q {
          q8.G("Rig", "Active game released: {}", this.M.N);
       }
 
-      this.M = q.n.q;
+      this.M = com.blacklistclient.q.n.q;
    }
 
    public void e() {
@@ -106,7 +106,7 @@ public final class q {
    }
 
    private void G() {
-      for (q.y var2 : List.copyOf(this.d)) {
+      for (com.blacklistclient.q.y var2 : List.copyOf(this.d)) {
          var2.U(this.D());
       }
    }
@@ -123,28 +123,28 @@ public final class q {
       yb.b().N = false;
    }
 
-   private void l(q.n var1) {
-      ju.b().C(var1 == q.n.O);
-      tw.s().u(var1 == q.n.x);
-      f4.H.a(var1 == q.n.d);
-      f4.Y.a(var1 == q.n.e);
-      t3.c$ast3().C = (var1 == q.n.C);
-      ux.o$asux().n = (var1 == q.n.P);
-      j0.g().W = (var1 == q.n.W);
-      hs.B$ashs().p = (var1 == q.n.S);
-      fd.h().v = (var1 == q.n.g);
-      v.D().V = (var1 == q.n.j);
-      s1.j().e = (var1 == q.n.m);
-      yu.o$asyu().C = (var1 == q.n.X);
+   private void l(com.blacklistclient.q.n var1) {
+      ju.b().C(var1 == com.blacklistclient.q.n.O);
+      tw.s().u(var1 == com.blacklistclient.q.n.x);
+      f4.H.a(var1 == com.blacklistclient.q.n.d);
+      f4.Y.a(var1 == com.blacklistclient.q.n.e);
+      t3.c$ast3().C = (var1 == com.blacklistclient.q.n.C);
+      ux.o$asux().n = (var1 == com.blacklistclient.q.n.P);
+      j0.g().W = (var1 == com.blacklistclient.q.n.W);
+      hs.B$ashs().p = (var1 == com.blacklistclient.q.n.S);
+      fd.h().v = (var1 == com.blacklistclient.q.n.g);
+      v.D().V = (var1 == com.blacklistclient.q.n.j);
+      s1.j().e = (var1 == com.blacklistclient.q.n.m);
+      yu.o$asyu().C = (var1 == com.blacklistclient.q.n.X);
       yb var2 = yb.b();
-      var2.j = (var1 == q.n.y);
+      var2.j = (var1 == com.blacklistclient.q.n.y);
       if (!var2.j) {
          var2.N = false;
       }
    }
 
    private void q() {
-      this.l(this.X && !this.B ? this.M : q.n.q);
+      this.l(this.X && !this.B ? this.M : com.blacklistclient.q.n.q);
    }
 
    public static boolean K() {
@@ -227,7 +227,7 @@ public final class q {
       int var3 = this.Z() && j0.g().W ? 1 : 0;
       int var4 = this.Z() && tw.s().j() ? 1 : 0;
       q7 var5 = q7.u$asq7();
-      l4.K$asl4().P((boolean)var3);
+      l4.K$asl4().P(((var3) != 0));
       if (var3 != 0) {
          var5.tick(var1);
       } else if (var5.isSwapActive()) {
@@ -248,18 +248,18 @@ public final class q {
       q_.j$asq_().s(var1, ql.Y(), s1.j().e || var2.E(hu.Type_q.m));
    }
 
-   public String p(q.n var1) {
+   public String p(com.blacklistclient.q.n var1) {
       switch (var1) {
          case C:
             t3 var10 = t3.c$ast3();
-            this.C(q.n.C);
+            this.C(com.blacklistclient.q.n.C);
             var10.M();
             break;
          case P:
             ux var9 = ux.o$asux();
             if (!var9.n) {
                var9.z = ux.k.L;
-               this.C(q.n.P);
+               this.C(com.blacklistclient.q.n.P);
             } else if (var9.z == ux.k.L) {
                var9.z = ux.k.l;
             } else if (var9.z == ux.k.l) {
@@ -272,7 +272,7 @@ public final class q {
             ju var8 = ju.b();
             if (!var8.U()) {
                var8.k(1);
-               this.C(q.n.O);
+               this.C(com.blacklistclient.q.n.O);
             } else if (var8.K() == 1) {
                var8.k(2);
             } else {
@@ -280,17 +280,17 @@ public final class q {
             }
             break;
          case W:
-            this.C(q.n.W);
+            this.C(com.blacklistclient.q.n.W);
             l4.K$asl4().X$asvoid();
             break;
          case x:
-            this.C(q.n.x);
+            this.C(com.blacklistclient.q.n.x);
             break;
          case S:
             qc var7 = qc.i();
             if (!hs.B$ashs().p) {
                var7.p(0);
-               this.C(q.n.S);
+               this.C(com.blacklistclient.q.n.S);
             } else {
                var7.m();
                var7.clearQueue();
@@ -302,21 +302,21 @@ public final class q {
                var6.k(var6.M() == qr.z.a ? "lower" : "higher");
             } else {
                var6.k("higher");
-               this.C(q.n.g);
+               this.C(com.blacklistclient.q.n.g);
             }
             break;
          case j:
-            this.C(q.n.j);
+            this.C(com.blacklistclient.q.n.j);
             lk var5 = lk.k();
             var5.U("player".equals(var5.m()) ? "banker" : "player", qq.f());
             break;
          case m:
-            this.C(q.n.m);
+            this.C(com.blacklistclient.q.n.m);
             q_.j$asq_().B(ql.Y());
             break;
          case y:
             yb var4 = yb.b();
-            this.C(q.n.y);
+            this.C(com.blacklistclient.q.n.y);
             if (var4.N) {
                var4.N = false;
             } else {
@@ -329,13 +329,13 @@ public final class q {
                var3.q("win".equals(var3.B()) ? "lose" : "win");
             } else {
                var3.q("win");
-               this.C(q.n.X);
+               this.C(com.blacklistclient.q.n.X);
             }
             break;
          case d:
          case e:
-            int var2 = var1 == q.n.d ? 1 : 0;
-            this.C((boolean)var2, (var2 != 0 ? f4.H : f4.Y).l());
+            int var2 = var1 == com.blacklistclient.q.n.d ? 1 : 0;
+            this.C(((var2) != 0), (var2 != 0 ? f4.H : f4.Y).l());
       }
 
       return this.k(var1);
@@ -352,7 +352,7 @@ public final class q {
                return;
             }
 
-            this.C(var1 ? q.n.d : q.n.e);
+            this.C(var1 ? com.blacklistclient.q.n.d : com.blacklistclient.q.n.e);
             var3.x(var4);
             var3.a(true);
          } catch (NumberFormatException var5) {
@@ -360,7 +360,7 @@ public final class q {
       }
    }
 
-   public String k(q.n var1) {
+   public String k(com.blacklistclient.q.n var1) {
       return switch (var1) {
          case C -> t3.c$ast3().B();
          case P -> ux.o$asux().z.g;
@@ -418,7 +418,7 @@ public final class q {
       }
    }
 
-   public q.z T(q.n var1) {
+   public com.blacklistclient.q.z T(com.blacklistclient.q.n var1) {
       class_310 var2 = class_310.method_1551();
       if (var2 != null && var2.field_1724 != null) {
          class_1799 var3 = var2.field_1724.method_6047();
@@ -426,7 +426,7 @@ public final class q {
             class_1792 var4 = var3.method_7909();
             switch (var1) {
                case C:
-                  return new q.z(false, "Paper learns items from its assigned dispensers");
+                  return new com.blacklistclient.q.z(false, "Paper learns items from its assigned dispensers");
                case P:
                   ux var6 = ux.o$asux();
                   switch (var6.z) {
@@ -441,38 +441,38 @@ public final class q {
                   }
 
                   this.y$asvoid();
-                  return new q.z(true, "45/45/10: " + var6.z.g + " item set to " + var3.method_7964().getString());
+                  return new com.blacklistclient.q.z(true, "45/45/10: " + var6.z.g + " item set to " + var3.method_7964().getString());
                case O:
                default:
-                  return new q.z(false, "From Hand is unavailable for " + var1.N);
+                  return new com.blacklistclient.q.z(false, "From Hand is unavailable for " + var1.N);
                case W:
                case x:
-                  return new q.z(false, "Blackjack imports from its dispenser or hotbar maps");
+                  return new com.blacklistclient.q.z(false, "Blackjack imports from its dispenser or hotbar maps");
                case S:
                case j:
-                  return new q.z(false, var1.N + " imports from its dispenser maps");
+                  return new com.blacklistclient.q.z(false, var1.N + " imports from its dispenser maps");
                case g:
                case m:
-                  return new q.z(false, var1.N + " imports from its assigned dispenser");
+                  return new com.blacklistclient.q.z(false, var1.N + " imports from its assigned dispenser");
                case y:
                   yb var5 = yb.b();
                   if (var5.N) {
                      var5.P = var4;
                      this.y$asvoid();
-                     return new q.z(true, "Russian Roulette: trigger item set to " + var3.method_7964().getString());
+                     return new com.blacklistclient.q.z(true, "Russian Roulette: trigger item set to " + var3.method_7964().getString());
                   }
 
                   var5.Y = var4;
                   this.y$asvoid();
-                  return new q.z(true, "Russian Roulette: normal item set to " + var3.method_7964().getString() + " (arm first to set the trigger item)");
+                  return new com.blacklistclient.q.z(true, "Russian Roulette: normal item set to " + var3.method_7964().getString() + " (arm first to set the trigger item)");
                case X:
-                  return new q.z(false, "Arrow Game uses detected item frames and a held map");
+                  return new com.blacklistclient.q.z(false, "Arrow Game uses detected item frames and a held map");
             }
          } else {
-            return new q.z(false, "From Hand failed: main hand is empty");
+            return new com.blacklistclient.q.z(false, "From Hand failed: main hand is empty");
          }
       } else {
-         return new q.z(false, "From Hand failed: no player");
+         return new com.blacklistclient.q.z(false, "From Hand failed: no player");
       }
    }
 
@@ -504,7 +504,7 @@ public final class q {
    }
 
    public interface y {
-      void U(q.n var1);
+      void U(com.blacklistclient.q.n var1);
    }
 
    public static final class z {

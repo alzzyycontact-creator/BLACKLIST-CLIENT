@@ -492,7 +492,7 @@ public final class OrderDropperModule extends Module {
                      this.y("You fell below the start spot.");
                   } else {
                      if (this.e != OrderDropperModule.Type_p.A) {
-                        int var10000 = mc.field_1755 instanceof class_476;
+                        int var10000 = ((mc.field_1755 instanceof class_476) ? 1 : 0);
                         boolean var7 = false;
                         byte var6 = (byte)var10000;
                         var10000 = Integer.signum(var6);
@@ -1456,18 +1456,18 @@ public final class OrderDropperModule extends Module {
                int var6 = var4 && this.WT && var5 == 0 ? 1 : 0;
                if ((var5 == 0 || this.m) && (var6 == 0 || this.WQ)) {
                   if ((var5 != 0 || var6 != 0) && !this.E && this.b != null && !this.b.equals(this.mP)) {
-                     if (this.P(this.b, (boolean)var5)) {
-                        this.H((boolean)var5, 1);
+                     if (this.P(this.b, ((var5) != 0))) {
+                        this.H(((var5) != 0), 1);
                      }
 
                      this.mP = this.W4 = this.b;
                   }
                } else {
-                  this.k((boolean)var5);
+                  this.k(((var5) != 0));
                }
 
-               this.m = (boolean)var5;
-               this.WQ = (boolean)var6;
+               this.m = ((var5) != 0);
+               this.WQ = ((var6) != 0);
             }
          } else {
             this.b = null;
@@ -1501,7 +1501,7 @@ public final class OrderDropperModule extends Module {
          }
       }
 
-      this.We = (boolean)var2;
+      this.We = ((var2) != 0);
    }
 
    private void A(class_2338 var1) {

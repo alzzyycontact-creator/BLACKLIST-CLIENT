@@ -60,7 +60,7 @@ public final class AutoToolModule extends Module {
          this.n = mc.field_1724;
       }
 
-      int var10000 = this.i();
+      int var10000 = ((this.i()) ? 1 : 0);
       boolean var2 = false;
       byte var1 = (byte)var10000;
       var10000 = Integer.signum(var1);

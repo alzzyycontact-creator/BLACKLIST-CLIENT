@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class qe8456ab0964de789 {
    @Inject(method = "method_5871", at = @At("RETURN"), cancellable = true)
    private void m(CallbackInfoReturnable<Float> var1) {
-      float var2 = HitBoxesModule.U((class_1297)this);
+      float var2 = HitBoxesModule.U((class_1297)(Object)this);
       if (var2 > 0.0F) {
          var1.setReturnValue(var1.getReturnValueF() + var2);
       }

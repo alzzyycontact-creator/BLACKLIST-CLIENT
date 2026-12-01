@@ -639,7 +639,7 @@ public final class qr extends q7 {
                var4,
                var10.method_7947(),
                var11.method_7947(),
-               (boolean)var12,
+               ((var12) != 0),
                Math.min(var26.method_7676(var10), var10.method_7914()),
                Math.min(var7.method_7676(var10), var10.method_7914())
             );
@@ -648,7 +648,7 @@ public final class qr extends q7 {
                var4,
                var8.method_7947(),
                var9.method_7947(),
-               (boolean)var12,
+               ((var12) != 0),
                Math.min(var26.method_7676(var8), var8.method_7914()),
                Math.min(var7.method_7676(var8), var8.method_7914())
             );

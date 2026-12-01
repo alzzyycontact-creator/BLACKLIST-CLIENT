@@ -523,7 +523,7 @@ public class q7 {
             }
          }
 
-         return (boolean)var5;
+         return ((var5) != 0);
       } else {
          return false;
       }
@@ -608,10 +608,10 @@ public class q7 {
    }
 
    public boolean isSwapJuggling() {
-      return (boolean)(switch (this.Z) {
+      return (((switch (this.Z) {
          case W, w, g, o -> 1;
          default -> 0;
-      });
+      })) != 0);
    }
 
    public boolean isSwapFreezing() {
@@ -619,10 +619,10 @@ public class q7 {
          return true;
       }
 
-      return (boolean)(switch (this.Z) {
+      return (((switch (this.Z) {
          case w, g, o -> 1;
          default -> 0;
-      });
+      })) != 0);
    }
 
    public boolean isSwapFreezingPassThrough() {

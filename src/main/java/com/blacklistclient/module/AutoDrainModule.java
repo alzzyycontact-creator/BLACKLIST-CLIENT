@@ -360,7 +360,7 @@ public final class AutoDrainModule extends Module {
             this.S.remove(var3.getKey());
          }
 
-         return (boolean)var4;
+         return ((var4) != 0);
       });
       if (this.S.size() > 512) {
          this.S.clear();

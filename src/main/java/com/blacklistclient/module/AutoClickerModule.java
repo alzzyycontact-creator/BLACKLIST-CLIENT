@@ -136,7 +136,7 @@ public final class AutoClickerModule extends Module {
    @Override
    public void onTick() {
       if (this.Q()) {
-         int var10000 = cr.f();
+         int var10000 = ((cr.f()) ? 1 : 0);
          boolean var9 = false;
          byte var8 = (byte)var10000;
          var10000 = Integer.signum(var8);
@@ -147,7 +147,7 @@ public final class AutoClickerModule extends Module {
                this.s.B();
             }
 
-            int var17 = this.q(true);
+            int var17 = ((this.q(true)) ? 1 : 0);
             boolean var13 = false;
             byte var12 = (byte)var17;
             var17 = Integer.signum(var12);
@@ -158,7 +158,7 @@ public final class AutoClickerModule extends Module {
             int var3 = this.q(true) && this.u.E(var1) ? 1 : 0;
             if (var3 != 0) {
                boolean var11 = false;
-               byte var10 = this.a;
+               byte var10 = (byte)((this.a) ? 1 : 0);
                var17 = Integer.signum(var10);
                if (((var17 | -var17) >>> 31 ^ 1) == 0) {
                   this.b();
@@ -172,7 +172,7 @@ public final class AutoClickerModule extends Module {
                label50:
                if (var5 instanceof class_3966 var6) {
                   if (this.R.getValue()) {
-                     int var20 = cr.A();
+                     int var20 = ((cr.A()) ? 1 : 0);
                      boolean var15 = false;
                      byte var14 = (byte)var20;
                      var20 = Integer.signum(var14);
@@ -228,7 +228,7 @@ public final class AutoClickerModule extends Module {
       } else {
          this.Q(() -> {
             int var2x = this.q(false) && this.G.getValue() && !this.T.getValue() && mc.field_1765.method_17783() == class_240.field_1332 ? 1 : 0;
-            var1.accept(Boolean.valueOf((boolean)var2x));
+            var1.accept(Boolean.valueOf(((var2x) != 0)));
             if (var2x != 0) {
                this.U = "Mining";
             }

@@ -69,7 +69,7 @@ public final class ua {
       for (k.Type_l var6 : k.A()) {
          ls var7 = new ls(k.L(var6.s), () -> {
             int var2x = !k.B(var6) ? 1 : 0;
-            k.F(var6, (boolean)var2x);
+            k.F(var6, ((var2x) != 0));
             this.e.run();
             this.D.run();
             c_.b(var2x != 0 ? c_.d.d : c_.d.n);
@@ -243,7 +243,7 @@ public final class ua {
          this.D.run();
       }
 
-      return (boolean)var1;
+      return ((var1) != 0);
    }
 
    public boolean Q(int var1) {

@@ -41,7 +41,7 @@ public final class g4 {
    private final Vector3f V = new Vector3f();
 
    public g4(tt.r var1) {
-      l.i var2 = com.blacklistclient.l.l(var1);
+      com.blacklistclient.l.i var2 = com.blacklistclient.l.l(var1);
       this.g = var2.mesh();
       this.Y = var2.joints();
       this.O = (float[])this.g.vertices().clone();

@@ -177,7 +177,7 @@ public final class AutoPearlCatchModule extends Module {
          this.z.clear();
       } else {
          if (this.m != mc.field_1724 || this.M != mc.field_1687) {
-            int var10000 = this.S.E();
+            int var10000 = ((this.S.E()) ? 1 : 0);
             boolean var12 = false;
             byte var11 = (byte)var10000;
             var10000 = Integer.signum(var11);
@@ -205,14 +205,14 @@ public final class AutoPearlCatchModule extends Module {
          this.Z = this.r != null && !(var13.method_1025(this.r) > 16.0) ? var13.method_1020(this.r) : class_243.field_1353;
          this.r = var13;
          this.W();
-         byte var2 = this.S.L();
+         byte var2 = (byte)((this.S.L()) ? 1 : 0);
          cc.u var3 = this.S.a();
          if (var3 == cc.u.x) {
             boolean var8 = false;
             byte var7 = var2;
             int var15 = Integer.signum(var7);
             if (((var15 | -var15) >>> 31 ^ 1) == 0) {
-               int var16 = this.S.C();
+               int var16 = ((this.S.C()) ? 1 : 0);
                boolean var10 = false;
                byte var9 = (byte)var16;
                var16 = Integer.signum(var9);
@@ -234,7 +234,7 @@ public final class AutoPearlCatchModule extends Module {
                if (var3 == cc.u.E) {
                   var10001 = "The view did not reach the throw angle in time";
                } else {
-                  byte var18 = this.w$asboolean();
+                  byte var18 = (byte)((this.w$asboolean()) ? 1 : 0);
                   boolean var6 = false;
                   byte var5 = var18;
                   int var19 = Integer.signum(var5);
@@ -459,7 +459,7 @@ public final class AutoPearlCatchModule extends Module {
       try {
          var7 = this.L(class_1802.field_8634);
          if (var7) {
-            var3 = this.L(class_1802.field_49098);
+            var3 = (byte)((this.L(class_1802.field_49098)) ? 1 : 0);
          }
       } finally {
          this.h();

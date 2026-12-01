@@ -245,7 +245,7 @@ public final class gm {
                List var7 = q4.Z(var6.accessory());
                int var8 = !var7.isEmpty() && ij.G("Menu") ? 1 : 0;
                q4.L(
-                  var0, var4.method_23760().method_23761(), var6.accessory(), var6.radius(), (var6.top() >>> 24) / 255.0, (boolean)var8, 1.0, var3.age() / 20.0
+                  var0, var4.method_23760().method_23761(), var6.accessory(), var6.radius(), (var6.top() >>> 24) / 255.0, ((var8) != 0), 1.0, var3.age() / 20.0
                );
                if (var8 != 0) {
                   for (q4.y var10 : var7) {

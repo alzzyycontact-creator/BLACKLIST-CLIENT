@@ -114,7 +114,7 @@ public final class ck {
                String var36 = this.Z.next(this.X, this.r);
                if (var36 == null || var36.isBlank()) {
                   var35.x = 0.1;
-               } else if (!this.T.a(var35, this.z, var1, this.r, var31, (boolean)var30)) {
+               } else if (!this.T.a(var35, this.z, var1, this.r, var31, ((var30) != 0))) {
                   var35.x = 0.75 + this.r.nextDouble() * 0.5;
                } else {
                   var35.k = var36;
@@ -135,6 +135,6 @@ public final class ck {
          }
       }
 
-      return (boolean)var24;
+      return ((var24) != 0);
    }
 }

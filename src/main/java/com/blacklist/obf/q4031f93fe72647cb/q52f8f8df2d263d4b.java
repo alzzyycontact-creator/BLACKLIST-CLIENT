@@ -57,7 +57,7 @@ public abstract class q52f8f8df2d263d4b {
       if (!wp.Y()) {
          SmoothCameraModule var2 = SmoothCameraModule.L();
          if (var2 != null) {
-            class_4184 var3 = (class_4184)this;
+            class_4184 var3 = (class_4184)(Object)this;
             class_243 var4 = var2.h(var3, var3.method_71156());
             this.method_19327(var4.field_1352, var4.field_1351, var4.field_1350);
          }
@@ -85,9 +85,9 @@ public abstract class q52f8f8df2d263d4b {
 
    @Inject(method = "method_19321", at = @At("TAIL"))
    private void f(class_1937 var1, class_1297 var2, boolean var3, boolean var4, float var5, CallbackInfo var6) {
-      class_1297 var7 = ((class_4184)this).method_19331();
+      class_1297 var7 = ((class_4184)(Object)this).method_19331();
       if (wp.d()) {
-         class_243 var17 = wp.W(((class_4184)this).method_55437());
+         class_243 var17 = wp.W(((class_4184)(Object)this).method_55437());
          this.method_19325(wp.g(), wp.J());
          this.method_19327(var17.field_1352, var17.field_1351, var17.field_1350);
       } else if (wp.Y() && var7 != null) {
@@ -98,7 +98,7 @@ public abstract class q52f8f8df2d263d4b {
          class_243 var20 = var7.method_30950(var5).method_1031(0.0, var7.method_5751(), 0.0);
          SmoothCameraModule var21 = SmoothCameraModule.L();
          if (var21 != null) {
-            var20 = var21.h((class_4184)this, var20);
+            var20 = var21.h((class_4184)(Object)this, var20);
          }
 
          this.method_19327(var20.field_1352, var20.field_1351, var20.field_1350);
@@ -116,7 +116,7 @@ public abstract class q52f8f8df2d263d4b {
          float var8 = FreelookModule.O();
          float var9 = FreelookModule.G();
          float var10 = FreelookModule.f();
-         float var11 = ((class_4184)this).method_55437();
+         float var11 = ((class_4184)(Object)this).method_55437();
          class_243 var12 = var7.method_30950(var11);
          double var13 = var12.field_1351 + var7.method_5751();
          this.method_19325(var8, var9);
@@ -134,7 +134,7 @@ public abstract class q52f8f8df2d263d4b {
    private void q(CallbackInfo var1) {
       Feature3DUIModule var2 = Feature3DUIModule.f();
       if (var2 != null) {
-         class_4184 var3 = (class_4184)this;
+         class_4184 var3 = (class_4184)(Object)this;
          float var4 = var3.method_55437();
          Feature3DUIModule.Type_k var5 = var2.T(
             var3.method_71156(),

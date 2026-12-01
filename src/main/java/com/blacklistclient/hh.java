@@ -20,7 +20,7 @@ import net.minecraft.class_526;
 import net.minecraft.class_8015;
 
 public final class hh extends class_437 implements c2 {
-   private static final x.i e = new x.i();
+   private static final com.blacklistclient.x.i e = new com.blacklistclient.x.i();
    private static final yx.Type_f n = new yx.Type_f();
    private static final String u = "BlackList Client";
    private static final uw.Type_r Z = uw.Type_r.m;
@@ -39,7 +39,7 @@ public final class hh extends class_437 implements c2 {
    private boolean i;
    private boolean O;
    private boolean D;
-   private x.a x;
+   private com.blacklistclient.x.a x;
    private final ht v = new ht();
    private final u_ p = new u_(n.F());
    private final jc A = new jc(this);
@@ -135,13 +135,13 @@ public final class hh extends class_437 implements c2 {
 
    public void method_25394(class_332 var1, int var2, int var3, float var4) {
       this.b();
-      x.Type_v var5 = this.m.p(this.f, this.e());
+      com.blacklistclient.x.Type_v var5 = this.m.p(this.f, this.e());
       if (this.O().l && this.e()) {
          this.o(var1);
       }
 
       var1.method_71048();
-      x.q var6 = this.m.I(this.f, this.e());
+      com.blacklistclient.x.q var6 = this.m.I(this.f, this.e());
       if (var6.alpha() > 0.0) {
          this.a(var1, var6);
          var1.method_71048();
@@ -173,7 +173,7 @@ public final class hh extends class_437 implements c2 {
          var1.method_51448().popMatrix();
       }
 
-      x.h var20 = this.m.U(this.e());
+      com.blacklistclient.x.h var20 = this.m.U(this.e());
       if (!this.m.W() && var20.alpha() > 0.0) {
          this.Z(
             var1,
@@ -230,7 +230,7 @@ public final class hh extends class_437 implements c2 {
       }
    }
 
-   private void a(class_332 var1, x.q var2) {
+   private void a(class_332 var1, com.blacklistclient.x.q var2) {
       ue.c var3 = this.f.title();
       float var4 = this.f.brandScale() * 1.375F;
       float var5 = (float)(var3.y() + var3.height() / 2.0 - 4.6F * var4 + var2.lift());
@@ -278,7 +278,7 @@ public final class hh extends class_437 implements c2 {
 
    private void o(class_332 var1) {
       for (int var2 = 0; var2 < 12; var2++) {
-         x.d var3 = this.m.l(var2, this.f);
+         com.blacklistclient.x.d var3 = this.m.l(var2, this.f);
          if (!(var3.alpha() <= 0.0)) {
             var1.method_51448().pushMatrix();
 
@@ -320,7 +320,7 @@ public final class hh extends class_437 implements c2 {
       this.m.K(var1x -> s2.G(this.field_22787.method_22683(), var1x));
       long var1 = System.nanoTime();
       int var3 = this.field_22787.method_18506() == null && this.field_22787.method_1569() ? 1 : 0;
-      this.m.h(var1, (boolean)var3, this.e());
+      this.m.h(var1, ((var3) != 0), this.e());
       this.D$asvoid();
       if (!this.D && this.field_22787.method_18506() == null) {
          this.D = true;
@@ -338,7 +338,7 @@ public final class hh extends class_437 implements c2 {
 
          for (int var1 = 0; var1 < this.q.size(); var1++) {
             wn var2 = this.q.get(var1);
-            x.h var3 = this.m.N(var1);
+            com.blacklistclient.x.h var3 = this.m.N(var1);
             var2.d(var3);
             var2.field_22764 = (var3.alpha() > 0.0);
             var2.field_22763 = this.m.W();
@@ -347,18 +347,18 @@ public final class hh extends class_437 implements c2 {
          this.a();
          if (this.H != null) {
             int var4 = this.m.W() && UpdateRuntime.notice() ? 1 : 0;
-            this.H.field_22764 = this.H.field_22763 = (boolean)var4;
+            this.H.field_22764 = this.H.field_22763 = ((var4) != 0);
             this.Y.field_22764 = this.Y.field_22763 = (var4 != 0 && !this.d.compact());
             this.H.method_25355(class_2561.method_43470(this.d.compact() ? UpdateRuntime.noticeTitle() : UpdateRuntime.noticeAction()));
          }
 
          if (this.x != this.m.l()) {
-            x.a var5 = this.x;
+            com.blacklistclient.x.a var5 = this.x;
             this.x = this.m.l();
             this.method_56131();
             if (this.m.W()) {
                q8.G("Menu", "Launch reveal settled; native navigation active");
-            } else if (this.m.F() && var5 == x.a.C) {
+            } else if (this.m.F() && var5 == com.blacklistclient.x.a.C) {
                q8.G("Menu", "Entrance replay reached the welcome pose; waiting for entry");
             }
          }
@@ -368,8 +368,8 @@ public final class hh extends class_437 implements c2 {
    private void a() {
       if (this.r != null) {
          int var1 = !this.m.W() || yx.O(this.f).visible() && this.p.l() != 1.0 ? 0 : 1;
-         this.r.field_22764 = this.r.field_22763 = (boolean)var1;
-         this.r.d(x.h.REST);
+         this.r.field_22764 = this.r.field_22763 = ((var1) != 0);
+         this.r.d(com.blacklistclient.x.h.REST);
          this.r.method_25355(class_2561.method_43470("Switch account: " + this.field_22787.method_1548().method_1676()));
       }
    }

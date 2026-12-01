@@ -81,7 +81,7 @@ public final class gc {
          int var5 = var4.k && var4.U != td.r.y ? 1 : 0;
          class_2960 var6 = z();
          double var7 = var3.field_1755 instanceof hh var9 ? var9.b().Y() : 1.0;
-         d.Q(System.nanoTime(), (boolean)var5, (Double)var3.field_1690.method_45581().method_41753());
+         d.Q(System.nanoTime(), ((var5) != 0), (Double)var3.field_1690.method_45581().method_41753());
          var0.method_25294(0, 0, var1, var2, ei.W(-16777216, -16185079, var7));
          boolean var20 = MenuBackgroundModule.i(var0, var1, var2, var7);
          var0.method_71048();
@@ -97,7 +97,7 @@ public final class gc {
                var16 = var0.field_44659.method_70863().method_49701(var16);
             }
 
-            var0.field_59826.method_70919(new gc.y(var14, var1, var2, (boolean)var12, d.T(), var21, var0.field_44659.method_70863(), var16));
+            var0.field_59826.method_70919(new gc.y(var14, var1, var2, ((var12) != 0), d.T(), var21, var0.field_44659.method_70863(), var16));
          }
 
          if ((!var6.equals(j) || r) && var4.l) {

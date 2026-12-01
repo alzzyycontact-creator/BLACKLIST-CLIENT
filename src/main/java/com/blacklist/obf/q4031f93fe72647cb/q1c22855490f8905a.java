@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class q1c22855490f8905a {
    @Inject(method = "method_1507", at = @At("HEAD"))
    private void p(class_437 var1, CallbackInfo var2) {
-      class_437 var3 = ((class_310)this).field_1755;
+      class_437 var3 = ((class_310)(Object)this).field_1755;
       if (var3 != var1) {
          jr var4 = qx.P(var3);
          if (var4 != null) {
@@ -36,7 +36,7 @@ public abstract class q1c22855490f8905a {
    private void G(class_437 var1, CallbackInfo var2) {
       if (var1 instanceof tk var3 && WorldMenuModule.a(var3)) {
          var2.cancel();
-         class_310 var4 = (class_310)this;
+         class_310 var4 = (class_310)(Object)this;
          if (var4.field_1755 != null) {
             var4.method_1507(null);
          }

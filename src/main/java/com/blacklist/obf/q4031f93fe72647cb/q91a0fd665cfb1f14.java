@@ -56,7 +56,7 @@ public abstract class q91a0fd665cfb1f14 {
       } else {
          float[] var9 = new float[]{0.0F};
          bp.s var10 = new bp.s(this.Y);
-         class_342 var11 = (class_342)this;
+         class_342 var11 = (class_342)(Object)this;
          var1.method_44379(this.field_60435, var11.method_46427(), this.field_60435 + this.method_1859(), var11.method_46427() + var11.method_25364());
 
          try {

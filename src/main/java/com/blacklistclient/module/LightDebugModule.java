@@ -153,7 +153,7 @@ public final class LightDebugModule extends Module {
             int var9 = var10000;
             if (Integer.compare(var9, var10) >>> 31 == 0) {
                boolean var12 = false;
-               byte var11 = this.s;
+               byte var11 = (byte)((this.s) ? 1 : 0);
                var10000 = Integer.signum(var11);
                if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
                   this.F(var1);

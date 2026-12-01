@@ -413,7 +413,7 @@ public class StorageESPModule extends Module {
                         class_243 var43 = new class_243(
                            (var23.field_1323 + var23.field_1320) / 2.0, var23.field_1325 + 0.25, (var23.field_1321 + var23.field_1324) / 2.0
                         );
-                        eg.o var44 = eg.y(var43, var6, var7, var8, var9, var10, (boolean)var11);
+                        eg.o var44 = eg.y(var43, var6, var7, var8, var9, var10, ((var11) != 0));
                         if (var44 != null) {
                            int var26 = this.u(var18, var20);
                            double var27 = (var26 >>> 24) / 255.0;

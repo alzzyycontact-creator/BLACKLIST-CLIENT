@@ -674,7 +674,7 @@ public final class sz extends s4 implements tc, fk.h {
       this.b = class_243.field_1353;
       this.u6 = this.K7 = this.uy = false;
       boolean var8 = false;
-      byte var7 = this.um;
+      byte var7 = (byte)((this.um) ? 1 : 0);
       int var10000 = Integer.signum(var7);
       if ((var10000 | -var10000) >>> 31 != 0) {
          if (mc.field_1687 == this.m && mc.field_1724 == this.z) {
@@ -703,7 +703,7 @@ public final class sz extends s4 implements tc, fk.h {
                         this.m(var4 + ": swimming up");
                      } else if (!this.x(var1)) {
                         boolean var12 = false;
-                        byte var11 = this.u5;
+                        byte var11 = (byte)((this.u5) ? 1 : 0);
                         var10000 = Integer.signum(var11);
                         if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
                            this.T(var1);
@@ -735,7 +735,7 @@ public final class sz extends s4 implements tc, fk.h {
                            } else {
                               if (this.w()) {
                                  boolean var14 = false;
-                                 byte var13 = this.H;
+                                 byte var13 = (byte)((this.H) ? 1 : 0);
                                  var10000 = Integer.signum(var13);
                                  if ((var10000 | -var10000) >>> 31 == 0 && var1 - this.K9 > 360000L) {
                                     this.Q("six minutes on this spot");
@@ -2320,16 +2320,16 @@ public final class sz extends s4 implements tc, fk.h {
 
       for (class_1309 var10 : mc.field_1687
          .method_8390(class_1309.class, var3.method_5829().method_1014(10.0), var0 -> var0 instanceof class_1569 && var0.method_5805())) {
-         byte var11 = var10 instanceof class_1548;
+         byte var11 = (byte)((var10 instanceof class_1548) ? 1 : 0);
          int var12 = !(var10 instanceof class_1603) && !(var10 instanceof class_3745) ? 0 : 1;
          double var13 = var10.method_5739(var3);
-         if (this.u2.getValue() && ys.F((boolean)var11, (boolean)var12, var3.method_6032())) {
-            if (ys.y((boolean)var11, (boolean)var12, cr.M(var10), var7, var3.method_6032())
+         if (this.u2.getValue() && ys.F(((var11) != 0), ((var12) != 0), var3.method_6032())) {
+            if (ys.y(((var11) != 0), ((var12) != 0), cr.M(var10), var7, var3.method_6032())
                && var3.method_6057(var10)
                && (var6 == null || var13 < var6.method_5739(var3))) {
                var6 = var10;
             }
-         } else if (ys.t(var13, (boolean)var11, var3.method_6057(var10), var3.method_6032(), this.uV)) {
+         } else if (ys.t(var13, ((var11) != 0), var3.method_6057(var10), var3.method_6032(), this.uV)) {
             var4.add(var10);
             var5 |= var11;
          }
@@ -2698,7 +2698,7 @@ public final class sz extends s4 implements tc, fk.h {
             float[] var3 = t9.X(mc.field_1724.method_33571(), var1);
             class_2338 var4 = this.uP.y() != null ? this.uP.y() : (this.uN == sz.Type_z.o ? this.L : null);
             int var5 = var4 != null && bv.L(var4, this.c$asdouble()) != null ? 1 : 0;
-            float[] var6 = this.K.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], (boolean)var5);
+            float[] var6 = this.K.V(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var3[0], var3[1], ((var5) != 0));
             t9.O(this, t9.v.e, var6[0], var6[1], 1.0);
          }
       }

@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class q0ff35e5dbf5a2df5 {
    @Inject(method = "method_52814", at = @At("RETURN"), cancellable = true)
    private void d(CallbackInfoReturnable<class_8685> var1) {
-      UUID var2 = ((class_742)this).method_5667();
+      UUID var2 = ((class_742)(Object)this).method_5667();
       class_8685 var3 = he.a(var2, (class_8685)var1.getReturnValue());
       SkinChangerModule var4 = SkinChangerModule.m();
       if (var4 != null) {

@@ -146,7 +146,7 @@ public final class AutoGGModule extends Module {
       this.x.I(var2, var1x -> var1x instanceof class_1297 var2x && !var2x.method_31481() && var2x.method_73183() == var1.field_1687);
       l9.k var4 = this.K.S(var2, this.f.getValue());
       if (var4 != null) {
-         int var10000 = var4.command();
+         int var10000 = ((var4.command()) ? 1 : 0);
          boolean var8 = false;
          byte var7 = (byte)var10000;
          var10000 = Integer.signum(var7);
@@ -157,7 +157,7 @@ public final class AutoGGModule extends Module {
          }
 
          Object[] var10002 = new Object[2];
-         int var10005 = var4.command();
+         int var10005 = ((var4.command()) ? 1 : 0);
          boolean var6 = false;
          byte var5 = (byte)var10005;
          var10005 = Integer.signum(var5);

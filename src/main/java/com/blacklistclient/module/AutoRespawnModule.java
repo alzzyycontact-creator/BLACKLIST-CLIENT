@@ -45,7 +45,7 @@ public class AutoRespawnModule extends Module {
    public void onTick() {
       this.f();
       if (this.isInGame()) {
-         int var10000 = mc.field_1724.method_29504();
+         int var10000 = ((mc.field_1724.method_29504()) ? 1 : 0);
          boolean var2 = false;
          byte var1 = (byte)var10000;
          var10000 = Integer.signum(var1);

@@ -110,7 +110,7 @@ public final class wd implements AutoCloseable {
          q8.L(this.k, "Gradient capture skipped while another renderer owns the output attachments");
       }
 
-      return (boolean)var1;
+      return ((var1) != 0);
    }
 
    private boolean Z() {

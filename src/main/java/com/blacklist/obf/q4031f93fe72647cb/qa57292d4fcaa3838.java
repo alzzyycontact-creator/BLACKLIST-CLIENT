@@ -53,6 +53,6 @@ public class qa57292d4fcaa3838 {
 
    @Inject(method = "method_3136", at = @At("TAIL"))
    private void L(CallbackInfo var1) {
-      NoFallModule.r((class_746)this);
+      NoFallModule.r((class_746)(Object)this);
    }
 }

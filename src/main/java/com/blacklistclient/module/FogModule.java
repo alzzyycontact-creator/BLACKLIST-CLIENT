@@ -82,7 +82,7 @@ public final class FogModule extends Module {
       this.x = this.a;
       if (this.isInGame()) {
          double var1 = 1.0;
-         int var10000 = this.N.getValue();
+         int var10000 = ((this.N.getValue()) ? 1 : 0);
          boolean var9 = false;
          byte var8 = (byte)var10000;
          var10000 = Integer.signum(var8);

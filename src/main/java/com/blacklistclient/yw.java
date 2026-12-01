@@ -63,7 +63,7 @@ public final class yw {
                var0.field_3391.method_22703(var2);
             }
 
-            ed.r(var2, (boolean)var12, V(var8[var9 + 3], 0.0), V(var8[var9 + 4], 0.0), V(var8[var9 + 5], 0.0), var10);
+            ed.r(var2, ((var12) != 0), V(var8[var9 + 3], 0.0), V(var8[var9 + 4], 0.0), V(var8[var9 + 5], 0.0), var10);
             float[] var13 = h;
             var3.method_73483(var2, class_12249.method_75982(U), (var2x, var3x) -> L(var13, var2x, var3x, var4));
             c5.L("Rifle quads", var13.length / 8 / 4);

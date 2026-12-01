@@ -255,7 +255,7 @@ public final class te {
          }
       }
 
-      return new te.i(var15, (boolean)var9);
+      return new te.i(var15, ((var9) != 0));
    }
 
    private static float h(Matrix3x2fc var0, float var1, float var2) {
@@ -280,7 +280,7 @@ public final class te {
       }
 
       int var5 = FreeType.FT_Get_Char_Index(var0.face, var1) != 0 ? 1 : 0;
-      I.put(var2, Boolean.valueOf((boolean)var5));
+      I.put(var2, Boolean.valueOf(((var5) != 0)));
       return var5 != 0 ? 1 : 0;
    }
 

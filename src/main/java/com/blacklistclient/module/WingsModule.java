@@ -193,10 +193,10 @@ public final class WingsModule extends Module {
                      class_243 var27 = var22 == null ? var19 : mc.field_1773.method_19418().method_71156();
                      Matrix4f var28 = var22 == null
                         ? ho.o(var25, var30, var17, var20.N(), var7, -1)
-                        : new Matrix4f(var22.method_23761()).mul(ho.d(var25, var17, var20.N(), var7, -1, (boolean)var23));
+                        : new Matrix4f(var22.method_23761()).mul(ho.d(var25, var17, var20.N(), var7, -1, ((var23) != 0)));
                      Matrix4f var29 = var22 == null
                         ? ho.o(var25, var30, var17, var20.N(), var7, 1)
-                        : new Matrix4f(var22.method_23761()).mul(ho.d(var25, var17, var20.N(), var7, 1, (boolean)var23));
+                        : new Matrix4f(var22.method_23761()).mul(ho.d(var25, var17, var20.N(), var7, 1, ((var23) != 0)));
                      var3.add(new WingsModule.Type_o(ho.e(var27, var28, -1, var26, var12, var13, var7), ho.e(var27, var29, 1, var26, var12, var13, var7)));
                   }
                }
@@ -237,13 +237,13 @@ public final class WingsModule extends Module {
                this.k.method_23760().method_66521(var8);
                this.i.d(var7.angles);
                int var9 = var7.state instanceof class_10034 var10 && var10.field_53410 ? 1 : 0;
-               this.i.t(this.k, var2.N(i9.z(var7.color)), var7.size, (boolean)var9, var7.state.field_61820, var7.color);
+               this.i.t(this.k, var2.N(i9.z(var7.color)), var7.size, ((var9) != 0), var7.state.field_61820, var7.color);
                var5 = 1;
             }
          }
 
          c5.w("Wings Ender Dragon attachment and submission", var3);
-         return (boolean)var5;
+         return ((var5) != 0);
       } else {
          return false;
       }

@@ -95,12 +95,12 @@ public final class u5 {
          this.H = false;
          int var10 = var9 < 6.0F ? 1 : 0;
          this.h.c();
-         float var11 = this.h.v(var9, (boolean)var10);
+         float var11 = this.h.v(var9, ((var10) != 0));
          this.G = A(
-            var7, this.G, 12.0F * this.h.M(com.blacklistclient.module.lq.g.h, (boolean)var10) * var11, 3.0F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.h) * 0.08F
+            var7, this.G, 12.0F * this.h.M(com.blacklistclient.module.lq.g.h, ((var10) != 0)) * var11, 3.0F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.h) * 0.08F
          );
          this.m = A(
-            var8, this.m, 9.0F * this.h.M(com.blacklistclient.module.lq.g.u, (boolean)var10) * var11, 2.25F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.u) * 0.06F
+            var8, this.m, 9.0F * this.h.M(com.blacklistclient.module.lq.g.u, ((var10) != 0)) * var11, 2.25F, 0.32F, this.h.Y(com.blacklistclient.module.lq.g.u) * 0.06F
          );
          this.m = U(this.m + this.h.f(this.G), var8);
          com.blacklistclient.module.l4 var12 = this.t.E(new com.blacklistclient.module.l4(var1, var2), new com.blacklistclient.module.l4(var1 + this.G, var2 + this.m));

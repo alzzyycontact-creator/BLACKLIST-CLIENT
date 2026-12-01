@@ -231,7 +231,7 @@ final class qa {
             var3,
             var8.method_7947(),
             var9.method_7947(),
-            (boolean)var14,
+            ((var14) != 0),
             Math.min(var6.method_7676(var8), var8.method_7914()),
             Math.min(var7.method_7676(var8), var8.method_7914())
          );
@@ -240,7 +240,7 @@ final class qa {
             var3,
             var10.method_7947(),
             var11.method_7947(),
-            (boolean)var14,
+            ((var14) != 0),
             Math.min(var6.method_7676(var10), var10.method_7914()),
             Math.min(var7.method_7676(var10), var10.method_7914())
          );

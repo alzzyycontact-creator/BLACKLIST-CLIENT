@@ -74,7 +74,7 @@ public final class wv {
                @Override
                public void releaseUse() {
                   int var1x = var3.field_1724 != null && this.manualUse() ? 1 : 0;
-                  var3.field_1690.field_1904.method_23481((boolean)var1x);
+                  var3.field_1690.field_1904.method_23481(((var1x) != 0));
                   if (var3.field_1724 == var4 && var3.field_1761 != null && var4.method_6115() && var1x == 0) {
                      var3.field_1761.method_2897(var4);
                   }

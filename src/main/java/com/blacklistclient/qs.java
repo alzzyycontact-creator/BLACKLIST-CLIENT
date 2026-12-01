@@ -166,7 +166,7 @@ public final class qs {
       class_310 var0 = class_310.method_1551();
       int var1 = !W(WavingFoliageModule.y()) && !W(RealisticWaterModule.C()) && !W(SnowGroundModule.R()) ? 0 : 1;
       if (var0 != null && (var1 != 0 || w)) {
-         w = (boolean)var1;
+         w = ((var1) != 0);
          var0.execute(() -> {
             if (var0.field_1687 != null) {
                var0.field_1769.method_3279();

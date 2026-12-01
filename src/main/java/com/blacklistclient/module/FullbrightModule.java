@@ -23,7 +23,7 @@ public class FullbrightModule extends Module {
    public void onTick() {
       if (this.isInGame()) {
          String var1 = this.d.getValue();
-         int var10000 = var1.equals(this.s);
+         int var10000 = ((var1.equals(this.s)) ? 1 : 0);
          boolean var5 = false;
          byte var4 = (byte)var10000;
          var10000 = Integer.signum(var4);
@@ -33,14 +33,14 @@ public class FullbrightModule extends Module {
             this.s = var1;
          }
 
-         int var9 = "NightVision".equals(this.s);
+         int var9 = (("NightVision".equals(this.s)) ? 1 : 0);
          boolean var7 = false;
          byte var6 = (byte)var9;
          var9 = Integer.signum(var6);
          if (((var9 | -var9) >>> 31 ^ 1) == 0) {
             mc.field_1724.method_6092(new class_1293(class_1294.field_5925, 400, 0, false, false, false));
          } else {
-            int var11 = "Gamma".equals(this.s);
+            int var11 = (("Gamma".equals(this.s)) ? 1 : 0);
             boolean var3 = false;
             byte var2 = (byte)var11;
             var11 = Integer.signum(var2);

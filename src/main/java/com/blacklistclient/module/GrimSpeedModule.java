@@ -132,7 +132,7 @@ public final class GrimSpeedModule extends Module {
 
          this.C = "Recovering after correction";
       } else {
-         int var10000 = this.i();
+         int var10000 = ((this.i()) ? 1 : 0);
          boolean var8 = false;
          byte var7 = (byte)var10000;
          var10000 = Integer.signum(var7);

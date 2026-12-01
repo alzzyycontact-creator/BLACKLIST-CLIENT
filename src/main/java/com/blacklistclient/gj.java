@@ -277,7 +277,7 @@ public final class gj {
          }
       }
 
-      return new gj.Type_o(var18, var19, var16, (boolean)var20);
+      return new gj.Type_o(var18, var19, var16, ((var20) != 0));
    }
 
    double[] x(

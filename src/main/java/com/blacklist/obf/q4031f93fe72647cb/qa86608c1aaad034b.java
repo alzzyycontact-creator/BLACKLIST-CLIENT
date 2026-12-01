@@ -13,7 +13,7 @@ public class qa86608c1aaad034b {
    @Inject(method = "method_26216", at = @At("HEAD"), cancellable = true)
    private void Z(CallbackInfoReturnable<Boolean> var1) {
       if (XRayModule.m()) {
-         class_4971 var2 = (class_4971)this;
+         class_4971 var2 = (class_4971)(Object)this;
          if (!XRayModule.r(var2.method_26204())) {
             var1.setReturnValue(false);
          }
@@ -23,7 +23,7 @@ public class qa86608c1aaad034b {
    @Inject(method = "method_26225", at = @At("HEAD"), cancellable = true)
    private void R(CallbackInfoReturnable<Boolean> var1) {
       if (XRayModule.m()) {
-         class_4971 var2 = (class_4971)this;
+         class_4971 var2 = (class_4971)(Object)this;
          if (!XRayModule.r(var2.method_26204())) {
             var1.setReturnValue(false);
          }
@@ -33,7 +33,7 @@ public class qa86608c1aaad034b {
    @Inject(method = "method_26217", at = @At("HEAD"), cancellable = true)
    private void A(CallbackInfoReturnable<class_2464> var1) {
       if (XRayModule.m()) {
-         class_4971 var2 = (class_4971)this;
+         class_4971 var2 = (class_4971)(Object)this;
          if (!XRayModule.r(var2.method_26204())) {
             var1.setReturnValue(class_2464.field_11455);
          }

@@ -669,7 +669,7 @@ public final class s0 extends s4 implements tc, fk.h {
       }
 
       String var2 = this.mV.D() + ": " + this.mV.r() + " x " + this.mV.C() + " x " + this.mV.X() + ", " + this.mV.I() + " blocks";
-      n.Type_v var3 = this.D$asn_v();
+      com.blacklistclient.n.Type_v var3 = this.D$asn_v();
       if (var3 == null) {
          return var2 + ". Set the origin to place it.";
       }
@@ -823,7 +823,7 @@ public final class s0 extends s4 implements tc, fk.h {
    }
 
    private String C$asString() {
-      n.Type_v var1 = this.D$asn_v();
+      com.blacklistclient.n.Type_v var1 = this.D$asn_v();
       return var1 == null ? "Not set." : "Origin at " + var1.origin() + this.e$asString();
    }
 
@@ -1290,7 +1290,7 @@ public final class s0 extends s4 implements tc, fk.h {
          } else {
             if (this.gl) {
                this.gl = false;
-               n.Type_v var2 = this.D$asn_v();
+               com.blacklistclient.n.Type_v var2 = this.D$asn_v();
                this.l = this.mV != null && var2 != null ? new s0.Type_j(this.mV, var2) : null;
                if (this.l != null) {
                   q8.v(
@@ -1333,7 +1333,7 @@ public final class s0 extends s4 implements tc, fk.h {
       }
    }
 
-   private n.Type_v D$asn_v() {
+   private com.blacklistclient.n.Type_v D$asn_v() {
       int[] var1 = fx.C(this.mJ.getValue());
       if (var1 == null) {
          return null;
@@ -1345,12 +1345,12 @@ public final class s0 extends s4 implements tc, fk.h {
       } catch (NumberFormatException var6) {
          var2 = 0;
       }
-      n.Type_k var3 = switch ((String)this.Ls.getValue()) {
-         case "X" -> n.Type_k.I;
-         case "Z" -> n.Type_k.J;
-         default -> n.Type_k.M;
+      com.blacklistclient.n.Type_k var3 = switch ((String)this.Ls.getValue()) {
+         case "X" -> com.blacklistclient.n.Type_k.I;
+         case "Z" -> com.blacklistclient.n.Type_k.J;
+         default -> com.blacklistclient.n.Type_k.M;
       };
-      return new n.Type_v(var1[0], var1[1], var1[2], var2, var3);
+      return new com.blacklistclient.n.Type_v(var1[0], var1[1], var1[2], var2, var3);
    }
 
    private void w(s0.Type_j var1, int var2) {
@@ -2104,7 +2104,7 @@ public final class s0 extends s4 implements tc, fk.h {
                                     (var2x, var3x, var4x, var5) -> this.X(var1, var2x) != null,
                                     (var2x, var3x, var4x, var5) -> this.I(var1, var2x, var3x, var4x, var5),
                                     this.LM == s0.Type_a.r ? 120 : 24,
-                                    (boolean)var11,
+                                    ((var11) != 0),
                                     this.qe.t(),
                                     this.LQ,
                                     this.qB.getValue() && this.LM != s0.Type_a.r
@@ -3218,7 +3218,7 @@ public final class s0 extends s4 implements tc, fk.h {
          this.k = mc.field_1724.field_6012;
          this.L0 = var5;
          this.Lk = var2.walkingFor();
-         g8.l var6 = new g8.l(
+         com.blacklistclient.g8.l var6 = new com.blacklistclient.g8.l(
             Math.min(var1.S, var3.method_10263()) - 10,
             Math.min(var1.X, var3.method_10264()) - 6,
             Math.min(var1.N, var3.method_10260()) - 10,
@@ -3226,14 +3226,14 @@ public final class s0 extends s4 implements tc, fk.h {
             Math.max(var1.D, var3.method_10264()) + 6,
             Math.max(var1.M, var3.method_10260()) + 10
          );
-         g8.t var7 = com.blacklistclient.g8.O(
+         com.blacklistclient.g8.t var7 = com.blacklistclient.g8.O(
             new cm(var0 -> -1, false),
             var3.method_10263(),
             var3.method_10264(),
             var3.method_10260(),
-            g8.i.S(var2.stands(), var4.x(), var4.y() - 1, var4.z(), this.c$asdouble()),
+            com.blacklistclient.g8.i.S(var2.stands(), var4.x(), var4.y() - 1, var4.z(), this.c$asdouble()),
             var6,
-            g8.b.walking(16000)
+            com.blacklistclient.g8.b.walking(16000)
          );
          if (!var7.found() || var7.steps().isEmpty()) {
             this.L1.i();
@@ -3263,14 +3263,14 @@ public final class s0 extends s4 implements tc, fk.h {
          }
 
          if (this.w$asboolean() && this.gN.cells().isEmpty() && this.gI != null && var7.steps().stream().anyMatch(var1x -> var1x.y() < this.gN.outY() - 1)) {
-            g8.t var8 = com.blacklistclient.g8.O(
+            com.blacklistclient.g8.t var8 = com.blacklistclient.g8.O(
                new cm(var0 -> -1, false),
                this.gI.x(),
                this.gI.ground(),
                this.gI.z(),
-               g8.i.S(var2.stands(), var4.x(), var4.y() - 1, var4.z(), this.c$asdouble()),
+               com.blacklistclient.g8.i.S(var2.stands(), var4.x(), var4.y() - 1, var4.z(), this.c$asdouble()),
                var6,
-               g8.b.walking(16000)
+               com.blacklistclient.g8.b.walking(16000)
             );
             if (var8.found()) {
                this.L1.i();
@@ -3290,7 +3290,7 @@ public final class s0 extends s4 implements tc, fk.h {
             mc.field_1724.method_31548().method_61496(var9);
          }
 
-         g8.p var10 = var7.steps().getLast();
+         com.blacklistclient.g8.p var10 = var7.steps().getLast();
          this.kQ = new class_2338(var10.x(), var10.y(), var10.z());
          q8.v(this.getName(), "Route of {} steps to {} for {}", var7.steps().size(), this.kQ.method_23854(), var5.method_23854());
       }
@@ -3302,7 +3302,7 @@ public final class s0 extends s4 implements tc, fk.h {
       e3.Type_l var1 = this.L1.d(this.c$asdouble(), var0 -> -1, this.kw.getValue());
       this.kv = this.L1.g();
       this.kx = !(!this.L1.t() && !this.z());
-      this.Lh = !(!this.L1.V() && (!this.U.getValue() || !this.K$asboolean() || this.L1.M().isEmpty() || this.L1.M().getFirst().move() != g8.c.S));
+      this.Lh = !(!this.L1.V() && (!this.U.getValue() || !this.K$asboolean() || this.L1.M().isEmpty() || this.L1.M().getFirst().move() != com.blacklistclient.g8.c.S));
       this.kZ = (this.L1.C() && !this.Lh);
       this.m("Walking to " + (this.L0 == null ? "the next block" : this.L0.method_23854()));
       if (var1 == e3.Type_l.L) {
@@ -4205,7 +4205,7 @@ public final class s0 extends s4 implements tc, fk.h {
          return false;
       }
 
-      g8.l var7 = new g8.l(
+      com.blacklistclient.g8.l var7 = new com.blacklistclient.g8.l(
          Math.min(var1.S, var3.method_10263()) - 10,
          Math.min(var1.X, var3.method_10264()) - 6,
          Math.min(var1.N, var3.method_10260()) - 10,
@@ -4218,9 +4218,9 @@ public final class s0 extends s4 implements tc, fk.h {
             var3.method_10263(),
             var3.method_10264(),
             var3.method_10260(),
-            g8.i.S(var6, var4.x(), var4.y() - 1, var4.z(), this.c$asdouble()),
+            com.blacklistclient.g8.i.S(var6, var4.x(), var4.y() - 1, var4.z(), this.c$asdouble()),
             var7,
-            g8.b.walking(16000)
+            com.blacklistclient.g8.b.walking(16000)
          )
          .found();
    }
@@ -4422,7 +4422,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
    private boolean i(s0.Type_j var1, Set<Long> var2, class_2338 var3) {
       class_2338 var4 = this.H$asclass_2338();
-      g8.l var5 = new g8.l(
+      com.blacklistclient.g8.l var5 = new com.blacklistclient.g8.l(
          Math.min(var1.S, var4.method_10263()) - 10,
          Math.min(var1.X, var4.method_10264()) - 6,
          Math.min(var1.N, var4.method_10260()) - 10,
@@ -4430,19 +4430,19 @@ public final class s0 extends s4 implements tc, fk.h {
          Math.max(var1.D, var4.method_10264()) + 6,
          Math.max(var1.M, var4.method_10260()) + 10
       );
-      g8.t var6 = com.blacklistclient.g8.O(
+      com.blacklistclient.g8.t var6 = com.blacklistclient.g8.O(
          new cm(var0 -> -1, false),
          var4.method_10263(),
          var4.method_10264(),
          var4.method_10260(),
-         g8.i.S(var2, var3.method_10263(), var3.method_10264() - 1, var3.method_10260(), this.c$asdouble()),
+         com.blacklistclient.g8.i.S(var2, var3.method_10263(), var3.method_10264() - 1, var3.method_10260(), this.c$asdouble()),
          var5,
-         g8.b.walking(16000)
+         com.blacklistclient.g8.b.walking(16000)
       );
       if (var6.found() && !var6.steps().isEmpty()) {
          this.L1.X(var6.steps());
          this.L0 = var3;
-         g8.p var7 = var6.steps().getLast();
+         com.blacklistclient.g8.p var7 = var6.steps().getLast();
          this.kQ = new class_2338(var7.x(), var7.y(), var7.z());
          return true;
       } else {
@@ -4816,7 +4816,7 @@ public final class s0 extends s4 implements tc, fk.h {
          this.m("Building a pillar of " + this.mu.height());
       } else {
          if (!this.L1.G()) {
-            g8.l var4 = new g8.l(
+            com.blacklistclient.g8.l var4 = new com.blacklistclient.g8.l(
                Math.min(var1.S, var2.method_10263()) - 10,
                Math.min(var1.X, var2.method_10264()) - 6,
                Math.min(var1.N, var2.method_10260()) - 10,
@@ -4824,12 +4824,12 @@ public final class s0 extends s4 implements tc, fk.h {
                Math.max(var1.D, var2.method_10264()) + 6,
                Math.max(var1.M, var2.method_10260()) + 10
             );
-            g8.t var5 = com.blacklistclient.g8.O(
+            com.blacklistclient.g8.t var5 = com.blacklistclient.g8.O(
                new cm(var0 -> -1, false),
                var2.method_10263(),
                var2.method_10264(),
                var2.method_10260(),
-               g8.i.S(
+               com.blacklistclient.g8.i.S(
                   Set.of(com.blacklistclient.g8.M(var3.method_10263(), var3.method_10264(), var3.method_10260())),
                   var3.method_10263(),
                   var3.method_10264(),
@@ -4837,7 +4837,7 @@ public final class s0 extends s4 implements tc, fk.h {
                   0.0
                ),
                var4,
-               g8.b.walking(16000)
+               com.blacklistclient.g8.b.walking(16000)
             );
             if (!var5.found() || var5.steps().isEmpty()) {
                this.u("no way to walk to it");
@@ -5084,7 +5084,7 @@ public final class s0 extends s4 implements tc, fk.h {
          this.N(this.I$asString());
       }
 
-      this.qz = (boolean)var1;
+      this.qz = ((var1) != 0);
    }
 
    private boolean P$asboolean(s0.Type_j var1) {
@@ -5223,7 +5223,7 @@ public final class s0 extends s4 implements tc, fk.h {
                   return;
                }
 
-               g8.l var5 = new g8.l(
+               com.blacklistclient.g8.l var5 = new com.blacklistclient.g8.l(
                   Math.min(var2.method_10263(), var3.method_10263()) - 12,
                   Math.min(var2.method_10264(), var3.method_10264()) - 6,
                   Math.min(var2.method_10260(), var3.method_10260()) - 12,
@@ -5231,14 +5231,14 @@ public final class s0 extends s4 implements tc, fk.h {
                   Math.max(var2.method_10264(), var3.method_10264()) + 6,
                   Math.max(var2.method_10260(), var3.method_10260()) + 12
                );
-               g8.t var6 = com.blacklistclient.g8.O(
+               com.blacklistclient.g8.t var6 = com.blacklistclient.g8.O(
                   new cm(var0 -> -1, false),
                   var3.method_10263(),
                   var3.method_10264(),
                   var3.method_10260(),
-                  g8.i.S(var4, var2.method_10263(), var2.method_10264(), var2.method_10260(), this.c$asdouble()),
+                  com.blacklistclient.g8.i.S(var4, var2.method_10263(), var2.method_10264(), var2.method_10260(), this.c$asdouble()),
                   var5,
-                  g8.b.walking(32000)
+                  com.blacklistclient.g8.b.walking(32000)
                );
                if (!var6.found()) {
                   this.p("no way to walk to it");
@@ -5253,7 +5253,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
                this.L1.X(var6.steps());
                this.L0 = var2;
-               g8.p var7 = var6.steps().getLast();
+               com.blacklistclient.g8.p var7 = var6.steps().getLast();
                this.kQ = new class_2338(var7.x(), var7.y(), var7.z());
             }
 
@@ -6223,7 +6223,7 @@ public final class s0 extends s4 implements tc, fk.h {
       if (this.mL.x() && this.mM < 4) {
          this.mM = mc.field_1724.method_24828() && mc.field_1724.method_18798().method_37268() < 1.0E-4 ? this.mM + 1 : 0;
          this.m("Stopping to buy " + R$asString(this.m7));
-      } else if (this.mL.x() && this.mL.Z() == gi.Type_a.D) {
+      } else if (this.mL.x() && this.mL.Z() == com.blacklistclient.gi.Type_a.D) {
          this.m("Buying " + R$asString(this.m7) + " from /ah");
       } else {
          this.f = this.f + this.mL.G();
@@ -6639,7 +6639,7 @@ public final class s0 extends s4 implements tc, fk.h {
          if (!this.J$asboolean()) {
             if (!this.s$asboolean()) {
                int var3 = Math.hypot(class_3532.method_15393(var1 - mc.field_1724.method_36454()), var2 - mc.field_1724.method_36455()) < 1.6F ? 1 : 0;
-               float[] var4 = this.go.I(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var1, var2, (boolean)var3, true);
+               float[] var4 = this.go.I(mc.field_1724.method_36454(), mc.field_1724.method_36455(), var1, var2, ((var3) != 0), true);
                t9.O(this, t9.v.e, var4[0], var4[1], 1.0);
             }
          }
@@ -6796,7 +6796,7 @@ public final class s0 extends s4 implements tc, fk.h {
                   class_12180.method_75541(
                      new class_238(var1.S, var1.X, var1.N, var1.E + 1, var1.D + 1, var1.M + 1), class_12179.method_75536(ei.D(var2, 0.8), 1.5F)
                   );
-                  n.Type_v var3 = var1.A;
+                  com.blacklistclient.n.Type_v var3 = var1.A;
                   class_12180.method_75541(
                         new class_238(var3.originX(), var3.originY(), var3.originZ(), var3.originX() + 1, var3.originY() + 1, var3.originZ() + 1)
                            .method_1014(0.04),
@@ -6839,7 +6839,7 @@ public final class s0 extends s4 implements tc, fk.h {
                      if (this.L1.G()) {
                         class_243 var15 = mc.field_1724.method_73189().method_1031(0.0, 0.05, 0.0);
 
-                        for (g8.p var17 : this.L1.M()) {
+                        for (com.blacklistclient.g8.p var17 : this.L1.M()) {
                            class_243 var18 = new class_243(var17.x() + 0.5, var17.y() + 0.05, var17.z() + 0.5);
                            class_12180.method_75546(var15, var18, ei.D(var2, 0.85), 2.0F).method_75533();
                            var15 = var18;
@@ -6962,7 +6962,7 @@ public final class s0 extends s4 implements tc, fk.h {
 
    static final class Type_j {
       final n Z;
-      final n.Type_v A;
+      final com.blacklistclient.n.Type_v A;
       final int n;
       final long[] G;
       final int[] K;
@@ -6989,7 +6989,7 @@ public final class s0 extends s4 implements tc, fk.h {
       private Map<Long, Integer> f;
       private Map<Long, Integer> z;
 
-      Type_j(n var1, n.Type_v var2) {
+      Type_j(n var1, com.blacklistclient.n.Type_v var2) {
          this.Z = var1;
          this.A = var2;
          this.n = var1.I();

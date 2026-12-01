@@ -261,7 +261,7 @@ public final class f4 {
 
       System.arraycopy(var2, 0, this.a, 0, 5);
       this.z = var3;
-      return (boolean)var12;
+      return ((var12) != 0);
    }
 
    public void B(class_310 var1, class_1716 var2, class_2338 var3) {
@@ -309,7 +309,7 @@ public final class f4 {
                this.I = "Detected " + (this.M ? "9 horse armor slots" : "4 armor pieces and their slots");
                yq.E(this.F(), this.I);
             } catch (IllegalArgumentException var14) {
-               byte var17 = this.P();
+               byte var17 = (byte)((this.P()) ? 1 : 0);
 
                for (class_1799 var12 : var5) {
                   if (!var12.method_7960() && (var12.method_7947() != 1 || this.b(var12) < 1)) {

@@ -131,7 +131,7 @@ final class jm {
 
       if (!var4) {
          int var16 = Math.sin(var1.time() * 0.8) > 0.995 ? 1 : 0;
-         x(var0, 0.045, 0.07, var5 * 0.96, 0.018, -1, (boolean)var16);
+         x(var0, 0.045, 0.07, var5 * 0.96, 0.018, -1, ((var16) != 0));
          var0.c(0.0, 0.015, var5 * 0.98, 0.014, var1.reaction() > 0.0 ? 0.022 : 0.01, 0.008, -14408136);
 
          for (byte var17 = -1; var17 <= 1; var17 += 2) {

@@ -15,16 +15,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class qb401708bfac9664a {
    @Inject(method = "method_41928", at = @At("HEAD"))
    private void f(class_2338 var1, class_2680 var2, int var3, CallbackInfo var4) {
-      zu.a((class_638)this, var1, var2);
+      zu.a((class_638)(Object)this, var1, var2);
    }
 
    @Inject(method = "method_41928", at = @At("HEAD"))
    private void X(class_2338 var1, class_2680 var2, int var3, CallbackInfo var4) {
-      PrimeChunkFinderModule.G((class_638)this, var1, var2);
+      PrimeChunkFinderModule.G((class_638)(Object)this, var1, var2);
    }
 
    @Inject(method = "method_41928", at = @At("TAIL"))
    private void m(class_2338 var1, class_2680 var2, int var3, CallbackInfo var4) {
-      HolesESPModule.e((class_638)this, var1);
+      HolesESPModule.e((class_638)(Object)this, var1);
    }
 }

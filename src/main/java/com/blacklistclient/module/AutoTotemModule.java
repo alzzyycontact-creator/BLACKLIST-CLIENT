@@ -165,12 +165,12 @@ public final class AutoTotemModule extends Module {
       }
 
       if (this.isInGame() && mc.field_1761 != null) {
-         int var10000 = mc.field_1724.method_5805();
+         int var10000 = ((mc.field_1724.method_5805()) ? 1 : 0);
          boolean var7 = false;
          byte var6 = (byte)var10000;
          var10000 = Integer.signum(var6);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && !mc.field_1724.method_7325() && !wp.d() && mc.field_1724.field_7512 == mc.field_1724.field_7498) {
-            int var16 = mc.field_1724.field_7498.method_34255().method_7960();
+            int var16 = ((mc.field_1724.field_7498.method_34255().method_7960()) ? 1 : 0);
             boolean var9 = false;
             byte var8 = (byte)var16;
             var16 = Integer.signum(var8);
@@ -212,7 +212,7 @@ public final class AutoTotemModule extends Module {
                }
 
                if (var3) {
-                  int var18 = this.d.G("Legit");
+                  int var18 = ((this.d.G("Legit")) ? 1 : 0);
                   boolean var11 = false;
                   byte var10 = (byte)var18;
                   var18 = Integer.signum(var10);
@@ -222,7 +222,7 @@ public final class AutoTotemModule extends Module {
                }
 
                if (var3) {
-                  int var20 = this.N.E();
+                  int var20 = ((this.N.E()) ? 1 : 0);
                   boolean var13 = false;
                   byte var12 = (byte)var20;
                   var20 = Integer.signum(var12);

@@ -704,7 +704,7 @@ public final class AutoSellModule extends Module {
          var1,
          var0.method_57826(class_9334.field_49631),
          var0.method_7942() || var4 != null && !var4.method_57543(),
-         (boolean)var5
+         ((var5) != 0)
       );
    }
 

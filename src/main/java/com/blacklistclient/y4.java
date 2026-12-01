@@ -144,7 +144,7 @@ public final class y4 {
 
    private static y4.l r(HUDModule var0) {
       int var1 = var0 != null && !var0.j.getValue() ? 0 : 1;
-      return new y4.l("Inventory", "panels-top-left", 207, H((boolean)var1) + 65 + 5, List.of());
+      return new y4.l("Inventory", "panels-top-left", 207, H(((var1) != 0)) + 65 + 5, List.of());
    }
 
    private static y4.l Q(String var0, String var1, List<y4.z> var2, int var3) {
@@ -158,10 +158,10 @@ public final class y4 {
    }
 
    public static boolean p(String var0, y4.l var1) {
-      return (boolean)(switch (var0) {
+      return (((switch (var0) {
          case "cooldowns" -> var1 != null && !var1.rows().isEmpty() ? 1 : 0;
          default -> 1;
-      });
+      })) != 0);
    }
 
    public static void R(class_332 var0, int var1, int var2, int var3, int var4, String var5, String var6, boolean var7) {
@@ -198,7 +198,7 @@ public final class y4 {
          case "inventory":
             int var20 = var7 != null && !var7.j.getValue() ? 0 : 1;
             T(var0, var3, var4, var2.width(), var2.height(), var2.title(), var2.icon(), var20 != 0 ? 20 : 0, 7, 11);
-            int var21 = var4 + H((boolean)var20);
+            int var21 = var4 + H(((var20) != 0));
             float var22 = 0.5F;
 
             for (int var23 = 0; var23 < 27; var23++) {

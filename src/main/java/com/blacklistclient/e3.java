@@ -283,7 +283,7 @@ public final class e3 {
             int var25 = var8.move() == g8.c.b && var35.field_1351 < var8.y() - 0.4 ? 1 : 0;
             this.U = (var39 != 0 && var19 < 0.9 && var8.move() != g8.c.C && var25 == 0 && c(var8.x(), var8.y(), var8.z()));
             double var26 = !this.w ? var19 + 3.0 : (this.U ? var19 : var19 - 0.1);
-            byte var28 = this.Q.V(var26, var42, cr.a(this.K));
+            byte var28 = (byte)((this.Q.V(var26, var42, cr.a(this.K))) ? 1 : 0);
             if (var25 != 0) {
                var28 = 1;
                this.k = (var14 < 1.4);

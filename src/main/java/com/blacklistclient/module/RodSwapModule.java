@@ -451,7 +451,7 @@ public final class RodSwapModule extends Module {
                                  var2 == this.k,
                                  var2 != null && var2 != this.k,
                                  var1 != null && var1.method_24828(),
-                                 (boolean)var3
+                                 ((var3) != 0)
                               );
                            if (var4 == ew.j.r) {
                               this.G(var2 == this.k ? "Hit" : "Missed or timed out", true);
@@ -473,14 +473,14 @@ public final class RodSwapModule extends Module {
 
    @Override
    public void onTick() {
-      int var10000 = this.d();
+      int var10000 = ((this.d()) ? 1 : 0);
       boolean var7 = false;
       byte var6 = (byte)var10000;
       var10000 = Integer.signum(var6);
       if ((var10000 | -var10000) >>> 31 == 0) {
          this.G("Paused", true);
       } else {
-         int var17 = this.h.C();
+         int var17 = ((this.h.C()) ? 1 : 0);
          boolean var9 = false;
          byte var8 = (byte)var17;
          var17 = Integer.signum(var8);
@@ -492,7 +492,7 @@ public final class RodSwapModule extends Module {
             AuraModule var1 = AuraModule.R();
             if (var1 != null && var1.isRuntimeActive()) {
                class_1309 var3 = var1.B$asclass_1309();
-               int var19 = var3 instanceof class_1657;
+               int var19 = ((var3 instanceof class_1657) ? 1 : 0);
                boolean var11 = false;
                byte var10 = (byte)var19;
                var19 = Integer.signum(var10);
@@ -521,7 +521,7 @@ public final class RodSwapModule extends Module {
                   }
                } else {
                   this.W();
-                  int var21 = this.U.equals("Delay");
+                  int var21 = ((this.U.equals("Delay")) ? 1 : 0);
                   boolean var13 = false;
                   byte var12 = (byte)var21;
                   var21 = Integer.signum(var12);

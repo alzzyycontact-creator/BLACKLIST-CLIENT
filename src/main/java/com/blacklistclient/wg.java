@@ -84,7 +84,7 @@ public final class wg {
       public boolean e(Object var1, Object var2) {
          int var3 = this.T && this.V && this.c == var1 && this.P == var2 ? 1 : 0;
          this.Z();
-         return (boolean)var3;
+         return ((var3) != 0);
       }
 
       public void Z() {

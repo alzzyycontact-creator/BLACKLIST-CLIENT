@@ -163,7 +163,7 @@ public final class wk {
                      new uc(
                         K(var15, true),
                         var6.has("CAPE") ? K(var6.getAsJsonObject("CAPE"), false) : "",
-                        (boolean)var16,
+                        ((var16) != 0),
                         !var6.has("CAPE"),
                         var3.get("name").getAsString(),
                         new JsonObject()

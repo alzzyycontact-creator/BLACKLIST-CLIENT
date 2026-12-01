@@ -281,14 +281,14 @@ public final class WorldMenuModule extends Module {
    public void onTick() {
       tk var1 = this.R;
       if (var1 != null) {
-         int var10000 = this.Z();
+         int var10000 = ((this.Z()) ? 1 : 0);
          boolean var9 = false;
          byte var8 = (byte)var10000;
          var10000 = Integer.signum(var8);
          if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && this.C == getMc().field_1687) {
             var1.method_25393();
             if (this.R == var1) {
-               int var11 = this.T.G("Pinned");
+               int var11 = ((this.T.G("Pinned")) ? 1 : 0);
                boolean var5 = false;
                byte var4 = (byte)var11;
                var11 = Integer.signum(var4);
@@ -505,7 +505,7 @@ public final class WorldMenuModule extends Module {
             this.h |= var4;
             this.y = this.Q;
             this.G = this.q;
-            var3.method_25402(new class_11909(this.Q, this.q, var1), (boolean)var7);
+            var3.method_25402(new class_11909(this.Q, this.q, var1), ((var7) != 0));
             return true;
          }
       }

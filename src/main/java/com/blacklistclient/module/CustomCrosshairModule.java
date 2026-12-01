@@ -85,7 +85,7 @@ public final class CustomCrosshairModule extends Module {
                var1 = wi.p(var1, false, false);
                if (var1 != null) {
                   com.blacklistclient.k.U(var1);
-                  k.Type_l var10 = com.blacklistclient.k.m("crosshair");
+                  com.blacklistclient.k.Type_l var10 = com.blacklistclient.k.m("crosshair");
                   if (!var10.q()) {
                      var10.O(var3.method_22683().method_4486(), var3.method_22683().method_4502());
                      var10.e(var1, var10.l(var3.method_22683().method_4486()), var10.M(var3.method_22683().method_4502()));
@@ -277,7 +277,7 @@ public final class CustomCrosshairModule extends Module {
       }
 
       if (!var4 && var8 >>> 24 != 0) {
-         k.Type_l var12 = com.blacklistclient.k.m("crosshair");
+         com.blacklistclient.k.Type_l var12 = com.blacklistclient.k.m("crosshair");
          int var11 = this.I(var9);
          com.blacklistclient.k.d(
             var12,

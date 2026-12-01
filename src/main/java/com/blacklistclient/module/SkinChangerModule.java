@@ -169,7 +169,7 @@ public final class SkinChangerModule extends Module {
    public void onTick() {
       String var1 = this.E.getValue().strip();
       long var2 = System.nanoTime();
-      int var10000 = var1.equals(this.r);
+      int var10000 = ((var1.equals(this.r)) ? 1 : 0);
       boolean var5 = false;
       byte var4 = (byte)var10000;
       var10000 = Integer.signum(var4);
@@ -179,11 +179,11 @@ public final class SkinChangerModule extends Module {
       }
 
       boolean var7 = false;
-      byte var6 = this.D;
+      byte var6 = (byte)((this.D) ? 1 : 0);
       var10000 = Integer.signum(var6);
       if ((var10000 | -var10000) >>> 31 == 0) {
          boolean var9 = false;
-         byte var8 = this.w;
+         byte var8 = (byte)((this.w) ? 1 : 0);
          var10000 = Integer.signum(var8);
          if ((var10000 | -var10000) >>> 31 != 0 || !var1.equals(this.A) || !this.v.getValue().equals(this.J)) {
             long var16;
@@ -277,7 +277,7 @@ public final class SkinChangerModule extends Module {
                                     class_2960 var7x = sp.r("skin-changer-" + var3, var26);
                                     this.g();
                                     this.N = var7x;
-                                    this.X = var28;
+                                    this.X = ((var28) != 0);
                                     this.A = var1;
                                     this.J = var2;
                                     this.u = var1.isEmpty() ? var2 : "Copied " + var1;

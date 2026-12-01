@@ -202,7 +202,7 @@ public final class yg {
                   var30[var31][3] = var33;
                }
 
-               return q(var22, var26, var27, var1, (boolean)var3, var30);
+               return q(var22, var26, var27, var1, ((var3) != 0), var30);
             } else {
                throw new IOException("Invalid prop instance count");
             }

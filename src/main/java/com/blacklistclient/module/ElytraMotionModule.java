@@ -152,7 +152,7 @@ public final class ElytraMotionModule extends Module {
                cr.y(this, this::e, () -> !this.k() && this.E() && this.d$asboolean());
             } else {
                boolean var9 = false;
-               byte var8 = this.l;
+               byte var8 = (byte)((this.l) ? 1 : 0);
                int var10000 = Integer.signum(var8);
                if (((var10000 | -var10000) >>> 31 ^ 1) == 0 && this.y < 0) {
                   if (!this.h()) {

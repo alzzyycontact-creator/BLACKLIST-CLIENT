@@ -961,7 +961,7 @@ final class en {
             if (var10 >= 0 && var14[var10] >= this.L[var3][var19].method_7914()) {
                return var18;
             } else {
-               int[] var24 = es.C(var14, var10, var11, (boolean)var9);
+               int[] var24 = es.C(var14, var10, var11, ((var9) != 0));
                if (var24[var4] == var14[var4]) {
                   return var18;
                } else {

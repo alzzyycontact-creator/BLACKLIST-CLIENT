@@ -318,7 +318,7 @@ public final class StaffListModule extends Module {
       }
 
       StaffListModule.Type_f.w var13 = this.F.B(var2);
-      int var15 = this.C.getValue();
+      int var15 = ((this.C.getValue()) ? 1 : 0);
       boolean var10 = false;
       byte var9 = (byte)var15;
       var15 = Integer.signum(var9);

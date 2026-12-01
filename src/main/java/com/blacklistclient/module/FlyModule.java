@@ -59,8 +59,8 @@ public class FlyModule extends Module {
                this.D = var1.field_7481;
             }
 
-            byte var5 = this.L;
-            byte var4 = var1.field_7479;
+            byte var5 = (byte)((this.L) ? 1 : 0);
+            byte var4 = (byte)((var1.field_7479) ? 1 : 0);
             int var10000 = Integer.compare(var4, var5);
             if (((var10000 | -var10000) >>> 31 ^ 1) == 0) {
                this.i = var1.field_7479;
@@ -71,14 +71,14 @@ public class FlyModule extends Module {
             }
 
             boolean var7 = false;
-            byte var6 = var1.field_7478;
+            byte var6 = (byte)((var1.field_7478) ? 1 : 0);
             var10000 = Integer.signum(var6);
             if ((var10000 | -var10000) >>> 31 == 0) {
                this.t = false;
             }
 
             boolean var9 = false;
-            byte var8 = var1.field_7479;
+            byte var8 = (byte)((var1.field_7479) ? 1 : 0);
             var10000 = Integer.signum(var8);
             int var2 = (var10000 | -var10000) >>> 31 == 0 ? 1 : 0;
             var1.field_7478 = true;
@@ -90,7 +90,7 @@ public class FlyModule extends Module {
          } else {
             this.O();
             class_243 var12 = mc.field_1724.method_18798();
-            int var16 = mc.field_1724.method_24828();
+            int var16 = ((mc.field_1724.method_24828()) ? 1 : 0);
             boolean var11 = false;
             byte var10 = (byte)var16;
             var16 = Integer.signum(var10);

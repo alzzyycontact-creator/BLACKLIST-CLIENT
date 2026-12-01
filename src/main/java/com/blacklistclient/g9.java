@@ -114,7 +114,7 @@ public final class g9 {
       int var15 = var3 + t(var1);
       byte var16 = 25;
       int var17 = A(var12.field_1894, var4) && !D(var6, B) ? 1 : 0;
-      p(var0, var13 ? "↑" : "W", null, (boolean)var17, var14 + var16, var15, 21, 21, var8);
+      p(var0, var13 ? "↑" : "W", null, ((var17) != 0), var14 + var16, var15, 21, 21, var8);
       var15 += var16;
       p(var0, var13 ? "←" : "A", null, A(var12.field_1913, var4), var14, var15, 21, 21, var8);
       p(var0, var13 ? "↓" : "S", null, A(var12.field_1881, var4), var14 + var16, var15, 21, 21, var8);
@@ -125,7 +125,7 @@ public final class g9 {
          int var19 = (var18 - 4) / 2;
          boolean var20 = var1.n.getValue();
          int var21 = !A(var12.field_1886, var4) && (var4 || !D(var6, r)) ? 0 : 1;
-         p(var0, "LMB", var20 ? n(true) + " CPS" : null, (boolean)var21, var14, var15, var19, 21, var8);
+         p(var0, "LMB", var20 ? n(true) + " CPS" : null, ((var21) != 0), var14, var15, var19, 21, var8);
          p(var0, "RMB", var20 ? n(false) + " CPS" : null, A(var12.field_1904, var4), var14 + var18 - var19, var15, var19, 21, var8);
          var15 += var16;
       }

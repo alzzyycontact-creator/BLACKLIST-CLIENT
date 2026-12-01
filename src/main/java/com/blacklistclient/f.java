@@ -20,7 +20,7 @@ public final class f {
       return var0 == null ? "" : L.matcher(var0).replaceAll("[redacted]").replaceAll("(?:[A-Za-z]:\\\\|/home/|/Users/)[^\\s\"']+", "[path]").replace('§', ' ');
    }
 
-   public static synchronized void h(String var0, f.q var1) {
+   public static synchronized void h(String var0, com.blacklistclient.f.q var1) {
       N(var0, var1.name());
    }
 

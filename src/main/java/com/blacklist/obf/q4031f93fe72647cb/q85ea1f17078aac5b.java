@@ -45,7 +45,7 @@ public class q85ea1f17078aac5b {
 
    @ModifyVariable(method = "method_6031(F)V", at = @At("HEAD"), argsOnly = true)
    private float p(float var1) {
-      if (this != class_310.method_1551().field_1724) {
+      if ((Object)this != class_310.method_1551().field_1724) {
          return var1;
       }
 
@@ -75,8 +75,8 @@ public class q85ea1f17078aac5b {
 
    @Inject(method = "method_6043()V", at = @At("HEAD"))
    private void d(CallbackInfo var1) {
-      if (this == class_310.method_1551().field_1724) {
-         AuraModule.e((class_746)this, "jump-before");
+      if ((Object)this == class_310.method_1551().field_1724) {
+         AuraModule.e((class_746)(Object)this, "jump-before");
          JumpFXModule var2 = JumpFXModule.p();
          if (var2 != null) {
             var2.i$asvoid();
@@ -86,8 +86,8 @@ public class q85ea1f17078aac5b {
 
    @Inject(method = "method_6043()V", at = @At("RETURN"))
    private void S(CallbackInfo var1) {
-      if (this == class_310.method_1551().field_1724) {
-         AuraModule.e((class_746)this, "jump-after");
+      if ((Object)this == class_310.method_1551().field_1724) {
+         AuraModule.e((class_746)(Object)this, "jump-after");
       }
    }
 
@@ -107,8 +107,8 @@ public class q85ea1f17078aac5b {
 
    @ModifyArgs(method = "method_6005(DDD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_1309;method_18800(DDD)V"))
    private void J(Args var1, double var2, double var4, double var6) {
-      if (this == class_310.method_1551().field_1724) {
-         class_243 var8 = ((class_1309)this).method_18798();
+      if ((Object)this == class_310.method_1551().field_1724) {
+         class_243 var8 = ((class_1309)(Object)this).method_18798();
          class_243 var9 = new class_243((Double)var1.get(0), (Double)var1.get(1), (Double)var1.get(2));
          class_243 var10 = var8.method_1019(i7.D(var9.method_1020(var8), false));
          var1.set(0, var10.field_1352);
