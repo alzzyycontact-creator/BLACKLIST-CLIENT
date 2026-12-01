@@ -155,7 +155,9 @@ def compile_sources(javac, classpath):
         shutil.rmtree(classes)
     classes.mkdir(parents=True)
     sources = sorted((ROOT / 'src/main/java').rglob('*.java'))
-    arguments = ['--release', '21', '-encoding', 'UTF-8', '-proc:none', '-Xmaxerrs', '10000', '-Xdiags:verbose',
+    # Continue flow analysis after an error to report defects in later sources too.
+    # This never turns compiler failure into success; no failed output is packaged.
+    arguments = ['-XDshould-stop.ifError=FLOW', '--release', '21', '-encoding', 'UTF-8', '-proc:none', '-Xmaxerrs', '10000', '-Xdiags:verbose',
                  '-cp', os.pathsep.join(map(str, classpath)), '-d', str(classes), *map(str, sources)]
     argfile = TARGET / 'javac.args'
     argfile.write_text('\n'.join('"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"' for value in arguments) + '\n')

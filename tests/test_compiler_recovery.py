@@ -100,6 +100,27 @@ class FullBuildSafetyTests(unittest.TestCase):
                 self.assertIn('a real compiler error', (root / 'target/diagnostics/client-javac.log').read_text())
                 self.assertFalse(list((root / 'target').glob('*.jar')))
 
+    @unittest.skipUnless(HAS_JDK, 'A JDK is required')
+    def test_flow_errors_in_all_sources_are_reported_and_still_fail(self):
+        builder = self.load_builder()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / 'src/main/java'
+            sources.mkdir(parents=True)
+            for name in ['First', 'Second']:
+                (sources / f'{name}.java').write_text(f'class {name} {{ final int uninitialized; }}')
+            diagnostics = root / 'target/diagnostics'
+            diagnostics.mkdir(parents=True)
+            with patch.object(builder, 'ROOT', root), patch.object(builder, 'TARGET', root / 'target'), \
+                 patch.object(builder, 'DIAGNOSTICS', diagnostics), contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError, 'No mod JAR was produced'):
+                    builder.compile_sources(shutil.which('javac'), [])
+            errors = json.loads((diagnostics / 'client-errors.json').read_text())
+            self.assertEqual(errors['count'], 2)
+            self.assertEqual(set(errors['by_file']), {'First.java', 'Second.java'})
+            self.assertFalse(json.loads((diagnostics / 'client-compile.json').read_text())['client_compilation_verified'])
+            self.assertFalse(list((root / 'target').glob('*.jar')))
+
     def test_preparation_failure_clears_stale_jar_and_success_report(self):
         builder = self.load_builder()
         with tempfile.TemporaryDirectory() as directory:

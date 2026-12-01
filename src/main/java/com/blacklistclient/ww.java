@@ -77,19 +77,19 @@ public final class ww {
                   B();
                   gv.S(var7.field_1482, var7.field_1481);
 
+                  int[] maskBounds;
                   try {
                      gv.x(var1, var0, m, gv.Type_y.s, -1, 1.0, true);
                   } finally {
-                     int[] var10 = gv.E();
+                     maskBounds = gv.E();
                   }
 
                   m.P();
                   N(var4, var5);
                   c5.w("SelfVisuals outline mask", var8);
                   var8 = c5.X();
-                  Object var23;
-                  if (var23 == null || ((Number)((Object[])var23)[2]).intValue() > 0) {
-                     Q(var2.i.getValue(), var2.x.getValue().floatValue(), var2.Y.getValue().floatValue(), var2.F.getValue() ? 0.2F : 0.0F, (int[])var23);
+                  if (maskBounds == null || maskBounds[2] > 0) {
+                     Q(var2.i.getValue(), var2.x.getValue().floatValue(), var2.Y.getValue().floatValue(), var2.F.getValue() ? 0.2F : 0.0F, maskBounds);
                   }
 
                   c5.w("SelfVisuals outline composite", var8);
