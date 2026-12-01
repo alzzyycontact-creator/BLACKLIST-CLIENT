@@ -43,7 +43,7 @@ public final class ge {
    }
 
    public static void l(gq var0, Matrix4f var1, double var2, double var4, double var6, int var8, int var9, boolean var10) {
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
 
       for (ge.t var12 : I) {
          F(var0, var1, var12.a, var12.brim, var2, var4, var6, var8, var9);
@@ -53,10 +53,10 @@ public final class ge {
       }
 
       if (var10) {
-         var0.blend(ti.d.l);
+         var0.blend(ti.Blend.l);
          m(var0, var1, var2, var6, 0.014, ei.R(var9, 0.22));
          m(var0, var1, var2, var6, 0.004, ei.W(var9, var9 & 0xFF000000 | 16777215, 0.52));
-         var0.blend(ti.d.G);
+         var0.blend(ti.Blend.G);
       }
    }
 

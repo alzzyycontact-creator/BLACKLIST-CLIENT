@@ -395,7 +395,7 @@ final class t2 extends t6 {
                   }
 
                   if (var1 instanceof HitFXModule var42 && var40 == var42.h()) {
-                     this.o(var42::K);
+                     this.o(var42::presetDescription);
                   }
 
                   if (var1 instanceof KillFXModule var43 && var40 == var43.b()) {

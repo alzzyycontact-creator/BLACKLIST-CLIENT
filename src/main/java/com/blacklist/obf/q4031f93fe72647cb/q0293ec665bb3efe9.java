@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class q0293ec665bb3efe9 {
    @Inject(method = "method_62484", at = @At("RETURN"), cancellable = true)
    private void L(class_10042 var1, CallbackInfoReturnable<Integer> var2) {
-      HitFXModule var3 = HitFXModule.H();
+      HitFXModule var3 = HitFXModule.getInstance();
       if (var1.field_53460 && var3 != null && var3.v()) {
          var2.setReturnValue(var3.m());
       }

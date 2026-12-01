@@ -13,7 +13,7 @@ public final class s9 {
    private final Map<Integer, s9.g> x = new LinkedHashMap<>();
    private long S;
    private boolean Y;
-   private ti.d v = ti.d.l;
+   private ti.Blend v = ti.Blend.l;
    public s9.s E = s9.s.h;
    public ce.b g = ce.b.p;
    public u9.u b = u9.u.W;
@@ -112,7 +112,7 @@ public final class s9 {
 
    public void n(class_243 var1, float var2) {
       this.Y = false;
-      this.v = this.E == s9.s.T ? ti.d.G : ti.d.l;
+      this.v = this.E == s9.s.T ? ti.Blend.G : ti.Blend.l;
       double var3 = qo.x();
 
       for (s9.g var6 : this.x.values()) {
@@ -174,7 +174,7 @@ public final class s9 {
             }
          }
 
-         var1.blend(ti.d.l);
+         var1.blend(ti.Blend.l);
 
          for (s9.g var13 : this.x.values()) {
             if (var13.L) {
@@ -182,15 +182,15 @@ public final class s9 {
                   class_243 var8 = var13.E[var14];
                   int var9 = var13.U[var14];
                   double var10 = var13.S[var14];
-                  var1.U(var8.field_1352, var8.field_1351, var8.field_1350, var10, 0.0, ei.R(var9, 0.32), gd.h.f, 0.0, 0.0, 0.0);
+                  var1.U(var8.field_1352, var8.field_1351, var8.field_1350, var10, 0.0, ei.R(var9, 0.32), gd.Shape.f, 0.0, 0.0, 0.0);
                   var1.U(
-                     var8.field_1352, var8.field_1351, var8.field_1350, var10 * 0.32, 0.0, ei.W(var9, var9 & 0xFF000000 | 16777215, 0.7), gd.h.f, 0.0, 0.0, 0.0
+                     var8.field_1352, var8.field_1351, var8.field_1350, var10 * 0.32, 0.0, ei.W(var9, var9 & 0xFF000000 | 16777215, 0.7), gd.Shape.f, 0.0, 0.0, 0.0
                   );
                }
             }
          }
 
-         var1.blend(ti.d.G);
+         var1.blend(ti.Blend.G);
          c5.w("Body Trails", var3);
       }
    }

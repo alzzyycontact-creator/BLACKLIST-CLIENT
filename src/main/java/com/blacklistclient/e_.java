@@ -88,17 +88,17 @@ public final class e_ {
 
    public static void p(f1 var0, boolean var1) {
       if (U && (!var1 || v)) {
-         var0.blend(ti.d.l);
+         var0.blend(ti.Blend.l);
 
          for (int var2 = 0; var2 < 3; var2++) {
             class_243 var3 = n[var2];
             var0.G(e[var2], true);
-            var0.U(var3.field_1352, var3.field_1351, var3.field_1350, T * 2.2, 0.0, ei.R(L, 0.35 * Y * f), gd.h.f, 0.0, 0.0, 0.0);
-            var0.U(var3.field_1352, var3.field_1351, var3.field_1350, T, 0.0, ei.R(L, 0.9 * f), gd.h.x, 0.0, 0.0, 0.0);
-            var0.U(var3.field_1352, var3.field_1351, var3.field_1350, T * 0.55, 0.0, ei.R(ei.W(L, L & 0xFF000000 | 16777215, 0.8), f), gd.h.f, 0.0, 0.0, 0.0);
+            var0.U(var3.field_1352, var3.field_1351, var3.field_1350, T * 2.2, 0.0, ei.R(L, 0.35 * Y * f), gd.Shape.f, 0.0, 0.0, 0.0);
+            var0.U(var3.field_1352, var3.field_1351, var3.field_1350, T, 0.0, ei.R(L, 0.9 * f), gd.Shape.x, 0.0, 0.0, 0.0);
+            var0.U(var3.field_1352, var3.field_1351, var3.field_1350, T * 0.55, 0.0, ei.R(ei.W(L, L & 0xFF000000 | 16777215, 0.8), f), gd.Shape.f, 0.0, 0.0, 0.0);
          }
 
-         var0.blend(ti.d.G);
+         var0.blend(ti.Blend.G);
       }
    }
 

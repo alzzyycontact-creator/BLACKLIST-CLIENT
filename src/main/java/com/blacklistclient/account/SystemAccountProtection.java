@@ -108,12 +108,12 @@ public final class SystemAccountProtection implements AccountVault.Protection {
                var2.getGlobalVariableAddress("kCFTypeDictionaryValueCallBacks")
             }
          );
-      ArrayList var5 = new ArrayList();
+      ArrayList<Pointer> var5 = new ArrayList<>();
       Pointer var6 = null;
 
       try {
-         BiConsumer var7 = (var3x, var4x) -> var2.getFunction("CFDictionarySetValue").invokeVoid(new Object[]{var4, symbol(var3, var3x), var4x});
-         Function var8 = var2x -> {
+         BiConsumer<String, Pointer> var7 = (var3x, var4x) -> var2.getFunction("CFDictionarySetValue").invokeVoid(new Object[]{var4, symbol(var3, var3x), var4x});
+         Function<String, Pointer> var8 = var2x -> {
             Pointer var3x = var2.getFunction("CFStringCreateWithCString").invokePointer(new Object[]{null, var2x, 134217984});
             var5.add(var3x);
             return var3x;

@@ -163,7 +163,7 @@ public final class jb {
    public static void H(gq var0, Matrix4f var1, double var2, double var4, double var6, int var8, int var9, boolean var10, double var11) {
       List var13 = J(var2, var4, var6);
       int var14 = ei.W(var8, var9, 0.72);
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
       var0.solid((var8 >>> 24) / 255.0 >= 0.995);
 
       try {

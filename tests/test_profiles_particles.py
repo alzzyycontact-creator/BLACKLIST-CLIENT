@@ -86,9 +86,9 @@ class ParticleAtlasTests(unittest.TestCase):
         for option in ['Cash', 'BlackList', 'BL Emblem', 'BlackList on top']:
             self.assertIn(f'"{option}"', hit)
         for atlas in ['BLACKLIST', 'BL_EMBLEM', 'ON_TOP']:
-            self.assertIn('ti.i.' + atlas, hit)
+            self.assertIn('ti.Atlas.' + atlas, hit)
         trails = hit[hit.index('if (this.A.getValue() && this.M.getValue()'):]
-        self.assertLess(trails.index('this.k.p = var17 ? ti.i.R : ti.i.P;'), trails.index('this.Z('))
+        self.assertLess(trails.index('this.k.p = var17 ? ti.Atlas.R : ti.Atlas.P;'), trails.index('this.Z('))
         self.assertIn('double var21 = var19.aspect;', (JAVA / 'f1.java').read_text())
         self.assertIn('this.L(-0.12, 0.12)', (JAVA / 'gd.java').read_text())
         for filename in ['blacklist-wordmark.png', 'blacklist-emblem.png', 'blacklist-on-top.png']:

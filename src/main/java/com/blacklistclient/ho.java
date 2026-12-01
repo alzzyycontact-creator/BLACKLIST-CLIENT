@@ -212,7 +212,7 @@ public final class ho {
    public static void B(gq var0, ho.o var1, ho.t var2) {
       List var3 = var1.points;
       if (var2 != ho.t.w) {
-         var0.blend(ti.d.l);
+         var0.blend(ti.Blend.l);
          double var9 = (var2 == ho.t.b ? 0.047 : 0.008) * var1.size;
 
          for (int var11 = 0; var11 < X.size(); var11++) {
@@ -225,7 +225,7 @@ public final class ho {
             );
          }
       } else {
-         var0.blend(ti.d.G);
+         var0.blend(ti.Blend.G);
 
          for (ho.e var5 : P) {
             f(var0, (class_243)var3.get(var5.a), H(var1, var5.a));
@@ -250,7 +250,7 @@ public final class ho {
 
    public static void X(f1 var0, ho.o var1) {
       if (v(var1)) {
-         var0.blend(ti.d.l);
+         var0.blend(ti.Blend.l);
          List var2 = var1.points;
 
          for (int var3 = 0; var3 < X.size(); var3++) {

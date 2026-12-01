@@ -167,7 +167,7 @@ public final class fl {
          if (var0 instanceof HitFXModule var20) {
             var1.add(new fl.u("Impact style", var20.e()));
             var1.add(new fl.u("Hit rings", var20.r()));
-            var1.add(new fl.u("Colors", var20.H()));
+            var1.add(new fl.u("Colors", var20.colorSettings()));
             var1.add(fl.u.advanced("Advanced", var20.a()));
          }
 

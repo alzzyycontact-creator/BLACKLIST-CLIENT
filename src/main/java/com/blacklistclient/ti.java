@@ -3,13 +3,13 @@ package com.blacklistclient;
 import net.minecraft.class_243;
 
 public final class ti {
-   public ti.y K = ti.y.w;
+   public ti.Collision K = ti.Collision.w;
    public double S = Double.NaN;
    public class_243 m = new class_243(0.0, 1.0, 0.0);
-   public ti.i p = ti.i.P;
-   public ti.a z = ti.a.G;
-   public gd.h Q = gd.h.f;
-   public ti.d x = ti.d.l;
+   public ti.Atlas p = ti.Atlas.P;
+   public ti.SpawnShape z = ti.SpawnShape.G;
+   public gd.Shape Q = gd.Shape.f;
+   public ti.Blend x = ti.Blend.l;
    public u9.u D = u9.u.r;
    public u9.o W = u9.o.I;
    public int G = 8;
@@ -49,7 +49,7 @@ public final class ti {
    public double P = Double.NaN;
    public boolean a = true;
 
-   public enum a {
+   public enum SpawnShape {
       G,
       g,
       L,
@@ -57,13 +57,13 @@ public final class ti {
       t;
    }
 
-   public enum d {
+   public enum Blend {
       G,
       l,
       j;
    }
 
-   public enum i {
+   public enum Atlas {
       P("effects.png"),
       R("hitfx.png"),
       j("bloom.png"),
@@ -74,17 +74,17 @@ public final class ti {
       public final String E;
       public final double aspect;
 
-      i(String var3) {
+      Atlas(String var3) {
          this(var3, 1.0);
       }
 
-      i(String filename, double aspect) {
+      Atlas(String filename, double aspect) {
          this.E = filename;
          this.aspect = aspect;
       }
    }
 
-   public enum y {
+   public enum Collision {
       w,
       u,
       o;

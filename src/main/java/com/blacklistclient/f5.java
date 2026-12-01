@@ -47,7 +47,7 @@ final class f5 {
                      var3.render(var0, var1);
                   } finally {
                      var0.I(false);
-                     var0.blend(ti.d.G);
+                     var0.blend(ti.Blend.G);
                      c5.w(var3.effectName() + (var1 ? " glow CPU" : " base CPU"), var3x);
                   }
                });

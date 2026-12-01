@@ -72,7 +72,7 @@ public final class w_ {
       float[] var20 = var17.shade;
       byte[] var21 = var17.material;
       boolean[] var22 = var17.slotGem;
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
       var0.solid(var4 >= 0.995);
 
       try {

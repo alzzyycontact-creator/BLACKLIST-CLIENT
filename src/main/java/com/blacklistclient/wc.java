@@ -158,7 +158,7 @@ public final class wc {
             var2.run();
          } finally {
             var1.I(false);
-            var1.blend(ti.d.G);
+            var1.blend(ti.Blend.G);
          }
       });
    }
@@ -487,7 +487,7 @@ public final class wc {
 
    public static void P(class_1309 var0) {
       t(var0);
-      HitFXModule var1 = HitFXModule.H();
+      HitFXModule var1 = HitFXModule.getInstance();
       if (var1 != null && var1.isOperational()) {
          var1.u(var0);
       }

@@ -366,7 +366,7 @@ public final class g0 {
          }
       }
 
-      var1.blend(var8 ? ti.d.l : ti.d.G);
+      var1.blend(var8 ? ti.Blend.l : ti.Blend.G);
 
       for (int var42 = 0; var42 < 102; var42++) {
          g0.k var29 = this.Q(var42, var2);
@@ -385,7 +385,7 @@ public final class g0 {
          }
       }
 
-      var1.blend(ti.d.l);
+      var1.blend(ti.Blend.l);
       if (var26 > 0.3) {
          for (byte var43 = 0; var43 < 102; var43 += 3) {
             g0.k var44 = this.Q(var43, var2);
@@ -438,7 +438,7 @@ public final class g0 {
 
    private static void U(f1 var0, class_243 var1, double var2, int var4) {
       if (var4 >>> 24 > 0) {
-         var0.U(var1.field_1352, var1.field_1351, var1.field_1350, var2, 0.0, var4, gd.h.f, 0.0, 0.0, 0.0);
+         var0.U(var1.field_1352, var1.field_1351, var1.field_1350, var2, 0.0, var4, gd.Shape.f, 0.0, 0.0, 0.0);
       }
    }
 

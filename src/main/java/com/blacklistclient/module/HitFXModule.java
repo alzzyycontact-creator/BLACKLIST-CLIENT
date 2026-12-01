@@ -122,11 +122,11 @@ public final class HitFXModule extends Module {
       this.b.a(var0 -> q8.G("HitFX", "Preset changed: {}", var0));
    }
 
-   public lb<?> H() {
+   public lb<?> particleSetting() {
       return this.A;
    }
 
-   public static HitFXModule H() {
+   public static HitFXModule getInstance() {
       return L;
    }
 
@@ -142,7 +142,7 @@ public final class HitFXModule extends Module {
       return List.of(this.l, this.g, this.c);
    }
 
-   public List<lb<?>> H() {
+   public List<lb<?>> colorSettings() {
       return List.of(this.F, this.R, this.Q, this.K, this.O);
    }
 
@@ -150,7 +150,7 @@ public final class HitFXModule extends Module {
       return List.of(this.f, this.p, this.N, this.n, this.S, this.U, this.I, this.o, this.X);
    }
 
-   public String K() {
+   public String presetDescription() {
       return switch ((String)this.b.getValue()) {
          case "Bloom" -> "Bloom: soft glowing sprites with tumbling drift, gravity and a smooth fade. Choose a fixed color or animated rainbow.";
          case "Energy" -> "Energy: bright energy flares, drifting light and a delayed second ring.";
@@ -175,7 +175,7 @@ public final class HitFXModule extends Module {
    @Override
    public void onTick() {
       if (this.isInGame()) {
-         int var10000 = this.b.G("Bloom");
+         int var10000 = this.b.G("Bloom") ? 1 : 0;
          boolean var3 = false;
          byte var2 = (byte)var10000;
          var10000 = Integer.signum(var2);
@@ -231,14 +231,14 @@ public final class HitFXModule extends Module {
          this.k.k = this.X.getValue();
          class_243 var8 = var7.point();
          this.k.t = 1;
-         this.k.z = ti.a.g;
+         this.k.z = ti.SpawnShape.g;
          this.k.E = this.k.h = Math.max(0.08, var3 * 0.45);
          this.k.A = Math.min(0.4, var5 * 0.22);
          this.k.l = this.m();
          this.k.b = this.k();
          this.k.a = this.K.getValue();
          this.k.J = 0.0;
-         this.k.K = ti.y.w;
+         this.k.K = ti.Collision.w;
          this.k.S = var7.groundY();
          this.k.m = var7.ringNormal();
          this.k.T = this.k.V = false;
@@ -251,17 +251,17 @@ public final class HitFXModule extends Module {
          boolean var16 = this.b.G("Petal");
          boolean var17 = this.b.G("Energy");
          boolean var18 = this.b.G("Spark");
-         this.k.p = var17 ? ti.i.R : ti.i.P;
+         this.k.p = var17 ? ti.Atlas.R : ti.Atlas.P;
          if (this.A.getValue() && this.b.G("Bloom")) {
-            this.k.p = ti.i.j;
-            this.k.z = ti.a.G;
-            this.k.Q = gd.h.f;
+            this.k.p = ti.Atlas.j;
+            this.k.z = ti.SpawnShape.G;
+            this.k.Q = gd.Shape.f;
             this.k.G = this.W.getValue().intValue();
             this.k.M = this.k.F = this.y.getValue() * 0.5;
             this.k.i = this.k.B = this.h.getValue();
             this.k.l = this.k.b = this.m();
             this.k.a = this.K.getValue();
-            this.k.x = ti.d.l;
+            this.k.x = ti.Blend.l;
             this.k.O = this.N.getValue() * 20.0;
             this.k.r = 1.0;
             this.k.d = 0.0;
@@ -278,17 +278,17 @@ public final class HitFXModule extends Module {
             this.k.w = Math.toRadians(80.0);
             var1.V(var2.method_1031(0.0, var5 * 0.5 + 0.1, 0.0), this.k);
          } else if (this.A.getValue() && this.isBrandPreset()) {
-            this.k.p = this.b.G("BL Emblem") ? ti.i.BL_EMBLEM : (this.b.G("BlackList on top") ? ti.i.ON_TOP : ti.i.BLACKLIST);
-            this.Z(var1, var8, gd.h.g, 8.0 * var9, 0.10 * var11, 0.16 * var11,
-               0.9 * var13, 1.5 * var13, 0.65, -0.12, 0.12, ti.d.G);
+            this.k.p = this.b.G("BL Emblem") ? ti.Atlas.BL_EMBLEM : (this.b.G("BlackList on top") ? ti.Atlas.ON_TOP : ti.Atlas.BLACKLIST);
+            this.Z(var1, var8, gd.Shape.g, 8.0 * var9, 0.10 * var11, 0.16 * var11,
+               0.9 * var13, 1.5 * var13, 0.65, -0.12, 0.12, ti.Blend.G);
             // Readable badges: no full-spin text, no additive overexposure.
          } else if (this.A.getValue() && this.b.G("Cash")) {
-            this.Z(var1, var8, gd.h.m, 18.0 * var9, 0.17 * var11, 0.25 * var11, 0.9 * var13, 1.5 * var13, 1.25, 1.15, 0.22, ti.d.G);
+            this.Z(var1, var8, gd.Shape.m, 18.0 * var9, 0.17 * var11, 0.25 * var11, 0.9 * var13, 1.5 * var13, 1.25, 1.15, 0.22, ti.Blend.G);
          } else if (this.A.getValue()) {
             this.Z(
                var1,
                var8,
-               gd.h.f,
+               gd.Shape.f,
                (var17 ? 10 : (!var18 && !var16 ? 6 : 4)) * var9,
                0.065 * var11,
                0.13 * var11,
@@ -297,12 +297,12 @@ public final class HitFXModule extends Module {
                0.35,
                0.05,
                0.35,
-               ti.d.l
+               ti.Blend.l
             );
             this.Z(
                var1,
                var8,
-               gd.h.P,
+               gd.Shape.P,
                (var16 ? 6 : (var18 ? 36 : (var15 ? 18 : (var17 ? 12 : 8)))) * var9,
                0.018 * var11,
                0.04 * var11,
@@ -311,12 +311,12 @@ public final class HitFXModule extends Module {
                var15 ? 4.2 : 3.2,
                0.8,
                0.08,
-               ti.d.l
+               ti.Blend.l
             );
             this.Z(
                var1,
                var8,
-               var16 ? gd.h.e : (var15 ? gd.h.n : (var17 ? gd.h.t : (var18 ? gd.h.E : gd.h.valueOf(this.G.getValue())))),
+               var16 ? gd.Shape.e : (var15 ? gd.Shape.n : (var17 ? gd.Shape.t : (var18 ? gd.Shape.E : gd.Shape.valueOf(this.G.getValue())))),
                (var16 ? 52 : (var15 ? 38 : (var17 ? 34 : (var18 ? 14 : 36)))) * var9,
                (var18 ? 0.025 : (var15 ? 0.07 : 0.045)) * var11,
                (var18 ? 0.065 : (var15 ? 0.14 : 0.09)) * var11,
@@ -325,32 +325,32 @@ public final class HitFXModule extends Module {
                var16 ? 0.65 : (var15 ? 1.8 : 1.1),
                var16 ? 0.15 : (var15 ? 1.5 : 0.45),
                var16 ? 0.35 : (var17 ? 0.4 : 0.1),
-               ti.d.G
+               ti.Blend.G
             );
          }
 
          if (this.A.getValue() && this.M.getValue() && !this.b.G("Bloom")) {
-            this.k.p = var17 ? ti.i.R : ti.i.P;
-            this.Z(var1, var8, gd.h.E, 6.0 * var9, 0.025 * var11, 0.055 * var11, 0.25 * var13, 0.5 * var13, 3.0, 0.1, 0.0, ti.d.l);
+            this.k.p = var17 ? ti.Atlas.R : ti.Atlas.P;
+            this.Z(var1, var8, gd.Shape.E, 6.0 * var9, 0.025 * var11, 0.055 * var11, 0.25 * var13, 0.5 * var13, 3.0, 0.1, 0.0, ti.Blend.l);
          }
 
          if (this.l.getValue()) {
             this.k.T = this.k.V = false;
-            this.k.K = ti.y.w;
+            this.k.K = ti.Collision.w;
             this.k.J = 0.0;
             this.k.H = 1.0;
             this.k.P = Double.NaN;
-            this.k.p = var17 ? ti.i.R : ti.i.P;
+            this.k.p = var17 ? ti.Atlas.R : ti.Atlas.P;
             this.k.l = this.m();
             this.k.b = this.k();
             this.k.a = this.K.getValue();
-            this.k.z = ti.a.G;
-            this.k.Q = gd.h.d;
+            this.k.z = ti.SpawnShape.G;
+            this.k.Q = gd.Shape.d;
             this.k.G = 1;
             this.k.i = this.k.B = this.p.getValue();
             this.k.Z = this.g.getValue() * this.c.getValue();
             this.k.I = this.f.getValue();
-            this.k.x = ti.d.l;
+            this.k.x = ti.Blend.l;
             this.k.D = u9.u.i;
             var1.V(var7.ring(), this.k);
             if (var15 || var17) {
@@ -373,7 +373,7 @@ public final class HitFXModule extends Module {
    private void Z(
       gd var1,
       class_243 var2,
-      gd.h var3,
+      gd.Shape var3,
       double var4,
       double var6,
       double var8,
@@ -382,23 +382,23 @@ public final class HitFXModule extends Module {
       double var14,
       double var16,
       double var18,
-      ti.d var20
+      ti.Blend var20
    ) {
-      int var21 = var3 != gd.h.P && var3 != gd.h.E ? 0 : 1;
-      int var22 = var3 == gd.h.f ? 1 : 0;
-      this.k.K = var3 == gd.h.n ? ti.y.u : ti.y.w;
+      int var21 = var3 != gd.Shape.P && var3 != gd.Shape.E ? 0 : 1;
+      int var22 = var3 == gd.Shape.f ? 1 : 0;
+      this.k.K = var3 == gd.Shape.n ? ti.Collision.u : ti.Collision.w;
       this.k.J = var22 == 0 && var21 == 0 ? 0.025 : 0.0;
-      this.k.z = var22 != 0 ? ti.a.g : ti.a.L;
-      this.k.d = var3 == gd.h.m ? 0.65 : (var3 == gd.h.e ? 0.35 : 0.15);
+      this.k.z = var22 != 0 ? ti.SpawnShape.g : ti.SpawnShape.L;
+      this.k.d = var3 == gd.Shape.m ? 0.65 : (var3 == gd.Shape.e ? 0.35 : 0.15);
       this.k.l = var21 != 0 ? ei.W(this.m(), -1, 0.65) : ei.D(this.m(), var22 != 0 ? 0.52 : 0.92);
       this.k.b = ei.D(this.k(), var22 != 0 ? 0.16 : 0.65);
-      if (var3 == gd.h.m) {
+      if (var3 == gd.Shape.m) {
          this.k.l = this.k.b = -1;
       }
 
-      this.k.a = (this.K.getValue() && var20 == ti.d.l);
+      this.k.a = (this.K.getValue() && var20 == ti.Blend.l);
       this.k.r = var21 != 0 ? 0.65 : 1.0;
-      double var23 = var3 != gd.h.P && var3 != gd.h.E ? 0.0 : var14 * 0.95;
+      double var23 = var3 != gd.Shape.P && var3 != gd.Shape.E ? 0.0 : var14 * 0.95;
       this.k.o = this.Y.field_1352 * var23;
       this.k.g = this.Y.field_1351 * var23;
       this.k.c = this.Y.field_1350 * var23;
@@ -412,11 +412,11 @@ public final class HitFXModule extends Module {
       this.k.R = var16;
       this.k.v = var18;
       this.k.x = var20;
-      this.k.j = var21 != 0 ? 2.4 : (var3 == gd.h.e ? 0.8 : 1.4);
-      this.k.w = var3 == gd.h.m ? 3.2 : (var3 == gd.h.e ? 2.1 : (var3 == gd.h.n ? 5.0 : 3.0));
+      this.k.j = var21 != 0 ? 2.4 : (var3 == gd.Shape.e ? 0.8 : 1.4);
+      this.k.w = var3 == gd.Shape.m ? 3.2 : (var3 == gd.Shape.e ? 2.1 : (var3 == gd.Shape.n ? 5.0 : 3.0));
       this.k.D = var22 != 0 ? u9.u.i : u9.u.b;
       this.k.W = var22 != 0 ? u9.o.I : (var21 != 0 ? u9.o.D : u9.o.d);
-      if (this.isBrandPreset() && var3 == gd.h.g) {
+      if (this.isBrandPreset() && var3 == gd.Shape.g) {
          this.k.P = 0.0;
          this.k.w = 0.18;
       }

@@ -23,8 +23,8 @@ import org.joml.Vector3f;
 
 public final class f1 implements gq {
    public static final class_1921 I = class_1921.method_75940("blacklist_effects", class_12247.method_75927(f2.L).method_75937().method_75938());
-   private static final class_1921[][] a = new class_1921[ti.i.values().length][3];
-   private static final class_1921[][] q = new class_1921[ti.i.values().length][3];
+   private static final class_1921[][] a = new class_1921[ti.Atlas.values().length][3];
+   private static final class_1921[][] q = new class_1921[ti.Atlas.values().length][3];
    private static final class_1921 l;
    private static final double[] A = new double[60];
    private final double[] p = new double[18];
@@ -43,7 +43,7 @@ public final class f1 implements gq {
          .method_75938()
    );
    private boolean Q;
-   private ti.d t = ti.d.G;
+   private ti.Blend t = ti.Blend.G;
    private boolean W;
    private final cw X;
    private final class_4587 r;
@@ -86,7 +86,7 @@ public final class f1 implements gq {
    }
 
    @Override
-   public void blend(ti.d var1) {
+   public void blend(ti.Blend var1) {
       this.t = var1;
    }
 
@@ -95,7 +95,7 @@ public final class f1 implements gq {
       this.W = var1;
    }
 
-   public static class_1921 y(ti.d var0) {
+   public static class_1921 y(ti.Blend var0) {
       return L[var0.ordinal()];
    }
 
@@ -104,7 +104,7 @@ public final class f1 implements gq {
    }
 
    public static void L() {
-      for (class_1921 var3 : a[ti.i.P.ordinal()]) {
+      for (class_1921 var3 : a[ti.Atlas.P.ordinal()]) {
          f2.a(var3.method_73243());
       }
 
@@ -127,7 +127,7 @@ public final class f1 implements gq {
    }
 
    public static void P() {
-      for (class_1921 var3 : q[ti.i.P.ordinal()]) {
+      for (class_1921 var3 : q[ti.Atlas.P.ordinal()]) {
          f2.a(var3.method_73243());
       }
    }
@@ -288,7 +288,7 @@ public final class f1 implements gq {
       this.X
          .N(L[this.t.ordinal()])
          .method_22918(this.g, (float)(var1 - this.T.field_1352), (float)(var3 - this.T.field_1351), (float)(var5 - this.T.field_1350))
-         .method_39415(this.t == ti.d.j ? R(var7) : var7);
+         .method_39415(this.t == ti.Blend.j ? R(var7) : var7);
    }
 
    private void M(class_4588 var1, double var2, double var4, double var6, int var8) {
@@ -487,7 +487,7 @@ public final class f1 implements gq {
       double var32 = var24 * var12 - var20 * var16;
       double var34 = var20 * var14 - var22 * var12;
       class_4588 var36 = this.X.N(L[this.t.ordinal()]);
-      int var37 = this.t == ti.d.j ? 1 : 0;
+      int var37 = this.t == ti.Blend.j ? 1 : 0;
 
       for (int var38 = 0; var38 < 4; var38++) {
          double var39 = Math.max(0.0, var7 + (var38 / 2.0 - 1.0) * var9);
@@ -581,16 +581,16 @@ public final class f1 implements gq {
    }
 
    public void V(double var1, double var3, double var5, double var7, double var9, int var11) {
-      this.U(var1, var3, var5, var7, var9, var11, gd.h.L, 0.0, 0.0, 0.0);
+      this.U(var1, var3, var5, var7, var9, var11, gd.Shape.L, 0.0, 0.0, 0.0);
    }
 
-   public void U(double var1, double var3, double var5, double var7, double var9, int var11, gd.h var12, double var13, double var15, double var17) {
-      this.v(var1, var3, var5, var7, var9, var11, var12, var13, var15, var17, ti.i.P);
+   public void U(double var1, double var3, double var5, double var7, double var9, int var11, gd.Shape var12, double var13, double var15, double var17) {
+      this.v(var1, var3, var5, var7, var9, var11, var12, var13, var15, var17, ti.Atlas.P);
    }
 
-   public void p(double var1, double var3, double var5, double var7, double var9, double var11, double var13, double var15, double var17, int var19, gd.h var20) {
+   public void p(double var1, double var3, double var5, double var7, double var9, double var11, double var13, double var15, double var17, int var19, gd.Shape var20) {
       int var21 = W(var20);
-      class_4588 var22 = this.X.N(a[ti.i.P.ordinal()][this.t.ordinal()]);
+      class_4588 var22 = this.X.N(a[ti.Atlas.P.ordinal()][this.t.ordinal()]);
 
       for (int var23 = 0; var23 < 4; var23++) {
          double var24 = var23 != 0 && var23 != 3 ? 1.0 : -1.0;
@@ -606,7 +606,7 @@ public final class f1 implements gq {
       }
    }
 
-   private static int W(gd.h var0) {
+   private static int W(gd.Shape var0) {
       return switch (var0) {
          case f -> 0;
          case x -> 1;
@@ -620,12 +620,12 @@ public final class f1 implements gq {
       };
    }
 
-   public void v(double var1, double var3, double var5, double var7, double var9, int var11, gd.h var12, double var13, double var15, double var17, ti.i var19) {
+   public void v(double var1, double var3, double var5, double var7, double var9, int var11, gd.Shape var12, double var13, double var15, double var17, ti.Atlas var19) {
       int var20 = W(var12);
       double var21 = var19.aspect;
-      if (var12 == gd.h.E || var12 == gd.h.P) {
+      if (var12 == gd.Shape.E || var12 == gd.Shape.P) {
          var9 = Math.atan2(var13 * this.U.x + var15 * this.U.y + var17 * this.U.z, var13 * this.d.x + var15 * this.d.y + var17 * this.d.z);
-         var21 = var12 == gd.h.E ? 3.0 : 1.6;
+         var21 = var12 == gd.Shape.E ? 3.0 : 1.6;
       }
 
       class_4588 var23 = this.X.N((this.Q ? q : a)[var19.ordinal()][this.t.ordinal()]);
@@ -716,7 +716,7 @@ public final class f1 implements gq {
             .method_75938()
       );
 
-      for (ti.d var4 : ti.d.values()) {
+      for (ti.Blend var4 : ti.Blend.values()) {
          BlendFunction var5 = switch (var4) {
             case G -> BlendFunction.TRANSLUCENT;
             case l -> BlendFunction.LIGHTNING;
@@ -729,7 +729,7 @@ public final class f1 implements gq {
             .withDepthWrite(false)
             .withBlend(var5)
             .withCull(false);
-         if (var4 == ti.d.j) {
+         if (var4 == ti.Blend.j) {
             var6.withShaderDefine("PREMULTIPLIED");
          }
 
@@ -737,7 +737,7 @@ public final class f1 implements gq {
          lj.o(var6);
          RenderPipeline var8 = var6.withLocation(class_2960.method_60655("blacklist-client", "soft_sprites_" + var4.name().toLowerCase(Locale.ROOT))).build();
 
-         for (ti.i var12 : ti.i.values()) {
+         for (ti.Atlas var12 : ti.Atlas.values()) {
             a[var12.ordinal()][var4.ordinal()] = class_1921.method_75940(
                "blacklist_sprites_" + var12 + "_" + var4,
                class_12247.method_75927(var7)
@@ -747,7 +747,7 @@ public final class f1 implements gq {
             );
          }
 
-         for (ti.i var17 : ti.i.values()) {
+         for (ti.Atlas var17 : ti.Atlas.values()) {
             q[var17.ordinal()][var4.ordinal()] = class_1921.method_75940(
                "blacklist_soft_sprites_" + var17 + "_" + var4,
                class_12247.method_75927(var8)

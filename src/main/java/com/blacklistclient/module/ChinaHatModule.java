@@ -410,7 +410,7 @@ public final class ChinaHatModule extends Module {
          this.K++;
          this.S.clear();
          if (this.q == mc.field_1687) {
-            var1.blend(ti.d.G);
+            var1.blend(ti.Blend.G);
             double var3 = qo.x();
             byte var5 = 0;
 

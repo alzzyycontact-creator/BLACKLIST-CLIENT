@@ -138,7 +138,7 @@ public final class PlayerTrailModule extends Module {
             boolean var15 = false;
             byte var14 = (byte)var21;
             var21 = Integer.signum(var14);
-            var3.D = ((var21 | -var21) >>> 31 ^ 1) == 0 ? ti.d.G : ti.d.l;
+            var3.D = ((var21 | -var21) >>> 31 ^ 1) == 0 ? ti.Blend.G : ti.Blend.l;
             var3.d = this.T.getValue();
             var3.K = this.N.getValue();
             var3.R = this.z.getValue();
@@ -230,9 +230,9 @@ public final class PlayerTrailModule extends Module {
       int var5 = this.c.getValue();
       var1.t = 3;
       var1.G = 1;
-      var1.z = ti.a.O;
+      var1.z = ti.SpawnShape.O;
       var1.A = var2;
-      var1.x = ti.d.l;
+      var1.x = ti.Blend.l;
       var1.a = this.z.getValue();
       var1.f = (int)Math.round(140.0 + 260.0 * this.d.getValue());
       var1.l = ei.R(var4, 0.9);
@@ -317,14 +317,14 @@ public final class PlayerTrailModule extends Module {
       }
    }
 
-   private gd.h D(double var1) {
+   private gd.Shape D(double var1) {
       return switch ((String)this.y.getValue()) {
-         case "Glow" -> var1 < 0.72 ? gd.h.f : gd.h.P;
-         case "Comet" -> var1 < 0.6 ? gd.h.E : (var1 < 0.85 ? gd.h.P : gd.h.L);
-         case "Helix" -> var1 < 0.5 ? gd.h.t : gd.h.f;
-         case "Stardust" -> var1 < 0.5 ? gd.h.L : (var1 < 0.75 ? gd.h.t : gd.h.f);
-         case "Ghost Echo" -> var1 < 0.6 ? gd.h.t : gd.h.f;
-         default -> var1 < 0.7 ? gd.h.x : gd.h.f;
+         case "Glow" -> var1 < 0.72 ? gd.Shape.f : gd.Shape.P;
+         case "Comet" -> var1 < 0.6 ? gd.Shape.E : (var1 < 0.85 ? gd.Shape.P : gd.Shape.L);
+         case "Helix" -> var1 < 0.5 ? gd.Shape.t : gd.Shape.f;
+         case "Stardust" -> var1 < 0.5 ? gd.Shape.L : (var1 < 0.75 ? gd.Shape.t : gd.Shape.f);
+         case "Ghost Echo" -> var1 < 0.6 ? gd.Shape.t : gd.Shape.f;
+         default -> var1 < 0.7 ? gd.Shape.x : gd.Shape.f;
       };
    }
 

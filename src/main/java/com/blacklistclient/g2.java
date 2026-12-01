@@ -484,14 +484,14 @@ public final class g2 {
          L(var1, var10.method_1031(0.0, 0.045, 0.0), var55 * 1.05, ei.R(var12, var52 * 0.14 * var6));
       }
 
-      var1.blend(var8 ? ti.d.l : ti.d.G);
+      var1.blend(var8 ? ti.Blend.l : ti.Blend.G);
       if (!var8) {
          this.r(var1, var9, var2, var4, var5);
       }
 
       this.w(var1, var10, var2, var4, var5, var8 ? 0.35 * var6 : 1.0);
       this.r(var1, var9, var10, var2, var4, var5, var8 ? 0.4 * var6 : 1.0, var8);
-      var1.blend(ti.d.l);
+      var1.blend(ti.Blend.l);
    }
 
    public double H(double var1) {
@@ -592,7 +592,7 @@ public final class g2 {
                var30 * var50,
                var32 * var50,
                ei.R(var18, var14 * var7),
-               gd.h.e
+               gd.Shape.e
             );
          }
       }
@@ -661,14 +661,14 @@ public final class g2 {
             var20 * var22,
             var16 * var18 * var22,
             var13,
-            gd.h.e
+            gd.Shape.e
          );
       }
    }
 
    private static void v(f1 var0, class_243 var1, double var2, int var4) {
       if (var4 >>> 24 > 0) {
-         var0.U(var1.field_1352, var1.field_1351, var1.field_1350, var2, 0.0, var4, gd.h.f, 0.0, 0.0, 0.0);
+         var0.U(var1.field_1352, var1.field_1351, var1.field_1350, var2, 0.0, var4, gd.Shape.f, 0.0, 0.0, 0.0);
       }
    }
 

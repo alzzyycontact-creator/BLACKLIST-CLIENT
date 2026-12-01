@@ -12,7 +12,7 @@ public final class ce {
    private long Q;
    public ce.b J = ce.b.p;
    public u9.u W;
-   public ti.d D;
+   public ti.Blend D;
    public double K;
    public double d;
    public boolean R;
@@ -24,7 +24,7 @@ public final class ce {
 
    public ce() {
       this.W = u9.u.W;
-      this.D = ti.d.G;
+      this.D = ti.Blend.G;
       this.K = 1.2;
       this.d = 0.12;
       this.R = true;
@@ -215,7 +215,7 @@ public final class ce {
          }
       }
 
-      var1.blend(ti.d.G);
+      var1.blend(ti.Blend.G);
       c5.w("Trails", var4);
    }
 
@@ -243,14 +243,14 @@ public final class ce {
       ce.y X;
       final qd.x t = new qd.x(512);
       final qd.p h = new qd.p();
-      ti.d n;
+      ti.Blend n;
       boolean k;
       boolean i;
       boolean Q;
    }
 
-   public record y(double lifetime, double width, int from, int to, boolean glow, boolean smoothing, ti.d blend, ce.b widthCurve, u9.u alphaCurve) {
-      public y(double lifetime, double width, int from, int to, boolean glow, boolean smoothing, ti.d blend, ce.b widthCurve, u9.u alphaCurve) {
+   public record y(double lifetime, double width, int from, int to, boolean glow, boolean smoothing, ti.Blend blend, ce.b widthCurve, u9.u alphaCurve) {
+      public y(double lifetime, double width, int from, int to, boolean glow, boolean smoothing, ti.Blend blend, ce.b widthCurve, u9.u alphaCurve) {
          if (Double.isFinite(lifetime) && !(lifetime <= 0.0) && Double.isFinite(width) && !(width <= 0.0)) {
             Objects.requireNonNull(blend);
             Objects.requireNonNull(widthCurve);

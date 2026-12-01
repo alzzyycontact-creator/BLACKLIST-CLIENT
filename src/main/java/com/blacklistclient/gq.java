@@ -5,7 +5,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 public interface gq {
-   void blend(ti.d var1);
+   void blend(ti.Blend var1);
 
    default void solid(boolean var1) {
    }

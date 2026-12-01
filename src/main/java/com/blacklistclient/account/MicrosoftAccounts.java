@@ -528,7 +528,7 @@ public final class MicrosoftAccounts {
 
          try {
             this.pending = this.worker.submit(() -> {
-               Object var8 = null;
+               T var8 = null;
 
                try {
                   var8 = var3.call();
@@ -537,7 +537,7 @@ public final class MicrosoftAccounts {
                      return;
                   }
 
-                  Object var9x = var8;
+                  T var9x = var8;
                   var5.execute(() -> {
                      if (!this.current(var6, var1)) {
                         discard(var9x);

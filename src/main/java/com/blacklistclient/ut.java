@@ -41,25 +41,25 @@ public final class ut {
       K(var0, var1, var8, var9);
       Vector3f var10 = var0.viewer(var1, new Vector3f());
       float var11 = 1.0F + 0.07F * (float)Math.sin(var6 * 1.5);
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
       u(var0, var1, var8, var9 * var11, var6, var10);
-      var0.blend(ti.d.l);
+      var0.blend(ti.Blend.l);
       H(var0, var1, var8, var9 * var11, var6, var10);
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
    }
 
    public static void U(gq var0, Matrix4f var1, double var2, double var4, double var6) {
       float var8 = (float)var2;
       float var9 = (float)Math.clamp(var4, 0.0, 1.0);
       K(var0, var1, var8, var9);
-      var0.blend(ti.d.l);
+      var0.blend(ti.Blend.l);
       H(var0, var1, var8, var9, var6, var0.viewer(var1, new Vector3f()));
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
    }
 
    private static void K(gq var0, Matrix4f var1, float var2, float var3) {
       int var4 = (int)(var3 * 255.0F) << 24;
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
       var0.solid(var3 >= 0.995);
 
       try {

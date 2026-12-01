@@ -310,7 +310,7 @@ public final class e8 {
             double var17 = u8.S((var2 - 2.6) / 0.6);
             int var19 = ei.W(var4, -10656141, var17 * 0.7);
             if (!var8) {
-               var0.blend(ti.d.G);
+               var0.blend(ti.Blend.G);
                var10.N(var0, var9, var15);
                var10.B(var0, var9, var2, var19, var15 * (1.0 - var17 * 0.6));
                var10.j(var0, var9, var2, var4, var5, var17, var15);
@@ -319,7 +319,7 @@ public final class e8 {
                var10.n(var0, var9, var2, var6 * var13);
             }
 
-            var0.blend(ti.d.l);
+            var0.blend(ti.Blend.l);
             var10.V(var0, var9, var2, var19, var15 * (var8 ? 0.8 : 1.0));
             var10.k(var0, var9, var2, var19, var5, var15);
             var10.T(var0, var9, var2, var5, var15);

@@ -8,7 +8,7 @@ public final class c {
    }
 
    public static void z(f1 var0, u8 var1, u8.s[] var2, double var3, int var5, int var6, boolean var7, double var8, yt.l var10, jo.c var11, g4.j var12) {
-      var0.blend(ti.d.l);
+      var0.blend(ti.Blend.l);
       double var13 = (var7 ? 0.55 : 1.0) * Math.clamp(var8, 0.0, 1.0);
       switch (var1.q) {
          case H:

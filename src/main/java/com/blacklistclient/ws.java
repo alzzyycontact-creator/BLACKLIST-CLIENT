@@ -59,18 +59,18 @@ public final class ws {
    }
 
    public static boolean L(RenderPipeline var0) {
-      return var0 == ws.t.C || var0 == ws.t.b || var0 == ws.t.M || var0 == ws.t.W || var0 == ws.t.l || var0 == ws.t.o;
+      return var0 == ws.Pipelines.C || var0 == ws.Pipelines.b || var0 == ws.Pipelines.M || var0 == ws.Pipelines.W || var0 == ws.Pipelines.l || var0 == ws.Pipelines.o;
    }
 
    public static RenderPipeline i(RenderPipeline var0) {
-      if (L(var0) && var0 != ws.t.o) {
+      if (L(var0) && var0 != ws.Pipelines.o) {
          c = true;
-         if (var0 == ws.t.l) {
-            return Y ? ws.t.F : null;
+         if (var0 == ws.Pipelines.l) {
+            return Y ? ws.Pipelines.F : null;
          } else if (!V) {
             return null;
          } else {
-            return var0 == ws.t.C ? ws.t.Y : (var0 == ws.t.b ? ws.t.c : (var0 == ws.t.M ? ws.t.y : ws.t.k));
+            return var0 == ws.Pipelines.C ? ws.Pipelines.Y : (var0 == ws.Pipelines.b ? ws.Pipelines.c : (var0 == ws.Pipelines.M ? ws.Pipelines.y : ws.Pipelines.k));
          }
       } else {
          return null;
@@ -80,10 +80,10 @@ public final class ws {
    public static void n() {
       if (w && !h && !A) {
          try {
-            f2.a(ws.t.C);
-            f2.a(ws.t.b);
-            f2.a(ws.t.M);
-            f2.a(ws.t.W);
+            f2.a(ws.Pipelines.C);
+            f2.a(ws.Pipelines.b);
+            f2.a(ws.Pipelines.M);
+            f2.a(ws.Pipelines.W);
             h = true;
             q8.G("UI", "Smooth GUI/HUD fills, one-pixel rims, focus rings and soft glows ready; native batching and clipping retained");
          } catch (RuntimeException var5) {
@@ -94,7 +94,7 @@ public final class ws {
 
       if (k && h && !l && !n) {
          try {
-            f2.a(ws.t.l);
+            f2.a(ws.Pipelines.l);
             l = true;
             q8.G("UI", "Selected-card contour light ready");
          } catch (RuntimeException var4) {
@@ -105,7 +105,7 @@ public final class ws {
 
       if (Z && h && !a && !D) {
          try {
-            f2.a(ws.t.o);
+            f2.a(ws.Pipelines.o);
             a = true;
             q8.G("UI", "Rounded click ripples ready");
          } catch (RuntimeException var3) {
@@ -116,10 +116,10 @@ public final class ws {
 
       if (c && h && !V && !S) {
          try {
-            f2.a(ws.t.Y);
-            f2.a(ws.t.c);
-            f2.a(ws.t.y);
-            f2.a(ws.t.k);
+            f2.a(ws.Pipelines.Y);
+            f2.a(ws.Pipelines.c);
+            f2.a(ws.Pipelines.y);
+            f2.a(ws.Pipelines.k);
             V = true;
             q8.G("UI", "World Menu rounded shapes ready: split and clipped exactly on the panel");
          } catch (RuntimeException var2) {
@@ -130,7 +130,7 @@ public final class ws {
 
       if (c && V && l && !Y && !L) {
          try {
-            f2.a(ws.t.F);
+            f2.a(ws.Pipelines.F);
             Y = true;
          } catch (RuntimeException var1) {
             L = true;
@@ -165,7 +165,7 @@ public final class ws {
                int var8 = fp.R(var6);
                if (var8 >>> 24 != 0) {
                   var0.field_59826
-                     .method_70919(new ws.l(var0.method_51448(), var1, var2, var3, var4, N(var7, var3, var4), var8, var0.field_44659.method_70863()));
+                     .method_70919(new ws.RoundedQuad(var0.method_51448(), var1, var2, var3, var4, N(var7, var3, var4), var8, var0.field_44659.method_70863()));
                }
             }
          }
@@ -195,7 +195,7 @@ public final class ws {
                   var6 = fp.R(var6);
                   var7 = fp.R(var7);
                   if (var6 >>> 24 != 0 || var7 >>> 24 != 0) {
-                     var0.field_59826.method_70919(new ws.l(var0.method_51448(), var1, var2, var3, var4, var8, var6, var7, var0.field_44659.method_70863()));
+                     var0.field_59826.method_70919(new ws.RoundedQuad(var0.method_51448(), var1, var2, var3, var4, var8, var6, var7, var0.field_44659.method_70863()));
                   }
                }
             }
@@ -226,7 +226,7 @@ public final class ws {
             var6 = fp.R(var6);
             var7 = fp.R(var7);
             if (var6 >>> 24 != 0 || var7 >>> 24 != 0) {
-               var0.field_59826.method_70919(new ws.l(var0.method_51448(), var1, var2, var3, var4, var8, var6, var7, true, var0.field_44659.method_70863()));
+               var0.field_59826.method_70919(new ws.RoundedQuad(var0.method_51448(), var1, var2, var3, var4, var8, var6, var7, true, var0.field_44659.method_70863()));
             }
          }
       }
@@ -243,7 +243,7 @@ public final class ws {
             if (var6 >>> 24 != 0) {
                var0.field_59826
                   .method_70919(
-                     new ws.l(
+                     new ws.RoundedQuad(
                         new Matrix3x2f(var0.method_51448()),
                         var1,
                         var2,
@@ -255,7 +255,7 @@ public final class ws {
                         true,
                         true,
                         var0.field_44659.method_70863(),
-                        ws.l.bounds(var0.method_51448(), var1, var2, var3, var4, var0.field_44659.method_70863())
+                        ws.RoundedQuad.bounds(var0.method_51448(), var1, var2, var3, var4, var0.field_44659.method_70863())
                      )
                   );
             }
@@ -274,7 +274,7 @@ public final class ws {
                float var10 = var6 + 1.0F;
                var0.field_59826
                   .method_70919(
-                     new ws.l(
+                     new ws.RoundedQuad(
                         new Matrix3x2f(var0.method_51448()),
                         var1,
                         var2,
@@ -287,7 +287,7 @@ public final class ws {
                         false,
                         var10,
                         var0.field_44659.method_70863(),
-                        ws.l.bounds(var0.method_51448(), var1, var2, var3, var4, var10, var0.field_44659.method_70863())
+                        ws.RoundedQuad.bounds(var0.method_51448(), var1, var2, var3, var4, var10, var0.field_44659.method_70863())
                      )
                   );
             }
@@ -306,7 +306,7 @@ public final class ws {
                float var11 = Math.max(0.0F, var6) + 1.0F;
                var0.field_59826
                   .method_70919(
-                     new ws.l(
+                     new ws.RoundedQuad(
                         new Matrix3x2f(var0.method_51448()),
                         var1,
                         var2,
@@ -320,7 +320,7 @@ public final class ws {
                         var11,
                         (float)(var7 - Math.floor(var7)),
                         var0.field_44659.method_70863(),
-                        ws.l.bounds(var0.method_51448(), var1, var2, var3, var4, var11, var0.field_44659.method_70863())
+                        ws.RoundedQuad.bounds(var0.method_51448(), var1, var2, var3, var4, var11, var0.field_44659.method_70863())
                      )
                   );
             }
@@ -350,7 +350,7 @@ public final class ws {
                         var8 / var10,
                         var9,
                         var0.field_44659.method_70863(),
-                        ws.l.bounds(var0.method_51448(), var1, var2, var3, var4, var0.field_44659.method_70863())
+                        ws.RoundedQuad.bounds(var0.method_51448(), var1, var2, var3, var4, var0.field_44659.method_70863())
                      )
                   );
             }
@@ -358,7 +358,7 @@ public final class ws {
       }
    }
 
-   public record l(
+   public record RoundedQuad(
       Matrix3x2fc pose,
       float x,
       float y,
@@ -374,7 +374,7 @@ public final class ws {
       class_8030 scissorArea,
       class_8030 bounds
    ) implements class_11244 {
-      public l(
+      public RoundedQuad(
          Matrix3x2fc var1,
          float var2,
          float var3,
@@ -392,7 +392,7 @@ public final class ws {
          this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, -1.0F, var12, var13);
       }
 
-      public l(
+      public RoundedQuad(
          Matrix3x2fc var1,
          float var2,
          float var3,
@@ -409,15 +409,15 @@ public final class ws {
          this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, 1.0F, var11, var12);
       }
 
-      public l(Matrix3x2fc var1, float var2, float var3, float var4, float var5, float var6, int var7, class_8030 var8) {
+      public RoundedQuad(Matrix3x2fc var1, float var2, float var3, float var4, float var5, float var6, int var7, class_8030 var8) {
          this(var1, var2, var3, var4, var5, var6, var7, var7, var8);
       }
 
-      public l(Matrix3x2fc var1, float var2, float var3, float var4, float var5, float var6, int var7, int var8, class_8030 var9) {
+      public RoundedQuad(Matrix3x2fc var1, float var2, float var3, float var4, float var5, float var6, int var7, int var8, class_8030 var9) {
          this(var1, var2, var3, var4, var5, var6, var7, var8, false, var9);
       }
 
-      public l(Matrix3x2fc var1, float var2, float var3, float var4, float var5, float var6, int var7, int var8, boolean var9, class_8030 var10) {
+      public RoundedQuad(Matrix3x2fc var1, float var2, float var3, float var4, float var5, float var6, int var7, int var8, boolean var9, class_8030 var10) {
          this(new Matrix3x2f(var1), var2, var3, var4, var5, var6, var7, var8, var9, false, var10, bounds(var1, var2, var3, var4, var5, var10));
       }
 
@@ -443,7 +443,7 @@ public final class ws {
       }
 
       public RenderPipeline comp_4055() {
-         return this.contourLight() ? ws.t.l : (this.glow() ? ws.t.W : (this.ring ? ws.t.M : (this.rim ? ws.t.b : ws.t.C)));
+         return this.contourLight() ? ws.Pipelines.l : (this.glow() ? ws.Pipelines.W : (this.ring ? ws.Pipelines.M : (this.rim ? ws.Pipelines.b : ws.Pipelines.C)));
       }
 
       public class_11231 comp_4056() {
@@ -497,7 +497,7 @@ public final class ws {
       class_8030 bounds
    ) implements class_11244 {
       public RenderPipeline comp_4055() {
-         return ws.t.o;
+         return ws.Pipelines.o;
       }
 
       public class_11231 comp_4056() {
@@ -539,7 +539,7 @@ public final class ws {
       }
    }
 
-   private static final class t {
+   private static final class Pipelines {
       static final RenderPipeline C = d(0, false);
       static final RenderPipeline b = d(1, false);
       static final RenderPipeline M = d(2, false);

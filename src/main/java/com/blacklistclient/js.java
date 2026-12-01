@@ -244,12 +244,12 @@ public final class js {
       this.N.C = this.N.q = 0.0;
       this.N.D = u9.u.M;
       this.N.W = u9.o.G;
-      this.N.Q = gd.h.f;
+      this.N.Q = gd.Shape.f;
    }
 
    private void O() {
       this.v();
-      this.N.Q = this.b.nextDouble() < 0.2 ? gd.h.L : gd.h.f;
+      this.N.Q = this.b.nextDouble() < 0.2 ? gd.Shape.L : gd.Shape.f;
       this.N.i = 3.0;
       this.N.B = 6.0;
       this.N.M = this.Q.size * 0.022;
@@ -303,7 +303,7 @@ public final class js {
       this.N.e = 3.0 + this.b.nextDouble() * 3.5;
       this.N.D = u9.u.b;
       int var27 = var4 == 0 && this.b.nextDouble() < 0.12 ? 1 : 0;
-      this.N.Q = var27 != 0 ? gd.h.L : gd.h.f;
+      this.N.Q = var27 != 0 ? gd.Shape.L : gd.Shape.f;
       this.N.W = var27 != 0 ? u9.o.G : u9.o.d;
       double var20 = this.Q.size * (0.02 + this.b.nextDouble() * 0.032) * (var4 != 0 ? 2.6 : (var5 != 0 ? 1.2 : 1.0));
       this.N.M = this.N.F = var20;
@@ -315,7 +315,7 @@ public final class js {
 
    private void m(js.b var1) {
       this.v();
-      this.N.Q = gd.h.P;
+      this.N.Q = gd.Shape.P;
       this.N.G = 3;
       this.N.i = 0.25;
       this.N.B = 0.55;
@@ -335,7 +335,7 @@ public final class js {
 
    private void R(i3.j var1, double var2) {
       this.v();
-      this.N.Q = gd.h.d;
+      this.N.Q = gd.Shape.d;
       this.N.m = var1.normal();
       this.N.i = this.N.B = 0.42;
       this.N.Z = Math.clamp(var2 * 7.0, 0.12, 0.45);
@@ -346,7 +346,7 @@ public final class js {
       this.N.b = ei.R(this.Q.secondary, 0.1);
       class_243 var4 = var1.point().method_1019(var1.normal().method_1021(0.012));
       this.G.V(var4, this.N);
-      this.N.Q = gd.h.f;
+      this.N.Q = gd.Shape.f;
       this.N.G = 2;
       this.N.i = 0.18;
       this.N.B = 0.32;
@@ -426,7 +426,7 @@ public final class js {
    public void q(f1 var1, boolean var2) {
       if (!var2 || this.e) {
          this.G.v(var1, this.q, this.r, var2);
-         var1.blend(ti.d.l);
+         var1.blend(ti.Blend.l);
 
          for (int var3 = 0; var3 < this.z; var3++) {
             js.t var4 = this.S[var3];
@@ -471,11 +471,11 @@ public final class js {
 
             if (var4.L) {
                class_243 var18 = var4.k[0];
-               var1.U(var18.field_1352, var18.field_1351, var18.field_1350, var4.V * 1.5, 0.0, var4.g, gd.h.f, 0.0, 0.0, 0.0);
+               var1.U(var18.field_1352, var18.field_1351, var18.field_1350, var4.V * 1.5, 0.0, var4.g, gd.Shape.f, 0.0, 0.0, 0.0);
             }
          }
 
-         var1.blend(ti.d.G);
+         var1.blend(ti.Blend.G);
       }
    }
 

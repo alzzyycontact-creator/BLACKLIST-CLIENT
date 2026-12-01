@@ -116,7 +116,7 @@ public final class wx {
          int var7 = Math.max(0, var5 - this.e.I());
 
          for (int var8 = 0; var8 < Math.min(var7, var6); var8++) {
-            this.m.Q = (this.K + var8) % 3 == 0 ? gd.h.L : gd.h.f;
+            this.m.Q = (this.K + var8) % 3 == 0 ? gd.Shape.L : gd.Shape.f;
             this.e.V(this.K(var1, var2), this.m);
          }
       }
@@ -164,12 +164,12 @@ public final class wx {
                ei.D(var2.tailColor, var2.opacity * 0.3 * var14),
                var2.bloom,
                true,
-               ti.d.l,
+               ti.Blend.l,
                ce.b.P,
                u9.u.W
             );
             this.I.i(var11, this.N[var11], var10);
-            this.m.Q = gd.h.f;
+            this.m.Q = gd.Shape.f;
             this.m.f = 2048;
             this.m.G = 1;
             this.m.i = this.m.B = 0.15;
@@ -271,14 +271,14 @@ public final class wx {
       this.e.v(var1, var2, var3, var4);
       this.I.t(var1, var3, var4);
       if (!var4 || this.n) {
-         var1.blend(ti.d.l);
+         var1.blend(ti.Blend.l);
 
          for (int var5 = 0; var5 < this.b; var5++) {
             wx.w var6 = this.Q[var5];
-            var1.U(var6.position.field_1352, var6.position.field_1351, var6.position.field_1350, var6.size, 0.0, var6.color, gd.h.x, 0.0, 0.0, 0.0);
+            var1.U(var6.position.field_1352, var6.position.field_1351, var6.position.field_1350, var6.size, 0.0, var6.color, gd.Shape.x, 0.0, 0.0, 0.0);
          }
 
-         var1.blend(ti.d.G);
+         var1.blend(ti.Blend.G);
       }
    }
 

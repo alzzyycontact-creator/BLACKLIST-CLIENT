@@ -16,7 +16,7 @@ public class q6b2d1d31a752a8a6 {
    @Inject(method = "method_3056", at = @At("HEAD"), cancellable = true)
    private void N(class_2394 var1, double var2, double var4, double var6, double var8, double var10, double var12, CallbackInfoReturnable<class_703> var14) {
       class_2396 var15 = var1.method_10295();
-      HitFXModule var16 = HitFXModule.H();
+      HitFXModule var16 = HitFXModule.getInstance();
       if (var16 != null) {
          if ((
                var15 == class_2398.field_11251

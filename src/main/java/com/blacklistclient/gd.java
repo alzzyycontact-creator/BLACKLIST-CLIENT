@@ -134,7 +134,7 @@ public final class gd {
          var12.O = -Math.max(0.0, var2.J);
          var12.J = Math.max(0.05, this.L(var2.i, var2.B));
          var12.D = Math.max(0.001, this.L(var2.M, var2.F));
-         if (var2.K != ti.y.w && Double.isFinite(var2.S)) {
+         if (var2.K != ti.Collision.w && Double.isFinite(var2.S)) {
             var12.e = var12.M = Math.max(var12.e, var2.S + var12.D * 1.2 + 0.002);
          }
 
@@ -168,7 +168,7 @@ public final class gd {
          var12.C = var2.D;
          var12.p = var2.W;
          var12.K = var2.x;
-         var12.u = var2.Q == gd.h.m ? var2.l : ei.W(var2.l, var2.b, this.t.nextDouble() * 0.35);
+         var12.u = var2.Q == gd.Shape.m ? var2.l : ei.W(var2.l, var2.b, this.t.nextDouble() * 0.35);
          var12.V = var2.b;
          var12.r = var2.a;
          if (var12.r) {
@@ -182,7 +182,7 @@ public final class gd {
          var12.g = var2.m.field_1351;
          var12.P = var2.m.field_1350;
          var12.t = var12.b = var12.T = var12.E = 0.0;
-         if (var12.U == gd.h.m || var12.U == gd.h.n) {
+         if (var12.U == gd.Shape.m || var12.U == gd.Shape.n) {
             var12.t = this.L(0.0, Math.PI * 2);
             var12.b = this.L(0.0, Math.PI * 2);
             var12.T = this.L(-2.4, 2.4);
@@ -201,7 +201,7 @@ public final class gd {
       }
    }
 
-   public void u(class_243 var1, gd.h var2, int var3, double var4, double var6, int var8, int var9, boolean var10, double var11) {
+   public void u(class_243 var1, gd.Shape var2, int var3, double var4, double var6, int var8, int var9, boolean var10, double var11) {
       ti var13 = new ti();
       var13.Q = var2;
       var13.G = var3;
@@ -235,7 +235,7 @@ public final class gd {
                var5.m = var5.d;
                var5.M = var5.e;
                var5.Y = var5.s;
-               if (var5.O >= 0.0 && var5.U != gd.h.d && !var5.S) {
+               if (var5.O >= 0.0 && var5.U != gd.Shape.d && !var5.S) {
                   if (var5.G) {
                      var5.d = var5.d + var5.L * 0.05 * var1;
                      var5.e = var5.e + var5.Z * 0.05 * var1;
@@ -263,7 +263,7 @@ public final class gd {
                      i(var5, var1);
                   }
 
-                  if (var3 != null && var5.F != ti.y.w) {
+                  if (var3 != null && var5.F != ti.Collision.w) {
                      Q(var5, var3);
                   }
                }
@@ -280,7 +280,7 @@ public final class gd {
       class_243 var2 = new class_243(var0.m, var0.M, var0.Y);
       class_243 var3 = new class_243(var0.d, var0.e, var0.s);
       if (!(var2.method_1025(var3) < 1.0E-12)) {
-         double var4 = var0.U == gd.h.n ? var0.D * 1.2 : 0.015;
+         double var4 = var0.U == gd.Shape.n ? var0.D * 1.2 : 0.015;
          c5.V("Particle surface queries", 1L);
          i3.j var6 = var1.U(var2.method_1031(0.0, -var4, 0.0), var3.method_1031(0.0, -var4, 0.0));
          if (var6 != null) {
@@ -290,7 +290,7 @@ public final class gd {
             var0.s = var6.point().field_1350 + var7.field_1350 * 0.002;
             double var8 = var0.L * var7.field_1352 + var0.Z * var7.field_1351 + var0.f * var7.field_1350;
             if (!(var8 >= 0.0)) {
-               int var10 = !(var7.field_1351 > 0.5) || var0.F != ti.y.o && !(-var8 < 0.55) ? 0 : 1;
+               int var10 = !(var7.field_1351 > 0.5) || var0.F != ti.Collision.o && !(-var8 < 0.55) ? 0 : 1;
                if (var10 != 0) {
                   var0.S = true;
                   var0.L = var0.Z = var0.f = 0.0;
@@ -298,11 +298,11 @@ public final class gd {
                   var0.t = var0.t + var0.O * var0.T;
                   var0.b = var0.b + var0.O * var0.E;
                   var0.I = var0.T = var0.E = 0.0;
-                  if (var0.U == gd.h.n) {
+                  if (var0.U == gd.Shape.n) {
                      var0.e = var6.point().field_1351 + e.k(var0.D, var0.t, var0.b) + 0.002;
                   }
                } else {
-                  double var11 = var0.F == ti.y.u ? 0.38 : 0.08;
+                  double var11 = var0.F == ti.Collision.u ? 0.38 : 0.08;
                   var0.L = (var0.L - (1.0 + var11) * var8 * var7.field_1352) * 0.72;
                   var0.Z = (var0.Z - (1.0 + var11) * var8 * var7.field_1351) * 0.72;
                   var0.f = (var0.f - (1.0 + var11) * var8 * var7.field_1350) * 0.72;
@@ -381,8 +381,8 @@ public final class gd {
                double var28 = var8.j == 1.0 ? var8.C.E(var23) : Math.pow(var8.C.E(var23), var8.j);
                int var30 = var8.G ? var27 & 16777215 | Math.clamp(Math.round((var27 >>> 24) * var28), 0, 255) << 24 : ei.R(var27, var28);
                if (var30 >>> 24 != 0) {
-                  double var31 = var8.U == gd.h.d ? var8.h * (1.0 - Math.pow(1.0 - var23, 3.0)) : var25;
-                  double var33 = var8.U == gd.h.d ? var31 + Math.abs(var8.W) : Math.abs(var25) * 5.0;
+                  double var31 = var8.U == gd.Shape.d ? var8.h * (1.0 - Math.pow(1.0 - var23, 3.0)) : var25;
+                  double var33 = var8.U == gd.Shape.d ? var31 + Math.abs(var8.W) : Math.abs(var25) * 5.0;
                   if (var3 == null
                      || var3.method_23093(new class_238(var11 - var33, var13 - var33, var15 - var33, var11 + var33, var13 + var33, var15 + var33))) {
                      gd.z var35 = this.V[this.d];
@@ -407,9 +407,9 @@ public final class gd {
                      var35.t = var8.U;
                      var35.u = var8.K;
                      var35.O = var8.q;
-                     var35.V = !(var8.U != gd.h.g && var8.U != gd.h.f);
+                     var35.V = !(var8.U != gd.Shape.g && var8.U != gd.Shape.f);
                      var35.w = var17 * var17 + var19 * var19 + var21 * var21;
-                     var6 |= var35.u != ti.d.l ? 1 : 0;
+                     var6 |= var35.u != ti.Blend.l ? 1 : 0;
                      this.M[this.d++] = var35;
                      if (var35.m) {
                         this.h++;
@@ -437,17 +437,17 @@ public final class gd {
       for (int var8 = 0; var8 < this.d; var8++) {
          gd.z var9 = this.M[var8];
          if (!var4 || var9.m) {
-            if (var7 != null && (var9.u != ti.d.l || var7.u != ti.d.l) && !Q(var7, var9)) {
+            if (var7 != null && (var9.u != ti.Blend.l || var7.u != ti.Blend.l) && !Q(var7, var9)) {
                var1.s();
             }
 
             var1.blend(var9.u);
             var1.I(var9.V);
-            if (var9.t == gd.h.d) {
+            if (var9.t == gd.Shape.d) {
                var1.E(var9.c, var9.k, var9.B, var9.Q, var9.F, var9.j, var9.l, var9.L, var9.A);
-            } else if (var9.t == gd.h.m) {
+            } else if (var9.t == gd.Shape.m) {
                var1.X(var9.c, var9.k, var9.B, var9.d, var9.W, var9.i, var9.z, var9.y, var9.j);
-            } else if (var9.t == gd.h.n) {
+            } else if (var9.t == gd.Shape.n) {
                var1.X(var9.c, var9.k, var9.B, var9.d, var9.W, var9.i, var9.z, var9.j);
             } else {
                var1.v(var9.c, var9.k, var9.B, var9.d, var9.W, var9.j, var9.t, var9.q, var9.T, var9.Z, var9.O);
@@ -458,7 +458,7 @@ public final class gd {
       }
 
       var1.I(false);
-      var1.blend(ti.d.G);
+      var1.blend(ti.Blend.G);
       c5.w("Particles", var5);
    }
 
@@ -466,12 +466,12 @@ public final class gd {
       return var0.u == var1.u
          && var0.V == var1.V
          && var0.O == var1.O
-         && (var0.t == gd.h.m ? 1 : 0) == (var1.t == gd.h.m ? 1 : 0)
-         && (var0.t == gd.h.n ? 1 : 0) == (var1.t == gd.h.n ? 1 : 0)
-         && (var0.t == gd.h.d ? 1 : 0) == (var1.t == gd.h.d ? 1 : 0);
+         && (var0.t == gd.Shape.m ? 1 : 0) == (var1.t == gd.Shape.m ? 1 : 0)
+         && (var0.t == gd.Shape.n ? 1 : 0) == (var1.t == gd.Shape.n ? 1 : 0)
+         && (var0.t == gd.Shape.d ? 1 : 0) == (var1.t == gd.Shape.d ? 1 : 0);
    }
 
-   public enum h {
+   public enum Shape {
       P,
       f,
       x,
@@ -526,7 +526,7 @@ public final class gd {
       double i;
       double g;
       double P;
-      ti.y F;
+      ti.Collision F;
       boolean S;
       int u;
       int V;
@@ -536,11 +536,11 @@ public final class gd {
       boolean G;
       boolean A;
       double j;
-      gd.h U;
-      ti.i q;
+      gd.Shape U;
+      ti.Atlas q;
       u9.u C;
       u9.o p;
-      ti.d K;
+      ti.Blend K;
    }
 
    private static final class z {
@@ -564,8 +564,8 @@ public final class gd {
       int j;
       boolean m;
       boolean V;
-      gd.h t;
-      ti.i O;
-      ti.d u;
+      gd.Shape t;
+      ti.Atlas O;
+      ti.Blend u;
    }
 }

@@ -134,7 +134,7 @@ public final class an {
          double var3 = var2.w() * (var1 ? 0.65 : 1.0);
          double var5 = var2.Y() * 0.035;
          double var7 = var2.m() ? qo.x() : 0.0;
-         var0.blend(ti.d.l);
+         var0.blend(ti.Blend.l);
 
          for (fh.t var10 : s.outline()) {
             class_243 var11 = var10.from();
@@ -175,13 +175,13 @@ public final class an {
 
                if (var18 != null && var16 < 0.08) {
                   int var49 = ei.R(ei.W(Z, -1, 0.65), var3);
-                  var0.U(var18.field_1352, var18.field_1351 + 0.018, var18.field_1350, var5 * 1.6, var7 * 0.6, ei.R(var49, 0.45), gd.h.f, 0.0, 0.0, 0.0);
+                  var0.U(var18.field_1352, var18.field_1351 + 0.018, var18.field_1350, var5 * 1.6, var7 * 0.6, ei.R(var49, 0.45), gd.Shape.f, 0.0, 0.0, 0.0);
                   var0.V(var18.field_1352, var18.field_1351 + 0.018, var18.field_1350, var5 * 0.6, var7 * 0.6, var49);
                }
             }
          }
 
-         var0.blend(ti.d.G);
+         var0.blend(ti.Blend.G);
          if (!var1) {
             int var43 = ei.R(Z, var3 * 0.065);
 

@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class qbc8284ccd8969adc {
    @Inject(method = {"method_7277", "method_7304"}, at = @At("HEAD"), cancellable = true)
    private void s(class_1297 var1, CallbackInfo var2) {
-      HitFXModule var3 = HitFXModule.H();
+      HitFXModule var3 = HitFXModule.getInstance();
       if (var3 != null && var3.D()) {
          var2.cancel();
       }

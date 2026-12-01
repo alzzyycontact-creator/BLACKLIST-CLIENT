@@ -1008,7 +1008,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                   var1.k(this.Hc, gv.y.I, ei.W(this.M, this.Z, 0.4), 0.55 * this.L * (var2 ? 0.5 : 1.0));
                }
 
-               var1.blend(ti.d.l);
+               var1.blend(ti.Blend.l);
                if (!this.Hd.G("Fill")) {
                   this.Y(var1, var9, var5, var7);
                }
@@ -1023,16 +1023,16 @@ public final class BacktrackModule extends Module implements com.blacklistclient
                   var1.G(this.c, true);
                }
 
-               var1.blend(ti.d.G);
+               var1.blend(ti.Blend.G);
                if (!var2 && !this.Hd.G("Wireframe")) {
                   this.Q(var1, var9, var7);
                }
             }
 
             if (this.u >= 0.0) {
-               var1.blend(ti.d.l);
+               var1.blend(ti.Blend.l);
                this.C(var1, this.u);
-               var1.blend(ti.d.G);
+               var1.blend(ti.Blend.G);
             }
 
             c5.w("Backtrack ESP", var3);
@@ -1114,7 +1114,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
          class_243 var9 = l(var2, var8);
          double var10 = 0.5 + 0.5 * Math.sin(var3 * 4.5 + var8 * 1.9);
          int var12 = ei.W((var8 & 2) == 0 ? this.M : this.Z, -1, 0.45);
-         var1.U(var9.field_1352, var9.field_1351, var9.field_1350, var7 ? 0.22 : 0.16, 0.0, ei.R(var12, (var7 ? 0.35 : 0.2) * var5), gd.h.f, 0.0, 0.0, 0.0);
+         var1.U(var9.field_1352, var9.field_1351, var9.field_1350, var7 ? 0.22 : 0.16, 0.0, ei.R(var12, (var7 ? 0.35 : 0.2) * var5), gd.Shape.f, 0.0, 0.0, 0.0);
          if (!var7) {
             var1.V(var9.field_1352, var9.field_1351, var9.field_1350, 0.05 + 0.035 * var10, var3 * 0.8 + var8, ei.R(var12, var5 * (0.55 + 0.45 * var10)));
          }
@@ -1178,7 +1178,7 @@ public final class BacktrackModule extends Module implements com.blacklistclient
             0.02 + 0.06 * (1.0 - var2),
             var25,
             var23,
-            gd.h.P,
+            gd.Shape.P,
             var26,
             0.0,
             var21

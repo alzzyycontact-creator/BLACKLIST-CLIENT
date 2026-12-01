@@ -218,7 +218,7 @@ public final class gm {
          class_4587 var4 = new class_4587();
          var4.method_23760().method_23761().set(var2);
          var1.l().method_22703(var4);
-         var0.blend(ti.d.G);
+         var0.blend(ti.Blend.G);
 
          for (ChinaHatModule.a var6 : var3.hats()) {
             if (var6.dominus()) {
@@ -289,8 +289,8 @@ public final class gm {
       private gm.k.c Y;
       private gm.k.x k;
       private final Vector3f C = new Vector3f();
-      private ti.d q = ti.d.G;
-      private ti.d I;
+      private ti.Blend q = ti.Blend.G;
+      private ti.Blend I;
       private boolean B;
       private boolean U;
       private float[] S = new float[768];
@@ -298,7 +298,7 @@ public final class gm {
       private int O;
 
       @Override
-      public void blend(ti.d var1) {
+      public void blend(ti.Blend var1) {
          this.q = var1;
       }
 
@@ -489,7 +489,7 @@ public final class gm {
       private record n(int coin, Matrix4f transform) {
       }
 
-      private record u(ti.d blend, boolean solid, float[] points, int[] colors) {
+      private record u(ti.Blend blend, boolean solid, float[] points, int[] colors) {
       }
 
       private record x(Matrix4f head, double scale, int tint) {

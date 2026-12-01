@@ -139,7 +139,7 @@ public final class TargetAuraModule extends Module {
    public ti L(int var1, double var2, double var4) {
       this.f.t = 2;
       this.f.G = var1;
-      this.f.z = ti.a.O;
+      this.f.z = ti.SpawnShape.O;
       boolean var6 = this.n.G("BlackList");
       this.f.E = this.f.h = (var2 * 0.75 + 0.35) * (var6 ? 2.6 : 2.0);
       this.f.A = var4 * (this.n.G("Halo") ? 0.08 : (var6 ? 0.1 : 0.8));
@@ -156,8 +156,8 @@ public final class TargetAuraModule extends Module {
       this.f.v = 0.3;
       this.f.X = 1.5;
       this.f.a = this.y.getValue();
-      this.f.Q = gd.h.f;
-      this.f.x = ti.d.l;
+      this.f.Q = gd.Shape.f;
+      this.f.x = ti.Blend.l;
       this.f.r = 1.0;
       if (var6) {
          this.f.X = 0.6;
@@ -169,7 +169,7 @@ public final class TargetAuraModule extends Module {
          this.f.b = ei.R(this.f.b, 0.65);
          this.f.F = 0.11;
          if (++this.m % 9 == 0) {
-            this.f.Q = gd.h.P;
+            this.f.Q = gd.Shape.P;
             this.f.M = 0.025;
             this.f.F = 0.045;
             this.f.i = 0.18;
@@ -486,7 +486,7 @@ public final class TargetAuraModule extends Module {
       if (this.isEnabled()) {
          if (this.Y && (!var3 || this.d)) {
             long var4 = c5.X();
-            var1.blend(ti.d.l);
+            var1.blend(ti.Blend.l);
 
             for (qd.x var9 : this.V) {
                var1.G(var9, true);
@@ -513,7 +513,7 @@ public final class TargetAuraModule extends Module {
                }
             }
 
-            var1.blend(ti.d.G);
+            var1.blend(ti.Blend.G);
             c5.w("TargetAura", var4);
          }
       }

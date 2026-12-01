@@ -339,7 +339,7 @@ public final class JumpFXModule extends Module {
                }
             }
 
-            var1.blend(ti.d.l);
+            var1.blend(ti.Blend.l);
             double var31 = qo.x();
 
             for (uq.f var33 : this.C.e()) {
@@ -374,7 +374,7 @@ public final class JumpFXModule extends Module {
                }
             }
 
-            var1.blend(ti.d.G);
+            var1.blend(ti.Blend.G);
          }
       }
    }

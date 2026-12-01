@@ -4,7 +4,7 @@ import net.minecraft.class_238;
 
 public final class wr {
    public static void d(f1 var0, boolean var1, ip var2, class_238 var3, double var4, int var6, double var7, double var9, double var11, double var13) {
-      var0.blend(ti.d.l);
+      var0.blend(ti.Blend.l);
       class_238 var15 = var3;
 
       for (ip.o var17 : var2.edges()) {
@@ -29,7 +29,7 @@ public final class wr {
          }
       }
 
-      var0.blend(ti.d.G);
+      var0.blend(ti.Blend.G);
       if (!var1 && var11 > 0.0) {
          for (class_238 var34 : var2.boxes()) {
             Z(
