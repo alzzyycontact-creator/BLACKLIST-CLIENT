@@ -40,7 +40,7 @@ extends Module {
 
     public static long timeWithinDay(long l, long l2) {
         if (!T) {
-            return TimeChangerFactory.LOCAL.transform(l, l2);
+            return com.blacklist.loader.features.time.l.j.transform(l, l2);
         }
         Supplier<TimeTransform> supplier = C;
         TimeTransform timeTransform = supplier == null ? null : supplier.get();

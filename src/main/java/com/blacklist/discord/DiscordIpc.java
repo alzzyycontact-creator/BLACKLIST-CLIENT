@@ -25,7 +25,7 @@ final class DiscordIpc {
     static final int MAX_FRAME = 65536;
 
     static List<String> endpoints(String string, Map<String, String> map) {
-        ArrayList<Object> arrayList = new ArrayList<Object>();
+        ArrayList<String> arrayList = new ArrayList<String>();
         if (string.toLowerCase(Locale.ROOT).startsWith("windows")) {
             for (int i = 0; i < 10; ++i) {
                 arrayList.add("\\\\?\\pipe\\discord-ipc-" + i);

@@ -59,9 +59,9 @@ public final class mk {
         int[] nArray = new int[36];
         int[] nArray2 = new int[36];
         for (int i2 = 0; i2 < 36; ++i2) {
-            map = minecraftClient.player.getInventory().getStack(i2);
-            nArray[i2] = mk.F((ItemStack)((Object)map));
-            nArray2[i2] = ((ItemStack)((Object)map)).getCount();
+            ItemStack stack = minecraftClient.player.getInventory().getStack(i2);
+            nArray[i2] = mk.F(stack);
+            nArray2[i2] = stack.getCount();
         }
         ArrayList<m1.b> arrayList = new ArrayList<m1.b>();
         for (q.b b3 : mk.i.O) {
@@ -414,7 +414,7 @@ public final class mk {
         mk.u(linkedHashMap, mk.P(), minecraftClient.player.currentScreenHandler.getCursorStack());
         String string2 = mk.N(minecraftClient);
         if (string2 != null) {
-            Iterator<Map.Entry<q.p, Entity>> iterator = F.computeIfAbsent(string2, string -> new HashMap());
+            Map<Integer, Integer> iterator = F.computeIfAbsent(string2, string -> new HashMap<>());
             for (int i3 = 0; i3 < 9; ++i3) {
                 object = minecraftClient.player.currentScreenHandler.getSlot(i3).getStack();
                 mk.u(linkedHashMap, new q.p("stock", string2, i3), (ItemStack)object);
@@ -573,7 +573,6 @@ public final class mk {
 
     public static ItemStack g(Slot slot) {
         int n2;
-        Map.Entry entry22d;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         if (minecraftClient.player == null || slot == null) {
             return null;
@@ -586,11 +585,11 @@ public final class mk {
             return null;
         }
         mk.tick(minecraftClient);
-        Map map = F.getOrDefault(string, Map.of());
+        Map<Integer, Integer> map = F.getOrDefault(string, Map.of());
         ItemStack itemStack = slot.getStack();
         int n3 = mk.F(itemStack);
         if (n3 < 0) {
-            for (Map.Entry entry22d : map.entrySet()) {
+            for (Map.Entry<Integer, Integer> entry22d : map.entrySet()) {
                 if ((Integer)entry22d.getValue() != slot.id || i.l(string, (Integer)entry22d.getKey()) <= 0) continue;
                 n3 = (Integer)entry22d.getKey();
                 break;
@@ -600,12 +599,10 @@ public final class mk {
         if (n2 == 0) {
             return null;
         }
-        Map.Entry entry3 = entry22d = itemStack.isEmpty() ? r.get(n3) : itemStack;
-        if (entry22d == null) {
-            return null;
-        }
+        ItemStack source = itemStack.isEmpty() ? r.get(n3) : itemStack;
+        if (source == null) return null;
         int n5 = Math.max(0, itemStack.getCount() + n2);
-        return n5 == 0 ? ItemStack.EMPTY : ((ItemStack)((Object)entry22d)).copyWithCount(n5);
+        return n5 == 0 ? ItemStack.EMPTY : source.copyWithCount(n5);
     }
 
     public static void G(int n2, int n3) {

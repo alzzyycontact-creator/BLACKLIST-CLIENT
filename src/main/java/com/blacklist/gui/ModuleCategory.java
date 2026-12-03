@@ -112,7 +112,7 @@ public enum ModuleCategory {
     }
 
     public List<Module> modules(List<Module> list, String string, MenuPreferences menuPreferences) {
-        return SkyControls.present(list, menuPreferences).stream().filter(module -> this.matches((Module)module, string, menuPreferences)).sorted(Comparator.comparing(module -> this.sectioned(string) ? ModuleCategory.section(module) : "").thenComparing(module -> !menuPreferences.moduleFavorite(module.getName())).thenComparing(Module::getDisplayName, String.CASE_INSENSITIVE_ORDER).thenComparing(Module::getName)).toList();
+        return SkyControls.present(list, menuPreferences).stream().filter(module -> this.matches((Module)module, string, menuPreferences)).sorted(Comparator.comparing((Module module) -> this.sectioned(string) ? ModuleCategory.section(module) : "").thenComparing(module -> !menuPreferences.moduleFavorite(module.getName())).thenComparing(Module::getDisplayName, String.CASE_INSENSITIVE_ORDER).thenComparing(Module::getName)).toList();
     }
 
     public static ModuleCategory restore(String string) {

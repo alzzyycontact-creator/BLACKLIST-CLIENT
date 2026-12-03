@@ -183,7 +183,7 @@ public final class NativeMining {
             arrayList.addAll(PlacementControl.faceSamples(blockPos, direction));
         }
         for (Vec3d vec3d3 : arrayList) {
-            Direction direction;
+            BlockHitResult direction;
             Vec3d vec3d4 = vec3d3.subtract(vec3d2);
             if (vec3d4.lengthSquared() > d2 * d2 || (direction = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(vec3d4.normalize().multiply(d2)), RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, (Entity)minecraftClient.player))).getType() != HitResult.Type.BLOCK || !direction.getBlockPos().equals((Object)blockPos)) continue;
             return direction;
@@ -204,8 +204,8 @@ public final class NativeMining {
         }
         List<OpenPoint> list = NativeMining.A(minecraftClient.player.getEyePos(), blockPos, d2);
         if (worldAutomation != null) {
-            serializable = new EnumMap(Direction.class);
-            list.removeIf(openPoint -> serializable.computeIfAbsent(openPoint.hit().getSide(), direction -> worldAutomation.aimFaceAllowed(blockPos, (Direction)direction)) == false);
+            Map<Direction, Boolean> allowed = new EnumMap<>(Direction.class);
+            list.removeIf(openPoint -> !allowed.computeIfAbsent(openPoint.hit().getSide(), direction -> worldAutomation.aimFaceAllowed(blockPos, direction)));
             if (worldAutomation.aimsAtFaceCentre(blockPos)) {
                 for (OpenPoint object2 : list) {
                     if (object2.index() % 9 != 0) continue;

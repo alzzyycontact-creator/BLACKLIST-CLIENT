@@ -624,7 +624,7 @@ implements WorkspaceHost {
                 object = button;
                 break;
             }
-            this.focused = bl2 ? (Component)this.y.get(object) : object;
+            this.focused = bl2 ? (Component)this.y.get(object) : (Component)object;
             this.focused.keyboardFocus = true;
             this.focused.focused = true;
             this.focusChanged(this.focused);

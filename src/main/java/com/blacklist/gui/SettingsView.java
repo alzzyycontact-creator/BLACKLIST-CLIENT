@@ -156,9 +156,9 @@ extends WorkspaceView {
             return;
         }
         this.add(new SectionHeading("Discord"));
-        object = new BooleanSetting("Discord activity", "Show Blacklist Client, your version and server on Discord. Needs the Discord desktop app", MenuServices.preferences().discordPresence);
-        ((Setting)object).onChange(arg_0 -> SettingsView.Y((BooleanSetting)object, arg_0));
-        this.add(new SettingControl((Setting<?>)object));
+        BooleanSetting activity = new BooleanSetting("Discord activity", "Show Blacklist Client, your version and server on Discord. Needs the Discord desktop app", MenuServices.preferences().discordPresence);
+        activity.onChange(value -> SettingsView.Y(activity, value));
+        this.add(new SettingControl(activity));
     }
 
     private void V() {

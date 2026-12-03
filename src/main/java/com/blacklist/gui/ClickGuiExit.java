@@ -141,7 +141,7 @@ public final class ClickGuiExit {
             return;
         }
         double d = this.progress();
-        Window window2 = MinecraftClient.getInstance().getWindow();
+        net.minecraft.client.util.Window window2 = MinecraftClient.getInstance().getWindow();
         float f = window2.getScaleFactor();
         float f2 = ClickGuiExit.S.textureWidth;
         float f3 = ClickGuiExit.S.textureHeight;

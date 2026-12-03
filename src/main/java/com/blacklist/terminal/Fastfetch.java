@@ -33,7 +33,7 @@ public final class Fastfetch {
             cArray[n3] = 47;
             cArray[n4] = 92;
             if (i >= 4 && i <= 8) {
-                int n5 = cArray[7 + i] = i < 8 ? 92 : 46;
+                char n5 = cArray[7 + i] = i < 8 ? '\\' : '.';
             }
             if (i == 10) {
                 for (n2 = n - 2; n2 < n + 2; ++n2) {

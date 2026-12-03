@@ -344,7 +344,7 @@ extends ComponentScreen {
                         }
                         ++n;
                     }
-                    SettingChipLayout.Layout layout = SettingChipLayout.packFilled(Math.max(1, this.contentRight - this.contentLeft - 20), arrayList.stream().map(button -> FontManager.uiWidth(button.label, FontManager.Role.BODY) + 18).toList());
+                    SettingChipLayout.Layout layout = SettingChipLayout.packFilled(Math.max(1, this.contentRight - this.contentLeft - 20), arrayList.stream().map(button -> FontManager.uiWidth(((Button)button).label, FontManager.Role.BODY) + 18).toList());
                     for (n2 = 0; n2 < arrayList.size(); ++n2) {
                         SettingChipLayout.Cell cell = layout.cells().get(n2);
                         ((Button)arrayList.get(n2)).bounds(this.contentLeft + 8 + cell.x(), this.contentHeight + cell.y(), cell.width());

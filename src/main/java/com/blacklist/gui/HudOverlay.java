@@ -231,7 +231,7 @@ public final class HudOverlay {
             case "modules" -> HudServices.registry().getModules().stream().anyMatch(module -> module.isOperational());
             case "armor" -> {
                 HudModule var5_4 = HudModule.getInstance();
-                if (var5_4 != null && (HudOverlay.S(var5_4, (PlayerEntity)minecraftClient.player) || Arrays.stream(l).filter(equipmentSlot -> (Boolean)hudModule.armorHands.getValue() != false || equipmentSlot != EquipmentSlot.MAINHAND && equipmentSlot != EquipmentSlot.OFFHAND).anyMatch(equipmentSlot -> !minecraftClient.player.getEquippedStack(equipmentSlot).isEmpty()))) {
+                if (var5_4 != null && (HudOverlay.S(var5_4, (PlayerEntity)minecraftClient.player) || Arrays.stream(l).filter(equipmentSlot -> (Boolean)var5_4.armorHands.getValue() != false || equipmentSlot != EquipmentSlot.MAINHAND && equipmentSlot != EquipmentSlot.OFFHAND).anyMatch(equipmentSlot -> !minecraftClient.player.getEquippedStack(equipmentSlot).isEmpty()))) {
                     yield true;
                 }
                 yield false;
