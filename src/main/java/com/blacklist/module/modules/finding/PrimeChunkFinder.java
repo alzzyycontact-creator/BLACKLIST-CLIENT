@@ -305,22 +305,22 @@ extends Module {
         for (int i = 0; i < 8 && !this.W.isEmpty(); ++i) {
             ChunkPos object3 = this.W.remove();
             if (!this.n(object3.x, object3.z) || this.c.contains(object3.toLong())) continue;
-            object2 = this.g.getChunkManager().getLightingProvider();
+            var lighting = this.g.getChunkManager().getLightingProvider();
             BitSet bitSet = new BitSet();
-            object = new ArrayList<byte[]>();
+            List<byte[]> sections = new ArrayList<>();
             for (int j = Math.max(-4, this.g.getBottomSectionCoord()); j < 0; ++j) {
-                ChunkNibbleArray chunkNibbleArray = object2.get(LightType.BLOCK).getLightSection(ChunkSectionPos.from((int)object3.x, (int)j, (int)object3.z));
+                ChunkNibbleArray chunkNibbleArray = lighting.get(LightType.BLOCK).getLightSection(ChunkSectionPos.from(object3.x, j, object3.z));
                 if (chunkNibbleArray == null) continue;
-                bitSet.set(j - object2.getBottomY());
-                ((ArrayList)object).add(chunkNibbleArray.asByteArray());
+                bitSet.set(j - lighting.getBottomY());
+                sections.add(chunkNibbleArray.asByteArray());
             }
-            this.c.ingest(object3.x, object3.z, object2.getBottomY(), bitSet, new BitSet(), (List<byte[]>)object, true);
+            this.c.ingest(object3.x, object3.z, lighting.getBottomY(), bitSet, new BitSet(), sections, true);
         }
         for (UndergroundActivity.Change change : this.c.drain(8)) {
-            object2 = change.pos();
-            long l3 = ChunkPos.toLong((int)(object2.getX() >> 4), (int)(object2.getZ() >> 4));
-            if (this.F(l3) || this.b.containsKey(l3) || !this.n(object2.getX() >> 4, object2.getZ() >> 4) || this.K(change)) continue;
-            this.S((BlockPos)object2, "Underground light changed");
+            BlockPos position = change.pos();
+            long l3 = ChunkPos.toLong(position.getX() >> 4, position.getZ() >> 4);
+            if (this.F(l3) || this.b.containsKey(l3) || !this.n(position.getX() >> 4, position.getZ() >> 4) || this.K(change)) continue;
+            this.S(position, "Underground light changed");
         }
         if (this.O - this.s >= 20L && !this.v.isEmpty() && (object2 = this.b.get(l2 = this.v.remove().longValue())) != null && ((Boolean)this.d.getValue()).booleanValue()) {
             ChunkPos bitSet = new ChunkPos(l2);
