@@ -133,7 +133,7 @@ implements PlacementPreview {
         this.I = bl2 ? 0.5 : 1.0;
         this.F = d < 0.0 ? null : PlacementHighlight.l("Highlight Hold", "Seconds to retain the previous placement box", d, 0.0, 3.0);
         this.Z = d2 < 0.0 ? null : PlacementHighlight.l("Highlight Fade", "Seconds for the previous box to fade out", d2, 0.1, 2.0);
-        ArrayList<Setting> arrayList = new ArrayList<Setting>();
+        ArrayList<Setting<?>> arrayList = new ArrayList<>();
         arrayList.add(this.w);
         if (this.m != null) {
             arrayList.add(this.m);

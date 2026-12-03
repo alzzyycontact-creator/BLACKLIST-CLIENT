@@ -54,7 +54,7 @@ public record ModuleState(boolean enabled, int keybind, Map<Setting<?>, Object> 
             n = (int)d;
         }
         jsonElement = jsonObject.has("settings") ? jsonObject.getAsJsonObject("settings") : new JsonObject();
-        LinkedHashMap<Setting, Object> linkedHashMap = new LinkedHashMap<Setting, Object>();
+        LinkedHashMap<Setting<?>, Object> linkedHashMap = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> entry : jsonElement.getAsJsonObject().entrySet()) {
             Setting setting2 = module.getSettings().stream().filter(setting -> setting.getName().equals(entry.getKey())).findFirst().orElse(null);
             if (setting2 == null) {

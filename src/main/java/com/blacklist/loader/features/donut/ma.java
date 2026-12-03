@@ -1642,7 +1642,7 @@ public final class ma {
         if (blockPos == null || item2 == null || n2 <= 0) {
             return;
         }
-        this.R.computeIfAbsent(blockPos.asLong(), l5 -> new HashMap()).merge(item2, n2, Integer::sum);
+        this.R.computeIfAbsent(blockPos.asLong(), l5 -> new HashMap<Item, Integer>()).merge(item2, n2, Integer::sum);
     }
 
     public long L(ItemStack itemStack) {

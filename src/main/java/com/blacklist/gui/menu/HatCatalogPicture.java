@@ -190,7 +190,7 @@ public final class HatCatalogPicture {
             if (this.E != n2 || this.H == null) {
                 this.Y.clear();
                 this.H = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER));
-                this.U = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_SLIM), true);
+                this.U = new MenuPlayerModel(loadedEntityModels.getModelPart(new net.minecraft.client.render.entity.model.EntityModelLayer(net.minecraft.util.Identifier.ofVanilla("player_slim"), "main")), true);
                 this.j = new PlayerCapeModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_CAPE));
                 this.E = n2;
                 BlacklistLog.info("Hats", "Catalog picture ready; account body and card heads, resource generation {}", n2);

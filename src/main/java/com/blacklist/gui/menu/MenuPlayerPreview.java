@@ -301,7 +301,7 @@ public final class MenuPlayerPreview {
         try {
             LoadedEntityModels loadedEntityModels = minecraftClient.getLoadedEntityModels();
             this.P = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER));
-            this.n = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_SLIM), true);
+            this.n = new MenuPlayerModel(loadedEntityModels.getModelPart(new net.minecraft.client.render.entity.model.EntityModelLayer(net.minecraft.util.Identifier.ofVanilla("player_slim"), "main")), true);
             this.p = new PlayerCapeModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_CAPE));
             this.F = n;
             BlacklistLog.info("Menu", "Account skin preview ready; native wide/slim models and cape, resource generation {}", n);

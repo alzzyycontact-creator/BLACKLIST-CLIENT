@@ -46,7 +46,7 @@ public final class gq {
         }
         LoadedEntityModels loadedEntityModels = MinecraftClient.getInstance().getLoadedEntityModels();
         this.j = new PlayerEntityModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER), false);
-        this.o = new PlayerEntityModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_SLIM), true);
+        this.o = new PlayerEntityModel(loadedEntityModels.getModelPart(new net.minecraft.client.render.entity.model.EntityModelLayer(net.minecraft.util.Identifier.ofVanilla("player_slim"), "main")), true);
         this.F = PostEffects.resourceGeneration;
     }
 

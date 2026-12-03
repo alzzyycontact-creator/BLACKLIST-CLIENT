@@ -350,7 +350,7 @@ extends Component {
                         int n;
                         NativeImage nativeImage;
                         block20: {
-                            Optional optional3;
+                            Optional<int[]> optional3;
                             block21: {
                                 nativeImage = NativeImage.read((InputStream)inputStream);
                                 n = Math.min(nativeImage.getWidth(), nativeImage.getHeight());
