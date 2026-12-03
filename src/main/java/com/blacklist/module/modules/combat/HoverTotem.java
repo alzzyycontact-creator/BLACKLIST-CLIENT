@@ -68,7 +68,7 @@ extends Module {
         }
         object = this.V();
         if (object != null) {
-            object.swap(mc, handledScreen, (Boolean)this.o.getValue(), ((Double)this.l.getValue()).intValue());
+            ((TotemHover)object).swap(mc, handledScreen, (Boolean)this.o.getValue(), ((Double)this.l.getValue()).intValue());
         }
     }
 

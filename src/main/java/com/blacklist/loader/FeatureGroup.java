@@ -81,7 +81,7 @@ implements AutoCloseable {
             this.S();
         }
         object = this.n.loadClass(this.B.factoryClass());
-        return ((Class)object).asSubclass(clazz).getConstructor(new Class[0]).newInstance(new Object[0]);
+        return ((Class<?>)object).asSubclass(clazz).getConstructor().newInstance();
     }
 
     String id() {

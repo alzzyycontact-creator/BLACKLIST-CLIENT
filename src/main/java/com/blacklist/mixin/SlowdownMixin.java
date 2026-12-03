@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class SlowdownMixin {
     @Inject(method={"slowMovement"}, at={@At(value="HEAD")}, cancellable=true)
     private void web(BlockState blockState, Vec3d vec3d, CallbackInfo callbackInfo) {
-        if (this == MinecraftClient.getInstance().player && NoSlowdown.skipsStuck(blockState)) {
+        if ((Object)this == MinecraftClient.getInstance().player && NoSlowdown.skipsStuck(blockState)) {
             ((Entity)(Object)this).onLanding();
             callbackInfo.cancel();
         }

@@ -70,7 +70,7 @@ extends Module {
         if (!this.isInGame()) {
             return;
         }
-        Object object = W ? (M == null ? null : M.get()) : (brightnessEffect = this.C);
+        brightnessEffect = W ? (M == null ? null : M.get()) : this.C;
         if (!W && brightnessEffect == null) {
             this.C = brightnessEffect = com.blacklist.loader.features.brightness.f.c();
         }

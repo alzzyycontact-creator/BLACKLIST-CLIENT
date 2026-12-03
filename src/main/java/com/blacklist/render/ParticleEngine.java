@@ -38,7 +38,7 @@ public final class ParticleEngine {
     private final Prepared[] e = new Prepared[2048];
     private final Prepared[] q = new Prepared[2048];
     private boolean b;
-    private static final Comparator<Prepared> C = Comparator.comparingDouble(prepared -> prepared.depth).reversed();
+    private static final Comparator<Prepared> C = Comparator.comparingDouble((Prepared prepared) -> prepared.depth).reversed();
     public int maximum = 2048;
     public double distance = 64.0;
 

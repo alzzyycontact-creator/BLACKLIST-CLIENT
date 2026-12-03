@@ -59,7 +59,7 @@ implements TrapDenial {
     }
 
     public List<BlockPos> candidates(ClientWorld clientWorld, List<BlockPos> list, List<BlockPos> list2, Vec3d vec3d) {
-        return this.bases(list).stream().filter(blockPos -> this.crystalSpot(clientWorld, (BlockPos)blockPos)).filter(blockPos -> !this.covered((BlockPos)blockPos, list2).isEmpty()).sorted(Comparator.comparingInt(blockPos -> -this.covered((BlockPos)blockPos, list2).size()).thenComparingDouble(blockPos -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d))).toList();
+        return this.bases(list).stream().filter(blockPos -> this.crystalSpot(clientWorld, (BlockPos)blockPos)).filter(blockPos -> !this.covered((BlockPos)blockPos, list2).isEmpty()).sorted(Comparator.comparingInt((BlockPos blockPos) -> -this.covered((BlockPos)blockPos, list2).size()).thenComparingDouble(blockPos -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d))).toList();
     }
 }
 

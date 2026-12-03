@@ -242,15 +242,15 @@ extends Module {
         int n;
         switch (string3) {
             case "WARNING": {
-                int n2 = -996986;
+                n = -996986;
                 break;
             }
             case "DANGER": {
-                int n2 = -1415819;
+                n = -1415819;
                 break;
             }
             default: {
-                int n2 = n = Theme.accent;
+                n = Theme.accent;
             }
         }
         if (!this.isRuntimeActive() || !VisualRuntime.available() || Pets.getMc().options.hudHidden || RenderServices.clickGui(Pets.getMc().currentScreen) || !((Boolean)this.T.getValue()).booleanValue() || this.W() == null || System.nanoTime() - this.C() > 250000000L) {

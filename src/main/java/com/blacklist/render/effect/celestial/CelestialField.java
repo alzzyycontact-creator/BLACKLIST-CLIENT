@@ -246,7 +246,7 @@ public final class CelestialField {
         var1_1.split = false;
         var1_1.hit = null;
         var1_1.scannedUntil = 0.0;
-        var1_1.hitAge = Infinity;
+        var1_1.hitAge = Double.POSITIVE_INFINITY;
         var1_1.historyCount = 0;
     }
 

@@ -154,7 +154,7 @@ public final class w {
             com.blacklist.loader.features.donut.w.S("Shop purchase stopped: another screen opened or the request expired.");
             return false;
         }
-        Object obj = openScreenS2CPacket.getScreenHandlerType().create(openScreenS2CPacket.getSyncId(), minecraftClient.player.getInventory());
+        ScreenHandler obj = openScreenS2CPacket.getScreenHandlerType().create(openScreenS2CPacket.getSyncId(), minecraftClient.player.getInventory());
         if (!(obj instanceof GenericContainerScreenHandler)) {
             com.blacklist.loader.features.donut.w.S("Unsupported shop menu.");
             return false;

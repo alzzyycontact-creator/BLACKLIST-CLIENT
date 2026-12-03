@@ -36,7 +36,7 @@ public final class l6 {
             hashMap4.put(entry.getKey(), new m(m12.O, m12.P, n3));
             hashMap.merge(m12.O, -n3, Integer::sum);
         }
-        for (Map.Entry<Integer, m> entry : new TreeMap(hashMap4).entrySet()) {
+        for (Map.Entry<Integer, m> entry : new TreeMap<Integer, m>(hashMap4).entrySet()) {
             m12 = entry.getValue();
             m11 = map.get(entry.getKey());
             n4 = m12.P - (m11 != null && m11.O.equals(m12.O) ? m11.P : 0);

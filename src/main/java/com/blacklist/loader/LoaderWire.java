@@ -185,7 +185,7 @@ public final class LoaderWire {
 
     private byte[] J(Request request, int n, String string) throws IOException, InterruptedException {
         HttpRequest httpRequest = HttpRequest.newBuilder(this.Q.resolve(A + request.operation())).timeout(b).header("Content-Type", "application/json").header("Accept", string).POST(HttpRequest.BodyPublishers.ofString(request.body().toString())).build();
-        CompletableFuture completableFuture = L.sendAsync(httpRequest, responseInfo -> {
+        CompletableFuture<HttpResponse<byte[]>> completableFuture = L.sendAsync(httpRequest, responseInfo -> {
             boolean bl = responseInfo.statusCode() == 200 && responseInfo.headers().firstValue("Content-Type").map(string2 -> string2.split(";", 2)[0].strip().equalsIgnoreCase(string)).orElse(false) != false;
             return new LimitedBody(bl ? n : 8192);
         });

@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public class SelfPotionParticleMixin {
     @Redirect(method={"tickStatusEffects"}, at={@At(value="INVOKE", target="Lnet/minecraft/world/World;addParticleClient(Lnet/minecraft/particle/ParticleEffect;DDDDDD)V")}, require=1)
     private void hideOwnPotionParticles(World world, ParticleEffect particleEffect, double d, double d2, double d3, double d4, double d5, double d6) {
-        if (this != MinecraftClient.getInstance().player) {
+        if ((Object)this != MinecraftClient.getInstance().player) {
             world.addParticleClient(particleEffect, d, d2, d3, d4, d5, d6);
         }
     }

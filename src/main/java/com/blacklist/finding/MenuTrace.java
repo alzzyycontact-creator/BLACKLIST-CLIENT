@@ -95,7 +95,7 @@ public final class MenuTrace {
             for (DialogBody dialogBody : dialogCommonData.body()) {
                 stringBuilder.append("\n  body ").append(dialogBody);
             }
-            for (DialogBody dialogBody : dialogCommonData.inputs()) {
+            for (var dialogBody : dialogCommonData.inputs()) {
                 stringBuilder.append("\n  input ").append(dialogBody);
             }
             stringBuilder.append("\n  raw ").append(dialog2);

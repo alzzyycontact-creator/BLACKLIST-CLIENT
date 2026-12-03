@@ -132,7 +132,7 @@ public final class gj {
         int n3;
         AutoCloseable autoCloseable;
         ResourceManager resourceManager = MinecraftClient.getInstance().getResourceManager();
-        try (AutoCloseable autoCloseable2 = resourceManager.getResourceOrThrow(c).getInputStream();){
+        try (java.io.InputStream autoCloseable2 = resourceManager.getResourceOrThrow(c).getInputStream();){
             autoCloseable = NativeImage.read((InputStream)autoCloseable2);
             try {
                 n3 = ((NativeImage)autoCloseable).getWidth() / 4;
@@ -166,7 +166,7 @@ public final class gj {
             ((NativeImageBackedTexture)autoCloseable).close();
             throw runtimeException;
         }
-        l = autoCloseable;
+        l = (NativeImageBackedTexture)autoCloseable;
         D = PostEffects.resourceGeneration;
         BlacklistLog.info((String)"Emotes", (String)"Cash fan atlas ready: {}x{}, resource generation {}", (Object[])new Object[]{n3, n2, D});
     }

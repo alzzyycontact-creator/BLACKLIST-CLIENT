@@ -51,7 +51,7 @@ extends PlayerEntityModel {
 
     public MenuPlayerModel(ModelPart modelPart, boolean bl) {
         super(modelPart, bl);
-        this.G = new BipedEntityModel(modelPart, RenderLayers::entityTranslucent);
+        this.G = new BipedEntityModel<BipedEntityRenderState>(modelPart, RenderLayers::entityTranslucent);
         this.V = modelPart.getChild("head");
         this.W = modelPart.getChild("body");
         this.Y = modelPart.getChild("right_arm");

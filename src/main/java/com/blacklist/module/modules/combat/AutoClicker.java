@@ -188,7 +188,7 @@ extends Module {
                 } else {
                     this.s = "Waiting for attack cooldown";
                 }
-            } else if (hitResult2d.getType() == HitResult.Type.MISS && !((Boolean)this.G.getValue()).booleanValue()) {
+            } else if (hitResult.getType() == HitResult.Type.MISS && !((Boolean)this.G.getValue()).booleanValue()) {
                 InteractionController.requestUse(this, () -> this.U(() -> {
                     mc.doAttack();
                     this.E(false);

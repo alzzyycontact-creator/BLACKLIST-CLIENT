@@ -139,7 +139,7 @@ implements DesktopSpotify {
             }
             object = (byte[])((CompletableFuture)object3).get(1L, TimeUnit.SECONDS);
             byte[] byArray = (byte[])((CompletableFuture)object2).get(1L, TimeUnit.SECONDS);
-            if (((Object)object).length > 16384) {
+            if (((byte[])object).length > 16384) {
                 throw new IOException("Spotify metadata is too large");
             }
             if (process.exitValue() == 0) {
@@ -158,13 +158,11 @@ implements DesktopSpotify {
                 String string2 = "";
                 return string2;
             }
-            try {
-                BlacklistLog.once("WorldLyrics", "Spotify AppleScript query failed: " + string, null);
-                throw new IOException("Spotify AppleScript query failed; retrying");
-            }
-            catch (ExecutionException | TimeoutException exception) {
-                throw new IOException("Spotify AppleScript query failed", exception);
-            }
+            BlacklistLog.once("WorldLyrics", "Spotify AppleScript query failed: " + string, null);
+            throw new IOException("Spotify AppleScript query failed; retrying");
+        }
+        catch (ExecutionException | TimeoutException exception) {
+            throw new IOException("Spotify AppleScript query failed", exception);
         }
         finally {
             process.destroyForcibly();

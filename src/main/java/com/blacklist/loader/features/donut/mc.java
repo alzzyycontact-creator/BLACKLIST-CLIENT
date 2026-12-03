@@ -131,7 +131,7 @@ extends GenericContainerScreen {
                 int n4;
                 boolean bl2;
                 boolean bl3 = bl2 = this.client.options.sneakKey.isPressed() || this.client.player.isSneaking();
-                int n5 = bl2 ? ma2.q(slot.getStack().getItem(), slot.getStack().getCount()) : (n4 = ma2.g(slot.getStack().getItem(), KeyCodes.button((Click)click) == 1 ? 1 : slot.getStack().getCount()));
+                n4 = bl2 ? ma2.q(slot.getStack().getItem(), slot.getStack().getCount()) : ma2.g(slot.getStack().getItem(), KeyCodes.button((Click)click) == 1 ? 1 : slot.getStack().getCount());
                 if (n4 > 0) {
                     slot.getStack().decrement(n4);
                 }

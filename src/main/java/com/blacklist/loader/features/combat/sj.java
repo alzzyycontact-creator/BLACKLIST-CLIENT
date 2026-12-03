@@ -60,7 +60,7 @@ public final class sj {
     }
 
     public static List<BlockPos> roofSupports(List<BlockPos> list, Vec3d vec3d) {
-        return sj.M(list).stream().sorted(Comparator.comparingDouble(blockPos -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d)).reversed()).toList();
+        return sj.M(list).stream().sorted(Comparator.comparingDouble((BlockPos blockPos) -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d)).reversed()).toList();
     }
 
     public static Vec3d E(PlayerEntity playerEntity, double d2) {

@@ -76,7 +76,7 @@ public final class AuthApi {
         long l = System.nanoTime();
         HttpRequest httpRequest = HttpRequest.newBuilder(uRI).timeout(duration).header("Content-Type", "application/json").header("Accept", "application/json").header("Accept-Encoding", "gzip").POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString(), StandardCharsets.UTF_8)).build();
         AuthBody authBody = new AuthBody(AuthApi.personalized(jsonObject) ? 0x3000000 : 65536);
-        CompletableFuture completableFuture = g.sendAsync(httpRequest, responseInfo -> {
+        CompletableFuture<HttpResponse<String>> completableFuture = g.sendAsync(httpRequest, responseInfo -> {
             authBody.encoding = responseInfo.headers().firstValue("Content-Encoding").orElse("");
             authBody.headers = true;
             return authBody;
@@ -125,8 +125,7 @@ public final class AuthApi {
                 throw sSLException;
             }
             if (throwable2 instanceof IOException) {
-                throwable = (IOException)throwable2;
-                throw throwable;
+                throw (IOException)throwable2;
             }
             throw new IOException("Authentication transport failed", throwable2);
         }

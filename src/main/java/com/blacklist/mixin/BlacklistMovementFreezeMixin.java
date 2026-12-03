@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BlacklistMovementFreezeMixin {
     @Inject(method={"move"}, at={@At(value="HEAD")}, cancellable=true)
     private void holdMovement(MovementType movementType, Vec3d vec3d, CallbackInfo callbackInfo) {
-        if (this != MinecraftClient.getInstance().player) {
+        if ((Object)this != MinecraftClient.getInstance().player) {
             return;
         }
         AirStuck airStuck = AirStuck.getInstance();

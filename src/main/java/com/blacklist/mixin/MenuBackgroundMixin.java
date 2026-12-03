@@ -63,7 +63,7 @@ public abstract class MenuBackgroundMixin {
             this.I = true;
             BlacklistLog.debug("Menu", "Terrain loading uses the shared custom menu background", new Object[0]);
         }
-        boolean bl3 = bl = screen instanceof MenuPopupState && (object = (MenuPopupState)screen).blacklistDrawingMenuPopup();
+        boolean bl3 = bl = screen instanceof MenuPopupState && ((MenuPopupState)screen).blacklistDrawingMenuPopup();
         if (bl) {
             drawContext.getMatrices().pushMatrix();
             drawContext.getMatrices().mul((Matrix3x2fc)MenuPopupState.drawn(screen).matrix((double)screen.width / 2.0, (double)screen.height / 2.0).invert());

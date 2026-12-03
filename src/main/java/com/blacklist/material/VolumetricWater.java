@@ -134,7 +134,7 @@ public final class VolumetricWater {
                 break;
             }
             boolean bl5 = minecraftClient.player.getMainHandStack().isOf(Items.WATER_BUCKET) || minecraftClient.player.getOffHandStack().isOf(Items.WATER_BUCKET) || minecraftClient.player.getMainHandStack().isOf(Items.BUCKET) || minecraftClient.player.getOffHandStack().isOf(Items.BUCKET);
-            HitResult target = minecraftClient.crosshairTarget;
+            net.minecraft.util.hit.HitResult target = minecraftClient.crosshairTarget;
             int n = target instanceof BlockHitResult && (blockPos.equals((Object)(blockHitResult = (BlockHitResult)target).getBlockPos()) || blockPos.equals((Object)blockHitResult.getBlockPos().offset(blockHitResult.getSide()))) ? 1 : 0;
             boolean bl6 = bl3 = blockState2.getFluidState().isStill() && minecraftClient.options.useKey.isPressed() && bl5 && n != 0;
             if (bl3) {

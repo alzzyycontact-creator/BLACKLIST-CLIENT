@@ -94,7 +94,7 @@ public class SplashOverlayMixin {
 
     @Inject(method={"tick"}, at={@At(value="TAIL")})
     private void blacklist$finishReload(CallbackInfo callbackInfo) {
-        if (this.reloadCompleteTime >= 0L && this.client.getOverlay() == this && (!this.M || N)) {
+        if (this.reloadCompleteTime >= 0L && this.client.getOverlay() == (Object)this && (!this.M || N)) {
             if (this.M) {
                 StartupTransition.Clock clock = StartupTransition.INSTANCE.clock;
                 long l = clock.at(System.nanoTime());

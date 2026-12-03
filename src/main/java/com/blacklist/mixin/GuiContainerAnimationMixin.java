@@ -132,7 +132,7 @@ MenuPopupState {
     @Unique
     private void E(DrawContext drawContext, int n, int n2, float f, Operation<Void> operation) {
         GuiAnimation guiAnimation = GuiAnimation.getInstance();
-        this.Q = this instanceof HandledScreen && guiAnimation != null && guiAnimation.inventory();
+        this.Q = (Object)this instanceof HandledScreen && guiAnimation != null && guiAnimation.inventory();
         float f2 = this.u = this.Q ? guiAnimation.inventoryScale(this.e) : 1.0f;
         if (!this.Q) {
             operation.call(new Object[]{drawContext, n, n2, Float.valueOf(f)});

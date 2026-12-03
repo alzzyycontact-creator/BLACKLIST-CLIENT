@@ -112,7 +112,7 @@ public final class f {
             this.i(clientPlayerEntity);
             return q.z;
         }
-        Box box = i2.e() != null ? i2.e() : livingEntity.getBoundingox();
+        Box box = i2.e() != null ? i2.e() : livingEntity.getBoundingBox();
         Box box2 = box.expand(livingEntity.getTargetingMargin());
         if (AuraRaycast.distance((ClientPlayerEntity)clientPlayerEntity, (Box)box) > i2.F()) {
             this.i(clientPlayerEntity);

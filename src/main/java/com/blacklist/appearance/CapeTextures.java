@@ -43,7 +43,7 @@ public final class CapeTextures {
         Identifier identifier = Identifier.of((String)"blacklist-client", (String)("capes/" + cape.hash()));
         Path path = minecraftClient.runDirectory.toPath().resolve("config/blacklist-client/capes").resolve(cape.hash() + ".png");
         BlacklistLog.debug("Capes", "Loading {} from cache or {}", cape.label(), cape.url());
-        CompletionStage completionStage = v.downloadAndRegisterTexture(identifier, path, cape.url(), false).whenCompleteAsync((textureAsset, throwable) -> {
+        CompletableFuture<AssetInfo.TextureAsset> completionStage = v.downloadAndRegisterTexture(identifier, path, cape.url(), false).whenCompleteAsync((textureAsset, throwable) -> {
             if (throwable != null) {
                 CapeTextures.B(cape, path, throwable);
             }

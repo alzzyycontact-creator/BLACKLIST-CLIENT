@@ -360,7 +360,7 @@ implements AnchorPlanner {
         } else {
             BlacklistLog.debug((String)"AutoAnchor", (String)"Planned anchor at {}{}: {} HP on {}, {} HP to you", (Object[])new Object[]{((e)object).x().toShortString(), ((e)object).q() == null ? "" : " with shield at " + ((e)object).q().toShortString(), String.format(Locale.ROOT, "%.1f", ((e)object).n()), ((e)object).target().getName().getString(), String.format(Locale.ROOT, "%.1f", ((e)object).d())});
         }
-        return object;
+        return (e)object;
     }
 
     private boolean c(AnchorPlanner.Host host, BlockPos blockPos, boolean bl) {

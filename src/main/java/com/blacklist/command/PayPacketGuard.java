@@ -22,28 +22,10 @@ public final class PayPacketGuard {
     }
 
     public static String payment(Packet<?> packet) {
-        Packet<?> packet2 = packet;
-        Objects.requireNonNull(packet2);
-        Packet<?> packet3 = packet2;
-        int n = 0;
-        String string = switch (SwitchBootstraps.typeSwitch("typeSwitch", new Object[]{CommandExecutionC2SPacket.class, ChatCommandSignedC2SPacket.class, ChatMessageC2SPacket.class}, packet3, n)) {
-            case 0 -> {
-                CommandExecutionC2SPacket var4_3 = (CommandExecutionC2SPacket)packet3;
-                yield var4_3.command();
-            }
-            case 1 -> {
-                ChatCommandSignedC2SPacket var5_4 = (ChatCommandSignedC2SPacket)packet3;
-                yield var5_4.command();
-            }
-            case 2 -> {
-                ChatMessageC2SPacket var6_5 = (ChatMessageC2SPacket)packet3;
-                if (var6_5.chatMessage().strip().startsWith("/")) {
-                    yield var6_5.chatMessage();
-                }
-                yield null;
-            }
-            default -> null;
-        };
+        String string = null;
+        if (packet instanceof CommandExecutionC2SPacket command) string = command.command();
+        else if (packet instanceof ChatCommandSignedC2SPacket command) string = command.command();
+        else if (packet instanceof ChatMessageC2SPacket message && message.chatMessage().strip().startsWith("/")) string = message.chatMessage();
         return PayCommand.isPayment(string) ? string : null;
     }
 }

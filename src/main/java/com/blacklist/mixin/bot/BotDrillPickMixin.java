@@ -32,7 +32,7 @@ public abstract class BotDrillPickMixin {
 
     @Inject(method={"mouseClicked"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklist$pickDrill(Click click, boolean bl, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
-        if (!AreaMiner.pickingDrill() || !(this instanceof InventoryScreen)) {
+        if (!AreaMiner.pickingDrill() || !((Object)this instanceof InventoryScreen)) {
             return;
         }
         callbackInfoReturnable.setReturnValue(true);

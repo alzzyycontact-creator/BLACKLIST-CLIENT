@@ -139,7 +139,7 @@ extends ChunkFinderModule {
     extends ChunkFinderModule.SharedView
     implements BaseSurvey.Host {
         private View() {
-            super(BaseFinder.this);
+            super();
         }
 
         @Override

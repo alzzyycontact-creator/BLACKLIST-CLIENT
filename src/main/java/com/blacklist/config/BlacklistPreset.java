@@ -147,7 +147,7 @@ public final class BlacklistPreset {
         for (Target target : list) {
             target.values.forEach((setting, object) -> {
                 if (!Objects.equals(setting.getValue(), object)) {
-                    setting.setValue(object);
+                    ((Setting)setting).setValue(object);
                 }
             });
             boolean bl = jsonObject == null || Profiles.bool(jsonObject.getAsJsonObject(target.module.getName()).get("enabled"));

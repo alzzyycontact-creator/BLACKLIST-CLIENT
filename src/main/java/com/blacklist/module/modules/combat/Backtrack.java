@@ -191,7 +191,7 @@ extends Module {
         if (!(backtrack.U != 1 ? packet instanceof DisconnectS2CPacket : Backtrack.offThread(packet))) {
             return;
         }
-        NetworkThreadUtils.forceMainThread(packet, (PacketListener)clientPlayNetworkHandler, (PacketApplyBatcher)minecraftClient.getPacketApplyBatcher());
+        NetworkThreadUtils.forceMainThread((Packet)packet, (PacketListener)clientPlayNetworkHandler, (PacketApplyBatcher)minecraftClient.getPacketApplyBatcher());
     }
 
     static boolean offThread(Packet<?> packet) {

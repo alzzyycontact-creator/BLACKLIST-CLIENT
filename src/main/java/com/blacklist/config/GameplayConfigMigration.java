@@ -276,7 +276,7 @@ public final class GameplayConfigMigration {
         if (!(var2_1 instanceof JsonObject)) {
             return;
         }
-        JsonObject var1_2 = settings;
+        JsonObject var1_2 = var2_1.getAsJsonObject();
         JsonObject settings = GameplayConfigMigration.z(var1_2);
         boolean var3_3 = GameplayConfigMigration.r.stream().anyMatch(settings::has) || GameplayConfigMigration.D.keySet().stream().anyMatch(settings::has);
         if (!var3_3 && !GameplayConfigMigration.W(var1_2)) {

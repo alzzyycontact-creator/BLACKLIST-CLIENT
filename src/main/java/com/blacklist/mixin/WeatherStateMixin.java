@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class WeatherStateMixin {
     @Inject(method={"getRainGradient", "getThunderGradient"}, at={@At(value="HEAD")}, cancellable=true)
     private void clearWeather(float f, CallbackInfoReturnable<Float> callbackInfoReturnable) {
-        if (this instanceof ClientWorld && NoWeather.isActive()) {
+        if ((Object)this instanceof ClientWorld && NoWeather.isActive()) {
             callbackInfoReturnable.setReturnValue(Float.valueOf(0.0f));
         }
     }

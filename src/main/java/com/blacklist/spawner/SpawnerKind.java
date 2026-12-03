@@ -56,8 +56,8 @@ public enum SpawnerKind {
                 jsonObject.addProperty("name", this.O);
                 this.W = (ProfileComponent)ProfileComponent.CODEC.parse((DynamicOps)JsonOps.INSTANCE, (Object)jsonObject).getOrThrow();
             }
-            itemStack.set(DataComponentTypes.PROFILE, (Object)this.W);
-            itemStack.set(DataComponentTypes.TOOLTIP_DISPLAY, (Object)TooltipDisplayComponent.DEFAULT.with(DataComponentTypes.PROFILE, true));
+            itemStack.set(DataComponentTypes.PROFILE, this.W);
+            itemStack.set(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplayComponent.DEFAULT.with(DataComponentTypes.PROFILE, true));
         }
         return itemStack;
     }

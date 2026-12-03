@@ -59,7 +59,7 @@ public final class gm {
                 BlacklistLog.once((String)"Crosshair", (String)"Mask upload failed; using simple cross until settings change", (Throwable)runtimeException);
                 return null;
             }
-            y2.C = abstractTexture;
+            y2.C = (b)abstractTexture;
             y2.x = null;
             BlacklistLog.debug((String)"Crosshair", (String)"Prepared {} mask at {} pixels per GUI unit", (Object[])new Object[]{x2.j(), x2.w()});
         }

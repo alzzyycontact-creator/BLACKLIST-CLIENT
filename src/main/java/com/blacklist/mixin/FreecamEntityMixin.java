@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FreecamEntityMixin {
     @Inject(method={"isInvisibleTo"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistFreecamBody(PlayerEntity playerEntity, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
-        if (CameraState.free() && Freecam.showBody() && this == MinecraftClient.getInstance().player && playerEntity == this) {
+        if (CameraState.free() && Freecam.showBody() && (Object)this == MinecraftClient.getInstance().player && playerEntity == (Object)this) {
             callbackInfoReturnable.setReturnValue(false);
         }
     }

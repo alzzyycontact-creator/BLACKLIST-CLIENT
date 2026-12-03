@@ -74,6 +74,7 @@ public final class SellCycle {
                 case "red_stained_glass_pane": 
                 case "black_stained_glass_pane": 
                 case "gray_stained_glass_pane": {
+                    bl = false;
                     break;
                 }
                 default: {
@@ -84,7 +85,7 @@ public final class SellCycle {
         } else {
             bl = false;
         }
-        return bl = null;
+        return bl;
     }
 
     public static enum State {

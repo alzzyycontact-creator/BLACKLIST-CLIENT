@@ -37,7 +37,7 @@ public final class q {
             if (a2.O != t3 || !q.g(a2.M, a2.N, d2 + 0.5, d4 * 1.3)) continue;
             return t3;
         }
-        Iterator<a<T>> iterator = null;
+        T iterator = null;
         double d5 = d4;
         for (a<T> a3 : list) {
             if (!q.g(a3.M, a3.N, d2, d5)) continue;

@@ -28,9 +28,9 @@ implements TrapPlan {
     public List<BlockPos> positions(PlayerEntity playerEntity, Vec3d vec3d, String string, double d2, boolean bl) {
         Vec3d vec3d2 = sj.E(playerEntity, d2);
         ArrayList<BlockPos> arrayList = new ArrayList<BlockPos>(sj.K(sj.I(playerEntity, vec3d2), string));
-        arrayList.sort(Comparator.comparingInt(Vec3i::getY).thenComparing(Comparator.comparingDouble(blockPos -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d)).reversed()));
+        arrayList.sort(Comparator.comparingInt((BlockPos pos) -> pos.getY()).thenComparing(Comparator.comparingDouble((BlockPos blockPos) -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d)).reversed()));
         if (bl) {
-            arrayList.sort(Comparator.comparingInt(Vec3i::getY).thenComparingDouble(blockPos -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d2)));
+            arrayList.sort(Comparator.comparingInt((BlockPos pos) -> pos.getY()).thenComparingDouble(blockPos -> Vec3d.ofCenter(blockPos).squaredDistanceTo(vec3d2)));
         }
         return arrayList;
     }

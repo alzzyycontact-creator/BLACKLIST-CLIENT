@@ -72,7 +72,7 @@ public final class ru {
     static final i I = new i("chestplate", 2.0f, 72, 48, 64, 48, 32);
     private static final ru i = new ru();
     private static final float[] n = new float[5];
-    static Function<ModelPart, Map<String, ModelPart>> b = modelPart -> ((WalkModelPartAccess)modelPart).blacklistWalkChildren();
+    static Function<ModelPart, Map<String, ModelPart>> b = modelPart -> ((WalkModelPartAccess)(Object)modelPart).blacklistWalkChildren();
     private final ModelPart z;
     private final ModelPart q;
     private final ModelPart W;

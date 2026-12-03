@@ -48,7 +48,7 @@ public final class SkinOverrides {
         String string;
         NameChanger nameChanger = NameChanger.getInstance();
         String string2 = string = nameChanger == null ? "" : nameChanger.alias();
-        if (!string.isEmpty() && (uUID.equals((object = MinecraftClient.getInstance()).getSession().getUuidOrNull()) || ((MinecraftClient)object).player != null && uUID.equals(((MinecraftClient)object).player.getUuid()))) {
+        if (!string.isEmpty() && (uUID.equals(((MinecraftClient)(object = MinecraftClient.getInstance())).getSession().getUuidOrNull()) || ((MinecraftClient)object).player != null && uUID.equals(((MinecraftClient)object).player.getUuid()))) {
             return string;
         }
         object = SkinOverrides.entry(uUID);

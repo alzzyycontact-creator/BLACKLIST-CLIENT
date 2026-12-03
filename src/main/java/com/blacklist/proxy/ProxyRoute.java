@@ -82,7 +82,7 @@ public final class ProxyRoute {
             return bootstrap.connect(inetAddress, n);
         }
         bootstrap.handler((ChannelHandler)new Install(state.active(), bootstrap.config().handler()));
-        bootstrap.attr(DESTINATION, (Object)new InetSocketAddress(inetAddress, n));
+        bootstrap.attr(DESTINATION, new InetSocketAddress(inetAddress, n));
         BlacklistLog.debug("Proxy", "Opening a server connection through {}", state.active().settings().label());
         return bootstrap.connect(inetAddress, n);
     }
@@ -126,7 +126,7 @@ public final class ProxyRoute {
         }
 
         protected void initChannel(Channel channel) {
-            channel.attr(CHANNEL).set((Object)this.x);
+            channel.attr(CHANNEL).set(this.x);
             channel.pipeline().addLast(new ChannelHandler[]{this.A}).addFirst("blacklist_proxy", (ChannelHandler)new ProxyTunnel(this.x));
         }
     }

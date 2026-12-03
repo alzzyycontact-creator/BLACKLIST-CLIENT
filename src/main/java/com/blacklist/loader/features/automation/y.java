@@ -304,7 +304,7 @@ public final class y {
                 bl11 = bl11 || d3 > 0.2;
             }
         }
-        this.y = bl11 ? object : Vec3d.ZERO;
+        this.y = bl11 ? (Vec3d)object : Vec3d.ZERO;
         boolean bl13 = false;
         for (int i3 = this.M; i3 < Math.min(this.w.size(), this.M + 3); ++i3) {
             if (!this.w.get(i3).I()) continue;

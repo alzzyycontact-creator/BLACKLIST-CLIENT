@@ -270,7 +270,7 @@ public final class WeaponTrailRenderer {
             }
             object = blade.transform((Matrix4fc)matrixStack.peek().getPositionMatrix(), 1);
             if (this.blade == null || ((WeaponBladeGeometry.Blade)object).length() > this.blade.length()) {
-                this.blade = object;
+                this.blade = (WeaponBladeGeometry.Blade)object;
                 this.identity = blade;
             }
         }

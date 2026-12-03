@@ -37,7 +37,7 @@ public class SwingSpeedMixin {
             return;
         }
         ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)object;
-        if (this != MinecraftClient.getInstance().player) {
+        if ((Object)this != MinecraftClient.getInstance().player) {
             return;
         }
         object = SwordModels.getInstance();

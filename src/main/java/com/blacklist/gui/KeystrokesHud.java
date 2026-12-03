@@ -140,7 +140,7 @@ public final class KeystrokesHud {
         int n9 = 71;
         if (((Boolean)hudModule.keystrokesMouse.getValue()).booleanValue()) {
             int n10 = (n9 - 4) / 2;
-            n3 = ((Boolean)hudModule.keystrokesCps.getValue()).booleanValue();
+            n3 = ((Boolean)hudModule.keystrokesCps.getValue()).booleanValue() ? 1 : 0;
             boolean bl4 = KeystrokesHud.Q(gameOptions.attackKey, bl) || !bl && KeystrokesHud.holding(l, L);
             KeystrokesHud.L(drawContext, "LMB", n3 != 0 ? KeystrokesHud.cps(true) + " CPS" : null, bl4, n6, n7, n10, 21, d);
             KeystrokesHud.L(drawContext, "RMB", n3 != 0 ? KeystrokesHud.cps(false) + " CPS" : null, KeystrokesHud.Q(gameOptions.useKey, bl), n6 + n9 - n10, n7, n10, 21, d);

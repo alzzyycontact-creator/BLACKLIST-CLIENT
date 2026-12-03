@@ -341,11 +341,11 @@ extends WorkspaceView {
             this.text(() -> "Add a 64x64 or 64x32 PNG to the skins folder, then refresh.");
         }
         if (module instanceof MenuWallpaper) {
-            object3 = (MenuWallpaper)module;
-            ((MenuWallpaper)object3).refreshLibraryIfStale();
-            this.command("Refresh images", () -> this.j((MenuWallpaper)object3));
-            this.command("Open backgrounds folder", ((MenuWallpaper)object3)::openFolder);
-            this.text(() -> ModuleInspector.C((MenuWallpaper)object3));
+            MenuWallpaper wallpaper = (MenuWallpaper)module;
+            wallpaper.refreshLibraryIfStale();
+            this.command("Refresh images", () -> this.j(wallpaper));
+            this.command("Open backgrounds folder", wallpaper::openFolder);
+            this.text(() -> ModuleInspector.C(wallpaper));
         }
         if (page != null) {
             page.afterSettings(this.L);

@@ -304,7 +304,7 @@ implements ClientInterfaceScreen {
         if (this.z >= 0) {
             string2 = list.get(this.z);
             boolean bl = "Empty".equals(string2);
-            String string3 = bl ? "No emote" : (string = this.t.isPlaying() && string2.equals(this.t.playingLabel()) ? "Replay" : "Play");
+            string = bl ? "No emote" : (this.t.isPlaying() && string2.equals(this.t.playingLabel()) ? "Replay" : "Play");
             if (bl) {
                 n = Theme.QUIET;
             }

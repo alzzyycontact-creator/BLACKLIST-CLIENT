@@ -113,7 +113,8 @@ implements DesktopSpotify {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     private Com U(Com com) throws IOException, InterruptedException {
-        try (Com com2 = null;){
+        Com com2 = null;
+        try {
             Com com3;
             int n = com.intValue(7);
             if (n < 0 || n > 256) {
@@ -147,6 +148,8 @@ implements DesktopSpotify {
             com2 = null;
             com3 = com5;
             return com3;
+        } finally {
+            if (com2 != null) com2.close();
         }
     }
 

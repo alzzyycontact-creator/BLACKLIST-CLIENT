@@ -91,7 +91,7 @@ implements WorldGrade {
             this.p.ensure(framebuffer2.textureWidth, framebuffer2.textureHeight, 1, FramebufferManager.Mode.COLOR);
             PostEffects.pass((RenderPipeline)ShaderManager.COPY, (Framebuffer)framebuffer2, (Framebuffer)this.p.ping);
             CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-            try (Object object = MemoryStack.stackPush();){
+            try (MemoryStack object = MemoryStack.stackPush();){
                 ByteBuffer byteBuffer = object.malloc(96);
                 byteBuffer.putFloat(bl ? ((Double)worldColor.saturation.getValue()).floatValue() : 1.0f).putFloat(bl ? ((Double)worldColor.contrast.getValue()).floatValue() : 1.0f).putFloat(bl ? ((Double)worldColor.exposure.getValue()).floatValue() : 0.0f).putFloat(bl ? ((Double)worldColor.gamma.getValue()).floatValue() : 1.0f);
                 ro.K(byteBuffer, bl ? (Integer)worldColor.tint.getValue() : -1, bl ? ((Double)worldColor.vignette.getValue()).floatValue() : 0.0f);

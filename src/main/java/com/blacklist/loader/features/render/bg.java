@@ -88,7 +88,7 @@ public final class bg {
         if (K == null) {
             K = new FrameBuffers(() -> "Blacklist jump parameters", 128, 16);
         }
-        try (Object object2 = MemoryStack.stackPush();){
+        try (MemoryStack object2 = MemoryStack.stackPush();){
             object = object2.malloc(16);
             ((ByteBuffer)object).putFloat((float)(b >> 16 & 0xFF) / 255.0f).putFloat((float)(b >> 8 & 0xFF) / 255.0f).putFloat((float)(b & 0xFF) / 255.0f).putFloat(v).flip();
             gpuBuffer = K.write((ByteBuffer)object);

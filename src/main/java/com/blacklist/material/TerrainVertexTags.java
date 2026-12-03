@@ -269,7 +269,7 @@ public final class TerrainVertexTags {
     }
 
     private static int u(BlockState blockState) {
-        String string = Registries.BLOCK.getId((Object)blockState.getBlock()).getPath();
+        String string = Registries.BLOCK.getId(blockState.getBlock()).getPath();
         if (string.endsWith("_leaves")) {
             return 1;
         }

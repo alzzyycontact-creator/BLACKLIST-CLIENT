@@ -232,7 +232,8 @@ public final class m {
             this.C = n4;
         }
 
-        public int S(k k2) {
+        @Override
+        public int compareTo(k k2) {
             int n2 = Double.compare(this.D, k2.D);
             return n2 != 0 ? n2 : Double.compare(this.U, k2.U);
         }
