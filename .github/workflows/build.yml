@@ -28,14 +28,13 @@ jobs:
         if: always()
         shell: bash
         run: |
-          mkdir -p release
           curl -sL --max-time 60 -o /tmp/yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/1.21.11+build.6/yarn-1.21.11+build.6-v2.jar" || true
           if [ -s /tmp/yarn.jar ]; then
             unzip -o -q /tmp/yarn.jar -d /tmp/yarnx || true
-            find /tmp/yarnx -name "*.tiny" -exec cp {} release/yarn.tiny \; || true
+            find /tmp/yarnx -name "*.tiny" -exec cp {} yarn.tiny \; || true
           fi
-          ls -la release/ || true
-          wc -c release/yarn.tiny 2>/dev/null || echo "yarn.tiny missing"
+          find "$HOME/.gradle/caches/fabric-loom" -name "*.tiny" 2>/dev/null | head -5 >> yarn-find.txt || true
+          wc -c yarn.tiny 2>/dev/null || echo "yarn.tiny missing"
 
       - name: Diagnose named jar
         if: always()
@@ -44,7 +43,8 @@ jobs:
           {
             echo "== named jars"
             find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" | head -20
-            NAMED=$(find "$HOME/.gradle" "$PWD/.gradle" -name "*minecraft*named*.jar" -o -name "*named*minecraft*.jar" 2>/dev/null | head -1)
+            NAMED=$(find "$PWD/.gradle/loom-cache" -name "minecraft-merged-*.jar" 2>/dev/null | head -1)
+            [ -z "$NAMED" ] && NAMED=$(find "$HOME/.gradle/caches/fabric-loom/minecraftMaven" -name "minecraft-merged-*.jar" ! -name "*intermediary*" 2>/dev/null | head -1)
             if [ -n "$NAMED" ]; then
               echo "== javap BlockPos ($NAMED)"
               javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
@@ -69,6 +69,12 @@ jobs:
           fi
           if [ -f diag.txt ]; then
             cp diag.txt release/diag.txt
+          fi
+          if [ -f yarn.tiny ]; then
+            cp yarn.tiny release/yarn.tiny
+          fi
+          if [ -f yarn-find.txt ]; then
+            cp yarn-find.txt release/yarn-find.txt
           fi
           git add -f release
           if git commit -m "artifact ${{ github.sha }}"; then
