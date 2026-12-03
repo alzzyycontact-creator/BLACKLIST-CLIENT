@@ -345,12 +345,11 @@ final class lj {
     private Map<Integer, Integer> E(MinecraftClient minecraftClient) {
         ItemStack itemStack;
         int n2;
-        Object object;
         ScreenHandler screenHandler = minecraftClient.player.currentScreenHandler;
-        if (screenHandler instanceof Generic3x3ContainerScreenHandler && (object = (Generic3x3ContainerScreenHandler)screenHandler) == this.f) {
-            this.V((Generic3x3ContainerScreenHandler)object, this.n);
+        if (screenHandler instanceof Generic3x3ContainerScreenHandler && screenHandler == this.f) {
+            this.V((Generic3x3ContainerScreenHandler)screenHandler, this.n);
         }
-        object = new HashMap();
+        Map<Integer, Integer> object = new HashMap<>();
         for (Map object2 : this.i) {
             object2.forEach((arg_0, arg_1) -> lj.z((Map)object, arg_0, arg_1));
         }
@@ -962,7 +961,7 @@ final class lj {
         return com.blacklist.loader.features.donut.i.X(n3, this.a[n2], this.C[n2], this.k[n2]);
     }
 
-    private static /* synthetic */ void z(Map map, Integer n2, Integer n3) {
+    private static /* synthetic */ void z(Map<Integer, Integer> map, Integer n2, Integer n3) {
         map.merge(n2, n3, Integer::sum);
     }
 }

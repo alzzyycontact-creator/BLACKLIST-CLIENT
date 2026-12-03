@@ -675,8 +675,8 @@ implements ElytraMaceRun {
             this.Z(ElytraMace.State.CLIMB);
             return;
         }
-        object = com.blacklist.loader.features.combat.b.O(this.l, com.blacklist.loader.features.combat.b.d(clientPlayerEntity), n2, l5, com.blacklist.loader.features.combat.b.T(clientPlayerEntity), clientPlayerEntity.getEntityInteractionRange(), this.d9.getY() + d3, this.o(clientPlayerEntity));
-        this.n((float)object[0], (float)object[1], 30.0);
+        float[] targetAngles = com.blacklist.loader.features.combat.b.O(this.l, com.blacklist.loader.features.combat.b.d(clientPlayerEntity), n2, l5, com.blacklist.loader.features.combat.b.T(clientPlayerEntity), clientPlayerEntity.getEntityInteractionRange(), this.d9.getY() + d3, this.o(clientPlayerEntity));
+        this.n(targetAngles[0], targetAngles[1], 30.0);
         this.M.status("Diving at " + com.blacklist.loader.features.combat.b.h(this.d9) + ", " + (int)d2 + " above, " + (int)this.N(clientPlayerEntity) + " across");
     }
 

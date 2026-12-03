@@ -956,7 +956,7 @@ public final class ma {
             return false;
         }
         ItemEnchantmentsComponent itemEnchantmentsComponent = clientPlayerEntity.getMainHandStack().get(DataComponentTypes.ENCHANTMENTS);
-        RegistryEntry.Reference reference = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
+        RegistryEntry.Reference reference = clientPlayerEntity.getEntityWorld().getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
         return itemEnchantmentsComponent != null && itemEnchantmentsComponent.getLevel(reference) > 0;
     }
 

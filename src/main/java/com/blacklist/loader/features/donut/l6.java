@@ -16,7 +16,7 @@ public final class l6 {
         m m11;
         m m12;
         HashMap<String, Integer> hashMap = new HashMap<String, Integer>();
-        HashMap hashMap2 = new HashMap();
+        HashMap<String, Integer> hashMap2 = new HashMap<>();
         HashMap<String, Integer> hashMap3 = new HashMap<String, Integer>();
         map.values().forEach(m10 -> {
             hashMap.merge(m10.O, m10.n, Integer::sum);

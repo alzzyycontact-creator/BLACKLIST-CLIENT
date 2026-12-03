@@ -154,7 +154,7 @@ implements MotionBlurPass {
                     this.f.ensure(renderPipelineArray.textureWidth, renderPipelineArray.textureHeight, 1, FramebufferManager.Mode.BLUR);
                     this.M = renderPipelineArray.textureWidth;
                     this.B = renderPipelineArray.textureHeight;
-                    try (Object object2 = commandEncoder.createRenderPass(() -> "Blacklist MotionBlur accumulate", this.f.pong.getColorAttachmentView(), OptionalInt.empty());){
+                    try (RenderPass object2 = commandEncoder.createRenderPass(() -> "Blacklist MotionBlur accumulate", this.f.pong.getColorAttachmentView(), OptionalInt.empty());){
                         Gpu.setPipeline((RenderPass)object2, (RenderPipeline)U);
                         object2.setUniform("MotionBlur", this.H.slice());
                         Gpu.bindTexture((RenderPass)object2, (String)"Source", (GpuTextureView)renderPipelineArray.getColorAttachmentView(), (GpuSampler)object);
@@ -162,7 +162,7 @@ implements MotionBlurPass {
                         Gpu.bindTexture((RenderPass)object2, (String)"Depth", (GpuTextureView)renderPipelineArray.getDepthAttachmentView(), (GpuSampler)object);
                         object2.draw(0, 3);
                     }
-                    object2 = this.f.pong;
+                    net.minecraft.client.gl.SimpleFramebuffer object2 = this.f.pong;
                     this.f.pong = this.f.ping;
                     this.f.ping = object2;
                     this.j = true;

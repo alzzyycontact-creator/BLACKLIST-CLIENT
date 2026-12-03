@@ -118,21 +118,21 @@ public final class PlatformModels {
                     bl = false;
                 }
             }
-            stringArray = new ArrayList();
-            stringArray.add("Blacklist " + string + " \u2014 " + Profiles.text(jsonObject, "title", 120));
-            stringArray.add(Profiles.text(jsonObject, "releaseDate", 10) + " / Minecraft " + Profiles.text(jsonObject, "minecraftVersion", 40) + " / " + Profiles.choice(jsonObject.get("status"), "stable", "beta", "experimental"));
-            stringArray.add(Profiles.text(jsonObject, "summary", 500));
+            ArrayList<String> releaseLines = new ArrayList<>();
+            releaseLines.add("Blacklist " + string + " \u2014 " + Profiles.text(jsonObject, "title", 120));
+            releaseLines.add(Profiles.text(jsonObject, "releaseDate", 10) + " / Minecraft " + Profiles.text(jsonObject, "minecraftVersion", 40) + " / " + Profiles.choice(jsonObject.get("status"), "stable", "beta", "experimental"));
+            releaseLines.add(Profiles.text(jsonObject, "summary", 500));
             if (jsonObject.has("notice") && !jsonObject.get("notice").isJsonNull()) {
-                stringArray.add(Profiles.text(jsonObject, "notice", 1000));
+                releaseLines.add(Profiles.text(jsonObject, "notice", 1000));
             }
             if (!jsonObject.has("notes") || !jsonObject.get("notes").isJsonArray() || jsonObject.getAsJsonArray("notes").size() > 100) {
                 throw PlatformException.invalid();
             }
             for (JsonElement jsonElement : jsonObject.getAsJsonArray("notes")) {
                 JsonObject jsonObject2 = Profiles.object(jsonElement);
-                stringArray.add(Profiles.choice(jsonObject2.get("category"), "Added", "Changed", "Fixed", "Visuals", "Performance", "Notes") + ": " + Profiles.text(jsonObject2, "text", 2000));
+                releaseLines.add(Profiles.choice(jsonObject2.get("category"), "Added", "Changed", "Fixed", "Visuals", "Performance", "Notes") + ": " + Profiles.text(jsonObject2, "text", 2000));
             }
-            return new Release(string, bl, List.copyOf(stringArray));
+            return new Release(string, bl, List.copyOf(releaseLines));
         }
         catch (RuntimeException runtimeException) {
             throw PlatformException.invalid();

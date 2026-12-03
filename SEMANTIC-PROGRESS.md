@@ -79,3 +79,9 @@ Parse gate: 1431 files, 0 syntax errors.
 - GitHub Actions run 47145069777 at `b6be57d` failed with **1,330 javac errors** (down from 3,592 in the preceding run). No jar was produced.
 - Follow-up local fixes correct widget casts, typed segment arrays and marketplace labels, lore iteration, and a recording iterator reused as a path. Syntax gate remains green; the local ECJ diagnostic count is **1,348**, still excluding `WeaponTrailGeometry.java`. A new CI run is needed for the follow-up checkpoint.
 - A subsequent local pass corrected the shadowed `m8` enum and a combat damage-array reuse; syntax gate still passes, local ECJ diagnostics: **1,330**.
+
+## Further repair checkpoint (continued)
+
+- GitHub Actions at `649591f` failed with **1,268 javac errors**; no jar was produced.
+- Rebuilt the temporary ECJ environment and published compile classpath. Repairs include typed merged variables and collection maps, resource/render-pass scopes, Minecraft 1.21.11 registry lookups, font initialization, menu motion arguments, and legacy configuration migration. Local ECJ diagnostics decreased from 1,330 to **1,116**, excluding `WeaponTrailGeometry.java`; this is not a successful build.
+- Syntax gate passes all 1,430 included files; Java 21 GitHub Actions remains the authoritative compilation test. Continue fixing diagnostics and verify runtime before publishing a jar.

@@ -71,7 +71,7 @@ public final class LoaderProfiles {
         this.b = this.Q.resolve("menu.json");
         this.D = List.copyOf(list);
         this.h = this.Y();
-        this.h.getAsJsonObject("ui").addProperty("accent", (Number)-1381654);
+        this.h.getAsJsonObject("ui").addProperty("accent", -1381654);
         this.u = this.h.deepCopy();
     }
 

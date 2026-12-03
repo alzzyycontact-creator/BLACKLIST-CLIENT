@@ -306,7 +306,7 @@ final class wu {
                 this.Q.put(l5, this.q);
             }
             if (bl) continue;
-            object = this.S.o(chunkPos, b4.Y());
+            wl object = this.S.o(chunkPos, b4.Y());
             if (h3.M().size() > 1) {
                 object = ((wl)object).r((int)Math.round(h3.A()), (int)Math.round(h3.O()), h3.M().size());
             }

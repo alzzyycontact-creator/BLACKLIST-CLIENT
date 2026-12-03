@@ -94,7 +94,7 @@ extends ComponentScreen {
         for (Item object : Registries.ITEM) {
             ItemStack itemStack = new ItemStack((ItemConvertible)object);
             if (itemStack.isEmpty()) continue;
-            String string = Registries.ITEM.getId((Object)object).toString();
+            String string = Registries.ITEM.getId(object).toString();
             String string2 = itemStack.getName().getString();
             this.q.add(new Entry(string, string2, itemStack, (string2 + " " + string).toLowerCase(Locale.ROOT).replace('_', ' ')));
         }
@@ -114,7 +114,7 @@ extends ComponentScreen {
             for (int i = 0; i < 36; ++i) {
                 ItemStack itemStack = this.client.player.getInventory().getStack(i);
                 if (itemStack.isEmpty()) continue;
-                hashSet.add(Registries.ITEM.getId((Object)itemStack.getItem()).toString());
+                hashSet.add(Registries.ITEM.getId(itemStack.getItem()).toString());
             }
         }
         this.m = Set.copyOf(hashSet);
@@ -156,7 +156,7 @@ extends ComponentScreen {
                 this.i = "Hold an item first.";
                 return;
             }
-            String string = Registries.ITEM.getId((Object)this.client.player.getMainHandStack().getItem()).toString();
+            String string = Registries.ITEM.getId(this.client.player.getMainHandStack().getItem()).toString();
             this.Y(() -> {
                 LinkedHashSet<String> linkedHashSet = new LinkedHashSet<String>(this.j);
                 linkedHashSet.add(string);

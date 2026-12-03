@@ -679,7 +679,6 @@ implements InvocationHandler {
     }
 
     private static RenderLayer C(Identifier identifier, Material material, boolean bl, boolean bl2) {
-        RenderSetup.Builder builder2;
         PipelineKey pipelineKey;
         RenderPipeline renderPipeline;
         Key key = new Key(identifier, material, bl, bl2);
@@ -691,7 +690,7 @@ implements InvocationHandler {
             c.clear();
         }
         if ((renderPipeline = w.get(pipelineKey = new PipelineKey(material, bl))) == null) {
-            builder2 = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)("model_" + material.name().toLowerCase(Locale.ROOT) + (bl ? "_solid" : "_transparent")))).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexFormat(VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL, VertexFormat.DrawMode.QUADS).withDepthTestFunction(material == Material.CHAMS_HIDDEN ? DepthTestFunction.GREATER_DEPTH_TEST : DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(bl).withCull(material != Material.MASK && !ModelVisualRenderer.i(material));
+            RenderPipeline.Builder builder2 = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)("model_" + material.name().toLowerCase(Locale.ROOT) + (bl ? "_solid" : "_transparent")))).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexFormat(VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL, VertexFormat.DrawMode.QUADS).withDepthTestFunction(material == Material.CHAMS_HIDDEN ? DepthTestFunction.GREATER_DEPTH_TEST : DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(bl).withCull(material != Material.MASK && !ModelVisualRenderer.i(material));
             if (ModelVisualRenderer.i(material)) {
                 builder2.withoutBlend();
                 builder2.withShaderDefine("CHAMS_SURFACE");
@@ -742,7 +741,7 @@ implements InvocationHandler {
             w.put(pipelineKey, renderPipeline);
             BlacklistLog.info("Shader", "Player material initialized: {} shader=model/material", new Object[]{material});
         }
-        builder2 = RenderSetup.builder((RenderPipeline)renderPipeline).texture("Sampler0", identifier);
+        RenderSetup.Builder builder2 = RenderSetup.builder((RenderPipeline)renderPipeline).texture("Sampler0", identifier);
         if (bl2) {
             builder2.translucent();
         }

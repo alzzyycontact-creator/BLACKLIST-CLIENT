@@ -211,7 +211,7 @@ public final class Schematic {
     }
 
     public static String normalize(String string, Map<String, String> map) {
-        Object object = string.trim().toLowerCase(Locale.ROOT);
+        String object = string.trim().toLowerCase(Locale.ROOT);
         if (!((String)object).contains(":")) {
             object = "minecraft:" + (String)object;
         }

@@ -345,7 +345,7 @@ implements CrystalPlanner {
         double d2 = livingEntity.getAttributeValue(EntityAttributes.EXPLOSION_KNOCKBACK_RESISTANCE);
         double d3 = 0.0;
         try {
-            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.BLAST_PROTECTION);
+            RegistryEntry.Reference reference = this.L.world.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.BLAST_PROTECTION);
             for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
                 d3 += (double)livingEntity.getEquippedStack(equipmentSlot).getEnchantments().getLevel(reference) * 0.15;
             }
@@ -525,7 +525,7 @@ implements CrystalPlanner {
     private double E() {
         int n2;
         try {
-            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.KNOCKBACK);
+            RegistryEntry.Reference reference = this.L.world.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.KNOCKBACK);
             n2 = this.L.player.getMainHandStack().getEnchantments().getLevel(reference);
         }
         catch (RuntimeException runtimeException) {

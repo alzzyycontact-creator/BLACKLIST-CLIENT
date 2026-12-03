@@ -116,7 +116,7 @@ public final class me {
         if (minecraftClient == null || minecraftClient.world == null) {
             return false;
         }
-        Registry<Enchantment> registry = minecraftClient.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
+        Registry<Enchantment> registry = minecraftClient.world.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT);
         Optional<Enchantment> optional = registry.getOptionalValue(Enchantments.LURE);
         if (optional.isEmpty()) {
             return false;

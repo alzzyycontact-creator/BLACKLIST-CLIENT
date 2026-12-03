@@ -95,12 +95,12 @@ implements LightSurvey {
         });
         for (int i2 = -n2; i2 <= n2; ++i2) {
             for (int i3 = -n2; i3 <= n2; ++i3) {
-                ChunkPos chunkPos3 = new ChunkPos(chunkPos2d.x + i2, chunkPos2d.z + i3);
+                ChunkPos chunkPos3 = new ChunkPos(chunkPos.x + i2, chunkPos.z + i3);
                 if (this.K.getChunkManager().getWorldChunk(chunkPos3.x, chunkPos3.z) == null) continue;
                 arrayList.add(chunkPos3);
             }
         }
-        arrayList.sort(Comparator.comparingLong(chunkPos2 -> (long)(chunkPos2.x - chunkPos2d.x) * (long)(chunkPos2.x - chunkPos2d.x) + (long)(chunkPos2.z - chunkPos2d.z) * (long)(chunkPos2.z - chunkPos2d.z)));
+        arrayList.sort(Comparator.comparingLong(chunkPos2 -> (long)(chunkPos2.x - chunkPos.x) * (long)(chunkPos2.x - chunkPos.x) + (long)(chunkPos2.z - chunkPos.z) * (long)(chunkPos2.z - chunkPos.z)));
         this.k = List.copyOf(arrayList);
         this.T = 0;
         this.L = 0;

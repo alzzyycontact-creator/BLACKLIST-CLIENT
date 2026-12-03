@@ -262,9 +262,9 @@ implements TunnelDig {
                 object2 = object;
             }
         }
-        object = RotationController.toward((Vec3d)this.V.player.getEyePos(), (Vec3d)object2);
+        float[] targetAngles = RotationController.toward((Vec3d)this.V.player.getEyePos(), (Vec3d)object2);
         boolean bl = this.W == null || NativeMining.currentHit((BlockPos)this.W, (double)d2) != null;
-        float[] fArray = this.L.turn(this.V.player.getYaw(), this.V.player.getPitch(), object[0], object[1], bl);
+        float[] fArray = this.L.turn(this.V.player.getYaw(), this.V.player.getPitch(), targetAngles[0], targetAngles[1], bl);
         RotationController.request((Module)this.B, (RotationController.Owner)RotationController.Owner.TUNNEL, (float)fArray[0], (float)fArray[1], (double)1.0);
     }
 

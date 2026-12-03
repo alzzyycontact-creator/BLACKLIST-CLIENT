@@ -44,7 +44,7 @@ public final class GameplayConfigMigration {
         JsonObject jsonObject4 = jsonObject.deepCopy();
         JsonObject jsonObject5 = jsonObject4.has("modules") ? jsonObject4.getAsJsonObject("modules") : jsonObject4;
         G.forEach(arg_0 -> ((JsonObject)jsonObject5).remove(arg_0));
-        for (String string : new JsonObject[]{"Base Finder", "SusChunkFinder"}) {
+        for (String string : new String[]{"Base Finder", "SusChunkFinder"}) {
             if (!jsonObject5.has(string) || !jsonObject5.get(string).isJsonObject()) continue;
             jsonObject3 = jsonObject5.getAsJsonObject(string);
             JsonObject object = GameplayConfigMigration.D(jsonObject3);
@@ -58,11 +58,11 @@ public final class GameplayConfigMigration {
             }
         }
         if (jsonObject5.has("AltLook") && jsonObject5.get("AltLook").isJsonObject()) {
-            String string;
+            JsonObject settings;
             jsonObject2 = jsonObject5.remove("AltLook").getAsJsonObject();
             int n = jsonObject5.has("Freelook") ? 1 : 0;
             JsonObject jsonObject6 = n != 0 ? jsonObject5.getAsJsonObject("Freelook") : jsonObject2.deepCopy();
-            string = GameplayConfigMigration.D(jsonObject6);
+            settings = GameplayConfigMigration.D(jsonObject6);
             jsonObject3 = GameplayConfigMigration.D(jsonObject2);
             if (n != 0) {
                 if (jsonObject2.has("enabled")) {
@@ -79,7 +79,7 @@ public final class GameplayConfigMigration {
                 if (jsonObject3.has(string3)) {
                     GameplayConfigMigration.F(jsonObject6, string3, jsonObject3.get(string3));
                 }
-                string.remove(string3);
+                settings.remove(string3);
             }
             jsonObject5.add("Freelook", (JsonElement)jsonObject6);
         }
@@ -133,38 +133,25 @@ public final class GameplayConfigMigration {
         return jsonObject4;
     }
 
-    private static void D2(JsonObject jsonObject) {
-        JsonObject jsonObject2;
-        JsonElement jsonElement = jsonObject.get("KillAura");
-        if (!(jsonElement instanceof JsonObject)) {
-            return;
-        }
-        JsonObject jsonObject3 = (JsonObject)jsonElement;
-        JsonElement jsonElement2 = jsonObject3.get("settings");
-        jsonElement = jsonElement2 instanceof JsonObject ? (jsonObject2 = (JsonObject)jsonElement2) : new JsonObject();
-        GameplayConfigMigration.J(jsonObject, jsonObject3, (JsonObject)jsonElement);
-        if (!jsonObject.has("Aura")) {
-            jsonObject2 = new JsonObject();
-            Object object = jsonObject3.get("enabled");
-            if (object instanceof JsonPrimitive && (jsonElement2 = (JsonPrimitive)object).isBoolean()) {
-                jsonObject2.add("enabled", (JsonElement)jsonElement2.deepCopy());
-            }
-            if ((object = jsonObject3.get("keybind")) instanceof JsonPrimitive && (jsonElement2 = (JsonPrimitive)object).isNumber()) {
-                jsonObject2.add("keybind", (JsonElement)jsonElement2.deepCopy());
-            }
-            jsonElement2 = new JsonObject();
-            for (String string : i) {
-                if (!jsonElement.has(string)) continue;
-                jsonElement2.add(string, jsonElement.get(string).deepCopy());
-            }
-            if (jsonElement.has("Range")) {
-                jsonElement2.add("Attack Range", jsonElement.get("Range").deepCopy());
-            }
-            jsonObject2.add("settings", jsonElement2);
-            jsonObject.add("Aura", (JsonElement)jsonObject2);
+    private static void D2(JsonObject modules) {
+        JsonElement old = modules.get("KillAura");
+        if (!(old instanceof JsonObject legacy)) return;
+        JsonObject settings = legacy.get("settings") instanceof JsonObject obj ? obj : new JsonObject();
+        GameplayConfigMigration.J(modules, legacy, settings);
+        if (!modules.has("Aura")) {
+            JsonObject aura = new JsonObject();
+            JsonElement enabled = legacy.get("enabled");
+            if (enabled instanceof JsonPrimitive primitive && primitive.isBoolean()) aura.add("enabled", primitive.deepCopy());
+            JsonElement keybind = legacy.get("keybind");
+            if (keybind instanceof JsonPrimitive primitive && primitive.isNumber()) aura.add("keybind", primitive.deepCopy());
+            JsonObject migrated = new JsonObject();
+            for (String key : i) if (settings.has(key)) migrated.add(key, settings.get(key).deepCopy());
+            if (settings.has("Range")) migrated.add("Attack Range", settings.get("Range").deepCopy());
+            aura.add("settings", migrated);
+            modules.add("Aura", aura);
             BlacklistLog.info("Config", "Replaced KillAura with Aura; shared range, target and indicator values carried over", new Object[0]);
         }
-        jsonObject.remove("KillAura");
+        modules.remove("KillAura");
     }
 
     private static void J(JsonObject jsonObject, JsonObject jsonObject2, JsonObject jsonObject3) {
@@ -180,7 +167,7 @@ public final class GameplayConfigMigration {
             return;
         }
         JsonObject jsonObject5 = new JsonObject();
-        jsonObject5.addProperty("enabled", Boolean.valueOf(jsonPrimitive.getAsBoolean() && (jsonElement = jsonObject2.get("enabled")) instanceof JsonPrimitive && (jsonObject4 = (JsonPrimitive)jsonElement).isBoolean() && jsonObject4.getAsBoolean()));
+        jsonObject5.addProperty("enabled", Boolean.valueOf(jsonPrimitive.getAsBoolean() && (jsonElement = jsonObject2.get("enabled")) instanceof JsonPrimitive enabled && enabled.isBoolean() && enabled.getAsBoolean()));
         jsonObject4 = new JsonObject();
         jsonObject4.addProperty("Style", "Orbit");
         jsonObject4.addProperty("Source", "Aura");
@@ -189,87 +176,54 @@ public final class GameplayConfigMigration {
         BlacklistLog.info("Config", "Migrated KillAura.Indicator to TargetAura (explicit TargetAura settings take priority)", new Object[0]);
     }
 
-    private static void y(JsonObject jsonObject) {
-        JsonPrimitive jsonPrimitive;
-        JsonObject jsonObject2;
-        JsonElement jsonElement = jsonObject.get("HUD");
-        if (!(jsonElement instanceof JsonObject) || !((jsonElement = (jsonObject2 = (JsonObject)jsonElement).get("settings")) instanceof JsonObject)) {
-            return;
-        }
-        JsonObject jsonObject3 = (JsonObject)jsonElement;
-        JsonElement jsonElement2 = jsonObject3.get("Staff List");
-        jsonElement = jsonElement2 instanceof JsonPrimitive && (jsonPrimitive = (JsonPrimitive)jsonElement2).isBoolean() ? jsonPrimitive : null;
-        JsonElement jsonElement3 = jsonObject3.get("Staff Heads");
-        JsonElement jsonElement4 = jsonPrimitive = jsonElement3 instanceof JsonPrimitive && (jsonElement2 = (JsonPrimitive)jsonElement3).isBoolean() ? jsonElement2 : null;
-        if (jsonElement == null && jsonPrimitive == null) {
-            return;
-        }
-        if (jsonElement != null) {
-            GameplayConfigMigration.F(jsonObject2, "Staff List", jsonObject3.remove("Staff List"));
-        }
-        if (jsonPrimitive != null) {
-            GameplayConfigMigration.F(jsonObject2, "Staff Heads", jsonObject3.remove("Staff Heads"));
-        }
-        if (jsonObject.has("Staff List")) {
-            return;
-        }
-        JsonElement jsonElement5 = jsonObject2.get("enabled");
-        boolean bl = !(jsonElement5 instanceof JsonPrimitive && (jsonElement3 = (JsonPrimitive)jsonElement5).isBoolean() && !jsonElement3.getAsBoolean());
-        jsonElement3 = new JsonObject();
-        jsonElement3.addProperty("enabled", Boolean.valueOf(bl && jsonElement != null && jsonElement.getAsBoolean()));
-        jsonElement3.addProperty("keybind", (Number)-1);
-        jsonElement5 = new JsonObject();
-        if (jsonPrimitive != null) {
-            jsonElement5.add("Player Heads", (JsonElement)jsonPrimitive.deepCopy());
-        }
-        jsonElement3.add("settings", jsonElement5);
-        jsonObject.add("Staff List", jsonElement3);
+    private static void y(JsonObject modules) {
+        if (!(modules.get("HUD") instanceof JsonObject hud) || !(hud.get("settings") instanceof JsonObject settings)) return;
+        JsonElement list = settings.get("Staff List");
+        JsonPrimitive staffList = list instanceof JsonPrimitive value && value.isBoolean() ? value : null;
+        JsonElement heads = settings.get("Staff Heads");
+        JsonPrimitive staffHeads = heads instanceof JsonPrimitive value && value.isBoolean() ? value : null;
+        if (staffList == null && staffHeads == null) return;
+        if (staffList != null) GameplayConfigMigration.F(hud, "Staff List", settings.remove("Staff List"));
+        if (staffHeads != null) GameplayConfigMigration.F(hud, "Staff Heads", settings.remove("Staff Heads"));
+        if (modules.has("Staff List")) return;
+        JsonElement enabled = hud.get("enabled");
+        boolean hudEnabled = !(enabled instanceof JsonPrimitive value && value.isBoolean() && !value.getAsBoolean());
+        JsonObject module = new JsonObject();
+        module.addProperty("enabled", hudEnabled && staffList != null && staffList.getAsBoolean());
+        module.addProperty("keybind", -1);
+        JsonObject newSettings = new JsonObject();
+        if (staffHeads != null) newSettings.add("Player Heads", staffHeads.deepCopy());
+        module.add("settings", newSettings);
+        modules.add("Staff List", module);
     }
 
-    private static void l(JsonObject jsonObject) {
-        Object object;
-        Object object2;
-        JsonObject string22d;
-        Object object3;
-        JsonObject jsonObject2;
-        JsonElement jsonElement = jsonObject.get("Pets");
-        if (!(jsonElement instanceof JsonObject) || !((jsonElement = (jsonObject2 = (JsonObject)jsonElement).get("settings")) instanceof JsonObject)) {
-            return;
+    private static void l(JsonObject modules) {
+        if (!(modules.get("Pets") instanceof JsonObject pets) || !(pets.get("settings") instanceof JsonObject settings)) return;
+        JsonElement realismElement = settings.get("Realism");
+        boolean realism = realismElement instanceof JsonPrimitive value && value.isBoolean() && value.getAsBoolean();
+        String selected = null;
+        for (String key : List.of("Pet", "Realistic Pet")) {
+            JsonElement entry = settings.get(key);
+            if (!(entry instanceof JsonPrimitive value) || !value.isString() || !m.contains(value.getAsString())) continue;
+            if (key.equals(realism ? "Realistic Pet" : "Pet")) selected = value.getAsString();
+            GameplayConfigMigration.F(pets, key, settings.remove(key));
         }
-        JsonObject jsonObject3 = (JsonObject)jsonElement;
-        Object object4 = jsonObject3.get("Realism");
-        boolean bl = object4 instanceof JsonPrimitive && (object3 = (JsonPrimitive)object4).isBoolean() && object3.getAsBoolean();
-        object3 = null;
-        for (String string22d : List.of("Pet", "Realistic Pet")) {
-            object2 = jsonObject3.get(string22d);
-            if (!(object2 instanceof JsonPrimitive) || !(object = (JsonPrimitive)object2).isString() || !m.contains(object.getAsString())) continue;
-            if (string22d.equals(bl ? "Realistic Pet" : "Pet")) {
-                object3 = object.getAsString();
-            }
-            GameplayConfigMigration.F(jsonObject2, string22d, jsonObject3.remove(string22d));
+        if (selected == null || modules.has("Crypto Pets")) return;
+        JsonObject module = new JsonObject();
+        module.addProperty("enabled", GameplayConfigMigration.W(pets));
+        module.addProperty("keybind", -1);
+        JsonObject newSettings = new JsonObject();
+        for (String pet : m) newSettings.addProperty(pet, pet.equals(selected));
+        newSettings.addProperty("Count", 1);
+        JsonElement size = settings.get(realism ? "Realistic Size" : "Size");
+        if (size instanceof JsonPrimitive value && value.isNumber() && Double.isFinite(value.getAsDouble())) {
+            newSettings.addProperty("Size", Math.clamp(value.getAsDouble(), 0.5, 2.5));
         }
-        if (object3 == null || jsonObject.has("Crypto Pets")) {
-            return;
-        }
-        object4 = new JsonObject();
-        object4.addProperty("enabled", Boolean.valueOf(GameplayConfigMigration.W(jsonObject2)));
-        object4.addProperty("keybind", (Number)-1);
-        string22d = new JsonObject();
-        object = m.iterator();
-        while (object.hasNext()) {
-            object2 = (String)object.next();
-            string22d.addProperty((String)object2, Boolean.valueOf(((String)object2).equals(object3)));
-        }
-        string22d.addProperty("Count", (Number)1);
-        object2 = jsonObject3.get(bl ? "Realistic Size" : "Size");
-        if (object2 instanceof JsonPrimitive && (object = (JsonPrimitive)object2).isNumber() && Double.isFinite(object.getAsDouble())) {
-            string22d.addProperty("Size", (Number)Math.clamp(object.getAsDouble(), 0.5, 2.5));
-        }
-        object4.add("settings", (JsonElement)string22d);
-        jsonObject.add("Crypto Pets", (JsonElement)object4);
-        if (GameplayConfigMigration.W(jsonObject2)) {
-            GameplayConfigMigration.F(jsonObject2, "Coin enabled", jsonObject2.get("enabled"));
-            jsonObject2.addProperty("enabled", Boolean.valueOf(false));
+        module.add("settings", newSettings);
+        modules.add("Crypto Pets", module);
+        if (GameplayConfigMigration.W(pets)) {
+            GameplayConfigMigration.F(pets, "Coin enabled", pets.get("enabled"));
+            pets.addProperty("enabled", false);
         }
     }
 
@@ -322,22 +276,22 @@ public final class GameplayConfigMigration {
         if (!(var2_1 instanceof JsonObject)) {
             return;
         }
-        JsonObject var1_2 = (JsonObject)var2_1;
-        var2_1 = GameplayConfigMigration.z(var1_2);
-        boolean var3_3 = GameplayConfigMigration.r.stream().anyMatch(((JsonObject)var2_1)::has) || GameplayConfigMigration.D.keySet().stream().anyMatch(((JsonObject)var2_1)::has);
+        JsonObject var1_2 = settings;
+        JsonObject settings = GameplayConfigMigration.z(var1_2);
+        boolean var3_3 = GameplayConfigMigration.r.stream().anyMatch(settings::has) || GameplayConfigMigration.D.keySet().stream().anyMatch(settings::has);
         if (!var3_3 && !GameplayConfigMigration.W(var1_2)) {
             return;
         }
         HashMap<String, Double> var4_4 = new HashMap<String, Double>();
-        GameplayConfigMigration.D.forEach((k, v) -> GameplayConfigMigration.b(var4_4, (JsonObject)var2_1, k, v));
-        JsonElement var8_5 = var2_1.get("Custom Position");
+        GameplayConfigMigration.D.forEach((k, v) -> GameplayConfigMigration.b(var4_4, settings, k, v));
+        JsonElement var8_5 = settings.get("Custom Position");
         JsonPrimitive var6_8;
         JsonPrimitive var9_10;
-        boolean var5_9 = var8_5 instanceof JsonPrimitive && ((JsonPrimitive)var8_5).isBoolean() && ((JsonPrimitive)var8_5).getAsBoolean() && ((var8_5 = var2_1.get("Offsets only with aura")) instanceof JsonPrimitive == false || (var6_8 = (JsonPrimitive)var8_5).isBoolean() == false || var6_8.getAsBoolean() == false);
-        for (JsonObject var7_7 : Stream.concat(GameplayConfigMigration.D.keySet().stream(), GameplayConfigMigration.r.stream()).sorted().toList()) {
-            var8_5 = var2_1.remove((String)var7_7);
+        boolean var5_9 = var8_5 instanceof JsonPrimitive && ((JsonPrimitive)var8_5).isBoolean() && ((JsonPrimitive)var8_5).getAsBoolean() && ((var8_5 = settings.get("Offsets only with aura")) instanceof JsonPrimitive == false || (var6_8 = (JsonPrimitive)var8_5).isBoolean() == false || var6_8.getAsBoolean() == false);
+        for (String var7_7 : Stream.concat(GameplayConfigMigration.D.keySet().stream(), GameplayConfigMigration.r.stream()).sorted().toList()) {
+            var8_5 = settings.remove(var7_7);
             if (var8_5 instanceof JsonPrimitive && (var9_10 = (JsonPrimitive)var8_5).toString().length() <= 128 && (!var9_10.isNumber() || Double.isFinite(var9_10.getAsDouble()))) {
-                GameplayConfigMigration.F(var1_2, (String)var7_7, (JsonElement)var9_10);
+                GameplayConfigMigration.F(var1_2, var7_7, (JsonElement)var9_10);
                 continue;
             }
             if (var8_5 == null) continue;
@@ -359,7 +313,7 @@ public final class GameplayConfigMigration {
         }
         JsonObject var18_20 = new JsonObject();
         var18_20.addProperty("enabled", Boolean.valueOf(GameplayConfigMigration.W(var1_2)));
-        var18_20.addProperty("keybind", (Number)-1);
+        var18_20.addProperty("keybind", -1);
         var18_20.add("settings", (JsonElement)var19_21);
         var0.add("ViewModel", (JsonElement)var18_20);
         BlacklistLog.info("Config", "Moved SwingAnimation hand size and position to ViewModel; old values archived", new Object[0]);
@@ -386,7 +340,7 @@ public final class GameplayConfigMigration {
         JsonElement jsonElement = jsonObject.get("AutoLunge");
         JsonObject jsonObject3 = jsonElement instanceof JsonObject ? (jsonObject2 = (JsonObject)jsonElement) : null;
         JsonElement jsonElement2 = jsonObject.get("Spear Swap");
-        JsonElement jsonElement3 = jsonObject2 = jsonElement2 instanceof JsonObject ? (jsonElement = (JsonObject)jsonElement2) : null;
+        jsonObject2 = jsonElement2 instanceof JsonObject ? (JsonObject)jsonElement2 : null;
         if (jsonObject3 == null && jsonObject2 == null) {
             return;
         }
@@ -405,22 +359,22 @@ public final class GameplayConfigMigration {
             if (jsonElement6 instanceof JsonPrimitive && (jsonPrimitive2 = (JsonPrimitive)jsonElement6).isNumber()) {
                 jsonObject5.add("keybind", (JsonElement)jsonPrimitive2.deepCopy());
             }
-            jsonPrimitive2 = new JsonObject();
+            JsonObject migratedSettings = new JsonObject();
             int n4 = n = jsonObject4 == jsonObject3 ? n2 : n3;
             if (n < 0) {
                 int n5 = n = n2 >= 0 ? n2 : n3;
             }
             if (n >= 0) {
-                jsonPrimitive2.addProperty("Activation Key", (Number)n);
+                migratedSettings.addProperty("Activation Key", (Number)n);
             }
             JsonElement jsonElement7 = jsonElement5 = jsonObject4 == jsonObject3 ? GameplayConfigMigration.z(jsonObject3).get("Swap Back") : GameplayConfigMigration.z(jsonObject2).get("Switch Back");
             if (jsonElement5 instanceof JsonPrimitive && (jsonPrimitive = (JsonPrimitive)jsonElement5).isBoolean()) {
-                jsonPrimitive2.add("Swap Back", (JsonElement)jsonPrimitive.deepCopy());
+                migratedSettings.add("Swap Back", (JsonElement)jsonPrimitive.deepCopy());
             }
             if (jsonObject3 != null && (jsonElement4 = GameplayConfigMigration.z(jsonObject3).get("Bind Hold Loop")) instanceof JsonPrimitive && (jsonPrimitive = (JsonPrimitive)jsonElement4).isBoolean()) {
-                jsonPrimitive2.add("Hold To Lunge", (JsonElement)jsonPrimitive.deepCopy());
+                migratedSettings.add("Hold To Lunge", (JsonElement)jsonPrimitive.deepCopy());
             }
-            jsonObject5.add("settings", (JsonElement)jsonPrimitive2);
+            jsonObject5.add("settings", migratedSettings);
             jsonObject.add("Lunge Swap", (JsonElement)jsonObject5);
             BlacklistLog.info("Config", "Replaced AutoLunge and Spear Swap with Lunge Swap; toggle, binds and swap back carried over", new Object[0]);
         }

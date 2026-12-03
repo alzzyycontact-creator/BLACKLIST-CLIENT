@@ -4040,16 +4040,16 @@ implements AreaDig {
         this.gy = "the area's leftovers";
         BlockPos blockPos = this.R();
         int[] nArray = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
-        object = new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+        int[] maxima = new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
         for (BlockPos blockPos3 : hashSet) {
             nArray[0] = Math.min(nArray[0], blockPos3.getX());
             nArray[1] = Math.min(nArray[1], blockPos3.getY());
             nArray[2] = Math.min(nArray[2], blockPos3.getZ());
-            object[0] = Math.max((int)object[0], blockPos3.getX());
-            object[1] = Math.max((int)object[1], blockPos3.getY());
-            object[2] = Math.max((int)object[2], blockPos3.getZ());
+            maxima[0] = Math.max(maxima[0], blockPos3.getX());
+            maxima[1] = Math.max(maxima[1], blockPos3.getY());
+            maxima[2] = Math.max(maxima[2], blockPos3.getZ());
         }
-        this.H = new z(z.l.T(nArray, (int[])object), ((Double)this.LX.getValue()).intValue(), ((Double)this.LG.getValue()).intValue(), blockPos.getX(), blockPos.getZ());
+        this.H = new z(z.l.T(nArray, maxima), ((Double)this.LX.getValue()).intValue(), ((Double)this.LG.getValue()).intValue(), blockPos.getX(), blockPos.getZ());
         this.gq = true;
         this.gn = 0;
         this.gK = 0;
@@ -4572,9 +4572,9 @@ implements AreaDig {
                 z.l l5 = z.l.T(nArray7, nArray);
                 GizmoDrawing.box(new Box(l5.v(), l5.N(), l5.T(), l5.Q() + 1, l5.Y() + 1, l5.H() + 1), DrawStyle.filledAndStroked(ColorUtil.alpha((int)n2, (double)0.95), 2.0f, ColorUtil.alpha((int)n2, (double)0.08))).ignoreOcclusion();
             }
-            for (Object object : (z.l)new int[][]{nArray3, nArray4}) {
+            for (int[] object : new int[][]{nArray3, nArray4}) {
                 if (object == null) continue;
-                GizmoDrawing.box(new Box((double)object[0], (double)object[1], (double)object[2], (double)(object[0] + true), (double)(object[1] + true), (double)(object[2] + true)).expand(0.02), DrawStyle.filledAndStroked(-1, 2.0f, ColorUtil.alpha((int)n2, (double)0.35))).ignoreOcclusion();
+                GizmoDrawing.box(new Box((double)object[0], (double)object[1], (double)object[2], (double)(object[0] + 1), (double)(object[1] + 1), (double)(object[2] + 1)).expand(0.02), DrawStyle.filledAndStroked(-1, 2.0f, ColorUtil.alpha((int)n2, (double)0.35))).ignoreOcclusion();
             }
             if (this.LR != null) {
                 GizmoDrawing.box(new Box(this.LR).expand(0.03), DrawStyle.filledAndStroked(-14249, 2.0f, 872400983)).ignoreOcclusion();

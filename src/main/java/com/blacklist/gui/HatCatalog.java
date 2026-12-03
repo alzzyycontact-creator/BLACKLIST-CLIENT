@@ -296,7 +296,7 @@ final class HatCatalog {
                 return;
             }
             FontManager.Role role2 = FontManager.Role.BODY;
-            ArrayList<Object> arrayList = new ArrayList<String>();
+            ArrayList<String> arrayList = new ArrayList<String>();
             for (String string3 : WorkspaceView.wrap(string2, n3, string -> FontManager.uiWidth(string.strip(), role2))) {
                 arrayList.add(string3.strip());
             }

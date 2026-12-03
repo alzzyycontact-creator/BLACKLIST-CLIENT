@@ -904,7 +904,7 @@ extends Module {
     }
 
     private static String j(ItemStack itemStack) {
-        return Registries.ITEM.getId((Object)itemStack.getItem()).toString();
+        return Registries.ITEM.getId(itemStack.getItem()).toString();
     }
 
     private void K(String string) {

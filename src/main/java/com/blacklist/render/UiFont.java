@@ -568,41 +568,41 @@ public final class UiFont {
 
     private static void Z() throws IOException {
         ResourceManager resourceManager = MinecraftClient.getInstance().getResourceManager();
-        try (Object object = MemoryStack.stackPush();){
-            FontManager.Weight[] weightArray = object.mallocPointer(1);
-            UiFont.s(FreeType.FT_Init_FreeType((PointerBuffer)weightArray), "init");
-            d = weightArray.get(0);
+        try (MemoryStack stack = MemoryStack.stackPush()) {
+            PointerBuffer library = stack.mallocPointer(1);
+            UiFont.s(FreeType.FT_Init_FreeType(library), "init");
+            d = library.get(0);
         }
-        object = new HashMap();
+        Map<String, FT_Face> faces = new HashMap<>();
         for (FontManager.Weight weight : FontManager.Weight.values()) {
-            Object object;
-            JsonObject jsonObject;
             if (!weight.name().startsWith("CLICK_")) continue;
             String string = weight.name().toLowerCase(Locale.ROOT);
-            Resource resource2 = resourceManager.getResourceOrThrow(Identifier.of((String)"blacklist-client", (String)("font/" + string + ".json")));
-            try (InputStreamReader inputStreamReader = new InputStreamReader(resource2.getInputStream(), StandardCharsets.UTF_8);){
-                jsonObject = JsonParser.parseReader((Reader)inputStreamReader).getAsJsonObject().getAsJsonArray("providers").get(0).getAsJsonObject();
+            Resource resource = resourceManager.getResourceOrThrow(Identifier.of("blacklist-client", "font/" + string + ".json"));
+            JsonObject provider;
+            try (InputStreamReader reader = new InputStreamReader(resource.getInputStream(), StandardCharsets.UTF_8)) {
+                provider = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("providers").get(0).getAsJsonObject();
             }
-            inputStreamReader = Identifier.of((String)jsonObject.get("file").getAsString());
-            FT_Face fT_Face = (FT_Face)((HashMap)object).get(inputStreamReader.toString());
-            if (fT_Face == null) {
-                try (Object object2 = resourceManager.getResourceOrThrow(inputStreamReader.withPrefixedPath("font/")).getInputStream();){
-                    object = ((InputStream)object2).readAllBytes();
+            Identifier file = Identifier.of(provider.get("file").getAsString());
+            FT_Face face = faces.get(file.toString());
+            if (face == null) {
+                byte[] bytes;
+                try (InputStream in = resourceManager.getResourceOrThrow(file.withPrefixedPath("font/")).getInputStream()) {
+                    bytes = in.readAllBytes();
                 }
-                object2 = MemoryUtil.memAlloc((int)((JsonArray)object).length).put((byte[])object).flip();
-                B.add((ByteBuffer)object2);
-                try (MemoryStack memoryStack = MemoryStack.stackPush();){
-                    PointerBuffer pointerBuffer = memoryStack.mallocPointer(1);
-                    UiFont.s(FreeType.FT_New_Memory_Face((long)d, (ByteBuffer)object2, (long)0L, (PointerBuffer)pointerBuffer), "face " + String.valueOf(inputStreamReader));
-                    fT_Face = FT_Face.create((long)pointerBuffer.get(0));
+                ByteBuffer buffer = MemoryUtil.memAlloc(bytes.length).put(bytes).flip();
+                B.add(buffer);
+                try (MemoryStack stack = MemoryStack.stackPush()) {
+                    PointerBuffer pointer = stack.mallocPointer(1);
+                    UiFont.s(FreeType.FT_New_Memory_Face(d, buffer, 0L, pointer), "face " + file);
+                    face = FT_Face.create(pointer.get(0));
                 }
-                ((HashMap)object).put(inputStreamReader.toString(), fT_Face);
+                faces.put(file.toString(), face);
             }
-            object = jsonObject.getAsJsonArray("shift");
-            int n = g.size();
-            g.put(weight, new Face(n, fT_Face, jsonObject.get("size").getAsFloat(), object == null ? 0.0f : object.get(0).getAsFloat(), object == null ? 0.0f : object.get(1).getAsFloat(), fT_Face.units_per_EM()));
+            JsonArray shift = provider.getAsJsonArray("shift");
+            int index = g.size();
+            g.put(weight, new Face(index, face, provider.get("size").getAsFloat(), shift == null ? 0.0f : shift.get(0).getAsFloat(), shift == null ? 0.0f : shift.get(1).getAsFloat(), face.units_per_EM()));
         }
-        BlacklistLog.info("Font", "Exact-size ClickGUI text ready: {} faces from {} files, rasterized by FreeType at the on-screen pixel size", g.size(), ((HashMap)object).size());
+        BlacklistLog.info("Font", "Exact-size ClickGUI text ready: {} faces from {} files, rasterized by FreeType at the on-screen pixel size", g.size(), faces.size());
     }
 
     private static void s(int n, String string) {

@@ -295,15 +295,15 @@ implements PearlThrows {
         float f4 = this.v() ? -90.0f : f3;
         Vec3d vec3d = this.L.getEyePos();
         if (this.L()) {
-            var8_7 = PearlIntercept.instant((Vec3d)vec3d, (float)f2, (float)f4, (Vec3d)this.G(), (PearlIntercept.World)this.R(), (double)0.6);
-            if (var8_7 == null) {
+            PearlIntercept.Instant instant = PearlIntercept.instant((Vec3d)vec3d, (float)f2, (float)f4, (Vec3d)this.G(), (PearlIntercept.World)this.R(), (double)0.6);
+            if (instant == null) {
                 this.n(this.v() ? "No instant catch: clear the space above you" : "No instant catch along this look; clear the space ahead");
                 return;
             }
-            f4 = var8_7.pitch();
-            plan = var8_7.plan();
+            f4 = instant.pitch();
+            plan = instant.plan();
         } else {
-            var8_7 = PearlIntercept.look((float)f2, (float)f4);
+            Vec3d var8_7 = PearlIntercept.look((float)f2, (float)f4);
             PearlIntercept.Plan plan2 = plan = this.Y() ? PearlIntercept.assess(this.d(vec3d, (Vec3d)var8_7, this.G(), ((Double)this.D.getValue()).intValue()), (Vec3d)vec3d, (Vec3d)this.G(), (Vec3d)var8_7, (PearlIntercept.World)this.R()) : this.p(vec3d, (Vec3d)var8_7, this.G());
             if (plan == null || plan.reliability() < 0.6) {
                 this.n(this.T(plan));

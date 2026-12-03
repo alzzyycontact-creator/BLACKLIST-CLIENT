@@ -265,7 +265,7 @@ implements TrainingDummy {
             f3 *= 1.5f;
         }
         ItemStack itemStack = clientPlayerEntity.getMainHandStack();
-        int n2 = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOptional(Enchantments.SHARPNESS).map(reference -> EnchantmentHelper.getLevel(reference, itemStack)).orElse(0);
+        int n2 = clientPlayerEntity.getEntityWorld().getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getOptional(Enchantments.SHARPNESS).map(reference -> EnchantmentHelper.getLevel(reference, itemStack)).orElse(0);
         return n2 > 0 ? f3 + 0.5f + 0.5f * (float)n2 : f3;
     }
 

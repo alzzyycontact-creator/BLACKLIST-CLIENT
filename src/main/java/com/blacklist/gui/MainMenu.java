@@ -161,12 +161,12 @@ implements DashboardScreen {
      */
     public void render(DrawContext drawContext, int n, int n2, float f) {
         this.entranceFrame();
-        MenuEntrance.Mark mark = this.C.mark(this.n, this.l());
+        MenuEntrance.Mark mark = this.C.mark(this.n, this.l2());
         if (this.l().softParticles && this.l2()) {
             this.P(drawContext);
         }
         drawContext.createNewRootLayer();
-        MenuEntrance.Wordmark wordmark = this.C.wordmark(this.n, this.l());
+        MenuEntrance.Wordmark wordmark = this.C.wordmark(this.n, this.l2());
         if (wordmark.alpha() > 0.0) {
             this.B(drawContext, wordmark);
             drawContext.createNewRootLayer();
@@ -195,11 +195,11 @@ implements DashboardScreen {
         finally {
             drawContext.getMatrices().popMatrix();
         }
-        MenuEntrance.Pose pose = this.C.welcomeTitle(this.l());
+        MenuEntrance.Pose pose = this.C.welcomeTitle(this.l2());
         if (!this.C.active() && pose.alpha() > 0.0) {
             this.q(drawContext, (float)this.width / 2.0f, (float)((double)this.height * 0.48 + Math.clamp((double)this.height * 0.16, 30.0, 86.0) / 2.0 + 14.0), Math.min(1.65f, this.n.brandScale() + 0.15f), pose.alpha());
         }
-        this.b.draw(drawContext, this.n, this.C, this.r, n, n2, this.l(), this.l().cinematicMenu);
+        this.b.draw(drawContext, this.n, this.C, this.r, n, n2, this.l2(), this.l().cinematicMenu);
         this.d();
         drawContext.createNewRootLayer();
         this.N(drawContext);
@@ -374,7 +374,7 @@ implements DashboardScreen {
         this.C.reconcileKeys(n -> KeyCodes.isDown(this.client.getWindow(), n));
         long l = System.nanoTime();
         boolean bl = this.client.getOverlay() == null && this.client.isWindowFocused();
-        this.C.update(l, bl, this.l());
+        this.C.update(l, bl, this.l2());
         this.H();
         if (!this.S && this.client.getOverlay() == null) {
             this.S = true;
@@ -388,9 +388,9 @@ implements DashboardScreen {
         if (this.g == null) {
             return;
         }
-        this.g.visible = !this.C.active() && this.C.prompt(this.l()).alpha() > 0.0;
+        this.g.visible = !this.C.active() && this.C.prompt(this.l2()).alpha() > 0.0;
         this.g.active = this.C.waiting();
-        this.g.entrance(this.C.prompt(this.l()));
+        this.g.entrance(this.C.prompt(this.l2()));
         for (n = 0; n < this.j.size(); ++n) {
             MainMenuButton mainMenuButton = this.j.get(n);
             MenuEntrance.Pose pose = this.C.row(n);
@@ -401,7 +401,7 @@ implements DashboardScreen {
         this.d();
         if (this.K != null) {
             n = this.C.active() && MenuServices.updateNotice() ? 1 : 0;
-            this.K.visible = this.K.active = n;
+            this.K.visible = this.K.active = n != 0;
             this.T.active = n != 0 && !this.W.compact();
             this.T.visible = this.T.active;
             this.K.setMessage((Text)Text.literal((String)(this.W.compact() ? MenuServices.updateNoticeTitle() : MenuServices.updateNoticeAction())));
@@ -430,7 +430,7 @@ implements DashboardScreen {
 
     private void b() {
         this.entranceFrame();
-        if (this.C.enter(this.l())) {
+        if (this.C.enter(this.l2())) {
             this.blur();
             this.H();
             BlacklistLog.info("Menu", "Entry accepted; logo anticipation and side arc into the lockup, then the wordmark slides out from behind it while the menu staggers in", new Object[0]);
@@ -453,7 +453,7 @@ implements DashboardScreen {
 
     private void p() {
         this.entranceFrame();
-        if (!this.C.replay(this.l())) {
+        if (!this.C.replay(this.l2())) {
             return;
         }
         this.P.close();

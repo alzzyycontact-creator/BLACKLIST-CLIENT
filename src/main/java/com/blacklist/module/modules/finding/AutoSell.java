@@ -370,7 +370,7 @@ extends Module {
     }
 
     private static String k(ItemStack itemStack) {
-        return Registries.ITEM.getId((Object)itemStack.getItem()).toString();
+        return Registries.ITEM.getId(itemStack.getItem()).toString();
     }
 
     private GenericContainerScreenHandler T() {

@@ -132,7 +132,7 @@ final class m1 {
         return object2;
     }
 
-    private static /* synthetic */ void o(LinkedHashSet linkedHashSet, HashMap hashMap, LinkedHashMap linkedHashMap, Integer n2, w w10) {
+    private static /* synthetic */ void o(LinkedHashSet linkedHashSet, HashMap<Integer, Integer> hashMap, LinkedHashMap linkedHashMap, Integer n2, w w10) {
         if (w10.r > 0 && linkedHashSet.contains(n2) && hashMap.getOrDefault(w10.O, 0) > 0) {
             linkedHashMap.put(n2, w10.O);
             hashMap.merge(w10.O, -1, Integer::sum);

@@ -365,6 +365,7 @@ public final class rc {
             n5 += 4;
             for (int i3 = 0; i3 < 4; ++i3) {
                 int n6;
+                float var32_30;
                 int n7 = i2 + i.p(n3, i3) * 8;
                 float f9 = fArray3[n7 / 4];
                 float f10 = fArray3[n7 / 4 + 1];

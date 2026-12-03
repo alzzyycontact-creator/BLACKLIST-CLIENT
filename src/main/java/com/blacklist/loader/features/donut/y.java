@@ -135,12 +135,11 @@ final class y {
     private Map<Integer, Integer> k(MinecraftClient minecraftClient) {
         ItemStack itemStack;
         int n2;
-        Object object;
         ScreenHandler screenHandler = minecraftClient.player.currentScreenHandler;
-        if (screenHandler instanceof Generic3x3ContainerScreenHandler && (object = (Generic3x3ContainerScreenHandler)screenHandler) == this.K) {
-            this.A((Generic3x3ContainerScreenHandler)object, this.l);
+        if (screenHandler instanceof Generic3x3ContainerScreenHandler && screenHandler == this.K) {
+            this.A((Generic3x3ContainerScreenHandler)screenHandler, this.l);
         }
-        object = new HashMap();
+        Map<Integer, Integer> object = new HashMap<>();
         for (Map object2 : this.d) {
             object2.forEach((arg_0, arg_1) -> y.e((Map)object, arg_0, arg_1));
         }
@@ -448,7 +447,7 @@ final class y {
         return i.X(n3, this.B[n2], this.u[n2], this.G[n2]);
     }
 
-    private static /* synthetic */ void e(Map map, Integer n2, Integer n3) {
+    private static /* synthetic */ void e(Map<Integer, Integer> map, Integer n2, Integer n3) {
         map.merge(n2, n3, Integer::sum);
     }
 }

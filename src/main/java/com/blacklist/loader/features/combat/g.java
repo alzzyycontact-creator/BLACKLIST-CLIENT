@@ -131,8 +131,8 @@ implements CartShot {
         this.o = l.q;
         host.highlight(this.p.W());
         if (host.visible() && InteractionController.canAim((Module)host.module())) {
-            object = RotationController.toward((Vec3d)this.L.player.getEyePos(), (Vec3d)this.p.z());
-            float[] fArray = CrystalAim.step((float)this.L.player.getYaw(), (float)this.L.player.getPitch(), (float)object[0], (float)object[1], (double)host.turnSpeed());
+            float[] targetAngles = RotationController.toward((Vec3d)this.L.player.getEyePos(), (Vec3d)this.p.z());
+            float[] fArray = CrystalAim.step((float)this.L.player.getYaw(), (float)this.L.player.getPitch(), targetAngles[0], targetAngles[1], (double)host.turnSpeed());
             RotationController.request((Module)host.module(), (RotationController.Owner)RotationController.Owner.AUTOCART, (float)fArray[0], (float)fArray[1], (double)1.0);
         }
         if (n2 < host.charge()) {

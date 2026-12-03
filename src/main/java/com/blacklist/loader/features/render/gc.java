@@ -195,7 +195,7 @@ implements HandEcho {
     private void K(RenderPipeline renderPipeline, Framebuffer framebuffer, EchoHand echoHand, float f2) {
         Object object;
         CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-        try (Object object2 = MemoryStack.stackPush();){
+        try (MemoryStack object2 = MemoryStack.stackPush();){
             object = object2.malloc(96);
             ((ByteBuffer)object).putFloat(this.i.textureWidth).putFloat(this.i.textureHeight).putFloat(((Double)(echoHand.flame() ? echoHand.flameStrength : echoHand.strength).getValue()).floatValue()).putFloat(((Double)echoHand.radius.getValue()).floatValue());
             ((ByteBuffer)object).putFloat(((Double)echoHand.trail.getValue()).floatValue()).putFloat(((Double)echoHand.lag.getValue()).floatValue()).putFloat(f2).putFloat((float)VisualClock.time());
@@ -206,7 +206,7 @@ implements HandEcho {
             ((ByteBuffer)object).putFloat(((Double)echoHand.width.getValue()).floatValue()).putFloat(((Double)echoHand.fire.getValue()).floatValue()).putFloat(((Double)echoHand.turbulence.getValue()).floatValue()).putFloat(0.0f).flip();
             commandEncoder.writeToBuffer(this.k.slice(), (ByteBuffer)object);
         }
-        object2 = commandEncoder.createRenderPass(() -> "Blacklist EchoHand history/composite", framebuffer.getColorAttachmentView(), OptionalInt.empty());
+        RenderPass object2 = commandEncoder.createRenderPass(() -> "Blacklist EchoHand history/composite", framebuffer.getColorAttachmentView(), OptionalInt.empty());
         try {
             Gpu.setPipeline((RenderPass)object2, (RenderPipeline)renderPipeline);
             object2.setUniform("EchoParameters", this.k.slice());
