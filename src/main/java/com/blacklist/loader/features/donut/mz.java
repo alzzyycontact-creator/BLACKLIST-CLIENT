@@ -1084,7 +1084,7 @@ extends mt {
         ArrayList<Integer> arrayList = new ArrayList<Integer>();
         for (int i2 = 1; i2 <= 9; ++i2) {
             boolean bl;
-            boolean bl2 = this.Lx == d.t ? i2 > this.Lo : (bl = i2 < this.Lo);
+            bl = this.Lx == d.t ? i2 > this.Lo : i2 < this.Lo;
             if (!bl || this.d(i2) == null || this.K(i2) < 0) continue;
             arrayList.add(i2);
         }
@@ -1213,7 +1213,7 @@ extends mt {
         int h;
         int m;
         int l = -1;
-        final g e = new g();
+        final com.blacklist.loader.features.donut.g e = new com.blacklist.loader.features.donut.g();
         boolean P;
         boolean c;
         boolean I;

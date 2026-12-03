@@ -1453,8 +1453,8 @@ public class mt {
                     LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<String, Integer>();
                     Iterator iterator2 = object222d.iterator();
                     while (iterator2.hasNext()) {
-                        int n9;
-                        e2 = l72.F(minecraftClient, n7, n9, (n9 = ((Integer)iterator2.next()).intValue()) == this.S, true);
+                        int n9 = ((Integer)iterator2.next()).intValue();
+                        e2 = l72.F(minecraftClient, n7, n9, n9 == this.S, true);
                         if (e2.Q() != null) {
                             n8 = n9;
                             break;

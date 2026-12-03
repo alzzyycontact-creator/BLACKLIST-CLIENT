@@ -93,7 +93,7 @@ extends Component {
         }
         boolean bl2 = MenuServices.preferences().motion;
         boolean bl3 = bl = this.contains(n, n2) || this.focused && this.keyboardFocus;
-        double d2 = bl2 ? this.A.to(bl ? 1.0 : 0.0, bl ? 160 : 100) : (d = bl ? 1.0 : 0.0);
+        d = bl2 ? this.A.to(bl ? 1.0 : 0.0, bl ? 160 : 100) : (bl ? 1.0 : 0.0);
         if (d < 0.01) {
             return;
         }

@@ -256,7 +256,8 @@ public final class MenuBackground {
             R = PostEffects.resourceGeneration;
             L.clear();
         }
-        if (!(bl2 = L.computeIfAbsent(menuAtmosphere, arg_0 -> MenuBackground.D(identifier = Identifier.of((String)"blacklist-client", (String)("textures/menu/" + menuAtmosphere.id + ".png")), menuAtmosphere, arg_0)).booleanValue())) {
+        identifier = Identifier.of((String)"blacklist-client", (String)("textures/menu/" + menuAtmosphere.id + ".png"));
+        if (!(bl2 = L.computeIfAbsent(menuAtmosphere, arg_0 -> MenuBackground.D(identifier, menuAtmosphere, arg_0)).booleanValue())) {
             MenuBackground.drawTheme(drawContext, MenuAtmosphere.NEBULA, n, n2, n3, n4, d, bl);
             return;
         }

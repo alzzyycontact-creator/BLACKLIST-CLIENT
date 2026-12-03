@@ -103,7 +103,7 @@ implements PassageScan {
         this.z.clear();
         this.U = List.of();
         this.N = 0;
-        this.t = 0;
+        this.tV = 0;
         this.n = false;
         this.i();
     }
@@ -117,7 +117,7 @@ implements PassageScan {
     private void O(long l5) {
         Map<BlockPos, Integer> map = this.c.remove(l5);
         if (map != null) {
-            this.t -= map.size();
+            this.tV -= map.size();
         }
     }
 
@@ -162,7 +162,7 @@ implements PassageScan {
             this.z.add(ChunkPos.toLong(blockPos.getX() >> 4, blockPos.getZ() >> 4));
         } else {
             this.c.clear();
-            this.t = 0;
+            this.tV = 0;
             this.N = 0;
         }
     }
@@ -224,7 +224,7 @@ implements PassageScan {
             if (this.O >= 256 * (n2 = this.T.getHeight())) {
                 this.O(this.M);
                 this.c.put(this.M, this.Z);
-                this.t += this.Z.size();
+                this.tV += this.Z.size();
                 this.i();
                 bl = true;
                 continue;
@@ -240,7 +240,7 @@ implements PassageScan {
             BlockPos blockPos = new BlockPos(this.e.getPos().getStartX() + n6 / 16, n4, this.e.getPos().getStartZ() + n6 % 16);
             int n7 = com.blacklist.loader.features.render.t.k(blockPos, this.T.getTopYInclusive(), this::h);
             if (n7 < 0) continue;
-            if (this.Z.size() < 8192 && this.t + this.Z.size() < 65536) {
+            if (this.Z.size() < 8192 && this.tV + this.Z.size() < 65536) {
                 this.Z.put(blockPos, n7);
                 continue;
             }
@@ -255,7 +255,7 @@ implements PassageScan {
     }
 
     private void f() {
-        Iterator object = new ArrayList<Long>(this.c.keySet()).iterator();
+        Iterator<Long> object = new ArrayList<Long>(this.c.keySet()).iterator();
         while (object.hasNext()) {
             long l9 = object.next();
             ChunkPos chunkPos = new ChunkPos(l9);
@@ -274,11 +274,11 @@ implements PassageScan {
             }
             return bl;
         });
-        object = MinecraftClient.getInstance().player.getChunkPos();
+        ChunkPos center = MinecraftClient.getInstance().player.getChunkPos();
         int n2 = bk.W();
         ArrayList<Long> arrayList = new ArrayList<Long>();
-        for (int i2 = ((ChunkPos)object).x - n2; i2 <= ((ChunkPos)object).x + n2; ++i2) {
-            for (int i3 = ((ChunkPos)object).z - n2; i3 <= ((ChunkPos)object).z + n2; ++i3) {
+        for (int i2 = center.x - n2; i2 <= center.x + n2; ++i2) {
+            for (int i3 = center.z - n2; i3 <= center.z + n2; ++i3) {
                 long l10 = ChunkPos.toLong(i2, i3);
                 if (this.c.containsKey(l10) || this.e != null && this.M == l10 || this.T.getChunkManager().getWorldChunk(i2, i3) == null || this.f.contains(l10)) continue;
                 arrayList.add(l10);
@@ -345,7 +345,7 @@ implements PassageScan {
         }
 
         public int K() {
-            return this.tV;
+            return this.t;
         }
     }
 }

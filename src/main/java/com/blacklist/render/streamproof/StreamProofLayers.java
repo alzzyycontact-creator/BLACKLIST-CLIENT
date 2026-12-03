@@ -553,8 +553,8 @@ final class StreamProofLayers {
         RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(this.l.getColorAttachment(), slot3.buffer, 0L, () -> {
             block12: {
                 try {
-                    if (slot.retired || l <= this.K) break block12;
-                    try (GpuBuffer.MappedView mappedView = RenderSystem.getDevice().createCommandEncoder().mapBuffer(slot.buffer, true, false);){
+                    if (slot3.retired || l <= this.K) break block12;
+                    try (GpuBuffer.MappedView mappedView = RenderSystem.getDevice().createCommandEncoder().mapBuffer(slot3.buffer, true, false);){
                         sink.deliver(l, n, n2, mappedView.data());
                     }
                     this.K = l;
@@ -563,10 +563,10 @@ final class StreamProofLayers {
                     BlacklistLog.once("StreamProof", "Read-back delivery failed; the overlay keeps its previous frame", runtimeException);
                 }
                 finally {
-                    slot.busy = false;
-                    if (slot.retired && slot.buffer != null) {
-                        slot.buffer.close();
-                        slot.buffer = null;
+                    slot3.busy = false;
+                    if (slot3.retired && slot3.buffer != null) {
+                        slot3.buffer.close();
+                        slot3.buffer = null;
                     }
                 }
             }

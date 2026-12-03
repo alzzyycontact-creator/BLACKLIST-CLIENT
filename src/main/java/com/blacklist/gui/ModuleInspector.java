@@ -334,10 +334,10 @@ extends WorkspaceView {
             this.command("Open HUD editor", () -> this.host.openHudEditor());
         }
         if (module instanceof SkinChanger) {
-            object3 = (SkinChanger)module;
-            this.command("Apply skin", ((SkinChanger)object3)::applySelection);
-            this.command("Refresh skins", () -> this.H((SkinChanger)object3));
-            this.command("Open skins folder", ((SkinChanger)object3)::openFolder);
+            SkinChanger skinChanger = (SkinChanger)module;
+            this.command("Apply skin", skinChanger::applySelection);
+            this.command("Refresh skins", () -> this.H(skinChanger));
+            this.command("Open skins folder", skinChanger::openFolder);
             this.text(() -> "Add a 64x64 or 64x32 PNG to the skins folder, then refresh.");
         }
         if (module instanceof MenuWallpaper) {

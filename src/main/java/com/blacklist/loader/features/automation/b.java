@@ -29,7 +29,7 @@ public final class b {
     public static final int G = 600;
     public static final int o = 8;
     public static final double m = 1.2;
-    private static final int f = 256;
+    private static final int MAX_SEARCH = 256;
     private static final double[] D = new double[]{-0.35, 0.0, 0.35};
     public static final int e = 24;
     public static final double T = 0.05;
@@ -76,7 +76,7 @@ public final class b {
             if (j3.k() != n2 || !(b.F(n3, n4, n5, j3) <= d3)) continue;
             arrayList.add(j3);
         }
-        arrayList.sort(Comparator.comparingDouble(j2 -> -b.F(n3, n4, n5, j2)).thenComparingInt(j::b).thenComparingInt(j::i));
+        arrayList.sort(Comparator.comparingDouble((j j2) -> -b.F(n3, n4, n5, j2)).thenComparingInt(j::b).thenComparingInt(j::i));
         return arrayList;
     }
 
@@ -117,7 +117,7 @@ public final class b {
             arrayList.add(j6);
         }
         if (!arrayList.isEmpty() && arrayList.size() < n8 && (((f)(object3 = b.g(c2, arrayList, set, n2, n3, n4, d2, l5, predicate, u2, u3, n5, bl, set2, j4, bl2))).k() != null || bl2 && (((f)object3).s() || B.equals(((f)object3).t())))) {
-            return object3;
+            return (f)object3;
         }
         object3 = null;
         int n9 = 0;
@@ -158,7 +158,7 @@ public final class b {
                     if (!bl) {
                         return com.blacklist.loader.features.automation.b.f.c(B, List.of());
                     }
-                    arrayList2.sort(Comparator.comparingInt(j3 -> b.K(j4, j3)).thenComparingDouble(j2 -> b.F(n2, n3, n4, j2)));
+                    arrayList2.sort(Comparator.comparingInt((j j3) -> b.K(j4, j3)).thenComparingDouble(j2 -> b.F(n2, n3, n4, j2)));
                     List list3 = arrayList2.subList(0, Math.min(6, arrayList2.size()));
                     HashSet<Long> hashSet2 = new HashSet<Long>();
                     Iterator iterator = list3.iterator();
@@ -178,7 +178,7 @@ public final class b {
         if (!bl) {
             return com.blacklist.loader.features.automation.b.f.c(B, List.of());
         }
-        ArrayList arrayList3 = new ArrayList();
+        ArrayList<j> arrayList3 = new ArrayList<>();
         for (j j9 : list) {
             if (j9.k() != n7 || !predicate.test(j9)) continue;
             arrayList3.add(j9);
@@ -188,17 +188,17 @@ public final class b {
             comparator2 = comparator2.thenComparingInt(j3 -> b.K(j4, j3));
         }
         arrayList3.sort(comparator2.thenComparingDouble(j2 -> b.F(n2, n3, n4, j2)));
-        List list4 = arrayList3.subList(0, Math.min(6, arrayList3.size()));
+        List<j> list4 = arrayList3.subList(0, Math.min(6, arrayList3.size()));
         HashSet<Long> hashSet3 = new HashSet<Long>();
         for (j j10 : list4) {
             hashSet3.addAll(b.L(c2, j10, d2, l5, set.contains(j10.e()), u3, hashSet));
         }
         hashSet3.remove(com.blacklist.loader.features.automation.m.L(n2, n3, n4));
         hashSet3.removeAll(set2);
-        List list5 = list4;
+        List<j> list5 = list4;
         int n6 = 6;
         while (hashSet3.isEmpty() && bl2 && var30_47 < Math.min(arrayList3.size(), 48)) {
-            List list6 = arrayList3.subList((int)var30_47, Math.min((int)(var30_47 + 6), arrayList3.size()));
+            List<j> list6 = arrayList3.subList((int)var30_47, Math.min((int)(var30_47 + 6), arrayList3.size()));
             for (j j11 : list6) {
                 hashSet3.addAll(b.L(c2, j11, d2, l5, set.contains(j11.e()), u3, hashSet));
             }
@@ -207,8 +207,8 @@ public final class b {
             var30_47 += 6;
         }
         if (hashSet3.isEmpty()) {
-            boolean bl3;
-            List list7 = list5;
+            boolean bl3 = true;
+            List<j> list7 = list5;
             boolean bl4 = true;
             Iterator iterator = list7.iterator();
             while (iterator.hasNext()) {
@@ -464,9 +464,9 @@ public final class b {
                 arrayList3.add(j3);
                 object.remove();
             }
-            object = b.Q(h2, h3, set, arrayList3);
-            if (object == null) continue;
-            arrayList.add((g)object);
+            g group = b.Q(h2, h3, set, arrayList3);
+            if (group == null) continue;
+            arrayList.add(group);
         }
         return arrayList;
     }

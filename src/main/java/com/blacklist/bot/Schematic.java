@@ -543,30 +543,21 @@ public final class Schematic {
         }
 
         public int[] world(int n, int n2, int n3) {
-            int n4;
-            if (this.mirror == Mirror.X) {
-                n = -n;
-            } else if (this.mirror == Mirror.Z) {
-                n3 = -n3;
-            }
-            return new int[]{this.originX + n4, this.originY + n2, this.originZ + (switch (this.rotation) {
-                case 90 -> {
-                    n4 = -n3;
-                    yield n;
-                }
-                case 180 -> {
-                    n4 = -n;
-                    yield -n3;
-                }
-                case 270 -> {
-                    n4 = n3;
-                    yield -n;
-                }
-                default -> {
-                    n4 = n;
-                    yield n3;
-                }
-            })};
+            if (this.mirror == Mirror.X) n = -n;
+            else if (this.mirror == Mirror.Z) n3 = -n3;
+            int x = switch (this.rotation) {
+                case 90 -> -n3;
+                case 180 -> -n;
+                case 270 -> n3;
+                default -> n;
+            };
+            int z = switch (this.rotation) {
+                case 90 -> n;
+                case 180 -> -n3;
+                case 270 -> -n;
+                default -> n3;
+            };
+            return new int[]{this.originX + x, this.originY + n2, this.originZ + z};
         }
 
         public Placement moved(int n, int n2, int n3) {

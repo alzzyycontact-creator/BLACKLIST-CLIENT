@@ -223,14 +223,14 @@ extends Component {
         if (m != null) {
             return;
         }
-        object = SchematicPreview.K(schematic);
+        int[] palette = SchematicPreview.K(schematic);
         Paint[] paintArray = SchematicPreview.D(schematic);
         if (a != schematic) {
             S.clear();
             a = schematic;
         }
         p = key;
-        m = CompletableFuture.supplyAsync(() -> SchematicPreview.S(schematic, (int[])object, paintArray, key), (Executor)Util.getMainWorkerExecutor());
+        m = CompletableFuture.supplyAsync(() -> SchematicPreview.S(schematic, palette, paintArray, key), (Executor)Util.getMainWorkerExecutor());
     }
 
     private static Paint[] D(Schematic schematic) {

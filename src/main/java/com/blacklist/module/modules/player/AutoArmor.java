@@ -110,7 +110,7 @@ extends Module {
         if (AutoArmor.mc.currentScreen != null) {
             return;
         }
-        Object object = u ? (Y == null ? null : Y.get()) : (armorSwap = this.k);
+        armorSwap = u ? (Y == null ? null : Y.get()) : this.k;
         if (armorSwap != null) {
             armorSwap.tick(this.b);
         }

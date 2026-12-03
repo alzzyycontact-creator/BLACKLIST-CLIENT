@@ -122,7 +122,7 @@ VisibleBoneStacks.Flag {
         if (!SpawnerHooks.active() || SpawnerHooks.auctionHouseItem(itemStack) || ShulkerPreviewContext.isRenderingPreviewTooltip()) {
             return;
         }
-        long l2 = SpawnerHooks.sellButton(itemStack) ? SpawnerHooks.sellValue() : (l = SpawnerKind.isLoot(itemStack.getItem()) || itemStack.contains(DataComponentTypes.CONTAINER) ? SpawnerHooks.itemWorth(itemStack) : 0L);
+        l = SpawnerHooks.sellButton(itemStack) ? SpawnerHooks.sellValue() : (SpawnerKind.isLoot(itemStack.getItem()) || itemStack.contains(DataComponentTypes.CONTAINER) ? SpawnerHooks.itemWorth(itemStack) : 0L);
         if (l <= 0L) {
             return;
         }

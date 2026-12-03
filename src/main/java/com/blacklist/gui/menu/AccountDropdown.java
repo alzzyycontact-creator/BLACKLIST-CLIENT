@@ -548,8 +548,8 @@ public final class AccountDropdown {
                     Row row = list.get(n7);
                     MainMenuLayout.Box box2 = layout.row(n7);
                     bl3 = n7 == n3;
-                    n6 = n7;
-                    int n9 = n5 = bl3 && list2.stream().anyMatch(command -> command.line() == n6) ? 1 : 0;
+                    final int line = n7;
+                    int n9 = n5 = bl3 && list2.stream().anyMatch(command -> command.line() == line) ? 1 : 0;
                     if (bl3) {
                         GlassUi.round(drawContext, box2.x(), box2.y(), box2.width(), box2.height(), 3, ColorUtil.fade(-14342875, d));
                     }
