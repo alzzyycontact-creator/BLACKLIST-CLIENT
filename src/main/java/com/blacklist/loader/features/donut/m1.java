@@ -68,7 +68,8 @@ final class m1 {
         LinkedHashMap<Integer, Integer> linkedHashMap2 = new LinkedHashMap<Integer, Integer>();
         HashMap<Integer, Integer> hashMap = new HashMap<Integer, Integer>();
         linkedHashMap.forEach((n2, list) -> hashMap.put((Integer)n2, (list.stream().mapToInt(b::R).sum() + 63) / 64));
-        map.forEach((arg_0, arg_1) -> m1.o((LinkedHashSet)object, hashMap, linkedHashMap2, arg_0, arg_1));
+        LinkedHashSet available = (LinkedHashSet)object;
+        map.forEach((arg_0, arg_1) -> m1.o(available, hashMap, linkedHashMap2, arg_0, arg_1));
         for (Map.Entry<Integer, List<b>> entry : linkedHashMap.entrySet()) {
             for (b b5 : entry.getValue()) {
                 if ((Integer)hashMap.get(entry.getKey()) <= 0) continue;

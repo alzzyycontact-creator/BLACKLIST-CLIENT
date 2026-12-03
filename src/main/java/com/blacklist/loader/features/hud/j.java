@@ -223,9 +223,8 @@ implements HudRenderFeature {
         var36_37.height = ReferenceHud.watermarkHeight((double)var40_41);
         boolean var44_44 = var12_11 && HudServices.targetSample();
         HashMap<String, BlacklistHudLoadout.Card> var45_45 = new HashMap<String, BlacklistHudLoadout.Card>();
-        BlacklistHudLoadout.Card var48_48;
         for (String var47_47 : List.of("cooldowns", "staffs", "inventory")) {
-            var48_48 = BlacklistHudLoadout.card((String)var47_47, (boolean)var2_2);
+            BlacklistHudLoadout.Card var48_48 = BlacklistHudLoadout.card((String)var47_47, (boolean)var2_2);
             var45_45.put(var47_47, var48_48);
             HudOverlay.element((String)var47_47).width = var48_48.width();
             HudOverlay.element((String)var47_47).height = var48_48.height();
@@ -236,7 +235,7 @@ implements HudRenderFeature {
         }
         BlacklistHud.Panel var46_46 = BlacklistHud.keybinds((boolean)var2_2);
         BlacklistHud.Panel var47_47 = BlacklistHud.potions((boolean)var2_2);
-        var48_48 = BlacklistHud.casino((boolean)var2_2);
+        BlacklistHud.Panel var48_48 = BlacklistHud.casino((boolean)var2_2);
         HudOverlay.element((String)"casino").width = var48_48.width();
         HudOverlay.element((String)"casino").height = var48_48.height();
         for (HudOverlay.BotCard var50_51 : HudServices.botCards()) {
@@ -524,7 +523,6 @@ implements HudRenderFeature {
             finally {
                 var58_65.close();
                 var52_55.end(var1_1);
-                continue;
             }
             if (!var2_2 && (var52_55.id.equals("target") != false ? var44_44 != false : var52_55.id.equals("modules") == false && var52_55.id.equals("keybinds") == false && var52_55.id.equals("effects") == false && var52_55.id.equals("casino") == false)) {
                 HudOverlay.recordRendered((HudOverlay.Element)var52_55, (HudPlacement.Bounds)var52_55.bounds(var10_9, var11_10));

@@ -222,7 +222,7 @@ TextRenderer.GlyphDrawer {
                 d7 = d10 * (1.4 * Math.sin(q2.Q() * 3.0 - d3 * 7.0) * d2 + 7.0 * d5 * d5);
             }
         }
-        double d12 = q2.c() == 3 ? (d4 <= 0.0 ? 0.0 : com.blacklist.loader.features.render.n.T(d4 * 5.0)) * (1.0 - com.blacklist.loader.features.render.n.T(d5 * 1.15)) : (d2 = com.blacklist.loader.features.render.n.T(d4) * (1.0 - com.blacklist.loader.features.render.n.T(d5)));
+        d2 = q2.c() == 3 ? (d4 <= 0.0 ? 0.0 : com.blacklist.loader.features.render.n.T(d4 * 5.0)) * (1.0 - com.blacklist.loader.features.render.n.T(d5 * 1.15)) : com.blacklist.loader.features.render.n.T(d4) * (1.0 - com.blacklist.loader.features.render.n.T(d5));
         if (d2 < 0.00392156862745098) {
             return false;
         }

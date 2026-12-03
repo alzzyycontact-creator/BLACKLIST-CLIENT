@@ -93,7 +93,7 @@ implements InventoryWalk {
                 element2 = (TextFieldWidget)element3;
                 return ((TextFieldWidget)element2).isActive();
             }
-            if (!(element3 instanceof ParentElement) || (element = (element2 = (ParentElement)element3).getFocused()) == element3) break;
+            if (!(element3 instanceof ParentElement) || (element = ((ParentElement)(element2 = (ParentElement)element3)).getFocused()) == element3) break;
             element3 = element;
         }
         if (screen instanceof CreativeInventoryScreen && (element = ((CreativeSearchAccessor)(creativeInventoryScreen = (CreativeInventoryScreen)screen)).blacklistSearchBox()) instanceof TextFieldWidget && ((TextFieldWidget)(element2 = element)).isActive()) {

@@ -332,7 +332,7 @@ public final class VisualRuntime {
                 FlameHands.clearHands();
                 module = CrystalChams.getInstance();
                 if (module != null) {
-                    module.clear();
+                    ((CrystalChams)module).clear();
                 }
                 if ((pets = Pets.getInstance()) != null) {
                     pets.clear();
@@ -393,9 +393,9 @@ public final class VisualRuntime {
                 PARTICLES.tick(1.0, (vec3d, vec3d2) -> ParticleContact.trace(minecraftClient.world, vec3d, vec3d2));
                 TRAILS.tick();
                 BODY_TRAILS.tick();
-                module = KillFX.getInstance();
-                if (module != null) {
-                    VisualRuntime.stage("KillFX", () -> VisualRuntime.R((KillFX)module));
+                KillFX killEffect = KillFX.getInstance();
+                if (killEffect != null) {
+                    VisualRuntime.stage("KillFX", () -> VisualRuntime.R(killEffect));
                 }
             }
         });

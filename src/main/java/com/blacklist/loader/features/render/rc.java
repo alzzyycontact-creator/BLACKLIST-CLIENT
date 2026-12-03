@@ -237,7 +237,8 @@ public final class rc {
                     int n5 = knifeKind == KnifeKind.LEDGER || l5.k().equals("case") ? 1 : n2;
                     HandPlacement.captureMesh((Hand)hand, (n2 < 0 ? 1 : 0) != 0, (MatrixStack)matrixStack, (float[])l5.T(), (int)n5);
                     if (object != null) {
-                        orderedRenderCommandQueue.submitCustom(matrixStack, RenderLayers.entityTranslucent(be.e(knifeKind)), (arg_0, arg_1) -> rc.G(l5, n3, n2, (Vector2f)object, arg_0, arg_1));
+                        Vector2f uv = (Vector2f)object;
+                        orderedRenderCommandQueue.submitCustom(matrixStack, RenderLayers.entityTranslucent(be.e(knifeKind)), (arg_0, arg_1) -> rc.G(l5, n3, n2, uv, arg_0, arg_1));
                         continue;
                     }
                     if (f5 != 0.0f && l5.k().equals("swivel")) {

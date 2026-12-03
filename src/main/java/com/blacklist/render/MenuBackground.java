@@ -257,7 +257,8 @@ public final class MenuBackground {
             L.clear();
         }
         identifier = Identifier.of((String)"blacklist-client", (String)("textures/menu/" + menuAtmosphere.id + ".png"));
-        if (!(bl2 = L.computeIfAbsent(menuAtmosphere, arg_0 -> MenuBackground.D(identifier, menuAtmosphere, arg_0)).booleanValue())) {
+        Identifier textureIdentifier = identifier;
+        if (!(bl2 = L.computeIfAbsent(menuAtmosphere, arg_0 -> MenuBackground.D(textureIdentifier, menuAtmosphere, arg_0)).booleanValue())) {
             MenuBackground.drawTheme(drawContext, MenuAtmosphere.NEBULA, n, n2, n3, n4, d, bl);
             return;
         }

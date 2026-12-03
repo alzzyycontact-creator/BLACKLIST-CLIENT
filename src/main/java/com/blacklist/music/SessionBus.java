@@ -81,7 +81,7 @@ implements AutoCloseable {
     }
 
     static List<String> addresses(String string, String string2, String string3) {
-        LinkedHashSet<Object> linkedHashSet = new LinkedHashSet<Object>();
+        LinkedHashSet<String> linkedHashSet = new LinkedHashSet<>();
         if (string != null) {
             for (String string4 : string.split(";")) {
                 int n = string4.indexOf(58);
@@ -320,7 +320,7 @@ implements AutoCloseable {
             this.type = byteBuffer.get(1);
             this.x = (int)(16L + ((long)byteBuffer.getInt(12) & 0xFFFFFFFFL) + 7L & 0xFFFFFFFFFFFFFFF8L);
             this.C = 12;
-            Iterator iterator = this.M("a(yv)", new int[1], 0);
+            Object iterator = this.M("a(yv)", new int[1], 0);
             if (!(iterator instanceof List)) {
                 throw Reader.C();
             }

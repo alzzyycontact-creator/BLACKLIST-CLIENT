@@ -90,7 +90,7 @@ implements MapartFaces {
         if (string == null || !host.runtimeActive()) {
             return;
         }
-        List list = host.stored(string);
+        List<Mapart> list = host.stored(string);
         HashMap<Integer, String> hashMap = new HashMap<Integer, String>();
         for (Mapart object : list) {
             if (!object.visible()) continue;

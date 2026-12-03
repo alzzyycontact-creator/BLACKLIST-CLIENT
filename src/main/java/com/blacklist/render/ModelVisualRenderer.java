@@ -144,7 +144,7 @@ implements InvocationHandler {
     private static final EnumSet<Material> j = EnumSet.range(Material.SURFACE_PLASMA, Material.SURFACE_WIREFRAME);
 
     public static void beginScreenArea(int n, int n2) {
-        ModelVisualRenderer modelVisualRenderer = H;
+        ModelVisualRenderer modelVisualRenderer = ModelVisualRenderer.H;
         modelVisualRenderer.u = n;
         modelVisualRenderer.p = n2;
         modelVisualRenderer.g = Float.POSITIVE_INFINITY;
@@ -165,7 +165,7 @@ implements InvocationHandler {
     }
 
     public static int[] endScreenArea() {
-        ModelVisualRenderer modelVisualRenderer = H;
+        ModelVisualRenderer modelVisualRenderer = ModelVisualRenderer.H;
         modelVisualRenderer.t = false;
         if (modelVisualRenderer.v) {
             return null;
@@ -238,7 +238,7 @@ implements InvocationHandler {
      */
     private static MatrixStack.Entry T(EntityRenderState entityRenderState, MatrixStack matrixStack, boolean bl) {
         Vec3d vec3d;
-        ModelVisualRenderer modelVisualRenderer = H;
+        ModelVisualRenderer modelVisualRenderer = ModelVisualRenderer.H;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         modelVisualRenderer.r.pos = vec3d = minecraftClient.gameRenderer.getCamera().getCameraPos();
         modelVisualRenderer.r.orientation.set((Quaternionfc)minecraftClient.gameRenderer.getCamera().getRotation());
@@ -273,7 +273,7 @@ implements InvocationHandler {
             ModelVisualRenderer.clear();
             ModelVisualRenderer.H.D = PostEffects.resourceGeneration;
         }
-        Material material2 = d2 > 0.0 ? (bl ? Material.DISSOLVE_GLOW : Material.DISSOLVE) : (material = Material.ORIGINAL);
+        material = d2 > 0.0 ? (bl ? Material.DISSOLVE_GLOW : Material.DISSOLVE) : Material.ORIGINAL;
         if (bl && d2 <= 0.0) {
             return;
         }
@@ -529,7 +529,7 @@ implements InvocationHandler {
             long l = RenderProfiler.begin();
             MatrixStack matrixStack2d = new MatrixStack();
             matrixStack2d.peek().copy(entry2);
-            MaterialConsumer materialConsumer = new MaterialConsumer(vertexConsumer, material, Theme.accent, selfVisuals.bodyOpacity(), d2, d, selfVisuals);
+            VertexConsumer materialConsumer = new MaterialConsumer(vertexConsumer, material, Theme.accent, selfVisuals.bodyOpacity(), d2, d, selfVisuals);
             if (sprite != null) {
                 materialConsumer = sprite.getTextureSpecificVertexConsumer((VertexConsumer)materialConsumer);
             }
@@ -846,7 +846,7 @@ implements InvocationHandler {
         public VertexConsumer vertex(float f, float f2, float f3) {
             this.V = f;
             this.o = f2;
-            ModelVisualRenderer modelVisualRenderer = H;
+            ModelVisualRenderer modelVisualRenderer = ModelVisualRenderer.H;
             if (modelVisualRenderer.t) {
                 modelVisualRenderer.Q = Math.min(modelVisualRenderer.Q, f);
                 modelVisualRenderer.e = Math.max(modelVisualRenderer.e, f);
@@ -881,7 +881,7 @@ implements InvocationHandler {
                 n3 = Math.clamp(Math.round(d2 * 4096.0), Short.MIN_VALUE, Short.MAX_VALUE);
             }
             int n4 = this.H & 3;
-            int n5 = n4 == 2 ? 3 : (n2 = n4 == 3 ? 2 : n4);
+            n2 = n4 == 2 ? 3 : (n4 == 3 ? 2 : n4);
             this.j.light(n3, this.L ? n2 : (this.Q ? this.t : (this.m ? this.x << 2 | n2 : 0)));
             this.j.color(this.W ? this.v : ColorUtil.fade(this.S == Material.ORIGINAL ? n : ColorUtil.mix(n, this.P, 0.85), this.s));
             return this;

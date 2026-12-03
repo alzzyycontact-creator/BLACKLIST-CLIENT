@@ -181,7 +181,7 @@ final class ProxyHttps {
 
     static Bootstrap bootstrap(ProxySettings.Resolved resolved, ChannelHandler channelHandler) {
         NetworkingBackend networkingBackend = NetworkingBackend.remote((boolean)false);
-        return (Bootstrap)((Bootstrap)((Bootstrap)((Bootstrap)new Bootstrap().group(networkingBackend.getEventLoopGroup())).channel(networkingBackend.getChannelClass())).resolver((AddressResolverGroup)NoopAddressResolverGroup.INSTANCE).option(ChannelOption.CONNECT_TIMEOUT_MILLIS, (Object)10000)).handler(channelHandler);
+        return (Bootstrap)((Bootstrap)((Bootstrap)((Bootstrap)new Bootstrap().group(networkingBackend.getEventLoopGroup())).channel(networkingBackend.getChannelClass())).resolver((AddressResolverGroup)NoopAddressResolverGroup.INSTANCE).option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 10000)).handler(channelHandler);
     }
 
     private static InetSocketAddress B(ProxySettings.Resolved resolved, String string) throws IOException {

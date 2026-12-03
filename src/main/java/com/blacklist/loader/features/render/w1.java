@@ -233,8 +233,8 @@ implements BlacklistAppearance {
         try {
             if (bl) {
                 object = w1.z();
-                Files.createDirectories(object.getParent(), new FileAttribute[0]);
-                Path path = object.resolveSibling(String.valueOf(object.getFileName()) + ".tmp");
+                Files.createDirectories(((Path)object).getParent(), new FileAttribute[0]);
+                Path path = ((Path)object).resolveSibling(String.valueOf(((Path)object).getFileName()) + ".tmp");
                 Files.writeString(path, (CharSequence)appearanceState.json().toString(), new OpenOption[0]);
                 Files.move(path, (Path)object, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             }
@@ -249,8 +249,8 @@ implements BlacklistAppearance {
             throw exception;
         }
         this.M = appearanceState;
-        object = nativeImage2;
-        MinecraftClient.getInstance().execute(() -> this.F(l5, nativeImage, (NativeImage)object, appearanceState));
+        NativeImage secondImage = nativeImage2;
+        MinecraftClient.getInstance().execute(() -> this.F(l5, nativeImage, secondImage, appearanceState));
     }
 
     private /* synthetic */ void F(long l5, NativeImage nativeImage, NativeImage nativeImage2, AppearanceState appearanceState) {

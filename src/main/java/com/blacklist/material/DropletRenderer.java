@@ -68,6 +68,7 @@ public final class DropletRenderer {
 
     public static void render() {
         GpuSampler gpuSampler;
+        com.mojang.blaze3d.buffers.GpuBuffer dropletBuffer;
         if (VolumetricWater.size() == 0 || !TerrainMaterials.isReady()) {
             return;
         }
@@ -109,13 +110,13 @@ public final class DropletRenderer {
                 byteBuffer.putFloat(vector3f2.x).putFloat(vector3f2.y).putFloat(vector3f2.z).putFloat(0.0f);
                 byteBuffer.putFloat(framebuffer.textureWidth).putFloat(framebuffer.textureHeight).putFloat(0.0f).putFloat(0.0f);
                 byteBuffer.flip();
-                gpuSampler = q.write(byteBuffer);
+                dropletBuffer = q.write(byteBuffer);
             }
             RenderPass memoryStack = commandEncoder.createRenderPass(() -> "Blacklist volumetric surface", N.getColorAttachmentView(), OptionalInt.empty(), N.getDepthAttachmentView(), OptionalDouble.empty());
             try {
                 Gpu.setPipeline((RenderPass)memoryStack, v);
                 memoryStack.setUniform("BlacklistMaterial", TerrainMaterials.parameters().slice());
-                memoryStack.setUniform("DropletBatch", gpuSampler.slice());
+                memoryStack.setUniform("DropletBatch", dropletBuffer.slice());
                 memoryStack.draw(0, 6 * n);
                 continue;
             }

@@ -55,9 +55,9 @@ public abstract class GuiContainerInputMixin {
         }
         GuiWarp.Projection projection = GuiWarp.input(screen);
         if (projection != null) {
-            double[] object2d = projection.inverse(d, d2);
-            d = object2d[0];
-            d2 = object2d[1];
+            double[] point = projection.inverse(d, d2);
+            d = point[0];
+            d2 = point[1];
         }
         object2d = MenuPopupState.drawn(screen);
         d = ((MenuMotion.Pose)object2d).localX(d, (double)screen.width / 2.0);

@@ -214,7 +214,7 @@ public final class i {
                 float f3;
                 JsonObject jsonObject2;
                 String string;
-                if (!(n3 == 4 ? Set.of("body", "case", "swivel") : Set.of("body", "safe", "blade", "bite", "latch")).contains(string = (jsonObject2 = (object = (JsonElement)iterator.next()).getAsJsonObject()).get("name").getAsString()) || !hashSet.add(string)) {
+                if (!(n3 == 4 ? Set.of("body", "case", "swivel") : Set.of("body", "safe", "blade", "bite", "latch")).contains(string = (jsonObject2 = ((JsonElement)(object = iterator.next())).getAsJsonObject()).get("name").getAsString()) || !hashSet.add(string)) {
                     throw new IOException("Invalid or duplicate knife part: " + string);
                 }
                 JsonArray jsonArray = jsonObject2.getAsJsonArray("pivot");
@@ -265,7 +265,7 @@ public final class i {
             }
         }
         dataInputStream.close();
-        return object;
+        return (i)object;
     }
 
     public i v(i i2, String string) throws IOException {

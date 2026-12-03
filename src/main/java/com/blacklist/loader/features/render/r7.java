@@ -148,7 +148,7 @@ implements SkinSwap {
                 boolean bl = false;
                 if (!string.isEmpty()) {
                     object = AppearanceHttp.getJson((String)("https://api.mojang.com/users/profiles/minecraft/" + string), (int)8192);
-                    String var12_10 = object.get("id").getAsString();
+                    String var12_10 = ((JsonObject)object).get("id").getAsString();
                     if (!((String)var12_10).matches("[a-fA-F0-9]{32}")) {
                         throw new IllegalArgumentException("Invalid player profile");
                     }
@@ -170,7 +170,7 @@ implements SkinSwap {
                     byArray = AppearanceHttp.getBytes((String)string3, (int)131072);
                 } else {
                     object = path.resolve(string2).normalize();
-                    if (!object.getParent().equals(path.normalize()) || !string2.toLowerCase(Locale.ROOT).endsWith(".png")) {
+                    if (!((Path)object).getParent().equals(path.normalize()) || !string2.toLowerCase(Locale.ROOT).endsWith(".png")) {
                         throw new IllegalArgumentException("Choose a PNG from the skins folder");
                     }
                     InputStream var12_10 = Files.newInputStream((Path)object, new OpenOption[0]);
@@ -186,10 +186,10 @@ implements SkinSwap {
                 SkinChanger.validatePng((byte[])byArray);
                 nativeImage = NativeImage.read(new ByteArrayInputStream(byArray));
                 nativeImage = SkinTextureProcessInvoker.blacklistProcessSkin((NativeImage)nativeImage, (String)"Skin Changer");
-                object = nativeImage;
+                NativeImage loadedImage = nativeImage;
                 nativeImage = null;
                 boolean bl2 = bl;
-                minecraftClient.execute(() -> this.t(l5, choice, (NativeImage)object, bl2, string, string2));
+                minecraftClient.execute(() -> this.t(l5, choice, loadedImage, bl2, string, string2));
             }
             catch (Exception exception) {
                 minecraftClient.execute(() -> {
@@ -227,8 +227,8 @@ implements SkinSwap {
         if (string.equalsIgnoreCase("None") && choice.copyPlayer().isBlank() && this.w == null) {
             return skinTextures;
         }
-        AssetInfo.TextureAsset textureAsset2 = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().body() : skinTextures.body()) : (textureAsset = new AssetInfo.TextureAssetInfo(this.w, this.w));
-        PlayerSkinType playerSkinType2 = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().model() : skinTextures.model()) : (playerSkinType = this.h ? PlayerSkinType.SLIM : PlayerSkinType.WIDE);
+        textureAsset = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().body() : skinTextures.body()) : new AssetInfo.TextureAssetInfo(this.w, this.w);
+        playerSkinType = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().model() : skinTextures.model()) : (this.h ? PlayerSkinType.SLIM : PlayerSkinType.WIDE);
         PlayerSkinType playerSkinType3 = string2.equalsIgnoreCase("Auto") ? playerSkinType : (string2.equalsIgnoreCase("Slim") ? PlayerSkinType.SLIM : PlayerSkinType.WIDE);
         return new SkinTextures(textureAsset, skinTextures.cape(), skinTextures.elytra(), playerSkinType3, skinTextures.secure());
     }

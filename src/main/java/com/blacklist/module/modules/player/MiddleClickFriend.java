@@ -42,8 +42,8 @@ extends Module {
         long l = mc.getWindow().getHandle();
         boolean bl2 = bl = GLFW.glfwGetMouseButton((long)l, (int)2) == 1;
         if (bl && !this.O && MiddleClickFriend.mc.currentScreen == null && (hitResult = MiddleClickFriend.mc.crosshairTarget) instanceof EntityHitResult && (object = (entityHitResult = (EntityHitResult)hitResult).getEntity()) instanceof PlayerEntity) {
-            hitResult = (PlayerEntity)object;
-            if (this.v.contains(object = hitResult.getName().getString())) {
+            PlayerEntity player = (PlayerEntity)object;
+            if (this.v.contains(object = player.getName().getString())) {
                 this.v.remove(object);
                 MiddleClickFriend.mc.player.sendMessage((Text)Text.literal((String)("\u00a78[\u00a7d\u00a7lBlacklist\u00a78] \u00a7cRemoved friend: \u00a7f" + (String)object)), true);
             } else {

@@ -427,7 +427,7 @@ extends Module {
 
     public List<Preview> selection() {
         ArrayList<Preview> arrayList = new ArrayList<Preview>(6);
-        ArrayList arrayList2 = new ArrayList(this.QC.keySet());
+        ArrayList<Setting<?>> arrayList2 = new ArrayList<>(this.QC.keySet());
         arrayList2.add(this.Qh);
         arrayList2.addAll(this.L.keySet());
         arrayList2.addAll(this.F.keySet());

@@ -179,7 +179,7 @@ extends Module {
         Object object2 = Emotes.getMc().currentScreen;
         if (object2 instanceof EmoteWheelScreen) {
             object = (EmoteWheelScreen)object2;
-            object.close();
+            ((EmoteWheelScreen)object).close();
         }
         object = IdleEmote.getInstance();
         if (this.J() && object != null && ((Module)object).isRuntimeActive()) {
@@ -187,7 +187,7 @@ extends Module {
         }
         object2 = this.Y();
         if (object2 != null) {
-            object2.end("module disabled");
+            ((EmotePlayback)object2).end("module disabled");
         }
     }
 

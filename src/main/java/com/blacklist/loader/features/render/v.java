@@ -38,16 +38,7 @@ extends a {
     private ResourceTexture g;
 
     public v(String string, SkyShader skyShader) {
-        String[] stringArray;
-        String string2 = "blacklist/" + string;
-        if (v.c(string)) {
-            String[] stringArray2 = new String[1];
-            stringArray = stringArray2;
-            stringArray2[0] = "BlacklistNoise";
-        } else {
-            stringArray = new String[]{};
-        }
-        super(string2, stringArray);
+        super("blacklist/" + string, v.c(string) ? new String[]{"BlacklistNoise"} : new String[]{});
         this.V = skyShader;
         this.R = string;
     }

@@ -112,7 +112,7 @@ public final class MaceIndicator {
         Vec3d vec3d = clientPlayerEntity.getCameraPosVec(f);
         Vec3d vec3d2 = clientPlayerEntity.getRotationVec(f);
         Vec3d vec3d3 = vec3d.add(vec3d2.multiply(vec3d.distanceTo(box.getCenter()) + box.getAverageSideLength()));
-        Optional optional = box.expand((double)livingEntity.getTargetingMargin()).raycast(vec3d, vec3d3);
+        Optional<Vec3d> optional = box.expand((double)livingEntity.getTargetingMargin()).raycast(vec3d, vec3d3);
         int n = (optional.isPresent() ? ColorUtil.mix(Theme.accent, -8327246, 0.35) : ColorUtil.mix(Theme.accent, -12672, 0.5)) | 0xFF000000;
         GizmoDrawing.box((Box)box, (DrawStyle)DrawStyle.stroked((int)n, (float)2.0f)).ignoreOcclusion();
         Vec3d vec3d4 = optional.orElseGet(() -> MaceIndicator.J(vec3d, vec3d2, box.getCenter()));

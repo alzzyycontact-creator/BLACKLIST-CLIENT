@@ -52,7 +52,6 @@ public final class s5 {
     }
 
     public static x u(List<d> list, int n2, j j2, int n3, float f2, boolean bl, List<c> list2) {
-        d d222d;
         d d3 = null;
         int n4 = 1000;
         for (d d222d : list) {
@@ -69,7 +68,7 @@ public final class s5 {
         if (j2 != j.Y || n4 == 0 || list2.isEmpty()) {
             return x2;
         }
-        d222d = null;
+        d d222d = null;
         for (d d4 : list) {
             if (d222d != null && !s5.J(d4, false, 0, d222d, false, 0)) continue;
             d222d = d4;

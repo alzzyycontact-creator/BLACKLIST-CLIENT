@@ -171,7 +171,7 @@ public final class o {
                 com.blacklist.loader.features.donut.o.m(minecraftClient);
             }
         }
-        Iterator<Object> iterator = o.iterator();
+        Iterator<ItemEntity> iterator = o.iterator();
         while (iterator.hasNext()) {
             ItemEntity itemEntity = (ItemEntity)iterator.next();
             if (itemEntity.isRemoved()) {

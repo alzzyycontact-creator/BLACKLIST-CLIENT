@@ -5,6 +5,8 @@ package com.blacklist.loader.features.render;
 
 public final class b7 {
     public int e = 32;
+    // Recovered sources omit the camera-follow smoothing rate; keep it configurable.
+    public double followRate = 2.5;
     public double Y = 4.0;
     public double S = 14.0;
     public double uV = -2.0;

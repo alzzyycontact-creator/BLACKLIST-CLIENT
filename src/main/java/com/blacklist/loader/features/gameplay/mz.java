@@ -99,7 +99,7 @@ public final class mz {
         }
         Object object = new ArrayList(linkedHashSet);
         ((ArrayList)object).remove(blockPos2);
-        ((ArrayList)object).sort(Comparator.comparingDouble(blockPos -> Vec3d.ofCenter(blockPos).multiply(1.0, 0.0, 1.0).squaredDistanceTo(vec3d.multiply(1.0, 0.0, 1.0))));
+        ((ArrayList)object).sort(Comparator.comparingDouble((BlockPos blockPos) -> Vec3d.ofCenter(blockPos).multiply(1.0, 0.0, 1.0).squaredDistanceTo(vec3d.multiply(1.0, 0.0, 1.0))));
         ((ArrayList)object).addFirst(blockPos2);
         return List.copyOf(((ArrayList)object).subList(0, Math.min(9, ((ArrayList)object).size())));
     }

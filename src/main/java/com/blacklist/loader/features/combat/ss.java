@@ -346,7 +346,8 @@ implements AuraControl {
                     }
                 }
             }
-            Runnable var54_58 = (Boolean)var2_2.wallBypass().getValue() != false ? (Runnable)(() -> ss.x(var42_44)) : null;
+            LivingEntity bypassTarget = var42_44;
+            Runnable var54_58 = (Boolean)var2_2.wallBypass().getValue() != false ? (Runnable)(() -> ss.x(bypassTarget)) : null;
             var44_47 = var6_6.l(var5_5, new f.i((LivingEntity)var42_44, var45_49, var41_46.yaw, var41_46.pitch, var46_51, var12_12, ss.H(var2_2), ss.f(var2_2), (Boolean)var2_2.shieldBreaker().getValue(), (Boolean)var2_2.noEating().getValue(), (Boolean)var2_2.raycast().getValue() != false && var12_12 == false, var48_52, (Boolean)var2_2.autoJump().getValue(), (Boolean)var2_2.predictCriticals().getValue(), var54_58, var8_8, (Boolean)var2_2.tpsSync().getValue(), (Boolean)var2_2.randomizeTiming().getValue(), var7_7, ((Double)var2_2.minCps().getValue()).floatValue(), ((Double)var2_2.maxCps().getValue()).floatValue()));
             this.k();
             var43_48 = var44_47.v;

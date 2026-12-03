@@ -242,7 +242,7 @@ public final class s {
                         d6 = -d6;
                         d7 = -d7;
                     }
-                    if (objectArray[0] == false) {
+                    if (objectArray[0] == 0) {
                         d5 = 0.0;
                         d6 = 1.0;
                         d7 = 0.0;

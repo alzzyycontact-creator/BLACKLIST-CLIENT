@@ -93,7 +93,7 @@ public final class Platform {
             return CompletableFuture.failedFuture(new PlatformException(403, "FORBIDDEN"));
         }
         CompletableFuture<JsonObject> completableFuture = this.api.request(string, string2, jsonObject2, true, string3);
-        CompletionStage completionStage = completableFuture.whenComplete((jsonObject, throwable) -> {
+        CompletableFuture<JsonObject> completionStage = completableFuture.whenComplete((jsonObject, throwable) -> {
             if (throwable == null) {
                 if (string2.equals("/api/profiles") && string.equals("GET")) {
                     try {
@@ -109,7 +109,7 @@ public final class Platform {
                 this.B = false;
             }
         });
-        ((CompletableFuture)completionStage).whenComplete((arg_0, arg_1) -> Platform.N((CompletableFuture)completionStage, completableFuture, arg_0, arg_1));
+        completionStage.whenComplete((arg_0, arg_1) -> Platform.N(completionStage, completableFuture, arg_0, arg_1));
         return completionStage;
     }
 

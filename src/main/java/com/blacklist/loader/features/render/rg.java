@@ -322,7 +322,7 @@ implements WingPair {
         if (menuWearer instanceof f) {
             f f3 = (f)menuWearer;
             if (f3.Y == this) {
-                f2 = menuWearer;
+                f2 = f3;
                 return f2;
             }
         }

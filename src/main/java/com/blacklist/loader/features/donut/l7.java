@@ -237,7 +237,7 @@ final class l7 {
     }
 
     private static String t(ItemStack itemStack, ItemStack itemStack2) {
-        HashSet hashSet = new HashSet(itemStack.getComponents().getTypes());
+        HashSet<ComponentType<?>> hashSet = new HashSet<>(itemStack.getComponents().getTypes());
         hashSet.addAll(itemStack2.getComponents().getTypes());
         TreeSet<String> treeSet = new TreeSet<String>();
         for (ComponentType<?> componentType : hashSet) {

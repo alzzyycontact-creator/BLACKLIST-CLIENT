@@ -137,9 +137,9 @@ public final class ra {
         }
         this.S = Math.min(1.0, this.S + d9 / 0.28);
         this.W += d9;
-        this.b = object = new l(this.C, this.Y.e, this.Y.A, this.Y.C, this.Y.g, com.blacklist.loader.features.render.n.T(this.S), this.Y.z, this.Y.H, this.Y.o, this.Y.S, this.W, 0.0);
-        if (((l)object).I >= 0.00392156862745098) {
-            arrayList.add(this.k((l)object, ((l)object).I, this.W, 0.0));
+        this.b = new l(this.C, this.Y.e, this.Y.A, this.Y.C, this.Y.g, com.blacklist.loader.features.render.n.T(this.S), this.Y.z, this.Y.H, this.Y.o, this.Y.S, this.W, 0.0);
+        if (this.b.I >= 0.00392156862745098) {
+            arrayList.add(this.k(this.b, this.b.I, this.W, 0.0));
         }
         return List.copyOf(arrayList);
     }

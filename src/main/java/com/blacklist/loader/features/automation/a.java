@@ -2718,10 +2718,10 @@ implements AreaDig {
                 }
             }
         }
-        n2 = this.gK;
+        final int sortKey = this.gK;
         this.j.sort(Comparator.comparingLong(blockPos -> {
-            Integer n3 = this.a == n2 ? this.Lm.get(com.blacklist.loader.features.automation.f.d(blockPos.getX(), blockPos.getY(), blockPos.getZ())) : null;
-            return n3 != null ? (long)n3.intValue() : 0x4000000000000L + this.H.c(blockPos.getX(), blockPos.getY(), blockPos.getZ(), n2);
+            Integer n3 = this.a == sortKey ? this.Lm.get(com.blacklist.loader.features.automation.f.d(blockPos.getX(), blockPos.getY(), blockPos.getZ())) : null;
+            return n3 != null ? (long)n3.intValue() : 0x4000000000000L + this.H.c(blockPos.getX(), blockPos.getY(), blockPos.getZ(), sortKey);
         }));
     }
 
@@ -4184,9 +4184,9 @@ implements AreaDig {
         BlockPos blockPos = this.R();
         BlockPos blockPos3 = blockPos.down();
         if (this.Ln == null) {
-            object = this.y(this.gK);
+            BlockPos target = this.y(this.gK);
             int n2 = blockPos.getY();
-            List<com.blacklist.loader.features.automation.r.f> list = this.S(n2, (arg_0, arg_1) -> this.U((BlockPos)object, n2, u2, arg_0, arg_1));
+            List<com.blacklist.loader.features.automation.r.f> list = this.S(n2, (arg_0, arg_1) -> this.U(target, n2, u2, arg_0, arg_1));
             if (list == null) {
                 list = this.S(n2, (n3, n4) -> this.H.z().Y(n3, n4) && this.w(new BlockPos(n3, n2 - 1, n4), u2));
             }

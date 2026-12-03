@@ -209,8 +209,8 @@ implements TargetEffect {
         this.N.clear();
         this.G = 0;
         this.Z = 0;
-        for (Object object22d : this.A) {
-            object22d.clear();
+        for (TrailGeometry.Path path : this.A) {
+            path.clear();
         }
         if (!bl) {
             return;

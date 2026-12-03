@@ -66,13 +66,15 @@ final class q {
             }
             if (n4 <= 0) continue;
             Integer n5 = this.Y.remove(object);
-            List<b> list = this.O.stream().filter(arg_0 -> q.D((p)object, j3, arg_0)).toList();
+            p source = (p)object;
+            List<b> list = this.O.stream().filter(arg_0 -> q.D(source, j3, arg_0)).toList();
             if (n5 != null && n5 == j3.P) {
                 n4 -= Math.min(n4, Math.max(0, j3.f - list.size()));
             }
             ArrayList<b> arrayList = new ArrayList<b>(list);
             if (n5 != null) {
-                arrayList.sort(Comparator.comparingInt(b3 -> b3.o == n4 ? 0 : 1));
+                int remaining = n4;
+                arrayList.sort(Comparator.comparingInt(b3 -> b3.o == remaining ? 0 : 1));
             }
             for (b b4 : arrayList) {
                 if (n4 <= 0) continue block1;

@@ -169,7 +169,7 @@ implements FriendPair {
                 this.O.discard();
             }
             ClientWorld clientWorld = wr.M().world;
-            n n2 = new n(clientWorld, new GameProfile(Y[this.v], this.c()));
+            n n2 = new n(clientWorld, new GameProfile(wr.Y[this.v], this.c()));
             n2.setId(C[this.v]);
             Vec3d vec3d = wr.this.W(clientPlayerEntity, this.v);
             float f2 = wr.this.O() ? clientPlayerEntity.getYaw() : clientPlayerEntity.getYaw() + 180.0f;

@@ -32,7 +32,7 @@ public final class l8 {
             return;
         }
         long l5 = System.currentTimeMillis();
-        ArrayList arrayList = new ArrayList();
+        ArrayList<j> arrayList = new ArrayList<>();
         A.removeIf(j2 -> {
             if (j2.W <= l5) {
                 arrayList.add(j2);

@@ -113,7 +113,7 @@ implements CoinRing {
             this.V = 0.0;
             BlacklistLog.debug((String)"Pets", (String)"Crypto Pets swing turn", (Object[])new Object[0]);
         }
-        this.s = n2;
+        this.s = n2 != 0;
         this.o = n6;
         this.V = Math.min(1.0, this.V + d2 / 0.65);
         this.J.removeIf(q2 -> this.S - q2.c > q2.h);

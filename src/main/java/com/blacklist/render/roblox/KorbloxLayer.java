@@ -33,7 +33,7 @@ extends FeatureRenderer<PlayerEntityRenderState, PlayerEntityModel> {
         super(featureRendererContext);
     }
 
-    public void submit(MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, PlayerEntityRenderState playerEntityRenderState, float f, float f2) {
+    public void render(MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, PlayerEntityRenderState playerEntityRenderState, float f, float f2) {
         KorbloxLook korbloxLook = ((RobloxAvatar)playerEntityRenderState).blacklist$korblox();
         if (korbloxLook == null || playerEntityRenderState.invisible || playerEntityRenderState.spectator) {
             return;

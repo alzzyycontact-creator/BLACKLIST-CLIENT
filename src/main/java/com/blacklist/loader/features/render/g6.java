@@ -93,7 +93,7 @@ public final class g6 {
         this.U = d2;
         this.H = d3;
         this.o = d4;
-        double d13 = g6.U(b72.f, d9);
+        double d13 = g6.U(b72.followRate, d9);
         this.c += (d2 - this.c) * d13;
         this.Y += (d3 - this.Y) * d13;
         this.Q += (d4 - this.Q) * d13;

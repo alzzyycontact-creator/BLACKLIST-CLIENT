@@ -124,7 +124,7 @@ public final class be {
                         if (i2 != null && !knifeKind3.nativeSwing()) {
                             L.put(knifeKind3, i2.k(nativeImage2.getWidth(), nativeImage2.getHeight(), nativeImage2::getColorArgb));
                         }
-                        nativeImageBackedTexture = new NativeImageBackedTexture(() -> "Blacklist " + knifeKind.asset, nativeImage2);
+                        nativeImageBackedTexture = new NativeImageBackedTexture(() -> "Blacklist " + knifeKind3.asset, nativeImage2);
                     }
                     catch (RuntimeException runtimeException) {
                         nativeImage2.close();

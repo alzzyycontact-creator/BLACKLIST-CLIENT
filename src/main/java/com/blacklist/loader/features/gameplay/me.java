@@ -218,7 +218,7 @@ implements WaterDrain {
             vec3d2 = vec3d3;
             d3 = d4;
         }
-        this.X = vec3i;
+        this.X = (BlockPos)vec3i;
         this.a = vec3d2;
         return vec3i != null;
     }

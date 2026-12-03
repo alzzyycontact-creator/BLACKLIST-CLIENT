@@ -134,10 +134,9 @@ extends Module {
 
     public StorageESP() {
         super("StorageESP", "Highlights chests and other storage blocks", Category.RENDER, -1);
-        Iterator<Setting> iterator = this;
-        this.c = new EspStyle(arg_0 -> StorageESP.U((StorageESP)((Object)iterator), arg_0));
+        this.c = new EspStyle(arg_0 -> StorageESP.U(this, arg_0));
         this.W = new StorageHighlight.Settings(this::Q, this.Y, this.G, this.H, this.g, this.N, this.T, this.B, this.r, this.m, this.o, this.C, this.U, this.n, this.K, this.c);
-        this.Q = i ? null : null;
+        this.Q = i ? null : new com.blacklist.loader.features.render.bc();
         for (Setting setting : List.of(this.N, this.T, this.B, this.r, this.m)) {
             setting.visibleWhen(this.g::getValue);
         }
