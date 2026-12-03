@@ -391,18 +391,18 @@ public final class NativeMining {
             worldAutomation.aimAt(blockHitResult.getPos(), f);
         }
         InteractionController.requestUse(worldAutomation, () -> {
-            BlockHitResult blockHitResult;
+            BlockHitResult blockHitResult2d;
             if (!booleanSupplier2.getAsBoolean()) {
                 return;
             }
-            BlockHitResult blockHitResult2 = blockHitResult = bl ? NativeMining.currentHit(blockPos2, d) : null;
-            if (bl && blockHitResult == null) {
+            BlockHitResult blockHitResult22d = blockHitResult2d = bl ? NativeMining.currentHit(blockPos2, d) : null;
+            if (bl && blockHitResult2d == null) {
                 return;
             }
             if (Z != null && Z != worldAutomation) {
                 NativeMining.release(Z);
             }
-            if (bl && !NativeMining.serverLookHits(blockPos2, blockHitResult.getSide(), d)) {
+            if (bl && !NativeMining.serverLookHits(blockPos2, blockHitResult2d.getSide(), d)) {
                 NativeMining.A(blockPos2, "hold: sent look misses " + NativeMining.b());
                 if (!blockPos2.equals((Object)T)) {
                     T = blockPos2;
@@ -432,26 +432,26 @@ public final class NativeMining {
                     BlacklistLog.debug(worldAutomation.getName(), "Next block {}, {}, {}", blockPos2.getX(), blockPos2.getY(), blockPos2.getZ());
                 }
                 E = blockPos2;
-                int n = bl2 ? toIntFunction.applyAsInt(blockState) : -1;
-                o = n >= 0 && n < 9 ? n : minecraftClient.player.getInventory().getSelectedSlot();
+                int n2d = bl2 ? toIntFunction.applyAsInt(blockState) : -1;
+                o = n2d >= 0 && n2d < 9 ? n2d : minecraftClient.player.getInventory().getSelectedSlot();
                 F = minecraftClient.player.getInventory().getStack(o);
             }
             if (bl2) {
                 minecraftClient.player.getInventory().setSelectedSlot(o);
             }
             W = minecraftClient.player.age;
-            Direction direction = blockHitResult == null ? Direction.UP : blockHitResult.getSide();
+            Direction direction = blockHitResult2d == null ? Direction.UP : blockHitResult2d.getSide();
             LungeGameModeAccessor lungeGameModeAccessor = (LungeGameModeAccessor)minecraftClient.interactionManager;
             if (!lungeGameModeAccessor.blacklistIsDestroying() && blockPos2.equals((Object)lungeGameModeAccessor.blacklistDestroyBlockPos()) && lungeGameModeAccessor.blacklistDestroyDelay() == 0) {
                 lungeGameModeAccessor.blacklistDestroyBlockPos(S);
             }
             String string = NativeMining.b();
-            boolean bl3 = minecraftClient.interactionManager.updateBlockBreakingProgress(blockPos2, direction);
+            boolean bl32d = minecraftClient.interactionManager.updateBlockBreakingProgress(blockPos2, direction);
             if (minecraftClient.world.getBlockState(blockPos2).isAir()) {
                 worldAutomation.digFinished(blockPos2);
             }
-            NativeMining.A(blockPos2, "dig " + direction.asString() + (bl3 ? " swing" : "") + (minecraftClient.world.getBlockState(blockPos2).isAir() ? " BROKEN" : "") + " | " + string + " -> " + NativeMining.b());
-            if (bl3) {
+            NativeMining.A(blockPos2, "dig " + direction.asString() + (bl32d ? " swing" : "") + (minecraftClient.world.getBlockState(blockPos2).isAir() ? " BROKEN" : "") + " | " + string + " -> " + NativeMining.b());
+            if (bl32d) {
                 minecraftClient.world.spawnBlockBreakingParticle(blockPos2, direction);
                 Swings.attack((LivingEntity)minecraftClient.player, Hand.MAIN_HAND);
             }

@@ -128,7 +128,7 @@ public class mt {
     private int Y = -1;
     private ItemStack y;
     private BlockPos j;
-    private l7 p;
+    public l7 p;
     private com.blacklist.loader.features.donut.g ob = new com.blacklist.loader.features.donut.g();
     private int S = -1;
     private int N = -1;
@@ -1158,13 +1158,13 @@ public class mt {
         this.x();
         this.s();
         this.oF = m4.T(n7, this.E, n3 -> {
-            ItemStack itemStack = minecraftClient.player.getInventory().getStack(n3);
-            return this.Y(itemStack) == this.w(n5) && itemStack.getCount() < itemStack.getMaxCount();
+            ItemStack itemStack2d = minecraftClient.player.getInventory().getStack(n3);
+            return this.Y(itemStack2d) == this.w(n5) && itemStack2d.getCount() < itemStack2d.getMaxCount();
         });
-        itemStack = minecraftClient.player.getInventory().getStack(n7);
-        ItemStack itemStack2 = itemStack.copyWithCount(1);
+        itemStack2d = minecraftClient.player.getInventory().getStack(n7);
+        ItemStack itemStack2 = itemStack2d.copyWithCount(1);
         itemStack2.set(DataComponentTypes.MAP_ID, this.d(n5));
-        this.oo = m4.W(n7, this.oF, this.E[n7], this.oF < 0 || this.oF == n7 ? 0 : this.E[this.oF], itemStack, this.oF >= 0 && this.E[this.oF] > 0 && this.oF != n7 ? minecraftClient.player.getInventory().getStack(this.oF) : itemStack2, ItemStack::copyWithCount);
+        this.oo = m4.W(n7, this.oF, this.E[n7], this.oF < 0 || this.oF == n7 ? 0 : this.E[this.oF], itemStack2d, this.oF >= 0 && this.E[this.oF] > 0 && this.oF != n7 ? minecraftClient.player.getInventory().getStack(this.oF) : itemStack2, ItemStack::copyWithCount);
         this.b(com.blacklist.loader.features.donut.mt.g.b);
         this.L = 0;
         this.f = -20;
@@ -1386,9 +1386,9 @@ public class mt {
             Object object22;
             this.S = -1;
             this.N = -1;
-            for (Object object22 : generic3x3ContainerScreenHandler.slots) {
-                if (((Slot)object22).inventory != minecraftClient.player.getInventory() || ((Slot)object22).getIndex() != this.l || this.Y(((Slot)object22).getStack()) != this.s) continue;
-                this.S = ((Slot)object22).id;
+            for (Object object222d : generic3x3ContainerScreenHandler.slots) {
+                if (((Slot)object222d).inventory != minecraftClient.player.getInventory() || ((Slot)object222d).getIndex() != this.l || this.Y(((Slot)object222d).getStack()) != this.s) continue;
+                this.S = ((Slot)object222d).id;
             }
             if (!l72.R()) {
                 this.U(minecraftClient, l72, "initial local/server ledger or cursor mismatch", oD);
@@ -1407,19 +1407,19 @@ public class mt {
                 return;
             }
             ArrayList arrayList = new ArrayList();
-            object22 = new ArrayList();
+            object222d = new ArrayList();
             ArrayList<Integer> arrayList2 = new ArrayList<Integer>();
             int n4 = this.w(this.H);
             boolean bl = l72.v.get(this.S).getCount() == 1;
-            for (Object object3 : generic3x3ContainerScreenHandler.slots) {
-                int n5 = ((Slot)object3).getIndex();
-                if (((Slot)object3).inventory != minecraftClient.player.getInventory() || n5 < 0 || n5 >= 36 || n5 == this.l || this.c[n5] != n4 || this.E[n5] <= 0 || this.Y(((Slot)object3).getStack()) != n4 || ((Slot)object3).getStack().getCount() != this.E[n5]) continue;
-                object22.add(((Slot)object3).id);
+            for (Object object32d : generic3x3ContainerScreenHandler.slots) {
+                int n5 = ((Slot)object32d).getIndex();
+                if (((Slot)object32d).inventory != minecraftClient.player.getInventory() || n5 < 0 || n5 >= 36 || n5 == this.l || this.c[n5] != n4 || this.E[n5] <= 0 || this.Y(((Slot)object32d).getStack()) != n4 || ((Slot)object32d).getStack().getCount() != this.E[n5]) continue;
+                object222d.add(((Slot)object32d).id);
             }
             if (bl) {
-                object22.add(this.S);
+                object222d.add(this.S);
             }
-            int n6 = object22.size();
+            int n6 = object222d.size();
             for (Slot slot2 : generic3x3ContainerScreenHandler.slots) {
                 if (!(slot2.inventory instanceof PlayerInventory)) {
                     if (n4 >= 0 && this.Y(slot2.getStack()) == n4) {
@@ -1430,18 +1430,18 @@ public class mt {
                     continue;
                 }
                 if (bl || slot2.inventory != minecraftClient.player.getInventory() || slot2.getIndex() < 0 || slot2.getIndex() >= 36 || this.E[slot2.getIndex()] != 0 || !slot2.getStack().isEmpty() || !l72.v.get(slot2.id).isEmpty()) continue;
-                object22.add(slot2.id);
+                object222d.add(slot2.id);
             }
-            object22.subList(n6, object22.size()).sort(Comparator.comparingInt(n2 -> generic3x3ContainerScreenHandler.getSlot((int)n2).getIndex()));
+            object222d.subList(n6, object222d.size()).sort(Comparator.comparingInt(n2 -> generic3x3ContainerScreenHandler.getSlot((int)n2).getIndex()));
             for (Slot slot3 : generic3x3ContainerScreenHandler.slots) {
                 if (slot3.inventory instanceof PlayerInventory || !slot3.getStack().isEmpty() || !l72.v.get(slot3.id).isEmpty()) continue;
                 arrayList2.add(slot3.id);
             }
             arrayList2.removeIf(n2 -> !this.q(generic3x3ContainerScreenHandler.getSlot((int)n2).getIndex(), this.a));
-            object3 = le.S(arrayList, (List<Integer>)object22, arrayList2, (n2, n3) -> l72.F(minecraftClient, (int)n2, (int)n3, n3 == this.S, true).Q() != null, n2 -> l72.u(minecraftClient, this.S, n2) != null);
-            if (object3 == null) {
-                Object object4 = arrayList.isEmpty() ? "armed source unavailable" : (object22.isEmpty() ? "player destination unavailable: no truly empty baseline slot for duplicate arrival" : (arrayList2.isEmpty() ? "real return unavailable: no real-map or empty container slot" : null));
-                StringBuilder stringBuilder = new StringBuilder("sources=" + String.valueOf(arrayList) + " destinations=" + String.valueOf(object22) + " eligibleReturns=" + String.valueOf(arrayList2) + " afterRemoval=" + bl);
+            object32d = le.S(arrayList, (List<Integer>)object222d, arrayList2, (n2, n3) -> l72.F(minecraftClient, (int)n2, (int)n3, n3 == this.S, true).Q() != null, n2 -> l72.u(minecraftClient, this.S, n2) != null);
+            if (object32d == null) {
+                Object object4 = arrayList.isEmpty() ? "armed source unavailable" : (object222d.isEmpty() ? "player destination unavailable: no truly empty baseline slot for duplicate arrival" : (arrayList2.isEmpty() ? "real return unavailable: no real-map or empty container slot" : null));
+                StringBuilder stringBuilder = new StringBuilder("sources=" + String.valueOf(arrayList) + " destinations=" + String.valueOf(object222d) + " eligibleReturns=" + String.valueOf(arrayList2) + " afterRemoval=" + bl);
                 boolean bl2 = false;
                 String string = null;
                 String string2 = null;
@@ -1452,7 +1452,7 @@ public class mt {
                     int n8 = -1;
                     String string3 = null;
                     LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<String, Integer>();
-                    Iterator iterator2 = object22.iterator();
+                    Iterator iterator2 = object222d.iterator();
                     while (iterator2.hasNext()) {
                         int n9;
                         e2 = l72.F(minecraftClient, n7, n9, (n9 = ((Integer)iterator2.next()).intValue()) == this.S, true);
@@ -1484,9 +1484,9 @@ public class mt {
                 this.U(minecraftClient, l72, (String)object4, stringBuilder.toString());
                 return;
             }
-            this.U = ((le.v)object3).w();
-            this.N = ((le.v)object3).T();
-            this.i = ((le.v)object3).r();
+            this.U = ((le.v)object32d).w();
+            this.N = ((le.v)object32d).T();
+            this.i = ((le.v)object32d).r();
             this.oF = this.R = generic3x3ContainerScreenHandler.getSlot(this.N).getIndex();
             this.oo = m4.W(this.l, this.oF, this.E[this.l], this.oF == this.l ? 0 : this.E[this.oF], l72.v.get(this.S), this.oF != this.l && !l72.v.get(this.N).isEmpty() ? l72.v.get(this.N) : l72.v.get(this.U), ItemStack::copyWithCount);
             this.b(com.blacklist.loader.features.donut.mt.g.r);

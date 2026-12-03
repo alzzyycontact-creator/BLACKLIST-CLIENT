@@ -38,17 +38,17 @@ final class lz {
         }
         HashSet hashSet = new HashSet(itemStack.getComponents().getTypes());
         hashSet.addAll(itemStack2.getComponents().getTypes());
-        for (ComponentType<?> componentType : hashSet) {
-            if (componentType == DataComponentTypes.LORE || Objects.equals(itemStack.getComponents().get(componentType), itemStack2.getComponents().get(componentType))) continue;
+        for (ComponentType<?> componentType2d : hashSet) {
+            if (componentType2d == DataComponentTypes.LORE || Objects.equals(itemStack.getComponents().get(componentType2d), itemStack2.getComponents().get(componentType2d))) continue;
             return false;
         }
         LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
-        componentType = itemStack2.get(DataComponentTypes.LORE);
-        if (loreComponent == null || componentType == null || loreComponent.lines().equals(((LoreComponent)((Object)componentType)).lines()) || loreComponent.lines().size() != ((LoreComponent)((Object)componentType)).lines().size() || loreComponent.lines().size() > 32 || loreComponent.styledLines().size() != loreComponent.lines().size() || ((LoreComponent)((Object)componentType)).styledLines().size() != ((LoreComponent)((Object)componentType)).lines().size()) {
+        componentType2d = itemStack2.get(DataComponentTypes.LORE);
+        if (loreComponent == null || componentType2d == null || loreComponent.lines().equals(((LoreComponent)((Object)componentType2d)).lines()) || loreComponent.lines().size() != ((LoreComponent)((Object)componentType2d)).lines().size() || loreComponent.lines().size() > 32 || loreComponent.styledLines().size() != loreComponent.lines().size() || ((LoreComponent)((Object)componentType2d)).styledLines().size() != ((LoreComponent)((Object)componentType2d)).lines().size()) {
             return false;
         }
         for (int i2 = 0; i2 < loreComponent.lines().size(); ++i2) {
-            if (lz.H(loreComponent.lines().get(i2), ((LoreComponent)((Object)componentType)).lines().get(i2)) && lz.H(loreComponent.styledLines().get(i2), ((LoreComponent)((Object)componentType)).styledLines().get(i2))) continue;
+            if (lz.H(loreComponent.lines().get(i2), ((LoreComponent)((Object)componentType2d)).lines().get(i2)) && lz.H(loreComponent.styledLines().get(i2), ((LoreComponent)((Object)componentType2d)).styledLines().get(i2))) continue;
             return false;
         }
         return true;

@@ -527,14 +527,14 @@ implements InvocationHandler {
         double d2 = matrixStack.peek().getPositionMatrix().m30();
         orderedRenderCommandQueue.submitCustom(matrixStack, ModelVisualRenderer.t(textureSpec.location(), material, true), (entry2, vertexConsumer) -> {
             long l = RenderProfiler.begin();
-            MatrixStack matrixStack = new MatrixStack();
-            matrixStack.peek().copy(entry2);
+            MatrixStack matrixStack2d = new MatrixStack();
+            matrixStack2d.peek().copy(entry2);
             MaterialConsumer materialConsumer = new MaterialConsumer(vertexConsumer, material, Theme.accent, selfVisuals.bodyOpacity(), d2, d, selfVisuals);
             if (sprite != null) {
                 materialConsumer = sprite.getTextureSpecificVertexConsumer((VertexConsumer)materialConsumer);
             }
             try {
-                modelPart.render(matrixStack, (VertexConsumer)materialConsumer, n, n2);
+                modelPart.render(matrixStack2d, (VertexConsumer)materialConsumer, n, n2);
             }
             catch (RuntimeException runtimeException) {
                 BlacklistLog.once("SelfVisuals", "First-person arm stage=geometry shader=model/material failed; restoring vanilla on next frame", runtimeException);

@@ -177,8 +177,8 @@ implements Headwear {
         }
         this.d = minecraftClient.world;
         this.t = List.copyOf(arrayList);
-        this.W.values().removeIf(wf2 -> arrayList.stream().noneMatch(f2 -> f2.H == wf2));
-        this.Z.values().removeIf(g72 -> arrayList.stream().noneMatch(f2 -> f2.Z == g72));
+        this.W.values().removeIf(wf2 -> arrayList.stream().noneMatch(f22d -> f22d.H == wf2));
+        this.Z.values().removeIf(g72 -> arrayList.stream().noneMatch(f22d -> f22d.Z == g72));
     }
 
     public void render(Render3D render3D, Object object) {
@@ -447,63 +447,63 @@ implements Headwear {
         Matrix4f matrix4f3 = null;
         ArrayList<ChinaHat.Preview> arrayList = new ArrayList<ChinaHat.Preview>();
         ArrayList<Matrix4f> arrayList2 = new ArrayList<Matrix4f>();
-        for (ChinaHat.Preview preview42 : list) {
+        for (ChinaHat.Preview preview422d : list) {
             z.c c2;
             Object object;
-            if (preview42.headband() != null) {
+            if (preview422d.headband() != null) {
                 object = matrix4f.transformDirection(0.0f, 1.0f, 0.0f, new Vector3f());
-                d3.s().X(d2, matrix4f2, 0.0, 0.0, 0.0, ((Vector3f)object).x, ((Vector3f)object).y, ((Vector3f)object).z, preview42.headband().tails());
-                gs.n((GeometrySink)menuPicture, matrix4f2, preview42.headband(), d3.s(), 1.0, d2);
+                d3.s().X(d2, matrix4f2, 0.0, 0.0, 0.0, ((Vector3f)object).x, ((Vector3f)object).y, ((Vector3f)object).z, preview422d.headband().tails());
+                gs.n((GeometrySink)menuPicture, matrix4f2, preview422d.headband(), d3.s(), 1.0, d2);
                 continue;
             }
-            if (preview42.dominus()) {
-                preview3 = preview42;
+            if (preview422d.dominus()) {
+                preview3 = preview422d;
                 matrix4f3 = new Matrix4f((Matrix4fc)matrix4f2);
                 continue;
             }
-            if (preview42.model() != null) {
-                arrayList.add(preview42);
+            if (preview422d.model() != null) {
+                arrayList.add(preview422d);
                 arrayList2.add(new Matrix4f((Matrix4fc)matrix4f2));
                 continue;
             }
-            if (preview42.horns() != null) {
+            if (preview422d.horns() != null) {
                 object = wq.y();
                 if (object == null) continue;
                 r10 = matrix4f.transformDirection(0.0f, -1.0f, 0.0f, new Vector3f());
-                float f2 = (float)preview42.radius() * r10.length();
+                float f2 = (float)preview422d.radius() * r10.length();
                 r10.normalize();
-                c2 = matrix4f2.transformPosition(0.0f, -0.5f, ((wq.r)object).L() * (float)preview42.radius(), new Vector3f()).add((Vector3fc)new Vector3f((Vector3fc)r10).mul(0.24f * f2));
-                wf2.x(d2, ((Vector3f)c2).x, ((Vector3f)c2).y, ((Vector3f)c2).z, ((Vector3f)r10).x, ((Vector3f)r10).y, ((Vector3f)r10).z, (double)f2 * preview42.horns().size(), preview42.horns().heat());
-                preview2 = preview42;
-                d4 = preview42.radius();
+                c2 = matrix4f2.transformPosition(0.0f, -0.5f, ((wq.r)object).L() * (float)preview422d.radius(), new Vector3f()).add((Vector3fc)new Vector3f((Vector3fc)r10).mul(0.24f * f2));
+                wf2.x(d2, ((Vector3f)c2).x, ((Vector3f)c2).y, ((Vector3f)c2).z, ((Vector3f)r10).x, ((Vector3f)r10).y, ((Vector3f)r10).z, (double)f2 * preview422d.horns().size(), preview422d.horns().heat());
+                preview2 = preview422d;
+                d4 = preview422d.radius();
                 r11 = new Matrix4f((Matrix4fc)matrix4f2);
                 continue;
             }
-            if (preview42.accessory() != null) {
-                object = z.z(preview42.accessory());
+            if (preview422d.accessory() != null) {
+                object = z.z(preview422d.accessory());
                 boolean bl2 = !object.isEmpty() && BitcoinRenderer.tryPrepare((String)"Menu");
-                z.c((GeometrySink)menuPicture, matrix4f2, preview42.accessory(), preview42.radius(), (double)(preview42.top() >>> 24) / 255.0, bl2, 1.0, d2);
+                z.c((GeometrySink)menuPicture, matrix4f2, preview422d.accessory(), preview422d.radius(), (double)(preview422d.top() >>> 24) / 255.0, bl2, 1.0, d2);
                 if (!bl2) continue;
                 Iterator iterator = object.iterator();
                 while (iterator.hasNext()) {
                     c2 = (z.c)iterator.next();
-                    menuPicture.coin(c2.N(), z.B(matrix4f2, c2, preview42.radius(), new Matrix4f()));
+                    menuPicture.coin(c2.N(), z.B(matrix4f2, c2, preview422d.radius(), new Matrix4f()));
                 }
                 continue;
             }
-            if (preview42.kippah()) {
-                gh.N((GeometrySink)menuPicture, matrix4f2, preview42.radius(), preview42.height(), preview42.offset(), preview42.top(), preview42.rim(), preview42.outline(), 1.0);
+            if (preview422d.kippah()) {
+                gh.N((GeometrySink)menuPicture, matrix4f2, preview422d.radius(), preview422d.height(), preview422d.offset(), preview422d.top(), preview422d.rim(), preview422d.outline(), 1.0);
                 continue;
             }
-            gi.J((GeometrySink)menuPicture, matrix4f2, preview42.radius(), preview42.height(), preview42.offset(), preview42.top(), preview42.rim(), preview42.outline());
+            gi.J((GeometrySink)menuPicture, matrix4f2, preview422d.radius(), preview422d.height(), preview422d.offset(), preview422d.top(), preview422d.rim(), preview422d.outline());
         }
         wq.r r12 = wq.y();
-        preview42 = preview2 == null ? null : preview2.horns();
-        boolean bl2 = bl = preview42 != null && r12 != null && wq.k(preview42.style(), preview42.horn(), preview42.fire(), preview42.core());
+        preview422d = preview2 == null ? null : preview2.horns();
+        boolean bl2 = bl = preview422d != null && r12 != null && wq.k(preview422d.style(), preview422d.horn(), preview422d.fire(), preview422d.core());
         if (bl) {
             r10 = r11;
             double d5 = d4;
-            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(wq.Q(preview42.style()), (arg_0, arg_1) -> bp.p((Matrix4f)r10, r12, d5, arg_0, arg_1)));
+            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(wq.Q(preview422d.style()), (arg_0, arg_1) -> bp.p((Matrix4f)r10, r12, d5, arg_0, arg_1)));
         }
         r10 = wb.V();
         if (preview3 != null && r10 != null) {
@@ -523,7 +523,7 @@ implements Headwear {
         }
         if (bl) {
             for (boolean bl3 : new boolean[]{false, true}) {
-                menuPicture.submit(MenuPicture.Stage.LAST, new MenuPicture.Native(wf.x(bl3), (arg_0, arg_1) -> bp.T(wf2, (ChinaHat.HornLook)preview42, bl3, arg_0, arg_1)));
+                menuPicture.submit(MenuPicture.Stage.LAST, new MenuPicture.Native(wf.x(bl3), (arg_0, arg_1) -> bp.T(wf2, (ChinaHat.HornLook)preview422d, bl3, arg_0, arg_1)));
             }
         }
     }

@@ -240,13 +240,13 @@ public final class GameplayConfigMigration {
         Object object4 = jsonObject3.get("Realism");
         boolean bl = object4 instanceof JsonPrimitive && (object3 = (JsonPrimitive)object4).isBoolean() && object3.getAsBoolean();
         object3 = null;
-        for (String string2 : List.of("Pet", "Realistic Pet")) {
-            object2 = jsonObject3.get(string2);
+        for (String string22d : List.of("Pet", "Realistic Pet")) {
+            object2 = jsonObject3.get(string22d);
             if (!(object2 instanceof JsonPrimitive) || !(object = (JsonPrimitive)object2).isString() || !m.contains(object.getAsString())) continue;
-            if (string2.equals(bl ? "Realistic Pet" : "Pet")) {
+            if (string22d.equals(bl ? "Realistic Pet" : "Pet")) {
                 object3 = object.getAsString();
             }
-            GameplayConfigMigration.F(jsonObject2, string2, jsonObject3.remove(string2));
+            GameplayConfigMigration.F(jsonObject2, string22d, jsonObject3.remove(string22d));
         }
         if (object3 == null || jsonObject.has("Crypto Pets")) {
             return;
@@ -254,18 +254,18 @@ public final class GameplayConfigMigration {
         object4 = new JsonObject();
         object4.addProperty("enabled", Boolean.valueOf(GameplayConfigMigration.W(jsonObject2)));
         object4.addProperty("keybind", (Number)-1);
-        string2 = new JsonObject();
+        string22d = new JsonObject();
         object = m.iterator();
         while (object.hasNext()) {
             object2 = (String)object.next();
-            string2.addProperty((String)object2, Boolean.valueOf(((String)object2).equals(object3)));
+            string22d.addProperty((String)object2, Boolean.valueOf(((String)object2).equals(object3)));
         }
-        string2.addProperty("Count", (Number)1);
+        string22d.addProperty("Count", (Number)1);
         object2 = jsonObject3.get(bl ? "Realistic Size" : "Size");
         if (object2 instanceof JsonPrimitive && (object = (JsonPrimitive)object2).isNumber() && Double.isFinite(object.getAsDouble())) {
-            string2.addProperty("Size", (Number)Math.clamp(object.getAsDouble(), 0.5, 2.5));
+            string22d.addProperty("Size", (Number)Math.clamp(object.getAsDouble(), 0.5, 2.5));
         }
-        object4.add("settings", (JsonElement)string2);
+        object4.add("settings", (JsonElement)string22d);
         jsonObject.add("Crypto Pets", (JsonElement)object4);
         if (GameplayConfigMigration.W(jsonObject2)) {
             GameplayConfigMigration.F(jsonObject2, "Coin enabled", jsonObject2.get("enabled"));

@@ -302,18 +302,18 @@ public final class TerrainMaterials {
             if (bl) {
                 builder.withShaderDefine("BLACKLIST_WATER");
             }
-            RenderPipeline renderPipeline2 = builder.build();
-            ShaderManager.check(renderPipeline2);
-            return renderPipeline2;
+            RenderPipeline renderPipeline22d = builder.build();
+            ShaderManager.check(renderPipeline22d);
+            return renderPipeline22d;
         });
     }
 
     private static RenderPipeline b(RenderPipeline renderPipeline2) {
         return X.computeIfAbsent(renderPipeline2, renderPipeline -> {
             RenderPipeline.Builder builder = ShaderManager.copy(renderPipeline).withLocation(TerrainMaterials.V("pipeline/blacklist_material/decode/" + renderPipeline.getLocation().getPath())).withVertexShader(TerrainMaterials.V("blacklist_material/terrain_decode"));
-            RenderPipeline renderPipeline2 = builder.build();
-            ShaderManager.check(renderPipeline2);
-            return renderPipeline2;
+            RenderPipeline renderPipeline22d = builder.build();
+            ShaderManager.check(renderPipeline22d);
+            return renderPipeline22d;
         });
     }
 

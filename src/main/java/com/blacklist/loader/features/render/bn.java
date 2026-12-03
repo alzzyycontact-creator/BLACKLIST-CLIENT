@@ -61,13 +61,13 @@ implements SnowWeather {
             if (!clientWorld.isChunkLoaded(n2 >> 4, n3 >> 4)) {
                 return rw.l.A;
             }
-            int n4 = clientWorld.getTopY(Heightmap.Type.MOTION_BLOCKING, n2, n3) - 1;
-            BlockPos blockPos = new BlockPos(n2, n4, n3);
+            int n42d = clientWorld.getTopY(Heightmap.Type.MOTION_BLOCKING, n2, n3) - 1;
+            BlockPos blockPos = new BlockPos(n2, n42d, n3);
             BlockState blockState = clientWorld.getBlockState(blockPos);
             VoxelShape voxelShape = blockState.getCollisionShape(clientWorld, blockPos);
-            double d2 = (double)n4 + (voxelShape.isEmpty() || !blockState.getFluidState().isEmpty() ? 1.0 : voxelShape.getMax(Direction.Axis.Y));
+            double d22d = (double)n42d + (voxelShape.isEmpty() || !blockState.getFluidState().isEmpty() ? 1.0 : voxelShape.getMax(Direction.Axis.Y));
             int n5 = clientWorld.getLightLevel(blockPos.up());
-            return new rw.l(d2, (double)n5 / 15.0);
+            return new rw.l(d22d, (double)n5 / 15.0);
         });
     }
 

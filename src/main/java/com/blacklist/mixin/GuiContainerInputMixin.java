@@ -55,13 +55,13 @@ public abstract class GuiContainerInputMixin {
         }
         GuiWarp.Projection projection = GuiWarp.input(screen);
         if (projection != null) {
-            double[] object = projection.inverse(d, d2);
-            d = object[0];
-            d2 = object[1];
+            double[] object2d = projection.inverse(d, d2);
+            d = object2d[0];
+            d2 = object2d[1];
         }
-        object = MenuPopupState.drawn(screen);
-        d = ((MenuMotion.Pose)object).localX(d, (double)screen.width / 2.0);
-        d2 = ((MenuMotion.Pose)object).localY(d2, (double)screen.height / 2.0);
+        object2d = MenuPopupState.drawn(screen);
+        d = ((MenuMotion.Pose)object2d).localX(d, (double)screen.width / 2.0);
+        d2 = ((MenuMotion.Pose)object2d).localY(d2, (double)screen.height / 2.0);
         GuiAnimation guiAnimation = GuiAnimation.getInstance();
         if (guiAnimation == null) {
             return new double[]{d, d2};

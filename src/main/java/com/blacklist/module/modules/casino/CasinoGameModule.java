@@ -215,8 +215,8 @@ extends Module {
             if (n == 0) {
                 return string;
             }
-            String string2 = CasinoGameModule.selectedLabel(string, "");
-            return n == 1 ? string2 : n + " " + string2.replace("table selected", "tables selected");
+            String string22d = CasinoGameModule.selectedLabel(string, "");
+            return n == 1 ? string22d : n + " " + string22d.replace("table selected", "tables selected");
         });
     }
 
@@ -233,8 +233,8 @@ extends Module {
 
     protected final void itemSetup(String string, String string2, Predicate<ItemStack> predicate, String string3, Function<ItemStack, String> function, Supplier<String> supplier) {
         this.setup(string, () -> CasinoPicker.pickSlot("Click the " + string2 + " in your inventory (Esc cancels)", predicate, string3, function), () -> {
-            String string2 = (String)supplier.get();
-            return string2 == null ? string : CasinoGameModule.selectedLabel(string, string2);
+            String string22d = (String)supplier.get();
+            return string22d == null ? string : CasinoGameModule.selectedLabel(string, string22d);
         });
     }
 

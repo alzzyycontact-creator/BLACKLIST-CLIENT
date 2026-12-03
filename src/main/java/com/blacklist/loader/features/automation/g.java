@@ -218,12 +218,12 @@ public final class g {
         }
         if (clientPlayerEntity.getPitch() >= 70.0f && clientPlayerEntity.age - this.Z >= 4) {
             InteractionController.requestUse((Module)this.a, () -> {
-                int n3 = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
-                if (n3 < 0) {
+                int n32d = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
+                if (n32d < 0) {
                     return;
                 }
                 PlayerInventory playerInventory = clientPlayerEntity.getInventory();
-                playerInventory.setSelectedSlot(n3);
+                playerInventory.setSelectedSlot(n32d);
                 try {
                     if (minecraftClient.interactionManager.interactItem(clientPlayerEntity, Hand.MAIN_HAND).isAccepted()) {
                         Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
@@ -257,11 +257,11 @@ public final class g {
         }
         if (clientPlayerEntity.getPitch() >= 70.0f && clientPlayerEntity.age - this.Z >= 4 && !clientPlayerEntity.isUsingItem()) {
             InteractionController.requestUse((Module)this.a, () -> {
-                int n2 = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
-                if (n2 < 0) {
+                int n22d = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
+                if (n22d < 0) {
                     return;
                 }
-                clientPlayerEntity.getInventory().setSelectedSlot(n2);
+                clientPlayerEntity.getInventory().setSelectedSlot(n22d);
                 if (minecraftClient.interactionManager.interactItem(clientPlayerEntity, Hand.MAIN_HAND).isAccepted()) {
                     Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
                     runnable.run();

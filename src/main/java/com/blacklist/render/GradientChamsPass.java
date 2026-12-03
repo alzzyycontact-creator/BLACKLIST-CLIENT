@@ -159,14 +159,14 @@ implements AutoCloseable {
             return;
         }
         this.I((renderBatch, material) -> {
-            boolean bl = material != ModelVisualRenderer.Material.CHAMS_SURFACE;
+            boolean bl2d = material != ModelVisualRenderer.Material.CHAMS_SURFACE;
             for (Model model : list) {
-                if (bl) {
+                if (bl2d) {
                     ModelVisualRenderer.surfaceParameters(frame.entityColor() ? GradientChamsPass.d(model.color) : frame.color2(), d, f);
                 }
                 ModelVisualRenderer.draw(model.state, matrixStack, renderBatch, material, model.color, 1.0, false, false);
             }
-        }, frame, bl, material2, "entity mask/composite");
+        }, frame, bl2d, material2, "entity mask/composite");
     }
 
     public void surfaces(MaskGeometry maskGeometry, GradientChamsSettings.Frame frame, boolean bl, ModelVisualRenderer.Material material) {

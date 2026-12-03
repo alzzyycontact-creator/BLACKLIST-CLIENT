@@ -178,9 +178,9 @@ extends Module {
                 if (!((Boolean)this.v.getValue()).booleanValue() || InteractionController.cooldownReady()) {
                     Entity entity2 = entityHitResult.getEntity();
                     InteractionController.requestTracked(this, entity2, AutoClicker.mc.player.getEntityInteractionRange(), (Boolean)this.v.getValue(), () -> {
-                        EntityHitResult entityHitResult;
-                        HitResult hitResult;
-                        return this.A(false) && (hitResult = this.T()) instanceof EntityHitResult && (entityHitResult = (EntityHitResult)hitResult).getEntity() == entity2;
+                        EntityHitResult entityHitResult2d;
+                        HitResult hitResult2d;
+                        return this.A(false) && (hitResult2d = this.T()) instanceof EntityHitResult && (entityHitResult2d = (EntityHitResult)hitResult2d).getEntity() == entity2;
                     }, 1, () -> this.E(false), string -> {
                         this.s = "Waiting: " + string;
                     });
@@ -188,7 +188,7 @@ extends Module {
                 } else {
                     this.s = "Waiting for attack cooldown";
                 }
-            } else if (hitResult.getType() == HitResult.Type.MISS && !((Boolean)this.G.getValue()).booleanValue()) {
+            } else if (hitResult2d.getType() == HitResult.Type.MISS && !((Boolean)this.G.getValue()).booleanValue()) {
                 InteractionController.requestUse(this, () -> this.U(() -> {
                     mc.doAttack();
                     this.E(false);
@@ -214,9 +214,9 @@ extends Module {
             return;
         }
         this.U(() -> {
-            boolean bl = this.A(false) && (Boolean)this.B.getValue() != false && (Boolean)this.G.getValue() == false && AutoClicker.mc.crosshairTarget.getType() == HitResult.Type.BLOCK;
-            consumer.accept(bl);
-            if (bl) {
+            boolean bl2d = this.A(false) && (Boolean)this.B.getValue() != false && (Boolean)this.G.getValue() == false && AutoClicker.mc.crosshairTarget.getType() == HitResult.Type.BLOCK;
+            consumer.accept(bl2d);
+            if (bl2d) {
                 this.s = "Mining";
             }
         });

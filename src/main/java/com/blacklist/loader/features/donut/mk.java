@@ -590,9 +590,9 @@ public final class mk {
         ItemStack itemStack = slot.getStack();
         int n3 = mk.F(itemStack);
         if (n3 < 0) {
-            for (Map.Entry entry2 : map.entrySet()) {
-                if ((Integer)entry2.getValue() != slot.id || i.l(string, (Integer)entry2.getKey()) <= 0) continue;
-                n3 = (Integer)entry2.getKey();
+            for (Map.Entry entry22d : map.entrySet()) {
+                if ((Integer)entry22d.getValue() != slot.id || i.l(string, (Integer)entry22d.getKey()) <= 0) continue;
+                n3 = (Integer)entry22d.getKey();
                 break;
             }
         }
@@ -600,12 +600,12 @@ public final class mk {
         if (n2 == 0) {
             return null;
         }
-        Map.Entry entry3 = entry2 = itemStack.isEmpty() ? r.get(n3) : itemStack;
-        if (entry2 == null) {
+        Map.Entry entry3 = entry22d = itemStack.isEmpty() ? r.get(n3) : itemStack;
+        if (entry22d == null) {
             return null;
         }
         int n5 = Math.max(0, itemStack.getCount() + n2);
-        return n5 == 0 ? ItemStack.EMPTY : ((ItemStack)((Object)entry2)).copyWithCount(n5);
+        return n5 == 0 ? ItemStack.EMPTY : ((ItemStack)((Object)entry22d)).copyWithCount(n5);
     }
 
     public static void G(int n2, int n3) {

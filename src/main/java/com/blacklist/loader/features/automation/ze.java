@@ -260,9 +260,9 @@ implements BuildRun {
     private StringSetting jU;
     private StringSetting rC;
     private ModeSetting rf;
-    private ModeSetting q;
+    private ModeSetting qV;
     private BooleanSetting r6;
-    private BooleanSetting w;
+    private BooleanSetting wV;
     private BooleanSetting Uw;
     private BooleanSetting jH;
     private NumberSetting XQ;
@@ -304,7 +304,7 @@ implements BuildRun {
     private volatile m js;
     private volatile boolean UA;
     private int XF;
-    private String a = "";
+    private String aV = "";
     private Schematic U9;
     private String UG;
     private p Un;
@@ -364,7 +364,7 @@ implements BuildRun {
     private int H;
     private final Map<Integer, Integer> U5 = new HashMap<Integer, Integer>();
     private final Set<Integer> r4 = new HashSet<Integer>();
-    private int s;
+    private int sV;
     private long XV = Long.MIN_VALUE;
     private long X = Long.MIN_VALUE;
     private boolean Um;
@@ -453,7 +453,7 @@ implements BuildRun {
     private boolean rx;
     private boolean zJ;
     private boolean r;
-    private long l;
+    private long lV;
     private long rz;
     private l UM;
     private final List<f> d = new ArrayList<f>();
@@ -512,7 +512,7 @@ implements BuildRun {
     private boolean Uz;
     private boolean r3;
     private int U2 = Integer.MIN_VALUE;
-    private AutoBuilder t;
+    private AutoBuilder tV;
     private MinecraftClient rB = MinecraftClient.getInstance();
     private String U3 = "";
     private String X1;
@@ -617,54 +617,54 @@ implements BuildRun {
     }
 
     private boolean S1() {
-        return this.t.ready();
+        return this.tV.ready();
     }
 
     private String Sd() {
-        return this.t.waitReason();
+        return this.tV.waitReason();
     }
 
     private void L(String string) {
-        this.t.status(string);
+        this.tV.status(string);
     }
 
     private String Sq() {
-        return this.t.getStatus();
+        return this.tV.getStatus();
     }
 
     private String SU() {
-        return this.t.getName();
+        return this.tV.getName();
     }
 
     private boolean SV() {
-        return this.t.isRuntimeActive();
+        return this.tV.isRuntimeActive();
     }
 
     private boolean Q() {
-        return this.t.isEnabled();
+        return this.tV.isEnabled();
     }
 
     private void ST() {
-        this.t.disable();
+        this.tV.disable();
     }
 
     private boolean Sw() {
-        return this.t.allowsScreenInteractions();
+        return this.tV.allowsScreenInteractions();
     }
 
     private void p() {
-        this.t.enable();
+        this.tV.enable();
     }
 
     public void attach(AutoBuilder autoBuilder, BuildRun.Settings settings) {
-        this.t = autoBuilder;
+        this.tV = autoBuilder;
         this.rB = MinecraftClient.getInstance();
         this.jU = settings.schematicName();
         this.rC = settings.origin();
         this.rf = settings.rotation();
-        this.q = settings.mirror();
+        this.qV = settings.mirror();
         this.r6 = settings.autoMove();
-        this.w = settings.sprint();
+        this.wV = settings.sprint();
         this.Uw = settings.safeSneak();
         this.jH = settings.refillHotbar();
         this.XQ = settings.reach();
@@ -705,15 +705,15 @@ implements BuildRun {
     }
 
     public void close() {
-        if (this.t == null) {
+        if (this.tV == null) {
             return;
         }
         if (this.rV) {
             BlacklistLog.info((String)this.SU(), (String)"Builder closed after {} blocks; placing, walking, mining, eating and buying released", (Object[])new Object[]{this.UQ});
         }
-        PlacementControl.cancel((Module)this.t);
-        NativeMining.release((Module)this.t);
-        InteractionController.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
+        NativeMining.release((Module)this.tV);
+        InteractionController.cancel((Module)this.tV);
         this.zL.reset();
         this.SA();
     }
@@ -762,7 +762,7 @@ implements BuildRun {
 
     private String G() {
         String string = ((String)this.rf.getValue()).equals("0") ? "" : ", turned " + (String)this.rf.getValue();
-        return ((String)this.q.getValue()).equals("None") ? string : string + ", mirrored " + (String)this.q.getValue();
+        return ((String)this.qV.getValue()).equals("None") ? string : string + ", mirrored " + (String)this.qV.getValue();
     }
 
     public String detail() {
@@ -792,7 +792,7 @@ implements BuildRun {
 
     public List<BotPanel.Group> settingGroups() {
         BooleanSupplier booleanSupplier = () -> this.SS() != null;
-        return List.of(new BotPanel.Group("Schematic", List.of(this.zH)).with(new BotPanel.Setup(this::s, List.of(List.of(this.t.action("Reload", "Reload it").availableWhen(() -> !((String)this.jU.getValue()).isBlank()), this.t.action("Unload", "Unload schematic"), this.t.action("Open folder", "Open the schematics folder"))), () -> ((AutoBuilder)this.t).preview(), true)), new BotPanel.Group("Placement", List.of(this.rf, this.q)).with(new BotPanel.Setup(this::z, List.of(List.of(this.t.action("At my feet", "Origin at my feet"), this.t.action("Block I look at", "Origin on the block I look at")), List.of(this.t.action("West", "West (-X)").availableWhen(booleanSupplier), this.t.action("East", "East (+X)").availableWhen(booleanSupplier), this.t.action("North", "North (-Z)").availableWhen(booleanSupplier), this.t.action("South", "South (+Z)").availableWhen(booleanSupplier)), List.of(this.t.action("Up", "Up").availableWhen(booleanSupplier), this.t.action("Down", "Down").availableWhen(booleanSupplier))))), new BotPanel.Group("Blocks", List.of(this.jH, this.V)).with(new BotPanel.Setup(this::So, List.of(List.of(this.t.action("List in chat", "List the materials"))))), new BotPanel.Group("Material chests", List.of(this.Ue, this.Up, this.UF)).with(new BotPanel.Setup(this::Sp, List.of(List.of(this.t.action("Select chest", "Mark the container I look at"), this.t.action("Clear chests", "Clear the restock marks")), List.of(this.t.action("Stock materials", "Stock the materials"))))), new BotPanel.Group("Buying on DonutSMP", List.of(this.zZ, this.P, this.UL, this.jM)).with(new BotPanel.Setup(() -> "Buys blocks that you and the selected chests do not have. Spends your in-game money.", List.of())), new BotPanel.Group("While building", List.of(this.j_, this.rZ, this.r6, this.w, this.Uw, this.e, this.rt, this.r1, this.N)).with(new BotPanel.Setup(this::SH, List.of(List.of(this.t.action("Use held block", "Use held block for pillars").availableWhen(() -> ((BooleanSetting)this.rt).getValue()))))), new BotPanel.Group("Safety", List.of(this.ja, this.y, this.UH)), new BotPanel.Group("Display", List.of(this.j8, this.D, this.jo, this.Uo, this.jX, this.j1)), BotPanel.Group.advanced((String)"Advanced", List.of(this.jU, this.rC, this.XQ, this.ra, this.Xn, this.jS, this.G, this.z0, this.Xr, this.jd, this.j9)).with(new BotPanel.Setup(() -> "", List.of(List.of(this.t.action("Record build", "Start recording"), this.t.action("Save recording", "Stop and save the recording"), this.t.action("Delete recording", "Delete the recording"), this.t.action("Mine it out", "Mine it out instead"))))));
+        return List.of(new BotPanel.Group("Schematic", List.of(this.zH)).with(new BotPanel.Setup(this::s, List.of(List.of(this.tV.action("Reload", "Reload it").availableWhen(() -> !((String)this.jU.getValue()).isBlank()), this.tV.action("Unload", "Unload schematic"), this.tV.action("Open folder", "Open the schematics folder"))), () -> ((AutoBuilder)this.tV).preview(), true)), new BotPanel.Group("Placement", List.of(this.rf, this.qV)).with(new BotPanel.Setup(this::z, List.of(List.of(this.tV.action("At my feet", "Origin at my feet"), this.tV.action("Block I look at", "Origin on the block I look at")), List.of(this.tV.action("West", "West (-X)").availableWhen(booleanSupplier), this.tV.action("East", "East (+X)").availableWhen(booleanSupplier), this.tV.action("North", "North (-Z)").availableWhen(booleanSupplier), this.tV.action("South", "South (+Z)").availableWhen(booleanSupplier)), List.of(this.tV.action("Up", "Up").availableWhen(booleanSupplier), this.tV.action("Down", "Down").availableWhen(booleanSupplier))))), new BotPanel.Group("Blocks", List.of(this.jH, this.V)).with(new BotPanel.Setup(this::So, List.of(List.of(this.tV.action("List in chat", "List the materials"))))), new BotPanel.Group("Material chests", List.of(this.Ue, this.Up, this.UF)).with(new BotPanel.Setup(this::Sp, List.of(List.of(this.tV.action("Select chest", "Mark the container I look at"), this.tV.action("Clear chests", "Clear the restock marks")), List.of(this.tV.action("Stock materials", "Stock the materials"))))), new BotPanel.Group("Buying on DonutSMP", List.of(this.zZ, this.P, this.UL, this.jM)).with(new BotPanel.Setup(() -> "Buys blocks that you and the selected chests do not have. Spends your in-game money.", List.of())), new BotPanel.Group("While building", List.of(this.j_, this.rZ, this.r6, this.wV, this.Uw, this.e, this.rt, this.r1, this.N)).with(new BotPanel.Setup(this::SH, List.of(List.of(this.tV.action("Use held block", "Use held block for pillars").availableWhen(() -> ((BooleanSetting)this.rt).getValue()))))), new BotPanel.Group("Safety", List.of(this.ja, this.y, this.UH)), new BotPanel.Group("Display", List.of(this.j8, this.D, this.jo, this.Uo, this.jX, this.j1)), BotPanel.Group.advanced((String)"Advanced", List.of(this.jU, this.rC, this.XQ, this.ra, this.Xn, this.jS, this.G, this.z0, this.Xr, this.jd, this.j9)).with(new BotPanel.Setup(() -> "", List.of(List.of(this.tV.action("Record build", "Start recording"), this.tV.action("Save recording", "Stop and save the recording"), this.tV.action("Delete recording", "Delete the recording"), this.tV.action("Mine it out", "Mine it out instead"))))));
     }
 
     private String s() {
@@ -869,7 +869,7 @@ implements BuildRun {
         if (p2 == null || !p2.F) {
             return new BotPanel.Status("Checking the world.", false);
         }
-        String string2 = BotPanel.running((Module)this.t);
+        String string2 = BotPanel.running((Module)this.tV);
         if (string2 != null) {
             return new BotPanel.Status(string2 + " is running. One bot runs at a time.", true);
         }
@@ -1169,7 +1169,7 @@ implements BuildRun {
         this.UG = null;
         this.Un = null;
         this.zg = true;
-        this.a = string;
+        this.aV = string;
         if (string.isEmpty()) {
             this.UA = false;
             return;
@@ -1209,7 +1209,7 @@ implements BuildRun {
         if (m10 != null) {
             this.js = null;
             this.UA = false;
-            if (m10.L().equals(this.a)) {
+            if (m10.L().equals(this.aV)) {
                 this.U9 = m10.schematic();
                 this.UG = m10.D();
                 this.zg = true;
@@ -1267,7 +1267,7 @@ implements BuildRun {
         catch (NumberFormatException numberFormatException) {
             n2 = 0;
         }
-        Schematic.Mirror mirror = switch ((String)this.q.getValue()) {
+        Schematic.Mirror mirror = switch ((String)this.qV.getValue()) {
             case "X" -> Schematic.Mirror.X;
             case "Z" -> Schematic.Mirror.Z;
             default -> Schematic.Mirror.NONE;
@@ -1358,7 +1358,7 @@ implements BuildRun {
         this.UW = false;
         boolean bl = System.currentTimeMillis() - this.rz < 2000L;
         this.rz = 0L;
-        String string = BotPanel.running((Module)this.t);
+        String string = BotPanel.running((Module)this.tV);
         if (string != null) {
             this.l("turn off " + string + " first; one bot runs at a time");
             return;
@@ -1462,8 +1462,8 @@ implements BuildRun {
             BlacklistLog.info((String)this.SU(), (String)"Interrupted after {} blocks: {}", (Object[])new Object[]{this.UQ, this.za});
         }
         runnable.run();
-        PlacementControl.cancel((Module)this.t);
-        NativeMining.release((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
+        NativeMining.release((Module)this.tV);
         if (!this.Uc.isEmpty()) {
             BlockPos blockPos = this.Uc.getFirst();
             this.N("left " + this.Uc.size() + " temporary " + (this.Uc.size() == 1 ? "block" : "blocks") + " in the pillar at " + blockPos.toShortString() + ".");
@@ -1582,7 +1582,7 @@ implements BuildRun {
         this.rF = null;
         this.X9.clear();
         this.rg.clear();
-        this.s = 0;
+        this.sV = 0;
         this.zX = 0;
         this.Ud = 0;
         this.Uy = 0;
@@ -1857,7 +1857,7 @@ implements BuildRun {
     }
 
     private void Sn() {
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         this.XA = null;
         this.Xt = null;
     }
@@ -2464,7 +2464,7 @@ implements BuildRun {
         BlockState blockState = p2.g(j2.e());
         BlockPos blockPos = new BlockPos(j2.b(), j2.k(), j2.i());
         if (this.XT.getOrDefault(j2.e(), com.blacklist.loader.features.automation.ze.i.x) != com.blacklist.loader.features.automation.ze.i.x) {
-            return com.blacklist.loader.features.automation.q.o((Module)this.t, blockPos, this.rB.player.getEyePos(), this.g(), blockState);
+            return com.blacklist.loader.features.automation.q.o((Module)this.tV, blockPos, this.rB.player.getEyePos(), this.g(), blockState);
         }
         ItemStack itemStack = this.N(com.blacklist.loader.features.automation.q.d(blockState));
         if (itemStack.isEmpty()) {
@@ -2477,7 +2477,7 @@ implements BuildRun {
         if (blockPos2 != null && this.rB.player.getBoundingBox().intersects(new Box(blockPos2))) {
             return null;
         }
-        return com.blacklist.loader.features.automation.q.H((Module)this.t, this.rB.player, itemStack, blockPos, blockState, this.rB.player.getEyePos(), this.g(), true);
+        return com.blacklist.loader.features.automation.q.H((Module)this.tV, this.rB.player, itemStack, blockPos, blockState, this.rB.player.getEyePos(), this.g(), true);
     }
 
     private boolean q(p p2, b.j j2, int n2, int n3, int n4) {
@@ -2485,7 +2485,7 @@ implements BuildRun {
         BlockPos blockPos = new BlockPos(j2.b(), j2.k(), j2.i());
         double d2 = this.g() - 0.3;
         if (this.XT.getOrDefault(j2.e(), com.blacklist.loader.features.automation.ze.i.x) != com.blacklist.loader.features.automation.ze.i.x) {
-            return com.blacklist.loader.features.automation.q.o((Module)this.t, blockPos, new Vec3d((double)n2 + 0.5, (double)n3 + 1.62, (double)n4 + 0.5), d2, blockState) != null;
+            return com.blacklist.loader.features.automation.q.o((Module)this.tV, blockPos, new Vec3d((double)n2 + 0.5, (double)n3 + 1.62, (double)n4 + 0.5), d2, blockState) != null;
         }
         ItemStack itemStack = this.N(com.blacklist.loader.features.automation.q.d(blockState));
         if (itemStack.isEmpty()) {
@@ -2496,7 +2496,7 @@ implements BuildRun {
             return false;
         }
         for (double d3 : new double[]{1.62, this.rB.player.getEyeHeight(EntityPose.CROUCHING)}) {
-            if (com.blacklist.loader.features.automation.q.w((Module)this.t, this.rB.player, itemStack, blockPos, blockState, new Vec3d((double)n2 + 0.5, (double)n3 + d3, (double)n4 + 0.5), d2, true, true) == null) {
+            if (com.blacklist.loader.features.automation.q.w((Module)this.tV, this.rB.player, itemStack, blockPos, blockState, new Vec3d((double)n2 + 0.5, (double)n3 + d3, (double)n4 + 0.5), d2, true, true) == null) {
                 return false;
             }
             if (!((Boolean)this.Uw.getValue()).booleanValue()) break;
@@ -2565,8 +2565,8 @@ implements BuildRun {
             this.L("Trying the blocks given up on again");
             return;
         }
-        if (this.v.values().stream().anyMatch(n2 -> n2 >= 2) && this.UQ > this.s) {
-            this.s = this.UQ;
+        if (this.v.values().stream().anyMatch(n2 -> n2 >= 2) && this.UQ > this.sV) {
+            this.sV = this.UQ;
             this.v.clear();
             this.zX = this.UQ;
             this.XV = Long.MIN_VALUE;
@@ -2616,7 +2616,7 @@ implements BuildRun {
             return;
         }
         if (this.rB.player.age - this.UY > 40) {
-            BlacklistLog.debug((String)this.SU(), (String)"Placing {} took too long: {}", (Object[])new Object[]{blockPos.toShortString(), PlacementControl.rejection((Module)this.t)});
+            BlacklistLog.debug((String)this.SU(), (String)"Placing {} took too long: {}", (Object[])new Object[]{blockPos.toShortString(), PlacementControl.rejection((Module)this.tV)});
             this.Sn();
             this.T(j2.e(), "could not place it");
             return;
@@ -2643,8 +2643,8 @@ implements BuildRun {
         BlockPos blockPos2 = blockHitResult.getBlockPos();
         this.s(blockPos2);
         double d2 = this.g();
-        boolean bl2 = PlacementControl.requestPlaceAt((Module)this.t, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)blockItem, (double)d2, (boolean)true, () -> PlacementControl.placeableInto((BlockPos)blockPos, (Item)blockItem) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos2, (double)d2) && com.blacklist.loader.features.automation.q.l(this.rB.player, blockHitResult) && com.blacklist.loader.features.automation.q.i(this.rB.player, blockPos2) && this.y(blockPos, blockPos2, blockHitResult.getSide(), blockState), bl -> this.K(p2, j2, (boolean)bl));
-        this.L(bl2 ? "Placing " + blockState.getBlock().getName().getString() + " at " + blockPos.toShortString() : "Cannot place at " + blockPos.toShortString() + ": " + PlacementControl.rejection((Module)this.t));
+        boolean bl2 = PlacementControl.requestPlaceAt((Module)this.tV, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)blockItem, (double)d2, (boolean)true, () -> PlacementControl.placeableInto((BlockPos)blockPos, (Item)blockItem) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos2, (double)d2) && com.blacklist.loader.features.automation.q.l(this.rB.player, blockHitResult) && com.blacklist.loader.features.automation.q.i(this.rB.player, blockPos2) && this.y(blockPos, blockPos2, blockHitResult.getSide(), blockState), bl -> this.K(p2, j2, (boolean)bl));
+        this.L(bl2 ? "Placing " + blockState.getBlock().getName().getString() + " at " + blockPos.toShortString() : "Cannot place at " + blockPos.toShortString() + ": " + PlacementControl.rejection((Module)this.tV));
     }
 
     private void s(BlockPos blockPos) {
@@ -2666,7 +2666,7 @@ implements BuildRun {
         }
         Vec3d vec3d = this.rB.player.getRotationVector();
         Vec3d vec3d2 = this.rB.player.getEyePos();
-        BlockHitResult blockHitResult = PlacementControl.supportHitFrom((Module)this.t, (Vec3d)vec3d2, (BlockPos)blockPos2, (Vec3d)vec3d, (double)this.g());
+        BlockHitResult blockHitResult = PlacementControl.supportHitFrom((Module)this.tV, (Vec3d)vec3d2, (BlockPos)blockPos2, (Vec3d)vec3d, (double)this.g());
         if (blockHitResult == null || blockHitResult.getSide() != direction2) {
             return false;
         }
@@ -2718,7 +2718,7 @@ implements BuildRun {
             return;
         }
         if (this.rB.player.age - this.UY > 40) {
-            BlacklistLog.debug((String)this.SU(), (String)"Clicking {} took too long: {}", (Object[])new Object[]{blockPos.toShortString(), PlacementControl.rejection((Module)this.t)});
+            BlacklistLog.debug((String)this.SU(), (String)"Clicking {} took too long: {}", (Object[])new Object[]{blockPos.toShortString(), PlacementControl.rejection((Module)this.tV)});
             this.Sn();
             this.T(j2.e(), this.f == com.blacklist.loader.features.automation.ze.i.E ? "could not adjust it" : "could not open the crafter");
             return;
@@ -2739,9 +2739,9 @@ implements BuildRun {
         ItemStack itemStack = this.rB.player.getMainHandStack();
         Item item2 = itemStack.isEmpty() ? Items.AIR : itemStack.getItem();
         double d2 = this.g();
-        boolean bl4 = PlacementControl.requestUse((Module)this.t, (BlockPos)blockPos, (Item)item2, (double)d2, (boolean)true, (boolean)false, () -> !this.Su(), () -> !this.rB.player.isSneaking() && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4 && PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos, (double)d2) && com.blacklist.loader.features.automation.q.e(blockState, this.rB.player.getYaw()) && com.blacklist.loader.features.automation.q.e(blockState, ((CombatLocalPlayerAccessor)this.rB.player).blacklistYRotLast()), bl -> this.f(j2, (boolean)bl));
+        boolean bl4 = PlacementControl.requestUse((Module)this.tV, (BlockPos)blockPos, (Item)item2, (double)d2, (boolean)true, (boolean)false, () -> !this.Su(), () -> !this.rB.player.isSneaking() && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4 && PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos, (double)d2) && com.blacklist.loader.features.automation.q.e(blockState, this.rB.player.getYaw()) && com.blacklist.loader.features.automation.q.e(blockState, ((CombatLocalPlayerAccessor)this.rB.player).blacklistYRotLast()), bl -> this.f(j2, (boolean)bl));
         String string = this.f == com.blacklist.loader.features.automation.ze.i.R ? "Opening the crafter at " : "Adjusting " + blockState.getBlock().getName().getString() + " at ";
-        this.L(bl4 ? string + blockPos.toShortString() : "Cannot click " + blockPos.toShortString() + ": " + PlacementControl.rejection((Module)this.t));
+        this.L(bl4 ? string + blockPos.toShortString() : "Cannot click " + blockPos.toShortString() + ": " + PlacementControl.rejection((Module)this.tV));
     }
 
     private int Sz() {
@@ -3017,7 +3017,7 @@ implements BuildRun {
     }
 
     private void Nx() {
-        y.j j2 = this.jr.d(this.g(), blockState -> -1, (Boolean)this.w.getValue());
+        y.j j2 = this.jr.d(this.g(), blockState -> -1, (Boolean)this.wV.getValue());
         this.XS = this.jr.q();
         this.z2 = this.jr.Z() || this.m();
         this.Uz = this.jr.s() || (Boolean)this.Uw.getValue() != false && this.u() && !this.jr.L().isEmpty() && this.jr.L().getFirst().l() == m.i.t;
@@ -3079,7 +3079,7 @@ implements BuildRun {
         }
         double d3 = vec3d2.lengthSquared() < 1.0E-6 ? 0.0 : this.rB.player.getVelocity().multiply(1.0, 0.0, 1.0).dotProduct(vec3d2.normalize());
         this.Uz = true;
-        this.XS = this.z9.walk(vec3d2.length(), d3, InteractionController.canAim((Module)this.t)) ? vec3d2 : Vec3d.ZERO;
+        this.XS = this.z9.walk(vec3d2.length(), d3, InteractionController.canAim((Module)this.tV)) ? vec3d2 : Vec3d.ZERO;
         this.L("Stopping on the spot");
     }
 
@@ -3352,7 +3352,7 @@ implements BuildRun {
                         }
                         continue block1;
                     }
-                    String string2 = com.blacklist.loader.features.automation.q.O((Module)this.t, this.rB.player, itemStack, blockPos, blockState2, new Vec3d((double)n6 + 0.5, (double)(n4 + n3) + 1.62, (double)n5 + 0.5), this.g() - 0.3);
+                    String string2 = com.blacklist.loader.features.automation.q.O((Module)this.tV, this.rB.player, itemStack, blockPos, blockState2, new Vec3d((double)n6 + 0.5, (double)(n4 + n3) + 1.62, (double)n5 + 0.5), this.g() - 0.3);
                     treeMap.merge(string2 == null ? "would work" : string2, 1, Integer::sum);
                 }
             }
@@ -3368,7 +3368,7 @@ implements BuildRun {
                 for (n3 = j2.k(); n3 >= j2.k() - n8 - 3; --n3) {
                     if (!z62.B(n5, n3, n4) || !z62.k(n5, n3 - 1, n4) || !z62.p(n5, n3, n4) || !z62.p(n5, n3 + 1, n4)) continue;
                     for (n2 = 0; n2 <= Math.min(n8, j2.k() - n3 + 1); ++n2) {
-                        String string3 = com.blacklist.loader.features.automation.q.O((Module)this.t, this.rB.player, itemStack, blockPos, blockState2, new Vec3d((double)n5 + 0.5, (double)(n3 + n2) + 1.62, (double)n4 + 0.5), this.g() - 0.3);
+                        String string3 = com.blacklist.loader.features.automation.q.O((Module)this.tV, this.rB.player, itemStack, blockPos, blockState2, new Vec3d((double)n5 + 0.5, (double)(n3 + n2) + 1.62, (double)n4 + 0.5), this.g() - 0.3);
                         stringBuilder.append(" h").append(n2).append('=').append(string3 == null ? "ok" : string3).append(com.blacklist.loader.features.automation.b.j(z62, n5, n3, n4, Math.max(1, n2), p2::J, j2.k()) ? "" : "(taken)");
                     }
                     continue block5;
@@ -3549,7 +3549,7 @@ implements BuildRun {
 
     private void s(String string) {
         BlacklistLog.info((String)this.SU(), (String)"Walkway stopped: {}", (Object[])new Object[]{string});
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         this.Uj = null;
         this.rU = com.blacklist.loader.features.automation.ze.s.u;
         this.H(string);
@@ -3598,12 +3598,12 @@ implements BuildRun {
             return;
         }
         double d7 = this.g();
-        BlockHitResult blockHitResult = PlacementControl.supportHitFrom((Module)this.t, (Vec3d)vec3d2, (BlockPos)blockPos, (Vec3d)Vec3d.fromPolar(f3, f2), (double)d7);
+        BlockHitResult blockHitResult = PlacementControl.supportHitFrom((Module)this.tV, (Vec3d)vec3d2, (BlockPos)blockPos, (Vec3d)Vec3d.fromPolar(f3, f2), (double)d7);
         if (blockHitResult == null || blockHitResult.getSide() != this.rO) {
             return;
         }
         BlockPos blockPos2 = this.Uj;
-        PlacementControl.requestPlaceAt((Module)this.t, (BlockPos)blockPos2, (BlockHitResult)blockHitResult, (Item)item2, (double)d7, (boolean)true, () -> PlacementControl.replaceable((BlockPos)blockPos2) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos, (double)d7) && com.blacklist.loader.features.automation.q.l(this.rB.player, blockHitResult) && com.blacklist.loader.features.automation.q.i(this.rB.player, blockPos), bl -> {
+        PlacementControl.requestPlaceAt((Module)this.tV, (BlockPos)blockPos2, (BlockHitResult)blockHitResult, (Item)item2, (double)d7, (boolean)true, () -> PlacementControl.replaceable((BlockPos)blockPos2) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos, (double)d7) && com.blacklist.loader.features.automation.q.l(this.rB.player, blockHitResult) && com.blacklist.loader.features.automation.q.i(this.rB.player, blockPos), bl -> {
             this.zd = this.rB.player.age;
         });
     }
@@ -3635,13 +3635,13 @@ implements BuildRun {
             return;
         }
         if (this.XC.isEmpty()) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.rU = com.blacklist.loader.features.automation.ze.s.n;
             this.UD = this.rB.player.age;
             return;
         }
         if (this.rB.player.age - this.UD > 80) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             BlacklistLog.info((String)this.SU(), (String)"Walkway could not be taken up from the top with {} blocks left at {}; sweeping them and the tower up instead", (Object[])new Object[]{this.XC.size(), this.XC.getFirst().toShortString()});
             BlacklistLog.info((String)this.SU(), (String)"Walkway stall: player {}, next block {}, on ground {}, speed {}, rotation owner other than the bot {}, keys tick {}, screen {}", (Object[])new Object[]{this.rB.player.getEntityPos(), this.XC.getLast().toShortString(), this.rB.player.isOnGround(), this.rB.player.getVelocity().horizontalLength(), RotationController.hasOwner() && !RotationController.owns((RotationController.Owner)RotationController.Owner.BOT), this.U2 == this.rB.player.age, this.rB.currentScreen != null});
             this.W(this.XC);
@@ -3661,7 +3661,7 @@ implements BuildRun {
         }
         Vec3d vec3d = Vec3d.ofBottomCenter(blockPos.up()).subtract(this.rB.player.getEntityPos()).multiply(1.0, 0.0, 1.0);
         if (this.rB.player.isOnGround() && this.rB.player.getY() < (double)blockPos.getY() + 0.5) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             BlacklistLog.info((String)this.SU(), (String)"Fell off the walkway at {} with {} blocks left; sweeping them and the tower up instead", (Object[])new Object[]{this.Sj().toShortString(), this.XC.size()});
             this.W(this.XC);
             this.W(this.Uc);
@@ -3670,7 +3670,7 @@ implements BuildRun {
             return;
         }
         if (vec3d.length() > 0.25) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.L("Walking back along the walkway");
             this.XS = vec3d;
             return;
@@ -3765,7 +3765,7 @@ implements BuildRun {
 
     private boolean S(p p2) {
         if (this.h(p2, this.jF, new BlockPos.Mutable()) != q.r.N || this.rB.player.age - this.H > 400) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.O = null;
             return false;
         }
@@ -3905,7 +3905,7 @@ implements BuildRun {
         this.rg.add(com.blacklist.loader.features.automation.m.L(j2.b(), j2.k(), j2.i()));
         this.v(j2.k());
         this.jr.h();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         if (this.X9.isEmpty()) {
             this.rj = null;
             this.rF = null;
@@ -3924,7 +3924,7 @@ implements BuildRun {
         if (itemStack.isEmpty()) {
             return null;
         }
-        return com.blacklist.loader.features.automation.q.w((Module)this.t, this.rB.player, itemStack, blockPos, com.blacklist.loader.features.automation.ze.f(item2).getDefaultState(), vec3d, d2, true, bl);
+        return com.blacklist.loader.features.automation.q.w((Module)this.tV, this.rB.player, itemStack, blockPos, com.blacklist.loader.features.automation.ze.f(item2).getDefaultState(), vec3d, d2, true, bl);
     }
 
     private boolean N() {
@@ -4025,7 +4025,7 @@ implements BuildRun {
         BlockPos blockPos2 = blockHitResult.getBlockPos();
         this.s(blockPos2);
         double d2 = this.g();
-        PlacementControl.requestPlaceAt((Module)this.t, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)true, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos2, (double)d2) && com.blacklist.loader.features.automation.q.l(this.rB.player, blockHitResult) && com.blacklist.loader.features.automation.q.i(this.rB.player, blockPos2) && this.M(blockPos2), bl -> {
+        PlacementControl.requestPlaceAt((Module)this.tV, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)true, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos2, (double)d2) && com.blacklist.loader.features.automation.q.l(this.rB.player, blockHitResult) && com.blacklist.loader.features.automation.q.i(this.rB.player, blockPos2) && this.M(blockPos2), bl -> {
             this.zd = this.rB.player.age;
             if (!bl.booleanValue() || this.X9.contains(blockPos)) {
                 return;
@@ -4044,7 +4044,7 @@ implements BuildRun {
             this.rc = this.rB.player.age;
         }
         if (this.X9.isEmpty()) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.rj = null;
             this.rF = null;
             this.ro.F();
@@ -4056,7 +4056,7 @@ implements BuildRun {
             return;
         }
         if (this.rB.player.age - this.rc > 200) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             BlacklistLog.info((String)this.SU(), (String)"Could not dig the temporary block at {} right away; sweeping it up instead", (Object[])new Object[]{this.X9.getFirst().toShortString()});
             this.W(this.X9);
             this.rj = null;
@@ -4089,7 +4089,7 @@ implements BuildRun {
         if (this.rB.player.getBoundingBox().intersects(new Box(blockPos))) {
             return "the body is in the cell";
         }
-        String string = com.blacklist.loader.features.automation.q.O((Module)this.t, this.rB.player, itemStack, blockPos, blockState, this.rB.player.getEyePos(), this.g());
+        String string = com.blacklist.loader.features.automation.q.O((Module)this.tV, this.rB.player, itemStack, blockPos, blockState, this.rB.player.getEyePos(), this.g());
         return string == null ? "steady look missed" : string;
     }
 
@@ -4123,7 +4123,7 @@ implements BuildRun {
         Block block2 = com.blacklist.loader.features.automation.ze.f(item2 == null ? Items.DIRT : item2);
         this.zb.removeIf(blockPos -> !this.rB.world.getBlockState((BlockPos)blockPos).isOf(block2));
         if (this.zb.isEmpty()) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.S = null;
             return;
         }
@@ -4136,7 +4136,7 @@ implements BuildRun {
             this.Uf = this.rB.player.age;
         }
         if (this.rB.player.age - this.Uf > 160) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.N("could not reach the temporary block at " + this.S.toShortString() + "; break it by hand.");
             BlacklistLog.info((String)this.SU(), (String)"Sweep gave up on the temporary block at {}", (Object[])new Object[]{this.S.toShortString()});
             NativeMining.dumpTrace((String)this.SU(), (BlockPos)this.S);
@@ -4197,7 +4197,7 @@ implements BuildRun {
                 this.Uf = this.rB.player.age;
             }
             if (this.rB.player.age - this.Uf > 160) {
-                NativeMining.release((Module)this.t);
+                NativeMining.release((Module)this.tV);
                 BlacklistLog.info((String)this.SU(), (String)"Sweep gave up on the temporary block at {} from a tower", (Object[])new Object[]{blockPos3.toShortString()});
                 NativeMining.dumpTrace((String)this.SU(), (BlockPos)blockPos3);
                 this.N("could not break the temporary block at " + blockPos3.toShortString() + "; break it by hand.");
@@ -4219,14 +4219,14 @@ implements BuildRun {
         for (Direction direction2 : Direction.values()) {
             Vec3d vec3d2 = Vec3d.ofCenter(blockPos).add((double)direction2.getOffsetX() * 0.5, (double)direction2.getOffsetY() * 0.5, (double)direction2.getOffsetZ() * 0.5);
             Vec3d vec3d3 = new Vec3d(direction2.getOffsetX(), direction2.getOffsetY(), direction2.getOffsetZ());
-            if (vec3d.subtract(vec3d2).dotProduct(vec3d3) <= 0.02 || vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || PlacementControl.supportHitFrom((Module)this.t, (Vec3d)vec3d, (BlockPos)blockPos, (Vec3d)vec3d2.subtract(vec3d), (double)d2) == null) continue;
+            if (vec3d.subtract(vec3d2).dotProduct(vec3d3) <= 0.02 || vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || PlacementControl.supportHitFrom((Module)this.tV, (Vec3d)vec3d, (BlockPos)blockPos, (Vec3d)vec3d2.subtract(vec3d), (double)d2) == null) continue;
             return true;
         }
         return false;
     }
 
     private boolean a(BlockPos blockPos) {
-        return NativeMining.request((WorldAutomation)this.t, (BlockPos)blockPos, (double)this.g(), (boolean)true, (float)12.0f, NativeMining::bestTool, () -> !this.Su());
+        return NativeMining.request((WorldAutomation)this.tV, (BlockPos)blockPos, (double)this.g(), (boolean)true, (float)12.0f, NativeMining::bestTool, () -> !this.Su());
     }
 
     private void t(String string) {
@@ -4240,7 +4240,7 @@ implements BuildRun {
         }
         this.rP.add(com.blacklist.loader.features.automation.m.L(this.jZ.o(), 0, this.jZ.J()));
         this.jr.h();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         if (this.Uc.isEmpty()) {
             if (this.Um) {
                 this.v(this.zz);
@@ -4322,7 +4322,7 @@ implements BuildRun {
         this.aimPlacement(fArray[0], fArray[1]);
         double d2 = this.g();
         if (this.rB.player.isOnGround()) {
-            if (PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos2, (double)d2) && (n2 == 0 || this.rB.world.getBlockState(blockPos2).isOf(com.blacklist.loader.features.automation.ze.f(item2)))) {
+            if (PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos2, (double)d2) && (n2 == 0 || this.rB.world.getBlockState(blockPos2).isOf(com.blacklist.loader.features.automation.ze.f(item2)))) {
                 this.z2 = true;
             }
             this.L("Building a pillar: " + n2 + " of " + this.jZ.s());
@@ -4332,7 +4332,7 @@ implements BuildRun {
             return;
         }
         BlockHitResult blockHitResult = new BlockHitResult(vec3d, Direction.UP, blockPos2, false);
-        PlacementControl.requestPlaceAt((Module)this.t, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)true, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos2, (double)d2) && this.rB.player.getY() >= (double)blockPos.getY() + 1.02, bl -> {
+        PlacementControl.requestPlaceAt((Module)this.tV, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)true, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos2, (double)d2) && this.rB.player.getY() >= (double)blockPos.getY() + 1.02, bl -> {
             this.zd = this.rB.player.age;
             if (!bl.booleanValue()) {
                 return;
@@ -4362,7 +4362,7 @@ implements BuildRun {
     }
 
     private void H(String string) {
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         this.jr.h();
         this.rU = this.XC.isEmpty() ? com.blacklist.loader.features.automation.ze.s.n : com.blacklist.loader.features.automation.ze.s.N;
         this.UD = this.rB.player.age;
@@ -4397,7 +4397,7 @@ implements BuildRun {
             this.UD = this.rB.player.age;
         }
         if (this.Uc.isEmpty()) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.jZ = null;
             this.rU = null;
             this.ro.F();
@@ -4410,7 +4410,7 @@ implements BuildRun {
             return;
         }
         if (this.rB.player.age - this.UD > 200) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             BlockPos blockPos = this.Uc.getFirst();
             BlacklistLog.info((String)this.SU(), (String)"Could not dig the pillar at {} from its top with {} blocks left; sweeping them up instead", (Object[])new Object[]{blockPos.toShortString(), this.Uc.size()});
             this.W(this.Uc);
@@ -4429,7 +4429,7 @@ implements BuildRun {
         if (!this.Xy.add(blockPos.asLong())) {
             return;
         }
-        BlacklistLog.info((String)this.SU(), (String)"Miner refused {}: wait {}, allowed {}, breakable {}, seen {}, state {}, player {} eye {}, block above feet {}, at head {}", (Object[])new Object[]{blockPos.toShortString(), this.Sd(), InteractionController.allowed((Module)this.t), NativeMining.breakable((BlockPos)blockPos), NativeMining.visibleHit((WorldAutomation)this.t, (BlockPos)blockPos, (double)this.g()) != null, this.rB.world.getBlockState(blockPos).getBlock().getName().getString(), this.rB.player.getEntityPos(), this.rB.player.getEyePos(), this.rB.world.getBlockState(this.rB.player.getBlockPos()).getBlock().getName().getString(), this.rB.world.getBlockState(this.rB.player.getBlockPos().up()).getBlock().getName().getString()});
+        BlacklistLog.info((String)this.SU(), (String)"Miner refused {}: wait {}, allowed {}, breakable {}, seen {}, state {}, player {} eye {}, block above feet {}, at head {}", (Object[])new Object[]{blockPos.toShortString(), this.Sd(), InteractionController.allowed((Module)this.tV), NativeMining.breakable((BlockPos)blockPos), NativeMining.visibleHit((WorldAutomation)this.tV, (BlockPos)blockPos, (double)this.g()) != null, this.rB.world.getBlockState(blockPos).getBlock().getName().getString(), this.rB.player.getEntityPos(), this.rB.player.getEyePos(), this.rB.world.getBlockState(this.rB.player.getBlockPos()).getBlock().getName().getString(), this.rB.world.getBlockState(this.rB.player.getBlockPos().up()).getBlock().getName().getString()});
     }
 
     private static boolean b(BlockState blockState) {
@@ -4652,7 +4652,7 @@ implements BuildRun {
         this.re.clear();
         this.jr.h();
         this.jD = List.of();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         BlacklistLog.info((String)this.SU(), (String)"Restock: going to {} ({})", (Object[])new Object[]{f2.o().toShortString(), this.U6.containsKey(f2) ? "seen holding some of it" : "not opened yet"});
         this.L("Going to the restock container at " + f2.o().toShortString());
     }
@@ -4675,7 +4675,7 @@ implements BuildRun {
         this.zx = null;
         this.rr = false;
         this.jr.h();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         this.z7 = 12;
         this.UB.values().removeIf(n2 -> n2 <= 0);
         if (!this.rR && this.UB.keySet().stream().anyMatch(item2 -> item2 != this.M) && (record = this.Y(this.SP())) != null) {
@@ -4792,7 +4792,7 @@ implements BuildRun {
                     int n2 = blockPos.getX() + i2;
                     int n3 = blockPos.getY() + i4;
                     int n4 = blockPos.getZ() + i3;
-                    if (i2 == 0 && i3 == 0 || (d5 = (double)n2 + 0.5 - ((double)blockPos.getX() + 0.5)) * d5 + (d4 = (double)n3 + 1.62 - ((double)blockPos.getY() + 0.5)) * d4 + (d3 = (double)n4 + 0.5 - ((double)blockPos.getZ() + 0.5)) * d3 > d2 || !z62.B(n2, n3, n4) || !z62.k(n2, n3 - 1, n4) || !z62.p(n2, n3, n4) || !z62.p(n2, n3 + 1, n4) || com.blacklist.loader.features.automation.q.o((Module)this.t, blockPos, new Vec3d((double)n2 + 0.5, (double)n3 + 1.62, (double)n4 + 0.5), this.g() - 0.3, null) == null) continue;
+                    if (i2 == 0 && i3 == 0 || (d5 = (double)n2 + 0.5 - ((double)blockPos.getX() + 0.5)) * d5 + (d4 = (double)n3 + 1.62 - ((double)blockPos.getY() + 0.5)) * d4 + (d3 = (double)n4 + 0.5 - ((double)blockPos.getZ() + 0.5)) * d3 > d2 || !z62.B(n2, n3, n4) || !z62.k(n2, n3 - 1, n4) || !z62.p(n2, n3, n4) || !z62.p(n2, n3 + 1, n4) || com.blacklist.loader.features.automation.q.o((Module)this.tV, blockPos, new Vec3d((double)n2 + 0.5, (double)n3 + 1.62, (double)n4 + 0.5), this.g() - 0.3, null) == null) continue;
                     hashSet.add(com.blacklist.loader.features.automation.m.L(n2, n3, n4));
                 }
             }
@@ -4810,7 +4810,7 @@ implements BuildRun {
             this.G("the container is gone");
             return;
         }
-        if (!this.jr.W() && com.blacklist.loader.features.automation.q.o((Module)this.t, blockPos, this.rB.player.getEyePos(), this.g(), null) != null) {
+        if (!this.jr.W() && com.blacklist.loader.features.automation.q.o((Module)this.tV, blockPos, this.rB.player.getEyePos(), this.g(), null) != null) {
             this.jV = com.blacklist.loader.features.automation.ze.w.L;
             this.zl = this.rB.player.age;
             return;
@@ -4857,7 +4857,7 @@ implements BuildRun {
         ItemStack itemStack = this.rB.player.getMainHandStack();
         Item item2 = itemStack.isEmpty() ? Items.AIR : itemStack.getItem();
         double d2 = this.g();
-        PlacementControl.requestUse((Module)this.t, (BlockPos)blockPos, (Item)item2, (double)d2, (boolean)true, (boolean)false, () -> !this.Su(), () -> !this.rB.player.isSneaking() && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4 && PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos, (double)d2), bl -> {
+        PlacementControl.requestUse((Module)this.tV, (BlockPos)blockPos, (Item)item2, (double)d2, (boolean)true, (boolean)false, () -> !this.Su(), () -> !this.rB.player.isSneaking() && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4 && PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos, (double)d2), bl -> {
             this.zd = this.rB.player.age;
             if (!bl.booleanValue()) {
                 return;
@@ -5035,7 +5035,7 @@ implements BuildRun {
         if (this.rV) {
             return this.rx ? "Already stocking." : "Turn the builder off first; it stocks between builds.";
         }
-        String string = BotPanel.running((Module)this.t);
+        String string = BotPanel.running((Module)this.tV);
         if (string != null) {
             return "Turn off " + string + " first; one bot runs at a time.";
         }
@@ -5057,11 +5057,11 @@ implements BuildRun {
             return "Select the material chests first: look at a chest, barrel or shulker box within " + ((Double)this.Xr.getValue()).intValue() + " blocks and press Select chest.";
         }
         long l5 = System.currentTimeMillis();
-        if (l5 - this.l > 10000L) {
-            this.l = l5;
+        if (l5 - this.lV > 10000L) {
+            this.lV = l5;
             return "Press Stock materials again within 10 seconds to start. It checks the " + n2 + (n2 == 1 ? " chest" : " chests") + " for what they already hold, buys only what is still short from /ah, cheapest first, at most " + com.blacklist.loader.features.automation.o.w(((Double)this.P.getValue()).longValue()) + " a block and " + com.blacklist.loader.features.automation.o.w(((Double)this.jM.getValue()).longValue()) + " in all, and puts it into them.";
         }
-        this.l = 0L;
+        this.lV = 0L;
         this.rz = l5;
         this.p();
         if (this.rx && this.rV) {
@@ -5184,7 +5184,7 @@ implements BuildRun {
         this.zJ = false;
         this.jr.h();
         this.jD = List.of();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         BlacklistLog.info((String)this.SU(), (String)"Stocking: going to {} to {}", (Object[])new Object[]{f2.o().toShortString(), this.UM == com.blacklist.loader.features.automation.ze.l.N ? "read it" : "put " + com.blacklist.loader.features.automation.ze.H(this.U4) + " blocks in"});
         this.L((this.UM == com.blacklist.loader.features.automation.ze.l.N ? "Checking the chest at " : "Taking the materials to the chest at ") + f2.o().toShortString());
     }
@@ -5203,7 +5203,7 @@ implements BuildRun {
         this.jV = null;
         this.zx = null;
         this.jr.h();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
     }
 
     private boolean O() {
@@ -5390,7 +5390,7 @@ implements BuildRun {
             this.zE = 0;
             this.jr.h();
             this.jD = List.of();
-            PlacementControl.cancel((Module)this.t);
+            PlacementControl.cancel((Module)this.tV);
             this.zj.i(item2, n3, ((Double)this.P.getValue()).longValue(), ((Double)this.UL.getValue()).longValue(), l5);
             this.N("buying " + n3 + " " + com.blacklist.loader.features.automation.ze.t(item2) + " from /ah, cheapest first: at most " + com.blacklist.loader.features.automation.o.w(((Double)this.P.getValue()).longValue()) + " a block, " + com.blacklist.loader.features.automation.o.w(((Double)this.UL.getValue()).longValue()) + " a listing, " + com.blacklist.loader.features.automation.o.w(l5) + " left to spend.");
             return com.blacklist.loader.features.automation.ze.o.l;
@@ -5663,7 +5663,7 @@ implements BuildRun {
         this.zE = 0;
         this.jr.h();
         this.jD = List.of();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         this.zj.i(item2, n4, ((Double)this.P.getValue()).longValue(), ((Double)this.UL.getValue()).longValue(), l5);
         this.N("buying " + n4 + " " + com.blacklist.loader.features.automation.ze.t(item2) + " from /ah: at most " + com.blacklist.loader.features.automation.o.w(((Double)this.P.getValue()).longValue()) + " a block, " + com.blacklist.loader.features.automation.o.w(((Double)this.UL.getValue()).longValue()) + " a listing, " + com.blacklist.loader.features.automation.o.w(l5) + " left to spend.");
         return true;
@@ -5864,7 +5864,7 @@ implements BuildRun {
         this.XJ = this.rB.player.age;
         this.jr.h();
         this.jD = List.of();
-        PlacementControl.cancel((Module)this.t);
+        PlacementControl.cancel((Module)this.tV);
         BlacklistLog.info((String)this.SU(), (String)"Shulker box: setting {} from slot {} down at {} to {}", (Object[])new Object[]{com.blacklist.loader.features.automation.ze.t(this.jm), n2, blockPos.toShortString(), bl ? "store up to " + n3 + " stacks and make room for " + com.blacklist.loader.features.automation.ze.t(item2) : "take out " + com.blacklist.loader.features.automation.ze.k(map)});
         this.L(bl ? "Making room in a shulker box" : "Taking blocks out of a shulker box");
         return true;
@@ -5933,7 +5933,7 @@ implements BuildRun {
     private void b(p p2) {
         int n2 = this.rB.player.age;
         if (n2 - this.XJ > 80) {
-            this.u(false, "a shulker box did not go down beside you: " + PlacementControl.rejection((Module)this.t));
+            this.u(false, "a shulker box did not go down beside you: " + PlacementControl.rejection((Module)this.tV));
             return;
         }
         PlayerInventory playerInventory = this.rB.player.getInventory();
@@ -5969,7 +5969,7 @@ implements BuildRun {
         BlockHitResult blockHitResult = new BlockHitResult(vec3d, Direction.UP, blockPos2, false);
         double d2 = this.g();
         Item item2 = this.jm;
-        boolean bl2 = PlacementControl.requestPlaceAt((Module)this.t, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)false, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos2, (double)d2) && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4, bl -> {
+        boolean bl2 = PlacementControl.requestPlaceAt((Module)this.tV, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)false, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos2, (double)d2) && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4, bl -> {
             this.zd = this.rB.player.age;
             if (!bl.booleanValue() || this.Xb != com.blacklist.loader.features.automation.ze.a.d) {
                 return;
@@ -5978,7 +5978,7 @@ implements BuildRun {
             this.Xb = com.blacklist.loader.features.automation.ze.a.O;
             this.XJ = this.rB.player.age;
         });
-        this.L(bl2 ? "Setting a shulker box down at " + blockPos.toShortString() : "Cannot set the shulker box down: " + PlacementControl.rejection((Module)this.t));
+        this.L(bl2 ? "Setting a shulker box down at " + blockPos.toShortString() : "Cannot set the shulker box down: " + PlacementControl.rejection((Module)this.tV));
     }
 
     private void SJ() {
@@ -6039,7 +6039,7 @@ implements BuildRun {
         ItemStack itemStack = this.rB.player.getMainHandStack();
         Item item2 = itemStack.isEmpty() ? Items.AIR : itemStack.getItem();
         double d2 = this.g();
-        PlacementControl.requestUse((Module)this.t, (BlockPos)blockPos, (Item)item2, (double)d2, (boolean)true, (boolean)false, () -> !this.Su(), () -> !this.rB.player.isSneaking() && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4 && PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos, (double)d2), bl -> {
+        PlacementControl.requestUse((Module)this.tV, (BlockPos)blockPos, (Item)item2, (double)d2, (boolean)true, (boolean)false, () -> !this.Su(), () -> !this.rB.player.isSneaking() && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4 && PlacementControl.sentLookReaches((Module)this.tV, (BlockPos)blockPos, (double)d2), bl -> {
             this.zd = this.rB.player.age;
             if (!bl.booleanValue() || this.Xb != com.blacklist.loader.features.automation.ze.a.O) {
                 return;
@@ -6142,13 +6142,13 @@ implements BuildRun {
         int n2 = this.rB.player.age;
         BlockPos blockPos = this.z8;
         if (!this.Xd || !this.B(blockPos)) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.Xb = com.blacklist.loader.features.automation.ze.a.F;
             this.XJ = n2;
             return;
         }
         if (n2 - this.XJ > 120) {
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             this.u(false, "could not break the shulker box at " + blockPos.toShortString() + "; pick it up yourself");
             return;
         }
@@ -6223,8 +6223,8 @@ implements BuildRun {
     }
 
     private void u(boolean bl, String string) {
-        NativeMining.release((Module)this.t);
-        PlacementControl.cancel((Module)this.t);
+        NativeMining.release((Module)this.tV);
+        PlacementControl.cancel((Module)this.tV);
         this.jr.h();
         if (bl && (this.h ? this.rv == 0 : this.U1 == 0)) {
             bl = false;
@@ -6281,7 +6281,7 @@ implements BuildRun {
             this.S2();
             this.jr.h();
             this.zL.a();
-            NativeMining.release((Module)this.t);
+            NativeMining.release((Module)this.tV);
             if (this.rB.currentScreen instanceof HandledScreen) {
                 this.rB.player.closeHandledScreen();
             }
@@ -6434,7 +6434,7 @@ implements BuildRun {
             return;
         }
         this.X7 = 0L;
-        String string = BotPanel.running((Module)this.t);
+        String string = BotPanel.running((Module)this.tV);
         if (string != null) {
             this.l("turn off " + string + " first; one bot runs at a time");
             return;
@@ -6543,7 +6543,7 @@ implements BuildRun {
     }
 
     public void aimAt(Vec3d vec3d, float f2) {
-        if (!InteractionController.canAim((Module)this.t) || this.r()) {
+        if (!InteractionController.canAim((Module)this.tV) || this.r()) {
             return;
         }
         if (this.E()) {
@@ -6551,7 +6551,7 @@ implements BuildRun {
         }
         float[] fArray = RotationController.toward((Vec3d)this.rB.player.getEyePos(), (Vec3d)vec3d);
         float[] fArray2 = this.z9.turn(this.rB.player.getYaw(), this.rB.player.getPitch(), fArray[0], fArray[1], false);
-        RotationController.request((Module)this.t, (RotationController.Owner)RotationController.Owner.BOT, (float)fArray2[0], (float)fArray2[1], (double)1.0);
+        RotationController.request((Module)this.tV, (RotationController.Owner)RotationController.Owner.BOT, (float)fArray2[0], (float)fArray2[1], (double)1.0);
     }
 
     public void aimPlacement(float f2, float f3) {
@@ -6563,11 +6563,11 @@ implements BuildRun {
         }
         boolean bl = Math.hypot(MathHelper.wrapDegrees(f2 - this.rB.player.getYaw()), f3 - this.rB.player.getPitch()) < (double)1.6f;
         float[] fArray = this.z9.turn(this.rB.player.getYaw(), this.rB.player.getPitch(), f2, f3, bl, true);
-        RotationController.request((Module)this.t, (RotationController.Owner)RotationController.Owner.BOT, (float)fArray[0], (float)fArray[1], (double)1.0);
+        RotationController.request((Module)this.tV, (RotationController.Owner)RotationController.Owner.BOT, (float)fArray[0], (float)fArray[1], (double)1.0);
     }
 
     private void L(Vec3d vec3d) {
-        if (!InteractionController.canAim((Module)this.t) || this.r()) {
+        if (!InteractionController.canAim((Module)this.tV) || this.r()) {
             return;
         }
         if (this.E()) {
@@ -6580,7 +6580,7 @@ implements BuildRun {
         }
         float[] fArray = RotationController.toward((Vec3d)vec3d2, (Vec3d)vec3d3);
         float[] fArray2 = this.z9.turn(this.rB.player.getYaw(), this.rB.player.getPitch(), fArray[0], fArray[1], false);
-        RotationController.request((Module)this.t, (RotationController.Owner)RotationController.Owner.BOT, (float)fArray2[0], (float)fArray2[1], (double)1.0);
+        RotationController.request((Module)this.tV, (RotationController.Owner)RotationController.Owner.BOT, (float)fArray2[0], (float)fArray2[1], (double)1.0);
     }
 
     private boolean a() {
@@ -6931,12 +6931,12 @@ implements BuildRun {
             this.N = new int[this.D];
             this.n = new byte[this.D];
             BlockState[] BlockStateArray = new BlockState[schematic.palette().size()];
-            this.a = new String[BlockStateArray.length];
+            this.aV = new String[BlockStateArray.length];
             this.H = new boolean[BlockStateArray.length];
             for (int i2 = 0; i2 < BlockStateArray.length; ++i2) {
                 BlockState blockState = com.blacklist.loader.features.automation.q.b((String)schematic.palette().get(i2));
                 BlockStateArray[i2] = blockState == null ? null : com.blacklist.loader.features.automation.q.w(blockState, placement);
-                this.a[i2] = blockState == null ? "unknown block" : com.blacklist.loader.features.automation.q.y(BlockStateArray[i2]);
+                this.aV[i2] = blockState == null ? "unknown block" : com.blacklist.loader.features.automation.q.y(BlockStateArray[i2]);
                 this.H[i2] = blockState != null && com.blacklist.loader.features.automation.q.I(BlockStateArray[i2]);
             }
             this.b = BlockStateArray;
@@ -6992,7 +6992,7 @@ implements BuildRun {
 
         public boolean w(int n2, int n3, int n4) {
             int n5 = this.x(n2, n3, n4);
-            return n5 >= 0 && this.g(n5) != null && this.a[this.N[n5]] == null;
+            return n5 >= 0 && this.g(n5) != null && this.aV[this.N[n5]] == null;
         }
 
         public int x(int n2, int n3, int n4) {
@@ -7045,7 +7045,7 @@ implements BuildRun {
 
         private m(String string, Schematic schematic, String string2) {
             this.r = string;
-            this.t = schematic;
+            this.tV = schematic;
             this.d = string2;
         }
 
@@ -7057,7 +7057,7 @@ implements BuildRun {
         }
 
         public Schematic schematic() {
-            return this.t;
+            return this.tV;
         }
 
         public String D() {

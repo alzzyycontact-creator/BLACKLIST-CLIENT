@@ -58,9 +58,9 @@ public final class YartSmoke {
         YartHit.SmokeSource smokeSource = YartHit.smokeSource(f);
         if (smokeSource != null) {
             Trail trail3 = null;
-            for (Trail trail22 : YartSmoke.d) {
-                if (trail22.track != smokeSource.track()) continue;
-                trail3 = trail22;
+            for (Trail trail222d : YartSmoke.d) {
+                if (trail222d.track != smokeSource.track()) continue;
+                trail3 = trail222d;
             }
             if (trail3 == null) {
                 trail3 = new Trail(smokeSource.track(), clientWorld);
@@ -79,7 +79,7 @@ public final class YartSmoke {
         }
         boolean bl = minecraftClient.options.getPerspective().isFirstPerson();
         ArrayList arrayList = new ArrayList();
-        trail22 = null;
+        trail222d = null;
         for (Trail trail4 : YartSmoke.d) {
             boolean bl2 = smokeSource != null && trail4.track == smokeSource.track();
             float f2 = bl2 ? smokeSource.age() : trail4.ageAt(d);
@@ -90,21 +90,21 @@ public final class YartSmoke {
             for (Smoke.Puff puff : Smoke.puffs(track, f2, n, bl3)) {
                 arrayList.add(new Drawn(track.anchorX + (double)puff.x(), track.anchorY + (double)puff.y(), track.anchorZ + (double)puff.z(), puff.size(), puff.angle(), puff.alpha(), puff.tip() ? -4208428 : n2));
             }
-            if (trail22 != null || track.recorded() <= 0) continue;
+            if (trail222d != null || track.recorded() <= 0) continue;
             vector3f = track.place(Math.min(track.recorded() - 1, Math.max(0, (int)f2)), track.emitters.lips(Math.max(0, (int)f2)));
-            trail22 = new Vec3d(track.anchorX + (double)vector3f.x, track.anchorY + (double)vector3f.y, track.anchorZ + (double)vector3f.z);
+            trail222d = new Vec3d(track.anchorX + (double)vector3f.x, track.anchorY + (double)vector3f.y, track.anchorZ + (double)vector3f.z);
         }
-        if (trail22 == null) {
+        if (trail222d == null) {
             return;
         }
         Vec3d vec3d = minecraftClient.gameRenderer.getCamera().getCameraPos();
         arrayList.replaceAll(drawn -> {
-            double d = Math.sqrt((drawn.x - vec3d.x) * (drawn.x - vec3d.x) + (drawn.y - vec3d.y) * (drawn.y - vec3d.y) + (drawn.z - vec3d.z) * (drawn.z - vec3d.z));
-            float f = (float)Math.clamp((d - (double)drawn.size * 0.5 - 0.2) / 0.8, 0.0, 1.0);
-            return new Drawn(drawn.x, drawn.y, drawn.z, drawn.size, drawn.angle, drawn.alpha * f * f * (3.0f - 2.0f * f), drawn.color);
+            double d2d = Math.sqrt((drawn.x - vec3d.x) * (drawn.x - vec3d.x) + (drawn.y - vec3d.y) * (drawn.y - vec3d.y) + (drawn.z - vec3d.z) * (drawn.z - vec3d.z));
+            float f2d = (float)Math.clamp((d2d - (double)drawn.size * 0.5 - 0.2) / 0.8, 0.0, 1.0);
+            return new Drawn(drawn.x, drawn.y, drawn.z, drawn.size, drawn.angle, drawn.alpha * f2d * f2d * (3.0f - 2.0f * f2d), drawn.color);
         });
         arrayList.removeIf(drawn -> drawn.alpha <= 0.004f);
-        int n = clientWorld.getBaseLightLevel(BlockPos.ofFloored((double)((Vec3d)trail22).x, (double)((Vec3d)trail22).y, (double)((Vec3d)trail22).z), clientWorld.getAmbientDarkness());
+        int n = clientWorld.getBaseLightLevel(BlockPos.ofFloored((double)((Vec3d)trail222d).x, (double)((Vec3d)trail222d).y, (double)((Vec3d)trail222d).z), clientWorld.getAmbientDarkness());
         float f3 = 0.22f + 0.78f * (float)Math.pow((double)n / 15.0, 1.3);
         int n3 = arrayList.size();
         double[] dArray = new double[n3 * 3];

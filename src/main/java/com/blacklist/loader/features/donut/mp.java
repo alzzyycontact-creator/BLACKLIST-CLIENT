@@ -71,7 +71,6 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.block.NoteBlock;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.block.BlockState;
-import net.minecraft.state.property.Properties;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.component.type.MapIdComponent;
@@ -865,7 +864,7 @@ public final class mp {
     }
 
     private boolean z(BlockState blockState) {
-        return blockState != null && blockState.contains(Properties.TRIGGERED) && blockState.get(Properties.TRIGGERED) != false;
+        return blockState != null && blockState.contains(net.minecraft.state.property.Properties.TRIGGERED) && blockState.get(net.minecraft.state.property.Properties.TRIGGERED) != false;
     }
 
     public String m(MinecraftClient minecraftClient, BlockPos blockPos) {

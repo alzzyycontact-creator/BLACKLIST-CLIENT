@@ -82,7 +82,7 @@ implements OrderRun {
     private static final int u = 3;
     private OrderRun.Host V;
     private Module i;
-    private MinecraftClient m;
+    private MinecraftClient mV;
     private Set<BlockPos> Jw;
     private Set<BlockPos> c;
     private Map<BlockPos, Integer> JZ;
@@ -156,7 +156,7 @@ implements OrderRun {
         l l5;
         this.V = host;
         this.i = host.module();
-        this.m = MinecraftClient.getInstance();
+        this.mV = MinecraftClient.getInstance();
         this.Jw = host.full();
         this.c = host.unavailable();
         this.JZ = host.room();
@@ -259,11 +259,11 @@ implements OrderRun {
 
     public void enable() {
         boolean bl;
-        if (!this.V.inGame() || this.m.player.networkHandler == null) {
+        if (!this.V.inGame() || this.mV.player.networkHandler == null) {
             return;
         }
         String string = OrderMenus.itemId((String)this.V.item());
-        boolean bl2 = bl = this.V.resumable() && this.A == this.m.player && this.JX == this.m.world && this.J0 == this.m.player.networkHandler && this.q.equals(string) && this.f();
+        boolean bl2 = bl = this.V.resumable() && this.A == this.mV.player && this.JX == this.mV.world && this.J0 == this.mV.player.networkHandler && this.q.equals(string) && this.f();
         if (!bl) {
             this.T();
             this.V.resumable(false);
@@ -281,15 +281,15 @@ implements OrderRun {
             this.W("Select at least one placed shulker box first: look at it and press the Select Shulker Key.");
             return;
         }
-        this.A = this.m.player;
-        this.JX = this.m.world;
-        this.J0 = this.m.player.networkHandler;
+        this.A = this.mV.player;
+        this.JX = this.mV.world;
+        this.J0 = this.mV.player.networkHandler;
         if (!bl) {
-            this.JY = this.m.player.getEntityPos();
-            this.y = this.m.player.getYaw();
-            this.a = this.m.player.getPitch();
+            this.JY = this.mV.player.getEntityPos();
+            this.y = this.mV.player.getYaw();
+            this.a = this.mV.player.getPitch();
             for (int i2 = 0; i2 < 36; ++i2) {
-                if (!this.P(this.m.player.getInventory().getStack(i2))) continue;
+                if (!this.P(this.mV.player.getInventory().getStack(i2))) continue;
                 this.R.add(i2);
             }
         }
@@ -314,8 +314,8 @@ implements OrderRun {
     }
 
     public void disable() {
-        if (this.A != null && this.V.inGame() && this.m.player == this.A && this.m.player.currentScreenHandler != this.m.player.playerScreenHandler && this.m.player.currentScreenHandler.getCursorStack().isEmpty() && this.r()) {
-            this.m.player.closeHandledScreen();
+        if (this.A != null && this.V.inGame() && this.mV.player == this.A && this.mV.player.currentScreenHandler != this.mV.player.playerScreenHandler && this.mV.player.currentScreenHandler.getCursorStack().isEmpty() && this.r()) {
+            this.mV.player.closeHandledScreen();
         }
         if (this.v != null && (this.I == com.blacklist.loader.features.donut.l.j.g || this.x || this.J7 > 0)) {
             this.JZ.remove(this.v);
@@ -396,15 +396,15 @@ implements OrderRun {
         this.JR = false;
         this.Jt = false;
         this.B = false;
-        if (this.I == null || !this.V.inGame() || this.m.player.networkHandler == null) {
+        if (this.I == null || !this.V.inGame() || this.mV.player.networkHandler == null) {
             return;
         }
-        if (this.m.player != this.A || this.m.world != this.JX || this.m.player.networkHandler != this.J0) {
+        if (this.mV.player != this.A || this.mV.world != this.JX || this.mV.player.networkHandler != this.J0) {
             this.x("The world changed.");
             return;
         }
         this.x();
-        if (!this.m.player.isAlive()) {
+        if (!this.mV.player.isAlive()) {
             this.x("You died.");
             return;
         }
@@ -418,11 +418,11 @@ implements OrderRun {
             this.x("You moved.");
             return;
         }
-        if (this.JY != null && this.m.player.getY() < this.JY.y - 2.5) {
+        if (this.JY != null && this.mV.player.getY() < this.JY.y - 2.5) {
             this.x("You fell below the start spot.");
             return;
         }
-        if (this.I != com.blacklist.loader.features.donut.l.j.h && this.m.currentScreen instanceof GenericContainerScreen && OrderMenus.menu((String)this.m.currentScreen.getTitle().getString()) != OrderMenus.Menu.OTHER) {
+        if (this.I != com.blacklist.loader.features.donut.l.j.h && this.mV.currentScreen instanceof GenericContainerScreen && OrderMenus.menu((String)this.mV.currentScreen.getTitle().getString()) != OrderMenus.Menu.OTHER) {
             this.f("Closing Orders before continuing");
             if (++this.H > 100) {
                 this.x("The Orders menu kept reopening.");
@@ -470,7 +470,7 @@ implements OrderRun {
             --this.M;
             return;
         }
-        Screen screen2 = this.m.currentScreen;
+        Screen screen2 = this.mV.currentScreen;
         if (this.JV) {
             if (screen2 != null) {
                 this.N = 0;
@@ -513,9 +513,9 @@ implements OrderRun {
                     this.H();
                     return;
                 }
-                if (this.m.player.getPitch() < 88.0f) {
+                if (this.mV.player.getPitch() < 88.0f) {
                     this.f("Looking down");
-                    RotationController.request((Module)this.i, (RotationController.Owner)RotationController.Owner.ORDERS, (float)this.m.player.getYaw(), (float)90.0f, (double)0.5);
+                    RotationController.request((Module)this.i, (RotationController.Owner)RotationController.Owner.ORDERS, (float)this.mV.player.getYaw(), (float)90.0f, (double)0.5);
                     return;
                 }
             } else if (this.Jz) {
@@ -533,7 +533,7 @@ implements OrderRun {
                 return;
             }
             this.f("Opening /orders");
-            this.m.player.networkHandler.sendChatCommand("orders");
+            this.mV.player.networkHandler.sendChatCommand("orders");
             this.b = 1;
             BlacklistLog.debug((String)"OrderDropper", (String)"Sent /orders (attempt {})", (Object[])new Object[]{this.Ja});
             return;
@@ -607,10 +607,10 @@ implements OrderRun {
     }
 
     public void ordersMenuContent(int n2) {
-        if (this.I != com.blacklist.loader.features.donut.l.j.h || this.m == null || this.m.player == null) {
+        if (this.I != com.blacklist.loader.features.donut.l.j.h || this.mV == null || this.mV.player == null) {
             return;
         }
-        ScreenHandler screenHandler = this.m.player.currentScreenHandler;
+        ScreenHandler screenHandler = this.mV.player.currentScreenHandler;
         if (screenHandler instanceof GenericContainerScreenHandler && screenHandler.syncId == n2) {
             this.Jk = screenHandler;
             this.s = 0;
@@ -667,7 +667,7 @@ implements OrderRun {
             this.x("The Orders menu did not load " + string + " after 3 reloads. Progress retained.");
             return false;
         }
-        BlacklistLog.warn((String)"OrderDropper", (String)"Reloading Orders: missing={} title={} id={} synced={} retry={}/{}", (Object[])new Object[]{string, this.m.currentScreen.getTitle().getString(), genericContainerScreenHandler.syncId, this.Jk == genericContainerScreenHandler, this.JH, 3});
+        BlacklistLog.warn((String)"OrderDropper", (String)"Reloading Orders: missing={} title={} id={} synced={} retry={}/{}", (Object[])new Object[]{string, this.mV.currentScreen.getTitle().getString(), genericContainerScreenHandler.syncId, this.Jk == genericContainerScreenHandler, this.JH, 3});
         this.n = 0;
         this.Z();
         return false;
@@ -755,7 +755,7 @@ implements OrderRun {
     private void J(GenericContainerScreenHandler genericContainerScreenHandler) {
         for (int i2 = genericContainerScreenHandler.getRows() * 9; i2 < genericContainerScreenHandler.slots.size(); ++i2) {
             Slot slot2 = genericContainerScreenHandler.getSlot(i2);
-            if (slot2.inventory != this.m.player.getInventory() || slot2.getIndex() >= 36 || !slot2.getStack().isEmpty()) continue;
+            if (slot2.inventory != this.mV.player.getInventory() || slot2.getIndex() >= 36 || !slot2.getStack().isEmpty()) continue;
             this.s(genericContainerScreenHandler, i2, SlotActionType.PICKUP, com.blacklist.loader.features.donut.l.m.A);
             ++this.f;
             return;
@@ -804,7 +804,7 @@ implements OrderRun {
         this.C = 0;
         this.JH = 0;
         this.n = 0;
-        this.m.interactionManager.clickSlot(screenHandler.syncId, n2, 0, slotActionType, this.m.player);
+        this.mV.interactionManager.clickSlot(screenHandler.syncId, n2, 0, slotActionType, this.mV.player);
         this.P = com.blacklist.loader.features.donut.l.z(screenHandler);
     }
 
@@ -825,8 +825,8 @@ implements OrderRun {
     }
 
     private void X() {
-        if (this.m.player.currentScreenHandler != this.m.player.playerScreenHandler && this.m.player.currentScreenHandler.getCursorStack().isEmpty()) {
-            this.m.player.closeHandledScreen();
+        if (this.mV.player.currentScreenHandler != this.mV.player.playerScreenHandler && this.mV.player.currentScreenHandler.getCursorStack().isEmpty()) {
+            this.mV.player.closeHandledScreen();
         }
     }
 
@@ -836,10 +836,10 @@ implements OrderRun {
         Object object;
         block3: {
             block2: {
-                object = this.m.currentScreen;
+                object = this.mV.currentScreen;
                 if (!(object instanceof GenericContainerScreen)) break block2;
                 genericContainerScreen = (GenericContainerScreen)object;
-                object = this.m.player.currentScreenHandler;
+                object = this.mV.player.currentScreenHandler;
                 if (!(object instanceof GenericContainerScreenHandler)) break block2;
                 genericContainerScreenHandler = (GenericContainerScreenHandler)object;
                 if (genericContainerScreen.getScreenHandler() == genericContainerScreenHandler && (genericContainerScreenHandler.getRows() == 6 || genericContainerScreenHandler.getRows() == 3)) break block3;
@@ -851,10 +851,10 @@ implements OrderRun {
     }
 
     private boolean r() {
-        if (this.m.currentScreen instanceof ShulkerBoxScreen) {
+        if (this.mV.currentScreen instanceof ShulkerBoxScreen) {
             return this.v != null;
         }
-        return this.m.currentScreen != null && OrderMenus.menu((String)this.m.currentScreen.getTitle().getString()) != OrderMenus.Menu.OTHER;
+        return this.mV.currentScreen != null && OrderMenus.menu((String)this.mV.currentScreen.getTitle().getString()) != OrderMenus.Menu.OTHER;
     }
 
     private void l() {
@@ -897,7 +897,7 @@ implements OrderRun {
     private void p() {
         this.v = null;
         this.D();
-        Vec3d vec3d = this.m.player.getEntityPos();
+        Vec3d vec3d = this.mV.player.getEntityPos();
         double d2 = Double.MAX_VALUE;
         for (BlockPos blockPos : this.V.shulkers()) {
             double d3;
@@ -943,7 +943,7 @@ implements OrderRun {
             this.P("is missing or unloaded");
             return;
         }
-        if (this.m.currentScreen != null) {
+        if (this.mV.currentScreen != null) {
             this.f("Close the screen to continue");
             return;
         }
@@ -951,16 +951,16 @@ implements OrderRun {
             return;
         }
         this.f(this.JA ? "Walking to scan shulker" : "Walking to shulker");
-        if (this.F() && this.G(this.m.player.getEyePos()) != null) {
+        if (this.F() && this.G(this.mV.player.getEyePos()) != null) {
             this.L = 0;
             this.JF = 0;
             this.l = false;
             this.i(com.blacklist.loader.features.donut.l.j.W);
             return;
         }
-        if (this.JG != null && this.p(this.JG) < 0.15 && Math.abs(this.m.player.getY() - this.JG.y) < 0.35) {
+        if (this.JG != null && this.p(this.JG) < 0.15 && Math.abs(this.mV.player.getY() - this.JG.y) < 0.35) {
             this.S.add(this.JG);
-            BlacklistLog.debug((String)"OrderDropper", (String)"Replanning shulker {} from eye={} after arriving at {}", (Object[])new Object[]{this.v.toShortString(), this.m.player.getEyePos(), this.JG});
+            BlacklistLog.debug((String)"OrderDropper", (String)"Replanning shulker {} from eye={} after arriving at {}", (Object[])new Object[]{this.v.toShortString(), this.mV.player.getEyePos(), this.JG});
             this.JG = null;
         }
         if (this.JG == null) {
@@ -969,7 +969,7 @@ implements OrderRun {
             this.W = 0;
         }
         if (this.JG == null) {
-            BlacklistLog.warn((String)"OrderDropper", (String)"No visible standing spot for {}: eye={} reach={} tried={}", (Object[])new Object[]{this.v.toShortString(), this.m.player.getEyePos(), this.h(), this.S.size()});
+            BlacklistLog.warn((String)"OrderDropper", (String)"No visible standing spot for {}: eye={} reach={} tried={}", (Object[])new Object[]{this.v.toShortString(), this.mV.player.getEyePos(), this.h(), this.S.size()});
             this.P("has no clear reachable standing spot");
             return;
         }
@@ -983,10 +983,10 @@ implements OrderRun {
             this.P("is missing or unloaded");
             return;
         }
-        Object object3 = this.m.currentScreen;
+        Object object3 = this.mV.currentScreen;
         if (object3 instanceof ShulkerBoxScreen) {
             object2 = (ShulkerBoxScreen)object3;
-            object3 = this.m.player.currentScreenHandler;
+            object3 = this.mV.player.currentScreenHandler;
             if (object3 instanceof ShulkerBoxScreenHandler) {
                 object = (ShulkerBoxScreenHandler)object3;
                 if (((HandledScreen)object2).getScreenHandler() == object) {
@@ -1015,20 +1015,20 @@ implements OrderRun {
                 return;
             }
         }
-        if (this.m.currentScreen != null) {
+        if (this.mV.currentScreen != null) {
             return;
         }
         if (this.v()) {
             return;
         }
-        object2 = this.G(this.m.player.getEyePos());
+        object2 = this.G(this.mV.player.getEyePos());
         if (object2 == null) {
             this.JG = null;
             this.i(com.blacklist.loader.features.donut.l.j.l);
             return;
         }
         object = com.blacklist.loader.features.donut.l.x(this.v, (BlockHitResult)object2);
-        object3 = RotationController.toward((Vec3d)this.m.player.getEyePos(), (Vec3d)object);
+        object3 = RotationController.toward((Vec3d)this.mV.player.getEyePos(), (Vec3d)object);
         RotationController.request((Module)this.i, (RotationController.Owner)RotationController.Owner.ORDERS, (float)object3[0], (float)object3[1], (double)0.5);
         BlockHitResult blockHitResult = InteractionController.blockHit((BlockPos)this.v, (double)this.h());
         if (blockHitResult == null) {
@@ -1038,14 +1038,14 @@ implements OrderRun {
             }
             return;
         }
-        if (++this.JF < 2 || this.m.player.isSneaking()) {
+        if (++this.JF < 2 || this.mV.player.isSneaking()) {
             return;
         }
         boolean bl = InteractionController.useNow((Module)this.i, () -> {
-            if (this.m.interactionManager.interactBlock(this.m.player, Hand.MAIN_HAND, blockHitResult).isAccepted()) {
-                Swings.use((LivingEntity)this.m.player, (Hand)Hand.MAIN_HAND);
+            if (this.mV.interactionManager.interactBlock(this.mV.player, Hand.MAIN_HAND, blockHitResult).isAccepted()) {
+                Swings.use((LivingEntity)this.mV.player, (Hand)Hand.MAIN_HAND);
             }
-        }, () -> this.m.currentScreen == null);
+        }, () -> this.mV.currentScreen == null);
         if (bl) {
             this.l = true;
             this.o = 0;
@@ -1057,10 +1057,10 @@ implements OrderRun {
         ShulkerBoxScreenHandler shulkerBoxScreenHandler;
         block20: {
             block19: {
-                Object object = this.m.currentScreen;
+                Object object = this.mV.currentScreen;
                 if (!(object instanceof ShulkerBoxScreen)) break block19;
                 ShulkerBoxScreen shulkerBoxScreen = (ShulkerBoxScreen)object;
-                object = this.m.player.currentScreenHandler;
+                object = this.mV.player.currentScreenHandler;
                 if (!(object instanceof ShulkerBoxScreenHandler)) break block19;
                 shulkerBoxScreenHandler = (ShulkerBoxScreenHandler)object;
                 if (shulkerBoxScreen.getScreenHandler() == shulkerBoxScreenHandler) break block20;
@@ -1086,7 +1086,7 @@ implements OrderRun {
         }
         if (this.JA) {
             this.N(shulkerBoxScreenHandler);
-            this.m.player.closeHandledScreen();
+            this.mV.player.closeHandledScreen();
             this.p();
             return;
         }
@@ -1120,8 +1120,8 @@ implements OrderRun {
         for (n2 = 27; n2 < shulkerBoxScreenHandler.slots.size(); ++n2) {
             Slot slot2 = shulkerBoxScreenHandler.getSlot(n2);
             ItemStack itemStack = slot2.getStack();
-            if (!this.P(itemStack) || slot2.inventory == this.m.player.getInventory() && this.R.contains(slot2.getIndex()) || !this.P(shulkerBoxScreenHandler, itemStack)) continue;
-            this.m.interactionManager.clickSlot(shulkerBoxScreenHandler.syncId, n2, 0, SlotActionType.QUICK_MOVE, this.m.player);
+            if (!this.P(itemStack) || slot2.inventory == this.mV.player.getInventory() && this.R.contains(slot2.getIndex()) || !this.P(shulkerBoxScreenHandler, itemStack)) continue;
+            this.mV.interactionManager.clickSlot(shulkerBoxScreenHandler.syncId, n2, 0, SlotActionType.QUICK_MOVE, this.mV.player);
             ++this.J7;
             this.w = 0;
             this.M = this.V.fillDelay();
@@ -1141,7 +1141,7 @@ implements OrderRun {
             this.Jw.add(this.v);
             this.Y("Shulker full (" + this.Jw.size() + "/" + this.V.shulkers().size() + ").");
         }
-        this.m.player.closeHandledScreen();
+        this.mV.player.closeHandledScreen();
         BlacklistLog.debug((String)"OrderDropper", (String)"Closed shulker {}; full={} carrying={}", (Object[])new Object[]{this.v.toShortString(), n2 != 0, this.d()});
         if (n2 != 0) {
             this.p();
@@ -1155,7 +1155,7 @@ implements OrderRun {
         this.l = false;
         this.L = 0;
         this.JF = 0;
-        this.m.player.closeHandledScreen();
+        this.mV.player.closeHandledScreen();
         this.i(com.blacklist.loader.features.donut.l.j.W);
         BlacklistLog.debug((String)"OrderDropper", (String)"Reopening {} to verify transfers", (Object[])new Object[]{this.v.toShortString()});
     }
@@ -1232,7 +1232,7 @@ implements OrderRun {
 
     private void z() {
         this.f("Finishing");
-        if (this.f() && this.K < 20 && (Math.abs(MathHelper.wrapDegrees(this.m.player.getYaw() - this.y)) > 1.0f || Math.abs(this.m.player.getPitch() - this.a) > 1.0f)) {
+        if (this.f() && this.K < 20 && (Math.abs(MathHelper.wrapDegrees(this.mV.player.getYaw() - this.y)) > 1.0f || Math.abs(this.mV.player.getPitch() - this.a) > 1.0f)) {
             RotationController.request((Module)this.i, (RotationController.Owner)RotationController.Owner.ORDERS, (float)this.y, (float)this.a, (double)0.5);
             return;
         }
@@ -1254,19 +1254,19 @@ implements OrderRun {
             this.x("The way is blocked; stopped where it was.");
             return;
         }
-        Vec3d vec3d2 = vec3d.subtract(this.m.player.getEntityPos());
+        Vec3d vec3d2 = vec3d.subtract(this.mV.player.getEntityPos());
         float f2 = (float)Math.toDegrees(Math.atan2(vec3d2.z, vec3d2.x)) - 90.0f;
         RotationController.request((Module)this.i, (RotationController.Owner)RotationController.Owner.ORDERS, (float)f2, (float)25.0f, (double)0.35);
-        this.B = Math.abs(MathHelper.wrapDegrees(this.m.player.getYaw() - f2)) < 35.0f;
-        this.Jt = this.B && this.m.player.horizontalCollision && this.m.player.isOnGround();
+        this.B = Math.abs(MathHelper.wrapDegrees(this.mV.player.getYaw() - f2)) < 35.0f;
+        this.Jt = this.B && this.mV.player.horizontalCollision && this.mV.player.isOnGround();
         this.JR = d2 > 0.0 && d3 < 1.0;
     }
 
     private boolean g() {
-        if (this.m.currentScreen != null || !this.m.isWindowFocused()) {
+        if (this.mV.currentScreen != null || !this.mV.isWindowFocused()) {
             return false;
         }
-        GameOptions gameOptions = this.m.options;
+        GameOptions gameOptions = this.mV.options;
         return MovementControl.physicalKeyDown((KeyBinding)gameOptions.forwardKey) || MovementControl.physicalKeyDown((KeyBinding)gameOptions.backKey) || MovementControl.physicalKeyDown((KeyBinding)gameOptions.leftKey) || MovementControl.physicalKeyDown((KeyBinding)gameOptions.rightKey) || MovementControl.physicalKeyDown((KeyBinding)gameOptions.jumpKey);
     }
 
@@ -1287,20 +1287,20 @@ implements OrderRun {
     }
 
     private float U() {
-        return this.m.player.getHealth() + this.m.player.getAbsorptionAmount();
+        return this.mV.player.getHealth() + this.mV.player.getAbsorptionAmount();
     }
 
     private double h() {
-        return Math.min(this.m.player.getBlockInteractionRange(), 4.5);
+        return Math.min(this.mV.player.getBlockInteractionRange(), 4.5);
     }
 
     private double p(Vec3d vec3d) {
-        Vec3d vec3d2 = this.m.player.getEntityPos();
+        Vec3d vec3d2 = this.mV.player.getEntityPos();
         return Math.hypot(vec3d.x - vec3d2.x, vec3d.z - vec3d2.z);
     }
 
     private boolean M(BlockPos blockPos) {
-        return blockPos != null && this.m.world.isChunkLoaded(blockPos) && this.m.world.getBlockState(blockPos).getBlock() instanceof ShulkerBoxBlock;
+        return blockPos != null && this.mV.world.isChunkLoaded(blockPos) && this.mV.world.getBlockState(blockPos).getBlock() instanceof ShulkerBoxBlock;
     }
 
     private boolean P(ItemStack itemStack) {
@@ -1318,7 +1318,7 @@ implements OrderRun {
     private int Y() {
         int n2 = 0;
         for (int i2 = 0; i2 < 36; ++i2) {
-            if (!this.m.player.getInventory().getStack(i2).isEmpty()) continue;
+            if (!this.mV.player.getInventory().getStack(i2).isEmpty()) continue;
             ++n2;
         }
         return n2;
@@ -1327,7 +1327,7 @@ implements OrderRun {
     private int d() {
         int n2 = 0;
         for (int i2 = 0; i2 < 36; ++i2) {
-            if (this.R.contains(i2) || !this.P(this.m.player.getInventory().getStack(i2))) continue;
+            if (this.R.contains(i2) || !this.P(this.mV.player.getInventory().getStack(i2))) continue;
             ++n2;
         }
         return n2;
@@ -1354,7 +1354,7 @@ implements OrderRun {
             ++n2;
         }
         this.JZ.put(this.v, n2);
-        this.Y.put(this.v, this.m.world.getBlockEntity(this.v));
+        this.Y.put(this.v, this.mV.world.getBlockEntity(this.v));
         this.c.remove(this.v);
         if (n2 == 0) {
             this.Jw.add(this.v);
@@ -1375,7 +1375,7 @@ implements OrderRun {
                 this.Y.remove(blockPos);
                 continue;
             }
-            if (!this.Y.containsKey(blockPos) || this.Y.get(blockPos) == this.m.world.getBlockEntity(blockPos)) continue;
+            if (!this.Y.containsKey(blockPos) || this.Y.get(blockPos) == this.mV.world.getBlockEntity(blockPos)) continue;
             this.JZ.remove(blockPos);
             this.Jw.remove(blockPos);
             this.Y.remove(blockPos);
@@ -1387,15 +1387,15 @@ implements OrderRun {
     }
 
     private Box c() {
-        return com.blacklist.loader.features.donut.l.y(this.v, this.m.world.getBlockState(this.v).get(ShulkerBoxBlock.FACING));
+        return com.blacklist.loader.features.donut.l.y(this.v, this.mV.world.getBlockState(this.v).get(ShulkerBoxBlock.FACING));
     }
 
     private boolean F() {
-        return !this.c().intersects(this.m.player.getBoundingBox());
+        return !this.c().intersects(this.mV.player.getBoundingBox());
     }
 
     private Vec3d j() {
-        return com.blacklist.loader.features.donut.l.O(this.v, this.m.player.getEntityPos(), this.m.player.getBoundingBox(), this.c(), box2 -> this.m.world.isSpaceEmpty(this.m.player, (Box)box2), vec3d -> !this.S.contains(vec3d) && this.G(vec3d.add(0.0, this.m.player.getStandingEyeHeight(), 0.0)) != null);
+        return com.blacklist.loader.features.donut.l.O(this.v, this.mV.player.getEntityPos(), this.mV.player.getBoundingBox(), this.c(), box2 -> this.mV.world.isSpaceEmpty(this.mV.player, (Box)box2), vec3d -> !this.S.contains(vec3d) && this.G(vec3d.add(0.0, this.mV.player.getStandingEyeHeight(), 0.0)) != null);
     }
 
     private BlockHitResult G(Vec3d vec3d3) {
@@ -1403,9 +1403,9 @@ implements OrderRun {
         if (com.blacklist.loader.features.donut.l.V(this.v, vec3d3) > d2 * d2) {
             return null;
         }
-        List<Entity> list = this.m.world.getOtherEntities(this.m.player, new Box(this.v).union(new Box(vec3d3, vec3d3)).expand(1.0), entity -> entity.canHit() && !entity.isSpectator());
+        List<Entity> list = this.mV.world.getOtherEntities(this.mV.player, new Box(this.v).union(new Box(vec3d3, vec3d3)).expand(1.0), entity -> entity.canHit() && !entity.isSpectator());
         return com.blacklist.loader.features.donut.l.W(this.v, vec3d3, d2, (vec3d, vec3d2) -> {
-            BlockHitResult blockHitResult = this.m.world.raycast(new RaycastContext((Vec3d)vec3d, (Vec3d)vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.m.player));
+            BlockHitResult blockHitResult = this.mV.world.raycast(new RaycastContext((Vec3d)vec3d, (Vec3d)vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.mV.player));
             if (blockHitResult.getType() != HitResult.Type.BLOCK) {
                 return null;
             }
@@ -1495,13 +1495,13 @@ implements OrderRun {
             return;
         }
         if (!this.Z) {
-            this.JU = this.m.options.pauseOnLostFocus;
+            this.JU = this.mV.options.pauseOnLostFocus;
             this.Z = true;
             BlacklistLog.info((String)"OrderDropper", (String)"AFK mouse released; pause on focus loss temporarily disabled", (Object[])new Object[0]);
         }
-        this.m.options.pauseOnLostFocus = false;
-        if (this.m.mouse.isCursorLocked()) {
-            this.m.mouse.unlockCursor();
+        this.mV.options.pauseOnLostFocus = false;
+        if (this.mV.mouse.isCursorLocked()) {
+            this.mV.mouse.unlockCursor();
         }
     }
 
@@ -1509,15 +1509,15 @@ implements OrderRun {
         if (!this.Z) {
             return;
         }
-        this.m.options.pauseOnLostFocus = this.JU;
+        this.mV.options.pauseOnLostFocus = this.JU;
         this.Z = false;
         BlacklistLog.info((String)"OrderDropper", (String)"AFK ended; pause on focus loss restored", (Object[])new Object[0]);
     }
 
     private int P() {
-        Vec3d vec3d = this.JY == null ? this.m.player.getEntityPos() : this.JY;
+        Vec3d vec3d = this.JY == null ? this.mV.player.getEntityPos() : this.JY;
         Box box2 = new Box(vec3d, vec3d).expand(2.5, 1.5, 2.5);
-        return this.m.world.getEntitiesByClass(ItemEntity.class, box2, itemEntity -> itemEntity.isAlive() && this.P(itemEntity.getStack())).size();
+        return this.mV.world.getEntitiesByClass(ItemEntity.class, box2, itemEntity -> itemEntity.isAlive() && this.P(itemEntity.getStack())).size();
     }
 
     private static int z(ScreenHandler screenHandler) {

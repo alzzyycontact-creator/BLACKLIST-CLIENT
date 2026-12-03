@@ -571,21 +571,21 @@ implements WorkspaceHost {
             boolean bl3 = !string2.equals(string);
             string = string2;
             Button button = new Button(object.getDisplayName(), () -> {
-                boolean bl;
-                boolean bl2 = this.i == null;
-                boolean bl3 = bl = this.i != object;
-                if (bl) {
+                boolean bl2d;
+                boolean bl22d = this.i == null;
+                boolean bl32d = bl2d = this.i != object;
+                if (bl2d) {
                     GuiSounds.play(GuiSounds.Cue.SETTINGS_OPEN);
                 }
-                if (!bl2 && bl && !this.D && ModuleInspector.catalog(object) != ModuleInspector.catalog(this.i)) {
+                if (!bl22d && bl2d && !this.D && ModuleInspector.catalog(object) != ModuleInspector.catalog(this.i)) {
                     this.o.reset(0.0);
                 }
                 this.D = false;
                 this.i = object;
-                if (bl2) {
+                if (bl22d) {
                     this.X.embed(this, this.h.moduleInspector(this.K));
                 }
-                if (bl) {
+                if (bl2d) {
                     this.X.select(object);
                 }
                 this.o.to(1.0, 270);
@@ -602,7 +602,7 @@ implements WorkspaceHost {
             button.moduleActive = object.isEnabled();
             this.G.add(button);
             this.E.put(button, object);
-            if (bl3 && !string.isEmpty()) {
+            if (bl32d && !string.isEmpty()) {
                 this.Z.put(button, SectionHeading.divider(string));
             }
             FavoriteControl favoriteControl = new FavoriteControl(() -> menuPreferences.moduleFavorite(object.getName()), () -> {
@@ -617,18 +617,18 @@ implements WorkspaceHost {
             this.controls.add(button);
         }
         this.m();
-        if (n >= 0 && bl && !this.G.isEmpty()) {
+        if (n >= 0 && bl2d && !this.G.isEmpty()) {
             Object object = this.G.get(Math.min(n, this.G.size() - 1));
             for (Button button : this.G) {
                 if (this.E.get(button) != module) continue;
                 object = button;
                 break;
             }
-            this.focused = bl2 ? (Component)this.y.get(object) : object;
+            this.focused = bl22d ? (Component)this.y.get(object) : object;
             this.focused.keyboardFocus = true;
             this.focused.focused = true;
             this.focusChanged(this.focused);
-        } else if (n >= 0 && bl) {
+        } else if (n >= 0 && bl2d) {
             this.focused = this.Y;
             this.focused.keyboardFocus = true;
             this.focused.focused = true;

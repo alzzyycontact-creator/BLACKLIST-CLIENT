@@ -641,9 +641,9 @@ extends ComponentScreen {
         if (!this.horizontalInput(n) || n2 < this.contentTop || n2 >= this.contentBottom) {
             return "";
         }
-        for (Component component2 : this.content) {
+        for (Component component22d : this.content) {
             SettingControl settingControl;
-            if (!(component2 instanceof SettingControl) || !(settingControl = (SettingControl)component2).contains(n, n2)) continue;
+            if (!(component22d instanceof SettingControl) || !(settingControl = (SettingControl)component22d).contains(n, n2)) continue;
             return settingControl.description();
         }
         return "";

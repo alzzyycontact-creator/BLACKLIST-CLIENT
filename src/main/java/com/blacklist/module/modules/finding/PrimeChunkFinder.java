@@ -289,16 +289,16 @@ extends Module {
         }
         if (this.O % 20L == 0L) {
             this.c.prune(l -> {
-                ChunkPos chunkPos = new ChunkPos(l);
-                return this.n(chunkPos.x, chunkPos.z);
+                ChunkPos chunkPos2d = new ChunkPos(l);
+                return this.n(chunkPos2d.x, chunkPos2d.z);
             });
             this.b.keySet().removeIf(l -> {
-                ChunkPos chunkPos = new ChunkPos(l.longValue());
-                return !this.n(chunkPos.x, chunkPos.z);
+                ChunkPos chunkPos2d = new ChunkPos(l.longValue());
+                return !this.n(chunkPos2d.x, chunkPos2d.z);
             });
             this.u.removeIf(l -> {
-                ChunkPos chunkPos = new ChunkPos(l.longValue());
-                return !this.n(chunkPos.x, chunkPos.z);
+                ChunkPos chunkPos2d = new ChunkPos(l.longValue());
+                return !this.n(chunkPos2d.x, chunkPos2d.z);
             });
             this.f.values().removeIf(l -> l < this.O);
         }

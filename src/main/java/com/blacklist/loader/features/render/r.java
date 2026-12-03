@@ -45,8 +45,8 @@ public final class r {
                 return null;
             }
             return r.N(blockPos2, Direction.DOWN, blockPos -> {
-                BlockState blockState = (BlockState)function.apply((BlockPos)blockPos);
-                return blockState.isOf(Blocks.POINTED_DRIPSTONE) && blockState.get(Properties.VERTICAL_DIRECTION) != Direction.DOWN ? Blocks.AIR.getDefaultState() : blockState;
+                BlockState blockState2d = (BlockState)function.apply((BlockPos)blockPos);
+                return blockState2d.isOf(Blocks.POINTED_DRIPSTONE) && blockState2d.get(Properties.VERTICAL_DIRECTION) != Direction.DOWN ? Blocks.AIR.getDefaultState() : blockState2d;
             }, Blocks.POINTED_DRIPSTONE) >= 5 ? f.P : null;
         }
         return null;

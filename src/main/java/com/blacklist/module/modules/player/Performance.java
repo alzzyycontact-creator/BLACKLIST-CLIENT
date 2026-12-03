@@ -76,9 +76,9 @@ extends Module {
         PostEffects.Quality quality = EffectBudgets.preference();
         ModeSetting modeSetting3 = new ModeSetting("Effects", "Particle detail, glow and refraction for trails and weather", quality == PostEffects.Quality.Medium ? "Balanced" : quality.name(), "Off", "Low", "Balanced", "High", "Ultra");
         modeSetting3.onChange(string -> {
-            PostEffects.Quality quality;
-            PostEffects.Quality quality2 = quality = string.equals("Balanced") ? PostEffects.Quality.Medium : PostEffects.Quality.valueOf(string);
-            if (!MenuServices.setEffectsQuality(quality)) {
+            PostEffects.Quality quality2d;
+            PostEffects.Quality quality2 = quality2d = string.equals("Balanced") ? PostEffects.Quality.Medium : PostEffects.Quality.valueOf(string);
+            if (!MenuServices.setEffectsQuality(quality2d)) {
                 PostEffects.Quality quality3 = MenuServices.preferences().effectsQuality;
                 modeSetting3.setValue(quality3 == PostEffects.Quality.Medium ? "Balanced" : quality3.name());
             }

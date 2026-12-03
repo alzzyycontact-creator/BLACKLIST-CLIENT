@@ -187,29 +187,29 @@ public final class ls {
         Object object;
         Object object22;
         if (bl) {
-            block0: for (Object object22 : this.K) {
-                if (((j)object22).v == null || ls.b(((j)object22).v) || ((j)object22).R < 0 || !((j)object22).x) continue;
-                ((j)object22).x = false;
-                object = "stock:" + ((j)object22).R;
-                if (this.V((String)object) != null || map.getOrDefault(object, -1) != ((j)object22).r) continue;
+            block0: for (Object object222d : this.K) {
+                if (((j)object222d).v == null || ls.b(((j)object222d).v) || ((j)object222d).R < 0 || !((j)object222d).x) continue;
+                ((j)object222d).x = false;
+                object = "stock:" + ((j)object222d).R;
+                if (this.V((String)object) != null || map.getOrDefault(object, -1) != ((j)object222d).r) continue;
                 for (Object object3 : this.K) {
-                    if (!ls.b(((j)object3).v) || ((j)object3).r != ((j)object22).r || map.getOrDefault(((j)object3).v, -1) >= 1) continue;
+                    if (!ls.b(((j)object3).v) || ((j)object3).r != ((j)object222d).r || map.getOrDefault(((j)object3).v, -1) >= 1) continue;
                     int n3 = Integer.parseInt(((j)object3).v.substring(6));
-                    this.f(((j)object22).R, n3);
+                    this.f(((j)object222d).R, n3);
                     ((j)object3).v = object;
-                    ((j)object22).R = n3;
+                    ((j)object222d).R = n3;
                     continue block0;
                 }
             }
         }
-        for (Object object22 : this.K) {
-            if (((j)object22).v == null || ls.b(((j)object22).v) && !bl || map.getOrDefault(((j)object22).v, -1) == ((j)object22).r) continue;
-            ((j)object22).z = ls.b(((j)object22).v);
-            if (((j)object22).z) {
-                ((j)object22).R = Integer.parseInt(((j)object22).v.substring(6));
-                ((j)object22).x = false;
+        for (Object object222d : this.K) {
+            if (((j)object222d).v == null || ls.b(((j)object222d).v) && !bl || map.getOrDefault(((j)object222d).v, -1) == ((j)object222d).r) continue;
+            ((j)object222d).z = ls.b(((j)object222d).v);
+            if (((j)object222d).z) {
+                ((j)object222d).R = Integer.parseInt(((j)object222d).v.substring(6));
+                ((j)object222d).x = false;
             }
-            ((j)object22).v = null;
+            ((j)object222d).v = null;
         }
         ArrayList<String> arrayList = new ArrayList<String>(map.keySet());
         arrayList.sort(Comparator.comparing(string -> ls.b(string) ? 1 : 0).thenComparing(string -> string));

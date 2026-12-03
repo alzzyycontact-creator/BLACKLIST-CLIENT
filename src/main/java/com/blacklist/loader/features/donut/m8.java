@@ -55,7 +55,6 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.entity.SpawnReason;
-import net.minecraft.util.math.random.Random;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -729,7 +728,7 @@ public final class m8 {
         }
         Vec3d vec3d3 = vec3d2 = vec3d != null ? vec3d : itemFrameEntity.getBoundingBox().getCenter();
         if (minecraftClient.getSoundManager() != null) {
-            minecraftClient.getSoundManager().play(new PositionedSoundInstance(SoundEvents.ENTITY_ARROW_HIT.id(), SoundCategory.NEUTRAL, 2.0f, 0.8f + this.c.nextFloat() * 0.4f, Random.create(), false, 0, SoundInstance.AttenuationType.NONE, vec3d2.x, vec3d2.y, vec3d2.z, false));
+            minecraftClient.getSoundManager().play(new PositionedSoundInstance(SoundEvents.ENTITY_ARROW_HIT.id(), SoundCategory.NEUTRAL, 2.0f, 0.8f + this.c.nextFloat() * 0.4f, net.minecraft.util.math.random.Random.create(), false, 0, SoundInstance.AttenuationType.NONE, vec3d2.x, vec3d2.y, vec3d2.z, false));
         }
     }
 
@@ -820,8 +819,8 @@ public final class m8 {
         int[] nArray = new int[9];
         boolean bl = false;
         for (Object object22 : generic3x3ContainerScreenHandler.slots) {
-            if (((Slot)object22).inventory instanceof PlayerInventory || ((Slot)object22).getIndex() < 0 || ((Slot)object22).getIndex() > 8 || !((Slot)object22).hasStack() || !m8.c((ItemStack)(object = ((Slot)object22).getStack()))) continue;
-            nArray[((Slot)object22).getIndex()] = ((ItemStack)object).getCount();
+            if (((Slot)object222d).inventory instanceof PlayerInventory || ((Slot)object222d).getIndex() < 0 || ((Slot)object222d).getIndex() > 8 || !((Slot)object222d).hasStack() || !m8.c((ItemStack)(object = ((Slot)object222d).getStack()))) continue;
+            nArray[((Slot)object222d).getIndex()] = ((ItemStack)object).getCount();
             bl = true;
         }
         if (!bl) {
@@ -831,7 +830,7 @@ public final class m8 {
         if (string == null) {
             return;
         }
-        object22 = this.d.get(string);
+        object222d = this.d.get(string);
         this.d.put(string, nArray);
         object = this.Y.get(string);
         if (object == null) {
@@ -839,7 +838,7 @@ public final class m8 {
             this.Y.put(string, (int[])object);
         }
         for (int i2 = 0; i2 < ((Object)object).length; ++i2) {
-            object[i2] = nArray[i2] == 0 ? (Object)false : (object22 == null || object22[i2] == false ? (Object)nArray[i2] : (Object)Math.min((int)object[i2], nArray[i2]));
+            object[i2] = nArray[i2] == 0 ? (Object)false : (object222d == null || object222d[i2] == false ? (Object)nArray[i2] : (Object)Math.min((int)object[i2], nArray[i2]));
         }
         Integer n3 = this.P.remove(string);
         int n4 = n2 = n3 == null ? 0 : n3;

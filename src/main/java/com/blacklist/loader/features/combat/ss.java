@@ -329,7 +329,7 @@ implements AuraControl {
             double var46_51 = var19_18;
             boolean var48_52 = true;
             if (((Boolean)var2_2.entityRaycast().getValue()).booleanValue()) {
-                net.minecraft.entity.EntityHitResult var49_53 = AuraRaycast.entity((ClientPlayerEntity)var5_5, (float)var41_46.yaw, (float)var41_46.pitch, (double)var19_18, (boolean)var12_12);
+                net.minecraft.util.hit.EntityHitResult var49_53 = AuraRaycast.entity((ClientPlayerEntity)var5_5, (float)var41_46.yaw, (float)var41_46.pitch, (double)var19_18, (boolean)var12_12);
                 var48_52 = false;
                 Entity var51_54;
                 LivingEntity var50_56;

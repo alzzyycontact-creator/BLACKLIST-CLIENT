@@ -87,8 +87,8 @@ final class InstallTokens {
             if (!string.isEmpty() && !jsonObject.has("protectedInstallToken") && CredentialProtection.canProtect()) {
                 try {
                     CredentialFiles.locked(InstallTokens.f(path), () -> {
-                        JsonObject jsonObject = CredentialFiles.read(path);
-                        if (!jsonObject.has("protectedInstallToken") && string.equals(this.Z(jsonObject))) {
+                        JsonObject jsonObject2d = CredentialFiles.read(path);
+                        if (!jsonObject2d.has("protectedInstallToken") && string.equals(this.Z(jsonObject2d))) {
                             this.A(path, string, true);
                         }
                         return null;

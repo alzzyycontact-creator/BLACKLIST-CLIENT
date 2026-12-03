@@ -65,9 +65,9 @@ public final class DeviceIdentity {
             if (!jsonObject.has("protectedPrivateKey") && CredentialProtection.canProtect()) {
                 try {
                     CredentialFiles.locked(path3, () -> {
-                        JsonObject jsonObject = CredentialFiles.read(path2);
-                        if (!jsonObject.has("protectedPrivateKey")) {
-                            DeviceIdentity.I(path2, DeviceIdentity.A(jsonObject, credentialProtection), credentialProtection, true);
+                        JsonObject jsonObject2d = CredentialFiles.read(path2);
+                        if (!jsonObject2d.has("protectedPrivateKey")) {
+                            DeviceIdentity.I(path2, DeviceIdentity.A(jsonObject2d, credentialProtection), credentialProtection, true);
                         }
                         return null;
                     });

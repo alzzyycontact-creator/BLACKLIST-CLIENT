@@ -67,7 +67,7 @@ public class HandledScreenMixin {
     @Shadow
     private int heldButtonType;
     private boolean N;
-    private boolean y;
+    private boolean y2d;
 
     @Shadow
     protected List<Text> getTooltipFromItem(ItemStack itemStack) {

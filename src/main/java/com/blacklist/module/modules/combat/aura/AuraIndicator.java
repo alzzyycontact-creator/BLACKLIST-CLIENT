@@ -136,14 +136,14 @@ public final class AuraIndicator {
                 int n = (int)Math.floor(d2);
                 int n2 = (int)Math.floor(d3);
                 long l2 = BlockPos.asLong((int)n, (int)0, (int)n2);
-                List list = hashMap.computeIfAbsent(l2, l -> {
+                List list = hashMap.computeIfAbsent(l2, l2d -> {
                     ArrayList<Box> arrayList = new ArrayList<Box>();
                     int n3 = (int)Math.floor(d5 - 2.5);
                     while ((double)n3 <= Math.ceil(d5 + 3.1)) {
                         BlockPos blockPos = new BlockPos(n, n3, n2);
                         if (minecraftClient.world.isChunkLoaded(blockPos)) {
-                            for (Box box : minecraftClient.world.getBlockState(blockPos).getCollisionShape((BlockView)minecraftClient.world, blockPos, shapeContext).getBoundingBoxes()) {
-                                arrayList.add(box.offset((double)n, (double)n3, (double)n2));
+                            for (Box box2d : minecraftClient.world.getBlockState(blockPos).getCollisionShape((BlockView)minecraftClient.world, blockPos, shapeContext).getBoundingBoxes()) {
+                                arrayList.add(box2d.offset((double)n, (double)n3, (double)n2));
                             }
                         }
                         ++n3;
@@ -152,19 +152,19 @@ public final class AuraIndicator {
                 });
                 return HitZoneGeometry.surface(list, d2, d3, d5);
             };
-            n = HitZoneGeometry.build(box, d, d4, sampler, aura.zoneFill());
+            n = HitZoneGeometry.build(box2d, d, d4, sampler, aura.zoneFill());
             if (g != minecraftClient.world || P != livingEntity.getId()) {
                 I = 0;
             }
             g = minecraftClient.world;
             P = livingEntity.getId();
-            y = l;
-            H = box;
+            y = l2d;
+            H = box2d;
             G = d;
             O = d4;
             q = aura.zoneFill();
         }
-        X = box.getCenter();
+        X = box2d.getCenter();
     }
 
     public static boolean glowing() {

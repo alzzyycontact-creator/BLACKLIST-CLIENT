@@ -124,7 +124,7 @@ extends Module {
                 List<String> list;
                 Files.createDirectories(path, new FileAttribute[0]);
                 try (java.util.stream.Stream<Path> object = Files.list(path);){
-                    list = object.filter(path -> Files.isRegularFile(path, new LinkOption[0]) && path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".png")).map(path -> path.getFileName().toString()).filter(string -> string.length() <= 128).sorted(String.CASE_INSENSITIVE_ORDER).limit(256L).toList();
+                    list = object.filter(path2d -> Files.isRegularFile(path2d, new LinkOption[0]) && path2d.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".png")).map(path2d -> path2d.getFileName().toString()).filter(string -> string.length() <= 128).sorted(String.CASE_INSENSITIVE_ORDER).limit(256L).toList();
                 }
                 ArrayList<String> object = new ArrayList<String>(List.of("None", "Default"));
                 ((ArrayList)object).addAll(list);

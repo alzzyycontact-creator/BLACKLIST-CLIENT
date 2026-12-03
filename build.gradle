@@ -10,6 +10,11 @@ base {
     archivesName = project.archives_base_name
 }
 
+loom {
+    // Apply our access widener to the compile/runtime Minecraft jar
+    accessWidenerPath = file("src/main/resources/blacklist.accesswidener")
+}
+
 repositories {
     mavenCentral()
     // Fabric API / loader are resolved through the Fabric maven declared in

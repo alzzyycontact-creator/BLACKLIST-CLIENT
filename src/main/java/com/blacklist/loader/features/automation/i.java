@@ -1898,15 +1898,15 @@ implements PilotFlight {
             return false;
         }
         InteractionController.requestUse((Module)this.qL, () -> {
-            int n2 = this.v();
-            if (n2 < 0) {
+            int n22d = this.v();
+            if (n22d < 0) {
                 return;
             }
             PlayerInventory playerInventory = this.O.player.getInventory();
-            playerInventory.setSelectedSlot(n2);
+            playerInventory.setSelectedSlot(n22d);
             if (this.O.interactionManager.interactItem(this.O.player, Hand.MAIN_HAND).isAccepted()) {
                 Swings.use((LivingEntity)this.O.player, (Hand)Hand.MAIN_HAND);
-                BlacklistLog.info((String)this.U(), (String)"Put on the spare elytra from hotbar slot {}", (Object[])new Object[]{n2 + 1});
+                BlacklistLog.info((String)this.U(), (String)"Put on the spare elytra from hotbar slot {}", (Object[])new Object[]{n22d + 1});
                 this.f(NotificationManager.NotifType.INFO, "Put on the spare elytra");
             }
         }, () -> this.u() && this.k && this.O.player == this.g);

@@ -193,12 +193,12 @@ public final class v {
         text.visit((value, string) -> {
             StringBuilder stringBuilder = new StringBuilder();
             Style[] StyleArray = new Style[]{value};
-            TextVisitFactory.visitFormatted(string, value, (n2, style, n3) -> {
+            TextVisitFactory.visitFormatted(string, value, (n22d, style, n32d) -> {
                 if (!StyleArray[0].equals(style)) {
                     v.s(arrayList, nArray, stringBuilder, StyleArray[0]);
                     StyleArray[0] = style;
                 }
-                stringBuilder.appendCodePoint(n3);
+                stringBuilder.appendCodePoint(n32d);
                 return true;
             });
             v.s(arrayList, nArray, stringBuilder, StyleArray[0]);
@@ -207,15 +207,15 @@ public final class v {
         MutableText mutableText = Text.empty();
         boolean bl = false;
         for (n n4 : arrayList) {
-            if (n4.P() < n2) {
-                v.C(mutableText, n4, n4.P(), Math.min(n2, n4.Q()));
+            if (n4.P() < n22d) {
+                v.C(mutableText, n4, n4.P(), Math.min(n22d, n4.Q()));
             }
-            if (!bl && n4.Q() > n2) {
+            if (!bl && n4.Q() > n22d) {
                 mutableText.append(Text.literal(string2).setStyle(n4.Z()));
                 bl = true;
             }
-            if (n4.Q() <= n3) continue;
-            v.C(mutableText, n4, Math.max(n3, n4.P()), n4.Q());
+            if (n4.Q() <= n32d) continue;
+            v.C(mutableText, n4, Math.max(n32d, n4.P()), n4.Q());
         }
         return mutableText;
     }

@@ -68,21 +68,21 @@ public final class wn {
             this.Y(this.J.keySet().iterator().next());
         }
         v[] vArray = this.J.computeIfAbsent(l9, l5 -> {
-            v[] vArray = new v[this.Y + 2];
-            Arrays.fill((Object[])vArray, (Object)v.d);
-            return vArray;
+            v[] vArray2d = new v[this.Y + 2];
+            Arrays.fill((Object[])vArray2d, (Object)v.d);
+            return vArray2d;
         });
         int n7 = 0;
-        for (n6 = 0; n6 < vArray.length; ++n6) {
+        for (n6 = 0; n6 < vArray2d.length; ++n6) {
             if (bitSet != null && bitSet.get(n6)) {
-                vArray[n6] = n7 < list.size() ? list.get(n7) : v.d;
+                vArray2d[n6] = n7 < list.size() ? list.get(n7) : v.d;
                 ++n7;
                 continue;
             }
             if (bitSet2 == null || !bitSet2.get(n6)) continue;
-            vArray[n6] = v.B;
+            vArray2d[n6] = v.B;
         }
-        n6 = wn.J(vArray, this.Y, this.S) && this.K.add(l9) ? 1 : 0;
+        n6 = wn.J(vArray2d, this.Y, this.S) && this.K.add(l9) ? 1 : 0;
         return n6 != 0 || bl;
     }
 

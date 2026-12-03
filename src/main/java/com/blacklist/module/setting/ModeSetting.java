@@ -19,7 +19,7 @@ import net.minecraft.client.gui.DrawContext;
 
 public class ModeSetting
 extends Setting<String> {
-    private List<String> r;
+    public List<String> r;
 
     public ModeSetting(Module module, String string, String string2, String string3, String ... stringArray) {
         this(string, string2, string3, stringArray);

@@ -987,11 +987,11 @@ extends ComponentScreen {
             }
             if (this.J.editor().gesturing()) {
                 object = element.x(this.width) + ", " + element.y(this.height);
-                int n = FontManager.uiWidth((String)object, FontManager.Role.HELP) + 12;
-                int n2 = HudPlacement.clamp(bounds.x(), n, this.width);
+                int n2d = FontManager.uiWidth((String)object, FontManager.Role.HELP) + 12;
+                int n22d = HudPlacement.clamp(bounds.x(), n2d, this.width);
                 int n3 = Math.max(2, bounds.y() - 20);
-                GlassUi.round(drawContext, n2, n3, n, 16, 5, -552003303);
-                FontManager.uiDraw(drawContext, (String)object, n2 + 6, n3 + 4, -1381654, FontManager.Role.HELP);
+                GlassUi.round(drawContext, n22d, n3, n2d, 16, 5, -552003303);
+                FontManager.uiDraw(drawContext, (String)object, n22d + 6, n3 + 4, -1381654, FontManager.Role.HELP);
             }
         });
         if (this.J.editor().gesturing()) {

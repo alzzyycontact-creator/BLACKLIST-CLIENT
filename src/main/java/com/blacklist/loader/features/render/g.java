@@ -209,8 +209,8 @@ implements TargetEffect {
         this.N.clear();
         this.G = 0;
         this.Z = 0;
-        for (Object object2 : this.A) {
-            object2.clear();
+        for (Object object22d : this.A) {
+            object22d.clear();
         }
         if (!bl) {
             return;
@@ -225,7 +225,7 @@ implements TargetEffect {
         this.L(livingEntity, vec3d);
         this.f = true;
         this.O = (Boolean)settings.bloom().getValue();
-        object2 = MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
+        object22d = MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
         double d4 = (double)livingEntity.getWidth() * 0.75 + 0.35;
         double d5 = livingEntity.getHeight();
         int n2 = (Boolean)settings.theme().getValue() != false ? Theme.accent : (Integer)settings.color().getValue();
@@ -233,13 +233,13 @@ implements TargetEffect {
         int n4 = livingEntity.maxHurtTime > 0 ? livingEntity.maxHurtTime : 10;
         double d6 = d2 = livingEntity.hurtTime > 0 ? (double)Math.clamp(((float)livingEntity.hurtTime - f2) / (float)n4, 0.0f, 1.0f) : 0.0;
         if (settings.style().is("Holo Diamonds")) {
-            this.z(vec3d, d4, d5, d3, (Vec3d)object2, n2, n3);
+            this.z(vec3d, d4, d5, d3, (Vec3d)object22d, n2, n3);
         } else if (settings.style().is("Lock On")) {
-            this.u(vec3d, livingEntity.getWidth(), d5, d3, (Vec3d)object2, d2, n2);
+            this.u(vec3d, livingEntity.getWidth(), d5, d3, (Vec3d)object22d, d2, n2);
         } else if (settings.style().is("Lightning")) {
             this.W(vec3d, d4, d5, d3, n2, n3);
         } else if (settings.style().is("Hex Shield")) {
-            this.h(vec3d, d4, d5, d3, (Vec3d)object2, d2, n2, n3);
+            this.h(vec3d, d4, d5, d3, (Vec3d)object22d, d2, n2, n3);
         } else if (settings.style().is("Orbit") || settings.style().is("Helix")) {
             boolean bl2 = settings.style().is("Helix");
             for (int i2 = 0; i2 < 2; ++i2) {
@@ -279,7 +279,7 @@ implements TargetEffect {
             this.P(vec3d.add(0.0, 0.055, 0.0), d4 * 1.05, (Double)settings.width().getValue() * 2.0, ColorUtil.fade((int)n3, (double)0.55));
         }
         for (TrailGeometry.Path path : this.A) {
-            path.join((Vec3d)object2);
+            path.join((Vec3d)object22d);
         }
     }
 

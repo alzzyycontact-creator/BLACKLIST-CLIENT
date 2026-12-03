@@ -242,7 +242,7 @@ implements DesktopSpotify {
                 try {
                     return process.getInputStream().readNBytes(16385);
                 }
-                catch (IOException iOException) {
+                catch (IOException iOException2d) {
                     return new byte[0];
                 }
             });

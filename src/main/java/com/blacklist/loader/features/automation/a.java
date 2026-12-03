@@ -2304,18 +2304,18 @@ implements AreaDig {
         BlockPos blockPos2;
         int[] nArray = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
         int[] nArray2 = new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
-        for (BlockPos blockPos2 : set) {
-            nArray[0] = Math.min(nArray[0], blockPos2.getX());
-            nArray[1] = Math.min(nArray[1], blockPos2.getY());
-            nArray[2] = Math.min(nArray[2], blockPos2.getZ());
-            nArray2[0] = Math.max(nArray2[0], blockPos2.getX());
-            nArray2[1] = Math.max(nArray2[1], blockPos2.getY());
-            nArray2[2] = Math.max(nArray2[2], blockPos2.getZ());
+        for (BlockPos blockPos22d : set) {
+            nArray[0] = Math.min(nArray[0], blockPos22d.getX());
+            nArray[1] = Math.min(nArray[1], blockPos22d.getY());
+            nArray[2] = Math.min(nArray[2], blockPos22d.getZ());
+            nArray2[0] = Math.max(nArray2[0], blockPos22d.getX());
+            nArray2[1] = Math.max(nArray2[1], blockPos22d.getY());
+            nArray2[2] = Math.max(nArray2[2], blockPos22d.getZ());
         }
         z.l l5 = z.l.T(nArray, nArray2);
         this.gy = string.isBlank() ? "the block set" : string;
-        blockPos2 = this.R();
-        double d2 = Math.max(Math.max(l5.v() - blockPos2.getX(), blockPos2.getX() - l5.Q()), Math.max(l5.T() - blockPos2.getZ(), blockPos2.getZ() - l5.H()));
+        blockPos22d = this.R();
+        double d2 = Math.max(Math.max(l5.v() - blockPos22d.getX(), blockPos22d.getX() - l5.Q()), Math.max(l5.T() - blockPos22d.getZ(), blockPos22d.getZ() - l5.H()));
         if (d2 > 24.0) {
             this.s("stand next to " + this.gy + " to mine it out (you are " + (int)d2 + " blocks away)");
             return;
@@ -2327,7 +2327,7 @@ implements AreaDig {
             return;
         }
         this.aH = set;
-        this.H = new z(l5, ((Double)this.LX.getValue()).intValue(), ((Double)this.LG.getValue()).intValue(), blockPos2.getX(), blockPos2.getZ());
+        this.H = new z(l5, ((Double)this.LX.getValue()).intValue(), ((Double)this.LG.getValue()).intValue(), blockPos22d.getX(), blockPos22d.getZ());
         this.LK = this.gw.world;
         this.Re = this.gw.player;
         this.Ld.J();
@@ -3604,16 +3604,16 @@ implements AreaDig {
         double d3 = this.a() - 0.4;
         Vec3d vec3d = Vec3d.ofCenter(blockPos);
         return (n6, n7) -> {
-            int n8 = this.H.X() ? n7 : n6;
+            int n82d = this.H.X() ? n7 : n6;
             int n9 = this.H.X() ? n6 : n7;
             int n10 = (n5 - n9) * n3;
-            if (n10 < 1 || n10 > n8) {
+            if (n10 < 1 || n10 > n82d) {
                 return false;
             }
-            if (n8 == n4) {
+            if (n82d == n4) {
                 return true;
             }
-            if (Math.abs(n8 - n4) != 1 || n10 < 2) {
+            if (Math.abs(n82d - n4) != 1 || n10 < 2) {
                 return false;
             }
             Vec3d vec3d2 = new Vec3d((double)n6 + 0.5, d2, (double)n7 + 0.5);

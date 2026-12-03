@@ -55,11 +55,11 @@ public final class s5 {
         d d22;
         d d3 = null;
         int n4 = 1000;
-        for (d d22 : list) {
-            boolean bl2 = d22.H() == n2;
-            int n5 = s5.i(d22, bl2, j2, n3, f2, bl);
-            if (d3 != null && !s5.J(d22, bl2, n5, d3, d3.H() == n2, n4)) continue;
-            d3 = d22;
+        for (d d222d : list) {
+            boolean bl2 = d222d.H() == n2;
+            int n5 = s5.i(d222d, bl2, j2, n3, f2, bl);
+            if (d3 != null && !s5.J(d222d, bl2, n5, d3, d3.H() == n2, n4)) continue;
+            d3 = d222d;
             n4 = n5;
         }
         if (d3 == null) {
@@ -69,21 +69,21 @@ public final class s5 {
         if (j2 != j.Y || n4 == 0 || list2.isEmpty()) {
             return x2;
         }
-        d22 = null;
+        d222d = null;
         for (d d4 : list) {
-            if (d22 != null && !s5.J(d4, false, 0, d22, false, 0)) continue;
-            d22 = d4;
+            if (d222d != null && !s5.J(d4, false, 0, d222d, false, 0)) continue;
+            d222d = d4;
         }
         Object object = null;
         int n6 = 1000;
         for (c c2 : list2) {
-            if (c2.a() == n2 || c2.a() == d22.H()) continue;
-            int n7 = s5.w(c2, d22, bl);
+            if (c2.a() == n2 || c2.a() == d222d.H()) continue;
+            int n7 = s5.w(c2, d222d, bl);
             if (object != null && n7 >= n6 && (n7 != n6 || !(c2.C() != ((c)object).C() ? c2.C() : c2.a() < ((c)object).a()))) continue;
             object = c2;
             n6 = n7;
         }
-        return object != null && n6 < n4 ? new x(d22.H(), n6, true, d22.B(), false, ((c)object).a()) : x2;
+        return object != null && n6 < n4 ? new x(d222d.H(), n6, true, d222d.B(), false, ((c)object).a()) : x2;
     }
 
     private static boolean J(d d2, boolean bl, int n2, d d3, boolean bl2, int n3) {

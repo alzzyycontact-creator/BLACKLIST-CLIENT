@@ -117,14 +117,14 @@ public final class la {
         r = bl3;
         HashMap<Integer, l6.m> hashMap2 = new HashMap<Integer, l6.m>();
         hashMap.forEach((n2, itemStack) -> {
-            int n3;
-            String string = RealItemProtection.signature((ItemStack)itemStack);
+            int n32d;
+            String string2d = RealItemProtection.signature((ItemStack)itemStack);
             l6.m m10 = t.get(n2);
-            int n4 = n3 = RealItemProtection.isProtected((ItemStack)itemStack) ? itemStack.getCount() : 0;
-            if (n3 > 0 && m10 != null && m10.Y().equals(string)) {
-                n3 = Math.min(n3, m10.q());
+            int n42d = n32d = RealItemProtection.isProtected((ItemStack)itemStack) ? itemStack.getCount() : 0;
+            if (n32d > 0 && m10 != null && m10.Y().equals(string2d)) {
+                n32d = Math.min(n32d, m10.q());
             }
-            hashMap2.put((Integer)n2, new l6.m(string, itemStack.getCount(), n3));
+            hashMap2.put((Integer)n2, new l6.m(string2d, itemStack.getCount(), n32d));
         });
         if (bl) {
             t.entrySet().removeIf(entry -> !hashMap2.containsKey(entry.getKey()) || !((l6.m)hashMap2.get(entry.getKey())).Y().equals(((l6.m)entry.getValue()).Y()) || ((l6.m)hashMap2.get(entry.getKey())).n() != ((l6.m)entry.getValue()).n());

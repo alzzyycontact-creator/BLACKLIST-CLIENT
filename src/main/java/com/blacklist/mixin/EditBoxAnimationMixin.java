@@ -80,16 +80,16 @@ public abstract class EditBoxAnimationMixin {
         try {
             orderedText.accept((n4, style, n5) -> {
                 int n6 = cursor.next(n5);
-                OrderedText orderedText = OrderedText.styled((int)n5, (Style)style);
+                OrderedText orderedText2d = OrderedText.styled((int)n5, (Style)style);
                 drawContext.getMatrices().pushMatrix();
                 drawContext.getMatrices().translate(fArray[0], (float)this.l.offset(n6));
                 try {
-                    operation.call(new Object[]{drawContext, textRenderer, orderedText, n, n2, this.l.color(n3, n6), bl});
+                    operation.call(new Object[]{drawContext, textRenderer, orderedText2d, n, n2, this.l.color(n3, n6), bl});
                 }
                 finally {
                     drawContext.getMatrices().popMatrix();
                 }
-                fArray[0] = fArray[0] + textRenderer.getTextHandler().getWidth(orderedText);
+                fArray[0] = fArray[0] + textRenderer.getTextHandler().getWidth(orderedText2d);
                 return true;
             });
         }

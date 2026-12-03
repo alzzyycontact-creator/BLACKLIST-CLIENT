@@ -338,9 +338,9 @@ extends Component {
             return null;
         }
         return S.computeIfAbsent(identifier2, identifier -> {
-            Identifier identifier2 = Identifier.of((String)identifier.getNamespace(), (String)("textures/" + identifier.getPath() + ".png"));
+            Identifier identifier22d = Identifier.of((String)identifier.getNamespace(), (String)("textures/" + identifier.getPath() + ".png"));
             try {
-                Optional optional = MinecraftClient.getInstance().getResourceManager().getResource(identifier2);
+                Optional optional = MinecraftClient.getInstance().getResourceManager().getResource(identifier22d);
                 if (optional.isEmpty()) {
                     return Optional.empty();
                 }
@@ -390,7 +390,7 @@ extends Component {
             catch (IOException | RuntimeException exception) {
                 if (!n) {
                     n = true;
-                    BlacklistLog.warn("Auto Builder", "Schematic preview could not read {}: {}; drawing map colors for it", identifier2, exception.toString());
+                    BlacklistLog.warn("Auto Builder", "Schematic preview could not read {}: {}; drawing map colors for it", identifier22d, exception.toString());
                 }
                 return Optional.empty();
             }

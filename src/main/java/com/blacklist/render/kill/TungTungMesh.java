@@ -201,34 +201,34 @@ public final class TungTungMesh {
             while (!arrayDeque.isEmpty()) {
                 object7 = (Key)arrayDeque.removeFirst();
                 ((ArrayList)object8).add(object7);
-                for (Key key42 : (Set)hashMap3.get(object7)) {
-                    if (!hashSet.add(key42)) continue;
-                    arrayDeque.addLast(key42);
+                for (Key key422d : (Set)hashMap3.get(object7)) {
+                    if (!hashSet.add(key422d)) continue;
+                    arrayDeque.addLast(key422d);
                 }
             }
             object7 = new float[5];
             Iterator iterator = ((ArrayList)object8).iterator();
             while (iterator.hasNext()) {
-                key42 = (Key)iterator.next();
+                key422d = (Key)iterator.next();
                 for (n = 0; n < 5; ++n) {
                     int n8 = n;
-                    object7[n8] = object7[n8] + fArray[(Integer)hashMap2.get(key42) * 5 + n] / (float)((ArrayList)object8).size();
+                    object7[n8] = object7[n8] + fArray[(Integer)hashMap2.get(key422d) * 5 + n] / (float)((ArrayList)object8).size();
                 }
             }
             iterator = ((ArrayList)object8).iterator();
             while (iterator.hasNext()) {
-                key42 = (Key)iterator.next();
-                ((HashMap)object3).put(key42, object7);
+                key422d = (Key)iterator.next();
+                ((HashMap)object3).put(key422d, object7);
             }
         }
         object2 = new ArrayList();
-        for (Object object8 : arrayList3) {
-            int n9 = data.colors()[((Edge)object8).from];
+        for (Object object82d : arrayList3) {
+            int n9 = data.colors()[((Edge)object82d).from];
             int n10 = -16777216;
             for (int i = 0; i < 24; i += 8) {
                 n10 |= (int)((double)(n9 >>> i & 0xFF) * 0.72) << i;
             }
-            ((ArrayList)object2).add(new Cap(((Edge)object8).to, ((Edge)object8).from, (float[])((HashMap)object3).get(TungTungMesh.a(fArray, ((Edge)object8).from)), n10, object4[((Edge)object8).face]));
+            ((ArrayList)object2).add(new Cap(((Edge)object82d).to, ((Edge)object82d).from, (float[])((HashMap)object3).get(TungTungMesh.a(fArray, ((Edge)object82d).from)), n10, object4[((Edge)object82d).face]));
         }
         int n11 = 0;
         for (Object object9 : (Object)object4) {

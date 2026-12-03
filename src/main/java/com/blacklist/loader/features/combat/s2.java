@@ -105,7 +105,7 @@ implements CrystalPlanner {
     private static final int A = 20;
     private static final int b = 20;
     private final MinecraftClient L = MinecraftClient.getInstance();
-    private CrystalPlanner.Host z;
+    private CrystalPlanner.Host zV;
     private v Y;
     private long C;
     private String p = "";
@@ -116,7 +116,7 @@ implements CrystalPlanner {
     private int Q;
     private int X;
     private int y;
-    private int l;
+    private int lV;
     private int O;
     private final Map<List<Object>, k> M = new HashMap<List<Object>, k>();
     private long x = Long.MIN_VALUE;
@@ -186,7 +186,7 @@ implements CrystalPlanner {
     }
 
     public void reset(CrystalPlanner.Host host) {
-        this.z = host;
+        this.zV = host;
         this.S.clear();
         this.u();
         this.t();
@@ -205,20 +205,20 @@ implements CrystalPlanner {
     }
 
     public void forget() {
-        if (this.z != null) {
-            this.reset(this.z);
+        if (this.zV != null) {
+            this.reset(this.zV);
         }
     }
 
     public void dTapChanged(CrystalPlanner.Host host) {
-        this.z = host;
+        this.zV = host;
         this.H.clear();
         this.M.clear();
         this.u();
     }
 
     public void launchHitChanged(CrystalPlanner.Host host) {
-        this.z = host;
+        this.zV = host;
         this.g = null;
         this.u();
     }
@@ -228,7 +228,7 @@ implements CrystalPlanner {
     }
 
     public void rotationChanged(CrystalPlanner.Host host) {
-        this.z = host;
+        this.zV = host;
         this.u();
         this.t();
     }
@@ -252,18 +252,18 @@ implements CrystalPlanner {
     }
 
     private boolean D(LivingEntity livingEntity) {
-        if (livingEntity == this.L.player || livingEntity.isSpectator() || livingEntity.getEntityWorld() != this.L.world || (double)this.L.player.distanceTo(livingEntity) > this.z.targetRange() || this.L.player.isTeammate(livingEntity)) {
+        if (livingEntity == this.L.player || livingEntity.isSpectator() || livingEntity.getEntityWorld() != this.L.world || (double)this.L.player.distanceTo(livingEntity) > this.zV.targetRange() || this.L.player.isTeammate(livingEntity)) {
             return false;
         }
         if (livingEntity instanceof PlayerEntity) {
             PlayerEntity playerEntity = (PlayerEntity)livingEntity;
-            if (!this.z.players() || playerEntity.getAbilities().invulnerable) {
+            if (!this.zV.players() || playerEntity.getAbilities().invulnerable) {
                 return false;
             }
             MiddleClickFriend middleClickFriend = (MiddleClickFriend)ControlServices.module(MiddleClickFriend.class);
             return middleClickFriend == null || !middleClickFriend.isFriend(playerEntity.getName().getString());
         }
-        return this.z.mobs() && livingEntity instanceof Monster;
+        return this.zV.mobs() && livingEntity instanceof Monster;
     }
 
     private w m(Vec3d vec3d, List<LivingEntity> list) {
@@ -275,7 +275,7 @@ implements CrystalPlanner {
     }
 
     private double X(LivingEntity livingEntity) {
-        return s2.D(s2.M(livingEntity), this.z.minDamage(), this.z.facePlaceHealth());
+        return s2.D(s2.M(livingEntity), this.zV.minDamage(), this.zV.facePlaceHealth());
     }
 
     private Vec3d[] S(LivingEntity livingEntity) {
@@ -357,11 +357,11 @@ implements CrystalPlanner {
     }
 
     private int X() {
-        return Math.max(Math.max(1, this.z.breakDelay()), 2 * this.m() + 2);
+        return Math.max(Math.max(1, this.zV.breakDelay()), 2 * this.m() + 2);
     }
 
     private boolean h() {
-        return this.z.dTap() && this.z.chainCrystals();
+        return this.zV.dTap() && this.zV.chainCrystals();
     }
 
     private static boolean k(LivingEntity livingEntity, Vec3d vec3d, Vec3d[] Vec3dArray, int n2) {
@@ -374,12 +374,12 @@ implements CrystalPlanner {
     }
 
     private int R() {
-        int n2 = (int)this.z.responseTimeout();
+        int n2 = (int)this.zV.responseTimeout();
         return this.h() ? Math.min(n2, this.m() + 3) : n2;
     }
 
     private boolean d(Vec3d vec3d) {
-        return !this.z.antiSelf() || sw.C(sw.L(this.L.player, vec3d, null), this.z.maxSelf(), this.L.player.getHealth() + this.L.player.getAbsorptionAmount());
+        return !this.zV.antiSelf() || sw.C(sw.L(this.L.player, vec3d, null), this.zV.maxSelf(), this.L.player.getHealth() + this.L.player.getAbsorptionAmount());
     }
 
     private LivingEntity y(List<LivingEntity> list) {
@@ -431,7 +431,7 @@ implements CrystalPlanner {
         }
         if (w10 == d.w.C) {
             d4 = sw.A(livingEntity, vec3d, null, Vec3dArray[Math.clamp((long)(n2 + n3), 0, 24)]);
-            if (this.z.liftCrystals() && n3 >= n4 + 2 && (bl = s2.k(livingEntity, vec3d, (Vec3d[])(objectArray = (Object[])this.O(livingEntity, vec3d, n2)), n3 - n4))) {
+            if (this.zV.liftCrystals() && n3 >= n4 + 2 && (bl = s2.k(livingEntity, vec3d, (Vec3d[])(objectArray = (Object[])this.O(livingEntity, vec3d, n2)), n3 - n4))) {
                 d3 = sw.A(livingEntity, vec3d, null, (Vec3d)objectArray[Math.clamp((long)n3, 1, 24)]);
             }
         } else {
@@ -442,7 +442,7 @@ implements CrystalPlanner {
                 d3 = sw.A(livingEntity, vec3d, null, Vec3dArray2[Math.clamp((long)n6, 1, 24)]);
             }
         }
-        if ((l9 = s2.C(w10, this.u(livingEntity, l5), this.z.liftCrystals(), n3, n4, d2, d3, d4, this.X(livingEntity), bl)) == com.blacklist.loader.features.combat.s2.l.x) {
+        if ((l9 = s2.C(w10, this.u(livingEntity, l5), this.zV.liftCrystals(), n3, n4, d2, d3, d4, this.X(livingEntity), bl)) == com.blacklist.loader.features.combat.s2.l.x) {
             return null;
         }
         if (l9 == com.blacklist.loader.features.combat.s2.l.y) {
@@ -455,7 +455,7 @@ implements CrystalPlanner {
     }
 
     private Vec3d R(LivingEntity livingEntity) {
-        return this.S(livingEntity)[Math.clamp((long)this.z.predictTicks(), 0, 12)];
+        return this.S(livingEntity)[Math.clamp((long)this.zV.predictTicks(), 0, 12)];
     }
 
     private Vec3d d(LivingEntity livingEntity) {
@@ -471,7 +471,7 @@ implements CrystalPlanner {
     }
 
     private boolean h(LivingEntity livingEntity, long l5) {
-        return this.z.launchHit() && this.z.breakCrystals() && livingEntity.isOnGround() && this.R(livingEntity, l5) == d.w.W && InteractionController.distance((Entity)livingEntity) <= this.F() + 0.5;
+        return this.zV.launchHit() && this.zV.breakCrystals() && livingEntity.isOnGround() && this.R(livingEntity, l5) == d.w.W && InteractionController.distance((Entity)livingEntity) <= this.F() + 0.5;
     }
 
     private Vec3d[] N(LivingEntity livingEntity2) {
@@ -564,7 +564,7 @@ implements CrystalPlanner {
 
     private w f(Vec3d vec3d, List<LivingEntity> list, t t2, BlockPos blockPos, z z2, boolean bl) {
         double d2 = sw.L(this.L.player, vec3d, blockPos);
-        if (this.z.antiSelf() && !sw.C(d2, this.z.maxSelf(), this.L.player.getHealth() + this.L.player.getAbsorptionAmount())) {
+        if (this.zV.antiSelf() && !sw.C(d2, this.zV.maxSelf(), this.L.player.getHealth() + this.L.player.getAbsorptionAmount())) {
             if (t2 != null) {
                 ++t2.T;
                 t2.g = Math.min(t2.g, d2);
@@ -614,7 +614,7 @@ implements CrystalPlanner {
         Object object2;
         Object object3;
         Object object4;
-        this.z = host;
+        this.zV = host;
         this.j.clear();
         this.U.clear();
         if (!host.ready()) {
@@ -828,13 +828,13 @@ implements CrystalPlanner {
         w var16_15;
         Object object;
         double d2;
-        boolean bl = this.z.obsidianMode().equals("Lethal");
+        boolean bl = this.zV.obsidianMode().equals("Lethal");
         double d3 = d2 = w10 == null ? Double.NaN : w10.N();
         if (l5 < this.C) {
             this.p = "Waiting for a crystal on the new obsidian";
             return null;
         }
-        if (PlacementControl.slot((Item)Items.OBSIDIAN, (boolean)this.z.autoSwitch()) == -1) {
+        if (PlacementControl.slot((Item)Items.OBSIDIAN, (boolean)this.zV.autoSwitch()) == -1) {
             this.p = this.V(t2) + "; no obsidian in hands or hotbar";
             return null;
         }
@@ -856,8 +856,8 @@ implements CrystalPlanner {
                     }
                 }
                 double d8 = d6 = bl ? s2.M(livingEntity) : this.X(livingEntity);
-                if (w10 != null && this.z.obsidianMode().equals("Best")) {
-                    d6 = Math.max(d6, Math.min(s2.M(livingEntity), d2 + this.z.obsidianGain()));
+                if (w10 != null && this.zV.obsidianMode().equals("Best")) {
+                    d6 = Math.max(d6, Math.min(s2.M(livingEntity), d2 + this.zV.obsidianGain()));
                 }
                 if (!((double)sw.P(d7, 1.0) * 1.5 >= d6)) continue;
                 d5 = Math.min(d5, d7);
@@ -875,11 +875,11 @@ implements CrystalPlanner {
             BlockHitResult blockHitResult;
             if (n3 >= 24) break;
             BlockPos blockPos3 = e2.K();
-            if (!this.b(blockPos3) || !this.r(blockPos3, vec3d, d4) || (blockHitResult = PlacementControl.placementHit((BlockPos)blockPos3, (Item)Items.OBSIDIAN, (double)d4, (boolean)true, (boolean)this.z.autoSwitch())) == null) continue;
+            if (!this.b(blockPos3) || !this.r(blockPos3, vec3d, d4) || (blockHitResult = PlacementControl.placementHit((BlockPos)blockPos3, (Item)Items.OBSIDIAN, (double)d4, (boolean)true, (boolean)this.zV.autoSwitch())) == null) continue;
             ++t3.K;
             ++n3;
             w w11 = this.f(Vec3d.ofBottomCenter(blockPos3.up()), list, t3, blockPos3, com.blacklist.loader.features.combat.s2.z.z, bl);
-            if (w11 == null || !s2.z(this.z.obsidianMode(), d2, false, w11.N(), w11.e(), this.z.obsidianGain()) || var16_15 != null && w11.m() <= var16_15.m()) continue;
+            if (w11 == null || !s2.z(this.zV.obsidianMode(), d2, false, w11.N(), w11.e(), this.zV.obsidianGain()) || var16_15 != null && w11.m() <= var16_15.m()) continue;
             var16_15 = w11;
             object = blockHitResult;
             blockPos2 = blockPos3;
@@ -895,7 +895,7 @@ implements CrystalPlanner {
         if (vec3d.squaredDistanceTo(Vec3d.ofCenter(blockPos)) > (d2 + 1.0) * (d2 + 1.0) || !PlacementControl.replaceable((BlockPos)blockPos) || !this.L.world.isAir(blockPos.up())) {
             return false;
         }
-        if (this.z.breakCrystals() && InteractionGeometry.distance((Vec3d)vec3d, (Box)AutoCrystal.crystalBox((BlockPos)blockPos)) > this.F()) {
+        if (this.zV.breakCrystals() && InteractionGeometry.distance((Vec3d)vec3d, (Box)AutoCrystal.crystalBox((BlockPos)blockPos)) > this.F()) {
             return false;
         }
         for (Direction direction : Direction.values()) {
@@ -923,7 +923,7 @@ implements CrystalPlanner {
         if (blockHitResult2 == null || blockHitResult2.getSide() != blockHitResult.getSide() || !PlacementControl.usableSupport((BlockPos)blockHitResult2.getBlockPos())) {
             return null;
         }
-        PlacementControl.NativePlacement nativePlacement = PlacementControl.nativePlacement((BlockHitResult)blockHitResult2, (Item)Items.OBSIDIAN, (boolean)this.z.autoSwitch());
+        PlacementControl.NativePlacement nativePlacement = PlacementControl.nativePlacement((BlockHitResult)blockHitResult2, (Item)Items.OBSIDIAN, (boolean)this.zV.autoSwitch());
         return nativePlacement != null && nativePlacement.target().equals(blockPos) ? blockHitResult2 : null;
     }
 
@@ -939,7 +939,7 @@ implements CrystalPlanner {
 
     public void entityEvent(CrystalPlanner.Host host, EntityStatusS2CPacket entityStatusS2CPacket) {
         LivingEntity livingEntity;
-        this.z = host;
+        this.zV = host;
         Entity entity = entityStatusS2CPacket.getEntity(this.L.world);
         if (!(entity instanceof LivingEntity) || !this.D(livingEntity = (LivingEntity)entity)) {
             return;
@@ -961,9 +961,9 @@ implements CrystalPlanner {
             return "No reachable obsidian or bedrock base";
         }
         if (t2.T == t2.K) {
-            return String.format(Locale.ROOT, "Self damage too high: lowest %.1f HP, Max Self Damage %.1f", t2.g, this.z.maxSelf());
+            return String.format(Locale.ROOT, "Self damage too high: lowest %.1f HP, Max Self Damage %.1f", t2.g, this.zV.maxSelf());
         }
-        return String.format(Locale.ROOT, "Target damage too low: best %.1f HP, Min Damage %.1f", t2.S, this.z.minDamage());
+        return String.format(Locale.ROOT, "Target damage too low: best %.1f HP, Min Damage %.1f", t2.S, this.zV.minDamage());
     }
 
     private void u() {
@@ -971,19 +971,19 @@ implements CrystalPlanner {
         this.h = null;
         this.J = null;
         this.W.clear();
-        InteractionController.cancel((Module)this.z.module());
+        InteractionController.cancel((Module)this.zV.module());
     }
 
     private double L() {
-        return Math.min(this.z.range(), Math.min(this.z.placeRange(), this.L.player.getBlockInteractionRange()));
+        return Math.min(this.zV.range(), Math.min(this.zV.placeRange(), this.L.player.getBlockInteractionRange()));
     }
 
     private double F() {
-        return Math.min(this.z.range(), Math.min(this.z.breakRange(), this.L.player.getEntityInteractionRange()));
+        return Math.min(this.zV.range(), Math.min(this.zV.breakRange(), this.L.player.getEntityInteractionRange()));
     }
 
     private int P() {
-        if (!this.z.pingCompensation() || this.L.getNetworkHandler() == null) {
+        if (!this.zV.pingCompensation() || this.L.getNetworkHandler() == null) {
             return 0;
         }
         PlayerListEntry playerListEntry = this.L.getNetworkHandler().getPlayerListEntry(this.L.player.getUuid());
@@ -991,11 +991,11 @@ implements CrystalPlanner {
     }
 
     private int e() {
-        return this.z.windowOffset();
+        return this.zV.windowOffset();
     }
 
     private d.w R(LivingEntity livingEntity, long l5) {
-        return this.z.dTap() ? this.H.E(livingEntity.getId(), l5, this.P(), this.e()) : d.w.W;
+        return this.zV.dTap() ? this.H.E(livingEntity.getId(), l5, this.P(), this.e()) : d.w.W;
     }
 
     private boolean l(v v2) {
@@ -1020,7 +1020,7 @@ implements CrystalPlanner {
     }
 
     private v D(v v2, long l5) {
-        if (!this.z.dTap() || !this.u(v2.c(), l5)) {
+        if (!this.zV.dTap() || !this.u(v2.c(), l5)) {
             return null;
         }
         Optional optional = InteractionController.reachablePoint((Entity)v2.c(), (double)this.F(), (Vec3d)v2.c().getBoundingBox().getCenter(), null);
@@ -1037,17 +1037,17 @@ implements CrystalPlanner {
     }
 
     private boolean F(v v2) {
-        if (!this.z.ready() || !this.G(v2.c())) {
+        if (!this.zV.ready() || !this.G(v2.c())) {
             return false;
         }
         long l5 = this.L.world.getTime();
         if (v2.Q() != null) {
             boolean bl;
-            if (!this.z.breakCrystals() || !v2.Q().isAlive() || v2.Q().isRemoved() || !this.S.y(l5, v2.Q().getId())) {
+            if (!this.zV.breakCrystals() || !v2.Q().isAlive() || v2.Q().isRemoved() || !this.S.y(l5, v2.Q().getId())) {
                 return false;
             }
             if (v2.X()) {
-                return !this.z.weaknessBlocksAttack() && this.u(v2.c(), l5) && InteractionController.reachablePoint((Entity)v2.c(), (double)this.F(), (Vec3d)v2.U(), (Vec3d)v2.U()).isPresent();
+                return !this.zV.weaknessBlocksAttack() && this.u(v2.c(), l5) && InteractionController.reachablePoint((Entity)v2.c(), (double)this.F(), (Vec3d)v2.U(), (Vec3d)v2.U()).isPresent();
             }
             boolean bl2 = bl = this.g != null && v2.Q() == this.g.o();
             if (bl && v2.J() != null) {
@@ -1057,19 +1057,19 @@ implements CrystalPlanner {
                 return false;
             }
             if (v2.F() != null) {
-                k k2 = this.z.weaknessBlocksAttack() ? null : this.e(v2.Q().getEntityPos(), v2.c(), l5);
+                k k2 = this.zV.weaknessBlocksAttack() ? null : this.e(v2.Q().getEntityPos(), v2.c(), l5);
                 return k2 != null && k2.g() == v2.F().g();
             }
             if (v2.J() != null || bl) {
                 return true;
             }
-            return !this.z.weaknessBlocksAttack() && this.m(v2.Q().getEntityPos(), List.of(v2.c())) != null;
+            return !this.zV.weaknessBlocksAttack() && this.m(v2.Q().getEntityPos(), List.of(v2.c())) != null;
         }
         if (v2.n() != null) {
             Vec3d vec3d = this.L.player.getEyePos();
-            return this.z.place() && this.z.placeObsidian() && this.S.e(l5) && l5 >= this.C && this.I() != -1 && PlacementControl.slot((Item)Items.OBSIDIAN, (boolean)this.z.autoSwitch()) != -1 && this.q(v2.y(), vec3d, this.L()) && this.b(v2.y()) && this.r(v2.y(), vec3d, this.L()) && this.d(v2.n(), v2.y(), v2.U().subtract(vec3d)) != null && this.f(Vec3d.ofBottomCenter(v2.y().up()), List.of(v2.c()), null, v2.y(), com.blacklist.loader.features.combat.s2.z.z, this.z.obsidianMode().equals("Lethal")) != null;
+            return this.zV.place() && this.zV.placeObsidian() && this.S.e(l5) && l5 >= this.C && this.I() != -1 && PlacementControl.slot((Item)Items.OBSIDIAN, (boolean)this.zV.autoSwitch()) != -1 && this.q(v2.y(), vec3d, this.L()) && this.b(v2.y()) && this.r(v2.y(), vec3d, this.L()) && this.d(v2.n(), v2.y(), v2.U().subtract(vec3d)) != null && this.f(Vec3d.ofBottomCenter(v2.y().up()), List.of(v2.c()), null, v2.y(), com.blacklist.loader.features.combat.s2.z.z, this.zV.obsidianMode().equals("Lethal")) != null;
         }
-        return this.z.place() && this.S.e(l5) && this.I() != -1 && this.I(v2.y(), v2.U()) != null && this.f(Vec3d.ofBottomCenter(v2.y().up()), List.of(v2.c()), null, null, com.blacklist.loader.features.combat.s2.z.z, false) != null;
+        return this.zV.place() && this.S.e(l5) && this.I() != -1 && this.I(v2.y(), v2.U()) != null && this.f(Vec3d.ofBottomCenter(v2.y().up()), List.of(v2.c()), null, null, com.blacklist.loader.features.combat.s2.z.z, false) != null;
     }
 
     private boolean B(v v2) {
@@ -1084,7 +1084,7 @@ implements CrystalPlanner {
 
     public void prepare(CrystalPlanner.Host host) {
         boolean bl;
-        this.z = host;
+        this.zV = host;
         long l5 = this.L.world.getTime();
         Module module = host.module();
         boolean bl2 = bl = this.Y != null && this.a == l5 && InteractionController.canAim((Module)module) && this.F(this.Y);
@@ -1129,7 +1129,7 @@ implements CrystalPlanner {
         AuraRotation auraRotation = new AuraRotation(this.L.player.getYaw(), this.L.player.getPitch());
         float[] fArray = RotationController.toward((Vec3d)this.L.player.getEyePos(), (Vec3d)vec3d);
         AuraRotation auraRotation2 = this.I.rotate(auraRotation, new AuraRotation(fArray[0], fArray[1]), livingEntity, bl, !bl || this.v);
-        float[] fArray2 = CrystalAim.step((float)auraRotation.yaw, (float)auraRotation.pitch, (float)auraRotation2.yaw, (float)auraRotation2.pitch, (double)this.z.turnSpeed());
+        float[] fArray2 = CrystalAim.step((float)auraRotation.yaw, (float)auraRotation.pitch, (float)auraRotation2.yaw, (float)auraRotation2.pitch, (double)this.zV.turnSpeed());
         auraRotation2 = RotationMath.gcdStep((AuraRotation)auraRotation, (AuraRotation)new AuraRotation(fArray2[0], fArray2[1]));
         RotationController.request((RotationController.Owner)RotationController.Owner.AUTOCRYSTAL, (float)auraRotation2.yaw, (float)auraRotation2.pitch, (double)1.0);
         RotationController.commit();
@@ -1137,14 +1137,14 @@ implements CrystalPlanner {
     }
 
     private boolean n(v v2) {
-        return this.Y == v2 && this.a == this.L.world.getTime() && this.F(v2) && !this.l(v2) && this.W.ready((long)this.L.player.age, this.z.aimHold()) && this.B(v2);
+        return this.Y == v2 && this.a == this.L.world.getTime() && this.F(v2) && !this.l(v2) && this.W.ready((long)this.L.player.age, this.zV.aimHold()) && this.B(v2);
     }
 
     private void U(v v2, long l5) {
         Record record;
         BlockPos blockPos = v2.y() != null ? v2.y() : v2.Q().getBlockPos().down();
-        this.z.highlight(blockPos);
-        this.z.engage(v2.c());
+        this.zV.highlight(blockPos);
+        this.zV.engage(v2.c());
         this.dE = v2.c();
         this.Z = l5 + 20L;
         this.a = l5;
@@ -1154,45 +1154,45 @@ implements CrystalPlanner {
         }
         this.h = record;
         this.J = v2.c();
-        Module module = this.z.module();
+        Module module = this.zV.module();
         if (this.l(v2)) {
-            this.z.status(this.z(v2));
+            this.zV.status(this.z(v2));
         } else if (v2.X()) {
             InteractionController.requestTracked((Module)module, (Entity)v2.c(), (double)this.F(), (boolean)true, () -> this.n(v2), (int)1, () -> {
-                long l5 = this.L.world.getTime();
-                this.g = new a(v2.c(), v2.Q(), l5, l5 + (long)Math.max(1, v2.i()));
-                if (this.z.dTap()) {
-                    this.H.A(v2.c().getId(), l5, this.P(), false);
-                    this.J(v2.c(), l5, 4);
+                long l52d = this.L.world.getTime();
+                this.g = new a(v2.c(), v2.Q(), l52d, l52d + (long)Math.max(1, v2.i()));
+                if (this.zV.dTap()) {
+                    this.H.A(v2.c().getId(), l52d, this.P(), false);
+                    this.J(v2.c(), l52d, 4);
                 }
                 this.T = blockPos;
-                this.z.status("Launch hit; crystal goes off in " + Math.max(1, v2.i()) + " ticks");
+                this.zV.status("Launch hit; crystal goes off in " + Math.max(1, v2.i()) + " ticks");
                 BlacklistLog.info((String)"AutoCrystal", (String)"Launch hit on {}: crystal at {} goes off {} ticks later for about {} HP (sprint {}, knockback push {}, resistance {})", (Object[])new Object[]{v2.c().getName().getString(), blockPos.toShortString(), Math.max(1, v2.i()), s2.k(v2.K()), this.L.player.isSprinting(), this.E(), s2.k(s2.O(v2.c()))});
                 this.u();
             }, string -> {
                 if (this.n(v2)) {
-                    this.z.status("Waiting: " + string);
+                    this.zV.status("Waiting: " + string);
                 }
             });
         } else if (v2.Q() != null) {
             InteractionController.requestTracked((Module)module, (Entity)v2.Q(), (double)this.F(), (boolean)false, () -> this.n(v2), (int)1, () -> {
-                long l5 = this.L.world.getTime();
-                this.S.c(l5, v2.Q().getId(), this.z.breakDelay(), this.R());
+                long l52d = this.L.world.getTime();
+                this.S.c(l52d, v2.Q().getId(), this.zV.breakDelay(), this.R());
                 Object object = "";
                 if (this.g != null && v2.Q() == this.g.o()) {
-                    object = ", " + (l5 - this.g.J()) + " ticks after the launch hit";
+                    object = ", " + (l52d - this.g.J()) + " ticks after the launch hit";
                     this.g = null;
                 }
-                if (this.z.dTap()) {
-                    object = (String)object + this.G(v2, l5);
+                if (this.zV.dTap()) {
+                    object = (String)object + this.G(v2, l52d);
                 }
                 BlacklistLog.info((String)"AutoCrystal", (String)"Broke crystal at {}: about {} HP on {}{}; feet {} blocks above its base", (Object[])new Object[]{blockPos.toShortString(), s2.k(v2.K()), v2.c().getName().getString(), object, s2.k(v2.c().getY() - (double)blockPos.getY() - 1.0)});
                 this.T = blockPos;
-                this.z.status("Waiting for crystal removal");
+                this.zV.status("Waiting for crystal removal");
                 this.u();
             }, string -> {
                 if (this.n(v2)) {
-                    this.z.status("Waiting: " + string);
+                    this.zV.status("Waiting: " + string);
                 }
             });
         } else if (v2.n() != null) {
@@ -1232,7 +1232,7 @@ implements CrystalPlanner {
     }
 
     private void J(LivingEntity livingEntity, long l5, int n2) {
-        if (!this.z.dTap()) {
+        if (!this.zV.dTap()) {
             return;
         }
         if (livingEntity != this.R) {
@@ -1248,19 +1248,19 @@ implements CrystalPlanner {
         } else if (n2 == 2) {
             ++this.y;
         } else if (n2 == 3) {
-            ++this.l;
+            ++this.lV;
         } else {
             ++this.O;
         }
     }
 
     private void z() {
-        if (this.R != null && this.Q + this.X + this.y + this.l > 1) {
-            BlacklistLog.info((String)"AutoCrystal", (String)"D-Tap chain on {} over {} ticks: {} full crystals, {} first taps, {} openers, {} lifts, {} launch hits", (Object[])new Object[]{this.R.getName().getString(), this.k - this.s, this.y, this.l, this.Q, this.X, this.O});
+        if (this.R != null && this.Q + this.X + this.y + this.lV > 1) {
+            BlacklistLog.info((String)"AutoCrystal", (String)"D-Tap chain on {} over {} ticks: {} full crystals, {} first taps, {} openers, {} lifts, {} launch hits", (Object[])new Object[]{this.R.getName().getString(), this.k - this.s, this.y, this.lV, this.Q, this.X, this.O});
         }
         this.R = null;
         this.O = 0;
-        this.l = 0;
+        this.lV = 0;
         this.y = 0;
         this.X = 0;
         this.Q = 0;
@@ -1284,7 +1284,7 @@ implements CrystalPlanner {
      */
     private void M(v v2) {
         BlockHitResult blockHitResult = this.d(v2.n(), v2.y(), this.L.player.getRotationVector());
-        int n2 = PlacementControl.slot((Item)Items.OBSIDIAN, (boolean)this.z.autoSwitch());
+        int n2 = PlacementControl.slot((Item)Items.OBSIDIAN, (boolean)this.zV.autoSwitch());
         if (blockHitResult == null || n2 == -1) {
             return;
         }
@@ -1299,13 +1299,13 @@ implements CrystalPlanner {
             long l5 = this.L.world.getTime();
             if (actionResult.isAccepted()) {
                 Swings.use((LivingEntity)this.L.player, (Hand)hand);
-                this.S.S(l5, this.z.obsidianDelay());
+                this.S.S(l5, this.zV.obsidianDelay());
                 this.C = l5 + (long)this.R();
-                this.z.status("Placed obsidian; crystal next");
-                BlacklistLog.info((String)"AutoCrystal", (String)"Obsidian at {} for {} ({} mode): its crystal does about {} HP{}", (Object[])new Object[]{v2.y().toShortString(), v2.c().getName().getString(), this.z.obsidianMode(), s2.k(v2.K()), v2.i() >= 0 ? " after a launch hit, " + v2.i() + " ticks into the flight" : ""});
+                this.zV.status("Placed obsidian; crystal next");
+                BlacklistLog.info((String)"AutoCrystal", (String)"Obsidian at {} for {} ({} mode): its crystal does about {} HP{}", (Object[])new Object[]{v2.y().toShortString(), v2.c().getName().getString(), this.zV.obsidianMode(), s2.k(v2.K()), v2.i() >= 0 ? " after a launch hit, " + v2.i() + " ticks into the flight" : ""});
             } else {
-                this.S.S(l5, this.z.placeDelay());
-                this.z.status("Obsidian placement rejected; retrying");
+                this.S.S(l5, this.zV.placeDelay());
+                this.zV.status("Obsidian placement rejected; retrying");
             }
             this.u();
         }
@@ -1324,7 +1324,7 @@ implements CrystalPlanner {
         if (this.L.player.getMainHandStack().isOf(Items.END_CRYSTAL)) {
             return n2;
         }
-        if (this.z.autoSwitch()) {
+        if (this.zV.autoSwitch()) {
             for (int i2 = 0; i2 < 9; ++i2) {
                 if (!this.L.player.getInventory().getStack(i2).isOf(Items.END_CRYSTAL)) continue;
                 return i2;
@@ -1347,7 +1347,7 @@ implements CrystalPlanner {
         if (vec3d2.squaredDistanceTo(Vec3d.ofCenter(blockPos)) > (d2 + 1.0) * (d2 + 1.0)) {
             return null;
         }
-        if (this.z.breakCrystals() && InteractionGeometry.distance((Vec3d)vec3d2, (Box)AutoCrystal.crystalBox((BlockPos)blockPos)) > this.F()) {
+        if (this.zV.breakCrystals() && InteractionGeometry.distance((Vec3d)vec3d2, (Box)AutoCrystal.crystalBox((BlockPos)blockPos)) > this.F()) {
             return null;
         }
         if (vec3d != null && (object = InteractionController.blockHit((BlockPos)blockPos, (double)d2, (Vec3d)vec3d.subtract(vec3d2))) != null) {
@@ -1379,15 +1379,15 @@ implements CrystalPlanner {
             }
             Hand hand = n2 == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND;
             ActionResult actionResult = this.L.interactionManager.interactBlock(this.L.player, hand, blockHitResult);
-            this.S.F(this.L.world.getTime(), blockPos, this.z.placeDelay(), actionResult.isAccepted(), this.R());
+            this.S.F(this.L.world.getTime(), blockPos, this.zV.placeDelay(), actionResult.isAccepted(), this.R());
             if (actionResult.isAccepted()) {
                 Swings.use((LivingEntity)this.L.player, (Hand)hand);
                 this.T = blockPos;
                 this.C = 0L;
-                this.z.status("Waiting for crystal spawn");
+                this.zV.status("Waiting for crystal spawn");
                 BlacklistLog.info((String)"AutoCrystal", (String)"Crystal on {} for {}: about {} HP{}", (Object[])new Object[]{blockPos.toShortString(), v2.c().getName().getString(), s2.k(v2.K()), v2.i() >= 0 ? " after a launch hit, " + v2.i() + " ticks into the flight" : ""});
             } else {
-                this.z.status("Placement rejected; retrying");
+                this.zV.status("Placement rejected; retrying");
             }
             this.u();
         }
@@ -1590,7 +1590,7 @@ implements CrystalPlanner {
             this.a = vec3d;
             this.H = blockHitResult;
             this.C = n2;
-            this.l = string;
+            this.lV = string;
             this.m = d2;
             this.Y = k2;
         }
@@ -1631,7 +1631,7 @@ implements CrystalPlanner {
         }
 
         public String J() {
-            return this.l;
+            return this.lV;
         }
 
         public double K() {
@@ -1649,7 +1649,7 @@ implements CrystalPlanner {
 
         private e(BlockPos blockPos, double d2) {
             this.m = blockPos;
-            this.l = d2;
+            this.lV = d2;
         }
 
 
@@ -1660,7 +1660,7 @@ implements CrystalPlanner {
         }
 
         public double h() {
-            return this.l;
+            return this.lV;
         }
     }
 

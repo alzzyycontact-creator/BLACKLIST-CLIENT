@@ -266,9 +266,9 @@ final class PlatformProfiles {
             this.Z.heading(string, "Experimental storage \u00b7 " + string2);
             this.Z.option("Download preview", "Review the server copy before saving it", () -> this.Z.run("Downloading...", this.Z.platform.experimental("GET", this.f(), null, null), this::X));
             this.Z.option("Check revision", "Compare with the server's latest revision", () -> {
-                String string = PlatformModels.identifier(this.selected, "revision");
+                String string2d = PlatformModels.identifier(this.selected, "revision");
                 this.Z.run("Checking revision...", this.Z.platform.experimental("GET", this.f() + "/revision", null, null), jsonObject -> {
-                    if (!string.equals(PlatformModels.identifier(jsonObject, "revision"))) {
+                    if (!string2d.equals(PlatformModels.identifier(jsonObject, "revision"))) {
                         this.Z.status = "Server revision changed. Review the refreshed item.";
                         this.refresh(true);
                     } else {

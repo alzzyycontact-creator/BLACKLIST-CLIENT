@@ -80,13 +80,13 @@ public final class UiState {
         jsonObject.add("hud", (JsonElement)jsonObject2);
         JsonObject jsonObject3 = new JsonObject();
         hudStyles.forEach((string, hudStyle) -> {
-            JsonObject jsonObject2 = new JsonObject();
-            jsonObject2.addProperty("scale", (Number)hudStyle.scale());
-            jsonObject2.addProperty("hidden", Boolean.valueOf(hudStyle.hidden()));
+            JsonObject jsonObject22d = new JsonObject();
+            jsonObject22d.addProperty("scale", (Number)hudStyle.scale());
+            jsonObject22d.addProperty("hidden", Boolean.valueOf(hudStyle.hidden()));
             if (hudStyle.dock() != null) {
-                jsonObject2.addProperty("dock", hudStyle.dock());
+                jsonObject22d.addProperty("dock", hudStyle.dock());
             }
-            jsonObject3.add(string, (JsonElement)jsonObject2);
+            jsonObject3.add(string, (JsonElement)jsonObject22d);
         });
         jsonObject.add("hudStyles", (JsonElement)jsonObject3);
         JsonObject jsonObject4 = new JsonObject();

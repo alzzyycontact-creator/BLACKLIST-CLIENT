@@ -282,8 +282,8 @@ public final class HudWorkspace {
             int[] nArray = new int[]{n10 / 2 + 4, 28, 28, 28, n10 - n10 / 2 - 4, 56};
             double d = Math.min(1.0, (double)Math.max(1, n9 - 32) / (double)Arrays.stream(nArray).sum());
             int n11 = bounds2.x() + 6;
-            for (int n72 : nArray) {
-                n6 = Math.max(1, (int)Math.floor((double)n72 * d));
+            for (int n722d : nArray) {
+                n6 = Math.max(1, (int)Math.floor((double)n722d * d));
                 arrayList.add(new HudPlacement.Bounds(n11, bounds2.y() + 6, n6, Math.min(30, bounds2.height())));
                 n11 += n6 + 4;
             }
@@ -293,8 +293,8 @@ public final class HudWorkspace {
             }
             int n12 = Math.max(1, Math.min(panel == Panel.WIDGETS ? 268 : 260, n - n8 * 2));
             int n13 = Layout.header(panel);
-            n72 = Math.max(1, bounds2.y() - (bl2 ? 40 : 12) - n8);
-            n6 = Math.min(n13 + Math.min(Math.max(0, n3), 280) + 10, n72);
+            n722d = Math.max(1, bounds2.y() - (bl2 ? 40 : 12) - n8);
+            n6 = Math.min(n13 + Math.min(Math.max(0, n3), 280) + 10, n722d);
             int n14 = Math.clamp(n4 < 0 ? (long)bounds2.x() : (long)n4, n8, Math.max(n8, n - n8 - n12));
             int n15 = Math.clamp(n5 < 0 ? (long)(bounds2.y() - n6 - 12) : (long)n5, n8, Math.max(n8, bounds2.y() - (bl2 ? 40 : 12) - n6));
             HudPlacement.Bounds bounds4 = new HudPlacement.Bounds(n14, n15, n12, n6);

@@ -307,7 +307,7 @@ public final class ClientModules {
         consumer.accept(new Wings());
         consumer.accept(new HeadlessKorblox());
         consumer.accept(new HideArmour());
-        consumer.accept(new Blacklist());
+        consumer.accept(new Mimic());
         consumer.accept(new Boobs());
         consumer.accept(new NameChanger());
         consumer.accept(new FakeRank());

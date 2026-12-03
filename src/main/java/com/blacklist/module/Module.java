@@ -29,7 +29,7 @@ public abstract class Module {
     private int I;
     private boolean y;
     private boolean E;
-    private boolean e;
+    public boolean e;
     private ModeSetting Z;
     private final List<Setting<?>> q = new ArrayList();
     protected static MinecraftClient mc = null;

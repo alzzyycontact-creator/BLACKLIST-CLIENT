@@ -311,9 +311,9 @@ implements PlacementPreview.Source {
         }
         if ((blockPos3 = trapPlan.selection()) == null || !arrayList.contains(blockPos3) || !this.i(blockPos3, item)) {
             blockPos3 = null;
-            for (BlockPos blockPos2 : arrayList) {
-                if (!this.i(blockPos2, item)) continue;
-                blockPos3 = blockPos2;
+            for (BlockPos blockPos22d : arrayList) {
+                if (!this.i(blockPos22d, item)) continue;
+                blockPos3 = blockPos22d;
                 break;
             }
         }
@@ -326,15 +326,15 @@ implements PlacementPreview.Source {
             return;
         }
         BlockPos blockPos4 = blockPos3;
-        blockPos2 = this.A;
-        trapPlan.select(blockPos4, blockPos2, item, AutoTrap.mc.player.age);
+        blockPos22d = this.A;
+        trapPlan.select(blockPos4, blockPos22d, item, AutoTrap.mc.player.age);
         this.H.select(blockPos4);
         BlockHitResult blockHitResult = PlacementControl.placementHit(blockPos4, item, (Double)this.range.getValue(), this.S());
         if (blockHitResult == null) {
             trapPlan.clearPreview();
             return;
         }
-        boolean bl5 = PlacementControl.requestPlace(this, blockPos4, item, (Double)this.range.getValue(), this.S(), (Boolean)this.autoSwitch.getValue(), () -> this.O((PlayerEntity)blockPos2, item, trapPlan, blockPos4), () -> {
+        boolean bl5 = PlacementControl.requestPlace(this, blockPos4, item, (Double)this.range.getValue(), this.S(), (Boolean)this.autoSwitch.getValue(), () -> this.O((PlayerEntity)blockPos22d, item, trapPlan, blockPos4), () -> {
             float[] fArray = RotationController.toward(AutoTrap.mc.player.getEyePos(), blockHitResult.getPos());
             boolean bl = Math.abs(MathHelper.wrapDegrees((float)(fArray[0] - AutoTrap.mc.player.getYaw()))) < 2.0f && Math.abs(fArray[1] - AutoTrap.mc.player.getPitch()) < 2.0f;
             return (!this.S() || CameraState.owner() == CameraState.Owner.AUTOTRAP) && this.actionReady(AutoTrap.mc.player.age, this.ready(), bl);

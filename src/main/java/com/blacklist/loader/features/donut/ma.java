@@ -928,13 +928,13 @@ public final class ma {
             Item item2 = itemStack.getItem();
             return m9.N("single pile addition", m9.p(n2, n5, n3, itemStack.getCount()), () -> {
                 MinecraftClient minecraftClient = MinecraftClient.getInstance();
-                ItemStack itemStack = minecraftClient.player.getInventory().getStack(n5);
-                if (this.l.containsKey(l5) && itemStack.isOf(item2) && itemStack.getCount() == n3) {
-                    this.K(l5, n5, itemStack, n3);
+                ItemStack itemStack2d = minecraftClient.player.getInventory().getStack(n5);
+                if (this.l.containsKey(l5) && itemStack2d.isOf(item2) && itemStack2d.getCount() == n3) {
+                    this.K(l5, n5, itemStack2d, n3);
                 }
             }, com.blacklist.loader.features.donut.x::R);
         }
-        return this.K(l5, n2, itemStack, n3);
+        return this.K(l5, n2, itemStack2d, n3);
     }
 
     private boolean K(long l5, int n2, ItemStack itemStack, int n3) {

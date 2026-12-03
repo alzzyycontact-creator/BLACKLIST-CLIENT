@@ -69,9 +69,9 @@ PlacementControl.AimSource {
     private final NumberSetting d = this.number("Preview Range", "How far from you the preview draws blocks", 48.0, 8.0, 160.0, 8.0);
     private final BooleanSetting Y = this.flag("Show Path", "Draw the route the builder walks and the block it places next", true);
     private final BooleanSetting A = this.flag("Status Card", "Show a card at the top of the screen with the progress and what the builder is doing", true);
-    private final BooleanSetting D = this.flag("Notify When Done", "Show a notification when the build is finished", true);
+    public final BooleanSetting D = this.flag("Notify When Done", "Show a notification when the build is finished", true);
     private final BooleanSetting o = this.flag("Pause In GUI", "Stop while a menu other than chat or the pause menu is open, such as the ClickGUI. Chat and the pause menu never stop it; inventories always make it hold still", true);
-    private final BooleanSetting i = this.flag("Temporary Pillars", "Pillar up on throwaway blocks to place blocks that are too high to reach from the ground, then dig the pillar away", true);
+    public final BooleanSetting i = this.flag("Temporary Pillars", "Pillar up on throwaway blocks to place blocks that are too high to reach from the ground, then dig the pillar away", true);
     private final NumberSetting Q = this.number("Max Pillar Height", "Tallest temporary pillar, in blocks", 6.0, 1.0, 64.0, 1.0);
     private final ModeSetting B = this.addSetting(new ModeSetting("Pillar Block", "Throwaway block the pillars are built of. Never one the schematic uses. Custom uses the block named in Custom Pillar Block", "Dirt", "Dirt", "Cobblestone", "Netherrack", "Cobbled Deepslate", "Custom"));
     private final BooleanSetting r = this.flag("Restock From Containers", "Layer by layer, walk to the chests, barrels or shulker boxes you marked and take what the layer being built needs, and no more", true);
@@ -85,14 +85,14 @@ PlacementControl.AimSource {
     private final NumberSetting YL = this.number("Log Off Delay", "Seconds between stopping and logging off", 5.0, 0.0, 30.0, 0.5);
     private final StringSetting l = this.addSetting(new StringSetting("Log Off Message", "Shown on the disconnect screen when staff nearby makes the builder log off", "Auto Builder stopped: staff nearby"));
     private final BooleanSetting K = this.flag("Buy Missing Blocks", "When a block runs out and no marked container has it, buy it from /ah on DonutSMP, then go on building. Spends your in-game money", false);
-    private final NumberSetting h = this.number("Max Price Per Item", "Most it pays for one block, whatever the size of the listing. Type amounts like 50, 2K or 1.5M", 100.0, 1.0, 1.0E7, 1.0).compactAmount();
+    public final NumberSetting h = this.number("Max Price Per Item", "Most it pays for one block, whatever the size of the listing. Type amounts like 50, 2K or 1.5M", 100.0, 1.0, 1.0E7, 1.0).compactAmount();
     private final NumberSetting F = this.number("Max Price Per Buy", "Most it pays for one listing. Type amounts like 10K, 5M or 1B", 10000.0, 100.0, 1.0E10, 100.0).compactAmount();
     private final NumberSetting N = this.number("Max Total Spend", "Most it spends in one run, all purchases together. Type amounts like 100K, 10M or 1.5B", 100000.0, 1000.0, 1.0E12, 1000.0).compactAmount();
     private final ModeSetting L = this.addSetting(new ModeSetting("Placement Mode", "Normal: your camera turns to every block with the builder, like a player's. Aggressive: while it places, your camera stays where you look and only the look sent to the server turns, easing back to your look afterwards. Walking still turns your camera", "Normal", "Normal", "Aggressive"));
     private final BooleanSetting G = this.flag("Follow Recording", "Build in the order you placed the blocks when you recorded this schematic with the Build Recorder. Ignored when it has no recording", true);
     private final BooleanSetting g = this.flag("Relog On Ghost Blocks", "When the server keeps taking placed blocks back (8 in a minute), log off, rejoin the same server and carry on building. At most once every 5 minutes and 3 times a build, never while temporary blocks stand", false);
     private final List<StringSetting> C = this.Z();
-    private final StringSetting W = this.addSetting(new StringSetting("Custom Pillar Block", "Block id used for pillars, supports and walkways when Pillar Block is Custom, such as oak_planks. Use held block fills it in. It must be a full solid block that does not fall and is not one the schematic uses", "").placeholder("oak_planks"));
+    public final StringSetting W = this.addSetting(new StringSetting("Custom Pillar Block", "Block id used for pillars, supports and walkways when Pillar Block is Custom, such as oak_planks. Use held block fills it in. It must be a full solid block that does not fall and is not one the schematic uses", "").placeholder("oak_planks"));
     private final BooleanSetting z = this.flag("Use Carried Shulkers", "When the inventory is full and a block must be bought, set down a shulker box you carry beside you, move blocks the current layer does not need into it, then break it and pick it back up. Blocks in it come out the same way when the build needs them", true);
     private final SilentAim c = new SilentAim();
     private final BuildRun.Settings M;
