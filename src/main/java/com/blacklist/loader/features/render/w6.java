@@ -202,7 +202,7 @@ implements HugCompanion {
         this.c.F();
         if (this.z) {
             if (this.y != com.blacklist.loader.features.render.w6.h.i) {
-                this.hV(com.blacklist.loader.features.render.w6.h.i, "emote started");
+                this.h(com.blacklist.loader.features.render.w6.h.i, "emote started");
             }
             this.Z(clientPlayerEntity);
             return;
@@ -305,19 +305,19 @@ implements HugCompanion {
         this.v = this.c.getEntityPos();
         this.t = false;
         this.I(p);
-        this.hV(com.blacklist.loader.features.render.w6.h.N, "wants a hug");
+        this.h(com.blacklist.loader.features.render.w6.h.N, "wants a hug");
     }
 
     private void o(ClientPlayerEntity clientPlayerEntity) {
         if (this.N == 0) {
             this.hV = 40;
-            this.hV(com.blacklist.loader.features.render.w6.h.i, "you moved");
+            this.h(com.blacklist.loader.features.render.w6.h.i, "you moved");
             return;
         }
         Vec3d vec3d = w6.Q(clientPlayerEntity, this.A);
         if (vec3d == null || this.n > 100) {
             this.hV = 40;
-            this.hV(com.blacklist.loader.features.render.w6.h.i, vec3d == null ? "hug spot blocked" : "could not reach you");
+            this.h(com.blacklist.loader.features.render.w6.h.i, vec3d == null ? "hug spot blocked" : "could not reach you");
             return;
         }
         Vec3d vec3d2 = vec3d.subtract(this.v);
@@ -334,7 +334,7 @@ implements HugCompanion {
             if (this.U.hearts()) {
                 this.A(clientPlayerEntity, 3);
             }
-            this.hV(com.blacklist.loader.features.render.w6.h.Q, "reached you");
+            this.h(com.blacklist.loader.features.render.w6.h.Q, "reached you");
         }
     }
 
@@ -356,13 +356,13 @@ implements HugCompanion {
 
     private void P(String string) {
         this.G = this.F();
-        this.hV(com.blacklist.loader.features.render.w6.h.D, string);
+        this.h(com.blacklist.loader.features.render.w6.h.D, string);
     }
 
     private void J(ClientPlayerEntity clientPlayerEntity) {
         this.r(clientPlayerEntity);
         if (this.n >= 5) {
-            this.hV(com.blacklist.loader.features.render.w6.h.i, "let go");
+            this.h(com.blacklist.loader.features.render.w6.h.i, "let go");
         }
     }
 
@@ -452,7 +452,7 @@ implements HugCompanion {
         this.resize(this.U);
         this.q = false;
         if (this.y != com.blacklist.loader.features.render.w6.h.i) {
-            this.hV(com.blacklist.loader.features.render.w6.h.i, "respawned");
+            this.h(com.blacklist.loader.features.render.w6.h.i, "respawned");
         }
         clientWorld.addEntity(g10);
     }

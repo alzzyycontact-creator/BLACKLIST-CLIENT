@@ -964,7 +964,7 @@ implements OrderRun {
             this.JG = null;
         }
         if (this.JG == null) {
-            this.JG = this.jV();
+            this.JG = this.j();
             this.z = Double.MAX_VALUE;
             this.W = 0;
         }

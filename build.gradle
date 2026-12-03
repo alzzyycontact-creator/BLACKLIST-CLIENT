@@ -68,3 +68,11 @@ publishing {
         }
     }
 }
+
+tasks.register('dumpCp') {
+    doLast {
+        def f = new File('compile-cp.txt')
+        f.text = sourceSets.main.compileClasspath.asPath
+        println 'wrote compile-cp.txt (' + sourceSets.main.compileClasspath.files.size() + ' files)'
+    }
+}

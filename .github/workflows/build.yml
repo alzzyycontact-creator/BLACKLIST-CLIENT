@@ -24,6 +24,25 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Package compile classpath
+        if: always()
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew dumpCp --no-daemon -q > /dev/null 2>&1 || true
+          if [ -f compile-cp.txt ]; then
+            mkdir -p cp
+            i=0
+            while IFS= read -r -d ':' p; do
+              [ -f "$p" ] || continue
+              cp "$p" "cp/$(basename "$p")" 2>/dev/null || true
+            done < compile-cp.txt
+            tar czf cp.tgz -C . cp
+            echo "cp files: $(ls cp | wc -l), size: $(wc -c < cp.tgz)"
+          else
+            echo "compile-cp.txt missing"
+          fi
+
       - name: Fetch yarn tiny mappings
         if: always()
         shell: bash
@@ -72,6 +91,9 @@ jobs:
           fi
           if [ -f yarn.tiny ]; then
             cp yarn.tiny release/yarn.tiny
+          fi
+          if [ -f cp.tgz ]; then
+            cp cp.tgz release/cp.tgz
           fi
           if [ -f yarn-find.txt ]; then
             cp yarn-find.txt release/yarn-find.txt

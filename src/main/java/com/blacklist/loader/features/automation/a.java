@@ -2865,7 +2865,7 @@ implements AreaDig {
         }
         object = new ArrayList();
         for (BlockPos blockPos6 : this.j) {
-            if (!this.V(blockPos6, u2) || !this.rV(blockPos6) || vec3d.squaredDistanceTo(Vec3d.ofCenter(blockPos6)) > d2 * d2) continue;
+            if (!this.V(blockPos6, u2) || !this.r(blockPos6) || vec3d.squaredDistanceTo(Vec3d.ofCenter(blockPos6)) > d2 * d2) continue;
             ((ArrayList)object).add(blockPos6);
         }
         float f2 = this.gw.player.getYaw();
@@ -3268,7 +3268,7 @@ implements AreaDig {
         if (blockHitResult == null) {
             return false;
         }
-        if (!this.rV() || !this.XG() || this.o(blockPos, blockHitResult.getSide())) {
+        if (!this.r() || !this.XG() || this.o(blockPos, blockHitResult.getSide())) {
             return true;
         }
         if (this.U(this.gw.world.getBlockState(blockPos), this.b()) != this.b()) {
@@ -3443,7 +3443,7 @@ implements AreaDig {
             double d5 = (double)blockPos3.getX() + 0.5 - d3;
             double d6 = (double)blockPos3.getZ() + 0.5 - d4;
             double d7 = d5 * d5 + d6 * d6;
-            if (blockPos != null && d7 >= d2 || !this.V(blockPos3, u2) || !(bl2 = this.rV(blockPos3)) && !bl) continue;
+            if (blockPos != null && d7 >= d2 || !this.V(blockPos3, u2) || !(bl2 = this.r(blockPos3)) && !bl) continue;
             if (blockPos == null) {
                 blockPos = blockPos3;
             }
@@ -3473,7 +3473,7 @@ implements AreaDig {
             this.X3();
             return;
         }
-        boolean bl2 = bl = !this.gq && this.b() >= 0 && !this.rV(blockPos);
+        boolean bl2 = bl = !this.gq && this.b() >= 0 && !this.r(blockPos);
         BlockPos blockPos4 = bl ? this.S(this.H.J(blockPos.getX(), blockPos.getZ(), this.gK), this.H.X() ? blockPos.getX() : blockPos.getZ(), u2) : (blockPos3 = blockPos);
         if (!blockPos3.equals(this.Lg) || this.gw.player.age - this.am > 40 || this.gz.isEmpty() && this.gt == 0) {
             this.Lg = blockPos3;
@@ -3673,7 +3673,7 @@ implements AreaDig {
 
     private boolean h(BlockPos blockPos) {
         BlockState blockState = this.gw.world.getBlockState(blockPos);
-        return (blockState.isSideSolidFullSquare(this.gw.world, blockPos, Direction.UP) || this.rV(blockState, blockPos)) && !blockState.isOf(Blocks.MAGMA_BLOCK) && this.gw.world.getFluidState(blockPos).isEmpty();
+        return (blockState.isSideSolidFullSquare(this.gw.world, blockPos, Direction.UP) || this.r(blockState, blockPos)) && !blockState.isOf(Blocks.MAGMA_BLOCK) && this.gw.world.getFluidState(blockPos).isEmpty();
     }
 
     private boolean r(BlockState blockState, BlockPos blockPos) {
@@ -4246,7 +4246,7 @@ implements AreaDig {
         if (!this.H.z().R(blockPos.getX(), blockPos.getY(), blockPos.getZ()) || !this.gw.world.isChunkLoaded(blockPos) || this.t(blockPos)) {
             return false;
         }
-        if (this.rV() && this.XG() && NativeMining.breakable((BlockPos)blockPos) && !this.o(blockPos, Direction.UP)) {
+        if (this.r() && this.XG() && NativeMining.breakable((BlockPos)blockPos) && !this.o(blockPos, Direction.UP)) {
             return false;
         }
         if (!NativeMining.breakable((BlockPos)blockPos) && !this.gw.world.getBlockState(blockPos).getCollisionShape(this.gw.world, blockPos).isEmpty()) {
@@ -4381,7 +4381,7 @@ implements AreaDig {
         if (this.k()) {
             return true;
         }
-        if (this.H == null || this.gK >= this.H.s() || this.gq || this.b() < 0 || this.rV(blockPos)) {
+        if (this.H == null || this.gK >= this.H.s() || this.gq || this.b() < 0 || this.r(blockPos)) {
             return true;
         }
         int n2 = this.H.J(blockPos.getX(), blockPos.getZ(), this.gK);
@@ -4406,7 +4406,7 @@ implements AreaDig {
         if (this.R2 != null && blockPos.equals(this.R2)) {
             return direction == this.c;
         }
-        if (this.H == null || !this.rV() || !this.XG()) {
+        if (this.H == null || !this.r() || !this.XG()) {
             return true;
         }
         if (this.U(this.gw.world.getBlockState(blockPos), this.b()) != this.b() || this.o(blockPos, direction)) {

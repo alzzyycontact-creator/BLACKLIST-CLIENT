@@ -1030,12 +1030,12 @@ implements PilotFlight {
             if (this.O.player.isSubmergedInWater()) {
                 this.o = true;
             } else {
-                this.eV();
+                this.e();
             }
             return;
         }
         if (this.O.player.isOnGround() && !this.F()) {
-            this.eV();
+            this.e();
             return;
         }
         if (!this.F()) {
@@ -1058,7 +1058,7 @@ implements PilotFlight {
         this.Y("Landing (" + (int)d2 + " blocks out, " + (int)Math.max(0.0, d3) + " up)");
         if (this.U - this.u >= 2 || this.X == null) {
             this.u = this.U;
-            this.hV();
+            this.h();
             this.X = this.qb.q(this::V, this::U, this.W, this.qx.x, this.qx.y, this.qx.z, this.R(), this.f());
             this.qD = this.X.l() >= 900.0 ? this.qD + 1 : 0;
         }
@@ -1382,7 +1382,7 @@ implements PilotFlight {
         if (this.U - this.qg >= 2 || this.qh == null) {
             this.qg = this.U;
             this.n.clear();
-            this.hV();
+            this.h();
             this.qJ.e = d2;
             this.qJ.F = d3;
             this.qJ.z = d4;
@@ -1488,7 +1488,7 @@ implements PilotFlight {
         }
         if (this.O.player.isOnGround()) {
             if (this.q2 == ElytraPilot.State.LAND || this.q2 == ElytraPilot.State.DESCEND) {
-                this.eV();
+                this.e();
             } else {
                 this.X(ElytraPilot.State.PREPARE);
             }
@@ -1697,11 +1697,11 @@ implements PilotFlight {
                 i2 = com.blacklist.loader.features.automation.p.T(f2, d3, d4, d3, d4, 200, true, true);
             }
         }
-        for (int i3 = 0; i2 != null && i3 < 4 && this.hV(i2); ++i3) {
+        for (int i3 = 0; i2 != null && i3 < 4 && this.h(i2); ++i3) {
             d2 = Math.toRadians(90 * i3 + 45);
             i2 = com.blacklist.loader.features.automation.p.T(f2, (double)i2.Z() + Math.cos(d2) * 60.0, (double)i2.A() + Math.sin(d2) * 60.0, d3, d4, 90, this.qQ != com.blacklist.loader.features.automation.i.e.e && bl, true);
         }
-        if (i2 != null && !this.hV(i2)) {
+        if (i2 != null && !this.h(i2)) {
             this.qx = new Vec3d((double)i2.Z() + 0.5, i2.X(), (double)i2.A() + 0.5);
             this.i = i2.w();
             BlacklistLog.info((String)this.U(), (String)"Landing spot {} {} {}{} ({} blocks from the destination, score {})", (Object[])new Object[]{i2.Z(), i2.X(), i2.A(), i2.w() ? " in water" : "", ElytraPilot.blocks((double)Math.hypot(this.qx.x - this.qP, this.qx.z - this.qu)), String.format(Locale.ROOT, "%.1f", i2.u())});

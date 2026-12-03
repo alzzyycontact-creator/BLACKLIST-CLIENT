@@ -450,28 +450,28 @@ implements AnchorHunt {
         if (this.Rg != null) {
             String string = this.Rg;
             this.Rg = null;
-            this.tV("it stopped earlier because " + string + ". Turn it on again to start a new run");
+            this.t("it stopped earlier because " + string + ". Turn it on again to start a new run");
             return;
         }
         String string = BotPanel.running((Module)this.R7);
         if (string != null) {
-            this.tV("turn off " + string + " first; one bot runs at a time");
+            this.t("turn off " + string + " first; one bot runs at a time");
             return;
         }
         if (this.Rj.world.getRegistryKey() != World.OVERWORLD) {
-            this.tV("go to the overworld first; it only hunts there");
+            this.t("go to the overworld first; it only hunts there");
             return;
         }
         if (this.Y(Blocks.RESPAWN_ANCHOR.getDefaultState()) < 0) {
-            this.tV("put a diamond or netherite pickaxe with uses left in your hotbar");
+            this.t("put a diamond or netherite pickaxe with uses left in your hotbar");
             return;
         }
         if (this.Rj.player.getHungerManager().getFoodLevel() < 10 && com.blacklist.loader.features.automation.g.E(j::u) < 0) {
-            this.tV("bring food in your hotbar; you are hungry");
+            this.t("bring food in your hotbar; you are hungry");
             return;
         }
         if (!(this.n() || ((Boolean)this.N.getValue()).booleanValue() && this.AH() && this.v(Items.RESPAWN_ANCHOR) > 0)) {
-            this.tV("your inventory is full; make room first");
+            this.t("your inventory is full; make room first");
             return;
         }
         this.M();
@@ -1576,7 +1576,7 @@ implements AnchorHunt {
         }
         switch (this.R9) {
             case 0: {
-                this.tV();
+                this.t();
                 break;
             }
             case 1: {

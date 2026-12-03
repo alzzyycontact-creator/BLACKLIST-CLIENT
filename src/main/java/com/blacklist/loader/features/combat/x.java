@@ -241,7 +241,7 @@ implements LungeCycle {
     }
 
     private boolean X() {
-        return this.wV() && this.d == this.Z.player && this.r == this.Z.world && this.Z.player.isAlive() && !this.Z.player.isSpectator() && this.Z.currentScreen == null && (CombatPortSupport.canAct((MinecraftClient)this.Z) || CameraState.returning() && CombatPortSupport.canAct((MinecraftClient)this.Z, (CameraState.Owner)CameraState.Owner.RETURN));
+        return this.w() && this.d == this.Z.player && this.r == this.Z.world && this.Z.player.isAlive() && !this.Z.player.isSpectator() && this.Z.currentScreen == null && (CombatPortSupport.canAct((MinecraftClient)this.Z) || CameraState.returning() && CombatPortSupport.canAct((MinecraftClient)this.Z, (CameraState.Owner)CameraState.Owner.RETURN));
     }
 
     public void tick() {
