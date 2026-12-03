@@ -169,37 +169,23 @@ public final class RuntimeAgents {
         Pointer pointer = Pointer.createConstant((long)-1L);
         int n = 512;
         while (true) {
-            object = new Memory((long)n * (long)Native.POINTER_SIZE);
-            try {
-                Pointer[] pointerArray2 = new Memory(4L);
-                try {
-                    if (function.invokeInt(new Object[]{pointer, object, n * Native.POINTER_SIZE, pointerArray2}) == 0) {
-                        throw new IOException("EnumProcessModules failed: " + Native.getLastError());
-                    }
-                    int n2 = pointerArray2.getInt(0L) / Native.POINTER_SIZE;
-                    if (n2 <= n) {
-                        pointerArray = object.getPointerArray(0L, n2);
-                        break;
-                    }
-                    n = n2 + 64;
-                    continue;
+            try (Memory modules = new Memory((long)n * Native.POINTER_SIZE); Memory needed = new Memory(4L)) {
+                if (function.invokeInt(new Object[]{pointer, modules, n * Native.POINTER_SIZE, needed}) == 0) {
+                    throw new IOException("EnumProcessModules failed: " + Native.getLastError());
                 }
-                finally {
-                    pointerArray2.close();
-                    continue;
+                int count = needed.getInt(0L) / Native.POINTER_SIZE;
+                if (count <= n) {
+                    pointerArray = modules.getPointerArray(0L, count);
+                    break;
                 }
+                n = count + 64;
             }
-            finally {
-                object.close();
-                continue;
-            }
-            break;
         }
         object = Path.of(System.getProperty("java.home"), "bin", "instrument.dll");
         for (Pointer pointer2 : pointerArray) {
             Path path;
             if (pointer2 == null || function3.invokePointer(new Object[]{pointer2, "Agent_OnAttach"}) == null) continue;
-            try (Object object2 = new Memory(65536L);){
+            try (Memory object2 = new Memory(65536L)){
                 int n3 = function2.invokeInt(new Object[]{pointer, pointer2, object2, 32768});
                 if (n3 <= 0) {
                     String string = "an unnamed module";

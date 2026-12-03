@@ -204,9 +204,9 @@ public final class rc {
             } else {
                 bm2 = bf.p(n2, f2, f3);
             }
-            go2 = new Vector3f((float)n2 * look.x(), look.y(), look.z());
-            rc.A(matrixStack, hand, n2, bm2.c().getTranslation(new Vector3f()).add((Vector3fc)go2));
-            matrixStack.translate(((Vector3f)go2).x, ((Vector3f)go2).y, ((Vector3f)go2).z);
+            Vector3f offset = new Vector3f((float)n2 * look.x(), look.y(), look.z());
+            rc.A(matrixStack, hand, n2, bm2.c().getTranslation(new Vector3f()).add(offset));
+            matrixStack.translate(offset.x, offset.y, offset.z);
             if (knifeKind == KnifeKind.WATCH) {
                 object = o2.X(hand);
                 if (!MinecraftClient.getInstance().isWindowFocused()) {

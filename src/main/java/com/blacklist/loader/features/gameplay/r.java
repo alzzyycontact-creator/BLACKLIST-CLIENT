@@ -472,18 +472,17 @@ implements BridgePlanner {
             if (arrayList.isEmpty()) continue;
             break;
         }
-        if ((n2 = mz.L(arrayList.stream().map(p::A).toList(), arrayList.stream().map(p::O).toList().indexOf(blockPos3))) >= 0) {
-            BlockPos blockPos2;
+        if ((n2 = mz.L(arrayList.stream().map(candidate -> candidate.A()).toList(), arrayList.stream().map(candidate -> candidate.O()).toList().indexOf(blockPos3))) >= 0) {
             p p2 = (p)arrayList.get(n2);
             object = p2.O();
-            blockPos2 = p2.A() ? this.s(p2.h(), p2.Z(), this.L > 0) : null;
-            boolean bl3 = blockPos2 != null;
-            this.x = object;
+            float[] rotation = p2.A() ? this.s(p2.h(), p2.Z(), this.L > 0) : null;
+            boolean bl3 = rotation != null;
+            this.x = (BlockPos)object;
             boolean bl4 = PlacementControl.requestPlace((Module)module, (BlockPos)object, (Item)p2.K(), (double)d2, (boolean)true, (boolean)bl, () -> this.W((BlockPos)object), () -> bl3, arg_0 -> this.q(minecraftClient, (BlockPos)object, arg_0));
             if (bl4) {
                 placementHighlight.select((BlockPos)object);
                 if (bl3) {
-                    this.T = (float[])blockPos2;
+                    this.T = rotation;
                     this.L = 0;
                 } else {
                     ++this.F;

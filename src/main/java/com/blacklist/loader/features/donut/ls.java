@@ -196,7 +196,7 @@ public final class ls {
                     if (!ls.b(((j)object3).v) || ((j)object3).r != ((j)object222d).r || map.getOrDefault(((j)object3).v, -1) >= 1) continue;
                     int n3 = Integer.parseInt(((j)object3).v.substring(6));
                     this.f(((j)object222d).R, n3);
-                    ((j)object3).v = object;
+                    ((j)object3).v = (String)object;
                     ((j)object222d).R = n3;
                     continue block0;
                 }
@@ -212,7 +212,7 @@ public final class ls {
             ((j)object222d).v = null;
         }
         ArrayList<String> arrayList = new ArrayList<String>(map.keySet());
-        arrayList.sort(Comparator.comparing(string -> ls.b(string) ? 1 : 0).thenComparing(string -> string));
+        arrayList.sort(Comparator.comparing((String string) -> ls.b(string) ? 1 : 0).thenComparing(string -> string));
         java.util.Iterator<String> keyIt = arrayList.iterator();
         while (keyIt.hasNext()) {
             int n4;
@@ -249,17 +249,17 @@ public final class ls {
             }
             if (object3 == null) continue;
             boolean bl2 = ((j)object3).z && set.contains(object);
-            ((j)object3).v = object;
+            ((j)object3).v = (String)object;
             ((j)object3).z = false;
             int n6 = n4 = bl2 ? intSupplier.getAsInt() : ((j)object3).D;
             if (bl2 && ((j)object3).D != n4) {
-                object4 = new ArrayList();
+                ArrayList<j> matching = new ArrayList<>();
                 for (j j2 : this.K) {
                     if (!ls.b(j2.v) || j2.D != n4) continue;
-                    object4.add(j2);
+                    matching.add(j2);
                 }
-                if (!object4.isEmpty()) {
-                    j j3 = (j)object4.get(Math.floorMod(n2, object4.size()));
+                if (!matching.isEmpty()) {
+                    j j3 = matching.get(Math.floorMod(n2, matching.size()));
                     this.f(((j)object3).R, Integer.parseInt(j3.v.substring(6)));
                     int n7 = ((j)object3).D;
                     ((j)object3).D = j3.D;

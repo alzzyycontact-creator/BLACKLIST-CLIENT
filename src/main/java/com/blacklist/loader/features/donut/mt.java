@@ -224,7 +224,7 @@ public class mt {
         return mt2;
     }
 
-    private boolean i() {
+    protected boolean i() {
         return this.W != com.blacklist.loader.features.donut.mt.g.a || this.K >= 0 || this.C >= 1 || this.n >= 0;
     }
 
@@ -531,9 +531,9 @@ public class mt {
             return false;
         }
         Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler = (Generic3x3ContainerScreenHandler)object;
-        object = this.Q();
+        Map<Integer, Integer> slots = this.Q();
         Map<Integer, Integer> map = this.L();
-        object.clear();
+        slots.clear();
         map.clear();
         boolean bl = false;
         for (Slot slot2 : generic3x3ContainerScreenHandler.slots) {
@@ -546,7 +546,7 @@ public class mt {
                 map.put(mapIdComponent.id(), slot2.id);
             }
             if (n2 <= 0) continue;
-            object.put(n2, slot2.id);
+            slots.put(n2, slot2.id);
             bl = true;
         }
         return bl;
@@ -1161,7 +1161,7 @@ public class mt {
             ItemStack itemStack2d = minecraftClient.player.getInventory().getStack(n3);
             return this.Y(itemStack2d) == this.w(n5) && itemStack2d.getCount() < itemStack2d.getMaxCount();
         });
-        itemStack2d = minecraftClient.player.getInventory().getStack(n7);
+        ItemStack itemStack2d = minecraftClient.player.getInventory().getStack(n7);
         ItemStack itemStack2 = itemStack2d.copyWithCount(1);
         itemStack2.set(DataComponentTypes.MAP_ID, this.d(n5));
         this.oo = m4.W(n7, this.oF, this.E[n7], this.oF < 0 || this.oF == n7 ? 0 : this.E[this.oF], itemStack2d, this.oF >= 0 && this.E[this.oF] > 0 && this.oF != n7 ? minecraftClient.player.getInventory().getStack(this.oF) : itemStack2, ItemStack::copyWithCount);
@@ -1652,7 +1652,7 @@ public class mt {
         Object object;
         HitResult hitResult = minecraftClient.crosshairTarget;
         if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult.Type.BLOCK && ((BlockHitResult)object).getBlockPos().equals(blockPos) && minecraftClient.player.getEyePos().squaredDistanceTo(((HitResult)object).getPos()) <= Math.pow(minecraftClient.player.getBlockInteractionRange(), 2.0)) {
-            return object;
+            return (BlockHitResult)object;
         }
         object = minecraftClient.player.getEyePos();
         hitResult = null;
@@ -1665,7 +1665,7 @@ public class mt {
             hitResult = blockHitResult;
             d2 = d3;
         }
-        return hitResult;
+        return (BlockHitResult)hitResult;
     }
 
     private void b(String string) {

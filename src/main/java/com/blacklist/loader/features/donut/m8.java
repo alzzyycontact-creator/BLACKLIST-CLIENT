@@ -15,6 +15,8 @@ import java.lang.invoke.MethodHandle;
 import java.lang.runtime.ObjectMethods;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -71,7 +73,7 @@ public final class m8 {
     private static final double e = 0.99;
     private static final double Q = 11.7;
     private static final double K = 12.5;
-    private static final int p = 120;
+    private static final int MAX_FLIGHT_TICKS = 120;
     private static final double v = 10.0;
     private static final double B = 4096.0;
     private static final double G = 64.0;
@@ -517,32 +519,32 @@ public final class m8 {
      * Enabled aggressive block sorting
      */
     private void d(MinecraftClient minecraftClient, BlockPos blockPos, l l5) {
-        int n2;
+        int n2 = 0;
         Object object;
         Object object2;
         Object object3;
         boolean bl;
         Vec3d vec3d;
-        ArrayList<Object> arrayList;
-        ArrayList<Object> arrayList2;
+        ArrayList<ItemFrameEntity> arrayList;
+        ArrayList<ItemFrameEntity> arrayList2;
         block16: {
             this.u = minecraftClient.world;
-            arrayList2 = new ArrayList<Object>();
-            arrayList = new ArrayList<Object>();
+            arrayList2 = new ArrayList<>();
+            arrayList = new ArrayList<>();
             vec3d = new Vec3d((double)blockPos.getX() + 0.5, (double)blockPos.getY() + 0.5, (double)blockPos.getZ() + 0.5);
             Box box = m8.g(vec3d);
             lt lt2 = lt.J();
             bl = lt2.hasXMap();
             CardEventLog.debug((String)("Arrow beginShot: dispenser " + String.valueOf(blockPos) + ", target " + l5.B + ", xMapSet=" + bl + ", xMapId=" + lt2.B() + ", serverKey=" + lt2.L()));
             if (minecraftClient.world == null) break block16;
-            object3 = minecraftClient.world.getEntitiesByClass(ItemFrameEntity.class, box, itemFrameEntity -> !itemFrameEntity.isRemoved() && m8.p(itemFrameEntity)).iterator();
-            while (object3.hasNext()) {
+            Iterator<ItemFrameEntity> frames = minecraftClient.world.getEntitiesByClass(ItemFrameEntity.class, box, itemFrameEntity -> !itemFrameEntity.isRemoved() && m8.p(itemFrameEntity)).iterator();
+            while (frames.hasNext()) {
                 String var13_14;
                 boolean bl2;
                 block15: {
                     boolean bl3;
                     block17: {
-                        object2 = (ItemFrameEntity)object3.next();
+                        object2 = frames.next();
                         if (((Entity)object2).squaredDistanceTo(vec3d) > 4096.0) continue;
                         if (!bl) break block17;
                         if (m8.S((ItemFrameEntity)object2)) {
@@ -563,36 +565,31 @@ public final class m8 {
                 }
                 CardEventLog.debug((String)("Arrow frame " + String.valueOf(((Entity)object2).getBlockPos()) + " id=" + ((Entity)object2).getId() + " dist=" + String.format("%.1f", Math.sqrt(((Entity)object2).squaredDistanceTo(vec3d))) + " " + (String)var13_14 + " -> " + (bl2 ? "WIN" : "LOSE")));
                 if (bl2) {
-                    arrayList2.add(object2);
+                    arrayList2.add((ItemFrameEntity)object2);
                     continue;
                 }
-                arrayList.add(object2);
+                arrayList.add((ItemFrameEntity)object2);
             }
         }
-        Object object4 = object3 = l5 == com.blacklist.loader.features.donut.m8.l.t ? arrayList2 : arrayList;
-        if (object3.isEmpty()) {
-            CardEventLog.game((String)"Arrow Game", (String)("No " + l5.B + " frames found near the dispenser (" + arrayList2.size() + (bl ? " item" : " filled") + ", " + arrayList.size() + (bl ? " x-map" : " empty") + ")"));
+        List<ItemFrameEntity> targetFrames = l5 == com.blacklist.loader.features.donut.m8.l.t ? arrayList2 : arrayList;
+        if (targetFrames.isEmpty()) {
+            CardEventLog.game("Arrow Game", "No " + l5.B + " frames found near the dispenser (" + arrayList2.size() + (bl ? " item" : " filled") + ", " + arrayList.size() + (bl ? " x-map" : " empty") + ")");
             return;
         }
-        object2 = new ArrayList();
-        for (d d2 : this.o) {
-            object2.add(d2.w);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        Iterator iterator = object3.iterator();
-        while (iterator.hasNext()) {
-            ItemFrameEntity itemFrameEntity2 = (ItemFrameEntity)iterator.next();
-            if (object2.contains(itemFrameEntity2.getId())) {
-                CardEventLog.debug((String)("Arrow frame " + itemFrameEntity2.getId() + " already targeted, not re-firing"));
+        Set<Integer> inFlight = new HashSet<>();
+        for (d shot : this.o) inFlight.add(shot.w);
+        ArrayList<ItemFrameEntity> available = new ArrayList<>();
+        for (ItemFrameEntity frame : targetFrames) {
+            if (inFlight.contains(frame.getId())) {
+                CardEventLog.debug("Arrow frame " + frame.getId() + " already targeted, not re-firing");
                 continue;
             }
-            arrayList3.add(itemFrameEntity2);
+            available.add(frame);
         }
-        if (arrayList3.isEmpty()) {
-            CardEventLog.game((String)"Arrow Game", (String)("Every reachable " + l5.B + " frame already has an arrow in flight; skipping this flick"));
+        if (available.isEmpty()) {
+            CardEventLog.game("Arrow Game", "Every reachable " + l5.B + " frame already has an arrow in flight; skipping this flick");
             return;
         }
-        object3 = arrayList3;
         boolean bl4 = false;
         if (minecraftClient.world != null) {
             double d3 = 64.0;
@@ -601,7 +598,7 @@ public final class m8 {
         }
         CardEventLog.game((String)"Arrow Game", (String)("Scan found " + arrayList2.size() + (bl ? " item" : " filled") + " and " + arrayList.size() + (bl ? " x-map" : " empty") + " frames in range (" + (arrayList2.size() + arrayList.size()) + " total; " + n2 + " item frames within 64 blocks); target is " + l5.B));
         Vec3d vec3d2 = m8.G(minecraftClient.world, blockPos);
-        ItemFrameEntity itemFrameEntity3 = (ItemFrameEntity)object3.get(this.c.nextInt(object3.size()));
+        ItemFrameEntity itemFrameEntity3 = available.get(this.c.nextInt(available.size()));
         object = new d();
         ((d)object).w = itemFrameEntity3.getId();
         ((d)object).Z = vec3d2;
