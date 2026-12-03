@@ -55,16 +55,16 @@ public final class DisplayNames {
     }
 
     public static void refresh() {
-        Reference<StringVisitable> reference;
+        Reference<? extends StringVisitable> reference;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         HashMap<String, String> hashMap = new HashMap<String, String>();
         RankTag rankTag = null;
         if (minecraftClient.world != null && SkinOverrides.namesActive()) {
-            reference = SkinOverrides.alias(minecraftClient.getSession().getUuidOrNull());
+            String alias = SkinOverrides.alias(minecraftClient.getSession().getUuidOrNull());
             rankTag = SkinOverrides.rank(minecraftClient.getSession().getUuidOrNull());
-            DisplayNames.S(hashMap, minecraftClient.getSession().getUsername(), reference, rankTag != null);
+            DisplayNames.S(hashMap, minecraftClient.getSession().getUsername(), alias, rankTag != null);
             if (minecraftClient.player != null) {
-                DisplayNames.S(hashMap, minecraftClient.player.getGameProfile().name(), reference, rankTag != null);
+                DisplayNames.S(hashMap, minecraftClient.player.getGameProfile().name(), alias, rankTag != null);
             }
         }
         DisplayNames.update(minecraftClient.world, hashMap, rankTag);

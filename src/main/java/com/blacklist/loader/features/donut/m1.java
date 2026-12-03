@@ -35,17 +35,17 @@ final class m1 {
             nArray3[n4] = nArray3[n4] + n3;
             arrayList.add(new b(b3.I, b3.Z, b3.B, n3));
         }
-        ArrayList arrayList2 = new ArrayList();
+        ArrayList<b> arrayList2 = new ArrayList<>();
         for (int i2 = 0; i2 < nArray.length; ++i2) {
             if (nArray[i2] < 0 || nArray2[i2] <= nArray3[i2]) continue;
             arrayList2.add(new b(i2, nArray[i2], nArray[i2], nArray2[i2] - nArray3[i2]));
         }
         arrayList2.addAll(arrayList);
-        LinkedHashMap<Integer, List> linkedHashMap = new LinkedHashMap<Integer, List>();
+        LinkedHashMap<Integer, List<b>> linkedHashMap = new LinkedHashMap<>();
         java.util.Iterator<b> object2 = arrayList2.iterator();
         while (object2.hasNext()) {
             object = object2.next();
-            List list3 = linkedHashMap.computeIfAbsent(((b)object).B, n2 -> new ArrayList());
+            List<b> list3 = linkedHashMap.computeIfAbsent(((b)object).B, n2 -> new ArrayList<>());
             int n5 = -1;
             for (int i3 = 0; i3 < list3.size(); ++i3) {
                 if (((b)list3.get((int)i3)).I != ((b)object).I || ((b)list3.get((int)i3)).Z != ((b)object).Z) continue;
@@ -53,13 +53,13 @@ final class m1 {
                 break;
             }
             if (n5 < 0) {
-                list3.add(object);
+                list3.add((b)object);
                 continue;
             }
             b b4 = (b)list3.get(n5);
             list3.set(n5, new b(((b)object).I, ((b)object).Z, ((b)object).B, b4.X + ((b)object).X));
         }
-        object2 = new LinkedHashMap();
+        Map<Integer, w> result = new LinkedHashMap<>();
         object = new LinkedHashSet();
         for (int i4 = 0; i4 < nArray.length; ++i4) {
             if (nArray2[i4] != 0 && nArray[i4] < 0) continue;
@@ -69,8 +69,8 @@ final class m1 {
         HashMap<Integer, Integer> hashMap = new HashMap<Integer, Integer>();
         linkedHashMap.forEach((n2, list) -> hashMap.put((Integer)n2, (list.stream().mapToInt(b::R).sum() + 63) / 64));
         map.forEach((arg_0, arg_1) -> m1.o((LinkedHashSet)object, hashMap, linkedHashMap2, arg_0, arg_1));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            for (b b5 : (List)entry.getValue()) {
+        for (Map.Entry<Integer, List<b>> entry : linkedHashMap.entrySet()) {
+            for (b b5 : entry.getValue()) {
                 if ((Integer)hashMap.get(entry.getKey()) <= 0) continue;
                 int n6 = b5.I;
                 if (!map.isEmpty()) {
@@ -88,7 +88,7 @@ final class m1 {
                 hashMap.merge((Integer)entry.getKey(), -1, Integer::sum);
             }
         }
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
+        for (Map.Entry<Integer, List<b>> entry : linkedHashMap.entrySet()) {
             ArrayDeque arrayDeque = new ArrayDeque((Collection)entry.getValue());
             while (!arrayDeque.isEmpty()) {
                 int n8;
@@ -122,14 +122,14 @@ final class m1 {
                     if (n9 >= b6.X) continue;
                     arrayDeque.addFirst(new b(b6.I, b6.Z, b6.B, b6.X - n9));
                 }
-                ((HashMap)object2).put(n10, new w((Integer)entry.getKey(), n8, List.copyOf(arrayList3)));
+                result.put(n10, new w((Integer)entry.getKey(), n8, List.copyOf(arrayList3)));
             }
         }
         for (int i6 = 0; i6 < nArray.length; ++i6) {
             if (nArray[i6] < 0 || nArray2[i6] <= 0) continue;
-            ((HashMap)object2).putIfAbsent(i6, new w(-1, 0, List.of()));
+            result.putIfAbsent(i6, new w(-1, 0, List.of()));
         }
-        return object2;
+        return result;
     }
 
     private static /* synthetic */ void o(LinkedHashSet linkedHashSet, HashMap<Integer, Integer> hashMap, LinkedHashMap linkedHashMap, Integer n2, w w10) {

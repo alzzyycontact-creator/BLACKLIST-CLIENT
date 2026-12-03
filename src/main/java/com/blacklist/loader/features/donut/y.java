@@ -140,8 +140,8 @@ final class y {
             this.A((Generic3x3ContainerScreenHandler)screenHandler, this.l);
         }
         Map<Integer, Integer> object = new HashMap<>();
-        for (Map object2 : this.d) {
-            object2.forEach((arg_0, arg_1) -> y.e((Map)object, arg_0, arg_1));
+        for (Map<Integer, Integer> object2 : this.d) {
+            object2.forEach((arg_0, arg_1) -> com.blacklist.loader.features.donut.y.e(object, arg_0, arg_1));
         }
         for (int i2 = 0; i2 < 36; ++i2) {
             ItemStack itemStack2 = minecraftClient.player.getInventory().getStack(i2);
@@ -267,7 +267,7 @@ final class y {
             System.arraycopy(this.X, 0, this.E, 0, 2);
         }
         if (this.f && this.E[0] == 0 && (this.X[0] > 0 || this.X[1] > 0)) {
-            Map.Entry<Integer, Integer> entry;
+            k.c entry;
             ThreadLocalRandom threadLocalRandom = ThreadLocalRandom.current();
             entry = com.blacklist.loader.features.donut.k.I(this.X[0] > 0 ? this.X[0] : threadLocalRandom.nextInt(1, 10), this.X[1] > 0 ? this.X[1] : threadLocalRandom.nextInt(1, 10), this.y, threadLocalRandom.nextInt());
             ArrayList<k.c> arrayList = new ArrayList<k.c>();
@@ -277,16 +277,16 @@ final class y {
                     arrayList.add(new k.c(n2, i2));
                 }
             }
-            if (this.k[0][((k.c)((Object)entry)).L()].isEmpty() || this.k[1][((k.c)((Object)entry)).Y()].isEmpty()) {
+            if (this.k[0][entry.L()].isEmpty() || this.k[1][entry.Y()].isEmpty()) {
                 if (arrayList.isEmpty()) {
                     return;
                 }
                 List<k.c> list = arrayList.stream().filter(c2 -> c2.L() == this.X[0] || c2.Y() == this.X[1]).toList();
-                List<Object> list2 = list.isEmpty() ? arrayList : list;
+                List<k.c> list2 = list.isEmpty() ? arrayList : list;
                 entry = (k.c)list2.get(threadLocalRandom.nextInt(list2.size()));
             }
-            this.E[0] = ((k.c)((Object)entry)).L();
-            this.E[1] = ((k.c)((Object)entry)).Y();
+            this.E[0] = entry.L();
+            this.E[1] = entry.Y();
         }
         for (int i3 = 0; i3 < 2; ++i3) {
             if (this.c[i3] || this.X[i3] <= 0 || this.E[i3] <= 0) continue;

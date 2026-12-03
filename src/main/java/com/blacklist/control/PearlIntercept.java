@@ -147,8 +147,8 @@ public final class PearlIntercept {
     }
 
     public static Plan solve(List<Track> list, Vec3d vec3d, Vec3d vec3d2, World world) {
-        Object object;
-        Object object2;
+        Vec3d object;
+        Vec3d object2;
         Track track = list.get(0);
         Vec3d vec3d3 = vec3d.add(0.0, (double)0.006249994f, 0.0);
         ArrayList<Vec3d> arrayList = new ArrayList<Vec3d>();
@@ -178,13 +178,13 @@ public final class PearlIntercept {
             arrayList2.add(new Plan((Vec3d)object, catch_, 0, 0));
         }
         arrayList2.sort(Comparator.comparingInt(plan -> plan.nominal().tick()));
-        object2 = null;
+        Plan best = null;
         for (int i = 0; i < Math.min(8, arrayList2.size()); ++i) {
-            object = PearlIntercept.D(list, vec3d, vec3d2, ((Plan)arrayList2.get(i)).direction(), ((Plan)arrayList2.get(i)).nominal());
-            if (object2 != null && ((Plan)object).score() <= ((Plan)object2).score()) continue;
-            object2 = object;
+            Plan candidate = PearlIntercept.D(list, vec3d, vec3d2, arrayList2.get(i).direction(), arrayList2.get(i).nominal());
+            if (best != null && candidate.score() <= best.score()) continue;
+            best = candidate;
         }
-        return object2;
+        return best;
     }
 
     private PearlIntercept() {

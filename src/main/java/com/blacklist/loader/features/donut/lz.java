@@ -32,23 +32,22 @@ final class lz {
     }
 
     static boolean y(ItemStack itemStack, ItemStack itemStack2) {
-        ComponentType<?> componentType2d;
         if (itemStack.isEmpty() || itemStack2.isEmpty() || itemStack.getItem() != itemStack2.getItem()) {
             return false;
         }
-        HashSet hashSet = new HashSet(itemStack.getComponents().getTypes());
+        HashSet<ComponentType<?>> hashSet = new HashSet<>(itemStack.getComponents().getTypes());
         hashSet.addAll(itemStack2.getComponents().getTypes());
         for (ComponentType<?> componentType2d : hashSet) {
             if (componentType2d == DataComponentTypes.LORE || Objects.equals(itemStack.getComponents().get(componentType2d), itemStack2.getComponents().get(componentType2d))) continue;
             return false;
         }
         LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
-        componentType2d = itemStack2.get(DataComponentTypes.LORE);
-        if (loreComponent == null || componentType2d == null || loreComponent.lines().equals(((LoreComponent)((Object)componentType2d)).lines()) || loreComponent.lines().size() != ((LoreComponent)((Object)componentType2d)).lines().size() || loreComponent.lines().size() > 32 || loreComponent.styledLines().size() != loreComponent.lines().size() || ((LoreComponent)((Object)componentType2d)).styledLines().size() != ((LoreComponent)((Object)componentType2d)).lines().size()) {
+        LoreComponent secondLore = itemStack2.get(DataComponentTypes.LORE);
+        if (loreComponent == null || secondLore == null || loreComponent.lines().equals(secondLore.lines()) || loreComponent.lines().size() != secondLore.lines().size() || loreComponent.lines().size() > 32 || loreComponent.styledLines().size() != loreComponent.lines().size() || secondLore.styledLines().size() != secondLore.lines().size()) {
             return false;
         }
         for (int i2 = 0; i2 < loreComponent.lines().size(); ++i2) {
-            if (lz.H(loreComponent.lines().get(i2), ((LoreComponent)((Object)componentType2d)).lines().get(i2)) && lz.H(loreComponent.styledLines().get(i2), ((LoreComponent)((Object)componentType2d)).styledLines().get(i2))) continue;
+            if (lz.H(loreComponent.lines().get(i2), secondLore.lines().get(i2)) && lz.H(loreComponent.styledLines().get(i2), secondLore.styledLines().get(i2))) continue;
             return false;
         }
         return true;
@@ -95,8 +94,8 @@ final class lz {
         for (int i2 = 0; i2 < text.getSiblings().size(); ++i2) {
             PlainTextContent.Literal literal2;
             TextContent textContent2;
-            object = i2 == 0 ? null : text.getSiblings().get(i2 - 1);
-            boolean bl4 = bl2 = object != null && object.getSiblings().isEmpty() && (textContent2 = object.getContent()) instanceof PlainTextContent.Literal && ((literal2 = (PlainTextContent.Literal)textContent2).string().equals("$") || literal2.string().equals("$ ")) && object.equals(text2.getSiblings().get(i2 - 1));
+            Text previous = i2 == 0 ? null : text.getSiblings().get(i2 - 1);
+            boolean bl4 = bl2 = previous != null && previous.getSiblings().isEmpty() && (textContent2 = previous.getContent()) instanceof PlainTextContent.Literal && ((literal2 = (PlainTextContent.Literal)textContent2).string().equals("$") || literal2.string().equals("$ ")) && previous.equals(text2.getSiblings().get(i2 - 1));
             if (lz.j(text.getSiblings().get(i2), text2.getSiblings().get(i2), n2 + 1, bl2)) continue;
             return false;
         }

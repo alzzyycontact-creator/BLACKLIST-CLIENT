@@ -557,8 +557,8 @@ implements AutoCloseable {
         MotionScanner.useStreamedSurvey(member41::current, member41::attached);
         Member<PassageScan> member42 = bundle.member(loaderWorkspace.getModule(HolesESP.class), PassageScan.class);
         HolesESP.useStreamedScan(member42::current, member42::attached);
-        Member<BlacklistAppearance> member43 = bundle.setupMember(loaderWorkspace.getModule(Blacklist.class), BlacklistAppearance.class);
-        Blacklist.useStreamedAppearance(member43::current, member43::attached);
+        Member<BlacklistAppearance> member43 = bundle.setupMember(loaderWorkspace.getModule(Mimic.class), BlacklistAppearance.class);
+        Mimic.useStreamedAppearance(member43::current, member43::attached);
         Member<RankStyle> member44 = bundle.member(loaderWorkspace.getModule(FakeRank.class), RankStyle.class);
         FakeRank.useStreamedStyle(member44::current, member44::attached);
         Member<KillMessages> member45 = bundle.member(loaderWorkspace.getModule(AutoGG.class), KillMessages.class);
@@ -786,7 +786,7 @@ implements AutoCloseable {
             if (this.Z == null || this.H != retainedGroup) {
                 this.E(false);
                 try {
-                    this.Z = Objects.requireNonNull((AutoCloseable)retainedGroup.create(this.f), "The group has no " + this.f.getSimpleName());
+                    this.Z = Objects.requireNonNull(retainedGroup.create(this.f), "The group has no " + this.f.getSimpleName());
                     this.H = retainedGroup;
                     BlacklistLog.info(this.t.getName(), "Feature ready", new Object[0]);
                 }
@@ -937,7 +937,7 @@ implements AutoCloseable {
             if (this.X == null || this.b != featureBundle) {
                 this.release(false);
                 try {
-                    this.X = (AutoCloseable)Objects.requireNonNull(featureBundle.create(this.s), "The bundle has no " + this.s.getSimpleName());
+                    this.X = Objects.requireNonNull(featureBundle.create(this.s), "The bundle has no " + this.s.getSimpleName());
                     this.b = featureBundle;
                     BlacklistLog.info(this.M.getName(), "Feature ready from bundle " + String.valueOf(this.g), new Object[0]);
                 }

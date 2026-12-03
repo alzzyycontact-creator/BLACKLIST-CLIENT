@@ -224,8 +224,8 @@ implements StorageHighlight {
                 }
                 hashSet.add(blockPos);
                 object2 = new Vec3d((box2.minX + box2.maxX) / 2.0, box2.maxY + 0.25, (box2.minZ + box2.maxZ) / 2.0);
-                blockEntity2 = ProjectedBox.label((Vec3d)object2, (Vec3d)vec3d, (Matrix4f)matrix4f, (Vector3f)vector3f, (int)n2, (int)n3, (boolean)bl);
-                if (blockEntity2 == null || (d2 = (double)((n5 = bc.y(settings, blockEntity, d3)) >>> 24) / 255.0) < 0.03 || !settings.style().throughWalls() && bc.V(vec3d, (Vec3d)object2, blockPos, blockPos2)) continue;
+                ProjectedBox.Label label = ProjectedBox.label((Vec3d)object2, (Vec3d)vec3d, (Matrix4f)matrix4f, (Vector3f)vector3f, (int)n2, (int)n3, (boolean)bl);
+                if (label == null || (d2 = (double)((n5 = bc.y(settings, blockEntity, d3)) >>> 24) / 255.0) < 0.03 || !settings.style().throughWalls() && bc.V(vec3d, (Vec3d)object2, blockPos, blockPos2)) continue;
                 if (blockEntity instanceof MobSpawnerBlockEntity) {
                     object = (MobSpawnerBlockEntity)blockEntity;
                     string = bc.Z((MobSpawnerBlockEntity)object);
@@ -236,12 +236,12 @@ implements StorageHighlight {
                 object = Text.literal(bc.a(StorageESP.tagName((BlockEntity)blockEntity, (blockPos2 != null ? 1 : 0) != 0)) + " ").append(Text.literal(StorageESP.tagDetail((String)string2, (double)d3)).withColor(0xD8D8D8));
                 ItemStack itemStack = (Boolean)settings.labelIcons().getValue() != false ? this.E(blockEntity) : ItemStack.EMPTY;
                 int n6 = 1 + (itemStack.isEmpty() ? 0 : 12) + minecraftClient.textRenderer.getWidth((StringVisitable)object) + 1;
-                float f3 = blockEntity2.x() - (float)n6 * f2 / 2.0f;
-                float f4 = blockEntity2.y() - 12.0f * f2;
+                float f3 = label.x() - (float)n6 * f2 / 2.0f;
+                float f4 = label.y() - 12.0f * f2;
                 float[] fArray = new float[]{f3, f4, f3 + (float)n6 * f2, f4 + 12.0f * f2};
                 if (((Boolean)settings.labelOverlap().getValue()).booleanValue() && arrayList.stream().anyMatch(fArray2 -> fArray[0] < fArray2[2] + 1.0f && fArray[2] + 1.0f > fArray2[0] && fArray[1] < fArray2[3] + 1.0f && fArray[3] + 1.0f > fArray2[1])) continue;
                 arrayList.add(fArray);
-                arrayList2.add(new s(blockEntity2.x(), blockEntity2.y(), n6, (Text)object, itemStack, d2));
+                arrayList2.add(new s(label.x(), label.y(), n6, (Text)object, itemStack, d2));
             }
             for (int i2 = arrayList2.size() - 1; i2 >= 0; --i2) {
                 bc.Z(drawContext, (s)arrayList2.get(i2), f2);

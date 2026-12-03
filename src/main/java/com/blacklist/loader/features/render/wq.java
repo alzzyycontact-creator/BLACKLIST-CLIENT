@@ -56,7 +56,7 @@ public final class wq {
     private static final long[] F;
     private static final int[] j;
     private static final int[] d;
-    private static final int[] v;
+    private static final int[] coreColors;
     private static int[] S;
     private static int[] m;
     private static long n;
@@ -136,7 +136,7 @@ public final class wq {
                     throw new IllegalArgumentException("Invalid HRN1 index");
                 }
                 nArray3[i4 * 3 + n2] = n7;
-                n3 |= blArray[n7];
+                n3 |= blArray[n7] ? 1 : 0;
             }
             if (n3 == 0) continue;
             ++n6;
@@ -224,7 +224,7 @@ public final class wq {
                 wq.G(hornStyle);
                 wq.j[n5] = ~n2;
             }
-            if (n2 != j[n5] || n3 != d[n5] || n4 != v[n5]) {
+            if (n2 != j[n5] || n3 != d[n5] || n4 != coreColors[n5]) {
                 wq.j(S, m, n2, n3, n4);
                 NativeImageBackedTexture nativeImageBackedTexture = s[n5];
                 NativeImage nativeImage = nativeImageBackedTexture.getImage();
@@ -235,7 +235,7 @@ public final class wq {
                 nativeImageBackedTexture.upload();
                 wq.j[n5] = n2;
                 wq.d[n5] = n3;
-                wq.v[n5] = n4;
+                wq.coreColors[n5] = n4;
                 BlacklistLog.debug((String)"ChinaHat", (String)"{} recolored: horn #{}, fire #{}, core #{}", (Object[])new Object[]{hornStyle.label, Integer.toHexString(n2), Integer.toHexString(n3), Integer.toHexString(n4)});
             }
             return true;
@@ -328,7 +328,7 @@ public final class wq {
         F = new long[a];
         j = new int[a];
         d = new int[a];
-        v = new int[a];
+        coreColors = new int[a];
         n = -1L;
         for (Headwear.HornStyle hornStyle : Headwear.HornStyle.values()) {
             String string = hornStyle == Headwear.HornStyle.FIERY ? "" : "_" + hornStyle.name().toLowerCase(Locale.ROOT);

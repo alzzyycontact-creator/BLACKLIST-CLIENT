@@ -110,7 +110,7 @@ implements AutoCloseable {
      */
     public synchronized void open() throws IOException {
         byte[] byArray;
-        block20: {
+        {
             this.close();
             byte[] byArray2 = null;
             byArray = null;
@@ -164,55 +164,36 @@ implements AutoCloseable {
                         throw new Failure("Duplicate saved account. Original file retained.");
                     }
                     if (jsonObject2.has("proxies")) {
-                        java.util.Iterator<JsonElement> object2;
-                        object = jsonObject2.getAsJsonArray("proxies");
-                        if (object.size() > 32) {
-                            throw new Failure("Too many saved proxies.");
-                        }
-                        object2 = object.iterator();
-                        while (object2.hasNext()) {
-                            jsonObject = (JsonElement)object2.next();
-                            record = ProxySettings.fromJson(jsonObject.getAsJsonObject());
-                            if (this.S.putIfAbsent(((ProxySettings)record).id(), (ProxySettings)record) == null) continue;
-                            throw new Failure("Duplicate saved proxy. Original file retained.");
+                        JsonArray proxies = jsonObject2.getAsJsonArray("proxies");
+                        if (proxies.size() > 32) throw new Failure("Too many saved proxies.");
+                        for (JsonElement element : proxies) {
+                            ProxySettings proxy = ProxySettings.fromJson(element.getAsJsonObject());
+                            if (this.S.putIfAbsent(proxy.id(), proxy) != null) throw new Failure("Duplicate saved proxy. Original file retained.");
                         }
                     }
                     if (jsonObject2.has("activeProxy")) {
-                        object = UUID.fromString(jsonObject2.get("activeProxy").getAsString());
-                        this.X = this.S.containsKey(object) ? object : null;
+                        UUID active = UUID.fromString(jsonObject2.get("activeProxy").getAsString());
+                        this.X = this.S.containsKey(active) ? active : null;
                     }
                     this.b = AccountVault.C(byArray3);
                 }
                 this.L = byArray2;
                 byArray2 = null;
-                if (byArray2 == null) break block20;
             }
-            catch (AEADBadTagException aEADBadTagException) {
-                try {
-                    this.close();
-                    throw new Failure("Saved accounts could not be verified. Original file retained.");
-                }
-                catch (RuntimeException | GeneralSecurityException exception) {
-                        this.close();
-                        throw new Failure("Could not open the account vault. Original file retained.");
-                    }
-                    catch (IOException iOException) {
-                        this.close();
-                        throw iOException;
-                    }
-                catch (Throwable throwable) {
-                    if (byArray2 != null) {
-                        Arrays.fill(byArray2, (byte)0);
-                    }
-                    if (byArray == null) throw throwable;
-                    Arrays.fill(byArray, (byte)0);
-                    throw throwable;
-                }
+            catch (AEADBadTagException badTag) {
+                this.close();
+                throw new Failure("Saved accounts could not be verified. Original file retained.");
+            } catch (RuntimeException | GeneralSecurityException exception) {
+                this.close();
+                throw new Failure("Could not open the account vault. Original file retained.");
+            } catch (IOException exception) {
+                this.close();
+                throw exception;
+            } finally {
+                if (byArray2 != null) Arrays.fill(byArray2, (byte)0);
+                if (byArray != null) Arrays.fill(byArray, (byte)0);
             }
-            Arrays.fill(byArray2, (byte)0);
         }
-        if (byArray == null) return;
-        Arrays.fill(byArray, (byte)0);
     }
 
     public synchronized void put(Entry entry) throws IOException {
@@ -341,11 +322,9 @@ implements AutoCloseable {
         }
         jsonObject.add("accounts", (JsonElement)jsonArray);
         if (!map2.isEmpty()) {
-            object3 = new JsonArray();
-            for (ProxySettings proxySettings : map2.values()) {
-                object3.add((JsonElement)proxySettings.json());
-            }
-            jsonObject.add("proxies", (JsonElement)object3);
+            JsonArray proxies = new JsonArray();
+            for (ProxySettings proxySettings : map2.values()) proxies.add(proxySettings.json());
+            jsonObject.add("proxies", proxies);
         }
         if (uUID != null) {
             jsonObject.addProperty("activeProxy", uUID.toString());

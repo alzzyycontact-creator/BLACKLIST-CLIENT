@@ -222,10 +222,10 @@ public final class TargetCard {
             livingEntityRenderState.relativeHeadYaw = 0.0f;
             livingEntityRenderState.pitch = 0.0f;
         }
-        livingEntityRenderState = new ScreenRect(n, n2, 50, 50).transform((Matrix3x2fc)drawContext.getMatrices());
+        ScreenRect bounds = new ScreenRect(n, n2, 50, 50).transform((Matrix3x2fc)drawContext.getMatrices());
         drawContext.enableScissor(n, n2, n + 50, n2 + 50);
         try {
-            drawContext.addEntity(entityRenderState, f * drawContext.getMatrices().m00(), new Vector3f(0.0f, entityRenderState.height / 2.0f, 0.0f), new Quaternionf().rotateZ((float)Math.PI), new Quaternionf(), livingEntityRenderState.getLeft(), livingEntityRenderState.getTop(), livingEntityRenderState.getRight(), livingEntityRenderState.getBottom());
+            drawContext.addEntity(entityRenderState, f * drawContext.getMatrices().m00(), new Vector3f(0.0f, entityRenderState.height / 2.0f, 0.0f), new Quaternionf().rotateZ((float)Math.PI), new Quaternionf(), bounds.getLeft(), bounds.getTop(), bounds.getRight(), bounds.getBottom());
         }
         finally {
             drawContext.disableScissor();
