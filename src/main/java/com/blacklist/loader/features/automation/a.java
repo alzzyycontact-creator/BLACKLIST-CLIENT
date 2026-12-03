@@ -543,7 +543,7 @@ implements AreaDig {
         }
         a2.T = null;
         a2.Rd = hashSet;
-        a2.f = string == null ? "" : string;
+        a2.fV = string == null ? "" : string;
         a2.Xh();
         return null;
     }
@@ -775,7 +775,7 @@ implements AreaDig {
     private z.l z() {
         int[] nArray = com.blacklist.loader.features.automation.z.K((String)this.g8.getValue());
         int[] nArray2 = com.blacklist.loader.features.automation.z.K((String)this.gD.getValue());
-        return nArray == null || nArray2 == null ? null : z.l.T(nArray, nArray2);
+        return nArray == null || nArray2 == null ? null : com.blacklist.loader.features.automation.z.l.T(nArray, nArray2);
     }
 
     private String X8() {
@@ -846,8 +846,7 @@ implements AreaDig {
         if (l5 == null) {
             this.P("corner picking ended; set both corners to choose the area.");
         } else if (com.blacklist.loader.features.automation.a.J(l5) != null) {
-            int n2;
-            int n3 = this.ga[0] && !this.ga[1] ? 2 : (n2 = this.ga[1] && !this.ga[0] ? 1 : 0);
+            int n2 = this.ga[0] && !this.ga[1] ? 2 : (this.ga[1] && !this.ga[0] ? 1 : 0);
             this.P(n2 > 0 ? "corner " + n2 + " is still " + (String)(n2 == 1 ? this.g8 : this.gD).getValue() + " from before, so the area is " + l5.u() + ". Pick corner " + n2 + " too (" + (n2 == 1 ? "left" : "right") + " click)." : "the area is " + l5.u() + "; each side across can be at most 256 blocks. Pick the corners again.");
         } else {
             this.P("area set: " + l5.u() + ". Stand on top of it and turn the miner on.");
@@ -1024,7 +1023,7 @@ implements AreaDig {
         }
         String string3 = bl4 ? ", pillaring up to layer " + (this.gK + 1) + " first: the layers above you still have " + n2 + " blocks" : (this.gK > 0 ? ", starting at layer " + (this.gK + 1) + " where you stand (the " + this.b(this.H.V(this.gK).N()) + " blocks in the layers above you are mined at the end)" : "");
         this.P("mining " + l5.u() + " in " + this.H.s() + " layers with " + String.valueOf(stringBuilder) + string3 + ".");
-        ArrayList<Object> arrayList = new ArrayList<Object>();
+        ArrayList<String> arrayList = new ArrayList<String>();
         if (n8 < 0) {
             arrayList.add("no hotbar item matches Drill Name \"" + (String)this.g0.getValue() + "\", so the pickaxe mines everything");
         }
@@ -1641,7 +1640,7 @@ implements AreaDig {
             return false;
         }
         int n2 = (r10.r() - blockPos.getX()) * r10.h() + (r10.x() - blockPos.getZ()) * r10.E();
-        boolean bl2 = r10.h() != 0 ? blockPos.getZ() == r10.x() : (bl = blockPos.getX() == r10.r());
+        bl = r10.h() != 0 ? blockPos.getZ() == r10.x() : blockPos.getX() == r10.r();
         if (!bl || n2 < 1 || n2 > 3) {
             return false;
         }
@@ -2083,7 +2082,6 @@ implements AreaDig {
 
     private BlockPos R(f.r r10, z.u u2) {
         int n2;
-        Comparable<Vec3i> comparable;
         if (r10.U().isEmpty()) {
             return null;
         }
@@ -2099,7 +2097,7 @@ implements AreaDig {
         int n7 = n5 + r10.E();
         ArrayList<BlockPos> arrayList = new ArrayList<BlockPos>();
         for (BlockPos blockPos : this.j) {
-            comparable = this.Lm.get(com.blacklist.loader.features.automation.f.d(blockPos.getX(), blockPos.getY(), blockPos.getZ()));
+            Integer comparable = this.Lm.get(com.blacklist.loader.features.automation.f.d(blockPos.getX(), blockPos.getY(), blockPos.getZ()));
             if (comparable == null || (Integer)comparable >= n3 || this.aR.contains(blockPos) || (n2 = Math.abs(blockPos.getX() - n4) <= 1 && Math.abs(blockPos.getZ() - n5) <= 1 || Math.abs(blockPos.getX() - n6) <= 1 && Math.abs(blockPos.getZ() - n7) <= 1 ? 1 : 0) == 0 || vec3d.squaredDistanceTo(Vec3d.ofCenter(blockPos)) > d2 * d2 || !this.V(blockPos, u2)) continue;
             arrayList.add(blockPos);
         }
@@ -2108,8 +2106,8 @@ implements AreaDig {
         }
         float f2 = this.gw.player.getYaw();
         float f3 = this.gw.player.getPitch();
-        comparable = this.L3;
-        arrayList.sort(Comparator.comparingDouble(blockPos3 -> com.blacklist.loader.features.automation.a.t(vec3d, blockPos3, f2, f3, d2, comparable)));
+        BlockPos previous = this.L3;
+        arrayList.sort(Comparator.comparingDouble(blockPos3 -> com.blacklist.loader.features.automation.a.t(vec3d, blockPos3, f2, f3, d2, previous)));
         n2 = 0;
         for (BlockPos blockPos4 : arrayList) {
             if (n2++ >= 8) break;
@@ -2134,9 +2132,9 @@ implements AreaDig {
         List<com.blacklist.loader.features.automation.r.f> list;
         BlockPos blockPos = null;
         for (f.y y2 : r10.U()) {
-            list = new BlockPos(y2.C(), y2.d(), y2.b());
-            if (!this.V((BlockPos)((Object)list), u2)) continue;
-            blockPos = list;
+            BlockPos candidate = new BlockPos(y2.C(), y2.d(), y2.b());
+            if (!this.V(candidate, u2)) continue;
+            blockPos = candidate;
             break;
         }
         if (this.RT == this.Lk && this.gw.player.age - this.gE < 40) {
@@ -2219,10 +2217,10 @@ implements AreaDig {
         }
         if (blockPos3.getX() != r10.r() || blockPos3.getZ() != r10.x()) {
             if (this.Rv != n2 || this.gz.isEmpty() && this.gt == 0) {
-                int n5;
                 this.Rv = n2;
                 int n6 = r10.r();
-                List<com.blacklist.loader.features.automation.r.f> list = this.S(n2, (arg_0, arg_1) -> a.s(n6, n5 = r10.x(), arg_0, arg_1));
+                int n5 = r10.x();
+                List<com.blacklist.loader.features.automation.r.f> list = this.S(n2, (arg_0, arg_1) -> com.blacklist.loader.features.automation.a.s(n6, n5, arg_0, arg_1));
                 if (list == null) {
                     return this.i("no way to the step at " + n6 + ", " + n2 + ", " + n5);
                 }
@@ -2304,15 +2302,15 @@ implements AreaDig {
         BlockPos blockPos22d;
         int[] nArray = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
         int[] nArray2 = new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
-        for (BlockPos blockPos22d : set) {
-            nArray[0] = Math.min(nArray[0], blockPos22d.getX());
-            nArray[1] = Math.min(nArray[1], blockPos22d.getY());
-            nArray[2] = Math.min(nArray[2], blockPos22d.getZ());
-            nArray2[0] = Math.max(nArray2[0], blockPos22d.getX());
-            nArray2[1] = Math.max(nArray2[1], blockPos22d.getY());
-            nArray2[2] = Math.max(nArray2[2], blockPos22d.getZ());
+        for (BlockPos pos : set) {
+            nArray[0] = Math.min(nArray[0], pos.getX());
+            nArray[1] = Math.min(nArray[1], pos.getY());
+            nArray[2] = Math.min(nArray[2], pos.getZ());
+            nArray2[0] = Math.max(nArray2[0], pos.getX());
+            nArray2[1] = Math.max(nArray2[1], pos.getY());
+            nArray2[2] = Math.max(nArray2[2], pos.getZ());
         }
-        z.l l5 = z.l.T(nArray, nArray2);
+        z.l l5 = com.blacklist.loader.features.automation.z.l.T(nArray, nArray2);
         this.gy = string.isBlank() ? "the block set" : string;
         blockPos22d = this.R();
         double d2 = Math.max(Math.max(l5.v() - blockPos22d.getX(), blockPos22d.getX() - l5.Q()), Math.max(l5.T() - blockPos22d.getZ(), blockPos22d.getZ() - l5.H()));
@@ -2443,9 +2441,9 @@ implements AreaDig {
         BlockPos blockPos3 = BlockPos.ofFloored(this.gw.player.getX(), this.gw.player.getY() + 0.2, this.gw.player.getZ());
         if (!this.Lx.W() || this.gw.player.age - this.gr > 100) {
             this.gr = this.gw.player.age;
-            object = this.gw.player.getEyePos();
+            Vec3d eye = this.gw.player.getEyePos();
             this.RY.clear();
-            this.j.stream().filter(blockPos -> this.V((BlockPos)blockPos, u2)).sorted(Comparator.comparingDouble(arg_0 -> a.T((Vec3d)object, arg_0))).limit(8L).forEach(this.RY::add);
+            this.j.stream().filter(blockPos -> this.V((BlockPos)blockPos, u2)).sorted(Comparator.comparingDouble(arg_0 -> com.blacklist.loader.features.automation.a.T(eye, arg_0))).limit(8L).forEach(this.RY::add);
             if (this.RY.isEmpty()) {
                 this.Lx.h();
                 return;
@@ -2863,24 +2861,24 @@ implements AreaDig {
             BlacklistLog.debug((String)this.o(), (String)"Drill face at {} in row {} ({} blocks)", (Object[])new Object[]{((Vec3i)object).toShortString(), n2 + 1, this.g2.size()});
             return this.n((BlockPos)object);
         }
-        object = new ArrayList();
+        ArrayList<BlockPos> candidates = new ArrayList<>();
         for (BlockPos blockPos6 : this.j) {
             if (!this.V(blockPos6, u2) || !this.r(blockPos6) || vec3d.squaredDistanceTo(Vec3d.ofCenter(blockPos6)) > d2 * d2) continue;
-            ((ArrayList)object).add(blockPos6);
+            candidates.add(blockPos6);
         }
         float f2 = this.gw.player.getYaw();
         float f3 = this.gw.player.getPitch();
         BlockPos blockPos7 = this.L3;
-        ((ArrayList)object).sort(Comparator.comparingDouble(blockPos3 -> com.blacklist.loader.features.automation.a.t(vec3d, blockPos3, f2, f3, d2, blockPos7)));
+        candidates.sort(Comparator.comparingDouble(blockPos3 -> com.blacklist.loader.features.automation.a.t(vec3d, blockPos3, f2, f3, d2, blockPos7)));
         int n3 = 0;
-        Iterator<Object> iterator = ((ArrayList)object).iterator();
+        Iterator<BlockPos> iterator = candidates.iterator();
         while (iterator.hasNext()) {
             BlockPos blockPos8 = (BlockPos)iterator.next();
             if (n3++ >= 16) break;
             if (!this.o(blockPos8, NativeMining.visibleHit((WorldAutomation)this.P, (BlockPos)blockPos8, (double)d2))) continue;
             return this.n(blockPos8);
         }
-        for (BlockPos blockPos8 : object.stream().sorted(Comparator.comparingLong(blockPos -> this.H.c(blockPos.getX(), blockPos.getY(), blockPos.getZ(), this.gK))).limit(4L).toList()) {
+        for (BlockPos blockPos8 : candidates.stream().sorted(Comparator.comparingLong(blockPos -> this.H.c(blockPos.getX(), blockPos.getY(), blockPos.getZ(), this.gK))).limit(4L).toList()) {
             BlockPos blockPos9 = this.Z(vec3d, blockPos8, d2);
             if (blockPos9 == null || !this.V(blockPos9, u2) || !this.q(blockPos9) || !this.o(blockPos9, NativeMining.visibleHit((WorldAutomation)this.P, (BlockPos)blockPos9, (double)d2))) continue;
             BlacklistLog.debug((String)this.o(), (String)"Digging through {} toward {}", (Object[])new Object[]{blockPos9.toShortString(), blockPos8.toShortString()});
@@ -3112,7 +3110,7 @@ implements AreaDig {
         int n4;
         int n5 = this.t();
         PlayerInventory playerInventory = this.gw.player.getInventory();
-        int n6 = n5 >= 0 ? n5 : (n4 = n2 >= 0 ? n2 : playerInventory.getSelectedSlot());
+        n4 = n5 >= 0 ? n5 : (n2 >= 0 ? n2 : playerInventory.getSelectedSlot());
         if (!((Boolean)this.i.getValue()).booleanValue()) {
             return n4;
         }
@@ -3187,9 +3185,8 @@ implements AreaDig {
         Direction.Axis axis = direction.getAxis();
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
-                BlockPos blockPos3;
                 if (i2 == 0 && i3 == 0) continue;
-                BlockPos blockPos4 = axis == Direction.Axis.X ? blockPos.add(0, i2, i3) : (blockPos3 = axis == Direction.Axis.Y ? blockPos.add(i2, 0, i3) : blockPos.add(i2, i3, 0));
+                BlockPos blockPos3 = axis == Direction.Axis.X ? blockPos.add(0, i2, i3) : (axis == Direction.Axis.Y ? blockPos.add(i2, 0, i3) : blockPos.add(i2, i3, 0));
                 if (!NativeMining.breakable((BlockPos)blockPos3)) continue;
                 this.a_.put(blockPos3.toImmutable(), this.gw.world.getBlockState(blockPos3));
             }
@@ -3251,8 +3248,7 @@ implements AreaDig {
         Direction.Axis axis = direction.getAxis();
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
-                BlockPos blockPos3;
-                BlockPos blockPos4 = axis == Direction.Axis.X ? blockPos.add(0, i2, i3) : (blockPos3 = axis == Direction.Axis.Y ? blockPos.add(i2, 0, i3) : blockPos.add(i2, i3, 0));
+                BlockPos blockPos3 = axis == Direction.Axis.X ? blockPos.add(0, i2, i3) : (axis == Direction.Axis.Y ? blockPos.add(i2, 0, i3) : blockPos.add(i2, i3, 0));
                 if (this.E(blockPos3) || !NativeMining.breakable((BlockPos)blockPos3)) continue;
                 return false;
             }
@@ -3433,7 +3429,7 @@ implements AreaDig {
             this.L5 = this.O;
         }
         BlockPos blockPos = null;
-        Vec3i vec3i = null;
+        BlockPos vec3i = null;
         double d2 = 36.0;
         double d3 = this.gw.player.getX();
         double d4 = this.gw.player.getZ();
@@ -3474,7 +3470,7 @@ implements AreaDig {
             return;
         }
         boolean bl2 = bl = !this.gq && this.b() >= 0 && !this.r(blockPos);
-        BlockPos blockPos4 = bl ? this.S(this.H.J(blockPos.getX(), blockPos.getZ(), this.gK), this.H.X() ? blockPos.getX() : blockPos.getZ(), u2) : (blockPos3 = blockPos);
+        blockPos3 = bl ? this.S(this.H.J(blockPos.getX(), blockPos.getZ(), this.gK), this.H.X() ? blockPos.getX() : blockPos.getZ(), u2) : blockPos;
         if (!blockPos3.equals(this.Lg) || this.gw.player.age - this.am > 40 || this.gz.isEmpty() && this.gt == 0) {
             this.Lg = blockPos3;
             this.am = this.gw.player.age;
@@ -4049,7 +4045,7 @@ implements AreaDig {
             maxima[1] = Math.max(maxima[1], blockPos3.getY());
             maxima[2] = Math.max(maxima[2], blockPos3.getZ());
         }
-        this.H = new z(z.l.T(nArray, maxima), ((Double)this.LX.getValue()).intValue(), ((Double)this.LG.getValue()).intValue(), blockPos.getX(), blockPos.getZ());
+        this.H = new z(com.blacklist.loader.features.automation.z.l.T(nArray, maxima), ((Double)this.LX.getValue()).intValue(), ((Double)this.LG.getValue()).intValue(), blockPos.getX(), blockPos.getZ());
         this.gq = true;
         this.gn = 0;
         this.gK = 0;
@@ -4569,7 +4565,7 @@ implements AreaDig {
             int[] nArray7 = nArray3 != null ? nArray3 : nArray6;
             int[] nArray8 = nArray = nArray4 != null ? nArray4 : nArray6;
             if (nArray7 != null && nArray != null) {
-                z.l l5 = z.l.T(nArray7, nArray);
+                z.l l5 = com.blacklist.loader.features.automation.z.l.T(nArray7, nArray);
                 GizmoDrawing.box(new Box(l5.v(), l5.N(), l5.T(), l5.Q() + 1, l5.Y() + 1, l5.H() + 1), DrawStyle.filledAndStroked(ColorUtil.alpha((int)n2, (double)0.95), 2.0f, ColorUtil.alpha((int)n2, (double)0.08))).ignoreOcclusion();
             }
             for (int[] object : new int[][]{nArray3, nArray4}) {

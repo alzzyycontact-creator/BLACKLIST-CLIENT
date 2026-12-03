@@ -387,7 +387,7 @@ implements CrystalPlanner {
     }
 
     private k e(Vec3d vec3d, LivingEntity livingEntity, long l5) {
-        List<LivingEntity> list;
+        List<Object> list;
         if (livingEntity == null || !this.h()) {
             return null;
         }
@@ -490,19 +490,18 @@ implements CrystalPlanner {
             Vec3d[] Vec3dArray2 = r.o(dArray[0], dArray[1], d3 / d4, d2 / d4);
             int n2 = 0;
             if (livingEntity instanceof PlayerEntity) {
-                Vec3dArray = (Vec3d[])livingEntity;
-                if (this.L.getNetworkHandler() != null && (object = this.L.getNetworkHandler().getPlayerListEntry(Vec3dArray.getUuid())) != null) {
+                if (this.L.getNetworkHandler() != null && (object = this.L.getNetworkHandler().getPlayerListEntry(livingEntity.getUuid())) != null) {
                     n2 = Math.clamp((long)(((PlayerListEntry)object).getLatency() / 50), 0, 4);
                 }
             }
             Vec3dArray = new Vec3d[Vec3dArray2.length];
-            object = Vec3d.ZERO;
+            Vec3d lastOffset = Vec3d.ZERO;
             for (int i2 = 0; i2 < Vec3dArray2.length; ++i2) {
                 Vec3d vec3d = Vec3dArray2[Math.max(0, i2 - n2)];
                 if (this.L.world.isSpaceEmpty((Entity)livingEntity, livingEntity.getBoundingBox().offset(vec3d))) {
-                    object = vec3d;
+                    lastOffset = vec3d;
                 }
-                Vec3dArray[i2] = object;
+                Vec3dArray[i2] = lastOffset;
             }
             return Vec3dArray;
         });
@@ -572,7 +571,7 @@ implements CrystalPlanner {
             return null;
         }
         long l5 = this.L.world.getTime();
-        Object object = null;
+        w best = null;
         for (LivingEntity livingEntity : list) {
             double[] object2;
             if (!this.G(livingEntity)) continue;
@@ -593,16 +592,16 @@ implements CrystalPlanner {
                 t2.i = s2.M(livingEntity);
                 continue;
             }
-            object2 = new w(livingEntity, d3, d2, d3 >= s2.M(livingEntity), n2);
-            if (object != null) {
-                double d4 = ((w)object2).m();
-                double d5 = ((w)object).m();
-                double d6 = ((w)object2).q() >= 0 && ((w)object).q() < 0 ? 0.5 : 0.0;
+            w candidate = new w(livingEntity, d3, d2, d3 >= s2.M(livingEntity), n2);
+            if (best != null) {
+                double d4 = candidate.m();
+                double d5 = best.m();
+                double d6 = candidate.q() >= 0 && best.q() < 0 ? 0.5 : 0.0;
                 if (!(d4 > d5 + d6)) continue;
             }
-            object = object2;
+            best = candidate;
         }
-        return object;
+        return best;
     }
 
     private Optional<Vec3d> h(EndCrystalEntity endCrystalEntity, Vec3d vec3d) {
@@ -666,7 +665,7 @@ implements CrystalPlanner {
         if (!(this.g == null || l5 <= this.g.A() + 6L && this.g.o().isAlive() && !this.g.o().isRemoved() && this.G(this.g.N()))) {
             this.g = null;
         }
-        Iterator<Entity> iterator2 = iterator = this.h() ? this.y(arrayList) : null;
+        LivingEntity primaryTarget = this.h() ? this.y(arrayList) : null;
         if (host.breakCrystals() && !host.weaknessBlocksAttack()) {
             object4 = null;
             object3 = null;
@@ -677,26 +676,26 @@ implements CrystalPlanner {
             double d3 = Double.NEGATIVE_INFINITY;
             double d4 = Double.NEGATIVE_INFINITY;
             long l9 = Long.MAX_VALUE;
-            Iterator object5 = this.L.world.getEntities().iterator();
-            while (object5.hasNext()) {
+            Iterator<Entity> entityIterator = this.L.world.getEntities().iterator();
+            while (entityIterator.hasNext()) {
                 Optional<Vec3d> optional;
                 Optional<Vec3d> optional2;
                 Optional<Vec3d> optional3;
                 Object object6;
-                Entity entity = object5.next();
+                Entity entity = entityIterator.next();
                 if (!(entity instanceof EndCrystalEntity)) continue;
                 EndCrystalEntity endCrystalEntity = (EndCrystalEntity)entity;
                 if (!this.S.y(l5, entity.getId()) || InteractionController.distance((Entity)entity) > this.F()) continue;
                 if (this.g != null && endCrystalEntity == this.g.o()) {
-                    object6 = this.h(endCrystalEntity, null);
+                    Optional<Vec3d> point = this.h(endCrystalEntity, null);
                     long l10 = this.g.A() - l5;
-                    optional3 = this.m(entity.getEntityPos(), arrayList);
-                    optional2 = ((Optional)object6).isEmpty() ? "Hit crystal: waiting for a clear hit on the crystal" : (l10 > 0L ? String.format(Locale.ROOT, "Hit crystal: crystal goes off in %d ticks", l10) : null);
-                    object4 = new v(null, endCrystalEntity, this.g.N(), l5, ((Optional)object6).orElse(endCrystalEntity.getBoundingBox().getCenter()), null, -1, (String)((Object)optional2), optional3 == null ? 0.0 : ((w)((Object)optional3)).N());
+                    w damage = this.m(entity.getEntityPos(), arrayList);
+                    String status = point.isEmpty() ? "Hit crystal: waiting for a clear hit on the crystal" : (l10 > 0L ? String.format(Locale.ROOT, "Hit crystal: crystal goes off in %d ticks", l10) : null);
+                    object4 = new v(null, endCrystalEntity, this.g.N(), l5, point.orElse(endCrystalEntity.getBoundingBox().getCenter()), null, -1, status, damage == null ? 0.0 : damage.N());
                     continue;
                 }
                 object6 = this.m(entity.getEntityPos(), arrayList);
-                k k2 = this.e(entity.getEntityPos(), (LivingEntity)((Object)iterator), l5);
+                k k2 = this.e(entity.getEntityPos(), primaryTarget, l5);
                 if (k2 != null && k2.g() != com.blacklist.loader.features.combat.s2.l.i && (object6 == null || ((w)object6).q() >= 0 && !this.u(((w)object6).target(), l5) || this.R(((w)object6).target(), l5) == d.w.C)) {
                     Optional<Vec3d> optional4 = this.h(endCrystalEntity, null);
                     if (!optional4.isPresent() || !(k2.N() > d4)) continue;
@@ -705,7 +704,7 @@ implements CrystalPlanner {
                     continue;
                 }
                 if (k2 != null && k2.g() == com.blacklist.loader.features.combat.s2.l.i && this.R(k2.B(), l5) == d.w.W) {
-                    Optional<Object> optional5 = object == null ? this.h(endCrystalEntity, null) : Optional.empty();
+                    Optional<Vec3d> optional5 = object == null ? this.h(endCrystalEntity, null) : Optional.empty();
                     if (!optional5.isPresent()) continue;
                     object = new v(null, endCrystalEntity, k2.B(), l5, (Vec3d)optional5.get(), null, -1, null, k2.k(), k2);
                     l9 = 0L;
@@ -743,12 +742,13 @@ implements CrystalPlanner {
                 d2 = ((w)object6).m();
                 object3 = new v(null, endCrystalEntity, ((w)object6).target(), l5, optional.get(), null, ((w)object6).N());
             }
-            if (object3 != null && object4 == null && (object5 = this.D((v)object3, l5)) != null) {
-                object3 = object5;
+            if (object3 != null && object4 == null) {
+                v improved = this.D((v)object3, l5);
+                if (improved != null) object3 = improved;
             }
-            Object object7 = object4 != null ? object4 : (object3 != null ? object3 : (object2 != null ? object2 : (object5 = v2 != null ? v2 : object)));
-            if (object5 != null) {
-                this.Y = object5;
+            v selected = (v)(object4 != null ? object4 : (object3 != null ? object3 : (object2 != null ? object2 : (v2 != null ? v2 : object))));
+            if (selected != null) {
+                this.Y = selected;
                 this.U(this.Y, l5);
                 return;
             }
@@ -1141,14 +1141,13 @@ implements CrystalPlanner {
     }
 
     private void U(v v2, long l5) {
-        Record record;
         BlockPos blockPos = v2.y() != null ? v2.y() : v2.Q().getBlockPos().down();
         this.zV.highlight(blockPos);
         this.zV.engage(v2.c());
         this.dE = v2.c();
         this.Z = l5 + 20L;
         this.a = l5;
-        Record record2 = v2.n() != null ? new n(v2.y()) : (v2.X() ? new c(v2.c()) : (record = v2.Q() == null ? v2.y() : v2.Q()));
+        Object record = v2.n() != null ? new n(v2.y()) : (v2.X() ? new c(v2.c()) : (v2.Q() == null ? v2.y() : v2.Q()));
         if (!Objects.equals(this.h, record) || this.J != v2.c()) {
             this.W.clear();
         }
@@ -1207,10 +1206,9 @@ implements CrystalPlanner {
     }
 
     private String G(v v2, long l5) {
-        String string;
         LivingEntity livingEntity = v2.c();
         d.w w10 = this.H.E(livingEntity.getId(), l5, this.P(), this.e());
-        String string2 = v2.F() == null ? "" : (string = String.format(Locale.ROOT, ", chain %s setting up about %s HP at the window end", v2.F().g() == com.blacklist.loader.features.combat.s2.l.Y ? "lift" : "opener", s2.k(v2.F().s())));
+        String string = v2.F() == null ? "" : String.format(Locale.ROOT, ", chain %s setting up about %s HP at the window end", v2.F().g() == com.blacklist.loader.features.combat.s2.l.Y ? "lift" : "opener", s2.k(v2.F().s()));
         if (v2.F() != null) {
             this.J(livingEntity, l5, v2.F().g() == com.blacklist.loader.features.combat.s2.l.Y ? 1 : 0);
         }
@@ -1351,7 +1349,7 @@ implements CrystalPlanner {
             return null;
         }
         if (vec3d != null && (object = InteractionController.blockHit((BlockPos)blockPos, (double)d2, (Vec3d)vec3d.subtract(vec3d2))) != null) {
-            return object;
+            return (BlockHitResult)object;
         }
         for (Vec3d vec3d3 : AutoCrystal.aimPoints((BlockPos)blockPos, (Vec3d)vec3d2)) {
             BlockHitResult blockHitResult = InteractionController.blockHit((BlockPos)blockPos, (double)d2, (Vec3d)vec3d3.subtract(vec3d2));

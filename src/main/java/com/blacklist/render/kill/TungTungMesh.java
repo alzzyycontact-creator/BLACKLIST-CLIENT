@@ -136,7 +136,7 @@ public final class TungTungMesh {
                 hashMap2.putIfAbsent((Key)record, n3);
                 hashMap2.putIfAbsent(key2, n);
                 if (record.equals(key2)) continue;
-                EdgeKey edgeKey2 = TungTungMesh.I(record, key2) < 0 ? new EdgeKey((Key)record, key2) : new EdgeKey(key2, (Key)record);
+                EdgeKey edgeKey2 = TungTungMesh.I((Key)record, key2) < 0 ? new EdgeKey((Key)record, key2) : new EdgeKey(key2, (Key)record);
                 hashMap.computeIfAbsent(edgeKey2, edgeKey -> new ArrayList()).add(new Edge(i, n3, n));
             }
         }
@@ -171,7 +171,7 @@ public final class TungTungMesh {
         }
         object4 = object5;
         ArrayList<Object> arrayList3 = new ArrayList<Object>();
-        HashMap<Key, Set> hashMap3 = new HashMap<Key, Set>();
+        HashMap<Key, Set<Key>> hashMap3 = new HashMap<>();
         for (Map.Entry entry : hashMap.entrySet()) {
             object2 = (ArrayList)entry.getValue();
             if (((ArrayList)object2).size() != 2 || object4[((Edge)((ArrayList)object2).get((int)0)).face] == object4[((Edge)((ArrayList)object2).get((int)1)).face]) continue;
@@ -181,45 +181,33 @@ public final class TungTungMesh {
                 if (object4[((Edge)object8).face] < 0) continue;
                 arrayList3.add(object8);
             }
-            object6 = ((EdgeKey)entry.getKey()).a;
-            object8 = ((EdgeKey)entry.getKey()).b;
-            hashMap3.computeIfAbsent((Key)object6, key -> new HashSet()).add(object8);
-            hashMap3.computeIfAbsent((Key)object8, key -> new HashSet()).add(object6);
+            Key first = ((EdgeKey)entry.getKey()).a;
+            Key second = ((EdgeKey)entry.getKey()).b;
+            hashMap3.computeIfAbsent(first, key -> new HashSet<>()).add(second);
+            hashMap3.computeIfAbsent(second, key -> new HashSet<>()).add(first);
         }
         if (arrayList3.size() > 512) {
             throw new IllegalStateException("Sahur articulation exceeds seam budget");
         }
-        object3 = new HashMap();
-        HashSet<Key> hashSet = new HashSet<Key>();
-        for (Key key3 : hashMap3.keySet()) {
-            Key key422d;
-            Object object7;
-            if (!hashSet.add(key3)) continue;
-            object8 = new ArrayList();
-            ArrayDeque<Key> arrayDeque = new ArrayDeque<Key>();
-            arrayDeque.add(key3);
-            while (!arrayDeque.isEmpty()) {
-                object7 = (Key)arrayDeque.removeFirst();
-                ((ArrayList)object8).add(object7);
-                for (Key key422d : (Set)hashMap3.get(object7)) {
-                    if (!hashSet.add(key422d)) continue;
-                    arrayDeque.addLast(key422d);
+        Map<Key, float[]> centers = new HashMap<>();
+        HashSet<Key> visited = new HashSet<>();
+        for (Key start : hashMap3.keySet()) {
+            if (!visited.add(start)) continue;
+            ArrayList<Key> component = new ArrayList<>();
+            ArrayDeque<Key> queue = new ArrayDeque<>();
+            queue.add(start);
+            while (!queue.isEmpty()) {
+                Key key = queue.removeFirst();
+                component.add(key);
+                for (Key neighbor : hashMap3.get(key)) {
+                    if (visited.add(neighbor)) queue.addLast(neighbor);
                 }
             }
-            object7 = new float[5];
-            Iterator iterator = ((ArrayList)object8).iterator();
-            while (iterator.hasNext()) {
-                key422d = (Key)iterator.next();
-                for (n = 0; n < 5; ++n) {
-                    int n8 = n;
-                    object7[n8] = object7[n8] + fArray[(Integer)hashMap2.get(key422d) * 5 + n] / (float)((ArrayList)object8).size();
-                }
+            float[] center = new float[5];
+            for (Key key : component) {
+                for (int i = 0; i < 5; ++i) center[i] += fArray[hashMap2.get(key) * 5 + i] / (float)component.size();
             }
-            iterator = ((ArrayList)object8).iterator();
-            while (iterator.hasNext()) {
-                key422d = (Key)iterator.next();
-                ((HashMap)object3).put(key422d, object7);
-            }
+            for (Key key : component) centers.put(key, center);
         }
         object2 = new ArrayList();
         for (Object object82d : arrayList3) {
@@ -228,10 +216,10 @@ public final class TungTungMesh {
             for (int i = 0; i < 24; i += 8) {
                 n10 |= (int)((double)(n9 >>> i & 0xFF) * 0.72) << i;
             }
-            ((ArrayList)object2).add(new Cap(((Edge)object82d).to, ((Edge)object82d).from, (float[])((HashMap)object3).get(TungTungMesh.a(fArray, ((Edge)object82d).from)), n10, object4[((Edge)object82d).face]));
+            ((ArrayList)object2).add(new Cap(((Edge)object82d).to, ((Edge)object82d).from, (float[])centers.get(TungTungMesh.a(fArray, ((Edge)object82d).from)), n10, object4[((Edge)object82d).face]));
         }
         int n11 = 0;
-        for (Object object9 : (Object)object4) {
+        for (int object9 : object4) {
             if (object9 < 0) continue;
             n11 += 3;
         }
