@@ -104,11 +104,8 @@ public final class LoaderProfiles {
                 TreeSet<String> treeSet = new TreeSet<String>();
                 int n2 = 0;
                 if (bl) {
-                    object2 = Files.list(path5);
-                    try {
-                        object = object2.sorted().toList().iterator();
-                        while (((java.util.Iterator)object).hasNext()) {
-                            Path path9 = (Path)((java.util.Iterator)object).next();
+                    try (var entries = Files.list(path5)) {
+                        for (Path path9 : entries.sorted().toList()) {
                             String string = path9.getFileName().toString();
                             if (!string.endsWith(".json")) continue;
                             String string2 = string.substring(0, string.length() - ".json".length());
@@ -118,11 +115,6 @@ public final class LoaderProfiles {
                             }
                             LoaderProfiles.p(path8.resolve(string), LoaderProfiles.Q(path9, 131072), true);
                             treeSet.add(string2);
-                        }
-                    }
-                    finally {
-                        if (object2 != null) {
-                            object2.close();
                         }
                     }
                 }
@@ -515,18 +507,17 @@ public final class LoaderProfiles {
     }
 
     private void i() throws IOException {
-        Object object;
         this.C();
         if (this.j) {
-            object = this.Q.resolve("menu.invalid-" + System.currentTimeMillis() + ".json");
-            LoaderProfiles.p((Path)object, LoaderProfiles.Q(this.b, 131072), true);
+            Path backup = this.Q.resolve("menu.invalid-" + System.currentTimeMillis() + ".json");
+            LoaderProfiles.p(backup, LoaderProfiles.Q(this.b, 131072), true);
         }
-        object = this.U.deepCopy();
-        for (Map.Entry entry : this.d.save().entrySet()) {
-            object.add((String)entry.getKey(), (JsonElement)entry.getValue());
+        JsonObject settings = this.U.deepCopy();
+        for (Map.Entry<String, JsonElement> entry : this.d.save().entrySet()) {
+            settings.add(entry.getKey(), entry.getValue());
         }
-        LoaderProfiles.p(this.b, LoaderProfiles.f(object), false);
-        this.U = object;
+        LoaderProfiles.p(this.b, LoaderProfiles.f(settings), false);
+        this.U = settings;
         this.j = false;
     }
 
@@ -626,50 +617,23 @@ public final class LoaderProfiles {
         return jsonObject2;
     }
 
-    private static JsonElement S(JsonElement jsonElement, JsonElement jsonElement2, JsonElement jsonElement3) {
-        if (jsonElement2.equals(jsonElement3)) {
-            return jsonElement == null ? null : jsonElement.deepCopy();
-        }
-        if (jsonElement2 instanceof JsonObject) {
-            JsonObject jsonObject = (JsonObject)jsonElement2;
-            if (jsonElement == null || jsonElement instanceof JsonObject) {
-                JsonObject jsonObject2;
-                Object object;
-                if (jsonElement instanceof JsonObject) {
-                    object = (JsonObject)jsonElement;
-                    jsonObject2 = object.deepCopy();
-                } else {
-                    jsonObject2 = new JsonObject();
-                }
-                JsonObject jsonObject3 = jsonObject2;
-                for (java.util.Map.Entry<String, com.google.gson.JsonElement> object2 : jsonObject.entrySet()) {
-                    JsonElement jsonElement4;
-                    JsonObject jsonObject4;
-                    if (jsonElement3 instanceof JsonObject) {
-                        jsonObject4 = (JsonObject)jsonElement3;
-                        jsonElement4 = jsonObject4.get((String)object2.getKey());
-                    } else {
-                        jsonElement4 = null;
-                    }
-                    Object object3 = jsonElement4;
-                    jsonObject4 = LoaderProfiles.S(jsonObject3.get((String)object2.getKey()), (JsonElement)object2.getValue(), object3);
-                    if (jsonObject4 == null) {
-                        jsonObject3.remove((String)object2.getKey());
-                        continue;
-                    }
-                    jsonObject3.add((String)object2.getKey(), (JsonElement)jsonObject4);
-                }
-                if (jsonElement3 instanceof JsonObject) {
-                    object = (JsonObject)jsonElement3;
-                    for (Object object3 : object.keySet()) {
-                        if (jsonObject.has((String)object3)) continue;
-                        jsonObject3.remove((String)object3);
-                    }
-                }
-                return jsonObject3;
+    private static JsonElement S(JsonElement original, JsonElement current, JsonElement baseline) {
+        if (current.equals(baseline)) return original == null ? null : original.deepCopy();
+        if (current instanceof JsonObject currentObject && (original == null || original instanceof JsonObject)) {
+            JsonObject result = original instanceof JsonObject originalObject ? originalObject.deepCopy() : new JsonObject();
+            JsonObject baselineObject = baseline instanceof JsonObject obj ? obj : null;
+            for (Map.Entry<String, JsonElement> entry : currentObject.entrySet()) {
+                String key = entry.getKey();
+                JsonElement merged = LoaderProfiles.S(result.get(key), entry.getValue(), baselineObject == null ? null : baselineObject.get(key));
+                if (merged == null) result.remove(key);
+                else result.add(key, merged);
             }
+            if (baselineObject != null) {
+                for (String key : baselineObject.keySet()) if (!currentObject.has(key)) result.remove(key);
+            }
+            return result;
         }
-        return jsonElement2.deepCopy();
+        return current.deepCopy();
     }
 
     private void A() throws IOException {

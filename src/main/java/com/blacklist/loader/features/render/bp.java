@@ -118,7 +118,7 @@ implements Headwear {
             return;
         }
         ArrayList<f> arrayList = new ArrayList<f>();
-        List list = wardrobe.accessories();
+        List<Headwear.Accessory> list = wardrobe.accessories();
         wq.r r10 = wardrobe.horns() != null ? wq.y() : null;
         ChinaHat.HornLook hornLook = r10 == null ? null : wardrobe.horns();
         boolean bl = wardrobe.dominus() && wb.V() != null;
@@ -164,8 +164,8 @@ implements Headwear {
                     object = this.Z.computeIfAbsent(abstractClientPlayerEntity.getId(), n2 -> new g7());
                     arrayList.add(new f(false, null, entityRenderState, gs.V, 0.0, 0.0, -1, 0, false, null, null, null, false, d2, null, band, (g7)object));
                 }
-                for (g8 g83 : list) {
-                    arrayList.add(new f(false, null, entityRenderState, wardrobe.accessorySize(), 0.0, 0.0, wardrobe.accessoryColor(), 0, false, (Headwear.Accessory)g83, null, null, false, d2));
+                for (Headwear.Accessory accessory : list) {
+                    arrayList.add(new f(false, null, entityRenderState, wardrobe.accessorySize(), 0.0, 0.0, wardrobe.accessoryColor(), 0, false, accessory, null, null, false, d2));
                 }
                 if (wardrobe.kippah()) {
                     arrayList.add(new f(true, null, entityRenderState, wardrobe.capRadius(), wardrobe.capHeight(), wardrobe.capOffset(), wardrobe.capColor(), wardrobe.capStar(), wardrobe.outline(), d2));
@@ -431,99 +431,76 @@ implements Headwear {
     }
 
     public void drawMenu(MenuPicture menuPicture, Matrix4f matrix4f, Matrix4f matrix4f2, List<ChinaHat.Preview> list, double d2, Headwear.MenuWearer menuWearer) {
-        boolean bl;
-        wq.r r10;
-        ChinaHat.Preview preview422d;
-        d d3;
-        if (!(menuWearer instanceof d) || (d3 = (d)menuWearer).C() != this) {
-            return;
-        }
-        wf wf2 = d3.L();
+        if (!(menuWearer instanceof d wearer) || wearer.C() != this) return;
+        wf particles = wearer.L();
         menuPicture.blend(ParticleEmitter.Blend.ALPHA);
-        ChinaHat.Preview preview2 = null;
-        ChinaHat.Preview preview3 = null;
-        double d4 = 0.0;
-        wq.r r11 = null;
-        Matrix4f matrix4f3 = null;
-        ArrayList<ChinaHat.Preview> arrayList = new ArrayList<ChinaHat.Preview>();
-        ArrayList<Matrix4f> arrayList2 = new ArrayList<Matrix4f>();
-        for (ChinaHat.Preview preview422d : list) {
-            z.c c2;
-            Object object;
-            if (preview422d.headband() != null) {
-                object = matrix4f.transformDirection(0.0f, 1.0f, 0.0f, new Vector3f());
-                d3.s().X(d2, matrix4f2, 0.0, 0.0, 0.0, ((Vector3f)object).x, ((Vector3f)object).y, ((Vector3f)object).z, preview422d.headband().tails());
-                gs.n((GeometrySink)menuPicture, matrix4f2, preview422d.headband(), d3.s(), 1.0, d2);
-                continue;
+        ChinaHat.Preview hornPreview = null;
+        ChinaHat.Preview dominusPreview = null;
+        double hornRadius = 0.0;
+        Matrix4f hornMatrix = null;
+        Matrix4f dominusMatrix = null;
+        ArrayList<ChinaHat.Preview> models = new ArrayList<>();
+        ArrayList<Matrix4f> modelMatrices = new ArrayList<>();
+        for (ChinaHat.Preview preview : list) {
+            if (preview.headband() != null) {
+                Vector3f direction = matrix4f.transformDirection(0.0f, 1.0f, 0.0f, new Vector3f());
+                wearer.s().X(d2, matrix4f2, 0.0, 0.0, 0.0, direction.x, direction.y, direction.z, preview.headband().tails());
+                gs.n(menuPicture, matrix4f2, preview.headband(), wearer.s(), 1.0, d2);
+            } else if (preview.dominus()) {
+                dominusPreview = preview;
+                dominusMatrix = new Matrix4f((Matrix4fc)matrix4f2);
+            } else if (preview.model() != null) {
+                models.add(preview);
+                modelMatrices.add(new Matrix4f((Matrix4fc)matrix4f2));
+            } else if (preview.horns() != null) {
+                wq.r mesh = wq.y();
+                if (mesh == null) continue;
+                Vector3f direction = matrix4f.transformDirection(0.0f, -1.0f, 0.0f, new Vector3f());
+                float scale = (float)preview.radius() * direction.length();
+                direction.normalize();
+                Vector3f position = matrix4f2.transformPosition(0.0f, -0.5f, mesh.L() * (float)preview.radius(), new Vector3f()).add(new Vector3f(direction).mul(0.24f * scale));
+                particles.x(d2, position.x, position.y, position.z, direction.x, direction.y, direction.z, (double)scale * preview.horns().size(), preview.horns().heat());
+                hornPreview = preview;
+                hornRadius = preview.radius();
+                hornMatrix = new Matrix4f((Matrix4fc)matrix4f2);
+            } else if (preview.accessory() != null) {
+                List<z.c> coins = z.z(preview.accessory());
+                boolean prepared = !coins.isEmpty() && BitcoinRenderer.tryPrepare("Menu");
+                z.c(menuPicture, matrix4f2, preview.accessory(), preview.radius(), (double)(preview.top() >>> 24) / 255.0, prepared, 1.0, d2);
+                if (prepared) for (z.c coin : coins) menuPicture.coin(coin.N(), z.B(matrix4f2, coin, preview.radius(), new Matrix4f()));
+            } else if (preview.kippah()) {
+                gh.N(menuPicture, matrix4f2, preview.radius(), preview.height(), preview.offset(), preview.top(), preview.rim(), preview.outline(), 1.0);
+            } else {
+                gi.J(menuPicture, matrix4f2, preview.radius(), preview.height(), preview.offset(), preview.top(), preview.rim(), preview.outline());
             }
-            if (preview422d.dominus()) {
-                preview3 = preview422d;
-                matrix4f3 = new Matrix4f((Matrix4fc)matrix4f2);
-                continue;
-            }
-            if (preview422d.model() != null) {
-                arrayList.add(preview422d);
-                arrayList2.add(new Matrix4f((Matrix4fc)matrix4f2));
-                continue;
-            }
-            if (preview422d.horns() != null) {
-                object = wq.y();
-                if (object == null) continue;
-                r10 = matrix4f.transformDirection(0.0f, -1.0f, 0.0f, new Vector3f());
-                float f2 = (float)preview422d.radius() * r10.length();
-                r10.normalize();
-                c2 = matrix4f2.transformPosition(0.0f, -0.5f, ((wq.r)object).L() * (float)preview422d.radius(), new Vector3f()).add((Vector3fc)new Vector3f((Vector3fc)r10).mul(0.24f * f2));
-                wf2.x(d2, ((Vector3f)c2).x, ((Vector3f)c2).y, ((Vector3f)c2).z, ((Vector3f)r10).x, ((Vector3f)r10).y, ((Vector3f)r10).z, (double)f2 * preview422d.horns().size(), preview422d.horns().heat());
-                preview2 = preview422d;
-                d4 = preview422d.radius();
-                r11 = new Matrix4f((Matrix4fc)matrix4f2);
-                continue;
-            }
-            if (preview422d.accessory() != null) {
-                object = z.z(preview422d.accessory());
-                boolean bl2 = !object.isEmpty() && BitcoinRenderer.tryPrepare((String)"Menu");
-                z.c((GeometrySink)menuPicture, matrix4f2, preview422d.accessory(), preview422d.radius(), (double)(preview422d.top() >>> 24) / 255.0, bl2, 1.0, d2);
-                if (!bl2) continue;
-                Iterator iterator = object.iterator();
-                while (iterator.hasNext()) {
-                    c2 = (z.c)iterator.next();
-                    menuPicture.coin(c2.N(), z.B(matrix4f2, c2, preview422d.radius(), new Matrix4f()));
-                }
-                continue;
-            }
-            if (preview422d.kippah()) {
-                gh.N((GeometrySink)menuPicture, matrix4f2, preview422d.radius(), preview422d.height(), preview422d.offset(), preview422d.top(), preview422d.rim(), preview422d.outline(), 1.0);
-                continue;
-            }
-            gi.J((GeometrySink)menuPicture, matrix4f2, preview422d.radius(), preview422d.height(), preview422d.offset(), preview422d.top(), preview422d.rim(), preview422d.outline());
         }
-        wq.r r12 = wq.y();
-        preview422d = preview2 == null ? null : preview2.horns();
-        boolean bl2 = bl = preview422d != null && r12 != null && wq.k(preview422d.style(), preview422d.horn(), preview422d.fire(), preview422d.core());
-        if (bl) {
-            r10 = r11;
-            double d5 = d4;
-            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(wq.Q(preview422d.style()), (arg_0, arg_1) -> bp.p((Matrix4f)r10, r12, d5, arg_0, arg_1)));
+        wq.r hornMesh = wq.y();
+        ChinaHat.HornLook horn = hornPreview == null ? null : hornPreview.horns();
+        boolean hornReady = horn != null && hornMesh != null && wq.k(horn.style(), horn.horn(), horn.fire(), horn.core());
+        if (hornReady) {
+            Matrix4f transform = hornMatrix;
+            double radius = hornRadius;
+            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(wq.Q(horn.style()), (entry, consumer) -> bp.p(transform, hornMesh, radius, entry, consumer)));
         }
-        r10 = wb.V();
-        if (preview3 != null && r10 != null) {
-            Matrix4f matrix4f4 = matrix4f3;
-            double d6 = preview3.radius();
-            int bl4 = preview3.top();
-            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(wb.B(), (entry, vertexConsumer) -> wb.P(vertexConsumer, new Matrix4f((Matrix4fc)entry.getPositionMatrix()).mul((Matrix4fc)matrix4f4), r10, d6, bl4)));
+        wq.r dominusMesh = wb.V();
+        if (dominusPreview != null && dominusMesh != null) {
+            Matrix4f transform = dominusMatrix;
+            double radius = dominusPreview.radius();
+            int color = dominusPreview.top();
+            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(wb.B(), (entry, consumer) -> wb.P(consumer, new Matrix4f((Matrix4fc)entry.getPositionMatrix()).mul((Matrix4fc)transform), dominusMesh, radius, color)));
         }
-        for (int i2 = 0; i2 < arrayList.size(); ++i2) {
-            ChinaHat.Preview preview5 = (ChinaHat.Preview)arrayList.get(i2);
-            g8 g82 = g8.W(preview5.model());
-            wq.r r13 = g82.C();
-            if (r13 == null) continue;
-            Matrix4f matrix4f4 = (Matrix4f)arrayList2.get(i2);
-            double d5 = preview5.radius();
-            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(g82.y(), (entry, vertexConsumer) -> g82.w(vertexConsumer, new Matrix4f((Matrix4fc)entry.getPositionMatrix()).mul((Matrix4fc)matrix4f5), r13, d7)));
+        for (int i = 0; i < models.size(); ++i) {
+            ChinaHat.Preview preview = models.get(i);
+            g8 model = g8.W(preview.model());
+            wq.r mesh = model.C();
+            if (mesh == null) continue;
+            Matrix4f transform = modelMatrices.get(i);
+            double radius = preview.radius();
+            menuPicture.submit(MenuPicture.Stage.OPAQUE, new MenuPicture.Native(model.y(), (entry, consumer) -> model.w(consumer, new Matrix4f((Matrix4fc)entry.getPositionMatrix()).mul((Matrix4fc)transform), mesh, radius)));
         }
-        if (bl) {
-            for (boolean bl3 : new boolean[]{false, true}) {
-                menuPicture.submit(MenuPicture.Stage.LAST, new MenuPicture.Native(wf.x(bl3), (arg_0, arg_1) -> bp.T(wf2, (ChinaHat.HornLook)preview422d, bl3, arg_0, arg_1)));
+        if (hornReady) {
+            for (boolean glow : new boolean[]{false, true}) {
+                menuPicture.submit(MenuPicture.Stage.LAST, new MenuPicture.Native(wf.x(glow), (entry, consumer) -> bp.T(particles, horn, glow, entry, consumer)));
             }
         }
     }

@@ -366,8 +366,8 @@ public final class ma {
         try {
             JsonObject jsonObject = SpawnerFiles.readObject((Path)path);
             if (jsonObject.has("quarantined") && jsonObject.get("quarantined").isJsonObject() && jsonObject.getAsJsonObject("quarantined").has(this.na)) {
-                for (Iterator iterator : jsonObject.getAsJsonObject("quarantined").getAsJsonArray(this.na)) {
-                    this.C.add(iterator.deepCopy());
+                for (JsonElement entry : jsonObject.getAsJsonObject("quarantined").getAsJsonArray(this.na)) {
+                    this.C.add(entry.deepCopy());
                 }
             }
             if (!jsonObject.has(this.na)) {
@@ -383,19 +383,15 @@ public final class ma {
                     int n3 = jsonObject2.get("count").getAsInt();
                     long l9 = jsonObject2.get("placedAt").getAsLong();
                     ArrayList<x> arrayList = new ArrayList<x>();
-                    for (Object object2 : jsonObject2.getAsJsonArray("backing")) {
-                        object = object2.getAsJsonObject();
-                        arrayList.add(new x(object.get("slot").getAsInt(), object.get("item").getAsString(), object.get("amount").getAsInt(), object.get("reserved").getAsInt()));
+                    for (JsonElement element : jsonObject2.getAsJsonArray("backing")) {
+                        JsonObject backing = element.getAsJsonObject();
+                        arrayList.add(new x(backing.get("slot").getAsInt(), backing.get("item").getAsString(), backing.get("amount").getAsInt(), backing.get("reserved").getAsInt()));
                     }
-                    HashMap hashMap = new HashMap();
+                    HashMap<String, Integer> hashMap = new HashMap<>();
                     if (jsonObject2.has("purchased")) {
-                        Object object2;
-                        object2 = jsonObject2.getAsJsonObject("purchased").entrySet().iterator();
-                        while (object2.hasNext()) {
-                            object = (Map.Entry)object2.next();
-                            int n4 = ((JsonElement)object.getValue()).getAsInt();
-                            if (n4 <= 0) continue;
-                            hashMap.put((String)object.getKey(), n4);
+                        for (Map.Entry<String, JsonElement> entry : jsonObject2.getAsJsonObject("purchased").entrySet()) {
+                            int amount = entry.getValue().getAsInt();
+                            if (amount > 0) hashMap.put(entry.getKey(), amount);
                         }
                     }
                     if (n3 < 1 || n3 > 100000 || n3 > 1 && arrayList.isEmpty() || this.H.containsKey(l5)) {
@@ -495,7 +491,6 @@ public final class ma {
         boolean bl = false;
         for (s s10 : new ArrayList<s>(this.H.values())) {
             int n3;
-            HashMap hashMap;
             BlockState blockState;
             BlockPos blockPos = BlockPos.fromLong(s10.l);
             if (!minecraftClient.world.isChunkLoaded(blockPos)) continue;
@@ -505,8 +500,10 @@ public final class ma {
             if (this.s(blockState.getBlock().asItem()) != s10.b) continue;
             HashMap<Integer, ItemStack> hashMap2 = new HashMap<Integer, ItemStack>();
             for (x x3 : s10.H) {
-                if ((x3.l < 0 || x3.l >= 36) && x3.l != 40 || x3.j < 1 || x3.s < 1 || x3.j > x3.s + 1 || x3.s > 64 || hashMap2.containsKey(x3.l) || this.J(x3.l) || ((ItemStack)((Object)(hashMap = minecraftClient.player.getInventory().getStack(x3.l)))).isEmpty() || ((ItemStack)((Object)hashMap)).getCount() != x3.s || !Registries.ITEM.getId(((ItemStack)((Object)hashMap)).getItem()).toString().equals(x3.L)) break;
-                hashMap2.put(x3.l, ((ItemStack)((Object)hashMap)).copy());
+                if ((x3.l < 0 || x3.l >= 36) && x3.l != 40 || x3.j < 1 || x3.s < 1 || x3.j > x3.s + 1 || x3.s > 64 || hashMap2.containsKey(x3.l) || this.J(x3.l)) break;
+                ItemStack stack = minecraftClient.player.getInventory().getStack(x3.l);
+                if (stack.isEmpty() || stack.getCount() != x3.s || !Registries.ITEM.getId(stack.getItem()).toString().equals(x3.L)) break;
+                hashMap2.put(x3.l, stack.copy());
             }
             if (hashMap2.size() != s10.H.size() || (n3 = s10.H.stream().mapToInt(x2 -> Math.min(x2.j, x2.s)).sum()) != s10.j - 1 && n3 != s10.j) continue;
             ArrayDeque<y> arrayDeque = new ArrayDeque<y>();
@@ -654,29 +651,14 @@ public final class ma {
     }
 
     private void V() {
-        long l5;
-        LongOpenHashSet longOpenHashSet = new LongOpenHashSet();
-        LongOpenHashSet longOpenHashSet2 = this.l.keySet().iterator();
-        while (longOpenHashSet2.hasNext()) {
-            l5 = longOpenHashSet2.next();
-            longOpenHashSet.add(l5);
-        }
-        longOpenHashSet2 = this.g.iterator();
-        while (longOpenHashSet2.hasNext()) {
-            l5 = longOpenHashSet2.next();
-            longOpenHashSet.add(l5);
-        }
-        longOpenHashSet2 = this.V.keySet().iterator();
-        while (longOpenHashSet2.hasNext()) {
-            l5 = longOpenHashSet2.next();
-            longOpenHashSet.add(l5);
-        }
-        this.nW = LongSets.unmodifiable((LongSet)longOpenHashSet);
-        longOpenHashSet2 = new LongOpenHashSet();
-        for (long l9 : this.S.keySet()) {
-            longOpenHashSet2.add(l9);
-        }
-        this.h = LongSets.unmodifiable((LongSet)longOpenHashSet2);
+        LongOpenHashSet positions = new LongOpenHashSet();
+        positions.addAll(this.l.keySet());
+        positions.addAll(this.g);
+        positions.addAll(this.V.keySet());
+        this.nW = LongSets.unmodifiable(positions);
+        LongOpenHashSet pending = new LongOpenHashSet();
+        pending.addAll(this.S.keySet());
+        this.h = LongSets.unmodifiable(pending);
     }
 
     public void trackWorldState(BlockPos blockPos, BlockState blockState) {
@@ -934,7 +916,7 @@ public final class ma {
                 }
             }, com.blacklist.loader.features.donut.x::R);
         }
-        return this.K(l5, n2, itemStack2d, n3);
+        return this.K(l5, n2, itemStack, n3);
     }
 
     private boolean K(long l5, int n2, ItemStack itemStack, int n3) {
@@ -1011,7 +993,7 @@ public final class ma {
             this.v("You cannot break spawners without a silk touch!");
         }
         if (!minecraftClient.options.attackKey.isPressed()) {
-            Iterator<Object> iterator = this.m.keySet().iterator();
+            Iterator<Long> iterator = this.m.keySet().iterator();
             while (iterator.hasNext()) {
                 long l9 = (Long)iterator.next();
                 this.v(BlockPos.fromLong(l9));
@@ -1387,8 +1369,7 @@ public final class ma {
         if (!(this.c.isEmpty() && this.a.isEmpty() && this.g.isEmpty())) {
             for (Entity entity2 : minecraftClient.world.getEntities()) {
                 if (!(entity2 instanceof ItemEntity)) continue;
-                Iterator<Object> iterator = (ItemEntity)entity2;
-                this.C((ItemEntity)((Object)iterator));
+                this.C((ItemEntity)entity2);
             }
         }
         this.x();
@@ -1474,7 +1455,7 @@ public final class ma {
             }
             HashSet<Long> hashSet = new HashSet<Long>(this.g);
             hashSet.addAll(this.a.keySet());
-            Iterator<Object> iterator = hashSet.iterator();
+            Iterator<Long> iterator = hashSet.iterator();
             while (iterator.hasNext()) {
                 long l9 = iterator.next();
                 BlockPos blockPos = BlockPos.fromLong(l9);
@@ -1619,7 +1600,7 @@ public final class ma {
         Object object = minecraftClient.currentScreen;
         if (object instanceof HandledScreen) {
             HandledScreen handledScreen = (HandledScreen)object;
-            return (object = handledScreen.getTitle()) == null ? false : object.getString().toLowerCase(Locale.ROOT).contains("shulker");
+            return handledScreen.getTitle() != null && handledScreen.getTitle().getString().toLowerCase(Locale.ROOT).contains("shulker");
         }
         return false;
     }
@@ -1642,7 +1623,7 @@ public final class ma {
             int n2 = this.r(blockPos);
             SpawnerKind spawnerKind = this.U(blockPos);
             h h2 = this.c(l5, n2, spawnerKind);
-            Map map = blockPos == null ? Map.of() : this.R.getOrDefault(blockPos.asLong(), Map.of());
+            Map<Item, Integer> map = blockPos == null ? Map.of() : this.R.getOrDefault(blockPos.asLong(), Map.of());
             h2 = new h(Math.max(0, h2.B - map.getOrDefault(spawnerKind.primary, 0) - com.blacklist.loader.features.donut.w.U(spawnerKind.primary)), Math.max(0, h2.h - map.getOrDefault(spawnerKind.secondary, 0) - com.blacklist.loader.features.donut.w.U(spawnerKind.secondary)), h2.P, h2.f);
             String string = n2 + " " + ma.L(spawnerKind.label.toLowerCase(Locale.ROOT) + " spawner" + (n2 == 1 ? "" : "s"));
             SimpleInventory simpleInventory = new SimpleInventory(54);
@@ -2119,8 +2100,8 @@ public final class ma {
         int n5 = n2 - n3;
         int n6 = -1;
         for (Map.Entry entry : linkedHashMap.entrySet()) {
-            Map.Entry entry2 = this.w.get(entry.getKey());
-            if (entry2 == null || ((ItemStack)((Object)entry2)).getCount() != ((Integer)entry.getValue()).intValue() || minecraftClient.player.getInventory().getStack((Integer)entry.getKey()).getCount() != ((Integer)entry.getValue()).intValue()) continue;
+            ItemStack entry2 = this.w.get(entry.getKey());
+            if (entry2 == null || entry2.getCount() != ((Integer)entry.getValue()).intValue() || minecraftClient.player.getInventory().getStack((Integer)entry.getKey()).getCount() != ((Integer)entry.getValue()).intValue()) continue;
             n6 = (Integer)entry.getKey();
             break;
         }
@@ -2145,7 +2126,7 @@ public final class ma {
         }
         int n7 = n6;
         int n8 = n3;
-        m9.N("mining return", object, () -> {
+        m9.N("mining return", (List<m9.p>)object, () -> {
             this.f(l5, n2);
             this.M(l5, n2);
             if (n8 > 0) {
