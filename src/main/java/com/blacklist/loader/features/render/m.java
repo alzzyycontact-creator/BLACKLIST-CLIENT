@@ -20,30 +20,35 @@ public final class m {
     private m() {
     }
 
-    /*
-     * Exception decompiling
-     */
-    public static w g(byte[] var0) throws IOException {
-        /*
-         * This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
-         * 
-         * org.benf.cfr.reader.util.ConfusedCFRException: Started 2 blocks at once
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op04StructuredStatement.getStartingBlocks(Op04StructuredStatement.java:412)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op04StructuredStatement.buildNestedBlocks(Op04StructuredStatement.java:487)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op03SimpleStatement.createInitialStructuredBlock(Op03SimpleStatement.java:736)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisInner(CodeAnalyser.java:850)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisOrWrapFail(CodeAnalyser.java:278)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysis(CodeAnalyser.java:201)
-         *     at org.benf.cfr.reader.entities.attributes.AttributeCode.analyse(AttributeCode.java:94)
-         *     at org.benf.cfr.reader.entities.Method.analyse(Method.java:531)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseMid(ClassFile.java:1055)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseTop(ClassFile.java:942)
-         *     at org.benf.cfr.reader.Driver.doJarVersionTypes(Driver.java:257)
-         *     at org.benf.cfr.reader.Driver.doJar(Driver.java:139)
-         *     at org.benf.cfr.reader.CfrDriverImpl.analyse(CfrDriverImpl.java:76)
-         *     at org.benf.cfr.reader.Main.main(Main.java:54)
-         */
-        throw new IllegalStateException("Decompilation failed");
+    public static w g(byte[] bytes) throws IOException {
+        if (bytes == null || bytes.length == 0 || bytes.length > j) {
+            throw new IOException("Image must be at most 32 MiB");
+        }
+        java.nio.ByteBuffer encoded = org.lwjgl.system.MemoryUtil.memAlloc(bytes.length);
+        try {
+            encoded.put(bytes).flip();
+            try (org.lwjgl.system.MemoryStack stack = org.lwjgl.system.MemoryStack.stackPush()) {
+                java.nio.IntBuffer width = stack.mallocInt(1);
+                java.nio.IntBuffer height = stack.mallocInt(1);
+                java.nio.IntBuffer channels = stack.mallocInt(1);
+                if (!org.lwjgl.stb.STBImage.stbi_info_from_memory(encoded, width, height, channels)) {
+                    throw new IOException("Unsupported or invalid image");
+                }
+                int w = width.get(0), h = height.get(0);
+                if (w < 1 || h < 1 || w > o || h > o || (long)w * h > 40_000_000L) {
+                    throw new IOException("Image dimensions exceed the limit");
+                }
+                try (net.minecraft.client.texture.NativeImage image = net.minecraft.client.texture.NativeImage.read(encoded)) {
+                    int[] pixels = new int[w * h];
+                    for (int y = 0; y < h; y++) {
+                        for (int x = 0; x < w; x++) pixels[y * w + x] = image.getColorArgb(x, y);
+                    }
+                    return new w(w, h, pixels);
+                }
+            }
+        } finally {
+            org.lwjgl.system.MemoryUtil.memFree(encoded);
+        }
     }
 
     public static int[] K(w w10, MapartImage.Fit fit) {

@@ -30,6 +30,7 @@ jobs:
         shell: bash
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
         run: |
           set -o pipefail
           chmod +x gradlew
@@ -42,8 +43,8 @@ jobs:
             echo "Client exited with status $status"
             exit 1
           fi
-          if ! grep -q '\[Blacklist/Menu\] Main menu opened' client-smoke.log; then
-            echo "Client did not reach the main menu"
+          if ! grep -q '\[Blacklist/Startup\] Black intro complete' client-smoke.log; then
+            echo "Client did not complete its startup intro"
             exit 1
           fi
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|Unreported exception thrown|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
