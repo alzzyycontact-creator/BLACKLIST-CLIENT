@@ -38,7 +38,7 @@ extends Module {
     private final NumberSetting x = this.addSetting(new NumberSetting("Orbit speed", "How fast the ring turns", 1.0, 0.0, 3.0, 0.05));
     private final BooleanSetting r = this.addSetting(new BooleanSetting("Sparkle trail", "Sparks follow each coin", true));
     private final BooleanSetting Q = this.addSetting(new BooleanSetting("In first person", "Show the coins in first person", true));
-    private final CoinRing z = f ? null : null;
+    private final CoinRing z = f ? null : new com.blacklist.loader.features.render.wh();
 
     public CryptoPets() {
         super("Crypto Pets", "Crypto coins that spin around you", Category.RENDER, -1);

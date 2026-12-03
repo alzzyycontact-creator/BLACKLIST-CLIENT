@@ -29,7 +29,7 @@ extends Module {
     private final NumberSetting C = this.addSetting(new NumberSetting("Chunk Radius", "Loaded square radius around your current chunk", 8.0, 1.0, 12.0, 1.0));
     private final NumberSetting L = this.addSetting(new NumberSetting("Alpha", "Opacity of light-strength colored block volumes", 160.0, 0.0, 255.0, 1.0));
     private final NumberSetting v = this.addSetting(new NumberSetting("Render Limit", "Nearest chunk light runs drawn per frame; all scan data is retained", 16384.0, 1024.0, 65536.0, 1024.0));
-    private final LightSurvey c = k ? null : null;
+    private final LightSurvey c = k ? null : new com.blacklist.loader.features.render.gd();
     private final View W = new View();
 
     public LightDebug() {

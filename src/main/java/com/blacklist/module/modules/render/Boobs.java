@@ -45,7 +45,7 @@ extends Module {
     public final NumberSetting buttSize = this.addSetting(new NumberSetting("Butt Size", "How big the butt is", 1.0, 0.5, 2.5, 0.05));
     public final BooleanSetting jiggle = this.addSetting(new BooleanSetting("Jiggle Physics", "They bounce and sway when you walk, jump, land, crouch or get hit", true));
     public final NumberSetting jiggleStrength = this.addSetting(new NumberSetting("Jiggle Strength", "How far they bounce and sway", 1.0, 0.25, 2.5, 0.05));
-    private final BodyCurves P = R ? null : null;
+    private final BodyCurves P = R ? null : new com.blacklist.loader.features.render.g0();
 
     public Boobs() {
         super("Boobs", "Gives player models boobs and a butt using their own skin, and they jiggle", Category.RENDER, -1);

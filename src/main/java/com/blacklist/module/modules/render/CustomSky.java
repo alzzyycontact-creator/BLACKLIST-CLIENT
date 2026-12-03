@@ -34,7 +34,7 @@ extends Module {
     private static Supplier<CustomSkyPass> w;
     private static Supplier<CustomSkyPass> s;
     private static CustomSky K;
-    private final CustomSkyPass l = F ? null : null;
+    private final CustomSkyPass l = F ? null : new com.blacklist.loader.features.render.rn();
     private final ModeSetting g = this.addSetting(new ModeSetting("Sky Style", "World sky effect", "Nebula", "Nebula", "Ocean", "Israel Flag"));
     private final NumberSetting h = this.addSetting(new NumberSetting("Animation Speed", "Effect motion speed; zero freezes it", 0.5, 0.0, 2.0, 0.1));
     private final BooleanSetting R = this.addSetting(new BooleanSetting("Stars", "Keep a star field visible in the custom sky", true));

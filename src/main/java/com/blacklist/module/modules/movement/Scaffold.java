@@ -124,7 +124,7 @@ PlacementHighlight.Source {
                 return Scaffold.this.R;
             }
         };
-        this.K = this.p = D ? null : null;
+        this.K = this.p = D ? null : new com.blacklist.loader.features.gameplay.r();
         H = this;
         if (this.p != null) {
             this.p.attach(this.P);

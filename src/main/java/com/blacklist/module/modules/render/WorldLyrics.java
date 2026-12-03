@@ -50,7 +50,7 @@ extends Module {
         this.H = this.addSetting(new ModeSetting("Player", "Desktop app whose song is shown", MediaPlayers.Player.SPOTIFY.label, MediaPlayers.LABELS));
         this.i = this.addSetting(new ModeSetting("Display", "Whole lines, or one word at a time near the crosshair", "Line", "Line", "Word"));
         this.F = this.addSetting(new NumberSetting("Timing Offset", "Positive shows lyrics earlier, negative later", 0.0, -3.0, 3.0, 0.05).decimalUnit("s"));
-        this.g = b ? null : null;
+        this.g = b ? null : new com.blacklist.loader.features.render.g1();
         c = this;
         this.H.onChange(string -> {
             if (this.s != null) {

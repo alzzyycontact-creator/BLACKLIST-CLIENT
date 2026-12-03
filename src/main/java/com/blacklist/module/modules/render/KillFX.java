@@ -54,7 +54,7 @@ extends Module {
     private final BooleanSetting n = this.addSetting(new BooleanSetting("Sound", "Local windup and finishing cues", true));
     private final NumberSetting w = this.addSetting(new NumberSetting("Volume", "Local sound volume", 0.55, 0.0, 1.0, 0.05));
     private final NumberSetting U = this.addSetting(new NumberSetting("Render Distance", "Maximum distance in blocks", 48.0, 8.0, 64.0, 4.0));
-    private final KillFinishers z = D ? null : null;
+    private final KillFinishers z = D ? null : new com.blacklist.loader.features.render.b();
 
     public KillFX() {
         super("KillFX", "Plays a finisher effect when a player you hit dies", Category.VISUALS, -1);

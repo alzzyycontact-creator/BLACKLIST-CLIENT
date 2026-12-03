@@ -41,7 +41,7 @@ extends Module {
     private final NumberSetting R = this.addSetting(new NumberSetting("Spin rate", "Rotation speed in percent", 100.0, 0.0, 600.0, 10.0));
     private final NumberSetting O = this.addSetting(new NumberSetting("Bounce", "Bob height in percent", 100.0, 0.0, 300.0, 10.0));
     private final ModeSetting P = this.addSetting(new ModeSetting("Base", "Base plate visibility", "Default", "Default", "Always", "Never"));
-    private final CrystalModels b = u ? null : null;
+    private final CrystalModels b = u ? null : new com.blacklist.loader.features.render.c();
 
     public CrystalChams() {
         super("Crystal Chams", "Change end crystal colors and motion, or swap them for Gem, Orb or Prism models", Category.RENDER, -1);

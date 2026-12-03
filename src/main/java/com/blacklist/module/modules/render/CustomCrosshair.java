@@ -75,7 +75,7 @@ extends Module {
     private final NumberSetting D = this.addSetting(new NumberSetting("Spin Speed", "Degrees per second", 180.0, 30.0, 720.0, 15.0));
     private final BooleanSetting Q = this.addSetting(new BooleanSetting("Click Spin", "Turn a quarter on each left click", false));
     private final NumberSetting N = this.addSetting(new NumberSetting("Click Spin Time", "Milliseconds per quarter turn", 350.0, 100.0, 1000.0, 25.0));
-    private final CrosshairPainter h = w ? null : null;
+    private final CrosshairPainter h = w ? null : new com.blacklist.loader.features.render.rt();
     private String t;
     private CrosshairDrawing P = CrosshairDrawing.DEFAULT;
 

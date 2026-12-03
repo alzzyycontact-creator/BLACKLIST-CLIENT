@@ -40,7 +40,7 @@ extends Module {
     private final BooleanSetting A = this.addSetting(new BooleanSetting("Theme Color", "Use the client accent", true));
     private final ColorSetting D = this.addSetting(new ColorSetting("Custom Color", "Sky tint", -1));
     private final NumberSetting N = this.T("Lightning Rate", "How often lightning strikes", 1.0, 0.25, 3.0, 0.05);
-    private final BlacklistSkyPass S = k ? null : null;
+    private final BlacklistSkyPass S = k ? null : new com.blacklist.loader.features.render.gw();
     private int p = -1;
     private Object R;
     private String u;

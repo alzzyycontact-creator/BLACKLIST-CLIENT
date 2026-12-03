@@ -48,7 +48,7 @@ extends Module {
     private final BooleanSetting K = this.addSetting(new BooleanSetting("Friend Hits", "Show damage attributed to friends", true));
     private final ModeSetting x = this.addSetting(new ModeSetting("Color", "Color by damage or a chosen tint", "Damage", "Damage", "Custom"));
     private final ColorSetting G = this.addSetting(new ColorSetting("Custom Color", "Chosen damage marker tint", -48060));
-    private final DamageLabels Q = O ? null : null;
+    private final DamageLabels Q = O ? null : new com.blacklist.loader.features.render.u();
     private final Predicate<Entity> Y = this::f;
 
     public DamageMarkers() {

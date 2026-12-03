@@ -59,7 +59,7 @@ extends Module {
     private final ArrayDeque<Bubble> l = new ArrayDeque();
     private Bubble K;
     private long O;
-    private final Companion p = G ? null : null;
+    private final Companion p = G ? null : new com.blacklist.loader.features.render.rb();
 
     public Pets() {
         super("Pets", "A little pet that follows you around and talks in speech bubbles. Only you can see it", Category.RENDER, -1);

@@ -58,7 +58,7 @@ extends Module {
     private final BooleanSetting t = this.addSetting(new BooleanSetting("Distance", "Show how far away each waypoint is", true));
     private final NumberSetting d = this.addSetting(new NumberSetting("Label Scale", "Size of the on-screen labels", 1.0, 0.5, 2.0, 0.1));
     private final KeybindSetting A = this.addSetting(new KeybindSetting("Add Waypoint Key", "Press in game to add a waypoint where you stand", -1));
-    private final WaypointMarkers h = T ? null : null;
+    private final WaypointMarkers h = T ? null : new com.blacklist.loader.features.render.w9();
     private final View i = new View();
     private WaypointStore k;
     private boolean R;

@@ -52,7 +52,7 @@ extends Module {
     private boolean w;
     private LivingEntityRenderState l;
     private int J = -1;
-    private final CharacterBody p = N ? null : null;
+    private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.gt();
 
     public static boolean bananaPackaged() {
         return PlayerModel.class.getResource("/assets/blacklist-client/models/player/banana/mesh.bin") != null;

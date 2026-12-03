@@ -21,7 +21,7 @@ extends Module {
     private static Supplier<WorldGrade> c;
     private static Supplier<WorldGrade> L;
     private static WorldColor M;
-    private final WorldGrade B = l ? null : null;
+    private final WorldGrade B = l ? null : new com.blacklist.loader.features.render.ro();
     public final NumberSetting saturation = this.addSetting(new NumberSetting("Saturation", "Color intensity", 1.0, 0.0, 2.0, 0.05));
     public final NumberSetting contrast = this.addSetting(new NumberSetting("Contrast", "Mid-tone contrast", 1.0, 0.5, 1.5, 0.025));
     public final NumberSetting exposure = this.addSetting(new NumberSetting("Exposure", "Exposure stops", 0.0, -2.0, 2.0, 0.05));

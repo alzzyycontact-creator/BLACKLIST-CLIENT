@@ -46,7 +46,7 @@ extends Module {
     private static final boolean u = AutoArmor.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<ArmorSwap> Y;
     private static Supplier<ArmorSwap> A;
-    private final ArmorSwap k = u ? null : null;
+    private final ArmorSwap k = u ? null : new com.blacklist.loader.features.gameplay.md();
     private final ArmorSwap.Host b = new ArmorSwap.Host(){
 
         @Override

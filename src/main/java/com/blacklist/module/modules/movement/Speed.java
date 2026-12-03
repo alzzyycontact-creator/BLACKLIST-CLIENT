@@ -38,7 +38,7 @@ extends Module {
     private static Supplier<SpeedBoost> m;
     private static Supplier<SpeedBoost> j;
     private final SpeedBoost R;
-    private SpeedBoost i = this.R = T ? null : null;
+    private SpeedBoost i = this.R = T ? null : new com.blacklist.loader.features.gameplay.b();
     private final SpeedBoost.Host M = new SpeedBoost.Host(){
 
         @Override

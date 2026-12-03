@@ -40,7 +40,7 @@ extends Module {
     private final NumberSetting j = this.addSetting(new NumberSetting("Spacing", "Blocks between you and each friend", 1.2, 0.8, 3.0, 0.1));
     private final BooleanSetting r = this.addSetting(new BooleanSetting("Copy Sneak", "Friends crouch when you crouch", true));
     private final BooleanSetting F = this.addSetting(new BooleanSetting("Copy Emotes", "Friends play your emote with you; held props come along, the Maybach and boulder stay yours", true));
-    private final FriendPair z = c ? null : null;
+    private final FriendPair z = c ? null : new com.blacklist.loader.features.render.wr();
     private final FriendPair.Choice u = new Live();
     private FriendPair o;
 

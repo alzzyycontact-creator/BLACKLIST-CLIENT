@@ -51,7 +51,7 @@ extends Module {
     private final ColorSetting A = this.addSetting(new ColorSetting("Color", "Primary color", Theme.accent));
     private final ColorSetting R = this.addSetting(new ColorSetting("Gradient", "Secondary color", Theme.secondary));
     private final TargetEffect.Settings p = new TargetEffect.Settings(this.K, this.x, this.B, this.o, this.l, this.N, this.A, this.R);
-    private final TargetEffect D = w ? null : null;
+    private final TargetEffect D = w ? null : new com.blacklist.loader.features.render.g();
 
     private static String E(String string) {
         return "KillAura".equalsIgnoreCase(string) ? "Aura" : string;

@@ -44,7 +44,7 @@ extends Module {
     private final NumberSetting U = this.addSetting(new NumberSetting("Thickness", "Ring width in screen pixels", 2.0, 2.0, 8.0, 2.0));
     private final BooleanSetting R = this.addSetting(new BooleanSetting("Theme Color", "Follow the interface accent color", true));
     private final ColorSetting D = this.addSetting(new ColorSetting("Color", "Ring color and opacity", -1));
-    private final PulseRings b = h ? null : null;
+    private final PulseRings b = h ? null : new com.blacklist.loader.features.visuals.x();
 
     public ClickPulse() {
         super("Click Pulse", "Shows a ring coming out of your crosshair when you click", Category.RENDER, -1);

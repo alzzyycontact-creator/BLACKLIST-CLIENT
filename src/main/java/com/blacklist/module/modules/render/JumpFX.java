@@ -58,7 +58,7 @@ extends Module {
     private final NumberSetting H = this.addSetting(new NumberSetting("Radius", "Particle ring radius in blocks", 0.6, 0.1, 3.0, 0.1));
     private final NumberSetting O = this.addSetting(new NumberSetting("Points", "Particles per jump or landing", 16.0, 4.0, 64.0, 1.0));
     private final BooleanSetting r = this.addSetting(new BooleanSetting("Only Sprinting", "Emit Clarity effects only while sprinting", false));
-    private final JumpEffects w = v ? null : null;
+    private final JumpEffects w = v ? null : new com.blacklist.loader.features.render.gx();
 
     public JumpFX() {
         super("JumpFX", "Adds glowing effects when you jump and land", Category.VISUALS, -1);

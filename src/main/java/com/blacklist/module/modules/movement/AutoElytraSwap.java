@@ -71,7 +71,7 @@ extends Module {
         }
     };
     private final ElytraSwapCycle t;
-    private ElytraSwapCycle v = this.t = m ? null : null;
+    private ElytraSwapCycle v = this.t = m ? null : new com.blacklist.loader.features.gameplay.j();
 
     public AutoElytraSwap() {
         super("Auto Elytra Swap", "Puts on your elytra after a pearl catch and goes back to your chestplate when someone is in range", Category.MOVEMENT, -1);

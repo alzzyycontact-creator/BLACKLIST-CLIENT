@@ -47,7 +47,7 @@ extends Module {
     private final BooleanSetting r = this.addSetting(new BooleanSetting("Show Tracers", "Draw camera-to-discovery lines", false));
     private final NumberSetting K = this.addSetting(new NumberSetting("Tracers Alpha", "Opacity of camera-to-discovery lines", 70.0, 0.0, 255.0, 1.0));
     private final ColorSetting b = this.addSetting(new ColorSetting("Highlight Color", "Detected chunk and tracer color; source blue by default", -14122241));
-    private final MotionSurvey x = J ? null : null;
+    private final MotionSurvey x = J ? null : new com.blacklist.loader.features.render.rs();
     private final View h = new View();
     private static MotionScanner P;
     private static final int S = 4096;

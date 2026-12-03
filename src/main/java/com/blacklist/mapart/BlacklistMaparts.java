@@ -69,7 +69,7 @@ extends Module {
     private final BooleanSetting x = this.addSetting(new BooleanSetting("Hide Markers", "Hide player, banner and frame markers on replaced maps", true));
     private MapartStore S;
     private final MapartDraft f = new MapartDraft();
-    private final MapartFaces w = s ? null : null;
+    private final MapartFaces w = s ? null : new com.blacklist.loader.features.render.rv();
     private final View J = new View();
     private Object c;
     private String R;

@@ -107,7 +107,7 @@ extends Module {
         }
     };
     private final ElytraLaunch r;
-    private ElytraLaunch H = this.r = T ? null : null;
+    private ElytraLaunch H = this.r = T ? null : new com.blacklist.loader.features.gameplay.w();
 
     public ElytraHelper() {
         super("ElytraHelper", "Handles elytra takeoff and fireworks for you", Category.MOVEMENT, -1);

@@ -32,7 +32,7 @@ extends Module {
     private final NumberSetting D = this.addSetting(new NumberSetting("Count", "Active line glyphs", 70.0, 10.0, 200.0, 5.0));
     private final BooleanSetting p = this.addSetting(new BooleanSetting("Slow Speed", "Slow the segment growth", false));
     private final ModeSetting B = this.addSetting(new ModeSetting("Color", "Glyph palette", "Theme", "Theme", "Rainbow", "Single"));
-    private final GlyphField s = Y ? null : null;
+    private final GlyphField s = Y ? null : new com.blacklist.loader.features.render.b0();
 
     public LineGlyphs() {
         super("Line Glyphs", "Draws animated sharp lines around you", Category.VISUALS, -1);

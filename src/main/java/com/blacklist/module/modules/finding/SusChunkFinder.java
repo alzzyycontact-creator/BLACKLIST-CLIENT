@@ -37,7 +37,7 @@ extends ChunkFinderModule {
     private final BooleanSetting A = this.addSetting(new BooleanSetting("Smart Mode", "Combine neighbouring clue chunks into scored zones", true));
     private final NumberSetting G = this.addSetting(new NumberSetting("Merge Radius", "Chunk distance linking clues into zones", 1.0, 1.0, 4.0, 1.0));
     private final BooleanSetting J = this.addSetting(new BooleanSetting("Centroid Marker", "Show the centre of qualifying zones", true));
-    private final SusSurvey c = z ? null : null;
+    private final SusSurvey c = z ? null : new com.blacklist.loader.features.render.w();
     private final View S = new View();
 
     public SusChunkFinder() {

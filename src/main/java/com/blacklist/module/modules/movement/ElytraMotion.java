@@ -62,7 +62,7 @@ extends Module {
         }
     };
     private final ElytraHold s;
-    private ElytraHold j = this.s = k ? null : null;
+    private ElytraHold j = this.s = k ? null : new com.blacklist.loader.features.gameplay.l();
 
     public ElytraMotion() {
         super("ElytraMotion", "Keeps you close to your Kill Aura target while flying with elytra", Category.MOVEMENT, -1);

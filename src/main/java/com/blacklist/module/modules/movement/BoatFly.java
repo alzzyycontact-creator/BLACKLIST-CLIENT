@@ -34,7 +34,7 @@ extends Module {
     private static Supplier<BoatSteering> S;
     private static Supplier<BoatSteering> j;
     private final BoatSteering g;
-    private BoatSteering u = this.g = C ? null : null;
+    private BoatSteering u = this.g = C ? null : new com.blacklist.loader.features.gameplay.e();
     private final BoatSteering.Host l = new BoatSteering.Host(){
 
         @Override

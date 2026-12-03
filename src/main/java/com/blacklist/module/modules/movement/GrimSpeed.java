@@ -44,7 +44,7 @@ extends Module {
     private static Supplier<CollisionBoost> u;
     private static Supplier<CollisionBoost> K;
     private final CollisionBoost G;
-    private CollisionBoost x = this.G = S ? null : null;
+    private CollisionBoost x = this.G = S ? null : new com.blacklist.loader.features.gameplay.v();
     private final CollisionBoost.Host U = new CollisionBoost.Host(){
 
         @Override

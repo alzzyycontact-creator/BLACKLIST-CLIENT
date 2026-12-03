@@ -25,7 +25,7 @@ extends Module {
     private static final boolean v = WalkStyle.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<WalkChoreography> D;
     private static WalkStyle n;
-    private final WalkChoreography f = v ? null : null;
+    private final WalkChoreography f = v ? null : new com.blacklist.loader.features.render.gy();
     private final ModeSetting U = this.addSetting(new ModeSetting("Style", "Local walking choreography", "Natural", "Natural", "Swagger", "Robot", "Sneaky", "Hands in pockets", "Ninja run", "Zombie", "Bouncy", "Runway"));
     private final NumberSetting B = this.addSetting(new NumberSetting("Strength", "Animation strength in percent", 100.0, 30.0, 150.0, 5.0));
     private int F = Integer.MIN_VALUE;

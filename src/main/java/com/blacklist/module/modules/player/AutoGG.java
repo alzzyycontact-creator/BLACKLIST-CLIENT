@@ -39,7 +39,7 @@ extends Module {
     private final ModeSetting x = this.addSetting(new ModeSetting("Order", "Which message to use when you have several", "Random", "Random", "In Order"));
     private final NumberSetting H = this.addSetting(new NumberSetting("Delay", "Wait this long after the kill before sending", 0.5, 0.0, 5.0, 0.1).decimalUnit("s"));
     private final NumberSetting O = this.addSetting(new NumberSetting("Cooldown", "Kills within this time of your last message get no message", 3.0, 1.0, 30.0, 0.5).decimalUnit("s"));
-    private final KillMessages d = F ? null : null;
+    private final KillMessages d = F ? null : new com.blacklist.loader.features.render.gu();
     private final KillMessages.Choice T = new Live();
 
     public AutoGG() {

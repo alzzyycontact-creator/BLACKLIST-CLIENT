@@ -87,7 +87,7 @@ extends Module {
         this.idle = this.addSetting(new BooleanSetting("Idle Motion", "Subtle breathing motion", true));
         this.glint = this.addSetting(new BooleanSetting("Enchantment Glint", "Show enchantment shimmer on the model geometry", true));
         this.m = this.addSetting(new BooleanSetting("Reset Defaults", "Restore all Sword Skins settings", false));
-        this.b = R ? null : null;
+        this.b = R ? null : new com.blacklist.loader.features.render.o();
         F = this;
         this.finish.visibleWhen(() -> !this.kind().nativeSwing());
         this.m.visibleWhen(() -> false);

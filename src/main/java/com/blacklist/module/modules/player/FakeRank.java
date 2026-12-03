@@ -54,7 +54,7 @@ extends Module {
     private final ModeSetting F = this.addSetting(new ModeSetting("Name Color", "Your name's color after a custom prefix. Keep uses the server's color", "Keep", FakeRank.A()));
     private final BooleanSetting m = this.addSetting(new BooleanSetting("Only On Server", "Show Hypixel ranks only on Hypixel and DonutSMP ranks only on DonutSMP", true));
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Tab Order", "Move you up the tab list where the rank would sit on Hypixel", true));
-    private final RankStyle v = C ? null : null;
+    private final RankStyle v = C ? null : new com.blacklist.loader.features.render.ba();
     public static final Identifier RANK_FONT;
 
     public FakeRank() {

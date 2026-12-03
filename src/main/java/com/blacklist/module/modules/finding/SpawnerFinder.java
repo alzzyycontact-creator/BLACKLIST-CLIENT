@@ -26,7 +26,7 @@ extends ChunkFinderModule {
     private final BooleanSetting Y = this.addSetting(new BooleanSetting("Spawner Labels", "Received mob type, coordinates and distance", true));
     private final BooleanSetting K = this.addSetting(new BooleanSetting("Range Rings", "16-block reference ring; server activation ranges can differ", true));
     private final BooleanSetting f = this.addSetting(new BooleanSetting("Spawner Tracers", "Lines from the camera to exact spawner positions", false));
-    private final SpawnerSurvey p = t ? null : null;
+    private final SpawnerSurvey p = t ? null : new com.blacklist.loader.features.render.bh();
     private final View l = new View();
 
     public SpawnerFinder() {

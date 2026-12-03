@@ -39,7 +39,7 @@ extends Module {
     public final BooleanSetting reduceSensitivity = this.addSetting(new BooleanSetting("Reduce Sensitivity", "Scale mouse motion with optical magnification", true));
     public final BooleanSetting smooth = this.addSetting(new BooleanSetting("Smooth Transition", "Ease into and out of zoom without delaying input", true));
     public final NumberSetting transition = this.addSetting(new NumberSetting("Transition Time", "Seconds to reach approximately 99 percent of a new zoom", 0.15, 0.0, 0.5, 0.01));
-    private final ZoomMotion z = u ? null : null;
+    private final ZoomMotion z = u ? null : new com.blacklist.loader.features.visuals.m();
     private Object m;
     private Object S;
     private boolean D;

@@ -65,7 +65,7 @@ extends Module {
     private final NumberSetting j = this.addSetting(new NumberSetting("Player Turn", "Degrees your player turns from its own facing; 180 faces the camera", 180.0, -180.0, 180.0, 5.0));
     private final Animation u = new Animation(0.0);
     private Perspective K;
-    private final ShoulderView B = Q ? null : null;
+    private final ShoulderView B = Q ? null : new com.blacklist.loader.features.render.rh();
 
     public Ui3D() {
         super("3D UI", "Over the shoulder third person with your inventory floating next to you in 3D", Category.RENDER, -1);

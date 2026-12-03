@@ -37,7 +37,7 @@ extends Module {
     private final ColorSetting Q = this.addSetting(new ColorSetting("1x1 Color", "One-block-wide enclosed passages", -6283024));
     private final ColorSetting H = this.addSetting(new ColorSetting("3x1 Color", "Three-block-wide enclosed passages", -12058494));
     private final NumberSetting m = this.addSetting(new NumberSetting("Marker Limit", "Nearest boxes submitted in dense terrain", 4096.0, 256.0, 16384.0, 256.0));
-    private final PassageScan S = W ? null : null;
+    private final PassageScan S = W ? null : new com.blacklist.loader.features.render.bk();
     private final View A = new View();
     private static HolesESP U;
 

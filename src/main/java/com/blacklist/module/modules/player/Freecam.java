@@ -110,7 +110,7 @@ extends Module {
         }
     };
     private final DetachedCamera G;
-    private DetachedCamera A = this.G = R ? null : null;
+    private DetachedCamera A = this.G = R ? null : new com.blacklist.loader.features.gameplay.mo();
 
     @Override
     public Module.TickPhase getTickPhase() {

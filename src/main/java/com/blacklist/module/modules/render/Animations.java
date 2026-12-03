@@ -60,7 +60,7 @@ extends Module {
     private final NumberSetting W = this.G("Spin Speed", "Continuous spin speed", 3.6, 0.2, 12.0, 0.1);
     private final BooleanSetting P = this.M("Slow", "Override local hand swing duration", false);
     private final NumberSetting v = this.G("Speed", "Swing duration in ticks", 12.0, 1.0, 50.0, 1.0);
-    private final SwingPose C = M ? null : null;
+    private final SwingPose C = M ? null : new com.blacklist.loader.features.render.g_();
     private static Animations Y;
 
     public Animations() {

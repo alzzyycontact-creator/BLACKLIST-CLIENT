@@ -29,7 +29,7 @@ extends Module {
     private static Supplier<InventoryWalk> C;
     private static Supplier<InventoryWalk> G;
     private final InventoryWalk A;
-    private InventoryWalk P = this.A = x ? null : null;
+    private InventoryWalk P = this.A = x ? null : new com.blacklist.loader.features.gameplay.m2();
     private final InventoryWalk.Host Y = new InventoryWalk.Host(){
 
         @Override

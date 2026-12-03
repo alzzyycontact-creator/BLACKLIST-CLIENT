@@ -130,7 +130,7 @@ extends Module {
         this.QC = new LinkedHashMap();
         this.F = new LinkedHashMap();
         this.L = new LinkedHashMap();
-        this.H = Q7 ? null : null;
+        this.H = Q7 ? null : new com.blacklist.loader.features.render.bp();
         r = this;
         this.L.put(this.n, Headwear.Model.BLACK_VALKYRIE);
         this.L.put(this.QN, Headwear.Model.BLUE_VALKYRIE);

@@ -65,7 +65,7 @@ extends Module {
         this.l = this.addSetting(new BooleanSetting("Health Text", "Show numeric HP beneath the health bar", true));
         this.U = this.addSetting(new BooleanSetting("Notifications", "Notify when new player enters range", false));
         this.B = new EntityHighlight.Settings(this.p, this.D, this.A, this.Y, this.S, this.j, this.n, this.N, this.M, this.l, this.U);
-        this.f = G ? null : null;
+        this.f = G ? null : new com.blacklist.loader.features.render.wc();
         k = this;
         this.M.visibleWhen(this.N::getValue);
         this.l.visibleWhen(this.N::getValue);

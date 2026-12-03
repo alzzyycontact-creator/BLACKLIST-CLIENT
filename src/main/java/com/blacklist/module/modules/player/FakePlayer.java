@@ -56,7 +56,7 @@ extends Module {
     private final BooleanSetting b = this.addSetting(new BooleanSetting("Glint", "Show the enchantment shimmer on armor and held items", false));
     private final ModeSetting z = this.addSetting(new ModeSetting("Facing", "Which way the player looks", "South", "South", "Spawn Direction", "Face You"));
     private final BooleanSetting w = this.addSetting(new BooleanSetting("Sneak", "Crouch in place", false));
-    private final TrainingDummy n = j ? null : null;
+    private final TrainingDummy n = j ? null : new com.blacklist.loader.features.render.g4();
     private final TrainingDummy.Choice O = new Live();
     private TrainingDummy f;
 

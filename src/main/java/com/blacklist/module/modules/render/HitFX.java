@@ -40,7 +40,7 @@ extends Module {
     private final ModeSetting O = this.addSetting(new ModeSetting("Preset", "Choose a complete impact style; its behavior is explained below", "Clean", "Clean", "Energy", "Spark", "Petal", "Heavy", "Cash", "Bloom"));
     private final BooleanSetting d = this.addSetting(new BooleanSetting("Screen Impact", "Brief subtle exposure and edge pulse", false));
     private final NumberSetting h = this.addSetting(new NumberSetting("Ring Thickness", "Shockwave width", 0.045, 0.01, 0.2, 0.005));
-    private final ImpactBursts z = K ? null : null;
+    private final ImpactBursts z = K ? null : new com.blacklist.loader.features.render.gk();
     private final ModeSetting r = this.addSetting(new ModeSetting("Particle Type", "Accent shape for Clean; the other presets choose their own shapes", "Star", "Spark", "Glow", "Circle", "Star", "Triangle", "Streak", "Textured"));
     private final NumberSetting A = this.addSetting(new NumberSetting("Amount", "Burst density: higher values emit more particles in every layer", 18.0, 1.0, 100.0, 1.0));
     private final NumberSetting H = this.addSetting(new NumberSetting("Size", "World-space particle size", 0.08, 0.02, 0.3, 0.01));

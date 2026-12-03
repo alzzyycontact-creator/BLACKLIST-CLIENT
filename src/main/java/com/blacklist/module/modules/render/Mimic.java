@@ -23,7 +23,7 @@ extends Module {
     private static Mimic t;
     public final BooleanSetting sharing = this.addSetting(new BooleanSetting("Share Appearance", "Retired sharing preference", false));
     public final BooleanSetting receive = this.addSetting(new BooleanSetting("Receive Cosmetics", "Retired receive preference", true));
-    private final BlacklistAppearance d = L ? null : null;
+    private final BlacklistAppearance d = L ? null : new com.blacklist.loader.features.render.w1();
     private BlacklistAppearance u;
 
     public Mimic() {

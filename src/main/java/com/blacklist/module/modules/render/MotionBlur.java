@@ -27,7 +27,7 @@ extends Module {
     public final NumberSetting strength = this.addSetting(new NumberSetting("Strength", "Shutter length; higher leaves longer streaks", 0.5, 0.1, 1.0, 0.05));
     public final ModeSetting quality = this.addSetting(new ModeSetting("Quality", "Samples along each streak", "Medium", "Low", "Medium", "High"));
     public final NumberSetting maxLength = this.addSetting(new NumberSetting("Max Length", "Longest streak as a percent of the screen", 12.0, 2.0, 25.0, 1.0));
-    private final MotionBlurPass p = j ? null : null;
+    private final MotionBlurPass p = j ? null : new com.blacklist.loader.features.render.r4();
 
     public MotionBlur() {
         super("Motion Blur", "Adds motion blur when your camera moves", Category.RENDER, -1);

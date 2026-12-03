@@ -63,7 +63,7 @@ extends Module {
     });
     private final ModeSetting i = this.addSetting(new ModeSetting("Model", "Auto uses the copied player's arm type", "Auto", "Auto", "Wide", "Slim"));
     private final StringSetting N = this.addSetting(new StringSetting("Copy Player", "Minecraft username; leave empty to use the selected skin", ""));
-    private final SkinSwap K = v ? null : null;
+    private final SkinSwap K = v ? null : new com.blacklist.loader.features.render.r7();
     private final SkinSwap.Choice l = new Live();
     private boolean Q;
 

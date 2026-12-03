@@ -43,7 +43,7 @@ extends ChunkFinderModule {
     private final BooleanSetting U = this.addSetting(new BooleanSetting("Visibility Diagnostic", "Experimental received-data observations in latest.log; does not recover hidden blocks", false));
     private static BaseFinder m;
     private final BooleanSetting t = this.addSetting(new BooleanSetting("Honey Clues", "Full hives or nests after 10 seconds loaded; natural bee activity can qualify", true));
-    private final BaseSurvey f = h ? null : null;
+    private final BaseSurvey f = h ? null : new com.blacklist.loader.features.render.bt();
     private final View w = new View();
 
     public BaseFinder() {

@@ -51,7 +51,7 @@ extends Module {
     private static final boolean K;
     private static Supplier<WingPair> N;
     private static Supplier<WingPair> S;
-    private final WingPair p = K ? null : null;
+    private final WingPair p = K ? null : new com.blacklist.loader.features.render.rg();
 
     public Wings() {
         super("Wings", "Wear glowing wings or Ender Dragon wings", Category.VISUALS, -1);

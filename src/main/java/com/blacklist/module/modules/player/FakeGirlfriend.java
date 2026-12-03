@@ -51,7 +51,7 @@ extends Module {
     private final BooleanSetting M = this.addSetting(new BooleanSetting("Hearts", "Hearts float up while you hug", true));
     private final BooleanSetting p = this.addSetting(new BooleanSetting("Messages", "She says cute things in your chat; only you see them", true));
     private final BooleanSetting r = this.addSetting(new BooleanSetting("Copy Emotes", "She dances along when you play an emote; held props come along", true));
-    private final HugCompanion v = FakeGirlfriend.d ? null : null;
+    private final HugCompanion v = FakeGirlfriend.d ? null : new com.blacklist.loader.features.render.w6();
     private final HugCompanion.Choice g = new Live();
     private HugCompanion w;
 

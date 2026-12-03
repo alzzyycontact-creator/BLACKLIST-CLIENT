@@ -52,7 +52,7 @@ extends Module {
     public final ColorSetting tipColor = this.addSetting(new ColorSetting("Tip Color", "Color the bone fades to at its point", -10178636));
     public final NumberSetting glow = this.addSetting(new NumberSetting("Tip Glow", "How brightly the point glows in the dark", 0.3, 0.0, 1.0, 0.05));
     private KorbloxLook d;
-    private final BoneSpike u = k ? null : null;
+    private final BoneSpike u = k ? null : new com.blacklist.loader.features.render.k();
 
     public HeadlessKorblox() {
         super("Headless Korblox", "Makes you headless and swaps a leg for the Korblox bone leg, like the Roblox combo", Category.VISUALS, -1);

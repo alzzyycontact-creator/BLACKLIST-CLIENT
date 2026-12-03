@@ -49,7 +49,7 @@ extends Module {
     private static Supplier<StrafeOrbit> C;
     private static Supplier<StrafeOrbit> A;
     private final StrafeOrbit J;
-    private StrafeOrbit x = this.J = c ? null : null;
+    private StrafeOrbit x = this.J = c ? null : new com.blacklist.loader.features.gameplay.f();
     private final StrafeOrbit.Host G = new StrafeOrbit.Host(){
 
         @Override

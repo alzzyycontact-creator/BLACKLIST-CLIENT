@@ -35,7 +35,7 @@ extends Module {
 
     public NoFall() {
         super("NoFall", "Tries to cut down fall damage", Category.MOVEMENT, -1);
-        this.c = this.d = Y ? null : null;
+        this.c = this.d = Y ? null : new com.blacklist.loader.features.gameplay.mb();
         O = this;
     }
 

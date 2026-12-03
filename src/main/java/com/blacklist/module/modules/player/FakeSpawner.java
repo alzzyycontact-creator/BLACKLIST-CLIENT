@@ -188,8 +188,7 @@ extends Module {
     }
 
     public SpawnerDisguise disguise() {
-        SpawnerDisguise spawnerDisguise = null;
-        Object object = n ? (F == null ? null : F.get()) : (spawnerDisguise = L);
+        SpawnerDisguise spawnerDisguise = n ? (F == null ? null : F.get()) : L;
         if (spawnerDisguise != null && spawnerDisguise != this.J) {
             this.J = spawnerDisguise;
             BlacklistLog.info("FakeSpawner", "Spawner disguise attached", new Object[0]);
@@ -413,7 +412,7 @@ extends Module {
     }
 
     static {
-        L = n ? null : null;
+        L = n ? null : new com.blacklist.loader.features.donut.f();
     }
 }
 

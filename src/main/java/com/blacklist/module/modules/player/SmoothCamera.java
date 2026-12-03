@@ -43,7 +43,7 @@ extends Module {
     private final NumberSetting K = this.addSetting(new NumberSetting("Smooth Vertical Speed", "Higher values make vertical movement catch up faster", 1.4, 0.1, 10.0, 0.1));
     private static final boolean U;
     private static Supplier<CameraSmoothing> O;
-    private final CameraSmoothing p = U ? null : null;
+    private final CameraSmoothing p = U ? null : new com.blacklist.loader.features.visuals.w();
     private Object L;
     private Object s;
     private Object D;

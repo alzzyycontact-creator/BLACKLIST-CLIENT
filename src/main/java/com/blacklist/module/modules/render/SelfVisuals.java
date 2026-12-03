@@ -52,7 +52,7 @@ extends Module {
     private static Supplier<CometTrails> D;
     private static Supplier<CometTrails> v;
     private static SelfVisuals A;
-    private final CometTrails p = P ? null : null;
+    private final CometTrails p = P ? null : new com.blacklist.loader.features.render.rp();
     public final ModeSetting style = this.addSetting(new ModeSetting("Style", "Player material", "Rainbow Outline", "Rainbow Outline", "Hologram", "Comets", "Outline", "Liquid Glass", "Solid", "Glow", "Metallic", "Camo", "Marble", "Glitter", "Ghost"));
     public final NumberSetting speed = this.addSetting(new NumberSetting("Rainbow Speed", "Cycles per second", 0.18, 0.0, 2.0, 0.01));
     public final ModeSetting direction = this.addSetting(new ModeSetting("Direction", "Gradient flow", "Downward", "Downward", "Upward", "Horizontal", "Static"));

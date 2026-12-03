@@ -82,7 +82,7 @@ extends Module {
         this.B = this.addSetting(new ModeSetting("Overlay Style", "Ore marker shape", "Box", "Box", "Corners", "Filled"));
         this.H = this.addSetting(new NumberSetting("Max Ores", "Nearest ore markers retained", 512.0, 64.0, 2048.0, 64.0));
         this.A = new OreMarkers.Settings(this.d, this.H, this.t, this.l, this.B, this.k, Y, C);
-        this.R = f ? null : null;
+        this.R = f ? null : new com.blacklist.loader.features.render.r9();
         this.F = Set.of();
         this.O = -1;
         Set<String> defaults = Set.of("Coal", "Copper", "Quartz");

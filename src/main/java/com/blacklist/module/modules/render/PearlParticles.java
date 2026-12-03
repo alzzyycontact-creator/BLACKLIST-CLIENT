@@ -39,7 +39,7 @@ extends Module {
     private final NumberSetting r = this.K("Gravity", "Downward acceleration per tick", 0.008, 0.0, 0.03, 0.001);
     private final NumberSetting K = this.K("Fade Speed", "Opacity fade exponent", 2.0, 0.3, 2.0, 0.1);
     private final BooleanSetting N = this.addSetting(new BooleanSetting("Color Animation", "Animate the theme gradient", false));
-    private final PearlField Q = b ? null : null;
+    private final PearlField Q = b ? null : new com.blacklist.loader.features.render.bo();
 
     public PearlParticles() {
         super("Pearl Particles", "Gives ender pearls a glowing trail", Category.VISUALS, -1);

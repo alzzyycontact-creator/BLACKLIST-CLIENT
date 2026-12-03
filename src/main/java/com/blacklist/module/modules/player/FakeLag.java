@@ -43,7 +43,7 @@ extends Module {
     private static Supplier<MovementDelay> O;
     private static Supplier<MovementDelay> g;
     private final MovementDelay x;
-    private MovementDelay F = this.x = o ? null : null;
+    private MovementDelay F = this.x = o ? null : new com.blacklist.loader.features.gameplay.m0();
     private final MovementDelay.Host G = new MovementDelay.Host(){
 
         @Override

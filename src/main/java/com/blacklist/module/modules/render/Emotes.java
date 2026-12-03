@@ -78,7 +78,7 @@ extends Module {
         }
     });
     private boolean x;
-    private final EmotePlayback C = j ? null : null;
+    private final EmotePlayback C = j ? null : new com.blacklist.loader.features.render.r0();
 
     public Emotes() {
         super("Emotes", "Hold a key to pick an emote from a wheel, like in Fortnite", Category.RENDER, -1);
