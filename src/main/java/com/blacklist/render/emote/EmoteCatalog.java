@@ -46,43 +46,18 @@ public final class EmoteCatalog {
     }
 
     public static EmoteAnimation load(Entry entry) {
-        EmoteAnimation emoteAnimation;
-        block10: {
-            EmoteAnimation emoteAnimation2 = m.get(entry.label());
-            if (emoteAnimation2 != null) {
-                return emoteAnimation2;
-            }
-            InputStream inputStream = EmoteCatalog.class.getResourceAsStream(E + entry.file());
-            try {
-                if (inputStream == null) {
-                    throw new IllegalStateException("missing /assets/blacklist-client/emotes/" + entry.file());
-                }
-                EmoteAnimation emoteAnimation3 = EmoteAnimation.parse(new InputStreamReader(inputStream, StandardCharsets.UTF_8), entry.loop());
-                BlacklistLog.debug("Emotes", "Loaded {} by {}: ticks {}..{}, loop={} from {}, ignored={}", entry.label(), emoteAnimation3.author, emoteAnimation3.beginTick, emoteAnimation3.endTick, emoteAnimation3.loop, emoteAnimation3.returnTick, emoteAnimation3.ignored());
-                m.put(entry.label(), emoteAnimation3);
-                emoteAnimation = emoteAnimation3;
-                if (inputStream == null) break block10;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (inputStream != null) {
-                        try {
-                            inputStream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (Exception exception) {
-                    BlacklistLog.error("Emotes", "Could not load bundled emote " + entry.label() + "; slot stays unavailable", exception);
-                    return null;
-                }
-            }
-            inputStream.close();
+        EmoteAnimation cached = m.get(entry.label());
+        if (cached != null) return cached;
+        try (InputStream input = EmoteCatalog.class.getResourceAsStream(E + entry.file())) {
+            if (input == null) throw new IllegalStateException("missing /assets/blacklist-client/emotes/" + entry.file());
+            EmoteAnimation animation = EmoteAnimation.parse(new InputStreamReader(input, StandardCharsets.UTF_8), entry.loop());
+            BlacklistLog.debug("Emotes", "Loaded {} by {}: ticks {}..{}, loop={} from {}, ignored={}", entry.label(), animation.author, animation.beginTick, animation.endTick, animation.loop, animation.returnTick, animation.ignored());
+            m.put(entry.label(), animation);
+            return animation;
+        } catch (Exception e) {
+            BlacklistLog.error("Emotes", "Could not load bundled emote " + entry.label() + "; slot stays unavailable", e);
+            return null;
         }
-        return emoteAnimation;
     }
 
     public record Entry(String label, String file, EmoteAnimation.Loop loop, String prop) {

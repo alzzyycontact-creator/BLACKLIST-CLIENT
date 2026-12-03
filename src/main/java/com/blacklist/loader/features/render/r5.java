@@ -94,40 +94,19 @@ public final class r5 {
     }
 
     private static w g() {
-        w w10;
-        block9: {
-            Optional<Resource> optional = MinecraftClient.getInstance().getResourceManager().getResource(u);
-            if (optional.isEmpty()) {
-                BlacklistLog.warn((String)"Crosshair", (String)"{} is not in the mod; using Star of David", (Object[])new Object[]{u});
-                return null;
-            }
-            InputStream inputStream = optional.get().getInputStream();
-            try {
-                s s10 = r5.e(inputStream);
-                BlacklistLog.info((String)"Crosshair", (String)"Loaded {} ({}), kept at {}x{}", (Object[])new Object[]{u, s10.z(), s10.R().E(), s10.R().n()});
-                w10 = s10.R();
-                if (inputStream == null) break block9;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (inputStream != null) {
-                        try {
-                            inputStream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException | RuntimeException exception) {
-                    BlacklistLog.warn((String)"Crosshair", (String)"Could not read {}; using Star of David: {}", (Object[])new Object[]{u, exception.toString()});
-                    return null;
-                }
-            }
-            inputStream.close();
+        Optional<Resource> resource = MinecraftClient.getInstance().getResourceManager().getResource(u);
+        if (resource.isEmpty()) {
+            BlacklistLog.warn("Crosshair", "{} is not in the mod; using Star of David", u);
+            return null;
         }
-        return w10;
+        try (InputStream input = resource.get().getInputStream()) {
+            s image = r5.e(input);
+            BlacklistLog.info("Crosshair", "Loaded {} ({}), kept at {}x{}", u, image.z(), image.R().E(), image.R().n());
+            return image.R();
+        } catch (IOException | RuntimeException e) {
+            BlacklistLog.warn("Crosshair", "Could not read {}; using Star of David: {}", u, e.toString());
+            return null;
+        }
     }
 
     /*

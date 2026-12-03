@@ -391,34 +391,15 @@ public final class LoaderProfiles {
     }
 
     public synchronized List<String> profiles() {
-        List<String> list;
-        block8: {
+        try {
             this.C();
-            Stream<Path> stream = Files.list(this.p);
-            try {
-                list = stream.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)).map(path -> path.getFileName().toString()).filter(string -> string.endsWith(".json")).map(string -> string.substring(0, string.length() - 5)).filter(LoaderProfiles::A).sorted().toList();
-                if (stream == null) break block8;
+            try (Stream<Path> stream = Files.list(this.p)) {
+                return stream.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)).map(path -> path.getFileName().toString()).filter(name -> name.endsWith(".json")).map(name -> name.substring(0, name.length() - 5)).filter(LoaderProfiles::A).sorted().toList();
             }
-            catch (Throwable throwable) {
-                try {
-                    if (stream != null) {
-                        try {
-                            stream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException iOException) {
-                    BlacklistLog.error("Config", "Could not list loader profiles", iOException);
-                    return List.of();
-                }
-            }
-            stream.close();
+        } catch (IOException e) {
+            BlacklistLog.error("Config", "Could not list loader profiles", e);
+            return List.of();
         }
-        return list;
     }
 
     public synchronized String activeProfile() {

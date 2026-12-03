@@ -214,39 +214,14 @@ public final class wy {
     }
 
     static synchronized Shape e() {
-        Shape shape;
-        block10: {
-            if (t != null) {
-                return t;
-            }
-            InputStream inputStream = wy.class.getResourceAsStream(P);
-            try {
-                if (inputStream == null) {
-                    throw new IllegalStateException("Missing /assets/blacklist-client/font/semibold.ttf");
-                }
-                Font font = Font.createFont(0, inputStream).deriveFont(100.0f);
-                shape = t = font.createGlyphVector(new FontRenderContext(null, true, true), "67").getOutline();
-                if (inputStream == null) break block10;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (inputStream != null) {
-                        try {
-                            inputStream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (FontFormatException | IOException exception) {
-                    throw new IllegalStateException("Could not read the 67 font", exception);
-                }
-            }
-            inputStream.close();
+        if (t != null) return t;
+        try (InputStream input = wy.class.getResourceAsStream(P)) {
+            if (input == null) throw new IllegalStateException("Missing /assets/blacklist-client/font/semibold.ttf");
+            Font font = Font.createFont(0, input).deriveFont(100.0f);
+            return t = font.createGlyphVector(new FontRenderContext(null, true, true), "67").getOutline();
+        } catch (FontFormatException | IOException e) {
+            throw new IllegalStateException("Could not read the 67 font", e);
         }
-        return shape;
     }
 
     public l l() {

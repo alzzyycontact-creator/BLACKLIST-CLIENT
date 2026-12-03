@@ -200,42 +200,20 @@ public final class AuthProtection {
         }
 
         static Map<String, PublicKey> load() {
-            Map map;
-            block10: {
-                InputStream inputStream = AuthProtection.class.getResourceAsStream("/assets/blacklist-client/auth/trust.json");
-                try {
-                    if (inputStream == null) {
-                        throw new IOException("Missing authorization trust keys");
-                    }
-                    JsonObject jsonObject = JsonParser.parseString((String)new String(inputStream.readNBytes(8192), StandardCharsets.UTF_8)).getAsJsonObject();
-                    HashMap<String, PublicKey> hashMap = new HashMap<String, PublicKey>();
-                    KeyFactory keyFactory = KeyFactory.getInstance("Ed25519");
-                    for (Map.Entry entry : jsonObject.entrySet()) {
-                        hashMap.put((String)entry.getKey(), keyFactory.generatePublic(new X509EncodedKeySpec(DeviceIdentity.decode(((JsonElement)entry.getValue()).getAsString()))));
-                    }
-                    map = Map.copyOf(hashMap);
-                    if (inputStream == null) break block10;
+            try (InputStream input = AuthProtection.class.getResourceAsStream("/assets/blacklist-client/auth/trust.json")) {
+                if (input == null) throw new IOException("Missing authorization trust keys");
+                JsonObject json = JsonParser.parseString(new String(input.readNBytes(8192), StandardCharsets.UTF_8)).getAsJsonObject();
+                HashMap<String, PublicKey> keys = new HashMap<>();
+                KeyFactory factory = KeyFactory.getInstance("Ed25519");
+                for (Map.Entry<String, JsonElement> entry : json.entrySet()) {
+                    keys.put(entry.getKey(), factory.generatePublic(new X509EncodedKeySpec(DeviceIdentity.decode(entry.getValue().getAsString()))));
                 }
-                catch (Throwable throwable) {
-                    try {
-                        if (inputStream != null) {
-                            try {
-                                inputStream.close();
-                            }
-                            catch (Throwable throwable2) {
-                                throwable.addSuppressed(throwable2);
-                            }
-                        }
-                        throw throwable;
-                    }
-                    catch (IOException | RuntimeException | GeneralSecurityException exception) {
-                        throw new IllegalStateException("Authorization trust unavailable", exception);
-                    }
-                }
-                inputStream.close();
+                return Map.copyOf(keys);
+            } catch (IOException | RuntimeException | GeneralSecurityException e) {
+                throw new IllegalStateException("Authorization trust unavailable", e);
             }
-            return map;
         }
+
     }
 }
 

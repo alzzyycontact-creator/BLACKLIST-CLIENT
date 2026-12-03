@@ -131,45 +131,20 @@ public final class RifleRenderer {
     }
 
     private static boolean v() {
-        boolean bl;
-        block10: {
-            if (y == (long)PostEffects.resourceGeneration) {
-                return false;
-            }
-            if (f != null && v == (long)PostEffects.resourceGeneration) {
-                return true;
-            }
-            InputStream inputStream = MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(u).getInputStream();
-            try {
-                MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(g);
-                f = Rifle.quads(PropMesh.load(inputStream));
-                v = PostEffects.resourceGeneration;
-                BlacklistLog.info("Emotes", "Rifle ready: {} quads, resource generation {}", f.length / 8 / 4, v);
-                bl = true;
-                if (inputStream == null) break block10;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (inputStream != null) {
-                        try {
-                            inputStream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException | RuntimeException exception) {
-                    y = PostEffects.resourceGeneration;
-                    f = null;
-                    BlacklistLog.error("Emotes", "Rifle model unavailable; AK Spray shows held items until resource reload", exception);
-                    return false;
-                }
-            }
-            inputStream.close();
+        if (y == (long)PostEffects.resourceGeneration) return false;
+        if (f != null && v == (long)PostEffects.resourceGeneration) return true;
+        try (InputStream input = MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(u).getInputStream()) {
+            MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(g);
+            f = Rifle.quads(PropMesh.load(input));
+            v = PostEffects.resourceGeneration;
+            BlacklistLog.info("Emotes", "Rifle ready: {} quads, resource generation {}", f.length / 8 / 4, v);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            y = PostEffects.resourceGeneration;
+            f = null;
+            BlacklistLog.error("Emotes", "Rifle model unavailable; AK Spray shows held items until resource reload", e);
+            return false;
         }
-        return bl;
     }
 
     static {

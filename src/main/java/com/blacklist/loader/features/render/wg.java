@@ -93,45 +93,20 @@ public final class wg {
     }
 
     private static boolean N() {
-        boolean bl;
-        block10: {
-            if (k == (long)PostEffects.resourceGeneration) {
-                return false;
-            }
-            if (c != null && u == (long)PostEffects.resourceGeneration) {
-                return true;
-            }
-            InputStream inputStream = MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(t).getInputStream();
-            try {
-                MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(d);
-                c = Rifle.quads((PropMesh.Data)PropMesh.load((InputStream)inputStream));
-                u = PostEffects.resourceGeneration;
-                BlacklistLog.info((String)"Emotes", (String)"Pickaxe ready: {} quads, resource generation {}", (Object[])new Object[]{c.length / 8 / 4, u});
-                bl = true;
-                if (inputStream == null) break block10;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (inputStream != null) {
-                        try {
-                            inputStream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException | RuntimeException exception) {
-                    k = PostEffects.resourceGeneration;
-                    c = null;
-                    BlacklistLog.error((String)"Emotes", (String)"Pickaxe model unavailable; Crypto Mining shows held items until resource reload", (Throwable)exception);
-                    return false;
-                }
-            }
-            inputStream.close();
+        if (k == (long)PostEffects.resourceGeneration) return false;
+        if (c != null && u == (long)PostEffects.resourceGeneration) return true;
+        try (InputStream input = MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(t).getInputStream()) {
+            MinecraftClient.getInstance().getResourceManager().getResourceOrThrow(d);
+            c = Rifle.quads(PropMesh.load(input));
+            u = PostEffects.resourceGeneration;
+            BlacklistLog.info("Emotes", "Pickaxe ready: {} quads, resource generation {}", c.length / 8 / 4, u);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            k = PostEffects.resourceGeneration;
+            c = null;
+            BlacklistLog.error("Emotes", "Pickaxe model unavailable; Crypto Mining shows held items until resource reload", e);
+            return false;
         }
-        return bl;
     }
 
     static {

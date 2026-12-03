@@ -80,48 +80,23 @@ public final class g9 {
     }
 
     private static g P(String string2) {
-        g g10;
-        block10: {
-            g g11 = j.get(string2);
-            if (g11 != null && g11.m == (long)PostEffects.resourceGeneration) {
-                return g11;
-            }
-            ResourceManager resourceManager = MinecraftClient.getInstance().getResourceManager();
-            Identifier identifier = g9.E(X + string2 + "/albedo.png");
-            InputStream inputStream = resourceManager.getResourceOrThrow(g9.E(X + string2 + "/mesh.bin")).getInputStream();
-            try {
-                resourceManager.getResourceOrThrow(identifier);
-                PropMesh.Data data = PropMesh.load((InputStream)inputStream);
-                if (data.parts().size() != 2) {
-                    throw new IOException("Prop needs a body and a wheel part");
-                }
-                ShaderManager.check((RenderPipeline)d);
-                RenderLayer renderLayer = n.computeIfAbsent(string2, string -> RenderLayer.of("blacklist_emote_prop_" + string, RenderSetup.builder(d).texture("Sampler0", identifier).build()));
-                g11 = new g(data, renderLayer, PostEffects.resourceGeneration);
-                j.put(string2, g11);
-                BlacklistLog.info((String)"Emotes", (String)"Prop {} ready: {} triangles, resource generation {}", (Object[])new Object[]{string2, data.triangles(), g11.m});
-                g10 = g11;
-                if (inputStream == null) break block10;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (inputStream != null) {
-                        try {
-                            inputStream.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException iOException) {
-                    throw new IllegalStateException("Emote prop " + string2 + " failed to load; reload resources to retry", iOException);
-                }
-            }
-            inputStream.close();
+        g cached = j.get(string2);
+        if (cached != null && cached.m == (long)PostEffects.resourceGeneration) return cached;
+        ResourceManager resources = MinecraftClient.getInstance().getResourceManager();
+        Identifier texture = g9.E(X + string2 + "/albedo.png");
+        try (InputStream input = resources.getResourceOrThrow(g9.E(X + string2 + "/mesh.bin")).getInputStream()) {
+            resources.getResourceOrThrow(texture);
+            PropMesh.Data data = PropMesh.load(input);
+            if (data.parts().size() != 2) throw new IOException("Prop needs a body and a wheel part");
+            ShaderManager.check(d);
+            RenderLayer layer = n.computeIfAbsent(string2, name -> RenderLayer.of("blacklist_emote_prop_" + name, RenderSetup.builder(d).texture("Sampler0", texture).build()));
+            g result = new g(data, layer, PostEffects.resourceGeneration);
+            j.put(string2, result);
+            BlacklistLog.info("Emotes", "Prop {} ready: {} triangles, resource generation {}", string2, data.triangles(), result.m);
+            return result;
+        } catch (IOException e) {
+            throw new IllegalStateException("Emote prop " + string2 + " failed to load; reload resources to retry", e);
         }
-        return g10;
     }
 
     static void T(r0.e e2) {

@@ -485,6 +485,8 @@ public final class StreamProofRuntime {
             nativeImage.writeTo(path2);
             long l6 = (long)n * (long)n2;
             BlacklistLog.info("StreamProof", "Dumped overlay frame {} ({}x{}) to {}; transparent={}%, partial={}%, opaque={}% (opaque black={}%); interface content={}, effects layer={}", l, n, n2, path2, 100L * l2 / l6, 100L * l4 / l6, 100L * l3 / l6, 100L * l5 / l6, bl, bl2);
+        } catch (java.io.IOException e) {
+            BlacklistLog.error("StreamProof", "Could not dump overlay frame", e);
         }
     }
 

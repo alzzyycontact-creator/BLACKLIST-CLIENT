@@ -150,8 +150,8 @@ public final class AuthManager {
                             // MONITOREXIT : clazz
                             return bl6;
                         }
-                        request = AuthProtection.request(bl, string4, HwidUtil.getHwid(), string2, DeviceIdentity.shared(), Instant.now().getEpochSecond(), "");
                         try {
+                            request = AuthProtection.request(bl, string4, HwidUtil.getHwid(), string2, DeviceIdentity.shared(), Instant.now().getEpochSecond(), "");
                             object = AuthApi.post(PlatformApiClient.defaultOrigin().resolve("/api/client/" + request.operation()), request.body(), bl);
                         }
                         catch (IOException iOException) {
@@ -187,7 +187,13 @@ public final class AuthManager {
                     return bl9;
                 }
                 string3 = bl ? ((AuthApi.Result)object).token() : string4;
-                lease = AuthProtection.verify((AuthApi.Result)object, request, string3, Instant.now().getEpochSecond(), System.nanoTime());
+                try {
+                    lease = AuthProtection.verify((AuthApi.Result)object, request, string3, Instant.now().getEpochSecond(), System.nanoTime());
+                } catch (IOException exception) {
+                    BlacklistLog.warn("Auth", "Loader signed-session verification failed ({}). Retry activation or update the loader", exception.getClass().getSimpleName());
+                    c = false;
+                    return AuthManager.Y("Could not verify the Blacklist session. Check the local install and retry.", false);
+                }
                 if (AuthManager.V()) break block47;
                 boolean bl10 = false;
                 Class<AuthManager> clazz = AuthManager.class;
@@ -231,7 +237,7 @@ public final class AuthManager {
             bl3 = true;
             Class<AuthManager> clazz = AuthManager.class;
         }
-        catch (IOException | LinkageError | RuntimeException throwable) {
+        catch (LinkageError | RuntimeException throwable) {
             boolean bl12;
             try {
                 BlacklistLog.warn("Auth", "Loader signed-session verification failed ({}). Retry activation or update the loader", throwable.getClass().getSimpleName());

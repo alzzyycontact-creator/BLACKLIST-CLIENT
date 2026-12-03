@@ -173,32 +173,11 @@ implements DesktopSpotify {
     }
 
     private static byte[] W(InputStream inputStream) {
-        byte[] byArray;
-        block8: {
-            InputStream inputStream2 = inputStream;
-            try {
-                byArray = inputStream.readNBytes(16385);
-                if (inputStream2 == null) break block8;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (inputStream2 != null) {
-                        try {
-                            inputStream2.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (IOException iOException) {
-                    return new byte[0];
-                }
-            }
-            inputStream2.close();
+        try (InputStream input = inputStream) {
+            return input.readNBytes(16385);
+        } catch (IOException e) {
+            return new byte[0];
         }
-        return byArray;
     }
 
     static SpotifyPlayback parse(String string, long l) throws IOException {
