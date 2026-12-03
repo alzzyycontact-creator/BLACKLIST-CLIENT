@@ -128,9 +128,8 @@ extends WorkspaceView {
     void select(Module module) {
         Module module2;
         Module module3 = this.r;
-        if (module3 instanceof HitSounds) {
-            module2 = (HitSounds)module3;
-            module2.stopPreview();
+        if (module3 instanceof HitSounds hitSounds) {
+            hitSounds.stopPreview();
         }
         this.r = module;
         this.g.clear();
@@ -187,7 +186,7 @@ extends WorkspaceView {
         Object object3;
         Object object4;
         String string;
-        Object object5;
+        ClickGuiModulePages.Page page = this.M;
         this.clear();
         this.C.clear();
         this.v.clear();
@@ -199,9 +198,8 @@ extends WorkspaceView {
             return;
         }
         Module module = this.r;
-        if (module instanceof SkyControls) {
-            object5 = (SkyControls)module;
-            string = (String)((SkyControls)object5).style().getValue();
+        if (module instanceof SkyControls skyControls) {
+            string = (String)skyControls.style().getValue();
         } else {
             string = null;
         }
@@ -215,54 +213,43 @@ extends WorkspaceView {
         if (this.O != null) {
             this.C(this.O);
         }
-        if (module instanceof AutoTrap) {
-            object5 = (AutoTrap)module;
-            this.text(((AutoTrap)object5)::getStatus);
-        }
-        if (module instanceof Aura) {
-            object5 = (Aura)module;
-            this.text(() -> ModuleInspector.z((Aura)object5));
-        }
-        if (module instanceof AimAssist) {
-            object5 = (AimAssist)module;
-            this.text(() -> ModuleInspector.r((AimAssist)object5));
-        }
-        if (module instanceof CustomCrosshair) {
-            object5 = (CustomCrosshair)module;
-            this.add(new CrosshairPreview((CustomCrosshair)object5));
-            object4 = this.command("Clear drawing", ((CustomCrosshair)object5)::clearDrawing);
+        if (module instanceof AutoTrap trap) this.text(trap::getStatus);
+        if (module instanceof Aura aura) this.text(() -> ModuleInspector.z(aura));
+        if (module instanceof AimAssist aim) this.text(() -> ModuleInspector.r(aim));
+        if (module instanceof CustomCrosshair crosshair) {
+            this.add(new CrosshairPreview(crosshair));
+            object4 = this.command("Clear drawing", crosshair::clearDrawing);
             ((Button)object4).outlined = true;
-            this.v.put((Component)object4, ((CustomCrosshair)object5)::drawsOwn);
+            this.v.put((Component)object4, crosshair::drawsOwn);
         }
-        if ((object5 = this.M) != null) {
-            object5.beforeSettings(this.L);
+        if (page != null) {
+            page.beforeSettings(this.L);
         }
         object4 = new HashMap();
-        if (module instanceof BotPanel) {
-            object3 = (BotPanel)((Object)module);
-            BotPanel.Status record = object3.status();
+        if (module instanceof BotPanel bot) {
+            BotPanel.Status record = bot.status();
             if (record != null) {
-                java.util.Iterator<BotPanel.Group> groupIt = object3.settingGroups().iterator();
+                java.util.Iterator<BotPanel.Group> groupIt = bot.settingGroups().iterator();
                 while (groupIt.hasNext()) {
                     object = groupIt.next();
                     ((HashMap)object4).put(((BotPanel.Group)object).title(), object);
                 }
                 this.y = record;
-                Object object6 = object2 = ModuleInspector.catalog(module) ? object3.preview() : null;
-                if (object2 != null && MenuServices.modulePages().standingPicture((Component)object2)) {
-                    this.e = object2;
-                    this.controls.add(object2);
+                Component preview = ModuleInspector.catalog(module) ? bot.preview() : null;
+                if (preview != null && MenuServices.modulePages().standingPicture(preview)) {
+                    this.e = preview;
+                    this.controls.add(preview);
                 }
                 this.text(() -> this.y.text(), () -> this.y.problem() ? -996986 : Theme.TEXT);
             } else {
-                this.text(((BotPanel)object3)::summary);
-                this.text(() -> ((BotPanel)object3).detail());
-                object2 = object3.preview();
+                this.text(bot::summary);
+                this.text(() -> bot.detail());
+                object2 = bot.preview();
                 if (object2 != null) {
                     this.add((Component)object2);
                 }
                 object = null;
-                for (BotPanel.Command command : object3.commands()) {
+                for (BotPanel.Command command : bot.commands()) {
                     if (!command.section().equals(object)) {
                         object = command.section();
                         this.add(new SectionHeading((String)object));
@@ -292,7 +279,7 @@ extends WorkspaceView {
         } else {
             this.P = null;
         }
-        for (SettingPresentation.Group group : this.O != null ? List.of() : SettingPresentation.groups(module)) {
+        for (SettingPresentation.Group group : this.O != null ? List.<SettingPresentation.Group>of() : SettingPresentation.groups(module)) {
             if (group.collapsed()) {
                 object2 = (this.g.contains(group.title()) ? "Hide " : "Show ") + group.title().toLowerCase(Locale.ROOT);
                 object = this.command((String)object2, () -> {
@@ -328,7 +315,7 @@ extends WorkspaceView {
             }
             for (Setting setting : group.settings()) {
                 Object object7;
-                if (object5 != null && object5.setting(this.L, setting) || setting instanceof NumberSetting && ((NumberSetting)(object7 = (NumberSetting)setting)).isRangeUpper()) continue;
+                if (page != null && page.setting(this.L, setting) || setting instanceof NumberSetting && ((NumberSetting)(object7 = (NumberSetting)setting)).isRangeUpper()) continue;
                 if (group.chips()) {
                     this.add(SettingControl.chip(setting));
                 } else {
@@ -360,8 +347,8 @@ extends WorkspaceView {
             this.command("Open backgrounds folder", ((MenuWallpaper)object3)::openFolder);
             this.text(() -> ModuleInspector.C((MenuWallpaper)object3));
         }
-        if (object5 != null) {
-            object5.afterSettings(this.L);
+        if (page != null) {
+            page.afterSettings(this.L);
         }
         if (module instanceof HitSounds) {
             object3 = (HitSounds)module;
@@ -369,14 +356,14 @@ extends WorkspaceView {
         }
         if (!(module instanceof SkyControls)) {
             this.add(new SectionHeading("Keybind"));
-            object3 = new KeybindSetting(module instanceof HudModule ? "Toggle HUD" : "Keybind", "Press a key or mouse button. For left or right click, click this field again. Escape/Delete clears the binding", module.getKeyBind());
-            ((Setting)object3).onChange(module::setKeyBind);
-            this.add(new SettingControl((Setting<?>)object3));
+            KeybindSetting keybind = new KeybindSetting(module instanceof HudModule ? "Toggle HUD" : "Keybind", "Press a key or mouse button. For left or right click, click this field again. Escape/Delete clears the binding", module.getKeyBind());
+            keybind.onChange(module::setKeyBind);
+            this.add(new SettingControl(keybind));
             if (module.keybindMode() != null) {
                 this.add(new SettingControl(module.keybindMode()));
             }
         }
-        object3 = this.command("Reset module settings", () -> this.U(module, (ClickGuiModulePages.Page)object5));
+        object3 = this.command("Reset module settings", () -> this.U(module, page));
         ((Button)object3).outlined = true;
     }
 
@@ -442,9 +429,9 @@ extends WorkspaceView {
             List<BotPanel.Action> list = iterator.next();
             this.Y(list);
         }
-        Iterator<List<BotPanel.Action>> iterator2 = iterator = this.e == null ? setup.picture().get() : null;
-        if (iterator != null) {
-            this.add((Component)((Object)iterator));
+        Component picture = this.e == null ? setup.picture().get() : null;
+        if (picture != null) {
+            this.add(picture);
         }
     }
 

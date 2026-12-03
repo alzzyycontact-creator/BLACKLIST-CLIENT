@@ -84,7 +84,7 @@ public final class WalkRig {
             modelPart2.visible = false;
             this.J[i] = modelPart2;
             this.b[i] = true;
-            ((WalkModelPartAccess)this.S[i]).blacklistWalkChildren().put("blacklist_walk_joint", modelPart2);
+            ((WalkModelPartAccess)(Object)this.S[i]).blacklistWalkChildren().put("blacklist_walk_joint", modelPart2);
         }
     }
 
@@ -166,11 +166,11 @@ public final class WalkRig {
 
     private record Box(int u, int v, float x, float y, float z, float w, float h, float d, float growX, float growY, float growZ, boolean mirror, float texW, float texH) {
         static Box of(ModelPart modelPart) {
-            return Box.of(((WalkModelPartAccess)modelPart).blacklistWalkCubes());
+            return Box.of(((WalkModelPartAccess)(Object)modelPart).blacklistWalkCubes());
         }
 
         static Box of(List<ModelPart.Cuboid> list) {
-            ModelPart.Vertex[] VertexArray;
+            ModelPart.Vertex VertexArray;
             if (list.size() != 1) {
                 return null;
             }

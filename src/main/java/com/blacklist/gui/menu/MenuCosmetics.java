@@ -410,26 +410,25 @@ public final class MenuCosmetics {
                 immediate.draw();
             }
             this.i.clear();
-            for (Object object : (Iterator<MenuPicture.Native>)new boolean[]{true, false}) {
-                Iterator object2 = this.R.iterator();
-                while (object2.hasNext()) {
-                    Run run = object2.next();
-                    if (run.solid != object) continue;
-                    Object object3 = immediate.getBuffer(run.solid ? Render3D.solidGeometry() : Render3D.geometry(run.blend));
+            for (boolean solid : new boolean[]{true, false}) {
+                for (Run run : this.R) {
+                    if (run.solid != solid) continue;
+                    VertexConsumer consumer = immediate.getBuffer(run.solid ? Render3D.solidGeometry() : Render3D.geometry(run.blend));
                     for (int i = 0; i < run.colors.length; ++i) {
-                        object3.vertex(matrixStack.peek(), run.points[i * 3], run.points[i * 3 + 1], run.points[i * 3 + 2]).color(run.colors[i]);
+                        consumer.vertex(matrixStack.peek(), run.points[i * 3], run.points[i * 3 + 1], run.points[i * 3 + 2]).color(run.colors[i]);
                     }
                     immediate.draw();
                 }
-                if (object == false || (object2 = BitcoinRenderer.mesh()) == null) continue;
-                for (Object object3 : this.p) {
-                    BitcoinRenderer.Coin coin = BitcoinRenderer.COINS.get(((CoinRun)object3).coin());
-                    VertexConsumer vertexConsumer = immediate.getBuffer(coin.type());
-                    Matrix4f matrix4f = new Matrix4f((Matrix4fc)matrixStack.peek().getPositionMatrix()).mul((Matrix4fc)((CoinRun)object3).transform());
-                    float[] fArray = ((BitcoinMesh.Data)object2).vertices();
-                    int[] nArray = ((BitcoinMesh.Data)object2).colors();
-                    for (int i = 0; i < nArray.length; ++i) {
-                        vertexConsumer.vertex((Matrix4fc)matrix4f, fArray[i * 5], fArray[i * 5 + 1], fArray[i * 5 + 2]).texture(fArray[i * 5 + 3], fArray[i * 5 + 4]).color(nArray[i]);
+                BitcoinMesh.Data mesh = solid ? BitcoinRenderer.mesh() : null;
+                if (mesh == null) continue;
+                for (CoinRun coinRun : this.p) {
+                    BitcoinRenderer.Coin coin = BitcoinRenderer.COINS.get(coinRun.coin());
+                    VertexConsumer consumer = immediate.getBuffer(coin.type());
+                    Matrix4f matrix = new Matrix4f((Matrix4fc)matrixStack.peek().getPositionMatrix()).mul((Matrix4fc)coinRun.transform());
+                    float[] vertices = mesh.vertices();
+                    int[] colors = mesh.colors();
+                    for (int i = 0; i < colors.length; ++i) {
+                        consumer.vertex((Matrix4fc)matrix, vertices[i * 5], vertices[i * 5 + 1], vertices[i * 5 + 2]).texture(vertices[i * 5 + 3], vertices[i * 5 + 4]).color(colors[i]);
                     }
                     immediate.draw();
                 }

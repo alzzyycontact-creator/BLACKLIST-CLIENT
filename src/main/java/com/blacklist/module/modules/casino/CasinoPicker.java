@@ -166,8 +166,8 @@ public final class CasinoPicker {
         if (pick instanceof BlockPick) {
             BlockHitResult blockHitResult;
             BlockPick blockPick = (BlockPick)pick;
-            pick = minecraftClient.crosshairTarget;
-            if (pick instanceof BlockHitResult && (blockHitResult = (BlockHitResult)pick).getType() == HitResult.Type.BLOCK) {
+            HitResult target = minecraftClient.crosshairTarget;
+            if (target instanceof BlockHitResult && (blockHitResult = (BlockHitResult)target).getType() == HitResult.Type.BLOCK) {
                 boolean bl = blockPick.valid().test(minecraftClient.world.getBlockState(blockHitResult.getBlockPos()));
                 GizmoDrawing.box((Box)CasinoPicker.o(blockHitResult.getBlockPos()), (DrawStyle)DrawStyle.stroked((int)(bl ? -13180806 : -2074034), (float)2.5f)).ignoreOcclusion();
             }
@@ -194,18 +194,18 @@ public final class CasinoPicker {
             return false;
         }
         HitResult hitResult = minecraftClient.crosshairTarget;
-        if (!(hitResult instanceof BlockHitResult) || (pick = (BlockHitResult)hitResult).getType() != HitResult.Type.BLOCK) {
+        if (!(hitResult instanceof BlockHitResult blockHit) || blockHit.getType() != HitResult.Type.BLOCK) {
             CasinoPicker.u(minecraftClient, blockPick.prompt());
             return true;
         }
-        hitResult = pick.getBlockPos().toImmutable();
-        if (!blockPick.valid().test(minecraftClient.world.getBlockState((BlockPos)hitResult))) {
+        BlockPos position = blockHit.getBlockPos().toImmutable();
+        if (!blockPick.valid().test(minecraftClient.world.getBlockState(position))) {
             CasinoPicker.u(minecraftClient, blockPick.invalid());
             return true;
         }
         M = null;
-        String string = blockPick.apply().apply((BlockPos)hitResult);
-        r = hitResult;
+        String string = blockPick.apply().apply(position);
+        r = position;
         t = System.nanoTime() + 1200000000L;
         CasinoPicker.u(minecraftClient, string);
         CardEventLog.game("Casino", string);
@@ -224,10 +224,10 @@ public final class CasinoPicker {
             }
             return false;
         }
-        pick = MinecraftClient.getInstance();
+        MinecraftClient minecraftClient = MinecraftClient.getInstance();
         ItemStack itemStack = slot.getStack();
         if (itemStack.isEmpty() || !slotPick.valid().test(itemStack)) {
-            CasinoPicker.u((MinecraftClient)pick, slotPick.invalid());
+            CasinoPicker.u(minecraftClient, slotPick.invalid());
             return true;
         }
         M = null;
@@ -235,7 +235,7 @@ public final class CasinoPicker {
         i = screenHandler;
         H = slot.id;
         W = System.nanoTime() + 1200000000L;
-        CasinoPicker.u((MinecraftClient)pick, string);
+        CasinoPicker.u(minecraftClient, string);
         CardEventLog.game("Casino", string);
         return true;
     }

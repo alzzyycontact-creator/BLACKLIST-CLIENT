@@ -89,3 +89,8 @@ Parse gate: 1431 files, 0 syntax errors.
 - Java 21 Actions run 47157538656 at `6a8db0e` failed with **961 javac errors**. Further local work repairs decompiler `CallSite` casts in string collections and merged array locals; local ECJ now reports **986** errors, with the same excluded source. A new CI build is needed for ground truth.
 - Java 21 Actions run 47158420576 at `a64d178` failed with **931 javac errors**. Follow-up local fixes include map-target selection, typed local values, refraction pass lifetime, and terrain geometry arrays; ECJ reports **929** errors and syntax gate remains green. The latest follow-up has not yet been measured by CI.
 - Follow-up repairs split dispenser screen handlers from rig types, restored mesh normal and account-button locals, and corrected item-stack mixin flag checks. Syntax gate passes and local ECJ reports **897** diagnostics; CI is still required.
+
+## Next repair pass
+
+- Authoritative Java 21 Actions run 47159288215 at `a08eee9` failed with **842** javac errors. The older concurrent `7b4aa10` run finished later and overwrote the shared `build-artifacts` log, so always check the artifact commit subject for the source SHA.
+- Local pass repaired placement highlight geometry types, walk rig vertices, menu cosmetics, casino selection, setting controls and module inspector. Syntax gate passes; local ECJ reports **818** diagnostics excluding `WeaponTrailGeometry.java`. This is not a build success; CI must verify the checkpoint.

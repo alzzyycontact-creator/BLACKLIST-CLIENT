@@ -93,12 +93,10 @@ extends Component {
         this.m = bl;
         this.i = setting;
         TextField textField = this.G = setting instanceof ModeSetting && ((ModeSetting)(setting2 = (ModeSetting)setting)).isSearchable() ? new TextField("Search options...", string -> this.C(), 96) : null;
-        TextField v1;
-        if (setting instanceof StringSetting) {
-            setting2 = (StringSetting)setting;
-            v1 = new TextField(((StringSetting)setting2).getPlaceholder(), string -> {}, 128).onSubmit(this::r);
+        if (setting instanceof StringSetting stringSetting) {
+            this.v = new TextField(stringSetting.getPlaceholder(), string -> {}, 128).onSubmit(this::r);
         } else {
-            v1 = this.v = null;
+            this.v = null;
         }
         if (setting instanceof ModeSetting) {
             setting2 = (ModeSetting)setting;
@@ -440,8 +438,8 @@ extends Component {
             if (setting3 instanceof NumberSetting) {
                 NumberSetting numberSetting = (NumberSetting)setting3;
                 GlassUi.input(drawContext, this.h(), this.y + 3, this.Y(), 20, this.t || bl2 ? 1.0 : d * 0.3);
-                setting3 = FontManager.uiEllipsis((String)(this.t ? this.U + "_" : this.S()), this.Y() - 10);
-                FontManager.uiDraw(drawContext, (String)((Object)setting3), this.h() + this.Y() - 6 - FontManager.uiWidth((String)((Object)setting3)), this.y + 7, this.t ? Theme.TEXT : ColorUtil.mix(Theme.MUTED, Theme.TEXT, d));
+                String label = FontManager.uiEllipsis((String)(this.t ? this.U + "_" : this.S()), this.Y() - 10);
+                FontManager.uiDraw(drawContext, label, this.h() + this.Y() - 6 - FontManager.uiWidth(label), this.y + 7, this.t ? Theme.TEXT : ColorUtil.mix(Theme.MUTED, Theme.TEXT, d));
                 if (this.D) {
                     this.h.reset(numberSetting.getPercent());
                 }
@@ -501,10 +499,9 @@ extends Component {
                             n19 = 0;
                         }
                         int n20 = n19;
-                        KeybindSetting keybindSetting = this.i;
-                        boolean bl3 = keybindSetting instanceof KeybindSetting && (Integer)((Setting)(object = (KeybindSetting)keybindSetting)).getValue() < 0;
+                        boolean bl3 = this.i instanceof KeybindSetting keybind && keybind.getValue() < 0;
                         Setting<?> setting5 = this.i;
-                        object = setting5 instanceof KeybindSetting && (keybindSetting = (KeybindSetting)setting5).acceptsPrimaryButtons() ? "Press or click\u2026" : "Press key\u2026";
+                        object = setting5 instanceof KeybindSetting keybind && keybind.acceptsPrimaryButtons() ? "Press or click\u2026" : "Press key\u2026";
                         int n21 = (this.i instanceof KeybindSetting ? n18 - 12 : n18 - 22) - n20;
                         FontManager.uiDraw(drawContext, FontManager.uiEllipsis((String)(this.O ? object : this.S()), n21), n17 + 6 + n20, n4 + 6, this.O ? n6 : (bl3 ? Theme.MUTED : Theme.TEXT));
                         if (this.i instanceof ModeSetting) {
@@ -670,7 +667,7 @@ extends Component {
                     setting = this.i;
                     if (setting instanceof ColorSetting) {
                         ColorSetting colorSetting = (ColorSetting)setting;
-                        setting = (Setting<?>)Color.RGBtoHSB((Integer)colorSetting.getValue() >> 16 & 0xFF, (Integer)colorSetting.getValue() >> 8 & 0xFF, (Integer)colorSetting.getValue() & 0xFF, null);
+                        float[] hsv = Color.RGBtoHSB((Integer)colorSetting.getValue() >> 16 & 0xFF, (Integer)colorSetting.getValue() >> 8 & 0xFF, (Integer)colorSetting.getValue() & 0xFF, null);
                         String[] stringArray = new String[]{"H", "S", "V", "A"};
                         int n8 = Math.max(1, this.P - 28);
                         for (int i = 0; i < 4; ++i) {
@@ -680,13 +677,13 @@ extends Component {
                                 float f = (float)j / (float)n8;
                                 int n10 = switch (i) {
                                     case 0 -> ColorUtil.hsv(f, 1.0f, 1.0f);
-                                    case 1 -> ColorUtil.hsv((float)setting[0], f, (float)setting[2]);
-                                    case 2 -> ColorUtil.hsv((float)setting[0], (float)setting[1], f);
+                                    case 1 -> ColorUtil.hsv((float)hsv[0], f, (float)hsv[2]);
+                                    case 2 -> ColorUtil.hsv((float)hsv[0], (float)hsv[1], f);
                                     default -> ColorUtil.mix(Theme.BACKGROUND, (Integer)colorSetting.getValue() | 0xFF000000, f);
                                 };
                                 Render2D.rect(drawContext, this.Z + 20 + j, n9, Math.min(3, n8 - j), 10, n10);
                             }
-                            Object object = i < 3 ? setting[i] : (Object)((float)((Integer)colorSetting.getValue() >>> 24) / 255.0f);
+                            float object = i < 3 ? hsv[i] : (float)((Integer)colorSetting.getValue() >>> 24) / 255.0f;
                             Render2D.outline(drawContext, this.Z + 19 + (int)(object * (float)n8), n9 - 1, 3, 12, Theme.TEXT);
                         }
                     }
@@ -762,8 +759,7 @@ extends Component {
             return false;
         }
         this.focused = true;
-        if (n == 0 && this.v(d, d2) && (numberSetting = this.i) instanceof KeybindSetting) {
-            KeybindSetting keybindSetting = (KeybindSetting)((Object)numberSetting);
+        if (n == 0 && this.v(d, d2) && this.i instanceof KeybindSetting keybindSetting) {
             this.O = false;
             if ((Integer)keybindSetting.getValue() != -1) {
                 keybindSetting.setValue(-1);
@@ -771,11 +767,11 @@ extends Component {
             }
             return true;
         }
-        if (this.O && (n == 0 || n == 1) && (numberSetting = this.i) instanceof KeybindSetting && ((KeybindSetting)(setting = (KeybindSetting)((Object)numberSetting))).acceptsPrimaryButtons()) {
+        if (this.O && (n == 0 || n == 1) && this.i instanceof KeybindSetting keybindSetting && keybindSetting.acceptsPrimaryButtons()) {
             if (System.nanoTime() - this.p < 300000000L) {
                 return true;
             }
-            ((KeybindSetting)setting).setValue(InputBinding.mouse(n));
+            keybindSetting.setValue(InputBinding.mouse(n));
             this.O = false;
             GuiSounds.play(GuiSounds.Cue.CLICK);
             return true;
@@ -800,9 +796,8 @@ extends Component {
             if (this.v != null) {
                 this.v.blur();
             }
-            if ((numberSetting = this.i) instanceof ModeSetting) {
-                setting = (ModeSetting)((Object)numberSetting);
-                this.d((ModeSetting)setting, (String)setting.getDefaultValue());
+            if (this.i instanceof ModeSetting modeSetting) {
+                this.d(modeSetting, modeSetting.getDefaultValue());
             } else {
                 this.i.reset();
             }
@@ -1101,9 +1096,9 @@ extends Component {
         if (setting2 instanceof ModeSetting) {
             setting = (ModeSetting)setting2;
             if (this.o && (n == 264 || n == 265)) {
-                setting2 = ((ModeSetting)setting).getVisibleModes();
-                int n2 = Math.clamp((long)(setting2.indexOf(setting.getValue()) + (n == 264 ? 1 : -1)), 0, setting2.size() - 1);
-                this.d((ModeSetting)setting, (String)setting2.get(n2));
+                List<String> modes = ((ModeSetting)setting).getVisibleModes();
+                int n2 = Math.clamp((long)(modes.indexOf(setting.getValue()) + (n == 264 ? 1 : -1)), 0, modes.size() - 1);
+                this.d((ModeSetting)setting, modes.get(n2));
                 this.Y = Math.max(0, n2 - 2);
                 this.popupBounds(this.R, this.J);
                 return true;

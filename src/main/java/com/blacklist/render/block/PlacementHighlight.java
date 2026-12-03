@@ -57,7 +57,7 @@ public final class PlacementHighlight
 implements PlacementPreview {
     private static final BlockOverlayGeometry U = BlockOverlayGeometry.build(VoxelShapes.fullCube());
     private static final GradientChamsPass S = new GradientChamsPass("PlacementHighlight");
-    private static final Map<Look, List<Box>> p = new LinkedHashMap<Look, List<Box>>();
+    private static final Map<Look, List<SurfaceBox>> p = new LinkedHashMap<Look, List<SurfaceBox>>();
     private static final GradientChamsSettings.Phase M = new GradientChamsSettings.Phase();
     private static final GradientChamsSettings.Phase k = new GradientChamsSettings.Phase();
     private static final double E = 0.53;
@@ -73,7 +73,7 @@ implements PlacementPreview {
     private final ModeSetting z = new ModeSetting("Highlight Color Mode", "Follow your theme or choose a custom color", "Theme", "Theme", "Custom");
     private final ColorSetting l = new ColorSetting("Highlight Color", "Custom placement highlight color", Theme.accent);
     private final NumberSetting o = PlacementHighlight.X("Highlight Opacity", "Box visibility; Galaxy boxes stay see-through", 0.85, 0.1, 1.0, 0.05);
-    private final NumberSetting W = new NumberSetting(this, "Highlight Thickness", "Outline width in blocks", 0.015, 0.005, 0.04, 0.005){
+    private final NumberSetting W = new NumberSetting("Highlight Thickness", "Outline width in blocks", 0.015, 0.005, 0.04, 0.005){
 
         @Override
         public String getValueAsString() {
@@ -98,7 +98,7 @@ implements PlacementPreview {
     private int t;
     private int a = -1;
     private Vec3d y;
-    private static final Comparator<Box> C = Comparator.comparingDouble(box -> {
+    private static final Comparator<SurfaceBox> C = Comparator.comparingDouble(box -> {
         Box box2 = box.bounds();
         double d = (box2.minX + box2.maxX) * 0.5;
         double d2 = (box2.minY + box2.maxY) * 0.5;
@@ -264,7 +264,7 @@ implements PlacementPreview {
         float f2 = galaxy != null ? M.advance(d2, d) : 0.0f;
         float f3 = f = galaxy != null ? k.advance(d2, d / 4.0) : 0.0f;
         if (!list2.isEmpty()) {
-            worldRenderState.setData(this.K, (Object)new Frame(list2, n, (Double)this.o.getValue(), (Double)this.W.getValue(), (Boolean)this.X.getValue() != false ? (Double)this.c.getValue() : 0.0, (Double)this.V.getValue(), galaxy, vec3d, minecraftClient.player.getBoundingBox(), f2, f));
+            worldRenderState.setData(this.K, new Frame(list2, n, (Double)this.o.getValue(), (Double)this.W.getValue(), (Boolean)this.X.getValue() != false ? (Double)this.c.getValue() : 0.0, (Double)this.V.getValue(), galaxy, vec3d, minecraftClient.player.getBoundingBox(), f2, f));
         }
     }
 
@@ -318,7 +318,7 @@ implements PlacementPreview {
             Box box2 = new Box(sample.pos());
             Box box3 = box2.expand(0.002);
             if (box3.expand(0.15).contains(frame.camera) || box2.intersects(frame.self)) continue;
-            p.computeIfAbsent(look2, look -> new ArrayList()).add(new Box(box3.offset(-frame.camera.x, -frame.camera.y, -frame.camera.z), sample.alpha()));
+            p.computeIfAbsent(look2, look -> new ArrayList()).add(new SurfaceBox(box3.offset(-frame.camera.x, -frame.camera.y, -frame.camera.z), sample.alpha()));
         }
     }
 
@@ -332,14 +332,14 @@ implements PlacementPreview {
         }
         long l = RenderProfiler.begin();
         try {
-            for (Map.Entry<Look, List<Box>> entry : p.entrySet()) {
+            for (Map.Entry<Look, List<SurfaceBox>> entry : p.entrySet()) {
                 Look look = entry.getKey();
-                List<Box> list = entry.getValue();
+                List<SurfaceBox> list = entry.getValue();
                 list.sort(C);
                 S.surfaces((renderBatch, material) -> {
                     ModelVisualRenderer.surfaceParameters(look.space(), look.patternScale(), look.sky());
                     int n = 0;
-                    for (Box box : list) {
+                    for (SurfaceBox box : list) {
                         n += ModelVisualRenderer.surfaceBox(renderBatch, matrixStack.peek(), material, box.bounds(), ColorUtil.fade(look.primary(), box.alpha()));
                     }
                     RenderProfiler.add("PlacementHighlight galaxy faces", n);
@@ -405,7 +405,7 @@ implements PlacementPreview {
     private record Look(GradientChamsSettings.Frame style, int primary, int space, double patternScale, float sky) {
     }
 
-    private record Box(Box bounds, double alpha) {
+    private record SurfaceBox(Box bounds, double alpha) {
     }
 }
 
