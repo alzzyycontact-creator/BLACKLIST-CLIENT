@@ -393,7 +393,7 @@ implements LungeCycle {
             ItemStack itemStack2;
             n2 = this.n(n3);
             if (n2 <= 0 || !(itemStack2 = clientPlayerEntity.getInventory().getStack(n3)).isItemEnabled(this.r.getEnabledFeatures())) continue;
-            arrayList.add(new s5.d(n3, com.blacklist.loader.features.combat.x.J(clientPlayerEntity, itemStack2), itemStack2.getOrDefault(DataComponentTypes.field_63635, Float.valueOf(0.0f)).floatValue(), n2, itemStack2.isDamageable() ? itemStack2.getMaxDamage() - itemStack2.getDamage() : Integer.MAX_VALUE, itemStack2.willBreakNextUse(), ItemStack.areItemsEqual(itemStack2, itemStack)));
+            arrayList.add(new s5.d(n3, com.blacklist.loader.features.combat.x.J(clientPlayerEntity, itemStack2), itemStack2.getOrDefault(DataComponentTypes.MINIMUM_ATTACK_CHARGE, Float.valueOf(0.0f)).floatValue(), n2, itemStack2.isDamageable() ? itemStack2.getMaxDamage() - itemStack2.getDamage() : Integer.MAX_VALUE, itemStack2.willBreakNextUse(), ItemStack.areItemsEqual(itemStack2, itemStack)));
         }
         n3 = this.I == com.blacklist.loader.features.combat.x.w.N ? 1 : 0;
         n2 = ((CombatLivingEntityAccessor)clientPlayerEntity).blacklistAttackStrengthTicker() - (n3 != 0 ? this.b : 0);
@@ -413,35 +413,35 @@ implements LungeCycle {
     }
 
     private static float J(ClientPlayerEntity clientPlayerEntity, ItemStack itemStack) {
-        EntityAttributeInstance entityAttributeInstance = clientPlayerEntity.getAttributeInstance(EntityAttributes.field_23723);
+        EntityAttributeInstance entityAttributeInstance = clientPlayerEntity.getAttributeInstance(EntityAttributes.ATTACK_SPEED);
         if (entityAttributeInstance == null) {
             return clientPlayerEntity.getAttackCooldownProgressPerTick();
         }
         ArrayList<EntityAttributeModifier> arrayList = new ArrayList<EntityAttributeModifier>();
         for (EntityAttributeModifier entityAttributeModifier : entityAttributeInstance.getModifiers()) {
-            if (entityAttributeModifier.comp_2447().equals(Item.BASE_ATTACK_SPEED_MODIFIER_ID)) continue;
+            if (entityAttributeModifier.id().equals(Item.BASE_ATTACK_SPEED_MODIFIER_ID)) continue;
             arrayList.add(entityAttributeModifier);
         }
-        itemStack.applyAttributeModifiers(EquipmentSlot.field_6173, (registryEntry, value) -> {
-            if (registryEntry.equals(EntityAttributes.field_23723)) {
+        itemStack.applyAttributeModifiers(EquipmentSlot.MAINHAND, (registryEntry, value) -> {
+            if (registryEntry.equals(EntityAttributes.ATTACK_SPEED)) {
                 arrayList.add((EntityAttributeModifier)value);
             }
         });
         double d2 = entityAttributeInstance.getBaseValue();
         for (EntityAttributeModifier entityAttributeModifier2 : arrayList) {
-            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier.Operation.field_6328) continue;
+            if (entityAttributeModifier2.operation() != EntityAttributeModifier.Operation.ADD_VALUE) continue;
             d2 += entityAttributeModifier2.value();
         }
         double d3 = d2;
         for (EntityAttributeModifier entityAttributeModifier2 : arrayList) {
-            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier.Operation.field_6330) continue;
+            if (entityAttributeModifier2.operation() != EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE) continue;
             d3 += d2 * entityAttributeModifier2.value();
         }
         for (EntityAttributeModifier entityAttributeModifier2 : arrayList) {
-            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier.Operation.field_6331) continue;
+            if (entityAttributeModifier2.operation() != EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL) continue;
             d3 *= 1.0 + entityAttributeModifier2.value();
         }
-        return (float)(1.0 / entityAttributeInstance.getAttribute().comp_349().clamp(d3) * 20.0);
+        return (float)(1.0 / entityAttributeInstance.getAttribute().value().clamp(d3) * 20.0);
     }
 
     private void V() {
@@ -637,7 +637,7 @@ implements LungeCycle {
     private s5.d N(int n2) {
         ClientPlayerEntity clientPlayerEntity = this.Z.player;
         ItemStack itemStack = clientPlayerEntity.getInventory().getStack(n2);
-        return new s5.d(n2, com.blacklist.loader.features.combat.x.J(clientPlayerEntity, itemStack), itemStack.getOrDefault(DataComponentTypes.field_63635, Float.valueOf(0.0f)).floatValue(), this.n(n2), 0, false, false);
+        return new s5.d(n2, com.blacklist.loader.features.combat.x.J(clientPlayerEntity, itemStack), itemStack.getOrDefault(DataComponentTypes.MINIMUM_ATTACK_CHARGE, Float.valueOf(0.0f)).floatValue(), this.n(n2), 0, false, false);
     }
 
     private void E() {
@@ -683,8 +683,8 @@ implements LungeCycle {
         ItemStack itemStack = clientPlayerEntity.getInventory().getStack(this.o);
         boolean bl3 = bl2 = bl && (this.I == com.blacklist.loader.features.combat.x.w.H || this.I == com.blacklist.loader.features.combat.x.w.N);
         if (itemStack.isItemEnabled(this.r.getEnabledFeatures())) {
-            this.Z.interactionManager.attackWithPiercingWeapon(itemStack.get(DataComponentTypes.field_63631));
-            clientPlayerEntity.swingHand(Hand.field_5808);
+            this.Z.interactionManager.attackWithPiercingWeapon(itemStack.get(DataComponentTypes.PIERCING_WEAPON));
+            clientPlayerEntity.swingHand(Hand.MAIN_HAND);
             this.S = "Lunged";
             this.W = 12;
             this.B = 0.0;
@@ -754,10 +754,10 @@ implements LungeCycle {
             return 0;
         }
         ItemStack itemStack = this.Z.player.getInventory().getStack(n2);
-        if (!itemStack.contains(DataComponentTypes.field_63631)) {
+        if (!itemStack.contains(DataComponentTypes.PIERCING_WEAPON)) {
             return 0;
         }
-        Optional optional = this.Z.world.getRegistryManager().get(RegistryKeys.field_41265).getOptional(Enchantments.field_63420);
+        Optional optional = this.Z.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOptional(Enchantments.LUNGE);
         return optional.map(reference -> EnchantmentHelper.getLevel(reference, itemStack)).orElse(0);
     }
 

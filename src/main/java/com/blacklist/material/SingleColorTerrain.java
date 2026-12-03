@@ -135,7 +135,7 @@ public final class SingleColorTerrain {
 
     private static RenderPipeline U(RenderPipeline renderPipeline2) {
         return X.computeIfAbsent(renderPipeline2, renderPipeline -> {
-            RenderPipeline renderPipeline2 = ShaderManager.copy(renderPipeline).withLocation(SingleColorTerrain.v("pipeline/performance/single_color/" + renderPipeline.getLocation().getPath())).withVertexShader(j).withFragmentShader(j).withUniform(C, UniformType.field_60031).build();
+            RenderPipeline renderPipeline2 = ShaderManager.copy(renderPipeline).withLocation(SingleColorTerrain.v("pipeline/performance/single_color/" + renderPipeline.getLocation().getPath())).withVertexShader(j).withFragmentShader(j).withUniform(C, UniformType.UNIFORM_BUFFER).build();
             ShaderManager.check(renderPipeline2);
             return renderPipeline2;
         });

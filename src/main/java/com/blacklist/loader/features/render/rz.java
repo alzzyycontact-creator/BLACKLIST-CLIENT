@@ -23,7 +23,7 @@ final class rz {
 
     static Vec3d a(ClientPlayerEntity clientPlayerEntity, Vec3d vec3d) {
         World world = clientPlayerEntity.getEntityWorld();
-        EntityDimensions entityDimensions = clientPlayerEntity.getDimensions(EntityPose.field_18076);
+        EntityDimensions entityDimensions = clientPlayerEntity.getDimensions(EntityPose.STANDING);
         for (double d2 : v) {
             double d3;
             Box box = entityDimensions.getBoxAt(vec3d.x, clientPlayerEntity.getY() + d2, vec3d.z);

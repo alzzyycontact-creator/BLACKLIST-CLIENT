@@ -403,7 +403,7 @@ public final class wq {
     }
 
     private static final class v {
-        static final RenderPipeline g = RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "china_hat_horns")).withFragmentShader(Identifier.of("blacklist-client", "particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build();
+        static final RenderPipeline g = RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "china_hat_horns")).withFragmentShader(Identifier.of("blacklist-client", "particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build();
         static final RenderLayer[] r = new RenderLayer[a];
 
         private v() {

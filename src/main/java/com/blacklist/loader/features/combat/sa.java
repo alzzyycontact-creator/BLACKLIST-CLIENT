@@ -170,8 +170,8 @@ implements MouseAssist {
             return String.format(Locale.ROOT, "outside FOV (%.0f of %.0f degrees)", d6, d7);
         }
         Vec3d vec3d3 = q.P(vec3d2, vec3d, box, d2);
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d3, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
-        if (blockHitResult.getType() != HitResult.Type.field_1333 && blockHitResult.getPos().squaredDistanceTo(vec3d2) < vec3d3.squaredDistanceTo(vec3d2) - 0.001) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d3, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, minecraftClient.player));
+        if (blockHitResult.getType() != HitResult.Type.MISS && blockHitResult.getPos().squaredDistanceTo(vec3d2) < vec3d3.squaredDistanceTo(vec3d2) - 0.001) {
             return "behind a block";
         }
         return null;

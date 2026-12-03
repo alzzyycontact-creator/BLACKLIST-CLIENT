@@ -42,7 +42,7 @@ public abstract class LevelChunkMixin {
         }
         int n = worldChunk.getSectionIndex(blockPos.getY());
         if (n < 0 || n >= worldChunk.getSectionArray().length) {
-            return Blocks.field_10124.getDefaultState();
+            return Blocks.AIR.getDefaultState();
         }
         return worldChunk.getSection(n).getBlockState(blockPos.getX() & 0xF, blockPos.getY() & 0xF, blockPos.getZ() & 0xF);
     }

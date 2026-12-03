@@ -62,13 +62,13 @@ extends Module {
         if (((Boolean)this.F.getValue()).booleanValue() && item == Items.COBBLESTONE) {
             return true;
         }
-        if (((Boolean)this.H.getValue()).booleanValue() && (item == Items.GRAVEL || item == Items.field_8145)) {
+        if (((Boolean)this.H.getValue()).booleanValue() && (item == Items.GRAVEL || item == Items.FLINT)) {
             return true;
         }
-        if (((Boolean)this.M.getValue()).booleanValue() && (item == Items.field_8317 || item == Items.field_8309 || item == Items.MELON_SEEDS || item == Items.PUMPKIN_SEEDS)) {
+        if (((Boolean)this.M.getValue()).booleanValue() && (item == Items.WHEAT_SEEDS || item == Items.BEETROOT_SEEDS || item == Items.MELON_SEEDS || item == Items.PUMPKIN_SEEDS)) {
             return true;
         }
-        return (Boolean)this.v.getValue() != false && item == Items.field_8511;
+        return (Boolean)this.v.getValue() != false && item == Items.ROTTEN_FLESH;
     }
 }
 

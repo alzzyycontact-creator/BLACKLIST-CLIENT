@@ -715,13 +715,13 @@ implements CasinoRig {
         if (o.B(MinecraftClient.getInstance(), hand)) {
             return ActionResult.FAIL;
         }
-        if (hand == Hand.field_5808 && !mk.v()) {
+        if (hand == Hand.MAIN_HAND && !mk.v()) {
             return ActionResult.FAIL;
         }
         if (mt.j().k() || c.q().T(playerEntity.getStackInHand(hand))) {
             return ActionResult.FAIL;
         }
-        if (hand != Hand.field_5808) {
+        if (hand != Hand.MAIN_HAND) {
             return null;
         }
         me me2 = me.z();
@@ -758,7 +758,7 @@ implements CasinoRig {
             return null;
         }
         mj.z().N(blockHitResult.getBlockPos());
-        if (clientPlayerEntity.getEntityWorld().getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.field_10363)) {
+        if (clientPlayerEntity.getEntityWorld().getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.LEVER)) {
             mj.z().z(blockHitResult.getBlockPos());
         }
         if (c.q().T(clientPlayerEntity.getStackInHand(hand)) && clientPlayerEntity.getEntityWorld().getBlockState(blockHitResult.getBlockPos()).getBlock() instanceof AbstractCauldronBlock) {
@@ -770,7 +770,7 @@ implements CasinoRig {
         if (mt.j().k() && !mt.j().h(blockHitResult.getBlockPos()) || !mz.Us().u(blockHitResult.getBlockPos()) || !md.XL().N(blockHitResult.getBlockPos())) {
             return ActionResult.FAIL;
         }
-        if (hand != Hand.field_5808) {
+        if (hand != Hand.MAIN_HAND) {
             return null;
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
@@ -798,10 +798,10 @@ implements CasinoRig {
     public ActionResult interact(PlayerEntity playerEntity, Entity entity, Hand hand) {
         ItemFrameEntity itemFrameEntity;
         mk.preferHeld();
-        if (hand == Hand.field_5808 && !mk.v()) {
+        if (hand == Hand.MAIN_HAND && !mk.v()) {
             return ActionResult.FAIL;
         }
-        if (entity instanceof ItemFrameEntity && (itemFrameEntity = (ItemFrameEntity)entity).getHeldItemStack().isEmpty() && hand == Hand.field_5808 && !o.B(MinecraftClient.getInstance(), hand) && o.B(MinecraftClient.getInstance(), Hand.field_5810)) {
+        if (entity instanceof ItemFrameEntity && (itemFrameEntity = (ItemFrameEntity)entity).getHeldItemStack().isEmpty() && hand == Hand.MAIN_HAND && !o.B(MinecraftClient.getInstance(), hand) && o.B(MinecraftClient.getInstance(), Hand.OFF_HAND)) {
             return ActionResult.PASS;
         }
         if (entity instanceof ItemFrameEntity) {
@@ -819,7 +819,7 @@ implements CasinoRig {
     public void afterInteract(Entity entity, Hand hand, ActionResult actionResult) {
         if (entity instanceof ItemFrameEntity) {
             ItemFrameEntity itemFrameEntity = (ItemFrameEntity)entity;
-            if (hand == Hand.field_5808 && actionResult.isAccepted()) {
+            if (hand == Hand.MAIN_HAND && actionResult.isAccepted()) {
                 mt.j().S(itemFrameEntity);
             }
         }
@@ -827,7 +827,7 @@ implements CasinoRig {
 
     public boolean deniesEntityUse(Hand hand) {
         mk.preferHeld();
-        return hand == Hand.field_5808 && !mk.v();
+        return hand == Hand.MAIN_HAND && !mk.v();
     }
 
     public boolean attack(PlayerEntity playerEntity, Entity entity) {
@@ -906,16 +906,16 @@ implements CasinoRig {
 
     public void playerInventorySlot(SetPlayerInventoryS2CPacket setPlayerInventoryS2CPacket) {
         MapIdComponent mapIdComponent;
-        m2.S().q(setPlayerInventoryS2CPacket.comp_2891(), setPlayerInventoryS2CPacket.comp_2892());
-        mj.z().F(setPlayerInventoryS2CPacket.comp_2891(), setPlayerInventoryS2CPacket.comp_2892());
+        m2.S().q(setPlayerInventoryS2CPacket.slot(), setPlayerInventoryS2CPacket.contents());
+        mj.z().F(setPlayerInventoryS2CPacket.slot(), setPlayerInventoryS2CPacket.contents());
         boolean bl = !(mt.F() instanceof mz) && mt.F().K();
-        mt.F().i(setPlayerInventoryS2CPacket.comp_2891(), setPlayerInventoryS2CPacket.comp_2892());
+        mt.F().i(setPlayerInventoryS2CPacket.slot(), setPlayerInventoryS2CPacket.contents());
         mt mt2 = mt.j();
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        if (!bl && !(mt2 instanceof mz) && !mt2.e() && minecraftClient.player != null && (mapIdComponent = setPlayerInventoryS2CPacket.comp_2892().get(DataComponentTypes.field_49646)) != null && setPlayerInventoryS2CPacket.comp_2892().isOf(Items.field_8204)) {
+        if (!bl && !(mt2 instanceof mz) && !mt2.e() && minecraftClient.player != null && (mapIdComponent = setPlayerInventoryS2CPacket.contents().get(DataComponentTypes.MAP_ID)) != null && setPlayerInventoryS2CPacket.contents().isOf(Items.FILLED_MAP)) {
             for (Slot slot : minecraftClient.player.playerScreenHandler.slots) {
-                if (slot.inventory != minecraftClient.player.getInventory() || slot.getIndex() != setPlayerInventoryS2CPacket.comp_2891()) continue;
-                mt2.v(0, slot.id, mapIdComponent.comp_2315());
+                if (slot.inventory != minecraftClient.player.getInventory() || slot.getIndex() != setPlayerInventoryS2CPacket.slot()) continue;
+                mt2.v(0, slot.id, mapIdComponent.id());
                 break;
             }
         }
@@ -954,12 +954,12 @@ implements CasinoRig {
             return;
         }
         ItemStack itemStack = screenHandlerSlotUpdateS2CPacket.getStack();
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return;
         }
-        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
         if (mapIdComponent != null) {
-            mt2.v(n2, n3, mapIdComponent.comp_2315());
+            mt2.v(n2, n3, mapIdComponent.id());
         }
     }
 
@@ -981,8 +981,8 @@ implements CasinoRig {
         if (registryEntry == null) {
             return false;
         }
-        SoundEvent soundEvent = registryEntry.comp_349();
-        if (soundEvent != SoundEvents.field_14585 && soundEvent != SoundEvents.field_14770) {
+        SoundEvent soundEvent = registryEntry.value();
+        if (soundEvent != SoundEvents.ENTITY_ITEM_FRAME_BREAK && soundEvent != SoundEvents.ENTITY_ITEM_FRAME_REMOVE_ITEM) {
             return false;
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();

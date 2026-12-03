@@ -22,11 +22,11 @@ implements AppleChoice {
 
     public void eat(ClientPlayerEntity clientPlayerEntity, BooleanSupplier booleanSupplier, BooleanSupplier booleanSupplier2) {
         int n2;
-        int n3 = n2 = booleanSupplier2.getAsBoolean() ? i.N(clientPlayerEntity, Items.field_8367) : -1;
+        int n3 = n2 = booleanSupplier2.getAsBoolean() ? i.N(clientPlayerEntity, Items.ENCHANTED_GOLDEN_APPLE) : -1;
         if (n2 == -1 && booleanSupplier.getAsBoolean()) {
-            n2 = i.N(clientPlayerEntity, Items.field_8463);
+            n2 = i.N(clientPlayerEntity, Items.GOLDEN_APPLE);
         }
-        EatingControl.tick((EatingSession.Owner)EatingSession.Owner.GOLDEN_APPLE, (int)n2, itemStack -> booleanSupplier.getAsBoolean() && itemStack.isOf(Items.field_8463) || booleanSupplier2.getAsBoolean() && itemStack.isOf(Items.field_8367));
+        EatingControl.tick((EatingSession.Owner)EatingSession.Owner.GOLDEN_APPLE, (int)n2, itemStack -> booleanSupplier.getAsBoolean() && itemStack.isOf(Items.GOLDEN_APPLE) || booleanSupplier2.getAsBoolean() && itemStack.isOf(Items.ENCHANTED_GOLDEN_APPLE));
     }
 
     public void release() {

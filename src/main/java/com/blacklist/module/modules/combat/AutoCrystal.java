@@ -108,7 +108,7 @@ implements PlacementPreview.Source {
     private final NumberSetting Ak = this.L("Swap Back Delay Min", 50.0);
     private final NumberSetting Ae = this.L("Swap Back Delay Max", 100.0);
     private static final double[][] w = new double[][]{{0.5, 0.5}, {0.15, 0.15}, {0.15, 0.85}, {0.85, 0.15}, {0.85, 0.85}};
-    private static final Direction[] g = new Direction[]{Direction.field_11036, Direction.field_11043, Direction.field_11035, Direction.field_11039, Direction.field_11034, Direction.field_11033};
+    private static final Direction[] g = new Direction[]{Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.DOWN};
     public static final double FACE_PLACE_DAMAGE = 1.5;
     public static final double HIGHLIGHT_HOLD = 1.5;
     public static final double HIGHLIGHT_FADE = 0.75;
@@ -320,7 +320,7 @@ implements PlacementPreview.Source {
     }
 
     public static Box crystalBox(BlockPos blockPos) {
-        return EntityType.field_6110.getDimensions().getBoxAt(Vec3d.ofBottomCenter((Vec3i)blockPos.up()));
+        return EntityType.END_CRYSTAL.getDimensions().getBoxAt(Vec3d.ofBottomCenter((Vec3i)blockPos.up()));
     }
 
     public static List<Vec3d> aimPoints(BlockPos blockPos, Vec3d vec3d) {
@@ -336,9 +336,9 @@ implements PlacementPreview.Source {
                 double d2 = dArray[1];
                 arrayList.add(switch (direction.getAxis()) {
                     default -> throw new MatchException(null, null);
-                    case Direction.Axis.field_11052 -> new Vec3d((double)blockPos.getX() + d, (double)(blockPos.getY() + (n2 > 0 ? 1 : 0)), (double)blockPos.getZ() + d2);
-                    case Direction.Axis.field_11048 -> new Vec3d((double)(blockPos.getX() + (n3 > 0 ? 1 : 0)), (double)blockPos.getY() + d, (double)blockPos.getZ() + d2);
-                    case Direction.Axis.field_11051 -> new Vec3d((double)blockPos.getX() + d, (double)blockPos.getY() + d2, (double)(blockPos.getZ() + (n > 0 ? 1 : 0)));
+                    case Direction.Axis.Y -> new Vec3d((double)blockPos.getX() + d, (double)(blockPos.getY() + (n2 > 0 ? 1 : 0)), (double)blockPos.getZ() + d2);
+                    case Direction.Axis.X -> new Vec3d((double)(blockPos.getX() + (n3 > 0 ? 1 : 0)), (double)blockPos.getY() + d, (double)blockPos.getZ() + d2);
+                    case Direction.Axis.Z -> new Vec3d((double)blockPos.getX() + d, (double)blockPos.getY() + d2, (double)(blockPos.getZ() + (n > 0 ? 1 : 0)));
                 });
             }
         }
@@ -394,7 +394,7 @@ implements PlacementPreview.Source {
     }
 
     private boolean S() {
-        return AutoCrystal.mc.player.hasStatusEffect(StatusEffects.field_5911) && AutoCrystal.mc.player.getAttributeValue(EntityAttributes.field_23721) <= 0.0;
+        return AutoCrystal.mc.player.hasStatusEffect(StatusEffects.WEAKNESS) && AutoCrystal.mc.player.getAttributeValue(EntityAttributes.ATTACK_DAMAGE) <= 0.0;
     }
 
     public void prepareMovement() {

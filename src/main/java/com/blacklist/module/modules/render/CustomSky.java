@@ -230,13 +230,13 @@ extends Module {
     }
 
     public static boolean skyDimension(DimensionType.Skybox skybox) {
-        return skybox == DimensionType.Skybox.field_64386 || skybox == DimensionType.Skybox.field_64387;
+        return skybox == DimensionType.Skybox.OVERWORLD || skybox == DimensionType.Skybox.END;
     }
 
     public static boolean active() {
         CustomSkyPass customSkyPass;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        return K != null && K.isOperational() && (customSkyPass = K.y()) != null && customSkyPass.available(K.mode()) && minecraftClient.world != null && CustomSky.skyDimension(minecraftClient.world.getDimension().comp_5220()) && minecraftClient.gameRenderer.getCamera().getSubmersionType() == CameraSubmersionType.field_27888;
+        return K != null && K.isOperational() && (customSkyPass = K.y()) != null && customSkyPass.available(K.mode()) && minecraftClient.world != null && CustomSky.skyDimension(minecraftClient.world.getDimension().skybox()) && minecraftClient.gameRenderer.getCamera().getSubmersionType() == CameraSubmersionType.NONE;
     }
 
     public boolean render(Framebuffer framebuffer) {

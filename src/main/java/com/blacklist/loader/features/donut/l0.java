@@ -350,7 +350,7 @@ implements SellRun {
         for (int i2 = 0; i2 < n2; ++i2) {
             ItemStack itemStack = genericContainerScreenHandler.getSlot(i2).getStack();
             if (itemStack.isEmpty()) continue;
-            stringBuilder.append("\n  slot ").append(i2 + 1).append(i2 >= n2 - 9 ? " (bottom)" : "").append(": ").append(itemStack.getCount()).append("x ").append(l0.V(itemStack)).append(" '").append(itemStack.getName().getString()).append("' customName=").append(itemStack.contains(DataComponentTypes.field_49631)).append(" itemName=").append(itemStack.contains(DataComponentTypes.field_50239));
+            stringBuilder.append("\n  slot ").append(i2 + 1).append(i2 >= n2 - 9 ? " (bottom)" : "").append(": ").append(itemStack.getCount()).append("x ").append(l0.V(itemStack)).append(" '").append(itemStack.getName().getString()).append("' customName=").append(itemStack.contains(DataComponentTypes.CUSTOM_NAME)).append(" itemName=").append(itemStack.contains(DataComponentTypes.ITEM_NAME));
             for (String string : l0.j(itemStack)) {
                 stringBuilder.append("\n    | ").append(string);
             }
@@ -457,16 +457,16 @@ implements SellRun {
     }
 
     private static boolean G(ItemStack itemStack) {
-        return itemStack.contains(DataComponentTypes.field_49631) || itemStack.contains(DataComponentTypes.field_50239);
+        return itemStack.contains(DataComponentTypes.CUSTOM_NAME) || itemStack.contains(DataComponentTypes.ITEM_NAME);
     }
 
     private static List<String> j(ItemStack itemStack) {
-        LoreComponent loreComponent = itemStack.get(DataComponentTypes.field_49632);
+        LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
         if (loreComponent == null) {
             return List.of();
         }
         ArrayList<String> arrayList = new ArrayList<String>();
-        for (Text text : loreComponent.comp_2400()) {
+        for (Text text : loreComponent.lines()) {
             arrayList.add(text.getString());
         }
         return arrayList;

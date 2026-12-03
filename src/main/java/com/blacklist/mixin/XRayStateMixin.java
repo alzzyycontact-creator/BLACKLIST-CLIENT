@@ -41,7 +41,7 @@ public class XRayStateMixin {
     private void onGetRenderType(CallbackInfoReturnable<BlockRenderType> callbackInfoReturnable) {
         AbstractBlock.AbstractBlockState abstractBlockState;
         if (XRay.terrainSeeThrough() && !XRay.isVisibleBlock((abstractBlockState = (AbstractBlock.AbstractBlockState)this).getBlock())) {
-            callbackInfoReturnable.setReturnValue((Object)BlockRenderType.field_11455);
+            callbackInfoReturnable.setReturnValue((Object)BlockRenderType.INVISIBLE);
         }
     }
 }

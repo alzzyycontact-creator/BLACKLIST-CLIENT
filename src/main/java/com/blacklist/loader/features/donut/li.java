@@ -31,8 +31,8 @@ final class li {
     }
 
     private static int G(ItemStack itemStack) {
-        MapIdComponent mapIdComponent = itemStack.isOf(Items.field_8204) ? itemStack.get(DataComponentTypes.field_49646) : null;
-        return mapIdComponent == null ? -1 : mapIdComponent.comp_2315();
+        MapIdComponent mapIdComponent = itemStack.isOf(Items.FILLED_MAP) ? itemStack.get(DataComponentTypes.MAP_ID) : null;
+        return mapIdComponent == null ? -1 : mapIdComponent.id();
     }
 }
 

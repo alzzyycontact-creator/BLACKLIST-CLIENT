@@ -38,11 +38,11 @@ extends Module {
     private final BooleanSetting U = new BooleanSetting("Netherite", "Equip netherite armor upgrades", true);
     private final BooleanSetting Q = new BooleanSetting("Gold", "Equip gold armor upgrades", true);
     private final BooleanSetting W = new BooleanSetting("Iron", "Equip iron armor upgrades", true);
-    private static final Set<Item> o = Set.of(Items.field_8805, Items.field_8058, Items.field_8348, Items.field_8285);
-    private static final Set<Item> x = Set.of(Items.field_22027, Items.field_22028, Items.field_22029, Items.field_22030);
-    private static final Set<Item> i = Set.of(Items.field_8862, Items.field_8678, Items.field_8416, Items.field_8753);
-    private static final Set<Item> s = Set.of(Items.field_8743, Items.field_8523, Items.field_8396, Items.field_8660);
-    private static final Set<Item> v = Set.of(Items.field_8283, Items.field_8873, Items.field_8218, Items.field_8313, Items.field_61343, Items.field_61344, Items.field_61345, Items.field_61346, Items.field_8090);
+    private static final Set<Item> o = Set.of(Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS);
+    private static final Set<Item> x = Set.of(Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS);
+    private static final Set<Item> i = Set.of(Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS);
+    private static final Set<Item> s = Set.of(Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS);
+    private static final Set<Item> v = Set.of(Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS, Items.CHAINMAIL_BOOTS, Items.COPPER_HELMET, Items.COPPER_CHESTPLATE, Items.COPPER_LEGGINGS, Items.COPPER_BOOTS, Items.TURTLE_HELMET);
     private static final boolean u = AutoArmor.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<ArmorSwap> Y;
     private static Supplier<ArmorSwap> A;
@@ -132,8 +132,8 @@ extends Module {
         if (!(o.contains(item) || x.contains(item) || i.contains(item) || s.contains(item) || v.contains(item))) {
             return false;
         }
-        EquippableComponent equippableComponent = (EquippableComponent)itemStack.get(DataComponentTypes.field_54196);
-        return equippableComponent != null && equippableComponent.comp_3174() == equipmentSlot;
+        EquippableComponent equippableComponent = (EquippableComponent)itemStack.get(DataComponentTypes.EQUIPPABLE);
+        return equippableComponent != null && equippableComponent.slot() == equipmentSlot;
     }
 
     private static int v(ItemStack itemStack, EquipmentSlot equipmentSlot) {
@@ -142,7 +142,7 @@ extends Module {
         }
         double[] dArray = new double[]{0.0};
         itemStack.applyAttributeModifiers(equipmentSlot, (registryEntry, value) -> {
-            if (registryEntry.matches(EntityAttributes.field_23724) && value.comp_2450() == EntityAttributeModifier.Operation.field_6328) {
+            if (registryEntry.matches(EntityAttributes.ARMOR) && value.operation() == EntityAttributeModifier.Operation.ADD_VALUE) {
                 dArray[0] = dArray[0] + value.value();
             }
         });

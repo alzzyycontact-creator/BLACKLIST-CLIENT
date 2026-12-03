@@ -210,7 +210,7 @@ public final class HandEditor {
     }
 
     private static String D(Hand hand2) {
-        return hand2 == Hand.field_5810 ? "Offhand" : "Main hand";
+        return hand2 == Hand.OFF_HAND ? "Offhand" : "Main hand";
     }
 }
 

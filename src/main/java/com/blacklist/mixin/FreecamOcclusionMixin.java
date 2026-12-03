@@ -83,12 +83,12 @@ public abstract class FreecamOcclusionMixin {
         ClientWorld clientWorld = MinecraftClient.getInstance().world;
         if (this.N && clientWorld != null) {
             longOpenHashSet2 = new LongOpenHashSet();
-            AtomicReferenceArray atomicReferenceArray = clientWorld.method_2935().chunks.chunks;
+            AtomicReferenceArray atomicReferenceArray = clientWorld.getChunkManager().chunks.chunks;
             for (int i = 0; i < atomicReferenceArray.length(); ++i) {
                 WorldChunk worldChunk = (WorldChunk)atomicReferenceArray.get(i);
                 if (worldChunk == null) continue;
                 ChunkPos chunkPos = worldChunk.getPos();
-                if (clientWorld.method_2935().method_2857(chunkPos.x, chunkPos.z, ChunkStatus.field_12803, false) != worldChunk) continue;
+                if (clientWorld.getChunkManager().getChunk(chunkPos.x, chunkPos.z, ChunkStatus.FULL, false) != worldChunk) continue;
                 longOpenHashSet2.add(chunkPos.toLong());
             }
         }

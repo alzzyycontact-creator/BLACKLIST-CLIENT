@@ -128,7 +128,7 @@ implements WorldVisualEffect {
             BlacklistLog.debug(this.effectName(), "World field initialized; style={}; max flights={}; max sprites={}; max terrain queries/tick={}", this.style.getValue(), 256, 1024, 4);
         }
         this.B = vec3d3;
-        if (this.dimension.is("Overworld") && minecraftClient.world.getDimension().comp_5220() != DimensionType.Skybox.field_64386) {
+        if (this.dimension.is("Overworld") && minecraftClient.world.getDimension().skybox() != DimensionType.Skybox.OVERWORLD) {
             this.U.clear();
             return;
         }
@@ -149,7 +149,7 @@ implements WorldVisualEffect {
         if (clientWorld == null || !clientWorld.isChunkLoaded(n >> 4, n2 >> 4)) {
             return Double.NaN;
         }
-        return clientWorld.getTopY(Heightmap.Type.field_13197, n, n2);
+        return clientWorld.getTopY(Heightmap.Type.MOTION_BLOCKING, n, n2);
     }
 
     @Override

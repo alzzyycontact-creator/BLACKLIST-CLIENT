@@ -598,7 +598,7 @@ extends Module {
         HitResult hitResult = OrderDropper.mc.player.raycast(24.0, mc.getRenderTickCounter().getTickProgress(false), false);
         if (!(hitResult instanceof BlockHitResult)) return null;
         BlockHitResult blockHitResult = (BlockHitResult)hitResult;
-        if (hitResult.getType() != HitResult.Type.field_1332) return null;
+        if (hitResult.getType() != HitResult.Type.BLOCK) return null;
         if (!this.D(blockHitResult.getBlockPos())) return null;
         BlockPos blockPos = blockHitResult.getBlockPos().toImmutable();
         return blockPos;
@@ -863,14 +863,14 @@ extends Module {
         for (BlockPos blockPos : this.Pk) {
             int n = this.Z(blockPos, bl);
             for (Direction direction : Direction.values()) {
-                if (hashSet.contains(blockPos.method_10093(direction))) continue;
+                if (hashSet.contains(blockPos.offset(direction))) continue;
                 Direction[] DirectionArray = Pl[direction.ordinal()];
                 Direction direction2 = DirectionArray[0];
                 Direction direction3 = DirectionArray[1];
-                double d = hashSet.contains(blockPos.method_10093(direction2.getOpposite())) ? 0.0 : -0.012;
-                double d2 = hashSet.contains(blockPos.method_10093(direction2)) ? 1.0 : 1.012;
-                double d3 = hashSet.contains(blockPos.method_10093(direction3.getOpposite())) ? 0.0 : -0.012;
-                double d4 = hashSet.contains(blockPos.method_10093(direction3)) ? 1.0 : 1.012;
+                double d = hashSet.contains(blockPos.offset(direction2.getOpposite())) ? 0.0 : -0.012;
+                double d2 = hashSet.contains(blockPos.offset(direction2)) ? 1.0 : 1.012;
+                double d3 = hashSet.contains(blockPos.offset(direction3.getOpposite())) ? 0.0 : -0.012;
+                double d4 = hashSet.contains(blockPos.offset(direction3)) ? 1.0 : 1.012;
                 double[] dArray = new double[23];
                 double[][] dArrayArray = new double[][]{{d, d3}, {d2, d3}, {d2, d4}, {d, d4}};
                 for (int i = 0; i < 4; ++i) {
@@ -882,8 +882,8 @@ extends Module {
                     dArray[i * 5] = d7;
                     dArray[i * 5 + 1] = d8;
                     dArray[i * 5 + 2] = d9;
-                    dArray[i * 5 + 3] = (double)Math.floorMod(direction2.getAxis() == Direction.Axis.field_11048 ? blockPos.getX() : (direction2.getAxis() == Direction.Axis.field_11052 ? blockPos.getY() : blockPos.getZ()), 256) + d5;
-                    dArray[i * 5 + 4] = (double)Math.floorMod(direction3.getAxis() == Direction.Axis.field_11048 ? blockPos.getX() : (direction3.getAxis() == Direction.Axis.field_11052 ? blockPos.getY() : blockPos.getZ()), 256) + d6;
+                    dArray[i * 5 + 3] = (double)Math.floorMod(direction2.getAxis() == Direction.Axis.X ? blockPos.getX() : (direction2.getAxis() == Direction.Axis.Y ? blockPos.getY() : blockPos.getZ()), 256) + d5;
+                    dArray[i * 5 + 4] = (double)Math.floorMod(direction3.getAxis() == Direction.Axis.X ? blockPos.getX() : (direction3.getAxis() == Direction.Axis.Y ? blockPos.getY() : blockPos.getZ()), 256) + d6;
                 }
                 dArray[20] = direction.getOffsetX();
                 dArray[21] = direction.getOffsetY();
@@ -929,12 +929,12 @@ extends Module {
     static {
         o = OrderDropper.class.getResource("/blacklist-visuals-streamed.marker") != null;
         Pl = new Direction[6][];
-        OrderDropper.Pl[Direction.field_11033.ordinal()] = new Direction[]{Direction.field_11034, Direction.field_11035};
-        OrderDropper.Pl[Direction.field_11036.ordinal()] = new Direction[]{Direction.field_11035, Direction.field_11034};
-        OrderDropper.Pl[Direction.field_11043.ordinal()] = new Direction[]{Direction.field_11036, Direction.field_11034};
-        OrderDropper.Pl[Direction.field_11035.ordinal()] = new Direction[]{Direction.field_11034, Direction.field_11036};
-        OrderDropper.Pl[Direction.field_11039.ordinal()] = new Direction[]{Direction.field_11035, Direction.field_11036};
-        OrderDropper.Pl[Direction.field_11034.ordinal()] = new Direction[]{Direction.field_11036, Direction.field_11035};
+        OrderDropper.Pl[Direction.DOWN.ordinal()] = new Direction[]{Direction.EAST, Direction.SOUTH};
+        OrderDropper.Pl[Direction.UP.ordinal()] = new Direction[]{Direction.SOUTH, Direction.EAST};
+        OrderDropper.Pl[Direction.NORTH.ordinal()] = new Direction[]{Direction.UP, Direction.EAST};
+        OrderDropper.Pl[Direction.SOUTH.ordinal()] = new Direction[]{Direction.EAST, Direction.UP};
+        OrderDropper.Pl[Direction.WEST.ordinal()] = new Direction[]{Direction.SOUTH, Direction.UP};
+        OrderDropper.Pl[Direction.EAST.ordinal()] = new Direction[]{Direction.UP, Direction.SOUTH};
     }
 
     private record Flash(long at, boolean added) {

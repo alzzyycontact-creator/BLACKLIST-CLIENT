@@ -44,14 +44,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value={EndCrystalEntityRenderer.class})
 public class CrystalRendererMixin {
-    @WrapOperation(method={"method_3908(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/util/math/MatrixStack;scale(FFF)V")})
+    @WrapOperation(method={"render(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/util/math/MatrixStack;scale(FFF)V")})
     private void v(MatrixStack matrixStack, float f, float f2, float f3, Operation<Void> operation) {
         CrystalChams crystalChams = CrystalChams.getInstance();
         float f4 = crystalChams == null ? 1.0f : crystalChams.scale();
         operation.call(new Object[]{matrixStack, Float.valueOf(f * f4), Float.valueOf(f2 * f4), Float.valueOf(f3 * f4)});
     }
 
-    @WrapOperation(method={"method_3908(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/RenderLayer;IIILnet/minecraft/client/render/command/ModelCommandRenderer$CrumblingOverlayCommand;)V")})
+    @WrapOperation(method={"render(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/RenderLayer;IIILnet/minecraft/client/render/command/ModelCommandRenderer$CrumblingOverlayCommand;)V")})
     private <S> void n(OrderedRenderCommandQueue orderedRenderCommandQueue, Model<S> model, S s, MatrixStack matrixStack, RenderLayer renderLayer, int n, int n2, int n3, ModelCommandRenderer.CrumblingOverlayCommand crumblingOverlayCommand, Operation<Void> operation) {
         int n4;
         RenderLayer renderLayer2;
@@ -83,7 +83,7 @@ public class CrystalRendererMixin {
         }
     }
 
-    @Inject(method={"method_62417(Lnet/minecraft/entity/decoration/EndCrystalEntity;Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;F)V"}, at={@At(value="TAIL")})
+    @Inject(method={"updateRenderState(Lnet/minecraft/entity/decoration/EndCrystalEntity;Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;F)V"}, at={@At(value="TAIL")})
     private void blacklistCrystalBase(EndCrystalEntity endCrystalEntity, EndCrystalEntityRenderState endCrystalEntityRenderState, float f, CallbackInfo callbackInfo) {
         Boolean bl;
         ((CrystalIdentity)endCrystalEntityRenderState).blacklistCrystalId(endCrystalEntity.getId());

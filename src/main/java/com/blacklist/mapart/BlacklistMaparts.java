@@ -303,8 +303,8 @@ extends Module {
     }
 
     private static String c(ItemStack itemStack) {
-        MapIdComponent mapIdComponent = itemStack == null || itemStack.isEmpty() ? null : (MapIdComponent)itemStack.get(DataComponentTypes.field_49646);
-        return mapIdComponent == null ? null : Integer.toString(mapIdComponent.comp_2315());
+        MapIdComponent mapIdComponent = itemStack == null || itemStack.isEmpty() ? null : (MapIdComponent)itemStack.get(DataComponentTypes.MAP_ID);
+        return mapIdComponent == null ? null : Integer.toString(mapIdComponent.id());
     }
 
     public boolean browsing() {

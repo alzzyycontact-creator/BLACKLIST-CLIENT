@@ -34,7 +34,7 @@ public class HitFxParticleMixin {
         if (hitFX == null) {
             return;
         }
-        if ((particleType == ParticleTypes.field_11251 || particleType == ParticleTypes.field_11237 || particleType == ParticleTypes.field_46911 || particleType == ParticleTypes.field_17430 || particleType == ParticleTypes.field_17431 || particleType == ParticleTypes.field_11205 || particleType == ParticleTypes.field_11208 || particleType == ParticleTypes.field_11209 || particleType == ParticleTypes.field_11227) && hitFX.suppressesVanillaSpawnParticles()) {
+        if ((particleType == ParticleTypes.SMOKE || particleType == ParticleTypes.LARGE_SMOKE || particleType == ParticleTypes.WHITE_SMOKE || particleType == ParticleTypes.CAMPFIRE_COSY_SMOKE || particleType == ParticleTypes.CAMPFIRE_SIGNAL_SMOKE || particleType == ParticleTypes.CRIT || particleType == ParticleTypes.ENCHANTED_HIT || particleType == ParticleTypes.DAMAGE_INDICATOR || particleType == ParticleTypes.SWEEP_ATTACK) && hitFX.suppressesVanillaSpawnParticles()) {
             callbackInfoReturnable.setReturnValue(null);
         }
     }

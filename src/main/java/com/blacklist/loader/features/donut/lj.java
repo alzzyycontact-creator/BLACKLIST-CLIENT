@@ -316,7 +316,7 @@ final class lj {
     }
 
     private boolean q(ItemStack itemStack, ItemStack itemStack2) {
-        return itemStack.isOf(itemStack2.getItem()) && (!this.p && !this.m && !this.z || Objects.equals(itemStack.get(DataComponentTypes.field_49631), itemStack2.get(DataComponentTypes.field_49631)));
+        return itemStack.isOf(itemStack2.getItem()) && (!this.p && !this.m && !this.z || Objects.equals(itemStack.get(DataComponentTypes.CUSTOM_NAME), itemStack2.get(DataComponentTypes.CUSTOM_NAME)));
     }
 
     private int P(ItemStack itemStack) {
@@ -420,7 +420,7 @@ final class lj {
                 continue;
             }
             BlockPos blockPos = this.R[n3 / 10];
-            if (blockPos == null || !(blockState = minecraftClient.world.getBlockState(blockPos)).isOf(Blocks.field_10228) && !blockState.isOf(Blocks.field_10200)) continue;
+            if (blockPos == null || !(blockState = minecraftClient.world.getBlockState(blockPos)).isOf(Blocks.DROPPER) && !blockState.isOf(Blocks.DISPENSER)) continue;
             Direction direction = blockState.get(DispenserBlock.FACING);
             Vec3d vec3d = Vec3d.ofCenter(blockPos).add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
             if (!(itemEntity.squaredDistanceTo(vec3d) <= 2.25)) continue;
@@ -582,7 +582,7 @@ final class lj {
         BlockPos blockPos = this.R[0];
         object2 = minecraftClient.world.getBlockState(blockPos);
         object = Vec3d.ofCenter(blockPos);
-        if (((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.field_10228) || ((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.field_10200)) {
+        if (((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.DROPPER) || ((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.DISPENSER)) {
             Direction direction = ((State)object2).get(DispenserBlock.FACING);
             object = ((Vec3d)object).add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
         }
@@ -644,20 +644,20 @@ final class lj {
 
     private static EquipmentSlot a(int n2) {
         return switch (n2) {
-            case 1 -> EquipmentSlot.field_6169;
-            case 2 -> EquipmentSlot.field_6174;
-            case 3 -> EquipmentSlot.field_6172;
-            default -> EquipmentSlot.field_6166;
+            case 1 -> EquipmentSlot.HEAD;
+            case 2 -> EquipmentSlot.CHEST;
+            case 3 -> EquipmentSlot.LEGS;
+            default -> EquipmentSlot.FEET;
         };
     }
 
     private static int l(ItemStack itemStack) {
-        EquippableComponent equippableComponent = itemStack.get(DataComponentTypes.field_54196);
+        EquippableComponent equippableComponent = itemStack.get(DataComponentTypes.EQUIPPABLE);
         if (equippableComponent == null) {
             return -1;
         }
         for (int i2 = 1; i2 <= 4; ++i2) {
-            if (equippableComponent.comp_3174() != lj.a(i2)) continue;
+            if (equippableComponent.slot() != lj.a(i2)) continue;
             return i2;
         }
         return -1;

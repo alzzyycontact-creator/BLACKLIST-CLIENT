@@ -177,7 +177,7 @@ public final class t {
     }
 
     private static boolean d(PlayerEntity playerEntity) {
-        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
+        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             if (playerEntity.getEquippedStack(equipmentSlot).isEmpty()) continue;
             return false;
         }

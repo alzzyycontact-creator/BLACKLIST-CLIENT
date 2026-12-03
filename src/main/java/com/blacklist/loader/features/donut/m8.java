@@ -103,7 +103,7 @@ public final class m8 {
     private ItemStack i = null;
 
     private static boolean p(ItemFrameEntity itemFrameEntity) {
-        return itemFrameEntity.getHorizontalFacing() == Direction.field_11036;
+        return itemFrameEntity.getHorizontalFacing() == Direction.UP;
     }
 
     private static Vec3d G(World world, BlockPos blockPos) {
@@ -183,10 +183,10 @@ public final class m8 {
             return false;
         }
         ItemStack itemStack = playerEntity.getMainHandStack();
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return false;
         }
-        return itemStack.getComponents().get(DataComponentTypes.field_49646) != null;
+        return itemStack.getComponents().get(DataComponentTypes.MAP_ID) != null;
     }
 
     public void g() {
@@ -197,10 +197,10 @@ public final class m8 {
             CardEventLog.game((String)"Arrow Game", (String)"Hold a filled map in your hand to set the X map");
             return;
         }
-        MapIdComponent mapIdComponent = clientPlayerEntity.getMainHandStack().getComponents().get(DataComponentTypes.field_49646);
-        lt.J().setXMapId(mapIdComponent.comp_2315());
+        MapIdComponent mapIdComponent = clientPlayerEntity.getMainHandStack().getComponents().get(DataComponentTypes.MAP_ID);
+        lt.J().setXMapId(mapIdComponent.id());
         this.b = false;
-        CardEventLog.game((String)"Arrow Game", (String)("X map set to map #" + mapIdComponent.comp_2315() + " - frames holding this map are the LOSE target, any other item (elytra, block, ...) is the WIN target"));
+        CardEventLog.game((String)"Arrow Game", (String)("X map set to map #" + mapIdComponent.id() + " - frames holding this map are the LOSE target, any other item (elytra, block, ...) is the WIN target"));
     }
 
     public void clearXMap() {
@@ -214,10 +214,10 @@ public final class m8 {
     }
 
     private static boolean N(ItemFrameEntity itemFrameEntity) {
-        if (!m8.r(itemFrameEntity) || !itemFrameEntity.getHeldItemStack().isOf(Items.field_8204)) {
+        if (!m8.r(itemFrameEntity) || !itemFrameEntity.getHeldItemStack().isOf(Items.FILLED_MAP)) {
             return false;
         }
-        return itemFrameEntity.getHeldItemStack().getComponents().get(DataComponentTypes.field_49646) != null;
+        return itemFrameEntity.getHeldItemStack().getComponents().get(DataComponentTypes.MAP_ID) != null;
     }
 
     private static boolean S(ItemFrameEntity itemFrameEntity) {
@@ -228,7 +228,7 @@ public final class m8 {
         if (n2 < 0) {
             return false;
         }
-        return itemFrameEntity.getHeldItemStack().getComponents().get(DataComponentTypes.field_49646).comp_2315() == n2;
+        return itemFrameEntity.getHeldItemStack().getComponents().get(DataComponentTypes.MAP_ID).id() == n2;
     }
 
     private static boolean F(ItemFrameEntity itemFrameEntity) {
@@ -325,31 +325,31 @@ public final class m8 {
         NoteBlockInstrument noteBlockInstrument = blockState.get(NoteBlock.INSTRUMENT);
         int n2 = blockState.get(NoteBlock.NOTE);
         if (noteBlockInstrument.canBePitched()) {
-            minecraftClient.world.addParticleClient(ParticleTypes.field_11224, (double)blockPos.getX() + 0.5, (double)blockPos.getY() + 1.2, (double)blockPos.getZ() + 0.5, (double)n2 / 24.0, 0.0, 0.0);
+            minecraftClient.world.addParticleClient(ParticleTypes.NOTE, (double)blockPos.getX() + 0.5, (double)blockPos.getY() + 1.2, (double)blockPos.getZ() + 0.5, (double)n2 / 24.0, 0.0, 0.0);
             f2 = NoteBlock.getNotePitch(n2);
         } else {
             f2 = 1.0f;
         }
         if (!noteBlockInstrument.hasCustomSound()) {
             RegistryEntry<SoundEvent> registryEntry = noteBlockInstrument.getSound();
-            minecraftClient.world.playSound(minecraftClient.player, blockPos, registryEntry.comp_349(), SoundCategory.field_15247, 3.0f, f2);
+            minecraftClient.world.playSound(minecraftClient.player, blockPos, registryEntry.value(), SoundCategory.RECORDS, 3.0f, f2);
         }
     }
 
     private void W(MinecraftClient minecraftClient, BlockPos blockPos) {
         this.z(minecraftClient);
-        BlockPos blockPos2 = blockPos.method_10074();
+        BlockPos blockPos2 = blockPos.down();
         BlockState blockState = minecraftClient.world.getBlockState(blockPos2);
-        if (!(blockState.getBlock() instanceof ObserverBlock) || blockState.get(ObserverBlock.FACING) != Direction.field_11036) {
+        if (!(blockState.getBlock() instanceof ObserverBlock) || blockState.get(ObserverBlock.FACING) != Direction.UP) {
             return;
         }
         this.A = minecraftClient.world;
         this.F.put(blockPos2, blockState);
         ArrayDeque<BlockPos> arrayDeque = new ArrayDeque<BlockPos>();
-        BlockPos blockPos3 = blockPos2.method_10074();
+        BlockPos blockPos3 = blockPos2.down();
         arrayDeque.add(blockPos3);
         for (Direction DirectionArray : Direction.values()) {
-            arrayDeque.add(blockPos3.method_10093(DirectionArray));
+            arrayDeque.add(blockPos3.offset(DirectionArray));
         }
         while (!arrayDeque.isEmpty() && this.F.size() < 32) {
             BlockState blockState2;
@@ -359,7 +359,7 @@ public final class m8 {
             if (m8.W(blockPos4, blockPos2) > 256.0 || (blockState3 = m8.X(blockState2 = minecraftClient.world.getBlockState(blockPos4))) == null) continue;
             this.F.put(blockPos4, blockState2);
             for (Direction direction : Direction.values()) {
-                arrayDeque.add(blockPos4.method_10093(direction));
+                arrayDeque.add(blockPos4.offset(direction));
             }
         }
         for (Map.Entry entry : this.F.entrySet()) {
@@ -609,7 +609,7 @@ public final class m8 {
         ((d)object).Q = this.Z(itemFrameEntity3);
         ((d)object).e = ((d)object).Z;
         if (minecraftClient.world != null) {
-            ((d)object).P = EntityType.field_6122.create(minecraftClient.world, SpawnReason.field_16462);
+            ((d)object).P = EntityType.ARROW.create(minecraftClient.world, SpawnReason.COMMAND);
             if (((d)object).P != null) {
                 ((d)object).P.setId(this.w--);
                 ((d)object).P.setNoGravity(true);
@@ -618,7 +618,7 @@ public final class m8 {
                 this.G((d)object);
                 minecraftClient.world.addEntity(((d)object).P);
             }
-            minecraftClient.world.playSound(null, ((d)object).Z.x, ((d)object).Z.y, ((d)object).Z.z, SoundEvents.field_14600, SoundCategory.field_15254, 1.0f, 0.4f + this.c.nextFloat() * 1.2f);
+            minecraftClient.world.playSound(null, ((d)object).Z.x, ((d)object).Z.y, ((d)object).Z.z, SoundEvents.ENTITY_ARROW_SHOOT, SoundCategory.NEUTRAL, 1.0f, 0.4f + this.c.nextFloat() * 1.2f);
         }
         this.o.add((d)object);
         this.H(minecraftClient, blockPos);
@@ -729,7 +729,7 @@ public final class m8 {
         }
         Vec3d vec3d3 = vec3d2 = vec3d != null ? vec3d : itemFrameEntity.getBoundingBox().getCenter();
         if (minecraftClient.getSoundManager() != null) {
-            minecraftClient.getSoundManager().play(new PositionedSoundInstance(SoundEvents.field_15151.id(), SoundCategory.field_15254, 2.0f, 0.8f + this.c.nextFloat() * 0.4f, Random.create(), false, 0, SoundInstance.AttenuationType.field_5478, vec3d2.x, vec3d2.y, vec3d2.z, false));
+            minecraftClient.getSoundManager().play(new PositionedSoundInstance(SoundEvents.ENTITY_ARROW_HIT.id(), SoundCategory.NEUTRAL, 2.0f, 0.8f + this.c.nextFloat() * 0.4f, Random.create(), false, 0, SoundInstance.AttenuationType.NONE, vec3d2.x, vec3d2.y, vec3d2.z, false));
         }
     }
 
@@ -755,7 +755,7 @@ public final class m8 {
             minecraftClient.world.setBlockState(blockPos, (BlockState)blockState.with(Properties.POWERED, bl));
         }
         if (minecraftClient.player != null) {
-            minecraftClient.player.playSound(SoundEvents.field_14962, 0.3f, bl ? 0.6f : 0.5f);
+            minecraftClient.player.playSound(SoundEvents.BLOCK_LEVER_CLICK, 0.3f, bl ? 0.6f : 0.5f);
         }
     }
 
@@ -1011,7 +1011,7 @@ public final class m8 {
     }
 
     private static boolean c(ItemStack itemStack) {
-        return itemStack.isOf(Items.field_8107) || itemStack.isOf(Items.field_8236) || itemStack.isOf(Items.field_8087);
+        return itemStack.isOf(Items.ARROW) || itemStack.isOf(Items.SPECTRAL_ARROW) || itemStack.isOf(Items.TIPPED_ARROW);
     }
 
     private static double W(BlockPos blockPos, BlockPos blockPos2) {

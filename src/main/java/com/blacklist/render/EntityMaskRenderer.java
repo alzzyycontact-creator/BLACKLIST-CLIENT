@@ -12,7 +12,7 @@
  *  com.mojang.blaze3d.systems.RenderSystem
  *  com.mojang.blaze3d.textures.FilterMode
  *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.render.entity.state.EntityRenderState
  *  net.minecraft.client.gl.UniformType
  *  net.minecraft.client.gl.GpuSampler
@@ -60,7 +60,7 @@ import org.lwjgl.system.MemoryStack;
 
 public final class EntityMaskRenderer {
     private static final FramebufferManager c = new FramebufferManager();
-    private static final RenderPipeline D = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(EntityMaskRenderer.f("entity_halo")).withVertexShader(EntityMaskRenderer.f("post/fullscreen")).withFragmentShader(EntityMaskRenderer.f("post/entity_halo")).withSampler("Source").withSampler("Mask").withUniform("Halo", UniformType.field_60031).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withBlend(BlendFunction.TRANSLUCENT).withCull(false).build();
+    private static final RenderPipeline D = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(EntityMaskRenderer.f("entity_halo")).withVertexShader(EntityMaskRenderer.f("post/fullscreen")).withFragmentShader(EntityMaskRenderer.f("post/entity_halo")).withSampler("Source").withSampler("Mask").withUniform("Halo", UniformType.UNIFORM_BUFFER).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withBlend(BlendFunction.TRANSLUCENT).withCull(false).build();
     private static RenderBatch U;
     private static FrameBuffers r;
     private static int f;

@@ -196,11 +196,11 @@ public final class MenuScene {
             this.bounds = screenRect2;
         }
 
-        public RenderPipeline comp_4055() {
+        public RenderPipeline pipeline() {
             return RenderPipelines.GUI;
         }
 
-        public TextureSetup comp_4056() {
+        public TextureSetup textureSetup() {
             return TextureSetup.empty();
         }
 
@@ -273,11 +273,11 @@ public final class MenuScene {
             return this.feather;
         }
 
-        public ScreenRect comp_4069() {
+        public ScreenRect scissorArea() {
             return this.scissorArea;
         }
 
-        public ScreenRect comp_4274() {
+        public ScreenRect bounds() {
             return this.bounds;
         }
     }

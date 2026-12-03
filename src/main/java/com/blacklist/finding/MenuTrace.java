@@ -90,12 +90,12 @@ public final class MenuTrace {
                 BlacklistLog.info("MenuTrace", "Dialog '{}' with no dialog data", screen2.getTitle().getString());
                 return;
             }
-            DialogCommonData dialogCommonData = dialog2.comp_4305();
-            StringBuilder stringBuilder = new StringBuilder("Dialog '").append(dialogCommonData.comp_4301().getString()).append("' type=").append(dialog2.getClass().getSimpleName()).append(" inputs=").append(dialogCommonData.comp_4394().size());
-            for (DialogBody dialogBody : dialogCommonData.comp_4304()) {
+            DialogCommonData dialogCommonData = dialog2.common();
+            StringBuilder stringBuilder = new StringBuilder("Dialog '").append(dialogCommonData.title().getString()).append("' type=").append(dialog2.getClass().getSimpleName()).append(" inputs=").append(dialogCommonData.inputs().size());
+            for (DialogBody dialogBody : dialogCommonData.body()) {
                 stringBuilder.append("\n  body ").append(dialogBody);
             }
-            for (DialogBody dialogBody : dialogCommonData.comp_4394()) {
+            for (DialogBody dialogBody : dialogCommonData.inputs()) {
                 stringBuilder.append("\n  input ").append(dialogBody);
             }
             stringBuilder.append("\n  raw ").append(dialog2);
@@ -109,15 +109,15 @@ public final class MenuTrace {
         ContainerComponent containerComponent;
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append(Registries.ITEM.getId((Object)itemStack.getItem())).append(" x").append(itemStack.getCount()).append(" '").append(itemStack.getName().getString()).append('\'');
-        LoreComponent loreComponent = (LoreComponent)itemStack.get(DataComponentTypes.field_49632);
+        LoreComponent loreComponent = (LoreComponent)itemStack.get(DataComponentTypes.LORE);
         if (loreComponent != null) {
-            containerComponent = loreComponent.comp_2400().iterator();
+            containerComponent = loreComponent.lines().iterator();
             while (containerComponent.hasNext()) {
                 Text text = (Text)containerComponent.next();
                 stringBuilder.append("\n      | ").append(text.getString());
             }
         }
-        if ((containerComponent = (ContainerComponent)itemStack.get(DataComponentTypes.field_49622)) != null) {
+        if ((containerComponent = (ContainerComponent)itemStack.get(DataComponentTypes.CONTAINER)) != null) {
             stringBuilder.append("\n      container items=").append(containerComponent.iterateNonEmpty().iterator().hasNext());
         }
         return stringBuilder.toString();

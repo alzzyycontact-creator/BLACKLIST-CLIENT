@@ -14,7 +14,7 @@
  *  com.mojang.blaze3d.textures.FilterMode
  *  com.mojang.blaze3d.textures.GpuTexture
  *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
  *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
  *  net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
@@ -295,7 +295,7 @@ public final class TerrainMaterials {
         }
         return u.computeIfAbsent(renderPipeline2, renderPipeline -> {
             boolean bl = renderPipeline == RenderPipelines.TRANSLUCENT;
-            RenderPipeline.Builder builder = ShaderManager.copy(renderPipeline).withLocation(TerrainMaterials.V("pipeline/blacklist_material/" + renderPipeline.getLocation().getPath())).withVertexShader(TerrainMaterials.V("blacklist_material/terrain")).withFragmentShader(TerrainMaterials.V("blacklist_material/terrain")).withUniform("BlacklistMaterial", UniformType.field_60031);
+            RenderPipeline.Builder builder = ShaderManager.copy(renderPipeline).withLocation(TerrainMaterials.V("pipeline/blacklist_material/" + renderPipeline.getLocation().getPath())).withVertexShader(TerrainMaterials.V("blacklist_material/terrain")).withFragmentShader(TerrainMaterials.V("blacklist_material/terrain")).withUniform("BlacklistMaterial", UniformType.UNIFORM_BUFFER);
             if (bl) {
                 builder.withSampler("SceneColor").withSampler("SceneDepth");
             }
@@ -325,7 +325,7 @@ public final class TerrainMaterials {
             return;
         }
         renderPass.setUniform("BlacklistMaterial", c.slice());
-        if (renderPipeline.getShaderDefines().comp_3104().contains("BLACKLIST_WATER") && TerrainMaterials.s.I != null) {
+        if (renderPipeline.getShaderDefines().flags().contains("BLACKLIST_WATER") && TerrainMaterials.s.I != null) {
             Gpu.bindTexture(renderPass, "SceneColor", TerrainMaterials.s.I, RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
             Gpu.bindTexture(renderPass, "SceneDepth", TerrainMaterials.s.S, RenderSystem.getSamplerCache().get(FilterMode.NEAREST));
         }
@@ -367,7 +367,7 @@ public final class TerrainMaterials {
             TerrainMaterials.e(byteBuffer, bl3 ? ((Double)realisticWater.intensity.getValue()).floatValue() / 100.0f : 0.0f, bl3 ? ((Double)realisticWater.waves.getValue()).floatValue() / 100.0f : 0.0f, bl3 && (Boolean)realisticWater.reflections.getValue() != false ? 1.0f : 0.0f, bl3 ? 1.0f : 0.0f);
             TerrainMaterials.e(byteBuffer, bl3 && (Boolean)realisticWater.foam.getValue() != false ? 1.0f : 0.0f, bl3 && (Boolean)realisticWater.caustics.getValue() != false ? 1.0f : 0.0f, bl3 && (Boolean)realisticWater.underwater.getValue() != false ? 1.0f : 0.0f, 0.0f);
             TerrainMaterials.e(byteBuffer, f3, f4, bl4 && (Boolean)wetGround.raindrops.getValue() != false ? 1.0f + f2 : 0.0f, bl4 && wetGround.style.is("Flooded") ? 1.0f : 0.0f);
-            TerrainMaterials.e(byteBuffer, bl4 ? 1.0f : 0.0f, bl4 && (Boolean)wetGround.reflections.getValue() != false ? 1.0f : 0.0f, R ? 1.0f : 0.0f, RenderFrameContext.fogType() == CameraSubmersionType.field_27886 ? 1.0f : 0.0f);
+            TerrainMaterials.e(byteBuffer, bl4 ? 1.0f : 0.0f, bl4 && (Boolean)wetGround.reflections.getValue() != false ? 1.0f : 0.0f, R ? 1.0f : 0.0f, RenderFrameContext.fogType() == CameraSubmersionType.WATER ? 1.0f : 0.0f);
             TerrainMaterials.e(byteBuffer, f7, f8, 0.0f, f9);
             TerrainMaterials.e(byteBuffer, (float)(n >> 16 & 0xFF) / 255.0f, (float)(n >> 8 & 0xFF) / 255.0f, (float)(n & 0xFF) / 255.0f, f2);
             TerrainMaterials.e(byteBuffer, (float)(cameraRenderState.pos.x % 8192.0), (float)cameraRenderState.pos.y, (float)(cameraRenderState.pos.z % 8192.0), f);
@@ -422,7 +422,7 @@ public final class TerrainMaterials {
 
     private static void M() {
         RealisticWater realisticWater = RealisticWater.getInstance();
-        if (!(TerrainMaterials.isReady() && TerrainMaterials.w(realisticWater) && ((Boolean)realisticWater.underwater.getValue()).booleanValue() && RenderFrameContext.fogType() == CameraSubmersionType.field_27886)) {
+        if (!(TerrainMaterials.isReady() && TerrainMaterials.w(realisticWater) && ((Boolean)realisticWater.underwater.getValue()).booleanValue() && RenderFrameContext.fogType() == CameraSubmersionType.WATER)) {
             return;
         }
         try {
@@ -471,7 +471,7 @@ public final class TerrainMaterials {
     }
 
     private static RenderPipeline h(String string) {
-        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(TerrainMaterials.V("pipeline/blacklist_material/" + string)).withVertexShader(TerrainMaterials.V("post/fullscreen")).withFragmentShader(TerrainMaterials.V("blacklist_material/" + string)).withUniform("BlacklistMaterial", UniformType.field_60031).withSampler("SceneColor").withSampler("SceneDepth").withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(TerrainMaterials.V("pipeline/blacklist_material/" + string)).withVertexShader(TerrainMaterials.V("post/fullscreen")).withFragmentShader(TerrainMaterials.V("blacklist_material/" + string)).withUniform("BlacklistMaterial", UniformType.UNIFORM_BUFFER).withSampler("SceneColor").withSampler("SceneDepth").withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     }
 
     private static void e(ByteBuffer byteBuffer, float f, float f2, float f3, float f4) {

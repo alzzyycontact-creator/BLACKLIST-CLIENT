@@ -46,13 +46,13 @@ public final class MovementControl {
             return false;
         }
         return switch (key.getCategory()) {
-            case InputUtil.Type.field_1668 -> {
+            case InputUtil.Type.KEYSYM -> {
                 if (GLFW.glfwGetKey((long)minecraftClient.getWindow().getHandle(), (int)KeyCodes.toGlfw(key.getCode())) == 1) {
                     yield true;
                 }
                 yield false;
             }
-            case InputUtil.Type.field_1672 -> {
+            case InputUtil.Type.MOUSE -> {
                 if (GLFW.glfwGetMouseButton((long)minecraftClient.getWindow().getHandle(), (int)KeyCodes.buttonToGlfw(key.getCode())) == 1) {
                     yield true;
                 }

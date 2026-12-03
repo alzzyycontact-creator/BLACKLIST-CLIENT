@@ -139,7 +139,7 @@ public final class o {
     }
 
     public static boolean B(MinecraftClient minecraftClient, Hand hand) {
-        return minecraftClient.player != null && f.containsKey(hand == Hand.field_5810 ? 40 : minecraftClient.player.getInventory().getSelectedSlot());
+        return minecraftClient.player != null && f.containsKey(hand == Hand.OFF_HAND ? 40 : minecraftClient.player.getInventory().getSelectedSlot());
     }
 
     public static void tick(MinecraftClient minecraftClient) {
@@ -204,7 +204,7 @@ public final class o {
         if (!com.blacklist.loader.features.donut.o.B(minecraftClient, hand)) {
             return X.containsKey(itemFrameEntity.getUuid());
         }
-        int n2 = hand == Hand.field_5810 ? 40 : minecraftClient.player.getInventory().getSelectedSlot();
+        int n2 = hand == Hand.OFF_HAND ? 40 : minecraftClient.player.getInventory().getSelectedSlot();
         ItemStack itemStack = f.get(n2);
         X.put(itemFrameEntity.getUuid(), itemStack.copyWithCount(1));
         if (itemStack.getCount() == 1) {
@@ -215,7 +215,7 @@ public final class o {
         } else {
             itemStack.decrement(1);
         }
-        itemFrameEntity.playSound(SoundEvents.field_14667, 1.0f, 1.0f);
+        itemFrameEntity.playSound(SoundEvents.ENTITY_ITEM_FRAME_ADD_ITEM, 1.0f, 1.0f);
         return true;
     }
 
@@ -252,7 +252,7 @@ public final class o {
     }
 
     public static boolean O(MinecraftClient minecraftClient, boolean bl) {
-        if (!com.blacklist.loader.features.donut.o.B(minecraftClient, Hand.field_5808)) {
+        if (!com.blacklist.loader.features.donut.o.B(minecraftClient, Hand.MAIN_HAND)) {
             return false;
         }
         int n2 = minecraftClient.player.getInventory().getSelectedSlot();

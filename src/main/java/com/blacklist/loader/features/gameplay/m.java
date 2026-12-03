@@ -160,11 +160,11 @@ implements BucketLanding {
         if (playerAbilities.flying || playerAbilities.invulnerable || this.eV.isGliding() || this.eV.hasVehicle() || !com.blacklist.loader.features.gameplay.m.p(this.eV.isOnGround(), this.eV.isTouchingWater(), this.eV.fallDistance, this.eV.getVelocity().y, (Double)this.P.getValue())) {
             return;
         }
-        if (PlacementControl.slot((Item)Items.field_8705, (boolean)true) == -1) {
+        if (PlacementControl.slot((Item)Items.WATER_BUCKET, (boolean)true) == -1) {
             this.W = "No water bucket in hotbar or hands";
             return;
         }
-        if (this.R.method_75728().getAttributeValue(EnvironmentAttributes.field_63755, this.eV.getBlockPos()).booleanValue()) {
+        if (this.R.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.WATER_EVAPORATES_GAMEPLAY, this.eV.getBlockPos()).booleanValue()) {
             this.W = "Water evaporates here";
             return;
         }
@@ -172,7 +172,7 @@ implements BucketLanding {
         this.a = 0;
         this.E = com.blacklist.loader.features.gameplay.m.e.j;
         this.W = "Falling";
-        this.X(Items.field_8705);
+        this.X(Items.WATER_BUCKET);
         BlacklistLog.debug((String)"AutoMLG", (String)"Armed after {} blocks at {} blocks per tick", (Object[])new Object[]{String.format(Locale.ROOT, "%.1f", this.eV.fallDistance), String.format(Locale.ROOT, "%.2f", this.eV.getVelocity().y)});
         this.l();
     }
@@ -202,7 +202,7 @@ implements BucketLanding {
         if (!com.blacklist.loader.features.gameplay.m.k(this.eV.isOnGround(), this.eV.isTouchingWater(), this.a)) {
             return;
         }
-        InteractionController.requestUse((Module)this.Z, this::B, () -> this.E == com.blacklist.loader.features.gameplay.m.e.N && this.s(Items.field_8550));
+        InteractionController.requestUse((Module)this.Z, this::B, () -> this.E == com.blacklist.loader.features.gameplay.m.e.N && this.s(Items.BUCKET));
     }
 
     private void s() {
@@ -223,12 +223,12 @@ implements BucketLanding {
     private Vec3d c(float f2, float f3) {
         Vec3d vec3d;
         Vec3d vec3d2 = this.eV.getEyePos();
-        BlockHitResult blockHitResult = this.R.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(Vec3d.fromPolar(f3, f2).multiply(this.eV.getBlockInteractionRange())), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.eV));
-        return blockHitResult.getType() == HitResult.Type.field_1332 ? blockHitResult.getPos() : null;
+        BlockHitResult blockHitResult = this.R.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(Vec3d.fromPolar(f3, f2).multiply(this.eV.getBlockInteractionRange())), RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.eV));
+        return blockHitResult.getType() == HitResult.Type.BLOCK ? blockHitResult.getPos() : null;
     }
 
     private boolean G() {
-        return this.E == com.blacklist.loader.features.gameplay.m.e.j && !this.eV.isOnGround() && !this.eV.isTouchingWater() && Math.abs(this.eV.getPitch() - 89.5f) < 0.5f && !this.eV.isUsingItem() && this.s(Items.field_8705) && this.c(this.eV.getYaw(), this.eV.getPitch()) != null;
+        return this.E == com.blacklist.loader.features.gameplay.m.e.j && !this.eV.isOnGround() && !this.eV.isTouchingWater() && Math.abs(this.eV.getPitch() - 89.5f) < 0.5f && !this.eV.isUsingItem() && this.s(Items.WATER_BUCKET) && this.c(this.eV.getYaw(), this.eV.getPitch()) != null;
     }
 
     private boolean s(Item item) {
@@ -239,7 +239,7 @@ implements BucketLanding {
     private Hand X(Item item) {
         int n2 = PlacementControl.slot((Item)item, (boolean)true);
         if (n2 == -2) {
-            return Hand.field_5810;
+            return Hand.OFF_HAND;
         }
         if (n2 < 0) {
             return null;
@@ -247,7 +247,7 @@ implements BucketLanding {
         if (n2 != this.eV.getInventory().getSelectedSlot() && !this.w.take(this.eV, n2)) {
             return null;
         }
-        return Hand.field_5808;
+        return Hand.MAIN_HAND;
     }
 
     private boolean L(Item item) {
@@ -267,7 +267,7 @@ implements BucketLanding {
         if (!this.G()) {
             return;
         }
-        if (!this.L(Items.field_8705)) {
+        if (!this.L(Items.WATER_BUCKET)) {
             this.W = "Water placement rejected";
             return;
         }
@@ -278,7 +278,7 @@ implements BucketLanding {
     }
 
     private void B() {
-        boolean bl = this.L(Items.field_8550);
+        boolean bl = this.L(Items.BUCKET);
         this.W = bl ? "Water picked up" : "Pick up rejected";
         this.E = com.blacklist.loader.features.gameplay.m.e.f;
         BlacklistLog.debug((String)"AutoMLG", (String)"Pick up {}", (Object[])new Object[]{bl ? "requested" : "rejected locally"});

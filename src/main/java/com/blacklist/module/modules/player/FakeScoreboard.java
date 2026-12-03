@@ -98,7 +98,7 @@ extends Module {
             Scoreboard scoreboard2 = clientWorld.getScoreboard();
             this.L(scoreboard2);
             FakeScoreboard.a(scoreboard2);
-            scoreboard2.setObjectiveSlot(ScoreboardDisplaySlot.field_45157, this.O == null ? null : scoreboard2.getNullableObjective(this.O.getName()));
+            scoreboard2.setObjectiveSlot(ScoreboardDisplaySlot.SIDEBAR, this.O == null ? null : scoreboard2.getNullableObjective(this.O.getName()));
         }
         this.u.clear();
         this.O = null;
@@ -124,14 +124,14 @@ extends Module {
             return;
         }
         Scoreboard scoreboard2 = clientWorld.getScoreboard();
-        ScoreboardObjective scoreboardObjective = scoreboard2.getObjectiveForSlot(ScoreboardDisplaySlot.field_45157);
+        ScoreboardObjective scoreboardObjective = scoreboard2.getObjectiveForSlot(ScoreboardDisplaySlot.SIDEBAR);
         if (scoreboardObjective != null && !T.equals(scoreboardObjective.getName())) {
             this.O = scoreboardObjective;
         }
         this.L(scoreboard2);
         FakeScoreboard.a(scoreboard2);
-        ScoreboardObjective scoreboardObjective2 = scoreboard2.addObjective(T, ScoreboardCriterion.field_1468, FakeScoreboard.Q((String)this.H.getValue()), ScoreboardCriterion.RenderType.field_1472, false, (NumberFormat)BlankNumberFormat.INSTANCE);
-        scoreboard2.setObjectiveSlot(ScoreboardDisplaySlot.field_45157, scoreboardObjective2);
+        ScoreboardObjective scoreboardObjective2 = scoreboard2.addObjective(T, ScoreboardCriterion.DUMMY, FakeScoreboard.Q((String)this.H.getValue()), ScoreboardCriterion.RenderType.INTEGER, false, (NumberFormat)BlankNumberFormat.INSTANCE);
+        scoreboard2.setObjectiveSlot(ScoreboardDisplaySlot.SIDEBAR, scoreboardObjective2);
         List<Text> list = sidebarLines.lines(new SidebarLines.Rows((Boolean)this.G.getValue(), (String)this.i.getValue(), (Boolean)this.b.getValue(), (String)this.j.getValue(), (Boolean)this.S.getValue(), (String)this.K.getValue(), (Boolean)this.P.getValue(), (String)this.c.getValue(), (Boolean)this.J.getValue(), (String)this.B.getValue()));
         for (int i = 0; i < list.size(); ++i) {
             String string = f + i;

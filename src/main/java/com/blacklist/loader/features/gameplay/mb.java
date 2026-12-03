@@ -52,7 +52,7 @@ implements FallReports {
         if (!booleanSupplier.getAsBoolean() || this.s || clientPlayerEntity.isGliding()) {
             return false;
         }
-        double d3 = clientPlayerEntity.getAttributeValue(EntityAttributes.field_49079) - 0.5;
+        double d3 = clientPlayerEntity.getAttributeValue(EntityAttributes.SAFE_FALL_DISTANCE) - 0.5;
         if (d2 - this.m <= d3) {
             return false;
         }
@@ -67,7 +67,7 @@ implements FallReports {
 
     public boolean holdGlideStart(Packet<?> packet) {
         ClientCommandC2SPacket clientCommandC2SPacket;
-        if (!this.d || this.J != null || !(packet instanceof ClientCommandC2SPacket) || (clientCommandC2SPacket = (ClientCommandC2SPacket)packet).getMode() != ClientCommandC2SPacket.Mode.field_12982 || MinecraftClient.getInstance().player != this.z) {
+        if (!this.d || this.J != null || !(packet instanceof ClientCommandC2SPacket) || (clientCommandC2SPacket = (ClientCommandC2SPacket)packet).getMode() != ClientCommandC2SPacket.Mode.START_FALL_FLYING || MinecraftClient.getInstance().player != this.z) {
             return false;
         }
         this.J = packet;

@@ -98,10 +98,10 @@ extends Module {
             return chunkBuilderMode;
         }
         if (performance.chunks.is("Threaded")) {
-            return ChunkBuilderMode.field_34788;
+            return ChunkBuilderMode.NONE;
         }
-        if (performance.chunks.is("Balanced") && chunkBuilderMode == ChunkBuilderMode.field_34790) {
-            return ChunkBuilderMode.field_34789;
+        if (performance.chunks.is("Balanced") && chunkBuilderMode == ChunkBuilderMode.NEARBY) {
+            return ChunkBuilderMode.PLAYER_AFFECTED;
         }
         return chunkBuilderMode;
     }
@@ -126,13 +126,13 @@ extends Module {
         if (performance == null || performance.particles.is("Unchanged")) {
             return particlesMode;
         }
-        ParticlesMode particlesMode2 = performance.particles.is("Minimal") ? ParticlesMode.field_18199 : ParticlesMode.field_18198;
+        ParticlesMode particlesMode2 = performance.particles.is("Minimal") ? ParticlesMode.MINIMAL : ParticlesMode.DECREASED;
         return particlesMode.ordinal() >= particlesMode2.ordinal() ? particlesMode : particlesMode2;
     }
 
     public static CloudRenderMode cloudStatus(CloudRenderMode cloudRenderMode) {
         Performance performance = Performance.O();
-        return performance != null && (Boolean)performance.hideClouds.getValue() != false ? CloudRenderMode.field_18162 : cloudRenderMode;
+        return performance != null && (Boolean)performance.hideClouds.getValue() != false ? CloudRenderMode.OFF : cloudRenderMode;
     }
 
     public static double entityViewScale(double d) {

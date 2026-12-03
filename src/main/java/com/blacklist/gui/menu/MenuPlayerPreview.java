@@ -121,7 +121,7 @@ public final class MenuPlayerPreview {
             }
             if (this.X(minecraftClient)) {
                 SkinTextures skinTextures = MenuCosmetics.appearance(minecraftClient.getGameProfile().id(), playerAvatar.skin());
-                MenuPlayerModel menuPlayerModel = skinTextures.comp_1629() == PlayerSkinType.field_41122 ? this.n : this.P;
+                MenuPlayerModel menuPlayerModel = skinTextures.model() == PlayerSkinType.SLIM ? this.n : this.P;
                 menuPlayerModel.pose(frame.pose(), toy == null ? null : toy.limbs());
                 KorbloxLook korbloxLook = MenuCosmetics.korblox();
                 if (korbloxLook != null && !HeadlessKorblox.prepareLeg()) {
@@ -132,12 +132,12 @@ public final class MenuPlayerPreview {
                     this.Z = frame;
                     this.h = layout;
                     this.b = menuPlayerModel;
-                    this.H = skinTextures.comp_1626().comp_3627();
+                    this.H = skinTextures.body().texturePath();
                     this.v = Math.max(1.45, Math.max(0.85 + MenuCosmetics.rise(list, preview) + 0.1, Math.hypot(d, 0.6) + 0.05));
                     return;
                 }
                 menuPlayerModel.carry(0.0f, 0.0f, 0.0f);
-                drawContext.addPlayerSkin((PlayerEntityModel)menuPlayerModel, skinTextures.comp_1626().comp_3627(), layout.scale(), 0.0f, frame.pose().bodyYaw(), -1.0625f, n5, n6, n5 + n4, box.y() + box.height());
+                drawContext.addPlayerSkin((PlayerEntityModel)menuPlayerModel, skinTextures.body().texturePath(), layout.scale(), 0.0f, frame.pose().bodyYaw(), -1.0625f, n5, n6, n5 + n4, box.y() + box.height());
             } else if (toy == null) {
                 int n7 = Math.min(48, box.width() / 2);
                 playerAvatar.draw(drawContext, n3 - n7 / 2, box.y() + box.height() / 3, n7);
@@ -254,7 +254,7 @@ public final class MenuPlayerPreview {
             return;
         }
         this.A = l;
-        SoundEvent soundEvent = toy.impact() >= 12.0f ? SoundEvents.field_14794 : SoundEvents.field_14778;
+        SoundEvent soundEvent = toy.impact() >= 12.0f ? SoundEvents.ENTITY_PLAYER_BIG_FALL : SoundEvents.ENTITY_PLAYER_SMALL_FALL;
         minecraftClient.getSoundManager().play((SoundInstance)PositionedSoundInstance.ui((SoundEvent)soundEvent, (float)1.0f, (float)((float)Math.clamp((double)(toy.impact() / 16.0f), 0.18, 0.7))));
     }
 
@@ -300,8 +300,8 @@ public final class MenuPlayerPreview {
         }
         try {
             LoadedEntityModels loadedEntityModels = minecraftClient.getLoadedEntityModels();
-            this.P = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.field_27577));
-            this.n = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.field_27581), true);
+            this.P = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER));
+            this.n = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_SLIM), true);
             this.p = new PlayerCapeModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_CAPE));
             this.F = n;
             BlacklistLog.info("Menu", "Account skin preview ready; native wide/slim models and cape, resource generation {}", n);

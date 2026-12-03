@@ -766,7 +766,7 @@ implements AreaDig {
         if (((Boolean)this.Lq.getValue()).booleanValue() && this.j() < 0) {
             ((StringBuilder)object).append(" No blocks in your hotbar for bridging or plugging lava.");
         }
-        if (((Boolean)this.ac.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.field_50075) != null) < 0) {
+        if (((Boolean)this.ac.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.FOOD) != null) < 0) {
             ((StringBuilder)object).append(" No food in your hotbar.");
         }
         return new BotPanel.Status(((StringBuilder)object).toString(), false);
@@ -881,8 +881,8 @@ implements AreaDig {
         float f2 = bl ? CameraState.yaw() : this.gw.player.getYaw();
         float f3 = bl ? CameraState.pitch() : this.gw.player.getPitch();
         Vec3d vec3d2 = vec3d.add(Vec3d.fromPolar(f3, f2).multiply(128.0));
-        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.gw.player));
-        return blockHitResult.getType() == HitResult.Type.field_1332 ? blockHitResult.getBlockPos().toImmutable() : null;
+        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.gw.player));
+        return blockHitResult.getType() == HitResult.Type.BLOCK ? blockHitResult.getBlockPos().toImmutable() : null;
     }
 
     public void clientTick() {
@@ -1034,10 +1034,10 @@ implements AreaDig {
         if (((Boolean)this.Lq.getValue()).booleanValue() && this.j() < 0) {
             arrayList.add("no solid blocks in the hotbar to pillar, bridge or plug lava with");
         }
-        if (((Boolean)this.ac.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.field_50075) != null) < 0) {
+        if (((Boolean)this.ac.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.FOOD) != null) < 0) {
             arrayList.add("no food in the hotbar");
         }
-        if (((Boolean)this.w.getValue()).booleanValue() && (com.blacklist.loader.features.automation.g.Y(itemStack2) || n8 >= 0 && com.blacklist.loader.features.automation.g.Y(this.gw.player.getInventory().getStack(n8))) && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.isOf(Items.field_8287)) < 0) {
+        if (((Boolean)this.w.getValue()).booleanValue() && (com.blacklist.loader.features.automation.g.Y(itemStack2) || n8 >= 0 && com.blacklist.loader.features.automation.g.Y(this.gw.player.getInventory().getStack(n8))) && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE)) < 0) {
             arrayList.add("no XP bottles in the hotbar to mend with");
         }
         if (!arrayList.isEmpty()) {
@@ -1646,13 +1646,13 @@ implements AreaDig {
             return false;
         }
         for (int i2 = 1; i2 <= n2; ++i2) {
-            blockPos3 = blockPos.method_10069(r10.h() * i2, 0, r10.E() * i2);
-            if (this.i(blockPos3) && this.i(blockPos3.up()) && this.h(blockPos3.method_10074()) && !com.blacklist.loader.features.automation.y.p(blockPos3.getX(), blockPos3.getY(), blockPos3.getZ())) continue;
+            blockPos3 = blockPos.add(r10.h() * i2, 0, r10.E() * i2);
+            if (this.i(blockPos3) && this.i(blockPos3.up()) && this.h(blockPos3.down()) && !com.blacklist.loader.features.automation.y.p(blockPos3.getX(), blockPos3.getY(), blockPos3.getZ())) continue;
             return false;
         }
         f.y y2 = r10.D();
         blockPos3 = new BlockPos(y2.C(), y2.d(), y2.b());
-        if (!NativeMining.breakable((BlockPos)blockPos3.method_10074())) {
+        if (!NativeMining.breakable((BlockPos)blockPos3.down())) {
             return false;
         }
         if (this.q(blockPos3) && this.d(r10, u2)) {
@@ -1679,8 +1679,8 @@ implements AreaDig {
 
     public static Vec3d T(Vec3d vec3d, BlockPos blockPos, Direction direction, float f2, float f3) {
         boolean bl;
-        boolean bl2 = bl = direction.getAxis() == Direction.Axis.field_11048;
-        double d2 = bl ? (double)(blockPos.getX() + (direction == Direction.field_11034 ? 1 : 0)) : (double)(blockPos.getZ() + (direction == Direction.field_11035 ? 1 : 0));
+        boolean bl2 = bl = direction.getAxis() == Direction.Axis.X;
+        double d2 = bl ? (double)(blockPos.getX() + (direction == Direction.EAST ? 1 : 0)) : (double)(blockPos.getZ() + (direction == Direction.SOUTH ? 1 : 0));
         double d3 = Math.abs(d2 - (bl ? vec3d.x : vec3d.z));
         int n2 = bl ? blockPos.getZ() : blockPos.getX();
         double d4 = MathHelper.clamp((bl ? vec3d.z : vec3d.x) + Math.tan(Math.toRadians(f2)) * d3, (double)n2 + 0.12, (double)(n2 + 1) - 0.12);
@@ -1863,7 +1863,7 @@ implements AreaDig {
 
     private String U(f.r r10, z.u u2) {
         BlockPos blockPos = new BlockPos(r10.r(), u2.a(), r10.x());
-        return String.format(Locale.ROOT, "stand %d of %d (%s) at %d, %d; player at %s, reachable floor %d cells; feet block %s%s, head %s%s, floor %s", new Object[]{this.Lk + 1, this.af.size(), r10.J(), r10.r(), r10.x(), this.R().toShortString(), this.c(u2.a()).size(), this.R(blockPos), this.t(blockPos) ? " (set aside)" : "", this.R(blockPos.up()), this.t(blockPos.up()) ? " (set aside)" : "", this.R(blockPos.method_10074())});
+        return String.format(Locale.ROOT, "stand %d of %d (%s) at %d, %d; player at %s, reachable floor %d cells; feet block %s%s, head %s%s, floor %s", new Object[]{this.Lk + 1, this.af.size(), r10.J(), r10.r(), r10.x(), this.R().toShortString(), this.c(u2.a()).size(), this.R(blockPos), this.t(blockPos) ? " (set aside)" : "", this.R(blockPos.up()), this.t(blockPos.up()) ? " (set aside)" : "", this.R(blockPos.down())});
     }
 
     private void J(f.r r10, z.u u2) {
@@ -1905,7 +1905,7 @@ implements AreaDig {
     }
 
     public static Direction I(f.r r10) {
-        return r10.h() > 0 ? Direction.field_11034 : (r10.h() < 0 ? Direction.field_11039 : (r10.E() > 0 ? Direction.field_11035 : Direction.field_11043));
+        return r10.h() > 0 ? Direction.EAST : (r10.h() < 0 ? Direction.WEST : (r10.E() > 0 ? Direction.SOUTH : Direction.NORTH));
     }
 
     private boolean d(f.r r10, z.u u2) {
@@ -1932,7 +1932,7 @@ implements AreaDig {
         Direction.Axis axis = direction.getAxis();
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
-                arrayList.add(axis == Direction.Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (axis == Direction.Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0)));
+                arrayList.add(axis == Direction.Axis.X ? blockPos.add(0, i2, i3) : (axis == Direction.Axis.Y ? blockPos.add(i2, 0, i3) : blockPos.add(i2, i3, 0)));
             }
         }
         return arrayList;
@@ -2340,7 +2340,7 @@ implements AreaDig {
         this.aW = 0L;
         String string2 = this.gw.player.getInventory().getStack(bl ? this.b() : n2).getName().getString();
         this.P("mining out " + this.gy + ": " + this.B + " blocks in " + l5.u() + " with " + string2 + (bl ? ", only where its cut stays inside the schematic" : "") + ", from the top down.");
-        if (((Boolean)this.ac.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.field_50075) != null) < 0) {
+        if (((Boolean)this.ac.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.FOOD) != null) < 0) {
             this.P("heads up: no food in the hotbar.");
         }
         BlacklistLog.info((String)this.o(), (String)"Block set started: {} cells of {} in {}, {} still standing, tool {}", (Object[])new Object[]{set.size(), this.gy, l5.u(), this.B, string2});
@@ -2819,7 +2819,7 @@ implements AreaDig {
 
     private boolean F(BlockPos blockPos) {
         for (Direction direction : Direction.values()) {
-            if (direction == Direction.field_11033 || this.gw.world.getFluidState(blockPos.method_10093(direction)).isEmpty()) continue;
+            if (direction == Direction.DOWN || this.gw.world.getFluidState(blockPos.offset(direction)).isEmpty()) continue;
             return true;
         }
         return false;
@@ -2855,7 +2855,7 @@ implements AreaDig {
             for (int i2 = -1; i2 <= 1; ++i2) {
                 for (int i3 = -1; i3 <= 1; ++i3) {
                     BlockPos blockPos4;
-                    BlockPos blockPos5 = blockPos4 = bl ? ((BlockPos)object).method_10069(0, i2, i3) : ((BlockPos)object).method_10069(i3, i2, 0);
+                    BlockPos blockPos5 = blockPos4 = bl ? ((BlockPos)object).add(0, i2, i3) : ((BlockPos)object).add(i3, i2, 0);
                     if (!NativeMining.breakable((BlockPos)blockPos4)) continue;
                     this.g2.put(blockPos4, this.gw.world.getBlockState(blockPos4));
                 }
@@ -2911,8 +2911,8 @@ implements AreaDig {
         if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2) {
             return null;
         }
-        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.gw.player));
-        return blockHitResult.getType() == HitResult.Type.field_1332 && !blockHitResult.getBlockPos().equals(blockPos) ? blockHitResult.getBlockPos() : null;
+        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.gw.player));
+        return blockHitResult.getType() == HitResult.Type.BLOCK && !blockHitResult.getBlockPos().equals(blockPos) ? blockHitResult.getBlockPos() : null;
     }
 
     private boolean V(BlockPos blockPos, z.u u2) {
@@ -2951,7 +2951,7 @@ implements AreaDig {
 
     private Direction L(int n2) {
         int n3 = this.H.J(n2, this.gK);
-        return this.H.X() ? (n3 > 0 ? Direction.field_11039 : Direction.field_11034) : (n3 > 0 ? Direction.field_11043 : Direction.field_11035);
+        return this.H.X() ? (n3 > 0 ? Direction.WEST : Direction.EAST) : (n3 > 0 ? Direction.NORTH : Direction.SOUTH);
     }
 
     private boolean N(BlockPos blockPos) {
@@ -3102,7 +3102,7 @@ implements AreaDig {
     }
 
     private int t() {
-        BlockState blockState = Blocks.field_10340.getDefaultState();
+        BlockState blockState = Blocks.STONE.getDefaultState();
         int n2 = this.K(blockState, this.b());
         return n2 >= 0 && this.gw.player.getInventory().getStack(n2).isSuitableFor(blockState) ? n2 : -1;
     }
@@ -3129,7 +3129,7 @@ implements AreaDig {
     }
 
     private boolean k(ItemStack itemStack, ItemStack itemStack2, BlockState blockState, boolean bl) {
-        if (itemStack.isEmpty() || !itemStack.isDamageable() || bl || itemStack.isIn(ItemTags.field_42611) || com.blacklist.loader.features.automation.g.n(itemStack) <= this.A()) {
+        if (itemStack.isEmpty() || !itemStack.isDamageable() || bl || itemStack.isIn(ItemTags.SWORDS) || com.blacklist.loader.features.automation.g.n(itemStack) <= this.A()) {
             return false;
         }
         w.z z2 = com.blacklist.loader.features.automation.w.u(itemStack, blockState, true);
@@ -3142,7 +3142,7 @@ implements AreaDig {
         for (int i2 = 0; i2 < list.size(); ++i2) {
             ItemStack itemStack = list.get(i2);
             w.z z2 = com.blacklist.loader.features.automation.w.u(itemStack, blockState, true);
-            boolean bl2 = i2 == n3 || !itemStack.isEmpty() && !itemStack.isIn(ItemTags.field_42611) && (i2 != n2 || bl) && com.blacklist.loader.features.automation.g.n(itemStack) > n4;
+            boolean bl2 = i2 == n3 || !itemStack.isEmpty() && !itemStack.isIn(ItemTags.SWORDS) && (i2 != n2 || bl) && com.blacklist.loader.features.automation.g.n(itemStack) > n4;
             arrayList.add(bl2 ? z2 : new w.z(z2.p(), z2.A(), false));
         }
         return com.blacklist.loader.features.automation.w.Q(arrayList, n3);
@@ -3181,7 +3181,7 @@ implements AreaDig {
 
     private void d(BlockPos blockPos) {
         BlockHitResult blockHitResult = NativeMining.currentHit((BlockPos)blockPos, (double)this.a());
-        Direction direction = blockHitResult != null ? blockHitResult.getSide() : Direction.field_11036;
+        Direction direction = blockHitResult != null ? blockHitResult.getSide() : Direction.UP;
         this.R5 = blockPos;
         this.a_.clear();
         Direction.Axis axis = direction.getAxis();
@@ -3189,7 +3189,7 @@ implements AreaDig {
             for (int i3 = -1; i3 <= 1; ++i3) {
                 BlockPos blockPos3;
                 if (i2 == 0 && i3 == 0) continue;
-                BlockPos blockPos4 = axis == Direction.Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (blockPos3 = axis == Direction.Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0));
+                BlockPos blockPos4 = axis == Direction.Axis.X ? blockPos.add(0, i2, i3) : (blockPos3 = axis == Direction.Axis.Y ? blockPos.add(i2, 0, i3) : blockPos.add(i2, i3, 0));
                 if (!NativeMining.breakable((BlockPos)blockPos3)) continue;
                 this.a_.put(blockPos3.toImmutable(), this.gw.world.getBlockState(blockPos3));
             }
@@ -3252,7 +3252,7 @@ implements AreaDig {
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
                 BlockPos blockPos3;
-                BlockPos blockPos4 = axis == Direction.Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (blockPos3 = axis == Direction.Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0));
+                BlockPos blockPos4 = axis == Direction.Axis.X ? blockPos.add(0, i2, i3) : (blockPos3 = axis == Direction.Axis.Y ? blockPos.add(i2, 0, i3) : blockPos.add(i2, i3, 0));
                 if (this.E(blockPos3) || !NativeMining.breakable((BlockPos)blockPos3)) continue;
                 return false;
             }
@@ -3309,7 +3309,7 @@ implements AreaDig {
             Item item2 = this.gw.player.getInventory().getStack(n2).getItem();
             BlockPos blockPos3 = blockPos.toImmutable();
             if (PlacementControl.placementHit((Module)this.P, (BlockPos)blockPos3, (Item)item2, (double)d2, (boolean)true, (boolean)true) == null) continue;
-            if (this.v("plug " + (this.gw.world.getFluidState(blockPos3).isIn(FluidTags.field_15518) ? "lava" : "water"))) {
+            if (this.v("plug " + (this.gw.world.getFluidState(blockPos3).isIn(FluidTags.LAVA) ? "lava" : "water"))) {
                 return true;
             }
             if (!this.J(n2)) {
@@ -3327,10 +3327,10 @@ implements AreaDig {
             });
             if (!bl2) continue;
             if (this.Rn.merge(blockPos3, 1, Integer::sum) == 1) {
-                BlacklistLog.info((String)this.o(), (String)"Plugging {} at {}", (Object[])new Object[]{this.gw.world.getFluidState(blockPos3).isIn(FluidTags.field_15518) ? "lava" : "water", blockPos3.toShortString()});
+                BlacklistLog.info((String)this.o(), (String)"Plugging {} at {}", (Object[])new Object[]{this.gw.world.getFluidState(blockPos3).isIn(FluidTags.LAVA) ? "lava" : "water", blockPos3.toShortString()});
             }
             NativeMining.release((Module)this.P);
-            this.S("Plugging " + (this.gw.world.getFluidState(blockPos3).isIn(FluidTags.field_15518) ? "lava" : "water") + " at " + blockPos3.toShortString());
+            this.S("Plugging " + (this.gw.world.getFluidState(blockPos3).isIn(FluidTags.LAVA) ? "lava" : "water") + " at " + blockPos3.toShortString());
             return true;
         }
         return false;
@@ -3416,7 +3416,7 @@ implements AreaDig {
     public static boolean X(BlockItem blockItem) {
         Block block2 = blockItem.getBlock();
         BlockState blockState = block2.getDefaultState();
-        return !(block2 instanceof FallingBlock) && !blockState.hasBlockEntity() && !blockState.isBurnable() && blockState.isFullCube(EmptyBlockView.field_12294, BlockPos.ORIGIN) && block2 != Blocks.field_10295 && block2 != Blocks.field_10375 && block2 != Blocks.field_10092;
+        return !(block2 instanceof FallingBlock) && !blockState.hasBlockEntity() && !blockState.isBurnable() && blockState.isFullCube(EmptyBlockView.INSTANCE, BlockPos.ORIGIN) && block2 != Blocks.ICE && block2 != Blocks.TNT && block2 != Blocks.MAGMA_BLOCK;
     }
 
     private void m(String string) {
@@ -3457,7 +3457,7 @@ implements AreaDig {
 
     private boolean H(BlockPos blockPos) {
         for (Direction direction : Direction.values()) {
-            BlockPos blockPos3 = blockPos.method_10093(direction);
+            BlockPos blockPos3 = blockPos.offset(direction);
             if (!this.gw.world.getBlockState(blockPos3).getCollisionShape(this.gw.world, blockPos3).isEmpty()) continue;
             return true;
         }
@@ -3620,8 +3620,8 @@ implements AreaDig {
             if (vec3d2.squaredDistanceTo(vec3d) > d3 * d3) {
                 return false;
             }
-            BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d2, vec3d, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.gw.player));
-            return blockHitResult.getType() == HitResult.Type.field_1332 && blockHitResult.getBlockPos().equals(blockPos) && blockHitResult.getSide() == direction;
+            BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d2, vec3d, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.gw.player));
+            return blockHitResult.getType() == HitResult.Type.BLOCK && blockHitResult.getBlockPos().equals(blockPos) && blockHitResult.getSide() == direction;
         };
     }
 
@@ -3637,7 +3637,7 @@ implements AreaDig {
         int n8 = Math.min(l5.H() + 2 >> 4, n4 + n2);
         for (int i2 = n5; i2 <= n6; ++i2) {
             for (int i3 = n7; i3 <= n8; ++i3) {
-                if (this.gw.world.method_2935().isChunkLoaded(i2, i3)) continue;
+                if (this.gw.world.getChunkManager().isChunkLoaded(i2, i3)) continue;
                 return false;
             }
         }
@@ -3668,12 +3668,12 @@ implements AreaDig {
 
     private boolean i(BlockPos blockPos) {
         BlockState blockState = this.gw.world.getBlockState(blockPos);
-        return blockState.getCollisionShape(this.gw.world, blockPos).isEmpty() && this.gw.world.getFluidState(blockPos).isEmpty() && !blockState.isOf(Blocks.field_10343) && !blockState.isOf(Blocks.field_10036) && !blockState.isOf(Blocks.field_22089) && !blockState.isOf(Blocks.field_16999) && !blockState.isOf(Blocks.field_27879);
+        return blockState.getCollisionShape(this.gw.world, blockPos).isEmpty() && this.gw.world.getFluidState(blockPos).isEmpty() && !blockState.isOf(Blocks.COBWEB) && !blockState.isOf(Blocks.FIRE) && !blockState.isOf(Blocks.SOUL_FIRE) && !blockState.isOf(Blocks.SWEET_BERRY_BUSH) && !blockState.isOf(Blocks.POWDER_SNOW);
     }
 
     private boolean h(BlockPos blockPos) {
         BlockState blockState = this.gw.world.getBlockState(blockPos);
-        return (blockState.isSideSolidFullSquare(this.gw.world, blockPos, Direction.field_11036) || this.rV(blockState, blockPos)) && !blockState.isOf(Blocks.field_10092) && this.gw.world.getFluidState(blockPos).isEmpty();
+        return (blockState.isSideSolidFullSquare(this.gw.world, blockPos, Direction.UP) || this.rV(blockState, blockPos)) && !blockState.isOf(Blocks.MAGMA_BLOCK) && this.gw.world.getFluidState(blockPos).isEmpty();
     }
 
     private boolean r(BlockState blockState, BlockPos blockPos) {
@@ -3706,7 +3706,7 @@ implements AreaDig {
             return false;
         }
         for (Direction direction : Direction.values()) {
-            if (direction == Direction.field_11036 || !PlacementControl.usableSupport((BlockPos)blockPos.method_10093(direction))) continue;
+            if (direction == Direction.UP || !PlacementControl.usableSupport((BlockPos)blockPos.offset(direction))) continue;
             return true;
         }
         return false;
@@ -3717,7 +3717,7 @@ implements AreaDig {
         if (!this.gw.world.isChunkLoaded(blockPos)) {
             return false;
         }
-        BlockPos blockPos3 = blockPos.method_10074();
+        BlockPos blockPos3 = blockPos.down();
         return this.i(blockPos) && this.i(blockPos.up()) && (this.h(blockPos3) || this.J(blockPos3) && this.j() >= 0);
     }
 
@@ -4186,7 +4186,7 @@ implements AreaDig {
             return;
         }
         BlockPos blockPos = this.R();
-        BlockPos blockPos3 = blockPos.method_10074();
+        BlockPos blockPos3 = blockPos.down();
         if (this.Ln == null) {
             object = this.y(this.gK);
             int n2 = blockPos.getY();
@@ -4233,7 +4233,7 @@ implements AreaDig {
         this.n(blockPos3);
         this.L1 = false;
         this.u(blockPos3, false, "Digging down to layer " + (this.gK + 1));
-        this.Ln = blockPos.method_10074();
+        this.Ln = blockPos.down();
     }
 
     private void E(int n2) {
@@ -4246,7 +4246,7 @@ implements AreaDig {
         if (!this.H.z().R(blockPos.getX(), blockPos.getY(), blockPos.getZ()) || !this.gw.world.isChunkLoaded(blockPos) || this.t(blockPos)) {
             return false;
         }
-        if (this.rV() && this.XG() && NativeMining.breakable((BlockPos)blockPos) && !this.o(blockPos, Direction.field_11036)) {
+        if (this.rV() && this.XG() && NativeMining.breakable((BlockPos)blockPos) && !this.o(blockPos, Direction.UP)) {
             return false;
         }
         if (!NativeMining.breakable((BlockPos)blockPos) && !this.gw.world.getBlockState(blockPos).getCollisionShape(this.gw.world, blockPos).isEmpty()) {
@@ -4256,7 +4256,7 @@ implements AreaDig {
         int n2 = DirectionArray.length;
         for (int i2 = 0; i2 < n2; ++i2) {
             object = DirectionArray[i2];
-            if (object == Direction.field_11036 || this.gw.world.getFluidState(blockPos.method_10093((Direction)object)).isEmpty()) continue;
+            if (object == Direction.UP || this.gw.world.getFluidState(blockPos.offset((Direction)object)).isEmpty()) continue;
             return false;
         }
         int n3 = blockPos.getY() + 1;
@@ -4267,7 +4267,7 @@ implements AreaDig {
             }
             object = this.gw.world.getBlockState(blockPos3);
             if (((AbstractBlock.AbstractBlockState)object).getCollisionShape(this.gw.world, blockPos3).isEmpty()) continue;
-            return n2 + 1 >= u2.a() && com.blacklist.loader.features.automation.z.M(n3, n2, 3) && !((AbstractBlock.AbstractBlockState)object).isOf(Blocks.field_10092);
+            return n2 + 1 >= u2.a() && com.blacklist.loader.features.automation.z.M(n3, n2, 3) && !((AbstractBlock.AbstractBlockState)object).isOf(Blocks.MAGMA_BLOCK);
         }
         return false;
     }
@@ -4469,7 +4469,7 @@ implements AreaDig {
             return null;
         }
         PlayerInput playerInput = bl ? a2.J.keys(this.gw.player.getYaw(), a2.LZ) : new PlayerInput(false, false, false, false, false, false, false);
-        return new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), a2.RO, a2.C, a2.RE);
+        return new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), a2.RO, a2.C, a2.RE);
     }
 
     private void P(String string) {

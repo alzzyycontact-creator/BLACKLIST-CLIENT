@@ -58,7 +58,7 @@ extends Module {
     }
 
     private Hand f(Hand hand2) {
-        return hand2 == Hand.field_5810 ? this.F : this.o;
+        return hand2 == Hand.OFF_HAND ? this.F : this.o;
     }
 
     public void translate(MatrixStack matrixStack, Hand hand2, boolean bl) {

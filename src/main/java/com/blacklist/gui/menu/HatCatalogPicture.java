@@ -90,14 +90,14 @@ public final class HatCatalogPicture {
         }
         Matrix3x2fStack matrix3x2fStack = drawContext.getMatrices();
         ScreenRect screenRect = new ScreenRect(n, n2, n3 - n, n4 - n2).transform((Matrix3x2fc)matrix3x2fStack);
-        if (screenRect.comp_1196() <= 0 || screenRect.comp_1197() <= 0) {
+        if (screenRect.width() <= 0 || screenRect.height() <= 0) {
             return false;
         }
         float f2 = matrix3x2fStack.m00();
         double d = (double)(System.nanoTime() - this.t) / 1.0E9;
         SkinTextures skinTextures = MenuCosmetics.appearance(minecraftClient.getGameProfile().id(), this.p.skin());
-        MenuPlayerModel menuPlayerModel = skinTextures.comp_1629() == PlayerSkinType.field_41122 ? this.U : this.H;
-        Identifier identifier = skinTextures.comp_1626().comp_3627();
+        MenuPlayerModel menuPlayerModel = skinTextures.model() == PlayerSkinType.SLIM ? this.U : this.H;
+        Identifier identifier = skinTextures.body().texturePath();
         List<ChinaHat.Preview> list3 = list.stream().map(preview -> HatCatalogPicture.V(preview, 0.5)).toList();
         double d2 = MenuCosmetics.rise(list3, null);
         double d3 = 0.62;
@@ -107,7 +107,7 @@ public final class HatCatalogPicture {
         float f3 = (float)Math.max(1.0, Math.min((double)(n8 - 34) / (2.101 + d2 + 0.04), (double)(n7 - 12) / (2.0 * d3)));
         float f4 = f3 * f2;
         Vector2f vector2f = matrix3x2fStack.transformPosition((float)n5 + (float)n7 / 2.0f, (float)(n6 + n8 - 26), new Vector2f());
-        float f5 = (float)screenRect.getLeft() + (float)screenRect.comp_1196() / 2.0f;
+        float f5 = (float)screenRect.getLeft() + (float)screenRect.width() / 2.0f;
         float f6 = (vector2f.x - f5) / f4;
         float f7 = (vector2f.y - (float)screenRect.getBottom()) / f4 + 0.101f;
         MenuPlayerPreview.shadow(drawContext, (float)n5 + (float)n7 / 2.0f, n6 + n8 - 26, Math.min((float)n7 * 0.3f, f3 * 0.62f), 1.0);
@@ -189,14 +189,14 @@ public final class HatCatalogPicture {
             LoadedEntityModels loadedEntityModels = minecraftClient.getLoadedEntityModels();
             if (this.E != n2 || this.H == null) {
                 this.Y.clear();
-                this.H = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.field_27577));
-                this.U = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.field_27581), true);
+                this.H = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER));
+                this.U = new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_SLIM), true);
                 this.j = new PlayerCapeModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_CAPE));
                 this.E = n2;
                 BlacklistLog.info("Hats", "Catalog picture ready; account body and card heads, resource generation {}", n2);
             }
             while (this.Y.size() < n) {
-                this.Y.add(new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.field_27577)));
+                this.Y.add(new MenuPlayerModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER)));
             }
             for (int i = 0; i < n; ++i) {
                 Headwear.MenuWearer menuWearer = i < this.X.size() ? this.X.get(i) : null;

@@ -46,9 +46,9 @@ extends SpecialGuiElementRenderer<PlayerSkinGuiElementRenderState> {
         super(immediate);
     }
 
-    @Inject(method={"method_70912(Lnet/minecraft/client/gui/render/state/special/PlayerSkinGuiElementRenderState;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="HEAD")})
+    @Inject(method={"render(Lnet/minecraft/client/gui/render/state/special/PlayerSkinGuiElementRenderState;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="HEAD")})
     private void blacklist$picture(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, MatrixStack matrixStack, CallbackInfo callbackInfo) {
-        PlayerEntityModel playerEntityModel = playerSkinGuiElementRenderState.comp_4141();
+        PlayerEntityModel playerEntityModel = playerSkinGuiElementRenderState.playerModel();
         if (playerEntityModel instanceof MenuPlayerModel) {
             MenuPlayerModel menuPlayerModel = (MenuPlayerModel)playerEntityModel;
             menuPlayerModel.carry(matrixStack);
@@ -56,7 +56,7 @@ extends SpecialGuiElementRenderer<PlayerSkinGuiElementRenderState> {
         this.c.set((Matrix4fc)matrixStack.peek().getPositionMatrix());
     }
 
-    @Inject(method={"method_70912(Lnet/minecraft/client/gui/render/state/special/PlayerSkinGuiElementRenderState;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;draw()V", shift=At.Shift.AFTER)})
+    @Inject(method={"render(Lnet/minecraft/client/gui/render/state/special/PlayerSkinGuiElementRenderState;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;draw()V", shift=At.Shift.AFTER)})
     private void blacklist$cosmetics(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, MatrixStack matrixStack, CallbackInfo callbackInfo) {
         MenuCosmetics.submit(playerSkinGuiElementRenderState, (Matrix4fc)this.c, matrixStack, this.vertexConsumers);
     }

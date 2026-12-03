@@ -12,7 +12,7 @@
  *  com.mojang.blaze3d.textures.FilterMode
  *  com.mojang.blaze3d.textures.GpuTexture
  *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext
  *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
  *  net.fabricmc.fabric.api.event.Event
@@ -96,7 +96,7 @@ public final class DistanceFogRenderer {
     private static String v;
 
     private static RenderPipeline p(String string, boolean bl) {
-        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(Identifier.of((String)"blacklist-client", (String)string)).withVertexShader(Identifier.of((String)"blacklist-client", (String)"post/fullscreen")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"post/distance_fog")).withSampler("Depth").withSampler("OpaqueDepth").withUniform("DistanceFog", UniformType.field_60031).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withBlend(BlendFunction.TRANSLUCENT).withColorWrite(true, bl).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(Identifier.of((String)"blacklist-client", (String)string)).withVertexShader(Identifier.of((String)"blacklist-client", (String)"post/fullscreen")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"post/distance_fog")).withSampler("Depth").withSampler("OpaqueDepth").withUniform("DistanceFog", UniformType.UNIFORM_BUFFER).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withBlend(BlendFunction.TRANSLUCENT).withColorWrite(true, bl).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     }
 
     public static void init() {
@@ -316,7 +316,7 @@ public final class DistanceFogRenderer {
     }
 
     static boolean atmospheric(CameraSubmersionType cameraSubmersionType) {
-        return cameraSubmersionType == CameraSubmersionType.field_27888 || cameraSubmersionType == CameraSubmersionType.field_60563;
+        return cameraSubmersionType == CameraSubmersionType.NONE || cameraSubmersionType == CameraSubmersionType.ATMOSPHERIC;
     }
 
     private static void m(String string) {

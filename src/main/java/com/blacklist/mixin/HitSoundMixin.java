@@ -26,7 +26,7 @@ public class HitSoundMixin {
     private void blacklistMuteVanillaHit(SoundInstance soundInstance, CallbackInfoReturnable<SoundSystem.PlayResult> callbackInfoReturnable) {
         HitSounds hitSounds = HitSounds.getInstance();
         if (hitSounds != null && hitSounds.shouldMuteVanillaHit(soundInstance)) {
-            callbackInfoReturnable.setReturnValue((Object)SoundSystem.PlayResult.field_60956);
+            callbackInfoReturnable.setReturnValue((Object)SoundSystem.PlayResult.NOT_STARTED);
         }
     }
 }

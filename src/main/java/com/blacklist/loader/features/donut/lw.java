@@ -20,7 +20,7 @@ import net.minecraft.client.MinecraftClient;
 public class lw {
     private static final lw y = new lw();
     public Item k = Items.TNT;
-    public Item N = Items.field_8407;
+    public Item N = Items.PAPER;
     public boolean a;
     public boolean S;
     private final lj n = new lj(true, true);

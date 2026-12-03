@@ -133,7 +133,7 @@ extends ModuleRegistry {
         NotificationManager.getInstance().init();
         AuraIndicator.init();
         MaceIndicator.init();
-        ResourceLoader.get((ResourceType)ResourceType.field_14188).registerReloader(Identifier.of((String)"blacklist-client", (String)"loader-ui"), (ResourceReloader)new SimpleResourceReloader<Boolean>(this){
+        ResourceLoader.get((ResourceType)ResourceType.CLIENT_RESOURCES).registerReloader(Identifier.of((String)"blacklist-client", (String)"loader-ui"), (ResourceReloader)new SimpleResourceReloader<Boolean>(this){
 
             protected Boolean prepare(ResourceReloader.Store store) {
                 return Boolean.TRUE;
@@ -313,8 +313,8 @@ extends ModuleRegistry {
     public static int clickUiKey() {
         InputUtil.Key key2 = KeyBindingHelper.getBoundKeyOf((KeyBinding)v);
         return switch (key2.getCategory()) {
-            case InputUtil.Type.field_1668 -> KeyCodes.toGlfw(key2.getCode());
-            case InputUtil.Type.field_1672 -> InputBinding.mouse(KeyCodes.buttonToGlfw(key2.getCode()));
+            case InputUtil.Type.KEYSYM -> KeyCodes.toGlfw(key2.getCode());
+            case InputUtil.Type.MOUSE -> InputBinding.mouse(KeyCodes.buttonToGlfw(key2.getCode()));
             default -> -1;
         };
     }
@@ -323,7 +323,7 @@ extends ModuleRegistry {
         if (n < -1 || n > 348) {
             return;
         }
-        v.setBoundKey(InputBinding.isMouse(n) ? InputUtil.Type.field_1672.createFromCode(KeyCodes.buttonToNative(InputBinding.button(n))) : InputUtil.Type.field_1668.createFromCode(KeyCodes.toNative(n)));
+        v.setBoundKey(InputBinding.isMouse(n) ? InputUtil.Type.MOUSE.createFromCode(KeyCodes.buttonToNative(InputBinding.button(n))) : InputUtil.Type.KEYSYM.createFromCode(KeyCodes.toNative(n)));
         v.setPressed(false);
         KeyBinding.updateKeysByCode();
         while (v.wasPressed()) {
@@ -533,7 +533,7 @@ extends ModuleRegistry {
     }
 
     static {
-        v = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.blacklist-client.open_gui", InputUtil.Type.field_1668, KeyCodes.toNative(344), KeyBinding.Category.create((Identifier)Identifier.of((String)"blacklist-client", (String)"main"))));
+        v = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.blacklist-client.open_gui", InputUtil.Type.KEYSYM, KeyCodes.toNative(344), KeyBinding.Category.create((Identifier)Identifier.of((String)"blacklist-client", (String)"main"))));
     }
 
     private static final class PrismModule

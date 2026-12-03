@@ -252,8 +252,8 @@ public final class BassBoostAudio {
     public record Tuning(double boostDb, double frequency, boolean music, boolean game, boolean menu) {
         public boolean covers(SoundCategory soundCategory) {
             return switch (soundCategory) {
-                case field_15253, field_15247 -> this.music;
-                case field_61058 -> this.menu;
+                case MUSIC, RECORDS -> this.music;
+                case UI -> this.menu;
                 default -> this.game;
             };
         }

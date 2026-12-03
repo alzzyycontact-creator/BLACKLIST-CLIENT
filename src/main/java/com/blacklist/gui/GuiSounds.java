@@ -28,7 +28,7 @@ public final class GuiSounds {
     }
 
     public static PositionedSoundInstance instance(Cue cue) {
-        return new PositionedSoundInstance(cue.id(), SoundCategory.field_15250, cue.volume, 1.0f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.field_5478, 0.0, 0.0, 0.0, true);
+        return new PositionedSoundInstance(cue.id(), SoundCategory.MASTER, cue.volume, 1.0f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.NONE, 0.0, 0.0, 0.0, true);
     }
 
     public static void play(Cue cue) {

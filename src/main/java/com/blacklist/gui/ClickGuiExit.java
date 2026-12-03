@@ -8,7 +8,7 @@
  *  com.mojang.blaze3d.textures.FilterMode
  *  com.mojang.blaze3d.textures.GpuTextureView
  *  com.mojang.blaze3d.vertex.VertexFormat
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  com.mojang.blaze3d.vertex.VertexFormatElement
  *  net.minecraft.client.util.Window
  *  net.minecraft.client.gl.RenderPipelines
@@ -59,7 +59,7 @@ import net.minecraft.client.gui.ScreenRect;
 
 public final class ClickGuiExit {
     private static final VertexFormat K = VertexFormat.builder().add("Position", VertexFormatElement.POSITION).add("UV0", VertexFormatElement.UV0).add("Color", VertexFormatElement.COLOR).add("UV1", VertexFormatElement.UV1).add("UV2", VertexFormatElement.UV2).build();
-    private static final RenderPipeline O = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"gui_exit_snapshot")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/snapshot")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/snapshot")).withSampler("Sampler0").withVertexFormat(K, VertexFormat.class_5596.field_27382).build();
+    private static final RenderPipeline O = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"gui_exit_snapshot")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/snapshot")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/snapshot")).withSampler("Sampler0").withVertexFormat(K, VertexFormat.DrawMode.QUADS).build();
     static final double DURATION_FACTOR = 2.0;
     static final double CRT_FACTOR = 1.6;
     private static SimpleFramebuffer S;
@@ -422,11 +422,11 @@ public final class ClickGuiExit {
             this.bounds = screenRect;
         }
 
-        public RenderPipeline comp_4055() {
+        public RenderPipeline pipeline() {
             return O;
         }
 
-        public ScreenRect comp_4069() {
+        public ScreenRect scissorArea() {
             return null;
         }
 
@@ -453,7 +453,7 @@ public final class ClickGuiExit {
 
 
 
-        public TextureSetup comp_4056() {
+        public TextureSetup textureSetup() {
             return this.textureSetup;
         }
 
@@ -473,7 +473,7 @@ public final class ClickGuiExit {
             return this.textureHeight;
         }
 
-        public ScreenRect comp_4274() {
+        public ScreenRect bounds() {
             return this.bounds;
         }
     }

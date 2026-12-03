@@ -35,7 +35,7 @@ public final class SkinOverrides {
         if (entry == null) {
             return skinTextures;
         }
-        return new SkinTextures((AssetInfo.TextureAsset)(entry.skin() == null ? skinTextures.comp_1626() : new AssetInfo.TextureAssetInfo(entry.skin(), entry.skin())), (AssetInfo.TextureAsset)(entry.hideCape() ? null : (entry.cape() == null ? skinTextures.comp_1627() : new AssetInfo.TextureAssetInfo(entry.cape(), entry.cape()))), (AssetInfo.TextureAsset)(entry.hideCape() ? null : (entry.cape() == null ? skinTextures.comp_1628() : new AssetInfo.TextureAssetInfo(entry.cape(), entry.cape()))), entry.skin() == null ? skinTextures.comp_1629() : (entry.slim() ? PlayerSkinType.field_41122 : PlayerSkinType.field_41123), skinTextures.comp_1630());
+        return new SkinTextures((AssetInfo.TextureAsset)(entry.skin() == null ? skinTextures.body() : new AssetInfo.TextureAssetInfo(entry.skin(), entry.skin())), (AssetInfo.TextureAsset)(entry.hideCape() ? null : (entry.cape() == null ? skinTextures.cape() : new AssetInfo.TextureAssetInfo(entry.cape(), entry.cape()))), (AssetInfo.TextureAsset)(entry.hideCape() ? null : (entry.cape() == null ? skinTextures.elytra() : new AssetInfo.TextureAssetInfo(entry.cape(), entry.cape()))), entry.skin() == null ? skinTextures.model() : (entry.slim() ? PlayerSkinType.SLIM : PlayerSkinType.WIDE), skinTextures.secure());
     }
 
     public static String name(UUID uUID, String string) {

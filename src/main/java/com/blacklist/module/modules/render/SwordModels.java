@@ -121,19 +121,19 @@ extends Module {
     }
 
     public static boolean eligible(ItemStack itemStack) {
-        return itemStack != null && !itemStack.isEmpty() && (itemStack.isIn(ItemTags.field_42611) || SwordModels.F(itemStack) != null);
+        return itemStack != null && !itemStack.isEmpty() && (itemStack.isIn(ItemTags.SWORDS) || SwordModels.F(itemStack) != null);
     }
 
     private static Identifier F(ItemStack itemStack) {
-        if (itemStack.isIn(ItemTags.field_42611)) {
+        if (itemStack.isIn(ItemTags.SWORDS)) {
             return null;
         }
-        Identifier identifier = (Identifier)itemStack.get(DataComponentTypes.field_54199);
+        Identifier identifier = (Identifier)itemStack.get(DataComponentTypes.ITEM_MODEL);
         if (identifier == null) {
             return null;
         }
         Optional optional = Registries.ITEM.getEntry(identifier);
-        return optional.isPresent() && ((RegistryEntry.Reference)optional.get()).isIn(ItemTags.field_42611) ? identifier : null;
+        return optional.isPresent() && ((RegistryEntry.Reference)optional.get()).isIn(ItemTags.SWORDS) ? identifier : null;
     }
 
     public static boolean borrowsSwordModel(ItemStack itemStack) {
@@ -230,7 +230,7 @@ extends Module {
         if (bl) {
             Hand hand2;
             ClientPlayerEntity clientPlayerEntity = minecraftClient.player;
-            Hand hand3 = hand2 = SwordModels.eligible(clientPlayerEntity.getMainHandStack()) ? Hand.field_5808 : Hand.field_5810;
+            Hand hand3 = hand2 = SwordModels.eligible(clientPlayerEntity.getMainHandStack()) ? Hand.MAIN_HAND : Hand.OFF_HAND;
             if (this.kind().inspects() && this.replaces(clientPlayerEntity.getStackInHand(hand2)) && !Swings.swinging((LivingEntity)clientPlayerEntity) && !clientPlayerEntity.isUsingItem() && this.startInspect(hand2) && this.kind() == KnifeKind.WATCH) {
                 BlacklistLog.debug("SwordModels", "Watch inspect started in {} at speed {}", hand2, this.inspectSpeed.getValue());
             }

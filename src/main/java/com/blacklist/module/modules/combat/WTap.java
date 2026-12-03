@@ -126,7 +126,7 @@ extends Module {
         if (forwardTap == null) {
             return playerInput;
         }
-        if (wTap.L != clientPlayerEntity || wTap.A != WTap.getMc().world || !wTap.q(clientPlayerEntity) || !playerInput.comp_3159() || playerInput.comp_3160() || playerInput.sneak()) {
+        if (wTap.L != clientPlayerEntity || wTap.A != WTap.getMc().world || !wTap.q(clientPlayerEntity) || !playerInput.forward() || playerInput.backward() || playerInput.sneak()) {
             wTap.F("Input or movement context changed");
             return playerInput;
         }
@@ -183,7 +183,7 @@ extends Module {
 
     public static boolean meleeWeapon(PlayerEntity playerEntity) {
         ItemStack itemStack = playerEntity.getMainHandStack();
-        return !itemStack.isEmpty() && (itemStack.isIn(ItemTags.field_42611) || itemStack.isIn(ItemTags.field_42612) || itemStack.isIn(ItemTags.field_63258));
+        return !itemStack.isEmpty() && (itemStack.isIn(ItemTags.SWORDS) || itemStack.isIn(ItemTags.AXES) || itemStack.isIn(ItemTags.MELEE_WEAPON_ENCHANTABLE));
     }
 
     private void F(String string) {

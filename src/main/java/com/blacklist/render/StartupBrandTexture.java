@@ -78,7 +78,7 @@ extends MipmappedTexture {
             if (inputStream == null) {
                 throw new IOException("Missing startup asset: " + this.m);
             }
-            TextureContents textureContents = new TextureContents(NativeImage.read((InputStream)inputStream), new TextureResourceMetadata(true, true, MipmapStrategy.field_64077, 0.0f));
+            TextureContents textureContents = new TextureContents(NativeImage.read((InputStream)inputStream), new TextureResourceMetadata(true, true, MipmapStrategy.MEAN, 0.0f));
             return textureContents;
         }
     }

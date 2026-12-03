@@ -68,7 +68,7 @@ public abstract class RemovalsSoundMixin {
     @Inject(method={"play"}, at={@At(value="HEAD")}, cancellable=true)
     private void sound(SoundInstance soundInstance, CallbackInfoReturnable<SoundSystem.PlayResult> callbackInfoReturnable) {
         if (Removals.blocksSound(soundInstance.getId().toString())) {
-            callbackInfoReturnable.setReturnValue((Object)SoundSystem.PlayResult.field_60956);
+            callbackInfoReturnable.setReturnValue((Object)SoundSystem.PlayResult.NOT_STARTED);
         }
     }
 

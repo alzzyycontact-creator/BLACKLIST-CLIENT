@@ -48,8 +48,8 @@ implements PearlIntercept.World {
         if (d < 1.0E-7) {
             return 1.0;
         }
-        BlockHitResult blockHitResult = this.P.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, this.z));
-        double d2 = blockHitResult.getType() == HitResult.Type.field_1333 ? 1.0 : vec3d.distanceTo(blockHitResult.getPos()) / d;
+        BlockHitResult blockHitResult = this.P.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this.z));
+        double d2 = blockHitResult.getType() == HitResult.Type.MISS ? 1.0 : vec3d.distanceTo(blockHitResult.getPos()) / d;
         for (Entity entity2 : this.P.getOtherEntities(this.z, new Box(vec3d, vec3d2).expand(1.0), entity -> entity.canBeHitByProjectile() && !(entity instanceof ProjectileEntity) && !entity.isSpectator())) {
             Optional optional = entity2.getBoundingBox().expand(0.3).raycast(vec3d, vec3d2);
             if (!optional.isPresent()) continue;
@@ -60,7 +60,7 @@ implements PearlIntercept.World {
 
     @Override
     public boolean water(Vec3d vec3d) {
-        return this.P.getFluidState(BlockPos.ofFloored((Position)vec3d)).isIn(FluidTags.field_15517);
+        return this.P.getFluidState(BlockPos.ofFloored((Position)vec3d)).isIn(FluidTags.WATER);
     }
 }
 

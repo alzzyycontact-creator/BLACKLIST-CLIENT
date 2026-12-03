@@ -109,7 +109,7 @@ implements ChestLoot {
 
     private boolean S() {
         PlayerInput playerInput = this.R.player.getLastPlayerInput();
-        return playerInput.comp_3159() || playerInput.comp_3160() || playerInput.comp_3161() || playerInput.comp_3162() || playerInput.sneak() || this.R.player.isSprinting();
+        return playerInput.forward() || playerInput.backward() || playerInput.left() || playerInput.right() || playerInput.sneak() || this.R.player.isSprinting();
     }
 
     public void tick() {

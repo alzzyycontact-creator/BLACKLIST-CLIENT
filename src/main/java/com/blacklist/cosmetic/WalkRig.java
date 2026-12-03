@@ -135,7 +135,7 @@ public final class WalkRig {
     }
 
     public void hand(Arm arm, MatrixStack matrixStack) {
-        ModelPart modelPart = this.l[arm == Arm.field_6183 ? 0 : 1];
+        ModelPart modelPart = this.l[arm == Arm.RIGHT ? 0 : 1];
         if (!this.j || modelPart == null) {
             return;
         }
@@ -194,12 +194,12 @@ public final class WalkRig {
                 int n = VertexArray2.length;
                 for (int i = 0; i < n; ++i) {
                     VertexArray = VertexArray2[i];
-                    f4 = Math.min(f4, VertexArray.comp_4804());
-                    f5 = Math.max(f5, VertexArray.comp_4804());
-                    f6 = Math.min(f6, VertexArray.comp_4805());
-                    f7 = Math.max(f7, VertexArray.comp_4805());
-                    f8 = Math.min(f8, VertexArray.comp_4806());
-                    f9 = Math.max(f9, VertexArray.comp_4806());
+                    f4 = Math.min(f4, VertexArray.x());
+                    f5 = Math.max(f5, VertexArray.x());
+                    f6 = Math.min(f6, VertexArray.y());
+                    f7 = Math.max(f7, VertexArray.y());
+                    f8 = Math.min(f8, VertexArray.z());
+                    f9 = Math.max(f9, VertexArray.z());
                     f10 = Math.min(f10, VertexArray.u());
                     f11 = Math.min(f11, VertexArray.v());
                 }
@@ -220,15 +220,15 @@ public final class WalkRig {
                     f15 = Math.max(f15, vertex.u());
                     f16 = Math.min(f16, vertex.v());
                     f17 = Math.max(f17, vertex.v());
-                    bl2 &= (double)Math.abs(vertex.comp_4805() - f6) < 1.0E-4;
-                    bl3 &= (double)Math.abs(vertex.comp_4804() - VertexArray[0].comp_4804()) < 1.0E-4;
+                    bl2 &= (double)Math.abs(vertex.y() - f6) < 1.0E-4;
+                    bl3 &= (double)Math.abs(vertex.x() - VertexArray[0].x()) < 1.0E-4;
                 }
                 if (bl2 && f15 > f14 && f17 > f16) {
                     f12 = f / (f15 - f14);
                     f13 = f3 / (f17 - f16);
                 }
                 if (!bl3 || !((double)Math.abs(f14 - f10) < 1.0E-5)) continue;
-                bl = (double)Math.abs(VertexArray[0].comp_4804() - f5) < 1.0E-4;
+                bl = (double)Math.abs(VertexArray[0].x() - f5) < 1.0E-4;
             }
             if (f12 <= 0.0f || f13 <= 0.0f || bl == null) {
                 return null;
@@ -246,7 +246,7 @@ public final class WalkRig {
 
         List<ModelPart.Cuboid> lower(float f) {
             float f2 = f - 1.0f;
-            EnumSet<Direction> enumSet = EnumSet.of(Direction.field_11036);
+            EnumSet<Direction> enumSet = EnumSet.of(Direction.UP);
             return List.of(this.cube(f2 - f, this.y + this.h - f2, Math.round(f2 - this.y), EnumSet.complementOf(enumSet)), this.cube(f2 - f, this.y + this.h - f2, 0, enumSet));
         }
 

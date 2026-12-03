@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={BipedEntityModel.class})
 public abstract class EmoteModelMixin {
-    @Inject(method={"method_17087(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V"}, at={@At(value="TAIL")})
+    @Inject(method={"setAngles(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V"}, at={@At(value="TAIL")})
     private void blacklist$emotePose(BipedEntityRenderState bipedEntityRenderState, CallbackInfo callbackInfo) {
         if (!(bipedEntityRenderState instanceof EmoteRenderState)) {
             return;

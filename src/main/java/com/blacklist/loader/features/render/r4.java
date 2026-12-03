@@ -248,7 +248,7 @@ implements MotionBlurPass {
     }
 
     private static RenderPipeline P(String string, String string2, boolean bl, boolean bl2, boolean bl3) {
-        RenderPipeline.Builder builder = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withLocation(r4.R(string)).withVertexShader(r4.R("post/fullscreen")).withFragmentShader(r4.R("post/" + string2)).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false);
+        RenderPipeline.Builder builder = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withLocation(r4.R(string)).withVertexShader(r4.R("post/fullscreen")).withFragmentShader(r4.R("post/" + string2)).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false);
         if (bl) {
             builder.withSampler("Source");
         }
@@ -257,7 +257,7 @@ implements MotionBlurPass {
         }
         builder.withSampler("Depth");
         if (bl2) {
-            builder.withUniform("MotionBlur", UniformType.field_60031);
+            builder.withUniform("MotionBlur", UniformType.UNIFORM_BUFFER);
         }
         return builder.build();
     }

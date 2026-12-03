@@ -35,7 +35,7 @@ public abstract class FakeSpawnerChunkPacketMixin {
         if (this.world == null || !SpawnerHooks.active()) {
             return;
         }
-        WorldChunk worldChunk = this.world.method_8497(n, n2);
+        WorldChunk worldChunk = this.world.getChunk(n, n2);
         SpawnerHooks.chunkLoaded(worldChunk, worldChunk.getBlockEntities().keySet());
     }
 }

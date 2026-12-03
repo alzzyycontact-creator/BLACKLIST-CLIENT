@@ -11,7 +11,7 @@
  *  com.mojang.blaze3d.systems.RenderSystem
  *  com.mojang.blaze3d.textures.FilterMode
  *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.gl.UniformType
  *  net.minecraft.client.gl.GpuSampler
  *  net.minecraft.client.gl.Framebuffer
@@ -56,7 +56,7 @@ import org.lwjgl.system.MemoryStack;
 public final class LocalizedRefraction {
     private static final FramebufferManager K = new FramebufferManager(FramebufferManager.ColorFormat.RGBA16_FLOAT);
     private static final Set<String> c = new HashSet<String>();
-    private static final RenderPipeline Q = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(LocalizedRefraction.S("localized_refraction")).withVertexShader(LocalizedRefraction.S("post/fullscreen")).withFragmentShader(LocalizedRefraction.S("post/refraction")).withSampler("Source").withSampler("Mask").withSampler("SceneDepth").withUniform("Refraction", UniformType.field_60031).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+    private static final RenderPipeline Q = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(LocalizedRefraction.S("localized_refraction")).withVertexShader(LocalizedRefraction.S("post/fullscreen")).withFragmentShader(LocalizedRefraction.S("post/refraction")).withSampler("Source").withSampler("Mask").withSampler("SceneDepth").withUniform("Refraction", UniformType.UNIFORM_BUFFER).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     private static FrameBuffers L;
     private static int X;
     private static boolean z;

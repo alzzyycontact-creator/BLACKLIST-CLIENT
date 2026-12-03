@@ -231,7 +231,7 @@ public final class HudOverlay {
             case "modules" -> HudServices.registry().getModules().stream().anyMatch(module -> module.isOperational());
             case "armor" -> {
                 HudModule var5_4 = HudModule.getInstance();
-                if (var5_4 != null && (HudOverlay.S(var5_4, (PlayerEntity)minecraftClient.player) || Arrays.stream(l).filter(equipmentSlot -> (Boolean)hudModule.armorHands.getValue() != false || equipmentSlot != EquipmentSlot.field_6173 && equipmentSlot != EquipmentSlot.field_6171).anyMatch(equipmentSlot -> !minecraftClient.player.getEquippedStack(equipmentSlot).isEmpty()))) {
+                if (var5_4 != null && (HudOverlay.S(var5_4, (PlayerEntity)minecraftClient.player) || Arrays.stream(l).filter(equipmentSlot -> (Boolean)hudModule.armorHands.getValue() != false || equipmentSlot != EquipmentSlot.MAINHAND && equipmentSlot != EquipmentSlot.OFFHAND).anyMatch(equipmentSlot -> !minecraftClient.player.getEquippedStack(equipmentSlot).isEmpty()))) {
                     yield true;
                 }
                 yield false;
@@ -469,7 +469,7 @@ public final class HudOverlay {
         s = List.of(new BotCard("miner", "Auto Area Miner", AreaMiner::getInstance, new BotPanel.HudCard("Layer 2 of 3, about 6m left", "64%", "Mining toward 120 64 -45", "4m 12s", 0.64)), new BotCard("builder", "Auto Builder", AutoBuilder::getInstance, new BotPanel.HudCard("house", "64%", "Walking to 120 64 -45", "412 placed, 230 missing", 0.64)), new BotCard("pilot", "Auto Elytra Pilot", ElytraPilot::getInstance, new BotPanel.HudCard("12,340 blocks left, about 3m 10s", "64%", "Flying to 1000, -2500", "32 rockets, elytra 412/432", 0.64)), new BotCard("hunter", "Anchor Hunter", AnchorHunter::getInstance, new BotPanel.HudCard("4 anchors, 24/h", "4 of 10", "Going to an anchor", "/rtp in 42s", 0.4)));
         ELEMENTS = HudOverlay.D(List.of(new Element("watermark", 170, 22, 0.015, 0.02), new Element("info", 178, 27, 0.015, 0.85), new Element("modules", 130, 100, 0.98, 0.06), new Element("target", 224, 52, 0.55, 0.62), new Element("effects", 150, 58, 0.015, 0.7), new Element("keybinds", 120, 58, 0.015, 0.35), new Element("armor", 84, 22, 0.5, 0.9), new Element("notifications", 260, 178, 0.98, 0.08), new Element("crosshair", 84, 84, 0.5, 0.5), new Element("speed", 172, 72, 0.015, 0.55), new Element("cooldowns", 168, 48, 0.78, 0.08), new Element("staffs", 168, 48, 0.35, 0.65), new Element("inventory", 207, 94, 0.04, 0.48), new Element("keystrokes", 81, 98, 0.985, 0.93), new Element("island", 288, 42, 0.5, 0.015), new Element("casino", 168, 140, 0.98, 0.5)));
         S = new UiState.HudStyle(1.0, false);
-        l = new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166, EquipmentSlot.field_6173, EquipmentSlot.field_6171};
+        l = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
         y = Set.of("target", "staffs", "casino", "miner", "builder", "pilot", "hunter");
         D = ELEMENTS.stream().filter(element -> !y.contains(element.id)).toList();
         j = Set.of("casino", "miner", "builder", "pilot", "hunter");

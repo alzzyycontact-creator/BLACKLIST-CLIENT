@@ -233,7 +233,7 @@ extends Module {
 
     public static BlockPos chestPartner(BlockEntity blockEntity) {
         BlockState blockState = blockEntity.getCachedState();
-        if (!(blockState.getBlock() instanceof ChestBlock) || !blockState.contains((Property)ChestBlock.CHEST_TYPE) || blockState.get((Property)ChestBlock.CHEST_TYPE) == ChestType.field_12569) {
+        if (!(blockState.getBlock() instanceof ChestBlock) || !blockState.contains((Property)ChestBlock.CHEST_TYPE) || blockState.get((Property)ChestBlock.CHEST_TYPE) == ChestType.SINGLE) {
             return null;
         }
         return ChestBlock.getPosInFrontOf((BlockPos)blockEntity.getPos(), (BlockState)blockState);

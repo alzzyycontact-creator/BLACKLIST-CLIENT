@@ -29,11 +29,11 @@ public final class PayPacketGuard {
         String string = switch (SwitchBootstraps.typeSwitch("typeSwitch", new Object[]{CommandExecutionC2SPacket.class, ChatCommandSignedC2SPacket.class, ChatMessageC2SPacket.class}, packet3, n)) {
             case 0 -> {
                 CommandExecutionC2SPacket var4_3 = (CommandExecutionC2SPacket)packet3;
-                yield var4_3.comp_808();
+                yield var4_3.command();
             }
             case 1 -> {
                 ChatCommandSignedC2SPacket var5_4 = (ChatCommandSignedC2SPacket)packet3;
-                yield var5_4.comp_2532();
+                yield var5_4.command();
             }
             case 2 -> {
                 ChatMessageC2SPacket var6_5 = (ChatMessageC2SPacket)packet3;

@@ -56,7 +56,7 @@ public class RemovalsRenderMixin {
 
     @Redirect(method={"renderWorld"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerEntity;getEffectFadeFactor(Lnet/minecraft/registry/entry/RegistryEntry;F)F")}, require=1, allow=1)
     private float nausea(ClientPlayerEntity clientPlayerEntity, RegistryEntry<StatusEffect> registryEntry, float f) {
-        return registryEntry.equals((Object)StatusEffects.field_5916) && Removals.removesNauseaWarp() ? 0.0f : clientPlayerEntity.getEffectFadeFactor(registryEntry, f);
+        return registryEntry.equals((Object)StatusEffects.NAUSEA) && Removals.removesNauseaWarp() ? 0.0f : clientPlayerEntity.getEffectFadeFactor(registryEntry, f);
     }
 
     @Inject(method={"getFov"}, at={@At(value="RETURN")}, cancellable=true)

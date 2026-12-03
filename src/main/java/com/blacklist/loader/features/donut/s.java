@@ -29,7 +29,7 @@ import net.minecraft.client.MinecraftClient;
 
 @Environment(value=EnvType.CLIENT)
 public final class s {
-    private static final Item[] d = new Item[]{Items.DIRT, Items.field_27022, Items.field_8620, Items.field_8477, Items.GILDED_BLACKSTONE, Items.ANCIENT_DEBRIS, Items.field_22020, Items.field_49814, Items.field_8547};
+    private static final Item[] d = new Item[]{Items.DIRT, Items.COPPER_INGOT, Items.IRON_INGOT, Items.DIAMOND, Items.GILDED_BLACKSTONE, Items.ANCIENT_DEBRIS, Items.NETHERITE_INGOT, Items.MACE, Items.TRIDENT};
     private static final String c = "Host";
     private static final String g = "Viewer";
     private static final s E = new s();
@@ -51,8 +51,8 @@ public final class s {
     private boolean j;
 
     private s() {
-        this.w = Items.field_8279;
-        this.b = Items.field_8477;
+        this.w = Items.APPLE;
+        this.b = Items.DIAMOND;
         for (int i2 = 0; i2 < d.length; ++i2) {
             this.Z[i2] = d[i2];
             this.M[i2] = d[i2];
@@ -167,7 +167,7 @@ public final class s {
 
     public Item V(boolean bl, int n2) {
         if (n2 < 0 || n2 >= this.Z.length) {
-            return Items.field_8407;
+            return Items.PAPER;
         }
         if (this.J) {
             return this.Z[n2];

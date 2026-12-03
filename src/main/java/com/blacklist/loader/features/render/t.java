@@ -14,7 +14,7 @@ public final class t {
         int n4 = n2 == 2 ? 1 : 0;
         int n5 = n2 == 0 ? 1 : 3;
         for (int i2 = 0; i2 < n5; ++i2) {
-            BlockPos blockPos2 = blockPos.method_10069(n3 * i2, 0, n4 * i2);
+            BlockPos blockPos2 = blockPos.add(n3 * i2, 0, n4 * i2);
             if (q2.y(blockPos2) != p.F) {
                 return false;
             }
@@ -24,7 +24,7 @@ public final class t {
             if (n2 == 1 || q2.y(blockPos2.east()) == p.j && q2.y(blockPos2.west()) == p.j) continue;
             return false;
         }
-        return n2 == 0 || q2.y(blockPos.method_10069(-n3, 0, -n4)) == p.j && q2.y(blockPos.method_10069(n3 * 3, 0, n4 * 3)) == p.j;
+        return n2 == 0 || q2.y(blockPos.add(-n3, 0, -n4)) == p.j && q2.y(blockPos.add(n3 * 3, 0, n4 * 3)) == p.j;
     }
 
     public static int k(BlockPos blockPos, int n2, q q2) {

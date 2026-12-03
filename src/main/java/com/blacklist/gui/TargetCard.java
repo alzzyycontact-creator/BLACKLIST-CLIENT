@@ -71,7 +71,7 @@ public final class TargetCard {
     private static final int R = 36;
     private static final int V = 12;
     private static final int n = 79;
-    private static final EquipmentSlot[] v = new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166, EquipmentSlot.field_6173, EquipmentSlot.field_6171};
+    private static final EquipmentSlot[] v = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
     private static final Animation f = new Animation(1.0);
     private static final Animation I = new Animation(0.0);
     private static final Animation i = new Animation(1.0);

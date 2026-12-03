@@ -941,13 +941,13 @@ extends mt {
 
     @Override
     public boolean I(ScreenHandlerType<?> screenHandlerType) {
-        return screenHandlerType == ScreenHandlerType.field_17328 && this.E();
+        return screenHandlerType == ScreenHandlerType.GENERIC_3X3 && this.E();
     }
 
     @Override
     public void V(ScreenHandlerType<?> screenHandlerType, int n2) {
         c c2 = this.L4;
-        if (c2 == null || screenHandlerType != ScreenHandlerType.field_17328) {
+        if (c2 == null || screenHandlerType != ScreenHandlerType.GENERIC_3X3) {
             return;
         }
         boolean bl = !c2.e.u() || c2.I || c2.F > 0;
@@ -1107,8 +1107,8 @@ extends mt {
     }
 
     private static int A(ItemStack itemStack) {
-        MapIdComponent mapIdComponent = itemStack.isOf(Items.field_8204) ? itemStack.get(DataComponentTypes.field_49646) : null;
-        return mapIdComponent == null ? -1 : mapIdComponent.comp_2315();
+        MapIdComponent mapIdComponent = itemStack.isOf(Items.FILLED_MAP) ? itemStack.get(DataComponentTypes.MAP_ID) : null;
+        return mapIdComponent == null ? -1 : mapIdComponent.id();
     }
 
     private static boolean m(ItemStack itemStack, ItemStack itemStack2) {
@@ -1116,11 +1116,11 @@ extends mt {
     }
 
     private static boolean Y(ItemStack itemStack, ItemStack itemStack2) {
-        return !itemStack.isOf(Items.field_8204) && !itemStack2.isOf(Items.field_8204) || li.N(itemStack, itemStack2);
+        return !itemStack.isOf(Items.FILLED_MAP) && !itemStack2.isOf(Items.FILLED_MAP) || li.N(itemStack, itemStack2);
     }
 
     private static String r(ItemStack itemStack) {
-        return "map=" + mz.A(itemStack) + "/count=" + itemStack.getCount() + "/filled=" + itemStack.isOf(Items.field_8204);
+        return "map=" + mz.A(itemStack) + "/count=" + itemStack.getCount() + "/filled=" + itemStack.isOf(Items.FILLED_MAP);
     }
 
     private static String m(c c2) {

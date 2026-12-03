@@ -86,7 +86,7 @@ public final class RifleRenderer {
         matrixStack.push();
         try {
             if (bl) {
-                playerEntityModel.method_72859(playerEntityRenderState, Arm.field_6183, matrixStack);
+                playerEntityModel.setArmAngle(playerEntityRenderState, Arm.RIGHT, matrixStack);
             } else {
                 playerEntityModel.getRootPart().applyTransform(matrixStack);
                 playerEntityModel.body.applyTransform(matrixStack);

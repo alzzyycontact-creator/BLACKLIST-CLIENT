@@ -48,7 +48,7 @@ public final class SoftParticles {
     private static boolean i;
 
     public static void layout(RenderPipeline.Builder builder) {
-        builder.withShaderDefine("SOFT_PARTICLE").withSampler("SceneDepth").withUniform("ParticleDepth", UniformType.field_60031);
+        builder.withShaderDefine("SOFT_PARTICLE").withSampler("SceneDepth").withUniform("ParticleDepth", UniformType.UNIFORM_BUFFER);
     }
 
     public static boolean available() {
@@ -109,7 +109,7 @@ public final class SoftParticles {
 
     static boolean draw(PreparedRenderType preparedRenderType, StagedVertexBuffer.ExecuteInfo executeInfo) {
         GpuTextureView gpuTextureView;
-        if (!preparedRenderType.pipeline().getShaderDefines().comp_3104().contains("SOFT_PARTICLE")) {
+        if (!preparedRenderType.pipeline().getShaderDefines().flags().contains("SOFT_PARTICLE")) {
             return false;
         }
         if (!Y) {

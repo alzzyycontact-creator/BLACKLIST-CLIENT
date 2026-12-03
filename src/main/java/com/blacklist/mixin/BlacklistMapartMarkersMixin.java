@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class BlacklistMapartMarkersMixin {
     @Inject(method={"update"}, at={@At(value="TAIL")})
     private void blacklistMapartMarkers(MapIdComponent mapIdComponent, MapState mapState, MapRenderState mapRenderState, CallbackInfo callbackInfo) {
-        if (BlacklistMaparts.hidesMarkers(mapIdComponent.comp_2315())) {
+        if (BlacklistMaparts.hidesMarkers(mapIdComponent.id())) {
             mapRenderState.decorations.clear();
         }
     }

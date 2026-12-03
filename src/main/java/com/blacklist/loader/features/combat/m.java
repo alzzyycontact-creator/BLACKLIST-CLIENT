@@ -51,11 +51,11 @@ implements TrapDenial {
             return false;
         }
         BlockState blockState = clientWorld.getBlockState(blockPos);
-        return (blockState.isOf(Blocks.field_10540) || blockState.isOf(Blocks.field_9987)) && clientWorld.isAir(blockPos.up()) && clientWorld.getOtherEntities(null, new Box(blockPos.up()).stretch(0.0, 1.0, 0.0)).isEmpty();
+        return (blockState.isOf(Blocks.OBSIDIAN) || blockState.isOf(Blocks.BEDROCK)) && clientWorld.isAir(blockPos.up()) && clientWorld.getOtherEntities(null, new Box(blockPos.up()).stretch(0.0, 1.0, 0.0)).isEmpty();
     }
 
     public boolean open(ClientWorld clientWorld, BlockPos blockPos) {
-        return PlacementControl.replaceable((BlockPos)blockPos) && clientWorld.canPlace(Blocks.field_10540.getDefaultState(), blockPos, ShapeContext.absent());
+        return PlacementControl.replaceable((BlockPos)blockPos) && clientWorld.canPlace(Blocks.OBSIDIAN.getDefaultState(), blockPos, ShapeContext.absent());
     }
 
     public List<BlockPos> candidates(ClientWorld clientWorld, List<BlockPos> list, List<BlockPos> list2, Vec3d vec3d) {

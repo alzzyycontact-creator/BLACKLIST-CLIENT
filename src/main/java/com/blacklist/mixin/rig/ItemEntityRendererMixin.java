@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(value={ItemEntityRenderer.class})
 public class ItemEntityRendererMixin {
-    @ModifyArg(method={"method_62470(Lnet/minecraft/entity/ItemEntity;Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;F)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;update(Lnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/item/ItemModelManager;)V")}, index=1)
+    @ModifyArg(method={"updateRenderState(Lnet/minecraft/entity/ItemEntity;Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;F)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;update(Lnet/minecraft/entity/Entity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/item/ItemModelManager;)V")}, index=1)
     private ItemStack blacklistRig$applyWorldItemVisualOverrides(Entity entity, ItemStack itemStack, ItemModelManager itemModelManager) {
         return RigHooks.itemEntityVisual((ItemEntity)entity, itemStack);
     }

@@ -28,7 +28,7 @@ public final class SoundUtil {
     }
 
     public static PositionedSoundInstance notificationSound() {
-        return new PositionedSoundInstance(Y, SoundCategory.field_15250, 1.0f, 1.0f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.field_5478, 0.0, 0.0, 0.0, true);
+        return new PositionedSoundInstance(Y, SoundCategory.MASTER, 1.0f, 1.0f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.NONE, 0.0, 0.0, 0.0, true);
     }
 
     public static void playNotification() {
@@ -40,7 +40,7 @@ public final class SoundUtil {
             minecraftClient.execute(SoundUtil::playNotification);
             return;
         }
-        if (minecraftClient.options.getSoundVolume(SoundCategory.field_15250) <= 0.0f) {
+        if (minecraftClient.options.getSoundVolume(SoundCategory.MASTER) <= 0.0f) {
             return;
         }
         try {

@@ -300,7 +300,7 @@ public final class r5 {
                         nativeImage.setColorArgb(i3, i2, this.j.Z()[i2 * this.j.E() + i3]);
                     }
                 }
-                return new TextureContents(nativeImage, new TextureResourceMetadata(true, true, MipmapStrategy.field_64077, 0.0f));
+                return new TextureContents(nativeImage, new TextureResourceMetadata(true, true, MipmapStrategy.MEAN, 0.0f));
             }
             catch (RuntimeException runtimeException) {
                 nativeImage.close();

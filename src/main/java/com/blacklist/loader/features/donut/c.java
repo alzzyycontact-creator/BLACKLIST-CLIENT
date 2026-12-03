@@ -23,7 +23,7 @@ public class c {
     private static final c C = new c();
     public Item B = Items.STONE;
     public Item v = Items.COBBLESTONE;
-    public Item J = Items.field_8477;
+    public Item J = Items.DIAMOND;
     public e Q = e.q;
     public boolean k;
     private final lj O = new lj(true);
@@ -164,8 +164,8 @@ public class c {
             itemStack2 = itemStack3.copyWithCount(itemStack.getCount());
             break;
         }
-        if (bl && itemStack.contains(DataComponentTypes.field_49631)) {
-            itemStack2.set(DataComponentTypes.field_49631, itemStack.get(DataComponentTypes.field_49631));
+        if (bl && itemStack.contains(DataComponentTypes.CUSTOM_NAME)) {
+            itemStack2.set(DataComponentTypes.CUSTOM_NAME, itemStack.get(DataComponentTypes.CUSTOM_NAME));
         }
         return itemStack2;
     }
@@ -205,7 +205,7 @@ public class c {
     }
 
     public boolean T(ItemStack itemStack) {
-        return (itemStack.isOf(Items.field_8705) || itemStack.isOf(Items.field_8187)) && this.X(itemStack).isOf(Items.field_8288);
+        return (itemStack.isOf(Items.WATER_BUCKET) || itemStack.isOf(Items.LAVA_BUCKET)) && this.X(itemStack).isOf(Items.TOTEM_OF_UNDYING);
     }
 
     public ItemStack U(LivingEntity livingEntity, ItemStack itemStack) {

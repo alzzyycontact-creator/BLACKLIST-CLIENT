@@ -11,7 +11,7 @@
  *  com.mojang.blaze3d.textures.GpuTextureView
  *  com.mojang.blaze3d.textures.TextureFormat
  *  com.mojang.blaze3d.vertex.VertexFormat
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  com.mojang.blaze3d.vertex.VertexFormatElement
  *  net.minecraft.client.texture.NativeImage
  *  net.minecraft.client.texture.NativeImage$Format
@@ -308,7 +308,7 @@ public final class UiGoo {
 
     private static final class Pipeline {
         static final VertexFormat FORMAT = VertexFormat.builder().add("Position", VertexFormatElement.POSITION).add("UV0", VertexFormatElement.UV0).add("Color", VertexFormatElement.COLOR).add("UV1", VertexFormatElement.UV1).add("UV2", VertexFormatElement.UV2).build();
-        static final RenderPipeline GOO = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"gui_goo")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/goo")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/goo")).withVertexFormat(FORMAT, VertexFormat.class_5596.field_27382).build();
+        static final RenderPipeline GOO = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"gui_goo")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/goo")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/goo")).withVertexFormat(FORMAT, VertexFormat.DrawMode.QUADS).build();
 
         private Pipeline() {
         }
@@ -350,7 +350,7 @@ public final class UiGoo {
             this.bounds = screenRect2;
         }
 
-        public RenderPipeline comp_4055() {
+        public RenderPipeline pipeline() {
             return Pipeline.GOO;
         }
 
@@ -363,7 +363,7 @@ public final class UiGoo {
 
 
 
-        public TextureSetup comp_4056() {
+        public TextureSetup textureSetup() {
             return this.textureSetup;
         }
 
@@ -399,11 +399,11 @@ public final class UiGoo {
             return this.clock;
         }
 
-        public ScreenRect comp_4069() {
+        public ScreenRect scissorArea() {
             return this.scissorArea;
         }
 
-        public ScreenRect comp_4274() {
+        public ScreenRect bounds() {
             return this.bounds;
         }
     }

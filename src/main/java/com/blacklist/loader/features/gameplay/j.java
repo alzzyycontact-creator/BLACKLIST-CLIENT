@@ -160,7 +160,7 @@ implements ElytraSwapCycle {
     private void b(ClientPlayerEntity clientPlayerEntity) {
         boolean bl;
         if (this.P == null) {
-            this.P = new ItemStack(Items.field_8634);
+            this.P = new ItemStack(Items.ENDER_PEARL);
         }
         if ((bl = clientPlayerEntity.getItemCooldownManager().isCoolingDown(this.P)) && !this.E) {
             this.v = Math.max(this.v, this.C + 40L);
@@ -256,7 +256,7 @@ implements ElytraSwapCycle {
             return;
         }
         ClientPlayerEntity clientPlayerEntity = j.p().player;
-        boolean bl2 = bl = j.N(clientPlayerEntity.getEquippedStack(EquipmentSlot.field_6174)) > 0;
+        boolean bl2 = bl = j.N(clientPlayerEntity.getEquippedStack(EquipmentSlot.CHEST)) > 0;
         if (!this.E(n2) || !j.d(clientPlayerEntity)) {
             return;
         }

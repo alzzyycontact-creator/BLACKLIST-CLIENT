@@ -71,8 +71,8 @@ public final class EntityHealth {
             return -1;
         }
         Scoreboard scoreboard2 = clientWorld.getScoreboard();
-        int n = EntityHealth.O(scoreboard2, scoreboard2.getObjectiveForSlot(ScoreboardDisplaySlot.field_45158), y, playerEntity);
-        return n > 0 ? n : EntityHealth.O(scoreboard2, scoreboard2.getObjectiveForSlot(ScoreboardDisplaySlot.field_45156), V, playerEntity);
+        int n = EntityHealth.O(scoreboard2, scoreboard2.getObjectiveForSlot(ScoreboardDisplaySlot.BELOW_NAME), y, playerEntity);
+        return n > 0 ? n : EntityHealth.O(scoreboard2, scoreboard2.getObjectiveForSlot(ScoreboardDisplaySlot.LIST), V, playerEntity);
     }
 
     private static int O(Scoreboard scoreboard2, ScoreboardObjective scoreboardObjective, TitleCheck titleCheck, PlayerEntity playerEntity) {
@@ -92,7 +92,7 @@ public final class EntityHealth {
         }
 
         boolean tracksHealth(ScoreboardObjective scoreboardObjective) {
-            if (scoreboardObjective.getRenderType() == ScoreboardCriterion.RenderType.field_1471) {
+            if (scoreboardObjective.getRenderType() == ScoreboardCriterion.RenderType.HEARTS) {
                 return true;
             }
             Text text = scoreboardObjective.getDisplayName();

@@ -71,7 +71,7 @@ implements DamageLabels {
         Entity entity;
         block5: {
             block4: {
-                entity = clientWorld.getEntityById(entityDamageS2CPacket.comp_1267());
+                entity = clientWorld.getEntityById(entityDamageS2CPacket.entityId());
                 if (!(entity instanceof LivingEntity)) break block4;
                 livingEntity = (LivingEntity)entity;
                 if (entity != playerEntity || bl) break block5;

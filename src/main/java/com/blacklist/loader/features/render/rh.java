@@ -51,8 +51,8 @@ implements ShoulderView {
         Vec3d vec3d6 = vec3d3.add(0.0, (double)entity.getHeight() * 0.6 + d4 * (double)f8, 0.0);
         double d7 = (double)(bl ? 1 : -1) * d3 * (double)f8;
         Vec3d vec3d7 = vec3d6.subtract(vec3d4.multiply(d2 * (double)f8)).add(vec3d5.multiply(d7));
-        BlockHitResult blockHitResult = entity.getEntityWorld().raycast(new RaycastContext(vec3d6, vec3d7, RaycastContext.ShapeType.field_23142, RaycastContext.FluidHandling.field_1348, entity));
-        if (blockHitResult.getType() != HitResult.Type.field_1333) {
+        BlockHitResult blockHitResult = entity.getEntityWorld().raycast(new RaycastContext(vec3d6, vec3d7, RaycastContext.ShapeType.VISUAL, RaycastContext.FluidHandling.NONE, entity));
+        if (blockHitResult.getType() != HitResult.Type.MISS) {
             vec3d2 = blockHitResult.getPos().subtract(vec3d6);
             double d8 = vec3d2.length();
             vec3d7 = d8 < 1.0E-4 ? vec3d6 : vec3d6.add(vec3d2.multiply(Math.max(0.0, d8 - 0.2) / d8));

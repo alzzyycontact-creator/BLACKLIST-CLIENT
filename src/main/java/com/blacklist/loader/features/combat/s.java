@@ -125,8 +125,8 @@ implements AnchorPlanner {
     private void a(AnchorPlanner.Host host, e e2) {
         BlockState blockState = this.a.world.getBlockState(e2.x());
         BlockPos blockPos = e2.x();
-        if (!blockState.isOf(Blocks.field_23152)) {
-            this.I(host, true, blockPos, Items.RESPAWN_ANCHOR, "anchor placement", () -> this.a.world.getBlockState(blockPos).isOf(Blocks.field_23152));
+        if (!blockState.isOf(Blocks.RESPAWN_ANCHOR)) {
+            this.I(host, true, blockPos, Items.RESPAWN_ANCHOR, "anchor placement", () -> this.a.world.getBlockState(blockPos).isOf(Blocks.RESPAWN_ANCHOR));
         } else if (blockState.get(RespawnAnchorBlock.CHARGES) == 0) {
             this.I(host, false, blockPos, Items.GLOWSTONE, "anchor charge", () -> this.m(blockPos) > 0);
         } else if (e2.q() != null && PlacementControl.replaceable((BlockPos)e2.q())) {
@@ -142,7 +142,7 @@ implements AnchorPlanner {
                 host.status("A hotbar item other than glowstone is required to detonate");
                 return;
             }
-            this.I(host, false, blockPos, item2, "detonation", () -> !this.a.world.getBlockState(blockPos).isOf(Blocks.field_23152));
+            this.I(host, false, blockPos, item2, "detonation", () -> !this.a.world.getBlockState(blockPos).isOf(Blocks.RESPAWN_ANCHOR));
         }
     }
 
@@ -168,12 +168,12 @@ implements AnchorPlanner {
     }
 
     private boolean T(BlockPos blockPos) {
-        return Boolean.TRUE.equals(this.a.world.method_75728().getAttributeValue(EnvironmentAttributes.field_63757, blockPos));
+        return Boolean.TRUE.equals(this.a.world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, blockPos));
     }
 
     private int m(BlockPos blockPos) {
         BlockState blockState = this.a.world.getBlockState(blockPos);
-        return blockState.isOf(Blocks.field_23152) ? blockState.get(RespawnAnchorBlock.CHARGES) : 0;
+        return blockState.isOf(Blocks.RESPAWN_ANCHOR) ? blockState.get(RespawnAnchorBlock.CHARGES) : 0;
     }
 
     private static Item U(AnchorPlanner.Host host) {
@@ -243,7 +243,7 @@ implements AnchorPlanner {
     }
 
     private e k(AnchorPlanner.Host host, e e2, List<LivingEntity> list) {
-        boolean bl = this.a.world.getBlockState(e2.x()).isOf(Blocks.field_23152);
+        boolean bl = this.a.world.getBlockState(e2.x()).isOf(Blocks.RESPAWN_ANCHOR);
         if (!bl && !PlacementControl.replaceable((BlockPos)e2.x()) || this.T(e2.x())) {
             return null;
         }
@@ -294,9 +294,9 @@ implements AnchorPlanner {
             for (int i2 = -1; i2 <= 2; ++i2) {
                 for (int i3 = -2; i3 <= 2; ++i3) {
                     for (int i4 = -2; i4 <= 2; ++i4) {
-                        BlockPos object3 = blockPos.method_10069(i3, i2, i4);
+                        BlockPos object3 = blockPos.add(i3, i2, i4);
                         if (!hashSet.add(object3) || !this.a.world.isChunkLoaded(object3) || vec3d.squaredDistanceTo(Vec3d.ofCenter(object3)) > (d2 + 1.0) * (d2 + 1.0) || this.T(object3)) continue;
-                        boolean bl3 = this.a.world.getBlockState(object3).isOf(Blocks.field_23152);
+                        boolean bl3 = this.a.world.getBlockState(object3).isOf(Blocks.RESPAWN_ANCHOR);
                         if (bl3) {
                             ++n2;
                         }
@@ -322,7 +322,7 @@ implements AnchorPlanner {
         block5: for (G g10 : arrayList) {
             if (object != null && g10.q() <= ((e)object).S()) break;
             BlockPos blockPos = g10.n();
-            boolean bl4 = this.a.world.getBlockState(blockPos).isOf(Blocks.field_23152);
+            boolean bl4 = this.a.world.getBlockState(blockPos).isOf(Blocks.RESPAWN_ANCHOR);
             e e2 = s.V(blockPos, null, list, 0.0, 0.0);
             if (e2 == null) continue;
             d5 = Math.max(d5, e2.n());
@@ -398,7 +398,7 @@ implements AnchorPlanner {
         double d2 = this.H(host);
         for (Vec3d vec3d2 : AutoCrystal.aimPoints((BlockPos)blockPos, (Vec3d)vec3d)) {
             BlockHitResult blockHitResult;
-            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || box.raycast(vec3d, vec3d2).isPresent() || (blockHitResult = this.a.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.a.player))).getType() != HitResult.Type.field_1333 && !blockHitResult.getBlockPos().equals(blockPos)) continue;
+            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || box.raycast(vec3d, vec3d2).isPresent() || (blockHitResult = this.a.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.a.player))).getType() != HitResult.Type.MISS && !blockHitResult.getBlockPos().equals(blockPos)) continue;
             return true;
         }
         return false;

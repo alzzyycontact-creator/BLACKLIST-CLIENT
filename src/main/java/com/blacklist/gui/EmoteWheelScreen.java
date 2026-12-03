@@ -141,7 +141,7 @@ implements ClientInterfaceScreen {
     }
 
     public boolean mouseClicked(Click click, boolean bl) {
-        this.d(click.comp_4798(), click.comp_4799());
+        this.d(click.x(), click.y());
         if (KeyCodes.button(click) == 0) {
             this.k();
         } else {

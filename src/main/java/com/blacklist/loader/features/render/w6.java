@@ -387,7 +387,7 @@ implements HugCompanion {
 
     private void V(boolean bl) {
         this.c.setSneaking(bl);
-        this.c.setPose(bl ? EntityPose.field_18081 : EntityPose.field_18076);
+        this.c.setPose(bl ? EntityPose.CROUCHING : EntityPose.STANDING);
     }
 
     private Vec3d g(ClientPlayerEntity clientPlayerEntity) {
@@ -424,7 +424,7 @@ implements HugCompanion {
         double d3 = (clientPlayerEntity.getZ() + this.c.getZ()) / 2.0;
         double d4 = Math.max(clientPlayerEntity.getEyeY(), this.c.getEyeY()) + 0.45;
         for (int i2 = 0; i2 < n2; ++i2) {
-            clientWorld.addParticleClient(ParticleTypes.field_11201, d2 + (this.Q.nextDouble() - 0.5) * 0.6, d4 + this.Q.nextDouble() * 0.25, d3 + (this.Q.nextDouble() - 0.5) * 0.6, 0.0, 0.02, 0.0);
+            clientWorld.addParticleClient(ParticleTypes.HEART, d2 + (this.Q.nextDouble() - 0.5) * 0.6, d4 + this.Q.nextDouble() * 0.25, d3 + (this.Q.nextDouble() - 0.5) * 0.6, 0.0, 0.02, 0.0);
         }
     }
 
@@ -479,7 +479,7 @@ implements HugCompanion {
         if (this.c == null) {
             return;
         }
-        EntityAttributeInstance entityAttributeInstance = this.c.getAttributeInstance(EntityAttributes.field_47760);
+        EntityAttributeInstance entityAttributeInstance = this.c.getAttributeInstance(EntityAttributes.SCALE);
         if (entityAttributeInstance != null) {
             entityAttributeInstance.setBaseValue(choice.height() / 100.0);
         }
@@ -508,7 +508,7 @@ implements HugCompanion {
         }
         this.V = "Looking up " + string + "...";
         MinecraftClient minecraftClient = w6.y();
-        CompletableFuture.supplyAsync(() -> minecraftClient.getApiServices().comp_4624().getProfileByName(string), Util.getDownloadWorkerExecutor()).whenComplete((optional, throwable) -> minecraftClient.execute(() -> this.B(l9, string, (Optional<GameProfile>)optional, (Throwable)throwable)));
+        CompletableFuture.supplyAsync(() -> minecraftClient.getApiServices().profileResolver().getProfileByName(string), Util.getDownloadWorkerExecutor()).whenComplete((optional, throwable) -> minecraftClient.execute(() -> this.B(l9, string, (Optional<GameProfile>)optional, (Throwable)throwable)));
     }
 
     private void B(long l5, String string, Optional<GameProfile> optional, Throwable throwable) {
@@ -529,7 +529,7 @@ implements HugCompanion {
     }
 
     public static SkinTextures m(String string2) {
-        return P.computeIfAbsent(string2, string -> new SkinTextures(new AssetInfo.TextureAssetInfo(Identifier.ofVanilla("entity/player/slim/" + string.toLowerCase(Locale.ROOT))), null, null, PlayerSkinType.field_41122, true));
+        return P.computeIfAbsent(string2, string -> new SkinTextures(new AssetInfo.TextureAssetInfo(Identifier.ofVanilla("entity/player/slim/" + string.toLowerCase(Locale.ROOT))), null, null, PlayerSkinType.SLIM, true));
     }
 
     private float N(float f2) {

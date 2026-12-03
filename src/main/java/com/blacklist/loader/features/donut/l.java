@@ -1042,8 +1042,8 @@ implements OrderRun {
             return;
         }
         boolean bl = InteractionController.useNow((Module)this.i, () -> {
-            if (this.m.interactionManager.interactBlock(this.m.player, Hand.field_5808, blockHitResult).isAccepted()) {
-                Swings.use((LivingEntity)this.m.player, (Hand)Hand.field_5808);
+            if (this.m.interactionManager.interactBlock(this.m.player, Hand.MAIN_HAND, blockHitResult).isAccepted()) {
+                Swings.use((LivingEntity)this.m.player, (Hand)Hand.MAIN_HAND);
             }
         }, () -> this.m.currentScreen == null);
         if (bl) {
@@ -1405,8 +1405,8 @@ implements OrderRun {
         }
         List<Entity> list = this.m.world.getOtherEntities(this.m.player, new Box(this.v).union(new Box(vec3d3, vec3d3)).expand(1.0), entity -> entity.canHit() && !entity.isSpectator());
         return com.blacklist.loader.features.donut.l.W(this.v, vec3d3, d2, (vec3d, vec3d2) -> {
-            BlockHitResult blockHitResult = this.m.world.raycast(new RaycastContext((Vec3d)vec3d, (Vec3d)vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.m.player));
-            if (blockHitResult.getType() != HitResult.Type.field_1332) {
+            BlockHitResult blockHitResult = this.m.world.raycast(new RaycastContext((Vec3d)vec3d, (Vec3d)vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.m.player));
+            if (blockHitResult.getType() != HitResult.Type.BLOCK) {
                 return null;
             }
             for (Entity entity : list) {
@@ -1444,7 +1444,7 @@ implements OrderRun {
             BlockHitResult blockHitResult;
             BlockHitResult blockHitResult2;
             Vec3d vec3d5 = vec3d4.subtract(vec3d);
-            if (vec3d5.lengthSquared() < 1.0E-8 || (blockHitResult2 = biFunction.apply(vec3d, vec3d.add(vec3d5.normalize().multiply(d2)))) == null || blockHitResult2.getType() != HitResult.Type.field_1332 || !blockHitResult2.getBlockPos().equals(blockPos) || vec3d.squaredDistanceTo(blockHitResult2.getPos()) > d2 * d2 + 1.0E-7 || (blockHitResult = biFunction.apply(vec3d, vec3d.add(Vec3d.fromPolar((fArray = RotationController.toward((Vec3d)vec3d, (Vec3d)com.blacklist.loader.features.donut.l.x(blockPos, blockHitResult2)))[1], fArray[0]).multiply(d2)))) == null || blockHitResult.getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals(blockPos) || !(vec3d.squaredDistanceTo(blockHitResult.getPos()) <= d2 * d2 + 1.0E-7)) continue;
+            if (vec3d5.lengthSquared() < 1.0E-8 || (blockHitResult2 = biFunction.apply(vec3d, vec3d.add(vec3d5.normalize().multiply(d2)))) == null || blockHitResult2.getType() != HitResult.Type.BLOCK || !blockHitResult2.getBlockPos().equals(blockPos) || vec3d.squaredDistanceTo(blockHitResult2.getPos()) > d2 * d2 + 1.0E-7 || (blockHitResult = biFunction.apply(vec3d, vec3d.add(Vec3d.fromPolar((fArray = RotationController.toward((Vec3d)vec3d, (Vec3d)com.blacklist.loader.features.donut.l.x(blockPos, blockHitResult2)))[1], fArray[0]).multiply(d2)))) == null || blockHitResult.getType() != HitResult.Type.BLOCK || !blockHitResult.getBlockPos().equals(blockPos) || !(vec3d.squaredDistanceTo(blockHitResult.getPos()) <= d2 * d2 + 1.0E-7)) continue;
             return blockHitResult2;
         }
         return null;
@@ -1530,12 +1530,12 @@ implements OrderRun {
     }
 
     private static List<String> E(ItemStack itemStack) {
-        LoreComponent loreComponent = itemStack.get(DataComponentTypes.field_49632);
+        LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
         if (loreComponent == null) {
             return List.of();
         }
         ArrayList<String> arrayList = new ArrayList<String>();
-        for (Text text : loreComponent.comp_2400()) {
+        for (Text text : loreComponent.lines()) {
             arrayList.add(text.getString());
         }
         return arrayList;

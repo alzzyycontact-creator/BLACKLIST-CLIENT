@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={PlayerEntityRenderer.class})
 public abstract class EmoteAvatarMixin {
-    @Inject(method={"method_62604(Lnet/minecraft/entity/PlayerLikeEntity;Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;F)V"}, at={@At(value="TAIL")})
+    @Inject(method={"updateRenderState(Lnet/minecraft/entity/PlayerLikeEntity;Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;F)V"}, at={@At(value="TAIL")})
     private void blacklist$extractEmote(PlayerLikeEntity playerLikeEntity, PlayerEntityRenderState playerEntityRenderState, float f, CallbackInfo callbackInfo) {
         try {
             Emotes.extract(playerLikeEntity, playerEntityRenderState, f);
@@ -66,7 +66,7 @@ public abstract class EmoteAvatarMixin {
         }
     }
 
-    @Inject(method={"method_4212(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;FF)V"}, at={@At(value="RETURN")})
+    @Inject(method={"setupTransforms(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;FF)V"}, at={@At(value="RETURN")})
     private void blacklist$emoteBody(PlayerEntityRenderState playerEntityRenderState, MatrixStack matrixStack, float f, float f2, CallbackInfo callbackInfo) {
         EmoteRenderState emoteRenderState = (EmoteRenderState)playerEntityRenderState;
         if (emoteRenderState.blacklist$emoteWeight() > 0.0f) {

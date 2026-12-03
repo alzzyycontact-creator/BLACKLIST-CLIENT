@@ -146,7 +146,7 @@ extends Module {
 
     private static boolean h(PlayerEntity playerEntity) {
         ItemStack itemStack = playerEntity.getMainHandStack();
-        return itemStack.isIn(ItemTags.field_42611) || itemStack.isIn(ItemTags.field_42612) || itemStack.isIn(ItemTags.field_63257) || itemStack.isOf(Items.field_49814) || itemStack.isOf(Items.field_8547);
+        return itemStack.isIn(ItemTags.SWORDS) || itemStack.isIn(ItemTags.AXES) || itemStack.isIn(ItemTags.SPEARS) || itemStack.isOf(Items.MACE) || itemStack.isOf(Items.TRIDENT);
     }
 
     public static void nativeAttack(PlayerEntity playerEntity, Entity entity2) {

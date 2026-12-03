@@ -130,14 +130,14 @@ implements StrafeOrbit {
         }
         Vec3d vec3d = this.P(host);
         Vec2f vec2f = f.K(vec3d, clientPlayerEntity.getYaw());
-        return this.Y(clientPlayerEntity, playerInput, vec2f, new PlayerInput(vec2f.y > 0.1f, vec2f.y < -0.1f, vec2f.x > 0.1f, vec2f.x < -0.1f, playerInput.comp_3163() || this.R(host, clientPlayerEntity, vec3d.lengthSquared() > 0.0), playerInput.sneak(), playerInput.comp_3165()));
+        return this.Y(clientPlayerEntity, playerInput, vec2f, new PlayerInput(vec2f.y > 0.1f, vec2f.y < -0.1f, vec2f.x > 0.1f, vec2f.x < -0.1f, playerInput.jump() || this.R(host, clientPlayerEntity, vec3d.lengthSquared() > 0.0), playerInput.sneak(), playerInput.sprint()));
     }
 
     private PlayerInput Z(StrafeOrbit.Host host, ClientPlayerEntity clientPlayerEntity, PlayerInput playerInput) {
         float[] fArray = this.v(host);
         boolean bl = fArray[0] > 0.0f;
         boolean bl2 = fArray[0] != 0.0f || fArray[1] != 0.0f;
-        return this.Y(clientPlayerEntity, playerInput, new Vec2f(fArray[1], fArray[0]).normalize(), new PlayerInput(bl, fArray[0] < 0.0f, fArray[1] > 0.0f, fArray[1] < 0.0f, playerInput.comp_3163() || this.R(host, clientPlayerEntity, bl2), playerInput.sneak(), bl && !clientPlayerEntity.horizontalCollision));
+        return this.Y(clientPlayerEntity, playerInput, new Vec2f(fArray[1], fArray[0]).normalize(), new PlayerInput(bl, fArray[0] < 0.0f, fArray[1] > 0.0f, fArray[1] < 0.0f, playerInput.jump() || this.R(host, clientPlayerEntity, bl2), playerInput.sneak(), bl && !clientPlayerEntity.horizontalCollision));
     }
 
     private boolean R(StrafeOrbit.Host host, ClientPlayerEntity clientPlayerEntity, boolean bl) {

@@ -454,7 +454,7 @@ extends Module {
         if (Aura.mc.interactionManager != null && Aura.mc.interactionManager.isBreakingBlock()) {
             return true;
         }
-        return Aura.mc.options != null && Aura.mc.options.attackKey.isPressed() && Aura.mc.crosshairTarget != null && Aura.mc.crosshairTarget.getType() == HitResult.Type.field_1332;
+        return Aura.mc.options != null && Aura.mc.options.attackKey.isPressed() && Aura.mc.crosshairTarget != null && Aura.mc.crosshairTarget.getType() == HitResult.Type.BLOCK;
     }
 
     private boolean I2() {
@@ -485,16 +485,16 @@ extends Module {
         if (aura == null || !aura.isRuntimeActive() || livingEntity == null || clientPlayerEntity == null) {
             return playerInput;
         }
-        float f = playerInput.comp_3159() == playerInput.comp_3160() ? 0.0f : (playerInput.comp_3159() ? 1.0f : -1.0f);
-        boolean bl = playerInput.comp_3165();
+        float f = playerInput.forward() == playerInput.backward() ? 0.0f : (playerInput.forward() ? 1.0f : -1.0f);
+        boolean bl = playerInput.sprint();
         if (auraControl.resetting(clientPlayerEntity)) {
             bl = false;
         } else if (aura.o.is("Keep Sprint") && f > 0.0f && !playerInput.sneak() && !clientPlayerEntity.horizontalCollision && !clientPlayerEntity.isTouchingWater() && !clientPlayerEntity.isSubmergedInWater()) {
             bl = true;
-        } else if (aura.o.is("Legit") && (playerInput.comp_3165() || Aura.getMc().options != null && Aura.getMc().options.sprintKey.isPressed()) && f > 0.0f && !playerInput.sneak() && !clientPlayerEntity.horizontalCollision) {
+        } else if (aura.o.is("Legit") && (playerInput.sprint() || Aura.getMc().options != null && Aura.getMc().options.sprintKey.isPressed()) && f > 0.0f && !playerInput.sneak() && !clientPlayerEntity.horizontalCollision) {
             bl = true;
         }
-        PlayerInput playerInput2 = new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163(), playerInput.sneak(), bl);
+        PlayerInput playerInput2 = new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), playerInput.sneak(), bl);
         if (CameraState.owner() == CameraState.Owner.AURA) {
             double d = livingEntity.getX() - clientPlayerEntity.getX();
             double d2 = livingEntity.getZ() - clientPlayerEntity.getZ();
@@ -510,15 +510,15 @@ extends Module {
         if (this.J.is("Target") || this.d.is("None")) {
             return playerInput;
         }
-        float f5 = playerInput.comp_3159() == playerInput.comp_3160() ? 0.0f : (f4 = playerInput.comp_3159() ? 1.0f : -1.0f);
-        float f6 = playerInput.comp_3161() == playerInput.comp_3162() ? 0.0f : (f3 = playerInput.comp_3161() ? 1.0f : -1.0f);
+        float f5 = playerInput.forward() == playerInput.backward() ? 0.0f : (f4 = playerInput.forward() ? 1.0f : -1.0f);
+        float f6 = playerInput.left() == playerInput.right() ? 0.0f : (f3 = playerInput.left() ? 1.0f : -1.0f);
         if (f4 == 0.0f && f3 == 0.0f) {
             return playerInput;
         }
         double d2 = this.d.is("Targeted") && f4 > 0.0f && f3 == 0.0f ? d : MathHelper.wrapDegrees((double)Math.toDegrees(Aura.keyDirection(f2, f4, f3)));
         float[] fArray = Aura.correctedKeys(d2, f);
         input2.movementVector = new Vec2f(fArray[1], fArray[0]).normalize();
-        return new PlayerInput(fArray[0] > 0.0f, fArray[0] < 0.0f, fArray[1] > 0.0f, fArray[1] < 0.0f, playerInput.comp_3163(), playerInput.sneak(), playerInput.comp_3165());
+        return new PlayerInput(fArray[0] > 0.0f, fArray[0] < 0.0f, fArray[1] > 0.0f, fArray[1] < 0.0f, playerInput.jump(), playerInput.sneak(), playerInput.sprint());
     }
 
     public static double keyDirection(float f, float f2, float f3) {

@@ -6,10 +6,10 @@
  *  com.mojang.blaze3d.systems.CommandEncoder
  *  com.mojang.blaze3d.systems.GpuDevice
  *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.systems.RenderSystem$class_5590
+ *  com.mojang.blaze3d.systems.RenderSystem$ShapeIndexBuffer
  *  com.mojang.blaze3d.vertex.VertexFormat
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5595
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$IndexType
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.render.BufferBuilder
  *  net.minecraft.client.render.VertexConsumer
  *  com.mojang.blaze3d.systems.VertexSorter
@@ -48,7 +48,7 @@ implements AutoCloseable {
         this.W = n;
     }
 
-    public Draw appendDraw(VertexFormat vertexFormat, VertexFormat.class_5596 vertexFormat3, VertexSorter vertexSorter) {
+    public Draw appendDraw(VertexFormat vertexFormat, VertexFormat.DrawMode vertexFormat3, VertexSorter vertexSorter) {
         if (this.p == this.r.size()) {
             this.r.add(new Draw(Math.min(this.W, 65536)));
         }
@@ -87,9 +87,9 @@ implements AutoCloseable {
             }
             Storage storage = this.G.get(n);
             try (BuiltBuffer builtBuffer2 = builtBuffer;){
-                VertexFormat.class_5595 vertexFormat2;
+                VertexFormat.IndexType vertexFormat2;
                 GpuBuffer gpuBuffer;
-                if (draw.sorting != null && builtBuffer.getDrawParameters().comp_752() == VertexFormat.class_5596.field_27382) {
+                if (draw.sorting != null && builtBuffer.getDrawParameters().mode() == VertexFormat.DrawMode.QUADS) {
                     builtBuffer.sortQuads(draw.bytes, draw.sorting);
                 }
                 ByteBuffer byteBuffer = builtBuffer.getBuffer();
@@ -102,8 +102,8 @@ implements AutoCloseable {
                 commandEncoder.writeToBuffer(storage.vertices.slice(0L, (long)byteBuffer.remaining()), byteBuffer);
                 ByteBuffer byteBuffer2 = builtBuffer.getSortedBuffer();
                 if (byteBuffer2 == null) {
-                    RenderSystem.class_5590 renderSystem = RenderSystem.getSequentialBuffer((VertexFormat.class_5596)builtBuffer.getDrawParameters().comp_752());
-                    gpuBuffer = renderSystem.getIndexBuffer(builtBuffer.getDrawParameters().comp_751());
+                    RenderSystem.ShapeIndexBuffer renderSystem = RenderSystem.getSequentialBuffer((VertexFormat.DrawMode)builtBuffer.getDrawParameters().mode());
+                    gpuBuffer = renderSystem.getIndexBuffer(builtBuffer.getDrawParameters().indexCount());
                     vertexFormat2 = renderSystem.getIndexType();
                 } else {
                     if (storage.indices == null || storage.indices.size() < (long)byteBuffer2.remaining()) {
@@ -114,9 +114,9 @@ implements AutoCloseable {
                     }
                     commandEncoder.writeToBuffer(storage.indices.slice(0L, (long)byteBuffer2.remaining()), byteBuffer2);
                     gpuBuffer = storage.indices;
-                    vertexFormat2 = builtBuffer.getDrawParameters().comp_753();
+                    vertexFormat2 = builtBuffer.getDrawParameters().indexType();
                 }
-                draw.info = new ExecuteInfo(storage.vertices, gpuBuffer, vertexFormat2, builtBuffer.getDrawParameters().comp_751(), 0, 0);
+                draw.info = new ExecuteInfo(storage.vertices, gpuBuffer, vertexFormat2, builtBuffer.getDrawParameters().indexCount(), 0, 0);
                 continue;
             }
         }
@@ -170,7 +170,7 @@ implements AutoCloseable {
         }
     }
 
-    public record ExecuteInfo(GpuBuffer vertexBuffer, GpuBuffer indexBuffer, VertexFormat.class_5595 indexType, int indexCount, int firstIndex, int baseVertex) {
+    public record ExecuteInfo(GpuBuffer vertexBuffer, GpuBuffer indexBuffer, VertexFormat.IndexType indexType, int indexCount, int firstIndex, int baseVertex) {
     }
 
     private static final class Storage {

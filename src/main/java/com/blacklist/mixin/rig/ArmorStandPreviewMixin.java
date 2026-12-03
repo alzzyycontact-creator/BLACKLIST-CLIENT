@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={ArmorStandEntityRenderer.class})
 public class ArmorStandPreviewMixin {
-    @Inject(method={"method_62375(Lnet/minecraft/entity/decoration/ArmorStandEntity;Lnet/minecraft/client/render/entity/state/ArmorStandEntityRenderState;F)V"}, at={@At(value="TAIL")})
+    @Inject(method={"updateRenderState(Lnet/minecraft/entity/decoration/ArmorStandEntity;Lnet/minecraft/client/render/entity/state/ArmorStandEntityRenderState;F)V"}, at={@At(value="TAIL")})
     private void blacklistRig$armor(ArmorStandEntity armorStandEntity, ArmorStandEntityRenderState armorStandEntityRenderState, float f, CallbackInfo callbackInfo) {
         ItemStack[] ItemStackArray = RigHooks.standArmor(armorStandEntity);
         if (ItemStackArray == null) {

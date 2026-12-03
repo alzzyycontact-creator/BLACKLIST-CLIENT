@@ -76,7 +76,7 @@ public class HeldItemRendererMixin {
     @Unique
     private float R;
     @Unique
-    private Hand m = Hand.field_5808;
+    private Hand m = Hand.MAIN_HAND;
 
     @Inject(method={"renderItem"}, at={@At(value="HEAD")})
     private void blacklistItemScale(LivingEntity livingEntity, ItemStack itemStack, ItemDisplayContext itemDisplayContext, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, CallbackInfo callbackInfo) {
@@ -87,9 +87,9 @@ public class HeldItemRendererMixin {
         }
         ViewModel viewModel = ViewModel.getInstance();
         if (viewModel != null && viewModel.isRuntimeActive()) {
-            viewModel.shapeItem(matrixStack, this.m, itemDisplayContext == ItemDisplayContext.field_4321);
+            viewModel.shapeItem(matrixStack, this.m, itemDisplayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND);
         }
-        if ((animations = Animations.getInstance()) != null && !itemStack.isEmpty() && !itemStack.contains(DataComponentTypes.field_49646)) {
+        if ((animations = Animations.getInstance()) != null && !itemStack.isEmpty() && !itemStack.contains(DataComponentTypes.MAP_ID)) {
             animations.itemSpin(matrixStack);
         }
     }
@@ -104,7 +104,7 @@ public class HeldItemRendererMixin {
         OrderedRenderCommandQueue orderedRenderCommandQueue3;
         OrderedRenderCommandQueue orderedRenderCommandQueue4 = orderedRenderCommandQueue3 = itemDisplayContext.isFirstPerson() && livingEntity == MinecraftClient.getInstance().player ? ModelVisualRenderer.firstPersonItems(orderedRenderCommandQueue) : orderedRenderCommandQueue;
         if (itemDisplayContext.isFirstPerson() && livingEntity == MinecraftClient.getInstance().player) {
-            HandPlacement.captureItem(this.m, itemDisplayContext == ItemDisplayContext.field_4321, matrixStack, itemRenderState);
+            HandPlacement.captureItem(this.m, itemDisplayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND, matrixStack, itemRenderState);
         }
         if (itemDisplayContext.isFirstPerson() && livingEntity == MinecraftClient.getInstance().player) {
             WeaponTrailRenderer.submit(itemRenderState, matrixStack, orderedRenderCommandQueue3, orderedRenderCommandQueue, itemStack, itemDisplayContext, this.m, this.J, this.R, n, n2, n3);
@@ -137,7 +137,7 @@ public class HeldItemRendererMixin {
     private void blacklistEquip(HeldItemRenderer heldItemRenderer, MatrixStack matrixStack, Arm arm, float f, AbstractClientPlayerEntity abstractClientPlayerEntity, float f2, float f3, Hand hand, float f4, ItemStack itemStack, float f5, MatrixStack matrixStack2, OrderedRenderCommandQueue orderedRenderCommandQueue, int n) {
         boolean bl;
         Animations animations = Animations.getInstance();
-        boolean bl2 = bl = animations != null && animations.customSwing(arm) && Swings.animation(itemStack).comp_4975() == SwingAnimationType.field_63399;
+        boolean bl2 = bl = animations != null && animations.customSwing(arm) && Swings.animation(itemStack).type() == SwingAnimationType.WHACK;
         if (!bl) {
             this.applyEquipOffset(matrixStack, arm, f);
         }
@@ -160,7 +160,7 @@ public class HeldItemRendererMixin {
         YartView.lower(abstractClientPlayerEntity, hand, f, matrixStack);
         ViewModel viewModel = ViewModel.getInstance();
         if (viewModel != null && viewModel.isRuntimeActive()) {
-            boolean bl = hand == Hand.field_5808 ? abstractClientPlayerEntity.getMainArm() == Arm.field_6182 : abstractClientPlayerEntity.getMainArm() != Arm.field_6182;
+            boolean bl = hand == Hand.MAIN_HAND ? abstractClientPlayerEntity.getMainArm() == Arm.LEFT : abstractClientPlayerEntity.getMainArm() != Arm.LEFT;
             viewModel.translate(matrixStack, hand, bl);
         }
     }
@@ -186,21 +186,21 @@ public class HeldItemRendererMixin {
     private void S(PlayerEntityRenderer playerEntityRenderer, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, Identifier identifier, boolean bl, Operation<Void> operation) {
         HeldItemRendererMixin.F(matrixStack, false);
         operation.call(new Object[]{playerEntityRenderer, matrixStack, orderedRenderCommandQueue, n, identifier, bl});
-        HandPlacement.captureArm(Hand.field_5808, false, matrixStack, ((PlayerEntityModel)playerEntityRenderer.getModel()).rightArm);
+        HandPlacement.captureArm(Hand.MAIN_HAND, false, matrixStack, ((PlayerEntityModel)playerEntityRenderer.getModel()).rightArm);
     }
 
     @WrapOperation(method={"renderArmHoldingItem"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/entity/PlayerEntityRenderer;renderLeftArm(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;ILnet/minecraft/util/Identifier;Z)V")}, require=1, allow=1)
     private void Y(PlayerEntityRenderer playerEntityRenderer, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, Identifier identifier, boolean bl, Operation<Void> operation) {
         HeldItemRendererMixin.F(matrixStack, true);
         operation.call(new Object[]{playerEntityRenderer, matrixStack, orderedRenderCommandQueue, n, identifier, bl});
-        HandPlacement.captureArm(Hand.field_5808, true, matrixStack, ((PlayerEntityModel)playerEntityRenderer.getModel()).leftArm);
+        HandPlacement.captureArm(Hand.MAIN_HAND, true, matrixStack, ((PlayerEntityModel)playerEntityRenderer.getModel()).leftArm);
     }
 
     @Unique
     private static void F(MatrixStack matrixStack, boolean bl) {
         ViewModel viewModel = ViewModel.getInstance();
         if (viewModel != null && viewModel.isRuntimeActive()) {
-            viewModel.shapeArm(matrixStack, Hand.field_5808, bl);
+            viewModel.shapeArm(matrixStack, Hand.MAIN_HAND, bl);
         }
     }
 

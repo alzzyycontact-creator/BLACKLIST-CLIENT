@@ -30,9 +30,9 @@ import net.minecraft.component.DataComponentTypes;
 
 public enum SpawnerKind {
 
-        SKELETON("Skeleton", EntityType.field_6137, Items.field_8606, Items.field_8107, null),
-        IRON_GOLEM("Iron Golem", EntityType.field_6147, Items.field_8620, Items.AIR, "MHF_Golem"),
-        PIGLIN("Zombified Piglin", EntityType.field_6050, Items.field_8511, Items.field_8397, "MHF_PigZombie");
+        SKELETON("Skeleton", EntityType.SKELETON, Items.BONE, Items.ARROW, null),
+        IRON_GOLEM("Iron Golem", EntityType.IRON_GOLEM, Items.IRON_INGOT, Items.AIR, "MHF_Golem"),
+        PIGLIN("Zombified Piglin", EntityType.ZOMBIFIED_PIGLIN, Items.ROTTEN_FLESH, Items.GOLD_NUGGET, "MHF_PigZombie");
     public final String label;
     public final EntityType<?> entity;
     public final Item primary;
@@ -56,8 +56,8 @@ public enum SpawnerKind {
                 jsonObject.addProperty("name", this.O);
                 this.W = (ProfileComponent)ProfileComponent.CODEC.parse((DynamicOps)JsonOps.INSTANCE, (Object)jsonObject).getOrThrow();
             }
-            itemStack.set(DataComponentTypes.field_49617, (Object)this.W);
-            itemStack.set(DataComponentTypes.field_56400, (Object)TooltipDisplayComponent.DEFAULT.with(DataComponentTypes.field_49617, true));
+            itemStack.set(DataComponentTypes.PROFILE, (Object)this.W);
+            itemStack.set(DataComponentTypes.TOOLTIP_DISPLAY, (Object)TooltipDisplayComponent.DEFAULT.with(DataComponentTypes.PROFILE, true));
         }
         return itemStack;
     }

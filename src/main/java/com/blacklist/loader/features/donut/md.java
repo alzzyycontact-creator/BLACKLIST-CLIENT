@@ -244,7 +244,7 @@ extends mt {
                 for (Slot slot : generic3x3ContainerScreenHandler.slots) {
                     MapIdComponent mapIdComponent2;
                     ItemStack itemStack;
-                    if (slot == null || slot.inventory instanceof PlayerInventory || (itemStack = slot.getStack()) == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204) || (mapIdComponent2 = itemStack.getComponents().get(DataComponentTypes.field_49646)) == null || mapIdComponent2.comp_2315() != mapIdComponent.comp_2315()) continue;
+                    if (slot == null || slot.inventory instanceof PlayerInventory || (itemStack = slot.getStack()) == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP) || (mapIdComponent2 = itemStack.getComponents().get(DataComponentTypes.MAP_ID)) == null || mapIdComponent2.id() != mapIdComponent.id()) continue;
                     arrayList2.add(n3);
                     continue block1;
                 }
@@ -286,7 +286,7 @@ extends mt {
         }
         for (int n2 : EP) {
             MapIdComponent mapIdComponent2 = this.d(n2);
-            if (mapIdComponent2 == null || mapIdComponent2.comp_2315() != mapIdComponent.comp_2315()) continue;
+            if (mapIdComponent2 == null || mapIdComponent2.id() != mapIdComponent.id()) continue;
             return n2;
         }
         return -1;

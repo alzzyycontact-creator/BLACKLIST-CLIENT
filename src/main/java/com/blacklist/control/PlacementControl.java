@@ -92,7 +92,7 @@ public final class PlacementControl {
     private static final Map<Module, Plan> a = new LinkedHashMap<Module, Plan>();
     private static final Map<Module, String> j = new HashMap<Module, String>();
     private static final Map<Module, Long> d = new HashMap<Module, Long>();
-    private static final Direction[] i = new Direction[]{Direction.field_11036, Direction.field_11043, Direction.field_11035, Direction.field_11039, Direction.field_11034, Direction.field_11033};
+    private static final Direction[] i = new Direction[]{Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.DOWN};
 
     public static boolean intentCurrent(Object object, Object object2, Object object3, Object object4, int n, int n2) {
         int n3 = n2 - n;
@@ -209,8 +209,8 @@ public final class PlacementControl {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         double d2 = Math.min(d, minecraftClient.player.getBlockInteractionRange());
         Vec3d vec3d3 = vec3d.add(vec3d2.normalize().multiply(d2));
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
-        if (blockHitResult.getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals((Object)blockPos)) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, (Entity)minecraftClient.player));
+        if (blockHitResult.getType() != HitResult.Type.BLOCK || !blockHitResult.getBlockPos().equals((Object)blockPos)) {
             return null;
         }
         if (bl) {
@@ -228,7 +228,7 @@ public final class PlacementControl {
             return null;
         }
         block0: for (Direction direction : Direction.values()) {
-            BlockPos blockPos2 = blockPos.method_10093(direction);
+            BlockPos blockPos2 = blockPos.offset(direction);
             if (!placementScene.usableSupport(blockPos2)) continue;
             Direction direction2 = direction.getOpposite();
             for (Vec3d vec3d3 : PlacementControl.faceSamples(blockPos2, direction2)) {
@@ -250,9 +250,9 @@ public final class PlacementControl {
             for (double d2 : new double[]{0.0, -0.42, 0.42}) {
                 arrayList.add(switch (direction.getAxis()) {
                     default -> throw new MatchException(null, null);
-                    case Direction.Axis.field_11048 -> vec3d.add(0.0, d, d2);
-                    case Direction.Axis.field_11052 -> vec3d.add(d, 0.0, d2);
-                    case Direction.Axis.field_11051 -> vec3d.add(d, d2, 0.0);
+                    case Direction.Axis.X -> vec3d.add(0.0, d, d2);
+                    case Direction.Axis.Y -> vec3d.add(d, 0.0, d2);
+                    case Direction.Axis.Z -> vec3d.add(d, d2, 0.0);
                 });
             }
         }
@@ -326,7 +326,7 @@ public final class PlacementControl {
         }
         BlockItem blockItem = (BlockItem)item2;
         ItemStack itemStack = n == -2 ? minecraftClient.player.getOffHandStack() : minecraftClient.player.getInventory().getStack(n);
-        Hand hand = n == -2 ? Hand.field_5810 : Hand.field_5808;
+        Hand hand = n == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND;
         ItemPlacementContext itemPlacementContext = new ItemPlacementContext((PlayerEntity)minecraftClient.player, hand, itemStack, blockHitResult);
         if (!itemPlacementContext.canPlace()) {
             return null;
@@ -541,7 +541,7 @@ public final class PlacementControl {
             if (n >= 0) {
                 minecraftClient.player.getInventory().setSelectedSlot(n);
             }
-            if (bl2 = minecraftClient.interactionManager.interactBlock(minecraftClient.player, hand = n == -2 ? Hand.field_5810 : Hand.field_5808, blockHitResult).isAccepted()) {
+            if (bl2 = minecraftClient.interactionManager.interactBlock(minecraftClient.player, hand = n == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND, blockHitResult).isAccepted()) {
                 Swings.use((LivingEntity)minecraftClient.player, hand);
             }
             plan.completed.accept(bl2);

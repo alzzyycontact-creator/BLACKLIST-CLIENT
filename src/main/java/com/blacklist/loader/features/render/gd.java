@@ -91,12 +91,12 @@ implements LightSurvey {
         ArrayList<ChunkPos> arrayList = new ArrayList<ChunkPos>();
         this.t.keySet().removeIf(l5 -> {
             ChunkPos chunkPos = new ChunkPos((long)l5);
-            return Math.abs((long)chunkPos.x - (long)this.a.x) > (long)n2 || Math.abs((long)chunkPos.z - (long)this.a.z) > (long)n2 || this.K.method_2935().getWorldChunk(chunkPos.x, chunkPos.z) == null;
+            return Math.abs((long)chunkPos.x - (long)this.a.x) > (long)n2 || Math.abs((long)chunkPos.z - (long)this.a.z) > (long)n2 || this.K.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) == null;
         });
         for (int i2 = -n2; i2 <= n2; ++i2) {
             for (int i3 = -n2; i3 <= n2; ++i3) {
                 ChunkPos chunkPos3 = new ChunkPos(chunkPos.x + i2, chunkPos.z + i3);
-                if (this.K.method_2935().getWorldChunk(chunkPos3.x, chunkPos3.z) == null) continue;
+                if (this.K.getChunkManager().getWorldChunk(chunkPos3.x, chunkPos3.z) == null) continue;
                 arrayList.add(chunkPos3);
             }
         }
@@ -130,7 +130,7 @@ implements LightSurvey {
         int n2 = 32768;
         while (n2 > 0 && this.L < this.k.size()) {
             ChunkPos chunkPos2 = this.k.get(this.L);
-            if (this.D < this.y || this.K.method_2935().getWorldChunk(chunkPos2.x, chunkPos2.z) == null) {
+            if (this.D < this.y || this.K.getChunkManager().getWorldChunk(chunkPos2.x, chunkPos2.z) == null) {
                 this.t.remove(chunkPos2.toLong());
                 ++this.L;
                 this.T = 0;
@@ -145,8 +145,8 @@ implements LightSurvey {
             n2 -= n3 - this.T;
             while (this.T < n3) {
                 this.S.set(chunkPos2.getStartX() + (this.T & 0xF), this.y + (this.T >> 8), chunkPos2.getStartZ() + (this.T >> 4 & 0xF));
-                int n4 = this.K.getLightLevel(LightType.field_9282, this.S);
-                if (n4 > 0 && bz.E(n4, this.K.getLightLevel(LightType.field_9284, this.S))) {
+                int n4 = this.K.getLightLevel(LightType.BLOCK, this.S);
+                if (n4 > 0 && bz.E(n4, this.K.getLightLevel(LightType.SKY, this.S))) {
                     this.O[this.T] = (byte)n4;
                 }
                 ++this.T;
@@ -192,7 +192,7 @@ implements LightSurvey {
                 int n4 = (int)host.alpha();
                 for (n n5 : this.B) {
                     ChunkPos chunkPos = new ChunkPos(n5.F());
-                    if (this.K.method_2935().getWorldChunk(chunkPos.x, chunkPos.z) == null) continue;
+                    if (this.K.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) == null) continue;
                     for (bz.x x2 : n5.v()) {
                         if (n2++ < n3) {
                             int n6 = bz.M(x2.m(), n4);

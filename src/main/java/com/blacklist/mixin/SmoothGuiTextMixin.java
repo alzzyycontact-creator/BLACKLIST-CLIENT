@@ -41,11 +41,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class SmoothGuiTextMixin {
     @Shadow
     @Final
-    private TextDrawable comp_4637;
+    private TextDrawable renderable;
 
-    @Inject(method={"comp_4056()Lnet/minecraft/client/texture/TextureSetup;"}, at={@At(value="HEAD")}, cancellable=true)
+    @Inject(method={"textureSetup()Lnet/minecraft/client/texture/TextureSetup;"}, at={@At(value="HEAD")}, cancellable=true)
     private void smoothBlacklistGuiText(CallbackInfoReturnable<TextureSetup> callbackInfoReturnable) {
-        GpuTextureView gpuTextureView = this.comp_4637.comp_4629();
+        GpuTextureView gpuTextureView = this.renderable.textureView();
         GpuTexture gpuTexture = gpuTextureView.texture();
         if (gpuTexture.getFormat() == TextureFormat.RED8 && UiFontSampling.smoothTexture(gpuTexture)) {
             callbackInfoReturnable.setReturnValue((Object)TextureSetup.withLightmap((GpuTextureView)gpuTextureView, (GpuSampler)RenderSystem.getSamplerCache().get(FilterMode.LINEAR)));

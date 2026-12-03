@@ -464,19 +464,19 @@ public final class ly {
     }
 
     private void e(Map<Integer, Integer> map, ItemStack itemStack) {
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return;
         }
-        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
         if (mapIdComponent != null && this.S(mapIdComponent) >= 1) {
-            map.merge(mapIdComponent.comp_2315(), itemStack.getCount(), Integer::sum);
+            map.merge(mapIdComponent.id(), itemStack.getCount(), Integer::sum);
         }
     }
 
     private int S(MapIdComponent mapIdComponent) {
         mj mj2 = mj.z();
         if (this.B && mj2.hasImportedTemplates()) {
-            return mj2.x(mapIdComponent.comp_2315());
+            return mj2.x(mapIdComponent.id());
         }
         return mt.z().y(mapIdComponent);
     }
@@ -485,7 +485,7 @@ public final class ly {
         Object object;
         for (int i2 = 0; i2 < minecraftClient.player.getInventory().size(); ++i2) {
             ItemStack itemStack2 = minecraftClient.player.getInventory().getStack(i2);
-            if (itemStack2 == null || itemStack2.isEmpty() || !itemStack2.isOf(Items.field_8204) || (object = itemStack2.getComponents().get(DataComponentTypes.field_49646)) == null || ((MapIdComponent)object).comp_2315() != n2) continue;
+            if (itemStack2 == null || itemStack2.isEmpty() || !itemStack2.isOf(Items.FILLED_MAP) || (object = itemStack2.getComponents().get(DataComponentTypes.MAP_ID)) == null || ((MapIdComponent)object).id() != n2) continue;
             if (mp.c().p(RigTable.BLACKJACK_FO)) {
                 return this.S((MapIdComponent)object);
             }
@@ -498,7 +498,7 @@ public final class ly {
             for (Entity entity : minecraftClient.world.getEntities()) {
                 MapIdComponent mapIdComponent;
                 ItemStack itemStack;
-                if (!(entity instanceof ItemFrameEntity) || (itemStack = ((ItemFrameEntity)(object = (ItemFrameEntity)entity)).getHeldItemStack()) == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204) || (mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646)) == null || mapIdComponent.comp_2315() != n2) continue;
+                if (!(entity instanceof ItemFrameEntity) || (itemStack = ((ItemFrameEntity)(object = (ItemFrameEntity)entity)).getHeldItemStack()) == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP) || (mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID)) == null || mapIdComponent.id() != n2) continue;
                 if (mp.c().p(RigTable.BLACKJACK_FO)) {
                     return this.S(mapIdComponent);
                 }

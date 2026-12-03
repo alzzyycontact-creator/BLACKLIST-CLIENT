@@ -168,7 +168,7 @@ extends Module {
         if (clientPlayerEntity.isGliding()) {
             return "gliding";
         }
-        if (clientPlayerEntity.isUsingItem() && clientPlayerEntity.getActiveHand() == Hand.field_5808) {
+        if (clientPlayerEntity.isUsingItem() && clientPlayerEntity.getActiveHand() == Hand.MAIN_HAND) {
             return "using the main-hand item";
         }
         return null;

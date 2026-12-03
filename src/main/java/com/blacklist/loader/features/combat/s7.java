@@ -47,7 +47,7 @@ implements AnchorCycle {
         BlockHitResult blockHitResult;
         HitResult hitResult;
         this.P = host.module();
-        if (bl2 && this.D == e.j && (hitResult = this.H.crosshairTarget) instanceof BlockHitResult && this.H.world.getBlockState((blockHitResult = (BlockHitResult)hitResult).getBlockPos()).isOf(Blocks.field_23152)) {
+        if (bl2 && this.D == e.j && (hitResult = this.H.crosshairTarget) instanceof BlockHitResult && this.H.world.getBlockState((blockHitResult = (BlockHitResult)hitResult).getBlockPos()).isOf(Blocks.RESPAWN_ANCHOR)) {
             this.u = blockHitResult.getBlockPos().toImmutable();
             this.D = e.H;
             this.O = this.H.world.getTime();
@@ -70,7 +70,7 @@ implements AnchorCycle {
             return;
         }
         BlockState blockState = this.H.world.getBlockState(this.u);
-        boolean bl3 = blockState.isOf(Blocks.field_23152);
+        boolean bl3 = blockState.isOf(Blocks.RESPAWN_ANCHOR);
         Module module = host.module();
         switch (this.D.ordinal()) {
             case 1: {
@@ -82,7 +82,7 @@ implements AnchorCycle {
                     this.Q(host, e.m);
                     return;
                 }
-                this.j(host, Items.GLOWSTONE, e.L, () -> this.H.world.getBlockState(this.u).isOf(Blocks.field_23152) && this.H.world.getBlockState(this.u).get(RespawnAnchorBlock.CHARGES) == 0);
+                this.j(host, Items.GLOWSTONE, e.L, () -> this.H.world.getBlockState(this.u).isOf(Blocks.RESPAWN_ANCHOR) && this.H.world.getBlockState(this.u).get(RespawnAnchorBlock.CHARGES) == 0);
                 break;
             }
             case 2: {
@@ -106,7 +106,7 @@ implements AnchorCycle {
                 BlockPos blockPos = this.b();
                 if (!PlacementControl.replaceable((BlockPos)blockPos)) {
                     BlockState blockState2 = this.H.world.getBlockState(blockPos);
-                    if (blockState2.isOf(Blocks.field_10540) || blockState2.isOf(Blocks.field_22423) || blockState2.isOf(Blocks.field_9987)) {
+                    if (blockState2.isOf(Blocks.OBSIDIAN) || blockState2.isOf(Blocks.CRYING_OBSIDIAN) || blockState2.isOf(Blocks.BEDROCK)) {
                         this.Q(host, e.h);
                     } else {
                         this.clear(host, "Safe Anchor shield position occupied by another block");
@@ -136,7 +136,7 @@ implements AnchorCycle {
                     this.clear(host, "Charged anchor no longer exists");
                     return;
                 }
-                if (this.H.world.method_75728().getAttributeValue(EnvironmentAttributes.field_63757, this.u).booleanValue()) {
+                if (this.H.world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, this.u).booleanValue()) {
                     this.clear(host, "Anchors set spawn here; detonation skipped");
                     return;
                 }
@@ -149,7 +149,7 @@ implements AnchorCycle {
                     this.clear(host, "A non-glowstone hotbar item is required");
                     return;
                 }
-                this.j(host, item2, e.v, () -> this.p() && (!this.H.player.getOffHandStack().isOf(Items.GLOWSTONE) || this.H.world.getBlockState(this.u).get(RespawnAnchorBlock.CHARGES) == 4) && this.H.world.method_75728().getAttributeValue(EnvironmentAttributes.field_63757, this.u) == false);
+                this.j(host, item2, e.v, () -> this.p() && (!this.H.player.getOffHandStack().isOf(Items.GLOWSTONE) || this.H.world.getBlockState(this.u).get(RespawnAnchorBlock.CHARGES) == 4) && this.H.world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, this.u) == false);
                 break;
             }
             case 5: {
@@ -197,12 +197,12 @@ implements AnchorCycle {
 
     private BlockPos b() {
         Vec3d vec3d = this.H.player.getEntityPos().subtract(Vec3d.ofCenter(this.u));
-        Direction direction = Math.abs(vec3d.x) > Math.abs(vec3d.z) ? (vec3d.x >= 0.0 ? Direction.field_11034 : Direction.field_11039) : (vec3d.z >= 0.0 ? Direction.field_11035 : Direction.field_11043);
-        return this.u.method_10093(direction);
+        Direction direction = Math.abs(vec3d.x) > Math.abs(vec3d.z) ? (vec3d.x >= 0.0 ? Direction.EAST : Direction.WEST) : (vec3d.z >= 0.0 ? Direction.SOUTH : Direction.NORTH);
+        return this.u.offset(direction);
     }
 
     private boolean p() {
-        return this.u != null && this.H.world.getBlockState(this.u).isOf(Blocks.field_23152) && this.H.world.getBlockState(this.u).get(RespawnAnchorBlock.CHARGES) > 0;
+        return this.u != null && this.H.world.getBlockState(this.u).isOf(Blocks.RESPAWN_ANCHOR) && this.H.world.getBlockState(this.u).get(RespawnAnchorBlock.CHARGES) > 0;
     }
 
     private Item y(AnchorCycle.Host host) {

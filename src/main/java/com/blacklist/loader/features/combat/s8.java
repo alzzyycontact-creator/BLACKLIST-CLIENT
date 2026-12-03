@@ -21,7 +21,7 @@ implements PlacementPick {
     }
 
     private static boolean f(ItemStack itemStack) {
-        return !itemStack.isEmpty() && (itemStack.getItem() instanceof BlockItem || itemStack.isOf(Items.field_8301) || itemStack.isOf(Items.field_8705) || itemStack.isOf(Items.field_8187));
+        return !itemStack.isEmpty() && (itemStack.getItem() instanceof BlockItem || itemStack.isOf(Items.END_CRYSTAL) || itemStack.isOf(Items.WATER_BUCKET) || itemStack.isOf(Items.LAVA_BUCKET));
     }
 }
 

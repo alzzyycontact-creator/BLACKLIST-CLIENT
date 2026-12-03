@@ -109,7 +109,7 @@ public final class CombatPortSupport {
             return false;
         }
         PlayerInput playerInput = clientPlayerEntity.getLastPlayerInput();
-        return !(clientPlayerEntity.getVehicle() instanceof AbstractBoatEntity) || playerInput.comp_3159() == playerInput.comp_3160() && playerInput.comp_3161() == playerInput.comp_3162();
+        return !(clientPlayerEntity.getVehicle() instanceof AbstractBoatEntity) || playerInput.forward() == playerInput.backward() && playerInput.left() == playerInput.right();
     }
 
     public static boolean clicks(KeyBinding keyBinding) {
@@ -125,7 +125,7 @@ public final class CombatPortSupport {
     }
 
     public static PlayerInput withoutSprint(PlayerInput playerInput) {
-        return !playerInput.comp_3165() ? playerInput : new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163(), playerInput.sneak(), false);
+        return !playerInput.sprint() ? playerInput : new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), playerInput.sneak(), false);
     }
 
     public static int attackDelay(MinecraftClient minecraftClient) {
@@ -169,8 +169,8 @@ public final class CombatPortSupport {
     }
 
     public static boolean lineClear(ClientPlayerEntity clientPlayerEntity, Vec3d vec3d, Vec3d vec3d2) {
-        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity));
-        return blockHitResult.getType() == HitResult.Type.field_1333 || vec3d.squaredDistanceTo(blockHitResult.getPos()) >= vec3d.squaredDistanceTo(vec3d2) - 0.001;
+        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, (Entity)clientPlayerEntity));
+        return blockHitResult.getType() == HitResult.Type.MISS || vec3d.squaredDistanceTo(blockHitResult.getPos()) >= vec3d.squaredDistanceTo(vec3d2) - 0.001;
     }
 
     /*
@@ -196,8 +196,8 @@ public final class CombatPortSupport {
 
     public static double attackDamage(ItemStack itemStack) {
         double[] dArray = new double[]{0.0};
-        itemStack.applyAttributeModifiers(EquipmentSlot.field_6173, (registryEntry, value) -> {
-            if (registryEntry.equals((Object)EntityAttributes.field_23721) && value.comp_2450() == EntityAttributeModifier.Operation.field_6328) {
+        itemStack.applyAttributeModifiers(EquipmentSlot.MAINHAND, (registryEntry, value) -> {
+            if (registryEntry.equals((Object)EntityAttributes.ATTACK_DAMAGE) && value.operation() == EntityAttributeModifier.Operation.ADD_VALUE) {
                 dArray[0] = dArray[0] + value.value();
             }
         });
@@ -213,12 +213,12 @@ public final class CombatPortSupport {
             return false;
         }
         ItemStack itemStack = livingEntity.getActiveItem();
-        BlocksAttacksComponent blocksAttacksComponent = (BlocksAttacksComponent)itemStack.get(DataComponentTypes.field_56396);
+        BlocksAttacksComponent blocksAttacksComponent = (BlocksAttacksComponent)itemStack.get(DataComponentTypes.BLOCKS_ATTACKS);
         if (blocksAttacksComponent == null || livingEntity.getItemUseTime() + CombatPortSupport.roundTripTicks(clientPlayerEntity) < blocksAttacksComponent.getBlockDelayTicks()) {
             return false;
         }
         DamageSource damageSource = clientPlayerEntity.getDamageSources().playerAttack((PlayerEntity)clientPlayerEntity);
-        if (blocksAttacksComponent.comp_3637().map(value2 -> damageSource.isIn(value2)).orElse(false).booleanValue()) {
+        if (blocksAttacksComponent.bypassedBy().map(value2 -> damageSource.isIn(value2)).orElse(false).booleanValue()) {
             return false;
         }
         Vec3d vec3d = clientPlayerEntity.getEntityPos().subtract(livingEntity.getEntityPos()).multiply(1.0, 0.0, 1.0).normalize();
@@ -247,8 +247,8 @@ public final class CombatPortSupport {
         for (int i = 0; i < PlayerInventory.getHotbarSize(); ++i) {
             double d2;
             ItemStack itemStack = clientPlayerEntity.getInventory().getStack(i);
-            WeaponComponent weaponComponent = (WeaponComponent)itemStack.get(DataComponentTypes.field_55878);
-            if (itemStack.willBreakNextUse() || weaponComponent == null || weaponComponent.comp_3602() <= 0.0f || !((d2 = CombatPortSupport.attackDamage(itemStack)) > d)) continue;
+            WeaponComponent weaponComponent = (WeaponComponent)itemStack.get(DataComponentTypes.WEAPON);
+            if (itemStack.willBreakNextUse() || weaponComponent == null || weaponComponent.disableBlockingForSeconds() <= 0.0f || !((d2 = CombatPortSupport.attackDamage(itemStack)) > d)) continue;
             n = i;
             d = d2;
         }
@@ -265,7 +265,7 @@ public final class CombatPortSupport {
             return false;
         }
         ItemStack itemStack = clientPlayerEntity.getMainHandStack();
-        if (itemStack.contains(DataComponentTypes.field_63631) || !itemStack.isItemEnabled(minecraftClient.world.getEnabledFeatures()) || clientPlayerEntity.isBelowMinimumAttackCharge(itemStack, 0)) {
+        if (itemStack.contains(DataComponentTypes.PIERCING_WEAPON) || !itemStack.isItemEnabled(minecraftClient.world.getEnabledFeatures()) || clientPlayerEntity.isBelowMinimumAttackCharge(itemStack, 0)) {
             return false;
         }
         return InteractionController.attackNow(module, entityHitResult.getEntity(), clientPlayerEntity.getEntityInteractionRange());

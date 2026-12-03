@@ -161,8 +161,8 @@ implements Companion {
             case "Behind" -> vec3d2.add(vec3d.multiply(-1.4 * d3)).add(vec3d4.multiply(0.35)).add(0.0, -0.95, 0.0);
             default -> vec3d2.add(vec3d4.multiply(0.72 * d3)).add(vec3d.multiply(-0.35)).add(0.0, 0.28 * d3, 0.0);
         };
-        Object object2 = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d5, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
-        if (((BlockHitResult)object2).getType() == HitResult.Type.field_1332) {
+        Object object2 = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d5, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, minecraftClient.player));
+        if (((BlockHitResult)object2).getType() == HitResult.Type.BLOCK) {
             vec3d5 = ((HitResult)object2).getPos().subtract(vec3d5.subtract(vec3d2).normalize().multiply(0.3 * d3));
         }
         if (this.S == null || this.S.squaredDistanceTo(vec3d5) > 400.0) {
@@ -194,7 +194,7 @@ implements Companion {
         this.l += rb.l(f4 - this.l) * (float)Math.min(1.0, d2 * 6.0);
         this.Y += ((float)Math.clamp(-this.w.y * 0.35, -0.6, 0.6) - this.Y) * (float)Math.min(1.0, d2 * 5.0);
         Vec3d vec3d6 = this.S.add(0.0, Math.sin(this.Z * 2.1) * 0.05 * d3 + (!bl3 && this.x < 1.0 ? Math.sin(this.x * Math.PI) * 0.12 * d3 : 0.0), 0.0);
-        Vec3d vec3d7 = (minecraftClient.crosshairTarget != null && minecraftClient.crosshairTarget.getType() != HitResult.Type.field_1333 ? minecraftClient.crosshairTarget.getPos() : vec3d2.add(minecraftClient.player.getRotationVec(f2).multiply(6.0))).subtract(vec3d6);
+        Vec3d vec3d7 = (minecraftClient.crosshairTarget != null && minecraftClient.crosshairTarget.getType() != HitResult.Type.MISS ? minecraftClient.crosshairTarget.getPos() : vec3d2.add(minecraftClient.player.getRotationVec(f2).multiply(6.0))).subtract(vec3d6);
         double d5 = rb.l((float)(Math.atan2(-vec3d7.x, vec3d7.z) - (double)this.l));
         double d6 = -Math.atan2(vec3d7.y, vec3d7.horizontalLength());
         boolean bl6 = Math.abs(d5) < 1.6;
@@ -227,7 +227,7 @@ implements Companion {
             this.T.clear();
             this.W = 0.0;
         }
-        Vec3d vec3d8 = ((BlockHitResult)(object = minecraftClient.world.raycast(new RaycastContext(vec3d6, vec3d6.add(0.0, -4.5, 0.0), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1347, minecraftClient.player)))).getType() == HitResult.Type.field_1332 ? ((HitResult)object).getPos().add(0.0, 0.012, 0.0) : null;
+        Vec3d vec3d8 = ((BlockHitResult)(object = minecraftClient.world.raycast(new RaycastContext(vec3d6, vec3d6.add(0.0, -4.5, 0.0), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.ANY, minecraftClient.player)))).getType() == HitResult.Type.BLOCK ? ((HitResult)object).getPos().add(0.0, 0.012, 0.0) : null;
         double d8 = vec3d8 == null ? 0.0 : Math.pow(Math.max(0.0, 1.0 - (vec3d6.y - vec3d8.y) / 4.5), 2.0) * 0.4;
         Matrix4f matrix4f = new Matrix4f(RenderFrameContext.projection()).mul(RenderFrameContext.view());
         Vector3f vector3f = new Quaternionf((Quaternionfc)cameraRenderState.orientation).transform(new Vector3f(0.0f, 1.0f, 0.0f));

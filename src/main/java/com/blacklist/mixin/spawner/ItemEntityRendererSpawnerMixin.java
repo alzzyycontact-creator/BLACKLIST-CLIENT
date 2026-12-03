@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={ItemEntityRenderer.class})
 public abstract class ItemEntityRendererSpawnerMixin {
-    @ModifyExpressionValue(method={"method_62470(Lnet/minecraft/entity/ItemEntity;Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;F)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/ItemEntity;getStack()Lnet/minecraft/item/ItemStack;")})
+    @ModifyExpressionValue(method={"updateRenderState(Lnet/minecraft/entity/ItemEntity;Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;F)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/ItemEntity;getStack()Lnet/minecraft/item/ItemStack;")})
     private ItemStack w(ItemStack itemStack, ItemEntity itemEntity) {
         SpawnerHooks.protectRealDrop(itemEntity);
         if (!SpawnerHooks.active()) {
@@ -36,7 +36,7 @@ public abstract class ItemEntityRendererSpawnerMixin {
         return SpawnerHooks.suppressesGroundItem(itemEntity) ? ItemStack.EMPTY : SpawnerHooks.displayStack(itemStack);
     }
 
-    @Inject(method={"method_62470(Lnet/minecraft/entity/ItemEntity;Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;F)V"}, at={@At(value="TAIL")})
+    @Inject(method={"updateRenderState(Lnet/minecraft/entity/ItemEntity;Lnet/minecraft/client/render/entity/state/ItemEntityRenderState;F)V"}, at={@At(value="TAIL")})
     private void fakeSpawner$hideMinedDrop(ItemEntity itemEntity, ItemEntityRenderState itemEntityRenderState, float f, CallbackInfo callbackInfo) {
         if (SpawnerHooks.active() && SpawnerHooks.hidesItemDrop(itemEntity)) {
             itemEntityRenderState.invisible = true;

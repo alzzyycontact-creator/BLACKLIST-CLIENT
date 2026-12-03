@@ -43,7 +43,7 @@ public final class RealItemProtection {
     }
 
     public static String signature(ItemStack itemStack) {
-        String string = itemStack.getComponents().stream().filter(value -> value.comp_2443() != DataComponentTypes.field_49632 && value.comp_2443() != DataComponentTypes.field_49631 && value.comp_2443() != DataComponentTypes.field_50239 && value.comp_2443() != DataComponentTypes.field_49629 && value.comp_2443() != DataComponentTypes.field_49639).map(Object::toString).sorted().collect(Collectors.joining("\n"));
+        String string = itemStack.getComponents().stream().filter(value -> value.type() != DataComponentTypes.LORE && value.type() != DataComponentTypes.CUSTOM_NAME && value.type() != DataComponentTypes.ITEM_NAME && value.type() != DataComponentTypes.DAMAGE && value.type() != DataComponentTypes.REPAIR_COST).map(Object::toString).sorted().collect(Collectors.joining("\n"));
         return RealItemProtection.hash(String.valueOf(itemStack.getItem().getRegistryEntry().registryKey().getValue()) + "\n" + string);
     }
 

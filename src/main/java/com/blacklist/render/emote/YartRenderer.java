@@ -60,7 +60,7 @@ public final class YartRenderer {
      */
     public static boolean submitArm(PlayerEntityModel playerEntityModel, PlayerEntityRenderState playerEntityRenderState, Arm arm, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n) {
         int n2;
-        if (arm != Arm.field_6183) {
+        if (arm != Arm.RIGHT) {
             return false;
         }
         EmoteRenderState emoteRenderState = (EmoteRenderState)playerEntityRenderState;
@@ -83,7 +83,7 @@ public final class YartRenderer {
         }
         matrixStack.push();
         try {
-            playerEntityModel.method_72859(playerEntityRenderState, Arm.field_6183, matrixStack);
+            playerEntityModel.setArmAngle(playerEntityRenderState, Arm.RIGHT, matrixStack);
             hitProp.place(matrixStack, YartRenderer.C(fArray[n2 + 3], 0.0), YartRenderer.C(fArray[n2 + 4], 0.0), YartRenderer.C(fArray[n2 + 5], 0.0), d);
             YartRenderer.draw(hitProp, matrixStack, orderedRenderCommandQueue, n, hitProp.glow(emoteRenderState.blacklist$emoteCycle()) * f);
         }

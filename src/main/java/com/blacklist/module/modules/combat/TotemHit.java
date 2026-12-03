@@ -47,7 +47,7 @@ extends Module {
             return;
         }
         MinecraftClient minecraftClient = TotemHit.getMc();
-        if (clientPlayerEntity != minecraftClient.player || totemHit.U.owned() || !clientPlayerEntity.getMainHandStack().isOf(Items.field_8288)) {
+        if (clientPlayerEntity != minecraftClient.player || totemHit.U.owned() || !clientPlayerEntity.getMainHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
             return;
         }
         TotemSwap totemSwap = TotemHit.d();

@@ -87,12 +87,12 @@ public final class rc {
         boolean bl;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         KnifeKind knifeKind = look.kind();
-        i i2 = be.s(knifeKind, bl = abstractClientPlayerEntity.getSkin().comp_1629() == PlayerSkinType.field_41122);
+        i i2 = be.s(knifeKind, bl = abstractClientPlayerEntity.getSkin().model() == PlayerSkinType.SLIM);
         if (i2 == null) {
             return false;
         }
-        Arm arm2 = hand == Hand.field_5808 ? abstractClientPlayerEntity.getMainArm() : abstractClientPlayerEntity.getMainArm().getOpposite();
-        int n4 = n3 = arm2 == Arm.field_6183 ? 1 : -1;
+        Arm arm2 = hand == Hand.MAIN_HAND ? abstractClientPlayerEntity.getMainArm() : abstractClientPlayerEntity.getMainArm().getOpposite();
+        int n4 = n3 = arm2 == Arm.RIGHT ? 1 : -1;
         if (knifeKind.nativeSwing()) {
             return rc.t(abstractClientPlayerEntity, hand, arm2, n3, itemStack, f2, f3, f4, matrixStack, orderedRenderCommandQueue, n2, o2, look, i2);
         }
@@ -168,7 +168,7 @@ public final class rc {
         if (bl) {
             o2.c(hand, itemStack, knifeKind);
         }
-        if (bl || abstractClientPlayerEntity.isUsingRiptide() || Swings.animation((ItemStack)itemStack).comp_4975() != SwingAnimationType.field_63399) {
+        if (bl || abstractClientPlayerEntity.isUsingRiptide() || Swings.animation((ItemStack)itemStack).type() != SwingAnimationType.WHACK) {
             if (knifeKind == KnifeKind.SILICONE) {
                 o2.m(hand).clear();
             }
@@ -309,16 +309,16 @@ public final class rc {
         PlayerEntityRenderer<AbstractClientPlayerEntity> playerEntityRenderer = MinecraftClient.getInstance().getEntityRenderDispatcher().getPlayerRenderer(abstractClientPlayerEntity);
         matrixStack.push();
         try {
-            boolean bl = abstractClientPlayerEntity.getSkin().comp_1629() == PlayerSkinType.field_41122;
+            boolean bl = abstractClientPlayerEntity.getSkin().model() == PlayerSkinType.SLIM;
             g5.l(matrixStack, knifeKind, n2, bl);
-            Identifier identifier = abstractClientPlayerEntity.getSkin().comp_1626().comp_3627();
-            if (arm2 == Arm.field_6183) {
-                playerEntityRenderer.renderRightArm(matrixStack, orderedRenderCommandQueue, n3, identifier, abstractClientPlayerEntity.isModelPartVisible(PlayerModelPart.field_7570));
+            Identifier identifier = abstractClientPlayerEntity.getSkin().body().texturePath();
+            if (arm2 == Arm.RIGHT) {
+                playerEntityRenderer.renderRightArm(matrixStack, orderedRenderCommandQueue, n3, identifier, abstractClientPlayerEntity.isModelPartVisible(PlayerModelPart.RIGHT_SLEEVE));
             } else {
-                playerEntityRenderer.renderLeftArm(matrixStack, orderedRenderCommandQueue, n3, identifier, abstractClientPlayerEntity.isModelPartVisible(PlayerModelPart.field_7568));
+                playerEntityRenderer.renderLeftArm(matrixStack, orderedRenderCommandQueue, n3, identifier, abstractClientPlayerEntity.isModelPartVisible(PlayerModelPart.LEFT_SLEEVE));
             }
             PlayerEntityModel playerEntityModel = (PlayerEntityModel)playerEntityRenderer.getModel();
-            HandPlacement.captureArm((Hand)hand, (n2 < 0 ? 1 : 0) != 0, (MatrixStack)matrixStack, (ModelPart)(arm2 == Arm.field_6183 ? playerEntityModel.rightArm : playerEntityModel.leftArm));
+            HandPlacement.captureArm((Hand)hand, (n2 < 0 ? 1 : 0) != 0, (MatrixStack)matrixStack, (ModelPart)(arm2 == Arm.RIGHT ? playerEntityModel.rightArm : playerEntityModel.leftArm));
             FlameHands.capture((Arm)arm2, (MatrixStack)matrixStack, (OrderedRenderCommandQueue)orderedRenderCommandQueue, (boolean)true);
         }
         finally {

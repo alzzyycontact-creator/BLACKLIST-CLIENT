@@ -58,8 +58,8 @@ implements EmotePlayback {
     private boolean H;
     private boolean K;
     private boolean r;
-    private Perspective c = Perspective.field_26664;
-    private Perspective q = Perspective.field_26665;
+    private Perspective c = Perspective.FIRST_PERSON;
+    private Perspective q = Perspective.THIRD_PERSON_BACK;
     private final float[] V = new float[EmoteAnimation.VALUES];
     private float J;
     private int R;
@@ -128,9 +128,9 @@ implements EmotePlayback {
         boolean bl2;
         GameOptions gameOptions = r0.W().options;
         Perspective perspective = gameOptions.getPerspective();
-        Perspective perspective2 = entry.prop() != null ? Perspective.field_26666 : Perspective.field_26665;
+        Perspective perspective2 = entry.prop() != null ? Perspective.THIRD_PERSON_FRONT : Perspective.THIRD_PERSON_BACK;
         boolean bl3 = this.K && perspective == this.q;
-        boolean bl4 = bl2 = perspective.isFirstPerson() || bl3 || entry.prop() != null && perspective == Perspective.field_26665;
+        boolean bl4 = bl2 = perspective.isFirstPerson() || bl3 || entry.prop() != null && perspective == Perspective.THIRD_PERSON_BACK;
         if (!bl || CameraState.owner() != CameraState.Owner.NONE || !bl2 || perspective == perspective2) {
             return;
         }
@@ -242,10 +242,10 @@ implements EmotePlayback {
 
     private String Y(ClientPlayerEntity clientPlayerEntity) {
         PlayerInput playerInput = clientPlayerEntity.input.playerInput;
-        if (playerInput.comp_3159() || playerInput.comp_3160() || playerInput.comp_3161() || playerInput.comp_3162()) {
+        if (playerInput.forward() || playerInput.backward() || playerInput.left() || playerInput.right()) {
             return "movement input";
         }
-        if (playerInput.comp_3163()) {
+        if (playerInput.jump()) {
             return "jump";
         }
         if (playerInput.sneak()) {

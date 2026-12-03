@@ -130,7 +130,7 @@ implements DashboardScreen {
     }
 
     private Click c(Click click) {
-        return new Click(click.comp_4798(), click.comp_4799() - this.b, click.comp_4800());
+        return new Click(click.x(), click.y() - this.b, click.buttonInfo());
     }
 
     @Override

@@ -93,7 +93,7 @@ implements CrystalTaps {
             return "You already acted this tick";
         }
         ItemStack itemStack = clientPlayerEntity.getMainHandStack();
-        if (itemStack.contains(DataComponentTypes.field_63631) || !itemStack.isItemEnabled(minecraftClient.world.getEnabledFeatures()) || clientPlayerEntity.isBelowMinimumAttackCharge(itemStack, 0)) {
+        if (itemStack.contains(DataComponentTypes.PIERCING_WEAPON) || !itemStack.isItemEnabled(minecraftClient.world.getEnabledFeatures()) || clientPlayerEntity.isBelowMinimumAttackCharge(itemStack, 0)) {
             return "This item cannot hit";
         }
         if (endCrystalEntity.isInvulnerable()) {

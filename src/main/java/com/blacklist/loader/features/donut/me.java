@@ -109,15 +109,15 @@ public final class me {
     }
 
     private static boolean d(ItemStack itemStack) {
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8378)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FISHING_ROD)) {
             return false;
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         if (minecraftClient == null || minecraftClient.world == null) {
             return false;
         }
-        Registry<Enchantment> registry = minecraftClient.world.getRegistryManager().get(RegistryKeys.field_41265);
-        Optional<Enchantment> optional = registry.getOptionalValue(Enchantments.field_9100);
+        Registry<Enchantment> registry = minecraftClient.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
+        Optional<Enchantment> optional = registry.getOptionalValue(Enchantments.LURE);
         if (optional.isEmpty()) {
             return false;
         }
@@ -125,7 +125,7 @@ public final class me {
     }
 
     private static boolean E(ItemStack itemStack) {
-        return itemStack != null && !itemStack.isEmpty() && itemStack.isOf(Items.field_8378);
+        return itemStack != null && !itemStack.isEmpty() && itemStack.isOf(Items.FISHING_ROD);
     }
 
     private static ItemStack c(ItemStack itemStack) {
@@ -133,11 +133,11 @@ public final class me {
             return itemStack;
         }
         ItemStack itemStack2 = itemStack.copy();
-        itemStack2.remove(DataComponentTypes.field_49633);
-        itemStack2.remove(DataComponentTypes.field_49643);
-        itemStack2.remove(DataComponentTypes.field_50239);
-        itemStack2.remove(DataComponentTypes.field_49631);
-        itemStack2.remove(DataComponentTypes.field_49632);
+        itemStack2.remove(DataComponentTypes.ENCHANTMENTS);
+        itemStack2.remove(DataComponentTypes.STORED_ENCHANTMENTS);
+        itemStack2.remove(DataComponentTypes.ITEM_NAME);
+        itemStack2.remove(DataComponentTypes.CUSTOM_NAME);
+        itemStack2.remove(DataComponentTypes.LORE);
         return itemStack2;
     }
 

@@ -74,11 +74,11 @@ implements HandEcho {
         for (int i2 = 0; i2 < 5; ++i2) {
             builder.withSampler("Sampler" + i2);
         }
-        builder.withUniform("EchoParameters", UniformType.field_60031);
+        builder.withUniform("EchoParameters", UniformType.UNIFORM_BUFFER);
         if (bl) {
             builder.withBlend(gc.C(string));
         }
-        return builder.withLocation(gc.H("core/" + string + (bl ? "_composite" : "_history"))).withVertexShader(gc.H("core/echo_hand")).withFragmentShader(gc.H("core/" + string)).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+        return builder.withLocation(gc.H("core/" + string + (bl ? "_composite" : "_history"))).withVertexShader(gc.H("core/echo_hand")).withFragmentShader(gc.H("core/" + string)).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     }
 
     private static BlendFunction C(String string) {

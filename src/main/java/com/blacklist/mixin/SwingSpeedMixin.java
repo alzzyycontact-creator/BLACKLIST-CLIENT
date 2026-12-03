@@ -42,7 +42,7 @@ public class SwingSpeedMixin {
         }
         object = SwordModels.getInstance();
         Hand hand2 = Swings.arm((LivingEntity)clientPlayerEntity);
-        Hand hand3 = hand = hand2 == null ? Hand.field_5808 : hand2;
+        Hand hand3 = hand = hand2 == null ? Hand.MAIN_HAND : hand2;
         if (object != null && ((SwordModels)object).replaces(clientPlayerEntity.getStackInHand(hand))) {
             return;
         }

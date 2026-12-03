@@ -82,10 +82,10 @@ public final class gj {
         double d5 = gj.j(fArray[n3 + 5], 0.0);
         double d6 = gj.j(fArray[n3 + 8], 0.0);
         for (Arm arm : Arm.values()) {
-            float[] fArray2 = b2.y(arm == Arm.field_6183, d3, d4, d5, d6, d2, emoteRenderState.blacklist$emoteCycle());
+            float[] fArray2 = b2.y(arm == Arm.RIGHT, d3, d4, d5, d6, d2, emoteRenderState.blacklist$emoteCycle());
             matrixStack.push();
             try {
-                playerEntityModel.method_72859(playerEntityRenderState, arm, matrixStack);
+                playerEntityModel.setArmAngle(playerEntityRenderState, arm, matrixStack);
                 orderedRenderCommandQueue.submitCustom(matrixStack, i.X, (entry, vertexConsumer) -> gj.p(fArray2, entry, vertexConsumer, n2));
             }
             finally {
@@ -240,7 +240,7 @@ public final class gj {
     }
 
     private static final class i {
-        static final RenderLayer X = RenderLayer.of("blacklist_cash_fan", RenderSetup.builder(RenderPipelines.ENTITY_CUTOUT).texture("Sampler0", K, () -> RenderSystem.getSamplerCache().get(FilterMode.LINEAR)).useLightmap().useOverlay().crumbling().outlineMode(RenderSetup.OutlineMode.field_21855).build());
+        static final RenderLayer X = RenderLayer.of("blacklist_cash_fan", RenderSetup.builder(RenderPipelines.ENTITY_CUTOUT).texture("Sampler0", K, () -> RenderSystem.getSamplerCache().get(FilterMode.LINEAR)).useLightmap().useOverlay().crumbling().outlineMode(RenderSetup.OutlineMode.AFFECTS_OUTLINE).build());
 
         private i() {
         }

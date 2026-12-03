@@ -37,7 +37,7 @@ public final class FlameHandMixin {
     @Inject(method={"renderItem"}, at={@At(value="HEAD")})
     private void blacklistFlameItem(LivingEntity livingEntity, ItemStack itemStack, ItemDisplayContext itemDisplayContext, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, CallbackInfo callbackInfo) {
         if (livingEntity == MinecraftClient.getInstance().player && itemDisplayContext.isFirstPerson() && !itemStack.isEmpty()) {
-            FlameHands.capture(itemDisplayContext == ItemDisplayContext.field_4321 ? Arm.field_6182 : Arm.field_6183, matrixStack, orderedRenderCommandQueue, true);
+            FlameHands.capture(itemDisplayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? Arm.LEFT : Arm.RIGHT, matrixStack, orderedRenderCommandQueue, true);
         }
     }
 

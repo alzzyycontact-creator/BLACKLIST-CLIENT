@@ -32,9 +32,9 @@ implements ArmorSwap {
         if (ElytraControl.armorHeld()) {
             return;
         }
-        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
+        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             int n2;
-            if (equipmentSlot == EquipmentSlot.field_6174 && ElytraControl.chestHeld()) continue;
+            if (equipmentSlot == EquipmentSlot.CHEST && ElytraControl.chestHeld()) continue;
             int n3 = md.b(equipmentSlot);
             ItemStack itemStack = minecraftClient.player.getEquippedStack(equipmentSlot);
             int n4 = host.protection(itemStack, equipmentSlot);
@@ -62,10 +62,10 @@ implements ArmorSwap {
 
     private static int b(EquipmentSlot equipmentSlot) {
         return switch (equipmentSlot) {
-            case field_6169 -> 5;
-            case field_6174 -> 6;
-            case field_6172 -> 7;
-            case field_6166 -> 8;
+            case HEAD -> 5;
+            case CHEST -> 6;
+            case LEGS -> 7;
+            case FEET -> 8;
             default -> -1;
         };
     }

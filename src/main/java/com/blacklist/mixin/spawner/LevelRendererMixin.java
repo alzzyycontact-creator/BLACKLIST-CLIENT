@@ -105,7 +105,7 @@ public abstract class LevelRendererMixin {
             int n2 = LightmapTextureManager.getBlockLightCoordinates((int)blockEntityRenderState2.lightmapCoordinates);
             int n3 = LightmapTextureManager.getSkyLightCoordinates((int)blockEntityRenderState2.lightmapCoordinates);
             for (Direction direction : Direction.values()) {
-                BlockPos blockPos2 = blockEntityRenderState2.pos.method_10093(direction);
+                BlockPos blockPos2 = blockEntityRenderState2.pos.offset(direction);
                 if (!this.world.isChunkLoaded(blockPos2)) continue;
                 int n4 = WorldRenderer.getLightmapCoordinates((BlockRenderView)this.world, (BlockPos)blockPos2);
                 n2 = Math.max(n2, LightmapTextureManager.getBlockLightCoordinates((int)n4));

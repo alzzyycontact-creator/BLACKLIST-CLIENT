@@ -134,9 +134,9 @@ public abstract class SpawnerPacketMixin {
     @Inject(method={"onGameMessage"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeElytra$hideServerSellFeedback(GameMessageS2CPacket gameMessageS2CPacket, CallbackInfo callbackInfo) {
         if (SpawnerHooks.active()) {
-            SpawnerHooks.observeChat(gameMessageS2CPacket.comp_763());
+            SpawnerHooks.observeChat(gameMessageS2CPacket.content());
         }
-        if (SpawnerHooks.hidesServerFeedback(gameMessageS2CPacket.comp_763(), gameMessageS2CPacket.comp_906())) {
+        if (SpawnerHooks.hidesServerFeedback(gameMessageS2CPacket.content(), gameMessageS2CPacket.overlay())) {
             callbackInfo.cancel();
         }
     }
@@ -144,16 +144,16 @@ public abstract class SpawnerPacketMixin {
     @Inject(method={"onProfilelessChatMessage"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeElytra$hideDisguisedSellFeedback(ProfilelessChatMessageS2CPacket profilelessChatMessageS2CPacket, CallbackInfo callbackInfo) {
         if (SpawnerHooks.active()) {
-            SpawnerHooks.observeChat(profilelessChatMessageS2CPacket.comp_1097());
+            SpawnerHooks.observeChat(profilelessChatMessageS2CPacket.message());
         }
-        if (SpawnerHooks.hidesServerFeedback(profilelessChatMessageS2CPacket.comp_1097(), false)) {
+        if (SpawnerHooks.hidesServerFeedback(profilelessChatMessageS2CPacket.message(), false)) {
             callbackInfo.cancel();
         }
     }
 
     @Inject(method={"onOverlayMessage"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeElytra$hideServerSellActionBar(OverlayMessageS2CPacket overlayMessageS2CPacket, CallbackInfo callbackInfo) {
-        if (SpawnerHooks.hidesServerFeedback(overlayMessageS2CPacket.comp_2279(), true)) {
+        if (SpawnerHooks.hidesServerFeedback(overlayMessageS2CPacket.text(), true)) {
             callbackInfo.cancel();
         }
     }

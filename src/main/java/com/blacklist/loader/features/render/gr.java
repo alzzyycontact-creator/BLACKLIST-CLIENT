@@ -304,7 +304,7 @@ TextRenderer.GlyphDrawer {
         Text text2 = FontManager.worldText((String)string);
         int n2 = this.f.getWidth(text2);
         ScreenRect screenRect = (glyphDrawable = this.f.prepare(text2.asOrderedText(), (float)(-n2) / 2.0f, 0.0f, -1, false, false, 0)).getScreenRect();
-        l l9 = new l(glyphDrawable, n2, screenRect == null ? 32 : screenRect.comp_1197(), screenRect == null ? 16.0f : (float)screenRect.getTop() + (float)screenRect.comp_1197() / 2.0f);
+        l l9 = new l(glyphDrawable, n2, screenRect == null ? 32 : screenRect.height(), screenRect == null ? 16.0f : (float)screenRect.getTop() + (float)screenRect.height() / 2.0f);
         if (this.A.size() >= 256) {
             this.A.remove(this.A.keySet().iterator().next());
         }
@@ -463,7 +463,7 @@ TextRenderer.GlyphDrawer {
     }
 
     private void q(TextDrawable textDrawable) {
-        this.h.M = this.L.getBuffer(textDrawable.getRenderLayer(TextRenderer.TextLayerType.field_33993));
+        this.h.M = this.L.getBuffer(textDrawable.getRenderLayer(TextRenderer.TextLayerType.NORMAL));
         if (this.v == null) {
             textDrawable.render(this.u, this.h, 0xF000F0, false);
         } else if (this.A(textDrawable)) {

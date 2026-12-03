@@ -84,7 +84,7 @@ implements ElytraLaunch {
 
     private boolean C() {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        return minecraftClient.player != null && minecraftClient.world != null && minecraftClient.player == this.E && minecraftClient.world == this.c && MovementControl.canMove() && InteractionController.allowed() && !minecraftClient.player.getAbilities().flying && !minecraftClient.player.hasVehicle() && !minecraftClient.player.isTouchingWater() && !minecraftClient.player.isInLava() && minecraftClient.player.getEquippedStack(EquipmentSlot.field_6174).isOf(Items.field_8833) && !this.m.frozen();
+        return minecraftClient.player != null && minecraftClient.world != null && minecraftClient.player == this.E && minecraftClient.world == this.c && MovementControl.canMove() && InteractionController.allowed() && !minecraftClient.player.getAbilities().flying && !minecraftClient.player.hasVehicle() && !minecraftClient.player.isTouchingWater() && !minecraftClient.player.isInLava() && minecraftClient.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA) && !this.m.frozen();
     }
 
     public void tick() {

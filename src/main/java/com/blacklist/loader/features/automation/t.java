@@ -565,22 +565,22 @@ public final class t {
             return false;
         }
         if (this.Z != null) {
-            ContainerComponent containerComponent = itemStack.get(DataComponentTypes.field_49622);
+            ContainerComponent containerComponent = itemStack.get(DataComponentTypes.CONTAINER);
             return itemStack.isOf(this.Z) && (containerComponent == null || containerComponent.streamNonEmpty().findAny().isEmpty());
         }
         if (this.y == o.a.P) {
-            return itemStack.isOf(Items.field_8639) && ElytraControl.plainRocket((ItemStack)itemStack) && ElytraControl.duration((ItemStack)itemStack) == 3;
+            return itemStack.isOf(Items.FIREWORK_ROCKET) && ElytraControl.plainRocket((ItemStack)itemStack) && ElytraControl.duration((ItemStack)itemStack) == 3;
         }
-        return itemStack.isOf(Items.field_8287);
+        return itemStack.isOf(Items.EXPERIENCE_BOTTLE);
     }
 
     private static List<String> z(ItemStack itemStack) {
-        LoreComponent loreComponent = itemStack.get(DataComponentTypes.field_49632);
+        LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
         if (loreComponent == null) {
             return List.of();
         }
         ArrayList<String> arrayList = new ArrayList<String>();
-        for (Text text : loreComponent.comp_2400()) {
+        for (Text text : loreComponent.lines()) {
             arrayList.add(text.getString());
         }
         return arrayList;
@@ -694,16 +694,16 @@ public final class t {
         DialogActionButtonData dialogActionButtonData = null;
         if (dialog2 instanceof ConfirmationDialog) {
             record = (ConfirmationDialog)dialog2;
-            if (com.blacklist.loader.features.automation.o.e(((ConfirmationDialog)record).comp_4306().data().comp_4298().getString())) {
-                dialogActionButtonData = ((ConfirmationDialog)record).comp_4306();
+            if (com.blacklist.loader.features.automation.o.e(((ConfirmationDialog)record).yesButton().data().label().getString())) {
+                dialogActionButtonData = ((ConfirmationDialog)record).yesButton();
             }
-        } else if (dialog2 instanceof MultiActionDialog && ((MultiActionDialog)(object = (MultiActionDialog)dialog2)).comp_4317().size() == 2) {
-            String string2 = ((MultiActionDialog)object).comp_4317().get(0).data().comp_4298().getString();
-            String string3 = ((MultiActionDialog)object).comp_4317().get(1).data().comp_4298().getString();
+        } else if (dialog2 instanceof MultiActionDialog && ((MultiActionDialog)(object = (MultiActionDialog)dialog2)).actions().size() == 2) {
+            String string2 = ((MultiActionDialog)object).actions().get(0).data().label().getString();
+            String string3 = ((MultiActionDialog)object).actions().get(1).data().label().getString();
             if (com.blacklist.loader.features.automation.o.e(string2) && com.blacklist.loader.features.automation.o.D(string3)) {
-                dialogActionButtonData = ((MultiActionDialog)object).comp_4317().get(0);
+                dialogActionButtonData = ((MultiActionDialog)object).actions().get(0);
             } else if (com.blacklist.loader.features.automation.o.D(string2) && com.blacklist.loader.features.automation.o.e(string3)) {
-                dialogActionButtonData = ((MultiActionDialog)object).comp_4317().get(1);
+                dialogActionButtonData = ((MultiActionDialog)object).actions().get(1);
             }
         }
         if (dialog2 == null || dialogActionButtonData == null) {
@@ -711,44 +711,44 @@ public final class t {
             this.E(com.blacklist.loader.features.automation.t.i.w, "an unexpected dialog opened: " + string);
             return;
         }
-        record = dialog2.comp_4305();
-        object = com.blacklist.loader.features.automation.o.u(((DialogCommonData)record).comp_4301().getString());
+        record = dialog2.common();
+        object = com.blacklist.loader.features.automation.o.u(((DialogCommonData)record).title().getString());
         if (!com.blacklist.loader.features.automation.o.f((String)object)) {
-            this.E(com.blacklist.loader.features.automation.t.i.w, "an unexpected dialog opened: " + ((DialogCommonData)record).comp_4301().getString());
+            this.E(com.blacklist.loader.features.automation.t.i.w, "an unexpected dialog opened: " + ((DialogCommonData)record).title().getString());
             return;
         }
-        if (!((DialogCommonData)record).comp_4394().isEmpty()) {
+        if (!((DialogCommonData)record).inputs().isEmpty()) {
             this.E(com.blacklist.loader.features.automation.t.i.w, "the purchase dialog asks for input");
             return;
         }
         int n2 = 0;
         long l5 = -1L;
-        for (DialogBody dialogBody : ((DialogCommonData)record).comp_4304()) {
+        for (DialogBody dialogBody : ((DialogCommonData)record).body()) {
             PlainMessageDialogBody plainMessageDialogBody;
             long l9;
             if (dialogBody instanceof ItemDialogBody) {
                 ItemDialogBody itemDialogBody = (ItemDialogBody)dialogBody;
-                ItemStack itemStack = itemDialogBody.comp_4324();
+                ItemStack itemStack = itemDialogBody.item();
                 if (!this.g(itemStack) || itemStack.getCount() != this.P.V()) {
                     this.E(com.blacklist.loader.features.automation.t.i.w, "the purchase dialog shows " + itemStack.getCount() + " " + itemStack.getName().getString() + ", not the chosen listing");
                     return;
                 }
                 ++n2;
-                if (!itemDialogBody.comp_4325().isPresent()) continue;
-                l5 = Math.max(l5, com.blacklist.loader.features.automation.o.a(List.of(itemDialogBody.comp_4325().get().comp_4330().getString())));
+                if (!itemDialogBody.description().isPresent()) continue;
+                l5 = Math.max(l5, com.blacklist.loader.features.automation.o.a(List.of(itemDialogBody.description().get().contents().getString())));
                 continue;
             }
-            if (!(dialogBody instanceof PlainMessageDialogBody) || (l9 = com.blacklist.loader.features.automation.o.a(List.of((plainMessageDialogBody = (PlainMessageDialogBody)dialogBody).comp_4330().getString()))) < 0L) continue;
+            if (!(dialogBody instanceof PlainMessageDialogBody) || (l9 = com.blacklist.loader.features.automation.o.a(List.of((plainMessageDialogBody = (PlainMessageDialogBody)dialogBody).contents().getString()))) < 0L) continue;
             l5 = l9;
         }
         if (n2 != 1 || l5 != this.P.i()) {
-            BlacklistLog.info((String)this.d, (String)"Purchase dialog '{}' did not match: items {}, price {} for listing {}", (Object[])new Object[]{((DialogCommonData)record).comp_4301().getString(), n2, l5, this.P});
+            BlacklistLog.info((String)this.d, (String)"Purchase dialog '{}' did not match: items {}, price {} for listing {}", (Object[])new Object[]{((DialogCommonData)record).title().getString(), n2, l5, this.P});
             this.E(com.blacklist.loader.features.automation.t.i.w, "the purchase dialog did not show the chosen listing and its price");
             return;
         }
-        dialogScreen.runAction(dialogActionButtonData.comp_4391().flatMap(value -> value.createClickEvent(Map.of())));
+        dialogScreen.runAction(dialogActionButtonData.action().flatMap(value -> value.createClickEvent(Map.of())));
         this.U = this.e;
-        BlacklistLog.info((String)this.d, (String)"Answered Yes to '{}' for {} {} at {}", (Object[])new Object[]{((DialogCommonData)record).comp_4301().getString(), this.P.V(), this.H(), com.blacklist.loader.features.automation.o.w(this.P.i())});
+        BlacklistLog.info((String)this.d, (String)"Answered Yes to '{}' for {} {} at {}", (Object[])new Object[]{((DialogCommonData)record).title().getString(), this.P.V(), this.H(), com.blacklist.loader.features.automation.o.w(this.P.i())});
         this.D(com.blacklist.loader.features.automation.t.w.M);
     }
 

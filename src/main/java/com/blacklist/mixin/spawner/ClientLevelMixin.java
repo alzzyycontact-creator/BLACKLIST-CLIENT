@@ -68,7 +68,7 @@ public abstract class ClientLevelMixin {
             return clientWorld.getBlockState(blockPos);
         }
         if (clientWorld.isOutOfHeightLimit(blockPos)) {
-            return Blocks.field_10124.getDefaultState();
+            return Blocks.AIR.getDefaultState();
         }
         WorldChunk worldChunk = clientWorld.getWorldChunk(blockPos);
         return worldChunk.getSection(worldChunk.getSectionIndex(blockPos.getY())).getBlockState(blockPos.getX() & 0xF, blockPos.getY() & 0xF, blockPos.getZ() & 0xF);
@@ -95,10 +95,10 @@ public abstract class ClientLevelMixin {
     @Inject(method={"playSound(Lnet/minecraft/entity/Entity;DDDLnet/minecraft/registry/entry/RegistryEntry;Lnet/minecraft/sound/SoundCategory;FFJ)V"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeSpawner$playSeededSound(Entity entity, double d, double d2, double d3, RegistryEntry<SoundEvent> registryEntry, SoundCategory soundCategory, float f, float f2, long l, CallbackInfo callbackInfo) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        if (!minecraftClient.isOnThread() || soundCategory != SoundCategory.field_15245) {
+        if (!minecraftClient.isOnThread() || soundCategory != SoundCategory.BLOCKS) {
             return;
         }
-        PileSound pileSound = SpawnerHooks.pileSound(BlockPos.ofFloored((double)d, (double)d2, (double)d3), (SoundEvent)registryEntry.comp_349(), f, f2);
+        PileSound pileSound = SpawnerHooks.pileSound(BlockPos.ofFloored((double)d, (double)d2, (double)d3), (SoundEvent)registryEntry.value(), f, f2);
         if (pileSound == null) {
             return;
         }

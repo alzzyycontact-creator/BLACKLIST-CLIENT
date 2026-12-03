@@ -6,7 +6,7 @@
  *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
  *  com.mojang.blaze3d.platform.DepthTestFunction
  *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.render.entity.state.EntityRenderState
  *  net.minecraft.client.texture.Sprite
  *  net.minecraft.client.gl.RenderPipelines
@@ -393,9 +393,9 @@ implements InvocationHandler {
                 if (textureSpec == null) {
                     return null;
                 }
-                VertexConsumer vertexConsumer2 = this.V(textureSpec.comp_5228());
+                VertexConsumer vertexConsumer2 = this.V(textureSpec.location());
                 for (BakedQuad bakedQuad : ModelVisualRenderer.itemQuads(objectArray[6])) {
-                    int n = bakedQuad.comp_3722();
+                    int n = bakedQuad.tintIndex();
                     ModelVisualRenderer.C(vertexConsumer2, matrixStack2.peek(), bakedQuad, n >= 0 && n < nArray.length ? nArray[n] : -1, (Integer)objectArray[2], (Integer)objectArray[3]);
                 }
                 return null;
@@ -485,7 +485,7 @@ implements InvocationHandler {
                     if (textureSpec == null) {
                         return method.invoke((Object)renderCommandQueue, objectArray);
                     }
-                    linkedHashMap.computeIfAbsent(textureSpec.comp_5228(), identifier -> new ArrayList()).add(bakedQuad);
+                    linkedHashMap.computeIfAbsent(textureSpec.location(), identifier -> new ArrayList()).add(bakedQuad);
                 }
                 double d = matrixStack.peek().getPositionMatrix().m30();
                 double d2 = matrixStack.peek().getPositionMatrix().m31();
@@ -497,7 +497,7 @@ implements InvocationHandler {
                         Iterator iterator = list2.iterator();
                         while (iterator.hasNext()) {
                             BakedQuad bakedQuad;
-                            int n3 = (bakedQuad = (BakedQuad)iterator.next()).comp_3722();
+                            int n3 = (bakedQuad = (BakedQuad)iterator.next()).tintIndex();
                             ModelVisualRenderer.C(materialConsumer, entry2, bakedQuad, n3 >= 0 && n3 < nArray.length ? nArray[n3] : -1, n, n2);
                         }
                     });
@@ -525,7 +525,7 @@ implements InvocationHandler {
         Material material = selfVisuals.material() == null ? Material.TINT : selfVisuals.material();
         double d = matrixStack.peek().getPositionMatrix().m31();
         double d2 = matrixStack.peek().getPositionMatrix().m30();
-        orderedRenderCommandQueue.submitCustom(matrixStack, ModelVisualRenderer.t(textureSpec.comp_5228(), material, true), (entry2, vertexConsumer) -> {
+        orderedRenderCommandQueue.submitCustom(matrixStack, ModelVisualRenderer.t(textureSpec.location(), material, true), (entry2, vertexConsumer) -> {
             long l = RenderProfiler.begin();
             MatrixStack matrixStack = new MatrixStack();
             matrixStack.peek().copy(entry2);
@@ -671,7 +671,7 @@ implements InvocationHandler {
             return ModelVisualRenderer.preserveGlint(this.S, this.R, this.Y) ? this.x.getBuffer(renderLayer) : null;
         }
         RenderSetup.TextureSpec textureSpec = (RenderSetup.TextureSpec)renderLayer.renderSetup.textures.get("Sampler0");
-        return textureSpec == null ? null : this.V(textureSpec.comp_5228());
+        return textureSpec == null ? null : this.V(textureSpec.location());
     }
 
     private static RenderLayer t(Identifier identifier, Material material, boolean bl) {
@@ -691,7 +691,7 @@ implements InvocationHandler {
             c.clear();
         }
         if ((renderPipeline = w.get(pipelineKey = new PipelineKey(material, bl))) == null) {
-            builder2 = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)("model_" + material.name().toLowerCase(Locale.ROOT) + (bl ? "_solid" : "_transparent")))).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexFormat(VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL, VertexFormat.class_5596.field_27382).withDepthTestFunction(material == Material.CHAMS_HIDDEN ? DepthTestFunction.GREATER_DEPTH_TEST : DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(bl).withCull(material != Material.MASK && !ModelVisualRenderer.i(material));
+            builder2 = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)("model_" + material.name().toLowerCase(Locale.ROOT) + (bl ? "_solid" : "_transparent")))).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"model/material")).withVertexFormat(VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL, VertexFormat.DrawMode.QUADS).withDepthTestFunction(material == Material.CHAMS_HIDDEN ? DepthTestFunction.GREATER_DEPTH_TEST : DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(bl).withCull(material != Material.MASK && !ModelVisualRenderer.i(material));
             if (ModelVisualRenderer.i(material)) {
                 builder2.withoutBlend();
                 builder2.withShaderDefine("CHAMS_SURFACE");

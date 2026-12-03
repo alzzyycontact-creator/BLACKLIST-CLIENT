@@ -71,17 +71,17 @@ public class InGameHudMixin {
         if (ItemStackArray == null) {
             return (Integer)operation.call(new Object[]{playerEntity});
         }
-        RegistryEntry registryEntry = EntityAttributes.field_23724;
+        RegistryEntry registryEntry = EntityAttributes.ARMOR;
         EntityAttributeInstance entityAttributeInstance2 = playerEntity.getAttributeInstance(registryEntry);
         if (entityAttributeInstance2 == null) {
             return (Integer)operation.call(new Object[]{playerEntity});
         }
         EntityAttributeInstance entityAttributeInstance3 = new EntityAttributeInstance(registryEntry, entityAttributeInstance -> {});
         entityAttributeInstance3.setFrom(entityAttributeInstance2);
-        for (EquipmentSlot equipmentSlot : EquipmentSlotArray = new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
+        for (EquipmentSlot equipmentSlot : EquipmentSlotArray = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             playerEntity.getEquippedStack(equipmentSlot).applyAttributeModifiers(equipmentSlot, (value3, value2) -> {
                 if (value3.equals((Object)registryEntry)) {
-                    entityAttributeInstance3.removeModifier(value2.comp_2447());
+                    entityAttributeInstance3.removeModifier(value2.id());
                 }
             });
         }

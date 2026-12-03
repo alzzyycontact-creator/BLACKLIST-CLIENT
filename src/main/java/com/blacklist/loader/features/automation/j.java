@@ -373,7 +373,7 @@ implements AnchorHunt {
         if (!this.N()) {
             return "Needs a diamond or netherite pickaxe in your hotbar.";
         }
-        int n2 = this.Y(Blocks.field_23152.getDefaultState());
+        int n2 = this.Y(Blocks.RESPAWN_ANCHOR.getDefaultState());
         String string = n2 >= 0 ? this.Rj.player.getInventory().getStack(n2).getName().getString() : "no diamond or netherite pickaxe";
         return "Pickaxe: " + string + ". Ender chest " + (com.blacklist.loader.features.automation.g.E((value itemStack) -> itemStack.isOf(Items.ENDER_CHEST)) >= 0 ? "yes" : "no") + ", Silk Touch pickaxe " + (this.Aw() >= 0 ? "yes" : "no") + ", pearls " + this.Q() + ".";
     }
@@ -387,7 +387,7 @@ implements AnchorHunt {
         if (this.Rj.world.getRegistryKey() != World.OVERWORLD) {
             arrayList.add("go to the overworld");
         }
-        if (this.Y(Blocks.field_23152.getDefaultState()) < 0) {
+        if (this.Y(Blocks.RESPAWN_ANCHOR.getDefaultState()) < 0) {
             arrayList.add("put a diamond or netherite pickaxe in your hotbar");
         }
         if (com.blacklist.loader.features.automation.g.E(j::u) < 0) {
@@ -462,7 +462,7 @@ implements AnchorHunt {
             this.tV("go to the overworld first; it only hunts there");
             return;
         }
-        if (this.Y(Blocks.field_23152.getDefaultState()) < 0) {
+        if (this.Y(Blocks.RESPAWN_ANCHOR.getDefaultState()) < 0) {
             this.tV("put a diamond or netherite pickaxe with uses left in your hotbar");
             return;
         }
@@ -1101,7 +1101,7 @@ implements AnchorHunt {
         for (int i2 = -n2; i2 <= n2; ++i2) {
             for (int i3 = -n2; i3 <= n2; ++i3) {
                 ++n4;
-                if (this.Rj.world.method_2935().method_2857(n5 + i2, n6 + i3, ChunkStatus.field_12803, false) == null) continue;
+                if (this.Rj.world.getChunkManager().getChunk(n5 + i2, n6 + i3, ChunkStatus.FULL, false) == null) continue;
                 ++n3;
             }
         }
@@ -1119,7 +1119,7 @@ implements AnchorHunt {
         int n5 = this.Rj.player.getBlockZ() >> 4;
         for (int i2 = -n2; i2 <= n2; ++i2) {
             for (int i3 = -n2; i3 <= n2; ++i3) {
-                WorldChunk worldChunk = this.Rj.world.method_2935().method_2857(n4 + i2, n5 + i3, ChunkStatus.field_12803, false);
+                WorldChunk worldChunk = this.Rj.world.getChunkManager().getChunk(n4 + i2, n5 + i3, ChunkStatus.FULL, false);
                 if (worldChunk == null) continue;
                 ++n3;
                 ChunkSection[] ChunkSectionArray = worldChunk.getSectionArray();
@@ -1130,7 +1130,7 @@ implements AnchorHunt {
 
                         @Override
                         public boolean a() {
-                            return chunkSection.hasAny(blockState -> blockState.isOf(Blocks.field_23152));
+                            return chunkSection.hasAny(blockState -> blockState.isOf(Blocks.RESPAWN_ANCHOR));
                         }
 
                         @Override
@@ -1177,7 +1177,7 @@ implements AnchorHunt {
             String string;
             u.j j2;
             BlockPos blockPos2 = new BlockPos(com.blacklist.loader.features.automation.m.T(l11), com.blacklist.loader.features.automation.m.b(l11), com.blacklist.loader.features.automation.m.d(l11));
-            if (!this.Rj.world.getBlockState(blockPos2).isOf(Blocks.field_23152)) {
+            if (!this.Rj.world.getBlockState(blockPos2).isOf(Blocks.RESPAWN_ANCHOR)) {
                 this.X.remove(l11);
                 continue;
             }
@@ -1234,7 +1234,7 @@ implements AnchorHunt {
             this.d(AnchorHunter.State.PICK, "no target");
             return;
         }
-        if (!this.Rj.world.getBlockState(this.i).isOf(Blocks.field_23152)) {
+        if (!this.Rj.world.getBlockState(this.i).isOf(Blocks.RESPAWN_ANCHOR)) {
             this.X.remove(com.blacklist.loader.features.automation.m.L(this.i.getX(), this.i.getY(), this.i.getZ()));
             BlacklistLog.debug((String)this.A3(), (String)"The anchor at {} is gone", (Object[])new Object[]{this.i.toShortString()});
             this.X();
@@ -1340,7 +1340,7 @@ implements AnchorHunt {
 
     private void E(BlockPos blockPos2) {
         Function<BlockPos, String> function = blockPos -> Registries.BLOCK.getId(this.Rj.world.getBlockState((BlockPos)blockPos).getBlock()).getPath() + (this.Rj.world.getFluidState((BlockPos)blockPos).isEmpty() ? "" : "+fluid");
-        BlacklistLog.info((String)this.A3(), (String)"Route could not start at {} (y {}): feet {}, head {}, below {}, in water {}, on ground {}", (Object[])new Object[]{blockPos2.toShortString(), String.format(Locale.ROOT, "%.3f", this.Rj.player.getY()), function.apply(blockPos2), function.apply(blockPos2.up()), function.apply(blockPos2.method_10074()), this.Rj.player.isTouchingWater(), this.Rj.player.isOnGround()});
+        BlacklistLog.info((String)this.A3(), (String)"Route could not start at {} (y {}): feet {}, head {}, below {}, in water {}, on ground {}", (Object[])new Object[]{blockPos2.toShortString(), String.format(Locale.ROOT, "%.3f", this.Rj.player.getY()), function.apply(blockPos2), function.apply(blockPos2.up()), function.apply(blockPos2.down()), this.Rj.player.isTouchingWater(), this.Rj.player.isOnGround()});
     }
 
     private long Ai() {
@@ -1366,8 +1366,8 @@ implements AnchorHunt {
             Vec3d vec3d2 = Vec3d.ofCenter(blockPos);
             for (int i2 = -1; i2 < 6; ++i2) {
                 Vec3d vec3d3 = i2 < 0 ? vec3d2 : vec3d2.add(Vec3d.of(Direction.values()[i2].getVector()).multiply(0.49));
-                BlockHitResult blockHitResult = this.Rj.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.Rj.player));
-                if (blockHitResult.getType() == HitResult.Type.field_1332 && !blockHitResult.getBlockPos().equals(blockPos)) continue;
+                BlockHitResult blockHitResult = this.Rj.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.Rj.player));
+                if (blockHitResult.getType() == HitResult.Type.BLOCK && !blockHitResult.getBlockPos().equals(blockPos)) continue;
                 return true;
             }
             return false;
@@ -1390,7 +1390,7 @@ implements AnchorHunt {
             return;
         }
         BlockState blockState = this.Rj.world.getBlockState(this.i);
-        if (!blockState.isOf(Blocks.field_23152)) {
+        if (!blockState.isOf(Blocks.RESPAWN_ANCHOR)) {
             NativeMining.release((Module)this.R7);
             if (!this.G) {
                 this.G = true;
@@ -1551,7 +1551,7 @@ implements AnchorHunt {
             this.RG = this.RD;
             this.Rd = 0;
             this.Rw = null;
-            if (this.r != null && !this.Rj.world.getBlockState(this.r).isOf(Blocks.field_10443)) {
+            if (this.r != null && !this.Rj.world.getBlockState(this.r).isOf(Blocks.ENDER_CHEST)) {
                 this.r = null;
             }
             this.Rh = this.v(Items.RESPAWN_ANCHOR);
@@ -1613,7 +1613,7 @@ implements AnchorHunt {
     private void t() {
         int n2;
         Object object;
-        if (this.r != null && this.Rj.world.getBlockState(this.r).isOf(Blocks.field_10443)) {
+        if (this.r != null && this.Rj.world.getBlockState(this.r).isOf(Blocks.ENDER_CHEST)) {
             this.Y(1);
             return;
         }
@@ -1650,7 +1650,7 @@ implements AnchorHunt {
             this.Y(2);
             return;
         }
-        if (!this.Rj.world.getBlockState(this.r).isOf(Blocks.field_10443)) {
+        if (!this.Rj.world.getBlockState(this.r).isOf(Blocks.ENDER_CHEST)) {
             if (++this.Rd >= 3) {
                 this.u("the ender chest disappeared");
                 return;
@@ -1717,7 +1717,7 @@ implements AnchorHunt {
     }
 
     private void R() {
-        if (!this.Rj.world.getBlockState(this.r).isOf(Blocks.field_10443)) {
+        if (!this.Rj.world.getBlockState(this.r).isOf(Blocks.ENDER_CHEST)) {
             this.E = this.RD;
             this.Y(5);
             return;
@@ -1826,12 +1826,12 @@ implements AnchorHunt {
                 this.RZ = -1;
                 for (n2 = n3 - 9; n2 < n3; ++n2) {
                     value itemStack = genericContainerScreenHandler.getSlot(n2).getStack();
-                    if (itemStack.isEmpty() || !itemStack.contains(DataComponentTypes.field_49631) && !itemStack.contains(DataComponentTypes.field_50239) || itemStack.getCount() != 1) continue;
+                    if (itemStack.isEmpty() || !itemStack.contains(DataComponentTypes.CUSTOM_NAME) && !itemStack.contains(DataComponentTypes.ITEM_NAME) || itemStack.getCount() != 1) continue;
                     String string = Registries.ITEM.getId(itemStack.getItem()).toString();
-                    LoreComponent loreComponent = itemStack.get(DataComponentTypes.field_49632);
+                    LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
                     ArrayList<String> arrayList = new ArrayList<String>();
                     if (loreComponent != null) {
-                        for (Text text2 : loreComponent.comp_2400()) {
+                        for (Text text2 : loreComponent.lines()) {
                             arrayList.add(text2.getString());
                         }
                     }
@@ -2015,7 +2015,7 @@ implements AnchorHunt {
 
     private boolean H() {
         ClientPlayerEntity clientPlayerEntity = this.Rj.player;
-        int n2 = com.blacklist.loader.features.automation.g.E((value itemStack) -> itemStack.isOf(Items.field_8634));
+        int n2 = com.blacklist.loader.features.automation.g.E((value itemStack) -> itemStack.isOf(Items.ENDER_PEARL));
         return n2 >= 0 && !clientPlayerEntity.getItemCooldownManager().isCoolingDown(clientPlayerEntity.getInventory().getStack(n2)) && clientPlayerEntity.getArmor() >= 12 && clientPlayerEntity.getHealth() + clientPlayerEntity.getAbsorptionAmount() >= 12.0f;
     }
 
@@ -2037,7 +2037,7 @@ implements AnchorHunt {
                     int n2;
                     int n3;
                     int n4 = this.i.getX() + i2;
-                    if (z62.k(n4, (n3 = this.Rj.world.getTopY(Heightmap.Type.field_13203, n4, n2 = this.i.getZ() + var5_8)) - 1, n2) && z62.p(n4, n3, n2) && z62.p(n4, n3 + 1, n2)) {
+                    if (z62.k(n4, (n3 = this.Rj.world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, n4, n2 = this.i.getZ() + var5_8)) - 1, n2) && z62.p(n4, n3, n2) && z62.p(n4, n3 + 1, n2)) {
                         arrayList.add(new Vec3d((double)n4 + 0.5, n3, (double)n2 + 0.5));
                     }
                     var5_8 += 4;
@@ -2074,7 +2074,7 @@ implements AnchorHunt {
         ClientPlayerEntity clientPlayerEntity = this.Rj.player;
         this.C = clientPlayerEntity.getEntityPos();
         InteractionController.requestUse((Module)this.R7, () -> {
-            int n2 = com.blacklist.loader.features.automation.g.E((value itemStack) -> itemStack.isOf(Items.field_8634));
+            int n2 = com.blacklist.loader.features.automation.g.E((value itemStack) -> itemStack.isOf(Items.ENDER_PEARL));
             if (n2 < 0) {
                 return;
             }
@@ -2082,8 +2082,8 @@ implements AnchorHunt {
             int n3 = playerInventory.getSelectedSlot();
             playerInventory.setSelectedSlot(n2);
             try {
-                if (this.Rj.interactionManager.interactItem(clientPlayerEntity, Hand.field_5808).isAccepted()) {
-                    Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+                if (this.Rj.interactionManager.interactItem(clientPlayerEntity, Hand.MAIN_HAND).isAccepted()) {
+                    Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
                     this.U = com.blacklist.loader.features.automation.j.t.p;
                     this.RI = this.RD;
                 }
@@ -2305,8 +2305,8 @@ implements AnchorHunt {
         for (int i2 = 0; i2 < 9; ++i2) {
             double d3;
             value itemStack = this.Rj.player.getInventory().getStack(i2);
-            boolean bl = itemStack.isIn(ItemTags.field_42611);
-            boolean bl2 = itemStack.isIn(ItemTags.field_42612);
+            boolean bl = itemStack.isIn(ItemTags.SWORDS);
+            boolean bl2 = itemStack.isIn(ItemTags.AXES);
             if (!bl && !bl2 || !((d3 = (double)((bl ? 10000 : 0) + itemStack.getMaxDamage())) > d2)) continue;
             d2 = d3;
             n2 = i2;
@@ -2346,7 +2346,7 @@ implements AnchorHunt {
     }
 
     private static boolean u(value itemStack) {
-        return itemStack.get(DataComponentTypes.field_50075) != null && !itemStack.isOf(Items.field_8463) && !itemStack.isOf(Items.field_8367) && !itemStack.isOf(Items.field_8511) && !itemStack.isOf(Items.field_8680) && !itemStack.isOf(Items.field_8635) && !itemStack.isOf(Items.field_8323) && !itemStack.isOf(Items.field_8233) && !itemStack.isOf(Items.field_8766);
+        return itemStack.get(DataComponentTypes.FOOD) != null && !itemStack.isOf(Items.GOLDEN_APPLE) && !itemStack.isOf(Items.ENCHANTED_GOLDEN_APPLE) && !itemStack.isOf(Items.ROTTEN_FLESH) && !itemStack.isOf(Items.SPIDER_EYE) && !itemStack.isOf(Items.POISONOUS_POTATO) && !itemStack.isOf(Items.PUFFERFISH) && !itemStack.isOf(Items.CHORUS_FRUIT) && !itemStack.isOf(Items.SUSPICIOUS_STEW);
     }
 
     private int v(Item item) {
@@ -2375,7 +2375,7 @@ implements AnchorHunt {
     }
 
     private int Q() {
-        return this.N() ? this.U(Items.field_8634) : 0;
+        return this.N() ? this.U(Items.ENDER_PEARL) : 0;
     }
 
     private int U(Item item) {
@@ -2396,7 +2396,7 @@ implements AnchorHunt {
         if (!this.N()) {
             return -1;
         }
-        BlockState blockState = Blocks.field_10443.getDefaultState();
+        BlockState blockState = Blocks.ENDER_CHEST.getDefaultState();
         for (int i2 = 0; i2 < 9; ++i2) {
             value itemStack = this.Rj.player.getInventory().getStack(i2);
             if (!AnchorHunter.silk((value)itemStack) || !itemStack.isSuitableFor(blockState) || com.blacklist.loader.features.automation.g.n(itemStack) <= 5) continue;
@@ -2414,7 +2414,7 @@ implements AnchorHunt {
         for (int i2 = 0; i2 < 9; ++i2) {
             value itemStack = this.Rj.player.getInventory().getStack(i2);
             if (!itemStack.isSuitableFor(blockState) || com.blacklist.loader.features.automation.g.n(itemStack) <= 20) continue;
-            float f3 = itemStack.getMiningSpeedMultiplier(blockState) + (float)(itemStack.contains(DataComponentTypes.field_49631) ? 0 : 1000);
+            float f3 = itemStack.getMiningSpeedMultiplier(blockState) + (float)(itemStack.contains(DataComponentTypes.CUSTOM_NAME) ? 0 : 1000);
             if (!(f3 > f2)) continue;
             f2 = f3;
             n2 = i2;
@@ -2429,7 +2429,7 @@ implements AnchorHunt {
         for (int i2 = 0; i2 < 9; ++i2) {
             value itemStack = playerInventory.getStack(i2);
             if (itemStack.isDamageable() && com.blacklist.loader.features.automation.g.n(itemStack) <= 5) continue;
-            float f3 = itemStack.getMiningSpeedMultiplier(blockState) + (float)(itemStack.isSuitableFor(blockState) ? 100 : 0) + (float)(itemStack.contains(DataComponentTypes.field_49631) ? 0 : 1000) + (i2 == playerInventory.getSelectedSlot() ? 0.5f : 0.0f);
+            float f3 = itemStack.getMiningSpeedMultiplier(blockState) + (float)(itemStack.isSuitableFor(blockState) ? 100 : 0) + (float)(itemStack.contains(DataComponentTypes.CUSTOM_NAME) ? 0 : 1000) + (i2 == playerInventory.getSelectedSlot() ? 0.5f : 0.0f);
             if (!(f3 > f2)) continue;
             f2 = f3;
             n2 = i2;
@@ -2438,8 +2438,8 @@ implements AnchorHunt {
     }
 
     private boolean G() {
-        int n2 = this.Y(Blocks.field_23152.getDefaultState());
-        return n2 >= 0 && this.Rj.player.getInventory().getStack(n2).contains(DataComponentTypes.field_49631) && !Boolean.FALSE.equals(this.f);
+        int n2 = this.Y(Blocks.RESPAWN_ANCHOR.getDefaultState());
+        return n2 >= 0 && this.Rj.player.getInventory().getStack(n2).contains(DataComponentTypes.CUSTOM_NAME) && !Boolean.FALSE.equals(this.f);
     }
 
     private void A6() {
@@ -2455,7 +2455,7 @@ implements AnchorHunt {
             for (int i3 = -1; i3 <= 1; ++i3) {
                 BlockPos blockPos;
                 if (i2 == 0 && i3 == 0) continue;
-                BlockPos blockPos2 = axis == Direction.Axis.field_11048 ? this.i.method_10069(0, i2, i3) : (blockPos = axis == Direction.Axis.field_11052 ? this.i.method_10069(i2, 0, i3) : this.i.method_10069(i2, i3, 0));
+                BlockPos blockPos2 = axis == Direction.Axis.X ? this.i.add(0, i2, i3) : (blockPos = axis == Direction.Axis.Y ? this.i.add(i2, 0, i3) : this.i.add(i2, i3, 0));
                 if (!NativeMining.breakable((BlockPos)blockPos)) continue;
                 this.R4.add(blockPos.toImmutable());
             }
@@ -2477,7 +2477,7 @@ implements AnchorHunt {
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
                 for (int i4 = -1; i4 <= 1; ++i4) {
-                    if (this.Rj.world.getFluidState(blockPos.method_10069(i2, i3, i4)).isEmpty()) continue;
+                    if (this.Rj.world.getFluidState(blockPos.add(i2, i3, i4)).isEmpty()) continue;
                     return true;
                 }
             }
@@ -2525,7 +2525,7 @@ implements AnchorHunt {
             return null;
         }
         PlayerInput playerInput = bl ? j2.z.keys(this.Rj.player.getYaw(), j2.A) : new PlayerInput(false, false, false, false, false, false, false);
-        return new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), j2.H, j2.R5, j2.RK);
+        return new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), j2.H, j2.R5, j2.RK);
     }
 
     private void v(String string) {

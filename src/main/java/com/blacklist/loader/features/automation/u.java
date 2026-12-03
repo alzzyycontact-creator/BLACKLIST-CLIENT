@@ -28,7 +28,7 @@ public final class u {
             for (int i3 = 0; i3 < 16; ++i3) {
                 for (int i4 = 0; i4 < 16; ++i4) {
                     BlockState blockState = a2.G(i4, i2, i3);
-                    if (!blockState.isOf(Blocks.field_23152)) continue;
+                    if (!blockState.isOf(Blocks.RESPAWN_ANCHOR)) continue;
                     map.put(m.L(n2 + i4, n3 + i2, n4 + i3), u.n(blockState));
                     ++n5;
                 }

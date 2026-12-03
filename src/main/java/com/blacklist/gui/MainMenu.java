@@ -477,7 +477,7 @@ implements DashboardScreen {
         }
         if (!this.C.active()) {
             if (n == 257 || n == 335 || n == 32) {
-                this.client.setNavigationType(GuiNavigationType.field_41780);
+                this.client.setNavigationType(GuiNavigationType.KEYBOARD_TAB);
                 this.C.latch(n);
                 if (this.C.waiting()) {
                     this.g.playDownSound(this.client.getSoundManager());
@@ -520,7 +520,7 @@ implements DashboardScreen {
             }
             return true;
         }
-        if (KeyCodes.button(click2) == 0 && this.b.grab(click2.comp_4798(), click2.comp_4799())) {
+        if (KeyCodes.button(click2) == 0 && this.b.grab(click2.x(), click2.y())) {
             this.Q = true;
             this.P.close();
             this.blur();
@@ -529,7 +529,7 @@ implements DashboardScreen {
         if (super.mouseClicked(click2, bl)) {
             return true;
         }
-        if (KeyCodes.button(click2) == 0 && this.U() && this.l(click2.comp_4798(), click2.comp_4799())) {
+        if (KeyCodes.button(click2) == 0 && this.U() && this.l(click2.x(), click2.y())) {
             this.w = true;
             this.g.playDownSound(this.client.getSoundManager());
             this.p();
@@ -560,7 +560,7 @@ implements DashboardScreen {
     }
 
     public boolean mouseDragged(Click click2, double d, double d2) {
-        this.b.pointer(click2.comp_4798(), click2.comp_4799());
+        this.b.pointer(click2.x(), click2.y());
         return this.b.held() || super.mouseDragged(click2, d, d2);
     }
 

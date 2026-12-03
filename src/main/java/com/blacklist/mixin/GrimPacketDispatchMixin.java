@@ -27,10 +27,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GrimPacketDispatchMixin {
     @Shadow
     @Final
-    private PacketListener comp_4821;
+    private PacketListener listener;
     @Shadow
     @Final
-    private Packet<?> comp_4822;
+    private Packet<?> packet;
 
     @Shadow
     public abstract void apply();
@@ -40,7 +40,7 @@ public abstract class GrimPacketDispatchMixin {
         if (Backtrack.replaying()) {
             return;
         }
-        if (Backtrack.intercept(this.comp_4822, this.comp_4821, this::apply)) {
+        if (Backtrack.intercept(this.packet, this.listener, this::apply)) {
             callbackInfo.cancel();
         }
     }

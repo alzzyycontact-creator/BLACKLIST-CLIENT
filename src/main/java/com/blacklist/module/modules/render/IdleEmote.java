@@ -93,7 +93,7 @@ extends Module {
 
     private boolean c(ClientPlayerEntity clientPlayerEntity) {
         PlayerInput playerInput = clientPlayerEntity.input.playerInput;
-        if (playerInput.comp_3159() || playerInput.comp_3160() || playerInput.comp_3161() || playerInput.comp_3162() || playerInput.comp_3163() || playerInput.sneak()) {
+        if (playerInput.forward() || playerInput.backward() || playerInput.left() || playerInput.right() || playerInput.jump() || playerInput.sneak()) {
             return false;
         }
         if (IdleEmote.getMc().currentScreen instanceof EmoteWheelScreen) {

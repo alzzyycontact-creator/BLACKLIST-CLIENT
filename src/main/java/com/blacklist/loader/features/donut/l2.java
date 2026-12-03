@@ -29,7 +29,7 @@ public final class l2 {
     }
 
     public static void I(long l5) {
-        k = Text.literal("$ ").formatted(Formatting.field_1060).append(Text.literal(" " + lu.t(l5)).formatted(Formatting.field_1068));
+        k = Text.literal("$ ").formatted(Formatting.GREEN).append(Text.literal(" " + lu.t(l5)).formatted(Formatting.WHITE));
         long l9 = System.currentTimeMillis();
         long l10 = l8.v();
         f = l9 + 2000L;

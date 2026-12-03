@@ -106,7 +106,7 @@ implements NameplateLabels {
             } else if (!(entity instanceof Monster) ? !(entity instanceof AnimalEntity) || (Boolean)settings.animals().getValue() == false : (Boolean)settings.mobs().getValue() == false) continue;
             if ((d3 = (double)minecraftClient.player.distanceTo(entity)) > (Double)settings.range().getValue()) continue;
             Vec3d vec3d3 = entity.getLerpedPos(f2);
-            ProjectedBox.Label label = ProjectedBox.label((Vec3d)vec3d3.add((vec3d2 = entity.getAttachments().getPointNullable(EntityAttachmentType.field_47745, 0, entity.getLerpedYaw(f2))) == null ? 0.0 : vec3d2.x, (d2 = Math.max((double)entity.getHeight(), vec3d2 == null ? 0.0 : vec3d2.y)) + (Double)settings.height().getValue(), vec3d2 == null ? 0.0 : vec3d2.z), (Vec3d)vec3d, (Matrix4f)matrix4f, (Vector3f)vector3f, (int)n2, (int)n3, (boolean)bl);
+            ProjectedBox.Label label = ProjectedBox.label((Vec3d)vec3d3.add((vec3d2 = entity.getAttachments().getPointNullable(EntityAttachmentType.NAME_TAG, 0, entity.getLerpedYaw(f2))) == null ? 0.0 : vec3d2.x, (d2 = Math.max((double)entity.getHeight(), vec3d2 == null ? 0.0 : vec3d2.y)) + (Double)settings.height().getValue(), vec3d2 == null ? 0.0 : vec3d2.z), (Vec3d)vec3d, (Matrix4f)matrix4f, (Vector3f)vector3f, (int)n2, (int)n3, (boolean)bl);
             if (label == null) continue;
             if (++n4 > 128) break;
             String string = (Boolean)settings.health().getValue() != false ? String.format(Locale.ROOT, "%.1f", Float.valueOf(EntityHealth.current((LivingEntity)livingEntity))) : null;
@@ -125,7 +125,7 @@ implements NameplateLabels {
                 rk.y(drawContext, mutableText, -15, -1, n5);
                 if (((Boolean)settings.items().getValue()).booleanValue()) {
                     ArrayList<ItemStack> arrayList = new ArrayList<ItemStack>(6);
-                    EquipmentSlot[] EquipmentSlotArray = new EquipmentSlot[]{EquipmentSlot.field_6173, EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166, EquipmentSlot.field_6171};
+                    EquipmentSlot[] EquipmentSlotArray = new EquipmentSlot[]{EquipmentSlot.MAINHAND, EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.OFFHAND};
                     int n6 = EquipmentSlotArray.length;
                     for (int i2 = 0; i2 < n6; ++i2) {
                         EquipmentSlot equipmentSlot = EquipmentSlotArray[i2];

@@ -169,7 +169,7 @@ extends Module {
         }
         ChunkPos chunkPos = PrimeChunkFinder.mc.player.getChunkPos();
         int n3 = ((Double)this.J.getValue()).intValue();
-        return Math.abs((long)n - (long)chunkPos.x) <= (long)n3 && Math.abs((long)n2 - (long)chunkPos.z) <= (long)n3 && this.g.method_2935().getWorldChunk(n, n2) != null;
+        return Math.abs((long)n - (long)chunkPos.x) <= (long)n3 && Math.abs((long)n2 - (long)chunkPos.z) <= (long)n3 && this.g.getChunkManager().getWorldChunk(n, n2) != null;
     }
 
     public static void capture(ClientWorld clientWorld, int n, int n2, LightData lightData, boolean bl) {
@@ -184,7 +184,7 @@ extends Module {
             return;
         }
         try {
-            primeChunkFinder.c.ingest(n, n2, clientWorld.method_2935().getLightingProvider().getBottomY(), lightData.getInitedBlock(), lightData.getUninitedBlock(), lightData.getBlockNibbles(), bl);
+            primeChunkFinder.c.ingest(n, n2, clientWorld.getChunkManager().getLightingProvider().getBottomY(), lightData.getInitedBlock(), lightData.getUninitedBlock(), lightData.getBlockNibbles(), bl);
         }
         catch (RuntimeException runtimeException) {
             BlacklistLog.once("BaseFinding", "Prime light capture failed; later received packets can recover", runtimeException);
@@ -192,7 +192,7 @@ extends Module {
     }
 
     public static boolean redstone(BlockState blockState) {
-        return blockState.getBlock() instanceof RedstoneWireBlock || blockState.getBlock() instanceof AbstractRedstoneGateBlock || blockState.getBlock() instanceof PistonBlock || blockState.getBlock() instanceof ObserverBlock || blockState.getBlock() instanceof LeverBlock || blockState.getBlock() instanceof ButtonBlock || blockState.getBlock() instanceof AbstractPressurePlateBlock || blockState.getBlock() instanceof HopperBlock || blockState.getBlock() instanceof DispenserBlock || blockState.getBlock() instanceof RedstoneTorchBlock || blockState.isOf(Blocks.field_10524) || blockState.isOf(Blocks.field_10589) || blockState.isOf(Blocks.field_10348);
+        return blockState.getBlock() instanceof RedstoneWireBlock || blockState.getBlock() instanceof AbstractRedstoneGateBlock || blockState.getBlock() instanceof PistonBlock || blockState.getBlock() instanceof ObserverBlock || blockState.getBlock() instanceof LeverBlock || blockState.getBlock() instanceof ButtonBlock || blockState.getBlock() instanceof AbstractPressurePlateBlock || blockState.getBlock() instanceof HopperBlock || blockState.getBlock() instanceof DispenserBlock || blockState.getBlock() instanceof RedstoneTorchBlock || blockState.isOf(Blocks.REDSTONE_LAMP) || blockState.isOf(Blocks.TRIPWIRE) || blockState.isOf(Blocks.TRIPWIRE_HOOK);
     }
 
     public static void blockUpdate(ClientWorld clientWorld, BlockPos blockPos, BlockState blockState) {
@@ -237,8 +237,8 @@ extends Module {
     }
 
     private BlockState Z(BlockPos blockPos) {
-        WorldChunk worldChunk = this.g.method_2935().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
-        return worldChunk == null ? Blocks.field_10124.getDefaultState() : worldChunk.getBlockState(blockPos);
+        WorldChunk worldChunk = this.g.getChunkManager().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
+        return worldChunk == null ? Blocks.AIR.getDefaultState() : worldChunk.getBlockState(blockPos);
     }
 
     private boolean K(UndergroundActivity.Change change) {
@@ -250,14 +250,14 @@ extends Module {
                 int n3 = n2 - Math.abs(i) - Math.abs(j);
                 for (int k = -n3; k <= n3; ++k) {
                     int n4 = Math.abs(i) + Math.abs(j) + Math.abs(k);
-                    BlockState blockState = this.Z(blockPos.method_10069(i, j, k));
+                    BlockState blockState = this.Z(blockPos.add(i, j, k));
                     if (blockState.getLuminance() >= n + n4) {
                         return true;
                     }
-                    if (n <= 5 && n4 <= 5 && (blockState.isOf(Blocks.field_27159) || blockState.isOf(Blocks.field_27160) || blockState.isOf(Blocks.field_27161) || blockState.isOf(Blocks.field_27164) || blockState.isOf(Blocks.field_27163) || blockState.isOf(Blocks.field_27162))) {
+                    if (n <= 5 && n4 <= 5 && (blockState.isOf(Blocks.AMETHYST_BLOCK) || blockState.isOf(Blocks.BUDDING_AMETHYST) || blockState.isOf(Blocks.AMETHYST_CLUSTER) || blockState.isOf(Blocks.SMALL_AMETHYST_BUD) || blockState.isOf(Blocks.MEDIUM_AMETHYST_BUD) || blockState.isOf(Blocks.LARGE_AMETHYST_BUD))) {
                         return true;
                     }
-                    if (n > 9 || n4 > 9 - n || !blockState.isOf(Blocks.field_10080) && !blockState.isOf(Blocks.field_29030)) continue;
+                    if (n > 9 || n4 > 9 - n || !blockState.isOf(Blocks.REDSTONE_ORE) && !blockState.isOf(Blocks.DEEPSLATE_REDSTONE_ORE)) continue;
                     return true;
                 }
             }
@@ -305,11 +305,11 @@ extends Module {
         for (int i = 0; i < 8 && !this.W.isEmpty(); ++i) {
             ChunkPos object3 = this.W.remove();
             if (!this.n(object3.x, object3.z) || this.c.contains(object3.toLong())) continue;
-            object2 = this.g.method_2935().getLightingProvider();
+            object2 = this.g.getChunkManager().getLightingProvider();
             BitSet bitSet = new BitSet();
             object = new ArrayList<byte[]>();
             for (int j = Math.max(-4, this.g.getBottomSectionCoord()); j < 0; ++j) {
-                ChunkNibbleArray chunkNibbleArray = object2.get(LightType.field_9282).getLightSection(ChunkSectionPos.from((int)object3.x, (int)j, (int)object3.z));
+                ChunkNibbleArray chunkNibbleArray = object2.get(LightType.BLOCK).getLightSection(ChunkSectionPos.from((int)object3.x, (int)j, (int)object3.z));
                 if (chunkNibbleArray == null) continue;
                 bitSet.set(j - object2.getBottomY());
                 ((ArrayList)object).add(chunkNibbleArray.asByteArray());

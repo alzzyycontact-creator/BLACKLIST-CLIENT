@@ -60,7 +60,7 @@ public final class j {
             MinecraftClient minecraftClient = MinecraftClient.getInstance();
             ClientPlayerEntity clientPlayerEntity2 = clientPlayerEntity = minecraftClient == null ? null : minecraftClient.player;
             if (clientPlayerEntity != null && this.V == 0 && l5 >= 60L) {
-                Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+                Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
                 ++this.V;
             }
             if (l5 >= 350L) {

@@ -58,7 +58,7 @@ extends GenericContainerScreen {
 
     private static GenericContainerScreenHandler M(SpawnerKind spawnerKind, int n2, int n3) {
         SimpleInventory simpleInventory = new SimpleInventory(27);
-        simpleInventory.setStack(11, b.j(new ItemStack(Items.RED_STAINED_GLASS_PANE), Text.literal("Cancel").formatted(Formatting.field_1068), List.of(Text.literal("Click to cancel").formatted(Formatting.field_1080, Formatting.field_1056))));
+        simpleInventory.setStack(11, b.j(new ItemStack(Items.RED_STAINED_GLASS_PANE), Text.literal("Cancel").formatted(Formatting.WHITE), List.of(Text.literal("Click to cancel").formatted(Formatting.GRAY, Formatting.ITALIC))));
         ArrayList<Text> arrayList = new ArrayList<Text>();
         if (n3 > 0) {
             arrayList.add(b.q(spawnerKind.secondary, n3));
@@ -66,23 +66,23 @@ extends GenericContainerScreen {
         if (n2 > 0) {
             arrayList.add(b.q(spawnerKind.primary, n2));
         }
-        simpleInventory.setStack(13, b.j(spawnerKind.head(), Text.literal("Loot").formatted(Formatting.field_1068), arrayList));
+        simpleInventory.setStack(13, b.j(spawnerKind.head(), Text.literal("Loot").formatted(Formatting.WHITE), arrayList));
         long l5 = ma.Q().l(spawnerKind.primary, n2) + ma.Q().l(spawnerKind.secondary, n3);
-        simpleInventory.setStack(15, b.j(new ItemStack(Items.LIME_STAINED_GLASS_PANE), ma.Q().x(l5), List.of(Text.literal("Click to sell items").formatted(Formatting.field_1080, Formatting.field_1056))));
-        return new GenericContainerScreenHandler(ScreenHandlerType.field_17326, 0, MinecraftClient.getInstance().player.getInventory(), simpleInventory, 3);
+        simpleInventory.setStack(15, b.j(new ItemStack(Items.LIME_STAINED_GLASS_PANE), ma.Q().x(l5), List.of(Text.literal("Click to sell items").formatted(Formatting.GRAY, Formatting.ITALIC))));
+        return new GenericContainerScreenHandler(ScreenHandlerType.GENERIC_9X3, 0, MinecraftClient.getInstance().player.getInventory(), simpleInventory, 3);
     }
 
     private static ItemStack j(ItemStack itemStack, Text text, List<Text> list) {
-        itemStack.set(DataComponentTypes.field_49631, text.copy().styled(style -> style.withItalic(false)));
+        itemStack.set(DataComponentTypes.CUSTOM_NAME, text.copy().styled(style -> style.withItalic(false)));
         if (!list.isEmpty()) {
-            itemStack.set(DataComponentTypes.field_49632, new LoreComponent(list));
+            itemStack.set(DataComponentTypes.LORE, new LoreComponent(list));
         }
         return itemStack;
     }
 
     private static Text q(Item item, int n2) {
-        String string = item == Items.field_8511 ? "Rotten Flesh" : item.getName(new ItemStack(item)).getString() + "s";
-        return Text.literal(n2 + " ").styled(style -> style.withColor(64648).withItalic(false)).append(Text.literal(string).formatted(Formatting.field_1068));
+        String string = item == Items.ROTTEN_FLESH ? "Rotten Flesh" : item.getName(new ItemStack(item)).getString() + "s";
+        return Text.literal(n2 + " ").styled(style -> style.withColor(64648).withItalic(false)).append(Text.literal(string).formatted(Formatting.WHITE));
     }
 
     @Override
@@ -119,14 +119,14 @@ extends GenericContainerScreen {
             Slot slot = ((GenericContainerScreenHandler)this.handler).getSlot(n2);
             int n3 = this.x + slot.x;
             int n4 = this.y + slot.y;
-            if (click.comp_4798() < (double)n3 || click.comp_4798() >= (double)(n3 + 16) || click.comp_4799() < (double)n4 || click.comp_4799() >= (double)(n4 + 16)) continue;
+            if (click.x() < (double)n3 || click.x() >= (double)(n3 + 16) || click.y() < (double)n4 || click.y() >= (double)(n4 + 16)) continue;
             if (n2 == 11) {
                 this.n();
                 return true;
             }
             if (n2 == 15) {
                 if (this.v <= 0L) {
-                    SpawnerFeedback.show((Text)Text.literal("Spawner loot price unavailable").formatted(Formatting.field_1061), (boolean)true);
+                    SpawnerFeedback.show((Text)Text.literal("Spawner loot price unavailable").formatted(Formatting.RED), (boolean)true);
                     return true;
                 }
                 ma.Q().y(this.M, this.I.primary, this.U);

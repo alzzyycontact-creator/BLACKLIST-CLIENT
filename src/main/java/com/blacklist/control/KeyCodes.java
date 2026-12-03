@@ -46,7 +46,7 @@ public final class KeyCodes {
     }
 
     public static int key(KeyInput keyInput) {
-        return KeyCodes.toGlfw(keyInput.comp_4795());
+        return KeyCodes.toGlfw(keyInput.key());
     }
 
     public static int button(Click click) {

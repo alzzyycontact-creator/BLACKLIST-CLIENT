@@ -62,8 +62,8 @@ public final class mz {
         LinkedHashSet<BlockPos> linkedHashSet = new LinkedHashSet<BlockPos>();
         for (BlockPos blockPos : list) {
             if (!predicate.test(blockPos) || mz.m(blockPos, predicate2)) continue;
-            for (Direction direction : Direction.Type.field_11062) {
-                BlockPos blockPos2 = blockPos.method_10093(direction);
+            for (Direction direction : Direction.Type.HORIZONTAL) {
+                BlockPos blockPos2 = blockPos.offset(direction);
                 if (list.contains(blockPos2) || !predicate.test(blockPos2) || !mz.m(blockPos2, predicate2)) continue;
                 linkedHashSet.add(blockPos2);
             }
@@ -73,7 +73,7 @@ public final class mz {
 
     private static boolean m(BlockPos blockPos, Predicate<BlockPos> predicate) {
         for (Direction direction : Direction.values()) {
-            if (!predicate.test(blockPos.method_10093(direction))) continue;
+            if (!predicate.test(blockPos.offset(direction))) continue;
             return true;
         }
         return false;
@@ -271,7 +271,7 @@ public final class mz {
             if (!predicate.test(blockPos)) continue;
             for (Direction direction : Direction.values()) {
                 BlockPos blockPos2;
-                if (direction == Direction.field_11036 || !predicate2.test(blockPos2 = blockPos.method_10093(direction)) || !predicate3.test(blockPos2)) continue;
+                if (direction == Direction.UP || !predicate2.test(blockPos2 = blockPos.offset(direction)) || !predicate3.test(blockPos2)) continue;
                 return blockPos2;
             }
         }

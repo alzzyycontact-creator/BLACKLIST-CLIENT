@@ -40,7 +40,7 @@ public abstract class ItemInHandRendererMixin {
             return;
         }
         ClientPlayerEntity clientPlayerEntity = MinecraftClient.getInstance().player;
-        if (hand == Hand.field_5808) {
+        if (hand == Hand.MAIN_HAND) {
             this.mainHand = clientPlayerEntity.getMainHandStack();
         } else {
             this.offHand = clientPlayerEntity.getOffHandStack();
@@ -51,10 +51,10 @@ public abstract class ItemInHandRendererMixin {
     @Inject(method={"updateHeldItems"}, at={@At(value="HEAD")})
     private void fakeSpawner$keepAcknowledgedPlacementModel(CallbackInfo callbackInfo) {
         ClientPlayerEntity clientPlayerEntity = MinecraftClient.getInstance().player;
-        if (SpawnerHooks.keepsPlacementHand(Hand.field_5808)) {
+        if (SpawnerHooks.keepsPlacementHand(Hand.MAIN_HAND)) {
             this.mainHand = clientPlayerEntity.getMainHandStack();
         }
-        if (SpawnerHooks.keepsPlacementHand(Hand.field_5810)) {
+        if (SpawnerHooks.keepsPlacementHand(Hand.OFF_HAND)) {
             this.offHand = clientPlayerEntity.getOffHandStack();
         }
     }

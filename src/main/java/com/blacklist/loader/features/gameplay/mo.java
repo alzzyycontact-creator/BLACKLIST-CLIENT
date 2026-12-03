@@ -68,8 +68,8 @@ implements DetachedCamera {
         try {
             if (this.z != null && this.I != null) {
                 ChunkPos chunkPos = this.I.getChunkPos();
-                this.z.method_2935().setChunkMapCenter(chunkPos.x, chunkPos.z);
-                this.z.method_2935().updateLoadDistance(this.e());
+                this.z.getChunkManager().setChunkMapCenter(chunkPos.x, chunkPos.z);
+                this.z.getChunkManager().updateLoadDistance(this.e());
             }
             if (this.I == minecraftClient.player && this.z == minecraftClient.world && this.I != null && this.I.isAlive()) {
                 if (this.a && this.I.getAbilities().allowFlying && !this.I.getAbilities().flying) {
@@ -185,7 +185,7 @@ implements DetachedCamera {
         }
         ChunkPos chunkPos = this.I.getChunkPos();
         a.v v2 = com.blacklist.loader.features.gameplay.a.K(CameraState.position((float)1.0f), chunkPos.x, chunkPos.z, this.V.chunks(), this.e());
-        ClientChunkManager clientChunkManager = this.z.method_2935();
+        ClientChunkManager clientChunkManager = this.z.getChunkManager();
         clientChunkManager.setChunkMapCenter(v2.L(), v2.j());
         clientChunkManager.updateLoadDistance(v2.T());
         if (!v2.equals(this.c)) {

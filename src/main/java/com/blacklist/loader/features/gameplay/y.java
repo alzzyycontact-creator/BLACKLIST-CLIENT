@@ -250,7 +250,7 @@ implements ChargeHop {
     }
 
     private void Q() {
-        int n2 = PlacementControl.slot((Item)Items.field_49098, (boolean)true);
+        int n2 = PlacementControl.slot((Item)Items.WIND_CHARGE, (boolean)true);
         if (n2 < 0 || n2 == this.T.getInventory().getSelectedSlot() || !this.m.take(this.T, n2)) {
             return;
         }
@@ -260,8 +260,8 @@ implements ChargeHop {
     }
 
     private k.m w(Vec3d vec3d, Vec3d vec3d2) {
-        BlockHitResult blockHitResult = this.U.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, this.T));
-        if (blockHitResult.getType() == HitResult.Type.field_1333) {
+        BlockHitResult blockHitResult = this.U.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this.T));
+        if (blockHitResult.getType() == HitResult.Type.MISS) {
             return null;
         }
         return new k.m(blockHitResult.getPos(), Vec3d.of(blockHitResult.getSide().getVector()));
@@ -381,7 +381,7 @@ implements ChargeHop {
         if (this.T.hasVehicle()) {
             return "Not while riding";
         }
-        if (this.T.isTouchingWater() || this.T.isSubmergedIn(FluidTags.field_15517) || this.T.isInLava()) {
+        if (this.T.isTouchingWater() || this.T.isSubmergedIn(FluidTags.WATER) || this.T.isInLava()) {
             return "Not in water or lava";
         }
         if (this.T.isGliding()) {
@@ -397,7 +397,7 @@ implements ChargeHop {
         if (Aura.blocksUse()) {
             return "Paused while Kill Aura lowers your shield";
         }
-        int n2 = PlacementControl.slot((Item)Items.field_49098, (boolean)true);
+        int n2 = PlacementControl.slot((Item)Items.WIND_CHARGE, (boolean)true);
         if (n2 == -1) {
             return "No wind charges in your hotbar or hands";
         }
@@ -407,7 +407,7 @@ implements ChargeHop {
         }
         float f2 = this.T.getItemCooldownManager().getCooldownProgress(itemStack, 0.0f);
         if (f2 > 0.0f) {
-            UseCooldownComponent useCooldownComponent = itemStack.get(DataComponentTypes.field_53966);
+            UseCooldownComponent useCooldownComponent = itemStack.get(DataComponentTypes.USE_COOLDOWN);
             return String.format(Locale.ROOT, "Wind charge cooling down (%.2f s)", (double)(f2 * (float)(useCooldownComponent == null ? 10 : useCooldownComponent.getCooldownTicks())) / 20.0);
         }
         if (n2 >= 0 && n2 != this.T.getInventory().getSelectedSlot() && !CombatHotbarReturn.available((Module)this.V)) {
@@ -421,17 +421,17 @@ implements ChargeHop {
     }
 
     private boolean v() {
-        int n2 = PlacementControl.slot((Item)Items.field_49098, (boolean)true);
+        int n2 = PlacementControl.slot((Item)Items.WIND_CHARGE, (boolean)true);
         return n2 != -1 && !this.T.getItemCooldownManager().isCoolingDown(this.d(n2)) && !Aura.blocksUse() && (n2 == -2 || n2 == this.T.getInventory().getSelectedSlot() || CombatHotbarReturn.available((Module)this.V));
     }
 
     private boolean E() {
         Hand hand;
-        int n2 = PlacementControl.slot((Item)Items.field_49098, (boolean)true);
+        int n2 = PlacementControl.slot((Item)Items.WIND_CHARGE, (boolean)true);
         if (n2 == -1) {
             return false;
         }
-        Hand hand2 = hand = n2 == -2 ? Hand.field_5810 : Hand.field_5808;
+        Hand hand2 = hand = n2 == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND;
         if (n2 >= 0 && n2 != this.T.getInventory().getSelectedSlot() && !this.m.take(this.T, n2)) {
             return false;
         }

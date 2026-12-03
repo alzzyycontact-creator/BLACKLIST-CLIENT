@@ -85,7 +85,7 @@ implements HudRenderFeature {
     private boolean l;
     private static final int F = 21;
     private static final int E = 17;
-    private static final EquipmentSlot[] G = new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166, EquipmentSlot.field_6173, EquipmentSlot.field_6171};
+    private static final EquipmentSlot[] G = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
     private final SpeedHistory v = new SpeedHistory();
     private List<ItemStack> p;
 
@@ -120,7 +120,7 @@ implements HudRenderFeature {
 
     private List<ItemStack> E() {
         if (this.p == null) {
-            this.p = List.of(new ItemStack(Items.field_8805), new ItemStack(Items.field_8058), new ItemStack(Items.field_8348), new ItemStack(Items.field_8285));
+            this.p = List.of(new ItemStack(Items.DIAMOND_HELMET), new ItemStack(Items.DIAMOND_CHESTPLATE), new ItemStack(Items.DIAMOND_LEGGINGS), new ItemStack(Items.DIAMOND_BOOTS));
         }
         return this.p;
     }
@@ -171,7 +171,7 @@ implements HudRenderFeature {
         if (var5_5.player != null && var9_8 != null) {
             for (EquipmentSlot var26_25 : j.G) {
                 ItemStack var27_27;
-                if ((var26_25 == EquipmentSlot.field_6173 || var26_25 == EquipmentSlot.field_6171) && !((Boolean)var9_8.armorHands.getValue()).booleanValue() || (var27_27 = var5_5.player.getEquippedStack(var26_25)).isEmpty() && !((Boolean)var9_8.armorEmpty.getValue()).booleanValue()) continue;
+                if ((var26_25 == EquipmentSlot.MAINHAND || var26_25 == EquipmentSlot.OFFHAND) && !((Boolean)var9_8.armorHands.getValue()).booleanValue() || (var27_27 = var5_5.player.getEquippedStack(var26_25)).isEmpty() && !((Boolean)var9_8.armorEmpty.getValue()).booleanValue()) continue;
                 var22_20.add(var27_27);
             }
             if (((Boolean)var9_8.armorReverse.getValue()).booleanValue()) {

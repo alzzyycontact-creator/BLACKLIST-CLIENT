@@ -37,7 +37,7 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.component.DataComponentTypes;
 
 public final class g {
-    private static final Set<Item> N = Set.of(Items.field_8463, Items.field_8367, Items.field_8233, Items.field_8323, Items.field_8680, Items.field_8635, Items.field_8766);
+    private static final Set<Item> N = Set.of(Items.GOLDEN_APPLE, Items.ENCHANTED_GOLDEN_APPLE, Items.CHORUS_FRUIT, Items.PUFFERFISH, Items.SPIDER_EYE, Items.POISONOUS_POTATO, Items.SUSPICIOUS_STEW);
     public static final int B = 10;
     public static final int P = 150;
     private final Module a;
@@ -122,11 +122,11 @@ public final class g {
     }
 
     private static boolean i(ItemStack itemStack) {
-        return itemStack.get(DataComponentTypes.field_50075) != null && !N.contains(itemStack.getItem());
+        return itemStack.get(DataComponentTypes.FOOD) != null && !N.contains(itemStack.getItem());
     }
 
     private static boolean t(ItemStack itemStack) {
-        return itemStack.isOf(Items.field_8463) || itemStack.isOf(Items.field_8367);
+        return itemStack.isOf(Items.GOLDEN_APPLE) || itemStack.isOf(Items.ENCHANTED_GOLDEN_APPLE);
     }
 
     public void a() {
@@ -145,9 +145,9 @@ public final class g {
             int n4;
             FoodComponent foodComponent;
             ItemStack itemStack = playerInventory.getStack(i2);
-            FoodComponent foodComponent2 = foodComponent = itemStack.isEmpty() ? null : itemStack.get(DataComponentTypes.field_50075);
+            FoodComponent foodComponent2 = foodComponent = itemStack.isEmpty() ? null : itemStack.get(DataComponentTypes.FOOD);
             if (foodComponent == null || N.contains(itemStack.getItem())) continue;
-            int n5 = n4 = itemStack.isOf(Items.field_8511) ? foodComponent.comp_2491() - 100 : foodComponent.comp_2491();
+            int n5 = n4 = itemStack.isOf(Items.ROTTEN_FLESH) ? foodComponent.nutrition() - 100 : foodComponent.nutrition();
             if (n4 <= n3) continue;
             n3 = n4;
             n2 = i2;
@@ -166,7 +166,7 @@ public final class g {
 
     public static boolean Y(ItemStack itemStack) {
         for (RegistryEntry<Enchantment> registryEntry : itemStack.getEnchantments().getEnchantments()) {
-            if (!registryEntry.matchesKey(Enchantments.field_9101)) continue;
+            if (!registryEntry.matchesKey(Enchantments.MENDING)) continue;
             return true;
         }
         return false;
@@ -198,7 +198,7 @@ public final class g {
             this.b = false;
             return com.blacklist.loader.features.automation.g.v.z;
         }
-        int n5 = g.E(itemStack -> itemStack.isOf(Items.field_8287));
+        int n5 = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
         if (!g.Y(itemStack2) || n5 < 0) {
             if (this.b) {
                 BlacklistLog.info((String)this.a.getName(), (String)"Stopped repairing at {} uses: {}", (Object[])new Object[]{n4, g.Y(itemStack2) ? "no XP bottles left in the hotbar" : "no Mending"});
@@ -218,15 +218,15 @@ public final class g {
         }
         if (clientPlayerEntity.getPitch() >= 70.0f && clientPlayerEntity.age - this.Z >= 4) {
             InteractionController.requestUse((Module)this.a, () -> {
-                int n3 = g.E(itemStack -> itemStack.isOf(Items.field_8287));
+                int n3 = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
                 if (n3 < 0) {
                     return;
                 }
                 PlayerInventory playerInventory = clientPlayerEntity.getInventory();
                 playerInventory.setSelectedSlot(n3);
                 try {
-                    if (minecraftClient.interactionManager.interactItem(clientPlayerEntity, Hand.field_5808).isAccepted()) {
-                        Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+                    if (minecraftClient.interactionManager.interactItem(clientPlayerEntity, Hand.MAIN_HAND).isAccepted()) {
+                        Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
                     }
                 }
                 finally {
@@ -245,7 +245,7 @@ public final class g {
     public boolean H(Runnable runnable) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         ClientPlayerEntity clientPlayerEntity = minecraftClient.player;
-        int n2 = g.E(itemStack -> itemStack.isOf(Items.field_8287));
+        int n2 = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
         if (n2 < 0) {
             return false;
         }
@@ -257,13 +257,13 @@ public final class g {
         }
         if (clientPlayerEntity.getPitch() >= 70.0f && clientPlayerEntity.age - this.Z >= 4 && !clientPlayerEntity.isUsingItem()) {
             InteractionController.requestUse((Module)this.a, () -> {
-                int n2 = g.E(itemStack -> itemStack.isOf(Items.field_8287));
+                int n2 = g.E(itemStack -> itemStack.isOf(Items.EXPERIENCE_BOTTLE));
                 if (n2 < 0) {
                     return;
                 }
                 clientPlayerEntity.getInventory().setSelectedSlot(n2);
-                if (minecraftClient.interactionManager.interactItem(clientPlayerEntity, Hand.field_5808).isAccepted()) {
-                    Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+                if (minecraftClient.interactionManager.interactItem(clientPlayerEntity, Hand.MAIN_HAND).isAccepted()) {
+                    Swings.use((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
                     runnable.run();
                 }
                 this.Z = clientPlayerEntity.age;

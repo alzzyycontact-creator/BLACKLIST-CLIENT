@@ -79,7 +79,7 @@ public final class CameraState {
             v += 180.0f;
             G = -G;
         }
-        u = owner == Owner.FREECAM ? minecraftClient.player.getEntityPos().add(0.0, (double)minecraftClient.player.getEyeHeight(EntityPose.field_18076), 0.0) : minecraftClient.player.getEyePos();
+        u = owner == Owner.FREECAM ? minecraftClient.player.getEntityPos().add(0.0, (double)minecraftClient.player.getEyeHeight(EntityPose.STANDING), 0.0) : minecraftClient.player.getEyePos();
         M = u;
         if (!CameraState.m(owner)) {
             CameraState.e(owner);
@@ -345,7 +345,7 @@ public final class CameraState {
         Perspective perspective2;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Perspective perspective3 = perspective2 = D == null ? minecraftClient.options.getPerspective() : D;
-        Perspective perspective4 = owner == Owner.FREECAM ? (ControlServices.freecamShowsBody() && perspective2.isFirstPerson() ? Perspective.field_26665 : perspective2) : (perspective = Perspective.field_26665);
+        Perspective perspective4 = owner == Owner.FREECAM ? (ControlServices.freecamShowsBody() && perspective2.isFirstPerson() ? Perspective.THIRD_PERSON_BACK : perspective2) : (perspective = Perspective.THIRD_PERSON_BACK);
         if (minecraftClient.options.getPerspective() != perspective) {
             minecraftClient.options.setPerspective(perspective);
         }

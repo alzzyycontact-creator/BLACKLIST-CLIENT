@@ -33,8 +33,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class RemovalsFogMixin {
     @Inject(method={"getCameraSubmersionType"}, at={@At(value="RETURN")}, cancellable=true)
     private void fluid(Camera camera, CallbackInfoReturnable<CameraSubmersionType> callbackInfoReturnable) {
-        if (callbackInfoReturnable.getReturnValue() == CameraSubmersionType.field_27886 && Removals.removes("water") || callbackInfoReturnable.getReturnValue() == CameraSubmersionType.field_27885 && Removals.removes("lava")) {
-            callbackInfoReturnable.setReturnValue((Object)CameraSubmersionType.field_60563);
+        if (callbackInfoReturnable.getReturnValue() == CameraSubmersionType.WATER && Removals.removes("water") || callbackInfoReturnable.getReturnValue() == CameraSubmersionType.LAVA && Removals.removes("lava")) {
+            callbackInfoReturnable.setReturnValue((Object)CameraSubmersionType.ATMOSPHERIC);
         }
     }
 

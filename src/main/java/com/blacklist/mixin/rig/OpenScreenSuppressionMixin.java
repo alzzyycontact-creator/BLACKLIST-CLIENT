@@ -31,7 +31,7 @@ public abstract class OpenScreenSuppressionMixin {
 
     @Inject(method={"onPlayerActionResponse"}, at={@At(value="TAIL")})
     private void blacklistRig$higherLowerOpenAcknowledged(PlayerActionResponseS2CPacket playerActionResponseS2CPacket, CallbackInfo callbackInfo) {
-        RigHooks.blockChangedAck(playerActionResponseS2CPacket.comp_633());
+        RigHooks.blockChangedAck(playerActionResponseS2CPacket.sequence());
     }
 
     @Inject(method={"onOpenScreen"}, at={@At(value="INVOKE", target="Lnet/minecraft/network/NetworkThreadUtils;forceMainThread(Lnet/minecraft/network/packet/Packet;Lnet/minecraft/network/listener/PacketListener;Lnet/minecraft/network/PacketApplyBatcher;)V", shift=At.Shift.AFTER)}, cancellable=true)

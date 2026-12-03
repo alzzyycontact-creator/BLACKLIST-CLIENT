@@ -17,13 +17,13 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(value={EndCrystalEntityModel.class})
 public class CrystalModelMixin {
-    @ModifyArg(method={"method_62083(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/util/math/RotationAxis;rotationDegrees(F)Lorg/joml/Quaternionf;")})
+    @ModifyArg(method={"setAngles(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/util/math/RotationAxis;rotationDegrees(F)Lorg/joml/Quaternionf;")})
     private float blacklistOuterSpin(float f) {
         CrystalChams crystalChams = CrystalChams.getInstance();
         return f * (crystalChams == null ? 1.0f : crystalChams.spin());
     }
 
-    @ModifyArg(method={"method_62083(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;)V"}, at={@At(value="INVOKE", target="Lorg/joml/Quaternionf;rotateY(F)Lorg/joml/Quaternionf;")})
+    @ModifyArg(method={"setAngles(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;)V"}, at={@At(value="INVOKE", target="Lorg/joml/Quaternionf;rotateY(F)Lorg/joml/Quaternionf;")})
     private float blacklistInnerSpin(float f) {
         CrystalChams crystalChams = CrystalChams.getInstance();
         return f * (crystalChams == null ? 1.0f : crystalChams.spin());

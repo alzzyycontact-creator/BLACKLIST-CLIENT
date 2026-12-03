@@ -20,12 +20,12 @@ extends MovingSoundInstance {
     private int H = -1;
 
     public y(EmoteCatalog.Entry entry, DoubleSupplier doubleSupplier, int n2) {
-        super(SoundEvent.of(entry.music()), SoundCategory.field_15248, SoundInstance.createRandom());
+        super(SoundEvent.of(entry.music()), SoundCategory.PLAYERS, SoundInstance.createRandom());
         this.s = doubleSupplier;
         this.n = Math.max(1, n2);
         this.repeat = true;
         this.relative = true;
-        this.attenuationType = SoundInstance.AttenuationType.field_5478;
+        this.attenuationType = SoundInstance.AttenuationType.NONE;
         this.volume = (float)doubleSupplier.getAsDouble();
     }
 

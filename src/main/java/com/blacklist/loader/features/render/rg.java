@@ -118,8 +118,8 @@ implements WingPair {
     }
 
     private static boolean p(PlayerEntity playerEntity) {
-        ItemStack itemStack = playerEntity.getEquippedStack(EquipmentSlot.field_6174);
-        return itemStack.isOf(Items.field_8833) || itemStack.contains(DataComponentTypes.field_54197);
+        ItemStack itemStack = playerEntity.getEquippedStack(EquipmentSlot.CHEST);
+        return itemStack.isOf(Items.ELYTRA) || itemStack.contains(DataComponentTypes.GLIDER);
     }
 
     private static boolean k(MinecraftClient minecraftClient, PlayerEntity playerEntity) {

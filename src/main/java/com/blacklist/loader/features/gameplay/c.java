@@ -23,7 +23,7 @@ implements WaterSurface {
 
     public VoxelShape surface(BlockState blockState, CollisionView collisionView, BlockPos blockPos, EntityShapeContext entityShapeContext) {
         FluidState fluidState = blockState.getFluidState();
-        if (!fluidState.isIn(FluidTags.field_15517) || collisionView.getFluidState(blockPos.up()).isIn(FluidTags.field_15517)) {
+        if (!fluidState.isIn(FluidTags.WATER) || collisionView.getFluidState(blockPos.up()).isIn(FluidTags.WATER)) {
             return null;
         }
         float f2 = fluidState.getHeight(collisionView, blockPos);

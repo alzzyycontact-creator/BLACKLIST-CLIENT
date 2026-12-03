@@ -242,7 +242,7 @@ PlacementControl.AimSource {
     }
 
     private boolean H(BlockPos blockPos) {
-        return Boolean.TRUE.equals(AutoAnchor.mc.world.method_75728().getAttributeValue(EnvironmentAttributes.field_63757, blockPos));
+        return Boolean.TRUE.equals(AutoAnchor.mc.world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, blockPos));
     }
 
     private AnchorPlanner r() {

@@ -38,7 +38,7 @@ import org.joml.Matrix4fc;
 public final class wo {
     public static final String B = "Banana";
     private static final Identifier u = Identifier.of("blacklist-client", "models/player/banana/mesh.bin");
-    private static final RenderLayer q = RenderLayer.of("blacklist_banana_player", RenderSetup.builder(RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "banana_player")).withFragmentShader(Identifier.of("blacklist-client", "particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build()).texture("Sampler0", Identifier.of("blacklist-client", "models/player/banana/albedo.png")).build());
+    private static final RenderLayer q = RenderLayer.of("blacklist_banana_player", RenderSetup.builder(RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "banana_player")).withFragmentShader(Identifier.of("blacklist-client", "particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build()).texture("Sampler0", Identifier.of("blacklist-client", "models/player/banana/albedo.png")).build());
     private static bx.r t;
     private static long k;
 

@@ -18,9 +18,9 @@ public final class a {
     public static final double B = 40.0;
 
     public static Vec3d step(float f2, PlayerInput playerInput, double d2, double d3, boolean bl) {
-        double d4 = a.O(playerInput.comp_3159(), playerInput.comp_3160());
-        double d5 = a.O(playerInput.comp_3161(), playerInput.comp_3162());
-        double d6 = a.O(playerInput.comp_3163(), playerInput.sneak());
+        double d4 = a.O(playerInput.forward(), playerInput.backward());
+        double d5 = a.O(playerInput.left(), playerInput.right());
+        double d6 = a.O(playerInput.jump(), playerInput.sneak());
         double d7 = Math.toRadians(f2);
         double d8 = d2 * (bl ? 0.5 : 1.0);
         return new Vec3d((-Math.sin(d7) * d4 + Math.cos(d7) * d5) * d8, d6 * d8 * d3, (Math.cos(d7) * d4 + Math.sin(d7) * d5) * d8);
@@ -52,7 +52,7 @@ public final class a {
             return;
         }
         this.b = a.b(this.b, new PlayerInput((double)vec2f.y > 0.02, (double)vec2f.y < -0.02, (double)vec2f.x > 0.02, (double)vec2f.x < -0.02, false, false, false));
-        if (bl4 && (this.b.comp_3159() || this.b.comp_3160() || this.b.comp_3161() || this.b.comp_3162())) {
+        if (bl4 && (this.b.forward() || this.b.backward() || this.b.left() || this.b.right())) {
             return;
         }
         if (vec3d.horizontalLengthSquared() < 1.0E-8) {
@@ -66,19 +66,19 @@ public final class a {
     }
 
     public PlayerInput previewBodyInput(PlayerInput playerInput, boolean bl) {
-        return bl ? a.b(this.b, new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), false, playerInput.sneak(), playerInput.comp_3165())) : this.b;
+        return bl ? a.b(this.b, new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), false, playerInput.sneak(), playerInput.sprint())) : this.b;
     }
 
     public PlayerInput bodyInput(PlayerInput playerInput, boolean bl) {
         PlayerInput playerInput2 = this.previewBodyInput(playerInput, bl);
         if (bl) {
-            this.b = new PlayerInput(this.b.comp_3159() && !playerInput.comp_3160(), this.b.comp_3160() && !playerInput.comp_3159(), this.b.comp_3161() && !playerInput.comp_3162(), this.b.comp_3162() && !playerInput.comp_3161(), this.b.comp_3163(), this.b.sneak(), this.b.comp_3165());
+            this.b = new PlayerInput(this.b.forward() && !playerInput.backward(), this.b.backward() && !playerInput.forward(), this.b.left() && !playerInput.right(), this.b.right() && !playerInput.left(), this.b.jump(), this.b.sneak(), this.b.sprint());
         }
         return playerInput2;
     }
 
     public static Vec2f moveVector(PlayerInput playerInput) {
-        return new Vec2f(a.O(playerInput.comp_3161(), playerInput.comp_3162()), a.O(playerInput.comp_3159(), playerInput.comp_3160())).normalize();
+        return new Vec2f(a.O(playerInput.left(), playerInput.right()), a.O(playerInput.forward(), playerInput.backward())).normalize();
     }
 
     public boolean scroll(double d2, double d3, boolean bl) {
@@ -131,7 +131,7 @@ public final class a {
     }
 
     public static PlayerInput b(PlayerInput playerInput, PlayerInput playerInput2) {
-        return new PlayerInput(playerInput.comp_3159() || playerInput2.comp_3159(), playerInput.comp_3160() || playerInput2.comp_3160(), playerInput.comp_3161() || playerInput2.comp_3161(), playerInput.comp_3162() || playerInput2.comp_3162(), playerInput.comp_3163() || playerInput2.comp_3163(), playerInput.sneak() || playerInput2.sneak(), playerInput.comp_3165() || playerInput2.comp_3165());
+        return new PlayerInput(playerInput.forward() || playerInput2.forward(), playerInput.backward() || playerInput2.backward(), playerInput.left() || playerInput2.left(), playerInput.right() || playerInput2.right(), playerInput.jump() || playerInput2.jump(), playerInput.sneak() || playerInput2.sneak(), playerInput.sprint() || playerInput2.sprint());
     }
 
     public static final class v {

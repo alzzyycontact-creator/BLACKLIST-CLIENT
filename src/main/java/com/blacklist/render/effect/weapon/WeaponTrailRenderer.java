@@ -83,7 +83,7 @@ public final class WeaponTrailRenderer {
     }
 
     public static void clear(Hand hand2) {
-        int n = hand2 == Hand.field_5808 ? 0 : 1;
+        int n = hand2 == Hand.MAIN_HAND ? 0 : 1;
         R[n].clear();
         V[n].clear();
     }
@@ -172,7 +172,7 @@ public final class WeaponTrailRenderer {
                 WeaponTrailRenderer.clear();
                 m = PostEffects.resourceGeneration;
             }
-            int n = hand2 == Hand.field_5808 ? 0 : 1;
+            int n = hand2 == Hand.MAIN_HAND ? 0 : 1;
             WeaponTrailHistory weaponTrailHistory = R[n];
             WeaponTrailGeometry.Parameters parameters = astralWeaponTrails.parameters();
             RenderProfiler.add("Weapon trail blade captures", 1L);
@@ -246,7 +246,7 @@ public final class WeaponTrailRenderer {
                 int n;
                 object = new ArrayList(Math.min(4096, list.size() * 4));
                 for (BakedQuad bakedQuad2 : list) {
-                    if (bakedQuad2.face().getAxis() == Direction.Axis.field_11051) continue;
+                    if (bakedQuad2.face().getAxis() == Direction.Axis.Z) continue;
                     for (n = 0; n < 4 && ((ArrayList)object).size() < 4096; ++n) {
                         vector3fc = bakedQuad2.getPosition(n);
                         ((ArrayList)object).add(new Vec3d((double)vector3fc.x(), (double)vector3fc.y(), (double)vector3fc.z()));

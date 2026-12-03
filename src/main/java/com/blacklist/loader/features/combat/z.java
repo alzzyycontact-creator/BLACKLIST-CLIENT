@@ -16,7 +16,7 @@ implements TotemSwap {
 
     public int sword(ClientPlayerEntity clientPlayerEntity) {
         for (int i2 = 0; i2 < 9; ++i2) {
-            if (!clientPlayerEntity.getInventory().getStack(i2).isIn(ItemTags.field_42611)) continue;
+            if (!clientPlayerEntity.getInventory().getStack(i2).isIn(ItemTags.SWORDS)) continue;
             return i2;
         }
         return -1;

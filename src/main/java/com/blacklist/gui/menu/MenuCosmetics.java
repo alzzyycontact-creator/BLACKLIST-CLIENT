@@ -159,7 +159,7 @@ public final class MenuCosmetics {
     }
 
     static Identifier cape(SkinTextures skinTextures) {
-        return skinTextures.comp_1627() != null && MinecraftClient.getInstance().options.isPlayerModelPartEnabled(PlayerModelPart.field_7559) ? skinTextures.comp_1627().comp_3627() : null;
+        return skinTextures.cape() != null && MinecraftClient.getInstance().options.isPlayerModelPartEnabled(PlayerModelPart.CAPE) ? skinTextures.cape().texturePath() : null;
     }
 
     Frame frame(Identifier identifier, List<ChinaHat.Preview> list, Wings.Preview preview, MenuPlayerPresentation.Pose pose, PlayerCapeModel playerCapeModel) {
@@ -194,7 +194,7 @@ public final class MenuCosmetics {
 
     public static void submit(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, Matrix4fc matrix4fc, MatrixStack matrixStack, VertexConsumerProvider.Immediate immediate) {
         MenuPlayerModel menuPlayerModel;
-        PlayerEntityModel playerEntityModel = playerSkinGuiElementRenderState.comp_4141();
+        PlayerEntityModel playerEntityModel = playerSkinGuiElementRenderState.playerModel();
         if (!(playerEntityModel instanceof MenuPlayerModel) || (menuPlayerModel = (MenuPlayerModel)playerEntityModel).cosmetics() == null && menuPlayerModel.extra() == null) {
             return;
         }
@@ -223,7 +223,7 @@ public final class MenuCosmetics {
         MenuPicture.Native native_;
         KorbloxLook korbloxLook;
         if (frame.cape() != null) {
-            frame.capeModel().method_62110(menuPlayerModel.state());
+            frame.capeModel().setAngles(menuPlayerModel.state());
             frame.capeModel().render(matrixStack, immediate.getBuffer(RenderLayers.entitySolid((Identifier)frame.cape())), 0xF000F0, OverlayTexture.DEFAULT_UV);
             immediate.draw();
         }

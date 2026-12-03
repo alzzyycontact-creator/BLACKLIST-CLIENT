@@ -25,15 +25,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BotTitleMixin {
     @Inject(method={"onTitle"}, at={@At(value="HEAD")})
     private void blacklist$botTitle(TitleS2CPacket titleS2CPacket, CallbackInfo callbackInfo) {
-        if (titleS2CPacket.comp_2281() != null) {
-            AnchorHunter.serverLine(titleS2CPacket.comp_2281().getString());
+        if (titleS2CPacket.text() != null) {
+            AnchorHunter.serverLine(titleS2CPacket.text().getString());
         }
     }
 
     @Inject(method={"onSubtitle"}, at={@At(value="HEAD")})
     private void blacklist$botSubtitle(SubtitleS2CPacket subtitleS2CPacket, CallbackInfo callbackInfo) {
-        if (subtitleS2CPacket.comp_2280() != null) {
-            AnchorHunter.serverLine(subtitleS2CPacket.comp_2280().getString());
+        if (subtitleS2CPacket.text() != null) {
+            AnchorHunter.serverLine(subtitleS2CPacket.text().getString());
         }
     }
 }

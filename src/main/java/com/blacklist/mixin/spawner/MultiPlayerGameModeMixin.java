@@ -80,7 +80,7 @@ public abstract class MultiPlayerGameModeMixin {
         if (playerEntity != MinecraftClient.getInstance().player) {
             return;
         }
-        if (SpawnerHooks.reservedSlot(hand == Hand.field_5808 ? playerEntity.getInventory().getSelectedSlot() : 40) || SpawnerHooks.transactionBusy()) {
+        if (SpawnerHooks.reservedSlot(hand == Hand.MAIN_HAND ? playerEntity.getInventory().getSelectedSlot() : 40) || SpawnerHooks.transactionBusy()) {
             callbackInfoReturnable.setReturnValue((Object)ActionResult.PASS);
         }
     }
@@ -134,12 +134,12 @@ public abstract class MultiPlayerGameModeMixin {
     private void fakeElytra$fakePlace(ClientPlayerEntity clientPlayerEntity, Hand hand, BlockHitResult blockHitResult, CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         if (SpawnerHooks.active() && clientPlayerEntity != null && blockHitResult != null) {
             int n;
-            if (SpawnerHooks.transactionBusy() || SpawnerHooks.reservedSlot(hand == Hand.field_5808 ? clientPlayerEntity.getInventory().getSelectedSlot() : 40)) {
+            if (SpawnerHooks.transactionBusy() || SpawnerHooks.reservedSlot(hand == Hand.MAIN_HAND ? clientPlayerEntity.getInventory().getSelectedSlot() : 40)) {
                 callbackInfoReturnable.setReturnValue((Object)ActionResult.PASS);
                 return;
             }
             BlockPos blockPos = blockHitResult.getBlockPos().toImmutable();
-            int n2 = n = hand == Hand.field_5808 ? clientPlayerEntity.getInventory().getSelectedSlot() : 40;
+            int n2 = n = hand == Hand.MAIN_HAND ? clientPlayerEntity.getInventory().getSelectedSlot() : 40;
             if (SpawnerHooks.rendersSpawner(blockPos)) {
                 if (SpawnerHooks.isPlacementPending(blockPos)) {
                     callbackInfoReturnable.setReturnValue((Object)ActionResult.SUCCESS);
@@ -148,7 +148,7 @@ public abstract class MultiPlayerGameModeMixin {
                 if (!SpawnerHooks.addToPile(blockPos, clientPlayerEntity.getStackInHand(hand), n, clientPlayerEntity.isSneaking() || MinecraftClient.getInstance().options.sneakKey.isPressed())) {
                     MinecraftClient.getInstance().execute(() -> SpawnerHooks.openSpawnerGui(blockPos));
                 } else if (clientPlayerEntity.isSneaking() || MinecraftClient.getInstance().options.sneakKey.isPressed()) {
-                    SpawnerHooks.showStackingPreview(blockPos.method_10093(blockHitResult.getSide()));
+                    SpawnerHooks.showStackingPreview(blockPos.offset(blockHitResult.getSide()));
                 }
                 callbackInfoReturnable.setReturnValue((Object)ActionResult.SUCCESS);
                 return;

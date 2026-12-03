@@ -133,7 +133,7 @@ implements PassageScan {
 
     private void R(long l5) {
         ChunkPos chunkPos = new ChunkPos(l5);
-        if (!bk.K(chunkPos) || this.T.method_2935().getWorldChunk(chunkPos.x, chunkPos.z) == null) {
+        if (!bk.K(chunkPos) || this.T.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) == null) {
             return;
         }
         if (this.f.add(l5)) {
@@ -175,7 +175,7 @@ implements PassageScan {
         if (p2 != null) {
             return p2;
         }
-        WorldChunk worldChunk = this.T.method_2935().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
+        WorldChunk worldChunk = this.T.getChunkManager().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
         if (worldChunk == null) {
             return t.p.d;
         }
@@ -212,7 +212,7 @@ implements PassageScan {
                 if (l9 == null) break;
                 this.f.remove(l9);
                 ChunkPos chunkPos = new ChunkPos(l9);
-                this.e = this.T.method_2935().getWorldChunk(chunkPos.x, chunkPos.z);
+                this.e = this.T.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z);
                 if (this.e == null || !bk.K(chunkPos)) {
                     this.e = null;
                     continue;
@@ -259,16 +259,16 @@ implements PassageScan {
         while (object.hasNext()) {
             long l9 = object.next();
             ChunkPos chunkPos = new ChunkPos(l9);
-            if (bk.K(chunkPos) && this.T.method_2935().getWorldChunk(chunkPos.x, chunkPos.z) != null) continue;
+            if (bk.K(chunkPos) && this.T.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) != null) continue;
             this.O(l9);
         }
-        if (!(this.e == null || bk.K(this.e.getPos()) && this.T.method_2935().getWorldChunk(this.e.getPos().x, this.e.getPos().z) == this.e)) {
+        if (!(this.e == null || bk.K(this.e.getPos()) && this.T.getChunkManager().getWorldChunk(this.e.getPos().x, this.e.getPos().z) == this.e)) {
             this.i();
         }
         this.G.removeIf(l5 -> {
             boolean bl;
             ChunkPos chunkPos = new ChunkPos((long)l5);
-            boolean bl2 = bl = !bk.K(chunkPos) || this.T.method_2935().getWorldChunk(chunkPos.x, chunkPos.z) == null;
+            boolean bl2 = bl = !bk.K(chunkPos) || this.T.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) == null;
             if (bl) {
                 this.f.remove(l5);
             }
@@ -280,7 +280,7 @@ implements PassageScan {
         for (int i2 = ((ChunkPos)object).x - n2; i2 <= ((ChunkPos)object).x + n2; ++i2) {
             for (int i3 = ((ChunkPos)object).z - n2; i3 <= ((ChunkPos)object).z + n2; ++i3) {
                 long l10 = ChunkPos.toLong(i2, i3);
-                if (this.c.containsKey(l10) || this.e != null && this.M == l10 || this.T.method_2935().getWorldChunk(i2, i3) == null || this.f.contains(l10)) continue;
+                if (this.c.containsKey(l10) || this.e != null && this.M == l10 || this.T.getChunkManager().getWorldChunk(i2, i3) == null || this.f.contains(l10)) continue;
                 arrayList.add(l10);
             }
         }

@@ -111,7 +111,7 @@ implements StorageHighlight {
         ChunkPos chunkPos = minecraftClient.player.getChunkPos();
         for (int i2 = chunkPos.x - n2; i2 <= chunkPos.x + n2; ++i2) {
             for (int i3 = chunkPos.z - n2; i3 <= chunkPos.z + n2; ++i3) {
-                WorldChunk worldChunk = minecraftClient.world.method_2935().getWorldChunk(i2, i3);
+                WorldChunk worldChunk = minecraftClient.world.getChunkManager().getWorldChunk(i2, i3);
                 if (worldChunk == null) continue;
                 for (BlockEntity blockEntity2 : worldChunk.getBlockEntities().values()) {
                     if (blockEntity2.isRemoved() || !settings.included().test(blockEntity2) || !(minecraftClient.player.squaredDistanceTo(Vec3d.ofCenter(blockEntity2.getPos())) <= (Double)numberSetting.getValue() * (Double)numberSetting.getValue())) continue;
@@ -134,7 +134,7 @@ implements StorageHighlight {
             return false;
         }
         BlockPos blockPos = blockEntity.getPos();
-        WorldChunk worldChunk = MinecraftClient.getInstance().world.method_2935().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
+        WorldChunk worldChunk = MinecraftClient.getInstance().world.getChunkManager().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
         return worldChunk != null && worldChunk.getBlockEntities().get(blockPos) == blockEntity;
     }
 
@@ -296,8 +296,8 @@ implements StorageHighlight {
 
     private static boolean V(Vec3d vec3d, Vec3d vec3d2, BlockPos blockPos, BlockPos blockPos2) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
-        if (blockHitResult.getType() != HitResult.Type.field_1332) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, minecraftClient.player));
+        if (blockHitResult.getType() != HitResult.Type.BLOCK) {
             return false;
         }
         return !blockHitResult.getBlockPos().equals(blockPos) && !blockHitResult.getBlockPos().equals(blockPos2);

@@ -192,13 +192,13 @@ public final class BlacklistHud {
         if (minecraftClient.player != null) {
             for (StatusEffectInstance object : minecraftClient.player.getStatusEffects()) {
                 float f;
-                Identifier identifier = Registries.STATUS_EFFECT.getId((Object)((StatusEffect)object.getEffectType().comp_349()));
+                Identifier identifier = Registries.STATUS_EFFECT.getId((Object)((StatusEffect)object.getEffectType().value()));
                 hashSet.add(identifier);
                 float f2 = f = bl ? 1.0f : BlacklistHud.approach(L.getOrDefault(identifier, Float.valueOf(0.0f)).floatValue(), true, d);
                 if (!bl) {
                     L.put(identifier, Float.valueOf(f));
                 }
-                String string = ((StatusEffect)object.getEffectType().comp_349()).getName().getString() + (String)(object.getAmplifier() > 0 ? " " + (object.getAmplifier() + 1) : "");
+                String string = ((StatusEffect)object.getEffectType().value()).getName().getString() + (String)(object.getAmplifier() > 0 ? " " + (object.getAmplifier() + 1) : "");
                 String string2 = BlacklistHud.duration(object.getDuration(), object.isInfinite());
                 Identifier identifier2 = Identifier.of((String)identifier.getNamespace(), (String)("mob_effect/" + identifier.getPath()));
                 Row row = new Row(string, string2, identifier2, BlacklistHud.potionWidth(BlacklistHud.textWidth(string), BlacklistHud.textWidth(string2), BlacklistHud.textWidth(">")), f);

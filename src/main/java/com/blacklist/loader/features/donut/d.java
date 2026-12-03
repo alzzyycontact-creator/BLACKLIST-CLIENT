@@ -53,7 +53,7 @@ public class d {
                 if (!(entity instanceof ItemEntity)) continue;
                 ItemEntity itemEntity = (ItemEntity)entity;
                 ItemStack itemStack = itemEntity.getStack();
-                MapIdComponent mapIdComponent = itemStack.get(DataComponentTypes.field_49646);
+                MapIdComponent mapIdComponent = itemStack.get(DataComponentTypes.MAP_ID);
                 int n2 = md.XL().y(mapIdComponent);
                 boolean bl = itemStack.isOf(Items.WITHER_SKELETON_SKULL);
                 if ((this.V || n2 <= 0) && !bl) continue;

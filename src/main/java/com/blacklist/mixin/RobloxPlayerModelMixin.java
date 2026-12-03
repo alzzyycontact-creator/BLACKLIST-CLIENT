@@ -37,7 +37,7 @@ implements RobloxModel {
         this.u = true;
     }
 
-    @Inject(method={"method_62110(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="HEAD")})
+    @Inject(method={"setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="HEAD")})
     private void blacklist$restoreHead(PlayerEntityRenderState playerEntityRenderState, CallbackInfo callbackInfo) {
         if (!this.H) {
             return;
@@ -46,7 +46,7 @@ implements RobloxModel {
         this.H = false;
     }
 
-    @Inject(method={"method_62110(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="TAIL")})
+    @Inject(method={"setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="TAIL")})
     private void blacklist$roblox(PlayerEntityRenderState playerEntityRenderState, CallbackInfo callbackInfo) {
         RobloxAvatar robloxAvatar = (RobloxAvatar)playerEntityRenderState;
         if (RobloxCosmetics.hideParts((PlayerEntityModel)this, this.u, robloxAvatar.blacklist$headless(), robloxAvatar.blacklist$korblox())) {

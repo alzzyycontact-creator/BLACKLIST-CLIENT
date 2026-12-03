@@ -342,11 +342,11 @@ implements CrystalPlanner {
     }
 
     private double A(LivingEntity livingEntity) {
-        double d2 = livingEntity.getAttributeValue(EntityAttributes.field_51580);
+        double d2 = livingEntity.getAttributeValue(EntityAttributes.EXPLOSION_KNOCKBACK_RESISTANCE);
         double d3 = 0.0;
         try {
-            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9107);
-            for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
+            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.BLAST_PROTECTION);
+            for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
                 d3 += (double)livingEntity.getEquippedStack(equipmentSlot).getEnchantments().getLevel(reference) * 0.15;
             }
         }
@@ -509,14 +509,14 @@ implements CrystalPlanner {
     }
 
     private static double O(LivingEntity livingEntity) {
-        double d2 = livingEntity.getAttributeValue(EntityAttributes.field_23718);
+        double d2 = livingEntity.getAttributeValue(EntityAttributes.KNOCKBACK_RESISTANCE);
         double d3 = 0.0;
-        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
-            AttributeModifiersComponent attributeModifiersComponent = livingEntity.getEquippedStack(equipmentSlot).get(DataComponentTypes.field_49636);
+        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            AttributeModifiersComponent attributeModifiersComponent = livingEntity.getEquippedStack(equipmentSlot).get(DataComponentTypes.ATTRIBUTE_MODIFIERS);
             if (attributeModifiersComponent == null) continue;
-            for (AttributeModifiersComponent.Entry entry : attributeModifiersComponent.comp_2393()) {
-                if (!entry.comp_2395().equals(EntityAttributes.field_23718) || entry.comp_2396().comp_2450() != EntityAttributeModifier.Operation.field_6328) continue;
-                d3 += entry.comp_2396().value();
+            for (AttributeModifiersComponent.Entry entry : attributeModifiersComponent.modifiers()) {
+                if (!entry.attribute().equals(EntityAttributes.KNOCKBACK_RESISTANCE) || entry.modifier().operation() != EntityAttributeModifier.Operation.ADD_VALUE) continue;
+                d3 += entry.modifier().value();
             }
         }
         return Math.clamp(Math.max(d2, d3), 0.0, 1.0);
@@ -525,7 +525,7 @@ implements CrystalPlanner {
     private double E() {
         int n2;
         try {
-            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9121);
+            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.KNOCKBACK);
             n2 = this.L.player.getMainHandStack().getEnchantments().getLevel(reference);
         }
         catch (RuntimeException runtimeException) {
@@ -778,7 +778,7 @@ implements CrystalPlanner {
         object2 = new t();
         int n3 = (int)Math.ceil(this.L());
         object = BlockPos.ofFloored(this.L.player.getEyePos());
-        for (BlockPos blockPos2 : BlockPos.iterate(((BlockPos)object).method_10069(-n3, -n3, -n3), ((BlockPos)object).method_10069(n3, n3, n3))) {
+        for (BlockPos blockPos2 : BlockPos.iterate(((BlockPos)object).add(-n3, -n3, -n3), ((BlockPos)object).add(n3, n3, n3))) {
             BlockPos blockPos3 = blockPos2.toImmutable();
             BlockHitResult blockHitResult = this.I(blockPos3, null);
             if (blockHitResult == null) continue;
@@ -843,7 +843,7 @@ implements CrystalPlanner {
         int n2 = (int)Math.ceil(d4);
         BlockPos blockPos = BlockPos.ofFloored(vec3d);
         ArrayList<e> arrayList = new ArrayList<e>();
-        for (BlockPos object22 : BlockPos.iterate(blockPos.method_10069(-n2, -n2, -n2), blockPos.method_10069(n2, n2, n2))) {
+        for (BlockPos object22 : BlockPos.iterate(blockPos.add(-n2, -n2, -n2), blockPos.add(n2, n2, n2))) {
             if (!this.q(object22, vec3d, d4)) continue;
             object = Vec3d.ofBottomCenter(object22.up());
             double d5 = Double.MAX_VALUE;
@@ -899,7 +899,7 @@ implements CrystalPlanner {
             return false;
         }
         for (Direction direction : Direction.values()) {
-            if (!PlacementControl.usableSupport((BlockPos)blockPos.method_10093(direction))) continue;
+            if (!PlacementControl.usableSupport((BlockPos)blockPos.offset(direction))) continue;
             return true;
         }
         return false;
@@ -912,7 +912,7 @@ implements CrystalPlanner {
     private boolean r(BlockPos blockPos, Vec3d vec3d, double d2) {
         List<Entity> list = this.L.world.getOtherEntities(this.L.player, new Box(vec3d, Vec3d.ofCenter(blockPos)).expand(1.0), entity -> entity.canHit() && !entity.isSpectator());
         for (Vec3d vec3d2 : AutoCrystal.aimPoints((BlockPos)blockPos, (Vec3d)vec3d)) {
-            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || this.L.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.L.player)).getType() != HitResult.Type.field_1333 || !list.stream().noneMatch(entity -> InteractionGeometry.occludes((Vec3d)vec3d, (Vec3d)vec3d2, (Box)entity.getBoundingBox()))) continue;
+            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || this.L.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.L.player)).getType() != HitResult.Type.MISS || !list.stream().noneMatch(entity -> InteractionGeometry.occludes((Vec3d)vec3d, (Vec3d)vec3d2, (Box)entity.getBoundingBox()))) continue;
             return true;
         }
         return false;
@@ -1033,7 +1033,7 @@ implements CrystalPlanner {
     }
 
     public void damage(EntityDamageS2CPacket entityDamageS2CPacket, long l5) {
-        this.H.a(entityDamageS2CPacket.comp_1267(), l5, entityDamageS2CPacket.comp_1268().isIn(DamageTypeTags.field_42249));
+        this.H.a(entityDamageS2CPacket.entityId(), l5, entityDamageS2CPacket.sourceType().isIn(DamageTypeTags.IS_EXPLOSION));
     }
 
     private boolean F(v v2) {
@@ -1142,7 +1142,7 @@ implements CrystalPlanner {
 
     private void U(v v2, long l5) {
         Record record;
-        BlockPos blockPos = v2.y() != null ? v2.y() : v2.Q().getBlockPos().method_10074();
+        BlockPos blockPos = v2.y() != null ? v2.y() : v2.Q().getBlockPos().down();
         this.z.highlight(blockPos);
         this.z.engage(v2.c());
         this.dE = v2.c();
@@ -1294,7 +1294,7 @@ implements CrystalPlanner {
             if (bl) {
                 this.L.player.getInventory().setSelectedSlot(n2);
             }
-            Hand hand = n2 == -2 ? Hand.field_5810 : Hand.field_5808;
+            Hand hand = n2 == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND;
             ActionResult actionResult = this.L.interactionManager.interactBlock(this.L.player, hand, blockHitResult);
             long l5 = this.L.world.getTime();
             if (actionResult.isAccepted()) {
@@ -1317,16 +1317,16 @@ implements CrystalPlanner {
     }
 
     private int I() {
-        if (this.L.player.getOffHandStack().isOf(Items.field_8301)) {
+        if (this.L.player.getOffHandStack().isOf(Items.END_CRYSTAL)) {
             return -2;
         }
         int n2 = this.L.player.getInventory().getSelectedSlot();
-        if (this.L.player.getMainHandStack().isOf(Items.field_8301)) {
+        if (this.L.player.getMainHandStack().isOf(Items.END_CRYSTAL)) {
             return n2;
         }
         if (this.z.autoSwitch()) {
             for (int i2 = 0; i2 < 9; ++i2) {
-                if (!this.L.player.getInventory().getStack(i2).isOf(Items.field_8301)) continue;
+                if (!this.L.player.getInventory().getStack(i2).isOf(Items.END_CRYSTAL)) continue;
                 return i2;
             }
         }
@@ -1339,7 +1339,7 @@ implements CrystalPlanner {
             return null;
         }
         BlockState blockState = this.L.world.getBlockState(blockPos);
-        if (!blockState.isOf(Blocks.field_10540) && !blockState.isOf(Blocks.field_9987) || !this.L.world.isAir(blockPos.up()) || !this.L.world.getOtherEntities(null, new Box(blockPos.up()).stretch(0.0, 1.0, 0.0)).isEmpty()) {
+        if (!blockState.isOf(Blocks.OBSIDIAN) && !blockState.isOf(Blocks.BEDROCK) || !this.L.world.isAir(blockPos.up()) || !this.L.world.getOtherEntities(null, new Box(blockPos.up()).stretch(0.0, 1.0, 0.0)).isEmpty()) {
             return null;
         }
         Vec3d vec3d2 = this.L.player.getEyePos();
@@ -1377,7 +1377,7 @@ implements CrystalPlanner {
             if (bl) {
                 this.L.player.getInventory().setSelectedSlot(n2);
             }
-            Hand hand = n2 == -2 ? Hand.field_5810 : Hand.field_5808;
+            Hand hand = n2 == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND;
             ActionResult actionResult = this.L.interactionManager.interactBlock(this.L.player, hand, blockHitResult);
             this.S.F(this.L.world.getTime(), blockPos, this.z.placeDelay(), actionResult.isAccepted(), this.R());
             if (actionResult.isAccepted()) {

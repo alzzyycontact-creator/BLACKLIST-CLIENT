@@ -13,7 +13,7 @@
  *  com.mojang.blaze3d.systems.RenderSystem
  *  com.mojang.blaze3d.textures.FilterMode
  *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.render.entity.state.EntityRenderState
  *  net.minecraft.client.gl.UniformType
  *  net.minecraft.client.gl.GpuSampler
@@ -71,7 +71,7 @@ implements AutoCloseable {
     private static final RenderPipeline K = GradientChamsPass.Y();
     private static final RenderPipeline B = GradientChamsPass.z("chams_blur", false);
     private static final RenderPipeline D = GradientChamsPass.z("chams_composite", true);
-    private static final RenderPipeline C = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(GradientChamsPass.G("chams_hand_mask")).withVertexShader(GradientChamsPass.G("post/fullscreen")).withFragmentShader(GradientChamsPass.G("post/chams_hand_mask")).withSampler("Before").withSampler("After").withSampler("HandDepth").withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+    private static final RenderPipeline C = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(GradientChamsPass.G("chams_hand_mask")).withVertexShader(GradientChamsPass.G("post/fullscreen")).withFragmentShader(GradientChamsPass.G("post/chams_hand_mask")).withSampler("Before").withSampler("After").withSampler("HandDepth").withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     private final String e;
     private final FramebufferManager s = new FramebufferManager();
     private SimpleFramebuffer f;
@@ -94,11 +94,11 @@ implements AutoCloseable {
     }
 
     private static RenderPipeline Y() {
-        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(GradientChamsPass.G("chams_entity_mask")).withVertexShader(GradientChamsPass.G("post/fullscreen")).withFragmentShader(GradientChamsPass.G("post/chams_entity_mask")).withSampler("Source").withSampler("ModelDepth").withSampler("SceneDepth").withUniform("ChamsParameters", UniformType.field_60031).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withoutBlend().withCull(false).build();
+        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(GradientChamsPass.G("chams_entity_mask")).withVertexShader(GradientChamsPass.G("post/fullscreen")).withFragmentShader(GradientChamsPass.G("post/chams_entity_mask")).withSampler("Source").withSampler("ModelDepth").withSampler("SceneDepth").withUniform("ChamsParameters", UniformType.UNIFORM_BUFFER).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withoutBlend().withCull(false).build();
     }
 
     private static RenderPipeline z(String string, boolean bl) {
-        RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withSampler("Source").withUniform("ChamsParameters", UniformType.field_60031);
+        RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withSampler("Source").withUniform("ChamsParameters", UniformType.UNIFORM_BUFFER);
         if (bl) {
             builder.withSampler("Glow");
         }
@@ -107,7 +107,7 @@ implements AutoCloseable {
         } else {
             builder.withoutBlend();
         }
-        return builder.withLocation(GradientChamsPass.G(string)).withVertexShader(GradientChamsPass.G("post/fullscreen")).withFragmentShader(GradientChamsPass.G("post/" + string)).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+        return builder.withLocation(GradientChamsPass.G(string)).withVertexShader(GradientChamsPass.G("post/fullscreen")).withFragmentShader(GradientChamsPass.G("post/" + string)).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     }
 
     private boolean o() {

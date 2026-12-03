@@ -52,8 +52,8 @@ extends Module {
 
     public static boolean canBreak(PlayerEntity playerEntity) {
         ItemStack itemStack = playerEntity.getWeaponStack();
-        int n = playerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.field_41265).getOptional(Enchantments.field_9118).map(reference -> EnchantmentHelper.getLevel((RegistryEntry)reference, (ItemStack)itemStack)).orElse(0);
-        return CrystalOptimizer.breaks(playerEntity.getAttributeValue(EntityAttributes.field_23721), n);
+        int n = playerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOptional(Enchantments.SHARPNESS).map(reference -> EnchantmentHelper.getLevel((RegistryEntry)reference, (ItemStack)itemStack)).orElse(0);
+        return CrystalOptimizer.breaks(playerEntity.getAttributeValue(EntityAttributes.ATTACK_DAMAGE), n);
     }
 
     public static void attacked(PlayerEntity playerEntity, Entity entity) {

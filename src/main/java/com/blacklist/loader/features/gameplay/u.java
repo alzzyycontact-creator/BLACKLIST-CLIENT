@@ -15,7 +15,7 @@ implements SlowdownRules {
     public static final SlowdownRules Y = new u();
 
     public boolean skipsStuck(BlockState blockState) {
-        return blockState.isOf(Blocks.field_10343);
+        return blockState.isOf(Blocks.COBWEB);
     }
 
     public boolean skipsBlockSpeed(BlockState blockState, BlockState blockState2) {
@@ -23,7 +23,7 @@ implements SlowdownRules {
     }
 
     private static boolean s(BlockState blockState) {
-        return blockState.isOf(Blocks.field_10114);
+        return blockState.isOf(Blocks.SOUL_SAND);
     }
 }
 

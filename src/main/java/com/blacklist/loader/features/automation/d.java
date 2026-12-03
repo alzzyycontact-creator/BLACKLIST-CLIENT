@@ -141,7 +141,7 @@ implements TunnelDig {
     private final ChunkScanCursor.Source<WorldChunk> D = new ChunkScanCursor.Source<WorldChunk>(){
 
         public WorldChunk e(int n2, int n3) {
-            return d.this.G.method_2935().getWorldChunk(n2, n3);
+            return d.this.G.getChunkManager().getWorldChunk(n2, n3);
         }
 
         public boolean due(int n2, int n3) {
@@ -175,7 +175,7 @@ implements TunnelDig {
                     for (int i4 = 0; i4 < 16; ++i4) {
                         BlockPos blockPos;
                         BlockState blockState = chunkSection.getBlockState(i4, i2, i3);
-                        if (!d.this.O(blockState) || d.this.F.size() >= 256 || d.this.Z.getSquaredDistance(blockPos = new BlockPos(worldChunk.getPos().getStartX() + i4, worldChunk.getBottomY() + n2 * 16 + i2, worldChunk.getPos().getStartZ() + i3)) < (Double)d.this.j.getValue() * (Double)d.this.j.getValue() || ((Boolean)d.this.H.getValue()).booleanValue() && blockState.isOf(Blocks.field_10260) && d.this.L(blockPos)) continue;
+                        if (!d.this.O(blockState) || d.this.F.size() >= 256 || d.this.Z.getSquaredDistance(blockPos = new BlockPos(worldChunk.getPos().getStartX() + i4, worldChunk.getBottomY() + n2 * 16 + i2, worldChunk.getPos().getStartZ() + i3)) < (Double)d.this.j.getValue() * (Double)d.this.j.getValue() || ((Boolean)d.this.H.getValue()).booleanValue() && blockState.isOf(Blocks.SPAWNER) && d.this.L(blockPos)) continue;
                         d.this.F.add(blockPos);
                     }
                 }
@@ -339,7 +339,7 @@ implements TunnelDig {
         }
         if (this.x != direction || this.O == null) {
             this.x = direction;
-            this.O = this.V.player.getBlockPos().method_10093(direction);
+            this.O = this.V.player.getBlockPos().offset(direction);
             this.W = null;
             this.L.reset();
             BlacklistLog.info((String)this.G(), (String)"Following {} through lane {}, {} at Y {} ({})", (Object[])new Object[]{direction, this.O.getX(), this.O.getZ(), this.O.getY(), this.c.getValue()});
@@ -419,7 +419,7 @@ implements TunnelDig {
     private BlockPos H(Direction direction, double d2) {
         int n2 = 0;
         while ((double)n2 < Math.ceil(d2)) {
-            BlockPos blockPos2 = this.O.method_10079(direction, n2);
+            BlockPos blockPos2 = this.O.offset(direction, n2);
             if (!this.E.isEmpty() && TunnelMotion.forwardDistance((Vec3d)Vec3d.ofBottomCenter(blockPos2), (Vec3d)Vec3d.ofBottomCenter(this.E.peekFirst()), (Direction)direction) < -0.01 || this.e(blockPos2, direction) != null) break;
             List<BlockPos> list = this.p(blockPos2, direction).stream().filter(blockPos -> this.c((BlockPos)blockPos, d2)).toList();
             if (list.isEmpty()) {
@@ -505,25 +505,25 @@ implements TunnelDig {
         }
         for (BlockPos blockPos2 : this.p(blockPos, direction)) {
             for (Direction direction2 : Direction.values()) {
-                BlockPos blockPos3 = blockPos2.method_10093(direction2);
+                BlockPos blockPos3 = blockPos2.offset(direction2);
                 if (!this.V.world.isChunkLoaded(blockPos3)) {
                     return "Waiting for loaded terrain";
                 }
                 FluidState fluidState = this.V.world.getFluidState(blockPos3);
-                if (((Boolean)this.i.getValue()).booleanValue() && fluidState.isIn(FluidTags.field_15518)) {
+                if (((Boolean)this.i.getValue()).booleanValue() && fluidState.isIn(FluidTags.LAVA)) {
                     return "Lava";
                 }
-                if (!((Boolean)this.Y.getValue()).booleanValue() || !fluidState.isIn(FluidTags.field_15517)) continue;
+                if (!((Boolean)this.Y.getValue()).booleanValue() || !fluidState.isIn(FluidTags.WATER)) continue;
                 return "Water";
             }
             FluidState fluidState2 = this.V.world.getFluidState(blockPos2);
-            if (((Boolean)this.i.getValue()).booleanValue() && fluidState2.isIn(FluidTags.field_15518)) {
+            if (((Boolean)this.i.getValue()).booleanValue() && fluidState2.isIn(FluidTags.LAVA)) {
                 return "Lava";
             }
-            if (!((Boolean)this.Y.getValue()).booleanValue() || !fluidState2.isIn(FluidTags.field_15517)) continue;
+            if (!((Boolean)this.Y.getValue()).booleanValue() || !fluidState2.isIn(FluidTags.WATER)) continue;
             return "Water";
         }
-        if (((Boolean)this.C.getValue()).booleanValue() && AutoTunnel.dangerousDrop((boolean)this.V.world.getBlockState(blockPos.method_10074()).getCollisionShape(this.V.world, blockPos.method_10074()).isEmpty(), (boolean)this.V.world.getBlockState(blockPos.method_10087(2)).getCollisionShape(this.V.world, blockPos.method_10087(2)).isEmpty())) {
+        if (((Boolean)this.C.getValue()).booleanValue() && AutoTunnel.dangerousDrop((boolean)this.V.world.getBlockState(blockPos.down()).getCollisionShape(this.V.world, blockPos.down()).isEmpty(), (boolean)this.V.world.getBlockState(blockPos.down(2)).getCollisionShape(this.V.world, blockPos.down(2)).isEmpty())) {
             return "Deep drop";
         }
         if (((Boolean)this.X.getValue()).booleanValue()) {
@@ -543,7 +543,7 @@ implements TunnelDig {
         }
         if (!this.E.isEmpty()) {
             Direction direction = blockPos.equals(this.E.peekFirst()) ? this.x : d.z(blockPos, this.E.peekFirst());
-            String string = this.e(blockPos.method_10093(direction), direction);
+            String string = this.e(blockPos.offset(direction), direction);
             if (string != null) {
                 this.B("Detour blocked by " + string.toLowerCase(Locale.ROOT));
                 return null;
@@ -551,7 +551,7 @@ implements TunnelDig {
             return direction;
         }
         String string = null;
-        for (n2 = 1; n2 <= ((Double)this.a.getValue()).intValue() && (string = this.e(blockPos.method_10079(this.e, n2), this.e)) == null; ++n2) {
+        for (n2 = 1; n2 <= ((Double)this.a.getValue()).intValue() && (string = this.e(blockPos.offset(this.e, n2), this.e)) == null; ++n2) {
         }
         if (string == null) {
             return this.e;
@@ -564,12 +564,12 @@ implements TunnelDig {
         for (n2 = 1; n2 <= ((Double)this.f.getValue()).intValue(); ++n2) {
             for (Direction direction2 : List.of(this.e.rotateYClockwise(), this.e.rotateYCounterclockwise())) {
                 int n3 = ((Double)this.a.getValue()).intValue() + 2;
-                BlockPos blockPos2 = blockPos.method_10079(direction2, n2);
-                BlockPos blockPos3 = blockPos2.method_10079(this.e, n3);
+                BlockPos blockPos2 = blockPos.offset(direction2, n2);
+                BlockPos blockPos3 = blockPos2.offset(this.e, n3);
                 if (!this.s(blockPos, direction2, n2) || !this.s(blockPos2, this.e, n3) || !this.s(blockPos3, direction2.getOpposite(), n2)) continue;
                 this.E.add(blockPos2);
                 this.E.add(blockPos3);
-                this.E.add(blockPos.method_10079(this.e, n3));
+                this.E.add(blockPos.offset(this.e, n3));
                 BlacklistLog.info((String)this.G(), (String)"Routing {} blocks around {} using {}", (Object[])new Object[]{n2, string, direction2});
                 this.z("Detouring around " + string.toLowerCase(Locale.ROOT));
                 return direction2;
@@ -581,7 +581,7 @@ implements TunnelDig {
 
     private boolean s(BlockPos blockPos, Direction direction, int n2) {
         for (int i2 = 1; i2 <= n2; ++i2) {
-            if (this.e(blockPos.method_10079(direction, i2), direction) == null) continue;
+            if (this.e(blockPos.offset(direction, i2), direction) == null) continue;
             return false;
         }
         return true;
@@ -590,7 +590,7 @@ implements TunnelDig {
     private static Direction z(BlockPos blockPos, BlockPos blockPos2) {
         int n2 = blockPos2.getX() - blockPos.getX();
         int n3 = blockPos2.getZ() - blockPos.getZ();
-        return Math.abs(n2) > Math.abs(n3) ? (n2 > 0 ? Direction.field_11034 : Direction.field_11039) : (n3 > 0 ? Direction.field_11035 : Direction.field_11043);
+        return Math.abs(n2) > Math.abs(n3) ? (n2 > 0 ? Direction.EAST : Direction.WEST) : (n3 > 0 ? Direction.SOUTH : Direction.NORTH);
     }
 
     public PlayerInput steeringKeys() {
@@ -602,21 +602,21 @@ implements TunnelDig {
             return null;
         }
         PlayerInput playerInput = d2.L.keys(this.V.player.getYaw(), d2.R);
-        return playerInput.comp_3160() ? null : playerInput;
+        return playerInput.backward() ? null : playerInput;
     }
 
     private boolean O(BlockState blockState) {
         Block block2 = blockState.getBlock();
-        return (Boolean)this.A.getValue() != false && (block2 == Blocks.field_10034 || block2 == Blocks.field_10380) || (Boolean)this.q.getValue() != false && block2 == Blocks.field_16328 || (Boolean)this.g.getValue() != false && block2 == Blocks.field_10443 || (Boolean)this.h.getValue() != false && block2 == Blocks.field_10312 || (Boolean)this.n.getValue() != false && block2 == Blocks.field_10260 || (Boolean)this.p.getValue() != false && block2 instanceof ShulkerBoxBlock;
+        return (Boolean)this.A.getValue() != false && (block2 == Blocks.CHEST || block2 == Blocks.TRAPPED_CHEST) || (Boolean)this.q.getValue() != false && block2 == Blocks.BARREL || (Boolean)this.g.getValue() != false && block2 == Blocks.ENDER_CHEST || (Boolean)this.h.getValue() != false && block2 == Blocks.HOPPER || (Boolean)this.n.getValue() != false && block2 == Blocks.SPAWNER || (Boolean)this.p.getValue() != false && block2 instanceof ShulkerBoxBlock;
     }
 
     private boolean L(BlockPos blockPos) {
-        BlockState blockState = this.V.world.getBlockState(blockPos.method_10074());
-        if (blockState.isOf(Blocks.field_10445) || blockState.isOf(Blocks.field_9989)) {
+        BlockState blockState = this.V.world.getBlockState(blockPos.down());
+        if (blockState.isOf(Blocks.COBBLESTONE) || blockState.isOf(Blocks.MOSSY_COBBLESTONE)) {
             return true;
         }
-        for (BlockPos blockPos2 : BlockPos.iterate(blockPos.method_10069(-2, -1, -2), blockPos.method_10069(2, 1, 2))) {
-            if (!this.V.world.isChunkLoaded(blockPos2) || !this.V.world.getBlockState(blockPos2).isOf(Blocks.field_10343)) continue;
+        for (BlockPos blockPos2 : BlockPos.iterate(blockPos.add(-2, -1, -2), blockPos.add(2, 1, 2))) {
+            if (!this.V.world.isChunkLoaded(blockPos2) || !this.V.world.getBlockState(blockPos2).isOf(Blocks.COBWEB)) continue;
             return true;
         }
         return false;
@@ -627,7 +627,7 @@ implements TunnelDig {
         int n2 = Math.clamp((long)this.V.options.getClampedViewDistance(), 1, 12);
         this.b.entrySet().removeIf(entry -> {
             ChunkPos chunkPos2 = new ChunkPos((Long)entry.getKey());
-            return Math.abs(chunkPos2.x - chunkPos.x) > n2 || Math.abs(chunkPos2.z - chunkPos.z) > n2 || this.G.method_2935().getWorldChunk(chunkPos2.x, chunkPos2.z) == null;
+            return Math.abs(chunkPos2.x - chunkPos.x) > n2 || Math.abs(chunkPos2.z - chunkPos.z) > n2 || this.G.getChunkManager().getWorldChunk(chunkPos2.x, chunkPos2.z) == null;
         });
         this.t.step(this.D, chunkPos.x, chunkPos.z, n2, 2);
         if (this.V.player.age % 10 != 0) {
@@ -637,7 +637,7 @@ implements TunnelDig {
         block0: for (b iterator : this.b.values()) {
             for (BlockPos blockPos : iterator.r) {
                 if (arrayList.size() >= 4096) continue block0;
-                if (!this.V.world.isChunkLoaded(blockPos) || !this.O(this.V.world.getBlockState(blockPos)) || !(this.Z.getSquaredDistance(blockPos) >= (Double)this.j.getValue() * (Double)this.j.getValue()) || ((Boolean)this.H.getValue()).booleanValue() && this.V.world.getBlockState(blockPos).isOf(Blocks.field_10260) && this.L(blockPos)) continue;
+                if (!this.V.world.isChunkLoaded(blockPos) || !this.O(this.V.world.getBlockState(blockPos)) || !(this.Z.getSquaredDistance(blockPos) >= (Double)this.j.getValue() * (Double)this.j.getValue()) || ((Boolean)this.H.getValue()).booleanValue() && this.V.world.getBlockState(blockPos).isOf(Blocks.SPAWNER) && this.L(blockPos)) continue;
                 arrayList.add(blockPos);
             }
         }
@@ -679,7 +679,7 @@ implements TunnelDig {
         String string2 = (String)string + " (" + treeMap.entrySet().stream().map(entry -> String.valueOf(entry.getValue()) + " " + (String)entry.getKey()).collect(Collectors.joining(", ")) + ")";
         this.V.player.sendMessage(Text.literal("Blacklist Auto Tunnel: base found at " + string2), false);
         NotificationManager.getInstance().push("Base found", string2, NotificationManager.NotifType.SUCCESS, 10000L);
-        this.V.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.field_14709, 1.4f));
+        this.V.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.ENTITY_PLAYER_LEVELUP, 1.4f));
         BlacklistLog.info((String)this.G(), (String)"Base found at {}", (Object[])new Object[]{string2});
         if (((Boolean)this.k.getValue()).booleanValue()) {
             Path bl = FabricLoader.getInstance().getConfigDir().resolve("blacklist-client/bases.txt");

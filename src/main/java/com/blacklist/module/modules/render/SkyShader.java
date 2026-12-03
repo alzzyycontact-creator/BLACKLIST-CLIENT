@@ -130,7 +130,7 @@ extends Module {
     public boolean activeForCurrentDimension() {
         BlacklistSkyPass blacklistSkyPass;
         CustomSky customSky = CustomSky.getInstance();
-        return !(!this.isRuntimeActive() || !this.isInGame() || customSky != null && customSky.isOperational() || !CustomSky.skyDimension(SkyShader.getMc().world.getDimension().comp_5220()) || SkyShader.getMc().gameRenderer.getCamera().getSubmersionType() != CameraSubmersionType.field_27888 || (blacklistSkyPass = this.S()) == null || this.p == PostEffects.resourceGeneration && !blacklistSkyPass.available((String)this.B.getValue()));
+        return !(!this.isRuntimeActive() || !this.isInGame() || customSky != null && customSky.isOperational() || !CustomSky.skyDimension(SkyShader.getMc().world.getDimension().skybox()) || SkyShader.getMc().gameRenderer.getCamera().getSubmersionType() != CameraSubmersionType.NONE || (blacklistSkyPass = this.S()) == null || this.p == PostEffects.resourceGeneration && !blacklistSkyPass.available((String)this.B.getValue()));
     }
 
     public void beginFrame() {

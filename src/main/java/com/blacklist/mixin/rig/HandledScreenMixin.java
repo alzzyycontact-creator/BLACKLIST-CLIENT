@@ -159,7 +159,7 @@ public class HandledScreenMixin {
         if (slot == null) {
             return;
         }
-        if (click.comp_4798() - (double)this.x >= (double)slot.x && click.comp_4798() - (double)this.x < (double)(slot.x + 16) && click.comp_4799() - (double)this.y >= (double)slot.y && click.comp_4799() - (double)this.y < (double)(slot.y + 16) && !(iterator = ((HandledScreen)this).getScreenHandler().getCursorStack()).isEmpty()) {
+        if (click.x() - (double)this.x >= (double)slot.x && click.x() - (double)this.x < (double)(slot.x + 16) && click.y() - (double)this.y >= (double)slot.y && click.y() - (double)this.y < (double)(slot.y + 16) && !(iterator = ((HandledScreen)this).getScreenHandler().getCursorStack()).isEmpty()) {
             RigHooks.addRodPhantom(this.B((ItemStack)iterator));
         }
     }
@@ -215,7 +215,7 @@ public class HandledScreenMixin {
         if (!itemStack.isEmpty() && (screenHandler.getCursorStack().isEmpty() || RigHooks.hidesCursor(screenHandler))) {
             this.N = true;
             try {
-                drawContext.drawTooltip(minecraftClient.textRenderer, this.getTooltipFromItem(itemStack), itemStack.getTooltipData(), n, n2, (Identifier)itemStack.get(DataComponentTypes.field_54198));
+                drawContext.drawTooltip(minecraftClient.textRenderer, this.getTooltipFromItem(itemStack), itemStack.getTooltipData(), n, n2, (Identifier)itemStack.get(DataComponentTypes.TOOLTIP_STYLE));
             }
             finally {
                 this.N = false;

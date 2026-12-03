@@ -6,7 +6,7 @@
  *  com.mojang.blaze3d.pipeline.RenderPipeline$Builder
  *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
  *  com.mojang.blaze3d.vertex.VertexFormat
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  com.mojang.blaze3d.vertex.VertexFormatElement
  *  net.minecraft.client.gl.RenderPipelines
  *  net.minecraft.client.texture.TextureSetup
@@ -327,7 +327,7 @@ public final class RoundedUi {
         static final RenderPipeline RING = Pipeline.b(2, false);
         static final RenderPipeline GLOW = Pipeline.b(-1, false);
         static final RenderPipeline SWEEP = Pipeline.M(false);
-        static final RenderPipeline RIPPLE = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"gui_rounded_ripple")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withVertexFormat(T, VertexFormat.class_5596.field_27382).withShaderDefine("BLACKLIST_UI_RIPPLE").build();
+        static final RenderPipeline RIPPLE = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"gui_rounded_ripple")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withVertexFormat(T, VertexFormat.DrawMode.QUADS).withShaderDefine("BLACKLIST_UI_RIPPLE").build();
         static final RenderPipeline SHAPE_SIZED = Pipeline.b(0, true);
         static final RenderPipeline RIM_SIZED = Pipeline.b(1, true);
         static final RenderPipeline RING_SIZED = Pipeline.b(2, true);
@@ -338,7 +338,7 @@ public final class RoundedUi {
         }
 
         private static RenderPipeline M(boolean bl) {
-            RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)(bl ? "gui_rounded_sweep_sized" : "gui_rounded_sweep"))).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withVertexFormat(bl ? r : VertexFormats.POSITION_COLOR_TEXTURE_LIGHT, VertexFormat.class_5596.field_27382).withShaderDefine("BLACKLIST_UI_SWEEP");
+            RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)(bl ? "gui_rounded_sweep_sized" : "gui_rounded_sweep"))).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withVertexFormat(bl ? r : VertexFormats.POSITION_COLOR_TEXTURE_LIGHT, VertexFormat.DrawMode.QUADS).withShaderDefine("BLACKLIST_UI_SWEEP");
             if (bl) {
                 builder.withShaderDefine("BLACKLIST_UI_SIZED");
             }
@@ -347,7 +347,7 @@ public final class RoundedUi {
 
         private static RenderPipeline b(int n, boolean bl) {
             String string = n < 0 ? "gui_rounded_glow" : (n == 0 ? "gui_rounded" : (n == 1 ? "gui_rounded_rim" : "gui_rounded_ring"));
-            RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)(bl ? string + "_sized" : string))).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withVertexFormat(bl ? d : VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.class_5596.field_27382);
+            RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.GUI_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)(bl ? string + "_sized" : string))).withVertexShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"gui/rounded")).withVertexFormat(bl ? d : VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.DrawMode.QUADS);
             if (n < 0) {
                 builder.withShaderDefine("BLACKLIST_UI_GLOW");
             }
@@ -440,11 +440,11 @@ public final class RoundedUi {
             return this.sweep >= 0.0f;
         }
 
-        public RenderPipeline comp_4055() {
+        public RenderPipeline pipeline() {
             return this.contourLight() ? Pipeline.SWEEP : (this.glow() ? Pipeline.GLOW : (this.ring ? Pipeline.RING : (this.rim ? Pipeline.RIM : Pipeline.SHAPE)));
         }
 
-        public TextureSetup comp_4056() {
+        public TextureSetup textureSetup() {
             return TextureSetup.empty();
         }
 
@@ -516,11 +516,11 @@ public final class RoundedUi {
             return this.sweep;
         }
 
-        public ScreenRect comp_4069() {
+        public ScreenRect scissorArea() {
             return this.scissorArea;
         }
 
-        public ScreenRect comp_4274() {
+        public ScreenRect bounds() {
             return this.bounds;
         }
     }
@@ -556,11 +556,11 @@ public final class RoundedUi {
             this.bounds = screenRect2;
         }
 
-        public RenderPipeline comp_4055() {
+        public RenderPipeline pipeline() {
             return Pipeline.RIPPLE;
         }
 
-        public TextureSetup comp_4056() {
+        public TextureSetup textureSetup() {
             return TextureSetup.empty();
         }
 
@@ -625,11 +625,11 @@ public final class RoundedUi {
             return this.color;
         }
 
-        public ScreenRect comp_4069() {
+        public ScreenRect scissorArea() {
             return this.scissorArea;
         }
 
-        public ScreenRect comp_4274() {
+        public ScreenRect bounds() {
             return this.bounds;
         }
     }

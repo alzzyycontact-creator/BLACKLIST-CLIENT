@@ -118,14 +118,14 @@ extends Module {
         if (this.K == null) {
             this.K = gameOptions.getPerspective();
             BlacklistLog.debug("Camera", "3D UI view engaged from {}", this.K);
-        } else if (gameOptions.getPerspective() != Perspective.field_26665) {
+        } else if (gameOptions.getPerspective() != Perspective.THIRD_PERSON_BACK) {
             BlacklistLog.debug("Camera", "3D UI view yielded to perspective {}", gameOptions.getPerspective());
             this.K = null;
             this.u.reset(0.0);
             return;
         }
-        if (gameOptions.getPerspective() != Perspective.field_26665) {
-            gameOptions.setPerspective(Perspective.field_26665);
+        if (gameOptions.getPerspective() != Perspective.THIRD_PERSON_BACK) {
+            gameOptions.setPerspective(Perspective.THIRD_PERSON_BACK);
         }
     }
 
@@ -134,7 +134,7 @@ extends Module {
             return;
         }
         GameOptions gameOptions = Ui3D.getMc().options;
-        if (gameOptions.getPerspective() == Perspective.field_26665) {
+        if (gameOptions.getPerspective() == Perspective.THIRD_PERSON_BACK) {
             gameOptions.setPerspective(this.K);
         }
         BlacklistLog.debug("Camera", "3D UI view released ({}), perspective {}", string, gameOptions.getPerspective());

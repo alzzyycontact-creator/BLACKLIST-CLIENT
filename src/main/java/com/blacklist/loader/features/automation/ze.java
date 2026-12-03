@@ -1012,10 +1012,10 @@ implements BuildRun {
             return "Turn the builder off before moving the schematic.";
         }
         Object object = this.rB.crosshairTarget;
-        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.field_1332) {
+        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.BLOCK) {
             return "Look at a block first.";
         }
-        object = blockHitResult.getBlockPos().method_10093(blockHitResult.getSide());
+        object = blockHitResult.getBlockPos().offset(blockHitResult.getSide());
         return this.Q(((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ());
     }
 
@@ -1440,7 +1440,7 @@ implements BuildRun {
         if (n5 > 0) {
             this.N(n5 + " blocks are set by right clicks (repeater delays, comparator modes, notes, open doors or levers).");
         }
-        if (((Boolean)this.e.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.field_50075) != null) < 0) {
+        if (((Boolean)this.e.getValue()).booleanValue() && com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.FOOD) != null) < 0) {
             arrayList.add("no food in the hotbar");
         }
         if (!arrayList.isEmpty()) {
@@ -1938,20 +1938,20 @@ implements BuildRun {
         if (this.O != null && this.S(p2)) {
             return;
         }
-        if (this.rU == null && this.rF == null && this.zb.contains(blockPos.method_10074())) {
+        if (this.rU == null && this.rF == null && this.zb.contains(blockPos.down())) {
             if (this.UX == -1000000000) {
                 this.UX = this.rB.player.age;
             }
             if (this.rB.player.age - this.UX <= 200) {
                 this.L("Coming off a temporary block");
-                if (!this.a(blockPos.method_10074())) {
-                    this.U(blockPos.method_10074());
+                if (!this.a(blockPos.down())) {
+                    this.U(blockPos.down());
                 }
                 return;
             }
-            BlacklistLog.info((String)this.SU(), (String)"Could not dig {} from on top of it; going on without it", (Object[])new Object[]{blockPos.method_10074().toShortString()});
-            NativeMining.dumpTrace((String)this.SU(), (BlockPos)blockPos.method_10074());
-            this.zb.remove(blockPos.method_10074());
+            BlacklistLog.info((String)this.SU(), (String)"Could not dig {} from on top of it; going on without it", (Object[])new Object[]{blockPos.down().toShortString()});
+            NativeMining.dumpTrace((String)this.SU(), (BlockPos)blockPos.down());
+            this.zb.remove(blockPos.down());
         }
         this.UX = -1000000000;
         if (this.rF != null && this.Z(p2)) {
@@ -2118,7 +2118,7 @@ implements BuildRun {
                     this.j7 = Math.min(this.j7, n2);
                     continue;
                 }
-                if (com.blacklist.loader.features.automation.q.e(blockState) && this.rB.world.getBlockState(mutable.method_10074()).isReplaceable()) {
+                if (com.blacklist.loader.features.automation.q.e(blockState) && this.rB.world.getBlockState(mutable.down()).isReplaceable()) {
                     ++this.Xu;
                     continue;
                 }
@@ -2166,7 +2166,7 @@ implements BuildRun {
                         this.j7 = Math.min(this.j7, n6);
                         continue;
                     }
-                    if (com.blacklist.loader.features.automation.q.e((BlockState)object2) && this.rB.world.getBlockState(mutable.method_10074()).isReplaceable()) {
+                    if (com.blacklist.loader.features.automation.q.e((BlockState)object2) && this.rB.world.getBlockState(mutable.down()).isReplaceable()) {
                         ++this.Xu;
                         continue;
                     }
@@ -2495,7 +2495,7 @@ implements BuildRun {
         if (blockPos2 != null && blockPos2.getX() == n2 && blockPos2.getZ() == n4 && (blockPos2.getY() == n3 || blockPos2.getY() == n3 + 1)) {
             return false;
         }
-        for (double d3 : new double[]{1.62, this.rB.player.getEyeHeight(EntityPose.field_18081)}) {
+        for (double d3 : new double[]{1.62, this.rB.player.getEyeHeight(EntityPose.CROUCHING)}) {
             if (com.blacklist.loader.features.automation.q.w((Module)this.t, this.rB.player, itemStack, blockPos, blockState, new Vec3d((double)n2 + 0.5, (double)n3 + d3, (double)n4 + 0.5), d2, true, true) == null) {
                 return false;
             }
@@ -3130,14 +3130,14 @@ implements BuildRun {
 
     private boolean u() {
         BlockPos blockPos = this.Sj();
-        for (Direction direction2 : Direction.Type.field_11062) {
-            BlockPos blockPos2 = blockPos.method_10093(direction2);
-            if (!this.R(blockPos2) || !this.R(blockPos2.method_10074()) || !this.R(blockPos2.method_10087(2))) continue;
+        for (Direction direction2 : Direction.Type.HORIZONTAL) {
+            BlockPos blockPos2 = blockPos.offset(direction2);
+            if (!this.R(blockPos2) || !this.R(blockPos2.down()) || !this.R(blockPos2.down(2))) continue;
             return true;
         }
         for (Object object : (Object)new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
-            BlockPos blockPos3 = blockPos.method_10069((int)object[0], 0, (int)object[1]);
-            if (!this.R(blockPos3) || !this.R(blockPos3.method_10074()) || !this.R(blockPos3.method_10087(2))) continue;
+            BlockPos blockPos3 = blockPos.add((int)object[0], 0, (int)object[1]);
+            if (!this.R(blockPos3) || !this.R(blockPos3.down()) || !this.R(blockPos3.down(2))) continue;
             return true;
         }
         return false;
@@ -3199,7 +3199,7 @@ implements BuildRun {
         }
         BlockItem blockItem = (BlockItem)item2;
         BlockState blockState = blockItem.getBlock().getDefaultState();
-        EmptyBlockView emptyBlockView = EmptyBlockView.field_12294;
+        EmptyBlockView emptyBlockView = EmptyBlockView.INSTANCE;
         if (com.blacklist.loader.features.automation.q.e(blockState)) {
             return "falls when nothing is under it";
         }
@@ -3360,7 +3360,7 @@ implements BuildRun {
         StringBuilder stringBuilder = new StringBuilder();
         if (com.blacklist.loader.features.automation.q.n(blockState2)) {
             Direction direction2 = blockState2.get(Properties.FACING);
-            stringBuilder.append("; below ").append(this.rB.world.getBlockState(blockPos.method_10074()).getBlock().getName().getString());
+            stringBuilder.append("; below ").append(this.rB.world.getBlockState(blockPos.down()).getBlock().getName().getString());
             block5: for (n6 = 1; n6 <= 4; ++n6) {
                 n5 = j2.b() + direction2.getOffsetX() * n6;
                 n4 = j2.i() + direction2.getOffsetZ() * n6;
@@ -3456,10 +3456,10 @@ implements BuildRun {
         Block block2 = com.blacklist.loader.features.automation.ze.f(item2);
         BlockPos blockPos = this.Sj();
         ArrayList<BlockPos> arrayList = new ArrayList<BlockPos>();
-        BlockPos blockPos2 = blockPos.method_10074();
+        BlockPos blockPos2 = blockPos.down();
         while (arrayList.size() < 16 && this.rB.world.getBlockState(blockPos2).isOf(block2) && !p2.J(blockPos2.getX(), blockPos2.getY(), blockPos2.getZ()) && this.l(blockPos2) >= 2) {
             arrayList.add(blockPos2);
-            blockPos2 = blockPos2.method_10074();
+            blockPos2 = blockPos2.down();
         }
         if (arrayList.size() < 3 || this.R(blockPos2)) {
             return false;
@@ -3478,8 +3478,8 @@ implements BuildRun {
 
     private int l(BlockPos blockPos) {
         int n2 = 0;
-        for (Direction direction2 : Direction.Type.field_11062) {
-            if (!this.R(blockPos.method_10093(direction2))) continue;
+        for (Direction direction2 : Direction.Type.HORIZONTAL) {
+            if (!this.R(blockPos.offset(direction2))) continue;
             ++n2;
         }
         return n2;
@@ -3536,11 +3536,11 @@ implements BuildRun {
         if ((nArray = com.blacklist.loader.features.automation.b.t(new z6(blockState -> -1, false), arrayList, blockPos.getX(), blockPos.getY(), blockPos.getZ(), 3, this.g(), p2::J, (j2, n2, n3, n4) -> this.B(p2, j2, n2, n3, n4), hashSet)) == null) {
             return false;
         }
-        for (Direction direction2 : Direction.Type.field_11062) {
+        for (Direction direction2 : Direction.Type.HORIZONTAL) {
             if (direction2.getOffsetX() != nArray[0] || direction2.getOffsetZ() != nArray[1]) continue;
             this.rO = direction2;
         }
-        this.Uj = blockPos.method_10074().method_10093(this.rO);
+        this.Uj = blockPos.down().offset(this.rO);
         this.rU = com.blacklist.loader.features.automation.ze.s.q;
         this.XL = this.rB.player.age;
         BlacklistLog.info((String)this.SU(), (String)"Stepping {} along the top instead of digging down, {} blocks still to place up here ({} walkway blocks so far)", (Object[])new Object[]{this.rO.getId(), arrayList.size(), this.XC.size()});
@@ -3580,7 +3580,7 @@ implements BuildRun {
             this.L("Taking out " + com.blacklist.loader.features.automation.ze.t(item2) + " for the walkway");
             return;
         }
-        BlockPos blockPos = this.Uj.method_10093(this.rO.getOpposite());
+        BlockPos blockPos = this.Uj.offset(this.rO.getOpposite());
         Vec3d vec3d = Vec3d.ofCenter(blockPos);
         double d2 = this.rO.getOffsetX();
         double d3 = this.rO.getOffsetZ();
@@ -4306,7 +4306,7 @@ implements BuildRun {
             return;
         }
         BlockPos blockPos = new BlockPos(this.jZ.o(), this.jZ.B() + n2, this.jZ.J());
-        BlockPos blockPos2 = blockPos.method_10074();
+        BlockPos blockPos2 = blockPos.down();
         int n3 = this.u(item2);
         if (n3 == -2) {
             this.t("no " + com.blacklist.loader.features.automation.ze.t(item2) + " left");
@@ -4331,7 +4331,7 @@ implements BuildRun {
         if (this.rB.player.getY() < (double)blockPos.getY() + 1.02) {
             return;
         }
-        BlockHitResult blockHitResult = new BlockHitResult(vec3d, Direction.field_11036, blockPos2, false);
+        BlockHitResult blockHitResult = new BlockHitResult(vec3d, Direction.UP, blockPos2, false);
         PlacementControl.requestPlaceAt((Module)this.t, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)true, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos2, (double)d2) && this.rB.player.getY() >= (double)blockPos.getY() + 1.02, bl -> {
             this.zd = this.rB.player.age;
             if (!bl.booleanValue()) {
@@ -4447,7 +4447,7 @@ implements BuildRun {
             return "Join a world first.";
         }
         Object object = this.rB.crosshairTarget;
-        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.field_1332 || !com.blacklist.loader.features.automation.ze.b(this.rB.world.getBlockState(blockHitResult.getBlockPos()))) {
+        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.BLOCK || !com.blacklist.loader.features.automation.ze.b(this.rB.world.getBlockState(blockHitResult.getBlockPos()))) {
             return "Look at a chest, barrel or shulker box first.";
         }
         object = blockHitResult.getBlockPos();
@@ -5290,10 +5290,10 @@ implements BuildRun {
 
     private f R(f f2) {
         BlockState blockState = this.rB.world.getBlockState(f2.o());
-        if (!(blockState.getBlock() instanceof ChestBlock) || blockState.get(ChestBlock.CHEST_TYPE) == ChestType.field_12569) {
+        if (!(blockState.getBlock() instanceof ChestBlock) || blockState.get(ChestBlock.CHEST_TYPE) == ChestType.SINGLE) {
             return null;
         }
-        BlockPos blockPos = f2.o().method_10093(ChestBlock.getFacing(blockState));
+        BlockPos blockPos = f2.o().offset(ChestBlock.getFacing(blockState));
         return new f(f2.u(), blockPos.getX(), blockPos.getY(), blockPos.getZ());
     }
 
@@ -5717,7 +5717,7 @@ implements BuildRun {
     }
 
     private static List<ItemStack> N(ItemStack itemStack) {
-        ContainerComponent containerComponent = itemStack.get(DataComponentTypes.field_49622);
+        ContainerComponent containerComponent = itemStack.get(DataComponentTypes.CONTAINER);
         if (containerComponent == null) {
             return List.of();
         }
@@ -5882,7 +5882,7 @@ implements BuildRun {
                 BlockHitResult blockHitResult;
                 Vec3d vec3d3;
                 BlockPos blockPos3;
-                if (i2 == 0 && i3 == 0 || i2 * i2 + i3 * i3 >= n2 || !this.u(p2, blockPos3 = blockPos.method_10069(i2, 0, i3)) || vec3d.squaredDistanceTo(vec3d3 = new Vec3d((double)blockPos3.getX() + 0.5, blockPos3.getY(), (double)blockPos3.getZ() + 0.5)) > d2 * d2 || (blockHitResult = this.rB.world.raycast(new RaycastContext(vec3d, vec3d2 = vec3d3.add(vec3d3.subtract(vec3d).normalize().multiply(0.1)), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.rB.player))).getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals(blockPos3.method_10074()) || blockHitResult.getSide() != Direction.field_11036) continue;
+                if (i2 == 0 && i3 == 0 || i2 * i2 + i3 * i3 >= n2 || !this.u(p2, blockPos3 = blockPos.add(i2, 0, i3)) || vec3d.squaredDistanceTo(vec3d3 = new Vec3d((double)blockPos3.getX() + 0.5, blockPos3.getY(), (double)blockPos3.getZ() + 0.5)) > d2 * d2 || (blockHitResult = this.rB.world.raycast(new RaycastContext(vec3d, vec3d2 = vec3d3.add(vec3d3.subtract(vec3d).normalize().multiply(0.1)), RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.rB.player))).getType() != HitResult.Type.BLOCK || !blockHitResult.getBlockPos().equals(blockPos3.down()) || blockHitResult.getSide() != Direction.UP) continue;
                 blockPos2 = blockPos3;
                 n2 = i2 * i2 + i3 * i3;
             }
@@ -5898,8 +5898,8 @@ implements BuildRun {
         if (!(blockState.isReplaceable() && blockState.getFluidState().isEmpty() && this.R(blockPos.up()))) {
             return false;
         }
-        BlockPos blockPos2 = blockPos.method_10074();
-        if (!this.rB.world.getBlockState(blockPos2).isSideSolidFullSquare(this.rB.world, blockPos2, Direction.field_11036) || !PlacementControl.usableSupport((BlockPos)blockPos2)) {
+        BlockPos blockPos2 = blockPos.down();
+        if (!this.rB.world.getBlockState(blockPos2).isSideSolidFullSquare(this.rB.world, blockPos2, Direction.UP) || !PlacementControl.usableSupport((BlockPos)blockPos2)) {
             return false;
         }
         Box box2 = new Box(blockPos);
@@ -5952,7 +5952,7 @@ implements BuildRun {
             return;
         }
         BlockPos blockPos = this.z8;
-        BlockPos blockPos2 = blockPos.method_10074();
+        BlockPos blockPos2 = blockPos.down();
         if (this.B(blockPos)) {
             this.Xd = true;
             this.Xb = com.blacklist.loader.features.automation.ze.a.O;
@@ -5966,7 +5966,7 @@ implements BuildRun {
         Vec3d vec3d = new Vec3d((double)blockPos.getX() + 0.5, blockPos.getY(), (double)blockPos.getZ() + 0.5);
         float[] fArray = RotationController.toward((Vec3d)this.rB.player.getEyePos(), (Vec3d)vec3d);
         this.aimPlacement(fArray[0], fArray[1]);
-        BlockHitResult blockHitResult = new BlockHitResult(vec3d, Direction.field_11036, blockPos2, false);
+        BlockHitResult blockHitResult = new BlockHitResult(vec3d, Direction.UP, blockPos2, false);
         double d2 = this.g();
         Item item2 = this.jm;
         boolean bl2 = PlacementControl.requestPlaceAt((Module)this.t, (BlockPos)blockPos, (BlockHitResult)blockHitResult, (Item)item2, (double)d2, (boolean)false, () -> PlacementControl.replaceable((BlockPos)blockPos) && !this.Su(), () -> PlacementControl.sentLookReaches((Module)this.t, (BlockPos)blockPos2, (double)d2) && this.rB.player.getVelocity().horizontalLengthSquared() < 1.0E-4, bl -> {
@@ -6615,7 +6615,7 @@ implements BuildRun {
             return null;
         }
         PlayerInput playerInput = bl ? ze2.z9.keys(this.rB.player.getYaw(), ze2.XS) : new PlayerInput(false, false, false, false, false, false, false);
-        return new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), ze2.z2, ze2.Uz, ze2.r3);
+        return new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), ze2.z2, ze2.Uz, ze2.r3);
     }
 
     private void N(String string) {

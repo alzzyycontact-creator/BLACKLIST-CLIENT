@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value={ItemFrameEntityRenderer.class})
 public class CardFrameRendererMixin {
-    @WrapOperation(method={"method_62473(Lnet/minecraft/entity/decoration/ItemFrameEntity;Lnet/minecraft/client/render/entity/state/ItemFrameEntityRenderState;F)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/decoration/ItemFrameEntity;getHeldItemStack()Lnet/minecraft/item/ItemStack;")})
+    @WrapOperation(method={"updateRenderState(Lnet/minecraft/entity/decoration/ItemFrameEntity;Lnet/minecraft/client/render/entity/state/ItemFrameEntityRenderState;F)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/decoration/ItemFrameEntity;getHeldItemStack()Lnet/minecraft/item/ItemStack;")})
     private ItemStack q(ItemFrameEntity itemFrameEntity, Operation<ItemStack> operation) {
         return RigHooks.entityCardVisual((Entity)itemFrameEntity, (ItemStack)operation.call(new Object[]{itemFrameEntity}));
     }

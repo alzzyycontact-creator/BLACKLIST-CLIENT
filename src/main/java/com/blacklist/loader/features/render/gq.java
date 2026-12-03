@@ -45,8 +45,8 @@ public final class gq {
             return;
         }
         LoadedEntityModels loadedEntityModels = MinecraftClient.getInstance().getLoadedEntityModels();
-        this.j = new PlayerEntityModel(loadedEntityModels.getModelPart(EntityModelLayers.field_27577), false);
-        this.o = new PlayerEntityModel(loadedEntityModels.getModelPart(EntityModelLayers.field_27581), true);
+        this.j = new PlayerEntityModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER), false);
+        this.o = new PlayerEntityModel(loadedEntityModels.getModelPart(EntityModelLayers.PLAYER_SLIM), true);
         this.F = PostEffects.resourceGeneration;
     }
 
@@ -57,7 +57,7 @@ public final class gq {
         if (this.F != PostEffects.resourceGeneration || this.j == null) {
             return;
         }
-        boolean bl2 = playerEntityRenderState.skinTextures.comp_1629() == PlayerSkinType.field_41122;
+        boolean bl2 = playerEntityRenderState.skinTextures.model() == PlayerSkinType.SLIM;
         PlayerEntityModel playerEntityModel = bl2 ? this.o : this.j;
         for (ModelPart modelPart : playerEntityModel.getRootPart().traverse()) {
             modelPart.resetTransform();
@@ -76,7 +76,7 @@ public final class gq {
             matrixStack.push();
             try {
                 gq.s(matrixStack, n3, w32.u, i2, bl2, vec3d);
-                ModelVisualRenderer.drawKillPart((ModelPart)ModelPartArray[i2], (MatrixStack)matrixStack, (RenderBatch)renderBatch, (Identifier)playerEntityRenderState.skinTextures.comp_1626().comp_3627(), (int)n2, (double)n3.f(), (double)n3.j(), (boolean)bl);
+                ModelVisualRenderer.drawKillPart((ModelPart)ModelPartArray[i2], (MatrixStack)matrixStack, (RenderBatch)renderBatch, (Identifier)playerEntityRenderState.skinTextures.body().texturePath(), (int)n2, (double)n3.f(), (double)n3.j(), (boolean)bl);
                 continue;
             }
             finally {

@@ -501,7 +501,7 @@ public final class ma {
             if (!minecraftClient.world.isChunkLoaded(blockPos)) continue;
             WorldChunk worldChunk = minecraftClient.world.getWorldChunk(blockPos);
             int n4 = worldChunk.getSectionIndex(blockPos.getY());
-            BlockState blockState2 = blockState = n4 < 0 || n4 >= worldChunk.getSectionArray().length ? Blocks.field_10124.getDefaultState() : worldChunk.getSection(n4).getBlockState(blockPos.getX() & 0xF, blockPos.getY() & 0xF, blockPos.getZ() & 0xF);
+            BlockState blockState2 = blockState = n4 < 0 || n4 >= worldChunk.getSectionArray().length ? Blocks.AIR.getDefaultState() : worldChunk.getSection(n4).getBlockState(blockPos.getX() & 0xF, blockPos.getY() & 0xF, blockPos.getZ() & 0xF);
             if (this.s(blockState.getBlock().asItem()) != s10.b) continue;
             HashMap<Integer, ItemStack> hashMap2 = new HashMap<Integer, ItemStack>();
             for (x x3 : s10.H) {
@@ -605,14 +605,14 @@ public final class ma {
             BlockItem blockItem = (BlockItem)item2;
             block2 = blockItem.getBlock();
         } else {
-            block2 = Blocks.field_10445;
+            block2 = Blocks.COBBLESTONE;
         }
         return block2;
     }
 
     public boolean V(BlockState blockState) {
         if (this.K() && blockState != null) {
-            return this.s(blockState.getBlock().asItem()) != null || blockState.isOf(Blocks.field_10260);
+            return this.s(blockState.getBlock().asItem()) != null || blockState.isOf(Blocks.SPAWNER);
         }
         return false;
     }
@@ -634,19 +634,19 @@ public final class ma {
             return blockState;
         }
         if (this.V.containsKey(l5)) {
-            return Blocks.field_10124.getDefaultState();
+            return Blocks.AIR.getDefaultState();
         }
         if (this.K.contains(l5)) {
             return blockState;
         }
-        if (this.g.contains(l5) && (blockState.isOf(Blocks.field_10260) || this.e.containsKey(blockState.getBlock().asItem()))) {
-            return Blocks.field_10124.getDefaultState();
+        if (this.g.contains(l5) && (blockState.isOf(Blocks.SPAWNER) || this.e.containsKey(blockState.getBlock().asItem()))) {
+            return Blocks.AIR.getDefaultState();
         }
         int n2 = this.l.getOrDefault(l5, 0);
         if (n2 <= 0) {
             return blockState;
         }
-        return blockState.isAir() || blockState.isOf(Blocks.field_10260) || this.e.containsKey(blockState.getBlock().asItem()) ? Blocks.field_10260.getDefaultState() : blockState;
+        return blockState.isAir() || blockState.isOf(Blocks.SPAWNER) || this.e.containsKey(blockState.getBlock().asItem()) ? Blocks.SPAWNER.getDefaultState() : blockState;
     }
 
     public boolean Y() {
@@ -909,7 +909,7 @@ public final class ma {
     }
 
     public BlockState O(long l5, BlockState blockState) {
-        return this.h.contains(l5) && blockState.isAir() && this.K() && this.Z == MinecraftClient.getInstance().world ? Blocks.field_10260.getDefaultState() : blockState;
+        return this.h.contains(l5) && blockState.isAir() && this.K() && this.Z == MinecraftClient.getInstance().world ? Blocks.SPAWNER.getDefaultState() : blockState;
     }
 
     public boolean h(BlockPos blockPos, ItemStack itemStack, int n2, boolean bl) {
@@ -952,11 +952,11 @@ public final class ma {
 
     public boolean L() {
         ClientPlayerEntity clientPlayerEntity = MinecraftClient.getInstance().player;
-        if (clientPlayerEntity == null || !clientPlayerEntity.getMainHandStack().isIn(ItemTags.field_42614)) {
+        if (clientPlayerEntity == null || !clientPlayerEntity.getMainHandStack().isIn(ItemTags.PICKAXES)) {
             return false;
         }
-        ItemEnchantmentsComponent itemEnchantmentsComponent = clientPlayerEntity.getMainHandStack().get(DataComponentTypes.field_49633);
-        RegistryEntry.Reference reference = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9099);
+        ItemEnchantmentsComponent itemEnchantmentsComponent = clientPlayerEntity.getMainHandStack().get(DataComponentTypes.ENCHANTMENTS);
+        RegistryEntry.Reference reference = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH);
         return itemEnchantmentsComponent != null && itemEnchantmentsComponent.getLevel(reference) > 0;
     }
 
@@ -985,7 +985,7 @@ public final class ma {
         }
         this.p.put(l10, n2);
         this.m.computeIfAbsent(l9, l5 -> n2);
-        double d2 = minecraftClient.player.getAbilities().creativeMode ? 1.0 : (double)Blocks.field_10260.getDefaultState().calcBlockBreakingDelta(minecraftClient.player, minecraftClient.world, blockPos);
+        double d2 = minecraftClient.player.getAbilities().creativeMode ? 1.0 : (double)Blocks.SPAWNER.getDefaultState().calcBlockBreakingDelta(minecraftClient.player, minecraftClient.world, blockPos);
         double d3 = Math.min(1.0, this.P.getOrDefault(l9, 0.0) + d2);
         this.P.put(l9, d3);
         this.u(minecraftClient, blockPos, direction, d3);
@@ -1066,7 +1066,7 @@ public final class ma {
                     return true;
                 }
                 this.p.put(l5, n2);
-                float f2 = minecraftClient.player.getAbilities().creativeMode ? 1.0f : Blocks.field_10260.getDefaultState().calcBlockBreakingDelta(minecraftClient.player, minecraftClient.world, blockPos);
+                float f2 = minecraftClient.player.getAbilities().creativeMode ? 1.0f : Blocks.SPAWNER.getDefaultState().calcBlockBreakingDelta(minecraftClient.player, minecraftClient.world, blockPos);
                 float f3 = Math.min(1.0f, this.a.getOrDefault(l5, Float.valueOf(0.0f)).floatValue() + f2);
                 this.a.put(l5, Float.valueOf(f3));
                 this.u(minecraftClient, blockPos, direction, f3);
@@ -1197,7 +1197,7 @@ public final class ma {
             return null;
         }
         BlockSoundGroup blockSoundGroup = blockState.getSoundGroup();
-        BlockSoundGroup blockSoundGroup2 = Blocks.field_10260.getDefaultState().getSoundGroup();
+        BlockSoundGroup blockSoundGroup2 = Blocks.SPAWNER.getDefaultState().getSoundGroup();
         if (ma.q(soundEvent, blockSoundGroup.getPlaceSound())) {
             return new n(blockSoundGroup2.getPlaceSound(), (blockSoundGroup2.getVolume() + 1.0f) / 2.0f, blockSoundGroup2.getPitch() * 0.8f);
         }
@@ -1218,8 +1218,8 @@ public final class ma {
         if (world == null || blockPos == null || !this.u(blockPos)) {
             return;
         }
-        BlockSoundGroup blockSoundGroup = Blocks.field_10260.getDefaultState().getSoundGroup();
-        world.playSoundClient((double)blockPos.getX() + 0.5, (double)blockPos.getY() + 0.5, (double)blockPos.getZ() + 0.5, blockSoundGroup.getPlaceSound(), SoundCategory.field_15245, (blockSoundGroup.getVolume() + 1.0f) / 2.0f, blockSoundGroup.getPitch() * 0.8f, false);
+        BlockSoundGroup blockSoundGroup = Blocks.SPAWNER.getDefaultState().getSoundGroup();
+        world.playSoundClient((double)blockPos.getX() + 0.5, (double)blockPos.getY() + 0.5, (double)blockPos.getZ() + 0.5, blockSoundGroup.getPlaceSound(), SoundCategory.BLOCKS, (blockSoundGroup.getVolume() + 1.0f) / 2.0f, blockSoundGroup.getPitch() * 0.8f, false);
     }
 
     private void S(BlockPos blockPos, boolean bl) {
@@ -1227,8 +1227,8 @@ public final class ma {
         if (minecraftClient == null || minecraftClient.world == null || blockPos == null || !this.u(blockPos)) {
             return;
         }
-        BlockSoundGroup blockSoundGroup = Blocks.field_10260.getDefaultState().getSoundGroup();
-        minecraftClient.world.playSoundClient((double)blockPos.getX() + 0.5, (double)blockPos.getY() + 0.5, (double)blockPos.getZ() + 0.5, bl ? blockSoundGroup.getBreakSound() : blockSoundGroup.getHitSound(), SoundCategory.field_15245, (blockSoundGroup.getVolume() + 1.0f) / (bl ? 2.0f : 8.0f), blockSoundGroup.getPitch() * (bl ? 0.8f : 0.5f), false);
+        BlockSoundGroup blockSoundGroup = Blocks.SPAWNER.getDefaultState().getSoundGroup();
+        minecraftClient.world.playSoundClient((double)blockPos.getX() + 0.5, (double)blockPos.getY() + 0.5, (double)blockPos.getZ() + 0.5, bl ? blockSoundGroup.getBreakSound() : blockSoundGroup.getHitSound(), SoundCategory.BLOCKS, (blockSoundGroup.getVolume() + 1.0f) / (bl ? 2.0f : 8.0f), blockSoundGroup.getPitch() * (bl ? 0.8f : 0.5f), false);
     }
 
     public BlockState I(BlockPos blockPos, BlockState blockState) {
@@ -1243,7 +1243,7 @@ public final class ma {
         long l9 = blockPos.asLong();
         MobSpawnerBlockEntity mobSpawnerBlockEntity = map.get(l9);
         if (mobSpawnerBlockEntity == null && MinecraftClient.getInstance().isOnThread()) {
-            mobSpawnerBlockEntity = new MobSpawnerBlockEntity(blockPos.toImmutable(), Blocks.field_10260.getDefaultState());
+            mobSpawnerBlockEntity = new MobSpawnerBlockEntity(blockPos.toImmutable(), Blocks.SPAWNER.getDefaultState());
             mobSpawnerBlockEntity.setEntityType(this.U((BlockPos)blockPos).entity, world.getRandom());
             mobSpawnerBlockEntity.setWorld(world);
             mobSpawnerBlockEntity.getLogic().getRenderedEntity(world, blockPos);
@@ -1505,10 +1505,10 @@ public final class ma {
             return itemStack;
         }
         ItemStack itemStack2 = new ItemStack(Items.SPAWNER, itemStack.getCount());
-        itemStack2.set(DataComponentTypes.field_49631, this.S(itemStack));
-        itemStack2.set(DataComponentTypes.field_49632, new LoreComponent(List.of(ma.d(this.s((Item)itemStack.getItem()).label, Formatting.field_1054))));
+        itemStack2.set(DataComponentTypes.CUSTOM_NAME, this.S(itemStack));
+        itemStack2.set(DataComponentTypes.LORE, new LoreComponent(List.of(ma.d(this.s((Item)itemStack.getItem()).label, Formatting.YELLOW))));
         if (this.y()) {
-            itemStack2.set(DataComponentTypes.field_49641, true);
+            itemStack2.set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         }
         return itemStack2;
     }
@@ -1522,7 +1522,7 @@ public final class ma {
     }
 
     public Text B(long l5) {
-        return ma.d("~", Formatting.field_1063).append(ma.s("$ ", 65280)).append(ma.d(this.P(l5), Formatting.field_1068));
+        return ma.d("~", Formatting.DARK_GRAY).append(ma.s("$ ", 65280)).append(ma.d(this.P(l5), Formatting.WHITE));
     }
 
     public Text H(ItemStack itemStack) {
@@ -1532,19 +1532,19 @@ public final class ma {
     public Text K(ItemStack itemStack) {
         long l5 = this.s(itemStack);
         long l9 = Math.max(1L, (l5 + 63L) / 64L);
-        return ma.d("Contains: " + l9 + " stack(s)", Formatting.field_1068);
+        return ma.d("Contains: " + l9 + " stack(s)", Formatting.WHITE);
     }
 
     public Text W() {
-        return ma.d("Left Shift", Formatting.field_1065).append(ma.d(": ", Formatting.field_1065)).append(ma.d("view contents", Formatting.field_1068));
+        return ma.d("Left Shift", Formatting.GOLD).append(ma.d(": ", Formatting.GOLD)).append(ma.d("view contents", Formatting.WHITE));
     }
 
     public Text a() {
-        return ma.d("Left Alt + Left Shift", Formatting.field_1065).append(ma.d(": ", Formatting.field_1065)).append(ma.d("view contents", Formatting.field_1068));
+        return ma.d("Left Alt + Left Shift", Formatting.GOLD).append(ma.d(": ", Formatting.GOLD)).append(ma.d("view contents", Formatting.WHITE));
     }
 
     public Text j() {
-        return ma.d("Left Control", Formatting.field_1065).append(ma.d(": ", Formatting.field_1065)).append(ma.d("lock tooltip", Formatting.field_1068));
+        return ma.d("Left Control", Formatting.GOLD).append(ma.d(": ", Formatting.GOLD)).append(ma.d("lock tooltip", Formatting.WHITE));
     }
 
     public List<Text> m(ItemStack itemStack, boolean bl) {
@@ -1582,12 +1582,12 @@ public final class ma {
     }
 
     public Text S(ItemStack itemStack) {
-        Text text = itemStack.get(DataComponentTypes.field_49631);
+        Text text = itemStack.get(DataComponentTypes.CUSTOM_NAME);
         if (text != null) {
-            return Text.literal(text.getString()).formatted(Formatting.field_1068, Formatting.field_1056);
+            return Text.literal(text.getString()).formatted(Formatting.WHITE, Formatting.ITALIC);
         }
         SpawnerKind spawnerKind = this.s(itemStack.getItem());
-        return ma.d("Spawner", Formatting.field_1076);
+        return ma.d("Spawner", Formatting.LIGHT_PURPLE);
     }
 
     public List<Text> P(int n2, boolean bl, boolean bl2) {
@@ -1597,16 +1597,16 @@ public final class ma {
     public List<Text> u(ItemStack itemStack, boolean bl, boolean bl2) {
         int n2 = itemStack.getCount();
         ArrayList<Text> arrayList = new ArrayList<Text>();
-        arrayList.add(ma.d(this.s((Item)itemStack.getItem()).label, Formatting.field_1054));
+        arrayList.add(ma.d(this.s((Item)itemStack.getItem()).label, Formatting.YELLOW));
         if (bl) {
-            arrayList.add(ma.d("~", Formatting.field_1063).append(ma.s("$ ", 65280)).append(ma.d(this.Y(n2), Formatting.field_1068)));
+            arrayList.add(ma.d("~", Formatting.DARK_GRAY).append(ma.s("$ ", 65280)).append(ma.d(this.Y(n2), Formatting.WHITE)));
         }
         arrayList.add(Text.empty());
-        arrayList.add(ma.d("Interact with Spawn Egg:", Formatting.field_1080));
-        arrayList.add(ma.d(" Sets Mob Type", Formatting.field_1078));
+        arrayList.add(ma.d("Interact with Spawn Egg:", Formatting.GRAY));
+        arrayList.add(ma.d(" Sets Mob Type", Formatting.BLUE));
         if (bl2) {
-            arrayList.add(ma.d("minecraft:spawner", Formatting.field_1063));
-            arrayList.add(ma.d("13 component(s)", Formatting.field_1063));
+            arrayList.add(ma.d("minecraft:spawner", Formatting.DARK_GRAY));
+            arrayList.add(ma.d("13 component(s)", Formatting.DARK_GRAY));
         }
         return arrayList;
     }
@@ -1649,10 +1649,10 @@ public final class ma {
             int n3 = 0;
             n3 = ma.v(simpleInventory, n3, spawnerKind.primary, h2.B);
             ma.v(simpleInventory, n3, spawnerKind.secondary, h2.h);
-            simpleInventory.setStack(48, ma.k(Items.field_8695.getDefaultStack(), ma.d("Sell All", Formatting.field_1068), List.of(ma.d("Click to sell all loot", Formatting.field_1080).formatted(Formatting.field_1056))));
+            simpleInventory.setStack(48, ma.k(Items.GOLD_INGOT.getDefaultStack(), ma.d("Sell All", Formatting.WHITE), List.of(ma.d("Click to sell all loot", Formatting.GRAY).formatted(Formatting.ITALIC))));
             simpleInventory.setStack(49, ma.k(spawnerKind.head(), ma.b(n2 + " " + spawnerKind.label.toLowerCase(Locale.ROOT) + " spawner" + (n2 == 1 ? "" : "s"), 64648), this.l(h2, spawnerKind)));
-            simpleInventory.setStack(50, ma.k(Items.DROPPER.getDefaultStack(), ma.d("Drop Loot", Formatting.field_1068), List.of(ma.d("Click to drop all loot on the page", Formatting.field_1080).formatted(Formatting.field_1056))));
-            GenericContainerScreenHandler genericContainerScreenHandler = new GenericContainerScreenHandler(ScreenHandlerType.field_17327, 0, minecraftClient.player.getInventory(), simpleInventory, 6);
+            simpleInventory.setStack(50, ma.k(Items.DROPPER.getDefaultStack(), ma.d("Drop Loot", Formatting.WHITE), List.of(ma.d("Click to drop all loot on the page", Formatting.GRAY).formatted(Formatting.ITALIC))));
+            GenericContainerScreenHandler genericContainerScreenHandler = new GenericContainerScreenHandler(ScreenHandlerType.GENERIC_9X6, 0, minecraftClient.player.getInventory(), simpleInventory, 6);
             minecraftClient.setScreen(new mc(genericContainerScreenHandler, minecraftClient.player.getInventory(), Text.literal(string), blockPos));
         }
     }
@@ -1674,7 +1674,7 @@ public final class ma {
         if (SpawnerKind.isLoot((Item)itemStack.getItem())) {
             return this.l(itemStack.getItem(), itemStack.getCount());
         }
-        ContainerComponent containerComponent = itemStack.get(DataComponentTypes.field_49622);
+        ContainerComponent containerComponent = itemStack.get(DataComponentTypes.CONTAINER);
         return containerComponent == null ? 0L : StreamSupport.stream(containerComponent.iterateNonEmptyCopy().spliterator(), false).mapToLong(this::L).sum() * (long)itemStack.getCount();
     }
 
@@ -1682,11 +1682,11 @@ public final class ma {
         double d2;
         double d3 = l5 >= 1000000000L ? 1.0E9 : (l5 >= 1000000L ? 1000000.0 : (d2 = l5 >= 1000L ? 1000.0 : 1.0));
         String string = d2 == 1.0E9 ? "B" : (d2 == 1000000.0 ? "M" : (d2 == 1000.0 ? "K" : ""));
-        return ma.d("~", Formatting.field_1063).append(ma.s("$ ", 65280)).append(ma.d(ma.q((double)l5 / d2, d2 == 1.0 ? 0 : 1) + string, Formatting.field_1068));
+        return ma.d("~", Formatting.DARK_GRAY).append(ma.s("$ ", 65280)).append(ma.d(ma.q((double)l5 / d2, d2 == 1.0 ? 0 : 1) + string, Formatting.WHITE));
     }
 
     public long s(int n2) {
-        return this.l(Items.field_8606, n2);
+        return this.l(Items.BONE, n2);
     }
 
     public long l(Item item2, int n2) {
@@ -1711,8 +1711,8 @@ public final class ma {
         for (Slot slot2 : screenHandler.slots) {
             LoreComponent loreComponent;
             ItemStack itemStack;
-            if (slot2.inventory == minecraftClient.player.getInventory() || !SpawnerKind.isLoot((Item)(itemStack = slot2.getStack()).getItem()) || (loreComponent = itemStack.get(DataComponentTypes.field_49632)) == null) continue;
-            for (Text text : loreComponent.comp_2400()) {
+            if (slot2.inventory == minecraftClient.player.getInventory() || !SpawnerKind.isLoot((Item)(itemStack = slot2.getStack()).getItem()) || (loreComponent = itemStack.get(DataComponentTypes.LORE)) == null) continue;
+            for (Text text : loreComponent.lines()) {
                 Matcher matcher;
                 String string = text.getString().toLowerCase(Locale.ROOT);
                 if (!string.contains("each") && !string.contains("per item") && !string.contains("unit price") || !(matcher = Pattern.compile("\\$\\s*([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([kmb]?)").matcher(string)).find()) continue;
@@ -1730,11 +1730,11 @@ public final class ma {
     }
 
     public int g() {
-        return this.n(Items.field_8606);
+        return this.n(Items.BONE);
     }
 
     private boolean l(ItemStack itemStack) {
-        if (itemStack.contains(DataComponentTypes.field_49631)) {
+        if (itemStack.contains(DataComponentTypes.CUSTOM_NAME)) {
             return false;
         }
         FakeSpawner fakeSpawner = FakeSpawner.getInstance();
@@ -1755,7 +1755,7 @@ public final class ma {
         int n3 = 0;
         for (int i2 = 0; i2 < 36; ++i2) {
             ItemStack itemStack = minecraftClient.player.getInventory().getStack(i2);
-            if (!itemStack.isOf(item2) || itemStack.contains(DataComponentTypes.field_49631) || VisibleBoneStacks.isVisible((ItemStack)itemStack) || itemStack.getCount() <= n3) continue;
+            if (!itemStack.isOf(item2) || itemStack.contains(DataComponentTypes.CUSTOM_NAME) || VisibleBoneStacks.isVisible((ItemStack)itemStack) || itemStack.getCount() <= n3) continue;
             n2 = i2;
             n3 = itemStack.getCount();
         }
@@ -1795,7 +1795,7 @@ public final class ma {
         }
         ClientWorld clientWorld = (ClientWorld)world;
         if (world.isOutOfHeightLimit(blockPos)) {
-            return Blocks.field_10124.getDefaultState();
+            return Blocks.AIR.getDefaultState();
         }
         WorldChunk worldChunk = clientWorld.getWorldChunk(blockPos);
         return worldChunk.getSection(worldChunk.getSectionIndex(blockPos.getY())).getBlockState(blockPos.getX() & 0xF, blockPos.getY() & 0xF, blockPos.getZ() & 0xF);
@@ -1985,7 +1985,7 @@ public final class ma {
     }
 
     public int C(int n2) {
-        return this.q(Items.field_8606, n2);
+        return this.q(Items.BONE, n2);
     }
 
     public int q(Item item2, int n2) {
@@ -2001,7 +2001,7 @@ public final class ma {
     }
 
     public int q(int n2) {
-        return this.g(Items.field_8606, n2);
+        return this.g(Items.BONE, n2);
     }
 
     public int g(Item item2, int n2) {
@@ -2084,10 +2084,10 @@ public final class ma {
         }
         ArrayList<Text> arrayList = new ArrayList<Text>();
         if (n3 > 0) {
-            arrayList.add(ma.s(n3 + " ", 64648).append(spawnerKind.secondary.getName(new ItemStack(spawnerKind.secondary)).copy().formatted(Formatting.field_1068)));
+            arrayList.add(ma.s(n3 + " ", 64648).append(spawnerKind.secondary.getName(new ItemStack(spawnerKind.secondary)).copy().formatted(Formatting.WHITE)));
         }
         if (n2 > 0) {
-            arrayList.add(ma.s(n2 + " ", 64648).append(spawnerKind.primary.getName(new ItemStack(spawnerKind.primary)).copy().formatted(Formatting.field_1068)));
+            arrayList.add(ma.s(n2 + " ", 64648).append(spawnerKind.primary.getName(new ItemStack(spawnerKind.primary)).copy().formatted(Formatting.WHITE)));
         }
         arrayList.add(ma.s("(0% filled)", 64648));
         return arrayList;
@@ -2292,7 +2292,7 @@ public final class ma {
             d3 += (double)direction.getOffsetY() * 0.42;
             d4 += (double)direction.getOffsetZ() * 0.42;
         }
-        BlockStateParticleEffect blockStateParticleEffect = new BlockStateParticleEffect(ParticleTypes.field_11217, Blocks.field_10260.getDefaultState());
+        BlockStateParticleEffect blockStateParticleEffect = new BlockStateParticleEffect(ParticleTypes.BLOCK, Blocks.SPAWNER.getDefaultState());
         for (int i2 = 0; i2 < 1; ++i2) {
             minecraftClient.particleManager.addParticle(blockStateParticleEffect, d2, d3, d4, (minecraftClient.world.getRandom().nextDouble() - 0.5) * 0.14, minecraftClient.world.getRandom().nextDouble() * 0.12 + 0.02, (minecraftClient.world.getRandom().nextDouble() - 0.5) * 0.14);
         }
@@ -2329,9 +2329,9 @@ public final class ma {
             double d2 = (double)blockPos.getX() + 0.5 + (world.getRandom().nextDouble() - 0.5) * 0.45;
             double d3 = (double)blockPos.getY() + 0.35 + world.getRandom().nextDouble() * 0.45;
             double d4 = (double)blockPos.getZ() + 0.5 + (world.getRandom().nextDouble() - 0.5) * 0.45;
-            minecraftClient.particleManager.addParticle(ParticleTypes.field_11240, d2, d3, d4, 0.0, 0.006, 0.0);
+            minecraftClient.particleManager.addParticle(ParticleTypes.FLAME, d2, d3, d4, 0.0, 0.006, 0.0);
             if (world.getRandom().nextInt(4) == 0) {
-                minecraftClient.particleManager.addParticle(ParticleTypes.field_11251, d2, d3 + 0.02, d4, 0.0, 0.004, 0.0);
+                minecraftClient.particleManager.addParticle(ParticleTypes.SMOKE, d2, d3 + 0.02, d4, 0.0, 0.004, 0.0);
             }
         }
     }
@@ -2363,10 +2363,10 @@ public final class ma {
     }
 
     private static ItemStack k(ItemStack itemStack, Text text, List<Text> list) {
-        itemStack.set(DataComponentTypes.field_49631, text);
-        itemStack.set(DataComponentTypes.field_50073, Rarity.field_8906);
+        itemStack.set(DataComponentTypes.CUSTOM_NAME, text);
+        itemStack.set(DataComponentTypes.RARITY, Rarity.COMMON);
         if (list != null && !list.isEmpty()) {
-            itemStack.set(DataComponentTypes.field_49632, new LoreComponent(list));
+            itemStack.set(DataComponentTypes.LORE, new LoreComponent(list));
         }
         return itemStack;
     }
@@ -2433,7 +2433,7 @@ public final class ma {
                     object = Formatting.byCode(string.charAt(i2 + 1));
                     if (object != null) {
                         ma.Y(mutableText, stringBuilder, style);
-                        style = object == Formatting.field_1070 ? Style.EMPTY.withItalic(false) : ("0123456789abcdef".indexOf(Character.toLowerCase(string.charAt(i2 + 1))) >= 0 ? Style.EMPTY.withFormatting((Formatting)object).withItalic(false) : style.withFormatting((Formatting)object).withItalic(false));
+                        style = object == Formatting.RESET ? Style.EMPTY.withItalic(false) : ("0123456789abcdef".indexOf(Character.toLowerCase(string.charAt(i2 + 1))) >= 0 ? Style.EMPTY.withFormatting((Formatting)object).withItalic(false) : style.withFormatting((Formatting)object).withItalic(false));
                         ++i2;
                         continue;
                     }
@@ -2497,7 +2497,7 @@ public final class ma {
             return 0L;
         }
         long l5 = 0L;
-        ContainerComponent containerComponent = itemStack.get(DataComponentTypes.field_49622);
+        ContainerComponent containerComponent = itemStack.get(DataComponentTypes.CONTAINER);
         if (containerComponent != null) {
             for (ItemStack itemStack2 : containerComponent.iterateNonEmpty()) {
                 if (itemStack2 == null || itemStack2.isEmpty() || !this.Y(itemStack2)) continue;

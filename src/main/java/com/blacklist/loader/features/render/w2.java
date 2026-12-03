@@ -56,7 +56,7 @@ implements StaffWatch {
             String string = object.getProfile().name();
             hashSet.add(string.toLowerCase(Locale.ROOT));
             if (!j.matcher(string).matches() || !w2.Y(object, set)) continue;
-            String string2 = object.getGameMode() == GameMode.field_9219 ? StaffList.Status.SPECTATOR : (minecraftClient.world.getPlayerByUuid(object.getProfile().id()) != null ? StaffList.Status.NEAR : StaffList.Status.ONLINE);
+            String string2 = object.getGameMode() == GameMode.SPECTATOR ? StaffList.Status.SPECTATOR : (minecraftClient.world.getPlayerByUuid(object.getProfile().id()) != null ? StaffList.Status.NEAR : StaffList.Status.ONLINE);
             arrayList.add(new StaffList.Staff(string, object, (StaffList.Status)string2));
         }
         if (!set.isEmpty()) {

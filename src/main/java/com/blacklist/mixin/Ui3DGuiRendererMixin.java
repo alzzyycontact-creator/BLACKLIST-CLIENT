@@ -5,7 +5,7 @@
  *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
  *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
  *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.util.Window
  *  net.minecraft.client.gui.render.GuiRenderer
  *  net.minecraft.client.gui.render.state.SimpleGuiElementRenderState
@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value={GuiRenderer.class})
 public abstract class Ui3DGuiRendererMixin {
-    @WrapOperation(method={"prepareSimpleElement"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/gui/render/state/SimpleGuiElementRenderState;comp_4055()Lcom/mojang/blaze3d/pipeline/RenderPipeline;")})
+    @WrapOperation(method={"prepareSimpleElement"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/gui/render/state/SimpleGuiElementRenderState;pipeline()Lcom/mojang/blaze3d/pipeline/RenderPipeline;")})
     private RenderPipeline x(SimpleGuiElementRenderState simpleGuiElementRenderState, Operation<RenderPipeline> operation) {
         RenderPipeline renderPipeline = (RenderPipeline)operation.call(new Object[]{simpleGuiElementRenderState});
         if (GuiWarp.drawing() == null) {
@@ -54,9 +54,9 @@ public abstract class Ui3DGuiRendererMixin {
             operation.call(new Object[]{simpleGuiElementRenderState, vertexConsumer});
             return;
         }
-        RenderPipeline renderPipeline = simpleGuiElementRenderState.comp_4055();
+        RenderPipeline renderPipeline = simpleGuiElementRenderState.pipeline();
         GuiWarp.Shape shape = !RoundedUi.shape(renderPipeline) ? GuiWarp.Shape.PLAIN : (RoundedUi.sized(renderPipeline) != null ? GuiWarp.Shape.SIZED : GuiWarp.Shape.CORNERS);
-        GuiWarp.Vertices vertices = GuiWarp.vertices(vertexConsumer, projection, renderPipeline.getVertexFormatMode() == VertexFormat.class_5596.field_27382, simpleGuiElementRenderState.comp_4069(), shape);
+        GuiWarp.Vertices vertices = GuiWarp.vertices(vertexConsumer, projection, renderPipeline.getVertexFormatMode() == VertexFormat.DrawMode.QUADS, simpleGuiElementRenderState.scissorArea(), shape);
         try {
             operation.call(new Object[]{simpleGuiElementRenderState, vertices});
         }
@@ -65,7 +65,7 @@ public abstract class Ui3DGuiRendererMixin {
         }
     }
 
-    @WrapOperation(method={"prepareSimpleElement"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/gui/render/state/SimpleGuiElementRenderState;comp_4069()Lnet/minecraft/client/gui/ScreenRect;")})
+    @WrapOperation(method={"prepareSimpleElement"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/gui/render/state/SimpleGuiElementRenderState;scissorArea()Lnet/minecraft/client/gui/ScreenRect;")})
     private ScreenRect S(SimpleGuiElementRenderState simpleGuiElementRenderState, Operation<ScreenRect> operation) {
         GuiWarp.Projection projection = GuiWarp.drawing();
         ScreenRect screenRect = (ScreenRect)operation.call(new Object[]{simpleGuiElementRenderState});

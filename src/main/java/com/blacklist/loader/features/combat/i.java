@@ -12,11 +12,11 @@ public final class i {
     }
 
     public static PlayerInput release(PlayerInput playerInput) {
-        return new PlayerInput(false, playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163(), playerInput.sneak(), false);
+        return new PlayerInput(false, playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), playerInput.sneak(), false);
     }
 
     public static Vec2f vector(PlayerInput playerInput) {
-        return new Vec2f((playerInput.comp_3161() ? 1 : 0) - (playerInput.comp_3162() ? 1 : 0), (playerInput.comp_3159() ? 1 : 0) - (playerInput.comp_3160() ? 1 : 0)).normalize();
+        return new Vec2f((playerInput.left() ? 1 : 0) - (playerInput.right() ? 1 : 0), (playerInput.forward() ? 1 : 0) - (playerInput.backward() ? 1 : 0)).normalize();
     }
 
     private i() {

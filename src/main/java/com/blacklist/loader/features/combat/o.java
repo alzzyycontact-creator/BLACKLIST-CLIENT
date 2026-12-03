@@ -278,7 +278,7 @@ implements PacketBacktrack {
 
     private static boolean v(Packet<?> packet2) {
         PlaySoundS2CPacket playSoundS2CPacket;
-        return packet2 instanceof ChatMessageS2CPacket || packet2 instanceof GameMessageS2CPacket || packet2 instanceof ProfilelessChatMessageS2CPacket || packet2 instanceof OverlayMessageS2CPacket || packet2 instanceof PlaySoundS2CPacket && (playSoundS2CPacket = (PlaySoundS2CPacket)packet2).getSound().comp_349() == SoundEvents.field_15115;
+        return packet2 instanceof ChatMessageS2CPacket || packet2 instanceof GameMessageS2CPacket || packet2 instanceof ProfilelessChatMessageS2CPacket || packet2 instanceof OverlayMessageS2CPacket || packet2 instanceof PlaySoundS2CPacket && (playSoundS2CPacket = (PlaySoundS2CPacket)packet2).getSound().value() == SoundEvents.ENTITY_PLAYER_HURT;
     }
 
     /*
@@ -311,8 +311,8 @@ implements PacketBacktrack {
         if (packet2 instanceof EntityS2CPacket && (entityS2CPacket = (EntityS2CPacket)packet2).isPositionChanged() && entityS2CPacket.getEntity(clientWorld) == entity) {
             vec3d = com.blacklist.loader.features.combat.o.L(trackedPosition, entityS2CPacket);
         } else if (packet2 instanceof EntityPositionS2CPacket && (entityPositionS2CPacket = (EntityPositionS2CPacket)packet2).entityId() == entity.getId()) {
-            vec3d = entityPositionS2CPacket.comp_3239().isEmpty() ? entityPositionS2CPacket.comp_3238().comp_3148() : EntityPosition.apply(new EntityPosition(trackedPosition.getPos(), entity.getVelocity(), entity.getYaw(), entity.getPitch()), entityPositionS2CPacket.comp_3238(), entityPositionS2CPacket.comp_3239()).comp_3148();
-        } else if (packet2 instanceof EntityPositionSyncS2CPacket && (entityPositionSyncS2CPacket = (EntityPositionSyncS2CPacket)packet2).comp_3223() == entity.getId()) {
+            vec3d = entityPositionS2CPacket.relatives().isEmpty() ? entityPositionS2CPacket.change().position() : EntityPosition.apply(new EntityPosition(trackedPosition.getPos(), entity.getVelocity(), entity.getYaw(), entity.getPitch()), entityPositionS2CPacket.change(), entityPositionS2CPacket.relatives()).position();
+        } else if (packet2 instanceof EntityPositionSyncS2CPacket && (entityPositionSyncS2CPacket = (EntityPositionSyncS2CPacket)packet2).id() == entity.getId()) {
             vec3d = com.blacklist.loader.features.combat.o.G(entityPositionSyncS2CPacket);
         }
         if (vec3d != null) {
@@ -521,8 +521,8 @@ implements PacketBacktrack {
         if (packet2 instanceof EntityS2CPacket && ((EntityS2CPacket)(object2 = (EntityS2CPacket)packet2)).isPositionChanged() && ((EntityS2CPacket)object2).getEntity(minecraftClient.world) == this.Z && this.n != null) {
             vec3d = com.blacklist.loader.features.combat.o.L(this.n, (EntityS2CPacket)object2);
         } else if (packet2 instanceof EntityPositionS2CPacket && ((EntityPositionS2CPacket)(object = (EntityPositionS2CPacket)packet2)).entityId() == this.Z.getId()) {
-            vec3d = ((EntityPositionS2CPacket)object).comp_3238().comp_3148();
-        } else if (packet2 instanceof EntityPositionSyncS2CPacket && (entityPositionSyncS2CPacket = (EntityPositionSyncS2CPacket)packet2).comp_3223() == this.Z.getId()) {
+            vec3d = ((EntityPositionS2CPacket)object).change().position();
+        } else if (packet2 instanceof EntityPositionSyncS2CPacket && (entityPositionSyncS2CPacket = (EntityPositionSyncS2CPacket)packet2).id() == this.Z.getId()) {
             vec3d = com.blacklist.loader.features.combat.o.G(entityPositionSyncS2CPacket);
         }
         if (vec3d == null) {
@@ -691,7 +691,7 @@ implements PacketBacktrack {
     }
 
     private static Vec3d G(EntityPositionSyncS2CPacket entityPositionSyncS2CPacket) {
-        return entityPositionSyncS2CPacket.comp_3224().comp_3148();
+        return entityPositionSyncS2CPacket.values().position();
     }
 }
 

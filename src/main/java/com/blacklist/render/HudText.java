@@ -406,7 +406,7 @@ public final class HudText {
             this.bounds = screenRect2;
         }
 
-        public RenderPipeline comp_4055() {
+        public RenderPipeline pipeline() {
             return Pipeline.SDF;
         }
 
@@ -459,15 +459,15 @@ public final class HudText {
             return this.color;
         }
 
-        public TextureSetup comp_4056() {
+        public TextureSetup textureSetup() {
             return this.textureSetup;
         }
 
-        public ScreenRect comp_4069() {
+        public ScreenRect scissorArea() {
             return this.scissorArea;
         }
 
-        public ScreenRect comp_4274() {
+        public ScreenRect bounds() {
             return this.bounds;
         }
     }

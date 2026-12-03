@@ -433,7 +433,7 @@ public final class mp {
             Generic3x3ContainerScreenHandler var5_6 = (Generic3x3ContainerScreenHandler)var7_5;
             if (var5_6.syncId == this.x && this.b.get(this.U) == var1_1) {
                 var4_4 = this.U;
-            } else if ((var7_5 = var2_2.crosshairTarget) instanceof BlockHitResult && (var6_7 = (BlockHitResult)var7_5).getType() == HitResult.Type.field_1332) {
+            } else if ((var7_5 = var2_2.crosshairTarget) instanceof BlockHitResult && (var6_7 = (BlockHitResult)var7_5).getType() == HitResult.Type.BLOCK) {
                 var4_4 = this.m(var2_2, var6_7.getBlockPos());
             }
         }
@@ -639,7 +639,7 @@ public final class mp {
             return;
         }
         Object object = minecraftClient.crosshairTarget;
-        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.field_1332) {
+        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.BLOCK) {
             this.W = false;
             return;
         }
@@ -776,9 +776,9 @@ public final class mp {
     private int t(Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler, mt mt2, int n2) {
         int n3 = 0;
         for (Slot slot2 : generic3x3ContainerScreenHandler.slots) {
-            if (!mp.m(slot2) || !slot2.hasStack() || !slot2.getStack().isOf(Items.field_8204)) continue;
+            if (!mp.m(slot2) || !slot2.hasStack() || !slot2.getStack().isOf(Items.FILLED_MAP)) continue;
             ItemStack itemStack = slot2.getStack();
-            MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+            MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
             int n4 = mp.N(itemStack.getName().getString(), n2);
             if (n4 < 1 && slot2.getIndex() >= 0 && slot2.getIndex() < n2) {
                 n4 = slot2.getIndex() + 1;
@@ -787,7 +787,7 @@ public final class mp {
             mt2.X(n4, mapIdComponent);
             if (mt2 instanceof mz) {
                 String string = itemStack.getName().getString().replaceAll("[\\p{Cntrl}]", " ");
-                CardEventLog.debug((String)("HigherLower Template import slot=" + slot2.getIndex() + " mapId=" + mapIdComponent.comp_2315() + " displayedName=" + string.substring(0, Math.min(string.length(), 120)) + " chosenValue=" + n4));
+                CardEventLog.debug((String)("HigherLower Template import slot=" + slot2.getIndex() + " mapId=" + mapIdComponent.id() + " displayedName=" + string.substring(0, Math.min(string.length(), 120)) + " chosenValue=" + n4));
             }
             ++n3;
         }
@@ -806,8 +806,8 @@ public final class mp {
                 slot2 = slot3;
                 break;
             }
-            if (slot2 == null || !slot2.hasStack() || !slot2.getStack().isOf(Items.field_8204)) continue;
-            MapIdComponent mapIdComponent = slot2.getStack().getComponents().get(DataComponentTypes.field_49646);
+            if (slot2 == null || !slot2.hasStack() || !slot2.getStack().isOf(Items.FILLED_MAP)) continue;
+            MapIdComponent mapIdComponent = slot2.getStack().getComponents().get(DataComponentTypes.MAP_ID);
             int n3 = i2 + 1;
             if (mapIdComponent == null) continue;
             md2.X(n3, mapIdComponent);
@@ -824,7 +824,7 @@ public final class mp {
         for (Slot slot2 : generic3x3ContainerScreenHandler.slots) {
             MapIdComponent mapIdComponent;
             int n3;
-            if (!mp.m(slot2) || !slot2.hasStack() || !slot2.getStack().isOf(Items.field_8204) || (n3 = slot2.getIndex()) < 0 || n3 >= nArray.length || (mapIdComponent = slot2.getStack().getComponents().get(DataComponentTypes.field_49646)) == null) continue;
+            if (!mp.m(slot2) || !slot2.hasStack() || !slot2.getStack().isOf(Items.FILLED_MAP) || (n3 = slot2.getIndex()) < 0 || n3 >= nArray.length || (mapIdComponent = slot2.getStack().getComponents().get(DataComponentTypes.MAP_ID)) == null) continue;
             mt2.X(nArray[n3], mapIdComponent);
             ++n2;
         }

@@ -66,8 +66,8 @@ public final class CameraMovement {
             g = 0.0;
             return playerInput;
         }
-        float f3 = playerInput.comp_3159() == playerInput.comp_3160() ? 0.0f : (f2 = playerInput.comp_3159() ? 1.0f : -1.0f);
-        float f4 = playerInput.comp_3161() == playerInput.comp_3162() ? 0.0f : (f = playerInput.comp_3161() ? 1.0f : -1.0f);
+        float f3 = playerInput.forward() == playerInput.backward() ? 0.0f : (f2 = playerInput.forward() ? 1.0f : -1.0f);
+        float f4 = playerInput.left() == playerInput.right() ? 0.0f : (f = playerInput.left() ? 1.0f : -1.0f);
         if (f2 == 0.0f && f == 0.0f) {
             g = 0.0;
             return playerInput;
@@ -87,7 +87,7 @@ public final class CameraMovement {
             fArray = Aura.correctedKeys(d, clientPlayerEntity.getYaw());
         }
         clientPlayerEntity.input.movementVector = new Vec2f(fArray[1], fArray[0]).normalize();
-        return new PlayerInput(fArray[0] > 0.0f, fArray[0] < 0.0f, fArray[1] > 0.0f, fArray[1] < 0.0f, playerInput.comp_3163(), playerInput.sneak(), playerInput.comp_3165());
+        return new PlayerInput(fArray[0] > 0.0f, fArray[0] < 0.0f, fArray[1] > 0.0f, fArray[1] < 0.0f, playerInput.jump(), playerInput.sneak(), playerInput.sprint());
     }
 
     private static boolean f() {

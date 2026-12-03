@@ -96,7 +96,7 @@ public final class ElytraControl {
         if (rocket == null) {
             return false;
         }
-        if (rocket.hand() == Hand.field_5810 || rocket.slot() == clientPlayerEntity.getInventory().getSelectedSlot()) {
+        if (rocket.hand() == Hand.OFF_HAND || rocket.slot() == clientPlayerEntity.getInventory().getSelectedSlot()) {
             return true;
         }
         if (!CombatHotbarReturn.available(this.p)) {
@@ -165,11 +165,11 @@ public final class ElytraControl {
     }
 
     public static int elytraScore(ItemStack itemStack) {
-        return itemStack.isOf(Items.field_8833) && !itemStack.willBreakNextUse() ? itemStack.getMaxDamage() - itemStack.getDamage() : 0;
+        return itemStack.isOf(Items.ELYTRA) && !itemStack.willBreakNextUse() ? itemStack.getMaxDamage() - itemStack.getDamage() : 0;
     }
 
     public static boolean wearingElytra(ClientPlayerEntity clientPlayerEntity) {
-        return clientPlayerEntity.getEquippedStack(EquipmentSlot.field_6174).isOf(Items.field_8833);
+        return clientPlayerEntity.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA);
     }
 
     public static int bestSlot(ClientPlayerEntity clientPlayerEntity, ToIntFunction<ItemStack> toIntFunction, boolean bl) {
@@ -201,9 +201,9 @@ public final class ElytraControl {
             return false;
         }
         try {
-            boolean bl = minecraftClient.interactionManager.interactItem((PlayerEntity)clientPlayerEntity, Hand.field_5808).isAccepted();
+            boolean bl = minecraftClient.interactionManager.interactItem((PlayerEntity)clientPlayerEntity, Hand.MAIN_HAND).isAccepted();
             if (bl) {
-                Swings.use((LivingEntity)clientPlayerEntity, Hand.field_5808);
+                Swings.use((LivingEntity)clientPlayerEntity, Hand.MAIN_HAND);
             }
             boolean bl2 = bl;
             return bl2;
@@ -222,29 +222,29 @@ public final class ElytraControl {
     }
 
     public static boolean plainRocket(ItemStack itemStack) {
-        if (itemStack == null || !itemStack.isOf(Items.field_8639)) {
+        if (itemStack == null || !itemStack.isOf(Items.FIREWORK_ROCKET)) {
             return false;
         }
-        FireworksComponent fireworksComponent = (FireworksComponent)itemStack.get(DataComponentTypes.field_49616);
-        return fireworksComponent == null || fireworksComponent.comp_2392().isEmpty();
+        FireworksComponent fireworksComponent = (FireworksComponent)itemStack.get(DataComponentTypes.FIREWORKS);
+        return fireworksComponent == null || fireworksComponent.explosions().isEmpty();
     }
 
     public static int duration(ItemStack itemStack) {
-        FireworksComponent fireworksComponent = itemStack == null ? null : (FireworksComponent)itemStack.get(DataComponentTypes.field_49616);
-        return fireworksComponent == null ? 0 : fireworksComponent.comp_2391();
+        FireworksComponent fireworksComponent = itemStack == null ? null : (FireworksComponent)itemStack.get(DataComponentTypes.FIREWORKS);
+        return fireworksComponent == null ? 0 : fireworksComponent.flightDuration();
     }
 
     public static Choice choose(ItemStack itemStack, List<ItemStack> list, int n, int n2) {
         boolean bl;
-        boolean bl2 = bl = itemStack != null && itemStack.isOf(Items.field_8639) && !ElytraControl.plainRocket(itemStack);
+        boolean bl2 = bl = itemStack != null && itemStack.isOf(Items.FIREWORK_ROCKET) && !ElytraControl.plainRocket(itemStack);
         if (ElytraControl.plainRocket(itemStack)) {
-            return new Choice(new Rocket(Hand.field_5810, -1, ElytraControl.duration(itemStack)), false);
+            return new Choice(new Rocket(Hand.OFF_HAND, -1, ElytraControl.duration(itemStack)), false);
         }
         int n3 = -1;
         int n4 = Integer.MIN_VALUE;
         for (int i = 0; i < list.size() && i < 9; ++i) {
             ItemStack itemStack2 = list.get(i);
-            if (itemStack2 != null && itemStack2.isOf(Items.field_8639) && !ElytraControl.plainRocket(itemStack2)) {
+            if (itemStack2 != null && itemStack2.isOf(Items.FIREWORK_ROCKET) && !ElytraControl.plainRocket(itemStack2)) {
                 bl = true;
             }
             if (!ElytraControl.plainRocket(itemStack2)) continue;
@@ -257,7 +257,7 @@ public final class ElytraControl {
         if (n3 < 0) {
             return new Choice(null, bl);
         }
-        return new Choice(new Rocket(Hand.field_5808, n3, ElytraControl.duration(list.get(n3))), false);
+        return new Choice(new Rocket(Hand.MAIN_HAND, n3, ElytraControl.duration(list.get(n3))), false);
     }
 
     public static Choice choose(ClientPlayerEntity clientPlayerEntity, int n) {
@@ -285,8 +285,8 @@ public final class ElytraControl {
         }
         Vec3d vec3d = clientPlayerEntity.getEyePos();
         Vec3d vec3d2 = vec3d.add(clientPlayerEntity.getRotationVector().multiply(d));
-        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity));
-        return blockHitResult.getType() == HitResult.Type.field_1332;
+        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, (Entity)clientPlayerEntity));
+        return blockHitResult.getType() == HitResult.Type.BLOCK;
     }
 
     public static boolean boosting(ClientPlayerEntity clientPlayerEntity) {
@@ -322,7 +322,7 @@ public final class ElytraControl {
         }
         PlayerInventory playerInventory = clientPlayerEntity.getInventory();
         int n2 = playerInventory.getSelectedSlot();
-        boolean bl2 = bl = rocket.hand() == Hand.field_5808 && rocket.slot() != n2;
+        boolean bl2 = bl = rocket.hand() == Hand.MAIN_HAND && rocket.slot() != n2;
         if (bl && !CombatHotbarReturn.available(this.p)) {
             return this.r(Refusal.HOTBAR_BUSY);
         }
@@ -406,7 +406,7 @@ public final class ElytraControl {
         if (clientPlayerEntity == null || !clientPlayerEntity.checkGliding()) {
             return false;
         }
-        ClientCommandC2SPacket clientCommandC2SPacket = new ClientCommandC2SPacket((Entity)clientPlayerEntity, ClientCommandC2SPacket.Mode.field_12982);
+        ClientCommandC2SPacket clientCommandC2SPacket = new ClientCommandC2SPacket((Entity)clientPlayerEntity, ClientCommandC2SPacket.Mode.START_FALL_FLYING);
         if (!CombatServices.holdGlideStart(clientCommandC2SPacket)) {
             clientPlayerEntity.networkHandler.sendPacket((Packet)clientCommandC2SPacket);
         }
@@ -425,7 +425,7 @@ public final class ElytraControl {
     }
 
     static {
-        e = new Item[]{Items.field_22028, Items.field_8058, Items.field_8523, Items.field_61344, Items.field_8678, Items.field_8873, Items.field_8577};
+        e = new Item[]{Items.NETHERITE_CHESTPLATE, Items.DIAMOND_CHESTPLATE, Items.IRON_CHESTPLATE, Items.COPPER_CHESTPLATE, Items.GOLDEN_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_CHESTPLATE};
     }
 
     public static enum Refusal {

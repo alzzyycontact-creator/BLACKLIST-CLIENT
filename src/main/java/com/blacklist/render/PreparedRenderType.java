@@ -61,7 +61,7 @@ public record PreparedRenderType(RenderPipeline pipeline, OutputTarget outputTar
         }
         try {
             GpuBufferSlice gpuBufferSlice = RenderSystem.getDynamicUniforms().write((Matrix4fc)RenderSystem.getModelViewMatrix(), (Vector4fc)new Vector4f(1.0f), (Vector3fc)new Vector3f(), (Matrix4fc)renderSetup.textureTransform.getTransformSupplier());
-            List<Texture> list = renderSetup.resolveTextures().entrySet().stream().map(entry -> new Texture((String)entry.getKey(), ((RenderSetup.Texture)entry.getValue()).comp_5226(), ((RenderSetup.Texture)entry.getValue()).comp_5227())).toList();
+            List<Texture> list = renderSetup.resolveTextures().entrySet().stream().map(entry -> new Texture((String)entry.getKey(), ((RenderSetup.Texture)entry.getValue()).textureView(), ((RenderSetup.Texture)entry.getValue()).sampler())).toList();
             ScissorState scissorState2 = RenderSystem.getScissorStateForRenderTypeDraws();
             ScissorState scissorState3 = new ScissorState();
             if (scissorState2.isEnabled()) {

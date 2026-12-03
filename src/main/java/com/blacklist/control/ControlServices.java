@@ -81,7 +81,7 @@ public final class ControlServices {
 
     public static Vec3d detachedBodyDirection() {
         PlayerInput playerInput = Freecam.previewBodyInput();
-        return MovementControl.direction(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162());
+        return MovementControl.direction(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right());
     }
 
     public static boolean interceptsManualUse() {

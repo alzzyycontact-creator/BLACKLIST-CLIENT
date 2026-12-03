@@ -715,7 +715,7 @@ public final class UiFont {
             this.bounds = screenRect2;
         }
 
-        public RenderPipeline comp_4055() {
+        public RenderPipeline pipeline() {
             return RenderPipelines.GUI_TEXTURED;
         }
 
@@ -731,7 +731,7 @@ public final class UiFont {
 
 
 
-        public TextureSetup comp_4056() {
+        public TextureSetup textureSetup() {
             return this.textureSetup;
         }
 
@@ -743,11 +743,11 @@ public final class UiFont {
             return this.color;
         }
 
-        public ScreenRect comp_4069() {
+        public ScreenRect scissorArea() {
             return this.scissorArea;
         }
 
-        public ScreenRect comp_4274() {
+        public ScreenRect bounds() {
             return this.bounds;
         }
     }

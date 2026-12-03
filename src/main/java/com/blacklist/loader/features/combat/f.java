@@ -189,7 +189,7 @@ public final class f {
         Aura.traceMovement((ClientPlayerEntity)clientPlayerEntity, (String)"attack-before");
         minecraftClient.interactionManager.attackEntity(clientPlayerEntity, livingEntity);
         Aura.traceMovement((ClientPlayerEntity)clientPlayerEntity, (String)"attack-after");
-        Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+        Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
         this.gB = false;
         ++this.H;
     }
@@ -250,7 +250,7 @@ public final class f {
         if (clientPlayerEntity == null) {
             return Float.POSITIVE_INFINITY;
         }
-        double d2 = clientPlayerEntity.getAttributeValue(EntityAttributes.field_23723);
+        double d2 = clientPlayerEntity.getAttributeValue(EntityAttributes.ATTACK_SPEED);
         if (d2 <= 0.0) {
             return Float.POSITIVE_INFINITY;
         }
@@ -281,7 +281,7 @@ public final class f {
     }
 
     private void Y(ClientPlayerEntity clientPlayerEntity, g g10, r r10) {
-        if (r10 == com.blacklist.loader.features.combat.f.r.P || g10 == com.blacklist.loader.features.combat.f.g.c || clientPlayerEntity.getMainHandStack().isOf(Items.field_49814)) {
+        if (r10 == com.blacklist.loader.features.combat.f.r.P || g10 == com.blacklist.loader.features.combat.f.g.c || clientPlayerEntity.getMainHandStack().isOf(Items.MACE)) {
             this.i(clientPlayerEntity);
             return;
         }
@@ -329,7 +329,7 @@ public final class f {
     }
 
     private static boolean B(ClientPlayerEntity clientPlayerEntity, g g10) {
-        if (clientPlayerEntity.getMainHandStack().isOf(Items.field_49814) || g10 == com.blacklist.loader.features.combat.f.g.c || !AuraRaycast.canCrit((ClientPlayerEntity)clientPlayerEntity)) {
+        if (clientPlayerEntity.getMainHandStack().isOf(Items.MACE) || g10 == com.blacklist.loader.features.combat.f.g.c || !AuraRaycast.canCrit((ClientPlayerEntity)clientPlayerEntity)) {
             return true;
         }
         boolean bl = AuraRaycast.critReady((ClientPlayerEntity)clientPlayerEntity);
@@ -347,7 +347,7 @@ public final class f {
     }
 
     private boolean V(ClientPlayerEntity clientPlayerEntity, g g10, boolean bl, boolean bl2) {
-        if (g10 == com.blacklist.loader.features.combat.f.g.c || clientPlayerEntity.getMainHandStack().isOf(Items.field_49814)) {
+        if (g10 == com.blacklist.loader.features.combat.f.g.c || clientPlayerEntity.getMainHandStack().isOf(Items.MACE)) {
             return false;
         }
         if (f.q(clientPlayerEntity)) {
@@ -387,7 +387,7 @@ public final class f {
     }
 
     private static boolean q(ClientPlayerEntity clientPlayerEntity) {
-        return clientPlayerEntity.isClimbing() || clientPlayerEntity.isTouchingWater() || clientPlayerEntity.isInLava() || clientPlayerEntity.hasVehicle() || clientPlayerEntity.getAbilities().flying || clientPlayerEntity.isGliding() || clientPlayerEntity.hasStatusEffect(StatusEffects.field_5919) || clientPlayerEntity.hasStatusEffect(StatusEffects.field_5902) || clientPlayerEntity.hasStatusEffect(StatusEffects.field_5906);
+        return clientPlayerEntity.isClimbing() || clientPlayerEntity.isTouchingWater() || clientPlayerEntity.isInLava() || clientPlayerEntity.hasVehicle() || clientPlayerEntity.getAbilities().flying || clientPlayerEntity.isGliding() || clientPlayerEntity.hasStatusEffect(StatusEffects.BLINDNESS) || clientPlayerEntity.hasStatusEffect(StatusEffects.LEVITATION) || clientPlayerEntity.hasStatusEffect(StatusEffects.SLOW_FALLING);
     }
 
     private static boolean R(ClientPlayerEntity clientPlayerEntity) {

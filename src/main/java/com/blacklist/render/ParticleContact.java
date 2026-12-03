@@ -31,8 +31,8 @@ public final class ParticleContact {
         if (clientWorld == null || vec3d.squaredDistanceTo(vec3d2) > 64.0 || !clientWorld.isChunkLoaded(BlockPos.ofFloored((Position)vec3d)) || !clientWorld.isChunkLoaded(BlockPos.ofFloored((Position)vec3d2))) {
             return null;
         }
-        BlockHitResult blockHitResult = clientWorld.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, ShapeContext.absent()));
-        if (blockHitResult.getType() != HitResult.Type.field_1332 || blockHitResult.isInsideBlock()) {
+        BlockHitResult blockHitResult = clientWorld.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, ShapeContext.absent()));
+        if (blockHitResult.getType() != HitResult.Type.BLOCK || blockHitResult.isInsideBlock()) {
             return null;
         }
         Direction direction = blockHitResult.getSide();

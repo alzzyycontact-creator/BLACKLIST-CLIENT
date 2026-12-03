@@ -19,13 +19,13 @@ import net.minecraft.block.BlockState;
 import net.minecraft.state.property.Properties;
 
 public final class wt {
-    private static final Set<Block> v = Set.of(Blocks.field_10327, Blocks.field_23152, Blocks.field_10485, Blocks.field_46797, Blocks.field_10282, Blocks.field_10502);
-    private static final Set<Block> L = Set.of(Blocks.field_10034, Blocks.field_10380, Blocks.field_16328, Blocks.field_10312, Blocks.field_10200, Blocks.field_10228);
-    private static final Set<Block> z = Set.of(Blocks.field_9980, Blocks.field_10181, Blocks.field_16333, Blocks.field_16334, Blocks.field_10535, Blocks.field_10105, Blocks.field_10414, Blocks.field_10333, Blocks.field_16329, Blocks.field_10083, Blocks.field_16335, Blocks.field_16337, Blocks.field_16336, Blocks.field_16331, Blocks.field_17563);
-    private static final Set<Block> G = Set.of(Blocks.field_10033, Blocks.field_10285, Blocks.field_27115, Blocks.field_10085, Blocks.field_10205, Blocks.field_10201, Blocks.field_10234, Blocks.field_22108, Blocks.field_10002, Blocks.field_28892, Blocks.field_28900, Blocks.field_28896);
+    private static final Set<Block> v = Set.of(Blocks.BEACON, Blocks.RESPAWN_ANCHOR, Blocks.ENCHANTING_TABLE, Blocks.CRAFTER, Blocks.OBSERVER, Blocks.CONDUIT);
+    private static final Set<Block> L = Set.of(Blocks.CHEST, Blocks.TRAPPED_CHEST, Blocks.BARREL, Blocks.HOPPER, Blocks.DISPENSER, Blocks.DROPPER);
+    private static final Set<Block> z = Set.of(Blocks.CRAFTING_TABLE, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.ANVIL, Blocks.CHIPPED_ANVIL, Blocks.DAMAGED_ANVIL, Blocks.BREWING_STAND, Blocks.SMITHING_TABLE, Blocks.LOOM, Blocks.STONECUTTER, Blocks.GRINDSTONE, Blocks.CARTOGRAPHY_TABLE, Blocks.FLETCHING_TABLE, Blocks.COMPOSTER);
+    private static final Set<Block> G = Set.of(Blocks.GLASS, Blocks.GLASS_PANE, Blocks.TINTED_GLASS, Blocks.IRON_BLOCK, Blocks.GOLD_BLOCK, Blocks.DIAMOND_BLOCK, Blocks.EMERALD_BLOCK, Blocks.NETHERITE_BLOCK, Blocks.REDSTONE_BLOCK, Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_BRICKS, Blocks.DEEPSLATE_TILES);
 
     public static boolean W(BlockState blockState) {
-        return (blockState.isOf(Blocks.field_20422) || blockState.isOf(Blocks.field_20421)) && blockState.get(Properties.HONEY_LEVEL) == 5;
+        return (blockState.isOf(Blocks.BEEHIVE) || blockState.isOf(Blocks.BEE_NEST)) && blockState.get(Properties.HONEY_LEVEL) == 5;
     }
 
     public static i q(BlockState blockState, int n2, boolean bl) {
@@ -33,7 +33,7 @@ public final class wt {
         if (block instanceof ShulkerBoxBlock || v.contains(block) || wt.W(blockState)) {
             return i.s;
         }
-        if (blockState.isOf(Blocks.field_10443)) {
+        if (blockState.isOf(Blocks.ENDER_CHEST)) {
             return bl ? i.Z : i.s;
         }
         if (L.contains(block)) {
@@ -45,10 +45,10 @@ public final class wt {
         if (G.contains(block) || block instanceof StainedGlassBlock || block instanceof StainedGlassPaneBlock) {
             return i.P;
         }
-        if (blockState.isOf(Blocks.field_28888) && blockState.get(Properties.AXIS) != Direction.Axis.field_11052) {
+        if (blockState.isOf(Blocks.DEEPSLATE) && blockState.get(Properties.AXIS) != Direction.Axis.Y) {
             return i.v;
         }
-        if (blockState.isOf(Blocks.field_29031) || n2 >= 16 && blockState.isOf(Blocks.field_28888)) {
+        if (blockState.isOf(Blocks.COBBLED_DEEPSLATE) || n2 >= 16 && blockState.isOf(Blocks.DEEPSLATE)) {
             return i.v;
         }
         return i.q;
@@ -105,7 +105,7 @@ public final class wt {
             }
             this.G = r10;
             this.W = n5;
-            if (blockState.isOf(Blocks.field_10443) && !bl) {
+            if (blockState.isOf(Blocks.ENDER_CHEST) && !bl) {
                 ++r10.e;
             }
             if (i2 != i.v) {

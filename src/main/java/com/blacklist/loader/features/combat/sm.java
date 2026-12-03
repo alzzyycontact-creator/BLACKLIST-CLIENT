@@ -108,7 +108,7 @@ implements AnchorPress {
 
     private int s(BlockPos blockPos) {
         BlockState blockState = this.y.world.getBlockState(blockPos);
-        return blockState.isOf(Blocks.field_23152) ? blockState.get(RespawnAnchorBlock.CHARGES) : 0;
+        return blockState.isOf(Blocks.RESPAWN_ANCHOR) ? blockState.get(RespawnAnchorBlock.CHARGES) : 0;
     }
 
     private int N() {

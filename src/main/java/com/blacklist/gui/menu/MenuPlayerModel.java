@@ -72,7 +72,7 @@ extends PlayerEntityModel {
         this.O.pitch = (float)Math.toDegrees(pose.headPitch());
         this.O.isInSneakingPose = limbs != null && limbs.crouch();
         MenuCosmetics.capePose(this.O, pose);
-        this.G.method_17087((BipedEntityRenderState)this.O);
+        this.G.setAngles((BipedEntityRenderState)this.O);
         if (limbs == null || limbs.weight() <= 0.0f) {
             return;
         }

@@ -18,7 +18,7 @@ public final class wk {
         }
         boolean bl = false;
         for (Direction direction : Direction.values()) {
-            BlockPos blockPos2 = blockPos.method_10093(direction);
+            BlockPos blockPos2 = blockPos.offset(direction);
             int n3 = toIntFunction.applyAsInt(blockPos2);
             if (n3 < 0 || n3 > n2 || wk.A(function.apply(blockPos2))) {
                 return false;
@@ -29,7 +29,7 @@ public final class wk {
     }
 
     private static boolean A(BlockState blockState) {
-        return blockState.getLuminance() > 0 || blockState.isOf(Blocks.field_10092) || blockState.isOf(Blocks.field_22423);
+        return blockState.getLuminance() > 0 || blockState.isOf(Blocks.MAGMA_BLOCK) || blockState.isOf(Blocks.CRYING_OBSIDIAN);
     }
 
     private wk() {

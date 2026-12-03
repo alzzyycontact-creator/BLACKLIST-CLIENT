@@ -69,7 +69,7 @@ public final class WorldLightingTint {
         }
         try {
             if (r == null) {
-                RenderPipeline renderPipeline2 = ShaderManager.copy(renderPipeline).withLocation(Identifier.of((String)"blacklist-client", (String)"lightmap_tint")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"post/lightmap_tint")).withUniform("BlacklistLightTint", UniformType.field_60031).build();
+                RenderPipeline renderPipeline2 = ShaderManager.copy(renderPipeline).withLocation(Identifier.of((String)"blacklist-client", (String)"lightmap_tint")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"post/lightmap_tint")).withUniform("BlacklistLightTint", UniformType.UNIFORM_BUFFER).build();
                 ShaderManager.check(renderPipeline2);
                 r = renderPipeline2;
                 WorldLightingTint.n = renderPipeline;

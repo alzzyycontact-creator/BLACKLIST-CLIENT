@@ -86,11 +86,11 @@ extends Module {
             return;
         }
         crystalTap.m = null;
-        if (!crystalTap.isRuntimeActive() || clientPlayerEntity != CrystalTap.mc.player || InteractionController.automatedInteraction() || !clientPlayerEntity.getStackInHand(hand).isOf(Items.field_8301)) {
+        if (!crystalTap.isRuntimeActive() || clientPlayerEntity != CrystalTap.mc.player || InteractionController.automatedInteraction() || !clientPlayerEntity.getStackInHand(hand).isOf(Items.END_CRYSTAL)) {
             return;
         }
         BlockState blockState = CrystalTap.mc.world.getBlockState(blockHitResult.getBlockPos());
-        if (blockState.isOf(Blocks.field_10540) || blockState.isOf(Blocks.field_9987)) {
+        if (blockState.isOf(Blocks.OBSIDIAN) || blockState.isOf(Blocks.BEDROCK)) {
             crystalTap.m = blockHitResult.getBlockPos().toImmutable();
         }
     }

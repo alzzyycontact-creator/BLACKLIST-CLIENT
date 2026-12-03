@@ -249,12 +249,12 @@ public final class lh {
     }
 
     private static void i(Map<Integer, Integer> map, ItemStack itemStack) {
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return;
         }
-        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
         if (mapIdComponent != null) {
-            map.merge(mapIdComponent.comp_2315(), itemStack.getCount(), Integer::sum);
+            map.merge(mapIdComponent.id(), itemStack.getCount(), Integer::sum);
         }
     }
 
@@ -263,8 +263,8 @@ public final class lh {
         for (int i2 = 0; i2 < minecraftClient.player.getInventory().size(); ++i2) {
             MapIdComponent mapIdComponent;
             ItemStack itemStack = minecraftClient.player.getInventory().getStack(i2);
-            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204) || (mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646)) == null) continue;
-            hashMap.put("inventory[" + i2 + "]#" + mapIdComponent.comp_2315(), itemStack.getCount());
+            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP) || (mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID)) == null) continue;
+            hashMap.put("inventory[" + i2 + "]#" + mapIdComponent.id(), itemStack.getCount());
         }
         return hashMap;
     }
@@ -275,16 +275,16 @@ public final class lh {
         int n3;
         for (n3 = 0; n3 < minecraftClient.player.getInventory().size(); ++n3) {
             itemStack = minecraftClient.player.getInventory().getStack(n3);
-            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) continue;
-            mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) continue;
+            mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
             String string = "inventory[" + n3 + "]";
             String string2 = string + "#" + n2;
-            if (mapIdComponent == null || mapIdComponent.comp_2315() != n2 || map.getOrDefault(string2, 0) <= this.Y.getOrDefault(string2, 0)) continue;
+            if (mapIdComponent == null || mapIdComponent.id() != n2 || map.getOrDefault(string2, 0) <= this.Y.getOrDefault(string2, 0)) continue;
             return m32.y(string, itemStack);
         }
         for (n3 = 0; n3 < minecraftClient.player.getInventory().size(); ++n3) {
             itemStack = minecraftClient.player.getInventory().getStack(n3);
-            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204) || (mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646)) == null || mapIdComponent.comp_2315() != n2) continue;
+            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP) || (mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID)) == null || mapIdComponent.id() != n2) continue;
             return m32.y("inventory[" + n3 + "]", itemStack);
         }
         return -1;

@@ -10,7 +10,7 @@
  *  com.mojang.blaze3d.systems.RenderPass
  *  com.mojang.blaze3d.systems.RenderSystem
  *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.gl.UniformType
  *  net.minecraft.client.render.state.WorldRenderState
  *  net.minecraft.client.render.state.CameraRenderState
@@ -61,8 +61,8 @@ import org.lwjgl.system.MemoryStack;
 public final class DropletRenderer {
     private static final int o = 512;
     private static final int B = 8240;
-    private static final RenderPipeline v = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(DropletRenderer.O("pipeline/blacklist_material/droplet_surface")).withVertexShader(DropletRenderer.O("blacklist_material/droplet_surface")).withFragmentShader(DropletRenderer.O("blacklist_material/droplet_surface")).withUniform("BlacklistMaterial", UniformType.field_60031).withUniform("DropletBatch", UniformType.field_60031).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withCull(false).build();
-    private static final RenderPipeline C = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(DropletRenderer.O("pipeline/blacklist_material/droplet_composite")).withVertexShader(DropletRenderer.O("post/fullscreen")).withFragmentShader(DropletRenderer.O("blacklist_material/droplet_composite")).withUniform("BlacklistMaterial", UniformType.field_60031).withSampler("SceneColor").withSampler("SceneDepth").withSampler("DropletMask").withSampler("DropletDepth").withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+    private static final RenderPipeline v = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(DropletRenderer.O("pipeline/blacklist_material/droplet_surface")).withVertexShader(DropletRenderer.O("blacklist_material/droplet_surface")).withFragmentShader(DropletRenderer.O("blacklist_material/droplet_surface")).withUniform("BlacklistMaterial", UniformType.UNIFORM_BUFFER).withUniform("DropletBatch", UniformType.UNIFORM_BUFFER).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withCull(false).build();
+    private static final RenderPipeline C = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withLocation(DropletRenderer.O("pipeline/blacklist_material/droplet_composite")).withVertexShader(DropletRenderer.O("post/fullscreen")).withFragmentShader(DropletRenderer.O("blacklist_material/droplet_composite")).withUniform("BlacklistMaterial", UniformType.UNIFORM_BUFFER).withSampler("SceneColor").withSampler("SceneDepth").withSampler("DropletMask").withSampler("DropletDepth").withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     private static SimpleFramebuffer N;
     private static FrameBuffers q;
 

@@ -78,7 +78,7 @@ implements MotionSurvey {
         if (this.H != clientWorld) {
             this.reset(host, clientWorld);
         }
-        if (clientWorld.method_2935().getWorldChunk(n2, n3) == null) {
+        if (clientWorld.getChunkManager().getWorldChunk(n2, n3) == null) {
             return;
         }
         try {
@@ -98,7 +98,7 @@ implements MotionSurvey {
         }
         if (this.a.y(l5 -> {
             ChunkPos chunkPos = new ChunkPos(l5);
-            return this.H.method_2935().getWorldChunk(chunkPos.x, chunkPos.z) != null;
+            return this.H.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) != null;
         })) {
             this.C = this.a.r();
         }
@@ -120,7 +120,7 @@ implements MotionSurvey {
         int n3 = chunkPos.getStartZ() + 8;
         BlacklistLog.debug((String)"BaseFinding", (String)"Motion Scanner discovery: chunk [{}, {}], center {}, {}", (Object[])new Object[]{chunkPos.x, chunkPos.z, n2, n3});
         if (host.soundNotification()) {
-            minecraftClient.player.playSound(SoundEvents.field_14725.comp_349(), 1.2f, 1.2f);
+            minecraftClient.player.playSound(SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 1.2f, 1.2f);
         }
         if (host.chatNotifications()) {
             minecraftClient.getMessageHandler().onGameMessage(Text.literal("(Motion Scanner) Base detected" + (String)(host.showCoords() ? ": " + n2 + ", " + n3 : "")), false);
@@ -145,7 +145,7 @@ implements MotionSurvey {
         try {
             for (long l5 : this.C) {
                 ChunkPos chunkPos2 = new ChunkPos(l5);
-                if (Math.abs((long)chunkPos2.x - (long)chunkPos.x) > 17L || Math.abs((long)chunkPos2.z - (long)chunkPos.z) > 17L || this.H.method_2935().getWorldChunk(chunkPos2.x, chunkPos2.z) == null) continue;
+                if (Math.abs((long)chunkPos2.x - (long)chunkPos.x) > 17L || Math.abs((long)chunkPos2.z - (long)chunkPos.z) > 17L || this.H.getChunkManager().getWorldChunk(chunkPos2.x, chunkPos2.z) == null) continue;
                 Box box = new Box(chunkPos2.getStartX(), -64.0, chunkPos2.getStartZ(), chunkPos2.getStartX() + 16, 320.0, chunkPos2.getStartZ() + 16);
                 GizmoDrawing.box(box, DrawStyle.filled(n2)).ignoreOcclusion();
                 if (!bl || !(d2 > 0.0)) continue;

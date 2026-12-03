@@ -50,21 +50,21 @@ implements WalkModelState {
         this.s.apply(fArray, playerEntityRenderState);
     }
 
-    @Inject(method={"method_62110(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="HEAD")})
+    @Inject(method={"setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="HEAD")})
     private void blacklistRestoreWalk(PlayerEntityRenderState playerEntityRenderState, CallbackInfo callbackInfo) {
         if (this.s != null) {
             this.s.restore();
         }
     }
 
-    @Inject(method={"method_72859(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;Lnet/minecraft/util/Arm;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="RETURN")})
+    @Inject(method={"setArmAngle(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;Lnet/minecraft/util/Arm;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="RETURN")})
     private void blacklistWalkHand(PlayerEntityRenderState playerEntityRenderState, Arm arm, MatrixStack matrixStack, CallbackInfo callbackInfo) {
         if (this.s != null) {
             this.s.hand(arm, matrixStack);
         }
     }
 
-    @Inject(method={"method_62110(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="TAIL")})
+    @Inject(method={"setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="TAIL")})
     private void blacklistWalkPose(PlayerEntityRenderState playerEntityRenderState, CallbackInfo callbackInfo) {
         WalkStyle walkStyle = WalkStyle.getInstance();
         if (walkStyle == null) {

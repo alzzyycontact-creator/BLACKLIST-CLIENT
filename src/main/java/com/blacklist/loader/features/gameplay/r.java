@@ -237,7 +237,7 @@ implements BridgePlanner {
         ClientPlayerEntity clientPlayerEntity = com.blacklist.loader.features.gameplay.r.G().player;
         Vec3d vec3d = clientPlayerEntity.getVelocity();
         Vec3d vec3d2 = mz.v(vec3d, MovementControl.bodyDirection(), clientPlayerEntity.isOnGround() ? com.blacklist.loader.features.gameplay.r.C(clientPlayerEntity) : 0.026);
-        double d2 = mz.U(vec3d.y, clientPlayerEntity.isOnGround(), clientPlayerEntity.input.playerInput.comp_3163(), clientPlayerEntity.getAttributeValue(EntityAttributes.field_23728));
+        double d2 = mz.U(vec3d.y, clientPlayerEntity.isOnGround(), clientPlayerEntity.input.playerInput.jump(), clientPlayerEntity.getAttributeValue(EntityAttributes.JUMP_STRENGTH));
         return clientPlayerEntity.getEyePos().add(vec3d2.x, d2, vec3d2.z);
     }
 
@@ -253,7 +253,7 @@ implements BridgePlanner {
     private float[] s(BlockPos blockPos, Direction direction, boolean bl) {
         MinecraftClient minecraftClient = com.blacklist.loader.features.gameplay.r.G();
         Module module = this.n.module();
-        BlockPos blockPos2 = blockPos.method_10093(direction);
+        BlockPos blockPos2 = blockPos.offset(direction);
         Vec3d vec3d3 = this.t();
         double d2 = this.n.range();
         Predicate<Vec3d> predicate = vec3d -> {
@@ -265,7 +265,7 @@ implements BridgePlanner {
     }
 
     private static double C(PlayerEntity playerEntity) {
-        double d2 = playerEntity.getAttributeValue(EntityAttributes.field_23719);
+        double d2 = playerEntity.getAttributeValue(EntityAttributes.MOVEMENT_SPEED);
         return playerEntity.isSprinting() ? d2 : d2 * 1.3;
     }
 
@@ -303,7 +303,7 @@ implements BridgePlanner {
 
     public PlayerInput assistInput(ClientPlayerEntity clientPlayerEntity, PlayerInput playerInput, boolean bl, String string) {
         boolean bl2;
-        boolean bl3 = bl2 = playerInput.comp_3163() && mz.S(((CombatLivingEntityAccessor)clientPlayerEntity).blacklistNoJumpDelay());
+        boolean bl3 = bl2 = playerInput.jump() && mz.S(((CombatLivingEntityAccessor)clientPlayerEntity).blacklistNoJumpDelay());
         if (bl) {
             this.t = true;
             this.W = clientPlayerEntity.isOnGround();
@@ -323,7 +323,7 @@ implements BridgePlanner {
         this.s(bl5);
         this.k = bl5 ? "sneaked" : "the step looked safe";
         this.V = vec3d2.horizontalLength();
-        return bl5 ? new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163(), true, playerInput.comp_3165()) : playerInput;
+        return bl5 ? new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), true, playerInput.sprint()) : playerInput;
     }
 
     private void s(boolean bl) {
@@ -346,7 +346,7 @@ implements BridgePlanner {
         BlockItem blockItem = (BlockItem)toggleableFeature;
         toggleableFeature = blockItem.getBlock();
         BlockState blockState = ((Block)toggleableFeature).getDefaultState();
-        return !(toggleableFeature instanceof FallingBlock) && !(toggleableFeature instanceof TntBlock) && toggleableFeature != Blocks.field_10092 && toggleableFeature != Blocks.field_23152 && toggleableFeature != Blocks.field_9980 && toggleableFeature != Blocks.field_16329 && toggleableFeature != Blocks.field_16331 && toggleableFeature != Blocks.field_10179 && !blockState.hasBlockEntity() && blockState.isFullCube(blockView, blockPos);
+        return !(toggleableFeature instanceof FallingBlock) && !(toggleableFeature instanceof TntBlock) && toggleableFeature != Blocks.MAGMA_BLOCK && toggleableFeature != Blocks.RESPAWN_ANCHOR && toggleableFeature != Blocks.CRAFTING_TABLE && toggleableFeature != Blocks.SMITHING_TABLE && toggleableFeature != Blocks.FLETCHING_TABLE && toggleableFeature != Blocks.NOTE_BLOCK && !blockState.hasBlockEntity() && blockState.isFullCube(blockView, blockPos);
     }
 
     private List<Item> J() {

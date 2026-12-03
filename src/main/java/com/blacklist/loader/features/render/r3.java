@@ -100,7 +100,7 @@ implements HandFlames {
     public void capture(FlameHands flameHands, Arm arm, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, boolean bl) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         this.checkContext();
-        l l5 = this.f[arm == Arm.field_6183 ? 0 : 1];
+        l l5 = this.f[arm == Arm.RIGHT ? 0 : 1];
         if (!flameHands.includes(arm == minecraftClient.player.getMainArm(), bl)) {
             l5.clear();
             return;

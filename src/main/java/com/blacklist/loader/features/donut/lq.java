@@ -76,7 +76,7 @@ implements PaySimulation {
             minecraftClient.player.sendMessage(text3, true);
         }
         if (this.N.sound()) {
-            minecraftClient.player.playSound(SoundEvents.field_15224, 1.0f, 1.0f);
+            minecraftClient.player.playSound(SoundEvents.ENTITY_ARROW_HIT_PLAYER, 1.0f, 1.0f);
         }
         BlacklistLog.debug((String)"FakePay", (String)"Simulated payment shown locally; nothing sent", (Object[])new Object[0]);
     }
@@ -171,10 +171,10 @@ implements PaySimulation {
         this.A = true;
         BlacklistLog.warn((String)"FakePay", (String)"No money row matched after 3 seconds; received sidebar snapshot follows", (Object[])new Object[0]);
         for (ScoreboardEntry scoreboardEntry2 : list) {
-            Team team2 = scoreboard.getScoreHolderTeam(scoreboardEntry2.comp_2127());
+            Team team2 = scoreboard.getScoreHolderTeam(scoreboardEntry2.owner());
             MutableText mutableText = Team.decorateName(team2, scoreboardEntry2.name());
             MutableText mutableText2 = scoreboardEntry2.formatted(scoreboardObjective.getNumberFormatOr(StyledNumberFormat.RED));
-            BlacklistLog.info((String)"FakePay", (String)"Sidebar owner={} team={} label={} value={}", (Object[])new Object[]{lq.X(scoreboardEntry2.comp_2127()), lq.X(team2 == null ? "" : team2.getName()), lq.X(mutableText.getString()), lq.X(mutableText2.getString())});
+            BlacklistLog.info((String)"FakePay", (String)"Sidebar owner={} team={} label={} value={}", (Object[])new Object[]{lq.X(scoreboardEntry2.owner()), lq.X(team2 == null ? "" : team2.getName()), lq.X(mutableText.getString()), lq.X(mutableText2.getString())});
         }
     }
 

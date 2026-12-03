@@ -109,7 +109,7 @@ public abstract class AbstractContainerScreenMixin {
         if (slotActionType == SlotActionType.QUICK_MOVE) {
             SpawnerHooks.noteBoneQuickMove(slot2);
         }
-        if (slotActionType == SlotActionType.SWAP && slot2 != null && slot2.getStack().isOf(Items.field_8606) && n2 >= 0 && n2 < 9) {
+        if (slotActionType == SlotActionType.SWAP && slot2 != null && slot2.getStack().isOf(Items.BONE) && n2 >= 0 && n2 < 9) {
             SpawnerHooks.keepBoneSlotVisible(SpawnerHooks.actualSlot(n2));
         }
         SpawnerHooks.noteBonePlacement(this.handler, slot2);

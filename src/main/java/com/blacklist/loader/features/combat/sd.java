@@ -80,12 +80,12 @@ implements TotemGuard {
 
         @Override
         public boolean g() {
-            return sd.this.C.player.getOffHandStack().isOf(Items.field_8288);
+            return sd.this.C.player.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING);
         }
 
         @Override
         public boolean S(int n2) {
-            return sd.this.C.player.getInventory().getStack(n2).isOf(Items.field_8288);
+            return sd.this.C.player.getInventory().getStack(n2).isOf(Items.TOTEM_OF_UNDYING);
         }
     };
     private Object j;
@@ -510,7 +510,7 @@ implements TotemGuard {
         int n2 = this.q.S();
         switch (this.q.p()) {
             case e: {
-                if (!playerInventory.getStack(n2).isOf(Items.field_8288) || clientPlayerEntity.getOffHandStack().isOf(Items.field_8288)) {
+                if (!playerInventory.getStack(n2).isOf(Items.TOTEM_OF_UNDYING) || clientPlayerEntity.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
                     BlacklistLog.debug((String)"AutoTotem", (String)"Hotbar totem moved before selection; route cancelled", (Object[])new Object[0]);
                     this.q.X();
                     this.J();
@@ -528,7 +528,7 @@ implements TotemGuard {
                     this.J();
                     return;
                 }
-                if (clientPlayerEntity.getOffHandStack().isOf(Items.field_8288) || !playerInventory.getStack(n2).isOf(Items.field_8288) || this.R.K(n2)) {
+                if (clientPlayerEntity.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING) || !playerInventory.getStack(n2).isOf(Items.TOTEM_OF_UNDYING) || this.R.K(n2)) {
                     BlacklistLog.debug((String)"AutoTotem", (String)"Offhand or hotbar changed before swap hands; restoring the slot", (Object[])new Object[0]);
                     this.q.K(l5, this.V());
                     return;
@@ -624,7 +624,7 @@ implements TotemGuard {
     private int N() {
         int n2 = 0;
         for (int i2 = 0; i2 < 9; ++i2) {
-            if (!this.C.player.getInventory().getStack(i2).isOf(Items.field_8288) || this.R.K(i2)) continue;
+            if (!this.C.player.getInventory().getStack(i2).isOf(Items.TOTEM_OF_UNDYING) || this.R.K(i2)) continue;
             n2 |= 1 << i2;
         }
         return n2;
@@ -633,7 +633,7 @@ implements TotemGuard {
     private boolean Y() {
         CombatLocalPlayerAccessor combatLocalPlayerAccessor = (CombatLocalPlayerAccessor)this.C.player;
         PlayerInput playerInput = combatLocalPlayerAccessor.blacklistLastSentInput();
-        return playerInput != null && sf.f(combatLocalPlayerAccessor.blacklistWasSprinting(), playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163(), playerInput.sneak());
+        return playerInput != null && sf.f(combatLocalPlayerAccessor.blacklistWasSprinting(), playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), playerInput.sneak());
     }
 
     private int V() {
@@ -642,7 +642,7 @@ implements TotemGuard {
 
     private boolean F() {
         ItemStack itemStack = this.C.player.getOffHandStack();
-        return sf.Y(itemStack.isOf(Items.field_8288), itemStack.isEmpty(), this.S.is("Always"), this.C.player.getHealth(), this.C.player.getAbsorptionAmount(), (Boolean)this.V.getValue(), (Double)this.p.getValue());
+        return sf.Y(itemStack.isOf(Items.TOTEM_OF_UNDYING), itemStack.isEmpty(), this.S.is("Always"), this.C.player.getHealth(), this.C.player.getAbsorptionAmount(), (Boolean)this.V.getValue(), (Double)this.p.getValue());
     }
 
     private sf.w U(boolean bl) {
@@ -651,7 +651,7 @@ implements TotemGuard {
         for (int i2 = 0; i2 < 36; ++i2) {
             if (this.R.K(i2)) continue;
             ItemStack itemStack = this.C.player.getInventory().getStack(i2);
-            if (itemStack.isOf(Items.field_8288)) {
+            if (itemStack.isOf(Items.TOTEM_OF_UNDYING)) {
                 l5 |= 1L << i2;
                 continue;
             }
@@ -663,7 +663,7 @@ implements TotemGuard {
 
     private boolean b(sf.w w10) {
         Slot slot2 = this.C.player.playerScreenHandler.getSlot(w10.y());
-        return !(!slot2.getStack().isOf(Items.field_8288) || !slot2.canTakeItems(this.C.player) || !slot2.canInsert(w10.j() ? this.C.player.getOffHandStack() : ItemStack.EMPTY) || this.R.K(w10.B()) || !w10.j() && this.R.K(w10.T()) || !w10.j() && !this.C.player.getInventory().getStack(w10.T()).isEmpty());
+        return !(!slot2.getStack().isOf(Items.TOTEM_OF_UNDYING) || !slot2.canTakeItems(this.C.player) || !slot2.canInsert(w10.j() ? this.C.player.getOffHandStack() : ItemStack.EMPTY) || this.R.K(w10.B()) || !w10.j() && this.R.K(w10.T()) || !w10.j() && !this.C.player.getInventory().getStack(w10.T()).isEmpty());
     }
 
     private static String c(int n2) {

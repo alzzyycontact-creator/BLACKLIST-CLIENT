@@ -187,22 +187,22 @@ extends Module {
 
     private static Map<String, Formatting> p() {
         LinkedHashMap<String, Formatting> linkedHashMap = new LinkedHashMap<String, Formatting>();
-        linkedHashMap.put("Red", Formatting.field_1061);
-        linkedHashMap.put("Gold", Formatting.field_1065);
-        linkedHashMap.put("Green", Formatting.field_1060);
-        linkedHashMap.put("Yellow", Formatting.field_1054);
-        linkedHashMap.put("Light Purple", Formatting.field_1076);
-        linkedHashMap.put("White", Formatting.field_1068);
-        linkedHashMap.put("Blue", Formatting.field_1078);
-        linkedHashMap.put("Dark Green", Formatting.field_1077);
-        linkedHashMap.put("Dark Red", Formatting.field_1079);
-        linkedHashMap.put("Dark Aqua", Formatting.field_1062);
-        linkedHashMap.put("Dark Purple", Formatting.field_1064);
-        linkedHashMap.put("Dark Gray", Formatting.field_1063);
-        linkedHashMap.put("Black", Formatting.field_1074);
-        linkedHashMap.put("Dark Blue", Formatting.field_1058);
-        linkedHashMap.put("Aqua", Formatting.field_1075);
-        linkedHashMap.put("Gray", Formatting.field_1080);
+        linkedHashMap.put("Red", Formatting.RED);
+        linkedHashMap.put("Gold", Formatting.GOLD);
+        linkedHashMap.put("Green", Formatting.GREEN);
+        linkedHashMap.put("Yellow", Formatting.YELLOW);
+        linkedHashMap.put("Light Purple", Formatting.LIGHT_PURPLE);
+        linkedHashMap.put("White", Formatting.WHITE);
+        linkedHashMap.put("Blue", Formatting.BLUE);
+        linkedHashMap.put("Dark Green", Formatting.DARK_GREEN);
+        linkedHashMap.put("Dark Red", Formatting.DARK_RED);
+        linkedHashMap.put("Dark Aqua", Formatting.DARK_AQUA);
+        linkedHashMap.put("Dark Purple", Formatting.DARK_PURPLE);
+        linkedHashMap.put("Dark Gray", Formatting.DARK_GRAY);
+        linkedHashMap.put("Black", Formatting.BLACK);
+        linkedHashMap.put("Dark Blue", Formatting.DARK_BLUE);
+        linkedHashMap.put("Aqua", Formatting.AQUA);
+        linkedHashMap.put("Gray", Formatting.GRAY);
         return Collections.unmodifiableMap(linkedHashMap);
     }
 

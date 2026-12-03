@@ -27,10 +27,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class ItemModelResolverMixin {
     @Redirect(method={"update"}, at={@At(value="INVOKE", target="Lnet/minecraft/item/ItemStack;get(Lnet/minecraft/component/ComponentType;)Ljava/lang/Object;")})
     private Object fakeElytra$replaceModelLookup(ItemStack itemStack, ComponentType<?> componentType) {
-        if (componentType != DataComponentTypes.field_54199) {
+        if (componentType != DataComponentTypes.ITEM_MODEL) {
             return itemStack.get(componentType);
         }
-        return SpawnerHooks.modelStack(itemStack).get(DataComponentTypes.field_54199);
+        return SpawnerHooks.modelStack(itemStack).get(DataComponentTypes.ITEM_MODEL);
     }
 
     @ModifyVariable(method={"clearAndUpdate"}, at={@At(value="HEAD")}, argsOnly=true, ordinal=0)

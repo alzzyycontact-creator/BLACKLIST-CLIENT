@@ -144,7 +144,7 @@ implements FreelookOrbit.Camera {
                 float f5 = 1.0f;
                 if (entity2 instanceof LivingEntity) {
                     LivingEntity livingEntity = (LivingEntity)entity2;
-                    f4 = (float)livingEntity.getAttributeValue(EntityAttributes.field_59674);
+                    f4 = (float)livingEntity.getAttributeValue(EntityAttributes.CAMERA_DISTANCE);
                     f5 = livingEntity.getScale();
                 }
                 this.moveBy(-this.invokeGetMaxZoom(f4 * f5), 0.0f, 0.0f);

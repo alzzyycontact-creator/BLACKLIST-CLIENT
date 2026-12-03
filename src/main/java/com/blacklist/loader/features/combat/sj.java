@@ -22,12 +22,12 @@ public final class sj {
         LinkedHashSet<BlockPos> linkedHashSet = new LinkedHashSet<BlockPos>();
         if (!string.equals("Head")) {
             for (BlockPos blockPos : list) {
-                linkedHashSet.add(blockPos.method_10074());
+                linkedHashSet.add(blockPos.down());
             }
         }
         for (BlockPos blockPos : list) {
-            for (Direction direction : Direction.Type.field_11062) {
-                BlockPos blockPos2 = blockPos.method_10093(direction);
+            for (Direction direction : Direction.Type.HORIZONTAL) {
+                BlockPos blockPos2 = blockPos.offset(direction);
                 if (list.contains(blockPos2)) continue;
                 linkedHashSet.add(blockPos2);
                 if (string.equals("Legs")) continue;
@@ -50,9 +50,9 @@ public final class sj {
         LinkedHashSet<BlockPos> linkedHashSet = new LinkedHashSet<BlockPos>();
         for (BlockPos blockPos : list) {
             if (blockPos.getY() != n2) continue;
-            for (Direction direction : Direction.Type.field_11062) {
-                BlockPos blockPos2 = blockPos.method_10093(direction);
-                if (list.contains(blockPos2) || !list.contains(blockPos2.method_10074())) continue;
+            for (Direction direction : Direction.Type.HORIZONTAL) {
+                BlockPos blockPos2 = blockPos.offset(direction);
+                if (list.contains(blockPos2) || !list.contains(blockPos2.down())) continue;
                 linkedHashSet.add(blockPos2);
             }
         }

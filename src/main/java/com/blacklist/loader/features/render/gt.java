@@ -114,7 +114,7 @@ implements CharacterBody {
 
     public void attach(boolean bl, LivingEntityRenderState livingEntityRenderState, Arm arm, MatrixStack matrixStack) {
         boolean bl2;
-        boolean bl3 = bl2 = arm == Arm.field_6183;
+        boolean bl3 = bl2 = arm == Arm.RIGHT;
         if (bl) {
             float f2;
             if (livingEntityRenderState instanceof EmoteRenderState) {

@@ -54,7 +54,7 @@ implements KnifeSkins {
     private ClientWorld l;
 
     private static int a(Hand hand) {
-        return hand == Hand.field_5808 ? 0 : 1;
+        return hand == Hand.MAIN_HAND ? 0 : 1;
     }
 
     Object b(Hand hand, ItemStack itemStack) {
@@ -132,7 +132,7 @@ implements KnifeSkins {
         for (Hand hand : Hand.values()) {
             int n3 = o.a(hand);
             ItemStack itemStack = clientPlayerEntity.getStackInHand(hand);
-            if (!(itemStack == this.T[n3] || bl && hand == Hand.field_5808)) {
+            if (!(itemStack == this.T[n3] || bl && hand == Hand.MAIN_HAND)) {
                 this.p(clientPlayerEntity, hand, this.T[n3], itemStack);
             }
             if (itemStack != this.T[n3] && !SwordModels.continues((ItemStack)this.T[n3], (ItemStack)itemStack) || !SwordModels.eligible((ItemStack)itemStack)) {
@@ -153,7 +153,7 @@ implements KnifeSkins {
             return;
         }
         String string = Registries.ITEM.getId(itemStack2.getItem()).toString();
-        Identifier identifier = itemStack2.get(DataComponentTypes.field_54199);
+        Identifier identifier = itemStack2.get(DataComponentTypes.ITEM_MODEL);
         if (!this.n.add(String.valueOf((Object)hand) + "|" + string + "|" + String.valueOf(identifier))) {
             return;
         }

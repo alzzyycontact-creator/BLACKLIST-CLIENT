@@ -56,8 +56,8 @@ public final class ru {
     static final int k = 20;
     static final int y = 36;
     static final int f = 24;
-    private static final Set<Direction> p = EnumSet.of(Direction.field_11043, Direction.field_11039, Direction.field_11034);
-    private static final Set<Direction> a = EnumSet.of(Direction.field_11036);
+    private static final Set<Direction> p = EnumSet.of(Direction.NORTH, Direction.WEST, Direction.EAST);
+    private static final Set<Direction> a = EnumSet.of(Direction.UP);
     static final float Q = 11.5f;
     static final float R = 2.0f;
     static final int[][] c = new int[][]{{1, 9, 2, 6, -1, 2}, {3, 7, 0, 8, -1, 2}, {2, 8, 1, 7, 1, 4}, {3, 7, 2, 6, 3, 5}};
@@ -379,23 +379,23 @@ public final class ru {
             int n13 = n10 - n9;
             int n14 = n2 + n4 - n6;
             int n15 = n3 + n7;
-            List<Direction> list = i3 < 2 ? List.of(Direction.field_11035, Direction.field_11043, Direction.field_11039, Direction.field_11034, Direction.field_11033, Direction.field_11036) : List.of(Direction.field_11035, Direction.field_11039, Direction.field_11034, Direction.field_11033, Direction.field_11036);
+            List<Direction> list = i3 < 2 ? List.of(Direction.SOUTH, Direction.NORTH, Direction.WEST, Direction.EAST, Direction.DOWN, Direction.UP) : List.of(Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.DOWN, Direction.UP);
             for (Direction direction : list) {
                 int n16;
                 int n17;
-                if (direction == Direction.field_11035) {
+                if (direction == Direction.SOUTH) {
                     n17 = n14 - 2 * n13 - n11;
                     n16 = n15 - n13;
-                } else if (direction == Direction.field_11043) {
+                } else if (direction == Direction.NORTH) {
                     n17 = n14 - n13;
                     n16 = n15 - n13;
-                } else if (direction == Direction.field_11039) {
+                } else if (direction == Direction.WEST) {
                     n17 = Math.clamp((long)(n14 + n11), n2, n2 + 8 - n13);
                     n16 = n15 - n13;
-                } else if (direction == Direction.field_11034) {
+                } else if (direction == Direction.EAST) {
                     n17 = Math.clamp((long)(n14 - n13), n2, n2 + 8 - n13) - n13 - n11;
                     n16 = n15 - n13;
-                } else if (direction == Direction.field_11033) {
+                } else if (direction == Direction.DOWN) {
                     n17 = n14 - n13;
                     n16 = Math.clamp((long)n15, n3, n3 + 8 - n13);
                 } else {

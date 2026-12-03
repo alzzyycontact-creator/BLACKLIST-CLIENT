@@ -156,16 +156,16 @@ public final class e {
         sy.k[] kArray = new sy.k[PlayerInventory.getHotbarSize()];
         for (int i2 = 0; i2 < kArray.length; ++i2) {
             ItemStack itemStack = clientPlayerEntity.getInventory().getStack(i2);
-            if (!itemStack.isOf(Items.field_49814) || itemStack.willBreakNextUse()) continue;
-            int n2 = e.w(itemStack, Enchantments.field_50158);
+            if (!itemStack.isOf(Items.MACE) || itemStack.willBreakNextUse()) continue;
+            int n2 = e.w(itemStack, Enchantments.BREACH);
             if (!bl && n2 == 0) continue;
-            kArray[i2] = new sy.k(i2, true, false, n2, e.w(itemStack, Enchantments.field_50159), e.v(clientPlayerEntity, itemStack, livingEntity));
+            kArray[i2] = new sy.k(i2, true, false, n2, e.w(itemStack, Enchantments.WIND_BURST), e.v(clientPlayerEntity, itemStack, livingEntity));
         }
         return sy.w(kArray, bl, bl2);
     }
 
     public static float v(ClientPlayerEntity clientPlayerEntity, ItemStack itemStack, LivingEntity livingEntity) {
-        return sy.o(CombatPortSupport.attackDamage((ItemStack)clientPlayerEntity.getMainHandStack()), CombatPortSupport.charge((ClientPlayerEntity)clientPlayerEntity), clientPlayerEntity.fallDistance, itemStack.isOf(Items.field_49814), MaceItem.shouldDealAdditionalDamage(clientPlayerEntity), e.w(itemStack, Enchantments.field_50157), CombatPortSupport.wouldCrit((ClientPlayerEntity)clientPlayerEntity, (LivingEntity)livingEntity), e.w(itemStack, Enchantments.field_9118), livingEntity.getArmor(), (float)livingEntity.getAttributeValue(EntityAttributes.field_23725), e.w(itemStack, Enchantments.field_50158));
+        return sy.o(CombatPortSupport.attackDamage((ItemStack)clientPlayerEntity.getMainHandStack()), CombatPortSupport.charge((ClientPlayerEntity)clientPlayerEntity), clientPlayerEntity.fallDistance, itemStack.isOf(Items.MACE), MaceItem.shouldDealAdditionalDamage(clientPlayerEntity), e.w(itemStack, Enchantments.DENSITY), CombatPortSupport.wouldCrit((ClientPlayerEntity)clientPlayerEntity, (LivingEntity)livingEntity), e.w(itemStack, Enchantments.SHARPNESS), livingEntity.getArmor(), (float)livingEntity.getAttributeValue(EntityAttributes.ARMOR_TOUGHNESS), e.w(itemStack, Enchantments.BREACH));
     }
 
     public static int w(ItemStack itemStack, RegistryKey<Enchantment> registryKey) {
@@ -221,7 +221,7 @@ public final class e {
         }
         boolean bl = InteractionController.followUp((Module)this.W, (Entity)livingEntity, () -> {
             minecraftClient.interactionManager.attackEntity(clientPlayerEntity, livingEntity);
-            Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+            Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
         });
         if (bl) {
             this.R(clientPlayerEntity, livingEntity);
@@ -239,11 +239,11 @@ public final class e {
         boolean bl = n2 == sy.n.x;
         boolean bl2 = InteractionController.attackOwned((Module)this.W, (Entity)livingEntity, () -> {
             minecraftClient.interactionManager.attackEntity(clientPlayerEntity, livingEntity);
-            Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+            Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
             CombatPortSupport.noteShieldBroken((LivingEntity)livingEntity);
             if (bl && this.S.take(clientPlayerEntity, n4)) {
                 minecraftClient.interactionManager.attackEntity(clientPlayerEntity, livingEntity);
-                Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+                Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
             }
         });
         if (!bl2) {
@@ -292,7 +292,7 @@ public final class e {
         }
         boolean bl = InteractionController.attackOwned((Module)this.W, (Entity)livingEntity, () -> {
             minecraftClient.interactionManager.attackEntity(clientPlayerEntity, livingEntity);
-            Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.field_5808);
+            Swings.attack((LivingEntity)clientPlayerEntity, (Hand)Hand.MAIN_HAND);
         });
         if (bl) {
             this.R(clientPlayerEntity, livingEntity);

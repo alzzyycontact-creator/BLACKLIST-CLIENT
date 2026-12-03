@@ -48,9 +48,9 @@ extends Module {
                 return;
             }
             if (bl) {
-                Fullbright.getMc().player.addStatusEffect(new StatusEffectInstance(StatusEffects.field_5925, 400, 0, false, false, false));
+                Fullbright.getMc().player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 400, 0, false, false, false));
             } else {
-                Fullbright.getMc().player.removeStatusEffect(StatusEffects.field_5925);
+                Fullbright.getMc().player.removeStatusEffect(StatusEffects.NIGHT_VISION);
             }
         }
     };

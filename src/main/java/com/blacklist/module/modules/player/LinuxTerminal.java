@@ -311,7 +311,7 @@ implements WorldInput.Panel {
         if (!this.typing()) {
             return false;
         }
-        int n = charInput.comp_4793();
+        int n = charInput.codepoint();
         if (n >= 32 && n < 127) {
             this.b.type(Character.toString(n));
         }
@@ -430,8 +430,8 @@ implements WorldInput.Panel {
         for (double[] dArray : dArrayArray) {
             double[] dArray2 = this.c.point(dArray[0] * d, dArray[1] * d2);
             Vec3d vec3d2 = new Vec3d(dArray2[0], dArray2[1], dArray2[2]);
-            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_23142, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
-            if (blockHitResult.getType() != HitResult.Type.field_1333 && !(blockHitResult.getPos().distanceTo(vec3d) >= vec3d2.distanceTo(vec3d) - 0.05)) continue;
+            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.VISUAL, RaycastContext.FluidHandling.NONE, (Entity)minecraftClient.player));
+            if (blockHitResult.getType() != HitResult.Type.MISS && !(blockHitResult.getPos().distanceTo(vec3d) >= vec3d2.distanceTo(vec3d) - 0.05)) continue;
             ++n;
         }
         return (double)n / (double)dArrayArray.length;
@@ -439,7 +439,7 @@ implements WorldInput.Panel {
 
     private boolean Y(Vec3d vec3d, double d, double d2) {
         HitResult hitResult = LinuxTerminal.getMc().crosshairTarget;
-        if (hitResult == null || hitResult.getType() == HitResult.Type.field_1333) {
+        if (hitResult == null || hitResult.getType() == HitResult.Type.MISS) {
             return false;
         }
         double[] dArray = this.c.point(d, d2);

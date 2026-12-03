@@ -281,7 +281,7 @@ implements MaceAssist {
     }
 
     private int A(ClientPlayerEntity clientPlayerEntity, LivingEntity livingEntity) {
-        if (clientPlayerEntity.getMainHandStack().isOf(Items.field_49814) && !clientPlayerEntity.getMainHandStack().willBreakNextUse()) {
+        if (clientPlayerEntity.getMainHandStack().isOf(Items.MACE) && !clientPlayerEntity.getMainHandStack().willBreakNextUse()) {
             return clientPlayerEntity.getInventory().getSelectedSlot();
         }
         return (Boolean)this.N.getValue() != false ? this.H(clientPlayerEntity, livingEntity, true) : -1;
@@ -541,7 +541,7 @@ implements MaceAssist {
         if (this.z == null) {
             return false;
         }
-        boolean bl = clientPlayerEntity.getMainHandStack().isOf(Items.field_49814);
+        boolean bl = clientPlayerEntity.getMainHandStack().isOf(Items.MACE);
         boolean bl2 = !bl && (Boolean)this.N.getValue() != false && this.p.isRuntimeActive() && !this.b.U() && this.d(clientPlayerEntity) && this.h(clientPlayerEntity) >= (Double)this.m.getValue() && this.H(clientPlayerEntity, livingEntity, true) >= 0;
         return sy.Y(this.p.isRuntimeActive(), this.b.U(), this.d(clientPlayerEntity), this.h(clientPlayerEntity), (Double)this.m.getValue(), bl, (Boolean)this.N.getValue(), bl2);
     }

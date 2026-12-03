@@ -33,7 +33,7 @@ extends Module {
     }
 
     public static PlayerInput withSprint(PlayerInput playerInput) {
-        return playerInput.comp_3165() ? playerInput : new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163(), playerInput.sneak(), true);
+        return playerInput.sprint() ? playerInput : new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), playerInput.sneak(), true);
     }
 
     public static PlayerInput assistInput(ClientPlayerEntity clientPlayerEntity, PlayerInput playerInput) {

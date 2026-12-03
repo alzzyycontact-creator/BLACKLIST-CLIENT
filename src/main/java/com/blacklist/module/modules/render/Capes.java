@@ -46,7 +46,7 @@ extends Module {
             }
             AssetInfo.TextureAsset textureAsset = CapeTextures.ready(cape);
             if (textureAsset != null) {
-                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, textureAsset.comp_3627(), n + 4, n2, 1.0f, 1.0f, 10, 16, 10, 16, 64, 32);
+                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, textureAsset.texturePath(), n + 4, n2, 1.0f, 1.0f, 10, 16, 10, 16, 64, 32);
             } else {
                 drawContext.fill(n + 4, n2, n + 14, n2 + 16, 0x30FFFFFF);
             }
@@ -135,7 +135,7 @@ extends Module {
         }
         CapeCatalog.Cape cape = CapeCatalog.find((String)this.J.getValue());
         AssetInfo.TextureAsset textureAsset = cape == null ? null : CapeTextures.ready(cape);
-        return textureAsset == null ? skinTextures : new SkinTextures(skinTextures.comp_1626(), textureAsset, null, skinTextures.comp_1629(), skinTextures.comp_1630());
+        return textureAsset == null ? skinTextures : new SkinTextures(skinTextures.body(), textureAsset, null, skinTextures.model(), skinTextures.secure());
     }
 
     public SkinTextures apply(UUID uUID, SkinTextures skinTextures) {
@@ -143,7 +143,7 @@ extends Module {
         if (textureAsset == null || skinTextures == null || !this.isRuntimeActive() || Capes.mc.player == null || !uUID.equals(Capes.mc.player.getUuid())) {
             return skinTextures;
         }
-        return new SkinTextures(skinTextures.comp_1626(), textureAsset, null, skinTextures.comp_1629(), skinTextures.comp_1630());
+        return new SkinTextures(skinTextures.body(), textureAsset, null, skinTextures.model(), skinTextures.secure());
     }
 }
 

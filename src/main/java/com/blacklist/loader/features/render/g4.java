@@ -51,7 +51,7 @@ implements TrainingDummy {
     private static final int R = -2000000000;
     private static final long o = 600000000L;
     private static final byte F = 127;
-    private static final EquipmentSlot[] Y = new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166};
+    private static final EquipmentSlot[] Y = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final String[] q = new String[]{"helmet", "chestplate", "leggings", "boots"};
     private TrainingDummy.Choice n;
     private x P;
@@ -150,8 +150,8 @@ implements TrainingDummy {
         if (this.P == null) {
             return;
         }
-        this.P.setStackInHand(Hand.field_5808, this.z(g4.j(choice.mainHand())));
-        this.P.setStackInHand(Hand.field_5810, this.z(g4.j(choice.offHand())));
+        this.P.setStackInHand(Hand.MAIN_HAND, this.z(g4.j(choice.mainHand())));
+        this.P.setStackInHand(Hand.OFF_HAND, this.z(g4.j(choice.offHand())));
         String string = choice.armor().toLowerCase(Locale.ROOT);
         for (int i2 = 0; i2 < Y.length; ++i2) {
             this.P.equipStack(Y[i2], choice.armor().equalsIgnoreCase("None") ? ItemStack.EMPTY : this.z(g4.j("minecraft:" + string + "_" + q[i2])));
@@ -164,7 +164,7 @@ implements TrainingDummy {
         }
         ItemStack itemStack = new ItemStack(item);
         if (this.n.glint()) {
-            itemStack.set(DataComponentTypes.field_49641, true);
+            itemStack.set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         }
         return itemStack;
     }
@@ -192,7 +192,7 @@ implements TrainingDummy {
         this.P.setHeadYaw(f2);
         this.P.setBodyYaw(f2);
         this.P.setSneaking(this.n.sneak());
-        this.P.setPose(this.n.sneak() ? EntityPose.field_18081 : EntityPose.field_18076);
+        this.P.setPose(this.n.sneak() ? EntityPose.CROUCHING : EntityPose.STANDING);
     }
 
     private String a() {
@@ -221,7 +221,7 @@ implements TrainingDummy {
         }
         this.b = "Looking up " + string + "...";
         MinecraftClient minecraftClient = g4.l();
-        CompletableFuture.supplyAsync(() -> minecraftClient.getApiServices().comp_4624().getProfileByName(string), Util.getDownloadWorkerExecutor()).whenComplete((optional, throwable) -> minecraftClient.execute(() -> this.p(l9, string, (Optional<GameProfile>)optional, (Throwable)throwable)));
+        CompletableFuture.supplyAsync(() -> minecraftClient.getApiServices().profileResolver().getProfileByName(string), Util.getDownloadWorkerExecutor()).whenComplete((optional, throwable) -> minecraftClient.execute(() -> this.p(l9, string, (Optional<GameProfile>)optional, (Throwable)throwable)));
     }
 
     private void p(long l5, String string, Optional<GameProfile> optional, Throwable throwable) {
@@ -248,7 +248,7 @@ implements TrainingDummy {
         float f2 = this.u(clientPlayerEntity);
         long l5 = System.currentTimeMillis();
         if (l5 - this.T >= 100L) {
-            clientPlayerEntity.playSound(g4.E(clientPlayerEntity) ? SoundEvents.field_15016 : SoundEvents.field_14840, 1.0f, 1.0f);
+            clientPlayerEntity.playSound(g4.E(clientPlayerEntity) ? SoundEvents.ENTITY_PLAYER_ATTACK_CRIT : SoundEvents.ENTITY_PLAYER_ATTACK_STRONG, 1.0f, 1.0f);
             this.T = l5;
         }
         this.i(f2);
@@ -260,12 +260,12 @@ implements TrainingDummy {
 
     private float u(ClientPlayerEntity clientPlayerEntity) {
         float f2 = clientPlayerEntity.getAttackCooldownProgress(0.5f);
-        float f3 = (float)(clientPlayerEntity.getAttributeValue(EntityAttributes.field_23721) * (double)(0.2f + f2 * f2 * 0.8f));
+        float f3 = (float)(clientPlayerEntity.getAttributeValue(EntityAttributes.ATTACK_DAMAGE) * (double)(0.2f + f2 * f2 * 0.8f));
         if (g4.E(clientPlayerEntity)) {
             f3 *= 1.5f;
         }
         ItemStack itemStack = clientPlayerEntity.getMainHandStack();
-        int n2 = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.field_41265).getOptional(Enchantments.field_9118).map(reference -> EnchantmentHelper.getLevel(reference, itemStack)).orElse(0);
+        int n2 = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.ENCHANTMENT).getOptional(Enchantments.SHARPNESS).map(reference -> EnchantmentHelper.getLevel(reference, itemStack)).orElse(0);
         return n2 > 0 ? f3 + 0.5f + 0.5f * (float)n2 : f3;
     }
 
@@ -281,9 +281,9 @@ implements TrainingDummy {
         }
         this.P.hurtTime = 10;
         this.P.timeUntilRegen = 10;
-        this.F(StatusEffects.field_5924, 100, 900);
-        this.F(StatusEffects.field_5898, 20, 100);
-        if (this.P.getHealth() <= 1.0f && this.P.getOffHandStack().isOf(Items.field_8288)) {
+        this.F(StatusEffects.REGENERATION, 100, 900);
+        this.F(StatusEffects.ABSORPTION, 20, 100);
+        if (this.P.getHealth() <= 1.0f && this.P.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
             this.p();
         }
     }
@@ -297,8 +297,8 @@ implements TrainingDummy {
 
     private void p() {
         MinecraftClient minecraftClient = g4.l();
-        minecraftClient.player.playSound(SoundEvents.field_14931, 1.0f, 1.0f);
-        minecraftClient.particleManager.addEmitter(this.P, ParticleTypes.field_11220, 30);
+        minecraftClient.player.playSound(SoundEvents.ITEM_TOTEM_USE, 1.0f, 1.0f);
+        minecraftClient.particleManager.addEmitter(this.P, ParticleTypes.TOTEM_OF_UNDYING, 30);
         this.P.clearStatusEffects();
         this.P.setHealth(4.0f);
         this.P.setAbsorptionAmount(12.0f);

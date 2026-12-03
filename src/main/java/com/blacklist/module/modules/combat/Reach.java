@@ -62,7 +62,7 @@ extends Module {
             return false;
         }
         ItemStack itemStack = clientPlayerEntity.getMainHandStack();
-        return itemStack.isOf(Items.field_8091) || itemStack.isOf(Items.field_8528) || itemStack.isOf(Items.field_8371) || itemStack.isOf(Items.field_8845) || itemStack.isOf(Items.field_8802) || itemStack.isOf(Items.field_22022) || itemStack.isOf(Items.field_8406) || itemStack.isOf(Items.field_8062) || itemStack.isOf(Items.field_8475) || itemStack.isOf(Items.field_8825) || itemStack.isOf(Items.field_8556) || itemStack.isOf(Items.field_22025) || itemStack.isOf(Items.field_8547) || itemStack.isOf(Items.field_49814);
+        return itemStack.isOf(Items.WOODEN_SWORD) || itemStack.isOf(Items.STONE_SWORD) || itemStack.isOf(Items.IRON_SWORD) || itemStack.isOf(Items.GOLDEN_SWORD) || itemStack.isOf(Items.DIAMOND_SWORD) || itemStack.isOf(Items.NETHERITE_SWORD) || itemStack.isOf(Items.WOODEN_AXE) || itemStack.isOf(Items.STONE_AXE) || itemStack.isOf(Items.IRON_AXE) || itemStack.isOf(Items.GOLDEN_AXE) || itemStack.isOf(Items.DIAMOND_AXE) || itemStack.isOf(Items.NETHERITE_AXE) || itemStack.isOf(Items.TRIDENT) || itemStack.isOf(Items.MACE);
     }
 
     private boolean E() {

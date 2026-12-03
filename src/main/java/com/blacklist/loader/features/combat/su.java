@@ -32,7 +32,7 @@ implements TotemHover {
     public void swap(MinecraftClient minecraftClient, HandledScreen<?> handledScreen, boolean bl, int n2) {
         CombatLocalPlayerAccessor combatLocalPlayerAccessor = (CombatLocalPlayerAccessor)minecraftClient.player;
         PlayerInput playerInput = combatLocalPlayerAccessor.blacklistLastSentInput();
-        if (playerInput == null || !s_.K(combatLocalPlayerAccessor.blacklistWasSprinting(), playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163(), playerInput.sneak())) {
+        if (playerInput == null || !s_.K(combatLocalPlayerAccessor.blacklistWasSprinting(), playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), playerInput.sneak())) {
             return;
         }
         Object obj = handledScreen.getScreenHandler();
@@ -46,7 +46,7 @@ implements TotemHover {
         }
         int n3 = n2;
         int n4 = slot3.inventory == minecraftClient.player.getInventory() ? slot3.getIndex() : -1;
-        s_.a a2 = s_.I(slot3.id, slot3.getStack().isOf(Items.field_8288), n4, minecraftClient.player.getOffHandStack().isOf(Items.field_8288), bl, n3, minecraftClient.player.getInventory().getStack(n3 - 1).isOf(Items.field_8288));
+        s_.a a2 = s_.I(slot3.id, slot3.getStack().isOf(Items.TOTEM_OF_UNDYING), n4, minecraftClient.player.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING), bl, n3, minecraftClient.player.getInventory().getStack(n3 - 1).isOf(Items.TOTEM_OF_UNDYING));
         if (a2 == null || !su.C(minecraftClient, obj, a2.D())) {
             return;
         }
@@ -59,7 +59,7 @@ implements TotemHover {
     }
 
     private static Slot e(ScreenHandler screenHandler, Slot slot2) {
-        if (slot2 == null || !slot2.getStack().isOf(Items.field_8288) || CombatServices.visualSlotBlocked((Slot)slot2) || slot2.id < 0 || slot2.id >= screenHandler.slots.size()) {
+        if (slot2 == null || !slot2.getStack().isOf(Items.TOTEM_OF_UNDYING) || CombatServices.visualSlotBlocked((Slot)slot2) || slot2.id < 0 || slot2.id >= screenHandler.slots.size()) {
             return null;
         }
         Slot slot3 = screenHandler.slots.get(slot2.id);

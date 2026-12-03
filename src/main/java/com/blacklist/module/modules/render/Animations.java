@@ -159,7 +159,7 @@ extends Module {
             return;
         }
         swingPose.context(Animations.getMc().player, Animations.getMc().world);
-        swingPose.swing(matrixStack, (String)this.c.getValue(), arm == Arm.field_6182, f, new SwingPose.Parameters(((Double)this.F.getValue()).floatValue(), ((Double)this.T.getValue()).floatValue(), ((Double)this.s.getValue()).floatValue(), ((Double)this.n.getValue()).floatValue(), ((Double)this.f.getValue()).floatValue(), ((Double)this.m.getValue()).floatValue(), (Boolean)this.S.getValue(), ((Double)this.d.getValue()).floatValue(), ((Double)this.D.getValue()).floatValue()));
+        swingPose.swing(matrixStack, (String)this.c.getValue(), arm == Arm.LEFT, f, new SwingPose.Parameters(((Double)this.F.getValue()).floatValue(), ((Double)this.T.getValue()).floatValue(), ((Double)this.s.getValue()).floatValue(), ((Double)this.n.getValue()).floatValue(), ((Double)this.f.getValue()).floatValue(), ((Double)this.m.getValue()).floatValue(), (Boolean)this.S.getValue(), ((Double)this.d.getValue()).floatValue(), ((Double)this.D.getValue()).floatValue()));
     }
 
     public void itemSpin(MatrixStack matrixStack) {

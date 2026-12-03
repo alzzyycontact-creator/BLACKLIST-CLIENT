@@ -136,11 +136,11 @@ implements CoinRing {
             double d5 = CryptoPets.visualScale((BitcoinRenderer.Coin)coin, (double)ring.size()) * this.N[i2];
             double d6 = this.y + this.a[i2];
             Vec3d vec3d2 = vec3d.add(Math.cos(d6) * ring.radius(), -0.35 + Math.sin(this.S * 2.1 + (double)i2 * 1.7) * 0.06, Math.sin(d6) * ring.radius());
-            BlockHitResult blockHitResult2 = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
-            if (blockHitResult2.getType() == HitResult.Type.field_1332) {
+            BlockHitResult blockHitResult2 = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, minecraftClient.player));
+            if (blockHitResult2.getType() == HitResult.Type.BLOCK) {
                 vec3d2 = blockHitResult2.getPos().subtract(vec3d2.subtract(vec3d).normalize().multiply(0.3 * d5));
             }
-            Vec3d vec3d3 = (blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(0.0, -4.5, 0.0), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1347, minecraftClient.player))).getType() == HitResult.Type.field_1332 ? blockHitResult.getPos().add(0.0, 0.012, 0.0) : null;
+            Vec3d vec3d3 = (blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(0.0, -4.5, 0.0), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.ANY, minecraftClient.player))).getType() == HitResult.Type.BLOCK ? blockHitResult.getPos().add(0.0, 0.012, 0.0) : null;
             double d7 = vec3d3 == null ? 0.0 : Math.pow(Math.max(0.0, 1.0 - (vec3d2.y - vec3d3.y) / 4.5), 2.0) * 0.4 * this.N[i2];
             Quaternionf quaternionf = new Quaternionf().rotationY((float)((this.S * 1.6 + (double)i2 * 0.9 + d4) % (Math.PI * 2)));
             arrayList.add(new j(coin, vec3d2, quaternionf, d5, vec3d3, d7));

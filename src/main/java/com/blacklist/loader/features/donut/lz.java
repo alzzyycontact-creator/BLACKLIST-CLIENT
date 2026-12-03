@@ -25,7 +25,7 @@ final class lz {
     }
 
     static boolean h(ItemStack itemStack, ItemStack itemStack2) {
-        if (itemStack.isEmpty() || itemStack2.isEmpty() || !itemStack.isOf(Items.field_8204) || !itemStack2.isOf(Items.field_8204) || itemStack.get(DataComponentTypes.field_49646) == null || !Objects.equals(itemStack.get(DataComponentTypes.field_49646), itemStack2.get(DataComponentTypes.field_49646))) {
+        if (itemStack.isEmpty() || itemStack2.isEmpty() || !itemStack.isOf(Items.FILLED_MAP) || !itemStack2.isOf(Items.FILLED_MAP) || itemStack.get(DataComponentTypes.MAP_ID) == null || !Objects.equals(itemStack.get(DataComponentTypes.MAP_ID), itemStack2.get(DataComponentTypes.MAP_ID))) {
             return false;
         }
         return lz.y(itemStack, itemStack2);
@@ -39,16 +39,16 @@ final class lz {
         HashSet hashSet = new HashSet(itemStack.getComponents().getTypes());
         hashSet.addAll(itemStack2.getComponents().getTypes());
         for (ComponentType<?> componentType : hashSet) {
-            if (componentType == DataComponentTypes.field_49632 || Objects.equals(itemStack.getComponents().get(componentType), itemStack2.getComponents().get(componentType))) continue;
+            if (componentType == DataComponentTypes.LORE || Objects.equals(itemStack.getComponents().get(componentType), itemStack2.getComponents().get(componentType))) continue;
             return false;
         }
-        LoreComponent loreComponent = itemStack.get(DataComponentTypes.field_49632);
-        componentType = itemStack2.get(DataComponentTypes.field_49632);
-        if (loreComponent == null || componentType == null || loreComponent.comp_2400().equals(((LoreComponent)((Object)componentType)).comp_2400()) || loreComponent.comp_2400().size() != ((LoreComponent)((Object)componentType)).comp_2400().size() || loreComponent.comp_2400().size() > 32 || loreComponent.comp_2401().size() != loreComponent.comp_2400().size() || ((LoreComponent)((Object)componentType)).comp_2401().size() != ((LoreComponent)((Object)componentType)).comp_2400().size()) {
+        LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
+        componentType = itemStack2.get(DataComponentTypes.LORE);
+        if (loreComponent == null || componentType == null || loreComponent.lines().equals(((LoreComponent)((Object)componentType)).lines()) || loreComponent.lines().size() != ((LoreComponent)((Object)componentType)).lines().size() || loreComponent.lines().size() > 32 || loreComponent.styledLines().size() != loreComponent.lines().size() || ((LoreComponent)((Object)componentType)).styledLines().size() != ((LoreComponent)((Object)componentType)).lines().size()) {
             return false;
         }
-        for (int i2 = 0; i2 < loreComponent.comp_2400().size(); ++i2) {
-            if (lz.H(loreComponent.comp_2400().get(i2), ((LoreComponent)((Object)componentType)).comp_2400().get(i2)) && lz.H(loreComponent.comp_2401().get(i2), ((LoreComponent)((Object)componentType)).comp_2401().get(i2))) continue;
+        for (int i2 = 0; i2 < loreComponent.lines().size(); ++i2) {
+            if (lz.H(loreComponent.lines().get(i2), ((LoreComponent)((Object)componentType)).lines().get(i2)) && lz.H(loreComponent.styledLines().get(i2), ((LoreComponent)((Object)componentType)).styledLines().get(i2))) continue;
             return false;
         }
         return true;
@@ -126,16 +126,16 @@ final class lz {
     }
 
     static String d(ItemStack itemStack) {
-        LoreComponent loreComponent = itemStack.get(DataComponentTypes.field_49632);
+        LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
         if (loreComponent == null) {
             return "absent";
         }
         StringBuilder stringBuilder = new StringBuilder();
-        for (Text text : loreComponent.comp_2400().stream().limit(8L).toList()) {
+        for (Text text : loreComponent.lines().stream().limit(8L).toList()) {
             String string = text.toString().replace('\n', ' ').replace('\r', ' ');
             stringBuilder.append('[').append(string, 0, Math.min(string.length(), 256)).append(']');
         }
-        return "lines=" + loreComponent.comp_2400().size() + String.valueOf(stringBuilder);
+        return "lines=" + loreComponent.lines().size() + String.valueOf(stringBuilder);
     }
 }
 

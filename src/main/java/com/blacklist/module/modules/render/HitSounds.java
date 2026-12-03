@@ -203,7 +203,7 @@ extends Module {
 
     private PositionedSoundInstance H(String string) {
         float f = (float)Math.clamp((Double)this.D.getValue() + ThreadLocalRandom.current().nextDouble(-1.0, 1.0) * (Double)this.u.getValue(), 0.5, 2.0);
-        return new PositionedSoundInstance(HitSounds.soundId(string), SoundCategory.field_15248, ((Double)this.P.getValue()).floatValue(), f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.field_5478, 0.0, 0.0, 0.0, true);
+        return new PositionedSoundInstance(HitSounds.soundId(string), SoundCategory.PLAYERS, ((Double)this.P.getValue()).floatValue(), f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.NONE, 0.0, 0.0, 0.0, true);
     }
 
     public void onAttack(Entity entity2) {
@@ -274,7 +274,7 @@ extends Module {
             minecraftClient.getSoundManager().play((SoundInstance)this.z);
         }
         Sound sound2 = this.A.getSound();
-        String string2 = (bl ? "Preview" : "Attack received") + "; sound=" + String.valueOf(this.selectedSound()) + ", playback=" + String.valueOf(playResult) + ", moduleVolume=" + String.valueOf(this.P.getValue()) + ", Players/Master gain=" + minecraftClient.options.getSoundVolume(SoundCategory.field_15248) + ", resolved sample=" + String.valueOf(sound2 == null ? "unresolved" : sound2.getIdentifier()) + ", resolved volume=" + (sound2 == null ? 0.0f : this.A.getVolume()) + ", resolved pitch=" + (sound2 == null ? 0.0f : this.A.getPitch());
+        String string2 = (bl ? "Preview" : "Attack received") + "; sound=" + String.valueOf(this.selectedSound()) + ", playback=" + String.valueOf(playResult) + ", moduleVolume=" + String.valueOf(this.P.getValue()) + ", Players/Master gain=" + minecraftClient.options.getSoundVolume(SoundCategory.PLAYERS) + ", resolved sample=" + String.valueOf(sound2 == null ? "unresolved" : sound2.getIdentifier()) + ", resolved volume=" + (sound2 == null ? 0.0f : this.A.getVolume()) + ", resolved pitch=" + (sound2 == null ? 0.0f : this.A.getPitch());
         if (bl) {
             BlacklistLog.info("HitSounds", string2, new Object[0]);
         } else {

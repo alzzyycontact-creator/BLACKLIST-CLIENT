@@ -272,7 +272,7 @@ public final class ms {
         String[] stringArray = new String[9];
         for (int i2 = 0; i2 < 9; ++i2) {
             Item item2 = s10.V(bl, i2);
-            stringArray[i2] = ms.j(item2 == null ? Items.field_8407 : item2);
+            stringArray[i2] = ms.j(item2 == null ? Items.PAPER : item2);
         }
         return stringArray;
     }

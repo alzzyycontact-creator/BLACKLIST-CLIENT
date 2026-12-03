@@ -32,10 +32,10 @@ public abstract class BoobsArmorLayerMixin {
         if (!(featureRendererContext instanceof PlayerEntityRenderer)) {
             return;
         }
-        Boobs.mark(equipmentModelData.comp_4543(), 2);
-        Boobs.mark(equipmentModelData2.comp_4543(), 2);
-        Boobs.mark(equipmentModelData.comp_4544(), 3);
-        Boobs.mark(equipmentModelData2.comp_4544(), 3);
+        Boobs.mark(equipmentModelData.chest(), 2);
+        Boobs.mark(equipmentModelData2.chest(), 2);
+        Boobs.mark(equipmentModelData.legs(), 3);
+        Boobs.mark(equipmentModelData2.legs(), 3);
     }
 }
 

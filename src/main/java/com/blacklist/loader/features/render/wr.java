@@ -244,7 +244,7 @@ implements FriendPair {
 
         void D(boolean bl) {
             this.O.setSneaking(bl);
-            this.O.setPose(bl ? EntityPose.field_18081 : EntityPose.field_18076);
+            this.O.setPose(bl ? EntityPose.CROUCHING : EntityPose.STANDING);
         }
 
         String t() {
@@ -270,7 +270,7 @@ implements FriendPair {
             }
             this.c = "Looking up " + string + "...";
             MinecraftClient minecraftClient = wr.M();
-            CompletableFuture.supplyAsync(() -> minecraftClient.getApiServices().comp_4624().getProfileByName(string), Util.getDownloadWorkerExecutor()).whenComplete((optional, throwable) -> minecraftClient.execute(() -> this.G(l9, string, (Optional<GameProfile>)optional, (Throwable)throwable)));
+            CompletableFuture.supplyAsync(() -> minecraftClient.getApiServices().profileResolver().getProfileByName(string), Util.getDownloadWorkerExecutor()).whenComplete((optional, throwable) -> minecraftClient.execute(() -> this.G(l9, string, (Optional<GameProfile>)optional, (Throwable)throwable)));
         }
 
         void G(long l5, String string, Optional<GameProfile> optional, Throwable throwable) {

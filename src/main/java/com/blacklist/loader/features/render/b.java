@@ -110,9 +110,9 @@ implements KillFinishers {
 
     public void damage(EntityDamageS2CPacket entityDamageS2CPacket) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        Entity entity = minecraftClient.world.getEntityById(entityDamageS2CPacket.comp_1267());
+        Entity entity = minecraftClient.world.getEntityById(entityDamageS2CPacket.entityId());
         if (entity instanceof PlayerEntity && entity != minecraftClient.player) {
-            this.c.damage((Object)entity, entityDamageS2CPacket.comp_1269() == minecraftClient.player.getId(), VisualClock.tickTime());
+            this.c.damage((Object)entity, entityDamageS2CPacket.sourceCauseId() == minecraftClient.player.getId(), VisualClock.tickTime());
         }
     }
 
@@ -170,7 +170,7 @@ implements KillFinishers {
         }
         long l5 = abstractClientPlayerEntity.getUuid().getMostSignificantBits() ^ abstractClientPlayerEntity.getUuid().getLeastSignificantBits() ^ ++this.t;
         double d3 = Math.toRadians(abstractClientPlayerEntity.bodyYaw);
-        w3 w32 = new w3(j2, abstractClientPlayerEntity.getEntityPos(), d3, d2, l5, abstractClientPlayerEntity.getSkin().comp_1629() == PlayerSkinType.field_41122);
+        w3 w32 = new w3(j2, abstractClientPlayerEntity.getEntityPos(), d3, d2, l5, abstractClientPlayerEntity.getSkin().model() == PlayerSkinType.SLIM);
         List<z> list = this.z.stream().filter(z2 -> !z2.C()).toList();
         if (list.size() >= 4) {
             list.getFirst().r(d2);
@@ -181,7 +181,7 @@ implements KillFinishers {
         }
         z z3 = new z(abstractClientPlayerEntity, w32, n3, n2, options.bloom(), options.sound(), options.volume());
         this.z.add(z3);
-        this.H(z3, j2 == w3.j.X ? SoundEvents.field_15013 : (j2 == w3.j.Q ? SoundEvents.field_42556 : (j2 == w3.j.z ? SoundEvents.field_27853 : (j2 == w3.j.Y ? SoundEvents.field_14725.comp_349() : (j2 == w3.j.I ? SoundEvents.field_14706 : (j2 == w3.j.n ? SoundEvents.field_14649 : SoundEvents.field_43154))))), 0.8f);
+        this.H(z3, j2 == w3.j.X ? SoundEvents.ITEM_FIRECHARGE_USE : (j2 == w3.j.Q ? SoundEvents.BLOCK_CHERRY_LEAVES_BREAK : (j2 == w3.j.z ? SoundEvents.ENTITY_PLAYER_HURT_FREEZE : (j2 == w3.j.Y ? SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value() : (j2 == w3.j.I ? SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP : (j2 == w3.j.n ? SoundEvents.ENTITY_IRON_GOLEM_ATTACK : SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE))))), 0.8f);
         BlacklistLog.debug((String)"KillFX", (String)"Confirmed player death: id={}, style={}, source=recent observed server damage", (Object[])new Object[]{abstractClientPlayerEntity.getId(), j2});
     }
 
@@ -242,68 +242,68 @@ implements KillFinishers {
             case b: {
                 x[] xArray2 = new x[1];
                 xArray = xArray2;
-                xArray2[0] = new x(0.85, SoundEvents.field_14896.comp_349(), 1.25f);
+                xArray2[0] = new x(0.85, SoundEvents.ITEM_TRIDENT_THUNDER.value(), 1.25f);
                 break;
             }
             case T: {
                 x[] xArray3 = new x[1];
                 xArray = xArray3;
-                xArray3[0] = new x(1.9, SoundEvents.field_23117.comp_349(), 1.25f);
+                xArray3[0] = new x(1.9, SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE.value(), 1.25f);
                 break;
             }
             case I: {
                 x[] xArray4 = new x[1];
                 xArray = xArray4;
-                xArray4[0] = new x(1.62, SoundEvents.field_14794, 1.25f);
+                xArray4[0] = new x(1.62, SoundEvents.ENTITY_PLAYER_BIG_FALL, 1.25f);
                 break;
             }
             case n: {
                 x[] xArray5 = new x[1];
                 xArray = xArray5;
-                xArray5[0] = new x(1.56, SoundEvents.field_14833, 1.25f);
+                xArray5[0] = new x(1.56, SoundEvents.BLOCK_ANVIL_LAND, 1.25f);
                 break;
             }
             case l: {
                 x[] xArray6 = new x[1];
                 xArray = xArray6;
-                xArray6[0] = new x(1.85, SoundEvents.field_43154, 1.25f);
+                xArray6[0] = new x(1.85, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 1.25f);
                 break;
             }
             case X: {
                 x[] xArray7 = new x[1];
                 xArray = xArray7;
-                xArray7[0] = new x(1.25, SoundEvents.field_19344, 1.25f);
+                xArray7[0] = new x(1.25, SoundEvents.BLOCK_BEACON_DEACTIVATE, 1.25f);
                 break;
             }
             case Q: {
                 x[] xArray8 = new x[3];
-                xArray8[0] = new x(1.0, SoundEvents.field_14703, 1.4f);
-                xArray8[1] = new x(3.2, SoundEvents.field_49049.comp_349(), 1.1f);
+                xArray8[0] = new x(1.0, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.4f);
+                xArray8[1] = new x(3.2, SoundEvents.ENTITY_BREEZE_WIND_BURST.value(), 1.1f);
                 xArray = xArray8;
-                xArray8[2] = new x(5.0, SoundEvents.field_26980, 0.9f);
+                xArray8[2] = new x(5.0, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, 0.9f);
                 break;
             }
             case z: {
                 x[] xArray9 = new x[3];
-                xArray9[0] = new x(0.95, SoundEvents.field_26980, 1.6f);
-                xArray9[1] = new x(1.32, SoundEvents.field_15081, 0.75f);
+                xArray9[0] = new x(0.95, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, 1.6f);
+                xArray9[1] = new x(1.32, SoundEvents.BLOCK_GLASS_BREAK, 0.75f);
                 xArray = xArray9;
-                xArray9[2] = new x(1.87, SoundEvents.field_26943, 1.3f);
+                xArray9[2] = new x(1.87, SoundEvents.BLOCK_AMETHYST_CLUSTER_FALL, 1.3f);
                 break;
             }
             case Y: {
                 x[] xArray10 = new x[10];
-                xArray10[0] = new x(0.7, SoundEvents.field_14725.comp_349(), 0.75f);
-                xArray10[1] = new x(1.1, SoundEvents.field_14725.comp_349(), 0.9f);
-                xArray10[2] = new x(1.45, SoundEvents.field_14725.comp_349(), 1.05f);
-                xArray10[3] = new x(1.75, SoundEvents.field_14725.comp_349(), 1.25f);
-                xArray10[4] = new x(2.0, SoundEvents.field_14725.comp_349(), 1.5f);
-                xArray10[5] = new x(2.3, SoundEvents.field_14627, 1.6f);
-                xArray10[6] = new x(2.6, SoundEvents.field_14624.comp_349(), 0.5f);
-                xArray10[7] = new x(2.64, SoundEvents.field_18310.comp_349(), 0.5f);
-                xArray10[8] = new x(2.82, SoundEvents.field_49924, 0.8f);
+                xArray10[0] = new x(0.7, SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 0.75f);
+                xArray10[1] = new x(1.1, SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 0.9f);
+                xArray10[2] = new x(1.45, SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 1.05f);
+                xArray10[3] = new x(1.75, SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 1.25f);
+                xArray10[4] = new x(2.0, SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 1.5f);
+                xArray10[5] = new x(2.3, SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.6f);
+                xArray10[6] = new x(2.6, SoundEvents.BLOCK_NOTE_BLOCK_BASS.value(), 0.5f);
+                xArray10[7] = new x(2.64, SoundEvents.BLOCK_NOTE_BLOCK_DIDGERIDOO.value(), 0.5f);
+                xArray10[8] = new x(2.82, SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, 0.8f);
                 xArray = xArray10;
-                xArray10[9] = new x(3.25, SoundEvents.field_15008, 0.85f);
+                xArray10[9] = new x(3.25, SoundEvents.ENTITY_VILLAGER_NO, 0.85f);
             }
         }
         return xArray;
@@ -314,7 +314,7 @@ implements KillFinishers {
             return;
         }
         Vec3d vec3d = z2.T.P;
-        MinecraftClient.getInstance().world.playSoundClient(vec3d.x, vec3d.y, vec3d.z, soundEvent, SoundCategory.field_15248, (float)z2.c, f2, false);
+        MinecraftClient.getInstance().world.playSoundClient(vec3d.x, vec3d.y, vec3d.z, soundEvent, SoundCategory.PLAYERS, (float)z2.c, f2, false);
     }
 
     public void endFrame() {

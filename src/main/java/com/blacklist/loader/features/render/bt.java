@@ -173,7 +173,7 @@ wu.x {
         ChunkPos chunkPos = minecraftClient.player.getChunkPos();
         this.t.keySet().removeIf(l5 -> {
             ChunkPos chunkPos2 = new ChunkPos((long)l5);
-            return Math.abs((long)chunkPos2.x - (long)chunkPos.x) > (long)this.Z.q() || Math.abs((long)chunkPos2.z - (long)chunkPos.z) > (long)this.Z.q() || minecraftClient.world.method_2935().getWorldChunk(chunkPos2.x, chunkPos2.z) == null;
+            return Math.abs((long)chunkPos2.x - (long)chunkPos.x) > (long)this.Z.q() || Math.abs((long)chunkPos2.z - (long)chunkPos.z) > (long)this.Z.q() || minecraftClient.world.getChunkManager().getWorldChunk(chunkPos2.x, chunkPos2.z) == null;
         });
     }
 
@@ -309,11 +309,11 @@ wu.x {
 
     public static boolean h(BlockState blockState, int n2, boolean bl) {
         wt.i i2 = wt.q(blockState, n2, bl);
-        return i2 != wt.i.q && i2 != wt.i.v || blockState.isOf(Blocks.field_10260);
+        return i2 != wt.i.q && i2 != wt.i.v || blockState.isOf(Blocks.SPAWNER);
     }
 
     public static boolean H(BlockState blockState) {
-        return blockState.isOf(Blocks.field_28888) || blockState.isOf(Blocks.field_10340) || blockState.isOf(Blocks.field_10515) || blockState.isOf(Blocks.field_10471);
+        return blockState.isOf(Blocks.DEEPSLATE) || blockState.isOf(Blocks.STONE) || blockState.isOf(Blocks.NETHERRACK) || blockState.isOf(Blocks.END_STONE);
     }
 
     private void Y(BlockPos blockPos, BlockState blockState, gp.p p2) {
@@ -365,7 +365,7 @@ wu.x {
             if (!this.P(clientWorld)) {
                 return;
             }
-            if (clientWorld.method_2935().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4) == null) {
+            if (clientWorld.getChunkManager().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4) == null) {
                 return;
             }
             this.Y(blockPos, blockState, gp.p.X);

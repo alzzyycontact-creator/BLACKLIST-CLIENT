@@ -263,8 +263,8 @@ public final class w {
         }
         for (Slot slot : com.blacklist.loader.features.donut.w.T.slots) {
             if (slot.inventory == minecraftClient.player.getInventory() || !slot.getStack().isOf(C)) continue;
-            LoreComponent loreComponent = slot.getStack().get(DataComponentTypes.field_49632);
-            List<String> list = loreComponent == null ? List.of() : loreComponent.comp_2400().stream().map(Text::getString).toList();
+            LoreComponent loreComponent = slot.getStack().get(DataComponentTypes.LORE);
+            List<String> list = loreComponent == null ? List.of() : loreComponent.lines().stream().map(Text::getString).toList();
             ln.e e2 = ln.g(list);
             if (e2 != ln.e.a) {
                 if (e2 == ln.e.X && !N) {

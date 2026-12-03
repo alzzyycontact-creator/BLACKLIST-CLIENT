@@ -24,7 +24,7 @@ public final class RenderFrameContext {
     private static final Matrix4f b = new Matrix4f();
     private static final Matrix4f s = new Matrix4f();
     private static final Vector4f r = new Vector4f();
-    private static CameraSubmersionType M = CameraSubmersionType.field_27888;
+    private static CameraSubmersionType M = CameraSubmersionType.NONE;
     private static boolean K;
     private static float N;
     private static float G;

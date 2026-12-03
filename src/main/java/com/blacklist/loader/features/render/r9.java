@@ -82,7 +82,7 @@ implements OreMarkers {
             if (n11 * n11 + (n7 = r9.d(n8)) * n7 + (n6 = r9.d(n9)) * n6 <= n2 * n2) {
                 Block block;
                 mutable.set(this.H.getX() + n11, this.H.getY() + n7, this.H.getZ() + n6);
-                WorldChunk worldChunk = minecraftClient.world.method_2935().getWorldChunk(mutable.getX() >> 4, mutable.getZ() >> 4);
+                WorldChunk worldChunk = minecraftClient.world.getChunkManager().getWorldChunk(mutable.getX() >> 4, mutable.getZ() >> 4);
                 if (worldChunk != null && mutable.getY() >= minecraftClient.world.getBottomY() && mutable.getY() <= minecraftClient.world.getTopYInclusive() && set.contains(block = worldChunk.getBlockState(mutable).getBlock())) {
                     int n12 = 0xFF000000 | (Integer)settings.colors().get(block);
                     this.f.add(new z(mutable.toImmutable(), block, n12, mutable.getSquaredDistance(this.H), 0));
@@ -128,7 +128,7 @@ implements OreMarkers {
                 for (int i4 = -1; i4 <= 1; ++i4) {
                     for (int i5 = -1; i5 <= 1; ++i5) {
                         for (int i6 = -1; i6 <= 1; ++i6) {
-                            Integer n3 = (Integer)hashMap.get(blockPos.method_10069(i4, i5, i6));
+                            Integer n3 = (Integer)hashMap.get(blockPos.add(i4, i5, i6));
                             if (n3 == null || blArray[n3] || !r9.Q(map, this.F.get(n3).I()).equals(string)) continue;
                             blArray[n3.intValue()] = true;
                             arrayDeque.add(n3);
@@ -164,7 +164,7 @@ implements OreMarkers {
                 Vec3d vec3d2;
                 double d3;
                 BlockPos blockPos = z2.s();
-                WorldChunk worldChunk = minecraftClient.world.method_2935().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
+                WorldChunk worldChunk = minecraftClient.world.getChunkManager().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
                 if (worldChunk == null || worldChunk.getBlockState(blockPos).getBlock() != z2.I() || (d3 = vec3d.distanceTo(vec3d2 = Vec3d.ofCenter(blockPos))) >= d2) continue;
                 if (n2++ < ((Double)settings.maxOres().getValue()).intValue()) {
                     int n4 = (Boolean)settings.oreColors().getValue() != false ? ColorUtil.fade((int)z2.e(), (double)EspStyle.fade((double)d3, (double)d2)) : espStyle.color(z2.e(), d3, d2, 1.0, blockPos.hashCode());

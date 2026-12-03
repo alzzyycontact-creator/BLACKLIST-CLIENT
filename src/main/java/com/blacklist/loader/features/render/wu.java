@@ -55,7 +55,7 @@ final class wu {
     private final ChunkScanCursor.Source<WorldChunk> A = new ChunkScanCursor.Source<WorldChunk>(){
 
         public WorldChunk p(int n2, int n3) {
-            return wu.this.w.method_2935().getWorldChunk(n2, n3);
+            return wu.this.w.getChunkManager().getWorldChunk(n2, n3);
         }
 
         public boolean due(int n2, int n3) {
@@ -258,7 +258,7 @@ final class wu {
         this.t.z(l5 -> {
             int n5 = ChunkPos.getPackedX(l5);
             int n6 = ChunkPos.getPackedZ(l5);
-            return Math.abs((long)n5 - (long)n3) <= (long)n2 && Math.abs((long)n6 - (long)n4) <= (long)n2 && this.w.method_2935().getWorldChunk(n5, n6) != null;
+            return Math.abs((long)n5 - (long)n3) <= (long)n2 && Math.abs((long)n6 - (long)n4) <= (long)n2 && this.w.getChunkManager().getWorldChunk(n5, n6) != null;
         }, this.q);
         this.S.A();
         this.h.step(this.A, n3, n4, n2, this.D.sectionsPerTick());
@@ -316,7 +316,7 @@ final class wu {
                 minecraftClient.getMessageHandler().onGameMessage(((wl)object).v(this.D.name(), ChunkPos.getPackedX(b4.p()), ChunkPos.getPackedZ(b4.p()), this.S.o(), d2), false);
             }
             if (this.D.alertSound()) {
-                minecraftClient.player.playSound(SoundEvents.field_14627, 1.0f, 1.0f);
+                minecraftClient.player.playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
             }
             return;
         }
@@ -346,7 +346,7 @@ final class wu {
                 long l5 = q2.W;
                 rd.b b3 = map.get(l5);
                 ChunkPos chunkPos = new ChunkPos(l5);
-                if (b3 == null || this.w.method_2935().getWorldChunk(chunkPos.x, chunkPos.z) == null) continue;
+                if (b3 == null || this.w.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) == null) continue;
                 double d4 = Math.sqrt(wu.K(l5));
                 int n3 = espStyle.color(this.S.o(), d4, d3, 1.0, chunkPos.hashCode());
                 Box box2 = new Box(chunkPos.getStartX(), d2, chunkPos.getStartZ(), chunkPos.getStartX() + 16, d2 + 0.35, chunkPos.getStartZ() + 16);

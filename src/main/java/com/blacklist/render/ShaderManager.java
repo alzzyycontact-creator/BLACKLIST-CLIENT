@@ -9,7 +9,7 @@
  *  com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription
  *  com.mojang.blaze3d.platform.DepthTestFunction
  *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.gl.UniformType
  *  net.minecraft.client.gl.RenderPipelines
  *  net.minecraft.client.render.VertexFormats
@@ -39,18 +39,18 @@ public final class ShaderManager {
     public static final RenderPipeline BLUR_PANEL = ShaderManager.i();
 
     private static RenderPipeline i() {
-        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withSampler("Source").withUniform("PanelParameters", UniformType.field_60031).withBlend(BlendFunction.TRANSLUCENT).withLocation(Identifier.of((String)"blacklist-client", (String)"blur_panel")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"post/fullscreen")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"post/blur_panel")).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+        return RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withSampler("Source").withUniform("PanelParameters", UniformType.UNIFORM_BUFFER).withBlend(BlendFunction.TRANSLUCENT).withLocation(Identifier.of((String)"blacklist-client", (String)"blur_panel")).withVertexShader(Identifier.of((String)"blacklist-client", (String)"post/fullscreen")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"post/blur_panel")).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     }
 
     private static RenderPipeline e(String string, String string2, boolean bl) {
         RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[0]).withSampler("Source");
         if (!string2.equals("copy")) {
-            builder.withUniform("PostParameters", UniformType.field_60031);
+            builder.withUniform("PostParameters", UniformType.UNIFORM_BUFFER);
         }
         if (bl) {
             builder.withBlend(BlendFunction.ADDITIVE);
         }
-        return builder.withLocation(Identifier.of((String)"blacklist-client", (String)string)).withVertexShader(Identifier.of((String)"blacklist-client", (String)"post/fullscreen")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)("post/" + string2))).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+        return builder.withLocation(Identifier.of((String)"blacklist-client", (String)string)).withVertexShader(Identifier.of((String)"blacklist-client", (String)"post/fullscreen")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)("post/" + string2))).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     }
 
     public static RenderPipeline.Builder copy(RenderPipeline renderPipeline) {
@@ -64,8 +64,8 @@ public final class ShaderManager {
             }
             builder.withUniform(uniformDescription.name(), uniformDescription.type(), uniformDescription.textureFormat());
         }
-        renderPipeline.getShaderDefines().comp_3104().forEach(arg_0 -> ((RenderPipeline.Builder)builder).withShaderDefine(arg_0));
-        renderPipeline.getShaderDefines().comp_3103().forEach((string, string2) -> builder.withShaderDefine(string, Float.parseFloat(string2)));
+        renderPipeline.getShaderDefines().flags().forEach(arg_0 -> ((RenderPipeline.Builder)builder).withShaderDefine(arg_0));
+        renderPipeline.getShaderDefines().values().forEach((string, string2) -> builder.withShaderDefine(string, Float.parseFloat(string2)));
         return builder;
     }
 

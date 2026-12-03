@@ -672,8 +672,8 @@ implements WorkspaceHost {
     }
 
     private Click n(Click click2) {
-        Vector2f vector2f = this.K(click2.comp_4798(), click2.comp_4799());
-        return new Click((double)vector2f.x, (double)vector2f.y, click2.comp_4800());
+        Vector2f vector2f = this.K(click2.x(), click2.y());
+        return new Click((double)vector2f.x, (double)vector2f.y, click2.buttonInfo());
     }
 
     private WorkspaceView p() {
@@ -1232,29 +1232,29 @@ implements WorkspaceHost {
         if (workspaceView != null && workspaceView.modal()) {
             return workspaceView.mouseClicked(click2, bl);
         }
-        if (MenuServices.worldMenuGrab(this, click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2), this.h)) {
+        if (MenuServices.worldMenuGrab(this, click2.x(), click2.y(), KeyCodes.button(click2), this.h)) {
             if (workspaceView != null) {
                 workspaceView.blurFocus();
             }
             return true;
         }
         for (Button button : this.Q) {
-            if (!this.accepts(button, click2.comp_4798(), click2.comp_4799())) continue;
+            if (!this.accepts(button, click2.x(), click2.y())) continue;
             if (button.selected && this.e.equals("Modules")) {
-                return button.click(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2));
+                return button.click(click2.x(), click2.y(), KeyCodes.button(click2));
             }
             return super.mouseClicked(click2, bl);
         }
-        if (this.h.containsSidebar(click2.comp_4798(), click2.comp_4799())) {
+        if (this.h.containsSidebar(click2.x(), click2.y())) {
             if (workspaceView != null) {
                 workspaceView.blurFocus();
             }
             return super.mouseClicked(click2, bl);
         }
-        if (this.t() > 0.2 && this.m.contains(click2.comp_4798(), click2.comp_4799()) && click2.comp_4798() < (double)this.g()) {
+        if (this.t() > 0.2 && this.m.contains(click2.x(), click2.y()) && click2.x() < (double)this.g()) {
             return super.mouseClicked(click2, bl);
         }
-        boolean bl3 = this.O != null ? this.h.containsWorkspace(click2.comp_4798(), click2.comp_4799()) : (bl2 = this.t() > 0.2 && (!this.D || this.h.columns()) && click2.comp_4798() >= (double)this.h.moduleInspectorClipLeft(this.K) && click2.comp_4798() < (double)this.g() && click2.comp_4799() >= (double)this.w() && click2.comp_4799() < (double)this.H());
+        boolean bl3 = this.O != null ? this.h.containsWorkspace(click2.x(), click2.y()) : (bl2 = this.t() > 0.2 && (!this.D || this.h.columns()) && click2.x() >= (double)this.h.moduleInspectorClipLeft(this.K) && click2.x() < (double)this.g() && click2.y() >= (double)this.w() && click2.y() < (double)this.H());
         if (workspaceView != null && bl2) {
             if (this.focused != null) {
                 this.focused.blur();
@@ -1350,7 +1350,7 @@ implements WorkspaceHost {
         if (ClickGui.closeOnEscape(KeyCodes.key(keyInput), workspaceView == null ? null : workspaceView.currentFocus(), this.focused, this::close)) {
             return true;
         }
-        if (this.Y != null && this.e.equals("Modules") && this.focused == this.Y && (workspaceView == null || !workspaceView.modal()) && KeyCodes.key(keyInput) == 258 && (keyInput.comp_4797() & 1) == 0 && this.Y.acceptCompletion()) {
+        if (this.Y != null && this.e.equals("Modules") && this.focused == this.Y && (workspaceView == null || !workspaceView.modal()) && KeyCodes.key(keyInput) == 258 && (keyInput.modifiers() & 1) == 0 && this.Y.acceptCompletion()) {
             return true;
         }
         if (!(KeyCodes.key(keyInput) != 258 || workspaceView != null && workspaceView.modal())) {
@@ -1362,7 +1362,7 @@ implements WorkspaceHost {
                 arrayList.addAll(workspaceView.keyboardControls());
             }
             Component component2 = workspaceView != null && workspaceView.currentFocus() != null ? workspaceView.currentFocus() : this.focused;
-            int n3 = n2 = (keyInput.comp_4797() & 1) != 0 ? -1 : 1;
+            int n3 = n2 = (keyInput.modifiers() & 1) != 0 ? -1 : 1;
             int n4 = component2 == null ? (n2 > 0 ? -1 : 0) : (n = arrayList.indexOf(component2));
             if (this.focused != null) {
                 this.focused.blur();
@@ -1404,8 +1404,8 @@ implements WorkspaceHost {
         if (this.u || this.D) {
             return true;
         }
-        Vector2f vector2f = this.K(click2.comp_4798(), click2.comp_4799());
-        Vector2f vector2f2 = this.K(click2.comp_4798() - d, click2.comp_4799() - d2);
+        Vector2f vector2f = this.K(click2.x(), click2.y());
+        Vector2f vector2f2 = this.K(click2.x() - d, click2.y() - d2);
         click2 = this.n(click2);
         d = vector2f.x - vector2f2.x;
         d2 = vector2f.y - vector2f2.y;

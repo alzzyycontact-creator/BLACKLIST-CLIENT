@@ -39,7 +39,7 @@ public class GuiChatAnimationMixin {
         if (guiAnimation == null || !guiAnimation.chat() || minecraftClient.currentScreen instanceof ChatScreen) {
             return (Boolean)operation.call(new Object[]{backend, n, Float.valueOf(f), orderedText});
         }
-        double d = Math.clamp((double)((float)(minecraftClient.inGameHud.getTicks() - visible.comp_895()) + minecraftClient.getRenderTickCounter().getTickProgress(false)) / 9.0, 0.0, 1.0);
+        double d = Math.clamp((double)((float)(minecraftClient.inGameHud.getTicks() - visible.addedTime()) + minecraftClient.getRenderTickCounter().getTickProgress(false)) / 9.0, 0.0, 1.0);
         float f2 = (float)(1.0 - Math.pow(1.0 - d, 3.0));
         float f3 = -8.0f * (1.0f - f2);
         backend.updatePose(matrix3x2f -> matrix3x2f.translate(f3, 0.0f));

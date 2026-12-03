@@ -77,7 +77,7 @@ extends Module {
         if (!this.isRuntimeActive() || mc == null || DistanceFog.mc.world == null) {
             return false;
         }
-        return this.dimension.is("All") || DistanceFog.mc.world.getDimension().comp_5220() == DimensionType.Skybox.field_64386;
+        return this.dimension.is("All") || DistanceFog.mc.world.getDimension().skybox() == DimensionType.Skybox.OVERWORLD;
     }
 
     public static boolean clearsSky() {
@@ -101,7 +101,7 @@ extends Module {
         double d = 1.0;
         if (((Boolean)this.underground.getValue()).booleanValue()) {
             BlockPos blockPos = BlockPos.ofFloored((Position)DistanceFog.mc.gameRenderer.getCamera().getCameraPos());
-            d = DistanceFog.mc.world.isChunkLoaded(blockPos) ? Math.clamp((double)(DistanceFog.mc.world.getLightLevel(LightType.field_9284, blockPos) - 3) / 7.0, 0.0, 1.0) : this.d;
+            d = DistanceFog.mc.world.isChunkLoaded(blockPos) ? Math.clamp((double)(DistanceFog.mc.world.getLightLevel(LightType.SKY, blockPos) - 3) / 7.0, 0.0, 1.0) : this.d;
         }
         this.d += Math.clamp(d - this.d, -0.04, 0.04);
         if (this.A++ % 100 == 0 && Math.abs(d - this.d) > 0.5) {

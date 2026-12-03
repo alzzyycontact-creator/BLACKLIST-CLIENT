@@ -17,7 +17,7 @@ public final class w {
         double d2 = itemStack.getMiningSpeedMultiplier(blockState);
         if (d2 > 1.0) {
             for (RegistryEntry<Enchantment> registryEntry : itemStack.getEnchantments().getEnchantments()) {
-                if (!registryEntry.matchesKey(Enchantments.field_9131)) continue;
+                if (!registryEntry.matchesKey(Enchantments.EFFICIENCY)) continue;
                 int n2 = itemStack.getEnchantments().getLevel(registryEntry);
                 d2 += (double)n2 * (double)n2 + 1.0;
             }

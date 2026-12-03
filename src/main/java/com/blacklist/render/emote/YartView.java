@@ -57,14 +57,14 @@ public final class YartView {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public static boolean render(AbstractClientPlayerEntity abstractClientPlayerEntity, Hand hand, float f, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n) {
-        if (hand != Hand.field_5808 || abstractClientPlayerEntity != MinecraftClient.getInstance().player) {
+        if (hand != Hand.MAIN_HAND || abstractClientPlayerEntity != MinecraftClient.getInstance().player) {
             return false;
         }
         YartHit.View view = YartHit.view(f);
         if (view == null || !YartView.w(view) || !YartRenderer.ready(view.prop())) {
             return false;
         }
-        int n2 = abstractClientPlayerEntity.getMainArm() == Arm.field_6183 ? 1 : -1;
+        int n2 = abstractClientPlayerEntity.getMainArm() == Arm.RIGHT ? 1 : -1;
         float[][] fArray = view.prop() == HitProp.VAPE ? N : k;
         float f2 = view.age();
         float[] fArray2 = YartView.m(fArray[0], fArray[2], YartView.J(3.0f, 10.0f, f2));
@@ -86,7 +86,7 @@ public final class YartView {
     }
 
     public static void lower(AbstractClientPlayerEntity abstractClientPlayerEntity, Hand hand, float f, MatrixStack matrixStack) {
-        if (hand != Hand.field_5808 || abstractClientPlayerEntity != MinecraftClient.getInstance().player) {
+        if (hand != Hand.MAIN_HAND || abstractClientPlayerEntity != MinecraftClient.getInstance().player) {
             return;
         }
         YartHit.View view = YartHit.view(f);

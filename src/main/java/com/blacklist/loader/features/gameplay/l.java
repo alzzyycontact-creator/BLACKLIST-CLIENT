@@ -127,8 +127,8 @@ implements ElytraHold {
                 BlacklistLog.debug((String)"ElytraMotion", (String)"Holding near Aura target", (Object[])new Object[0]);
             }
             this.i = true;
-            if (this.E.swapChestplate() && this.r < 0 && minecraftClient.player.getEquippedStack(EquipmentSlot.field_6174).isOf(Items.field_8833) && this.J()) {
-                InteractionController.requestUse((Module)module, this::l, () -> this.E.shouldFreeze() && this.E.swapChestplate() && this.J() && minecraftClient.player.getEquippedStack(EquipmentSlot.field_6174).isOf(Items.field_8833));
+            if (this.E.swapChestplate() && this.r < 0 && minecraftClient.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA) && this.J()) {
+                InteractionController.requestUse((Module)module, this::l, () -> this.E.shouldFreeze() && this.E.swapChestplate() && this.J() && minecraftClient.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA));
             }
             return;
         }
@@ -161,7 +161,7 @@ implements ElytraHold {
     private boolean Z() {
         MinecraftClient minecraftClient = l.e();
         AirStuck airStuck = AirStuck.getInstance();
-        return this.M() && MovementControl.canMove() && InteractionController.allowed() && !minecraftClient.player.getAbilities().flying && !minecraftClient.player.isOnGround() && !minecraftClient.player.isTouchingWater() && !minecraftClient.player.isInLava() && !minecraftClient.player.hasVehicle() && !this.w() && minecraftClient.player.getEquippedStack(EquipmentSlot.field_6174).isOf(Items.field_8833) && (airStuck == null || !airStuck.shouldFreeze());
+        return this.M() && MovementControl.canMove() && InteractionController.allowed() && !minecraftClient.player.getAbilities().flying && !minecraftClient.player.isOnGround() && !minecraftClient.player.isTouchingWater() && !minecraftClient.player.isInLava() && !minecraftClient.player.hasVehicle() && !this.w() && minecraftClient.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA) && (airStuck == null || !airStuck.shouldFreeze());
     }
 
     private boolean J() {
@@ -179,10 +179,10 @@ implements ElytraHold {
         if (n2 < 0) {
             return;
         }
-        ItemStack itemStack = minecraftClient.player.getEquippedStack(EquipmentSlot.field_6174).copy();
+        ItemStack itemStack = minecraftClient.player.getEquippedStack(EquipmentSlot.CHEST).copy();
         ItemStack itemStack2 = minecraftClient.player.playerScreenHandler.getSlot(n2).getStack().copy();
         ElytraMotion.exchangeChest((int)n2);
-        if (ItemStack.areItemsAndComponentsEqual(minecraftClient.player.getEquippedStack(EquipmentSlot.field_6174), itemStack2) && ItemStack.areItemsAndComponentsEqual(minecraftClient.player.playerScreenHandler.getSlot(n2).getStack(), itemStack)) {
+        if (ItemStack.areItemsAndComponentsEqual(minecraftClient.player.getEquippedStack(EquipmentSlot.CHEST), itemStack2) && ItemStack.areItemsAndComponentsEqual(minecraftClient.player.playerScreenHandler.getSlot(n2).getStack(), itemStack)) {
             this.r = n2;
             this.k = itemStack;
             this.Q = itemStack2;
@@ -196,7 +196,7 @@ implements ElytraHold {
 
     private int z() {
         MinecraftClient minecraftClient = l.e();
-        Item[] ItemArray = new Item[]{Items.field_22028, Items.field_8058, Items.field_8523, Items.field_8678, Items.field_8873, Items.field_8577};
+        Item[] ItemArray = new Item[]{Items.NETHERITE_CHESTPLATE, Items.DIAMOND_CHESTPLATE, Items.IRON_CHESTPLATE, Items.GOLDEN_CHESTPLATE, Items.CHAINMAIL_CHESTPLATE, Items.LEATHER_CHESTPLATE};
         for (int i2 = 9; i2 < 45; ++i2) {
             for (Item item : ItemArray) {
                 if (!minecraftClient.player.playerScreenHandler.getSlot(i2).getStack().isOf(item)) continue;
@@ -208,7 +208,7 @@ implements ElytraHold {
 
     private boolean q() {
         MinecraftClient minecraftClient = l.e();
-        return this.r >= 0 && this.G() && l.y(minecraftClient.player.getEquippedStack(EquipmentSlot.field_6174), this.Q) && l.y(minecraftClient.player.playerScreenHandler.getSlot(this.r).getStack(), this.k);
+        return this.r >= 0 && this.G() && l.y(minecraftClient.player.getEquippedStack(EquipmentSlot.CHEST), this.Q) && l.y(minecraftClient.player.playerScreenHandler.getSlot(this.r).getStack(), this.k);
     }
 
     private static boolean y(ItemStack itemStack, ItemStack itemStack2) {
@@ -222,7 +222,7 @@ implements ElytraHold {
             return;
         }
         ElytraMotion.exchangeChest((int)this.r);
-        if (l.e().player.getEquippedStack(EquipmentSlot.field_6174).isOf(Items.field_8833)) {
+        if (l.e().player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)) {
             BlacklistLog.debug((String)"ElytraMotion", (String)"Restored owned elytra", (Object[])new Object[0]);
             this.g();
         } else {

@@ -54,8 +54,8 @@ public final class lu {
         if (!ma.Q().K() || minecraftClient.currentScreen == null || !minecraftClient.currentScreen.getTitle().getString().toLowerCase(Locale.ROOT).contains("sell")) {
             return false;
         }
-        LoreComponent loreComponent = itemStack.get(DataComponentTypes.field_49632);
-        return loreComponent != null && loreComponent.comp_2400().stream().anyMatch(text -> text.getString().toUpperCase(Locale.ROOT).contains("CLICK TO SELL ITEMS"));
+        LoreComponent loreComponent = itemStack.get(DataComponentTypes.LORE);
+        return loreComponent != null && loreComponent.lines().stream().anyMatch(text -> text.getString().toUpperCase(Locale.ROOT).contains("CLICK TO SELL ITEMS"));
     }
 
     public static long I() {

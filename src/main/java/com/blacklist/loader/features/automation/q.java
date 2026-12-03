@@ -73,7 +73,7 @@ public final class q {
     public static final float a = 3.0f;
     public static final float E = 9.0f;
     public static final float n = 10.0f;
-    public static final Direction[] U = new Direction[]{Direction.field_11033, Direction.field_11043, Direction.field_11035, Direction.field_11039, Direction.field_11034, Direction.field_11036};
+    public static final Direction[] U = new Direction[]{Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP};
     public static final double Q = 0.03;
 
     private q() {
@@ -86,8 +86,8 @@ public final class q {
     public static BlockState w(BlockState blockState, Schematic.Placement placement) {
         BlockState blockState2 = switch (placement.mirror()) {
             default -> throw new MatchException(null, null);
-            case X -> blockState.mirror(BlockMirror.field_11301);
-            case Z -> blockState.mirror(BlockMirror.field_11300);
+            case X -> blockState.mirror(BlockMirror.FRONT_BACK);
+            case Z -> blockState.mirror(BlockMirror.LEFT_RIGHT);
             case NONE -> blockState;
         };
         return blockState2.rotate(q.t(placement.rotation()));
@@ -95,10 +95,10 @@ public final class q {
 
     public static BlockRotation t(int n2) {
         return switch (Math.floorMod(n2, 360)) {
-            case 90 -> BlockRotation.field_11463;
-            case 180 -> BlockRotation.field_11464;
-            case 270 -> BlockRotation.field_11465;
-            default -> BlockRotation.field_11467;
+            case 90 -> BlockRotation.CLOCKWISE_90;
+            case 180 -> BlockRotation.CLOCKWISE_180;
+            case 270 -> BlockRotation.COUNTERCLOCKWISE_90;
+            default -> BlockRotation.NONE;
         };
     }
 
@@ -109,16 +109,16 @@ public final class q {
     }
 
     public static boolean I(BlockState blockState) {
-        return blockState.contains(Properties.DOUBLE_BLOCK_HALF) && blockState.get(Properties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.field_12609 || blockState.contains(Properties.BED_PART) && blockState.get(Properties.BED_PART) == BedPart.field_12560;
+        return blockState.contains(Properties.DOUBLE_BLOCK_HALF) && blockState.get(Properties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER || blockState.contains(Properties.BED_PART) && blockState.get(Properties.BED_PART) == BedPart.HEAD;
     }
 
     public static BlockPos t(BlockState blockState, BlockPos blockPos) {
         if (blockState.contains(Properties.DOUBLE_BLOCK_HALF)) {
-            return blockState.get(Properties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.field_12607 ? blockPos.up() : blockPos.method_10074();
+            return blockState.get(Properties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER ? blockPos.up() : blockPos.down();
         }
         if (blockState.contains(Properties.BED_PART) && blockState.contains(Properties.HORIZONTAL_FACING)) {
             Direction direction2 = blockState.get(Properties.HORIZONTAL_FACING);
-            return blockState.get(Properties.BED_PART) == BedPart.field_12557 ? blockPos.method_10093(direction2) : blockPos.method_10093(direction2.getOpposite());
+            return blockState.get(Properties.BED_PART) == BedPart.FOOT ? blockPos.offset(direction2) : blockPos.offset(direction2.getOpposite());
         }
         return null;
     }
@@ -139,7 +139,7 @@ public final class q {
 
     public static boolean v(BlockState blockState) {
         if (blockState.contains(Properties.SLAB_TYPE)) {
-            return blockState.get(Properties.SLAB_TYPE) == SlabType.field_12682;
+            return blockState.get(Properties.SLAB_TYPE) == SlabType.DOUBLE;
         }
         for (IntProperty intProperty : B) {
             if (!blockState.contains(intProperty)) continue;
@@ -151,8 +151,8 @@ public final class q {
     public static int L(BlockState blockState, BlockState blockState2) {
         boolean bl;
         boolean bl2 = bl = blockState2 != null && blockState2.getBlock() == blockState.getBlock();
-        if (blockState.contains(Properties.SLAB_TYPE) && blockState.get(Properties.SLAB_TYPE) == SlabType.field_12682) {
-            return bl ? (blockState2.get(Properties.SLAB_TYPE) == SlabType.field_12682 ? 0 : 1) : 2;
+        if (blockState.contains(Properties.SLAB_TYPE) && blockState.get(Properties.SLAB_TYPE) == SlabType.DOUBLE) {
+            return bl ? (blockState2.get(Properties.SLAB_TYPE) == SlabType.DOUBLE ? 0 : 1) : 2;
         }
         for (IntProperty intProperty : B) {
             if (!blockState.contains(intProperty)) continue;
@@ -178,7 +178,7 @@ public final class q {
         if (block instanceof LeverBlock) {
             return List.of(Properties.POWERED);
         }
-        if (!(!(block instanceof DoorBlock) && !(block instanceof TrapdoorBlock) && !(block instanceof FenceGateBlock) || block == Blocks.field_9973 || block == Blocks.field_10453 || blockState.contains(Properties.POWERED) && blockState.get(Properties.POWERED).booleanValue())) {
+        if (!(!(block instanceof DoorBlock) && !(block instanceof TrapdoorBlock) && !(block instanceof FenceGateBlock) || block == Blocks.IRON_DOOR || block == Blocks.IRON_TRAPDOOR || blockState.contains(Properties.POWERED) && blockState.get(Properties.POWERED).booleanValue())) {
             return List.of(Properties.OPEN);
         }
         return List.of();
@@ -211,15 +211,15 @@ public final class q {
 
     private static boolean h(BlockState blockState, BlockState blockState2) {
         for (Property<?> property : P) {
-            if (!blockState.contains(property) || !blockState2.contains(property) || property == Properties.SLAB_TYPE && blockState.get(Properties.SLAB_TYPE) == SlabType.field_12682 || blockState.get(property).equals(blockState2.get(property))) continue;
+            if (!blockState.contains(property) || !blockState2.contains(property) || property == Properties.SLAB_TYPE && blockState.get(Properties.SLAB_TYPE) == SlabType.DOUBLE || blockState.get(property).equals(blockState2.get(property))) continue;
             return false;
         }
         return true;
     }
 
     private static boolean M(BlockState blockState, BlockState blockState2) {
-        if (blockState.contains(Properties.SLAB_TYPE) && blockState.get(Properties.SLAB_TYPE) == SlabType.field_12682) {
-            return blockState2.get(Properties.SLAB_TYPE) != SlabType.field_12682;
+        if (blockState.contains(Properties.SLAB_TYPE) && blockState.get(Properties.SLAB_TYPE) == SlabType.DOUBLE) {
+            return blockState2.get(Properties.SLAB_TYPE) != SlabType.DOUBLE;
         }
         for (IntProperty intProperty : B) {
             if (!blockState.contains(intProperty)) continue;
@@ -266,8 +266,8 @@ public final class q {
             return false;
         }
         boolean bl2 = bl = blockState2 != null && blockState2.getBlock() == blockState.getBlock();
-        if (blockState.contains(Properties.SLAB_TYPE) && blockState.get(Properties.SLAB_TYPE) == SlabType.field_12682) {
-            return blockState3.get(Properties.SLAB_TYPE) == SlabType.field_12682 == bl;
+        if (blockState.contains(Properties.SLAB_TYPE) && blockState.get(Properties.SLAB_TYPE) == SlabType.DOUBLE) {
+            return blockState3.get(Properties.SLAB_TYPE) == SlabType.DOUBLE == bl;
         }
         for (IntProperty intProperty : B) {
             if (!blockState.contains(intProperty)) continue;
@@ -347,7 +347,7 @@ public final class q {
             return false;
         }
         Direction direction2 = blockState.get(Properties.FACING);
-        return blockState.getBlock() instanceof ObserverBlock ? direction2 == Direction.field_11036 : q.n(blockState) && direction2 == Direction.field_11033;
+        return blockState.getBlock() instanceof ObserverBlock ? direction2 == Direction.UP : q.n(blockState) && direction2 == Direction.DOWN;
     }
 
     public static String O(Module module, PlayerEntity playerEntity, ItemStack itemStack, BlockPos blockPos, BlockState blockState, Vec3d vec3d, double d2) {
@@ -357,7 +357,7 @@ public final class q {
         boolean bl3 = false;
         boolean bl4 = false;
         for (Direction direction2 : U) {
-            BlockPos blockPos2 = blockPos.method_10093(direction2);
+            BlockPos blockPos2 = blockPos.offset(direction2);
             if (!q.i(playerEntity, blockPos2)) continue;
             bl = true;
             Direction direction3 = direction2.getOpposite();
@@ -390,7 +390,7 @@ public final class q {
                 BlockPos blockPos2;
                 boolean bl4 = i3 >= U.length;
                 Direction direction2 = U[i3 % U.length];
-                BlockPos blockPos3 = blockPos2 = bl4 ? blockPos : blockPos.method_10093(direction2);
+                BlockPos blockPos3 = blockPos2 = bl4 ? blockPos : blockPos.offset(direction2);
                 if ((!bl4 ? q.V(playerEntity.getEntityWorld().getBlockState(blockPos2)) != (i2 == 1) : i2 == 1) || (!bl4 ? !q.i(playerEntity, blockPos2) : blockState2.getOutlineShape(playerEntity.getEntityWorld(), blockPos).isEmpty() || blockState2.hasBlockEntity())) continue;
                 Direction direction3 = bl4 ? direction2 : direction2.getOpposite();
                 Vec3d vec3d2 = new Vec3d(direction3.getOffsetX(), direction3.getOffsetY(), direction3.getOffsetZ());
@@ -441,37 +441,37 @@ public final class q {
     public static boolean v(Direction direction2, double d2, double d3, double d4, double d5) {
         return switch (direction2) {
             default -> throw new MatchException(null, null);
-            case field_11036 -> {
+            case UP -> {
                 if (d4 > d2 + 0.03) {
                     yield true;
                 }
                 yield false;
             }
-            case field_11033 -> {
+            case DOWN -> {
                 if (d4 < d2 - 0.03) {
                     yield true;
                 }
                 yield false;
             }
-            case field_11034 -> {
+            case EAST -> {
                 if (d3 > d2 + 0.03) {
                     yield true;
                 }
                 yield false;
             }
-            case field_11039 -> {
+            case WEST -> {
                 if (d3 < d2 - 0.03) {
                     yield true;
                 }
                 yield false;
             }
-            case field_11035 -> {
+            case SOUTH -> {
                 if (d5 > d2 + 0.03) {
                     yield true;
                 }
                 yield false;
             }
-            case field_11043 -> d5 < d2 - 0.03;
+            case NORTH -> d5 < d2 - 0.03;
         };
     }
 
@@ -480,9 +480,9 @@ public final class q {
         Vec3d vec3d = blockHitResult.getPos();
         double d2 = switch (direction2.getAxis()) {
             default -> throw new MatchException(null, null);
-            case Direction.Axis.field_11048 -> vec3d.x;
-            case Direction.Axis.field_11052 -> vec3d.y;
-            case Direction.Axis.field_11051 -> vec3d.z;
+            case Direction.Axis.X -> vec3d.x;
+            case Direction.Axis.Y -> vec3d.y;
+            case Direction.Axis.Z -> vec3d.z;
         };
         CombatLocalPlayerAccessor combatLocalPlayerAccessor = (CombatLocalPlayerAccessor)playerEntity;
         double d3 = playerEntity.getStandingEyeHeight();
@@ -492,7 +492,7 @@ public final class q {
     public static boolean U(BlockPos blockPos) {
         ClientPlayerEntity clientPlayerEntity = MinecraftClient.getInstance().player;
         for (Direction direction2 : Direction.values()) {
-            if (!q.i(clientPlayerEntity, blockPos.method_10093(direction2))) continue;
+            if (!q.i(clientPlayerEntity, blockPos.offset(direction2))) continue;
             return true;
         }
         return false;
@@ -534,9 +534,9 @@ public final class q {
         float f12 = bl3 ? f9 : -f9;
         float f13 = f10 * f7;
         float f14 = f12 * f7;
-        Direction direction3 = bl ? Direction.field_11034 : Direction.field_11039;
-        Direction direction4 = bl2 ? Direction.field_11036 : Direction.field_11033;
-        Direction direction5 = direction2 = bl3 ? Direction.field_11035 : Direction.field_11043;
+        Direction direction3 = bl ? Direction.EAST : Direction.WEST;
+        Direction direction4 = bl2 ? Direction.UP : Direction.DOWN;
+        Direction direction5 = direction2 = bl3 ? Direction.SOUTH : Direction.NORTH;
         if (f10 > f12) {
             if (f11 > f13) {
                 return q.R(direction4, direction3, direction2);
@@ -569,7 +569,7 @@ public final class q {
         private final float W;
 
         public w(PlayerEntity playerEntity, ItemStack itemStack, BlockHitResult blockHitResult, float f2, float f3) {
-            super(playerEntity, Hand.field_5808, itemStack, blockHitResult);
+            super(playerEntity, Hand.MAIN_HAND, itemStack, blockHitResult);
             this.p = f2;
             this.W = f3;
         }
@@ -591,7 +591,7 @@ public final class q {
 
         @Override
         public Direction getVerticalPlayerLookDirection() {
-            return this.W < 0.0f ? Direction.field_11036 : Direction.field_11033;
+            return this.W < 0.0f ? Direction.UP : Direction.DOWN;
         }
 
         @Override

@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class BlacklistMapartTextureMixin {
     @Inject(method={"getTextureId"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistMapart(MapIdComponent mapIdComponent, MapState mapState, CallbackInfoReturnable<Identifier> callbackInfoReturnable) {
-        Identifier identifier = BlacklistMaparts.texture(mapIdComponent.comp_2315());
+        Identifier identifier = BlacklistMaparts.texture(mapIdComponent.id());
         if (identifier != null) {
             callbackInfoReturnable.setReturnValue((Object)identifier);
         }

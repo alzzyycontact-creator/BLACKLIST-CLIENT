@@ -106,12 +106,12 @@ extends Module {
     public static void noteUse(PlayerEntity playerEntity, Hand hand) {
         Vec3d vec3d;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        if (playerEntity != minecraftClient.player || minecraftClient.world == null || !playerEntity.getStackInHand(hand).isOf(Items.field_8705)) {
+        if (playerEntity != minecraftClient.player || minecraftClient.world == null || !playerEntity.getStackInHand(hand).isOf(Items.WATER_BUCKET)) {
             return;
         }
         Vec3d vec3d2 = playerEntity.getEyePos();
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(playerEntity.getRotationVector().multiply(playerEntity.getBlockInteractionRange())), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)playerEntity));
-        if (blockHitResult.getType() != HitResult.Type.field_1332) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(playerEntity.getRotationVector().multiply(playerEntity.getBlockInteractionRange())), RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, (Entity)playerEntity));
+        if (blockHitResult.getType() != HitResult.Type.BLOCK) {
             return;
         }
         long l = System.currentTimeMillis();
@@ -119,7 +119,7 @@ extends Module {
             T.clear();
         }
         T.put(blockHitResult.getBlockPos().toImmutable(), l);
-        T.put(blockHitResult.getBlockPos().method_10093(blockHitResult.getSide()).toImmutable(), l);
+        T.put(blockHitResult.getBlockPos().offset(blockHitResult.getSide()).toImmutable(), l);
     }
 
     @Override

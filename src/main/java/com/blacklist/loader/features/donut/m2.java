@@ -43,8 +43,8 @@ public final class m2 {
     private boolean l;
     private boolean x;
     private boolean C;
-    public Item Q = Items.field_8279;
-    public Item o = Items.field_8477;
+    public Item Q = Items.APPLE;
+    public Item o = Items.DIAMOND;
     public boolean P = true;
     private int p = -1;
     private int D = -1;
@@ -125,7 +125,7 @@ public final class m2 {
 
     public boolean P(ScreenHandlerType<?> screenHandlerType, int n2) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        if (!this.N || screenHandlerType != ScreenHandlerType.field_17328 || minecraftClient.player == null) {
+        if (!this.N || screenHandlerType != ScreenHandlerType.GENERIC_3X3 || minecraftClient.player == null) {
             return false;
         }
         this.k = new Generic3x3ContainerScreenHandler(n2, minecraftClient.player.getInventory());
@@ -298,7 +298,7 @@ public final class m2 {
             return false;
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        return !this.armed() || !((hitResult = minecraftClient.crosshairTarget) instanceof BlockHitResult) || !minecraftClient.world.getBlockState((blockHitResult = (BlockHitResult)hitResult).getBlockPos()).isOf(Blocks.field_10363) || this.I == null || blockHitResult.getBlockPos().getSquaredDistance(this.I) > 9.0;
+        return !this.armed() || !((hitResult = minecraftClient.crosshairTarget) instanceof BlockHitResult) || !minecraftClient.world.getBlockState((blockHitResult = (BlockHitResult)hitResult).getBlockPos()).isOf(Blocks.LEVER) || this.I == null || blockHitResult.getBlockPos().getSquaredDistance(this.I) > 9.0;
     }
 
     public boolean O(MinecraftClient minecraftClient, Hand hand, BlockHitResult blockHitResult) {
@@ -308,7 +308,7 @@ public final class m2 {
         if (this.U()) {
             return this.L != w.T;
         }
-        if (this.j && this.connected() && hand == Hand.field_5808 && minecraftClient.world != null && minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.field_10363) && !minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).get(LeverBlock.POWERED).booleanValue() && this.I != null && blockHitResult.getBlockPos().getSquaredDistance(this.I) <= 9.0) {
+        if (this.j && this.connected() && hand == Hand.MAIN_HAND && minecraftClient.world != null && minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.LEVER) && !minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).get(LeverBlock.POWERED).booleanValue() && this.I != null && blockHitResult.getBlockPos().getSquaredDistance(this.I) <= 9.0) {
             this.R(minecraftClient);
         }
         return false;
@@ -423,7 +423,7 @@ public final class m2 {
         this.h = System.nanoTime() + 5000000000L;
         this.b = true;
         try {
-            minecraftClient.interactionManager.interactBlock(minecraftClient.player, Hand.field_5808, new BlockHitResult(Vec3d.ofCenter(this.I), Direction.field_11036, this.I, false));
+            minecraftClient.interactionManager.interactBlock(minecraftClient.player, Hand.MAIN_HAND, new BlockHitResult(Vec3d.ofCenter(this.I), Direction.UP, this.I, false));
         }
         finally {
             this.b = false;

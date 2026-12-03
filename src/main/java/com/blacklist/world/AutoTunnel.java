@@ -195,7 +195,7 @@ extends WorldAutomation {
     }
 
     public static BlockPos advancePlane(BlockPos blockPos, Vec3d vec3d, Direction direction, boolean bl) {
-        return bl && TunnelMotion.forwardDistance(vec3d, Vec3d.ofBottomCenter((Vec3i)blockPos), direction) < 0.12 ? blockPos.method_10093(direction) : blockPos;
+        return bl && TunnelMotion.forwardDistance(vec3d, Vec3d.ofBottomCenter((Vec3i)blockPos), direction) < 0.12 ? blockPos.offset(direction) : blockPos;
     }
 
     public static int tunnelHeight(String string) {
@@ -213,8 +213,8 @@ extends WorldAutomation {
         for (int i = 0; i < n; ++i) {
             arrayList.add(blockPos.up(i));
             if (!bl) continue;
-            arrayList.add(blockPos.method_10093(direction.rotateYClockwise()).up(i));
-            arrayList.add(blockPos.method_10093(direction.rotateYCounterclockwise()).up(i));
+            arrayList.add(blockPos.offset(direction.rotateYClockwise()).up(i));
+            arrayList.add(blockPos.offset(direction.rotateYCounterclockwise()).up(i));
         }
         return arrayList;
     }

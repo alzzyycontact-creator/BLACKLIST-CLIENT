@@ -227,10 +227,10 @@ implements SkinSwap {
         if (string.equalsIgnoreCase("None") && choice.copyPlayer().isBlank() && this.w == null) {
             return skinTextures;
         }
-        AssetInfo.TextureAsset textureAsset2 = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().comp_1626() : skinTextures.comp_1626()) : (textureAsset = new AssetInfo.TextureAssetInfo(this.w, this.w));
-        PlayerSkinType playerSkinType2 = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().comp_1629() : skinTextures.comp_1629()) : (playerSkinType = this.h ? PlayerSkinType.field_41122 : PlayerSkinType.field_41123);
-        PlayerSkinType playerSkinType3 = string2.equalsIgnoreCase("Auto") ? playerSkinType : (string2.equalsIgnoreCase("Slim") ? PlayerSkinType.field_41122 : PlayerSkinType.field_41123);
-        return new SkinTextures(textureAsset, skinTextures.comp_1627(), skinTextures.comp_1628(), playerSkinType3, skinTextures.comp_1630());
+        AssetInfo.TextureAsset textureAsset2 = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().body() : skinTextures.body()) : (textureAsset = new AssetInfo.TextureAssetInfo(this.w, this.w));
+        PlayerSkinType playerSkinType2 = this.w == null ? (string.equalsIgnoreCase("Default") ? DefaultSkinHelper.getSteve().model() : skinTextures.model()) : (playerSkinType = this.h ? PlayerSkinType.SLIM : PlayerSkinType.WIDE);
+        PlayerSkinType playerSkinType3 = string2.equalsIgnoreCase("Auto") ? playerSkinType : (string2.equalsIgnoreCase("Slim") ? PlayerSkinType.SLIM : PlayerSkinType.WIDE);
+        return new SkinTextures(textureAsset, skinTextures.cape(), skinTextures.elytra(), playerSkinType3, skinTextures.secure());
     }
 
     private /* synthetic */ void t(long l5, SkinSwap.Choice choice, NativeImage nativeImage, boolean bl, String string, String string2) {

@@ -178,7 +178,7 @@ implements RodThrow {
             return false;
         }
         ItemStack itemStack = this.Y.getInventory().getStack(this.D);
-        return !itemStack.isOf(Items.field_8378) && ItemStack.areItemsAndComponentsEqual(this.F, itemStack);
+        return !itemStack.isOf(Items.FISHING_ROD) && ItemStack.areItemsAndComponentsEqual(this.F, itemStack);
     }
 
     private boolean X(int n2) {
@@ -186,7 +186,7 @@ implements RodThrow {
             return false;
         }
         ItemStack itemStack = this.Y.getInventory().getStack(n2);
-        return itemStack.isOf(Items.field_8378) && !itemStack.willBreakNextUse() && itemStack.isItemEnabled(this.w.getEnabledFeatures()) && !this.Y.getItemCooldownManager().isCoolingDown(itemStack);
+        return itemStack.isOf(Items.FISHING_ROD) && !itemStack.willBreakNextUse() && itemStack.isItemEnabled(this.w.getEnabledFeatures()) && !this.Y.getItemCooldownManager().isCoolingDown(itemStack);
     }
 
     private int g() {
@@ -216,8 +216,8 @@ implements RodThrow {
         for (int i2 = 0; i2 < 20; ++i2) {
             Vec3d vec3d;
             Vec3d vec3d2 = s10.P();
-            BlockHitResult blockHitResult = this.w.raycast(new RaycastContext(vec3d2, vec3d = s10.f(), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1347, this.Y));
-            double d2 = blockHitResult.getType() == HitResult.Type.field_1333 ? Double.POSITIVE_INFINITY : vec3d2.squaredDistanceTo(blockHitResult.getPos());
+            BlockHitResult blockHitResult = this.w.raycast(new RaycastContext(vec3d2, vec3d = s10.f(), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.ANY, this.Y));
+            double d2 = blockHitResult.getType() == HitResult.Type.MISS ? Double.POSITIVE_INFINITY : vec3d2.squaredDistanceTo(blockHitResult.getPos());
             Entity entity3 = null;
             for (Entity entity4 : list) {
                 Box box = entity4.getBoundingBox().offset(sp.H(sh.h(entity4), i2)).expand(sp.F(i2));
@@ -226,7 +226,7 @@ implements RodThrow {
                 d2 = d3;
                 entity3 = entity4;
             }
-            if (entity3 != null || blockHitResult.getType() != HitResult.Type.field_1333) {
+            if (entity3 != null || blockHitResult.getType() != HitResult.Type.MISS) {
                 return entity3;
             }
             s10 = s10.m();
@@ -261,10 +261,10 @@ implements RodThrow {
     }
 
     private String l(long l5) {
-        if (this.Y.getMainHandStack().isOf(Items.field_8378)) {
+        if (this.Y.getMainHandStack().isOf(Items.FISHING_ROD)) {
             return "Hold your weapon, not the rod";
         }
-        if (this.Y.getOffHandStack().isOf(Items.field_8378)) {
+        if (this.Y.getOffHandStack().isOf(Items.FISHING_ROD)) {
             return "Move the offhand rod to the hotbar";
         }
         if (this.Y.fishHook != null) {
@@ -409,7 +409,7 @@ implements RodThrow {
             this.l.L(System.nanoTime());
             return;
         }
-        if (!this.U() || !this.X(this.t) || !CombatHotbarReturn.available((Module)this.q) || !CombatPortSupport.handsFree((MinecraftClient)this.J, (ClientPlayerEntity)this.Y) || CombatPortSupport.rightClickComing((MinecraftClient)this.J) || CombatPortSupport.clickPending((MinecraftClient)this.J) || this.J.options.attackKey.isPressed() && this.J.crosshairTarget != null && this.J.crosshairTarget.getType() == HitResult.Type.field_1332) {
+        if (!this.U() || !this.X(this.t) || !CombatHotbarReturn.available((Module)this.q) || !CombatPortSupport.handsFree((MinecraftClient)this.J, (ClientPlayerEntity)this.Y) || CombatPortSupport.rightClickComing((MinecraftClient)this.J) || CombatPortSupport.clickPending((MinecraftClient)this.J) || this.J.options.attackKey.isPressed() && this.J.crosshairTarget != null && this.J.crosshairTarget.getType() == HitResult.Type.BLOCK) {
             this.H("Your input takes priority", true);
             return;
         }
@@ -499,12 +499,12 @@ implements RodThrow {
         this.a = playerEntity;
         this.Z = null;
         this.l.P(System.nanoTime(), ((Double)this.v.getValue()).longValue() * 1000000L, this.y.is("Hook and Reel"));
-        boolean bl = this.J.interactionManager.interactItem(this.Y, Hand.field_5808).isAccepted();
+        boolean bl = this.J.interactionManager.interactItem(this.Y, Hand.MAIN_HAND).isAccepted();
         if (!bl) {
             this.H("Throw rejected locally", true);
             return;
         }
-        Swings.use((LivingEntity)this.Y, (Hand)Hand.field_5808);
+        Swings.use((LivingEntity)this.Y, (Hand)Hand.MAIN_HAND);
         ((CombatMinecraftAccessor)this.J).blacklistUseDelay(4);
         this.u = "Thrown";
         this.g = null;
@@ -520,11 +520,11 @@ implements RodThrow {
             return;
         }
         this.l.p();
-        if (!this.J.interactionManager.interactItem(this.Y, Hand.field_5808).isAccepted()) {
+        if (!this.J.interactionManager.interactItem(this.Y, Hand.MAIN_HAND).isAccepted()) {
             this.H("Reel rejected locally", true);
             return;
         }
-        Swings.use((LivingEntity)this.Y, (Hand)Hand.field_5808);
+        Swings.use((LivingEntity)this.Y, (Hand)Hand.MAIN_HAND);
         ((CombatMinecraftAccessor)this.J).blacklistUseDelay(4);
         this.u = "Reeled";
         BlacklistLog.debug((String)"RodSwap", (String)"Reel requested for confirmed target {}; awaiting bobber removal", (Object[])new Object[]{this.a.getId()});

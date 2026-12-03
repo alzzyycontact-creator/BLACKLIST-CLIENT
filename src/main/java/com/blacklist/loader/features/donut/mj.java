@@ -95,14 +95,14 @@ public final class mj {
             MapIdComponent mapIdComponent;
             int n2 = I.length - 1 - i2;
             ItemStack itemStack = minecraftClient.player.getInventory().getStack(n2);
-            MapIdComponent mapIdComponent2 = mapIdComponent = itemStack != null && itemStack.isOf(Items.field_8204) ? itemStack.get(DataComponentTypes.field_49646) : null;
+            MapIdComponent mapIdComponent2 = mapIdComponent = itemStack != null && itemStack.isOf(Items.FILLED_MAP) ? itemStack.get(DataComponentTypes.MAP_ID) : null;
             if (mapIdComponent == null) {
                 return "Visible hotbar slot " + (i2 + 1) + " must hold a filled card map.";
             }
-            if (!hashSet.add(mapIdComponent.comp_2315())) {
+            if (!hashSet.add(mapIdComponent.id())) {
                 return "Each hotbar slot needs a different card map.";
             }
-            nArray[mj.I[i2]] = mapIdComponent.comp_2315();
+            nArray[mj.I[i2]] = mapIdComponent.id();
         }
         System.arraycopy(nArray, 0, this.O, 0, nArray.length);
         StringBuilder stringBuilder = new StringBuilder("Imported hotbar map mapping:");
@@ -279,7 +279,7 @@ public final class mj {
 
     public boolean o(ScreenHandlerType<?> screenHandlerType, int n2) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        if (this.b || !this.r || screenHandlerType != ScreenHandlerType.field_17328 || minecraftClient.player == null) {
+        if (this.b || !this.r || screenHandlerType != ScreenHandlerType.GENERIC_3X3 || minecraftClient.player == null) {
             return false;
         }
         this.g = new Generic3x3ContainerScreenHandler(n2, minecraftClient.player.getInventory());
@@ -476,8 +476,8 @@ public final class mj {
             int n3;
             MapIdComponent mapIdComponent;
             object = this.S.get(i2);
-            MapIdComponent mapIdComponent2 = mapIdComponent = ((ItemStack)object).isOf(Items.field_8204) ? object.get(DataComponentTypes.field_49646) : null;
-            int n4 = this.hasImportedTemplates() ? (mapIdComponent == null ? -1 : this.x(mapIdComponent.comp_2315())) : (n3 = I[i2]);
+            MapIdComponent mapIdComponent2 = mapIdComponent = ((ItemStack)object).isOf(Items.FILLED_MAP) ? object.get(DataComponentTypes.MAP_ID) : null;
+            int n4 = this.hasImportedTemplates() ? (mapIdComponent == null ? -1 : this.x(mapIdComponent.id())) : (n3 = I[i2]);
             if (n3 < 1 || n3 > 10) continue;
             boolean bl = blArray[n3] = mapIdComponent != null;
             if (!blArray[n3]) continue;
@@ -568,8 +568,8 @@ public final class mj {
             return false;
         }
         int n6 = this.u(n2);
-        MapIdComponent mapIdComponent = n6 < 0 ? null : this.S.get(n6).get(DataComponentTypes.field_49646);
-        int n7 = n5 = mapIdComponent == null ? -1 : mapIdComponent.comp_2315();
+        MapIdComponent mapIdComponent = n6 < 0 ? null : this.S.get(n6).get(DataComponentTypes.MAP_ID);
+        int n7 = n5 = mapIdComponent == null ? -1 : mapIdComponent.id();
         if (n5 < 0) {
             CardEventLog.game((String)"Blackjack FO", (String)("Skipped draw: no card template for rank " + n2));
             return false;
@@ -584,9 +584,9 @@ public final class mj {
         for (n4 = 0; n4 < 9; ++n4) {
             int n9;
             ItemStack itemStack = this.S.get(n4);
-            MapIdComponent mapIdComponent2 = itemStack.isOf(Items.field_8204) ? itemStack.get(DataComponentTypes.field_49646) : null;
-            int n10 = nArray[n4] = mapIdComponent2 == null ? -1 : mapIdComponent2.comp_2315();
-            int n11 = this.hasImportedTemplates() ? (mapIdComponent2 == null ? -1 : this.x(mapIdComponent2.comp_2315())) : (n9 = I[n4]);
+            MapIdComponent mapIdComponent2 = itemStack.isOf(Items.FILLED_MAP) ? itemStack.get(DataComponentTypes.MAP_ID) : null;
+            int n10 = nArray[n4] = mapIdComponent2 == null ? -1 : mapIdComponent2.id();
+            int n11 = this.hasImportedTemplates() ? (mapIdComponent2 == null ? -1 : this.x(mapIdComponent2.id())) : (n9 = I[n4]);
             blArray[n4] = !(itemStack.isEmpty() || n4 != n6 && mapIdComponent2 != null && n9 >= 1 && (!this.X ? ly2.y(n2, n9) : mj.A(n8, bl, n2, n9)));
         }
         for (n4 = 0; n4 < 36; ++n4) {
@@ -638,8 +638,8 @@ public final class mj {
         int n4 = -1;
         for (int i2 = 0; i2 < 9; ++i2) {
             MapIdComponent mapIdComponent;
-            MapIdComponent mapIdComponent2 = mapIdComponent = this.S.get(i2).isOf(Items.field_8204) ? this.S.get(i2).get(DataComponentTypes.field_49646) : null;
-            if (mapIdComponent == null || mapIdComponent.comp_2315() != n3) continue;
+            MapIdComponent mapIdComponent2 = mapIdComponent = this.S.get(i2).isOf(Items.FILLED_MAP) ? this.S.get(i2).get(DataComponentTypes.MAP_ID) : null;
+            if (mapIdComponent == null || mapIdComponent.id() != n3) continue;
             if (n4 >= 0) {
                 return -1;
             }
@@ -819,7 +819,7 @@ public final class mj {
         this.B = System.nanoTime() + 3000000000L;
         this.l = true;
         try {
-            minecraftClient.interactionManager.interactBlock(minecraftClient.player, Hand.field_5808, new BlockHitResult(Vec3d.ofCenter(this.p), Direction.field_11036, this.p, false));
+            minecraftClient.interactionManager.interactBlock(minecraftClient.player, Hand.MAIN_HAND, new BlockHitResult(Vec3d.ofCenter(this.p), Direction.UP, this.p, false));
         }
         finally {
             this.l = false;

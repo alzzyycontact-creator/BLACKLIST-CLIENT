@@ -107,7 +107,7 @@ public class ClientPlayNetworkHandlerMixin {
 
     @Inject(method={"onSetPlayerInventory(Lnet/minecraft/network/packet/s2c/play/SetPlayerInventoryS2CPacket;)V"}, at={@At(value="TAIL")})
     private void blacklistAutoTotemInventory(SetPlayerInventoryS2CPacket setPlayerInventoryS2CPacket, CallbackInfo callbackInfo) {
-        AutoTotem.onServerInventory(setPlayerInventoryS2CPacket.comp_2891());
+        AutoTotem.onServerInventory(setPlayerInventoryS2CPacket.slot());
     }
 
     @Inject(method={"onCloseScreen(Lnet/minecraft/network/packet/s2c/play/CloseScreenS2CPacket;)V"}, at={@At(value="RETURN")})
@@ -128,7 +128,7 @@ public class ClientPlayNetworkHandlerMixin {
         AutoCrystal autoCrystal;
         DamageMarkers damageMarkers;
         ClientPlayerEntity clientPlayerEntity = MinecraftClient.getInstance().player;
-        if (clientPlayerEntity != null && entityDamageS2CPacket.comp_1267() == clientPlayerEntity.getId()) {
+        if (clientPlayerEntity != null && entityDamageS2CPacket.entityId() == clientPlayerEntity.getId()) {
             KnockbackControl.onLocalDamage();
         }
         if ((damageMarkers = DamageMarkers.getInstance()) != null) {
@@ -215,14 +215,14 @@ public class ClientPlayNetworkHandlerMixin {
         operation.call(new Object[]{entity, vec3d});
     }
 
-    @Redirect(method={"onExplosion"}, at={@At(value="INVOKE", target="Lnet/minecraft/network/packet/s2c/play/ExplosionS2CPacket;comp_2884()Ljava/util/Optional;")})
+    @Redirect(method={"onExplosion"}, at={@At(value="INVOKE", target="Lnet/minecraft/network/packet/s2c/play/ExplosionS2CPacket;playerKnockback()Ljava/util/Optional;")})
     private Optional<Vec3d> explosionImpulse(ExplosionS2CPacket explosionS2CPacket) {
-        return explosionS2CPacket.comp_2884().map(vec3d -> KnockbackControl.apply(vec3d, true));
+        return explosionS2CPacket.playerKnockback().map(vec3d -> KnockbackControl.apply(vec3d, true));
     }
 
     @Inject(method={"onExplosion"}, at={@At(value="RETURN")})
     private void blacklistExplosionObserved(ExplosionS2CPacket explosionS2CPacket, CallbackInfo callbackInfo) {
-        AutoCart.explosionObserved(explosionS2CPacket.comp_2883(), explosionS2CPacket.comp_4594());
+        AutoCart.explosionObserved(explosionS2CPacket.center(), explosionS2CPacket.radius());
     }
 
     @WrapOperation(method={"onEntityAttributes"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/attribute/EntityAttributeInstance;setBaseValue(D)V")})

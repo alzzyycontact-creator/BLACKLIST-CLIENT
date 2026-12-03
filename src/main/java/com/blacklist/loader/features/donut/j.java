@@ -16,9 +16,9 @@ final class j {
         Text text;
         int n2 = itemStack == null || itemStack.isEmpty() ? 1 : Math.max(1, itemStack.getCount());
         ItemStack itemStack2 = new ItemStack(item, n2);
-        Text text2 = text = itemStack == null ? null : itemStack.get(DataComponentTypes.field_49631);
+        Text text2 = text = itemStack == null ? null : itemStack.get(DataComponentTypes.CUSTOM_NAME);
         if (text != null) {
-            itemStack2.set(DataComponentTypes.field_49631, text);
+            itemStack2.set(DataComponentTypes.CUSTOM_NAME, text);
         }
         return itemStack2;
     }

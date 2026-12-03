@@ -268,8 +268,8 @@ public final class DisplayNames {
     static {
         J = new ReferenceQueue();
         V = new HashSet<IdentityRef>();
-        O = TextColor.fromFormatting((Formatting)Formatting.field_1080);
-        r = TextColor.fromFormatting((Formatting)Formatting.field_1068);
+        O = TextColor.fromFormatting((Formatting)Formatting.GRAY);
+        r = TextColor.fromFormatting((Formatting)Formatting.WHITE);
     }
 
     private static final class IdentityRef

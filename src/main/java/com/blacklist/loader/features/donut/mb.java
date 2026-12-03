@@ -159,7 +159,7 @@ public final class mb {
     }
 
     private static boolean d(ItemStack itemStack, ItemStack itemStack2) {
-        return !itemStack.isEmpty() && !itemStack2.isEmpty() && itemStack.isOf(itemStack2.getItem()) && Objects.equals(itemStack.get(DataComponentTypes.field_49631), itemStack2.get(DataComponentTypes.field_49631));
+        return !itemStack.isEmpty() && !itemStack2.isEmpty() && itemStack.isOf(itemStack2.getItem()) && Objects.equals(itemStack.get(DataComponentTypes.CUSTOM_NAME), itemStack2.get(DataComponentTypes.CUSTOM_NAME));
     }
 
     private int n(ItemStack itemStack) {
@@ -557,7 +557,7 @@ public final class mb {
         BlockPos blockPos = this.j;
         object = minecraftClient.world.getBlockState(blockPos);
         Vec3d vec3d = Vec3d.ofCenter(blockPos);
-        if (((AbstractBlock.AbstractBlockState)object).isOf(Blocks.field_10228) || ((AbstractBlock.AbstractBlockState)object).isOf(Blocks.field_10200)) {
+        if (((AbstractBlock.AbstractBlockState)object).isOf(Blocks.DROPPER) || ((AbstractBlock.AbstractBlockState)object).isOf(Blocks.DISPENSER)) {
             Direction direction = ((State)object).get(DispenserBlock.FACING);
             vec3d = vec3d.add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
         }
@@ -609,20 +609,20 @@ public final class mb {
 
     private static EquipmentSlot J(int n2) {
         return switch (n2) {
-            case 1 -> EquipmentSlot.field_6169;
-            case 2 -> EquipmentSlot.field_6174;
-            case 3 -> EquipmentSlot.field_6172;
-            default -> EquipmentSlot.field_6166;
+            case 1 -> EquipmentSlot.HEAD;
+            case 2 -> EquipmentSlot.CHEST;
+            case 3 -> EquipmentSlot.LEGS;
+            default -> EquipmentSlot.FEET;
         };
     }
 
     private static int q(ItemStack itemStack) {
-        EquippableComponent equippableComponent = itemStack.get(DataComponentTypes.field_54196);
+        EquippableComponent equippableComponent = itemStack.get(DataComponentTypes.EQUIPPABLE);
         if (equippableComponent == null) {
             return -1;
         }
         for (int i2 = 1; i2 <= 4; ++i2) {
-            if (equippableComponent.comp_3174() != mb.J(i2)) continue;
+            if (equippableComponent.slot() != mb.J(i2)) continue;
             return i2;
         }
         return -1;

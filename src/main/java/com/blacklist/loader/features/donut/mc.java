@@ -125,7 +125,7 @@ extends GenericContainerScreen {
             Slot slot = (Slot)((GenericContainerScreenHandler)this.handler).slots.get(i2);
             int n2 = this.x + slot.x;
             int n3 = this.y + slot.y;
-            if (click.comp_4798() < (double)n2 || click.comp_4798() >= (double)(n2 + 16) || click.comp_4799() < (double)n3 || click.comp_4799() >= (double)(n3 + 16)) continue;
+            if (click.x() < (double)n2 || click.x() >= (double)(n2 + 16) || click.y() < (double)n3 || click.y() >= (double)(n3 + 16)) continue;
             ma ma2 = ma.Q();
             if (i2 < 45 && SpawnerKind.isLoot((Item)slot.getStack().getItem())) {
                 int n4;
@@ -142,7 +142,7 @@ extends GenericContainerScreen {
                 if (n7 + (n6 = this.V(spawnerKind.secondary)) == 0) {
                     this.j(i2);
                     if (i2 == 48) {
-                        SpawnerFeedback.show((Text)Text.literal("Spawner has no loot").formatted(Formatting.field_1061), (boolean)true);
+                        SpawnerFeedback.show((Text)Text.literal("Spawner has no loot").formatted(Formatting.RED), (boolean)true);
                     }
                 } else if (i2 == 48) {
                     this.j(i2);

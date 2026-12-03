@@ -285,7 +285,7 @@ implements ElytraMaceRun {
         }
         String string2 = this.E(clientPlayerEntity);
         if (string2 != null) {
-            BlacklistLog.info((String)U, (String)"Armor check: chest {}, hotbar {}, offhand {}", (Object[])new Object[]{com.blacklist.loader.features.combat.b.S(clientPlayerEntity.getEquippedStack(EquipmentSlot.field_6174)), com.blacklist.loader.features.combat.b.k(clientPlayerEntity), com.blacklist.loader.features.combat.b.S(clientPlayerEntity.getOffHandStack())});
+            BlacklistLog.info((String)U, (String)"Armor check: chest {}, hotbar {}, offhand {}", (Object[])new Object[]{com.blacklist.loader.features.combat.b.S(clientPlayerEntity.getEquippedStack(EquipmentSlot.CHEST)), com.blacklist.loader.features.combat.b.k(clientPlayerEntity), com.blacklist.loader.features.combat.b.S(clientPlayerEntity.getOffHandStack())});
             return string2;
         }
         int n3 = this.J();
@@ -304,7 +304,7 @@ implements ElytraMaceRun {
             boolean bl = false;
             for (int i2 = 0; i2 < 9; ++i2) {
                 ItemStack itemStack = clientPlayerEntity.getInventory().getStack(i2);
-                if (!itemStack.isOf(Items.field_8639) || ElytraControl.plainRocket((ItemStack)itemStack)) continue;
+                if (!itemStack.isOf(Items.FIREWORK_ROCKET) || ElytraControl.plainRocket((ItemStack)itemStack)) continue;
                 bl = true;
             }
             return n4 == 0 && bl ? "your hotbar rockets have firework stars, which hurt when boosting; use plain rockets" : "you need at least " + n2 + " plain rockets in your hotbar (you have " + n4 + "); your offhand keeps its totem";
@@ -752,7 +752,7 @@ implements ElytraMaceRun {
         int n2 = this.Y();
         int n3 = this.g(clientPlayerEntity, this.d9);
         if (n2 < 0) {
-            BlacklistLog.info((String)U, (String)"No chestplate in the hotbar at the drop {} ticks in; chest {}, hotbar {}", (Object[])new Object[]{this.B(), clientPlayerEntity.getEquippedStack(EquipmentSlot.field_6174).getItem(), com.blacklist.loader.features.combat.b.k(clientPlayerEntity)});
+            BlacklistLog.info((String)U, (String)"No chestplate in the hotbar at the drop {} ticks in; chest {}, hotbar {}", (Object[])new Object[]{this.B(), clientPlayerEntity.getEquippedStack(EquipmentSlot.CHEST).getItem(), com.blacklist.loader.features.combat.b.k(clientPlayerEntity)});
             this.S("no chestplate is left in your hotbar");
             return;
         }
@@ -875,7 +875,7 @@ implements ElytraMaceRun {
     private boolean a(String string) {
         ClientPlayerEntity clientPlayerEntity = this.dz.player;
         ++this.S;
-        BlacklistLog.info((String)U, (String)"The chestplate swap was undone during {} {} ticks after it went out ({} of {} this run): chest {}, hotbar {}, gliding {}, {} above the target. The server or a plugin put the elytra back", (Object[])new Object[]{string, this.f - this.du, this.S, 3, com.blacklist.loader.features.combat.b.S(clientPlayerEntity.getEquippedStack(EquipmentSlot.field_6174)), com.blacklist.loader.features.combat.b.k(clientPlayerEntity), clientPlayerEntity.isGliding(), com.blacklist.loader.features.combat.b.z(clientPlayerEntity.getY() - this.d9.getY())});
+        BlacklistLog.info((String)U, (String)"The chestplate swap was undone during {} {} ticks after it went out ({} of {} this run): chest {}, hotbar {}, gliding {}, {} above the target. The server or a plugin put the elytra back", (Object[])new Object[]{string, this.f - this.du, this.S, 3, com.blacklist.loader.features.combat.b.S(clientPlayerEntity.getEquippedStack(EquipmentSlot.CHEST)), com.blacklist.loader.features.combat.b.k(clientPlayerEntity), clientPlayerEntity.isGliding(), com.blacklist.loader.features.combat.b.z(clientPlayerEntity.getY() - this.d9.getY())});
         this.du = -1000;
         if (this.S < 3) {
             return false;
@@ -934,7 +934,7 @@ implements ElytraMaceRun {
         }
         this.M.status("Reopening the glide");
         this.n(clientPlayerEntity.getYaw(), -50.0f, 30.0);
-        if (!clientPlayerEntity.hasStatusEffect(StatusEffects.field_5902) && this.f - this.du >= 1) {
+        if (!clientPlayerEntity.hasStatusEffect(StatusEffects.LEVITATION) && this.f - this.du >= 1) {
             this.a();
         }
     }
@@ -1037,7 +1037,7 @@ implements ElytraMaceRun {
                     mutable.set(MathHelper.floor(d2 + d7), i2, MathHelper.floor(d3 + d8));
                     VoxelShape voxelShape = this.dz.world.getBlockState(mutable).getCollisionShape(this.dz.world, mutable);
                     if (voxelShape.isEmpty()) continue;
-                    d6 = Math.max(d6, (double)i2 + voxelShape.getMax(Direction.Axis.field_11052));
+                    d6 = Math.max(d6, (double)i2 + voxelShape.getMax(Direction.Axis.Y));
                     continue block1;
                 }
             }
@@ -1074,7 +1074,7 @@ implements ElytraMaceRun {
     }
 
     private static double T(ClientPlayerEntity clientPlayerEntity) {
-        return clientPlayerEntity.getEyeHeight(EntityPose.field_18076);
+        return clientPlayerEntity.getEyeHeight(EntityPose.STANDING);
     }
 
     private int n(ClientPlayerEntity clientPlayerEntity) {
@@ -1087,7 +1087,7 @@ implements ElytraMaceRun {
     }
 
     private static double d(ClientPlayerEntity clientPlayerEntity) {
-        return clientPlayerEntity.hasStatusEffect(StatusEffects.field_5906) && clientPlayerEntity.getVelocity().y <= 0.0 ? 0.01 : 0.08;
+        return clientPlayerEntity.hasStatusEffect(StatusEffects.SLOW_FALLING) && clientPlayerEntity.getVelocity().y <= 0.0 ? 0.01 : 0.08;
     }
 
     private static PlayerEntity x(ClientPlayerEntity clientPlayerEntity) {
@@ -1104,8 +1104,8 @@ implements ElytraMaceRun {
 
     private String E(ClientPlayerEntity clientPlayerEntity) {
         boolean bl;
-        ItemStack itemStack = clientPlayerEntity.getEquippedStack(EquipmentSlot.field_6174);
-        boolean bl2 = itemStack.isOf(Items.field_8833);
+        ItemStack itemStack = clientPlayerEntity.getEquippedStack(EquipmentSlot.CHEST);
+        boolean bl2 = itemStack.isOf(Items.ELYTRA);
         boolean bl3 = bl = ElytraControl.chestRank((ItemStack)itemStack) > 0;
         if (!bl2 && !bl) {
             return itemStack.isEmpty() ? "wear your elytra or a chestplate first; nothing is on your chest" : "wear your elytra or a chestplate; " + com.blacklist.loader.features.combat.b.S(itemStack) + " on your chest is neither";
@@ -1120,7 +1120,7 @@ implements ElytraMaceRun {
             return null;
         }
         for (int i2 = 0; i2 < 9; ++i2) {
-            if (!clientPlayerEntity.getInventory().getStack(i2).isOf(Items.field_8833)) continue;
+            if (!clientPlayerEntity.getInventory().getStack(i2).isOf(Items.ELYTRA)) continue;
             return "the elytra in your hotbar is about to break; repair it or use another";
         }
         return ElytraControl.bestSlot((ClientPlayerEntity)clientPlayerEntity, ElytraControl::elytraScore, (boolean)false) >= 0 ? "move your elytra into the hotbar; it is in your inventory and the bot never clicks inventory slots" : "put an elytra in your hotbar to fly with";
@@ -1144,8 +1144,8 @@ implements ElytraMaceRun {
 
     private int J() {
         ClientPlayerEntity clientPlayerEntity = this.dz.player;
-        ItemStack itemStack = clientPlayerEntity.getEquippedStack(EquipmentSlot.field_6174);
-        if (itemStack.isOf(Items.field_8833)) {
+        ItemStack itemStack = clientPlayerEntity.getEquippedStack(EquipmentSlot.CHEST);
+        if (itemStack.isOf(Items.ELYTRA)) {
             return ElytraControl.elytraScore((ItemStack)itemStack);
         }
         int n2 = this.v();
@@ -1174,7 +1174,7 @@ implements ElytraMaceRun {
 
     private int g(ClientPlayerEntity clientPlayerEntity, LivingEntity livingEntity) {
         ItemStack itemStack = clientPlayerEntity.getMainHandStack();
-        if (itemStack.isOf(Items.field_49814) && !itemStack.willBreakNextUse()) {
+        if (itemStack.isOf(Items.MACE) && !itemStack.willBreakNextUse()) {
             return clientPlayerEntity.getInventory().getSelectedSlot();
         }
         Mace mace = Mace.getInstance();

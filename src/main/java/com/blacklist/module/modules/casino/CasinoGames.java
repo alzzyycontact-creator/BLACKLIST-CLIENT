@@ -329,12 +329,12 @@ public final class CasinoGames {
             this.removeBind();
             this.logBind();
             this.panicBind();
-            this.itemSetup("Select X map", "filled map used as the X mark", itemStack -> itemStack.isOf(Items.field_8204) && itemStack.get(DataComponentTypes.field_49646) != null, "Pick a filled map", itemStack -> {
+            this.itemSetup("Select X map", "filled map used as the X mark", itemStack -> itemStack.isOf(Items.FILLED_MAP) && itemStack.get(DataComponentTypes.MAP_ID) != null, "Pick a filled map", itemStack -> {
                 ArrowRig arrowRig = this.W();
                 if (arrowRig == null) {
                     return "Turn the game on to set it up";
                 }
-                int n = ((MapIdComponent)itemStack.get(DataComponentTypes.field_49646)).comp_2315();
+                int n = ((MapIdComponent)itemStack.get(DataComponentTypes.MAP_ID)).id();
                 arrowRig.setXMapId(n);
                 return "Arrow Game X map: map #" + n;
             }, () -> {
@@ -392,7 +392,7 @@ public final class CasinoGames {
             ArrowRig arrowRig = this.W();
             if (arrowRig == null) {
                 ArrowGameModule.say("Turn the game on to set it up");
-            } else if (minecraftClient.world != null && (hitResult = minecraftClient.crosshairTarget) instanceof BlockHitResult && (blockHitResult = (BlockHitResult)hitResult).getType() == HitResult.Type.field_1332 && minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).getBlock() instanceof NoteBlock) {
+            } else if (minecraftClient.world != null && (hitResult = minecraftClient.crosshairTarget) instanceof BlockHitResult && (blockHitResult = (BlockHitResult)hitResult).getType() == HitResult.Type.BLOCK && minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).getBlock() instanceof NoteBlock) {
                 arrowRig.bindNoteBlock(blockHitResult.getBlockPos());
                 ArrowGameModule.say("Arrow Game: note block bound");
             } else {

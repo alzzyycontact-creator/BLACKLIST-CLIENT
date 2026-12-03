@@ -70,7 +70,7 @@ extends Module {
         if (!(hitResult instanceof BlockHitResult)) return false;
         BlockHitResult blockHitResult = (BlockHitResult)hitResult;
         if (!AnchorTap.mc.options.useKey.isPressed()) return false;
-        if (!AnchorTap.mc.world.getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.field_23152)) return false;
+        if (!AnchorTap.mc.world.getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.RESPAWN_ANCHOR)) return false;
         return true;
     }
 

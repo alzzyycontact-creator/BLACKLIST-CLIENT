@@ -72,7 +72,7 @@ public final class lf {
         FakeSpawner fakeSpawner = FakeSpawner.getInstance();
         fakeSpawner.setDonutApiKey(string3);
         fakeSpawner.saveLocalPreferences();
-        lf.f("DonutSMP API token captured", Formatting.field_1060);
+        lf.f("DonutSMP API token captured", Formatting.GREEN);
     }
 
     public void tick() {

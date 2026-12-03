@@ -671,7 +671,7 @@ public final class AccountDropdown {
         }
         Page page = this.I();
         Layout layout = this.w(page, (list = this.q()).size());
-        if (!AccountDropdown.d(layout.panel(), click2.comp_4798(), click2.comp_4799())) {
+        if (!AccountDropdown.d(layout.panel(), click2.x(), click2.y())) {
             this.close();
             return true;
         }
@@ -680,7 +680,7 @@ public final class AccountDropdown {
         }
         this.p = false;
         boolean bl = AccountDropdown.h(page);
-        int n2 = n = bl ? this.T(layout, list.size(), (int)click2.comp_4798(), (int)click2.comp_4799()) : -1;
+        int n2 = n = bl ? this.T(layout, list.size(), (int)click2.x(), (int)click2.y()) : -1;
         if (bl && this.P != null) {
             for (int i = 0; i < list.size(); ++i) {
                 if (!list.get(i).id().equals(this.P)) continue;
@@ -689,7 +689,7 @@ public final class AccountDropdown {
         }
         List<Command> list2 = this.i(layout, page, list, n);
         for (Command object : list2) {
-            if (!AccountDropdown.d(object.box(), click2.comp_4798(), click2.comp_4799())) continue;
+            if (!AccountDropdown.d(object.box(), click2.x(), click2.y())) continue;
             object.action().run();
             return true;
         }
@@ -697,7 +697,7 @@ public final class AccountDropdown {
             this.T(layout, page);
             List<Object> list3 = this.f(page, list2);
             for (TextField textField : this.Y(page)) {
-                if (!textField.contains(click2.comp_4798(), click2.comp_4799())) continue;
+                if (!textField.contains(click2.x(), click2.y())) continue;
                 this.j = list3.indexOf(textField);
             }
             this.V(list3);
@@ -715,7 +715,7 @@ public final class AccountDropdown {
         }
         for (TextField textField : this.Y(this.I())) {
             if (!textField.focused) continue;
-            textField.character(charInput.comp_4793());
+            textField.character(charInput.codepoint());
         }
         return true;
     }
@@ -758,7 +758,7 @@ public final class AccountDropdown {
         this.p = true;
         List<Row> list = this.q();
         Layout layout = this.w(page, list.size());
-        boolean bl2 = (keyInput.comp_4797() & 1) != 0;
+        boolean bl2 = (keyInput.modifiers() & 1) != 0;
         boolean bl3 = bl = n == 257 || n == 335 || n == 32;
         if (AccountDropdown.h(page)) {
             this.T = Math.clamp((long)this.T, 0, list.size());

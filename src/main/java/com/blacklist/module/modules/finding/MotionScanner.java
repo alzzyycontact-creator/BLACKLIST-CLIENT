@@ -154,7 +154,7 @@ extends Module {
             this.c();
             this.d = clientWorld;
         }
-        if (clientWorld.method_2935().getWorldChunk(n, n2) == null) {
+        if (clientWorld.getChunkManager().getWorldChunk(n, n2) == null) {
             return;
         }
         ArrayList<byte[]> arrayList = new ArrayList<byte[]>();

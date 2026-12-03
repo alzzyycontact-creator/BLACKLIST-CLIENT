@@ -36,7 +36,7 @@ implements MaceFallSpoof {
             return;
         }
         ItemStack itemStack = clientPlayerEntity.getMainHandStack();
-        if (!itemStack.isOf(Items.field_49814) && !itemStack.getName().getString().contains("1.21 Mace")) {
+        if (!itemStack.isOf(Items.MACE) && !itemStack.getName().getString().contains("1.21 Mace")) {
             return;
         }
         int n2 = s6.i(clientPlayerEntity, clientWorld, d2);

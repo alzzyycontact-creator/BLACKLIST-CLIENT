@@ -63,7 +63,7 @@ public final class InputBinding {
         if (!InputBinding.isKey(n)) {
             return "Unbound";
         }
-        return InputUtil.Type.field_1668.createFromCode(KeyCodes.toNative(n)).getLocalizedText().getString();
+        return InputUtil.Type.KEYSYM.createFromCode(KeyCodes.toNative(n)).getLocalizedText().getString();
     }
 
     private InputBinding() {

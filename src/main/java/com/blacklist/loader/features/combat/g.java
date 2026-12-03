@@ -112,7 +112,7 @@ implements CartShot {
             return;
         }
         Item item = com.blacklist.loader.features.combat.g.l();
-        if (item == null || PlacementControl.slot((Item)Items.field_8069, (boolean)true) == -1) {
+        if (item == null || PlacementControl.slot((Item)Items.TNT_MINECART, (boolean)true) == -1) {
             this.H(host, "Rails and TNT carts must be in your hotbar or hands");
             return;
         }
@@ -160,7 +160,7 @@ implements CartShot {
                 for (int i3 = -1; i3 <= 1; ++i3) {
                     for (int i4 = -1; i4 <= 1; ++i4) {
                         s s11;
-                        BlockPos blockPos = livingEntity.getBlockPos().method_10069(i3, i2, i4);
+                        BlockPos blockPos = livingEntity.getBlockPos().add(i3, i2, i4);
                         if (!hashSet.add(blockPos) || (s11 = this.b(host, blockPos, null, item, dArray, list)) == null || s10 != null && !(com.blacklist.loader.features.combat.g.s(s11) > com.blacklist.loader.features.combat.g.s(s10))) continue;
                         s10 = s11;
                     }
@@ -178,7 +178,7 @@ implements CartShot {
         if (!this.L.world.isChunkLoaded(blockPos)) {
             return null;
         }
-        if (!this.L.world.getBlockState(blockPos).isIn(BlockTags.field_15463) && !PlacementControl.replaceable((BlockPos)blockPos)) {
+        if (!this.L.world.getBlockState(blockPos).isIn(BlockTags.RAILS) && !PlacementControl.replaceable((BlockPos)blockPos)) {
             return null;
         }
         Vec3d vec3d2 = this.L.player.getEyePos();
@@ -238,13 +238,13 @@ implements CartShot {
         Vec3d vec3d4 = this.L.player.getEyePos();
         double d2 = this.d(host);
         Vec3d vec3d5 = vec3d4.add(vec3d.normalize().multiply(d2));
-        BlockHitResult blockHitResult = this.L.world.raycast(new RaycastContext(vec3d4, vec3d5, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.L.player));
-        if (blockHitResult.getType() != HitResult.Type.field_1332) {
+        BlockHitResult blockHitResult = this.L.world.raycast(new RaycastContext(vec3d4, vec3d5, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, this.L.player));
+        if (blockHitResult.getType() != HitResult.Type.BLOCK) {
             return (e)this.e("Aim at the top of a block within reach");
         }
         BlockHitResult blockHitResult2 = null;
         BlockState blockState2 = this.L.world.getBlockState(blockHitResult.getBlockPos());
-        if (blockState2.isIn(BlockTags.field_15463)) {
+        if (blockState2.isIn(BlockTags.RAILS)) {
             if (PlacementControl.supportHit((BlockPos)blockHitResult.getBlockPos(), (Vec3d)vec3d, (double)d2) == null) {
                 return (e)this.e("That rail is outside native reach");
             }
@@ -269,13 +269,13 @@ implements CartShot {
         Object object2 = blockState.getBlock();
         boolean bl = object2 instanceof AbstractRailBlock && blockState.get(((AbstractRailBlock)(object = (AbstractRailBlock)object2)).getShapeProperty()).isAscending();
         object = new Vec3d((double)blockPos2.getX() + 0.5, (double)blockPos2.getY() + 0.0625 + (bl ? 0.5 : 0.0), (double)blockPos2.getZ() + 0.5);
-        object2 = EntityType.field_6053.getDimensions().getBoxAt((Vec3d)object);
+        object2 = EntityType.TNT_MINECART.getDimensions().getBoxAt((Vec3d)object);
         if (!this.L.world.getOtherEntities(null, (Box)object2, entity -> entity instanceof AbstractMinecartEntity).isEmpty()) {
             return (e)this.e("A minecart already occupies that rail");
         }
         Vec3d vec3d6 = vec3d4.subtract(0.0, 0.1, 0.0);
-        BlockHitResult blockHitResult3 = this.L.world.raycast(new RaycastContext(vec3d6, vec3d3 = vec3d6.add(vec3d2.normalize().multiply(vec3d6.distanceTo((Vec3d)object) + 2.0)), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, this.L.player));
-        if (blockHitResult3.getType() != HitResult.Type.field_1333) {
+        BlockHitResult blockHitResult3 = this.L.world.raycast(new RaycastContext(vec3d6, vec3d3 = vec3d6.add(vec3d2.normalize().multiply(vec3d6.distanceTo((Vec3d)object) + 2.0)), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this.L.player));
+        if (blockHitResult3.getType() != HitResult.Type.MISS) {
             vec3d3 = blockHitResult3.getPos();
         }
         ArrayList<Box> arrayList = new ArrayList<Box>();
@@ -293,7 +293,7 @@ implements CartShot {
 
     private boolean Y(Vec3d vec3d) {
         BlockPos blockPos = BlockPos.ofFloored(vec3d);
-        return this.L.world.hasRain(blockPos) || this.L.world.getFluidState(blockPos).isIn(FluidTags.field_15517);
+        return this.L.world.hasRain(blockPos) || this.L.world.getFluidState(blockPos).isIn(FluidTags.WATER);
     }
 
     private boolean p(CartShot.Host host) {
@@ -304,7 +304,7 @@ implements CartShot {
             return false;
         }
         Item item = com.blacklist.loader.features.combat.g.l();
-        if (item == null || PlacementControl.slot((Item)Items.field_8069, (boolean)true) == -1) {
+        if (item == null || PlacementControl.slot((Item)Items.TNT_MINECART, (boolean)true) == -1) {
             return false;
         }
         Vec3d vec3d2 = this.L.player.getRotationVector();
@@ -337,7 +337,7 @@ implements CartShot {
         PlayerInventory playerInventory = this.L.player.getInventory();
         int n2 = playerInventory.getSelectedSlot();
         int n3 = e2.P() == null ? n2 : PlacementControl.slot((Item)e2.s(), (boolean)true);
-        int n4 = PlacementControl.slot((Item)Items.field_8069, (boolean)true);
+        int n4 = PlacementControl.slot((Item)Items.TNT_MINECART, (boolean)true);
         if (n3 == -1 || n4 == -1) {
             return;
         }
@@ -349,7 +349,7 @@ implements CartShot {
                 return;
             }
             BlockHitResult blockHitResult = PlacementControl.supportHit((BlockPos)e2.J(), (Vec3d)this.L.player.getRotationVector(), (double)this.d(host));
-            if (blockHitResult == null || !this.L.world.getBlockState(e2.J()).isIn(BlockTags.field_15463)) {
+            if (blockHitResult == null || !this.L.world.getBlockState(e2.J()).isIn(BlockTags.RAILS)) {
                 this.s(host, "Placed rail is off the look; the arrow flew without a cart");
                 return;
             }
@@ -376,7 +376,7 @@ implements CartShot {
         if (n2 >= 0) {
             this.L.player.getInventory().setSelectedSlot(n2);
         }
-        if (bl = this.L.interactionManager.interactBlock(this.L.player, hand = n2 == -2 ? Hand.field_5810 : Hand.field_5808, blockHitResult).isAccepted()) {
+        if (bl = this.L.interactionManager.interactBlock(this.L.player, hand = n2 == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND, blockHitResult).isAccepted()) {
             Swings.use((LivingEntity)this.L.player, (Hand)hand);
         }
         return bl;
@@ -429,16 +429,16 @@ implements CartShot {
             return -1;
         }
         ItemStack itemStack = clientPlayerEntity.getActiveItem();
-        return itemStack.isOf(Items.field_8102) && com.blacklist.loader.features.combat.g.y(itemStack) ? clientPlayerEntity.getItemUseTime() : -1;
+        return itemStack.isOf(Items.BOW) && com.blacklist.loader.features.combat.g.y(itemStack) ? clientPlayerEntity.getItemUseTime() : -1;
     }
 
     private static boolean y(ItemStack itemStack) {
-        ItemEnchantmentsComponent itemEnchantmentsComponent = itemStack.get(DataComponentTypes.field_49633);
+        ItemEnchantmentsComponent itemEnchantmentsComponent = itemStack.get(DataComponentTypes.ENCHANTMENTS);
         if (itemEnchantmentsComponent == null) {
             return false;
         }
         for (Object2IntMap.Entry<RegistryEntry<Enchantment>> entry : itemEnchantmentsComponent.getEnchantmentEntries()) {
-            if (!((RegistryEntry)entry.getKey()).matchesKey(Enchantments.field_9126)) continue;
+            if (!((RegistryEntry)entry.getKey()).matchesKey(Enchantments.FLAME)) continue;
             return true;
         }
         return false;

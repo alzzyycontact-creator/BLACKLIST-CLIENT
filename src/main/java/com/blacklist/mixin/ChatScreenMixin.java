@@ -103,7 +103,7 @@ extends Screen {
         this.o.lifecycle(this.client.isWindowFocused(), this.p == this.client.world);
         if (this.k() && (this.o.gesturing() || this.Z.gesturing())) {
             callbackInfoReturnable.setReturnValue((Object)true);
-        } else if (this.k() && this.q(click2.comp_4798(), click2.comp_4799())) {
+        } else if (this.k() && this.q(click2.x(), click2.y())) {
             this.o.dismissMenu();
             this.Z.deselect();
         }
@@ -115,24 +115,24 @@ extends Screen {
             return;
         }
         List<HudOverlay.Rendered> list = HudOverlay.rendered();
-        boolean bl2 = this.q(click2.comp_4798(), click2.comp_4799());
-        if (!bl2 && !this.o.claims(click2.comp_4798(), click2.comp_4799(), this.width, this.height, list) && this.Z.click(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2))) {
+        boolean bl2 = this.q(click2.x(), click2.y());
+        if (!bl2 && !this.o.claims(click2.x(), click2.y(), this.width, this.height, list) && this.Z.click(click2.x(), click2.y(), KeyCodes.button(click2))) {
             this.o.select(null);
             callbackInfoReturnable.setReturnValue((Object)true);
             return;
         }
         this.Z.deselect();
-        if (this.o.click(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2), this.width, this.height, list, bl2)) {
+        if (this.o.click(click2.x(), click2.y(), KeyCodes.button(click2), this.width, this.height, list, bl2)) {
             callbackInfoReturnable.setReturnValue((Object)true);
         }
     }
 
     public boolean mouseDragged(Click click2, double d, double d2) {
         this.o.lifecycle(this.client.isWindowFocused(), this.p == this.client.world);
-        if (this.k() && this.Z.drag(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2))) {
+        if (this.k() && this.Z.drag(click2.x(), click2.y(), KeyCodes.button(click2))) {
             return true;
         }
-        if (this.k() && this.o.drag(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2), this.width, this.height, this.client.isAltPressed())) {
+        if (this.k() && this.o.drag(click2.x(), click2.y(), KeyCodes.button(click2), this.width, this.height, this.client.isAltPressed())) {
             return true;
         }
         return super.mouseDragged(click2, d, d2);
@@ -168,7 +168,7 @@ extends Screen {
     }
 
     public boolean charTyped(CharInput charInput) {
-        if (this.k() && this.client.isWindowFocused() && this.o.panelCharacter(charInput.comp_4793())) {
+        if (this.k() && this.client.isWindowFocused() && this.o.panelCharacter(charInput.codepoint())) {
             return true;
         }
         return super.charTyped(charInput);

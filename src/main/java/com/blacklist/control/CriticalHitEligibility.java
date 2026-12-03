@@ -56,9 +56,9 @@ public final class CriticalHitEligibility {
             e = playerMoveC2SPacket.isOnGround();
         } else if (packet instanceof ClientCommandC2SPacket) {
             ClientCommandC2SPacket clientCommandC2SPacket = (ClientCommandC2SPacket)packet;
-            if (clientCommandC2SPacket.getMode() == ClientCommandC2SPacket.Mode.field_12981) {
+            if (clientCommandC2SPacket.getMode() == ClientCommandC2SPacket.Mode.START_SPRINTING) {
                 u = true;
-            } else if (clientCommandC2SPacket.getMode() == ClientCommandC2SPacket.Mode.field_12985) {
+            } else if (clientCommandC2SPacket.getMode() == ClientCommandC2SPacket.Mode.STOP_SPRINTING) {
                 u = false;
             }
         }

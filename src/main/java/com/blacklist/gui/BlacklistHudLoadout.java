@@ -148,7 +148,7 @@ public final class BlacklistHudLoadout {
                     }
                 }
                 if (bl && arrayList.isEmpty()) {
-                    arrayList.add(new Row("Ender Pearl", "1.8s", new ItemStack((ItemConvertible)Items.field_8634), null, -1250068));
+                    arrayList.add(new Row("Ender Pearl", "1.8s", new ItemStack((ItemConvertible)Items.ENDER_PEARL), null, -1250068));
                 }
                 return BlacklistHudLoadout.E("Cooldowns", "gauge", arrayList, 23);
             }
@@ -250,7 +250,7 @@ public final class BlacklistHudLoadout {
                     int n5 = n3 + i / 9 * 22;
                     ItemStack itemStack2 = itemStack = minecraftClient.player == null ? ItemStack.EMPTY : minecraftClient.player.getInventory().getStack(i + 9);
                     if (bl && itemStack.isEmpty() && i < 3) {
-                        itemStack = new ItemStack((ItemConvertible)(i == 0 ? Items.field_8634 : (i == 1 ? Items.field_8802 : Items.field_8463)));
+                        itemStack = new ItemStack((ItemConvertible)(i == 0 ? Items.ENDER_PEARL : (i == 1 ? Items.DIAMOND_SWORD : Items.GOLDEN_APPLE)));
                     }
                     Render2D.rounded(drawContext, n4, n5, 21.0f, 21.0f, 3.0f, itemStack.isEmpty() ? 0x1AFFFFFF : 0x2EFFFFFF);
                     if (itemStack.isEmpty()) continue;
@@ -340,7 +340,7 @@ public final class BlacklistHudLoadout {
     }
 
     private static final class CombatItems {
-        static final Set<Item> VALUES = Set.of(Items.field_8634, Items.field_8233, Items.field_8463, Items.field_8367, Items.field_8255);
+        static final Set<Item> VALUES = Set.of(Items.ENDER_PEARL, Items.CHORUS_FRUIT, Items.GOLDEN_APPLE, Items.ENCHANTED_GOLDEN_APPLE, Items.SHIELD);
 
         private CombatItems() {
         }

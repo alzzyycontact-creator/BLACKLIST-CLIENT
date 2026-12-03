@@ -63,7 +63,7 @@ public final class g9 {
     private static final float L = 0.05f;
     private static final float U = 0.66f;
     private static final int b = 9;
-    private static final RenderPipeline d = RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(g9.E("emote_prop")).withFragmentShader(g9.E("particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build();
+    private static final RenderPipeline d = RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(g9.E("emote_prop")).withFragmentShader(g9.E("particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build();
     private static final Map<String, g> j = new HashMap<String, g>();
     private static final Map<String, RenderLayer> n = new HashMap<String, RenderLayer>();
     private static z z;

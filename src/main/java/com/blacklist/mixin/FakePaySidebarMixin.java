@@ -41,14 +41,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class FakePaySidebarMixin {
     @ModifyExpressionValue(method={"method_55439"}, at={@At(value="INVOKE", target="Lnet/minecraft/scoreboard/Team;decorateName(Lnet/minecraft/scoreboard/AbstractTeam;Lnet/minecraft/text/Text;)Lnet/minecraft/text/MutableText;")})
     private MutableText y(MutableText mutableText, Scoreboard scoreboard, NumberFormat numberFormat, ScoreboardEntry scoreboardEntry) {
-        Team team = scoreboard.getScoreHolderTeam(scoreboardEntry.comp_2127());
-        return FakePay.sidebarMoney(mutableText, null, scoreboardEntry.comp_2127(), team == null ? "" : team.getName());
+        Team team = scoreboard.getScoreHolderTeam(scoreboardEntry.owner());
+        return FakePay.sidebarMoney(mutableText, null, scoreboardEntry.owner(), team == null ? "" : team.getName());
     }
 
     @ModifyExpressionValue(method={"method_55439"}, at={@At(value="INVOKE", target="Lnet/minecraft/scoreboard/ScoreboardEntry;formatted(Lnet/minecraft/scoreboard/number/NumberFormat;)Lnet/minecraft/text/MutableText;")})
     private MutableText I(MutableText mutableText, Scoreboard scoreboard, NumberFormat numberFormat, ScoreboardEntry scoreboardEntry) {
-        Team team = scoreboard.getScoreHolderTeam(scoreboardEntry.comp_2127());
-        return FakePay.sidebarMoney(mutableText, (Text)Team.decorateName((AbstractTeam)team, (Text)scoreboardEntry.name()), scoreboardEntry.comp_2127(), team == null ? "" : team.getName());
+        Team team = scoreboard.getScoreHolderTeam(scoreboardEntry.owner());
+        return FakePay.sidebarMoney(mutableText, (Text)Team.decorateName((AbstractTeam)team, (Text)scoreboardEntry.name()), scoreboardEntry.owner(), team == null ? "" : team.getName());
     }
 
     @Inject(method={"renderScoreboardSidebar"}, at={@At(value="RETURN")})

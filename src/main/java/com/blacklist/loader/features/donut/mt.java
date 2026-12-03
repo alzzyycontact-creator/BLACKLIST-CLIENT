@@ -472,7 +472,7 @@ public class mt {
             this.v.remove(n2);
         } else {
             this.D.put(n2, mapIdComponent);
-            this.v.put(n2, mapIdComponent.comp_2315());
+            this.v.put(n2, mapIdComponent.id());
         }
     }
 
@@ -539,11 +539,11 @@ public class mt {
         for (Slot slot2 : generic3x3ContainerScreenHandler.slots) {
             int n2;
             ItemStack itemStack;
-            if (slot2 == null || slot2.inventory instanceof PlayerInventory || (itemStack = slot2.getStack()) == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) continue;
-            MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+            if (slot2 == null || slot2.inventory instanceof PlayerInventory || (itemStack = slot2.getStack()) == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) continue;
+            MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
             int n3 = n2 = mapIdComponent == null ? -1 : this.h(mapIdComponent);
             if (mapIdComponent != null) {
-                map.put(mapIdComponent.comp_2315(), slot2.id);
+                map.put(mapIdComponent.id(), slot2.id);
             }
             if (n2 <= 0) continue;
             object.put(n2, slot2.id);
@@ -556,10 +556,10 @@ public class mt {
         if (itemStack != null) {
             itemStack = mk.D(string, itemStack);
         }
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return -1;
         }
-        return this.h(itemStack.getComponents().get(DataComponentTypes.field_49646));
+        return this.h(itemStack.getComponents().get(DataComponentTypes.MAP_ID));
     }
 
     public int y(MapIdComponent mapIdComponent) {
@@ -663,7 +663,7 @@ public class mt {
             return;
         }
         ItemStack itemStack = minecraftClient.player.getMainHandStack();
-        if (itemStack.isOf(Items.field_8204) && itemFrameEntity.getHeldItemStack().isEmpty() && this.W != com.blacklist.loader.features.donut.mt.g.a && this.Y(itemStack) == this.w(this.H)) {
+        if (itemStack.isOf(Items.FILLED_MAP) && itemFrameEntity.getHeldItemStack().isEmpty() && this.W != com.blacklist.loader.features.donut.mt.g.a && this.Y(itemStack) == this.w(this.H)) {
             this.b = itemFrameEntity.getId();
         }
         this.C();
@@ -689,7 +689,7 @@ public class mt {
         if (minecraftClient.player != null && this.b(minecraftClient.player.getInventory().getSelectedSlot()) != null) {
             return true;
         }
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return false;
         }
         return this.M(itemStack) != null;
@@ -715,7 +715,7 @@ public class mt {
     }
 
     private boolean U(ItemStack itemStack, boolean bl) {
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return true;
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
@@ -756,7 +756,7 @@ public class mt {
             ++this.Z;
         }
         this.oC = false;
-        if (minecraftClient.player.getMainHandStack().isOf(Items.field_8204)) {
+        if (minecraftClient.player.getMainHandStack().isOf(Items.FILLED_MAP)) {
             this.B(minecraftClient.player.getMainHandStack());
         }
     }
@@ -812,12 +812,12 @@ public class mt {
             return itemStack;
         }
         if (this.oC) {
-            if (!itemStack.isOf(Items.field_8204) || this.r == null || this.Y(itemStack) != this.Y(this.r)) {
+            if (!itemStack.isOf(Items.FILLED_MAP) || this.r == null || this.Y(itemStack) != this.Y(this.r)) {
                 this.X();
             }
             return itemStack;
         }
-        if (itemStack.isOf(Items.field_8204)) {
+        if (itemStack.isOf(Items.FILLED_MAP)) {
             ItemStack itemStack3;
             ItemStack itemStack4 = this.M(itemStack);
             ItemStack itemStack5 = itemStack3 = itemStack4 == null ? itemStack : itemStack4;
@@ -856,7 +856,7 @@ public class mt {
         if (this.getClass() == mt.class || this instanceof mn || this instanceof m3 || this instanceof md) {
             return null;
         }
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return null;
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
@@ -896,7 +896,7 @@ public class mt {
             return this.y;
         }
         ItemStack itemStack2 = itemStack.copy();
-        itemStack2.set(DataComponentTypes.field_49646, new MapIdComponent(n2));
+        itemStack2.set(DataComponentTypes.MAP_ID, new MapIdComponent(n2));
         this.y = itemStack2;
         return itemStack2;
     }
@@ -948,14 +948,14 @@ public class mt {
             this.x = -1;
             return false;
         }
-        return screenHandlerType != null && screenHandlerType == ScreenHandlerType.field_17328 && this.E();
+        return screenHandlerType != null && screenHandlerType == ScreenHandlerType.GENERIC_3X3 && this.E();
     }
 
     public void V(ScreenHandlerType<?> screenHandlerType, int n2) {
         if (n2 < 0) {
             return;
         }
-        if (screenHandlerType != null && screenHandlerType != ScreenHandlerType.field_17328) {
+        if (screenHandlerType != null && screenHandlerType != ScreenHandlerType.GENERIC_3X3) {
             return;
         }
         if (!this.E()) {
@@ -1163,7 +1163,7 @@ public class mt {
         });
         itemStack = minecraftClient.player.getInventory().getStack(n7);
         ItemStack itemStack2 = itemStack.copyWithCount(1);
-        itemStack2.set(DataComponentTypes.field_49646, this.d(n5));
+        itemStack2.set(DataComponentTypes.MAP_ID, this.d(n5));
         this.oo = m4.W(n7, this.oF, this.E[n7], this.oF < 0 || this.oF == n7 ? 0 : this.E[this.oF], itemStack, this.oF >= 0 && this.E[this.oF] > 0 && this.oF != n7 ? minecraftClient.player.getInventory().getStack(this.oF) : itemStack2, ItemStack::copyWithCount);
         this.b(com.blacklist.loader.features.donut.mt.g.b);
         this.L = 0;
@@ -1630,7 +1630,7 @@ public class mt {
             }
             this.F = true;
             try {
-                minecraftClient.interactionManager.interactBlock(minecraftClient.player, Hand.field_5808, blockHitResult);
+                minecraftClient.interactionManager.interactBlock(minecraftClient.player, Hand.MAIN_HAND, blockHitResult);
                 intConsumer.accept(((ClientWorldAccessor)minecraftClient.world).BlacklistRig$getPendingUpdateManager().getSequence());
                 boolean bl = true;
                 return bl;
@@ -1652,7 +1652,7 @@ public class mt {
     protected static BlockHitResult E(MinecraftClient minecraftClient, BlockPos blockPos) {
         Object object;
         HitResult hitResult = minecraftClient.crosshairTarget;
-        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult.Type.field_1332 && ((BlockHitResult)object).getBlockPos().equals(blockPos) && minecraftClient.player.getEyePos().squaredDistanceTo(((HitResult)object).getPos()) <= Math.pow(minecraftClient.player.getBlockInteractionRange(), 2.0)) {
+        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult.Type.BLOCK && ((BlockHitResult)object).getBlockPos().equals(blockPos) && minecraftClient.player.getEyePos().squaredDistanceTo(((HitResult)object).getPos()) <= Math.pow(minecraftClient.player.getBlockInteractionRange(), 2.0)) {
             return object;
         }
         object = minecraftClient.player.getEyePos();
@@ -1660,9 +1660,9 @@ public class mt {
         double d2 = Double.MAX_VALUE;
         for (Direction direction : Direction.values()) {
             Vec3d vec3d = Vec3d.ofCenter(blockPos).add((double)direction.getOffsetX() * 0.499, (double)direction.getOffsetY() * 0.499, (double)direction.getOffsetZ() * 0.499);
-            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext((Vec3d)object, vec3d, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
+            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext((Vec3d)object, vec3d, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, minecraftClient.player));
             double d3 = ((Vec3d)object).squaredDistanceTo(blockHitResult.getPos());
-            if (blockHitResult.getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals(blockPos) || !(d3 <= minecraftClient.player.getBlockInteractionRange() * minecraftClient.player.getBlockInteractionRange()) || !(d3 < d2)) continue;
+            if (blockHitResult.getType() != HitResult.Type.BLOCK || !blockHitResult.getBlockPos().equals(blockPos) || !(d3 <= minecraftClient.player.getBlockInteractionRange() * minecraftClient.player.getBlockInteractionRange()) || !(d3 < d2)) continue;
             hitResult = blockHitResult;
             d2 = d3;
         }
@@ -1735,7 +1735,7 @@ public class mt {
         this.z = false;
         if (bl) {
             ItemStack itemStack = minecraftClient.player.getMainHandStack();
-            if (this.H() && itemStack.isOf(Items.field_8204) && this.Y(itemStack) >= 0 && (this.r != null && this.Y(itemStack) == this.Y(this.r) || this.Y(itemStack) == this.w(this.H))) {
+            if (this.H() && itemStack.isOf(Items.FILLED_MAP) && this.Y(itemStack) >= 0 && (this.r != null && this.Y(itemStack) == this.Y(this.r) || this.Y(itemStack) == this.w(this.H))) {
                 this.r = itemStack.copy();
                 this.oC = true;
             } else {
@@ -1937,7 +1937,7 @@ public class mt {
         }
         for (Slot slot2 : generic3x3ContainerScreenHandler.slots) {
             ItemStack itemStack;
-            if (slot2 == null || slot2.inventory instanceof PlayerInventory || (itemStack = slot2.getStack()) == null || !itemStack.isOf(Items.field_8204) || this.Y(itemStack) != n2) continue;
+            if (slot2 == null || slot2.inventory instanceof PlayerInventory || (itemStack = slot2.getStack()) == null || !itemStack.isOf(Items.FILLED_MAP) || this.Y(itemStack) != n2) continue;
             return slot2.id;
         }
         return -1;
@@ -1947,7 +1947,7 @@ public class mt {
         ItemStack itemStack2;
         Slot slot2;
         int n2 = this.Y(itemStack);
-        int n3 = this.h(itemStack.getComponents().get(DataComponentTypes.field_49646));
+        int n3 = this.h(itemStack.getComponents().get(DataComponentTypes.MAP_ID));
         int n4 = -1;
         if (n3 >= 1 && n2 >= 0) {
             n4 = this.W(generic3x3ContainerScreenHandler, n2);
@@ -1986,7 +1986,7 @@ public class mt {
         PlayerInventory playerInventory = minecraftClient.player.getInventory();
         for (int i2 = 0; i2 < playerInventory.size(); ++i2) {
             ItemStack itemStack = playerInventory.getStack(i2);
-            if (itemStack == null || !itemStack.isOf(Items.field_8204) || this.Y(itemStack) != n2) continue;
+            if (itemStack == null || !itemStack.isOf(Items.FILLED_MAP) || this.Y(itemStack) != n2) continue;
             return i2;
         }
         return -1;
@@ -1998,7 +1998,7 @@ public class mt {
         }
         for (Slot slot2 : generic3x3ContainerScreenHandler.slots) {
             ItemStack itemStack;
-            if (slot2 == null || !(slot2.inventory instanceof PlayerInventory) || (itemStack = slot2.getStack()) == null || !itemStack.isOf(Items.field_8204) || this.Y(itemStack) != n2) continue;
+            if (slot2 == null || !(slot2.inventory instanceof PlayerInventory) || (itemStack = slot2.getStack()) == null || !itemStack.isOf(Items.FILLED_MAP) || this.Y(itemStack) != n2) continue;
             return slot2.id;
         }
         return -1;
@@ -2021,7 +2021,7 @@ public class mt {
 
     private boolean z(Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler, int n2) {
         ItemStack itemStack = generic3x3ContainerScreenHandler.getCursorStack();
-        return itemStack != null && itemStack.isOf(Items.field_8204) && this.Y(itemStack) == n2;
+        return itemStack != null && itemStack.isOf(Items.FILLED_MAP) && this.Y(itemStack) == n2;
     }
 
     private boolean H(Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler, int n2, int n3) {
@@ -2037,7 +2037,7 @@ public class mt {
             return false;
         }
         ItemStack itemStack = slot2.getStack();
-        return itemStack != null && itemStack.isOf(Items.field_8204) && this.Y(itemStack) == n3;
+        return itemStack != null && itemStack.isOf(Items.FILLED_MAP) && this.Y(itemStack) == n3;
     }
 
     private double Y(MinecraftClient minecraftClient) {
@@ -2058,8 +2058,8 @@ public class mt {
         for (int i2 = 0; i2 < minecraftClient.player.getInventory().size(); ++i2) {
             int n3;
             ItemStack itemStack = minecraftClient.player.getInventory().getStack(i2);
-            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) continue;
-            MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+            if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) continue;
+            MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
             int n4 = n3 = mapIdComponent == null ? -1 : this.h(mapIdComponent);
             if (n3 < 1) continue;
             if (!stringBuilder.isEmpty()) {
@@ -2071,8 +2071,8 @@ public class mt {
     }
 
     private int Y(ItemStack itemStack) {
-        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
-        return mapIdComponent == null ? -1 : mapIdComponent.comp_2315();
+        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
+        return mapIdComponent == null ? -1 : mapIdComponent.id();
     }
 
     private int h(MapIdComponent mapIdComponent) {
@@ -2081,10 +2081,10 @@ public class mt {
         }
         mj mj2 = mj.z();
         if (mj2.r() && mj2.hasImportedTemplates()) {
-            return mj2.x(mapIdComponent.comp_2315());
+            return mj2.x(mapIdComponent.id());
         }
         for (Map.Entry<Integer, MapIdComponent> entry : this.D.entrySet()) {
-            if (entry.getValue() == null || entry.getValue().comp_2315() != mapIdComponent.comp_2315()) continue;
+            if (entry.getValue() == null || entry.getValue().id() != mapIdComponent.id()) continue;
             return entry.getKey();
         }
         return -1;
@@ -2130,12 +2130,12 @@ public class mt {
     }
 
     private void s(Map<Integer, Integer> map, ItemStack itemStack) {
-        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.field_8204)) {
+        if (itemStack == null || itemStack.isEmpty() || !itemStack.isOf(Items.FILLED_MAP)) {
             return;
         }
-        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.field_49646);
+        MapIdComponent mapIdComponent = itemStack.getComponents().get(DataComponentTypes.MAP_ID);
         if (mapIdComponent != null) {
-            map.merge(mapIdComponent.comp_2315(), itemStack.getCount(), Integer::sum);
+            map.merge(mapIdComponent.id(), itemStack.getCount(), Integer::sum);
         }
     }
 

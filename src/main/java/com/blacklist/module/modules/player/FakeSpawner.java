@@ -180,7 +180,7 @@ extends Module {
         Item item3 = item2 = identifier == null ? Items.COBBLESTONE : (Item)Registries.ITEM.get(identifier);
         if (item2 instanceof BlockItem) {
             BlockItem blockItem = (BlockItem)item2;
-            if (item2 != Items.AIR && !blockItem.getBlock().getDefaultState().isAir() && !(blockItem.getBlock() instanceof BlockEntityProvider) && blockItem.getBlock() != Blocks.field_10260) {
+            if (item2 != Items.AIR && !blockItem.getBlock().getDefaultState().isAir() && !(blockItem.getBlock() instanceof BlockEntityProvider) && blockItem.getBlock() != Blocks.SPAWNER) {
                 return item2;
             }
         }

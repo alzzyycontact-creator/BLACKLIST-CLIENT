@@ -105,11 +105,11 @@ extends Module {
     private BlockHitResult Z() {
         BlockHitResult blockHitResult;
         HitResult hitResult;
-        if (!InteractionController.allowed() || !mc.isWindowFocused() || AnchorMacro.mc.player.isUsingItem() || AnchorMacro.mc.player.shouldCancelInteraction() || !((hitResult = AnchorMacro.mc.crosshairTarget) instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)hitResult).getType() != HitResult.Type.field_1332) {
+        if (!InteractionController.allowed() || !mc.isWindowFocused() || AnchorMacro.mc.player.isUsingItem() || AnchorMacro.mc.player.shouldCancelInteraction() || !((hitResult = AnchorMacro.mc.crosshairTarget) instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)hitResult).getType() != HitResult.Type.BLOCK) {
             return null;
         }
         hitResult = blockHitResult.getBlockPos();
-        if (!AnchorMacro.mc.world.getBlockState((BlockPos)hitResult).isOf(Blocks.field_23152) || Boolean.TRUE.equals(AnchorMacro.mc.world.method_75728().getAttributeValue(EnvironmentAttributes.field_63757, (BlockPos)hitResult))) {
+        if (!AnchorMacro.mc.world.getBlockState((BlockPos)hitResult).isOf(Blocks.RESPAWN_ANCHOR) || Boolean.TRUE.equals(AnchorMacro.mc.world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, (BlockPos)hitResult))) {
             return null;
         }
         return blockHitResult;

@@ -73,7 +73,7 @@ public abstract class ClientPlayNetworkHandlerMixin {
 
     @Inject(method={"onSetCursorItem"}, at={@At(value="TAIL")})
     private void blacklistRig$higherLowerCursor(SetCursorItemS2CPacket setCursorItemS2CPacket, CallbackInfo callbackInfo) {
-        RigHooks.serverCursor(setCursorItemS2CPacket.comp_2890());
+        RigHooks.serverCursor(setCursorItemS2CPacket.contents());
     }
 
     @Inject(method={"onSetPlayerInventory"}, at={@At(value="TAIL")})

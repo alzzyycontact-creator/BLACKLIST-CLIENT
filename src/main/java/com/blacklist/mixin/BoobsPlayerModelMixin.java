@@ -35,7 +35,7 @@ implements BodyCurves.Target {
         this.m = n;
     }
 
-    @Inject(method={"method_62110(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="TAIL")})
+    @Inject(method={"setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="TAIL")})
     private void blacklist$boobs(PlayerEntityRenderState playerEntityRenderState, CallbackInfo callbackInfo) {
         if (this.m == 0) {
             return;

@@ -101,8 +101,8 @@ public final class TerrainVertexTags {
         x.remove();
         B.remove();
         if (Z && TerrainMaterials.snowTagsAvailable() && blockState.getFluidState().isEmpty() && !(voxelShape = blockState.getCollisionShape(blockView, blockPos)).isEmpty()) {
-            f4 = (float)voxelShape.getMax(Direction.Axis.field_11052);
-            bl = blockView.getBlockState(blockPos.up()).isSideSolidFullSquare(blockView, blockPos.up(), Direction.field_11033);
+            f4 = (float)voxelShape.getMax(Direction.Axis.Y);
+            bl = blockView.getBlockState(blockPos.up()).isSideSolidFullSquare(blockView, blockPos.up(), Direction.DOWN);
             ArrayList<Box> arrayList = new ArrayList<Box>();
             if (!bl) {
                 for (int i = 0; i <= 1; ++i) {
@@ -110,7 +110,7 @@ public final class TerrainVertexTags {
                         for (int k = -1; k <= 1; ++k) {
                             BlockPos blockPos2;
                             BlockState blockState2;
-                            if (j == 0 && i == 0 && k == 0 || (blockState2 = blockView.getBlockState(blockPos2 = blockPos.method_10069(j, i, k))).isAir()) continue;
+                            if (j == 0 && i == 0 && k == 0 || (blockState2 = blockView.getBlockState(blockPos2 = blockPos.add(j, i, k))).isAir()) continue;
                             for (Box box : blockState2.getCollisionShape(blockView, blockPos2).getBoundingBoxes()) {
                                 if ((double)i + box.minY > (double)(f4 + 0.55f) || (double)i + box.maxY <= (double)f4 + 0.001) continue;
                                 arrayList.add(box.offset((double)j, (double)i, (double)k));
@@ -119,7 +119,7 @@ public final class TerrainVertexTags {
                     }
                 }
             }
-            B.set(new SnowTag(f, f2, f3, bl ? Float.POSITIVE_INFINITY : f2 + f4, BlockRenderLayers.getBlockLayer((BlockState)blockState) == BlockRenderLayer.field_60923, List.copyOf(arrayList)));
+            B.set(new SnowTag(f, f2, f3, bl ? Float.POSITIVE_INFINITY : f2 + f4, BlockRenderLayers.getBlockLayer((BlockState)blockState) == BlockRenderLayer.SOLID, List.copyOf(arrayList)));
         }
         if (!y || TerrainMaterials.isFailed()) {
             return true;
@@ -132,7 +132,7 @@ public final class TerrainVertexTags {
         if (n == 4 && f4 < 0.0f) {
             return true;
         }
-        bl = blockState.contains((Property)Properties.DOUBLE_BLOCK_HALF) && blockState.get((Property)Properties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.field_12609;
+        bl = blockState.contains((Property)Properties.DOUBLE_BLOCK_HALF) && blockState.get((Property)Properties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER;
         x.set(new BlockTag(n, f2, f4, bl));
         return true;
     }
@@ -150,7 +150,7 @@ public final class TerrainVertexTags {
         if (!Z) {
             return;
         }
-        if (blockView == null || BlockRenderLayers.getBlockLayer((BlockState)blockState) == BlockRenderLayer.field_60926) {
+        if (blockView == null || BlockRenderLayers.getBlockLayer((BlockState)blockState) == BlockRenderLayer.TRANSLUCENT) {
             TerrainVertexTags.endBlock();
             return;
         }
@@ -174,7 +174,7 @@ public final class TerrainVertexTags {
 
     public static int snowSubdivisions(BakedQuad bakedQuad, int[] nArray) {
         SnowTag snowTag = B.get();
-        if (!(Z && snowTag != null && Float.isFinite(snowTag.top) && snowTag.solid && x.get() == null && bakedQuad.face() != Direction.field_11033)) {
+        if (!(Z && snowTag != null && Float.isFinite(snowTag.top) && snowTag.solid && x.get() == null && bakedQuad.face() != Direction.DOWN)) {
             return 0;
         }
         int n = 0;
@@ -241,7 +241,7 @@ public final class TerrainVertexTags {
             return false;
         }
         L.remove();
-        if (TerrainMaterials.isFailed() || !fluidState.isIn(FluidTags.field_15517)) {
+        if (TerrainMaterials.isFailed() || !fluidState.isIn(FluidTags.WATER)) {
             return true;
         }
         if (VolumetricWater.hidden(blockPos)) {
@@ -279,7 +279,7 @@ public final class TerrainVertexTags {
         if ((string.endsWith("_log") || string.endsWith("_stem")) && !string.startsWith("stripped_")) {
             return 4;
         }
-        if (r.contains(string) || string.endsWith("_sapling") || blockState.isIn(BlockTags.field_20339) || blockState.isIn(BlockTags.field_20341) || blockState.getBlock() instanceof CropBlock) {
+        if (r.contains(string) || string.endsWith("_sapling") || blockState.isIn(BlockTags.FLOWERS) || blockState.isIn(BlockTags.CROPS) || blockState.getBlock() instanceof CropBlock) {
             return 3;
         }
         return 0;
@@ -320,7 +320,7 @@ public final class TerrainVertexTags {
             }
             n4 = 0;
             for (Direction direction : Direction.values()) {
-                if (direction == Direction.field_11033 || !TerrainVertexTags.q(blockView.getBlockState(mutable2.method_10093(direction)))) continue;
+                if (direction == Direction.DOWN || !TerrainVertexTags.q(blockView.getBlockState(mutable2.offset(direction)))) continue;
                 n4 = 1;
                 break;
             }
@@ -328,7 +328,7 @@ public final class TerrainVertexTags {
                 return -1.0f;
             }
         }
-        for (n2 = 0; n2 < 24 && TerrainVertexTags.u(blockView.getBlockState(mutable.method_10074())) == 4; ++n2) {
+        for (n2 = 0; n2 < 24 && TerrainVertexTags.u(blockView.getBlockState(mutable.down())) == 4; ++n2) {
             mutable.move(0, -1, 0);
         }
         return n3 + n2;

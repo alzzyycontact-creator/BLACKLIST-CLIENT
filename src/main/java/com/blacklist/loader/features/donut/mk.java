@@ -78,7 +78,7 @@ public final class mk {
                     return;
                 }
                 ItemStack itemStack = minecraftClient.player.getInventory().getStack(w10.L().getFirst().A()).copyWithCount(w10.T());
-                itemStack.set(DataComponentTypes.field_49646, new MapIdComponent(w10.P()));
+                itemStack.set(DataComponentTypes.MAP_ID, new MapIdComponent(w10.P()));
                 M.put((Integer)n2, itemStack);
             });
         }
@@ -376,8 +376,8 @@ public final class mk {
     }
 
     private static int F(ItemStack itemStack) {
-        MapIdComponent mapIdComponent = itemStack.isOf(Items.field_8204) ? itemStack.get(DataComponentTypes.field_49646) : null;
-        return mapIdComponent == null ? -1 : mapIdComponent.comp_2315();
+        MapIdComponent mapIdComponent = itemStack.isOf(Items.FILLED_MAP) ? itemStack.get(DataComponentTypes.MAP_ID) : null;
+        return mapIdComponent == null ? -1 : mapIdComponent.id();
     }
 
     private static void u(Map<q.p, q.j> map, q.p p2, ItemStack itemStack) {
@@ -480,7 +480,7 @@ public final class mk {
 
     public static boolean Y(MinecraftClient minecraftClient) {
         PlayerInput playerInput = minecraftClient.player.input.playerInput;
-        return !minecraftClient.player.isOnGround() || minecraftClient.player.getVelocity().horizontalLengthSquared() > 1.0E-6 || playerInput.comp_3159() || playerInput.comp_3160() || playerInput.comp_3161() || playerInput.comp_3162() || playerInput.comp_3163() || minecraftClient.options.forwardKey.isPressed() || minecraftClient.options.backKey.isPressed() || minecraftClient.options.leftKey.isPressed() || minecraftClient.options.rightKey.isPressed() || minecraftClient.options.jumpKey.isPressed();
+        return !minecraftClient.player.isOnGround() || minecraftClient.player.getVelocity().horizontalLengthSquared() > 1.0E-6 || playerInput.forward() || playerInput.backward() || playerInput.left() || playerInput.right() || playerInput.jump() || minecraftClient.options.forwardKey.isPressed() || minecraftClient.options.backKey.isPressed() || minecraftClient.options.leftKey.isPressed() || minecraftClient.options.rightKey.isPressed() || minecraftClient.options.jumpKey.isPressed();
     }
 
     public static boolean h(mt mt2, int n2, int n3) {
@@ -507,7 +507,7 @@ public final class mk {
             map.putIfAbsent(n6, n7);
         }
         ItemStack bool = itemStack.copyWithCount(1);
-        bool.set(DataComponentTypes.field_49646, new MapIdComponent(n5));
+        bool.set(DataComponentTypes.MAP_ID, new MapIdComponent(n5));
         r.putIfAbsent(n5, bool);
         i.C(string2, n4, n5, mk.b(n2), mk.v(minecraftClient));
         return true;
@@ -523,7 +523,7 @@ public final class mk {
             return x2.k();
         }
         ItemStack bool = itemStack.copy();
-        bool.set(DataComponentTypes.field_49646, new MapIdComponent(b3.o));
+        bool.set(DataComponentTypes.MAP_ID, new MapIdComponent(b3.o));
         E.put(b3, new x(itemStack.copy(), bool));
         return bool;
     }

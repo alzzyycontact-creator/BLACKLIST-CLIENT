@@ -593,15 +593,15 @@ extends ComponentScreen {
         for (Object object : this.controls) {
             SettingControl settingControl;
             if (!(object instanceof SettingControl) || !(settingControl = (SettingControl)object).popupOpen()) continue;
-            if (settingControl.popupContains(click2.comp_4798(), click2.comp_4799())) {
+            if (settingControl.popupContains(click2.x(), click2.y())) {
                 this.S();
-                settingControl.popupClick(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2));
+                settingControl.popupClick(click2.x(), click2.y(), KeyCodes.button(click2));
                 this.dragged = settingControl;
                 return true;
             }
             settingControl.closePopup();
         }
-        Component component2 = this.controls.stream().filter(component -> this.accepts((Component)component, click2.comp_4798(), click2.comp_4799())).findFirst().orElse(null);
+        Component component2 = this.controls.stream().filter(component -> this.accepts((Component)component, click2.x(), click2.y())).findFirst().orElse(null);
         if (component2 != this.focused) {
             this.Q();
         }
@@ -610,7 +610,7 @@ extends ComponentScreen {
             this.focused = component2;
             component2.focused = true;
             component2.keyboardFocus = false;
-            if (component2.click(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2))) {
+            if (component2.click(click2.x(), click2.y(), KeyCodes.button(click2))) {
                 if (this.controls.contains(component2)) {
                     this.dragged = component2;
                 } else {
@@ -623,23 +623,23 @@ extends ComponentScreen {
             }
             return true;
         }
-        if (this.C.panelContains(click2.comp_4798(), click2.comp_4799())) {
-            if (KeyCodes.button(click2) == 0 && click2.comp_4799() < (double)(this.C.panel().y() + 39)) {
+        if (this.C.panelContains(click2.x(), click2.y())) {
+            if (KeyCodes.button(click2) == 0 && click2.y() < (double)(this.C.panel().y() + 39)) {
                 this.S = true;
-                this.R = click2.comp_4798() - (double)this.C.panel().x();
-                this.I = click2.comp_4799() - (double)this.C.panel().y();
+                this.R = click2.x() - (double)this.C.panel().x();
+                this.I = click2.y() - (double)this.C.panel().y();
             }
             return true;
         }
-        if (this.C.dock() != null && this.C.dock().contains(click2.comp_4798(), click2.comp_4799(), 0)) {
+        if (this.C.dock() != null && this.C.dock().contains(click2.x(), click2.y(), 0)) {
             return true;
         }
         if (this.T != HudWorkspace.Panel.NONE) {
             this.r(HudWorkspace.Panel.NONE);
         }
-        if (this.C.canvasContains(click2.comp_4798(), click2.comp_4799())) {
+        if (this.C.canvasContains(click2.x(), click2.y())) {
             Object object;
-            object = HudPlacement.topmost(HudOverlay.previewRendered(), rendered -> true, HudOverlay.Rendered::bounds, click2.comp_4798(), click2.comp_4799());
+            object = HudPlacement.topmost(HudOverlay.previewRendered(), rendered -> true, HudOverlay.Rendered::bounds, click2.x(), click2.y());
             if (KeyCodes.button(click2) == 1) {
                 if (object == null) {
                     this.r(HudWorkspace.Panel.WIDGETS);
@@ -648,7 +648,7 @@ extends ComponentScreen {
                 }
             } else if (KeyCodes.button(click2) == 0) {
                 this.S();
-                this.J.editor().click(click2.comp_4798(), click2.comp_4799(), 0, this.width, this.height, HudOverlay.previewRendered(), false);
+                this.J.editor().click(click2.x(), click2.y(), 0, this.width, this.height, HudOverlay.previewRendered(), false);
             }
         }
         if (!this.J.editor().gesturing()) {
@@ -669,13 +669,13 @@ extends ComponentScreen {
             return true;
         }
         if (this.S && this.C.panel() != null) {
-            this.o = Math.max(0, (int)Math.round(click2.comp_4798() - this.R));
-            this.y = Math.max(0, (int)Math.round(click2.comp_4799() - this.I));
+            this.o = Math.max(0, (int)Math.round(click2.x() - this.R));
+            this.y = Math.max(0, (int)Math.round(click2.y() - this.I));
             this.M();
             return true;
         }
         if (this.J.editor().gesturing()) {
-            return this.J.editor().drag(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2), this.width, this.height, this.client.isAltPressed(), this.client.isShiftPressed());
+            return this.J.editor().drag(click2.x(), click2.y(), KeyCodes.button(click2), this.width, this.height, this.client.isAltPressed(), this.client.isShiftPressed());
         }
         return super.mouseDragged(click2, d, d2);
     }
@@ -734,8 +734,8 @@ extends ComponentScreen {
             this.E();
         }
         int n = KeyCodes.key(keyInput);
-        boolean bl2 = (keyInput.comp_4797() & 2) != 0;
-        boolean bl3 = bl = (keyInput.comp_4797() & 1) != 0;
+        boolean bl2 = (keyInput.modifiers() & 2) != 0;
+        boolean bl3 = bl = (keyInput.modifiers() & 1) != 0;
         if (this.O()) {
             if (n == 258) {
                 this.Q();

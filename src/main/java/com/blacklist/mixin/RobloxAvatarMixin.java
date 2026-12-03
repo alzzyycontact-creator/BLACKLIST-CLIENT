@@ -44,7 +44,7 @@ public abstract class RobloxAvatarMixin {
         ((RobloxLayerAccessor)((Object)this)).blacklist$addLayer(new KorbloxLayer((FeatureRendererContext<PlayerEntityRenderState, PlayerEntityModel>)playerEntityRenderer));
     }
 
-    @Inject(method={"method_62604(Lnet/minecraft/entity/PlayerLikeEntity;Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;F)V"}, at={@At(value="TAIL")})
+    @Inject(method={"updateRenderState(Lnet/minecraft/entity/PlayerLikeEntity;Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;F)V"}, at={@At(value="TAIL")})
     private void blacklist$extractRoblox(PlayerLikeEntity playerLikeEntity, PlayerEntityRenderState playerEntityRenderState, float f, CallbackInfo callbackInfo) {
         try {
             RobloxCosmetics.extract(playerLikeEntity, playerEntityRenderState);

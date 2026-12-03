@@ -31,9 +31,9 @@ public final class SnowMesh {
         if (n2 < 1 || n2 > 3) {
             throw new IllegalArgumentException("Unbounded snow subdivision");
         }
-        Vector3fc vector3fc = bakedQuad.comp_5238();
-        Vector3fc vector3fc2 = bakedQuad.comp_5239();
-        Vector3fc vector3fc3 = bakedQuad.comp_5241();
+        Vector3fc vector3fc = bakedQuad.position0();
+        Vector3fc vector3fc2 = bakedQuad.position1();
+        Vector3fc vector3fc3 = bakedQuad.position3();
         int n3 = SnowMesh.O(vector3fc, vector3fc2) ? n2 : 1;
         int n4 = SnowMesh.O(vector3fc, vector3fc3) ? n2 : 1;
         for (int i = 0; i < n4; ++i) {
@@ -51,12 +51,12 @@ public final class SnowMesh {
                 for (int k = 0; k < 4; ++k) {
                     float f9 = fArray2[k];
                     float f10 = fArray3[k];
-                    vector3fArray[k] = new Vector3f(SnowMesh.z(vector3fc.x(), vector3fc2.x(), bakedQuad.comp_5240().x(), vector3fc3.x(), f9, f10), SnowMesh.z(vector3fc.y(), vector3fc2.y(), bakedQuad.comp_5240().y(), vector3fc3.y(), f9, f10), SnowMesh.z(vector3fc.z(), vector3fc2.z(), bakedQuad.comp_5240().z(), vector3fc3.z(), f9, f10));
+                    vector3fArray[k] = new Vector3f(SnowMesh.z(vector3fc.x(), vector3fc2.x(), bakedQuad.position2().x(), vector3fc3.x(), f9, f10), SnowMesh.z(vector3fc.y(), vector3fc2.y(), bakedQuad.position2().y(), vector3fc3.y(), f9, f10), SnowMesh.z(vector3fc.z(), vector3fc2.z(), bakedQuad.position2().z(), vector3fc3.z(), f9, f10));
                     lArray[k] = Vector2f.toLong((float)SnowMesh.L(bakedQuad, f9, f10, true), (float)SnowMesh.L(bakedQuad, f9, f10, false));
                     fArray4[k] = SnowMesh.z(fArray[0], fArray[1], fArray[2], fArray[3], f9, f10);
                     nArray2[k] = SnowMesh.o(nArray, f9, f10);
                 }
-                BakedQuad bakedQuad2 = new BakedQuad((Vector3fc)vector3fArray[0], (Vector3fc)vector3fArray[1], (Vector3fc)vector3fArray[2], (Vector3fc)vector3fArray[3], lArray[0], lArray[1], lArray[2], lArray[3], bakedQuad.comp_3722(), bakedQuad.face(), bakedQuad.comp_3724(), bakedQuad.comp_3725(), bakedQuad.comp_3726());
+                BakedQuad bakedQuad2 = new BakedQuad((Vector3fc)vector3fArray[0], (Vector3fc)vector3fArray[1], (Vector3fc)vector3fArray[2], (Vector3fc)vector3fArray[3], lArray[0], lArray[1], lArray[2], lArray[3], bakedQuad.tintIndex(), bakedQuad.face(), bakedQuad.sprite(), bakedQuad.shade(), bakedQuad.lightEmission());
                 vertexConsumer.quad(entry, bakedQuad2, fArray4, f, f2, f3, f4, nArray2, n);
             }
         }
@@ -71,7 +71,7 @@ public final class SnowMesh {
     }
 
     private static float L(BakedQuad bakedQuad, float f, float f2, boolean bl) {
-        return bl ? SnowMesh.z(Vector2f.getX((long)bakedQuad.comp_5242()), Vector2f.getX((long)bakedQuad.comp_5243()), Vector2f.getX((long)bakedQuad.comp_5244()), Vector2f.getX((long)bakedQuad.comp_5245()), f, f2) : SnowMesh.z(Vector2f.getY((long)bakedQuad.comp_5242()), Vector2f.getY((long)bakedQuad.comp_5243()), Vector2f.getY((long)bakedQuad.comp_5244()), Vector2f.getY((long)bakedQuad.comp_5245()), f, f2);
+        return bl ? SnowMesh.z(Vector2f.getX((long)bakedQuad.packedUV0()), Vector2f.getX((long)bakedQuad.packedUV1()), Vector2f.getX((long)bakedQuad.packedUV2()), Vector2f.getX((long)bakedQuad.packedUV3()), f, f2) : SnowMesh.z(Vector2f.getY((long)bakedQuad.packedUV0()), Vector2f.getY((long)bakedQuad.packedUV1()), Vector2f.getY((long)bakedQuad.packedUV2()), Vector2f.getY((long)bakedQuad.packedUV3()), f, f2);
     }
 
     private static int o(int[] nArray, float f, float f2) {

@@ -139,14 +139,14 @@ implements WorldVisualEffect {
         this.R = vec3d;
         int n = minecraftClient.player.getInventory().getSelectedSlot();
         if (this.H != n) {
-            WeaponTrailRenderer.clear(Hand.field_5808);
+            WeaponTrailRenderer.clear(Hand.MAIN_HAND);
         }
         this.H = n;
         if (!SwordModels.eligible(minecraftClient.player.getMainHandStack())) {
-            WeaponTrailRenderer.clear(Hand.field_5808);
+            WeaponTrailRenderer.clear(Hand.MAIN_HAND);
         }
         if (!SwordModels.eligible(minecraftClient.player.getOffHandStack())) {
-            WeaponTrailRenderer.clear(Hand.field_5810);
+            WeaponTrailRenderer.clear(Hand.OFF_HAND);
         }
         WeaponTrailRenderer.expire(VisualClock.tickTime(), (Double)this.x.getValue());
     }

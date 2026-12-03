@@ -327,8 +327,8 @@ implements PilotFlight {
             return "Turn the pilot off before changing the destination.";
         }
         Vec3d vec3d3 = this.O.player.getEyePos();
-        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d3, vec3d3.add((vec3d2 = this.O.player.getRotationVector()).multiply(d2 = Math.max(64.0, (double)this.O.options.getClampedViewDistance() * 16.0))), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1347, this.O.player));
-        if (blockHitResult.getType() == HitResult.Type.field_1332) {
+        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d3, vec3d3.add((vec3d2 = this.O.player.getRotationVector()).multiply(d2 = Math.max(64.0, (double)this.O.options.getClampedViewDistance() * 16.0))), RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.ANY, this.O.player));
+        if (blockHitResult.getType() == HitResult.Type.BLOCK) {
             vec3d = blockHitResult.getPos();
             string = "the block you look at";
         } else {
@@ -488,8 +488,8 @@ implements PilotFlight {
         if (!this.V()) {
             return "Needs an elytra and firework rockets in your offhand or hotbar.";
         }
-        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.field_6174);
-        String string = itemStack.isOf(Items.field_8833) ? "elytra " + com.blacklist.loader.features.automation.g.n(itemStack) + " of " + itemStack.getMaxDamage() + " uses" + (com.blacklist.loader.features.automation.g.Y(itemStack) ? " (Mending)" : "") : (this.v() >= 0 ? "elytra in your hotbar, not worn yet" : "no elytra worn");
+        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.CHEST);
+        String string = itemStack.isOf(Items.ELYTRA) ? "elytra " + com.blacklist.loader.features.automation.g.n(itemStack) + " of " + itemStack.getMaxDamage() + " uses" + (com.blacklist.loader.features.automation.g.Y(itemStack) ? " (Mending)" : "") : (this.v() >= 0 ? "elytra in your hotbar, not worn yet" : "no elytra worn");
         return "Rockets " + ElytraControl.usableRockets((ClientPlayerEntity)this.O.player) + ", XP bottles " + this.T() + ", " + string + ".";
     }
 
@@ -573,14 +573,14 @@ implements PilotFlight {
         if (!arrayList.isEmpty()) {
             arrayList2.add(String.join((CharSequence)" and ", arrayList) + (arrayList.size() == 1 ? " pauses" : " pause") + " while the pilot flies and resumes after it lands");
         }
-        ItemStack itemStack2 = this.O.player.getEquippedStack(EquipmentSlot.field_6174);
-        if (((Boolean)this.A.getValue()).booleanValue() && itemStack2.isOf(Items.field_8833) && com.blacklist.loader.features.automation.g.Y(itemStack2) && this.T() == 0 && !((Boolean)this.J.getValue()).booleanValue() && (double)com.blacklist.loader.features.automation.g.n(itemStack2) < ElytraPilot.neededUses((double)d2) / (double)(1 + this.vS()) + (double)this.vP()) {
+        ItemStack itemStack2 = this.O.player.getEquippedStack(EquipmentSlot.CHEST);
+        if (((Boolean)this.A.getValue()).booleanValue() && itemStack2.isOf(Items.ELYTRA) && com.blacklist.loader.features.automation.g.Y(itemStack2) && this.T() == 0 && !((Boolean)this.J.getValue()).booleanValue() && (double)com.blacklist.loader.features.automation.g.n(itemStack2) < ElytraPilot.neededUses((double)d2) / (double)(1 + this.vS()) + (double)this.vP()) {
             arrayList2.add("no XP bottles in the hotbar to mend the elytra with on the way");
         }
-        if (itemStack2.isOf(Items.field_8833) && !com.blacklist.loader.features.automation.g.Y(itemStack2) && this.v() < 0 && (double)com.blacklist.loader.features.automation.g.n(itemStack2) < ElytraPilot.neededUses((double)d2)) {
+        if (itemStack2.isOf(Items.ELYTRA) && !com.blacklist.loader.features.automation.g.Y(itemStack2) && this.v() < 0 && (double)com.blacklist.loader.features.automation.g.n(itemStack2) < ElytraPilot.neededUses((double)d2)) {
             arrayList2.add("the elytra has " + com.blacklist.loader.features.automation.g.n(itemStack2) + " uses left, no Mending and no spare, so it may land early");
         }
-        if (com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.field_50075) != null) < 0) {
+        if (com.blacklist.loader.features.automation.g.E(itemStack -> itemStack.get(DataComponentTypes.FOOD) != null) < 0) {
             arrayList2.add("no food in the hotbar");
         }
         if (((Boolean)this.qf.getValue()).booleanValue() || ((Boolean)this.J.getValue()).booleanValue()) {
@@ -1040,7 +1040,7 @@ implements PilotFlight {
         }
         if (!this.F()) {
             this.Y("Landing");
-            if (this.O.player.getVelocity().y < -0.3 && !this.O.player.hasStatusEffect(StatusEffects.field_5902)) {
+            if (this.O.player.getVelocity().y < -0.3 && !this.O.player.hasStatusEffect(StatusEffects.LEVITATION)) {
                 this.D();
             }
             return;
@@ -1308,13 +1308,13 @@ implements PilotFlight {
     }
 
     private boolean l() {
-        return !this.O.player.isUsingItem() || this.O.player.getActiveItem().get(DataComponentTypes.field_50075) != null;
+        return !this.O.player.isUsingItem() || this.O.player.getActiveItem().get(DataComponentTypes.FOOD) != null;
     }
 
     private void x() {
         int n2 = this.vg();
         int n3 = this.ve();
-        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.field_6174);
+        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.CHEST);
         if (n2 < 0 || !itemStack.isDamaged() || n2 >= n3) {
             if (n2 >= 0) {
                 this.B = 0;
@@ -1430,7 +1430,7 @@ implements PilotFlight {
     }
 
     private double f() {
-        return this.O.player.hasStatusEffect(StatusEffects.field_5906) && this.O.player.getVelocity().y <= 0.0 ? 0.01 : 0.08;
+        return this.O.player.hasStatusEffect(StatusEffects.SLOW_FALLING) && this.O.player.getVelocity().y <= 0.0 ? 0.01 : 0.08;
     }
 
     private boolean d() {
@@ -1499,14 +1499,14 @@ implements PilotFlight {
             return false;
         }
         this.Y("Opening the elytra");
-        if (this.O.player.getVelocity().y < 0.0 && !this.O.player.hasStatusEffect(StatusEffects.field_5902)) {
+        if (this.O.player.getVelocity().y < 0.0 && !this.O.player.hasStatusEffect(StatusEffects.LEVITATION)) {
             this.D();
         }
         return false;
     }
 
     private boolean v7() {
-        if (this.q2 == ElytraPilot.State.TAKEOFF || this.F() || this.O.player.isOnGround() || this.O.player.hasStatusEffect(StatusEffects.field_5902)) {
+        if (this.q2 == ElytraPilot.State.TAKEOFF || this.F() || this.O.player.isOnGround() || this.O.player.hasStatusEffect(StatusEffects.LEVITATION)) {
             return false;
         }
         if (!this.X() || this.O.player.isClimbing() || this.O.player.isTouchingWater()) {
@@ -1527,7 +1527,7 @@ implements PilotFlight {
     private boolean E(int n2) {
         BlockPos blockPos = this.O.player.getBlockPos();
         for (int i2 = 1; i2 <= n2; ++i2) {
-            if (this.O.world.getBlockState(blockPos.method_10087(i2)).getCollisionShape(this.O.world, blockPos.method_10087(i2)).isEmpty()) continue;
+            if (this.O.world.getBlockState(blockPos.down(i2)).getCollisionShape(this.O.world, blockPos.down(i2)).isEmpty()) continue;
             return false;
         }
         return true;
@@ -1619,7 +1619,7 @@ implements PilotFlight {
     }
 
     private boolean A() {
-        return (Boolean)this.A.getValue() != false && com.blacklist.loader.features.automation.g.Y(this.O.player.getEquippedStack(EquipmentSlot.field_6174)) && this.B < 3;
+        return (Boolean)this.A.getValue() != false && com.blacklist.loader.features.automation.g.Y(this.O.player.getEquippedStack(EquipmentSlot.CHEST)) && this.B < 3;
     }
 
     private String v1() {
@@ -1754,19 +1754,19 @@ implements PilotFlight {
         BlockPos blockPos = new BlockPos(n2, n3 - 1, n4);
         BlockState blockState = this.O.world.getBlockState(blockPos);
         FluidState fluidState = blockState.getFluidState();
-        if (fluidState.isIn(FluidTags.field_15518)) {
+        if (fluidState.isIn(FluidTags.LAVA)) {
             return p.h.C;
         }
-        if (fluidState.isIn(FluidTags.field_15517)) {
+        if (fluidState.isIn(FluidTags.WATER)) {
             return p.h.i;
         }
-        if (blockState.isIn(BlockTags.field_15503)) {
+        if (blockState.isIn(BlockTags.LEAVES)) {
             return p.h.B;
         }
-        if (blockState.isOf(Blocks.field_10092) || blockState.isIn(BlockTags.field_23799) || blockState.isOf(Blocks.field_10029) || blockState.isOf(Blocks.field_16999) || blockState.isIn(BlockTags.field_21952) || blockState.isOf(Blocks.field_27879) || blockState.isOf(Blocks.field_28048) || blockState.isOf(Blocks.field_10606) || blockState.isOf(Blocks.field_10343)) {
+        if (blockState.isOf(Blocks.MAGMA_BLOCK) || blockState.isIn(BlockTags.CAMPFIRES) || blockState.isOf(Blocks.CACTUS) || blockState.isOf(Blocks.SWEET_BERRY_BUSH) || blockState.isIn(BlockTags.FIRE) || blockState.isOf(Blocks.POWDER_SNOW) || blockState.isOf(Blocks.POINTED_DRIPSTONE) || blockState.isOf(Blocks.WITHER_ROSE) || blockState.isOf(Blocks.COBWEB)) {
             return p.h.w;
         }
-        if (blockState.isOf(Blocks.field_10030) || blockState.isOf(Blocks.field_21211)) {
+        if (blockState.isOf(Blocks.SLIME_BLOCK) || blockState.isOf(Blocks.HONEY_BLOCK)) {
             return p.h.S;
         }
         VoxelShape voxelShape = blockState.getCollisionShape(this.O.world, blockPos);
@@ -1787,7 +1787,7 @@ implements PilotFlight {
         Vec3d vec3d2 = d2 > 0.2 ? new Vec3d(vec3d.x / d2, 0.0, vec3d.z / d2) : Vec3d.fromPolar(0.0f, this.O.player.getYaw());
         int n2 = MathHelper.floor(this.O.player.getX() + vec3d2.x * 110.0);
         int n3 = MathHelper.floor(this.O.player.getZ() + vec3d2.z * 110.0);
-        return this.O.world.method_2935().method_2857(n2 >> 4, n3 >> 4, ChunkStatus.field_12803, false) != null;
+        return this.O.world.getChunkManager().getChunk(n2 >> 4, n3 >> 4, ChunkStatus.FULL, false) != null;
     }
 
     private int vR() {
@@ -1847,32 +1847,32 @@ implements PilotFlight {
     }
 
     private boolean Q(Vec3d vec3d, Vec3d vec3d2, double d2) {
-        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d, vec3d.add(vec3d2.normalize().multiply(d2)), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, this.O.player));
-        return blockHitResult.getType() == HitResult.Type.field_1332;
+        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d, vec3d.add(vec3d2.normalize().multiply(d2)), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this.O.player));
+        return blockHitResult.getType() == HitResult.Type.BLOCK;
     }
 
     private boolean X() {
-        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.field_6174);
-        return itemStack.isOf(Items.field_8833) && LivingEntity.canGlideWith(itemStack, EquipmentSlot.field_6174);
+        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.CHEST);
+        return itemStack.isOf(Items.ELYTRA) && LivingEntity.canGlideWith(itemStack, EquipmentSlot.CHEST);
     }
 
     private int vg() {
-        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.field_6174);
-        if (!itemStack.isOf(Items.field_8833) || !itemStack.isDamageable()) {
+        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.CHEST);
+        if (!itemStack.isOf(Items.ELYTRA) || !itemStack.isDamageable()) {
             return -1;
         }
         return itemStack.getMaxDamage() - itemStack.getDamage();
     }
 
     private int ve() {
-        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.field_6174);
-        return itemStack.isOf(Items.field_8833) ? itemStack.getMaxDamage() : 432;
+        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.CHEST);
+        return itemStack.isOf(Items.ELYTRA) ? itemStack.getMaxDamage() : 432;
     }
 
     private int vS() {
-        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.field_6174);
+        ItemStack itemStack = this.O.player.getEquippedStack(EquipmentSlot.CHEST);
         for (Object2IntMap.Entry<RegistryEntry<Enchantment>> entry : itemStack.getEnchantments().getEnchantmentEntries()) {
-            if (!((RegistryEntry)entry.getKey()).matchesKey(Enchantments.field_9119)) continue;
+            if (!((RegistryEntry)entry.getKey()).matchesKey(Enchantments.UNBREAKING)) continue;
             return entry.getIntValue();
         }
         return 0;
@@ -1885,7 +1885,7 @@ implements PilotFlight {
         for (int i2 = 0; i2 < 9; ++i2) {
             int n5;
             ItemStack itemStack = this.O.player.getInventory().getStack(i2);
-            if (!itemStack.isOf(Items.field_8833) || !LivingEntity.canGlideWith(itemStack, EquipmentSlot.field_6174) || (n5 = itemStack.getMaxDamage() - itemStack.getDamage()) < 60 || n5 <= n4 + 20) continue;
+            if (!itemStack.isOf(Items.ELYTRA) || !LivingEntity.canGlideWith(itemStack, EquipmentSlot.CHEST) || (n5 = itemStack.getMaxDamage() - itemStack.getDamage()) < 60 || n5 <= n4 + 20) continue;
             n3 = i2;
             n4 = n5;
         }
@@ -1904,8 +1904,8 @@ implements PilotFlight {
             }
             PlayerInventory playerInventory = this.O.player.getInventory();
             playerInventory.setSelectedSlot(n2);
-            if (this.O.interactionManager.interactItem(this.O.player, Hand.field_5808).isAccepted()) {
-                Swings.use((LivingEntity)this.O.player, (Hand)Hand.field_5808);
+            if (this.O.interactionManager.interactItem(this.O.player, Hand.MAIN_HAND).isAccepted()) {
+                Swings.use((LivingEntity)this.O.player, (Hand)Hand.MAIN_HAND);
                 BlacklistLog.info((String)this.U(), (String)"Put on the spare elytra from hotbar slot {}", (Object[])new Object[]{n2 + 1});
                 this.f(NotificationManager.NotifType.INFO, "Put on the spare elytra");
             }
@@ -1917,7 +1917,7 @@ implements PilotFlight {
         int n2 = 0;
         for (int i2 = 0; i2 < 9; ++i2) {
             ItemStack itemStack = this.O.player.getInventory().getStack(i2);
-            if (!itemStack.isOf(Items.field_8287)) continue;
+            if (!itemStack.isOf(Items.EXPERIENCE_BOTTLE)) continue;
             n2 += itemStack.getCount();
         }
         return n2;
@@ -2144,7 +2144,7 @@ implements PilotFlight {
     }
 
     private static /* synthetic */ boolean W(ItemStack itemStack) {
-        return itemStack.get(DataComponentTypes.field_50075) != null;
+        return itemStack.get(DataComponentTypes.FOOD) != null;
     }
 
     public static enum e {

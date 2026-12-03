@@ -105,7 +105,7 @@ public final class EatingControl {
                     return false;
                 }
                 return InteractionController.useUnderScreen(() -> {
-                    ActionResult actionResult = minecraftClient.interactionManager.interactItem((PlayerEntity)clientPlayerEntity, Hand.field_5808);
+                    ActionResult actionResult = minecraftClient.interactionManager.interactItem((PlayerEntity)clientPlayerEntity, Hand.MAIN_HAND);
                     BlacklistLog.info("Eating", "Started {} from slot {} with {} open: {}", new Object[]{owner, clientPlayerEntity.getInventory().selectedSlot, screen.getClass().getSimpleName(), actionResult});
                 });
             }

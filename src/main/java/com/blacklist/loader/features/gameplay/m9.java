@@ -25,12 +25,12 @@ implements FoodChoice {
         int n3 = 0;
         for (int i2 = 0; i2 < 9; ++i2) {
             ItemStack itemStack2 = clientPlayerEntity.getInventory().getStack(i2);
-            FoodComponent foodComponent = itemStack2.get(DataComponentTypes.field_50075);
-            if (itemStack2.isEmpty() || foodComponent == null || foodComponent.comp_2491() <= n3) continue;
-            n3 = foodComponent.comp_2491();
+            FoodComponent foodComponent = itemStack2.get(DataComponentTypes.FOOD);
+            if (itemStack2.isEmpty() || foodComponent == null || foodComponent.nutrition() <= n3) continue;
+            n3 = foodComponent.nutrition();
             n2 = i2;
         }
-        EatingControl.tick((EatingSession.Owner)EatingSession.Owner.FOOD, (int)n2, itemStack -> itemStack.get(DataComponentTypes.field_50075) != null);
+        EatingControl.tick((EatingSession.Owner)EatingSession.Owner.FOOD, (int)n2, itemStack -> itemStack.get(DataComponentTypes.FOOD) != null);
     }
 
     public void release() {

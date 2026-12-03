@@ -610,7 +610,7 @@ extends WorkspaceView {
 
     @Override
     public boolean mouseClicked(Click click2, boolean bl) {
-        if (bl && this.O != null && (this.O.contains(click2.comp_4798(), click2.comp_4799()) || this.J.contains(click2.comp_4798(), click2.comp_4799()) || this.T.contains(click2.comp_4798(), click2.comp_4799()))) {
+        if (bl && this.O != null && (this.O.contains(click2.x(), click2.y()) || this.J.contains(click2.x(), click2.y()) || this.T.contains(click2.x(), click2.y()))) {
             return true;
         }
         return super.mouseClicked(click2, bl);
@@ -618,7 +618,7 @@ extends WorkspaceView {
 
     @Override
     public boolean keyPressed(KeyInput keyInput) {
-        if (this.P.equals("Updates") && !this.d.press(keyInput.comp_4795())) {
+        if (this.P.equals("Updates") && !this.d.press(keyInput.key())) {
             return true;
         }
         return super.keyPressed(keyInput);

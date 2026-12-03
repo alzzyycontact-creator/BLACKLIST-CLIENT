@@ -62,9 +62,9 @@ public final class FindingLight {
             ServerLightCache serverLightCache = FindingLight.cache(clientWorld);
             serverLightCache.prune(l -> {
                 ChunkPos chunkPos2 = new ChunkPos(l);
-                return Math.abs((long)chunkPos2.x - (long)chunkPos.x) <= 12L && Math.abs((long)chunkPos2.z - (long)chunkPos.z) <= 12L && clientWorld.method_2935().getWorldChunk(chunkPos2.x, chunkPos2.z) != null;
+                return Math.abs((long)chunkPos2.x - (long)chunkPos.x) <= 12L && Math.abs((long)chunkPos2.z - (long)chunkPos.z) <= 12L && clientWorld.getChunkManager().getWorldChunk(chunkPos2.x, chunkPos2.z) != null;
             });
-            if (Math.abs((long)n - (long)chunkPos.x) > 12L || Math.abs((long)n2 - (long)chunkPos.z) > 12L || clientWorld.method_2935().getWorldChunk(n, n2) == null) {
+            if (Math.abs((long)n - (long)chunkPos.x) > 12L || Math.abs((long)n2 - (long)chunkPos.z) > 12L || clientWorld.getChunkManager().getWorldChunk(n, n2) == null) {
                 return;
             }
             serverLightCache.ingest(n, n2, (clientWorld.getBottomY() >> 4) - 1, lightData.getInitedBlock(), lightData.getUninitedBlock(), lightData.getBlockNibbles());

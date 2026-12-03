@@ -153,9 +153,9 @@ public final class y {
         if (clientWorld == null) {
             return true;
         }
-        for (Direction direction : Direction.Type.field_11062) {
+        for (Direction direction : Direction.Type.HORIZONTAL) {
             BlockPos blockPos = new BlockPos(n2 + direction.getOffsetX(), n3, n4 + direction.getOffsetZ());
-            if (!com.blacklist.loader.features.automation.y.U(clientWorld, blockPos) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.up()) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.method_10074()) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.method_10087(2))) continue;
+            if (!com.blacklist.loader.features.automation.y.U(clientWorld, blockPos) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.up()) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.down()) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.down(2))) continue;
             return true;
         }
         return false;
@@ -405,7 +405,7 @@ public final class y {
                     return false;
                 }
                 BlockState blockState2 = world2.getBlockState(mutable.set(n3, n2 - 1, n4));
-                if (!blockState2.getCollisionShape(world2, mutable).isEmpty() && !blockState2.isOf(Blocks.field_10092)) continue;
+                if (!blockState2.getCollisionShape(world2, mutable).isEmpty() && !blockState2.isOf(Blocks.MAGMA_BLOCK)) continue;
                 return false;
             }
         }

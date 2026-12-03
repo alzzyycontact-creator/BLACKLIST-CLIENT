@@ -35,8 +35,8 @@ implements RangeLease {
             }
             d4 = Math.max(3.0, d5);
         }
-        this.S.j(clientPlayerEntity.getAttributeInstance(EntityAttributes.field_47759), d4);
-        this.z.j(clientPlayerEntity.getAttributeInstance(EntityAttributes.field_47758), d3);
+        this.S.j(clientPlayerEntity.getAttributeInstance(EntityAttributes.ENTITY_INTERACTION_RANGE), d4);
+        this.z.j(clientPlayerEntity.getAttributeInstance(EntityAttributes.BLOCK_INTERACTION_RANGE), d3);
         if (minecraftServer == null) {
             this.X();
             return;
@@ -55,8 +55,8 @@ implements RangeLease {
                 z2.z();
                 return;
             }
-            z2.a.j(serverPlayerEntity.getAttributeInstance(EntityAttributes.field_47759), d6);
-            z2.M.j(serverPlayerEntity.getAttributeInstance(EntityAttributes.field_47758), d7);
+            z2.a.j(serverPlayerEntity.getAttributeInstance(EntityAttributes.ENTITY_INTERACTION_RANGE), d6);
+            z2.M.j(serverPlayerEntity.getAttributeInstance(EntityAttributes.BLOCK_INTERACTION_RANGE), d7);
         });
     }
 

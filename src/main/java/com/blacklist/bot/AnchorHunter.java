@@ -231,7 +231,7 @@ PlacementControl.AimSource {
 
     public static boolean silk(ItemStack itemStack) {
         for (RegistryEntry registryEntry : itemStack.getEnchantments().getEnchantments()) {
-            if (!registryEntry.matchesKey(Enchantments.field_9099)) continue;
+            if (!registryEntry.matchesKey(Enchantments.SILK_TOUCH)) continue;
             return true;
         }
         return false;

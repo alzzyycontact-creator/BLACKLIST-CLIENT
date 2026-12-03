@@ -124,7 +124,7 @@ public final class sw {
             for (double d8 = 0.0; d8 <= 1.0; d8 += d3) {
                 for (double d9 = 0.0; d9 <= 1.0; d9 += d4) {
                     Vec3d vec3d3 = new Vec3d(MathHelper.lerp(d7, box.minX, box.maxX) + d5, MathHelper.lerp(d8, box.minY, box.maxY), MathHelper.lerp(d9, box.minZ, box.maxZ) + d6);
-                    if ((box2 == null || box2.raycast(vec3d3, vec3d).isEmpty()) && entity.getEntityWorld().raycast(new RaycastContext(vec3d3, vec3d, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, entity)).getType() == HitResult.Type.field_1333) {
+                    if ((box2 == null || box2.raycast(vec3d3, vec3d).isEmpty()) && entity.getEntityWorld().raycast(new RaycastContext(vec3d3, vec3d, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, entity)).getType() == HitResult.Type.MISS) {
                         ++n2;
                     }
                     ++n3;
@@ -141,27 +141,27 @@ public final class sw {
         if (livingEntity instanceof PlayerEntity) {
             f2 = switch (livingEntity.getEntityWorld().getDifficulty()) {
                 default -> throw new MatchException(null, null);
-                case field_5801 -> 0.0f;
-                case field_5805 -> Math.min(f2 / 2.0f + 1.0f, f2);
-                case field_5802 -> f2;
-                case field_5807 -> f2 * 1.5f;
+                case PEACEFUL -> 0.0f;
+                case EASY -> Math.min(f2 / 2.0f + 1.0f, f2);
+                case NORMAL -> f2;
+                case HARD -> f2 * 1.5f;
             };
         }
         DamageSource damageSource = livingEntity.getEntityWorld().getDamageSources().explosion(null);
-        f2 = DamageUtil.getDamageLeft(livingEntity, f2, damageSource, livingEntity.getArmor(), (float)livingEntity.getAttributeValue(EntityAttributes.field_23725));
-        StatusEffectInstance statusEffectInstance = livingEntity.getStatusEffect(StatusEffects.field_5907);
+        f2 = DamageUtil.getDamageLeft(livingEntity, f2, damageSource, livingEntity.getArmor(), (float)livingEntity.getAttributeValue(EntityAttributes.ARMOR_TOUGHNESS));
+        StatusEffectInstance statusEffectInstance = livingEntity.getStatusEffect(StatusEffects.RESISTANCE);
         if (statusEffectInstance != null) {
             f2 *= Math.max(0.0f, 1.0f - 0.2f * (float)(statusEffectInstance.getAmplifier() + 1));
         }
         int n2 = 0;
-        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
-            ItemEnchantmentsComponent itemEnchantmentsComponent = livingEntity.getEquippedStack(equipmentSlot).get(DataComponentTypes.field_49633);
+        for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemEnchantmentsComponent itemEnchantmentsComponent = livingEntity.getEquippedStack(equipmentSlot).get(DataComponentTypes.ENCHANTMENTS);
             if (itemEnchantmentsComponent == null) continue;
             for (Object2IntMap.Entry<RegistryEntry<Enchantment>> entry : itemEnchantmentsComponent.getEnchantmentEntries()) {
-                if (((RegistryEntry)entry.getKey()).matchesKey(Enchantments.field_9111)) {
+                if (((RegistryEntry)entry.getKey()).matchesKey(Enchantments.PROTECTION)) {
                     n2 += entry.getIntValue();
                 }
-                if (!((RegistryEntry)entry.getKey()).matchesKey(Enchantments.field_9107)) continue;
+                if (!((RegistryEntry)entry.getKey()).matchesKey(Enchantments.BLAST_PROTECTION)) continue;
                 n2 += 2 * entry.getIntValue();
             }
         }

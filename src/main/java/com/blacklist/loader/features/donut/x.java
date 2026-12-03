@@ -492,10 +492,10 @@ public final class x {
         for (int i2 = 0; i2 < 9; ++i2) {
             if (ma.Q().J(i2)) continue;
             ma ma2 = ma.Q();
-            if (minecraftClient.player.getInventory().getStack(n3).isOf(Items.field_8606)) {
+            if (minecraftClient.player.getInventory().getStack(n3).isOf(Items.BONE)) {
                 ma2.keepBoneSlotVisible(i2);
             }
-            if (minecraftClient.player.getInventory().getStack(i2).isOf(Items.field_8606)) {
+            if (minecraftClient.player.getInventory().getStack(i2).isOf(Items.BONE)) {
                 ma2.keepBoneSlotVisible(n3);
             }
             minecraftClient.interactionManager.clickSlot(0, n3, i2, SlotActionType.SWAP, minecraftClient.player);

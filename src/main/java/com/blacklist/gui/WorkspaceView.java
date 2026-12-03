@@ -547,15 +547,15 @@ extends ComponentScreen {
         this.layout();
         SettingControl settingControl = this.F();
         if (settingControl != null) {
-            if (this.horizontalInput(click.comp_4798()) && settingControl.popupContains(click.comp_4798(), click.comp_4799())) {
-                settingControl.popupClick(click.comp_4798(), click.comp_4799(), KeyCodes.button(click));
+            if (this.horizontalInput(click.x()) && settingControl.popupContains(click.x(), click.y())) {
+                settingControl.popupClick(click.x(), click.y(), KeyCodes.button(click));
                 this.dragged = settingControl;
             } else {
                 settingControl.closePopup();
             }
             return true;
         }
-        if (KeyCodes.button(click) == 0 && this.C(click.comp_4798(), click.comp_4799()) && this.horizontalInput(click.comp_4798()) && this.content.stream().noneMatch(component -> component instanceof TextField)) {
+        if (KeyCodes.button(click) == 0 && this.C(click.x(), click.y()) && this.horizontalInput(click.x()) && this.content.stream().noneMatch(component -> component instanceof TextField)) {
             this.dismissDialog();
             return true;
         }
@@ -663,7 +663,7 @@ extends ComponentScreen {
         if (KeyCodes.key(keyInput) == 258) {
             int n;
             List<Component> list = this.keyboardControls();
-            int n2 = n = (keyInput.comp_4797() & 1) != 0 ? -1 : 1;
+            int n2 = n = (keyInput.modifiers() & 1) != 0 ? -1 : 1;
             int n3 = this.focused == null ? (n > 0 ? -1 : 0) : list.indexOf(this.focused);
             this.blurFocus();
             if (!list.isEmpty()) {

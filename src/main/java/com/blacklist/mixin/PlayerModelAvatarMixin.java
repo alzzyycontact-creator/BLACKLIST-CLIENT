@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={PlayerEntityRenderer.class})
 public class PlayerModelAvatarMixin {
-    @Inject(method={"method_62604(Lnet/minecraft/entity/PlayerLikeEntity;Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;F)V"}, at={@At(value="TAIL")})
+    @Inject(method={"updateRenderState(Lnet/minecraft/entity/PlayerLikeEntity;Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;F)V"}, at={@At(value="TAIL")})
     private void blacklistPlayerModelBody(PlayerLikeEntity playerLikeEntity, PlayerEntityRenderState playerEntityRenderState, float f, CallbackInfo callbackInfo) {
         PlayerModel playerModel = PlayerModel.getInstance();
         if (playerModel == null || playerLikeEntity != MinecraftClient.getInstance().player) {
@@ -45,7 +45,7 @@ public class PlayerModelAvatarMixin {
         playerEntityRenderState.invisibleToPlayer = true;
         playerEntityRenderState.equippedLegsStack = playerEntityRenderState.equippedFeetStack = ItemStack.EMPTY;
         playerEntityRenderState.equippedHeadStack = playerEntityRenderState.equippedFeetStack;
-        if (!playerEntityRenderState.equippedChestStack.contains(DataComponentTypes.field_54197)) {
+        if (!playerEntityRenderState.equippedChestStack.contains(DataComponentTypes.GLIDER)) {
             playerEntityRenderState.equippedChestStack = ItemStack.EMPTY;
         }
         playerEntityRenderState.rightShoulderParrotVariant = null;

@@ -51,8 +51,8 @@ implements AirPlacement {
         if (host.legit()) {
             BlockHitResult blockHitResult;
             Object object3 = this.y.crosshairTarget;
-            if (object3 instanceof BlockHitResult && (blockHitResult = (BlockHitResult)object3).getType() == HitResult.Type.field_1332) {
-                object3 = blockHitResult.getBlockPos().method_10093(blockHitResult.getSide());
+            if (object3 instanceof BlockHitResult && (blockHitResult = (BlockHitResult)object3).getType() == HitResult.Type.BLOCK) {
+                object3 = blockHitResult.getBlockPos().offset(blockHitResult.getSide());
                 PlacementControl.requestPlace((Module)host.module(), (BlockPos)object3, (Item)this.y.player.getMainHandStack().getItem(), (double)host.range(), (boolean)false, (boolean)false, () -> host.ready() && this.y.options.useKey.isPressed(), bl -> {
                     this.T = this.y.player.age + Math.max(4, host.delay());
                     host.status(bl != false ? "Placed" : "Placement rejected");
@@ -62,7 +62,7 @@ implements AirPlacement {
         }
         Object object4 = null;
         Object object5 = this.y.crosshairTarget;
-        if (object5 instanceof BlockHitResult && ((BlockHitResult)(object2 = (BlockHitResult)object5)).getType() == HitResult.Type.field_1332 && PlacementControl.replaceable((BlockPos)(object5 = ((BlockHitResult)object2).getBlockPos().method_10093(((BlockHitResult)object2).getSide())))) {
+        if (object5 instanceof BlockHitResult && ((BlockHitResult)(object2 = (BlockHitResult)object5)).getType() == HitResult.Type.BLOCK && PlacementControl.replaceable((BlockPos)(object5 = ((BlockHitResult)object2).getBlockPos().offset(((BlockHitResult)object2).getSide())))) {
             object4 = object5;
         }
         if (object4 == null) {
@@ -94,7 +94,7 @@ implements AirPlacement {
     private BlockPos F(BlockPos blockPos) {
         Object object;
         HitResult hitResult = this.y.crosshairTarget;
-        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult.Type.field_1332 && ((BlockHitResult)object).getBlockPos().method_10093(((BlockHitResult)object).getSide()).equals(blockPos)) {
+        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult.Type.BLOCK && ((BlockHitResult)object).getBlockPos().offset(((BlockHitResult)object).getSide()).equals(blockPos)) {
             return blockPos;
         }
         object = this.y.player.getEyePos();
@@ -114,14 +114,14 @@ implements AirPlacement {
         for (Direction direction : Direction.values()) {
             BlockState blockState;
             BlockState blockState2;
-            BlockPos blockPos2 = blockPos.method_10093(direction);
+            BlockPos blockPos2 = blockPos.offset(direction);
             if (!this.y.world.isChunkLoaded(blockPos2) || (blockState2 = this.y.world.getBlockState(blockPos2)).isReplaceable() || blockState2.getCollisionShape(this.y.world, blockPos2).isEmpty()) continue;
             Direction direction2 = direction.getOpposite();
             Vec3d vec3d = Vec3d.ofCenter(blockPos2).add((double)direction2.getOffsetX() * 0.5, (double)direction2.getOffsetY() * 0.5, (double)direction2.getOffsetZ() * 0.5);
             double d2 = Math.min(this.a.range(), this.y.player.getBlockInteractionRange());
             if (this.y.player.getEyePos().squaredDistanceTo(vec3d) > d2 * d2) continue;
             BlockHitResult blockHitResult = new BlockHitResult(vec3d, direction2, blockPos2, false);
-            ItemPlacementContext itemPlacementContext = new ItemPlacementContext(this.y.player, Hand.field_5808, this.y.player.getMainHandStack(), blockHitResult);
+            ItemPlacementContext itemPlacementContext = new ItemPlacementContext(this.y.player, Hand.MAIN_HAND, this.y.player.getMainHandStack(), blockHitResult);
             if (!itemPlacementContext.canPlace() || !itemPlacementContext.getBlockPos().equals(blockPos) || (blockState = blockItem.getBlock().getPlacementState(itemPlacementContext)) == null || !blockState.canPlaceAt(this.y.world, blockPos) || !this.y.world.canPlace(blockState, blockPos, ShapeContext.ofPlacement(this.y.player))) continue;
             return blockHitResult;
         }
@@ -145,9 +145,9 @@ implements AirPlacement {
         if (blockHitResult == null) {
             return;
         }
-        boolean bl = this.y.interactionManager.interactBlock(this.y.player, Hand.field_5808, blockHitResult).isAccepted();
+        boolean bl = this.y.interactionManager.interactBlock(this.y.player, Hand.MAIN_HAND, blockHitResult).isAccepted();
         if (bl) {
-            Swings.use((LivingEntity)this.y.player, (Hand)Hand.field_5808);
+            Swings.use((LivingEntity)this.y.player, (Hand)Hand.MAIN_HAND);
         }
         this.T = this.y.player.age + Math.max(1, host.delay());
         host.status(bl ? "Placed" : "Server or placement context rejected action");

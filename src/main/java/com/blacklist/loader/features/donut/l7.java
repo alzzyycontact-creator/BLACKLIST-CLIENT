@@ -261,8 +261,8 @@ final class l7 {
     }
 
     private static String G(ItemStack itemStack, Slot slot2) {
-        MapIdComponent mapIdComponent = itemStack.get(DataComponentTypes.field_49646);
-        return "map=" + (mapIdComponent == null ? -1 : mapIdComponent.comp_2315()) + " count=" + itemStack.getCount() + (String)(slot2 == null ? "" : " limit=" + Math.min(slot2.getMaxItemCount(itemStack), itemStack.getMaxCount()));
+        MapIdComponent mapIdComponent = itemStack.get(DataComponentTypes.MAP_ID);
+        return "map=" + (mapIdComponent == null ? -1 : mapIdComponent.id()) + " count=" + itemStack.getCount() + (String)(slot2 == null ? "" : " limit=" + Math.min(slot2.getMaxItemCount(itemStack), itemStack.getMaxCount()));
     }
 
     String m(int n2, int n3) {

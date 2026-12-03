@@ -174,7 +174,7 @@ implements WaterDrain {
             --this.P;
             return;
         }
-        int n2 = PlacementControl.slot((Item)Items.field_8550, (boolean)true);
+        int n2 = PlacementControl.slot((Item)Items.BUCKET, (boolean)true);
         if (n2 == -1) {
             this.A("No empty buckets");
             return;
@@ -210,7 +210,7 @@ implements WaterDrain {
         Vec3i vec3i = null;
         Vec3d vec3d2 = null;
         double d3 = 0.0;
-        for (BlockPos blockPos2 : BlockPos.iterate(blockPos.method_10069(-n2, -n2, -n2), blockPos.method_10069(n2, n2, n2))) {
+        for (BlockPos blockPos2 : BlockPos.iterate(blockPos.add(-n2, -n2, -n2), blockPos.add(n2, n2, n2))) {
             Vec3d vec3d3;
             double d4;
             if (!this.e(blockPos2, l5) || (d4 = vec3d.distanceTo(vec3d3 = Vec3d.ofBottomCenter(blockPos2).add(0.0, 0.4, 0.0))) > d2 || vec3i != null && me.j(d4, blockPos2.getY(), d3, vec3i.getY()) >= 0 || !this.F(blockPos2, vec3d, vec3d3.subtract(vec3d), d2)) continue;
@@ -247,8 +247,8 @@ implements WaterDrain {
 
     private boolean F(BlockPos blockPos, Vec3d vec3d, Vec3d vec3d2, double d2) {
         Vec3d vec3d3 = vec3d.add(vec3d2.normalize().multiply(d2));
-        BlockHitResult blockHitResult = this.g.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1345, this.q));
-        return blockHitResult.getType() == HitResult.Type.field_1332 && blockHitResult.getBlockPos().equals(blockPos);
+        BlockHitResult blockHitResult = this.g.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.SOURCE_ONLY, this.q));
+        return blockHitResult.getType() == HitResult.Type.BLOCK && blockHitResult.getBlockPos().equals(blockPos);
     }
 
     private boolean e() {
@@ -263,14 +263,14 @@ implements WaterDrain {
     }
 
     private boolean y() {
-        int n2 = PlacementControl.slot((Item)Items.field_8550, (boolean)true);
+        int n2 = PlacementControl.slot((Item)Items.BUCKET, (boolean)true);
         return n2 == -2 || n2 >= 0 && (n2 == this.q.getInventory().getSelectedSlot() || CombatHotbarReturn.available((Module)this.U));
     }
 
     private Hand i() {
-        int n2 = PlacementControl.slot((Item)Items.field_8550, (boolean)true);
+        int n2 = PlacementControl.slot((Item)Items.BUCKET, (boolean)true);
         if (n2 == -2) {
-            return Hand.field_5810;
+            return Hand.OFF_HAND;
         }
         if (n2 < 0) {
             return null;
@@ -278,7 +278,7 @@ implements WaterDrain {
         if (n2 != this.q.getInventory().getSelectedSlot() && !this.F.take(this.q, n2)) {
             return null;
         }
-        return Hand.field_5808;
+        return Hand.MAIN_HAND;
     }
 
     private void U() {

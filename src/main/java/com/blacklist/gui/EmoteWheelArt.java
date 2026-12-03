@@ -175,7 +175,7 @@ final class EmoteWheelArt {
                         nativeImage.setColorArgb(j, i + this.height * 2, (int)Math.round(d6 * 255.0) << 24 | 0xFFFFFF);
                     }
                 }
-                return new TextureContents(nativeImage, new TextureResourceMetadata(true, true, MipmapStrategy.field_64077, 0.0f));
+                return new TextureContents(nativeImage, new TextureResourceMetadata(true, true, MipmapStrategy.MEAN, 0.0f));
             }
             catch (RuntimeException runtimeException) {
                 nativeImage.close();

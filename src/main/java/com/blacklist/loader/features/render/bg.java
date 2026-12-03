@@ -65,7 +65,7 @@ public final class bg {
         int n4 = n3 = bl ? 1 : 0;
         if (n[n2][n3] == null) {
             Identifier identifier = Identifier.of("blacklist-client", "jump/jumpring");
-            RenderPipeline.Builder builder = RenderPipeline.builder(RenderPipelines.POSITION_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "jump_" + n2 + "_" + n3)).withVertexShader(identifier).withFragmentShader(identifier).withVertexFormat(VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL, VertexFormat.class_5596.field_27382).withShaderDefine("CLARITY_JUMP").withShaderDefine("JUMP_STYLE", n2).withUniform("JumpParameters", UniformType.field_60031).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withCull(false);
+            RenderPipeline.Builder builder = RenderPipeline.builder(RenderPipelines.POSITION_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "jump_" + n2 + "_" + n3)).withVertexShader(identifier).withFragmentShader(identifier).withVertexFormat(VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL, VertexFormat.DrawMode.QUADS).withShaderDefine("CLARITY_JUMP").withShaderDefine("JUMP_STYLE", n2).withUniform("JumpParameters", UniformType.UNIFORM_BUFFER).withBlend(BlendFunction.TRANSLUCENT_PREMULTIPLIED_ALPHA).withCull(false);
             if (bl) {
                 builder.withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false);
             } else {
@@ -81,7 +81,7 @@ public final class bg {
     public static boolean F(PreparedRenderType preparedRenderType, StagedVertexBuffer.ExecuteInfo executeInfo) {
         GpuBuffer gpuBuffer;
         Object object;
-        if (!preparedRenderType.pipeline().getShaderDefines().comp_3104().contains("CLARITY_JUMP")) {
+        if (!preparedRenderType.pipeline().getShaderDefines().flags().contains("CLARITY_JUMP")) {
             return false;
         }
         CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();

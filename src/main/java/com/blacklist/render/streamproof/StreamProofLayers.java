@@ -17,7 +17,7 @@
  *  com.mojang.blaze3d.systems.RenderSystem
  *  com.mojang.blaze3d.textures.FilterMode
  *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.gui.render.GuiRenderer
  *  net.minecraft.client.gui.render.BannerResultGuiElementRenderer
  *  net.minecraft.client.gui.render.BookModelGuiElementRenderer
@@ -166,7 +166,7 @@ final class StreamProofLayers {
         boolean[] blArray = new boolean[]{false};
         this.v.forEachSimpleElement(simpleGuiElementRenderState -> {
             blArray[0] = true;
-        }, GuiRenderState.LayerFilter.field_60315);
+        }, GuiRenderState.LayerFilter.ALL);
         if (!blArray[0]) {
             this.v.forEachTextElement(value2 -> {
                 blArray[0] = true;
@@ -662,7 +662,7 @@ final class StreamProofLayers {
         } else {
             builder.withoutBlend();
         }
-        return builder.withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+        return builder.withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     }
 
     private static final class Slot {

@@ -151,8 +151,8 @@ public final class st {
         if (!AuraRaycast.rayEnters((Vec3d)vec3d3, (double)(d3 + 0.2), (Box)box)) {
             return false;
         }
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
-        return blockHitResult == null || blockHitResult.getType() == HitResult.Type.field_1333 || vec3d2.squaredDistanceTo(blockHitResult.getPos()) >= vec3d2.squaredDistanceTo(vec3d) - 1.0E-4;
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, minecraftClient.player));
+        return blockHitResult == null || blockHitResult.getType() == HitResult.Type.MISS || vec3d2.squaredDistanceTo(blockHitResult.getPos()) >= vec3d2.squaredDistanceTo(vec3d) - 1.0E-4;
     }
 
     private static float Y(float f2, float f3) {

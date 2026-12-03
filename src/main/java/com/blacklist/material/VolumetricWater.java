@@ -112,14 +112,14 @@ public final class VolumetricWater {
             return;
         }
         VolumetricWater.O(minecraftClient.world);
-        boolean bl = blockState.getFluidState().isIn(FluidTags.field_15517);
-        boolean bl2 = blockState2.getFluidState().isIn(FluidTags.field_15517);
+        boolean bl = blockState.getFluidState().isIn(FluidTags.WATER);
+        boolean bl2 = blockState2.getFluidState().isIn(FluidTags.WATER);
         if (!blockState.isAir() && !bl && blockState2.isAir()) {
             if (o.size() < 128) {
                 o.put(blockPos.asLong(), Q + 20L);
             }
             for (Direction direction : Direction.values()) {
-                if (!minecraftClient.world.getFluidState(blockPos.method_10093(direction)).isIn(FluidTags.field_15517)) continue;
+                if (!minecraftClient.world.getFluidState(blockPos.offset(direction)).isIn(FluidTags.WATER)) continue;
                 VolumetricWater.l(blockPos);
                 break;
             }
@@ -130,13 +130,13 @@ public final class VolumetricWater {
             Direction direction2;
             boolean bl4 = false;
             for (Direction direction2 : Direction.values()) {
-                if (!L.contains(blockPos.method_10093(direction2).asLong())) continue;
+                if (!L.contains(blockPos.offset(direction2).asLong())) continue;
                 bl4 = true;
                 break;
             }
-            boolean bl5 = minecraftClient.player.getMainHandStack().isOf(Items.field_8705) || minecraftClient.player.getOffHandStack().isOf(Items.field_8705) || minecraftClient.player.getMainHandStack().isOf(Items.field_8550) || minecraftClient.player.getOffHandStack().isOf(Items.field_8550);
+            boolean bl5 = minecraftClient.player.getMainHandStack().isOf(Items.WATER_BUCKET) || minecraftClient.player.getOffHandStack().isOf(Items.WATER_BUCKET) || minecraftClient.player.getMainHandStack().isOf(Items.BUCKET) || minecraftClient.player.getOffHandStack().isOf(Items.BUCKET);
             direction2 = minecraftClient.crosshairTarget;
-            int n = direction2 instanceof BlockHitResult && (blockPos.equals((Object)(blockHitResult = (BlockHitResult)direction2).getBlockPos()) || blockPos.equals((Object)blockHitResult.getBlockPos().method_10093(blockHitResult.getSide()))) ? 1 : 0;
+            int n = direction2 instanceof BlockHitResult && (blockPos.equals((Object)(blockHitResult = (BlockHitResult)direction2).getBlockPos()) || blockPos.equals((Object)blockHitResult.getBlockPos().offset(blockHitResult.getSide()))) ? 1 : 0;
             boolean bl6 = bl3 = blockState2.getFluidState().isStill() && minecraftClient.options.useKey.isPressed() && bl5 && n != 0;
             if (bl3) {
                 VolumetricWater.o(blockPos, true);

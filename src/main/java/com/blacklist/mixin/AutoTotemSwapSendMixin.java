@@ -29,7 +29,7 @@ public abstract class AutoTotemSwapSendMixin {
     @Inject(method={"sendPacket(Lnet/minecraft/network/packet/Packet;)V"}, at={@At(value="HEAD")})
     private void blacklistAutoTotemSwapSent(Packet<?> packet, CallbackInfo callbackInfo) {
         PlayerActionC2SPacket playerActionC2SPacket;
-        if (packet instanceof PlayerActionC2SPacket && (playerActionC2SPacket = (PlayerActionC2SPacket)packet).getAction() == PlayerActionC2SPacket.Action.field_12969 && this instanceof ClientPlayNetworkHandler) {
+        if (packet instanceof PlayerActionC2SPacket && (playerActionC2SPacket = (PlayerActionC2SPacket)packet).getAction() == PlayerActionC2SPacket.Action.SWAP_ITEM_WITH_OFFHAND && this instanceof ClientPlayNetworkHandler) {
             AutoTotem.onSwapSent();
         }
     }

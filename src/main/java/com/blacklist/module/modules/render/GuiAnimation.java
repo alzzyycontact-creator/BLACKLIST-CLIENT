@@ -176,7 +176,7 @@ extends Module {
         }
         if (this.M == null) {
             this.H.reset(bl ? 1.0 : 0.0);
-        } else if (this.M != perspective2 && bl && this.M != Perspective.field_26664) {
+        } else if (this.M != perspective2 && bl && this.M != Perspective.FIRST_PERSON) {
             this.H.reset(0.0);
         }
         this.M = perspective2;

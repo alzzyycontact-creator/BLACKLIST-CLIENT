@@ -261,8 +261,8 @@ extends Component {
                 for (BakedQuad bakedQuad : blockModelPart.getQuads(direction)) {
                     int n = SchematicPreview.K(bakedQuad.face());
                     if (n < 0 || IdentifierArray[n] != null) continue;
-                    IdentifierArray[n] = bakedQuad.comp_3724().getContents().getId();
-                    nArray[n] = bakedQuad.comp_3722();
+                    IdentifierArray[n] = bakedQuad.sprite().getContents().getId();
+                    nArray[n] = bakedQuad.tintIndex();
                 }
             }
         }
@@ -286,19 +286,19 @@ extends Component {
     }
 
     private static int K(Direction direction) {
-        if (direction == Direction.field_11036) {
+        if (direction == Direction.UP) {
             return 0;
         }
-        if (direction == Direction.field_11043) {
+        if (direction == Direction.NORTH) {
             return 1;
         }
-        if (direction == Direction.field_11035) {
+        if (direction == Direction.SOUTH) {
             return 2;
         }
-        if (direction == Direction.field_11034) {
+        if (direction == Direction.EAST) {
             return 3;
         }
-        if (direction == Direction.field_11039) {
+        if (direction == Direction.WEST) {
             return 4;
         }
         return -1;
@@ -432,7 +432,7 @@ extends Component {
             try {
                 BlockState blockState = SchematicStates.parse(list.get(i));
                 if (blockState == null || blockState.isAir()) continue;
-                MapColor mapColor = blockState.getMapColor((BlockView)EmptyBlockView.field_12294, BlockPos.ORIGIN);
+                MapColor mapColor = blockState.getMapColor((BlockView)EmptyBlockView.INSTANCE, BlockPos.ORIGIN);
                 nArray[i] = mapColor == MapColor.CLEAR ? -4598820 : 0xFF000000 | mapColor.color;
                 continue;
             }
@@ -688,7 +688,7 @@ extends Component {
 
     static {
         S = new ConcurrentHashMap<Identifier, Optional<int[]>>();
-        F = new Direction[]{Direction.field_11036, Direction.field_11043, Direction.field_11035, Direction.field_11034, Direction.field_11039, null};
+        F = new Direction[]{Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, null};
     }
 
     private record Key(Schematic schematic, int view, int width, int height) {

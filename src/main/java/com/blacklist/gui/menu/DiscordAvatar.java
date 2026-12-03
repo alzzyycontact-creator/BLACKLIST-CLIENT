@@ -253,7 +253,7 @@ public final class DiscordAvatar {
                         nativeImage.setColorArgb(j, i, n2 << 24 | n & 0xFFFFFF);
                     }
                 }
-                return new TextureContents(nativeImage, new TextureResourceMetadata(true, true, MipmapStrategy.field_64077, 0.0f));
+                return new TextureContents(nativeImage, new TextureResourceMetadata(true, true, MipmapStrategy.MEAN, 0.0f));
             }
             catch (RuntimeException runtimeException) {
                 nativeImage.close();

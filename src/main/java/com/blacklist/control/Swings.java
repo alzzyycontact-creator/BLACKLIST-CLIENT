@@ -52,7 +52,7 @@ public final class Swings {
     }
 
     public static void piercingAttack(ClientPlayerInteractionManager clientPlayerInteractionManager, ItemStack itemStack) {
-        clientPlayerInteractionManager.attackWithPiercingWeapon((PiercingWeaponComponent)itemStack.get(DataComponentTypes.field_63631));
+        clientPlayerInteractionManager.attackWithPiercingWeapon((PiercingWeaponComponent)itemStack.get(DataComponentTypes.PIERCING_WEAPON));
     }
 
     private Swings() {

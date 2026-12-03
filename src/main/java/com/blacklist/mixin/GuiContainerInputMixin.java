@@ -71,8 +71,8 @@ public abstract class GuiContainerInputMixin {
 
     @Unique
     private static Click T(Click click) {
-        double[] dArray = GuiContainerInputMixin.Y(click.comp_4798(), click.comp_4799());
-        return new Click(dArray[0], dArray[1], click.comp_4800());
+        double[] dArray = GuiContainerInputMixin.Y(click.x(), click.y());
+        return new Click(dArray[0], dArray[1], click.buttonInfo());
     }
 
     @ModifyArgs(method={"onMouseButton"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/gui/screen/Screen;mouseClicked(Lnet/minecraft/client/gui/Click;Z)Z")})
@@ -90,8 +90,8 @@ public abstract class GuiContainerInputMixin {
         Click click = (Click)args.get(0);
         double d = (Double)args.get(1);
         double d2 = (Double)args.get(2);
-        double[] dArray = GuiContainerInputMixin.Y(click.comp_4798() - d, click.comp_4799() - d2);
-        double[] dArray2 = GuiContainerInputMixin.Y(click.comp_4798(), click.comp_4799());
+        double[] dArray = GuiContainerInputMixin.Y(click.x() - d, click.y() - d2);
+        double[] dArray2 = GuiContainerInputMixin.Y(click.x(), click.y());
         args.set(0, (Object)GuiContainerInputMixin.T(click));
         args.set(1, (Object)(dArray2[0] - dArray[0]));
         args.set(2, (Object)(dArray2[1] - dArray[1]));

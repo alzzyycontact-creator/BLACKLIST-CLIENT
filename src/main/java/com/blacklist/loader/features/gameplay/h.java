@@ -250,9 +250,9 @@ implements PearlThrows {
     }
 
     private int h() {
-        float f2 = this.l(Items.field_8634);
-        float f3 = this.l(Items.field_49098);
-        int n2 = Math.max(com.blacklist.loader.features.gameplay.h.J(f2, this.U, Items.field_8634), com.blacklist.loader.features.gameplay.h.J(f3, this.S, Items.field_49098));
+        float f2 = this.l(Items.ENDER_PEARL);
+        float f3 = this.l(Items.WIND_CHARGE);
+        int n2 = Math.max(com.blacklist.loader.features.gameplay.h.J(f2, this.U, Items.ENDER_PEARL), com.blacklist.loader.features.gameplay.h.J(f3, this.S, Items.WIND_CHARGE));
         this.U = f2;
         this.S = f3;
         return n2;
@@ -275,7 +275,7 @@ implements PearlThrows {
         if (f4 > 0.0f) {
             return (int)Math.ceil(f2 / f4);
         }
-        UseCooldownComponent useCooldownComponent = new ItemStack(item2).get(DataComponentTypes.field_53966);
+        UseCooldownComponent useCooldownComponent = new ItemStack(item2).get(DataComponentTypes.USE_COOLDOWN);
         return (int)Math.ceil(f2 * (float)(useCooldownComponent == null ? 20 : useCooldownComponent.getCooldownTicks()));
     }
 
@@ -362,13 +362,13 @@ implements PearlThrows {
 
     private boolean H() {
         Vec3d vec3d;
-        if (!(this.w.isRuntimeActive() && this.P.S() == mm.l.R && this.U() == null && (this.L() ? this.W(this.Y, this.W, 2.5f) : this.z(this.Y, this.W)) && this.O(Items.field_8634) && this.O(Items.field_49098) && this.Y(Items.field_8634) && !Aura.blocksUse())) {
+        if (!(this.w.isRuntimeActive() && this.P.S() == mm.l.R && this.U() == null && (this.L() ? this.W(this.Y, this.W, 2.5f) : this.z(this.Y, this.W)) && this.O(Items.ENDER_PEARL) && this.O(Items.WIND_CHARGE) && this.Y(Items.ENDER_PEARL) && !Aura.blocksUse())) {
             return false;
         }
         if (!this.L()) {
             return true;
         }
-        if (!this.Y(Items.field_49098)) {
+        if (!this.Y(Items.WIND_CHARGE)) {
             return false;
         }
         Vec3d vec3d2 = this.L.getEyePos();
@@ -389,9 +389,9 @@ implements PearlThrows {
         boolean bl = false;
         boolean bl2 = false;
         try {
-            bl = this.k(Items.field_8634);
+            bl = this.k(Items.ENDER_PEARL);
             if (bl) {
-                bl2 = this.k(Items.field_49098);
+                bl2 = this.k(Items.WIND_CHARGE);
             }
         }
         finally {
@@ -418,7 +418,7 @@ implements PearlThrows {
         this.N = this.L.getEntityPos();
         Vec3d vec3d = this.L.getEyePos();
         Vec3d vec3d2 = this.G();
-        if (!this.i(Items.field_8634)) {
+        if (!this.i(Items.ENDER_PEARL)) {
             this.cancel("The pearl throw was rejected");
             return;
         }
@@ -469,7 +469,7 @@ implements PearlThrows {
     }
 
     private boolean z() {
-        if (!this.w.isRuntimeActive() || this.P.S() != mm.l.c || this.U() != null || !this.O(Items.field_49098) || !this.Y(Items.field_49098) || Aura.blocksUse()) {
+        if (!this.w.isRuntimeActive() || this.P.S() != mm.l.c || this.U() != null || !this.O(Items.WIND_CHARGE) || !this.Y(Items.WIND_CHARGE) || Aura.blocksUse()) {
             return false;
         }
         Vec3d vec3d = PearlIntercept.look((float)this.L.getYaw(), (float)this.L.getPitch());
@@ -488,7 +488,7 @@ implements PearlThrows {
     private void u() {
         PearlIntercept.Plan plan = this.B;
         long l5 = this.P.h(this.e);
-        if (!this.i(Items.field_49098)) {
+        if (!this.i(Items.WIND_CHARGE)) {
             this.cancel("The wind charge throw was rejected");
             return;
         }
@@ -603,7 +603,7 @@ implements PearlThrows {
         if (this.L.hasVehicle()) {
             return "Not while riding";
         }
-        if (this.L.isSubmergedIn(FluidTags.field_15517) || this.L.isInLava()) {
+        if (this.L.isSubmergedIn(FluidTags.WATER) || this.L.isInLava()) {
             return "Not with your head in water or lava";
         }
         return null;
@@ -616,10 +616,10 @@ implements PearlThrows {
         if (Aura.blocksUse()) {
             return "Paused while Kill Aura lowers your shield";
         }
-        if (PlacementControl.slot((Item)Items.field_8634, (boolean)true) == -1) {
+        if (PlacementControl.slot((Item)Items.ENDER_PEARL, (boolean)true) == -1) {
             return "No ender pearls in your hotbar or hands";
         }
-        if (PlacementControl.slot((Item)Items.field_49098, (boolean)true) == -1) {
+        if (PlacementControl.slot((Item)Items.WIND_CHARGE, (boolean)true) == -1) {
             return "No wind charges in your hotbar or hands";
         }
         if (!this.L.getAbilities().invulnerable && (double)(this.L.getHealth() + this.L.getAbsorptionAmount()) <= 5.0) {
@@ -658,7 +658,7 @@ implements PearlThrows {
         if (n2 == -1) {
             return false;
         }
-        Hand hand2 = hand = n2 == -2 ? Hand.field_5810 : Hand.field_5808;
+        Hand hand2 = hand = n2 == -2 ? Hand.OFF_HAND : Hand.MAIN_HAND;
         if (n2 >= 0 && n2 != this.L.getInventory().getSelectedSlot() && !this.g.take(this.L, n2)) {
             return false;
         }

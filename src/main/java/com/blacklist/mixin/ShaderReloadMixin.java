@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={ShaderLoader.class})
 public class ShaderReloadMixin {
-    @Inject(method={"method_62945(Lnet/minecraft/client/gl/ShaderLoader$Definitions;Lnet/minecraft/resource/ResourceManager;Lnet/minecraft/util/profiler/Profiler;)V"}, at={@At(value="TAIL")})
+    @Inject(method={"apply(Lnet/minecraft/client/gl/ShaderLoader$Definitions;Lnet/minecraft/resource/ResourceManager;Lnet/minecraft/util/profiler/Profiler;)V"}, at={@At(value="TAIL")})
     private void blacklistReload(CallbackInfo callbackInfo) {
         PostEffects.reload();
         FlameHands.clearHands();

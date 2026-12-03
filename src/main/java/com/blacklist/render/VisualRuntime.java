@@ -407,7 +407,7 @@ public final class VisualRuntime {
         });
         WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((worldRenderContext, outlineRenderState) -> {
             BlockOverlay blockOverlay = BlockOverlay.getInstance();
-            return blockOverlay == null || StreamProofRuntime.hidingWorldEffects() || !blockOverlay.replaces(outlineRenderState.comp_4932(), worldRenderContext.worldState());
+            return blockOverlay == null || StreamProofRuntime.hidingWorldEffects() || !blockOverlay.replaces(outlineRenderState.pos(), worldRenderContext.worldState());
         });
         WorldRenderEvents.END_EXTRACTION.register(VisualRuntime::U);
         WorldRenderEvents.BEFORE_ENTITIES.register(worldRenderContext -> StreamProofRuntime.afterOpaqueTerrain());

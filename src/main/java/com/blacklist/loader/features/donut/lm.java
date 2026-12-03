@@ -36,7 +36,7 @@ public final class lm {
                 if (!(entity instanceof ItemEntity)) continue;
                 ItemEntity itemEntity = (ItemEntity)entity;
                 ItemStack itemStack = itemEntity.getStack();
-                MapIdComponent mapIdComponent = itemStack.get(DataComponentTypes.field_49646);
+                MapIdComponent mapIdComponent = itemStack.get(DataComponentTypes.MAP_ID);
                 int n2 = mz.Us().y(mapIdComponent);
                 if (this.G || n2 <= 0) continue;
                 String string = Integer.toString(n2);

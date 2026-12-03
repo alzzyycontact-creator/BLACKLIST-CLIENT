@@ -45,7 +45,7 @@ implements CropHarvest {
         BlockPos blockPos = minecraftClient.player.getBlockPos();
         BlockPos blockPos2 = null;
         double d3 = d2 * d2;
-        for (BlockPos blockPos3 : BlockPos.iterate(blockPos.method_10069(-n2, -n2, -n2), blockPos.method_10069(n2, n2, n2))) {
+        for (BlockPos blockPos3 : BlockPos.iterate(blockPos.add(-n2, -n2, -n2), blockPos.add(n2, n2, n2))) {
             double d4;
             if (!zd.d(blockPos3) || (d4 = minecraftClient.player.getEyePos().squaredDistanceTo(Vec3d.ofCenter(blockPos3))) >= d3 || host.legit() && NativeMining.visibleHit((BlockPos)blockPos3, (double)d2) == null) continue;
             blockPos2 = blockPos3.toImmutable();

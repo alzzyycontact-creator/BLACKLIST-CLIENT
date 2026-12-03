@@ -356,16 +356,16 @@ extends Module {
     }
 
     public static ItemSelection.Stack describe(ItemStack itemStack, int n) {
-        ContainerComponent containerComponent = (ContainerComponent)itemStack.get(DataComponentTypes.field_49622);
-        BundleContentsComponent bundleContentsComponent = (BundleContentsComponent)itemStack.get(DataComponentTypes.field_49650);
-        ItemEnchantmentsComponent itemEnchantmentsComponent = (ItemEnchantmentsComponent)itemStack.get(DataComponentTypes.field_49643);
+        ContainerComponent containerComponent = (ContainerComponent)itemStack.get(DataComponentTypes.CONTAINER);
+        BundleContentsComponent bundleContentsComponent = (BundleContentsComponent)itemStack.get(DataComponentTypes.BUNDLE_CONTENTS);
+        ItemEnchantmentsComponent itemEnchantmentsComponent = (ItemEnchantmentsComponent)itemStack.get(DataComponentTypes.STORED_ENCHANTMENTS);
         boolean bl = containerComponent != null && containerComponent.iterateNonEmpty().iterator().hasNext() || bundleContentsComponent != null && !bundleContentsComponent.isEmpty();
-        return new ItemSelection.Stack(AutoSell.k(itemStack), itemStack.getCount(), n, itemStack.contains(DataComponentTypes.field_49631), itemStack.hasEnchantments() || itemEnchantmentsComponent != null && !itemEnchantmentsComponent.isEmpty(), bl);
+        return new ItemSelection.Stack(AutoSell.k(itemStack), itemStack.getCount(), n, itemStack.contains(DataComponentTypes.CUSTOM_NAME), itemStack.hasEnchantments() || itemEnchantmentsComponent != null && !itemEnchantmentsComponent.isEmpty(), bl);
     }
 
     public static SellSelection.Key key(ItemStack itemStack) {
         ItemStack itemStack2 = itemStack.copy();
-        itemStack2.remove(DataComponentTypes.field_49632);
+        itemStack2.remove(DataComponentTypes.LORE);
         return new SellSelection.Key(AutoSell.k(itemStack2), itemStack2.getComponents());
     }
 

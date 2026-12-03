@@ -110,7 +110,7 @@ implements CollisionBoost {
         if (this.x != clientPlayerEntity || clientPlayerEntity != minecraftClient.player || this.A != minecraftClient.world || this.e != clientPlayerEntity.age) {
             return playerInput;
         }
-        if (!host.available() || !playerInput.comp_3159() || playerInput.comp_3160() || playerInput.sneak() || clientPlayerEntity.getHungerManager().getFoodLevel() <= 6 || CombatServices.tunnelSteering()) {
+        if (!host.available() || !playerInput.forward() || playerInput.backward() || playerInput.sneak() || clientPlayerEntity.getHungerManager().getFoodLevel() <= 6 || CombatServices.tunnelSteering()) {
             return playerInput;
         }
         if (Aura.suppressSprint()) {
@@ -118,7 +118,7 @@ implements CollisionBoost {
         }
         boolean bl = clientPlayerEntity.isSprinting() && clientPlayerEntity.isOnGround() && !clientPlayerEntity.horizontalCollision && !clientPlayerEntity.getAbilities().allowFlying && clientPlayerEntity.getVelocity().y <= 0.0 && minecraftClient.world.isSpaceEmpty(clientPlayerEntity, clientPlayerEntity.getBoundingBox().stretch(0.0, 1.3, 0.0));
         this.d = true;
-        return new PlayerInput(playerInput.comp_3159(), playerInput.comp_3160(), playerInput.comp_3161(), playerInput.comp_3162(), playerInput.comp_3163() || bl, playerInput.sneak(), true);
+        return new PlayerInput(playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump() || bl, playerInput.sneak(), true);
     }
 
     public void afterMovement(CollisionBoost.Host host, ClientPlayerEntity clientPlayerEntity) {

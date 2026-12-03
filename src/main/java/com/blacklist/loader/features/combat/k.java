@@ -33,7 +33,7 @@ implements WebPlan {
 
     private static boolean D(PlayerEntity playerEntity, ClientWorld clientWorld) {
         for (BlockPos blockPos : sj.I(playerEntity, playerEntity.getEntityPos())) {
-            if (!clientWorld.getBlockState(blockPos).isOf(Blocks.field_10343)) continue;
+            if (!clientWorld.getBlockState(blockPos).isOf(Blocks.COBWEB)) continue;
             return true;
         }
         return false;
@@ -60,8 +60,8 @@ implements WebPlan {
             } else if (bl2) {
                 linkedHashSet.add(blockPos.up());
             }
-            for (Direction direction : Direction.Type.field_11062) {
-                BlockPos blockPos2 = blockPos.method_10093(direction);
+            for (Direction direction : Direction.Type.HORIZONTAL) {
+                BlockPos blockPos2 = blockPos.offset(direction);
                 if (list.contains(blockPos2)) continue;
                 if (bl3) {
                     linkedHashSet.add(blockPos2);

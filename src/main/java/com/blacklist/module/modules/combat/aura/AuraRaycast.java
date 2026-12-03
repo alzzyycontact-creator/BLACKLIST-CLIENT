@@ -56,7 +56,7 @@ public final class AuraRaycast {
         if (clientPlayerEntity == null || clientPlayerEntity.getEntityWorld() == null) {
             return false;
         }
-        return !clientPlayerEntity.hasStatusEffect(StatusEffects.field_5902) && !clientPlayerEntity.hasStatusEffect(StatusEffects.field_5919) && !clientPlayerEntity.isTouchingWater() && !clientPlayerEntity.isInLava() && !clientPlayerEntity.getAbilities().flying && !clientPlayerEntity.isGliding() && !clientPlayerEntity.isClimbing() && !clientPlayerEntity.hasVehicle();
+        return !clientPlayerEntity.hasStatusEffect(StatusEffects.LEVITATION) && !clientPlayerEntity.hasStatusEffect(StatusEffects.BLINDNESS) && !clientPlayerEntity.isTouchingWater() && !clientPlayerEntity.isInLava() && !clientPlayerEntity.getAbilities().flying && !clientPlayerEntity.isGliding() && !clientPlayerEntity.isClimbing() && !clientPlayerEntity.hasVehicle();
     }
 
     public static boolean critReady(ClientPlayerEntity clientPlayerEntity) {
@@ -75,7 +75,7 @@ public final class AuraRaycast {
         Vec3d vec3d3 = RotationMath.direction(f, f2);
         Vec3d vec3d4 = vec3d2.add(vec3d3.multiply(d + 1.0));
         double d2 = d;
-        if (!bl && (vec3d = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d2, vec3d4, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity))).getType() != HitResult.Type.field_1333) {
+        if (!bl && (vec3d = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d2, vec3d4, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, (Entity)clientPlayerEntity))).getType() != HitResult.Type.MISS) {
             d2 = vec3d2.distanceTo(vec3d.getPos());
         }
         return box.raycast(vec3d2, vec3d = vec3d2.add(vec3d3.multiply(d2))).isPresent() || box.contains(vec3d2);
@@ -90,7 +90,7 @@ public final class AuraRaycast {
         Vec3d vec3d2 = RotationMath.direction(f, f2);
         Vec3d vec3d3 = vec3d.add(vec3d2.multiply(d));
         double d2 = d * d;
-        if (!bl && (box = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity))).getType() != HitResult.Type.field_1333) {
+        if (!bl && (box = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, (Entity)clientPlayerEntity))).getType() != HitResult.Type.MISS) {
             d2 = vec3d.squaredDistanceTo(box.getPos());
         }
         box = clientPlayerEntity.getBoundingBox().stretch(vec3d2.multiply(d)).expand(1.0);
@@ -119,11 +119,11 @@ public final class AuraRaycast {
         if (itemStack.isEmpty()) {
             return false;
         }
-        if (itemStack.contains(DataComponentTypes.field_50075)) {
+        if (itemStack.contains(DataComponentTypes.FOOD)) {
             return true;
         }
         UseAction useAction = itemStack.getUseAction();
-        return useAction == UseAction.field_8950 || useAction == UseAction.field_8946;
+        return useAction == UseAction.EAT || useAction == UseAction.DRINK;
     }
 
     public static boolean inWeb() {
@@ -132,7 +132,7 @@ public final class AuraRaycast {
             return false;
         }
         BlockPos blockPos = minecraftClient.player.getBlockPos();
-        if (minecraftClient.world.getBlockState(blockPos).isOf(Blocks.field_10343) || minecraftClient.world.getBlockState(blockPos.up()).isOf(Blocks.field_10343) || minecraftClient.world.getBlockState(BlockPos.ofFloored((double)minecraftClient.player.getX(), (double)(minecraftClient.player.getY() + 0.5), (double)minecraftClient.player.getZ())).isOf(Blocks.field_10343) || minecraftClient.world.getBlockState(BlockPos.ofFloored((double)minecraftClient.player.getX(), (double)(minecraftClient.player.getY() + (double)1.2f), (double)minecraftClient.player.getZ())).isOf(Blocks.field_10343)) {
+        if (minecraftClient.world.getBlockState(blockPos).isOf(Blocks.COBWEB) || minecraftClient.world.getBlockState(blockPos.up()).isOf(Blocks.COBWEB) || minecraftClient.world.getBlockState(BlockPos.ofFloored((double)minecraftClient.player.getX(), (double)(minecraftClient.player.getY() + 0.5), (double)minecraftClient.player.getZ())).isOf(Blocks.COBWEB) || minecraftClient.world.getBlockState(BlockPos.ofFloored((double)minecraftClient.player.getX(), (double)(minecraftClient.player.getY() + (double)1.2f), (double)minecraftClient.player.getZ())).isOf(Blocks.COBWEB)) {
             return true;
         }
         Box box = minecraftClient.player.getBoundingBox();
@@ -140,7 +140,7 @@ public final class AuraRaycast {
             for (int j = blockPos.getY() - 1; j <= blockPos.getY() + 4; ++j) {
                 for (int k = blockPos.getZ() - 2; k <= blockPos.getZ() + 2; ++k) {
                     BlockPos blockPos2 = new BlockPos(i, j, k);
-                    if (!box.intersects(new Box(blockPos2)) || !minecraftClient.world.getBlockState(blockPos2).isOf(Blocks.field_10343)) continue;
+                    if (!box.intersects(new Box(blockPos2)) || !minecraftClient.world.getBlockState(blockPos2).isOf(Blocks.COBWEB)) continue;
                     return true;
                 }
             }

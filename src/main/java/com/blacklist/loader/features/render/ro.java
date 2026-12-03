@@ -46,7 +46,7 @@ import org.lwjgl.system.MemoryStack;
 
 public final class ro
 implements WorldGrade {
-    private static final RenderPipeline i = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withLocation(ro.o("world_color")).withVertexShader(ro.o("post/fullscreen")).withFragmentShader(ro.o("post/world_color")).withSampler("Source").withUniform("Grade", UniformType.field_60031).withVertexFormat(VertexFormats.EMPTY, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
+    private static final RenderPipeline i = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withLocation(ro.o("world_color")).withVertexShader(ro.o("post/fullscreen")).withFragmentShader(ro.o("post/world_color")).withSampler("Source").withUniform("Grade", UniformType.UNIFORM_BUFFER).withVertexFormat(VertexFormats.EMPTY, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).build();
     private final FramebufferManager p = new FramebufferManager();
     private GpuBuffer n;
     private double D = -100.0;

@@ -50,14 +50,14 @@ implements ClientInterfaceScreen {
             return true;
         }
         for (Component component : this.controls) {
-            if (!this.accepts(component, click2.comp_4798(), click2.comp_4799())) continue;
+            if (!this.accepts(component, click2.x(), click2.y())) continue;
             if (this.focused != null && this.focused != component) {
                 this.focused.blur();
             }
             this.focused = component;
             component.focused = true;
             component.keyboardFocus = false;
-            if (!component.click(click2.comp_4798(), click2.comp_4799(), KeyCodes.button(click2))) continue;
+            if (!component.click(click2.x(), click2.y(), KeyCodes.button(click2))) continue;
             this.dragged = component;
             return true;
         }
@@ -70,7 +70,7 @@ implements ClientInterfaceScreen {
 
     public boolean mouseDragged(Click click2, double d, double d2) {
         if (this.dragged != null) {
-            this.dragged.drag(click2.comp_4798(), click2.comp_4799());
+            this.dragged.drag(click2.x(), click2.y());
             return true;
         }
         return false;
@@ -88,7 +88,7 @@ implements ClientInterfaceScreen {
         if (KeyCodes.key(keyInput) == 258) {
             int n;
             int n2;
-            int n3 = n2 = (keyInput.comp_4797() & 1) != 0 ? -1 : 1;
+            int n3 = n2 = (keyInput.modifiers() & 1) != 0 ? -1 : 1;
             int n4 = this.focused == null ? (n2 > 0 ? -1 : 0) : (n = this.controls.indexOf(this.focused));
             if (this.focused != null) {
                 this.focused.blur();
@@ -115,7 +115,7 @@ implements ClientInterfaceScreen {
     }
 
     public boolean charTyped(CharInput charInput) {
-        return this.focused != null && this.focused.character(charInput.comp_4793());
+        return this.focused != null && this.focused.character(charInput.codepoint());
     }
 
     public boolean shouldPause() {

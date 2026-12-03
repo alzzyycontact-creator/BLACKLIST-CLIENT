@@ -33,12 +33,12 @@ public final class wa {
 
     public static ParticleEffect E(String string) {
         return switch (string) {
-            case "Cloud" -> ParticleTypes.field_11204;
-            case "End Rod" -> ParticleTypes.field_11207;
-            case "Crit" -> ParticleTypes.field_11205;
-            case "Flame" -> ParticleTypes.field_11240;
-            case "Soul Flame" -> ParticleTypes.field_22246;
-            case "Happy Villager" -> ParticleTypes.field_11211;
+            case "Cloud" -> ParticleTypes.CLOUD;
+            case "End Rod" -> ParticleTypes.END_ROD;
+            case "Crit" -> ParticleTypes.CRIT;
+            case "Flame" -> ParticleTypes.FLAME;
+            case "Soul Flame" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "Happy Villager" -> ParticleTypes.HAPPY_VILLAGER;
             default -> null;
         };
     }

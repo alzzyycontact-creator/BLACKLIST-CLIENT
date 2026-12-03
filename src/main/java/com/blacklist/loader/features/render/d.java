@@ -52,16 +52,16 @@ implements AutoCloseable {
     private FrameBuffers M;
 
     public static RenderPipeline E(String string, String ... stringArray) {
-        RenderPipeline.Builder builder = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withUniform("SkyPalette", UniformType.field_60031);
+        RenderPipeline.Builder builder = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withUniform("SkyPalette", UniformType.UNIFORM_BUFFER);
         for (String string2 : stringArray) {
             builder.withSampler(string2);
         }
-        RenderPipeline.Builder builder2 = builder.withLocation(Identifier.of("blacklist-client", "sky/" + string)).withVertexShader(Identifier.of("blacklist-client", string.startsWith("blacklist/") ? "blacklist/fullscreen" : "sky/dome")).withFragmentShader(Identifier.of("blacklist-client", (String)(string.startsWith("blacklist/") ? string : "sky/" + string))).withVertexFormat(VertexFormats.POSITION, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).withoutBlend();
+        RenderPipeline.Builder builder2 = builder.withLocation(Identifier.of("blacklist-client", "sky/" + string)).withVertexShader(Identifier.of("blacklist-client", string.startsWith("blacklist/") ? "blacklist/fullscreen" : "sky/dome")).withFragmentShader(Identifier.of("blacklist-client", (String)(string.startsWith("blacklist/") ? string : "sky/" + string))).withVertexFormat(VertexFormats.POSITION, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST).withDepthWrite(false).withCull(false).withoutBlend();
         if (string.startsWith("blacklist/")) {
             builder2.withBlend(BlendFunction.TRANSLUCENT);
         }
         if (!string.startsWith("blacklist/")) {
-            builder2.withUniform("DynamicTransforms", UniformType.field_60031).withUniform("Projection", UniformType.field_60031);
+            builder2.withUniform("DynamicTransforms", UniformType.UNIFORM_BUFFER).withUniform("Projection", UniformType.UNIFORM_BUFFER);
         }
         return builder2.build();
     }
@@ -70,7 +70,7 @@ implements AutoCloseable {
         if (!bl && this.e == null) {
             BlacklistLog.info((String)"Sky", (String)"Sky renderer initialized: camera-centered cube, no depth writes", (Object[])new Object[0]);
             try (BufferAllocator bufferAllocator = BufferAllocator.fixedSized(36 * VertexFormats.POSITION.getVertexSize());){
-                BufferBuilder bufferBuilder = new BufferBuilder(bufferAllocator, VertexFormat.class_5596.field_27379, VertexFormats.POSITION);
+                BufferBuilder bufferBuilder = new BufferBuilder(bufferAllocator, VertexFormat.DrawMode.TRIANGLES, VertexFormats.POSITION);
                 float[][] fArrayArray = new float[][]{{-1.0f, -1.0f, -1.0f}, {1.0f, -1.0f, -1.0f}, {1.0f, 1.0f, -1.0f}, {-1.0f, 1.0f, -1.0f}, {-1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, 1.0f}, {1.0f, 1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f}};
                 int[][] nArrayArray = new int[][]{{0, 1, 2, 3}, {5, 4, 7, 6}, {4, 0, 3, 7}, {1, 5, 6, 2}, {3, 2, 6, 7}, {4, 5, 1, 0}};
                 int[] nArray = new int[]{0, 1, 2, 0, 2, 3};
@@ -114,7 +114,7 @@ implements AutoCloseable {
 
     private void Y() {
         try (BufferAllocator bufferAllocator = BufferAllocator.fixedSized(3 * VertexFormats.POSITION.getVertexSize());){
-            BufferBuilder bufferBuilder = new BufferBuilder(bufferAllocator, VertexFormat.class_5596.field_27379, VertexFormats.POSITION);
+            BufferBuilder bufferBuilder = new BufferBuilder(bufferAllocator, VertexFormat.DrawMode.TRIANGLES, VertexFormats.POSITION);
             bufferBuilder.vertex(-1.0f, -1.0f, 0.0f);
             bufferBuilder.vertex(3.0f, -1.0f, 0.0f);
             bufferBuilder.vertex(-1.0f, 3.0f, 0.0f);

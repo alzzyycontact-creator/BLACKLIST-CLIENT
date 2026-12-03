@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class RemovalsParticleMixin {
     @Inject(method={"addParticle"}, at={@At(value="HEAD")}, cancellable=true)
     private void weather(ParticleEffect particleEffect, double d, double d2, double d3, double d4, double d5, double d6, CallbackInfoReturnable<Particle> callbackInfoReturnable) {
-        if (particleEffect.getType() == ParticleTypes.field_11242 && Removals.removes("weather")) {
+        if (particleEffect.getType() == ParticleTypes.RAIN && Removals.removes("weather")) {
             callbackInfoReturnable.setReturnValue(null);
         }
     }

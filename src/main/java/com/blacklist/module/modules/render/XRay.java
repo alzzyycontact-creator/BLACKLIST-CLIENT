@@ -284,26 +284,26 @@ extends Module {
         j = false;
         r = "Both";
         U = Set.of();
-        XRay.b("Diamond", 4910553, Blocks.field_10442, Blocks.field_29029);
-        XRay.b("Emerald", 1564002, Blocks.field_10013, Blocks.field_29220);
-        XRay.b("Gold", 16570170, Blocks.field_10571, Blocks.field_29026, Blocks.field_23077);
-        XRay.b("Iron", 14857359, Blocks.field_10212, Blocks.field_29027);
-        XRay.b("Redstone", 0xFF3030, Blocks.field_10080, Blocks.field_29030);
-        XRay.b("Lapis", 4025343, Blocks.field_10090, Blocks.field_29028);
-        XRay.b("Copper", 15764043, Blocks.field_27120, Blocks.field_29221);
-        XRay.b("Coal", 0xA4A4A4, Blocks.field_10418, Blocks.field_29219);
-        XRay.b("Ancient Debris", 12607548, Blocks.field_22109);
-        XRay.b("Quartz", 16052198, Blocks.field_10213);
-        XRay.b(M, 4910553, Blocks.field_10201);
-        XRay.b(M, 1564002, Blocks.field_10234);
-        XRay.b(M, 16570170, Blocks.field_10205);
-        XRay.b(M, 0xE6E6E6, Blocks.field_10085);
-        XRay.b(M, 0x9C8C8C, Blocks.field_22108);
-        XRay.b(M, 16757820, Blocks.field_10034);
-        XRay.b(M, 11554047, Blocks.field_10443);
-        XRay.b(M, 16727160, Blocks.field_10260);
-        XRay.b(M, 0xFF5A5A, Blocks.field_10375);
-        for (Block block2 : new Block[]{Blocks.field_10164, Blocks.field_10382, Blocks.field_10540, Blocks.field_9987}) {
+        XRay.b("Diamond", 4910553, Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE);
+        XRay.b("Emerald", 1564002, Blocks.EMERALD_ORE, Blocks.DEEPSLATE_EMERALD_ORE);
+        XRay.b("Gold", 16570170, Blocks.GOLD_ORE, Blocks.DEEPSLATE_GOLD_ORE, Blocks.NETHER_GOLD_ORE);
+        XRay.b("Iron", 14857359, Blocks.IRON_ORE, Blocks.DEEPSLATE_IRON_ORE);
+        XRay.b("Redstone", 0xFF3030, Blocks.REDSTONE_ORE, Blocks.DEEPSLATE_REDSTONE_ORE);
+        XRay.b("Lapis", 4025343, Blocks.LAPIS_ORE, Blocks.DEEPSLATE_LAPIS_ORE);
+        XRay.b("Copper", 15764043, Blocks.COPPER_ORE, Blocks.DEEPSLATE_COPPER_ORE);
+        XRay.b("Coal", 0xA4A4A4, Blocks.COAL_ORE, Blocks.DEEPSLATE_COAL_ORE);
+        XRay.b("Ancient Debris", 12607548, Blocks.ANCIENT_DEBRIS);
+        XRay.b("Quartz", 16052198, Blocks.NETHER_QUARTZ_ORE);
+        XRay.b(M, 4910553, Blocks.DIAMOND_BLOCK);
+        XRay.b(M, 1564002, Blocks.EMERALD_BLOCK);
+        XRay.b(M, 16570170, Blocks.GOLD_BLOCK);
+        XRay.b(M, 0xE6E6E6, Blocks.IRON_BLOCK);
+        XRay.b(M, 0x9C8C8C, Blocks.NETHERITE_BLOCK);
+        XRay.b(M, 16757820, Blocks.CHEST);
+        XRay.b(M, 11554047, Blocks.ENDER_CHEST);
+        XRay.b(M, 16727160, Blocks.SPAWNER);
+        XRay.b(M, 0xFF5A5A, Blocks.TNT);
+        for (Block block2 : new Block[]{Blocks.LAVA, Blocks.WATER, Blocks.OBSIDIAN, Blocks.BEDROCK}) {
             Y.put(block2, 0xFFFFFF);
         }
     }

@@ -99,7 +99,7 @@ wu.x {
     }
 
     public static boolean Z(BlockState blockState) {
-        return blockState.isOf(Blocks.field_27161) || blockState.isOf(Blocks.field_27164) || blockState.isOf(Blocks.field_27163) || blockState.isOf(Blocks.field_27162);
+        return blockState.isOf(Blocks.AMETHYST_CLUSTER) || blockState.isOf(Blocks.SMALL_AMETHYST_BUD) || blockState.isOf(Blocks.MEDIUM_AMETHYST_BUD) || blockState.isOf(Blocks.LARGE_AMETHYST_BUD);
     }
 
     private boolean z(r.f f2) {
@@ -167,7 +167,7 @@ wu.x {
         if (n2 < this.V() || n2 > this.w()) {
             return;
         }
-        if (blockState.isOf(Blocks.field_27161)) {
+        if (blockState.isOf(Blocks.AMETHYST_CLUSTER)) {
             this.a.N(n2);
         } else if (w.Z(blockState)) {
             this.a.E();
@@ -176,13 +176,13 @@ wu.x {
 
     private BlockState P(BlockPos blockPos) {
         if (blockPos.getY() < this.V() || blockPos.getY() > this.w()) {
-            return Blocks.field_10124.getDefaultState();
+            return Blocks.AIR.getDefaultState();
         }
         if (this.E != null && blockPos.getX() >> 4 == this.E.getPos().x && blockPos.getZ() >> 4 == this.E.getPos().z) {
             return this.E.getBlockState(blockPos);
         }
-        WorldChunk worldChunk = MinecraftClient.getInstance().world.method_2935().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
-        return worldChunk == null ? Blocks.field_10124.getDefaultState() : worldChunk.getBlockState(blockPos);
+        WorldChunk worldChunk = MinecraftClient.getInstance().world.getChunkManager().getWorldChunk(blockPos.getX() >> 4, blockPos.getZ() >> 4);
+        return worldChunk == null ? Blocks.AIR.getDefaultState() : worldChunk.getBlockState(blockPos);
     }
 
     @Override

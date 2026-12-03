@@ -6,7 +6,7 @@
  *  com.mojang.blaze3d.pipeline.RenderPipeline$Builder
  *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
  *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.gl.RenderPipelines
  *  net.minecraft.client.render.RenderSetup
  *  net.minecraft.client.render.RenderLayer
@@ -58,7 +58,7 @@ public final class SahurRenderer {
     private static long I;
 
     private static RenderLayer j(boolean bl) {
-        RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)(bl ? "sahur_strike" : "sahur_pet"))).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true);
+        RenderPipeline.Builder builder = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)(bl ? "sahur_strike" : "sahur_pet"))).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true);
         if (bl) {
             builder.withShaderDefine("DITHER_FADE");
         }

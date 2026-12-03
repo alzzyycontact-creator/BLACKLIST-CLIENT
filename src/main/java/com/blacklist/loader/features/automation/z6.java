@@ -62,11 +62,11 @@ implements u.w {
     }
 
     public static int r(ClientWorld clientWorld, int n2, int n3) {
-        WorldChunk worldChunk = clientWorld.method_2935().method_2857(n2 >> 4, n3 >> 4, ChunkStatus.field_12803, false);
+        WorldChunk worldChunk = clientWorld.getChunkManager().getChunk(n2 >> 4, n3 >> 4, ChunkStatus.FULL, false);
         if (worldChunk == null) {
             return Integer.MIN_VALUE;
         }
-        int n4 = worldChunk.sampleHeightmap(Heightmap.Type.field_13197, n2 & 0xF, n3 & 0xF) + 1;
+        int n4 = worldChunk.sampleHeightmap(Heightmap.Type.MOTION_BLOCKING, n2 & 0xF, n3 & 0xF) + 1;
         return n4 <= clientWorld.getBottomY() ? clientWorld.getBottomY() - 64 : n4;
     }
 
@@ -132,30 +132,30 @@ implements u.w {
         byte by = 1;
         BlockState blockState = this.X.getBlockState(this.t);
         FluidState fluidState = blockState.getFluidState();
-        if (fluidState.isIn(FluidTags.field_15518)) {
+        if (fluidState.isIn(FluidTags.LAVA)) {
             by = (byte)(by | 8);
         }
-        if (fluidState.isIn(FluidTags.field_15517)) {
+        if (fluidState.isIn(FluidTags.WATER)) {
             by = (byte)(by | 0x10);
         }
         if (!(bl = blockState.getCollisionShape(this.X, this.t).isEmpty())) {
             by = (byte)(by | 0x20);
         }
-        if (bl && !fluidState.isIn(FluidTags.field_15518) && !z6.d(blockState)) {
+        if (bl && !fluidState.isIn(FluidTags.LAVA) && !z6.d(blockState)) {
             by = (byte)(by | 2);
         }
-        if (!bl && fluidState.isEmpty() && (blockState.isSideSolidFullSquare(this.X, this.t, Direction.field_11036) || this.n(blockState) >= 0.75 && this.n(blockState) <= 1.0) && !blockState.isOf(Blocks.field_10092) && !blockState.isOf(Blocks.field_17350) && !blockState.isOf(Blocks.field_23860) && !blockState.isOf(Blocks.field_27879) && !this.N.contains(m.L(n2, n3, n4))) {
+        if (!bl && fluidState.isEmpty() && (blockState.isSideSolidFullSquare(this.X, this.t, Direction.UP) || this.n(blockState) >= 0.75 && this.n(blockState) <= 1.0) && !blockState.isOf(Blocks.MAGMA_BLOCK) && !blockState.isOf(Blocks.CAMPFIRE) && !blockState.isOf(Blocks.SOUL_CAMPFIRE) && !blockState.isOf(Blocks.POWDER_SNOW) && !this.N.contains(m.L(n2, n3, n4))) {
             by = (byte)(by | 4);
         }
         return by;
     }
 
     private double n(BlockState blockState) {
-        return blockState.getCollisionShape(this.X, this.t).getMax(Direction.Axis.field_11052);
+        return blockState.getCollisionShape(this.X, this.t).getMax(Direction.Axis.Y);
     }
 
     private static boolean d(BlockState blockState) {
-        return blockState.isOf(Blocks.field_10036) || blockState.isOf(Blocks.field_22089) || blockState.isOf(Blocks.field_10343) || blockState.isOf(Blocks.field_16999) || blockState.isOf(Blocks.field_27879) || blockState.isOf(Blocks.field_10606) || blockState.isOf(Blocks.field_10316) || blockState.isOf(Blocks.field_10027);
+        return blockState.isOf(Blocks.FIRE) || blockState.isOf(Blocks.SOUL_FIRE) || blockState.isOf(Blocks.COBWEB) || blockState.isOf(Blocks.SWEET_BERRY_BUSH) || blockState.isOf(Blocks.POWDER_SNOW) || blockState.isOf(Blocks.WITHER_ROSE) || blockState.isOf(Blocks.NETHER_PORTAL) || blockState.isOf(Blocks.END_PORTAL);
     }
 
     @Override
@@ -199,7 +199,7 @@ implements u.w {
         if (this.e(n2, n3, n4) || this.e(n2, n3 + 1, n4)) {
             d2 += 3.0;
         }
-        for (Object object : Direction.Type.field_11062) {
+        for (Object object : Direction.Type.HORIZONTAL) {
             if (!this.Q(n2 + ((Direction)object).getOffsetX(), n3, n4 + ((Direction)object).getOffsetZ()) && !this.Q(n2 + ((Direction)object).getOffsetX(), n3 + 1, n4 + ((Direction)object).getOffsetZ())) continue;
             d2 += 8.0;
         }
@@ -245,11 +245,11 @@ implements u.w {
             return -1.0;
         }
         BlockState blockState = this.X.getBlockState(blockPos);
-        if (blockState.hasBlockEntity() || blockState.isOf(Blocks.field_23152) || blockState.isOf(Blocks.field_9987)) {
+        if (blockState.hasBlockEntity() || blockState.isOf(Blocks.RESPAWN_ANCHOR) || blockState.isOf(Blocks.BEDROCK)) {
             return -1.0;
         }
         for (Direction direction : Direction.values()) {
-            if (direction == Direction.field_11033 || !this.Q(n2 + direction.getOffsetX(), n3 + direction.getOffsetY(), n4 + direction.getOffsetZ()) && !this.e(n2 + direction.getOffsetX(), n3 + direction.getOffsetY(), n4 + direction.getOffsetZ())) continue;
+            if (direction == Direction.DOWN || !this.Q(n2 + direction.getOffsetX(), n3 + direction.getOffsetY(), n4 + direction.getOffsetZ()) && !this.e(n2 + direction.getOffsetX(), n3 + direction.getOffsetY(), n4 + direction.getOffsetZ())) continue;
             return -1.0;
         }
         if (this.B && this.z(n2, n3, n4)) {

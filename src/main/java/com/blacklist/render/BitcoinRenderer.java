@@ -5,7 +5,7 @@
  *  com.mojang.blaze3d.pipeline.RenderPipeline
  *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
  *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.vertex.VertexFormat$class_5596
+ *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
  *  net.minecraft.client.gl.RenderPipelines
  *  net.minecraft.client.render.RenderSetup
  *  net.minecraft.client.render.RenderLayer
@@ -48,7 +48,7 @@ public final class BitcoinRenderer {
     public static final double SPIN = 1.6;
     public static final int SPARK = -552166;
     private static final String a = "models/pets/";
-    private static final RenderPipeline N = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(BitcoinRenderer.W("bitcoin_pet")).withFragmentShader(BitcoinRenderer.W("particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.class_5596.field_27379).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build();
+    private static final RenderPipeline N = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(BitcoinRenderer.W("bitcoin_pet")).withFragmentShader(BitcoinRenderer.W("particle/sprite")).withVertexFormat(VertexFormats.POSITION_TEXTURE_COLOR, VertexFormat.DrawMode.TRIANGLES).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(true).build();
     public static final List<Coin> COINS = List.of(BitcoinRenderer.Y("Bitcoin", "bitcoin", 0.6, -552166), BitcoinRenderer.Y("Solana", "solana", 0.6, -6732289), BitcoinRenderer.Y("Ethereum", "ethereum", 0.6, -10322198), BitcoinRenderer.Y("Litecoin", "litecoin", 0.6, -13345379), BitcoinRenderer.Y("Monero", "monero", 0.6, -39424));
     private static BitcoinMesh.Data C;
     private static long n;

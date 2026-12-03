@@ -140,7 +140,7 @@ extends PlacementControl.PlacementModule {
             this.status("Waiting until you land");
             return;
         }
-        if (PlacementControl.slot(Items.field_8301, (Boolean)this.autoSwitch.getValue()) == -1) {
+        if (PlacementControl.slot(Items.END_CRYSTAL, (Boolean)this.autoSwitch.getValue()) == -1) {
             this.status("End crystals missing from hotbar");
             return;
         }
@@ -169,7 +169,7 @@ extends PlacementControl.PlacementModule {
         }
         for (BlockPos blockPos2 : list4) {
             int n = trapDenial.covered(blockPos2, list3).size();
-            boolean bl2 = PlacementControl.requestUse(this, blockPos2, Items.field_8301, (Double)this.range.getValue(), this.rotation.is("Visible"), (Boolean)this.autoSwitch.getValue(), () -> this.ready() && this.targetValid(playerEntity) && this.K(blockPos2), () -> true, bl -> {
+            boolean bl2 = PlacementControl.requestUse(this, blockPos2, Items.END_CRYSTAL, (Double)this.range.getValue(), this.rotation.is("Visible"), (Boolean)this.autoSwitch.getValue(), () -> this.ready() && this.targetValid(playerEntity) && this.K(blockPos2), () -> true, bl -> {
                 this.placementCompleted((boolean)bl);
                 if (!bl.booleanValue()) {
                     return;

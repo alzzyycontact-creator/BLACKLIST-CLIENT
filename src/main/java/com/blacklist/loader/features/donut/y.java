@@ -200,7 +200,7 @@ final class y {
             if (!(entity instanceof ItemEntity) || (itemEntity = (ItemEntity)entity).isRemoved() || this.j.contains(itemEntity.getUuid()) || (n2 = this.V(itemEntity.getStack())) < 0) continue;
             this.j.add(itemEntity.getUuid());
             BlockPos blockPos = this.r[n2 / 10];
-            if (blockPos == null || !(blockState = minecraftClient.world.getBlockState(blockPos)).isOf(Blocks.field_10228) && !blockState.isOf(Blocks.field_10200)) continue;
+            if (blockPos == null || !(blockState = minecraftClient.world.getBlockState(blockPos)).isOf(Blocks.DROPPER) && !blockState.isOf(Blocks.DISPENSER)) continue;
             Direction direction = blockState.get(DispenserBlock.FACING);
             Vec3d vec3d = Vec3d.ofCenter(blockPos).add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
             if (!(itemEntity.squaredDistanceTo(vec3d) <= 2.25)) continue;

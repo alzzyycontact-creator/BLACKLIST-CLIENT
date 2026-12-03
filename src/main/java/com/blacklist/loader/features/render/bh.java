@@ -98,11 +98,11 @@ wu.x {
     }
 
     public static boolean M(BlockState blockState) {
-        return blockState.isOf(Blocks.field_10260);
+        return blockState.isOf(Blocks.SPAWNER);
     }
 
     boolean v(BlockState blockState) {
-        return bh.M(blockState) || this.K.trialSpawners() && blockState.isOf(Blocks.field_47336);
+        return bh.M(blockState) || this.K.trialSpawners() && blockState.isOf(Blocks.TRIAL_SPAWNER);
     }
 
     @Override
@@ -136,7 +136,7 @@ wu.x {
             return;
         }
         BlockPos blockPos = new BlockPos(worldChunk.getPos().getStartX() + n2, n3, worldChunk.getPos().getStartZ() + n4);
-        boolean bl = blockState.isOf(Blocks.field_47336);
+        boolean bl = blockState.isOf(Blocks.TRIAL_SPAWNER);
         Object object = bl ? "Trial Spawner" : "Spawner";
         try {
             BlockEntity blockEntity = worldChunk.getBlockEntity(blockPos);
@@ -200,7 +200,7 @@ wu.x {
             if (this.q >= 256) break;
             BlockPos blockPos = new BlockPos(chunkPos.getStartX() + z2.S(), z2.U(), chunkPos.getStartZ() + z2.p());
             BlockState blockState = minecraftClient.world.getBlockState(blockPos);
-            if (z2.a() ? !this.K.trialSpawners() || !blockState.isOf(Blocks.field_47336) : !bh.M(blockState)) continue;
+            if (z2.a() ? !this.K.trialSpawners() || !blockState.isOf(Blocks.TRIAL_SPAWNER) : !bh.M(blockState)) continue;
             ++this.q;
             Vec3d vec3d = Vec3d.ofCenter(blockPos);
             if (this.K.spawnerBoxes()) {
