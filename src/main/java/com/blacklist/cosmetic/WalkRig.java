@@ -208,27 +208,27 @@ public final class WalkRig {
             float f13 = 0.0f;
             Boolean bl = null;
             for (ModelPart.Quad quad : cuboid.sides) {
-                VertexArray = quad.vertices();
+                ModelPart.Vertex[] vertices = quad.vertices();
                 float f14 = Float.MAX_VALUE;
                 float f15 = -3.4028235E38f;
                 float f16 = Float.MAX_VALUE;
                 float f17 = -3.4028235E38f;
                 boolean bl2 = true;
                 boolean bl3 = true;
-                for (ModelPart.Vertex vertex : VertexArray) {
+                for (ModelPart.Vertex vertex : vertices) {
                     f14 = Math.min(f14, vertex.u());
                     f15 = Math.max(f15, vertex.u());
                     f16 = Math.min(f16, vertex.v());
                     f17 = Math.max(f17, vertex.v());
                     bl2 &= (double)Math.abs(vertex.y() - f6) < 1.0E-4;
-                    bl3 &= (double)Math.abs(vertex.x() - VertexArray[0].x()) < 1.0E-4;
+                    bl3 &= (double)Math.abs(vertex.x() - vertices[0].x()) < 1.0E-4;
                 }
                 if (bl2 && f15 > f14 && f17 > f16) {
                     f12 = f / (f15 - f14);
                     f13 = f3 / (f17 - f16);
                 }
                 if (!bl3 || !((double)Math.abs(f14 - f10) < 1.0E-5)) continue;
-                bl = (double)Math.abs(VertexArray[0].x() - f5) < 1.0E-4;
+                bl = (double)Math.abs(vertices[0].x() - f5) < 1.0E-4;
             }
             if (f12 <= 0.0f || f13 <= 0.0f || bl == null) {
                 return null;

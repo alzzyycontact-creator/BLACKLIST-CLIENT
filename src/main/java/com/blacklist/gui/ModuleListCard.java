@@ -76,7 +76,7 @@ public final class ModuleListCard {
                 hashSet.add(object2.name());
                 i.put(object2.name(), object2.width());
             }
-            Iterator<Object> iterator = u.entrySet().iterator();
+            Iterator<Map.Entry<String, Float>> iterator = u.entrySet().iterator();
             while (iterator.hasNext()) {
                 Map.Entry entry = (Map.Entry)iterator.next();
                 if (hashSet.contains(entry.getKey())) continue;
@@ -100,13 +100,13 @@ public final class ModuleListCard {
             }
         }
         arrayList.sort(Comparator.comparing(Row::name, String.CASE_INSENSITIVE_ORDER).thenComparing(Row::name));
-        object = ModuleListCard.arrange(arrayList, list.size(), n, ModuleListCard.headerWidth(list.size()));
+        Layout layout = ModuleListCard.arrange(arrayList, list.size(), n, ModuleListCard.headerWidth(list.size()));
         if (!bl) {
-            ModuleListCard.n = bl2 ? null : object;
+            ModuleListCard.n = bl2 ? null : layout;
             y = list;
             U = n;
         }
-        return object;
+        return layout;
     }
 
     public static int headerWidth(int n) {
@@ -123,7 +123,7 @@ public final class ModuleListCard {
         n4 = list.stream().mapToInt(Row::width).max().orElse(0);
         int n6 = Math.max(132, Math.max(n3, 24 + arrayList.size() * n4 + Math.max(0, arrayList.size() - 1) * 14));
         double d = 0.0;
-        for (List list2 : arrayList) {
+        for (List<Row> list2 : arrayList) {
             d = Math.max(d, list2.stream().mapToDouble(row -> 19.0f * row.alpha()).sum());
         }
         return new Layout(List.copyOf(arrayList), n, n4, n6, (int)Math.ceil(39.0 + d + 9.0));

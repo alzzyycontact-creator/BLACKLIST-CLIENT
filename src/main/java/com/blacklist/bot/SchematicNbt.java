@@ -26,7 +26,7 @@ public final class SchematicNbt {
         int n = bufferedInputStream.read();
         int n2 = bufferedInputStream.read();
         bufferedInputStream.reset();
-        BufferedInputStream bufferedInputStream2 = n == 31 && n2 == 139 ? new GZIPInputStream(bufferedInputStream) : bufferedInputStream;
+        InputStream bufferedInputStream2 = n == 31 && n2 == 139 ? new GZIPInputStream(bufferedInputStream) : bufferedInputStream;
         DataInputStream dataInputStream = new DataInputStream(bufferedInputStream2);
         int n3 = dataInputStream.readUnsignedByte();
         if (n3 != 10) {
@@ -51,7 +51,7 @@ public final class SchematicNbt {
             case 7 -> {
                 byte[] var3_3 = new byte[SchematicNbt.e(dataInputStream)];
                 dataInputStream.readFully(var3_3);
-                yield (ArrayList<Object>)var3_3;
+                yield var3_3;
             }
             case 8 -> dataInputStream.readUTF();
             case 9 -> {
@@ -77,14 +77,14 @@ public final class SchematicNbt {
                 for (int var4_10 = 0; var4_10 < var3_6.length; ++var4_10) {
                     var3_6[var4_10] = dataInputStream.readInt();
                 }
-                yield (ArrayList<Object>)var3_6;
+                yield var3_6;
             }
             case 12 -> {
                 long[] var3_7 = new long[SchematicNbt.e(dataInputStream)];
                 for (int var4_11 = 0; var4_11 < var3_7.length; ++var4_11) {
                     var3_7[var4_11] = dataInputStream.readLong();
                 }
-                yield (ArrayList<Object>)var3_7;
+                yield var3_7;
             }
             default -> throw new IOException("unknown NBT tag type " + n);
         };

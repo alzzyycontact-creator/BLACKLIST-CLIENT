@@ -96,7 +96,7 @@ extends Module {
     }
 
     public List<Setting<?>> finishSettings() {
-        ArrayList<ColorSetting> arrayList = new ArrayList<ColorSetting>(List.of(this.m, this.n));
+        ArrayList<Setting<?>> arrayList = new ArrayList<>(List.of(this.m, this.n));
         for (Finish finish : this.B.values()) {
             arrayList.addAll(List.of(finish.material, finish.natural, finish.color));
         }
@@ -104,7 +104,7 @@ extends Module {
     }
 
     public List<Setting<?>> glowSettings() {
-        ArrayList<ColorSetting> arrayList = new ArrayList<ColorSetting>();
+        ArrayList<Setting<?>> arrayList = new ArrayList<>();
         for (Finish finish : this.B.values()) {
             arrayList.addAll(List.of(finish.glow, finish.glowColor));
         }
@@ -264,7 +264,7 @@ extends Module {
         while (this.l.size() > 4) {
             this.l.removeFirst();
         }
-        Object object = this.m();
+        Companion object = this.m();
         if (object != null) {
             object.react(0.6, false);
         }

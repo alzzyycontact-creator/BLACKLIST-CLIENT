@@ -137,7 +137,7 @@ implements AutoCloseable {
         }
         try {
             if (this.L()) {
-                this.L = Objects.requireNonNull((AutoCloseable)this.a.attach(this.I));
+                this.L = Objects.requireNonNull(this.a.attach(this.I));
             }
         }
         catch (Exception | LinkageError throwable) {
@@ -156,35 +156,25 @@ implements AutoCloseable {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     private void x(State state) {
-        Object object;
-        CompletableFuture<FeatureGroup> completableFuture;
         this.h = state;
         if (this.Y != null) {
-            completableFuture = this.Y;
-            object = this.p;
+            CompletableFuture<FeatureGroup> pending = this.Y;
+            Future<?> task = this.p;
             this.Y = null;
             this.p = null;
-            if (!completableFuture.cancel(false)) {
-                completableFuture.thenAccept(FeatureGroup::close);
-            }
-            object.cancel(true);
+            if (!pending.cancel(false)) pending.thenAccept(FeatureGroup::close);
+            if (task != null) task.cancel(true);
         }
-        completableFuture = this.L;
-        object = this.I;
+        T feature = this.L;
+        FeatureGroup group = this.I;
         this.L = null;
         this.I = null;
         try {
-            if (completableFuture != null) {
-                completableFuture.close();
-            }
-        }
-        catch (Exception | LinkageError throwable) {
+            if (feature != null) feature.close();
+        } catch (Exception | LinkageError throwable) {
             this.G.accept(new Failure(Stage.DETACH, throwable));
-        }
-        finally {
-            if (object != null) {
-                ((FeatureGroup)object).close();
-            }
+        } finally {
+            if (group != null) group.close();
         }
     }
 

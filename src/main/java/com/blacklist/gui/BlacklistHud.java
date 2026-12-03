@@ -192,7 +192,7 @@ public final class BlacklistHud {
         if (minecraftClient.player != null) {
             for (StatusEffectInstance object : minecraftClient.player.getStatusEffects()) {
                 float f;
-                Identifier identifier = Registries.STATUS_EFFECT.getId((Object)((StatusEffect)object.getEffectType().value()));
+                Identifier identifier = Registries.STATUS_EFFECT.getId((StatusEffect)object.getEffectType().value());
                 hashSet.add(identifier);
                 float f2 = f = bl ? 1.0f : BlacklistHud.approach(L.getOrDefault(identifier, Float.valueOf(0.0f)).floatValue(), true, d);
                 if (!bl) {
@@ -208,7 +208,7 @@ public final class BlacklistHud {
             }
         }
         if (!bl) {
-            Iterator<Object> iterator = L.entrySet().iterator();
+            Iterator<Map.Entry<Identifier, Float>> iterator = L.entrySet().iterator();
             while (iterator.hasNext()) {
                 Map.Entry entry = (Map.Entry)iterator.next();
                 if (hashSet.contains(entry.getKey())) continue;
@@ -324,7 +324,7 @@ public final class BlacklistHud {
             }
         }
         arrayList.add(new float[]{f, f2 + f4 / 2.0f});
-        return (float[][])arrayList.toArray((T[])new float[0][]);
+        return arrayList.toArray(new float[0][]);
     }
 
     public static float pathLength(float[][] fArray) {

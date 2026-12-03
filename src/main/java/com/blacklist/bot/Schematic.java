@@ -304,10 +304,9 @@ public final class Schematic {
             }
             int[] nArray = new int[list.size()];
             for (int i = 0; i < list.size(); ++i) {
-                TreeMap<String, Object> treeMap;
                 Object object = list.get(i);
-                TreeMap<String, Object> treeMap2 = object instanceof Map ? (treeMap = (TreeMap<String, Object>)object) : Map.of();
-                treeMap = new TreeMap<String, Object>();
+                Map<String, Object> treeMap2 = object instanceof Map ? (Map<String, Object>)object : Map.of();
+                TreeMap<String, String> treeMap = new TreeMap<>();
                 for (Map.Entry<String, Object> entry2 : SchematicNbt.compound(treeMap2, "Properties").entrySet()) {
                     Object object2 = entry2.getValue();
                     if (!(object2 instanceof String)) continue;
@@ -378,9 +377,9 @@ public final class Schematic {
             throw new IOException("this .schem file is too big (" + n2 + " x " + n3 + " x " + n4 + ")");
         }
         if (n >= 3) {
-            object = SchematicNbt.compound(map2, "Blocks");
-            map = SchematicNbt.compound(object, "Palette");
-            byArray = SchematicNbt.bytes(object, "Data");
+            Map<String, Object> blocks = SchematicNbt.compound(map2, "Blocks");
+            map = SchematicNbt.compound(blocks, "Palette");
+            byArray = SchematicNbt.bytes(blocks, "Data");
         } else {
             map = SchematicNbt.compound(map2, "Palette");
             byArray = SchematicNbt.bytes(map2, "BlockData");

@@ -127,7 +127,6 @@ public final class VolumetricWater {
         if (bl2 && (!bl || blockState2.getFluidState().isStill() && !blockState.getFluidState().isStill())) {
             boolean bl3;
             BlockHitResult blockHitResult;
-            Direction direction22d;
             boolean bl4 = false;
             for (Direction direction22d : Direction.values()) {
                 if (!L.contains(blockPos.offset(direction22d).asLong())) continue;
@@ -135,8 +134,8 @@ public final class VolumetricWater {
                 break;
             }
             boolean bl5 = minecraftClient.player.getMainHandStack().isOf(Items.WATER_BUCKET) || minecraftClient.player.getOffHandStack().isOf(Items.WATER_BUCKET) || minecraftClient.player.getMainHandStack().isOf(Items.BUCKET) || minecraftClient.player.getOffHandStack().isOf(Items.BUCKET);
-            direction22d = minecraftClient.crosshairTarget;
-            int n = direction22d instanceof BlockHitResult && (blockPos.equals((Object)(blockHitResult = (BlockHitResult)direction22d).getBlockPos()) || blockPos.equals((Object)blockHitResult.getBlockPos().offset(blockHitResult.getSide()))) ? 1 : 0;
+            HitResult target = minecraftClient.crosshairTarget;
+            int n = target instanceof BlockHitResult && (blockPos.equals((Object)(blockHitResult = (BlockHitResult)target).getBlockPos()) || blockPos.equals((Object)blockHitResult.getBlockPos().offset(blockHitResult.getSide()))) ? 1 : 0;
             boolean bl6 = bl3 = blockState2.getFluidState().isStill() && minecraftClient.options.useKey.isPressed() && bl5 && n != 0;
             if (bl3) {
                 VolumetricWater.o(blockPos, true);
@@ -345,7 +344,7 @@ public final class VolumetricWater {
             for (int j = -1; j <= 1; ++j) {
                 for (int k = -1; k <= 1; ++k) {
                     BlockPos blockPos = new BlockPos(n2 + k, n3 + j, n4 + i);
-                    List list = w.get(blockPos.asLong());
+                    List<Box> list = w.get(blockPos.asLong());
                     if (list == null) {
                         if (w.size() >= 8192 || !P.isChunkLoaded(blockPos)) {
                             VolumetricWater.n[n] = d;

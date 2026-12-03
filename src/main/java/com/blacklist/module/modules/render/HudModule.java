@@ -88,9 +88,9 @@ extends Module {
     }
 
     public List<Setting<?>> retiredSettings() {
-        ArrayList<BooleanSetting> arrayList = new ArrayList<BooleanSetting>(List.of(this.music, this.musicLayout, this.musicProgress, this.musicTime));
+        ArrayList<Setting<?>> arrayList = new ArrayList<>(List.of(this.music, this.musicLayout, this.musicProgress, this.musicTime));
         arrayList.addAll(List.of(this.radar, this.radarRange, this.radarMobs));
-        arrayList.add((BooleanSetting)((Object)this.staffNames));
+        arrayList.add(this.staffNames);
         arrayList.add(this.keystrokesShadow);
         return List.copyOf(arrayList);
     }
@@ -100,14 +100,14 @@ extends Module {
     }
 
     public List<Setting<?>> appearance(String string) {
-        List<Object> list = switch (string) {
+        List<Setting<?>> list = switch (string) {
             case "speed" -> this.speedSettings();
             case "keybinds" -> List.of(this.keyDisplay, this.J);
             case "inventory" -> List.of(this.inventoryHeader, this.J);
             case "cooldowns" -> List.of(this.cooldownItems, this.J);
             case "staffs" -> List.of(this.J);
             case "keystrokes" -> {
-                ArrayList var5_4 = new ArrayList(this.keystrokesSettings());
+                ArrayList<Setting<?>> var5_4 = new ArrayList<>(this.keystrokesSettings());
                 var5_4.add(this.J);
                 yield List.copyOf(var5_4);
             }
@@ -202,8 +202,8 @@ extends Module {
         for (ColorSetting colorSetting : List.of(this.speedHeader, this.speedBackground)) {
             colorSetting.visibleWhen(() -> (Boolean)this.speed.getValue() != false && (Boolean)this.speedCardBackground.getValue() == false);
         }
-        for (Iterator<Setting> iterator : new Setting[]{this.armorLayout, this.armorSpacing, this.armorDurability, this.armorBars, this.armorBackground, this.armorEmpty, this.armorReverse, this.armorHands, this.armorLowHealth}) {
-            ((Setting)((Object)iterator)).visibleWhen(this.i::getValue);
+        for (Setting<?> setting : new Setting[]{this.armorLayout, this.armorSpacing, this.armorDurability, this.armorBars, this.armorBackground, this.armorEmpty, this.armorReverse, this.armorHands, this.armorLowHealth}) {
+            setting.visibleWhen(this.i::getValue);
         }
         this.armorLowHealthHearts.visibleWhen(() -> (Boolean)this.i.getValue() != false && (Boolean)this.armorLowHealth.getValue() != false);
     }

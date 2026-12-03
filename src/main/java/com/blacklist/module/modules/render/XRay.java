@@ -85,9 +85,9 @@ extends Module {
         this.R = f ? null : null;
         this.F = Set.of();
         this.O = -1;
-        object = Set.of("Coal", "Copper", "Quartz");
+        Set<String> defaults = Set.of("Coal", "Copper", "Quartz");
         for (String string : new LinkedHashSet<String>(C.values())) {
-            this.h.put(string, this.addSetting(new BooleanSetting(string, "Show " + string.toLowerCase(Locale.ROOT), !object.contains(string))));
+            this.h.put(string, this.addSetting(new BooleanSetting(string, "Show " + string.toLowerCase(Locale.ROOT), !defaults.contains(string))));
         }
         BooleanSupplier booleanSupplier = () -> !this.o.is("See Through");
         this.d.visibleWhen(booleanSupplier);
@@ -125,7 +125,7 @@ extends Module {
     }
 
     public List<Setting<?>> appearanceSettings() {
-        ArrayList<BooleanSetting> arrayList = new ArrayList<BooleanSetting>(List.of(this.t, this.l));
+        ArrayList<Setting<?>> arrayList = new ArrayList<>(List.of(this.t, this.l));
         arrayList.addAll(this.k.paletteSettings());
         arrayList.addAll(this.k.lineSettings());
         arrayList.addAll(this.k.fillSettings());
