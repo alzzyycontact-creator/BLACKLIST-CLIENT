@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={HeldItemRenderer.class})
 public final class FlameHandMixin {
-    @Inject(method={"renderItem"}, at={@At(value="HEAD")})
+    @Inject(method={"renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V"}, at={@At(value="HEAD")})
     private void blacklistFlameItem(LivingEntity livingEntity, ItemStack itemStack, ItemDisplayContext itemDisplayContext, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, CallbackInfo callbackInfo) {
         if (livingEntity == MinecraftClient.getInstance().player && itemDisplayContext.isFirstPerson() && !itemStack.isEmpty()) {
             FlameHands.capture(itemDisplayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? Arm.LEFT : Arm.RIGHT, matrixStack, orderedRenderCommandQueue, true);

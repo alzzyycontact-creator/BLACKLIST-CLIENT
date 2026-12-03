@@ -78,7 +78,7 @@ public class HeldItemRendererMixin {
     @Unique
     private Hand m = Hand.MAIN_HAND;
 
-    @Inject(method={"renderItem"}, at={@At(value="HEAD")})
+    @Inject(method={"renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V"}, at={@At(value="HEAD")})
     private void blacklistItemScale(LivingEntity livingEntity, ItemStack itemStack, ItemDisplayContext itemDisplayContext, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, CallbackInfo callbackInfo) {
         Animations animations;
         matrixStack.push();
@@ -94,12 +94,12 @@ public class HeldItemRendererMixin {
         }
     }
 
-    @Inject(method={"renderItem"}, at={@At(value="RETURN")})
+    @Inject(method={"renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V"}, at={@At(value="RETURN")})
     private void blacklistRestoreItemScale(LivingEntity livingEntity, ItemStack itemStack, ItemDisplayContext itemDisplayContext, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, CallbackInfo callbackInfo) {
         matrixStack.pop();
     }
 
-    @Redirect(method={"renderItem"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/item/ItemRenderState;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;III)V")})
+    @Redirect(method={"renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/item/ItemRenderState;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;III)V")})
     private void blacklistHeldMaterial(ItemRenderState itemRenderState, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, int n2, int n3, LivingEntity livingEntity, ItemStack itemStack, ItemDisplayContext itemDisplayContext, MatrixStack matrixStack2, OrderedRenderCommandQueue orderedRenderCommandQueue2, int n4) {
         OrderedRenderCommandQueue orderedRenderCommandQueue3;
         OrderedRenderCommandQueue orderedRenderCommandQueue4 = orderedRenderCommandQueue3 = itemDisplayContext.isFirstPerson() && livingEntity == MinecraftClient.getInstance().player ? ModelVisualRenderer.firstPersonItems(orderedRenderCommandQueue) : orderedRenderCommandQueue;
@@ -165,18 +165,18 @@ public class HeldItemRendererMixin {
         }
     }
 
-    @Inject(method={"renderItem"}, at={@At(value="HEAD")})
+    @Inject(method={"renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V"}, at={@At(value="HEAD")})
     private void blacklistHandFrame(float f, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, ClientPlayerEntity clientPlayerEntity, int n, CallbackInfo callbackInfo) {
         HandPlacement.beginFrame();
     }
 
-    @WrapOperation(method={"renderItem"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerEntity;getYaw(F)F")}, require=1, allow=1)
+    @WrapOperation(method={"renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerEntity;getYaw(F)F")}, require=1, allow=1)
     private float t(ClientPlayerEntity clientPlayerEntity, float f, Operation<Float> operation) {
         float f2 = CameraState.handYaw(MathHelper.lerp((float)f, (float)clientPlayerEntity.lastRenderYaw, (float)clientPlayerEntity.renderYaw));
         return Float.isNaN(f2) ? ((Float)operation.call(new Object[]{clientPlayerEntity, Float.valueOf(f)})).floatValue() : f2;
     }
 
-    @WrapOperation(method={"renderItem"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerEntity;getPitch(F)F"), @At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerEntity;getLerpedPitch(F)F")}, require=2, allow=2)
+    @WrapOperation(method={"renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerEntity;getPitch(F)F"), @At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerEntity;getLerpedPitch(F)F")}, require=2, allow=2)
     private float C(ClientPlayerEntity clientPlayerEntity, float f, Operation<Float> operation) {
         float f2 = CameraState.handPitch();
         return Float.isNaN(f2) ? ((Float)operation.call(new Object[]{clientPlayerEntity, Float.valueOf(f)})).floatValue() : f2;

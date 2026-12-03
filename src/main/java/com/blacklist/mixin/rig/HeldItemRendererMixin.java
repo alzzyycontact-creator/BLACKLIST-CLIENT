@@ -50,12 +50,12 @@ implements HeldMapRendererAccess {
         this.z = object;
     }
 
-    @Inject(method={"renderItem"}, at={@At(value="HEAD")})
+    @Inject(method={"renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V"}, at={@At(value="HEAD")})
     private void blacklistRig$captureDealInput(float f, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, ClientPlayerEntity clientPlayerEntity, int n, CallbackInfo callbackInfo) {
         RigHooks.beforeHandsDraw(this, this.mainHand);
     }
 
-    @ModifyVariable(method={"renderItem"}, at={@At(value="HEAD")}, argsOnly=true)
+    @ModifyVariable(method={"renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V"}, at={@At(value="HEAD")}, argsOnly=true)
     private ItemStack blacklistRig$projectItem(ItemStack itemStack) {
         return this.G(itemStack);
     }
