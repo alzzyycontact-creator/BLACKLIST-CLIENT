@@ -53,7 +53,9 @@ jobs:
           fi
           if [ -f build-log.txt ]; then
             tail -c 3000000 build-log.txt > release/build-log.txt
-cp diag.txt release/diag.txt 2>/dev/null || true
+          fi
+          if [ -f diag.txt ]; then
+            cp diag.txt release/diag.txt
           fi
           git add -f release
           if git commit -m "artifact ${{ github.sha }}"; then
