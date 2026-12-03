@@ -78,3 +78,4 @@ Parse gate: 1431 files, 0 syntax errors.
 
 - GitHub Actions run 47145069777 at `b6be57d` failed with **1,330 javac errors** (down from 3,592 in the preceding run). No jar was produced.
 - Follow-up local fixes correct widget casts, typed segment arrays and marketplace labels, lore iteration, and a recording iterator reused as a path. Syntax gate remains green; the local ECJ diagnostic count is **1,348**, still excluding `WeaponTrailGeometry.java`. A new CI run is needed for the follow-up checkpoint.
+- A subsequent local pass corrected the shadowed `m8` enum and a combat damage-array reuse; syntax gate still passes, local ECJ diagnostics: **1,330**.

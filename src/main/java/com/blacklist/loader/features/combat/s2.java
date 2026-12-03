@@ -420,13 +420,13 @@ implements CrystalPlanner {
         boolean bl = false;
         if (w10 == d.w.W && !livingEntity.isOnGround()) {
             int n5;
-            objectArray = new double[9];
+            double[] damageByTick = new double[9];
             for (n5 = 0; n5 <= 8; ++n5) {
-                objectArray[n5] = sw.A(livingEntity, vec3d, null, Vec3dArray[Math.clamp((long)(n2 + n5), 0, 24)]);
+                damageByTick[n5] = sw.A(livingEntity, vec3d, null, Vec3dArray[Math.clamp((long)(n2 + n5), 0, 24)]);
             }
-            n5 = s2.W(objectArray);
-            if (n5 > 0 && objectArray[n5] >= this.X(livingEntity)) {
-                return new k(com.blacklist.loader.features.combat.s2.l.i, livingEntity, objectArray[n5], objectArray[n5], objectArray[n5]);
+            n5 = s2.W(damageByTick);
+            if (n5 > 0 && damageByTick[n5] >= this.X(livingEntity)) {
+                return new k(com.blacklist.loader.features.combat.s2.l.i, livingEntity, damageByTick[n5], damageByTick[n5], damageByTick[n5]);
             }
         }
         if (w10 == d.w.C) {

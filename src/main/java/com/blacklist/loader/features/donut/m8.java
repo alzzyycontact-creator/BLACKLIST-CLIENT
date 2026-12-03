@@ -63,7 +63,7 @@ import net.minecraft.component.DataComponentTypes;
 
 @Environment(value=EnvType.CLIENT)
 public final class m8 {
-    private static final m8 l = new m8();
+    private static final m8 INSTANCE = new m8();
     private static final double C = 0.5;
     private static final double k = 1.1;
     private static final double U = 0.85;
@@ -119,7 +119,7 @@ public final class m8 {
     }
 
     public static m8 X() {
-        return l;
+        return INSTANCE;
     }
 
     public void setTarget(String string) {
