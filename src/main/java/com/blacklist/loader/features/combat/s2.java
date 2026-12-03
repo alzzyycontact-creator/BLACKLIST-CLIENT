@@ -1590,7 +1590,7 @@ implements CrystalPlanner {
             this.a = vec3d;
             this.H = blockHitResult;
             this.C = n2;
-            this.lV = string;
+            this.l = string;
             this.m = d2;
             this.Y = k2;
         }
@@ -1631,7 +1631,7 @@ implements CrystalPlanner {
         }
 
         public String J() {
-            return this.lV;
+            return this.l;
         }
 
         public double K() {
@@ -1649,7 +1649,7 @@ implements CrystalPlanner {
 
         private e(BlockPos blockPos, double d2) {
             this.m = blockPos;
-            this.lV = d2;
+            this.l = d2;
         }
 
 
@@ -1660,7 +1660,7 @@ implements CrystalPlanner {
         }
 
         public double h() {
-            return this.lV;
+            return this.l;
         }
     }
 

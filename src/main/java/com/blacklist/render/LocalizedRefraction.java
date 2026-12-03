@@ -119,20 +119,20 @@ public final class LocalizedRefraction {
                 byteBuffer.putFloat((float)Math.clamp(d, 0.0, 24.0) / (float)framebuffer.textureWidth).putFloat((float)Math.clamp(d, 0.0, 24.0) / (float)framebuffer.textureHeight).putFloat(0.0f).putFloat(0.0f).flip();
                 gpuBuffer = L.write(byteBuffer);
             }
-            RenderPass memoryStack = StreamProofRuntime.worldTarget(framebuffer);
-            byteBuffer = commandEncoder.createRenderPass(() -> "Blacklist localized refraction " + string, memoryStack.getColorAttachmentView(), OptionalInt.empty());
+            Framebuffer target = StreamProofRuntime.worldTarget(framebuffer);
+            RenderPass renderPass = commandEncoder.createRenderPass(() -> "Blacklist localized refraction " + string, target.getColorAttachmentView(), OptionalInt.empty());
             try {
-                Gpu.setPipeline((RenderPass)byteBuffer, Q);
-                byteBuffer.setUniform("Refraction", gpuBuffer.slice());
+                Gpu.setPipeline((RenderPass)renderPass, Q);
+                renderPass.setUniform("Refraction", gpuBuffer.slice());
                 GpuSampler gpuSampler = RenderSystem.getSamplerCache().get(FilterMode.LINEAR);
-                Gpu.bindTexture((RenderPass)byteBuffer, "Source", gpuTextureView3, gpuSampler);
-                Gpu.bindTexture((RenderPass)byteBuffer, "Mask", LocalizedRefraction.K.mask.getColorAttachmentView(), gpuSampler);
-                Gpu.bindTexture((RenderPass)byteBuffer, "SceneDepth", gpuTextureView4, RenderSystem.getSamplerCache().get(FilterMode.NEAREST));
-                byteBuffer.draw(0, 3);
+                Gpu.bindTexture((RenderPass)renderPass, "Source", gpuTextureView3, gpuSampler);
+                Gpu.bindTexture((RenderPass)renderPass, "Mask", LocalizedRefraction.K.mask.getColorAttachmentView(), gpuSampler);
+                Gpu.bindTexture((RenderPass)renderPass, "SceneDepth", gpuTextureView4, RenderSystem.getSamplerCache().get(FilterMode.NEAREST));
+                renderPass.draw(0, 3);
             }
             finally {
-                if (byteBuffer != null) {
-                    byteBuffer.close();
+                if (renderPass != null) {
+                    renderPass.close();
                 }
             }
             ++H;

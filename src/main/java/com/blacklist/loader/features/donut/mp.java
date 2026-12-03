@@ -162,9 +162,10 @@ public final class mp {
         if (minecraftClient == null || minecraftClient.player == null || minecraftClient.world == null || !((object = minecraftClient.crosshairTarget) instanceof BlockHitResult) || !(minecraftClient.world.getBlockState((blockHitResult = (BlockHitResult)object).getBlockPos()).getBlock() instanceof DispenserBlock)) {
             return new z(false, "Look at a dispenser first.");
         }
-        this.V = object = this.m(minecraftClient, blockHitResult.getBlockPos());
+        String key = this.m(minecraftClient, blockHitResult.getBlockPos());
+        this.V = key;
         this.W = false;
-        return this.G((String)object, rigTable);
+        return this.G(key, rigTable);
     }
 
     public void J() {
@@ -609,7 +610,7 @@ public final class mp {
             object = (BlockHitResult)object2;
             object2 = this.m(minecraftClient, ((BlockHitResult)object).getBlockPos());
             if (minecraftClient.world.getBlockState(((BlockHitResult)object).getBlockPos()).getBlock() instanceof DispenserBlock) {
-                return this.b.containsKey(object2) ? object2 : null;
+                return this.b.containsKey(object2) ? (String)object2 : null;
             }
         }
         if (this.V != null && this.b.containsKey(this.V)) {
@@ -629,7 +630,7 @@ public final class mp {
             d2 = d3;
             object2 = string;
         }
-        return object2;
+        return (String)object2;
     }
 
     private void L(MinecraftClient minecraftClient) {

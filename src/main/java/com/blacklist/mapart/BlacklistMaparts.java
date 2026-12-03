@@ -283,21 +283,14 @@ extends Module {
     }
 
     public String targetMapId() {
-        Object object;
-        ItemStack itemStack;
-        if (!this.isInGame()) {
-            return "";
+        if (!this.isInGame()) return "";
+        for (ItemStack stack : List.of(this.getPlayer().getMainHandStack(), this.getPlayer().getOffHandStack())) {
+            String id = BlacklistMaparts.c(stack);
+            if (id != null) return id;
         }
-        EntityHitResult entityHitResult = List.of(this.getPlayer().getMainHandStack(), this.getPlayer().getOffHandStack()).iterator();
-        while (entityHitResult.hasNext()) {
-            itemStack = entityHitResult.next();
-            object = BlacklistMaparts.c(itemStack);
-            if (object == null) continue;
-            return object;
-        }
-        object = BlacklistMaparts.mc.crosshairTarget;
-        if (object instanceof EntityHitResult && (object = (entityHitResult = (EntityHitResult)object).getEntity()) instanceof ItemFrameEntity && (object = BlacklistMaparts.c((itemStack = (ItemFrameEntity)object).getHeldItemStack())) != null) {
-            return object;
+        if (BlacklistMaparts.mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof ItemFrameEntity frame) {
+            String id = BlacklistMaparts.c(frame.getHeldItemStack());
+            if (id != null) return id;
         }
         return "";
     }

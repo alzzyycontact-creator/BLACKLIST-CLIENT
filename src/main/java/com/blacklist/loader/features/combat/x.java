@@ -757,7 +757,7 @@ implements LungeCycle {
         if (!itemStack.contains(DataComponentTypes.PIERCING_WEAPON)) {
             return 0;
         }
-        Optional optional = this.Z.world.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getOptional(Enchantments.LUNGE);
+        var optional = this.Z.world.getRegistryManager().getOrThrow(RegistryKeys.ENCHANTMENT).getOptional(Enchantments.LUNGE);
         return optional.map(reference -> EnchantmentHelper.getLevel(reference, itemStack)).orElse(0);
     }
 

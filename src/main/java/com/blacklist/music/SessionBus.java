@@ -335,7 +335,7 @@ implements AutoCloseable {
                     this.replySerial = (Long)object;
                 }
                 if (l == 8L && (e2 = list2.get(1)) instanceof String) {
-                    this.K = object = (String)e2;
+                    this.K = (String)e2;
                 }
                 if (l != 9L || Long.valueOf(0L).equals(list2.get(1))) continue;
                 throw new IOException("Unexpected D-Bus file descriptors");

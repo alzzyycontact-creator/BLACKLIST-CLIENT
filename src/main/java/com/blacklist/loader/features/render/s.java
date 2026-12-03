@@ -206,7 +206,6 @@ public final class s {
     }
 
     private static void I(o o2) {
-        Object[] objectArray;
         int n2;
         int n3;
         int n4 = 5;
@@ -216,7 +215,7 @@ public final class s {
             for (n2 = 0; n2 <= n5; ++n2) {
                 double d2 = (double)n3 / (double)n4;
                 double d3 = (double)n2 * Math.PI * 2.0 / (double)n5;
-                objectArray = s.V(d3);
+                double[] objectArray = s.V(d3);
                 double d4 = 0.2950000030994415 * Math.sin(d2 * Math.PI / 2.0);
                 dArray[n3][n2] = new double[]{objectArray[0] * d4, 0.05 + 0.12 * Math.cos(d2 * Math.PI / 2.0), objectArray[1] * d4};
             }
@@ -227,12 +226,12 @@ public final class s {
                 int[][] nArrayArray2 = nArrayArray = new int[][]{{n3, n2}, {n3 + 1, n2}, {n3 + 1, n2 + 1}, {n3, n2 + 1}};
                 int n6 = nArrayArray2.length;
                 for (int i2 = 0; i2 < n6; ++i2) {
-                    objectArray = nArrayArray2[i2];
+                    int[] objectArray = nArrayArray2[i2];
                     double[] dArray2 = dArray[objectArray[0]][objectArray[1]];
-                    double[] dArray3 = dArray[Math.max((int)(objectArray[0] - true), 0)][objectArray[1]];
-                    double[] dArray4 = dArray[Math.min((int)(objectArray[0] + true), n4)][objectArray[1]];
-                    double[] dArray5 = dArray[objectArray[0]][(objectArray[1] + n5 - true) % n5];
-                    double[] dArray6 = dArray[objectArray[0]][(objectArray[1] + true) % n5];
+                    double[] dArray3 = dArray[Math.max((int)(objectArray[0] - 1), 0)][objectArray[1]];
+                    double[] dArray4 = dArray[Math.min((int)(objectArray[0] + 1), n4)][objectArray[1]];
+                    double[] dArray5 = dArray[objectArray[0]][(objectArray[1] + n5 - 1) % n5];
+                    double[] dArray6 = dArray[objectArray[0]][(objectArray[1] + 1) % n5];
                     double[] dArray7 = new double[]{dArray4[0] - dArray3[0], dArray4[1] - dArray3[1], dArray4[2] - dArray3[2]};
                     double[] dArray8 = new double[]{dArray6[0] - dArray5[0], dArray6[1] - dArray5[1], dArray6[2] - dArray5[2]};
                     double d5 = dArray7[1] * dArray8[2] - dArray7[2] * dArray8[1];

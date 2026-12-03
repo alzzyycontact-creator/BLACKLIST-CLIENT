@@ -266,8 +266,8 @@ public final class AuthManager {
                 return false;
             }
             // ** MonitorExit[var0] (shouldn't be in output)
-            object = RuntimeAgents.refusal(true);
-            if (object == null) {
+            String refusal = RuntimeAgents.refusal(true);
+            if (refusal == null) {
                 return true;
             }
             Class<AuthManager> clazz = AuthManager.class;
@@ -276,10 +276,10 @@ public final class AuthManager {
                     // ** MonitorExit[var1_2] (shouldn't be in output)
                     return false;
                 }
-                H = object;
-                o = object;
+                H = refusal;
+                o = refusal;
                 AuthManager.n();
-                BlacklistLog.warn("Auth", "Loader runtime refused: {}", object);
+                BlacklistLog.warn("Auth", "Loader runtime refused: {}", refusal);
                 // ** MonitorExit[var1_2] (shouldn't be in output)
                 return false;
             }
