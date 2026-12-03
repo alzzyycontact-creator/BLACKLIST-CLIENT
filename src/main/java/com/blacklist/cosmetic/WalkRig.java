@@ -110,12 +110,12 @@ public final class WalkRig {
         return TexturedModelData.of((ModelData)modelData, (int)64, (int)64).createModel().getChild("upper");
     }
 
-    public static ModelPart$Cuboid rebuild(List<ModelPart$Cuboid> list) {
+    public static ModelPart.Cuboid rebuild(List<ModelPart.Cuboid> list) {
         Box box = Box.of(list);
         return box == null ? null : box.whole();
     }
 
-    public static List<ModelPart$Cuboid> lower(List<ModelPart$Cuboid> list, boolean bl) {
+    public static List<ModelPart.Cuboid> lower(List<ModelPart.Cuboid> list, boolean bl) {
         Box box = Box.of(list);
         return box == null ? null : box.lower(bl ? 6.0f : 4.0f);
     }
@@ -169,12 +169,12 @@ public final class WalkRig {
             return Box.of(((WalkModelPartAccess)modelPart).blacklistWalkCubes());
         }
 
-        static Box of(List<ModelPart$Cuboid> list) {
-            ModelPart$Vertex[] VertexArray;
+        static Box of(List<ModelPart.Cuboid> list) {
+            ModelPart.Vertex[] VertexArray;
             if (list.size() != 1) {
                 return null;
             }
-            ModelPart$Cuboid cuboid = list.getFirst();
+            ModelPart.Cuboid cuboid = list.getFirst();
             float f = cuboid.maxX - cuboid.minX;
             float f2 = cuboid.maxY - cuboid.minY;
             float f3 = cuboid.maxZ - cuboid.minZ;
@@ -189,8 +189,8 @@ public final class WalkRig {
             float f9 = -3.4028235E38f;
             float f10 = Float.MAX_VALUE;
             float f11 = Float.MAX_VALUE;
-            for (ModelPart$Quad QuadArray : cuboid.sides) {
-                ModelPart$Vertex[] VertexArray2 = QuadArray.vertices();
+            for (ModelPart.Quad QuadArray : cuboid.sides) {
+                ModelPart.Vertex[] VertexArray2 = QuadArray.vertices();
                 int n = VertexArray2.length;
                 for (int i = 0; i < n; ++i) {
                     VertexArray = VertexArray2[i];
@@ -207,7 +207,7 @@ public final class WalkRig {
             float f12 = 0.0f;
             float f13 = 0.0f;
             Boolean bl = null;
-            for (ModelPart$Quad quad : cuboid.sides) {
+            for (ModelPart.Quad quad : cuboid.sides) {
                 VertexArray = quad.vertices();
                 float f14 = Float.MAX_VALUE;
                 float f15 = -3.4028235E38f;
@@ -215,7 +215,7 @@ public final class WalkRig {
                 float f17 = -3.4028235E38f;
                 boolean bl2 = true;
                 boolean bl3 = true;
-                for (ModelPart$Vertex vertex : VertexArray) {
+                for (ModelPart.Vertex vertex : VertexArray) {
                     f14 = Math.min(f14, vertex.u());
                     f15 = Math.max(f15, vertex.u());
                     f16 = Math.min(f16, vertex.v());
@@ -236,26 +236,26 @@ public final class WalkRig {
             return new Box(Math.round(f10 * f12), Math.round(f11 * f13), cuboid.minX, cuboid.minY, cuboid.minZ, f, f2, f3, (f5 - f4 - f) / 2.0f, (f7 - f6 - f2) / 2.0f, (f9 - f8 - f3) / 2.0f, bl, Math.round(f12), Math.round(f13));
         }
 
-        ModelPart$Cuboid whole() {
+        ModelPart.Cuboid whole() {
             return this.cube(this.y, this.h, 0);
         }
 
-        ModelPart$Cuboid upper(float f) {
+        ModelPart.Cuboid upper(float f) {
             return this.cube(this.y, f - this.y, 0);
         }
 
-        List<ModelPart$Cuboid> lower(float f) {
+        List<ModelPart.Cuboid> lower(float f) {
             float f2 = f - 1.0f;
             EnumSet<Direction> enumSet = EnumSet.of(Direction.field_11036);
             return List.of(this.cube(f2 - f, this.y + this.h - f2, Math.round(f2 - this.y), EnumSet.complementOf(enumSet)), this.cube(f2 - f, this.y + this.h - f2, 0, enumSet));
         }
 
-        private ModelPart$Cuboid cube(float f, float f2, int n) {
+        private ModelPart.Cuboid cube(float f, float f2, int n) {
             return this.cube(f, f2, n, EnumSet.allOf(Direction.class));
         }
 
-        private ModelPart$Cuboid cube(float f, float f2, int n, EnumSet<Direction> enumSet) {
-            return new ModelPart$Cuboid(this.u, this.v + n, this.x, f, this.z, this.w, f2, this.d, this.growX, this.growY, this.growZ, this.mirror, this.texW, this.texH, enumSet);
+        private ModelPart.Cuboid cube(float f, float f2, int n, EnumSet<Direction> enumSet) {
+            return new ModelPart.Cuboid(this.u, this.v + n, this.x, f, this.z, this.w, f2, this.d, this.growX, this.growY, this.growZ, this.mirror, this.texW, this.texH, enumSet);
         }
     }
 }

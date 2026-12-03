@@ -75,7 +75,7 @@ public final class AuraRaycast {
         Vec3d vec3d3 = RotationMath.direction(f, f2);
         Vec3d vec3d4 = vec3d2.add(vec3d3.multiply(d + 1.0));
         double d2 = d;
-        if (!bl && (vec3d = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d2, vec3d4, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, (Entity)clientPlayerEntity))).getType() != HitResult$Type.field_1333) {
+        if (!bl && (vec3d = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d2, vec3d4, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity))).getType() != HitResult.Type.field_1333) {
             d2 = vec3d2.distanceTo(vec3d.getPos());
         }
         return box.raycast(vec3d2, vec3d = vec3d2.add(vec3d3.multiply(d2))).isPresent() || box.contains(vec3d2);
@@ -90,7 +90,7 @@ public final class AuraRaycast {
         Vec3d vec3d2 = RotationMath.direction(f, f2);
         Vec3d vec3d3 = vec3d.add(vec3d2.multiply(d));
         double d2 = d * d;
-        if (!bl && (box = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d3, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, (Entity)clientPlayerEntity))).getType() != HitResult$Type.field_1333) {
+        if (!bl && (box = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity))).getType() != HitResult.Type.field_1333) {
             d2 = vec3d.squaredDistanceTo(box.getPos());
         }
         box = clientPlayerEntity.getBoundingBox().stretch(vec3d2.multiply(d)).expand(1.0);

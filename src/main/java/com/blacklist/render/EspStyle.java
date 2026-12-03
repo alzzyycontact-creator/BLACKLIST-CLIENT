@@ -181,7 +181,7 @@ public final class EspStyle {
     }
 
     public void label(Vec3d vec3d, String string, int n) {
-        this.v(GizmoDrawing.text((String)string, (Vec3d)vec3d, (TextGizmo$Style)TextGizmo$Style.left((int)n).scaled(0.7f)));
+        this.v(GizmoDrawing.text((String)string, (Vec3d)vec3d, (TextGizmo.Style)TextGizmo.Style.left((int)n).scaled(0.7f)));
     }
 
     public static double health(LivingEntity livingEntity) {

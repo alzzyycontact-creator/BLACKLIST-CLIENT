@@ -92,7 +92,7 @@ public final class EntityHealth {
         }
 
         boolean tracksHealth(ScoreboardObjective scoreboardObjective) {
-            if (scoreboardObjective.getRenderType() == ScoreboardCriterion$RenderType.field_1471) {
+            if (scoreboardObjective.getRenderType() == ScoreboardCriterion.RenderType.field_1471) {
                 return true;
             }
             Text text = scoreboardObjective.getDisplayName();

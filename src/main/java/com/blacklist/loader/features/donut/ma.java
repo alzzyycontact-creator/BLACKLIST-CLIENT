@@ -956,7 +956,7 @@ public final class ma {
             return false;
         }
         ItemEnchantmentsComponent itemEnchantmentsComponent = clientPlayerEntity.getMainHandStack().get(DataComponentTypes.field_49633);
-        RegistryEntry$Reference reference = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9099);
+        RegistryEntry.Reference reference = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9099);
         return itemEnchantmentsComponent != null && itemEnchantmentsComponent.getLevel(reference) > 0;
     }
 
@@ -1347,7 +1347,7 @@ public final class ma {
             int n5 = n3 << 4;
             int n6 = n4 + 15;
             int n7 = n5 + 15;
-            BlockPos$Mutable mutable = new BlockPos$Mutable();
+            BlockPos.Mutable mutable = new BlockPos.Mutable();
             HashSet<Long> hashSet = new HashSet<Long>(this.l.keySet());
             hashSet.addAll(this.g);
             for (Long comparable : hashSet) {
@@ -1936,7 +1936,7 @@ public final class ma {
 
     public boolean y(ScreenHandler screenHandler, List<m9.p> list) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        if (minecraftClient.player == null || screenHandler != minecraftClient.player.playerScreenHandler || !minecraftClient.player.isInCreativeMode() || !(minecraftClient.player.currentScreenHandler instanceof CreativeInventoryScreen$CreativeScreenHandler)) {
+        if (minecraftClient.player == null || screenHandler != minecraftClient.player.playerScreenHandler || !minecraftClient.player.isInCreativeMode() || !(minecraftClient.player.currentScreenHandler instanceof CreativeInventoryScreen.CreativeScreenHandler)) {
             return false;
         }
         this.withRevealedInventory(() -> {

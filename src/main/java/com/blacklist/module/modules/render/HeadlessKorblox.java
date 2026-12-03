@@ -136,7 +136,7 @@ extends Module {
         }
     }
 
-    public static void renderLeg(MatrixStack matrixStack, VertexConsumerProvider$Immediate immediate, ModelPart modelPart, KorbloxLook korbloxLook, int n, int n2, boolean bl) {
+    public static void renderLeg(MatrixStack matrixStack, VertexConsumerProvider.Immediate immediate, ModelPart modelPart, KorbloxLook korbloxLook, int n, int n2, boolean bl) {
         BoneSpike boneSpike;
         BoneSpike boneSpike2 = boneSpike = Y == null ? null : Y.V();
         if (boneSpike != null) {

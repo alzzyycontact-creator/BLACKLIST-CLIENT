@@ -187,7 +187,7 @@ public final class UiGoo {
         GpuDevice gpuDevice = RenderSystem.getDevice();
         GpuTexture gpuTexture = gpuDevice.createTexture(() -> "Blacklist menu goo field", 5, TextureFormat.RGBA8, n, n2, 1, 1);
         try {
-            object = new NativeImage(NativeImage$Format.RGBA, n, n2, false);
+            object = new NativeImage(NativeImage.Format.RGBA, n, n2, false);
             try {
                 for (int i = 0; i < n2; ++i) {
                     for (int j = 0; j < n; ++j) {

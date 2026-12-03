@@ -50,7 +50,7 @@ public abstract class XRayMixin {
     }
 
     @WrapOperation(method={"renderFlat"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/block/BlockModelRenderer;renderQuadsFlat(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;IIZLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;Ljava/util/List;Lnet/minecraft/client/render/block/BlockModelRenderer$LightmapCache;)V")})
-    private void x(BlockModelRenderer blockModelRenderer, BlockRenderView blockRenderView, BlockState blockState, BlockPos blockPos, int n, int n2, boolean bl, MatrixStack matrixStack, VertexConsumer vertexConsumer, List<BakedQuad> list, BlockModelRenderer$LightmapCache lightmapCache, Operation<Void> operation) {
+    private void x(BlockModelRenderer blockModelRenderer, BlockRenderView blockRenderView, BlockState blockState, BlockPos blockPos, int n, int n2, boolean bl, MatrixStack matrixStack, VertexConsumer vertexConsumer, List<BakedQuad> list, BlockModelRenderer.LightmapCache lightmapCache, Operation<Void> operation) {
         boolean bl2 = XRay.terrainSeeThrough() && XRay.isVisibleBlock(blockState.getBlock());
         operation.call(new Object[]{blockModelRenderer, blockRenderView, blockState, blockPos, bl2 ? 0xF000F0 : n, n2, bl && !bl2, matrixStack, vertexConsumer, list, lightmapCache});
     }

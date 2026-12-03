@@ -345,7 +345,7 @@ implements CrystalPlanner {
         double d2 = livingEntity.getAttributeValue(EntityAttributes.field_51580);
         double d3 = 0.0;
         try {
-            RegistryEntry$Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9107);
+            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9107);
             for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
                 d3 += (double)livingEntity.getEquippedStack(equipmentSlot).getEnchantments().getLevel(reference) * 0.15;
             }
@@ -514,8 +514,8 @@ implements CrystalPlanner {
         for (EquipmentSlot equipmentSlot : new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166}) {
             AttributeModifiersComponent attributeModifiersComponent = livingEntity.getEquippedStack(equipmentSlot).get(DataComponentTypes.field_49636);
             if (attributeModifiersComponent == null) continue;
-            for (AttributeModifiersComponent$Entry entry : attributeModifiersComponent.comp_2393()) {
-                if (!entry.comp_2395().equals(EntityAttributes.field_23718) || entry.comp_2396().comp_2450() != EntityAttributeModifier$Operation.field_6328) continue;
+            for (AttributeModifiersComponent.Entry entry : attributeModifiersComponent.comp_2393()) {
+                if (!entry.comp_2395().equals(EntityAttributes.field_23718) || entry.comp_2396().comp_2450() != EntityAttributeModifier.Operation.field_6328) continue;
                 d3 += entry.comp_2396().value();
             }
         }
@@ -525,7 +525,7 @@ implements CrystalPlanner {
     private double E() {
         int n2;
         try {
-            RegistryEntry$Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9121);
+            RegistryEntry.Reference reference = this.L.world.getRegistryManager().get(RegistryKeys.field_41265).getOrThrow(Enchantments.field_9121);
             n2 = this.L.player.getMainHandStack().getEnchantments().getLevel(reference);
         }
         catch (RuntimeException runtimeException) {
@@ -912,7 +912,7 @@ implements CrystalPlanner {
     private boolean r(BlockPos blockPos, Vec3d vec3d, double d2) {
         List<Entity> list = this.L.world.getOtherEntities(this.L.player, new Box(vec3d, Vec3d.ofCenter(blockPos)).expand(1.0), entity -> entity.canHit() && !entity.isSpectator());
         for (Vec3d vec3d2 : AutoCrystal.aimPoints((BlockPos)blockPos, (Vec3d)vec3d)) {
-            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || this.L.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.L.player)).getType() != HitResult$Type.field_1333 || !list.stream().noneMatch(entity -> InteractionGeometry.occludes((Vec3d)vec3d, (Vec3d)vec3d2, (Box)entity.getBoundingBox()))) continue;
+            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || this.L.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.L.player)).getType() != HitResult.Type.field_1333 || !list.stream().noneMatch(entity -> InteractionGeometry.occludes((Vec3d)vec3d, (Vec3d)vec3d2, (Box)entity.getBoundingBox()))) continue;
             return true;
         }
         return false;

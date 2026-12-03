@@ -16,10 +16,10 @@ import net.minecraft.client.render.ChunkRenderingDataPreparer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(value={ChunkRenderingDataPreparer$ChunkInfo.class})
+@Mixin(value={ChunkRenderingDataPreparer.ChunkInfo.class})
 public interface FreecamGraphNodeInvoker {
     @Invoker(value="<init>")
-    public static ChunkRenderingDataPreparer$ChunkInfo blacklistCreateNode(ChunkBuilder$BuiltChunk builtChunk, Direction direction, int n) {
+    public static ChunkRenderingDataPreparer.ChunkInfo blacklistCreateNode(ChunkBuilder.BuiltChunk builtChunk, Direction direction, int n) {
         throw new AssertionError((Object)"Freecam graph constructor invoker was not applied");
     }
 }

@@ -557,7 +557,7 @@ public final class mb {
         BlockPos blockPos = this.j;
         object = minecraftClient.world.getBlockState(blockPos);
         Vec3d vec3d = Vec3d.ofCenter(blockPos);
-        if (((AbstractBlock$AbstractBlockState)object).isOf(Blocks.field_10228) || ((AbstractBlock$AbstractBlockState)object).isOf(Blocks.field_10200)) {
+        if (((AbstractBlock.AbstractBlockState)object).isOf(Blocks.field_10228) || ((AbstractBlock.AbstractBlockState)object).isOf(Blocks.field_10200)) {
             Direction direction = ((State)object).get(DispenserBlock.FACING);
             vec3d = vec3d.add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
         }

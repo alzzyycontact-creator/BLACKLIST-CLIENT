@@ -67,7 +67,7 @@ implements FallReports {
 
     public boolean holdGlideStart(Packet<?> packet) {
         ClientCommandC2SPacket clientCommandC2SPacket;
-        if (!this.d || this.J != null || !(packet instanceof ClientCommandC2SPacket) || (clientCommandC2SPacket = (ClientCommandC2SPacket)packet).getMode() != ClientCommandC2SPacket$Mode.field_12982 || MinecraftClient.getInstance().player != this.z) {
+        if (!this.d || this.J != null || !(packet instanceof ClientCommandC2SPacket) || (clientCommandC2SPacket = (ClientCommandC2SPacket)packet).getMode() != ClientCommandC2SPacket.Mode.field_12982 || MinecraftClient.getInstance().player != this.z) {
             return false;
         }
         this.J = packet;

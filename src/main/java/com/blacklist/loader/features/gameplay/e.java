@@ -92,7 +92,7 @@ implements BoatSteering {
     }
 
     private static boolean V(AbstractBoatEntity abstractBoatEntity) {
-        return abstractBoatEntity.getEntityWorld().getStatesInBox(abstractBoatEntity.getBoundingBox().expand(0.0625).stretch(0.0, -0.55, 0.0)).allMatch(AbstractBlock$AbstractBlockState::isAir);
+        return abstractBoatEntity.getEntityWorld().getStatesInBox(abstractBoatEntity.getBoundingBox().expand(0.0625).stretch(0.0, -0.55, 0.0)).allMatch(AbstractBlock.AbstractBlockState::isAir);
     }
 
     public void release(BoatSteering.Host host, String string) {

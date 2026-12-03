@@ -42,7 +42,7 @@ implements LightSurvey {
     private int y;
     private int D;
     private boolean e;
-    private final BlockPos$Mutable S = new BlockPos$Mutable();
+    private final BlockPos.Mutable S = new BlockPos.Mutable();
     private static final int J = 32768;
 
     public void reset() {

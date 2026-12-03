@@ -153,7 +153,7 @@ public final class y {
         if (clientWorld == null) {
             return true;
         }
-        for (Direction direction : Direction$Type.field_11062) {
+        for (Direction direction : Direction.Type.field_11062) {
             BlockPos blockPos = new BlockPos(n2 + direction.getOffsetX(), n3, n4 + direction.getOffsetZ());
             if (!com.blacklist.loader.features.automation.y.U(clientWorld, blockPos) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.up()) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.method_10074()) || !com.blacklist.loader.features.automation.y.U(clientWorld, blockPos.method_10087(2))) continue;
             return true;
@@ -392,7 +392,7 @@ public final class y {
         }
         double d7 = -d5 / d6 * 0.31;
         double d8 = d4 / d6 * 0.31;
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (double d9 = 0.0; d9 <= d6; d9 += 0.25) {
             double d10 = vec3d.x + d4 * d9 / d6;
             double d11 = vec3d.z + d5 * d9 / d6;

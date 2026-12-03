@@ -78,7 +78,7 @@ extends Screen {
         if (this.chatInputSuggestor.window != null && this.chatInputSuggestor.window.area.contains((int)d, (int)d2)) {
             return true;
         }
-        DrawnTextConsumer$ClickHandler clickHandler = new DrawnTextConsumer$ClickHandler(this.getTextRenderer(), (int)d, (int)d2).insert(true);
+        DrawnTextConsumer.ClickHandler clickHandler = new DrawnTextConsumer.ClickHandler(this.getTextRenderer(), (int)d, (int)d2).insert(true);
         this.client.inGameHud.getChatHud().render((DrawnTextConsumer)clickHandler, this.height, this.client.inGameHud.getTicks(), true);
         return clickHandler.getStyle() != null;
     }

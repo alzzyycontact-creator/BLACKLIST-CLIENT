@@ -70,7 +70,7 @@ implements OreMarkers {
         }
         int n3 = n2 * 2 + 1;
         int n4 = n3 * n3 * n3;
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         int n5 = 0;
         while (n5 < 8192 && this.P < n4) {
             int n6;

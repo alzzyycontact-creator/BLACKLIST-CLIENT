@@ -39,8 +39,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value={CapeFeatureRenderer.class})
 public class SelfCapeMixin {
     @WrapOperation(method={"method_4177(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;ILnet/minecraft/client/render/entity/state/PlayerEntityRenderState;FF)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/entity/feature/CapeFeatureRenderer;hasCustomModelForLayer(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/entity/equipment/EquipmentModel$LayerType;)Z")})
-    private boolean i(CapeFeatureRenderer capeFeatureRenderer, ItemStack itemStack, EquipmentModel$LayerType layerType, Operation<Boolean> operation, @Local(argsOnly=true) PlayerEntityRenderState playerEntityRenderState) {
-        return (Boolean)operation.call(new Object[]{capeFeatureRenderer, itemStack, layerType}) != false && (layerType != EquipmentModel$LayerType.field_54127 || !Wings.replacesElytra((BipedEntityRenderState)playerEntityRenderState));
+    private boolean i(CapeFeatureRenderer capeFeatureRenderer, ItemStack itemStack, EquipmentModel.LayerType layerType, Operation<Boolean> operation, @Local(argsOnly=true) PlayerEntityRenderState playerEntityRenderState) {
+        return (Boolean)operation.call(new Object[]{capeFeatureRenderer, itemStack, layerType}) != false && (layerType != EquipmentModel.LayerType.field_54127 || !Wings.replacesElytra((BipedEntityRenderState)playerEntityRenderState));
     }
 
     @Inject(method={"method_4177(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;ILnet/minecraft/client/render/entity/state/PlayerEntityRenderState;FF)V"}, at={@At(value="HEAD")}, cancellable=true)

@@ -77,9 +77,9 @@ implements MaceFallSpoof {
 
     private static void I(ClientPlayNetworkHandler clientPlayNetworkHandler, ClientPlayerEntity clientPlayerEntity, h h2, float[] fArray) {
         if (fArray == null) {
-            clientPlayNetworkHandler.sendPacket(new PlayerMoveC2SPacket$PositionAndOnGround(clientPlayerEntity.getX(), h2.p(), clientPlayerEntity.getZ(), h2.e(), false));
+            clientPlayNetworkHandler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(clientPlayerEntity.getX(), h2.p(), clientPlayerEntity.getZ(), h2.e(), false));
         } else {
-            clientPlayNetworkHandler.sendPacket(new PlayerMoveC2SPacket$Full(clientPlayerEntity.getX(), h2.p(), clientPlayerEntity.getZ(), fArray[0], fArray[1], h2.e(), false));
+            clientPlayNetworkHandler.sendPacket(new PlayerMoveC2SPacket.Full(clientPlayerEntity.getX(), h2.p(), clientPlayerEntity.getZ(), fArray[0], fArray[1], h2.e(), false));
         }
     }
 

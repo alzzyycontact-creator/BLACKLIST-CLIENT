@@ -398,7 +398,7 @@ implements AnchorPlanner {
         double d2 = this.H(host);
         for (Vec3d vec3d2 : AutoCrystal.aimPoints((BlockPos)blockPos, (Vec3d)vec3d)) {
             BlockHitResult blockHitResult;
-            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || box.raycast(vec3d, vec3d2).isPresent() || (blockHitResult = this.a.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.a.player))).getType() != HitResult$Type.field_1333 && !blockHitResult.getBlockPos().equals(blockPos)) continue;
+            if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2 || box.raycast(vec3d, vec3d2).isPresent() || (blockHitResult = this.a.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.a.player))).getType() != HitResult.Type.field_1333 && !blockHitResult.getBlockPos().equals(blockPos)) continue;
             return true;
         }
         return false;

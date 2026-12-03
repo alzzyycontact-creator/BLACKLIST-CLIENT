@@ -229,8 +229,8 @@ extends Module {
         return K;
     }
 
-    public static boolean skyDimension(DimensionType$Skybox skybox) {
-        return skybox == DimensionType$Skybox.field_64386 || skybox == DimensionType$Skybox.field_64387;
+    public static boolean skyDimension(DimensionType.Skybox skybox) {
+        return skybox == DimensionType.Skybox.field_64386 || skybox == DimensionType.Skybox.field_64387;
     }
 
     public static boolean active() {

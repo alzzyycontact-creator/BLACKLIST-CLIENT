@@ -203,7 +203,7 @@ extends Module {
 
     private PositionedSoundInstance H(String string) {
         float f = (float)Math.clamp((Double)this.D.getValue() + ThreadLocalRandom.current().nextDouble(-1.0, 1.0) * (Double)this.u.getValue(), 0.5, 2.0);
-        return new PositionedSoundInstance(HitSounds.soundId(string), SoundCategory.field_15248, ((Double)this.P.getValue()).floatValue(), f, SoundInstance.createRandom(), false, 0, SoundInstance$AttenuationType.field_5478, 0.0, 0.0, 0.0, true);
+        return new PositionedSoundInstance(HitSounds.soundId(string), SoundCategory.field_15248, ((Double)this.P.getValue()).floatValue(), f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.field_5478, 0.0, 0.0, 0.0, true);
     }
 
     public void onAttack(Entity entity2) {
@@ -268,7 +268,7 @@ extends Module {
         String string = (Boolean)this.K.getValue() != false ? REFERENCE_SOUNDS[ThreadLocalRandom.current().nextInt(REFERENCE_SOUNDS.length)] : (String)this.c.getValue();
         this.A = this.H(string);
         this.S = bl;
-        SoundSystem$PlayResult playResult = minecraftClient.getSoundManager().play((SoundInstance)this.A);
+        SoundSystem.PlayResult playResult = minecraftClient.getSoundManager().play((SoundInstance)this.A);
         PositionedSoundInstance positionedSoundInstance = this.z = this.o.is("None") ? null : this.H((String)this.o.getValue());
         if (this.z != null) {
             minecraftClient.getSoundManager().play((SoundInstance)this.z);

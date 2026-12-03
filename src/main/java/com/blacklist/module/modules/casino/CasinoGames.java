@@ -392,7 +392,7 @@ public final class CasinoGames {
             ArrowRig arrowRig = this.W();
             if (arrowRig == null) {
                 ArrowGameModule.say("Turn the game on to set it up");
-            } else if (minecraftClient.world != null && (hitResult = minecraftClient.crosshairTarget) instanceof BlockHitResult && (blockHitResult = (BlockHitResult)hitResult).getType() == HitResult$Type.field_1332 && minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).getBlock() instanceof NoteBlock) {
+            } else if (minecraftClient.world != null && (hitResult = minecraftClient.crosshairTarget) instanceof BlockHitResult && (blockHitResult = (BlockHitResult)hitResult).getType() == HitResult.Type.field_1332 && minecraftClient.world.getBlockState(blockHitResult.getBlockPos()).getBlock() instanceof NoteBlock) {
                 arrowRig.bindNoteBlock(blockHitResult.getBlockPos());
                 ArrowGameModule.say("Arrow Game: note block bound");
             } else {

@@ -334,7 +334,7 @@ public final class UiFont {
                 F = true;
                 return null;
             }
-            try (NativeImage nativeImage = new NativeImage(NativeImage$Format.RGBA, n6 + 2, n7 + 2, true);){
+            try (NativeImage nativeImage = new NativeImage(NativeImage.Format.RGBA, n6 + 2, n7 + 2, true);){
                 for (int i = 0; i < n7; ++i) {
                     for (int j = 0; j < n6; ++j) {
                         nativeImage.setColorArgb(j + 1, i + 1, nArray2[i * n6 + j] << 24 | 0xFFFFFF);

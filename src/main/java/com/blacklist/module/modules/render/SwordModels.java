@@ -133,7 +133,7 @@ extends Module {
             return null;
         }
         Optional optional = Registries.ITEM.getEntry(identifier);
-        return optional.isPresent() && ((RegistryEntry$Reference)optional.get()).isIn(ItemTags.field_42611) ? identifier : null;
+        return optional.isPresent() && ((RegistryEntry.Reference)optional.get()).isIn(ItemTags.field_42611) ? identifier : null;
     }
 
     public static boolean borrowsSwordModel(ItemStack itemStack) {

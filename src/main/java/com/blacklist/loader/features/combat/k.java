@@ -60,7 +60,7 @@ implements WebPlan {
             } else if (bl2) {
                 linkedHashSet.add(blockPos.up());
             }
-            for (Direction direction : Direction$Type.field_11062) {
+            for (Direction direction : Direction.Type.field_11062) {
                 BlockPos blockPos2 = blockPos.method_10093(direction);
                 if (list.contains(blockPos2)) continue;
                 if (bl3) {

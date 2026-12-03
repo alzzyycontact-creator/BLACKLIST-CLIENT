@@ -142,7 +142,7 @@ extends Module {
         }
         double[] dArray = new double[]{0.0};
         itemStack.applyAttributeModifiers(equipmentSlot, (registryEntry, value) -> {
-            if (registryEntry.matches(EntityAttributes.field_23724) && value.comp_2450() == EntityAttributeModifier$Operation.field_6328) {
+            if (registryEntry.matches(EntityAttributes.field_23724) && value.comp_2450() == EntityAttributeModifier.Operation.field_6328) {
                 dArray[0] = dArray[0] + value.value();
             }
         });

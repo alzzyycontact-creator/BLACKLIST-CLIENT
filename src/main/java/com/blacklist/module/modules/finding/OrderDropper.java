@@ -496,7 +496,7 @@ extends Module {
             return;
         }
         if (System.nanoTime() - this.x > 2000000000L) {
-            this.q();
+            this.q2();
         }
     }
 
@@ -524,7 +524,7 @@ extends Module {
         if (OrderDropper.mc.interactionManager != null) {
             OrderDropper.mc.interactionManager.cancelBlockBreaking();
         }
-        this.q();
+        this.q2();
         BlacklistLog.debug("OrderDropper", "Selection started with {} shulkers", this.Pk.size());
     }
 
@@ -539,7 +539,7 @@ extends Module {
         BlacklistLog.info("OrderDropper", "Selection finished with {} shulkers", this.Pk.size());
     }
 
-    private void q() {
+    private void q2() {
         int n = (Integer)this.T.getValue();
         this.K(this.Pk.size() + " selected. Right-click adds, left-click removes, hold to sweep, sneak-click for an area. " + (String)(InputBinding.bound(n) ? InputBinding.name(n) + " or Esc" : "Esc") + " to finish.");
     }
@@ -549,7 +549,7 @@ extends Module {
         return orderDropper != null && orderDropper.K;
     }
 
-    private void v() {
+    private void v2() {
         boolean bl;
         boolean bl2;
         if (!this.isInGame()) {
@@ -598,7 +598,7 @@ extends Module {
         HitResult hitResult = OrderDropper.mc.player.raycast(24.0, mc.getRenderTickCounter().getTickProgress(false), false);
         if (!(hitResult instanceof BlockHitResult)) return null;
         BlockHitResult blockHitResult = (BlockHitResult)hitResult;
-        if (hitResult.getType() != HitResult$Type.field_1332) return null;
+        if (hitResult.getType() != HitResult.Type.field_1332) return null;
         if (!this.D(blockHitResult.getBlockPos())) return null;
         BlockPos blockPos = blockHitResult.getBlockPos().toImmutable();
         return blockPos;
@@ -747,7 +747,7 @@ extends Module {
             return;
         }
         try {
-            this.v();
+            this.v2();
             if (minecraftClient.world != this.n) {
                 return;
             }
@@ -771,7 +771,7 @@ extends Module {
             String string = this.y(blockPos, bl);
             Vec3d vec3d2 = Vec3d.ofCenter((Vec3i)blockPos);
             if (string == null || !(vec3d.squaredDistanceTo(vec3d2) < 100.0)) continue;
-            GizmoDrawing.text((String)string, (Vec3d)vec3d2, (TextGizmo$Style)TextGizmo$Style.left((int)-854792).scaled(0.4f)).ignoreOcclusion();
+            GizmoDrawing.text((String)string, (Vec3d)vec3d2, (TextGizmo.Style)TextGizmo.Style.left((int)-854792).scaled(0.4f)).ignoreOcclusion();
         }
     }
 
@@ -816,7 +816,7 @@ extends Module {
         try {
             this.H(this.isRuntimeActive());
             VertexConsumer vertexConsumer = ModelVisualRenderer.surface(renderBatch, this.q());
-            MatrixStack$Entry entry2 = matrixStack.peek();
+            MatrixStack.Entry entry2 = matrixStack.peek();
             double d = VisualClock.time();
             double d2 = d * 0.08 % 1.0;
             double d3 = 0.5 + 0.5 * Math.sin(d * 6.0);
@@ -882,8 +882,8 @@ extends Module {
                     dArray[i * 5] = d7;
                     dArray[i * 5 + 1] = d8;
                     dArray[i * 5 + 2] = d9;
-                    dArray[i * 5 + 3] = (double)Math.floorMod(direction2.getAxis() == Direction$Axis.field_11048 ? blockPos.getX() : (direction2.getAxis() == Direction$Axis.field_11052 ? blockPos.getY() : blockPos.getZ()), 256) + d5;
-                    dArray[i * 5 + 4] = (double)Math.floorMod(direction3.getAxis() == Direction$Axis.field_11048 ? blockPos.getX() : (direction3.getAxis() == Direction$Axis.field_11052 ? blockPos.getY() : blockPos.getZ()), 256) + d6;
+                    dArray[i * 5 + 3] = (double)Math.floorMod(direction2.getAxis() == Direction.Axis.field_11048 ? blockPos.getX() : (direction2.getAxis() == Direction.Axis.field_11052 ? blockPos.getY() : blockPos.getZ()), 256) + d5;
+                    dArray[i * 5 + 4] = (double)Math.floorMod(direction3.getAxis() == Direction.Axis.field_11048 ? blockPos.getX() : (direction3.getAxis() == Direction.Axis.field_11052 ? blockPos.getY() : blockPos.getZ()), 256) + d6;
                 }
                 dArray[20] = direction.getOffsetX();
                 dArray[21] = direction.getOffsetY();

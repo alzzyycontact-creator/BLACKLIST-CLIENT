@@ -174,11 +174,11 @@ extends Module {
         this.G();
         Window window2 = WorldMenu.getMc().getWindow();
         clickGui.init(window2.getScaledWidth(), window2.getScaledHeight());
-        this.A(clickGui);
+        this.A2(clickGui);
         return true;
     }
 
-    private void A(ClickGui clickGui) {
+    private void A2(ClickGui clickGui) {
         Camera camera = WorldMenu.getMc().gameRenderer.getCamera();
         Vec3d vec3d = camera.getCameraPos();
         WorldPanel.Pose pose = WorldPanel.ahead(vec3d.x, vec3d.y, vec3d.z, camera.getYaw(), camera.getPitch(), 1.0);
@@ -375,7 +375,7 @@ extends Module {
 
     private boolean F(ClickGui clickGui, double[] dArray, Vec3d vec3d) {
         HitResult hitResult = WorldMenu.getMc().crosshairTarget;
-        if (hitResult == null || hitResult.getType() == HitResult$Type.field_1333) {
+        if (hitResult == null || hitResult.getType() == HitResult.Type.field_1333) {
             return false;
         }
         double d = this.A(clickGui);
@@ -408,8 +408,8 @@ extends Module {
         for (double[] dArray2 : dArrayArray) {
             double[] dArray3 = this.D.point((dArray2[0] - d2) * d, (d3 - dArray2[1]) * d);
             Vec3d vec3d2 = new Vec3d(dArray3[0], dArray3[1], dArray3[2]);
-            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_23142, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-            if (blockHitResult.getType() != HitResult$Type.field_1333 && !(blockHitResult.getPos().distanceTo(vec3d) >= vec3d2.distanceTo(vec3d) - 0.05)) continue;
+            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_23142, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+            if (blockHitResult.getType() != HitResult.Type.field_1333 && !(blockHitResult.getPos().distanceTo(vec3d) >= vec3d2.distanceTo(vec3d) - 0.05)) continue;
             ++n;
         }
         return (double)n / (double)dArrayArray.length;

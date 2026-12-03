@@ -238,8 +238,8 @@ implements CartShot {
         Vec3d vec3d4 = this.L.player.getEyePos();
         double d2 = this.d(host);
         Vec3d vec3d5 = vec3d4.add(vec3d.normalize().multiply(d2));
-        BlockHitResult blockHitResult = this.L.world.raycast(new RaycastContext(vec3d4, vec3d5, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.L.player));
-        if (blockHitResult.getType() != HitResult$Type.field_1332) {
+        BlockHitResult blockHitResult = this.L.world.raycast(new RaycastContext(vec3d4, vec3d5, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.L.player));
+        if (blockHitResult.getType() != HitResult.Type.field_1332) {
             return (e)this.e("Aim at the top of a block within reach");
         }
         BlockHitResult blockHitResult2 = null;
@@ -274,8 +274,8 @@ implements CartShot {
             return (e)this.e("A minecart already occupies that rail");
         }
         Vec3d vec3d6 = vec3d4.subtract(0.0, 0.1, 0.0);
-        BlockHitResult blockHitResult3 = this.L.world.raycast(new RaycastContext(vec3d6, vec3d3 = vec3d6.add(vec3d2.normalize().multiply(vec3d6.distanceTo((Vec3d)object) + 2.0)), RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, this.L.player));
-        if (blockHitResult3.getType() != HitResult$Type.field_1333) {
+        BlockHitResult blockHitResult3 = this.L.world.raycast(new RaycastContext(vec3d6, vec3d3 = vec3d6.add(vec3d2.normalize().multiply(vec3d6.distanceTo((Vec3d)object) + 2.0)), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, this.L.player));
+        if (blockHitResult3.getType() != HitResult.Type.field_1333) {
             vec3d3 = blockHitResult3.getPos();
         }
         ArrayList<Box> arrayList = new ArrayList<Box>();

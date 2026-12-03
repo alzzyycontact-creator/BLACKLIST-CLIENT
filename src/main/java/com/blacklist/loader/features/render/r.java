@@ -58,7 +58,7 @@ public final class r {
 
     public static int N(BlockPos blockPos, Direction direction, Function<BlockPos, BlockState> function, Block ... BlockArray) {
         int n2;
-        BlockPos$Mutable mutable = blockPos.mutableCopy();
+        BlockPos.Mutable mutable = blockPos.mutableCopy();
         for (n2 = 1; n2 < 40; ++n2) {
             mutable.move(direction);
             BlockState blockState = function.apply(mutable);

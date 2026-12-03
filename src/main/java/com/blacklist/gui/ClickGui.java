@@ -461,7 +461,7 @@ implements WorkspaceHost {
             if (menuPreferences.moduleFavoritesOpen != (moduleCategory == ModuleCategory.FAVORITES)) {
                 menuPreferences.moduleFavoritesOpen = moduleCategory == ModuleCategory.FAVORITES;
                 this.U = true;
-                this.d();
+                this.d2();
             }
             this.R = moduleCategory;
             this.c = 0;
@@ -608,7 +608,7 @@ implements WorkspaceHost {
             FavoriteControl favoriteControl = new FavoriteControl(() -> menuPreferences.moduleFavorite(object.getName()), () -> {
                 menuPreferences.moduleFavorite(object.getName(), !menuPreferences.moduleFavorite(object.getName()));
                 this.U = true;
-                this.d();
+                this.d2();
                 this.g = true;
                 this.I = System.nanoTime() + 160000000L;
             });
@@ -635,7 +635,7 @@ implements WorkspaceHost {
         }
     }
 
-    private boolean d() {
+    private boolean d2() {
         MenuServices.savePreferencesLater();
         this.U = false;
         return true;
@@ -684,7 +684,7 @@ implements WorkspaceHost {
         return this.O == null && this.i != null && !this.D && !this.h.columns();
     }
 
-    private int p() {
+    private int p2() {
         return this.h.moduleListRight(this.K);
     }
 
@@ -864,7 +864,7 @@ implements WorkspaceHost {
                 this.O.render(drawContext, n, n2, f);
             } else {
                 this.Y.render(drawContext, n, n2);
-                drawContext.enableScissor(this.h.moduleClipLeft(), this.h.bodyTop() - 4, this.p(), this.h.bottom());
+                drawContext.enableScissor(this.h.moduleClipLeft(), this.h.bodyTop() - 4, this.p2(), this.h.bottom());
                 try {
                     object4 = UiOpacity.push(0.35 + 0.65 * this.L);
                     try {
@@ -878,13 +878,13 @@ implements WorkspaceHost {
                             button.moduleActive = module.isEnabled();
                             String string = button.subtitle = this.F.isBlank() ? "" : ModuleCategory.of((Module)module).label;
                             if (button.y + button.height <= this.h.bodyTop() - 4 || button.y >= this.h.bottom()) continue;
-                            int n4 = n2 >= this.h.bodyTop() && n2 < this.h.bottom() && n >= this.h.contentX() && n < this.p() ? n : -1;
+                            int n4 = n2 >= this.h.bodyTop() && n2 < this.h.bottom() && n >= this.h.contentX() && n < this.p2() ? n : -1;
                             button.render(drawContext, n4, n2);
                             this.y.get(button).render(drawContext, n4, n2);
                         }
                         if (this.G.isEmpty() && !this.V()) {
                             String n5 = this.R == ModuleCategory.FAVORITES && this.F.isBlank() ? "Star a module to add it here." : "No matches";
-                            FontManager.uiDraw(drawContext, FontManager.uiEllipsis(n5, this.p() - this.h.contentX() - 16), this.h.moduleListLeft(this.L) + 8, this.h.bodyTop() + 12, Theme.MUTED);
+                            FontManager.uiDraw(drawContext, FontManager.uiEllipsis(n5, this.p2() - this.h.contentX() - 16), this.h.moduleListLeft(this.L) + 8, this.h.bodyTop() + 12, Theme.MUTED);
                         }
                     }
                     finally {
@@ -1205,7 +1205,7 @@ implements WorkspaceHost {
             return false;
         }
         if (this.G.contains(component) || this.y.containsValue(component)) {
-            return !this.V() && d2 >= (double)this.h.bodyTop() && d2 < (double)this.h.bottom() && d >= (double)this.h.contentX() && d < (double)this.p();
+            return !this.V() && d2 >= (double)this.h.bodyTop() && d2 < (double)this.h.bottom() && d >= (double)this.h.contentX() && d < (double)this.p2();
         }
         return true;
     }
@@ -1291,7 +1291,7 @@ implements WorkspaceHost {
         if (workspaceView != null && !this.D && (!this.h.detachedInspector() || this.t() > 0.2) && workspaceView.mouseScrolled(d, d2, d3, d4)) {
             return true;
         }
-        if (this.e.equals("Modules") && !this.V() && d >= (double)this.h.contentX() && d < (double)this.p() && d2 >= (double)this.h.bodyTop() && d2 < (double)this.h.bottom()) {
+        if (this.e.equals("Modules") && !this.V() && d >= (double)this.h.contentX() && d < (double)this.p2() && d2 >= (double)this.h.bodyTop() && d2 < (double)this.h.bottom()) {
             this.c -= (int)(d4 * 27.0);
             this.m();
             return true;
@@ -1452,7 +1452,7 @@ implements WorkspaceHost {
         this.X.suspend();
         this.rememberView();
         if (this.U) {
-            this.d();
+            this.d2();
         }
         MenuServices.saveCurrentProfileLater();
         BlacklistLog.debug("GUI", "ClickGUI closed; atomic preference save queued without blocking input", new Object[0]);

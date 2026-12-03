@@ -301,7 +301,7 @@ extends Screen {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public void render(DrawContext drawContext, int n, int n2, float f) {
-        this.Y();
+        this.Y2();
         this.u();
         this.n.setEditableColor(ColorUtil.fade(Theme.TEXT, this.x * this.A));
         this.n.setUneditableColor(ColorUtil.fade(Theme.MUTED, this.x * this.A));
@@ -573,7 +573,7 @@ extends Screen {
         }));
     }
 
-    private void Y() {
+    private void Y2() {
         boolean bl;
         boolean bl2 = bl = this.h || AuthManager.isChecking();
         if (bl && this.q == Long.MIN_VALUE && this.p == Long.MIN_VALUE) {
@@ -645,7 +645,7 @@ extends Screen {
 
     public void tick() {
         boolean bl;
-        this.Y();
+        this.Y2();
         boolean bl2 = bl = this.client.currentScreen == this;
         if (this.p != Long.MIN_VALUE) {
             if (!AuthManager.isAuthenticated()) {

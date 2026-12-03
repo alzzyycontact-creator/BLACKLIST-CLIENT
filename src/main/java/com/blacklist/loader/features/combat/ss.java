@@ -615,8 +615,8 @@ implements AuraControl {
             Vec3d vec3d4 = vec3d.add(vec3d3.multiply(d3));
             BlockPos blockPos = new BlockPos((int)Math.floor(vec3d4.x), (int)Math.floor(vec3d4.y), (int)Math.floor(vec3d4.z));
             if (minecraftClient.world.isAir(blockPos)) continue;
-            minecraftClient.player.networkHandler.sendPacket(new PlayerActionC2SPacket(PlayerActionC2SPacket$Action.field_12968, blockPos, Direction.field_11036));
-            minecraftClient.player.networkHandler.sendPacket(new PlayerActionC2SPacket(PlayerActionC2SPacket$Action.field_12971, blockPos, Direction.field_11036));
+            minecraftClient.player.networkHandler.sendPacket(new PlayerActionC2SPacket(PlayerActionC2SPacket.Action.field_12968, blockPos, Direction.field_11036));
+            minecraftClient.player.networkHandler.sendPacket(new PlayerActionC2SPacket(PlayerActionC2SPacket.Action.field_12971, blockPos, Direction.field_11036));
         }
     }
 

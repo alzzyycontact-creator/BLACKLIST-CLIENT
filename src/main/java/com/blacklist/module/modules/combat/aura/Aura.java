@@ -435,7 +435,7 @@ extends Module {
         if (((Boolean)this.D.getValue()).booleanValue() && this.y()) {
             return "mining";
         }
-        if (((Boolean)this.A.getValue()).booleanValue() && this.I()) {
+        if (((Boolean)this.A.getValue()).booleanValue() && this.I2()) {
             return "placing";
         }
         if (((Boolean)this.i.getValue()).booleanValue() && Aura.mc.currentScreen != null) {
@@ -454,10 +454,10 @@ extends Module {
         if (Aura.mc.interactionManager != null && Aura.mc.interactionManager.isBreakingBlock()) {
             return true;
         }
-        return Aura.mc.options != null && Aura.mc.options.attackKey.isPressed() && Aura.mc.crosshairTarget != null && Aura.mc.crosshairTarget.getType() == HitResult$Type.field_1332;
+        return Aura.mc.options != null && Aura.mc.options.attackKey.isPressed() && Aura.mc.crosshairTarget != null && Aura.mc.crosshairTarget.getType() == HitResult.Type.field_1332;
     }
 
-    private boolean I() {
+    private boolean I2() {
         if (Aura.mc.options == null || !Aura.mc.options.useKey.isPressed()) {
             return false;
         }

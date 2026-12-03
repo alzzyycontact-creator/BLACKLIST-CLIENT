@@ -881,8 +881,8 @@ implements AreaDig {
         float f2 = bl ? CameraState.yaw() : this.gw.player.getYaw();
         float f3 = bl ? CameraState.pitch() : this.gw.player.getPitch();
         Vec3d vec3d2 = vec3d.add(Vec3d.fromPolar(f3, f2).multiply(128.0));
-        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.gw.player));
-        return blockHitResult.getType() == HitResult$Type.field_1332 ? blockHitResult.getBlockPos().toImmutable() : null;
+        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.gw.player));
+        return blockHitResult.getType() == HitResult.Type.field_1332 ? blockHitResult.getBlockPos().toImmutable() : null;
     }
 
     public void clientTick() {
@@ -1679,7 +1679,7 @@ implements AreaDig {
 
     public static Vec3d T(Vec3d vec3d, BlockPos blockPos, Direction direction, float f2, float f3) {
         boolean bl;
-        boolean bl2 = bl = direction.getAxis() == Direction$Axis.field_11048;
+        boolean bl2 = bl = direction.getAxis() == Direction.Axis.field_11048;
         double d2 = bl ? (double)(blockPos.getX() + (direction == Direction.field_11034 ? 1 : 0)) : (double)(blockPos.getZ() + (direction == Direction.field_11035 ? 1 : 0));
         double d3 = Math.abs(d2 - (bl ? vec3d.x : vec3d.z));
         int n2 = bl ? blockPos.getZ() : blockPos.getX();
@@ -1929,10 +1929,10 @@ implements AreaDig {
 
     public static List<BlockPos> s(BlockPos blockPos, Direction direction) {
         ArrayList<BlockPos> arrayList = new ArrayList<BlockPos>(9);
-        Direction$Axis axis = direction.getAxis();
+        Direction.Axis axis = direction.getAxis();
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
-                arrayList.add(axis == Direction$Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (axis == Direction$Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0)));
+                arrayList.add(axis == Direction.Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (axis == Direction.Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0)));
             }
         }
         return arrayList;
@@ -2911,8 +2911,8 @@ implements AreaDig {
         if (vec3d.squaredDistanceTo(vec3d2) > d2 * d2) {
             return null;
         }
-        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.gw.player));
-        return blockHitResult.getType() == HitResult$Type.field_1332 && !blockHitResult.getBlockPos().equals(blockPos) ? blockHitResult.getBlockPos() : null;
+        BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.gw.player));
+        return blockHitResult.getType() == HitResult.Type.field_1332 && !blockHitResult.getBlockPos().equals(blockPos) ? blockHitResult.getBlockPos() : null;
     }
 
     private boolean V(BlockPos blockPos, z.u u2) {
@@ -3184,12 +3184,12 @@ implements AreaDig {
         Direction direction = blockHitResult != null ? blockHitResult.getSide() : Direction.field_11036;
         this.R5 = blockPos;
         this.a_.clear();
-        Direction$Axis axis = direction.getAxis();
+        Direction.Axis axis = direction.getAxis();
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
                 BlockPos blockPos3;
                 if (i2 == 0 && i3 == 0) continue;
-                BlockPos blockPos4 = axis == Direction$Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (blockPos3 = axis == Direction$Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0));
+                BlockPos blockPos4 = axis == Direction.Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (blockPos3 = axis == Direction.Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0));
                 if (!NativeMining.breakable((BlockPos)blockPos3)) continue;
                 this.a_.put(blockPos3.toImmutable(), this.gw.world.getBlockState(blockPos3));
             }
@@ -3248,11 +3248,11 @@ implements AreaDig {
     }
 
     private boolean o(BlockPos blockPos, Direction direction) {
-        Direction$Axis axis = direction.getAxis();
+        Direction.Axis axis = direction.getAxis();
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
                 BlockPos blockPos3;
-                BlockPos blockPos4 = axis == Direction$Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (blockPos3 = axis == Direction$Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0));
+                BlockPos blockPos4 = axis == Direction.Axis.field_11048 ? blockPos.method_10069(0, i2, i3) : (blockPos3 = axis == Direction.Axis.field_11052 ? blockPos.method_10069(i2, 0, i3) : blockPos.method_10069(i2, i3, 0));
                 if (this.E(blockPos3) || !NativeMining.breakable((BlockPos)blockPos3)) continue;
                 return false;
             }
@@ -3620,8 +3620,8 @@ implements AreaDig {
             if (vec3d2.squaredDistanceTo(vec3d) > d3 * d3) {
                 return false;
             }
-            BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d2, vec3d, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.gw.player));
-            return blockHitResult.getType() == HitResult$Type.field_1332 && blockHitResult.getBlockPos().equals(blockPos) && blockHitResult.getSide() == direction;
+            BlockHitResult blockHitResult = this.gw.world.raycast(new RaycastContext(vec3d2, vec3d, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.gw.player));
+            return blockHitResult.getType() == HitResult.Type.field_1332 && blockHitResult.getBlockPos().equals(blockPos) && blockHitResult.getSide() == direction;
         };
     }
 
@@ -4088,7 +4088,7 @@ implements AreaDig {
         if (l5.l() > 200000L) {
             return -2;
         }
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (int i2 = l5.Y(); i2 >= l5.N(); --i2) {
             for (int i3 = l5.v(); i3 <= l5.Q(); ++i3) {
                 for (int i4 = l5.T(); i4 <= l5.H(); ++i4) {
@@ -4106,7 +4106,7 @@ implements AreaDig {
             return 0;
         }
         int n3 = 0;
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (int i2 = n2 + 1; i2 <= l5.Y(); ++i2) {
             for (int i3 = l5.v(); i3 <= l5.Q(); ++i3) {
                 for (int i4 = l5.T(); i4 <= l5.H(); ++i4) {
@@ -4123,7 +4123,7 @@ implements AreaDig {
         if (!l5.Y(blockPos.getX(), blockPos.getZ())) {
             return false;
         }
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (int i2 = blockPos.getY() + 1; i2 <= l5.Y(); ++i2) {
             if (this.gw.world.getBlockState(mutable.set(blockPos.getX(), i2, blockPos.getZ())).getCollisionShape(this.gw.world, mutable).isEmpty()) continue;
             return false;
@@ -4266,8 +4266,8 @@ implements AreaDig {
                 return false;
             }
             object = this.gw.world.getBlockState(blockPos3);
-            if (((AbstractBlock$AbstractBlockState)object).getCollisionShape(this.gw.world, blockPos3).isEmpty()) continue;
-            return n2 + 1 >= u2.a() && com.blacklist.loader.features.automation.z.M(n3, n2, 3) && !((AbstractBlock$AbstractBlockState)object).isOf(Blocks.field_10092);
+            if (((AbstractBlock.AbstractBlockState)object).getCollisionShape(this.gw.world, blockPos3).isEmpty()) continue;
+            return n2 + 1 >= u2.a() && com.blacklist.loader.features.automation.z.M(n3, n2, 3) && !((AbstractBlock.AbstractBlockState)object).isOf(Blocks.field_10092);
         }
         return false;
     }
@@ -4595,7 +4595,7 @@ implements AreaDig {
             return -1;
         }
         int n2 = 0;
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         int n3 = this.H == null ? l5.Y() : this.H.V(this.gn).N();
         for (int i2 = l5.N(); i2 <= n3; ++i2) {
             for (int i3 = l5.v(); i3 <= l5.Q(); ++i3) {

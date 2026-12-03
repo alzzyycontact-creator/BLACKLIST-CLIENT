@@ -209,8 +209,8 @@ public final class PlacementControl {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         double d2 = Math.min(d, minecraftClient.player.getBlockInteractionRange());
         Vec3d vec3d3 = vec3d.add(vec3d2.normalize().multiply(d2));
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-        if (blockHitResult.getType() != HitResult$Type.field_1332 || !blockHitResult.getBlockPos().equals((Object)blockPos)) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+        if (blockHitResult.getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals((Object)blockPos)) {
             return null;
         }
         if (bl) {
@@ -250,9 +250,9 @@ public final class PlacementControl {
             for (double d2 : new double[]{0.0, -0.42, 0.42}) {
                 arrayList.add(switch (direction.getAxis()) {
                     default -> throw new MatchException(null, null);
-                    case Direction$Axis.field_11048 -> vec3d.add(0.0, d, d2);
-                    case Direction$Axis.field_11052 -> vec3d.add(d, 0.0, d2);
-                    case Direction$Axis.field_11051 -> vec3d.add(d, d2, 0.0);
+                    case Direction.Axis.field_11048 -> vec3d.add(0.0, d, d2);
+                    case Direction.Axis.field_11052 -> vec3d.add(d, 0.0, d2);
+                    case Direction.Axis.field_11051 -> vec3d.add(d, d2, 0.0);
                 });
             }
         }

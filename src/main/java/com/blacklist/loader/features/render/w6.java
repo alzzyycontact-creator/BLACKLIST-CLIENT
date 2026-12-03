@@ -529,7 +529,7 @@ implements HugCompanion {
     }
 
     public static SkinTextures m(String string2) {
-        return P.computeIfAbsent(string2, string -> new SkinTextures(new AssetInfo$TextureAssetInfo(Identifier.ofVanilla("entity/player/slim/" + string.toLowerCase(Locale.ROOT))), null, null, PlayerSkinType.field_41122, true));
+        return P.computeIfAbsent(string2, string -> new SkinTextures(new AssetInfo.TextureAssetInfo(Identifier.ofVanilla("entity/player/slim/" + string.toLowerCase(Locale.ROOT))), null, null, PlayerSkinType.field_41122, true));
     }
 
     private float N(float f2) {

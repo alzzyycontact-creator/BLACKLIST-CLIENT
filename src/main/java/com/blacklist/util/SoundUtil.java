@@ -28,7 +28,7 @@ public final class SoundUtil {
     }
 
     public static PositionedSoundInstance notificationSound() {
-        return new PositionedSoundInstance(Y, SoundCategory.field_15250, 1.0f, 1.0f, SoundInstance.createRandom(), false, 0, SoundInstance$AttenuationType.field_5478, 0.0, 0.0, 0.0, true);
+        return new PositionedSoundInstance(Y, SoundCategory.field_15250, 1.0f, 1.0f, SoundInstance.createRandom(), false, 0, SoundInstance.AttenuationType.field_5478, 0.0, 0.0, 0.0, true);
     }
 
     public static void playNotification() {
@@ -44,7 +44,7 @@ public final class SoundUtil {
             return;
         }
         try {
-            SoundSystem$PlayResult playResult = minecraftClient.getSoundManager().play((SoundInstance)SoundUtil.notificationSound());
+            SoundSystem.PlayResult playResult = minecraftClient.getSoundManager().play((SoundInstance)SoundUtil.notificationSound());
             if (!w) {
                 w = true;
                 BlacklistLog.info("ESP", "Notification sound uses Minecraft Master volume; playback={}", playResult);

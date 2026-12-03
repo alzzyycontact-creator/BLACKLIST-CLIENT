@@ -34,7 +34,7 @@ public abstract class BlacklistChatRefreshMixin {
     private boolean hasUnreadNewMessages;
     @Shadow
     @Final
-    private List<ChatHudLine$Visible> visibleMessages;
+    private List<ChatHudLine.Visible> visibleMessages;
     @Unique
     private long k = -1L;
 

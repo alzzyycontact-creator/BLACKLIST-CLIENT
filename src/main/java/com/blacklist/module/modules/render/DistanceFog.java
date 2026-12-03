@@ -77,7 +77,7 @@ extends Module {
         if (!this.isRuntimeActive() || mc == null || DistanceFog.mc.world == null) {
             return false;
         }
-        return this.dimension.is("All") || DistanceFog.mc.world.getDimension().comp_5220() == DimensionType$Skybox.field_64386;
+        return this.dimension.is("All") || DistanceFog.mc.world.getDimension().comp_5220() == DimensionType.Skybox.field_64386;
     }
 
     public static boolean clearsSky() {

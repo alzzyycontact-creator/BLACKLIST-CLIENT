@@ -96,8 +96,8 @@ public final class MaceIndicator {
     private static double O(MinecraftClient minecraftClient, ClientPlayerEntity clientPlayerEntity, double d) {
         Vec3d vec3d;
         Vec3d vec3d2 = clientPlayerEntity.getEntityPos().add(0.0, 0.05, 0.0);
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d = clientPlayerEntity.getEyePos().subtract(0.0, 1.8 + d, 0.0), RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, (Entity)clientPlayerEntity));
-        return blockHitResult.getType() == HitResult$Type.field_1332 ? blockHitResult.getPos().y : Double.NaN;
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d = clientPlayerEntity.getEyePos().subtract(0.0, 1.8 + d, 0.0), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity));
+        return blockHitResult.getType() == HitResult.Type.field_1332 ? blockHitResult.getPos().y : Double.NaN;
     }
 
     private static void L(Mace mace, ClientPlayerEntity clientPlayerEntity, float f) {

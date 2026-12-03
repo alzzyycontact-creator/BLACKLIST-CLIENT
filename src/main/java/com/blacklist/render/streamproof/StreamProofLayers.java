@@ -166,7 +166,7 @@ final class StreamProofLayers {
         boolean[] blArray = new boolean[]{false};
         this.v.forEachSimpleElement(simpleGuiElementRenderState -> {
             blArray[0] = true;
-        }, GuiRenderState$LayerFilter.field_60315);
+        }, GuiRenderState.LayerFilter.field_60315);
         if (!blArray[0]) {
             this.v.forEachTextElement(value2 -> {
                 blArray[0] = true;
@@ -496,7 +496,7 @@ final class StreamProofLayers {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    void drawGizmos(List<GizmoCollectorImpl$Entry> list, CameraRenderState cameraRenderState, MatrixStack matrixStack, Matrix4f matrix4f) {
+    void drawGizmos(List<GizmoCollectorImpl.Entry> list, CameraRenderState cameraRenderState, MatrixStack matrixStack, Matrix4f matrix4f) {
         if (this.o || list.isEmpty()) {
             return;
         }
@@ -505,10 +505,10 @@ final class StreamProofLayers {
             long l2 = Util.getMeasuringTimeMs();
             GizmoDrawerImpl gizmoDrawerImpl = new GizmoDrawerImpl();
             GizmoDrawerImpl gizmoDrawerImpl2 = new GizmoDrawerImpl();
-            for (GizmoCollectorImpl$Entry entry : list) {
+            for (GizmoCollectorImpl.Entry entry : list) {
                 entry.getGizmo().draw((GizmoDrawer)(entry.ignoresOcclusion() ? gizmoDrawerImpl2 : gizmoDrawerImpl), entry.getOpacity(l2));
             }
-            VertexConsumerProvider$Immediate immediate = MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers();
+            VertexConsumerProvider.Immediate immediate = MinecraftClient.getInstance().getBufferBuilders().getEntityVertexConsumers();
             gizmoDrawerImpl.draw(matrixStack, (VertexConsumerProvider)immediate, cameraRenderState, matrix4f);
             immediate.drawCurrentLayer();
             if (!gizmoDrawerImpl2.isEmpty()) {
@@ -577,7 +577,7 @@ final class StreamProofLayers {
     private GuiRenderer o() {
         if (this.q == null) {
             MinecraftClient minecraftClient = MinecraftClient.getInstance();
-            VertexConsumerProvider$Immediate immediate = minecraftClient.getBufferBuilders().getEntityVertexConsumers();
+            VertexConsumerProvider.Immediate immediate = minecraftClient.getBufferBuilders().getEntityVertexConsumers();
             this.q = new GuiRenderer(this.v, immediate, (OrderedRenderCommandQueue)minecraftClient.gameRenderer.getEntityRenderCommandQueue(), minecraftClient.gameRenderer.getEntityRenderDispatcher(), List.of(new EntityGuiElementRenderer(immediate, minecraftClient.getEntityRenderDispatcher()), new PlayerSkinGuiElementRenderer(immediate), new BookModelGuiElementRenderer(immediate), new BannerResultGuiElementRenderer(immediate, (SpriteHolder)minecraftClient.getAtlasManager()), new SignGuiElementRenderer(immediate, (SpriteHolder)minecraftClient.getAtlasManager()), new ProfilerChartGuiElementRenderer(immediate)));
             BlacklistLog.debug("StreamProof", "Interface GUI renderer created", new Object[0]);
         }

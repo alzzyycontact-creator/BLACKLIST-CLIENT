@@ -1652,7 +1652,7 @@ public class mt {
     protected static BlockHitResult E(MinecraftClient minecraftClient, BlockPos blockPos) {
         Object object;
         HitResult hitResult = minecraftClient.crosshairTarget;
-        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult$Type.field_1332 && ((BlockHitResult)object).getBlockPos().equals(blockPos) && minecraftClient.player.getEyePos().squaredDistanceTo(((HitResult)object).getPos()) <= Math.pow(minecraftClient.player.getBlockInteractionRange(), 2.0)) {
+        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult.Type.field_1332 && ((BlockHitResult)object).getBlockPos().equals(blockPos) && minecraftClient.player.getEyePos().squaredDistanceTo(((HitResult)object).getPos()) <= Math.pow(minecraftClient.player.getBlockInteractionRange(), 2.0)) {
             return object;
         }
         object = minecraftClient.player.getEyePos();
@@ -1660,9 +1660,9 @@ public class mt {
         double d2 = Double.MAX_VALUE;
         for (Direction direction : Direction.values()) {
             Vec3d vec3d = Vec3d.ofCenter(blockPos).add((double)direction.getOffsetX() * 0.499, (double)direction.getOffsetY() * 0.499, (double)direction.getOffsetZ() * 0.499);
-            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext((Vec3d)object, vec3d, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, minecraftClient.player));
+            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext((Vec3d)object, vec3d, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
             double d3 = ((Vec3d)object).squaredDistanceTo(blockHitResult.getPos());
-            if (blockHitResult.getType() != HitResult$Type.field_1332 || !blockHitResult.getBlockPos().equals(blockPos) || !(d3 <= minecraftClient.player.getBlockInteractionRange() * minecraftClient.player.getBlockInteractionRange()) || !(d3 < d2)) continue;
+            if (blockHitResult.getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals(blockPos) || !(d3 <= minecraftClient.player.getBlockInteractionRange() * minecraftClient.player.getBlockInteractionRange()) || !(d3 < d2)) continue;
             hitResult = blockHitResult;
             d2 = d3;
         }

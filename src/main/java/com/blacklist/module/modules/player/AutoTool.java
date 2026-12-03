@@ -60,7 +60,7 @@ extends Module {
     private boolean b() {
         BlockHitResult blockHitResult;
         HitResult hitResult;
-        return InteractionController.allowed() && !AutoTool.mc.player.isCreative() && !AutoTool.mc.player.isUsingItem() && AutoTool.mc.options.attackKey.isPressed() && (hitResult = AutoTool.mc.crosshairTarget) instanceof BlockHitResult && (blockHitResult = (BlockHitResult)hitResult).getType() == HitResult$Type.field_1332;
+        return InteractionController.allowed() && !AutoTool.mc.player.isCreative() && !AutoTool.mc.player.isUsingItem() && AutoTool.mc.options.attackKey.isPressed() && (hitResult = AutoTool.mc.crosshairTarget) instanceof BlockHitResult && (blockHitResult = (BlockHitResult)hitResult).getType() == HitResult.Type.field_1332;
     }
 
     @Override

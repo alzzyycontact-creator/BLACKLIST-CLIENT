@@ -301,8 +301,8 @@ public final class SpawnerHooks {
         if (spawnerDisguise != null) {
             return spawnerDisguise.unwrapCreativeSlot(slot);
         }
-        if (slot instanceof CreativeInventoryScreen$CreativeSlot) {
-            CreativeInventoryScreen$CreativeSlot creativeSlot = (CreativeInventoryScreen$CreativeSlot)slot;
+        if (slot instanceof CreativeInventoryScreen.CreativeSlot) {
+            CreativeInventoryScreen.CreativeSlot creativeSlot = (CreativeInventoryScreen.CreativeSlot)slot;
             slot2 = creativeSlot.slot;
         } else {
             slot2 = slot;

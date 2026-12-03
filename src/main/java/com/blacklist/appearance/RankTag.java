@@ -92,7 +92,7 @@ public final class RankTag {
         MutableText mutableText = Text.empty();
         StringBuilder stringBuilder = new StringBuilder();
         Style[] StyleArray = new Style[]{Style.EMPTY};
-        StyleSpriteSource$Font font2 = identifier == null ? null : new StyleSpriteSource$Font(identifier);
+        StyleSpriteSource.Font font2 = identifier == null ? null : new StyleSpriteSource.Font(identifier);
         Consumer<String> consumer = string -> mutableText.append((Text)Text.literal((String)string).setStyle(font2 == null ? StyleArray[0] : StyleArray[0].withFont((StyleSpriteSource)font2)));
         TextVisitFactory.visitFormatted((String)string2, (Style)Style.EMPTY, (n, style, n2) -> {
             if (!style.equals((Object)StyleArray[0])) {

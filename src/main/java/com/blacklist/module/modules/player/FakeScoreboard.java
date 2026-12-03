@@ -130,7 +130,7 @@ extends Module {
         }
         this.L(scoreboard2);
         FakeScoreboard.a(scoreboard2);
-        ScoreboardObjective scoreboardObjective2 = scoreboard2.addObjective(T, ScoreboardCriterion.field_1468, FakeScoreboard.Q((String)this.H.getValue()), ScoreboardCriterion$RenderType.field_1472, false, (NumberFormat)BlankNumberFormat.INSTANCE);
+        ScoreboardObjective scoreboardObjective2 = scoreboard2.addObjective(T, ScoreboardCriterion.field_1468, FakeScoreboard.Q((String)this.H.getValue()), ScoreboardCriterion.RenderType.field_1472, false, (NumberFormat)BlankNumberFormat.INSTANCE);
         scoreboard2.setObjectiveSlot(ScoreboardDisplaySlot.field_45157, scoreboardObjective2);
         List<Text> list = sidebarLines.lines(new SidebarLines.Rows((Boolean)this.G.getValue(), (String)this.i.getValue(), (Boolean)this.b.getValue(), (String)this.j.getValue(), (Boolean)this.S.getValue(), (String)this.K.getValue(), (Boolean)this.P.getValue(), (String)this.c.getValue(), (Boolean)this.J.getValue(), (String)this.B.getValue()));
         for (int i = 0; i < list.size(); ++i) {

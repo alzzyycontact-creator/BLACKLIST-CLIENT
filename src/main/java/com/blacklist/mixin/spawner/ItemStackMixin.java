@@ -103,7 +103,7 @@ VisibleBoneStacks.Flag {
     }
 
     @Inject(method={"getTooltip"}, at={@At(value="HEAD")}, cancellable=true)
-    private void fakeSpawner$tooltip(Item$TooltipContext tooltipContext, PlayerEntity playerEntity, TooltipType tooltipType, CallbackInfoReturnable<List<Text>> callbackInfoReturnable) {
+    private void fakeSpawner$tooltip(Item.TooltipContext tooltipContext, PlayerEntity playerEntity, TooltipType tooltipType, CallbackInfoReturnable<List<Text>> callbackInfoReturnable) {
         ItemStack itemStack = (ItemStack)this;
         if (SpawnerHooks.spoofs(itemStack)) {
             ArrayList<Text> arrayList = new ArrayList<Text>();
@@ -116,7 +116,7 @@ VisibleBoneStacks.Flag {
     }
 
     @Inject(method={"getTooltip"}, at={@At(value="RETURN")}, cancellable=true)
-    private void fakeSpawner$worth(Item$TooltipContext tooltipContext, PlayerEntity playerEntity, TooltipType tooltipType, CallbackInfoReturnable<List<Text>> callbackInfoReturnable) {
+    private void fakeSpawner$worth(Item.TooltipContext tooltipContext, PlayerEntity playerEntity, TooltipType tooltipType, CallbackInfoReturnable<List<Text>> callbackInfoReturnable) {
         long l;
         ItemStack itemStack = (ItemStack)this;
         if (!SpawnerHooks.active() || SpawnerHooks.auctionHouseItem(itemStack) || ShulkerPreviewContext.isRenderingPreviewTooltip()) {

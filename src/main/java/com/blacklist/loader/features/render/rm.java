@@ -93,7 +93,7 @@ implements SelectionOverlay {
             OutlineRenderState outlineRenderState = worldExtractionContext.worldState().outlineRenderState;
             Box box = null;
             this.k = null;
-            if (outlineRenderState != null && hitResult != null && hitResult.getType() == HitResult$Type.field_1332) {
+            if (outlineRenderState != null && hitResult != null && hitResult.getType() == HitResult.Type.field_1332) {
                 voxelShape = outlineRenderState.comp_4935();
                 this.g = this.v(voxelShape);
                 if (this.g != null) {

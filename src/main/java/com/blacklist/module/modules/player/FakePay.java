@@ -113,11 +113,11 @@ extends Module {
     public FakePay() {
         super("FakePay", "Shows fake /pay messages that only you can see", Category.PLAYER, -1);
         Q = this;
-        this.J.visibleWhen(this.T::getValue).onChange(d -> this.u());
-        this.O.visibleWhen(() -> false).onChange(d -> this.u());
+        this.J.visibleWhen(this.T::getValue).onChange(d -> this.u2());
+        this.O.visibleWhen(() -> false).onChange(d -> this.u2());
         this.z.visibleWhen(this.T::getValue);
         this.P.visibleWhen(() -> (Double)this.i.getValue() > 0.0);
-        this.T.onChange(bl -> this.u());
+        this.T.onChange(bl -> this.u2());
         ClientSendMessageEvents.ALLOW_COMMAND.register(string -> !this.q(string));
         ClientSendMessageEvents.ALLOW_CHAT.register(string -> !string.strip().startsWith("/") || !this.q(string));
         ClientReceiveMessageEvents.MODIFY_GAME.register(FakePay::balanceMessage);
@@ -141,7 +141,7 @@ extends Module {
     @Override
     public void disable() {
         this.v = false;
-        this.u();
+        this.u2();
         super.disable();
     }
 
@@ -181,7 +181,7 @@ extends Module {
         return bigDecimal.multiply(BigDecimal.valueOf((Double)this.i.getValue())).movePointLeft(2).setScale(2, RoundingMode.HALF_UP);
     }
 
-    private void u() {
+    private void u2() {
         PaySimulation paySimulation = this.Z();
         if (paySimulation != null) {
             paySimulation.reset();
@@ -343,13 +343,13 @@ extends Module {
 
     @Override
     public void onEnable() {
-        this.u();
+        this.u2();
         BlacklistLog.info("FakePay", "Local /pay simulation active; valid and invalid payment attempts are blocked", new Object[0]);
     }
 
     @Override
     public void onDisable() {
-        this.u();
+        this.u2();
         if (!this.isEnabled()) {
             this.v = false;
         }

@@ -43,7 +43,7 @@ public final class x {
     private static ScreenHandler y;
     private static ScreenHandler u;
     private static final Map<Slot, v> F;
-    private static final Map<Slot, CreativeInventoryScreen$CreativeSlot> C;
+    private static final Map<Slot, CreativeInventoryScreen.CreativeSlot> C;
     private static final SimpleInventory l;
     private static boolean s;
     private static Object B;
@@ -201,13 +201,13 @@ public final class x {
         Object object;
         MinecraftClient minecraftClient;
         block8: {
-            CreativeInventoryScreen$CreativeSlot creativeSlot;
+            CreativeInventoryScreen.CreativeSlot creativeSlot;
             block10: {
                 block9: {
                     minecraftClient = MinecraftClient.getInstance();
-                    if (!(screenHandler instanceof CreativeInventoryScreen$CreativeScreenHandler)) break block8;
-                    if (!x.active() || !(slot2 instanceof CreativeInventoryScreen$CreativeSlot)) break block9;
-                    creativeSlot = (CreativeInventoryScreen$CreativeSlot)slot2;
+                    if (!(screenHandler instanceof CreativeInventoryScreen.CreativeScreenHandler)) break block8;
+                    if (!x.active() || !(slot2 instanceof CreativeInventoryScreen.CreativeSlot)) break block9;
+                    creativeSlot = (CreativeInventoryScreen.CreativeSlot)slot2;
                     if (!(creativeSlot.slot instanceof v)) break block10;
                 }
                 return slot2;
@@ -242,9 +242,9 @@ public final class x {
     }
 
     private static Slot h(Slot slot2, Slot slot3) {
-        CreativeInventoryScreen$CreativeSlot creativeSlot = C.get(slot2);
+        CreativeInventoryScreen.CreativeSlot creativeSlot = C.get(slot2);
         if (creativeSlot == null || creativeSlot.slot != slot3) {
-            creativeSlot = new CreativeInventoryScreen$CreativeSlot(slot3, slot2.getIndex(), slot2.x, slot2.y);
+            creativeSlot = new CreativeInventoryScreen.CreativeSlot(slot3, slot2.getIndex(), slot2.x, slot2.y);
             creativeSlot.id = slot2.id;
             C.put(slot2, creativeSlot);
         }
@@ -260,8 +260,8 @@ public final class x {
 
     public static Slot unwrapCreativeSlot(Slot slot2) {
         Slot slot3;
-        if (slot2 instanceof CreativeInventoryScreen$CreativeSlot) {
-            CreativeInventoryScreen$CreativeSlot creativeSlot = (CreativeInventoryScreen$CreativeSlot)slot2;
+        if (slot2 instanceof CreativeInventoryScreen.CreativeSlot) {
+            CreativeInventoryScreen.CreativeSlot creativeSlot = (CreativeInventoryScreen.CreativeSlot)slot2;
             slot3 = creativeSlot.slot;
         } else {
             slot3 = slot2;
@@ -274,8 +274,8 @@ public final class x {
         Slot slot4;
         block15: {
             block14: {
-                if (x.active() && screenHandler instanceof CreativeInventoryScreen$CreativeScreenHandler && slot3 instanceof CreativeInventoryScreen$CreativeSlot) {
-                    CreativeInventoryScreen$CreativeSlot creativeSlot = (CreativeInventoryScreen$CreativeSlot)slot3;
+                if (x.active() && screenHandler instanceof CreativeInventoryScreen.CreativeScreenHandler && slot3 instanceof CreativeInventoryScreen.CreativeSlot) {
+                    CreativeInventoryScreen.CreativeSlot creativeSlot = (CreativeInventoryScreen.CreativeSlot)slot3;
                     x.p(screenHandler);
                     PlayerScreenHandler playerScreenHandler = MinecraftClient.getInstance().player.playerScreenHandler;
                     HashSet<Slot> hashSet = new HashSet<Slot>();
@@ -519,7 +519,7 @@ public final class x {
     static {
         i = -1;
         F = new IdentityHashMap<Slot, v>();
-        C = new IdentityHashMap<Slot, CreativeInventoryScreen$CreativeSlot>();
+        C = new IdentityHashMap<Slot, CreativeInventoryScreen.CreativeSlot>();
         l = new SimpleInventory(1);
         s = true;
         f = -1;

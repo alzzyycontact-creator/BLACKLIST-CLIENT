@@ -59,7 +59,7 @@ import org.joml.Vector3f;
 
 public final class gr
 implements AutoCloseable,
-TextRenderer$GlyphDrawer {
+TextRenderer.GlyphDrawer {
     private static final double o = 0.55;
     private static final int j = 0xF000F0;
     private static final int M = 256;
@@ -296,7 +296,7 @@ TextRenderer$GlyphDrawer {
     }
 
     private l P(String string) {
-        TextRenderer$GlyphDrawable glyphDrawable;
+        TextRenderer.GlyphDrawable glyphDrawable;
         l l5 = this.A.get(string);
         if (l5 != null) {
             return l5;
@@ -453,7 +453,7 @@ TextRenderer$GlyphDrawer {
     }
 
     @Override
-    public void drawGlyph(TextDrawable$DrawnGlyphRect drawnGlyphRect) {
+    public void drawGlyph(TextDrawable.DrawnGlyphRect drawnGlyphRect) {
         this.q(drawnGlyphRect);
     }
 
@@ -463,7 +463,7 @@ TextRenderer$GlyphDrawer {
     }
 
     private void q(TextDrawable textDrawable) {
-        this.h.M = this.L.getBuffer(textDrawable.getRenderLayer(TextRenderer$TextLayerType.field_33993));
+        this.h.M = this.L.getBuffer(textDrawable.getRenderLayer(TextRenderer.TextLayerType.field_33993));
         if (this.v == null) {
             textDrawable.render(this.u, this.h, 0xF000F0, false);
         } else if (this.A(textDrawable)) {
@@ -589,12 +589,12 @@ TextRenderer$GlyphDrawer {
     }
 
     private static final class l {
-        private final TextRenderer$GlyphDrawable a;
+        private final TextRenderer.GlyphDrawable a;
         private final int u;
         private final int D;
         private final float X;
 
-        private l(TextRenderer$GlyphDrawable glyphDrawable, int n2, int n3, float f2) {
+        private l(TextRenderer.GlyphDrawable glyphDrawable, int n2, int n3, float f2) {
             this.a = glyphDrawable;
             this.u = n2;
             this.D = n3;
@@ -604,7 +604,7 @@ TextRenderer$GlyphDrawer {
 
 
 
-        public TextRenderer$GlyphDrawable x() {
+        public TextRenderer.GlyphDrawable x() {
             return this.a;
         }
 

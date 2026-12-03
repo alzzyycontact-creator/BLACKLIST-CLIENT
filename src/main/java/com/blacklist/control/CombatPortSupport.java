@@ -169,8 +169,8 @@ public final class CombatPortSupport {
     }
 
     public static boolean lineClear(ClientPlayerEntity clientPlayerEntity, Vec3d vec3d, Vec3d vec3d2) {
-        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, (Entity)clientPlayerEntity));
-        return blockHitResult.getType() == HitResult$Type.field_1333 || vec3d.squaredDistanceTo(blockHitResult.getPos()) >= vec3d.squaredDistanceTo(vec3d2) - 0.001;
+        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity));
+        return blockHitResult.getType() == HitResult.Type.field_1333 || vec3d.squaredDistanceTo(blockHitResult.getPos()) >= vec3d.squaredDistanceTo(vec3d2) - 0.001;
     }
 
     /*
@@ -197,7 +197,7 @@ public final class CombatPortSupport {
     public static double attackDamage(ItemStack itemStack) {
         double[] dArray = new double[]{0.0};
         itemStack.applyAttributeModifiers(EquipmentSlot.field_6173, (registryEntry, value) -> {
-            if (registryEntry.equals((Object)EntityAttributes.field_23721) && value.comp_2450() == EntityAttributeModifier$Operation.field_6328) {
+            if (registryEntry.equals((Object)EntityAttributes.field_23721) && value.comp_2450() == EntityAttributeModifier.Operation.field_6328) {
                 dArray[0] = dArray[0] + value.value();
             }
         });

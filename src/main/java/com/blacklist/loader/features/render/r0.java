@@ -181,7 +181,7 @@ implements EmotePlayback {
         }
         y y2 = new y(entry, doubleSupplier, 4);
         try {
-            SoundSystem$PlayResult playResult = r0.W().getSoundManager().play(y2);
+            SoundSystem.PlayResult playResult = r0.W().getSoundManager().play(y2);
             this.I = y2;
             BlacklistLog.debug((String)"Emotes", (String)"Music {} started at {}% volume: {}", (Object[])new Object[]{entry.music(), Math.round(doubleSupplier.getAsDouble() * 100.0), playResult});
         }

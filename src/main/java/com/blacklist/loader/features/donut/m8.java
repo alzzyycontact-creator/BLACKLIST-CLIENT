@@ -729,7 +729,7 @@ public final class m8 {
         }
         Vec3d vec3d3 = vec3d2 = vec3d != null ? vec3d : itemFrameEntity.getBoundingBox().getCenter();
         if (minecraftClient.getSoundManager() != null) {
-            minecraftClient.getSoundManager().play(new PositionedSoundInstance(SoundEvents.field_15151.id(), SoundCategory.field_15254, 2.0f, 0.8f + this.c.nextFloat() * 0.4f, Random.create(), false, 0, SoundInstance$AttenuationType.field_5478, vec3d2.x, vec3d2.y, vec3d2.z, false));
+            minecraftClient.getSoundManager().play(new PositionedSoundInstance(SoundEvents.field_15151.id(), SoundCategory.field_15254, 2.0f, 0.8f + this.c.nextFloat() * 0.4f, Random.create(), false, 0, SoundInstance.AttenuationType.field_5478, vec3d2.x, vec3d2.y, vec3d2.z, false));
         }
     }
 

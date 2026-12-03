@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value={PlayerEntityRenderer.class})
 public abstract class BoobsAvatarMixin {
     @Inject(method={"<init>(Lnet/minecraft/client/render/entity/EntityRendererFactory$Context;Z)V"}, at={@At(value="TAIL")})
-    private void blacklist$boobsSkin(EntityRendererFactory$Context context, boolean bl, CallbackInfo callbackInfo) {
+    private void blacklist$boobsSkin(EntityRendererFactory.Context context, boolean bl, CallbackInfo callbackInfo) {
         Boobs.mark(((PlayerEntityRenderer)this).getModel(), 1);
     }
 

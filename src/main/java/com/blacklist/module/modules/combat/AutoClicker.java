@@ -188,11 +188,11 @@ extends Module {
                 } else {
                     this.s = "Waiting for attack cooldown";
                 }
-            } else if (hitResult.getType() == HitResult$Type.field_1333 && !((Boolean)this.G.getValue()).booleanValue()) {
+            } else if (hitResult.getType() == HitResult.Type.field_1333 && !((Boolean)this.G.getValue()).booleanValue()) {
                 InteractionController.requestUse(this, () -> this.U(() -> {
                     mc.doAttack();
                     this.E(false);
-                }), () -> this.A(false) && (Boolean)this.G.getValue() == false && this.T().getType() == HitResult$Type.field_1333 && ((Boolean)this.v.getValue() == false || InteractionController.cooldownReady()));
+                }), () -> this.A(false) && (Boolean)this.G.getValue() == false && this.T().getType() == HitResult.Type.field_1333 && ((Boolean)this.v.getValue() == false || InteractionController.cooldownReady()));
                 bl3 = true;
             }
         }
@@ -214,7 +214,7 @@ extends Module {
             return;
         }
         this.U(() -> {
-            boolean bl = this.A(false) && (Boolean)this.B.getValue() != false && (Boolean)this.G.getValue() == false && AutoClicker.mc.crosshairTarget.getType() == HitResult$Type.field_1332;
+            boolean bl = this.A(false) && (Boolean)this.B.getValue() != false && (Boolean)this.G.getValue() == false && AutoClicker.mc.crosshairTarget.getType() == HitResult.Type.field_1332;
             consumer.accept(bl);
             if (bl) {
                 this.s = "Mining";

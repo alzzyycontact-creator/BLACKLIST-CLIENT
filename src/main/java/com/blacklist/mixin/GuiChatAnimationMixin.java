@@ -33,7 +33,7 @@ public class GuiChatAnimationMixin {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     @WrapOperation(method={"accept"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/gui/hud/ChatHud$Backend;text(IFLnet/minecraft/text/OrderedText;)Z")})
-    private boolean X(ChatHud$Backend backend, int n, float f, OrderedText orderedText, Operation<Boolean> operation, @Local(argsOnly=true) ChatHudLine$Visible visible) {
+    private boolean X(ChatHud.Backend backend, int n, float f, OrderedText orderedText, Operation<Boolean> operation, @Local(argsOnly=true) ChatHudLine.Visible visible) {
         GuiAnimation guiAnimation = GuiAnimation.getInstance();
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         if (guiAnimation == null || !guiAnimation.chat() || minecraftClient.currentScreen instanceof ChatScreen) {

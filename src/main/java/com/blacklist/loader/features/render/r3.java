@@ -131,7 +131,7 @@ implements HandFlames {
         }
     }
 
-    private static void W(double[] dArray, MatrixStack$Entry entry, VertexConsumer vertexConsumer) {
+    private static void W(double[] dArray, MatrixStack.Entry entry, VertexConsumer vertexConsumer) {
         for (int i2 = 0; i2 < dArray.length; i2 += 6) {
             float f2 = (float)dArray[i2];
             float f3 = (float)dArray[i2 + 1];
@@ -148,7 +148,7 @@ implements HandFlames {
         }
     }
 
-    private static void H(VertexConsumer vertexConsumer, MatrixStack$Entry entry, float f2, float f3, float f4, int n2, float f5, float f6) {
+    private static void H(VertexConsumer vertexConsumer, MatrixStack.Entry entry, float f2, float f3, float f4, int n2, float f5, float f6) {
         vertexConsumer.vertex(entry, f2, f3, f4).color(n2).texture(f5, f6);
     }
 

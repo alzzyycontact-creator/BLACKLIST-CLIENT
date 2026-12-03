@@ -121,7 +121,7 @@ public final class YartRenderer {
         return Float.isNaN(f) ? d : (double)f;
     }
 
-    private static void N(float[] fArray, MatrixStack$Entry entry, VertexConsumer vertexConsumer, int n) {
+    private static void N(float[] fArray, MatrixStack.Entry entry, VertexConsumer vertexConsumer, int n) {
         for (int i = 0; i < fArray.length; i += 8) {
             vertexConsumer.vertex(entry, fArray[i], fArray[i + 1], fArray[i + 2]).color(n).texture(fArray[i + 3], fArray[i + 4]).overlay(OverlayTexture.DEFAULT_UV).light(0xF000F0).normal(entry, fArray[i + 5], fArray[i + 6], fArray[i + 7]);
         }

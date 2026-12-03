@@ -37,7 +37,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RemovalsSoundMixin {
     @Shadow
     @Final
-    private Map<SoundInstance, Channel$SourceManager> sources;
+    private Map<SoundInstance, Channel.SourceManager> sources;
     @Unique
     private final Set<SoundInstance> T = new HashSet<SoundInstance>();
 
@@ -52,7 +52,7 @@ public abstract class RemovalsSoundMixin {
             return;
         }
         this.T.retainAll(this.sources.keySet());
-        for (Map.Entry<SoundInstance, Channel$SourceManager> entry : this.sources.entrySet()) {
+        for (Map.Entry<SoundInstance, Channel.SourceManager> entry : this.sources.entrySet()) {
             SoundInstance soundInstance = entry.getKey();
             if (Removals.blocksSound(soundInstance.getId().toString())) {
                 if (!this.T.add(soundInstance)) continue;
@@ -66,9 +66,9 @@ public abstract class RemovalsSoundMixin {
     }
 
     @Inject(method={"play"}, at={@At(value="HEAD")}, cancellable=true)
-    private void sound(SoundInstance soundInstance, CallbackInfoReturnable<SoundSystem$PlayResult> callbackInfoReturnable) {
+    private void sound(SoundInstance soundInstance, CallbackInfoReturnable<SoundSystem.PlayResult> callbackInfoReturnable) {
         if (Removals.blocksSound(soundInstance.getId().toString())) {
-            callbackInfoReturnable.setReturnValue((Object)SoundSystem$PlayResult.field_60956);
+            callbackInfoReturnable.setReturnValue((Object)SoundSystem.PlayResult.field_60956);
         }
     }
 

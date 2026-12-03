@@ -67,7 +67,7 @@ final class lz {
         boolean bl2;
         Object object;
         block7: {
-            PlainTextContent$Literal literal;
+            PlainTextContent.Literal literal;
             TextContent textContent;
             block9: {
                 block8: {
@@ -79,24 +79,24 @@ final class lz {
                     }
                     if (text.getContent().equals(text2.getContent())) break block7;
                     textContent = text.getContent();
-                    if (!(textContent instanceof PlainTextContent$Literal)) break block8;
-                    literal = (PlainTextContent$Literal)textContent;
+                    if (!(textContent instanceof PlainTextContent.Literal)) break block8;
+                    literal = (PlainTextContent.Literal)textContent;
                     textContent = text2.getContent();
-                    if (textContent instanceof PlainTextContent$Literal) break block9;
+                    if (textContent instanceof PlainTextContent.Literal) break block9;
                 }
                 return false;
             }
-            object = (PlainTextContent$Literal)textContent;
-            boolean bl3 = bl2 = bl && u.matcher("$" + literal.string()).matches() && u.matcher("$" + ((PlainTextContent$Literal)object).string()).matches();
-            if (!bl2 && !lz.z(literal.string(), ((PlainTextContent$Literal)object).string())) {
+            object = (PlainTextContent.Literal)textContent;
+            boolean bl3 = bl2 = bl && u.matcher("$" + literal.string()).matches() && u.matcher("$" + ((PlainTextContent.Literal)object).string()).matches();
+            if (!bl2 && !lz.z(literal.string(), ((PlainTextContent.Literal)object).string())) {
                 return false;
             }
         }
         for (int i2 = 0; i2 < text.getSiblings().size(); ++i2) {
-            PlainTextContent$Literal literal2;
+            PlainTextContent.Literal literal2;
             TextContent textContent2;
             object = i2 == 0 ? null : text.getSiblings().get(i2 - 1);
-            boolean bl4 = bl2 = object != null && object.getSiblings().isEmpty() && (textContent2 = object.getContent()) instanceof PlainTextContent$Literal && ((literal2 = (PlainTextContent$Literal)textContent2).string().equals("$") || literal2.string().equals("$ ")) && object.equals(text2.getSiblings().get(i2 - 1));
+            boolean bl4 = bl2 = object != null && object.getSiblings().isEmpty() && (textContent2 = object.getContent()) instanceof PlainTextContent.Literal && ((literal2 = (PlainTextContent.Literal)textContent2).string().equals("$") || literal2.string().equals("$ ")) && object.equals(text2.getSiblings().get(i2 - 1));
             if (lz.j(text.getSiblings().get(i2), text2.getSiblings().get(i2), n2 + 1, bl2)) continue;
             return false;
         }

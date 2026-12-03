@@ -192,7 +192,7 @@ public final class MenuCosmetics {
         return new Frame(playerCapeModel, identifier, list, preview, n, n2, preview == null ? null : menuFrame, f, bl, korbloxLook);
     }
 
-    public static void submit(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, Matrix4fc matrix4fc, MatrixStack matrixStack, VertexConsumerProvider$Immediate immediate) {
+    public static void submit(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, Matrix4fc matrix4fc, MatrixStack matrixStack, VertexConsumerProvider.Immediate immediate) {
         MenuPlayerModel menuPlayerModel;
         PlayerEntityModel playerEntityModel = playerSkinGuiElementRenderState.comp_4141();
         if (!(playerEntityModel instanceof MenuPlayerModel) || (menuPlayerModel = (MenuPlayerModel)playerEntityModel).cosmetics() == null && menuPlayerModel.extra() == null) {
@@ -217,7 +217,7 @@ public final class MenuCosmetics {
         }
     }
 
-    private static void s(MenuPlayerModel menuPlayerModel, Frame frame, Matrix4fc matrix4fc, MatrixStack matrixStack, VertexConsumerProvider$Immediate immediate) {
+    private static void s(MenuPlayerModel menuPlayerModel, Frame frame, Matrix4fc matrix4fc, MatrixStack matrixStack, VertexConsumerProvider.Immediate immediate) {
         Object object;
         Wings.Preview preview;
         MenuPicture.Native native_;
@@ -295,7 +295,7 @@ public final class MenuCosmetics {
     }
 
     static interface Extra {
-        public void submit(Matrix4fc var1, VertexConsumerProvider$Immediate var2);
+        public void submit(Matrix4fc var1, VertexConsumerProvider.Immediate var2);
     }
 
     static final class Recorder
@@ -403,7 +403,7 @@ public final class MenuCosmetics {
             this.r = 0;
         }
 
-        void submit(VertexConsumerProvider$Immediate immediate, MatrixStack matrixStack) {
+        void submit(VertexConsumerProvider.Immediate immediate, MatrixStack matrixStack) {
             this.W();
             for (MenuPicture.Native native_ : this.i) {
                 native_.emitter().emit(matrixStack.peek(), immediate.getBuffer(native_.type()));

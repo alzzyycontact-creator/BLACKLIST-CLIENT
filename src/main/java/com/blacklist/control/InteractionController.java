@@ -339,8 +339,8 @@ public final class InteractionController {
 
     private static boolean G(Entity entity, Vec3d vec3d, Vec3d vec3d2, List<Entity> list) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-        if (blockHitResult.getType() != HitResult$Type.field_1333 && vec3d.squaredDistanceTo(blockHitResult.getPos()) + 1.0E-7 < vec3d.squaredDistanceTo(vec3d2)) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+        if (blockHitResult.getType() != HitResult.Type.field_1333 && vec3d.squaredDistanceTo(blockHitResult.getPos()) + 1.0E-7 < vec3d.squaredDistanceTo(vec3d2)) {
             return false;
         }
         for (Entity entity2 : list) {
@@ -365,8 +365,8 @@ public final class InteractionController {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         double d2 = Math.max(0.0, Math.min(d, minecraftClient.player.getBlockInteractionRange()));
         Vec3d vec3d3 = minecraftClient.player.getEyePos();
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d3, vec3d2 = vec3d3.add(vec3d.normalize().multiply(d2)), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-        if (blockHitResult.getType() != HitResult$Type.field_1332 || !blockHitResult.getBlockPos().equals((Object)blockPos)) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d3, vec3d2 = vec3d3.add(vec3d.normalize().multiply(d2)), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+        if (blockHitResult.getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals((Object)blockPos)) {
             return null;
         }
         for (Entity entity : minecraftClient.world.getOtherEntities((Entity)minecraftClient.player, new Box(vec3d3, vec3d2).expand(1.0))) {
@@ -539,7 +539,7 @@ public final class InteractionController {
         try {
             if (bl) {
                 float[] fArray = attack.aim.get();
-                minecraftClient.player.networkHandler.sendPacket((Packet)new PlayerMoveC2SPacket$LookAndOnGround(fArray[0], fArray[1], minecraftClient.player.isOnGround(), minecraftClient.player.horizontalCollision));
+                minecraftClient.player.networkHandler.sendPacket((Packet)new PlayerMoveC2SPacket.LookAndOnGround(fArray[0], fArray[1], minecraftClient.player.isOnGround(), minecraftClient.player.horizontalCollision));
             }
             minecraftClient.interactionManager.attackEntity((PlayerEntity)minecraftClient.player, attack.target);
             Swings.attack((LivingEntity)minecraftClient.player, Hand.field_5808);
@@ -548,7 +548,7 @@ public final class InteractionController {
         finally {
             p = false;
             if (bl) {
-                minecraftClient.player.networkHandler.sendPacket((Packet)new PlayerMoveC2SPacket$LookAndOnGround(minecraftClient.player.getYaw(), minecraftClient.player.getPitch(), minecraftClient.player.isOnGround(), minecraftClient.player.horizontalCollision));
+                minecraftClient.player.networkHandler.sendPacket((Packet)new PlayerMoveC2SPacket.LookAndOnGround(minecraftClient.player.getYaw(), minecraftClient.player.getPitch(), minecraftClient.player.isOnGround(), minecraftClient.player.horizontalCollision));
             }
         }
     }

@@ -1012,7 +1012,7 @@ implements BuildRun {
             return "Turn the builder off before moving the schematic.";
         }
         Object object = this.rB.crosshairTarget;
-        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult$Type.field_1332) {
+        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.field_1332) {
             return "Look at a block first.";
         }
         object = blockHitResult.getBlockPos().method_10093(blockHitResult.getSide());
@@ -1279,7 +1279,7 @@ implements BuildRun {
         if (p2.D == 0) {
             return;
         }
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         double d2 = (Double)this.Xn.getValue();
         double d3 = this.rB.player.getX();
         double d4 = this.rB.player.getY();
@@ -1315,7 +1315,7 @@ implements BuildRun {
         }
     }
 
-    private q.r h(p p2, int n2, BlockPos$Mutable mutable) {
+    private q.r h(p p2, int n2, BlockPos.Mutable mutable) {
         mutable.set(p2.A[n2]);
         BlockState blockState = p2.g(n2);
         q.r r10 = !this.rB.world.isChunkLoaded(mutable) ? q.r.p : (blockState == null ? q.r.c : com.blacklist.loader.features.automation.q.V(blockState, this.rB.world.getBlockState(mutable)));
@@ -1878,7 +1878,7 @@ implements BuildRun {
         if (this.UI.isEmpty()) {
             return;
         }
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         Iterator<Map.Entry<Integer, Integer>> iterator = this.UI.entrySet().iterator();
         while (iterator.hasNext()) {
             boolean bl;
@@ -2097,7 +2097,7 @@ implements BuildRun {
         Object object2;
         Object object3;
         int n2;
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         int n4 = this.rB.player.age;
         this.Ua.values().removeIf(n3 -> n3 <= n4);
         this.UJ.clear();
@@ -2200,7 +2200,7 @@ implements BuildRun {
         if (this.z3.isEmpty() || this.zh != null) {
             return;
         }
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (b.g g10 : List.copyOf(this.z3)) {
             boolean bl = false;
             if (g10.e().isEmpty()) continue;
@@ -2236,7 +2236,7 @@ implements BuildRun {
             return;
         }
         ArrayList<b.j> arrayList = new ArrayList<b.j>();
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (int i2 = 0; i2 < p2.D; ++i2) {
             object = p2.g(i2);
             if (object == null || p2.a[p2.N[i2]] != null || p2.W(i2) || !com.blacklist.loader.features.automation.q.Z((BlockState)object) || this.h(p2, i2, mutable) != q.r.y) continue;
@@ -2251,7 +2251,7 @@ implements BuildRun {
         }
         object = (n2, n3, n4) -> {
             int n5 = p2.x(n2, n3, n4);
-            return n5 >= 0 && !hashSet.contains(n5) && p2.g(n5) != null && p2.a[p2.N[n5]] == null && !p2.W(n5) && this.h(p2, n5, new BlockPos$Mutable()) == q.r.y;
+            return n5 >= 0 && !hashSet.contains(n5) && p2.g(n5) != null && p2.a[p2.N[n5]] == null && !p2.W(n5) && this.h(p2, n5, new BlockPos.Mutable()) == q.r.y;
         };
         this.z3.addAll(com.blacklist.loader.features.automation.b.F((n2, n3, n4) -> this.e(p2, n2, n3, n4), (b.h)object, arrayList, p2.G(), this.g() - 0.3));
         for (b.g g10 : this.z3) {
@@ -2610,7 +2610,7 @@ implements BuildRun {
     private void M(p p2) {
         b.j j2 = this.XA;
         BlockPos blockPos = new BlockPos(j2.b(), j2.k(), j2.i());
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         if (this.h(p2, j2.e(), mutable) != q.r.y) {
             this.Sn();
             return;
@@ -2709,7 +2709,7 @@ implements BuildRun {
         boolean bl2;
         b.j j2 = this.XA;
         BlockPos blockPos = new BlockPos(j2.b(), j2.k(), j2.i());
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         q.r r10 = this.h(p2, j2.e(), mutable);
         BlockState blockState = p2.g(j2.e());
         boolean bl3 = this.f == com.blacklist.loader.features.automation.ze.i.E ? r10 == q.r.N && com.blacklist.loader.features.automation.q.o(blockState, this.rB.world.getBlockState(blockPos)) > 0 : (bl2 = r10 == q.r.c && !this.zQ.contains(j2.e()) && this.zo == null);
@@ -3130,7 +3130,7 @@ implements BuildRun {
 
     private boolean u() {
         BlockPos blockPos = this.Sj();
-        for (Direction direction2 : Direction$Type.field_11062) {
+        for (Direction direction2 : Direction.Type.field_11062) {
             BlockPos blockPos2 = blockPos.method_10093(direction2);
             if (!this.R(blockPos2) || !this.R(blockPos2.method_10074()) || !this.R(blockPos2.method_10087(2))) continue;
             return true;
@@ -3419,7 +3419,7 @@ implements BuildRun {
 
     private List<b.j> I(p p2, int n2) {
         ArrayList<b.j> arrayList = new ArrayList<b.j>();
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         int n3 = Math.min(this.E + n2, p2.V.length - 1);
         for (int i2 = p2.V[this.E]; i2 < p2.V[n3]; ++i2) {
             int n4 = p2.Z[i2];
@@ -3478,7 +3478,7 @@ implements BuildRun {
 
     private int l(BlockPos blockPos) {
         int n2 = 0;
-        for (Direction direction2 : Direction$Type.field_11062) {
+        for (Direction direction2 : Direction.Type.field_11062) {
             if (!this.R(blockPos.method_10093(direction2))) continue;
             ++n2;
         }
@@ -3536,7 +3536,7 @@ implements BuildRun {
         if ((nArray = com.blacklist.loader.features.automation.b.t(new z6(blockState -> -1, false), arrayList, blockPos.getX(), blockPos.getY(), blockPos.getZ(), 3, this.g(), p2::J, (j2, n2, n3, n4) -> this.B(p2, j2, n2, n3, n4), hashSet)) == null) {
             return false;
         }
-        for (Direction direction2 : Direction$Type.field_11062) {
+        for (Direction direction2 : Direction.Type.field_11062) {
             if (direction2.getOffsetX() != nArray[0] || direction2.getOffsetZ() != nArray[1]) continue;
             this.rO = direction2;
         }
@@ -3764,7 +3764,7 @@ implements BuildRun {
     }
 
     private boolean S(p p2) {
-        if (this.h(p2, this.jF, new BlockPos$Mutable()) != q.r.N || this.rB.player.age - this.H > 400) {
+        if (this.h(p2, this.jF, new BlockPos.Mutable()) != q.r.N || this.rB.player.age - this.H > 400) {
             NativeMining.release((Module)this.t);
             this.O = null;
             return false;
@@ -3883,7 +3883,7 @@ implements BuildRun {
             case 2: {
                 boolean bl;
                 b.j j2 = this.rj.U();
-                boolean bl2 = bl = this.h(p2, j2.e(), new BlockPos$Mutable()) != q.r.y;
+                boolean bl2 = bl = this.h(p2, j2.e(), new BlockPos.Mutable()) != q.r.y;
                 if (!(bl || this.Ua.containsKey(j2.e()) || this.rT.contains(j2.e()) || this.rB.player.age - this.rH > 400)) {
                     return false;
                 }
@@ -4099,7 +4099,7 @@ implements BuildRun {
             return "";
         }
         StringBuilder stringBuilder = new StringBuilder();
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (b.j j2 : this.jZ.V()) {
             if (this.h(p2, j2.e(), mutable) != q.r.y) continue;
             String string = this.Ua.containsKey(j2.e()) || this.rT.contains(j2.e()) ? "set aside" : (this.r(p2, j2) == null ? "no click from here: " + this.A(p2, j2) : "click was possible");
@@ -4374,7 +4374,7 @@ implements BuildRun {
             this.rP.add(com.blacklist.loader.features.automation.m.L(this.jZ.o(), 0, this.jZ.J()));
         }
         if (this.jZ != null && this.Un != null && this.UQ == this.X0) {
-            BlockPos$Mutable mutable = new BlockPos$Mutable();
+            BlockPos.Mutable mutable = new BlockPos.Mutable();
             for (b.j j2 : this.jZ.V()) {
                 if (j2.e() < 0 || this.h(this.Un, j2.e(), mutable) != q.r.y) continue;
                 this.jf.add(j2.e());
@@ -4447,7 +4447,7 @@ implements BuildRun {
             return "Join a world first.";
         }
         Object object = this.rB.crosshairTarget;
-        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult$Type.field_1332 || !com.blacklist.loader.features.automation.ze.b(this.rB.world.getBlockState(blockHitResult.getBlockPos()))) {
+        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.field_1332 || !com.blacklist.loader.features.automation.ze.b(this.rB.world.getBlockState(blockHitResult.getBlockPos()))) {
             return "Look at a chest, barrel or shulker box first.";
         }
         object = blockHitResult.getBlockPos();
@@ -5535,7 +5535,7 @@ implements BuildRun {
             return;
         }
         BlockPos blockPos = this.rB.player.getBlockPos();
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (int i2 = Math.max(p2.K, blockPos.getX() - 8); i2 <= Math.min(p2.L, blockPos.getX() + 8); ++i2) {
             for (int i3 = Math.max(p2.h, blockPos.getY() - 8); i3 <= Math.min(p2.G, blockPos.getY() + 8); ++i3) {
                 for (int i4 = Math.max(p2.r, blockPos.getZ() - 8); i4 <= Math.min(p2.S, blockPos.getZ() + 8); ++i4) {
@@ -5882,7 +5882,7 @@ implements BuildRun {
                 BlockHitResult blockHitResult;
                 Vec3d vec3d3;
                 BlockPos blockPos3;
-                if (i2 == 0 && i3 == 0 || i2 * i2 + i3 * i3 >= n2 || !this.u(p2, blockPos3 = blockPos.method_10069(i2, 0, i3)) || vec3d.squaredDistanceTo(vec3d3 = new Vec3d((double)blockPos3.getX() + 0.5, blockPos3.getY(), (double)blockPos3.getZ() + 0.5)) > d2 * d2 || (blockHitResult = this.rB.world.raycast(new RaycastContext(vec3d, vec3d2 = vec3d3.add(vec3d3.subtract(vec3d).normalize().multiply(0.1)), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.rB.player))).getType() != HitResult$Type.field_1332 || !blockHitResult.getBlockPos().equals(blockPos3.method_10074()) || blockHitResult.getSide() != Direction.field_11036) continue;
+                if (i2 == 0 && i3 == 0 || i2 * i2 + i3 * i3 >= n2 || !this.u(p2, blockPos3 = blockPos.method_10069(i2, 0, i3)) || vec3d.squaredDistanceTo(vec3d3 = new Vec3d((double)blockPos3.getX() + 0.5, blockPos3.getY(), (double)blockPos3.getZ() + 0.5)) > d2 * d2 || (blockHitResult = this.rB.world.raycast(new RaycastContext(vec3d, vec3d2 = vec3d3.add(vec3d3.subtract(vec3d).normalize().multiply(0.1)), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.rB.player))).getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals(blockPos3.method_10074()) || blockHitResult.getSide() != Direction.field_11036) continue;
                 blockPos2 = blockPos3;
                 n2 = i2 * i2 + i3 * i3;
             }
@@ -6448,7 +6448,7 @@ implements BuildRun {
         int n2;
         TreeMap<Integer, Integer> treeMap = new TreeMap<Integer, Integer>();
         TreeMap<String, Integer> treeMap2 = new TreeMap<String, Integer>();
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         int n3 = 0;
         int n4 = 0;
         for (n2 = 0; n2 < p2.D; ++n2) {

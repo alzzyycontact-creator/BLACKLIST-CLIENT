@@ -26,7 +26,7 @@ extends GeometrySink {
 
     @FunctionalInterface
     public static interface Emitter {
-        public void emit(MatrixStack$Entry var1, VertexConsumer var2);
+        public void emit(MatrixStack.Entry var1, VertexConsumer var2);
     }
 
     public static enum Stage {

@@ -29,7 +29,7 @@ public class ArrowInputMixin {
     @WrapOperation(method={"handleInputEvents"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V")})
     private void P(ClientPlayNetworkHandler clientPlayNetworkHandler, Packet<?> packet, Operation<Void> operation) {
         PlayerActionC2SPacket playerActionC2SPacket;
-        if (packet instanceof PlayerActionC2SPacket && (playerActionC2SPacket = (PlayerActionC2SPacket)packet).getAction() == PlayerActionC2SPacket$Action.field_12969 && RigHooks.swapHands()) {
+        if (packet instanceof PlayerActionC2SPacket && (playerActionC2SPacket = (PlayerActionC2SPacket)packet).getAction() == PlayerActionC2SPacket.Action.field_12969 && RigHooks.swapHands()) {
             return;
         }
         operation.call(new Object[]{clientPlayNetworkHandler, packet});

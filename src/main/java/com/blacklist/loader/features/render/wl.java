@@ -88,7 +88,7 @@ public final class wl {
 
     public MutableText v(String string, int n2, int n3, int n4, double d2) {
         MutableText mutableText = Text.literal(string + "\nChunk " + n2 + ", " + n3 + "\nClick to copy coordinates");
-        MutableText mutableText2 = Text.empty().styled(style -> style.withClickEvent(new ClickEvent$CopyToClipboard(this.e())).withHoverEvent(new HoverEvent$ShowText(mutableText)));
+        MutableText mutableText2 = Text.empty().styled(style -> style.withClickEvent(new ClickEvent.CopyToClipboard(this.e())).withHoverEvent(new HoverEvent.ShowText(mutableText)));
         mutableText2.append(wl.B("[", 0x555555)).append(Text.literal("Blacklist").styled(style -> style.withColor(0xFF55FF).withBold(true))).append(wl.B("] ", 0x555555));
         mutableText2.append(wl.B(this.c, n4 & 0xFFFFFF)).append(wl.B(g, 0x555555)).append(wl.B(this.M(), 0xFFFFFF));
         mutableText2.append(wl.B(g, 0x555555)).append(wl.B(Math.round(d2) + "m", 0xAAAAAA));

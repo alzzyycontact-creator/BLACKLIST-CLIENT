@@ -162,7 +162,7 @@ implements DashboardScreen {
     public void render(DrawContext drawContext, int n, int n2, float f) {
         this.entranceFrame();
         MenuEntrance.Mark mark = this.C.mark(this.n, this.l());
-        if (this.l().softParticles && this.l()) {
+        if (this.l().softParticles && this.l2()) {
             this.P(drawContext);
         }
         drawContext.createNewRootLayer();
@@ -366,7 +366,7 @@ implements DashboardScreen {
         this.client.setScreen(screen);
     }
 
-    private boolean l() {
+    private boolean l2() {
         return this.l().motion && this.l().menuQuality != CinematicSettings.Quality.STATIC && (Double)this.client.options.getPanoramaSpeed().getValue() > 0.0;
     }
 
@@ -460,7 +460,7 @@ implements DashboardScreen {
         this.blur();
         this.b.replay();
         this.H();
-        BlacklistLog.info("Menu", "Logo clicked; rewinding the entrance to the welcome pose ({})", this.l() ? "animated" : "reduced motion");
+        BlacklistLog.info("Menu", "Logo clicked; rewinding the entrance to the welcome pose ({})", this.l2() ? "animated" : "reduced motion");
     }
 
     public boolean charTyped(CharInput charInput) {

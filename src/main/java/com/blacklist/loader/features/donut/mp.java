@@ -433,7 +433,7 @@ public final class mp {
             Generic3x3ContainerScreenHandler var5_6 = (Generic3x3ContainerScreenHandler)var7_5;
             if (var5_6.syncId == this.x && this.b.get(this.U) == var1_1) {
                 var4_4 = this.U;
-            } else if ((var7_5 = var2_2.crosshairTarget) instanceof BlockHitResult && (var6_7 = (BlockHitResult)var7_5).getType() == HitResult$Type.field_1332) {
+            } else if ((var7_5 = var2_2.crosshairTarget) instanceof BlockHitResult && (var6_7 = (BlockHitResult)var7_5).getType() == HitResult.Type.field_1332) {
                 var4_4 = this.m(var2_2, var6_7.getBlockPos());
             }
         }
@@ -639,7 +639,7 @@ public final class mp {
             return;
         }
         Object object = minecraftClient.crosshairTarget;
-        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult$Type.field_1332) {
+        if (!(object instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)object).getType() != HitResult.Type.field_1332) {
             this.W = false;
             return;
         }

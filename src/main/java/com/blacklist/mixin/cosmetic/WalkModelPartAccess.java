@@ -21,6 +21,6 @@ public interface WalkModelPartAccess {
     public Map<String, ModelPart> blacklistWalkChildren();
 
     @Accessor(value="cuboids")
-    public List<ModelPart$Cuboid> blacklistWalkCubes();
+    public List<ModelPart.Cuboid> blacklistWalkCubes();
 }
 

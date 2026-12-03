@@ -101,7 +101,7 @@ public final class TerrainVertexTags {
         x.remove();
         B.remove();
         if (Z && TerrainMaterials.snowTagsAvailable() && blockState.getFluidState().isEmpty() && !(voxelShape = blockState.getCollisionShape(blockView, blockPos)).isEmpty()) {
-            f4 = (float)voxelShape.getMax(Direction$Axis.field_11052);
+            f4 = (float)voxelShape.getMax(Direction.Axis.field_11052);
             bl = blockView.getBlockState(blockPos.up()).isSideSolidFullSquare(blockView, blockPos.up(), Direction.field_11033);
             ArrayList<Box> arrayList = new ArrayList<Box>();
             if (!bl) {
@@ -295,7 +295,7 @@ public final class TerrainVertexTags {
         if (n == 1 && !TerrainVertexTags.q(blockState)) {
             return -1.0f;
         }
-        BlockPos$Mutable mutable = blockPos.mutableCopy();
+        BlockPos.Mutable mutable = blockPos.mutableCopy();
         if (n == 1) {
             boolean bl = false;
             for (n3 = 0; n3 < 24; ++n3) {
@@ -314,7 +314,7 @@ public final class TerrainVertexTags {
             }
         } else {
             int n4;
-            BlockPos$Mutable mutable2 = blockPos.mutableCopy();
+            BlockPos.Mutable mutable2 = blockPos.mutableCopy();
             for (n4 = 0; n4 < 24 && TerrainVertexTags.u(blockView.getBlockState(mutable2.up())) == 4; ++n4) {
                 mutable2.move(0, 1, 0);
             }

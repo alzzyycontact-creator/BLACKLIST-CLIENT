@@ -42,7 +42,7 @@ extends SpecialGuiElementRenderer<PlayerSkinGuiElementRenderState> {
     @Unique
     private final Matrix4f c = new Matrix4f();
 
-    protected MenuCosmeticsSkinMixin(VertexConsumerProvider$Immediate immediate) {
+    protected MenuCosmeticsSkinMixin(VertexConsumerProvider.Immediate immediate) {
         super(immediate);
     }
 

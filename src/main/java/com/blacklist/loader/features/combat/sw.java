@@ -124,7 +124,7 @@ public final class sw {
             for (double d8 = 0.0; d8 <= 1.0; d8 += d3) {
                 for (double d9 = 0.0; d9 <= 1.0; d9 += d4) {
                     Vec3d vec3d3 = new Vec3d(MathHelper.lerp(d7, box.minX, box.maxX) + d5, MathHelper.lerp(d8, box.minY, box.maxY), MathHelper.lerp(d9, box.minZ, box.maxZ) + d6);
-                    if ((box2 == null || box2.raycast(vec3d3, vec3d).isEmpty()) && entity.getEntityWorld().raycast(new RaycastContext(vec3d3, vec3d, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, entity)).getType() == HitResult$Type.field_1333) {
+                    if ((box2 == null || box2.raycast(vec3d3, vec3d).isEmpty()) && entity.getEntityWorld().raycast(new RaycastContext(vec3d3, vec3d, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, entity)).getType() == HitResult.Type.field_1333) {
                         ++n2;
                     }
                     ++n3;

@@ -202,7 +202,7 @@ extends Module {
         this.h = AimAssist.mc.world;
     }
 
-    private String Y() {
+    private String Y2() {
         MouseAssist mouseAssist = this.a();
         return mouseAssist == null ? "" : mouseAssist.nearestRejection(AimAssist.mc.player, (Double)this.D.getValue(), (Double)this.l.getValue());
     }
@@ -219,7 +219,7 @@ extends Module {
 
     private void S() {
         if (this.A.equals(u)) {
-            this.z = this.Y();
+            this.z = this.Y2();
         }
         String string = this.A + this.z;
         long l = System.nanoTime() / 1000000L;

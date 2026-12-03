@@ -81,7 +81,7 @@ implements ToolSwitch {
             return false;
         }
         object = minecraftClient.world.getBlockState(blockPos);
-        if (((AbstractBlock$AbstractBlockState)object).isAir() || ((AbstractBlock$AbstractBlockState)object).getHardness(minecraftClient.world, blockPos) <= 0.0f) {
+        if (((AbstractBlock.AbstractBlockState)object).isAir() || ((AbstractBlock.AbstractBlockState)object).getHardness(minecraftClient.world, blockPos) <= 0.0f) {
             return false;
         }
         PlayerInventory playerInventory = minecraftClient.player.getInventory();

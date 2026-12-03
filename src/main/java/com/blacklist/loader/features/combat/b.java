@@ -1030,14 +1030,14 @@ implements ElytraMaceRun {
 
     private double C(double d2, double d3, double d4, double d5) {
         double d6 = Double.NEGATIVE_INFINITY;
-        BlockPos$Mutable mutable = new BlockPos$Mutable();
+        BlockPos.Mutable mutable = new BlockPos.Mutable();
         for (double d7 : new double[]{-0.3, 0.3}) {
             block1: for (double d8 : new double[]{-0.3, 0.3}) {
                 for (int i2 = MathHelper.floor(d4); i2 >= MathHelper.floor(d5); --i2) {
                     mutable.set(MathHelper.floor(d2 + d7), i2, MathHelper.floor(d3 + d8));
                     VoxelShape voxelShape = this.dz.world.getBlockState(mutable).getCollisionShape(this.dz.world, mutable);
                     if (voxelShape.isEmpty()) continue;
-                    d6 = Math.max(d6, (double)i2 + voxelShape.getMax(Direction$Axis.field_11052));
+                    d6 = Math.max(d6, (double)i2 + voxelShape.getMax(Direction.Axis.field_11052));
                     continue block1;
                 }
             }

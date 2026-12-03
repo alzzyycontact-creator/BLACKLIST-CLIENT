@@ -51,7 +51,7 @@ public final class sb {
             return 0.0f;
         }
         World world = livingEntity.getEntityWorld();
-        return sb.r(vec3d3, livingEntity.getBoundingBox(), blockPos, blockPos2, (vec3d, vec3d2) -> world.raycast(new RaycastContext((Vec3d)vec3d, (Vec3d)vec3d2, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, livingEntity)));
+        return sb.r(vec3d3, livingEntity.getBoundingBox(), blockPos, blockPos2, (vec3d, vec3d2) -> world.raycast(new RaycastContext((Vec3d)vec3d, (Vec3d)vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, livingEntity)));
     }
 
     public static List<BlockPos> x(BlockPos blockPos, Vec3d vec3d) {
@@ -86,7 +86,7 @@ public final class sb {
                     boolean bl;
                     Vec3d vec3d2 = new Vec3d(MathHelper.lerp(d7, box.minX, box.maxX) + d5, MathHelper.lerp(d8, box.minY, box.maxY), MathHelper.lerp(d9, box.minZ, box.maxZ) + d6);
                     BlockHitResult blockHitResult = biFunction.apply(vec3d2, vec3d);
-                    boolean bl2 = bl = blockHitResult.getType() == HitResult$Type.field_1333;
+                    boolean bl2 = bl = blockHitResult.getType() == HitResult.Type.field_1333;
                     if ((bl || blockHitResult.getBlockPos().equals(blockPos)) && (box2 == null || !box2.contains(vec3d2) && box2.raycast(vec3d2, bl ? vec3d : blockHitResult.getPos()).isEmpty())) {
                         ++n2;
                     }

@@ -46,7 +46,7 @@ extends Module {
         SpinBot.getMc();
         this.H = this.Z();
         if (this.H != null) {
-            this.H.start(this.Z());
+            this.H.start(this.Z2());
         }
         BlacklistLog.info(this.getName(), "Enabled: client-side model spin at {} degrees/s, {}", this.u.getValue(), this.b.getValue());
     }
@@ -65,12 +65,12 @@ extends Module {
         }
         if (modelSpin != this.H) {
             this.H = modelSpin;
-            modelSpin.start(this.Z());
+            modelSpin.start(this.Z2());
         }
         modelSpin.tick(((Double)this.u.getValue()).floatValue(), this.b.is("Clockwise"));
     }
 
-    private float Z() {
+    private float Z2() {
         return SpinBot.mc.player == null ? 0.0f : SpinBot.mc.player.bodyYaw;
     }
 

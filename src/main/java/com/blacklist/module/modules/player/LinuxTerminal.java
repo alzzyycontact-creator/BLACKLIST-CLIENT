@@ -103,7 +103,7 @@ implements WorldInput.Panel {
     private static final int x = -12959925;
     private static final Identifier d = Identifier.of((String)"blacklist-client", (String)"dynamic/linux_terminal");
     private static final Identifier Y = Identifier.of((String)"minecraft", (String)"font/unifont.zip");
-    private static final Style p = Style.EMPTY.withFont((StyleSpriteSource)new StyleSpriteSource$Font(Identifier.of((String)"minecraft", (String)"uniform")));
+    private static final Style p = Style.EMPTY.withFont((StyleSpriteSource)new StyleSpriteSource.Font(Identifier.of((String)"minecraft", (String)"uniform")));
     private final NumberSetting K = this.addSetting(new NumberSetting("Distance", "How far in front of you the terminal opens, in blocks", 1.6, 1.0, 4.0, 0.1));
     private final NumberSetting P = this.addSetting(new NumberSetting("Panel Size", "Height of the terminal in blocks", 1.1, 0.5, 3.0, 0.1));
     private final StringSetting B = this.addSetting(new StringSetting("User", "Name in the prompt and in fastfetch", "blacklist").placeholder("blacklist"));
@@ -155,11 +155,11 @@ implements WorldInput.Panel {
         this.A = false;
         this.t = 0;
         this.C.reset(0.0);
-        this.T();
+        this.T2();
         BlacklistLog.info("Terminal", "Blacklist Linux Terminal closed", new Object[0]);
     }
 
-    private void T() {
+    private void T2() {
         if (this.m != null) {
             try {
                 LinuxTerminal.getMc().getTextureManager().destroyTexture(d);
@@ -430,8 +430,8 @@ implements WorldInput.Panel {
         for (double[] dArray : dArrayArray) {
             double[] dArray2 = this.c.point(dArray[0] * d, dArray[1] * d2);
             Vec3d vec3d2 = new Vec3d(dArray2[0], dArray2[1], dArray2[2]);
-            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_23142, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-            if (blockHitResult.getType() != HitResult$Type.field_1333 && !(blockHitResult.getPos().distanceTo(vec3d) >= vec3d2.distanceTo(vec3d) - 0.05)) continue;
+            BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_23142, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+            if (blockHitResult.getType() != HitResult.Type.field_1333 && !(blockHitResult.getPos().distanceTo(vec3d) >= vec3d2.distanceTo(vec3d) - 0.05)) continue;
             ++n;
         }
         return (double)n / (double)dArrayArray.length;
@@ -439,7 +439,7 @@ implements WorldInput.Panel {
 
     private boolean Y(Vec3d vec3d, double d, double d2) {
         HitResult hitResult = LinuxTerminal.getMc().crosshairTarget;
-        if (hitResult == null || hitResult.getType() == HitResult$Type.field_1333) {
+        if (hitResult == null || hitResult.getType() == HitResult.Type.field_1333) {
             return false;
         }
         double[] dArray = this.c.point(d, d2);
@@ -501,7 +501,7 @@ implements WorldInput.Panel {
         }
         catch (RuntimeException runtimeException) {
             this.w = true;
-            this.T();
+            this.T2();
             BlacklistLog.error("Terminal", "Terminal texture failed; drawing with the uniform font until it is reopened", runtimeException);
             return false;
         }

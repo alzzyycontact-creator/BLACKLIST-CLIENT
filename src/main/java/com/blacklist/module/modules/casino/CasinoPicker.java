@@ -167,7 +167,7 @@ public final class CasinoPicker {
             BlockHitResult blockHitResult;
             BlockPick blockPick = (BlockPick)pick;
             pick = minecraftClient.crosshairTarget;
-            if (pick instanceof BlockHitResult && (blockHitResult = (BlockHitResult)pick).getType() == HitResult$Type.field_1332) {
+            if (pick instanceof BlockHitResult && (blockHitResult = (BlockHitResult)pick).getType() == HitResult.Type.field_1332) {
                 boolean bl = blockPick.valid().test(minecraftClient.world.getBlockState(blockHitResult.getBlockPos()));
                 GizmoDrawing.box((Box)CasinoPicker.o(blockHitResult.getBlockPos()), (DrawStyle)DrawStyle.stroked((int)(bl ? -13180806 : -2074034), (float)2.5f)).ignoreOcclusion();
             }
@@ -194,7 +194,7 @@ public final class CasinoPicker {
             return false;
         }
         HitResult hitResult = minecraftClient.crosshairTarget;
-        if (!(hitResult instanceof BlockHitResult) || (pick = (BlockHitResult)hitResult).getType() != HitResult$Type.field_1332) {
+        if (!(hitResult instanceof BlockHitResult) || (pick = (BlockHitResult)hitResult).getType() != HitResult.Type.field_1332) {
             CasinoPicker.u(minecraftClient, blockPick.prompt());
             return true;
         }

@@ -528,7 +528,7 @@ implements Headwear {
         }
     }
 
-    private static void w(MatrixStack$Entry entry, VertexConsumer vertexConsumer, wf wf2, ChinaHat.HornLook hornLook, boolean bl) {
+    private static void w(MatrixStack.Entry entry, VertexConsumer vertexConsumer, wf wf2, ChinaHat.HornLook hornLook, boolean bl) {
         wf2.d((d2, d3, d4, d5, d6, d7, n2) -> {
             float f2 = (float)Math.cos(d7);
             float f3 = (float)Math.sin(d7);
@@ -545,11 +545,11 @@ implements Headwear {
         }, bl, hornLook.fire(), hornLook.core(), hornLook.style().ember, 1.0);
     }
 
-    private static /* synthetic */ void T(wf wf2, ChinaHat.HornLook hornLook, boolean bl, MatrixStack$Entry entry, VertexConsumer vertexConsumer) {
+    private static /* synthetic */ void T(wf wf2, ChinaHat.HornLook hornLook, boolean bl, MatrixStack.Entry entry, VertexConsumer vertexConsumer) {
         bp.w(entry, vertexConsumer, wf2, hornLook, bl);
     }
 
-    private static /* synthetic */ void p(Matrix4f matrix4f, wq.r r10, double d2, MatrixStack$Entry entry, VertexConsumer vertexConsumer) {
+    private static /* synthetic */ void p(Matrix4f matrix4f, wq.r r10, double d2, MatrixStack.Entry entry, VertexConsumer vertexConsumer) {
         wq.R(vertexConsumer, new Matrix4f((Matrix4fc)entry.getPositionMatrix()).mul((Matrix4fc)matrix4f), r10, d2);
     }
 

@@ -223,8 +223,8 @@ implements BucketLanding {
     private Vec3d c(float f2, float f3) {
         Vec3d vec3d;
         Vec3d vec3d2 = this.eV.getEyePos();
-        BlockHitResult blockHitResult = this.R.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(Vec3d.fromPolar(f3, f2).multiply(this.eV.getBlockInteractionRange())), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.eV));
-        return blockHitResult.getType() == HitResult$Type.field_1332 ? blockHitResult.getPos() : null;
+        BlockHitResult blockHitResult = this.R.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(Vec3d.fromPolar(f3, f2).multiply(this.eV.getBlockInteractionRange())), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.eV));
+        return blockHitResult.getType() == HitResult.Type.field_1332 ? blockHitResult.getPos() : null;
     }
 
     private boolean G() {

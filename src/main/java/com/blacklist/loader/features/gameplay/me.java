@@ -247,8 +247,8 @@ implements WaterDrain {
 
     private boolean F(BlockPos blockPos, Vec3d vec3d, Vec3d vec3d2, double d2) {
         Vec3d vec3d3 = vec3d.add(vec3d2.normalize().multiply(d2));
-        BlockHitResult blockHitResult = this.g.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1345, this.q));
-        return blockHitResult.getType() == HitResult$Type.field_1332 && blockHitResult.getBlockPos().equals(blockPos);
+        BlockHitResult blockHitResult = this.g.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1345, this.q));
+        return blockHitResult.getType() == HitResult.Type.field_1332 && blockHitResult.getBlockPos().equals(blockPos);
     }
 
     private boolean e() {

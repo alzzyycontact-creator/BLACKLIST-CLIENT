@@ -285,8 +285,8 @@ public final class ElytraControl {
         }
         Vec3d vec3d = clientPlayerEntity.getEyePos();
         Vec3d vec3d2 = vec3d.add(clientPlayerEntity.getRotationVector().multiply(d));
-        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, (Entity)clientPlayerEntity));
-        return blockHitResult.getType() == HitResult$Type.field_1332;
+        BlockHitResult blockHitResult = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, (Entity)clientPlayerEntity));
+        return blockHitResult.getType() == HitResult.Type.field_1332;
     }
 
     public static boolean boosting(ClientPlayerEntity clientPlayerEntity) {
@@ -406,7 +406,7 @@ public final class ElytraControl {
         if (clientPlayerEntity == null || !clientPlayerEntity.checkGliding()) {
             return false;
         }
-        ClientCommandC2SPacket clientCommandC2SPacket = new ClientCommandC2SPacket((Entity)clientPlayerEntity, ClientCommandC2SPacket$Mode.field_12982);
+        ClientCommandC2SPacket clientCommandC2SPacket = new ClientCommandC2SPacket((Entity)clientPlayerEntity, ClientCommandC2SPacket.Mode.field_12982);
         if (!CombatServices.holdGlideStart(clientCommandC2SPacket)) {
             clientPlayerEntity.networkHandler.sendPacket((Packet)clientCommandC2SPacket);
         }

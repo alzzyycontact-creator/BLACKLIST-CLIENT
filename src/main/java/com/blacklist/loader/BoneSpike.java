@@ -23,7 +23,7 @@ extends AutoCloseable {
 
     public void submit(MatrixStack var1, RenderCommandQueue var2, ModelPart var3, KorbloxLook var4, int var5, int var6, boolean var7);
 
-    public void render(MatrixStack var1, VertexConsumerProvider$Immediate var2, ModelPart var3, KorbloxLook var4, int var5, int var6, boolean var7);
+    public void render(MatrixStack var1, VertexConsumerProvider.Immediate var2, ModelPart var3, KorbloxLook var4, int var5, int var6, boolean var7);
 
     @Override
     default public void close() {

@@ -216,8 +216,8 @@ implements RodThrow {
         for (int i2 = 0; i2 < 20; ++i2) {
             Vec3d vec3d;
             Vec3d vec3d2 = s10.P();
-            BlockHitResult blockHitResult = this.w.raycast(new RaycastContext(vec3d2, vec3d = s10.f(), RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1347, this.Y));
-            double d2 = blockHitResult.getType() == HitResult$Type.field_1333 ? Double.POSITIVE_INFINITY : vec3d2.squaredDistanceTo(blockHitResult.getPos());
+            BlockHitResult blockHitResult = this.w.raycast(new RaycastContext(vec3d2, vec3d = s10.f(), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1347, this.Y));
+            double d2 = blockHitResult.getType() == HitResult.Type.field_1333 ? Double.POSITIVE_INFINITY : vec3d2.squaredDistanceTo(blockHitResult.getPos());
             Entity entity3 = null;
             for (Entity entity4 : list) {
                 Box box = entity4.getBoundingBox().offset(sp.H(sh.h(entity4), i2)).expand(sp.F(i2));
@@ -226,7 +226,7 @@ implements RodThrow {
                 d2 = d3;
                 entity3 = entity4;
             }
-            if (entity3 != null || blockHitResult.getType() != HitResult$Type.field_1333) {
+            if (entity3 != null || blockHitResult.getType() != HitResult.Type.field_1333) {
                 return entity3;
             }
             s10 = s10.m();
@@ -409,7 +409,7 @@ implements RodThrow {
             this.l.L(System.nanoTime());
             return;
         }
-        if (!this.U() || !this.X(this.t) || !CombatHotbarReturn.available((Module)this.q) || !CombatPortSupport.handsFree((MinecraftClient)this.J, (ClientPlayerEntity)this.Y) || CombatPortSupport.rightClickComing((MinecraftClient)this.J) || CombatPortSupport.clickPending((MinecraftClient)this.J) || this.J.options.attackKey.isPressed() && this.J.crosshairTarget != null && this.J.crosshairTarget.getType() == HitResult$Type.field_1332) {
+        if (!this.U() || !this.X(this.t) || !CombatHotbarReturn.available((Module)this.q) || !CombatPortSupport.handsFree((MinecraftClient)this.J, (ClientPlayerEntity)this.Y) || CombatPortSupport.rightClickComing((MinecraftClient)this.J) || CombatPortSupport.clickPending((MinecraftClient)this.J) || this.J.options.attackKey.isPressed() && this.J.crosshairTarget != null && this.J.crosshairTarget.getType() == HitResult.Type.field_1332) {
             this.H("Your input takes priority", true);
             return;
         }

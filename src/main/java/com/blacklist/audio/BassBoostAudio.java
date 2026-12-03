@@ -161,7 +161,7 @@ public final class BassBoostAudio {
         Y = 0;
     }
 
-    public static void sync(Tuning tuning, Executor executor, Map<SoundInstance, Channel$SourceManager> map) {
+    public static void sync(Tuning tuning, Executor executor, Map<SoundInstance, Channel.SourceManager> map) {
         if (!Z || Objects.equals(tuning, S)) {
             return;
         }
@@ -169,7 +169,7 @@ public final class BassBoostAudio {
         S = tuning;
         executor.execute(() -> BassBoostAudio.G(tuning));
         if (tuning2 == null || tuning == null || tuning2.music != tuning.music || tuning2.game != tuning.game || tuning2.menu != tuning.menu) {
-            for (Map.Entry<SoundInstance, Channel$SourceManager> entry : map.entrySet()) {
+            for (Map.Entry<SoundInstance, Channel.SourceManager> entry : map.entrySet()) {
                 boolean bl = tuning != null && tuning.covers(entry.getKey().getCategory());
                 entry.getValue().run(source2 -> BassBoostAudio.y(source2, bl));
             }
@@ -181,7 +181,7 @@ public final class BassBoostAudio {
         }
     }
 
-    public static void started(SoundInstance soundInstance, Channel$SourceManager sourceManager) {
+    public static void started(SoundInstance soundInstance, Channel.SourceManager sourceManager) {
         boolean bl;
         if (!Z) {
             return;

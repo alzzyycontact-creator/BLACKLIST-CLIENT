@@ -63,7 +63,7 @@ public final class StreamProofRuntime {
     private static long v;
     private static final long d = 400L;
     private static DrawContext l;
-    private static List<GizmoCollectorImpl$Entry> u;
+    private static List<GizmoCollectorImpl.Entry> u;
     private static int q;
     private static boolean U;
     private static String M;
@@ -386,7 +386,7 @@ public final class StreamProofRuntime {
         }
     }
 
-    public static List<GizmoCollectorImpl$Entry> routeGizmos(List<GizmoCollectorImpl$Entry> list) {
+    public static List<GizmoCollectorImpl.Entry> routeGizmos(List<GizmoCollectorImpl.Entry> list) {
         if (!Q) {
             return list;
         }

@@ -27,12 +27,12 @@ import net.minecraft.client.MinecraftClient;
 
 public final class CapeTextures {
     private static final long C = 30000000000L;
-    private static final Map<String, CompletableFuture<AssetInfo$TextureAsset>> J = new HashMap<String, CompletableFuture<AssetInfo$TextureAsset>>();
+    private static final Map<String, CompletableFuture<AssetInfo.TextureAsset>> J = new HashMap<String, CompletableFuture<AssetInfo.TextureAsset>>();
     private static final Map<String, Long> c = new HashMap<String, Long>();
     private static PlayerSkinTextureDownloader v;
 
-    public static CompletableFuture<AssetInfo$TextureAsset> request(CapeCatalog.Cape cape) {
-        CompletableFuture<AssetInfo$TextureAsset> completableFuture = J.get(cape.hash());
+    public static CompletableFuture<AssetInfo.TextureAsset> request(CapeCatalog.Cape cape) {
+        CompletableFuture<AssetInfo.TextureAsset> completableFuture = J.get(cape.hash());
         if (!(completableFuture == null || completableFuture.isCompletedExceptionally() && CapeTextures.f(cape))) {
             return completableFuture;
         }
@@ -48,13 +48,13 @@ public final class CapeTextures {
                 CapeTextures.B(cape, path, throwable);
             }
         }, (Executor)minecraftClient);
-        J.put(cape.hash(), (CompletableFuture<AssetInfo$TextureAsset>)completionStage);
+        J.put(cape.hash(), (CompletableFuture<AssetInfo.TextureAsset>)completionStage);
         c.remove(cape.hash());
         return completionStage;
     }
 
-    public static AssetInfo$TextureAsset ready(CapeCatalog.Cape cape) {
-        CompletableFuture<AssetInfo$TextureAsset> completableFuture = CapeTextures.request(cape);
+    public static AssetInfo.TextureAsset ready(CapeCatalog.Cape cape) {
+        CompletableFuture<AssetInfo.TextureAsset> completableFuture = CapeTextures.request(cape);
         return completableFuture.isDone() && !completableFuture.isCompletedExceptionally() ? completableFuture.join() : null;
     }
 

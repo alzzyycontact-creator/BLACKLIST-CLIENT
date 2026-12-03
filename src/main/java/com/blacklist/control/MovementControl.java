@@ -41,18 +41,18 @@ public final class MovementControl {
 
     public static boolean physicalKeyDown(KeyBinding keyBinding) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        InputUtil$Key key = KeyBindingHelper.getBoundKeyOf((KeyBinding)keyBinding);
+        InputUtil.Key key = KeyBindingHelper.getBoundKeyOf((KeyBinding)keyBinding);
         if (key.getCode() < 0) {
             return false;
         }
         return switch (key.getCategory()) {
-            case InputUtil$Type.field_1668 -> {
+            case InputUtil.Type.field_1668 -> {
                 if (GLFW.glfwGetKey((long)minecraftClient.getWindow().getHandle(), (int)KeyCodes.toGlfw(key.getCode())) == 1) {
                     yield true;
                 }
                 yield false;
             }
-            case InputUtil$Type.field_1672 -> {
+            case InputUtil.Type.field_1672 -> {
                 if (GLFW.glfwGetMouseButton((long)minecraftClient.getWindow().getHandle(), (int)KeyCodes.buttonToGlfw(key.getCode())) == 1) {
                     yield true;
                 }

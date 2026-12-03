@@ -22,7 +22,7 @@ implements CrystalRemoval {
         if (!CrystalOptimizer.canBreak((PlayerEntity)playerEntity)) {
             return false;
         }
-        clientWorld.removeEntity(endCrystalEntity.getId(), Entity$RemovalReason.KILLED);
+        clientWorld.removeEntity(endCrystalEntity.getId(), Entity.RemovalReason.KILLED);
         return true;
     }
 }

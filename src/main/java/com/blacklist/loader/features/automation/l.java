@@ -51,7 +51,7 @@ implements AirPlacement {
         if (host.legit()) {
             BlockHitResult blockHitResult;
             Object object3 = this.y.crosshairTarget;
-            if (object3 instanceof BlockHitResult && (blockHitResult = (BlockHitResult)object3).getType() == HitResult$Type.field_1332) {
+            if (object3 instanceof BlockHitResult && (blockHitResult = (BlockHitResult)object3).getType() == HitResult.Type.field_1332) {
                 object3 = blockHitResult.getBlockPos().method_10093(blockHitResult.getSide());
                 PlacementControl.requestPlace((Module)host.module(), (BlockPos)object3, (Item)this.y.player.getMainHandStack().getItem(), (double)host.range(), (boolean)false, (boolean)false, () -> host.ready() && this.y.options.useKey.isPressed(), bl -> {
                     this.T = this.y.player.age + Math.max(4, host.delay());
@@ -62,7 +62,7 @@ implements AirPlacement {
         }
         Object object4 = null;
         Object object5 = this.y.crosshairTarget;
-        if (object5 instanceof BlockHitResult && ((BlockHitResult)(object2 = (BlockHitResult)object5)).getType() == HitResult$Type.field_1332 && PlacementControl.replaceable((BlockPos)(object5 = ((BlockHitResult)object2).getBlockPos().method_10093(((BlockHitResult)object2).getSide())))) {
+        if (object5 instanceof BlockHitResult && ((BlockHitResult)(object2 = (BlockHitResult)object5)).getType() == HitResult.Type.field_1332 && PlacementControl.replaceable((BlockPos)(object5 = ((BlockHitResult)object2).getBlockPos().method_10093(((BlockHitResult)object2).getSide())))) {
             object4 = object5;
         }
         if (object4 == null) {
@@ -94,7 +94,7 @@ implements AirPlacement {
     private BlockPos F(BlockPos blockPos) {
         Object object;
         HitResult hitResult = this.y.crosshairTarget;
-        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult$Type.field_1332 && ((BlockHitResult)object).getBlockPos().method_10093(((BlockHitResult)object).getSide()).equals(blockPos)) {
+        if (hitResult instanceof BlockHitResult && ((BlockHitResult)(object = (BlockHitResult)hitResult)).getType() == HitResult.Type.field_1332 && ((BlockHitResult)object).getBlockPos().method_10093(((BlockHitResult)object).getSide()).equals(blockPos)) {
             return blockPos;
         }
         object = this.y.player.getEyePos();

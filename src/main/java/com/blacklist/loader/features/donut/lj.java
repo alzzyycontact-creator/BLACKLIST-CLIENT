@@ -582,7 +582,7 @@ final class lj {
         BlockPos blockPos = this.R[0];
         object2 = minecraftClient.world.getBlockState(blockPos);
         object = Vec3d.ofCenter(blockPos);
-        if (((AbstractBlock$AbstractBlockState)object2).isOf(Blocks.field_10228) || ((AbstractBlock$AbstractBlockState)object2).isOf(Blocks.field_10200)) {
+        if (((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.field_10228) || ((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.field_10200)) {
             Direction direction = ((State)object2).get(DispenserBlock.FACING);
             object = ((Vec3d)object).add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
         }

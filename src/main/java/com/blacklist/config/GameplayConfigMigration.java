@@ -102,7 +102,7 @@ public final class GameplayConfigMigration {
                 GameplayConfigMigration.F(jsonObject2, string, jsonObject8.remove(string));
             }
         }
-        GameplayConfigMigration.D(jsonObject5);
+        GameplayConfigMigration.D2(jsonObject5);
         if (jsonObject5.has("Animations") && jsonObject5.get("Animations").isJsonObject()) {
             String string;
             String string4;
@@ -133,7 +133,7 @@ public final class GameplayConfigMigration {
         return jsonObject4;
     }
 
-    private static void D(JsonObject jsonObject) {
+    private static void D2(JsonObject jsonObject) {
         JsonObject jsonObject2;
         JsonElement jsonElement = jsonObject.get("KillAura");
         if (!(jsonElement instanceof JsonObject)) {

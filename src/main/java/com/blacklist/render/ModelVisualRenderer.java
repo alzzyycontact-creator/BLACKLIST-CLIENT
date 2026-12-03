@@ -119,7 +119,7 @@ implements InvocationHandler {
     private boolean m;
     private boolean C;
     private boolean T;
-    private MatrixStack$Entry P;
+    private MatrixStack.Entry P;
     private boolean t;
     private boolean v;
     private boolean z;
@@ -216,7 +216,7 @@ implements InvocationHandler {
     }
 
     public static Matrix4f headTransform(EntityRenderState entityRenderState, MatrixStack matrixStack) {
-        MatrixStack$Entry entry2 = ModelVisualRenderer.T(entityRenderState, matrixStack, false);
+        MatrixStack.Entry entry2 = ModelVisualRenderer.T(entityRenderState, matrixStack, false);
         if (entry2 == null && !ModelVisualRenderer.H.C) {
             ModelVisualRenderer.H.C = true;
             BlacklistLog.warn("ChinaHat", "Native head attachment unavailable for this renderer; cone uses upright fallback and cap is skipped, retry after world/resource cleanup", new Object[0]);
@@ -224,8 +224,8 @@ implements InvocationHandler {
         return entry2 == null ? null : new Matrix4f((Matrix4fc)entry2.getPositionMatrix());
     }
 
-    public static MatrixStack$Entry bodyPose(EntityRenderState entityRenderState, MatrixStack matrixStack) {
-        MatrixStack$Entry entry2 = ModelVisualRenderer.T(entityRenderState, matrixStack, true);
+    public static MatrixStack.Entry bodyPose(EntityRenderState entityRenderState, MatrixStack matrixStack) {
+        MatrixStack.Entry entry2 = ModelVisualRenderer.T(entityRenderState, matrixStack, true);
         if (entry2 == null && !ModelVisualRenderer.H.T) {
             ModelVisualRenderer.H.T = true;
             BlacklistLog.warn("Wings", "Native body attachment unavailable for this renderer; Luminous uses its upright fallback and Ender Dragon is skipped, retry after world/resource cleanup", new Object[0]);
@@ -236,7 +236,7 @@ implements InvocationHandler {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    private static MatrixStack$Entry T(EntityRenderState entityRenderState, MatrixStack matrixStack, boolean bl) {
+    private static MatrixStack.Entry T(EntityRenderState entityRenderState, MatrixStack matrixStack, boolean bl) {
         Vec3d vec3d;
         ModelVisualRenderer modelVisualRenderer = H;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
@@ -248,7 +248,7 @@ implements InvocationHandler {
         modelVisualRenderer.P = null;
         try {
             minecraftClient.getEntityRenderDispatcher().render(entityRenderState, modelVisualRenderer.r, entityRenderState.x - vec3d.x, entityRenderState.y - vec3d.y, entityRenderState.z - vec3d.z, modelVisualRenderer.k, modelVisualRenderer.F);
-            MatrixStack$Entry entry2 = modelVisualRenderer.P;
+            MatrixStack.Entry entry2 = modelVisualRenderer.P;
             return entry2;
         }
         finally {
@@ -389,7 +389,7 @@ implements InvocationHandler {
                 MatrixStack matrixStack2 = (MatrixStack)objectArray[0];
                 int[] nArray = (int[])objectArray[5];
                 RenderLayer renderLayer2 = (RenderLayer)objectArray[7];
-                RenderSetup$TextureSpec textureSpec = (RenderSetup$TextureSpec)renderLayer2.renderSetup.textures.get("Sampler0");
+                RenderSetup.TextureSpec textureSpec = (RenderSetup.TextureSpec)renderLayer2.renderSetup.textures.get("Sampler0");
                 if (textureSpec == null) {
                     return null;
                 }
@@ -407,7 +407,7 @@ implements InvocationHandler {
                 RenderLayer renderLayer3 = (RenderLayer)objectArray[1];
                 VertexConsumer vertexConsumer3 = this.x(renderLayer3);
                 if (vertexConsumer3 == null) return null;
-                ((OrderedRenderCommandQueue$Custom)objectArray[2]).render(((MatrixStack)objectArray[0]).peek(), vertexConsumer3);
+                ((OrderedRenderCommandQueue.Custom)objectArray[2]).render(((MatrixStack)objectArray[0]).peek(), vertexConsumer3);
                 return null;
             }
             case "toString": {
@@ -437,13 +437,13 @@ implements InvocationHandler {
         if (classArray.length == 9 && classArray[0] == MatrixStack.class && classArray[1] == ItemDisplayContext.class) {
             return "submitItem";
         }
-        if (classArray.length == 3 && classArray[0] == MatrixStack.class && classArray[1] == RenderLayer.class && classArray[2] == OrderedRenderCommandQueue$Custom.class) {
+        if (classArray.length == 3 && classArray[0] == MatrixStack.class && classArray[1] == RenderLayer.class && classArray[2] == OrderedRenderCommandQueue.Custom.class) {
             return "submitCustomGeometry";
         }
         return "";
     }
 
-    private static void C(VertexConsumer vertexConsumer, MatrixStack$Entry entry2, BakedQuad bakedQuad, int n, int n2, int n3) {
+    private static void C(VertexConsumer vertexConsumer, MatrixStack.Entry entry2, BakedQuad bakedQuad, int n, int n2, int n3) {
         vertexConsumer.quad(entry2, bakedQuad, (float)(n >> 16 & 0xFF) / 255.0f, (float)(n >> 8 & 0xFF) / 255.0f, (float)(n & 0xFF) / 255.0f, (float)(n >>> 24 & 0xFF) / 255.0f, n2, n3);
     }
 
@@ -481,7 +481,7 @@ implements InvocationHandler {
                 List<BakedQuad> list = List.copyOf(ModelVisualRenderer.itemQuads(objectArray[6]));
                 LinkedHashMap<Identifier, List> linkedHashMap = new LinkedHashMap<Identifier, List>();
                 for (BakedQuad bakedQuad : list) {
-                    RenderSetup$TextureSpec textureSpec = (RenderSetup$TextureSpec)((RenderLayer)objectArray[7]).renderSetup.textures.get("Sampler0");
+                    RenderSetup.TextureSpec textureSpec = (RenderSetup.TextureSpec)((RenderLayer)objectArray[7]).renderSetup.textures.get("Sampler0");
                     if (textureSpec == null) {
                         return method.invoke((Object)renderCommandQueue, objectArray);
                     }
@@ -518,7 +518,7 @@ implements InvocationHandler {
         if (selfVisuals == null || !selfVisuals.isOperational() || !selfVisuals.materialStyle() || !((Boolean)selfVisuals.arms.getValue()).booleanValue() || selfVisuals.glassStyle() && !GlassMaterial.available()) {
             return false;
         }
-        RenderSetup$TextureSpec textureSpec = (RenderSetup$TextureSpec)renderLayer.renderSetup.textures.get("Sampler0");
+        RenderSetup.TextureSpec textureSpec = (RenderSetup.TextureSpec)renderLayer.renderSetup.textures.get("Sampler0");
         if (textureSpec == null) {
             return false;
         }
@@ -562,7 +562,7 @@ implements InvocationHandler {
         return renderBatch.getBuffer(ModelVisualRenderer.t(d, material, false));
     }
 
-    public static void surfaceVertex(VertexConsumer vertexConsumer, MatrixStack$Entry entry2, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int n, int n2, double d, double d2, double d3, double d4) {
+    public static void surfaceVertex(VertexConsumer vertexConsumer, MatrixStack.Entry entry2, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int n, int n2, double d, double d2, double d3, double d4) {
         vertexConsumer.vertex(entry2, f, f2, f3);
         vertexConsumer.color(ColorUtil.fade(n, d));
         vertexConsumer.texture(f4, f5);
@@ -571,7 +571,7 @@ implements InvocationHandler {
         vertexConsumer.normal(entry2, f6, f7, f8);
     }
 
-    public static int surfaceBox(RenderBatch renderBatch, MatrixStack$Entry entry2, Material material, Box box, int n) {
+    public static int surfaceBox(RenderBatch renderBatch, MatrixStack.Entry entry2, Material material, Box box, int n) {
         if (!ModelVisualRenderer.i(material)) {
             throw new IllegalArgumentException("Surface boxes use mask materials, not " + String.valueOf((Object)material));
         }
@@ -611,14 +611,14 @@ implements InvocationHandler {
         return Integer.bitCount(n2);
     }
 
-    private static void G(VertexConsumer vertexConsumer, MatrixStack$Entry entry2, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, float f12, float f13, float f14, float f15) {
+    private static void G(VertexConsumer vertexConsumer, MatrixStack.Entry entry2, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, float f12, float f13, float f14, float f15) {
         ModelVisualRenderer.U(vertexConsumer, entry2, f4, f5, f6, 0.0f, 0.0f, f, f2, f3);
         ModelVisualRenderer.U(vertexConsumer, entry2, f7, f8, f9, 1.0f, 0.0f, f, f2, f3);
         ModelVisualRenderer.U(vertexConsumer, entry2, f10, f11, f12, 1.0f, 1.0f, f, f2, f3);
         ModelVisualRenderer.U(vertexConsumer, entry2, f13, f14, f15, 0.0f, 1.0f, f, f2, f3);
     }
 
-    private static void U(VertexConsumer vertexConsumer, MatrixStack$Entry entry2, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+    private static void U(VertexConsumer vertexConsumer, MatrixStack.Entry entry2, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
         vertexConsumer.vertex(entry2, f, f2, f3);
         vertexConsumer.color(-1);
         vertexConsumer.texture(f4, f5);
@@ -670,7 +670,7 @@ implements InvocationHandler {
         if (renderLayer.getRenderPipeline() == RenderPipelines.GLINT) {
             return ModelVisualRenderer.preserveGlint(this.S, this.R, this.Y) ? this.x.getBuffer(renderLayer) : null;
         }
-        RenderSetup$TextureSpec textureSpec = (RenderSetup$TextureSpec)renderLayer.renderSetup.textures.get("Sampler0");
+        RenderSetup.TextureSpec textureSpec = (RenderSetup.TextureSpec)renderLayer.renderSetup.textures.get("Sampler0");
         return textureSpec == null ? null : this.V(textureSpec.comp_5228());
     }
 
@@ -679,7 +679,7 @@ implements InvocationHandler {
     }
 
     private static RenderLayer C(Identifier identifier, Material material, boolean bl, boolean bl2) {
-        RenderSetup$Builder builder2;
+        RenderSetup.Builder builder2;
         PipelineKey pipelineKey;
         RenderPipeline renderPipeline;
         Key key = new Key(identifier, material, bl, bl2);

@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(value={WorldRenderer.class})
 public abstract class StreamProofGizmoMixin {
     @WrapOperation(method={"collectGizmos"}, at={@At(value="INVOKE", target="Lnet/minecraft/world/debug/gizmo/GizmoCollectorImpl;extractGizmos()Ljava/util/List;")})
-    private List<GizmoCollectorImpl$Entry> f(GizmoCollectorImpl gizmoCollectorImpl, Operation<List<GizmoCollectorImpl$Entry>> operation) {
+    private List<GizmoCollectorImpl.Entry> f(GizmoCollectorImpl gizmoCollectorImpl, Operation<List<GizmoCollectorImpl.Entry>> operation) {
         return StreamProofRuntime.routeGizmos((List)operation.call(new Object[]{gizmoCollectorImpl}));
     }
 }

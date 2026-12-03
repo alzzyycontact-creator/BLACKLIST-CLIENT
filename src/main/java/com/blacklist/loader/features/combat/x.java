@@ -429,16 +429,16 @@ implements LungeCycle {
         });
         double d2 = entityAttributeInstance.getBaseValue();
         for (EntityAttributeModifier entityAttributeModifier2 : arrayList) {
-            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier$Operation.field_6328) continue;
+            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier.Operation.field_6328) continue;
             d2 += entityAttributeModifier2.value();
         }
         double d3 = d2;
         for (EntityAttributeModifier entityAttributeModifier2 : arrayList) {
-            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier$Operation.field_6330) continue;
+            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier.Operation.field_6330) continue;
             d3 += d2 * entityAttributeModifier2.value();
         }
         for (EntityAttributeModifier entityAttributeModifier2 : arrayList) {
-            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier$Operation.field_6331) continue;
+            if (entityAttributeModifier2.comp_2450() != EntityAttributeModifier.Operation.field_6331) continue;
             d3 *= 1.0 + entityAttributeModifier2.value();
         }
         return (float)(1.0 / entityAttributeInstance.getAttribute().comp_349().clamp(d3) * 20.0);

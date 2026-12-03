@@ -25,7 +25,7 @@ extends MovingSoundInstance {
         this.n = Math.max(1, n2);
         this.repeat = true;
         this.relative = true;
-        this.attenuationType = SoundInstance$AttenuationType.field_5478;
+        this.attenuationType = SoundInstance.AttenuationType.field_5478;
         this.volume = (float)doubleSupplier.getAsDouble();
     }
 

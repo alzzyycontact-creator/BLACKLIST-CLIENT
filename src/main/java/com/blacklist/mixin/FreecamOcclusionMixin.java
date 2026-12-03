@@ -97,14 +97,14 @@ public abstract class FreecamOcclusionMixin {
     }
 
     @Inject(method={"scheduleLater"}, at={@At(value="HEAD")}, cancellable=true)
-    private void blacklistFreecamVisibilityRoots(Camera camera, Queue<ChunkRenderingDataPreparer$ChunkInfo> queue, CallbackInfo callbackInfo) {
+    private void blacklistFreecamVisibilityRoots(Camera camera, Queue<ChunkRenderingDataPreparer.ChunkInfo> queue, CallbackInfo callbackInfo) {
         LongOpenHashSet longOpenHashSet = this.Y;
         if (longOpenHashSet == null || this.builtChunkStorage == null || this.u == null) {
             return;
         }
         HeightLimitView heightLimitView = this.builtChunkStorage.getWorld();
         FreecamVisibility.visitRoots((LongSet)longOpenHashSet, this.u, this.builtChunkStorage.getViewDistance(), heightLimitView.getBottomSectionCoord(), heightLimitView.getTopSectionCoord(), l -> {
-            ChunkBuilder$BuiltChunk builtChunk = this.builtChunkStorage.getRenderedChunk(ChunkSectionPos.from((long)l).getMinPos());
+            ChunkBuilder.BuiltChunk builtChunk = this.builtChunkStorage.getRenderedChunk(ChunkSectionPos.from((long)l).getMinPos());
             if (builtChunk != null) {
                 queue.add(FreecamGraphNodeInvoker.blacklistCreateNode(builtChunk, null, 0));
             }

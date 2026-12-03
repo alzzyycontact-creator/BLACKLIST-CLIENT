@@ -124,7 +124,7 @@ public final class RifleRenderer {
         return Float.isNaN(f) ? d : (double)f;
     }
 
-    public static void emit(float[] fArray, MatrixStack$Entry entry, VertexConsumer vertexConsumer, int n) {
+    public static void emit(float[] fArray, MatrixStack.Entry entry, VertexConsumer vertexConsumer, int n) {
         for (int i = 0; i < fArray.length; i += 8) {
             vertexConsumer.vertex(entry, fArray[i], fArray[i + 1], fArray[i + 2]).color(-1).texture(fArray[i + 3], fArray[i + 4]).overlay(OverlayTexture.DEFAULT_UV).light(n).normal(entry, fArray[i + 5], fArray[i + 6], fArray[i + 7]);
         }

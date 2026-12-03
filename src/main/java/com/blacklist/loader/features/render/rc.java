@@ -259,7 +259,7 @@ public final class rc {
         }
     }
 
-    static void Y(i.l l5, MatrixStack$Entry entry, Vector3fc vector3fc, VertexConsumer vertexConsumer, int n2, int n3, Vector2f vector2f) {
+    static void Y(i.l l5, MatrixStack.Entry entry, Vector3fc vector3fc, VertexConsumer vertexConsumer, int n2, int n3, Vector2f vector2f) {
         long l9 = RenderProfiler.begin();
         float[] fArray = l5.T();
         float f2 = vector2f.length();
@@ -326,7 +326,7 @@ public final class rc {
         }
     }
 
-    private static void f(i.l l5, MatrixStack$Entry entry, VertexConsumer vertexConsumer, int n2, int n3, boolean bl) {
+    private static void f(i.l l5, MatrixStack.Entry entry, VertexConsumer vertexConsumer, int n2, int n3, boolean bl) {
         long l9 = RenderProfiler.begin();
         float[] fArray = l5.T();
         Vector3f vector3f = bl ? null : rc.R(entry);
@@ -344,7 +344,7 @@ public final class rc {
         rc.F(l9, n4);
     }
 
-    static void c(i.l l5, MatrixStack$Entry entry, Vector3fc vector3fc, VertexConsumer vertexConsumer, int n2, int n3, int n4, float[] fArray, double d2) {
+    static void c(i.l l5, MatrixStack.Entry entry, Vector3fc vector3fc, VertexConsumer vertexConsumer, int n2, int n3, int n4, float[] fArray, double d2) {
         long l9 = RenderProfiler.begin();
         float[] fArray2 = l5.T();
         float[] fArray3 = l5.N();
@@ -383,7 +383,7 @@ public final class rc {
         rc.F(l9, n5);
     }
 
-    private static Vector3f R(MatrixStack$Entry entry) {
+    private static Vector3f R(MatrixStack.Entry entry) {
         return rc.c((Matrix4fc)new Matrix4f((Matrix4fc)RenderSystem.getModelViewStack()).mul((Matrix4fc)entry.getPositionMatrix()));
     }
 
@@ -424,7 +424,7 @@ public final class rc {
         return f18 >= 0.0f || f18 * f18 < 1.0E-6f * f16 * (f17 * f17 + f3 * f3 + f2 * f2);
     }
 
-    private static void D(VertexConsumer vertexConsumer, MatrixStack$Entry entry, Vector3f vector3f, Vector3f vector3f2, float[] fArray, int n2, int n3, int n4, float f2, float f3, int n5) {
+    private static void D(VertexConsumer vertexConsumer, MatrixStack.Entry entry, Vector3f vector3f, Vector3f vector3f2, float[] fArray, int n2, int n3, int n4, float f2, float f3, int n5) {
         entry.getPositionMatrix().transformPosition((float)n3 * fArray[n2], fArray[n2 + 1], fArray[n2 + 2], vector3f);
         entry.getNormalMatrix().transform((float)n3 * fArray[n2 + 5], fArray[n2 + 6], fArray[n2 + 7], vector3f2).normalize();
         vertexConsumer.vertex(vector3f.x, vector3f.y, vector3f.z, n4, f2, f3, OverlayTexture.DEFAULT_UV, n5, vector3f2.x, vector3f2.y, vector3f2.z);
@@ -453,7 +453,7 @@ public final class rc {
         return RenderLayers.glint();
     }
 
-    private static /* synthetic */ void G(i.l l5, int n2, int n3, Vector2f vector2f, MatrixStack$Entry entry, VertexConsumer vertexConsumer) {
+    private static /* synthetic */ void G(i.l l5, int n2, int n3, Vector2f vector2f, MatrixStack.Entry entry, VertexConsumer vertexConsumer) {
         rc.Y(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n2, n3, vector2f);
     }
 }

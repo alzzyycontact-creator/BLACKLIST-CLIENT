@@ -126,16 +126,16 @@ extends Module {
     public void onTick() {
         CrystalTaps crystalTaps;
         if (!this.isInGame()) {
-            this.J();
+            this.J2();
             return;
         }
         if (this.M != CrystalTap.mc.player || this.T != CrystalTap.mc.world) {
-            this.J();
+            this.J2();
             this.M = CrystalTap.mc.player;
             this.T = CrystalTap.mc.world;
         }
         if ((crystalTaps = this.X()) == null) {
-            this.J();
+            this.J2();
             this.l("Waiting for the feature to load");
             return;
         }
@@ -189,7 +189,7 @@ extends Module {
         BlacklistLog.debug("CrystalTap", "Status: {}", string);
     }
 
-    private void J() {
+    private void J2() {
         CrystalTaps crystalTaps = this.J();
         if (crystalTaps != null) {
             crystalTaps.clear();
@@ -203,13 +203,13 @@ extends Module {
 
     @Override
     public void onEnable() {
-        this.J();
+        this.J2();
         BlacklistLog.info("CrystalTap", "Enabled; hits your own placed crystals with the native attack on your real look", new Object[0]);
     }
 
     @Override
     public void onDisable() {
-        this.J();
+        this.J2();
         BlacklistLog.debug("CrystalTap", "Disabled; tracked placements cleared", new Object[0]);
     }
 

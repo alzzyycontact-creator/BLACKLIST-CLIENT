@@ -52,7 +52,7 @@ public final class AuthManager {
     private static boolean s;
     private static String o;
     private static String H;
-    private static final SystemToast$Type N;
+    private static final SystemToast.Type N;
 
     private AuthManager() {
     }
@@ -289,7 +289,7 @@ public final class AuthManager {
     private static void h() {
         BlacklistLog.warn("Auth", "The install token could not be saved; the next start asks for the license key again", new Object[0]);
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        minecraftClient.execute(() -> SystemToast.show((ToastManager)minecraftClient.getToastManager(), (SystemToast$Type)N, (Text)Text.literal((String)"Blacklist account active"), (Text)Text.literal((String)"The install token could not be saved. Next start asks for your key.")));
+        minecraftClient.execute(() -> SystemToast.show((ToastManager)minecraftClient.getToastManager(), (SystemToast.Type)N, (Text)Text.literal((String)"Blacklist account active"), (Text)Text.literal((String)"The install token could not be saved. Next start asks for your key.")));
     }
 
     private static synchronized boolean Y(String string, boolean bl) {
@@ -322,7 +322,7 @@ public final class AuthManager {
         i = System.nanoTime();
         Z = System.nanoTime();
         o = "Enter your Blacklist license key.";
-        N = new SystemToast$Type(10000L);
+        N = new SystemToast.Type(10000L);
     }
 
     private record Session(String token, String grant, AuthProtection.Lease lease, boolean saved, String user) {

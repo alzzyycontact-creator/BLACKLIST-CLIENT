@@ -110,8 +110,8 @@ extends Module {
             return;
         }
         Vec3d vec3d2 = playerEntity.getEyePos();
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(playerEntity.getRotationVector().multiply(playerEntity.getBlockInteractionRange())), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)playerEntity));
-        if (blockHitResult.getType() != HitResult$Type.field_1332) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d = vec3d2.add(playerEntity.getRotationVector().multiply(playerEntity.getBlockInteractionRange())), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)playerEntity));
+        if (blockHitResult.getType() != HitResult.Type.field_1332) {
             return;
         }
         long l = System.currentTimeMillis();

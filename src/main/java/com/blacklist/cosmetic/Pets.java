@@ -74,7 +74,7 @@ extends Module {
         this.B.put("Ghost", new Finish(this, "Ghost", 50, "Wisp", "Silk", "Glass"));
         this.T.onChange(bl -> {
             if (!bl.booleanValue()) {
-                this.r();
+                this.r2();
                 this.l.clear();
                 this.K = null;
             }
@@ -123,7 +123,7 @@ extends Module {
     }
 
     public void clear() {
-        this.r();
+        this.r2();
         this.l.clear();
         this.K = null;
         Companion companion = this.m();
@@ -132,7 +132,7 @@ extends Module {
         }
     }
 
-    private void r() {
+    private void r2() {
         long l;
         Bubble bubble = this.K;
         long l2 = this.O;
@@ -167,7 +167,7 @@ extends Module {
         }
         Companion companion = this.s();
         if (companion != null && companion.prepare(this.r(), f, cameraRenderState)) {
-            this.r();
+            this.r2();
             this.l.clear();
             this.K = null;
         }

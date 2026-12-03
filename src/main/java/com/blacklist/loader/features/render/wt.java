@@ -45,7 +45,7 @@ public final class wt {
         if (G.contains(block) || block instanceof StainedGlassBlock || block instanceof StainedGlassPaneBlock) {
             return i.P;
         }
-        if (blockState.isOf(Blocks.field_28888) && blockState.get(Properties.AXIS) != Direction$Axis.field_11052) {
+        if (blockState.isOf(Blocks.field_28888) && blockState.get(Properties.AXIS) != Direction.Axis.field_11052) {
             return i.v;
         }
         if (blockState.isOf(Blocks.field_29031) || n2 >= 16 && blockState.isOf(Blocks.field_28888)) {

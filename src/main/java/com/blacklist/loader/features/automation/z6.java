@@ -51,7 +51,7 @@ implements u.w {
     private final Set<Long> N = new HashSet<Long>();
     private final List<double[]> i = new ArrayList<double[]>();
     public static final double J = 30.0;
-    private final BlockPos$Mutable t = new BlockPos$Mutable();
+    private final BlockPos.Mutable t = new BlockPos.Mutable();
     private final ToIntFunction<BlockState> K;
     private final boolean B;
     private int[] z;
@@ -66,7 +66,7 @@ implements u.w {
         if (worldChunk == null) {
             return Integer.MIN_VALUE;
         }
-        int n4 = worldChunk.sampleHeightmap(Heightmap$Type.field_13197, n2 & 0xF, n3 & 0xF) + 1;
+        int n4 = worldChunk.sampleHeightmap(Heightmap.Type.field_13197, n2 & 0xF, n3 & 0xF) + 1;
         return n4 <= clientWorld.getBottomY() ? clientWorld.getBottomY() - 64 : n4;
     }
 
@@ -151,7 +151,7 @@ implements u.w {
     }
 
     private double n(BlockState blockState) {
-        return blockState.getCollisionShape(this.X, this.t).getMax(Direction$Axis.field_11052);
+        return blockState.getCollisionShape(this.X, this.t).getMax(Direction.Axis.field_11052);
     }
 
     private static boolean d(BlockState blockState) {
@@ -199,7 +199,7 @@ implements u.w {
         if (this.e(n2, n3, n4) || this.e(n2, n3 + 1, n4)) {
             d2 += 3.0;
         }
-        for (Object object : Direction$Type.field_11062) {
+        for (Object object : Direction.Type.field_11062) {
             if (!this.Q(n2 + ((Direction)object).getOffsetX(), n3, n4 + ((Direction)object).getOffsetZ()) && !this.Q(n2 + ((Direction)object).getOffsetX(), n3 + 1, n4 + ((Direction)object).getOffsetZ())) continue;
             d2 += 8.0;
         }

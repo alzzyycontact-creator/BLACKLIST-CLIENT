@@ -350,8 +350,8 @@ public final class ru {
     static ModelPart s(int n2, int n3, u u2, float f2, int n4, float f3, float f4) {
         int n5 = u2.x();
         float f5 = u2.q();
-        ModelPart$Cuboid cuboid = new ModelPart$Cuboid(24 + n2 - n5, n4 + 2 - n5, n2, 0.0f, 0.0f, n3, f5, n5, f2, f2, f2, false, 64.0f, f3, p);
-        ModelPart$Cuboid cuboid2 = new ModelPart$Cuboid(24 + n2 - n5 - n3, Math.round((float)(n4 + 2) + f5) - n5, n2, 0.0f, 0.0f, n3, f5, n5, f2, f2, f2, false, 64.0f, f3, a);
+        ModelPart.Cuboid cuboid = new ModelPart.Cuboid(24 + n2 - n5, n4 + 2 - n5, n2, 0.0f, 0.0f, n3, f5, n5, f2, f2, f2, false, 64.0f, f3, p);
+        ModelPart.Cuboid cuboid2 = new ModelPart.Cuboid(24 + n2 - n5 - n3, Math.round((float)(n4 + 2) + f5) - n5, n2, 0.0f, 0.0f, n3, f5, n5, f2, f2, f2, false, 64.0f, f3, a);
         ModelPart modelPart = new ModelPart(List.of(cuboid, cuboid2), Map.of());
         ModelTransform modelTransform = new ModelTransform(0.0f, 2.0f, -2.0f, -u2.p(), f4, 0.0f, 1.0f, 1.0f, u2.e());
         modelPart.setDefaultTransform(modelTransform);
@@ -365,7 +365,7 @@ public final class ru {
         int n3 = bl ? i2.T() : i2.n();
         int n4 = bl ? -c[0][0] : c[0][1];
         float f2 = i2.d();
-        ArrayList<ModelPart$Cuboid> arrayList = new ArrayList<ModelPart$Cuboid>();
+        ArrayList<ModelPart.Cuboid> arrayList = new ArrayList<ModelPart.Cuboid>();
         for (int i3 = 0; i3 < c.length; ++i3) {
             int[] quad = c[i3];
             int n5 = bl ? -quad[1] : quad[0];
@@ -402,7 +402,7 @@ public final class ru {
                     n17 = n14 - n13 - n11;
                     n16 = Math.clamp((long)(n3 + n8), n3, n3 + 8 - n13);
                 }
-                arrayList.add(new ModelPart$Cuboid(n17, n16, n5, (float)n7 - 4.0f, n9, n11, n12, n13, f2, f2, f2, false, 128.0f, 2 * i2.I(), EnumSet.of(direction)));
+                arrayList.add(new ModelPart.Cuboid(n17, n16, n5, (float)n7 - 4.0f, n9, n11, n12, n13, f2, f2, f2, false, 128.0f, 2 * i2.I(), EnumSet.of(direction)));
             }
         }
         ModelPart modelPart = new ModelPart(arrayList, Map.of());

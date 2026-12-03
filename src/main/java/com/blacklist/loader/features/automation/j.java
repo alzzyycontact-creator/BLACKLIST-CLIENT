@@ -1366,8 +1366,8 @@ implements AnchorHunt {
             Vec3d vec3d2 = Vec3d.ofCenter(blockPos);
             for (int i2 = -1; i2 < 6; ++i2) {
                 Vec3d vec3d3 = i2 < 0 ? vec3d2 : vec3d2.add(Vec3d.of(Direction.values()[i2].getVector()).multiply(0.49));
-                BlockHitResult blockHitResult = this.Rj.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, this.Rj.player));
-                if (blockHitResult.getType() == HitResult$Type.field_1332 && !blockHitResult.getBlockPos().equals(blockPos)) continue;
+                BlockHitResult blockHitResult = this.Rj.world.raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, this.Rj.player));
+                if (blockHitResult.getType() == HitResult.Type.field_1332 && !blockHitResult.getBlockPos().equals(blockPos)) continue;
                 return true;
             }
             return false;
@@ -2037,7 +2037,7 @@ implements AnchorHunt {
                     int n2;
                     int n3;
                     int n4 = this.i.getX() + i2;
-                    if (z62.k(n4, (n3 = this.Rj.world.getTopY(Heightmap$Type.field_13203, n4, n2 = this.i.getZ() + var5_8)) - 1, n2) && z62.p(n4, n3, n2) && z62.p(n4, n3 + 1, n2)) {
+                    if (z62.k(n4, (n3 = this.Rj.world.getTopY(Heightmap.Type.field_13203, n4, n2 = this.i.getZ() + var5_8)) - 1, n2) && z62.p(n4, n3, n2) && z62.p(n4, n3 + 1, n2)) {
                         arrayList.add(new Vec3d((double)n4 + 0.5, n3, (double)n2 + 0.5));
                     }
                     var5_8 += 4;
@@ -2450,12 +2450,12 @@ implements AnchorHunt {
         if (blockHitResult == null) {
             return;
         }
-        Direction$Axis axis = blockHitResult.getSide().getAxis();
+        Direction.Axis axis = blockHitResult.getSide().getAxis();
         for (int i2 = -1; i2 <= 1; ++i2) {
             for (int i3 = -1; i3 <= 1; ++i3) {
                 BlockPos blockPos;
                 if (i2 == 0 && i3 == 0) continue;
-                BlockPos blockPos2 = axis == Direction$Axis.field_11048 ? this.i.method_10069(0, i2, i3) : (blockPos = axis == Direction$Axis.field_11052 ? this.i.method_10069(i2, 0, i3) : this.i.method_10069(i2, i3, 0));
+                BlockPos blockPos2 = axis == Direction.Axis.field_11048 ? this.i.method_10069(0, i2, i3) : (blockPos = axis == Direction.Axis.field_11052 ? this.i.method_10069(i2, 0, i3) : this.i.method_10069(i2, i3, 0));
                 if (!NativeMining.breakable((BlockPos)blockPos)) continue;
                 this.R4.add(blockPos.toImmutable());
             }

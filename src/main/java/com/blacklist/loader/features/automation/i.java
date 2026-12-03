@@ -327,8 +327,8 @@ implements PilotFlight {
             return "Turn the pilot off before changing the destination.";
         }
         Vec3d vec3d3 = this.O.player.getEyePos();
-        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d3, vec3d3.add((vec3d2 = this.O.player.getRotationVector()).multiply(d2 = Math.max(64.0, (double)this.O.options.getClampedViewDistance() * 16.0))), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1347, this.O.player));
-        if (blockHitResult.getType() == HitResult$Type.field_1332) {
+        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d3, vec3d3.add((vec3d2 = this.O.player.getRotationVector()).multiply(d2 = Math.max(64.0, (double)this.O.options.getClampedViewDistance() * 16.0))), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1347, this.O.player));
+        if (blockHitResult.getType() == HitResult.Type.field_1332) {
             vec3d = blockHitResult.getPos();
             string = "the block you look at";
         } else {
@@ -1847,8 +1847,8 @@ implements PilotFlight {
     }
 
     private boolean Q(Vec3d vec3d, Vec3d vec3d2, double d2) {
-        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d, vec3d.add(vec3d2.normalize().multiply(d2)), RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, this.O.player));
-        return blockHitResult.getType() == HitResult$Type.field_1332;
+        BlockHitResult blockHitResult = this.O.world.raycast(new RaycastContext(vec3d, vec3d.add(vec3d2.normalize().multiply(d2)), RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, this.O.player));
+        return blockHitResult.getType() == HitResult.Type.field_1332;
     }
 
     private boolean X() {

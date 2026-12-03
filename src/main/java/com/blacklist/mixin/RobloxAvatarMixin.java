@@ -38,7 +38,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value={PlayerEntityRenderer.class})
 public abstract class RobloxAvatarMixin {
     @Inject(method={"<init>(Lnet/minecraft/client/render/entity/EntityRendererFactory$Context;Z)V"}, at={@At(value="TAIL")})
-    private void blacklist$korbloxLayer(EntityRendererFactory$Context context, boolean bl, CallbackInfo callbackInfo) {
+    private void blacklist$korbloxLayer(EntityRendererFactory.Context context, boolean bl, CallbackInfo callbackInfo) {
         PlayerEntityRenderer playerEntityRenderer = (PlayerEntityRenderer)this;
         ((RobloxModel)playerEntityRenderer.getModel()).blacklist$markSkin();
         ((RobloxLayerAccessor)((Object)this)).blacklist$addLayer(new KorbloxLayer((FeatureRendererContext<PlayerEntityRenderState, PlayerEntityModel>)playerEntityRenderer));

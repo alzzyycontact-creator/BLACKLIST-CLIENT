@@ -260,8 +260,8 @@ implements ChargeHop {
     }
 
     private k.m w(Vec3d vec3d, Vec3d vec3d2) {
-        BlockHitResult blockHitResult = this.U.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, this.T));
-        if (blockHitResult.getType() == HitResult$Type.field_1333) {
+        BlockHitResult blockHitResult = this.U.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, this.T));
+        if (blockHitResult.getType() == HitResult.Type.field_1333) {
             return null;
         }
         return new k.m(blockHitResult.getPos(), Vec3d.of(blockHitResult.getSide().getVector()));

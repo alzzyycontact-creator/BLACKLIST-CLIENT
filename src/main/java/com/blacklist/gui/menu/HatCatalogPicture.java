@@ -144,7 +144,7 @@ public final class HatCatalogPicture {
         return true;
     }
 
-    private static void K(Matrix4fc matrix4fc, VertexConsumerProvider$Immediate immediate, List<Placed> list, Identifier identifier, double d) {
+    private static void K(Matrix4fc matrix4fc, VertexConsumerProvider.Immediate immediate, List<Placed> list, Identifier identifier, double d) {
         MatrixStack matrixStack = new MatrixStack();
         matrixStack.peek().getPositionMatrix().set(matrix4fc);
         for (Placed placed : list) {

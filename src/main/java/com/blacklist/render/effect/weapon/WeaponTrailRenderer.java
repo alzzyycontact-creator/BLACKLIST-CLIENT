@@ -246,7 +246,7 @@ public final class WeaponTrailRenderer {
                 int n;
                 object = new ArrayList(Math.min(4096, list.size() * 4));
                 for (BakedQuad bakedQuad2 : list) {
-                    if (bakedQuad2.face().getAxis() == Direction$Axis.field_11051) continue;
+                    if (bakedQuad2.face().getAxis() == Direction.Axis.field_11051) continue;
                     for (n = 0; n < 4 && ((ArrayList)object).size() < 4096; ++n) {
                         vector3fc = bakedQuad2.getPosition(n);
                         ((ArrayList)object).add(new Vec3d((double)vector3fc.x(), (double)vector3fc.y(), (double)vector3fc.z()));

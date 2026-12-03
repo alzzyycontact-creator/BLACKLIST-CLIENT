@@ -185,7 +185,7 @@ public final class NativeMining {
         for (Vec3d vec3d3 : arrayList) {
             Direction direction;
             Vec3d vec3d4 = vec3d3.subtract(vec3d2);
-            if (vec3d4.lengthSquared() > d2 * d2 || (direction = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(vec3d4.normalize().multiply(d2)), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player))).getType() != HitResult$Type.field_1332 || !direction.getBlockPos().equals((Object)blockPos)) continue;
+            if (vec3d4.lengthSquared() > d2 * d2 || (direction = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(vec3d4.normalize().multiply(d2)), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player))).getType() != HitResult.Type.field_1332 || !direction.getBlockPos().equals((Object)blockPos)) continue;
             return direction;
         }
         return null;
@@ -260,12 +260,12 @@ public final class NativeMining {
                     int n2 = direction.ordinal() * 9 + n++;
                     Vec3d vec3d5 = switch (direction.getAxis()) {
                         default -> throw new MatchException(null, null);
-                        case Direction$Axis.field_11048 -> vec3d4.add(0.0, d2, d3);
-                        case Direction$Axis.field_11052 -> vec3d4.add(d2, 0.0, d3);
-                        case Direction$Axis.field_11051 -> vec3d4.add(d2, d3, 0.0);
+                        case Direction.Axis.field_11048 -> vec3d4.add(0.0, d2, d3);
+                        case Direction.Axis.field_11052 -> vec3d4.add(d2, 0.0, d3);
+                        case Direction.Axis.field_11051 -> vec3d4.add(d2, d3, 0.0);
                     };
                     Vec3d vec3d6 = vec3d5.subtract(vec3d);
-                    if (vec3d6.lengthSquared() > d * d || vec3d6.lengthSquared() < 1.0E-8 || (blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d.add(vec3d6.normalize().multiply(d)), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player))).getType() != HitResult$Type.field_1332 || !blockHitResult.getBlockPos().equals((Object)blockPos) || blockHitResult.getSide() != direction) continue;
+                    if (vec3d6.lengthSquared() > d * d || vec3d6.lengthSquared() < 1.0E-8 || (blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d.add(vec3d6.normalize().multiply(d)), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player))).getType() != HitResult.Type.field_1332 || !blockHitResult.getBlockPos().equals((Object)blockPos) || blockHitResult.getSide() != direction) continue;
                     arrayList2.add(new OpenPoint(blockHitResult, n2));
                 }
             }
@@ -296,8 +296,8 @@ public final class NativeMining {
         if (vec3d3.lengthSquared() > d2 * d2 || vec3d3.lengthSquared() < 1.0E-8) {
             return null;
         }
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(vec3d3.normalize().multiply(d2)), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-        return blockHitResult.getType() == HitResult$Type.field_1332 && blockHitResult.getBlockPos().equals((Object)blockPos) ? blockHitResult : null;
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(vec3d3.normalize().multiply(d2)), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+        return blockHitResult.getType() == HitResult.Type.field_1332 && blockHitResult.getBlockPos().equals((Object)blockPos) ? blockHitResult : null;
     }
 
     public static boolean serverLookHits(BlockPos blockPos, Direction direction, double d) {
@@ -331,9 +331,9 @@ public final class NativeMining {
         if (box.expand(0.03).contains(vec3d)) {
             return true;
         }
-        Direction$Axis axis = direction.getAxis();
+        Direction.Axis axis = direction.getAxis();
         double d = axis.choose(vec3d.x, vec3d.y, vec3d.z);
-        return direction.getDirection() == Direction$AxisDirection.field_11056 ? d + 0.03 >= box.getMax(axis) : d - 0.03 <= box.getMin(axis);
+        return direction.getDirection() == Direction.AxisDirection.field_11056 ? d + 0.03 >= box.getMax(axis) : d - 0.03 <= box.getMin(axis);
     }
 
     public static boolean rayHits(BlockPos blockPos, Vec3d vec3d, double d) {
@@ -344,15 +344,15 @@ public final class NativeMining {
         if (vec3d3.lengthSquared() > d2 * d2 || vec3d3.lengthSquared() < 1.0E-8) {
             return false;
         }
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(vec3d3.normalize().multiply(d2)), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-        return blockHitResult.getType() == HitResult$Type.field_1332 && blockHitResult.getBlockPos().equals((Object)blockPos);
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d2, vec3d2.add(vec3d3.normalize().multiply(d2)), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+        return blockHitResult.getType() == HitResult.Type.field_1332 && blockHitResult.getBlockPos().equals((Object)blockPos);
     }
 
     public static BlockHitResult currentHit(BlockPos blockPos, double d) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Vec3d vec3d = minecraftClient.player.getEyePos();
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d.add(minecraftClient.player.getRotationVector().multiply(Math.min(d, minecraftClient.player.getBlockInteractionRange()))), RaycastContext$ShapeType.field_17559, RaycastContext$FluidHandling.field_1348, (Entity)minecraftClient.player));
-        return blockHitResult.getType() == HitResult$Type.field_1332 && blockHitResult.getBlockPos().equals((Object)blockPos) ? blockHitResult : null;
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d.add(minecraftClient.player.getRotationVector().multiply(Math.min(d, minecraftClient.player.getBlockInteractionRange()))), RaycastContext.ShapeType.field_17559, RaycastContext.FluidHandling.field_1348, (Entity)minecraftClient.player));
+        return blockHitResult.getType() == HitResult.Type.field_1332 && blockHitResult.getBlockPos().equals((Object)blockPos) ? blockHitResult : null;
     }
 
     public static boolean request(WorldAutomation worldAutomation, BlockPos blockPos, double d, boolean bl, float f, boolean bl2, BooleanSupplier booleanSupplier) {

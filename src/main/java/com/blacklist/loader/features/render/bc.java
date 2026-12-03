@@ -296,8 +296,8 @@ implements StorageHighlight {
 
     private static boolean V(Vec3d vec3d, Vec3d vec3d2, BlockPos blockPos, BlockPos blockPos2) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext$ShapeType.field_17558, RaycastContext$FluidHandling.field_1348, minecraftClient.player));
-        if (blockHitResult.getType() != HitResult$Type.field_1332) {
+        BlockHitResult blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d2, RaycastContext.ShapeType.field_17558, RaycastContext.FluidHandling.field_1348, minecraftClient.player));
+        if (blockHitResult.getType() != HitResult.Type.field_1332) {
             return false;
         }
         return !blockHitResult.getBlockPos().equals(blockPos) && !blockHitResult.getBlockPos().equals(blockPos2);

@@ -62,7 +62,7 @@ public final class mz {
         LinkedHashSet<BlockPos> linkedHashSet = new LinkedHashSet<BlockPos>();
         for (BlockPos blockPos : list) {
             if (!predicate.test(blockPos) || mz.m(blockPos, predicate2)) continue;
-            for (Direction direction : Direction$Type.field_11062) {
+            for (Direction direction : Direction.Type.field_11062) {
                 BlockPos blockPos2 = blockPos.method_10093(direction);
                 if (list.contains(blockPos2) || !predicate.test(blockPos2) || !mz.m(blockPos2, predicate2)) continue;
                 linkedHashSet.add(blockPos2);

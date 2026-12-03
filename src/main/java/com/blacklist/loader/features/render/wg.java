@@ -79,7 +79,7 @@ public final class wg {
             playerEntityModel.getRootPart().applyTransform(matrixStack);
             CryptoMine.placeTool((MatrixStack)matrixStack, (double)wg.I(fArray[n3], 0.0), (double)wg.I(fArray[n3 + 1], 0.0), (double)wg.I(fArray[n3 + 2], 0.0), (double)wg.I(fArray[n3 + 3], 0.0), (double)wg.I(fArray[n3 + 4], 0.0), (double)wg.I(fArray[n3 + 5], 0.0), (double)d2);
             float[] fArray2 = c;
-            orderedRenderCommandQueue.submitCustom(matrixStack, RenderLayers.entitySolid(d), (entry, vertexConsumer) -> RifleRenderer.emit((float[])fArray2, (MatrixStack$Entry)entry, (VertexConsumer)vertexConsumer, (int)n2));
+            orderedRenderCommandQueue.submitCustom(matrixStack, RenderLayers.entitySolid(d), (entry, vertexConsumer) -> RifleRenderer.emit((float[])fArray2, (MatrixStack.Entry)entry, (VertexConsumer)vertexConsumer, (int)n2));
             RenderProfiler.count((String)"Pickaxe quads", (long)(fArray2.length / 8 / 4));
         }
         finally {

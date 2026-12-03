@@ -100,7 +100,7 @@ public final class gj {
         return Float.isNaN(f2) ? d2 : (double)f2;
     }
 
-    private static void p(float[] fArray, MatrixStack$Entry entry, VertexConsumer vertexConsumer, int n2) {
+    private static void p(float[] fArray, MatrixStack.Entry entry, VertexConsumer vertexConsumer, int n2) {
         for (int i2 = 0; i2 < fArray.length; i2 += 9) {
             int n3 = Math.round(Math.clamp(fArray[i2 + 8], 0.0f, 1.0f) * 255.0f);
             vertexConsumer.vertex(entry, fArray[i2], fArray[i2 + 1], fArray[i2 + 2]).color(0xFF000000 | n3 * 65793).texture(fArray[i2 + 3], fArray[i2 + 4]).overlay(OverlayTexture.DEFAULT_UV).light(n2).normal(entry, fArray[i2 + 5], fArray[i2 + 6], fArray[i2 + 7]);
@@ -240,7 +240,7 @@ public final class gj {
     }
 
     private static final class i {
-        static final RenderLayer X = RenderLayer.of("blacklist_cash_fan", RenderSetup.builder(RenderPipelines.ENTITY_CUTOUT).texture("Sampler0", K, () -> RenderSystem.getSamplerCache().get(FilterMode.LINEAR)).useLightmap().useOverlay().crumbling().outlineMode(RenderSetup$OutlineMode.field_21855).build());
+        static final RenderLayer X = RenderLayer.of("blacklist_cash_fan", RenderSetup.builder(RenderPipelines.ENTITY_CUTOUT).texture("Sampler0", K, () -> RenderSystem.getSamplerCache().get(FilterMode.LINEAR)).useLightmap().useOverlay().crumbling().outlineMode(RenderSetup.OutlineMode.field_21855).build());
 
         private i() {
         }

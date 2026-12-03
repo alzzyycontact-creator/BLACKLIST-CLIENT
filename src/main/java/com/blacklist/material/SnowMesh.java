@@ -27,7 +27,7 @@ public final class SnowMesh {
         return TerrainVertexTags.snowMeshing() ? new SubdividingConsumer(vertexConsumer) : vertexConsumer;
     }
 
-    public static void subdivide(VertexConsumer vertexConsumer, MatrixStack$Entry entry, BakedQuad bakedQuad, float[] fArray, float f, float f2, float f3, float f4, int[] nArray, int n, int n2) {
+    public static void subdivide(VertexConsumer vertexConsumer, MatrixStack.Entry entry, BakedQuad bakedQuad, float[] fArray, float f, float f2, float f3, float f4, int[] nArray, int n, int n2) {
         if (n2 < 1 || n2 > 3) {
             throw new IllegalArgumentException("Unbounded snow subdivision");
         }
@@ -87,7 +87,7 @@ public final class SnowMesh {
 
     private record SubdividingConsumer(VertexConsumer output) implements VertexConsumer
     {
-        public void quad(MatrixStack$Entry entry, BakedQuad bakedQuad, float[] fArray, float f, float f2, float f3, float f4, int[] nArray, int n) {
+        public void quad(MatrixStack.Entry entry, BakedQuad bakedQuad, float[] fArray, float f, float f2, float f3, float f4, int[] nArray, int n) {
             int n2 = TerrainVertexTags.snowSubdivisions(bakedQuad, nArray);
             if (n2 == 0) {
                 this.output.quad(entry, bakedQuad, fArray, f, f2, f3, f4, nArray, n);

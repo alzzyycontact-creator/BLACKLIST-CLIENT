@@ -105,7 +105,7 @@ extends Module {
     private BlockHitResult Z() {
         BlockHitResult blockHitResult;
         HitResult hitResult;
-        if (!InteractionController.allowed() || !mc.isWindowFocused() || AnchorMacro.mc.player.isUsingItem() || AnchorMacro.mc.player.shouldCancelInteraction() || !((hitResult = AnchorMacro.mc.crosshairTarget) instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)hitResult).getType() != HitResult$Type.field_1332) {
+        if (!InteractionController.allowed() || !mc.isWindowFocused() || AnchorMacro.mc.player.isUsingItem() || AnchorMacro.mc.player.shouldCancelInteraction() || !((hitResult = AnchorMacro.mc.crosshairTarget) instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)hitResult).getType() != HitResult.Type.field_1332) {
             return null;
         }
         hitResult = blockHitResult.getBlockPos();

@@ -44,7 +44,7 @@ extends Module {
             if (cape == null) {
                 return 0;
             }
-            AssetInfo$TextureAsset textureAsset = CapeTextures.ready(cape);
+            AssetInfo.TextureAsset textureAsset = CapeTextures.ready(cape);
             if (textureAsset != null) {
                 drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, textureAsset.comp_3627(), n + 4, n2, 1.0f, 1.0f, 10, 16, 10, 16, 64, 32);
             } else {
@@ -53,7 +53,7 @@ extends Module {
             return 18;
         }
     });
-    private volatile AssetInfo$TextureAsset M;
+    private volatile AssetInfo.TextureAsset M;
     private long z;
     private long A;
     private volatile String n = "Choose a cape";
@@ -107,7 +107,7 @@ extends Module {
             this.n = "Choose a cape";
             return;
         }
-        CompletableFuture<AssetInfo$TextureAsset> completableFuture = CapeTextures.request(cape);
+        CompletableFuture<AssetInfo.TextureAsset> completableFuture = CapeTextures.request(cape);
         if (completableFuture.isDone() && !completableFuture.isCompletedExceptionally()) {
             this.M = completableFuture.join();
             this.n = cape.label();
@@ -134,12 +134,12 @@ extends Module {
             return skinTextures;
         }
         CapeCatalog.Cape cape = CapeCatalog.find((String)this.J.getValue());
-        AssetInfo$TextureAsset textureAsset = cape == null ? null : CapeTextures.ready(cape);
+        AssetInfo.TextureAsset textureAsset = cape == null ? null : CapeTextures.ready(cape);
         return textureAsset == null ? skinTextures : new SkinTextures(skinTextures.comp_1626(), textureAsset, null, skinTextures.comp_1629(), skinTextures.comp_1630());
     }
 
     public SkinTextures apply(UUID uUID, SkinTextures skinTextures) {
-        AssetInfo$TextureAsset textureAsset = this.M;
+        AssetInfo.TextureAsset textureAsset = this.M;
         if (textureAsset == null || skinTextures == null || !this.isRuntimeActive() || Capes.mc.player == null || !uUID.equals(Capes.mc.player.getUuid())) {
             return skinTextures;
         }

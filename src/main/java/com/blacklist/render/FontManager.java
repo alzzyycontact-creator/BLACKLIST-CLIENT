@@ -230,9 +230,9 @@ public final class FontManager {
 
     static {
         j = new TextLayoutCache();
-        v = (Style[])Arrays.stream(Weight.values()).map(weight -> weight == Weight.MINECRAFT ? Style.EMPTY : Style.EMPTY.withFont((StyleSpriteSource)new StyleSpriteSource$Font(Identifier.of((String)"blacklist-client", (String)weight.name().toLowerCase(Locale.ROOT))))).toArray(Style[]::new);
+        v = (Style[])Arrays.stream(Weight.values()).map(weight -> weight == Weight.MINECRAFT ? Style.EMPTY : Style.EMPTY.withFont((StyleSpriteSource)new StyleSpriteSource.Font(Identifier.of((String)"blacklist-client", (String)weight.name().toLowerCase(Locale.ROOT))))).toArray(Style[]::new);
         BlacklistLog.info("Font", "Inter UI/HUD and ClickUI faces registered at native pixel sizes per role; ClickUI text is rasterized at the on-screen pixel size, other text by Minecraft", new Object[0]);
-        T = Style.EMPTY.withFont((StyleSpriteSource)new StyleSpriteSource$Font(Identifier.of((String)"blacklist-client", (String)"world_semibold")));
+        T = Style.EMPTY.withFont((StyleSpriteSource)new StyleSpriteSource.Font(Identifier.of((String)"blacklist-client", (String)"world_semibold")));
     }
 
     public static enum Role {

@@ -96,14 +96,14 @@ implements BoneSpike {
         }
     }
 
-    public void render(MatrixStack matrixStack, VertexConsumerProvider$Immediate immediate, ModelPart modelPart, KorbloxLook korbloxLook, int n2, int n3, boolean bl) {
+    public void render(MatrixStack matrixStack, VertexConsumerProvider.Immediate immediate, ModelPart modelPart, KorbloxLook korbloxLook, int n2, int n3, boolean bl) {
         k.C(matrixStack, immediate, modelPart, korbloxLook, n2, n3, bl);
     }
 
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    static void C(MatrixStack matrixStack, VertexConsumerProvider$Immediate immediate, ModelPart modelPart, KorbloxLook korbloxLook, int n2, int n3, boolean bl) {
+    static void C(MatrixStack matrixStack, VertexConsumerProvider.Immediate immediate, ModelPart modelPart, KorbloxLook korbloxLook, int n2, int n3, boolean bl) {
         matrixStack.push();
         try {
             modelPart.applyTransform(matrixStack);
@@ -118,7 +118,7 @@ implements BoneSpike {
         }
     }
 
-    static void o(MatrixStack$Entry entry, VertexConsumer vertexConsumer, KorbloxLook korbloxLook, int n2, int n3, boolean bl, boolean bl2) {
+    static void o(MatrixStack.Entry entry, VertexConsumer vertexConsumer, KorbloxLook korbloxLook, int n2, int n3, boolean bl, boolean bl2) {
         long l5 = RenderProfiler.begin();
         rq.c c2 = rq.U();
         float[] fArray = c2.v();

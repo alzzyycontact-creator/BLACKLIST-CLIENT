@@ -26,7 +26,7 @@ public final class sj {
             }
         }
         for (BlockPos blockPos : list) {
-            for (Direction direction : Direction$Type.field_11062) {
+            for (Direction direction : Direction.Type.field_11062) {
                 BlockPos blockPos2 = blockPos.method_10093(direction);
                 if (list.contains(blockPos2)) continue;
                 linkedHashSet.add(blockPos2);
@@ -50,7 +50,7 @@ public final class sj {
         LinkedHashSet<BlockPos> linkedHashSet = new LinkedHashSet<BlockPos>();
         for (BlockPos blockPos : list) {
             if (blockPos.getY() != n2) continue;
-            for (Direction direction : Direction$Type.field_11062) {
+            for (Direction direction : Direction.Type.field_11062) {
                 BlockPos blockPos2 = blockPos.method_10093(direction);
                 if (list.contains(blockPos2) || !list.contains(blockPos2.method_10074())) continue;
                 linkedHashSet.add(blockPos2);

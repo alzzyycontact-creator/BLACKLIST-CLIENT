@@ -52,7 +52,7 @@ public class CrystalRendererMixin {
     }
 
     @WrapOperation(method={"method_3908(Lnet/minecraft/client/render/entity/state/EndCrystalEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/RenderLayer;IIILnet/minecraft/client/render/command/ModelCommandRenderer$CrumblingOverlayCommand;)V")})
-    private <S> void n(OrderedRenderCommandQueue orderedRenderCommandQueue, Model<S> model, S s, MatrixStack matrixStack, RenderLayer renderLayer, int n, int n2, int n3, ModelCommandRenderer$CrumblingOverlayCommand crumblingOverlayCommand, Operation<Void> operation) {
+    private <S> void n(OrderedRenderCommandQueue orderedRenderCommandQueue, Model<S> model, S s, MatrixStack matrixStack, RenderLayer renderLayer, int n, int n2, int n3, ModelCommandRenderer.CrumblingOverlayCommand crumblingOverlayCommand, Operation<Void> operation) {
         int n4;
         RenderLayer renderLayer2;
         CrystalChams crystalChams = CrystalChams.getInstance();
