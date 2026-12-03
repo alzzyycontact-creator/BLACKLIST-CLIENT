@@ -1,0 +1,335 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.blacklist.loader.TrainingDummy
+ *  com.blacklist.loader.TrainingDummy$Choice
+ *  com.blacklist.render.BlacklistLog
+ *  com.mojang.authlib.GameProfile
+ */
+package com.blacklist.loader.features.render;
+
+import com.blacklist.loader.TrainingDummy;
+import com.blacklist.render.BlacklistLog;
+import com.mojang.authlib.GameProfile;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.util.Util;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.enchantment.Enchantments;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.entity.EntityPose;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.client.network.OtherClientPlayerEntity;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.entity.player.SkinTextures;
+import net.minecraft.component.DataComponentTypes;
+
+public final class g4
+implements TrainingDummy {
+    private static final UUID w = UUID.fromString("32d0a964-137a-2c03-7cc9-df6700000000");
+    private static final int R = -2000000000;
+    private static final long o = 600000000L;
+    private static final byte F = 127;
+    private static final EquipmentSlot[] Y = new EquipmentSlot[]{EquipmentSlot.field_6169, EquipmentSlot.field_6174, EquipmentSlot.field_6172, EquipmentSlot.field_6166};
+    private static final String[] q = new String[]{"helmet", "chestplate", "leggings", "boots"};
+    private TrainingDummy.Choice n;
+    private x P;
+    private long T;
+    private int s;
+    private float O;
+    private float r;
+    private Supplier<SkinTextures> l;
+    private String Z = "";
+    private String f = "";
+    private long L;
+    private long K;
+    private String b = "";
+
+    private static MinecraftClient l() {
+        return MinecraftClient.getInstance();
+    }
+
+    public String status() {
+        return this.b;
+    }
+
+    public void spawn(ClientPlayerEntity clientPlayerEntity, TrainingDummy.Choice choice) {
+        this.n = choice;
+        this.O = clientPlayerEntity.getYaw();
+        this.r = clientPlayerEntity.getPitch();
+        this.c(clientPlayerEntity.getX(), clientPlayerEntity.getY(), clientPlayerEntity.getZ());
+        this.P.setHealth(20.0f);
+        this.P.setAbsorptionAmount(0.0f);
+        this.s = 0;
+        this.Z = this.a();
+        this.L = System.nanoTime() - 600000000L;
+        BlacklistLog.debug((String)"FakePlayer", (String)"Spawned {} at {} {} {}", (Object[])new Object[]{choice.name(), clientPlayerEntity.getX(), clientPlayerEntity.getY(), clientPlayerEntity.getZ()});
+    }
+
+    public void remove() {
+        if (this.P != null) {
+            this.P.discard();
+            BlacklistLog.debug((String)"FakePlayer", (String)"Removed", (Object[])new Object[0]);
+        }
+        this.P = null;
+        ++this.K;
+        this.l = null;
+        this.f = "";
+    }
+
+    public void tick(ClientPlayerEntity clientPlayerEntity, TrainingDummy.Choice choice) {
+        this.n = choice;
+        if (clientPlayerEntity == null || this.P == null) {
+            return;
+        }
+        this.L(clientPlayerEntity);
+        this.P.setMainArm(clientPlayerEntity.getMainArm());
+        this.P.A(choice.skin().equalsIgnoreCase("Yours") ? clientPlayerEntity : null);
+        this.s();
+        if (this.s > 0 && --this.s % 20 == 0) {
+            this.P.setHealth(Math.min(this.P.getHealth() + 1.0f, 20.0f));
+        }
+    }
+
+    public void attacked(Entity entity, ClientPlayerEntity clientPlayerEntity) {
+        if (this.P != null && entity == this.P) {
+            this.Y(clientPlayerEntity);
+        }
+    }
+
+    private void c(double d2, double d3, double d4) {
+        ClientWorld clientWorld = g4.l().world;
+        x x2 = new x(clientWorld, new GameProfile(w, this.n.name()));
+        x2.setId(-2000000000);
+        x2.refreshPositionAndAngles(d2, d3, d4, 0.0f, 0.0f);
+        this.P = x2;
+        this.equip(this.n);
+        this.L(g4.l().player);
+        clientWorld.addEntity(x2);
+    }
+
+    public void rename(TrainingDummy.Choice choice) {
+        this.n = choice;
+        if (this.P == null) {
+            return;
+        }
+        x x2 = this.P;
+        x2.discard();
+        this.c(x2.getX(), x2.getY(), x2.getZ());
+        this.P.setHealth(x2.getHealth());
+        this.P.setAbsorptionAmount(x2.getAbsorptionAmount());
+        for (StatusEffectInstance statusEffectInstance : x2.getStatusEffects()) {
+            this.P.addStatusEffect(new StatusEffectInstance(statusEffectInstance));
+        }
+        BlacklistLog.debug((String)"FakePlayer", (String)"Renamed to {}", (Object[])new Object[]{choice.name()});
+    }
+
+    public void equip(TrainingDummy.Choice choice) {
+        this.n = choice;
+        if (this.P == null) {
+            return;
+        }
+        this.P.setStackInHand(Hand.field_5808, this.z(g4.j(choice.mainHand())));
+        this.P.setStackInHand(Hand.field_5810, this.z(g4.j(choice.offHand())));
+        String string = choice.armor().toLowerCase(Locale.ROOT);
+        for (int i2 = 0; i2 < Y.length; ++i2) {
+            this.P.equipStack(Y[i2], choice.armor().equalsIgnoreCase("None") ? ItemStack.EMPTY : this.z(g4.j("minecraft:" + string + "_" + q[i2])));
+        }
+    }
+
+    private ItemStack z(Item item) {
+        if (item == Items.AIR) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack itemStack = new ItemStack(item);
+        if (this.n.glint()) {
+            itemStack.set(DataComponentTypes.field_49641, true);
+        }
+        return itemStack;
+    }
+
+    private static Item j(String string) {
+        Identifier identifier = Identifier.tryParse(string);
+        return identifier == null ? Items.AIR : Registries.ITEM.get(identifier);
+    }
+
+    private void L(ClientPlayerEntity clientPlayerEntity) {
+        float f2 = 0.0f;
+        float f3 = 0.0f;
+        if (this.n.facing().equalsIgnoreCase("Spawn Direction")) {
+            f2 = this.O;
+            f3 = this.r;
+        } else if (this.n.facing().equalsIgnoreCase("Face You")) {
+            double d2 = clientPlayerEntity.getX() - this.P.getX();
+            double d3 = clientPlayerEntity.getZ() - this.P.getZ();
+            double d4 = clientPlayerEntity.getEyeY() - this.P.getEyeY();
+            f2 = (float)(MathHelper.atan2(d3, d2) * 57.2957763671875) - 90.0f;
+            f3 = (float)(-(MathHelper.atan2(d4, Math.sqrt(d2 * d2 + d3 * d3)) * 57.2957763671875));
+        }
+        this.P.setYaw(f2);
+        this.P.setPitch(f3);
+        this.P.setHeadYaw(f2);
+        this.P.setBodyYaw(f2);
+        this.P.setSneaking(this.n.sneak());
+        this.P.setPose(this.n.sneak() ? EntityPose.field_18081 : EntityPose.field_18076);
+    }
+
+    private String a() {
+        if (!this.n.skin().equalsIgnoreCase("Player")) {
+            return "";
+        }
+        String string = this.n.skinPlayer().strip();
+        return string.isEmpty() ? this.n.name() : string;
+    }
+
+    private void s() {
+        String string = this.a();
+        long l5 = System.nanoTime();
+        if (!string.equals(this.Z)) {
+            this.Z = string;
+            this.L = l5;
+        }
+        if (string.equals(this.f) || l5 - this.L < 600000000L) {
+            return;
+        }
+        long l9 = ++this.K;
+        this.f = string;
+        this.l = null;
+        if (string.isEmpty()) {
+            return;
+        }
+        this.b = "Looking up " + string + "...";
+        MinecraftClient minecraftClient = g4.l();
+        CompletableFuture.supplyAsync(() -> minecraftClient.getApiServices().comp_4624().getProfileByName(string), Util.getDownloadWorkerExecutor()).whenComplete((optional, throwable) -> minecraftClient.execute(() -> this.p(l9, string, (Optional<GameProfile>)optional, (Throwable)throwable)));
+    }
+
+    private void p(long l5, String string, Optional<GameProfile> optional, Throwable throwable) {
+        if (l5 != this.K) {
+            return;
+        }
+        if (throwable != null) {
+            this.b = "Skin lookup failed; showing the default skin";
+            BlacklistLog.error((String)"FakePlayer", (String)("Skin lookup for " + string + " failed; default skin kept"), (Throwable)throwable);
+        } else if (optional.isEmpty()) {
+            this.b = "No player named " + string;
+            BlacklistLog.warn((String)"FakePlayer", (String)"No profile for {}; default skin kept", (Object[])new Object[]{string});
+        } else {
+            this.l = g4.l().getSkinProvider().supplySkinTextures(optional.get(), false);
+            this.b = "Copied " + optional.get().name();
+            BlacklistLog.info((String)"FakePlayer", (String)"Copying the skin of {}", (Object[])new Object[]{optional.get().name()});
+        }
+    }
+
+    private void Y(ClientPlayerEntity clientPlayerEntity) {
+        if (clientPlayerEntity == null || clientPlayerEntity.squaredDistanceTo(this.P) > 36.0) {
+            return;
+        }
+        float f2 = this.u(clientPlayerEntity);
+        long l5 = System.currentTimeMillis();
+        if (l5 - this.T >= 100L) {
+            clientPlayerEntity.playSound(g4.E(clientPlayerEntity) ? SoundEvents.field_15016 : SoundEvents.field_14840, 1.0f, 1.0f);
+            this.T = l5;
+        }
+        this.i(f2);
+    }
+
+    private static boolean E(ClientPlayerEntity clientPlayerEntity) {
+        return clientPlayerEntity.getVelocity().y < -0.08 && !clientPlayerEntity.isOnGround() && !clientPlayerEntity.isSprinting();
+    }
+
+    private float u(ClientPlayerEntity clientPlayerEntity) {
+        float f2 = clientPlayerEntity.getAttackCooldownProgress(0.5f);
+        float f3 = (float)(clientPlayerEntity.getAttributeValue(EntityAttributes.field_23721) * (double)(0.2f + f2 * f2 * 0.8f));
+        if (g4.E(clientPlayerEntity)) {
+            f3 *= 1.5f;
+        }
+        ItemStack itemStack = clientPlayerEntity.getMainHandStack();
+        int n2 = clientPlayerEntity.getEntityWorld().getRegistryManager().get(RegistryKeys.field_41265).getOptional(Enchantments.field_9118).map(reference -> EnchantmentHelper.getLevel(reference, itemStack)).orElse(0);
+        return n2 > 0 ? f3 + 0.5f + 0.5f * (float)n2 : f3;
+    }
+
+    private void i(float f2) {
+        float f3 = this.P.getAbsorptionAmount();
+        if (f3 > 0.0f) {
+            float f4 = Math.min(f3, f2);
+            this.P.setAbsorptionAmount(f3 - f4);
+            f2 -= f4;
+        }
+        if (f2 > 0.0f) {
+            this.P.setHealth(Math.max(this.P.getHealth() - f2, 0.5f));
+        }
+        this.P.hurtTime = 10;
+        this.P.timeUntilRegen = 10;
+        this.F(StatusEffects.field_5924, 100, 900);
+        this.F(StatusEffects.field_5898, 20, 100);
+        if (this.P.getHealth() <= 1.0f && this.P.getOffHandStack().isOf(Items.field_8288)) {
+            this.p();
+        }
+    }
+
+    private void F(RegistryEntry<StatusEffect> registryEntry, int n2, int n3) {
+        StatusEffectInstance statusEffectInstance = this.P.getStatusEffect(registryEntry);
+        if (statusEffectInstance == null || statusEffectInstance.getDuration() < n2) {
+            this.P.addStatusEffect(new StatusEffectInstance(registryEntry, n3, 1));
+        }
+    }
+
+    private void p() {
+        MinecraftClient minecraftClient = g4.l();
+        minecraftClient.player.playSound(SoundEvents.field_14931, 1.0f, 1.0f);
+        minecraftClient.particleManager.addEmitter(this.P, ParticleTypes.field_11220, 30);
+        this.P.clearStatusEffects();
+        this.P.setHealth(4.0f);
+        this.P.setAbsorptionAmount(12.0f);
+        this.s = 1400;
+        BlacklistLog.debug((String)"FakePlayer", (String)"Totem popped", (Object[])new Object[0]);
+    }
+
+    private final class x
+    extends OtherClientPlayerEntity {
+        x(ClientWorld clientWorld, GameProfile gameProfile) {
+            super(clientWorld, gameProfile);
+        }
+
+        public SkinTextures k() {
+            ClientPlayerEntity clientPlayerEntity = g4.l().player;
+            if (g4.this.n.skin().equalsIgnoreCase("Yours") && clientPlayerEntity != null) {
+                return clientPlayerEntity.getSkin();
+            }
+            if (g4.this.n.skin().equalsIgnoreCase("Player") && g4.this.l != null) {
+                return g4.this.l.get();
+            }
+            return super.getSkin();
+        }
+
+        void A(ClientPlayerEntity clientPlayerEntity) {
+            byte by;
+            byte by2 = by = clientPlayerEntity == null ? (byte)127 : (byte)((Byte)clientPlayerEntity.getDataTracker().get(PLAYER_MODE_CUSTOMIZATION_ID));
+            if ((Byte)this.getDataTracker().get(PLAYER_MODE_CUSTOMIZATION_ID) != by) {
+                this.getDataTracker().set(PLAYER_MODE_CUSTOMIZATION_ID, by);
+            }
+        }
+    }
+}
+

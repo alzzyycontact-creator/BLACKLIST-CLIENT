@@ -1,0 +1,230 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.blacklist.loader.features.render.KillFxFactory
+ *  net.minecraft.client.render.entity.state.EntityRenderState
+ *  net.minecraft.client.render.state.CameraRenderState
+ *  net.minecraft.entity.Entity
+ *  net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
+ *  net.minecraft.client.MinecraftClient
+ *  net.minecraft.client.util.math.MatrixStack
+ *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
+ */
+package com.blacklist.module.modules.render;
+
+import com.blacklist.loader.KillFinishers;
+import com.blacklist.module.Category;
+import com.blacklist.module.Module;
+import com.blacklist.module.setting.BooleanSetting;
+import com.blacklist.module.setting.ColorSetting;
+import com.blacklist.module.setting.ModeSetting;
+import com.blacklist.module.setting.NumberSetting;
+import com.blacklist.module.setting.Setting;
+import com.blacklist.render.BlacklistLog;
+import com.blacklist.render.ModelVisualRenderer;
+import com.blacklist.render.PostEffects;
+import com.blacklist.render.Render3D;
+import com.blacklist.render.RenderBatch;
+import com.blacklist.render.VisualRuntime;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Supplier;
+import net.minecraft.client.render.entity.state.EntityRenderState;
+import net.minecraft.client.render.state.CameraRenderState;
+import net.minecraft.entity.Entity;
+import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket;
+
+public final class KillFX
+extends Module {
+    public static final int MAXIMUM = 4;
+    public static final double RETIRE = 0.45;
+    private static final boolean D = KillFX.class.getResource("/blacklist-visuals-streamed.marker") != null;
+    private static Supplier<KillFinishers> t;
+    private static Supplier<KillFinishers> f;
+    private static KillFX x;
+    private final ModeSetting d = this.addSetting(new ModeSetting("Style", "Choose a finisher or vary each kill", "Random", "Random", "Execution", "Singularity", "Soul Pyre", "Star of David", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull"));
+    private final ModeSetting H = this.addSetting(new ModeSetting("Colors", "Authored palettes, your theme or custom colors", "Style", "Style", "Theme", "Custom"));
+    private final ColorSetting c = this.addSetting(new ColorSetting("Primary Color", "Main energy color", -10101505));
+    private final ColorSetting Q = this.addSetting(new ColorSetting("Secondary Color", "Trail and impact color", -32547));
+    private final BooleanSetting j = this.addSetting(new BooleanSetting("Bloom", "Use the shared world bloom pass", true));
+    private final BooleanSetting n = this.addSetting(new BooleanSetting("Sound", "Local windup and finishing cues", true));
+    private final NumberSetting w = this.addSetting(new NumberSetting("Volume", "Local sound volume", 0.55, 0.0, 1.0, 0.05));
+    private final NumberSetting U = this.addSetting(new NumberSetting("Render Distance", "Maximum distance in blocks", 48.0, 8.0, 64.0, 4.0));
+    private final KillFinishers z = D ? null : null;
+
+    public KillFX() {
+        super("KillFX", "Plays a finisher effect when a player you hit dies", Category.VISUALS, -1);
+        x = this;
+        this.c.visibleWhen(() -> this.H.is("Custom"));
+        this.Q.visibleWhen(() -> this.H.is("Custom"));
+        this.w.visibleWhen(() -> (Boolean)this.n.getValue());
+        this.d.onChange(string -> {
+            this.clear();
+            BlacklistLog.info("KillFX", "Style changed: {}; active finishers cleared", string);
+        });
+    }
+
+    public static KillFX getInstance() {
+        return x;
+    }
+
+    public List<Setting<?>> effectSettings() {
+        return List.of(this.d, this.H, this.c, this.Q);
+    }
+
+    public Setting<?> styleSetting() {
+        return this.d;
+    }
+
+    public List<Setting<?>> feedbackSettings() {
+        return List.of(this.j, this.n, this.w);
+    }
+
+    public List<Setting<?>> advancedSettings() {
+        return List.of(this.U);
+    }
+
+    public String styleDescription() {
+        return switch ((String)this.d.getValue()) {
+            case "Execution" -> "Lifts the victim into a double helix, slices the body and drops the skinned pieces onto terrain.";
+            case "Singularity" -> "Twists the body into a collapsing star vortex, then releases a sharp ring of light.";
+            case "Soul Pyre" -> "Burns the skin away in glowing fragments while spiralling soul embers rise from the body.";
+            case "Star of David" -> "Lifts the body and turns its six skinned parts into two interlocking triangles facing your view.";
+            case "Tung Tung" -> "Summons a towering Tung Tung Sahur, who raises his wooden bat and slams the victim to the ground.";
+            case "Tung Tung Floss" -> "Sahur crouches, jumps onto the fallen player and dances the Floss with swinging arms and counter-swaying hips.";
+            case "Sakura" -> "A petal shockwave drops the victim, the body blooms into a swirling sphere under a pillar of light, then bursts and settles into a glowing yin-yang seal.";
+            case "Shatter" -> "Frost climbs the frozen victim and cracks of light spread before the body shatters into ice shards and tumbling pieces that melt away.";
+            case "Rug Pull" -> "A trading chart pumps from $0 to $1,000 beside the victim, then a red candle crashes through the floor, the rug is yanked away and the profit drops to -$67,000 while a headline falls from the sky and floats in front of the chart.";
+            default -> "Varies between all finishers without repeating the last animation.";
+        };
+    }
+
+    @Override
+    public void onEnable() {
+        this.clear();
+        BlacklistLog.info("KillFX", "Enabled: {}; server death events only, four playing finishers maximum", this.d.getValue());
+    }
+
+    @Override
+    public void onDisable() {
+        this.clear();
+    }
+
+    public void clear() {
+        KillFinishers killFinishers = this.D();
+        if (killFinishers != null) {
+            killFinishers.clear();
+        }
+    }
+
+    private KillFinishers E() {
+        MinecraftClient minecraftClient = KillFX.getMc();
+        if (!this.isRuntimeActive() || minecraftClient.world == null || minecraftClient.player == null) {
+            this.clear();
+            return null;
+        }
+        KillFinishers killFinishers = this.l();
+        if (killFinishers != null) {
+            killFinishers.track(minecraftClient.world, minecraftClient.player, PostEffects.resourceGeneration);
+        }
+        return killFinishers;
+    }
+
+    private KillFinishers.Options I() {
+        return new KillFinishers.Options((String)this.d.getValue(), (String)this.H.getValue(), (Integer)this.c.getValue(), (Integer)this.Q.getValue(), (Boolean)this.j.getValue(), (Boolean)this.n.getValue(), (Double)this.w.getValue(), (Double)this.U.getValue());
+    }
+
+    public void onDamage(EntityDamageS2CPacket entityDamageS2CPacket) {
+        KillFinishers killFinishers = this.E();
+        if (killFinishers != null) {
+            killFinishers.damage(entityDamageS2CPacket);
+        }
+    }
+
+    public void onEntityEvent(EntityStatusS2CPacket entityStatusS2CPacket) {
+        KillFinishers killFinishers = this.E();
+        if (killFinishers != null) {
+            killFinishers.entityEvent(entityStatusS2CPacket, this.I());
+        }
+    }
+
+    public void tick() {
+        KillFinishers killFinishers = this.E();
+        if (killFinishers != null) {
+            killFinishers.tick();
+        }
+    }
+
+    public void prepare(CameraRenderState cameraRenderState) {
+        KillFinishers killFinishers;
+        KillFinishers killFinishers2 = this.D();
+        if (killFinishers2 != null) {
+            killFinishers2.endFrame();
+        }
+        if ((killFinishers = this.E()) != null) {
+            killFinishers.prepare(cameraRenderState, (Double)this.U.getValue());
+        }
+    }
+
+    public boolean hasFinishers() {
+        KillFinishers killFinishers = this.D();
+        return killFinishers != null && killFinishers.hasFinishers();
+    }
+
+    public void tag(Entity entity, EntityRenderState entityRenderState) {
+        if (!this.isRuntimeActive()) {
+            return;
+        }
+        KillFinishers killFinishers = this.l();
+        if (killFinishers != null) {
+            killFinishers.tag(entity, entityRenderState);
+        }
+    }
+
+    public boolean replaces(EntityRenderState entityRenderState) {
+        if (!this.isRuntimeActive() || !VisualRuntime.available() || !VisualRuntime.stageAvailable("KillFX") || ModelVisualRenderer.isSubmitting()) {
+            return false;
+        }
+        KillFinishers killFinishers = this.l();
+        return killFinishers != null && killFinishers.replaces(entityRenderState, KillFX.getMc().world, PostEffects.resourceGeneration);
+    }
+
+    public boolean glowing() {
+        if (!this.isRuntimeActive()) {
+            return false;
+        }
+        KillFinishers killFinishers = this.l();
+        return killFinishers != null && killFinishers.glowing();
+    }
+
+    public void render(Render3D render3D, MatrixStack matrixStack, RenderBatch renderBatch, boolean bl) {
+        if (!this.isRuntimeActive()) {
+            return;
+        }
+        KillFinishers killFinishers = this.l();
+        if (killFinishers != null) {
+            killFinishers.render(render3D, matrixStack, renderBatch, bl);
+        }
+    }
+
+    private KillFinishers l() {
+        return D ? (t == null ? null : t.get()) : this.z;
+    }
+
+    private KillFinishers D() {
+        return D ? (f == null ? null : f.get()) : this.z;
+    }
+
+    public static void useStreamedFinishers(Supplier<KillFinishers> supplier, Supplier<KillFinishers> supplier2) {
+        if (!D) {
+            throw new IllegalStateException("The streamed KillFX host requires its bootstrap marker");
+        }
+        t = Objects.requireNonNull(supplier);
+        f = Objects.requireNonNull(supplier2);
+    }
+}
+

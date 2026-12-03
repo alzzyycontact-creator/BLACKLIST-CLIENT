@@ -1,0 +1,70 @@
+# Semantic gate progress (ECJ)
+
+Run command (from repo root, WeaponTrailGeometry must be quarantined — ECJ internal-errors on it):
+
+```
+mv src/main/java/com/blacklist/render/effect/weapon/WeaponTrailGeometry.java /tmp/qwt/
+find src/main/java/com/blacklist -name "*.java" | grep -v WeaponTrailGeometry | sort > /tmp/ecj-list2.txt
+/tmp/jvenv/lib/python3.11/site-packages/jdk4py/java-runtime/bin/java \
+  -cp /tmp/ecjpkg/package/jar/ctxo-jdt-analyzer-17.jar \
+  org.eclipse.jdt.internal.compiler.batch.Main -17 -nowarn -proc:none \
+  -d /tmp/ecjout -classpath src/main/resources -sourcepath src/main/java \
+  -encoding UTF-8 @/tmp/ecj-list2.txt > /tmp/ecj-roundN.log 2>&1
+# restore WeaponTrailGeometry afterwards
+```
+
+Classifier: records → noise/real (see session; artifacts `/tmp/ecj-recsN.json`, `/tmp/ecj-realN.json`).
+
+## Milestones (real errors)
+- baseline (pre-repair): 39587 raw ERROR lines, ~2262 real after first classify
+- after record-strip + enum conversion + package fixes + binary-name fixes:
+  2004 → 1607 → 1354 → 1271 → 941 → 898 (current, round7)
+
+Parse gate: 1431 files, 0 syntax errors.
+
+## Completed campaigns
+1. `extends Record` + ObjectMethods stripped (113+7 files) — plain classes, identity equality.
+2. 162 degraded enums converted to real `enum` (constants to header, values/valueOf/synthetic-array/static-init removed, `final` from enum decls removed, qualified+comma case labels unqualified).
+3. 10 appearance/* files had wrong package `com.blacklist.blacklist` → `com.blacklist.appearance`.
+4. 161 binary-name (`Outer$Inner`) refs → `Outer.Inner` (code lines only).
+5. Compact-ctor param renames: UiState (ClickGuiView/Position/HudStyle), ProxySettings (ProxySettings/Resolved), SpotifyPlayback, LyricsResult, Cue, Policy, Transfer, Snapshot, Layout, Waypoint, Mapart, ChinaHat.HornLook, TrailEngine.Profile (generic fixer + manual).
+6. varN_M/undeclared-var declarations: automation/f, render/l, TunnelMotion, wf, wi, r7, rv, gr, rx, VolumetricWater, TokenLogin, SystemAccountProtection, StagedVertexBuffer, ModuleCategory, g8, bg, gj, ro, w1, MenuWallpaper, SkinChanger, RuntimeAgents, TokenLogin...
+7. Setting overloads: BooleanSetting/ModeSetting/NumberSetting got `(Module, ...)` first-param ctors (18+7+16 call sites). requestUse(Module,Runnable) overload added.
+8. Anon-class init blocks fixed (SkyControls, combat/b, combat/y, FakeSpawner): outer this refs + super-in-init removed.
+9. Shadowing instance fields renamed: b7 u/w/g/j/s→uV/wV/gV/jV/sV (+f deleted), g.eatOwner, f.rM/gB, s2.dE, t.tickN — all with nested-type-repair passes.
+10. Comma/arrow qualified case labels unqualified (g5, ModuleCategory, Render3D...).
+
+## Remaining real families (898)
+- member-missing 285: mostly `Object`-typed exprs (hasNext/next/get/getKey on Object) from CFR raw-typing — retype locals per site.
+- type-mismatch 131 + array-object 62 + operator 16: same Object/raw root.
+- arity 76: add(Class<OrderDropper>) x8, addAll x6, String.join x3, r(int)+lambda x3 (w has r(BooleanSupplier) — cascade), others.
+- other 138: definite-assign locals (object, d10, spawnerDisguise...), `int of t has field p` type-shadow (automation/i, render/bk), SettingPresentation.Group ctor undefined, conditional NumberSetting/KeybindSetting, try-resource com2, infer-type failures.
+- duplicate 51: dup methods (AuthScreen.Y, ClickGui.p/d, Pets.r, MainMenu.l, Aura.I, OrderDropper.q/v, StorageESP.b) + dup locals (object22, n72, object2...).
+- abstract-real 48: anon `new X(){}` missing impls (ChunkScanCursor.Source x8, PlacementScene, MovementDelay.Host, e.r.V/P, wu.x.o...).
+- redeclare 37: lambda params shadowing enclosing locals — rename lambda param.
+- type-static 20: Integer.sum(Object,Object) raw merge (donut/l6 typed HashMap fixed? re-check), g.t/i(ItemStack), Module.setKeyBind(Object)...
+- lambda-target 11, visibility 9, AutoCloseable 9, IOException 4, var-unres 1, ctor 1.
+
+## Known quarantines
+- WeaponTrailGeometry.java: ECJ internal error (exit 255 abort) — exclude from batch, file itself parses fine.
+- OBJECTMETHODS 2 residual errors (site unknown — check round7 log).
+
+## 2026-12-03 (session 2) — rounds 8–9, member-missing + merged-var + shadow-field campaigns
+
+- Toolchain rebuilt (npm java-parser + @ctxo jar + jdk4py) — **/tmp wipes every turn; SEMANTIC-PROGRESS.md holds the ECJ invocation.**
+- Round 8 (after member-missing fixes): **REAL 722** (member-missing 285→152, noise-ext-missing 1038 added as a family: `refers to the missing type <external>`).
+- Round 9 (after merged-var array retypes + nested-type shadow-field renames): **REAL 650** — other 417, member-missing 152, type-static 75, array-object 6 (was 41).
+- Campaigns completed this session:
+  - member-missing batch 1: AccountVault/ModuleInspector/HudText/LoaderProfiles iterators + generics; LrcLibClient status cast; SettingPresentation; w1 JsonObject; MenuCosmetics MatrixStack/preview splits; DisplayNames StringBuilder/ArrayList split; MenuPreferences per-block JsonArray/JsonObject locals; Schematic/ze sort-lambda entry typing.
+  - merged-var array retypes: TungTungMesh int[], ru int[], ClickGuiExit float[], h float[], ModuleLabelCache boolean[], wy pixels, GuiContainerInputMixin double[], SchematicPreview int[], z6 double[], combat/t dists, mb counts, mz/ra/wu/PropMesh/b/ls/m1/md/x iterators (java.util.Iterator<...> fresh locals).
+  - **shadow-field renames (nested type + same-name field)**: automation/t static int `i`→`iV`,`w`→`wV` + `t$i`/`t$w` binary FQN→`t.i`/`t.w`; donut/mt `g`→`gV` + `mt$g`→`mt.g`; automation/v `s`→`sV`; render/bk instance int `t`→`tV`. Rule: when ECJ says "The primitive type int of X.y does not have a field Z", rename the field, never the nested type.
+- **WeaponTrailGeometry quarantine**: must `rm` it before EACH ECJ run (ECJ internal error otherwise); /tmp backup lost between turns — recopy from repo first. Round-8 first attempt forgot it → 2 internal errors; re-run clean.
+- Remaining REAL = 650: other 417 (uninitialized locals, void→X mismatches, `resource type Object implements AutoCloseable`, `|=` boolean-int, hierarchy-inconsistent screens, functional-interface lambda targets, duplicate locals, `Cannot cast from X to Y` merged remnants), member-missing 152 (wr/g4/rr/LoaderProfiles/Object-field sites), type-static 75 (static-ref-to-instance-field: rename instance field).
+
+## 2026-12-03 (session 2, cont.) — rounds 9–10, noise rules v7
+
+- **Round 9 REAL = 650**; **Round 10 REAL = 543** after: overload-duplication renames (AutoTrap `void o()`→`oRelease`, StorageESP getter `b()`→`bPlan`, AutoClicker `C()`→`CPlan`, LinuxTerminal `O()`→`OPlan`), try-with-resource retypes (Stream<Path>/InputStream/BuiltBuffer), LoaderHooks `HashSet<Class<? extends Module>>`, instance-field shadow renames for type-static family (12 pairs: a.r,i.e,i.h,j.t,y.j,x.w,l.j,ml.y,m.e,j.n,w6.h,wf.b → *V), our-class binary refs `com.blacklist.X$Y`→`X.Y` (code lines only), ModuleInspector/WorkspaceView lambda fixes, regression repairs (b/ra merged iterator reverts, h/ClickGuiExit/ru fresh-local renames).
+- Trajectory: 2262→2004→1607→1354→1271→941→896→722→650→589→**543**.
+- **Noise rules v7 in force** (all justified): v6 rules + `refers to the missing type <external>` (1037) + `hierarchy of the type X is inconsistent` (10 — superclass = external Screen/Texture) + **`The method <mcApi>() undefined for the type <ours>` where mcApi ∈ {addDrawableChild,getX/Y/Z,getWidth/Height,isFocused,isHovered,getEntityPos,expand,getAbsorptionAmount,setBodyYaw/setSneaking/setHeadYaw/setDone/getId/setId,getGameProfile,getEntityWorld,getInterpolator,getParent,getPointerArray,getHealth,setAbsorptionAmount,getPitch,updateTrackedHeadRotation,intersects,...}` = receiver extends external MC/widget/entity type (46)**.
+- Round-10 REAL = 543: other 357, member-missing 106 (close 14, get 10, discard 5, size 4, preview 2, …), type-static 74 (post-rename stragglers + remaining pairs), array-object 6, funcif 10 (JNA/Win32 lambda targets → pending noise split or retype).
+- Next: fix remaining mm close/get/discard/size case-by-case; uninitialized-local + dup-local + redeclare batches; Object→String retypes; Integer.sum map retypes; then ECJ round 11.

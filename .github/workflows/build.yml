@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build with Gradle
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew build --no-daemon 2>&1 | tee build-log.txt
+
+      - name: Publish artifacts to build-artifacts branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B build-artifacts
+          rm -rf release
+          mkdir -p release
+          if [ -f build/libs/BlackList-0.0.1.jar ]; then
+            cp build/libs/BlackList-0.0.1.jar release/BlackList-0.0.1.jar
+          fi
+          if [ -f build-log.txt ]; then
+            tail -c 400000 build-log.txt > release/build-log.txt
+          fi
+          git add -f release
+          if git commit -m "artifact ${{ github.sha }}"; then
+            git push origin build-artifacts --force
+          else
+            echo "Nothing to publish"
+          fi

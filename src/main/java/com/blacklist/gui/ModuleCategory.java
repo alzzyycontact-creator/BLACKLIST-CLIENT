@@ -1,0 +1,141 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.blacklist.gui;
+
+import com.blacklist.bot.BotPanel;
+import com.blacklist.config.MenuPreferences;
+import com.blacklist.gui.MenuServices;
+import com.blacklist.gui.ModuleSearch;
+import com.blacklist.gui.SkyControls;
+import com.blacklist.module.Category;
+import com.blacklist.module.Module;
+import com.blacklist.module.modules.finding.ChunkFinderModule;
+import com.blacklist.module.modules.player.FakeScoreboard;
+import com.blacklist.module.modules.render.StorageESP;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+
+public enum ModuleCategory {
+
+        FAVORITES("Favorites", "star"),
+        COMBAT("Combat", "swords"),
+        MOVEMENT("Movement", "footprints"),
+        PLAYER("Player", "user"),
+        VISUALS("Visuals", "eye"),
+        COSMETICS("Cosmetics", "paintbrush"),
+        BASE_FINDING("Base Finding", "search"),
+        MISC("Misc", "list"),
+        DONUT_RIGS("DonutSmp", "donutsmp");
+    public final String label;
+    public final String icon;
+    private static final Set<String> G;
+    private static final Set<String> H;
+    private static final Set<String> J;
+    private static final Set<String> x;
+    private static final Set<String> V;
+
+    private ModuleCategory(String string2, String string3) {
+        this.label = string2;
+        this.icon = string3;
+    }
+
+    public static List<ModuleCategory> shown() {
+        if (MenuServices.legitModeActive()) {
+            return List.of(FAVORITES, VISUALS, COSMETICS, MISC);
+        }
+        return List.of(ModuleCategory.values());
+    }
+
+    public boolean selectFrom(ModuleCategory moduleCategory, Runnable runnable) {
+        if (this == moduleCategory) {
+            return false;
+        }
+        runnable.run();
+        return true;
+    }
+
+    public static ModuleCategory of(Module module) {
+        if (module.getName().equals("Mimic") || module.getName().equals("Name Changer") || module.getName().equals("Fake Rank") || module.getName().equals("Fake FPS") || module.getName().equals("Bass Booster") || module.getName().equals("Blacklist Linux Terminal") || MenuServices.modulePages().clientTool(module)) {
+            return MISC;
+        }
+        if (G.contains(module.getName())) {
+            return COMBAT;
+        }
+        if (H.contains(module.getName())) {
+            return PLAYER;
+        }
+        if (J.contains(module.getName())) {
+            return VISUALS;
+        }
+        if (V.contains(module.getName())) {
+            return COSMETICS;
+        }
+        if (x.contains(module.getName()) || module instanceof ChunkFinderModule || module instanceof StorageESP) {
+            return BASE_FINDING;
+        }
+        if (MenuServices.modulePages().donutRig(module)) {
+            return DONUT_RIGS;
+        }
+        if (module instanceof BotPanel || module instanceof FakeScoreboard) {
+            return DONUT_RIGS;
+        }
+        if (MenuServices.modulePages().companion(module)) {
+            return MISC;
+        }
+        return switch (module.getCategory()) {
+            default -> throw new MatchException(null, null);
+            case COMBAT -> COMBAT;
+            case MOVEMENT -> MOVEMENT;
+            case PLAYER -> PLAYER;
+            case RENDER, VISUALS -> VISUALS;
+        };
+    }
+
+    public static String section(Module module) {
+        if (module instanceof BotPanel) {
+            return "DonutSmp Bots";
+        }
+        return MenuServices.modulePages().section(module);
+    }
+
+    public boolean sectioned(String string) {
+        return string.isBlank() && this != FAVORITES;
+    }
+
+    public boolean matches(Module module, String string, MenuPreferences menuPreferences) {
+        if (!string.isBlank()) {
+            return ModuleSearch.rank(module, string) != Integer.MAX_VALUE;
+        }
+        return this == FAVORITES ? menuPreferences.moduleFavorite(module.getName()) : ModuleCategory.of(module) == this;
+    }
+
+    public List<Module> modules(List<Module> list, String string, MenuPreferences menuPreferences) {
+        return SkyControls.present(list, menuPreferences).stream().filter(module -> this.matches((Module)module, string, menuPreferences)).sorted(Comparator.comparing(module -> this.sectioned(string) ? ModuleCategory.section(module) : "").thenComparing(module -> !menuPreferences.moduleFavorite(module.getName())).thenComparing(Module::getDisplayName, String.CASE_INSENSITIVE_ORDER).thenComparing(Module::getName)).toList();
+    }
+
+    public static ModuleCategory restore(String string) {
+        if (string == null) {
+            return VISUALS;
+        }
+        if (string.equals("RENDER") || string.equals("WORLD")) {
+            return VISUALS;
+        }
+        try {
+            return ModuleCategory.valueOf(string);
+        }
+        catch (IllegalArgumentException illegalArgumentException) {
+            return VISUALS;
+        }
+    }
+
+    static {
+        G = Set.of("AutoArmor", "AutoGap", "Fake Lag");
+        H = Set.of("IgnoreEntity");
+        J = Set.of("Freecam", "SmoothCamera", "TargetHUD", "CustomCrosshair", "Damage Markers", "Stretched Res");
+        x = Set.of("Light Debug", "Motion Scanner", "Prime Chunk Finder", "Holes ESP");
+        V = Set.of("Animations", "ViewModel", "Sword Models", "Player Trail", "HitFX", "Hit Sounds", "Click Pulse", "JumpFX", "TargetAura", "SelfVisuals", "CustomSky", "Sky Shader", "China Hat", "Wings", "Headless Korblox", "Hide Armour", "Ambient Particles", "Item Physic", "EchoHand", "Hand Chams", "Flame Hands", "Player Model", "Skin Changer", "Capes", "Crystal Chams", "Walk Style", "Emotes", "Idle Emote", "Yart", "Pets", "Crypto Pets", "Boobs", "Astral Weapon Trails", "Celestial Weather", "Fog", "WorldLyrics", "KillFX", "GUI Animation", "3D UI", "World Menu", "Line Glyphs", "Pearl Particles", "No Block Rotation", "TimeChanger", "WorldColor", "Motion Blur", "Realistic Water", "Waving Foliage", "Wet Ground", "Snow Ground");
+    }
+    }
+
