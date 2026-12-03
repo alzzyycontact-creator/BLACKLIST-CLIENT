@@ -165,7 +165,7 @@ public final class lt {
                 for (String string : jsonObject.keySet()) {
                     jsonElement = jsonObject.get(string);
                     if (jsonElement != null && jsonElement.isJsonPrimitive() && jsonElement.getAsJsonPrimitive().isString()) {
-                        this.v.put(string, new LinkedHashSet<CallSite>(List.of("minecraft:overworld;" + jsonElement.getAsString())));
+                        this.v.put(string, new LinkedHashSet<String>(List.of("minecraft:overworld;" + jsonElement.getAsString())));
                         continue;
                     }
                     if (jsonElement == null || !jsonElement.isJsonArray()) continue;

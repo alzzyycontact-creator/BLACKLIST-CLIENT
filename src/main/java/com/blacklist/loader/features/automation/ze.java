@@ -1414,11 +1414,11 @@ implements BuildRun {
         this.N("building " + this.U9.name() + " at " + p2.B.origin() + this.G() + ": " + this.Xz + " blocks to place, " + p2.r(q.r.c) + " already done.");
         ArrayList<Object> arrayList = new ArrayList<Object>();
         Map<Item, Integer> map = this.d(p2);
-        ArrayList<CallSite> arrayList2 = new ArrayList<CallSite>();
+        ArrayList<String> arrayList2 = new ArrayList<String>();
         for (Map.Entry<Item, Integer> entry : map.entrySet()) {
             int n2 = this.s(entry.getKey());
             if (n2 >= (Integer)entry.getValue()) continue;
-            arrayList2.add((CallSite)((Object)((Integer)entry.getValue() - n2 + " " + com.blacklist.loader.features.automation.ze.t((Item)entry.getKey()))));
+            arrayList2.add((Integer)entry.getValue() - n2 + " " + com.blacklist.loader.features.automation.ze.t((Item)entry.getKey()));
         }
         int n3 = 0;
         for (f f2 : this.x()) {
@@ -2580,9 +2580,9 @@ implements BuildRun {
             return;
         }
         if (!this.UJ.isEmpty()) {
-            ArrayList<CallSite> arrayList = new ArrayList<CallSite>();
+            ArrayList<String> arrayList = new ArrayList<String>();
             for (Map.Entry entry : this.UJ.entrySet()) {
-                arrayList.add((CallSite)((Object)(String.valueOf(entry.getValue()) + " " + (entry.getKey() == null ? "unplaceable" : com.blacklist.loader.features.automation.ze.t((Item)entry.getKey())))));
+                arrayList.add(String.valueOf(entry.getValue()) + " " + (entry.getKey() == null ? "unplaceable" : com.blacklist.loader.features.automation.ze.t((Item)entry.getKey())));
             }
             String string = this.d();
             BlacklistLog.info((String)this.SU(), (String)"Out of blocks with {} placed: {}{}; containers opened {}, failed {}", (Object[])new Object[]{this.UQ, arrayList, string, this.U6.size(), this.Ui.size()});
@@ -3135,7 +3135,7 @@ implements BuildRun {
             if (!this.R(blockPos2) || !this.R(blockPos2.down()) || !this.R(blockPos2.down(2))) continue;
             return true;
         }
-        for (Object object : (Object)new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
+        for (int[] object : new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
             BlockPos blockPos3 = blockPos.add((int)object[0], 0, (int)object[1]);
             if (!this.R(blockPos3) || !this.R(blockPos3.down()) || !this.R(blockPos3.down(2))) continue;
             return true;
@@ -4722,9 +4722,9 @@ implements BuildRun {
             return "nothing";
         }
         arrayList.sort((entry, entry2) -> (Integer)entry2.getValue() - (Integer)entry.getValue());
-        ArrayList<CallSite> arrayList2 = new ArrayList<CallSite>();
+        ArrayList<String> arrayList2 = new ArrayList<String>();
         for (Map.Entry<Item, Integer> entry3 : arrayList.subList(0, Math.min(5, arrayList.size()))) {
-            arrayList2.add((CallSite)((Object)(String.valueOf(entry3.getValue()) + " " + com.blacklist.loader.features.automation.ze.t(entry3.getKey()))));
+            arrayList2.add(String.valueOf(entry3.getValue()) + " " + com.blacklist.loader.features.automation.ze.t(entry3.getKey()));
         }
         return String.join((CharSequence)", ", arrayList2) + (String)(arrayList.size() > 5 ? " and " + (arrayList.size() - 5) + " more" : "");
     }
@@ -6513,9 +6513,9 @@ implements BuildRun {
             stringBuilder.append(", ").append(this.Xu).append(" would fall with nothing below them");
         }
         if (!treeMap.isEmpty()) {
-            ArrayList<CallSite> arrayList = new ArrayList<CallSite>();
+            ArrayList<String> arrayList = new ArrayList<String>();
             for (Map.Entry entry : treeMap.entrySet()) {
-                arrayList.add((CallSite)((Object)(String.valueOf(entry.getValue()) + " " + (String)entry.getKey())));
+                arrayList.add(String.valueOf(entry.getValue()) + " " + (String)entry.getKey());
             }
             stringBuilder.append(" (").append(String.join((CharSequence)", ", arrayList)).append(')');
         }

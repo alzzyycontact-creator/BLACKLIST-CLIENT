@@ -3944,7 +3944,7 @@ implements AreaDig {
         int n7 = 0;
         int n8 = 0;
         Object object2 = null;
-        ArrayList<CallSite> arrayList = new ArrayList<CallSite>();
+        ArrayList<String> arrayList = new ArrayList<String>();
         for (n3 = this.H.V(this.gn).N(); n3 >= l5.N(); --n3) {
             for (n2 = l5.v(); n2 <= l5.Q(); ++n2) {
                 for (int i3 = l5.T(); i3 <= l5.H(); ++i3) {
@@ -3968,7 +3968,7 @@ implements AreaDig {
                         }
                     }
                     if (arrayList.size() >= 24) continue;
-                    arrayList.add((CallSite)((Object)(((Vec3i)object).toShortString() + " " + Registries.BLOCK.getId(this.gw.world.getBlockState((BlockPos)object).getBlock()).getPath() + " (" + string4 + ")")));
+                    arrayList.add(((Vec3i)object).toShortString() + " " + Registries.BLOCK.getId(this.gw.world.getBlockState((BlockPos)object).getBlock()).getPath() + " (" + string4 + ")");
                 }
             }
         }

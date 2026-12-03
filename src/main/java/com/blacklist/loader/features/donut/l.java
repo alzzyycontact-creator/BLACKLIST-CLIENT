@@ -1029,8 +1029,8 @@ implements OrderRun {
             return;
         }
         object = com.blacklist.loader.features.donut.l.x(this.v, (BlockHitResult)object2);
-        object3 = RotationController.toward((Vec3d)this.mV.player.getEyePos(), (Vec3d)object);
-        RotationController.request((Module)this.i, (RotationController.Owner)RotationController.Owner.ORDERS, (float)object3[0], (float)object3[1], (double)0.5);
+        float[] angles = RotationController.toward((Vec3d)this.mV.player.getEyePos(), (Vec3d)object);
+        RotationController.request((Module)this.i, (RotationController.Owner)RotationController.Owner.ORDERS, angles[0], angles[1], (double)0.5);
         BlockHitResult blockHitResult = InteractionController.blockHit((BlockPos)this.v, (double)this.h());
         if (blockHitResult == null) {
             this.JF = 0;

@@ -501,8 +501,8 @@ implements BridgePlanner {
         BlockPos blockPos4 = mz.H(list2.stream().flatMap(Collection::stream).toList(), PlacementControl::replaceable, PlacementControl::usableSupport, blockPos -> PlacementControl.supportHit((Module)module, (BlockPos)blockPos, (Vec3d)Vec3d.ofCenter(blockPos).subtract(minecraftClient.player.getEyePos()), (double)d2) != null);
         if (blockPos4 != null) {
             this.r = blockPos4;
-            object = RotationController.toward((Vec3d)minecraftClient.player.getEyePos(), (Vec3d)Vec3d.ofCenter(blockPos4));
-            ((PlacementControl.AimSource)module).aimPlacement((float)object[0], (float)object[1]);
+            float[] angles = RotationController.toward((Vec3d)minecraftClient.player.getEyePos(), (Vec3d)Vec3d.ofCenter(blockPos4));
+            ((PlacementControl.AimSource)module).aimPlacement(angles[0], angles[1]);
             this.O = "Looking at the next support";
             return;
         }

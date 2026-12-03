@@ -146,7 +146,7 @@ public final class PlatformModels {
                 throw PlatformException.invalid();
             }
             boolean bl = false;
-            ArrayList<CallSite> arrayList = new ArrayList<CallSite>();
+            ArrayList<String> arrayList = new ArrayList<String>();
             for (JsonElement jsonElement : jsonObject.getAsJsonArray("services")) {
                 JsonObject jsonObject2 = Profiles.object(jsonElement);
                 String string2 = PlatformModels.identifier(jsonObject2, "id");
@@ -154,7 +154,7 @@ public final class PlatformModels {
                 if (Set.of("authentication", "client-session").contains(string2) && !string3.equals("Operational")) {
                     bl = true;
                 }
-                arrayList.add((CallSite)((Object)(Profiles.text(jsonObject2, "name", 120) + ": " + string3)));
+                arrayList.add(Profiles.text(jsonObject2, "name", 120) + ": " + string3);
             }
             return new Status(string, bl, List.copyOf(arrayList));
         }

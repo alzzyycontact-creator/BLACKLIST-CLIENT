@@ -810,7 +810,6 @@ public final class m8 {
     public void T(MinecraftClient minecraftClient, Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler) {
         int n2;
         Object object;
-        Object object22;
         if (minecraftClient == null || minecraftClient.world == null || generic3x3ContainerScreenHandler == null) {
             return;
         }
@@ -830,28 +829,28 @@ public final class m8 {
         if (string == null) {
             return;
         }
-        object222d = this.d.get(string);
+        int[] previous = this.d.get(string);
         this.d.put(string, nArray);
-        object = this.Y.get(string);
-        if (object == null) {
-            object = (int[])nArray.clone();
-            this.Y.put(string, (int[])object);
+        int[] baseline = this.Y.get(string);
+        if (baseline == null) {
+            baseline = nArray.clone();
+            this.Y.put(string, baseline);
         }
-        for (int i2 = 0; i2 < ((Object)object).length; ++i2) {
-            object[i2] = nArray[i2] == 0 ? (Object)false : (object222d == null || object222d[i2] == false ? (Object)nArray[i2] : (Object)Math.min((int)object[i2], nArray[i2]));
+        for (int i2 = 0; i2 < baseline.length; ++i2) {
+            baseline[i2] = nArray[i2] == 0 ? 0 : (previous == null || previous[i2] == 0 ? nArray[i2] : Math.min(baseline[i2], nArray[i2]));
         }
         Integer n3 = this.P.remove(string);
         int n4 = n2 = n3 == null ? 0 : n3;
         while (n2 > 0) {
             int n5;
             ArrayList<Integer> arrayList = new ArrayList<Integer>();
-            for (n5 = 0; n5 < ((Object)object).length; ++n5) {
-                if (object[n5] <= 0) continue;
+            for (n5 = 0; n5 < baseline.length; ++n5) {
+                if (baseline[n5] <= 0) continue;
                 arrayList.add(n5);
             }
             if (arrayList.isEmpty()) break;
             n5 = (Integer)arrayList.get(this.c.nextInt(arrayList.size()));
-            object[n5] = Math.max(0, (int)(object[n5] - true));
+            baseline[n5] = Math.max(0, (int)(baseline[n5] - 1));
             --n2;
         }
     }

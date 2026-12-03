@@ -241,8 +241,8 @@ implements WaterDrain {
         if (((Boolean)this.u.getValue()).booleanValue() && (object = this.l.ownWater(blockPos)) != null && l5 - (Long)object < 120000L) {
             return false;
         }
-        object = this.D.get(blockPos);
-        return object == null || !me.q((int)object[0]);
+        int[] cooldown = this.D.get(blockPos);
+        return cooldown == null || !me.q(cooldown[0]);
     }
 
     private boolean F(BlockPos blockPos, Vec3d vec3d, Vec3d vec3d2, double d2) {

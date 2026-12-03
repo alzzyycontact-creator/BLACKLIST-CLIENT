@@ -35,24 +35,24 @@ public final class r6 {
     }
 
     public String B() {
-        ArrayList<CallSite> arrayList = new ArrayList<CallSite>();
+        ArrayList<String> arrayList = new ArrayList<String>();
         if (this.X > 0) {
-            arrayList.add((CallSite)((Object)(this.X + " low-light clues")));
+            arrayList.add(this.X + " low-light clues");
         }
         if (this.m > 0) {
-            arrayList.add((CallSite)((Object)(this.m + " kelp")));
+            arrayList.add(this.m + " kelp");
         }
         if (this.v > 0) {
-            arrayList.add((CallSite)((Object)(this.v + " bamboo")));
+            arrayList.add(this.v + " bamboo");
         }
         if (this.o > 0) {
-            arrayList.add((CallSite)((Object)(this.o + " mature berries")));
+            arrayList.add(this.o + " mature berries");
         }
         if (this.B > 0) {
-            arrayList.add((CallSite)((Object)(this.B + " vines")));
+            arrayList.add(this.B + " vines");
         }
         if (this.r > 0) {
-            arrayList.add((CallSite)((Object)(this.r + " dripstone")));
+            arrayList.add(this.r + " dripstone");
         }
         return "Score " + this.D() + " \u00b7 " + String.join((CharSequence)", ", arrayList);
     }

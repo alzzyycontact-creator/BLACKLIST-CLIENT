@@ -574,7 +574,7 @@ implements CrystalPlanner {
         long l5 = this.L.world.getTime();
         Object object = null;
         for (LivingEntity livingEntity : list) {
-            Object object2;
+            double[] object2;
             if (!this.G(livingEntity)) continue;
             double d3 = sw.A(livingEntity, vec3d, blockPos, z2 == com.blacklist.loader.features.combat.s2.z.z ? this.R(livingEntity) : this.d(livingEntity));
             int n2 = -1;

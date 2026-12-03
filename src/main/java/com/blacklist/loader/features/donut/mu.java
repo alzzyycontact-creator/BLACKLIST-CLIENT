@@ -63,12 +63,12 @@ public final class mu {
         if (linkedHashMap.size() != 3 || linkedHashMap.values().stream().filter(n2 -> n2 == 4).count() != 2L || !linkedHashMap.containsValue(1)) {
             throw new IllegalArgumentException("45/45/10 needs four slots of each main item and one slot of the third item.");
         }
-        Object object = new LinkedHashMap();
+        Map<Integer, Integer> object = new LinkedHashMap<>();
         int n4 = 1;
         for (Map.Entry entry : linkedHashMap.entrySet()) {
             object.put((Integer)entry.getKey(), (Integer)entry.getValue() == 1 ? 3 : n4++);
         }
-        Object object2 = new int[9];
+        int[] object2 = new int[9];
         for (int i2 = 0; i2 < 9; ++i2) {
             object2[i2] = (Integer)object.get(nArray[i2]);
         }
