@@ -24,14 +24,27 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Fetch yarn tiny mappings
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p release
+          curl -sL --max-time 60 -o /tmp/yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/1.21.11+build.6/yarn-1.21.11+build.6-v2.jar" || true
+          if [ -s /tmp/yarn.jar ]; then
+            unzip -o -q /tmp/yarn.jar -d /tmp/yarnx || true
+            find /tmp/yarnx -name "*.tiny" -exec cp {} release/yarn.tiny \; || true
+          fi
+          ls -la release/ || true
+          wc -c release/yarn.tiny 2>/dev/null || echo "yarn.tiny missing"
+
       - name: Diagnose named jar
         if: always()
         shell: bash
         run: |
           {
             echo "== named jars"
-            find "$HOME/.gradle/caches" -name "*named*.jar" 2>/dev/null | head -5
-            NAMED=$(find "$HOME/.gradle/caches" -name "minecraft-*-named.jar" 2>/dev/null | head -1)
+            find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" | head -20
+            NAMED=$(find "$HOME/.gradle" "$PWD/.gradle" -name "*minecraft*named*.jar" -o -name "*named*minecraft*.jar" 2>/dev/null | head -1)
             if [ -n "$NAMED" ]; then
               echo "== javap BlockPos ($NAMED)"
               javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
