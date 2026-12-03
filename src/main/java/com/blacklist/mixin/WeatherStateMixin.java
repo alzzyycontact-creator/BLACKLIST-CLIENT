@@ -24,7 +24,7 @@ public class WeatherStateMixin {
     @Inject(method={"getRainGradient", "getThunderGradient"}, at={@At(value="HEAD")}, cancellable=true)
     private void clearWeather(float f, CallbackInfoReturnable<Float> callbackInfoReturnable) {
         if (this instanceof ClientWorld && NoWeather.isActive()) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(0.0f));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(0.0f));
         }
     }
 }

@@ -30,6 +30,7 @@ import com.blacklist.loader.OrderRun;
 import com.blacklist.module.Module;
 import com.blacklist.render.BlacklistLog;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -1471,7 +1472,7 @@ implements OrderRun {
             }
         }
         arrayList.sort(Comparator.comparingDouble(vec3d2 -> vec3d2.squaredDistanceTo(vec3d)));
-        Object object = arrayList.iterator();
+        Iterator object = arrayList.iterator();
         while (object.hasNext()) {
             Vec3d vec3d5 = (Vec3d)object.next();
             if (!predicate2.test(vec3d5)) continue;

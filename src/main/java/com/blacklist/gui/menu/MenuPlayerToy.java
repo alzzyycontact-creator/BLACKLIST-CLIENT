@@ -304,7 +304,7 @@ final class MenuPlayerToy {
             double d7;
             double d8;
             double d9;
-            double d10;
+            double d10 = 0.0d;
             if (i != 0 && this.Y == MenuPlayerPresentation.Stage.HELD) continue;
             double d11 = i == 2 ? 1.0 : (d10 = i == 3 ? -1.0 : 0.0);
             double d12 = i == 0 ? -1.0 : (i == 1 ? 1.0 : 0.0);

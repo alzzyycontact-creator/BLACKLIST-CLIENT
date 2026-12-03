@@ -505,8 +505,8 @@ extends Module {
     }
 
     public PlayerInput correctMovement(Input input2, PlayerInput playerInput, float f, float f2, double d) {
-        float f3;
-        float f4;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
         if (this.J.is("Target") || this.d.is("None")) {
             return playerInput;
         }

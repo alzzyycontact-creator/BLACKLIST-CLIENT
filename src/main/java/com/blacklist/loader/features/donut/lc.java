@@ -922,7 +922,7 @@ implements CasinoRig {
     }
 
     public void containerSlot(ScreenHandlerSlotUpdateS2CPacket screenHandlerSlotUpdateS2CPacket) {
-        boolean bl;
+        boolean bl = false;
         int n2;
         m2.S().a(screenHandlerSlotUpdateS2CPacket.getSyncId(), screenHandlerSlotUpdateS2CPacket.getSlot(), screenHandlerSlotUpdateS2CPacket.getStack());
         mj.z().d(screenHandlerSlotUpdateS2CPacket.getSyncId(), screenHandlerSlotUpdateS2CPacket.getSlot(), screenHandlerSlotUpdateS2CPacket.getStack());

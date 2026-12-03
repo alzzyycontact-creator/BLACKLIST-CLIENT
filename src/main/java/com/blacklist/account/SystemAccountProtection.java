@@ -145,7 +145,7 @@ implements AccountVault.Protection {
                 throw SystemAccountProtection.r();
             }
             byte[] byArray3 = null;
-            SystemAccountProtection.l(nativeLibrary2, pointer2d);
+            SystemAccountProtection.l(nativeLibrary2, pointer);
             SystemAccountProtection.l(nativeLibrary2, pointer3);
             for (Pointer pointer5 : arrayList) {
                 SystemAccountProtection.l(nativeLibrary2, pointer5);
@@ -157,25 +157,25 @@ implements AccountVault.Protection {
             biConsumer.accept("kSecMatchLimit", SystemAccountProtection.n(nativeLibrary, "kSecMatchLimitOne"));
             PointerByReference pointerByReference = new PointerByReference();
             int n = nativeLibrary.getFunction("SecItemCopyMatching").invokeInt(new Object[]{pointer3, pointerByReference});
-            pointer2d = pointerByReference.getValue();
-            if (n != 0 || pointer2d == null) {
+            pointer = pointerByReference.getValue();
+            if (n != 0 || pointer == null) {
                 throw SystemAccountProtection.r();
             }
-            long l = ((NativeLong)nativeLibrary2.getFunction("CFDataGetLength").invoke(NativeLong.class, new Object[]{pointer2d})).longValue();
+            long l = ((NativeLong)nativeLibrary2.getFunction("CFDataGetLength").invoke(NativeLong.class, new Object[]{pointer})).longValue();
             if (l != 32L) {
                 throw SystemAccountProtection.r();
             }
-            byArray2 = nativeLibrary2.getFunction("CFDataGetBytePtr").invokePointer(new Object[]{pointer2d}).getByteArray(0L, 32);
+            byArray2 = nativeLibrary2.getFunction("CFDataGetBytePtr").invokePointer(new Object[]{pointer}).getByteArray(0L, 32);
         }
         catch (Throwable throwable) {
-            SystemAccountProtection.l(nativeLibrary2, pointer2d);
+            SystemAccountProtection.l(nativeLibrary2, pointer);
             SystemAccountProtection.l(nativeLibrary2, pointer3);
             for (Pointer pointer6 : arrayList) {
                 SystemAccountProtection.l(nativeLibrary2, pointer6);
             }
             throw throwable;
         }
-        SystemAccountProtection.l(nativeLibrary2, pointer2d);
+        SystemAccountProtection.l(nativeLibrary2, pointer);
         SystemAccountProtection.l(nativeLibrary2, pointer3);
         for (Pointer pointer7 : arrayList) {
             SystemAccountProtection.l(nativeLibrary2, pointer7);

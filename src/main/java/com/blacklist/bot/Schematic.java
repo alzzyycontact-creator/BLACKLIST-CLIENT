@@ -176,7 +176,7 @@ public final class Schematic {
             hashMap.merge(Schematic.blockName(this.v.get(n)), 1, Integer::sum);
         }
         ArrayList<Map.Entry<String, Integer>> object = new ArrayList<Map.Entry<String, Integer>>(hashMap.entrySet());
-        ((ArrayList)object).sort((entry, entry2) -> ((Integer)entry.getValue()).equals(entry2.getValue()) ? ((String)entry.getKey()).compareTo((String)entry2.getKey()) : (Integer)entry2.getValue() - (Integer)entry.getValue());
+        object.sort((entry, entry2) -> ((Integer)entry.getValue()).equals(entry2.getValue()) ? ((String)entry.getKey()).compareTo((String)entry2.getKey()) : (Integer)entry2.getValue() - (Integer)entry.getValue());
         LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<String, Integer>();
         Iterator iterator = ((ArrayList)object).iterator();
         while (iterator.hasNext()) {

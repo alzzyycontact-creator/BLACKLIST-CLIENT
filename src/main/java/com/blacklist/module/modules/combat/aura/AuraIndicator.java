@@ -124,10 +124,10 @@ public final class AuraIndicator {
 
     private static void i(Aura aura, MinecraftClient minecraftClient) {
         LivingEntity livingEntity = aura.getTarget();
-        Box box = livingEntity.getBoundingBox();
+        Box box2d = livingEntity.getBoundingBox();
         double d = aura.indicatorRange();
         double d4 = minecraftClient.player.getStandingEyeHeight();
-        long l = minecraftClient.world.getTime();
+        long l2d = minecraftClient.world.getTime();
         if (n == null || g != minecraftClient.world || P != livingEntity.getId() || y != l || !box.equals((Object)H) || G != d || O != d4 || q != aura.zoneFill()) {
             HashMap hashMap = new HashMap();
             double d5 = livingEntity.getY();

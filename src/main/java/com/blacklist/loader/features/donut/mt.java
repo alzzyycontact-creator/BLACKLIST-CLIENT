@@ -1382,8 +1382,7 @@ public class mt {
         }
         Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler = (Generic3x3ContainerScreenHandler)l72.n;
         if (this.W == com.blacklist.loader.features.donut.mt.g.A) {
-            Object object3;
-            Object object22;
+            Object object32d;
             this.S = -1;
             this.N = -1;
             for (Object object222d : generic3x3ContainerScreenHandler.slots) {
@@ -1407,14 +1406,14 @@ public class mt {
                 return;
             }
             ArrayList arrayList = new ArrayList();
-            object222d = new ArrayList();
+            ArrayList<Integer> object222d = new ArrayList<>();
             ArrayList<Integer> arrayList2 = new ArrayList<Integer>();
             int n4 = this.w(this.H);
             boolean bl = l72.v.get(this.S).getCount() == 1;
-            for (Object object32d : generic3x3ContainerScreenHandler.slots) {
-                int n5 = ((Slot)object32d).getIndex();
-                if (((Slot)object32d).inventory != minecraftClient.player.getInventory() || n5 < 0 || n5 >= 36 || n5 == this.l || this.c[n5] != n4 || this.E[n5] <= 0 || this.Y(((Slot)object32d).getStack()) != n4 || ((Slot)object32d).getStack().getCount() != this.E[n5]) continue;
-                object222d.add(((Slot)object32d).id);
+            for (Object candidateSlot : generic3x3ContainerScreenHandler.slots) {
+                int n5 = ((Slot)candidateSlot).getIndex();
+                if (((Slot)candidateSlot).inventory != minecraftClient.player.getInventory() || n5 < 0 || n5 >= 36 || n5 == this.l || this.c[n5] != n4 || this.E[n5] <= 0 || this.Y(((Slot)candidateSlot).getStack()) != n4 || ((Slot)candidateSlot).getStack().getCount() != this.E[n5]) continue;
+                object222d.add(((Slot)candidateSlot).id);
             }
             if (bl) {
                 object222d.add(this.S);

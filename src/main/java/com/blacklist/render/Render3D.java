@@ -360,7 +360,7 @@ implements GeometrySink {
         VertexConsumer vertexConsumer = this.r.getBuffer(a[this.S.ordinal()]);
         boolean bl = this.S == ParticleEmitter.Blend.PREMULTIPLIED_ALPHA;
         for (int i = 0; i < 4; ++i) {
-            double d18;
+            double d18 = 0.0d;
             double d19 = Math.max(0.0, d4 + ((double)i / 2.0 - 1.0) * d5);
             double d20 = Math.max(0.0, d4 + ((double)(i + 1) / 2.0 - 1.0) * d5);
             double d21 = i == 0 ? 0.0 : (d18 = i == 2 ? 1.0 : 0.22);

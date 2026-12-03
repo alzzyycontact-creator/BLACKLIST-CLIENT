@@ -132,12 +132,12 @@ public final class HwidUtil {
      */
     private static String w() throws IOException {
         String string;
-        Memory memory;
-        Pointer pointer;
-        Pointer pointer2;
-        int n;
-        NativeLibrary nativeLibrary;
-        NativeLibrary nativeLibrary2;
+        Memory memory = null;
+        Pointer pointer = null;
+        Pointer pointer2 = null;
+        int n = 0;
+        NativeLibrary nativeLibrary = null;
+        NativeLibrary nativeLibrary2 = null;
         try {
         block16: {
             nativeLibrary2 = NativeLibrary.getInstance((String)"/System/Library/Frameworks/IOKit.framework/IOKit");

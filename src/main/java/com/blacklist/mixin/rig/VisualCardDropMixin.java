@@ -22,7 +22,7 @@ public class VisualCardDropMixin {
     @Inject(method={"dropSelectedItem"}, at={@At(value="HEAD")}, cancellable=true)
     private void dropVisibleCards(boolean bl, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (RigHooks.blocksCardDrop(bl)) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         }
     }
 }

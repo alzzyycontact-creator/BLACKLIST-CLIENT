@@ -108,8 +108,8 @@ extends Component {
         double d2 = UiServices.animateControl(this.N, this.selected && !this.navigationMarker ? 1.0 : 0.0, 180);
         double d3 = UiServices.animateControl(this.F, System.nanoTime() < this.r ? 1.0 : 0.0, 100);
         if (this.configAction) {
-            int n3;
-            int n4;
+            int n3 = 0;
+            int n4 = 0;
             int n5 = this.primary ? (this.danger ? -24915 : ModuleRowStyle.readableAccent(Theme.controlAccent(this.x), Theme.SOLID)) : (n4 = Theme.INPUT);
             if (!this.enabled) {
                 d = 0.0;

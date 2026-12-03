@@ -948,7 +948,7 @@ implements AnchorHunt {
             if (this.O == AnchorHunter.State.SELL && com.blacklist.loader.features.automation.e.n(string2).contains("sold")) {
                 BlacklistLog.info((String)this.A3(), (String)"Sell reply: {}", (Object[])new Object[]{com.blacklist.loader.features.automation.e.n(string2)});
             }
-            if (d2.u() == e.l.F) continue;
+            if (d2.u() == com.blacklist.loader.features.automation.e.l.F) continue;
             BlacklistLog.info((String)this.A3(), (String)"Server reply {} ({} ms wait): {}", (Object[])new Object[]{d2.u(), d2.K(), com.blacklist.loader.features.automation.e.n(string2)});
             this.H(d2, l5);
             if (this.d && this.O != AnchorHunter.State.STOPPED) continue;
@@ -1014,7 +1014,7 @@ implements AnchorHunt {
                 if (!bl && !this.nV) break;
                 this.R6.D(l5, 3000L);
                 this.nV = false;
-                this.c(d2.u() == e.l.p ? "unsafe spot" : "teleport cancelled");
+                this.c(d2.u() == com.blacklist.loader.features.automation.e.l.p ? "unsafe spot" : "teleport cancelled");
                 break;
             }
             case O: {
@@ -1167,7 +1167,7 @@ implements AnchorHunt {
         double d2 = Double.MAX_VALUE;
         int n2 = this.Rj.player.getBlockY();
         z6 z62 = this.v((BlockPos)null);
-        Object object = list.iterator();
+        Iterator object = list.iterator();
         while (object.hasNext()) {
             long l10 = object.next();
             z62.j(new BlockPos(com.blacklist.loader.features.automation.m.T(l10), com.blacklist.loader.features.automation.m.b(l10), com.blacklist.loader.features.automation.m.d(l10)));
@@ -1286,11 +1286,11 @@ implements AnchorHunt {
         z6 z62 = this.v(this.i);
         BlockPos blockPos = this.o();
         if (this.Rl) {
-            m.x x2 = m.x.a(blockPos.getX(), blockPos.getY(), blockPos.getZ(), this.i.getX(), this.i.getY(), this.i.getZ(), 16, 24, 24);
+            com.blacklist.loader.features.automation.m.x x2 = m.x.a(blockPos.getX(), blockPos.getY(), blockPos.getZ(), this.i.getX(), this.i.getY(), this.i.getZ(), 16, 24, 24);
             m.a a2 = new m.a(16000, (Boolean)this.Rp.getValue(), 3, true, 3.0);
-            q2 = com.blacklist.loader.features.automation.m.z(z62, blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.W((double)this.i.getX() + 0.5, this.i.getY(), (double)this.i.getZ() + 0.5, 18.0, 24.0), x2, a2);
+            q2 = com.blacklist.loader.features.automation.m.z(z62, blockPos.getX(), blockPos.getY(), blockPos.getZ(), com.blacklist.loader.features.automation.m.s.W((double)this.i.getX() + 0.5, this.i.getY(), (double)this.i.getZ() + 0.5, 18.0, 24.0), x2, a2);
         } else {
-            Record record2;
+            Record record22d;
             u.j j2 = com.blacklist.loader.features.automation.u.z(z62, this.i.getX(), this.i.getY(), this.i.getZ(), this.Z());
             String string = com.blacklist.loader.features.automation.u.T(z62, this.i.getX(), this.i.getY(), this.i.getZ(), blockPos.getY(), j2, (Boolean)this.Rp.getValue(), this.RO);
             if (string != null) {
@@ -1311,9 +1311,9 @@ implements AnchorHunt {
                 this.e(System.currentTimeMillis());
                 return false;
             }
-            m.x x3 = m.x.a(blockPos.getX(), blockPos.getY(), blockPos.getZ(), this.i.getX(), this.i.getY(), this.i.getZ(), 10, 12, 12);
+            com.blacklist.loader.features.automation.m.x x3 = m.x.a(blockPos.getX(), blockPos.getY(), blockPos.getZ(), this.i.getX(), this.i.getY(), this.i.getZ(), 10, 12, 12);
             record22d = new m.a(16000, (Boolean)this.Rp.getValue(), 3, false, 1.0);
-            q2 = com.blacklist.loader.features.automation.m.z(z62, blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.q(this.W, this.i.getX(), this.i.getY() - 1, this.i.getZ(), 1.0), x3, (m.a)record22d);
+            q2 = com.blacklist.loader.features.automation.m.z(z62, blockPos.getX(), blockPos.getY(), blockPos.getZ(), com.blacklist.loader.features.automation.m.s.q(this.W, this.i.getX(), this.i.getY() - 1, this.i.getZ(), 1.0), x3, (m.a)record22d);
         }
         if (!q2.N()) {
             ++this.c3;
@@ -1511,8 +1511,8 @@ implements AnchorHunt {
         }
         if (!this.Rk.W() || this.RD - this.M > 20) {
             this.M = this.RD;
-            object = m.x.a(blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), blockPos.getX(), blockPos.getY(), blockPos.getZ(), 6, 6, 4);
-            m.q q2 = com.blacklist.loader.features.automation.m.z(this.v((BlockPos)null), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), m.s.W(itemEntity.getX(), blockPos.getY(), itemEntity.getZ(), 0.5, 1.0), (m.x)object, m.a.f(4000));
+            object = com.blacklist.loader.features.automation.m.x.a(blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), blockPos.getX(), blockPos.getY(), blockPos.getZ(), 6, 6, 4);
+            m.q q2 = com.blacklist.loader.features.automation.m.z(this.v((BlockPos)null), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), com.blacklist.loader.features.automation.m.s.W(itemEntity.getX(), blockPos.getY(), itemEntity.getZ(), 0.5, 1.0), (m.x)object, com.blacklist.loader.features.automation.m.a.f(4000));
             if (!q2.N() || q2.A().isEmpty()) {
                 this.D(itemEntity.getEntityPos());
                 return;
@@ -1521,7 +1521,7 @@ implements AnchorHunt {
         }
         object = this.Rk.d(this.AF(), this::P, false);
         this.x();
-        if (object == y.j.q || object == y.j.S) {
+        if (object == com.blacklist.loader.features.automation.y.j.q || object == y.j.S) {
             this.Rk.h();
             this.D(itemEntity.getEntityPos());
         }
@@ -2188,15 +2188,15 @@ implements AnchorHunt {
             }
             this.Ri = com.blacklist.loader.features.automation.v.w(this.Rj.player.getX(), this.Rj.player.getZ(), this.c2, d2);
             object = this.o();
-            m.x x2 = m.x.a(((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ(), ((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ(), (int)d2 + 8, 10, 10);
-            m.q q2 = com.blacklist.loader.features.automation.m.z(this.v((BlockPos)null), ((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ(), m.s.q(List.copyOf(this.c2), d2), x2, m.a.f(8000).I(true));
+            com.blacklist.loader.features.automation.m.x x2 = m.x.a(((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ(), ((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ(), (int)d2 + 8, 10, 10);
+            m.q q2 = com.blacklist.loader.features.automation.m.z(this.v((BlockPos)null), ((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ(), com.blacklist.loader.features.automation.m.s.q(List.copyOf(this.c2), d2), x2, com.blacklist.loader.features.automation.m.a.f(8000).I(true));
             if (q2.N() && !q2.A().isEmpty()) {
                 this.Rk.A(q2.A(), q2.n());
             }
         }
         object = this.Rk.d(this.AF(), this::P, true);
         this.x();
-        if (object == y.j.q || object == y.j.S) {
+        if (object == com.blacklist.loader.features.automation.y.j.q || object == y.j.S) {
             this.Rk.h();
         }
     }

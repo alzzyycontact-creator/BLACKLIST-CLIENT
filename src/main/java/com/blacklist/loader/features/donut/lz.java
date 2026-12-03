@@ -32,7 +32,7 @@ final class lz {
     }
 
     static boolean y(ItemStack itemStack, ItemStack itemStack2) {
-        ComponentType<?> componentType;
+        ComponentType<?> componentType2d;
         if (itemStack.isEmpty() || itemStack2.isEmpty() || itemStack.getItem() != itemStack2.getItem()) {
             return false;
         }

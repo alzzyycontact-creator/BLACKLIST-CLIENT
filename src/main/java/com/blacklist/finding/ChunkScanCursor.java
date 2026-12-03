@@ -59,7 +59,7 @@ public final class ChunkScanCursor<C> {
             }
         }
         while (n7 < 16 && n6 < 64 && n5 < n4) {
-            int n10;
+            int n10 = 0;
             if (this.y == null) {
                 n10 = this.r++ % n9;
                 this.r %= n9;

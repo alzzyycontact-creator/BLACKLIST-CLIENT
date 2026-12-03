@@ -341,7 +341,7 @@ public final class CameraState {
     }
 
     private static void e(Owner owner) {
-        Perspective perspective;
+        Perspective perspective = null;
         Perspective perspective2;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Perspective perspective3 = perspective2 = D == null ? minecraftClient.options.getPerspective() : D;

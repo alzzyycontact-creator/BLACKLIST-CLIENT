@@ -27,7 +27,7 @@ public abstract class BotSelectMixin {
             return;
         }
         AreaMiner.selectClick(0);
-        callbackInfoReturnable.setReturnValue((Object)false);
+        callbackInfoReturnable.setReturnValue(false);
     }
 
     @Inject(method={"doItemUse"}, at={@At(value="HEAD")}, cancellable=true)

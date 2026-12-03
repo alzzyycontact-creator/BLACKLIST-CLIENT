@@ -368,7 +368,7 @@ public final class gs {
     }
 
     private static double[] b(int n2, double d2, double d3, double d4, double d5) {
-        double d6;
+        double d6 = 0.0d;
         double d7 = 0.2925 + gs.s(d3) + d4;
         double d8 = -0.375 + d3 * 0.045;
         double d9 = n2 == 1 ? 1.0 : (d6 = n2 == 3 ? -1.0 : 0.0);

@@ -63,9 +63,9 @@ public class FogRendererMixin {
             if (!customSky.matchFog()) {
                 return;
             }
-            callbackInfoReturnable.setReturnValue((Object)customSky.palette().horizon());
+            callbackInfoReturnable.setReturnValue(customSky.palette().horizon());
         } else if (skyShader != null && skyShader.activeForCurrentDimension()) {
-            callbackInfoReturnable.setReturnValue((Object)skyShader.fogColor());
+            callbackInfoReturnable.setReturnValue(skyShader.fogColor());
         }
     }
 }

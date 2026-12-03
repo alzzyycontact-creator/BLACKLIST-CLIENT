@@ -245,7 +245,7 @@ implements PlacementPreview.Source {
 
     @Override
     public void onTick() {
-        BlockPos blockPos2;
+        BlockPos blockPos22d;
         BlockPos blockPos3;
         this.H.select(null);
         PlacementControl.cancel(this);

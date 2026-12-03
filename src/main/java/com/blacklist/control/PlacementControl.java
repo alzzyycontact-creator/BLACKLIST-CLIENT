@@ -250,9 +250,9 @@ public final class PlacementControl {
             for (double d2 : new double[]{0.0, -0.42, 0.42}) {
                 arrayList.add(switch (direction.getAxis()) {
                     default -> throw new MatchException(null, null);
-                    case Direction.Axis.X -> vec3d.add(0.0, d, d2);
-                    case Direction.Axis.Y -> vec3d.add(d, 0.0, d2);
-                    case Direction.Axis.Z -> vec3d.add(d, d2, 0.0);
+                    case X -> vec3d.add(0.0, d, d2);
+                    case Y -> vec3d.add(d, 0.0, d2);
+                    case Z -> vec3d.add(d, d2, 0.0);
                 });
             }
         }

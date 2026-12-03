@@ -158,6 +158,7 @@ implements AutoCloseable {
             this.idle();
             return;
         }
+        boolean blEntity = material2 != ModelVisualRenderer.Material.CHAMS_SURFACE;
         this.I((renderBatch, material) -> {
             boolean bl2d = material != ModelVisualRenderer.Material.CHAMS_SURFACE;
             for (Model model : list) {
@@ -166,7 +167,7 @@ implements AutoCloseable {
                 }
                 ModelVisualRenderer.draw(model.state, matrixStack, renderBatch, material, model.color, 1.0, false, false);
             }
-        }, frame, bl2d, material2, "entity mask/composite");
+        }, frame, blEntity, material2, "entity mask/composite");
     }
 
     public void surfaces(MaskGeometry maskGeometry, GradientChamsSettings.Frame frame, boolean bl, ModelVisualRenderer.Material material) {
@@ -369,7 +370,7 @@ implements AutoCloseable {
     private void C(GradientChamsSettings.Frame frame, int[] nArray) {
         long l = RenderProfiler.begin();
         try {
-            int[][] nArray2;
+            int[][] nArray2 = null;
             int[][] nArray3 = nArray == null ? null : (nArray2 = GradientChamsPass.passAreas(nArray, frame.lineWidth(), frame.glowing() ? frame.radius() : 0.0f));
             if (this.l) {
                 this.v(K, (Framebuffer)this.s.mask, (Framebuffer)this.s.ping, frame, 0.0f, 0.0f, GradientChamsPass.n(nArray2, 0, frame));
@@ -399,7 +400,7 @@ implements AutoCloseable {
             byteBuffer.putFloat(f).putFloat(f2).putFloat(this.u ? 1.0f : 0.0f).putFloat(this.L).flip();
             gpuBuffer = this.m.write(byteBuffer);
         }
-        memoryStack = commandEncoder.createRenderPass(() -> "Blacklist " + this.e + " " + String.valueOf(renderPipeline.getLocation()), framebuffer2.getColorAttachmentView(), OptionalInt.empty());
+        RenderPass memoryStack = commandEncoder.createRenderPass(() -> "Blacklist " + this.e + " " + String.valueOf(renderPipeline.getLocation()), framebuffer2.getColorAttachmentView(), OptionalInt.empty());
         try {
             Gpu.setPipeline((RenderPass)memoryStack, renderPipeline);
             if (region != null) {

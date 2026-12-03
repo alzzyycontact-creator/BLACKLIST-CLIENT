@@ -102,7 +102,7 @@ extends Screen {
     private void blacklistCapture(Click click2, boolean bl, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         this.o.lifecycle(this.client.isWindowFocused(), this.p == this.client.world);
         if (this.k() && (this.o.gesturing() || this.Z.gesturing())) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
         } else if (this.k() && this.q(click2.x(), click2.y())) {
             this.o.dismissMenu();
             this.Z.deselect();
@@ -118,12 +118,12 @@ extends Screen {
         boolean bl2 = this.q(click2.x(), click2.y());
         if (!bl2 && !this.o.claims(click2.x(), click2.y(), this.width, this.height, list) && this.Z.click(click2.x(), click2.y(), KeyCodes.button(click2))) {
             this.o.select(null);
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
             return;
         }
         this.Z.deselect();
         if (this.o.click(click2.x(), click2.y(), KeyCodes.button(click2), this.width, this.height, list, bl2)) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
         }
     }
 
@@ -156,14 +156,14 @@ extends Screen {
         }
         boolean bl = this.q(d, d2);
         if (this.o.scroll(d, d2, d4, bl) || !bl && !this.o.claims(d, d2, this.width, this.height, HudOverlay.rendered()) && this.Z.scroll(d, d2, d4)) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
         }
     }
 
     @Inject(method={"keyPressed"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistPanelKey(KeyInput keyInput, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (this.k() && this.client.isWindowFocused() && this.o.panelKey(KeyCodes.key(keyInput))) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
         }
     }
 

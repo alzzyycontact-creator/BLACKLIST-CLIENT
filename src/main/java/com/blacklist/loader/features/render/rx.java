@@ -179,7 +179,7 @@ public final class rx {
     }
 
     public h.f i(Vec3d vec3d, double d2) {
-        double d3;
+        double d3 = 0.0d;
         double d4 = vec3d.x - this.X.P.x;
         double d5 = vec3d.z - this.X.P.z;
         double d6 = d4 * d4 + d5 * d5 < 1.0E-6 ? (Double.isNaN(this.e) ? this.X.u : this.e) : (d3 = Math.atan2(d4, d5));

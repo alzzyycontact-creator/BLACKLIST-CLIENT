@@ -136,7 +136,7 @@ public final class ml {
     }
 
     public void j(String string, mn mn2) {
-        b b3;
+        b b3 = null;
         if (string == null) {
             return;
         }

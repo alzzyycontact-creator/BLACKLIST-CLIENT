@@ -23,7 +23,7 @@ public class ItemSlowdownMixin {
     private void itemSpeed(CallbackInfoReturnable<Float> callbackInfoReturnable) {
         NoSlowdown noSlowdown = NoSlowdown.getInstance();
         if (noSlowdown != null && noSlowdown.noItemSlowdown()) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(1.0f));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(1.0f));
         }
     }
 }

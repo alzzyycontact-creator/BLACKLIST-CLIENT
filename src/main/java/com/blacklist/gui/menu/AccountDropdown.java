@@ -503,7 +503,7 @@ public final class AccountDropdown {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public void render(DrawContext drawContext, int n, int n2) {
-        int n3;
+        int n3 = 0;
         boolean bl;
         if (!this.z) {
             return;

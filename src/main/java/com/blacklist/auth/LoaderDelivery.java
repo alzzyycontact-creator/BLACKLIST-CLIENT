@@ -58,7 +58,7 @@ public final class LoaderDelivery {
     }
 
     public static FeatureSlot.Authorization authorization() {
-        long l;
+        long l = 0;
         return new FeatureSlot.Authorization(l, (l = AuthManager.loaderAuthorization()) >= 0L);
     }
 

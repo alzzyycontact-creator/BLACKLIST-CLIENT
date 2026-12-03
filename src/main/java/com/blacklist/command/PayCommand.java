@@ -33,7 +33,7 @@ public final class PayCommand {
 
     public static Attempt parse(String string) {
         BigDecimal bigDecimal;
-        int n;
+        int n = 0;
         String[] stringArray;
         if (string == null) {
             return new Attempt(null, null, a);

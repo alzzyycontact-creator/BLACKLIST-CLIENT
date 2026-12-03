@@ -71,7 +71,7 @@ public class ClientPlayerEntityMixin {
     @Inject(method={"canStartSprinting"}, at={@At(value="HEAD")}, cancellable=true)
     private void criticalSprintWindow(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (WTap.suppressSprint() || Mace.suppressSprint() || Aura.suppressSprint()) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         }
     }
 
@@ -87,7 +87,7 @@ public class ClientPlayerEntityMixin {
 
     @Inject(method={"applyMovementSpeedFactors"}, at={@At(value="RETURN")}, cancellable=true)
     private void cameraMovement(Vec2f vec2f, CallbackInfoReturnable<Vec2f> callbackInfoReturnable) {
-        callbackInfoReturnable.setReturnValue((Object)CameraMovement.apply((Vec2f)callbackInfoReturnable.getReturnValue()));
+        callbackInfoReturnable.setReturnValue(CameraMovement.apply((Vec2f)callbackInfoReturnable.getReturnValue()));
     }
 
     @Inject(method={"tick"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/AbstractClientPlayerEntity;tick()V")})

@@ -240,7 +240,7 @@ public class c {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public boolean Z(MinecraftClient minecraftClient, int n2, int n3, int n4, SlotActionType slotActionType) {
-        int n5;
+        int n5 = 0;
         Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler;
         block10: {
             block9: {

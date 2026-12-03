@@ -343,7 +343,7 @@ implements DashboardScreen {
         }
         Iterator iterator = arrayList.iterator();
         while (iterator.hasNext()) {
-            MainMenuButton mainMenuButton4;
+            MainMenuButton mainMenuButton4 = null;
             mainMenuButton4.droplet((mainMenuButton4 = (MainMenuButton)((Object)iterator.next())) == mainMenuButton, d);
         }
     }

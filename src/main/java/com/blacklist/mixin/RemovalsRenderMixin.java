@@ -66,15 +66,15 @@ public class RemovalsRenderMixin {
             return;
         }
         if (Removals.removes("fov")) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(CustomFOV.fieldOfView(bl ? ((Integer)MinecraftClient.getInstance().options.getFov().getValue()).floatValue() : 70.0f)));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(CustomFOV.fieldOfView(bl ? ((Integer)MinecraftClient.getInstance().options.getFov().getValue()).floatValue() : 70.0f)));
             return;
         }
         GuiAnimation guiAnimation = GuiAnimation.getInstance();
         if (guiAnimation != null && bl) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(guiAnimation.smoothFov(((Float)callbackInfoReturnable.getReturnValue()).floatValue())));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(guiAnimation.smoothFov(((Float)callbackInfoReturnable.getReturnValue()).floatValue())));
         }
         float f2 = CustomFOV.fieldOfView(((Float)callbackInfoReturnable.getReturnValue()).floatValue());
-        callbackInfoReturnable.setReturnValue((Object)Float.valueOf(Zoom.fieldOfView(f2, gameRenderer.isRenderingPanorama())));
+        callbackInfoReturnable.setReturnValue(Float.valueOf(Zoom.fieldOfView(f2, gameRenderer.isRenderingPanorama())));
     }
 }
 

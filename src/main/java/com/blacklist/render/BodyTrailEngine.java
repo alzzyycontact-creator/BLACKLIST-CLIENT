@@ -235,7 +235,7 @@ public final class BodyTrailEngine {
         }
         Vec3d vec3d5 = null;
         for (n = 0; n < source.count; ++n) {
-            Vec3d vec3d6;
+            Vec3d vec3d6 = null;
             Vec3d vec3d7 = source.spine[Math.min(n + 1, source.count - 1)].subtract(source.spine[Math.max(n - 1, 0)]);
             double d = Math.sqrt(vec3d7.x * vec3d7.x + vec3d7.z * vec3d7.z);
             Vec3d vec3d8 = d < 1.0E-6 ? (vec3d5 != null ? vec3d5 : new Vec3d(1.0, 0.0, 0.0)) : (vec3d6 = new Vec3d(-vec3d7.z / d, 0.0, vec3d7.x / d));

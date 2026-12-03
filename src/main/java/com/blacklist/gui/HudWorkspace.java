@@ -270,7 +270,7 @@ public final class HudWorkspace {
         public static Layout calculate(int n, int n2, Panel panel, int n3, int n4, int n5, boolean bl, boolean bl2) {
             HudPlacement.Bounds bounds;
             int n6;
-            int n72;
+            int n722d;
             if (!bl) {
                 return new Layout(null, null, null, null, List.of(), n, n2);
             }

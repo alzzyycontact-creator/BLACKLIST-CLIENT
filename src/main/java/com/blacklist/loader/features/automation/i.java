@@ -157,7 +157,7 @@ implements PilotFlight {
     private boolean k;
     private Object qY;
     private Object g;
-    private Object p;
+    private Object pV;
     private RegistryKey<World> qw;
     private int U;
     private int qy;
@@ -375,10 +375,10 @@ implements PilotFlight {
             return "Stand still on the ground first.";
         }
         if (((Boolean)this.qf.getValue()).booleanValue()) {
-            this.q3.add(o.a.P);
+            this.q3.add(com.blacklist.loader.features.automation.o.a.P);
         }
         if (((Boolean)this.J.getValue()).booleanValue()) {
-            this.q3.add(o.a.i);
+            this.q3.add(com.blacklist.loader.features.automation.o.a.i);
         }
         this.w = 0L;
         this.a = 0;
@@ -413,7 +413,7 @@ implements PilotFlight {
             return;
         }
         o.a a2 = this.q3.getFirst();
-        boolean bl2 = bl = a2 == o.a.P;
+        boolean bl2 = bl = a2 == com.blacklist.loader.features.automation.o.a.P;
         if (!this.y.running()) {
             long l5;
             int n2 = bl ? ElytraControl.usableRockets((ClientPlayerEntity)this.O.player) : this.T();
@@ -430,7 +430,7 @@ implements PilotFlight {
             this.y.X(a2, n3, com.blacklist.loader.features.automation.o.O((String)this.qr.getValue(), a2), l5);
             return;
         }
-        if (this.y.tick() == t.i.S) {
+        if (this.y.tick() == com.blacklist.loader.features.automation.t.i.S) {
             return;
         }
         this.w += this.y.T();
@@ -439,7 +439,7 @@ implements PilotFlight {
         if (this.y.r() > 0) {
             this.f(NotificationManager.NotifType.SUCCESS, "Bought " + this.y.r() + " " + string + " for " + com.blacklist.loader.features.automation.o.w(this.y.T()));
         }
-        if (this.y.state() == t.i.w) {
+        if (this.y.state() == com.blacklist.loader.features.automation.t.i.w) {
             this.f(NotificationManager.NotifType.WARNING, "Could not buy " + string + ": " + this.y.D());
         }
         this.q3.removeFirst();
@@ -551,7 +551,7 @@ implements PilotFlight {
         }
         this.qY = this.O.world;
         this.g = this.O.player;
-        this.p = this.O.getNetworkHandler() == null ? null : this.O.getNetworkHandler().getConnection();
+        this.pV = this.O.getNetworkHandler() == null ? null : this.O.getNetworkHandler().getConnection();
         this.qw = this.O.world.getRegistryKey();
         this.qC = System.currentTimeMillis();
         this.F = d2;
@@ -615,7 +615,7 @@ implements PilotFlight {
         this.q8 = 0;
         this.G.clear();
         this.k = false;
-        this.p = null;
+        this.pV = null;
         this.g = null;
         this.qY = null;
         this.qw = null;
@@ -1165,7 +1165,7 @@ implements PilotFlight {
             BlacklistLog.info((String)this.U(), (String)"Stop task {} timed out", (Object[])new Object[]{this.qS});
             if (bl) {
                 this.y.l("it took too long");
-                this.G.add(this.qS == com.blacklist.loader.features.automation.i.h.T ? o.a.P : o.a.i);
+                this.G.add(this.qS == com.blacklist.loader.features.automation.i.h.T ? com.blacklist.loader.features.automation.o.a.P : o.a.i);
             }
             this.J();
             return;
@@ -1188,11 +1188,11 @@ implements PilotFlight {
                 break;
             }
             case 4: {
-                this.K(o.a.P);
+                this.K(com.blacklist.loader.features.automation.o.a.P);
                 break;
             }
             case 5: {
-                this.K(o.a.i);
+                this.K(com.blacklist.loader.features.automation.o.a.i);
                 break;
             }
             default: {
@@ -1207,7 +1207,7 @@ implements PilotFlight {
     }
 
     private boolean r(o.a a2) {
-        boolean bl = a2 == o.a.P ? (Boolean)this.qf.getValue() : (Boolean)this.J.getValue();
+        boolean bl = a2 == com.blacklist.loader.features.automation.o.a.P ? (Boolean)this.qf.getValue() : (Boolean)this.J.getValue();
         return bl && !this.G.contains((Object)a2) && !this.qB && this.q() > 0L;
     }
 
@@ -1227,7 +1227,7 @@ implements PilotFlight {
     private void K(o.a a2) {
         String string;
         boolean bl;
-        boolean bl2 = bl = a2 == o.a.P;
+        boolean bl2 = bl = a2 == com.blacklist.loader.features.automation.o.a.P;
         if (!this.y.running()) {
             int n2;
             int n3 = (bl ? this.v2() : this.g()) - (n2 = bl ? ElytraControl.usableRockets((ClientPlayerEntity)this.O.player) : this.T());
@@ -1242,7 +1242,7 @@ implements PilotFlight {
         }
         t.i i2 = this.y.tick();
         this.Y("Buying " + (bl ? "rockets" : "XP bottles") + " on /ah: " + this.y.r() + " so far");
-        if (i2 == t.i.S) {
+        if (i2 == com.blacklist.loader.features.automation.t.i.S) {
             return;
         }
         this.T += this.y.T();
@@ -1258,10 +1258,10 @@ implements PilotFlight {
         if (this.y.r() > 0) {
             this.f(NotificationManager.NotifType.SUCCESS, "Bought " + this.y.r() + " " + string + " for " + com.blacklist.loader.features.automation.o.w(this.y.T()) + (String)(this.y.D().isEmpty() ? "" : " (" + this.y.D() + ")"));
         }
-        if (i2 == t.i.w || !this.y.D().isEmpty()) {
+        if (i2 == com.blacklist.loader.features.automation.t.i.w || !this.y.D().isEmpty()) {
             this.G.add(a2);
         }
-        if (i2 == t.i.w) {
+        if (i2 == com.blacklist.loader.features.automation.t.i.w) {
             this.f(NotificationManager.NotifType.WARNING, "Could not buy " + string + ": " + this.y.D());
         }
         this.J();
@@ -1278,7 +1278,7 @@ implements PilotFlight {
         int var3_3 = this.vg();
         int var4_4 = this.ve();
         boolean var5_5 = this.A();
-        boolean var6_6 = var5_5 && this.r(o.a.i);
+        boolean var6_6 = var5_5 && this.r(com.blacklist.loader.features.automation.o.a.i);
         if (var3_3 >= 0 && var3_3 <= this.vP() && (!var5_5 || this.T() <= 0 && !var6_6) && this.v() >= 0) {
             return com.blacklist.loader.features.automation.i.h.D;
         }
@@ -1298,7 +1298,7 @@ implements PilotFlight {
         if (this.o() < 1500.0 && var8_8 >= 4) {
             return com.blacklist.loader.features.automation.i.h.Y;
         }
-        if (var8_8 < this.v2() / 2 && this.r(o.a.P)) {
+        if (var8_8 < this.v2() / 2 && this.r(com.blacklist.loader.features.automation.o.a.P)) {
             return com.blacklist.loader.features.automation.i.h.T;
         }
         if (var6_6 && this.T() < this.g() / 2) {
@@ -1577,8 +1577,8 @@ implements PilotFlight {
             return false;
         }
         boolean bl6 = n2 >= 0 && n2 <= this.vP();
-        boolean bl7 = this.A() && (this.T() > 0 || this.r(o.a.i));
-        boolean bl8 = this.r(o.a.P);
+        boolean bl7 = this.A() && (this.T() > 0 || this.r(com.blacklist.loader.features.automation.o.a.i));
+        boolean bl8 = this.r(com.blacklist.loader.features.automation.o.a.P);
         e e2 = null;
         if (bl6 && (bl7 || this.v() >= 0)) {
             e2 = com.blacklist.loader.features.automation.i.e.K;

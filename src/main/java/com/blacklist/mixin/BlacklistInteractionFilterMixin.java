@@ -32,14 +32,14 @@ public class BlacklistInteractionFilterMixin {
     @Inject(method={"interactEntity"}, at={@At(value="HEAD")}, cancellable=true)
     private void filterEntity(PlayerEntity playerEntity, Entity entity, Hand hand, CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         if (IgnoreEntity.ignores(entity)) {
-            callbackInfoReturnable.setReturnValue((Object)ActionResult.FAIL);
+            callbackInfoReturnable.setReturnValue(ActionResult.FAIL);
         }
     }
 
     @Inject(method={"interactEntityAtLocation"}, at={@At(value="HEAD")}, cancellable=true)
     private void filterEntityAt(PlayerEntity playerEntity, Entity entity, EntityHitResult entityHitResult, Hand hand, CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         if (IgnoreEntity.ignores(entity)) {
-            callbackInfoReturnable.setReturnValue((Object)ActionResult.FAIL);
+            callbackInfoReturnable.setReturnValue(ActionResult.FAIL);
         }
     }
 }

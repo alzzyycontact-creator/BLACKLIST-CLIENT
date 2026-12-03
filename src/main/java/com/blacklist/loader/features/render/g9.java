@@ -125,7 +125,7 @@ public final class g9 {
     }
 
     static void T(r0.e e2) {
-        float f2;
+        float f2 = 0.0f;
         float f3;
         z = null;
         if (e2 == null) {

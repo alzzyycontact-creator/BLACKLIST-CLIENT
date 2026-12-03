@@ -480,9 +480,9 @@ public final class q {
         Vec3d vec3d = blockHitResult.getPos();
         double d2 = switch (direction2.getAxis()) {
             default -> throw new MatchException(null, null);
-            case Direction.Axis.X -> vec3d.x;
-            case Direction.Axis.Y -> vec3d.y;
-            case Direction.Axis.Z -> vec3d.z;
+            case X -> vec3d.x;
+            case Y -> vec3d.y;
+            case Z -> vec3d.z;
         };
         CombatLocalPlayerAccessor combatLocalPlayerAccessor = (CombatLocalPlayerAccessor)playerEntity;
         double d3 = playerEntity.getStandingEyeHeight();

@@ -69,7 +69,7 @@ implements ChamsModels {
     }
 
     private void B(ChamsModels.Settings settings, float f2, Frustum frustum, boolean bl) {
-        Object object;
+        ArrayList object = null;
         this.g = List.of();
         this.P = null;
         if (!bl) {
@@ -85,8 +85,8 @@ implements ChamsModels {
         this.F = (Double)settings.patternScale().getValue();
         this.z = this.u.advance(VisualClock.time(), (Double)gradientChamsSettings.speed.getValue() / 4.0);
         if (this.n != ModelVisualRenderer.Material.CHAMS_SURFACE) {
-            object = this.P;
-            this.P = new GradientChamsSettings.Frame(object.color1(), object.color2(), object.lineWidth(), object.scale(), ((Double)settings.styleOpacity().getValue()).floatValue(), object.outline(), object.radius(), object.intensity(), object.phase(), object.entityColor());
+            GradientChamsSettings.Frame frame = this.P;
+            this.P = new GradientChamsSettings.Frame(frame.color1(), frame.color2(), frame.lineWidth(), frame.scale(), ((Double)settings.styleOpacity().getValue()).floatValue(), frame.outline(), frame.radius(), frame.intensity(), frame.phase(), frame.entityColor());
         }
         object = new ArrayList();
         if (((Boolean)settings.renderSelf().getValue()).booleanValue() && !minecraftClient.options.getPerspective().isFirstPerson() && minecraftClient.player.isAlive()) {

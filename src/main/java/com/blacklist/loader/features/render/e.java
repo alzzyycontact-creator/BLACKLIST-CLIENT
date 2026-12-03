@@ -27,7 +27,7 @@ public final class e {
         this.M = Double.NaN;
     }
 
-    public j z(j.p p2, double d2) {
+    public j z(com.blacklist.loader.features.render.j.p p2, double d2) {
         if (p2.T == 2) {
             this.M = Double.NaN;
             this.G = p2.f;

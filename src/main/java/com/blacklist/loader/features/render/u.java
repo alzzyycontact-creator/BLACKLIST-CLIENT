@@ -107,7 +107,7 @@ implements DamageLabels {
         this.Q.entrySet().removeIf(entry -> d3 > (Double)entry.getValue() || ((LivingEntity)entry.getKey()).isRemoved());
         this.d.x(d3, object -> ((Entity)object).isRemoved());
         for (Entity entity : clientWorld.getEntities()) {
-            boolean bl3;
+            boolean bl3 = false;
             if (!(entity instanceof LivingEntity)) continue;
             LivingEntity livingEntity = (LivingEntity)entity;
             if (entity.isRemoved() || entity.squaredDistanceTo(playerEntity) > 64.0) continue;

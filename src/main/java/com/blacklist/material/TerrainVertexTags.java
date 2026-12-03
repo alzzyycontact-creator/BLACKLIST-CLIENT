@@ -291,7 +291,7 @@ public final class TerrainVertexTags {
 
     private static float r(BlockState blockState, int n, BlockView blockView, BlockPos blockPos) {
         int n2;
-        int n3;
+        int n3 = 0;
         if (n == 1 && !TerrainVertexTags.q(blockState)) {
             return -1.0f;
         }

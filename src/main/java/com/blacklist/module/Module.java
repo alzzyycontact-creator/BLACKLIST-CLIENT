@@ -72,7 +72,7 @@ public abstract class Module {
     public void activatePending() {
         boolean bl;
         boolean bl2;
-        boolean bl3;
+        boolean bl3 = false;
         if (!this.y || !this.E) {
             return;
         }

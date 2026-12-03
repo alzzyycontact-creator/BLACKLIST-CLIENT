@@ -173,12 +173,12 @@ public final class LoaderWire {
         catch (GeneralSecurityException generalSecurityException) {
             throw new IOException("Feature download proof verification failed", generalSecurityException);
         }
-        signature = StrictJson.object(LoaderWire.S(stringArray[1], 4096));
-        StrictJson.fields((JsonObject)signature, "iss", "aud", "sub", "device", "challenge", "operation", "release", "artifactSha256", "manifestSha256", "groupId", "keySha256", "iat", "exp");
+        JsonObject payload = StrictJson.object(LoaderWire.S(stringArray[1], 4096));
+        StrictJson.fields(payload, "iss", "aud", "sub", "device", "challenge", "operation", "release", "artifactSha256", "manifestSha256", "groupId", "keySha256", "iat", "exp");
         long l = Instant.now().getEpochSecond();
-        long l2 = StrictJson.number((JsonObject)signature, "iat", Math.max(1L, l - 60L), l + 30L);
-        long l3 = StrictJson.number((JsonObject)signature, "exp", l + 1L, l2 + 60L);
-        if (!(l3 > l2 && LoaderWire.x((JsonObject)signature, "iss", "https://blacklistclient.invalid") && LoaderWire.x((JsonObject)signature, "aud", "blacklist-loader-v1") && LoaderWire.x((JsonObject)signature, "sub", install.subject()) && LoaderWire.x((JsonObject)signature, "device", install.fingerprint()) && LoaderWire.x((JsonObject)signature, "operation", request.operation()) && LoaderWire.x((JsonObject)signature, "challenge", request.challenge()) && LoaderWire.x((JsonObject)signature, "release", identity.release()) && LoaderWire.x((JsonObject)signature, "artifactSha256", identity.artifactSha256()) && LoaderWire.x((JsonObject)signature, "manifestSha256", string2) && LoaderWire.x((JsonObject)signature, "groupId", request.groupId()) && LoaderWire.x((JsonObject)signature, "keySha256", string3))) {
+        long l2 = StrictJson.number(payload, "iat", Math.max(1L, l - 60L), l + 30L);
+        long l3 = StrictJson.number(payload, "exp", l + 1L, l2 + 60L);
+        if (!(l3 > l2 && LoaderWire.x(payload, "iss", "https://blacklistclient.invalid") && LoaderWire.x(payload, "aud", "blacklist-loader-v1") && LoaderWire.x(payload, "sub", install.subject()) && LoaderWire.x(payload, "device", install.fingerprint()) && LoaderWire.x(payload, "operation", request.operation()) && LoaderWire.x(payload, "challenge", request.challenge()) && LoaderWire.x(payload, "release", identity.release()) && LoaderWire.x(payload, "artifactSha256", identity.artifactSha256()) && LoaderWire.x(payload, "manifestSha256", string2) && LoaderWire.x(payload, "groupId", request.groupId()) && LoaderWire.x(payload, "keySha256", string3))) {
             throw new IOException("Feature download proof does not match the authorized request");
         }
     }

@@ -65,7 +65,7 @@ public abstract class AbstractContainerScreenMixin {
     @Inject(method={"getSlotAt"}, at={@At(value="RETURN")}, cancellable=true)
     private void fakeSpawner$visualHit(double d, double d2, CallbackInfoReturnable<Slot> callbackInfoReturnable) {
         if (callbackInfoReturnable.getReturnValue() != null) {
-            callbackInfoReturnable.setReturnValue((Object)SpawnerHooks.inputSlot(this.handler, (Slot)callbackInfoReturnable.getReturnValue(), this.cursorDragSlots));
+            callbackInfoReturnable.setReturnValue(SpawnerHooks.inputSlot(this.handler, (Slot)callbackInfoReturnable.getReturnValue(), this.cursorDragSlots));
         }
     }
 

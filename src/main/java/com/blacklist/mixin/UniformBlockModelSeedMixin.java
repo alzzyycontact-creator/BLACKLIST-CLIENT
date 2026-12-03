@@ -24,7 +24,7 @@ public abstract class UniformBlockModelSeedMixin {
     @Inject(method={"getRenderingSeed(Lnet/minecraft/util/math/BlockPos;)J"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklist$uniformModelSeed(BlockPos blockPos, CallbackInfoReturnable<Long> callbackInfoReturnable) {
         if (NoBlockRotation.terrainModelSeed()) {
-            callbackInfoReturnable.setReturnValue((Object)42L);
+            callbackInfoReturnable.setReturnValue(42L);
         }
     }
 }

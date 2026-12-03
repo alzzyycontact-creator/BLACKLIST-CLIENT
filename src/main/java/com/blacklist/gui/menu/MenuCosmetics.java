@@ -167,7 +167,7 @@ public final class MenuCosmetics {
     }
 
     Frame frame(Identifier identifier, List<ChinaHat.Preview> list, Wings.Preview preview, boolean bl, KorbloxLook korbloxLook, MenuPlayerPresentation.Pose pose, PlayerCapeModel playerCapeModel) {
-        WingPair.MenuFrame menuFrame;
+        WingPair.MenuFrame menuFrame = null;
         if (playerCapeModel == null) {
             identifier = null;
         }
@@ -411,7 +411,7 @@ public final class MenuCosmetics {
             }
             this.i.clear();
             for (Object object : (Iterator<MenuPicture.Native>)new boolean[]{true, false}) {
-                Object object2 = this.R.iterator();
+                Iterator object2 = this.R.iterator();
                 while (object2.hasNext()) {
                     Run run = object2.next();
                     if (run.solid != object) continue;

@@ -203,7 +203,7 @@ public final class mp {
         }
         RigTable rigTable2 = this.b.get(string);
         if (rigTable2 == rigTable) {
-            boolean bl;
+            boolean bl = false;
             return new z(bl, (String)((bl = this.O()) ? "This dispenser is set and saved as " + rigTable.label + "." : "This dispenser is set, but saving failed."));
         }
         this.b.put(string, rigTable);
@@ -668,7 +668,7 @@ public final class mp {
     }
 
     private boolean Z(MinecraftClient minecraftClient, Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler, RigTable rigTable) {
-        int n2;
+        int n2 = 0;
         switch (rigTable) {
             default: {
                 throw new MatchException(null, null);

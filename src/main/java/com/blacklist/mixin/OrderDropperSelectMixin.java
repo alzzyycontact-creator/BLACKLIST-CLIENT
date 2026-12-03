@@ -31,7 +31,7 @@ public abstract class OrderDropperSelectMixin {
     @Inject(method={"doAttack"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklist$selectShulkerAttack(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (OrderDropper.consumesClicks()) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         }
     }
 

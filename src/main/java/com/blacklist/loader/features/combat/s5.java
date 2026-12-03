@@ -52,7 +52,7 @@ public final class s5 {
     }
 
     public static x u(List<d> list, int n2, j j2, int n3, float f2, boolean bl, List<c> list2) {
-        d d22;
+        d d222d;
         d d3 = null;
         int n4 = 1000;
         for (d d222d : list) {

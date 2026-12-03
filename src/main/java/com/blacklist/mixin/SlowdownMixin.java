@@ -39,7 +39,7 @@ public abstract class SlowdownMixin {
     private void soulSand(CallbackInfoReturnable<Float> callbackInfoReturnable) {
         Entity entity = (Entity)this;
         if (entity == MinecraftClient.getInstance().player && NoSlowdown.skipsBlockSpeed(entity)) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(1.0f));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(1.0f));
         }
     }
 }

@@ -138,7 +138,7 @@ extends Module {
     }
 
     public static Identifier soundId(String string) {
-        String string2;
+        String string2 = null;
         switch (string) {
             case "Attack Crit": {
                 String string3 = "entity.player.attack.crit";

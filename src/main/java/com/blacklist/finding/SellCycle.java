@@ -84,7 +84,7 @@ public final class SellCycle {
         } else {
             bl = false;
         }
-        return bl;
+        return bl = null;
     }
 
     public static enum State {

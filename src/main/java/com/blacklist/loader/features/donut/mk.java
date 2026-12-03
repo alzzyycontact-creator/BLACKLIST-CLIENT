@@ -573,7 +573,7 @@ public final class mk {
 
     public static ItemStack g(Slot slot) {
         int n2;
-        Map.Entry entry2;
+        Map.Entry entry22d;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         if (minecraftClient.player == null || slot == null) {
             return null;

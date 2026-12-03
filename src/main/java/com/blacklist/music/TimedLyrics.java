@@ -25,7 +25,7 @@ public final class TimedLyrics {
     }
 
     public static TimedLyrics parse(String string) {
-        Object object;
+        Object object = null;
         if (string == null || string.length() > 262144) {
             throw new IllegalArgumentException("Invalid timed lyrics size");
         }

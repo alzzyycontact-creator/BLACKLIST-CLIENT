@@ -582,7 +582,7 @@ public final class mj {
         int n8 = ly2.z();
         boolean bl = ly2.h();
         for (n4 = 0; n4 < 9; ++n4) {
-            int n9;
+            int n9 = 0;
             ItemStack itemStack = this.S.get(n4);
             MapIdComponent mapIdComponent2 = itemStack.isOf(Items.FILLED_MAP) ? itemStack.get(DataComponentTypes.MAP_ID) : null;
             int n10 = nArray[n4] = mapIdComponent2 == null ? -1 : mapIdComponent2.id();

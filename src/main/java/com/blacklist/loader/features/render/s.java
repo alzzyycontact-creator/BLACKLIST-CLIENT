@@ -96,8 +96,8 @@ public final class s {
     }
 
     private static int G(float f2, float f3, float f4, float f5, float f6, float f7, float f8, byte by, float f9) {
-        float f10;
-        float f11;
+        float f10 = 0.0f;
+        float f11 = 0.0f;
         float f12 = f2 * f5 + f3 * f6 + f4 * f7;
         float f13 = 2.0f * f12 * f2 - f5;
         float f14 = 2.0f * f12 * f3 - f6;

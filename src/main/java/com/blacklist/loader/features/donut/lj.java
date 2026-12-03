@@ -6,6 +6,8 @@
  */
 package com.blacklist.loader.features.donut;
 
+import java.util.Iterator;
+
 import com.blacklist.loader.features.donut.e;
 import com.blacklist.loader.features.donut.i;
 import com.blacklist.loader.features.donut.k;
@@ -448,7 +450,7 @@ final class lj {
         this.D.clear();
         if ((this.p || this.m || this.z) && minecraftClient.player != null) {
             for (int i2 = 0; i2 < 38; ++i2) {
-                ItemStack object;
+                ItemStack object = null;
                 ItemStack itemStack = i2 < 36 ? minecraftClient.player.getInventory().getStack(i2) : (object = i2 == 36 ? minecraftClient.player.currentScreenHandler.getCursorStack() : minecraftClient.player.getOffHandStack());
                 if (this.P(object) <= 0) continue;
                 this.D.add("player:" + i2);
@@ -586,7 +588,7 @@ final class lj {
             Direction direction = ((State)object2).get(DispenserBlock.FACING);
             object = ((Vec3d)object).add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
         }
-        Object object3 = minecraftClient.world.getEntities().iterator();
+        Iterator object3 = minecraftClient.world.getEntities().iterator();
         while (object3.hasNext()) {
             Entity entity;
             Entity object4 = object3.next();
@@ -686,7 +688,7 @@ final class lj {
             return itemStack;
         }
         for (int i2 = 0; i2 < 38; ++i2) {
-            ItemStack itemStack2;
+            ItemStack itemStack2 = null;
             ItemStack itemStack3 = i2 < 36 ? minecraftClient.player.getInventory().getStack(i2) : (itemStack2 = i2 == 36 ? minecraftClient.player.currentScreenHandler.getCursorStack() : minecraftClient.player.getOffHandStack());
             if (itemStack != itemStack2) continue;
             return this.P(itemStack, this.F.Z("player:" + i2, this.D.contains("player:" + i2) ? this.P(itemStack) : (this.P(itemStack) > 0 ? 1 : -1)));

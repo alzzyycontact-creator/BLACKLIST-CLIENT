@@ -25,7 +25,7 @@ public class HitColorMixin {
     private void blacklistTint(LivingEntityRenderState livingEntityRenderState, CallbackInfoReturnable<Integer> callbackInfoReturnable) {
         HitFX hitFX = HitFX.getInstance();
         if (livingEntityRenderState.hurt && hitFX != null && hitFX.tintEnabled()) {
-            callbackInfoReturnable.setReturnValue((Object)hitFX.hitColor());
+            callbackInfoReturnable.setReturnValue(hitFX.hitColor());
         }
     }
 }

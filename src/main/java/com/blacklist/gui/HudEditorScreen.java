@@ -938,7 +938,7 @@ extends ComponentScreen {
             this.N.reset(1.0);
         }
         try (UiOpacity uiOpacity = UiOpacity.push(this.N.value());){
-            String string;
+            String string = null;
             HudEditorScreen.C(drawContext, bounds);
             String string2 = this.T == HudWorkspace.Panel.WIDGETS ? "Widgets" : (string = this.T == HudWorkspace.Panel.OPTIONS ? "Editor options" : HudOverlay.label(this.J.selected().id));
             if (this.T == HudWorkspace.Panel.STYLE || this.T == HudWorkspace.Panel.POSITION) {
@@ -1027,7 +1027,7 @@ extends ComponentScreen {
         @Override
         public void render(DrawContext drawContext, int n, int n2) {
             int n3;
-            int n4;
+            int n4 = 0;
             boolean bl;
             if (!this.visible) {
                 return;

@@ -18,7 +18,7 @@ public final class m {
     public static final double o = Math.sqrt(2.0);
     public static final double U = 1.5;
     public static final double Q = 0.5;
-    private static final int[][] i = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    private static final int[][] iV = new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     private static final int[][] d = new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
 
     public static q z(c c2, int n2, int n3, int n4, s s10, x x2, a a2) {
@@ -259,7 +259,7 @@ public final class m {
             int n2 = k2.r;
             int n3 = k2.H;
             int n4 = k2.C;
-            for (int[] nArray : i) {
+            for (int[] nArray : iV) {
                 int n5 = n2 + nArray[0];
                 int n6 = n4 + nArray[1];
                 this.a(k2, n5, n3, n6);

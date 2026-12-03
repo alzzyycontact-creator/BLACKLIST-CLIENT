@@ -171,9 +171,9 @@ final class CredentialKeyring {
      */
     private byte[] E() throws IOException {
         byte[] byArray;
-        Pointer pointer;
-        Pointer pointer2;
-        NativeLibrary nativeLibrary;
+        Pointer pointer = null;
+        Pointer pointer2 = null;
+        NativeLibrary nativeLibrary = null;
         try {
         block6: {
             PointerByReference pointerByReference = new PointerByReference();

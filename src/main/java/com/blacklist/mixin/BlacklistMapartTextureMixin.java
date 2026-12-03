@@ -29,7 +29,7 @@ public class BlacklistMapartTextureMixin {
     private void blacklistMapart(MapIdComponent mapIdComponent, MapState mapState, CallbackInfoReturnable<Identifier> callbackInfoReturnable) {
         Identifier identifier = BlacklistMaparts.texture(mapIdComponent.id());
         if (identifier != null) {
-            callbackInfoReturnable.setReturnValue((Object)identifier);
+            callbackInfoReturnable.setReturnValue(identifier);
         }
     }
 }

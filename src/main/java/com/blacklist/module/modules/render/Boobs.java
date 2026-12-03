@@ -182,7 +182,7 @@ extends Module {
     }
 
     public static Object preview(ModelPart modelPart, ModelPart modelPart2, ModelPart modelPart3, PlayerEntityRenderState playerEntityRenderState, Object object) {
-        BodyCurves bodyCurves;
+        BodyCurves bodyCurves = null;
         float f;
         Boobs boobs = S;
         boolean bl = boobs != null && boobs.isEnabled();

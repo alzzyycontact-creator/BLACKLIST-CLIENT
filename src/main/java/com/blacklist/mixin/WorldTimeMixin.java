@@ -27,7 +27,7 @@ public class WorldTimeMixin {
         long l2;
         TimeChanger timeChanger = TimeChanger.getInstance();
         if (this instanceof ClientWorld && timeChanger != null && (l2 = timeChanger.overrideTime(l = ((Long)callbackInfoReturnable.getReturnValue()).longValue())) != l) {
-            callbackInfoReturnable.setReturnValue((Object)l2);
+            callbackInfoReturnable.setReturnValue(l2);
         }
     }
 }

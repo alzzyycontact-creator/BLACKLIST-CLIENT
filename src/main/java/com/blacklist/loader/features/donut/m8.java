@@ -818,7 +818,7 @@ public final class m8 {
         this.r = 0;
         int[] nArray = new int[9];
         boolean bl = false;
-        for (Object object22 : generic3x3ContainerScreenHandler.slots) {
+        for (Object object222d : generic3x3ContainerScreenHandler.slots) {
             if (((Slot)object222d).inventory instanceof PlayerInventory || ((Slot)object222d).getIndex() < 0 || ((Slot)object222d).getIndex() > 8 || !((Slot)object222d).hasStack() || !m8.c((ItemStack)(object = ((Slot)object222d).getStack()))) continue;
             nArray[((Slot)object222d).getIndex()] = ((ItemStack)object).getCount();
             bl = true;

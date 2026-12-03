@@ -35,7 +35,7 @@ public abstract class BotDrillPickMixin {
         if (!AreaMiner.pickingDrill() || !(this instanceof InventoryScreen)) {
             return;
         }
-        callbackInfoReturnable.setReturnValue((Object)true);
+        callbackInfoReturnable.setReturnValue(true);
         if (this.focusedSlot != null && this.focusedSlot.hasStack()) {
             AreaMiner.pickDrill(this.focusedSlot.getStack());
         }

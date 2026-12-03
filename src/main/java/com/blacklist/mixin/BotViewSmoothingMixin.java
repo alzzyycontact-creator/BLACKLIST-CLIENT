@@ -23,7 +23,7 @@ public abstract class BotViewSmoothingMixin {
     private void blacklist$smoothBotYaw(float f, CallbackInfoReturnable<Float> callbackInfoReturnable) {
         float f2 = RotationController.smoothedYaw((ClientPlayerEntity)this, f);
         if (!Float.isNaN(f2)) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(f2));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(f2));
         }
     }
 
@@ -31,7 +31,7 @@ public abstract class BotViewSmoothingMixin {
     private void blacklist$smoothBotPitch(float f, CallbackInfoReturnable<Float> callbackInfoReturnable) {
         float f2 = RotationController.smoothedPitch((ClientPlayerEntity)this, f);
         if (!Float.isNaN(f2)) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(f2));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(f2));
         }
     }
 }

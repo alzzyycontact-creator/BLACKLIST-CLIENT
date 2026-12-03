@@ -60,8 +60,8 @@ public final class CameraMovement {
 
     public static PlayerInput steerKeys(ClientPlayerEntity clientPlayerEntity, PlayerInput playerInput) {
         float[] fArray;
-        float f;
-        float f2;
+        float f = 0.0f;
+        float f2 = 0.0f;
         if (clientPlayerEntity == null || !CameraMovement.steersKeys()) {
             g = 0.0;
             return playerInput;

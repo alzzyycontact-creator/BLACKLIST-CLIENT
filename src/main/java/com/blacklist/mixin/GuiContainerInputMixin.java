@@ -48,7 +48,7 @@ public abstract class GuiContainerInputMixin {
 
     @Unique
     private static double[] Y(double d, double d2) {
-        Object object;
+        Object object2d;
         Screen screen = MinecraftClient.getInstance().currentScreen;
         if (screen == null) {
             return new double[]{d, d2};

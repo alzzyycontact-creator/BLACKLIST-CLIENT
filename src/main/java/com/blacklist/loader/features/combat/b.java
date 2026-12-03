@@ -445,10 +445,10 @@ implements ElytraMaceRun {
         this.dO.Y(clientPlayerEntity);
         this.B(clientPlayerEntity);
         e.s s10 = this.dO.h(clientPlayerEntity, "the next smash comes on the next cycle");
-        if (s10 == e.s.y) {
+        if (s10 == com.blacklist.loader.features.combat.e.s.y) {
             this.O.g();
             ++this.N;
-        } else if (s10 == e.s.k) {
+        } else if (s10 == com.blacklist.loader.features.combat.e.s.k) {
             ++this.dW;
         }
         if (!this.q()) {
@@ -771,7 +771,7 @@ implements ElytraMaceRun {
     private void m() {
         ClientPlayerEntity clientPlayerEntity = this.dz.player;
         e.s s10 = this.dO.G();
-        if (s10 == e.s.y || s10 == e.s.k || s10 == e.s.g) {
+        if (s10 == com.blacklist.loader.features.combat.e.s.y || s10 == e.s.k || s10 == e.s.g) {
             this.Z(ElytraMace.State.RECOVER);
             return;
         }

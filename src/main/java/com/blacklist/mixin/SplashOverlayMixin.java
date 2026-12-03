@@ -88,7 +88,7 @@ public class SplashOverlayMixin {
     @Inject(method={"isInGracePeriod"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklist$skipHiddenFade(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (!this.M) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
         }
     }
 

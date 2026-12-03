@@ -23,7 +23,7 @@ public class HitBoxesPickMixin {
     private void blacklistExpandPick(CallbackInfoReturnable<Float> callbackInfoReturnable) {
         float f = HitBoxes.pickExpansion((Entity)this);
         if (f > 0.0f) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(callbackInfoReturnable.getReturnValueF() + f));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(callbackInfoReturnable.getReturnValueF() + f));
         }
     }
 }

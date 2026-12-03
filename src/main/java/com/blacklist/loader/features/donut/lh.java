@@ -119,7 +119,7 @@ public final class lh {
     }
 
     public void a(String string, m3 m32) {
-        g g10;
+        g g10 = null;
         if (string == null) {
             return;
         }

@@ -143,7 +143,7 @@ public final class BlacklistHud {
         }
         ArrayList<Row> arrayList = new ArrayList<Row>();
         for (Module module : HudServices.interfaceModules()) {
-            float f;
+            float f = 0.0f;
             boolean bl2;
             HudModule hudModule = HudModule.getInstance();
             boolean bl3 = bl2 = module.getKeyBind() >= 0 && (module.isEnabled() || hudModule != null && hudModule.keyDisplay.is("Always"));

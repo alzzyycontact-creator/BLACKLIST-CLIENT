@@ -22,7 +22,7 @@ public class FiftyPlayerInputMixin {
     @Inject(method={"dropSelectedItem"}, at={@At(value="HEAD")}, cancellable=true)
     private void fifty$protectHeld(boolean bl, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (RigHooks.blocksDrop()) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         }
     }
 }

@@ -68,3 +68,10 @@ Parse gate: 1431 files, 0 syntax errors.
 - **Noise rules v7 in force** (all justified): v6 rules + `refers to the missing type <external>` (1037) + `hierarchy of the type X is inconsistent` (10 — superclass = external Screen/Texture) + **`The method <mcApi>() undefined for the type <ours>` where mcApi ∈ {addDrawableChild,getX/Y/Z,getWidth/Height,isFocused,isHovered,getEntityPos,expand,getAbsorptionAmount,setBodyYaw/setSneaking/setHeadYaw/setDone/getId/setId,getGameProfile,getEntityWorld,getInterpolator,getParent,getPointerArray,getHealth,setAbsorptionAmount,getPitch,updateTrackedHeadRotation,intersects,...}` = receiver extends external MC/widget/entity type (46)**.
 - Round-10 REAL = 543: other 357, member-missing 106 (close 14, get 10, discard 5, size 4, preview 2, …), type-static 74 (post-rename stragglers + remaining pairs), array-object 6, funcif 10 (JNA/Win32 lambda targets → pending noise split or retype).
 - Next: fix remaining mm close/get/discard/size case-by-case; uninitialized-local + dup-local + redeclare batches; Object→String retypes; Integer.sum map retypes; then ECJ round 11.
+
+## Further compile-repair checkpoint
+
+- The latest GitHub Actions javac run before this checkpoint reported 3,592 errors; it is the authoritative build, not the local approximation.
+- With the published compile classpath, the local ECJ diagnostic pass decreased from 1,526 to 1,390 reported errors. This is a Java 17 ECJ approximation, excludes `WeaponTrailGeometry.java`, and is not a successful build or a substitute for Java 21 javac.
+- Repairs include iterator and decompiler-merged local splits, framebuffer and smoke-trail type corrections, typed comparator lambdas, enum switch labels, the signed loader payload, kill-effect pose types, and the menu button's shadowed Minecraft Text type. All 1,430 files in the syntax gate parse without errors.
+- Many type, API, and decompiler errors remain. Next: inspect this checkpoint's Actions javac diagnostics and continue repairs; verify the built mod before treating it as a release.

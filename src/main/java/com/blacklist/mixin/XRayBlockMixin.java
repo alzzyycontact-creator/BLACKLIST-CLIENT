@@ -26,7 +26,7 @@ public class XRayBlockMixin {
     @Inject(method={"shouldDrawSide"}, at={@At(value="HEAD")}, cancellable=true)
     private static void onShouldDrawSide(BlockState blockState, BlockState blockState2, Direction direction, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (XRay.terrainSeeThrough() && XRay.isVisibleBlock(blockState.getBlock()) && !XRay.isVisibleBlock(blockState2.getBlock())) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
         }
     }
 }

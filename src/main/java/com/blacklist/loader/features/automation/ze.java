@@ -210,7 +210,7 @@ implements BuildRun {
     public static final int jq = 6;
     public static final int jT = 900;
     public static final int c = 60;
-    public static final int i = 400;
+    public static final int iV = 400;
     public static final int Xf = 32;
     public static final int je = 80;
     public static final int rX = 60;
@@ -231,7 +231,7 @@ implements BuildRun {
     public static final float XH = 6.0f;
     public static final float rJ = 26.0f;
     public static final int Xc = 600;
-    public static final int b = 80;
+    public static final int bV = 80;
     public static final int Xe = 200;
     public static final int rb = 24;
     public static final int zA = 3;
@@ -449,7 +449,7 @@ implements BuildRun {
     private boolean rA;
     private final Set<Item> Ur = new HashSet<Item>();
     public static final long jL = 10000L;
-    public static final long o = 2000L;
+    public static final long oV = 2000L;
     private boolean rx;
     private boolean zJ;
     private boolean r;
@@ -2133,7 +2133,7 @@ implements BuildRun {
         if (this.Ss() && !this.UC.e().isEmpty()) {
             HashSet<Integer> hashSet;
             object = hashSet;
-            hashSet = new HashSet<Integer>(this.UC.e().stream().map(b.j::e).toList());
+            hashSet = new HashSet<Integer>(this.UC.e().stream().map(com.blacklist.loader.features.automation.b.j::e).toList());
         } else {
             object = null;
         }
@@ -2971,8 +2971,8 @@ implements BuildRun {
             this.XK = this.rB.player.age;
             this.Xa = blockPos2;
             this.jD = f2.c();
-            m.x x2 = new m.x(Math.min(p2.K, blockPos.getX()) - 10, Math.min(p2.h, blockPos.getY()) - 6, Math.min(p2.r, blockPos.getZ()) - 10, Math.max(p2.L, blockPos.getX()) + 10, Math.max(p2.G, blockPos.getY()) + 6, Math.max(p2.S, blockPos.getZ()) + 10);
-            m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.q(f2.b(), j2.b(), j2.k() - 1, j2.i(), this.g()), x2, m.a.f(16000));
+            com.blacklist.loader.features.automation.m.x x2 = new m.x(Math.min(p2.K, blockPos.getX()) - 10, Math.min(p2.h, blockPos.getY()) - 6, Math.min(p2.r, blockPos.getZ()) - 10, Math.max(p2.L, blockPos.getX()) + 10, Math.max(p2.G, blockPos.getY()) + 6, Math.max(p2.S, blockPos.getZ()) + 10);
+            com.blacklist.loader.features.automation.m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.q(f2.b(), j2.b(), j2.k() - 1, j2.i(), this.g()), x2, m.a.f(16000));
             if (!q2.N() || q2.A().isEmpty()) {
                 this.jr.h();
                 if (this.Se()) {
@@ -2994,7 +2994,7 @@ implements BuildRun {
                 }
                 return;
             }
-            if (this.Ss() && this.UC.z().isEmpty() && this.zB != null && q2.A().stream().anyMatch(r10 -> r10.t() < this.UC.a() - 1) && ((m.q)(object = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), this.zB.o(), this.zB.B(), this.zB.J(), m.s.q(f2.b(), j2.b(), j2.k() - 1, j2.i(), this.g()), x2, m.a.f(16000)))).N()) {
+            if (this.Ss() && this.UC.z().isEmpty() && this.zB != null && q2.A().stream().anyMatch(r10 -> r10.t() < this.UC.a() - 1) && ((com.blacklist.loader.features.automation.m.q)(object = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), this.zB.o(), this.zB.B(), this.zB.J(), m.s.q(f2.b(), j2.b(), j2.k() - 1, j2.i(), this.g()), x2, m.a.f(16000)))).N()) {
                 this.jr.h();
                 BlacklistLog.debug((String)this.SU(), (String)"The spot for {} needs a drop off the build; the tower comes down first", (Object[])new Object[]{blockPos2.toShortString()});
                 this.m(this.UC);
@@ -3009,7 +3009,7 @@ implements BuildRun {
             if (n2 >= 0) {
                 this.rB.player.getInventory().setSelectedSlot(n2);
             }
-            m.r r11 = q2.A().getLast();
+            com.blacklist.loader.features.automation.m.r r11 = q2.A().getLast();
             this.jW = new BlockPos(r11.s(), r11.t(), r11.J());
             BlacklistLog.debug((String)this.SU(), (String)"Route of {} steps to {} for {}", (Object[])new Object[]{q2.A().size(), this.jW.toShortString(), blockPos2.toShortString()});
         }
@@ -3017,7 +3017,7 @@ implements BuildRun {
     }
 
     private void Nx() {
-        y.j j2 = this.jr.d(this.g(), blockState -> -1, (Boolean)this.wV.getValue());
+        com.blacklist.loader.features.automation.y.j j2 = this.jr.d(this.g(), blockState -> -1, (Boolean)this.wV.getValue());
         this.XS = this.jr.q();
         this.z2 = this.jr.Z() || this.m();
         this.Uz = this.jr.s() || (Boolean)this.Uw.getValue() != false && this.u() && !this.jr.L().isEmpty() && this.jr.L().getFirst().l() == m.i.t;
@@ -3804,7 +3804,7 @@ implements BuildRun {
         if (set.isEmpty()) {
             return false;
         }
-        m.x x2 = new m.x(Math.min(p2.K, blockPos.getX()) - 10, Math.min(p2.h, blockPos.getY()) - 6, Math.min(p2.r, blockPos.getZ()) - 10, Math.max(p2.L, blockPos.getX()) + 10, Math.max(p2.G, blockPos.getY()) + 6, Math.max(p2.S, blockPos.getZ()) + 10);
+        com.blacklist.loader.features.automation.m.x x2 = new m.x(Math.min(p2.K, blockPos.getX()) - 10, Math.min(p2.h, blockPos.getY()) - 6, Math.min(p2.r, blockPos.getZ()) - 10, Math.max(p2.L, blockPos.getX()) + 10, Math.max(p2.G, blockPos.getY()) + 6, Math.max(p2.S, blockPos.getZ()) + 10);
         return com.blacklist.loader.features.automation.m.z(z62, blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.q(set, j3.b(), j3.k() - 1, j3.i(), this.g()), x2, m.a.f(16000)).N();
     }
 
@@ -3973,14 +3973,14 @@ implements BuildRun {
 
     private boolean x(p p2, Set<Long> set, BlockPos blockPos) {
         BlockPos blockPos2 = this.Sj();
-        m.x x2 = new m.x(Math.min(p2.K, blockPos2.getX()) - 10, Math.min(p2.h, blockPos2.getY()) - 6, Math.min(p2.r, blockPos2.getZ()) - 10, Math.max(p2.L, blockPos2.getX()) + 10, Math.max(p2.G, blockPos2.getY()) + 6, Math.max(p2.S, blockPos2.getZ()) + 10);
-        m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), m.s.q(set, blockPos.getX(), blockPos.getY() - 1, blockPos.getZ(), this.g()), x2, m.a.f(16000));
+        com.blacklist.loader.features.automation.m.x x2 = new m.x(Math.min(p2.K, blockPos2.getX()) - 10, Math.min(p2.h, blockPos2.getY()) - 6, Math.min(p2.r, blockPos2.getZ()) - 10, Math.max(p2.L, blockPos2.getX()) + 10, Math.max(p2.G, blockPos2.getY()) + 6, Math.max(p2.S, blockPos2.getZ()) + 10);
+        com.blacklist.loader.features.automation.m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), m.s.q(set, blockPos.getX(), blockPos.getY() - 1, blockPos.getZ(), this.g()), x2, m.a.f(16000));
         if (!q2.N() || q2.A().isEmpty()) {
             return false;
         }
         this.jr.Y(q2.A());
         this.Xa = blockPos;
-        m.r r10 = q2.A().getLast();
+        com.blacklist.loader.features.automation.m.r r10 = q2.A().getLast();
         this.jW = new BlockPos(r10.s(), r10.t(), r10.J());
         return true;
     }
@@ -4270,8 +4270,8 @@ implements BuildRun {
             return;
         }
         if (!this.jr.W()) {
-            m.x x2 = new m.x(Math.min(p2.K, blockPos.getX()) - 10, Math.min(p2.h, blockPos.getY()) - 6, Math.min(p2.r, blockPos.getZ()) - 10, Math.max(p2.L, blockPos.getX()) + 10, Math.max(p2.G, blockPos.getY()) + 6, Math.max(p2.S, blockPos.getZ()) + 10);
-            m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.q(Set.of(Long.valueOf(com.blacklist.loader.features.automation.m.L(blockPos2.getX(), blockPos2.getY(), blockPos2.getZ()))), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), 0.0), x2, m.a.f(16000));
+            com.blacklist.loader.features.automation.m.x x2 = new m.x(Math.min(p2.K, blockPos.getX()) - 10, Math.min(p2.h, blockPos.getY()) - 6, Math.min(p2.r, blockPos.getZ()) - 10, Math.max(p2.L, blockPos.getX()) + 10, Math.max(p2.G, blockPos.getY()) + 6, Math.max(p2.S, blockPos.getZ()) + 10);
+            com.blacklist.loader.features.automation.m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.q(Set.of(Long.valueOf(com.blacklist.loader.features.automation.m.L(blockPos2.getX(), blockPos2.getY(), blockPos2.getZ()))), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), 0.0), x2, m.a.f(16000));
             if (!q2.N() || q2.A().isEmpty()) {
                 this.t("no way to walk to it");
                 return;
@@ -4573,7 +4573,7 @@ implements BuildRun {
         HashMap<Item, Boolean> hashMap2 = new HashMap<Item, Boolean>();
         for (int i2 = 0; i2 + 1 < p2.V.length && i2 <= n2; ++i2) {
             int n3;
-            Object object;
+            BlockState object = null;
             Map.Entry entry;
             int n4;
             boolean bl = false;
@@ -4589,9 +4589,9 @@ implements BuildRun {
             n4 = i2;
             hashMap2.clear();
             LinkedHashMap<Item, Integer> linkedHashMap2 = new LinkedHashMap<Item, Integer>();
-            object = linkedHashMap.entrySet().iterator();
-            while (object.hasNext()) {
-                entry = object.next();
+            Iterator<Map.Entry<Object, Integer>> objectIt = linkedHashMap.entrySet().iterator();
+            while (objectIt.hasNext()) {
+                entry = objectIt.next();
                 n3 = (Integer)entry.getValue() - hashMap.computeIfAbsent((Item)entry.getKey(), this::s);
                 if (n3 <= 0 || !hashMap2.computeIfAbsent((Item)entry.getKey(), item2 -> this.y((Item)item2, list, n4)).booleanValue()) continue;
                 linkedHashMap2.put((Item)entry.getKey(), n3);
@@ -4756,7 +4756,7 @@ implements BuildRun {
         List<f> list = this.SP();
         int n3 = 0;
         int n4 = 0;
-        Object object = list.iterator();
+        Iterator object = list.iterator();
         while (object.hasNext()) {
             f f3 = (f)object.next();
             if (this.Ui.containsKey(f3)) {
@@ -4822,7 +4822,7 @@ implements BuildRun {
                 this.G("no spot to stand at it");
                 return;
             }
-            m.x x2 = new m.x(Math.min(blockPos.getX(), blockPos2.getX()) - 12, Math.min(blockPos.getY(), blockPos2.getY()) - 6, Math.min(blockPos.getZ(), blockPos2.getZ()) - 12, Math.max(blockPos.getX(), blockPos2.getX()) + 12, Math.max(blockPos.getY(), blockPos2.getY()) + 6, Math.max(blockPos.getZ(), blockPos2.getZ()) + 12);
+            com.blacklist.loader.features.automation.m.x x2 = new m.x(Math.min(blockPos.getX(), blockPos2.getX()) - 12, Math.min(blockPos.getY(), blockPos2.getY()) - 6, Math.min(blockPos.getZ(), blockPos2.getZ()) - 12, Math.max(blockPos.getX(), blockPos2.getX()) + 12, Math.max(blockPos.getY(), blockPos2.getY()) + 6, Math.max(blockPos.getZ(), blockPos2.getZ()) + 12);
             m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), m.s.q(set, blockPos.getX(), blockPos.getY(), blockPos.getZ(), this.g()), x2, m.a.f(32000));
             if (!q2.N()) {
                 this.G("no way to walk to it");
@@ -5569,7 +5569,7 @@ implements BuildRun {
             return "Nothing was placed, so nothing was saved.";
         }
         ArrayList<int[]> arrayList = new ArrayList<int[]>();
-        Object object = this.Xw.iterator();
+        Iterator object = this.Xw.iterator();
         while (object.hasNext()) {
             n2 = object.next();
             arrayList.add(new int[]{p2.R.x(n2), p2.R.y(n2), p2.R.z(n2)});
@@ -6192,7 +6192,7 @@ implements BuildRun {
         if (!this.jr.W()) {
             BlockPos blockPos = this.Sj();
             BlockPos blockPos2 = itemEntity2.getBlockPos();
-            m.x x2 = new m.x(Math.min(blockPos2.getX(), blockPos.getX()) - 6, Math.min(blockPos2.getY(), blockPos.getY()) - 4, Math.min(blockPos2.getZ(), blockPos.getZ()) - 6, Math.max(blockPos2.getX(), blockPos.getX()) + 6, Math.max(blockPos2.getY(), blockPos.getY()) + 4, Math.max(blockPos2.getZ(), blockPos.getZ()) + 6);
+            com.blacklist.loader.features.automation.m.x x2 = new m.x(Math.min(blockPos2.getX(), blockPos.getX()) - 6, Math.min(blockPos2.getY(), blockPos.getY()) - 4, Math.min(blockPos2.getZ(), blockPos.getZ()) - 6, Math.max(blockPos2.getX(), blockPos.getX()) + 6, Math.max(blockPos2.getY(), blockPos.getY()) + 4, Math.max(blockPos2.getZ(), blockPos.getZ()) + 6);
             m.q q2 = com.blacklist.loader.features.automation.m.z(new z6(blockState -> -1, false), blockPos.getX(), blockPos.getY(), blockPos.getZ(), m.s.q(Set.of(Long.valueOf(com.blacklist.loader.features.automation.m.L(blockPos2.getX(), blockPos2.getY(), blockPos2.getZ()))), blockPos2.getX(), blockPos2.getY(), blockPos2.getZ(), 0.0), x2, m.a.f(16000));
             if (!q2.N() || q2.A().isEmpty()) {
                 this.S2();

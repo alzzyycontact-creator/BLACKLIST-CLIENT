@@ -117,8 +117,8 @@ implements KillFinishers {
     }
 
     public void entityEvent(EntityStatusS2CPacket entityStatusS2CPacket, KillFinishers.Options options) {
-        int n2;
-        int n3;
+        int n2 = 0;
+        int n3 = 0;
         AbstractClientPlayerEntity abstractClientPlayerEntity;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Entity entity = entityStatusS2CPacket.getEntity(minecraftClient.world);
@@ -338,7 +338,6 @@ implements KillFinishers {
         this.V.prepare();
         ArrayList<m> arrayList2 = new ArrayList<m>();
         for (z z2 : this.z) {
-            Record record;
             if (z2.T.P.squaredDistanceTo(vec3d) > d2 * d2) continue;
             if (z2.U == null) {
                 EntityRenderState entityRenderState = ModelVisualRenderer.snapshot((Entity)z2.R, (float)1.0f);
@@ -367,11 +366,11 @@ implements KillFinishers {
                 }
             }
             for (int i2 = 0; i2 < nArray.length; ++i2) {
-                record = z2.T.Y(i2, d3, VisualClock.partial(), f2);
-                nArray[i2] = d4 >= 1.0 ? record : new w3.n(((w3.n)record).W(), ((w3.n)record).v(), ((w3.n)record).y(), ((w3.n)record).L(), ((w3.n)record).b(), ((w3.n)record).f() * d4, ((w3.n)record).j(), ((w3.n)record).O(), ((w3.n)record).z(), ((w3.n)record).n());
+                w3.n pose = z2.T.Y(i2, d3, VisualClock.partial(), f2);
+                nArray[i2] = d4 >= 1.0 ? pose : new w3.n(pose.W(), pose.v(), pose.y(), pose.L(), pose.b(), pose.f() * d4, pose.j(), pose.O(), pose.z(), pose.n());
             }
             gb.l l5 = null;
-            record = null;
+            r8.e flossPose = null;
             if (z2.T.Z == w3.j.n) {
                 SahurRenderer.prepareStrike();
                 if (z2.M == null) {
@@ -386,9 +385,9 @@ implements KillFinishers {
                     z2.w = new r8(SahurRenderer.data());
                     BlacklistLog.debug((String)"KillFX", (String)"Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", (Object[])new Object[]{1.62, 7.5});
                 }
-                record = z2.w.z(z2.T, d3, vec3d);
+                flossPose = z2.w.z(z2.T, d3, vec3d);
             }
-            arrayList2.add(new m(z2, z2.U, nArray, d3, vec3d, f2, l5, (r8.e)record, this.Y, d4));
+            arrayList2.add(new m(z2, z2.U, nArray, d3, vec3d, f2, l5, flossPose, this.Y, d4));
         }
         this.u = List.copyOf(arrayList2);
         if (this.H != null) {

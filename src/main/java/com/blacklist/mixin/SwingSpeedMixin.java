@@ -55,7 +55,7 @@ public class SwingSpeedMixin {
             n = viewModel.swingDuration(n);
         }
         if (n != (Integer)callbackInfoReturnable.getReturnValue()) {
-            callbackInfoReturnable.setReturnValue((Object)n);
+            callbackInfoReturnable.setReturnValue(n);
         }
     }
 }

@@ -22,7 +22,7 @@ public class RemovalsEntityMixin {
     @Inject(method={"isGlowing"}, at={@At(value="RETURN")}, cancellable=true)
     private void glowing(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (((Entity)this).getEntityWorld().isClient() && Removals.removes("glowing")) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         }
     }
 }

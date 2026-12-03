@@ -188,7 +188,7 @@ extends Module {
     }
 
     public SpawnerDisguise disguise() {
-        SpawnerDisguise spawnerDisguise;
+        SpawnerDisguise spawnerDisguise = null;
         Object object = n ? (F == null ? null : F.get()) : (spawnerDisguise = L);
         if (spawnerDisguise != null && spawnerDisguise != this.J) {
             this.J = spawnerDisguise;

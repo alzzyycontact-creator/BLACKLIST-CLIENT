@@ -34,7 +34,7 @@ public abstract class AutoClickerInputMixin {
     private void scheduledAttack(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         AutoClicker autoClicker = AutoClicker.getInstance();
         if (autoClicker != null && autoClicker.controlsLeft() && !autoClicker.nativeClick() && !InteractionController.automatedInteraction()) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         }
     }
 

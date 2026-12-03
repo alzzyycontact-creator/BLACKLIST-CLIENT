@@ -30,7 +30,7 @@ public abstract class LevelMixin {
         ClientWorld clientWorld;
         LevelMixin levelMixin = this;
         if (levelMixin instanceof ClientWorld && (levelMixin = SpawnerHooks.fakeBlockEntity((World)(clientWorld = (ClientWorld)levelMixin), blockPos)) != null) {
-            callbackInfoReturnable.setReturnValue((Object)levelMixin);
+            callbackInfoReturnable.setReturnValue(levelMixin);
         }
     }
 }

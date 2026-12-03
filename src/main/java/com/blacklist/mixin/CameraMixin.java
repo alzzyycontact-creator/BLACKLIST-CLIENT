@@ -189,7 +189,7 @@ implements FreelookOrbit.Camera {
     @Inject(method={"clipToSpace"}, at={@At(value="HEAD")}, cancellable=true)
     private void removalsClip(float f, CallbackInfoReturnable<Float> callbackInfoReturnable) {
         if (Removals.removes("clip")) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(f));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(f));
         }
     }
 }

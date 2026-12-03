@@ -132,7 +132,7 @@ implements MotionBlurPass {
                     this.H = RenderSystem.getDevice().createBuffer(() -> "Blacklist MotionBlur parameters", 136, 96L);
                     BlacklistLog.info((String)"MotionBlur", (String)"Motion blur shaders loaded", (Object[])new Object[0]);
                 }
-                RenderPipeline[] renderPipelineArray = minecraftClient.getFramebuffer();
+                Framebuffer renderPipelineArray = minecraftClient.getFramebuffer();
                 CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
                 float f10 = (float)Math.tan(Math.toRadians(RenderFrameContext.fov()) / 2.0);
                 try (MemoryStack memoryStack = MemoryStack.stackPush();){

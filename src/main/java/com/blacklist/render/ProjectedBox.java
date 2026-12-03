@@ -124,8 +124,8 @@ public final class ProjectedBox {
 
     private static boolean c(Vector4f vector4f, Vector4f vector4f2, boolean bl) {
         for (int i = 0; i < 3; ++i) {
-            float f;
-            float f2;
+            float f = 0.0f;
+            float f2 = 0.0f;
             float f3 = i == 0 ? vector4f.w - 1.0E-4f : (i == 1 ? (bl ? vector4f.z : vector4f.w + vector4f.z) : (f2 = vector4f.w - vector4f.z));
             float f4 = i == 0 ? vector4f2.w - 1.0E-4f : (i == 1 ? (bl ? vector4f2.z : vector4f2.w + vector4f2.z) : (f = vector4f2.w - vector4f2.z));
             if (f2 < 0.0f && f < 0.0f) {

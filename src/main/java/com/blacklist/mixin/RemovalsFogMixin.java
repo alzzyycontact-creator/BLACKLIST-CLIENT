@@ -34,7 +34,7 @@ public class RemovalsFogMixin {
     @Inject(method={"getCameraSubmersionType"}, at={@At(value="RETURN")}, cancellable=true)
     private void fluid(Camera camera, CallbackInfoReturnable<CameraSubmersionType> callbackInfoReturnable) {
         if (callbackInfoReturnable.getReturnValue() == CameraSubmersionType.WATER && Removals.removes("water") || callbackInfoReturnable.getReturnValue() == CameraSubmersionType.LAVA && Removals.removes("lava")) {
-            callbackInfoReturnable.setReturnValue((Object)CameraSubmersionType.ATMOSPHERIC);
+            callbackInfoReturnable.setReturnValue(CameraSubmersionType.ATMOSPHERIC);
         }
     }
 

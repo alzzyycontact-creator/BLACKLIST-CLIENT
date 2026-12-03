@@ -81,7 +81,7 @@ public abstract class MultiPlayerGameModeMixin {
             return;
         }
         if (SpawnerHooks.reservedSlot(hand == Hand.MAIN_HAND ? playerEntity.getInventory().getSelectedSlot() : 40) || SpawnerHooks.transactionBusy()) {
-            callbackInfoReturnable.setReturnValue((Object)ActionResult.PASS);
+            callbackInfoReturnable.setReturnValue(ActionResult.PASS);
         }
     }
 
@@ -105,11 +105,11 @@ public abstract class MultiPlayerGameModeMixin {
     @Inject(method={"attackBlock"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeElytra$fakeBreakStart(BlockPos blockPos, Direction direction, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (SpawnerHooks.isMinedSpawner(blockPos) || SpawnerHooks.rendersSpawner(blockPos) && SpawnerHooks.isPlacementPending(blockPos)) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
             return;
         }
         if (SpawnerHooks.active() && SpawnerHooks.attackBlock(blockPos)) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
             return;
         }
     }
@@ -118,14 +118,14 @@ public abstract class MultiPlayerGameModeMixin {
     private void fakeElytra$fakeBreakContinue(BlockPos blockPos, Direction direction, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         boolean bl = SpawnerHooks.rendersSpawner(blockPos);
         if (SpawnerHooks.isMinedSpawner(blockPos) || bl && SpawnerHooks.isPlacementPending(blockPos)) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
             return;
         }
         if (SpawnerHooks.active() && SpawnerHooks.miningProgress(blockPos, direction)) {
             if (bl && !SpawnerHooks.rendersSpawner(blockPos)) {
                 MinecraftClient.getInstance().worldRenderer.scheduleChunkRenders3x3x3(blockPos.getX() >> 4, blockPos.getY() >> 4, blockPos.getZ() >> 4);
             }
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
             return;
         }
     }
@@ -135,14 +135,14 @@ public abstract class MultiPlayerGameModeMixin {
         if (SpawnerHooks.active() && clientPlayerEntity != null && blockHitResult != null) {
             int n;
             if (SpawnerHooks.transactionBusy() || SpawnerHooks.reservedSlot(hand == Hand.MAIN_HAND ? clientPlayerEntity.getInventory().getSelectedSlot() : 40)) {
-                callbackInfoReturnable.setReturnValue((Object)ActionResult.PASS);
+                callbackInfoReturnable.setReturnValue(ActionResult.PASS);
                 return;
             }
             BlockPos blockPos = blockHitResult.getBlockPos().toImmutable();
             int n2 = n = hand == Hand.MAIN_HAND ? clientPlayerEntity.getInventory().getSelectedSlot() : 40;
             if (SpawnerHooks.rendersSpawner(blockPos)) {
                 if (SpawnerHooks.isPlacementPending(blockPos)) {
-                    callbackInfoReturnable.setReturnValue((Object)ActionResult.SUCCESS);
+                    callbackInfoReturnable.setReturnValue(ActionResult.SUCCESS);
                     return;
                 }
                 if (!SpawnerHooks.addToPile(blockPos, clientPlayerEntity.getStackInHand(hand), n, clientPlayerEntity.isSneaking() || MinecraftClient.getInstance().options.sneakKey.isPressed())) {
@@ -150,7 +150,7 @@ public abstract class MultiPlayerGameModeMixin {
                 } else if (clientPlayerEntity.isSneaking() || MinecraftClient.getInstance().options.sneakKey.isPressed()) {
                     SpawnerHooks.showStackingPreview(blockPos.offset(blockHitResult.getSide()));
                 }
-                callbackInfoReturnable.setReturnValue((Object)ActionResult.SUCCESS);
+                callbackInfoReturnable.setReturnValue(ActionResult.SUCCESS);
                 return;
             }
             if (!SpawnerHooks.spoofs(clientPlayerEntity.getStackInHand(hand)) && SpawnerHooks.backingKind(clientPlayerEntity.getStackInHand(hand).getItem()) != null) {

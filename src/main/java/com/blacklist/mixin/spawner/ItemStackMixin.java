@@ -91,14 +91,14 @@ VisibleBoneStacks.Flag {
     private void fakeSpawner$name(CallbackInfoReturnable<Text> callbackInfoReturnable) {
         ItemStack itemStack = (ItemStack)this;
         if (SpawnerHooks.spoofs(itemStack)) {
-            callbackInfoReturnable.setReturnValue((Object)SpawnerHooks.spawnerName(itemStack));
+            callbackInfoReturnable.setReturnValue(SpawnerHooks.spawnerName(itemStack));
         }
     }
 
     @Inject(method={"hasGlint"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeSpawner$glint(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (SpawnerHooks.spoofs((ItemStack)this)) {
-            callbackInfoReturnable.setReturnValue((Object)SpawnerHooks.showsGlint());
+            callbackInfoReturnable.setReturnValue(SpawnerHooks.showsGlint());
         }
     }
 

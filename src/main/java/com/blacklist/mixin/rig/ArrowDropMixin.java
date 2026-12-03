@@ -22,7 +22,7 @@ public abstract class ArrowDropMixin {
     @Inject(method={"dropSelectedItem"}, at={@At(value="HEAD")}, cancellable=true)
     private void arrow$drop(boolean bl, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (RigHooks.dropArrow(bl)) {
-            callbackInfoReturnable.setReturnValue((Object)true);
+            callbackInfoReturnable.setReturnValue(true);
         }
     }
 }

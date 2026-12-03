@@ -57,7 +57,7 @@ implements SidebarLines {
     }
 
     private static Double X(String string) {
-        double d2;
+        double d2 = 0.0d;
         if (string == null) {
             return null;
         }

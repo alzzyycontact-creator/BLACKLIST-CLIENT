@@ -1679,7 +1679,7 @@ public final class ma {
     }
 
     public Text x(long l5) {
-        double d2;
+        double d2 = 0.0d;
         double d3 = l5 >= 1000000000L ? 1.0E9 : (l5 >= 1000000L ? 1000000.0 : (d2 = l5 >= 1000L ? 1000.0 : 1.0));
         String string = d2 == 1.0E9 ? "B" : (d2 == 1000000.0 ? "M" : (d2 == 1000.0 ? "K" : ""));
         return ma.d("~", Formatting.DARK_GRAY).append(ma.s("$ ", 65280)).append(ma.d(ma.q((double)l5 / d2, d2 == 1.0 ? 0 : 1) + string, Formatting.WHITE));

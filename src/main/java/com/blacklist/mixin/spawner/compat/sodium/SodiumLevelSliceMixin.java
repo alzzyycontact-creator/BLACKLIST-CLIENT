@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class SodiumLevelSliceMixin {
     @Inject(target={@Desc(args={int.class, int.class, int.class}, ret=BlockState.class, value="getBlockState")}, at={@At(value="RETURN")}, cancellable=true, remap=false)
     private void fakeLootdrop$replaceTerrainState(int n, int n2, int n3, CallbackInfoReturnable<BlockState> callbackInfoReturnable) {
-        callbackInfoReturnable.setReturnValue((Object)SpawnerHooks.terrainState(BlockPos.asLong((int)n, (int)n2, (int)n3), (BlockState)callbackInfoReturnable.getReturnValue()));
+        callbackInfoReturnable.setReturnValue(SpawnerHooks.terrainState(BlockPos.asLong((int)n, (int)n2, (int)n3), (BlockState)callbackInfoReturnable.getReturnValue()));
     }
 }
 

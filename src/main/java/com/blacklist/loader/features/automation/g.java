@@ -177,7 +177,7 @@ public final class g {
     }
 
     public v a(int n2, int n3) {
-        boolean bl;
+        boolean bl = false;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         ClientPlayerEntity clientPlayerEntity = minecraftClient.player;
         if (n2 < 0 || n2 > 8) {

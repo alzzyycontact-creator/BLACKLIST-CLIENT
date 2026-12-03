@@ -338,7 +338,7 @@ final class l7 {
         this.T = true;
         this.g.u(this.n, n2, n3, this.m);
         return i2.l(n4 -> {
-            int n5;
+            int n5 = 0;
             int n6;
             this.u = true;
             this.k = n4 == (this.M ? 1 : i2.u() - 1);

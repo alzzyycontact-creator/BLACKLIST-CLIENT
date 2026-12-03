@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class BlacklistPlayerInfoMixin {
     @Inject(method={"getSkinTextures"}, at={@At(value="RETURN")}, cancellable=true)
     private void blacklistSkin(CallbackInfoReturnable<SkinTextures> callbackInfoReturnable) {
-        callbackInfoReturnable.setReturnValue((Object)SkinOverrides.apply(((PlayerListEntry)this).getProfile().id(), (SkinTextures)callbackInfoReturnable.getReturnValue()));
+        callbackInfoReturnable.setReturnValue(SkinOverrides.apply(((PlayerListEntry)this).getProfile().id(), (SkinTextures)callbackInfoReturnable.getReturnValue()));
     }
 }
 

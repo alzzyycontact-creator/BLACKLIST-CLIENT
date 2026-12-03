@@ -130,7 +130,7 @@ public final class DistanceFogRenderer {
     }
 
     private static void q(WorldRenderContext worldRenderContext) {
-        String string;
+        String string = null;
         Pass pass = s && c != null ? Pass.TRANSLUCENT_SURFACES : Pass.WHOLE_SCENE;
         s = false;
         if (!DistanceFogRenderer.i(worldRenderContext, pass)) {
@@ -233,19 +233,19 @@ public final class DistanceFogRenderer {
                 RenderSystem.getDevice().createCommandEncoder().writeToBuffer(gpuBuffer.slice(), byteBuffer);
             }
             object = "compose " + pass.label;
-            memoryStack = StreamProofRuntime.worldTarget(framebuffer);
-            byteBuffer = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blacklist distance fog", memoryStack.getColorAttachmentView(), OptionalInt.empty());
+            Framebuffer fogTarget = StreamProofRuntime.worldTarget(framebuffer);
+            RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blacklist distance fog", fogTarget.getColorAttachmentView(), OptionalInt.empty());
             try {
-                Gpu.setPipeline((RenderPass)byteBuffer, memoryStack == framebuffer ? R : DistanceFogRenderer.f);
-                byteBuffer.setUniform("DistanceFog", gpuBuffer.slice());
+                Gpu.setPipeline((RenderPass)renderPass, fogTarget == framebuffer ? R : DistanceFogRenderer.f);
+                renderPass.setUniform("DistanceFog", gpuBuffer.slice());
                 GpuSampler gpuSampler = RenderSystem.getSamplerCache().get(FilterMode.NEAREST);
-                Gpu.bindTexture((RenderPass)byteBuffer, "Depth", framebuffer.getDepthAttachmentView(), gpuSampler);
-                Gpu.bindTexture((RenderPass)byteBuffer, "OpaqueDepth", pass == Pass.TRANSLUCENT_SURFACES ? c : framebuffer.getDepthAttachmentView(), gpuSampler);
-                byteBuffer.draw(0, 3);
+                Gpu.bindTexture((RenderPass)renderPass, "Depth", framebuffer.getDepthAttachmentView(), gpuSampler);
+                Gpu.bindTexture((RenderPass)renderPass, "OpaqueDepth", pass == Pass.TRANSLUCENT_SURFACES ? c : framebuffer.getDepthAttachmentView(), gpuSampler);
+                renderPass.draw(0, 3);
             }
             finally {
-                if (byteBuffer != null) {
-                    byteBuffer.close();
+                if (renderPass != null) {
+                    renderPass.close();
                 }
             }
             SceneResources.colorChanged();

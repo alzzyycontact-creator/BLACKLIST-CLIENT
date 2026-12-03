@@ -39,14 +39,14 @@ public abstract class RenderSectionRegionMixin {
 
     @Inject(method={"getBlockState"}, at={@At(value="RETURN")}, cancellable=true)
     private void fakeLootdrop$replaceTerrainState(BlockPos blockPos, CallbackInfoReturnable<BlockState> callbackInfoReturnable) {
-        callbackInfoReturnable.setReturnValue((Object)SpawnerHooks.terrainState(blockPos, (BlockState)callbackInfoReturnable.getReturnValue()));
+        callbackInfoReturnable.setReturnValue(SpawnerHooks.terrainState(blockPos, (BlockState)callbackInfoReturnable.getReturnValue()));
     }
 
     @Inject(method={"getBlockEntity"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeSpawner$regionBlockEntity(BlockPos blockPos, CallbackInfoReturnable<BlockEntity> callbackInfoReturnable) {
         MobSpawnerBlockEntity mobSpawnerBlockEntity = SpawnerHooks.fakeBlockEntity(this.world, blockPos);
         if (mobSpawnerBlockEntity != null) {
-            callbackInfoReturnable.setReturnValue((Object)mobSpawnerBlockEntity);
+            callbackInfoReturnable.setReturnValue(mobSpawnerBlockEntity);
         }
     }
 }

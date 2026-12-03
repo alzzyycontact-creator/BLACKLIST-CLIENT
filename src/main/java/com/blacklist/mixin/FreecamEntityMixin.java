@@ -27,7 +27,7 @@ public abstract class FreecamEntityMixin {
     @Inject(method={"isInvisibleTo"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistFreecamBody(PlayerEntity playerEntity, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (CameraState.free() && Freecam.showBody() && this == MinecraftClient.getInstance().player && playerEntity == this) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         }
     }
 }

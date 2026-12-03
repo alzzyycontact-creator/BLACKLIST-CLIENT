@@ -292,7 +292,7 @@ extends ChannelDuplexHandler {
     }
 
     private boolean z(ChannelHandlerContext channelHandlerContext, ProxySettings proxySettings) throws Failure {
-        int n;
+        int n = 0;
         if (this.A == 0) {
             if (this.x.readableBytes() < 2) {
                 return false;

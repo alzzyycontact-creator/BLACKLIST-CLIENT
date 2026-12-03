@@ -433,7 +433,7 @@ implements Headwear {
     public void drawMenu(MenuPicture menuPicture, Matrix4f matrix4f, Matrix4f matrix4f2, List<ChinaHat.Preview> list, double d2, Headwear.MenuWearer menuWearer) {
         boolean bl;
         wq.r r10;
-        ChinaHat.Preview preview42;
+        ChinaHat.Preview preview422d;
         d d3;
         if (!(menuWearer instanceof d) || (d3 = (d)menuWearer).C() != this) {
             return;

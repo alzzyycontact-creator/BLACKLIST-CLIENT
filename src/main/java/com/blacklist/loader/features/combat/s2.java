@@ -677,7 +677,7 @@ implements CrystalPlanner {
             double d3 = Double.NEGATIVE_INFINITY;
             double d4 = Double.NEGATIVE_INFINITY;
             long l9 = Long.MAX_VALUE;
-            Object object5 = this.L.world.getEntities().iterator();
+            Iterator object5 = this.L.world.getEntities().iterator();
             while (object5.hasNext()) {
                 Optional<Vec3d> optional;
                 Optional<Vec3d> optional2;

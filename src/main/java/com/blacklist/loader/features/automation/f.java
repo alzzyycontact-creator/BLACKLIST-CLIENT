@@ -145,7 +145,7 @@ public final class f {
                 arrayList.add(new x(n5, n6, nArray[0], nArray[1]));
             }
         }
-        arrayList.sort(Comparator.comparingInt(x2 -> Math.abs(x2.c() + x2.B() - n2) + Math.abs(x2.b() + x2.n() - n3)).thenComparingInt(x2 -> Math.min(Math.abs(x2.c() + x2.B() - n2), Math.abs(x2.b() + x2.n() - n3))).thenComparingInt(x::c).thenComparingInt(x::b).thenComparingInt(x::B).thenComparingInt(x::n));
+        arrayList.sort(Comparator.comparingInt((x x2) -> Math.abs(x2.c() + x2.B() - n2) + Math.abs(x2.b() + x2.n() - n3)).thenComparingInt(x2 -> Math.min(Math.abs(x2.c() + x2.B() - n2), Math.abs(x2.b() + x2.n() - n3))).thenComparingInt(x::c).thenComparingInt(x::b).thenComparingInt(x::B).thenComparingInt(x::n));
         return arrayList.size() > n4 ? List.copyOf(arrayList.subList(0, n4)) : List.copyOf(arrayList);
     }
 

@@ -58,7 +58,7 @@ public final class t {
     public static final int J = 16;
     public static final int H = 6;
     public static final int iV = 3;
-    private static final List<String> o = new ArrayList<String>();
+    private static final List<String> oV = new ArrayList<String>();
     private final String d;
     private i j = com.blacklist.loader.features.automation.t.i.m;
     private w N = com.blacklist.loader.features.automation.t.w.H;
@@ -107,10 +107,10 @@ public final class t {
         if (text == null) {
             return;
         }
-        List<String> list = o;
+        List<String> list = oV;
         synchronized (list) {
-            if (o.size() < 64) {
-                o.add(text.getString());
+            if (oV.size() < 64) {
+                oV.add(text.getString());
             }
         }
     }
@@ -158,9 +158,9 @@ public final class t {
         this.v = 0;
         this.I = 0;
         this.S = -1L;
-        List<String> list = o;
+        List<String> list = oV;
         synchronized (list) {
-            o.clear();
+            oV.clear();
         }
         this.j = com.blacklist.loader.features.automation.t.i.S;
         this.D(com.blacklist.loader.features.automation.t.w.H);
@@ -788,10 +788,10 @@ public final class t {
      */
     private boolean q() {
         List<String> list;
-        List<String> list2 = o;
+        List<String> list2 = oV;
         synchronized (list2) {
-            list = List.copyOf(o);
-            o.clear();
+            list = List.copyOf(oV);
+            oV.clear();
         }
         block9: for (String string : list) {
             o.t t2 = com.blacklist.loader.features.automation.o.q(string);

@@ -127,7 +127,7 @@ public final class VolumetricWater {
         if (bl2 && (!bl || blockState2.getFluidState().isStill() && !blockState.getFluidState().isStill())) {
             boolean bl3;
             BlockHitResult blockHitResult;
-            Direction direction2;
+            Direction direction22d;
             boolean bl4 = false;
             for (Direction direction22d : Direction.values()) {
                 if (!L.contains(blockPos.offset(direction22d).asLong())) continue;

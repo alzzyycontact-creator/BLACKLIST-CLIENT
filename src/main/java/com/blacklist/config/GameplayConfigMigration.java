@@ -229,7 +229,7 @@ public final class GameplayConfigMigration {
     private static void l(JsonObject jsonObject) {
         Object object;
         Object object2;
-        String string2;
+        JsonObject string22d;
         Object object3;
         JsonObject jsonObject2;
         JsonElement jsonElement = jsonObject.get("Pets");

@@ -25,7 +25,7 @@ final class rz {
         World world = clientPlayerEntity.getEntityWorld();
         EntityDimensions entityDimensions = clientPlayerEntity.getDimensions(EntityPose.STANDING);
         for (double d2 : v) {
-            double d3;
+            double d3 = 0.0d;
             Box box = entityDimensions.getBoxAt(vec3d.x, clientPlayerEntity.getY() + d2, vec3d.z);
             if (!world.isSpaceEmpty(box)) continue;
             double d4 = Entity.adjustMovementForCollisions((Entity)clientPlayerEntity, (Vec3d)new Vec3d((double)0.0, (double)(-d3), (double)0.0), (Box)box, (World)world, List.of()).y;

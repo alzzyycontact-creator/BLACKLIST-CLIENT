@@ -68,14 +68,14 @@ public abstract class RemovalsSoundMixin {
     @Inject(method={"play"}, at={@At(value="HEAD")}, cancellable=true)
     private void sound(SoundInstance soundInstance, CallbackInfoReturnable<SoundSystem.PlayResult> callbackInfoReturnable) {
         if (Removals.blocksSound(soundInstance.getId().toString())) {
-            callbackInfoReturnable.setReturnValue((Object)SoundSystem.PlayResult.NOT_STARTED);
+            callbackInfoReturnable.setReturnValue(SoundSystem.PlayResult.NOT_STARTED);
         }
     }
 
     @Inject(method={"getAdjustedVolume(Lnet/minecraft/client/sound/SoundInstance;)F"}, at={@At(value="RETURN")}, cancellable=true)
     private void activeSound(SoundInstance soundInstance, CallbackInfoReturnable<Float> callbackInfoReturnable) {
         if (Removals.blocksSound(soundInstance.getId().toString())) {
-            callbackInfoReturnable.setReturnValue((Object)Float.valueOf(0.0f));
+            callbackInfoReturnable.setReturnValue(Float.valueOf(0.0f));
         }
     }
 }

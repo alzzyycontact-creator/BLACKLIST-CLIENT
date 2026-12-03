@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class PerformanceFramerateMixin {
     @Inject(method={"update()I"}, at={@At(value="RETURN")}, cancellable=true)
     private void blacklistStreamingLimit(CallbackInfoReturnable<Integer> callbackInfoReturnable) {
-        callbackInfoReturnable.setReturnValue((Object)Performance.frameLimit(callbackInfoReturnable.getReturnValueI()));
+        callbackInfoReturnable.setReturnValue(Performance.frameLimit(callbackInfoReturnable.getReturnValueI()));
     }
 }
 

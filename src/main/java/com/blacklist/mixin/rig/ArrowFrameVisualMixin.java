@@ -49,7 +49,7 @@ public class ArrowFrameVisualMixin {
         }
         ItemStack itemStack = RigHooks.frameVisual(itemFrameEntity);
         if (itemStack != null) {
-            callbackInfoReturnable.setReturnValue((Object)itemStack);
+            callbackInfoReturnable.setReturnValue(itemStack);
         }
     }
 }

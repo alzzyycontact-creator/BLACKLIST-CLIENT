@@ -38,7 +38,7 @@ public class PlayerListHudMixin {
 
     @Inject(method={"getPlayerName"}, at={@At(value="RETURN")}, cancellable=true)
     private void onGetPlayerName(PlayerListEntry playerListEntry, CallbackInfoReturnable<Text> callbackInfoReturnable) {
-        callbackInfoReturnable.setReturnValue((Object)DisplayNames.player(playerListEntry.getProfile().id(), playerListEntry.getProfile().name(), (Text)callbackInfoReturnable.getReturnValue()));
+        callbackInfoReturnable.setReturnValue(DisplayNames.player(playerListEntry.getProfile().id(), playerListEntry.getProfile().name(), (Text)callbackInfoReturnable.getReturnValue()));
     }
 
     @Inject(method={"collectPlayerEntries"}, at={@At(value="RETURN")}, cancellable=true)

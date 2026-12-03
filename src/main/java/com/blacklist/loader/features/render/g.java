@@ -201,7 +201,7 @@ implements TargetEffect {
 
     public void prepare(TargetEffect.Settings settings, LivingEntity livingEntity, float f2, boolean bl) {
         double d2;
-        Object object2;
+        Object object22d;
         this.i = settings;
         this.f = false;
         this.u = Double.NaN;

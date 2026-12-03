@@ -292,7 +292,7 @@ public final class CelestialField {
 
     private void K(Ground ground) {
         double d;
-        double d2;
+        double d2 = 0.0d;
         boolean bl;
         this.b();
         double d3 = this.L.nextDouble();

@@ -119,7 +119,7 @@ public final class PostEffects {
     }
 
     public static BlurChain blurChain(Quality quality, int n, int n2, int n3) {
-        int n4;
+        int n4 = 0;
         if (quality == Quality.Off || n <= 0 || n2 < 1 || n3 < 1) {
             return null;
         }
@@ -289,19 +289,19 @@ public final class PostEffects {
                 }
             }
         }
-        memoryStack = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blacklist post " + String.valueOf(renderPipeline.getLocation()), framebuffer2.getColorAttachmentView(), OptionalInt.empty());
+        RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blacklist post " + String.valueOf(renderPipeline.getLocation()), framebuffer2.getColorAttachmentView(), OptionalInt.empty());
         try {
-            Gpu.setPipeline((RenderPass)memoryStack, renderPipeline);
+            Gpu.setPipeline((RenderPass)renderPass, renderPipeline);
             if (gpuBuffer != null) {
-                memoryStack.setUniform("PostParameters", gpuBuffer.slice());
+                renderPass.setUniform("PostParameters", gpuBuffer.slice());
             }
-            Gpu.bindTexture((RenderPass)memoryStack, "Source", framebuffer.getColorAttachmentView(), RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
-            memoryStack.draw(0, 3);
+            Gpu.bindTexture((RenderPass)renderPass, "Source", framebuffer.getColorAttachmentView(), RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
+            renderPass.draw(0, 3);
             RenderProfiler.add("Post fullscreen draws", 1L);
         }
         finally {
-            if (memoryStack != null) {
-                memoryStack.close();
+            if (renderPass != null) {
+                renderPass.close();
             }
         }
     }
@@ -472,18 +472,18 @@ public final class PostEffects {
                 byteBuffer.putFloat(fArray2[0]).putFloat(fArray2[1]).putFloat(fArray2[2]).putFloat(fArray2[3]).putFloat(fArray[5] * f).putFloat(fArray[6] * f).putFloat(fArray[4] * f).putFloat(fArray[7] * f).putFloat(fArray[8]).putFloat(0.0f).putFloat(0.0f).putFloat(0.0f).flip();
                 gpuBuffer = R.write(byteBuffer);
             }
-            memoryStack = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blacklist panel blur", framebuffer.getColorAttachmentView(), OptionalInt.empty());
+            RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Blacklist panel blur", framebuffer.getColorAttachmentView(), OptionalInt.empty());
             try {
-                Gpu.setPipeline((RenderPass)memoryStack, ShaderManager.BLUR_PANEL);
-                memoryStack.setUniform("PanelParameters", gpuBuffer.slice());
-                Gpu.bindTexture((RenderPass)memoryStack, "Source", x.getColorAttachmentView(), RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
-                memoryStack.enableScissor(n, n2, n3 - n, n4 - n2);
-                memoryStack.draw(0, 3);
+                Gpu.setPipeline((RenderPass)renderPass, ShaderManager.BLUR_PANEL);
+                renderPass.setUniform("PanelParameters", gpuBuffer.slice());
+                Gpu.bindTexture((RenderPass)renderPass, "Source", x.getColorAttachmentView(), RenderSystem.getSamplerCache().get(FilterMode.LINEAR));
+                renderPass.enableScissor(n, n2, n3 - n, n4 - n2);
+                renderPass.draw(0, 3);
                 RenderProfiler.add("Post fullscreen draws", 1L);
             }
             finally {
-                if (memoryStack != null) {
-                    memoryStack.close();
+                if (renderPass != null) {
+                    renderPass.close();
                 }
             }
         }

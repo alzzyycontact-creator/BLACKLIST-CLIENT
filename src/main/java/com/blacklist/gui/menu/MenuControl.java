@@ -47,8 +47,8 @@ extends Component {
      */
     @Override
     public void render(DrawContext drawContext, int n, int n2) {
-        double d;
-        double d2;
+        double d = 0.0d;
+        double d2 = 0.0d;
         if (!this.visible) {
             return;
         }

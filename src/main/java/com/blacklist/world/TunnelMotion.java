@@ -302,7 +302,7 @@ public final class TunnelMotion {
     }
 
     public static Vec2f vector(PlayerInput playerInput) {
-        float f;
+        float f = 0.0f;
         float f2 = playerInput.forward() == playerInput.backward() ? 0.0f : (f = playerInput.forward() ? 1.0f : -1.0f);
         float f3 = playerInput.left() == playerInput.right() ? 0.0f : (playerInput.left() ? 1.0f : -1.0f);
         return new Vec2f(f3, f).normalize();

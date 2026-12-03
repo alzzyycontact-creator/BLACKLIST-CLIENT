@@ -27,7 +27,7 @@ public abstract class SodiumShaderSourceMixin {
         String string = (String)callbackInfoReturnable.getReturnValue();
         String string2 = SodiumTerrain.source(identifier, string);
         if (string2 != string) {
-            callbackInfoReturnable.setReturnValue((Object)string2);
+            callbackInfoReturnable.setReturnValue(string2);
         }
     }
 }

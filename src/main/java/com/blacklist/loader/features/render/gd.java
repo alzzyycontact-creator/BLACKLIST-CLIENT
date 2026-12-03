@@ -191,7 +191,7 @@ implements LightSurvey {
                 int n3 = host.renderLimit();
                 int n4 = (int)host.alpha();
                 for (n n5 : this.B) {
-                    ChunkPos chunkPos = new ChunkPos(n5.F());
+                    ChunkPos chunkPos2d = new ChunkPos(n5.F());
                     if (this.K.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) == null) continue;
                     for (bz.x x2 : n5.v()) {
                         if (n2++ < n3) {

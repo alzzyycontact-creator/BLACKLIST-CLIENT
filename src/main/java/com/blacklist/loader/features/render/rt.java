@@ -45,7 +45,7 @@ implements CrosshairPainter {
     }
 
     public void draw(DrawContext drawContext, int n2, int n3, boolean bl, String string, int n4, int n5, CrosshairDrawing crosshairDrawing, int n6, boolean bl2, double d2, boolean bl3) {
-        r5.y y2;
+        r5.y y2 = null;
         r5.y y3 = bl ? (bl3 ? this.h : this.z) : (y2 = null);
         if (y2 != null) {
             gm.d(drawContext, n2, n3, y2, n4, n6, d2);

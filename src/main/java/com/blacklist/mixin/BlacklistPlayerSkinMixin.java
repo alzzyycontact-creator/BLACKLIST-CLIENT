@@ -33,7 +33,7 @@ public class BlacklistPlayerSkinMixin {
         if (skinChanger != null) {
             skinTextures = skinChanger.apply(uUID, skinTextures);
         }
-        callbackInfoReturnable.setReturnValue((Object)((capes = Capes.getInstance()) == null ? skinTextures : capes.apply(uUID, skinTextures)));
+        callbackInfoReturnable.setReturnValue(((capes = Capes.getInstance()) == null ? skinTextures : capes.apply(uUID, skinTextures)));
     }
 }
 

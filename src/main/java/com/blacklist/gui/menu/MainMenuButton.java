@@ -55,7 +55,7 @@ extends ButtonWidget {
     public static final float PULL_REACH = 56.0f;
     public static final float PULL_MS = 90.0f;
 
-    public MainMenuButton(Text text2, Kind kind, Runnable runnable, MainMenuLayout.Box box) {
+    public MainMenuButton(net.minecraft.text.Text text2, Kind kind, Runnable runnable, MainMenuLayout.Box box) {
         super(box.x(), box.y(), box.width(), box.height(), text2, buttonWidget -> runnable.run(), DEFAULT_NARRATION_SUPPLIER);
         this.X = kind;
     }

@@ -86,7 +86,7 @@ implements ClientInterfaceScreen {
 
     public boolean keyPressed(KeyInput keyInput) {
         if (KeyCodes.key(keyInput) == 258) {
-            int n;
+            int n = 0;
             int n2;
             int n3 = n2 = (keyInput.modifiers() & 1) != 0 ? -1 : 1;
             int n4 = this.focused == null ? (n2 > 0 ? -1 : 0) : (n = this.controls.indexOf(this.focused));

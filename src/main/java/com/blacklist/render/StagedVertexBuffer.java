@@ -71,7 +71,7 @@ implements AutoCloseable {
             this.U = FrameBuffers.frame();
         }
         for (int i = 0; i < this.p; ++i) {
-            int n;
+            int n = 0;
             Draw draw = this.r.get(i);
             BuiltBuffer builtBuffer = draw.builder.endNullable();
             draw.builder = null;

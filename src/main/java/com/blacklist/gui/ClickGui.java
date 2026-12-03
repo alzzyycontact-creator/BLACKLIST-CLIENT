@@ -568,12 +568,12 @@ implements WorkspaceHost {
         String string = "";
         for (Module object : this.R.modules(MenuServices.getInterfaceModules(), this.F, menuPreferences)) {
             String string2 = this.R.sectioned(this.F) ? ModuleCategory.section(object) : "";
-            boolean bl3 = !string2.equals(string);
+            boolean bl32d = !string2.equals(string);
             string = string2;
             Button button = new Button(object.getDisplayName(), () -> {
                 boolean bl2d;
                 boolean bl22d = this.i == null;
-                boolean bl32d = bl2d = this.i != object;
+                bl2d = this.i != object;
                 if (bl2d) {
                     GuiSounds.play(GuiSounds.Cue.SETTINGS_OPEN);
                 }
@@ -617,18 +617,18 @@ implements WorkspaceHost {
             this.controls.add(button);
         }
         this.m();
-        if (n >= 0 && bl2d && !this.G.isEmpty()) {
+        if (n >= 0 && bl && !this.G.isEmpty()) {
             Object object = this.G.get(Math.min(n, this.G.size() - 1));
             for (Button button : this.G) {
                 if (this.E.get(button) != module) continue;
                 object = button;
                 break;
             }
-            this.focused = bl22d ? (Component)this.y.get(object) : object;
+            this.focused = bl2 ? (Component)this.y.get(object) : object;
             this.focused.keyboardFocus = true;
             this.focused.focused = true;
             this.focusChanged(this.focused);
-        } else if (n >= 0 && bl2d) {
+        } else if (n >= 0 && bl) {
             this.focused = this.Y;
             this.focused.keyboardFocus = true;
             this.focused.focused = true;
@@ -1212,7 +1212,7 @@ implements WorkspaceHost {
 
     @Override
     public boolean mouseClicked(Click click2, boolean bl) {
-        boolean bl2;
+        boolean bl2 = false;
         Component component;
         if (this.u) {
             return true;
@@ -1310,7 +1310,7 @@ implements WorkspaceHost {
             this.m();
         }
         if (this.G.contains(component) || this.y.containsValue(component)) {
-            int n;
+            int n = 0;
             for (Map.Entry<Button, FavoriteControl> entry : this.y.entrySet()) {
                 if (entry.getValue() != component) continue;
                 component = entry.getKey();
@@ -1354,7 +1354,7 @@ implements WorkspaceHost {
             return true;
         }
         if (!(KeyCodes.key(keyInput) != 258 || workspaceView != null && workspaceView.modal())) {
-            int n;
+            int n = 0;
             int n2;
             ArrayList<Component> arrayList = new ArrayList<Component>();
             this.controls.stream().filter(component -> component.visible && component.enabled).forEach(arrayList::add);

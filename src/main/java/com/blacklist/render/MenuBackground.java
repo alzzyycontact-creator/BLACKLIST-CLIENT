@@ -232,7 +232,7 @@ public final class MenuBackground {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public static void drawTheme(DrawContext drawContext, MenuAtmosphere menuAtmosphere, int n, int n2, int n3, int n4, double d, boolean bl) {
-        Identifier identifier;
+        Identifier identifier = null;
         boolean bl2;
         if (n3 <= 0 || n4 <= 0 || d <= 0.0) {
             return;

@@ -42,8 +42,8 @@ public final class t {
     public LivingEntity f(h h2, ToDoubleFunction<LivingEntity> toDoubleFunction) {
         int n2;
         LivingEntity livingEntity;
-        Object object;
-        Object object2;
+        LivingEntity object = null;
+        Entity object2 = null;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         this.S = "";
         if (minecraftClient.player == null || minecraftClient.world == null) {
@@ -52,7 +52,7 @@ public final class t {
         }
         double d2 = minecraftClient.player.getVelocity().length() * 2.0;
         double d3 = h2.j() + Math.min(3.0, d2);
-        Object object3 = null;
+        LivingEntity object3 = null;
         if (h2.C() && this.w != null) {
             object2 = minecraftClient.world.getEntityById(this.w);
             if (object2 instanceof LivingEntity && ((LivingEntity)(object = (LivingEntity)object2)).isAlive() && this.d((LivingEntity)object, h2) && t.J((LivingEntity)object) <= d3 && t.W((LivingEntity)object, h2.r()) && (h2.d() || minecraftClient.player.canSee((Entity)object))) {
@@ -73,26 +73,26 @@ public final class t {
                 this.N = 0;
             }
         }
-        object = new ArrayList();
+        ArrayList<LivingEntity> object4 = new ArrayList<LivingEntity>();
         for (Entity entity : minecraftClient.world.getEntities()) {
             if (!(entity instanceof LivingEntity) || !this.d(livingEntity = (LivingEntity)entity, h2) || !(t.J(livingEntity) <= d3) || !t.W(livingEntity, h2.r()) || !h2.d() && !minecraftClient.player.canSee(livingEntity)) continue;
-            object.add(livingEntity);
+            object4.add(livingEntity);
         }
-        if (object.isEmpty()) {
+        if (object4.isEmpty()) {
             this.reset();
             return null;
         }
-        object.sort(t.n(h2.Q()));
+        object4.sort(t.n(h2.Q()));
         if (!h2.C()) {
-            this.T = (LivingEntity)object.getFirst();
+            this.T = (LivingEntity)object4.getFirst();
             return this.T;
         }
-        double[] dists = new double[object.size()];
+        double[] dists = new double[object4.size()];
         for (n2 = 0; n2 < dists.length; ++n2) {
-            dists[n2] = t.T((LivingEntity)object.get(n2), toDoubleFunction);
+            dists[n2] = t.T((LivingEntity)object4.get(n2), toDoubleFunction);
         }
-        n2 = t.D(object3 == null ? -1 : object.indexOf(object3), dists, this.N);
-        livingEntity = (LivingEntity)object.get(n2);
+        n2 = t.D(object3 == null ? -1 : object4.indexOf(object3), dists, this.N);
+        livingEntity = (LivingEntity)object4.get(n2);
         if (object3 != null && livingEntity != object3) {
             this.S = "focus out of reach, another target in reach";
         } else if (object3 == null && this.S.isEmpty()) {

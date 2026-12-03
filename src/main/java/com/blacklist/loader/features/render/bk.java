@@ -255,7 +255,7 @@ implements PassageScan {
     }
 
     private void f() {
-        Object object = new ArrayList<Long>(this.c.keySet()).iterator();
+        Iterator object = new ArrayList<Long>(this.c.keySet()).iterator();
         while (object.hasNext()) {
             long l9 = object.next();
             ChunkPos chunkPos = new ChunkPos(l9);

@@ -71,7 +71,7 @@ public class ClientPlayerInteractionManagerMixin {
     @Inject(method={"interactEntityAtLocation"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistRig$denyEntityUseDuringSwap(PlayerEntity playerEntity, Entity entity, EntityHitResult entityHitResult, Hand hand, CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         if (RigHooks.deniesEntityUse(hand)) {
-            callbackInfoReturnable.setReturnValue((Object)ActionResult.FAIL);
+            callbackInfoReturnable.setReturnValue(ActionResult.FAIL);
         }
     }
 
@@ -79,7 +79,7 @@ public class ClientPlayerInteractionManagerMixin {
     private void blacklistRig$denyItemFrameRightClickDuringSwap(PlayerEntity playerEntity, Entity entity, Hand hand, CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         ActionResult actionResult = RigHooks.interact(playerEntity, entity, hand);
         if (actionResult != null) {
-            callbackInfoReturnable.setReturnValue((Object)actionResult);
+            callbackInfoReturnable.setReturnValue(actionResult);
         }
     }
 
@@ -99,7 +99,7 @@ public class ClientPlayerInteractionManagerMixin {
     private void blacklistRig$arrowLeverTrigger(ClientPlayerEntity clientPlayerEntity, Hand hand, BlockHitResult blockHitResult, CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         ActionResult actionResult = RigHooks.useItemOn(clientPlayerEntity, hand, blockHitResult);
         if (actionResult != null) {
-            callbackInfoReturnable.setReturnValue((Object)actionResult);
+            callbackInfoReturnable.setReturnValue(actionResult);
         }
     }
 
@@ -107,7 +107,7 @@ public class ClientPlayerInteractionManagerMixin {
     private void blacklistRig$silentFishingCast(PlayerEntity playerEntity, Hand hand, CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         ActionResult actionResult = RigHooks.useItem(playerEntity, hand);
         if (actionResult != null) {
-            callbackInfoReturnable.setReturnValue((Object)actionResult);
+            callbackInfoReturnable.setReturnValue(actionResult);
         }
     }
 }

@@ -139,7 +139,7 @@ public final class wz {
     }
 
     public static int x(n n2, int n3) {
-        double d2;
+        double d2 = 0.0d;
         boolean bl;
         float f2 = n3 < r.size() ? wz.r.get((int)n3).A / 1.52f : 0.4f;
         int n4 = ColorUtil.mix((int)n2.t, (int)n2.s, (double)Math.clamp(f2, 0.0f, 1.0f));

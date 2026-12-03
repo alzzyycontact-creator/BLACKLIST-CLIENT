@@ -116,7 +116,7 @@ implements PaySimulation {
     }
 
     public MutableText sidebarMoney(Object object, MutableText mutableText, Text text, String string, String string2) {
-        MutableText mutableText2;
+        MutableText mutableText2 = null;
         this.f(object);
         MutableText mutableText3 = text == null ? v.g(mutableText, this.w.E(), string, string2) : (mutableText2 = v.g(text, string, string2) ? v.E(mutableText, this.w.E()) : mutableText);
         if (mutableText2 != mutableText && !this.o) {

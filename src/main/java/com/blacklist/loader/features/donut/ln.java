@@ -33,7 +33,7 @@ public final class ln {
             matcher.reset();
             while (matcher.find()) {
                 Object object;
-                int n2;
+                int n2 = 0;
                 bl = true;
                 switch (matcher.group(2)) {
                     case "k": {

@@ -31,7 +31,7 @@ public final class UiState {
     public static final Map<String, Position> positions;
 
     public static String restorePage(String string) {
-        String string2;
+        String string2 = null;
         switch (string) {
             case "Modules": 
             case "Configs": 

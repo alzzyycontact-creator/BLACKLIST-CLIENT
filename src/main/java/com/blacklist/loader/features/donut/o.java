@@ -293,7 +293,7 @@ public final class o {
         }
         boolean bl2 = bl = slotActionType == SlotActionType.SWAP && f.containsKey(n3);
         if (itemStack == null && u.isEmpty() && !bl) {
-            ItemStack itemStack2;
+            ItemStack itemStack2 = null;
             ItemStack itemStack3 = slotActionType == SlotActionType.PICKUP_ALL ? screenHandler.getCursorStack() : (itemStack2 = slot == null ? ItemStack.EMPTY : slot.getStack());
             if (slotActionType == SlotActionType.PICKUP_ALL || slotActionType == SlotActionType.QUICK_MOVE) {
                 for (ItemStack itemStack4 : f.values()) {

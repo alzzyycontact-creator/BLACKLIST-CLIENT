@@ -48,7 +48,7 @@ public abstract class SmoothGuiTextMixin {
         GpuTextureView gpuTextureView = this.renderable.textureView();
         GpuTexture gpuTexture = gpuTextureView.texture();
         if (gpuTexture.getFormat() == TextureFormat.RED8 && UiFontSampling.smoothTexture(gpuTexture)) {
-            callbackInfoReturnable.setReturnValue((Object)TextureSetup.withLightmap((GpuTextureView)gpuTextureView, (GpuSampler)RenderSystem.getSamplerCache().get(FilterMode.LINEAR)));
+            callbackInfoReturnable.setReturnValue(TextureSetup.withLightmap((GpuTextureView)gpuTextureView, (GpuSampler)RenderSystem.getSamplerCache().get(FilterMode.LINEAR)));
         }
     }
 }

@@ -46,7 +46,7 @@ public final class YartSmoke {
 
     public static void prepare(float f) {
         Vector3f vector3f;
-        Trail trail22;
+        Vec3d trail222d;
         C = null;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         ClientWorld clientWorld = minecraftClient.world;
@@ -58,9 +58,9 @@ public final class YartSmoke {
         YartHit.SmokeSource smokeSource = YartHit.smokeSource(f);
         if (smokeSource != null) {
             Trail trail3 = null;
-            for (Trail trail222d : YartSmoke.d) {
-                if (trail222d.track != smokeSource.track()) continue;
-                trail3 = trail222d;
+            for (Trail existingTrail : YartSmoke.d) {
+                if (existingTrail.track != smokeSource.track()) continue;
+                trail3 = existingTrail;
             }
             if (trail3 == null) {
                 trail3 = new Trail(smokeSource.track(), clientWorld);
@@ -78,7 +78,7 @@ public final class YartSmoke {
             return;
         }
         boolean bl = minecraftClient.options.getPerspective().isFirstPerson();
-        ArrayList arrayList = new ArrayList();
+        ArrayList<Drawn> arrayList = new ArrayList<>();
         trail222d = null;
         for (Trail trail4 : YartSmoke.d) {
             boolean bl2 = smokeSource != null && trail4.track == smokeSource.track();

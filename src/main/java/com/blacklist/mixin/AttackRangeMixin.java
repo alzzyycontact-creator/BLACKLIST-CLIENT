@@ -51,7 +51,7 @@ public class AttackRangeMixin {
     @Inject(method={"interactBlock", "interactItem", "interactEntity", "interactEntityAtLocation"}, at={@At(value="HEAD")}, cancellable=true)
     private void blockDetachedUse(CallbackInfoReturnable<ActionResult> callbackInfoReturnable) {
         if (Aura.blocksUse() || !InteractionController.beforeUse()) {
-            callbackInfoReturnable.setReturnValue((Object)ActionResult.PASS);
+            callbackInfoReturnable.setReturnValue(ActionResult.PASS);
         }
     }
 
@@ -65,7 +65,7 @@ public class AttackRangeMixin {
     @Inject(method={"attackBlock", "updateBlockBreakingProgress"}, at={@At(value="HEAD")}, cancellable=true)
     private void blockDetachedMining(BlockPos blockPos, Direction direction, CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         if (CameraState.free()) {
-            callbackInfoReturnable.setReturnValue((Object)false);
+            callbackInfoReturnable.setReturnValue(false);
         } else if (AutoTool.beforeMine(blockPos)) {
             this.syncSelectedSlot();
         }
