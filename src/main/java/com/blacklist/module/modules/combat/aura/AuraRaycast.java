@@ -75,8 +75,9 @@ public final class AuraRaycast {
         Vec3d vec3d3 = RotationMath.direction(f, f2);
         Vec3d vec3d4 = vec3d2.add(vec3d3.multiply(d + 1.0));
         double d2 = d;
-        if (!bl && (vec3d = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d2, vec3d4, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, (Entity)clientPlayerEntity))).getType() != HitResult.Type.MISS) {
-            d2 = vec3d2.distanceTo(vec3d.getPos());
+        if (!bl) {
+            var hit = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d2, vec3d4, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, clientPlayerEntity));
+            if (hit.getType() != HitResult.Type.MISS) d2 = vec3d2.distanceTo(hit.getPos());
         }
         return box.raycast(vec3d2, vec3d = vec3d2.add(vec3d3.multiply(d2))).isPresent() || box.contains(vec3d2);
     }
@@ -90,8 +91,9 @@ public final class AuraRaycast {
         Vec3d vec3d2 = RotationMath.direction(f, f2);
         Vec3d vec3d3 = vec3d.add(vec3d2.multiply(d));
         double d2 = d * d;
-        if (!bl && (box = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, (Entity)clientPlayerEntity))).getType() != HitResult.Type.MISS) {
-            d2 = vec3d.squaredDistanceTo(box.getPos());
+        if (!bl) {
+            var hit = clientPlayerEntity.getEntityWorld().raycast(new RaycastContext(vec3d, vec3d3, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, clientPlayerEntity));
+            if (hit.getType() != HitResult.Type.MISS) d2 = vec3d.squaredDistanceTo(hit.getPos());
         }
         box = clientPlayerEntity.getBoundingBox().stretch(vec3d2.multiply(d)).expand(1.0);
         return ProjectileUtil.raycast((Entity)clientPlayerEntity, (Vec3d)vec3d, (Vec3d)vec3d3, (Box)box, entity2 -> entity2 != clientPlayerEntity && entity2.canHit() && entity2.isAlive() && !entity2.isSpectator(), (double)d2);

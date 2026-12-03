@@ -140,7 +140,7 @@ implements TunnelDig {
     private final MinecraftClient V = MinecraftClient.getInstance();
     private final ChunkScanCursor.Source<WorldChunk> D = new ChunkScanCursor.Source<WorldChunk>(){
 
-        public WorldChunk e(int n2, int n3) {
+        public WorldChunk loaded(int n2, int n3) {
             return d.this.G.getChunkManager().getWorldChunk(n2, n3);
         }
 
@@ -149,7 +149,7 @@ implements TunnelDig {
             return b3 == null || (long)d.this.V.player.age - b3.N >= 80L;
         }
 
-        public int u(WorldChunk worldChunk) {
+        public int sections(WorldChunk worldChunk) {
             return worldChunk.getSectionArray().length;
         }
 
@@ -157,7 +157,7 @@ implements TunnelDig {
          * Enabled force condition propagation
          * Lifted jumps to return sites
          */
-        public boolean M(WorldChunk worldChunk, int n2) {
+        public boolean candidate(WorldChunk worldChunk, int n2) {
             ChunkSection chunkSection = worldChunk.getSectionArray()[n2];
             if (chunkSection.isEmpty()) return false;
             if (!chunkSection.hasAny(d.this::O)) return false;
@@ -168,7 +168,7 @@ implements TunnelDig {
             d.this.F.clear();
         }
 
-        public void B(WorldChunk worldChunk, int n2) {
+        public void scan(WorldChunk worldChunk, int n2) {
             ChunkSection chunkSection = worldChunk.getSectionArray()[n2];
             for (int i2 = 0; i2 < 16; ++i2) {
                 for (int i3 = 0; i3 < 16; ++i3) {
@@ -641,9 +641,9 @@ implements TunnelDig {
                 arrayList.add(blockPos);
             }
         }
-        HashMap hashMap = new HashMap();
-        for (Object object : arrayList) {
-            hashMap.computeIfAbsent(d.B(((Vec3i)object).getX(), ((Vec3i)object).getY(), ((Vec3i)object).getZ()), string -> new ArrayList()).add(object);
+        Map<String, List<BlockPos>> hashMap = new HashMap<>();
+        for (BlockPos object : arrayList) {
+            hashMap.computeIfAbsent(d.B(object.getX(), object.getY(), object.getZ()), string -> new ArrayList<>()).add(object);
         }
         for (Object object : arrayList) {
             ArrayList<BlockPos> arrayList2 = new ArrayList<BlockPos>();

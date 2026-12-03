@@ -174,7 +174,7 @@ public final class mb {
         int n3;
         Object object;
         int n4;
-        Object[] objectArray = new ItemStack[5];
+        ItemStack[] objectArray = new ItemStack[5];
         Arrays.fill(objectArray, ItemStack.EMPTY);
         int[] nArray = new int[9];
         int n5 = 0;
@@ -218,7 +218,7 @@ public final class mb {
             }
             if (n3 != 0) {
                 int n6;
-                Object[] objectArray2 = new ItemStack[5];
+                ItemStack[] objectArray2 = new ItemStack[5];
                 Arrays.fill(objectArray2, ItemStack.EMPTY);
                 for (n6 = 1; n6 <= 3; ++n6) {
                     objectArray2[counts[n6]] = objectArray[n6];
@@ -558,10 +558,10 @@ public final class mb {
         object = minecraftClient.world.getBlockState(blockPos);
         Vec3d vec3d = Vec3d.ofCenter(blockPos);
         if (((AbstractBlock.AbstractBlockState)object).isOf(Blocks.DROPPER) || ((AbstractBlock.AbstractBlockState)object).isOf(Blocks.DISPENSER)) {
-            Direction direction = ((State)object).get(DispenserBlock.FACING);
+            Direction direction = ((net.minecraft.block.BlockState)object).get(DispenserBlock.FACING);
             vec3d = vec3d.add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
         }
-        Iterator<ls.k> iterator = minecraftClient.world.getEntities().iterator();
+        Iterator<Entity> iterator = minecraftClient.world.getEntities().iterator();
         while (iterator.hasNext()) {
             Entity entity;
             Entity object2 = iterator.next();
@@ -578,10 +578,10 @@ public final class mb {
         }
         if (!this.O) {
             for (Entity entity : minecraftClient.world.getEntities()) {
-                if (!(entity instanceof ArmorStandEntity) || !(((Entity)((Object)(iterator = (ArmorStandEntity)entity))).squaredDistanceTo(vec3d) < 9.0)) continue;
+                if (!(entity instanceof ArmorStandEntity stand) || !(stand.squaredDistanceTo(vec3d) < 9.0)) continue;
                 for (n2 = 1; n2 <= 4; ++n2) {
-                    string = "stand:" + String.valueOf(((Entity)((Object)iterator)).getUuid()) + ":" + n2;
-                    int n5 = this.n(((LivingEntity)((Object)iterator)).getEquippedStack(mb.J(n2)));
+                    string = "stand:" + String.valueOf(stand.getUuid()) + ":" + n2;
+                    int n5 = this.n(stand.getEquippedStack(mb.J(n2)));
                     if (n5 < 1) {
                         this.H.remove(string);
                     }
@@ -633,7 +633,7 @@ public final class mb {
             return null;
         }
         this.z(minecraftClient);
-        Object[] objectArray = new ItemStack[5];
+        ItemStack[] objectArray = new ItemStack[5];
         Arrays.fill(objectArray, ItemStack.EMPTY);
         for (int i2 = 1; i2 <= 4; ++i2) {
             ItemStack itemStack = minecraftClient.player.getEquippedStack(mb.J(i2));
@@ -649,7 +649,7 @@ public final class mb {
             return null;
         }
         this.z(MinecraftClient.getInstance());
-        Object[] objectArray = new ItemStack[5];
+        ItemStack[] objectArray = new ItemStack[5];
         Arrays.fill(objectArray, ItemStack.EMPTY);
         for (int i2 = 1; i2 <= 4; ++i2) {
             ItemStack itemStack = armorStandEntity.getEquippedStack(mb.J(i2));

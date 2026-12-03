@@ -463,14 +463,15 @@ public final class PlacementControl {
             return null;
         }
         if (plan.place && (object = plan.source) instanceof AimSource && (aimSource = (AimSource)object).waitsForSentLook()) {
-            object = (CombatLocalPlayerAccessor)minecraftClient.player;
-            BlockHitResult blockHitResult2 = PlacementControl.P(plan.source, plan.hit.getBlockPos(), Vec3d.fromPolar((float)object.blacklistXRotLast(), (float)object.blacklistYRotLast()), plan.range, true);
+            CombatLocalPlayerAccessor sentLook = (CombatLocalPlayerAccessor)minecraftClient.player;
+            BlockHitResult blockHitResult2 = PlacementControl.P(plan.source, plan.hit.getBlockPos(), Vec3d.fromPolar(sentLook.blacklistXRotLast(), sentLook.blacklistYRotLast()), plan.range, true);
             if (blockHitResult2 == null || blockHitResult2.getSide() != plan.hit.getSide()) {
                 PlacementControl.p(plan.source, "The look the server has does not reach the support face " + plan.hit.getSide().asString() + " of " + plan.hit.getBlockPos().toShortString() + " yet; waiting a tick");
                 return null;
             }
         }
-        if (plan.place && !minecraftClient.player.isSneaking() && ((aimSource = minecraftClient.world.getBlockState(blockHitResult.getBlockPos())).hasBlockEntity() || aimSource.getBlock() instanceof RespawnAnchorBlock || aimSource.getBlock() instanceof CraftingTableBlock)) {
+        BlockState support = minecraftClient.world.getBlockState(blockHitResult.getBlockPos());
+        if (plan.place && !minecraftClient.player.isSneaking() && (support.hasBlockEntity() || support.getBlock() instanceof RespawnAnchorBlock || support.getBlock() instanceof CraftingTableBlock)) {
             return null;
         }
         if (!(!plan.place || PlacementControl.placeableInto(plan.target, plan.item) && PlacementControl.u(blockHitResult, plan.target, plan.item, bl))) {

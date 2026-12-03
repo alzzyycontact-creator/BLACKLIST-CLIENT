@@ -350,8 +350,8 @@ final class lj {
             this.V((Generic3x3ContainerScreenHandler)screenHandler, this.n);
         }
         Map<Integer, Integer> object = new HashMap<>();
-        for (Map object2 : this.i) {
-            object2.forEach((arg_0, arg_1) -> lj.z((Map)object, arg_0, arg_1));
+        for (Map<Integer, Integer> object2 : this.i) {
+            object2.forEach((arg_0, arg_1) -> lj.z(object, arg_0, arg_1));
         }
         for (int i2 = 0; i2 < 36; ++i2) {
             ItemStack itemStack2 = minecraftClient.player.getInventory().getStack(i2);
@@ -527,11 +527,11 @@ final class lj {
             if (this.A) {
                 this.B[0] = this.G;
             } else {
-                Map.Entry<Integer, Integer> entry;
+                k.c entry;
                 ThreadLocalRandom threadLocalRandom = ThreadLocalRandom.current();
                 entry = com.blacklist.loader.features.donut.k.I(this.O[0] > 0 ? this.O[0] : threadLocalRandom.nextInt(1, 10), this.O[1] > 0 ? this.O[1] : threadLocalRandom.nextInt(1, 10), this.b, threadLocalRandom.nextInt());
-                this.B[0] = ((k.c)((Object)entry)).L();
-                this.B[1] = ((k.c)((Object)entry)).Y();
+                this.B[0] = entry.L();
+                this.B[1] = entry.Y();
             }
         }
         for (int i2 = 0; i2 < 2; ++i2) {
@@ -584,10 +584,10 @@ final class lj {
         object2 = minecraftClient.world.getBlockState(blockPos);
         object = Vec3d.ofCenter(blockPos);
         if (((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.DROPPER) || ((AbstractBlock.AbstractBlockState)object2).isOf(Blocks.DISPENSER)) {
-            Direction direction = ((State)object2).get(DispenserBlock.FACING);
+            Direction direction = ((BlockState)object2).get(DispenserBlock.FACING);
             object = ((Vec3d)object).add((double)direction.getOffsetX() * 0.7, (double)direction.getOffsetY() * 0.7, (double)direction.getOffsetZ() * 0.7);
         }
-        Iterator object3 = minecraftClient.world.getEntities().iterator();
+        Iterator<Entity> object3 = minecraftClient.world.getEntities().iterator();
         while (object3.hasNext()) {
             Entity entity;
             Entity object4 = object3.next();
@@ -604,10 +604,10 @@ final class lj {
         }
         if (this.z) {
             for (Entity entity : minecraftClient.world.getEntities()) {
-                if (!(entity instanceof ArmorStandEntity) || !(((Entity)(object3 = (ArmorStandEntity)entity)).squaredDistanceTo((Vec3d)object) < 9.0)) continue;
+                if (!(entity instanceof ArmorStandEntity stand) || !(stand.squaredDistanceTo((Vec3d)object) < 9.0)) continue;
                 for (n2 = 1; n2 <= 4; ++n2) {
-                    string = "stand:" + String.valueOf(((Entity)object3).getUuid()) + ":" + n2;
-                    int n5 = this.P(((LivingEntity)object3).getEquippedStack(lj.a(n2)));
+                    string = "stand:" + String.valueOf(stand.getUuid()) + ":" + n2;
+                    int n5 = this.P(stand.getEquippedStack(lj.a(n2)));
                     if (n5 < 1) {
                         this.D.remove(string);
                     }
@@ -669,7 +669,7 @@ final class lj {
             return null;
         }
         this.h(MinecraftClient.getInstance());
-        Object[] objectArray = new ItemStack[5];
+        ItemStack[] objectArray = new ItemStack[5];
         Arrays.fill(objectArray, ItemStack.EMPTY);
         for (int i2 = 1; i2 <= 4; ++i2) {
             ItemStack itemStack = armorStandEntity.getEquippedStack(lj.a(i2));

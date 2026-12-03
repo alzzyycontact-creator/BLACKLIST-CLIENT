@@ -425,9 +425,9 @@ public final class HudEditor {
         if (this.G && this.H != null && this.V != null) {
             long l = System.nanoTime();
             record = this.V.move(this.M, this.x, this.H.layoutBounds(n3, n4), n3, n4, UiState.hudEditor.snapping(), UiState.hudEditor.grid(), this.C, this.R, this.d);
-            stringArray = this.L.advance(((HudPlacement.Placement)record).x(), ((HudPlacement.Placement)record).y(), MinecraftClient.getInstance().isShiftPressed(), (double)(l - this.U) / 1.0E9);
+            HudPlacement.Placement movement = this.L.advance(((HudPlacement.Placement)record).x(), ((HudPlacement.Placement)record).y(), MinecraftClient.getInstance().isShiftPressed(), (double)(l - this.U) / 1.0E9);
             this.U = l;
-            this.H.move(stringArray.x(), stringArray.y(), n3, n4);
+            this.H.move(movement.x(), movement.y(), n3, n4);
             this.R = ((HudPlacement.Placement)record).guideX();
             this.d = ((HudPlacement.Placement)record).guideY();
             this.C(n3, n4, this.C);
@@ -443,10 +443,10 @@ public final class HudEditor {
             HudEditor.J(drawContext, ((HudOverlay.Rendered)record).bounds(), 1620481696);
         }
         if (optional.isPresent()) {
-            stringArray = optional.get();
-            HudEditor.J(drawContext, (HudPlacement.Bounds)stringArray, ColorUtil.alpha(Theme.accent, 0.8));
+            HudPlacement.Bounds bounds = optional.get();
+            HudEditor.J(drawContext, bounds, ColorUtil.alpha(Theme.accent, 0.8));
             if (!this.P.test(this.s) && !HudOverlay.docked(this.s)) {
-                HudPlacement.Bounds object = HudPlacement.handle((HudPlacement.Bounds)stringArray, n3, n4);
+                HudPlacement.Bounds object = HudPlacement.handle(bounds, n3, n4);
                 Render2D.rounded(drawContext, object.x(), object.y(), object.width(), object.height(), 2.0f, Theme.accent);
             }
         }

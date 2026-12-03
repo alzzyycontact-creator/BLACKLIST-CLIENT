@@ -92,7 +92,7 @@ implements DesktopSpotify {
                 BlacklistLog.info("WorldLyrics", "Flatpak launcher detected; if " + this.K.describe() + " is playing, allow its org.mpris.MediaPlayer2.* name with flatpak override --talk-name", new Object[0]);
                 this.b = true;
             }
-            return object;
+            return (SpotifyPlayback)object;
         }
         catch (IOException | InterruptedException exception) {
             this.v(sessionBus);
@@ -141,7 +141,7 @@ implements DesktopSpotify {
             if (object2 == null || !((SpotifyPlayback)object2).playing()) continue;
             break;
         }
-        return object2;
+        return (SpotifyPlayback)object2;
     }
 
     static boolean spotify(String string) {
@@ -250,22 +250,20 @@ implements DesktopSpotify {
                 throw new IOException("Spotify media query timed out");
             }
             if (process.exitValue() != 0) {
-                object = null;
-                return object;
+                return null;
             }
-            object = (byte[])((CompletableFuture)object2).get(1L, TimeUnit.SECONDS);
-            if (((Object)object).length > 16384) {
+            byte[] bytes = (byte[])((CompletableFuture<?>)object2).get(1L, TimeUnit.SECONDS);
+            if (bytes.length > 16384) {
                 throw new IOException("Spotify metadata is too large");
             }
             long l = System.nanoTime();
             SpotifyPlayback spotifyPlayback = null;
-            for (String string : new String((byte[])object, StandardCharsets.UTF_8).lines().limit(32L).toList()) {
+            for (String string : new String(bytes, StandardCharsets.UTF_8).lines().limit(32L).toList()) {
                 SpotifyPlayback spotifyPlayback2;
                 if (string.isBlank() || !this.K.accepts(LinuxSpotify.z(string)) || (spotifyPlayback2 = LinuxSpotify.parse(string, l)) == null || spotifyPlayback != null && (!spotifyPlayback2.playing() || spotifyPlayback.playing())) continue;
                 spotifyPlayback = spotifyPlayback2;
             }
-            Iterator<String> iterator = spotifyPlayback;
-            return iterator;
+            return spotifyPlayback;
         }
         catch (ExecutionException | TimeoutException exception) {
             throw new IOException("Spotify media query failed", exception);

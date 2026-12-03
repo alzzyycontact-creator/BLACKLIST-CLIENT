@@ -86,13 +86,13 @@ implements AutoCloseable {
 
     public CompletableFuture<LyricsResult> lookup(SpotifyPlayback spotifyPlayback) {
         SpotifyPlayback spotifyPlayback2 = LrcLibClient.lookupMetadata(spotifyPlayback);
-        return ((CompletableFuture)this.m(URI.create(this.L.toString() + "?" + LrcLibClient.uri(spotifyPlayback2).getRawQuery())).thenCompose(httpResponse2 -> {
+        return this.m(URI.create(this.L.toString() + "?" + LrcLibClient.uri(spotifyPlayback2).getRawQuery())).thenCompose(httpResponse2 -> {
             LyricsResult lyricsResult = LrcLibClient.M(httpResponse2);
             if (httpResponse2.statusCode() != 404 && (httpResponse2.statusCode() != 200 || lyricsResult.timed() != null || lyricsResult.status().equals("Instrumental track"))) {
                 return CompletableFuture.completedFuture(lyricsResult);
             }
             URI uRI = this.L.resolve("search?track_name=" + LrcLibClient.v(spotifyPlayback2.title()) + "&artist_name=" + LrcLibClient.v(spotifyPlayback2.artist()));
-            return ((CompletableFuture)((CompletableFuture)((CompletableFuture)CompletableFuture.supplyAsync(() -> uRI, CompletableFuture.delayedExecutor(300L, TimeUnit.MILLISECONDS)).thenCompose(this::m)).thenApply(httpResponse -> httpResponse.statusCode() == 200 ? LrcLibClient.parseSearch((byte[])httpResponse.body(), spotifyPlayback2) : LrcLibClient.M(httpResponse))).exceptionally(throwable -> LyricsResult.unavailable("Lyrics lookup failed; retrying shortly", 30L))).thenApply(lyricsResult2 -> {
+            return CompletableFuture.supplyAsync(() -> uRI, CompletableFuture.delayedExecutor(300L, TimeUnit.MILLISECONDS)).thenCompose(this::m).thenApply(httpResponse -> httpResponse.statusCode() == 200 ? LrcLibClient.parseSearch(httpResponse.body(), spotifyPlayback2) : LrcLibClient.M(httpResponse)).exceptionally(throwable -> LyricsResult.unavailable("Lyrics lookup failed; retrying shortly", 30L)).thenApply(lyricsResult2 -> {
                 LyricsResult lyricsResult3 = (LyricsResult)lyricsResult2;
                 if (lyricsResult3.timed() != null || lyricsResult.plain().isEmpty()) {
                     return lyricsResult3;
@@ -100,7 +100,7 @@ implements AutoCloseable {
                 boolean bl = lyricsResult3.status().equals("Lyrics lookup rate limited") || lyricsResult3.status().equals("Lyrics provider busy; retrying shortly");
                 return new LyricsResult(null, lyricsResult.plain(), (String)(bl ? lyricsResult3.status() + "; showing untimed lyrics" : lyricsResult.status()), lyricsResult3.retryAfterSeconds());
             });
-        })).exceptionally(throwable -> LyricsResult.unavailable("Lyrics lookup failed; retrying shortly", 30L));
+        }).exceptionally(throwable -> LyricsResult.unavailable("Lyrics lookup failed; retrying shortly", 30L));
     }
 
     private CompletableFuture<HttpResponse<byte[]>> m(URI uRI) {
@@ -172,8 +172,9 @@ implements AutoCloseable {
         if (jsonObject.has("syncedLyrics") && !jsonObject.get("syncedLyrics").isJsonNull() && !((TimedLyrics)(object = TimedLyrics.parse(jsonObject.get("syncedLyrics").getAsString()))).cues().isEmpty()) {
             return new LyricsResult((TimedLyrics)object, List.of(), "Synced lyrics", 0L);
         }
-        if (jsonObject.has("plainLyrics") && !jsonObject.get("plainLyrics").isJsonNull() && !(object = jsonObject.get("plainLyrics").getAsString().lines().map(String::strip).filter(string -> !string.isBlank()).limit(512L).map(string -> string.replaceAll("[\\p{Cntrl}\u00a7]", "")).map(string -> string.codePointCount(0, string.length()) > 96 ? string.substring(0, string.offsetByCodePoints(0, 96)) : string).toList()).isEmpty()) {
-            return new LyricsResult(null, (List<String>)object, "Lyrics available without timing", 0L);
+        if (jsonObject.has("plainLyrics") && !jsonObject.get("plainLyrics").isJsonNull()) {
+            List<String> lines = jsonObject.get("plainLyrics").getAsString().lines().map(String::strip).filter(line -> !line.isBlank()).limit(512L).map(line -> line.replaceAll("[\\p{Cntrl}\u00a7]", "")).map(line -> line.codePointCount(0, line.length()) > 96 ? line.substring(0, line.offsetByCodePoints(0, 96)) : line).toList();
+            if (!lines.isEmpty()) return new LyricsResult(null, lines, "Lyrics available without timing", 0L);
         }
         return LyricsResult.unavailable("No lyrics found for this song", 600L);
     }
@@ -226,7 +227,7 @@ implements AutoCloseable {
                 this.b.cancel();
                 this.s.onError(new IOException("Lyrics response too large"));
             } else {
-                this.s.onNext((byte[])list);
+                this.s.onNext(list);
             }
         }
 
