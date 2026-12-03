@@ -44,7 +44,7 @@ extends Screen {
         StartupState.firstSplashDone = true;
         if (AuthManager.isAuthenticated() && !MainMenu.enabled()) {
             Screen screen = this;
-            this.addDrawableChild((Element)ButtonWidget.builder((Text)Text.literal((String)"Blacklist client"), buttonWidget -> minecraftClient.setScreen((Screen)new ClickGui(screen))).dimensions(4, 4, 90, 20).build());
+            this.addDrawableChild(ButtonWidget.builder((Text)Text.literal((String)"Blacklist client"), buttonWidget -> minecraftClient.setScreen((Screen)new ClickGui(screen))).dimensions(4, 4, 90, 20).build());
             return;
         }
         minecraftClient.execute(() -> {

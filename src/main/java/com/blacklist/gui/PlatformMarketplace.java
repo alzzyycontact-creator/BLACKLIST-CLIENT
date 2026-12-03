@@ -60,14 +60,14 @@ final class PlatformMarketplace {
         if (!string2.isBlank()) {
             this.Y.text(string2);
         }
-        ArrayList<CallSite> arrayList = new ArrayList<CallSite>();
+        ArrayList<String> arrayList = new ArrayList<>();
         String string3 = Profiles.text(this.selected, "minecraftVersion", 160);
         String string4 = Profiles.text(this.selected, "blacklistVersion", 160);
         if (!string3.isBlank()) {
-            arrayList.add((CallSite)((Object)("Minecraft " + string3)));
+            arrayList.add("Minecraft " + string3);
         }
         if (!string4.isBlank()) {
-            arrayList.add((CallSite)((Object)("Blacklist " + string4)));
+            arrayList.add("Blacklist " + string4);
         }
         if (!arrayList.isEmpty()) {
             this.Y.text(String.join((CharSequence)" \u00b7 ", arrayList));

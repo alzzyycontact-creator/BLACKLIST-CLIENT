@@ -164,8 +164,8 @@ extends Screen {
         this.n.addFormatter((string, n) -> FontManager.text(string, FontManager.Weight.REGULAR).asOrderedText());
         this.n.setText(this.o);
         this.n.setChangedListener(this::d);
-        this.addDrawableChild((Element)this.n);
-        this.R = (ButtonWidget)this.addDrawableChild((Element)new ButtonWidget(0, 0, 10, 28, (Text)Text.literal((String)"Activate"), buttonWidget -> this.v(), supplier -> (MutableText)supplier.get()){
+        this.addDrawableChild(this.n);
+        this.R = (ButtonWidget)this.addDrawableChild(new ButtonWidget(0, 0, 10, 28, (Text)Text.literal((String)"Activate"), buttonWidget -> this.v(), supplier -> (MutableText)supplier.get()){
             private final Animation n;
             {
                 this.n = new Animation(0.0, AuthScreen::H);
@@ -190,9 +190,9 @@ extends Screen {
                 }
             }
         });
-        this.s1 = (TextAction)this.addDrawableChild((Element)new TextAction(this, "Paste", this::Z));
-        this.ss = (TextAction)this.addDrawableChild((Element)new TextAction(this, "Client updates", () -> MenuServices.openUpdates(this)));
-        this.E = (ButtonWidget)this.addDrawableChild((Element)new MainMenuButton((Text)Text.literal((String)"Microsoft accounts"), MainMenuButton.Kind.SECONDARY, this.s_::toggle, new MainMenuLayout.Box(Math.max(4, this.width - 170), 8, Math.min(162, this.width - 8), 22)));
+        this.s1 = (TextAction)this.addDrawableChild(new TextAction(this, "Paste", this::Z));
+        this.ss = (TextAction)this.addDrawableChild(new TextAction(this, "Client updates", () -> MenuServices.openUpdates(this)));
+        this.E = (ButtonWidget)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Microsoft accounts"), MainMenuButton.Kind.SECONDARY, this.s_::toggle, new MainMenuLayout.Box(Math.max(4, this.width - 170), 8, Math.min(162, this.width - 8), 22)));
         this.s_.anchor(new MainMenuLayout.Box(this.E.getX(), this.E.getY(), this.E.getWidth(), this.E.getHeight()));
         this.sW = false;
         this.U();

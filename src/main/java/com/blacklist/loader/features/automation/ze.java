@@ -5569,12 +5569,10 @@ implements BuildRun {
             return "Nothing was placed, so nothing was saved.";
         }
         ArrayList<int[]> arrayList = new ArrayList<int[]>();
-        Iterator object = this.Xw.iterator();
-        while (object.hasNext()) {
-            n2 = object.next();
-            arrayList.add(new int[]{p2.R.x(n2), p2.R.y(n2), p2.R.z(n2)});
+        for (int recordedBlock : this.Xw) {
+            arrayList.add(new int[]{p2.R.x(recordedBlock), p2.R.y(recordedBlock), p2.R.z(recordedBlock)});
         }
-        object = this.o();
+        Path object = this.o();
         try {
             com.blacklist.loader.features.automation.k.B((Path)object, p2.R.name(), arrayList);
         }

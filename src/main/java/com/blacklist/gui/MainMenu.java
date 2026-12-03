@@ -106,14 +106,14 @@ implements DashboardScreen {
         if (!this.l().cinematicMenu) {
             this.C.bypass();
         }
-        this.u = (MainMenuButton)this.addDrawableChild((Element)new MainMenuButton((Text)Text.translatable((String)"menu.singleplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new SelectWorldScreen((Screen)this)), this.n.navigation(0)));
-        this.addDrawableChild((Element)new MainMenuButton((Text)Text.translatable((String)"menu.multiplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new MultiplayerScreen((Screen)this)), this.n.navigation(1)));
-        this.addDrawableChild((Element)new MainMenuButton((Text)Text.translatable((String)"menu.online"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new RealmsMainScreen((Screen)this)), this.n.navigation(2)));
-        this.addDrawableChild((Element)new MainMenuButton((Text)Text.literal((String)"Minecraft Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V((Screen)new OptionsScreen((Screen)this, this.client.options)), this.n.navigation(3)));
-        this.addDrawableChild((Element)new MainMenuButton((Text)Text.literal((String)"Client"), MainMenuButton.Kind.SECONDARY, () -> this.V(new ClickGui(this)), this.n.navigation(4)));
-        this.addDrawableChild((Element)new MainMenuButton((Text)Text.translatable((String)"menu.quit"), MainMenuButton.Kind.QUIET, () -> ((MinecraftClient)this.client).scheduleStop(), this.n.navigation(5)));
+        this.u = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.singleplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new SelectWorldScreen((Screen)this)), this.n.navigation(0)));
+        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.multiplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new MultiplayerScreen((Screen)this)), this.n.navigation(1)));
+        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.online"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new RealmsMainScreen((Screen)this)), this.n.navigation(2)));
+        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Minecraft Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V((Screen)new OptionsScreen((Screen)this, this.client.options)), this.n.navigation(3)));
+        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client"), MainMenuButton.Kind.SECONDARY, () -> this.V(new ClickGui(this)), this.n.navigation(4)));
+        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.quit"), MainMenuButton.Kind.QUIET, () -> ((MinecraftClient)this.client).scheduleStop(), this.n.navigation(5)));
         MenuPlayerPresentation.Layout layout = MenuPlayerPreview.layout(this.n);
-        this.h = (MainMenuButton)this.addDrawableChild((Element)new MainMenuButton((Text)Text.literal((String)("Switch Microsoft account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, this.P::toggle, layout.visible() ? layout.name() : this.n.account()));
+        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch Microsoft account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, this.P::toggle, layout.visible() ? layout.name() : this.n.account()));
         this.P.anchor(new MainMenuLayout.Box(this.h.getX(), this.h.getY(), this.h.getWidth(), this.h.getHeight()));
         this.h.content = drawContext -> {
             String string = FontManager.ellipsis(this.client.getSession().getUsername(), this.h.getWidth() - 32, FontManager.Weight.SEMIBOLD);
@@ -129,13 +129,13 @@ implements DashboardScreen {
             if (!(element instanceof MainMenuButton) || (mainMenuButton = (MainMenuButton)element) == this.h) continue;
             this.j.add(mainMenuButton);
         }
-        this.g = (MainMenuButton)this.addDrawableChild((Element)new MainMenuButton((Text)Text.literal((String)"Press to enter"), MainMenuButton.Kind.PRIMARY, this::b, MenuEntrance.prompt(this.width, this.height)));
+        this.g = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Press to enter"), MainMenuButton.Kind.PRIMARY, this::b, MenuEntrance.prompt(this.width, this.height)));
         this.W = UpdateLayout.notice(this.width, this.height);
-        this.K = (MainMenuButton)this.addDrawableChild((Element)new MainMenuButton((Text)Text.literal((String)"View update"), MainMenuButton.Kind.SECONDARY, () -> {
+        this.K = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"View update"), MainMenuButton.Kind.SECONDARY, () -> {
             MenuServices.updateLater();
             this.V(ClickGui.settings(this, "Updates"));
         }, this.W.open()));
-        this.T = (MainMenuButton)this.addDrawableChild((Element)new MainMenuButton((Text)Text.literal((String)"Later"), MainMenuButton.Kind.QUIET, MenuServices::updateLater, this.W.later()));
+        this.T = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Later"), MainMenuButton.Kind.QUIET, MenuServices::updateLater, this.W.later()));
         this.H();
         BlacklistLog.debug("Menu", "Text navigation initialized at {}x{}; bordered labels, Realms under Multiplayer, direct Minecraft options", this.width, this.height);
     }

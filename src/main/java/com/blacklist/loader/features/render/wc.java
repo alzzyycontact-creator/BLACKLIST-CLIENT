@@ -303,9 +303,9 @@ implements EntityHighlight {
         Vec3d vec3d11 = vec3d9.add(vec3d6.multiply(-d3 * 0.55));
         Vec3d vec3d = vec3d7.add(vec3d6.multiply(d3 * 0.18));
         Vec3d vec3d2 = vec3d7.add(vec3d6.multiply(-d3 * 0.18));
-        ProjectedBox.Label label = new ProjectedBox.Label[][]{{vec3d7, vec3d8}, {vec3d10, vec3d11}, {vec3d, vec3d2}, {vec3d10, wc.x(vec3d10, vec3d5, d2 * 0.3125, d8)}, {vec3d11, wc.x(vec3d11, vec3d5, d2 * 0.3125, -d8)}, {vec3d, wc.x(vec3d, vec3d5, d2 * 0.375, -d7)}, {vec3d2, wc.x(vec3d2, vec3d5, d2 * 0.375, d7)}};
+        Vec3d[][] label = new Vec3d[][]{{vec3d7, vec3d8}, {vec3d10, vec3d11}, {vec3d, vec3d2}, {vec3d10, wc.x(vec3d10, vec3d5, d2 * 0.3125, d8)}, {vec3d11, wc.x(vec3d11, vec3d5, d2 * 0.3125, -d8)}, {vec3d, wc.x(vec3d, vec3d5, d2 * 0.375, -d7)}, {vec3d2, wc.x(vec3d2, vec3d5, d2 * 0.375, d7)}};
         Vec3d vec3d3 = camera.getCameraPos();
-        ArrayList<ProjectedBox.Segment> arrayList = new ArrayList<ProjectedBox.Segment>(((Vec3d[][])label).length);
+        ArrayList<ProjectedBox.Segment> arrayList = new ArrayList<ProjectedBox.Segment>(label.length);
         for (Vec3d[] Vec3dArray : label) {
             ProjectedBox.Segment segment = ProjectedBox.segment((Vec3d)Vec3dArray[0], (Vec3d)Vec3dArray[1], (Vec3d)vec3d3, (Matrix4f)matrix4f, (int)n2, (int)n3, (boolean)bl);
             if (segment == null) continue;

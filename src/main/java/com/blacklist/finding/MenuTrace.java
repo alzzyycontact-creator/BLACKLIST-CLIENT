@@ -108,12 +108,10 @@ public final class MenuTrace {
     public static String describe(ItemStack itemStack) {
         ContainerComponent containerComponent;
         StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append(Registries.ITEM.getId((Object)itemStack.getItem())).append(" x").append(itemStack.getCount()).append(" '").append(itemStack.getName().getString()).append('\'');
+        stringBuilder.append(Registries.ITEM.getId(itemStack.getItem())).append(" x").append(itemStack.getCount()).append(" '").append(itemStack.getName().getString()).append('\'');
         LoreComponent loreComponent = (LoreComponent)itemStack.get(DataComponentTypes.LORE);
         if (loreComponent != null) {
-            containerComponent = loreComponent.lines().iterator();
-            while (containerComponent.hasNext()) {
-                Text text = (Text)containerComponent.next();
+            for (Text text : loreComponent.lines()) {
                 stringBuilder.append("\n      | ").append(text.getString());
             }
         }

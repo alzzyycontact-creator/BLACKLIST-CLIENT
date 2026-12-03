@@ -75,3 +75,6 @@ Parse gate: 1431 files, 0 syntax errors.
 - With the published compile classpath, the local ECJ diagnostic pass decreased from 1,526 to 1,390 reported errors. This is a Java 17 ECJ approximation, excludes `WeaponTrailGeometry.java`, and is not a successful build or a substitute for Java 21 javac.
 - Repairs include iterator and decompiler-merged local splits, framebuffer and smoke-trail type corrections, typed comparator lambdas, enum switch labels, the signed loader payload, kill-effect pose types, and the menu button's shadowed Minecraft Text type. All 1,430 files in the syntax gate parse without errors.
 - Many type, API, and decompiler errors remain. Next: inspect this checkpoint's Actions javac diagnostics and continue repairs; verify the built mod before treating it as a release.
+
+- GitHub Actions run 47145069777 at `b6be57d` failed with **1,330 javac errors** (down from 3,592 in the preceding run). No jar was produced.
+- Follow-up local fixes correct widget casts, typed segment arrays and marketplace labels, lore iteration, and a recording iterator reused as a path. Syntax gate remains green; the local ECJ diagnostic count is **1,348**, still excluding `WeaponTrailGeometry.java`. A new CI run is needed for the follow-up checkpoint.
