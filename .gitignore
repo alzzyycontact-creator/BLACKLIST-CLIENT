@@ -9,3 +9,6 @@ build/
 google_drive/
 # OS
 .DS_Store
+
+# CI build artifact retrieved for local inspection
+release/
