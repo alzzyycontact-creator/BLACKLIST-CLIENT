@@ -272,8 +272,8 @@ public final class PropMesh {
                     f3 += fArray2[n6 * 3 + 1];
                     f2 += fArray2[n6 * 3 + 2];
                 }
-                object = PropMesh.J(f4, f3, f2);
-                f = 0.5f + 0.38f * Math.max(0.0f, (float)(object[0] * d[0] + object[1] * d[1] + object[2] * d[2])) + 0.12f * (0.5f + 0.5f * object[1]);
+                float[] normal = PropMesh.J(f4, f3, f2);
+                f = 0.5f + 0.38f * Math.max(0.0f, (normal[0] * d[0] + normal[1] * d[1] + normal[2] * d[2])) + 0.12f * (0.5f + 0.5f * normal[1]);
                 int n7 = Math.round(255.0f * Math.min(1.0f, f));
                 nArray2[n3 * 3 + n2] = 0xFF000000 | n7 << 16 | n7 << 8 | n7;
             }

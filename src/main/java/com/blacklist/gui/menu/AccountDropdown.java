@@ -339,11 +339,10 @@ public final class AccountDropdown {
             }
             case 0: 
             case 6: {
-                Object object;
                 boolean bl;
                 boolean bl2 = bl = page == Page.PROXIES;
                 if (n >= layout.scroll() && n < Math.min(list.size(), layout.scroll() + layout.capacity())) {
-                    object = list.get(n);
+                    Row object = list.get(n);
                     MainMenuLayout.Box box3 = layout.row(n);
                     int n2 = box3.x() + box3.width() - 4;
                     if (((Row)object).id().equals(this.P)) {
@@ -361,12 +360,12 @@ public final class AccountDropdown {
                     }
                 }
                 if (bl) {
-                    object = AccountDropdown.e(box, 2);
+                    List<MainMenuLayout.Box> object = AccountDropdown.e(box, 2);
                     arrayList.add(new Command(object.get(0), "+ Add proxy", () -> this.g(View.PROXY_FORM), false, false, list.size()));
                     arrayList.add(new Command((MainMenuLayout.Box)object.get(1), "Back", () -> this.g(View.ACCOUNTS), false, false, list.size()));
                     break;
                 }
-                object = AccountDropdown.e(box, 3);
+                List<MainMenuLayout.Box> object = AccountDropdown.e(box, 3);
                 arrayList.add(new Command(object.get(0), "+ Microsoft", () -> {
                     this.P = null;
                     this.W.add(this.t);

@@ -17,9 +17,8 @@ import net.minecraft.component.DataComponentTypes;
 
 public final class RealItemProtection {
     public static void mark(ItemStack itemStack, boolean bl) {
-        ItemStack itemStack2;
-        if (!itemStack.isEmpty() && (itemStack2 = itemStack) instanceof StackFlag) {
-            StackFlag stackFlag = (StackFlag)itemStack2;
+        if (!itemStack.isEmpty() && (Object)itemStack instanceof StackFlag) {
+            StackFlag stackFlag = (StackFlag)(Object)itemStack;
             stackFlag.fakeElytra$setRealPurchase(bl);
         }
     }
@@ -28,18 +27,15 @@ public final class RealItemProtection {
     }
 
     public static ItemStack preview(ItemStack itemStack) {
-        ItemStack itemStack2;
-        if (!itemStack.isEmpty() && (itemStack2 = itemStack) instanceof StackFlag) {
-            StackFlag stackFlag = (StackFlag)itemStack2;
+        if (!itemStack.isEmpty() && (Object)itemStack instanceof StackFlag) {
+            StackFlag stackFlag = (StackFlag)(Object)itemStack;
             stackFlag.fakeSpawner$setPreview(true);
         }
         return itemStack;
     }
 
     public static boolean isPreview(ItemStack itemStack) {
-        StackFlag stackFlag;
-        ItemStack itemStack2;
-        return itemStack != null && !itemStack.isEmpty() && (itemStack2 = itemStack) instanceof StackFlag && (stackFlag = (StackFlag)itemStack2).fakeSpawner$isPreview();
+        return itemStack != null && !itemStack.isEmpty() && (Object)itemStack instanceof StackFlag && ((StackFlag)(Object)itemStack).fakeSpawner$isPreview();
     }
 
     public static String signature(ItemStack itemStack) {
@@ -57,9 +53,7 @@ public final class RealItemProtection {
     }
 
     public static boolean isProtected(ItemStack itemStack) {
-        StackFlag stackFlag;
-        ItemStack itemStack2;
-        return itemStack != null && !itemStack.isEmpty() && (itemStack2 = itemStack) instanceof StackFlag && (stackFlag = (StackFlag)itemStack2).fakeElytra$isRealPurchase();
+        return itemStack != null && !itemStack.isEmpty() && (Object)itemStack instanceof StackFlag && ((StackFlag)(Object)itemStack).fakeElytra$isRealPurchase();
     }
 
     public static interface StackFlag {

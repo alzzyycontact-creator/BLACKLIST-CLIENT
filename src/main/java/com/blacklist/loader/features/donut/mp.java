@@ -489,29 +489,29 @@ public final class mp {
             }
             return;
         }
-        screenHandler = this.b.get(this.U);
-        if (screenHandler == RigTable.FIFTY_FIFTY) {
+        RigTable rigTable = this.b.get(this.U);
+        if (rigTable == RigTable.FIFTY_FIFTY) {
             m2.S().t(minecraftClient, generic3x3ContainerScreenHandler, this.Q(this.U));
         }
-        if ((mb2 = mb.b((RigTable)screenHandler)) != null) {
+        if ((mb2 = mb.b(rigTable)) != null) {
             mb2.v(minecraftClient, generic3x3ContainerScreenHandler, this.Q(this.U));
             return;
         }
-        if (screenHandler == RigTable.FORTY_FIVE_TEN || screenHandler == RigTable.RUSSIAN) {
-            this.Z(minecraftClient, generic3x3ContainerScreenHandler, (RigTable)screenHandler);
+        if (rigTable == RigTable.FORTY_FIVE_TEN || rigTable == RigTable.RUSSIAN) {
+            this.Z(minecraftClient, generic3x3ContainerScreenHandler, rigTable);
             return;
         }
-        if (screenHandler == RigTable.ARROW) {
+        if (rigTable == RigTable.ARROW) {
             m8.X().T(minecraftClient, generic3x3ContainerScreenHandler);
             return;
         }
-        if (!mp.h((RigTable)screenHandler) || this.G == n2) {
+        if (!mp.h(rigTable) || this.G == n2) {
             return;
         }
         this.G = n2;
         s.R().D(minecraftClient, generic3x3ContainerScreenHandler);
-        if (this.Z(minecraftClient, generic3x3ContainerScreenHandler, (RigTable)screenHandler)) {
-            CardEventLog.game((String)"Paper", (String)((screenHandler == RigTable.PAPER_HOST ? "Host" : "Viewer") + " templates refreshed from manually opened dispenser " + this.U));
+        if (this.Z(minecraftClient, generic3x3ContainerScreenHandler, rigTable)) {
+            CardEventLog.game((String)"Paper", (String)((rigTable == RigTable.PAPER_HOST ? "Host" : "Viewer") + " templates refreshed from manually opened dispenser " + this.U));
         }
     }
 

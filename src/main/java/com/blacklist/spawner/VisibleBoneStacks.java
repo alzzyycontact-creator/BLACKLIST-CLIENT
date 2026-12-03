@@ -13,15 +13,12 @@ public final class VisibleBoneStacks {
     }
 
     public static boolean isVisible(ItemStack itemStack) {
-        Flag flag;
-        ItemStack itemStack2;
-        return itemStack != null && (itemStack2 = itemStack) instanceof Flag && (flag = (Flag)itemStack2).fakeSpawner$isWithdrawnBone();
+        return itemStack != null && (Object)itemStack instanceof Flag && ((Flag)(Object)itemStack).fakeSpawner$isWithdrawnBone();
     }
 
     public static void mark(ItemStack itemStack, boolean bl) {
-        ItemStack itemStack2;
-        if (itemStack != null && !itemStack.isEmpty() && (itemStack2 = itemStack) instanceof Flag) {
-            Flag flag = (Flag)itemStack2;
+        if (itemStack != null && !itemStack.isEmpty() && (Object)itemStack instanceof Flag) {
+            Flag flag = (Flag)(Object)itemStack;
             flag.fakeSpawner$setWithdrawnBone(bl);
         }
     }
