@@ -24,6 +24,21 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Diagnose named jar
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "== named jars"
+            find "$HOME/.gradle/caches" -name "*named*.jar" 2>/dev/null | head -5
+            NAMED=$(find "$HOME/.gradle/caches" -name "minecraft-*-named.jar" 2>/dev/null | head -1)
+            if [ -n "$NAMED" ]; then
+              echo "== javap BlockPos ($NAMED)"
+              javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
+            fi
+          } > diag.txt 2>&1
+          cat diag.txt
+
       - name: Publish artifacts to build-artifacts branch
         if: always()
         shell: bash
@@ -37,7 +52,8 @@ jobs:
             cp build/libs/BlackList-0.0.1.jar release/BlackList-0.0.1.jar
           fi
           if [ -f build-log.txt ]; then
-            tail -c 400000 build-log.txt > release/build-log.txt
+            tail -c 3000000 build-log.txt > release/build-log.txt
+cp diag.txt release/diag.txt 2>/dev/null || true
           fi
           git add -f release
           if git commit -m "artifact ${{ github.sha }}"; then
