@@ -35,6 +35,12 @@ dependencies {
 }
 
 processResources {
+    // The recovered resources still live under the old asset namespace, while
+    // the rebranded code and font definitions request blacklist-client IDs.
+    // Retain the old namespace as well for metadata and legacy references.
+    from('src/main/resources/assets/blacklist') {
+        into 'assets/blacklist-client'
+    }
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') {
         expand 'version': project.version

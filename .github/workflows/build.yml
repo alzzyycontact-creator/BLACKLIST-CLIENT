@@ -34,7 +34,7 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           set +e
-          timeout 360s xvfb-run -a ./gradlew runClient --no-daemon > client-smoke.log 2>&1
+          timeout 180s xvfb-run -a ./gradlew runClient --no-daemon > client-smoke.log 2>&1
           status=$?
           set -e
           cat client-smoke.log
@@ -42,11 +42,11 @@ jobs:
             echo "Client exited with status $status"
             exit 1
           fi
-          if ! grep -q 'Sound engine started' client-smoke.log; then
-            echo "Client did not reach the resource initialization checkpoint"
+          if ! grep -q '\[Blacklist/Menu\] Main menu opened' client-smoke.log; then
+            echo "Client did not reach the main menu"
             exit 1
           fi
-          if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|Unreported exception thrown' client-smoke.log; then
+          if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|Unreported exception thrown|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
             echo "Client reported a startup crash"
             exit 1
           fi
