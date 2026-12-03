@@ -27,7 +27,7 @@ import net.minecraft.text.OrderedText;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(targets={"net/minecraft/ChatHud$1"})
+@Mixin(targets={"net.minecraft.client.gui.hud.ChatHud$1"})
 public class GuiChatAnimationMixin {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
