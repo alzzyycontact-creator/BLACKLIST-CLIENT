@@ -118,7 +118,7 @@ public abstract class AbstractContainerScreenMixin {
 
     @Inject(method={"removed"}, at={@At(value="HEAD")})
     private void fakeSpawner$sellClose(CallbackInfo callbackInfo) {
-        SpawnerHooks.sellScreenClosed(((Screen)this).getTitle(), this.handler);
+        SpawnerHooks.sellScreenClosed(((Screen)(Object)this).getTitle(), this.handler);
     }
 
     @Inject(method={"onMouseClick(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V"}, at={@At(value="HEAD")})

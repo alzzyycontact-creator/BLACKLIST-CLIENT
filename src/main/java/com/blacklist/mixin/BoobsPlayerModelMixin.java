@@ -41,7 +41,7 @@ implements BodyCurves.Target {
             return;
         }
         BodyCurves.Wearer wearer = (BodyCurves.Wearer)playerEntityRenderState;
-        this.j = Boobs.apply((PlayerEntityModel)this, this.j, this.m, wearer.blacklist$boobs(), wearer.blacklist$butt(), wearer.blacklist$motion());
+        this.j = Boobs.apply((PlayerEntityModel)(Object)this, this.j, this.m, wearer.blacklist$boobs(), wearer.blacklist$butt(), wearer.blacklist$motion());
     }
 }
 

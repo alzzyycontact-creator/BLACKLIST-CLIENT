@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class JesusCollisionMixin {
     @Inject(method={"getCollisionShape"}, at={@At(value="RETURN")}, cancellable=true)
     private void waterSurface(BlockState blockState, CollisionView collisionView, BlockPos blockPos, CallbackInfoReturnable<VoxelShape> callbackInfoReturnable) {
-        callbackInfoReturnable.setReturnValue(Jesus.collisionShape(blockState, collisionView, blockPos, (EntityShapeContext)this, (VoxelShape)callbackInfoReturnable.getReturnValue()));
+        callbackInfoReturnable.setReturnValue(Jesus.collisionShape(blockState, collisionView, blockPos, (EntityShapeContext)(Object)this, (VoxelShape)callbackInfoReturnable.getReturnValue()));
     }
 }
 

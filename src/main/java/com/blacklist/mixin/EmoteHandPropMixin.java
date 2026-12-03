@@ -49,7 +49,7 @@ public abstract class EmoteHandPropMixin {
             block4: {
                 if (!(armedEntityRenderState instanceof PlayerEntityRenderState)) break block4;
                 playerEntityRenderState = (PlayerEntityRenderState)armedEntityRenderState;
-                entityModel = ((FeatureRenderer)this).getContextModel();
+                entityModel = ((FeatureRenderer)(Object)this).getContextModel();
                 if (entityModel instanceof PlayerEntityModel) break block5;
             }
             return;
@@ -68,7 +68,7 @@ public abstract class EmoteHandPropMixin {
             block7: {
                 if (!(armedEntityRenderState instanceof PlayerEntityRenderState)) break block7;
                 playerEntityRenderState = (PlayerEntityRenderState)armedEntityRenderState;
-                entityModel = ((FeatureRenderer)this).getContextModel();
+                entityModel = ((FeatureRenderer)(Object)this).getContextModel();
                 if (entityModel instanceof PlayerEntityModel) break block8;
             }
             return;

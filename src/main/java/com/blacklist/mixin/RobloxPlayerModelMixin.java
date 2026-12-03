@@ -42,14 +42,14 @@ implements RobloxModel {
         if (!this.H) {
             return;
         }
-        ((PlayerEntityModel)this).head.visible = true;
+        ((PlayerEntityModel)(Object)this).head.visible = true;
         this.H = false;
     }
 
     @Inject(method={"setAngles(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;)V"}, at={@At(value="TAIL")})
     private void blacklist$roblox(PlayerEntityRenderState playerEntityRenderState, CallbackInfo callbackInfo) {
         RobloxAvatar robloxAvatar = (RobloxAvatar)playerEntityRenderState;
-        if (RobloxCosmetics.hideParts((PlayerEntityModel)this, this.u, robloxAvatar.blacklist$headless(), robloxAvatar.blacklist$korblox())) {
+        if (RobloxCosmetics.hideParts((PlayerEntityModel)(Object)this, this.u, robloxAvatar.blacklist$headless(), robloxAvatar.blacklist$korblox())) {
             this.H = true;
         }
     }

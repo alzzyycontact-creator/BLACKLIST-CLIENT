@@ -58,7 +58,7 @@ public class NoFallMovementMixin {
 
     @Inject(method={"sendMovementPackets"}, at={@At(value="TAIL")})
     private void sendHeldGlideStart(CallbackInfo callbackInfo) {
-        NoFall.afterPositionSent((ClientPlayerEntity)this);
+        NoFall.afterPositionSent((ClientPlayerEntity)(Object)this);
     }
 }
 

@@ -30,7 +30,7 @@ public class FakeLagPositionMixin {
 
     @Inject(method={"sendMovementPackets"}, at={@At(value="HEAD")})
     private void resendCurrentPosition(CallbackInfo callbackInfo) {
-        if (!FakeLag.consumePositionResend((ClientPlayerEntity)this)) {
+        if (!FakeLag.consumePositionResend((ClientPlayerEntity)(Object)this)) {
             return;
         }
         this.ticksSinceLastPositionPacketSent = 20;

@@ -48,7 +48,7 @@ public class PlayerListHudMixin {
             return;
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        PlayerListHud playerListHud = (PlayerListHud)this;
+        PlayerListHud playerListHud = (PlayerListHud)(Object)this;
         UUID uUID = minecraftClient.getSession().getUuidOrNull();
         UUID uUID2 = minecraftClient.player == null ? null : minecraftClient.player.getUuid();
         List list = (List)callbackInfoReturnable.getReturnValue();

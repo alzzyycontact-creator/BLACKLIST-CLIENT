@@ -35,7 +35,7 @@ public class ArrowFrameVisualMixin {
 
     @Inject(method={"onTrackedDataSet(Lnet/minecraft/entity/data/TrackedData;)V"}, at={@At(value="HEAD")})
     private void arrow$realItemChanged(TrackedData<?> trackedData, CallbackInfo callbackInfo) {
-        ItemFrameEntity itemFrameEntity = (ItemFrameEntity)this;
+        ItemFrameEntity itemFrameEntity = (ItemFrameEntity)(Object)this;
         if (itemFrameEntity.getEntityWorld().isClient() && ITEM_STACK.equals(trackedData)) {
             RigHooks.frameItemChanged(itemFrameEntity);
         }
@@ -43,7 +43,7 @@ public class ArrowFrameVisualMixin {
 
     @Inject(method={"getHeldItemStack"}, at={@At(value="RETURN")}, cancellable=true)
     private void arrow$frame(CallbackInfoReturnable<ItemStack> callbackInfoReturnable) {
-        ItemFrameEntity itemFrameEntity = (ItemFrameEntity)this;
+        ItemFrameEntity itemFrameEntity = (ItemFrameEntity)(Object)this;
         if (!itemFrameEntity.getEntityWorld().isClient()) {
             return;
         }

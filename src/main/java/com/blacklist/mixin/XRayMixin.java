@@ -44,7 +44,7 @@ public abstract class XRayMixin {
     @Inject(method={"renderSmooth"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklist$xrayFlat(BlockRenderView blockRenderView, List<BlockModelPart> list, BlockState blockState, BlockPos blockPos, MatrixStack matrixStack, VertexConsumer vertexConsumer, boolean bl, int n, CallbackInfo callbackInfo) {
         if (XRay.terrainSeeThrough() && XRay.isVisibleBlock(blockState.getBlock())) {
-            ((BlockModelRenderer)this).renderFlat(blockRenderView, list, blockState, blockPos, matrixStack, vertexConsumer, bl, n);
+            ((BlockModelRenderer)(Object)this).renderFlat(blockRenderView, list, blockState, blockPos, matrixStack, vertexConsumer, bl, n);
             callbackInfo.cancel();
         }
     }

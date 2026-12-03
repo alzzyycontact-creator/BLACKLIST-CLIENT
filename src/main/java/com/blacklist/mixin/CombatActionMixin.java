@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CombatActionMixin {
     @Inject(method={"beforePlayerAttack"}, at={@At(value="RETURN")})
     private void blacklistObserveAction(CallbackInfo callbackInfo) {
-        CombatPortSupport.noteAction((PlayerEntity)this);
+        CombatPortSupport.noteAction((PlayerEntity)(Object)this);
     }
 }
 

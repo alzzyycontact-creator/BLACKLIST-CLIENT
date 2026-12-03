@@ -41,7 +41,7 @@ public abstract class ClickGuiExitMixin {
     @Inject(method={"setScreen"}, at={@At(value="HEAD")})
     private void blacklistFinishPopup(Screen screen, CallbackInfo callbackInfo) {
         MenuPopupMotion menuPopupMotion;
-        Screen screen2 = ((MinecraftClient)this).currentScreen;
+        Screen screen2 = ((MinecraftClient)(Object)this).currentScreen;
         if (screen2 != screen && (menuPopupMotion = MenuPopupState.motion(screen2)) != null) {
             menuPopupMotion.finish();
         }
@@ -54,7 +54,7 @@ public abstract class ClickGuiExitMixin {
             return;
         }
         callbackInfo.cancel();
-        MinecraftClient minecraftClient = (MinecraftClient)this;
+        MinecraftClient minecraftClient = (MinecraftClient)(Object)this;
         if (minecraftClient.currentScreen != null) {
             minecraftClient.setScreen(null);
         }

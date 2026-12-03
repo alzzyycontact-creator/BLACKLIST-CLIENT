@@ -27,7 +27,7 @@ public class BlacklistPlayerSkinMixin {
     @Inject(method={"getSkin"}, at={@At(value="RETURN")}, cancellable=true)
     private void blacklistSkin(CallbackInfoReturnable<SkinTextures> callbackInfoReturnable) {
         Capes capes;
-        UUID uUID = ((AbstractClientPlayerEntity)this).getUuid();
+        UUID uUID = ((AbstractClientPlayerEntity)(Object)this).getUuid();
         SkinTextures skinTextures = SkinOverrides.apply(uUID, (SkinTextures)callbackInfoReturnable.getReturnValue());
         SkinChanger skinChanger = SkinChanger.getInstance();
         if (skinChanger != null) {

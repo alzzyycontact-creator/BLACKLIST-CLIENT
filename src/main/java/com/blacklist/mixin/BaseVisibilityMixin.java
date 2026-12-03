@@ -27,17 +27,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BaseVisibilityMixin {
     @Inject(method={"handleBlockUpdate"}, at={@At(value="HEAD")})
     private void observeVisibility(BlockPos blockPos, BlockState blockState, int n, CallbackInfo callbackInfo) {
-        BaseFinder.observeServerUpdate((ClientWorld)this, blockPos, blockState);
+        BaseFinder.observeServerUpdate((ClientWorld)(Object)this, blockPos, blockState);
     }
 
     @Inject(method={"handleBlockUpdate"}, at={@At(value="HEAD")})
     private void observeUndergroundActivity(BlockPos blockPos, BlockState blockState, int n, CallbackInfo callbackInfo) {
-        PrimeChunkFinder.blockUpdate((ClientWorld)this, blockPos, blockState);
+        PrimeChunkFinder.blockUpdate((ClientWorld)(Object)this, blockPos, blockState);
     }
 
     @Inject(method={"handleBlockUpdate"}, at={@At(value="TAIL")})
     private void observePassages(BlockPos blockPos, BlockState blockState, int n, CallbackInfo callbackInfo) {
-        HolesESP.observeBlockUpdate((ClientWorld)this, blockPos);
+        HolesESP.observeBlockUpdate((ClientWorld)(Object)this, blockPos);
     }
 }
 

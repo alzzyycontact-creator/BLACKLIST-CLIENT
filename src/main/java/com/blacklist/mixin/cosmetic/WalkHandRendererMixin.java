@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class WalkHandRendererMixin {
     @Inject(method={"renderArm(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;ILnet/minecraft/util/Identifier;Lnet/minecraft/client/model/ModelPart;Z)V"}, at={@At(value="HEAD")})
     private void blacklistNativeHand(MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n, Identifier identifier, ModelPart modelPart, boolean bl, CallbackInfo callbackInfo) {
-        ((WalkModelState)((PlayerEntityRenderer)this).getModel()).blacklistRestoreWalkRig();
+        ((WalkModelState)((PlayerEntityRenderer)(Object)this).getModel()).blacklistRestoreWalkRig();
     }
 }
 

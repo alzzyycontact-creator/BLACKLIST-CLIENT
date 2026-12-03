@@ -35,7 +35,7 @@ public class ContainerOpenAimMixin {
 
     @Inject(method={"sendMovementPackets"}, at={@At(value="RETURN")})
     private void blacklistRig$openAfterMovement(CallbackInfo callbackInfo) {
-        RigHooks.afterMovement((ClientPlayerEntity)this);
+        RigHooks.afterMovement((ClientPlayerEntity)(Object)this);
     }
 }
 

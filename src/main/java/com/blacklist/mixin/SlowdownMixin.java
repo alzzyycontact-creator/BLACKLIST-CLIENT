@@ -30,14 +30,14 @@ public abstract class SlowdownMixin {
     @Inject(method={"slowMovement"}, at={@At(value="HEAD")}, cancellable=true)
     private void web(BlockState blockState, Vec3d vec3d, CallbackInfo callbackInfo) {
         if (this == MinecraftClient.getInstance().player && NoSlowdown.skipsStuck(blockState)) {
-            ((Entity)this).onLanding();
+            ((Entity)(Object)this).onLanding();
             callbackInfo.cancel();
         }
     }
 
     @Inject(method={"getVelocityMultiplier"}, at={@At(value="RETURN")}, cancellable=true)
     private void soulSand(CallbackInfoReturnable<Float> callbackInfoReturnable) {
-        Entity entity = (Entity)this;
+        Entity entity = (Entity)(Object)this;
         if (entity == MinecraftClient.getInstance().player && NoSlowdown.skipsBlockSpeed(entity)) {
             callbackInfoReturnable.setReturnValue(Float.valueOf(1.0f));
         }

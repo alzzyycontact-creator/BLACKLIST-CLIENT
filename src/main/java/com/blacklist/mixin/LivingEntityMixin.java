@@ -48,7 +48,7 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 public class LivingEntityMixin {
     @ModifyArg(method={"applyMovementInput(Lnet/minecraft/util/math/Vec3d;F)Lnet/minecraft/util/math/Vec3d;"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/LivingEntity;move(Lnet/minecraft/entity/MovementType;Lnet/minecraft/util/math/Vec3d;)V")}, index=1)
     private Vec3d targetStrafeMovement(Vec3d vec3d) {
-        LivingEntityMixin livingEntityMixin = this;
+        Object livingEntityMixin = this;
         if (livingEntityMixin instanceof ClientPlayerEntity) {
             ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)livingEntityMixin;
             return TargetStrafe.movement(clientPlayerEntity, vec3d);
@@ -58,7 +58,7 @@ public class LivingEntityMixin {
 
     @Inject(method={"tickMovement()V"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/LivingEntity;tickCramming()V")})
     private void collisionSpeed(CallbackInfo callbackInfo) {
-        LivingEntityMixin livingEntityMixin = this;
+        Object livingEntityMixin = this;
         if (livingEntityMixin instanceof ClientPlayerEntity) {
             ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)livingEntityMixin;
             GrimSpeed.afterMovement(clientPlayerEntity);
@@ -72,7 +72,7 @@ public class LivingEntityMixin {
         AutoAnchor autoAnchor;
         AutoWeb autoWeb;
         AutoTrap autoTrap;
-        if (this != MinecraftClient.getInstance().player) {
+        if ((Object)this != MinecraftClient.getInstance().player) {
             return f;
         }
         Scaffold scaffold = Scaffold.getInstance();
@@ -96,10 +96,10 @@ public class LivingEntityMixin {
 
     @Inject(method={"jump()V"}, at={@At(value="HEAD")})
     private void observeGroundJump(CallbackInfo callbackInfo) {
-        if (this != MinecraftClient.getInstance().player) {
+        if ((Object)this != MinecraftClient.getInstance().player) {
             return;
         }
-        Aura.traceMovement((ClientPlayerEntity)this, "jump-before");
+        Aura.traceMovement((ClientPlayerEntity)(Object)this, "jump-before");
         JumpFX jumpFX = JumpFX.getInstance();
         if (jumpFX != null) {
             jumpFX.groundJump();
@@ -108,8 +108,8 @@ public class LivingEntityMixin {
 
     @Inject(method={"jump()V"}, at={@At(value="RETURN")})
     private void observeJumpImpulse(CallbackInfo callbackInfo) {
-        if (this == MinecraftClient.getInstance().player) {
-            Aura.traceMovement((ClientPlayerEntity)this, "jump-after");
+        if ((Object)this == MinecraftClient.getInstance().player) {
+            Aura.traceMovement((ClientPlayerEntity)(Object)this, "jump-after");
         }
     }
 
@@ -130,10 +130,10 @@ public class LivingEntityMixin {
 
     @ModifyArgs(method={"takeKnockback(DDD)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/LivingEntity;setVelocity(DDD)V")})
     private void c(Args args, double d, double d2, double d3) {
-        if (this != MinecraftClient.getInstance().player) {
+        if ((Object)this != MinecraftClient.getInstance().player) {
             return;
         }
-        Vec3d vec3d = ((LivingEntity)this).getVelocity();
+        Vec3d vec3d = ((LivingEntity)(Object)this).getVelocity();
         Vec3d vec3d2 = new Vec3d(((Double)args.get(0)).doubleValue(), ((Double)args.get(1)).doubleValue(), ((Double)args.get(2)).doubleValue());
         Vec3d vec3d3 = vec3d.add(KnockbackControl.apply(vec3d2.subtract(vec3d), false));
         args.set(0, (Object)vec3d3.x);

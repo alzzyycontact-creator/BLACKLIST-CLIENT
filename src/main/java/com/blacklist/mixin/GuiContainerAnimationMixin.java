@@ -109,7 +109,7 @@ MenuPopupState {
                 return;
             }
         }
-        if ((record = Ui3D.frame((Screen)this)) == null) {
+        if ((record = Ui3D.frame((Screen)(Object)this)) == null) {
             this.E(drawContext, n, n2, f, operation);
             return;
         }

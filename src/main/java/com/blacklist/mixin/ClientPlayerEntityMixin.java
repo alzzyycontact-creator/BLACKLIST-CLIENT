@@ -41,7 +41,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ClientPlayerEntityMixin {
     @Inject(method={"tickMovement()V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/input/Input;tick()V", shift=At.Shift.AFTER)})
     private void grimSpeedInput(CallbackInfo callbackInfo) {
-        ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)this;
+        ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)(Object)this;
         clientPlayerEntity.input.playerInput = AutoSprint.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);
         clientPlayerEntity.input.playerInput = Aura.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);
         clientPlayerEntity.input.playerInput = TargetStrafe.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);
@@ -77,12 +77,12 @@ public class ClientPlayerEntityMixin {
 
     @Inject(method={"tick"}, at={@At(value="HEAD")})
     private void tickModules(CallbackInfo callbackInfo) {
-        ModuleEnvironment.tickModules((ClientPlayerEntity)this);
+        ModuleEnvironment.tickModules((ClientPlayerEntity)(Object)this);
     }
 
     @Inject(method={"tick"}, at={@At(value="RETURN")})
     private void auraMovementReport(CallbackInfo callbackInfo) {
-        Aura.traceMovement((ClientPlayerEntity)this, "tick-end");
+        Aura.traceMovement((ClientPlayerEntity)(Object)this, "tick-end");
     }
 
     @Inject(method={"applyMovementSpeedFactors"}, at={@At(value="RETURN")}, cancellable=true)

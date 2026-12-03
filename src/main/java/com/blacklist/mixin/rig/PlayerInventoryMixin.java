@@ -34,19 +34,19 @@ public class PlayerInventoryMixin {
 
     @ModifyVariable(method={"setSelectedSlot"}, at={@At(value="HEAD")}, argsOnly=true)
     private int blacklistRig$visualCardSelection(int n) {
-        return ((PlayerInventory)this).player == MinecraftClient.getInstance().player ? RigHooks.selectSlot(n) : n;
+        return ((PlayerInventory)(Object)this).player == MinecraftClient.getInstance().player ? RigHooks.selectSlot(n) : n;
     }
 
     @Inject(method={"dropSelectedItem"}, at={@At(value="HEAD")})
     private void blacklistRig$preferDroppedIdentity(boolean bl, CallbackInfoReturnable<ItemStack> callbackInfoReturnable) {
-        if (((PlayerInventory)this).player == MinecraftClient.getInstance().player) {
+        if (((PlayerInventory)(Object)this).player == MinecraftClient.getInstance().player) {
             RigHooks.preferHeld();
         }
     }
 
     @Inject(method={"dropSelectedItem"}, at={@At(value="RETURN")})
     private void blacklistRig$releaseDroppedCard(boolean bl, CallbackInfoReturnable<ItemStack> callbackInfoReturnable) {
-        PlayerInventory playerInventory = (PlayerInventory)this;
+        PlayerInventory playerInventory = (PlayerInventory)(Object)this;
         if (playerInventory.player == MinecraftClient.getInstance().player && !((ItemStack)callbackInfoReturnable.getReturnValue()).isEmpty()) {
             RigHooks.manualCardDrop(playerInventory.getSelectedSlot());
         }
@@ -67,7 +67,7 @@ public class PlayerInventoryMixin {
         callbackInfo.cancel();
         this.O = true;
         try {
-            ((PlayerInventory)this).setSelectedSlot(n2);
+            ((PlayerInventory)(Object)this).setSelectedSlot(n2);
         }
         finally {
             this.O = false;

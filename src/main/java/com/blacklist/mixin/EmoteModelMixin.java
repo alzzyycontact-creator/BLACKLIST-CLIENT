@@ -37,7 +37,7 @@ public abstract class EmoteModelMixin {
         if (f <= 0.0f) {
             return;
         }
-        EmotePose.apply((BipedEntityModel)this, emoteRenderState.blacklist$emoteSample(), f);
+        EmotePose.apply((BipedEntityModel)(Object)this, emoteRenderState.blacklist$emoteSample(), f);
         if (this instanceof PlayerEntityModel && bipedEntityRenderState instanceof PlayerEntityRenderState) {
             PlayerEntityRenderState playerEntityRenderState = (PlayerEntityRenderState)bipedEntityRenderState;
             float[] fArray = EmotePose.bends(emoteRenderState.blacklist$emoteSample(), f);

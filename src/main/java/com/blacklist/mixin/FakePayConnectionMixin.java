@@ -37,11 +37,11 @@ public class FakePayConnectionMixin {
             callbackInfo.cancel();
             return;
         }
-        if (Backtrack.holdingIncoming() && Backtrack.holdOutgoing((ClientConnection)this, packet, channelFutureListener, bl)) {
+        if (Backtrack.holdingIncoming() && Backtrack.holdOutgoing((ClientConnection)(Object)this, packet, channelFutureListener, bl)) {
             callbackInfo.cancel();
             return;
         }
-        if (FakeLag.active() && FakeLag.intercept((ClientConnection)this, packet, channelFutureListener, bl)) {
+        if (FakeLag.active() && FakeLag.intercept((ClientConnection)(Object)this, packet, channelFutureListener, bl)) {
             callbackInfo.cancel();
             return;
         }

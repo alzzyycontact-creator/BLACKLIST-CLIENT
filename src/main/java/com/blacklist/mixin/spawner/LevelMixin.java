@@ -27,10 +27,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LevelMixin {
     @Inject(method={"getBlockEntity"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeSpawner$blockEntity(BlockPos blockPos, CallbackInfoReturnable<BlockEntity> callbackInfoReturnable) {
-        ClientWorld clientWorld;
-        LevelMixin levelMixin = this;
-        if (levelMixin instanceof ClientWorld && (levelMixin = SpawnerHooks.fakeBlockEntity((World)(clientWorld = (ClientWorld)levelMixin), blockPos)) != null) {
-            callbackInfoReturnable.setReturnValue(levelMixin);
+        Object world = this;
+        if (world instanceof ClientWorld clientWorld) {
+            BlockEntity fake = SpawnerHooks.fakeBlockEntity(clientWorld, blockPos);
+            if (fake != null) callbackInfoReturnable.setReturnValue(fake);
         }
     }
 }

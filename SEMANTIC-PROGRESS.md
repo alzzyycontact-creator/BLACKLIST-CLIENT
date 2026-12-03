@@ -85,3 +85,4 @@ Parse gate: 1431 files, 0 syntax errors.
 - GitHub Actions at `649591f` failed with **1,268 javac errors**; no jar was produced.
 - Rebuilt the temporary ECJ environment and published compile classpath. Repairs include typed merged variables and collection maps, resource/render-pass scopes, Minecraft 1.21.11 registry lookups, font initialization, menu motion arguments, and legacy configuration migration. Local ECJ diagnostics decreased from 1,330 to **1,116**, excluding `WeaponTrailGeometry.java`; this is not a successful build.
 - Syntax gate passes all 1,430 included files; Java 21 GitHub Actions remains the authoritative compilation test. Continue fixing diagnostics and verify runtime before publishing a jar.
+- Additional pass corrected mixin target casts through `Object` (the runtime object is the mixin target), the handled-screen drag flag, and two mixed target/local variables. Local ECJ now reports **1,017** diagnostics; syntax gate still passes.

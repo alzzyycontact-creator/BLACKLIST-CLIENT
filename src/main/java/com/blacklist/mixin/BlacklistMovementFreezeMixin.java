@@ -34,7 +34,7 @@ public class BlacklistMovementFreezeMixin {
         AirStuck airStuck = AirStuck.getInstance();
         ElytraMotion elytraMotion = ElytraMotion.getInstance();
         if (airStuck != null && airStuck.shouldFreeze() || elytraMotion != null && elytraMotion.shouldFreeze()) {
-            ((Entity)this).setVelocity(Vec3d.ZERO);
+            ((Entity)(Object)this).setVelocity(Vec3d.ZERO);
             callbackInfo.cancel();
         }
     }

@@ -24,18 +24,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CombatAssistAttackMixin {
     @Inject(method={"attack(Lnet/minecraft/entity/Entity;)V"}, at={@At(value="HEAD")})
     private void blacklist$captureAttack(Entity entity, CallbackInfo callbackInfo) {
-        WTap.beforeAttack((PlayerEntity)this, entity);
+        WTap.beforeAttack((PlayerEntity)(Object)this, entity);
     }
 
     @Inject(method={"attack(Lnet/minecraft/entity/Entity;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/entity/player/PlayerEntity;beforePlayerAttack()V")}, require=1, allow=1)
     private void blacklist$observeNativeAttack(Entity entity, CallbackInfo callbackInfo) {
-        WTap.nativeAttack((PlayerEntity)this, entity);
-        AimAssist.nativeAttack((PlayerEntity)this, entity);
+        WTap.nativeAttack((PlayerEntity)(Object)this, entity);
+        AimAssist.nativeAttack((PlayerEntity)(Object)this, entity);
     }
 
     @Inject(method={"attack(Lnet/minecraft/entity/Entity;)V"}, at={@At(value="RETURN")})
     private void blacklist$finishAttack(Entity entity, CallbackInfo callbackInfo) {
-        WTap.afterAttack((PlayerEntity)this, entity);
+        WTap.afterAttack((PlayerEntity)(Object)this, entity);
     }
 }
 

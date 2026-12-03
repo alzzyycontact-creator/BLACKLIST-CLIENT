@@ -61,7 +61,7 @@ public class RemovalsRenderMixin {
 
     @Inject(method={"getFov"}, at={@At(value="RETURN")}, cancellable=true)
     private void blacklistFov(Camera camera, float f, boolean bl, CallbackInfoReturnable<Float> callbackInfoReturnable) {
-        GameRenderer gameRenderer = (GameRenderer)this;
+        GameRenderer gameRenderer = (GameRenderer)(Object)this;
         if (gameRenderer.isRenderingPanorama()) {
             return;
         }

@@ -103,7 +103,7 @@ public abstract class ClientLevelMixin {
             return;
         }
         callbackInfo.cancel();
-        ((ClientWorld)this).playSound(entity, d, d2, d3, Registries.SOUND_EVENT.getEntry((Object)pileSound.event()), soundCategory, pileSound.volume(), pileSound.pitch(), l);
+        ((ClientWorld)(Object)this).playSound(entity, d, d2, d3, Registries.SOUND_EVENT.getEntry((Object)pileSound.event()), soundCategory, pileSound.volume(), pileSound.pitch(), l);
     }
 }
 

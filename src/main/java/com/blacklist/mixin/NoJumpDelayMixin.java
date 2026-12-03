@@ -30,12 +30,12 @@ public class NoJumpDelayMixin {
 
     @Inject(method={"tickMovement()V"}, at={@At(value="HEAD")})
     private void blacklist$capExistingCooldown(CallbackInfo callbackInfo) {
-        this.jumpingCooldown = Math.min(this.jumpingCooldown, NoJumpDelay.rearm((LivingEntity)this, this.jumpingCooldown));
+        this.jumpingCooldown = Math.min(this.jumpingCooldown, NoJumpDelay.rearm((LivingEntity)(Object)this, this.jumpingCooldown));
     }
 
     @ModifyConstant(method={"tickMovement()V"}, constant={@Constant(intValue=10)}, require=1, allow=1)
     private int S(int n) {
-        return NoJumpDelay.rearm((LivingEntity)this, n);
+        return NoJumpDelay.rearm((LivingEntity)(Object)this, n);
     }
 }
 

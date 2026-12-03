@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class EntityLookDirectionMixin {
     @Inject(method={"changeLookDirection"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklist$onChangeLookDirection(double d, double d2, CallbackInfo callbackInfo) {
-        Entity entity = (Entity)this;
+        Entity entity = (Entity)(Object)this;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         if (CameraState.owner() != CameraState.Owner.NONE && entity == minecraftClient.player) {
             CameraState.mouse(d, d2);

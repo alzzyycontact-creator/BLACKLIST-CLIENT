@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class RemovalsEntityMixin {
     @Inject(method={"isGlowing"}, at={@At(value="RETURN")}, cancellable=true)
     private void glowing(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
-        if (((Entity)this).getEntityWorld().isClient() && Removals.removes("glowing")) {
+        if (((Entity)(Object)this).getEntityWorld().isClient() && Removals.removes("glowing")) {
             callbackInfoReturnable.setReturnValue(false);
         }
     }

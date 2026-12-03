@@ -75,7 +75,7 @@ public abstract class EditBoxAnimationMixin {
         }
         float[] fArray = new float[]{0.0f};
         TypedTextMotion.Cursor cursor = new TypedTextMotion.Cursor(this.J);
-        TextFieldWidget textFieldWidget = (TextFieldWidget)this;
+        TextFieldWidget textFieldWidget = (TextFieldWidget)(Object)this;
         drawContext.enableScissor(this.textX, textFieldWidget.getY(), this.textX + this.getInnerWidth(), textFieldWidget.getY() + textFieldWidget.getHeight());
         try {
             orderedText.accept((n4, style, n5) -> {

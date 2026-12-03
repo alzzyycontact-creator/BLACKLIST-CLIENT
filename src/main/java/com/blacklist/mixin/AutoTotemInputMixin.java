@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class AutoTotemInputMixin {
     @Inject(method={"tickMovement()V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/MinecraftClient;getTutorialManager()Lnet/minecraft/client/tutorial/TutorialManager;")})
     private void blacklistAutoTotemHold(CallbackInfo callbackInfo) {
-        ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)this;
+        ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)(Object)this;
         if (!AutoTotem.holdsInput(clientPlayerEntity)) {
             return;
         }

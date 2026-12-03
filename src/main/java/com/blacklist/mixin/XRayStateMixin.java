@@ -24,7 +24,7 @@ public class XRayStateMixin {
     @Inject(method={"isOpaqueFullCube"}, at={@At(value="HEAD")}, cancellable=true)
     private void onIsOpaqueFullCube(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         AbstractBlock.AbstractBlockState abstractBlockState;
-        if (XRay.terrainSeeThrough() && !XRay.isVisibleBlock((abstractBlockState = (AbstractBlock.AbstractBlockState)this).getBlock())) {
+        if (XRay.terrainSeeThrough() && !XRay.isVisibleBlock((abstractBlockState = (AbstractBlock.AbstractBlockState)(Object)this).getBlock())) {
             callbackInfoReturnable.setReturnValue(false);
         }
     }
@@ -32,7 +32,7 @@ public class XRayStateMixin {
     @Inject(method={"isOpaque"}, at={@At(value="HEAD")}, cancellable=true)
     private void onIsOpaque(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
         AbstractBlock.AbstractBlockState abstractBlockState;
-        if (XRay.terrainSeeThrough() && !XRay.isVisibleBlock((abstractBlockState = (AbstractBlock.AbstractBlockState)this).getBlock())) {
+        if (XRay.terrainSeeThrough() && !XRay.isVisibleBlock((abstractBlockState = (AbstractBlock.AbstractBlockState)(Object)this).getBlock())) {
             callbackInfoReturnable.setReturnValue(false);
         }
     }
@@ -40,7 +40,7 @@ public class XRayStateMixin {
     @Inject(method={"getRenderType"}, at={@At(value="HEAD")}, cancellable=true)
     private void onGetRenderType(CallbackInfoReturnable<BlockRenderType> callbackInfoReturnable) {
         AbstractBlock.AbstractBlockState abstractBlockState;
-        if (XRay.terrainSeeThrough() && !XRay.isVisibleBlock((abstractBlockState = (AbstractBlock.AbstractBlockState)this).getBlock())) {
+        if (XRay.terrainSeeThrough() && !XRay.isVisibleBlock((abstractBlockState = (AbstractBlock.AbstractBlockState)(Object)this).getBlock())) {
             callbackInfoReturnable.setReturnValue(BlockRenderType.INVISIBLE);
         }
     }

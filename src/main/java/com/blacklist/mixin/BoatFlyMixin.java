@@ -26,7 +26,7 @@ public abstract class BoatFlyMixin {
 
     @Inject(method={"updatePaddles"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistBoatFly(CallbackInfo callbackInfo) {
-        if (!BoatFly.control((AbstractBoatEntity)this)) {
+        if (!BoatFly.control((AbstractBoatEntity)(Object)this)) {
             return;
         }
         this.yawVelocity = 0.0f;

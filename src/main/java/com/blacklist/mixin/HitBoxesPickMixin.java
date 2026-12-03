@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class HitBoxesPickMixin {
     @Inject(method={"getTargetingMargin"}, at={@At(value="RETURN")}, cancellable=true)
     private void blacklistExpandPick(CallbackInfoReturnable<Float> callbackInfoReturnable) {
-        float f = HitBoxes.pickExpansion((Entity)this);
+        float f = HitBoxes.pickExpansion((Entity)(Object)this);
         if (f > 0.0f) {
             callbackInfoReturnable.setReturnValue(Float.valueOf(callbackInfoReturnable.getReturnValueF() + f));
         }

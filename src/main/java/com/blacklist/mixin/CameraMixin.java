@@ -94,7 +94,7 @@ implements FreelookOrbit.Camera {
         if (smoothCamera == null) {
             return;
         }
-        Camera camera = (Camera)this;
+        Camera camera = (Camera)(Object)this;
         Vec3d vec3d = smoothCamera.sample(camera, camera.getCameraPos());
         this.setPos(vec3d.x, vec3d.y, vec3d.z);
     }
@@ -121,9 +121,9 @@ implements FreelookOrbit.Camera {
 
     @Inject(method={"update"}, at={@At(value="TAIL")})
     private void onCameraUpdate(World world, Entity entity, boolean bl, boolean bl2, float f, CallbackInfo callbackInfo) {
-        Entity entity2 = ((Camera)this).getFocusedEntity();
+        Entity entity2 = ((Camera)(Object)this).getFocusedEntity();
         if (CameraState.free()) {
-            Vec3d vec3d = CameraState.position(((Camera)this).getLastTickProgress());
+            Vec3d vec3d = CameraState.position(((Camera)(Object)this).getLastTickProgress());
             this.setRotation(CameraState.yaw(), CameraState.pitch());
             this.setPos(vec3d.x, vec3d.y, vec3d.z);
             return;
@@ -136,7 +136,7 @@ implements FreelookOrbit.Camera {
             Vec3d vec3d2 = entity2.getLerpedPos(f).add(0.0, (double)entity2.getStandingEyeHeight(), 0.0);
             SmoothCamera smoothCamera = SmoothCamera.getInstance();
             if (smoothCamera != null) {
-                vec3d2 = smoothCamera.sample((Camera)this, vec3d2);
+                vec3d2 = smoothCamera.sample((Camera)(Object)this, vec3d2);
             }
             this.setPos(vec3d2.x, vec3d2.y, vec3d2.z);
             if (!minecraftClient.options.getPerspective().isFirstPerson()) {
@@ -157,7 +157,7 @@ implements FreelookOrbit.Camera {
         float f6 = Freelook.getCamYaw();
         float f7 = Freelook.getCamPitch();
         float f8 = Freelook.getCamDist();
-        float f9 = ((Camera)this).getLastTickProgress();
+        float f9 = ((Camera)(Object)this).getLastTickProgress();
         Vec3d vec3d3 = entity2.getLerpedPos(f9);
         double d = vec3d3.y + (double)entity2.getStandingEyeHeight();
         this.setRotation(f6, f7);
@@ -176,7 +176,7 @@ implements FreelookOrbit.Camera {
         if (ui3D == null) {
             return;
         }
-        Camera camera = (Camera)this;
+        Camera camera = (Camera)(Object)this;
         float f = camera.getLastTickProgress();
         Ui3D.Pose pose = ui3D.cameraPose(camera.getCameraPos(), camera.getYaw(), camera.getPitch(), camera.getFocusedEntity(), f, MathHelper.lerp((float)f, (float)this.lastCameraY, (float)this.cameraY));
         if (pose == null) {

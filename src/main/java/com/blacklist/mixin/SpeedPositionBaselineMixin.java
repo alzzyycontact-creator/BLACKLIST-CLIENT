@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class SpeedPositionBaselineMixin {
     @Inject(method={"updatePosition(DDD)V", "refreshPositionAndAngles(DDDFF)V", "setPosition(Lnet/minecraft/entity/EntityPosition;Lnet/minecraft/entity/EntityPosition;Ljava/util/Set;)V"}, at={@At(value="RETURN")})
     private void rebaseAfterTeleport(CallbackInfo callbackInfo) {
-        SpeedPositionBaselineMixin speedPositionBaselineMixin = this;
+        Object speedPositionBaselineMixin = this;
         if (speedPositionBaselineMixin instanceof ClientPlayerEntity) {
             ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)speedPositionBaselineMixin;
             Speed.onPositionCorrection(clientPlayerEntity);

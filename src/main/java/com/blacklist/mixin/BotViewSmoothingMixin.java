@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BotViewSmoothingMixin {
     @Inject(method={"getYaw(F)F"}, at={@At(value="HEAD")}, cancellable=true, require=1)
     private void blacklist$smoothBotYaw(float f, CallbackInfoReturnable<Float> callbackInfoReturnable) {
-        float f2 = RotationController.smoothedYaw((ClientPlayerEntity)this, f);
+        float f2 = RotationController.smoothedYaw((ClientPlayerEntity)(Object)this, f);
         if (!Float.isNaN(f2)) {
             callbackInfoReturnable.setReturnValue(Float.valueOf(f2));
         }
@@ -29,7 +29,7 @@ public abstract class BotViewSmoothingMixin {
 
     @Inject(method={"getPitch(F)F"}, at={@At(value="HEAD")}, cancellable=true, require=1)
     private void blacklist$smoothBotPitch(float f, CallbackInfoReturnable<Float> callbackInfoReturnable) {
-        float f2 = RotationController.smoothedPitch((ClientPlayerEntity)this, f);
+        float f2 = RotationController.smoothedPitch((ClientPlayerEntity)(Object)this, f);
         if (!Float.isNaN(f2)) {
             callbackInfoReturnable.setReturnValue(Float.valueOf(f2));
         }

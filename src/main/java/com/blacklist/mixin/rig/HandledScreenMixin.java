@@ -76,7 +76,7 @@ public class HandledScreenMixin {
 
     @Inject(method={"close"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistRig$higherLowerSafeClose(CallbackInfo callbackInfo) {
-        if (RigHooks.screenClose((HandledScreen)this)) {
+        if (RigHooks.screenClose((HandledScreen)(Object)this)) {
             callbackInfo.cancel();
         }
     }
@@ -108,12 +108,12 @@ public class HandledScreenMixin {
                 boolean bl4 = bl3 = n - this.x >= slot.x && n - this.x < slot.x + 16 && n2 - this.y >= slot.y && n2 - this.y < slot.y + 16;
                 if (this.cursorDragging) {
                     if (bl3) {
-                        this.y = true;
+                        this.y2d = true;
                     }
                 } else {
-                    this.y = false;
+                    this.y2d = false;
                 }
-                if ((bl3 || this.y) && !(itemStack3 = ((HandledScreen)this).getScreenHandler().getCursorStack()).isEmpty()) {
+                if ((bl3 || this.y2d) && !(itemStack3 = ((HandledScreen)(Object)this).getScreenHandler().getCursorStack()).isEmpty()) {
                     ItemStack itemStack4 = this.B(itemStack3);
                     drawContext.drawItem(itemStack4, slot.x, slot.y);
                     drawContext.drawStackOverlay(MinecraftClient.getInstance().textRenderer, itemStack4, slot.x, slot.y);
@@ -121,7 +121,7 @@ public class HandledScreenMixin {
                     return;
                 }
             }
-            if ((itemStack = RigHooks.slotOverride(((HandledScreen)this).getScreenHandler(), slot)) != null) {
+            if ((itemStack = RigHooks.slotOverride(((HandledScreen)(Object)this).getScreenHandler(), slot)) != null) {
                 if (itemStack.isEmpty()) {
                     callbackInfo.cancel();
                     return;
@@ -149,7 +149,7 @@ public class HandledScreenMixin {
             return;
         }
         Slot slot = null;
-        Iterator iterator = ((HandledScreen)this).getScreenHandler().slots.iterator();
+        Iterator iterator = ((HandledScreen)(Object)this).getScreenHandler().slots.iterator();
         while (iterator.hasNext()) {
             Slot slot2 = (Slot)iterator.next();
             if (!(slot2.inventory instanceof PlayerInventory) || slot2.getIndex() != n) continue;
@@ -159,21 +159,21 @@ public class HandledScreenMixin {
         if (slot == null) {
             return;
         }
-        if (click.x() - (double)this.x >= (double)slot.x && click.x() - (double)this.x < (double)(slot.x + 16) && click.y() - (double)this.y >= (double)slot.y && click.y() - (double)this.y < (double)(slot.y + 16) && !(iterator = ((HandledScreen)this).getScreenHandler().getCursorStack()).isEmpty()) {
+        if (click.x() - (double)this.x >= (double)slot.x && click.x() - (double)this.x < (double)(slot.x + 16) && click.y() - (double)this.y >= (double)slot.y && click.y() - (double)this.y < (double)(slot.y + 16) && !(iterator = ((HandledScreen)(Object)this).getScreenHandler().getCursorStack()).isEmpty()) {
             RigHooks.addRodPhantom(this.B((ItemStack)iterator));
         }
     }
 
     @Inject(method={"onMouseClick(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistRig$protectRigRodSlotClick(Slot slot, int n, int n2, SlotActionType slotActionType, CallbackInfo callbackInfo) {
-        if (RigHooks.slotClick(((HandledScreen)this).getScreenHandler(), slot, slotActionType)) {
+        if (RigHooks.slotClick(((HandledScreen)(Object)this).getScreenHandler(), slot, slotActionType)) {
             callbackInfo.cancel();
         }
     }
 
     @Inject(method={"onMouseClick(Lnet/minecraft/screen/slot/Slot;IILnet/minecraft/screen/slot/SlotActionType;)V"}, at={@At(value="HEAD")})
     private void blacklistRig$preserveArrowCloneCount(Slot slot, int n, int n2, SlotActionType slotActionType, CallbackInfo callbackInfo) {
-        RigHooks.cloneSlot(((HandledScreen)this).getScreenHandler(), slot, slotActionType);
+        RigHooks.cloneSlot(((HandledScreen)(Object)this).getScreenHandler(), slot, slotActionType);
     }
 
     private ItemStack B(ItemStack itemStack) {
@@ -207,7 +207,7 @@ public class HandledScreenMixin {
         if (minecraftClient.player == null || this.focusedSlot == null) {
             return;
         }
-        ScreenHandler screenHandler = ((HandledScreen)this).getScreenHandler();
+        ScreenHandler screenHandler = ((HandledScreen)(Object)this).getScreenHandler();
         ItemStack itemStack = RigHooks.tooltipProjection(screenHandler, this.focusedSlot);
         if (itemStack == null) {
             return;
@@ -232,7 +232,7 @@ public class HandledScreenMixin {
         if (this.N || itemStack == null || itemStack.isEmpty()) {
             return;
         }
-        ItemStack itemStack2 = RigHooks.tooltipVisual(((HandledScreen)this).getScreenHandler(), this.focusedSlot, itemStack);
+        ItemStack itemStack2 = RigHooks.tooltipVisual(((HandledScreen)(Object)this).getScreenHandler(), this.focusedSlot, itemStack);
         if (itemStack2 == null) {
             return;
         }

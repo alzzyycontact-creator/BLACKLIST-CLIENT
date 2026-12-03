@@ -30,7 +30,7 @@ public abstract class MenuListBackgroundMixin {
         if (MinecraftClient.getInstance().world != null || !MainMenu.enabled()) {
             return;
         }
-        EntryListWidget entryListWidget = (EntryListWidget)this;
+        EntryListWidget entryListWidget = (EntryListWidget)(Object)this;
         Render2D.rect(drawContext, entryListWidget.getX(), entryListWidget.getY(), entryListWidget.getWidth(), entryListWidget.getHeight(), Theme.RECESS);
         callbackInfo.cancel();
     }
@@ -40,7 +40,7 @@ public abstract class MenuListBackgroundMixin {
         if (MinecraftClient.getInstance().world != null || !MainMenu.enabled()) {
             return;
         }
-        EntryListWidget entryListWidget = (EntryListWidget)this;
+        EntryListWidget entryListWidget = (EntryListWidget)(Object)this;
         int n = Theme.BORDER;
         Render2D.rect(drawContext, entryListWidget.getX(), entryListWidget.getY() - 1, entryListWidget.getWidth(), 1, n);
         Render2D.rect(drawContext, entryListWidget.getX(), entryListWidget.getBottom(), entryListWidget.getWidth(), 1, n);

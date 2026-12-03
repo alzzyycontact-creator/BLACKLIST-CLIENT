@@ -45,7 +45,7 @@ implements WalkModelState {
     @Unique
     public void blacklistApplyJoints(float[] fArray, PlayerEntityRenderState playerEntityRenderState) {
         if (this.s == null) {
-            this.s = new WalkRig((PlayerEntityModel)this);
+            this.s = new WalkRig((PlayerEntityModel)(Object)this);
         }
         this.s.apply(fArray, playerEntityRenderState);
     }
@@ -70,7 +70,7 @@ implements WalkModelState {
         if (walkStyle == null) {
             return;
         }
-        PlayerEntityModel playerEntityModel = (PlayerEntityModel)this;
+        PlayerEntityModel playerEntityModel = (PlayerEntityModel)(Object)this;
         float[] fArray = walkStyle.pose(playerEntityModel, playerEntityRenderState);
         if (fArray == null) {
             return;
