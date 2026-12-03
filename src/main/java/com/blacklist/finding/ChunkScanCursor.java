@@ -77,7 +77,7 @@ public final class ChunkScanCursor<C> {
                 this.y = null;
                 continue;
             }
-            ++this.z;
+            n10 = this.z++;
             ++n6;
             if (!source.candidate(this.y, n10)) continue;
             ++n5;

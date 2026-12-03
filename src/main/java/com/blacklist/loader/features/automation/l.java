@@ -83,12 +83,12 @@ implements AirPlacement {
             host.status("No supported position along view");
             return;
         }
-        object2 = ((BlockPos)object4).toImmutable();
-        object5 = this.y.player.getMainHandStack().getItem();
-        object = this.y.world;
+        BlockPos target = ((BlockPos)object4).toImmutable();
+        Item held = this.y.player.getMainHandStack().getItem();
+        Object world = this.y.world;
         ClientPlayerEntity clientPlayerEntity = this.y.player;
         int n2 = this.y.player.age;
-        InteractionController.requestUse((Module)host.module(), () -> this.Q((BlockPos)object2, host), () -> this.o(host, (Item)object5, object, clientPlayerEntity, n2, (BlockPos)object2));
+        InteractionController.requestUse((Module)host.module(), () -> this.Q(target, host), () -> this.o(host, held, world, clientPlayerEntity, n2, target));
     }
 
     private BlockPos F(BlockPos blockPos) {
@@ -106,11 +106,9 @@ implements AirPlacement {
     }
 
     private BlockHitResult R(BlockPos blockPos) {
-        Direction[] DirectionArray;
-        if (!PlacementControl.replaceable((BlockPos)blockPos) || !((DirectionArray = this.y.player.getMainHandStack().getItem()) instanceof BlockItem)) {
+        if (!PlacementControl.replaceable(blockPos) || !(this.y.player.getMainHandStack().getItem() instanceof BlockItem blockItem)) {
             return null;
         }
-        BlockItem blockItem = (BlockItem)DirectionArray;
         for (Direction direction : Direction.values()) {
             BlockState blockState;
             BlockState blockState2;

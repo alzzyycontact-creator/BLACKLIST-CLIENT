@@ -198,7 +198,7 @@ public final class g9 {
             render3D.texturedModel(z2.l.w, g9.L(z2, chip.x(), chip.y(), chip.z()), (Quaternionfc)quaternionf, chip.scale() * z2.Z, CryptoMine.CHIP_MESH, nArray);
         }
         if (z2.O) {
-            for (CryptoMine.Chip chip : CryptoMine.coins((float)z2.u)) {
+            for (CryptoMine.Coin chip : CryptoMine.coins((float)z2.u)) {
                 if (chip.scale() <= 0.0f) continue;
                 quaternionf = new Quaternionf((Quaternionfc)z2.p).rotateY(chip.yaw()).rotateX(chip.pitch());
                 BitcoinRenderer.render((Render3D)render3D, (BitcoinRenderer.Coin)((BitcoinRenderer.Coin)BitcoinRenderer.COINS.get(chip.kind())), (Vec3d)g9.L(z2, chip.x(), chip.y(), chip.z()), (Quaternionfc)quaternionf, (float)(chip.scale() * z2.Z));

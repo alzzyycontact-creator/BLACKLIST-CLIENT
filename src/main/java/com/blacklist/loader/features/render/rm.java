@@ -104,8 +104,8 @@ implements SelectionOverlay {
                     BlacklistLog.info((String)"BlockOverlay", (String)"Empty or complex selection shape; keeping native outline (limits: {} edges, {} boxes)", (Object[])new Object[]{128, 32});
                 }
             }
-            voxelShape = this.U.update(box, VisualClock.time(), (Double)settings.transition().getValue() / 1000.0);
-            o o2 = this.g == null || voxelShape.bounds() == null ? null : new o(this.k, this.g, voxelShape.bounds().expand(0.002), voxelShape.alpha(), settings.colorMode().is("Theme") ? Theme.accent : (Integer)settings.color().getValue(), (Double)settings.opacity().getValue(), (Double)settings.width().getValue(), (Boolean)settings.fill().getValue() != false ? (Double)settings.fillOpacity().getValue() : 0.0, (Double)settings.glow().getValue());
+            BlockOverlayMotion.Sample sample = this.U.update(box, VisualClock.time(), (Double)settings.transition().getValue() / 1000.0);
+            o o2 = this.g == null || sample.bounds() == null ? null : new o(this.k, this.g, sample.bounds().expand(0.002), sample.alpha(), settings.colorMode().is("Theme") ? Theme.accent : (Integer)settings.color().getValue(), (Double)settings.opacity().getValue(), (Double)settings.width().getValue(), (Boolean)settings.fill().getValue() != false ? (Double)settings.fillOpacity().getValue() : 0.0, (Double)settings.glow().getValue());
             worldRenderState.setData(r, o2);
         }
         catch (RuntimeException runtimeException) {

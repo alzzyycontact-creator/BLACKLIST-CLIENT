@@ -281,11 +281,11 @@ public final class ms {
         if (stringArray == null || stringArray.length < 9) {
             return;
         }
-        RegistryOps registryOps = BuiltinRegistries.createWrapperLookup().getOps(JsonOps.INSTANCE);
+        RegistryOps<com.google.gson.JsonElement> registryOps = BuiltinRegistries.createWrapperLookup().getOps(JsonOps.INSTANCE);
         for (int i2 = 0; i2 < 9; ++i2) {
             if (stringArray[i2] == null || stringArray[i2].isBlank()) continue;
             try {
-                ItemStack itemStack = ItemStack.CODEC.parse(registryOps, (Object)JsonParser.parseString((String)stringArray[i2])).result().orElse(ItemStack.EMPTY);
+                ItemStack itemStack = ItemStack.CODEC.parse(registryOps, JsonParser.parseString(stringArray[i2])).result().orElse(ItemStack.EMPTY);
                 if (itemStack.isEmpty()) continue;
                 s10.u(bl, i2, itemStack);
                 continue;
@@ -297,11 +297,11 @@ public final class ms {
     }
 
     private static String[] m(s s10, boolean bl) {
-        RegistryOps registryOps = BuiltinRegistries.createWrapperLookup().getOps(JsonOps.INSTANCE);
+        RegistryOps<com.google.gson.JsonElement> registryOps = BuiltinRegistries.createWrapperLookup().getOps(JsonOps.INSTANCE);
         String[] stringArray = new String[9];
         for (int i2 = 0; i2 < 9; ++i2) {
             ItemStack itemStack = s10.a(bl, i2);
-            stringArray[i2] = itemStack == null || itemStack.isEmpty() ? "" : ItemStack.CODEC.encodeStart(registryOps, (Object)itemStack).result().map(arg_0 -> ((Gson)C).toJson(arg_0)).orElse("");
+            stringArray[i2] = itemStack == null || itemStack.isEmpty() ? "" : ItemStack.CODEC.encodeStart(registryOps, itemStack).result().map(arg_0 -> ((Gson)C).toJson(arg_0)).orElse("");
         }
         return stringArray;
     }
@@ -321,7 +321,7 @@ public final class ms {
         public String p = "minecraft:stone";
         public String d = "minecraft:cobblestone";
         public String n = "minecraft:diamond";
-        public String c = c.e.q.name();
+        public String c = com.blacklist.loader.features.donut.c.e.q.name();
         public int[] m;
         public String k = "minecraft:tnt";
         public String w = "minecraft:paper";

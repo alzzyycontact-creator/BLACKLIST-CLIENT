@@ -63,7 +63,7 @@ TextRenderer.GlyphDrawer {
     private static final double o = 0.55;
     private static final int j = 0xF000F0;
     private static final int M = 256;
-    private static final Comparator<o> X = Comparator.comparingDouble(o2 -> o2.e).reversed();
+    private static final Comparator<o> X = Comparator.comparingDouble((o o2) -> o2.e).reversed();
     private final o[] S = new o[256];
     private final o[] d = new o[256];
     private int n;
@@ -373,7 +373,8 @@ TextRenderer.GlyphDrawer {
             double d7 = g62.Y + b_2.z + b_2.G - vec3d.y;
             double d8 = g62.Q + d5 * d3 - d4 * d2 - vec3d.z;
             double d9 = d6 * d6 + d7 * d7 + d8 * d8;
-            for (int i2 = n2++; i2 > 0 && this.s[i2 - 1] < d9; --i2) {
+            int i2;
+            for (i2 = n2++; i2 > 0 && this.s[i2 - 1] < d9; --i2) {
                 this.s[i2] = this.s[i2 - 1];
                 this.p[i2] = this.p[i2 - 1];
             }

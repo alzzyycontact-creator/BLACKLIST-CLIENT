@@ -657,9 +657,9 @@ implements ElytraMaceRun {
         sl.c c2 = this.z(sl.d(this.l, com.blacklist.loader.features.combat.b.d(clientPlayerEntity), n2, l5, com.blacklist.loader.features.combat.b.T(clientPlayerEntity), clientPlayerEntity.getEntityInteractionRange(), 160), this.l, n2, l5, clientPlayerEntity, 0.0);
         if (d2 <= d3 + 2.0 && this.l() <= 0) {
             boolean bl;
-            object = new GlideModel.Body().copy(this.l);
-            sl.z(object, com.blacklist.loader.features.combat.b.d(clientPlayerEntity));
-            sl.c c3 = this.z(sl.d(object, com.blacklist.loader.features.combat.b.d(clientPlayerEntity), n2, l5, com.blacklist.loader.features.combat.b.T(clientPlayerEntity), clientPlayerEntity.getEntityInteractionRange(), 160), (GlideModel.Body)object, n2, l5, clientPlayerEntity, 0.0);
+            GlideModel.Body simulated = new GlideModel.Body().copy(this.l);
+            sl.z(simulated, com.blacklist.loader.features.combat.b.d(clientPlayerEntity));
+            sl.c c3 = this.z(sl.d(simulated, com.blacklist.loader.features.combat.b.d(clientPlayerEntity), n2, l5, com.blacklist.loader.features.combat.b.T(clientPlayerEntity), clientPlayerEntity.getEntityInteractionRange(), 160), simulated, n2, l5, clientPlayerEntity, 0.0);
             double d4 = d2 <= d3 ? 0.5 : 0.3;
             boolean bl2 = c2.W() && c2.X() >= 0.0 && c2.X() <= d4;
             boolean bl3 = bl = c3.W() && Math.abs(c3.X() - 0.0) < Math.abs(c2.X() - 0.0);
@@ -771,7 +771,7 @@ implements ElytraMaceRun {
     private void m() {
         ClientPlayerEntity clientPlayerEntity = this.dz.player;
         e.s s10 = this.dO.G();
-        if (s10 == com.blacklist.loader.features.combat.e.s.y || s10 == e.s.k || s10 == e.s.g) {
+        if (s10 == com.blacklist.loader.features.combat.e.s.y || s10 == com.blacklist.loader.features.combat.e.s.k || s10 == com.blacklist.loader.features.combat.e.s.g) {
             this.Z(ElytraMace.State.RECOVER);
             return;
         }

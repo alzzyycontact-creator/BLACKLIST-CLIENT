@@ -173,7 +173,7 @@ implements LightSurvey {
             this.B = List.of();
             return;
         }
-        this.B = this.t.entrySet().stream().sorted(Comparator.comparingDouble(entry -> {
+        this.B = this.t.entrySet().stream().sorted(Comparator.comparingDouble((Map.Entry<Long, List<bz.x>> entry) -> {
             ChunkPos chunkPos = new ChunkPos((Long)entry.getKey());
             double d2 = (double)chunkPos.x - (double)this.a.x;
             double d3 = (double)chunkPos.z - (double)this.a.z;
@@ -192,7 +192,7 @@ implements LightSurvey {
                 int n4 = (int)host.alpha();
                 for (n n5 : this.B) {
                     ChunkPos chunkPos2d = new ChunkPos(n5.F());
-                    if (this.K.getChunkManager().getWorldChunk(chunkPos.x, chunkPos.z) == null) continue;
+                    if (this.K.getChunkManager().getWorldChunk(chunkPos2d.x, chunkPos2d.z) == null) continue;
                     for (bz.x x2 : n5.v()) {
                         if (n2++ < n3) {
                             int n6 = bz.M(x2.m(), n4);

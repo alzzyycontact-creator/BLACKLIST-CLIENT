@@ -187,33 +187,33 @@ public final class UiGoo {
         GpuDevice gpuDevice = RenderSystem.getDevice();
         GpuTexture gpuTexture = gpuDevice.createTexture(() -> "Blacklist menu goo field", 5, TextureFormat.RGBA8, n, n2, 1, 1);
         try {
-            object = new NativeImage(NativeImage.Format.RGBA, n, n2, false);
+            NativeImage image = new NativeImage(NativeImage.Format.RGBA, n, n2, false);
             try {
                 for (int i = 0; i < n2; ++i) {
                     for (int j = 0; j < n; ++j) {
-                        object.setColorArgb(j, i, UiGoo.encode(fArray[i * n + j] / coverage.perUnit()));
+                        image.setColorArgb(j, i, UiGoo.encode(fArray[i * n + j] / coverage.perUnit()));
                     }
                 }
-                gpuDevice.createCommandEncoder().writeToTexture(gpuTexture, object, 0, 0, 0, 0, n, n2, 0, 0);
+                gpuDevice.createCommandEncoder().writeToTexture(gpuTexture, image, 0, 0, 0, 0, n, n2, 0, 0);
                 gpuTextureView = gpuDevice.createTextureView(gpuTexture);
             }
             finally {
-                object.close();
+                image.close();
             }
         }
         catch (RuntimeException runtimeException) {
             gpuTexture.close();
             throw runtimeException;
         }
-        object = new Field(gpuTexture, gpuTextureView, n, n2, coverage.originX(), coverage.originY(), coverage.perUnit());
-        j.put(string2, (Field)object);
+        Field created = new Field(gpuTexture, gpuTextureView, n, n2, coverage.originX(), coverage.originY(), coverage.perUnit());
+        j.put(string2, created);
         if (j.size() > 24) {
             Map.Entry<String, Field> entry = j.entrySet().iterator().next();
             entry.getValue().close();
             j.remove(entry.getKey());
         }
         BlacklistLog.debug("UI", "Goo field for \"{}\": {}x{} texels in {} ms", string, n, n2, (double)Math.round((double)(System.nanoTime() - l) / 100000.0) / 10.0);
-        return object;
+        return created;
     }
 
     public static int encode(float f) {

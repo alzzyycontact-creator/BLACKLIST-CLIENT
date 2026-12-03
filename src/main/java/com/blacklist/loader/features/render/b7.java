@@ -43,11 +43,11 @@ public final class b7 {
     }
 
     public double O() {
-        return Math.min(this.u, this.w);
+        return Math.min(this.uV, this.wV);
     }
 
     public double V() {
-        return Math.max(this.u, this.w);
+        return Math.max(this.uV, this.wV);
     }
 
     public static enum g {

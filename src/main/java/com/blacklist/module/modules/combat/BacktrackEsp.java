@@ -178,8 +178,8 @@ implements WorldVisualEffect {
             entityRenderState.z = this.t.z;
             entityRenderState.displayName = null;
             if (entityRenderState instanceof PlayerEntityRenderState) {
-                vec3d = (PlayerEntityRenderState)entityRenderState;
-                vec3d.playerName = null;
+                PlayerEntityRenderState playerState = (PlayerEntityRenderState)entityRenderState;
+                playerState.playerName = null;
             }
             entityRenderState.leashDatas = null;
             entityRenderState.onFire = false;
@@ -188,14 +188,14 @@ implements WorldVisualEffect {
             this.s = entityRenderState;
         }
         if (((Boolean)this.O.tether.getValue()).booleanValue() && this.v > 0.01) {
-            entityRenderState = vec3d3.add(0.0, this.w * 0.55, 0.0);
+            Vec3d tetherStart = vec3d3.add(0.0, this.w * 0.55, 0.0);
             vec3d = this.t.add(0.0, this.w * 0.55, 0.0);
-            double d3 = Math.min(0.3, entityRenderState.distanceTo(vec3d) * 0.12);
+            double d3 = Math.min(0.3, tetherStart.distanceTo(vec3d) * 0.12);
             for (int i = 0; i <= 24; ++i) {
                 double d4 = (double)i / 24.0;
                 double d5 = Math.pow(0.5 + 0.5 * Math.cos((d4 * 2.5 - d * 1.6) * Math.PI * 2.0), 6.0);
                 double d6 = EffectCurve.smooth(d4 / 0.12) * EffectCurve.smooth((1.0 - d4) / 0.12);
-                this.F.add(entityRenderState.lerp(vec3d, d4).add(0.0, Math.sin(Math.PI * d4) * d3, 0.0), 0.03 * (1.0 + 0.7 * d5) * (0.35 + 0.65 * d6), ColorUtil.fade(ColorUtil.mix(this.n, this.y, d4), this.v * (0.3 + 0.7 * d5)));
+                this.F.add(tetherStart.lerp(vec3d, d4).add(0.0, Math.sin(Math.PI * d4) * d3, 0.0), 0.03 * (1.0 + 0.7 * d5) * (0.35 + 0.65 * d6), ColorUtil.fade(ColorUtil.mix(this.n, this.y, d4), this.v * (0.3 + 0.7 * d5)));
             }
             this.F.join(cameraRenderState.pos);
         }

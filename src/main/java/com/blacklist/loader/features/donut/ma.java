@@ -517,7 +517,7 @@ public final class ma {
             this.l.put(s10.l, s10.j);
             this.G.put(s10.l, s10.b);
             this.v.put(s10.l, s10.t);
-            hashMap = new HashMap();
+            HashMap<Item, Integer> hashMap = new HashMap<>();
             s10.m.forEach((string, n2) -> {
                 Identifier identifier = Identifier.tryParse(string);
                 if (identifier != null && Registries.ITEM.get(identifier) != Items.AIR) {

@@ -358,22 +358,19 @@ extends Module {
             Object object;
             String string2 = null;
             try {
-                object = MemoryStack.stackPush();
+                MemoryStack stack = MemoryStack.stackPush();
                 try {
                     String[] stringArray = new String[]{"*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.tga"};
-                    PointerBuffer pointerBuffer = object.mallocPointer(stringArray.length);
+                    PointerBuffer pointerBuffer = stack.mallocPointer(stringArray.length);
                     for (String string3 : stringArray) {
-                        pointerBuffer.put(object.UTF8((CharSequence)string3));
+                        pointerBuffer.put(stack.UTF8((CharSequence)string3));
                     }
                     pointerBuffer.flip();
                     string2 = TinyFileDialogs.tinyfd_openFileDialog((CharSequence)"Choose a mapart image", (CharSequence)string, (PointerBuffer)pointerBuffer, (CharSequence)"Images", (boolean)false);
                 }
                 finally {
-                    if (object != null) {
-                        object.close();
-                    }
+                    stack.close();
                 }
-                object = string2;
             }
             catch (LinkageError | RuntimeException throwable) {
                 BlacklistLog.warn("Maparts", "File dialog unavailable ({}); type or paste the path instead", throwable.toString());
@@ -388,7 +385,6 @@ extends Module {
                     }
                 });
             }
-            mc.execute(() -> this.v((String)object, consumer));
         }
     }
 

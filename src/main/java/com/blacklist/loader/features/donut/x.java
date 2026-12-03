@@ -238,7 +238,7 @@ public final class x {
             object = new v(slot2, slot3);
             F.put(slot2, (v)object);
         }
-        return object;
+        return (Slot)object;
     }
 
     private static Slot h(Slot slot2, Slot slot3) {
@@ -539,17 +539,17 @@ public final class x {
 
         @Override
         public ItemStack getStack() {
-            return this.H == null ? ItemStack.EMPTY : x.F(this.H.getIndex(), this.H.getStack());
+            return this.H == null ? ItemStack.EMPTY : com.blacklist.loader.features.donut.x.F(this.H.getIndex(), this.H.getStack());
         }
 
         @Override
         public boolean canInsert(ItemStack itemStack) {
-            return this.H != null && !x.B(this) && this.H.canInsert(itemStack);
+            return this.H != null && !com.blacklist.loader.features.donut.x.B(this) && this.H.canInsert(itemStack);
         }
 
         @Override
         public boolean canTakeItems(PlayerEntity playerEntity) {
-            return this.H != null && (!x.B(this) || ma.Q().f(this.H.getIndex(), this.H.getStack()) > 0) && this.H.canTakeItems(playerEntity);
+            return this.H != null && (!com.blacklist.loader.features.donut.x.B(this) || ma.Q().f(this.H.getIndex(), this.H.getStack()) > 0) && this.H.canTakeItems(playerEntity);
         }
 
         @Override

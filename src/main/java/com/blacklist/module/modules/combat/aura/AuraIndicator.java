@@ -128,22 +128,22 @@ public final class AuraIndicator {
         double d = aura.indicatorRange();
         double d4 = minecraftClient.player.getStandingEyeHeight();
         long l2d = minecraftClient.world.getTime();
-        if (n == null || g != minecraftClient.world || P != livingEntity.getId() || y != l || !box.equals((Object)H) || G != d || O != d4 || q != aura.zoneFill()) {
-            HashMap hashMap = new HashMap();
+        if (n == null || g != minecraftClient.world || P != livingEntity.getId() || y != l2d || !box2d.equals((Object)H) || G != d || O != d4 || q != aura.zoneFill()) {
+            HashMap<Long, List<Box>> hashMap = new HashMap<>();
             double d5 = livingEntity.getY();
             ShapeContext shapeContext = ShapeContext.of((Entity)minecraftClient.player);
             HitZoneGeometry.Sampler sampler = (d2, d3) -> {
                 int n = (int)Math.floor(d2);
                 int n2 = (int)Math.floor(d3);
                 long l2 = BlockPos.asLong((int)n, (int)0, (int)n2);
-                List list = hashMap.computeIfAbsent(l2, l2d -> {
+                List<Box> list = hashMap.computeIfAbsent(l2, key -> {
                     ArrayList<Box> arrayList = new ArrayList<Box>();
                     int n3 = (int)Math.floor(d5 - 2.5);
                     while ((double)n3 <= Math.ceil(d5 + 3.1)) {
                         BlockPos blockPos = new BlockPos(n, n3, n2);
                         if (minecraftClient.world.isChunkLoaded(blockPos)) {
-                            for (Box box2d : minecraftClient.world.getBlockState(blockPos).getCollisionShape((BlockView)minecraftClient.world, blockPos, shapeContext).getBoundingBoxes()) {
-                                arrayList.add(box2d.offset((double)n, (double)n3, (double)n2));
+                            for (Box shapeBox : minecraftClient.world.getBlockState(blockPos).getCollisionShape((BlockView)minecraftClient.world, blockPos, shapeContext).getBoundingBoxes()) {
+                                arrayList.add(shapeBox.offset((double)n, (double)n3, (double)n2));
                             }
                         }
                         ++n3;

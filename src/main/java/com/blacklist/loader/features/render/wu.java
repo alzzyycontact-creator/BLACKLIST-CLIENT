@@ -54,7 +54,7 @@ final class wu {
     private int K;
     private final ChunkScanCursor.Source<WorldChunk> A = new ChunkScanCursor.Source<WorldChunk>(){
 
-        public WorldChunk p(int n2, int n3) {
+        public WorldChunk loaded(int n2, int n3) {
             return wu.this.w.getChunkManager().getWorldChunk(n2, n3);
         }
 
@@ -62,7 +62,7 @@ final class wu {
             return wu.this.t.S(ChunkPos.toLong(n2, n3), wu.this.q, wu.this.D.rescanSeconds() * 20L);
         }
 
-        public int O(WorldChunk worldChunk) {
+        public int sections(WorldChunk worldChunk) {
             return worldChunk.getSectionArray().length;
         }
 
@@ -74,17 +74,17 @@ final class wu {
             wu.this.S.E();
         }
 
-        public void Z(WorldChunk worldChunk) {
+        public void begin(WorldChunk worldChunk) {
             this.begin();
             wu.this.S.b(worldChunk);
         }
 
-        public boolean n(WorldChunk worldChunk, int n2) {
+        public boolean candidate(WorldChunk worldChunk, int n2) {
             int n3 = worldChunk.getBottomY() + n2 * 16;
             return (long)n3 + 15L >= (long)wu.this.S.V() && n3 <= wu.this.S.w() && wu.this.S.X(worldChunk, n2);
         }
 
-        public void a(WorldChunk worldChunk, int n2) {
+        public void scan(WorldChunk worldChunk, int n2) {
             int n3;
             int n4 = worldChunk.getBottomY() + n2 * 16;
             ChunkSection chunkSection = worldChunk.getSectionArray()[n2];
