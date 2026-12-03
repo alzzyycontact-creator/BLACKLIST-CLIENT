@@ -40,7 +40,7 @@ extends Module {
     }
 
     public static KnockbackScale scaling() {
-        return W ? (U == null ? null : U.get()) : KnockbackFactory.LOCAL;
+        return W ? (U == null ? null : U.get()) : com.blacklist.loader.features.gameplay.o.E;
     }
 
     public static void useStreamedScaling(Supplier<KnockbackScale> supplier) {

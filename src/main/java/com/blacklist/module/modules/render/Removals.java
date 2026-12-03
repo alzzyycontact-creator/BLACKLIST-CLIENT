@@ -64,11 +64,11 @@ extends Module {
     }
 
     public List<Setting<?>> effectSettings() {
-        return EFFECTS.stream().map(this.W::get).toList();
+        return EFFECTS.stream().<Setting<?>>map(this.W::get).toList();
     }
 
     public List<Setting<?>> soundSettings() {
-        return SOUNDS.stream().map(this.W::get).toList();
+        return SOUNDS.stream().<Setting<?>>map(this.W::get).toList();
     }
 
     public static Removals getInstance() {
@@ -109,7 +109,7 @@ extends Module {
     }
 
     private static RemovalPolicy m() {
-        return b ? (h == null ? null : h.get()) : RemovalFactory.LOCAL;
+        return b ? (h == null ? null : h.get()) : com.blacklist.loader.features.render.w4.B;
     }
 
     public static void useStreamedPolicy(Supplier<RemovalPolicy> supplier) {

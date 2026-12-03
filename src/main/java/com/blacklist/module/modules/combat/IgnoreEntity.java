@@ -40,7 +40,7 @@ extends Module {
     }
 
     private static PlacementPick t() {
-        return R ? (w == null ? null : w.get()) : IgnoreFactory.LOCAL;
+        return R ? (w == null ? null : w.get()) : com.blacklist.loader.features.combat.s8.l;
     }
 
     public static void useStreamedPick(Supplier<PlacementPick> supplier) {

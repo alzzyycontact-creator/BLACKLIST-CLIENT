@@ -55,7 +55,7 @@ extends GenericContainerScreen {
     private void j(int n2) {
         this.w = n2;
         Slot slot = ((GenericContainerScreenHandler)this.handler).getSlot(n2);
-        this.r = (n2 < 54 ? slot : x.displaySlot(this.handler, slot)).getStack().copy();
+        this.r = (n2 < 54 ? slot : com.blacklist.loader.features.donut.x.displaySlot(this.handler, slot)).getStack().copy();
         if (n2 < 54) {
             slot.setStackNoCallbacks(ItemStack.EMPTY);
         }
@@ -155,7 +155,7 @@ extends GenericContainerScreen {
                 this.j(i2);
             } else if (i2 < 54) {
                 ma2.t(i2);
-            } else if (i2 >= 54 && !x.displaySlot(this.handler, slot).getStack().isEmpty() && this.client.player.playerScreenHandler.getCursorStack().isEmpty()) {
+            } else if (i2 >= 54 && !com.blacklist.loader.features.donut.x.displaySlot(this.handler, slot).getStack().isEmpty() && this.client.player.playerScreenHandler.getCursorStack().isEmpty()) {
                 this.j(i2);
             }
             if (this.client.player == null) break;

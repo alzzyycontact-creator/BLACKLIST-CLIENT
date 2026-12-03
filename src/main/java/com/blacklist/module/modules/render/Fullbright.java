@@ -72,7 +72,7 @@ extends Module {
         }
         Object object = W ? (M == null ? null : M.get()) : (brightnessEffect = this.C);
         if (!W && brightnessEffect == null) {
-            this.C = brightnessEffect = BrightnessFactory.create();
+            this.C = brightnessEffect = com.blacklist.loader.features.brightness.f.c();
         }
         if (brightnessEffect != null) {
             brightnessEffect.update(this.U, (String)this.c.getValue());

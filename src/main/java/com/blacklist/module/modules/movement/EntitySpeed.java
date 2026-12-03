@@ -75,7 +75,7 @@ extends Module {
     }
 
     private static VehicleBoost W() {
-        return c ? (M == null ? null : M.get()) : VehicleFactory.LOCAL;
+        return c ? (M == null ? null : M.get()) : com.blacklist.loader.features.gameplay.mf.C;
     }
 
     public static void useStreamedBoost(Supplier<VehicleBoost> supplier) {

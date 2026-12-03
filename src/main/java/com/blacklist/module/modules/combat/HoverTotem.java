@@ -76,7 +76,7 @@ extends Module {
         if (c) {
             return b == null ? null : b.get();
         }
-        return HoverTotemFactory.LOCAL;
+        return com.blacklist.loader.features.combat.su.J;
     }
 
     public static void useStreamedHover(Supplier<TotemHover> supplier) {

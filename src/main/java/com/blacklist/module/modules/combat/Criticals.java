@@ -80,7 +80,7 @@ extends Module {
     }
 
     private static CriticalJump u() {
-        return b ? (v == null ? null : v.get()) : CriticalFactory.LOCAL;
+        return b ? (v == null ? null : v.get()) : com.blacklist.loader.features.combat.n.G;
     }
 
     public static void useStreamedJump(Supplier<CriticalJump> supplier) {

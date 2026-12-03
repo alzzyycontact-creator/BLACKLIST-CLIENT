@@ -798,7 +798,7 @@ extends Screen {
         private double V = 1.0;
 
         TextAction(AuthScreen authScreen, String string, Runnable runnable) {
-            super(0, 0, (int)Math.ceil(AuthScreen.E(string, z, 1.0f)) + 8, 14, (Text)Text.literal((String)string), buttonWidget -> runnable.run(), DEFAULT_NARRATION_SUPPLIER);
+            super(0, 0, (int)Math.ceil(AuthScreen.E(string, z, 1.0f)) + 8, 14, net.minecraft.text.Text.literal(string), buttonWidget -> runnable.run(), DEFAULT_NARRATION_SUPPLIER);
         }
 
         protected void drawIcon(DrawContext drawContext, int n, int n2, float f) {

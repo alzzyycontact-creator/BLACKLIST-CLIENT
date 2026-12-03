@@ -455,7 +455,7 @@ public final class InteractionController {
             ControlServices.clearPlacementsForScreen();
         }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        c.sort(Comparator.comparingInt(attack -> InteractionController.priority(attack.source.getName())).reversed());
+        c.sort(Comparator.comparingInt((Attack attack) -> InteractionController.priority(attack.source.getName())).reversed());
         if (s != null) {
             boolean bl = !w.stream().anyMatch(use -> use.source.isRuntimeActive() && use.valid.getAsBoolean() && InteractionController.priority(use.source.getName()) > InteractionController.priority(InteractionController.k(s))) && InteractionController.O(s) && ControlServices.criticalContinues() && (minecraftClient.player.age == S || !minecraftClient.player.isOnGround()) && c.stream().noneMatch(attack -> InteractionController.O(attack) && InteractionController.priority(InteractionController.k(attack)) > InteractionController.priority(InteractionController.k(s)));
             switch (CriticalTiming.evaluate(minecraftClient.player.age - S, bl, ControlServices.criticalFalling())) {
@@ -476,7 +476,7 @@ public final class InteractionController {
                 }
             }
         }
-        w.sort(Comparator.comparingInt(use -> InteractionController.priority(use.source.getName())).reversed());
+        w.sort(Comparator.comparingInt((Use use) -> InteractionController.priority(use.source.getName())).reversed());
         for (Attack record : List.copyOf(c)) {
             if (w.stream().anyMatch(use -> use.source.isRuntimeActive() && use.valid.getAsBoolean() && InteractionController.priority(use.source.getName()) > InteractionController.priority(InteractionController.k(record)))) {
                 record.rejected.accept("interaction ownership");

@@ -100,7 +100,7 @@ extends Module {
     }
 
     private static PickMargin C() {
-        return d ? (C == null ? null : C.get()) : HitBoxFactory.LOCAL;
+        return d ? (C == null ? null : C.get()) : com.blacklist.loader.features.combat.sc.d;
     }
 
     public static void useStreamedMargin(Supplier<PickMargin> supplier) {

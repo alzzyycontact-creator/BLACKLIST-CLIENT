@@ -37,7 +37,7 @@ extends Module {
         if (customFOV == null || !customFOV.isRuntimeActive()) {
             return f;
         }
-        FovTransform fovTransform = G ? (O == null ? null : O.get()) : FovFactory.LOCAL;
+        FovTransform fovTransform = G ? (O == null ? null : O.get()) : com.blacklist.loader.features.fov.y.s;
         return fovTransform == null ? f : fovTransform.transform(f, ((Double)customFOV.u.getValue()).floatValue());
     }
 

@@ -29,7 +29,7 @@ extends Module {
         if (M == null || !M.isOperational()) {
             return 1.0f;
         }
-        AspectTransform aspectTransform = p ? (m == null ? null : m.get()) : AspectFactory.LOCAL;
+        AspectTransform aspectTransform = p ? (m == null ? null : m.get()) : com.blacklist.loader.features.visuals.o.y;
         return aspectTransform == null ? 1.0f : aspectTransform.factor(((Double)StretchedRes.M.F.getValue()).floatValue());
     }
 

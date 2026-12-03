@@ -259,7 +259,7 @@ implements CasinoRig {
             itemStack6 = lw.n().s((ItemEntity)componentsAccess, (ItemStack)itemStack6);
         }
         if ((componentsAccess = mt.j().M((ItemStack)itemStack6)) != null) {
-            itemStack6 = componentsAccess;
+            itemStack6 = (ItemStack)componentsAccess;
         }
         return itemStack6;
     }
@@ -1031,7 +1031,7 @@ implements CasinoRig {
         if (minecraftClient == null || minecraftClient.player == null) {
             return false;
         }
-        Object obj = screenHandlerType.create(openScreenS2CPacket.getSyncId(), minecraftClient.player.getInventory());
+        ScreenHandler obj = screenHandlerType.create(openScreenS2CPacket.getSyncId(), minecraftClient.player.getInventory());
         if (mt2.e()) {
             ((ScreenHandler)obj).setCursorStack(minecraftClient.player.currentScreenHandler.getCursorStack().copy());
         }

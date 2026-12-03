@@ -119,7 +119,7 @@ extends Module {
     }
 
     private static WaterSurface T() {
-        return U ? (S == null ? null : S.get()) : WaterFactory.LOCAL;
+        return U ? (S == null ? null : S.get()) : com.blacklist.loader.features.gameplay.c.F;
     }
 
     public static void useStreamedSurface(Supplier<WaterSurface> supplier) {

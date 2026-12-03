@@ -55,7 +55,7 @@ extends Module {
     }
 
     private static JumpRearm Z() {
-        return t ? (O == null ? null : O.get()) : RearmFactory.LOCAL;
+        return t ? (O == null ? null : O.get()) : com.blacklist.loader.features.gameplay.d.c;
     }
 
     public static void useStreamedRearm(Supplier<JumpRearm> supplier) {

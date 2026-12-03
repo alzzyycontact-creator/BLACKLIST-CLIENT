@@ -247,7 +247,7 @@ extends Module {
         this.v = "Loading " + string;
         Path path = MenuWallpaper.i();
         p.execute(() -> {
-            List<Object> list = List.of();
+            List<NativeImage> list = List.of();
             try {
                 byte[] byArray;
                 Path path2 = path.resolve(string).normalize();
@@ -258,7 +258,7 @@ extends Module {
                     byArray = inputStream.readNBytes(0x4000001);
                 }
                 long l2 = System.nanoTime();
-                List<Object> list2 = list = MenuWallpaperTexture.levels(MenuWallpaper.L(byArray));
+                List<NativeImage> list2 = list = MenuWallpaperTexture.levels(MenuWallpaper.L(byArray));
                 long l3 = (System.nanoTime() - l2) / 1000000L;
                 MenuWallpaper.getMc().execute(() -> this.y(l, string, list2, l3));
             }

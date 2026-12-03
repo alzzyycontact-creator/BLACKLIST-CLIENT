@@ -45,7 +45,7 @@ extends Module {
     }
 
     private static FoodChoice f() {
-        return u ? (R == null ? null : R.get()) : FoodFactory.LOCAL;
+        return u ? (R == null ? null : R.get()) : com.blacklist.loader.features.gameplay.m9.L;
     }
 
     public static void useStreamedFood(Supplier<FoodChoice> supplier) {

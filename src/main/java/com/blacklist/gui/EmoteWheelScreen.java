@@ -320,7 +320,7 @@ implements ClientInterfaceScreen {
             FontManager.uiDraw(drawContext, string4, -FontManager.uiWidth(string4, role) / 2, n2, n, role);
             n2 += 12;
         }
-        Object object = FontManager.Role.EYEBROW;
+        FontManager.Role object = FontManager.Role.EYEBROW;
         string = EmoteWheelScreen.M(string, object, 78);
         FontManager.uiDraw(drawContext, string, -FontManager.uiWidth(string, object) / 2, n2 + 2, Theme.MUTED, object);
         if (!Double.isNaN(this.k)) {

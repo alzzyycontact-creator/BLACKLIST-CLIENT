@@ -186,7 +186,7 @@ extends PlacementControl.PlacementModule {
     }
 
     private static TrapDenial r() {
-        return f ? (S == null ? null : S.get()) : AntiTrapFactory.LOCAL;
+        return f ? (S == null ? null : S.get()) : com.blacklist.loader.features.combat.m.J;
     }
 
     public static void useStreamedDenial(Supplier<TrapDenial> supplier) {

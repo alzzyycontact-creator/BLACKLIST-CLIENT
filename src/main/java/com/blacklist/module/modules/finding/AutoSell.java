@@ -380,9 +380,8 @@ extends Module {
                 Screen screen = AutoSell.mc.currentScreen;
                 if (!(screen instanceof GenericContainerScreen)) break block2;
                 GenericContainerScreen genericContainerScreen = (GenericContainerScreen)screen;
-                screen = AutoSell.mc.player.currentScreenHandler;
-                if (!(screen instanceof GenericContainerScreenHandler)) break block2;
-                genericContainerScreenHandler = (GenericContainerScreenHandler)screen;
+                if (!(AutoSell.mc.player.currentScreenHandler instanceof GenericContainerScreenHandler handler)) break block2;
+                genericContainerScreenHandler = handler;
                 if (genericContainerScreen.getScreenHandler() == genericContainerScreenHandler && SellCycle.matchesTitle(genericContainerScreen.getTitle().getString(), (String)this.F.getValue())) break block3;
             }
             return null;

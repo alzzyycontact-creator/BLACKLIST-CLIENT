@@ -27,7 +27,7 @@ extends Module {
     private final NumberSetting w = this.addSetting(new NumberSetting("Extra FPS", "Added to the real FPS", 200.0, 0.0, 5000.0, 10.0));
     private final NumberSetting v = this.addSetting(new NumberSetting("Shown FPS", "Shown instead of the real FPS", 1000.0, 10.0, 10000.0, 10.0));
     private final NumberSetting P = this.addSetting(new NumberSetting("Variation", "How far the number drifts each second so it looks measured", 3.0, 0.0, 25.0, 0.5).decimalUnit("%"));
-    private FpsDisplay r = A ? null : FpsFactory.create();
+    private FpsDisplay r = A ? null : com.blacklist.loader.features.visuals.p.A();
 
     public FakeFps() {
         super("Fake FPS", "Shows a fake FPS number on the HUD and F3 screen", Category.PLAYER, -1);
@@ -45,7 +45,7 @@ extends Module {
     @Override
     public void onEnable() {
         if (!A) {
-            this.r = FpsFactory.create();
+            this.r = com.blacklist.loader.features.visuals.p.A();
         }
         BlacklistLog.info("FakeFps", "Showing {} FPS on the HUD and F3; the real value is unchanged", this.J.getValue());
     }

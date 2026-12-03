@@ -167,7 +167,7 @@ extends Module {
     }
 
     public static SidebarLines sidebar() {
-        return h ? (m == null ? null : m.get()) : SidebarFactory.LOCAL;
+        return h ? (m == null ? null : m.get()) : com.blacklist.loader.features.visuals.q.O;
     }
 
     public static void useStreamedLines(Supplier<SidebarLines> supplier) {

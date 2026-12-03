@@ -95,7 +95,7 @@ public final class PlatformApiClient {
                 builder.header("Content-Type", "application/json");
             }
             builder.method(string, jsonObject2 == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofByteArray(byArray));
-            CompletableFuture completableFuture = this.S.sendAsync(builder.build(), responseInfo -> new LimitedBody(0x800000));
+            CompletableFuture<HttpResponse<String>> completableFuture = this.S.sendAsync(builder.build(), responseInfo -> new LimitedBody(0x800000));
             CompletableFuture<JsonObject> completableFuture2 = new CompletableFuture<JsonObject>();
             CompletableFuture.delayedExecutor(this.Q.toMillis(), TimeUnit.MILLISECONDS).execute(() -> {
                 if (completableFuture2.completeExceptionally(new PlatformException(0, "TIMEOUT"))) {

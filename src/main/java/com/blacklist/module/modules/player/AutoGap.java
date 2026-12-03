@@ -48,7 +48,7 @@ extends Module {
     }
 
     private static AppleChoice W() {
-        return r ? (v == null ? null : v.get()) : AppleFactory.LOCAL;
+        return r ? (v == null ? null : v.get()) : com.blacklist.loader.features.gameplay.i.p;
     }
 
     public static void useStreamedApple(Supplier<AppleChoice> supplier) {

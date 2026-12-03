@@ -206,7 +206,7 @@ implements u.w {
         if (this.Q(n2, n3 - 1, n4) || this.Q(n2, n3 + 2, n4)) {
             d2 += 8.0;
         }
-        Iterator<Direction> iterator = this.i.iterator();
+        Iterator<double[]> iterator = this.i.iterator();
         while (iterator.hasNext()) {
             double[] object = iterator.next();
             double d3 = (double)n2 + 0.5 - object[0];

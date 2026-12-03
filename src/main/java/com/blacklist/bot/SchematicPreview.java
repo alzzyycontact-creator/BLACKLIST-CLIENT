@@ -536,7 +536,9 @@ extends Component {
                             n22 = faces.sizes()[n23];
                             n21 = Math.min(n22, n4);
                             int[] nArray8 = faces.pixels()[n23];
-                            nArrayArray[n23] = n21 == n22 ? nArray8 : identityHashMap.computeIfAbsent(nArray8, nArray -> SchematicPreview.downscale(nArray, n22, n21));
+                            final int originalSize = n22;
+                            final int newSize = n21;
+                            nArrayArray[n23] = n21 == n22 ? nArray8 : identityHashMap.computeIfAbsent(nArray8, nArray -> SchematicPreview.downscale(nArray, originalSize, newSize));
                             nArray7[n23] = n21;
                         }
                     }
@@ -665,7 +667,7 @@ extends Component {
                 if (n3 != 0 && bl && n >= 2) {
                     n3 = (byte)(n3 + 3);
                 }
-                byArray[i * n2 + j] = n3;
+                byArray[i * n2 + j] = (byte)n3;
             }
         }
         return byArray;

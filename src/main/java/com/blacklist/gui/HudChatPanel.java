@@ -322,8 +322,8 @@ public final class HudChatPanel {
                 drawContext.disableScissor();
             }
             for (Component component2 : this.T) {
-                if (!(component2 instanceof SettingControl) || !(component = (SettingControl)component2).popupOpen()) continue;
-                component.renderPopup(drawContext, n3, n4);
+                if (!(component2 instanceof SettingControl control) || !control.popupOpen()) continue;
+                control.renderPopup(drawContext, n3, n4);
             }
         }
         finally {

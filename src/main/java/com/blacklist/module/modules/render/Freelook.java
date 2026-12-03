@@ -149,7 +149,7 @@ extends Module {
     }
 
     public static FreelookOrbit orbit() {
-        return t ? (S == null ? null : S.get()) : OrbitFactory.LOCAL;
+        return t ? (S == null ? null : S.get()) : com.blacklist.loader.features.visuals.y.E;
     }
 
     public static void useStreamedOrbit(Supplier<FreelookOrbit> supplier) {

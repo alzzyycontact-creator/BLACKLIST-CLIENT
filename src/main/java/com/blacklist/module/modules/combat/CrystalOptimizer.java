@@ -85,7 +85,7 @@ extends Module {
         if (J) {
             return n == null ? null : n.get();
         }
-        return CrystalOptimizerFactory.LOCAL;
+        return com.blacklist.loader.features.combat.sr.A;
     }
 
     public static void useStreamedRemoval(Supplier<CrystalRemoval> supplier) {

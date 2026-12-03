@@ -98,7 +98,7 @@ extends Module {
     }
 
     public static ParticleGrouping grouping() {
-        return S ? (w == null ? null : w.get()) : ParticleGroupFactory.LOCAL;
+        return S ? (w == null ? null : w.get()) : com.blacklist.loader.features.visuals.t.w;
     }
 
     public static void useStreamedGrouping(Supplier<ParticleGrouping> supplier) {

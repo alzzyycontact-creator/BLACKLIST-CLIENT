@@ -53,7 +53,7 @@ extends Module {
     }
 
     private static EntityTracers d() {
-        return v ? (T == null ? null : T.get()) : TracerFactory.LOCAL;
+        return v ? (T == null ? null : T.get()) : com.blacklist.loader.features.render.rj.q;
     }
 
     public static void useStreamedTracers(Supplier<EntityTracers> supplier) {
@@ -68,7 +68,7 @@ extends Module {
     }
 
     public List<Setting<?>> appearanceSettings() {
-        ArrayList<NumberSetting> arrayList = new ArrayList<NumberSetting>(List.of(this.N));
+        ArrayList<Setting<?>> arrayList = new ArrayList<Setting<?>>(List.of(this.N));
         arrayList.addAll(this.O.paletteSettings());
         arrayList.addAll(this.O.lineSettings());
         return List.copyOf(arrayList);

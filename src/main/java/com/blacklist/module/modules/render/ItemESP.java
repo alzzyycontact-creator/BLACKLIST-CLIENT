@@ -55,7 +55,7 @@ extends Module {
     }
 
     private static DropHighlight h() {
-        return U ? (z == null ? null : z.get()) : ItemEspFactory.LOCAL;
+        return U ? (z == null ? null : z.get()) : com.blacklist.loader.features.render.x.O;
     }
 
     public static void useStreamedDrops(Supplier<DropHighlight> supplier) {

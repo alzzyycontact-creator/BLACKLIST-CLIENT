@@ -171,7 +171,7 @@ implements PlacementPreview.Source {
     }
 
     private static WebPlan H() {
-        return u ? (b == null ? null : b.get()) : WebFactory.LOCAL;
+        return u ? (b == null ? null : b.get()) : com.blacklist.loader.features.combat.k.c;
     }
 
     public static void useStreamedPlan(Supplier<WebPlan> supplier) {

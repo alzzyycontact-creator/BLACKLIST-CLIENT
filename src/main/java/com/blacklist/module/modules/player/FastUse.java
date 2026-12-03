@@ -54,7 +54,7 @@ extends Module {
     }
 
     private static UseInterval p() {
-        return K ? (w == null ? null : w.get()) : UseFactory.LOCAL;
+        return K ? (w == null ? null : w.get()) : com.blacklist.loader.features.gameplay.x.G;
     }
 
     public static void useStreamedInterval(Supplier<UseInterval> supplier) {

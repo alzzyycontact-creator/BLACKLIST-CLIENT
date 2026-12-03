@@ -63,7 +63,7 @@ extends Module {
     }
 
     private static MotionHold f() {
-        return x ? (k == null ? null : k.get()) : HoldFactory.LOCAL;
+        return x ? (k == null ? null : k.get()) : com.blacklist.loader.features.gameplay.z.R;
     }
 
     public static void useStreamedHold(Supplier<MotionHold> supplier) {

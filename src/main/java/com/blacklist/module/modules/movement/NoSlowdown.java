@@ -73,7 +73,7 @@ extends Module {
     }
 
     public static SlowdownRules rules() {
-        return S ? (n == null ? null : n.get()) : SlowdownFactory.LOCAL;
+        return S ? (n == null ? null : n.get()) : com.blacklist.loader.features.gameplay.u.Y;
     }
 
     public static void useStreamedRules(Supplier<SlowdownRules> supplier) {

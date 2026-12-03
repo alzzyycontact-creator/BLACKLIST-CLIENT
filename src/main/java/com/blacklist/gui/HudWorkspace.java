@@ -244,7 +244,7 @@ public final class HudWorkspace {
 
         private static void restoreSetting(Setting<?> setting, Object object) {
             if (!Objects.equals(setting.getValue(), object)) {
-                setting.setValue(object);
+                ((Setting)setting).setValue(object);
             }
         }
 
@@ -282,8 +282,8 @@ public final class HudWorkspace {
             int[] nArray = new int[]{n10 / 2 + 4, 28, 28, 28, n10 - n10 / 2 - 4, 56};
             double d = Math.min(1.0, (double)Math.max(1, n9 - 32) / (double)Arrays.stream(nArray).sum());
             int n11 = bounds2.x() + 6;
-            for (int n722d : nArray) {
-                n6 = Math.max(1, (int)Math.floor((double)n722d * d));
+            for (int width : nArray) {
+                n6 = Math.max(1, (int)Math.floor((double)width * d));
                 arrayList.add(new HudPlacement.Bounds(n11, bounds2.y() + 6, n6, Math.min(30, bounds2.height())));
                 n11 += n6 + 4;
             }

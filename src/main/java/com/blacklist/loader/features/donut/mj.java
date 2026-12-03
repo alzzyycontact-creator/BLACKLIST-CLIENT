@@ -476,8 +476,8 @@ public final class mj {
             int n3;
             MapIdComponent mapIdComponent;
             object = this.S.get(i2);
-            MapIdComponent mapIdComponent2 = mapIdComponent = ((ItemStack)object).isOf(Items.FILLED_MAP) ? object.get(DataComponentTypes.MAP_ID) : null;
-            int n4 = this.hasImportedTemplates() ? (mapIdComponent == null ? -1 : this.x(mapIdComponent.id())) : (n3 = I[i2]);
+            MapIdComponent mapIdComponent2 = mapIdComponent = ((ItemStack)object).isOf(Items.FILLED_MAP) ? ((ItemStack)object).get(DataComponentTypes.MAP_ID) : null;
+            n3 = this.hasImportedTemplates() ? (mapIdComponent == null ? -1 : this.x(mapIdComponent.id())) : I[i2];
             if (n3 < 1 || n3 > 10) continue;
             boolean bl = blArray[n3] = mapIdComponent != null;
             if (!blArray[n3]) continue;
@@ -488,7 +488,7 @@ public final class mj {
             this.x = false;
         }
         if (!((n)(object = new n(ly2.l(), ly2.n(), ly2.z(), ly2.E(), ly2.h(), ly2.H(), ly2.F(), n2))).equals(this.s)) {
-            this.s = object;
+            this.s = (n)object;
             this.R = ly2.i() ? ly2.D(blArray) : ly2.I(blArray);
         }
         return this.x ? -1 : this.R;

@@ -36,7 +36,7 @@ extends Module {
         if (!l) {
             return false;
         }
-        WeatherEffect weatherEffect = D ? (j == null ? null : j.get()) : WeatherFactory.LOCAL;
+        WeatherEffect weatherEffect = D ? (j == null ? null : j.get()) : com.blacklist.loader.features.weather.u.H;
         return weatherEffect != null && weatherEffect.hidden();
     }
 

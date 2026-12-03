@@ -19,7 +19,7 @@ public final class o {
     public static final List<String> Q = ElytraPilot.PRICE_LIMITS;
     public static final List<String> w = ElytraPilot.TRIP_BUDGETS;
     private static final Pattern y = Pattern.compile("^auction \\(page (\\d+)\\)$");
-    private static final Pattern a = Pattern.compile("^\\$\\s*([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([kmbt]?)$");
+    private static final Pattern PRICE_PATTERN = Pattern.compile("^\\$\\s*([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([kmbt]?)$");
     private static final Pattern p = Pattern.compile("\\$\\s*([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([kmbt]?)(?![a-z0-9])");
 
     private o() {
@@ -30,7 +30,7 @@ public final class o {
     }
 
     public static String u(a a2) {
-        return a2 == com.blacklist.loader.features.automation.o.a.P ? "ah firework rocket" : "ah bottle o' enchanting";
+        return a2 == a.P ? "ah firework rocket" : "ah bottle o' enchanting";
     }
 
     public static int h(String string) {
@@ -52,7 +52,7 @@ public final class o {
         }
         long l5 = -1L;
         for (String string : list) {
-            Matcher matcher = a.matcher(o.u(string));
+            Matcher matcher = PRICE_PATTERN.matcher(o.u(string));
             if (!matcher.matches()) continue;
             if (l5 >= 0L) {
                 return -1L;
@@ -178,7 +178,7 @@ public final class o {
     }
 
     public static long O(String string, a a2) {
-        boolean bl = a2 == com.blacklist.loader.features.automation.o.a.P;
+        boolean bl = a2 == a.P;
         return switch (string) {
             case "Cheap" -> {
                 if (bl) {

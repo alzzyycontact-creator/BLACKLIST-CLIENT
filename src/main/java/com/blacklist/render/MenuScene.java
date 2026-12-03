@@ -64,9 +64,9 @@ public final class MenuScene {
         Identifier identifier;
         if (g != PostEffects.resourceGeneration) {
             g = PostEffects.resourceGeneration;
-            identifier = MinecraftClient.getInstance().getResourceManager();
-            Z = identifier.getResource(L).isPresent();
-            e = identifier.getResource(K).isPresent();
+            var resources = MinecraftClient.getInstance().getResourceManager();
+            Z = resources.getResource(L).isPresent();
+            e = resources.getResource(K).isPresent();
             if (!Z) {
                 BlacklistLog.warn("Menu", "Logo texture missing; monochrome waves remain available, retry after resource reload", new Object[0]);
             }

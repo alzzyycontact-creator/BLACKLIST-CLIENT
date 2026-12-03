@@ -44,7 +44,7 @@ extends Module {
     }
 
     public static ItemPoseModel poseModel() {
-        return u ? (B == null ? null : B.get()) : ItemPhysicFactory.LOCAL;
+        return u ? (B == null ? null : B.get()) : com.blacklist.loader.features.visuals.f.c;
     }
 
     public static void useStreamedPose(Supplier<ItemPoseModel> supplier) {

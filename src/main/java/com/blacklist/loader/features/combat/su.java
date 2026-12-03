@@ -35,7 +35,7 @@ implements TotemHover {
         if (playerInput == null || !s_.K(combatLocalPlayerAccessor.blacklistWasSprinting(), playerInput.forward(), playerInput.backward(), playerInput.left(), playerInput.right(), playerInput.jump(), playerInput.sneak())) {
             return;
         }
-        Object obj = handledScreen.getScreenHandler();
+        ScreenHandler obj = handledScreen.getScreenHandler();
         if (!(obj == minecraftClient.player.currentScreenHandler && ((ScreenHandler)obj).canUse(minecraftClient.player) && ((ScreenHandler)obj).getCursorStack().isEmpty() && minecraftClient.player.playerScreenHandler.getCursorStack().isEmpty())) {
             return;
         }

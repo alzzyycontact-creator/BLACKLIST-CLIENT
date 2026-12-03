@@ -43,7 +43,7 @@ extends Module {
         if (hideArmour == null || !hideArmour.isOperational()) {
             return false;
         }
-        Object object = J ? (U == null ? null : U.get()) : (armourVisibility = ArmourFactory.LOCAL);
+        Object object = J ? (U == null ? null : U.get()) : (armourVisibility = com.blacklist.loader.features.visuals.e.r);
         if (armourVisibility == null) {
             return false;
         }

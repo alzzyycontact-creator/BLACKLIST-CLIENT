@@ -30,9 +30,8 @@ public final class CombatVisualTarget {
         if (livingEntity == null && (string.equals("Auto") || string.equals("Combat"))) {
             livingEntity = VisualRuntime.target();
         }
-        if (livingEntity == null && (string.equals("Auto") || string.equals("Crosshair")) && (hitResult = minecraftClient.crosshairTarget) instanceof EntityHitResult && (hitResult = (aura = (EntityHitResult)hitResult).getEntity()) instanceof LivingEntity) {
-            LivingEntity livingEntity2;
-            livingEntity = livingEntity2 = (LivingEntity)hitResult;
+        if (livingEntity == null && (string.equals("Auto") || string.equals("Crosshair")) && minecraftClient.crosshairTarget instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target) {
+            livingEntity = target;
         }
         return livingEntity != null && livingEntity.isAlive() && livingEntity.getEntityWorld() == minecraftClient.world && minecraftClient.player != null && livingEntity.squaredDistanceTo((Entity)minecraftClient.player) < 4096.0 ? livingEntity : null;
     }

@@ -110,7 +110,7 @@ extends Module {
     }
 
     private static TotemSwap d() {
-        return W ? (t == null ? null : t.get()) : TotemFactory.LOCAL;
+        return W ? (t == null ? null : t.get()) : com.blacklist.loader.features.combat.z.q;
     }
 
     public static void useStreamedSwap(Supplier<TotemSwap> supplier) {
