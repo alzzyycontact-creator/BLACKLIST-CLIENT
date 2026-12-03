@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value={ParticleManager.class})
 public class HitFxParticleMixin {
-    @Inject(method={"addParticle"}, at={@At(value="HEAD")}, cancellable=true)
+    @Inject(method={"addParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)Lnet/minecraft/client/particle/Particle;"}, at={@At(value="HEAD")}, cancellable=true)
     private void suppressVanillaParticles(ParticleEffect particleEffect, double d, double d2, double d3, double d4, double d5, double d6, CallbackInfoReturnable<Particle> callbackInfoReturnable) {
         ParticleType particleType = particleEffect.getType();
         HitFX hitFX = HitFX.getInstance();

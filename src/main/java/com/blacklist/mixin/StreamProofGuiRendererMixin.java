@@ -37,7 +37,7 @@ public abstract class StreamProofGuiRendererMixin {
         return framebuffer != null ? framebuffer : (Framebuffer)operation.call(new Object[]{minecraftClient});
     }
 
-    @Inject(method={"render"}, at={@At(value="HEAD")})
+    @Inject(method={"render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V"}, at={@At(value="HEAD")})
     private void blacklist$guiFog(GpuBufferSlice gpuBufferSlice, CallbackInfo callbackInfo) {
         StreamProofRuntime.guiFog(this, gpuBufferSlice);
     }

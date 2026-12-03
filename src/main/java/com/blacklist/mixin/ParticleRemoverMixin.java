@@ -29,12 +29,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={ParticleManager.class})
 public abstract class ParticleRemoverMixin {
-    @WrapWithCondition(method={"addParticle"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/particle/ParticleManager;addParticle(Lnet/minecraft/client/particle/Particle;)V")})
+    @WrapWithCondition(method={"addParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)Lnet/minecraft/client/particle/Particle;"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/particle/ParticleManager;addParticle(Lnet/minecraft/client/particle/Particle;)V")})
     private boolean i(ParticleManager particleManager, Particle particle, @Local(argsOnly=true) ParticleEffect particleEffect) {
         return particleEffect == null || !ParticleRemover.hides(particleEffect.getType());
     }
 
-    @Inject(method={"addParticle"}, at={@At(value="HEAD")}, cancellable=true)
+    @Inject(method={"addParticle(Lnet/minecraft/client/particle/Particle;)V"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklist$terrain(Particle particle, CallbackInfo callbackInfo) {
         if (particle instanceof BlockDustParticle && ParticleRemover.hidesTerrain()) {
             callbackInfo.cancel();

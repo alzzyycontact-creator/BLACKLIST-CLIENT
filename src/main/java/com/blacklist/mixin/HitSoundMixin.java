@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value={SoundSystem.class})
 public class HitSoundMixin {
-    @Inject(method={"play"}, at={@At(value="HEAD")}, cancellable=true)
+    @Inject(method={"play(Lnet/minecraft/client/sound/SoundInstance;)Lnet/minecraft/client/sound/SoundSystem$PlayResult;"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistMuteVanillaHit(SoundInstance soundInstance, CallbackInfoReturnable<SoundSystem.PlayResult> callbackInfoReturnable) {
         HitSounds hitSounds = HitSounds.getInstance();
         if (hitSounds != null && hitSounds.shouldMuteVanillaHit(soundInstance)) {

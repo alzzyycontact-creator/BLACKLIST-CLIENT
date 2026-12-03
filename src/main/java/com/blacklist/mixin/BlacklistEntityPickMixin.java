@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value={ClientPlayerEntity.class})
 public class BlacklistEntityPickMixin {
-    @ModifyExpressionValue(method={"getCrosshairTarget"}, at={@At(value="FIELD", target="Lnet/minecraft/predicate/entity/EntityPredicates;CAN_HIT:Ljava/util/function/Predicate;")})
+    @ModifyExpressionValue(method={"getCrosshairTarget(Lnet/minecraft/entity/Entity;DDF)Lnet/minecraft/util/hit/HitResult;"}, at={@At(value="FIELD", target="Lnet/minecraft/predicate/entity/EntityPredicates;CAN_HIT:Ljava/util/function/Predicate;")})
     private static Predicate<Entity> Y(Predicate<Entity> predicate) {
         if (!MinecraftClient.getInstance().options.useKey.isPressed()) {
             return predicate;
@@ -30,7 +30,7 @@ public class BlacklistEntityPickMixin {
         return predicate.and(entity -> !IgnoreEntity.ignores(entity));
     }
 
-    @ModifyExpressionValue(method={"getCrosshairTarget"}, at={@At(value="FIELD", target="Lnet/minecraft/predicate/entity/EntityPredicates;CAN_HIT:Ljava/util/function/Predicate;")})
+    @ModifyExpressionValue(method={"getCrosshairTarget(FLnet/minecraft/entity/Entity;)Lnet/minecraft/util/hit/HitResult;"}, at={@At(value="FIELD", target="Lnet/minecraft/predicate/entity/EntityPredicates;CAN_HIT:Ljava/util/function/Predicate;")})
     private Predicate<Entity> T(Predicate<Entity> predicate) {
         return BlacklistEntityPickMixin.Y(predicate);
     }

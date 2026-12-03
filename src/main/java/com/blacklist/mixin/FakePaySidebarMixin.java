@@ -51,7 +51,7 @@ public class FakePaySidebarMixin {
         return FakePay.sidebarMoney(mutableText, (Text)Team.decorateName((AbstractTeam)team, (Text)scoreboardEntry.name()), scoreboardEntry.owner(), team == null ? "" : team.getName());
     }
 
-    @Inject(method={"renderScoreboardSidebar"}, at={@At(value="RETURN")})
+    @Inject(method={"renderScoreboardSidebar(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/scoreboard/ScoreboardObjective;)V"}, at={@At(value="RETURN")})
     private void diagnoseMoney(DrawContext drawContext, ScoreboardObjective scoreboardObjective, CallbackInfo callbackInfo) {
         FakePay.diagnoseSidebar(scoreboardObjective);
     }

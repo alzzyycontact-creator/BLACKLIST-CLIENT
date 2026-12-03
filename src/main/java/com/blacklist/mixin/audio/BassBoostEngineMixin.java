@@ -46,12 +46,12 @@ public abstract class BassBoostEngineMixin {
     @Final
     private Map<SoundInstance, Channel.SourceManager> sources;
 
-    @Inject(method={"tick"}, at={@At(value="HEAD")})
+    @Inject(method={"tick(Z)V"}, at={@At(value="HEAD")})
     private void blacklist$syncBassBoost(boolean bl, CallbackInfo callbackInfo) {
         BassBoostAudio.sync(BassBooster.tuning(), (Executor)this.taskQueue, this.sources);
     }
 
-    @WrapOperation(method={"play"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/sound/Channel$SourceManager;run(Ljava/util/function/Consumer;)V", ordinal=0)})
+    @WrapOperation(method={"play(Lnet/minecraft/client/sound/SoundInstance;)Lnet/minecraft/client/sound/SoundSystem$PlayResult;"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/sound/Channel$SourceManager;run(Ljava/util/function/Consumer;)V", ordinal=0)})
     private void q(Channel.SourceManager sourceManager, Consumer<Source> consumer, Operation<Void> operation, SoundInstance soundInstance) {
         operation.call(new Object[]{sourceManager, consumer});
         BassBoostAudio.started(soundInstance, sourceManager);

@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={ConnectScreen.class})
 public abstract class AutoReconnectConnectMixin {
-    @Inject(method={"connect"}, at={@At(value="HEAD")})
+    @Inject(method={"connect(Lnet/minecraft/client/gui/screen/Screen;Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/network/ServerAddress;Lnet/minecraft/client/network/ServerInfo;ZLnet/minecraft/client/network/CookieStorage;)V"}, at={@At(value="HEAD")})
     private static void blacklistRememberServer(Screen screen, MinecraftClient minecraftClient, ServerAddress serverAddress, ServerInfo serverInfo, boolean bl, CookieStorage cookieStorage, CallbackInfo callbackInfo) {
         AutoReconnect.remember(serverAddress, serverInfo);
     }
