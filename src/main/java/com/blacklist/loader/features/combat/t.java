@@ -204,7 +204,7 @@ public final class t {
         ClientPlayerEntity clientPlayerEntity = MinecraftClient.getInstance().player;
         Comparator<LivingEntity> comparator = Comparator.comparingDouble(clientPlayerEntity::squaredDistanceTo);
         return switch (string) {
-            case "Health" -> Comparator.comparingDouble(livingEntity -> livingEntity.getHealth() + livingEntity.getAbsorptionAmount()).thenComparing(comparator);
+            case "Health" -> Comparator.comparingDouble((LivingEntity livingEntity) -> livingEntity.getHealth() + livingEntity.getAbsorptionAmount()).thenComparing(comparator);
             case "FOV" -> Comparator.comparingDouble(t::L).thenComparing(comparator);
             case "Armor" -> Comparator.comparingDouble(LivingEntity::getArmor).thenComparingDouble(livingEntity -> livingEntity.getHealth() + livingEntity.getAbsorptionAmount());
             default -> comparator;

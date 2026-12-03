@@ -78,7 +78,7 @@ implements HandFlames {
             this.m = PostEffects.resourceGeneration;
         }
         if (minecraftClient.player != null) {
-            l[] lArray = minecraftClient.player.getEntityPos();
+            Vec3d lArray = minecraftClient.player.getEntityPos();
             if (this.H != null && this.H.squaredDistanceTo((Vec3d)lArray) > 64.0) {
                 l[] lArray2 = this.f;
                 int n2 = lArray2.length;

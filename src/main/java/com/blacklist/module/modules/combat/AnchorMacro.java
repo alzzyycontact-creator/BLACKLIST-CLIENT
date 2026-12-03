@@ -108,8 +108,8 @@ extends Module {
         if (!InteractionController.allowed() || !mc.isWindowFocused() || AnchorMacro.mc.player.isUsingItem() || AnchorMacro.mc.player.shouldCancelInteraction() || !((hitResult = AnchorMacro.mc.crosshairTarget) instanceof BlockHitResult) || (blockHitResult = (BlockHitResult)hitResult).getType() != HitResult.Type.BLOCK) {
             return null;
         }
-        hitResult = blockHitResult.getBlockPos();
-        if (!AnchorMacro.mc.world.getBlockState((BlockPos)hitResult).isOf(Blocks.RESPAWN_ANCHOR) || Boolean.TRUE.equals(AnchorMacro.mc.world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, (BlockPos)hitResult))) {
+        BlockPos position = blockHitResult.getBlockPos();
+        if (!AnchorMacro.mc.world.getBlockState(position).isOf(Blocks.RESPAWN_ANCHOR) || Boolean.TRUE.equals(AnchorMacro.mc.world.getEnvironmentAttributes().getAttributeValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, position))) {
             return null;
         }
         return blockHitResult;

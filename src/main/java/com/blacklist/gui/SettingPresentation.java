@@ -82,7 +82,7 @@ public final class SettingPresentation {
      * WARNING - void declaration
      */
     public static List<Group> groups(Module module) {
-        List<Setting> list;
+        List<Setting<?>> list;
         Object object;
         if (module instanceof SkyControls) {
             SkyControls skyControls = (SkyControls)module;
@@ -414,8 +414,7 @@ public final class SettingPresentation {
             object = (ChunkFinderModule)module;
             arrayList.add(new Group("Detection", ((ChunkFinderModule)object).detectionSettings()));
             if (object instanceof BaseFinder) {
-                list = (BaseFinder)object;
-                arrayList.add(new Group("Diagnostics", ((BaseFinder)((Object)list)).diagnosticSettings()));
+                arrayList.add(new Group("Diagnostics", ((BaseFinder)object).diagnosticSettings()));
             }
             arrayList.add(new Group("Scanning", ((ChunkFinderModule)object).scanSettings()));
             arrayList.add(new Group("Markers", ((ChunkFinderModule)object).markerSettings()));

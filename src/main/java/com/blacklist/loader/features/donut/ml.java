@@ -462,22 +462,22 @@ public final class ml {
             return false;
         }
         Generic3x3ContainerScreenHandler generic3x3ContainerScreenHandler = (Generic3x3ContainerScreenHandler)object;
-        object = new HashMap();
+        Map<Integer, Integer> counts = new HashMap<>();
         for (Slot object2 : generic3x3ContainerScreenHandler.slots) {
             if (object2 == null || object2.inventory instanceof PlayerInventory) continue;
-            ml.h((Map<Integer, Integer>)object, object2.getStack());
+            ml.h(counts, object2.getStack());
         }
         if (generic3x3ContainerScreenHandler.syncId != this.Q) {
             this.Q = generic3x3ContainerScreenHandler.syncId;
-            this.d = object;
+            this.d = counts;
             return false;
         }
-        for (Map.Entry entry : object.entrySet()) {
+        for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
             int n2;
             if (!this.M.containsKey(entry.getKey()) || (n2 = Math.max(0, (Integer)entry.getValue() - this.d.getOrDefault(entry.getKey(), 0))) <= 0) continue;
             this.f.merge((Integer)entry.getKey(), n2, Integer::sum);
         }
-        this.d = object;
+        this.d = counts;
         for (Map.Entry entry : this.M.entrySet()) {
             if (this.f.getOrDefault(entry.getKey(), 0) >= (Integer)entry.getValue()) continue;
             return false;

@@ -194,7 +194,7 @@ implements PearlThrows {
         }
         object = this.L.getEntityPos();
         this.F = this.x == null || ((Vec3d)object).squaredDistanceTo(this.x) > 16.0 ? Vec3d.ZERO : ((Vec3d)object).subtract(this.x);
-        this.x = object;
+        this.x = (Vec3d)object;
         this.W();
         boolean bl = this.P.H();
         mm.l l5 = this.P.S();
@@ -357,7 +357,7 @@ implements PearlThrows {
         if (InteractionController.canAim((Module)this.w)) {
             this.W(this.Y, this.W);
         }
-        InteractionController.requestUse((Module)this.w, (Runnable)(this.L() ? this::A : this::X), this::H);
+        InteractionController.requestUse((Module)this.w, this.L() ? this::A : this::X, this::H);
     }
 
     private boolean H() {

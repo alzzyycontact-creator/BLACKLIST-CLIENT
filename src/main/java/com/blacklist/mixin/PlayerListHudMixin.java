@@ -51,7 +51,7 @@ public class PlayerListHudMixin {
         PlayerListHud playerListHud = (PlayerListHud)(Object)this;
         UUID uUID = minecraftClient.getSession().getUuidOrNull();
         UUID uUID2 = minecraftClient.player == null ? null : minecraftClient.player.getUuid();
-        List list = (List)callbackInfoReturnable.getReturnValue();
+        List<PlayerListEntry> list = callbackInfoReturnable.getReturnValue();
         List<PlayerListEntry> list2 = fakeRank.tabOrder(list, playerListEntry -> playerListEntry.getProfile().id().equals(uUID) || playerListEntry.getProfile().id().equals(uUID2), playerListEntry -> playerListHud.getPlayerName(playerListEntry).getString());
         if (list2 != list) {
             callbackInfoReturnable.setReturnValue(list2);

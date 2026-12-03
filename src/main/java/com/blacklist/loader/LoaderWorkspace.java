@@ -133,7 +133,7 @@ extends ModuleRegistry {
         NotificationManager.getInstance().init();
         AuraIndicator.init();
         MaceIndicator.init();
-        ResourceLoader.get((ResourceType)ResourceType.CLIENT_RESOURCES).registerReloader(Identifier.of((String)"blacklist-client", (String)"loader-ui"), (ResourceReloader)new SimpleResourceReloader<Boolean>(this){
+        ResourceLoader.get((ResourceType)ResourceType.CLIENT_RESOURCES).registerReloader(Identifier.of((String)"blacklist-client", (String)"loader-ui"), (ResourceReloader)new SimpleResourceReloader<Boolean>(){
 
             protected Boolean prepare(ResourceReloader.Store store) {
                 return Boolean.TRUE;
@@ -256,18 +256,18 @@ extends ModuleRegistry {
         }
         LegitMode.set(bl);
         if (bl) {
-            minecraftClient = new ArrayList();
+            ArrayList<String> suspended = new ArrayList<>();
             for (Module module : this.getModules()) {
                 if (!LegitMode.pauses(module) || !module.isEnabled()) continue;
                 module.suspendForDisconnect();
-                minecraftClient.add(module.getName());
+                suspended.add(module.getName());
             }
             EatingControl.clear();
             CameraState.clear();
             RotationController.clear();
             InteractionController.clear();
             CombatPortSupport.clear();
-            BlacklistLog.info("Legit mode", "On; suspended {} and kept their preferences", minecraftClient);
+            BlacklistLog.info("Legit mode", "On; suspended {} and kept their preferences", suspended);
         } else {
             BlacklistLog.info("Legit mode", "Off; enabled modules resume on the next tick", new Object[0]);
         }

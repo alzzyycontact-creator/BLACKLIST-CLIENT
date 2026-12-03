@@ -159,8 +159,8 @@ public class HandledScreenMixin {
         if (slot == null) {
             return;
         }
-        if (click.x() - (double)this.x >= (double)slot.x && click.x() - (double)this.x < (double)(slot.x + 16) && click.y() - (double)this.y >= (double)slot.y && click.y() - (double)this.y < (double)(slot.y + 16) && !(iterator = ((HandledScreen)(Object)this).getScreenHandler().getCursorStack()).isEmpty()) {
-            RigHooks.addRodPhantom(this.B((ItemStack)iterator));
+        if (click.x() - (double)this.x >= (double)slot.x && click.x() - (double)this.x < (double)(slot.x + 16) && click.y() - (double)this.y >= (double)slot.y && click.y() - (double)this.y < (double)(slot.y + 16) && !((HandledScreen)(Object)this).getScreenHandler().getCursorStack().isEmpty()) {
+            RigHooks.addRodPhantom(this.B(((HandledScreen)(Object)this).getScreenHandler().getCursorStack()));
         }
     }
 

@@ -68,9 +68,9 @@ public final class wn {
             this.Y(this.J.keySet().iterator().next());
         }
         v[] vArray2d = this.J.computeIfAbsent(l9, l5 -> {
-            v[] vArray2d = new v[this.Y + 2];
-            Arrays.fill((Object[])vArray2d, (Object)v.d);
-            return vArray2d;
+            v[] created = new v[this.Y + 2];
+            Arrays.fill(created, v.d);
+            return created;
         });
         int n7 = 0;
         for (n6 = 0; n6 < vArray2d.length; ++n6) {
@@ -141,7 +141,7 @@ public final class wn {
         if (list.isEmpty()) {
             throw new IllegalArgumentException("Empty candidate group");
         }
-        return list.stream().min(Comparator.comparingDouble(l5 -> {
+        return list.stream().min(Comparator.comparingDouble((Long l5) -> {
             ChunkPos chunkPos = new ChunkPos((long)l5);
             double d2 = (double)chunkPos.x - (double)n2;
             double d3 = (double)chunkPos.z - (double)n3;

@@ -153,7 +153,7 @@ public final class UiState {
                         continue block29;
                     }
                     case "hud": {
-                        JsonObject jsonObject3;
+                        com.google.gson.JsonArray jsonObject3;
                         for (Map.Entry entry2 : jsonElement.getAsJsonObject().entrySet()) {
                             try {
                                 jsonObject3 = ((JsonElement)entry2.getValue()).getAsJsonArray();

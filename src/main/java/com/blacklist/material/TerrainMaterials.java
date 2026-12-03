@@ -539,9 +539,9 @@ public final class TerrainMaterials {
                 this.I = gpuDevice.createTextureView(this.s);
                 this.S = gpuDevice.createTextureView(this.F);
             }
-            gpuDevice = RenderSystem.getDevice().createCommandEncoder();
-            gpuDevice.copyTextureToTexture(framebuffer.getColorAttachment(), this.s, 0, 0, 0, 0, 0, framebuffer.textureWidth, framebuffer.textureHeight);
-            gpuDevice.copyTextureToTexture(framebuffer.getDepthAttachment(), this.F, 0, 0, 0, 0, 0, framebuffer.textureWidth, framebuffer.textureHeight);
+            var encoder = RenderSystem.getDevice().createCommandEncoder();
+            encoder.copyTextureToTexture(framebuffer.getColorAttachment(), this.s, 0, 0, 0, 0, 0, framebuffer.textureWidth, framebuffer.textureHeight);
+            encoder.copyTextureToTexture(framebuffer.getDepthAttachment(), this.F, 0, 0, 0, 0, 0, framebuffer.textureWidth, framebuffer.textureHeight);
         }
 
         private void h() {

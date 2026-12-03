@@ -212,7 +212,7 @@ public final class CasinoGames {
 
                 @Override
                 public String getModeLabel(String string) {
-                    return this.T(Integer.parseInt(string));
+                    return EquipmentModule.this.T(Integer.parseInt(string));
                 }
             });
             this.action("Side Bind", "Advance to the next winner", this::U);
@@ -959,13 +959,13 @@ public final class CasinoGames {
 
             @Override
             public List<String> getVisibleModes() {
-                int n = this.t();
+                int n = BlackjackGame.this.t();
                 return Arrays.stream(g).filter(string -> string.equals("Dealer") || CasinoGames.M(string) < n).toList();
             }
 
             @Override
             public String getModeLabel(String string) {
-                return string.equals("Player") && this.t() > 1 ? "Hand 1" : string;
+                return string.equals("Player") && BlackjackGame.this.t() > 1 ? "Hand 1" : string;
             }
         });
 

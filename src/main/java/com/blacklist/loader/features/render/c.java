@@ -75,7 +75,7 @@ implements CrystalModels {
             int n3 = ColorUtil.mix((int)n2, (int)ColorUtil.alpha((int)-1, (double)((double)(n2 >>> 24) / 255.0)), (double)0.35);
             CosmeticGeometry cosmeticGeometry = new CosmeticGeometry(render3D, f2.L, new Quaternionf(), i2.D, bl);
             if (!bl && f2.b) {
-                String string = new CosmeticGeometry(render3D, f2.f, new Quaternionf(), 1.0, false);
+                CosmeticGeometry string = new CosmeticGeometry(render3D, f2.f, new Quaternionf(), 1.0, false);
                 string.box(0.0, 0.125, 0.0, 0.375, 0.125, 0.375, -14278098);
                 string.ring(0.27, 0.012, new Quaternionf(), n2);
             }

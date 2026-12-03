@@ -56,7 +56,7 @@ implements CropHarvest {
             host.status("No mature crops in reach");
             return;
         }
-        Iterator<BlockPos> iterator = blockPos2;
+        BlockPos iterator = blockPos2;
         NativeMining.request((WorldAutomation)host.module(), iterator, (double)d2, (boolean)host.legit(), (float)35.0f, (boolean)false, () -> zd.d(iterator));
     }
 

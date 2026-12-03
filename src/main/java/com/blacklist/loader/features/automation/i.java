@@ -1165,7 +1165,7 @@ implements PilotFlight {
             BlacklistLog.info((String)this.U(), (String)"Stop task {} timed out", (Object[])new Object[]{this.qS});
             if (bl) {
                 this.y.l("it took too long");
-                this.G.add(this.qS == com.blacklist.loader.features.automation.i.h.T ? com.blacklist.loader.features.automation.o.a.P : o.a.i);
+                this.G.add(this.qS == com.blacklist.loader.features.automation.i.h.T ? com.blacklist.loader.features.automation.o.a.P : com.blacklist.loader.features.automation.o.a.i);
             }
             this.J();
             return;
@@ -1272,7 +1272,7 @@ implements PilotFlight {
      */
     private h S(boolean var1_1) {
         ClientPlayerEntity var2_2 = this.O.player;
-        if ((var2_2.getHungerManager().getFoodLevel() <= 10 || var2_2.getHealth() < 15.0f && var2_2.getHungerManager().getFoodLevel() < 20) && com.blacklist.loader.features.automation.g.E((Predicate<ItemStack>)i::W) >= 0 && this.l()) {
+        if ((var2_2.getHungerManager().getFoodLevel() <= 10 || var2_2.getHealth() < 15.0f && var2_2.getHungerManager().getFoodLevel() < 20) && com.blacklist.loader.features.automation.g.E((Predicate<ItemStack>)com.blacklist.loader.features.automation.i::W) >= 0 && this.l()) {
             return com.blacklist.loader.features.automation.i.h.X;
         }
         int var3_3 = this.vg();
@@ -1634,7 +1634,7 @@ implements PilotFlight {
         Box box = this.O.player.getBoundingBox().expand(9.0, 4.0, 9.0);
         for (Entity entity2 : this.O.world.getOtherEntities(this.O.player, box, entity -> entity.isAlive() && entity instanceof Monster)) {
             Object object;
-            if (entity2 instanceof Angerable && !(object = (Angerable)((Object)entity2)).hasAngerTime() || !(entity2 instanceof LivingEntity) || !this.O.player.canSee((Entity)(object = (LivingEntity)entity2))) continue;
+            if (entity2 instanceof Angerable angerable && !angerable.hasAngerTime() || !(entity2 instanceof LivingEntity) || !this.O.player.canSee(entity2)) continue;
             return true;
         }
         return false;

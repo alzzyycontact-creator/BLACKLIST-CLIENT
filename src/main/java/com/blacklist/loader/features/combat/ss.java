@@ -30,6 +30,8 @@
  */
 package com.blacklist.loader.features.combat;
 
+import net.minecraft.entity.Entity;
+
 import com.blacklist.control.CameraState;
 import com.blacklist.control.InteractionController;
 import com.blacklist.control.MovementControl;
@@ -259,7 +261,7 @@ implements AuraControl {
         }
         float var24_21 = 1.25f;
         if (var23_20) {
-            Vec3d var25_22 = RotationMath.toward((Vec3d)st.O(var18_17));
+            AuraRotation var25_22 = RotationMath.toward((Vec3d)st.O(var18_17));
             var24_21 = Math.max(var24_21, (float)this.P.ticksToReach(var16_15, var25_22) + 0.35f);
             var24_21 = Math.max(var24_21, var7_7 ? 1.0f : 4.5f);
         }

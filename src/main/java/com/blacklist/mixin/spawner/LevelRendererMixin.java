@@ -100,8 +100,8 @@ public abstract class LevelRendererMixin {
         SpawnerHooks.recordRenderWork(collection2.size(), n);
         for (BlockEntityRenderState blockEntityRenderState2 : worldRenderState.blockEntityRenderStates) {
             if (!(blockEntityRenderState2 instanceof MobSpawnerBlockEntityRenderState)) continue;
-            blockPos = (MobSpawnerBlockEntityRenderState)blockEntityRenderState2;
-            if (blockPos.displayEntityRenderState == null || !SpawnerHooks.rendersSpawner(blockEntityRenderState2.pos)) continue;
+            MobSpawnerBlockEntityRenderState spawnerState = (MobSpawnerBlockEntityRenderState)blockEntityRenderState2;
+            if (spawnerState.displayEntityRenderState == null || !SpawnerHooks.rendersSpawner(blockEntityRenderState2.pos)) continue;
             int n2 = LightmapTextureManager.getBlockLightCoordinates((int)blockEntityRenderState2.lightmapCoordinates);
             int n3 = LightmapTextureManager.getSkyLightCoordinates((int)blockEntityRenderState2.lightmapCoordinates);
             for (Direction direction : Direction.values()) {
@@ -111,7 +111,7 @@ public abstract class LevelRendererMixin {
                 n2 = Math.max(n2, LightmapTextureManager.getBlockLightCoordinates((int)n4));
                 n3 = Math.max(n3, LightmapTextureManager.getSkyLightCoordinates((int)n4));
             }
-            blockPos.displayEntityRenderState.light = blockEntityRenderState2.lightmapCoordinates = LightmapTextureManager.pack((int)n2, (int)n3);
+            spawnerState.displayEntityRenderState.light = blockEntityRenderState2.lightmapCoordinates = LightmapTextureManager.pack((int)n2, (int)n3);
         }
     }
 }

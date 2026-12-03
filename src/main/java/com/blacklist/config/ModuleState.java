@@ -55,7 +55,7 @@ public record ModuleState(boolean enabled, int keybind, Map<Setting<?>, Object> 
         }
         jsonElement = jsonObject.has("settings") ? jsonObject.getAsJsonObject("settings") : new JsonObject();
         LinkedHashMap<Setting, Object> linkedHashMap = new LinkedHashMap<Setting, Object>();
-        for (Map.Entry entry : jsonElement.entrySet()) {
+        for (Map.Entry<String, JsonElement> entry : jsonElement.getAsJsonObject().entrySet()) {
             Setting setting2 = module.getSettings().stream().filter(setting -> setting.getName().equals(entry.getKey())).findFirst().orElse(null);
             if (setting2 == null) {
                 BlacklistLog.info("Config", "Unknown setting {}.{} ignored; its value is kept for future saves", module.getName(), entry.getKey());
@@ -74,7 +74,7 @@ public record ModuleState(boolean enabled, int keybind, Map<Setting<?>, Object> 
     public void apply(Module module) {
         boolean bl = module.isEnabled();
         int n = module.getKeyBind();
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        LinkedHashMap<Setting<?>, Object> linkedHashMap = new LinkedHashMap<>();
         for (Setting<?> object2 : module.getSettings()) {
             linkedHashMap.put(object2, object2.getValue());
         }
@@ -83,7 +83,7 @@ public record ModuleState(boolean enabled, int keybind, Map<Setting<?>, Object> 
                 module.disable();
             }
             module.setKeyBind(this.keybind);
-            this.settings.forEach((setting, object) -> setting.setValue(object));
+            this.settings.forEach((setting, object) -> ((Setting)setting).setValue(object));
             module.setEnabled(this.enabled);
         }
         catch (RuntimeException runtimeException) {
