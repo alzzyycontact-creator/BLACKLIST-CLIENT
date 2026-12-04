@@ -33,7 +33,6 @@ public final class WorldSmoke {
     public static void paperRendered() {
         if (Boolean.getBoolean("blacklist.smoke.world") && stage == 40 && effectIndex == 5 && !paperDrawn) {
             paperDrawn = true;
-            screenshotPending = "world-hit-bl.png";
         }
     }
     public static void finisherRendered() {
@@ -162,6 +161,10 @@ public final class WorldSmoke {
             }
             ++travelTicks;
             if (FINISHERS[effectIndex].equals("BL") && travelTicks == 37) screenshotPending = "world-kill-bl.png";
+            // Photograph paper after it has had time to spread, without an unrelated
+            // finisher obscuring it. Submission is still asserted independently.
+            if (effectIndex == 5 && finisherDrawn && travelTicks >= 4) kill.clear();
+            if (effectIndex == 5 && paperDrawn && travelTicks == 10) screenshotPending = "world-hit-bl.png";
             int minimumTicks = FINISHERS[effectIndex].equals("BL") ? 45 : (effectIndex == 5 ? 16 : 8);
             if (travelTicks >= minimumTicks && finisherDrawn && (effectIndex != 5 || paperDrawn)) {
                 BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
