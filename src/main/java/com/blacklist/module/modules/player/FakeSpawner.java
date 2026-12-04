@@ -69,6 +69,7 @@ extends Module {
     private final ModeSetting[] O = new ModeSetting[3];
     public final NumberSetting count = this.addSetting(new NumberSetting("Preview Count", "Count for a standalone menu preview", 1.0, 1.0, 5000.0, 1.0));
     public final BooleanSetting glint = this.addSetting(new BooleanSetting("Enchant Glint", "Show an enchantment glint on spawner items", false));
+    public final BooleanSetting captureDonutApiKey = this.addSetting(new BooleanSetting("Capture Donut API Key", "Allow capturing a DonutSMP API key from server messages; stored locally", false));
     private final Map<String, NumberSetting> p = new LinkedHashMap<String, NumberSetting>();
     private boolean U;
     private String f = "\u00a7dSpawner";

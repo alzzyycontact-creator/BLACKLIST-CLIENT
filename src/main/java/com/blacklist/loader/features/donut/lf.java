@@ -54,6 +54,9 @@ public final class lf {
     }
 
     public void observeChat(Text text) {
+        FakeSpawner spawner = FakeSpawner.getInstance();
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (spawner == null || !spawner.captureDonutApiKey.getValue() || client == null || client.getCurrentServerEntry() == null || !trustedDonutServer(client.getCurrentServerEntry().address)) return;
         if (text == null) {
             return;
         }
@@ -73,6 +76,14 @@ public final class lf {
         fakeSpawner.setDonutApiKey(string3);
         fakeSpawner.saveLocalPreferences();
         lf.f("DonutSMP API token captured", Formatting.GREEN);
+    }
+
+    static boolean trustedDonutServer(String address) {
+        if (address == null) return false;
+        String host = address.trim().toLowerCase(Locale.ROOT);
+        int colon = host.indexOf(':');
+        if (colon >= 0) host = host.substring(0, colon);
+        return host.equals("donutsmp.net") || host.endsWith(".donutsmp.net");
     }
 
     public void tick() {

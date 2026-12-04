@@ -1,0 +1,33 @@
+# Security review notes for 2.3.6
+
+This is a limited source review and is **not** a malware-free certification.
+
+* The reported AES/GCM and Windows CryptUnprotectData calls are in the account
+  vault implementation: they decrypt the client’s own encrypted vault and its
+  system-protected key. The current MicrosoftAccounts backend is disabled and
+  does not instantiate the vault. These cryptographic operations were not
+  removed or replaced with plaintext: that would weaken account storage.
+* The reported Agent-Class string was used to inspect other JAR manifests, not
+  to register an agent. The inspection code was disabled already; the unused
+  inspection and debugger code has now been removed.
+* The previous distribution included encrypted copies of feature classes and a
+  dynamic class loader. The matching feature source is also compiled normally
+  in the JAR. The encrypted copies and loader have been replaced with a fixed
+  allowlist of the compiled implementations. Unknown group names are rejected.
+  The old manifest's signature was not verified; it is no longer used.
+* The image associates an HTTP body publisher with account protection. The
+  protection source contains no HTTP requests; other, separate code does make
+  network requests. A static match alone does not prove exfiltration, nor does
+  this review prove that no other security issue exists.
+* DonutSMP's optional auction feature previously captured API-like keys from
+  chat without consent. New captures are now off by default and require the
+  Fake Spawner "Capture Donut API Key" setting and a DonutSMP server hostname.
+  If enabled, that API key is saved locally in fake-spawner-local.json and sent
+  as a bearer token to api.donutsmp.net for price requests. Hostnames alone do
+  not authenticate chat messages; enable this only on a server you trust.
+* No in-game update downloader/checker is active. Offline account switching is
+  distinct from Microsoft sign-in, which remains unavailable in this build.
+
+Do not treat a lower scanner count as proof of safety. Review the source and
+scan the exact published JAR independently before using it. Existing API keys
+potentially exposed to untrusted servers should be revoked and replaced.
