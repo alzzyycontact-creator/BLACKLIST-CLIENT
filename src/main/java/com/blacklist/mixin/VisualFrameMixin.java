@@ -87,6 +87,11 @@ public class VisualFrameMixin {
     @Inject(method={"render"}, at={@At(value="INVOKE", shift=At.Shift.AFTER, target="Lnet/minecraft/client/gui/render/GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V")})
     private void blacklistAfterGui(CallbackInfo callbackInfo) {
         StreamProofRuntime.afterGui();
+        if (Boolean.getBoolean("blacklist.smoke.mainMenu") && com.blacklist.gui.MainMenu.takeSmokeScreenshotRequest()) {
+            var client = net.minecraft.client.MinecraftClient.getInstance();
+            net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(client.runDirectory,
+                    "menu-maybach.png", client.getFramebuffer(), 1, text -> {});
+        }
     }
 }
 
