@@ -11,7 +11,7 @@ package com.blacklist.config;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.blacklist.config.IsraelMode;
+import com.blacklist.config.SignatureMode;
 import com.blacklist.config.BlacklistPreset;
 import com.blacklist.config.SettingBinds;
 import com.blacklist.gui.ClickGuiMotion;
@@ -85,7 +85,7 @@ public final class MenuPreferences {
     public boolean softParticles = true;
     public PostEffects.Quality effectsQuality = PostEffects.Quality.Medium;
     public String skySource = "World";
-    public IsraelMode israelMode = new IsraelMode();
+    public SignatureMode signatureMode = new SignatureMode();
     public BlacklistPreset blacklistPreset = new BlacklistPreset();
     public SettingBinds settingBinds = new SettingBinds();
     private final Set<String> Q = new LinkedHashSet<String>();
@@ -166,7 +166,7 @@ public final class MenuPreferences {
     public void rename(String string, String string2) {
         Long l;
         Profiles.safeName(string2);
-        this.israelMode.profileChanged(string, string2);
+        this.signatureMode.profileChanged(string, string2);
         this.blacklistPreset.profileChanged(string, string2);
         if (this.Q.remove(string)) {
             this.Q.add(string2);
@@ -239,7 +239,7 @@ public final class MenuPreferences {
         JsonArray jsonArray3 = new JsonArray();
         this.Y.forEach(arg_0 -> ((JsonArray)jsonArray3).add(arg_0));
         jsonObject.add("hudLocks", (JsonElement)jsonArray3);
-        jsonObject.add("israelMode", (JsonElement)this.israelMode.save());
+        jsonObject.add("signatureMode", (JsonElement)this.signatureMode.save());
         jsonObject.add("blacklistPreset", (JsonElement)this.blacklistPreset.save());
         jsonObject.add("settingBinds", (JsonElement)this.settingBinds.save());
         return jsonObject;
@@ -633,12 +633,13 @@ public final class MenuPreferences {
             BlacklistLog.warn("Input", "Invalid setting shortcuts ignored: {}", runtimeException.toString());
         }
         try {
-            if (jsonObject.has("israelMode")) {
-                menuPreferences.israelMode = IsraelMode.load(jsonObject.getAsJsonObject("israelMode"));
+            String presetKey = jsonObject.has("signatureMode") ? "signatureMode" : "israelMode";
+            if (jsonObject.has(presetKey)) {
+                menuPreferences.signatureMode = SignatureMode.load(jsonObject.getAsJsonObject(presetKey));
             }
         }
         catch (RuntimeException runtimeException) {
-            BlacklistLog.warn("Israel mode", "Invalid local preference ignored: {}", runtimeException.toString());
+            BlacklistLog.warn("Signature Mode", "Invalid local preference ignored: {}", runtimeException.toString());
         }
         string = jsonObject.has("blacklistPreset") ? "blacklistPreset" : "moonMode";
         try {

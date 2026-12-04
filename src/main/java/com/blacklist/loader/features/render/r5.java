@@ -72,7 +72,7 @@ public final class r5 {
                 i = null;
                 F.U(x);
                 g.U(x);
-                BlacklistLog.error((String)"Crosshair", (String)"Image upload failed; using Star of David until the module is re-enabled", (Throwable)runtimeException);
+                BlacklistLog.error((String)"Crosshair", (String)"Image upload failed; using Hex Star until the module is re-enabled", (Throwable)runtimeException);
                 return null;
             }
             r10.B = f2;
@@ -96,7 +96,7 @@ public final class r5 {
     private static w g() {
         Optional<Resource> resource = MinecraftClient.getInstance().getResourceManager().getResource(u);
         if (resource.isEmpty()) {
-            BlacklistLog.warn("Crosshair", "{} is not in the mod; using Star of David", u);
+            BlacklistLog.warn("Crosshair", "{} is not in the mod; using Hex Star", u);
             return null;
         }
         try (InputStream input = resource.get().getInputStream()) {
@@ -104,7 +104,7 @@ public final class r5 {
             BlacklistLog.info("Crosshair", "Loaded {} ({}), kept at {}x{}", u, image.z(), image.R().E(), image.R().n());
             return image.R();
         } catch (IOException | RuntimeException e) {
-            BlacklistLog.warn("Crosshair", "Could not read {}; using Star of David: {}", u, e.toString());
+            BlacklistLog.warn("Crosshair", "Could not read {}; using Hex Star: {}", u, e.toString());
             return null;
         }
     }

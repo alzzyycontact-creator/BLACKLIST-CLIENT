@@ -170,21 +170,21 @@ public final class MenuServices {
         MenuServices.savePreferencesLater();
     }
 
-    public static boolean setIsraelMode(boolean bl) {
+    public static boolean setSignatureMode(boolean bl) {
         MenuPreferences menuPreferences = MenuServices.preferences();
         List<Module> list = MenuServices.getModules();
         String string = MenuServices.getActiveProfile();
         if (bl && menuPreferences.blacklistPreset.enabled() && !menuPreferences.blacklistPreset.setEnabled(false, list, string, MenuServices::savePreferences)) {
             return false;
         }
-        return menuPreferences.israelMode.setEnabled(bl, list, string, MenuServices::savePreferences);
+        return menuPreferences.signatureMode.setEnabled(bl, list, string, MenuServices::savePreferences);
     }
 
     public static boolean setBlacklistPreset(boolean bl) {
         MenuPreferences menuPreferences = MenuServices.preferences();
         List<Module> list = MenuServices.getModules();
         String string = MenuServices.getActiveProfile();
-        if (bl && menuPreferences.israelMode.enabled() && !menuPreferences.israelMode.setEnabled(false, list, string, MenuServices::savePreferences)) {
+        if (bl && menuPreferences.signatureMode.enabled() && !menuPreferences.signatureMode.setEnabled(false, list, string, MenuServices::savePreferences)) {
             return false;
         }
         return menuPreferences.blacklistPreset.setEnabled(bl, list, string, MenuServices::savePreferences);

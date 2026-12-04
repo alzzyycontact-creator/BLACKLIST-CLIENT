@@ -27,6 +27,7 @@ import com.blacklist.module.modules.combat.AnchorTap;
 import com.blacklist.module.modules.combat.AntiKnockback;
 import com.blacklist.module.modules.combat.AntiTrap;
 import com.blacklist.module.modules.combat.AutoAnchor;
+import com.blacklist.module.modules.combat.CrystalAnchor;
 import com.blacklist.module.modules.combat.AutoCart;
 import com.blacklist.module.modules.combat.AutoClicker;
 import com.blacklist.module.modules.combat.AutoCrystal;
@@ -208,6 +209,7 @@ public final class ClientModules {
         consumer.accept(new AnchorTap());
         consumer.accept(new AnchorMacro());
         consumer.accept(new AutoAnchor());
+        consumer.accept(new CrystalAnchor());
         consumer.accept(new AutoCart());
         consumer.accept(new AntiTrap());
         consumer.accept(new AutoWeb());

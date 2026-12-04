@@ -24,6 +24,12 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Validate Blacklist sky shader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools
+          glslangValidator -S frag src/main/resources/assets/blacklist/shaders/sky/blacklist_flag.fsh
+
       - name: Run the client in a virtual display
         id: smoke
         continue-on-error: true

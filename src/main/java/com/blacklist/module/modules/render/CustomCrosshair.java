@@ -46,14 +46,14 @@ public final class CustomCrosshair
 extends Module {
     public static final String IMAGE = "Tung Tung";
     public static final String DRAW = "Draw Your Own";
-    public static final List<String> SHAPES = List.of("Star of David", "67", "Draw Your Own", "Cross", "Dot", "Heart", "Star", "Crown");
-    public static final List<String> STROKED = List.of("Star of David", "Cross");
+    public static final List<String> SHAPES = List.of("Hex Star", "67", "Draw Your Own", "Cross", "Dot", "Heart", "Star", "Crown");
+    public static final List<String> STROKED = List.of("Hex Star", "Cross");
     private static final Map<String, String> K = Map.of("6-7", "67", "Custom Image", "Tung Tung");
     private static final boolean w = CustomCrosshair.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<CrosshairPainter> b;
     private static Supplier<CrosshairPainter> F;
     private static CustomCrosshair U;
-    private final ModeSetting z = this.addSetting(new ModeSetting(this, "Style", "Crosshair geometry", "Star of David", (String[])Stream.concat(SHAPES.stream(), Stream.of("Tung Tung")).toArray(String[]::new)){
+    private final ModeSetting z = this.addSetting(new ModeSetting(this, "Style", "Crosshair geometry", "Hex Star", (String[])Stream.concat(SHAPES.stream(), Stream.of("Tung Tung")).toArray(String[]::new)){
 
         @Override
         public boolean acceptsValue(String string) {

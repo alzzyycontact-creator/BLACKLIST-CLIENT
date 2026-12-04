@@ -50,7 +50,7 @@ implements CrosshairPainter {
         if (y2 != null) {
             gm.d(drawContext, n2, n3, y2, n4, n6, d2);
         } else {
-            gm.q(drawContext, n2, n3, bl ? "Star of David" : string, n4, n5, crosshairDrawing, n6, bl2, d2, bl3);
+            gm.q(drawContext, n2, n3, bl ? "Hex Star" : string, n4, n5, crosshairDrawing, n6, bl2, d2, bl3);
         }
     }
 

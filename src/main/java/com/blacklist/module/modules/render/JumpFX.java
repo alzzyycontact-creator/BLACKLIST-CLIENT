@@ -34,7 +34,7 @@ extends Module {
     private static Supplier<JumpEffects> x;
     private static Supplier<JumpEffects> F;
     private static JumpFX W;
-    private final ModeSetting B = this.addSetting(new ModeSetting("Mode", "Terrain outlines, stars and Clarity jump effects", "Star of David", "Terrain", "Star of David", "Ripple", "Shockwave", "Rune", "Bloom", "Corona", "Vortex", "Spectrum", "Cloud", "End Rod", "Crit", "Flame", "Soul Flame", "Happy Villager"));
+    private final ModeSetting B = this.addSetting(new ModeSetting("Mode", "Terrain outlines, stars and Clarity jump effects", "Hex Star", "Terrain", "Hex Star", "Ripple", "Shockwave", "Rune", "Bloom", "Corona", "Vortex", "Spectrum", "Cloud", "End Rod", "Crit", "Flame", "Soul Flame", "Happy Villager"));
     private final ModeSetting d = this.addSetting(new ModeSetting("Trigger", "Movement transition", "Land", "Jump", "Land", "Both"));
     private final NumberSetting f = this.addSetting(new NumberSetting("Maximum Radius", "Blocks", 1.0, 1.0, 8.0, 0.25));
     private final NumberSetting o = this.addSetting(new NumberSetting("Pulse Duration", "Seconds", 1.0, 0.3, 3.0, 0.05));
@@ -114,7 +114,7 @@ extends Module {
     }
 
     private boolean s() {
-        return this.B.is("Terrain") || this.B.is("Star of David");
+        return this.B.is("Terrain") || this.B.is("Hex Star");
     }
 
     private void r() {

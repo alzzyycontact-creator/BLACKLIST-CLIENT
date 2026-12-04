@@ -82,7 +82,7 @@ implements CustomSkyPass {
                 this.h = customSky.mode();
                 this.z = this.m.computeIfAbsent(this.h, string -> switch (string) {
                     case "Ocean" -> new q();
-                    case "Israel Flag" -> new p();
+                    case "Blacklist Flag" -> new p();
                     default -> new f();
                 });
                 BlacklistLog.info((String)"Sky", (String)"Sky mode switched: {}; resource generation={}", (Object[])new Object[]{this.h, this.K});

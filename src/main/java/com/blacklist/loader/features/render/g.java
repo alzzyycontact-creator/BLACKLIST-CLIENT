@@ -123,7 +123,7 @@ implements TargetEffect {
         if (this.i.style().is("Halo")) {
             return d2 + 0.22;
         }
-        return this.i.style().is("Star of David") && Double.isFinite(this.u) ? this.u : d2 * 0.65;
+        return this.i.style().is("Hex Star") && Double.isFinite(this.u) ? this.u : d2 * 0.65;
     }
 
     public ParticleEmitter P(TargetEffect.Settings settings, int n2, double d2, double d3) {
@@ -131,7 +131,7 @@ implements TargetEffect {
         this.r.owner = 2;
         this.r.count = n2;
         this.r.shape = ParticleEmitter.Shape.CYLINDER;
-        boolean bl = settings.style().is("Star of David");
+        boolean bl = settings.style().is("Hex Star");
         boolean bl2 = settings.style().is("Holo Diamonds");
         boolean bl3 = settings.style().is("Lightning");
         this.r.width = this.r.depth = (d2 * 0.75 + 0.35) * (bl || bl2 ? 2.6 : 2.0);
@@ -268,7 +268,7 @@ implements TargetEffect {
             this.p(vec3d, d4, d5, d3, n2, n3);
         } else if (settings.style().is("Scanner")) {
             this.u(vec3d, d4, d5, d3, n2, n3);
-        } else if (settings.style().is("Star of David")) {
+        } else if (settings.style().is("Hex Star")) {
             this.X(vec3d, d4, d5, d3, n2, n3);
         } else {
             Vec3d vec3d3 = vec3d.add(0.0, d5 + 0.22 + Math.sin(d3 * 0.6) * 0.045, 0.0);

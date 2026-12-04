@@ -43,6 +43,13 @@ public record ModuleProfileState(boolean enabled, int keybind, Map<Setting<?>, O
             jsonObject = GameplayConfigMigration.jesusProfile(jsonObject);
         }
         JsonObject jsonObject3 = jsonObject2 = (jsonObject = jsonObject.deepCopy()).has("settings") ? jsonObject.getAsJsonObject("settings") : new JsonObject();
+        // Preserve older profiles when named cosmetics are rebranded.
+        if (module.getName().equals("CustomSky")) {
+            renameMode(jsonObject2, "Sky Style", "Israel Flag", "Blacklist Flag");
+        }
+        if (java.util.Set.of("CustomCrosshair", "TargetAura", "JumpFX", "KillFX").contains(module.getName())) {
+            renameMode(jsonObject2, module.getName().equals("JumpFX") ? "Mode" : "Style", "Star of David", "Hex Star");
+        }
         if (module instanceof AutoClicker) {
             AutoClicker.migrate(jsonObject2);
         }
@@ -63,6 +70,12 @@ public record ModuleProfileState(boolean enabled, int keybind, Map<Setting<?>, O
         }
         jsonObject.add("settings", (JsonElement)jsonObject2);
         return jsonObject;
+    }
+
+    private static void renameMode(JsonObject settings, String name, String oldValue, String newValue) {
+        JsonElement value = settings.get(name);
+        if (value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isString()
+                && oldValue.equals(value.getAsString())) settings.addProperty(name, newValue);
     }
 
     public void apply(Module module) {

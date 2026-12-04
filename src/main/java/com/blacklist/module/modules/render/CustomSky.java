@@ -35,7 +35,7 @@ extends Module {
     private static Supplier<CustomSkyPass> s;
     private static CustomSky K;
     private final CustomSkyPass l = F ? null : new com.blacklist.loader.features.render.rn();
-    private final ModeSetting g = this.addSetting(new ModeSetting("Sky Style", "World sky effect", "Nebula", "Nebula", "Ocean", "Israel Flag"));
+    private final ModeSetting g = this.addSetting(new ModeSetting("Sky Style", "World sky effect", "Nebula", "Nebula", "Ocean", "Blacklist Flag"));
     private final NumberSetting h = this.addSetting(new NumberSetting("Animation Speed", "Effect motion speed; zero freezes it", 0.5, 0.0, 2.0, 0.1));
     private final BooleanSetting R = this.addSetting(new BooleanSetting("Stars", "Keep a star field visible in the custom sky", true));
     private final NumberSetting x = this.addSetting(new NumberSetting("Star Brightness", "Star field brightness", 0.65, 0.0, 1.0, 0.05));
@@ -150,7 +150,7 @@ extends Module {
     }
 
     public boolean proceduralStars() {
-        return !this.g.is("Israel Flag");
+        return !this.g.is("Blacklist Flag");
     }
 
     public boolean nebula() {
@@ -291,7 +291,7 @@ extends Module {
         if (this.g.is("Ocean")) {
             return this.M((Integer)this.G.getValue(), (Integer)this.G.getValue());
         }
-        if (this.g.is("Israel Flag")) {
+        if (this.g.is("Blacklist Flag")) {
             return this.M(-1, -1);
         }
         return this.M(this.x(-16251885), this.x(-15265755));
@@ -315,7 +315,7 @@ extends Module {
     }
 
     public float stars() {
-        return !this.g.is("Israel Flag") && (Boolean)this.R.getValue() != false ? ((Double)this.x.getValue()).floatValue() : 0.0f;
+        return !this.g.is("Blacklist Flag") && (Boolean)this.R.getValue() != false ? ((Double)this.x.getValue()).floatValue() : 0.0f;
     }
 
     public boolean clouds() {

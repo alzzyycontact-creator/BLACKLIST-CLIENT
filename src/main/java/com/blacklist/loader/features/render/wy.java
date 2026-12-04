@@ -93,7 +93,7 @@ public final class wy {
     private Area p() {
         double d2 = this.y.W;
         return switch (this.y.D) {
-            case "Star of David" -> {
+            case "Hex Star" -> {
                 double var5_4 = Math.max(d2 - this.x, d2 / 2.0) / 2.0;
                 double var7_6 = Math.floor(var5_4 * this.y.G) / this.y.G;
                 double var9_8 = this.y.G < 1.0 || var7_6 <= 0.0 ? var5_4 : var7_6;

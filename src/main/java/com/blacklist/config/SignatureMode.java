@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
 
-public final class IsraelMode {
+public final class SignatureMode {
     private static final Gson S = new Gson();
     private boolean J;
     private boolean y;
@@ -54,12 +54,12 @@ public final class IsraelMode {
         return jsonObject;
     }
 
-    public static IsraelMode load(JsonObject jsonObject) {
-        IsraelMode israelMode = new IsraelMode();
+    public static SignatureMode load(JsonObject jsonObject) {
+        SignatureMode signatureMode = new SignatureMode();
         try {
             JsonObject jsonObject2;
             if (!Profiles.bool(jsonObject.get("active"))) {
-                return israelMode;
+                return signatureMode;
             }
             String string = Profiles.safeName(Profiles.text(jsonObject, "profile", 128));
             JsonObject jsonObject3 = jsonObject.getAsJsonObject("previous");
@@ -72,14 +72,25 @@ public final class IsraelMode {
                 ChinaHat.migrate(jsonObject4);
                 ChinaHat.addMissingHats(jsonObject4);
             }
-            israelMode.J = true;
-            israelMode.G = string;
-            israelMode.T = jsonObject3.deepCopy();
+            migrateMode(jsonObject3, "CustomSky", "Sky Style", "Israel Flag", "Blacklist Flag");
+            migrateMode(jsonObject3, "JumpFX", "Mode", "Star of David", "Hex Star");
+            signatureMode.J = true;
+            signatureMode.G = string;
+            signatureMode.T = jsonObject3.deepCopy();
         }
         catch (RuntimeException runtimeException) {
-            BlacklistLog.warn("Israel mode", "Invalid local restore journal ignored; profile values retained: {}", runtimeException.toString());
+            BlacklistLog.warn("Signature Mode", "Invalid local restore journal ignored; profile values retained: {}", runtimeException.toString());
         }
-        return israelMode;
+        return signatureMode;
+    }
+
+    private static void migrateMode(JsonObject journal, String module, String key, String oldValue, String newValue) {
+        JsonObject saved = journal.getAsJsonObject(module);
+        if (saved == null || !saved.has("settings") || !saved.get("settings").isJsonObject()) return;
+        JsonObject settings = saved.getAsJsonObject("settings");
+        JsonElement value = settings.get(key);
+        if (value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isString()
+                && oldValue.equals(value.getAsString())) settings.addProperty(key, newValue);
     }
 
     private static <T extends Module> T q(List<Module> list, Class<T> clazz) {
@@ -87,16 +98,16 @@ public final class IsraelMode {
     }
 
     private static List<Target> i(List<Module> list) {
-        CustomSky customSky = IsraelMode.q(list, CustomSky.class);
-        ChinaHat chinaHat = IsraelMode.q(list, ChinaHat.class);
-        JumpFX jumpFX = IsraelMode.q(list, JumpFX.class);
-        HitFX hitFX = IsraelMode.q(list, HitFX.class);
+        CustomSky customSky = SignatureMode.q(list, CustomSky.class);
+        ChinaHat chinaHat = SignatureMode.q(list, ChinaHat.class);
+        JumpFX jumpFX = SignatureMode.q(list, JumpFX.class);
+        HitFX hitFX = SignatureMode.q(list, HitFX.class);
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (Setting<?> setting : chinaHat.styleSettings()) {
-            linkedHashMap.put(setting, setting.getName().equals("Kippah"));
+            linkedHashMap.put(setting, setting.getName().equals("Crown"));
         }
         linkedHashMap.put(chinaHat.selfSetting(), true);
-        return List.of(new Target(customSky, Map.of(customSky.styleSelector(), "Israel Flag")), new Target(chinaHat, linkedHashMap), new Target(jumpFX, Map.of(jumpFX.modeSetting(), "Star of David")), new Target(hitFX, Map.of(hitFX.presetSetting(), "Cash", hitFX.particlesSetting(), true)));
+        return List.of(new Target(customSky, Map.of(customSky.styleSelector(), "Blacklist Flag")), new Target(chinaHat, linkedHashMap), new Target(jumpFX, Map.of(jumpFX.modeSetting(), "Ripple")), new Target(hitFX, Map.of(hitFX.presetSetting(), "Cash", hitFX.particlesSetting(), true)));
     }
 
     private static JsonObject r(List<Target> list) {
@@ -152,9 +163,9 @@ public final class IsraelMode {
             return true;
         }
         try {
-            List<Target> list2 = IsraelMode.i(list);
+            List<Target> list2 = SignatureMode.i(list);
             if (bl) {
-                this.T = IsraelMode.r(list2);
+                this.T = SignatureMode.r(list2);
                 this.G = Profiles.safeName(string);
                 this.J = true;
                 if (!booleanSupplier.getAsBoolean()) {
@@ -164,11 +175,11 @@ public final class IsraelMode {
                 }
                 this.y = true;
                 try {
-                    IsraelMode.Z(list2, null);
+                    SignatureMode.Z(list2, null);
                 }
                 catch (RuntimeException runtimeException) {
                     try {
-                        IsraelMode.Z(IsraelMode.N(list2, this.T), this.T);
+                        SignatureMode.Z(SignatureMode.N(list2, this.T), this.T);
                         this.y = false;
                         this.J = false;
                     }
@@ -179,14 +190,14 @@ public final class IsraelMode {
                     throw runtimeException;
                 }
             }
-            List<Target> list3 = IsraelMode.N(list2, this.T);
+            List<Target> list3 = SignatureMode.N(list2, this.T);
             this.J = false;
             if (!booleanSupplier.getAsBoolean()) {
                 this.J = true;
                 return false;
             }
             try {
-                IsraelMode.Z(list3, this.T);
+                SignatureMode.Z(list3, this.T);
                 this.y = false;
                 this.T = null;
                 this.G = "";
@@ -194,7 +205,7 @@ public final class IsraelMode {
             catch (RuntimeException runtimeException) {
                 this.J = true;
                 try {
-                    IsraelMode.Z(list2, null);
+                    SignatureMode.Z(list2, null);
                 }
                 catch (RuntimeException runtimeException3) {
                     runtimeException.addSuppressed(runtimeException3);
@@ -202,11 +213,11 @@ public final class IsraelMode {
                 booleanSupplier.getAsBoolean();
                 throw runtimeException;
             }
-            BlacklistLog.info("Israel mode", bl ? "Enabled four cosmetics; previous choices saved locally" : "Disabled; previous cosmetic choices restored", new Object[0]);
+            BlacklistLog.info("Signature Mode", bl ? "Enabled four cosmetics; previous choices saved locally" : "Disabled; previous cosmetic choices restored", new Object[0]);
             return true;
         }
         catch (RuntimeException runtimeException) {
-            BlacklistLog.error("Israel mode", "Could not change cosmetic preset; restore journal retained where needed", runtimeException);
+            BlacklistLog.error("Signature Mode", "Could not change cosmetic preset; restore journal retained where needed", runtimeException);
             return false;
         }
     }
@@ -219,25 +230,25 @@ public final class IsraelMode {
             if (!this.G.equals(string)) {
                 throw new IllegalArgumentException("Active profile changed outside the client");
             }
-            List<Target> list2 = IsraelMode.i(list);
-            List<Target> list3 = IsraelMode.N(list2, this.T);
+            List<Target> list2 = SignatureMode.i(list);
+            List<Target> list3 = SignatureMode.N(list2, this.T);
             try {
-                IsraelMode.Z(list2, null);
+                SignatureMode.Z(list2, null);
                 this.y = true;
             }
             catch (RuntimeException runtimeException) {
                 try {
-                    IsraelMode.Z(list3, this.T);
+                    SignatureMode.Z(list3, this.T);
                 }
                 catch (RuntimeException runtimeException2) {
                     runtimeException.addSuppressed(runtimeException2);
                     this.y = true;
-                    BlacklistLog.error("Israel mode", "Preset recovery failed; local restore journal retained for Off retry", runtimeException);
+                    BlacklistLog.error("Signature Mode", "Preset recovery failed; local restore journal retained for Off retry", runtimeException);
                     return false;
                 }
                 throw runtimeException;
             }
-            BlacklistLog.info("Israel mode", "Resumed local cosmetic preset for {}", this.G);
+            BlacklistLog.info("Signature Mode", "Resumed local cosmetic preset for {}", this.G);
             return true;
         }
         catch (RuntimeException runtimeException) {
@@ -246,14 +257,14 @@ public final class IsraelMode {
             this.T = null;
             this.G = "";
             booleanSupplier.getAsBoolean();
-            BlacklistLog.error("Israel mode", "Could not resume preset; loaded profile retained", runtimeException);
+            BlacklistLog.error("Signature Mode", "Could not resume preset; loaded profile retained", runtimeException);
             return false;
         }
     }
 
     public void beforeProfileLoad(List<Module> list, BooleanSupplier booleanSupplier) {
         if (this.enabled() && !this.setEnabled(false, list, this.G, booleanSupplier)) {
-            throw new IllegalStateException("Israel mode restore/save failed; configuration load cancelled");
+            throw new IllegalStateException("Signature Mode restore/save failed; configuration load cancelled");
         }
     }
 

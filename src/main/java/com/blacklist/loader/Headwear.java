@@ -64,7 +64,7 @@ extends AutoCloseable {
     public static interface MenuWearer {
     }
 
-    public record Wardrobe(boolean operational, boolean enabled, boolean self, boolean others, boolean cone, int coneTop, int coneRim, double coneRadius, double coneHeight, double coneOffset, double coneOpacity, boolean outline, boolean kippah, int capColor, int capStar, double capRadius, double capHeight, double capOffset, List<Accessory> accessories, double accessorySize, int accessoryColor, ChinaHat.HornLook horns, boolean dominus, int dominusTint, List<Model> models, Band headband) {
+    public record Wardrobe(boolean operational, boolean enabled, boolean self, boolean others, boolean cone, int coneTop, int coneRim, double coneRadius, double coneHeight, double coneOffset, double coneOpacity, boolean outline, boolean cap, int capColor, int capStar, double capRadius, double capHeight, double capOffset, List<Accessory> accessories, double accessorySize, int accessoryColor, ChinaHat.HornLook horns, boolean dominus, int dominusTint, List<Model> models, Band headband) {
     }
 
     public record Band(Design design, int cloth, int accent, int tip, boolean emblem, boolean shift, double tails) {

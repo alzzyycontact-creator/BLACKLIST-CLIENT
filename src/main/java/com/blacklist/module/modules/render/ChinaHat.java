@@ -42,23 +42,23 @@ extends Module {
     private static Supplier<Headwear> Y;
     private static ChinaHat r;
     private final BooleanSetting v = this.addSetting(new BooleanSetting("Cone", "Wear the cone hat", true));
-    private final BooleanSetting QM = this.addSetting(new BooleanSetting("Kippah", "Wear the kippah", false));
+    private final BooleanSetting QM = this.addSetting(new BooleanSetting("Cap", "Wear the cap", false));
     private final BooleanSetting s = this.addSetting(new BooleanSetting("Crown", "Wear the crown", false));
     private final BooleanSetting O = this.addSetting(new BooleanSetting("Halo", "Wear the halo", false));
     private final BooleanSetting J = this.addSetting(new BooleanSetting("Horns", "Wear the fiery horns", false));
     private final BooleanSetting Qh = this.addSetting(new BooleanSetting("Dominus", "Wear the Dominus hood", false));
-    private final ColorSetting QI = this.addSetting(new ColorSetting("Kippah Color", "Skullcap fabric color", -15258800));
-    private final ColorSetting QP = this.addSetting(new ColorSetting("Star Color", "Star of David embroidery", -7517));
-    private final NumberSetting P = this.addSetting(ChinaHat.p("Kippah Size", "Skullcap radius in blocks", 0.22, 0.15, 0.3, 0.01));
-    private final NumberSetting R = this.addSetting(ChinaHat.p("Kippah Height", "Rounded dome height in blocks", 0.08, 0.03, 0.14, 0.01));
-    private final NumberSetting d = this.addSetting(new NumberSetting(this, "Kippah Offset", "Clearance above the head in blocks", 0.005, 0.0, 0.1, 0.005){
+    private final ColorSetting QI = this.addSetting(new ColorSetting("Cap Color", "Skullcap fabric color", -15258800));
+    private final ColorSetting QP = this.addSetting(new ColorSetting("Star Color", "Hex Star embroidery", -7517));
+    private final NumberSetting P = this.addSetting(ChinaHat.p("Cap Size", "Skullcap radius in blocks", 0.22, 0.15, 0.3, 0.01));
+    private final NumberSetting R = this.addSetting(ChinaHat.p("Cap Height", "Rounded dome height in blocks", 0.08, 0.03, 0.14, 0.01));
+    private final NumberSetting d = this.addSetting(new NumberSetting(this, "Cap Offset", "Clearance above the head in blocks", 0.005, 0.0, 0.1, 0.005){
 
         @Override
         public String getValueAsString() {
             return String.format(Locale.ROOT, "%.3f", this.getValue());
         }
     });
-    private final NumberSetting N = this.addSetting(ChinaHat.p("Kippah Opacity", "Kippah fabric transparency", 1.0, 0.1, 1.0, 0.05));
+    private final NumberSetting N = this.addSetting(ChinaHat.p("Cap Opacity", "Cap fabric transparency", 1.0, 0.1, 1.0, 0.05));
     private final NumberSetting Q = this.addSetting(ChinaHat.p("Accessory Size", "Scale for the crown, halo, horns and textured hats", 1.0, 0.6, 1.4, 0.05));
     private final NumberSetting Qw = this.addSetting(ChinaHat.p("Accessory Opacity", "Crown or halo transparency", 1.0, 0.1, 1.0, 0.05));
     private final BooleanSetting T = this.addSetting(new BooleanSetting("Self", "Show your hat in third person", true));
@@ -70,7 +70,7 @@ extends Module {
     private final NumberSetting W = this.addSetting(new NumberSetting("Height", "Cone height in blocks", 0.3, 0.1, 0.7, 0.05));
     private final NumberSetting k = this.addSetting(new NumberSetting("Offset", "Height above the head", 0.04, 0.0, 0.5, 0.01));
     private final NumberSetting C = this.addSetting(new NumberSetting("Opacity", "Cone transparency", 0.65, 0.1, 1.0, 0.05));
-    private final BooleanSetting i = this.addSetting(new BooleanSetting("Outline", "Fine outline on the cone brim and kippah hem", true));
+    private final BooleanSetting i = this.addSetting(new BooleanSetting("Outline", "Fine outline on the cone brim and cap hem", true));
     private final ColorSetting Qg = this.addSetting(new ColorSetting("Horn Color", "Horn and thorn color", -61184));
     private final BooleanSetting u = this.addSetting(new BooleanSetting("Horn Theme", "Horns use the theme's second color", false));
     private final ColorSetting t = this.addSetting(new ColorSetting("Fire Color", "Outer flames and the horn tips", -42752));
@@ -285,6 +285,18 @@ extends Module {
     }
 
     public static void migrate(JsonObject jsonObject) {
+        for (String suffix : List.of("", " Color", " Size", " Height", " Offset", " Opacity")) {
+            String oldKey = "Kippah" + suffix, newKey = "Cap" + suffix;
+            if (jsonObject.has(oldKey)) {
+                JsonElement value = jsonObject.remove(oldKey);
+                if (!jsonObject.has(newKey)) jsonObject.add(newKey, value);
+            }
+        }
+        if (jsonObject.has("Mode") && jsonObject.get("Mode").isJsonPrimitive()
+                && jsonObject.get("Mode").getAsJsonPrimitive().isString()
+                && "Kippah".equals(jsonObject.get("Mode").getAsString())) {
+            jsonObject.addProperty("Mode", "Cap");
+        }
         String string;
         List<String> list;
         block6: {
@@ -293,7 +305,7 @@ extends Module {
                 if (jsonElement == null || !jsonElement.isJsonPrimitive() || !jsonElement.getAsJsonPrimitive().isString()) {
                     return;
                 }
-                list = List.of("Cone", "Kippah", "Crown", "Halo", "Horns", "Dominus");
+                list = List.of("Cone", "Cap", "Crown", "Halo", "Horns", "Dominus");
                 if (!list.contains(string = jsonElement.getAsString())) break block5;
                 if (!list.stream().anyMatch(arg_0 -> ((JsonObject)jsonObject).has(arg_0))) break block6;
             }
@@ -305,7 +317,7 @@ extends Module {
     }
 
     public static void addMissingHats(JsonObject jsonObject) {
-        ArrayList<String> arrayList = new ArrayList<String>(List.of("Cone", "Kippah", "Crown", "Halo", "Horns", "Dominus"));
+        ArrayList<String> arrayList = new ArrayList<String>(List.of("Cone", "Cap", "Crown", "Halo", "Horns", "Dominus"));
         for (Headwear.Model enum_ : Headwear.Model.values()) {
             arrayList.add(enum_.label);
         }
@@ -415,7 +427,7 @@ extends Module {
 
     @Override
     public void onEnable() {
-        BlacklistLog.info("ChinaHat", "Cosmetic enabled; hats={}, cached geometry, depth tested; Kippah, Crown, Halo, horns, Dominus and headbands follow vanilla head pose", this.styleSettings().stream().filter(setting -> Boolean.TRUE.equals(setting.getValue())).map(Setting::getName).toList());
+        BlacklistLog.info("ChinaHat", "Cosmetic enabled; hats={}, cached geometry, depth tested; Cap, Crown, Halo, horns, Dominus and headbands follow vanilla head pose", this.styleSettings().stream().filter(setting -> Boolean.TRUE.equals(setting.getValue())).map(Setting::getName).toList());
     }
 
     public List<Preview> previews() {
@@ -647,7 +659,7 @@ extends Module {
         }
     }
 
-    public record Preview(boolean kippah, double radius, double height, double offset, int top, int rim, boolean outline, Headwear.Accessory accessory, HornLook horns, boolean dominus, Headwear.Model model, Headwear.Band headband) {
+    public record Preview(boolean cap, double radius, double height, double offset, int top, int rim, boolean outline, Headwear.Accessory accessory, HornLook horns, boolean dominus, Headwear.Model model, Headwear.Band headband) {
         public Preview(boolean bl, double d, double d2, double d3, int n, int n2, boolean bl2, Headwear.Accessory accessory, HornLook hornLook, boolean bl3, Headwear.Model model) {
             this(bl, d, d2, d3, n, n2, bl2, accessory, hornLook, bl3, model, null);
         }
@@ -677,7 +689,7 @@ extends Module {
         }
 
         public String label() {
-            return this.headband != null ? this.headband.design().key : (this.model != null ? this.model.label : (this.dominus ? "Dominus" : (this.horns != null ? this.horns.style().key : (this.accessory != null ? this.accessory.label : (this.kippah ? "Kippah" : "Cone")))));
+            return this.headband != null ? this.headband.design().key : (this.model != null ? this.model.label : (this.dominus ? "Dominus" : (this.horns != null ? this.horns.style().key : (this.accessory != null ? this.accessory.label : (this.cap ? "Cap" : "Cone")))));
         }
     }
 }

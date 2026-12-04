@@ -46,7 +46,7 @@ extends Module {
     private static Supplier<KillFinishers> t;
     private static Supplier<KillFinishers> f;
     private static KillFX x;
-    private final ModeSetting d = this.addSetting(new ModeSetting("Style", "Choose a finisher or vary each kill", "Random", "Random", "Execution", "Singularity", "Soul Pyre", "Star of David", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull"));
+    private final ModeSetting d = this.addSetting(new ModeSetting("Style", "Choose a finisher or vary each kill", "Random", "Random", "Execution", "Singularity", "Soul Pyre", "Hex Star", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull"));
     private final ModeSetting H = this.addSetting(new ModeSetting("Colors", "Authored palettes, your theme or custom colors", "Style", "Style", "Theme", "Custom"));
     private final ColorSetting c = this.addSetting(new ColorSetting("Primary Color", "Main energy color", -10101505));
     private final ColorSetting Q = this.addSetting(new ColorSetting("Secondary Color", "Trail and impact color", -32547));
@@ -93,7 +93,7 @@ extends Module {
             case "Execution" -> "Lifts the victim into a double helix, slices the body and drops the skinned pieces onto terrain.";
             case "Singularity" -> "Twists the body into a collapsing star vortex, then releases a sharp ring of light.";
             case "Soul Pyre" -> "Burns the skin away in glowing fragments while spiralling soul embers rise from the body.";
-            case "Star of David" -> "Lifts the body and turns its six skinned parts into two interlocking triangles facing your view.";
+            case "Hex Star" -> "Lifts the body and turns its six skinned parts into two interlocking triangles facing your view.";
             case "Tung Tung" -> "Summons a towering Tung Tung Sahur, who raises his wooden bat and slams the victim to the ground.";
             case "Tung Tung Floss" -> "Sahur crouches, jumps onto the fallen player and dances the Floss with swinging arms and counter-swaying hips.";
             case "Sakura" -> "A petal shockwave drops the victim, the body blooms into a swirling sphere under a pillar of light, then bursts and settles into a glowing yin-yang seal.";

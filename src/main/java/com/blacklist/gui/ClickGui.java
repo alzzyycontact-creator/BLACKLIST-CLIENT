@@ -16,7 +16,7 @@
  */
 package com.blacklist.gui;
 
-import com.blacklist.config.IsraelMode;
+import com.blacklist.config.SignatureMode;
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
 import com.blacklist.control.InputBinding;
@@ -518,7 +518,7 @@ implements WorkspaceHost {
             if (FontManager.uiWidth(button.label, FontManager.Role.NAVIGATION) <= n) continue;
             BlacklistLog.debug("GUI", "Sidebar name '{}' is shortened to fit {} units", button.label, n);
         }
-        this.z = new Button("Israel mode", this::U);
+        this.z = new Button("Signature Mode", this::U);
         this.z.quiet = true;
         this.controls.add(this.z);
         this.a = new Button("Blacklist Preset", this::W);
@@ -642,12 +642,12 @@ implements WorkspaceHost {
     }
 
     private void U() {
-        IsraelMode israelMode = MenuServices.preferences().israelMode;
-        boolean bl = MenuServices.setIsraelMode(!israelMode.enabled());
+        SignatureMode signatureMode = MenuServices.preferences().signatureMode;
+        boolean bl = MenuServices.setSignatureMode(!signatureMode.enabled());
         if (!bl) {
-            this.p = "Israel mode could not be changed. Click to retry; see the client log.";
-            BlacklistLog.warn("GUI", "Israel mode toggle failed; local restore state retained for recovery", new Object[0]);
-        } else if (this.p.startsWith("Israel mode")) {
+            this.p = "Signature Mode could not be changed. Click to retry; see the client log.";
+            BlacklistLog.warn("GUI", "Signature Mode toggle failed; local restore state retained for recovery", new Object[0]);
+        } else if (this.p.startsWith("Signature Mode")) {
             this.p = "";
         }
         if (this.i != null && this.O == null) {
@@ -744,7 +744,7 @@ implements WorkspaceHost {
         this.B.height = n + 8;
         this.z.bounds(this.h.presetLeft(), this.h.themeSwitchY(), this.h.presetWidth());
         this.z.height = this.h.themeSwitchHeight();
-        this.z.moduleActive = MenuServices.preferences().israelMode.enabled();
+        this.z.moduleActive = MenuServices.preferences().signatureMode.enabled();
         this.a.bounds(this.h.blacklistPresetLeft(), this.h.themeSwitchY(), this.h.presetWidth());
         this.a.height = this.h.themeSwitchHeight();
         this.a.moduleActive = MenuServices.preferences().blacklistPreset.enabled();

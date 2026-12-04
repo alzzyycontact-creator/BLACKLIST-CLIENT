@@ -10,7 +10,7 @@ import java.nio.ByteBuffer;
 public final class p
 extends a {
     public p() {
-        super("israel_flag", new String[0]);
+        super("blacklist_flag", new String[0]);
     }
 
     @Override

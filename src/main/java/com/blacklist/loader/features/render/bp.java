@@ -129,7 +129,7 @@ implements Headwear {
             arrayList2.add(g82);
         }
         Headwear.Band band = wardrobe.headband();
-        int n3 = list.size() + (r10 != null ? 1 : 0) + (bl ? 1 : 0) + arrayList2.size() + (wardrobe.kippah() ? 1 : 0) + (band != null ? 1 : 0);
+        int n3 = list.size() + (r10 != null ? 1 : 0) + (bl ? 1 : 0) + arrayList2.size() + (wardrobe.cap() ? 1 : 0) + (band != null ? 1 : 0);
         int n4 = 0;
         for (AbstractClientPlayerEntity abstractClientPlayerEntity : minecraftClient.world.getPlayers()) {
             Object object;
@@ -167,7 +167,7 @@ implements Headwear {
                 for (Headwear.Accessory accessory : list) {
                     arrayList.add(new f(false, null, entityRenderState, wardrobe.accessorySize(), 0.0, 0.0, wardrobe.accessoryColor(), 0, false, accessory, null, null, false, d2));
                 }
-                if (wardrobe.kippah()) {
+                if (wardrobe.cap()) {
                     arrayList.add(new f(true, null, entityRenderState, wardrobe.capRadius(), wardrobe.capHeight(), wardrobe.capOffset(), wardrobe.capColor(), wardrobe.capStar(), wardrobe.outline(), d2));
                 }
             }
@@ -468,7 +468,7 @@ implements Headwear {
                 boolean prepared = !coins.isEmpty() && BitcoinRenderer.tryPrepare("Menu");
                 z.c(menuPicture, matrix4f2, preview.accessory(), preview.radius(), (double)(preview.top() >>> 24) / 255.0, prepared, 1.0, d2);
                 if (prepared) for (z.c coin : coins) menuPicture.coin(coin.N(), z.B(matrix4f2, coin, preview.radius(), new Matrix4f()));
-            } else if (preview.kippah()) {
+            } else if (preview.cap()) {
                 gh.N(menuPicture, matrix4f2, preview.radius(), preview.height(), preview.offset(), preview.top(), preview.rim(), preview.outline(), 1.0);
             } else {
                 gi.J(menuPicture, matrix4f2, preview.radius(), preview.height(), preview.offset(), preview.top(), preview.rim(), preview.outline());

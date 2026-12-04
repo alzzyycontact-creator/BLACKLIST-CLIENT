@@ -190,7 +190,7 @@ implements KillFinishers {
             return switch (string) {
                 case "Execution" -> w3.j.b;
                 case "Singularity" -> w3.j.T;
-                case "Star of David" -> w3.j.l;
+                case "Hex Star" -> w3.j.l;
                 case "Tung Tung" -> w3.j.n;
                 case "Tung Tung Floss" -> w3.j.I;
                 case "Sakura" -> w3.j.Q;
