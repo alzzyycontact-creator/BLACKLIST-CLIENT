@@ -248,7 +248,7 @@ implements DashboardScreen {
                 var original = this.client.getSession();
                 try {
                     // Exercise the actual menu action and account form, not only the session helper.
-                    this.h.onPress();
+                    this.h.onPress(null);
                     if (!(this.client.currentScreen instanceof OfflineAccountScreen accountScreen))
                         throw new IllegalStateException("Offline account menu did not open");
                     var nameField = (net.minecraft.client.gui.widget.TextFieldWidget) accountScreen.children().stream()
@@ -257,7 +257,7 @@ implements DashboardScreen {
                     var useButton = (ButtonWidget) accountScreen.children().stream()
                             .filter(child -> child instanceof ButtonWidget button && button.getMessage().getString().equals("Use offline account"))
                             .findFirst().orElseThrow();
-                    useButton.onPress();
+                    useButton.onPress(null);
                     if (this.client.currentScreen != this || !this.client.getSession().getUsername().equals("SmokePlayer") ||
                             !this.client.getGameProfile().id().equals(com.blacklist.account.OfflineAccounts.uuid("SmokePlayer"))) {
                         throw new IllegalStateException("Offline form or session/profile mismatch");
