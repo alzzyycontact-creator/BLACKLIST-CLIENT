@@ -26,6 +26,8 @@ import com.blacklist.gui.ClickGui;
 import com.blacklist.gui.MainMenuLayout;
 import com.blacklist.gui.MenuServices;
 import com.blacklist.gui.menu.AccountDropdown;
+import com.blacklist.gui.menu.MenuEmotePreview;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import com.blacklist.gui.menu.CinematicLayout;
 import com.blacklist.gui.menu.CinematicSettings;
 import com.blacklist.gui.menu.DashboardScreen;
@@ -86,6 +88,7 @@ implements DashboardScreen {
     private boolean w;
     private boolean Q;
     private boolean S;
+    private ButtonWidget menuEmote;
     private boolean firstFrameLogged;
     private boolean smokeEntrySent;
     private boolean smokeActiveFrameLogged;
@@ -116,7 +119,7 @@ implements DashboardScreen {
         this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client"), MainMenuButton.Kind.SECONDARY, () -> this.V(new ClickGui(this)), this.n.navigation(4)));
         this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.quit"), MainMenuButton.Kind.QUIET, () -> ((MinecraftClient)this.client).scheduleStop(), this.n.navigation(5)));
         MenuPlayerPresentation.Layout layout = MenuPlayerPreview.layout(this.n);
-        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch Microsoft account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, this.P::toggle, layout.visible() ? layout.name() : this.n.account()));
+        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), layout.visible() ? layout.name() : this.n.account()));
         this.P.anchor(new MainMenuLayout.Box(this.h.getX(), this.h.getY(), this.h.getWidth(), this.h.getHeight()));
         this.h.content = drawContext -> {
             String string = FontManager.ellipsis(this.client.getSession().getUsername(), this.h.getWidth() - 32, FontManager.Weight.SEMIBOLD);
@@ -132,6 +135,10 @@ implements DashboardScreen {
             if (!(element instanceof MainMenuButton) || (mainMenuButton = (MainMenuButton)element) == this.h) continue;
             this.j.add(mainMenuButton);
         }
+        this.menuEmote = this.addDrawableChild(ButtonWidget.builder(Text.literal("Emote: " + MenuEmotePreview.label()), button -> {
+            MenuEmotePreview.next();
+            button.setMessage(Text.literal("Emote: " + MenuEmotePreview.label()));
+        }).dimensions(Math.max(8, this.width - 164), Math.max(8, this.height - 30), 156, 20).build());
         this.g = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Press to enter"), MainMenuButton.Kind.PRIMARY, this::b, MenuEntrance.prompt(this.width, this.height)));
         this.W = UpdateLayout.notice(this.width, this.height);
         this.K = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"View update"), MainMenuButton.Kind.SECONDARY, () -> {
@@ -211,6 +218,7 @@ implements DashboardScreen {
         }
         boolean bl = !this.P.opened() && !this.b.held() && (this.C.active() || this.C.waiting());
         this.d(bl ? n : -1, bl ? n2 : -1);
+        if (this.menuEmote != null) this.menuEmote.visible = this.menuEmote.active = this.C.active() && !this.P.opened();
         super.render(drawContext, bl ? n : -1, bl ? n2 : -1, f);
         this.b.drawCarried(drawContext);
         if (this.b.held()) {
@@ -439,7 +447,7 @@ implements DashboardScreen {
         }
         this.h.visible = this.h.active = (bl = this.C.active() && (!MenuPlayerPresentation.layout(this.n).visible() || this.b.accountOpacity() == 1.0));
         this.h.entrance(MenuEntrance.Pose.REST);
-        this.h.setMessage((Text)Text.literal((String)("Switch Microsoft account: " + this.client.getSession().getUsername())));
+        this.h.setMessage((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())));
     }
 
     private void b() {

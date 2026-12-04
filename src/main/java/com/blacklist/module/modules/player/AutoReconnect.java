@@ -46,6 +46,17 @@ extends Module {
         autoReconnect.B = serverInfo;
     }
 
+    public static boolean canReconnect() {
+        return M != null && M.F != null && M.B != null;
+    }
+
+    public static void reconnect(Screen parent) {
+        if (!canReconnect()) return;
+        MinecraftClient client = MinecraftClient.getInstance();
+        M.Y = true;
+        ConnectScreen.connect(parent, client, M.F, M.B, false, null);
+    }
+
     public static void clientTick(MinecraftClient minecraftClient) {
         AutoReconnect autoReconnect = M;
         if (autoReconnect != null) {

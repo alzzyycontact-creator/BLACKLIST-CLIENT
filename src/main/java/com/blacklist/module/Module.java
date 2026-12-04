@@ -70,17 +70,25 @@ public abstract class Module {
     }
 
     public void activatePending() {
-        boolean bl;
-        boolean bl2;
-        boolean bl3 = false;
         if (!this.y || !this.E) {
             return;
         }
-        int n = (this.y ? 1 : 0) | (this.E ? 2 : 0) | (bl3 ? 4 : 0) | ((bl2 = (bl3 = this.isOperational()) && this.isInGame()) ? 8 : 0) | ((bl = bl2 && (Module.getMc().player.isAlive() || this.canActivateWhileDead())) ? 16 : 0);
+        // Compute all prerequisites before building the mask. The decompiled
+        // expression read the operational flag before assigning it, so bit 4
+        // was always clear and no module could ever reach onEnable().
+        boolean operational = this.isOperational();
+        boolean inGame = operational && this.isInGame();
+        boolean alive = inGame && (Module.getMc().player.isAlive() || this.canActivateWhileDead());
+        int n = activationMask(this.y, this.E, operational, inGame, alive);
         if (!ReleaseLicense.activation(n)) {
             return;
         }
         this.W();
+    }
+
+    static int activationMask(boolean enabled, boolean pending, boolean operational, boolean inGame, boolean alive) {
+        return (enabled ? 1 : 0) | (pending ? 2 : 0) | (operational ? 4 : 0)
+                | (inGame ? 8 : 0) | (alive ? 16 : 0);
     }
 
     private void W() {

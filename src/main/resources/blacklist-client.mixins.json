@@ -1,5 +1,7 @@
 {
     "client": [
+        "ClientSessionAccessor",
+        "DisconnectReconnectMixin",
         "PerformanceOptionsMixin",
         "PerformanceFramerateMixin",
         "PerformanceParticlesMixin",
