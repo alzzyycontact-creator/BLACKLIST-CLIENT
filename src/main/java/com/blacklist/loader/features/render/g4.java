@@ -57,6 +57,7 @@ implements TrainingDummy {
     private x P;
     private long T;
     private int s;
+    private int defeatTicks;
     private float O;
     private float r;
     private Supplier<SkinTextures> l;
@@ -82,6 +83,7 @@ implements TrainingDummy {
         this.P.setHealth(20.0f);
         this.P.setAbsorptionAmount(0.0f);
         this.s = 0;
+        this.defeatTicks = 0;
         this.Z = this.a();
         this.L = System.nanoTime() - 600000000L;
         BlacklistLog.debug((String)"FakePlayer", (String)"Spawned {} at {} {} {}", (Object[])new Object[]{choice.name(), clientPlayerEntity.getX(), clientPlayerEntity.getY(), clientPlayerEntity.getZ()});
@@ -104,6 +106,13 @@ implements TrainingDummy {
             return;
         }
         this.L(clientPlayerEntity);
+        if (this.defeatTicks > 0 && --this.defeatTicks == 0) {
+            this.P.deathTime = 0;
+            this.P.setHealth(20.0f);
+            this.P.setAbsorptionAmount(0.0f);
+            this.P.clearStatusEffects();
+            this.equip(choice);
+        }
         this.P.setMainArm(clientPlayerEntity.getMainArm());
         this.P.A(choice.skin().equalsIgnoreCase("Yours") ? clientPlayerEntity : null);
         this.s();
@@ -242,7 +251,7 @@ implements TrainingDummy {
     }
 
     private void Y(ClientPlayerEntity clientPlayerEntity) {
-        if (clientPlayerEntity == null || clientPlayerEntity.squaredDistanceTo(this.P) > 36.0) {
+        if (clientPlayerEntity == null || this.defeatTicks > 0 || clientPlayerEntity.squaredDistanceTo(this.P) > 36.0) {
             return;
         }
         float f2 = this.u(clientPlayerEntity);
@@ -276,6 +285,7 @@ implements TrainingDummy {
             this.P.setAbsorptionAmount(f3 - f4);
             f2 -= f4;
         }
+        boolean lethal = f2 > 0.0f && this.P.getHealth() - f2 <= 0.0f;
         if (f2 > 0.0f) {
             this.P.setHealth(Math.max(this.P.getHealth() - f2, 0.5f));
         }
@@ -283,8 +293,21 @@ implements TrainingDummy {
         this.P.timeUntilRegen = 10;
         this.F(StatusEffects.REGENERATION, 100, 900);
         this.F(StatusEffects.ABSORPTION, 20, 100);
-        if (this.P.getHealth() <= 1.0f && this.P.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
+        if (lethal && this.P.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
             this.p();
+        } else if (lethal) {
+            // The dummy is client-only: simulate the same local damage/death notifications
+            // without sending fake server packets, then reset it after the finisher completes.
+            var client = g4.l();
+            var kill = com.blacklist.module.modules.render.KillFX.getInstance();
+            if (kill != null && client.player != null && client.world != null) {
+                kill.onDamage(new net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket(this.P,
+                        client.world.getDamageSources().playerAttack(client.player)));
+                kill.onEntityEvent(new net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket(this.P, (byte)3));
+            }
+            this.P.deathTime = 1;
+            this.defeatTicks = 160;
+            this.s = 0;
         }
     }
 
@@ -300,6 +323,7 @@ implements TrainingDummy {
         minecraftClient.player.playSound(SoundEvents.ITEM_TOTEM_USE, 1.0f, 1.0f);
         minecraftClient.particleManager.addEmitter(this.P, ParticleTypes.TOTEM_OF_UNDYING, 30);
         this.P.clearStatusEffects();
+        this.P.setStackInHand(Hand.OFF_HAND, ItemStack.EMPTY);
         this.P.setHealth(4.0f);
         this.P.setAbsorptionAmount(12.0f);
         this.s = 1400;

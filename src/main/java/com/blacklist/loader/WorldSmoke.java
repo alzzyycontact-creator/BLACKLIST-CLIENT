@@ -167,12 +167,25 @@ public final class WorldSmoke {
                 BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
                 travelTicks = 0;
                 if (++effectIndex == FINISHERS.length) {
-                    kill.setEnabled(false); hit.setEnabled(false); victim.discard();
-                    stage = 99;
+                    kill.clear(); hit.setEnabled(false); victim.discard();
                     BlacklistLog.info("Smoke", "KillFX and HitFX styles passed");
-                    client.scheduleStop();
+                    ((com.blacklist.module.setting.ModeSetting) kill.styleSetting()).setValue("BL");
+                    var fake = LoaderWorkspace.get().getModule(com.blacklist.module.modules.player.FakePlayer.class);
+                    ((com.blacklist.module.setting.ModeSetting)fake.getSettings().stream().filter(s -> s.getName().equals("Off Hand")).findFirst().orElseThrow()).setValue("minecraft:air");
+                    fake.setEnabled(true);
+                    stage = 41; travelTicks = 0;
                 }
-            } else if (travelTicks > 100) throw new IllegalStateException("Finisher never rendered: " + FINISHERS[effectIndex]);
+            } else if (travelTicks > 100) throw new IllegalStateException("Finisher or paper never rendered: " + FINISHERS[effectIndex]);
+        } else if (stage == 41) {
+            var fake = LoaderWorkspace.get().getModule(com.blacklist.module.modules.player.FakePlayer.class);
+            var kill = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class);
+            var target = client.world.getEntityById(-2000000000);
+            if (fake.isRuntimeActive() && target instanceof net.minecraft.entity.LivingEntity living) {
+                for (int i = 0; i < 100 && !kill.hasFinishers(); i++) fake.onAttack(living);
+                if (!kill.hasFinishers()) throw new IllegalStateException("Fake Player defeat did not create KillFX");
+                BlacklistLog.info("Smoke", "Fake Player defeat triggered KillFX");
+                fake.setEnabled(false); kill.setEnabled(false); stage = 99; client.scheduleStop();
+            } else if (++travelTicks > 100) throw new IllegalStateException("Fake Player failed to spawn");
         }
     }
 }
