@@ -558,6 +558,10 @@ implements DashboardScreen {
             }
             return true;
         }
+        if (this.menuEmote != null && this.menuEmote.visible
+                && click2.x() >= this.menuEmote.getX() && click2.x() < this.menuEmote.getX() + this.menuEmote.getWidth()
+                && click2.y() >= this.menuEmote.getY() && click2.y() < this.menuEmote.getY() + this.menuEmote.getHeight()
+                && super.mouseClicked(click2, bl)) return true;
         if (KeyCodes.button(click2) == 0 && this.b.grab(click2.x(), click2.y())) {
             this.Q = true;
             this.P.close();

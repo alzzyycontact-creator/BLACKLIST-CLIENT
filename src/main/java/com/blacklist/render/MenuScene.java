@@ -125,6 +125,22 @@ public final class MenuScene {
         F.update(System.nanoTime(), bl, (Double)minecraftClient.options.getPanoramaSpeed().getValue());
         drawContext.fill(0, 0, n, n2, ColorUtil.mix(-16777216, -16185079, d2));
         boolean bl2 = MenuWallpaper.draw(drawContext, n, n2, d2);
+        if (!bl2) {
+            // Restrained diagonal red light gives Blacklist its own backdrop;
+            // user-provided wallpapers remain completely untouched.
+            drawContext.createNewRootLayer();
+            drawContext.getMatrices().pushMatrix();
+            try {
+                drawContext.getMatrices().translate(n * 0.5f, n2 * 0.5f);
+                drawContext.getMatrices().rotate(-0.34f);
+                int span = n + n2;
+                for (int x = -span; x <= span; x += 48) {
+                    drawContext.fill(x, -span, x + 1, span, ColorUtil.alpha(0xffc44850, 0.075 * d2));
+                }
+            } finally {
+                drawContext.getMatrices().popMatrix();
+            }
+        }
         drawContext.createNewRootLayer();
         float f = 1 / Math.max(1, minecraftClient.getWindow().getScaleFactor());
         for (n3 = 0; n3 < 2 && (!bl2 || MenuWallpaper.keepsWaves()); ++n3) {
@@ -159,7 +175,7 @@ public final class MenuScene {
         }
         if (!W) {
             W = true;
-            BlacklistLog.info("Menu", "Lit monochrome side waves ready; {} logo slots, shaded folds, Minecraft panorama speed controls motion", 18);
+            BlacklistLog.info("Menu", "Blacklist red-accent backdrop ready; {} logo slots, shaded folds, Minecraft panorama speed controls motion", 18);
         }
     }
 

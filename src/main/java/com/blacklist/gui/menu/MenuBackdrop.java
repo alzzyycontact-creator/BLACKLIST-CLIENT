@@ -57,7 +57,9 @@ public final class MenuBackdrop {
         double d6 = 8.0 + (double)n * 0.65 + d3 * 2.0;
         double d7 = 17.0 + (double)n * 2.4 + d3 * (9.0 + (double)n * 0.6);
         int n2 = (int)Math.round(d6 + (d7 - d6) * d4);
-        return 0xFF000000 | n2 << 16 | n2 << 8 | n2;
+        int red = Math.min(255, n2 + 6);
+        int blue = Math.max(0, n2 - 2);
+        return 0xFF000000 | red << 16 | n2 << 8 | blue;
     }
 
     public Logo logo(int n, int n2, int n3) {
