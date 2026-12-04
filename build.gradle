@@ -48,7 +48,7 @@ processResources {
         into 'assets/blacklist-client'
     }
     inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') {
+    filesMatching(['fabric.mod.json', 'blacklist-version.properties']) {
         expand 'version': project.version
     }
 }

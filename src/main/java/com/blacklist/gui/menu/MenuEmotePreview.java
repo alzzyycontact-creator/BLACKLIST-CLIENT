@@ -17,6 +17,25 @@ public final class MenuEmotePreview {
         return selected < 0 ? "None" : EmoteCatalog.ENTRIES.get(selected).label();
     }
 
+    public static EmoteCatalog.Entry selected() {
+        return selected < 0 ? null : EmoteCatalog.ENTRIES.get(selected);
+    }
+
+    public static void select(EmoteCatalog.Entry entry) {
+        selected = entry == null ? -1 : EmoteCatalog.ENTRIES.indexOf(entry);
+        started = System.nanoTime();
+    }
+
+    public static float[] sample() { return sample; }
+    public static float cycle() {
+        EmoteCatalog.Entry entry = selected();
+        if (entry == null) return 0;
+        EmoteAnimation animation = EmoteCatalog.load(entry);
+        if (animation == null) return 0;
+        double ticks = Math.max(0, (System.nanoTime() - started) / 50_000_000.0);
+        return animation.loop ? animation.cycle((int)ticks, (float)(ticks % 1)) : (float)((ticks % Math.max(1, animation.endTick + 1)) / Math.max(1, animation.endTick + 1));
+    }
+
     public static void next() {
         selected++;
         if (selected >= EmoteCatalog.ENTRIES.size()) selected = -1;
@@ -28,7 +47,7 @@ public final class MenuEmotePreview {
         EmoteAnimation animation = EmoteCatalog.load(EmoteCatalog.ENTRIES.get(selected));
         if (animation == null) return false;
         double ticks = (System.nanoTime() - started) / 50_000_000.0;
-        int tick = (int)(ticks % Math.max(1, animation.endTick + 1));
+        int tick = animation.loop ? (int)ticks : (int)(ticks % Math.max(1, animation.endTick + 1));
         animation.sample(tick, (float)(ticks - Math.floor(ticks)), sample);
         EmotePose.apply(model, sample, 1.0f);
         return true;

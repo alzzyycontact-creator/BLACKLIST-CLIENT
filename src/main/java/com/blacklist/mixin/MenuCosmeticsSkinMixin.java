@@ -59,6 +59,9 @@ extends SpecialGuiElementRenderer<PlayerSkinGuiElementRenderState> {
     @Inject(method={"render(Lnet/minecraft/client/gui/render/state/special/PlayerSkinGuiElementRenderState;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;draw()V", shift=At.Shift.AFTER)})
     private void blacklist$cosmetics(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, MatrixStack matrixStack, CallbackInfo callbackInfo) {
         MenuCosmetics.submit(playerSkinGuiElementRenderState, (Matrix4fc)this.c, matrixStack, this.vertexConsumers);
+        if (playerSkinGuiElementRenderState.playerModel() instanceof MenuPlayerModel model && model.hasMenuEmote()) {
+            com.blacklist.gui.menu.MenuEmoteProps.render(model, matrixStack, this.vertexConsumers);
+        }
     }
 }
 

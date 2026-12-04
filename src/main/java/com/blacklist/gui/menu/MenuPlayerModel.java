@@ -110,7 +110,9 @@ extends PlayerEntityModel {
         matrixStack.multiply((Quaternionfc)RotationAxis.POSITIVE_Z.rotation(this.A), 0.0f, -1.251f, 0.0f);
     }
 
-    PlayerEntityRenderState state() {
+    public boolean hasMenuEmote() { return this.menuEmote; }
+
+    public PlayerEntityRenderState state() {
         return this.O;
     }
 

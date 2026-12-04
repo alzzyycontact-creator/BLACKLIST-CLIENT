@@ -63,6 +63,9 @@ public final class RifleRenderer {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
+    /** Reuse the in-world mesh for the menu preview. */
+    public static float[] menuMesh() { return v() ? f : null; }
+
     public static boolean submit(PlayerEntityModel playerEntityModel, PlayerEntityRenderState playerEntityRenderState, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n) {
         int n2;
         EmoteRenderState emoteRenderState = (EmoteRenderState)playerEntityRenderState;

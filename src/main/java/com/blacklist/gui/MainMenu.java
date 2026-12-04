@@ -136,8 +136,7 @@ implements DashboardScreen {
             this.j.add(mainMenuButton);
         }
         this.menuEmote = this.addDrawableChild(ButtonWidget.builder(Text.literal("Emote: " + MenuEmotePreview.label()), button -> {
-            MenuEmotePreview.next();
-            button.setMessage(Text.literal("Emote: " + MenuEmotePreview.label()));
+            this.client.setScreen(new com.blacklist.gui.menu.MenuEmoteScreen(this));
         }).dimensions(Math.max(8, this.width - 164), Math.max(8, this.height - 30), 156, 20).build());
         this.g = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Press to enter"), MainMenuButton.Kind.PRIMARY, this::b, MenuEntrance.prompt(this.width, this.height)));
         this.W = UpdateLayout.notice(this.width, this.height);

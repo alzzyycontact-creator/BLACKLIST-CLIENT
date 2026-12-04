@@ -133,6 +133,30 @@ public final class g9 {
         z = new z(g10, vec3d, quaternionf2, quaternionf3, vec3d.add(vector3f2.x, vector3f2.y, vector3f2.z), f4, Math.clamp(0.42f - fArray[1] * 0.9f, 0.0f, 0.5f) * Math.min(1.0f, f4), 0.55f + 1.9f * f3, f2, bl ? e2.M() + e2.N() : -1.0f, bl && BitcoinRenderer.tryPrepare((String)"Emotes"), Math.round(170.0f * g9.G(n2)));
     }
 
+    /** Draw the same packaged vehicle/rock model in the menu's player picture. */
+    public static void renderMenu(String name, net.minecraft.client.util.math.MatrixStack matrices,
+                                  net.minecraft.client.render.VertexConsumerProvider.Immediate immediate) {
+        g model = P(name);
+        matrices.push();
+        try {
+            // Player model coordinates place feet at +1.5; prop meshes have ground at y=0.
+            matrices.translate(0.0, 1.5, 0.0);
+            matrices.scale(1.0f, -1.0f, 1.0f);
+            var consumer = immediate.getBuffer(model.w);
+            var transform = matrices.peek().getPositionMatrix();
+            for (PropMesh.Part part : model.b.parts()) {
+                float[] vertices = part.vertices();
+                int[] colors = part.colors();
+                for (int i = 0; i < colors.length; i++) {
+                    int k = i * 5;
+                    consumer.vertex(transform, vertices[k], vertices[k + 1], vertices[k + 2])
+                            .texture(vertices[k + 3], vertices[k + 4]).color(colors[i]);
+                }
+            }
+            immediate.draw();
+        } finally { matrices.pop(); }
+    }
+
     private static float G(int n2) {
         return 0.22f + 0.78f * (float)Math.pow((double)n2 / 15.0, 1.3);
     }

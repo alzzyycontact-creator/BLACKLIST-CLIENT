@@ -179,6 +179,8 @@ implements WorkspaceHost {
         return clickGui;
     }
 
+    public boolean settingsWorkspaceVisible() { return this.e.equals("Settings") && this.O == this.J; }
+
     public static ClickGui hud(Screen screen2, HudOverlay.Element element) {
         ClickGui clickGui = ClickGui.settings(screen2, "HUD");
         clickGui.J.overlay(element);
@@ -362,22 +364,14 @@ implements WorkspaceHost {
     }
 
     private void l() {
-        switch (this.e) {
-            case "Configs": {
-                if (this.r == null) {
-                    this.r = new PlatformScreen(this);
-                }
-                WorkspaceView workspaceView = this.r;
-                break;
+        this.O = switch (this.e) {
+            case "Configs" -> {
+                if (this.r == null) this.r = new PlatformScreen(this);
+                yield this.r;
             }
-            case "Settings": {
-                WorkspaceView workspaceView = this.J;
-                break;
-            }
-            default: {
-                WorkspaceView workspaceView = this.O = null;
-            }
-        }
+            case "Settings" -> this.J;
+            default -> null;
+        };
         if (this.O != null) {
             this.O.embed(this, this.h);
         }

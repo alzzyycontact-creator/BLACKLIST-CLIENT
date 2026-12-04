@@ -29,5 +29,13 @@ class EmoteCatalogTest {
         }
         assertTrue(EmoteCatalog.find("Vape Hit").handProp());
         assertTrue(EmoteCatalog.find("Yart Hit").handProp());
+        assertEquals("motorcycle", EmoteCatalog.find("Ride").prop());
+        try (InputStream mesh = getClass().getResourceAsStream("/assets/blacklist-client/models/emotes/motorcycle/mesh.bin");
+             InputStream texture = getClass().getResourceAsStream("/assets/blacklist-client/models/emotes/motorcycle/albedo.png")) {
+            PropMesh.Data data = PropMesh.load(mesh);
+            assertEquals(2, data.parts().size());
+            assertTrue(data.triangles() > 100);
+            assertNotNull(ImageIO.read(texture));
+        }
     }
 }

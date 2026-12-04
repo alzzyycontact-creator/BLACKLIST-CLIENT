@@ -32,6 +32,17 @@ public final class WorldSmoke {
             stage = 2;
             ((CreateWorldSmokeAccessor)screen).blacklist$createSmokeWorld();
         } else if (stage == 2 && client.player != null && client.world != null && client.currentScreen == null) {
+            stage = 20;
+            var gui = com.blacklist.gui.ClickGui.settings(null, "Appearance");
+            client.setScreen(gui);
+            if (!gui.settingsWorkspaceVisible()) throw new IllegalStateException("Settings workspace not attached");
+        } else if (stage == 20) {
+            if (++travelTicks < 10) return;
+            travelTicks = 0;
+            if (!(client.currentScreen instanceof com.blacklist.gui.ClickGui gui) || !gui.settingsWorkspaceVisible())
+                throw new IllegalStateException("Settings workspace disappeared");
+            BlacklistLog.info("Smoke", "Settings workspace attached and rendered");
+            client.setScreen(null);
             stage = 3;
             LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(true);
         } else if (stage == 3 && CustomFOV.fieldOfView(70f) == 110f) {

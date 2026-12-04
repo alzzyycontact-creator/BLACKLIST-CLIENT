@@ -336,6 +336,12 @@ implements EmotePlayback {
 
     public boolean handProp(PlayerEntityModel playerEntityModel, PlayerEntityRenderState playerEntityRenderState, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, int n2) {
         try {
+            if (com.blacklist.render.emote.YartRenderer.submitArm(playerEntityModel, playerEntityRenderState,
+                    net.minecraft.util.Arm.RIGHT, matrixStack, orderedRenderCommandQueue, n2)) return true;
+        } catch (RuntimeException ex) {
+            BlacklistLog.once("Emotes", "Vape/Yart submission failed; held items stay visible", ex);
+        }
+        try {
             if (gj.N(playerEntityModel, playerEntityRenderState, matrixStack, orderedRenderCommandQueue, n2)) {
                 return true;
             }

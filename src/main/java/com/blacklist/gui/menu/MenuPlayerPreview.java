@@ -109,7 +109,9 @@ public final class MenuPlayerPreview {
         MainMenuLayout.Box box = layout.model();
         int n3 = Math.round(layout.centerX() + (float)frame.xOffset());
         double d = MenuCosmetics.halfSpan(list, preview);
-        int n4 = Math.max(layout.renderWidth(), (int)Math.ceil(2.0 * d * (double)layout.scale()));
+        String prop = MenuEmotePreview.selected() == null ? null : MenuEmotePreview.selected().prop();
+        double emoteSpan = "maybach".equals(prop) ? 2.5 : ("motorcycle".equals(prop) ? 1.5 : 0.0);
+        int n4 = Math.max(layout.renderWidth(), (int)Math.ceil(2.0 * Math.max(d, emoteSpan) * (double)layout.scale()));
         int n5 = n3 - n4 / 2;
         int n6 = MenuPlayerPresentation.pictureTop(layout, MenuCosmetics.rise(list, preview));
         if (toy == null) {
