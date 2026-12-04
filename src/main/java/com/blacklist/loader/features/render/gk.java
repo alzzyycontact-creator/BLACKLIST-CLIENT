@@ -99,7 +99,7 @@ implements ImpactBursts {
             this.g.rotation = Math.toRadians(80.0);
             particleEngine.emit(vec3d.add(0.0, d3 * 0.5 + 0.1, 0.0), this.g);
         } else if (recipe.particles() && recipe.preset().equals("BL")) {
-            this.r(recipe, particleEngine, vec3d2, ParticleEngine.Style.Cash, 18.0 * d4, 0.17 * d5, 0.25 * d5, 0.9 * d6, 1.5 * d6, 1.25, 1.15, 0.22, ParticleEmitter.Blend.ALPHA);
+            this.r(recipe, particleEngine, vec3d2, ParticleEngine.Style.Paper, 14.0 * d4, 0.32 * d5, 0.46 * d5, 1.4 * d6, 2.2 * d6, 1.25, 1.15, 0.22, ParticleEmitter.Blend.ALPHA);
         } else if (recipe.particles()) {
             this.r(recipe, particleEngine, vec3d2, ParticleEngine.Style.Glow, (double)(bl3 ? 10 : (bl4 || bl2 ? 4 : 6)) * d4, 0.065 * d5, 0.13 * d5, 0.3 * d6, 0.6 * d6, 0.35, 0.05, 0.35, ParticleEmitter.Blend.ADDITIVE);
             this.r(recipe, particleEngine, vec3d2, ParticleEngine.Style.Spark, (double)(bl2 ? 6 : (bl4 ? 36 : (bl ? 18 : (bl3 ? 12 : 8)))) * d4, 0.018 * d5, 0.04 * d5, 0.28 * d6, 0.55 * d6, bl ? 4.2 : 3.2, 0.8, 0.08, ParticleEmitter.Blend.ADDITIVE);
@@ -142,10 +142,10 @@ implements ImpactBursts {
         this.g.contact = style == ParticleEngine.Style.Shard ? ParticleEmitter.Contact.BOUNCE : ParticleEmitter.Contact.NONE;
         this.g.delay = bl2 || bl ? 0.0 : 0.025;
         ParticleEmitter.Shape shape = this.g.shape = bl2 ? ParticleEmitter.Shape.BOX : ParticleEmitter.Shape.SPHERE;
-        this.g.upward = style == ParticleEngine.Style.Cash ? 0.65 : (style == ParticleEngine.Style.Petal ? 0.35 : 0.15);
+        this.g.upward = (style == ParticleEngine.Style.Cash || style == ParticleEngine.Style.Paper) ? 0.65 : (style == ParticleEngine.Style.Petal ? 0.35 : 0.15);
         this.g.from = bl ? ColorUtil.mix((int)recipe.from(), (int)-1, (double)0.65) : ColorUtil.alpha((int)recipe.from(), (double)(bl2 ? 0.52 : 0.92));
         this.g.to = ColorUtil.alpha((int)recipe.to(), (double)(bl2 ? 0.16 : 0.65));
-        if (style == ParticleEngine.Style.Cash) {
+        if (style == ParticleEngine.Style.Cash || style == ParticleEngine.Style.Paper) {
             this.g.to = -1;
             this.g.from = -1;
         }
@@ -166,7 +166,7 @@ implements ImpactBursts {
         this.g.turbulence = d9;
         this.g.blend = blend;
         double d12 = bl ? 2.4 : (this.g.drag = style == ParticleEngine.Style.Petal ? 0.8 : 1.4);
-        this.g.rotation = style == ParticleEngine.Style.Cash ? 3.2 : (style == ParticleEngine.Style.Petal ? 2.1 : (style == ParticleEngine.Style.Shard ? 5.0 : 3.0));
+        this.g.rotation = (style == ParticleEngine.Style.Cash || style == ParticleEngine.Style.Paper) ? 3.2 : (style == ParticleEngine.Style.Petal ? 2.1 : (style == ParticleEngine.Style.Shard ? 5.0 : 3.0));
         EffectCurve.Alpha alpha = this.g.alpha = bl2 ? EffectCurve.Alpha.QUICK_FADE : EffectCurve.Alpha.HOLD_FADE;
         this.g.scale = bl2 ? EffectCurve.Scale.POP : (bl ? EffectCurve.Scale.SHRINK : EffectCurve.Scale.CONSTANT);
         particleEngine.emit(vec3d, this.g);

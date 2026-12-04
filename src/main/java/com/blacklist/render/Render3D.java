@@ -63,6 +63,7 @@ implements GeometrySink {
     private static final RenderLayer[][] u = new RenderLayer[ParticleEmitter.SpriteSet.values().length][3];
     private static final RenderLayer[][] W = new RenderLayer[ParticleEmitter.SpriteSet.values().length][3];
     private static final RenderLayer w;
+    private static final RenderLayer blacklistPaper;
     private static final double[] C;
     private final double[] B = new double[18];
     private static final RenderLayer[] a;
@@ -481,8 +482,12 @@ implements GeometrySink {
     }
 
     public void cash(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, int n) {
+        paperMesh(d, d2, d3, d4, d5, d6, d7, d8, n, false);
+    }
+
+    public void paperMesh(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, int n, boolean paper) {
         CashMesh.coordinates(C, d4, d5, d6, d7, d8);
-        VertexConsumer vertexConsumer = this.r.getBuffer(w);
+        VertexConsumer vertexConsumer = this.r.getBuffer(paper ? blacklistPaper : w);
         for (int i = 0; i < 18; ++i) {
             int n2 = CashMesh.color(C, i, n);
             for (int j = 0; j < 4; ++j) {
@@ -527,6 +532,7 @@ implements GeometrySink {
         V = RenderLayer.of((String)"blacklist_geometry_solid", (RenderSetup)RenderSetup.builder((RenderPipeline)RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"geometry_solid")).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(true).withoutBlend().withCull(false).build()).build());
         RenderPipeline renderPipeline = RenderPipeline.builder((RenderPipeline.Snippet[])new RenderPipeline.Snippet[]{RenderPipelines.POSITION_TEX_COLOR_SNIPPET}).withLocation(Identifier.of((String)"blacklist-client", (String)"cash")).withFragmentShader(Identifier.of((String)"blacklist-client", (String)"particle/sprite")).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(false).withBlend(BlendFunction.TRANSLUCENT).withCull(true).build();
         w = RenderLayer.of((String)"blacklist_cash", (RenderSetup)RenderSetup.builder((RenderPipeline)renderPipeline).texture("Sampler0", Identifier.of((String)"blacklist-client", (String)"textures/particles/cash.png")).translucent().build());
+        blacklistPaper = RenderLayer.of("blacklist_paper", RenderSetup.builder(renderPipeline).texture("Sampler0", Identifier.of("blacklist-client", "textures/particles/bl-paper.png")).translucent().build());
         for (ParticleEmitter.Blend blend : ParticleEmitter.Blend.values()) {
             BlendFunction blendFunction = switch (blend) {
                 default -> throw new MatchException(null, null);

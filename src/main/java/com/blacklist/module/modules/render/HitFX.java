@@ -153,7 +153,7 @@ extends Module {
             case "Energy" -> "Energy: bright energy flares, drifting light and a delayed second ring.";
             case "Spark" -> "Spark: a dense spray of narrow sparks and streaks that slow and fade around the hit.";
             case "Petal" -> "Petal: a cloud of gently turning petals with light sparks and a soft glow.";
-            case "BL" -> "BL: tumbling Blacklist banknotes with handwritten BL On Top, the BL logo, curved paper and a gentle falling flutter.";
+            case "BL" -> "BL: large white paper sheets with bold BL ON TOP text and a gentle falling flutter.";
             case "Heavy" -> "Heavy: chunky tumbling shards, stronger outward motion and a delayed second ring.";
             default -> "Clean: a full, balanced burst of colorful accents with light sparks. Particle Type changes its accent shape.";
         };

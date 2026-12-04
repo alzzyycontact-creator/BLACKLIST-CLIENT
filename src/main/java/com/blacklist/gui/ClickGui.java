@@ -198,6 +198,23 @@ implements WorkspaceHost {
         this.mouseClicked(restore, false);
         this.mouseReleased(restore);
         if (MenuServices.preferences().clickGuiLight != before) throw new IllegalStateException("Settings theme could not be restored");
+        var color = (com.blacklist.gui.component.SettingControl)this.J.content.stream()
+                .filter(c -> c instanceof com.blacklist.gui.component.SettingControl sc && sc.smokeColorPrimary()).findFirst().orElseThrow();
+        int original = color.smokeColor();
+        var openPoint = this.H.transformPosition(color.x + color.width / 2f, color.y + color.height / 2f, new Vector2f());
+        var open = new Click(openPoint.x, openPoint.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(open, false); this.mouseReleased(open);
+        this.J.layout();
+        if (!color.popupOpen()) throw new IllegalStateException("Color popup did not open");
+        var start = this.H.transformPosition(color.smokePopupX(.15), color.smokePopupY(2), new Vector2f());
+        var end = this.H.transformPosition(color.smokePopupX(.85), color.smokePopupY(2), new Vector2f());
+        var down = new Click(start.x, start.y, new net.minecraft.client.input.MouseInput(0, 0));
+        var drag = new Click(end.x, end.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(down, false); int atStart = color.smokeColor();
+        this.mouseDragged(drag, end.x - start.x, end.y - start.y);
+        this.mouseReleased(drag);
+        if (color.smokeColor() == atStart) throw new IllegalStateException("Color slider did not respond to dragging");
+        color.closePopup(); color.smokeRestoreColor(original);
     }
 
     public static ClickGui hud(Screen screen2, HudOverlay.Element element) {
@@ -1414,7 +1431,7 @@ implements WorkspaceHost {
 
     @Override
     public boolean mouseDragged(Click click2, double d, double d2) {
-        if (this.u || this.D) {
+        if (this.u || (this.D && this.O == null)) {
             return true;
         }
         Vector2f vector2f = this.K(click2.x(), click2.y());

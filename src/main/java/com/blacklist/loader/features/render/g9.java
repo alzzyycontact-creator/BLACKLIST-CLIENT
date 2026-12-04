@@ -150,7 +150,10 @@ public final class g9 {
             float yaw = Float.isNaN(sample[prop + 4]) ? 0 : sample[prop + 4];
             float roll = Float.isNaN(sample[prop + 5]) ? 0 : sample[prop + 5];
             float size = Float.isNaN(sample[prop + 7]) ? 1 : Math.max(0, sample[prop + 7]);
-            matrices.translate(x, 1.5 - y * size, z);
+            // World playback scales both the placement offset and mesh by the prop size.
+            // The large car gets a menu-specific reduction so the avatar remains legible.
+            if ("maybach".equals(name)) { x *= .55f; z *= .55f; size *= .72f; }
+            matrices.translate(x * size, 1.5 - y * size, z * size);
             matrices.scale(size, -size, size);
             matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotation(yaw));
             matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z.rotation(roll));

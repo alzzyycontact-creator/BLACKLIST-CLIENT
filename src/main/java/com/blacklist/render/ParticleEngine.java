@@ -183,7 +183,7 @@ public final class ParticleEngine {
             particle.alpha = particleEmitter.alpha;
             particle.scale = particleEmitter.scale;
             particle.blend = particleEmitter.blend;
-            particle.from = particleEmitter.sprite == Style.Cash ? particleEmitter.from : ColorUtil.mix(particleEmitter.from, particleEmitter.to, this.N.nextDouble() * 0.35);
+            particle.from = (particleEmitter.sprite == Style.Cash || particleEmitter.sprite == Style.Paper) ? particleEmitter.from : ColorUtil.mix(particleEmitter.from, particleEmitter.to, this.N.nextDouble() * 0.35);
             particle.to = particleEmitter.to;
             particle.bloom = particleEmitter.bloom;
             if (particle.bloom) {
@@ -199,7 +199,7 @@ public final class ParticleEngine {
             particle.pitchSpeed = 0.0;
             particle.roll = 0.0;
             particle.pitch = 0.0;
-            if (particle.style == Style.Cash || particle.style == Style.Shard) {
+            if (particle.style == Style.Cash || particle.style == Style.Paper || particle.style == Style.Shard) {
                 particle.pitch = this.p(0.0, Math.PI * 2);
                 particle.roll = this.p(0.0, Math.PI * 2);
                 particle.pitchSpeed = this.p(-2.4, 2.4);
@@ -451,8 +451,8 @@ public final class ParticleEngine {
             render3D.softParticles(prepared2.soft);
             if (prepared2.style == Style.Ring) {
                 render3D.softRing(prepared2.x, prepared2.y, prepared2.z, prepared2.radius, prepared2.thickness, prepared2.color, prepared2.nx, prepared2.ny, prepared2.nz);
-            } else if (prepared2.style == Style.Cash) {
-                render3D.cash(prepared2.x, prepared2.y, prepared2.z, prepared2.size, prepared2.angle, prepared2.pitch, prepared2.roll, prepared2.flutter, prepared2.color);
+            } else if (prepared2.style == Style.Cash || prepared2.style == Style.Paper) {
+                render3D.paperMesh(prepared2.x, prepared2.y, prepared2.z, prepared2.size, prepared2.angle, prepared2.pitch, prepared2.roll, prepared2.flutter, prepared2.color, prepared2.style == Style.Paper);
             } else if (prepared2.style == Style.Shard) {
                 render3D.shard(prepared2.x, prepared2.y, prepared2.z, prepared2.size, prepared2.angle, prepared2.pitch, prepared2.roll, prepared2.color);
             } else {
@@ -466,7 +466,7 @@ public final class ParticleEngine {
     }
 
     private static boolean U(Prepared prepared, Prepared prepared2) {
-        return prepared.blend == prepared2.blend && prepared.soft == prepared2.soft && prepared.spriteSet == prepared2.spriteSet && prepared.style == Style.Cash == (prepared2.style == Style.Cash) && prepared.style == Style.Shard == (prepared2.style == Style.Shard) && prepared.style == Style.Ring == (prepared2.style == Style.Ring);
+        return prepared.blend == prepared2.blend && prepared.soft == prepared2.soft && prepared.spriteSet == prepared2.spriteSet && prepared.style == Style.Cash == (prepared2.style == Style.Cash) && prepared.style == Style.Paper == (prepared2.style == Style.Paper) && prepared.style == Style.Shard == (prepared2.style == Style.Shard) && prepared.style == Style.Ring == (prepared2.style == Style.Ring);
     }
 
     private static final class Particle {
@@ -571,7 +571,8 @@ public final class ParticleEngine {
         Shard,
         Petal,
         Smoke,
-        Cash;
+        Cash,
+        Paper;
 
     }
 }

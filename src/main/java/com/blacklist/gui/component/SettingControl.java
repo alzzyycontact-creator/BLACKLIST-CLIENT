@@ -70,6 +70,15 @@ extends Component {
     private int z = 1;
     private int E = -1;
     private int V;
+    // HSV must survive achromatic RGB values (black/white have no recoverable hue).
+    private float colorHue, colorSaturation;
+    private int colorObserved;
+    private boolean colorInitialized;
+    public boolean smokeColorPrimary() { return i instanceof ColorSetting && i.getName().equals("Primary"); }
+    public int smokePopupX(double fraction) { return Z + 20 + (int)((P - 28) * fraction); }
+    public int smokePopupY(int row) { return C + 11 + row * 18; }
+    public int smokeColor() { return (Integer)i.getValue(); }
+    public void smokeRestoreColor(int value) { ((ColorSetting)i).setValue(value); colorInitialized = false; }
     private int Z;
     private int C;
     private int P;
@@ -667,7 +676,7 @@ extends Component {
                     setting = this.i;
                     if (setting instanceof ColorSetting) {
                         ColorSetting colorSetting = (ColorSetting)setting;
-                        float[] hsv = Color.RGBtoHSB((Integer)colorSetting.getValue() >> 16 & 0xFF, (Integer)colorSetting.getValue() >> 8 & 0xFF, (Integer)colorSetting.getValue() & 0xFF, null);
+                        float[] hsv = this.colorHsv((Integer)colorSetting.getValue());
                         String[] stringArray = new String[]{"H", "S", "V", "A"};
                         int n8 = Math.max(1, this.P - 28);
                         for (int i = 0; i < 4; ++i) {
@@ -899,16 +908,33 @@ extends Component {
             setting = (ColorSetting)setting2;
             double d4 = Math.clamp((d - (double)this.Z - 20.0) / (double)Math.max(1, this.P - 28), 0.0, 1.0);
             int n = (Integer)setting.getValue();
-            float[] fArray = Color.RGBtoHSB(n >> 16 & 0xFF, n >> 8 & 0xFF, n & 0xFF, null);
+            float[] fArray = this.colorHsv(n);
             if (this.V < 3) {
                 fArray[this.V] = (float)d4;
             }
             int n2 = this.V == 3 ? (int)(d4 * 255.0) : n >>> 24;
-            setting.setValue(ColorUtil.hsv(fArray[0], fArray[1], fArray[2]) & 0xFFFFFF | n2 << 24);
+            colorHue = fArray[0];
+            colorSaturation = fArray[1];
+            int next = ColorUtil.hsv(fArray[0], fArray[1], fArray[2]) & 0xFFFFFF | n2 << 24;
+            colorObserved = next;
+            setting.setValue(next);
             if (n != (Integer)setting.getValue()) {
                 GuiSounds.play(GuiSounds.Cue.SLIDER);
             }
         }
+    }
+
+    private float[] colorHsv(int color) {
+        float[] hsv = Color.RGBtoHSB(color >> 16 & 255, color >> 8 & 255, color & 255, null);
+        if (!colorInitialized || color != colorObserved) {
+            if (!colorInitialized || hsv[1] > 0.0001f) colorHue = hsv[0];
+            if (!colorInitialized || hsv[2] > 0.0001f) colorSaturation = hsv[1];
+            colorObserved = color;
+            colorInitialized = true;
+        }
+        hsv[0] = colorHue;
+        hsv[1] = colorSaturation;
+        return hsv;
     }
 
     private double Q(double d) {
