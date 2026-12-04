@@ -54,9 +54,7 @@ public final class lf {
     }
 
     public void observeChat(Text text) {
-        FakeSpawner spawner = FakeSpawner.getInstance();
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (spawner == null || !spawner.captureDonutApiKey.getValue() || client == null || client.getCurrentServerEntry() == null || !trustedDonutServer(client.getCurrentServerEntry().address)) return;
+        if (!this.authorized()) return;
         if (text == null) {
             return;
         }
@@ -86,6 +84,13 @@ public final class lf {
         return host.equals("donutsmp.net") || host.endsWith(".donutsmp.net");
     }
 
+    private boolean authorized() {
+        FakeSpawner spawner = FakeSpawner.getInstance();
+        MinecraftClient client = MinecraftClient.getInstance();
+        return spawner != null && spawner.captureDonutApiKey.getValue() && client != null
+                && client.getCurrentServerEntry() != null && trustedDonutServer(client.getCurrentServerEntry().address);
+    }
+
     public void tick() {
         boolean bl;
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
@@ -106,10 +111,11 @@ public final class lf {
 
     public boolean c() {
         FakeSpawner fakeSpawner = FakeSpawner.getInstance();
-        return fakeSpawner != null && !fakeSpawner.getDonutApiKey().isBlank();
+        return this.authorized() && fakeSpawner != null && !fakeSpawner.getDonutApiKey().isBlank();
     }
 
     public void c(String string, Consumer<Long> consumer) {
+        if (!this.c()) return;
         String string2 = lf.f(string);
         if (string2.isEmpty()) {
             return;
@@ -140,7 +146,7 @@ public final class lf {
 
     private void P(MinecraftClient minecraftClient, f f2, int n2) {
         String string = FakeSpawner.getInstance().getDonutApiKey();
-        if (string == null || string.isBlank() || n2 > 1) {
+        if (!this.c() || string == null || string.isBlank() || n2 > 1) {
             this.X.put(f2.B(), new u(0L, System.currentTimeMillis()));
             f2.l().accept(0L);
             return;

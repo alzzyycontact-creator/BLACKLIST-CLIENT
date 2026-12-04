@@ -22,6 +22,7 @@ This is a limited source review and is **not** a malware-free certification.
 * DonutSMP's optional auction feature previously captured API-like keys from
   chat without consent. New captures are now off by default and require the
   Fake Spawner "Capture Donut API Key" setting and a DonutSMP server hostname.
+  These conditions also gate use of previously saved keys for requests.
   If enabled, that API key is saved locally in fake-spawner-local.json and sent
   as a bearer token to api.donutsmp.net for price requests. Hostnames alone do
   not authenticate chat messages; enable this only on a server you trust.
