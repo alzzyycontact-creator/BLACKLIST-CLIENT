@@ -62,12 +62,12 @@ class BrandEffectsTest {
         assertTrue(gh.J(.3, .15, .02).stream().anyMatch(gh.h::w), "cap has embroidered geometry");
     }
 
-    @Test void blImpactEmitsBillParticles() {
+    @Test void blImpactEmitsPaperParticles() {
         ParticleEngine particles = new ParticleEngine();
         var recipe = new ImpactBursts.Recipe("BL", "Glow", 18, .08, .8, 1000, 64, -1, -1,
                 false, true, false, 1, 1, .1, false, 1, 15, .25, 1.5, .08, .015, 1, false);
         new gk().emitImpact(particles, Vec3d.ZERO, .6, 1.8, new Vec3d(0, 0, 1), recipe);
-        assertEquals(18, particles.count());
+        assertEquals(14, particles.count());
     }
 
     @Test void brandedMoneyKeepsBothAtlasFacesAndUvLayout() throws Exception {

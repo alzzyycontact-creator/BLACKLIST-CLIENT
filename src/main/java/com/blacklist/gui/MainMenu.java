@@ -94,10 +94,10 @@ implements DashboardScreen {
     private boolean smokeActiveFrameLogged;
     private int smokeEmoteIndex = -1;
     private int smokeCarFrames;
-    private static boolean smokeScreenshotPending;
-    public static boolean takeSmokeScreenshotRequest() {
-        boolean pending = smokeScreenshotPending;
-        smokeScreenshotPending = false;
+    private static String smokeScreenshotPending;
+    public static String takeSmokeScreenshotRequest() {
+        String pending = smokeScreenshotPending;
+        smokeScreenshotPending = null;
         return pending;
     }
     private static final String[] SMOKE_MENU_EMOTES = {"Maybach Bounce", "Money Spread", "AK Spray", "Crypto Mining", "Vape Hit", "Yart Hit", "Ride"};
@@ -270,12 +270,11 @@ implements DashboardScreen {
                 }
             } else if (smokeEmoteIndex >= 0 && smokeEmoteIndex < SMOKE_MENU_PROPS.length &&
                     com.blacklist.gui.menu.MenuEmoteProps.smokeRendered(SMOKE_MENU_PROPS[smokeEmoteIndex])) {
-                if (smokeEmoteIndex == 0 && ++smokeCarFrames <= 120) {
-                    if (smokeCarFrames == 90) {
-                        smokeScreenshotPending = true;
-                    }
+                if (++smokeCarFrames <= 75) {
+                    if (smokeCarFrames == 60) smokeScreenshotPending = "menu-" + SMOKE_MENU_PROPS[smokeEmoteIndex] + ".png";
                     return;
                 }
+                smokeCarFrames = 0;
                 BlacklistLog.info("Menu", "Smoke: preview prop {} submitted", SMOKE_MENU_PROPS[smokeEmoteIndex]);
                 if (++smokeEmoteIndex == SMOKE_MENU_PROPS.length) {
                     BlacklistLog.info("Menu", "Smoke: all menu emote props submitted");

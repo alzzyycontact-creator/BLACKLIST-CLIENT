@@ -24,6 +24,8 @@ public final class WorldSmoke {
     private static final String[] HIT_PRESETS = {"Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"};
     private static int effectIndex;
     private static boolean finisherDrawn;
+    private static boolean screenshotPending;
+    public static boolean takeScreenshotRequest() { boolean result = screenshotPending; screenshotPending = false; return result; }
     private static net.minecraft.client.network.OtherClientPlayerEntity victim;
     public static void finisherRendered() {
         if (Boolean.getBoolean("blacklist.smoke.world")) finisherDrawn = true;
@@ -113,7 +115,8 @@ public final class WorldSmoke {
                     victim = new net.minecraft.client.network.OtherClientPlayerEntity(client.world,
                             new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "SmokeVictim"));
                     victim.setId(27634);
-                    victim.refreshPositionAndAngles(client.player.getX(), client.player.getY(), client.player.getZ() + 2, 0, 0);
+                    client.player.setYaw(0); client.player.setPitch(-12);
+                    victim.refreshPositionAndAngles(client.player.getX(), client.player.getY(), client.player.getZ() + 5, 0, 0);
                     client.world.addEntity(victim);
                     LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class).setEnabled(true);
                     LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class).setEnabled(true);
@@ -124,6 +127,7 @@ public final class WorldSmoke {
             var hit = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class);
             if (!kill.isRuntimeActive() || !hit.isRuntimeActive()) return;
             if (travelTicks == 0) {
+                kill.clear();
                 victim.setHealth(20);
                 ((com.blacklist.module.setting.ModeSetting) kill.styleSetting()).setValue(FINISHERS[effectIndex]);
                 finisherDrawn = false;
@@ -144,7 +148,10 @@ public final class WorldSmoke {
                     BlacklistLog.info("Smoke", "HitFX preset {} emitted", HIT_PRESETS[effectIndex]);
                 }
             }
-            if (++travelTicks >= 8 && finisherDrawn) {
+            ++travelTicks;
+            if (FINISHERS[effectIndex].equals("BL") && travelTicks == 37) screenshotPending = true;
+            int minimumTicks = FINISHERS[effectIndex].equals("BL") ? 45 : 8;
+            if (travelTicks >= minimumTicks && finisherDrawn) {
                 BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
                 travelTicks = 0;
                 if (++effectIndex == FINISHERS.length) {

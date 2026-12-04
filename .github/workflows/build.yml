@@ -154,8 +154,8 @@ jobs:
           if [ -f "build/libs/BlackList-$VERSION.jar" ]; then
             cp "build/libs/BlackList-$VERSION.jar" "release/BlackList-$VERSION.jar"
           fi
-          if [ -f run/screenshots/menu-maybach.png ]; then
-            cp run/screenshots/menu-maybach.png release/menu-maybach.png
+          if [ -d run/screenshots ]; then
+            cp run/screenshots/*.png release/ 2>/dev/null || true
           fi
           if [ -f client-smoke.log ]; then
             cp client-smoke.log release/client-smoke.log
