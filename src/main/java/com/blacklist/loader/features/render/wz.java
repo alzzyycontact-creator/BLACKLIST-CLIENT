@@ -144,7 +144,7 @@ public final class wz {
         float f2 = n3 < r.size() ? wz.r.get((int)n3).A / 1.52f : 0.4f;
         int n4 = ColorUtil.mix((int)n2.t, (int)n2.s, (double)Math.clamp(f2, 0.0f, 1.0f));
         boolean bl2 = bl = n3 >= r.size() && (n3 - r.size()) % 3 != 0;
-        double d3 = bl ? 0.9 : (n3 >= r.size() ? 0.56 : (d2 = n3 < 3 ? 0.3 : 0.62));
+        d2 = bl ? 0.9 : (n3 >= r.size() ? 0.56 : (n3 < 3 ? 0.3 : 0.62));
         int n5 = n3 >= r.size() ? 212 : (n3 < 3 ? 225 : 145);
         return wz.D(ColorUtil.mix((int)-15526620, (int)n4, (double)d2), Math.round((float)(n5 * (n4 >>> 24)) / 255.0f));
     }

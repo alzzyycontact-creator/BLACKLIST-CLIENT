@@ -115,7 +115,7 @@ implements DamageLabels {
             if (livingEntity2 == null) {
                 livingEntity2 = livingEntity.getAttackingPlayer();
             }
-            boolean bl4 = entity == playerEntity ? bl : (bl3 = livingEntity2 == playerEntity);
+            bl3 = entity == playerEntity ? bl : livingEntity2 == playerEntity;
             if (entity != playerEntity && bl2 && !(bl3 |= predicate.test(livingEntity2))) {
                 for (LivingEntity livingEntity3 : this.Q.keySet()) {
                     if (!(entity.squaredDistanceTo(livingEntity3) <= 16.0)) continue;

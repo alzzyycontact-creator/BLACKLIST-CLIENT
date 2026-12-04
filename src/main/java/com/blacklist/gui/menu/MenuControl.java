@@ -53,8 +53,8 @@ extends Component {
             return;
         }
         boolean bl = MenuServices.preferences().motion;
-        double d3 = bl ? this.c.to(this.contains(n, n2) || this.focused && this.keyboardFocus ? 1.0 : 0.0, 140) : (d2 = this.contains(n, n2) || this.focused && this.keyboardFocus ? 1.0 : 0.0);
-        double d4 = bl ? this.i.to(System.nanoTime() < this.f ? 1.0 : 0.0, 90) : (d = 0.0);
+        d2 = bl ? this.c.to(this.contains(n, n2) || this.focused && this.keyboardFocus ? 1.0 : 0.0, 140) : (this.contains(n, n2) || this.focused && this.keyboardFocus ? 1.0 : 0.0);
+        d = bl ? this.i.to(System.nanoTime() < this.f ? 1.0 : 0.0, 90) : 0.0;
         double d5 = bl ? this.O.to(this.selected ? 1.0 : 0.0, 220) : (this.selected ? 1.0 : 0.0);
         this.T = MenuMotion.control(d2, d, this.entranceOffset, bl, this.liftOnHover);
         int n3 = this.destructive ? -24915 : Theme.TEXT;

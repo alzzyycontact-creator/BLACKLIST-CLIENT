@@ -290,9 +290,9 @@ public final class wy {
             int n7 = 0;
             int n8 = i2 / 8 * n4;
             for (int i3 = 0; i3 < n6 - 1; ++i3) {
-                boolean bl2 = false;
-                boolean bl3 = bl ? (n7 & 1) != 0 : (bl2 = (n7 += nArray[integerArray[i3]]) != 0);
-                if (!bl2) continue;
+                n7 += nArray[integerArray[i3]];
+                boolean inside = bl ? (n7 & 1) != 0 : n7 != 0;
+                if (!inside) continue;
                 wy.Q(fArray, n8, n4, dArray2[integerArray[i3]], dArray2[integerArray[i3 + 1]]);
             }
         }

@@ -371,7 +371,7 @@ public final class gs {
         double d6 = 0.0d;
         double d7 = 0.2925 + gs.s(d3) + d4;
         double d8 = -0.375 + d3 * 0.045;
-        double d9 = n2 == 1 ? 1.0 : (d6 = n2 == 3 ? -1.0 : 0.0);
+        d6 = n2 == 1 ? 1.0 : (n2 == 3 ? -1.0 : 0.0);
         double d10 = n2 == 0 ? -1.0 : (n2 == 2 ? 1.0 : 0.0);
         double d11 = d6 == 0.0 ? d2 : d6 * d7;
         double d12 = d10 == 0.0 ? d2 : d10 * d7;
