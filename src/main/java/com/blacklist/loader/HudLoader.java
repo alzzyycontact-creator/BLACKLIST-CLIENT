@@ -102,7 +102,7 @@ public final class HudLoader {
             try {
                 this.E = Objects.requireNonNull(retainedGroup.create(HudRenderFeature.class));
                 this.Y = retainedGroup;
-                BlacklistLog.info("HUD", "Verified renderer attached ({})", this.E.getClass().getName());
+                BlacklistLog.info("HUD", "Bundled renderer attached ({})", this.E.getClass().getName());
             }
             catch (Exception | LinkageError throwable) {
                 this.f = true;
@@ -146,7 +146,7 @@ public final class HudLoader {
             });
             this.m.setRemoveOnCancelPolicy(true);
             this.y = new FeatureSlot<RetainedGroup>("hud", this.m, LoaderDelivery::authorization, LoaderDelivery::fetch, featureGroup -> {
-                BlacklistLog.info("HUD", "HUD feature group ready; kept loaded while signed in", new Object[0]);
+                BlacklistLog.info("HUD", "Bundled HUD feature group ready", new Object[0]);
                 return new RetainedGroup(featureGroup);
             }, failure -> BlacklistLog.error("HUD", "Renderer " + String.valueOf((Object)failure.stage()) + " failed", failure.cause()));
         }

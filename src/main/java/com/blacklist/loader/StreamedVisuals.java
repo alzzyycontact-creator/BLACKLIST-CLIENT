@@ -751,7 +751,7 @@ implements AutoCloseable {
             this.t = Objects.requireNonNull(module);
             this.f = Objects.requireNonNull(clazz);
             this.i = new FeatureSlot<RetainedGroup>(string, StreamedVisuals.this.b, LoaderDelivery::authorization, LoaderDelivery::fetch, featureGroup -> {
-                BlacklistLog.info("Loader", "Feature group " + string + " ready; kept loaded while signed in", new Object[0]);
+                BlacklistLog.info("Loader", "Feature group " + string + " ready from compiled features", new Object[0]);
                 return new RetainedGroup(featureGroup);
             }, failure -> BlacklistLog.error(module.getName(), "Feature " + String.valueOf((Object)failure.stage()) + " failed. Toggle to retry", failure.cause()));
         }
