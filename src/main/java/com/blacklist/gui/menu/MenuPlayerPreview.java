@@ -107,15 +107,20 @@ public final class MenuPlayerPreview {
             this.U(minecraftClient, toy, l);
         }
         MainMenuLayout.Box box = layout.model();
-        int n3 = Math.round(layout.centerX() + (float)frame.xOffset());
+        int naturalCenter = Math.round(layout.centerX() + (float)frame.xOffset());
         double d = MenuCosmetics.halfSpan(list, preview);
         String prop = MenuEmotePreview.selected() == null ? null : MenuEmotePreview.selected().prop();
-        double emoteSpan = "maybach".equals(prop) ? 2.5 : ("motorcycle".equals(prop) ? 1.5 : 0.0);
-        int n4 = Math.max(layout.renderWidth(), (int)Math.ceil(2.0 * Math.max(d, emoteSpan) * (double)layout.scale()));
-        int n5 = n3 - n4 / 2;
-        int n6 = MenuPlayerPresentation.pictureTop(layout, MenuCosmetics.rise(list, preview));
+        double emoteSpan = "maybach".equals(prop) ? 2.65 : ("motorcycle".equals(prop) ? 1.55 : ("crypto_rock".equals(prop) ? 1.2 : .85));
+        double rise = MenuCosmetics.rise(list, preview);
+        var fit = MenuEmoteLayout.fit(cinematicLayout.width(), cinematicLayout.height(),
+                cinematicLayout.navigation(0).x() + cinematicLayout.menuWidth(), naturalCenter,
+                MenuPlayerPresentation.pictureTop(layout, rise), box.y() + box.height(), layout.scale(),
+                Math.max(d, emoteSpan), rise);
+        int n3 = fit.centerX();
+        int n5 = fit.left();
+        int n6 = fit.top();
         if (toy == null) {
-            drawContext.enableScissor(cinematicLayout.navigation(0).x() + cinematicLayout.menuWidth() + 8, n6, cinematicLayout.width(), box.y() + box.height() + 8);
+            drawContext.enableScissor(fit.left(), fit.top(), fit.right(), fit.bottom());
         }
         try {
             if (toy == null) {
@@ -140,7 +145,7 @@ public final class MenuPlayerPreview {
                     return;
                 }
                 menuPlayerModel.carry(0.0f, 0.0f, 0.0f);
-                drawContext.addPlayerSkin((PlayerEntityModel)menuPlayerModel, skinTextures.body().texturePath(), layout.scale(), 0.0f, frame.pose().bodyYaw(), -1.0625f, n5, n6, n5 + n4, box.y() + box.height());
+                drawContext.addPlayerSkin((PlayerEntityModel)menuPlayerModel, skinTextures.body().texturePath(), fit.scale(), 0.0f, frame.pose().bodyYaw(), -1.0625f, n5, n6, fit.right(), fit.bottom());
             } else if (toy == null) {
                 int n7 = Math.min(48, box.width() / 2);
                 playerAvatar.draw(drawContext, n3 - n7 / 2, box.y() + box.height() / 3, n7);

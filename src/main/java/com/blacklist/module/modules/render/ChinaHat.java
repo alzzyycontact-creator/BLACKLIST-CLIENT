@@ -42,23 +42,23 @@ extends Module {
     private static Supplier<Headwear> Y;
     private static ChinaHat r;
     private final BooleanSetting v = this.addSetting(new BooleanSetting("Cone", "Wear the cone hat", true));
-    private final BooleanSetting QM = this.addSetting(new BooleanSetting("Cap", "Wear the cap", false));
+    private final BooleanSetting QM = new BooleanSetting("Cap", "Removed", false);
     private final BooleanSetting s = this.addSetting(new BooleanSetting("Crown", "Wear the crown", false));
     private final BooleanSetting O = this.addSetting(new BooleanSetting("Halo", "Wear the halo", false));
     private final BooleanSetting J = this.addSetting(new BooleanSetting("Horns", "Wear the fiery horns", false));
     private final BooleanSetting Qh = this.addSetting(new BooleanSetting("Dominus", "Wear the Dominus hood", false));
-    private final ColorSetting QI = this.addSetting(new ColorSetting("Cap Color", "Skullcap fabric color", -15258800));
-    private final ColorSetting QP = this.addSetting(new ColorSetting("BL Color", "Blacklist BL embroidery", -7517));
-    private final NumberSetting P = this.addSetting(ChinaHat.p("Cap Size", "Skullcap radius in blocks", 0.22, 0.15, 0.3, 0.01));
-    private final NumberSetting R = this.addSetting(ChinaHat.p("Cap Height", "Rounded dome height in blocks", 0.08, 0.03, 0.14, 0.01));
-    private final NumberSetting d = this.addSetting(new NumberSetting(this, "Cap Offset", "Clearance above the head in blocks", 0.005, 0.0, 0.1, 0.005){
+    private final ColorSetting QI = new ColorSetting("Cap Color", "Removed", -15258800);
+    private final ColorSetting QP = new ColorSetting("BL Color", "Removed", -7517);
+    private final NumberSetting P = ChinaHat.p("Cap Size", "Removed", 0.22, 0.15, 0.3, 0.01);
+    private final NumberSetting R = ChinaHat.p("Cap Height", "Removed", 0.08, 0.03, 0.14, 0.01);
+    private final NumberSetting d = new NumberSetting(this, "Cap Offset", "Removed", 0.005, 0.0, 0.1, 0.005){
 
         @Override
         public String getValueAsString() {
             return String.format(Locale.ROOT, "%.3f", this.getValue());
         }
-    });
-    private final NumberSetting N = this.addSetting(ChinaHat.p("Cap Opacity", "Cap fabric transparency", 1.0, 0.1, 1.0, 0.05));
+    };
+    private final NumberSetting N = ChinaHat.p("Cap Opacity", "Removed", 1.0, 0.1, 1.0, 0.05);
     private final NumberSetting Q = this.addSetting(ChinaHat.p("Accessory Size", "Scale for the crown, halo, horns and textured hats", 1.0, 0.6, 1.4, 0.05));
     private final NumberSetting Qw = this.addSetting(ChinaHat.p("Accessory Opacity", "Crown or halo transparency", 1.0, 0.1, 1.0, 0.05));
     private final BooleanSetting T = this.addSetting(new BooleanSetting("Self", "Show your hat in third person", true));
@@ -143,7 +143,7 @@ extends Module {
         for (BooleanSetting object2 : this.Q0) {
             this.L.put(object2, (Headwear.Model)((Object)iterator.next()));
         }
-        ArrayList<BooleanSetting> arrayList = new ArrayList<BooleanSetting>(List.of(this.v, this.QM, this.s, this.O, this.J, this.h, this.Q9, this.Qh));
+        ArrayList<BooleanSetting> arrayList = new ArrayList<BooleanSetting>(List.of(this.v, this.s, this.O, this.J, this.h, this.Q9, this.Qh));
         arrayList.addAll(this.Q0);
         arrayList.addAll(List.of(this.n, this.QN, this.QQ, this.g, this.Qj, this.m, this.QG, this.Qv, this.QS, this.Q8, this.M));
         this.Q3 = List.copyOf(arrayList);
@@ -285,21 +285,16 @@ extends Module {
     }
 
     public static void migrate(JsonObject jsonObject) {
-        if (jsonObject.has("Star Color")) {
-            JsonElement old = jsonObject.remove("Star Color");
-            if (!jsonObject.has("BL Color")) jsonObject.add("BL Color", old);
-        }
+        jsonObject.remove("Star Color");
         for (String suffix : List.of("", " Color", " Size", " Height", " Offset", " Opacity")) {
-            String oldKey = "Kippah" + suffix, newKey = "Cap" + suffix;
-            if (jsonObject.has(oldKey)) {
-                JsonElement value = jsonObject.remove(oldKey);
-                if (!jsonObject.has(newKey)) jsonObject.add(newKey, value);
-            }
+            jsonObject.remove("Kippah" + suffix);
+            jsonObject.remove("Cap" + suffix);
         }
+        jsonObject.remove("BL Color");
         if (jsonObject.has("Mode") && jsonObject.get("Mode").isJsonPrimitive()
                 && jsonObject.get("Mode").getAsJsonPrimitive().isString()
-                && "Kippah".equals(jsonObject.get("Mode").getAsString())) {
-            jsonObject.addProperty("Mode", "Cap");
+                && List.of("Kippah", "Cap").contains(jsonObject.get("Mode").getAsString())) {
+            jsonObject.remove("Mode");
         }
         String string;
         List<String> list;
@@ -309,7 +304,7 @@ extends Module {
                 if (jsonElement == null || !jsonElement.isJsonPrimitive() || !jsonElement.getAsJsonPrimitive().isString()) {
                     return;
                 }
-                list = List.of("Cone", "Cap", "Crown", "Halo", "Horns", "Dominus");
+                list = List.of("Cone", "Crown", "Halo", "Horns", "Dominus");
                 if (!list.contains(string = jsonElement.getAsString())) break block5;
                 if (!list.stream().anyMatch(arg_0 -> ((JsonObject)jsonObject).has(arg_0))) break block6;
             }
@@ -321,7 +316,7 @@ extends Module {
     }
 
     public static void addMissingHats(JsonObject jsonObject) {
-        ArrayList<String> arrayList = new ArrayList<String>(List.of("Cone", "Cap", "Crown", "Halo", "Horns", "Dominus"));
+        ArrayList<String> arrayList = new ArrayList<String>(List.of("Cone", "Crown", "Halo", "Horns", "Dominus"));
         for (Headwear.Model enum_ : Headwear.Model.values()) {
             arrayList.add(enum_.label);
         }
@@ -447,7 +442,7 @@ extends Module {
         arrayList2.add(this.Qh);
         arrayList2.addAll(this.L.keySet());
         arrayList2.addAll(this.F.keySet());
-        arrayList2.addAll(List.of(this.s, this.O, this.QM, this.v));
+        arrayList2.addAll(List.of(this.s, this.O, this.v));
         for (Setting<?> setting : arrayList2) {
             if (!Boolean.TRUE.equals(setting.getValue())) continue;
             arrayList.add(this.preview(setting));
@@ -530,11 +525,11 @@ extends Module {
     }
 
     public List<Setting<?>> appearanceSettings() {
-        return List.of(this.b, this.Qb, this.l, this.QI, this.QP, this.N, this.u, this.Qg, this.A, this.t, this.Qn, this.D, this.QY, this.Qk, this.Qf, this.Qs, this.f, this.G, this.QK, this.K, this.U, this.Qc, this.z, this.w, this.S, this.p, this.B, this.Q5, this.C, this.Qw, this.i, this.QE, this.Qt);
+        return List.of(this.b, this.Qb, this.l, this.u, this.Qg, this.A, this.t, this.Qn, this.D, this.QY, this.Qk, this.Qf, this.Qs, this.f, this.G, this.QK, this.K, this.U, this.Qc, this.z, this.w, this.S, this.p, this.B, this.Q5, this.C, this.Qw, this.i, this.QE, this.Qt);
     }
 
     public List<Setting<?>> geometrySettings() {
-        return List.of(this.x, this.W, this.k, this.P, this.R, this.d, this.Q, this.o);
+        return List.of(this.x, this.W, this.k, this.Q, this.o);
     }
 
     @Override
@@ -578,7 +573,7 @@ extends Module {
         Setting<?> setting2 = this.b();
         Setting<?> setting3 = this.m();
         double d = (Double)this.N.getValue();
-        return new Headwear.Wardrobe(this.isOperational(), this.isEnabled(), (Boolean)this.T.getValue(), (Boolean)this.c.getValue(), (Boolean)this.v.getValue(), (Boolean)this.b.getValue() != false ? Theme.accent : (Integer)this.Qb.getValue(), (Boolean)this.b.getValue() != false ? Theme.secondary : (Integer)this.l.getValue(), (Double)this.x.getValue(), (Double)this.W.getValue(), (Double)this.k.getValue(), (Double)this.C.getValue(), (Boolean)this.i.getValue(), (Boolean)this.QM.getValue(), ColorUtil.alpha((Integer)this.QI.getValue(), d), ColorUtil.alpha((Integer)this.QP.getValue(), d), (Double)this.P.getValue(), (Double)this.R.getValue(), (Double)this.d.getValue(), this.M(), (Double)this.Q.getValue(), ColorUtil.alpha(0xFFFFFF, (Double)this.Qw.getValue()), setting3 == null ? null : this.q(setting3), (Boolean)this.Qh.getValue(), (int)((Integer)this.G.getValue() | 0xFF000000), List.copyOf(arrayList), setting2 == null ? null : this.G(setting2));
+        return new Headwear.Wardrobe(this.isOperational(), this.isEnabled(), (Boolean)this.T.getValue(), (Boolean)this.c.getValue(), (Boolean)this.v.getValue(), (Boolean)this.b.getValue() != false ? Theme.accent : (Integer)this.Qb.getValue(), (Boolean)this.b.getValue() != false ? Theme.secondary : (Integer)this.l.getValue(), (Double)this.x.getValue(), (Double)this.W.getValue(), (Double)this.k.getValue(), (Double)this.C.getValue(), (Boolean)this.i.getValue(), false, ColorUtil.alpha((Integer)this.QI.getValue(), d), ColorUtil.alpha((Integer)this.QP.getValue(), d), (Double)this.P.getValue(), (Double)this.R.getValue(), (Double)this.d.getValue(), this.M(), (Double)this.Q.getValue(), ColorUtil.alpha(0xFFFFFF, (Double)this.Qw.getValue()), setting3 == null ? null : this.q(setting3), (Boolean)this.Qh.getValue(), (int)((Integer)this.G.getValue() | 0xFF000000), List.copyOf(arrayList), setting2 == null ? null : this.G(setting2));
     }
 
     public void render(Render3D render3D, float f) {

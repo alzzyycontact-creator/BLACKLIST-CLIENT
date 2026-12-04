@@ -85,7 +85,7 @@ jobs:
           set -o pipefail
           timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
           cat world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Settings workspace attached and rendered' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
           grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
@@ -152,6 +152,9 @@ jobs:
           mkdir -p release
           if [ -f "build/libs/BlackList-$VERSION.jar" ]; then
             cp "build/libs/BlackList-$VERSION.jar" "release/BlackList-$VERSION.jar"
+          fi
+          if [ -f run/screenshots/menu-maybach.png ]; then
+            cp run/screenshots/menu-maybach.png release/menu-maybach.png
           fi
           if [ -f client-smoke.log ]; then
             cp client-smoke.log release/client-smoke.log

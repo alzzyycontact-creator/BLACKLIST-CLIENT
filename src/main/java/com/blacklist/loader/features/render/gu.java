@@ -38,7 +38,7 @@ implements KillMessages {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Entity entity = minecraftClient.world.getEntityById(entityDamageS2CPacket.entityId());
         if (entity instanceof PlayerEntity && entity != minecraftClient.player) {
-            this.h.damage((Object)entity, entityDamageS2CPacket.sourceCauseId() == minecraftClient.player.getId(), VisualClock.tickTime());
+            this.h.damage((Object)entity, entityDamageS2CPacket.createDamageSource(minecraftClient.world).getAttacker() == minecraftClient.player, VisualClock.tickTime());
         }
     }
 

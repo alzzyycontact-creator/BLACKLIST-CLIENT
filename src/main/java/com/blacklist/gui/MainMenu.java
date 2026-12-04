@@ -93,6 +93,7 @@ implements DashboardScreen {
     private boolean smokeEntrySent;
     private boolean smokeActiveFrameLogged;
     private int smokeEmoteIndex = -1;
+    private int smokeCarFrames;
     private static final String[] SMOKE_MENU_EMOTES = {"Maybach Bounce", "Money Spread", "AK Spray", "Crypto Mining", "Vape Hit", "Yart Hit", "Ride"};
     private static final String[] SMOKE_MENU_PROPS = {"maybach", "cash_fans", "ak47", "crypto_rock", "vape", "yart", "motorcycle"};
     private MenuEntrance.State k;
@@ -263,6 +264,13 @@ implements DashboardScreen {
                 }
             } else if (smokeEmoteIndex >= 0 && smokeEmoteIndex < SMOKE_MENU_PROPS.length &&
                     com.blacklist.gui.menu.MenuEmoteProps.smokeRendered(SMOKE_MENU_PROPS[smokeEmoteIndex])) {
+                if (smokeEmoteIndex == 0 && ++smokeCarFrames <= 30) {
+                    if (smokeCarFrames == 15) {
+                        net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(this.client.runDirectory,
+                                "menu-maybach.png", this.client.getFramebuffer(), 1, text -> {});
+                    }
+                    return;
+                }
                 BlacklistLog.info("Menu", "Smoke: preview prop {} submitted", SMOKE_MENU_PROPS[smokeEmoteIndex]);
                 if (++smokeEmoteIndex == SMOKE_MENU_PROPS.length) {
                     BlacklistLog.info("Menu", "Smoke: all menu emote props submitted");

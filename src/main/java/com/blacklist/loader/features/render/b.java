@@ -112,7 +112,7 @@ implements KillFinishers {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Entity entity = minecraftClient.world.getEntityById(entityDamageS2CPacket.entityId());
         if (entity instanceof PlayerEntity && entity != minecraftClient.player) {
-            this.c.damage((Object)entity, entityDamageS2CPacket.sourceCauseId() == minecraftClient.player.getId(), VisualClock.tickTime());
+            this.c.damage((Object)entity, entityDamageS2CPacket.createDamageSource(minecraftClient.world).getAttacker() == minecraftClient.player, VisualClock.tickTime());
         }
     }
 
@@ -139,8 +139,8 @@ implements KillFinishers {
         }
         double d2 = VisualClock.tickTime();
         w3.j j2 = this.l(options.style());
-        int n4 = j2 == w3.j.X ? -19633 : (n3 = j2 == w3.j.T ? -5144321 : -10101505);
-        int n5 = j2 == w3.j.X ? -8915729 : (n2 = j2 == w3.j.T ? -8328705 : -32547);
+        n3 = j2 == w3.j.X ? -19633 : (j2 == w3.j.T ? -5144321 : -10101505);
+        n2 = j2 == w3.j.X ? -8915729 : (j2 == w3.j.T ? -8328705 : -32547);
         if (j2 == w3.j.l) {
             n3 = -8474625;
             n2 = -1444097;

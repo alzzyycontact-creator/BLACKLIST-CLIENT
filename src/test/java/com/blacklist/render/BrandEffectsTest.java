@@ -37,7 +37,12 @@ class BrandEffectsTest {
         settings.addProperty("Preset", "Cash"); root.add("settings", settings);
         assertEquals("BL", ModuleProfileState.migrate(module("HitFX"), root).getAsJsonObject("settings").get("Preset").getAsString());
         JsonObject hat = new JsonObject(); hat.addProperty("Star Color", 12345); ChinaHat.migrate(hat);
-        assertEquals(12345, hat.get("BL Color").getAsInt());
+        assertFalse(hat.has("BL Color"));
+        assertFalse(hat.has("Star Color"));
+        hat.addProperty("Kippah", true); hat.addProperty("Cap", true);
+        hat.addProperty("Crown", true); ChinaHat.migrate(hat);
+        assertFalse(hat.has("Kippah")); assertFalse(hat.has("Cap")); assertTrue(hat.get("Crown").getAsBoolean());
+        assertTrue(new ChinaHat().getSettings().stream().noneMatch(s -> s.getName().startsWith("Cap") || s.getName().equals("BL Color")));
     }
 
     @Test void allLogoConsumersHaveValidGeometry() {

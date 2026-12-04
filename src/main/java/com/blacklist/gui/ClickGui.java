@@ -181,6 +181,25 @@ implements WorkspaceHost {
 
     public boolean settingsWorkspaceVisible() { return this.e.equals("Settings") && this.O == this.J; }
 
+    /** Exercise real transformed mouse input, not merely the attached view, in the opt-in smoke run. */
+    public void smokeSettingsInteraction() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || !settingsWorkspaceVisible()) throw new IllegalStateException("Settings smoke unavailable");
+        this.J.layout();
+        var choice = this.J.content.stream().filter(c -> c instanceof com.blacklist.gui.component.ThemeChoice).findFirst().orElseThrow();
+        boolean before = MenuServices.preferences().clickGuiLight;
+        float targetX = choice.x + choice.width * (before ? .75f : .25f);
+        var point = this.H.transformPosition(targetX, choice.y + 15f, new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false);
+        this.mouseReleased(click);
+        if (MenuServices.preferences().clickGuiLight == before) throw new IllegalStateException("Settings mouse click did not change the theme");
+        var restorePoint = this.H.transformPosition(choice.x + choice.width * (before ? .25f : .75f), choice.y + 15f, new Vector2f());
+        var restore = new Click(restorePoint.x, restorePoint.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(restore, false);
+        this.mouseReleased(restore);
+        if (MenuServices.preferences().clickGuiLight != before) throw new IllegalStateException("Settings theme could not be restored");
+    }
+
     public static ClickGui hud(Screen screen2, HudOverlay.Element element) {
         ClickGui clickGui = ClickGui.settings(screen2, "HUD");
         clickGui.J.overlay(element);
@@ -1248,7 +1267,7 @@ implements WorkspaceHost {
         if (this.t() > 0.2 && this.m.contains(click2.x(), click2.y()) && click2.x() < (double)this.g()) {
             return super.mouseClicked(click2, bl);
         }
-        boolean bl3 = this.O != null ? this.h.containsWorkspace(click2.x(), click2.y()) : (bl2 = this.t() > 0.2 && (!this.D || this.h.columns()) && click2.x() >= (double)this.h.moduleInspectorClipLeft(this.K) && click2.x() < (double)this.g() && click2.y() >= (double)this.w() && click2.y() < (double)this.H());
+        bl2 = this.O != null ? this.h.containsWorkspace(click2.x(), click2.y()) : this.t() > 0.2 && (!this.D || this.h.columns()) && click2.x() >= (double)this.h.moduleInspectorClipLeft(this.K) && click2.x() < (double)this.g() && click2.y() >= (double)this.w() && click2.y() < (double)this.H();
         if (workspaceView != null && bl2) {
             if (this.focused != null) {
                 this.focused.blur();

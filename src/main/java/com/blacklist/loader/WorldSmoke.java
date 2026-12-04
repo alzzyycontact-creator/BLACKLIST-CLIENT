@@ -48,7 +48,8 @@ public final class WorldSmoke {
             travelTicks = 0;
             if (!(client.currentScreen instanceof com.blacklist.gui.ClickGui gui) || !gui.settingsWorkspaceVisible())
                 throw new IllegalStateException("Settings workspace disappeared");
-            BlacklistLog.info("Smoke", "Settings workspace attached and rendered");
+            gui.smokeSettingsInteraction();
+            BlacklistLog.info("Smoke", "Settings workspace attached, rendered and clickable");
             client.setScreen(null);
             stage = 3;
             LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(true);
