@@ -238,6 +238,7 @@ implements EmotePlayback {
                 double angle = Math.toRadians(this.J);
                 double dx = -Math.sin(angle), dz = Math.cos(angle);
                 int count = "vape".equals(this.C.prop()) ? 3 : 1;
+                com.blacklist.loader.WorldSmoke.emoteSmoke(this.C.prop());
                 for (int i = 0; i < count; i++) {
                     minecraftClient.particleManager.addParticle(net.minecraft.particle.ParticleTypes.CAMPFIRE_COSY_SMOKE,
                             clientPlayerEntity.getX() + dx * .32, clientPlayerEntity.getY() + clientPlayerEntity.getStandingEyeHeight() - .15,

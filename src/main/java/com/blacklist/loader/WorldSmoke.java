@@ -24,8 +24,10 @@ public final class WorldSmoke {
     private static final String[] HIT_PRESETS = {"Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"};
     private static int effectIndex;
     private static boolean finisherDrawn;
-    private static boolean screenshotPending;
-    public static boolean takeScreenshotRequest() { boolean result = screenshotPending; screenshotPending = false; return result; }
+    private static String screenshotPending;
+    private static final java.util.Set<String> smokeEmitted = new java.util.HashSet<>();
+    public static void emoteSmoke(String prop) { if (Boolean.getBoolean("blacklist.smoke.world")) smokeEmitted.add(prop); }
+    public static String takeScreenshotRequest() { String result = screenshotPending; screenshotPending = null; return result; }
     private static net.minecraft.client.network.OtherClientPlayerEntity victim;
     public static void finisherRendered() {
         if (Boolean.getBoolean("blacklist.smoke.world")) finisherDrawn = true;
@@ -104,7 +106,9 @@ public final class WorldSmoke {
                 if (!emotes.isPlaying()) throw new IllegalStateException("Emote failed to start: " + SMOKE_EMOTES[emoteIndex]);
             }
             travelTicks++;
-            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= 10) {
+            boolean smokeProp = SMOKE_PROPS[emoteIndex].equals("vape") || SMOKE_PROPS[emoteIndex].equals("yart");
+            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= (smokeProp ? 45 : 10)
+                    && (!smokeProp || smokeEmitted.contains(SMOKE_PROPS[emoteIndex]))) {
                 BlacklistLog.info("Smoke", "Rendered emote prop {}", SMOKE_PROPS[emoteIndex]);
                 emotes.stop("smoke");
                 travelTicks = 0;
@@ -149,7 +153,8 @@ public final class WorldSmoke {
                 }
             }
             ++travelTicks;
-            if (FINISHERS[effectIndex].equals("BL") && travelTicks == 37) screenshotPending = true;
+            if (FINISHERS[effectIndex].equals("BL") && travelTicks == 37) screenshotPending = "world-kill-bl.png";
+            if (effectIndex < HIT_PRESETS.length && HIT_PRESETS[effectIndex].equals("BL") && travelTicks == 4) screenshotPending = "world-hit-bl.png";
             int minimumTicks = FINISHERS[effectIndex].equals("BL") ? 45 : 8;
             if (travelTicks >= minimumTicks && finisherDrawn) {
                 BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
