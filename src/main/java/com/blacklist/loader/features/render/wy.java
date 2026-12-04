@@ -93,23 +93,6 @@ public final class wy {
     private Area p() {
         double d2 = this.y.W;
         return switch (this.y.D) {
-            case "Hex Star" -> {
-                double var5_4 = Math.max(d2 - this.x, d2 / 2.0) / 2.0;
-                double var7_6 = Math.floor(var5_4 * this.y.G) / this.y.G;
-                double var9_8 = this.y.G < 1.0 || var7_6 <= 0.0 ? var5_4 : var7_6;
-                double var11_10 = 2.0 * var9_8;
-                double var13_12 = var11_10 * Math.sqrt(3.0) / 2.0;
-                Path2D.Double var15_13 = new Path2D.Double();
-                var15_13.moveTo(0.0, -var11_10);
-                var15_13.lineTo(var13_12, var9_8);
-                var15_13.lineTo(-var13_12, var9_8);
-                var15_13.closePath();
-                var15_13.moveTo(0.0, var11_10);
-                var15_13.lineTo(-var13_12, -var9_8);
-                var15_13.lineTo(var13_12, -var9_8);
-                var15_13.closePath();
-                yield new Area(new BasicStroke((float)this.x, 0, 0, 10.0f).createStrokedShape(var15_13));
-            }
             case "67" -> wy.g(wy.e(), d2);
             case K -> this.Z();
             case "Cross" -> {

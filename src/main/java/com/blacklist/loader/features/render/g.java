@@ -123,7 +123,7 @@ implements TargetEffect {
         if (this.i.style().is("Halo")) {
             return d2 + 0.22;
         }
-        return this.i.style().is("Hex Star") && Double.isFinite(this.u) ? this.u : d2 * 0.65;
+        return this.i.style().is("BL") && Double.isFinite(this.u) ? this.u : d2 * 0.65;
     }
 
     public ParticleEmitter P(TargetEffect.Settings settings, int n2, double d2, double d3) {
@@ -131,7 +131,7 @@ implements TargetEffect {
         this.r.owner = 2;
         this.r.count = n2;
         this.r.shape = ParticleEmitter.Shape.CYLINDER;
-        boolean bl = settings.style().is("Hex Star");
+        boolean bl = settings.style().is("BL");
         boolean bl2 = settings.style().is("Holo Diamonds");
         boolean bl3 = settings.style().is("Lightning");
         this.r.width = this.r.depth = (d2 * 0.75 + 0.35) * (bl || bl2 ? 2.6 : 2.0);
@@ -268,7 +268,7 @@ implements TargetEffect {
             this.p(vec3d, d4, d5, d3, n2, n3);
         } else if (settings.style().is("Scanner")) {
             this.u(vec3d, d4, d5, d3, n2, n3);
-        } else if (settings.style().is("Hex Star")) {
+        } else if (settings.style().is("BL")) {
             this.X(vec3d, d4, d5, d3, n2, n3);
         } else {
             Vec3d vec3d3 = vec3d.add(0.0, d5 + 0.22 + Math.sin(d3 * 0.6) * 0.045, 0.0);
@@ -784,30 +784,22 @@ implements TargetEffect {
     }
 
     private void Q(Vec3d vec3d, double d2, double d3, double d4, int n2, int n3, double d5, double d6, int n4, boolean bl) {
-        int n5;
-        double d7 = (Double)this.i.width().getValue();
-        for (n5 = 0; n5 < 2; ++n5) {
-            int n6;
-            int n7 = n5 == 0 ? n2 : n3;
-            double d8 = com.blacklist.loader.features.render.g.i(d4 * 0.09 * (double)(n5 == 0 ? 1 : -1) + (double)n5 * 0.5);
-            for (n6 = 0; n6 < 3; ++n6) {
-                Vec3d vec3d2 = com.blacklist.loader.features.render.g.i(vec3d, d2, d3, n5 + n6 * 2);
-                Vec3d vec3d3 = com.blacklist.loader.features.render.g.i(vec3d, d2, d3, n5 + n6 * 2 + 2);
-                for (int i2 = 0; i2 <= 16; ++i2) {
-                    double d9 = (double)i2 / 16.0;
-                    double d10 = ((double)n6 + d9) / 3.0 - d8;
-                    double d11 = Math.exp(-com.blacklist.loader.features.render.g.j(d10 - Math.rint(d10)) / 0.006);
-                    this.A[n4 + n5 * 3 + n6].add(vec3d2.lerp(vec3d3, d9), d7 * (2.6 + 1.6 * d11) * d6, ColorUtil.fade((int)n7, (double)((0.72 + 0.28 * d11) * d5)));
-                }
+        double width = (Double)this.i.width().getValue();
+        int pathIndex = 0;
+        for (java.util.List<com.blacklist.render.BrandMark.Point> path : com.blacklist.render.BrandMark.PATHS) {
+            TrailGeometry.Path trail = this.A[n4 + pathIndex];
+            int color = pathIndex % 2 == 0 ? n2 : n3;
+            for (com.blacklist.render.BrandMark.Point point : path) {
+                double x = point.x() * d2, z = point.y() * d2;
+                Vec3d at = vec3d.add(x * Math.cos(d3) - z * Math.sin(d3), 0.0, x * Math.sin(d3) + z * Math.cos(d3));
+                trail.add(at, width * 2.6 * d6, ColorUtil.fade(color, 0.8 * d5));
             }
-            if (!bl) continue;
-            n6 = (int)(d8 * 3.0);
-            this.I(com.blacklist.loader.features.render.g.i(vec3d, d2, d3, n5 + n6 * 2).lerp(com.blacklist.loader.features.render.g.i(vec3d, d2, d3, n5 + n6 * 2 + 2), d8 * 3.0 - (double)n6), d7 * 2.3, n7);
-        }
-        if (bl) {
-            for (n5 = 0; n5 < 6; ++n5) {
-                this.I(com.blacklist.loader.features.render.g.i(vec3d, d2, d3, n5), d7 * 1.5, n5 % 2 == 0 ? n2 : n3);
+            if (bl && !path.isEmpty()) {
+                com.blacklist.render.BrandMark.Point point = path.get((int)(Math.abs(d4 * 2 + pathIndex) % path.size()));
+                double x = point.x() * d2, z = point.y() * d2;
+                this.I(vec3d.add(x * Math.cos(d3) - z * Math.sin(d3), 0.0, x * Math.sin(d3) + z * Math.cos(d3)), width * 1.8, color);
             }
+            pathIndex++;
         }
     }
 

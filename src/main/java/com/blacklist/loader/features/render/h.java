@@ -61,7 +61,7 @@ public final class h {
     }
 
     public static v Q(w3 w32, double d2, f f2, int n2) {
-        gz.r r10 = we.i.get(n2);
+        gz.r r10 = we.BODY.get(n2);
         Vec3d vec3d = h.E(w32, d2).add(f2.X.multiply(n2 < 3 ? 0.035 : -0.035));
         return new v(h.k(vec3d, f2, r10.U()), h.k(vec3d, f2, r10.e()));
     }
@@ -89,7 +89,7 @@ public final class h {
         double d9 = n2 == 0 ? 0.5 : 0.25;
         double d10 = n2 == 1 ? 0.22 : 0.18;
         Vec3d vec3d2 = new Vec3d(d10 / (d7 * 0.9375), v2.N() / (d8 * 0.9375), 0.14 / (d9 * 0.9375));
-        gz.r r10 = we.i.get(n2);
+        gz.r r10 = we.BODY.get(n2);
         Vec3d vec3d3 = r10.e().subtract(r10.U()).normalize();
         double d11 = Math.atan2(-vec3d3.x, vec3d3.z);
         Quaternionf quaternionf = h.P(f2).rotateZ((float)(d11 * d3));

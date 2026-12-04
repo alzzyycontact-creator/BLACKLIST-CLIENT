@@ -160,18 +160,10 @@ public final class wj {
         Vec3d vec3d3 = h.E(w32, d2);
         double d11 = w3.c(d2, 1.75, 2.5);
         d5 = d6 * d7 * d3 * (0.6 + 0.12 * Math.sin(d2 * 4.0) + d11 * 0.35);
-        for (int i4 = 0; i4 < 6; ++i4) {
-            h.v v2 = h.Q(w32, d2, f2, i4);
-            vec3d = v2.X().lerp(v2.J(), d6);
-            Vec3d vec3d4 = v2.X().lerp(v2.r(), d6);
-            wj.F(render3D, vec3d, vec3d4, 0.065, n2, n3, d5);
-            Vec3d vec3d5 = v2.J();
-            render3D.sprite(vec3d5.x, vec3d5.y, vec3d5.z, 0.07 + d11 * 0.055, d2 + (double)i4, ColorUtil.fade((int)n3, (double)d5));
-            for (int i5 = 0; i5 < 3; ++i5) {
-                double d12 = (d2 * 0.45 + (double)i4 * 0.13 + (double)i5 / 3.0) % 1.0;
-                Vec3d vec3d6 = vec3d.lerp(vec3d4, d12).add(f2.J().multiply(0.13));
-                render3D.sprite(vec3d6.x, vec3d6.y, vec3d6.z, 0.025, 0.0, ColorUtil.fade((int)n3, (double)(d5 * 0.7)));
-            }
+        for (gz.r line : we.i) {
+            Vec3d a = vec3d3.add(f2.I().multiply(line.U().x * 1.02)).add(f2.e().multiply(-line.U().z * 1.02)).add(f2.J().multiply(0.08));
+            Vec3d b = vec3d3.add(f2.I().multiply(line.e().x * 1.02)).add(f2.e().multiply(-line.e().z * 1.02)).add(f2.J().multiply(0.08));
+            wj.F(render3D, a, b, 0.032, n2, n3, d5);
         }
         double d13 = (d6 * 0.6 + d11 * 0.4) * d7 * d3;
         if (d13 > 0.001) {

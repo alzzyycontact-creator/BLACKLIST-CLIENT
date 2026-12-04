@@ -47,9 +47,12 @@ public record ModuleProfileState(boolean enabled, int keybind, Map<Setting<?>, O
         if (module.getName().equals("CustomSky")) {
             renameMode(jsonObject2, "Sky Style", "Israel Flag", "Blacklist Flag");
         }
-        if (java.util.Set.of("CustomCrosshair", "TargetAura", "JumpFX", "KillFX").contains(module.getName())) {
-            renameMode(jsonObject2, module.getName().equals("JumpFX") ? "Mode" : "Style", "Star of David", "Hex Star");
+        if (java.util.Set.of("TargetAura", "JumpFX", "KillFX").contains(module.getName())) {
+            String key = module.getName().equals("JumpFX") ? "Mode" : "Style";
+            renameMode(jsonObject2, key, "Star of David", "BL");
+            renameMode(jsonObject2, key, "Hex Star", "BL");
         }
+        if (module.getName().equals("HitFX")) renameMode(jsonObject2, "Preset", "Cash", "BL");
         if (module instanceof AutoClicker) {
             AutoClicker.migrate(jsonObject2);
         }

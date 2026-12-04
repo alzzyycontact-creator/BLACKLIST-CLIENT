@@ -37,7 +37,7 @@ extends Module {
     private static Supplier<ImpactBursts> N;
     private static Supplier<ImpactBursts> i;
     private static HitFX g;
-    private final ModeSetting O = this.addSetting(new ModeSetting("Preset", "Choose a complete impact style; its behavior is explained below", "Clean", "Clean", "Energy", "Spark", "Petal", "Heavy", "Cash", "Bloom"));
+    private final ModeSetting O = this.addSetting(new ModeSetting("Preset", "Choose a complete impact style; its behavior is explained below", "Clean", "Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"));
     private final BooleanSetting d = this.addSetting(new BooleanSetting("Screen Impact", "Brief subtle exposure and edge pulse", false));
     private final NumberSetting h = this.addSetting(new NumberSetting("Ring Thickness", "Shockwave width", 0.045, 0.01, 0.2, 0.005));
     private final ImpactBursts z = K ? null : new com.blacklist.loader.features.render.gk();
@@ -153,7 +153,7 @@ extends Module {
             case "Energy" -> "Energy: bright energy flares, drifting light and a delayed second ring.";
             case "Spark" -> "Spark: a dense spray of narrow sparks and streaks that slow and fade around the hit.";
             case "Petal" -> "Petal: a cloud of gently turning petals with light sparks and a soft glow.";
-            case "Cash" -> "Cash: tumbling $100 bills with printed fronts and backs, curved paper and a gentle falling flutter.";
+            case "BL" -> "BL: tumbling Blacklist banknotes with handwritten BL On Top, the BL logo, curved paper and a gentle falling flutter.";
             case "Heavy" -> "Heavy: chunky tumbling shards, stronger outward motion and a delayed second ring.";
             default -> "Clean: a full, balanced burst of colorful accents with light sparks. Particle Type changes its accent shape.";
         };

@@ -56,7 +56,7 @@ implements JumpEffects {
     private Object b;
 
     private static boolean p(JumpEffects.Options options) {
-        return options.mode().equals("Terrain") || options.mode().equals("Hex Star");
+        return options.mode().equals("Terrain") || options.mode().equals("BL");
     }
 
     public void clearEffects() {
@@ -145,7 +145,7 @@ implements JumpEffects {
         if (!gx.p(options)) {
             return null;
         }
-        boolean bl = options.mode().equals("Hex Star");
+        boolean bl = options.mode().equals("BL");
         List<gz.r> list2 = list = bl ? we.i : gz.z(vec3d, options.radius(), d3);
         if (list.isEmpty()) {
             return null;

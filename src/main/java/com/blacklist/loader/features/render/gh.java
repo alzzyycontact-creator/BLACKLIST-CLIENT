@@ -124,35 +124,18 @@ public final class gh {
     }
 
     private static void i(List<h> list, double d2, double d3, double d4) {
-        double d5 = 0.58;
-        double d6 = 0.04;
-        for (int i2 = 0; i2 < 2; ++i2) {
-            for (int i3 = 0; i3 < 3; ++i3) {
-                double d7 = (double)(i2 + i3 * 2) * Math.PI / 3.0 + 1.5707963267948966;
-                double d8 = d7 + 2.0943951023931953;
-                double d9 = d5 * Math.cos(d7);
-                double d10 = d5 * Math.sin(d7);
-                double d11 = d5 * Math.cos(d8);
-                double d12 = d5 * Math.sin(d8);
-                double d13 = Math.hypot(d11 - d9, d12 - d10);
-                double d14 = -(d12 - d10) / d13 * d6;
-                double d15 = (d11 - d9) / d13 * d6;
-                double d16 = (d11 - d9) / d13 * d6 * 0.6;
-                double d17 = (d12 - d10) / d13 * d6 * 0.6;
-                d9 -= d16;
-                d10 -= d17;
-                d11 += d16;
-                d12 += d17;
-                for (int i4 = 0; i4 < 10; ++i4) {
-                    double d18 = (double)i4 / 10.0;
-                    double d19 = (double)(i4 + 1) / 10.0;
-                    double d20 = d9 + (d11 - d9) * d18;
-                    double d21 = d10 + (d12 - d10) * d18;
-                    double d22 = d9 + (d11 - d9) * d19;
-                    double d23 = d10 + (d12 - d10) * d19;
-                    double d24 = 0.0045 + (double)i2 * 0.0015;
-                    list.add(new h(gh.D(d20 + d14, d21 + d15, d2, d3, d4, d24), gh.D(d22 + d14, d23 + d15, d2, d3, d4, d24), gh.D(d22 - d14, d23 - d15, d2, d3, d4, d24), gh.D(d20 - d14, d21 - d15, d2, d3, d4, d24), true, false));
-                }
+        double width = 0.018;
+        for (gz.r line : we.i) {
+            double x1 = line.U().x * 0.8, y1 = line.U().z * 0.8;
+            double x2 = line.e().x * 0.8, y2 = line.e().z * 0.8;
+            double length = Math.hypot(x2 - x1, y2 - y1);
+            if (length < 1.0e-9) continue;
+            double nx = -(y2 - y1) / length * width, ny = (x2 - x1) / length * width;
+            for (int i = 0; i < 4; i++) {
+                double t1 = i / 4.0, t2 = (i + 1) / 4.0;
+                double ax = x1 + (x2 - x1) * t1, ay = y1 + (y2 - y1) * t1;
+                double bx = x1 + (x2 - x1) * t2, by = y1 + (y2 - y1) * t2;
+                list.add(new h(gh.D(ax + nx, ay + ny, d2, d3, d4, 0.0045), gh.D(bx + nx, by + ny, d2, d3, d4, 0.0045), gh.D(bx - nx, by - ny, d2, d3, d4, 0.0045), gh.D(ax - nx, ay - ny, d2, d3, d4, 0.0045), true, false));
             }
         }
     }

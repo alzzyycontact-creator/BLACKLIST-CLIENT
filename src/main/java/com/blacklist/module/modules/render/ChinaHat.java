@@ -48,7 +48,7 @@ extends Module {
     private final BooleanSetting J = this.addSetting(new BooleanSetting("Horns", "Wear the fiery horns", false));
     private final BooleanSetting Qh = this.addSetting(new BooleanSetting("Dominus", "Wear the Dominus hood", false));
     private final ColorSetting QI = this.addSetting(new ColorSetting("Cap Color", "Skullcap fabric color", -15258800));
-    private final ColorSetting QP = this.addSetting(new ColorSetting("Star Color", "Hex Star embroidery", -7517));
+    private final ColorSetting QP = this.addSetting(new ColorSetting("BL Color", "Blacklist BL embroidery", -7517));
     private final NumberSetting P = this.addSetting(ChinaHat.p("Cap Size", "Skullcap radius in blocks", 0.22, 0.15, 0.3, 0.01));
     private final NumberSetting R = this.addSetting(ChinaHat.p("Cap Height", "Rounded dome height in blocks", 0.08, 0.03, 0.14, 0.01));
     private final NumberSetting d = this.addSetting(new NumberSetting(this, "Cap Offset", "Clearance above the head in blocks", 0.005, 0.0, 0.1, 0.005){
@@ -285,6 +285,10 @@ extends Module {
     }
 
     public static void migrate(JsonObject jsonObject) {
+        if (jsonObject.has("Star Color")) {
+            JsonElement old = jsonObject.remove("Star Color");
+            if (!jsonObject.has("BL Color")) jsonObject.add("BL Color", old);
+        }
         for (String suffix : List.of("", " Color", " Size", " Height", " Offset", " Opacity")) {
             String oldKey = "Kippah" + suffix, newKey = "Cap" + suffix;
             if (jsonObject.has(oldKey)) {

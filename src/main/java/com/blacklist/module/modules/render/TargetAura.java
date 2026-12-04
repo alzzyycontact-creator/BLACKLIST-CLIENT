@@ -30,7 +30,7 @@ extends Module {
     private static Supplier<TargetEffect> i;
     private static Supplier<TargetEffect> d;
     private static TargetAura f;
-    private final ModeSetting K = this.addSetting(new ModeSetting("Style", "Composed target effect", "Holo Diamonds", "Orbit", "Helix", "Energy", "Halo", "Atom", "Vortex", "Scanner", "Hex Star", "Holo Diamonds", "Lock On", "Lightning", "Hex Shield"));
+    private final ModeSetting K = this.addSetting(new ModeSetting("Style", "Composed target effect", "Holo Diamonds", "Orbit", "Helix", "Energy", "Halo", "Atom", "Vortex", "Scanner", "BL", "Holo Diamonds", "Lock On", "Lightning", "Hex Shield"));
     private final ModeSetting T = this.addSetting(new ModeSetting(this, "Source", "Read-only target source", "Auto", new String[]{"Auto", "Aura", "Combat", "Crosshair"}){
 
         @Override

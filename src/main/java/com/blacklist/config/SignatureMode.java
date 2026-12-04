@@ -73,7 +73,9 @@ public final class SignatureMode {
                 ChinaHat.addMissingHats(jsonObject4);
             }
             migrateMode(jsonObject3, "CustomSky", "Sky Style", "Israel Flag", "Blacklist Flag");
-            migrateMode(jsonObject3, "JumpFX", "Mode", "Star of David", "Hex Star");
+            migrateMode(jsonObject3, "JumpFX", "Mode", "Star of David", "BL");
+            migrateMode(jsonObject3, "JumpFX", "Mode", "Hex Star", "BL");
+            migrateMode(jsonObject3, "HitFX", "Preset", "Cash", "BL");
             signatureMode.J = true;
             signatureMode.G = string;
             signatureMode.T = jsonObject3.deepCopy();
@@ -107,7 +109,7 @@ public final class SignatureMode {
             linkedHashMap.put(setting, setting.getName().equals("Crown"));
         }
         linkedHashMap.put(chinaHat.selfSetting(), true);
-        return List.of(new Target(customSky, Map.of(customSky.styleSelector(), "Blacklist Flag")), new Target(chinaHat, linkedHashMap), new Target(jumpFX, Map.of(jumpFX.modeSetting(), "Ripple")), new Target(hitFX, Map.of(hitFX.presetSetting(), "Cash", hitFX.particlesSetting(), true)));
+        return List.of(new Target(customSky, Map.of(customSky.styleSelector(), "Blacklist Flag")), new Target(chinaHat, linkedHashMap), new Target(jumpFX, Map.of(jumpFX.modeSetting(), "Ripple")), new Target(hitFX, Map.of(hitFX.presetSetting(), "BL", hitFX.particlesSetting(), true)));
     }
 
     private static JsonObject r(List<Target> list) {

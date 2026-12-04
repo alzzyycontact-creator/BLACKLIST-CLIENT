@@ -1,36 +1,26 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.gz;
+import com.blacklist.render.BrandMark;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.util.math.Vec3d;
 
+/** Blacklist logo outline and the six strokes used by the KillFX body rig. */
 public final class we {
-    public static final List<gz.r> i = we.n();
+    public static final List<gz.r> i = outline();
+    public static final List<gz.r> BODY = BrandMark.BODY_STROKES.stream().map(we::line).toList();
 
-    private static List<gz.r> n() {
-        Vec3d[] Vec3dArray = new Vec3d[6];
-        for (int i2 = 0; i2 < 6; ++i2) {
-            double d2 = (double)i2 * Math.PI / 3.0 - 1.5707963267948966;
-            Vec3dArray[i2] = new Vec3d(Math.cos(d2), 0.0, Math.sin(d2));
+    private static List<gz.r> outline() {
+        ArrayList<gz.r> lines = new ArrayList<>();
+        for (List<BrandMark.Point> path : BrandMark.PATHS) {
+            for (int n = 1; n < path.size(); n++) lines.add(line(new BrandMark.Segment(path.get(n - 1), path.get(n))));
         }
-        ArrayList<gz.r> arrayList = new ArrayList<gz.r>();
-        for (int i3 = 0; i3 < 2; ++i3) {
-            for (int i4 = 0; i4 < 3; ++i4) {
-                arrayList.add(new gz.r(Vec3dArray[i3 + i4 * 2], Vec3dArray[i3 + (i4 * 2 + 2) % 6], 0.5));
-            }
-        }
-        return List.copyOf(arrayList);
+        return List.copyOf(lines);
     }
-
-    public static double g(double d2, double d3, double d4) {
-        return d2 + d3 * d4;
+    private static gz.r line(BrandMark.Segment line) {
+        return new gz.r(point(line.from()), point(line.to()), 0.5);
     }
-
-    private we() {
-    }
+    private static Vec3d point(BrandMark.Point p) { return new Vec3d(p.x(), 0.0, p.y()); }
+    public static double g(double origin, double coordinate, double scale) { return origin + coordinate * scale; }
+    private we() {}
 }
-
