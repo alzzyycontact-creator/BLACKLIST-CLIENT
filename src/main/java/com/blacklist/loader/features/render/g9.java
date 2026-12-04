@@ -137,13 +137,24 @@ public final class g9 {
 
     /** Draw the same packaged vehicle/rock model in the menu's player picture. */
     public static void renderMenu(String name, net.minecraft.client.util.math.MatrixStack matrices,
-                                  net.minecraft.client.render.VertexConsumerProvider.Immediate immediate) {
+                                  net.minecraft.client.render.VertexConsumerProvider.Immediate immediate, float[] sample) {
         g model = P(name);
         matrices.push();
         try {
             // Player model coordinates place feet at +1.5; prop meshes have ground at y=0.
-            matrices.translate(0.0, 1.5, 0.0);
-            matrices.scale(1.0f, -1.0f, 1.0f);
+            int prop = com.blacklist.render.emote.EmoteAnimation.Part.PROP.ordinal() * 10;
+            float x = Float.isNaN(sample[prop]) ? 0 : sample[prop];
+            float y = Float.isNaN(sample[prop + 1]) ? 0 : sample[prop + 1];
+            float z = Float.isNaN(sample[prop + 2]) ? 0 : sample[prop + 2];
+            float pitch = Float.isNaN(sample[prop + 3]) ? 0 : sample[prop + 3];
+            float yaw = Float.isNaN(sample[prop + 4]) ? 0 : sample[prop + 4];
+            float roll = Float.isNaN(sample[prop + 5]) ? 0 : sample[prop + 5];
+            float size = Float.isNaN(sample[prop + 7]) ? 1 : Math.max(0, sample[prop + 7]);
+            matrices.translate(x, 1.5 - y * size, z);
+            matrices.scale(size, -size, size);
+            matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotation(yaw));
+            matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z.rotation(roll));
+            matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_X.rotation(pitch));
             var consumer = immediate.getBuffer(model.w);
             var transform = matrices.peek().getPositionMatrix();
             for (PropMesh.Part part : model.b.parts()) {

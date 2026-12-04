@@ -270,8 +270,8 @@ implements DashboardScreen {
                 }
             } else if (smokeEmoteIndex >= 0 && smokeEmoteIndex < SMOKE_MENU_PROPS.length &&
                     com.blacklist.gui.menu.MenuEmoteProps.smokeRendered(SMOKE_MENU_PROPS[smokeEmoteIndex])) {
-                if (smokeEmoteIndex == 0 && ++smokeCarFrames <= 30) {
-                    if (smokeCarFrames == 15) {
+                if (smokeEmoteIndex == 0 && ++smokeCarFrames <= 120) {
+                    if (smokeCarFrames == 90) {
                         smokeScreenshotPending = true;
                     }
                     return;

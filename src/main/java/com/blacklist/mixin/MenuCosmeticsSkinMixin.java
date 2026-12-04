@@ -41,6 +41,8 @@ extends SpecialGuiElementRenderer<PlayerSkinGuiElementRenderState> {
     private static final String N = "renderToTexture(Lnet/minecraft/client/gui/render/state/pip/GuiSkinRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V";
     @Unique
     private final Matrix4f c = new Matrix4f();
+    @Unique
+    private final Matrix4f blacklist$beforeEmoteBody = new Matrix4f();
 
     protected MenuCosmeticsSkinMixin(VertexConsumerProvider.Immediate immediate) {
         super(immediate);
@@ -48,6 +50,7 @@ extends SpecialGuiElementRenderer<PlayerSkinGuiElementRenderState> {
 
     @Inject(method={"render(Lnet/minecraft/client/gui/render/state/special/PlayerSkinGuiElementRenderState;Lnet/minecraft/client/util/math/MatrixStack;)V"}, at={@At(value="HEAD")})
     private void blacklist$picture(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, MatrixStack matrixStack, CallbackInfo callbackInfo) {
+        this.blacklist$beforeEmoteBody.set(matrixStack.peek().getPositionMatrix());
         PlayerEntityModel playerEntityModel = playerSkinGuiElementRenderState.playerModel();
         if (playerEntityModel instanceof MenuPlayerModel) {
             MenuPlayerModel menuPlayerModel = (MenuPlayerModel)playerEntityModel;
@@ -60,7 +63,10 @@ extends SpecialGuiElementRenderer<PlayerSkinGuiElementRenderState> {
     private void blacklist$cosmetics(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, MatrixStack matrixStack, CallbackInfo callbackInfo) {
         MenuCosmetics.submit(playerSkinGuiElementRenderState, (Matrix4fc)this.c, matrixStack, this.vertexConsumers);
         if (playerSkinGuiElementRenderState.playerModel() instanceof MenuPlayerModel model && model.hasMenuEmote()) {
-            com.blacklist.gui.menu.MenuEmoteProps.render(model, matrixStack, this.vertexConsumers);
+            MatrixStack worldPropStack = new MatrixStack();
+            worldPropStack.peek().getPositionMatrix().set(new Matrix4f(this.blacklist$beforeEmoteBody)
+                    .mul(new Matrix4f(this.c).invert()).mul(matrixStack.peek().getPositionMatrix()));
+            com.blacklist.gui.menu.MenuEmoteProps.render(model, matrixStack, worldPropStack, this.vertexConsumers);
         }
     }
 }

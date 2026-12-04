@@ -22,7 +22,7 @@ public final class MenuEmoteProps {
     private MenuEmoteProps() {}
     private static double value(float f, double fallback) { return Float.isNaN(f) ? fallback : f; }
 
-    public static void render(MenuPlayerModel model, MatrixStack matrices, VertexConsumerProvider.Immediate immediate) {
+    public static void render(MenuPlayerModel model, MatrixStack matrices, MatrixStack worldPropStack, VertexConsumerProvider.Immediate immediate) {
         EmoteCatalog.Entry entry = MenuEmotePreview.selected();
         if (entry == null || entry.prop() == null) return;
         String prop = entry.prop();
@@ -32,7 +32,7 @@ public final class MenuEmoteProps {
         double size = value(sample[index + 7], 1);
         try {
             if (prop.equals("maybach") || prop.equals("motorcycle") || prop.equals("crypto_rock")) {
-                g9.renderMenu(prop, matrices, immediate);
+                g9.renderMenu(prop, worldPropStack, immediate, sample);
                 smokeMark(prop);
                 return;
             }
