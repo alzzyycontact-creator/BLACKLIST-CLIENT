@@ -6,9 +6,9 @@ package com.blacklist.render;
 public final class StartupTransition {
     public static final StartupTransition INSTANCE = new StartupTransition();
     public static final int SPIN_MS = 900;
-    public static final int TYPE_START_MS = 750;
+    public static final int TYPE_START_MS = 1500;
     public static final int CHARACTER_MS = 75;
-    public static final int HOLD_UNTIL_MS = 750 + "Blacklist Client".length() * 75 + 425;
+    public static final int HOLD_UNTIL_MS = TYPE_START_MS + "Blacklist Client".length() * 75 + 425;
     public static final int BRAND_FADE_MS = 400;
     public static final int MENU_FADE_MS = 500;
     public final Clock clock = new Clock();
@@ -43,6 +43,18 @@ public final class StartupTransition {
         return bl ? StartupTransition.smooth(this.elapsed(l) / 450.0) : 1.0;
     }
 
+    /** Zero once the two halves reach their final position. */
+    public double letterOffset(long l, boolean motion) {
+        return motion ? 1.0 - B(elapsed(l) / 900.0) : 0.0;
+    }
+
+    /** A brief shine sweeps the assembled mark before the title appears. */
+    public double shineProgress(long l, boolean motion) {
+        if (!motion) return -1.0;
+        double progress = (elapsed(l) - 900.0) / 500.0;
+        return progress < 0.0 || progress > 1.0 ? -1.0 : progress;
+    }
+
     public double logoScale(long l, boolean bl) {
         return bl ? 0.82 + 0.18 * StartupTransition.B(this.elapsed(l) / 900.0) : 1.0;
     }
@@ -52,7 +64,7 @@ public final class StartupTransition {
     }
 
     public int characters(long l, boolean bl) {
-        return bl ? Math.clamp((long)((int)((this.elapsed(l) - 750.0) / 75.0)), 0, "Blacklist Client".length()) : "Blacklist Client".length();
+        return bl ? Math.clamp((long)((int)((this.elapsed(l) - TYPE_START_MS) / 75.0)), 0, "Blacklist Client".length()) : "Blacklist Client".length();
     }
 
     public double brandAlpha(long l, boolean bl) {

@@ -13,6 +13,7 @@ import com.blacklist.render.StartupBrandTexture;
 import com.blacklist.render.StartupPresentation;
 import com.blacklist.render.StartupTransition;
 import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 
 public final class StartupIntro {
@@ -38,22 +39,25 @@ public final class StartupIntro {
         drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.TITLE_ID, box.x(), box.y(), 0.0f, (float)StartupPresentation.GLOW_Y, box.width(), box.height(), 256, 256, 512, StartupPresentation.ATLAS_HEIGHT, ColorUtil.alpha(-1379585, d2 * 0.2));
         MainMenuLayout.Box box2 = layout.logo();
         drawContext.createNewRootLayer();
-        drawContext.getMatrices().pushMatrix();
-        try {
-            drawContext.getMatrices().translate((float)box2.x() + (float)box2.width() / 2.0f, (float)box2.y() + (float)box2.height() / 2.0f);
-            drawContext.getMatrices().rotate((float)startupTransition.rotation(l, bl));
-            float f = (float)startupTransition.logoScale(l, bl);
-            drawContext.getMatrices().scale(f, f);
-            drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.ID, -box2.width() / 2, -box2.height() / 2, 0.0f, 0.0f, box2.width(), box2.height(), 64, 64, 64, 64, ColorUtil.alpha(-1, d2));
-        }
-        finally {
-            drawContext.getMatrices().popMatrix();
+        int travel = (int)Math.round(box2.width() * 1.35 * startupTransition.letterOffset(l, bl));
+        drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.LEFT_ID, box2.x() - travel, box2.y(), 0.0f, 0.0f, box2.width(), box2.height(), 512, 512, 512, 512, ColorUtil.alpha(-1, d2));
+        drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.RIGHT_ID, box2.x() + travel, box2.y(), 0.0f, 0.0f, box2.width(), box2.height(), 512, 512, 512, 512, ColorUtil.alpha(-1, d2));
+        double shine = startupTransition.shineProgress(l, bl);
+        if (shine >= 0.0) {
+            int x = box2.x() + (int)(shine * box2.width());
+            int width = Math.max(2, box2.width() / 18);
+            drawContext.enableScissor(box2.x(), box2.y(), box2.x() + box2.width(), box2.y() + box2.height());
+            drawContext.fill(x - width, box2.y() + box2.height() * 31 / 100, x + width, box2.y() + box2.height() * 69 / 100, ColorUtil.alpha(0xffffffff, d2 * 0.24));
+            drawContext.disableScissor();
         }
         MainMenuLayout.Box box3 = layout.title();
         int n3 = startupTransition.characters(l, bl);
         if (n3 > 0) {
             drawContext.createNewRootLayer();
             drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.TITLE_ID, box3.x(), box3.y(), 0.0f, (float)(n3 * 96), box3.width(), box3.height(), 512, 96, 512, StartupPresentation.ATLAS_HEIGHT, ColorUtil.alpha(-723722, d));
+        }
+        if (n3 >= StartupPresentation.TITLE.length()) {
+            drawContext.drawCenteredTextWithShadow(MinecraftClient.getInstance().textRenderer, "Please wait...", n / 2, box3.y() + box3.height() + 8, ColorUtil.alpha(-1, d * 0.75));
         }
     }
 }
