@@ -6,9 +6,17 @@ out = Path('src/main/resources/assets/blacklist/models/emotes/motorcycle')
 out.mkdir(parents=True, exist_ok=True)
 # Constant-color UV samples, one per material in the 16x1 palette.
 colors = [(33,39,48), (24,30,39), (150,159,166), (12,14,18), (242,232,182), (190,30,32), (76,85,96), (204,211,209)]
-img = Image.new('RGBA',(len(colors)*16,16))
-d = ImageDraw.Draw(img)
-for i,c in enumerate(colors): d.rectangle((i*16,0,i*16+15,15), fill=(*c,255))
+img = Image.new('RGBA',(len(colors)*32,64))
+# Each material maps body length and height to its own inset atlas strip.
+# Brushed metal, soft paint highlights and tire grooves make surfaces visibly textured.
+for i,c in enumerate(colors):
+    for y in range(64):
+        for x in range(32):
+            wave = 0.83 + .17 * math.cos((y-15)*math.pi/64)
+            stripe = 1.0 + (.17 if i in (0,1,2,6,7) and 14 < y < 18 else 0)
+            if i == 3 and (x + y) % 11 < 2: stripe *= .70
+            rgb = tuple(min(255, round(channel * wave * stripe)) for channel in c)
+            img.putpixel((i*32+x,y), (*rgb,255))
 img.save(out/'albedo.png')
 body_v, body_t = [], []
 def box(v,t,x1,y1,z1,x2,y2,z2,mat):
@@ -66,6 +74,8 @@ def part(vertices, triangles, instances):
     for x,y,z in instances: data+=pack('fffB',x,y,z,0)
     return data
 raw=pack('B',len(colors))
-for i in range(len(colors)): raw+=pack('BBffff',0,0,0,(i+.5)/len(colors),0,.5)
+for i in range(len(colors)):
+    # kind 1 maps z/y to the selected atlas strip; all vertices lie inside these ranges.
+    raw+=pack('BBffff',1,0, 24/(len(colors)*32*2.2), (i*32+16)/(len(colors)*32), 50/(64*1.6), 12/64 + .34*50/(64*1.6))
 raw+=pack('B',2)+part(body_v,body_t,[(0,0,0)])+part(wheel_v,wheel_t,[(0,.34,-.8),(0,.34,.8)])
 (out/'mesh.bin').write_bytes(pack('II',1280331057,len(raw))+zlib.compress(raw,9))

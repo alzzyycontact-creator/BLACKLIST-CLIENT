@@ -88,6 +88,8 @@ public final class wg {
         return true;
     }
 
+    public static float[] menuMesh() { return N() ? c : null; }
+
     private static double I(float f2, double d2) {
         return Float.isNaN(f2) ? d2 : (double)f2;
     }

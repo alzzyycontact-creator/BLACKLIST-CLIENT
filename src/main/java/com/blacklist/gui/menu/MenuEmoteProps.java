@@ -68,6 +68,21 @@ public final class MenuEmoteProps {
         try {
             if (prop.equals("maybach") || prop.equals("motorcycle") || prop.equals("crypto_rock")) {
                 g9.renderMenu(prop, worldPropStack, immediate, sample);
+                if (prop.equals("crypto_rock")) {
+                    float[] tool = com.blacklist.loader.features.render.wg.menuMesh();
+                    if (tool != null) {
+                        int t = EmoteAnimation.Part.TOOL.ordinal() * 10;
+                        matrices.push();
+                        try {
+                            model.getRootPart().applyTransform(matrices);
+                            CryptoMine.placeTool(matrices, value(sample[t], 0), value(sample[t + 1], 0), value(sample[t + 2], 0),
+                                    value(sample[t + 3], 0), value(sample[t + 4], 0), value(sample[t + 5], 0), value(sample[t + 7], 1));
+                            RifleRenderer.emit(tool, matrices.peek(), immediate.getBuffer(RenderLayers.entitySolid(
+                                    Identifier.of("blacklist-client", "models/emotes/diamond_pickaxe/albedo.png"))), 0xf000f0);
+                            immediate.draw();
+                        } finally { matrices.pop(); }
+                    }
+                }
                 smokeMark(prop);
                 return;
             }
