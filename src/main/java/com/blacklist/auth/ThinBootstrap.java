@@ -14,6 +14,7 @@ package com.blacklist.auth;
 import com.blacklist.auth.AuthManager;
 import com.blacklist.auth.AuthScreen;
 import com.blacklist.gui.StartupState;
+import com.blacklist.gui.MainMenu;
 import com.blacklist.loader.LoaderWorkspace;
 import com.blacklist.render.BlacklistLog;
 import net.fabricmc.api.ClientModInitializer;
@@ -26,6 +27,7 @@ import net.minecraft.client.gui.screen.TitleScreen;
 public final class ThinBootstrap
 implements ClientModInitializer {
     private boolean D;
+    private boolean smokeMenuOpened;
 
     public void onInitializeClient() {
         LoaderWorkspace.start();
@@ -35,6 +37,13 @@ implements ClientModInitializer {
 
     private void W(MinecraftClient minecraftClient) {
         AuthManager.tick(minecraftClient.getSession().getUsername());
+        // CI explicitly opens the real menu after the loading overlay, so the smoke
+        // test exercises menu rendering rather than only the splash screen.
+        if (!this.smokeMenuOpened && Boolean.getBoolean("blacklist.smoke.mainMenu")
+                && minecraftClient.getOverlay() == null) {
+            this.smokeMenuOpened = true;
+            minecraftClient.setScreen(new MainMenu());
+        }
         if (minecraftClient.currentScreen instanceof TitleScreen) {
             StartupState.firstSplashDone = true;
         }

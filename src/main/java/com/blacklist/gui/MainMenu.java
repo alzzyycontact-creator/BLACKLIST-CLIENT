@@ -86,6 +86,7 @@ implements DashboardScreen {
     private boolean w;
     private boolean Q;
     private boolean S;
+    private boolean firstFrameLogged;
     private MenuEntrance.State k;
     private final PlayerAvatar r = new PlayerAvatar();
     private final MenuPlayerPreview b = new MenuPlayerPreview(D.menu());
@@ -216,6 +217,10 @@ implements DashboardScreen {
             drawContext.setCursor(StandardCursors.POINTING_HAND);
         }
         this.P.render(drawContext, n, n2);
+        if (!firstFrameLogged) {
+            firstFrameLogged = true;
+            BlacklistLog.info("Menu", "Main menu first frame rendered");
+        }
     }
 
     private void N(DrawContext drawContext) {
@@ -341,10 +346,8 @@ implements DashboardScreen {
                 d = Math.min(d, mainMenuButton3.labelDistance(n, n2));
             }
         }
-        Iterator iterator = arrayList.iterator();
-        while (iterator.hasNext()) {
-            MainMenuButton mainMenuButton4 = null;
-            mainMenuButton4.droplet((mainMenuButton4 = (MainMenuButton)((Object)iterator.next())) == mainMenuButton, d);
+        for (MainMenuButton button : arrayList) {
+            button.droplet(button == mainMenuButton, d);
         }
     }
 

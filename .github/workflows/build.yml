@@ -37,6 +37,7 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
+          JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true'
         run: |
           set -o pipefail
           chmod +x gradlew
@@ -53,7 +54,11 @@ jobs:
             echo "Client did not complete its startup intro"
             exit 1
           fi
-          if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|Unreported exception thrown|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
+          if ! grep -q '\[Blacklist/Menu\] Main menu first frame rendered' client-smoke.log; then
+            echo "Client did not render a main menu frame"
+            exit 1
+          fi
+          if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
             echo "Client reported a startup crash"
             exit 1
           fi
