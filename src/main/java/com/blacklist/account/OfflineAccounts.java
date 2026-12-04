@@ -1,7 +1,7 @@
 package com.blacklist.account;
 
 import com.blacklist.mixin.ClientSessionAccessor;
-import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.yggdrasil.ProfileResult;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.UUID;
@@ -12,7 +12,7 @@ import net.minecraft.client.session.Session;
 /** Offline identities are local only: online-mode servers require a real account. */
 public final class OfflineAccounts {
     private static Session launcher;
-    private static CompletableFuture<GameProfile> launcherProfile;
+    private static CompletableFuture<ProfileResult> launcherProfile;
     private OfflineAccounts() {}
 
     public static boolean valid(String name) {
@@ -40,7 +40,7 @@ public final class OfflineAccounts {
             launcherProfile = accessor.blacklist$getProfileFuture();
         }
         accessor.blacklist$setSession(new Session(name, id, "", Optional.empty(), Optional.empty()));
-        accessor.blacklist$setProfileFuture(CompletableFuture.completedFuture(new GameProfile(id, name)));
+        accessor.blacklist$setProfileFuture(CompletableFuture.completedFuture(null));
     }
 
     public static boolean canRestore() { return launcher != null; }
