@@ -24,11 +24,18 @@ public final class WorldSmoke {
     private static final String[] HIT_PRESETS = {"Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"};
     private static int effectIndex;
     private static boolean finisherDrawn;
+    private static boolean paperDrawn;
     private static String screenshotPending;
     private static final java.util.Set<String> smokeEmitted = new java.util.HashSet<>();
     public static void emoteSmoke(String prop) { if (Boolean.getBoolean("blacklist.smoke.world")) smokeEmitted.add(prop); }
     public static String takeScreenshotRequest() { String result = screenshotPending; screenshotPending = null; return result; }
     private static net.minecraft.client.network.OtherClientPlayerEntity victim;
+    public static void paperRendered() {
+        if (Boolean.getBoolean("blacklist.smoke.world") && stage == 40 && effectIndex == 5 && !paperDrawn) {
+            paperDrawn = true;
+            screenshotPending = "world-hit-bl.png";
+        }
+    }
     public static void finisherRendered() {
         if (Boolean.getBoolean("blacklist.smoke.world")) finisherDrawn = true;
     }
@@ -135,6 +142,7 @@ public final class WorldSmoke {
                 victim.setHealth(20);
                 ((com.blacklist.module.setting.ModeSetting) kill.styleSetting()).setValue(FINISHERS[effectIndex]);
                 finisherDrawn = false;
+                paperDrawn = false;
                 var damage = new net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket(victim,
                         client.world.getDamageSources().playerAttack(client.player));
                 if (damage.createDamageSource(client.world).getAttacker() != client.player)
@@ -154,9 +162,8 @@ public final class WorldSmoke {
             }
             ++travelTicks;
             if (FINISHERS[effectIndex].equals("BL") && travelTicks == 37) screenshotPending = "world-kill-bl.png";
-            if (effectIndex < HIT_PRESETS.length && HIT_PRESETS[effectIndex].equals("BL") && travelTicks == 4) screenshotPending = "world-hit-bl.png";
-            int minimumTicks = FINISHERS[effectIndex].equals("BL") ? 45 : 8;
-            if (travelTicks >= minimumTicks && finisherDrawn) {
+            int minimumTicks = FINISHERS[effectIndex].equals("BL") ? 45 : (effectIndex == 5 ? 16 : 8);
+            if (travelTicks >= minimumTicks && finisherDrawn && (effectIndex != 5 || paperDrawn)) {
                 BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
                 travelTicks = 0;
                 if (++effectIndex == FINISHERS.length) {

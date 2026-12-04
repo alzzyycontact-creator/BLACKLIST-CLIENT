@@ -453,6 +453,7 @@ public final class ParticleEngine {
                 render3D.softRing(prepared2.x, prepared2.y, prepared2.z, prepared2.radius, prepared2.thickness, prepared2.color, prepared2.nx, prepared2.ny, prepared2.nz);
             } else if (prepared2.style == Style.Cash || prepared2.style == Style.Paper) {
                 render3D.paperMesh(prepared2.x, prepared2.y, prepared2.z, prepared2.size, prepared2.angle, prepared2.pitch, prepared2.roll, prepared2.flutter, prepared2.color, prepared2.style == Style.Paper);
+                if (prepared2.style == Style.Paper && !bl) com.blacklist.loader.WorldSmoke.paperRendered();
             } else if (prepared2.style == Style.Shard) {
                 render3D.shard(prepared2.x, prepared2.y, prepared2.z, prepared2.size, prepared2.angle, prepared2.pitch, prepared2.roll, prepared2.color);
             } else {
