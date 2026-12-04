@@ -83,7 +83,7 @@ extends WorkspaceView {
     }
 
     void section(String string) {
-        this.P = string;
+        this.P = List.of("Interface", "HUD", "Account", "Updates").contains(string) ? string : "Interface";
     }
 
     @Override

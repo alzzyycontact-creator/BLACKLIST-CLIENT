@@ -33,7 +33,7 @@ public final class WorldSmoke {
             ((CreateWorldSmokeAccessor)screen).blacklist$createSmokeWorld();
         } else if (stage == 2 && client.player != null && client.world != null && client.currentScreen == null) {
             stage = 20;
-            var gui = com.blacklist.gui.ClickGui.settings(null, "Appearance");
+            var gui = com.blacklist.gui.ClickGui.settings(null, "Interface");
             client.setScreen(gui);
             if (!gui.settingsWorkspaceVisible()) throw new IllegalStateException("Settings workspace not attached");
         } else if (stage == 20) {

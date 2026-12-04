@@ -148,9 +148,10 @@ public final class g9 {
                 float[] vertices = part.vertices();
                 int[] colors = part.colors();
                 for (int i = 0; i < colors.length; i++) {
-                    int k = i * 5;
+                    int vertex = i - i % 3 + (2 - i % 3); // the Y reflection reverses face winding
+                    int k = vertex * 5;
                     consumer.vertex(transform, vertices[k], vertices[k + 1], vertices[k + 2])
-                            .texture(vertices[k + 3], vertices[k + 4]).color(colors[i]);
+                            .texture(vertices[k + 3], vertices[k + 4]).color(colors[vertex]);
                 }
             }
             immediate.draw();
@@ -189,9 +190,9 @@ public final class g9 {
         if (z2.Z < 0.001f) {
             return;
         }
-        if (z2.o > 0.0f) {
-            g9.i(render3D, z2);
-        }
+        // The old rectangular ground quad was conspicuous around animated props.
+        // Leave the natural world shadow unobstructed rather than drawing a square.
+
         List list = z2.l.b.parts();
         render3D.texturedModel(z2.l.w, z2.y, (Quaternionfc)z2.h, z2.Z, ((PropMesh.Part)list.get(0)).vertices(), z2.l.R[0]);
         render3D.texturedModel(z2.l.w, z2.b, (Quaternionfc)z2.p, z2.Z, ((PropMesh.Part)list.get(1)).vertices(), z2.l.R[1]);
