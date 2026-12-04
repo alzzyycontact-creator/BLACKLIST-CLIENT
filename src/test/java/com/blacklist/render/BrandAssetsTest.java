@@ -48,4 +48,28 @@ class BrandAssetsTest {
         }
         assertTrue(hasInk, "Final title row must not be empty");
     }
+
+    @Test void letterMasksReconstructSuppliedLogo() throws Exception {
+        BufferedImage logo = ImageIO.read(new java.io.ByteArrayInputStream(asset("textures/gui/logo-hd.png")));
+        BufferedImage b = ImageIO.read(new java.io.ByteArrayInputStream(asset("textures/gui/startup-b.png")));
+        BufferedImage l = ImageIO.read(new java.io.ByteArrayInputStream(asset("textures/gui/startup-l.png")));
+        assertEquals(512, logo.getWidth());
+        for (int y = 0; y < 512; y++) for (int x = 0; x < 512; x++) {
+            int original = logo.getRGB(x, y), bp = b.getRGB(x, y), lp = l.getRGB(x, y);
+            assertFalse((bp >>> 24) != 0 && (lp >>> 24) != 0, "Masks overlap");
+            if ((original >>> 24) != 0) assertEquals(original, (bp >>> 24) != 0 ? bp : lp);
+            else assertEquals(0, (bp | lp) >>> 24);
+        }
+    }
+
+    @Test void convergesBeforeTitleAndRetainsLoadingUntilReady() {
+        StartupTransition transition = new StartupTransition();
+        transition.begin(0);
+        assertEquals(1.0, transition.letterOffset(0, true), 0.001);
+        assertEquals(0.0, transition.letterOffset(900_000_000L, true), 0.001);
+        assertEquals(0, transition.characters(1_000_000_000L, true));
+        assertFalse(transition.finished(30_000_000_000L, true));
+        transition.resourcesReady(30_000_000_000L);
+        assertTrue(transition.finished(31_000_000_000L, true));
+    }
 }
