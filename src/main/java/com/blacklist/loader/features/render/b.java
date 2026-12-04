@@ -448,6 +448,7 @@ implements KillFinishers {
                     SahurRenderer.render((MatrixStack)matrixStack, (RenderBatch)renderBatch, (Matrix4f)m10.L.P(), (float[])m10.L.g(), (int[])m10.L.u(), (double)(m10.L.C() * m10.y));
                 }
                 wj.O(render3D, m10.E.T, m10.b, m10.u, m10.E.t, m10.E.d, bl, m10.y, m10.n, m10.U, m10.L);
+                if (!bl) com.blacklist.loader.WorldSmoke.finisherRendered();
             }
             if (!bl && this.H != null && this.U != null) {
                 this.H.r(matrixStack, this.U, false, false, 1.0);

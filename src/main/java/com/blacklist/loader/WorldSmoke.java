@@ -20,6 +20,14 @@ public final class WorldSmoke {
     private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "motorcycle"};
     private static final java.util.Set<String> renderedProps = new java.util.HashSet<>();
     private static int emoteIndex;
+    private static final String[] FINISHERS = {"Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Random"};
+    private static final String[] HIT_PRESETS = {"Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"};
+    private static int effectIndex;
+    private static boolean finisherDrawn;
+    private static net.minecraft.client.network.OtherClientPlayerEntity victim;
+    public static void finisherRendered() {
+        if (Boolean.getBoolean("blacklist.smoke.world")) finisherDrawn = true;
+    }
     public static void propRendered(String prop) {
         if (Boolean.getBoolean("blacklist.smoke.world")) renderedProps.add(prop);
     }
@@ -100,11 +108,52 @@ public final class WorldSmoke {
                 travelTicks = 0;
                 if (++emoteIndex == SMOKE_EMOTES.length) {
                     emotes.setEnabled(false);
-                    stage = 99;
+                    stage = 40;
                     BlacklistLog.info("Smoke", "World emote prop submissions passed");
-                    client.scheduleStop();
+                    victim = new net.minecraft.client.network.OtherClientPlayerEntity(client.world,
+                            new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "SmokeVictim"));
+                    victim.setId(27634);
+                    victim.refreshPositionAndAngles(client.player.getX(), client.player.getY(), client.player.getZ() + 2, 0, 0);
+                    client.world.addEntity(victim);
+                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class).setEnabled(true);
+                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class).setEnabled(true);
                 }
             } else if (travelTicks > 100) throw new IllegalStateException("Emote prop never submitted: " + SMOKE_PROPS[emoteIndex]);
+        } else if (stage == 40) {
+            var kill = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class);
+            var hit = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class);
+            if (!kill.isRuntimeActive() || !hit.isRuntimeActive()) return;
+            if (travelTicks == 0) {
+                victim.setHealth(20);
+                ((com.blacklist.module.setting.ModeSetting) kill.styleSetting()).setValue(FINISHERS[effectIndex]);
+                finisherDrawn = false;
+                var damage = new net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket(victim,
+                        client.world.getDamageSources().playerAttack(client.player));
+                if (damage.createDamageSource(client.world).getAttacker() != client.player)
+                    throw new IllegalStateException("Damage packet did not resolve local attacker");
+                kill.onDamage(damage);
+                kill.onEntityEvent(new net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket(victim, (byte)3));
+                if (!kill.hasFinishers()) throw new IllegalStateException("No finisher created: " + FINISHERS[effectIndex]);
+                victim.setHealth(0);
+                if (effectIndex < HIT_PRESETS.length) {
+                    ((com.blacklist.module.setting.ModeSetting) hit.presetSetting()).setValue(HIT_PRESETS[effectIndex]);
+                    com.blacklist.render.VisualRuntime.PARTICLES.clear(1);
+                    hit.emit(victim);
+                    if (com.blacklist.render.VisualRuntime.PARTICLES.count(1) == 0)
+                        throw new IllegalStateException("HitFX emitted no particles: " + HIT_PRESETS[effectIndex]);
+                    BlacklistLog.info("Smoke", "HitFX preset {} emitted", HIT_PRESETS[effectIndex]);
+                }
+            }
+            if (++travelTicks >= 8 && finisherDrawn) {
+                BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
+                travelTicks = 0;
+                if (++effectIndex == FINISHERS.length) {
+                    kill.setEnabled(false); hit.setEnabled(false); victim.discard();
+                    stage = 99;
+                    BlacklistLog.info("Smoke", "KillFX and HitFX styles passed");
+                    client.scheduleStop();
+                }
+            } else if (travelTicks > 100) throw new IllegalStateException("Finisher never rendered: " + FINISHERS[effectIndex]);
         }
     }
 }

@@ -87,6 +87,7 @@ jobs:
           cat world-smoke.log
           grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
           grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] KillFX and HitFX styles passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
