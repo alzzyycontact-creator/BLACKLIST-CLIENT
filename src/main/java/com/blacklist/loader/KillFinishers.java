@@ -30,6 +30,8 @@ extends AutoCloseable {
 
     public void track(ClientWorld var1, ClientPlayerEntity var2, int var3);
 
+    default void attack(Entity target) {}
+
     public void damage(EntityDamageS2CPacket var1);
 
     public void entityEvent(EntityStatusS2CPacket var1, Options var2);

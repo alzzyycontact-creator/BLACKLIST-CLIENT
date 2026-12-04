@@ -51,6 +51,10 @@ public class AttackVisualMixin {
         if (entity instanceof LivingEntity) {
             LivingEntity livingEntity = (LivingEntity)entity;
             VisualRuntime.attack(livingEntity);
+            if (playerEntity == MinecraftClient.getInstance().player) {
+                var kill = com.blacklist.module.modules.render.KillFX.getInstance();
+                if (kill != null) kill.onAttack(entity);
+            }
         }
     }
 }

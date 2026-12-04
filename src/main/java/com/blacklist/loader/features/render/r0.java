@@ -232,6 +232,19 @@ implements EmotePlayback {
             return;
         }
         ++this.S;
+        if (this.C != null && ("vape".equals(this.C.prop()) || "yart".equals(this.C.prop()))) {
+            int tick = this.b.loop ? (int)(this.b.cycle(this.S, 0) * this.b.endTick) : this.S;
+            if (tick >= 33 && tick <= 46 && tick % 2 == 0) {
+                double angle = Math.toRadians(this.J);
+                double dx = -Math.sin(angle), dz = Math.cos(angle);
+                int count = "vape".equals(this.C.prop()) ? 3 : 1;
+                for (int i = 0; i < count; i++) {
+                    minecraftClient.particleManager.addParticle(net.minecraft.particle.ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                            clientPlayerEntity.getX() + dx * .32, clientPlayerEntity.getY() + clientPlayerEntity.getStandingEyeHeight() - .15,
+                            clientPlayerEntity.getZ() + dz * .32, dx * .025, .018, dz * .025);
+                }
+            }
+        }
         String string = this.Y(clientPlayerEntity);
         if (string != null) {
             this.stop(string);

@@ -12,6 +12,20 @@ public final class KillAttribution {
     public static final double WINDOW = 3.0;
     private final IdentityHashMap<Object, Double> s = new IdentityHashMap();
     private final IdentityHashMap<Object, Double> f = new IdentityHashMap();
+    private final IdentityHashMap<Object, Double> attacks = new IdentityHashMap();
+
+    /** A local swing only counts if a damage packet also arrives promptly. */
+    public void attack(Object target, double time) {
+        expire(time, object -> true);
+        if (attacks.size() >= MAXIMUM && !attacks.containsKey(target)) G(attacks);
+        attacks.put(target, time);
+    }
+
+    public void damage(Object target, Object attacker, Object local, double time) {
+        Double swing = attacks.remove(target);
+        boolean ours = attacker == local || attacker == null && swing != null && time >= swing && time - swing <= 1.0;
+        damage(target, ours, time);
+    }
 
     public void damage(Object object2, boolean bl, double d) {
         this.expire(d, object -> true);
@@ -43,6 +57,7 @@ public final class KillAttribution {
     }
 
     public void expire(double d, Predicate<Object> predicate) {
+        this.attacks.entrySet().removeIf(entry -> d < entry.getValue() || d - entry.getValue() > 1.0 || !predicate.test(entry.getKey()));
         this.s.entrySet().removeIf(entry -> d < (Double)entry.getValue() || d - (Double)entry.getValue() > 3.0 || !predicate.test(entry.getKey()));
         this.f.entrySet().removeIf(entry -> d < (Double)entry.getValue() || d - (Double)entry.getValue() > 12.0 || !predicate.test(entry.getKey()));
     }
@@ -58,6 +73,7 @@ public final class KillAttribution {
     public void clear() {
         this.s.clear();
         this.f.clear();
+        this.attacks.clear();
     }
 
     private static void G(IdentityHashMap<Object, Double> identityHashMap) {

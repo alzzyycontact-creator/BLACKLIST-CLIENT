@@ -138,6 +138,11 @@ extends Module {
         return new KillFinishers.Options((String)this.d.getValue(), (String)this.H.getValue(), (Integer)this.c.getValue(), (Integer)this.Q.getValue(), (Boolean)this.j.getValue(), (Boolean)this.n.getValue(), (Double)this.w.getValue(), (Double)this.U.getValue());
     }
 
+    public void onAttack(Entity target) {
+        KillFinishers finishers = this.E();
+        if (finishers != null) finishers.attack(target);
+    }
+
     public void onDamage(EntityDamageS2CPacket entityDamageS2CPacket) {
         KillFinishers killFinishers = this.E();
         if (killFinishers != null) {

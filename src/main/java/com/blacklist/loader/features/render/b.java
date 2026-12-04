@@ -108,11 +108,17 @@ implements KillFinishers {
         this.f = clientPlayerEntity.getEntityPos();
     }
 
+    public void attack(Entity entity) {
+        if (entity instanceof PlayerEntity && entity != MinecraftClient.getInstance().player) {
+            this.c.attack(entity, VisualClock.tickTime());
+        }
+    }
+
     public void damage(EntityDamageS2CPacket entityDamageS2CPacket) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         Entity entity = minecraftClient.world.getEntityById(entityDamageS2CPacket.entityId());
         if (entity instanceof PlayerEntity && entity != minecraftClient.player) {
-            this.c.damage((Object)entity, entityDamageS2CPacket.createDamageSource(minecraftClient.world).getAttacker() == minecraftClient.player, VisualClock.tickTime());
+            this.c.damage(entity, entityDamageS2CPacket.createDamageSource(minecraftClient.world).getAttacker(), minecraftClient.player, VisualClock.tickTime());
         }
     }
 

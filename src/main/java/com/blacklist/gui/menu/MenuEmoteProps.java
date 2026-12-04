@@ -19,6 +19,41 @@ public final class MenuEmoteProps {
     private static void smokeMark(String prop) {
         if (Boolean.getBoolean("blacklist.smoke.mainMenu")) SMOKE_RENDERED.add(prop);
     }
+    private static void menuSmoke(MenuPlayerModel model, MatrixStack matrices, VertexConsumerProvider.Immediate immediate) {
+        EmoteCatalog.Entry selected = MenuEmotePreview.selected();
+        EmoteAnimation animation = selected == null ? null : EmoteCatalog.load(selected);
+        if (animation == null) return;
+        float tick = MenuEmotePreview.cycle() * (animation.endTick + 1);
+        if (tick < 33 || tick > 61) return;
+        matrices.push();
+        try {
+            model.getRootPart().applyTransform(matrices);
+            model.head.applyTransform(matrices);
+            var buffer = immediate.getBuffer(RenderLayers.entityTranslucent(Identifier.of("blacklist-client", "textures/particles/menu-smoke.png")));
+            for (int i = 0; i < 4; i++) {
+                float age = tick - 33 - i * 3;
+                if (age < 0) continue;
+                float progress = Math.min(1, age / 22f);
+                float radius = .05f + .16f * progress;
+                float x = (i % 2 == 0 ? 1 : -1) * .05f * progress;
+                float y = .08f - .30f * progress;
+                float z = -.29f - .26f * progress;
+                int alpha = Math.round(180 * (1 - progress));
+                int color = (alpha << 24) | 0xffffff;
+                for (int side = 0; side < 2; side++) {
+                    for (int k = 0; k < 4; k++) {
+                        int v = side == 0 ? k : 3 - k;
+                        float u = v == 1 || v == 2 ? 1 : 0, vv = v >= 2 ? 1 : 0;
+                        buffer.vertex(matrices.peek(), x + (u * 2 - 1) * radius, y + (vv * 2 - 1) * radius, z)
+                                .color(color).texture(u, vv).overlay(OverlayTexture.DEFAULT_UV).light(0xf000f0)
+                                .normal(matrices.peek(), 0, 0, -1);
+                    }
+                }
+            }
+            immediate.draw();
+        } finally { matrices.pop(); }
+    }
+
     private MenuEmoteProps() {}
     private static double value(float f, double fallback) { return Float.isNaN(f) ? fallback : f; }
 
@@ -50,6 +85,7 @@ public final class MenuEmoteProps {
                         immediate.draw();
                     }
                 } finally { matrices.pop(); }
+                menuSmoke(model, matrices, immediate);
             } else if (prop.equals(EmoteCatalog.CASH_FANS)) {
                 Identifier texture = com.blacklist.loader.features.render.gj.menuTexture();
                 if (texture == null) return;

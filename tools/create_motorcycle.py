@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw
 out = Path('src/main/resources/assets/blacklist/models/emotes/motorcycle')
 out.mkdir(parents=True, exist_ok=True)
 # Constant-color UV samples, one per material in the 16x1 palette.
-colors = [(40,42,47), (125,24,34), (120,125,130), (14,15,18), (224,219,195)]
-img = Image.new('RGBA',(80,16))
+colors = [(33,39,48), (24,30,39), (150,159,166), (12,14,18), (242,232,182), (190,30,32), (76,85,96), (204,211,209)]
+img = Image.new('RGBA',(len(colors)*16,16))
 d = ImageDraw.Draw(img)
 for i,c in enumerate(colors): d.rectangle((i*16,0,i*16+15,15), fill=(*c,255))
 img.save(out/'albedo.png')
@@ -16,7 +16,24 @@ def box(v,t,x1,y1,z1,x2,y2,z2,mat):
     for a,b,c,e in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]:
         t.extend([(k+a,k+b,k+c,mat),(k+a,k+c,k+e,mat)])
 # long axis z; x width; base at y=0. Rider occupies the seat above y=.75.
-for b in [(-.22,.35,-.68,.22,.54,.62,0),(-.24,.62,-.45,.24,.78,.12,3),(-.28,.48,.12,.28,.78,.68,1),(-.24,.34,-.28,.24,.58,.22,2),(-.06,.35,.70,.06,1.05,.82,2),(-.48,1.0,.73,.48,1.07,.81,2),(-.22,.75,.68,.22,.9,.83,4),(-.24,.38,-1.0,.24,.48,-.75,1),(-.11,.18,-.68,.11,.4,.65,2)]: box(body_v,body_t,*b)
+for b in [
+ # frame, black stepped saddle, sculpted dark fuel tank and fairing
+ (-.18,.34,-.70,.18,.50,.68,0),(-.25,.62,-.57,.25,.75,.10,3),
+ (-.23,.72,-.51,.23,.79,-.04,0),(-.28,.50,.08,.28,.78,.54,1),
+ (-.22,.76,.18,.22,.86,.49,0),(-.17,.83,.24,.17,.87,.45,6),
+ # engine fins, gearbox and chrome exhausts
+ (-.23,.30,-.23,.23,.58,.22,6),(-.25,.35,-.19,.25,.37,.20,2),
+ (-.25,.42,-.19,.25,.44,.20,2),(-.25,.49,-.19,.25,.51,.20,2),
+ (-.31,.23,-.72,-.24,.32,.15,2),(.24,.23,-.72,.31,.32,.15,2),
+ # twin fork tubes, handlebars, grips, front lamp and windscreen
+ (-.17,.30,.67,-.11,1.02,.78,2),(.11,.30,.67,.17,1.02,.78,2),
+ (-.49,.99,.68,.49,1.04,.75,2),(-.50,.98,.66,-.34,1.06,.78,3),(.34,.98,.66,.50,1.06,.78,3),
+ (-.19,.74,.72,.19,.90,.84,4),(-.22,.90,.55,.22,1.08,.60,6),
+ # fenders and tail lamp
+ (-.27,.48,-1.02,.27,.56,-.63,1),(-.27,.50,.62,.27,.59,.99,1),
+ (-.17,.57,-1.04,.17,.64,-.97,5),(-.11,.20,-.67,.11,.34,.65,2),
+ (-.30,.33,-.55,-.27,.46,-.28,7),(.27,.33,-.55,.30,.46,-.28,7)
+]: box(body_v,body_t,*b)
 wheel_v,wheel_t=[],[]
 def wheel(radius,x1,x2,mat,segments=20):
     k=len(wheel_v)
@@ -49,6 +66,6 @@ def part(vertices, triangles, instances):
     for x,y,z in instances: data+=pack('fffB',x,y,z,0)
     return data
 raw=pack('B',len(colors))
-for i in range(len(colors)): raw+=pack('BBffff',0,0,0,(i+.5)/5,0,.5)
+for i in range(len(colors)): raw+=pack('BBffff',0,0,0,(i+.5)/len(colors),0,.5)
 raw+=pack('B',2)+part(body_v,body_t,[(0,0,0)])+part(wheel_v,wheel_t,[(0,.34,-.8),(0,.34,.8)])
 (out/'mesh.bin').write_bytes(pack('II',1280331057,len(raw))+zlib.compress(raw,9))
