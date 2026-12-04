@@ -58,6 +58,10 @@ jobs:
             echo "Client did not render a main menu frame"
             exit 1
           fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: navigation frame rendered' client-smoke.log; then
+            echo "Client did not render the active navigation menu"
+            exit 1
+          fi
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
             echo "Client reported a startup crash"
             exit 1

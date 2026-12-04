@@ -87,6 +87,8 @@ implements DashboardScreen {
     private boolean Q;
     private boolean S;
     private boolean firstFrameLogged;
+    private boolean smokeEntrySent;
+    private boolean smokeActiveFrameLogged;
     private MenuEntrance.State k;
     private final PlayerAvatar r = new PlayerAvatar();
     private final MenuPlayerPreview b = new MenuPlayerPreview(D.menu());
@@ -220,6 +222,15 @@ implements DashboardScreen {
         if (!firstFrameLogged) {
             firstFrameLogged = true;
             BlacklistLog.info("Menu", "Main menu first frame rendered");
+        }
+        if (Boolean.getBoolean("blacklist.smoke.mainMenu")) {
+            if (!smokeEntrySent && this.C.waiting()) {
+                smokeEntrySent = true;
+                this.b();
+            } else if (!smokeActiveFrameLogged && this.C.active()) {
+                smokeActiveFrameLogged = true;
+                BlacklistLog.info("Menu", "Smoke: navigation frame rendered");
+            }
         }
     }
 
