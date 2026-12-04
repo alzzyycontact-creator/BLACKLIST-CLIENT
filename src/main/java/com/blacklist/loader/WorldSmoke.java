@@ -16,6 +16,13 @@ public final class WorldSmoke {
     private static int travelTicks;
     private static net.minecraft.util.math.Vec3d cameraStart;
     private static net.minecraft.util.math.Vec3d playerStart;
+    private static final String[] SMOKE_EMOTES = {"Maybach Bounce", "Money Spread", "Crypto Mining", "AK Spray", "Vape Hit", "Yart Hit", "Ride"};
+    private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "motorcycle"};
+    private static final java.util.Set<String> renderedProps = new java.util.HashSet<>();
+    private static int emoteIndex;
+    public static void propRendered(String prop) {
+        if (Boolean.getBoolean("blacklist.smoke.world")) renderedProps.add(prop);
+    }
     private WorldSmoke() {}
 
     public static void begin(MinecraftClient client) {
@@ -72,9 +79,31 @@ public final class WorldSmoke {
                 throw new IllegalStateException("Freelook did not keep player rotation independent");
             LoaderWorkspace.get().getModule(Freelook.class).setEnabled(false);
             LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(false);
-            stage = 99;
             BlacklistLog.info("Smoke", "World FOV, Freecam movement and Freelook rotation passed");
-            client.scheduleStop();
+            stage = 30;
+            travelTicks = 0;
+            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Emotes.class).setEnabled(true);
+        } else if (stage == 30) {
+            var emotes = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Emotes.class);
+            if (travelTicks == 0) {
+                var slot = (com.blacklist.module.setting.ModeSetting) emotes.getSettings().stream()
+                        .filter(s -> s.getName().equals("Slot 1")).findFirst().orElseThrow();
+                slot.setValue(SMOKE_EMOTES[emoteIndex]);
+                emotes.play(0);
+                if (!emotes.isPlaying()) throw new IllegalStateException("Emote failed to start: " + SMOKE_EMOTES[emoteIndex]);
+            }
+            travelTicks++;
+            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= 10) {
+                BlacklistLog.info("Smoke", "Rendered emote prop {}", SMOKE_PROPS[emoteIndex]);
+                emotes.stop("smoke");
+                travelTicks = 0;
+                if (++emoteIndex == SMOKE_EMOTES.length) {
+                    emotes.setEnabled(false);
+                    stage = 99;
+                    BlacklistLog.info("Smoke", "World emote prop submissions passed");
+                    client.scheduleStop();
+                }
+            } else if (travelTicks > 100) throw new IllegalStateException("Emote prop never submitted: " + SMOKE_PROPS[emoteIndex]);
         }
     }
 }

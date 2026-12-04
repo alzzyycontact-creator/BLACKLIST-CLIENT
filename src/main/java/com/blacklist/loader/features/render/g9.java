@@ -67,6 +67,7 @@ public final class g9 {
     private static final Map<String, g> j = new HashMap<String, g>();
     private static final Map<String, RenderLayer> n = new HashMap<String, RenderLayer>();
     private static z z;
+    private static String currentSmokeProp = "";
 
     private static Identifier E(String string) {
         return Identifier.of("blacklist-client", string);
@@ -114,6 +115,7 @@ public final class g9 {
             return;
         }
         g g10 = g9.P(e2.e());
+        currentSmokeProp = e2.e();
         float[] fArray = e2.d();
         Quaternionf quaternionf = new Quaternionf().rotationY((float)Math.toRadians(180.0f - e2.G()));
         Quaternionf quaternionf2 = new Quaternionf((Quaternionfc)quaternionf).rotateY(fArray[4]);
@@ -193,6 +195,7 @@ public final class g9 {
         // The old rectangular ground quad was conspicuous around animated props.
         // Leave the natural world shadow unobstructed rather than drawing a square.
 
+        com.blacklist.loader.WorldSmoke.propRendered(z2.l == null ? "" : currentSmokeProp);
         List list = z2.l.b.parts();
         render3D.texturedModel(z2.l.w, z2.y, (Quaternionfc)z2.h, z2.Z, ((PropMesh.Part)list.get(0)).vertices(), z2.l.R[0]);
         render3D.texturedModel(z2.l.w, z2.b, (Quaternionfc)z2.p, z2.Z, ((PropMesh.Part)list.get(1)).vertices(), z2.l.R[1]);

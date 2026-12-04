@@ -92,6 +92,7 @@ public final class gj {
                 matrixStack.pop();
             }
         }
+        com.blacklist.loader.WorldSmoke.propRendered("cash_fans");
         RenderProfiler.count((String)"Cash fan bills", (long)14L);
         return true;
     }
@@ -106,6 +107,8 @@ public final class gj {
             vertexConsumer.vertex(entry, fArray[i2], fArray[i2 + 1], fArray[i2 + 2]).color(0xFF000000 | n3 * 65793).texture(fArray[i2 + 3], fArray[i2 + 4]).overlay(OverlayTexture.DEFAULT_UV).light(n2).normal(entry, fArray[i2 + 5], fArray[i2 + 6], fArray[i2 + 7]);
         }
     }
+
+    public static Identifier menuTexture() { return x() ? K : null; }
 
     private static boolean x() {
         if (F == (long)PostEffects.resourceGeneration) {

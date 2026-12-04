@@ -86,6 +86,7 @@ public final class YartRenderer {
             playerEntityModel.setArmAngle(playerEntityRenderState, Arm.RIGHT, matrixStack);
             hitProp.place(matrixStack, YartRenderer.C(fArray[n2 + 3], 0.0), YartRenderer.C(fArray[n2 + 4], 0.0), YartRenderer.C(fArray[n2 + 5], 0.0), d);
             YartRenderer.draw(hitProp, matrixStack, orderedRenderCommandQueue, n, hitProp.glow(emoteRenderState.blacklist$emoteCycle()) * f);
+            com.blacklist.loader.WorldSmoke.propRendered(hitProp.model);
         }
         finally {
             matrixStack.pop();

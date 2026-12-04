@@ -45,7 +45,8 @@ public final class MenuEmoteProps {
                     }
                 } finally { matrices.pop(); }
             } else if (prop.equals(EmoteCatalog.CASH_FANS)) {
-                Identifier texture = Identifier.of("blacklist-client", "textures/particles/cash.png");
+                Identifier texture = com.blacklist.loader.features.render.gj.menuTexture();
+                if (texture == null) return;
                 for (Arm arm : Arm.values()) {
                     float[] vertices = b2.y(arm == Arm.RIGHT, pitch, yaw, roll, value(sample[index + 8], 0), size, MenuEmotePreview.cycle());
                     matrices.push();

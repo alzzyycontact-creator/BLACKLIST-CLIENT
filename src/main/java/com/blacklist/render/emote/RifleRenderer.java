@@ -97,6 +97,7 @@ public final class RifleRenderer {
             Rifle.place(matrixStack, bl, RifleRenderer.U(fArray[n2 + 3], 0.0), RifleRenderer.U(fArray[n2 + 4], 0.0), RifleRenderer.U(fArray[n2 + 5], 0.0), d);
             float[] fArray2 = RifleRenderer.f;
             orderedRenderCommandQueue.submitCustom(matrixStack, RenderLayers.entitySolid((Identifier)g), (entry, vertexConsumer) -> RifleRenderer.emit(fArray2, entry, vertexConsumer, n));
+            com.blacklist.loader.WorldSmoke.propRendered("ak47");
             RenderProfiler.count("Rifle quads", fArray2.length / 8 / 4);
             if (bl && f >= 0.999f) {
                 RifleRenderer.X(matrixStack, orderedRenderCommandQueue, n, emoteRenderState.blacklist$emoteCycle());
