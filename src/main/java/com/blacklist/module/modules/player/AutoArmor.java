@@ -94,8 +94,7 @@ extends Module {
 
     @Override
     public void onDisable() {
-        ArmorSwap armorSwap = null;
-        Object object = u ? (A == null ? null : A.get()) : (armorSwap = this.k);
+        ArmorSwap armorSwap = u ? (A == null ? null : A.get()) : this.k;
         if (armorSwap != null) {
             armorSwap.reset();
         }

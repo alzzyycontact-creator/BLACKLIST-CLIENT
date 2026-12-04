@@ -449,8 +449,7 @@ final class lj {
         this.D.clear();
         if ((this.p || this.m || this.z) && minecraftClient.player != null) {
             for (int i2 = 0; i2 < 38; ++i2) {
-                ItemStack object = null;
-                ItemStack itemStack = i2 < 36 ? minecraftClient.player.getInventory().getStack(i2) : (object = i2 == 36 ? minecraftClient.player.currentScreenHandler.getCursorStack() : minecraftClient.player.getOffHandStack());
+                ItemStack object = i2 < 36 ? minecraftClient.player.getInventory().getStack(i2) : (i2 == 36 ? minecraftClient.player.currentScreenHandler.getCursorStack() : minecraftClient.player.getOffHandStack());
                 if (this.P(object) <= 0) continue;
                 this.D.add("player:" + i2);
             }
@@ -687,8 +686,7 @@ final class lj {
             return itemStack;
         }
         for (int i2 = 0; i2 < 38; ++i2) {
-            ItemStack itemStack2 = null;
-            ItemStack itemStack3 = i2 < 36 ? minecraftClient.player.getInventory().getStack(i2) : (itemStack2 = i2 == 36 ? minecraftClient.player.currentScreenHandler.getCursorStack() : minecraftClient.player.getOffHandStack());
+            ItemStack itemStack2 = i2 < 36 ? minecraftClient.player.getInventory().getStack(i2) : (i2 == 36 ? minecraftClient.player.currentScreenHandler.getCursorStack() : minecraftClient.player.getOffHandStack());
             if (itemStack != itemStack2) continue;
             return this.P(itemStack, this.F.Z("player:" + i2, this.D.contains("player:" + i2) ? this.P(itemStack) : (this.P(itemStack) > 0 ? 1 : -1)));
         }
