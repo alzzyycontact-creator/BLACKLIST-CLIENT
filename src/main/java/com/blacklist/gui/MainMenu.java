@@ -247,10 +247,20 @@ implements DashboardScreen {
                 // restore the original launcher identity before leaving the test.
                 var original = this.client.getSession();
                 try {
-                    com.blacklist.account.OfflineAccounts.use("SmokePlayer");
-                    if (!this.client.getSession().getUsername().equals("SmokePlayer") ||
+                    // Exercise the actual menu action and account form, not only the session helper.
+                    this.h.onPress();
+                    if (!(this.client.currentScreen instanceof OfflineAccountScreen accountScreen))
+                        throw new IllegalStateException("Offline account menu did not open");
+                    var nameField = (net.minecraft.client.gui.widget.TextFieldWidget) accountScreen.children().stream()
+                            .filter(child -> child instanceof net.minecraft.client.gui.widget.TextFieldWidget).findFirst().orElseThrow();
+                    nameField.setText("SmokePlayer");
+                    var useButton = (ButtonWidget) accountScreen.children().stream()
+                            .filter(child -> child instanceof ButtonWidget button && button.getMessage().getString().equals("Use offline account"))
+                            .findFirst().orElseThrow();
+                    useButton.onPress();
+                    if (this.client.currentScreen != this || !this.client.getSession().getUsername().equals("SmokePlayer") ||
                             !this.client.getGameProfile().id().equals(com.blacklist.account.OfflineAccounts.uuid("SmokePlayer"))) {
-                        throw new IllegalStateException("Offline session/profile mismatch");
+                        throw new IllegalStateException("Offline form or session/profile mismatch");
                     }
                 } finally {
                     com.blacklist.account.OfflineAccounts.restore();
