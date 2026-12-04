@@ -14,6 +14,11 @@ import net.minecraft.util.Identifier;
 /** Menu preview uses the same meshes and sampled animation as world playback. */
 public final class MenuEmoteProps {
     private static boolean warned;
+    private static final java.util.Set<String> SMOKE_RENDERED = new java.util.HashSet<>();
+    public static boolean smokeRendered(String prop) { return SMOKE_RENDERED.contains(prop); }
+    private static void smokeMark(String prop) {
+        if (Boolean.getBoolean("blacklist.smoke.mainMenu")) SMOKE_RENDERED.add(prop);
+    }
     private MenuEmoteProps() {}
     private static double value(float f, double fallback) { return Float.isNaN(f) ? fallback : f; }
 
@@ -28,6 +33,7 @@ public final class MenuEmoteProps {
         try {
             if (prop.equals("maybach") || prop.equals("motorcycle") || prop.equals("crypto_rock")) {
                 g9.renderMenu(prop, matrices, immediate);
+                smokeMark(prop);
                 return;
             }
             HitProp hit = HitProp.of(prop);
@@ -76,6 +82,7 @@ public final class MenuEmoteProps {
                     immediate.draw();
                 } finally { matrices.pop(); }
             }
+            smokeMark(prop);
         } catch (RuntimeException e) {
             if (!warned) { warned = true; BlacklistLog.error("Menu", "Emote prop preview failed", e); }
         }
