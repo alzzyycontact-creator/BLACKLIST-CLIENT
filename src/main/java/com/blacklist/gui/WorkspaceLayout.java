@@ -109,7 +109,7 @@ public record WorkspaceLayout(int left, int top, int width, int height, int cont
     }
 
     public int profileLeft() {
-        return this.blacklistPresetLeft() + this.presetWidth() + 12;
+        return this.presetLeft() + this.presetWidth() + 12;
     }
 
     public int profileWidth() {

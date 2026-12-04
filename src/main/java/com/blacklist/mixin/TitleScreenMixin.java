@@ -15,8 +15,6 @@
  */
 package com.blacklist.mixin;
 
-import com.blacklist.auth.AuthManager;
-import com.blacklist.auth.AuthScreen;
 import com.blacklist.gui.ClickGui;
 import com.blacklist.gui.MainMenu;
 import com.blacklist.gui.StartupState;
@@ -42,7 +40,7 @@ extends Screen {
     private void blacklistMenu(CallbackInfo callbackInfo) {
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         StartupState.firstSplashDone = true;
-        if (AuthManager.isAuthenticated() && !MainMenu.enabled()) {
+        if (!MainMenu.enabled()) {
             Screen screen = this;
             this.addDrawableChild(ButtonWidget.builder((Text)Text.literal((String)"Blacklist client"), buttonWidget -> minecraftClient.setScreen((Screen)new ClickGui(screen))).dimensions(4, 4, 90, 20).build());
             return;
@@ -51,9 +49,7 @@ extends Screen {
             if (!(minecraftClient.currentScreen instanceof TitleScreen)) {
                 return;
             }
-            if (!AuthManager.isAuthenticated()) {
-                minecraftClient.setScreen((Screen)new AuthScreen());
-            } else if (MainMenu.enabled()) {
+            if (MainMenu.enabled()) {
                 minecraftClient.setScreen((Screen)new MainMenu());
             }
         });

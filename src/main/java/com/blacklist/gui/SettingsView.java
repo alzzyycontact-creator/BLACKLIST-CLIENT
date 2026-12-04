@@ -10,7 +10,6 @@
  */
 package com.blacklist.gui;
 
-import com.blacklist.auth.AuthManager;
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
 import com.blacklist.control.InputBinding;
@@ -137,24 +136,13 @@ extends WorkspaceView {
     }
 
     private void D() {
-        Object object;
         this.value("Minecraft", () -> this.host.client().getSession().getUsername());
-        this.value("Blacklist account", () -> {
-            if (!AuthManager.isAuthenticated()) {
-                return "Not signed in";
-            }
-            String string = MenuServices.blacklistAccountName();
-            return string.isBlank() ? "Signed in" : string;
-        });
-        if (MenuServices.licenseChangeAvailable()) {
-            object = new Button("Change license key", () -> MenuServices.changeLicense(this.host.screen()));
-            ((Button)object).configAction = true;
-            ((Button)object).height = 24;
-            this.add((Component)object);
-        }
-        if (!MenuServices.discordActivityAvailable()) {
-            return;
-        }
+        Button offline = new Button("Offline accounts", () -> this.host.client().setScreen(new OfflineAccountScreen(this.host.screen(), null)));
+        offline.configAction = true;
+        offline.height = 24;
+        this.add(offline);
+        this.text(() -> "Offline names work only on servers that allow them. Disconnect before switching.");
+        if (!MenuServices.discordActivityAvailable()) return;
         this.add(new SectionHeading("Discord"));
         BooleanSetting activity = new BooleanSetting("Discord activity", "Show Blacklist Client, your version and server on Discord. Needs the Discord desktop app", MenuServices.preferences().discordPresence);
         activity.onChange(value -> SettingsView.Y(activity, value));

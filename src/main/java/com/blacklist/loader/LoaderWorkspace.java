@@ -23,7 +23,6 @@
  */
 package com.blacklist.loader;
 
-import com.blacklist.protection.ReleaseLicense;
 import com.blacklist.auth.AuthManager;
 import com.blacklist.config.LoaderProfiles;
 import com.blacklist.config.SettingBinds;
@@ -428,9 +427,6 @@ extends ModuleRegistry {
                 if (!module.isRuntimeActive() || module.getTickPhase() != tickPhase || LoaderHooks.inventoryClicker(module) && LoaderHooks.inventoryOwned()) continue;
                 try {
                     module.onTick();
-                }
-                catch (ReleaseLicense.ActivationDeferred activationDeferred) {
-                    module.suspendForDisconnect();
                 }
                 catch (RuntimeException runtimeException) {
                     BlacklistLog.error("Module", "Tick failed. Disabling " + module.getName(), runtimeException);

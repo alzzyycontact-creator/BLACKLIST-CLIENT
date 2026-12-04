@@ -25,7 +25,6 @@ import com.blacklist.control.KeyCodes;
 import com.blacklist.gui.ClickGui;
 import com.blacklist.gui.MainMenuLayout;
 import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.menu.AccountDropdown;
 import com.blacklist.gui.menu.MenuEmotePreview;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import com.blacklist.gui.menu.CinematicLayout;
@@ -105,7 +104,6 @@ implements DashboardScreen {
     private MenuEntrance.State k;
     private final PlayerAvatar r = new PlayerAvatar();
     private final MenuPlayerPreview b = new MenuPlayerPreview(D.menu());
-    private final AccountDropdown P = new AccountDropdown(this);
 
     public MainMenu() {
         super((Text)Text.literal((String)q));
@@ -130,13 +128,12 @@ implements DashboardScreen {
         this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.quit"), MainMenuButton.Kind.QUIET, () -> ((MinecraftClient)this.client).scheduleStop(), this.n.navigation(5)));
         MenuPlayerPresentation.Layout layout = MenuPlayerPreview.layout(this.n);
         this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), layout.visible() ? layout.name() : this.n.account()));
-        this.P.anchor(new MainMenuLayout.Box(this.h.getX(), this.h.getY(), this.h.getWidth(), this.h.getHeight()));
         this.h.content = drawContext -> {
             String string = FontManager.ellipsis(this.client.getSession().getUsername(), this.h.getWidth() - 32, FontManager.Weight.SEMIBOLD);
             int n = FontManager.width(string, FontManager.Weight.SEMIBOLD);
             int n2 = this.h.getX() + (this.h.getWidth() - n - 14) / 2;
             FontManager.draw(drawContext, string, n2, this.h.getY() + 4, ColorUtil.fade(-1513240, this.h.opacity()), FontManager.Weight.SEMIBOLD);
-            UiIcons.draw(drawContext, UiIcons.named(this.P.opened() ? "chevron-up" : "chevron-down"), n2 + n + 5, this.h.getY() + 4, 9, ColorUtil.fade(-5592406, this.h.opacity()));
+            UiIcons.draw(drawContext, UiIcons.named("chevron-down"), n2 + n + 5, this.h.getY() + 4, 9, ColorUtil.fade(-5592406, this.h.opacity()));
             double d = this.h.highlight();
             MainMenuButton.rule(drawContext, (float)this.h.getX() + (float)this.h.getWidth() / 2.0f, this.h.getY() + 17, (float)(20.0 + (double)(n + 14 - 20) * d), ColorUtil.fade(ColorUtil.mix(-11447983, -4342339, d), this.h.opacity()));
         };
@@ -222,20 +219,19 @@ implements DashboardScreen {
         this.d();
         drawContext.createNewRootLayer();
         this.N(drawContext);
-        if (!this.P.opened() && this.U() && this.l(n, n2)) {
+        if (this.U() && this.l(n, n2)) {
             drawContext.setCursor(StandardCursors.POINTING_HAND);
         }
-        boolean bl = !this.P.opened() && !this.b.held() && (this.C.active() || this.C.waiting());
+        boolean bl = !this.b.held() && (this.C.active() || this.C.waiting());
         this.d(bl ? n : -1, bl ? n2 : -1);
-        if (this.menuEmote != null) this.menuEmote.visible = this.menuEmote.active = this.C.active() && !this.P.opened();
+        if (this.menuEmote != null) this.menuEmote.visible = this.menuEmote.active = this.C.active();
         super.render(drawContext, bl ? n : -1, bl ? n2 : -1, f);
         this.b.drawCarried(drawContext);
         if (this.b.held()) {
             drawContext.setCursor(StandardCursors.RESIZE_ALL);
-        } else if (!this.P.opened() && this.b.grabbable(n, n2)) {
+        } else if (this.b.grabbable(n, n2)) {
             drawContext.setCursor(StandardCursors.POINTING_HAND);
         }
-        this.P.render(drawContext, n, n2);
         if (!firstFrameLogged) {
             firstFrameLogged = true;
             BlacklistLog.info("Menu", "Main menu first frame rendered");
@@ -522,7 +518,6 @@ implements DashboardScreen {
         if (!this.C.replay(this.l2())) {
             return;
         }
-        this.P.close();
         this.blur();
         this.b.replay();
         this.H();
@@ -530,13 +525,10 @@ implements DashboardScreen {
     }
 
     public boolean charTyped(CharInput charInput) {
-        return this.P.character(charInput) || super.charTyped(charInput);
+        return super.charTyped(charInput);
     }
 
     public boolean keyPressed(KeyInput keyInput) {
-        if (this.P.key(keyInput)) {
-            return true;
-        }
         int n = KeyCodes.key(keyInput);
         if (this.C.held(n)) {
             return true;
@@ -570,9 +562,6 @@ implements DashboardScreen {
     }
 
     public boolean mouseClicked(Click click2, boolean bl) {
-        if (this.P.click(click2)) {
-            return true;
-        }
         if (!this.C.active()) {
             if (KeyCodes.button(click2) == 0) {
                 this.w = true;
@@ -592,8 +581,7 @@ implements DashboardScreen {
                 && super.mouseClicked(click2, bl)) return true;
         if (KeyCodes.button(click2) == 0 && this.b.grab(click2.x(), click2.y())) {
             this.Q = true;
-            this.P.close();
-            this.blur();
+                this.blur();
             return true;
         }
         if (super.mouseClicked(click2, bl)) {
@@ -612,9 +600,6 @@ implements DashboardScreen {
         if (KeyCodes.button(click2) == 0 && this.Q) {
             this.Q = false;
             this.b.release();
-            return true;
-        }
-        if (this.P.opened()) {
             return true;
         }
         if (this.w && KeyCodes.button(click2) == 0) {
@@ -647,7 +632,6 @@ implements DashboardScreen {
     }
 
     public void removed() {
-        this.P.close();
         if (!this.C.waiting()) {
             this.C.finish();
         }
@@ -661,7 +645,7 @@ implements DashboardScreen {
     }
 
     public boolean mouseScrolled(double d, double d2, double d3, double d4) {
-        return this.P.scroll(d, d2, d4) || super.mouseScrolled(d, d2, d3, d4);
+        return super.mouseScrolled(d, d2, d3, d4);
     }
 
     public boolean shouldPause() {

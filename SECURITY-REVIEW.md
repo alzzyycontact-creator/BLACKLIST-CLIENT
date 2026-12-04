@@ -32,3 +32,14 @@ This is a limited source review and is **not** a malware-free certification.
 Do not treat a lower scanner count as proof of safety. Review the source and
 scan the exact published JAR independently before using it. Existing API keys
 potentially exposed to untrusted servers should be revoked and replaced.
+
+## Offline-only changes in 2.3.7
+
+Microsoft/token account UI, the inactive account vault and the unused license,
+credential and hardware-ID implementations have been removed from this build.
+Previously saved account/license files are not deleted or migrated. The launcher
+account can still be restored; offline names cannot authenticate to online-mode
+servers. Remote Blacklist account/cloud authentication is unavailable. The
+Blacklist Preset switch was removed; old restore journals are retained for
+compatibility and the client attempts to restore prior choices on upgrade.
+These changes do not establish that the JAR is malware-free.

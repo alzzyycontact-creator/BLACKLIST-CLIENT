@@ -7,7 +7,6 @@
  */
 package com.blacklist.module;
 
-import com.blacklist.protection.ReleaseLicense;
 import com.blacklist.auth.AuthManager;
 import com.blacklist.control.InputBinding;
 import com.blacklist.module.Category;
@@ -80,7 +79,7 @@ public abstract class Module {
         boolean inGame = operational && this.isInGame();
         boolean alive = inGame && (Module.getMc().player.isAlive() || this.canActivateWhileDead());
         int n = activationMask(this.y, this.E, operational, inGame, alive);
-        if (!ReleaseLicense.activation(n)) {
+        if (n != 31) {
             return;
         }
         this.W();
@@ -95,10 +94,6 @@ public abstract class Module {
         this.E = false;
         try {
             this.onEnable();
-        }
-        catch (ReleaseLicense.ActivationDeferred activationDeferred) {
-            this.E = true;
-            BlacklistLog.debug("Auth", "Deferred {} activation until authorization renews", this.a);
         }
         catch (RuntimeException runtimeException) {
             this.y = false;

@@ -217,7 +217,11 @@ public final class LoaderProfiles {
             BlacklistLog.warn("Menu", "Conflicting cosmetic preset journals ignored; loaded profile retained", new Object[0]);
         }
         this.d.signatureMode.resume(this.D, this.k, this::P);
-        this.d.blacklistPreset.resume(this.D, this.k, this::P);
+        // Retire the old preset while preserving the user's saved pre-preset values.
+        if (this.d.blacklistPreset.resume(this.D, this.k, this::P) && this.d.blacklistPreset.enabled()
+                && !this.d.blacklistPreset.setEnabled(false, this.D, this.k, this::P)) {
+            BlacklistLog.warn("Menu", "Could not restore the old Blacklist Preset; its recovery journal is retained for retry");
+        }
     }
 
     private boolean P() {

@@ -126,7 +126,6 @@ implements WorkspaceHost {
     private TextField Y;
     private Button m;
     private Button z;
-    private Button a;
     private Button B;
     private final PlayerAvatar A = new PlayerAvatar();
     private final Animation T = new Animation(0.0);
@@ -551,9 +550,6 @@ implements WorkspaceHost {
         this.z = new Button("Signature Mode", this::U);
         this.z.quiet = true;
         this.controls.add(this.z);
-        this.a = new Button("Blacklist Preset", this::W);
-        this.a.quiet = true;
-        this.controls.add(this.a);
         this.Y = new TextField("Stormmed...", string -> {
             this.F = string;
             this.c = 0;
@@ -685,17 +681,7 @@ implements WorkspaceHost {
         }
     }
 
-    private void W() {
-        if (!MenuServices.setBlacklistPreset(!MenuServices.preferences().blacklistPreset.enabled())) {
-            this.p = "Blacklist Preset could not be changed. Click to retry; see the client log.";
-            BlacklistLog.warn("GUI", "Blacklist Preset toggle failed; local restore state retained for recovery", new Object[0]);
-        } else if (this.p.startsWith("Blacklist Preset")) {
-            this.p = "";
-        }
-        if (this.i != null && this.O == null) {
-            this.X.refreshSettings();
-        }
-    }
+
 
     private Vector2f K(double d, double d2) {
         return new Matrix3x2f((Matrix3x2fc)this.H).invert().transformPosition((float)d, (float)d2, new Vector2f());
@@ -775,9 +761,6 @@ implements WorkspaceHost {
         this.z.bounds(this.h.presetLeft(), this.h.themeSwitchY(), this.h.presetWidth());
         this.z.height = this.h.themeSwitchHeight();
         this.z.moduleActive = MenuServices.preferences().signatureMode.enabled();
-        this.a.bounds(this.h.blacklistPresetLeft(), this.h.themeSwitchY(), this.h.presetWidth());
-        this.a.height = this.h.themeSwitchHeight();
-        this.a.moduleActive = MenuServices.preferences().blacklistPreset.enabled();
         this.Y.visible = this.e.equals("Modules");
         this.Y.bounds(this.h.contentX(), this.h.top() + 12, (this.h.catalog() ? this.h.moduleListRight(this.K) : this.h.right()) - this.h.contentX());
         this.Y.height = 26;
@@ -889,7 +872,6 @@ implements WorkspaceHost {
             GlassUi.backdrop(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height());
             GlassUi.edge(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height());
             this.z.render(drawContext, this.p() != null && this.p().modal() ? -1 : n, n2);
-            this.a.render(drawContext, this.p() != null && this.p().modal() ? -1 : n, n2);
             if (this.O != null) {
                 this.O.render(drawContext, n, n2, f);
             } else {
@@ -996,9 +978,6 @@ implements WorkspaceHost {
             }
             if (var18_33.isBlank() && (this.z.contains(n, n2) || this.z.focused && this.z.keyboardFocus)) {
                 var18_37 = "Temporary cosmetic preset. Off restores your previous choices.";
-            }
-            if (var18_35.isBlank() && (this.a.contains(n, n2) || this.a.focused && this.a.keyboardFocus)) {
-                var18_37 = "Purple cosmetic preset. Off restores your previous choices; your theme stays saved.";
             }
             int n6 = this.h.profileLeft();
             String string7 = "Profile: " + MenuServices.getActiveProfile();

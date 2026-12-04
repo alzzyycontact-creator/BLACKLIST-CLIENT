@@ -11,8 +11,6 @@
  */
 package com.blacklist.gui;
 
-import com.blacklist.auth.AuthManager;
-import com.blacklist.auth.AuthScreen;
 import com.blacklist.config.LoaderProfiles;
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.discord.DiscordLink;
@@ -180,36 +178,12 @@ public final class MenuServices {
         return menuPreferences.signatureMode.setEnabled(bl, list, string, MenuServices::savePreferences);
     }
 
-    public static boolean setBlacklistPreset(boolean bl) {
-        MenuPreferences menuPreferences = MenuServices.preferences();
-        List<Module> list = MenuServices.getModules();
-        String string = MenuServices.getActiveProfile();
-        if (bl && menuPreferences.signatureMode.enabled() && !menuPreferences.signatureMode.setEnabled(false, list, string, MenuServices::savePreferences)) {
-            return false;
-        }
-        return menuPreferences.blacklistPreset.setEnabled(bl, list, string, MenuServices::savePreferences);
-    }
-
     public static int getClickUiKey() {
         return LoaderWorkspace.clickUiKey();
     }
 
     public static void setClickUiKey(int n) {
         LoaderWorkspace.setClickUiKey(n);
-    }
-
-    public static String blacklistAccountName() {
-        return AuthManager.getUsername();
-    }
-
-    public static boolean licenseChangeAvailable() {
-        return true;
-    }
-
-    public static void changeLicense(Screen screen) {
-        BlacklistLog.info("Auth", "License change requested from Settings > Account", new Object[0]);
-        AuthManager.beginReauthentication();
-        MinecraftClient.getInstance().setScreen((Screen)new AuthScreen(screen));
     }
 
     public static boolean discordActivityAvailable() {
