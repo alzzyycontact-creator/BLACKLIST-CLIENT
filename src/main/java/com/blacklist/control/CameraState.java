@@ -340,15 +340,18 @@ public final class CameraState {
         u = u.add(ControlServices.freecamStep(v, d, d2, bl));
     }
 
-    private static void e(Owner owner) {
-        Perspective perspective = null;
-        Perspective perspective2;
-        MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        Perspective perspective3 = perspective2 = D == null ? minecraftClient.options.getPerspective() : D;
-        Perspective perspective4 = owner == Owner.FREECAM ? (ControlServices.freecamShowsBody() && perspective2.isFirstPerson() ? Perspective.THIRD_PERSON_BACK : perspective2) : (perspective = Perspective.THIRD_PERSON_BACK);
-        if (minecraftClient.options.getPerspective() != perspective) {
-            minecraftClient.options.setPerspective(perspective);
+    static Perspective cameraPerspective(Owner owner, Perspective original, boolean showBody) {
+        if (owner == Owner.FREECAM) {
+            return showBody && original.isFirstPerson() ? Perspective.THIRD_PERSON_BACK : original;
         }
+        return Perspective.THIRD_PERSON_BACK;
+    }
+
+    private static void e(Owner owner) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        Perspective original = D == null ? client.options.getPerspective() : D;
+        Perspective target = cameraPerspective(owner, original, ControlServices.freecamShowsBody());
+        if (client.options.getPerspective() != target) client.options.setPerspective(target);
     }
 
     public static float[] releaseLook(float f, float f2, boolean bl) {

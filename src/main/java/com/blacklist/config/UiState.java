@@ -30,37 +30,15 @@ public final class UiState {
     public static final Map<String, HudStyle> hudStyles;
     public static final Map<String, Position> positions;
 
-    public static String restorePage(String string) {
-        String string2 = null;
-        switch (string) {
-            case "Modules": 
-            case "Configs": 
-            case "Settings": {
-                String string3 = string;
-                break;
-            }
-            case "Appearance": 
-            case "Account": 
-            case "HUD Editor": {
-                String string3 = "Settings";
-                break;
-            }
-            case "Local": 
-            case "Cloud": 
-            case "Import": 
-            case "Marketplace": 
-            case "Experimental": {
-                String string3 = "Configs";
-                break;
-            }
-            default: {
-                String string3 = string2 = "Modules";
-            }
-        }
-        if (!string2.equals(string)) {
-            BlacklistLog.info("GUI", "Restored obsolete destination {} as {}", string, string2);
-        }
-        return string2;
+    public static String restorePage(String page) {
+        String restored = switch (page == null ? "" : page) {
+            case "Modules", "Configs", "Settings" -> page;
+            case "Appearance", "Account", "HUD Editor" -> "Settings";
+            case "Local", "Cloud", "Import", "Marketplace", "Experimental" -> "Configs";
+            default -> "Modules";
+        };
+        if (!restored.equals(page)) BlacklistLog.info("GUI", "Restored obsolete destination {} as {}", page, restored);
+        return restored;
     }
 
     public static JsonObject save() {
