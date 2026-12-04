@@ -46,7 +46,7 @@ public final class CustomCrosshair
 extends Module {
     public static final String IMAGE = "Tung Tung";
     public static final String DRAW = "Draw Your Own";
-    public static final List<String> SHAPES = List.of("67", "Draw Your Own", "Cross", "Dot", "Heart", "Star", "Crown");
+    public static final List<String> SHAPES = List.of("67", "Draw Your Own", "Cross", "Dot", "Heart", "Crown");
     public static final List<String> STROKED = List.of("Cross");
     private static final Map<String, String> K = Map.of("6-7", "67", "Custom Image", "Tung Tung");
     private static final boolean w = CustomCrosshair.class.getResource("/blacklist-visuals-streamed.marker") != null;
@@ -185,7 +185,7 @@ extends Module {
     public static void migrate(JsonObject jsonObject) {
         if (jsonObject.has("Style") && jsonObject.get("Style").isJsonPrimitive()) {
             String style = jsonObject.get("Style").getAsString();
-            if (style.equals("Hex Star") || style.equals("Star of David")) jsonObject.addProperty("Style", "Cross");
+            if (style.equals("Hex Star") || style.equals("Star of David") || style.equals("Star")) jsonObject.addProperty("Style", "Cross");
         }
         if (jsonObject.has("Theme Color") || !jsonObject.has("Color")) {
             return;

@@ -8,7 +8,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class CrosshairMigrationTest {
     @Test void oldStarPresetsBecomeCross() {
         assertFalse(CustomCrosshair.SHAPES.contains("Hex Star"));
-        for (String old : new String[]{"Hex Star", "Star of David"}) {
+        assertFalse(CustomCrosshair.SHAPES.contains("Star"));
+        for (String old : new String[]{"Hex Star", "Star of David", "Star"}) {
             JsonObject settings = new JsonObject();
             settings.addProperty("Style", old);
             CustomCrosshair.migrate(settings);
