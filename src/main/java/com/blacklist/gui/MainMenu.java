@@ -238,6 +238,21 @@ implements DashboardScreen {
             } else if (!smokeActiveFrameLogged && this.C.active()) {
                 smokeActiveFrameLogged = true;
                 BlacklistLog.info("Menu", "Smoke: navigation frame rendered");
+                // Exercise the real session accessor on the client thread, then
+                // restore the original launcher identity before leaving the test.
+                var original = this.client.getSession();
+                try {
+                    com.blacklist.account.OfflineAccounts.use("SmokePlayer");
+                    if (!this.client.getSession().getUsername().equals("SmokePlayer") ||
+                            !this.client.getGameProfile().id().equals(com.blacklist.account.OfflineAccounts.uuid("SmokePlayer"))) {
+                        throw new IllegalStateException("Offline session/profile mismatch");
+                    }
+                } finally {
+                    com.blacklist.account.OfflineAccounts.restore();
+                }
+                if (this.client.getSession() != original) throw new IllegalStateException("Launcher session not restored");
+                BlacklistLog.info("Menu", "Smoke: offline session switched and restored");
+                MenuEmotePreview.next();
             }
         }
     }

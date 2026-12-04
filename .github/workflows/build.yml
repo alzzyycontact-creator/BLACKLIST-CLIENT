@@ -62,6 +62,10 @@ jobs:
             echo "Client did not render the active navigation menu"
             exit 1
           fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: offline session switched and restored' client-smoke.log; then
+            echo "Offline account smoke check failed"
+            exit 1
+          fi
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
             echo "Client reported a startup crash"
             exit 1
