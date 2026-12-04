@@ -13,6 +13,9 @@ import net.minecraft.client.gui.screen.world.CreateWorldScreen;
 public final class WorldSmoke {
     private static int stage;
     private static long started;
+    private static int travelTicks;
+    private static net.minecraft.util.math.Vec3d cameraStart;
+    private static net.minecraft.util.math.Vec3d playerStart;
     private WorldSmoke() {}
 
     public static void begin(MinecraftClient client) {
@@ -35,14 +38,31 @@ public final class WorldSmoke {
             stage = 4;
             LoaderWorkspace.get().getModule(Freecam.class).setEnabled(true);
         } else if (stage == 4 && CameraState.free()) {
-            LoaderWorkspace.get().getModule(Freecam.class).setEnabled(false);
-            stage = 5;
-            LoaderWorkspace.get().getModule(Freelook.class).setEnabled(true);
+            if (cameraStart == null) {
+                cameraStart = CameraState.position(1.0f);
+                playerStart = client.player.getEntityPos();
+                client.options.forwardKey.setPressed(true);
+            } else if (++travelTicks >= 10) {
+                client.options.forwardKey.setPressed(false);
+                if (cameraStart.distanceTo(CameraState.position(1.0f)) < 0.05)
+                    throw new IllegalStateException("Freecam failed to move");
+                var playerPos = client.player.getEntityPos();
+                if (Math.hypot(playerPos.x - playerStart.x, playerPos.z - playerStart.z) > 0.4)
+                    throw new IllegalStateException("Freecam unexpectedly moved the player");
+                LoaderWorkspace.get().getModule(Freecam.class).setEnabled(false);
+                stage = 5;
+                LoaderWorkspace.get().getModule(Freelook.class).setEnabled(true);
+            }
         } else if (stage == 5 && Freelook.isActiveCamera()) {
+            float playerYaw = client.player.getYaw();
+            float oldCameraYaw = CameraState.yaw();
+            CameraState.mouse(20.0, 0.0);
+            if (CameraState.yaw() == oldCameraYaw || client.player.getYaw() != playerYaw)
+                throw new IllegalStateException("Freelook did not keep player rotation independent");
             LoaderWorkspace.get().getModule(Freelook.class).setEnabled(false);
             LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(false);
             stage = 99;
-            BlacklistLog.info("Smoke", "World FOV, Freecam and Freelook activated successfully");
+            BlacklistLog.info("Smoke", "World FOV, Freecam movement and Freelook rotation passed");
             client.scheduleStop();
         }
     }

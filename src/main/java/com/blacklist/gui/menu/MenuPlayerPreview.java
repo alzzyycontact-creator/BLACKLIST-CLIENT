@@ -123,6 +123,7 @@ public final class MenuPlayerPreview {
                 SkinTextures skinTextures = MenuCosmetics.appearance(minecraftClient.getGameProfile().id(), playerAvatar.skin());
                 MenuPlayerModel menuPlayerModel = skinTextures.model() == PlayerSkinType.SLIM ? this.n : this.P;
                 menuPlayerModel.pose(frame.pose(), toy == null ? null : toy.limbs());
+                if (toy == null) menuPlayerModel.previewEmote();
                 KorbloxLook korbloxLook = MenuCosmetics.korblox();
                 if (korbloxLook != null && !HeadlessKorblox.prepareLeg()) {
                     korbloxLook = null;

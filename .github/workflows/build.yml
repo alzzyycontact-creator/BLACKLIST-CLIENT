@@ -81,7 +81,7 @@ jobs:
           set -o pipefail
           timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
           cat world-smoke.log
-          grep -q '\[Blacklist/Smoke\] World FOV, Freecam and Freelook activated successfully' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
             exit 1
@@ -148,6 +148,9 @@ jobs:
           fi
           if [ -f client-smoke.log ]; then
             cp client-smoke.log release/client-smoke.log
+          fi
+          if [ -f world-smoke.log ]; then
+            cp world-smoke.log release/world-smoke.log
           fi
           if [ -f build-log.txt ]; then
             tail -c 3000000 build-log.txt > release/build-log.txt

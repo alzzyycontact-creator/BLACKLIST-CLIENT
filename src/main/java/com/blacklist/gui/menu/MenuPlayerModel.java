@@ -44,6 +44,7 @@ extends PlayerEntityModel {
     private float Z;
     private float b;
     private Object B;
+    private boolean menuEmote;
 
     public MenuPlayerModel(ModelPart modelPart) {
         this(modelPart, false);
@@ -73,7 +74,7 @@ extends PlayerEntityModel {
         this.O.isInSneakingPose = limbs != null && limbs.crouch();
         MenuCosmetics.capePose(this.O, pose);
         this.G.setAngles((BipedEntityRenderState)this.O);
-        if (limbs == null) MenuEmotePreview.apply(this.G);
+        this.menuEmote = false;
         if (limbs == null || limbs.weight() <= 0.0f) {
             return;
         }
@@ -83,6 +84,10 @@ extends PlayerEntityModel {
         MenuPlayerModel.J(this.U, limbs.rightLegX(), limbs.rightLegZ(), f);
         MenuPlayerModel.J(this.J, limbs.leftLegX(), limbs.leftLegZ(), f);
         this.V.roll += limbs.headRoll() * f;
+    }
+
+    public void previewEmote() {
+        this.menuEmote = MenuEmotePreview.apply(this.G);
     }
 
     private static void J(ModelPart modelPart, float f, float f2, float f3) {
@@ -97,6 +102,7 @@ extends PlayerEntityModel {
     }
 
     public void carry(MatrixStack matrixStack) {
+        if (this.menuEmote) MenuEmotePreview.body(matrixStack);
         if (this.A == 0.0f && this.Z == 0.0f && this.b == 0.0f) {
             return;
         }
