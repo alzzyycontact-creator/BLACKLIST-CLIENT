@@ -68,6 +68,7 @@ public class SplashOverlayMixin {
             textureManager.registerTexture(StartupBrandTexture.TITLE_ID, (ReloadableTexture)new StartupBrandTexture(StartupBrandTexture.TITLE_ID, "textures/gui/startup-brand.png"));
             textureManager.registerTexture(StartupBrandTexture.LEFT_ID, new StartupBrandTexture(StartupBrandTexture.LEFT_ID, "textures/gui/startup-b.png"));
             textureManager.registerTexture(StartupBrandTexture.RIGHT_ID, new StartupBrandTexture(StartupBrandTexture.RIGHT_ID, "textures/gui/startup-l.png"));
+            textureManager.registerTexture(StartupBrandTexture.WAIT_ID, new StartupBrandTexture(StartupBrandTexture.WAIT_ID, "textures/gui/startup-wait.png"));
             N = true;
         }
         catch (RuntimeException runtimeException) {
@@ -75,6 +76,7 @@ public class SplashOverlayMixin {
             textureManager.destroyTexture(StartupBrandTexture.TITLE_ID);
             textureManager.destroyTexture(StartupBrandTexture.LEFT_ID);
             textureManager.destroyTexture(StartupBrandTexture.RIGHT_ID);
+            textureManager.destroyTexture(StartupBrandTexture.WAIT_ID);
             N = false;
             LoggerFactory.getLogger((String)"Blacklist/Startup").warn("Intro assets unavailable; vanilla startup fallback retained", (Throwable)runtimeException);
         }
@@ -114,6 +116,7 @@ public class SplashOverlayMixin {
                 this.client.getTextureManager().destroyTexture(StartupBrandTexture.TITLE_ID);
                 this.client.getTextureManager().destroyTexture(StartupBrandTexture.LEFT_ID);
                 this.client.getTextureManager().destroyTexture(StartupBrandTexture.RIGHT_ID);
+                this.client.getTextureManager().destroyTexture(StartupBrandTexture.WAIT_ID);
                 StartupState.firstSplashDone = true;
                 long l2 = clock.longestAt();
                 BlacklistLog.info("Startup", "Black intro complete; destination visible and input released. Longest frame {} ms at {} ms into the intro; {} ms of stalls paused the animation instead of skipping it", clock.longestFrameMs(), l2 < 0L ? 0L : Math.round(StartupTransition.INSTANCE.elapsed(l2)), clock.heldMs());

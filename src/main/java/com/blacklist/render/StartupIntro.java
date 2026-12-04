@@ -13,7 +13,6 @@ import com.blacklist.render.StartupBrandTexture;
 import com.blacklist.render.StartupPresentation;
 import com.blacklist.render.StartupTransition;
 import net.minecraft.client.gl.RenderPipelines;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 
 public final class StartupIntro {
@@ -57,7 +56,11 @@ public final class StartupIntro {
             drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.TITLE_ID, box3.x(), box3.y(), 0.0f, (float)(n3 * 96), box3.width(), box3.height(), 512, 96, 512, StartupPresentation.ATLAS_HEIGHT, ColorUtil.alpha(-723722, d));
         }
         if (n3 >= StartupPresentation.TITLE.length()) {
-            drawContext.drawCenteredTextWithShadow(MinecraftClient.getInstance().textRenderer, "Please wait...", n / 2, box3.y() + box3.height() + 8, ColorUtil.alpha(-1, d * 0.75));
+            int waitWidth = Math.max(1, box3.width() * 3 / 4);
+            int waitHeight = Math.max(1, waitWidth * 96 / 512);
+            drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.WAIT_ID,
+                    (n - waitWidth) / 2, box3.y() + box3.height() + 4, 0.0f, 0.0f,
+                    waitWidth, waitHeight, 512, 96, 512, 96, ColorUtil.alpha(-1, d * 0.75));
         }
     }
 }

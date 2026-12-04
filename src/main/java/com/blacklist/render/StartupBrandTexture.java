@@ -37,6 +37,7 @@ extends MipmappedTexture {
     public static final Identifier ID = Identifier.of((String)"blacklist-client", (String)"textures/gui/startup-brand.png");
     public static final Identifier LEFT_ID = Identifier.of("blacklist-client", "startup/logo_b");
     public static final Identifier RIGHT_ID = Identifier.of("blacklist-client", "startup/logo_l");
+    public static final Identifier WAIT_ID = Identifier.of("blacklist-client", "startup/wait");
     public static final Identifier TITLE_ID = Identifier.of((String)"blacklist-client", (String)"startup/typography");
     private final String m;
 
