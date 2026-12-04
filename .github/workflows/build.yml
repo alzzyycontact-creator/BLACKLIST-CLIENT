@@ -1,0 +1,141 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build with Gradle
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew build --no-daemon 2>&1 | tee build-log.txt
+
+      - name: Run the client in a virtual display
+        id: smoke
+        continue-on-error: true
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          set +e
+          timeout 180s xvfb-run -a ./gradlew runClient --no-daemon > client-smoke.log 2>&1
+          status=$?
+          set -e
+          cat client-smoke.log
+          if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then
+            echo "Client exited with status $status"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Startup\] Black intro complete' client-smoke.log; then
+            echo "Client did not complete its startup intro"
+            exit 1
+          fi
+          if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|Unreported exception thrown|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
+            echo "Client reported a startup crash"
+            exit 1
+          fi
+
+      - name: Package compile classpath
+        if: always()
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew dumpCp --no-daemon -q > /dev/null 2>&1 || true
+          if [ -f compile-cp.txt ]; then
+            mkdir -p cp
+            i=0
+            while IFS= read -r -d ':' p; do
+              [ -f "$p" ] || continue
+              cp "$p" "cp/$(basename "$p")" 2>/dev/null || true
+            done < compile-cp.txt
+            tar czf cp.tgz -C . cp
+            echo "cp files: $(ls cp | wc -l), size: $(wc -c < cp.tgz)"
+          else
+            echo "compile-cp.txt missing"
+          fi
+
+      - name: Fetch yarn tiny mappings
+        if: always()
+        shell: bash
+        run: |
+          curl -sL --max-time 60 -o /tmp/yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/1.21.11+build.6/yarn-1.21.11+build.6-v2.jar" || true
+          if [ -s /tmp/yarn.jar ]; then
+            unzip -o -q /tmp/yarn.jar -d /tmp/yarnx || true
+            find /tmp/yarnx -name "*.tiny" -exec cp {} yarn.tiny \; || true
+          fi
+          find "$HOME/.gradle/caches/fabric-loom" -name "*.tiny" 2>/dev/null | head -5 >> yarn-find.txt || true
+          wc -c yarn.tiny 2>/dev/null || echo "yarn.tiny missing"
+
+      - name: Diagnose named jar
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "== named jars"
+            find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" | head -20
+            NAMED=$(find "$PWD/.gradle/loom-cache" -name "minecraft-merged-*.jar" 2>/dev/null | head -1)
+            [ -z "$NAMED" ] && NAMED=$(find "$HOME/.gradle/caches/fabric-loom/minecraftMaven" -name "minecraft-merged-*.jar" ! -name "*intermediary*" 2>/dev/null | head -1)
+            if [ -n "$NAMED" ]; then
+              echo "== javap BlockPos ($NAMED)"
+              javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
+            fi
+          } > diag.txt 2>&1
+          cat diag.txt
+
+      - name: Publish artifacts to build-artifacts branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B build-artifacts
+          rm -rf release
+          mkdir -p release
+          if [ -f build/libs/BlackList-0.0.1.jar ]; then
+            cp build/libs/BlackList-0.0.1.jar release/BlackList-0.0.1.jar
+          fi
+          if [ -f client-smoke.log ]; then
+            cp client-smoke.log release/client-smoke.log
+          fi
+          if [ -f build-log.txt ]; then
+            tail -c 3000000 build-log.txt > release/build-log.txt
+          fi
+          if [ -f diag.txt ]; then
+            cp diag.txt release/diag.txt
+          fi
+          if [ -f yarn.tiny ]; then
+            cp yarn.tiny release/yarn.tiny
+          fi
+          if [ -f cp.tgz ]; then
+            cp cp.tgz release/cp.tgz
+          fi
+          if [ -f yarn-find.txt ]; then
+            cp yarn-find.txt release/yarn-find.txt
+          fi
+          git add -f release
+          if git commit -m "artifact ${{ github.sha }}"; then
+            git push origin build-artifacts --force
+          else
+            echo "Nothing to publish"
+          fi
+
+      - name: Require client smoke test
+        if: always() && steps.smoke.outcome == 'failure'
+        run: exit 1

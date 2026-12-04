@@ -1,0 +1,90 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    // Apply our access widener to the compile/runtime Minecraft jar
+    accessWidenerPath = file("src/main/resources/blacklist.accesswidener")
+}
+
+repositories {
+    mavenCentral()
+    // Fabric API / loader are resolved through the Fabric maven declared in
+    // settings.gradle's pluginManagement plus Loom's built-in repositories.
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+}
+
+dependencies {
+    // Minecraft + mappings (Yarn, pinned to the build the sources were converted against)
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+processResources {
+    // The recovered resources still live under the old asset namespace, while
+    // the rebranded code and font definitions request blacklist-client IDs.
+    // Retain the old namespace as well for metadata and legacy references.
+    from('src/main/resources/assets/blacklist') {
+        into 'assets/blacklist-client'
+    }
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 21
+    it.options.compilerArgs += ['-Xmaxerrs', '5000', '-nowarn']
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
+}
+
+tasks.register('dumpCp') {
+    doLast {
+        def f = new File('compile-cp.txt')
+        f.text = sourceSets.main.compileClasspath.asPath
+        println 'wrote compile-cp.txt (' + sourceSets.main.compileClasspath.files.size() + ' files)'
+    }
+}

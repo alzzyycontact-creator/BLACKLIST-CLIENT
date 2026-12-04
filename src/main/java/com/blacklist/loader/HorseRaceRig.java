@@ -1,0 +1,11 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.blacklist.loader;
+
+import com.blacklist.loader.EquipmentRig;
+
+public interface HorseRaceRig
+extends EquipmentRig {
+}
+

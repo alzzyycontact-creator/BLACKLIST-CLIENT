@@ -1,0 +1,14 @@
+# Gradle
+.gradle/
+build/
+# IDE
+.idea/
+*.iml
+.vscode/
+# Downloaded source archive (extracted into src/)
+google_drive/
+# OS
+.DS_Store
+
+# CI build artifact retrieved for local inspection
+release/

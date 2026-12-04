@@ -1,0 +1,19 @@
+{
+  "key.category.blacklist-client.main": "Blacklist Client",
+  "key.blacklist-client.open_gui": "Open ClickUI",
+  "key.category.blacklist-client.editing": "Blacklist HUD Editor",
+  "key.blacklist-client.open_editor": "Open HUD Editor",
+  "key.blacklist-client.fly": "Toggle Fly",
+  "key.blacklist-client.speed": "Toggle Speed",
+  "key.blacklist-client.esp": "Toggle ESP",
+  "key.blacklist-client.fullbright": "Toggle Fullbright",
+  "key.blacklist-client.nofall": "Toggle NoFall",
+  "key.blacklist-client.freecam": "Toggle Freecam",
+  "key.blacklist-client.xray": "Toggle XRay",
+  "key.blacklist-client.tracers": "Toggle Tracers",
+  "key.blacklist-client.freelook": "Toggle Freelook",
+  "subtitles.blacklist-client.hit.glass": "Glass hit",
+  "subtitles.blacklist-client.hit.round_hit": "Round hit",
+  "subtitles.blacklist-client.hit.crisp_tick": "Crisp tick hit",
+  "subtitles.blacklist-client.hit.impact": "Rust headshot hit"
+}
