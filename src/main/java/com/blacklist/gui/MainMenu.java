@@ -253,6 +253,7 @@ implements DashboardScreen {
                 if (this.client.getSession() != original) throw new IllegalStateException("Launcher session not restored");
                 BlacklistLog.info("Menu", "Smoke: offline session switched and restored");
                 MenuEmotePreview.next();
+                com.blacklist.loader.WorldSmoke.begin(this.client);
             }
         }
     }
