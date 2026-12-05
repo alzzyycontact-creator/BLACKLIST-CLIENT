@@ -51,6 +51,7 @@ public final class SoundDebug extends Module {
         if (!isRuntimeActive() || !isInGame() || world != getMc().world) return;
         long now = System.currentTimeMillis();
         for (var c : clusters.candidates(now)) {
+            if (world.getChunkManager().getWorldChunk((int)Math.floor(c.x()/16), (int)Math.floor(c.z()/16)) == null) continue;
             Vec3d p = new Vec3d(c.x(), c.y(), c.z());
             GizmoDrawing.box(new Box(c.x()-.15, c.y()-.15, c.z()-.15, c.x()+.15, c.y()+.15, c.z()+.15), DrawStyle.filled(0xddbe67ff)).ignoreOcclusion();
             GizmoDrawing.text("Possible farm activity (" + c.count() + " sounds)", p.add(0, .3, 0), TextGizmo.Style.left(0xffe6b4ff).scaled(.35f)).ignoreOcclusion();

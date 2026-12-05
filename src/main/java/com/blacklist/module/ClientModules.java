@@ -303,6 +303,7 @@ public final class ClientModules {
         consumer.accept(new ClickPulse());
         consumer.accept(new Freelook());
         consumer.accept(new HudModule());
+        consumer.accept(new com.blacklist.module.modules.render.HudSceneKeys());
         consumer.accept(new CustomSky());
         consumer.accept(new StretchedRes());
         consumer.accept(new ChinaHat());
