@@ -14,15 +14,15 @@ public final class MenuEmotePreview {
     private MenuEmotePreview() {}
 
     public static String label() {
-        return selected < 0 ? "None" : EmoteCatalog.ENTRIES.get(selected).label();
+        return selected < 0 ? "None" : MenuEmoteCatalog.ENTRIES.get(selected).label();
     }
 
     public static EmoteCatalog.Entry selected() {
-        return selected < 0 ? null : EmoteCatalog.ENTRIES.get(selected);
+        return selected < 0 ? null : MenuEmoteCatalog.ENTRIES.get(selected);
     }
 
     public static void select(EmoteCatalog.Entry entry) {
-        selected = entry == null ? -1 : EmoteCatalog.ENTRIES.indexOf(entry);
+        selected = entry == null ? -1 : MenuEmoteCatalog.ENTRIES.indexOf(entry);
         started = System.nanoTime();
     }
 
@@ -38,13 +38,13 @@ public final class MenuEmotePreview {
 
     public static void next() {
         selected++;
-        if (selected >= EmoteCatalog.ENTRIES.size()) selected = -1;
+        if (selected >= MenuEmoteCatalog.ENTRIES.size()) selected = -1;
         started = System.nanoTime();
     }
 
     public static boolean apply(BipedEntityModel<?> model) {
         if (selected < 0) return false;
-        EmoteAnimation animation = EmoteCatalog.load(EmoteCatalog.ENTRIES.get(selected));
+        EmoteAnimation animation = EmoteCatalog.load(MenuEmoteCatalog.ENTRIES.get(selected));
         if (animation == null) return false;
         double ticks = (System.nanoTime() - started) / 50_000_000.0;
         int tick = animation.loop ? (int)ticks : (int)(ticks % Math.max(1, animation.endTick + 1));

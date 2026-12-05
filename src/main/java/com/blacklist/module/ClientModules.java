@@ -357,6 +357,7 @@ public final class ClientModules {
         consumer.accept(new HomeMacro());
         consumer.accept(new OrderDropper());
         consumer.accept(new LightDebug());
+        consumer.accept(new com.blacklist.module.modules.finding.SoundDebug());
         consumer.accept(new MotionScanner());
         consumer.accept(new HolesESP());
         consumer.accept(new AirPlace());

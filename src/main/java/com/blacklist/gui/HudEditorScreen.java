@@ -242,6 +242,16 @@ extends ComponentScreen {
                     this.h = bl;
                     HudOverlay.clearWorkspacePreview();
                 });
+                for (int scene = 1; scene <= com.blacklist.config.HudScenes.COUNT; scene++) {
+                    final int slot = scene;
+                    this.R("Save layout scene " + slot, () -> this.J.edit(() -> {
+                        com.blacklist.config.HudScenes.capture(slot);
+                        this.J.settingsChanged();
+                    }), false, false);
+                    this.R("Load layout scene " + slot, () -> this.J.edit(() -> {
+                        com.blacklist.config.HudScenes.apply(slot);
+                    }), false, false);
+                }
                 this.R("Reset layout", () -> {
                     this.Q();
                     this.J.resetLayout();

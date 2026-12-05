@@ -91,16 +91,12 @@ implements DashboardScreen {
     private boolean firstFrameLogged;
     private boolean smokeEntrySent;
     private boolean smokeActiveFrameLogged;
-    private int smokeEmoteIndex = -1;
-    private int smokeCarFrames;
     private static String smokeScreenshotPending;
     public static String takeSmokeScreenshotRequest() {
         String pending = smokeScreenshotPending;
         smokeScreenshotPending = null;
         return pending;
     }
-    private static final String[] SMOKE_MENU_EMOTES = {"Maybach Bounce", "Money Spread", "AK Spray", "Crypto Mining", "Vape Hit", "Yart Hit"};
-    private static final String[] SMOKE_MENU_PROPS = {"maybach", "cash_fans", "ak47", "crypto_rock", "vape", "yart"};
     private MenuEntrance.State k;
     private final PlayerAvatar r = new PlayerAvatar();
     private final MenuPlayerPreview b = new MenuPlayerPreview(D.menu());
@@ -271,22 +267,10 @@ implements DashboardScreen {
                     MenuEmotePreview.next();
                     com.blacklist.loader.WorldSmoke.begin(this.client);
                 } else {
-                    smokeEmoteIndex = 0;
-                    MenuEmotePreview.select(com.blacklist.render.emote.EmoteCatalog.find(SMOKE_MENU_EMOTES[0]));
-                }
-            } else if (smokeEmoteIndex >= 0 && smokeEmoteIndex < SMOKE_MENU_PROPS.length &&
-                    com.blacklist.gui.menu.MenuEmoteProps.smokeRendered(SMOKE_MENU_PROPS[smokeEmoteIndex])) {
-                if (++smokeCarFrames <= 75) {
-                    if (smokeCarFrames == 60) smokeScreenshotPending = "menu-" + SMOKE_MENU_PROPS[smokeEmoteIndex] + ".png";
-                    return;
-                }
-                smokeCarFrames = 0;
-                BlacklistLog.info("Menu", "Smoke: preview prop {} submitted", SMOKE_MENU_PROPS[smokeEmoteIndex]);
-                if (++smokeEmoteIndex == SMOKE_MENU_PROPS.length) {
-                    BlacklistLog.info("Menu", "Smoke: all menu emote props submitted");
+                    if (!com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.isEmpty())
+                        throw new IllegalStateException("Menu smoke needs updated menu emote checks");
+                    BlacklistLog.info("Menu", "Smoke: world emotes excluded from menu");
                     this.client.scheduleStop();
-                } else {
-                    MenuEmotePreview.select(com.blacklist.render.emote.EmoteCatalog.find(SMOKE_MENU_EMOTES[smokeEmoteIndex]));
                 }
             }
         }

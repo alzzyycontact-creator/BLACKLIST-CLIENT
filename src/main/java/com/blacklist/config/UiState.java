@@ -67,6 +67,7 @@ public final class UiState {
             jsonObject3.add(string, (JsonElement)jsonObject22d);
         });
         jsonObject.add("hudStyles", (JsonElement)jsonObject3);
+        jsonObject.add("hudScenes", HudScenes.save());
         JsonObject jsonObject4 = new JsonObject();
         jsonObject4.addProperty("x", (Number)hudEditor.panel().x());
         jsonObject4.addProperty("y", (Number)hudEditor.panel().y());
@@ -79,6 +80,7 @@ public final class UiState {
 
     public static void load(JsonObject jsonObject) {
         ++hudRevision;
+        HudScenes.clear();
         hudStyles.clear();
         positions.clear();
         hudEditor = new HudEditorView(new Position(1.0, 0.05), false, true, false);
@@ -113,6 +115,10 @@ public final class UiState {
                     case "hudEditor": {
                         JsonObject jsonObject2 = jsonElement.getAsJsonObject();
                         hudEditor = new HudEditorView(new Position(jsonObject2.has("x") ? jsonObject2.get("x").getAsDouble() : 1.0, jsonObject2.has("y") ? jsonObject2.get("y").getAsDouble() : 0.05), jsonObject2.has("collapsed") && jsonObject2.get("collapsed").getAsBoolean(), !jsonObject2.has("snapping") || jsonObject2.get("snapping").getAsBoolean(), jsonObject2.has("grid") && jsonObject2.get("grid").getAsBoolean());
+                        break;
+                    }
+                    case "hudScenes": {
+                        HudScenes.load(jsonElement.getAsJsonObject());
                         break;
                     }
                     case "hudStyles": {

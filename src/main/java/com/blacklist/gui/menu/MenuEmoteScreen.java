@@ -18,12 +18,12 @@ public final class MenuEmoteScreen extends Screen {
     @Override protected void init() {
         cards.clear();
         int columns = Math.max(2, Math.min(4, (width - 24) / 105));
-        int rows = (EmoteCatalog.ENTRIES.size() + 1 + columns - 1) / columns;
+        int rows = (MenuEmoteCatalog.ENTRIES.size() + 1 + columns - 1) / columns;
         int cellWidth = Math.max(70, Math.min(145, (width - 24) / columns));
         int cellHeight = Math.max(25, Math.min(52, (height - 66) / rows));
         int left = (width - cellWidth * columns) / 2;
-        for (int i = 0; i <= EmoteCatalog.ENTRIES.size(); i++) {
-            EmoteCatalog.Entry entry = i == 0 ? null : EmoteCatalog.ENTRIES.get(i - 1);
+        for (int i = 0; i <= MenuEmoteCatalog.ENTRIES.size(); i++) {
+            EmoteCatalog.Entry entry = i == 0 ? null : MenuEmoteCatalog.ENTRIES.get(i - 1);
             int x = left + i % columns * cellWidth, y = 28 + i / columns * cellHeight;
             ButtonWidget button = addDrawableChild(ButtonWidget.builder(Text.empty(), b -> {
                 MenuEmotePreview.select(entry);
@@ -36,7 +36,7 @@ public final class MenuEmoteScreen extends Screen {
 
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, "Choose a looping menu emote", width / 2, 10, 0xffffffff);
+        context.drawCenteredTextWithShadow(textRenderer, MenuEmoteCatalog.ENTRIES.isEmpty() ? "Menu emotes coming soon" : "Choose a looping menu emote", width / 2, 10, 0xffffffff);
         for (Card card : cards) {
             ButtonWidget b = card.button();
             int icon = Math.max(12, Math.min(36, b.getHeight() - 4));

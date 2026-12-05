@@ -66,8 +66,8 @@ jobs:
             echo "Offline account smoke check failed"
             exit 1
           fi
-          if ! grep -q '\[Blacklist/Menu\] Smoke: all menu emote props submitted' client-smoke.log; then
-            echo "Menu emote prop submission smoke check failed"
+          if ! grep -q '\[Blacklist/Menu\] Smoke: world emotes excluded from menu' client-smoke.log; then
+            echo "Menu and world emote separation smoke check failed"
             exit 1
           fi
           if grep -qE 'Emote prop preview failed|Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Couldn.t compile pipeline minecraft:pipeline/gui_text|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
