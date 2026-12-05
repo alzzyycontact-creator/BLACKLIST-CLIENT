@@ -14,6 +14,8 @@ public final class WorldSmoke {
     private static int stage;
     private static long started;
     private static int travelTicks;
+    private static boolean fogComposed;
+    public static void fogComposed() { fogComposed = true; }
     private static net.minecraft.util.math.Vec3d cameraStart;
     private static net.minecraft.util.math.Vec3d playerStart;
     private static final String[] SMOKE_EMOTES = {"Maybach Bounce", "Money Spread", "Crypto Mining", "AK Spray", "Vape Hit", "Yart Hit", "Ride"};
@@ -69,8 +71,19 @@ public final class WorldSmoke {
             gui.smokeSettingsInteraction();
             BlacklistLog.info("Smoke", "Settings workspace attached, rendered and clickable");
             client.setScreen(null);
-            stage = 3;
-            LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(true);
+            stage = 21;
+            fogComposed = false;
+            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.DistanceFog.class).setEnabled(true);
+        } else if (stage == 21) {
+            if (fogComposed && ++travelTicks >= 10) {
+                LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.DistanceFog.class).setEnabled(false);
+                BlacklistLog.info("Smoke", "Fog composed both passes without crashing");
+                travelTicks = 0;
+                stage = 3;
+                LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(true);
+            } else if (!fogComposed && ++travelTicks > 100) {
+                throw new IllegalStateException("Fog did not compose both passes");
+            }
         } else if (stage == 3 && CustomFOV.fieldOfView(70f) == 110f) {
             stage = 4;
             LoaderWorkspace.get().getModule(Freecam.class).setEnabled(true);

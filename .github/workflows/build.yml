@@ -86,6 +86,11 @@ jobs:
           timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
           cat world-smoke.log
           grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Fog composed both passes without crashing' world-smoke.log
+          if grep -qE '\[Blacklist/Fog\].*(failed|disabled until resource reload)' world-smoke.log; then
+            echo "Fog rendering failed"
+            exit 1
+          fi
           grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] KillFX and HitFX styles passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Fake Player defeat triggered KillFX' world-smoke.log

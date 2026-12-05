@@ -130,16 +130,18 @@ public final class DistanceFogRenderer {
     }
 
     private static void q(WorldRenderContext worldRenderContext) {
-        String string = null;
         Pass pass = s && c != null ? Pass.TRANSLUCENT_SURFACES : Pass.WHOLE_SCENE;
         s = false;
         if (!DistanceFogRenderer.i(worldRenderContext, pass)) {
             return;
         }
-        String string2 = pass == Pass.TRANSLUCENT_SURFACES ? "before translucent terrain, then translucent surfaces by their own depth" : (string = "once from the final depth (" + (StreamProofRuntime.hidingWorldEffects() ? "Stream Proof Hide Everything" : (K ? "opaque depth copy failed" : "no draw before translucent terrain")) + ")");
+        String string = pass == Pass.TRANSLUCENT_SURFACES ? "before translucent terrain, then translucent surfaces by their own depth" : "once from the final depth (" + (StreamProofRuntime.hidingWorldEffects() ? "Stream Proof Hide Everything" : (K ? "opaque depth copy failed" : "no draw before translucent terrain")) + ")";
         if (!string.equals(v)) {
             v = string;
             BlacklistLog.info("Fog", "Composed {}", string);
+        }
+        if (Boolean.getBoolean("blacklist.smoke.world") && pass == Pass.TRANSLUCENT_SURFACES) {
+            com.blacklist.loader.WorldSmoke.fogComposed();
         }
     }
 
