@@ -9,7 +9,7 @@ class RetiredEmoteTest {
     @Test void oldSlotsAndIdleSettingsMigrateWithoutReturningTheRetiredChoice() {
         var slot = new Emotes.SlotSetting("Slot", "", "Sad");
         var idle = new Emotes.SlotSetting("Idle", "", "Sad", new String[]{"Sad", "Floss"});
-        assertEquals("None", SettingValues.decode(slot, new JsonPrimitive("Ride"), true));
+        assertEquals("Empty", SettingValues.decode(slot, new JsonPrimitive("Ride"), true));
         assertEquals("Sad", SettingValues.decode(idle, new JsonPrimitive("Ride"), true));
         assertEquals("Floss", SettingValues.decode(slot, new JsonPrimitive("Floss"), true));
         assertFalse(slot.getModes().contains("Ride"));

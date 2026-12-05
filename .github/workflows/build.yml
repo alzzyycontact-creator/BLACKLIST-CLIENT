@@ -86,6 +86,7 @@ jobs:
           timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
           cat world-smoke.log
           grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Chest container brand submitted' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Fog composed both passes without crashing' world-smoke.log
           if grep -qE '\[Blacklist/Fog\].*(failed|disabled until resource reload)' world-smoke.log; then
             echo "Fog rendering failed"

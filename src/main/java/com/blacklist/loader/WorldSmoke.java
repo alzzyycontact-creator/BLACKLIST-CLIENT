@@ -15,6 +15,10 @@ public final class WorldSmoke {
     private static long started;
     private static int travelTicks;
     private static boolean fogComposed;
+    private static boolean containerBrandRendered;
+    public static void containerBrandRendered() {
+        if (Boolean.getBoolean("blacklist.smoke.world")) containerBrandRendered = true;
+    }
     public static void fogComposed() { fogComposed = true; }
     private static net.minecraft.util.math.Vec3d cameraStart;
     private static net.minecraft.util.math.Vec3d playerStart;
@@ -71,9 +75,19 @@ public final class WorldSmoke {
             gui.smokeSettingsInteraction();
             BlacklistLog.info("Smoke", "Settings workspace attached, rendered and clickable");
             client.setScreen(null);
-            stage = 21;
-            fogComposed = false;
-            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.DistanceFog.class).setEnabled(true);
+            stage = 22;
+            containerBrandRendered = false;
+            var handler = net.minecraft.screen.GenericContainerScreenHandler.createGeneric9x3(1, client.player.getInventory());
+            client.setScreen(new net.minecraft.client.gui.screen.ingame.GenericContainerScreen(handler, client.player.getInventory(), net.minecraft.text.Text.literal("Smoke Chest")));
+        } else if (stage == 22) {
+            if (++travelTicks >= 10 && containerBrandRendered) {
+                BlacklistLog.info("Smoke", "Chest container brand submitted");
+                client.setScreen(null);
+                travelTicks = 0;
+                stage = 21;
+                fogComposed = false;
+                LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.DistanceFog.class).setEnabled(true);
+            } else if (travelTicks > 100) throw new IllegalStateException("Chest container brand did not render");
         } else if (stage == 21) {
             if (fogComposed && ++travelTicks >= 10) {
                 LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.DistanceFog.class).setEnabled(false);

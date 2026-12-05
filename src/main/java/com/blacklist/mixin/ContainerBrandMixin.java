@@ -18,6 +18,7 @@ public abstract class ContainerBrandMixin {
     @Shadow protected int y;
     @Inject(method = "render", at = @At("TAIL"))
     private void blacklist$brand(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        com.blacklist.loader.WorldSmoke.containerBrandRendered();
         // In screen coordinates, above the frame rather than over slots.
         int top = y >= 16 ? y - 15 : 3;
         context.drawTexture(RenderPipelines.GUI_TEXTURED,

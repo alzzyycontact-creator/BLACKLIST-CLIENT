@@ -335,7 +335,7 @@ extends Module {
 
         @Override
         public String normalizeStoredValue(String value) {
-            return "Ride".equals(value) ? (this.r.contains("None") ? "None" : "Sad") : value;
+            return "Ride".equals(value) ? (this.r.contains(EmoteCatalog.EMPTY) ? EmoteCatalog.EMPTY : "Sad") : value;
         }
 
         @Override
