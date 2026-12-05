@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(HandledScreen.class)
 public abstract class ContainerBrandMixin {
     @Shadow protected int backgroundWidth;
+    @Shadow protected int x;
     @Shadow protected int y;
-    @Inject(method = "drawForeground", at = @At("TAIL"))
-    private void blacklist$brand(DrawContext context, int mouseX, int mouseY, CallbackInfo ci) {
-        // drawForeground already uses the container-local transform. The logo is
-        // above the frame, never over slots or the server-provided inventory title.
-        int top = y >= 16 ? -15 : 3;
+    @Inject(method = "render", at = @At("TAIL"))
+    private void blacklist$brand(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        // In screen coordinates, above the frame rather than over slots.
+        int top = y >= 16 ? y - 15 : 3;
         context.drawTexture(RenderPipelines.GUI_TEXTURED,
                 Identifier.of("blacklist-client", "textures/gui/logo-hd.png"),
-                backgroundWidth - 38, top, 0f, 158f, 36, 14, 512, 196, 512, 512, -1);
+                x + backgroundWidth - 38, top, 0f, 158f, 36, 14, 512, 196, 512, 512, -1);
     }
 }
