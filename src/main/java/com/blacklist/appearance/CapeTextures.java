@@ -32,6 +32,10 @@ public final class CapeTextures {
     private static PlayerSkinTextureDownloader v;
 
     public static CompletableFuture<AssetInfo.TextureAsset> request(CapeCatalog.Cape cape) {
+        if (cape.bundled()) {
+            Identifier texture = Identifier.of("blacklist-client", "textures/capes/blacklist.png");
+            return CompletableFuture.completedFuture(new AssetInfo.TextureAssetInfo(texture, texture));
+        }
         CompletableFuture<AssetInfo.TextureAsset> completableFuture = J.get(cape.hash());
         if (!(completableFuture == null || completableFuture.isCompletedExceptionally() && CapeTextures.f(cape))) {
             return completableFuture;

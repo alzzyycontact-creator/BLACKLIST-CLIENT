@@ -26,7 +26,7 @@ import net.minecraft.entity.player.SkinTextures;
 public final class Capes
 extends Module {
     private static Capes Q;
-    private final ModeSetting J = this.addSetting(new ModeSetting(this, "Cape", "Official cape to wear. Only your client shows it", "MineCon 2011", CapeCatalog.names()){
+    private final ModeSetting J = this.addSetting(new ModeSetting(this, "Cape", "Cape to wear, including the bundled Blacklist cape. Only your client shows it", "MineCon 2011", CapeCatalog.names()){
 
         @Override
         public boolean isSearchable() {
@@ -59,7 +59,7 @@ extends Module {
     private volatile String n = "Choose a cape";
 
     public Capes() {
-        super("Capes", "Wear any official cape, like the MineCon ones. Only you can see it", Category.VISUALS, -1);
+        super("Capes", "Wear a Blacklist or official cape. Only you can see it", Category.VISUALS, -1);
         Q = this;
         this.J.onChange(string -> {
             if (this.isRuntimeActive()) {

@@ -99,8 +99,8 @@ implements DashboardScreen {
         smokeScreenshotPending = null;
         return pending;
     }
-    private static final String[] SMOKE_MENU_EMOTES = {"Maybach Bounce", "Money Spread", "AK Spray", "Crypto Mining", "Vape Hit", "Yart Hit", "Ride"};
-    private static final String[] SMOKE_MENU_PROPS = {"maybach", "cash_fans", "ak47", "crypto_rock", "vape", "yart", "motorcycle"};
+    private static final String[] SMOKE_MENU_EMOTES = {"Maybach Bounce", "Money Spread", "AK Spray", "Crypto Mining", "Vape Hit", "Yart Hit"};
+    private static final String[] SMOKE_MENU_PROPS = {"maybach", "cash_fans", "ak47", "crypto_rock", "vape", "yart"};
     private MenuEntrance.State k;
     private final PlayerAvatar r = new PlayerAvatar();
     private final MenuPlayerPreview b = new MenuPlayerPreview(D.menu());

@@ -37,10 +37,12 @@ public final class SettingValues {
         }
         if (setting instanceof ModeSetting) {
             ModeSetting modeSetting = (ModeSetting)setting;
-            if (!jsonPrimitive.isString() || !modeSetting.acceptsValue(jsonPrimitive.getAsString())) {
+            if (!jsonPrimitive.isString()) throw new IllegalArgumentException("Expected mode text");
+            String normalized = modeSetting.normalizeStoredValue(jsonPrimitive.getAsString());
+            if (!modeSetting.acceptsValue(normalized)) {
                 throw new IllegalArgumentException("Unsupported mode");
             }
-            return jsonPrimitive.getAsString();
+            return normalized;
         }
         if (bl && !jsonPrimitive.isNumber()) {
             throw new IllegalArgumentException("Expected number");

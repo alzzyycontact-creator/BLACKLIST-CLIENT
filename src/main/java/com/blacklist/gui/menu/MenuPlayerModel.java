@@ -73,6 +73,7 @@ extends PlayerEntityModel {
         this.O.pitch = (float)Math.toDegrees(pose.headPitch());
         this.O.isInSneakingPose = limbs != null && limbs.crouch();
         MenuCosmetics.capePose(this.O, pose);
+        ((com.blacklist.cosmetic.WalkModelState)this).blacklistRestoreWalkRig();
         this.G.setAngles((BipedEntityRenderState)this.O);
         this.menuEmote = false;
         if (limbs == null || limbs.weight() <= 0.0f) {
@@ -88,6 +89,10 @@ extends PlayerEntityModel {
 
     public void previewEmote() {
         this.menuEmote = MenuEmotePreview.apply(this.G);
+        if (this.menuEmote) {
+            float[] bends = com.blacklist.render.emote.EmotePose.bends(MenuEmotePreview.sample(), 1.0f);
+            if (bends != null) ((com.blacklist.cosmetic.WalkModelState)this).blacklistApplyJoints(bends, this.O);
+        }
     }
 
     private static void J(ModelPart modelPart, float f, float f2, float f3) {

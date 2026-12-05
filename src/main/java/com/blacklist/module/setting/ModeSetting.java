@@ -30,6 +30,9 @@ extends Setting<String> {
         this.r = List.of(stringArray);
     }
 
+    /** Normalize retired choices when loading old profiles and restore journals. */
+    public String normalizeStoredValue(String value) { return value; }
+
     public boolean acceptsValue(String string) {
         return this.r.contains(string);
     }

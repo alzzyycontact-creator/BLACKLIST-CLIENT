@@ -22,7 +22,7 @@ public final class EmoteCatalog {
     public static final int ICON_SIZE = 192;
     public static final String CASH_FANS = "cash_fans";
     public static final String RIFLE = "ak47";
-    public static final List<Entry> ENTRIES = List.of(new Entry("Take the L", "take_the_l.json", null), new Entry("Floss", "floss.json", null), new Entry("Maybach Bounce", "maybach_bounce.json", null, "maybach"), new Entry("Money Spread", "money_spread.json", null, "cash_fans"), new Entry("AK Spray", "ak_spray.json", null, "ak47"), new Entry("Crypto Mining", "crypto_mining.json", null, "crypto_rock"), new Entry("Vape Hit", "vape_hit.json", null, "vape"), new Entry("Yart Hit", "yart_hit.json", null, "yart"), new Entry("Ride", "ride.json", null, "motorcycle"), new Entry("Sad", "sad.json", null));
+    public static final List<Entry> ENTRIES = List.of(new Entry("Take the L", "take_the_l.json", null), new Entry("Floss", "floss.json", null), new Entry("Maybach Bounce", "maybach_bounce.json", null, "maybach"), new Entry("Money Spread", "money_spread.json", null, "cash_fans"), new Entry("AK Spray", "ak_spray.json", null, "ak47"), new Entry("Crypto Mining", "crypto_mining.json", null, "crypto_rock"), new Entry("Vape Hit", "vape_hit.json", null, "vape"), new Entry("Yart Hit", "yart_hit.json", null, "yart"), new Entry("Sad", "sad.json", null));
     private static final Map<String, EmoteAnimation> m = new ConcurrentHashMap<String, EmoteAnimation>();
 
     private EmoteCatalog() {

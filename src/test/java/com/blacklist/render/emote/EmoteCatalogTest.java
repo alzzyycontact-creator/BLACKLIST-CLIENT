@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class EmoteCatalogTest {
     @Test void newEmotesHaveReadableAnimationsAndRealIcons() throws Exception {
-        for (String name : new String[]{"Vape Hit", "Yart Hit", "Ride"}) {
+        for (String name : new String[]{"Vape Hit", "Yart Hit"}) {
             EmoteCatalog.Entry entry = EmoteCatalog.find(name);
             assertNotNull(entry, name);
             try (InputStream animation = getClass().getResourceAsStream("/assets/blacklist-client/emotes/" + entry.file());
@@ -19,7 +19,6 @@ class EmoteCatalogTest {
                 assertNotNull(icon, name);
                 EmoteAnimation parsed = EmoteAnimation.parse(new InputStreamReader(animation, StandardCharsets.UTF_8), entry.loop());
                 assertTrue(parsed.endTick > 0, name);
-                if (name.equals("Ride")) assertTrue(parsed.loop, "Ride should loop");
                 BufferedImage image = ImageIO.read(icon);
                 assertNotNull(image, name);
                 assertEquals(192, image.getWidth());
@@ -29,13 +28,6 @@ class EmoteCatalogTest {
         }
         assertTrue(EmoteCatalog.find("Vape Hit").handProp());
         assertTrue(EmoteCatalog.find("Yart Hit").handProp());
-        assertEquals("motorcycle", EmoteCatalog.find("Ride").prop());
-        try (InputStream mesh = getClass().getResourceAsStream("/assets/blacklist-client/models/emotes/motorcycle/mesh.bin");
-             InputStream texture = getClass().getResourceAsStream("/assets/blacklist-client/models/emotes/motorcycle/albedo.png")) {
-            PropMesh.Data data = PropMesh.load(mesh);
-            assertEquals(2, data.parts().size());
-            assertTrue(data.triangles() > 100);
-            assertNotNull(ImageIO.read(texture));
-        }
+        assertNull(EmoteCatalog.find("Ride"));
     }
 }

@@ -58,7 +58,7 @@ extends Module {
     private static Emotes o;
     private static Predicate<Object> n;
     public final KeybindSetting wheelKey = this.addSetting(new KeybindSetting("Wheel Key", "Hold to open the emote wheel, release over an emote to play it", 66));
-    private final ModeSetting[] J = new ModeSetting[]{this.addSetting(new SlotSetting("Slot 1", "Top emote on the wheel", "Maybach Bounce")), this.addSetting(new SlotSetting("Slot 2", "Right emote on the wheel", "Money Spread")), this.addSetting(new SlotSetting("Slot 3", "Bottom emote on the wheel", "Crypto Mining")), this.addSetting(new SlotSetting("Slot 4", "Left emote on the wheel", "Floss")), this.addSetting(new SlotSetting("Slot 5", "Top right emote on the wheel", "Take the L")), this.addSetting(new SlotSetting("Slot 6", "Bottom right emote on the wheel", "AK Spray")), this.addSetting(new SlotSetting("Slot 7", "Bottom left emote on the wheel", "Vape Hit")), this.addSetting(new SlotSetting("Slot 8", "Top left emote on the wheel", "Ride"))};
+    private final ModeSetting[] J = new ModeSetting[]{this.addSetting(new SlotSetting("Slot 1", "Top emote on the wheel", "Maybach Bounce")), this.addSetting(new SlotSetting("Slot 2", "Right emote on the wheel", "Money Spread")), this.addSetting(new SlotSetting("Slot 3", "Bottom emote on the wheel", "Crypto Mining")), this.addSetting(new SlotSetting("Slot 4", "Left emote on the wheel", "Floss")), this.addSetting(new SlotSetting("Slot 5", "Top right emote on the wheel", "Take the L")), this.addSetting(new SlotSetting("Slot 6", "Bottom right emote on the wheel", "AK Spray")), this.addSetting(new SlotSetting("Slot 7", "Bottom left emote on the wheel", "Vape Hit")), this.addSetting(new SlotSetting("Slot 8", "Top left emote on the wheel", "Sad"))};
     public final BooleanSetting thirdPerson = this.addSetting(new BooleanSetting("Third Person", "Switch to third person while an emote plays, then switch back", true));
     public final NumberSetting musicVolume = this.addSetting(new NumberSetting(this, "Music Volume", "Loudness of your emote songs from the emote music resource pack; 0% is silent. Players and Master sliders also apply", 0.3, 0.0, 1.0, 0.05){
 
@@ -331,6 +331,11 @@ extends Module {
 
         SlotSetting(String string, String string2, String string3, String[] stringArray) {
             super(string, string2, string3, stringArray);
+        }
+
+        @Override
+        public String normalizeStoredValue(String value) {
+            return "Ride".equals(value) ? (this.r.contains("None") ? "None" : "Sad") : value;
         }
 
         @Override

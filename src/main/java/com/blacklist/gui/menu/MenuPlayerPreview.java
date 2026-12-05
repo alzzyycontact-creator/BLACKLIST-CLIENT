@@ -110,7 +110,7 @@ public final class MenuPlayerPreview {
         int naturalCenter = Math.round(layout.centerX() + (float)frame.xOffset());
         double d = MenuCosmetics.halfSpan(list, preview);
         String prop = MenuEmotePreview.selected() == null ? null : MenuEmotePreview.selected().prop();
-        double emoteSpan = "maybach".equals(prop) ? 1.75 : ("motorcycle".equals(prop) ? 1.4 : ("crypto_rock".equals(prop) ? 1.2 : .85));
+        double emoteSpan = "maybach".equals(prop) ? 1.75 : ("crypto_rock".equals(prop) ? 1.2 : .85);
         double rise = MenuCosmetics.rise(list, preview);
         var fit = MenuEmoteLayout.fit(cinematicLayout.width(), cinematicLayout.height(),
                 cinematicLayout.navigation(0).x() + cinematicLayout.menuWidth(), naturalCenter,
@@ -145,7 +145,7 @@ public final class MenuPlayerPreview {
                     return;
                 }
                 menuPlayerModel.carry(0.0f, 0.0f, 0.0f);
-                float previewYaw = "motorcycle".equals(prop) ? -58f : frame.pose().bodyYaw();
+                float previewYaw = frame.pose().bodyYaw();
                 drawContext.addPlayerSkin((PlayerEntityModel)menuPlayerModel, skinTextures.body().texturePath(), fit.scale(), 0.0f, previewYaw, -1.0625f, n5, n6, fit.right(), fit.bottom());
             } else if (toy == null) {
                 int n7 = Math.min(48, box.width() / 2);

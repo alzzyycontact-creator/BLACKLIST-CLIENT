@@ -66,7 +66,7 @@ public final class MenuEmoteProps {
         double pitch = value(sample[index + 3], 0), yaw = value(sample[index + 4], 0), roll = value(sample[index + 5], 0);
         double size = value(sample[index + 7], 1);
         try {
-            if (prop.equals("maybach") || prop.equals("motorcycle") || prop.equals("crypto_rock")) {
+            if (prop.equals("maybach") || prop.equals("crypto_rock")) {
                 g9.renderMenu(prop, worldPropStack, immediate, sample);
                 if (prop.equals("crypto_rock")) {
                     float[] tool = com.blacklist.loader.features.render.wg.menuMesh();
