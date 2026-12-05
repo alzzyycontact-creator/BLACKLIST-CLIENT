@@ -48,31 +48,45 @@ implements DesktopSpotify {
         this.J = mediaPlayers;
     }
 
-    /*
-     * Exception decompiling
-     */
+    /** Read Windows' own media sessions on the worker thread; no credentials are needed. */
     @Override
     public synchronized SpotifyPlayback read() throws IOException, InterruptedException {
-        /*
-         * This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
-         * 
-         * org.benf.cfr.reader.util.ConfusedCFRException: Tried to end blocks [3[TRYBLOCK], 4[TRYBLOCK], 1[TRYBLOCK], 2[TRYBLOCK]], but top level block is 12[TRYBLOCK]
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op04StructuredStatement.processEndingBlocks(Op04StructuredStatement.java:435)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op04StructuredStatement.buildNestedBlocks(Op04StructuredStatement.java:484)
-         *     at org.benf.cfr.reader.bytecode.analysis.opgraph.Op03SimpleStatement.createInitialStructuredBlock(Op03SimpleStatement.java:736)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisInner(CodeAnalyser.java:850)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysisOrWrapFail(CodeAnalyser.java:278)
-         *     at org.benf.cfr.reader.bytecode.CodeAnalyser.getAnalysis(CodeAnalyser.java:201)
-         *     at org.benf.cfr.reader.entities.attributes.AttributeCode.analyse(AttributeCode.java:94)
-         *     at org.benf.cfr.reader.entities.Method.analyse(Method.java:531)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseMid(ClassFile.java:1055)
-         *     at org.benf.cfr.reader.entities.ClassFile.analyseTop(ClassFile.java:942)
-         *     at org.benf.cfr.reader.Driver.doJarVersionTypes(Driver.java:257)
-         *     at org.benf.cfr.reader.Driver.doJar(Driver.java:139)
-         *     at org.benf.cfr.reader.CfrDriverImpl.analyse(CfrDriverImpl.java:76)
-         *     at org.benf.cfr.reader.Main.main(Main.java:54)
-         */
-        throw new IllegalStateException("Decompilation failed");
+        G();
+        // Every successful RoInitialize, including S_FALSE, must be balanced on this thread.
+        int result = Api.function("RoInitialize").invokeInt(new Object[]{1});
+        check(result, "initialize Windows media");
+        try {
+            long deadline = System.nanoTime() + C;
+            try (Com factory = F();
+                 Com manager = await(factory.object(6, "request media session manager"), deadline);
+                 Com sessions = manager.object(7, "list media sessions")) {
+                G();
+                try (Com session = U(sessions)) {
+                    if (session == null) return null;
+                    String id = session.string(6, 1024).strip();
+                    try (Com media = await(session.object(7, "request media properties"), deadline);
+                         Com timeline = session.object(8, "read timeline");
+                         Com playback = session.object(9, "read playback status")) {
+                        String title = media.string(6, 512).strip();
+                        String artist = media.string(9, 512).strip();
+                        String album = media.string(10, 512).strip();
+                        long start = timeline.longValue(6);
+                        long end = timeline.longValue(7);
+                        long position = timeline.longValue(10);
+                        long updated = timeline.longValue(11);
+                        boolean playing = playback.intValue(7) == 4;
+                        G();
+                        return project(id, title, artist, album,
+                                Math.max(0L, end - start), Math.max(0L, position - start),
+                                updated, playing, Instant.now(), System.nanoTime());
+                    }
+                }
+            }
+        } catch (IllegalArgumentException e) {
+            throw new IOException("Windows media returned invalid metadata", e);
+        } finally {
+            Api.function("RoUninitialize").invokeVoid(new Object[0]);
+        }
     }
 
     private void G() throws IOException, InterruptedException {
@@ -199,7 +213,7 @@ implements DesktopSpotify {
         }
         double d = Math.max(0.0, (double)l / 1.0E7);
         double d2 = (double)l2 / 1.0E7;
-        if (bl) {
+        if (bl && l3 > 0L) {
             double d3 = (double)instant.getEpochSecond() + (double)instant.getNano() / 1.0E9;
             d2 += Math.max(0.0, d3 - ((double)l3 / 1.0E7 - 1.16444736E10));
         }
@@ -285,38 +299,22 @@ implements DesktopSpotify {
         /*
          * WARNING - Removed try catching itself - possible behaviour change.
          */
-        String string(int n, int n2) throws IOException {
-            int n3;
-            Pointer pointer;
-            Pointer pointer2;
-            block5: {
-                String string;
-                PointerByReference pointerByReference = new PointerByReference();
-                WindowsSpotify.check(this.call(n, pointerByReference), "read media text");
-                pointer2 = pointerByReference.getValue();
-                try {
-                    IntByReference intByReference = new IntByReference();
-                    pointer = Api.function("WindowsGetStringRawBuffer").invokePointer(new Object[]{pointer2, intByReference});
-                    n3 = intByReference.getValue();
-                    if (n3 < 0 || n3 > n2) {
-                        throw new IOException("Oversized Windows media metadata");
-                    }
-                    if (n3 != 0) break block5;
-                    string = "";
-                }
-                catch (Throwable throwable) {
-                    Api.function("WindowsDeleteString").invokeInt(new Object[]{pointer2});
-                    throw throwable;
-                }
-                Api.function("WindowsDeleteString").invokeInt(new Object[]{pointer2});
-                return string;
+        String string(int n, int limit) throws IOException {
+            PointerByReference ref = new PointerByReference();
+            WindowsSpotify.check(this.call(n, ref), "read media text");
+            Pointer handle = ref.getValue();
+            if (handle == null) return ""; // Windows represents an empty HSTRING as null.
+            try {
+                IntByReference length = new IntByReference();
+                Pointer data = Api.function("WindowsGetStringRawBuffer").invokePointer(new Object[]{handle, length});
+                int size = length.getValue();
+                if (size < 0 || size > limit) throw new IOException("Oversized Windows media metadata");
+                if (size == 0) return "";
+                if (data == null) throw new IOException("Missing Windows media text buffer");
+                return new String(data.getCharArray(0L, size));
+            } finally {
+                Api.function("WindowsDeleteString").invokeInt(new Object[]{handle});
             }
-            if (pointer == null) {
-                throw new IOException("Missing Windows media text buffer");
-            }
-            String string = new String(pointer.getCharArray(0L, n3));
-            Api.function("WindowsDeleteString").invokeInt(new Object[]{pointer2});
-            return string;
         }
 
         @Override
