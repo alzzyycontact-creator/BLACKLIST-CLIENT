@@ -18,7 +18,7 @@ final class KnifePreview extends Component {
     private double lastX;
     private boolean dragging;
 
-    KnifePreview(SwordModels module) { this.module = module; this.height = 130; }
+    KnifePreview(SwordModels module) { this.module = module; this.height = 115; }
 
     @Override public void render(DrawContext context, int mouseX, int mouseY) {
         if (!visible) return;

@@ -31,7 +31,7 @@ public final class KnifePreviewPicture {
         Matrix3x2fStack pose = context.getMatrices();
         ScreenRect rect = new ScreenRect(x, y, width, height).transform((Matrix3x2fc)pose);
         if (rect.width() <= 0 || rect.height() <= 0) return false;
-        float scale = Math.min(rect.width(), rect.height()) * .8f;
+        float scale = Math.min(rect.width(), rect.height()) * .95f;
         float centerY = -(float)rect.height() / (2 * scale);
         model.extra((matrix, buffers) -> {
             MatrixStack stack = new MatrixStack();
