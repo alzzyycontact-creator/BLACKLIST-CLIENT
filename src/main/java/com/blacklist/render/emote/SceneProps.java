@@ -17,11 +17,11 @@ public final class SceneProps {
         switch (name) {
             case "bl_throne" -> {
                 chair(m, BLACK, PURPLE);
-                m.box(-.55,.70,.20,.55,1.75,.32, BLACK); // high back
-                m.box(-.59,1.60,.18,.59,1.74,.35, PURPLE);
+                m.box(-.55,.70,.20,.55,2.15,.32, BLACK); // high back
+                m.box(-.59,2.06,.18,.59,2.18,.35, PURPLE);
                 m.box(-.58,.65,-.37,-.47,1.02,.25, EDGE); m.box(.47,.65,-.37,.58,1.02,.25, EDGE);
                 // Pixel relief sampled from the bundled authentic BL logo alpha mask.
-                logo(m, -.31, 1.05, .174, .62, .26);
+                logo(m, -.31, 1.79, .174, .62, .23);
 
             }
             case "cloud_sleep" -> {

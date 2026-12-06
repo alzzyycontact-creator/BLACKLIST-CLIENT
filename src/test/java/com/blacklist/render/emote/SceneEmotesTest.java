@@ -19,7 +19,7 @@ class SceneEmotesTest {
             for (int i = 0; i < start.length; i++) if (!Float.isNaN(start[i])) assertEquals(start[i], end[i], 0.0001, entry.label() + " track " + i);
             int prop = EmoteAnimation.Part.PROP.ordinal() * 10 + 7;
             assertEquals(0, start[prop], .001, entry.label());
-            assertEquals(1, middle[prop], .001, entry.label());
+            assertTrue(middle[prop] >= .8 && middle[prop] <= 1.01, entry.label());
             var data = SceneProps.build(entry.prop());
             assertTrue(data.triangles() > 0 && data.triangles() < 16384, entry.label());
             assertEquals(2, data.parts().size());

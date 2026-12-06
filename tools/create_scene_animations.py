@@ -11,10 +11,10 @@ ROOT = Path('src/main/resources/assets/blacklist/emotes')
 # BODY y is in blocks; limb origins remain the model's own defaults.
 SCENES = {
  'bl_throne': ('BL Throne', {'y':.16}, {'pitch':-.22,'roll':-.14}, {'pitch':-.22,'roll':.14}, {'pitch':-1.32,'bend':.9}, {'pitch':-1.32,'bend':.9}, {'pitch':.06}, ('head','yaw',.15)),
- 'cloud_sleep': ('Cloud Sleep', {'y':-.22,'pitch':1.52,'z':.15}, {'pitch':-1.15,'roll':-.35}, {'pitch':-.9,'roll':.35}, {'pitch':.04}, {'pitch':-.05}, {'roll':.16}, ('body','y',.04)),
+ 'cloud_sleep': ('Cloud Sleep', {'y':.05,'roll':1.52,'z':.0}, {'pitch':-1.15,'roll':-.35}, {'pitch':-.9,'roll':.35}, {'pitch':.04}, {'pitch':-.05}, {'roll':.16}, ('body','y',.04)),
  'hover': ('Hover', {'y':-.48}, {'pitch':-.25,'roll':-.6}, {'pitch':-.25,'roll':.6}, {'pitch':-1.0,'roll':.42,'bend':1.15}, {'pitch':-1.0,'roll':-.42,'bend':1.15}, {'pitch':.04}, ('body','y',.08)),
  'chill_bench': ('Chill Bench', {'y':.13}, {'pitch':-.24,'roll':-.2}, {'pitch':-.24,'roll':.2}, {'pitch':-1.25,'bend':.45}, {'pitch':-1.25,'bend':.45}, {'pitch':-.04}, ('rightLeg','pitch',.25)),
- 'bl_wings': ('BL Wings', {'y':-.22,'pitch':-.08}, {'pitch':-.4,'roll':-1.0}, {'pitch':-.4,'roll':1.0}, {'pitch':.2}, {'pitch':-.2}, {'pitch':-.1}, ('body','y',.08)),
+ 'bl_wings': ('BL Wings', {'y':-.22,'pitch':-.35}, {'pitch':-.4,'roll':-1.0}, {'pitch':-.4,'roll':1.0}, {'pitch':.2}, {'pitch':-.2}, {'pitch':-.1}, ('body','y',.08)),
  'moon_seat': ('Moon Seat', {'y':.06}, {'pitch':-.3,'roll':-.18}, {'pitch':-.3,'roll':.18}, {'pitch':-1.3,'bend':.8}, {'pitch':-1.3,'bend':.8}, {'yaw':.12}, ('head','roll',.1)),
  'desk_vibe': ('Desk Vibe', {'y':.15,'pitch':.1}, {'pitch':-1.05,'roll':-.12}, {'pitch':-1.05,'roll':.12}, {'pitch':-1.28,'bend':.8}, {'pitch':-1.28,'bend':.8}, {'pitch':.08}, ('head','pitch',.18)),
  'portal_lean': ('Portal Lean', {'roll':-.16,'z':.05}, {'pitch':-.15,'roll':-.55}, {'pitch':-.6,'roll':.35}, {'pitch':.06}, {'pitch':-.16,'roll':.12}, {'roll':.12}, ('head','yaw',.16)),
@@ -38,7 +38,7 @@ for key,(label,body,ra,la,rl,ll,head,variation) in SCENES.items():
         add(86,part,mid)
         add(99,part,values)
         add(119,part,{k:0 for k in values})
-    for tick,size in [(0,0),(8,0),(20,1),(99,1),(111,0),(119,0)]: add(tick,'prop',{'scale':size})
+    for tick,size in ([(0,0),(8,0),(20,1),(42,.85),(64,1),(86,.85),(99,1),(111,0),(119,0)] if key == 'bl_wings' else [(0,0),(8,0),(20,1),(99,1),(111,0),(119,0)]): add(tick,'prop',{'scale':size})
     data={'version':3,'name':label,'author':'Blacklist','description':'Distinct scene animation with smooth entrance, idle and exit',
           'emote':{'isLoop':True,'returnTick':0,'beginTick':0,'endTick':119,'stopTick':120,'degrees':False,'moves':moves}}
     (ROOT/(key+'.json')).write_text(json.dumps(data,separators=(',',':'))+'\n')
