@@ -2,6 +2,7 @@ package com.blacklist.loader.features.render;
 
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.Render3D;
+import com.blacklist.render.ParticleEmitter;
 import net.minecraft.util.math.Vec3d;
 
 /** Bounded procedural finishers: all coordinates are relative to the observed death. */
@@ -39,7 +40,7 @@ final class NewFinishers {
         wj.D(r, state.P.add(0, .04, 0), .55, .025, primary, visible * (1 - rise * .5));
     }
 
-    static void portal(Render3D r, w3 state, double time, int primary, int secondary, double alpha) {
+    static void portal(Render3D r, w3 state, double time, int primary, int secondary, double alpha, boolean bloomPass) {
         double visible = w3.c(time, 0, 4.1) * alpha;
         double opening = w3.N(time / .55);
         double grab = w3.N((time - .25) / .75);
@@ -53,17 +54,27 @@ final class NewFinishers {
             Vec3d p = center.add(Math.cos(angle) * radius, .02 + state.o(i + 550) * .12, Math.sin(angle) * radius);
             r.sprite(p.x, p.y, p.z, .035, angle, ColorUtil.fade(secondary, visible * .7));
         }
-        // Palm and four jointed fingers, rendered as actual 3-D rectangular prisms.
+        // Draw opaque-looking flesh only in the normal pass, not the bloom pass.
+        // The rim and motes still glow; this prevents the hand becoming a white blob.
+        if (bloomPass) return;
+        r.blend(ParticleEmitter.Blend.ALPHA);
+        int flesh = ColorUtil.fade(ColorUtil.mix(primary, 0xff160c28, .52), visible * .95);
+        int knuckle = ColorUtil.fade(ColorUtil.mix(primary, secondary, .20), visible * .9);
+        int claw = ColorUtil.fade(ColorUtil.mix(secondary, 0xff171223, .5), visible * .9);
         double y = state.P.y + .05 + .52 * grab - .48 * sink;
         Vec3d palm = state.P.add(0, y - state.P.y, -.36);
-        box(r, palm.add(-.43, -.11, -.12), palm.add(.43, .11, .12), ColorUtil.fade(primary, visible * .8));
+        box(r, palm.add(-.28, -.42, -.10), palm.add(.28, -.08, .10), flesh);
+        box(r, palm.add(-.43, -.11, -.12), palm.add(.43, .11, .12), flesh);
         for (int i = 0; i < 4; i++) {
             double x = (i - 1.5) * .22;
             double tipY = y + .28 * grab - .14 * sink;
             box(r, new Vec3d(palm.x + x - .075, y - .02, palm.z + .08),
-                    new Vec3d(palm.x + x + .075, tipY + .11, palm.z + .48), ColorUtil.fade(secondary, visible * .68));
+                    new Vec3d(palm.x + x + .075, tipY + .11, palm.z + .36), knuckle);
+            box(r, new Vec3d(palm.x + x - .05, tipY + .02, palm.z + .34),
+                    new Vec3d(palm.x + x + .05, tipY + .13, palm.z + .55), claw);
         }
-        box(r, palm.add(-.58, -.04, -.03), palm.add(-.40, .16, .36), ColorUtil.fade(primary, visible * .8));
+        box(r, palm.add(-.58, -.04, -.03), palm.add(-.40, .16, .36), flesh);
+        r.blend(ParticleEmitter.Blend.ADDITIVE);
     }
 
     private static void box(Render3D r, Vec3d a, Vec3d b, int color) {

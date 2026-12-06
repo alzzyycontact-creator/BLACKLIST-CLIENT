@@ -34,7 +34,7 @@ public final class wj {
                 break;
             }
             case PORTAL_HAND: {
-                NewFinishers.portal(render3D, w32, d2, n2, n3, d4);
+                NewFinishers.portal(render3D, w32, d2, n2, n3, d4, bl);
                 break;
             }
             case b: {
