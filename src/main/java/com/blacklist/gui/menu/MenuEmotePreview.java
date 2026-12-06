@@ -11,7 +11,6 @@ public final class MenuEmotePreview {
     private static int selected = -1;
     private static long started;
     private static int smokeTick = -1;
-    private static int cloudVariant = -1;
     private static final float[] sample = new float[EmoteAnimation.VALUES];
     private MenuEmotePreview() {}
 
@@ -36,7 +35,6 @@ public final class MenuEmotePreview {
         smokeTick = tick;
     }
 
-    public static void setCloudVariant(int variant) { cloudVariant = variant; }
     public static float[] sample() { return sample; }
     public static float cycle() {
         EmoteCatalog.Entry entry = selected();
@@ -61,11 +59,6 @@ public final class MenuEmotePreview {
         double ticks = smokeTick >= 0 ? smokeTick : (System.nanoTime() - started) / 50_000_000.0;
         int tick = animation.loop ? (int)ticks : (int)(ticks % Math.max(1, animation.endTick + 1));
         animation.sample(tick, (float)(ticks - Math.floor(ticks)), sample);
-        if (Boolean.getBoolean("blacklist.smoke.mainMenu") && cloudVariant >= 0 && "cloud_sleep".equals(selected().prop())) {
-            int b = EmoteAnimation.Part.BODY.ordinal() * 10;
-            sample[b] = (cloudVariant % 3 - 1) * 1.0f;
-            sample[b + 1] = (cloudVariant / 3 - 1) * .7f;
-        }
         EmotePose.apply(model, sample, 1.0f);
         return true;
     }

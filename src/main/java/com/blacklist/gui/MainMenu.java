@@ -222,7 +222,10 @@ implements DashboardScreen {
         }
         boolean bl = !this.b.held() && (this.C.active() || this.C.waiting());
         this.d(bl ? n : -1, bl ? n2 : -1);
-        if (this.menuEmote != null) this.menuEmote.visible = this.menuEmote.active = this.C.active();
+        if (this.menuEmote != null) {
+            this.menuEmote.visible = this.menuEmote.active = this.C.active();
+            this.menuEmote.setMessage(Text.literal("Emote: " + MenuEmotePreview.label()));
+        }
         super.render(drawContext, bl ? n : -1, bl ? n2 : -1, f);
         this.b.drawCarried(drawContext);
         if (this.b.held()) {
@@ -278,24 +281,19 @@ implements DashboardScreen {
                 }
             }
             if (smokeSceneIndex >= 0 && !Boolean.getBoolean("blacklist.smoke.world")) {
-                boolean cloudTest = smokeSceneIndex >= 10;
-                var scene = com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(cloudTest ? 1 : smokeSceneIndex);
+                var scene = com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(smokeSceneIndex);
                 ++smokeSceneFrame;
                 if (smokeSceneFrame == 8) {
                     if (!com.blacklist.gui.menu.MenuEmoteProps.smokeRendered(scene.prop()))
                         throw new IllegalStateException("Menu scene prop was not rendered: " + scene.label());
-                    smokeScreenshotPending = cloudTest ? "cloud-test-" + (smokeSceneIndex - 10) + ".png" : "menu-scene-" + scene.prop() + ".png";
+                    smokeScreenshotPending = "menu-scene-" + scene.prop() + ".png";
                     BlacklistLog.info("Menu", "Smoke: scene {} rendered", scene.label());
                 } else if (smokeSceneFrame >= 10) {
                     smokeSceneFrame = 0;
-                    if (++smokeSceneIndex == 19) {
+                    if (++smokeSceneIndex == com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.size()) {
                         smokeSceneIndex = -1;
-                        MenuEmotePreview.setCloudVariant(-1);
                         MenuEmotePreview.select(null);
                         this.client.scheduleStop();
-                    } else if (smokeSceneIndex >= 10) {
-                        MenuEmotePreview.selectForSmoke(com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(1), 42);
-                        MenuEmotePreview.setCloudVariant(smokeSceneIndex - 10);
                     } else MenuEmotePreview.selectForSmoke(com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(smokeSceneIndex), 42);
                 }
             }
