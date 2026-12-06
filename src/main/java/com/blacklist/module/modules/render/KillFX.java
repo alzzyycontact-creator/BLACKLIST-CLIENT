@@ -46,7 +46,7 @@ extends Module {
     private static Supplier<KillFinishers> t;
     private static Supplier<KillFinishers> f;
     private static KillFX x;
-    private final ModeSetting d = this.addSetting(new ModeSetting("Style", "Choose a finisher or vary each kill", "Random", "Random", "Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand"));
+    private final ModeSetting d = this.addSetting(new ModeSetting("Style", "Choose a finisher or vary each kill", "Random", "Random", "Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand", "Soul Burst"));
     private final ModeSetting H = this.addSetting(new ModeSetting("Colors", "Authored palettes, your theme or custom colors", "Style", "Style", "Theme", "Custom"));
     private final ColorSetting c = this.addSetting(new ColorSetting("Primary Color", "Main energy color", -10101505));
     private final ColorSetting Q = this.addSetting(new ColorSetting("Secondary Color", "Trail and impact color", -32547));
@@ -90,6 +90,7 @@ extends Module {
 
     public String styleDescription() {
         return switch ((String)this.d.getValue()) {
+            case "Soul Burst" -> "A pillar of light rises as small souls spiral upward from the victim.";
             case "Soul Extraction" -> "A soul rises from the victim and travels along a luminous arc to your position at the kill.";
             case "Portal Hand" -> "A violet portal opens under the victim; a spectral hand reaches up and pulls them down.";
             case "Execution" -> "Lifts the victim into a double helix, slices the body and drops the skinned pieces onto terrain.";

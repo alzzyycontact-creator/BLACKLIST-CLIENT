@@ -26,11 +26,15 @@ public final class WorldSmoke {
     private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "hover", "bl_wings", "floating_crown"};
     private static final java.util.Set<String> renderedProps = new java.util.HashSet<>();
     private static int emoteIndex;
-    private static final String[] FINISHERS = {"Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand", "Random"};
+    private static final String[] FINISHERS = {"Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand", "Soul Burst", "Random"};
     private static final String[] HIT_PRESETS = {"Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"};
     private static int effectIndex;
     private static boolean finisherDrawn;
     private static boolean paperDrawn;
+    private static boolean emeraldDrawn;
+    public static void emeraldRendered() {
+        if (Boolean.getBoolean("blacklist.smoke.world") && stage == 50) emeraldDrawn = true;
+    }
     private static String screenshotPending;
     private static final java.util.Set<String> smokeEmitted = new java.util.HashSet<>();
     public static void emoteSmoke(String prop) { if (Boolean.getBoolean("blacklist.smoke.world")) smokeEmitted.add(prop); }
@@ -218,8 +222,21 @@ public final class WorldSmoke {
                 for (int i = 0; i < 100 && !kill.hasFinishers(); i++) fake.onAttack(living);
                 if (!kill.hasFinishers()) throw new IllegalStateException("Fake Player defeat did not create KillFX");
                 BlacklistLog.info("Smoke", "Fake Player defeat triggered KillFX");
-                fake.setEnabled(false); kill.setEnabled(false); stage = 99; client.scheduleStop();
+                fake.setEnabled(false); kill.setEnabled(false);
+                var knives = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.SwordModels.class);
+                knives.model.setValue("Butterfly");
+                knives.finish.setValue("Emerald");
+                knives.setEnabled(true);
+                client.options.setPerspective(net.minecraft.client.option.Perspective.FIRST_PERSON);
+                client.player.getInventory().setSelectedStack(new net.minecraft.item.ItemStack(net.minecraft.item.Items.DIAMOND_SWORD));
+                stage = 50; travelTicks = 0; emeraldDrawn = false;
             } else if (++travelTicks > 100) throw new IllegalStateException("Fake Player failed to spawn");
+        } else if (stage == 50) {
+            if (++travelTicks == 35 && emeraldDrawn) screenshotPending = "world-knife-emerald.png";
+            if (travelTicks >= 45 && emeraldDrawn) {
+                BlacklistLog.info("Smoke", "Textured emerald knife geometry submitted");
+                stage = 99; client.scheduleStop();
+            } else if (travelTicks > 120) throw new IllegalStateException("Emerald knife not rendered");
         }
     }
 }

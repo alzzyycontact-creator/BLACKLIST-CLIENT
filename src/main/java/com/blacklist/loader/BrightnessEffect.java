@@ -13,9 +13,10 @@ extends AutoCloseable {
     public static interface Host {
         public boolean inWorld();
 
-        public double gamma();
-
-        public void gamma(double var1);
+        // Legacy streamed effect implementations still invoke these methods.
+        // Gamma is now applied in the lightmap only, never the saved option.
+        default double gamma() { return 1.0; }
+        default void gamma(double value) { }
 
         public void nightVision(boolean var1);
     }

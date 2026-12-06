@@ -67,6 +67,9 @@ extends Module {
         });
     }
 
+    @Override
+    public List<String> getSearchAliases() { return List.of("3D Character"); }
+
     public static PlayerModel getInstance() {
         return S;
     }

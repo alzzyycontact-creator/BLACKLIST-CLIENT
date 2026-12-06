@@ -39,6 +39,8 @@ import com.blacklist.module.modules.render.EchoHand;
 import com.blacklist.module.modules.render.Emotes;
 import com.blacklist.module.modules.render.FlameHands;
 import com.blacklist.module.modules.render.Fullbright;
+import com.blacklist.module.modules.render.CleanJoinScreen;
+import com.blacklist.module.modules.render.ArmorTrimHider;
 import com.blacklist.module.modules.render.GuiAnimation;
 import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.HideArmour;
@@ -83,7 +85,7 @@ import net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen;
 
 public final class LegitMode {
     public static final int DEFAULT_KEY = 47;
-    private static final Set<Class<? extends Module>> N = Set.of(Performance.class, SmoothCamera.class, StreamProof.class, WorldLyrics.class, IslandLyrics.class, Fullbright.class, Zoom.class, NoBlockRotation.class, RealisticWater.class, WavingFoliage.class, WetGround.class, SnowGround.class, WalkStyle.class, Pets.class, CryptoPets.class, Emotes.class, IdleEmote.class, YartHit.class, TimeChanger.class, Animations.class, ViewModel.class, GuiAnimation.class, Ui3D.class, WorldMenu.class, LineGlyphs.class, PearlParticles.class, SkyShader.class, CustomSky.class, SwordModels.class, Trails.class, HitFX.class, KillFX.class, ItemPhysic.class, EchoHand.class, FlameHands.class, HitSounds.class, PlayerModel.class, SkinChanger.class, MenuWallpaper.class, Capes.class, JumpFX.class, BlockOverlay.class, SelfVisuals.class, WorldColor.class, MotionBlur.class, AmbientParticles.class, AstralWeaponTrails.class, CelestialWeather.class, DistanceFog.class, CustomCrosshair.class, ClickPulse.class, HudModule.class, StretchedRes.class, ChinaHat.class, Wings.class, HeadlessKorblox.class, HideArmour.class, Mimic.class);
+    private static final Set<Class<? extends Module>> N = Set.of(Performance.class, SmoothCamera.class, StreamProof.class, WorldLyrics.class, IslandLyrics.class, Fullbright.class, CleanJoinScreen.class, ArmorTrimHider.class, Zoom.class, NoBlockRotation.class, RealisticWater.class, WavingFoliage.class, WetGround.class, SnowGround.class, WalkStyle.class, Pets.class, CryptoPets.class, Emotes.class, IdleEmote.class, YartHit.class, TimeChanger.class, Animations.class, ViewModel.class, GuiAnimation.class, Ui3D.class, WorldMenu.class, LineGlyphs.class, PearlParticles.class, SkyShader.class, CustomSky.class, SwordModels.class, Trails.class, HitFX.class, KillFX.class, ItemPhysic.class, EchoHand.class, FlameHands.class, HitSounds.class, PlayerModel.class, SkinChanger.class, MenuWallpaper.class, Capes.class, JumpFX.class, BlockOverlay.class, SelfVisuals.class, WorldColor.class, MotionBlur.class, AmbientParticles.class, AstralWeaponTrails.class, CelestialWeather.class, DistanceFog.class, CustomCrosshair.class, ClickPulse.class, HudModule.class, StretchedRes.class, ChinaHat.class, Wings.class, HeadlessKorblox.class, HideArmour.class, Mimic.class);
     private static volatile boolean b;
 
     private LegitMode() {

@@ -57,6 +57,9 @@ extends Module {
         this.G.visibleWhen(() -> this.x.is("Custom"));
     }
 
+    @Override
+    public List<String> getSearchAliases() { return List.of("3D Damage Pops", "Damage Numbers"); }
+
     public static DamageMarkers getInstance() {
         return u;
     }

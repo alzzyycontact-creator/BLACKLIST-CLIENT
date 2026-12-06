@@ -19,6 +19,7 @@
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.WorldColor;
+import com.blacklist.module.modules.render.Fullbright;
 import com.blacklist.render.WorldLightingTint;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -27,6 +28,7 @@ import com.mojang.blaze3d.systems.RenderPass;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.client.render.LightmapTextureManager;
+import net.minecraft.client.option.SimpleOption;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -61,6 +63,14 @@ public abstract class WorldColorLightmapMixin {
         if (this.dirty) {
             WorldLightingTint.prepare(this.d, this.P);
         }
+    }
+
+    @WrapOperation(method={"update"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/option/SimpleOption;getValue()Ljava/lang/Object;")})
+    private Object blacklist$lightmapGamma(SimpleOption<?> option, Operation<Object> operation) {
+        Object original = operation.call(option);
+        MinecraftClient client = MinecraftClient.getInstance();
+        return client.options != null && option == client.options.getGamma() && Fullbright.boostLightmapGamma()
+                ? Double.valueOf(16.0) : original;
     }
 
     @WrapOperation(method={"update"}, at={@At(value="INVOKE", target="Lcom/mojang/blaze3d/systems/RenderPass;setPipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V")})

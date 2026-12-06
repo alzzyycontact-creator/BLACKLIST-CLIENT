@@ -279,7 +279,7 @@ extends Module {
 
     @Override
     public List<String> getSearchAliases() {
-        return List.of("China Hat");
+        return List.of("China Hat", "Devil Horns", "Halo");
     }
 
     public static void migrate(JsonObject jsonObject) {

@@ -14,6 +14,9 @@ import com.blacklist.loader.features.render.wy;
 import com.blacklist.render.CrosshairDrawing;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.util.Identifier;
+import com.blacklist.render.UiOpacity;
 
 public final class rt
 implements CrosshairPainter {
@@ -40,11 +43,24 @@ implements CrosshairPainter {
     }
 
     public int radius(boolean bl, String string, int n2, int n3, boolean bl2, boolean bl3) {
+        if ("BL Logo".equals(string)) return (int)Math.ceil(n2 * (bl3 ? Math.sqrt(2.0) : 1.0)) + 1;
         r5.y y2 = bl ? this.z : null;
         return y2 != null ? gm.S(y2, n2, bl3) : wy.e(string, n2, n3, bl2);
     }
 
     public void draw(DrawContext drawContext, int n2, int n3, boolean bl, String string, int n4, int n5, CrosshairDrawing crosshairDrawing, int n6, boolean bl2, double d2, boolean bl3) {
+        if ("BL Logo".equals(string)) {
+            if (n6 >>> 24 == 0) return;
+            drawContext.getMatrices().pushMatrix();
+            try {
+                drawContext.getMatrices().translate((float)n2, (float)n3);
+                if (d2 != 0.0) drawContext.getMatrices().rotate((float)d2);
+                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED,
+                    Identifier.of("blacklist-client", "textures/gui/logo.png"),
+                    -n4, -n4, 0.0f, 0.0f, n4 * 2, n4 * 2, 64, 64, 64, 64, UiOpacity.color(n6));
+            } finally { drawContext.getMatrices().popMatrix(); }
+            return;
+        }
         r5.y y2 = bl ? (bl3 ? this.h : this.z) : null;
         if (y2 != null) {
             gm.d(drawContext, n2, n3, y2, n4, n6, d2);

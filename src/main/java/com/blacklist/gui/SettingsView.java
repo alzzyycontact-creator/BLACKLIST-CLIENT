@@ -361,17 +361,9 @@ extends WorkspaceView {
                     keybindSetting2.setValue(47);
                 }
             });
-            if (MenuServices.legitModeActive()) {
-                this.G("Legit mode", "Press the switch key three times quickly to leave Legit mode.", new SettingControl(keybindSetting2));
-            } else {
-                BooleanSetting booleanSetting6 = new BooleanSetting("Legit mode", "Stop and hide everything the Legit edition does not have. Your modules come back when you switch it off with the key below", false);
-                booleanSetting6.onChange(bl -> {
-                    if (bl.booleanValue()) {
-                        MenuServices.setLegitMode(true);
-                    }
-                });
-                this.G("Legit mode", "Play as the Legit edition without changing clients.", new SettingControl(booleanSetting6), new SettingControl(keybindSetting2));
-            }
+            BooleanSetting legit = new BooleanSetting("Legit mode", "Stop and hide modules outside the Legit edition; switching off restores their enabled preferences", MenuServices.legitModeActive());
+            legit.onChange(MenuServices::setLegitMode);
+            this.G("Legit mode", "Switch on or off here, or press the switch key three times quickly.", new SettingControl(legit), new SettingControl(keybindSetting2));
         }
     }
 

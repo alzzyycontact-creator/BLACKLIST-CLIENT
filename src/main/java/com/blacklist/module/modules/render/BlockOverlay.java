@@ -81,6 +81,9 @@ extends Module {
         };
     }
 
+    @Override
+    public List<String> getSearchAliases() { return List.of("Custom Block Outline", "Block Highlight"); }
+
     public static BlockOverlay getInstance() {
         return o;
     }

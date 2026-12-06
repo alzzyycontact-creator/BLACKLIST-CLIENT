@@ -29,6 +29,10 @@ public final class wj {
         render3D.blend(ParticleEmitter.Blend.ADDITIVE);
         double d4 = (bl ? 0.55 : 1.0) * Math.clamp(d3, 0.0, 1.0);
         switch (w32.Z) {
+            case SOUL_BURST: {
+                NewFinishers.burst(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
             case SOUL_ARC: {
                 NewFinishers.soul(render3D, w32, d2, n2, n3, d4);
                 break;

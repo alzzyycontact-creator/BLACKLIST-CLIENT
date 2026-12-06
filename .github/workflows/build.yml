@@ -98,6 +98,8 @@ jobs:
           grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] KillFX and HitFX styles passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Fake Player defeat triggered KillFX' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Textured emerald knife geometry submitted' world-smoke.log
+          test -f run/screenshots/world-knife-emerald.png
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
@@ -151,8 +153,22 @@ jobs:
           } > diag.txt 2>&1
           cat diag.txt
 
-      - name: Publish artifacts to build-artifacts branch
+      - name: Upload build and smoke artifacts
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blacklist-build-and-smoke
+          if-no-files-found: ignore
+          path: |
+            build/libs/*.jar
+            build/reports/tests/**
+            run/screenshots/*.png
+            client-smoke.log
+            world-smoke.log
+            build-log.txt
+
+      - name: Publish artifacts to build-artifacts branch
+        if: always() && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           VERSION=$(sed -n 's/^mod_version=//p' gradle.properties)

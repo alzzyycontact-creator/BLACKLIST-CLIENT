@@ -13,7 +13,6 @@ public final class f
 implements BrightnessEffect {
     private BrightnessEffect.Host X;
     private String V;
-    private double n;
 
     public static BrightnessEffect c() {
         return new f();
@@ -29,14 +28,9 @@ implements BrightnessEffect {
         }
         if (!string.equals(this.V)) {
             this.C();
-            if (string.equals("Gamma")) {
-                this.n = this.X.gamma();
-            }
             this.V = string;
         }
-        if (string.equals("Gamma")) {
-            this.X.gamma(16.0);
-        } else if (string.equals("NightVision")) {
+        if (string.equals("NightVision")) {
             this.X.nightVision(true);
         }
     }
@@ -45,9 +39,7 @@ implements BrightnessEffect {
         if (this.X == null) {
             return;
         }
-        if ("Gamma".equals(this.V)) {
-            this.X.gamma(this.n);
-        } else if ("NightVision".equals(this.V) && this.X.inWorld()) {
+        if ("NightVision".equals(this.V) && this.X.inWorld()) {
             this.X.nightVision(false);
         }
         this.V = null;

@@ -53,7 +53,7 @@ extends Module {
     private static Supplier<CrosshairPainter> b;
     private static Supplier<CrosshairPainter> F;
     private static CustomCrosshair U;
-    private final ModeSetting z = this.addSetting(new ModeSetting(this, "Style", "Crosshair geometry", "Cross", (String[])Stream.concat(SHAPES.stream(), Stream.of("Tung Tung")).toArray(String[]::new)){
+    private final ModeSetting z = this.addSetting(new ModeSetting(this, "Style", "Crosshair geometry", "Cross", (String[])Stream.concat(SHAPES.stream(), Stream.of("BL Logo", "Tung Tung")).toArray(String[]::new)){
 
         @Override
         public boolean acceptsValue(String string) {
@@ -86,7 +86,7 @@ extends Module {
         this.i.visibleWhen(() -> (Boolean)this.L.getValue() == false);
         this.N.visibleWhen(this.Q::getValue);
         this.T.visibleWhen(() -> STROKED.contains(this.z.getValue()));
-        this.v.visibleWhen(() -> !this.z.is(IMAGE));
+        this.v.visibleWhen(() -> !this.z.is(IMAGE) && !this.z.is("BL Logo"));
         this.k.visibleWhen(() -> false);
         this.z.onChange(string -> BlacklistLog.info("Crosshair", "Style selected: {}", string));
         this.x.onChange(bl -> BlacklistLog.info("Crosshair", "Spin {}", bl != false ? "enabled" : "disabled"));

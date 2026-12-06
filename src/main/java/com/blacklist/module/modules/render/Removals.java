@@ -36,7 +36,7 @@ extends Module {
         this.Z("portal", "Portal", "Hide the portal screen overlay", false);
         this.Z("fire", "Fire", "Hide the first-person fire overlay", false);
         this.Z("clip", "Clip", "Hide the in-wall overlay and third-person camera collision", false);
-        this.Z("water", "Water", "Hide the underwater overlay and water fog", false);
+        this.Z("water", "Water", "Clear Water: hide the underwater overlay and water fog", false);
         this.Z("nausea", "Nausea", "Hide nausea distortion and status-effect fog", false);
         this.Z("blindness", "Blindness", "Hide status-effect fog and nausea distortion", false);
         this.Z("darkness", "Darkness", "Hide status-effect fog and nausea distortion", false);
@@ -70,6 +70,9 @@ extends Module {
     public List<Setting<?>> soundSettings() {
         return SOUNDS.stream().<Setting<?>>map(this.W::get).toList();
     }
+
+    @Override
+    public List<String> getSearchAliases() { return List.of("Clear Water", "No Water Fog"); }
 
     public static Removals getInstance() {
         return Q;

@@ -31,6 +31,7 @@ extends Module {
     public final ModeSetting chunks = this.addSetting(new ModeSetting("Chunk Updates", "Balanced threads terrain updates but keeps player edits immediate; Threaded may delay visible block updates", "Balanced", "Balanced", "Threaded", "Unchanged"));
     public final BooleanSetting streaming = this.addSetting(new BooleanSetting("Streaming FPS Limit", "Cap gameplay FPS to leave GPU headroom for recording; never raises Minecraft's existing limit", false));
     public final NumberSetting streamingFps = this.addSetting(new NumberSetting("Streaming FPS", "Gameplay frame limit while recording or streaming", 120.0, 30.0, 240.0, 1.0));
+    public final BooleanSetting mobile = this.addSetting(new BooleanSetting("Mobile Mode", "Reduces particles, clouds, effects and entity render distance while Performance is active; does not change saved video settings", false));
     public final BooleanSetting aggressive = this.addSetting(new BooleanSetting("Aggressive Mode", "Applies the reductions below together while Performance is on. Your video, effect and module settings stay as saved", false));
     public final BooleanSetting singleColor = this.addSetting(new BooleanSetting("Single Color Blocks", "Draws solid and cutout terrain in one color with its shapes, face shading and light. Water and glass keep their textures", false));
     public final ColorSetting blockColor = this.addSetting(new ColorSetting("Block Color", "Terrain color for Single Color Blocks", -4932926));
@@ -46,6 +47,7 @@ extends Module {
         this.chunks.onChange(string -> this.o());
         this.streaming.onChange(bl -> this.o());
         this.streamingFps.onChange(d -> this.o());
+        this.mobile.onChange(bl -> this.o());
         for (Setting<?> setting : this.aggressiveSettings()) {
             if (setting != this.aggressive) {
                 setting.visibleWhen(this.aggressive::getValue);
@@ -57,7 +59,7 @@ extends Module {
     }
 
     public List<Setting<?>> policySettings() {
-        return List.of(this.chunks, this.streaming, this.streamingFps);
+        return List.of(this.chunks, this.streaming, this.streamingFps, this.mobile);
     }
 
     public List<Setting<?>> aggressiveSettings() {
@@ -121,7 +123,12 @@ extends Module {
         return performance == null ? -4932926 : (Integer)performance.blockColor.getValue();
     }
 
+    private static boolean mobileActive() {
+        return j != null && j.isRuntimeActive() && j.mobile.getValue();
+    }
+
     public static ParticlesMode particleStatus(ParticlesMode particlesMode) {
+        if (mobileActive()) return ParticlesMode.MINIMAL;
         Performance performance = Performance.O();
         if (performance == null || performance.particles.is("Unchanged")) {
             return particlesMode;
@@ -132,20 +139,21 @@ extends Module {
 
     public static CloudRenderMode cloudStatus(CloudRenderMode cloudRenderMode) {
         Performance performance = Performance.O();
-        return performance != null && (Boolean)performance.hideClouds.getValue() != false ? CloudRenderMode.OFF : cloudRenderMode;
+        return mobileActive() || performance != null && (Boolean)performance.hideClouds.getValue() != false ? CloudRenderMode.OFF : cloudRenderMode;
     }
 
     public static double entityViewScale(double d) {
         Performance performance = Performance.O();
-        return performance == null ? d : d * (Double)performance.entityDistance.getValue() / 100.0;
+        double scale = performance == null ? 1.0 : (Double)performance.entityDistance.getValue() / 100.0;
+        if (mobileActive()) scale = Math.min(scale, 0.5);
+        return d * scale;
     }
 
     public static PostEffects.Quality effectsCap() {
         Performance performance = Performance.O();
-        if (performance == null || performance.clientEffects.is("Unchanged")) {
-            return null;
-        }
-        return performance.clientEffects.is("Off") ? PostEffects.Quality.Off : PostEffects.Quality.Low;
+        if (performance != null && performance.clientEffects.is("Off")) return PostEffects.Quality.Off;
+        if (mobileActive() || performance != null && performance.clientEffects.is("Low")) return PostEffects.Quality.Low;
+        return null;
     }
 
     public static int frameLimit(int n) {
@@ -161,6 +169,9 @@ extends Module {
 
     private void R() {
         BlacklistLog.info("Performance", "Chunk updates={}; recording FPS limit={}", this.chunks.getValue(), (Boolean)this.streaming.getValue() != false ? Integer.valueOf(((Double)this.streamingFps.getValue()).intValue()) : "off");
+        if (this.mobile.getValue()) {
+            BlacklistLog.info("Performance", "Mobile mode: minimal particles, hidden clouds, low effects, at most 50% entity distance", new Object[0]);
+        }
         if (((Boolean)this.aggressive.getValue()).booleanValue()) {
             BlacklistLog.info("Performance", "Aggressive: single color={} ({}), particles={}, client effects={}, clouds={}, entity distance={}%", this.singleColor.getValue(), this.blockColor.getValueAsString(), this.particles.getValue(), this.clientEffects.getValue(), (Boolean)this.hideClouds.getValue() != false ? "hidden" : "unchanged", ((Double)this.entityDistance.getValue()).intValue());
         }

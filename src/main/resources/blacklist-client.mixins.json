@@ -1,7 +1,8 @@
 {
     "client": [
         "ClientSessionAccessor",
-        "SoundDebugPacketMixin",
+        "CleanJoinScreenMixin",
+        "ArmorTrimHiderMixin",
         "CreateWorldSmokeAccessor",
         "DisconnectReconnectMixin",
         "PerformanceOptionsMixin",

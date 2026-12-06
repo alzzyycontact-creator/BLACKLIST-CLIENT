@@ -23,11 +23,11 @@ extends ChunkFinderModule {
     private static final boolean z = SusChunkFinder.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<SusSurvey> x;
     private static Supplier<SusSurvey> j;
-    private final NumberSetting b = this.addSetting(new NumberSetting("Max Scan Y", "Highest growth/light height to inspect, capped at Y60", 48.0, -64.0, 60.0, 1.0));
+    private final NumberSetting b = this.addSetting(new NumberSetting("Max Scan Y", "Highest growth/light height to inspect, capped at Y80", 80.0, -64.0, 80.0, 1.0));
     private final NumberSetting K = this.addSetting(new NumberSetting("Min Mature Clusters", "Visible mature amethyst required per chunk; natural geodes can match", 8.0, 1.0, 128.0, 1.0));
     private final NumberSetting T = this.addSetting(new NumberSetting("Min Mature Percent", "Mature clusters as a share of clusters plus buds", 80.0, 50.0, 100.0, 5.0));
     private final NumberSetting w = this.addSetting(new NumberSetting("Sensitivity", "Higher requires more evidence: 5 points per step", 3.0, 1.0, 10.0, 1.0));
-    private final NumberSetting F = this.addSetting(new NumberSetting("Min Scan Y", "Lowest growth/light height", -64.0, -64.0, 60.0, 1.0));
+    private final NumberSetting F = this.addSetting(new NumberSetting("Min Scan Y", "Lowest growth/light height", -64.0, -64.0, 80.0, 1.0));
     private final BooleanSetting r = this.addSetting(new BooleanSetting("Amethyst Light", "Received amethyst light and low-light peaks, including hidden block clues", true));
     private final BooleanSetting D = this.addSetting(new BooleanSetting("Kelp", "Tall or max-age kelp columns", true));
     private final BooleanSetting C = this.addSetting(new BooleanSetting("Bamboo", "Bamboo columns at least 12 blocks tall", true));

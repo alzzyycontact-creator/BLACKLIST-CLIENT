@@ -40,6 +40,26 @@ final class NewFinishers {
         wj.D(r, state.P.add(0, .04, 0), .55, .025, primary, visible * (1 - rise * .5));
     }
 
+    static void burst(Render3D r, w3 state, double time, int primary, int secondary, double alpha) {
+        double visible = w3.c(time, 0, 3.8) * alpha;
+        double open = w3.N(time / .5);
+        Vec3d origin = state.P.add(0, .04, 0);
+        wj.D(r, origin, .65 * open, .035, primary, visible);
+        for (int i = 0; i < 4; i++) {
+            double angle = i * Math.PI / 2;
+            Vec3d low = origin.add(Math.cos(angle) * .12, 0, Math.sin(angle) * .12);
+            wj.F(r, low, low.add(0, 3.4 * open, 0), .055, primary, secondary, visible * .65);
+        }
+        for (int i = 0; i < 16; i++) {
+            double age = (time * .35 + state.o(i + 700)) % 1.0;
+            double angle = i * 2.399963 + time * 1.4;
+            double radius = .22 + .34 * state.o(i + 750);
+            Vec3d p = origin.add(Math.cos(angle) * radius, .25 + age * 3.1, Math.sin(angle) * radius);
+            double fade = Math.sin(Math.PI * age);
+            r.sprite(p.x, p.y, p.z, .055 + .035 * state.o(i + 800), angle, ColorUtil.fade(secondary, visible * fade));
+        }
+    }
+
     static void portal(Render3D r, w3 state, double time, int primary, int secondary, double alpha, boolean bloomPass) {
         double visible = w3.c(time, 0, 4.1) * alpha;
         double opening = w3.N(time / .55);

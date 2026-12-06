@@ -1,0 +1,15 @@
+67 / BLACKLIST — BASE FINDING KARŞILAŞTIRMASI
+
+Bu not çalıştırma veya sunucu testi değil, kaynakların statik incelemesidir.
+
+67 SusChunkFinder: Sunucunun gönderdiği blok ışığı paketlerini saklar. Işık değeri 5 olan ve havayla veya ametist kristaliyle görünen bir konumun yakınında ametist yapısı varsa şüpheli büyüme kanıtı sayar. Ayrıca kelp, bambu, tatlı meyve, sarmaşık ve dripstone büyümesini puanlar; komşu bulguları bölge halinde gruplayabilir. Doğal oluşumlar da eşleşebilir. 67'nin kaynaklarında büyüme taraması Y -12 ile 80 arasındadır.
+
+Blacklist SusChunkFinder: Alınan ışık paketlerinin bir önbelleği ve 67'deki 5 ışık + ametist komşuluğu kontrolü zaten bulunuyor; aynı bitki/büyüme türleri ve bölge gruplaması da var. Ek olarak farklı ışık zirvelerini kontrol eden bir yöntem mevcut; bu yöntem aynı kanıt değildir ve başka ışık kaynakları/eksik komşu verileri sonucu etkileyebilir. Yalnızca yüklenmiş chunklar ve alınan veriler incelenir. Yeni varsayılan üst tarama yüksekliği 80; eski profilde kullanıcı değeri (ör. 48) korunur ve gerekirse Max Scan Y ayarından 80 seçilebilir. Alt sınır varsayılan -64 olarak bırakıldı. Alan yükü ve performans, tarama sınırına ve ayarlara bağlıdır.
+
+67 Chunk Finder: Yüklenmiş chunkları belirli süre bekledikten sonra tam bal seviyesine ulaşmış arı yuvası veya kovana göre işaretler. Bu genel bir Base Finder veya kesin üs doğrulaması değildir. Blacklist'teki genel Base Finder, SusChunkFinder ve diğer Base Finding tarayıcıları ayrı kanıtlar arar; aynı adların birebir aynı davranış anlamına geldiği varsayılmamalıdır.
+
+Sunucuların anti-xray ve ışık filtreleri farklıdır. Verinin gönderilmediği durumlarda client gizli veriyi göremez; belirli sunucuda bypass, tespit oranı veya hile önleme uyumluluğu bu incelemeyle doğrulanmamıştır. Gerçek sunucuda ve oyunda ölçüm gereklidir. Ayrıca referans dosyalarının kullanım/lisans durumu belirsiz olduğu için kod ve görseller doğrudan kopyalanmamıştır.
+
+Sound Debug: Kullanıcının isteğiyle modül kaydı ve ona özgü ses paketi yakalama mixin'i kaldırıldı. Böylece eski ses tabanlı tahmin artık yapılmaz.
+
+DÜZELTME — H-16 3D Character: Önceki seçim listesinde "arayüzde karakter" denmişti; Hypergamy kaynakları bunun oyuncunun dünyadaki görünümünü ayrıntılı bir 3D karakter modeliyle değiştirmeye yönelik olduğunu gösteriyor. Blacklist Player Model benzer bir amaca sahip, ancak karakter/ayar kapsamlarının eşdeğerliği doğrulanmış değil. İstenen uyarlama henüz yapılmadı.

@@ -124,7 +124,7 @@ wu.x {
 
     @Override
     public int w() {
-        return Math.min(60, Math.max(this.s.minimumScanY(), this.s.maximumScanY()));
+        return Math.min(80, Math.max(this.s.minimumScanY(), this.s.maximumScanY()));
     }
 
     @Override

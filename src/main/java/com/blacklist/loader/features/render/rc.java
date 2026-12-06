@@ -133,12 +133,17 @@ public final class rc {
                         WeaponTrailRenderer.knife((Hand)hand, (ItemStack)itemStack, (float[])l5.T(), (int)n3, (MatrixStack)matrixStack, (float)f2, (p2.T == 3 ? 1 : 0) != 0, (OrderedRenderCommandQueue)orderedRenderCommandQueue);
                     }
                     if (l5.r()) {
-                        float[] fArray = D[look.finish()];
                         int n6 = LightmapTextureManager.pack(Math.max(LightmapTextureManager.getBlockLightCoordinates(n2), 11), LightmapTextureManager.getSkyLightCoordinates(n2));
-                        orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.A(0), look.glint() && itemStack.hasGlint()), (entry, vertexConsumer) -> rc.c(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n6, n3, 0, fArray, d2));
-                        for (int i3 = 1; i3 <= 2; ++i3) {
-                            int n7 = i3;
-                            orderedRenderCommandQueue.getBatchingQueue(1).submitCustom(matrixStack, RenderLayers.eyes(be.A(i3)), (entry, vertexConsumer) -> rc.c(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n6, n3, n7, fArray, d2));
+                        if (look.finish() == 5 && be.emeraldAvailable()) {
+                            orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.emeraldTexture(), look.glint() && itemStack.hasGlint()),
+                                    (entry, vertices) -> emerald(l5, entry, rc.R(entry), vertices, n6, n3));
+                        } else {
+                            float[] fArray = D[look.finish() >= 0 && look.finish() < D.length ? look.finish() : 0];
+                            orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.A(0), look.glint() && itemStack.hasGlint()), (entry, vertexConsumer) -> rc.c(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n6, n3, 0, fArray, d2));
+                            for (int i3 = 1; i3 <= 2; ++i3) {
+                                int n7 = i3;
+                                orderedRenderCommandQueue.getBatchingQueue(1).submitCustom(matrixStack, RenderLayers.eyes(be.A(i3)), (entry, vertexConsumer) -> rc.c(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n6, n3, n7, fArray, d2));
+                            }
                         }
                     } else {
                         orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.e(knifeKind), look.glint() && itemStack.hasGlint()), (entry, vertexConsumer) -> rc.f(l5, entry, vertexConsumer, n2, n3, false));
@@ -383,6 +388,48 @@ public final class rc {
             }
         }
         rc.F(l9, n5);
+    }
+
+    // Geometry-projected UVs share the same gemstone texture across every
+    // knife without duplicating either the mesh or its inspect animation.
+    private static final java.util.Map<i.l, float[]> EMERALD_UV = new java.util.WeakHashMap<>();
+
+    static void clearEmeraldUvCache() { EMERALD_UV.clear(); }
+
+    static float[] emeraldUv(i.l part) {
+        return EMERALD_UV.computeIfAbsent(part, key -> {
+            float[] projected = key.N();
+            float maxX = 0.0001f, maxY = 0.0001f;
+            for (int i = 0; i < projected.length; i += 2) {
+                maxX = Math.max(maxX, projected[i]);
+                maxY = Math.max(maxY, projected[i + 1]);
+            }
+            float[] uv = new float[projected.length];
+            for (int i = 0; i < projected.length; i += 2) {
+                uv[i] = 0.01f + 0.98f * projected[i] / maxX;
+                uv[i + 1] = 0.01f + 0.98f * projected[i + 1] / maxY;
+            }
+            return uv;
+        });
+    }
+
+    private static void emerald(i.l part, MatrixStack.Entry entry, Vector3fc eye, VertexConsumer vertices, int light, int hand) {
+        long started = RenderProfiler.begin();
+        float[] mesh = part.T(), uv = emeraldUv(part);
+        int[] shade = part.X();
+        Vector3f position = new Vector3f(), normal = new Vector3f();
+        int count = 0;
+        for (int offset = 0; offset < mesh.length; offset += 32) {
+            if (eye != null && !G(mesh, offset, hand, eye)) continue;
+            for (int j = 0; j < 4; j++) {
+                int vertex = offset + i.p(hand, j) * 8;
+                D(vertices, entry, position, normal, mesh, vertex, hand, shade[vertex / 8],
+                        uv[vertex / 4], uv[vertex / 4 + 1], light);
+            }
+            count += 4;
+        }
+        if (count > 0) com.blacklist.loader.WorldSmoke.emeraldRendered();
+        F(started, count);
     }
 
     private static Vector3f R(MatrixStack.Entry entry) {

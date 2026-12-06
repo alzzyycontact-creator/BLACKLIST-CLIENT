@@ -28,6 +28,10 @@ public final class be {
     private static boolean v;
     private static boolean f;
     private static i V;
+    private static boolean emeraldLoaded;
+
+    static Identifier emeraldTexture() { return Identifier.of("blacklist-client", "dynamic/knife_emerald"); }
+    static boolean emeraldAvailable() { return emeraldLoaded; }
 
     public static Identifier e(KnifeKind knifeKind) {
         return Identifier.of("blacklist-client", "dynamic/knife_" + knifeKind.asset);
@@ -60,6 +64,8 @@ public final class be {
         v = false;
         L.clear();
         V = null;
+        emeraldLoaded = false;
+        rc.clearEmeraldUvCache();
         KnifeKind[] knifeKindArray = KnifeKind.values();
         int n2 = knifeKindArray.length;
         for (inputStream = 0; inputStream < n2; ++inputStream) {
@@ -109,6 +115,28 @@ public final class be {
         catch (IOException | RuntimeException exception) {
             L.keySet().removeIf(knifeKind -> !knifeKind.nativeSwing());
             BlacklistLog.error((String)"SwordModels", (String)"Cannot load the galaxy blade finish; using vanilla swords for coated knives", (Throwable)exception);
+        }
+        // This original, small texture is optional: a load failure falls back to
+        // the existing finish instead of taking the whole knife renderer down.
+        try (InputStream emerald = be.class.getResourceAsStream(r + "emerald.png")) {
+            if (emerald == null) throw new IOException("Missing emerald texture");
+            NativeImage image = NativeImage.read(emerald);
+            NativeImageBackedTexture texture;
+            try {
+                texture = new NativeImageBackedTexture(() -> "Blacklist emerald blade", image);
+            } catch (RuntimeException failure) {
+                image.close();
+                throw failure;
+            }
+            try {
+                MinecraftClient.getInstance().getTextureManager().registerTexture(emeraldTexture(), texture);
+                emeraldLoaded = true;
+            } catch (RuntimeException failure) {
+                texture.close();
+                throw failure;
+            }
+        } catch (IOException | RuntimeException failure) {
+            BlacklistLog.error("SwordModels", "Cannot load emerald texture; using Galaxy instead", failure);
         }
         for (KnifeKind knifeKind3 : KnifeKind.values()) {
             try {

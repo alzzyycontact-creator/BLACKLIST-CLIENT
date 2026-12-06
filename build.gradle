@@ -40,10 +40,23 @@ test {
     useJUnitPlatform()
 }
 
+// The bundled code uses blacklist-client resource IDs. Keep the legacy icon
+// required by fabric.mod.json, but avoid duplicating every resource by default.
+// Builds for third-party packs that still reference blacklist:* can opt back
+// into the complete old namespace with -PblacklistLegacyAssets=true.
+def legacyAssets = providers.gradleProperty('blacklistLegacyAssets').map { it.toBoolean() }.orElse(false)
+if (!legacyAssets.get()) {
+    sourceSets.main.resources.exclude 'assets/blacklist/**'
+}
+
 processResources {
+    inputs.property 'blacklistLegacyAssets', legacyAssets
+    if (!legacyAssets.get()) {
+        from('src/main/resources/assets/blacklist/icon.png') { into 'assets/blacklist' }
+    }
     // The recovered resources still live under the old asset namespace, while
     // the rebranded code and font definitions request blacklist-client IDs.
-    // Retain the old namespace as well for metadata and legacy references.
+    // The old namespace is available in compatibility builds; the metadata icon is retained.
     from('src/main/resources/assets/blacklist') {
         into 'assets/blacklist-client'
     }

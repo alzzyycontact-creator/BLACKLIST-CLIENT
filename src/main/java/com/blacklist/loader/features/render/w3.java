@@ -195,7 +195,7 @@ public final class w3 {
         }
         Vec3d vec3d = this.E(n2);
         double d4 = w3.N((4.6 - d2) / 0.75);
-        if (this.Z == j.SOUL_ARC) {
+        if (this.Z == j.SOUL_ARC || this.Z == j.SOUL_BURST) {
             double lift = 0.18 * Math.sin(Math.min(1, d2 / 1.2) * Math.PI);
             double fade = w3.N((3.3 - d2) / 1.0);
             return new n(this.P.add(vec3d).add(0, lift, 0), 0, 0,
@@ -238,7 +238,7 @@ public final class w3 {
     }
 
     public double A() {
-        return this.Z == j.SOUL_ARC ? 3.8 : this.Z == j.PORTAL_HAND ? 4.1 : this.Z == j.I ? 7.5 : (this.Z == j.Q ? 8.0 : (this.Z == j.Y ? 6.4 : 4.6));
+        return this.Z == j.SOUL_ARC || this.Z == j.SOUL_BURST ? 3.8 : this.Z == j.PORTAL_HAND ? 4.1 : this.Z == j.I ? 7.5 : (this.Z == j.Q ? 8.0 : (this.Z == j.Y ? 6.4 : 4.6));
     }
 
     public boolean x(double d2) {
@@ -259,6 +259,7 @@ public final class w3 {
     public static enum j {
 
         SOUL_ARC,
+        SOUL_BURST,
         PORTAL_HAND,
         b,
         T,

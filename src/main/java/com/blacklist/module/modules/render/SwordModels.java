@@ -77,7 +77,7 @@ extends Module {
                 return KnifeKind.SILICONE.label.equals(string) ? "Pink Silicone" : string;
             }
         });
-        this.finish = this.addSetting(new ModeSetting("Finish", "Moving galaxy colors on the blade", "Galaxy", "Galaxy", "Violet", "Rose", "Ice", "Steel"));
+        this.finish = this.addSetting(new ModeSetting("Finish", "Blade finish; Emerald uses a textured green gemstone pattern", "Galaxy", "Galaxy", "Violet", "Rose", "Ice", "Steel", "Emerald"));
         this.scale = this.addSetting(new NumberSetting("Model Scale", "Size of the held model or watch case", 1.0, 0.7, 1.3, 0.05));
         this.x = this.addSetting(new NumberSetting("Hand X", "Horizontal hand offset", 0.0, -0.2, 0.2, 0.01));
         this.y = this.addSetting(new NumberSetting("Hand Y", "Vertical hand offset", 0.0, -0.2, 0.2, 0.01));
@@ -113,7 +113,7 @@ extends Module {
 
     @Override
     public List<String> getSearchAliases() {
-        return List.of("CS:GO Swords", "Knives");
+        return List.of("CS:GO Swords", "Knives", "Weapon Inspector");
     }
 
     public static SwordModels getInstance() {
@@ -162,6 +162,7 @@ extends Module {
             case "Rose" -> 2;
             case "Ice" -> 3;
             case "Steel" -> 4;
+            case "Emerald" -> 5;
             default -> 0;
         };
     }

@@ -21,6 +21,7 @@ public class Fullbright
 extends Module {
     private final ModeSetting c = this.addSetting(new ModeSetting("Mode", "Brightness method", "Gamma", "Gamma", "NightVision"));
     private static boolean f = false;
+    private static Fullbright instance;
     private static final boolean W = Fullbright.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<BrightnessEffect> M;
     private static Runnable t;
@@ -30,16 +31,6 @@ extends Module {
         @Override
         public boolean inWorld() {
             return Fullbright.this.isInGame();
-        }
-
-        @Override
-        public double gamma() {
-            return (Double)Fullbright.getMc().options.getGamma().getValue();
-        }
-
-        @Override
-        public void gamma(double d) {
-            Fullbright.getMc().options.getGamma().value = d;
         }
 
         @Override
@@ -57,6 +48,7 @@ extends Module {
 
     public Fullbright() {
         super("Fullbright", "Makes dark places bright", Category.RENDER, -1);
+        instance = this;
     }
 
     @Override
@@ -98,6 +90,12 @@ extends Module {
         }
         M = Objects.requireNonNull(supplier);
         t = Objects.requireNonNull(runnable);
+    }
+
+    /** Only the lightmap sees this value; Minecraft's saved video option remains untouched. */
+    public static boolean boostLightmapGamma() {
+        Fullbright self = instance;
+        return self != null && self.isRuntimeActive() && self.isInGame() && self.c.is("Gamma");
     }
 
     public static boolean isActive() {

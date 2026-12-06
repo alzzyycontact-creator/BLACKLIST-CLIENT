@@ -49,12 +49,13 @@ public final class GameplayConfigMigration {
             jsonObject3 = jsonObject5.getAsJsonObject(string);
             JsonObject object = GameplayConfigMigration.D(jsonObject3);
             int n = string.equals("Base Finder") ? 320 : 128;
+            int scanCeiling = string.equals("Base Finder") ? 60 : 80;
             for (String string2 : new String[]{"Min Scan Y", "Max Scan Y"}) {
                 double d;
                 JsonElement jsonElement2 = object.get(string2);
-                if (jsonElement2 == null || !jsonElement2.isJsonPrimitive() || !jsonElement2.getAsJsonPrimitive().isNumber() || !Double.isFinite(d = jsonElement2.getAsDouble()) || !(d > 60.0) || !(d <= (double)n)) continue;
+                if (jsonElement2 == null || !jsonElement2.isJsonPrimitive() || !jsonElement2.getAsJsonPrimitive().isNumber() || !Double.isFinite(d = jsonElement2.getAsDouble()) || !(d > scanCeiling) || !(d <= (double)n)) continue;
                 GameplayConfigMigration.F(jsonObject3, string2, jsonElement2);
-                object.addProperty(string2, (Number)60);
+                object.addProperty(string2, (Number)scanCeiling);
             }
         }
         if (jsonObject5.has("AltLook") && jsonObject5.get("AltLook").isJsonObject()) {
