@@ -43,3 +43,14 @@ servers. Remote Blacklist account/cloud authentication is unavailable. The
 Blacklist Preset switch was removed; old restore journals are retained for
 compatibility and the client attempts to restore prior choices on upgrade.
 These changes do not establish that the JAR is malware-free.
+
+## Flagged hat mesh removed in 2.4.3
+
+The reported `emerald_valkyrie.bin` is consumed by the headwear mesh parser as
+an HRN1 binary geometry buffer, not by a payload loader. The parser validates
+its header, counts, finite coordinates and triangle indices. This observation
+does not certify the file or the rest of the client as safe. The Emerald
+Valkyrie option, mesh, and texture have been removed from this release rather
+than disguising the data to change a scanner result. Other binary model files
+remain; whether any scanner will flag them is unknown. Independently scan the
+exact new JAR and compare its SHA-256 to the published file.

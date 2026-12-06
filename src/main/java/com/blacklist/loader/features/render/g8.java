@@ -35,7 +35,6 @@ public enum g8 {
 
         F(Headwear.Model.BLACK_VALKYRIE),
         v(Headwear.Model.BLUE_VALKYRIE),
-        i(Headwear.Model.EMERALD_VALKYRIE),
         y(Headwear.Model.BLACK_SPARKLE_FEDORA),
         n(Headwear.Model.PURPLE_SPARKLE_FEDORA),
         K(Headwear.Model.VOID_STAR),

@@ -167,6 +167,8 @@ implements KillFinishers {
             n3 = -13242230;
             n2 = -50360;
         }
+        if (j2 == w3.j.SOUL_ARC) { n3 = 0xff44d8ee; n2 = 0xffcefaff; }
+        if (j2 == w3.j.PORTAL_HAND) { n3 = 0xff8138d3; n2 = 0xffd4a0ff; }
         if (options.colors().equals("Custom")) {
             n3 = options.primary();
             n2 = options.secondary();
@@ -177,6 +179,7 @@ implements KillFinishers {
         long l5 = abstractClientPlayerEntity.getUuid().getMostSignificantBits() ^ abstractClientPlayerEntity.getUuid().getLeastSignificantBits() ^ ++this.t;
         double d3 = Math.toRadians(abstractClientPlayerEntity.bodyYaw);
         w3 w32 = new w3(j2, abstractClientPlayerEntity.getEntityPos(), d3, d2, l5, abstractClientPlayerEntity.getSkin().model() == PlayerSkinType.SLIM);
+        w32.soulDestination = minecraftClient.player.getEntityPos().add(0.0, 1.2, 0.0);
         List<z> list = this.z.stream().filter(z2 -> !z2.C()).toList();
         if (list.size() >= 4) {
             list.getFirst().r(d2);
@@ -194,6 +197,8 @@ implements KillFinishers {
     private w3.j l(String string) {
         if (!string.equals("Random")) {
             return switch (string) {
+                case "Soul Extraction" -> w3.j.SOUL_ARC;
+                case "Portal Hand" -> w3.j.PORTAL_HAND;
                 case "Execution" -> w3.j.b;
                 case "Singularity" -> w3.j.T;
                 case "BL" -> w3.j.l;
@@ -244,6 +249,10 @@ implements KillFinishers {
         switch (j2) {
             default: {
                 throw new MatchException(null, null);
+            }
+            case SOUL_ARC, PORTAL_HAND: {
+                xArray = new x[]{new x(1.0, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 0.85f)};
+                break;
             }
             case b: {
                 x[] xArray2 = new x[1];

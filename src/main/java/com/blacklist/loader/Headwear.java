@@ -88,7 +88,6 @@ extends AutoCloseable {
 
         BLACK_VALKYRIE("black_valkyrie", "Black Valkyrie"),
         BLUE_VALKYRIE("blue_valkyrie", "Blue Valkyrie"),
-        EMERALD_VALKYRIE("emerald_valkyrie", "Emerald Valkyrie"),
         BLACK_SPARKLE_FEDORA("black_sparkle_fedora", "Black Sparkle Time Fedora"),
         PURPLE_SPARKLE_FEDORA("purple_sparkle_fedora", "Purple Sparkle Time Fedora"),
         VOID_STAR("void_star", "Void Star"),

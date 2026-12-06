@@ -37,6 +37,7 @@ public final class w3 {
     private final boolean[] N = new boolean[6];
     public final j Z;
     public final Vec3d P;
+    public Vec3d soulDestination;
     public final double u;
     public final double S;
     public final long p;
@@ -55,6 +56,7 @@ public final class w3 {
     public w3(j j2, Vec3d vec3d, double d2, double d3, long l5, boolean bl) {
         this.Z = j2;
         this.P = vec3d;
+        this.soulDestination = vec3d.add(0.0, 1.0, 0.0);
         this.u = d2;
         this.S = d3;
         this.p = l5;
@@ -193,6 +195,18 @@ public final class w3 {
         }
         Vec3d vec3d = this.E(n2);
         double d4 = w3.N((4.6 - d2) / 0.75);
+        if (this.Z == j.SOUL_ARC) {
+            double lift = 0.18 * Math.sin(Math.min(1, d2 / 1.2) * Math.PI);
+            double fade = w3.N((3.3 - d2) / 1.0);
+            return new n(this.P.add(vec3d).add(0, lift, 0), 0, 0,
+                    n2 == 2 ? -0.18 : n2 == 3 ? 0.18 : 0, 1.0, fade, 0, false);
+        }
+        if (this.Z == j.PORTAL_HAND) {
+            double sink = 2.2 * w3.N((d2 - 1.05) / 2.0);
+            double fade = w3.N((3.8 - d2) / 0.7);
+            return new n(this.P.add(vec3d).add(0, -sink, 0), -0.12 * w3.N(d2), 0,
+                    n2 == 2 ? -0.25 : n2 == 3 ? 0.25 : 0, 1, fade, 0, false);
+        }
         if (this.Z == j.z) {
             if (d2 < 1.32 || !this.y) {
                 return com.blacklist.loader.features.render.l.d(this, n2, d2);
@@ -224,7 +238,7 @@ public final class w3 {
     }
 
     public double A() {
-        return this.Z == j.I ? 7.5 : (this.Z == j.Q ? 8.0 : (this.Z == j.Y ? 6.4 : 4.6));
+        return this.Z == j.SOUL_ARC ? 3.8 : this.Z == j.PORTAL_HAND ? 4.1 : this.Z == j.I ? 7.5 : (this.Z == j.Q ? 8.0 : (this.Z == j.Y ? 6.4 : 4.6));
     }
 
     public boolean x(double d2) {
@@ -244,6 +258,8 @@ public final class w3 {
 
     public static enum j {
 
+        SOUL_ARC,
+        PORTAL_HAND,
         b,
         T,
         X,

@@ -81,7 +81,6 @@ extends Module {
     private final ColorSetting G = this.addSetting(new ColorSetting("Dominus Color", "Tints the hood and wings; white keeps the original shading", -1));
     private final BooleanSetting n = this.addSetting(new BooleanSetting("Black Valkyrie", "Wear the Black Valkyrie helm", false));
     private final BooleanSetting QN = this.addSetting(new BooleanSetting("Blue Valkyrie", "Wear the Blue Valkyrie helm", false));
-    private final BooleanSetting QQ = this.addSetting(new BooleanSetting("Emerald Valkyrie", "Wear the Emerald Valkyrie helm", false));
     private final BooleanSetting g = this.addSetting(new BooleanSetting("Black Sparkle Time Fedora", "Wear the Black Sparkle Time Fedora", false));
     private final BooleanSetting Qj = this.addSetting(new BooleanSetting("Purple Sparkle Time Fedora", "Wear the Purple Sparkle Time Fedora", false));
     private final BooleanSetting Qv = this.addSetting(new BooleanSetting("Headband", "Wear the karate headband", false));
@@ -134,7 +133,6 @@ extends Module {
         r = this;
         this.L.put(this.n, Headwear.Model.BLACK_VALKYRIE);
         this.L.put(this.QN, Headwear.Model.BLUE_VALKYRIE);
-        this.L.put(this.QQ, Headwear.Model.EMERALD_VALKYRIE);
         this.L.put(this.g, Headwear.Model.BLACK_SPARKLE_FEDORA);
         this.L.put(this.Qj, Headwear.Model.PURPLE_SPARKLE_FEDORA);
         this.L.put(this.m, Headwear.Model.VOID_STAR);
@@ -145,7 +143,7 @@ extends Module {
         }
         ArrayList<BooleanSetting> arrayList = new ArrayList<BooleanSetting>(List.of(this.v, this.s, this.O, this.J, this.h, this.Q9, this.Qh));
         arrayList.addAll(this.Q0);
-        arrayList.addAll(List.of(this.n, this.QN, this.QQ, this.g, this.Qj, this.m, this.QG, this.Qv, this.QS, this.Q8, this.M));
+        arrayList.addAll(List.of(this.n, this.QN, this.g, this.Qj, this.m, this.QG, this.Qv, this.QS, this.Q8, this.M));
         this.Q3 = List.copyOf(arrayList);
         Setting[] settingArray = new Setting[]{this.QI, this.QP, this.P, this.R, this.d, this.N};
         int n2 = settingArray.length;
