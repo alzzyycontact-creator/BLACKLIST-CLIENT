@@ -24,6 +24,7 @@ SCENES = {
 for key,(label,body,ra,la,rl,ll,head,variation) in SCENES.items():
     poses={'body':body,'rightArm':ra,'leftArm':la,'rightLeg':rl,'leftLeg':ll,'head':head}
     parts={part:dict(channels) for part,channels in poses.items()}
+    parts[variation[0]].setdefault(variation[1], 0)
     moves=[]
     def add(t,part,values): moves.append({'tick':t,'easing':'EASEINOUTSINE',part:values})
     # Explicit rest at start/end ensures a repeated mount/dismount rather than a snap.
