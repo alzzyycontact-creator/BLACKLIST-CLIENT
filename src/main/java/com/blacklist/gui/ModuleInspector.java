@@ -118,6 +118,12 @@ extends WorkspaceView {
         super("Module");
     }
 
+    void smokeKnifePreviewInteraction() {
+        KnifePreview preview = this.content.stream().filter(KnifePreview.class::isInstance)
+                .map(KnifePreview.class::cast).findFirst().orElseThrow();
+        preview.smokeInteraction();
+    }
+
     static boolean catalog(Module module) {
         if (MenuServices.modulePages().widePage(module)) {
             return true;

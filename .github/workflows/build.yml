@@ -129,9 +129,15 @@ jobs:
           store sha run/screenshots/world-knife-emerald.png
           store preview run/screenshots/world-knife-preview.png
           jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
-          if [ -f "$jar" ]; then echo "jarbytes=$(stat -c%s "$jar")" >> "$GITHUB_OUTPUT"; fi
+          if [ -f "$jar" ]; then
+            echo "jarbytes=$(stat -c%s "$jar")" >> "$GITHUB_OUTPUT"
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              store jar "$jar"
+              echo "jarsha256=$(sha256sum "$jar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+            fi
+          fi
 
-      - name: 'Knife evidence log ${{ steps.emerald_image.outputs.log }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}'
+      - name: 'Knife evidence log ${{ steps.emerald_image.outputs.log }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
         if: always() && steps.emerald_image.outcome == 'success'
         run: echo 'Knife smoke evidence stored as Git blobs.'
 

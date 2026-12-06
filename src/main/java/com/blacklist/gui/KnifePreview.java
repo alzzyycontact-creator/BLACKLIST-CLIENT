@@ -18,7 +18,7 @@ final class KnifePreview extends Component {
     private double lastX;
     private boolean dragging;
 
-    KnifePreview(SwordModels module) { this.module = module; this.height = 164; }
+    KnifePreview(SwordModels module) { this.module = module; this.height = 130; }
 
     @Override public void render(DrawContext context, int mouseX, int mouseY) {
         if (!visible) return;
@@ -35,6 +35,18 @@ final class KnifePreview extends Component {
     }
     @Override public void drag(double x, double y) {
         if (dragging) { yaw = (float)((yaw + (x - lastX) * .9) % 360); lastX = x; }
+    }
+    void smokeInteraction() {
+        float before = yaw;
+        if (!click(x + 3, y + 3, 0)) throw new IllegalStateException("Knife preview did not accept a drag");
+        drag(x + 103, y + 3);
+        release();
+        if (Math.abs(yaw - before) < 1) throw new IllegalStateException("Knife preview drag did not rotate");
+        focused = true;
+        float afterDrag = yaw;
+        if (!key(262) || yaw == afterDrag) throw new IllegalStateException("Knife preview arrow key did not rotate");
+        focused = false;
+        yaw = before;
     }
     @Override public void release() { dragging = false; }
     @Override public boolean key(int key) {

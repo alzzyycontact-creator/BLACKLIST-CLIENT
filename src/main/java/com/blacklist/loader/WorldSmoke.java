@@ -241,6 +241,7 @@ public final class WorldSmoke {
                 client.setScreen(com.blacklist.gui.ClickGui.smokeSwordModels(LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.SwordModels.class)));
             } else if (travelTicks > 120) throw new IllegalStateException("Emerald knife not rendered");
         } else if (stage == 51) {
+            if (travelTicks == 15 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) gui.smokeKnifePreviewInteraction();
             if (++travelTicks == 30) screenshotPending = "world-knife-preview.png";
             if (travelTicks >= 40 && knifePreviewDrawn) {
                 BlacklistLog.info("Smoke", "Knife preview geometry submitted");

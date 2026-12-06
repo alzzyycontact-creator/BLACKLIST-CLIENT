@@ -186,6 +186,11 @@ implements WorkspaceHost {
         return gui;
     }
 
+    public void smokeKnifePreviewInteraction() {
+        if (!Boolean.getBoolean("blacklist.smoke.world")) throw new IllegalStateException("Smoke only");
+        this.X.smokeKnifePreviewInteraction();
+    }
+
     public boolean settingsWorkspaceVisible() { return this.e.equals("Settings") && this.O == this.J; }
 
     /** Exercise real transformed mouse input, not merely the attached view, in the opt-in smoke run. */

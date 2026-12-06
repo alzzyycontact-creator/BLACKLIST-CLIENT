@@ -36,8 +36,8 @@ public final class KnifePreviewPicture {
         model.extra((matrix, buffers) -> {
             MatrixStack stack = new MatrixStack();
             stack.peek().getPositionMatrix().set(matrix);
-            stack.translate(0.0f, centerY, 0.0f);
-            stack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-25));
+            stack.translate(0.0f, centerY - .15f, 0.0f);
+            stack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-45));
             stack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(yaw));
             stack.scale(1.0f, -1.0f, 1.0f);
             stack.translate(0.0f, -.25f, 0.0f);
