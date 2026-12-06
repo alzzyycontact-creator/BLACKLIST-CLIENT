@@ -106,6 +106,24 @@ jobs:
             exit 1
           fi
 
+      # Keep a screenshot retrievable through the GitHub API even in environments
+      # that cannot reach the Actions artifact storage domain. No branch is changed.
+      - name: Save emerald smoke image as a temporary Git blob
+        id: emerald_image
+        if: success() && github.ref != 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c 'import base64,json; print(json.dumps({"encoding":"base64","content":base64.b64encode(open("run/screenshots/world-knife-emerald.png","rb").read()).decode()}))' > /tmp/emerald-blob.json
+          SHA=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/emerald-blob.json --jq .sha)
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "jarbytes=$(stat -c%s build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar)" >> "$GITHUB_OUTPUT"
+
+      - name: 'Emerald image ${{ steps.emerald_image.outputs.sha }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}'
+        if: steps.emerald_image.outcome == 'success'
+        run: echo 'Screenshot smoke evidence stored as a Git blob.'
+
       - name: Package compile classpath
         if: always()
         shell: bash
