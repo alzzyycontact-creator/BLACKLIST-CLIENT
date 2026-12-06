@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SceneEmotesTest {
-    @Test void allScenesLoadAndReturnToNeutralAtTheLoopSeam() {
+    @Test void allScenesLoadAndReturnToNeutralAtTheLoopSeam() throws Exception {
         assertEquals(10, MenuEmoteCatalog.ENTRIES.size());
         assertEquals(SceneProps.NAMES, MenuEmoteCatalog.ENTRIES.stream().map(EmoteCatalog.Entry::prop).collect(java.util.stream.Collectors.toSet()));
         for (var entry : MenuEmoteCatalog.ENTRIES) {
@@ -20,6 +20,15 @@ class SceneEmotesTest {
             int prop = EmoteAnimation.Part.PROP.ordinal() * 10 + 7;
             assertEquals(0, start[prop], .001, entry.label());
             assertTrue(middle[prop] >= .8 && middle[prop] <= 1.01, entry.label());
+            try (var in = getClass().getResourceAsStream("/assets/blacklist-client/textures/gui/emotes/" + entry.prop() + ".png")) {
+                assertNotNull(in, entry.label());
+                var image = javax.imageio.ImageIO.read(in);
+                assertNotNull(image, entry.label());
+                assertEquals(192, image.getWidth());
+                assertEquals(192, image.getHeight());
+                assertTrue(image.getRGB(0, 0, 192, 192, null, 0, 192).length == 192 * 192);
+                assertTrue(java.util.Arrays.stream(image.getRGB(0, 0, 192, 192, null, 0, 192)).distinct().limit(32).count() >= 32, entry.label() + " thumbnail blank");
+            }
             var data = SceneProps.build(entry.prop());
             assertTrue(data.triangles() > 0 && data.triangles() < 16384, entry.label());
             assertEquals(2, data.parts().size());
