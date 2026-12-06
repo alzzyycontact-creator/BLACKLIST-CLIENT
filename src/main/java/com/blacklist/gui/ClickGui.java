@@ -412,7 +412,7 @@ implements WorkspaceHost {
         }
         if (this.S && this.O == this.r) {
             this.S = false;
-            this.r.switchPage("Discover");
+            this.r.switchPage("My Configs");
         }
     }
 

@@ -432,7 +432,7 @@ final class PlatformProfiles {
                 throw new IllegalStateException("File picker unavailable; type or paste a path instead", unavailable);
             }
         }, result -> {
-            if (result != null && !result.isBlank()) this.filePath = (String)result;
+            if (result instanceof String selectedPath && !selectedPath.isBlank()) this.filePath = selectedPath;
             this.Z.status = result == null ? "File selection cancelled" : "Path selected";
         });
     }
