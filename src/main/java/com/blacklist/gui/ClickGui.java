@@ -181,6 +181,7 @@ implements WorkspaceHost {
     public static ClickGui smokeSwordModels(com.blacklist.module.modules.render.SwordModels module) {
         if (!Boolean.getBoolean("blacklist.smoke.world")) throw new IllegalStateException("Smoke only");
         ClickGui gui = new ClickGui();
+        gui.n = true; // Do not restore the previous workspace over the smoke selection.
         gui.i = module;
         return gui;
     }
