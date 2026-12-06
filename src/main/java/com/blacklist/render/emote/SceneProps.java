@@ -11,8 +11,10 @@ public final class SceneProps {
             LIGHT = 0xffeee9fa, GOLD = 0xffffc865, WOOD = 0xff835333, RED = 0xffe56a42;
     private SceneProps() {}
 
+    public static boolean isScene(String name) { return name != null && NAMES.contains(name); }
+
     public static PropMesh.Data build(String name) {
-        if (!NAMES.contains(name)) throw new IllegalArgumentException("Unknown scene prop " + name);
+        if (!isScene(name)) throw new IllegalArgumentException("Unknown scene prop " + name);
         Mesh m = new Mesh();
         switch (name) {
             case "bl_throne" -> {

@@ -6,6 +6,14 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SceneEmotesTest {
+    @Test void missingMenuEmoteDoesNotCrashSceneLookup() {
+        assertFalse(SceneProps.isScene(null));
+        assertFalse(SceneProps.isScene(""));
+        assertFalse(SceneProps.isScene("maybach"));
+        assertTrue(SceneProps.isScene("cloud_sleep"));
+        assertThrows(IllegalArgumentException.class, () -> SceneProps.build(null));
+    }
+
     @Test void allScenesLoadAndReturnToNeutralAtTheLoopSeam() throws Exception {
         assertEquals(10, MenuEmoteCatalog.ENTRIES.size());
         assertEquals(SceneProps.NAMES, MenuEmoteCatalog.ENTRIES.stream().map(EmoteCatalog.Entry::prop).collect(java.util.stream.Collectors.toSet()));
