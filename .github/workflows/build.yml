@@ -102,6 +102,12 @@ jobs:
           test -f run/screenshots/world-knife-emerald.png
           grep -q '\[Blacklist/Smoke\] Knife preview geometry submitted' world-smoke.log
           test -f run/screenshots/world-knife-preview.png
+          grep -q '\[Blacklist/Smoke\] M9 equip and idle submitted; inspect started' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] M9 inspect animation submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] M9 preview geometry submitted' world-smoke.log
+          test -f run/screenshots/world-knife-m9.png
+          test -f run/screenshots/world-knife-m9-inspect.png
+          test -f run/screenshots/world-knife-m9-preview.png
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
@@ -128,6 +134,9 @@ jobs:
           store log world-smoke.log
           store sha run/screenshots/world-knife-emerald.png
           store preview run/screenshots/world-knife-preview.png
+          store m9 run/screenshots/world-knife-m9.png
+          store m9inspect run/screenshots/world-knife-m9-inspect.png
+          store m9preview run/screenshots/world-knife-m9-preview.png
           jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
           if [ -f "$jar" ]; then
             echo "jarbytes=$(stat -c%s "$jar")" >> "$GITHUB_OUTPUT"
@@ -137,7 +146,7 @@ jobs:
             fi
           fi
 
-      - name: 'Knife evidence log ${{ steps.emerald_image.outputs.log }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
+      - name: 'Knife evidence log ${{ steps.emerald_image.outputs.log }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
         if: always() && steps.emerald_image.outcome == 'success'
         run: echo 'Knife smoke evidence stored as Git blobs.'
 

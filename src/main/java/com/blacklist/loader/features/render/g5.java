@@ -35,7 +35,7 @@ public final class g5 {
 
     public static float F(KnifeKind knifeKind) {
         return switch (knifeKind) {
-            case BAYONET, STILETTO, BUTTERFLY, KARAMBIT -> 7.5f;
+            case BAYONET, M9, STILETTO, BUTTERFLY, KARAMBIT -> 7.5f;
             default -> 8.0f;
         };
     }
@@ -70,7 +70,7 @@ public final class g5 {
 
     public static float l(KnifeKind knifeKind) {
         return switch (knifeKind) {
-            case BAYONET -> -0.03f;
+            case BAYONET, M9 -> -0.03f;
             case STILETTO -> -0.07f;
             case BUTTERFLY -> -0.09f;
             default -> 0.0f;

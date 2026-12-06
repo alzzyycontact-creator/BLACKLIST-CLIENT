@@ -102,6 +102,7 @@ public final class rc {
         }
         double d2 = VisualClock.tickTime() + (double)Math.clamp(f4, 0.0f, 1.0f) * 0.05;
         j.p p2 = j2.b(o2.b(hand, itemStack), knifeKind, d2, f2, look.idle());
+        if (knifeKind == KnifeKind.M9) com.blacklist.loader.WorldSmoke.m9Rendered(p2.T);
         Matrix4f[] matrix4fArray = o2.J(hand).K(i2, knifeKind, p2, n3, look.scale(), d2);
         Vector3f vector3f = new Vector3f((float)n3 * look.x(), look.y() + p2.X, look.z());
         Vector3f vector3f2 = matrix4fArray[0].transformPosition(new Vector3f((float)n3 * knifeKind.gripX, knifeKind.gripY, knifeKind.gripZ));
@@ -132,7 +133,7 @@ public final class rc {
                     if (l5.k().equals("blade")) {
                         WeaponTrailRenderer.knife((Hand)hand, (ItemStack)itemStack, (float[])l5.T(), (int)n3, (MatrixStack)matrixStack, (float)f2, (p2.T == 3 ? 1 : 0) != 0, (OrderedRenderCommandQueue)orderedRenderCommandQueue);
                     }
-                    if (l5.r()) {
+                    if (l5.r() && look.finish() != 6) {
                         int n6 = LightmapTextureManager.pack(Math.max(LightmapTextureManager.getBlockLightCoordinates(n2), 11), LightmapTextureManager.getSkyLightCoordinates(n2));
                         if (look.finish() == 5 && be.emeraldAvailable()) {
                             orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.emeraldTexture(), look.glint() && itemStack.hasGlint()),
@@ -447,7 +448,7 @@ public final class rc {
             if (part.r() && finish == 5 && be.emeraldAvailable()) {
                 emerald(part, matrices.peek(), null, buffers.getBuffer(rc.Y(be.emeraldTexture(), false)), 0xF000F0, 1);
                 buffers.draw();
-            } else if (part.r()) {
+            } else if (part.r() && finish != 6) {
                 float[] palette = D[finish >= 0 && finish < D.length ? finish : 0];
                 for (int layer = 0; layer < 3; layer++) {
                     RenderLayer type = layer == 0 ? rc.Y(be.A(0), false) : RenderLayers.eyes(be.A(layer));

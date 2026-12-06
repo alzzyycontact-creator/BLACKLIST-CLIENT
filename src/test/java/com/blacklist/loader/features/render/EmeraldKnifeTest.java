@@ -9,7 +9,7 @@ class EmeraldKnifeTest {
         var image = ImageIO.read(getClass().getResourceAsStream("/assets/blacklist-client/knives/emerald.png"));
         assertEquals(256, image.getWidth());
         assertEquals(256, image.getHeight());
-        for (String name : new String[] {"butterfly", "karambit", "bayonet", "stiletto"}) {
+        for (String name : new String[] {"butterfly", "karambit", "bayonet", "stiletto", "m9"}) {
             var mesh = i.G(getClass().getResourceAsStream("/assets/blacklist-client/knives/" + name + ".bin"));
             var blade = mesh.Z().stream().filter(i.l::r).findFirst().orElseThrow();
             float[] uv = rc.emeraldUv(blade);

@@ -33,7 +33,16 @@ public final class WorldSmoke {
     private static boolean paperDrawn;
     private static boolean emeraldDrawn;
     private static boolean knifePreviewDrawn;
-    public static void knifePreviewRendered() { if (Boolean.getBoolean("blacklist.smoke.world") && stage == 51) knifePreviewDrawn = true; }
+    private static boolean m9EquipDrawn;
+    private static boolean m9IdleDrawn;
+    private static boolean m9InspectDrawn;
+    public static void m9Rendered(int animation) {
+        if (!Boolean.getBoolean("blacklist.smoke.world")) return;
+        if (stage == 52 && animation == 1) m9EquipDrawn = true;
+        if (stage == 52 && animation == 0) m9IdleDrawn = true;
+        if (stage == 53 && animation == 2) m9InspectDrawn = true;
+    }
+    public static void knifePreviewRendered() { if (Boolean.getBoolean("blacklist.smoke.world") && (stage == 51 || stage == 54)) knifePreviewDrawn = true; }
     public static void emeraldRendered() {
         if (Boolean.getBoolean("blacklist.smoke.world") && stage == 50) emeraldDrawn = true;
     }
@@ -245,8 +254,33 @@ public final class WorldSmoke {
             if (++travelTicks == 30) screenshotPending = "world-knife-preview.png";
             if (travelTicks >= 40 && knifePreviewDrawn) {
                 BlacklistLog.info("Smoke", "Knife preview geometry submitted");
-                stage = 99; client.scheduleStop();
+                client.setScreen(null);
+                var knives = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.SwordModels.class);
+                knives.model.setValue("M9 Bayonet");
+                knives.finish.setValue("Original");
+                stage = 52; travelTicks = 0;
             } else if (travelTicks > 120) throw new IllegalStateException("Knife preview did not render");
+        } else if (stage == 52) {
+            ++travelTicks;
+            if (travelTicks == 45 && m9IdleDrawn) screenshotPending = "world-knife-m9.png";
+            if (travelTicks >= 55 && m9EquipDrawn && m9IdleDrawn &&
+                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.SwordModels.class).startInspect(net.minecraft.util.Hand.MAIN_HAND)) {
+                BlacklistLog.info("Smoke", "M9 equip and idle submitted; inspect started");
+                stage = 53; travelTicks = 0;
+            } else if (travelTicks > 150) throw new IllegalStateException("M9 equip/idle/inspect failed to start");
+        } else if (stage == 53) {
+            if (++travelTicks == 15 && m9InspectDrawn) screenshotPending = "world-knife-m9-inspect.png";
+            if (travelTicks >= 25 && m9InspectDrawn) {
+                BlacklistLog.info("Smoke", "M9 inspect animation submitted");
+                stage = 54; travelTicks = 0; knifePreviewDrawn = false;
+                client.setScreen(com.blacklist.gui.ClickGui.smokeSwordModels(LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.SwordModels.class)));
+            } else if (travelTicks > 100) throw new IllegalStateException("M9 inspect did not render");
+        } else if (stage == 54) {
+            if (++travelTicks == 30) screenshotPending = "world-knife-m9-preview.png";
+            if (travelTicks >= 40 && knifePreviewDrawn) {
+                BlacklistLog.info("Smoke", "M9 preview geometry submitted");
+                stage = 99; client.scheduleStop();
+            } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         }
     }
 }

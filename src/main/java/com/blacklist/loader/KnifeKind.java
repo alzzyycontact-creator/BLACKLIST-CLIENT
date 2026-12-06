@@ -6,6 +6,7 @@ package com.blacklist.loader;
 public enum KnifeKind {
 
         BAYONET("Bayonet", "bayonet", 1.0, 6.2, 0.85, 0.0f, 0.0f, 0.0f),
+        M9("M9 Bayonet", "m9", 1.0, 6.2, 0.85, 0.0f, 0.0f, 0.0f),
         STILETTO("Stiletto", "stiletto", 1.0, 3.933333333333333, 1.0, 0.0f, 0.0f, 0.0f),
         BUTTERFLY("Butterfly", "butterfly", 0.7666666666666667, 4.1, 1.0, -0.021f, 0.0f, 0.0f),
         KARAMBIT("Karambit", "karambit", 1.0, 4.833333333333333, 1.0, 0.0f, 0.0f, 0.0f),

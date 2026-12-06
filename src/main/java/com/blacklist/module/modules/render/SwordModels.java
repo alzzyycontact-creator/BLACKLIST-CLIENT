@@ -70,14 +70,14 @@ extends Module {
 
     public SwordModels() {
         super("Sword Models", "Replaces your first-person sword with a knife or novelty model", Category.VISUALS, -1);
-        this.model = this.addSetting(new ModeSetting(this, "Model", "First-person sword replacement", "Bayonet", new String[]{"Bayonet", "Stiletto", "Butterfly", "Karambit", "Luxury Watch", "Ledger Nano S", KnifeKind.SILICONE.label}){
+        this.model = this.addSetting(new ModeSetting(this, "Model", "First-person sword replacement", "Bayonet", new String[]{"Bayonet", "M9 Bayonet", "Stiletto", "Butterfly", "Karambit", "Luxury Watch", "Ledger Nano S", KnifeKind.SILICONE.label}){
 
             @Override
             public String getModeLabel(String string) {
                 return KnifeKind.SILICONE.label.equals(string) ? "Pink Silicone" : string;
             }
         });
-        this.finish = this.addSetting(new ModeSetting("Finish", "Blade finish; Emerald uses a textured green gemstone pattern", "Galaxy", "Galaxy", "Violet", "Rose", "Ice", "Steel", "Emerald"));
+        this.finish = this.addSetting(new ModeSetting("Finish", "Blade finish; Original uses the model's texture", "Galaxy", "Galaxy", "Violet", "Rose", "Ice", "Steel", "Emerald", "Original"));
         this.scale = this.addSetting(new NumberSetting("Model Scale", "Size of the held model or watch case", 1.0, 0.7, 1.3, 0.05));
         this.x = this.addSetting(new NumberSetting("Hand X", "Horizontal hand offset", 0.0, -0.2, 0.2, 0.01));
         this.y = this.addSetting(new NumberSetting("Hand Y", "Vertical hand offset", 0.0, -0.2, 0.2, 0.01));
@@ -163,6 +163,7 @@ extends Module {
             case "Ice" -> 3;
             case "Steel" -> 4;
             case "Emerald" -> 5;
+            case "Original" -> 6;
             default -> 0;
         };
     }
