@@ -178,6 +178,13 @@ implements WorkspaceHost {
         return clickGui;
     }
 
+    public static ClickGui smokeSwordModels(com.blacklist.module.modules.render.SwordModels module) {
+        if (!Boolean.getBoolean("blacklist.smoke.world")) throw new IllegalStateException("Smoke only");
+        ClickGui gui = new ClickGui();
+        gui.i = module;
+        return gui;
+    }
+
     public boolean settingsWorkspaceVisible() { return this.e.equals("Settings") && this.O == this.J; }
 
     /** Exercise real transformed mouse input, not merely the attached view, in the opt-in smoke run. */

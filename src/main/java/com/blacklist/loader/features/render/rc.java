@@ -432,6 +432,43 @@ public final class rc {
         F(started, count);
     }
 
+    /** Draw the same meshes and materials in the small, interactive GUI preview. */
+    public static boolean preparePreview(KnifeKind kind) {
+        be.P();
+        return be.z(kind) != null;
+    }
+
+    public static void renderPreview(KnifeKind kind, int finish, MatrixStack matrices,
+                                     net.minecraft.client.render.VertexConsumerProvider.Immediate buffers) {
+        i mesh = be.z(kind);
+        if (mesh == null) return;
+        double time = VisualClock.tickTime();
+        for (i.l part : mesh.Z()) {
+            if (part.r() && finish == 5 && be.emeraldAvailable()) {
+                emerald(part, matrices.peek(), null, buffers.getBuffer(rc.Y(be.emeraldTexture(), false)), 0xF000F0, 1);
+                buffers.draw();
+            } else if (part.r()) {
+                float[] palette = D[finish >= 0 && finish < D.length ? finish : 0];
+                for (int layer = 0; layer < 3; layer++) {
+                    RenderLayer type = layer == 0 ? rc.Y(be.A(0), false) : RenderLayers.eyes(be.A(layer));
+                    c(part, matrices.peek(), null, buffers.getBuffer(type), 0xF000F0, 1, layer, palette, time);
+                    buffers.draw();
+                }
+            } else {
+                // The preview matrix is orthographic. Let the GPU perform culling
+                // rather than using the first-person camera-space heuristic.
+                float[] data = part.T();
+                VertexConsumer vertices = buffers.getBuffer(rc.Y(be.e(kind), false));
+                Vector3f position = new Vector3f(), normal = new Vector3f();
+                for (int vertex = 0; vertex < data.length; vertex += 8)
+                    D(vertices, matrices.peek(), position, normal, data, vertex, 1, -1,
+                            data[vertex + 3], data[vertex + 4], 0xF000F0);
+                buffers.draw();
+            }
+        }
+        com.blacklist.loader.WorldSmoke.knifePreviewRendered();
+    }
+
     private static Vector3f R(MatrixStack.Entry entry) {
         return rc.c((Matrix4fc)new Matrix4f((Matrix4fc)RenderSystem.getModelViewStack()).mul((Matrix4fc)entry.getPositionMatrix()));
     }

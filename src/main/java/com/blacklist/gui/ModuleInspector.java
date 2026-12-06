@@ -216,6 +216,7 @@ extends WorkspaceView {
         if (module instanceof AutoTrap trap) this.text(trap::getStatus);
         if (module instanceof Aura aura) this.text(() -> ModuleInspector.z(aura));
         if (module instanceof AimAssist aim) this.text(() -> ModuleInspector.r(aim));
+        if (module instanceof com.blacklist.module.modules.render.SwordModels knives) this.add(new KnifePreview(knives));
         if (module instanceof CustomCrosshair crosshair) {
             this.add(new CrosshairPreview(crosshair));
             object4 = this.command("Clear drawing", crosshair::clearDrawing);

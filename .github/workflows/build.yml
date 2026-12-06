@@ -100,6 +100,8 @@ jobs:
           grep -q '\[Blacklist/Smoke\] Fake Player defeat triggered KillFX' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Textured emerald knife geometry submitted' world-smoke.log
           test -f run/screenshots/world-knife-emerald.png
+          grep -q '\[Blacklist/Smoke\] Knife preview geometry submitted' world-smoke.log
+          test -f run/screenshots/world-knife-preview.png
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
@@ -118,9 +120,12 @@ jobs:
           python3 -c 'import base64,json; print(json.dumps({"encoding":"base64","content":base64.b64encode(open("run/screenshots/world-knife-emerald.png","rb").read()).decode()}))' > /tmp/emerald-blob.json
           SHA=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/emerald-blob.json --jq .sha)
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          python3 -c 'import base64,json; print(json.dumps({"encoding":"base64","content":base64.b64encode(open("run/screenshots/world-knife-preview.png","rb").read()).decode()}))' > /tmp/preview-blob.json
+          PREVIEW=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/preview-blob.json --jq .sha)
+          echo "preview=$PREVIEW" >> "$GITHUB_OUTPUT"
           echo "jarbytes=$(stat -c%s build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar)" >> "$GITHUB_OUTPUT"
 
-      - name: 'Emerald image ${{ steps.emerald_image.outputs.sha }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}'
+      - name: 'Emerald image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}'
         if: steps.emerald_image.outcome == 'success'
         run: echo 'Screenshot smoke evidence stored as a Git blob.'
 

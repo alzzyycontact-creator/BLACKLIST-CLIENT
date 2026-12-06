@@ -32,6 +32,8 @@ public final class WorldSmoke {
     private static boolean finisherDrawn;
     private static boolean paperDrawn;
     private static boolean emeraldDrawn;
+    private static boolean knifePreviewDrawn;
+    public static void knifePreviewRendered() { if (Boolean.getBoolean("blacklist.smoke.world") && stage == 51) knifePreviewDrawn = true; }
     public static void emeraldRendered() {
         if (Boolean.getBoolean("blacklist.smoke.world") && stage == 50) emeraldDrawn = true;
     }
@@ -235,8 +237,15 @@ public final class WorldSmoke {
             if (++travelTicks == 35 && emeraldDrawn) screenshotPending = "world-knife-emerald.png";
             if (travelTicks >= 45 && emeraldDrawn) {
                 BlacklistLog.info("Smoke", "Textured emerald knife geometry submitted");
-                stage = 99; client.scheduleStop();
+                stage = 51; travelTicks = 0; knifePreviewDrawn = false;
+                client.setScreen(com.blacklist.gui.ClickGui.smokeSwordModels(LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.SwordModels.class)));
             } else if (travelTicks > 120) throw new IllegalStateException("Emerald knife not rendered");
+        } else if (stage == 51) {
+            if (++travelTicks == 30 && knifePreviewDrawn) screenshotPending = "world-knife-preview.png";
+            if (travelTicks >= 40 && knifePreviewDrawn) {
+                BlacklistLog.info("Smoke", "Knife preview geometry submitted");
+                stage = 99; client.scheduleStop();
+            } else if (travelTicks > 120) throw new IllegalStateException("Knife preview did not render");
         }
     }
 }
