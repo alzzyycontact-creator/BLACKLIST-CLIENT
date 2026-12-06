@@ -79,6 +79,7 @@ extends WorkspaceView {
     private int P;
     private int v = 62;
     private final Animation M = new Animation(0.0);
+    private final ScreenRequest<Object> fileRequest = new ScreenRequest<>(runnable -> this.client().execute(runnable), this::e);
     private final ScreenRequest<JsonObject> g = new ScreenRequest(runnable -> this.client().execute(runnable), this::e);
 
     PlatformScreen(WorkspaceHost workspaceHost) {
@@ -212,9 +213,8 @@ extends WorkspaceView {
         this.Z.clear();
         this.T = null;
         this.Y = null;
-        this.dialog = this.G || this.importing || this.profiles.preview != null || this.h != null || !this.V.isEmpty() || this.h();
+        this.dialog = this.G || this.importing || this.profiles.exporting || this.profiles.preview != null || this.h != null || !this.V.isEmpty() || this.h();
         this.tab("My Configs", !this.d, () -> this.switchPage("My Configs"));
-        this.tab("Discover", this.d, () -> this.switchPage("Discover"));
         this.J = new TextField(this.d ? "Search this page of configs..." : "Search configs...", string -> {
             if (this.d) {
                 this.L.marketplaceQuery = string;
@@ -236,24 +236,6 @@ extends WorkspaceView {
                     this.focus(this.T);
                 }
             });
-            if (this.frame != null && !this.frame.columns()) {
-                this.H("More", () -> {
-                    this.G = true;
-                    this.scroll = 0;
-                    this.build();
-                });
-            } else {
-                this.H("Refresh shared", () -> this.profiles.refresh(false));
-                if (this.platform.profilesAllowed()) {
-                    this.H(this.profiles.experimental ? "Regular storage" : "Experimental storage", this::R);
-                }
-            }
-            if (!this.copied.isEmpty()) {
-                this.H("Copy share code", () -> {
-                    this.client().keyboard.setClipboard(this.copied);
-                    this.status = "Share code copied to clipboard.";
-                });
-            }
             this.H("Reset config", this.profiles::confirmReset);
         } else {
             this.H("Refresh", this.L::refresh);
@@ -308,14 +290,17 @@ extends WorkspaceView {
             ((Button)component).danger = this.H;
         } else if (this.profiles.preview != null) {
             this.profiles.buildPreview();
-        } else if (this.importing) {
-            this.heading("Import config", "Paste a share code. Nothing loads until you confirm.");
+        } else if (this.importing || this.profiles.exporting) {
+            boolean export = this.profiles.exporting;
+            this.heading(export ? "Export config" : "Import config", export ? "Choose a new file. Existing files are never overwritten." : "Choose a JSON file. Nothing loads until you confirm.");
             this.T = this.profiles.buildImport();
+            this.option("Browse...", "Or paste a file path above", () -> this.profiles.browse(export));
             this.footerButton("Cancel", () -> {
                 this.importing = false;
+                this.profiles.exporting = false;
                 this.build();
             });
-            this.footerButton((String)"Fetch preview", (Runnable)this::V).primary = true;
+            this.footerButton(export ? "Export" : "Preview", export ? this.profiles::exportFile : this.profiles::previewFile).primary = true;
         } else if (!this.V.isEmpty()) {
             switch (this.V) {
                 case "New": {
@@ -411,7 +396,7 @@ extends WorkspaceView {
             return;
         }
         this.reveal();
-        this.d = string.equals("Discover");
+        this.d = false;
         this.profiles.preview = null;
         this.importing = false;
         this.G = false;
@@ -505,6 +490,26 @@ extends WorkspaceView {
                     BlacklistLog.warn("API", "Invalid config response: {}", runtimeException.toString());
                 }
             }
+            this.build();
+        });
+    }
+
+    void fileTask(String message, java.util.concurrent.Callable<?> work, java.util.function.Consumer<Object> success) {
+        if (this.busy) return;
+        this.busy = true;
+        this.status = message;
+        this.build();
+        CompletableFuture<Object> future = CompletableFuture.supplyAsync(() -> {
+            try { return work.call(); }
+            catch (Exception ex) { throw new java.util.concurrent.CompletionException(ex); }
+        });
+        this.fileRequest.start(future, (result, failure) -> {
+            this.busy = false;
+            if (failure != null) {
+                Throwable cause = failure instanceof java.util.concurrent.CompletionException && failure.getCause() != null ? failure.getCause() : failure;
+                this.status = cause instanceof java.nio.file.FileAlreadyExistsException ? "File already exists. Choose a new name." : "File operation failed: " + cause.getMessage();
+                BlacklistLog.warn("Config", "Offline file operation failed: {}", cause.toString());
+            } else success.accept(result);
             this.build();
         });
     }
@@ -686,6 +691,8 @@ extends WorkspaceView {
     void suspend() {
         this.busy = false;
         this.g.cancel();
+        this.fileRequest.cancel();
+        this.profiles.exporting = false;
         super.suspend();
     }
 

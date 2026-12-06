@@ -31,6 +31,9 @@ final class PlatformProfiles {
     JsonObject selected;
     Profiles.Preview preview;
     boolean experimental;
+    boolean exporting;
+    String filePath = "";
+    String exportProfile = "";
 
     PlatformProfiles(PlatformScreen platformScreen) {
         this.Z = platformScreen;
@@ -48,15 +51,17 @@ final class PlatformProfiles {
     }
 
     TextField buildImport() {
-        return this.Z.field("BLACKLIST-XXXXXXXXXXXXXXXX", this.code, 32, string -> {
-            this.code = string;
-        });
+        return this.Z.field("Path to a .json config file", this.filePath, 1024, string -> this.filePath = string);
     }
 
     void buildPreview() {
         this.Z.heading("Import preview", this.preview.name());
         this.Z.text("Blacklist " + this.preview.blacklistVersion() + " \u00b7 Minecraft " + this.preview.minecraftVersion() + "\n" + this.preview.modules() + " modules, " + this.preview.enabled() + " enabled");
-        this.Z.text("Supported settings load. Unavailable settings stay saved. Saving does not change your active config.");
+        this.Z.text("Supported settings load. Unavailable settings stay saved. Saving does not change your active config. Loading may enable modules and keybinds.");
+        var enabled = this.preview.config().getAsJsonObject("modules").entrySet().stream()
+                .filter(e -> e.getValue().getAsJsonObject().has("enabled") && e.getValue().getAsJsonObject().get("enabled").getAsBoolean())
+                .map(java.util.Map.Entry::getKey).limit(12).toList();
+        if (!enabled.isEmpty()) this.Z.text("Enabled: " + String.join(", ", enabled) + (this.preview.enabled() > 12 ? " ..." : ""));
         this.Z.field("Local config name", this.localName, 32, string -> {
             this.localName = string;
         });
@@ -86,7 +91,7 @@ final class PlatformProfiles {
                     this.J(string2);
                 }
             });
-            this.Z.cardAction("Share", () -> this.z(string2));
+            this.Z.cardAction("Export", () -> this.export(string2));
             if (bl) continue;
             this.Z.cardAction("Delete", () -> this.x(string2));
         }
@@ -129,7 +134,7 @@ final class PlatformProfiles {
         if (this.Z.platform.profilesAllowed() && this.experimental) {
             this.Z.option("Upload experimental copy", "Send the saved file to experimental storage", () -> this.Z.confirm("Upload an experimental copy?\nSaved \u201c" + string + "\u201d goes to experimental storage.", "Upload", () -> this.m(string, true)));
         }
-        this.Z.option("Share", "Upload it and copy a share code", () -> this.z(string));
+        this.Z.option("Export file", "Save a copy to share without uploading", () -> this.export(string));
         this.Z.option("Duplicate", "Save a copy under a new name", () -> this.Z.named("Duplicate", string + " copy"));
         this.Z.option("Rename", "Change its name", () -> this.Z.named("Rename", string));
         if (!bl) {
@@ -406,5 +411,56 @@ final class PlatformProfiles {
     private /* synthetic */ void a() {
         this.saveImport(false);
     }
+    void export(String profile) {
+        this.Z.confirm("Export saved config?\nThe file can contain keybinds, server names or other personal text. Review it before sharing.", "Continue", () -> {
+            this.exportProfile = profile;
+            this.filePath = "";
+            this.exporting = true;
+            this.Z.build();
+        });
+    }
+
+    void browse(boolean save) {
+        this.Z.fileTask("Opening file picker...", () -> {
+            try (org.lwjgl.system.MemoryStack stack = org.lwjgl.system.MemoryStack.stackPush()) {
+                var filters = stack.mallocPointer(1);
+                filters.put(stack.UTF8("*.json")).flip();
+                String suggested = save ? exportProfile + ".json" : "";
+                return save ? org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_saveFileDialog("Export config", suggested, filters, "JSON config")
+                        : org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_openFileDialog("Import config", "", filters, "JSON config", false);
+            } catch (LinkageError | RuntimeException unavailable) {
+                throw new IllegalStateException("File picker unavailable; type or paste a path instead", unavailable);
+            }
+        }, result -> {
+            if (result != null && !result.isBlank()) this.filePath = (String)result;
+            this.Z.status = result == null ? "File selection cancelled" : "Path selected";
+        });
+    }
+
+    void previewFile() {
+        if (filePath.isBlank()) throw new IllegalArgumentException("Choose a config file first");
+        java.nio.file.Path path = java.nio.file.Path.of(filePath);
+        var modules = this.Z.registry();
+        this.Z.fileTask("Reading file...", () -> com.blacklist.config.ProfileFile.readFile(path, modules), result -> {
+            this.preview = (Profiles.Preview) result;
+            this.localName = this.preview.name();
+            this.Z.importing = false;
+            this.Z.status = "Review before saving locally";
+        });
+    }
+
+    void exportFile() {
+        if (filePath.isBlank()) throw new IllegalArgumentException("Choose an export destination first");
+        java.nio.file.Path path = java.nio.file.Path.of(filePath);
+        String profile = exportProfile;
+        JsonObject config;
+        try { config = this.Z.configs.readSavedProfile(profile); }
+        catch (IOException ex) { throw new IllegalStateException("Could not read saved config", ex); }
+        this.Z.fileTask("Exporting file...", () -> { com.blacklist.config.ProfileFile.exportFile(path, profile, config); return path; }, result -> {
+            this.exporting = false;
+            this.Z.status = "Exported to " + result;
+        });
+    }
+
 }
 
