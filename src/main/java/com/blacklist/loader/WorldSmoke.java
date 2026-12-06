@@ -140,7 +140,9 @@ public final class WorldSmoke {
             }
             travelTicks++;
             boolean smokeProp = SMOKE_PROPS[emoteIndex].equals("vape") || SMOKE_PROPS[emoteIndex].equals("yart");
-            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= (smokeProp ? 45 : 10)
+            boolean sceneProp = com.blacklist.render.emote.SceneProps.NAMES.contains(SMOKE_PROPS[emoteIndex]);
+            if (sceneProp && travelTicks == 34) screenshotPending = "world-scene-" + SMOKE_PROPS[emoteIndex] + ".png";
+            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= (smokeProp ? 45 : sceneProp ? 40 : 10)
                     && (!smokeProp || smokeEmitted.contains(SMOKE_PROPS[emoteIndex]))) {
                 BlacklistLog.info("Smoke", "Rendered emote prop {}", SMOKE_PROPS[emoteIndex]);
                 emotes.stop("smoke");

@@ -11,7 +11,7 @@ ROOT = Path('src/main/resources/assets/blacklist/emotes')
 # BODY y is in blocks; limb origins remain the model's own defaults.
 SCENES = {
  'bl_throne': ('BL Throne', {'y':.16}, {'pitch':-.22,'roll':-.14}, {'pitch':-.22,'roll':.14}, {'pitch':-1.32,'bend':.9}, {'pitch':-1.32,'bend':.9}, {'pitch':.06}, ('head','yaw',.15)),
- 'cloud_sleep': ('Cloud Sleep', {'y':.05,'roll':1.52,'z':.0}, {'pitch':-1.15,'roll':-.35}, {'pitch':-.9,'roll':.35}, {'pitch':.04}, {'pitch':-.05}, {'roll':.16}, ('body','y',.04)),
+ 'cloud_sleep': ('Cloud Sleep', {'y':-.78,'roll':1.52,'z':.0}, {'pitch':-1.15,'roll':-.35}, {'pitch':-.9,'roll':.35}, {'pitch':.04}, {'pitch':-.05}, {'roll':.16}, ('body','y',.04)),
  'hover': ('Hover', {'y':-.48}, {'pitch':-.25,'roll':-.6}, {'pitch':-.25,'roll':.6}, {'pitch':-1.0,'roll':.42,'bend':1.15}, {'pitch':-1.0,'roll':-.42,'bend':1.15}, {'pitch':.04}, ('body','y',.08)),
  'chill_bench': ('Chill Bench', {'y':.13}, {'pitch':-.24,'roll':-.2}, {'pitch':-.24,'roll':.2}, {'pitch':-1.25,'bend':.45}, {'pitch':-1.25,'bend':.45}, {'pitch':-.04}, ('rightLeg','pitch',.25)),
  'bl_wings': ('BL Wings', {'y':-.22,'pitch':-.35}, {'pitch':-.4,'roll':-1.0}, {'pitch':-.4,'roll':1.0}, {'pitch':.2}, {'pitch':-.2}, {'pitch':-.1}, ('body','y',.08)),
