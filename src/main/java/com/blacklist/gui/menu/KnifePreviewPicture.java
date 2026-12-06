@@ -40,7 +40,10 @@ public final class KnifePreviewPicture {
             stack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-45));
             stack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(yaw));
             stack.scale(1.0f, -1.0f, 1.0f);
-            stack.translate(0.0f, -.25f, 0.0f);
+            // M9 is appreciably longer than the folding knives; fit its tip and
+            // handle inside the same preview card without cropping either end.
+            if (kind == KnifeKind.M9) stack.scale(.78f, .78f, .78f);
+            stack.translate(0.0f, kind == KnifeKind.M9 ? -.33f : -.25f, 0.0f);
             rc.renderPreview(kind, finish, stack, buffers);
         });
         context.addPlayerSkin(model, Identifier.ofVanilla("textures/entity/player/wide/steve.png"),
