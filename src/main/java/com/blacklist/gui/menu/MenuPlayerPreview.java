@@ -110,12 +110,12 @@ public final class MenuPlayerPreview {
         int naturalCenter = Math.round(layout.centerX() + (float)frame.xOffset());
         double d = MenuCosmetics.halfSpan(list, preview);
         String prop = MenuEmotePreview.selected() == null ? null : MenuEmotePreview.selected().prop();
-        double emoteSpan = "maybach".equals(prop) ? 1.75 : ("crypto_rock".equals(prop) ? 1.2 : .85);
+        double emoteSpan = "maybach".equals(prop) ? 1.75 : (("crypto_rock".equals(prop) || com.blacklist.render.emote.SceneProps.NAMES.contains(prop)) ? 1.35 : .85);
         double rise = MenuCosmetics.rise(list, preview);
         var fit = MenuEmoteLayout.fit(cinematicLayout.width(), cinematicLayout.height(),
                 cinematicLayout.navigation(0).x() + cinematicLayout.menuWidth(), naturalCenter,
                 MenuPlayerPresentation.pictureTop(layout, rise), box.y() + box.height(), layout.scale(),
-                Math.max(d, emoteSpan), rise);
+                Math.max(d, emoteSpan), rise + (com.blacklist.render.emote.SceneProps.NAMES.contains(prop) ? .65 : 0));
         int n3 = fit.centerX();
         int n5 = fit.left();
         int n6 = fit.top();

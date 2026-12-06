@@ -84,6 +84,14 @@ public final class g9 {
         g cached = j.get(string2);
         if (cached != null && cached.m == (long)PostEffects.resourceGeneration) return cached;
         ResourceManager resources = MinecraftClient.getInstance().getResourceManager();
+        if (com.blacklist.render.emote.SceneProps.NAMES.contains(string2)) {
+            Identifier texture = g9.E("textures/gui/emotes/scene-white.png");
+            ShaderManager.check(d);
+            RenderLayer layer = n.computeIfAbsent(string2, name -> RenderLayer.of("blacklist_emote_scene_" + name, RenderSetup.builder(d).texture("Sampler0", texture).build()));
+            g result = new g(com.blacklist.render.emote.SceneProps.build(string2), layer, PostEffects.resourceGeneration);
+            j.put(string2, result);
+            return result;
+        }
         Identifier texture = g9.E(X + string2 + "/albedo.png");
         try (InputStream input = resources.getResourceOrThrow(g9.E(X + string2 + "/mesh.bin")).getInputStream()) {
             resources.getResourceOrThrow(texture);
@@ -187,8 +195,11 @@ public final class g9 {
             int[] nArray = ((PropMesh.Part)g10.b.parts().get(i2)).colors();
             int[] nArray2 = g10.R[i2];
             for (int i3 = 0; i3 < nArray.length; ++i3) {
-                int n3 = Math.round((float)(nArray[i3] & 0xFF) * f2);
-                nArray2[i3] = 0xFF000000 | n3 << 16 | n3 << 8 | n3;
+                int color = nArray[i3];
+                int red = Math.round((color >> 16 & 255) * f2);
+                int green = Math.round((color >> 8 & 255) * f2);
+                int blue = Math.round((color & 255) * f2);
+                nArray2[i3] = 0xFF000000 | red << 16 | green << 8 | blue;
             }
         }
         g10.E = n2;

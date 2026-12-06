@@ -10,6 +10,7 @@ import net.minecraft.client.util.math.MatrixStack;
 public final class MenuEmotePreview {
     private static int selected = -1;
     private static long started;
+    private static int smokeTick = -1;
     private static final float[] sample = new float[EmoteAnimation.VALUES];
     private MenuEmotePreview() {}
 
@@ -24,6 +25,14 @@ public final class MenuEmotePreview {
     public static void select(EmoteCatalog.Entry entry) {
         selected = entry == null ? -1 : MenuEmoteCatalog.ENTRIES.indexOf(entry);
         started = System.nanoTime();
+        smokeTick = -1;
+    }
+
+    /** Deterministic CI screenshots of real model, pose and prop together. */
+    public static void selectForSmoke(EmoteCatalog.Entry entry, int tick) {
+        if (!Boolean.getBoolean("blacklist.smoke.mainMenu")) throw new IllegalStateException("Smoke only");
+        select(entry);
+        smokeTick = tick;
     }
 
     public static float[] sample() { return sample; }
@@ -32,7 +41,7 @@ public final class MenuEmotePreview {
         if (entry == null) return 0;
         EmoteAnimation animation = EmoteCatalog.load(entry);
         if (animation == null) return 0;
-        double ticks = Math.max(0, (System.nanoTime() - started) / 50_000_000.0);
+        double ticks = smokeTick >= 0 ? smokeTick : Math.max(0, (System.nanoTime() - started) / 50_000_000.0);
         return animation.loop ? animation.cycle((int)ticks, (float)(ticks % 1)) : (float)((ticks % Math.max(1, animation.endTick + 1)) / Math.max(1, animation.endTick + 1));
     }
 
@@ -40,13 +49,14 @@ public final class MenuEmotePreview {
         selected++;
         if (selected >= MenuEmoteCatalog.ENTRIES.size()) selected = -1;
         started = System.nanoTime();
+        smokeTick = -1;
     }
 
     public static boolean apply(BipedEntityModel<?> model) {
         if (selected < 0) return false;
         EmoteAnimation animation = EmoteCatalog.load(MenuEmoteCatalog.ENTRIES.get(selected));
         if (animation == null) return false;
-        double ticks = (System.nanoTime() - started) / 50_000_000.0;
+        double ticks = smokeTick >= 0 ? smokeTick : (System.nanoTime() - started) / 50_000_000.0;
         int tick = animation.loop ? (int)ticks : (int)(ticks % Math.max(1, animation.endTick + 1));
         animation.sample(tick, (float)(ticks - Math.floor(ticks)), sample);
         EmotePose.apply(model, sample, 1.0f);

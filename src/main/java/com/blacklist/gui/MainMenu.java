@@ -91,6 +91,8 @@ implements DashboardScreen {
     private boolean firstFrameLogged;
     private boolean smokeEntrySent;
     private boolean smokeActiveFrameLogged;
+    private int smokeSceneIndex = -1;
+    private int smokeSceneFrame;
     private static String smokeScreenshotPending;
     public static String takeSmokeScreenshotRequest() {
         String pending = smokeScreenshotPending;
@@ -267,10 +269,29 @@ implements DashboardScreen {
                     MenuEmotePreview.next();
                     com.blacklist.loader.WorldSmoke.begin(this.client);
                 } else {
-                    if (!com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.isEmpty())
-                        throw new IllegalStateException("Menu smoke needs updated menu emote checks");
+                    if (com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.size() != 10 ||
+                            com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.stream().anyMatch(e -> e.label().equals("Maybach Bounce")))
+                        throw new IllegalStateException("Menu scene catalog incomplete or contains old world emotes");
                     BlacklistLog.info("Menu", "Smoke: world emotes excluded from menu");
-                    this.client.scheduleStop();
+                    smokeSceneIndex = 0;
+                    MenuEmotePreview.selectForSmoke(com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(0), 42);
+                }
+            }
+            if (smokeSceneIndex >= 0 && !Boolean.getBoolean("blacklist.smoke.world")) {
+                var scene = com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(smokeSceneIndex);
+                ++smokeSceneFrame;
+                if (smokeSceneFrame == 8) {
+                    if (!com.blacklist.gui.menu.MenuEmoteProps.smokeRendered(scene.prop()))
+                        throw new IllegalStateException("Menu scene prop was not rendered: " + scene.label());
+                    smokeScreenshotPending = "menu-scene-" + scene.prop() + ".png";
+                    BlacklistLog.info("Menu", "Smoke: scene {} rendered", scene.label());
+                } else if (smokeSceneFrame >= 10) {
+                    smokeSceneFrame = 0;
+                    if (++smokeSceneIndex == com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.size()) {
+                        smokeSceneIndex = -1;
+                        MenuEmotePreview.select(null);
+                        this.client.scheduleStop();
+                    } else MenuEmotePreview.selectForSmoke(com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(smokeSceneIndex), 42);
                 }
             }
         }
