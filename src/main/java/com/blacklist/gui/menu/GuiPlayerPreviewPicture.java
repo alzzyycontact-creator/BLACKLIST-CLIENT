@@ -10,6 +10,7 @@ import com.blacklist.render.roblox.KorbloxLook;
 import java.util.List;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.ScreenRect;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
 import net.minecraft.client.render.entity.model.LoadedEntityModels;
@@ -18,6 +19,7 @@ import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.entity.player.PlayerSkinType;
 import net.minecraft.entity.player.SkinTextures;
 import net.minecraft.util.Identifier;
+import org.joml.Matrix3x2fc;
 
 /**
  * Compact interactive 3D player & cosmetics showcase renderer for the modern ClickGUI.
@@ -49,7 +51,7 @@ public final class GuiPlayerPreviewPicture {
     }
 
     public void draw(DrawContext context, int x, int y, int width, int height, double mouseX, double mouseY, int accentColor) {
-        if (width < 24 || height < 40) {
+        if (width < 20 || height < 32) {
             return;
         }
         MinecraftClient client = MinecraftClient.getInstance();
@@ -60,15 +62,15 @@ public final class GuiPlayerPreviewPicture {
         Wings.Preview wings = MenuCosmetics.wings();
         double rise = MenuCosmetics.rise(hats, wings);
 
-        int padX = 4;
-        int padTop = 6;
-        int padBottom = 10;
+        int padX = 3;
+        int padTop = 4;
+        int padBottom = 6;
         int innerW = Math.max(16, width - padX * 2);
         int innerH = Math.max(24, height - padTop - padBottom);
         int centerX = x + width / 2;
-        int floorY = y + height - padBottom - 4;
+        int floorY = y + height - padBottom - 2;
 
-        drawPedestal(context, centerX, floorY, Math.min(innerW * 0.36f, 34.0f), accentColor);
+        drawPedestal(context, centerX, floorY, Math.min(innerW * 0.36f, 30.0f), accentColor);
 
         float ageInTicks = (float) ((System.nanoTime() / 1_000_000L) % 360_000L) / 50.0f;
         float dx = (float) (mouseX - centerX);
@@ -93,25 +95,26 @@ public final class GuiPlayerPreviewPicture {
                         MenuCosmetics.cape(skin), hats, wings, MenuCosmetics.headless(), korblox, pose, this.capeModel));
                 model.carry(0.0f, 0.0f, 0.0f);
 
-                double effectiveBlocksTall = 2.28 + Math.min(0.55, rise * 0.85);
-                float scale = (float) Math.min(innerH / effectiveBlocksTall, innerW / 1.35);
-                int side = Math.max(innerW, innerH);
-                int picLeft = centerX - side / 2;
-                int picBottom = floorY + Math.round(0.08f * scale);
-                int picTop = picBottom - side;
-                context.addPlayerSkin(
-                        (PlayerEntityModel) model,
-                        skin.body().texturePath(),
-                        scale,
-                        0.0f,
-                        this.bodyYaw,
-                        -1.0625f,
-                        picLeft,
-                        picTop,
-                        picLeft + side,
-                        picBottom);
+                // Transform logical GUI coordinates into screen-space coordinates for addPlayerSkin
+                ScreenRect stageRect = new ScreenRect(x + padX, y + padTop, innerW, innerH)
+                        .transform((Matrix3x2fc) context.getMatrices());
+                if (stageRect.width() > 4 && stageRect.height() > 8) {
+                    double effectiveBlocksTall = 2.25 + Math.min(0.55, rise * 0.85);
+                    float screenScale = (float) Math.min(stageRect.height() / effectiveBlocksTall, stageRect.width() / 1.2);
+                    context.addPlayerSkin(
+                            (PlayerEntityModel) model,
+                            skin.body().texturePath(),
+                            screenScale,
+                            0.0f,
+                            this.bodyYaw,
+                            -1.02f,
+                            stageRect.getLeft(),
+                            stageRect.getTop(),
+                            stageRect.getRight(),
+                            stageRect.getBottom());
+                }
             } else {
-                int portrait = Math.min(40, Math.min(innerW, innerH) / 2);
+                int portrait = Math.min(36, Math.min(innerW, innerH) / 2);
                 this.avatar.draw(context, centerX - portrait / 2, y + (height - portrait) / 2, portrait);
             }
         } finally {

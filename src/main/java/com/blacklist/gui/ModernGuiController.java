@@ -650,31 +650,35 @@ final class ModernGuiController {
         GlassUi.round(ctx, x, y, w, h, Theme.RADIUS_CARD, cardBg);
         RoundedUi.rim(ctx, x, y, w, h, Theme.RADIUS_CARD, alpha(acc, 110), alpha(Theme.BORDER, 115));
 
-        FontManager.uiDraw(ctx, "COSMETICS", x + 10, y + 9, Theme.TEXT, FontManager.Role.BODY);
-
-        int tabRight = x + w - 8;
+        int tabRight = x + w - 6;
         for (int i = COSMETIC_TABS.length - 1; i >= 0; --i) {
             String t = COSMETIC_TABS[i];
-            int tw = FontManager.uiWidth(t, FontManager.Role.HELP) + 10;
+            int tw = FontManager.uiWidth(t, FontManager.Role.HELP) + 8;
             tabRight -= tw;
             boolean active = cosmeticSubTab == i;
             if (active) {
                 GlassUi.round(ctx, tabRight, y + 6, tw, 16, 4, alpha(acc, 48));
                 GlassUi.round(ctx, tabRight + 3, y + 21, tw - 6, 2, 1, acc);
             }
-            FontManager.uiDraw(ctx, t, tabRight + 5, y + 6 + (16 - FontManager.Role.HELP.height()) / 2,
+            FontManager.uiDraw(ctx, t, tabRight + 4, y + 6 + (16 - FontManager.Role.HELP.height()) / 2,
                     active ? acc : Theme.MUTED, FontManager.Role.HELP);
             int idx = i;
             hitZones.add(new HitZone(tabRight, y + 5, tw, 18, () -> {
                 GuiSounds.play(GuiSounds.Cue.CLICK);
                 cosmeticSubTab = idx;
             }, null));
-            tabRight -= 3;
+            tabRight -= 2;
+        }
+        int titleRoom = tabRight - (x + 8);
+        if (titleRoom >= FontManager.uiWidth("COSMETICS", FontManager.Role.BODY) + 4) {
+            FontManager.uiDraw(ctx, "COSMETICS", x + 8, y + 9, Theme.TEXT, FontManager.Role.BODY);
+        } else if (titleRoom >= 14) {
+            UiIcons.draw(ctx, UiIcons.named("sparkles"), x + 8, y + 8, 12, acc);
         }
 
         int stageTop = y + 26;
-        int controlsH = Math.min(104, Math.max(82, h / 2));
-        int stageH = Math.max(64, h - 26 - controlsH - 6);
+        int controlsH = Math.min(114, Math.max(96, h / 2 + 8));
+        int stageH = Math.max(58, h - 26 - controlsH - 6);
         int innerW = w - 16;
         int halfW = (innerW - 6) / 2;
 
@@ -731,38 +735,38 @@ final class ModernGuiController {
             GuiSounds.play(sm.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
         }, () -> bridge.selectModule(sm)));
 
-        int cy = y + 26;
+        int cy = y + 24;
         List<String> models = sm.model.getVisibleModes();
         int visibleCards = Math.max(2, Math.min(3, (w - 38) / 56));
         knifeCarouselOffset = Math.clamp(knifeCarouselOffset, 0, Math.max(0, models.size() - visibleCards));
 
-        drawSmallArrow(ctx, x, cy, 16, 38, "<", mouseX, mouseY, acc, () -> {
+        drawSmallArrow(ctx, x, cy, 15, 34, "<", mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CLICK);
             knifeCarouselOffset = Math.max(0, knifeCarouselOffset - 1);
         });
-        drawSmallArrow(ctx, x + w - 16, cy, 16, 38, ">", mouseX, mouseY, acc, () -> {
+        drawSmallArrow(ctx, x + w - 15, cy, 15, 34, ">", mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CLICK);
             knifeCarouselOffset = Math.min(Math.max(0, models.size() - visibleCards), knifeCarouselOffset + 1);
         });
 
-        int cardsAreaW = w - 38;
+        int cardsAreaW = w - 34;
         int cardW = (cardsAreaW - (visibleCards - 1) * 4) / visibleCards;
-        int cx = x + 19;
+        int cx = x + 17;
         for (int i = 0; i < visibleCards && knifeCarouselOffset + i < models.size(); ++i) {
             String mode = models.get(knifeCarouselOffset + i);
             boolean active = mode.equals(sm.model.getValue());
-            GlassUi.round(ctx, cx, cy, cardW, 38, 5, active ? alpha(acc, 54) : alpha(Theme.PANEL, 185));
-            RoundedUi.rim(ctx, cx, cy, cardW, 38, 5,
+            GlassUi.round(ctx, cx, cy, cardW, 34, 5, active ? alpha(acc, 54) : alpha(Theme.PANEL, 185));
+            RoundedUi.rim(ctx, cx, cy, cardW, 34, 5,
                     active ? acc : alpha(Theme.BORDER, 110),
                     active ? alpha(acc, 160) : alpha(Theme.BORDER, 90));
             KnifeKind kind = KnifeKind.named(mode);
-            UiIcons.draw(ctx, UiIcons.named(kind.nativeSwing() ? "sparkles" : "swords"), cx + (cardW - 12) / 2, cy + 6, 12,
+            UiIcons.draw(ctx, UiIcons.named(kind.nativeSwing() ? "sparkles" : "swords"), cx + (cardW - 11) / 2, cy + 4, 11,
                     active ? acc : Theme.MUTED);
             String shortName = shortKnifeName(sm.model.getModeLabel(mode));
             String clipped = FontManager.uiEllipsis(shortName, cardW - 6, FontManager.Role.HELP);
             FontManager.uiDraw(ctx, clipped, cx + (cardW - FontManager.uiWidth(clipped, FontManager.Role.HELP)) / 2,
-                    cy + 22, active ? Theme.TEXT : Theme.MUTED, FontManager.Role.HELP);
-            hitZones.add(new HitZone(cx, cy, cardW, 38, () -> {
+                    cy + 19, active ? Theme.TEXT : Theme.MUTED, FontManager.Role.HELP);
+            hitZones.add(new HitZone(cx, cy, cardW, 34, () -> {
                 GuiSounds.play(GuiSounds.Cue.CLICK);
                 sm.model.setValue(mode);
                 if (!sm.isEnabled()) {
@@ -773,28 +777,30 @@ final class ModernGuiController {
             cx += cardW + 4;
         }
 
-        int fy = cy + 43;
+        int fy = cy + 37;
         List<String> finishes = sm.finish.getVisibleModes();
-        int fx = x;
+        int cols = w >= 250 ? finishes.size() : 4;
         int chipGap = 3;
-        int chipW = Math.max(24, (w - (finishes.size() - 1) * chipGap) / Math.max(1, finishes.size()));
-        for (String fin : finishes) {
+        int chipW = Math.max(18, (w - (cols - 1) * chipGap) / Math.max(1, cols));
+        for (int i = 0; i < finishes.size(); ++i) {
+            String fin = finishes.get(i);
+            int fx = x + (i % cols) * (chipW + chipGap);
+            int rowY = fy + (i / cols) * 18;
             boolean active = fin.equals(sm.finish.getValue());
             int swatch = finishColor(fin);
-            GlassUi.round(ctx, fx, fy, chipW, 20, 4, active ? alpha(acc, 55) : alpha(Theme.PANEL, 175));
-            RoundedUi.rim(ctx, fx, fy, chipW, 20, 4,
+            GlassUi.round(ctx, fx, rowY, chipW, 16, 4, active ? alpha(acc, 55) : alpha(Theme.PANEL, 175));
+            RoundedUi.rim(ctx, fx, rowY, chipW, 16, 4,
                     active ? acc : alpha(Theme.BORDER, 95),
                     active ? acc : alpha(Theme.BORDER, 95));
-            Render2D.circle(ctx, fx + 7, fy + 10, 3, swatch);
-            String fl = FontManager.uiEllipsis(fin, Math.max(1, chipW - 14), FontManager.Role.HELP);
-            FontManager.uiDraw(ctx, fl, fx + 12, fy + (20 - FontManager.Role.HELP.height()) / 2,
+            Render2D.circle(ctx, fx + 6, rowY + 8, 3, swatch);
+            String fl = FontManager.uiEllipsis(fin, Math.max(1, chipW - 12), FontManager.Role.HELP);
+            FontManager.uiDraw(ctx, fl, fx + 11, rowY + (16 - FontManager.Role.HELP.height()) / 2,
                     active ? Theme.TEXT : Theme.MUTED, FontManager.Role.HELP);
-            hitZones.add(new HitZone(fx, fy, chipW, 20, () -> {
+            hitZones.add(new HitZone(fx, rowY, chipW, 16, () -> {
                 GuiSounds.play(GuiSounds.Cue.CLICK);
                 sm.finish.setValue(fin);
                 MenuServices.saveCurrentProfileLater();
             }, null));
-            fx += chipW + chipGap;
         }
     }
 

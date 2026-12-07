@@ -78,6 +78,8 @@ public final class WorldSmoke {
             stage = 2;
             ((CreateWorldSmokeAccessor)screen).blacklist$createSmokeWorld();
         } else if (stage == 2 && client.player != null && client.world != null && client.currentScreen == null) {
+            client.getTutorialManager().setStep(net.minecraft.client.tutorial.TutorialStep.NONE);
+            client.getToastManager().clear();
             stage = 20;
             var gui = com.blacklist.gui.ClickGui.settings(null, "Interface");
             client.setScreen(gui);
@@ -294,7 +296,7 @@ public final class WorldSmoke {
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Category Panels";
                 var panelsGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(panelsGui);
-                panelsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.JumpReset.class));
+                panelsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.AimAssist.class));
                 stage = 56; travelTicks = 0;
             }
         } else if (stage == 56) {
