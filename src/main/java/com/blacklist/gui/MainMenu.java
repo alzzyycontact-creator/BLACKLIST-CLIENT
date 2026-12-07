@@ -87,7 +87,7 @@ implements DashboardScreen {
     private boolean w;
     private boolean Q;
     private boolean S;
-    private ButtonWidget menuEmote;
+
     private boolean firstFrameLogged;
     private boolean smokeEntrySent;
     private boolean smokeActiveFrameLogged;
@@ -140,9 +140,6 @@ implements DashboardScreen {
             if (!(element instanceof MainMenuButton) || (mainMenuButton = (MainMenuButton)element) == this.h) continue;
             this.j.add(mainMenuButton);
         }
-        this.menuEmote = this.addDrawableChild(ButtonWidget.builder(Text.literal("Emote: " + MenuEmotePreview.label()), button -> {
-            this.client.setScreen(new com.blacklist.gui.menu.MenuEmoteScreen(this));
-        }).dimensions(Math.max(8, this.width - 164), Math.max(8, this.height - 30), 156, 20).build());
         this.g = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Press to enter"), MainMenuButton.Kind.PRIMARY, this::b, MenuEntrance.prompt(this.width, this.height)));
         this.W = UpdateLayout.notice(this.width, this.height);
         this.K = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"View update"), MainMenuButton.Kind.SECONDARY, () -> {
@@ -222,10 +219,6 @@ implements DashboardScreen {
         }
         boolean bl = !this.b.held() && (this.C.active() || this.C.waiting());
         this.d(bl ? n : -1, bl ? n2 : -1);
-        if (this.menuEmote != null) {
-            this.menuEmote.visible = this.menuEmote.active = this.C.active();
-            this.menuEmote.setMessage(Text.literal("Emote: " + MenuEmotePreview.label()));
-        }
         super.render(drawContext, bl ? n : -1, bl ? n2 : -1, f);
         this.b.drawCarried(drawContext);
         if (this.b.held()) {
@@ -593,10 +586,6 @@ implements DashboardScreen {
             }
             return true;
         }
-        if (this.menuEmote != null && this.menuEmote.visible
-                && click2.x() >= this.menuEmote.getX() && click2.x() < this.menuEmote.getX() + this.menuEmote.getWidth()
-                && click2.y() >= this.menuEmote.getY() && click2.y() < this.menuEmote.getY() + this.menuEmote.getHeight()
-                && super.mouseClicked(click2, bl)) return true;
         if (KeyCodes.button(click2) == 0 && this.b.grab(click2.x(), click2.y())) {
             this.Q = true;
                 this.blur();

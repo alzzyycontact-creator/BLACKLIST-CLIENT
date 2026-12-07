@@ -17,7 +17,6 @@
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.InputBinding;
-import com.blacklist.gui.EmoteWheelScreen;
 import com.blacklist.loader.EmotePlayback;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
@@ -176,11 +175,7 @@ extends Module {
     @Override
     public void onDisable() {
         Object object;
-        Object object2 = Emotes.getMc().currentScreen;
-        if (object2 instanceof EmoteWheelScreen) {
-            object = (EmoteWheelScreen)object2;
-            ((EmoteWheelScreen)object).close();
-        }
+        Object object2;
         object = IdleEmote.getInstance();
         if (this.J() && object != null && ((Module)object).isRuntimeActive()) {
             return;
@@ -193,12 +188,7 @@ extends Module {
 
     @Override
     public void onTick() {
-        MinecraftClient minecraftClient = Emotes.getMc();
         boolean bl = this.h();
-        if (bl && !this.x && minecraftClient.currentScreen == null && minecraftClient.getOverlay() == null && minecraftClient.isWindowFocused() && minecraftClient.player != null && minecraftClient.player.isAlive()) {
-            minecraftClient.setScreen((Screen)new EmoteWheelScreen(this));
-            BlacklistLog.debug("Emotes", "Wheel opened", new Object[0]);
-        }
         this.x = bl;
         this.I();
     }
@@ -248,7 +238,7 @@ extends Module {
         boolean bl2 = false;
         if (bl) {
             Screen screen = Emotes.getMc().currentScreen;
-            bl2 = screen == null || screen instanceof ChatScreen || screen instanceof EmoteWheelScreen;
+            bl2 = screen == null || screen instanceof ChatScreen;
         }
         emotePlayback.extract(playerEntityRenderState, f, bl, bl2);
     }

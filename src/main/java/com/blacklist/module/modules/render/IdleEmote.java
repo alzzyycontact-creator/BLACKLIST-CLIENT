@@ -9,7 +9,6 @@
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.Swings;
-import com.blacklist.gui.EmoteWheelScreen;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
@@ -94,9 +93,6 @@ extends Module {
     private boolean c(ClientPlayerEntity clientPlayerEntity) {
         PlayerInput playerInput = clientPlayerEntity.input.playerInput;
         if (playerInput.forward() || playerInput.backward() || playerInput.left() || playerInput.right() || playerInput.jump() || playerInput.sneak()) {
-            return false;
-        }
-        if (IdleEmote.getMc().currentScreen instanceof EmoteWheelScreen) {
             return false;
         }
         YartHit yartHit = YartHit.getInstance();
