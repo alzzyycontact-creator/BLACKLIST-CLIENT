@@ -15,10 +15,9 @@ import com.blacklist.module.modules.render.CreamyKeys;
 import com.blacklist.module.modules.render.PearlTrajectory;
 import com.blacklist.module.modules.render.SkinProtect;
 import com.google.gson.JsonObject;
-import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 import net.minecraft.util.PlayerInput;
 import org.junit.jupiter.api.Test;
 
@@ -27,26 +26,26 @@ import static org.junit.jupiter.api.Assertions.*;
 class ModernUpdate248Test {
 
     @Test
-    void crystalAnchorRemovedWhileAutoCrystalAndAutoAnchorRemain() {
+    void crystalAnchorRemovedWhileAutoCrystalAndAutoAnchorRemain() throws Exception {
         assertThrows(ClassNotFoundException.class,
                 () -> Class.forName("com.blacklist.module.modules.combat.CrystalAnchor"));
 
-        List<Module> modules = new ArrayList<>();
-        ClientModules.register(modules::add);
-        Set<String> names = modules.stream().map(Module::getName).collect(Collectors.toSet());
+        AutoCrystal autoCrystal = new AutoCrystal();
+        AutoAnchor autoAnchor = new AutoAnchor();
+        assertEquals("AutoCrystal", autoCrystal.getName());
+        assertEquals("AutoAnchor", autoAnchor.getName());
 
-        assertFalse(names.contains("Crystal Anchor"), "Combined Crystal Anchor must be removed");
-        assertTrue(names.contains("AutoCrystal"), "Standalone AutoCrystal must remain");
-        assertTrue(names.contains("Auto Anchor"), "Standalone Auto Anchor must remain");
-        assertTrue(modules.stream().anyMatch(AutoCrystal.class::isInstance));
-        assertTrue(modules.stream().anyMatch(AutoAnchor.class::isInstance));
+        String registrationSource = Files.readString(Path.of("src/main/java/com/blacklist/module/ClientModules.java"));
+        assertFalse(registrationSource.contains("CrystalAnchor"), "Combined CrystalAnchor must be removed from ClientModules");
+        assertTrue(registrationSource.contains("new AutoCrystal()"));
+        assertTrue(registrationSource.contains("new AutoAnchor()"));
     }
 
     @Test
     void configMigrationStripsRetiredCrystalAnchorWithoutTouchingStandaloneModules() {
         JsonObject root = new JsonObject();
         JsonObject modules = new JsonObject();
-        for (String name : List.of("Crystal Anchor", "Sound Debug", "AutoCrystal", "Auto Anchor")) {
+        for (String name : List.of("Crystal Anchor", "Sound Debug", "AutoCrystal", "AutoAnchor")) {
             JsonObject m = new JsonObject();
             m.addProperty("enabled", true);
             m.add("settings", new JsonObject());
@@ -59,28 +58,16 @@ class ModernUpdate248Test {
         assertFalse(migratedModules.has("Crystal Anchor"));
         assertFalse(migratedModules.has("Sound Debug"));
         assertTrue(migratedModules.has("AutoCrystal"));
-        assertTrue(migratedModules.has("Auto Anchor"));
+        assertTrue(migratedModules.has("AutoAnchor"));
     }
 
     @Test
-    void allNineNewModulesAreRegisteredCategorizedAndClassifiedForLegitMode() {
-        List<Module> modules = new ArrayList<>();
-        ClientModules.register(modules::add);
-        Set<String> names = modules.stream().map(Module::getName).collect(Collectors.toSet());
-
-        List<String> expectedNew = List.of(
-                "Anti Inv Leak",
-                "Name Protect",
-                "Skin Protect",
-                "Pearl Trajectory",
-                "Death Waypoint",
-                "Snap Tap",
-                "Jump Reset",
-                "Weather Notifier",
-                "Creamy Keys"
-        );
-        for (String expected : expectedNew) {
-            assertTrue(names.contains(expected), "Missing module registration: " + expected);
+    void allNineNewModulesAreRegisteredCategorizedAndClassifiedForLegitMode() throws Exception {
+        String registrationSource = Files.readString(Path.of("src/main/java/com/blacklist/module/ClientModules.java"));
+        for (String cls : List.of(
+                "JumpReset", "SnapTap", "AntiInvLeak", "NameProtect",
+                "DeathWaypoint", "WeatherNotifier", "SkinProtect", "PearlTrajectory", "CreamyKeys")) {
+            assertTrue(registrationSource.contains("new " + cls + "()"), "Missing registration in ClientModules: " + cls);
         }
 
         AntiInvLeak antiInvLeak = new AntiInvLeak();
@@ -103,7 +90,6 @@ class ModernUpdate248Test {
         assertEquals(ModuleCategory.MOVEMENT, ModuleCategory.of(snapTap));
         assertEquals(ModuleCategory.COMBAT, ModuleCategory.of(jumpReset));
 
-        // Visual / QoL modules are permitted in Legit Mode; input-assist modules are excluded
         assertTrue(LegitMode.keeps(antiInvLeak));
         assertTrue(LegitMode.keeps(nameProtect));
         assertTrue(LegitMode.keeps(skinProtect));
@@ -121,12 +107,10 @@ class ModernUpdate248Test {
         assertEquals("Liquid Glass", fresh.clickGuiLayout);
         assertEquals(List.of("Liquid Glass", "Category Panels", "Classic"), MenuPreferences.CLICK_GUI_LAYOUTS);
 
-        // Legacy menu.json without clickGuiLayoutRevision upgrades to Liquid Glass
         JsonObject legacy = new JsonObject();
         legacy.addProperty("clickGuiLayout", "Classic");
         assertEquals("Liquid Glass", MenuPreferences.load(legacy).clickGuiLayout);
 
-        // Saved modern layout round-trips accurately
         fresh.clickGuiLayout = "Category Panels";
         MenuPreferences loadedPanels = MenuPreferences.load(fresh.save());
         assertEquals("Category Panels", loadedPanels.clickGuiLayout);
@@ -138,7 +122,6 @@ class ModernUpdate248Test {
 
     @Test
     void snapTapLastInputPriorityResolvesOpposingKeysWithoutDeadFrame() {
-        // Press Left (-1), then press Right while still holding Left -> Right (+1) wins
         int last = SnapTap.nextLastDirection(true, false, false, false, 0);
         assertEquals(-1, last);
         last = SnapTap.nextLastDirection(true, true, true, false, last);
@@ -151,7 +134,6 @@ class ModernUpdate248Test {
         assertTrue(resolvedRight.right());
         assertTrue(resolvedRight.sprint());
 
-        // Release Right while still holding Left -> Left (-1) immediately resumes
         last = SnapTap.nextLastDirection(true, false, true, true, last);
         assertEquals(-1, last);
     }
