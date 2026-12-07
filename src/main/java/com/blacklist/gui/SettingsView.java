@@ -331,6 +331,10 @@ extends WorkspaceView {
             PostEffects.radius = d.floatValue();
         });
         this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
+        ModeSetting layoutSetting = new ModeSetting("Layout", "Choose between Liquid Glass (3-column), Category Panels (multi-column), or Classic sidebar", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
+        layoutSetting.onChange(string -> this.r(() -> {
+            menuPreferences.clickGuiLayout = string;
+        }));
         KeybindSetting keybindSetting = new KeybindSetting("ClickUI keybind", "Open or close ClickUI with a key or a middle or side mouse button. Escape/Delete clears the binding; right click restores Right Shift.", 344).withoutPrimaryButtons();
         keybindSetting.setValue(MenuServices.getClickUiKey());
         keybindSetting.onChange(MenuServices::setClickUiKey);
@@ -340,7 +344,7 @@ extends WorkspaceView {
         }));
         Button button2 = new Button("Reset scale", () -> numberSetting8.setValue(80.0));
         button2.outlined = true;
-        this.G("ClickUI", "Shortcut and size of the client interface.", new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
+        this.G("ClickUI", "Layout, shortcut and size of the client interface.", new SettingControl(layoutSetting), new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
         BooleanSetting booleanSetting5 = new BooleanSetting("Custom main menu", "Use the client title screen and menu backgrounds instead of vanilla", menuPreferences.customMenu);
         booleanSetting5.onChange(bl -> {
             this.r(() -> {

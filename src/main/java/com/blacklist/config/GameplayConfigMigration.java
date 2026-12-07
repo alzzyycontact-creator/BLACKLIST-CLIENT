@@ -29,7 +29,7 @@ import java.util.stream.Stream;
  * Duplicate member names - consider using --renamedupmembers true
  */
 public final class GameplayConfigMigration {
-    private static final List<String> G = List.of("NameProtect", "AntiAFK", "Aimbot", "LongJump", "Spider", "Velocity", "Grim anti-KB", "Derp", "Spin", "Particles", "NoHurtCam", "FastEat", "Render Animations");
+    private static final List<String> G = List.of("NameProtect", "AntiAFK", "Aimbot", "LongJump", "Spider", "Velocity", "Grim anti-KB", "Derp", "Spin", "Particles", "NoHurtCam", "FastEat", "Render Animations", "Sound Debug", "Crystal Anchor");
     private static final List<String> l = List.of("Paintings", "Item Frames", "Minecarts", "Falling Blocks", "Armor Stands", "Banners", "Villagers", "Horses", "Signs", "Boats");
     private static final List<String> i = List.of("FOV", "Players", "Mobs", "Animals", "Invisibles", "FOV Cone", "Indicator Width", "Visible Lines", "Hit Zone", "Zone Width", "Zone Opacity", "Zone Fill", "Zone Bloom", "Zone Motion");
     private static final List<String> m = List.of("Bitcoin", "Solana", "Ethereum", "Litecoin", "Monero");
@@ -473,7 +473,7 @@ public final class GameplayConfigMigration {
             return;
         }
         JsonObject jsonObject2 = Profiles.object(jsonObject.get("legacySettings"));
-        if (jsonObject2.size() > 200) {
+        if (jsonObject2.size() > 500) {
             throw new IllegalArgumentException("Too many legacy settings");
         }
         Profiles.validateJson((JsonElement)jsonObject2, false);

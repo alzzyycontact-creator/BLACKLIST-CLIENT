@@ -279,8 +279,31 @@ public final class WorldSmoke {
             if (++travelTicks == 30) screenshotPending = "world-knife-m9-preview.png";
             if (travelTicks >= 40 && knifePreviewDrawn) {
                 BlacklistLog.info("Smoke", "M9 preview geometry submitted");
-                stage = 99; client.scheduleStop();
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+                var glassGui = new com.blacklist.gui.ClickGui();
+                client.setScreen(glassGui);
+                stage = 55; travelTicks = 0;
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
+        } else if (stage == 55) {
+            if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
+                gui.smokeModernShowcase();
+            }
+            if (++travelTicks == 20) screenshotPending = "world-gui-glass.png";
+            if (travelTicks >= 28) {
+                BlacklistLog.info("Smoke", "Liquid Glass GUI layout rendered and showcase rotated");
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Category Panels";
+                var panelsGui = new com.blacklist.gui.ClickGui();
+                client.setScreen(panelsGui);
+                panelsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.JumpReset.class));
+                stage = 56; travelTicks = 0;
+            }
+        } else if (stage == 56) {
+            if (++travelTicks == 20) screenshotPending = "world-gui-panels.png";
+            if (travelTicks >= 28) {
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+                BlacklistLog.info("Smoke", "Category Panels GUI layout rendered with inline module settings");
+                stage = 99; client.scheduleStop();
+            }
         }
     }
 }

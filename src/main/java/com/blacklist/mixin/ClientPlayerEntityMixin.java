@@ -20,6 +20,7 @@ import com.blacklist.control.CameraState;
 import com.blacklist.control.CombatPortSupport;
 import com.blacklist.control.InteractionController;
 import com.blacklist.module.ModuleEnvironment;
+import com.blacklist.module.modules.combat.JumpReset;
 import com.blacklist.module.modules.combat.Mace;
 import com.blacklist.module.modules.combat.WTap;
 import com.blacklist.module.modules.combat.aura.Aura;
@@ -27,6 +28,7 @@ import com.blacklist.module.modules.movement.AutoSprint;
 import com.blacklist.module.modules.movement.AutoWalk;
 import com.blacklist.module.modules.movement.GrimSpeed;
 import com.blacklist.module.modules.movement.Scaffold;
+import com.blacklist.module.modules.movement.SnapTap;
 import com.blacklist.module.modules.movement.TargetStrafe;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -43,6 +45,8 @@ public class ClientPlayerEntityMixin {
     @Inject(method={"tickMovement()V"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/input/Input;tick()V", shift=At.Shift.AFTER)})
     private void grimSpeedInput(CallbackInfo callbackInfo) {
         ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)(Object)this;
+        clientPlayerEntity.input.playerInput = SnapTap.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);
+        clientPlayerEntity.input.playerInput = JumpReset.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);
         clientPlayerEntity.input.playerInput = AutoWalk.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);
         clientPlayerEntity.input.playerInput = AutoSprint.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);
         clientPlayerEntity.input.playerInput = Aura.assistInput(clientPlayerEntity, clientPlayerEntity.input.playerInput);

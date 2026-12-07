@@ -34,6 +34,7 @@ package com.blacklist.rig;
 
 import com.blacklist.loader.CasinoRig;
 import com.blacklist.module.modules.casino.CasinoGameModule;
+import com.blacklist.module.modules.player.AntiInvLeak;
 import com.blacklist.rig.HeldMapRendererAccess;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResult;
@@ -141,7 +142,7 @@ public final class RigHooks {
 
     public static ItemStack heldVisual(ItemStack itemStack) {
         CasinoRig casinoRig = RigHooks.n();
-        return casinoRig == null ? itemStack : casinoRig.heldVisual(itemStack);
+        return casinoRig == null ? AntiInvLeak.heldVisual(itemStack) : casinoRig.heldVisual(itemStack);
     }
 
     public static ItemStack guiVisual(ItemStack itemStack) {
@@ -151,17 +152,17 @@ public final class RigHooks {
 
     public static ItemStack hotbarVisual(ItemStack itemStack, PlayerEntity playerEntity, int n) {
         CasinoRig casinoRig = RigHooks.n();
-        return casinoRig == null ? itemStack : casinoRig.hotbarVisual(itemStack, playerEntity, n);
+        return casinoRig == null ? AntiInvLeak.hotbarVisual(itemStack, playerEntity, n) : casinoRig.hotbarVisual(itemStack, playerEntity, n);
     }
 
     public static ItemStack heldNameVisual(ItemStack itemStack) {
         CasinoRig casinoRig = RigHooks.n();
-        return casinoRig == null ? null : casinoRig.heldNameVisual(itemStack);
+        return casinoRig == null ? AntiInvLeak.heldNameVisual(itemStack) : casinoRig.heldNameVisual(itemStack);
     }
 
     public static ItemStack selectedItemVisual(ItemStack itemStack) {
         CasinoRig casinoRig = RigHooks.n();
-        return casinoRig == null ? itemStack : casinoRig.selectedItemVisual(itemStack);
+        return casinoRig == null ? AntiInvLeak.selectedVisual(itemStack) : casinoRig.selectedItemVisual(itemStack);
     }
 
     public static Integer hotbarSelection() {
@@ -189,6 +190,8 @@ public final class RigHooks {
         CasinoRig casinoRig = RigHooks.n();
         if (casinoRig != null) {
             string = casinoRig.overlayText(itemStack, string);
+        } else if (AntiInvLeak.masksCounts()) {
+            return "";
         }
         if ((n = itemStack.getCount()) > 1) {
             string = String.valueOf(n);
@@ -198,7 +201,7 @@ public final class RigHooks {
 
     public static ItemStack inventorySlotVisual(Slot slot, ItemStack itemStack) {
         CasinoRig casinoRig = RigHooks.n();
-        return casinoRig == null ? itemStack : casinoRig.inventorySlotVisual(slot, itemStack);
+        return casinoRig == null ? AntiInvLeak.inventorySlotVisual(slot, itemStack) : casinoRig.inventorySlotVisual(slot, itemStack);
     }
 
     public static ItemStack containerCardVisual(Slot slot) {

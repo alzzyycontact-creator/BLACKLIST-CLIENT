@@ -141,7 +141,7 @@ public final class Profiles {
         }
         Profiles.number(jsonObject3.get("schema"), 1.0, 2.147483647E9, true);
         jsonObject2 = Profiles.object(jsonObject3.get("modules"));
-        if (jsonObject2.size() > 200) {
+        if (jsonObject2.size() > 500) {
             throw new IllegalArgumentException("Too many modules");
         }
         for (Map.Entry entry : jsonObject2.entrySet()) {

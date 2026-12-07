@@ -16,6 +16,7 @@ package com.blacklist.mixin;
 import com.blacklist.control.KeyCodes;
 import com.blacklist.gui.WorldInput;
 import com.blacklist.module.ModuleEnvironment;
+import com.blacklist.module.modules.render.CreamyKeys;
 import com.blacklist.module.modules.render.WorldMenu;
 import net.minecraft.client.input.CharInput;
 import net.minecraft.client.input.KeyInput;
@@ -32,6 +33,9 @@ public abstract class ClientKeyPressMixin {
     private void blacklistPress(long l, int n, KeyInput keyInput, CallbackInfo callbackInfo) {
         if (l != MinecraftClient.getInstance().getWindow().getHandle()) {
             return;
+        }
+        if (n == 1) {
+            CreamyKeys.onPhysicalKeyPress(KeyCodes.key(keyInput));
         }
         if (n == 1 && ModuleEnvironment.keyPressed(KeyCodes.key(keyInput))) {
             callbackInfo.cancel();

@@ -137,6 +137,137 @@ implements WorkspaceHost {
     private boolean V;
     private MenuPopupMotion M;
     private final Matrix3x2f H = new Matrix3x2f();
+    private final ModernGuiController modern = new ModernGuiController(new ModernGuiController.Bridge(){
+
+        @Override
+        public int viewportWidth() {
+            return ClickGui.this.w == null ? ClickGui.this.width : ClickGui.this.w.width();
+        }
+
+        @Override
+        public int viewportHeight() {
+            return ClickGui.this.w == null ? ClickGui.this.height : ClickGui.this.w.height();
+        }
+
+        @Override
+        public ModuleCategory category() {
+            return ClickGui.this.R;
+        }
+
+        @Override
+        public void setCategory(ModuleCategory category) {
+            ClickGui.this.g(category);
+        }
+
+        @Override
+        public List<ModuleCategory> visibleCategories() {
+            return ModuleCategory.shown();
+        }
+
+        @Override
+        public List<Module> modulesFor(ModuleCategory category, String query) {
+            return category.modules(MenuServices.getInterfaceModules(), query, MenuServices.preferences());
+        }
+
+        @Override
+        public int totalEnabledCount() {
+            int count = 0;
+            for (Module mod : MenuServices.getInterfaceModules()) {
+                if (mod.isEnabled()) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        @Override
+        public String page() {
+            return ClickGui.this.e;
+        }
+
+        @Override
+        public void openPage(String page) {
+            if ("HUD Editor".equals(page)) {
+                ClickGui.this.openHudEditor();
+            } else {
+                ClickGui.this.r(page);
+            }
+        }
+
+        @Override
+        public Module selectedModule() {
+            return ClickGui.this.i;
+        }
+
+        @Override
+        public void selectModule(Module module) {
+            if (module == null) {
+                ClickGui.this.closeSelection();
+                return;
+            }
+            boolean firstOpen = ClickGui.this.i == null;
+            boolean changed = ClickGui.this.i != module;
+            ClickGui.this.D = false;
+            ClickGui.this.i = module;
+            if (firstOpen || ClickGui.this.X.frame == null) {
+                ClickGui.this.X.embed(ClickGui.this, ClickGui.this.h);
+            }
+            if (changed) {
+                ClickGui.this.X.select(module);
+            }
+            ClickGui.this.o.reset(1.0);
+        }
+
+        @Override
+        public TextField searchField() {
+            return ClickGui.this.Y;
+        }
+
+        @Override
+        public String searchQuery() {
+            return ClickGui.this.F;
+        }
+
+        @Override
+        public ModuleInspector inspector() {
+            return ClickGui.this.X;
+        }
+
+        @Override
+        public WorkspaceView activePageView() {
+            return ClickGui.this.O;
+        }
+
+        @Override
+        public void toggleTheme() {
+            MenuPreferences prefs = MenuServices.preferences();
+            prefs.clickGuiLight = !prefs.clickGuiLight;
+            ClickGui.this.U = true;
+            ClickGui.this.d2();
+        }
+
+        @Override
+        public void toggleSignatureMode() {
+            ClickGui.this.U();
+        }
+
+        @Override
+        public void closeGui() {
+            ClickGui.this.close();
+        }
+    });
+
+    private boolean isModern() {
+        return ModernGuiController.isModernLayout(MenuServices.preferences());
+    }
+
+    public void smokeModernShowcase() {
+        this.modern.smokeShowcaseInteraction();
+    }
+
+    public void smokeExpandInline(Module module) {
+        this.modern.expandForSmoke(module);
+    }
 
     public ClickGui() {
         this((Screen)null);
@@ -563,7 +694,7 @@ implements WorkspaceHost {
         this.z = new Button("Signature Mode", this::U);
         this.z.quiet = true;
         this.controls.add(this.z);
-        this.Y = new TextField("Stormmed...", string -> {
+        this.Y = new TextField("Search modules...", string -> {
             this.F = string;
             this.c = 0;
             this.v.reset(0.0);
@@ -744,6 +875,12 @@ implements WorkspaceHost {
             BlacklistLog.debug("GUI", "ClickGUI size {}%: workspace {}x{} / factor {}", Math.round(menuPreferences.clickGuiScale * 100.0), this.w.width(), this.w.height(), Float.valueOf(this.w.scale()));
         }
         double d = this.T.to(this.u ? 0.0 : 1.0, menuPreferences.clickGuiDuration);
+        if (this.isModern()) {
+            int slideY = menuPreferences.clickGuiAnimation.equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0;
+            this.h = this.modern.computeHostFrame().offset(0, slideY);
+            this.modern.layout();
+            return;
+        }
         this.K = this.o.to(this.e.equals("Modules") && this.i != null && !this.D ? 1.0 : 0.0, 270);
         this.h = (this.e.equals("Modules") ? this.H(this.K) : WorkspaceLayout.calculate(this.w.width(), this.w.height(), this.K)).offset(0, menuPreferences.clickGuiAnimation.equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0);
         if (this.h.catalog() != this.N) {
@@ -878,6 +1015,16 @@ implements WorkspaceHost {
         try (Theme.Scope scope = Theme.workspace(menuPreferences.clickGuiLight, bl ? 1.0 : menuPreferences.clickGuiOpacity, menuPreferences.clickGuiGradient, menuPreferences.clickGuiLook());
              FontManager.ClickScope clickScope = FontManager.clickScope();
              UiOpacity uiOpacity = UiOpacity.push(ClickGuiMotion.opacity(menuPreferences.clickGuiAnimation, d));){
+            if (this.isModern()) {
+                this.modern.render(drawContext, n, n2, f, d);
+                double d3 = ClickGuiMotion.flash(menuPreferences.clickGuiAnimation, d);
+                if (d3 > 0.01) {
+                    RoundedUi.round(drawContext, this.modern.windowX(), this.modern.windowY(), this.modern.windowWidth(), this.modern.windowHeight(), Theme.RADIUS_WINDOW + 2, ColorUtil.alpha(-1, d3));
+                }
+                if (bl) {
+                    MenuServices.worldMenuBar(drawContext, this, this.h, n, n2);
+                }
+            } else {
             Object object4;
             if (!bl && Theme.look().accentGlow()) {
                 GlassUi.windowGlow(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height());
@@ -1005,6 +1152,7 @@ implements WorkspaceHost {
             if (bl) {
                 MenuServices.worldMenuBar(drawContext, this, this.h, n, n2);
             }
+            }
         }
         finally {
             drawContext.getMatrices().popMatrix();
@@ -1014,6 +1162,9 @@ implements WorkspaceHost {
 
     public double[] window() {
         float f = this.w.scale();
+        if (this.isModern()) {
+            return new double[]{(float)this.modern.windowX() * f, (float)this.modern.windowY() * f, (float)(this.modern.windowX() + this.modern.windowWidth()) * f, (float)(this.modern.windowY() + this.modern.windowHeight()) * f};
+        }
         return new double[]{(float)this.h.sidebarX() * f, (float)this.h.top() * f, (float)(this.h.left() + this.h.width()) * f, (float)(this.h.top() + this.h.height()) * f};
     }
 
@@ -1028,6 +1179,12 @@ implements WorkspaceHost {
     public boolean covers(double d, double d2) {
         WorkspaceLayout workspaceLayout;
         Vector2f vector2f = this.K(d, d2);
+        if (this.isModern()) {
+            if (vector2f.x >= (float)this.modern.windowX() && vector2f.x < (float)(this.modern.windowX() + this.modern.windowWidth()) && vector2f.y >= (float)this.modern.windowY() && vector2f.y < (float)(this.modern.windowY() + this.modern.windowHeight())) {
+                return true;
+            }
+            return MenuServices.worldMenuControls(this.h, vector2f.x, vector2f.y);
+        }
         if (this.h.containsSidebar(vector2f.x, vector2f.y)) {
             return true;
         }
@@ -1042,7 +1199,7 @@ implements WorkspaceHost {
 
     public boolean typing() {
         WorkspaceView workspaceView = this.p();
-        return ClickGui.types(this.focused) || workspaceView != null && ClickGui.types(workspaceView.currentFocus());
+        return (this.Y != null && this.Y.focused) || ClickGui.types(this.focused) || workspaceView != null && ClickGui.types(workspaceView.currentFocus());
     }
 
     /*
@@ -1077,6 +1234,9 @@ implements WorkspaceHost {
         WorkspaceView workspaceView = this.p();
         if (workspaceView != null) {
             workspaceView.blurFocus();
+        }
+        if (this.Y != null && this.Y.focused) {
+            this.Y.blur();
         }
         if (this.focused != null) {
             this.focused.blur();
@@ -1251,6 +1411,15 @@ implements WorkspaceHost {
             this.close();
             return true;
         }
+        if (this.isModern()) {
+            if (MenuServices.worldMenuGrab(this, click2.x(), click2.y(), KeyCodes.button(click2), this.h)) {
+                if (workspaceView != null) {
+                    workspaceView.blurFocus();
+                }
+                return true;
+            }
+            return this.modern.mouseClicked(click2, click2.x(), click2.y(), KeyCodes.button(click2));
+        }
         if (workspaceView != null && workspaceView.modal()) {
             return workspaceView.mouseClicked(click2, bl);
         }
@@ -1302,6 +1471,9 @@ implements WorkspaceHost {
         d = vector2f.x;
         d2 = vector2f.y;
         this.m();
+        if (this.isModern()) {
+            return this.modern.mouseScrolled(d, d2, d3, d4);
+        }
         WorkspaceView workspaceView = this.p();
         if ((workspaceView == null || !workspaceView.modal()) && this.h.containsSidebar(d, d2)) {
             if (d2 >= (double)this.h.navigationTop() && d2 < (double)this.h.navigationBottom()) {
@@ -1369,6 +1541,12 @@ implements WorkspaceHost {
             return true;
         }
         WorkspaceView workspaceView = this.p();
+        if (this.isModern()) {
+            if (this.modern.keyPressed(keyInput, KeyCodes.key(keyInput))) {
+                return true;
+            }
+            return ClickGui.closeOnEscape(KeyCodes.key(keyInput), workspaceView == null ? null : workspaceView.currentFocus(), this.Y != null && this.Y.focused ? this.Y : this.focused, this::close);
+        }
         if (ClickGui.closeOnEscape(KeyCodes.key(keyInput), workspaceView == null ? null : workspaceView.currentFocus(), this.focused, this::close)) {
             return true;
         }
@@ -1417,13 +1595,16 @@ implements WorkspaceHost {
         if (this.u) {
             return true;
         }
+        if (this.isModern()) {
+            return this.modern.charTyped(charInput);
+        }
         WorkspaceView workspaceView = this.p();
         return workspaceView != null && workspaceView.currentFocus() != null ? workspaceView.charTyped(charInput) : super.charTyped(charInput);
     }
 
     @Override
     public boolean mouseDragged(Click click2, double d, double d2) {
-        if (this.u || (this.D && this.O == null)) {
+        if (this.u || (this.D && this.O == null && !this.isModern())) {
             return true;
         }
         Vector2f vector2f = this.K(click2.x(), click2.y());
@@ -1431,6 +1612,9 @@ implements WorkspaceHost {
         click2 = this.n(click2);
         d = vector2f.x - vector2f2.x;
         d2 = vector2f.y - vector2f2.y;
+        if (this.isModern()) {
+            return this.modern.mouseDragged(click2, click2.x(), click2.y(), d, d2);
+        }
         WorkspaceView workspaceView = this.p();
         return workspaceView != null && workspaceView.mouseDragged(click2, d, d2) || super.mouseDragged(click2, d, d2);
     }
@@ -1439,6 +1623,10 @@ implements WorkspaceHost {
     public boolean mouseReleased(Click click2) {
         this.d = false;
         click2 = this.n(click2);
+        if (this.isModern()) {
+            this.modern.mouseReleased(click2);
+            return super.mouseReleased(click2);
+        }
         if (this.p() != null) {
             this.p().mouseReleased(click2);
         }

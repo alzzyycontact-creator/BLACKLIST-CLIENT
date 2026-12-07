@@ -48,6 +48,9 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels", "Classic");
+    public String clickGuiLayout = "Liquid Glass";
+    static final int CLICK_GUI_LAYOUT_REVISION = 1;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
     public String clickGuiCloseAnimation = "Reverse";
@@ -207,6 +210,8 @@ public final class MenuPreferences {
         jsonObject.addProperty("skySource", this.skySource);
         jsonObject.addProperty("clickGuiLight", Boolean.valueOf(this.clickGuiLight));
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
+        jsonObject.addProperty("clickGuiLayout", this.clickGuiLayout);
+        jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
         jsonObject.addProperty("clickGuiAnimation", this.clickGuiAnimation);
         jsonObject.addProperty("clickGuiCloseAnimation", this.clickGuiCloseAnimation);
         jsonObject.addProperty("clickGuiDuration", (Number)this.clickGuiDuration);
@@ -355,6 +360,24 @@ public final class MenuPreferences {
         try {
             if (jsonObject.has("clickGuiLight")) {
                 menuPreferences.clickGuiLight = Profiles.bool(jsonObject.get("clickGuiLight"));
+            }
+        }
+        catch (RuntimeException runtimeException) {
+            // empty catch block
+        }
+        try {
+            int layoutRev = 0;
+            try {
+                layoutRev = jsonObject.get("clickGuiLayoutRevision").getAsInt();
+            }
+            catch (RuntimeException runtimeException) {
+                // empty catch block
+            }
+            if (layoutRev >= CLICK_GUI_LAYOUT_REVISION && jsonObject.has("clickGuiLayout")) {
+                string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
+                if (CLICK_GUI_LAYOUTS.contains(string2)) {
+                    menuPreferences.clickGuiLayout = string2;
+                }
             }
         }
         catch (RuntimeException runtimeException) {

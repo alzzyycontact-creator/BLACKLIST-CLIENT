@@ -60,11 +60,22 @@ public final class DisplayNames {
         HashMap<String, String> hashMap = new HashMap<String, String>();
         RankTag rankTag = null;
         if (minecraftClient.world != null && SkinOverrides.namesActive()) {
-            String alias = SkinOverrides.alias(minecraftClient.getSession().getUuidOrNull());
+            String alias = SkinOverrides.alias(minecraftClient.getSession().getUuidOrNull(), minecraftClient.getSession().getUsername());
             rankTag = SkinOverrides.rank(minecraftClient.getSession().getUuidOrNull());
             DisplayNames.S(hashMap, minecraftClient.getSession().getUsername(), alias, rankTag != null);
             if (minecraftClient.player != null) {
                 DisplayNames.S(hashMap, minecraftClient.player.getGameProfile().name(), alias, rankTag != null);
+            }
+            if (minecraftClient.getNetworkHandler() != null) {
+                for (var entry : minecraftClient.getNetworkHandler().getPlayerList()) {
+                    UUID pid = entry.getProfile().id();
+                    String pname = entry.getProfile().name();
+                    if (pid == null || pname == null || pname.isEmpty()) continue;
+                    String otherAlias = SkinOverrides.alias(pid, pname);
+                    if (!otherAlias.isEmpty()) {
+                        DisplayNames.S(hashMap, pname, otherAlias, false);
+                    }
+                }
             }
         }
         DisplayNames.update(minecraftClient.world, hashMap, rankTag);
@@ -121,7 +132,7 @@ public final class DisplayNames {
     }
 
     public static Text player(UUID uUID, String string, Text text2) {
-        String string2 = SkinOverrides.alias(uUID);
+        String string2 = SkinOverrides.alias(uUID, string);
         RankTag rankTag = SkinOverrides.rank(uUID);
         if (string2.isEmpty() && rankTag == null) {
             return text2;
