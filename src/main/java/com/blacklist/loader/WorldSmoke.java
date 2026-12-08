@@ -297,40 +297,29 @@ public final class WorldSmoke {
                     throw new IllegalStateException("Mace PvP Bot styles are incomplete");
                 }
                 BlacklistLog.info("Smoke", "Mace PvP Bot registered with Wind Burst and Firework styles");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
-                var glassGui = new com.blacklist.gui.ClickGui();
-                client.setScreen(glassGui);
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Category Panels";
+                var panelsGui = new com.blacklist.gui.ClickGui();
+                client.setScreen(panelsGui);
                 stage = 55; travelTicks = 0;
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
                 gui.smokeMaceBotSettings();
-                gui.smokeModernShowcase();
             }
-            if (++travelTicks == 20) screenshotPending = "world-gui-glass.png";
+            if (++travelTicks == 20) screenshotPending = "world-gui-bots.png";
             if (travelTicks >= 28) {
                 if (!characterPreviews.contains("bot")) throw new IllegalStateException("Noble bot character preview did not render");
-                if (com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.size() != 2) {
-                    throw new IllegalStateException("ClickGUI must expose exactly two layouts");
+                if (!characterPreviews.contains("bot-gallery")) throw new IllegalStateException("Bots catalog did not render");
+                if (com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.size() != 1
+                        || !com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.contains("Category Panels")) {
+                    throw new IllegalStateException("ClickGUI must expose only Category Panels");
                 }
-                BlacklistLog.info("Smoke", "Liquid Glass GUI layout rendered with live bot character preview");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Category Panels";
-                var panelsGui = new com.blacklist.gui.ClickGui();
-                client.setScreen(panelsGui);
+                BlacklistLog.info("Smoke", "Single Category Panels GUI rendered with bot catalog and character preview");
+                client.setScreen(null);
                 stage = 56; travelTicks = 0;
             }
         } else if (stage == 56) {
-            if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) gui.smokeShowBots();
-            if (++travelTicks == 20) screenshotPending = "world-gui-panels.png";
-            if (travelTicks >= 28) {
-                if (!characterPreviews.contains("bot-gallery")) throw new IllegalStateException("Bots character gallery did not render");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
-                BlacklistLog.info("Smoke", "Category Panels GUI rendered with the Bots gallery last");
-                client.setScreen(null);
-                stage = 57; travelTicks = 0;
-            }
-        } else if (stage == 57) {
             var maceBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.MacePvPBot.class);
             var swordBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class);
             if (travelTicks == 0) {
@@ -348,9 +337,9 @@ public final class WorldSmoke {
                 }
                 BlacklistLog.info("Smoke", "Mace PvP Bot lifecycle passed");
                 client.setScreen(com.blacklist.gui.ClickGui.smokeBackgroundCatalog());
-                stage = 58; travelTicks = 0;
+                stage = 57; travelTicks = 0;
             }
-        } else if (stage == 58) {
+        } else if (stage == 57) {
             if (++travelTicks == 20) screenshotPending = "world-background-gallery.png";
             if (travelTicks >= 30 && backgroundGalleryRendered) {
                 BlacklistLog.info("Smoke", "Custom Background visual gallery rendered");

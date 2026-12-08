@@ -331,11 +331,6 @@ extends WorkspaceView {
             PostEffects.radius = d.floatValue();
         });
         this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
-        ModeSetting layoutSetting = new ModeSetting("Layout", "Liquid Glass is the original three-column workspace; Category Panels is the compact multi-column client GUI", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
-        layoutSetting.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiLayout = string;
-        }));
-        this.G("GUI layout", "Choose one of the two client interfaces. Switching plays a short fade animation.", new SettingControl(layoutSetting));
         KeybindSetting keybindSetting = new KeybindSetting("ClickUI keybind", "Open or close ClickUI with a key or a middle or side mouse button. Escape/Delete clears the binding; right click restores Right Shift.", 344).withoutPrimaryButtons();
         keybindSetting.setValue(MenuServices.getClickUiKey());
         keybindSetting.onChange(MenuServices::setClickUiKey);

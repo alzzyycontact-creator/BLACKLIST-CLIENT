@@ -102,22 +102,20 @@ class ModernUpdate248Test {
     }
 
     @Test
-    void clickGuiLayoutDefaultsToLiquidGlassAndPersistsChoices() {
+    void clickGuiUsesOnlyCategoryPanelsAndMigratesRetiredLayouts() {
         MenuPreferences fresh = new MenuPreferences();
-        assertEquals("Liquid Glass", fresh.clickGuiLayout);
-        assertEquals(List.of("Liquid Glass", "Category Panels"), MenuPreferences.CLICK_GUI_LAYOUTS);
+        assertEquals("Category Panels", fresh.clickGuiLayout);
+        assertEquals(List.of("Category Panels"), MenuPreferences.CLICK_GUI_LAYOUTS);
 
         JsonObject legacy = new JsonObject();
         legacy.addProperty("clickGuiLayout", "Classic");
-        assertEquals("Liquid Glass", MenuPreferences.load(legacy).clickGuiLayout);
+        assertEquals("Category Panels", MenuPreferences.load(legacy).clickGuiLayout);
+        legacy.addProperty("clickGuiLayout", "Liquid Glass");
+        assertEquals("Category Panels", MenuPreferences.load(legacy).clickGuiLayout);
 
         fresh.clickGuiLayout = "Category Panels";
         MenuPreferences loadedPanels = MenuPreferences.load(fresh.save());
         assertEquals("Category Panels", loadedPanels.clickGuiLayout);
-
-        fresh.clickGuiLayout = "Classic";
-        MenuPreferences loadedLegacy = MenuPreferences.load(fresh.save());
-        assertEquals("Liquid Glass", loadedLegacy.clickGuiLayout);
     }
 
     @Test

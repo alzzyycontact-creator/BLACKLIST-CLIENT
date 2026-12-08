@@ -48,9 +48,9 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels");
-    public String clickGuiLayout = "Liquid Glass";
-    static final int CLICK_GUI_LAYOUT_REVISION = 2;
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Category Panels");
+    public String clickGuiLayout = "Category Panels";
+    static final int CLICK_GUI_LAYOUT_REVISION = 3;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
     public String clickGuiCloseAnimation = "Reverse";
@@ -375,11 +375,11 @@ public final class MenuPreferences {
             }
             if (jsonObject.has("clickGuiLayout")) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
-                if ("Classic".equals(string2)) {
-                    menuPreferences.clickGuiLayout = "Liquid Glass";
-                    BlacklistLog.debug("GUI", "Migrated the retired Classic ClickGUI to Liquid Glass", new Object[0]);
-                } else if (CLICK_GUI_LAYOUTS.contains(string2)) {
+                if (CLICK_GUI_LAYOUTS.contains(string2)) {
                     menuPreferences.clickGuiLayout = string2;
+                } else if (!string2.isBlank()) {
+                    menuPreferences.clickGuiLayout = "Category Panels";
+                    BlacklistLog.debug("GUI", "Migrated retired ClickGUI layout '{}' to Category Panels", string2);
                 }
             }
         }
