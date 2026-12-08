@@ -449,8 +449,7 @@ public final class Bot {
         }
         boolean bl2 = burning = p.isOnFire() && !p.hasStatusEffect(StatusEffects.FIRE_RESISTANCE) && !p.isTouchingWater();
         if (this.react("fire", burning) && above < 90) {
-            Tasks.Task x2;
-            Tasks.Task task = this.cfg.potions ? this.potion(p, Kit.Role.FIRE_RES, d > 5.0, calm, 90) : (x2 = null);
+            Tasks.Task x2 = this.cfg.potions ? this.potion(p, Kit.Role.FIRE_RES, d > 5.0, calm, 90) : null;
             if (x2 != null) {
                 return x2;
             }
@@ -595,11 +594,11 @@ public final class Bot {
         }
         switch (r) {
             case STRENGTH: {
-                String string = "strength";
+                name = "strength";
                 break;
             }
             case SPEED: {
-                String string = "speed";
+                name = "speed";
                 break;
             }
             default: {
@@ -777,7 +776,7 @@ public final class Bot {
         double closing = (vel.x * tx + vel.z * tz) / Math.max((double)0.1, (double)Math.sqrt((double)(tx * tx + tz * tz)));
         double jumpReach = range + (closing > 0.15 && !tWeb ? 1.4 : (tWeb ? 0.2 : 0.5));
         double glide = Math.sqrt((double)(vel.x * vel.x + vel.z * vel.z)) * 7.0 + 0.4;
-        boolean bl2 = Nav.webInPath(p, vel.x, vel.z, glide) || Nav.webInPath(p, tx, tz, tWeb ? 0.6 : 2.0) || tWeb && closing > 0.08 ? true : (webOnLanding = false);
+        webOnLanding = Nav.webInPath(p, vel.x, vel.z, glide) || Nav.webInPath(p, tx, tz, tWeb ? 0.6 : 2.0) || tWeb && closing > 0.08;
         if (!air) {
             this.critJump = false;
         }
