@@ -349,15 +349,15 @@ final class Nav {
                         throw new MatchException(null, null);
                     }
                     case Y: {
-                        Vec3d VanillaChestLootTableGenerator = new Vec3d((double)block.getX() + u, (double)(block.getY() + (face == Direction.UP ? 1 : 0)), (double)block.getZ() + v);
+                        pt = new Vec3d((double)block.getX() + u, (double)(block.getY() + (face == Direction.UP ? 1 : 0)), (double)block.getZ() + v);
                         break;
                     }
                     case X: {
-                        Vec3d VanillaChestLootTableGenerator = new Vec3d((double)(block.getX() + (face == Direction.EAST ? 1 : 0)), (double)block.getY() + u, (double)block.getZ() + v);
+                        pt = new Vec3d((double)(block.getX() + (face == Direction.EAST ? 1 : 0)), (double)block.getY() + u, (double)block.getZ() + v);
                         break;
                     }
                     case Z: {
-                        Vec3d VanillaChestLootTableGenerator = pt = new Vec3d((double)block.getX() + u, (double)block.getY() + v, (double)(block.getZ() + (face == Direction.SOUTH ? 1 : 0)));
+                        pt = new Vec3d((double)block.getX() + u, (double)block.getY() + v, (double)(block.getZ() + (face == Direction.SOUTH ? 1 : 0)));
                     }
                 }
                 if (pt.distanceTo(eye) > reach || avoid != null && avoid.raycast(eye, pt).isPresent()) continue;
