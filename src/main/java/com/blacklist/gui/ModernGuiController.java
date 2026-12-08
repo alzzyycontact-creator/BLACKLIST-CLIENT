@@ -1783,6 +1783,8 @@ final class ModernGuiController {
 
     void smokeShowBots() {
         bridge.openPage("Modules");
+        panelsTopTab = "MODULES";
+        panelPageOffset = Integer.MAX_VALUE;
         bridge.setCategory(ModuleCategory.BOTS);
     }
 
