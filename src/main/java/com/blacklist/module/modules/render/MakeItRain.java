@@ -51,8 +51,8 @@ public final class MakeItRain extends Module {
         for (ItemEntity note : notes) {
             if (note.isRemoved()) continue;
             if (sparkles.getValue() && note.age % 4 == 0) {
-                getMc().world.addParticle(ParticleTypes.HAPPY_VILLAGER,
-                        note.getX(), note.getY() + 0.25, note.getZ(), 0.0, 0.02, 0.0);
+                getMc().world.addParticle(note.getX(), note.getY() + 0.25, note.getZ(), 0.0, 0.02, 0.0,
+                        ParticleTypes.HAPPY_VILLAGER);
             }
         }
         spawnBudget += rate.getValue() / 20.0;

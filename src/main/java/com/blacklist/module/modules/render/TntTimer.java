@@ -37,8 +37,9 @@ public final class TntTimer extends Module {
         Vec3d camera = client.gameRenderer.getCamera().getCameraPos();
         Box area = new Box(camera.x - radius, camera.y - radius, camera.z - radius,
                 camera.x + radius, camera.y + radius, camera.z + radius);
-        for (TntEntity tnt : EspStyle.nearest(client.world.getEntities(), client.player, radius, max.getValue().intValue(),
-                entity -> entity instanceof TntEntity)) {
+        for (net.minecraft.entity.Entity entity : EspStyle.nearest(client.world.getEntities(), client.player, radius, max.getValue().intValue(),
+                candidate -> candidate instanceof TntEntity)) {
+            if (!(entity instanceof TntEntity tnt)) continue;
             float tick = client.getRenderTickCounter().getTickProgress(false);
             Box box = EspStyle.interpolated(tnt, tick);
             double distance = client.player.squaredDistanceTo(tnt);
