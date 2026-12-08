@@ -16,6 +16,7 @@ import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;

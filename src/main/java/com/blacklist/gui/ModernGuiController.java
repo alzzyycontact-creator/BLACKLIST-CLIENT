@@ -9,6 +9,7 @@ import com.blacklist.gui.menu.KnifePreviewPicture;
 import com.blacklist.loader.KnifeKind;
 import com.blacklist.loader.WorldSmoke;
 import com.blacklist.module.Module;
+import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.render.Capes;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.CreamyKeys;
