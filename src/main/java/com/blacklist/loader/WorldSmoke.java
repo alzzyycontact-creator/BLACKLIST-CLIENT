@@ -314,6 +314,7 @@ public final class WorldSmoke {
             if (++travelTicks == 20) screenshotPending = "world-gui-bots.png";
             if (travelTicks >= 28) {
                 if (!characterPreviews.contains("bot-catalog")) throw new IllegalStateException("Bots catalog did not render");
+                if (!characterPreviews.contains("bot-anchor-hunter")) throw new IllegalStateException("Anchor Hunter card was not visible in the Bots catalog");
                 if (com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.size() != 1
                         || !com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.contains("Category Panels")) {
                     throw new IllegalStateException("ClickGUI must expose only Category Panels");
