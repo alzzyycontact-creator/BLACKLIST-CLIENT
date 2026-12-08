@@ -3,7 +3,6 @@ package com.blacklist.module.modules.bot;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.render.BlacklistLog;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 
 /** Common lifecycle for the Noble-derived bot modules. */
@@ -18,12 +17,6 @@ public abstract class NobleBotModule extends Module {
     }
 
     protected final boolean requirePackagedRuntime() {
-        if (!NobleBotSupport.packagedRuntime()) {
-            status = "Packaged runtime required";
-            BlacklistLog.warn("NobleBots", "{} needs the remapped distribution runtime; named development worlds cannot load intermediary Noble classes", getName());
-            disable();
-            return false;
-        }
         com.blacklist.loader.LoaderWorkspace workspace = com.blacklist.loader.LoaderWorkspace.get();
         if (workspace != null) {
             for (Module other : workspace.getModules()) {

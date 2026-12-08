@@ -138,6 +138,9 @@ jobs:
           store buildlog build-log.txt
           store clientlog client-smoke.log
           store log world-smoke.log
+          store yarn yarn.tiny
+          store yarnfind yarn-find.txt
+          store diag diag.txt
           store sha run/screenshots/world-knife-emerald.png
           store preview run/screenshots/world-knife-preview.png
           store m9 run/screenshots/world-knife-m9.png
@@ -152,7 +155,7 @@ jobs:
             echo "jarsha256=$(sha256sum "$jar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
+      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
         if: always() && steps.emerald_image.outcome == 'success'
         run: echo 'Knife smoke evidence stored as Git blobs.'
 

@@ -3,6 +3,7 @@ package com.blacklist.module.modules.bot;
 import com.blacklist.render.BlacklistLog;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -115,7 +116,9 @@ final class NobleUhcBridge implements AutoCloseable {
 
     String status() {
         try {
-            Object target = fighter.getClass().getField("target").get(fighter);
+            Field targetField = fighter.getClass().getDeclaredField("target");
+            targetField.setAccessible(true);
+            Object target = targetField.get(fighter);
             return target == null ? "Waiting for an enemy" : "Target acquired";
         } catch (ReflectiveOperationException error) {
             return "Ready";

@@ -11,16 +11,9 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.screen.slot.SlotActionType;
 
-/** Shared reflective adapter for Noble's intermediary-namespace upstream engines. */
+/** Shared adapter for Noble's upstream engines. */
 final class NobleBotSupport {
     private NobleBotSupport() {}
-
-    static boolean packagedRuntime() {
-        // Loom remaps this class literal in the distributed JAR. In a named dev
-        // runtime the bundled intermediary classes cannot link, so fail closed.
-        // This check prevents a NoClassDefFoundError from taking down a world.
-        return MinecraftClient.class.getName().equals("net.minecraft.class_310");
-    }
 
     static Class<?> load(String name) throws ClassNotFoundException {
         return Class.forName(name, true, NobleBotSupport.class.getClassLoader());
