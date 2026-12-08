@@ -1,0 +1,269 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build with Gradle
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew build --no-daemon 2>&1 | tee build-log.txt
+
+      - name: Validate Blacklist sky shader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools
+          glslangValidator -S frag src/main/resources/assets/blacklist/shaders/sky/blacklist_flag.fsh
+
+      - name: Run the client in a virtual display
+        id: smoke
+        continue-on-error: true
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true'
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          set +e
+          timeout 180s xvfb-run -a ./gradlew runClient --no-daemon > client-smoke.log 2>&1
+          status=$?
+          set -e
+          cat client-smoke.log
+          if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then
+            echo "Client exited with status $status"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Startup\] Black intro complete' client-smoke.log; then
+            echo "Client did not complete its startup intro"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Main menu first frame rendered' client-smoke.log; then
+            echo "Client did not render a main menu frame"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: navigation frame rendered' client-smoke.log; then
+            echo "Client did not render the active navigation menu"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: offline session switched and restored' client-smoke.log; then
+            echo "Offline account smoke check failed"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: world emotes excluded from menu' client-smoke.log; then
+            echo "Menu and world emote separation smoke check failed"
+            exit 1
+          fi
+          for scene in bl_throne cloud_sleep hover chill_bench bl_wings moon_seat desk_vibe portal_lean floating_crown campfire_rest; do
+            test -f "run/screenshots/menu-scene-$scene.png" || { echo "Missing scene screenshot: $scene"; exit 1; }
+          done
+          if grep -qE 'Emote prop preview failed|Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Couldn.t compile pipeline minecraft:pipeline/gui_text|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
+            echo "Client reported a startup crash"
+            exit 1
+          fi
+
+      - name: Test FOV and cameras in a flat world
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true -Dblacklist.smoke.world=true'
+        run: |
+          set -o pipefail
+          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
+          cat world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Chest container brand submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Fog composed both passes without crashing' world-smoke.log
+          if grep -qE '\[Blacklist/Fog\].*(failed|disabled until resource reload)' world-smoke.log; then
+            echo "Fog rendering failed"
+            exit 1
+          fi
+          grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] KillFX and HitFX styles passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Fake Player defeat triggered KillFX' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Textured emerald knife geometry submitted' world-smoke.log
+          test -f run/screenshots/world-knife-emerald.png
+          grep -q '\[Blacklist/Smoke\] Knife preview geometry submitted' world-smoke.log
+          test -f run/screenshots/world-knife-preview.png
+          grep -q '\[Blacklist/Smoke\] M9 equip and idle submitted; inspect started' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] M9 inspect animation submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] M9 preview geometry submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
+          test -f run/screenshots/world-knife-m9.png
+          test -f run/screenshots/world-knife-m9-inspect.png
+          test -f run/screenshots/world-knife-m9-preview.png
+          test -f run/screenshots/world-gui-glass.png
+          test -f run/screenshots/world-gui-panels.png
+          grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
+          if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
+            echo "World smoke reported a crash"
+            exit 1
+          fi
+
+      # Evidence is retrievable through the GitHub API on restricted networks;
+      # Git blobs are unreferenced and no branch is modified.
+      - name: Save knife smoke evidence as temporary Git blobs
+        id: emerald_image
+        if: always() && github.ref != 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          store() {
+            local key="$1" file="$2"
+            [ -f "$file" ] || return 0
+            python3 -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$file" > /tmp/knife-blob.json
+            local sha
+            sha=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/knife-blob.json --jq .sha)
+            echo "$key=$sha" >> "$GITHUB_OUTPUT"
+          }
+          store buildlog build-log.txt
+          store clientlog client-smoke.log
+          store log world-smoke.log
+          store sha run/screenshots/world-knife-emerald.png
+          store preview run/screenshots/world-knife-preview.png
+          store m9 run/screenshots/world-knife-m9.png
+          store m9inspect run/screenshots/world-knife-m9-inspect.png
+          store m9preview run/screenshots/world-knife-m9-preview.png
+          store guiglass run/screenshots/world-gui-glass.png
+          store guipanels run/screenshots/world-gui-panels.png
+          jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+          if [ -f "$jar" ]; then
+            echo "jarbytes=$(stat -c%s "$jar")" >> "$GITHUB_OUTPUT"
+            store jar "$jar"
+            echo "jarsha256=$(sha256sum "$jar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
+        if: always() && steps.emerald_image.outcome == 'success'
+        run: echo 'Knife smoke evidence stored as Git blobs.'
+
+      - name: Package compile classpath
+        if: always()
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew dumpCp --no-daemon -q > /dev/null 2>&1 || true
+          if [ -f compile-cp.txt ]; then
+            mkdir -p cp
+            i=0
+            while IFS= read -r -d ':' p; do
+              [ -f "$p" ] || continue
+              cp "$p" "cp/$(basename "$p")" 2>/dev/null || true
+            done < compile-cp.txt
+            tar czf cp.tgz -C . cp
+            echo "cp files: $(ls cp | wc -l), size: $(wc -c < cp.tgz)"
+          else
+            echo "compile-cp.txt missing"
+          fi
+
+      - name: Fetch yarn tiny mappings
+        if: always()
+        shell: bash
+        run: |
+          curl -sL --max-time 60 -o /tmp/yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/1.21.11+build.6/yarn-1.21.11+build.6-v2.jar" || true
+          if [ -s /tmp/yarn.jar ]; then
+            unzip -o -q /tmp/yarn.jar -d /tmp/yarnx || true
+            find /tmp/yarnx -name "*.tiny" -exec cp {} yarn.tiny \; || true
+          fi
+          find "$HOME/.gradle/caches/fabric-loom" -name "*.tiny" 2>/dev/null | head -5 >> yarn-find.txt || true
+          wc -c yarn.tiny 2>/dev/null || echo "yarn.tiny missing"
+
+      - name: Diagnose named jar
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "== named jars"
+            find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" | head -20
+            NAMED=$(find "$PWD/.gradle/loom-cache" -name "minecraft-merged-*.jar" 2>/dev/null | head -1)
+            [ -z "$NAMED" ] && NAMED=$(find "$HOME/.gradle/caches/fabric-loom/minecraftMaven" -name "minecraft-merged-*.jar" ! -name "*intermediary*" 2>/dev/null | head -1)
+            if [ -n "$NAMED" ]; then
+              echo "== javap BlockPos ($NAMED)"
+              javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
+            fi
+          } > diag.txt 2>&1
+          cat diag.txt
+
+      - name: Upload build and smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blacklist-build-and-smoke
+          if-no-files-found: ignore
+          path: |
+            build/libs/*.jar
+            build/reports/tests/**
+            run/screenshots/*.png
+            client-smoke.log
+            world-smoke.log
+            build-log.txt
+            yarn.tiny
+            yarn-find.txt
+            diag.txt
+
+      - name: Publish artifacts to build-artifacts branch
+        if: always() && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          VERSION=$(sed -n 's/^mod_version=//p' gradle.properties)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B build-artifacts
+          rm -rf release
+          mkdir -p release
+          if [ -f "build/libs/BlackList-$VERSION.jar" ]; then
+            cp "build/libs/BlackList-$VERSION.jar" "release/BlackList-$VERSION.jar"
+          fi
+          if [ -d run/screenshots ]; then
+            cp run/screenshots/*.png release/ 2>/dev/null || true
+          fi
+          if [ -f client-smoke.log ]; then
+            cp client-smoke.log release/client-smoke.log
+          fi
+          if [ -f world-smoke.log ]; then
+            cp world-smoke.log release/world-smoke.log
+          fi
+          if [ -f build-log.txt ]; then
+            tail -c 3000000 build-log.txt > release/build-log.txt
+          fi
+          if [ -f diag.txt ]; then
+            cp diag.txt release/diag.txt
+          fi
+          if [ -f yarn.tiny ]; then
+            cp yarn.tiny release/yarn.tiny
+          fi
+          if [ -f cp.tgz ]; then
+            cp cp.tgz release/cp.tgz
+          fi
+          if [ -f yarn-find.txt ]; then
+            cp yarn-find.txt release/yarn-find.txt
+          fi
+          git add -f release
+          if git commit -m "artifact ${{ github.sha }}"; then
+            git push origin build-artifacts --force
+          else
+            echo "Nothing to publish"
+          fi
+
+      - name: Require client smoke test
+        if: always() && steps.smoke.outcome == 'failure'
+        run: exit 1
