@@ -203,9 +203,8 @@ final class Tasks {
 
         @Override
         boolean tick(Bot b, PlayerEntity p) {
-            BlockPos web;
             BlockPos eye = BlockPos.ofFloored((Position)p.getEyePos());
-            BlockPos webPos = this.mlg ? null : (web = p.getEntityWorld().getBlockState(eye).isOf(Blocks.COBWEB) ? eye : Nav.webAt((Entity)p));
+            BlockPos web = this.mlg ? null : (p.getEntityWorld().getBlockState(eye).isOf(Blocks.COBWEB) ? eye : Nav.webAt((Entity)p));
             if (this.mlg ? p.isOnGround() || p.isTouchingWater() : !p.isOnFire() && web == null || p.isTouchingWater()) {
                 return true;
             }
@@ -293,7 +292,6 @@ final class Tasks {
 
         @Override
         boolean tick(Bot b, PlayerEntity p) {
-            BlockHitResult r;
             HitResult ItemStackParticleEffect;
             BlockHitResult h;
             if (!p.getEntityWorld().getFluidState(this.fluid).isStill()) {
@@ -312,7 +310,7 @@ final class Tasks {
             if (!b.hold(this.tool)) {
                 return this.age > 10;
             }
-            Object object = this.tool == Kit.Role.WATER ? Nav.clip(p, RaycastContext.FluidHandling.NONE) : (h = (ItemStackParticleEffect = b.host.crosshair()) instanceof BlockHitResult ? (r = (BlockHitResult)ItemStackParticleEffect) : null);
+            h = this.tool == Kit.Role.WATER ? Nav.clip(p, RaycastContext.FluidHandling.NONE) : (ItemStackParticleEffect = b.host.crosshair()) instanceof BlockHitResult ? (BlockHitResult)ItemStackParticleEffect : null;
             if (p.isUsingItem() || h == null || h.getType() != HitResult.Type.BLOCK || !h.getBlockPos().equals((Object)this.spot.click()) || h.getSide() != this.spot.face()) {
                 return false;
             }
