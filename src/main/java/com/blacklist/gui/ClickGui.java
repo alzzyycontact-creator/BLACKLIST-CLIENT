@@ -286,6 +286,12 @@ implements WorkspaceHost {
         this.modern.smokeOpenMaceBotSettings();
     }
 
+    /** Select a stable module list before the next rendered frame is exercised. */
+    public void smokePrepareModernModuleInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Modern input smoke unavailable");
+        this.modern.smokePrepareModuleInput();
+    }
+
     /** Exercise the rendered switch hit zone through the real GUI transform. */
     public void smokeModernModuleInput() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Modern input smoke unavailable");

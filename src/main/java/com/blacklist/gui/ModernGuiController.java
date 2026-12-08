@@ -132,6 +132,9 @@ final class ModernGuiController {
     private int glassInspectorX, glassInspectorY, glassInspectorW, glassInspectorH;
     private int cosmeticListW = 176;
     private boolean glassInspectorActive;
+    private Module renderedToggleModule;
+    private int renderedToggleX;
+    private int renderedToggleY;
 
     // Cosmetics showcase state
     private int cosmeticSubTab = 0; // 0 = VIEWMODEL, 1 = PLAYER, 2 = HATS
@@ -444,6 +447,9 @@ final class ModernGuiController {
     void render(DrawContext ctx, int mouseX, int mouseY, float delta, double openProgress) {
         hitZones.clear();
         sliderHits.clear();
+        renderedToggleModule = null;
+        renderedToggleX = 0;
+        renderedToggleY = 0;
         playerStageW = 0;
         knifeStageW = 0;
         botStageW = 0;
@@ -729,6 +735,11 @@ final class ModernGuiController {
                 mod.toggle();
                 GuiSounds.play(mod.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
             }, () -> bridge.selectModule(mod)));
+            if (renderedToggleModule == null) {
+                renderedToggleModule = mod;
+                renderedToggleX = swX + swW / 2;
+                renderedToggleY = y + h / 2;
+            }
             hitZones.add(new HitZone(x, hitTop, Math.max(1, swX - 3 - x), hitBot - hitTop, () -> {
                 GuiSounds.play(GuiSounds.Cue.SETTINGS_OPEN);
                 bridge.selectModule(mod);
@@ -1805,24 +1816,23 @@ final class ModernGuiController {
         }
     }
 
+    void smokePrepareModuleInput() {
+        panelsTopTab = "MODULES";
+        bridge.setCategory(ModuleCategory.COMBAT);
+    }
+
     Module smokeModuleToggleTarget() {
-        if (isPanelsLayout(MenuServices.preferences())) {
-            panelsTopTab = "MODULES";
-            bridge.setCategory(ModuleCategory.COMBAT);
+        if (renderedToggleModule == null) {
+            throw new IllegalStateException("No rendered module switch available for ClickGUI input smoke");
         }
-        List<Module> modules = bridge.modulesFor(bridge.category(), bridge.searchQuery());
-        if (modules.isEmpty()) throw new IllegalStateException("No module available for ClickGUI input smoke");
-        return modules.getFirst();
+        return renderedToggleModule;
     }
 
     double[] smokeModuleTogglePoint() {
-        glassListScroll = 0;
-        int cardX = glassListX + 6;
-        int cardY = glassListY + 28;
-        int cardW = glassListW - 12;
-        int switchX = cardX + cardW - 24 - 7;
-        int switchY = cardY + (38 - 13) / 2;
-        return new double[]{switchX + 12.0, switchY + 6.5};
+        if (renderedToggleModule == null) {
+            throw new IllegalStateException("No rendered module switch point available for ClickGUI input smoke");
+        }
+        return new double[]{renderedToggleX, renderedToggleY};
     }
 
     void smokeShowBots() {

@@ -303,6 +303,9 @@ public final class WorldSmoke {
                 stage = 55; travelTicks = 0;
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
+            if (travelTicks == 2 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
+                gui.smokePrepareModernModuleInput();
+            }
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
                 gui.smokeMaceBotSettings();
