@@ -78,7 +78,7 @@ public final class CrystalPvPBot extends NobleBotModule {
 
     @Override
     public void onEnable() {
-        if (!requirePackagedRuntime()) return;
+        if (!claimEngine()) return;
         selection = "";
         movement.clear();
         BlacklistLog.info("NobleBots", "Crystal PvP Bot enabled");

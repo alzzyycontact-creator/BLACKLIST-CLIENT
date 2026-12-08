@@ -34,7 +34,7 @@ public final class UhcBot extends NobleBotModule {
 
     @Override
     public void onEnable() {
-        if (!requirePackagedRuntime()) return;
+        if (!claimEngine()) return;
         try {
             bridge = new NobleUhcBridge(skill.getValue(), style.getValue(), trained.getValue(), allyList(), center.getValue());
             BlacklistLog.info("NobleBots", "UHC Bot enabled: {} / {}", skill.getValue(), style.getValue());

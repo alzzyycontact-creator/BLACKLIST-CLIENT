@@ -16,7 +16,7 @@ public abstract class NobleBotModule extends Module {
         });
     }
 
-    protected final boolean requirePackagedRuntime() {
+    protected final boolean claimEngine() {
         com.blacklist.loader.LoaderWorkspace workspace = com.blacklist.loader.LoaderWorkspace.get();
         if (workspace != null) {
             for (Module other : workspace.getModules()) {

@@ -57,7 +57,7 @@ public final class SwordPvPBot extends NobleBotModule {
 
     @Override
     public void onEnable() {
-        if (!requirePackagedRuntime()) return;
+        if (!claimEngine()) return;
         selection = "";
         BlacklistLog.info("NobleBots", "Sword PvP Bot enabled");
     }
