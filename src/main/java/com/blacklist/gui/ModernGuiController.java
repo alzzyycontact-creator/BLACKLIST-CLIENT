@@ -1275,6 +1275,10 @@ final class ModernGuiController {
         ctx.enableScissor(x + 2, listTop, x + w - 2, listBot);
         try {
             int ry = listTop + 2 - scroll;
+            if (cat == ModuleCategory.BOTS && !modules.isEmpty()) {
+                renderBotShowcase(ctx, x + 6, ry, w - 12, 150, mouseX, mouseY, acc, light, listTop, listBot);
+                ry += 154;
+            }
             for (Module mod : modules) {
                 boolean on = mod.isEnabled();
                 boolean hasSettings = !mod.getSettings().isEmpty() || MenuServices.modulePages().page(mod) != null;
@@ -1319,9 +1323,6 @@ final class ModernGuiController {
                     }
                 }
                 ry += 23;
-            }
-            if (cat == ModuleCategory.BOTS && !modules.isEmpty()) {
-                renderBotShowcase(ctx, x + 6, ry + 4, w - 12, 150, mouseX, mouseY, acc, light, listTop, listBot);
             }
         } finally {
             ctx.disableScissor();
