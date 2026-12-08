@@ -309,16 +309,16 @@ public final class WorldSmoke {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
                 gui.smokeMaceBotSettings();
+                gui.smokeCrystalBotSettings();
             }
             if (++travelTicks == 20) screenshotPending = "world-gui-bots.png";
             if (travelTicks >= 28) {
-                if (!characterPreviews.contains("bot")) throw new IllegalStateException("Noble bot character preview did not render");
-                if (!characterPreviews.contains("bot-gallery")) throw new IllegalStateException("Bots catalog did not render");
+                if (!characterPreviews.contains("bot-catalog")) throw new IllegalStateException("Bots catalog did not render");
                 if (com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.size() != 1
                         || !com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.contains("Category Panels")) {
                     throw new IllegalStateException("ClickGUI must expose only Category Panels");
                 }
-                BlacklistLog.info("Smoke", "Single Category Panels GUI rendered with bot catalog and character preview");
+                BlacklistLog.info("Smoke", "Single Category Panels GUI rendered with DonutSMP bot catalog");
                 client.setScreen(null);
                 stage = 56; travelTicks = 0;
             }

@@ -286,6 +286,12 @@ implements WorkspaceHost {
         this.modern.smokeOpenMaceBotSettings();
     }
 
+    /** Open the approved Crystal bot inspector for the Bots catalog screenshot. */
+    public void smokeCrystalBotSettings() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Crystal settings smoke unavailable");
+        this.modern.smokeOpenCrystalBotSettings();
+    }
+
     /** Select a stable module list before the next rendered frame is exercised. */
     public void smokePrepareModernModuleInput() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Modern input smoke unavailable");

@@ -1843,10 +1843,19 @@ final class ModernGuiController {
     }
 
     void smokeOpenMaceBotSettings() {
+        openBotSettings(com.blacklist.module.modules.bot.MacePvPBot.class);
+    }
+
+    void smokeOpenCrystalBotSettings() {
+        openBotSettings(com.blacklist.module.modules.bot.CrystalPvPBot.class);
+    }
+
+    private void openBotSettings(Class<? extends Module> type) {
         panelsTopTab = "MODULES";
         bridge.setCategory(ModuleCategory.BOTS);
-        bridge.selectModule(com.blacklist.loader.LoaderWorkspace.get().getModule(
-                com.blacklist.module.modules.bot.MacePvPBot.class));
+        Module bot = com.blacklist.loader.LoaderWorkspace.get().getModule(type);
+        if (bot == null) throw new IllegalStateException(type.getSimpleName() + " was not registered");
+        bridge.selectModule(bot);
         layoutCategoryPanels(bridge.searchField());
         modalInspectorOpen = false;
     }

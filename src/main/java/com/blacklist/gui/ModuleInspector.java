@@ -24,7 +24,6 @@ import com.blacklist.gui.component.SectionHeading;
 import com.blacklist.gui.component.SettingControl;
 import com.blacklist.mapart.BlacklistMaparts;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.combat.AimAssist;
 import com.blacklist.module.modules.combat.AutoTrap;
 import com.blacklist.module.modules.combat.aura.Aura;
@@ -216,9 +215,6 @@ extends WorkspaceView {
         this.controls.add(this.V);
         if (this.O == null && !module.getDescription().isBlank()) {
             this.text(module.getDescription());
-        }
-        if (module instanceof NobleBotModule bot) {
-            this.add(new CharacterPreviewCard(bot.getDisplayName(), bot::getStatus, "bot"));
         }
         if (this.O != null) {
             this.C(this.O);
