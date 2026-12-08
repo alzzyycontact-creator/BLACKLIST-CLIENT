@@ -202,9 +202,9 @@ jobs:
             if [ -n "$NAMED" ]; then
               echo "== javap BlockPos ($NAMED)"
               javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
-          fi
-        } > diag.txt 2>&1
-        cat diag.txt
+            fi
+          } > diag.txt 2>&1
+          cat diag.txt
 
       - name: Save mapping diagnostics as temporary Git blobs
         id: mapping_diagnostics
