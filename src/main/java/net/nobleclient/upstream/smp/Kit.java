@@ -124,7 +124,7 @@ public final class Kit {
             return new int[]{Kit.menuSlot(s), 40};
         }
         int totem = Kit.find(inv, Role.TOTEM, 9, 36);
-        if (totem >= 0 && Kit.hotbar(inv, Role.TOTEM) < 0 && (dst = Kit.spareSlot(inv, (Predicate<Role>)((Predicate)r -> false))) >= 0) {
+        if (totem >= 0 && Kit.hotbar(inv, Role.TOTEM) < 0 && (dst = Kit.spareSlot(inv, r -> false)) >= 0) {
             return new int[]{Kit.menuSlot(totem), dst};
         }
         for (Role r2 : RESTOCK) {
@@ -138,7 +138,7 @@ public final class Kit {
         if (cfg.hotbar == Config.Hotbar.SORT) {
             for (int slot = 0; slot < 9; ++slot) {
                 Role want = SORTED[slot];
-                if (want == Role.SPEED && needed.test((Object)Role.FIRE_RES) && Kit.hotbar(inv, Role.FIRE_RES) < 0) {
+                if (want == Role.SPEED && needed.test(Role.FIRE_RES) && Kit.hotbar(inv, Role.FIRE_RES) < 0) {
                     want = Role.FIRE_RES;
                 }
                 if (Kit.is(inv.getStack(slot), want) || Kit.is(inv.getStack(slot), Role.TOTEM)) continue;
@@ -154,7 +154,7 @@ public final class Kit {
         for (Role r2 : REFILL) {
             boolean potion;
             boolean bl = potion = r2 == Role.STRENGTH || r2 == Role.SPEED || r2 == Role.FIRE_RES;
-            if (Kit.hotbar(inv, r2) >= 0 || potion && !needed.test((Object)r2) || (src = Kit.find(inv, r2, 9, 36)) < 0) continue;
+            if (Kit.hotbar(inv, r2) >= 0 || potion && !needed.test(r2) || (src = Kit.find(inv, r2, 9, 36)) < 0) continue;
             int dst2 = home[r2.ordinal()];
             if (dst2 < 0 || Kit.is(inv.getStack(dst2), Role.TOTEM)) {
                 dst2 = Kit.spareSlot(inv, needed);
@@ -177,7 +177,7 @@ public final class Kit {
         }
         for (i = 0; i < 9; ++i) {
             Role r = Kit.roleOf(inv.getStack(i));
-            if (r != Role.STRENGTH && r != Role.SPEED && r != Role.FIRE_RES || needed.test((Object)r)) continue;
+            if (r != Role.STRENGTH && r != Role.SPEED && r != Role.FIRE_RES || needed.test(r)) continue;
             return i;
         }
         return -1;

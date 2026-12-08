@@ -26,13 +26,13 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.entry.RegistryEntry;
 
 public final class Items {
-    private static final Map<String, Double> SWORD = Map.of((Object)"wooden", (Object)4.0, (Object)"golden", (Object)4.0, (Object)"stone", (Object)5.0, (Object)"copper", (Object)5.0, (Object)"iron", (Object)6.0, (Object)"diamond", (Object)7.0, (Object)"netherite", (Object)8.0);
-    private static final Map<String, Double> AXE = Map.of((Object)"wooden", (Object)7.0, (Object)"golden", (Object)7.0, (Object)"stone", (Object)9.0, (Object)"copper", (Object)9.0, (Object)"iron", (Object)9.0, (Object)"diamond", (Object)9.0, (Object)"netherite", (Object)10.0);
-    private static final Map<String, Double> AXE_SPEED = Map.of((Object)"wooden", (Object)0.8, (Object)"golden", (Object)1.0, (Object)"stone", (Object)0.8, (Object)"copper", (Object)0.8, (Object)"iron", (Object)0.9, (Object)"diamond", (Object)1.0, (Object)"netherite", (Object)1.0);
-    private static final Map<String, int[]> ARMOR = Map.of((Object)"leather", (Object)new int[]{1, 3, 2, 1, 0}, (Object)"golden", (Object)new int[]{2, 5, 3, 1, 0}, (Object)"chainmail", (Object)new int[]{2, 5, 4, 1, 0}, (Object)"copper", (Object)new int[]{2, 4, 3, 1, 0}, (Object)"iron", (Object)new int[]{2, 6, 5, 2, 0}, (Object)"diamond", (Object)new int[]{3, 8, 6, 3, 2}, (Object)"netherite", (Object)new int[]{3, 8, 6, 3, 3});
+    private static final Map<String, Double> SWORD = Map.of("wooden", 4.0, "golden", 4.0, "stone", 5.0, "copper", 5.0, "iron", 6.0, "diamond", 7.0, "netherite", 8.0);
+    private static final Map<String, Double> AXE = Map.of("wooden", 7.0, "golden", 7.0, "stone", 9.0, "copper", 9.0, "iron", 9.0, "diamond", 9.0, "netherite", 10.0);
+    private static final Map<String, Double> AXE_SPEED = Map.of("wooden", 0.8, "golden", 1.0, "stone", 0.8, "copper", 0.8, "iron", 0.9, "diamond", 1.0, "netherite", 1.0);
+    private static final Map<String, int[]> ARMOR = Map.of("leather", new int[]{1, 3, 2, 1, 0}, "golden", new int[]{2, 5, 3, 1, 0}, "chainmail", new int[]{2, 5, 4, 1, 0}, "copper", new int[]{2, 4, 3, 1, 0}, "iron", new int[]{2, 6, 5, 2, 0}, "diamond", new int[]{3, 8, 6, 3, 2}, "netherite", new int[]{3, 8, 6, 3, 3});
     public static final String[] ARMOR_PIECES = new String[]{"helmet", "chestplate", "leggings", "boots"};
     public static final int FIRST_ARMOR_SLOT = 5;
-    private static final Set<String> FOOD = Set.of((Object[])new String[]{"cooked_beef", "cooked_porkchop", "cooked_mutton", "cooked_chicken", "cooked_salmon", "cooked_cod", "cooked_rabbit", "bread", "baked_potato", "carrot", "apple", "golden_carrot", "pumpkin_pie", "mushroom_stew", "rabbit_stew", "beetroot_soup", "beef", "porkchop", "mutton", "chicken", "potato", "melon_slice", "sweet_berries", "cookie"});
+    private static final Set<String> FOOD = Set.of(new String[]{"cooked_beef", "cooked_porkchop", "cooked_mutton", "cooked_chicken", "cooked_salmon", "cooked_cod", "cooked_rabbit", "bread", "baked_potato", "carrot", "apple", "golden_carrot", "pumpkin_pie", "mushroom_stew", "rabbit_stew", "beetroot_soup", "beef", "porkchop", "mutton", "chicken", "potato", "melon_slice", "sweet_berries", "cookie"});
 
     private Items() {
     }
@@ -41,7 +41,7 @@ public final class Items {
         if (item == null || item.isEmpty()) {
             return "";
         }
-        return Registries.ITEM.getId((Object)item.getItem()).getPath();
+        return Registries.ITEM.getId(item.getItem()).getPath();
     }
 
     public static int enchantLevel(ItemStack item, RegistryKey<Enchantment> wanted) {
@@ -133,7 +133,7 @@ public final class Items {
         if (c == null) {
             return false;
         }
-        for (ConsumeEffect e : c.consumeEffects()) {
+        for (ConsumeEffect e : c.onConsumeEffects()) {
             if (!(e instanceof ApplyEffectsConsumeEffect)) continue;
             ApplyEffectsConsumeEffect apply = (ApplyEffectsConsumeEffect)e;
             for (StatusEffectInstance m : apply.effects()) {

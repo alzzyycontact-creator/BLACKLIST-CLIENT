@@ -39,9 +39,9 @@ import net.nobleclient.upstream.uhc.UhcBotMod;
 import org.lwjgl.glfw.GLFW;
 
 public class BotConfig {
-    public static final Map<String, String> TRICKS = new LinkedHashMap();
+    public static final Map<String, String> TRICKS = new LinkedHashMap<>();
     private Path file;
-    public final Set<String> allies = new LinkedHashSet();
+    public final Set<String> allies = new LinkedHashSet<>();
     public Skill skill;
     public Style style;
     public boolean enabled;
@@ -56,7 +56,7 @@ public class BotConfig {
     public String menuKeyName;
     public String logDir;
     public String paramsFile;
-    public final Map<String, String> tricks = new LinkedHashMap();
+    public final Map<String, String> tricks = new LinkedHashMap<>();
 
     public static BotConfig load(Path gameDir) {
         Path file;
@@ -97,7 +97,7 @@ public class BotConfig {
             String t;
             String string = t = (String)iterator.next();
             String v = BotConfig.get(props, "trick." + string, "auto").toLowerCase(Locale.ROOT);
-            c.tricks.put((Object)t, (Object)(v.equals((Object)"on") || v.equals((Object)"off") ? v : "auto"));
+            c.tricks.put(t, v.equals("on") || v.equals("off") ? v : "auto");
         }
         if (!Files.exists((Path)file, (LinkOption[])new LinkOption[0])) {
             c.save();
@@ -109,7 +109,7 @@ public class BotConfig {
         this.allies.clear();
         for (String a : list.split(",")) {
             if (a.isBlank()) continue;
-            this.allies.add((Object)a.trim().toLowerCase(Locale.ROOT));
+            this.allies.add(a.trim().toLowerCase(Locale.ROOT));
         }
     }
 
@@ -212,19 +212,19 @@ public class BotConfig {
     }
 
     static {
-        TRICKS.put((Object)"useBow", (Object)"Bow");
-        TRICKS.put((Object)"useCrossbow", (Object)"Crossbow");
-        TRICKS.put((Object)"jumpReset", (Object)"Jump reset");
-        TRICKS.put((Object)"useLava", (Object)"Lava");
-        TRICKS.put((Object)"pickupLava", (Object)"Pick up lava");
-        TRICKS.put((Object)"useWater", (Object)"Water (fire/webs)");
-        TRICKS.put((Object)"useWeb", (Object)"Cobwebs");
-        TRICKS.put((Object)"doubleWeb", (Object)"Double cobweb");
-        TRICKS.put((Object)"useDrain", (Object)"Steal water");
-        TRICKS.put((Object)"breakWebs", (Object)"Cut webs (sword)");
-        TRICKS.put((Object)"useShield", (Object)"Shield");
-        TRICKS.put((Object)"useAxe", (Object)"Axe vs shield");
-        TRICKS.put((Object)"useTower", (Object)"Tower heal");
-        TRICKS.put((Object)"fastHeal", (Object)"Golden heads in fight");
+        TRICKS.put("useBow", "Bow");
+        TRICKS.put("useCrossbow", "Crossbow");
+        TRICKS.put("jumpReset", "Jump reset");
+        TRICKS.put("useLava", "Lava");
+        TRICKS.put("pickupLava", "Pick up lava");
+        TRICKS.put("useWater", "Water (fire/webs)");
+        TRICKS.put("useWeb", "Cobwebs");
+        TRICKS.put("doubleWeb", "Double cobweb");
+        TRICKS.put("useDrain", "Steal water");
+        TRICKS.put("breakWebs", "Cut webs (sword)");
+        TRICKS.put("useShield", "Shield");
+        TRICKS.put("useAxe", "Axe vs shield");
+        TRICKS.put("useTower", "Tower heal");
+        TRICKS.put("fastHeal", "Golden heads in fight");
     }
 }

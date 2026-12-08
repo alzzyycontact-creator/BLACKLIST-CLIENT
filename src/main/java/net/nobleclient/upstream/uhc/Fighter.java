@@ -87,8 +87,8 @@ public class Fighter {
     private FightLog log;
     private int tick;
     private PlayerEntity target;
-    private final List<Swing> pendingSwings = new ArrayList();
-    private final Map<Integer, Track> tracks = new HashMap();
+    private final List<Swing> pendingSwings = new ArrayList<>();
+    private final Map<Integer, Track> tracks = new HashMap<>();
     private int lastHurtTick = -100;
     private int gearCooldown;
     private static final String CHAT_ON_JOIN;
@@ -118,7 +118,7 @@ public class Fighter {
     private boolean mining;
     private int lastShot = -100;
     private BlockPos waterPos;
-    private final List<BlockPos> placedLava = new ArrayList();
+    private final List<BlockPos> placedLava = new ArrayList<>();
     private BlockPos pickupPos;
     private Fluid pickupFluid = Fluids.LAVA;
     private String lavaReason = "";
@@ -136,7 +136,7 @@ public class Fighter {
     private int lastUtil = -1000;
     private int hitsSinceUtil = 99;
     private int webWaterStarts;
-    private final List<BlockPos> ownWater = new ArrayList();
+    private final List<BlockPos> ownWater = new ArrayList<>();
     private int drainReadyAt;
     private Obs lastObs;
     private boolean clutch;
@@ -416,16 +416,16 @@ public class Fighter {
         }
         if (a.eat && this.eating == null && this.task == Task.NONE) {
             if (a.eatFast && o.fastHeals > 0) {
-                this.startEating(p, (Predicate<ItemStack>)((Predicate)Items::isFastHeal), "head");
+                this.startEating(p, Items::isFastHeal, "head");
             } else if (o.slowHeals > 0) {
-                this.startEating(p, (Predicate<ItemStack>)((Predicate)Items::isSlowHeal), "gapple");
+                this.startEating(p, Items::isSlowHeal, "gapple");
             } else {
-                this.startEating(p, (Predicate<ItemStack>)((Predicate)Items::isHeal), "heal");
+                this.startEating(p, Items::isHeal, "heal");
             }
         }
         if (this.eating == null && this.task == Task.NONE && this.gearCooldown == 0 && !this.navDig) {
             if (a.axe) {
-                this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isAxe));
+                this.holdItem(p, Items::isAxe);
             } else {
                 this.ensureWeapon(p);
             }
@@ -517,7 +517,7 @@ public class Fighter {
                 return;
             }
             ++this.stats.swings;
-            this.pendingSwings.add((Object)new Swing(this.tick, t, crit, p.isSprinting(), strength, hitDist));
+            this.pendingSwings.add(new Swing(this.tick, t, crit, p.isSprinting(), strength, hitDist));
             this.logEv("swing", "dist", hitDist, "str", strength, "tstr", o.tgtStr, "crit", crit, "sprint", p.isSprinting(), "aimErr", Math.hypot((double)err[0], (double)err[1]), "tgtHurtAgo", o.tgtHurtAgo, "hp", o.hp, "tgtHp", o.tgtHp, "onGround", p.isOnGround(), "axe", Items.isAxe(p.getMainHandStack()), "tblk", o.tgtBlocking);
             this.mc.interactionManager.attackEntity((PlayerEntity)p, (Entity)t);
             p.swingHand(Hand.MAIN_HAND);
@@ -556,7 +556,7 @@ public class Fighter {
             if (this.tick - this.taskStart > 8) {
                 this.endTask();
             } else {
-                this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isBow));
+                this.holdItem(p, Items::isBow);
             }
             return null;
         }
@@ -603,7 +603,7 @@ public class Fighter {
             if (this.tick - this.taskStart > 8) {
                 this.endTask();
             } else {
-                this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isCrossbow));
+                this.holdItem(p, Items::isCrossbow);
             }
             return null;
         }
@@ -661,7 +661,7 @@ public class Fighter {
         }
         if (this.phase == 1) {
             if (!Items.isLavaBucket(p.getMainHandStack())) {
-                this.placedLava.add((Object)this.pickupPos);
+                this.placedLava.add(this.pickupPos);
                 this.lavaReadyAt = this.tick + 60;
                 this.lavaPlacedAt = this.tick;
                 this.endTask();
@@ -671,7 +671,7 @@ public class Fighter {
             return null;
         }
         if (!Items.isLavaBucket(p.getMainHandStack())) {
-            this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isLavaBucket));
+            this.holdItem(p, Items::isLavaBucket);
             this.lavaReason = "noBucket";
             return null;
         }
@@ -729,7 +729,7 @@ public class Fighter {
         BlockPos c = BlockPos.ofFloored((Position)eye);
         for (BlockPos pos : BlockPos.iterate((BlockPos)c.add(-4, -3, -4), (BlockPos)c.add(4, 1, 4))) {
             double d;
-            if (!this.mc.world.getFluidState(pos).isEqualAndStill(fluid) || !((d = eye.distanceTo(Vec3d.ofCenter((Vec3i)pos))) < bestD) || !ok.test((Object)pos)) continue;
+            if (!this.mc.world.getFluidState(pos).isEqualAndStill(fluid) || !((d = eye.distanceTo(Vec3d.ofCenter((Vec3i)pos))) < bestD) || !ok.test(pos)) continue;
             bestD = d;
             best = pos.toImmutable();
         }
@@ -739,12 +739,12 @@ public class Fighter {
     private BlockPos lavaToPickUp(ClientPlayerEntity p) {
         this.placedLava.removeIf(pos -> !this.mc.world.getFluidState(pos).isEqualAndStill((Fluid)Fluids.LAVA));
         Box tgt = this.target == null ? null : this.target.getBoundingBox().expand(0.3);
-        return this.findSource(p, (Fluid)Fluids.LAVA, (Predicate<BlockPos>)((Predicate)pos -> tgt == null || !new Box(pos).intersects(tgt)));
+        return this.findSource(p, (Fluid)Fluids.LAVA, pos -> tgt == null || !new Box(pos).intersects(tgt));
     }
 
     private BlockPos waterToDrain(ClientPlayerEntity p, PlayerEntity t) {
         Box near = t.getBoundingBox().expand(1.2, 0.5, 1.2);
-        return this.findSource(p, (Fluid)Fluids.WATER, (Predicate<BlockPos>)((Predicate)pos -> new Box(pos).intersects(near) && !new Box(pos).intersects(p.getBoundingBox())));
+        return this.findSource(p, (Fluid)Fluids.WATER, pos -> new Box(pos).intersects(near) && !new Box(pos).intersects(p.getBoundingBox()));
     }
 
     private BlockPos ownWaterToTake(ClientPlayerEntity p) {
@@ -798,7 +798,7 @@ public class Fighter {
             return null;
         }
         if (!Items.isEmptyBucket(p.getMainHandStack())) {
-            this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isEmptyBucket));
+            this.holdItem(p, Items::isEmptyBucket);
             return null;
         }
         Vec3d eye = p.getEyePos();
@@ -845,7 +845,7 @@ public class Fighter {
                     return err;
                 }
                 if (!Items.isWaterBucket(p.getMainHandStack())) {
-                    this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isWaterBucket));
+                    this.holdItem(p, Items::isWaterBucket);
                     return err;
                 }
                 BlockHitResult hit = this.clip(p, RaycastContext.FluidHandling.NONE);
@@ -860,7 +860,7 @@ public class Fighter {
                 if (!ok) break;
                 this.useDown = true;
                 this.waterPos = hit.getBlockPos().offset(hit.getSide()).toImmutable();
-                this.ownWater.add((Object)this.waterPos);
+                this.ownWater.add(this.waterPos);
                 this.logEv("water", "fire", p.isOnFire(), "inLava", p.isInLava(), "inWeb", web != null, "at", web != null && !burning ? "web" : "feet");
                 this.nextPhase();
                 break;
@@ -883,7 +883,7 @@ public class Fighter {
                 }
                 if (this.tick - this.phaseStart <= 6 || waterThere) break;
                 this.logEv("waterLeft", "reason", "gone");
-                if (this.countItems((Predicate<ItemStack>)((Predicate)Items::isWaterBucket)) > 0) {
+                if (this.countItems(Items::isWaterBucket) > 0) {
                     this.phase = 0;
                     break;
                 }
@@ -891,7 +891,7 @@ public class Fighter {
                 break;
             }
             case 2: {
-                if (!Items.isEmptyBucket(p.getMainHandStack()) && !this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isEmptyBucket))) {
+                if (!Items.isEmptyBucket(p.getMainHandStack()) && !this.holdItem(p, Items::isEmptyBucket)) {
                     return err;
                 }
                 if (this.waterPos == null || !this.mc.world.getFluidState(this.waterPos).isEqualAndStill((Fluid)Fluids.WATER)) {
@@ -953,10 +953,10 @@ public class Fighter {
             BlockPos under = place.down();
             boolean bl = solidUnder = !this.mc.world.getBlockState(under).getCollisionShape((BlockView)this.mc.world, under).isEmpty();
             if (d != Direction.UP && !solidUnder) continue;
-            ArrayList options = new ArrayList();
-            options.add((Object)new WaterSpot(web, d, Vec3d.ofCenter((Vec3i)web).add((double)d.getOffsetX() * 0.49, (double)d.getOffsetY() * 0.49, (double)d.getOffsetZ() * 0.49), place));
+            ArrayList<WaterSpot> options = new ArrayList<>();
+            options.add(new WaterSpot(web, d, Vec3d.ofCenter((Vec3i)web).add((double)d.getOffsetX() * 0.49, (double)d.getOffsetY() * 0.49, (double)d.getOffsetZ() * 0.49), place));
             if (solidUnder && !under.equals((Object)web)) {
-                options.add((Object)new WaterSpot(under, Direction.UP, Vec3d.ofCenter((Vec3i)under).add(0.0, 0.49, 0.0), place));
+                options.add(new WaterSpot(under, Direction.UP, Vec3d.ofCenter((Vec3i)under).add(0.0, 0.49, 0.0), place));
             }
             for (WaterSpot o : options) {
                 Vec3d end;
@@ -979,7 +979,7 @@ public class Fighter {
             return null;
         }
         if (!Items.isBuildBlock(p.getMainHandStack())) {
-            this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isBuildBlock));
+            this.holdItem(p, Items::isBuildBlock);
             return null;
         }
         if (p.isOnGround() && p.getY() < this.towerBaseY - 0.3) {
@@ -1040,7 +1040,7 @@ public class Fighter {
             return null;
         }
         if (!Items.isCobweb(p.getMainHandStack())) {
-            this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isCobweb));
+            this.holdItem(p, Items::isCobweb);
             return null;
         }
         Vec3d eye = p.getEyePos();
@@ -1085,10 +1085,10 @@ public class Fighter {
             return null;
         }
         if (!Items.isCobweb(p.getMainHandStack())) {
-            if (this.countItems((Predicate<ItemStack>)((Predicate)Items::isCobweb)) == 0) {
+            if (this.countItems(Items::isCobweb) == 0) {
                 this.endTask();
             } else {
-                this.holdItem(p, (Predicate<ItemStack>)((Predicate)Items::isCobweb));
+                this.holdItem(p, Items::isCobweb);
             }
             return null;
         }
@@ -1112,7 +1112,7 @@ public class Fighter {
             return null;
         }
         if (!this.mining) {
-            this.logEv("webCut", "water", this.countItems((Predicate<ItemStack>)((Predicate)Items::isWaterBucket)), "starts", this.webWaterStarts);
+            this.logEv("webCut", "water", this.countItems(Items::isWaterBucket), "starts", this.webWaterStarts);
         }
         if (Items.weaponScore(p.getMainHandStack()) <= 0.0) {
             this.ensureWeapon(p);
@@ -1168,9 +1168,9 @@ public class Fighter {
         }
         this.navDig = true;
         BlockState state = this.mc.world.getBlockState(block);
-        Predicate predicate = tool = state.isIn(BlockTags.AXE_MINEABLE) ? Items::isAxe : Items::isPickaxe;
-        if (this.countItems((Predicate<ItemStack>)tool) > 0) {
-            this.holdItem(p, (Predicate<ItemStack>)tool);
+        Predicate<ItemStack> tool = state.isIn(BlockTags.AXE_MINEABLE) ? Items::isAxe : Items::isPickaxe;
+        if (this.countItems(tool) > 0) {
+            this.holdItem(p, tool);
         }
         double[] err = this.aim.lookAt(p, eye, (double)block.getX() + 0.5, (double)block.getY() + 0.5, (double)block.getZ() + 0.5, 1.6, false);
         this.mc.gameRenderer.updateCrosshairTarget(1.0f);
@@ -1190,20 +1190,20 @@ public class Fighter {
             start = start.down();
         }
         int tY = MathHelper.floor((double)(t.getY() + 0.01));
-        HashMap from = new HashMap();
-        ArrayDeque queue = new ArrayDeque();
-        from.put((Object)start, (Object)start);
-        queue.add((Object)start);
+        HashMap<BlockPos, BlockPos> from = new HashMap<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        from.put(start, start);
+        queue.add(start);
         while (!queue.isEmpty() && from.size() < 2500) {
             BlockPos cur = (BlockPos)queue.poll();
             if (Math.hypot((double)((double)cur.getX() + 0.5 - t.getX()), (double)((double)cur.getZ() + 0.5 - t.getZ())) <= 2.2 && Math.abs((int)(cur.getY() - tY)) <= 1) {
-                ArrayList path = new ArrayList();
+                ArrayList<BlockPos> path = new ArrayList<>();
                 BlockPos n = cur;
                 while (!n.equals((Object)start)) {
-                    path.add(0, (Object)n);
-                    n = (BlockPos)from.get((Object)n);
+                    path.add(0, n);
+                    n = (BlockPos)from.get(n);
                 }
-                path.add(0, (Object)start);
+                path.add(0, start);
                 return path;
             }
             for (Direction d : Direction.Type.HORIZONTAL) {
@@ -1220,8 +1220,8 @@ public class Fighter {
                     n = side.up();
                 }
                 if (n == null || from.containsKey(n)) continue;
-                from.put(n, (Object)cur);
-                queue.add((Object)n);
+                from.put(n, cur);
+                queue.add(n);
             }
         }
         return null;
@@ -1348,7 +1348,7 @@ public class Fighter {
         o.tgtFacing = (-Math.sin((double)tYaw) * tdx + Math.cos((double)tYaw) * tdz) / tl;
         o.closing = this.lastDist == null ? 0.0 : this.lastDist - o.dist;
         this.lastDist = o.dist;
-        o.gapples = this.countItems((Predicate<ItemStack>)((Predicate)Items::isHeal));
+        o.gapples = this.countItems(Items::isHeal);
         Track tr = this.track(t);
         double tDelay = 20.0 / Items.weaponStats(t.getMainHandStack()).speed();
         o.tgtStr = tr.lastSwing == Integer.MIN_VALUE ? 1.0 : Math.min((double)1.0, (double)(((double)(this.tick - tr.lastSwing) + 1.5) / tDelay));
@@ -1367,20 +1367,20 @@ public class Fighter {
         o.regen = p.hasStatusEffect(StatusEffects.REGENERATION);
         o.absorption = p.getAbsorptionAmount() > 0.0f;
         o.justHit = this.justHit;
-        o.slowHeals = this.countItems((Predicate<ItemStack>)((Predicate)Items::isSlowHeal));
-        o.fastHeals = this.countItems((Predicate<ItemStack>)((Predicate)Items::isFastHeal));
-        o.hasBow = this.countItems((Predicate<ItemStack>)((Predicate)Items::isBow)) > 0;
-        o.hasCrossbow = this.countItems((Predicate<ItemStack>)((Predicate)Items::isCrossbow)) > 0;
-        o.crossbowCharged = this.countItems((Predicate<ItemStack>)((Predicate)Items::isChargedCrossbow)) > 0;
+        o.slowHeals = this.countItems(Items::isSlowHeal);
+        o.fastHeals = this.countItems(Items::isFastHeal);
+        o.hasBow = this.countItems(Items::isBow) > 0;
+        o.hasCrossbow = this.countItems(Items::isCrossbow) > 0;
+        o.crossbowCharged = this.countItems(Items::isChargedCrossbow) > 0;
         o.webReady = this.tick >= this.webReadyAt;
         o.lavaReady = this.tick >= this.lavaReadyAt;
         o.hitsSinceUtil = this.hitsSinceUtil;
         o.utilAgo = this.tick - this.lastUtil;
         o.ownWaterLeft = this.ownWaterToTake(p) != null;
-        o.arrows = this.countItems((Predicate<ItemStack>)((Predicate)Items::isArrow));
-        o.lavaBuckets = this.countItems((Predicate<ItemStack>)((Predicate)Items::isLavaBucket));
-        o.waterBuckets = this.countItems((Predicate<ItemStack>)((Predicate)Items::isWaterBucket));
-        o.cobwebs = this.countItems((Predicate<ItemStack>)((Predicate)Items::isCobweb));
+        o.arrows = this.countItems(Items::isArrow);
+        o.lavaBuckets = this.countItems(Items::isLavaBucket);
+        o.waterBuckets = this.countItems(Items::isWaterBucket);
+        o.cobwebs = this.countItems(Items::isCobweb);
         o.onFire = p.isOnFire();
         o.inWater = p.isTouchingWater();
         o.inLava = p.isInLava();
@@ -1396,10 +1396,10 @@ public class Fighter {
         o.lavaTapReady = this.tick - this.lavaPlacedAt >= 8 && this.tick - this.lavaPlacedAt < 100 && t.isOnFire() && this.ownLavaInReach(p) != null;
         o.arrowComing = this.arrowComing(p);
         o.hazardStrafe = o.dist < 4.5 ? this.hazardStrafe(p, t) : 0;
-        o.emptyBuckets = this.countItems((Predicate<ItemStack>)((Predicate)Items::isEmptyBucket));
+        o.emptyBuckets = this.countItems(Items::isEmptyBucket);
         o.lavaNearTicks = this.lavaNearTicks = o.lavaNear ? this.lavaNearTicks + 1 : 0;
         o.lavaJustPlaced = this.tick - this.lavaPlacedAt < 30;
-        o.buildBlocks = this.countItems((Predicate<ItemStack>)((Predicate)Items::isBuildBlock));
+        o.buildBlocks = this.countItems(Items::isBuildBlock);
         o.drainable = this.tick >= this.drainReadyAt && this.waterToDrain(p, t) != null;
         BlockPos myWeb = o.inWeb ? this.webIn((Entity)p) : null;
         o.webWaterSpot = myWeb != null && this.tick >= this.noWaterSpotUntil && this.waterSpotForWeb(p, myWeb) != null;
@@ -1419,10 +1419,10 @@ public class Fighter {
         o.tgtBow = t.isUsingItem() && Items.isBow(t.getActiveItem());
         o.tgtBowCharge = o.tgtBow ? t.getItemUseTime() : 0;
         ItemStack off = p.getOffHandStack();
-        o.hasShield = Items.isShield(off) || this.countItems((Predicate<ItemStack>)((Predicate)Items::isShield)) > 0;
+        o.hasShield = Items.isShield(off) || this.countItems(Items::isShield) > 0;
         o.shieldReady = Items.isShield(off) && !p.getItemCooldownManager().isCoolingDown(off);
         o.blocking = p.isBlocking();
-        o.hasAxe = this.countItems((Predicate<ItemStack>)((Predicate)Items::isAxe)) > 0;
+        o.hasAxe = this.countItems(Items::isAxe) > 0;
         o.tgtBlocking = t.isBlocking();
         BlockHitResult sight = this.mc.world.raycast(new RaycastContext(eye, t.getEyePos(), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, (Entity)p));
         o.los = sight.getType() == HitResult.Type.MISS;
@@ -1552,7 +1552,7 @@ public class Fighter {
     }
 
     private Track track(PlayerEntity e) {
-        return (Track)this.tracks.computeIfAbsent((Object)e.getId(), k -> new Track());
+        return (Track)this.tracks.computeIfAbsent(e.getId(), k -> new Track());
     }
 
     private void trackPlayers(ClientPlayerEntity p) {
@@ -1586,7 +1586,7 @@ public class Fighter {
                 boolean attributed = false;
                 for (Swing sw : this.pendingSwings) {
                     if (sw.target != e || sw.dmg != null || this.tick - sw.tick > 4) continue;
-                    sw.dmg = tr.prevHp - hp;
+                    sw.dmg = (double)(tr.prevHp - hp);
                     attributed = true;
                     break;
                 }
@@ -1677,8 +1677,8 @@ public class Fighter {
         if (this.gearCooldown == 0 && this.eating == null) {
             this.manageGear(p);
         }
-        if (this.eating == null && p.getHungerManager().getFoodLevel() <= 14 && this.countItems((Predicate<ItemStack>)((Predicate)Items::isFood)) > 0) {
-            this.startEating(p, (Predicate<ItemStack>)((Predicate)Items::isFood), "food");
+        if (this.eating == null && p.getHungerManager().getFoodLevel() <= 14 && this.countItems(Items::isFood) > 0) {
+            this.startEating(p, Items::isFood, "food");
         }
         if (goal == null) {
             return;
@@ -1768,7 +1768,7 @@ public class Fighter {
         int n = 0;
         for (int i = 9; i <= 45; ++i) {
             ItemStack s = this.slot(p, i);
-            if (s.isEmpty() || !pred.test((Object)s)) continue;
+            if (s.isEmpty() || !pred.test(s)) continue;
             n += s.getCount();
         }
         return n;
@@ -1776,7 +1776,7 @@ public class Fighter {
 
     private int findSlot(ClientPlayerEntity p, Predicate<ItemStack> pred, int from, int to) {
         for (int i = from; i <= to; ++i) {
-            if (!pred.test((Object)this.slot(p, i))) continue;
+            if (!pred.test(this.slot(p, i))) continue;
             return i;
         }
         return -1;
@@ -1798,7 +1798,7 @@ public class Fighter {
     }
 
     private boolean holdItem(ClientPlayerEntity p, Predicate<ItemStack> pred) {
-        if (pred.test((Object)p.getMainHandStack())) {
+        if (pred.test(p.getMainHandStack())) {
             return true;
         }
         int hot = this.findSlot(p, pred, 36, 44);
@@ -1813,7 +1813,7 @@ public class Fighter {
         if (inv < 0) {
             return false;
         }
-        int free = this.findSlot(p, (Predicate<ItemStack>)((Predicate)ItemStack::isEmpty), 36, 44);
+        int free = this.findSlot(p, ItemStack::isEmpty, 36, 44);
         if (free < 0) {
             free = 44;
         }
@@ -1835,14 +1835,14 @@ public class Fighter {
             return;
         }
         ItemStack item = this.slot(p, best);
-        this.holdItem(p, (Predicate<ItemStack>)((Predicate)s -> s == item));
+        this.holdItem(p, s -> s == item);
     }
 
     private void equipShield(ClientPlayerEntity p) {
         if (!p.getOffHandStack().isEmpty()) {
             return;
         }
-        int s = this.findSlot(p, (Predicate<ItemStack>)((Predicate)Items::isShield), 9, 44);
+        int s = this.findSlot(p, Items::isShield, 9, 44);
         if (s < 0) {
             return;
         }

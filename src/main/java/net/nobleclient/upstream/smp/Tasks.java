@@ -320,7 +320,7 @@ final class Tasks {
             if (this.tool == Kit.Role.WATER) {
                 b.placed(this.fluid, false);
             } else {
-                b.ownWebs.add((Object)this.fluid);
+                b.ownWebs.add(this.fluid);
             }
             return true;
         }
@@ -400,7 +400,7 @@ final class Tasks {
                 }
                 Vec3d l = b.enemyPearlLand;
                 Box body = new Box(l.x - 0.3, l.y, l.z - 0.3, l.x + 0.3, l.y + 1.8, l.z + 0.3);
-                return PlaceWeb.place(b, p, (Predicate<BlockPos>)((Predicate)web -> new Box(web).intersects(body)));
+                return PlaceWeb.place(b, p, web -> new Box(web).intersects(body));
             }
             if (t == null || Nav.inWeb((Entity)t) || b.theyHitFirst(p, t) && Bot.closing(p, t) <= 0.12) {
                 return true;
@@ -418,7 +418,7 @@ final class Tasks {
             if (!b.hold(Kit.Role.WEB)) {
                 return this.age > 10;
             }
-            return PlaceWeb.place(b, p, (Predicate<BlockPos>)((Predicate)web -> PlaceWeb.onTheirWay(t, web)));
+            return PlaceWeb.place(b, p, web -> PlaceWeb.onTheirWay(t, web));
         }
 
         private static boolean onTheirWay(PlayerEntity t, BlockPos cell) {
@@ -439,11 +439,11 @@ final class Tasks {
             BlockPos web = h.getBlockPos().up();
             double fx = (double)web.getX() + 0.5 - p.getX();
             double fz = (double)web.getZ() + 0.5 - p.getZ();
-            if (!p.getEntityWorld().getBlockState(web).isReplaceable() || Nav.washedAway(p.getEntityWorld(), web) || fx * fx + fz * fz < 3.24 || !good.test((Object)web)) {
+            if (!p.getEntityWorld().getBlockState(web).isReplaceable() || Nav.washedAway(p.getEntityWorld(), web) || fx * fx + fz * fz < 3.24 || !good.test(web)) {
                 return false;
             }
             b.in.clickUse();
-            b.ownWebs.add((Object)web);
+            b.ownWebs.add(web);
             b.nextWeb = b.now + (int)(b.cfg.tuning().webEvery * 20.0f);
             b.doing = "Web down";
             return true;
@@ -497,7 +497,7 @@ final class Tasks {
                 Vec3d g;
                 Pearls.Flight f = Pearls.land(p, p.getYaw(), p.getPitch(), b.target == null ? null : b.target.getBoundingBox().expand(1.2));
                 Vec3d VanillaChestLootTableGenerator = g = f == null ? null : Pearls.safeGround(p.getEntityWorld(), f.hit());
-                if (g != null && this.goal.test((Object)g)) {
+                if (g != null && this.goal.test(g)) {
                     b.in.clickUse();
                     b.pearled(f.ticks(), this.escape);
                     return true;

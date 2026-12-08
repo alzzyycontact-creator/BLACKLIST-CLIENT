@@ -38,7 +38,7 @@ public class HumanAim {
     private int pauseTicks;
     private int latencyTicks;
     private int latencyRoll;
-    private final List<double[]> history = new ArrayList();
+    private final List<double[]> history = new ArrayList<>();
     private double[] offset = new double[]{0.0, 1.25, 0.0};
     private double[] offsetTarget = new double[]{0.0, 1.25, 0.0};
     private double[] lastWant;
@@ -100,7 +100,7 @@ public class HumanAim {
     }
 
     public double[] update(ClientPlayerEntity p, Vec3d eye, Entity target, double speedMul) {
-        this.history.add((Object)new double[]{target.getX(), target.getY(), target.getZ(), target.getX() - target.lastX, target.getZ() - target.lastZ});
+        this.history.add(new double[]{target.getX(), target.getY(), target.getZ(), target.getX() - target.lastX, target.getZ() - target.lastZ});
         if (this.history.size() > 12) {
             this.history.remove(0);
         }

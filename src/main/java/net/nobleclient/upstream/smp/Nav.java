@@ -449,16 +449,16 @@ final class Nav {
         }
 
         static List<BlockPos> find(World w, BlockPos start, BlockPos goal, int maxNodes) {
-            PriorityQueue open = new PriorityQueue(Comparator.comparingDouble(Node::f));
-            HashMap best = new HashMap();
+            PriorityQueue<Path.Node> open = new PriorityQueue<>(Comparator.comparingDouble(Path.Node::f));
+            HashMap<Long, Double> best = new HashMap<>();
             Node first = new Node(start, null, 0.0, Path.h(start, goal));
-            open.add((Object)first);
-            best.put((Object)start.asLong(), (Object)0.0);
+            open.add(first);
+            best.put(start.asLong(), 0.0);
             Node closest = first;
             int expanded = 0;
             while (!open.isEmpty() && expanded++ < maxNodes) {
                 Node n = (Node)((Object)open.poll());
-                if (n.g > (Double)best.getOrDefault((Object)n.pos.asLong(), (Object)Double.MAX_VALUE)) continue;
+                if (n.g > (Double)best.getOrDefault(n.pos.asLong(), Double.MAX_VALUE)) continue;
                 if (Path.horizontal(n.pos, goal) <= 2.25 && Math.abs((int)(n.pos.getY() - goal.getY())) <= 1) {
                     return Path.build(n);
                 }
@@ -494,9 +494,9 @@ final class Nav {
                         if (w.getBlockState(m).getFluidState().isIn(FluidTags.WATER)) {
                             cost += 3.0;
                         }
-                        if ((g = n.g + cost) >= (Double)best.getOrDefault((Object)m.asLong(), (Object)Double.MAX_VALUE)) continue;
-                        best.put((Object)m.asLong(), (Object)g);
-                        open.add((Object)new Node(m, n, g, g + Path.h(m, goal)));
+                        if ((g = n.g + cost) >= (Double)best.getOrDefault(m.asLong(), Double.MAX_VALUE)) continue;
+                        best.put(m.asLong(), g);
+                        open.add(new Node(m, n, g, g + Path.h(m, goal)));
                     }
                 }
             }
@@ -514,9 +514,9 @@ final class Nav {
         }
 
         private static List<BlockPos> build(Node n) {
-            ArrayList out = new ArrayList();
+            ArrayList<BlockPos> out = new ArrayList<>();
             while (n != null) {
-                out.add((Object)n.pos);
+                out.add(n.pos);
                 n = n.parent;
             }
             Collections.reverse((List)out);

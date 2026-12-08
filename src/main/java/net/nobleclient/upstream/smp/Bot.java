@@ -73,9 +73,9 @@ public final class Bot {
     public final Aim aim;
     final Random rng = new Random();
     final Nav.Path path = new Nav.Path();
-    final List<Placed> fluids = new ArrayList();
+    final List<Placed> fluids = new ArrayList<>();
     final int[] home = new int[Kit.Role.values().length];
-    private final Map<String, Integer> since = new HashMap();
+    private final Map<String, Integer> since = new HashMap<>();
     private boolean enabled;
     private boolean homeTaken;
     private boolean wasMoving;
@@ -122,11 +122,11 @@ public final class Bot {
     boolean threat;
     int arrowIn;
     Vec3d enemyPearlLand;
-    final Set<BlockPos> ownWebs = new HashSet();
+    final Set<BlockPos> ownWebs = new HashSet<>();
     public int ownWebStuck;
     private BlockPos lastStuckWeb;
-    final Map<BlockPos, Integer> poured = new HashMap();
-    private Set<BlockPos> wetLast = new HashSet();
+    final Map<BlockPos, Integer> poured = new HashMap<>();
+    private Set<BlockPos> wetLast = new HashSet<>();
     private BlockPos scanCenter;
     private int lastExchange;
     private int swingReadyAt = -1;
@@ -395,15 +395,15 @@ public final class Bot {
     private void watchFluids(PlayerEntity p) {
         this.poured.entrySet().removeIf(e -> this.now - (Integer)e.getValue() > 400 || !p.getEntityWorld().getFluidState((BlockPos)e.getKey()).isStill() || this.isOurs((BlockPos)e.getKey()));
         BlockPos c = p.getBlockPos();
-        HashSet wet = new HashSet();
+        HashSet<BlockPos> wet = new HashSet<>();
         for (BlockPos pos : BlockPos.iterate((BlockPos)c.add(-5, -2, -5), (BlockPos)c.add(5, 3, 5))) {
             BlockState s = p.getEntityWorld().getBlockState(pos);
             if (!(s.getBlock() instanceof FluidBlock) || !s.getFluidState().isStill()) continue;
             BlockPos at = pos.toImmutable();
-            wet.add((Object)at);
+            wet.add(at);
             boolean lookedBefore = this.scanCenter != null && Math.abs((int)(at.getX() - this.scanCenter.getX())) <= 5 && Math.abs((int)(at.getZ() - this.scanCenter.getZ())) <= 5 && at.getY() - this.scanCenter.getY() >= -2 && at.getY() - this.scanCenter.getY() <= 3;
             if (!lookedBefore || this.wetLast.contains((Object)at) || this.isOurs(at)) continue;
-            this.poured.putIfAbsent((Object)at, (Object)this.now);
+            this.poured.putIfAbsent(at, this.now);
         }
         this.wetLast = wet;
         this.scanCenter = c;
@@ -486,7 +486,7 @@ public final class Bot {
             this.nextPearlPlan = this.now + 10;
             float[] rot = Pearls.escape(p, (Entity)t, this.enemyPearlLand, 12.0);
             if (rot != null) {
-                return new Tasks.Throw(Kit.Role.PEARL, rot[0], rot[1], "Pearling out", 80, pearlCost + 1.0f, true, (Predicate<Vec3d>)((Predicate)g -> this.awayFromThem((Vec3d)g, 12.0)));
+                return new Tasks.Throw(Kit.Role.PEARL, rot[0], rot[1], "Pearling out", 80, pearlCost + 1.0f, true, g -> this.awayFromThem((Vec3d)g, 12.0));
             }
         }
         if (above < 75 && !eatingIt && (x = this.scoop(p, t)) != null) {
@@ -506,7 +506,7 @@ public final class Bot {
                 this.nextPearlPlan = this.now + 10;
                 float[] rot = Pearls.escape(p, (Entity)t, this.enemyPearlLand, 6.0);
                 if (rot != null) {
-                    return new Tasks.Throw(Kit.Role.PEARL, rot[0], rot[1], "Pearling out of web", 70, pearlCost + 1.0f, false, (Predicate<Vec3d>)((Predicate)g -> this.awayFromThem((Vec3d)g, 6.0)));
+                    return new Tasks.Throw(Kit.Role.PEARL, rot[0], rot[1], "Pearling out of web", 70, pearlCost + 1.0f, false, g -> this.awayFromThem((Vec3d)g, 6.0));
                 }
             }
         }
@@ -568,7 +568,7 @@ public final class Bot {
             Vec3d spot = following ? this.enemyPearlLand : t.getEntityPos();
             float[] rot = Pearls.chaseTo(p, spot, t.getBoundingBox().expand(0.3));
             if (rot != null) {
-                return new Tasks.Throw(Kit.Role.PEARL, rot[0], rot[1], "Pearl after them", 30, pearlCost + 6.0f, false, (Predicate<Vec3d>)((Predicate)this::nextToThem));
+                return new Tasks.Throw(Kit.Role.PEARL, rot[0], rot[1], "Pearl after them", 30, pearlCost + 6.0f, false, this::nextToThem);
             }
         }
         if (t != null && above < 25 && this.now - this.lastExchange > 100 && this.host.focused() && !this.crosshairOn(t) && (cover = Nav.cover(p, (Entity)t)) != null) {
@@ -785,6 +785,7 @@ public final class Bot {
             this.in.jump = true;
             this.critJump = true;
         }
+        Vec3d dir;
         if (this.critJump && air) {
             if (Nav.webInPath(p, tx, tz, Math.max((double)0.0, (double)closing) * 7.0 + 0.8)) {
                 this.in.walk(0.0, 0.0);
@@ -806,7 +807,7 @@ public final class Bot {
         }
         boolean bl3 = sprintIn = !this.critJump && !air && !healing && !tWeb && !this.utilityPending && ready <= 3.0 && d < range + 1.5 && !Nav.webInPath(p, tx, tz, 1.5);
         if (sprintIn) {
-            Vec3d dir = Nav.safeDir(p, tx, tz);
+            dir = Nav.safeDir(p, tx, tz);
             this.in.walk(dir.x, dir.z);
             sprintIn = this.in.sprint = this.in.forward && p.getHungerManager().getFoodLevel() > 6;
         }
@@ -934,6 +935,8 @@ public final class Bot {
     }
 
     void fightMove(PlayerEntity p, PlayerEntity t, double want) {
+        double mx;
+        double mz;
         double gz;
         double gx;
         double gl;
@@ -1064,7 +1067,7 @@ public final class Bot {
     }
 
     void placed(BlockPos pos, boolean lava) {
-        this.fluids.add((Object)new Placed(pos.toImmutable(), lava, this.now));
+        this.fluids.add(new Placed(pos.toImmutable(), lava, this.now));
     }
 
     void pearled(int flight, boolean escape) {
@@ -1076,7 +1079,7 @@ public final class Bot {
 
     int[] nextSwap() {
         PlayerEntity p = this.host.player();
-        return Kit.nextSwap(p.getInventory(), this.cfg, this.home, (Predicate<Kit.Role>)((Predicate)r -> Bot.need(p, r)), this.keepTotem(p));
+        return Kit.nextSwap(p.getInventory(), this.cfg, this.home, r -> Bot.need(p, r), this.keepTotem(p));
     }
 
     private boolean keepTotem(PlayerEntity p) {
@@ -1220,10 +1223,10 @@ public final class Bot {
 
     private boolean react(String key, boolean cond) {
         if (!cond) {
-            this.since.remove((Object)key);
+            this.since.remove(key);
             return false;
         }
-        return this.now - (Integer)this.since.computeIfAbsent((Object)key, k -> this.now) >= this.cfg.speed().reactTicks;
+        return this.now - (Integer)this.since.computeIfAbsent(key, k -> this.now) >= this.cfg.speed().reactTicks;
     }
 
     record Placed(BlockPos pos, boolean lava, int at) {
