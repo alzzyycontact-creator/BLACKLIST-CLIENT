@@ -232,7 +232,6 @@ extends WorkspaceView {
         this.G("Main color", "Choose the main GUI theme.", new ThemeChoice(() -> menuPreferences.clickGuiLight, bl -> this.r(() -> {
             menuPreferences.clickGuiLight = bl;
         })));
-        this.G("Character", "Live 3D character preview. Drag sideways to rotate it.", new CharacterPreviewCard("Character Preview", () -> "Drag to rotate", "settings"));
         ColorSetting colorSetting = new ColorSetting("Primary", "Primary theme color", Theme.accent);
         colorSetting.onChange(n -> {
             Theme.accent = n;
