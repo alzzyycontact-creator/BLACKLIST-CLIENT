@@ -385,7 +385,8 @@ final class ModernGuiController {
                 botCatalog = new BotCatalogPanel(this::selectBotCard, this::toggleBotCard);
             }
             botCatalog.visible = true;
-            botCatalog.bounds(contentX + inspectorW + gap, bodyY, catalogW, bodyH);
+            botCatalog.bounds(contentX + inspectorW + gap, bodyY, catalogW);
+            botCatalog.height = bodyH;
             botCatalog.update(bots, bridge.selectedModule());
             modalInspectorOpen = false;
             return;
