@@ -4,7 +4,6 @@ import com.blacklist.control.ControlServices;
 import com.blacklist.module.modules.player.MiddleClickFriend;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
-import com.blacklist.module.setting.Setting;
 import com.blacklist.module.setting.StringSetting;
 import com.blacklist.render.BlacklistLog;
 import java.util.LinkedHashSet;
@@ -21,14 +20,6 @@ public final class UhcBot extends NobleBotModule {
 
     public UhcBot() {
         super("UHC Bot", "Noble tournament-trained UHC combat, navigation, healing and utility policy");
-    }
-
-    public java.util.List<Setting<?>> profileSettings() {
-        return java.util.List.of(skill, style, trained);
-    }
-
-    public java.util.List<Setting<?>> arenaSettings() {
-        return java.util.List.of(allies, center);
     }
 
     private String allyList() {

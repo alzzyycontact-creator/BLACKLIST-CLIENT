@@ -3,7 +3,6 @@ package com.blacklist.module.modules.bot;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
-import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -29,21 +28,8 @@ public final class SwordPvPBot extends NobleBotModule {
         super("Sword PvP Bot", "Noble-derived local melee automation with human aim, W-tap, crits and jump reset");
         for (String name : List.of("W-Tap", "Shield", "Shield Axe", "Cobwebs", "Lava", "Water", "Pearls",
                 "Chase Pearls", "Golden Apples", "Potions", "Auto Refill", "Style Spins", "No Rising Hits")) {
-            boolean enabled = !name.equals("Lava") && !name.equals("Water");
-            options.put(name, addSetting(new BooleanSetting(name, "Advanced Noble SMP engine option", enabled)));
+            options.put(name, addSetting(new BooleanSetting(name, "Noble SMP engine option", true)));
         }
-    }
-
-    public List<Setting<?>> combatSettings() {
-        return List.of(playstyle, range, turnSpeed, strafe, jumpReset, crits);
-    }
-
-    public List<Setting<?>> targetingSettings() {
-        return List.of(reaction, targeting);
-    }
-
-    public List<Setting<?>> advancedSettings() {
-        return List.copyOf(options.values());
     }
 
     private boolean option(String name) {

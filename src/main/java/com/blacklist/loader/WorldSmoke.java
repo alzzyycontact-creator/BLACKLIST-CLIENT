@@ -48,14 +48,6 @@ public final class WorldSmoke {
     }
     private static String screenshotPending;
     private static final java.util.Set<String> smokeEmitted = new java.util.HashSet<>();
-    private static final java.util.Set<String> characterPreviews = new java.util.HashSet<>();
-    public static void characterPreviewRendered(String kind) {
-        if (Boolean.getBoolean("blacklist.smoke.world") && kind != null) characterPreviews.add(kind);
-    }
-    private static boolean backgroundGalleryRendered;
-    public static void backgroundGalleryRendered() {
-        if (Boolean.getBoolean("blacklist.smoke.world")) backgroundGalleryRendered = true;
-    }
     public static void emoteSmoke(String prop) { if (Boolean.getBoolean("blacklist.smoke.world")) smokeEmitted.add(prop); }
     public static String takeScreenshotRequest() { String result = screenshotPending; screenshotPending = null; return result; }
     private static net.minecraft.client.network.OtherClientPlayerEntity victim;
@@ -297,33 +289,35 @@ public final class WorldSmoke {
                     throw new IllegalStateException("Mace PvP Bot styles are incomplete");
                 }
                 BlacklistLog.info("Smoke", "Mace PvP Bot registered with Wind Burst and Firework styles");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Category Panels";
-                var panelsGui = new com.blacklist.gui.ClickGui();
-                client.setScreen(panelsGui);
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+                var glassGui = new com.blacklist.gui.ClickGui();
+                client.setScreen(glassGui);
                 stage = 55; travelTicks = 0;
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
-            if (travelTicks == 2 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
-                gui.smokePrepareModernModuleInput();
-            }
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
                 gui.smokeMaceBotSettings();
-                gui.smokeCrystalBotSettings();
+                gui.smokeModernShowcase();
             }
-            if (++travelTicks == 20) screenshotPending = "world-gui-bots.png";
+            if (++travelTicks == 20) screenshotPending = "world-gui-glass.png";
             if (travelTicks >= 28) {
-                if (!characterPreviews.contains("bot-catalog")) throw new IllegalStateException("Bots catalog did not render");
-                if (!characterPreviews.contains("bot-anchor-hunter")) throw new IllegalStateException("Anchor Hunter card was not visible in the Bots catalog");
-                if (com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.size() != 1
-                        || !com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.contains("Category Panels")) {
-                    throw new IllegalStateException("ClickGUI must expose only Category Panels");
-                }
-                BlacklistLog.info("Smoke", "Single Category Panels GUI rendered with DonutSMP bot catalog");
-                client.setScreen(null);
+                BlacklistLog.info("Smoke", "Liquid Glass GUI layout rendered and showcase rotated");
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Category Panels";
+                var panelsGui = new com.blacklist.gui.ClickGui();
+                client.setScreen(panelsGui);
+                panelsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.AimAssist.class));
                 stage = 56; travelTicks = 0;
             }
         } else if (stage == 56) {
+            if (++travelTicks == 20) screenshotPending = "world-gui-panels.png";
+            if (travelTicks >= 28) {
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+                BlacklistLog.info("Smoke", "Category Panels GUI layout rendered with inline module settings");
+                client.setScreen(null);
+                stage = 57; travelTicks = 0;
+            }
+        } else if (stage == 57) {
             var maceBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.MacePvPBot.class);
             var swordBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class);
             if (travelTicks == 0) {
@@ -340,16 +334,8 @@ public final class WorldSmoke {
                     throw new IllegalStateException("Mace PvP Bot did not release its engine");
                 }
                 BlacklistLog.info("Smoke", "Mace PvP Bot lifecycle passed");
-                client.setScreen(com.blacklist.gui.ClickGui.smokeBackgroundCatalog());
-                stage = 57; travelTicks = 0;
-            }
-        } else if (stage == 57) {
-            if (++travelTicks == 20) screenshotPending = "world-background-gallery.png";
-            if (travelTicks >= 30 && backgroundGalleryRendered) {
-                BlacklistLog.info("Smoke", "Custom Background visual gallery rendered");
-                client.setScreen(null);
                 stage = 99; client.scheduleStop();
-            } else if (travelTicks > 100) throw new IllegalStateException("Custom Background gallery did not render");
+            }
         }
     }
 }

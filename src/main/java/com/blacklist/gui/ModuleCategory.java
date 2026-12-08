@@ -11,9 +11,7 @@ import com.blacklist.gui.SkyControls;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.ChunkFinderModule;
 import com.blacklist.module.modules.finding.SpawnerFinder;
-import com.blacklist.module.modules.render.StorageESP;
 import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.player.FakeScoreboard;
 import com.blacklist.module.modules.render.ChristmasCash;
@@ -31,10 +29,10 @@ public enum ModuleCategory {
         PLAYER("Player", "user"),
         VISUALS("Visuals", "eye"),
         COSMETICS("Cosmetics", "paintbrush"),
+        BOTS("Bots", "swords"),
         BASE_FINDING("Base Finding", "search"),
         MISC("Misc", "list"),
-        DONUT_RIGS("DonutSmp", "donutsmp"),
-        BOTS("Bots", "swords");
+        DONUT_RIGS("DonutSmp", "donutsmp");
     public final String label;
     public final String icon;
     private static final Set<String> G;
@@ -82,14 +80,16 @@ public enum ModuleCategory {
         if (module instanceof ChristmasCash || module instanceof MakeItRain || module instanceof SantaBag) {
             return COSMETICS;
         }
-        if (x.contains(module.getName()) || module instanceof ChunkFinderModule
-                || module instanceof BaseFinder || module instanceof SpawnerFinder || module instanceof StorageESP) {
+        if (x.contains(module.getName()) || module instanceof BaseFinder || module instanceof SpawnerFinder) {
             return BASE_FINDING;
         }
-        if (module instanceof NobleBotModule || module instanceof BotPanel) {
+        if (MenuServices.modulePages().donutRig(module)) {
+            return DONUT_RIGS;
+        }
+        if (module instanceof NobleBotModule) {
             return BOTS;
         }
-        if (MenuServices.modulePages().donutRig(module) || module instanceof FakeScoreboard) {
+        if (module instanceof BotPanel || module instanceof FakeScoreboard) {
             return DONUT_RIGS;
         }
         if (MenuServices.modulePages().companion(module)) {
@@ -109,7 +109,7 @@ public enum ModuleCategory {
             return "Noble Bots";
         }
         if (module instanceof BotPanel) {
-            return "Automation Bots";
+            return "DonutSmp Bots";
         }
         return MenuServices.modulePages().section(module);
     }

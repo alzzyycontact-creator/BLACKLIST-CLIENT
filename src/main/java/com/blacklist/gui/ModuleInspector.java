@@ -350,8 +350,6 @@ extends WorkspaceView {
         if (module instanceof MenuWallpaper) {
             MenuWallpaper wallpaper = (MenuWallpaper)module;
             wallpaper.refreshLibraryIfStale();
-            this.command("Browse backgrounds", () -> this.host.client().setScreen(new BackgroundCatalogScreen(this.host.screen(), wallpaper)));
-            this.command("Add image...", wallpaper::pickImage);
             this.command("Refresh images", () -> this.j(wallpaper));
             this.command("Open backgrounds folder", wallpaper::openFolder);
             this.text(() -> ModuleInspector.C(wallpaper));
@@ -601,7 +599,7 @@ extends WorkspaceView {
     }
 
     private static /* synthetic */ String C(MenuWallpaper menuWallpaper) {
-        return "Browse the visual gallery, add a PNG/JPG from your computer, or drop images in config/blacklist-client/backgrounds.\n" + menuWallpaper.getStatus();
+        return "Put a PNG or JPG in config/blacklist-client/backgrounds, refresh, then pick it under Image.\n" + menuWallpaper.getStatus();
     }
 
     private /* synthetic */ void j(MenuWallpaper menuWallpaper) {

@@ -113,8 +113,8 @@ jobs:
           grep -q '\[Blacklist/Smoke\] Mace PvP Bot enabled and excluded the Sword PvP Bot' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Mace PvP Bot lifecycle passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Single Category Panels GUI rendered with DonutSMP bot catalog' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Custom Background visual gallery rendered' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
           if grep -qE 'Mace PvP Bot enable failed|Mace PvP Bot disable failed|Mace hit waiting' world-smoke.log; then
             echo "Mace PvP Bot lifecycle smoke check failed"
             exit 1
@@ -122,8 +122,8 @@ jobs:
           test -f run/screenshots/world-knife-m9.png
           test -f run/screenshots/world-knife-m9-inspect.png
           test -f run/screenshots/world-knife-m9-preview.png
-          test -f run/screenshots/world-gui-bots.png
-          test -f run/screenshots/world-background-gallery.png
+          test -f run/screenshots/world-gui-glass.png
+          test -f run/screenshots/world-gui-panels.png
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
@@ -158,8 +158,8 @@ jobs:
           store m9 run/screenshots/world-knife-m9.png
           store m9inspect run/screenshots/world-knife-m9-inspect.png
           store m9preview run/screenshots/world-knife-m9-preview.png
-          store guibots run/screenshots/world-gui-bots.png
-          store backgrounds run/screenshots/world-background-gallery.png
+          store guiglass run/screenshots/world-gui-glass.png
+          store guipanels run/screenshots/world-gui-panels.png
           jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
           if [ -f "$jar" ]; then
             echo "jarbytes=$(stat -c%s "$jar")" >> "$GITHUB_OUTPUT"
@@ -167,7 +167,7 @@ jobs:
             echo "jarsha256=$(sha256sum "$jar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Bots GUI ${{ steps.emerald_image.outputs.guibots }}; Backgrounds ${{ steps.emerald_image.outputs.backgrounds }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
+      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR blob ${{ steps.emerald_image.outputs.jar }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
         if: always() && steps.emerald_image.outcome == 'success'
         run: echo 'Knife smoke evidence stored as Git blobs.'
 

@@ -15,10 +15,6 @@ import com.blacklist.material.WavingFoliage;
 import com.blacklist.material.WetGround;
 import com.blacklist.mapart.BlacklistMaparts;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.bot.CrystalPvPBot;
-import com.blacklist.module.modules.bot.MacePvPBot;
-import com.blacklist.module.modules.bot.SwordPvPBot;
-import com.blacklist.module.modules.bot.UhcBot;
 import com.blacklist.module.modules.combat.AutoAnchor;
 import com.blacklist.module.modules.combat.AutoCart;
 import com.blacklist.module.modules.combat.AutoClicker;
@@ -429,25 +425,6 @@ public final class SettingPresentation {
             arrayList.add(new Group("Detection", ((MotionScanner)object).detectionSettings()));
             arrayList.add(new Group("Alerts", ((MotionScanner)object).alertSettings()));
             arrayList.add(new Group("Appearance", ((MotionScanner)object).visualSettings()));
-        }
-        if (module instanceof CrystalPvPBot crystalBot) {
-            arrayList.add(new Group("Combat", crystalBot.combatSettings()));
-            arrayList.add(new Group("Safety", crystalBot.safetySettings()));
-            arrayList.add(Group.advanced("Advanced Noble engine", crystalBot.advancedSettings()));
-        }
-        if (module instanceof SwordPvPBot swordBot) {
-            arrayList.add(new Group("Combat", swordBot.combatSettings()));
-            arrayList.add(new Group("Targeting", swordBot.targetingSettings()));
-            arrayList.add(Group.advanced("Advanced Noble engine", swordBot.advancedSettings()));
-        }
-        if (module instanceof MacePvPBot maceBot) {
-            arrayList.add(new Group("Style", maceBot.styleSettings()));
-            arrayList.add(new Group("Combat", maceBot.combatSettings()));
-            arrayList.add(new Group("Movement", maceBot.movementSettings()));
-        }
-        if (module instanceof UhcBot uhcBot) {
-            arrayList.add(new Group("Combat profile", uhcBot.profileSettings()));
-            arrayList.add(new Group("Arena", uhcBot.arenaSettings()));
         }
         if (module instanceof BotPanel) {
             object = (BotPanel)((Object)module);

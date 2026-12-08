@@ -48,9 +48,9 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Category Panels");
-    public String clickGuiLayout = "Category Panels";
-    static final int CLICK_GUI_LAYOUT_REVISION = 3;
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels", "Classic");
+    public String clickGuiLayout = "Liquid Glass";
+    static final int CLICK_GUI_LAYOUT_REVISION = 1;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
     public String clickGuiCloseAnimation = "Reverse";
@@ -80,7 +80,7 @@ public final class MenuPreferences {
     public String clickGuiSwitchStyle = "Pill";
     public String clickGuiSliderStyle = "Pill";
     public double clickGuiRounding = 1.0;
-    public boolean clickGuiAccentGlow = false;
+    public boolean clickGuiAccentGlow = true;
     public boolean clickGuiRipple = true;
     public boolean clickGuiHoverLift = true;
     private static final int u = 2;
@@ -373,13 +373,10 @@ public final class MenuPreferences {
             catch (RuntimeException runtimeException) {
                 // empty catch block
             }
-            if (jsonObject.has("clickGuiLayout")) {
+            if (layoutRev >= CLICK_GUI_LAYOUT_REVISION && jsonObject.has("clickGuiLayout")) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
                 if (CLICK_GUI_LAYOUTS.contains(string2)) {
                     menuPreferences.clickGuiLayout = string2;
-                } else if (!string2.isBlank()) {
-                    menuPreferences.clickGuiLayout = "Category Panels";
-                    BlacklistLog.debug("GUI", "Migrated retired ClickGUI layout '{}' to Category Panels", string2);
                 }
             }
         }

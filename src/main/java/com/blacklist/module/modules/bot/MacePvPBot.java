@@ -14,9 +14,7 @@ import com.blacklist.module.Module;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
-import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
-import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -117,18 +115,6 @@ public final class MacePvPBot extends NobleBotModule {
         boostHeight.visibleWhen(() -> style.is("Firework"));
         minRockets.visibleWhen(() -> style.is("Firework"));
         maceEngine.attach(engineHost);
-    }
-
-    public List<Setting<?>> styleSettings() {
-        return List.of(style, pick);
-    }
-
-    public List<Setting<?>> combatSettings() {
-        return List.of(range, turnSpeed, minFall, smashTiming, autoSwap, swapBack);
-    }
-
-    public List<Setting<?>> movementSettings() {
-        return List.of(boostHeight, minRockets, strafe, autoJump);
     }
 
     @Override
