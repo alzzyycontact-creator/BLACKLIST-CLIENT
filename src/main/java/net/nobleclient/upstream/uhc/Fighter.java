@@ -1955,25 +1955,12 @@ public class Fighter {
         }
     }
 
-    /*
-     * Exception decompiling
-     */
     static {
-        /*
-         * This method has failed to decompile.  When submitting a bug report, please provide this stack trace, and (if you hold appropriate legal rights) the relevant class file.
-         * 
-         * org.benf.cfr.reader.bytecode.analysis.opgraph.op4rewriters.SwitchStringRewriter$TooOptimisticMatchException
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:1802596)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:4489513)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:4491475)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:3820062)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:3820183)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:1024810)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:4466968)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:604767)
-         *     at java.lang.Throwable$FakeClass.fakeMethod(Throwable.java:4234497)
-         */
-        throw new IllegalStateException("Decompilation failed");
+        String aimTrace = System.getProperty("nobleclient.uhc.aimTrace", "").toLowerCase();
+        AIM_TRACE = aimTrace.equals("1") || aimTrace.equals("true") || aimTrace.equals("yes") || aimTrace.equals("on");
+        String walkTest = System.getProperty("nobleclient.uhc.walkTest", "").toLowerCase();
+        WALK_TEST = walkTest.equals("1") || walkTest.equals("true") || walkTest.equals("yes") || walkTest.equals("on");
+        CHAT_ON_JOIN = System.getProperty("nobleclient.uhc.chatOnJoin", "");
     }
 
     public static class Stats {
