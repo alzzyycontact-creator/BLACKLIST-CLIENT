@@ -636,9 +636,6 @@ public final class Bot {
         return at != null && Math.abs((double)(g.distanceTo(at) - 3.0)) < 2.5;
     }
 
-    /*
-     * Unable to fully structure code
-     */
     private boolean goodWebMoment(PlayerEntity p, PlayerEntity t, double d, float hp) {
         if (this.theyHitFirst(p, t)) {
             return false;
@@ -649,24 +646,15 @@ public final class Bot {
         if (d > p.getBlockInteractionRange() - 0.3) {
             return false;
         }
-        ready = Bot.ticksToReady(p);
-        smart = this.cfg.mode == Config.Mode.UNBEATABLE;
-        chasedWhileLow = (this.healing(p) != false || smart == false && hp <= this.cfg.tuning().gappleHp + 2.0f) && d < 4.5;
-        v0 = busy = t.isUsingItem() != false && Kit.shieldUp((LivingEntity)t) == false;
-        if (!(t.getHealth() > 0.0f)) ** GOTO lbl-1000
-        v1 = smart != false ? t.getHealth() + t.getAbsorptionAmount() : t.getHealth();
-        if (v1 <= 8.0f) {
-            v2 = true;
-        } else lbl-1000:
-        // 2 sources
-
-        {
-            v2 = false;
-        }
-        finish = v2;
-        trap = this.cfg.mode != Config.Mode.PASSIVE && d <= 3.6 && ready >= 5.0;
-        counter = this.cfg.mode == Config.Mode.PASSIVE && d <= 3.2 && ready >= 6.0;
-        return chasedWhileLow != false || busy != false || finish != false || trap != false || counter != false;
+        double ready = Bot.ticksToReady(p);
+        boolean smart = this.cfg.mode == Config.Mode.UNBEATABLE;
+        boolean chasedWhileLow = (this.healing(p) || !smart && hp <= this.cfg.tuning().gappleHp + 2.0f) && d < 4.5;
+        boolean busy = t.isUsingItem() && !Kit.shieldUp(t);
+        boolean finish = t.getHealth() > 0.0f
+                && (smart ? t.getHealth() + t.getAbsorptionAmount() : t.getHealth()) <= 8.0f;
+        boolean trap = this.cfg.mode != Config.Mode.PASSIVE && d <= 3.6 && ready >= 5.0;
+        boolean counter = this.cfg.mode == Config.Mode.PASSIVE && d <= 3.2 && ready >= 6.0;
+        return chasedWhileLow || busy || finish || trap || counter;
     }
 
     private Tasks.Task scoop(PlayerEntity p, PlayerEntity t) {
