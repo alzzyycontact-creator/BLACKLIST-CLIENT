@@ -162,9 +162,16 @@ final class MenuPlayerToy {
         double d9 = this.xH;
         this.k = this.V;
         this.xH = this.a;
-        this.xG = Math.min(this.xG + d, 0.05);
-        int n = (int)(this.xG / 0.004166666666666667);
+        this.xG = Math.min(this.xG + d, 0.25);
+        // Fast pointer sweeps must advance every missed physics step. Capping the
+        // accumulator at one rendered frame made slow frames skip collision and
+        // return-home updates, so the character could appear frozen after a throw.
+        int n = Math.min(60, (int)(this.xG / 0.004166666666666667));
         this.xG -= (double)n * 0.004166666666666667;
+        if (this.xG >= 0.004166666666666667) {
+            n = Math.min(60, n + 1);
+            this.xG -= 0.004166666666666667;
+        }
         for (int i = 0; i < n && this.Y != null; ++i) {
             double d10 = ((double)i + 1.0) / (double)n;
             this.U(d2, d3, d4, d5, d8 + (this.V - d8) * d10, d9 + (this.a - d9) * d10, f);

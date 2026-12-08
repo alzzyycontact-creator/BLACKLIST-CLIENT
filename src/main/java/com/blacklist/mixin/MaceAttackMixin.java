@@ -16,6 +16,8 @@ package com.blacklist.mixin;
 
 import com.blacklist.control.CombatPortSupport;
 import com.blacklist.module.modules.combat.Mace;
+import com.blacklist.module.modules.bot.MacePvPBot;
+import com.blacklist.loader.LoaderWorkspace;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.client.MinecraftClient;
@@ -31,9 +33,12 @@ public abstract class MaceAttackMixin {
     @Inject(method={"attackEntity"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayerInteractionManager;syncSelectedSlot()V")}, require=1, allow=1)
     private void blacklistSelectMace(PlayerEntity playerEntity, Entity entity, CallbackInfo callbackInfo) {
         Mace mace = Mace.getInstance();
+        MacePvPBot bot = activeBot();
         if (playerEntity == MinecraftClient.getInstance().player && playerEntity instanceof ClientPlayerEntity) {
             ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)playerEntity;
-            if (mace != null && mace.isRuntimeActive() && !CombatPortSupport.actedThisTick(clientPlayerEntity)) {
+            if (bot != null && !CombatPortSupport.actedThisTick(clientPlayerEntity)) {
+                bot.beforeAttack(clientPlayerEntity, entity);
+            } else if (mace != null && mace.isRuntimeActive() && !CombatPortSupport.actedThisTick(clientPlayerEntity)) {
                 mace.beforeAttack(clientPlayerEntity, entity);
             }
         }
@@ -42,12 +47,22 @@ public abstract class MaceAttackMixin {
     @Inject(method={"attackEntity"}, at={@At(value="TAIL")}, require=1, allow=1)
     private void blacklistStunSlamSmash(PlayerEntity playerEntity, Entity entity, CallbackInfo callbackInfo) {
         Mace mace = Mace.getInstance();
+        MacePvPBot bot = activeBot();
         if (playerEntity == MinecraftClient.getInstance().player && playerEntity instanceof ClientPlayerEntity) {
             ClientPlayerEntity clientPlayerEntity = (ClientPlayerEntity)playerEntity;
-            if (mace != null && mace.isRuntimeActive()) {
+            if (bot != null) {
+                bot.afterAttack(clientPlayerEntity, entity);
+            } else if (mace != null && mace.isRuntimeActive()) {
                 mace.afterAttack(clientPlayerEntity, entity);
             }
         }
+    }
+
+    private static MacePvPBot activeBot() {
+        LoaderWorkspace workspace = LoaderWorkspace.get();
+        if (workspace == null) return null;
+        MacePvPBot bot = workspace.getModule(MacePvPBot.class);
+        return bot != null && bot.isRuntimeActive() ? bot : null;
     }
 }
 

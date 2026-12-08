@@ -41,6 +41,7 @@ import com.blacklist.render.FontManager;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.MenuScene;
 import com.blacklist.render.RoundedUi;
+import com.blacklist.render.Render2D;
 import com.blacklist.render.UiIcons;
 import com.blacklist.update.UpdateLayout;
 import java.util.ArrayList;
@@ -184,6 +185,9 @@ implements DashboardScreen, ClientInterfaceScreen {
         if (this.l().softParticles && this.l2()) {
             this.P(drawContext);
         }
+        if (this.l().cinematicMenu && this.C.active()) {
+            this.menuLight(drawContext);
+        }
         drawContext.createNewRootLayer();
         MenuEntrance.Wordmark wordmark = this.C.wordmark(this.n, this.l2());
         if (wordmark.alpha() > 0.0) {
@@ -274,6 +278,23 @@ implements DashboardScreen, ClientInterfaceScreen {
                 }
                 if (this.client.getSession() != original) throw new IllegalStateException("Launcher session not restored");
                 BlacklistLog.info("Menu", "Smoke: offline session switched and restored");
+                MainMenuButton clientButton = this.j.stream()
+                        .filter(button -> button.getMessage().getString().equals("Client"))
+                        .findFirst().orElseThrow();
+                var clientClick = new Click(clientButton.getX() + clientButton.getWidth() / 2.0,
+                        clientButton.getY() + clientButton.getHeight() / 2.0,
+                        new net.minecraft.client.input.MouseInput(0, 0));
+                this.mouseClicked(clientClick, false);
+                this.mouseReleased(clientClick);
+                for (int smokeTicks = 0; smokeTicks < 10 && !(this.client.currentScreen instanceof ClickGui); smokeTicks++) {
+                    this.tick();
+                }
+                if (!(this.client.currentScreen instanceof ClickGui openedGui)) {
+                    throw new IllegalStateException("Native Client button was swallowed by the character");
+                }
+                openedGui.close();
+                if (this.client.currentScreen != this) throw new IllegalStateException("Client button did not return to the menu");
+                BlacklistLog.info("Menu", "Smoke: native menu button input passed");
                 if (Boolean.getBoolean("blacklist.smoke.world")) {
                     MenuEmotePreview.next();
                     com.blacklist.loader.WorldSmoke.begin(this.client);
@@ -303,6 +324,47 @@ implements DashboardScreen, ClientInterfaceScreen {
                     } else MenuEmotePreview.selectForSmoke(com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(smokeSceneIndex), 42);
                 }
             }
+        }
+    }
+
+    private void menuLight(DrawContext drawContext) {
+        MenuPlayerPresentation.Layout stage = MenuPlayerPreview.layout(this.n);
+        double motion = this.l().motion ? 1.0 : 0.0;
+        double time = this.b.presentationSeconds();
+        float centerX = stage.visible() ? stage.centerX() : this.width * 0.74f;
+        float floorY = stage.visible() ? stage.floorY() : this.height * 0.84f;
+        float reach = Math.max(150.0f, Math.min(this.width, this.height) * (stage.visible() ? 0.42f : 0.34f));
+        int green = 0xFF45FF8A;
+        int pale = 0xFFC8FFD9;
+        float pulse = 0.86f + (float)(0.14 * motion * Math.sin(time * 1.35));
+        float floorReach = reach * 1.45f;
+        for (int i = 10; i >= 1; --i) {
+            float radius = floorReach * i / 10.0f;
+            Render2D.circle(drawContext, Math.round(centerX), Math.round(floorY), Math.round(radius),
+                    ColorUtil.alpha(green, (0.010 + 0.006 * (11 - i)) * pulse));
+        }
+        for (int i = 8; i >= 1; --i) {
+            float radius = reach * i / 8.0f;
+            Render2D.circle(drawContext, Math.round(centerX), Math.round(floorY - reach * 0.58f), Math.round(radius),
+                    ColorUtil.alpha(green, (0.009 + 0.004 * (9 - i)) * pulse));
+        }
+        drawContext.getMatrices().pushMatrix();
+        try {
+            drawContext.getMatrices().translate(centerX, floorY - reach * 0.58f);
+            drawContext.getMatrices().scale(1.0f, 0.13f);
+            for (int i = 12; i >= 1; --i) {
+                Render2D.circle(drawContext, 0, 0, Math.round(reach * 0.34f * i / 12.0f),
+                        ColorUtil.alpha(green, (0.011 + 0.007 * (13 - i)) * pulse));
+            }
+        } finally {
+            drawContext.getMatrices().popMatrix();
+        }
+        for (int i = 0; i < 9; ++i) {
+            double angle = i * Math.PI * 2.0 / 9.0 + (motion != 0.0 ? time * (0.035 + i * 0.0015) : i * 0.17);
+            float x = centerX + (float)Math.cos(angle) * reach * 0.62f;
+            float y = floorY - reach * 0.54f + (float)Math.sin(angle) * reach * 0.22f;
+            Render2D.circle(drawContext, Math.round(x), Math.round(y), i % 3 == 0 ? 2 : 1,
+                    ColorUtil.alpha(pale, 0.18 * pulse));
         }
     }
 
@@ -607,9 +669,15 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseClicked(Click click2, boolean bl) {
-        if (Boolean.getBoolean("blacklist.launch.sequence")) {
+        if (Boolean.getBoolean("blacklist.launch.sequence") && !this.C.active()) {
             this.b();
             return this.C.active();
+        }
+        // Native widgets keep priority over the decorative character. In
+        // particular this prevents the model or an overlaid glow layer from
+        // swallowing Minecraft Settings and the other navigation buttons.
+        if (super.mouseClicked(click2, bl)) {
+            return true;
         }
         if (!this.C.active()) {
             if (KeyCodes.button(click2) == 0) {
@@ -626,10 +694,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         }
         if (KeyCodes.button(click2) == 0 && this.b.grab(click2.x(), click2.y())) {
             this.Q = true;
-                this.blur();
-            return true;
-        }
-        if (super.mouseClicked(click2, bl)) {
+            this.blur();
             return true;
         }
         if (KeyCodes.button(click2) == 0 && this.U() && this.l(click2.x(), click2.y())) {
@@ -656,6 +721,8 @@ implements DashboardScreen, ClientInterfaceScreen {
 
     public void mouseMoved(double d, double d2) {
         this.b.pointer(d, d2);
+        // Screen's child-hover path is needed for keyboard focus and button
+        // animation, but the model is a pointer-driven toy rather than a widget.
         super.mouseMoved(d, d2);
     }
 

@@ -183,6 +183,10 @@ public final class MenuPlayerPreview {
         return this.I;
     }
 
+    public double presentationSeconds() {
+        return this.g.presentationSeconds();
+    }
+
     public boolean grabbable(double d, double d2) {
         return this.g.grabbable(d, d2);
     }

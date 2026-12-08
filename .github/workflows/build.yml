@@ -66,6 +66,10 @@ jobs:
             echo "Offline account smoke check failed"
             exit 1
           fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: native menu button input passed' client-smoke.log; then
+            echo "Native menu button input smoke check failed"
+            exit 1
+          fi
           if ! grep -q '\[Blacklist/Menu\] Smoke: world emotes excluded from menu' client-smoke.log; then
             echo "Menu and world emote separation smoke check failed"
             exit 1
@@ -105,8 +109,16 @@ jobs:
           grep -q '\[Blacklist/Smoke\] M9 equip and idle submitted; inspect started' world-smoke.log
           grep -q '\[Blacklist/Smoke\] M9 inspect animation submitted' world-smoke.log
           grep -q '\[Blacklist/Smoke\] M9 preview geometry submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Mace PvP Bot registered with Wind Burst and Firework styles' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Mace PvP Bot enabled and excluded the Sword PvP Bot' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Mace PvP Bot lifecycle passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
+          if grep -qE 'Mace PvP Bot enable failed|Mace PvP Bot disable failed|Mace hit waiting' world-smoke.log; then
+            echo "Mace PvP Bot lifecycle smoke check failed"
+            exit 1
+          fi
           test -f run/screenshots/world-knife-m9.png
           test -f run/screenshots/world-knife-m9-inspect.png
           test -f run/screenshots/world-knife-m9-preview.png

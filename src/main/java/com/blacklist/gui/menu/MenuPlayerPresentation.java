@@ -23,6 +23,7 @@ public final class MenuPlayerPresentation {
     private double p;
     private double q;
     private double m;
+    private double seconds;
     private MenuPlayerToy Q;
     private Layout a;
     private Stage e = Stage.HIDDEN;
@@ -97,6 +98,9 @@ public final class MenuPlayerPresentation {
         this.t = l;
         if (!(bl && this.M && bl4)) {
             d3 = 0.0;
+        }
+        if (bl && bl2 && bl4 && d3 > 0.0) {
+            this.seconds += d3;
         }
         boolean bl5 = this.M = bl && bl4;
         if (!bl4 || !layout.visible()) {
@@ -187,6 +191,10 @@ public final class MenuPlayerPresentation {
     private static double K(double d) {
         d = Math.clamp(d, 0.0, 1.0);
         return d * d * d * (d * (d * 6.0 - 15.0) + 10.0);
+    }
+
+    public double presentationSeconds() {
+        return this.seconds;
     }
 
     public boolean grabbable(double d, double d2) {

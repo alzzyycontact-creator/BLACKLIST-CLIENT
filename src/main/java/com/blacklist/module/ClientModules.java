@@ -8,6 +8,7 @@ import com.blacklist.bot.AreaMiner;
 import com.blacklist.bot.AutoBuilder;
 import com.blacklist.bot.ElytraPilot;
 import com.blacklist.module.modules.bot.CrystalPvPBot;
+import com.blacklist.module.modules.bot.MacePvPBot;
 import com.blacklist.module.modules.bot.SwordPvPBot;
 import com.blacklist.module.modules.bot.UhcBot;
 import com.blacklist.cosmetic.CryptoPets;
@@ -212,6 +213,7 @@ public final class ClientModules {
         consumer.accept(new Aura());
         consumer.accept(new SwordPvPBot());
         consumer.accept(new CrystalPvPBot());
+        consumer.accept(new MacePvPBot());
         consumer.accept(new UhcBot());
         consumer.accept(new AntiKnockback());
         consumer.accept(new Backtrack());

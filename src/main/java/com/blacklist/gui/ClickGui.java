@@ -269,6 +269,29 @@ implements WorkspaceHost {
         this.modern.expandForSmoke(module);
     }
 
+    /** Open the new bot's inspector for the world screenshot coverage. */
+    public void smokeMaceBotSettings() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Mace settings smoke unavailable");
+        this.modern.smokeOpenMaceBotSettings();
+    }
+
+    /** Exercise the rendered switch hit zone through the real GUI transform. */
+    public void smokeModernModuleInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Modern input smoke unavailable");
+        Module module = this.modern.smokeModuleToggleTarget();
+        boolean before = module.isEnabled();
+        double[] point = this.modern.smokeModuleTogglePoint();
+        var transformed = this.H.transformPosition((float) point[0], (float) point[1], new Vector2f());
+        var click = new Click(transformed.x, transformed.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false);
+        this.mouseReleased(click);
+        if (module.isEnabled() == before) throw new IllegalStateException("Modern ClickGUI module switch did not receive input");
+        this.mouseClicked(click, false);
+        this.mouseReleased(click);
+        if (module.isEnabled() != before) throw new IllegalStateException("Modern ClickGUI module switch did not restore state");
+        BlacklistLog.info("Smoke", "Modern ClickGUI module switch hit zone passed");
+    }
+
     public ClickGui() {
         this((Screen)null);
     }

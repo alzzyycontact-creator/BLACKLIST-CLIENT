@@ -281,6 +281,14 @@ public final class WorldSmoke {
             if (++travelTicks == 30) screenshotPending = "world-knife-m9-preview.png";
             if (travelTicks >= 40 && knifePreviewDrawn) {
                 BlacklistLog.info("Smoke", "M9 preview geometry submitted");
+                var maceBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.MacePvPBot.class);
+                if (maceBot == null) throw new IllegalStateException("Mace PvP Bot was not registered");
+                var maceStyle = (com.blacklist.module.setting.ModeSetting) maceBot.getSettings().stream()
+                        .filter(s -> s.getName().equals("Style")).findFirst().orElseThrow();
+                if (!maceStyle.getVisibleModes().equals(java.util.List.of("Wind Burst", "Firework"))) {
+                    throw new IllegalStateException("Mace PvP Bot styles are incomplete");
+                }
+                BlacklistLog.info("Smoke", "Mace PvP Bot registered with Wind Burst and Firework styles");
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
                 var glassGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(glassGui);
@@ -288,6 +296,8 @@ public final class WorldSmoke {
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
+                gui.smokeModernModuleInput();
+                gui.smokeMaceBotSettings();
                 gui.smokeModernShowcase();
             }
             if (++travelTicks == 20) screenshotPending = "world-gui-glass.png";
@@ -304,6 +314,26 @@ public final class WorldSmoke {
             if (travelTicks >= 28) {
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
                 BlacklistLog.info("Smoke", "Category Panels GUI layout rendered with inline module settings");
+                client.setScreen(null);
+                stage = 57; travelTicks = 0;
+            }
+        } else if (stage == 57) {
+            var maceBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.MacePvPBot.class);
+            var swordBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class);
+            if (travelTicks == 0) {
+                swordBot.setEnabled(true);
+                maceBot.setEnabled(true);
+                if (!maceBot.isRuntimeActive() || swordBot.isEnabled()) {
+                    throw new IllegalStateException("Mace PvP Bot did not claim the one-bot engine");
+                }
+                BlacklistLog.info("Smoke", "Mace PvP Bot enabled and excluded the Sword PvP Bot");
+            }
+            if (++travelTicks >= 10) {
+                maceBot.setEnabled(false);
+                if (maceBot.isEnabled() || maceBot.isRuntimeActive()) {
+                    throw new IllegalStateException("Mace PvP Bot did not release its engine");
+                }
+                BlacklistLog.info("Smoke", "Mace PvP Bot lifecycle passed");
                 stage = 99; client.scheduleStop();
             }
         }

@@ -1,6 +1,8 @@
 package com.blacklist.module.modules.bot;
 
 import com.blacklist.control.CombatHotbarReturn;
+import com.blacklist.control.InteractionController;
+import com.blacklist.control.PlacementControl;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
@@ -11,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.RespawnAnchorBlock;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
@@ -90,7 +93,9 @@ public final class CrystalPvPBot extends NobleBotModule {
             bridge.close();
             bridge = null;
         }
-        hotbarReturn.drop(MinecraftClient.getInstance(), false);
+        hotbarReturn.drop(MinecraftClient.getInstance(), true);
+        PlacementControl.cancel(this);
+        InteractionController.cancel(this);
         NobleBotSupport.releaseInputs(MinecraftClient.getInstance());
         action = "Off";
         status("Off");
@@ -98,6 +103,8 @@ public final class CrystalPvPBot extends NobleBotModule {
 
     @Override
     protected void engineTick() {
+        hotbarReturn.tick(getMc(), true);
+        PlacementControl.cancel(this);
         String next = selection();
         if (bridge == null || !next.equals(selection)) {
             if (bridge != null) bridge.close();
@@ -137,7 +144,6 @@ public final class CrystalPvPBot extends NobleBotModule {
         bridge.tick();
         if (cooldown > 0) cooldown--;
         crystalTick();
-        hotbarReturn.tick(getMc(), false);
         status(bridge.status() + " · " + action);
     }
 
@@ -207,17 +213,9 @@ public final class CrystalPvPBot extends NobleBotModule {
             }
             return;
         }
-        if (anchors.getValue() && client.world.getRegistryKey().getValue().toString().equals("minecraft:overworld")) {
+        if (anchors.getValue() && overworld()) {
             BlockPos anchor = anchorBase(targetPos);
-            if (anchor != null && count(Items.RESPAWN_ANCHOR) > 0 && select(player, Items.RESPAWN_ANCHOR)) {
-                BlockHitResult hit = new BlockHitResult(Vec3d.ofCenter(anchor), Direction.UP, anchor, false);
-                if (client.interactionManager.interactBlock(player, Hand.MAIN_HAND, hit).isAccepted()) {
-                    player.swingHand(Hand.MAIN_HAND);
-                    action = "Respawn anchor";
-                    cooldown = 4;
-                }
-                return;
-            }
+            if (anchor != null && anchorTick(player, target, anchor)) return;
         }
         if (buildObsidian.getValue()) {
             BlockPos build = obsidianBase(targetPos);
@@ -230,6 +228,113 @@ public final class CrystalPvPBot extends NobleBotModule {
                 }
             }
         }
+    }
+
+    private boolean overworld() {
+        return getMc().world.getRegistryKey().getValue().toString().equals("minecraft:overworld");
+    }
+
+    /**
+     * Anchor combos deliberately use a totem for the explosion. This mirrors
+     * AnchorMacro's native interaction rule: glowstone charges the anchor, then
+     * the configured totem hotbar slot is selected and Use detonates it.
+     */
+    private boolean anchorTick(ClientPlayerEntity player, PlayerEntity target, BlockPos anchor) {
+        MinecraftClient client = getMc();
+        if (Boolean.TRUE.equals(client.world.getEnvironmentAttributes().getAttributeValue(
+                net.minecraft.world.attribute.EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, anchor))) {
+            action = "Anchors set spawn here";
+            return true;
+        }
+        if (hotbarReturn.owned()) {
+            action = "Waiting for hotbar";
+            return true;
+        }
+        double eyeDistance = player.getEyePos().squaredDistanceTo(Vec3d.ofCenter(anchor));
+        if (eyeDistance > 20.25) {
+            action = "Anchor out of reach";
+            return true;
+        }
+        if (protectLoot.getValue() && lootNear(Vec3d.ofCenter(anchor), 2.0)) {
+            action = "Protecting anchor loot";
+            return true;
+        }
+        var state = client.world.getBlockState(anchor);
+        if (!state.isOf(Blocks.RESPAWN_ANCHOR)) {
+            action = "Anchor disappeared";
+            return true;
+        }
+        int charges = state.get(RespawnAnchorBlock.CHARGES);
+        if (charges == 0) {
+            int glowstone = selectSlot(player, Items.GLOWSTONE);
+            if (glowstone < 0) {
+                action = "Anchor needs glowstone";
+                return true;
+            }
+            if (!hotbarReturn.take(player, glowstone)) {
+                action = "Anchor hotbar busy";
+                return true;
+            }
+            boolean sent = PlacementControl.requestUse(this, anchor, Items.GLOWSTONE,
+                    player.getBlockInteractionRange(), true, false,
+                    () -> anchorTargetValid(player, target, anchor)
+                            && client.world.getBlockState(anchor).isOf(Blocks.RESPAWN_ANCHOR)
+                            && client.world.getBlockState(anchor).get(RespawnAnchorBlock.CHARGES) == 0,
+                    () -> anchors.getValue() && overworld() && anchorTargetValid(player, target, anchor),
+                    accepted -> {
+                        if (accepted) action = "Charging anchor";
+                    });
+            action = sent ? "Charging anchor" : "Anchor charge blocked";
+            return true;
+        }
+
+        int totemSlot = selectSlot(player, Items.TOTEM_OF_UNDYING);
+        if (totemSlot < 0) {
+            action = "Anchor needs a totem";
+            return true;
+        }
+        if (!hotbarReturn.take(player, totemSlot)) {
+            action = "Totem hotbar busy";
+            return true;
+        }
+        if (player.getOffHandStack().isOf(Items.GLOWSTONE)) {
+            action = "Move glowstone out of offhand";
+            return true;
+        }
+        if (player.isUsingItem()) {
+            action = "Hands busy";
+            return true;
+        }
+
+        // The shared controller turns toward a visible face, switches to the
+        // totem for the native interaction, and restores the previous slot.
+        // Unlike glowstone, a totem in the main hand detonates the charged
+        // anchor instead of setting the player's spawn point.
+        boolean queued = PlacementControl.requestUse(this, anchor, Items.TOTEM_OF_UNDYING,
+                player.getBlockInteractionRange(), true, false,
+                () -> anchorTargetValid(player, target, anchor)
+                        && client.world.getBlockState(anchor).isOf(Blocks.RESPAWN_ANCHOR)
+                        && client.world.getBlockState(anchor).get(RespawnAnchorBlock.CHARGES) > 0
+                        && Boolean.FALSE.equals(client.world.getEnvironmentAttributes().getAttributeValue(
+                                net.minecraft.world.attribute.EnvironmentAttributes.RESPAWN_ANCHOR_WORKS_GAMEPLAY, anchor)),
+                () -> anchors.getValue() && overworld() && anchorTargetValid(player, target, anchor),
+                accepted -> {
+                    if (accepted) {
+                        action = "Totem anchor detonation";
+                        cooldown = 4;
+                    } else {
+                        action = "Anchor detonation blocked";
+                    }
+                });
+        action = queued ? "Totem anchor detonation" : "Aim at anchor for totem blast";
+        return true;
+    }
+
+    private boolean anchorTargetValid(ClientPlayerEntity player, PlayerEntity target, BlockPos anchor) {
+        return player != null && player.isAlive() && target != null && target.isAlive() && !target.isRemoved()
+                && target.getEntityWorld() == player.getEntityWorld()
+                && player.squaredDistanceTo(target) <= 64.0
+                && Vec3d.ofCenter(anchor).squaredDistanceTo(target.getEntityPos()) <= 9.0;
     }
 
     private BlockPos crystalBase(Vec3d target) {
@@ -256,8 +361,8 @@ public final class CrystalPvPBot extends NobleBotModule {
     }
 
     private BlockPos anchorBase(Vec3d target) {
-        BlockPos pos = BlockPos.ofFloored(target);
-        return getMc().world.getBlockState(pos).isOf(Blocks.RESPAWN_ANCHOR) ? pos : null;
+        BlockPos below = BlockPos.ofFloored(target).down();
+        return getMc().world.getBlockState(below).isOf(Blocks.RESPAWN_ANCHOR) ? below : null;
     }
 
     private BlockPos obsidianBase(Vec3d target) {
@@ -307,11 +412,16 @@ public final class CrystalPvPBot extends NobleBotModule {
         return total;
     }
 
-    private boolean select(ClientPlayerEntity player, net.minecraft.item.Item item) {
+    private int selectSlot(ClientPlayerEntity player, net.minecraft.item.Item item) {
         for (int i = 0; i < 9; i++) {
-            if (player.getInventory().getStack(i).isOf(item)) return hotbarReturn.take(player, i);
+            if (player.getInventory().getStack(i).isOf(item)) return i;
         }
-        return false;
+        return -1;
+    }
+
+    private boolean select(ClientPlayerEntity player, net.minecraft.item.Item item) {
+        int slot = selectSlot(player, item);
+        return slot >= 0 && hotbarReturn.take(player, slot);
     }
 
     @Override
