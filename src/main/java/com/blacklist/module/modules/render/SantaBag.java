@@ -55,7 +55,7 @@ public final class SantaBag extends Module implements BotPanel {
         gift.setToDefaultPickupDelay();
         getMc().world.addEntity(gift);
         stock[index]--;
-        BlacklistLog.info("Christmas", "Local gift claimed: {} ({} left)", stack.getItem(), stock[index));
+        BlacklistLog.info("Christmas", "Local gift claimed: {} ({} left)", stack.getItem(), stock[index]);
     }
 
     @Override
