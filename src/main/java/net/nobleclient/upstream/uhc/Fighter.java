@@ -1132,7 +1132,7 @@ public class Fighter {
 
     private double[] navigate(ClientPlayerEntity p, PlayerEntity t, Obs o, Action a) {
         BlockHitResult hit;
-        Predicate tool;
+        Predicate<ItemStack> tool;
         boolean escaping;
         double moved = Math.hypot((double)(p.getX() - p.lastX), (double)(p.getZ() - p.lastZ));
         this.wallTicks = p.horizontalCollision && moved < 0.03 && a.forward > 0 ? this.wallTicks + 1 : 0;
@@ -1168,7 +1168,7 @@ public class Fighter {
         }
         this.navDig = true;
         BlockState state = this.mc.world.getBlockState(block);
-        Predicate<ItemStack> tool = state.isIn(BlockTags.AXE_MINEABLE) ? Items::isAxe : Items::isPickaxe;
+        tool = state.isIn(BlockTags.AXE_MINEABLE) ? Items::isAxe : Items::isPickaxe;
         if (this.countItems(tool) > 0) {
             this.holdItem(p, tool);
         }
