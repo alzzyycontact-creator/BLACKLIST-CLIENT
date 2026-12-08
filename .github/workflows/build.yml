@@ -202,9 +202,32 @@ jobs:
             if [ -n "$NAMED" ]; then
               echo "== javap BlockPos ($NAMED)"
               javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
-            fi
-          } > diag.txt 2>&1
-          cat diag.txt
+          fi
+        } > diag.txt 2>&1
+        cat diag.txt
+
+      - name: Save mapping diagnostics as temporary Git blobs
+        id: mapping_diagnostics
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          store() {
+            local key="$1" file="$2"
+            [ -f "$file" ] || return 0
+            python3 -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$file" > /tmp/mapping-blob.json
+            local sha
+            sha=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/mapping-blob.json --jq .sha)
+            echo "$key=$sha" >> "$GITHUB_OUTPUT"
+          }
+          store yarn yarn.tiny
+          store yarnfind yarn-find.txt
+          store diag diag.txt
+
+      - name: 'Mapping evidence yarn ${{ steps.mapping_diagnostics.outputs.yarn }}; yarn-find ${{ steps.mapping_diagnostics.outputs.yarnfind }}; diag ${{ steps.mapping_diagnostics.outputs.diag }}'
+        if: always() && steps.mapping_diagnostics.outcome == 'success'
+        run: echo 'Mapping diagnostics stored as Git blobs.'
 
       - name: Upload build and smoke artifacts
         if: always()
