@@ -369,8 +369,8 @@ final class ModernGuiController {
         if (bridge.category() == ModuleCategory.BOTS) {
             List<Module> bots = bridge.modulesFor(ModuleCategory.BOTS, bridge.searchQuery());
             if (bridge.selectedModule() == null && !bots.isEmpty()) bridge.selectModule(bots.getFirst());
-            int catalogW = Math.clamp((int) (contentW * 0.48), 250, 520);
-            int inspectorW = Math.max(210, contentW - catalogW - gap);
+            int catalogW = Math.clamp((int) (contentW * 0.48), 300, 520);
+            int inspectorW = Math.max(170, contentW - catalogW - gap);
             if (inspectorW + catalogW + gap > contentW) catalogW = Math.max(180, contentW - inspectorW - gap);
             glassInspectorX = contentX;
             glassInspectorY = bodyY;

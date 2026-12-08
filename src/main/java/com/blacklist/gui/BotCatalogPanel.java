@@ -65,10 +65,10 @@ final class BotCatalogPanel extends Component {
         int top = this.y + 50;
         int bottom = this.y + this.height - 8;
         int viewH = Math.max(1, bottom - top);
-        int gap = 6;
-        int columns = this.width >= 300 ? 2 : 1;
-        int cardW = Math.max(120, (this.width - 20 - gap * (columns - 1)) / columns);
-        int cardH = 58;
+        int gap = 5;
+        int columns = this.width >= 260 ? 2 : 1;
+        int cardW = Math.max(112, (this.width - 20 - gap * (columns - 1)) / columns);
+        int cardH = 52;
         List<Module> pvp = ordered(this.modules.stream().filter(NobleBotModule.class::isInstance).toList());
         List<Module> utility = ordered(this.modules.stream().filter(m -> !(m instanceof NobleBotModule)).toList());
         this.contentHeight = 0;
@@ -121,26 +121,26 @@ final class BotCatalogPanel extends Component {
                     active ? accent : ColorUtil.alpha(0xFF84919A, hover ? 160 : 95),
                     active ? ColorUtil.alpha(accent, 140) : ColorUtil.alpha(0xFF84919A, 75));
 
-            int badgeX = cx + 7;
-            int badgeY = cy2 + 8;
-            GlassUi.round(context, badgeX, badgeY, 28, 28, 6, ColorUtil.alpha(accent, active ? 55 : 28));
-            UiIcons.draw(context, UiIcons.named(ModuleCategory.of(module).icon), badgeX + 7, badgeY + 7, 14,
+            int badgeX = cx + 6;
+            int badgeY = cy2 + 7;
+            GlassUi.round(context, badgeX, badgeY, 24, 24, 5, ColorUtil.alpha(accent, active ? 55 : 28));
+            UiIcons.draw(context, UiIcons.named(ModuleCategory.of(module).icon), badgeX + 6, badgeY + 6, 12,
                     active ? accent : Theme.MUTED);
-            int textX = badgeX + 35;
-            int switchW = 22;
-            int textW = Math.max(24, cardW - 35 - switchW - 15);
+            int textX = badgeX + 30;
+            int switchW = 20;
+            int textW = Math.max(22, cardW - 30 - switchW - 13);
             FontManager.uiDraw(context, FontManager.uiEllipsis(module.getDisplayName(), textW, FontManager.Role.BODY),
-                    textX, cy2 + 7, Theme.TEXT, FontManager.Role.BODY);
+                    textX, cy2 + 6, Theme.TEXT, FontManager.Role.BODY);
             String detail = module instanceof BotPanel bot ? bot.summary() : module.getDescription();
             if (detail == null || detail.isBlank()) detail = module.getDescription();
             FontManager.uiDraw(context, FontManager.uiEllipsis(detail, textW, FontManager.Role.HELP),
-                    textX, cy2 + 24, Theme.MUTED, FontManager.Role.HELP);
+                    textX, cy2 + 21, Theme.MUTED, FontManager.Role.HELP);
             String status = module instanceof NobleBotModule bot ? bot.getStatus() : module.getStatus();
             if (status != null && !status.isBlank()) {
                 FontManager.uiDraw(context, FontManager.uiEllipsis(status, textW, FontManager.Role.HELP),
-                        textX, cy2 + 39, active ? accent : Theme.QUIET, FontManager.Role.HELP);
+                        textX, cy2 + 35, active ? accent : Theme.QUIET, FontManager.Role.HELP);
             }
-            drawToggle(context, cx + cardW - 28, cy2 + 12, 20, 12, module.isEnabled(), accent);
+            drawToggle(context, cx + cardW - 26, cy2 + 10, 18, 11, module.isEnabled(), accent);
             int hitTop = Math.max(cy2, clipTop);
             int hitBottom = Math.min(cy2 + cardH, clipBot);
             if (hitBottom > hitTop) this.cards.add(new Card(cx, hitTop, cardW, hitBottom - hitTop, module));
