@@ -36,6 +36,9 @@ import java.nio.file.attribute.FileAttribute;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
@@ -50,6 +53,7 @@ public final class MenuWallpaper
 extends Module {
     public static final String FOLDER = "config/blacklist-client/backgrounds";
     public static final String NONE = "None";
+    public static final int THUMBNAIL_SIZE = 192;
     private static final long P = 0x4000000L;
     private static final long d = 40000000L;
     private static final long J = 30000000000L;
@@ -95,6 +99,12 @@ extends Module {
     private boolean c;
     private boolean K;
     private volatile String v = "Add a PNG or JPG to the backgrounds folder";
+    private volatile List<String> imageNames = List.of(NONE);
+    private final Map<String, Identifier> thumbnails = new ConcurrentHashMap<>();
+    private final Set<String> thumbnailLoading = ConcurrentHashMap.newKeySet();
+    private final AtomicLong thumbnailIds = new AtomicLong();
+    private final AtomicLong libraryGeneration = new AtomicLong();
+    private String pendingSelection;
 
     public MenuWallpaper() {
         super("Menu Background", "Use your own PNG or JPG as the main menu background", Category.VISUALS, -1);
@@ -108,6 +118,33 @@ extends Module {
 
     public static MenuWallpaper getInstance() {
         return B;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Custom Background";
+    }
+
+    @Override
+    public List<String> getSearchAliases() {
+        return List.of("CustomBackground", "Wallpaper", "Menu Background");
+    }
+
+    public List<String> imageNames() {
+        return this.imageNames;
+    }
+
+    public String selectedImage() {
+        return (String)this.L.getValue();
+    }
+
+    public void selectImage(String name) {
+        if (NONE.equals(name) || this.imageNames.contains(name)) this.L.setValue(name);
+    }
+
+    public void refreshAndSelect(String name) {
+        this.pendingSelection = name;
+        this.refreshLibrary();
     }
 
     @Override
@@ -339,6 +376,110 @@ extends Module {
         this.v = "Standard menu background";
     }
 
+    public Identifier thumbnail(String name) {
+        if (!validImageFile(name)) return null;
+        Identifier ready = this.thumbnails.get(name);
+        if (ready != null) return ready;
+        if (this.thumbnailLoading.add(name)) {
+            long generation = this.libraryGeneration.get();
+            p.execute(() -> this.loadThumbnail(name, generation));
+        }
+        return null;
+    }
+
+    private void loadThumbnail(String name, long generation) {
+        List<NativeImage> levels = new ArrayList<>();
+        boolean handedOff = false;
+        try {
+            Path folder = MenuWallpaper.i().normalize();
+            Path source = folder.resolve(name).normalize();
+            if (!folder.equals(source.getParent()) || !MenuWallpaper.validImageFile(name)) {
+                throw new IOException("Invalid background path");
+            }
+            byte[] bytes = Files.readAllBytes(source);
+            if (bytes.length > P) throw new IOException("Background is too large for a thumbnail");
+            NativeImage full = MenuWallpaper.L(bytes);
+            try {
+                int side = Math.min(full.getWidth(), full.getHeight());
+                int left = (full.getWidth() - side) / 2;
+                int top = (full.getHeight() - side) / 2;
+                NativeImage square = new NativeImage(THUMBNAIL_SIZE, THUMBNAIL_SIZE, false);
+                full.resizeSubRectTo(left, top, side, side, square);
+                levels.addAll(MenuWallpaperTexture.levels(square));
+            } finally {
+                full.close();
+            }
+            List<NativeImage> readyLevels = List.copyOf(levels);
+            levels.clear();
+            handedOff = true;
+            MenuWallpaper.getMc().execute(() -> {
+                try {
+                    if (generation == this.libraryGeneration.get()) {
+                        Identifier id = Identifier.of("blacklist-client", "background-thumb/" + this.thumbnailIds.incrementAndGet());
+                        MenuWallpaper.getMc().getTextureManager().registerTexture(id,
+                                new MenuWallpaperTexture("Blacklist background thumbnail " + name, readyLevels));
+                        this.thumbnails.put(name, id);
+                    }
+                } catch (RuntimeException error) {
+                    BlacklistLog.debug("MenuWallpaper", "Thumbnail upload failed for {}: {}", name, error.toString());
+                } finally {
+                    MenuWallpaperTexture.close(new ArrayList<>(readyLevels));
+                }
+            });
+        } catch (Exception | OutOfMemoryError error) {
+            if (!handedOff) MenuWallpaperTexture.close(levels);
+            BlacklistLog.debug("MenuWallpaper", "Thumbnail failed for {}: {}", name, error.toString());
+        } finally {
+            this.thumbnailLoading.remove(name);
+        }
+    }
+
+    private void clearThumbnails() {
+        this.libraryGeneration.incrementAndGet();
+        Map<String, Identifier> old = Map.copyOf(this.thumbnails);
+        this.thumbnails.clear();
+        old.values().forEach(id -> MenuWallpaper.getMc().getTextureManager().destroyTexture(id));
+    }
+
+    public void pickImage() {
+        p.execute(() -> {
+            String selected;
+            try (org.lwjgl.system.MemoryStack stack = org.lwjgl.system.MemoryStack.stackPush()) {
+                var filters = stack.mallocPointer(1);
+                filters.put(stack.UTF8("*.png;*.jpg;*.jpeg")).flip();
+                selected = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_openFileDialog(
+                        "Choose a custom background", MenuWallpaper.i().toString(), filters, "PNG or JPEG images", false);
+            } catch (LinkageError | RuntimeException unavailable) {
+                this.v = "File picker unavailable; use the backgrounds folder instead";
+                BlacklistLog.warn("MenuWallpaper", "File picker unavailable: {}", unavailable.toString());
+                return;
+            }
+            if (selected == null || selected.isBlank()) return;
+            try {
+                Path source = Path.of(selected);
+                String fileName = source.getFileName().toString();
+                if (!MenuWallpaper.validImageFile(fileName)) throw new IOException("Choose a PNG or JPG image");
+                if (Files.size(source) > P) throw new IOException("Image must be at most 64 MiB");
+                Path folder = MenuWallpaper.i();
+                Files.createDirectories(folder);
+                Path destination = folder.resolve(fileName);
+                int suffix = 2;
+                while (Files.exists(destination)) {
+                    String base = fileName.substring(0, fileName.lastIndexOf('.'));
+                    String extension = fileName.substring(fileName.lastIndexOf('.'));
+                    destination = folder.resolve(base + "-" + suffix++ + extension);
+                }
+                Files.copy(source, destination);
+                String imported = destination.getFileName().toString();
+                this.v = "Added " + imported;
+                MenuWallpaper.getMc().execute(() -> this.refreshAndSelect(imported));
+            } catch (Exception error) {
+                this.v = "Could not add the selected image";
+                BlacklistLog.error("MenuWallpaper", "Image import failed", error);
+            }
+        });
+    }
+
     public static boolean validImageFile(String string) {
         if (string == null || string.length() <= 4 || string.length() > 128 || string.contains("/") || string.contains("\\") || string.startsWith(".") || string.codePoints().anyMatch(Character::isISOControl)) {
             return false;
@@ -400,7 +541,14 @@ extends Module {
     }
 
     private /* synthetic */ void H(ArrayList arrayList) {
+        this.imageNames = List.copyOf(arrayList);
         this.L.replaceModes(arrayList);
+        this.clearThumbnails();
+        if (this.pendingSelection != null) {
+            String pending = this.pendingSelection;
+            this.pendingSelection = null;
+            if (NONE.equals(pending) || arrayList.contains(pending)) this.L.setValue(pending);
+        }
         if (this.Y.equals(this.L.getValue()) && !this.Y.equals(NONE)) {
             this.Y = "";
             this.K = false;

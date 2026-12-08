@@ -7,6 +7,7 @@ import com.blacklist.gui.component.TextField;
 import com.blacklist.gui.menu.GuiPlayerPreviewPicture;
 import com.blacklist.gui.menu.KnifePreviewPicture;
 import com.blacklist.loader.KnifeKind;
+import com.blacklist.loader.WorldSmoke;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.render.Capes;
 import com.blacklist.module.modules.render.ChinaHat;
@@ -30,6 +31,7 @@ import com.blacklist.render.Render2D;
 import com.blacklist.render.RoundedUi;
 import com.blacklist.render.Theme;
 import com.blacklist.render.UiIcons;
+import com.blacklist.render.UiOpacity;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -112,13 +114,11 @@ final class ModernGuiController {
         }
     }
 
-    private static final int MODERN_VIOLET = 0xFF9B5CFF;
-    private static final int REFERENCE_GREEN = 0xFF72F6A3;
-
     private static final String[] COSMETIC_TABS = {"VIEWMODEL", "PLAYER", "HATS"};
 
     private final Bridge bridge;
     private final GuiPlayerPreviewPicture playerPreview = new GuiPlayerPreviewPicture();
+    private final GuiPlayerPreviewPicture botPreview = new GuiPlayerPreviewPicture();
     private final KnifePreviewPicture knifePreview = new KnifePreviewPicture();
     private final List<HitZone> hitZones = new ArrayList<>();
     private final List<SliderHit> sliderHits = new ArrayList<>();
@@ -142,8 +142,10 @@ final class ModernGuiController {
     private float showcaseKnifeYaw = -28.0f;
     private int playerStageX, playerStageY, playerStageW, playerStageH;
     private int knifeStageX, knifeStageY, knifeStageW, knifeStageH;
+    private int botStageX, botStageY, botStageW, botStageH;
     private boolean draggingPlayerStage;
     private boolean draggingKnifeStage;
+    private boolean draggingBotStage;
     private double lastDragX;
 
     // Category Panels state
@@ -156,6 +158,8 @@ final class ModernGuiController {
     private NumberSetting draggingSlider;
     private KeybindSetting listeningKeybind;
     private boolean modalInspectorOpen;
+    private Boolean lastPanelsLayout;
+    private long layoutSwapStartNs;
 
     private long saveFlashUntilNs = 0L;
 
@@ -180,7 +184,7 @@ final class ModernGuiController {
     }
 
     static boolean isModernLayout(MenuPreferences prefs) {
-        return prefs != null && !"Classic".equals(prefs.clickGuiLayout);
+        return prefs != null && MenuPreferences.CLICK_GUI_LAYOUTS.contains(prefs.clickGuiLayout);
     }
 
     static boolean isPanelsLayout(MenuPreferences prefs) {
@@ -188,10 +192,7 @@ final class ModernGuiController {
     }
 
     private static int accent(boolean light) {
-        if (Theme.accent != Theme.DEFAULT_ACCENT) {
-            return Theme.controlAccent(0) | 0xFF000000;
-        }
-        return REFERENCE_GREEN;
+        return Theme.controlAccent(0) | 0xFF000000;
     }
 
     private static int alpha(int rgb, int a255) {
@@ -203,14 +204,14 @@ final class ModernGuiController {
     }
 
     private void referencePanel(DrawContext ctx, int x, int y, int w, int h, int acc, boolean light, int fillAlpha) {
-        int fill = light ? ColorUtil.alpha(0xFFF8FBFC, fillAlpha) : ColorUtil.alpha(0xFF0D1110, fillAlpha);
+        int fill = light ? ColorUtil.alpha(0xFFF6F7F9, fillAlpha) : ColorUtil.alpha(0xFF15181C, fillAlpha);
         if (net.minecraft.client.MinecraftClient.getInstance().world != null
                 && !UiServices.extractingWarp() && UiServices.blurActive()) {
             GlassUi.blurBehind(ctx, x, y, w, h, Theme.RADIUS_CARD, 0.72);
         }
         GlassUi.round(ctx, x, y, w, h, Theme.RADIUS_CARD, fill);
         RoundedUi.rim(ctx, x, y, w, h, Theme.RADIUS_CARD,
-                ColorUtil.alpha(acc, light ? 62 : 92), ColorUtil.alpha(0xFF85938C, light ? 80 : 120));
+                ColorUtil.alpha(acc, light ? 46 : 62), ColorUtil.alpha(0xFF89949D, light ? 80 : 115));
         Render2D.rect(ctx, x + 1, y + 1, w - 2, 1, ColorUtil.alpha(0xFFFFFFFF, light ? 24 : 13));
     }
 
@@ -219,11 +220,11 @@ final class ModernGuiController {
         int vh = Math.max(200, bridge.viewportHeight());
         MenuPreferences prefs = MenuServices.preferences();
         if (isPanelsLayout(prefs)) {
-            winW = Math.min(vw - 8, Math.clamp(vw - 16, 480, 980));
-            winH = Math.min(vh - 8, Math.clamp(vh - 12, 230, 540));
+            winW = Math.min(vw - 8, Math.clamp(vw - 16, 480, 1800));
+            winH = Math.min(vh - 8, Math.clamp(vh - 12, 230, 760));
         } else {
-            winW = Math.min(vw - 8, Math.clamp(vw - 20, 540, 1020));
-            winH = Math.min(vh - 8, Math.clamp(vh - 16, 260, 560));
+            winW = Math.min(vw - 8, Math.clamp(vw - 20, 540, 1180));
+            winH = Math.min(vh - 8, Math.clamp(vh - 16, 260, 620));
         }
         winX = (vw - winW) / 2;
         winY = (vh - winH) / 2;
@@ -377,17 +378,33 @@ final class ModernGuiController {
         sliderHits.clear();
         playerStageW = 0;
         knifeStageW = 0;
+        botStageW = 0;
 
         MenuPreferences prefs = MenuServices.preferences();
         boolean light = prefs.clickGuiLight;
         int acc = accent(light);
         String page = bridge.page();
-
-        if (isPanelsLayout(prefs) && "Modules".equals(page)) {
-            renderCategoryPanels(ctx, mouseX, mouseY, delta, acc, light);
-            return;
+        boolean panels = isPanelsLayout(prefs);
+        if (this.lastPanelsLayout == null) {
+            this.lastPanelsLayout = panels;
+        } else if (this.lastPanelsLayout != panels) {
+            this.lastPanelsLayout = panels;
+            this.layoutSwapStartNs = System.nanoTime();
         }
-        renderLiquidGlassWindow(ctx, mouseX, mouseY, delta, acc, light, page, prefs);
+        double swap = this.layoutSwapStartNs == 0L ? 1.0
+                : Math.clamp((System.nanoTime() - this.layoutSwapStartNs) / 240_000_000.0, 0.0, 1.0);
+        double eased = 1.0 - Math.pow(1.0 - swap, 3.0);
+        try (UiOpacity ignored = UiOpacity.push(0.58 + 0.42 * eased)) {
+            if (panels && "Modules".equals(page)) {
+                renderCategoryPanels(ctx, mouseX, mouseY, delta, acc, light);
+            } else {
+                renderLiquidGlassWindow(ctx, mouseX, mouseY, delta, acc, light, page, prefs);
+            }
+        }
+        if (swap < 1.0) {
+            RoundedUi.round(ctx, winX, winY, winW, winH, Theme.RADIUS_WINDOW + 2,
+                    ColorUtil.alpha(0xFFF4F7F8, (1.0 - eased) * 0.10));
+        }
     }
 
     // =========================================================================
@@ -396,10 +413,9 @@ final class ModernGuiController {
 
     private void renderLiquidGlassWindow(
             DrawContext ctx, int mouseX, int mouseY, float delta, int acc, boolean light, String page, MenuPreferences prefs) {
-        int bgBase = light ? 0xF2F7F4F2 : 0xF00B0F0E;
-        int cardBg = light ? 0xD9F4F8F6 : 0xDC101614;
-        int rimTop = ColorUtil.alpha(acc, light ? 105 : 150);
-        int rimBot = ColorUtil.alpha(0xFF7F9389, light ? 95 : 145);
+        int bgBase = light ? 0xF2F4F6F2 : 0xF00A0D10;
+        int rimTop = ColorUtil.alpha(0xFF9AA5AD, light ? 105 : 135);
+        int rimBot = ColorUtil.alpha(0xFF59636B, light ? 95 : 145);
 
         if (net.minecraft.client.MinecraftClient.getInstance().world != null
                 && !UiServices.extractingWarp() && UiServices.blurActive()) {
@@ -409,7 +425,7 @@ final class ModernGuiController {
             RoundedUi.glow(ctx, winX, winY, winW, winH, Theme.RADIUS_WINDOW + 2, 18.0f, alpha(acc, 68), alpha(acc, 12));
         }
         GlassUi.round(ctx, winX, winY, winW, winH, Theme.RADIUS_WINDOW + 2, bgBase);
-        Render2D.gradient(ctx, winX + 2, winY + 2, winW - 4, 46, alpha(acc, light ? 20 : 28), 0);
+        Render2D.gradient(ctx, winX + 2, winY + 2, winW - 4, 46, alpha(0xFFFFFFFF, light ? 20 : 10), 0);
         RoundedUi.rim(ctx, winX, winY, winW, winH, Theme.RADIUS_WINDOW + 2, rimTop, rimBot);
 
         renderLiquidTopBar(ctx, mouseX, mouseY, acc, light, page);
@@ -1042,12 +1058,6 @@ final class ModernGuiController {
             bridge.openPage("HUD Editor");
         });
 
-        rx -= 60;
-        drawPillButton(ctx, rx, barY, 54, 22, "Classic", "", false, mouseX, mouseY, acc, () -> {
-            GuiSounds.play(GuiSounds.Cue.CATEGORY);
-            MenuServices.preferences().clickGuiLayout = "Classic";
-            MenuServices.savePreferencesLater();
-        });
     }
 
     // =========================================================================
@@ -1064,8 +1074,8 @@ final class ModernGuiController {
         int barX = winX + (winW - barW) / 2;
         int barY = winY + 2;
         int barH = 28;
-        int panelFill = light ? 0xF2F6F4F5 : 0xF00C1110;
-        int cardBg = light ? 0xE6F3F2F0 : 0xE6101513;
+        int panelFill = light ? 0xF2F4F6F5 : 0xF00E1216;
+        int cardBg = light ? 0xE6EAEDF0 : 0xE615191E;
 
         boolean worldBlur = net.minecraft.client.MinecraftClient.getInstance().world != null
                 && !UiServices.extractingWarp() && UiServices.blurActive();
@@ -1152,18 +1162,34 @@ final class ModernGuiController {
                 cats.addAll(bridge.visibleCategories());
             }
             int colsAreaW = winW - 12;
-            int maxCols = Math.clamp(colsAreaW / 132, 1, Math.min(6, cats.size()));
-            panelPageOffset = Math.clamp(panelPageOffset, 0, Math.max(0, cats.size() - maxCols));
-
-            int gap = 5;
+            int maxCols = Math.clamp(colsAreaW / 150, 1, Math.min(8, cats.size()));
+            int gap = 6;
             int colW = (colsAreaW - (maxCols - 1) * gap) / maxCols;
-            int cx = winX + 6;
-            for (int i = 0; i < maxCols && panelPageOffset + i < cats.size(); ++i) {
-                ModuleCategory cat = cats.get(panelPageOffset + i);
-                renderCategoryColumn(ctx, cat, cx, bodyY, colW, bodyH, mouseX, mouseY, acc, light, cardBg);
-                cx += colW + gap;
-            }
-            if (cats.size() > maxCols) {
+            int rows = cats.size() <= maxCols ? 1 : (bodyH >= 320 && cats.size() <= maxCols * 2 ? 2 : 0);
+            if (rows > 0) {
+                panelPageOffset = 0;
+                int rowH = rows == 1 ? bodyH : (bodyH - gap) / 2;
+                for (int row = 0; row < rows; row++) {
+                    int start = row * maxCols;
+                    int count = Math.min(maxCols, cats.size() - start);
+                    if (count <= 0) continue;
+                    int rowW = count * colW + (count - 1) * gap;
+                    int cx = winX + 6 + colsAreaW - rowW;
+                    int cy = bodyY + row * (rowH + gap);
+                    for (int i = 0; i < count; i++) {
+                        renderCategoryColumn(ctx, cats.get(start + i), cx, cy, colW, rowH,
+                                mouseX, mouseY, acc, light, cardBg);
+                        cx += colW + gap;
+                    }
+                }
+            } else {
+                panelPageOffset = Math.clamp(panelPageOffset, 0, Math.max(0, cats.size() - maxCols));
+                int cx = winX + 6;
+                for (int i = 0; i < maxCols && panelPageOffset + i < cats.size(); ++i) {
+                    renderCategoryColumn(ctx, cats.get(panelPageOffset + i), cx, bodyY, colW, bodyH,
+                            mouseX, mouseY, acc, light, cardBg);
+                    cx += colW + gap;
+                }
                 if (panelPageOffset > 0) {
                     drawSmallArrow(ctx, winX, bodyY + bodyH / 2 - 16, 14, 32, "<", mouseX, mouseY, acc, () -> {
                         GuiSounds.play(GuiSounds.Cue.CLICK);
@@ -1239,13 +1265,8 @@ final class ModernGuiController {
         int listBot = y + h - 5;
         int viewH = Math.max(1, listBot - listTop);
 
-        int totalH = 2;
-        for (Module m : modules) {
-            totalH += 23;
-            if (expandedInline.contains(m)) {
-                totalH += measureInlineSettingsHeight(m);
-            }
-        }
+        int totalH = modules.size() * 23 + 2;
+        if (cat == ModuleCategory.BOTS && !modules.isEmpty()) totalH += 160;
         panelContentH.put(cat, totalH);
         int scroll = Math.clamp(panelScroll.getOrDefault(cat, 0), 0, Math.max(0, totalH - viewH));
         panelScroll.put(cat, scroll);
@@ -1255,13 +1276,12 @@ final class ModernGuiController {
             int ry = listTop + 2 - scroll;
             for (Module mod : modules) {
                 boolean on = mod.isEnabled();
-                boolean exp = expandedInline.contains(mod);
                 boolean hasSettings = !mod.getSettings().isEmpty() || MenuServices.modulePages().page(mod) != null;
 
                 if (ry + 21 >= listTop && ry <= listBot) {
                     boolean hov = !modalInspectorOpen && mouseX >= x + 3 && mouseX < x + w - 3
                             && mouseY >= Math.max(ry, listTop) && mouseY < Math.min(ry + 21, listBot);
-                    if (on || hov || exp) {
+                    if (on || hov) {
                         GlassUi.round(ctx, x + 4, ry, w - 8, 21, 4,
                                 on ? alpha(acc, 36) : alpha(Theme.HOVER, 175));
                     }
@@ -1274,8 +1294,8 @@ final class ModernGuiController {
                             on ? Theme.TEXT : Theme.MUTED, FontManager.Role.HELP);
 
                     if (hasSettings) {
-                        FontManager.uiDraw(ctx, exp ? "▾" : "▸", swX - 10,
-                                ry + (21 - FontManager.Role.HELP.height()) / 2, exp ? acc : Theme.QUIET, FontManager.Role.HELP);
+                        FontManager.uiDraw(ctx, "›", swX - 10,
+                                ry + (21 - FontManager.Role.HELP.height()) / 2, Theme.QUIET, FontManager.Role.HELP);
                     }
 
                     if (!modalInspectorOpen) {
@@ -1284,149 +1304,62 @@ final class ModernGuiController {
                         if (hb > ht) {
                             if (hasSettings) {
                                 hitZones.add(new HitZone(swX - 13, ht, 12, hb - ht,
-                                        () -> toggleInlineExpand(mod), () -> toggleInlineExpand(mod)));
+                                        () -> openModalInspector(mod), () -> openModalInspector(mod)));
                             }
                             hitZones.add(new HitZone(x + 4, ht, w - 8, hb - ht, () -> {
                                 mod.toggle();
                                 GuiSounds.play(mod.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
                             }, () -> {
                                 if (hasSettings) {
-                                    toggleInlineExpand(mod);
+                                    openModalInspector(mod);
                                 }
                             }));
                         }
                     }
                 }
                 ry += 23;
-
-                if (exp) {
-                    ry = renderInlineSettings(ctx, mod, x + 6, ry, w - 12, acc, light, listTop, listBot);
-                }
+            }
+            if (cat == ModuleCategory.BOTS && !modules.isEmpty()) {
+                renderBotShowcase(ctx, x + 6, ry + 4, w - 12, 150, mouseX, mouseY, acc, light, listTop, listBot);
             }
         } finally {
             ctx.disableScissor();
         }
     }
 
-    private void toggleInlineExpand(Module mod) {
-        GuiSounds.play(GuiSounds.Cue.CLICK);
-        if (!expandedInline.remove(mod)) {
-            expandedInline.add(mod);
-        }
-    }
-
-    private int measureInlineSettingsHeight(Module mod) {
-        int h = 4;
-        for (Setting<?> s : mod.getSettings()) {
-            if (!s.isVisible() || (s instanceof NumberSetting ns && ns.isRangeUpper())) {
-                continue;
-            }
-            h += (s instanceof NumberSetting) ? 24 : 18;
-        }
-        h += 20;
-        return h;
-    }
-
-    private int renderInlineSettings(
-            DrawContext ctx, Module mod, int x, int y, int w, int acc, boolean light, int clipTop, int clipBot) {
-        int startY = y;
-        int totalH = measureInlineSettingsHeight(mod);
-        if (startY + totalH >= clipTop && startY <= clipBot) {
-            GlassUi.round(ctx, x, startY, w, totalH - 2, 4, alpha(0xFF0A0C14, light ? 28 : 155));
-            Render2D.rect(ctx, x + 2, startY + 3, 2, Math.max(4, totalH - 8), alpha(acc, 165));
-        }
-        int cy = y + 3;
-        for (Setting<?> s : mod.getSettings()) {
-            if (!s.isVisible() || (s instanceof NumberSetting ns && ns.isRangeUpper())) {
-                continue;
-            }
-            if (s instanceof BooleanSetting bs) {
-                if (cy + 16 >= clipTop && cy <= clipBot) {
-                    String lbl = FontManager.uiEllipsis(bs.getDisplayName(), Math.max(12, w - 30), FontManager.Role.HELP);
-                    FontManager.uiDraw(ctx, lbl, x + 7, cy + 3, Theme.MUTED, FontManager.Role.HELP);
-                    drawToggleSwitch(ctx, x + w - 21, cy + 3, 17, 10, bs.getValue(), acc);
-                    addClippedHit(x, cy, w, 17, clipTop, clipBot, () -> {
-                        bs.setValue(!bs.getValue());
-                        GuiSounds.play(bs.getValue() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
-                        MenuServices.saveCurrentProfileLater();
-                    }, null);
-                }
-                cy += 18;
-            } else if (s instanceof NumberSetting ns) {
-                if (cy + 22 >= clipTop && cy <= clipBot) {
-                    String valStr = ns.getDisplayValue();
-                    int vw = FontManager.uiWidth(valStr, FontManager.Role.HELP);
-                    String lbl = FontManager.uiEllipsis(ns.getDisplayName(), Math.max(12, w - vw - 14), FontManager.Role.HELP);
-                    FontManager.uiDraw(ctx, lbl, x + 7, cy + 2, Theme.MUTED, FontManager.Role.HELP);
-                    FontManager.uiDraw(ctx, valStr, x + w - vw - 4, cy + 2, acc, FontManager.Role.HELP);
-
-                    int barX = x + 7;
-                    int barY = cy + 15;
-                    int barW = Math.max(16, w - 12);
-                    GlassUi.round(ctx, barX, barY, barW, 4, 2, alpha(Theme.BORDER, 160));
-                    double ratio = Math.clamp((ns.getValue() - ns.getMin()) / Math.max(1e-6, ns.getMax() - ns.getMin()), 0.0, 1.0);
-                    int fillW = Math.max(2, (int) Math.round(barW * ratio));
-                    GlassUi.round(ctx, barX, barY, fillW, 4, 2, acc);
-                    Render2D.circle(ctx, barX + fillW, barY + 2, 3, 0xFFFFFFFF);
-                    if (!modalInspectorOpen && barY >= clipTop && barY + 6 <= clipBot) {
-                        sliderHits.add(new SliderHit(barX - 2, cy + 10, barW + 4, 12, ns));
-                    }
-                }
-                cy += 24;
-            } else if (s instanceof ModeSetting ms) {
-                if (cy + 16 >= clipTop && cy <= clipBot) {
-                    String cur = ms.getModeLabel(ms.getValue());
-                    int mw = Math.min(w / 2, FontManager.uiWidth(cur, FontManager.Role.HELP) + 8);
-                    String lbl = FontManager.uiEllipsis(ms.getDisplayName(), Math.max(12, w - mw - 14), FontManager.Role.HELP);
-                    FontManager.uiDraw(ctx, lbl, x + 7, cy + 3, Theme.MUTED, FontManager.Role.HELP);
-                    GlassUi.round(ctx, x + w - mw - 4, cy + 1, mw, 14, 3, alpha(acc, 42));
-                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(cur, mw - 4, FontManager.Role.HELP),
-                            x + w - mw - 2, cy + 3, accBright(acc), FontManager.Role.HELP);
-                    addClippedHit(x, cy, w, 17, clipTop, clipBot, () -> cycleMode(ms, 1), () -> cycleMode(ms, -1));
-                }
-                cy += 18;
-            } else if (s instanceof KeybindSetting ks) {
-                if (cy + 16 >= clipTop && cy <= clipBot) {
-                    boolean listening = listeningKeybind == ks;
-                    String kText = listening ? "[...]" : InputBinding.name(ks.getValue());
-                    int kw = Math.min(w / 2, FontManager.uiWidth(kText, FontManager.Role.HELP) + 8);
-                    String lbl = FontManager.uiEllipsis(ks.getDisplayName(), Math.max(12, w - kw - 14), FontManager.Role.HELP);
-                    FontManager.uiDraw(ctx, lbl, x + 7, cy + 3, Theme.MUTED, FontManager.Role.HELP);
-                    GlassUi.round(ctx, x + w - kw - 4, cy + 1, kw, 14, 3,
-                            listening ? acc : alpha(Theme.PANEL, 200));
-                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(kText, kw - 4, FontManager.Role.HELP),
-                            x + w - kw - 2, cy + 3, listening ? 0xFFFFFFFF : Theme.TEXT, FontManager.Role.HELP);
-                    addClippedHit(x, cy, w, 17, clipTop, clipBot, () -> {
-                        GuiSounds.play(GuiSounds.Cue.CLICK);
-                        listeningKeybind = (listeningKeybind == ks) ? null : ks;
-                    }, () -> {
-                        ks.setValue(-1);
-                        listeningKeybind = null;
-                        MenuServices.saveCurrentProfileLater();
-                    });
-                }
-                cy += 18;
-            } else if (s instanceof ColorSetting cs) {
-                if (cy + 16 >= clipTop && cy <= clipBot) {
-                    String lbl = FontManager.uiEllipsis(cs.getDisplayName(), Math.max(12, w - 26), FontManager.Role.HELP);
-                    FontManager.uiDraw(ctx, lbl, x + 7, cy + 3, Theme.MUTED, FontManager.Role.HELP);
-                    GlassUi.round(ctx, x + w - 16, cy + 3, 11, 11, 3, cs.getValue() | 0xFF000000);
-                    addClippedHit(x, cy, w, 17, clipTop, clipBot, () -> openModalInspector(mod), null);
-                }
-                cy += 18;
-            } else {
-                cy += 18;
+    private void renderBotShowcase(DrawContext ctx, int x, int y, int w, int h, int mouseX, int mouseY,
+                                   int acc, boolean light, int clipTop, int clipBot) {
+        int top = Math.max(y, clipTop);
+        int bottom = Math.min(y + h, clipBot);
+        if (bottom <= top) return;
+        GlassUi.round(ctx, x, y, w, h, 6, light ? 0xF7EDF1F5 : 0xFF0B0F13);
+        RoundedUi.rim(ctx, x, y, w, h, 6, alpha(acc, 115), alpha(0xFF7D8993, 110));
+        FontManager.uiDraw(ctx, "COMBAT CHARACTER", x + 7, y + 7, Theme.MUTED, FontManager.Role.HELP);
+        this.botStageX = x + 6;
+        this.botStageY = y + 22;
+        this.botStageW = Math.max(20, w - 12);
+        this.botStageH = h - 43;
+        GlassUi.round(ctx, this.botStageX, this.botStageY, this.botStageW, this.botStageH, 4, 0xFF090D11);
+        this.botPreview.draw(ctx, this.botStageX, this.botStageY, this.botStageW, this.botStageH,
+                mouseX, mouseY, acc);
+        Module selectedBot = bridge.selectedModule();
+        String status = selectedBot instanceof NobleBotModule bot ? bot.getStatus() : "Drag to rotate";
+        FontManager.uiDraw(ctx, FontManager.uiEllipsis(status, Math.max(20, w - 14), FontManager.Role.HELP),
+                x + 7, y + h - 16, Theme.MUTED, FontManager.Role.HELP);
+        if (!modalInspectorOpen && mouseX >= x && mouseX < x + w && mouseY >= top && mouseY < bottom) {
+            int hitTop = Math.max(top, this.botStageY);
+            int hitBottom = Math.min(bottom, this.botStageY + this.botStageH);
+            if (hitBottom > hitTop) {
+                hitZones.add(new HitZone(this.botStageX, hitTop, this.botStageW, hitBottom - hitTop, () -> {
+                    this.draggingBotStage = true;
+                    this.lastDragX = mouseX;
+                }, () -> {
+                    Module mod = bridge.selectedModule();
+                    if (mod != null) openModalInspector(mod);
+                }));
             }
         }
-        if (cy + 16 >= clipTop && cy <= clipBot) {
-            GlassUi.round(ctx, x + 6, cy + 1, w - 12, 15, 3, alpha(acc, 34));
-            String openTxt = "Inspector ↗";
-            FontManager.uiDraw(ctx, openTxt, x + (w - FontManager.uiWidth(openTxt, FontManager.Role.HELP)) / 2,
-                    cy + 3, accBright(acc), FontManager.Role.HELP);
-            addClippedHit(x + 6, cy + 1, w - 12, 15, clipTop, clipBot, () -> openModalInspector(mod), null);
-        }
-        cy += 19;
-        return cy;
+        WorldSmoke.characterPreviewRendered("bot-gallery");
     }
 
     private void openModalInspector(Module mod) {
@@ -1588,6 +1521,11 @@ final class ModernGuiController {
             lastDragX = mx;
             return true;
         }
+        if (draggingBotStage) {
+            botPreview.addBodyYaw((float) ((mx - lastDragX) * 1.15));
+            lastDragX = mx;
+            return true;
+        }
         if (!"Modules".equals(bridge.page()) && bridge.activePageView() != null) {
             return bridge.activePageView().mouseDragged(click, dx, dy);
         }
@@ -1601,6 +1539,7 @@ final class ModernGuiController {
         draggingSlider = null;
         draggingPlayerStage = false;
         draggingKnifeStage = false;
+        draggingBotStage = false;
         if (!"Modules".equals(bridge.page()) && bridge.activePageView() != null) {
             bridge.activePageView().mouseReleased(click);
         } else if (glassInspectorActive && bridge.inspector() != null) {
@@ -1839,6 +1778,11 @@ final class ModernGuiController {
         int switchX = cardX + cardW - 24 - 7;
         int switchY = cardY + (38 - 13) / 2;
         return new double[]{switchX + 12.0, switchY + 6.5};
+    }
+
+    void smokeShowBots() {
+        bridge.openPage("Modules");
+        bridge.setCategory(ModuleCategory.BOTS);
     }
 
     void smokeOpenMaceBotSettings() {

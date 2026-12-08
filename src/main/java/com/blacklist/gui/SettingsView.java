@@ -232,6 +232,7 @@ extends WorkspaceView {
         this.G("Main color", "Choose the main GUI theme.", new ThemeChoice(() -> menuPreferences.clickGuiLight, bl -> this.r(() -> {
             menuPreferences.clickGuiLight = bl;
         })));
+        this.G("Character", "Live 3D character preview. Drag sideways to rotate it.", new CharacterPreviewCard("Character Preview", () -> "Drag to rotate", "settings"));
         ColorSetting colorSetting = new ColorSetting("Primary", "Primary theme color", Theme.accent);
         colorSetting.onChange(n -> {
             Theme.accent = n;
@@ -331,10 +332,11 @@ extends WorkspaceView {
             PostEffects.radius = d.floatValue();
         });
         this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
-        ModeSetting layoutSetting = new ModeSetting("Layout", "Choose between Liquid Glass (3-column), Category Panels (multi-column), or Classic sidebar", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
+        ModeSetting layoutSetting = new ModeSetting("Layout", "Liquid Glass is the original three-column workspace; Category Panels is the compact multi-column client GUI", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
         layoutSetting.onChange(string -> this.r(() -> {
             menuPreferences.clickGuiLayout = string;
         }));
+        this.G("GUI layout", "Choose one of the two client interfaces. Switching plays a short fade animation.", new SettingControl(layoutSetting));
         KeybindSetting keybindSetting = new KeybindSetting("ClickUI keybind", "Open or close ClickUI with a key or a middle or side mouse button. Escape/Delete clears the binding; right click restores Right Shift.", 344).withoutPrimaryButtons();
         keybindSetting.setValue(MenuServices.getClickUiKey());
         keybindSetting.onChange(MenuServices::setClickUiKey);
@@ -344,7 +346,7 @@ extends WorkspaceView {
         }));
         Button button2 = new Button("Reset scale", () -> numberSetting8.setValue(80.0));
         button2.outlined = true;
-        this.G("ClickUI", "Layout, shortcut and size of the client interface.", new SettingControl(layoutSetting), new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
+        this.G("ClickUI", "Shortcut and size of the client interface.", new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
         BooleanSetting booleanSetting5 = new BooleanSetting("Custom main menu", "Use the client title screen and menu backgrounds instead of vanilla", menuPreferences.customMenu);
         booleanSetting5.onChange(bl -> {
             this.r(() -> {

@@ -24,6 +24,7 @@ import com.blacklist.gui.component.SectionHeading;
 import com.blacklist.gui.component.SettingControl;
 import com.blacklist.mapart.BlacklistMaparts;
 import com.blacklist.module.Module;
+import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.combat.AimAssist;
 import com.blacklist.module.modules.combat.AutoTrap;
 import com.blacklist.module.modules.combat.aura.Aura;
@@ -216,6 +217,9 @@ extends WorkspaceView {
         if (this.O == null && !module.getDescription().isBlank()) {
             this.text(module.getDescription());
         }
+        if (module instanceof NobleBotModule bot) {
+            this.add(new CharacterPreviewCard(bot.getDisplayName(), bot::getStatus, "bot"));
+        }
         if (this.O != null) {
             this.C(this.O);
         }
@@ -350,6 +354,8 @@ extends WorkspaceView {
         if (module instanceof MenuWallpaper) {
             MenuWallpaper wallpaper = (MenuWallpaper)module;
             wallpaper.refreshLibraryIfStale();
+            this.command("Browse backgrounds", () -> this.host.client().setScreen(new BackgroundCatalogScreen(this.host.screen(), wallpaper)));
+            this.command("Add image...", wallpaper::pickImage);
             this.command("Refresh images", () -> this.j(wallpaper));
             this.command("Open backgrounds folder", wallpaper::openFolder);
             this.text(() -> ModuleInspector.C(wallpaper));
@@ -599,7 +605,7 @@ extends WorkspaceView {
     }
 
     private static /* synthetic */ String C(MenuWallpaper menuWallpaper) {
-        return "Put a PNG or JPG in config/blacklist-client/backgrounds, refresh, then pick it under Image.\n" + menuWallpaper.getStatus();
+        return "Browse the visual gallery, add a PNG/JPG from your computer, or drop images in config/blacklist-client/backgrounds.\n" + menuWallpaper.getStatus();
     }
 
     private /* synthetic */ void j(MenuWallpaper menuWallpaper) {

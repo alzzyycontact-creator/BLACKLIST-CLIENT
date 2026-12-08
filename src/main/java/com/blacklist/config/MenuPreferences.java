@@ -48,9 +48,9 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels", "Classic");
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels");
     public String clickGuiLayout = "Liquid Glass";
-    static final int CLICK_GUI_LAYOUT_REVISION = 1;
+    static final int CLICK_GUI_LAYOUT_REVISION = 2;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
     public String clickGuiCloseAnimation = "Reverse";
@@ -80,7 +80,7 @@ public final class MenuPreferences {
     public String clickGuiSwitchStyle = "Pill";
     public String clickGuiSliderStyle = "Pill";
     public double clickGuiRounding = 1.0;
-    public boolean clickGuiAccentGlow = true;
+    public boolean clickGuiAccentGlow = false;
     public boolean clickGuiRipple = true;
     public boolean clickGuiHoverLift = true;
     private static final int u = 2;
@@ -373,9 +373,12 @@ public final class MenuPreferences {
             catch (RuntimeException runtimeException) {
                 // empty catch block
             }
-            if (layoutRev >= CLICK_GUI_LAYOUT_REVISION && jsonObject.has("clickGuiLayout")) {
+            if (jsonObject.has("clickGuiLayout")) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
-                if (CLICK_GUI_LAYOUTS.contains(string2)) {
+                if ("Classic".equals(string2)) {
+                    menuPreferences.clickGuiLayout = "Liquid Glass";
+                    BlacklistLog.debug("GUI", "Migrated the retired Classic ClickGUI to Liquid Glass", new Object[0]);
+                } else if (CLICK_GUI_LAYOUTS.contains(string2)) {
                     menuPreferences.clickGuiLayout = string2;
                 }
             }

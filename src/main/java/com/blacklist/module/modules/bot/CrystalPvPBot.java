@@ -6,6 +6,7 @@ import com.blacklist.control.PlacementControl;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
+import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -53,8 +54,21 @@ public final class CrystalPvPBot extends NobleBotModule {
         super("Crystal PvP Bot", "Noble-derived crystal combat with local safety checks and client-only interactions");
         for (String name : List.of("W-Tap", "Shield", "Shield Axe", "Cobwebs", "Lava", "Water", "Pearls",
                 "Chase Pearls", "Golden Apples", "Potions", "Auto Refill", "Style Spins", "No Rising Hits")) {
-            options.put(name, addSetting(new BooleanSetting(name, "Noble SMP engine option", true)));
+            boolean enabled = !name.equals("Lava") && !name.equals("Water");
+            options.put(name, addSetting(new BooleanSetting(name, "Advanced Noble SMP engine option", enabled)));
         }
+    }
+
+    public List<Setting<?>> combatSettings() {
+        return List.of(playstyle, range, turnSpeed, combos, aggroPearls, anchors, buildObsidian);
+    }
+
+    public List<Setting<?>> safetySettings() {
+        return List.of(gapples, escapePearls, learnOpponents, protectLoot);
+    }
+
+    public List<Setting<?>> advancedSettings() {
+        return List.copyOf(options.values());
     }
 
     private boolean option(String name) {

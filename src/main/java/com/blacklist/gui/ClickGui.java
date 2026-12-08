@@ -269,6 +269,17 @@ implements WorkspaceHost {
         this.modern.expandForSmoke(module);
     }
 
+    /** Show the Bots gallery/category for world screenshot coverage. */
+    public void smokeShowBots() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Bots smoke unavailable");
+        this.modern.smokeShowBots();
+    }
+
+    /** Open the visual custom-background library for world screenshot coverage. */
+    public static net.minecraft.client.gui.screen.Screen smokeBackgroundCatalog() {
+        return new BackgroundCatalogScreen(null, com.blacklist.module.modules.render.MenuWallpaper.getInstance());
+    }
+
     /** Open the new bot's inspector for the world screenshot coverage. */
     public void smokeMaceBotSettings() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Mace settings smoke unavailable");
