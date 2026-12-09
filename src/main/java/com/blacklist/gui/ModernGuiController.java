@@ -1534,6 +1534,13 @@ final class ModernGuiController {
     }
 
     boolean mouseScrolled(double mx, double my, double horiz, double vert) {
+        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null) {
+            if (bridge.inspector().modal() || (mx >= glassInspectorX && mx < glassInspectorX + glassInspectorW
+                    && my >= glassInspectorY && my < glassInspectorY + glassInspectorH)) {
+                bridge.inspector().mouseScrolled(mx, my, horiz, vert);
+            }
+            return true;
+        }
         String page = bridge.page();
         if (!"Modules".equals(page) && bridge.activePageView() != null) {
             return bridge.activePageView().mouseScrolled(mx, my, horiz, vert);
@@ -1576,8 +1583,15 @@ final class ModernGuiController {
             MenuServices.saveCurrentProfileLater();
             return true;
         }
-        if (keyCode == 256 && modalInspectorOpen) {
-            modalInspectorOpen = false;
+        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null) {
+            if (bridge.inspector().modal() || bridge.inspector().currentFocus() != null) {
+                return bridge.inspector().keyPressed(keyInput);
+            }
+            if (keyCode == 256) {
+                modalInspectorOpen = false;
+                return true;
+            }
+            bridge.inspector().keyPressed(keyInput);
             return true;
         }
         TextField search = bridge.searchField();
@@ -1597,6 +1611,10 @@ final class ModernGuiController {
     }
 
     boolean charTyped(CharInput charInput) {
+        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null) {
+            bridge.inspector().charTyped(charInput);
+            return true;
+        }
         TextField search = bridge.searchField();
         if (search.visible && search.focused) {
             return search.character(charInput.codepoint());
