@@ -269,6 +269,19 @@ implements WorkspaceHost {
         this.modern.expandForSmoke(module);
     }
 
+    /** Verify that Panel Menu provides a path back to the shared settings workspace. */
+    public void smokePanelSettingsButton() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || !ModernGuiController.isCillopsLayout(MenuServices.preferences()))
+            throw new IllegalStateException("Panel settings smoke unavailable");
+        var point = this.H.transformPosition(this.modern.windowX() + this.modern.windowWidth() - 38f,
+                this.modern.windowY() + 15f, new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false);
+        this.mouseReleased(click);
+        if (!settingsWorkspaceVisible()) throw new IllegalStateException("Panel Menu settings button did not open Settings");
+        BlacklistLog.info("Smoke", "Panel Menu settings button opened Settings");
+    }
+
     /** Open the new bot's inspector for the world screenshot coverage. */
     public void smokeMaceBotSettings() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Mace settings smoke unavailable");

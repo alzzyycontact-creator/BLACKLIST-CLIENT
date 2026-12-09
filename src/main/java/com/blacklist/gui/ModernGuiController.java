@@ -321,8 +321,8 @@ final class ModernGuiController {
         search.visible = true;
         search.radius = 6;
         if (isCillopsLayout(MenuServices.preferences())) {
-            searchW = Math.min(170, Math.max(90, winW - 170));
-            search.bounds(winX + (winW - searchW - 78) / 2, winY + 5, searchW);
+            searchW = Math.min(170, Math.max(60, winW - 188));
+            search.bounds(winX + 60, winY + 5, searchW);
             search.height = 20;
         } else {
             search.bounds(barX + barW - searchW - 92, winY + 5, searchW);
@@ -1174,12 +1174,14 @@ final class ModernGuiController {
         panelBounds.clear();
         TextField search = bridge.searchField();
         if (search.visible) search.render(ctx, mouseX, mouseY);
-        int searchW = Math.min(170, Math.max(90, winW - 170));
-        int searchX = winX + (winW - searchW - 78) / 2;
-        drawPillButton(ctx, searchX + searchW + 6, winY + 5, 72, 20, "Configs", "folder", false,
+        int searchW = Math.min(170, Math.max(60, winW - 188));
+        int searchX = winX + 60;
+        drawPillButton(ctx, searchX + searchW + 4, winY + 5, 62, 20, "Configs", "folder", false,
                 mouseX, mouseY, acc, () -> bridge.openPage("Configs"));
-        drawPillButton(ctx, winX + 4, winY + 5, 65, 20, "HUD", "panels-top-left", false,
+        drawPillButton(ctx, winX + 4, winY + 5, 52, 20, "HUD", "panels-top-left", false,
                 mouseX, mouseY, acc, () -> bridge.openPage("HUD Editor"));
+        drawIconChip(ctx, winX + winW - 48, winY + 5, 20, 20, "settings", false, mouseX, mouseY, acc,
+                () -> bridge.openPage("Settings"));
         drawIconChip(ctx, winX + winW - 24, winY + 5, 20, 20, "x", false, mouseX, mouseY, acc, bridge::closeGui);
 
         List<ModuleCategory> cats = new ArrayList<>(bridge.visibleCategories());

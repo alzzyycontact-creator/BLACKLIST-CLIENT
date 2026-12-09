@@ -335,6 +335,9 @@ public final class WorldSmoke {
         } else if (stage == 58) {
             if (++travelTicks == 20) screenshotPending = "world-gui-cillops.png";
             if (travelTicks >= 28) {
+                if (!(client.currentScreen instanceof com.blacklist.gui.ClickGui gui))
+                    throw new IllegalStateException("Panel Menu disappeared");
+                gui.smokePanelSettingsButton();
                 BlacklistLog.info("Smoke", "Panel Menu rendered with inline module settings");
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Classic Menu";
                 client.setScreen(null);
