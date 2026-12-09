@@ -239,3 +239,14 @@ oyun içi `KnifePreviewPicture` benzeri bir 3B önizleme veya Cillops'un kendi
 `src/main/resources` altındaki bir dosyanın JAR'daki yolu, `.gitignore` veya
 sourceSets kuralları yüzünden kaynak ağacındaki yoluyla aynı olmayabilir.
 "Dosya yok" teşhisi koymadan önce `build.gradle`'ın resource bloklarını oku.
+
+### Güncel yedek konumları (2026-12-09, commit 22d322e)
+
+| Ne | Nerede | ID / adres |
+|---|---|---|
+| Kaynak kod | GitHub | branch `arena/904e3f0c-blacklist-client`, HEAD `22d322e` |
+| Git bundle (tam geçmiş) | Drive | `1oebsXKwgSlED7-8ktV8_OR_TdOKKSkAo` (55 MB) |
+| Çalışan JAR | Drive | `1f5pigmIBHkHDUW_d0nS9Bn35r5M8Ug_y` (28,397,465 B) |
+| Cillops kaynak JAR | Drive | `1boQ75KsMRlMQjXmayc_6C-XPAMxsR88j` |
+| Orijinal kaynak zip | Drive | `1yw1L48c8aC0lQzr6CKwd7SPbj_wlzRi4` |
+| Çöpe taşınanlar | Drive | eski JAR `1LT45lHPC…`, eski bundle `1CfwlUO-…` |
