@@ -48,9 +48,9 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels", "Cillops Panels", "Classic");
-    public String clickGuiLayout = "Liquid Glass";
-    static final int CLICK_GUI_LAYOUT_REVISION = 1;
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Panel Menu");
+    public String clickGuiLayout = "Classic Menu";
+    static final int CLICK_GUI_LAYOUT_REVISION = 2;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
     public String clickGuiCloseAnimation = "Reverse";
@@ -373,11 +373,15 @@ public final class MenuPreferences {
             catch (RuntimeException runtimeException) {
                 // empty catch block
             }
-            if (layoutRev >= CLICK_GUI_LAYOUT_REVISION && jsonObject.has("clickGuiLayout")) {
+            if (jsonObject.has("clickGuiLayout") && layoutRev >= 1) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
                 if (CLICK_GUI_LAYOUTS.contains(string2)) {
                     menuPreferences.clickGuiLayout = string2;
+                } else if (layoutRev == 1 && "Cillops Panels".equals(string2)) {
+                    // Preserve an explicitly selected panel when upgrading.
+                    menuPreferences.clickGuiLayout = "Panel Menu";
                 }
+                // Older classic/glass/category layouts fall back to Classic Menu.
             }
         }
         catch (RuntimeException runtimeException) {

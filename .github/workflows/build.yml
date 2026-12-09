@@ -116,7 +116,7 @@ jobs:
           grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Cillops-style panels rendered with inline module settings' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Panel Menu rendered with inline module settings' world-smoke.log
           if grep -qE 'Mace PvP Bot enable failed|Mace PvP Bot disable failed|Mace hit waiting' world-smoke.log; then
             echo "Mace PvP Bot lifecycle smoke check failed"
             exit 1

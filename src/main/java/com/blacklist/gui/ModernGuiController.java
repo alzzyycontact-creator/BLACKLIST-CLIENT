@@ -187,7 +187,7 @@ final class ModernGuiController {
     }
 
     static boolean isModernLayout(MenuPreferences prefs) {
-        return prefs != null && !"Classic".equals(prefs.clickGuiLayout);
+        return prefs != null && !"Classic Menu".equals(prefs.clickGuiLayout) && !"Classic".equals(prefs.clickGuiLayout);
     }
 
     static boolean isPanelsLayout(MenuPreferences prefs) {
@@ -195,7 +195,7 @@ final class ModernGuiController {
     }
 
     static boolean isCillopsLayout(MenuPreferences prefs) {
-        return prefs != null && "Cillops Panels".equals(prefs.clickGuiLayout);
+        return prefs != null && ("Panel Menu".equals(prefs.clickGuiLayout) || "Cillops Panels".equals(prefs.clickGuiLayout));
     }
 
     private static int accent(boolean light) {
@@ -522,7 +522,7 @@ final class ModernGuiController {
         rx -= 62;
         drawPillButton(ctx, rx, topY, 58, 24, "Panels", "panels-top-left", false, mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CATEGORY);
-            MenuServices.preferences().clickGuiLayout = "Category Panels";
+            MenuServices.preferences().clickGuiLayout = "Panel Menu";
             MenuServices.savePreferencesLater();
         });
     }
@@ -991,7 +991,7 @@ final class ModernGuiController {
         rx -= 60;
         drawPillButton(ctx, rx, barY, 54, 22, "Classic", "", false, mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CATEGORY);
-            MenuServices.preferences().clickGuiLayout = "Classic";
+            MenuServices.preferences().clickGuiLayout = "Classic Menu";
             MenuServices.savePreferencesLater();
         });
     }
@@ -1061,7 +1061,7 @@ final class ModernGuiController {
 
         drawPillButton(ctx, barX + barW - 84, barY + 3, 54, 22, "Glass", "sparkles", false, mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CATEGORY);
-            MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+            MenuServices.preferences().clickGuiLayout = "Classic Menu";
             MenuServices.savePreferencesLater();
         });
         drawIconChip(ctx, barX + barW - 26, barY + 3, 22, 22, "x", false, mouseX, mouseY, acc, bridge::closeGui);

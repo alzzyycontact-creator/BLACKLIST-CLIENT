@@ -102,25 +102,26 @@ class ModernUpdate248Test {
     }
 
     @Test
-    void clickGuiLayoutDefaultsToLiquidGlassAndPersistsChoices() {
+    void clickGuiDefaultsToClassicAndPersistsBothMenuChoices() {
         MenuPreferences fresh = new MenuPreferences();
-        assertEquals("Liquid Glass", fresh.clickGuiLayout);
-        assertEquals(List.of("Liquid Glass", "Category Panels", "Cillops Panels", "Classic"), MenuPreferences.CLICK_GUI_LAYOUTS);
+        assertEquals("Classic Menu", fresh.clickGuiLayout);
+        assertEquals(List.of("Classic Menu", "Panel Menu"), MenuPreferences.CLICK_GUI_LAYOUTS);
+        assertEquals("Classic Menu", MenuPreferences.load(fresh.save()).clickGuiLayout);
 
-        JsonObject legacy = new JsonObject();
-        legacy.addProperty("clickGuiLayout", "Classic");
-        assertEquals("Liquid Glass", MenuPreferences.load(legacy).clickGuiLayout);
+        fresh.clickGuiLayout = "Panel Menu";
+        assertEquals("Panel Menu", MenuPreferences.load(fresh.save()).clickGuiLayout);
 
-        fresh.clickGuiLayout = "Category Panels";
-        MenuPreferences loadedPanels = MenuPreferences.load(fresh.save());
-        assertEquals("Category Panels", loadedPanels.clickGuiLayout);
-
-        fresh.clickGuiLayout = "Cillops Panels";
-        assertEquals("Cillops Panels", MenuPreferences.load(fresh.save()).clickGuiLayout);
-
-        fresh.clickGuiLayout = "Classic";
-        MenuPreferences loadedClassic = MenuPreferences.load(fresh.save());
-        assertEquals("Classic", loadedClassic.clickGuiLayout);
+        JsonObject old = new JsonObject();
+        old.addProperty("clickGuiLayoutRevision", 1);
+        old.addProperty("clickGuiLayout", "Cillops Panels");
+        assertEquals("Panel Menu", MenuPreferences.load(old).clickGuiLayout);
+        for (String former : List.of("Classic", "Liquid Glass", "Category Panels")) {
+            old.addProperty("clickGuiLayout", former);
+            assertEquals("Classic Menu", MenuPreferences.load(old).clickGuiLayout);
+        }
+        old.addProperty("clickGuiLayoutRevision", 0);
+        old.addProperty("clickGuiLayout", "Cillops Panels");
+        assertEquals("Classic Menu", MenuPreferences.load(old).clickGuiLayout);
     }
 
     @Test

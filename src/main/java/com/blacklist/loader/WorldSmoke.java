@@ -324,7 +324,7 @@ public final class WorldSmoke {
             if (++travelTicks == 20) screenshotPending = "world-gui-panels.png";
             if (travelTicks >= 28) {
                 BlacklistLog.info("Smoke", "Category Panels GUI layout rendered with inline module settings");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Cillops Panels";
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Panel Menu";
                 var cillopsGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(cillopsGui);
                 cillopsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.AimAssist.class));
@@ -333,8 +333,8 @@ public final class WorldSmoke {
         } else if (stage == 58) {
             if (++travelTicks == 20) screenshotPending = "world-gui-cillops.png";
             if (travelTicks >= 28) {
-                BlacklistLog.info("Smoke", "Cillops-style panels rendered with inline module settings");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+                BlacklistLog.info("Smoke", "Panel Menu rendered with inline module settings");
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Classic Menu";
                 client.setScreen(null);
                 stage = 57; travelTicks = 0;
             }

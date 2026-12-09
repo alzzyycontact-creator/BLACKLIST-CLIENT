@@ -331,7 +331,7 @@ extends WorkspaceView {
             PostEffects.radius = d.floatValue();
         });
         this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
-        ModeSetting layoutSetting = new ModeSetting("Layout", "Choose a ClickGUI layout, including Cillops-style panels", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
+        ModeSetting layoutSetting = new ModeSetting("Menu", "Choose Classic Menu or Panel Menu", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
         layoutSetting.onChange(string -> this.r(() -> {
             menuPreferences.clickGuiLayout = string;
         }));
@@ -344,7 +344,7 @@ extends WorkspaceView {
         }));
         Button button2 = new Button("Reset scale", () -> numberSetting8.setValue(80.0));
         button2.outlined = true;
-        this.G("ClickUI", "Layout, shortcut and size of the client interface.", new SettingControl(layoutSetting), new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
+        this.G("ClickGUI", "Menu, shortcut and size of the client interface.", new SettingControl(layoutSetting), new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
         BooleanSetting booleanSetting5 = new BooleanSetting("Custom main menu", "Use the client title screen and menu backgrounds instead of vanilla", menuPreferences.customMenu);
         booleanSetting5.onChange(bl -> {
             this.r(() -> {
