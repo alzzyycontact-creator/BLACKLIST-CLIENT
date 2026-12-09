@@ -394,6 +394,25 @@ implements WorkspaceHost {
         this.mouseReleased(drag);
         if (color.smokeColor() == atStart) throw new IllegalStateException("Color slider did not respond to dragging");
         color.closePopup(); color.smokeRestoreColor(original);
+
+        // Change the menu through the actual visible Settings control and popup.
+        var menu = (com.blacklist.gui.component.SettingControl)this.J.content.stream()
+                .filter(c -> c instanceof com.blacklist.gui.component.SettingControl sc && sc.smokeMenuSelector())
+                .findFirst().orElseThrow();
+        this.J.layout();
+        this.J.focusChanged(menu);
+        var menuPoint = this.H.transformPosition(menu.x + menu.width / 2f, menu.y + menu.height / 2f, new Vector2f());
+        var menuClick = new Click(menuPoint.x, menuPoint.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(menuClick, false); this.mouseReleased(menuClick);
+        this.J.layout();
+        if (!menu.popupOpen()) throw new IllegalStateException("ClickGUI menu selector did not open");
+        var panelPoint = this.H.transformPosition(menu.smokeOptionX(), menu.smokeOptionY(1), new Vector2f());
+        var panelClick = new Click(panelPoint.x, panelPoint.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(panelClick, false); this.mouseReleased(panelClick);
+        if (!"Panel Menu".equals(MenuServices.preferences().clickGuiLayout))
+            throw new IllegalStateException("ClickGUI menu selector did not select Panel Menu");
+        MenuServices.preferences().clickGuiLayout = "Classic Menu";
+        BlacklistLog.info("Smoke", "ClickGUI settings selector switched to Panel Menu");
     }
 
     public static ClickGui hud(Screen screen2, HudOverlay.Element element) {

@@ -74,6 +74,9 @@ extends Component {
     private float colorHue, colorSaturation;
     private int colorObserved;
     private boolean colorInitialized;
+    public boolean smokeMenuSelector() { return i instanceof ModeSetting && i.getName().equals("Menu"); }
+    public int smokeOptionX() { return Z + P / 2; }
+    public int smokeOptionY(int index) { return C + n() + (index - Y) * U() + U() / 2; }
     public boolean smokeColorPrimary() { return i instanceof ColorSetting && i.getName().equals("Primary"); }
     public int smokePopupX(double fraction) { return Z + 20 + (int)((P - 28) * fraction); }
     public int smokePopupY(int row) { return C + 11 + row * 18; }
