@@ -22,6 +22,8 @@ import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
+import com.blacklist.render.CillopsCharacter;
+import com.blacklist.render.CillopsCharacterBody;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderBatch;
 import java.util.List;
@@ -41,7 +43,7 @@ extends Module {
     private static final boolean N = PlayerModel.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<CharacterBody> h;
     private static PlayerModel S;
-    private final ModeSetting g = this.addSetting(PlayerModel.bananaPackaged() ? new ModeSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", "Tung Tung Tung Sahur", "Banana") : new ModeSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", "Tung Tung Tung Sahur"));
+    private final ModeSetting g = this.addSetting(new ModeSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", CillopsCharacter.choices(PlayerModel.bananaPackaged())));
     private final NumberSetting Y = this.addSetting(new NumberSetting("Scale", "Visual character size", 1.0, 0.5, 2.0, 0.05));
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Show Timing", "Show CPU model submission timing", false));
     private Object P;
@@ -53,6 +55,7 @@ extends Module {
     private LivingEntityRenderState l;
     private int J = -1;
     private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.gt();
+    private final CillopsCharacterBody cillopsBody = new CillopsCharacterBody();
 
     public static boolean bananaPackaged() {
         return PlayerModel.class.getResource("/assets/blacklist-client/models/player/banana/mesh.bin") != null;
@@ -90,6 +93,8 @@ extends Module {
         if (!this.isRuntimeActive() || this.J == PostEffects.resourceGeneration) {
             return false;
         }
+        CillopsCharacter character = CillopsCharacter.named(this.g.getValue());
+        if (character != null) return this.cillopsBody.ready(character);
         CharacterBody characterBody = this.t();
         return characterBody != null && characterBody.ready(this.R());
     }
@@ -106,9 +111,12 @@ extends Module {
     public void onEnable() {
         this.clear();
         try {
-            CharacterBody characterBody = this.t();
-            if (characterBody != null) {
-                characterBody.load(this.R(), (Double)this.Y.getValue());
+            CillopsCharacter character = CillopsCharacter.named(this.g.getValue());
+            if (character != null) {
+                this.cillopsBody.load(character);
+            } else {
+                CharacterBody characterBody = this.t();
+                if (characterBody != null) characterBody.load(this.R(), (Double)this.Y.getValue());
             }
         }
         catch (Exception exception) {
@@ -141,12 +149,13 @@ extends Module {
         if (!this.isRuntimeActive() || !this.isInGame() || this.J == PostEffects.resourceGeneration) {
             return;
         }
-        CharacterBody characterBody = this.t();
-        if (characterBody == null) {
-            return;
-        }
-        if (!characterBody.loaded(this.R())) {
-            characterBody.load(this.R(), (Double)this.Y.getValue());
+        CillopsCharacter character = CillopsCharacter.named(this.g.getValue());
+        CharacterBody characterBody = character == null ? this.t() : null;
+        if (character != null) {
+            if (!this.cillopsBody.ready(character)) this.cillopsBody.load(character);
+        } else {
+            if (characterBody == null) return;
+            if (!characterBody.loaded(this.R())) characterBody.load(this.R(), (Double)this.Y.getValue());
         }
         if (!this.replacesBody() || !this.isInGame()) {
             return;
@@ -165,7 +174,14 @@ extends Module {
         if (this.l == null) {
             return;
         }
-        long l = characterBody.pose(this.R(), clientPlayerEntity, this.l, f, vec3d, ((Double)this.Y.getValue()).floatValue());
+        long l;
+        if (character != null) {
+            long start = System.nanoTime();
+            this.cillopsBody.pose(clientPlayerEntity, this.l, f, vec3d, this.Y.getValue().floatValue());
+            l = System.nanoTime() - start;
+        } else {
+            l = characterBody.pose(this.R(), clientPlayerEntity, this.l, f, vec3d, this.Y.getValue().floatValue());
+        }
         if (((Boolean)this.G.getValue()).booleanValue()) {
             this.O += l;
         }
@@ -176,13 +192,13 @@ extends Module {
         if (!this.w || !this.replacesBody() || this.P != PlayerModel.mc.player || this.R != PlayerModel.mc.world) {
             return;
         }
-        CharacterBody characterBody = this.t();
-        if (characterBody == null) {
-            return;
-        }
+        CillopsCharacter character = CillopsCharacter.named(this.g.getValue());
+        CharacterBody characterBody = character == null ? this.t() : null;
+        if (character == null && characterBody == null) return;
         long l = System.nanoTime();
         try {
-            characterBody.render(matrixStack, renderBatch, this.R());
+            if (character != null) this.cillopsBody.render(matrixStack, renderBatch);
+            else characterBody.render(matrixStack, renderBatch, this.R());
         }
         catch (RuntimeException runtimeException) {
             BlacklistLog.error("PlayerModel", "Submission failed; restoring native body", runtimeException);
@@ -204,10 +220,10 @@ extends Module {
         if (!this.isModelState(entityRenderState) || !this.w) {
             return false;
         }
+        CillopsCharacter character = CillopsCharacter.named(this.g.getValue());
+        if (character != null) return this.cillopsBody.attach(arm, matrixStack, this.l.baseScale);
         CharacterBody characterBody = this.t();
-        if (characterBody == null) {
-            return false;
-        }
+        if (characterBody == null) return false;
         characterBody.attach(this.R(), this.l, arm, matrixStack);
         return true;
     }

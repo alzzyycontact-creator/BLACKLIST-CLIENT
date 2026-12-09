@@ -15,6 +15,14 @@ public final class WorldSmoke {
     private static long started;
     private static int travelTicks;
     private static int botSmokeIndex;
+    private static final String[] CHARACTER_SMOKE = {"Batman", "SpongeBob", "Charizard", "Dancing Banana"};
+    private static int characterSmokeIndex;
+    private static boolean characterDrawn;
+    public static void characterRendered(String name) {
+        if (Boolean.getBoolean("blacklist.smoke.world") && stage == 60
+                && name.equals(CHARACTER_SMOKE[characterSmokeIndex])) characterDrawn = true;
+    }
+
     private static com.blacklist.module.modules.bot.NobleBotModule[] botSmokeModules;
     private static boolean fogComposed;
     private static boolean containerBrandRendered;
@@ -384,10 +392,34 @@ public final class WorldSmoke {
                 BlacklistLog.info("Smoke", "Bot idle lifecycle passed: {}", bot.getName());
                 travelTicks = 0;
                 if (++botSmokeIndex == botSmokeModules.length) {
+                    stage = 60;
+                    characterSmokeIndex = 0;
+                    client.options.setPerspective(net.minecraft.client.option.Perspective.THIRD_PERSON_FRONT);
+                }
+            }
+        } else if (stage == 60) {
+            var character = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.PlayerModel.class);
+            var setting = (com.blacklist.module.setting.ModeSetting) character.getSettings().stream()
+                    .filter(s -> s.getName().equals("Character")).findFirst().orElseThrow();
+            String label = CHARACTER_SMOKE[characterSmokeIndex];
+            if (travelTicks == 0) {
+                characterDrawn = false;
+                setting.setValue(label);
+                if (!character.isEnabled()) character.setEnabled(true);
+            }
+            ++travelTicks;
+            if (travelTicks == 8 && characterDrawn && characterSmokeIndex == 0) screenshotPending = "world-character-batman.png";
+            if (travelTicks == 8 && characterDrawn && characterSmokeIndex == 1) screenshotPending = "world-character-spongebob.png";
+            if (travelTicks >= 12 && characterDrawn) {
+                BlacklistLog.info("Smoke", "Character model rendered: {}", label);
+                travelTicks = 0;
+                if (++characterSmokeIndex == CHARACTER_SMOKE.length) {
+                    character.setEnabled(false);
+                    client.options.setPerspective(net.minecraft.client.option.Perspective.FIRST_PERSON);
                     stage = 99;
                     client.scheduleStop();
                 }
-            }
+            } else if (travelTicks > 100) throw new IllegalStateException("Character model did not render: " + label);
         }
     }
 }

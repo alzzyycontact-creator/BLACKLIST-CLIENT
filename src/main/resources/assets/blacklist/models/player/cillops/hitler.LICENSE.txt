@@ -1,0 +1,9 @@
+Hitler (Mixamo Rig)
+Original model author: thejakeburton (https://sketchfab.com/thejakeburton)
+Source: https://sketchfab.com/3d-models/hitler-mixamo-rig-5083ab5553744d3a89b8375b7ce995a3
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Imported from the user-supplied hitler.glb. Original geometry and skeletal
+weights retained; arms reposed, new UV layout and procedural colour materials
+added, one-key source pose omitted. Runtime animation authored for 67client.
