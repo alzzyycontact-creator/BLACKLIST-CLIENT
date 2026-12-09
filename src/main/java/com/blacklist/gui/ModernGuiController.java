@@ -1204,10 +1204,6 @@ final class ModernGuiController {
                         int ht = Math.max(ry, listTop);
                         int hb = Math.min(ry + 21, listBot);
                         if (hb > ht) {
-                            if (hasSettings) {
-                                hitZones.add(new HitZone(swX - 13, ht, 12, hb - ht,
-                                        () -> toggleInlineExpand(mod), () -> toggleInlineExpand(mod)));
-                            }
                             hitZones.add(new HitZone(x + 4, ht, w - 8, hb - ht, () -> {
                                 mod.toggle();
                                 GuiSounds.play(mod.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
@@ -1216,6 +1212,12 @@ final class ModernGuiController {
                                     toggleInlineExpand(mod);
                                 }
                             }));
+                            // Hit zones are dispatched back-to-front. Register the small
+                            // expand control last so the row doesn't intercept its clicks.
+                            if (hasSettings) {
+                                hitZones.add(new HitZone(swX - 13, ht, 12, hb - ht,
+                                        () -> toggleInlineExpand(mod), () -> toggleInlineExpand(mod)));
+                            }
                         }
                     }
                 }
