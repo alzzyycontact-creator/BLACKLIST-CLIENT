@@ -101,6 +101,11 @@ public final class SwordPvPBot extends NobleBotModule {
         status(bridge.status());
     }
 
+    /** Current target, exposed for diagnostics and the isolated-world smoke test. */
+    public boolean targets(net.minecraft.entity.player.PlayerEntity player) {
+        return player != null && bridge != null && bridge.target() == player;
+    }
+
     @Override
     protected void frame() {
         if (bridge != null) bridge.frame();

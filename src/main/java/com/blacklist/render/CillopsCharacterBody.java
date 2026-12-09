@@ -32,6 +32,7 @@ public final class CillopsCharacterBody {
     private CillopsMesh mesh;
     private int generation = -1;
     private Matrix4f[] joints;
+    private CillopsRig.Role[] roles;
     private float[] posed, triangles;
     private int[] colors;
     private final Matrix4f transform = new Matrix4f();
@@ -54,7 +55,11 @@ public final class CillopsCharacterBody {
             RenderLayer layer = layer(model);
             ShaderManager.check(layer.getRenderPipeline());
             joints = new Matrix4f[mesh.bones.length];
-            for (int i = 0; i < joints.length; i++) joints[i] = new Matrix4f();
+            roles = new CillopsRig.Role[joints.length];
+            for (int i = 0; i < joints.length; i++) {
+                joints[i] = new Matrix4f();
+                roles[i] = CillopsRig.role(mesh.bones[i].name());
+            }
             posed = new float[mesh.positions.length];
             triangles = new float[mesh.indices.length * 5];
             colors = new int[mesh.indices.length];
@@ -100,10 +105,7 @@ public final class CillopsCharacterBody {
         joints[0].identity();
         for (int i = 1; i < mesh.bones.length; i++) {
             CillopsMesh.Bone bone = mesh.bones[i];
-            float angle = angle(bone.name(), walk, state.relativeHeadYaw, state.pitch);
-            joints[i].set(joints[bone.parent()]);
-            if (angle != 0) joints[i].translate(bone.x(), bone.y(), bone.z()).rotateX(angle)
-                    .translate(-bone.x(), -bone.y(), -bone.z());
+            CillopsRig.apply(joints[i], joints[bone.parent()], bone, roles[i], walk, state.relativeHeadYaw, state.pitch);
         }
         for (int i = 0; i < mesh.weights.length; i++) {
             float x = mesh.positions[i * 3], y = mesh.positions[i * 3 + 1], z = mesh.positions[i * 3 + 2];
@@ -124,23 +126,6 @@ public final class CillopsCharacterBody {
             triangles[p] = posed[vertex * 3]; triangles[p + 1] = posed[vertex * 3 + 1]; triangles[p + 2] = posed[vertex * 3 + 2];
             triangles[p + 3] = mesh.uv[vertex * 2]; triangles[p + 4] = mesh.uv[vertex * 2 + 1];
         }
-    }
-
-    private static float angle(String rawName, float walk, float headYaw, float pitch) {
-        String name = rawName.toLowerCase(Locale.ROOT);
-        boolean left = name.contains("left") || name.endsWith("l") || name.contains("_l_") || name.endsWith(".l") || name.endsWith("_l");
-        boolean right = name.contains("right") || name.endsWith("r") || name.contains("_r_") || name.endsWith(".r") || name.endsWith("_r");
-        if (name.equals("head") || name.startsWith("bip_head_") || name.startsWith("head_"))
-            return Math.clamp((float)Math.toRadians(pitch) * 0.4f, -0.4f, 0.4f);
-        boolean arm = (name.startsWith("arm") || name.contains("upperarm") || name.startsWith("leftarm") || name.startsWith("rightarm"))
-                && !name.contains("fore") && !name.contains("lower") && !name.contains("twist") && !name.contains("end");
-        boolean leg = (name.startsWith("thigh") || name.startsWith("leftupleg") || name.startsWith("rightupleg") || name.startsWith("bip_hip_"))
-                && !name.contains("twist") && !name.contains("helper") && !name.contains("end");
-        if (arm && left) return walk * 0.6f;
-        if (arm && right) return -walk * 0.6f;
-        if (leg && left) return -walk * 0.8f;
-        if (leg && right) return walk * 0.8f;
-        return 0;
     }
 
     public void render(MatrixStack matrices, RenderBatch batch) {

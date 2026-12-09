@@ -417,10 +417,32 @@ public final class WorldSmoke {
                 if (++characterSmokeIndex == CHARACTER_SMOKE.length) {
                     character.setEnabled(false);
                     client.options.setPerspective(net.minecraft.client.option.Perspective.FIRST_PERSON);
-                    stage = 99;
-                    client.scheduleStop();
+                    stage = 61;
+                    travelTicks = 0;
                 }
             } else if (travelTicks > 100) throw new IllegalStateException("Character model did not render: " + label);
+        } else if (stage == 61) {
+            var fake = LoaderWorkspace.get().getModule(com.blacklist.module.modules.player.FakePlayer.class);
+            var bot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class);
+            if (travelTicks == 0) fake.setEnabled(true);
+            var entity = client.world.getEntityById(-2000000000);
+            if (travelTicks == 1 && entity instanceof net.minecraft.entity.player.PlayerEntity target) {
+                target.setPosition(client.player.getX() + 3.0, client.player.getY(), client.player.getZ());
+                bot.setEnabled(true);
+            }
+            ++travelTicks;
+            if (travelTicks >= 10 && entity instanceof net.minecraft.entity.player.PlayerEntity target
+                    && bot.isRuntimeActive() && bot.targets(target)) {
+                if (!client.options.leftKey.isPressed() && !client.options.rightKey.isPressed())
+                    throw new IllegalStateException("Sword bot acquired target but did not strafe");
+                bot.setEnabled(false);
+                if (client.options.leftKey.isPressed() || client.options.rightKey.isPressed())
+                    throw new IllegalStateException("Sword bot left strafe pressed after disable");
+                fake.setEnabled(false);
+                BlacklistLog.info("Smoke", "Sword bot acquired training dummy, strafed and released inputs");
+                stage = 99;
+                client.scheduleStop();
+            } else if (travelTicks > 100) throw new IllegalStateException("Sword bot did not acquire training dummy");
         }
     }
 }
