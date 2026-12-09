@@ -139,12 +139,12 @@ jobs:
             echo "Native menu button input smoke check failed"
             exit 1
           fi
-          if ! grep -q '\[Blacklist/Menu\] Smoke: world emotes excluded from menu' client-smoke.log; then
-            echo "Menu and world emote separation smoke check failed"
+          if ! grep -q '\[Blacklist/Menu\] Smoke: menu emotes are converted Cillops clips only' client-smoke.log; then
+            echo "Menu emote catalog smoke check failed"
             exit 1
           fi
-          for scene in bl_throne cloud_sleep hover chill_bench bl_wings moon_seat desk_vibe portal_lean floating_crown campfire_rest; do
-            test -f "run/screenshots/menu-scene-$scene.png" || { echo "Missing scene screenshot: $scene"; exit 1; }
+          for clip in cillops_charizard_flying cillops_dancing_banana_acrobatic_superhero cillops_dancing_banana_afrohouse cillops_dancing_banana_boogie_down cillops_bonnie_idle; do
+            test -f "run/screenshots/menu-emote-$clip.png" || { echo "Missing emote screenshot: $clip"; exit 1; }
           done
           if grep -qE 'Emote prop preview failed|Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Couldn.t compile pipeline minecraft:pipeline/gui_text|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
             echo "Client reported a startup crash"

@@ -184,9 +184,13 @@ public final class WorldSmoke {
             // the prop renderer, so they finish as soon as the emote has started.
             boolean clipEmote = SMOKE_PROPS[emoteIndex].startsWith("cillops_");
             if (clipEmote && travelTicks == 20) screenshotPending = "world-clip-" + SMOKE_PROPS[emoteIndex] + ".png";
-            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= (smokeProp ? 45 : 10)
-                    && (!smokeProp || smokeEmitted.contains(SMOKE_PROPS[emoteIndex]))) {
-                BlacklistLog.info("Smoke", "Rendered emote prop {}", SMOKE_PROPS[emoteIndex]);
+            // Clip emotes only animate bones, so there is no prop submission to wait for.
+            boolean frameReady = clipEmote || (renderedProps.contains(SMOKE_PROPS[emoteIndex])
+                    && travelTicks >= (smokeProp ? 45 : 10)
+                    && (!smokeProp || smokeEmitted.contains(SMOKE_PROPS[emoteIndex])));
+            if (clipEmote ? travelTicks >= 24 : frameReady) {
+                BlacklistLog.info("Smoke", clipEmote ? "Rendered emote clip {}" : "Rendered emote prop {}",
+                        SMOKE_PROPS[emoteIndex]);
                 emotes.stop("smoke");
                 travelTicks = 0;
                 if (++emoteIndex == SMOKE_EMOTES.length) {
