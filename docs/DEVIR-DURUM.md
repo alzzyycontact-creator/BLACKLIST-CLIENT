@@ -91,9 +91,33 @@ kanıtlanmadan sürüm notuna "tamamlandı" yazılmamalıdır.
 - `mod_version` bu turda değiştirilmedi; yalnızca doğrulanmış bir JAR sürümünde artırılmalı.
 - Eski JAR/dosyalar Drive'dan silinmedi (DEVIR dokümanın kuralı: önce yeni sürüm doğrulanır).
 
+## Cillops içe aktarımı (2026-12-09, ikinci tur)
+
+Sahibi Cillops JAR'ındaki bıçak/klip varlıkları için dc (`lukepro989`)'dan **yazılı izin
+aldığını beyan etti**. JAR içindeki `assets/cillops/knives/CREDITS.md` bu iznin aksini
+söylediği için dosya değiştirilmeden `knives/CILLOPS-CREDITS.md` olarak korundu ve
+`ASSET-NOTICE.txt`'ye denetlenebilir bir not eklendi.
+
+| Ne | Önce | Sonra |
+| --- | --- | --- |
+| Emote'lar | Agent'ın uydurduğu 10 sahne pozu (BL Throne/Wings, Hover, Moon Seat…) | Silindi. Yerine JAR'daki **8 gerçek klip** (charizard Flying, dancing_banana 3 dans, bonnie idle, 2 ghost_azrael, verity) |
+| Klip boyutu | 3.7 MB JSON | **304 KB** (gzip; `EmoteCatalog` gzip sihrini algılıyor) |
+| Bıçaklar | Valve + khairul169, 6.6 MB | **Cillops Bedrock geometrisi** (bayonet, M9, stiletto, butterfly, karambit), 1.9 MB |
+| Texture'lar | 15.6 MB karakter + 5.7 MB menü/sky | 4.2 MB + 2.9 MB (UV'ler normalize olduğu için kayıpsız) |
+| `src/main/resources` | 47 MB | **28 MB** |
+| JAR | 47.3 MB | **28.4 MB** |
+
+Bıçaklar mevcut `equip/inspect/attack` rig'ini yeniden kullanıyor (Cillops'un kendi
+`.animation.json` dosyaları henüz taşınmadı). M9'un yarı-yarı 1024×512 atlası ve
+`blade`/`body` parça ayrımı loader testlerinin istediği gibi korundu.
+
 ## Doğrulanmış sürüm (2026-12-09)
 
-- GitHub Actions **48389424523** (`610fd30`): tüm adımlar yeşil — Gradle build, 78 JUnit testi,
+- GitHub Actions **48400510597** (`ef4c1a9`): tüm adımlar yeşil — 28.4 MB JAR,
+  SHA256 `d4d3adce39ad9dd94cd5ab8a83ab1d49f7e02d5f4e2b280620bfdf676b3d32f4`.
+  Drive dosya kimliği `1LT45lHPCoutQke4gJbKk0zd0H2k8rraM` (Drive'ın kendi SHA256'sı aynı).
+  Eski 47 MB JAR çöpe taşındı.
+- Önceki koşu **48389424523** (`610fd30`): tüm adımlar yeşil — Gradle build, 78 JUnit testi,
   sanal ekran client smoke, düz dünyada FOV/kamera smoke (16 karakter modeli + Panel Menu
   kolon kalıcılığı), kanıt blob'ları ve artefakt yüklemesi.
 - JAR: `BlackList-0.2.7-preview.2.jar`, **47.338.056 bayt**,
