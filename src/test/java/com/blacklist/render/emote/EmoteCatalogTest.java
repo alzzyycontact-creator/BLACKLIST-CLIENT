@@ -13,8 +13,11 @@ class EmoteCatalogTest {
         for (String name : new String[]{"Vape Hit", "Yart Hit"}) {
             EmoteCatalog.Entry entry = EmoteCatalog.find(name);
             assertNotNull(entry, name);
-            try (InputStream animation = getClass().getResourceAsStream("/assets/blacklist-client/emotes/" + entry.file());
-                 InputStream icon = getClass().getResourceAsStream("/assets/blacklist-client/textures/gui/emotes/" + entry.file().replace(".json", ".png"))) {
+            // Resolve the icon through the catalogue itself so the .json.gz naming rule
+            // lives in exactly one place; the raw replace() was the magenta-square bug.
+            String iconPath = "/assets/" + entry.icon().getNamespace() + "/" + entry.icon().getPath();
+            try (InputStream animation = getClass().getResourceAsStream("/assets/blacklist/emotes/" + entry.file());
+                 InputStream icon = getClass().getResourceAsStream(iconPath)) {
                 assertNotNull(animation, name);
                 assertNotNull(icon, name);
                 EmoteAnimation parsed = EmoteAnimation.parse(new InputStreamReader(animation, StandardCharsets.UTF_8), entry.loop());

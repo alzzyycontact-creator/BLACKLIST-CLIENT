@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CillopsMeshTest {
     @Test void allBundledCharactersHaveValidMeshesAndTextures() throws Exception {
         for (CillopsCharacter model : CillopsCharacter.values()) {
-            String path = "/assets/blacklist-client/models/player/cillops/" + model.id;
+            String path = "/assets/blacklist/models/player/cillops/" + model.id;
             try (var input = getClass().getResourceAsStream(path + ".b3d.gz")) {
                 assertNotNull(input, model.label);
                 CillopsMesh mesh = CillopsMesh.read(input);

@@ -9,10 +9,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class M9KnifeTest {
     @Test void assetHasDistinctTexturedBladeAndHandleAndAnimation() throws Exception {
-        var image = ImageIO.read(getClass().getResourceAsStream("/assets/blacklist-client/knives/m9.png"));
+        var image = ImageIO.read(getClass().getResourceAsStream("/assets/blacklist/knives/m9.png"));
         assertEquals(1024, image.getWidth());
         assertEquals(512, image.getHeight());
-        var mesh = i.G(getClass().getResourceAsStream("/assets/blacklist-client/knives/m9.bin"));
+        var mesh = i.G(getClass().getResourceAsStream("/assets/blacklist/knives/m9.bin"));
         assertEquals(Set.of("blade", "body"), mesh.Z().stream().map(i.l::k).collect(Collectors.toSet()));
         assertEquals(KnifeKind.M9, KnifeKind.named("M9 Bayonet"));
         for (var part : mesh.Z()) {

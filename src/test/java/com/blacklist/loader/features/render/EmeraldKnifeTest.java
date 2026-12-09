@@ -6,11 +6,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class EmeraldKnifeTest {
     @Test void gemstoneImageAndProjectedBladeUvsAreUsableForEveryKnife() throws Exception {
-        var image = ImageIO.read(getClass().getResourceAsStream("/assets/blacklist-client/knives/emerald.png"));
+        var image = ImageIO.read(getClass().getResourceAsStream("/assets/blacklist/knives/emerald.png"));
         assertEquals(256, image.getWidth());
         assertEquals(256, image.getHeight());
         for (String name : new String[] {"butterfly", "karambit", "bayonet", "stiletto", "m9"}) {
-            var mesh = i.G(getClass().getResourceAsStream("/assets/blacklist-client/knives/" + name + ".bin"));
+            var mesh = i.G(getClass().getResourceAsStream("/assets/blacklist/knives/" + name + ".bin"));
             var blade = mesh.Z().stream().filter(i.l::r).findFirst().orElseThrow();
             float[] uv = rc.emeraldUv(blade);
             assertEquals(blade.T().length / 4, uv.length, name);

@@ -12,7 +12,7 @@ class BlacklistCapeTest {
         assertNotNull(cape);
         assertTrue(cape.bundled());
         assertNotNull(CapeTextures.ready(cape));
-        try (var input = getClass().getResourceAsStream("/assets/blacklist-client/textures/capes/blacklist.png")) {
+        try (var input = getClass().getResourceAsStream("/assets/blacklist/textures/capes/blacklist.png")) {
             assertNotNull(input);
             var image = ImageIO.read(input);
             assertEquals(256, image.getWidth());
