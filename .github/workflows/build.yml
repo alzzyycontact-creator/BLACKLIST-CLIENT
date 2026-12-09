@@ -334,8 +334,11 @@ jobs:
         if: always() && steps.mapping_diagnostics.outcome == 'success'
         run: echo 'Mapping diagnostics stored as Git blobs.'
 
+      # The Actions artifact quota is currently full; evidence is stored as Git
+      # blobs above, so a quota rejection here must not fail the whole build.
       - name: Upload build and smoke artifacts
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: blacklist-build-and-smoke
