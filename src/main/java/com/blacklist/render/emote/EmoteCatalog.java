@@ -89,11 +89,16 @@ public final class EmoteCatalog {
         }
 
         public Identifier icon() {
-            return Identifier.of((String)"blacklist-client", (String)("textures/gui/emotes/" + this.file.replace(".json", ".png")));
+            // Converted clips ship as "<name>.json.gz". Strip the compressed suffix
+            // first, otherwise the path becomes "<name>.json.png" and the wheel draws
+            // the missing-texture square.
+            String base = this.file.replace(".json.gz", "").replace(".json", "");
+            return Identifier.of("blacklist-client", "textures/gui/emotes/" + base + ".png");
         }
 
         public Identifier music() {
-            return Identifier.of((String)"blacklist-client", (String)("emote." + this.file.replace(".json", "")));
+            String base = this.file.replace(".json.gz", "").replace(".json", "");
+            return Identifier.of("blacklist-client", "emote." + base);
         }
     }
 }
