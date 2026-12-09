@@ -90,3 +90,18 @@ kanıtlanmadan sürüm notuna "tamamlandı" yazılmamalıdır.
 ### Sürüm
 - `mod_version` bu turda değiştirilmedi; yalnızca doğrulanmış bir JAR sürümünde artırılmalı.
 - Eski JAR/dosyalar Drive'dan silinmedi (DEVIR dokümanın kuralı: önce yeni sürüm doğrulanır).
+
+## Doğrulanmış sürüm (2026-12-09)
+
+- GitHub Actions **48389424523** (`610fd30`): tüm adımlar yeşil — Gradle build, 78 JUnit testi,
+  sanal ekran client smoke, düz dünyada FOV/kamera smoke (16 karakter modeli + Panel Menu
+  kolon kalıcılığı), kanıt blob'ları ve artefakt yüklemesi.
+- JAR: `BlackList-0.2.7-preview.2.jar`, **47.338.056 bayt**,
+  SHA256 `3d3262ab7c4378aef309142f9796fd9916184610cd8c6646d5df99f6ec3cacf8`.
+  Blob'lardan yeniden birleştirilip zip bütünlüğü (3203 girdi) doğrulandı.
+- Google Drive'a yüklendi: dosya kimliği `13m2e_74XCgad12d_Jpe2MAI7BoGEOaPV`; Drive'ın
+  bildirdiği SHA256 yukarıdakiyle birebir aynı. Klasörde bu sürümden önce bir BlackList JAR'ı
+  bulunmadığı için "eski JAR'ı sil" adımı uygulanacak bir dosya bulamadı (silinen bir şey yok).
+- CI'da yakalanıp düzeltilen gerçek hatalar: (1) Panel Menu smoke'u `Map.equals` ile `int[]`
+  değerlerini kimlikle karşılaştırıyordu → içerik karşılaştırması; (2) SpongeBob modeli geç
+  yüklendiğinde sabit tick'te ekran görüntüsü atlanıyordu → model çizilir çizilmez yakalanıyor.
