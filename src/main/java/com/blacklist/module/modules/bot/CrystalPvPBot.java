@@ -47,6 +47,7 @@ public final class CrystalPvPBot extends NobleBotModule {
     private String selection = "";
     private int cooldown;
     private int pearlCooldown;
+    private int anchorCooldown;
     private String action = "Ready";
 
     public CrystalPvPBot() {
@@ -75,6 +76,7 @@ public final class CrystalPvPBot extends NobleBotModule {
         selection = "";
         cooldown = 0;
         pearlCooldown = 0;
+        anchorCooldown = 0;
         movement.clear();
         BlacklistLog.info("NobleBots", "Crystal PvP Bot enabled");
     }
@@ -91,6 +93,7 @@ public final class CrystalPvPBot extends NobleBotModule {
         NobleBotSupport.releaseInputs(MinecraftClient.getInstance());
         cooldown = 0;
         pearlCooldown = 0;
+        anchorCooldown = 0;
         action = "Off";
         status("Off");
     }
@@ -138,6 +141,7 @@ public final class CrystalPvPBot extends NobleBotModule {
         bridge.tick();
         if (cooldown > 0) cooldown--;
         if (pearlCooldown > 0) pearlCooldown--;
+        if (anchorCooldown > 0) anchorCooldown--;
         crystalTick();
         status(bridge.status() + " · " + action);
     }
@@ -210,9 +214,14 @@ public final class CrystalPvPBot extends NobleBotModule {
             }
             return;
         }
-        if (anchors.getValue() && overworld()) {
+        if (anchors.getValue() && overworld() && anchorCooldown == 0) {
             BlockPos anchor = anchorBase(targetPos);
-            if (anchor != null && anchorTick(player, target, anchor)) return;
+            if (anchor != null && anchorTick(player, target, anchor)) {
+                // Do not re-request charging/detonation every tick; the shared
+                // placement controller needs a few ticks to confirm each use.
+                anchorCooldown = 6;
+                return;
+            }
         }
         if (buildObsidian.getValue()) {
             BlockPos build = obsidianBase(targetPos);
@@ -319,6 +328,7 @@ public final class CrystalPvPBot extends NobleBotModule {
                     if (accepted) {
                         action = "Totem anchor detonation";
                         cooldown = 4;
+                        anchorCooldown = 8;
                     } else {
                         action = "Anchor detonation blocked";
                     }

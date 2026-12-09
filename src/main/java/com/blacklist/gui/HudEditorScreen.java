@@ -249,6 +249,10 @@ extends ComponentScreen {
                         this.J.settingsChanged();
                     }), false, false);
                     this.R("Load layout scene " + slot, () -> this.J.edit(() -> {
+                        if (!com.blacklist.config.HudScenes.exists(slot)) {
+                            com.blacklist.render.BlacklistLog.info("HUD editor", "Layout scene {} is empty; save it first", slot);
+                            return;
+                        }
                         com.blacklist.config.HudScenes.apply(slot);
                     }), false, false);
                 }

@@ -177,6 +177,8 @@ extends Module {
         long l;
         if (character != null) {
             long start = System.nanoTime();
+            // Lean the body briefly while the player's hurt timer is running.
+            this.cillopsBody.hurt(clientPlayerEntity.hurtTime > 0 ? 0.16f : 0.0f);
             this.cillopsBody.pose(clientPlayerEntity, this.l, f, vec3d, this.Y.getValue().floatValue());
             l = System.nanoTime() - start;
         } else {

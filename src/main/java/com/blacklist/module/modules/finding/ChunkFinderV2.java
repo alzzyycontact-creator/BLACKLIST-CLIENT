@@ -2,6 +2,7 @@ package com.blacklist.module.modules.finding;
 
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
+import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.EspStyle;
 import com.blacklist.render.RenderServices;
@@ -24,6 +25,7 @@ import net.minecraft.world.chunk.WorldChunk;
 /** 67-style full-honey signal; this is independent of the existing scanners. */
 public final class ChunkFinderV2 extends Module {
     private final NumberSetting mergeRadius = addSetting(new NumberSetting("Merge Radius", "Merge nearby matching chunks", 4, 1, 8, 1));
+    private final BooleanSetting fullOnly = addSetting(new BooleanSetting("Level 5 Only", "Require a completely full honey level; off also marks nests with honey 3-5", true));
     private final NumberSetting markerY = addSetting(new NumberSetting("Marker Y", "Height of chunk highlights", 55, -64, 320, 1));
     private final EspStyle style = new EspStyle(this::addSetting);
     private final Map<Long, Integer> firstSeen = new HashMap<>();
@@ -75,7 +77,7 @@ public final class ChunkFinderV2 extends Module {
             if (chunk == null || chunk.isEmpty()) continue;
             long key = ChunkPos.toLong(x, z);
             int first = firstSeen.computeIfAbsent(key, unused -> tick);
-            boolean hit = tick - first >= 200 && hasFullHive(chunk);
+            boolean hit = tick - first >= 200 && hasHive(chunk, fullOnly.getValue());
             if (hit && matching.add(key)) dirty = true;
             if (!hit && matching.remove(key)) dirty = true;
             if (hit && notified.add(key)) RenderServices.findingNotify(getName(), "Full hive at X " + (x * 16 + 8) + " Z " + (z * 16 + 8));
@@ -93,16 +95,20 @@ public final class ChunkFinderV2 extends Module {
         return Math.abs(ChunkPos.getPackedX(key) - center.x) > range || Math.abs(ChunkPos.getPackedZ(key) - center.z) > range;
     }
 
-    private static boolean fullHive(BlockState state) {
-        return (state.isOf(Blocks.BEEHIVE) || state.isOf(Blocks.BEE_NEST))
-                && state.contains(Properties.HONEY_LEVEL) && state.get(Properties.HONEY_LEVEL) == 5;
+    private static boolean hive(BlockState state, boolean fullOnly) {
+        if (!(state.isOf(Blocks.BEEHIVE) || state.isOf(Blocks.BEE_NEST)) || !state.contains(Properties.HONEY_LEVEL)) {
+            return false;
+        }
+        int honey = state.get(Properties.HONEY_LEVEL);
+        return fullOnly ? honey == 5 : honey >= 3;
     }
 
-    private static boolean hasFullHive(WorldChunk chunk) {
+    private static boolean hasHive(WorldChunk chunk, boolean fullOnly) {
         for (ChunkSection section : chunk.getSectionArray()) {
-            if (section == null || section.isEmpty() || !section.getBlockStateContainer().hasAny(ChunkFinderV2::fullHive)) continue;
+            if (section == null || section.isEmpty()
+                    || !section.getBlockStateContainer().hasAny(state -> hive(state, fullOnly))) continue;
             for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) {
-                if (fullHive(section.getBlockState(x, y, z))) return true;
+                if (hive(section.getBlockState(x, y, z), fullOnly)) return true;
             }
         }
         return false;

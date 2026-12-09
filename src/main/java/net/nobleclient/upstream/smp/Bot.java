@@ -1214,9 +1214,9 @@ public final class Bot {
     private float jumpResetChance() {
         return switch (this.cfg.speed()) {
             default -> throw new MatchException(null, null);
-            case Config.Reaction.INSTANT -> 0.95f;
-            case Config.Reaction.PRO -> 0.8f;
-            case Config.Reaction.AVERAGE -> 0.45f;
+            case INSTANT -> 0.95f;
+            case PRO -> 0.8f;
+            case AVERAGE -> 0.45f;
         };
     }
 

@@ -336,9 +336,9 @@ implements PlacementPreview.Source {
                 double d2 = dArray[1];
                 arrayList.add(switch (direction.getAxis()) {
                     default -> throw new MatchException(null, null);
-                    case Direction.Axis.Y -> new Vec3d((double)blockPos.getX() + d, (double)(blockPos.getY() + (n2 > 0 ? 1 : 0)), (double)blockPos.getZ() + d2);
-                    case Direction.Axis.X -> new Vec3d((double)(blockPos.getX() + (n3 > 0 ? 1 : 0)), (double)blockPos.getY() + d, (double)blockPos.getZ() + d2);
-                    case Direction.Axis.Z -> new Vec3d((double)blockPos.getX() + d, (double)blockPos.getY() + d2, (double)(blockPos.getZ() + (n > 0 ? 1 : 0)));
+                    case Y -> new Vec3d((double)blockPos.getX() + d, (double)(blockPos.getY() + (n2 > 0 ? 1 : 0)), (double)blockPos.getZ() + d2);
+                    case X -> new Vec3d((double)(blockPos.getX() + (n3 > 0 ? 1 : 0)), (double)blockPos.getY() + d, (double)blockPos.getZ() + d2);
+                    case Z -> new Vec3d((double)blockPos.getX() + d, (double)blockPos.getY() + d2, (double)(blockPos.getZ() + (n > 0 ? 1 : 0)));
                 });
             }
         }

@@ -288,6 +288,22 @@ implements WorkspaceHost {
         this.modern.smokeOpenMaceBotSettings();
     }
 
+    /** Verify that Panel Menu columns dragged in the UI survive a profile save/load. */
+    public void smokePanelColumnsPersist() {
+        if (!Boolean.getBoolean("blacklist.smoke.world") || this.modern == null) throw new IllegalStateException("Panel columns smoke unavailable");
+        this.modern.smokeDragFirstColumn();
+        var prefs = MenuServices.preferences();
+        com.google.gson.JsonObject saved = prefs.save();
+        var loaded = com.blacklist.config.MenuPreferences.load(saved);
+        if (!prefs.panelColumns.equals(loaded.panelColumns)) {
+            throw new IllegalStateException("Panel Menu column positions did not survive save/load");
+        }
+        if (prefs.panelColumns.isEmpty()) {
+            throw new IllegalStateException("Panel Menu columns were never persisted after a drag");
+        }
+        BlacklistLog.info("Smoke", "Panel Menu column positions survived profile save/load");
+    }
+
     /** Exercise the rendered switch hit zone through the real GUI transform. */
     public void smokeModernModuleInput() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Modern input smoke unavailable");

@@ -312,8 +312,8 @@ extends ModuleRegistry {
     public static int clickUiKey() {
         InputUtil.Key key2 = KeyBindingHelper.getBoundKeyOf((KeyBinding)v);
         return switch (key2.getCategory()) {
-            case InputUtil.Type.KEYSYM -> KeyCodes.toGlfw(key2.getCode());
-            case InputUtil.Type.MOUSE -> InputBinding.mouse(KeyCodes.buttonToGlfw(key2.getCode()));
+            case KEYSYM -> KeyCodes.toGlfw(key2.getCode());
+            case MOUSE -> InputBinding.mouse(KeyCodes.buttonToGlfw(key2.getCode()));
             default -> -1;
         };
     }

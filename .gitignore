@@ -21,3 +21,7 @@ Noble-Payload.jar
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
 /*.jpg
+
+# Runtime logs and local compile evidence
+logs/
+EVIDENCE.txt

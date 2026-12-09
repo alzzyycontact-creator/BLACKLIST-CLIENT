@@ -110,3 +110,16 @@ Parse gate: 1431 files, 0 syntax errors.
 
 ### Release versioning
 Increment `mod_version` in `gradle.properties` once for each user-facing update. The Fabric manifest, in-client version properties, and CI JAR filename are generated from that one value; do not increment on individual test builds.
+
+## 2026-12-09 — devir turu: offline derleme + test kapısı kuruldu
+
+- GitHub Actions artefakt deposu kotası dolduğu için `build-artifacts` içindeki `release/cp.tgz` (109 JAR: Minecraft-mapped, Fabric API, Gson, JOML) alındı ve **Java 21 araç zinciri olmadan** çalışan bir yerel doğrulama hattı kuruldu:
+  - JDK 25 runtime: `pip download jdk4py` (runtime-only; javac yok).
+  - ECJ: `npm pack @ctxo/lang-java-analyzer@0.13.0` → `ctxo-jdt-analyzer-17.jar` (`org.eclipse.jdt.internal.compiler.batch.Main`).
+  - **Tüm `src/main/java` (1494 dosya) 0 hata ile derlendi**, 2569 class üretildi. (Bu, Minecraft 1.21.11 + Yarn build.6'ya karşı gerçek tip kontrolüdür; javac değildir ama ECJ Java 17 dil seviyesindedir ve Java 21 API'leri yerine Java 17 kütüphanesi üzerinde çalışır — yine de içerik doğrulaması için güçlü bir kapıdır.)
+- Testler: JUnit 5 repoda yok; `org.junit.jupiter.api` için minimal offline shim + reflection runner yazıldı (`Test`, `Assertions`, `@TempDir`, `@EnabledOnOs`). 78 testin tamamı derlendi; **73'ü geçti**.
+  - Kalan 5 başarısızlık ortam kaynaklı: `ProfileFileTest` (`@TempDir` alanı runner'da enjekte edilmiyor), `MapartImageDecodeTest` (LWJGL native kütüphanesi yok), `WindowsSpotifyTest` (`combase` Windows native'i Linux'ta yok).
+  - Not: `CillopsRig` içinde eklenen aşırı yükleme (`apply` ↔ `applyPosed` çakışması) bu hat sayesinde yakalandı ve düzeltildi.
+- Derleme sırasında yakalanan gerçek hatalar (hepsi düzeltildi): nitelikli `case` etiketleri (`InputUtil.Type.*`, `Direction.Axis.*`, `Config.Reaction.*`) — ECJ'de Java 17 kuralı; javac 21 bunları kabul etse de ECJ tabanlı kapı için geçerli düzeltme.
+- Test altyapısı (bu tur yeniden kullanılabilir): `pip download jdk4py` → `/tmp/jdk4py_pkg/jdk4py/java-runtime`; `npm pack @ctxo/lang-java-analyzer@0.13.0` → `package/jar/ctxo-jdt-analyzer-17.jar`; mini JUnit shim `org/junit/jupiter/api/{Test,Assertions}.java` + `runner/Runner`; sınıf yolu `build-artifacts:release/cp.tgz`. Ana derleme: `java -cp ctxo-jdt-analyzer-17.jar org.eclipse.jdt.internal.compiler.batch.Main -17 -nowarn -proc:none -d out -classpath "<cp>:src/main/resources" -sourcepath src/main/java -encoding UTF-8 @file-list`.
+- Ayrıntılı iş panosu: `docs/DEVIR-DURUM.md`.

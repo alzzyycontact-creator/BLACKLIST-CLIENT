@@ -260,9 +260,9 @@ public final class NativeMining {
                     int n2 = direction.ordinal() * 9 + n++;
                     Vec3d vec3d5 = switch (direction.getAxis()) {
                         default -> throw new MatchException(null, null);
-                        case Direction.Axis.X -> vec3d4.add(0.0, d2, d3);
-                        case Direction.Axis.Y -> vec3d4.add(d2, 0.0, d3);
-                        case Direction.Axis.Z -> vec3d4.add(d2, d3, 0.0);
+                        case X -> vec3d4.add(0.0, d2, d3);
+                        case Y -> vec3d4.add(d2, 0.0, d3);
+                        case Z -> vec3d4.add(d2, d3, 0.0);
                     };
                     Vec3d vec3d6 = vec3d5.subtract(vec3d);
                     if (vec3d6.lengthSquared() > d * d || vec3d6.lengthSquared() < 1.0E-8 || (blockHitResult = minecraftClient.world.raycast(new RaycastContext(vec3d, vec3d.add(vec3d6.normalize().multiply(d)), RaycastContext.ShapeType.OUTLINE, RaycastContext.FluidHandling.NONE, (Entity)minecraftClient.player))).getType() != HitResult.Type.BLOCK || !blockHitResult.getBlockPos().equals((Object)blockPos) || blockHitResult.getSide() != direction) continue;

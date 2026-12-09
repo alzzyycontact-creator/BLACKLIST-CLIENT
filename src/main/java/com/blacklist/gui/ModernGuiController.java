@@ -157,6 +157,10 @@ final class ModernGuiController {
     // Cillops-style columns have independent positions and folding state.
     private final Map<ModuleCategory, int[]> cillopsPositions = new HashMap<>();
     private final Set<ModuleCategory> cillopsFolded = new HashSet<>();
+    /** Set once the persisted panel positions have been applied to this controller. */
+    private boolean cillopsPositionsLoaded;
+    /** Set while layout code clamps a column so a drag only saves real moves. */
+    private boolean cillopsPositionsDirty;
     private ModuleCategory draggingColumn;
     private double columnGrabX, columnGrabY;
     private int cillopsPageOffset;
@@ -196,6 +200,91 @@ final class ModernGuiController {
 
     static boolean isCillopsLayout(MenuPreferences prefs) {
         return prefs != null && ("Panel Menu".equals(prefs.clickGuiLayout) || "Cillops Panels".equals(prefs.clickGuiLayout));
+    }
+
+    /** Applies the profile's saved Panel Menu column positions on first use. */
+    private int[] columnPosition(ModuleCategory category, int defaultX, int defaultY) {
+        MenuPreferences prefs = MenuServices.preferences();
+        if (!cillopsPositionsLoaded) {
+            cillopsPositionsLoaded = true;
+            if (prefs != null && prefs.panelColumns != null && !prefs.panelColumns.isEmpty()) {
+                prefs.panelColumns.forEach((name, value) -> {
+                    if (value == null || value.length != 2) return;
+                    for (ModuleCategory candidate : ModuleCategory.values()) {
+                        if (candidate.name().equals(name)) {
+                            cillopsPositions.putIfAbsent(candidate, new int[]{value[0], value[1]});
+                        }
+                    }
+                });
+            }
+        }
+        int[] saved = prefs == null ? null : prefs.panelColumns.get(category.name());
+        return saved != null && saved.length == 2 ? new int[]{saved[0], saved[1]} : new int[]{defaultX, defaultY};
+    }
+
+    /** Copies the live column positions back into the profile object (no disk write). */
+    private void syncPanelColumns() {
+        MenuPreferences prefs = MenuServices.preferences();
+        if (prefs == null) return;
+        Map<String, int[]> snapshot = new HashMap<>();
+        cillopsPositions.forEach((category, position) -> {
+            if (category != null && position != null && position.length == 2) {
+                snapshot.put(category.name(), new int[]{position[0], position[1]});
+            }
+        });
+        prefs.panelColumns.clear();
+        prefs.panelColumns.putAll(snapshot);
+    }
+
+    /** Persists the Panel Menu column layout to the active profile. */
+    void savePanelColumns() {
+        syncPanelColumns();
+        try {
+            MenuServices.savePreferences();
+        } catch (RuntimeException error) {
+            com.blacklist.render.BlacklistLog.warn("Panel Menu", "Column positions could not be saved: {}",
+                    error.toString());
+        }
+    }
+
+    /** Drags the first visible Panel Menu column through the real input path. */
+    void smokeDragFirstColumn() {
+        if (!isCillopsLayout(MenuServices.preferences())) {
+            throw new IllegalStateException("Panel column smoke unavailable");
+        }
+        ModuleCategory category = null;
+        int[] pos = null;
+        for (var entry : cillopsPositions.entrySet()) {
+            category = entry.getKey();
+            pos = entry.getValue();
+            break;
+        }
+        if (category == null || pos == null || pos.length != 2) {
+            throw new IllegalStateException("No Panel Menu column was rendered");
+        }
+        int targetX = pos[0] - 12 >= winX ? pos[0] - 12 : pos[0] + 12;
+        int startX = pos[0];
+        draggingColumn = category;
+        columnGrabX = 0;
+        columnGrabY = 0;
+        // mouseDragged is clamped to the window, so aim slightly inside it.
+        for (int attempt = 0; attempt < 2 && pos[0] == startX; attempt++) {
+            targetX = attempt == 0 ? targetX : (startX + 12 <= winX + winW - 118 ? startX + 12 : startX - 12);
+            mouseDragged(null, Math.clamp(targetX, winX, winX + winW - 118), pos[1] + 5, 0, 0);
+        }
+        mouseReleased(null);
+        if (pos[0] == startX) {
+            throw new IllegalStateException("Panel Menu drag did not move the column");
+        }
+    }
+
+    /** Resets every dragged column back to its default layout position. */
+    void resetPanelColumns() {
+        cillopsPositions.clear();
+        cillopsPositionsLoaded = true;
+        MenuPreferences prefs = MenuServices.preferences();
+        if (prefs != null) prefs.panelColumns.clear();
+        savePanelColumns();
     }
 
     private static int accent(boolean light) {
@@ -1194,9 +1283,14 @@ final class ModernGuiController {
         for (int i = 0; i < shown; i++) {
             ModuleCategory cat = cats.get(cillopsPageOffset + i);
             int defaultX = startX + i * 126;
-            int[] pos = cillopsPositions.computeIfAbsent(cat, ignored -> new int[]{defaultX, winY + 34});
-            pos[0] = Math.clamp(pos[0], winX, winX + winW - 118);
-            pos[1] = Math.clamp(pos[1], winY + 29, winY + winH - 20);
+            int[] pos = cillopsPositions.computeIfAbsent(cat, ignored -> columnPosition(cat, defaultX, winY + 34));
+            int clampedX = Math.clamp(pos[0], winX, winX + winW - 118);
+            int clampedY = Math.clamp(pos[1], winY + 29, winY + winH - 20);
+            if (clampedX != pos[0] || clampedY != pos[1]) {
+                // Window shrunk: clamp the visible position without treating it as a user move.
+                pos[0] = clampedX;
+                pos[1] = clampedY;
+            }
             drawCillopsColumn(ctx, cat, pos[0], pos[1], mouseX, mouseY, acc, light);
         }
         if (cillopsPageOffset > 0) {
@@ -1629,8 +1723,16 @@ final class ModernGuiController {
         if (draggingColumn != null && isCillopsLayout(MenuServices.preferences()) && !modalInspectorOpen) {
             int[] pos = cillopsPositions.get(draggingColumn);
             if (pos != null) {
-                pos[0] = Math.clamp((int) Math.round(mx - columnGrabX), winX, winX + winW - 118);
-                pos[1] = Math.clamp((int) Math.round(my - columnGrabY), winY + 29, winY + winH - 20);
+                int nextX = Math.clamp((int) Math.round(mx - columnGrabX), winX, winX + winW - 118);
+                int nextY = Math.clamp((int) Math.round(my - columnGrabY), winY + 29, winY + winH - 20);
+                if (nextX != pos[0] || nextY != pos[1]) {
+                    pos[0] = nextX;
+                    pos[1] = nextY;
+                    cillopsPositionsDirty = true;
+                    // Keep the profile object in sync while dragging; the disk
+                    // write happens once on mouse release.
+                    syncPanelColumns();
+                }
             }
             return true;
         }
@@ -1664,6 +1766,10 @@ final class ModernGuiController {
     }
 
     void mouseReleased(Click click) {
+        if (draggingColumn != null && cillopsPositionsDirty) {
+            cillopsPositionsDirty = false;
+            savePanelColumns();
+        }
         draggingColumn = null;
         draggingSlider = null;
         draggingPlayerStage = false;

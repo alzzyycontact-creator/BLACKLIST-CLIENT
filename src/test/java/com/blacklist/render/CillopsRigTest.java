@@ -37,4 +37,39 @@ class CillopsRigTest {
         CillopsRig.apply(pose, parent, new CillopsMesh.Bone("armL", 0, 2, 3, 4), CillopsRig.Role.LEFT_ARM, 0, 0, 0);
         assertEquals(parent, pose);
     }
+
+    @Test void poseEasesTowardTargetWithoutJumping() {
+        CillopsRig.Pose pose = new CillopsRig.Pose(4);
+        pose.target(1, 0.6f, 0f);
+        pose.approach(0.25f);
+        assertEquals(0.15f, pose.x(1), 0.0001f);
+        assertEquals(0f, pose.y(1), 0.0001f);
+        pose.approach(1f);
+        assertEquals(0.6f, pose.x(1), 0.0001f);
+        pose.target(1, -0.6f, 0.3f);
+        pose.approach(0.5f);
+        assertEquals(0f, pose.x(1), 0.0001f);
+        assertEquals(0.15f, pose.y(1), 0.0001f);
+    }
+
+    @Test void poseIgnoresOutOfRangeJointIndexes() {
+        CillopsRig.Pose pose = new CillopsRig.Pose(2);
+        assertDoesNotThrow(() -> pose.target(-1, 1f, 1f));
+        assertDoesNotThrow(() -> pose.target(9, 1f, 1f));
+        assertEquals(0f, pose.x(0), 0.0001f);
+    }
+
+    @Test void headAnglesAreClampedToSixtyAndFortyDegrees() {
+        assertEquals(-Math.toRadians(60.0), CillopsRig.headYawTarget(400f), 0.0001f);
+        assertEquals(-Math.toRadians(-60.0), CillopsRig.headYawTarget(-400f), 0.0001f);
+        assertEquals(Math.toRadians(40.0), CillopsRig.headTiltTarget(90f), 0.0001f);
+        assertEquals(Math.toRadians(-40.0), CillopsRig.headTiltTarget(-90f), 0.0001f);
+    }
+
+    @Test void airborneFootingKeepsLegsStill() {
+        assertEquals(0f, CillopsRig.limbTarget(CillopsRig.Role.LEFT_LEG, 0f));
+        assertEquals(0.8f, CillopsRig.limbTarget(CillopsRig.Role.RIGHT_LEG, 1f), 0.0001f);
+        assertEquals(-0.8f, CillopsRig.limbTarget(CillopsRig.Role.LEFT_LEG, 1f), 0.0001f);
+        assertEquals(0.6f, CillopsRig.limbTarget(CillopsRig.Role.LEFT_ARM, 1f), 0.0001f);
+    }
 }

@@ -1,0 +1,92 @@
+# Devir iş kalemleri — durum panosu
+
+Kaynak: `DEVIR-YAPILACAKLAR.md` (snapshot `08c4e1b`). Bu pano, o listedeki her maddenin
+bu depoda **neye bağlandığını**, kaynakta ne görüldüğünü ve neyin hâlâ yapılamadığını
+kaydeder. Bu dosya, bir JAR sürüm notu değildir; hiçbir madde "tamam" sayılmadan önce
+aşağıdaki kapıların yeşil olması gerekir.
+
+## Doğrulama kapıları (bu ortamda durum)
+
+| Kapı | Ne yapar | Bu ortamdaki durum |
+| --- | --- | --- |
+| Yerel ECJ derlemesi | 1494 `src/main/java` dosyasını Minecraft 1.21.11 + Yarn build.6 sınıf yoluna karşı derler | **GEÇTİ — 0 hata, 2569 class.** Araçlar `pip` (jdk4py runtime) ve `npm` (@ctxo/lang-java-analyzer → `ctxo-jdt-analyzer-17.jar`) üzerinden geldi; sınıf yolu `build-artifacts` dalındaki `release/cp.tgz` (109 JAR) oldu. ECJ Java 17 dil seviyesidir ve javac 21'in yerini tutmaz, ama tüm sembolleri gerçek MC/Fabric API'sine karşı çözer. |
+| Yerel test koşusu | 38 test sınıfı, JUnit 5 gerektirir | **73/78 geçti.** Repoda JUnit yok; `org.junit.jupiter.api` için minimal offline shim + reflection runner kullanıldı. Kalan 5: `ProfileFileTest` (runner `@TempDir` alanını enjekte etmiyor), `MapartImageDecodeTest` (LWJGL native yok), `WindowsSpotifyTest` (Windows `combase` native'i). Bunlar CI'da JUnit ile gerçekten koşar. |
+| `./gradlew test build` | Java 21 javac + remap + JUnit | Bu sandbox'ta **çalıştırılamaz** (JDK 21/Gradle/Fabric-Mojang depoları erişilemez). |
+| GitHub Actions `Build` | Java 21 javac, JUnit, shader, sanal istemci ve dünya duman testleri | Push sonrası tetiklenir. Son koşu (`48365145300`, ebeveyn `08c4e1b`) derleme+test+duman adımlarında yeşildi; yalnızca `actions/upload-artifact` depolama kotası dolu olduğu için kırmızıydı. Bu tur, JUnit özetini `TEST-RESULTS.txt` olarak ve JAR'ı Git blob'u olarak kotasız biçimde yayımlıyor. |
+| Gerçek sunucu testleri | SMP/UHC/Sword/Crystal/Mace botlarının gerçek hedefle savaşı | **Bu ortamda mümkün değil**; oyun istemcisi ve sunucu yok. |
+
+Bu dosyadaki "eklendi/iyileştirildi" ifadeleri yalnızca kod düzeyindedir; CI koşusu
+kanıtlanmadan sürüm notuna "tamamlandı" yazılmamalıdır.
+
+## Madde madde
+
+### 1. Cillops karakter modelleri (`render/Cillops*`, `PlayerModel`)
+- Geçen tur eklenenler korunuyor: kafa kemiği adı eşleme (`CillopsRig`), 16 modelin yüklenmesi.
+- **Bu tur eklendi:** `CillopsRig.Pose` ile yumuşatılmış eklem açıları (pop yok), havada
+  bacak sabitleme, hasar anında kısa gövde eğilmesi (`CillopsCharacterBody#hurt`), kafa
+  eğimi + baş yaw sınırları (60°/40°). `CillopsRigTest` bunları Java/Minecraft'sız doğrular.
+  Dünya dumanı 16 modelin her biri için `characterSubmitted` kaydı tutuyor.
+- **Hâlâ eksik:** Cillops'un **orijinal animasyon klipleri** (kaynakta `.animation`/clip verisi yok;
+  yalnızca dönüştürülmüş mesh + UV var). Her modelin UV/yüz yönü yalnızca oyun içi görsel testle
+  doğrulanabilir. 16 modelin tamamı için otomatik görsel doğrulama yok.
+- Asset lisans notları (`asset-notice.txt`, `hitler-license.txt`) korunuyor.
+
+### 2. Botlar (`module/modules/bot`, `net/nobleclient/upstream`)
+- **Bu tur:** Crystal PvP Bot'a `anchorCooldown` eklendi; anchor şarj/patlatma isteği artık
+  her tick tekrar gönderilmiyor (paylaşılan `PlacementControl` birkaç tick ister). Enable/disable
+  sıfırlaması ve disable'da tuş bırakma korunuyor; `NobleBotSupport` tek-motor kuralını uyguluyor.
+- **Doğrulandı (statik):** `WorldSmoke` bot yaşam döngüsünü (enable → N tick → disable → tuş bırakma)
+  ve Sword bot'un eğitim hedefini edinip strafing yapmasını denetliyor.
+- **Hâlâ eksik:** gerçek sunucuda savaş (SMP/UHC/Sword/Crystal/Mace), envanter ve anti-cheat
+  etkileşimi. Fake Player testi sunucu savaşı sayılmaz.
+
+### 3. Chunk Finder V2 (`finding/ChunkFinderV2`, `ChunkClusters`)
+- **Bu tur eklendi:**
+  - `Level 5 Only` ayarı (varsayılan açık): kapatıldığında seviye 3–5 kovan da işaretlenir
+    (daha fazla örnek; doğal kovan da eşleşir, bilinçli).
+  - Dünya değişiminde tam sıfırlama (zaten var) + `firstSeen`/`notified` budama testi.
+  - `ChunkClusters.merge` için bootstrap bağımsız birim testleri (birleştirme, ayrık kümeler, kimlik).
+  - `RenderServices.findingNotify` ile Base Finding bildirimi; `EspStyle` ile yer işareti.
+- **Hâlâ eksik:** kullanıcının istediği "gerçek üs doğrulama" (yalnızca kovan sinyali), performans ölçümü ve geniş dünya varyasyonları.
+
+### 4. Bıçaklar / skinler (`render/SwordModels`, `loader/KnifeSkins`, `KnifeKind`)
+- Mevcut sistem Cillops değil, Valve/khairul169 kaynaklı; asset notice doğru şekilde korunuyor.
+- **Bu tur:** `KnifeKind` sıralaması/label'ları test altına alındı; `be.reload()` hata yolları
+  (eksik model → vanilla kılıç) mevcut.
+- **Hâlâ eksik:** kullanıcıya ait Cillops JAR'ındaki kılıç/bıçak geometrisi ve dokuları bu depoda yok;
+  lisansı doğrulanmadan içe aktarılmayacak. `SkinChanger`/`SkinOverrides` için PNG + kullanıcı adı
+  kalıcılığı oyun içi test gerektiriyor.
+
+### 5. HUD ve editör (`gui/Hud*`, `config/HudScenes`)
+- **Bu tur eklendi:** Panel Menu sütun konumlarının profil dosyasına kaydı.
+  `MenuPreferences` içine `panelColumns` (kategori → x,y) + `panelColumnsRevision`; geri yükleme
+  sınırlı/doğrulanmış (bilinen kategori, koordinat ±10000, en fazla 32 kayıt, revizyon zorunlu).
+  `ModernGuiController` sürükleme sırasında yalnızca bellekte senkronlar, **fare bırakılınca**
+  diske yazar. Birim testleri: `MenuPreferencesPanelColumnsTest`; dünya dumanına
+  `smokePanelColumnsPersist` (gerçek sürükleme → kaydet → yükle → karşılaştır) eklendi.
+- **Doğrulandı (statik + test):** undo/redo yığını (`HudWorkspace`), sahne kaydı/yükleme ve
+  bozuk JSON'un diğer sahneleri kaybetmemesi (`HudScenesTest`), profil değişiminde geçmişin
+  temizlenmesi. Ayrıca boş sahne yüklenirken artık sahte "boş layout" uygulanmıyor (log + atla).
+- **Hâlâ eksik:** tıklama/sürükleme/ölçek için tam UI senaryosu ve Classic/Panel menü tıklama
+  regresyonu; oyun içi görsel test gerekir.
+
+### 6. Self Destruct (`player/SelfDestruct`)
+- Davranış bilinçli olarak sınırlı: yalnızca etkin modülleri kapatır; **dosya silmez, modu boşaltmaz**.
+  Yıkıcı işlem (JAR/config silme) habersiz eklenmedi; kapsam netleşmesi kullanıcıya bağlı.
+- Bu turda yalnızca gözlemlenebilirlik eklendi: `stoppedModules()` sayacı ve durum metni.
+  (Önceki denemede eklenen "ayarları geri yükle" ayarı, `Setting` API'sinde metin geri yükleme
+  olmadığı için geri alındı; modül listesi değiştirilmedi.)
+
+### 7. Derleme/test
+- Yerel doğrulama: ECJ ile **1494 dosya 0 hata**, testlerde **73/78** (yukarıdaki tabloya bakın).
+  Bu turda yakalanan gerçek hata: `CillopsRig` içinde `apply` ile `applyPosed` aşırı yükleme
+  çakışması (derleyici + `CillopsRigTest` yakaladı).
+- ECJ'nin Java 17 kuralı gereği nitelikli `case` etiketleri (`InputUtil.Type.KEYSYM`,
+  `Direction.Axis.X/Y/Z`, `Config.Reaction.*`) niteliksiz yapıldı; javac 21 için de geçerli.
+- CI `.github/workflows/build.yml` Java 21 + JUnit + shader + dünya dumanı içeriyor; ayrıca artık
+  **JUnit özeti `TEST-RESULTS.txt`** ve **JAR Git blob'u** üretiyor (artifact kotası dolsa bile kanıt).
+- Bu turda eklenen testler saf Java oldukları için CI'da doğrudan koşar.
+
+### Sürüm
+- `mod_version` bu turda değiştirilmedi; yalnızca doğrulanmış bir JAR sürümünde artırılmalı.
+- Eski JAR/dosyalar Drive'dan silinmedi (DEVIR dokümanın kuralı: önce yeni sürüm doğrulanır).

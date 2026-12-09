@@ -27,6 +27,15 @@ public final class WorldSmoke {
                 && name.equals(CHARACTER_SMOKE[characterSmokeIndex])) characterDrawn = true;
     }
 
+    private static final java.util.Set<String> characterSeen = new java.util.HashSet<>();
+
+    /** Records which of the 16 Cillops models actually submitted geometry. */
+    public static void characterSubmitted(String name) {
+        if (Boolean.getBoolean("blacklist.smoke.world") && stage == 60 && name != null) {
+            characterSeen.add(name);
+        }
+    }
+
     private static com.blacklist.module.modules.bot.NobleBotModule[] botSmokeModules;
     private static boolean fogComposed;
     private static boolean containerBrandRendered;
@@ -350,6 +359,7 @@ public final class WorldSmoke {
                 if (!(client.currentScreen instanceof com.blacklist.gui.ClickGui gui))
                     throw new IllegalStateException("Panel Menu disappeared");
                 gui.smokePanelSettingsButton();
+                gui.smokePanelColumnsPersist();
                 BlacklistLog.info("Smoke", "Panel Menu rendered with inline module settings");
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Classic Menu";
                 client.setScreen(null);

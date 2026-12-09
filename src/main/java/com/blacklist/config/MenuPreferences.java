@@ -51,6 +51,11 @@ public final class MenuPreferences {
     public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Panel Menu");
     public String clickGuiLayout = "Classic Menu";
     static final int CLICK_GUI_LAYOUT_REVISION = 2;
+    /** Panel Menu column positions keyed by {@code ModuleCategory#name()}, written when a
+     * column is dragged; mutable so profile loads can clear and repopulate it. */
+    public final Map<String, int[]> panelColumns = new java.util.HashMap<>();
+    static final int PANEL_COLUMNS_REVISION = 1;
+    static final int PANEL_COLUMN_LIMIT = 10000;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
     public String clickGuiCloseAnimation = "Reverse";
@@ -212,6 +217,16 @@ public final class MenuPreferences {
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
         jsonObject.addProperty("clickGuiLayout", this.clickGuiLayout);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
+        JsonObject panelColumns = new JsonObject();
+        this.panelColumns.forEach((category, position) -> {
+            if (category == null || position == null || position.length != 2) return;
+            JsonArray pair = new JsonArray();
+            pair.add(position[0]);
+            pair.add(position[1]);
+            panelColumns.add(category, pair);
+        });
+        jsonObject.add("panelColumns", panelColumns);
+        jsonObject.addProperty("panelColumnsRevision", (Number)PANEL_COLUMNS_REVISION);
         jsonObject.addProperty("clickGuiAnimation", this.clickGuiAnimation);
         jsonObject.addProperty("clickGuiCloseAnimation", this.clickGuiCloseAnimation);
         jsonObject.addProperty("clickGuiDuration", (Number)this.clickGuiDuration);
@@ -386,6 +401,36 @@ public final class MenuPreferences {
         }
         catch (RuntimeException runtimeException) {
             // empty catch block
+        }
+        try {
+            JsonObject panelColumns = jsonObject.has("panelColumns") ? jsonObject.getAsJsonObject("panelColumns") : null;
+            int revision = 0;
+            try {
+                revision = jsonObject.get("panelColumnsRevision").getAsInt();
+            }
+            catch (RuntimeException runtimeException) {
+                // empty catch block
+            }
+            if (panelColumns != null && revision >= PANEL_COLUMNS_REVISION
+                    && panelColumns.size() <= 32) {
+                for (Map.Entry<String, JsonElement> entry : panelColumns.entrySet()) {
+                    String category = entry.getKey();
+                    if (category == null || category.isEmpty() || category.length() > 32) continue;
+                    boolean known = false;
+                    for (com.blacklist.gui.ModuleCategory candidate : com.blacklist.gui.ModuleCategory.values()) {
+                        if (candidate.name().equals(category)) { known = true; break; }
+                    }
+                    if (!known) continue;
+                    JsonArray pair = entry.getValue().getAsJsonArray();
+                    if (pair.size() != 2) continue;
+                    int x = pair.get(0).getAsInt(), y = pair.get(1).getAsInt();
+                    if (Math.abs(x) > PANEL_COLUMN_LIMIT || Math.abs(y) > PANEL_COLUMN_LIMIT) continue;
+                    menuPreferences.panelColumns.put(category, new int[]{x, y});
+                }
+            }
+        }
+        catch (RuntimeException runtimeException) {
+            menuPreferences.panelColumns.clear();
         }
         try {
             string2 = Profiles.text(jsonObject, "clickGuiAnimation", 16);

@@ -36,9 +36,16 @@ public final class CillopsCharacterBody {
     private float[] posed, triangles;
     private int[] colors;
     private final Matrix4f transform = new Matrix4f();
+    private CillopsRig.Pose pose;
     private final Vector3f first = new Vector3f(), second = new Vector3f();
     private float scale;
+    private float hurtLean;
     private boolean sneaking;
+
+    /** Extra forward lean (radians) applied while the hurt overlay flashes. */
+    public void hurt(float radians) {
+        this.hurtLean = Math.clamp(radians, -0.35f, 0.35f);
+    }
 
     public boolean ready(CillopsCharacter model) {
         return model != null && selected == model && mesh != null && generation == PostEffects.resourceGeneration;
@@ -60,6 +67,7 @@ public final class CillopsCharacterBody {
                 joints[i] = new Matrix4f();
                 roles[i] = CillopsRig.role(mesh.bones[i].name());
             }
+            pose = new CillopsRig.Pose(joints.length);
             posed = new float[mesh.positions.length];
             triangles = new float[mesh.indices.length * 5];
             colors = new int[mesh.indices.length];
@@ -97,15 +105,29 @@ public final class CillopsCharacterBody {
                         (float)(MathHelper.lerp(delta, player.lastRenderY, player.getY()) - camera.y),
                         (float)(MathHelper.lerp(delta, player.lastRenderZ, player.getZ()) - camera.z))
                 .rotateY((float)Math.PI - (float)Math.toRadians(yaw))
+                .rotateX(hurtLean)
                 .scale(unit, unit * (sneaking ? 0.8333333f : 1.0f), unit)
                 .translate(0, -mesh.minY, 0);
 
         float walk = (float)Math.cos(state.limbSwingAnimationProgress * 0.6662f)
                 * Math.clamp(state.limbSwingAmplitude, 0f, 1f);
+        // Limbs in the air keep the last grounded swing so legs do not pump
+        // while jumping or falling.
+        boolean airborne = !player.isOnGround() && player.getVelocity().y != 0.0;
+        if (airborne) walk = 0f;
+        if (pose == null || poseLength() != joints.length) pose = new CillopsRig.Pose(joints.length);
+        for (int i = 1; i < mesh.bones.length; i++) {
+            pose.target(i, CillopsRig.limbTarget(roles[i], walk),
+                    roles[i] == CillopsRig.Role.HEAD ? CillopsRig.headYawTarget(state.relativeHeadYaw) : 0f);
+        }
+        // About 70 ms worth of easing at 20 TPS; large enough to remove pops,
+        // small enough that attacks still read correctly.
+        pose.approach(Math.clamp(delta * 0.5f, 0f, 1f));
         joints[0].identity();
         for (int i = 1; i < mesh.bones.length; i++) {
             CillopsMesh.Bone bone = mesh.bones[i];
-            CillopsRig.apply(joints[i], joints[bone.parent()], bone, roles[i], walk, state.relativeHeadYaw, state.pitch);
+            float tilt = roles[i] == CillopsRig.Role.HEAD ? CillopsRig.headTiltTarget(state.pitch) : 0f;
+            CillopsRig.applyPosed(joints[i], joints[bone.parent()], bone, roles[i], pose.x(i), pose.y(i), tilt);
         }
         for (int i = 0; i < mesh.weights.length; i++) {
             float x = mesh.positions[i * 3], y = mesh.positions[i * 3 + 1], z = mesh.positions[i * 3 + 2];
@@ -128,12 +150,17 @@ public final class CillopsCharacterBody {
         }
     }
 
+    private int poseLength() {
+        return pose == null ? -1 : joints == null ? -1 : joints.length;
+    }
+
     public void render(MatrixStack matrices, RenderBatch batch) {
         if (mesh == null || selected == null) return;
         Matrix4f matrix = new Matrix4f(matrices.peek().getPositionMatrix()).mul(transform);
         Render3D.texturedModel(batch, layer(selected), matrix, triangles, colors);
         RenderProfiler.add("Character triangles", mesh.indices.length / 3L);
         com.blacklist.loader.WorldSmoke.characterRendered(selected.label);
+        com.blacklist.loader.WorldSmoke.characterSubmitted(selected.label);
     }
 
     /** Approximate held-item attachment from the selected model's hand bone. */

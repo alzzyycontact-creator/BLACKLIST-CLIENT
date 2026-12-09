@@ -24,11 +24,70 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Summarise JUnit results
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "Blacklist Client test summary"
+            echo "commit: ${GITHUB_SHA}"
+            echo "generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            if [ -d build/test-results/test ]; then
+              passes=$(grep -rho 'tests="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              failures=$(grep -rho 'failures="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              errors=$(grep -rho 'errors="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              skipped=$(grep -rho 'skipped="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              echo "tests=$passes failures=$failures errors=$errors skipped=$skipped"
+              echo "--- failed cases"
+              grep -rho '<testcase name="[^"]*" classname="[^"]*"' build/test-results/test/TEST-*.xml | head -100
+            else
+              echo "No JUnit result files were produced."
+            fi
+          } | tee TEST-RESULTS.txt | tail -40
+
       - name: Validate Blacklist sky shader
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq glslang-tools
           glslangValidator -S frag src/main/resources/assets/blacklist/shaders/sky/blacklist_flag.fsh
+
+      # Project evidence is unusable while the Actions artifact quota is full.
+      # The bundle is stored as plain Git blobs, which do not consume that quota.
+      - name: Store project evidence in Git blobs
+        id: evidence
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          store() {
+            local key="$1" file="$2"
+            [ -f "$file" ] && [ -s "$file" ] || return 0
+            local size
+            size=$(stat -c%s "$file")
+            [ "$size" -gt 45000000 ] && return 0
+            python3 -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$file" > /tmp/evidence.json
+            local sha
+            sha=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/evidence.json --jq .sha 2>/dev/null) || return 0
+            echo "$key=$sha" >> "EVIDENCE.txt"
+          }
+          rm -f EVIDENCE.txt
+          store jar "build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+          store testresults "TEST-RESULTS.txt"
+          if [ -d build/test-results/test ]; then
+            tar czf /tmp/test-results.tgz build/test-results/test 2>/dev/null && store testxml /tmp/test-results.tgz
+          fi
+          if [ -d build/reports/tests/test ]; then
+            tar czf /tmp/test-report.tgz build/reports/tests/test 2>/dev/null && store testreport /tmp/test-report.tgz
+          fi
+          store buildlog build-log.txt
+          echo "--- evidence"
+          cat EVIDENCE.txt 2>/dev/null || true
+
+      - name: Print evidence pointers
+        if: always() && steps.evidence.outcome == 'success'
+        run: cat EVIDENCE.txt 2>/dev/null || echo 'No evidence files were produced.'
 
       - name: Run the client in a virtual display
         id: smoke
@@ -121,6 +180,7 @@ jobs:
           grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Panel Menu rendered with inline module settings' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Panel Menu column positions survived profile save/load' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Panel Menu settings button opened Settings' world-smoke.log
           grep -Fq '[Blacklist/Smoke] Sword bot acquired training dummy, strafed and released inputs' world-smoke.log
           grep -Fq '[Blacklist/Smoke] Chunk Finder V2 detected and removed a full-hive marker' world-smoke.log
