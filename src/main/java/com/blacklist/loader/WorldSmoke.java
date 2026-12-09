@@ -15,7 +15,8 @@ public final class WorldSmoke {
     private static long started;
     private static int travelTicks;
     private static int botSmokeIndex;
-    private static final String[] CHARACTER_SMOKE = {"Batman", "SpongeBob", "Charizard", "Dancing Banana"};
+    private static final String[] CHARACTER_SMOKE = java.util.Arrays.stream(com.blacklist.render.CillopsCharacter.values())
+            .map(character -> character.label).toArray(String[]::new);
     private static int characterSmokeIndex;
     private static boolean characterDrawn;
     public static void characterRendered(String name) {
@@ -409,7 +410,7 @@ public final class WorldSmoke {
             }
             ++travelTicks;
             if (travelTicks == 8 && characterDrawn && characterSmokeIndex == 0) screenshotPending = "world-character-batman.png";
-            if (travelTicks == 8 && characterDrawn && characterSmokeIndex == 1) screenshotPending = "world-character-spongebob.png";
+            if (travelTicks == 8 && characterDrawn && label.equals("SpongeBob")) screenshotPending = "world-character-spongebob.png";
             if (travelTicks >= 12 && characterDrawn) {
                 BlacklistLog.info("Smoke", "Character model rendered: {}", label);
                 travelTicks = 0;

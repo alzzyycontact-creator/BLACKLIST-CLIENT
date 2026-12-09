@@ -91,7 +91,7 @@ public final class CillopsCharacterBody {
         transform.identity().translate((float)(MathHelper.lerp(delta, player.lastRenderX, player.getX()) - camera.x),
                         (float)(MathHelper.lerp(delta, player.lastRenderY, player.getY()) - camera.y),
                         (float)(MathHelper.lerp(delta, player.lastRenderZ, player.getZ()) - camera.z))
-                .rotateY(-(float)Math.toRadians(yaw))
+                .rotateY((float)Math.PI - (float)Math.toRadians(yaw))
                 .scale(unit, unit * (sneaking ? 0.8333333f : 1.0f), unit)
                 .translate(0, -mesh.minY, 0);
 
@@ -163,9 +163,9 @@ public final class CillopsCharacterBody {
             CillopsMesh.Bone bone = mesh.bones[i];
             joints[i].transformPosition(bone.x(), bone.y(), bone.z(), first);
             float unit = 1.8f * scale / mesh.height, denominator = Math.max(0.001f, baseScale * 0.9375f);
-            matrices.translate(first.x * unit / denominator,
+            matrices.translate(-first.x * unit / denominator,
                     1.501 - ((first.y - mesh.minY) * unit * (sneaking ? 0.8333333f : 1.0f) / denominator),
-                    -first.z * unit / denominator);
+                    first.z * unit / denominator);
             matrices.translate((right ? 1f : -1f) / 16f, -0.625f, 0.125f);
             return true;
         }

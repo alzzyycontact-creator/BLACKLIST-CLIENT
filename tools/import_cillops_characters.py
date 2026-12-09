@@ -57,7 +57,7 @@ def main():
                     gz.write(raw)
             (output / (name + '.png')).write_bytes(texture)
             print(name, count, 'vertices,', len(indices) // 3, 'triangles')
-        (output / 'hitler.LICENSE.txt').write_bytes(archive.read('assets/cillops/models/skins/hitler.LICENSE.txt'))
+        (output / 'hitler-license.txt').write_bytes(archive.read('assets/cillops/models/skins/hitler.LICENSE.txt'))
 
 if __name__ == '__main__':
     main()
