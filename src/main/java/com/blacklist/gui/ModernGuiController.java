@@ -1293,7 +1293,11 @@ final class ModernGuiController {
                     GlassUi.round(ctx, barX, barY, fillW, 4, 2, acc);
                     Render2D.circle(ctx, barX + fillW, barY + 2, 3, 0xFFFFFFFF);
                     if (!modalInspectorOpen && barY >= clipTop && barY + 6 <= clipBot) {
-                        sliderHits.add(new SliderHit(barX - 2, cy + 10, barW + 4, 12, ns));
+                        int hitTop = Math.max(cy + 10, clipTop);
+                        int hitBottom = Math.min(cy + 22, clipBot);
+                        if (hitBottom > hitTop) {
+                            sliderHits.add(new SliderHit(barX - 2, hitTop, barW + 4, hitBottom - hitTop, ns));
+                        }
                     }
                 }
                 cy += 24;
@@ -1385,6 +1389,23 @@ final class ModernGuiController {
         String page = bridge.page();
         TextField search = bridge.searchField();
 
+        // A panel inspector is modal: an outside click only dismisses it and
+        // must never activate a tab, preview, search field, or profile below it.
+        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null) {
+            if (bridge.inspector().modal()) {
+                bridge.inspector().mouseClicked(click, false);
+            } else if (mx < glassInspectorX || mx >= glassInspectorX + glassInspectorW
+                    || my < glassInspectorY || my >= glassInspectorY + glassInspectorH) {
+                modalInspectorOpen = false;
+            } else if (mx >= glassInspectorX + glassInspectorW - 28 && my <= glassInspectorY + 28) {
+                modalInspectorOpen = false;
+            } else {
+                bridge.inspector().mouseClicked(click, false);
+            }
+            if (search.focused) search.blur();
+            return true;
+        }
+
         if (!"Modules".equals(page) && bridge.activePageView() != null) {
             if (bridge.activePageView().modal() || (mx >= winX + 88 && my >= winY + 41 && my < winY + winH - 37)) {
                 if (bridge.activePageView().mouseClicked(click, false)) {
@@ -1397,10 +1418,6 @@ final class ModernGuiController {
             }
             if (mx >= glassInspectorX && mx < glassInspectorX + glassInspectorW
                     && my >= glassInspectorY && my < glassInspectorY + glassInspectorH) {
-                if (modalInspectorOpen && mx >= glassInspectorX + glassInspectorW - 28 && my <= glassInspectorY + 28) {
-                    modalInspectorOpen = false;
-                    return true;
-                }
                 if (bridge.inspector().mouseClicked(click, false)) {
                     if (search.focused) {
                         search.blur();
