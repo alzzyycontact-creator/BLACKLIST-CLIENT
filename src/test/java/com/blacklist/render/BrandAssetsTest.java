@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class BrandAssetsTest {
     private byte[] asset(String name) throws Exception {
-        try (InputStream in = getClass().getResourceAsStream("/assets/blacklist/" + name)) {
+        try (InputStream in = getClass().getResourceAsStream("/assets/blacklist-client/" + name)) {
             assertNotNull(in, name);
             return in.readAllBytes();
         }

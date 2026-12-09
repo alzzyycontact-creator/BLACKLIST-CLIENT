@@ -50,8 +50,8 @@ import org.joml.Vector3f;
 public final class r3
 implements HandFlames {
     public static final int c = 768;
-    private static final Identifier r = Identifier.of("blacklist", "textures/particles/flame.png");
-    private static final Identifier W = Identifier.of("blacklist", "textures/particles/flame_glow.png");
+    private static final Identifier r = Identifier.of("blacklist-client", "textures/particles/flame.png");
+    private static final Identifier W = Identifier.of("blacklist-client", "textures/particles/flame_glow.png");
     private final l[] f = new l[]{new l(new Random()), new l(new Random())};
     private Object E;
     private Object d;

@@ -68,7 +68,7 @@ public final class wq {
         if (O != null || z) {
             return O;
         }
-        try (InputStream inputStream = wq.class.getResourceAsStream("/assets/blacklist/models/hats/horns.bin");){
+        try (InputStream inputStream = wq.class.getResourceAsStream("/assets/blacklist-client/models/hats/horns.bin");){
             if (inputStream == null) {
                 throw new IOException("missing resource");
             }
@@ -249,7 +249,7 @@ public final class wq {
     }
 
     private static void G(Headwear.HornStyle hornStyle) throws IOException {
-        try (InputStream inputStream = wq.class.getResourceAsStream("/assets/blacklist/models/hats/horns.png");){
+        try (InputStream inputStream = wq.class.getResourceAsStream("/assets/blacklist-client/models/hats/horns.png");){
             NativeImageBackedTexture nativeImageBackedTexture;
             if (inputStream == null) {
                 throw new IOException("missing horns.png");

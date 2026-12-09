@@ -32,7 +32,7 @@ import net.minecraft.client.render.Camera;
 public final class v
 extends a {
     private static final Set<String> q = Set.of("nebula", "core_nebula", "sunset");
-    private static final Identifier J = Identifier.of("blacklist", "textures/sky/blacklist_noise.png");
+    private static final Identifier J = Identifier.of("blacklist-client", "textures/sky/blacklist_noise.png");
     private final SkyShader V;
     private final String R;
     private ResourceTexture g;

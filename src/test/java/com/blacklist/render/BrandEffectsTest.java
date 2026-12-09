@@ -71,7 +71,7 @@ class BrandEffectsTest {
     }
 
     @Test void brandedMoneyKeepsBothAtlasFacesAndUvLayout() throws Exception {
-        try (var stream = getClass().getResourceAsStream("/assets/blacklist/textures/particles/cash.png")) {
+        try (var stream = getClass().getResourceAsStream("/assets/blacklist-client/textures/particles/cash.png")) {
             assertNotNull(stream);
             var image = ImageIO.read(stream);
             assertEquals(1056, image.getWidth()); assertEquals(256, image.getHeight());

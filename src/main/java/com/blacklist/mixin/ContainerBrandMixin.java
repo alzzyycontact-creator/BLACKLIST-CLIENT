@@ -22,7 +22,7 @@ public abstract class ContainerBrandMixin {
         // In screen coordinates, above the frame rather than over slots.
         int top = y >= 16 ? y - 15 : 3;
         context.drawTexture(RenderPipelines.GUI_TEXTURED,
-                Identifier.of("blacklist", "textures/gui/logo-hd.png"),
+                Identifier.of("blacklist-client", "textures/gui/logo-hd.png"),
                 x + backgroundWidth - 38, top, 0f, 158f, 36, 14, 512, 196, 512, 512, -1);
     }
 }

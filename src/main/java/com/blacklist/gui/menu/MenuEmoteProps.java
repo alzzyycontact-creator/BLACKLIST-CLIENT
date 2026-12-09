@@ -29,7 +29,7 @@ public final class MenuEmoteProps {
         try {
             model.getRootPart().applyTransform(matrices);
             model.head.applyTransform(matrices);
-            var buffer = immediate.getBuffer(RenderLayers.entityTranslucent(Identifier.of("blacklist", "textures/particles/menu-smoke.png")));
+            var buffer = immediate.getBuffer(RenderLayers.entityTranslucent(Identifier.of("blacklist-client", "textures/particles/menu-smoke.png")));
             for (int i = 0; i < 4; i++) {
                 float age = tick - 33 - i * 3;
                 if (age < 0) continue;
@@ -78,7 +78,7 @@ public final class MenuEmoteProps {
                             CryptoMine.placeTool(matrices, value(sample[t], 0), value(sample[t + 1], 0), value(sample[t + 2], 0),
                                     value(sample[t + 3], 0), value(sample[t + 4], 0), value(sample[t + 5], 0), value(sample[t + 7], 1));
                             RifleRenderer.emit(tool, matrices.peek(), immediate.getBuffer(RenderLayers.entitySolid(
-                                    Identifier.of("blacklist", "models/emotes/diamond_pickaxe/albedo.png"))), 0xf000f0);
+                                    Identifier.of("blacklist-client", "models/emotes/diamond_pickaxe/albedo.png"))), 0xf000f0);
                             immediate.draw();
                         } finally { matrices.pop(); }
                     }
@@ -129,7 +129,7 @@ public final class MenuEmoteProps {
                     if (hand) model.setArmAngle(model.state(), Arm.RIGHT, matrices);
                     else { model.getRootPart().applyTransform(matrices); model.body.applyTransform(matrices); }
                     Rifle.place(matrices, hand, pitch, yaw, roll, size);
-                    RifleRenderer.emit(mesh, matrices.peek(), immediate.getBuffer(RenderLayers.entitySolid(Identifier.of("blacklist", "models/emotes/ak47/albedo.png"))), 0xf000f0);
+                    RifleRenderer.emit(mesh, matrices.peek(), immediate.getBuffer(RenderLayers.entitySolid(Identifier.of("blacklist-client", "models/emotes/ak47/albedo.png"))), 0xf000f0);
                     immediate.draw();
                 } finally { matrices.pop(); }
             }

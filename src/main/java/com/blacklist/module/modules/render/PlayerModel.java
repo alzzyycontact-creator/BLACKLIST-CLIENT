@@ -58,7 +58,7 @@ extends Module {
     private final CillopsCharacterBody cillopsBody = new CillopsCharacterBody();
 
     public static boolean bananaPackaged() {
-        return PlayerModel.class.getResource("/assets/blacklist/models/player/cillops/dancing_banana.b3d.gz") != null;
+        return PlayerModel.class.getResource("/assets/blacklist-client/models/player/banana/mesh.bin") != null;
     }
 
     public PlayerModel() {

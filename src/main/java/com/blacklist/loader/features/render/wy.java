@@ -37,7 +37,7 @@ public final class wy {
     public static final double p = 0.5;
     public static final double m = 8.0;
     private static final int D = 8;
-    static final String P = "/assets/blacklist/font/semibold.ttf";
+    static final String P = "/assets/blacklist-client/font/semibold.ttf";
     private static Shape t;
     private final x y;
     private final double x;
@@ -199,7 +199,7 @@ public final class wy {
     static synchronized Shape e() {
         if (t != null) return t;
         try (InputStream input = wy.class.getResourceAsStream(P)) {
-            if (input == null) throw new IllegalStateException("Missing /assets/blacklist/font/semibold.ttf");
+            if (input == null) throw new IllegalStateException("Missing /assets/blacklist-client/font/semibold.ttf");
             Font font = Font.createFont(0, input).deriveFont(100.0f);
             return t = font.createGlyphVector(new FontRenderContext(null, true, true), "67").getOutline();
         } catch (FontFormatException | IOException e) {

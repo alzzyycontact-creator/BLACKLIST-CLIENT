@@ -57,8 +57,6 @@ implements EmotePlayback {
     private int a;
     private boolean H;
     private boolean K;
-    /** Ticks after the fade-in during which movement is still considered ours. */
-    private static final int GRACE_TICKS = 4;
     private boolean r;
     private Perspective c = Perspective.FIRST_PERSON;
     private Perspective q = Perspective.THIRD_PERSON_BACK;
@@ -257,12 +255,6 @@ implements EmotePlayback {
     }
 
     private String Y(ClientPlayerEntity clientPlayerEntity) {
-        // The first few ticks after starting belong to the blend-in. Interrupting on
-        // the very same tick the player releases the wheel key killed almost every
-        // emote from the menu, so give the fade a moment before movement cancels it.
-        if (this.S <= GRACE_TICKS) {
-            return null;
-        }
         PlayerInput playerInput = clientPlayerEntity.input.playerInput;
         if (playerInput.forward() || playerInput.backward() || playerInput.left() || playerInput.right()) {
             return "movement input";

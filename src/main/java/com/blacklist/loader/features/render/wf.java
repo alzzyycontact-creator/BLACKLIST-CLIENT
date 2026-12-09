@@ -264,7 +264,7 @@ public final class wf {
     }
 
     private static final class b {
-        static final Identifier n = Identifier.of("blacklist", "textures/particles/horn_fire.png");
+        static final Identifier n = Identifier.of("blacklist-client", "textures/particles/horn_fire.png");
         static final RenderPipeline u = com.blacklist.loader.features.render.wf.b.U("china_hat_fire_outer", BlendFunction.TRANSLUCENT);
         static final RenderPipeline e = com.blacklist.loader.features.render.wf.b.U("china_hat_fire", BlendFunction.LIGHTNING);
         static final RenderLayer a = RenderLayer.of("blacklist_china_hat_fire_outer", RenderSetup.builder(u).texture("Sampler0", n).build());

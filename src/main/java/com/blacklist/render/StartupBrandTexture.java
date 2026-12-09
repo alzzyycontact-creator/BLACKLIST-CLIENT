@@ -72,7 +72,7 @@ extends MipmappedTexture {
 
     private StartupBrandTexture(Identifier identifier, String string, boolean bl) {
         super(identifier, bl);
-        this.m = "/assets/blacklist/" + string;
+        this.m = "/assets/blacklist-client/" + string;
     }
 
     @Override

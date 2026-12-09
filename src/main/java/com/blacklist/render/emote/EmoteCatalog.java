@@ -18,7 +18,7 @@ import net.minecraft.util.Identifier;
 
 public final class EmoteCatalog {
     public static final String EMPTY = "Empty";
-    private static final String E = "/assets/blacklist/emotes/";
+    private static final String E = "/assets/blacklist-client/emotes/";
     public static final int ICON_SIZE = 192;
     public static final String CASH_FANS = "cash_fans";
     public static final String RIFLE = "ak47";
@@ -55,7 +55,7 @@ public final class EmoteCatalog {
         EmoteAnimation cached = m.get(entry.label());
         if (cached != null) return cached;
         try (InputStream input = EmoteCatalog.class.getResourceAsStream(E + entry.file())) {
-            if (input == null) throw new IllegalStateException("missing /assets/blacklist/emotes/" + entry.file());
+            if (input == null) throw new IllegalStateException("missing /assets/blacklist-client/emotes/" + entry.file());
             // Large converted clips are stored gzipped; the two-byte magic keeps the
             // plain JSON files readable without renaming them.
             InputStream body = input;
@@ -89,15 +89,11 @@ public final class EmoteCatalog {
         }
 
         public Identifier icon() {
-            // Converted clips ship as "<name>.json.gz"; strip the compression suffix
-            // first so the icon resolves to "<name>.png" instead of "<name>.json.png".
-            String base = this.file.replace(".json.gz", "").replace(".json", "");
-            return Identifier.of("blacklist", "textures/gui/emotes/" + base + ".png");
+            return Identifier.of((String)"blacklist-client", (String)("textures/gui/emotes/" + this.file.replace(".json", ".png")));
         }
 
         public Identifier music() {
-            String base = this.file.replace(".json.gz", "").replace(".json", "");
-            return Identifier.of("blacklist", "emote." + base);
+            return Identifier.of((String)"blacklist-client", (String)("emote." + this.file.replace(".json", "")));
         }
     }
 }
