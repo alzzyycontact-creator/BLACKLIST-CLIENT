@@ -10,7 +10,7 @@ aşağıdaki kapıların yeşil olması gerekir.
 | Kapı | Ne yapar | Bu ortamdaki durum |
 | --- | --- | --- |
 | Yerel ECJ derlemesi | 1494 `src/main/java` dosyasını Minecraft 1.21.11 + Yarn build.6 sınıf yoluna karşı derler | **GEÇTİ — 0 hata, 2569 class.** Araçlar `pip` (jdk4py runtime) ve `npm` (@ctxo/lang-java-analyzer → `ctxo-jdt-analyzer-17.jar`) üzerinden geldi; sınıf yolu `build-artifacts` dalındaki `release/cp.tgz` (109 JAR) oldu. ECJ Java 17 dil seviyesidir ve javac 21'in yerini tutmaz, ama tüm sembolleri gerçek MC/Fabric API'sine karşı çözer. |
-| Yerel test koşusu | 38 test sınıfı, JUnit 5 gerektirir | **73/78 geçti.** Repoda JUnit yok; `org.junit.jupiter.api` için minimal offline shim + reflection runner kullanıldı. Kalan 5: `ProfileFileTest` (runner `@TempDir` alanını enjekte etmiyor), `MapartImageDecodeTest` (LWJGL native yok), `WindowsSpotifyTest` (Windows `combase` native'i). Bunlar CI'da JUnit ile gerçekten koşar. |
+| Yerel test koşusu | 38 test sınıfı, JUnit 5 gerektirir | **75/78 geçti, 1 atlandı.** Repoda JUnit yok; `org.junit.jupiter.api` için minimal offline shim + reflection runner kullanıldı (artık `@TempDir` alanı da enjekte ediliyor). Kalan 2: `MapartImageDecodeTest` (LWJGL native yok; Linux'ta PNG decode için `liblwjgl.so` gerekir), `WindowsSpotifyTest` Windows'a özel olduğu için atlanıyor. Bunlar CI'da gerçek JUnit + native kütüphanelerle koşar ve yeşildir. |
 | `./gradlew test build` | Java 21 javac + remap + JUnit | Bu sandbox'ta **çalıştırılamaz** (JDK 21/Gradle/Fabric-Mojang depoları erişilemez). |
 | GitHub Actions `Build` | Java 21 javac, JUnit, shader, sanal istemci ve dünya duman testleri | Push sonrası tetiklenir. Son koşu (`48365145300`, ebeveyn `08c4e1b`) derleme+test+duman adımlarında yeşildi; yalnızca `actions/upload-artifact` depolama kotası dolu olduğu için kırmızıydı. Bu tur, JUnit özetini `TEST-RESULTS.txt` olarak ve JAR'ı Git blob'u olarak kotasız biçimde yayımlıyor. |
 | Gerçek sunucu testleri | SMP/UHC/Sword/Crystal/Mace botlarının gerçek hedefle savaşı | **Bu ortamda mümkün değil**; oyun istemcisi ve sunucu yok. |
@@ -78,7 +78,7 @@ kanıtlanmadan sürüm notuna "tamamlandı" yazılmamalıdır.
   olmadığı için geri alındı; modül listesi değiştirilmedi.)
 
 ### 7. Derleme/test
-- Yerel doğrulama: ECJ ile **1494 dosya 0 hata**, testlerde **73/78** (yukarıdaki tabloya bakın).
+- Yerel doğrulama: ECJ ile **1494 dosya 0 hata**, testlerde **75/78 + 1 atlandı** (yukarıdaki tabloya bakın).
   Bu turda yakalanan gerçek hata: `CillopsRig` içinde `apply` ile `applyPosed` aşırı yükleme
   çakışması (derleyici + `CillopsRigTest` yakaladı).
 - ECJ'nin Java 17 kuralı gereği nitelikli `case` etiketleri (`InputUtil.Type.KEYSYM`,

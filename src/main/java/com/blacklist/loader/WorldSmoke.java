@@ -422,8 +422,14 @@ public final class WorldSmoke {
                 if (!character.isEnabled()) character.setEnabled(true);
             }
             ++travelTicks;
-            if (travelTicks == 8 && characterDrawn && characterSmokeIndex == 0) screenshotPending = "world-character-batman.png";
-            if (travelTicks == 8 && characterDrawn && label.equals("SpongeBob")) screenshotPending = "world-character-spongebob.png";
+            // Models finish loading at different speeds (SpongeBob parses ~30k triangles),
+            // so capture as soon as the current model has actually drawn. Capturing on a
+            // fixed tick silently skipped the screenshot whenever loading ran late.
+            boolean wantedShot = characterSmokeIndex == 0 || label.equals("SpongeBob");
+            if (wantedShot && characterDrawn && travelTicks >= 8 && travelTicks < 12) {
+                screenshotPending = characterSmokeIndex == 0 ? "world-character-batman.png"
+                        : "world-character-spongebob.png";
+            }
             if (travelTicks >= 12 && characterDrawn) {
                 BlacklistLog.info("Smoke", "Character model rendered: {}", label);
                 travelTicks = 0;
