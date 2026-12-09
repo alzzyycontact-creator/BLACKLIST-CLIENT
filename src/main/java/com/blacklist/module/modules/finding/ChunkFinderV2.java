@@ -6,7 +6,6 @@ import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.EspStyle;
 import com.blacklist.render.RenderServices;
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -102,7 +101,10 @@ public final class ChunkFinderV2 extends Module {
 
     private static boolean hasFullHive(WorldChunk chunk) {
         for (ChunkSection section : chunk.getSectionArray()) {
-            if (section != null && !section.isEmpty() && section.getBlockStateContainer().hasAny(ChunkFinderV2::fullHive)) return true;
+            if (section == null || section.isEmpty() || !section.getBlockStateContainer().hasAny(ChunkFinderV2::fullHive)) continue;
+            for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) {
+                if (fullHive(section.getBlockState(x, y, z))) return true;
+            }
         }
         return false;
     }
