@@ -187,3 +187,55 @@ noktası** ile yapılıyor (5 paketin yalnızca 2'sinde `blade` adlı kemik var)
 8. Bıçak animasyonlarını (`KnifeClipButterfly`, `KnifeClipM9`, `KnifeClipStiletto`,
    `KnifeInspectClip`, `SwordInspect`) portla.
 9. Kullanılmayan/tekrar eden modülleri birleştir (174 modül var).
+
+## Oturum 2 — 2026-12-09 (commit 257635c)
+
+### Önemli mimari düzeltme (önceki oturumun hatası)
+
+Önceki oturumda "asset namespace ikiye bölünmüş" diye 13 çağrı yeri
+`assets/blacklist-client` → `assets/blacklist` yapıldı. **Bu yanlıştı ve geri
+alındı.** Gerçek mimari:
+
+- `build.gradle` → `sourceSets.main.resources.exclude 'assets/blacklist/**'`
+- `processResources` → `from('src/main/resources/assets/blacklist'){into 'assets/blacklist-client'}`
+
+Yani kaynak ağacındaki `assets/blacklist` kasıtlı olarak JAR'da
+`assets/blacklist-client` olarak yayınlanıyor. İstemcinin `blacklist-client`
+ID'leri **doğruydu**. `0829ca7` ve `4042bee` revert edildi (`462c7fd`).
+
+### Gerçek hata ve düzeltmesi
+
+`EmoteCatalog.Entry.icon()` ve `music()` içinde `file.replace(".json", ".png")`
+kullanılıyordu. Converted klipler `cillops_x.json.gz` adıyla geldiği için sonuç
+`cillops_x.json.png` oluyordu → tekerlek **magenta kare** çiziyordu.
+
+Düzeltme: önce `.json.gz`, sonra `.json` sökülsün (`310e0e8`).
+
+Ayrıca 5 emote için hiç ikon yoktu; aynı gri paletle 192×192 karo üretildi
+(`tools/draw_emote_icons.py`, commit `257635c`).
+
+### Bu ikonlar hakkında dürüst not
+
+Elle yapılmış 9 ikon gerçek 3B blok figür render'ı. Cillops klipleri için
+figürü kliplerin kendi keyframe'lerinden render etmeyi denedim (dans
+koreografisi 90°+ açılar içeriyor, blok model dağılıyor). Bu yol bırakıldı;
+onun yerine harf + kısa etiketli sade karolar kullanıldı. Kalıcı çözüm:
+oyun içi `KnifePreviewPicture` benzeri bir 3B önizleme veya Cillops'un kendi
+`EmoteWheelScreen.drawModel` yaklaşımı.
+
+### Doğrulama
+- CI run **48422930570** @ `310e0e8`: **tüm adımlar yeşil**
+  (Build with Gradle, JUnit, sky shader, client smoke, FOV/cameras, knife smoke).
+- JAR: **28,397,465 B**, SHA256 `a52e283965ce26c11ea6f864111d1670ca3789e279685dcc65485fdde9abf923`
+  (3 CI blob'undan birleştirildi, SHA birebir eşleşti).
+- Windows lyrics workflow `48422930573`: success.
+
+### Yedekler
+- GitHub: `257635c` — `origin/arena/904e3f0c-blacklist-client`
+- Drive git bundle (53 MB): bkz. bir sonraki satır
+- Drive JAR: yüklenecek
+
+### Ders
+`src/main/resources` altındaki bir dosyanın JAR'daki yolu, `.gitignore` veya
+sourceSets kuralları yüzünden kaynak ağacındaki yoluyla aynı olmayabilir.
+"Dosya yok" teşhisi koymadan önce `build.gradle`'ın resource bloklarını oku.
