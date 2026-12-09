@@ -295,8 +295,14 @@ implements WorkspaceHost {
         var prefs = MenuServices.preferences();
         com.google.gson.JsonObject saved = prefs.save();
         var loaded = com.blacklist.config.MenuPreferences.load(saved);
-        if (!prefs.panelColumns.equals(loaded.panelColumns)) {
-            throw new IllegalStateException("Panel Menu column positions did not survive save/load");
+        // int[] values are compared by content: Map.equals would compare identities.
+        if (!prefs.panelColumns.keySet().equals(loaded.panelColumns.keySet())) {
+            throw new IllegalStateException("Panel Menu column categories did not survive save/load");
+        }
+        for (var entry : prefs.panelColumns.entrySet()) {
+            if (!java.util.Arrays.equals(entry.getValue(), loaded.panelColumns.get(entry.getKey()))) {
+                throw new IllegalStateException("Panel Menu column positions did not survive save/load: " + entry.getKey());
+            }
         }
         if (prefs.panelColumns.isEmpty()) {
             throw new IllegalStateException("Panel Menu columns were never persisted after a drag");

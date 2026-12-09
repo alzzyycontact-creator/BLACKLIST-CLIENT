@@ -72,8 +72,18 @@ jobs:
             sha=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/evidence.json --jq .sha 2>/dev/null) || return 0
             echo "$key=$sha" >> "EVIDENCE.txt"
           }
+          # A single ~47 MB JAR blob would exceed the Git blobs request limit, so
+          # store it as ordered 12 MB chunks exactly like the smoke evidence step.
+          store_jar() {
+            local jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+            [ -f "$jar" ] || return 0
+            split -b 12000000 -d -a 2 "$jar" /tmp/evidence-jar-part-
+            for part in /tmp/evidence-jar-part-*; do
+              store "jarpart${part##*-}" "$part"
+            done
+          }
           rm -f EVIDENCE.txt
-          store jar "build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+          store_jar
           store testresults "TEST-RESULTS.txt"
           if [ -d build/test-results/test ]; then
             tar czf /tmp/test-results.tgz build/test-results/test 2>/dev/null && store testxml /tmp/test-results.tgz
