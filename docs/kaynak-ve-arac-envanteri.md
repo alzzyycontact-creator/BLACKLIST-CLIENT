@@ -25,3 +25,7 @@ Java/JDK bu ortamda bulunmuyor. GitHub release asset indirmeleri izin verilmeyen
 ## Cillops panel arayüzü (kısmi uyarlama)
 
 Cillops `PanelGuiScreen` bytecode'unda 118 birimlik sürüklenebilir kategori sütunları, katlanır başlıklar, sol tıkla modül değiştirme, sağ tıkla ayar açma, arama ve yapılandırma düğmesi tespit edildi. Blacklist'te mevcut düzenleri değiştirmeden **Settings → ClickGUI → Menu → Panel Menu** seçeneği altında bu etkileşimlerin bir uyarlaması eklenmiştir. Ayarlar ve HUD/config işlemleri Blacklist'in mevcut sistemlerine bağlıdır. Bu, orijinal sınıfın ve bütün görsel efektlerin/değişik ayar türlerinin birebir taşındığı anlamına gelmez; oyun içi test sonucu ayrıca kontrol edilmelidir. Sütun konumları oturum içindedir, profil dosyasına kaydedilmez.
+
+## Cillops karakter model varlıkları
+
+Cillops Free JAR içinde `assets/cillops/models/skins/` altında 3B model JSON'ları ve PNG dokuları da bulunuyor (örneğin Batman, Bonnie, Charizard, Dancing Banana, SpongeBob ve Tung Tung Sahur). JSON'lar kemikler, ağırlıklar, üçgenler ve UV verileri içeriyor; bunlar normal Minecraft 64×64 oyuncu skin PNG'leri değil. Blacklist'in mevcut `CharacterBody` arayüzü yalnızca mevcut Sahur/Banana yolunu destekliyor. Bu varlıkları dosya adıyla seçime eklemek onları çalışır hâle getirmez: genel iskelet/mesh renderer, animasyon ve el bağlantıları uyarlanmalı, kullanıcı tarafından sağlanan arşiv için dağıtım izinleri doğrulanmalıdır. Bu nedenle henüz taşınmış olarak sayılmıyorlar.
