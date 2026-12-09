@@ -77,6 +77,13 @@ extends WorkspaceView {
         super("Interface");
     }
 
+    void smokeReveal(Component component) {
+        this.layout();
+        this.focusChanged(component);
+        this.Y.reset(this.scroll);
+        this.layout();
+    }
+
     boolean hudSection() {
         return this.P.equals("HUD");
     }

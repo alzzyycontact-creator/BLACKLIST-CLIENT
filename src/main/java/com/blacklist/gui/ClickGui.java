@@ -399,8 +399,7 @@ implements WorkspaceHost {
         var menu = (com.blacklist.gui.component.SettingControl)this.J.content.stream()
                 .filter(c -> c instanceof com.blacklist.gui.component.SettingControl sc && sc.smokeMenuSelector())
                 .findFirst().orElseThrow();
-        this.J.layout();
-        this.J.focusChanged(menu);
+        this.J.smokeReveal(menu);
         var menuPoint = this.H.transformPosition(menu.x + menu.width / 2f, menu.y + menu.height / 2f, new Vector2f());
         var menuClick = new Click(menuPoint.x, menuPoint.y, new net.minecraft.client.input.MouseInput(0, 0));
         this.mouseClicked(menuClick, false); this.mouseReleased(menuClick);
