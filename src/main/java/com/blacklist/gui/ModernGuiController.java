@@ -1185,7 +1185,8 @@ final class ModernGuiController {
         List<ModuleCategory> cats = new ArrayList<>(bridge.visibleCategories());
         cats.remove(ModuleCategory.FAVORITES);
         int perPage = Math.max(1, (winW - 12 + 8) / 126);
-        cillopsPageOffset = Math.clamp(cillopsPageOffset, 0, Math.max(0, cats.size() - perPage));
+        int lastPage = cats.isEmpty() ? 0 : ((cats.size() - 1) / perPage) * perPage;
+        cillopsPageOffset = Math.clamp((cillopsPageOffset / perPage) * perPage, 0, lastPage);
         int shown = Math.min(perPage, cats.size() - cillopsPageOffset);
         int startX = winX + (winW - (shown * 118 + Math.max(0, shown - 1) * 8)) / 2;
         for (int i = 0; i < shown; i++) {
@@ -1198,11 +1199,11 @@ final class ModernGuiController {
         }
         if (cillopsPageOffset > 0) {
             drawSmallArrow(ctx, winX, winY + winH - 25, 18, 20, "<", mouseX, mouseY, acc,
-                    () -> cillopsPageOffset--);
+                    () -> cillopsPageOffset = Math.max(0, cillopsPageOffset - perPage));
         }
         if (cillopsPageOffset + shown < cats.size()) {
             drawSmallArrow(ctx, winX + winW - 18, winY + winH - 25, 18, 20, ">", mouseX, mouseY, acc,
-                    () -> cillopsPageOffset++);
+                    () -> cillopsPageOffset = Math.min(lastPage, cillopsPageOffset + perPage));
         }
         if (modalInspectorOpen && glassInspectorActive && bridge.selectedModule() != null) {
             int fill = light ? 0xEEF4F5FA : 0xEB121420;
