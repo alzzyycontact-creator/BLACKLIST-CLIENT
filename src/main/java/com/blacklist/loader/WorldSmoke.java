@@ -14,6 +14,8 @@ public final class WorldSmoke {
     private static int stage;
     private static long started;
     private static int travelTicks;
+    private static int botSmokeIndex;
+    private static com.blacklist.module.modules.bot.NobleBotModule[] botSmokeModules;
     private static boolean fogComposed;
     private static boolean containerBrandRendered;
     public static void containerBrandRendered() {
@@ -355,7 +357,33 @@ public final class WorldSmoke {
                     throw new IllegalStateException("Mace PvP Bot did not release its engine");
                 }
                 BlacklistLog.info("Smoke", "Mace PvP Bot lifecycle passed");
-                stage = 99; client.scheduleStop();
+                botSmokeModules = new com.blacklist.module.modules.bot.NobleBotModule[]{
+                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SmpBot.class),
+                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.UhcBot.class),
+                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class),
+                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.CrystalPvPBot.class)
+                };
+                botSmokeIndex = 0;
+                travelTicks = 0;
+                stage = 59;
+            }
+        } else if (stage == 59) {
+            var bot = botSmokeModules[botSmokeIndex];
+            if (bot == null) throw new IllegalStateException("A requested bot was not registered");
+            if (travelTicks == 0) {
+                bot.setEnabled(true);
+                if (!bot.isRuntimeActive()) throw new IllegalStateException(bot.getName() + " failed to enable");
+            }
+            if (++travelTicks >= 10) {
+                if (!bot.isRuntimeActive()) throw new IllegalStateException(bot.getName() + " failed during idle ticks");
+                bot.setEnabled(false);
+                if (bot.isEnabled() || bot.isRuntimeActive()) throw new IllegalStateException(bot.getName() + " failed to disable");
+                BlacklistLog.info("Smoke", "Bot idle lifecycle passed: {}", bot.getName());
+                travelTicks = 0;
+                if (++botSmokeIndex == botSmokeModules.length) {
+                    stage = 99;
+                    client.scheduleStop();
+                }
             }
         }
     }

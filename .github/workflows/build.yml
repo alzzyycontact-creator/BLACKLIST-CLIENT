@@ -113,6 +113,9 @@ jobs:
           grep -q '\[Blacklist/Smoke\] SMP Bot registered with Noble modes and 15 combat options' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Mace PvP Bot enabled and excluded the Sword PvP Bot' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Mace PvP Bot lifecycle passed' world-smoke.log
+          for bot in 'SMP Bot' 'UHC Bot' 'Sword PvP Bot' 'Crystal PvP Bot'; do
+            grep -Fq "[Blacklist/Smoke] Bot idle lifecycle passed: $bot" world-smoke.log
+          done
           grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
