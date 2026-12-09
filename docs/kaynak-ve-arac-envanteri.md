@@ -21,3 +21,7 @@ Aşağıdaki GitHub projeleri `.cache/tools/` altında kaynak olarak indirildi; 
 - Projedeki `tools/deobfuscate_mc.py` ve `tools/yarn_convert.py`, Minecraft isim eşleştirmesi için yardımcı araçlardır; özel istemci obfuscation'ını otomatik çözmezler. Girdi dosyalarını değiştirebileceklerinden yalnızca kopyada çalıştırılmalıdır.
 
 Java/JDK bu ortamda bulunmuyor. GitHub release asset indirmeleri izin verilmeyen release-assets hostuna yönlendirildiği için başarısız oldu; Vineflower ikili sürümü kurulmadı. Gradle testleri ve oyun içi doğrulama henüz çalıştırılmadı.
+
+## Cillops panel arayüzü (kısmi uyarlama)
+
+Cillops `PanelGuiScreen` bytecode'unda 118 birimlik sürüklenebilir kategori sütunları, katlanır başlıklar, sol tıkla modül değiştirme, sağ tıkla ayar açma, arama ve yapılandırma düğmesi tespit edildi. Blacklist'te mevcut düzenleri değiştirmeden **Settings → Layout → Cillops Panels** seçeneği altında bu etkileşimlerin bir uyarlaması eklenmiştir. Ayarlar ve HUD/config işlemleri Blacklist'in mevcut sistemlerine bağlıdır. Bu, orijinal sınıfın ve bütün görsel efektlerin/değişik ayar türlerinin birebir taşındığı anlamına gelmez; oyun içi test sonucu ayrıca kontrol edilmelidir. Sütun konumları oturum içindedir, profil dosyasına kaydedilmez.

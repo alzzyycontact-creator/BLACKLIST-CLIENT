@@ -48,7 +48,7 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels", "Classic");
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Liquid Glass", "Category Panels", "Cillops Panels", "Classic");
     public String clickGuiLayout = "Liquid Glass";
     static final int CLICK_GUI_LAYOUT_REVISION = 1;
     public String clickGuiAnimation = "Fade";

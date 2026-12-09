@@ -331,7 +331,7 @@ extends WorkspaceView {
             PostEffects.radius = d.floatValue();
         });
         this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
-        ModeSetting layoutSetting = new ModeSetting("Layout", "Choose between Liquid Glass (3-column), Category Panels (multi-column), or Classic sidebar", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
+        ModeSetting layoutSetting = new ModeSetting("Layout", "Choose a ClickGUI layout, including Cillops-style panels", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
         layoutSetting.onChange(string -> this.r(() -> {
             menuPreferences.clickGuiLayout = string;
         }));

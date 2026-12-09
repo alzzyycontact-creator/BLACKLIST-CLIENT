@@ -154,6 +154,12 @@ final class ModernGuiController {
     private final Map<ModuleCategory, int[]> panelBounds = new HashMap<>();
     private final Set<Module> expandedInline = new HashSet<>();
     private int panelPageOffset = 0;
+    // Cillops-style columns have independent positions and folding state.
+    private final Map<ModuleCategory, int[]> cillopsPositions = new HashMap<>();
+    private final Set<ModuleCategory> cillopsFolded = new HashSet<>();
+    private ModuleCategory draggingColumn;
+    private double columnGrabX, columnGrabY;
+    private int cillopsPageOffset;
     private NumberSetting draggingSlider;
     private KeybindSetting listeningKeybind;
     private boolean modalInspectorOpen;
@@ -185,7 +191,11 @@ final class ModernGuiController {
     }
 
     static boolean isPanelsLayout(MenuPreferences prefs) {
-        return prefs != null && "Category Panels".equals(prefs.clickGuiLayout);
+        return prefs != null && ("Category Panels".equals(prefs.clickGuiLayout) || isCillopsLayout(prefs));
+    }
+
+    static boolean isCillopsLayout(MenuPreferences prefs) {
+        return prefs != null && "Cillops Panels".equals(prefs.clickGuiLayout);
     }
 
     private static int accent(boolean light) {
@@ -310,11 +320,17 @@ final class ModernGuiController {
         int searchW = Math.clamp(barW / 6, 98, 140);
         search.visible = true;
         search.radius = 6;
-        search.bounds(barX + barW - searchW - 92, winY + 5, searchW);
-        search.height = 22;
+        if (isCillopsLayout(MenuServices.preferences())) {
+            searchW = Math.min(170, Math.max(90, winW - 170));
+            search.bounds(winX + (winW - searchW - 78) / 2, winY + 5, searchW);
+            search.height = 20;
+        } else {
+            search.bounds(barX + barW - searchW - 92, winY + 5, searchW);
+            search.height = 22;
+        }
 
         glassInspectorActive = false;
-        if ("COSMETICS".equals(panelsTopTab)) {
+        if (!isCillopsLayout(MenuServices.preferences()) && "COSMETICS".equals(panelsTopTab)) {
             SwordModels sm = SwordModels.getInstance();
             if (bridge.selectedModule() == null && sm != null) {
                 bridge.selectModule(sm);
@@ -366,6 +382,10 @@ final class ModernGuiController {
         int acc = accent(light);
         String page = bridge.page();
 
+        if (isCillopsLayout(prefs) && "Modules".equals(page)) {
+            renderCillopsPanels(ctx, mouseX, mouseY, delta, acc, light);
+            return;
+        }
         if (isPanelsLayout(prefs) && "Modules".equals(page)) {
             renderCategoryPanels(ctx, mouseX, mouseY, delta, acc, light);
             return;
@@ -1145,6 +1165,120 @@ final class ModernGuiController {
         }
     }
 
+    /**
+     * Blacklist adaptation of the separate Cillops panel interface: compact,
+     * independently movable and collapsible columns, rather than replacing any
+     * of the existing layouts. Settings are backed by Blacklist's own modules.
+     */
+    private void renderCillopsPanels(DrawContext ctx, int mouseX, int mouseY, float delta, int acc, boolean light) {
+        panelBounds.clear();
+        TextField search = bridge.searchField();
+        if (search.visible) search.render(ctx, mouseX, mouseY);
+        int searchW = Math.min(170, Math.max(90, winW - 170));
+        int searchX = winX + (winW - searchW - 78) / 2;
+        drawPillButton(ctx, searchX + searchW + 6, winY + 5, 72, 20, "Configs", "folder", false,
+                mouseX, mouseY, acc, () -> bridge.openPage("Configs"));
+        drawPillButton(ctx, winX + 4, winY + 5, 65, 20, "HUD", "panels-top-left", false,
+                mouseX, mouseY, acc, () -> bridge.openPage("HUD Editor"));
+        drawIconChip(ctx, winX + winW - 24, winY + 5, 20, 20, "x", false, mouseX, mouseY, acc, bridge::closeGui);
+
+        List<ModuleCategory> cats = new ArrayList<>(bridge.visibleCategories());
+        cats.remove(ModuleCategory.FAVORITES);
+        int perPage = Math.max(1, (winW - 12 + 8) / 126);
+        cillopsPageOffset = Math.clamp(cillopsPageOffset, 0, Math.max(0, cats.size() - perPage));
+        int shown = Math.min(perPage, cats.size() - cillopsPageOffset);
+        int startX = winX + (winW - (shown * 118 + Math.max(0, shown - 1) * 8)) / 2;
+        for (int i = 0; i < shown; i++) {
+            ModuleCategory cat = cats.get(cillopsPageOffset + i);
+            int defaultX = startX + i * 126;
+            int[] pos = cillopsPositions.computeIfAbsent(cat, ignored -> new int[]{defaultX, winY + 34});
+            pos[0] = Math.clamp(pos[0], winX, winX + winW - 118);
+            pos[1] = Math.clamp(pos[1], winY + 29, winY + winH - 20);
+            drawCillopsColumn(ctx, cat, pos[0], pos[1], mouseX, mouseY, acc, light);
+        }
+        if (cillopsPageOffset > 0) {
+            drawSmallArrow(ctx, winX, winY + winH - 25, 18, 20, "<", mouseX, mouseY, acc,
+                    () -> cillopsPageOffset--);
+        }
+        if (cillopsPageOffset + shown < cats.size()) {
+            drawSmallArrow(ctx, winX + winW - 18, winY + winH - 25, 18, 20, ">", mouseX, mouseY, acc,
+                    () -> cillopsPageOffset++);
+        }
+        if (modalInspectorOpen && glassInspectorActive && bridge.selectedModule() != null) {
+            int fill = light ? 0xEEF4F5FA : 0xEB121420;
+            Render2D.rect(ctx, winX, winY, winW, winH, 0x8805060B);
+            GlassUi.round(ctx, glassInspectorX, glassInspectorY, glassInspectorW, glassInspectorH, 8, fill);
+            RoundedUi.rim(ctx, glassInspectorX, glassInspectorY, glassInspectorW, glassInspectorH, 8, acc, alpha(acc, 120));
+            ctx.enableScissor(glassInspectorX + 2, glassInspectorY + 2, glassInspectorX + glassInspectorW - 2, glassInspectorY + glassInspectorH - 2);
+            try {
+                bridge.inspector().render(ctx, mouseX, mouseY, delta);
+            } finally {
+                ctx.disableScissor();
+            }
+            drawIconChip(ctx, glassInspectorX + glassInspectorW - 26, glassInspectorY + 6, 20, 20, "x", false,
+                    mouseX, mouseY, acc, () -> modalInspectorOpen = false);
+            bridge.inspector().renderPopup(ctx, mouseX, mouseY);
+        }
+    }
+
+    private void drawCillopsColumn(DrawContext ctx, ModuleCategory cat, int x, int y,
+                                   int mouseX, int mouseY, int acc, boolean light) {
+        final int w = 118, header = 20;
+        List<Module> modules = bridge.modulesFor(cat, bridge.searchQuery());
+        int total = 4;
+        for (Module mod : modules) {
+            total += 16;
+            if (expandedInline.contains(mod)) total += measureInlineSettingsHeight(mod);
+        }
+        boolean folded = cillopsFolded.contains(cat);
+        int body = folded ? 0 : Math.min(total, Math.max(0, winY + winH - y - header - 6));
+        int scroll = Math.clamp(panelScroll.getOrDefault(cat, 0), 0, Math.max(0, total - body));
+        panelScroll.put(cat, scroll);
+        panelContentH.put(cat, total);
+        panelBounds.put(cat, new int[]{x, y, w, header + body});
+        GlassUi.round(ctx, x, y, w, header + body, 6, light ? 0xEEF4F5FA : 0xEB121420);
+        RoundedUi.rim(ctx, x, y, w, header + body, 6, alpha(Theme.BORDER, 150), alpha(Theme.BORDER, 100));
+        UiIcons.draw(ctx, UiIcons.named(cat.icon), x + 7, y + 5, 10, acc);
+        FontManager.uiDraw(ctx, FontManager.uiEllipsis(cat.label, w - 44, FontManager.Role.HELP),
+                x + 21, y + 5, Theme.TEXT, FontManager.Role.HELP);
+        FontManager.uiDraw(ctx, folded ? "+" : "−", x + w - 15, y + 5, Theme.MUTED, FontManager.Role.HELP);
+        if (!modalInspectorOpen) {
+            hitZones.add(new HitZone(x, y, w - 20, header, () -> {
+                draggingColumn = cat;
+                columnGrabX = mouseX - x;
+                columnGrabY = mouseY - y;
+            }, () -> { if (!cillopsFolded.remove(cat)) cillopsFolded.add(cat); }));
+            hitZones.add(new HitZone(x + w - 20, y, 20, header,
+                    () -> { if (!cillopsFolded.remove(cat)) cillopsFolded.add(cat); }, null));
+        }
+        if (body <= 0) return;
+        Render2D.rect(ctx, x + 8, y + header - 1, 35, 1, acc);
+        int top = y + header, bottom = top + body;
+        ctx.enableScissor(x, top, x + w, bottom);
+        try {
+            int row = top + 2 - scroll;
+            for (Module mod : modules) {
+                boolean expanded = expandedInline.contains(mod);
+                if (row + 16 > top && row < bottom) {
+                    boolean hovered = mouseX >= x && mouseX < x + w && mouseY >= Math.max(row, top) && mouseY < Math.min(row + 16, bottom);
+                    if (hovered || mod.isEnabled()) GlassUi.round(ctx, x + 3, row, w - 6, 16, 3,
+                            mod.isEnabled() ? alpha(acc, 38) : alpha(Theme.HOVER, 150));
+                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(mod.getDisplayName(), 80, FontManager.Role.HELP),
+                            x + 7, row + 3, mod.isEnabled() ? Theme.TEXT : Theme.MUTED, FontManager.Role.HELP);
+                    drawToggleSwitch(ctx, x + w - 24, row + 3, 18, 10, mod.isEnabled(), acc);
+                    addClippedHit(x, row, w, 16, top, bottom, () -> {
+                        mod.toggle();
+                        GuiSounds.play(mod.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
+                    }, () -> toggleInlineExpand(mod));
+                }
+                row += 16;
+                if (expanded) row = renderInlineSettings(ctx, mod, x + 5, row, w - 10, acc, light, top, bottom);
+            }
+        } finally {
+            ctx.disableScissor();
+        }
+    }
+
     private void renderCategoryColumn(
             DrawContext ctx, ModuleCategory cat, int x, int y, int w, int h, int mouseX, int mouseY, int acc, boolean light, int cardBg) {
         panelBounds.put(cat, new int[]{x, y, w, h});
@@ -1489,6 +1623,14 @@ final class ModernGuiController {
     }
 
     boolean mouseDragged(Click click, double mx, double my, double dx, double dy) {
+        if (draggingColumn != null && isCillopsLayout(MenuServices.preferences()) && !modalInspectorOpen) {
+            int[] pos = cillopsPositions.get(draggingColumn);
+            if (pos != null) {
+                pos[0] = Math.clamp((int) Math.round(mx - columnGrabX), winX, winX + winW - 118);
+                pos[1] = Math.clamp((int) Math.round(my - columnGrabY), winY + 29, winY + winH - 20);
+            }
+            return true;
+        }
         if (draggingSlider != null) {
             for (SliderHit sh : sliderHits) {
                 if (sh.setting() == draggingSlider) {
@@ -1519,6 +1661,7 @@ final class ModernGuiController {
     }
 
     void mouseReleased(Click click) {
+        draggingColumn = null;
         draggingSlider = null;
         draggingPlayerStage = false;
         if (draggingKnifeStage && !knifeDragMoved) {
@@ -1551,12 +1694,12 @@ final class ModernGuiController {
             return bridge.inspector().mouseScrolled(mx, my, horiz, vert);
         }
         MenuPreferences prefs = MenuServices.preferences();
-        if (isPanelsLayout(prefs) && "MODULES".equals(panelsTopTab)) {
+        if (isPanelsLayout(prefs) && (isCillopsLayout(prefs) || "MODULES".equals(panelsTopTab))) {
             for (Map.Entry<ModuleCategory, int[]> e : panelBounds.entrySet()) {
                 int[] b = e.getValue();
                 if (mx >= b[0] && mx < b[0] + b[2] && my >= b[1] && my < b[1] + b[3]) {
                     int next = panelScroll.getOrDefault(e.getKey(), 0) - (int) Math.round(vert * 24.0);
-                    int max = Math.max(0, panelContentH.getOrDefault(e.getKey(), 0) - (b[3] - 32));
+                    int max = Math.max(0, panelContentH.getOrDefault(e.getKey(), 0) - (b[3] - (isCillopsLayout(prefs) ? 20 : 32)));
                     panelScroll.put(e.getKey(), Math.clamp(next, 0, max));
                     return true;
                 }
