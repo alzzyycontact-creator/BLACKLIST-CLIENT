@@ -67,7 +67,8 @@ class CillopsRigTest {
     }
 
     @Test void airborneFootingKeepsLegsStill() {
-        assertEquals(0f, CillopsRig.limbTarget(CillopsRig.Role.LEFT_LEG, 0f));
+        // Zero swing multiplies to -0.0f; JUnit compares raw float bits without a delta.
+        assertEquals(0f, CillopsRig.limbTarget(CillopsRig.Role.LEFT_LEG, 0f), 0.0001f);
         assertEquals(0.8f, CillopsRig.limbTarget(CillopsRig.Role.RIGHT_LEG, 1f), 0.0001f);
         assertEquals(-0.8f, CillopsRig.limbTarget(CillopsRig.Role.LEFT_LEG, 1f), 0.0001f);
         assertEquals(0.6f, CillopsRig.limbTarget(CillopsRig.Role.LEFT_ARM, 1f), 0.0001f);
