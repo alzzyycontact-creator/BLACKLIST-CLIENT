@@ -22,7 +22,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.client.MinecraftClient;
 
 public final class be {
-    private static final String r = "/assets/blacklist-client/knives/";
+    private static final String r = "/assets/blacklist/knives/";
     static final String[] U = new String[]{"galaxy_clouds", "galaxy_glow", "galaxy_stars"};
     private static final EnumMap<KnifeKind, i> L = new EnumMap(KnifeKind.class);
     private static boolean v;
@@ -79,7 +79,7 @@ public final class be {
             }
         }
         try {
-            V = i.G(be.class.getResourceAsStream("/assets/blacklist-client/knives/dress_watch_slim.bin")).v(L.get(KnifeKind.WATCH), "case");
+            V = i.G(be.class.getResourceAsStream("/assets/blacklist/knives/dress_watch_slim.bin")).v(L.get(KnifeKind.WATCH), "case");
         }
         catch (IOException iOException) {
             L.remove(KnifeKind.WATCH);

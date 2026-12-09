@@ -147,7 +147,7 @@ public final class gm {
         wy.x x;
 
         y(String string) {
-            this.J = Identifier.of("blacklist-client", "crosshair/" + string);
+            this.J = Identifier.of("blacklist", "crosshair/" + string);
         }
     }
 

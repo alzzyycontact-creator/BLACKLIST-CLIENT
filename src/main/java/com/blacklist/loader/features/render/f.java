@@ -26,7 +26,7 @@ import net.minecraft.client.MinecraftClient;
 
 public final class f
 extends a {
-    private static final Identifier N = Identifier.of("blacklist-client", "textures/sky/nebula/nebula_clouds.png");
+    private static final Identifier N = Identifier.of("blacklist", "textures/sky/nebula/nebula_clouds.png");
     private ResourceTexture r;
 
     public f() {

@@ -37,6 +37,10 @@ KNIVES = {
     'karambit': ('classics', 'karambit'),
 }
 
+# Bones that exist only to anchor the model in a hand or a camera; never drawn.
+HELPER_BONES = {'camera', 'positioning', 'ground', 'fixed', 'constraint',
+                'thirdperson_hand', 'refit_view', 'iron_view', 'idle_view'}
+
 # Bedrock face -> outward normal and the corner order used for the two triangles.
 FACES = {
     'north': ((0, 0, -1), lambda s: ((s[0], s[1], s[2]), (s[0] + s[3], s[1], s[2]), (s[0] + s[3], s[1] + s[4], s[2]), (s[0], s[1] + s[4], s[2]))),
@@ -106,6 +110,14 @@ def convert(asset, pack, stem):
     blade_sum, grip_sum = np.zeros(3), np.zeros(3)
     blade_count, grip_count = 0, 0
     for bone in model['bones']:
+        # Bedrock rigs carry invisible helper cubes (righthand_pos / lefthand_pos,
+        # camera and view anchors). They are 12 units tall against a ~6 unit knife and
+        # exist only to place the model in the hand, so rendering them produced the
+        # giant black slab seen in game. Cillops' own KnifeRig uses named blade and
+        # handle bones only; do the same.
+        if 'hand' in bone['name'] or bone['name'].endswith('_pos') or 'view' in bone['name'] \
+                or bone['name'] in HELPER_BONES:
+            continue
         matrix = world(bone['name'])
         for cube in bone.get('cubes', []):
             corners = cube_vertices(cube)
@@ -151,43 +163,76 @@ def convert(asset, pack, stem):
     high = all_points.max(axis=0)
     centre = (low + high) / 2
 
-    # The blade must point along +Y, matching the existing .bin meshes. Pick the axis
-    # from the blade-vs-grip centroids, which is stable even for angled handles.
+    # The blade must point along +Y and the grip must end up at Y=0, matching the
+    # reference meshes. Bedrock knives are modelled with the blade aiming DOWN -Y
+    # from the hand, so the raw centroid difference points the wrong way; always
+    # build the frame so the grip lands at the origin afterwards.
     if blade_count and grip_count:
         direction = (blade_sum / blade_count) - (grip_sum / grip_count)
     else:
         direction = high - low
     axis = int(np.argmax(np.abs(direction)))
-    sign = 1.0 if direction[axis] >= 0 else -1.0
-    # axis -> Y, (axis+1) -> X, (axis+2) -> Z, keeping a right-handed frame.
-    order = {axis: 1, (axis + 1) % 3: 0, (axis + 2) % 3: 2}
+    # Blade end goes to +Y: remember which end of the source axis the blade is on.
+    blade_tip_high = direction[axis] >= 0
     matrix = np.zeros((3, 3))
-    matrix[order[0], 0] = sign if order[0] == 0 else 1.0
-    matrix[order[1], 1] = 1.0
-    matrix[order[2], 2] = 1.0 if sign > 0 else 1.0
-    # Simpler and always right-handed: swap the two non-blade axes if the determinant
-    # flips, then scale so the longest side matches the reference knife length.
+    matrix[1, axis] = 1.0 if blade_tip_high else -1.0
+    others = [i for i in range(3) if i != axis]
+    matrix[0, others[0]] = 1.0
+    matrix[2, others[1]] = 1.0
+    # Keep the frame right-handed; flipping X mirrors the texture but never the shape.
     if np.linalg.det(matrix) < 0:
-        matrix[order[1], 1] = -1.0
+        matrix[0, others[0]] = -1.0
+    # Fit the knife into roughly the same box as the previous meshes: about 1.15
+    # units long with the grip at the origin, which is what the first-person
+    # transform in SwordModels expects.
+    
 
+    # The grip is the end nearest the rig's own hand anchor; the blade is the far end.
+    # Some packs have a bone literally called "blade"; the rest (stiletto, butterfly,
+    # karambit) do not, so decide from the mapped geometry after the frame is built.
+    # Pivot on the handle end of the blade so the grip sits at the origin, exactly
+    # like the reference meshes. The old build centred the whole bounding box, which
+    # pushed the handle out of frame once the helper cubes were dropped.
     def to_local(point):
         return matrix @ (point - centre)
 
     mapped = np.array([to_local(point) for quad in quads for point in quad[0]])
     mapped_low, mapped_high = mapped.min(axis=0), mapped.max(axis=0)
     span_y = mapped_high[1] - mapped_low[1]
-    target = 1.149  # bayonet.bin blade length; keeps every knife at the same scale
+    target = 1.149  # longest knife side in the reference meshes
     scale = target / span_y if span_y > 1e-6 else 1.0
+    # The loader rejects any coordinate past 4.0 (i.java: "if (Math.abs(f) > 4.0f)
+    # throw"). A knife spans at most ~1.15 units along Y, so this only ever clamps
+    # the off-axis wobble, never the blade itself.
+    MAX = 3.6
+    if span_y * scale > 0:
+        mapped_abs = np.abs(mapped * scale)
+        worst = float(mapped_abs.max())
+        if worst > MAX:
+            scale *= MAX / worst
 
     # Two assembles: the blade carries the tinted part, the body the grip. The
     # renderer only accepts these two names for a knife mesh.
     groups = {'blade': [], 'body': []}
+    # Decide blade vs body in the final local space: the grip sits at Y=0 (the hand
+    # anchor end) and the tip at Y=1.15, so anything past the middle is the blade.
+    # This is the only rule; per-bone names were unreliable because only two of the
+    # five packs ship a bone called "blade".
+    mapped_span = float((mapped * scale)[:, 1].max() - (mapped * scale)[:, 1].min())
+    blade_from = float((mapped * scale)[:, 1].min()) + mapped_span * 0.5
+    quads = [
+        (points, face_uvs, normal,
+         float(np.mean([(to_local(point) * scale)[1] for point in points])) >= blade_from)
+        for (points, face_uvs, normal, _) in quads
+    ]
+    global_low_y = float((mapped * scale)[:, 1].min())
     for points, face_uvs, normal, is_blade in quads:
         bucket = groups['blade' if is_blade else 'body']
         mapped_points = [to_local(point) * scale for point in points]
         normal_local = matrix @ normal
-        low_y = min(point[1] for point in mapped_points)
-        mapped_points = [(point[0], point[1] - low_y - 0.225, point[2]) for point in mapped_points]
+        # One shared offset for the whole mesh; per-quad offsets shattered the knife
+        # into floating pieces once the source models stopped being a single cube.
+        mapped_points = [(point[0], point[1] - global_low_y, point[2]) for point in mapped_points]
         centre_x = sum(point[0] for point in mapped_points) / 4
         centre_z = sum(point[2] for point in mapped_points) / 4
         mapped_points = [(point[0] - centre_x * 0.35, point[1], point[2] - centre_z * 0.35) for point in mapped_points]

@@ -10,7 +10,7 @@ public interface PrismArtwork {
     public static final int SIZE = 32;
 
     public static int[] composeBundled(PrismArtwork prismArtwork) throws IOException {
-        String string = "/assets/blacklist-client/models/prism/";
+        String string = "/assets/blacklist/models/prism/";
         try (InputStream inputStream = PrismArtwork.class.getResourceAsStream(string + "mesh.bin");){
             int[] nArray;
             block13: {

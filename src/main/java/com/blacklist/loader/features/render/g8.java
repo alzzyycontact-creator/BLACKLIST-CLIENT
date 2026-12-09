@@ -86,7 +86,7 @@ public enum g8 {
             this.O = r10;
             return this.O;
         }
-        try (InputStream inputStream = g8.class.getResourceAsStream("/assets/blacklist-client/models/hats/" + this.C.mesh + ".bin");){
+        try (InputStream inputStream = g8.class.getResourceAsStream("/assets/blacklist/models/hats/" + this.C.mesh + ".bin");){
             if (inputStream == null) {
                 throw new IOException("missing resource " + this.C.mesh + ".bin");
             }
@@ -108,7 +108,7 @@ public enum g8 {
 
     public RenderLayer y() {
         if (this.k == null) {
-            this.k = RenderLayer.of("blacklist_china_hat_" + this.z, RenderSetup.builder(wq.U()).texture("Sampler0", Identifier.of("blacklist-client", "models/hats/" + this.z + ".png")).build());
+            this.k = RenderLayer.of("blacklist_china_hat_" + this.z, RenderSetup.builder(wq.U()).texture("Sampler0", Identifier.of("blacklist", "models/hats/" + this.z + ".png")).build());
         }
         if (this.f != (long)PostEffects.resourceGeneration) {
             ShaderManager.check((RenderPipeline)wq.U());

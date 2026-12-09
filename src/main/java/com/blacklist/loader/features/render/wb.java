@@ -38,7 +38,7 @@ public final class wb {
         if (L != null || C) {
             return L;
         }
-        try (InputStream inputStream = wb.class.getResourceAsStream("/assets/blacklist-client/models/hats/dominus.bin");){
+        try (InputStream inputStream = wb.class.getResourceAsStream("/assets/blacklist/models/hats/dominus.bin");){
             if (inputStream == null) {
                 throw new IOException("missing resource");
             }
@@ -90,7 +90,7 @@ public final class wb {
     }
 
     private static final class m {
-        static final RenderLayer Q = RenderLayer.of("blacklist_china_hat_dominus", RenderSetup.builder(wq.U()).texture("Sampler0", Identifier.of("blacklist-client", "models/hats/dominus.png")).build());
+        static final RenderLayer Q = RenderLayer.of("blacklist_china_hat_dominus", RenderSetup.builder(wq.U()).texture("Sampler0", Identifier.of("blacklist", "models/hats/dominus.png")).build());
         static long S = -1L;
 
         private m() {

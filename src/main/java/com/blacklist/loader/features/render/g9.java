@@ -70,7 +70,7 @@ public final class g9 {
     private static String currentSmokeProp = "";
 
     private static Identifier E(String string) {
-        return Identifier.of("blacklist-client", string);
+        return Identifier.of("blacklist", string);
     }
 
     private g9() {

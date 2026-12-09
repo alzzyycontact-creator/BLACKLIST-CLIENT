@@ -19,7 +19,7 @@ import net.minecraft.util.Identifier;
 
 public final class wx {
     private static int L = -1;
-    private static final RenderLayer J = RenderLayer.of("blacklist_snowflakes", RenderSetup.builder(RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "snowflakes")).withFragmentShader(Identifier.of("blacklist-client", "particle/snow")).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(false).withBlend(BlendFunction.TRANSLUCENT).withCull(false).build()).texture("Sampler0", Identifier.of("blacklist-client", "textures/particles/effects.png")).translucent().build());
+    private static final RenderLayer J = RenderLayer.of("blacklist_snowflakes", RenderSetup.builder(RenderPipeline.builder(RenderPipelines.POSITION_TEX_COLOR_SNIPPET).withLocation(Identifier.of("blacklist-client", "snowflakes")).withFragmentShader(Identifier.of("blacklist-client", "particle/snow")).withDepthTestFunction(DepthTestFunction.LEQUAL_DEPTH_TEST).withDepthWrite(false).withBlend(BlendFunction.TRANSLUCENT).withCull(false).build()).texture("Sampler0", Identifier.of("blacklist", "textures/particles/effects.png")).translucent().build());
 
     public static RenderLayer A() {
         if (L != PostEffects.resourceGeneration) {

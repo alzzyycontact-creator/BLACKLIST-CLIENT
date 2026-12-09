@@ -56,7 +56,7 @@ implements CrosshairPainter {
                 drawContext.getMatrices().translate((float)n2, (float)n3);
                 if (d2 != 0.0) drawContext.getMatrices().rotate((float)d2);
                 drawContext.drawTexture(RenderPipelines.GUI_TEXTURED,
-                    Identifier.of("blacklist-client", "textures/gui/logo.png"),
+                    Identifier.of("blacklist", "textures/gui/logo.png"),
                     -n4, -n4, 0.0f, 0.0f, n4 * 2, n4 * 2, 64, 64, 64, 64, UiOpacity.color(n6));
             } finally { drawContext.getMatrices().popMatrix(); }
             return;

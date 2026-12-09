@@ -188,9 +188,25 @@ extends Module {
 
     @Override
     public void onTick() {
-        boolean bl = this.h();
-        this.x = bl;
+        boolean held = this.h();
+        boolean wasHeld = this.x;
+        this.x = held;
         this.I();
+        // The Wheel Key setting has always said "Hold to open the emote wheel"; the
+        // wheel screen was missing from the recovery source drop, so the key did
+        // nothing. Open on the press edge and let the screen close on release.
+        if (held && !wasHeld) {
+            this.openWheel();
+        }
+    }
+
+    /** Opens the radial emote picker unless another screen or no gameplay is active. */
+    private void openWheel() {
+        MinecraftClient client = Emotes.getMc();
+        if (!this.isRuntimeActive() || !this.isInGame() || client == null || client.currentScreen != null) {
+            return;
+        }
+        client.setScreen(new com.blacklist.gui.menu.EmoteWheelScreen(this));
     }
 
     private boolean h() {

@@ -30,7 +30,7 @@ import net.minecraft.resource.Resource;
 import net.minecraft.resource.ResourceManager;
 
 public final class r5 {
-    public static final Identifier u = Identifier.of("blacklist-client", "crosshair/crosshair.png");
+    public static final Identifier u = Identifier.of("blacklist", "crosshair/crosshair.png");
     static final int D = 4096;
     static final int t = 512;
     static final int b = 0x1000000;
@@ -249,7 +249,7 @@ public final class r5 {
         int z = -1;
 
         r(String string) {
-            this.n = Identifier.of("blacklist-client", "crosshair/image-" + string);
+            this.n = Identifier.of("blacklist", "crosshair/image-" + string);
         }
 
         void U(TextureManager textureManager) {
