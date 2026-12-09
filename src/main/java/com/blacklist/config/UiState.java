@@ -41,6 +41,13 @@ public final class UiState {
         return restored;
     }
 
+    /** Preserve all ClickGUI categories, including ones absent from the module enum. */
+    public static String restoreCategory(String name) {
+        if ("WORLD".equals(name)) return "RENDER";
+        if (name != null && Set.of("FAVORITES", "COMBAT", "MOVEMENT", "PLAYER", "RENDER", "VISUALS", "COSMETICS", "BOTS", "BASE_FINDING", "MISC", "DONUT_RIGS").contains(name)) return name;
+        return "RENDER";
+    }
+
     public static JsonObject save() {
         JsonObject jsonObject = new JsonObject();
         jsonObject.addProperty("category", category);
@@ -90,7 +97,7 @@ public final class UiState {
                 JsonElement jsonElement = (JsonElement)entry.getValue();
                 switch ((String)entry.getKey()) {
                     case "category": {
-                        category = jsonElement.getAsString().equals("COSMETICS") ? "COSMETICS" : (jsonElement.getAsString().equals("BASE_FINDING") ? "BASE_FINDING" : (jsonElement.getAsString().equals("MISC") ? "MISC" : (jsonElement.getAsString().equals("DONUT_RIGS") ? "DONUT_RIGS" : (jsonElement.getAsString().equals("WORLD") ? "RENDER" : Category.valueOf(jsonElement.getAsString()).name()))));
+                        category = restoreCategory(jsonElement.getAsString());
                         break;
                     }
                     case "clickGui": {

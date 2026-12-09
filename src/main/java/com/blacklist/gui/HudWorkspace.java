@@ -4,6 +4,8 @@
 package com.blacklist.gui;
 
 import com.blacklist.config.UiState;
+import com.blacklist.config.HudScenes;
+import com.google.gson.JsonObject;
 import com.blacklist.gui.HudEditor;
 import com.blacklist.gui.HudOverlay;
 import com.blacklist.gui.HudPlacement;
@@ -218,12 +220,13 @@ public final class HudWorkspace {
         }
     }
 
-    public record Snapshot(Map<String, UiState.Position> positions, Map<String, UiState.HudStyle> styles, Map<Setting<?>, Object> settings, Map<Module, Boolean> owners) {
+    public record Snapshot(Map<String, UiState.Position> positions, Map<String, UiState.HudStyle> styles, Map<Setting<?>, Object> settings, Map<Module, Boolean> owners, JsonObject scenes) {
         public Snapshot {
             positions = Map.copyOf(positions);
             styles = Map.copyOf(styles);
             settings = Map.copyOf(settings);
             owners = Map.copyOf(owners);
+            scenes = scenes.deepCopy();
         }
 
         public static Snapshot capture() {
@@ -239,7 +242,7 @@ public final class HudWorkspace {
                     linkedHashMap.put(setting, setting.getValue());
                 }
             }
-            return new Snapshot(UiState.positions, UiState.hudStyles, linkedHashMap, linkedHashMap2);
+            return new Snapshot(UiState.positions, UiState.hudStyles, linkedHashMap, linkedHashMap2, HudScenes.save());
         }
 
         private static void restoreSetting(Setting<?> setting, Object object) {
@@ -249,6 +252,7 @@ public final class HudWorkspace {
         }
 
         public void restore() {
+            HudScenes.load(this.scenes);
             UiState.positions.clear();
             UiState.positions.putAll(this.positions);
             UiState.hudStyles.clear();
