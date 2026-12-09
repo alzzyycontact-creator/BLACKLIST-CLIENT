@@ -129,3 +129,61 @@ Bıçaklar mevcut `equip/inspect/attack` rig'ini yeniden kullanıyor (Cillops'un
 - CI'da yakalanıp düzeltilen gerçek hatalar: (1) Panel Menu smoke'u `Map.equals` ile `int[]`
   değerlerini kimlikle karşılaştırıyordu → içerik karşılaştırması; (2) SpongeBob modeli geç
   yüklendiğinde sabit tick'te ekran görüntüsü atlanıyordu → model çizilir çizilmez yakalanıyor.
+
+## Oturum kaydı — 2026-12-09 (commit 0829ca7)
+
+### Bulunan ve düzeltilen kök nedenler
+
+**1. Asset namespace ikiye bölünmüştü.** İstemci bıçakları, emote'ları, şapkaları,
+crosshair'i ve açılış logosunu `assets/blacklist-client/` altında arıyordu; o klasörde
+yalnızca `uhc/tournament-trained.json` var. Dosyaların hepsi `assets/blacklist/`
+altında. Sonuç: bıçaklar vanilla kılıca düşüyordu, emote'lar hiç yüklenmiyordu,
+ikonlar magenta kare çiziyordu. 13 çağrı yeri düzeltildi (`be.java`, `EmoteCatalog.java`,
+`g9.java`, `g8.java`, `wb.java`, `wq.java`, `wy.java`, `PrismArtwork.java`,
+`StartupBrandTexture.java`, `r3.java`, `r5.java`, `f.java`, `v.java`, `wx.java`,
+`rt.java`, `MenuEmoteProps.java`, `CapeTextures.java`, `Render3D.java`,
+`ContainerBrandMixin.java`).
+
+**2. `.json.gz` ikon çözümü.** `entry.icon()` `file.replace(".json",".png")`
+yapıyordu; `cillops_x.json.gz` → `cillops_x.json.png` üretiyordu. Önce `.json.gz`,
+sonra `.json` silinecek şekilde düzeltildi.
+
+**3. Emote tekerleği hiç yazılmamıştı.** `wheelKey` ayarı "Hold to open the emote
+wheel" diyor, `wheelKeyCode()` var, ama çağıran yok. Yeni `EmoteWheelScreen`
+(radyal, 8 dilim, basılı tut → bırak) yazıldı ve `Emotes.onTick()` basış kenarına
+bağlandı.
+
+**4. Emote anında iptal oluyordu.** `r0.Y()` ilk tick'te hareket girdisini görünce
+emote'u kesiyordu. `GRACE_TICKS = 4` eklendi; fade-in boyunca hareket iptal etmiyor.
+
+**5. Bıçaklar dev siyah kütleydi.** Bedrock rig'lerinde `righthand_pos` /
+`lefthand_pos` görünmez el çapaları var: `size=[4,12,4]`, gerçek bıçak ~6 birim.
+Converter bunları da çiziyordu. `HELPER_BONES` filtresi + el/pos/view kemik atlaması
+eklendi. Ayrıca `blade`/`body` ayrımı artık haritalanmış uzayda **tutamak orta
+noktası** ile yapılıyor (5 paketin yalnızca 2'sinde `blade` adlı kemik var).
+
+### Doğrulama (yerel, CI öncesi)
+- `be.java` / `EmoteCatalog.java` / `g9.java` yolları gerçek dosyalarla eşleşiyor.
+- Bıçak vertexleri: `maxcoord 1.15` (yükleyici sınırı 4.0), blade `Y[~0.55,1.15]`,
+  body `Y[0.00,~0.58]` — beş bıçakta da tutarlı.
+- 16 Cillops karakterinin `b3d.gz` + `png` çifti tam.
+
+### Yedekler
+- GitHub: `0829ca7` — `origin/arena/904e3f0c-blacklist-client`
+- Drive git bundle: `1CfwlUO--FyZ3o0BGizI4g76mVnKex-Q5` (53 MB, tam geçmiş)
+- Drive JAR (önceki yeşil build): `1LT45lHPCoutQke4gJbKk0zd0H2k8rraM` (28.4 MB)
+
+### Sıradaki işler (kullanıcı onayı bekliyor)
+1. CI'ı yeşile al, yeni JAR'ı Drive'a koy, eskiyi çöpe taşı.
+2. Cillops emote'larını BL adına çevir (`Cillops Flying` → `BL Flying` vb.).
+3. Cillops'un 10 emote'unu daha al: Take the L, Hoppin Dih, Wizox Ban, Farex Pearl,
+   Twerking, Orange Justice, Passinho, Lush Life, Neon Shuffle, Sidewave
+   (sesler `assets/cillops/sounds/emotes/*.ogg`, toplam 3.4 MB).
+4. Emote seçim ekranını Cillops tarzı tekerlek/3D model önizleme ile güzelleştir.
+5. `CillopsCharacter` 3D model seçimini "Hats" gibi görsel seçici yap.
+6. DonutSmp sekmesini Bots'a taşı (adı görünmesin), Noble botları gerçekten aktar.
+7. Settings → Panel Menü referans görseldeki gibi 7 sütunlu kompakt düzen;
+   değiştirilince menü kapanıp yeniden açılsın.
+8. Bıçak animasyonlarını (`KnifeClipButterfly`, `KnifeClipM9`, `KnifeClipStiletto`,
+   `KnifeInspectClip`, `SwordInspect`) portla.
+9. Kullanılmayan/tekrar eden modülleri birleştir (174 modül var).
