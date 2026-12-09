@@ -46,6 +46,7 @@ public final class CrystalPvPBot extends NobleBotModule {
     private NobleSmpBridge bridge;
     private String selection = "";
     private int cooldown;
+    private int pearlCooldown;
     private String action = "Ready";
 
     public CrystalPvPBot() {
@@ -72,6 +73,8 @@ public final class CrystalPvPBot extends NobleBotModule {
     public void onEnable() {
         if (!claimEngine()) return;
         selection = "";
+        cooldown = 0;
+        pearlCooldown = 0;
         movement.clear();
         BlacklistLog.info("NobleBots", "Crystal PvP Bot enabled");
     }
@@ -86,6 +89,8 @@ public final class CrystalPvPBot extends NobleBotModule {
         PlacementControl.cancel(this);
         InteractionController.cancel(this);
         NobleBotSupport.releaseInputs(MinecraftClient.getInstance());
+        cooldown = 0;
+        pearlCooldown = 0;
         action = "Off";
         status("Off");
     }
@@ -132,6 +137,7 @@ public final class CrystalPvPBot extends NobleBotModule {
         }
         bridge.tick();
         if (cooldown > 0) cooldown--;
+        if (pearlCooldown > 0) pearlCooldown--;
         crystalTick();
         status(bridge.status() + " · " + action);
     }
@@ -155,11 +161,12 @@ public final class CrystalPvPBot extends NobleBotModule {
             action = "Protecting loot";
             return;
         }
-        if (escapePearls.getValue() && player.getHealth() <= 6.0f && distance < 36.0 && count(Items.ENDER_PEARL) > 1) {
+        if (pearlCooldown == 0 && escapePearls.getValue() && player.getHealth() <= 6.0f && distance < 36.0 && count(Items.ENDER_PEARL) > 1) {
             if (select(player, Items.ENDER_PEARL)) {
                 client.doItemUse();
                 action = "Escape pearl";
                 cooldown = 20;
+                pearlCooldown = 20;
                 return;
             }
         }
@@ -171,11 +178,12 @@ public final class CrystalPvPBot extends NobleBotModule {
                 return;
             }
         }
-        if (aggroPearls.getValue() && distance > 16.0 && distance < 144.0 && count(Items.ENDER_PEARL) > 1) {
+        if (pearlCooldown == 0 && aggroPearls.getValue() && distance > 16.0 && distance < 144.0 && count(Items.ENDER_PEARL) > 1) {
             if (select(player, Items.ENDER_PEARL)) {
                 client.doItemUse();
                 action = "Aggro pearl";
                 cooldown = 16;
+                pearlCooldown = 16;
                 return;
             }
         }

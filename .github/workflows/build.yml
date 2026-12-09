@@ -123,6 +123,7 @@ jobs:
           grep -q '\[Blacklist/Smoke\] Panel Menu rendered with inline module settings' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Panel Menu settings button opened Settings' world-smoke.log
           grep -Fq '[Blacklist/Smoke] Sword bot acquired training dummy, strafed and released inputs' world-smoke.log
+          grep -Fq '[Blacklist/Smoke] Chunk Finder V2 detected and removed a full-hive marker' world-smoke.log
           for character in 'Batman' 'Bonnie' 'Breckie Hill' 'Charizard' 'Charlie Kirk' 'Dancing Banana' 'Ghost Azrael' 'Hitler' 'Juri Han' 'Meme Duo' 'Meme Kid' 'Rico' 'Skibidi Toilet' 'SpongeBob' 'Cillops Tung Tung Sahur' 'Verity'; do
             grep -Fq "[Blacklist/Smoke] Character model rendered: $character" world-smoke.log
           done
