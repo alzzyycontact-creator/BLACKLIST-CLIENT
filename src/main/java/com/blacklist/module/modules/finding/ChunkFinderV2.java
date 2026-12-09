@@ -5,7 +5,6 @@ import com.blacklist.module.Module;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.EspStyle;
 import com.blacklist.render.RenderServices;
-import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -86,7 +85,7 @@ public final class ChunkFinderV2 extends Module {
         notified.removeIf(key -> outOfRange(key, center, range));
         int radius = mergeRadius.getValue().intValue();
         if (dirty || radius != lastRadius) {
-            markers = merge(matching, radius); dirty = false; lastRadius = radius;
+            markers = ChunkClusters.merge(matching, radius); dirty = false; lastRadius = radius;
         }
     }
 
@@ -107,28 +106,6 @@ public final class ChunkFinderV2 extends Module {
             }
         }
         return false;
-    }
-
-    static Set<Long> merge(Set<Long> chunks, int radius) {
-        Set<Long> remaining = new HashSet<>(chunks);
-        Set<Long> result = new HashSet<>();
-        ArrayDeque<Long> queue = new ArrayDeque<>();
-        while (!remaining.isEmpty()) {
-            long first = remaining.iterator().next();
-            remaining.remove(first); queue.add(first);
-            long sumX = 0, sumZ = 0; int size = 0;
-            while (!queue.isEmpty()) {
-                long key = queue.remove();
-                int x = ChunkPos.getPackedX(key), z = ChunkPos.getPackedZ(key);
-                sumX += x; sumZ += z; size++;
-                for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
-                    long neighbor = ChunkPos.toLong(x + dx, z + dz);
-                    if (remaining.remove(neighbor)) queue.add(neighbor);
-                }
-            }
-            result.add(ChunkPos.toLong((int)Math.round((double)sumX / size), (int)Math.round((double)sumZ / size)));
-        }
-        return Set.copyOf(result);
     }
 
     private void draw() {
