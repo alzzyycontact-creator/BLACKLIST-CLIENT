@@ -45,8 +45,8 @@ public final class WorldSmoke {
     public static void fogComposed() { fogComposed = true; }
     private static net.minecraft.util.math.Vec3d cameraStart;
     private static net.minecraft.util.math.Vec3d playerStart;
-    private static final String[] SMOKE_EMOTES = {"Maybach Bounce", "Money Spread", "Crypto Mining", "AK Spray", "Vape Hit", "Yart Hit", "Hover", "BL Wings", "Floating Crown"};
-    private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "hover", "bl_wings", "floating_crown"};
+    private static final String[] SMOKE_EMOTES = {"Maybach Bounce", "Money Spread", "Crypto Mining", "AK Spray", "Vape Hit", "Yart Hit", "Cillops Flying", "Cillops Boogie", "Cillops Idle"};
+    private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "cillops_flying", "cillops_boogie", "cillops_idle"};
     private static final java.util.Set<String> renderedProps = new java.util.HashSet<>();
     private static int emoteIndex;
     private static final String[] FINISHERS = {"Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand", "Soul Burst", "Random"};
@@ -180,9 +180,11 @@ public final class WorldSmoke {
             }
             travelTicks++;
             boolean smokeProp = SMOKE_PROPS[emoteIndex].equals("vape") || SMOKE_PROPS[emoteIndex].equals("yart");
-            boolean sceneProp = com.blacklist.render.emote.SceneProps.NAMES.contains(SMOKE_PROPS[emoteIndex]);
-            if (sceneProp && travelTicks == 34) screenshotPending = "world-scene-" + SMOKE_PROPS[emoteIndex] + ".png";
-            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= (smokeProp ? 45 : sceneProp ? 40 : 10)
+            // Converted Cillops clips are pure bone animation; nothing is submitted to
+            // the prop renderer, so they finish as soon as the emote has started.
+            boolean clipEmote = SMOKE_PROPS[emoteIndex].startsWith("cillops_");
+            if (clipEmote && travelTicks == 20) screenshotPending = "world-clip-" + SMOKE_PROPS[emoteIndex] + ".png";
+            if (renderedProps.contains(SMOKE_PROPS[emoteIndex]) && travelTicks >= (smokeProp ? 45 : 10)
                     && (!smokeProp || smokeEmitted.contains(SMOKE_PROPS[emoteIndex]))) {
                 BlacklistLog.info("Smoke", "Rendered emote prop {}", SMOKE_PROPS[emoteIndex]);
                 emotes.stop("smoke");

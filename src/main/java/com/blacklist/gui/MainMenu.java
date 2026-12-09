@@ -295,10 +295,10 @@ implements DashboardScreen, ClientInterfaceScreen {
                     MenuEmotePreview.next();
                     com.blacklist.loader.WorldSmoke.begin(this.client);
                 } else {
-                    if (com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.size() != 10 ||
-                            com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.stream().anyMatch(e -> e.label().equals("Maybach Bounce")))
-                        throw new IllegalStateException("Menu scene catalog incomplete or contains old world emotes");
-                    BlacklistLog.info("Menu", "Smoke: world emotes excluded from menu");
+                    if (com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.size() != 5 ||
+                            com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.stream().anyMatch(e -> e == null || e.label().startsWith("BL ")))
+                        throw new IllegalStateException("Menu emote catalog incomplete or still lists retired scene poses");
+                    BlacklistLog.info("Menu", "Smoke: menu emotes are converted Cillops clips only");
                     smokeSceneIndex = 0;
                     MenuEmotePreview.selectForSmoke(com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(0), 42);
                 }
@@ -307,10 +307,10 @@ implements DashboardScreen, ClientInterfaceScreen {
                 var scene = com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(smokeSceneIndex);
                 ++smokeSceneFrame;
                 if (smokeSceneFrame == 8) {
-                    if (!com.blacklist.gui.menu.MenuEmoteProps.smokeRendered(scene.prop()))
-                        throw new IllegalStateException("Menu scene prop was not rendered: " + scene.label());
-                    smokeScreenshotPending = "menu-scene-" + scene.prop() + ".png";
-                    BlacklistLog.info("Menu", "Smoke: scene {} rendered", scene.label());
+                    if (com.blacklist.render.emote.EmoteCatalog.load(scene) == null)
+                        throw new IllegalStateException("Menu emote did not load: " + scene.label());
+                    smokeScreenshotPending = "menu-emote-" + scene.file().replaceAll("\\.json(\\.gz)?$", "") + ".png";
+                    BlacklistLog.info("Menu", "Smoke: emote {} rendered", scene.label());
                 } else if (smokeSceneFrame >= 10) {
                     smokeSceneFrame = 0;
                     if (++smokeSceneIndex == com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.size()) {

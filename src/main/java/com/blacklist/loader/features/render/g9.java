@@ -84,14 +84,6 @@ public final class g9 {
         g cached = j.get(string2);
         if (cached != null && cached.m == (long)PostEffects.resourceGeneration) return cached;
         ResourceManager resources = MinecraftClient.getInstance().getResourceManager();
-        if (com.blacklist.render.emote.SceneProps.NAMES.contains(string2)) {
-            Identifier texture = g9.E("textures/gui/emotes/scene-white.png");
-            ShaderManager.check(d);
-            RenderLayer layer = n.computeIfAbsent(string2, name -> RenderLayer.of("blacklist_emote_scene_" + name, RenderSetup.builder(d).texture("Sampler0", texture).build()));
-            g result = new g(com.blacklist.render.emote.SceneProps.build(string2), layer, PostEffects.resourceGeneration);
-            j.put(string2, result);
-            return result;
-        }
         Identifier texture = g9.E(X + string2 + "/albedo.png");
         try (InputStream input = resources.getResourceOrThrow(g9.E(X + string2 + "/mesh.bin")).getInputStream()) {
             resources.getResourceOrThrow(texture);

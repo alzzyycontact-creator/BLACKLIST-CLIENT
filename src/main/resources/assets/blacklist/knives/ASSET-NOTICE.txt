@@ -3,3 +3,13 @@ Source knife models/textures: Valve and their respective creators. Port reposito
 Emerald finish: original procedural texture generated for Blacklist (tools/create_emerald_texture.py); it reuses the existing credited knife geometry and animations.
 
 M9 model and albedo textures: "M9 Knife PBR" by khairul169 (Khairul Hidayat), https://opengameart.org/content/m9-knife-pbr, CC0. The OBJ and two albedo textures were resized and converted using tools/import_m9.py. Original ZIP SHA-256 c22e5be98e937a5b135209fb2af6fbfa2bdd0e0f7069c08fbf9870a4e4ae8145. The model is rigid; it uses the existing Bayonet root/arm equip, inspect and attack animations (see Valve notice above); those animations do not come from the CC0 source. Roughness, metallic and normal maps are not used by this renderer.
+
+
+Cillops knife pack (2026-12-09): the bayonet, M9, stiletto, butterfly and karambit
+meshes and UV textures were converted from the user-supplied
+CillopsClient-Free-1.21.11.jar (SHA-256 5c24462f...366d), assets/cillops/knives/<pack>/.
+The jar ships CILLOPS-CREDITS.md, which states that this is authored work belonging to
+dc (lukepro989) and that it must not be merged or shipped without a specific written
+exception. The repository owner states that such permission was obtained; the original
+notice is preserved here unchanged so the claim can be audited. Source geometry hashes
+and the conversion script are recorded in tools/import_cillops_knives.py.

@@ -23,9 +23,12 @@ public final class EmoteCatalog {
     public static final String CASH_FANS = "cash_fans";
     public static final String RIFLE = "ak47";
     public static final List<Entry> ENTRIES = List.of(new Entry("Take the L", "take_the_l.json", null), new Entry("Floss", "floss.json", null), new Entry("Maybach Bounce", "maybach_bounce.json", null, "maybach"), new Entry("Money Spread", "money_spread.json", null, "cash_fans"), new Entry("AK Spray", "ak_spray.json", null, "ak47"), new Entry("Crypto Mining", "crypto_mining.json", null, "crypto_rock"), new Entry("Vape Hit", "vape_hit.json", null, "vape"), new Entry("Yart Hit", "yart_hit.json", null, "yart"), new Entry("Sad", "sad.json", null),
-        new Entry("Hover", "hover.json", null, "hover"),
-        new Entry("BL Wings", "bl_wings.json", null, "bl_wings"),
-        new Entry("Floating Crown", "floating_crown.json", null, "floating_crown"));
+        // Clips converted from the supplied Cillops jar (dc/lukepro989, written permission).
+        new Entry("Cillops Flying", "cillops_charizard_flying.json.gz", null),
+        new Entry("Cillops Acrobatic", "cillops_dancing_banana_acrobatic_superhero.json.gz", null),
+        new Entry("Cillops AfroHouse", "cillops_dancing_banana_afrohouse.json.gz", null),
+        new Entry("Cillops Boogie", "cillops_dancing_banana_boogie_down.json.gz", null),
+        new Entry("Cillops Idle", "cillops_bonnie_idle.json.gz", null));
     private static final Map<String, EmoteAnimation> m = new ConcurrentHashMap<String, EmoteAnimation>();
 
     private EmoteCatalog() {
@@ -53,7 +56,19 @@ public final class EmoteCatalog {
         if (cached != null) return cached;
         try (InputStream input = EmoteCatalog.class.getResourceAsStream(E + entry.file())) {
             if (input == null) throw new IllegalStateException("missing /assets/blacklist-client/emotes/" + entry.file());
-            EmoteAnimation animation = EmoteAnimation.parse(new InputStreamReader(input, StandardCharsets.UTF_8), entry.loop());
+            // Large converted clips are stored gzipped; the two-byte magic keeps the
+            // plain JSON files readable without renaming them.
+            InputStream body = input;
+            java.io.BufferedInputStream buffered = new java.io.BufferedInputStream(input);
+            buffered.mark(2);
+            if (buffered.read() == 0x1f && buffered.read() == 0x8b) {
+                buffered.reset();
+                body = new java.util.zip.GZIPInputStream(buffered);
+            } else {
+                buffered.reset();
+                body = buffered;
+            }
+            EmoteAnimation animation = EmoteAnimation.parse(new InputStreamReader(body, StandardCharsets.UTF_8), entry.loop());
             BlacklistLog.debug("Emotes", "Loaded {} by {}: ticks {}..{}, loop={} from {}, ignored={}", entry.label(), animation.author, animation.beginTick, animation.endTick, animation.loop, animation.returnTick, animation.ignored());
             m.put(entry.label(), animation);
             return animation;
