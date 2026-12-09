@@ -15,11 +15,14 @@ final class NobleSmpBridge implements AutoCloseable {
     private final Method setEnabled;
     private final Method tick;
     private final Method frame;
-    private final double range;
 
     NobleSmpBridge(double range, Map<String, String> modes, Map<String, Boolean> options,
                    float aimSpeed, double spacing) throws ReflectiveOperationException {
-        this.range = range;
+        this(range, modes, options, aimSpeed, spacing, true);
+    }
+
+    NobleSmpBridge(double range, Map<String, String> modes, Map<String, Boolean> options,
+                   float aimSpeed, double spacing, boolean customTuning) throws ReflectiveOperationException {
         Class<?> configType = NobleBotSupport.load("net.nobleclient.upstream.smp.Config");
         Class<?> hostType = NobleBotSupport.load("net.nobleclient.upstream.smp.Host");
         Class<?> botType = NobleBotSupport.load("net.nobleclient.upstream.smp.Bot");
@@ -30,17 +33,19 @@ final class NobleSmpBridge implements AutoCloseable {
         for (Map.Entry<String, Boolean> entry : options.entrySet()) {
             NobleBotSupport.setBoolean(config, entry.getKey(), entry.getValue());
         }
-        NobleBotSupport.setBoolean(config, "customTuning", true);
+        NobleBotSupport.setBoolean(config, "customTuning", customTuning);
         NobleBotSupport.setBoolean(config, "hud", false);
-        Object preset = configType.getMethod("preset",
-                        NobleBotSupport.load("net.nobleclient.upstream.smp.Config$Mode"),
-                        NobleBotSupport.load("net.nobleclient.upstream.smp.Config$Reaction"))
-                .invoke(null, NobleBotSupport.get(config, "mode"), NobleBotSupport.get(config, "reaction"));
-        for (Field field : preset.getClass().getFields()) {
-            if (field.getName().equals("spacing")) field.setFloat(preset, (float) spacing);
-            if (field.getName().equals("aimSpeed")) field.setFloat(preset, aimSpeed);
+        if (customTuning) {
+            Object preset = configType.getMethod("preset",
+                            NobleBotSupport.load("net.nobleclient.upstream.smp.Config$Mode"),
+                            NobleBotSupport.load("net.nobleclient.upstream.smp.Config$Reaction"))
+                    .invoke(null, NobleBotSupport.get(config, "mode"), NobleBotSupport.get(config, "reaction"));
+            for (Field field : preset.getClass().getFields()) {
+                if (field.getName().equals("spacing")) field.setFloat(preset, (float) spacing);
+                if (field.getName().equals("aimSpeed")) field.setFloat(preset, aimSpeed);
+            }
+            NobleBotSupport.set(config, "custom", preset);
         }
-        NobleBotSupport.set(config, "custom", preset);
         Object host = NobleBotSupport.createHost(configType.getClassLoader(), hostType);
         bot = botType.getConstructor(configType, hostType).newInstance(config, host);
         aim = botType.getField("aim").get(bot);
@@ -56,6 +61,19 @@ final class NobleSmpBridge implements AutoCloseable {
             maxSpeed.setFloat(aim, aimSpeed);
         } catch (ReflectiveOperationException error) {
             BlacklistLog.debug("NobleSMP", "Could not update aim speed");
+        }
+    }
+
+    void update(Map<String, String> modes, Map<String, Boolean> options) {
+        try {
+            for (Map.Entry<String, String> entry : modes.entrySet()) {
+                NobleBotSupport.setEnum(config, entry.getKey(), entry.getValue());
+            }
+            for (Map.Entry<String, Boolean> entry : options.entrySet()) {
+                NobleBotSupport.setBoolean(config, entry.getKey(), entry.getValue());
+            }
+        } catch (ReflectiveOperationException error) {
+            throw new IllegalStateException("Could not update Noble SMP configuration", error);
         }
     }
 

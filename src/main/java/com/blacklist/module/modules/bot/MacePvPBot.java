@@ -25,9 +25,11 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
 /**
- * Noble-lifecycle mace bot. The recovered MaceAssist engine supplies mace
+ * BlackList-native mace bot. The recovered MaceAssist engine supplies mace
  * scoring, Wind Burst preference, smash timing and server-confirmation logic;
- * this host supplies visible Noble-style aim, movement and the two combo styles.
+ * this host supplies visible aim, movement and the two combo styles. Noble
+ * 4.2.10 does not contain a Mace PvP Bot, so this module is not presented as a
+ * Noble transfer.
  */
 public final class MacePvPBot extends NobleBotModule {
     private final ModeSetting style = addSetting(new ModeSetting(
@@ -111,7 +113,7 @@ public final class MacePvPBot extends NobleBotModule {
     private String engineStatus = "";
 
     public MacePvPBot() {
-        super("Mace PvP Bot", "Noble-lifecycle mace combat with Wind Burst and Firework combo styles");
+        super("Mace PvP Bot", "BlackList-native mace combat with Wind Burst and Firework combo styles");
         boostHeight.visibleWhen(() -> style.is("Firework"));
         minRockets.visibleWhen(() -> style.is("Firework"));
         maceEngine.attach(engineHost);

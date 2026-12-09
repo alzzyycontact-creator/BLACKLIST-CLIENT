@@ -9,7 +9,6 @@ import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.BlacklistLog;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.block.Blocks;
@@ -41,7 +40,6 @@ public final class CrystalPvPBot extends NobleBotModule {
     private final BooleanSetting escapePearls = addSetting(new BooleanSetting("Escape Pearls", "Pearl away at critical health", true));
     private final BooleanSetting learnOpponents = addSetting(new BooleanSetting("Learn Opponents", "Lead crystal placement using locally observed movement", true));
     private final BooleanSetting protectLoot = addSetting(new BooleanSetting("Protect Loot", "Never detonate a crystal beside valuable drops", true));
-    private final Map<String, BooleanSetting> options = new LinkedHashMap<>();
     private final Map<UUID, Vec3d> movement = new LinkedHashMap<>();
     private final CombatHotbarReturn hotbarReturn = new CombatHotbarReturn(this);
     private NobleSmpBridge bridge;
@@ -50,16 +48,7 @@ public final class CrystalPvPBot extends NobleBotModule {
     private String action = "Ready";
 
     public CrystalPvPBot() {
-        super("Crystal PvP Bot", "Noble-derived crystal combat with local safety checks and client-only interactions");
-        for (String name : List.of("W-Tap", "Shield", "Shield Axe", "Cobwebs", "Lava", "Water", "Pearls",
-                "Chase Pearls", "Golden Apples", "Potions", "Auto Refill", "Style Spins", "No Rising Hits")) {
-            options.put(name, addSetting(new BooleanSetting(name, "Noble SMP engine option", true)));
-        }
-    }
-
-    private boolean option(String name) {
-        BooleanSetting setting = options.get(name);
-        return setting != null && setting.getValue();
+        super("Crystal PvP Bot", "Noble Crystal PvP Bot with combos, anchors, pearls and local safety checks");
     }
 
     private float aimSpeed() {
@@ -75,7 +64,6 @@ public final class CrystalPvPBot extends NobleBotModule {
         value.append(playstyle.getValue()).append('\n').append(range.getValue()).append('\n').append(turnSpeed.getValue());
         for (BooleanSetting setting : new BooleanSetting[]{combos, aggroPearls, anchors, buildObsidian, gapples,
                 escapePearls, learnOpponents, protectLoot}) value.append('\n').append(setting.getValue());
-        for (Map.Entry<String, BooleanSetting> entry : options.entrySet()) value.append('\n').append(entry.getKey()).append('=').append(entry.getValue().getValue());
         return value.toString();
     }
 
@@ -115,20 +103,20 @@ public final class CrystalPvPBot extends NobleBotModule {
             modes.put("hotbar", "KEEP");
             Map<String, Boolean> values = new LinkedHashMap<>();
             values.put("crits", combos.getValue());
-            values.put("wtap", option("W-Tap"));
+            values.put("wtap", true);
             values.put("jumpReset", true);
-            values.put("shield", option("Shield"));
-            values.put("axe", option("Shield Axe"));
-            values.put("webs", option("Cobwebs"));
-            values.put("lava", option("Lava"));
-            values.put("water", option("Water"));
-            values.put("pearls", option("Pearls"));
+            values.put("shield", true);
+            values.put("axe", true);
+            values.put("webs", true);
+            values.put("lava", true);
+            values.put("water", true);
+            values.put("pearls", true);
             values.put("chasePearls", aggroPearls.getValue());
             values.put("gapples", gapples.getValue());
-            values.put("potions", option("Potions"));
-            values.put("refill", option("Auto Refill"));
-            values.put("spins", option("Style Spins"));
-            values.put("noRisingHits", option("No Rising Hits"));
+            values.put("potions", true);
+            values.put("refill", true);
+            values.put("spins", false);
+            values.put("noRisingHits", true);
             try {
                 bridge = new NobleSmpBridge(range.getValue(), modes, values, aimSpeed(),
                         playstyle.is("Careful") ? 3.1 : playstyle.is("Balanced") ? 2.6 : 2.2);

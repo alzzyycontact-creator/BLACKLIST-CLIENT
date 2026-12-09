@@ -289,6 +289,17 @@ public final class WorldSmoke {
                     throw new IllegalStateException("Mace PvP Bot styles are incomplete");
                 }
                 BlacklistLog.info("Smoke", "Mace PvP Bot registered with Wind Burst and Firework styles");
+                var smpBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SmpBot.class);
+                if (smpBot == null) throw new IllegalStateException("SMP Bot was not registered");
+                var smpMode = (com.blacklist.module.setting.ModeSetting) smpBot.getSettings().stream()
+                        .filter(s -> s.getName().equals("Mode")).findFirst().orElseThrow();
+                if (!smpMode.getVisibleModes().equals(java.util.List.of("Unbeatable", "Aggressive", "Passive", "Combo"))) {
+                    throw new IllegalStateException("SMP Bot modes are incomplete");
+                }
+                long smpOptions = smpBot.getSettings().stream()
+                        .filter(s -> s instanceof com.blacklist.module.setting.BooleanSetting).count();
+                if (smpOptions != 15) throw new IllegalStateException("SMP Bot options are incomplete");
+                BlacklistLog.info("Smoke", "SMP Bot registered with Noble modes and 15 combat options");
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
                 var glassGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(glassGui);

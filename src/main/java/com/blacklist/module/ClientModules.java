@@ -9,6 +9,7 @@ import com.blacklist.bot.AutoBuilder;
 import com.blacklist.bot.ElytraPilot;
 import com.blacklist.module.modules.bot.CrystalPvPBot;
 import com.blacklist.module.modules.bot.MacePvPBot;
+import com.blacklist.module.modules.bot.SmpBot;
 import com.blacklist.module.modules.bot.SwordPvPBot;
 import com.blacklist.module.modules.bot.UhcBot;
 import com.blacklist.cosmetic.CryptoPets;
@@ -213,6 +214,7 @@ public final class ClientModules {
         consumer.accept(new Aura());
         consumer.accept(new SwordPvPBot());
         consumer.accept(new CrystalPvPBot());
+        consumer.accept(new SmpBot());
         consumer.accept(new MacePvPBot());
         consumer.accept(new UhcBot());
         consumer.accept(new AntiKnockback());
@@ -362,6 +364,8 @@ public final class ClientModules {
         consumer.accept(new WeatherNotifier());
         consumer.accept(new AutoTool());
         consumer.accept(new PrimeChunkFinder());
+        consumer.accept(new com.blacklist.module.modules.finding.ChunkFinderV2());
+        consumer.accept(new com.blacklist.module.modules.player.SelfDestruct());
         consumer.accept(new Freecam());
         consumer.accept(new SmoothCamera());
         consumer.accept(new FakeLag());

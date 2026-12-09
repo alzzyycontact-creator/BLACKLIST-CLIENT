@@ -80,7 +80,7 @@ public enum ModuleCategory {
         if (module instanceof ChristmasCash || module instanceof MakeItRain || module instanceof SantaBag) {
             return COSMETICS;
         }
-        if (x.contains(module.getName()) || module instanceof BaseFinder || module instanceof SpawnerFinder) {
+        if (x.contains(module.getName()) || module instanceof com.blacklist.module.modules.finding.ChunkFinderModule || module instanceof com.blacklist.module.modules.finding.ChunkFinderV2 || module instanceof SpawnerFinder) {
             return BASE_FINDING;
         }
         if (MenuServices.modulePages().donutRig(module)) {
@@ -105,6 +105,9 @@ public enum ModuleCategory {
     }
 
     public static String section(Module module) {
+        if (module instanceof com.blacklist.module.modules.bot.MacePvPBot) {
+            return "BlackList Bots";
+        }
         if (module instanceof NobleBotModule) {
             return "Noble Bots";
         }
