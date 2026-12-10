@@ -124,7 +124,8 @@ extends Module {
     private List<Pocket> scan(ClientWorld world, WorldChunk chunk) {
         List<Pocket> found = new ArrayList<>();
         ChunkPos pos = chunk.getPos();
-        int ceiling = (int) Math.min(this.maxY.getValue(), (double) (world.getTopY(Heightmap.Type.WORLD_SURFACE, pos.getStartX(), pos.getStartZ()) - 2));
+        int surface = world.getTopY(Heightmap.Type.WORLD_SURFACE, pos.getStartX(), pos.getStartZ()) - 2;
+        int ceiling = (int) Math.min((double) this.maxY.getValue(), (double) surface);
         int floor = (int) (double) this.minY.getValue();
         if (ceiling <= floor) {
             return found;
@@ -185,7 +186,7 @@ extends Module {
     }
 
     /** True when the pocket is at least four blocks of open air on both axes. */
-    private boolean width(ClientWorld world, BlockPos.Mutable probe, int x, int y, int z) {
+    private boolean width(World world, BlockPos.Mutable probe, int x, int y, int z) {
         int open = 0;
         for (int dx = -2; dx <= 2; dx += 2) {
             for (int dz = -2; dz <= 2; dz += 2) {
@@ -242,7 +243,7 @@ extends Module {
             }
             if (this.labels.getValue()) {
                 int distance = (int) Math.round(Math.sqrt(center.squaredDistanceTo(origin)));
-                this.style.label(center.add(0.0, 1.4, 0.0), pocket.kind().label + " " + distance + " m", color);
+                this.style.label(center.add(0.0, 1.4, 0.0), pocket.kind().label() + " " + distance + " m", color);
             }
         }
     }
@@ -275,6 +276,10 @@ extends Module {
 
         Kind(String label) {
             this.label = label;
+        }
+
+        String label() {
+            return this.label;
         }
     }
 

@@ -27,6 +27,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.Heightmap;
 import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.chunk.WorldChunk;
 
@@ -137,8 +138,8 @@ extends Module {
         }
 
         BlockPos.Mutable cursor = new BlockPos.Mutable();
-        int top = world.getTopY(net.minecraft.world.Heightmap.Type.WORLD_SURFACE, pos.getStartX(), pos.getStartZ());
-        int floor = world.getBottomY();
+        int top = world.getTopY(Heightmap.Type.WORLD_SURFACE, pos.getStartX(), pos.getStartZ());
+        int floor = chunk.getBottomY();
         ChunkSection[] sections = chunk.getSectionArray();
         for (int index = 0; index < sections.length; ++index) {
             ChunkSection section = sections[index];
