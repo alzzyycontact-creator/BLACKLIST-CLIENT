@@ -195,12 +195,6 @@ final class ModernGuiController {
     }
 
     static boolean isPanelsLayout(MenuPreferences prefs) {
-        // The floating panel layouts need room to place columns side by side. A phone
-        // in GUI units is too narrow for that, so it gets the single-column layout
-        // instead of two panels stacked on top of each other.
-        if (ModernGuiController.phoneWidth()) {
-            return false;
-        }
         return prefs != null && ("Category Panels".equals(prefs.clickGuiLayout) || isCillopsLayout(prefs));
     }
 
