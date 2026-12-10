@@ -11,6 +11,7 @@ package com.blacklist.module.modules.finding;
 import com.blacklist.loader.LightSurvey;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
+import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
@@ -29,6 +30,17 @@ extends Module {
     private final NumberSetting C = this.addSetting(new NumberSetting("Chunk Radius", "Loaded square radius around your current chunk", 8.0, 1.0, 12.0, 1.0));
     private final NumberSetting L = this.addSetting(new NumberSetting("Alpha", "Opacity of light-strength colored block volumes", 160.0, 0.0, 255.0, 1.0));
     private final NumberSetting v = this.addSetting(new NumberSetting("Render Limit", "Nearest chunk light runs drawn per frame; all scan data is retained", 16384.0, 1024.0, 65536.0, 1024.0));
+    // One colour per light band, so a scan reads at a glance: a single torch and a
+    // double-lamp room no longer share a tint. The owner asked for eight manual
+    // colours instead of the automatic ramp.
+    private final ColorSetting c1 = this.addSetting(new ColorSetting("Light 1-2", "Colour for block light levels 1 and 2", -10181397));
+    private final ColorSetting c2 = this.addSetting(new ColorSetting("Light 3-4", "Colour for block light levels 3 and 4", -10040065));
+    private final ColorSetting c3 = this.addSetting(new ColorSetting("Light 5-6", "Colour for block light levels 5 and 6", -35287));
+    private final ColorSetting c4 = this.addSetting(new ColorSetting("Light 7-8", "Colour for block light levels 7 and 8", -16711681));
+    private final ColorSetting c5 = this.addSetting(new ColorSetting("Light 9-10", "Colour for block light levels 9 and 10", -32641));
+    private final ColorSetting c6 = this.addSetting(new ColorSetting("Light 11-12", "Colour for block light levels 11 and 12", -7811969));
+    private final ColorSetting c7 = this.addSetting(new ColorSetting("Light 13-14", "Colour for block light levels 13 and 14", -65485));
+    private final ColorSetting c8 = this.addSetting(new ColorSetting("Light 15", "Colour for full block light, level 15", -65536));
     private final LightSurvey c = k ? null : new com.blacklist.loader.features.render.gd();
     private final View W = new View();
 
@@ -36,6 +48,12 @@ extends Module {
         super("Light Debug", "Shows underground spots where block light is brighter than skylight", Category.RENDER, -1);
         this.z.onChange(d -> this.a());
         this.C.onChange(d -> this.a());
+        // The renderer keeps the palette as a static ramp, so the eight colours are
+        // pushed into it whenever one changes rather than read per vertex.
+        for (Setting<?> setting : List.of(this.c1, this.c2, this.c3, this.c4, this.c5, this.c6, this.c7, this.c8)) {
+            setting.onChange(ignored -> this.pushPalette());
+        }
+        this.pushPalette();
         // END_MAIN only fires while the F3 debug overlay is up, which is
         // why Light Debug looked broken to anyone who did not have it open. END_MAIN
         // runs every frame with the world already submitted.
@@ -53,7 +71,20 @@ extends Module {
     }
 
     public List<Setting<?>> visualSettings() {
-        return List.of(this.L, this.v);
+        return List.of(this.L, this.v, this.c1, this.c2, this.c3, this.c4, this.c5, this.c6, this.c7, this.c8);
+    }
+
+    private void pushPalette() {
+        com.blacklist.loader.features.render.bz.palette(new int[]{
+                (Integer) this.c1.getValue(),
+                (Integer) this.c2.getValue(),
+                (Integer) this.c3.getValue(),
+                (Integer) this.c4.getValue(),
+                (Integer) this.c5.getValue(),
+                (Integer) this.c6.getValue(),
+                (Integer) this.c7.getValue(),
+                (Integer) this.c8.getValue()
+        });
     }
 
     private void a() {
@@ -79,6 +110,7 @@ extends Module {
         if (lightSurvey != null) {
             lightSurvey.stop();
         }
+        com.blacklist.loader.features.render.bz.palette(null);
     }
 
     @Override

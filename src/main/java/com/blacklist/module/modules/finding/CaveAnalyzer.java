@@ -15,7 +15,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
@@ -120,6 +121,11 @@ extends Module {
      * <p>A column is only interesting below the surface, so the scan starts at the
      * heightmap and walks down. Each run of air is measured and classified; the grid
      * step is what keeps a full chunk under a millisecond.
+     *
+     * <p>Air on its own proves nothing: every natural cave is full of it, which is
+     * why an air-only scan painted the whole underground orange. What separates a
+     * player's room from a cave is the material built into it, so each air column is
+     * scored by the placed blocks hugging it and columns with none are dropped.
      */
     private List<Pocket> scan(ClientWorld world, WorldChunk chunk) {
         List<Pocket> found = new ArrayList<>();
@@ -161,6 +167,11 @@ extends Module {
                         continue;
                     }
                     int height = top - bottom;
+                    // No build around this column means it is just cave. This single
+                    // test is what stops the whole underground turning into boxes.
+                    if (this.placedNearby(world, probe, pos.getStartX() + x, bottom, top, pos.getStartZ() + z) < 2) {
+                        continue;
+                    }
                     boolean tall = height >= 24;
                     boolean wide = this.width(world, probe, pos.getStartX() + x, bottom + height / 2, pos.getStartZ() + z);
                     Kind kind;
@@ -185,6 +196,93 @@ extends Module {
         return found;
     }
 
+    /**
+     * Count the player-placed blocks hugging one air column.
+     *
+     * <p>The probe rings the column at four heights, which is where a build actually
+     * is: a plank floor, a brick wall, a chest row. Natural stone, deepslate, dirt,
+     * gravel, water and the ores are ignored, so untouched caves keep scoring zero.
+     */
+    private int placedNearby(World world, BlockPos.Mutable probe, int x, int bottom, int top, int z) {
+        int placed = 0;
+        int step = Math.max(2, (top - bottom) / 4);
+        for (int y = bottom; y <= top; y += step) {
+            for (int dx = -2; dx <= 2; dx += 2) {
+                for (int dz = -2; dz <= 2; dz += 2) {
+                    probe.set(x + dx, y, z + dz);
+                    if (isPlaced(world.getBlockState(probe))) {
+                        ++placed;
+                    }
+                }
+            }
+        }
+        return placed;
+    }
+
+    /**
+     * True for blocks a player brings underground.
+     *
+     * <p>Anything crafted, cut, smelted or dyed counts; stone, deepslate, tuff, dirt,
+     * gravel, water, lava and every ore are natural and do not.
+     */
+    private static boolean isPlaced(BlockState state) {
+        if (state.isAir()) {
+            return false;
+        }
+        // Storage and machines are the strongest evidence: nobody leaves a chest or a
+        // hopper in a cave by accident.
+        return state.isOf(Blocks.CHEST)
+                || state.isOf(Blocks.TRAPPED_CHEST)
+                || state.isOf(Blocks.BARREL)
+                || state.isOf(Blocks.ENDER_CHEST)
+                || state.isOf(Blocks.FURNACE)
+                || state.isOf(Blocks.BLAST_FURNACE)
+                || state.isOf(Blocks.SMOKER)
+                || state.isOf(Blocks.CRAFTING_TABLE)
+                || state.isOf(Blocks.CRAFTER)
+                || state.isOf(Blocks.ANVIL)
+                || state.isOf(Blocks.CHIPPED_ANVIL)
+                || state.isOf(Blocks.DAMAGED_ANVIL)
+                || state.isOf(Blocks.ENCHANTING_TABLE)
+                || state.isOf(Blocks.BREWING_STAND)
+                || state.isOf(Blocks.HOPPER)
+                || state.isOf(Blocks.DISPENSER)
+                || state.isOf(Blocks.DROPPER)
+                || state.isOf(Blocks.OBSERVER)
+                || state.isOf(Blocks.STONECUTTER)
+                || state.isOf(Blocks.SMITHING_TABLE)
+                || state.isOf(Blocks.CARTOGRAPHY_TABLE)
+                || state.isOf(Blocks.FLETCHING_TABLE)
+                || state.isOf(Blocks.LOOM)
+                || state.isOf(Blocks.COMPOSTER)
+                || state.isOf(Blocks.NOTE_BLOCK)
+                || state.isOf(Blocks.BEACON)
+                || state.isOf(Blocks.CONDUIT)
+                || state.isOf(Blocks.RESPAWN_ANCHOR)
+                || state.isOf(Blocks.REDSTONE_LAMP)
+                || state.isOf(Blocks.REDSTONE_BLOCK)
+                || state.isOf(Blocks.SLIME_BLOCK)
+                || state.isOf(Blocks.HONEY_BLOCK)
+                || state.isOf(Blocks.GLASS)
+                || state.isOf(Blocks.GLASS_PANE)
+                || state.isOf(Blocks.TINTED_GLASS)
+                || state.isOf(Blocks.OBSIDIAN)
+                || state.isOf(Blocks.CRYING_OBSIDIAN)
+                || state.isOf(Blocks.COBBLESTONE)
+                || state.isOf(Blocks.MOSSY_COBBLESTONE)
+                || state.isOf(Blocks.COBBLED_DEEPSLATE)
+                || state.isOf(Blocks.DEEPSLATE_BRICKS)
+                || state.isOf(Blocks.POLISHED_DEEPSLATE)
+                || state.isOf(Blocks.DEEPSLATE_TILES)
+                || state.isOf(Blocks.CAMPFIRE)
+                || state.isOf(Blocks.SOUL_CAMPFIRE)
+                || state.isOf(Blocks.IRON_DOOR)
+                || state.isOf(Blocks.IRON_TRAPDOOR)
+                || state.isOf(Blocks.LEVER)
+                || state.isOf(Blocks.TRIPWIRE_HOOK)
+                || state.isOf(Blocks.TNT);
+    }
+
     /** True when the pocket is at least four blocks of open air on both axes. */
     private boolean width(World world, BlockPos.Mutable probe, int x, int y, int z) {
         int open = 0;
@@ -201,7 +299,7 @@ extends Module {
 
     private static boolean isLightSource(World world, BlockPos pos) {
         var state = world.getBlockState(pos);
-        if (state.isIn(BlockTags.CANDLES) || state.isIn(BlockTags.CANDLE_CAKES)) {
+        if (state.isOf(Blocks.CAMPFIRE) || state.isOf(Blocks.SOUL_CAMPFIRE)) {
             return true;
         }
         return state.getLuminance() > 3;

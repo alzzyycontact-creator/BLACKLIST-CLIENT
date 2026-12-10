@@ -43,6 +43,14 @@ extends ChunkFinderModule {
     private final BooleanSetting U = this.addSetting(new BooleanSetting("Visibility Diagnostic", "Experimental received-data observations in latest.log; does not recover hidden blocks", false));
     private static BaseFinder m;
     private final BooleanSetting t = this.addSetting(new BooleanSetting("Honey Clues", "Full hives or nests after 10 seconds loaded; natural bee activity can qualify", true));
+    // A second, independent read on the same chunks: how much of a real base is
+    // sitting there, as a percentage. Storage, spawners, machines, lights and beds
+    // each carry a weight, so three chests and a spawner outrank a handful of
+    // torches. This is the percentage readout, kept inside Base Finding rather than
+    // as a module of its own as the owner asked.
+    private final BooleanSetting percentScore = this.addSetting(new BooleanSetting("Percent Score", "Score every chunk from its storage, spawners, machines, lights and beds", true));
+    private final NumberSetting minPercent = this.addSetting(new NumberSetting("Min Percent", "Lowest chunk score that still draws", 35.0, 5.0, 100.0, 5.0));
+    private final NumberSetting alertPercent = this.addSetting(new NumberSetting("Alert Percent", "Score that counts as a found base", 70.0, 20.0, 100.0, 5.0));
     private final BaseSurvey f = h ? null : new com.blacklist.loader.features.render.bt();
     private final View w = new View();
 
@@ -55,6 +63,8 @@ extends ChunkFinderModule {
         this.D.visibleWhen(() -> ((String)this.R.getValue()).equals("Balanced"));
         this.G.visibleWhen(() -> ((String)this.R.getValue()).equals("Broad"));
         this.r.visibleWhen(this.l::getValue);
+        this.minPercent.visibleWhen(this.percentScore::getValue);
+        this.alertPercent.visibleWhen(this.percentScore::getValue);
         m = this;
         this.U.onChange(bl -> {
             BaseSurvey baseSurvey = this.attachedSurvey();
@@ -75,7 +85,7 @@ extends ChunkFinderModule {
 
     @Override
     public List<Setting<?>> detectionSettings() {
-        return List.of(this.R, this.z, this.D, this.A, this.M, this.g, this.G, this.t);
+        return List.of(this.R, this.z, this.D, this.A, this.M, this.g, this.G, this.t, this.percentScore, this.minPercent, this.alertPercent);
     }
 
     @Override
@@ -190,6 +200,21 @@ extends ChunkFinderModule {
         @Override
         public String baseStyle() {
             return (String)BaseFinder.this.r.getValue();
+        }
+
+        @Override
+        public boolean percentScore() {
+            return (Boolean)BaseFinder.this.percentScore.getValue();
+        }
+
+        @Override
+        public int minimumPercent() {
+            return ((Double)BaseFinder.this.minPercent.getValue()).intValue();
+        }
+
+        @Override
+        public int alertPercent() {
+            return ((Double)BaseFinder.this.alertPercent.getValue()).intValue();
         }
 
         @Override
