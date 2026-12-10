@@ -126,7 +126,7 @@ extends Module {
             for (BlockEntity entity : chunk.getBlockEntities().values()) {
                 if (!(entity instanceof ChestBlockEntity
                         || entity instanceof BarrelBlockEntity
-                        || entity instanceof ShulkerBlockEntity
+                        || entity instanceof ShulkerBoxBlockEntity
                         || entity instanceof EnderChestBlockEntity)) {
                     continue;
                 }
