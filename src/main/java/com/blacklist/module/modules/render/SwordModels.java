@@ -78,7 +78,7 @@ extends Module {
             }
         });
         this.finish = this.addSetting(new ModeSetting("Finish", "Blade finish; Original uses the model's texture", "Galaxy", "Galaxy", "Violet", "Rose", "Ice", "Steel", "Emerald", "Original"));
-        this.scale = this.addSetting(new NumberSetting("Model Scale", "Size of the held model or watch case", 1.0, 0.7, 1.3, 0.05));
+        this.scale = this.addSetting(new NumberSetting("Model Scale", "Size of the held model or watch case", 1.0, 0.4, 2.5, 0.05));
         this.x = this.addSetting(new NumberSetting("Hand X", "Horizontal hand offset", 0.0, -0.2, 0.2, 0.01));
         this.y = this.addSetting(new NumberSetting("Hand Y", "Vertical hand offset", 0.0, -0.2, 0.2, 0.01));
         this.z = this.addSetting(new NumberSetting("Hand Z", "Depth of the hand", 0.0, -0.2, 0.15, 0.01));
