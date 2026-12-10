@@ -345,7 +345,7 @@ extends WorkspaceView {
         KeybindSetting keybindSetting = new KeybindSetting("ClickUI keybind", "Open or close ClickUI with a key or a middle or side mouse button. Escape/Delete clears the binding; right click restores Right Shift.", 344).withoutPrimaryButtons();
         keybindSetting.setValue(MenuServices.getClickUiKey());
         keybindSetting.onChange(MenuServices::setClickUiKey);
-        NumberSetting numberSetting8 = new NumberSetting("Scale", "ClickUI size in percent. Larger sizes are limited by the window size.", menuPreferences.clickGuiScale * 100.0, 50.0, 200.0, 5.0);
+        NumberSetting numberSetting8 = new NumberSetting("Scale", "ClickUI size in percent. Smaller values fit the whole menu on a phone screen.", menuPreferences.clickGuiScale * 100.0, 25.0, 200.0, 5.0);
         numberSetting8.onChange(d -> this.r(() -> {
             menuPreferences.clickGuiScale = d / 100.0;
         }));
