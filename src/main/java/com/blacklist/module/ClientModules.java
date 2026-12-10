@@ -408,6 +408,8 @@ public final class ClientModules {
         consumer.accept(new LightDebug());
         consumer.accept(new MotionScanner());
         consumer.accept(new HolesESP());
+        consumer.accept(new com.blacklist.module.modules.finding.CaveAnalyzer());
+        consumer.accept(new com.blacklist.module.modules.finding.BaseHeat());
         consumer.accept(new AirPlace());
         consumer.accept(new AutoFarm());
         consumer.accept(new AutoTunnel());
