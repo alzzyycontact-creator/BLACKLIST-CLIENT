@@ -24,6 +24,17 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Capture compile errors
+        if: always()
+        shell: bash
+        run: |
+          if [ -f build-log.txt ]; then
+            grep -E "error:|error;|^e: |Unresolved|incompatible types|cannot find symbol" build-log.txt \
+              | head -80 > COMPILE-ERRORS.txt || true
+            [ -s COMPILE-ERRORS.txt ] || tail -120 build-log.txt > COMPILE-ERRORS.txt
+            cat COMPILE-ERRORS.txt
+          fi
+
       - name: Summarise JUnit results
         if: always()
         shell: bash
@@ -44,7 +55,12 @@ jobs:
             else
               echo "No JUnit result files were produced."
             fi
-          } | tee TEST-RESULTS.txt | tail -40
+            if [ -f COMPILE-ERRORS.txt ]; then
+              echo
+              echo "--- compile errors"
+              cat COMPILE-ERRORS.txt
+            fi
+          } | tee TEST-RESULTS.txt | tail -60
 
       - name: Validate Blacklist sky shader
         run: |
