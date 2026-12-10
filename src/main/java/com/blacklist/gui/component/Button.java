@@ -44,6 +44,14 @@ extends Component {
     public boolean favoriteSpace;
     public boolean menuStyle;
     public boolean sidebarStyle;
+    /**
+     * Small count drawn in a disc at the far right of a sidebar row.
+     *
+     * <p>The owner wanted the number of switched-on modules readable from the rail
+     * itself ("Visuals 〔2〕") instead of opening every page to find out. Negative
+     * means "nothing to show" so the ordinary rows stay clean.
+     */
+    public int badgeCount = -1;
     public boolean lineRow;
     public boolean configCard;
     public boolean configAction;
@@ -306,6 +314,29 @@ extends Component {
         return Math.max(1, n - 29 - 6);
     }
 
+    /**
+     * Disc with the active-module count, drawn at the right edge of a sidebar row.
+     *
+     * <p>A filled accent disc rather than a plain number: the rail is dense, and a
+     * shaped mark separates the count from the label at a glance.
+     */
+    private void drawBadge(DrawContext drawContext, int accent, double hover, double selected) {
+        String text = String.valueOf(this.badgeCount);
+        FontManager.Role role = FontManager.Role.HELP;
+        int textWidth = FontManager.uiWidth(text, role);
+        int diameter = Math.max(13, textWidth + 8);
+        int cx = this.x + this.width - diameter - 7;
+        int cy = this.y + (this.height - diameter) / 2;
+        double lit = Math.max(Math.max(hover, selected), 0.0);
+        int fill = ColorUtil.mix(ColorUtil.alpha(accent, 0.18 + 0.22 * lit), ColorUtil.alpha(accent, 0.42 + 0.30 * lit), lit);
+        if (diameter % 2 == 0) {
+            ++diameter;
+        }
+        GlassUi.round(drawContext, cx, cy, diameter, diameter, diameter / 2, fill);
+        int ink = ColorUtil.mix(ColorUtil.mix(Theme.MUTED, accent, 0.55 + 0.35 * lit), Theme.TEXT, 0.25 * lit);
+        FontManager.uiDraw(drawContext, text, cx + (diameter - textWidth) / 2, cy + (diameter - role.height()) / 2, ink, role);
+    }
+
     private void z(DrawContext drawContext, double d, double d2, double d3) {
         int n = Theme.RADIUS_PANEL;
         double d4 = Math.max(d, d3) * (1.0 - d2);
@@ -323,7 +354,17 @@ extends Component {
             UiIcons.draw(drawContext, UiIcons.named(this.icon), this.x + 8, this.y + (this.height - n4) / 2, n4, ColorUtil.mix(ColorUtil.mix(Theme.MUTED, Theme.TEXT, d * 0.7), n5, d2));
         }
         FontManager.Role role = FontManager.Role.NAVIGATION;
-        FontManager.uiDraw(drawContext, FontManager.uiEllipsis(this.label, Button.sidebarLabelRoom(this.width), role), this.x + 29, this.y + (this.height - role.height()) / 2, n3, role);
+        int room = Button.sidebarLabelRoom(this.width);
+        if (this.badgeCount > 0) {
+            String count = String.valueOf(this.badgeCount);
+            int digits = FontManager.uiWidth(count, FontManager.Role.HELP);
+            // keep clear of the disc: a little padding plus its diameter
+            room -= digits + 16;
+        }
+        FontManager.uiDraw(drawContext, FontManager.uiEllipsis(this.label, room), this.x + 29, this.y + (this.height - role.height()) / 2, n3, role);
+        if (this.badgeCount > 0) {
+            drawBadge(drawContext, n5, d, d2);
+        }
         if (this.focused && this.keyboardFocus) {
             GlassUi.focus(drawContext, this.x, this.y, this.width, this.height, n);
         }

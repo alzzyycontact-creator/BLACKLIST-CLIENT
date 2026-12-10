@@ -33,7 +33,11 @@ public final class CapeTextures {
 
     public static CompletableFuture<AssetInfo.TextureAsset> request(CapeCatalog.Cape cape) {
         if (cape.bundled()) {
-            Identifier texture = Identifier.of("blacklist-client", "textures/capes/blacklist.png");
+            // Bundled capes each have their own file. The original Blacklist cape and the
+            // eight BL cloth capes used to resolve to the same fixed path, so every
+            // bundled choice rendered the identical red BL cape.
+            String file = cape.textureName() != null ? cape.textureName() : "blacklist.png";
+            Identifier texture = Identifier.of("blacklist-client", "capes/" + file);
             return CompletableFuture.completedFuture(new AssetInfo.TextureAssetInfo(texture, texture));
         }
         CompletableFuture<AssetInfo.TextureAsset> completableFuture = J.get(cape.hash());

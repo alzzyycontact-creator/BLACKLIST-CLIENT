@@ -725,6 +725,25 @@ implements WorkspaceHost {
         }
     }
 
+    /**
+     * Keep the active-module discs on the rail honest.
+     *
+     * <p>The rail is built once per open, so a counter baked in at that moment would
+     * freeze the first number the player sees. Cheap enough to re-run each frame:
+     * it only touches the buttons already in the rail and reads a boolean per module.
+     */
+    private void refreshSidebarBadges() {
+        if (this.Q.isEmpty()) {
+            return;
+        }
+        java.util.List<com.blacklist.module.Module> modules = MenuServices.getInterfaceModules();
+        MenuPreferences menuPreferences = MenuServices.preferences();
+        java.util.List<ModuleCategory> shown = ModuleCategory.shown();
+        for (int i = 0; i < this.Q.size() && i < this.C && i < shown.size(); ++i) {
+            this.Q.get(i).badgeCount = shown.get(i).activeCount(modules, menuPreferences);
+        }
+    }
+
     private void D() {
         this.resetControls();
         this.Q.clear();
@@ -739,6 +758,7 @@ implements WorkspaceHost {
             button.icon = moduleCategory.icon;
             button.quiet = true;
             button.sidebarStyle = true;
+            button.badgeCount = moduleCategory.activeCount(MenuServices.getInterfaceModules(), MenuServices.preferences());
             this.Q.add(button);
             this.controls.add(button);
         }
@@ -1066,6 +1086,7 @@ implements WorkspaceHost {
         long l = RenderProfiler.begin();
         this.c();
         this.m();
+        this.refreshSidebarBadges();
         double d = this.T.value();
         MenuPreferences menuPreferences = MenuServices.preferences();
         boolean bl = MenuServices.worldMenuPresents(this);

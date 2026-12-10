@@ -39,18 +39,43 @@ extends Module {
         }
 
         @Override
+        public int previewSize() {
+            return 16;
+        }
+
+        /**
+         * The collapsed row and every open entry show the cape swatch itself.
+         *
+         * <p>Before this the picker was a plain text list of forty-odd Mojang cape
+         * names with a 10x16 stamp beside them, which is why it read as unfinished
+         * next to the Cillops library. The bundled BL capes now lead the list and
+         * every row draws its texture at a size you can actually judge.
+         */
+        @Override
+        public void drawPreview(DrawContext drawContext, String string, int n, int n2, int n3) {
+            this.paintCape(drawContext, string, n, n2, Math.min(n3, 18));
+        }
+
+        @Override
         public int drawModeIcon(DrawContext drawContext, String string, int n, int n2) {
+            this.paintCape(drawContext, string, n, n2, 18);
+            return 22;
+        }
+
+        private void paintCape(DrawContext drawContext, String string, int n, int n2, int n3) {
             CapeCatalog.Cape cape = CapeCatalog.find(string);
             if (cape == null) {
-                return 0;
+                return;
             }
+            int height = n3;
+            int width = Math.max(8, height * 5 / 8);
             AssetInfo.TextureAsset textureAsset = CapeTextures.ready(cape);
             if (textureAsset != null) {
-                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, textureAsset.texturePath(), n + 4, n2, 1.0f, 1.0f, 10, 16, 10, 16, 64, 32);
+                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, textureAsset.texturePath(),
+                        n, n2, 1.0f, 1.0f, width, height, 10, 16, 64, 32);
             } else {
-                drawContext.fill(n + 4, n2, n + 14, n2 + 16, 0x30FFFFFF);
+                drawContext.fill(n, n2, n + width, n2 + height, 0x30FFFFFF);
             }
-            return 18;
         }
     });
     private volatile AssetInfo.TextureAsset M;

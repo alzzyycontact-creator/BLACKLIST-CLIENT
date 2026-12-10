@@ -119,6 +119,29 @@ public enum ModuleCategory {
         return string.isBlank() && this != FAVORITES;
     }
 
+    /**
+     * How many modules in this category are switched on right now.
+     *
+     * <p>The owner asked for this to sit beside each category name as a small
+     * pill ("Visuals 2"), so a glance at the rail shows where the work is without
+     * opening every page. Favorites counts starred modules that are active.
+     */
+    public int activeCount(java.util.Collection<Module> modules, MenuPreferences menuPreferences) {
+        int n = 0;
+        for (Module module : modules) {
+            if (!module.isEnabled()) {
+                continue;
+            }
+            boolean inCategory = this == FAVORITES
+                    ? menuPreferences.moduleFavorite(module.getName())
+                    : ModuleCategory.of(module) == this;
+            if (inCategory) {
+                ++n;
+            }
+        }
+        return n;
+    }
+
     public boolean matches(Module module, String string, MenuPreferences menuPreferences) {
         if (!string.isBlank()) {
             return ModuleSearch.rank(module, string) != Integer.MAX_VALUE;
