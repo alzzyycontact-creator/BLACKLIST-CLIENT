@@ -45,7 +45,7 @@ public final class WorldSmoke {
     public static void fogComposed() { fogComposed = true; }
     private static net.minecraft.util.math.Vec3d cameraStart;
     private static net.minecraft.util.math.Vec3d playerStart;
-    private static final String[] SMOKE_EMOTES = {"Maybach Bounce", "Money Spread", "Crypto Mining", "AK Spray", "Vape Hit", "Yart Hit", "Cillops Flying", "Cillops Boogie", "Cillops Idle"};
+    private static final String[] SMOKE_EMOTES = {"Maybach Bounce", "Money Spread", "Crypto Mining", "AK Spray", "Vape Hit", "Yart Hit", "BL Flying", "BL Boogie", "BL Idle"};
     private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "cillops_flying", "cillops_boogie", "cillops_idle"};
     private static final java.util.Set<String> renderedProps = new java.util.HashSet<>();
     private static int emoteIndex;

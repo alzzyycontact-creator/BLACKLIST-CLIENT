@@ -1975,7 +1975,6 @@ final class ModernGuiController {
     private static String shortCategoryLabel(ModuleCategory cat) {
         return switch (cat) {
             case BASE_FINDING -> "Base";
-            case DONUT_RIGS -> "Donut";
             default -> cat.label;
         };
     }

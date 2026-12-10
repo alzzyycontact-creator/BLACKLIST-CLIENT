@@ -31,8 +31,7 @@ public enum ModuleCategory {
         COSMETICS("Cosmetics", "paintbrush"),
         BOTS("Bots", "swords"),
         BASE_FINDING("Base Finding", "search"),
-        MISC("Misc", "list"),
-        DONUT_RIGS("DonutSmp", "donutsmp");
+        MISC("Misc", "list");
     public final String label;
     public final String icon;
     private static final Set<String> G;
@@ -83,14 +82,16 @@ public enum ModuleCategory {
         if (x.contains(module.getName()) || module instanceof com.blacklist.module.modules.finding.ChunkFinderModule || module instanceof com.blacklist.module.modules.finding.ChunkFinderV2 || module instanceof SpawnerFinder) {
             return BASE_FINDING;
         }
+        // DonutSmp rigs and the bot panel now live in One Bots tab; the owner asked
+        // for a single Bots page, not a separate DonutSmp section.
         if (MenuServices.modulePages().donutRig(module)) {
-            return DONUT_RIGS;
+            return BOTS;
         }
         if (module instanceof NobleBotModule) {
             return BOTS;
         }
         if (module instanceof BotPanel || module instanceof FakeScoreboard) {
-            return DONUT_RIGS;
+            return BOTS;
         }
         if (MenuServices.modulePages().companion(module)) {
             return MISC;
@@ -112,7 +113,7 @@ public enum ModuleCategory {
             return "Noble Bots";
         }
         if (module instanceof BotPanel) {
-            return "DonutSmp Bots";
+            return "Server Bots";
         }
         return MenuServices.modulePages().section(module);
     }

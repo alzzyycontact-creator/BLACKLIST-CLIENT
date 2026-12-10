@@ -35,6 +35,17 @@ ICONS = {
     'cillops_dancing_banana_afrohouse': ('H', 'HOUSE'),
     'cillops_dancing_banana_boogie_down': ('B', 'BOOGIE'),
     'cillops_bonnie_idle': ('I', 'IDLE'),
+    # Ten routines re-authored from the Cillops emotes.
+    'bl_take_the_l': ('L', 'TAKE L'),
+    'bl_hoppin_dih': ('H', 'HOP'),
+    'bl_wizox_ban': ('W', 'WIZOX'),
+    'bl_farex_pearl': ('P', 'PEARL'),
+    'bl_twerking': ('T', 'TWERK'),
+    'bl_orange_justice': ('O', 'JUSTICE'),
+    'bl_passinho': ('P', 'PASSINHO'),
+    'bl_lush_life': ('L', 'LUSH'),
+    'bl_neon_shuffle': ('N', 'NEON'),
+    'bl_sidewave': ('S', 'SIDEWAVE'),
 }
 
 

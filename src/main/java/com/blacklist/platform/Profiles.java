@@ -51,7 +51,7 @@ public final class Profiles {
         JsonObject jsonObject4 = jsonObject.deepCopy();
         if (jsonObject4.has("ui")) {
             jsonObject2 = jsonObject4.getAsJsonObject("ui");
-            if (jsonObject2.has("category") && Set.of("MISC", "DONUT_RIGS").contains(jsonObject2.get("category").getAsString())) {
+            if (jsonObject2.has("category") && Set.of("MISC", "DONUT_RIGS", "BOTS").contains(jsonObject2.get("category").getAsString())) {
                 jsonObject2.addProperty("category", "PLAYER");
             }
             if (jsonObject2.has("category") && Set.of("BASE_FINDING", "COSMETICS").contains(jsonObject2.get("category").getAsString())) {

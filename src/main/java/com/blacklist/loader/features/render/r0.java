@@ -57,6 +57,8 @@ implements EmotePlayback {
     private int a;
     private boolean H;
     private boolean K;
+    /** Ticks at the start of a clip during which movement does not cancel it. */
+    private static final int GRACE_TICKS = 4;
     private boolean r;
     private Perspective c = Perspective.FIRST_PERSON;
     private Perspective q = Perspective.THIRD_PERSON_BACK;
@@ -255,6 +257,12 @@ implements EmotePlayback {
     }
 
     private String Y(ClientPlayerEntity clientPlayerEntity) {
+        // The first ticks belong to the fade-in. Cancelling on movement that same
+        // tick meant an emote picked from the wheel died instantly if the player
+        // was still holding a direction. Give the blend a moment first.
+        if (this.S <= GRACE_TICKS) {
+            return null;
+        }
         PlayerInput playerInput = clientPlayerEntity.input.playerInput;
         if (playerInput.forward() || playerInput.backward() || playerInput.left() || playerInput.right()) {
             return "movement input";

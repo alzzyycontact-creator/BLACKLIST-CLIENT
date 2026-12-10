@@ -24,11 +24,24 @@ public final class EmoteCatalog {
     public static final String RIFLE = "ak47";
     public static final List<Entry> ENTRIES = List.of(new Entry("Take the L", "take_the_l.json", null), new Entry("Floss", "floss.json", null), new Entry("Maybach Bounce", "maybach_bounce.json", null, "maybach"), new Entry("Money Spread", "money_spread.json", null, "cash_fans"), new Entry("AK Spray", "ak_spray.json", null, "ak47"), new Entry("Crypto Mining", "crypto_mining.json", null, "crypto_rock"), new Entry("Vape Hit", "vape_hit.json", null, "vape"), new Entry("Yart Hit", "yart_hit.json", null, "yart"), new Entry("Sad", "sad.json", null),
         // Clips converted from the supplied Cillops jar (dc/lukepro989, written permission).
-        new Entry("Cillops Flying", "cillops_charizard_flying.json.gz", null),
-        new Entry("Cillops Acrobatic", "cillops_dancing_banana_acrobatic_superhero.json.gz", null),
-        new Entry("Cillops AfroHouse", "cillops_dancing_banana_afrohouse.json.gz", null),
-        new Entry("Cillops Boogie", "cillops_dancing_banana_boogie_down.json.gz", null),
-        new Entry("Cillops Idle", "cillops_bonnie_idle.json.gz", null));
+        new Entry("BL Flying", "cillops_charizard_flying.json.gz", null),
+        new Entry("BL Acrobatic", "cillops_dancing_banana_acrobatic_superhero.json.gz", null),
+        new Entry("BL AfroHouse", "cillops_dancing_banana_afrohouse.json.gz", null),
+        new Entry("BL Boogie", "cillops_dancing_banana_boogie_down.json.gz", null),
+        new Entry("BL Idle", "cillops_bonnie_idle.json.gz", null),
+        // Ten routines re-authored from the Cillops emotes. Upstream computes these
+        // in Java every frame, so there is no keyframe file to copy; see
+        // tools/build_cillops_emotes.py for the choreography and the beats.
+        new Entry("BL Take the L", "bl_take_the_l.json.gz", null),
+        new Entry("BL Hoppin Dih", "bl_hoppin_dih.json.gz", null),
+        new Entry("BL Wizox Ban", "bl_wizox_ban.json.gz", null),
+        new Entry("BL Farex Pearl", "bl_farex_pearl.json.gz", null),
+        new Entry("BL Twerking", "bl_twerking.json.gz", null),
+        new Entry("BL Orange Justice", "bl_orange_justice.json.gz", null),
+        new Entry("BL Passinho", "bl_passinho.json.gz", null),
+        new Entry("BL Lush Life", "bl_lush_life.json.gz", null),
+        new Entry("BL Neon Shuffle", "bl_neon_shuffle.json.gz", null),
+        new Entry("BL Sidewave", "bl_sidewave.json.gz", null));
     private static final Map<String, EmoteAnimation> m = new ConcurrentHashMap<String, EmoteAnimation>();
 
     private EmoteCatalog() {
