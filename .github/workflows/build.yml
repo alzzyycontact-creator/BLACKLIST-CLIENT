@@ -139,10 +139,12 @@ jobs:
             echo "Native menu button input smoke check failed"
             exit 1
           fi
-          if ! grep -q '\[Blacklist/Menu\] Smoke: menu emotes are converted Cillops clips only' client-smoke.log; then
+          if ! grep -q '\[Blacklist/Menu\] Smoke: menu emotes resolve to bundled clips' client-smoke.log; then
             echo "Menu emote catalog smoke check failed"
             exit 1
           fi
+          # Screenshots are named after the clip file, not the display label. The BL
+          # rebrand renamed the labels only, so these five paths are unchanged.
           for clip in cillops_charizard_flying cillops_dancing_banana_acrobatic_superhero cillops_dancing_banana_afrohouse cillops_dancing_banana_boogie_down cillops_bonnie_idle; do
             test -f "run/screenshots/menu-emote-$clip.png" || { echo "Missing emote screenshot: $clip"; exit 1; }
           done

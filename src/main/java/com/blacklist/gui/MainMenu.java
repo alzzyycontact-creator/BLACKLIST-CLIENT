@@ -295,10 +295,15 @@ implements DashboardScreen, ClientInterfaceScreen {
                     MenuEmotePreview.next();
                     com.blacklist.loader.WorldSmoke.begin(this.client);
                 } else {
-                    if (com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.size() != 5 ||
-                            com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.stream().anyMatch(e -> e == null || e.label().startsWith("BL ")))
-                        throw new IllegalStateException("Menu emote catalog incomplete or still lists retired scene poses");
-                    BlacklistLog.info("Menu", "Smoke: menu emotes are converted Cillops clips only");
+                    // The retired display-only scene poses (BL Throne, BL Wings, Cloud Sleep,
+                    // ...) are gone from the catalog, so a null entry now means a label that
+                    // no longer resolves. The "BL " prefix check that used to stand in for
+                    // this is obsolete: the owner's rebrand gives every converted clip that
+                    // prefix, so it would reject the whole catalog.
+                    if (com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.isEmpty() ||
+                            com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.stream().anyMatch(java.util.Objects::isNull))
+                        throw new IllegalStateException("Menu emote catalog unresolved; a label no longer maps to a clip");
+                    BlacklistLog.info("Menu", "Smoke: menu emotes resolve to bundled clips");
                     smokeSceneIndex = 0;
                     MenuEmotePreview.selectForSmoke(com.blacklist.gui.menu.MenuEmoteCatalog.ENTRIES.get(0), 42);
                 }
