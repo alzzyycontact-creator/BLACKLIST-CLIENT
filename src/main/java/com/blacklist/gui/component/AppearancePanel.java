@@ -27,6 +27,11 @@ extends Component {
     public void render(DrawContext drawContext, int n, int n2) {
         if (Theme.workspaceStyle()) {
             GlassUi.card(drawContext, this.x, this.y, this.width, this.height, Theme.RADIUS_MODULE, GlassUi.wash(Theme.PANEL, 0.045), 0.6);
+            // A hairline border and a short accent rule under the title, the way the
+            // reference panel separates its cards without floating them off the page.
+            GlassUi.border(drawContext, this.x, this.y, this.width, this.height, Theme.RADIUS_MODULE, Theme.BORDER);
+            GlassUi.round(drawContext, this.x + 10, this.y + 32, Math.min(24, this.width - 20), 1, 0,
+                    Theme.controlAccent(this.x));
         } else {
             GlassUi.material(drawContext, this.x, this.y, this.width, this.height, 6, Theme.PANEL, 0.3);
         }
