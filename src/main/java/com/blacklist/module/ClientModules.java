@@ -62,7 +62,6 @@ import com.blacklist.module.modules.finding.AutoSell;
 import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.LightDebug;
-import com.blacklist.module.modules.finding.MotionScanner;
 import com.blacklist.module.modules.finding.OrderDropper;
 import com.blacklist.module.modules.finding.PrimeChunkFinder;
 import com.blacklist.module.modules.finding.SpawnerFinder;
@@ -405,7 +404,6 @@ public final class ClientModules {
         consumer.accept(new HomeMacro());
         consumer.accept(new OrderDropper());
         consumer.accept(new LightDebug());
-        consumer.accept(new MotionScanner());
         consumer.accept(new com.blacklist.module.modules.finding.CaveAnalyzer());
         consumer.accept(new com.blacklist.module.modules.finding.BaseHeat());
         consumer.accept(new AirPlace());

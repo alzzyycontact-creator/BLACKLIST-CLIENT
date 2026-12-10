@@ -25,7 +25,6 @@ import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.ChunkFinderModule;
 import com.blacklist.module.modules.finding.LightDebug;
-import com.blacklist.module.modules.finding.MotionScanner;
 import com.blacklist.module.modules.render.AmbientParticles;
 import com.blacklist.module.modules.render.Animations;
 import com.blacklist.module.modules.render.AstralWeaponTrails;
@@ -418,12 +417,6 @@ public final class SettingPresentation {
             arrayList.add(new Group("Scanning", ((ChunkFinderModule)object).scanSettings()));
             arrayList.add(new Group("Markers", ((ChunkFinderModule)object).markerSettings()));
             arrayList.add(new Group("Alerts", ((ChunkFinderModule)object).alertSettings()));
-        }
-        if (module instanceof MotionScanner) {
-            object = (MotionScanner)module;
-            arrayList.add(new Group("Detection", ((MotionScanner)object).detectionSettings()));
-            arrayList.add(new Group("Alerts", ((MotionScanner)object).alertSettings()));
-            arrayList.add(new Group("Appearance", ((MotionScanner)object).visualSettings()));
         }
         if (module instanceof BotPanel) {
             object = (BotPanel)((Object)module);
