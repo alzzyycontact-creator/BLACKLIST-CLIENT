@@ -191,8 +191,11 @@ def convert(asset, pack, stem):
         centre_x = sum(point[0] for point in mapped_points) / 4
         centre_z = sum(point[2] for point in mapped_points) / 4
         mapped_points = [(point[0] - centre_x * 0.35, point[1], point[2] - centre_z * 0.35) for point in mapped_points]
-        for triangle in ((0, 1, 2), (0, 2, 3)):
-            for index in (triangle[0], triangle[1], triangle[2], triangle[2]):
+        # The loader consumes exactly 32 floats (4 vertices) per quad and expands the
+        # quad into two triangles itself via i.p(). Emitting triangles here instead of
+        # the four corners desynchronised every following quad, which is what made the
+        # knives render as collapsed slivers and bowties.
+        for index in (0, 1, 2, 3):
                 x, y, z = mapped_points[index]
                 u, v = face_uvs[index]
                 bucket.extend((x, y, z, u, v, normal_local[0], normal_local[1], normal_local[2]))
@@ -203,7 +206,8 @@ def convert(asset, pack, stem):
         groups['blade'], groups['body'] = groups['body'], groups['blade']
     if not groups['body']:
         # A mesh with a single visible part still needs a non-empty companion: emit a
-        # degenerate quad far outside the view so the animation frame stays valid.
+        # full degenerate quad (8 vertices / 4 x 8 floats) far outside the view so the
+        # animation frame stays valid and the loader's quad-count check passes.
         groups['body'] = [0.0] * 32
     # The M9 slot uses a half-and-half atlas: blade on the left, grip on the right.
     # That is what the existing renderer and its test expect, so remap in place.
