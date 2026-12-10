@@ -27,12 +27,19 @@ jobs:
       - name: Capture compile errors
         if: always()
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f build-log.txt ]; then
-            grep -E "error:|error;|^e: |Unresolved|incompatible types|cannot find symbol" build-log.txt \
-              | head -80 > COMPILE-ERRORS.txt || true
+            grep -E "error:|error;|^e: |Unresolved|incompatible types|cannot find symbol|\.java:[0-9]+" build-log.txt \
+              | head -60 > COMPILE-ERRORS.txt || true
             [ -s COMPILE-ERRORS.txt ] || tail -120 build-log.txt > COMPILE-ERRORS.txt
-            cat COMPILE-ERRORS.txt
+            head -60 COMPILE-ERRORS.txt
+            # Annotations are what the agent can read back; the raw job log is not
+            # downloadable while the artifact quota is full.
+            while IFS= read -r line; do
+              echo "::error::$line"
+            done < COMPILE-ERRORS.txt
           fi
 
       - name: Summarise JUnit results
