@@ -114,8 +114,11 @@ public final class CrystalPvPBot extends NobleBotModule {
             values.put("crits", combos.getValue());
             values.put("wtap", true);
             values.put("jumpReset", true);
-            values.put("shield", true);
-            values.put("axe", true);
+            // Crystal PvP fights with crystals, anchors and pearls. Leaving shield and
+            // axe on made the engine reach for a shield and swing an axe in the off
+            // hand, which is sword-PvP behaviour leaking into this bot.
+            values.put("shield", false);
+            values.put("axe", false);
             values.put("webs", true);
             values.put("lava", true);
             values.put("water", true);
