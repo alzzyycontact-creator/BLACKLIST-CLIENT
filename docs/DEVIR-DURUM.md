@@ -250,3 +250,39 @@ sourceSets kuralları yüzünden kaynak ağacındaki yoluyla aynı olmayabilir.
 | Cillops kaynak JAR | Drive | `1boQ75KsMRlMQjXmayc_6C-XPAMxsR88j` |
 | Orijinal kaynak zip | Drive | `1yw1L48c8aC0lQzr6CKwd7SPbj_wlzRi4` |
 | Çöpe taşınanlar | Drive | eski JAR `1LT45lHPC…`, eski bundle `1CfwlUO-…` |
+
+## 2026-12-09/10 — "Hepsini yap" dalgası (HEAD e64a571)
+
+### Yapılanlar
+| İş | Durum |
+|---|---|
+| Cillops etiketleri → **BL** | EmoteCatalog tüm çevrilmiş klipler "BL …" olarak yeniden adlandırıldı (24 giriş). MenuEmoteCatalog ve WorldSmoke listeleri de güncellendi. |
+| 10 yeni Cillops emotu | `tools/build_cillops_emotes.py` — Take the L, Hoppin Dih, Wizox Ban, Farex Pearl, Twerking, Orange Justice, Passinho, Lush Life, Neon Shuffle, Sidewave. 84 KB gzip + 10 ikon. |
+| Emote seçim ekranı | `EmoteWheelScreen.java` yazıldı (8 dilimli radyal seçici). `Emotes.onTick` basma kenarında açıyor. `r0.GRACE_TICKS=4` ile emote başlangıcı korundu. |
+| Bıçak animasyonları | Denetim sonucu: equip/inspect/attack izleri **zaten vardı**. Yeni geometriye göre kamera `tools/refit_knife_camera.py` ile yeniden hizalandı (1096 kare). |
+| DonutSmp → Bots | `DONUT_RIGS` enum kaldırıldı, tüm modüller BOTS'a taşındı, bölüm "Server Bots". Eski configler BOTS'a düşüyor. |
+| Karakter seçici | `PlayerModel.CharacterSetting` — her satırda karakterin baskın renk swatch'ı. |
+| Modül raporu | `docs/MODUL-DENETIMI.md` — 174 modül denetlendi, silme önerisi sunuldu, **hiçbir şey silinmedi**. |
+
+### Derleme durumu — ÖNEMLİ
+GitHub Actions **fatura nedeniyle çalışmıyor**:
+`"The job was not started because recent account payments have failed or your spending limit needs to be increased."`
+Bu bizim kodumuzun hatası değil. 22:41'de `310e0e8` yeşil derlendi; 00:12'deki `8baf0a2` hiç başlamadı.
+Bu yüzden bu dalgadaki değişiklikler **derlenmedi**; doğrulama statik yapıldı:
+- tree-sitter sözdizimi: 0 hata (tüm değişen Java dosyaları)
+- Sembol denetimi: `EmoteCatalog.ICON_SIZE/EMPTY/find/icon`, `FontManager.uiDraw/uiWidth/Role.HELP`,
+  `KeyCodes.key`, `Emotes.slotLabels/wheelKeyCode/play`, `GlassUi.round/shadow/backdrop`,
+  `Module.getMc/isInGame`, `ModeSetting.drawModeIcon/drawPreview/previewSize`, `addSetting` generic dönüşü
+  — hepsi gerçek imzalarıyla karşılaştırıldı.
+- Yerel derleme **imkânsız**: JDK indirilemiyor (TLS blok), Maven Central bloklu, jdk4py javac içermiyor.
+
+**Fatura düzelince ilk iş:** bu commit'i CI'da derleyip hataları düzeltmek.
+
+### Drive yedekleri (güncel)
+| Ne | ID |
+|---|---|
+| Bundle `e64a571` | `1_dp7FpxEVV2mQfHu4eFdNTrcB-EyQqRP` |
+| JAR `310e0e8` (28.4 MB) | `1f5pigmIBHkHDUW_d0nS9Bn35r5M8Ug_y` |
+| Kaynak zip | `1yw1L48c8aC0lQzr6CKwd7SPbj_wlzRi4` |
+| Cillops referans JAR | `1boQ75KsMRlMQjXmayc_6C-XPAMxsR88j` |
+| Klasör | `0AEKVP3xs5GR_Uk9PVA` |
