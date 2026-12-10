@@ -23,6 +23,7 @@ import java.util.Set;
 
 public enum ModuleCategory {
 
+        ACTIVE("Active", "signal"),
         FAVORITES("Favorites", "star"),
         COMBAT("Combat", "swords"),
         MOVEMENT("Movement", "footprints"),
@@ -47,7 +48,7 @@ public enum ModuleCategory {
 
     public static List<ModuleCategory> shown() {
         if (MenuServices.legitModeActive()) {
-            return List.of(FAVORITES, VISUALS, COSMETICS, MISC);
+            return List.of(ACTIVE, FAVORITES, VISUALS, COSMETICS, MISC);
         }
         return List.of(ModuleCategory.values());
     }
@@ -116,7 +117,7 @@ public enum ModuleCategory {
     }
 
     public boolean sectioned(String string) {
-        return string.isBlank() && this != FAVORITES;
+        return string.isBlank() && this != FAVORITES && this != ACTIVE;
     }
 
     /**
@@ -132,9 +133,14 @@ public enum ModuleCategory {
             if (!module.isEnabled()) {
                 continue;
             }
-            boolean inCategory = this == FAVORITES
-                    ? menuPreferences.moduleFavorite(module.getName())
-                    : ModuleCategory.of(module) == this;
+            boolean inCategory;
+            if (this == ACTIVE) {
+                inCategory = true;
+            } else if (this == FAVORITES) {
+                inCategory = menuPreferences.moduleFavorite(module.getName());
+            } else {
+                inCategory = ModuleCategory.of(module) == this;
+            }
             if (inCategory) {
                 ++n;
             }
@@ -145,6 +151,9 @@ public enum ModuleCategory {
     public boolean matches(Module module, String string, MenuPreferences menuPreferences) {
         if (!string.isBlank()) {
             return ModuleSearch.rank(module, string) != Integer.MAX_VALUE;
+        }
+        if (this == ACTIVE) {
+            return module.isEnabled();
         }
         return this == FAVORITES ? menuPreferences.moduleFavorite(module.getName()) : ModuleCategory.of(module) == this;
     }

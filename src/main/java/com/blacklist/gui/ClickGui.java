@@ -861,6 +861,7 @@ implements WorkspaceHost {
             button.lineRow = true;
             button.favoriteSpace = true;
             button.moduleRow = true;
+            button.icon = ModuleIcons.of(object);
             button.toggleAction = () -> {
                 object.toggle();
                 GuiSounds.play(object.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
