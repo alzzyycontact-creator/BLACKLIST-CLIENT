@@ -88,11 +88,18 @@ public enum ModuleCategory {
         if (MenuServices.modulePages().donutRig(module)) {
             return BOTS;
         }
+        // The Bots page is Noble's bot set plus our own Anchor Hunter, exactly as the
+        // owner asked: the Noble bots stay here, the gambling rigs do not.
         if (module instanceof NobleBotModule) {
             return BOTS;
         }
         if (module instanceof BotPanel || module instanceof FakeScoreboard) {
             return BOTS;
+        }
+        // The casino/gambling rigs used to reach Bots through donutRig. They are not
+        // bots, so they land in Misc now.
+        if (module instanceof com.blacklist.module.modules.casino.CasinoGameModule) {
+            return MISC;
         }
         if (MenuServices.modulePages().companion(module)) {
             return MISC;

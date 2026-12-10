@@ -43,7 +43,7 @@ public final class PearlTrajectory extends Module {
     public PearlTrajectory() {
         super("Pearl Trajectory", "Draws predicted projectile flight arcs and landing markers", Category.RENDER, -1);
         this.style = new EspStyle(this::addSetting, true);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(ctx -> renderTrajectory());
+        WorldRenderEvents.END_MAIN.register(ctx -> renderTrajectory());
     }
 
     record Ballistics(double speed, double gravity, double drag, float pitchOffset) {}

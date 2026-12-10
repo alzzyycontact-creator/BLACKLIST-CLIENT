@@ -36,7 +36,7 @@ extends Module {
         super("Light Debug", "Shows underground spots where block light is brighter than skylight", Category.RENDER, -1);
         this.z.onChange(d -> this.a());
         this.C.onChange(d -> this.a());
-        // BEFORE_DEBUG_RENDER only fires while the F3 debug overlay is up, which is
+        // END_MAIN only fires while the F3 debug overlay is up, which is
         // why Light Debug looked broken to anyone who did not have it open. END_MAIN
         // runs every frame with the world already submitted.
         WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.S());

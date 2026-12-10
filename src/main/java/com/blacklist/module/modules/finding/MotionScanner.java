@@ -79,7 +79,7 @@ extends Module {
                 motionSurvey.unload(clientWorld, worldChunk);
             }
         });
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.i());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.i());
     }
 
     public List<Setting<?>> detectionSettings() {

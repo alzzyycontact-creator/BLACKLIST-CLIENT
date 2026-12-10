@@ -96,7 +96,7 @@ PlacementControl.AimSource {
         this.U = new AreaDig.Settings(this.s, this.T, this.c, this.N, this.O, this.i, this.z, this.G, this.Y, this.F, this.x, this.A, this.o, this.H, this.b, this.g, this.k, this.L, this.C, this.Q, this.v, this.D, this.w, this.M);
         if (!u) {
             u = true;
-            WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> {
+            WorldRenderEvents.END_MAIN.register(worldRenderContext -> {
                 AreaMiner areaMiner = W;
                 if (areaMiner != null) {
                     areaMiner.j();

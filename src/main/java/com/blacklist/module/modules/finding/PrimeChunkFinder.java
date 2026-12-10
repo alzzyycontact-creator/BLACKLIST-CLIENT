@@ -123,7 +123,7 @@ extends Module {
             this.u.remove(l);
             this.v.remove(l);
         });
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.v());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.v());
     }
 
     private void I(ClientWorld clientWorld) {

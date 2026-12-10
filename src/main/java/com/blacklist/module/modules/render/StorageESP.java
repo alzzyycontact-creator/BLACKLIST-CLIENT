@@ -150,7 +150,7 @@ extends Module {
         }
         this.Y.onChange(d -> this.E());
         this.G.onChange(d -> this.E());
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.b());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.b());
         l = this;
         if (!x) {
             x = true;

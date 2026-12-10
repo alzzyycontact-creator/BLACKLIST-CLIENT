@@ -129,7 +129,7 @@ extends Module {
         for (Setting setting : new Setting[]{this.i, this.S, this.T, this.r}) {
             setting.visibleWhen(() -> this.m.is("New"));
         }
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.h());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.h());
     }
 
     @Override

@@ -75,7 +75,7 @@ PlacementControl.AimSource {
         this.v = new AnchorHunt.Settings(this.g, this.M, this.Y, this.B, this.K, this.o, this.i, this.L, this.z, this.N, this.H, this.m, this.d);
         if (!T) {
             T = true;
-            WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> {
+            WorldRenderEvents.END_MAIN.register(worldRenderContext -> {
                 AnchorHunter anchorHunter = G;
                 if (anchorHunter != null) {
                     anchorHunter.O();

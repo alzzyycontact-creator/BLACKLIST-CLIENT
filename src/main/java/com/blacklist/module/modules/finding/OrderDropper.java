@@ -252,7 +252,7 @@ extends Module {
         c = this;
         this.PZ.visibleWhen(this::H);
         ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> this.g());
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.a());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.a());
     }
 
     public List<Setting<?>> orderSettings() {

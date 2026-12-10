@@ -56,7 +56,7 @@ public final class AuraIndicator {
     private static double V;
 
     public static void init() {
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(AuraIndicator::S);
+        WorldRenderEvents.END_MAIN.register(AuraIndicator::S);
     }
 
     private static void S(WorldRenderContext worldRenderContext) {

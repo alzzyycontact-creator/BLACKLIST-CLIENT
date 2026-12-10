@@ -38,7 +38,7 @@ extends Module {
         Tracers tracers = this;
         this.O = new EspStyle(setting -> tracers.addSetting(setting), false);
         this.G = new EntityTracers.Settings(this.b, this.g, this.i, this.N, this.R, this.O);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.n());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.n());
     }
 
     @SignedBody

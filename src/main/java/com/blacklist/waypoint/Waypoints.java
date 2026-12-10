@@ -69,7 +69,7 @@ extends Module {
         super("Waypoints", "Save spots and see them marked in the world", Category.RENDER, -1);
         this.t.visibleWhen(this.H::getValue);
         this.d.visibleWhen(this.H::getValue);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.U());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.U());
         HudElementRegistry.addLast((Identifier)Identifier.of((String)"blacklist-client", (String)"waypoints"), this::b);
     }
 

@@ -29,7 +29,7 @@ public final class DeathWaypoint extends Module {
     public DeathWaypoint() {
         super("Death Waypoint", "Marks your most recent death location with a world beacon and distance", Category.PLAYER, -1);
         this.style = new EspStyle(this::addSetting, true);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(ctx -> renderMarker());
+        WorldRenderEvents.END_MAIN.register(ctx -> renderMarker());
     }
 
     @Override

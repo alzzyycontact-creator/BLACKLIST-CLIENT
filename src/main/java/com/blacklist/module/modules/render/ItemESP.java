@@ -40,7 +40,7 @@ extends Module {
         this.x = new EspStyle(setting -> itemESP.addSetting(setting));
         this.A = new DropHighlight.Settings(this.u, this.C, this.v, this.Y, this.M, this.x);
         this.x.visibility(() -> true, () -> true, () -> true, () -> this.v.is("Filled"));
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.j());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.j());
     }
 
     @SignedBody
