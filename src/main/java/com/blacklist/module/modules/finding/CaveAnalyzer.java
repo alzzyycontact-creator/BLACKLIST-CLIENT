@@ -16,8 +16,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.BlockEntityProvider;
-import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.block.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
@@ -230,36 +229,58 @@ extends Module {
         if (state.isAir()) {
             return false;
         }
-        if (state.getBlock() instanceof BlockEntityProvider) {
-            return true;
-        }
-        return state.isIn(BlockTags.PLANKS)
-                || state.isIn(BlockTags.LOGS)
-                || state.isIn(BlockTags.WOODEN_SLABS)
-                || state.isIn(BlockTags.WOODEN_STAIRS)
-                || state.isIn(BlockTags.WOODEN_FENCES)
-                || state.isIn(BlockTags.WOODEN_DOORS)
-                || state.isIn(BlockTags.WOODEN_TRAPDOORS)
-                || state.isIn(BlockTags.STONE_BRICKS)
-                || state.isIn(BlockTags.STONE_SLABS)
-                || state.isIn(BlockTags.STONE_STAIRS)
-                || state.isIn(BlockTags.STONE_BUTTONS)
-                || state.isIn(BlockTags.STONE_PRESSURE_PLATES)
-                || state.isIn(BlockTags.WALLS)
-                || state.isIn(BlockTags.GLASS_BLOCKS)
-                || state.isIn(BlockTags.GLASS_PANES)
-                || state.isIn(BlockTags.WOOL)
-                || state.isIn(BlockTags.WOOL_CARPETS)
-                || state.isIn(BlockTags.BEDS)
-                || state.isIn(BlockTags.SHULKER_BOXES)
-                || state.isIn(BlockTags.SIGNS)
-                || state.isIn(BlockTags.BANNERS)
-                || state.isIn(BlockTags.CANDLES)
-                || state.isIn(BlockTags.CANDLE_CAKES)
-                || state.isIn(BlockTags.ANVIL)
-                || state.isIn(BlockTags.CONCRETE_POWDERS)
-                || state.isIn(BlockTags.TERRACOTTA)
-                || state.getBlock() instanceof net.minecraft.block.CraftingTableBlock;
+        // Storage and machines are the strongest evidence: nobody leaves a chest or a
+        // hopper in a cave by accident.
+        return state.isOf(Blocks.CHEST)
+                || state.isOf(Blocks.TRAPPED_CHEST)
+                || state.isOf(Blocks.BARREL)
+                || state.isOf(Blocks.ENDER_CHEST)
+                || state.isOf(Blocks.FURNACE)
+                || state.isOf(Blocks.BLAST_FURNACE)
+                || state.isOf(Blocks.SMOKER)
+                || state.isOf(Blocks.CRAFTING_TABLE)
+                || state.isOf(Blocks.CRAFTER)
+                || state.isOf(Blocks.ANVIL)
+                || state.isOf(Blocks.CHIPPED_ANVIL)
+                || state.isOf(Blocks.DAMAGED_ANVIL)
+                || state.isOf(Blocks.ENCHANTING_TABLE)
+                || state.isOf(Blocks.BREWING_STAND)
+                || state.isOf(Blocks.HOPPER)
+                || state.isOf(Blocks.DISPENSER)
+                || state.isOf(Blocks.DROPPER)
+                || state.isOf(Blocks.OBSERVER)
+                || state.isOf(Blocks.STONECUTTER)
+                || state.isOf(Blocks.SMITHING_TABLE)
+                || state.isOf(Blocks.CARTOGRAPHY_TABLE)
+                || state.isOf(Blocks.FLETCHING_TABLE)
+                || state.isOf(Blocks.LOOM)
+                || state.isOf(Blocks.COMPOSTER)
+                || state.isOf(Blocks.NOTE_BLOCK)
+                || state.isOf(Blocks.BEACON)
+                || state.isOf(Blocks.CONDUIT)
+                || state.isOf(Blocks.RESPAWN_ANCHOR)
+                || state.isOf(Blocks.REDSTONE_LAMP)
+                || state.isOf(Blocks.REDSTONE_BLOCK)
+                || state.isOf(Blocks.SLIME_BLOCK)
+                || state.isOf(Blocks.HONEY_BLOCK)
+                || state.isOf(Blocks.GLASS)
+                || state.isOf(Blocks.GLASS_PANE)
+                || state.isOf(Blocks.TINTED_GLASS)
+                || state.isOf(Blocks.OBSIDIAN)
+                || state.isOf(Blocks.CRYING_OBSIDIAN)
+                || state.isOf(Blocks.COBBLESTONE)
+                || state.isOf(Blocks.MOSSY_COBBLESTONE)
+                || state.isOf(Blocks.COBBLED_DEEPSLATE)
+                || state.isOf(Blocks.DEEPSLATE_BRICKS)
+                || state.isOf(Blocks.POLISHED_DEEPSLATE)
+                || state.isOf(Blocks.DEEPSLATE_TILES)
+                || state.isOf(Blocks.CAMPFIRE)
+                || state.isOf(Blocks.SOUL_CAMPFIRE)
+                || state.isOf(Blocks.IRON_DOOR)
+                || state.isOf(Blocks.IRON_TRAPDOOR)
+                || state.isOf(Blocks.LEVER)
+                || state.isOf(Blocks.TRIPWIRE_HOOK)
+                || state.isOf(Blocks.TNT);
     }
 
     /** True when the pocket is at least four blocks of open air on both axes. */
@@ -278,7 +299,7 @@ extends Module {
 
     private static boolean isLightSource(World world, BlockPos pos) {
         var state = world.getBlockState(pos);
-        if (state.isIn(BlockTags.CANDLES) || state.isIn(BlockTags.CANDLE_CAKES)) {
+        if (state.isOf(Blocks.CAMPFIRE) || state.isOf(Blocks.SOUL_CAMPFIRE)) {
             return true;
         }
         return state.getLuminance() > 3;
