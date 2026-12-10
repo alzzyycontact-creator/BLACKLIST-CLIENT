@@ -16,7 +16,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntityProvider;
+import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -259,18 +259,6 @@ extends Module {
                 || state.isIn(BlockTags.ANVIL)
                 || state.isIn(BlockTags.CONCRETE_POWDERS)
                 || state.isIn(BlockTags.TERRACOTTA)
-                || state.getBlock() instanceof net.minecraft.block.FurnaceBlock
-                || state.getBlock() instanceof net.minecraft.block.BlastFurnaceBlock
-                || state.getBlock() instanceof net.minecraft.block.SmokerBlock
-                || state.getBlock() instanceof net.minecraft.block.EnchantingTableBlock
-                || state.getBlock() instanceof net.minecraft.block.AnvilBlock
-                || state.getBlock() instanceof net.minecraft.block.LadderBlock
-                || state.getBlock() instanceof net.minecraft.block.ScaffoldingBlock
-                || state.getBlock() instanceof net.minecraft.block.TorchBlock
-                || state.getBlock() instanceof net.minecraft.block.WallTorchBlock
-                || state.getBlock() instanceof net.minecraft.block.LanternBlock
-                || state.getBlock() instanceof net.minecraft.block.CampfireBlock
-                || state.getBlock() instanceof net.minecraft.block.EndRodBlock
                 || state.getBlock() instanceof net.minecraft.block.CraftingTableBlock;
     }
 
