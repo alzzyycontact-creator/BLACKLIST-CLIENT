@@ -53,10 +53,7 @@ public final class bf {
         Poses.rotate((MatrixStack)matrixStack, (Quaternionfc)new Quaternionf(quaternionf.x, (float)n2 * quaternionf.y, (float)n2 * quaternionf.z, quaternionf.w));
         MatrixStack matrixStack2 = new MatrixStack();
         Poses.rotate((MatrixStack)matrixStack2, (Matrix4fc)matrixStack.peek().getPositionMatrix());
-        // The knife meshes are authored at exactly two blocks tall now, twice the old
-        // one-block size, so the first-person scale halves to keep the blade inside
-        // the hand instead of swallowing the screen.
-        matrixStack2.scale(0.36f, 0.36f, 0.36f);
+        matrixStack2.scale(0.72f, 0.72f, 0.72f);
         Poses.rotate((MatrixStack)matrixStack2, (Quaternionfc)RotationAxis.POSITIVE_Z.rotation((float)n2 * 0.1f));
         return new bm(new Matrix4f((Matrix4fc)matrixStack2.peek().getPositionMatrix()), new Matrix4f((Matrix4fc)matrixStack.peek().getPositionMatrix()));
     }
@@ -68,7 +65,7 @@ public final class bf {
         matrixStack.translate((float)n2 * -0.25f, 0.35f, -0.18f);
         Quaternionf quaternionf = new Quaternionf().rotationXYZ((float)Math.toRadians(15.0), (float)Math.toRadians(-20.0), (float)Math.toRadians(15.0));
         Poses.rotate((MatrixStack)matrixStack, (Quaternionfc)new Quaternionf(quaternionf.x, (float)n2 * quaternionf.y, (float)n2 * quaternionf.z, quaternionf.w));
-        matrixStack.scale(0.36f * f3, 0.36f * f3, 0.36f * f3);
+        matrixStack.scale(0.72f * f3, 0.72f * f3, 0.72f * f3);
         return new bm(new Matrix4f((Matrix4fc)matrixStack.peek().getPositionMatrix()), new Matrix4f((Matrix4fc)matrix4f));
     }
 

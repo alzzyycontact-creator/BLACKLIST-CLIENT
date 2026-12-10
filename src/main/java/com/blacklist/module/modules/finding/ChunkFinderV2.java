@@ -48,7 +48,7 @@ public final class ChunkFinderV2 extends Module {
                 if (matching.remove(key)) dirty = true;
             }
         });
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(context -> draw());
+        WorldRenderEvents.END_MAIN.register(context -> draw());
     }
 
     private void clear(ClientWorld next) {

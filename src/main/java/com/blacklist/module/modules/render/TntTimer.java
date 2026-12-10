@@ -27,7 +27,7 @@ public final class TntTimer extends Module {
         super("TNT Timer", "Shows primed TNT and its remaining fuse time", Category.RENDER, -1);
         style = new EspStyle(this::addSetting, true);
         style.visibility(() -> true, () -> true, () -> true, () -> shape.is("Filled"));
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(context -> renderTnt());
+        WorldRenderEvents.END_MAIN.register(context -> renderTnt());
     }
 
     private void renderTnt() {

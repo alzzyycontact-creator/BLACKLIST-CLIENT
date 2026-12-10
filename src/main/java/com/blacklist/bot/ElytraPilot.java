@@ -92,7 +92,7 @@ implements BotPanel {
                     pilotFlight.clientTick();
                 }
             });
-            WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> {
+            WorldRenderEvents.END_MAIN.register(worldRenderContext -> {
                 ElytraPilot elytraPilot = O;
                 if (elytraPilot != null) {
                     elytraPilot.A();

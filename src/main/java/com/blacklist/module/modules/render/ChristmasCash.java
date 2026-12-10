@@ -29,7 +29,7 @@ public final class ChristmasCash extends Module {
     public ChristmasCash() {
         super("Christmas Cash", "Client-side Christmas money flex; no server or economy changes", Category.VISUALS, -1);
         amount.onChange(value -> BlacklistLog.debug("ChristmasCash", "Local flex amount changed"));
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(context -> drawWorldLabel());
+        WorldRenderEvents.END_MAIN.register(context -> drawWorldLabel());
         if (!hudRegistered) {
             hudRegistered = true;
             HudElementRegistry.addLast(Identifier.of("blacklist-client", "christmas_cash"), this::drawHud);

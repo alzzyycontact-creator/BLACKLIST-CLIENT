@@ -50,7 +50,7 @@ public final class MaceIndicator {
     private static double r;
 
     public static void init() {
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(MaceIndicator::g);
+        WorldRenderEvents.END_MAIN.register(MaceIndicator::g);
     }
 
     private static void g(WorldRenderContext worldRenderContext) {

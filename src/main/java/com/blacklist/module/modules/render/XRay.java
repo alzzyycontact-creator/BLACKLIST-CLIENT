@@ -97,7 +97,7 @@ extends Module {
         this.l.visibleWhen(booleanSupplier);
         this.k.visibility(() -> booleanSupplier.getAsBoolean() && (Boolean)this.t.getValue() == false, booleanSupplier, booleanSupplier, () -> booleanSupplier.getAsBoolean() && this.B.is("Filled"));
         this.r();
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(this::G);
+        WorldRenderEvents.END_MAIN.register(this::G);
         ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> XRay.M());
         i = this;
     }

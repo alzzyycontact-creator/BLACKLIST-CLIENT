@@ -51,7 +51,7 @@ extends Module {
         });
         this.o.visibleWhen(this.v::getValue);
         this.k.visibleWhen(this.v::getValue);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.K());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.K());
         ClientChunkEvents.CHUNK_UNLOAD.register((clientWorld, worldChunk) -> {
             ChunkSurvey chunkSurvey = this.attachedSurvey();
             if (chunkSurvey != null) {

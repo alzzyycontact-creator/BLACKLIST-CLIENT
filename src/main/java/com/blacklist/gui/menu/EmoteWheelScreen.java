@@ -7,7 +7,6 @@ import com.blacklist.render.GlassUi;
 import com.blacklist.render.Theme;
 import com.blacklist.render.emote.EmoteCatalog;
 import java.util.List;
-import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
@@ -82,17 +81,17 @@ public final class EmoteWheelScreen extends Screen {
             int plate = lit ? Theme.HOVER : Theme.PANEL;
             int size = lit ? LIT_SIZE : ICON;
             GlassUi.round(context, sx - size / 2, sy - size / 2, size, size, 8, plate);
-            if (entry != null) {
-                context.drawTexture(RenderPipelines.GUI_TEXTURED, entry.icon(),
-                        sx - HALF, sy - HALF, 0.0f, 0.0f, ICON, ICON,
-                        EmoteCatalog.ICON_SIZE, EmoteCatalog.ICON_SIZE,
-                        EmoteCatalog.ICON_SIZE, EmoteCatalog.ICON_SIZE);
-            }
+            // The emote tiles are plates with the routine name only; the sprite
+            // icons were removed at the owner's request.
+            String shown = entry != null ? label : EmoteCatalog.EMPTY;
             if (lit) {
-                String shown = entry != null ? label : EmoteCatalog.EMPTY;
                 FontManager.uiDraw(context, shown,
                         cx - FontManager.uiWidth(shown, FontManager.Role.HELP) / 2,
                         cy + 12, Theme.TEXT, FontManager.Role.HELP);
+            } else if (!shown.isEmpty()) {
+                FontManager.uiDraw(context, shown,
+                        sx - FontManager.uiWidth(shown, FontManager.Role.HELP) / 2,
+                        sy - 3, Theme.MUTED, FontManager.Role.HELP);
             }
         }
 

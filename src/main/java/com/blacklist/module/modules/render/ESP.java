@@ -70,7 +70,7 @@ extends Module {
         this.M.visibleWhen(this.N::getValue);
         this.l.visibleWhen(this.N::getValue);
         this.j.visibility(() -> true, () -> !this.p.is("Outline"), () -> !this.p.is("Outline") || (Boolean)this.N.getValue() != false, () -> this.p.is("Filled"));
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(this::R);
+        WorldRenderEvents.END_MAIN.register(this::R);
         HudElementRegistry.addLast((Identifier)Identifier.of((String)"blacklist-client", (String)"entity_esp"), this::Q);
     }
 

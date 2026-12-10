@@ -11,7 +11,7 @@ public abstract class NobleBotModule extends Module {
 
     protected NobleBotModule(String name, String description) {
         super(name, description, Category.COMBAT, -1);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(context -> {
+        WorldRenderEvents.END_MAIN.register(context -> {
             if (isRuntimeActive()) frame();
         });
     }

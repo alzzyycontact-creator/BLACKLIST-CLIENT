@@ -138,7 +138,7 @@ PlacementControl.AimSource {
         this.M = new BuildRun.Settings(this.Y4, this.H, this.YC, this.n, this.YW, this.m, this.U, this.v, this.t, this.YG, this.YK, this.w, this.p, this.d, this.Y, this.A, this.D, this.o, this.i, this.Q, this.B, this.r, this.b, this.YQ, this.x, this.Yi, this.k, this.T, this.Ye, this.YL, this.l, this.K, this.h, this.F, this.N, this.L, this.G, this.g, this.C, this.W, this.z);
         if (!s) {
             s = true;
-            WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> {
+            WorldRenderEvents.END_MAIN.register(worldRenderContext -> {
                 AutoBuilder autoBuilder = J;
                 if (autoBuilder != null) {
                     autoBuilder.T();

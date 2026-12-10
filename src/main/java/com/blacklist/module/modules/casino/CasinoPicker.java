@@ -123,7 +123,7 @@ public final class CasinoPicker {
         }
         y = true;
         ClientTickEvents.END_CLIENT_TICK.register(CasinoPicker::t);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> CasinoPicker.r());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> CasinoPicker.r());
     }
 
     private static void t(MinecraftClient minecraftClient) {

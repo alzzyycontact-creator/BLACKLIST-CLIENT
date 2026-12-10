@@ -50,7 +50,7 @@ extends Module {
                 passageScan.markersChanged(this.A);
             }
         });
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(worldRenderContext -> this.F());
+        WorldRenderEvents.END_MAIN.register(worldRenderContext -> this.F());
         ClientChunkEvents.CHUNK_LOAD.register((clientWorld, worldChunk) -> {
             if (!this.isRuntimeActive()) {
                 return;

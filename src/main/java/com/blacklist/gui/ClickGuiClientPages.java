@@ -129,7 +129,10 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean donutRig(Module module) {
-            return module instanceof CasinoGameModule || module instanceof FakeSpawner;
+            // The gambling rigs used to land in Bots through this hook, which put the
+            // casino games next to the bots. They belong in Misc, so Bots is left for
+            // the client's own bots only.
+            return module instanceof FakeSpawner;
         }
 
         @Override
