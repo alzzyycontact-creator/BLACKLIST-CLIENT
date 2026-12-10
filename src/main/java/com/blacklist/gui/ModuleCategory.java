@@ -107,12 +107,9 @@ public enum ModuleCategory {
     }
 
     public static String section(Module module) {
-        if (module instanceof com.blacklist.module.modules.bot.MacePvPBot) {
-            return "BlackList Bots";
-        }
-        if (module instanceof NobleBotModule || module instanceof BotPanel) {
-            return "Server Bots";
-        }
+        // One Bots page, no sub-sections. The Bots category used to split into
+        // "BlackList Bots" and "Server Bots", which the owner read as two different
+        // bot systems and asked to merge. Every bot now lands in a single list.
         return MenuServices.modulePages().section(module);
     }
 

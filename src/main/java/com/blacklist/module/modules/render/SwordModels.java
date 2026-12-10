@@ -85,7 +85,7 @@ extends Module {
         this.inspectKey = this.addSetting(new KeybindSetting("Inspect Key", "Inspect main-hand knife or watch, or offhand if main hand is not a sword", 71));
         this.inspectSpeed = this.addSetting(new NumberSetting("Inspect Speed", "2 matches the reference showcase tempo", 2.0, 0.5, 2.0, 0.05));
         this.idle = this.addSetting(new BooleanSetting("Idle Motion", "Subtle breathing motion", true));
-        this.glint = this.addSetting(new BooleanSetting("Enchantment Glint", "Show enchantment shimmer on the model geometry", true));
+        this.glint = this.addSetting(new BooleanSetting("Enchantment Glint", "Always show the shimmer on the model geometry, no enchantment needed", true));
         this.m = this.addSetting(new BooleanSetting("Reset Defaults", "Restore all Sword Skins settings", false));
         this.b = R ? null : new com.blacklist.loader.features.render.o();
         F = this;

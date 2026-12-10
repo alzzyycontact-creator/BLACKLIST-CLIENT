@@ -136,20 +136,20 @@ public final class rc {
                     if (l5.r() && look.finish() != 6) {
                         int n6 = LightmapTextureManager.pack(Math.max(LightmapTextureManager.getBlockLightCoordinates(n2), 11), LightmapTextureManager.getSkyLightCoordinates(n2));
                         if (look.finish() == 5 && be.emeraldAvailable()) {
-                            orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.emeraldTexture(), look.glint() && itemStack.hasGlint()),
+                            orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.emeraldTexture(), look.glint()),
                                     (entry, vertices) -> emerald(l5, entry, rc.R(entry), vertices, n6, n3));
                         } else {
                             float[] fArray = D[look.finish() >= 0 && look.finish() < D.length ? look.finish() : 0];
-                            orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.A(0), look.glint() && itemStack.hasGlint()), (entry, vertexConsumer) -> rc.c(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n6, n3, 0, fArray, d2));
+                            orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.A(0), look.glint()), (entry, vertexConsumer) -> rc.c(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n6, n3, 0, fArray, d2));
                             for (int i3 = 1; i3 <= 2; ++i3) {
                                 int n7 = i3;
                                 orderedRenderCommandQueue.getBatchingQueue(1).submitCustom(matrixStack, RenderLayers.eyes(be.A(i3)), (entry, vertexConsumer) -> rc.c(l5, entry, (Vector3fc)rc.R(entry), vertexConsumer, n6, n3, n7, fArray, d2));
                             }
                         }
                     } else {
-                        orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.e(knifeKind), look.glint() && itemStack.hasGlint()), (entry, vertexConsumer) -> rc.f(l5, entry, vertexConsumer, n2, n3, false));
+                        orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.e(knifeKind), look.glint()), (entry, vertexConsumer) -> rc.f(l5, entry, vertexConsumer, n2, n3, false));
                     }
-                    if (!look.glint() || !itemStack.hasGlint()) continue;
+                    if (!look.glint()) continue;
                     orderedRenderCommandQueue.getBatchingQueue(2).submitCustom(matrixStack, rc.S(), (entry, vertexConsumer) -> rc.f(l5, entry, vertexConsumer, n2, n3, true));
                     continue;
                 }
@@ -250,8 +250,8 @@ public final class rc {
                     if (f5 != 0.0f && l5.k().equals("swivel")) {
                         matrixStack.multiplyPositionMatrix((Matrix4fc)bf.Q(l5.e(), l5.L(), l5.K(), f5));
                     }
-                    orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.e(knifeKind), look.glint() && itemStack.hasGlint()), (entry, vertexConsumer) -> rc.f(l5, entry, vertexConsumer, n3, n5, false));
-                    if (!look.glint() || !itemStack.hasGlint()) continue;
+                    orderedRenderCommandQueue.submitCustom(matrixStack, rc.Y(be.e(knifeKind), look.glint()), (entry, vertexConsumer) -> rc.f(l5, entry, vertexConsumer, n3, n5, false));
+                    if (!look.glint()) continue;
                     orderedRenderCommandQueue.getBatchingQueue(1).submitCustom(matrixStack, rc.S(), (entry, vertexConsumer) -> rc.f(l5, entry, vertexConsumer, n3, n5, true));
                 }
                 finally {
