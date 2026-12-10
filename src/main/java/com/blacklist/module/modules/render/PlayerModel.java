@@ -24,6 +24,7 @@ import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.CillopsCharacter;
 import com.blacklist.render.CillopsCharacterBody;
+import com.blacklist.render.GlassUi;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderBatch;
 import java.util.List;
@@ -37,13 +38,17 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.text.Text;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.gui.DrawContext;
+
+
+import com.blacklist.render.Theme;
 
 public final class PlayerModel
 extends Module {
     private static final boolean N = PlayerModel.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<CharacterBody> h;
     private static PlayerModel S;
-    private final ModeSetting g = this.addSetting(new ModeSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", CillopsCharacter.choices(PlayerModel.bananaPackaged())));
+    private final ModeSetting g = this.addSetting(new CharacterSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", CillopsCharacter.choices(PlayerModel.bananaPackaged())));
     private final NumberSetting Y = this.addSetting(new NumberSetting("Scale", "Visual character size", 1.0, 0.5, 2.0, 0.05));
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Show Timing", "Show CPU model submission timing", false));
     private Object P;
@@ -240,5 +245,69 @@ extends Module {
         }
         h = Objects.requireNonNull(supplier);
     }
-}
 
+    /**
+     * Character picker with a visual cue per entry.
+     *
+     * <p>The Cillops skin files are UV atlases, not portraits, so there is no
+     * face to crop for a thumbnail. What they do carry is a distinct palette per
+     * character, so each row shows two swatches taken from that character's
+     * dominant colours. It reads at a glance (the banana and SpongeBob are
+     * yellow, Charizard orange, the Meme Duo blue) without pretending to be a
+     * render. Selecting a row updates the main menu preview immediately, which
+     * is the live 3D view of the character.
+     */
+    static final class CharacterSetting
+    extends ModeSetting {
+        private static final java.util.Map<String, int[]> SWATCH = java.util.Map.ofEntries(
+                java.util.Map.entry("Tung Tung Tung Sahur", new int[]{0x4A3320, 0x7A5535}),
+                java.util.Map.entry("Banana", new int[]{0xF0C030, 0x906000}),
+                java.util.Map.entry("Batman", new int[]{0x2E2E38, 0x55555F}),
+                java.util.Map.entry("Bonnie", new int[]{0x6E6E76, 0x3A3A5C}),
+                java.util.Map.entry("Breckie Hill", new int[]{0xC08880, 0x6E6E6E}),
+                java.util.Map.entry("Charizard", new int[]{0xE07000, 0xC0A090}),
+                java.util.Map.entry("Charlie Kirk", new int[]{0xC8C8C8, 0xC09060}),
+                java.util.Map.entry("Dancing Banana", new int[]{0xF0C030, 0x906000}),
+                java.util.Map.entry("Ghost Azrael", new int[]{0x3A3A44, 0x1A1A34}),
+                java.util.Map.entry("Hitler", new int[]{0x8A8A50, 0xC09060}),
+                java.util.Map.entry("Juri Han", new int[]{0xC09060, 0x8A2A4A}),
+                java.util.Map.entry("Meme Duo", new int[]{0x1080E0, 0x0030A0}),
+                java.util.Map.entry("Meme Kid", new int[]{0x4A4A4A, 0x603030}),
+                java.util.Map.entry("Rico", new int[]{0xC8C8C8, 0x603000}),
+                java.util.Map.entry("Skibidi Toilet", new int[]{0x8A8A8A, 0x300000}),
+                java.util.Map.entry("SpongeBob", new int[]{0xF0C000, 0x603000}),
+                java.util.Map.entry("Verity", new int[]{0x906030, 0x606000}));
+
+        CharacterSetting(String string, String string2, String string3, String... stringArray) {
+            super(string, string2, string3, stringArray);
+        }
+
+        private static int[] swatch(String label) {
+            int[] pair = SWATCH.get(label);
+            return pair != null ? pair : new int[]{Theme.MUTED, Theme.HOVER};
+        }
+
+        @Override
+        public int previewSize() {
+            return 16;
+        }
+
+        /** Collapsed row: the selected character's swatch beside its name. */
+        @Override
+        public void drawPreview(DrawContext drawContext, String string, int n, int n2, int n3) {
+            int[] pair = CharacterSetting.swatch(string);
+            int edge = Math.min(n3, 14);
+            GlassUi.round(drawContext, n, n2, edge, edge, 3, pair[0]);
+            GlassUi.round(drawContext, n + edge / 2, n2 + edge / 2, edge, edge, 3, pair[1]);
+        }
+
+        /** Open list: same swatch on every row, so the palette is scannable. */
+        @Override
+        public int drawModeIcon(DrawContext drawContext, String string, int n, int n2) {
+            int[] pair = CharacterSetting.swatch(string);
+            GlassUi.round(drawContext, n, n2, 12, 12, 3, pair[0]);
+            GlassUi.round(drawContext, n + 6, n2 + 6, 12, 12, 3, pair[1]);
+            return 20;
+        }
+    }
+}
