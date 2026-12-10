@@ -1051,13 +1051,8 @@ final class ModernGuiController {
             curX += stW + 6;
         }
 
-        boolean sigOn = MenuServices.preferences().signatureMode.enabled();
-        if (curX + 76 < winX + winW - 235) {
-            drawPillButton(ctx, curX, barY, 72, 22, "Signature", "sparkles", sigOn, mouseX, mouseY, acc, () -> {
-                GuiSounds.play(sigOn ? GuiSounds.Cue.OFF : GuiSounds.Cue.ON);
-                bridge.toggleSignatureMode();
-            });
-        }
+        // The Signature chip used to sit here. The user does not want it surfaced in
+        // the settings bar, so only the status pill remains on the left.
 
         int rx = winX + winW - 12;
         boolean flashed = System.nanoTime() < saveFlashUntilNs;
