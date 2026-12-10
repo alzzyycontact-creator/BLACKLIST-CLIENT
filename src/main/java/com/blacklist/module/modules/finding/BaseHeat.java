@@ -28,7 +28,6 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
-import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.chunk.WorldChunk;
 
 /**
@@ -137,35 +136,25 @@ extends Module {
             }
         }
 
-        BlockPos.Mutable cursor = new BlockPos.Mutable();
         int top = world.getTopY(Heightmap.Type.WORLD_SURFACE, pos.getStartX(), pos.getStartZ());
         int floor = chunk.getBottomY();
-        ChunkSection[] sections = chunk.getSectionArray();
-        for (int index = 0; index < sections.length; ++index) {
-            ChunkSection section = sections[index];
-            if (section == null || section.isEmpty()) {
-                continue;
-            }
-            int baseY = index * 16 + floor;
-            if (baseY > top) {
-                continue;
-            }
-            for (int x = 0; x < 16; ++x) {
-                for (int z = 0; z < 16; ++z) {
-                    for (int y = 0; y < 16; ++y) {
-                        BlockState state = section.getBlockState(x, y, z);
-                        if (state.isAir()) {
-                            continue;
-                        }
-                        if (this.spawners.getValue() && state.isOf(Blocks.SPAWNER)) {
-                            ++spawner;
-                        } else if (this.machines.getValue() && isMachine(state)) {
-                            ++machine;
-                        } else if (this.light.getValue() && state.getLuminance() >= 10) {
-                            ++lights;
-                        } else if (this.beds.getValue() && (state.isOf(Blocks.RED_BED) || state.isOf(Blocks.RESPAWN_ANCHOR))) {
-                            ++sleep;
-                        }
+        BlockPos.Mutable cursor = new BlockPos.Mutable();
+        for (int x = 0; x < 16; x += 2) {
+            for (int z = 0; z < 16; z += 2) {
+                for (int y = floor; y <= top; y += 2) {
+                    cursor.set(pos.getStartX() + x, y, pos.getStartZ() + z);
+                    BlockState state = chunk.getBlockState(cursor);
+                    if (state.isAir()) {
+                        continue;
+                    }
+                    if (this.spawners.getValue() && state.isOf(Blocks.SPAWNER)) {
+                        ++spawner;
+                    } else if (this.machines.getValue() && isMachine(state)) {
+                        ++machine;
+                    } else if (this.light.getValue() && state.getLuminance() >= 10) {
+                        ++lights;
+                    } else if (this.beds.getValue() && (state.isOf(Blocks.RED_BED) || state.isOf(Blocks.RESPAWN_ANCHOR))) {
+                        ++sleep;
                     }
                 }
             }
