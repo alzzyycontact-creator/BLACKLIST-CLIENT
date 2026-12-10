@@ -15,6 +15,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.entity.BlockEntityProvider;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -120,6 +122,11 @@ extends Module {
      * <p>A column is only interesting below the surface, so the scan starts at the
      * heightmap and walks down. Each run of air is measured and classified; the grid
      * step is what keeps a full chunk under a millisecond.
+     *
+     * <p>Air on its own proves nothing: every natural cave is full of it, which is
+     * why an air-only scan painted the whole underground orange. What separates a
+     * player's room from a cave is the material built into it, so each air column is
+     * scored by the placed blocks hugging it and columns with none are dropped.
      */
     private List<Pocket> scan(ClientWorld world, WorldChunk chunk) {
         List<Pocket> found = new ArrayList<>();
@@ -161,6 +168,11 @@ extends Module {
                         continue;
                     }
                     int height = top - bottom;
+                    // No build around this column means it is just cave. This single
+                    // test is what stops the whole underground turning into boxes.
+                    if (this.placedNearby(world, probe, pos.getStartX() + x, bottom, top, pos.getStartZ() + z) < 2) {
+                        continue;
+                    }
                     boolean tall = height >= 24;
                     boolean wide = this.width(world, probe, pos.getStartX() + x, bottom + height / 2, pos.getStartZ() + z);
                     Kind kind;
@@ -183,6 +195,83 @@ extends Module {
             }
         }
         return found;
+    }
+
+    /**
+     * Count the player-placed blocks hugging one air column.
+     *
+     * <p>The probe rings the column at four heights, which is where a build actually
+     * is: a plank floor, a brick wall, a chest row. Natural stone, deepslate, dirt,
+     * gravel, water and the ores are ignored, so untouched caves keep scoring zero.
+     */
+    private int placedNearby(World world, BlockPos.Mutable probe, int x, int bottom, int top, int z) {
+        int placed = 0;
+        int step = Math.max(2, (top - bottom) / 4);
+        for (int y = bottom; y <= top; y += step) {
+            for (int dx = -2; dx <= 2; dx += 2) {
+                for (int dz = -2; dz <= 2; dz += 2) {
+                    probe.set(x + dx, y, z + dz);
+                    if (isPlaced(world.getBlockState(probe))) {
+                        ++placed;
+                    }
+                }
+            }
+        }
+        return placed;
+    }
+
+    /**
+     * True for blocks a player brings underground.
+     *
+     * <p>Anything crafted, cut, smelted or dyed counts; stone, deepslate, tuff, dirt,
+     * gravel, water, lava and every ore are natural and do not.
+     */
+    private static boolean isPlaced(BlockState state) {
+        if (state.isAir()) {
+            return false;
+        }
+        if (state.getBlock() instanceof BlockEntityProvider) {
+            return true;
+        }
+        return state.isIn(BlockTags.PLANKS)
+                || state.isIn(BlockTags.LOGS)
+                || state.isIn(BlockTags.WOODEN_SLABS)
+                || state.isIn(BlockTags.WOODEN_STAIRS)
+                || state.isIn(BlockTags.WOODEN_FENCES)
+                || state.isIn(BlockTags.WOODEN_DOORS)
+                || state.isIn(BlockTags.WOODEN_TRAPDOORS)
+                || state.isIn(BlockTags.STONE_BRICKS)
+                || state.isIn(BlockTags.STONE_SLABS)
+                || state.isIn(BlockTags.STONE_STAIRS)
+                || state.isIn(BlockTags.STONE_BUTTONS)
+                || state.isIn(BlockTags.STONE_PRESSURE_PLATES)
+                || state.isIn(BlockTags.WALLS)
+                || state.isIn(BlockTags.GLASS_BLOCKS)
+                || state.isIn(BlockTags.GLASS_PANES)
+                || state.isIn(BlockTags.WOOL)
+                || state.isIn(BlockTags.WOOL_CARPETS)
+                || state.isIn(BlockTags.BEDS)
+                || state.isIn(BlockTags.SHULKER_BOXES)
+                || state.isIn(BlockTags.SIGNS)
+                || state.isIn(BlockTags.BANNERS)
+                || state.isIn(BlockTags.CANDLES)
+                || state.isIn(BlockTags.CANDLE_CAKES)
+                || state.isIn(BlockTags.ANVIL)
+                || state.isIn(BlockTags.CONCRETE_POWDERS)
+                || state.isIn(BlockTags.TERRACOTTA)
+                || state.getBlock() instanceof net.minecraft.block.FurnaceBlock
+                || state.getBlock() instanceof net.minecraft.block.BlastFurnaceBlock
+                || state.getBlock() instanceof net.minecraft.block.SmokerBlock
+                || state.getBlock() instanceof net.minecraft.block.EnchantingTableBlock
+                || state.getBlock() instanceof net.minecraft.block.AnvilBlock
+                || state.getBlock() instanceof net.minecraft.block.LadderBlock
+                || state.getBlock() instanceof net.minecraft.block.ScaffoldingBlock
+                || state.getBlock() instanceof net.minecraft.block.TorchBlock
+                || state.getBlock() instanceof net.minecraft.block.WallTorchBlock
+                || state.getBlock() instanceof net.minecraft.block.LanternBlock
+                || state.getBlock() instanceof net.minecraft.block.CampfireBlock
+                || state.getBlock() instanceof net.minecraft.block.EndRodBlock
+                || state.getBlock() instanceof net.minecraft.block.CraftingTableBlock;
     }
 
     /** True when the pocket is at least four blocks of open air on both axes. */
