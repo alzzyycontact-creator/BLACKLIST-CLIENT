@@ -235,7 +235,7 @@ extends ComponentScreen {
         this.A = n + (n2 - this.k) * 2 / 5 + (int)Math.round((1.0 - this.revealAmount()) * 6.0);
         this.contentTop = this.A + n5;
         this.contentBottom = Math.max(this.contentTop, this.A + this.k - n7);
-        this.applyScroll(0);
+        this.d(0);
         this.U.bounds(this.t + this.z - 14 - 18 + 4, this.A + 14 - 4, 18);
         int n8 = this.A + this.k - 14 - 20;
         List<Integer> list = this.m.stream().map(button -> Math.max(64, FontManager.uiWidth(button.label, FontManager.Role.HELP) + 24)).toList();
@@ -255,7 +255,7 @@ extends ComponentScreen {
             return;
         }
         this.b();
-        this.applyScroll((int)Math.round((1.0 - this.revealAmount()) * 6.0));
+        this.d((int)Math.round((1.0 - this.revealAmount()) * 6.0));
     }
 
     private void b() {
@@ -360,11 +360,7 @@ extends ComponentScreen {
         }
     }
 
-    /*
-     * Applies the smoothed scroll offset and the reveal slide to every laid-out
-     * component. Shared with subclasses that lay their content out themselves.
-     */
-    protected final void applyScroll(int n) {
+    private void d(int n) {
         int n2 = this.contentHeight - (this.dialog ? 4 : 0) - (this.contentBottom - this.contentTop);
         this.scroll = Math.clamp((long)this.scroll, 0, Math.max(0, n2));
         if (!this.R) {
