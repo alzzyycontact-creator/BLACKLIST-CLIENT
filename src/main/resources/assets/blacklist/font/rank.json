@@ -1,0 +1,15 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "blacklist-client:font/rank_media.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": ["\uD83D\uDCF9"]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

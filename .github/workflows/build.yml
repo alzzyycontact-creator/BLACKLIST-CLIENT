@@ -1,0 +1,405 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build with Gradle
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew build --no-daemon 2>&1 | tee build-log.txt
+
+      - name: Summarise JUnit results
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "Blacklist Client test summary"
+            echo "commit: ${GITHUB_SHA}"
+            echo "generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            if [ -d build/test-results/test ]; then
+              passes=$(grep -rho 'tests="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              failures=$(grep -rho 'failures="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              errors=$(grep -rho 'errors="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              skipped=$(grep -rho 'skipped="[0-9]*"' build/test-results/test/TEST-*.xml | sed 's/[^0-9]//g' | awk '{s+=$1} END {print s+0}')
+              echo "tests=$passes failures=$failures errors=$errors skipped=$skipped"
+              echo "--- failed cases"
+              grep -rho '<testcase name="[^"]*" classname="[^"]*"' build/test-results/test/TEST-*.xml | head -100
+            else
+              echo "No JUnit result files were produced."
+            fi
+          } | tee TEST-RESULTS.txt | tail -40
+
+      - name: Validate Blacklist sky shader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools
+          glslangValidator -S frag src/main/resources/assets/blacklist/shaders/sky/blacklist_flag.fsh
+
+      # Project evidence is unusable while the Actions artifact quota is full.
+      # The bundle is stored as plain Git blobs, which do not consume that quota.
+      - name: Store project evidence in Git blobs
+        id: evidence
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          store() {
+            local key="$1" file="$2"
+            [ -f "$file" ] && [ -s "$file" ] || return 0
+            local size
+            size=$(stat -c%s "$file")
+            [ "$size" -gt 45000000 ] && return 0
+            python3 -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$file" > /tmp/evidence.json
+            local sha
+            sha=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/evidence.json --jq .sha 2>/dev/null) || return 0
+            echo "$key=$sha" >> "EVIDENCE.txt"
+          }
+          # A single ~47 MB JAR blob would exceed the Git blobs request limit, so
+          # store it as ordered 12 MB chunks exactly like the smoke evidence step.
+          store_jar() {
+            local jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+            [ -f "$jar" ] || return 0
+            split -b 12000000 -d -a 2 "$jar" /tmp/evidence-jar-part-
+            for part in /tmp/evidence-jar-part-*; do
+              store "jarpart${part##*-}" "$part"
+            done
+          }
+          rm -f EVIDENCE.txt
+          store_jar
+          store testresults "TEST-RESULTS.txt"
+          if [ -d build/test-results/test ]; then
+            tar czf /tmp/test-results.tgz build/test-results/test 2>/dev/null && store testxml /tmp/test-results.tgz
+          fi
+          if [ -d build/reports/tests/test ]; then
+            tar czf /tmp/test-report.tgz build/reports/tests/test 2>/dev/null && store testreport /tmp/test-report.tgz
+          fi
+          store buildlog build-log.txt
+          echo "--- evidence"
+          cat EVIDENCE.txt 2>/dev/null || true
+
+      - name: Print evidence pointers
+        if: always() && steps.evidence.outcome == 'success'
+        run: cat EVIDENCE.txt 2>/dev/null || echo 'No evidence files were produced.'
+
+      - name: Run the client in a virtual display
+        id: smoke
+        continue-on-error: true
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true'
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          set +e
+          timeout 180s xvfb-run -a ./gradlew runClient --no-daemon > client-smoke.log 2>&1
+          status=$?
+          set -e
+          cat client-smoke.log
+          if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then
+            echo "Client exited with status $status"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Startup\] Black intro complete' client-smoke.log; then
+            echo "Client did not complete its startup intro"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Main menu first frame rendered' client-smoke.log; then
+            echo "Client did not render a main menu frame"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: navigation frame rendered' client-smoke.log; then
+            echo "Client did not render the active navigation menu"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: offline session switched and restored' client-smoke.log; then
+            echo "Offline account smoke check failed"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: native menu button input passed' client-smoke.log; then
+            echo "Native menu button input smoke check failed"
+            exit 1
+          fi
+          if ! grep -q '\[Blacklist/Menu\] Smoke: menu emotes resolve to bundled clips' client-smoke.log; then
+            echo "Menu emote catalog smoke check failed"
+            exit 1
+          fi
+          # Screenshots are named after the clip file, not the display label. The BL
+          # rebrand renamed the labels only, so these five paths are unchanged.
+          for clip in cillops_charizard_flying cillops_dancing_banana_acrobatic_superhero cillops_dancing_banana_afrohouse cillops_dancing_banana_boogie_down cillops_bonnie_idle; do
+            test -f "run/screenshots/menu-emote-$clip.png" || { echo "Missing emote screenshot: $clip"; exit 1; }
+          done
+          if grep -qE 'Emote prop preview failed|Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Couldn.t compile pipeline minecraft:pipeline/gui_text|Missing startup asset: /assets/blacklist-client/|FileNotFoundException: blacklist-client:' client-smoke.log; then
+            echo "Client reported a startup crash"
+            exit 1
+          fi
+
+      - name: Test FOV and cameras in a flat world
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true -Dblacklist.smoke.world=true'
+        run: |
+          set -o pipefail
+          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
+          cat world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] ClickGUI settings selector switched to Panel Menu' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Chest container brand submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Fog composed both passes without crashing' world-smoke.log
+          if grep -qE '\[Blacklist/Fog\].*(failed|disabled until resource reload)' world-smoke.log; then
+            echo "Fog rendering failed"
+            exit 1
+          fi
+          grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] KillFX and HitFX styles passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Fake Player defeat triggered KillFX' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Textured emerald knife geometry submitted' world-smoke.log
+          test -f run/screenshots/world-knife-emerald.png
+          grep -q '\[Blacklist/Smoke\] Knife preview geometry submitted' world-smoke.log
+          test -f run/screenshots/world-knife-preview.png
+          grep -q '\[Blacklist/Smoke\] M9 equip and idle submitted; inspect started' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] M9 inspect animation submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] M9 preview geometry submitted' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Mace PvP Bot registered with Wind Burst and Firework styles' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] SMP Bot registered with Noble modes and 15 combat options' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Mace PvP Bot enabled and excluded the Sword PvP Bot' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Mace PvP Bot lifecycle passed' world-smoke.log
+          for bot in 'SMP Bot' 'UHC Bot' 'Sword PvP Bot' 'Crystal PvP Bot'; do
+            grep -Fq "[Blacklist/Smoke] Bot idle lifecycle passed: $bot" world-smoke.log
+          done
+          grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Panel Menu rendered with inline module settings' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Panel Menu column positions survived profile save/load' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Panel Menu settings button opened Settings' world-smoke.log
+          grep -Fq '[Blacklist/Smoke] Sword bot acquired training dummy, strafed and released inputs' world-smoke.log
+          grep -Fq '[Blacklist/Smoke] Chunk Finder V2 detected and removed a full-hive marker' world-smoke.log
+          for character in 'Batman' 'Bonnie' 'Breckie Hill' 'Charizard' 'Charlie Kirk' 'Dancing Banana' 'Ghost Azrael' 'Hitler' 'Juri Han' 'Meme Duo' 'Meme Kid' 'Rico' 'Skibidi Toilet' 'SpongeBob' 'Cillops Tung Tung Sahur' 'Verity'; do
+            grep -Fq "[Blacklist/Smoke] Character model rendered: $character" world-smoke.log
+          done
+          test -f run/screenshots/world-character-batman.png
+          test -f run/screenshots/world-character-spongebob.png
+          if grep -qE 'Mace PvP Bot enable failed|Mace PvP Bot disable failed|Mace hit waiting' world-smoke.log; then
+            echo "Mace PvP Bot lifecycle smoke check failed"
+            exit 1
+          fi
+          test -f run/screenshots/world-knife-m9.png
+          test -f run/screenshots/world-knife-m9-inspect.png
+          test -f run/screenshots/world-knife-m9-preview.png
+          test -f run/screenshots/world-gui-glass.png
+          test -f run/screenshots/world-gui-panels.png
+          test -f run/screenshots/world-gui-cillops.png
+          grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
+          if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
+            echo "World smoke reported a crash"
+            exit 1
+          fi
+
+      # Evidence is retrievable through the GitHub API on restricted networks;
+      # Git blobs are unreferenced and no branch is modified.
+      - name: Save knife smoke evidence as temporary Git blobs
+        id: emerald_image
+        if: always() && github.ref != 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          store() {
+            local key="$1" file="$2"
+            [ -f "$file" ] || return 0
+            python3 -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$file" > /tmp/knife-blob.json
+            local sha
+            sha=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/knife-blob.json --jq .sha)
+            echo "$key=$sha" >> "$GITHUB_OUTPUT"
+          }
+          store buildlog build-log.txt
+          store clientlog client-smoke.log
+          store log world-smoke.log
+          store yarn yarn.tiny
+          store yarnfind yarn-find.txt
+          store diag diag.txt
+          store sha run/screenshots/world-knife-emerald.png
+          store preview run/screenshots/world-knife-preview.png
+          store m9 run/screenshots/world-knife-m9.png
+          store m9inspect run/screenshots/world-knife-m9-inspect.png
+          store m9preview run/screenshots/world-knife-m9-preview.png
+          store guiglass run/screenshots/world-gui-glass.png
+          store guipanels run/screenshots/world-gui-panels.png
+          store guicillops run/screenshots/world-gui-cillops.png
+          store batman run/screenshots/world-character-batman.png
+          store spongebob run/screenshots/world-character-spongebob.png
+          jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+          if [ -f "$jar" ]; then
+            echo "jarbytes=$(stat -c%s "$jar")" >> "$GITHUB_OUTPUT"
+            # Large single blobs can exceed the GitHub API request limit. Split the
+            # verified JAR into ordered chunks; no branch is modified.
+            split -b 12000000 -d -a 2 "$jar" /tmp/blacklist-jar-part-
+            for part in /tmp/blacklist-jar-part-*; do
+              store "jarpart${part##*-}" "$part"
+            done
+            echo "jarsha256=$(sha256sum "$jar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; Cillops ${{ steps.emerald_image.outputs.guicillops }}; Batman ${{ steps.emerald_image.outputs.batman }}; SpongeBob ${{ steps.emerald_image.outputs.spongebob }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR parts ${{ steps.emerald_image.outputs.jarpart00 }},${{ steps.emerald_image.outputs.jarpart01 }},${{ steps.emerald_image.outputs.jarpart02 }},${{ steps.emerald_image.outputs.jarpart03 }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
+        if: always() && steps.emerald_image.outcome == 'success'
+        run: echo 'Knife smoke evidence stored as Git blobs.'
+
+      - name: Package compile classpath
+        if: always()
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew dumpCp --no-daemon -q > /dev/null 2>&1 || true
+          if [ -f compile-cp.txt ]; then
+            mkdir -p cp
+            i=0
+            while IFS= read -r -d ':' p; do
+              [ -f "$p" ] || continue
+              cp "$p" "cp/$(basename "$p")" 2>/dev/null || true
+            done < compile-cp.txt
+            tar czf cp.tgz -C . cp
+            echo "cp files: $(ls cp | wc -l), size: $(wc -c < cp.tgz)"
+          else
+            echo "compile-cp.txt missing"
+          fi
+
+      - name: Fetch yarn tiny mappings
+        if: always()
+        shell: bash
+        run: |
+          curl -sL --max-time 60 -o /tmp/yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/1.21.11+build.6/yarn-1.21.11+build.6-v2.jar" || true
+          if [ -s /tmp/yarn.jar ]; then
+            unzip -o -q /tmp/yarn.jar -d /tmp/yarnx || true
+            find /tmp/yarnx -name "*.tiny" -exec cp {} yarn.tiny \; || true
+          fi
+          find "$HOME/.gradle/caches/fabric-loom" -name "*.tiny" 2>/dev/null | head -5 >> yarn-find.txt || true
+          wc -c yarn.tiny 2>/dev/null || echo "yarn.tiny missing"
+
+      - name: Diagnose named jar
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "== named jars"
+            find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" | head -20
+            NAMED=$(find "$PWD/.gradle/loom-cache" -name "minecraft-merged-*.jar" 2>/dev/null | head -1)
+            [ -z "$NAMED" ] && NAMED=$(find "$HOME/.gradle/caches/fabric-loom/minecraftMaven" -name "minecraft-merged-*.jar" ! -name "*intermediary*" 2>/dev/null | head -1)
+            if [ -n "$NAMED" ]; then
+              echo "== javap BlockPos ($NAMED)"
+              javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
+            fi
+          } > diag.txt 2>&1
+          cat diag.txt
+
+      - name: Save mapping diagnostics as temporary Git blobs
+        id: mapping_diagnostics
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          store() {
+            local key="$1" file="$2"
+            [ -f "$file" ] || return 0
+            python3 -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$file" > /tmp/mapping-blob.json
+            local sha
+            sha=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/mapping-blob.json --jq .sha)
+            echo "$key=$sha" >> "$GITHUB_OUTPUT"
+          }
+          store yarn yarn.tiny
+          store yarnfind yarn-find.txt
+          store diag diag.txt
+
+      - name: 'Mapping evidence yarn ${{ steps.mapping_diagnostics.outputs.yarn }}; yarn-find ${{ steps.mapping_diagnostics.outputs.yarnfind }}; diag ${{ steps.mapping_diagnostics.outputs.diag }}'
+        if: always() && steps.mapping_diagnostics.outcome == 'success'
+        run: echo 'Mapping diagnostics stored as Git blobs.'
+
+      # The Actions artifact quota is currently full; evidence is stored as Git
+      # blobs above, so a quota rejection here must not fail the whole build.
+      - name: Upload build and smoke artifacts
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: blacklist-build-and-smoke
+          if-no-files-found: ignore
+          path: |
+            build/libs/*.jar
+            build/reports/tests/**
+            run/screenshots/*.png
+            client-smoke.log
+            world-smoke.log
+            build-log.txt
+            yarn.tiny
+            yarn-find.txt
+            diag.txt
+
+      - name: Publish artifacts to build-artifacts branch
+        if: always() && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          VERSION=$(sed -n 's/^mod_version=//p' gradle.properties)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B build-artifacts
+          rm -rf release
+          mkdir -p release
+          if [ -f "build/libs/BlackList-$VERSION.jar" ]; then
+            cp "build/libs/BlackList-$VERSION.jar" "release/BlackList-$VERSION.jar"
+          fi
+          if [ -d run/screenshots ]; then
+            cp run/screenshots/*.png release/ 2>/dev/null || true
+          fi
+          if [ -f client-smoke.log ]; then
+            cp client-smoke.log release/client-smoke.log
+          fi
+          if [ -f world-smoke.log ]; then
+            cp world-smoke.log release/world-smoke.log
+          fi
+          if [ -f build-log.txt ]; then
+            tail -c 3000000 build-log.txt > release/build-log.txt
+          fi
+          if [ -f diag.txt ]; then
+            cp diag.txt release/diag.txt
+          fi
+          if [ -f yarn.tiny ]; then
+            cp yarn.tiny release/yarn.tiny
+          fi
+          if [ -f cp.tgz ]; then
+            cp cp.tgz release/cp.tgz
+          fi
+          if [ -f yarn-find.txt ]; then
+            cp yarn-find.txt release/yarn-find.txt
+          fi
+          git add -f release
+          if git commit -m "artifact ${{ github.sha }}"; then
+            git push origin build-artifacts --force
+          else
+            echo "Nothing to publish"
+          fi
+
+      - name: Require client smoke test
+        if: always() && steps.smoke.outcome == 'failure'
+        run: exit 1

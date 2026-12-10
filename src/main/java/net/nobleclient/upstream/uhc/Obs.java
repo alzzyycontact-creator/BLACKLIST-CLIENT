@@ -1,0 +1,81 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.nobleclient.upstream.uhc;
+
+import java.lang.Object;
+
+public class Obs {
+    public double dist;
+    public double hdist;
+    public double dy;
+    public double hp;
+    public double tgtHp;
+    public double str;
+    public double strNow;
+    public double tgtStr;
+    public int tgtHurtAgo;
+    public int meHurtAgo;
+    public boolean justHit;
+    public boolean onGround;
+    public double vy;
+    public boolean sprinting;
+    public double aimErr;
+    public double closing;
+    public double tgtFacing;
+    public int gapples;
+    public boolean eating;
+    public boolean tgtEating;
+    public boolean regen;
+    public boolean absorption;
+    public int slowHeals;
+    public int fastHeals;
+    public boolean hasBow;
+    public boolean hasCrossbow;
+    public boolean crossbowCharged;
+    public boolean webReady;
+    public boolean lavaReady;
+    public int hitsSinceUtil;
+    public int utilAgo;
+    public int webWaterStarts;
+    public boolean ownWaterLeft;
+    public int arrows;
+    public int lavaBuckets;
+    public int waterBuckets;
+    public int cobwebs;
+    public boolean onFire;
+    public boolean inWater;
+    public boolean inLava;
+    public boolean inWeb;
+    public boolean fireResist;
+    public boolean lavaNear;
+    public boolean fallDanger;
+    public boolean arrowComing;
+    public int hazardStrafe;
+    public boolean lavaTapReady;
+    public boolean lavaToPickUp;
+    public int escapeForward;
+    public int escapeStrafe;
+    public int lavaNearTicks;
+    public boolean lavaJustPlaced;
+    public int buildBlocks;
+    public boolean drainable;
+    public boolean webWaterSpot;
+    public boolean tgtElevated;
+    public boolean elevated;
+    public int calmTicks;
+    public int emptyBuckets;
+    public boolean tgtOnGround;
+    public boolean tgtOnFire;
+    public boolean tgtInLava;
+    public boolean tgtInWater;
+    public boolean tgtInWeb;
+    public boolean tgtBow;
+    public int tgtBowCharge;
+    public boolean hasShield;
+    public boolean shieldReady;
+    public boolean blocking;
+    public boolean hasAxe;
+    public boolean tgtBlocking;
+    public boolean los;
+}

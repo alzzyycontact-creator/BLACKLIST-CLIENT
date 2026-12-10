@@ -1,0 +1,33 @@
+{
+    "client": [
+        "MultiPlayerGameModeMixin",
+        "ClientLevelMixin",
+        "LevelMixin",
+        "LevelChunkMixin",
+        "FakeSpawnerChunkPacketMixin",
+        "LevelRendererMixin",
+        "RenderSectionRegionMixin",
+        "LevelEventHandlerMixin",
+        "ItemModelResolverMixin",
+        "ItemStackMixin",
+        "AbstractContainerScreenMixin",
+        "CreativeModeInventoryScreenMixin",
+        "GuiHudMixin",
+        "ItemInHandRendererMixin",
+        "ItemEntityRendererSpawnerMixin",
+        "ItemClusterRenderStateSpawnerMixin",
+        "VisualHotbarKeyMixin",
+        "VisualHotbarScrollMixin",
+        "ShulkerPreviewTooltipMixin",
+        "compat.sodium.SodiumLevelSliceMixin",
+        "SpawnerPacketMixin"
+    ],
+    "compatibilityLevel": "JAVA_21",
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "minVersion": "0.8",
+    "package": "com.blacklist.mixin.spawner",
+    "plugin": "com.blacklist.mixin.spawner.SpawnerMixinPlugin",
+    "required": true
+}

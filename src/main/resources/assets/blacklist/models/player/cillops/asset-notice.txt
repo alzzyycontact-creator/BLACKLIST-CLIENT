@@ -1,0 +1,11 @@
+Character meshes and textures converted from assets/cillops/models/skins in the user-supplied CillopsClient-Free-1.21.11.jar (SHA-256 5c24462fa4557c3e67088b82ac65ce38e6468c400fab855aeabc7893ed23366d). Bone names, positions, vertex positions, UVs, two-bone skinning weights and triangle geometry are preserved; the Blacklist walk animation is an approximation and does not use Cillops animation clips. Textures are unchanged.
+
+The supplied archive does not include a general redistribution license for these character assets. The original authors and usage permissions for most meshes and textures could not be verified. Do not redistribute this build beyond the user without verifying rights. The source archive provides a specific CC BY 4.0 notice for the Hitler model; it is preserved alongside this notice.
+
+
+Animation clips (2026-12-09): the converted emote files under
+assets/blacklist-client/emotes/cillops_*.json.gz are the `clips` arrays from this jar's
+character JSON files (charizard "Flying", dancing_banana "Emote Acrobatic Superhero",
+"Emote AfroHouse", "Emote Boogie Down", bonnie idle, two ghost_azrael actions and one
+verity clip). They are stored gzipped to keep the jar small and are loaded by
+EmoteCatalog. Characters without clips keep the approximate walk animation.
