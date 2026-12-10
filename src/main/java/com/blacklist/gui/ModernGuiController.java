@@ -198,18 +198,6 @@ final class ModernGuiController {
         return prefs != null && ("Category Panels".equals(prefs.clickGuiLayout) || isCillopsLayout(prefs));
     }
 
-    /** True when the current window is too small in GUI units for the desktop layout. */
-    static boolean phoneWidth() {
-        var minecraftClient = net.minecraft.client.MinecraftClient.getInstance();
-        if (minecraftClient == null || minecraftClient.getWindow() == null) {
-            return false;
-        }
-        var window = minecraftClient.getWindow();
-        int units = Math.max(1, window.getScaledWidth());
-        int unitHeight = Math.max(1, window.getScaledHeight());
-        return ClickGuiViewport.cramped(units, unitHeight);
-    }
-
     static boolean isCillopsLayout(MenuPreferences prefs) {
         return prefs != null && ("Panel Menu".equals(prefs.clickGuiLayout) || "Cillops Panels".equals(prefs.clickGuiLayout));
     }
@@ -315,19 +303,21 @@ final class ModernGuiController {
     }
 
     WorkspaceLayout computeHostFrame() {
-        // A phone hands us as few as 64 units across. The old floors of 320x200 and
-        // 480-wide windows were larger than the whole screen there, so the menu was
-        // pushed off the edge. The window now simply fills whatever it is given.
-        int vw = Math.max(ClickGuiViewport.MOBILE_BASE, bridge.viewportWidth());
-        int vh = Math.max(ClickGuiViewport.MOBILE_BASE * 9 / 16, bridge.viewportHeight());
+        int vw = Math.max(320, bridge.viewportWidth());
+        int vh = Math.max(200, bridge.viewportHeight());
         MenuPreferences prefs = MenuServices.preferences();
-        boolean narrow = ClickGuiViewport.cramped(vw, vh);
+        // A phone hands the client far fewer GUI units than a desktop window, and the
+        // previous floors were bigger than the whole screen there: a 480-wide window
+        // and a 230-tall one simply do not fit in 390x200 units. When the viewport is
+        // that small the window fills it, and the normal clamps apply everywhere else.
+        int minW = Math.min(480, vw - 8);
+        int minH = Math.min(230, vh - 8);
         if (isPanelsLayout(prefs)) {
-            winW = Math.min(vw - 8, narrow ? vw - 8 : Math.clamp(vw - 16, 480, 980));
-            winH = Math.min(vh - 8, narrow ? vh - 8 : Math.clamp(vh - 12, 230, 540));
+            winW = Math.min(vw - 8, Math.clamp(vw - 16, minW, 980));
+            winH = Math.min(vh - 8, Math.clamp(vh - 12, minH, 540));
         } else {
-            winW = Math.min(vw - 8, narrow ? vw - 8 : Math.clamp(vw - 20, 480, 920));
-            winH = Math.min(vh - 8, narrow ? vh - 8 : Math.clamp(vh - 16, 230, 510));
+            winW = Math.min(vw - 8, Math.clamp(vw - 20, minW, 920));
+            winH = Math.min(vh - 8, Math.clamp(vh - 16, minH, 510));
         }
         winX = (vw - winW) / 2;
         winY = (vh - winH) / 2;
