@@ -13,7 +13,22 @@ public final class bz {
         return n2 > 0 && n2 > n3;
     }
 
+    /**
+     * Eight colours from Light Debug, one per light band: 1-2, 3-4, 5-6, 7-8,
+     * 9-10, 11-12, 13-14 and 15. Null keeps the automatic orange-to-cyan ramp.
+     */
+    private static volatile int[] q = null;
+
+    public static void palette(int[] nArray) {
+        q = nArray == null ? null : (int[])nArray.clone();
+    }
+
     public static int M(int n2, int n3) {
+        int[] nArray = bz.q;
+        if (nArray != null && nArray.length == 8 && n2 > 0) {
+            int n4 = Math.min(nArray.length - 1, (n2 - 1) >> 1);
+            return Math.clamp((long)n3, 0, 255) << 24 | nArray[n4] & 0xFFFFFF;
+        }
         float f2 = Math.clamp((float)n2 / 15.0f, 0.0f, 1.0f);
         return Math.clamp((long)n3, 0, 255) << 24 | Math.round(50.0f + 150.0f * f2) << 16 | Math.round(130.0f * f2) << 8 | Math.round(70.0f + 185.0f * f2);
     }
