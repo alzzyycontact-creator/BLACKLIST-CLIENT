@@ -50,6 +50,20 @@ extends ChunkSurvey {
         public String baseStyle();
 
         public boolean visibilityDiagnostic();
+
+        /**
+         * Whether the chunk percentage readout is on.
+         *
+         * <p>The owner wanted the percentage inside Base Finding rather than as a
+         * module of its own, so these three travel with the rest of the host settings.
+         */
+        public boolean percentScore();
+
+        /** Lowest chunk score that still draws, as a percentage. */
+        public int minimumPercent();
+
+        /** Chunk score that counts as a found base, as a percentage. */
+        public int alertPercent();
     }
 }
 

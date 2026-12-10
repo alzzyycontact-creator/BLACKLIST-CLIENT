@@ -203,6 +203,21 @@ extends ChunkFinderModule {
         }
 
         @Override
+        public boolean percentScore() {
+            return (Boolean)BaseFinder.this.percentScore.getValue();
+        }
+
+        @Override
+        public int minimumPercent() {
+            return ((Double)BaseFinder.this.minPercent.getValue()).intValue();
+        }
+
+        @Override
+        public int alertPercent() {
+            return ((Double)BaseFinder.this.alertPercent.getValue()).intValue();
+        }
+
+        @Override
         public boolean visibilityDiagnostic() {
             return (Boolean)BaseFinder.this.U.getValue();
         }
