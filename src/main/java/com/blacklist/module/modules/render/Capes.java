@@ -26,7 +26,7 @@ import net.minecraft.entity.player.SkinTextures;
 public final class Capes
 extends Module {
     private static Capes Q;
-    private final ModeSetting J = this.addSetting(new ModeSetting(this, "Cape", "Cape to wear, including the bundled Blacklist cape. Only your client shows it", "MineCon 2011", CapeCatalog.names()){
+    private final ModeSetting J = this.addSetting(new ModeSetting(this, "Cape", "Cape to wear, including the bundled Blacklist cape. Only your client shows it", CapeCatalog.defaultName(), CapeCatalog.names()){
 
         @Override
         public boolean isSearchable() {
@@ -60,6 +60,21 @@ extends Module {
         public int drawModeIcon(DrawContext drawContext, String string, int n, int n2) {
             this.paintCape(drawContext, string, n, n2, 18);
             return 22;
+        }
+
+        /**
+         * Reload the worn texture whenever the picker changes. Without this the
+         * module kept whatever it resolved on enable, so picking a different cape
+         * looked like the picker was simply broken until the module was toggled.
+         */
+        @Override
+        public void setValue(String string) {
+            String previous = this.getValue();
+            super.setValue(string);
+            if (!java.util.Objects.equals(previous, string)) {
+                Capes.this.G();
+                BlacklistLog.info("Capes", "Switched cape to {}", CapeCatalog.label(string));
+            }
         }
 
         private void paintCape(DrawContext drawContext, String string, int n, int n2, int n3) {

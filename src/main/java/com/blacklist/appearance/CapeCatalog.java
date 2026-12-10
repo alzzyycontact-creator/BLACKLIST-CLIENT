@@ -91,6 +91,21 @@ public final class CapeCatalog {
         return (String[])R.stream().map(Cape::name).toArray(String[]::new);
     }
 
+    /**
+     * The cape the module wears before the user picks one. It has to be a bundled
+     * BlackList cape: the old default was "MineCon 2011", a Mojang cape fetched
+     * from the session servers, so a fresh install tried to download a cape that
+     * is not bundled and showed a black placeholder instead.
+     */
+    public static String defaultName() {
+        for (Cape cape : R) {
+            if (cape.bundled()) {
+                return cape.name();
+            }
+        }
+        return R.isEmpty() ? "" : R.get(0).name();
+    }
+
     public static String label(String string) {
         Cape cape = CapeCatalog.find(string);
         return cape == null ? string : cape.label();

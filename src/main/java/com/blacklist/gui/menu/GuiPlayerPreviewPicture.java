@@ -99,8 +99,15 @@ public final class GuiPlayerPreviewPicture {
                 ScreenRect stageRect = new ScreenRect(x + padX, y + padTop, innerW, innerH)
                         .transform((Matrix3x2fc) context.getMatrices());
                 if (stageRect.width() > 4 && stageRect.height() > 8) {
+                    // addPlayerSkin clips to the rect it is given, and the model is anchored
+                    // at -1.02 blocks with the feet below that. Sizing purely off the stage
+                    // height made the model taller than the card, so the scissor cut it off at
+                    // roughly one block. Reserve the headroom the anchor and the hat rise need.
                     double effectiveBlocksTall = 2.25 + Math.min(0.55, rise * 0.85);
-                    float screenScale = (float) Math.min(stageRect.height() / effectiveBlocksTall, stageRect.width() / 1.2);
+                    double anchorBlocks = 1.02;
+                    double headroomBlocks = 0.35 + Math.min(0.55, rise * 0.85);
+                    double totalBlocks = effectiveBlocksTall + anchorBlocks + headroomBlocks;
+                    float screenScale = (float) Math.min(stageRect.height() / totalBlocks, stageRect.width() / 1.2);
                     context.addPlayerSkin(
                             (PlayerEntityModel) model,
                             skin.body().texturePath(),

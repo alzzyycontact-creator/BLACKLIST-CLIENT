@@ -72,13 +72,27 @@ extends ComponentScreen {
     private static final int F = 20;
     private static final int u = 6;
 
+    /*
+     * Content reveal. The old 200 ms cubic slide moved six pixels and read as a
+     * flicker. This runs longer, overshoots slightly through BACK_OUT, and the slide
+     * distance below is large enough to see the cards settle in.
+     */
+    private static final int REVEAL_MILLIS = 320;
+    private static final double REVEAL_SLIDE = 18.0;
+
     protected final void reveal() {
         this.p.reset(0.0);
-        this.p.to(1.0, 200);
+        this.p.to(1.0, REVEAL_MILLIS, Animation.Ease.BACK_OUT);
     }
 
     protected double revealAmount() {
-        return this.p.to(1.0, 200);
+        return this.p.to(1.0, REVEAL_MILLIS, Animation.Ease.BACK_OUT);
+    }
+
+    /** Vertical offset, in pixels, of the reveal slide for the current frame. */
+    protected final double revealSlide() {
+        double inverted = 1.0 - this.revealAmount();
+        return inverted * REVEAL_SLIDE;
     }
 
     WorkspaceView(String string) {
@@ -232,7 +246,7 @@ extends ComponentScreen {
         int n6 = Math.max(0, this.contentHeight - 4);
         int n7 = this.m.isEmpty() ? 10 : 46;
         this.k = Math.min(n2, n5 + n6 + n7);
-        this.A = n + (n2 - this.k) * 2 / 5 + (int)Math.round((1.0 - this.revealAmount()) * 6.0);
+        this.A = n + (n2 - this.k) * 2 / 5 + (int)Math.round(this.revealSlide());
         this.contentTop = this.A + n5;
         this.contentBottom = Math.max(this.contentTop, this.A + this.k - n7);
         this.d(0);

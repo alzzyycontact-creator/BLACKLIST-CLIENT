@@ -60,6 +60,14 @@ processResources {
     from('src/main/resources/assets/blacklist') {
         into 'assets/blacklist-client'
     }
+    // CapeTextures asks for blacklist-client:capes/<file>, which Minecraft
+    // resolves to assets/blacklist-client/capes/. The block above only reaches
+    // assets/blacklist-client/textures/capes/, so every bundled cape silently
+    // failed to load and the renderer fell back to a black cape. Publish the
+    // folder at the path the code actually asks for.
+    from('src/main/resources/assets/blacklist/textures/capes') {
+        into 'assets/blacklist-client/capes'
+    }
     inputs.property 'version', project.version
     filesMatching(['fabric.mod.json', 'blacklist-version.properties']) {
         expand 'version': project.version
