@@ -14,9 +14,6 @@ import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.SpawnerFinder;
 import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.player.FakeScoreboard;
-import com.blacklist.module.modules.render.ChristmasCash;
-import com.blacklist.module.modules.render.MakeItRain;
-import com.blacklist.module.modules.render.SantaBag;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -75,9 +72,6 @@ public enum ModuleCategory {
             return VISUALS;
         }
         if (V.contains(module.getName())) {
-            return COSMETICS;
-        }
-        if (module instanceof ChristmasCash || module instanceof MakeItRain || module instanceof SantaBag) {
             return COSMETICS;
         }
         if (x.contains(module.getName()) || module instanceof com.blacklist.module.modules.finding.ChunkFinderModule || module instanceof com.blacklist.module.modules.finding.ChunkFinderV2 || module instanceof SpawnerFinder) {
