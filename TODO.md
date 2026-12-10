@@ -81,11 +81,24 @@ Bypass notu: sahibi ekran görüntülerinde `bypass suschunk` kullanıldığın�
 söyledi — yani sunucuda bu tarama fark edilmemeli. Pameska `LIVE_RELIABILITY`
 ve `FILL_NEAREST` sabitleriyle bunu yapıyor.
 
-## Bitti (bu sürümde)
+## Bitti (preview.7, main `de3b507`)
 
-- Bıçak boyutları orijinaline döndü (`preview.6`)
+- Bıçak ölçeği artık **0.4× – 2.5×** (eskiden 0.7–1.3 idi, fark edilmiyordu)
+- **Tracers titremesi bitti** — uç artık tick pozisyonuna sabitleniyor
+- **Holes ESP silindi**
+- **Cave Analyzer düzeltildi** — artık sadece etrafında oyuncu bloğu olan havayı işaretliyor
+- **Motion Scanner silindi** — boş yerlere base diyordu
+- **Christmas Cash / Make It Rain / Santa's Bag silindi** — client-side sahteydi
+- **Light Debug 8 renk ayarı** — ışık bandı başına bir renk
+- **Base yüzdesi Base Finder'a taşındı**
+- Base finding modülleri artık **Base Finding** sekmesinde
 - 26 ESP modülü F3 olmadan çiziliyor
-- `CaveAnalyzer` (Hidden Light / Big Cave / Drill Tunnel / Filled Cave)
-- `BaseHeat` (chunk yüzdesi)
-- Emote tekeri görselleri kaldırıldı
-- Kumar Bots'tan Misc'e taşındı
+
+## Sırada
+
+1. **Bots** — Noble botları baştan yazılacak (skid)
+2. **Bots kategorisi** baştan tasarım
+3. **Settings sütun düzeni**
+4. **3D model seçimi** (Hats gibi)
+5. **Emote eski panel**
+6. **Base yüzdesinin motora bağlanması** — ayarlar Base Finder'da hazır ama `bt.java` henüz okumuyor
