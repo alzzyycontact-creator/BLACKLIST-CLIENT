@@ -215,7 +215,6 @@ import com.blacklist.module.modules.combat.WTap;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.AutoSell;
 import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.HolesESP;
 import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.MotionScanner;
@@ -555,8 +554,6 @@ implements AutoCloseable {
         LightDebug.useStreamedSurvey(member40::current, member40::attached);
         Member<MotionSurvey> member41 = bundle.member(loaderWorkspace.getModule(MotionScanner.class), MotionSurvey.class);
         MotionScanner.useStreamedSurvey(member41::current, member41::attached);
-        Member<PassageScan> member42 = bundle.member(loaderWorkspace.getModule(HolesESP.class), PassageScan.class);
-        HolesESP.useStreamedScan(member42::current, member42::attached);
         Member<BlacklistAppearance> member43 = bundle.setupMember(loaderWorkspace.getModule(Mimic.class), BlacklistAppearance.class);
         Mimic.useStreamedAppearance(member43::current, member43::attached);
         Member<RankStyle> member44 = bundle.member(loaderWorkspace.getModule(FakeRank.class), RankStyle.class);

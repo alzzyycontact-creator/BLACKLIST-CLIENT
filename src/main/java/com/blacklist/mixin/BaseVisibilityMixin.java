@@ -13,7 +13,6 @@
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.HolesESP;
 import com.blacklist.module.modules.finding.PrimeChunkFinder;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.block.BlockState;
@@ -33,11 +32,6 @@ public abstract class BaseVisibilityMixin {
     @Inject(method={"handleBlockUpdate"}, at={@At(value="HEAD")})
     private void observeUndergroundActivity(BlockPos blockPos, BlockState blockState, int n, CallbackInfo callbackInfo) {
         PrimeChunkFinder.blockUpdate((ClientWorld)(Object)this, blockPos, blockState);
-    }
-
-    @Inject(method={"handleBlockUpdate"}, at={@At(value="TAIL")})
-    private void observePassages(BlockPos blockPos, BlockState blockState, int n, CallbackInfo callbackInfo) {
-        HolesESP.observeBlockUpdate((ClientWorld)(Object)this, blockPos);
     }
 }
 

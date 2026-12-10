@@ -60,7 +60,6 @@ import com.blacklist.module.modules.combat.WTap;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.AutoSell;
 import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.HolesESP;
 import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.MotionScanner;
@@ -407,7 +406,6 @@ public final class ClientModules {
         consumer.accept(new OrderDropper());
         consumer.accept(new LightDebug());
         consumer.accept(new MotionScanner());
-        consumer.accept(new HolesESP());
         consumer.accept(new com.blacklist.module.modules.finding.CaveAnalyzer());
         consumer.accept(new com.blacklist.module.modules.finding.BaseHeat());
         consumer.accept(new AirPlace());

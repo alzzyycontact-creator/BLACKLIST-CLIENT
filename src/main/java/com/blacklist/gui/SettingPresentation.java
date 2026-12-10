@@ -24,7 +24,6 @@ import com.blacklist.module.modules.combat.RodSwap;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.ChunkFinderModule;
-import com.blacklist.module.modules.finding.HolesESP;
 import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.MotionScanner;
 import com.blacklist.module.modules.render.AmbientParticles;
@@ -445,11 +444,6 @@ public final class SettingPresentation {
             object = (LightDebug)module;
             arrayList.add(new Group("Scanning", ((LightDebug)object).scanSettings()));
             arrayList.add(new Group("Appearance", ((LightDebug)object).visualSettings()));
-        }
-        if (module instanceof HolesESP) {
-            object = (HolesESP)module;
-            arrayList.add(new Group("Passage colors", ((HolesESP)object).appearanceSettings()));
-            arrayList.add(new Group("Rendering", ((HolesESP)object).limitSettings()));
         }
         if (module instanceof StorageESP) {
             object = (StorageESP)module;
