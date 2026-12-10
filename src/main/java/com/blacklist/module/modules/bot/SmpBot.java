@@ -11,19 +11,19 @@ import net.minecraft.client.MinecraftClient;
 
 /** Noble 4.2.10's complete SMP bot, backed by the recovered local combat engine. */
 public final class SmpBot extends NobleBotModule {
-    private final ModeSetting mode = addSetting(new ModeSetting("Mode", "Noble SMP combat profile", "Unbeatable", "Unbeatable", "Aggressive", "Passive", "Combo"));
-    private final ModeSetting reaction = addSetting(new ModeSetting("Reaction", "Noble target reaction profile", "Pro", "Pro", "Average", "Instant"));
+    private final ModeSetting mode = addSetting(new ModeSetting("Mode", "SMP combat profile", "Unbeatable", "Unbeatable", "Aggressive", "Passive", "Combo"));
+    private final ModeSetting reaction = addSetting(new ModeSetting("Reaction", "Target reaction profile", "Pro", "Pro", "Average", "Instant"));
     private final ModeSetting targeting = addSetting(new ModeSetting("Targeting", "Keep the first target or acquire the nearest", "Lock first", "Lock first", "Nearest"));
-    private final ModeSetting hotbar = addSetting(new ModeSetting("Hotbar", "Keep the current hotbar or let Noble sort combat items", "Keep mine", "Keep mine", "Auto-sort"));
+    private final ModeSetting hotbar = addSetting(new ModeSetting("Hotbar", "Keep the current hotbar or let the client sort combat items", "Keep mine", "Keep mine", "Auto-sort"));
     private final Map<String, BooleanSetting> options = new LinkedHashMap<>();
     private NobleSmpBridge bridge;
 
     public SmpBot() {
-        super("SMP Bot", "Noble SMP combat with shields, axes, utility and inventory control");
+        super("SMP Bot", "SMP combat with shields, axes, utility and inventory control");
         for (String name : List.of("Critical Hits", "W-Tap", "Jump Reset", "Shield", "Shield Axe", "Cobwebs",
                 "Lava", "Water", "Pearls", "Chase Pearls", "Golden Apples", "Potions", "Auto Refill",
                 "Style Spins", "No Rising Hits")) {
-            options.put(name, addSetting(new BooleanSetting(name, "Noble SMP engine option", true)));
+            options.put(name, addSetting(new BooleanSetting(name, "SMP engine option", true)));
         }
     }
 

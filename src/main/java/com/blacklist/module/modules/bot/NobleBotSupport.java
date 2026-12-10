@@ -71,7 +71,7 @@ final class NobleBotSupport {
         MiddleClickFriend friends = ControlServices.module(MiddleClickFriend.class);
         return Proxy.newProxyInstance(loader, new Class<?>[]{hostType}, (proxy, method, args) -> {
             String name = method.getName();
-            if (name.equals("toString")) return "BlackList Noble host";
+            if (name.equals("toString")) return "BlackList bot host";
             if (name.equals("hashCode")) return System.identityHashCode(proxy);
             if (name.equals("equals")) return proxy == args[0];
             MinecraftClient client = MinecraftClient.getInstance();

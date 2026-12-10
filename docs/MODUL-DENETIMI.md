@@ -65,3 +65,55 @@ açıklama ile birlikte değerlendirdim.
 
 Karar senin: hangilerini kaldırmamı istersen söyle, tek tek ya da toplu kaldırırım.
 Hiçbirine dokunmadan da bırakabilirim.
+
+---
+
+# Ek: Kod benzerliği taraması ("hiç mi tekrarlayan yok")
+
+Sadece isim değil, **gövde kodu** karşılaştırıldı. 174 modülün içinde ≥40 satır
+gövdesi olan 147'si yorum/import satırları ayıklanıp `difflib` ile satır-satır
+kıyaslandı.
+
+## Sonuç: kopyala-yapıştır modül YOK
+
+En yüksek benzerlik **%37.8**. Kopya sayılabilmesi için %70+ beklenirdi.
+
+| Benzerlik | Çift | Gerçekten tekrar mı? |
+|---|---|---|
+| 37.8% | SMP Bot ~ UHC Bot | **Hayır** — ortak `NobleSmpBridge`/`NobleUhcBridge` iskeleti; biri SMP biri UHC. |
+| 36.0% | AutoEat ~ AutoGap | **Hayır** — biri açlık (`getFoodLevel`), diğeri can (`getHealth`). |
+| 32.8% | Line Glyphs ~ Pearl Particles | **Hayır** — ortak partikül alanı; biri çizgi, diğeri inci. |
+| 30.6% | Auto Pearl Catch ~ Wind Charge Hop | **Hayır** — ortak `SilentAim` + yörünge; farklı eşya. |
+| 30.1% | Anchor Macro ~ AnchorTap | **Hayır** — *Macro*: basılı tut + totem slotuna geç. *Tap*: tek basış + patlat. |
+| 29.9% | Shield Breaker ~ Totem Hit | **Hayır** — kalkan kırma vs totem hit; ortak `CombatHotbarReturn`. |
+| 27.3% | Crystal PvP Bot ~ Sword PvP Bot | **Hayır** — Sword, Crystal'ın %26'sı; farklı silah. |
+| 25.8% | Fake Friends ~ Fake Girlfriend | **Hayır** — farklı NPC, ortak `FriendPair`/`Live`. |
+| 25.2% | Freecam ~ Freelook | **Hayır** — Freecam kamera uçurur, Freelook sadece bakışı ayırır. |
+| 25.0% | SpawnerFinder ~ SusChunkFinder | **Hayır** — spawner vs şüpheli chunk taraması. |
+
+**Ortak yardımcı sınıflar** (`CombatHotbarReturn`, `SilentAim`, `EspStyle`,
+`DetachedCamera`, `PlayerInput`, `View`) tekrar *gibi* görünüyor ama bu
+**kasıtlı paylaşılan altyapı**. Aynı motoru farklı modüller kullanıyor — kod
+tekrarını önleyen doğru tasarım.
+
+## Bu taramada bulunan GERÇEK sorun: "Noble" etiketi
+
+Bölüm adını daha önce düzeltmiştim ama **kod içinde kalanlar vardı**. Hepsi temizlendi:
+
+| Yer | Önce | Sonra |
+|---|---|---|
+| `ModuleCategory.section()` | `"Noble Bots"` | `"Server Bots"` |
+| `CrystalPvPBot` açıklama | "Noble Crystal PvP Bot with combos…" | "Crystal PvP combat with combos…" |
+| `CrystalPvPBot` ayar | "Noble human-aim response speed" | "Human-aim response speed" |
+| `SwordPvPBot` açıklama | "Noble Sword PvP Bot with human aim…" | "Sword PvP combat with human aim…" |
+| `SmpBot` açıklama | "Noble SMP combat with shields…" | "SMP combat with shields…" |
+| `SmpBot` ayarlar (3) | "Noble SMP combat profile" vb. | Noble'suz |
+| `UhcBot` açıklama | "Noble tournament-trained UHC combat…" | "Tournament-trained UHC combat…" |
+| `UhcBot` ayarlar (3) | "Noble UHC skill profile" vb. | Noble'suz |
+| `NobleBotSupport.toString()` | "BlackList Noble host" | "BlackList bot host" |
+
+Kalan "Noble" geçişleri **sadece log/exception metni** ve `net.nobleclient.*`
+sınıf yolları — oyuncuya görünmüyor.
+
+`BlackList Bots` bölümü (`MacePvPBot`) bilinçli ayrı: o modül BlackList'in kendi
+mace motorunu kullanıyor, köprü üzerinden gelmiyor.

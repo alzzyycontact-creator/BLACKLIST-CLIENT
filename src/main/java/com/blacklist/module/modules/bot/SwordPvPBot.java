@@ -21,7 +21,7 @@ public final class SwordPvPBot extends NobleBotModule {
     private int strafeTick;
 
     public SwordPvPBot() {
-        super("Sword PvP Bot", "Noble Sword PvP Bot with human aim, strafing, critical hits and jump reset");
+        super("Sword PvP Bot", "Sword PvP combat with human aim, strafing, critical hits and jump reset");
     }
 
     private float aimSpeed() {

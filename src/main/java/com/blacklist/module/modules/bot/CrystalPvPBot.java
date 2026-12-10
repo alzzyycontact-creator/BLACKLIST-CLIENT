@@ -32,7 +32,7 @@ import net.minecraft.util.math.Vec3d;
 public final class CrystalPvPBot extends NobleBotModule {
     private final ModeSetting playstyle = addSetting(new ModeSetting("Playstyle", "Terminator keeps pressure; Balanced picks moments; Careful retreats earlier", "Terminator", "Terminator", "Balanced", "Careful"));
     private final NumberSetting range = addSetting(new NumberSetting("Fight Range", "Maximum acquisition range", 16.0, 8.0, 32.0, 1.0));
-    private final ModeSetting turnSpeed = addSetting(new ModeSetting("Turn Speed", "Noble human-aim response speed", "Normal", "Smooth", "Normal", "Fast"));
+    private final ModeSetting turnSpeed = addSetting(new ModeSetting("Turn Speed", "Human-aim response speed", "Normal", "Smooth", "Normal", "Fast"));
     private final BooleanSetting combos = addSetting(new BooleanSetting("Combos", "Break crystals and follow with melee hits", true));
     private final BooleanSetting aggroPearls = addSetting(new BooleanSetting("Aggro Pearls", "Follow a fleeing target while keeping one escape pearl", true));
     private final BooleanSetting anchors = addSetting(new BooleanSetting("Use Anchors", "Use charged respawn anchors in the Overworld", true));
@@ -51,7 +51,7 @@ public final class CrystalPvPBot extends NobleBotModule {
     private String action = "Ready";
 
     public CrystalPvPBot() {
-        super("Crystal PvP Bot", "Noble Crystal PvP Bot with combos, anchors, pearls and local safety checks");
+        super("Crystal PvP Bot", "Crystal PvP combat with combos, anchors, pearls and local safety checks");
     }
 
     private float aimSpeed() {

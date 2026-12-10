@@ -11,15 +11,15 @@ import java.util.Set;
 
 /** Noble 4.2.10 tournament-trained UHC fighter, bundled as an upstream engine. */
 public final class UhcBot extends NobleBotModule {
-    private final ModeSetting skill = addSetting(new ModeSetting("Skill", "Noble UHC skill profile", "Pro", "Noob", "Average", "Good", "Pro", "Unbeatable"));
-    private final ModeSetting style = addSetting(new ModeSetting("Playstyle", "Noble UHC combat style", "Balanced", "Balanced", "Aggressive", "Defensive", "Archer", "Trapper"));
-    private final BooleanSetting trained = addSetting(new BooleanSetting("Tournament Strategy", "Apply Noble's bundled tournament-trained parameters", true));
+    private final ModeSetting skill = addSetting(new ModeSetting("Skill", "UHC skill profile", "Pro", "Noob", "Average", "Good", "Pro", "Unbeatable"));
+    private final ModeSetting style = addSetting(new ModeSetting("Playstyle", "UHC combat style", "Balanced", "Balanced", "Aggressive", "Defensive", "Archer", "Trapper"));
+    private final BooleanSetting trained = addSetting(new BooleanSetting("Tournament Strategy", "Apply the bundled tournament-trained parameters", true));
     private final StringSetting allies = addSetting(new StringSetting("Allies", "Comma-separated players the bot never attacks", ""));
     private final StringSetting center = addSetting(new StringSetting("Arena Center", "Optional x,z position to walk to when idle", ""));
     private NobleUhcBridge bridge;
 
     public UhcBot() {
-        super("UHC Bot", "Noble tournament-trained UHC combat, navigation, healing and utility policy");
+        super("UHC Bot", "Tournament-trained UHC combat, navigation, healing and utility policy");
     }
 
     private String allyList() {

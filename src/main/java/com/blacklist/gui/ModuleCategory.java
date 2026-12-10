@@ -109,10 +109,7 @@ public enum ModuleCategory {
         if (module instanceof com.blacklist.module.modules.bot.MacePvPBot) {
             return "BlackList Bots";
         }
-        if (module instanceof NobleBotModule) {
-            return "Noble Bots";
-        }
-        if (module instanceof BotPanel) {
+        if (module instanceof NobleBotModule || module instanceof BotPanel) {
             return "Server Bots";
         }
         return MenuServices.modulePages().section(module);
