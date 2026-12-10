@@ -97,4 +97,14 @@ public final class SmpBot extends NobleBotModule {
     protected void frame() {
         if (bridge != null) bridge.frame();
     }
+
+    @Override
+    public net.minecraft.item.ItemStack botIcon() {
+        return BotItems.shield();
+    }
+
+    @Override
+    public String botCode() {
+        return "SMX-01";
+    }
 }

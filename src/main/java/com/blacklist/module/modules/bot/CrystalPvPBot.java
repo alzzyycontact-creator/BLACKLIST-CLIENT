@@ -435,4 +435,14 @@ public final class CrystalPvPBot extends NobleBotModule {
     protected void frame() {
         if (bridge != null) bridge.frame();
     }
+
+    @Override
+    public net.minecraft.item.ItemStack botIcon() {
+        return BotItems.crystal();
+    }
+
+    @Override
+    public String botCode() {
+        return "CPX-01";
+    }
 }

@@ -68,4 +68,14 @@ public final class UhcBot extends NobleBotModule {
     protected void frame() {
         if (bridge != null) bridge.frame();
     }
+
+    @Override
+    public net.minecraft.item.ItemStack botIcon() {
+        return BotItems.potion();
+    }
+
+    @Override
+    public String botCode() {
+        return "UHC-04";
+    }
 }

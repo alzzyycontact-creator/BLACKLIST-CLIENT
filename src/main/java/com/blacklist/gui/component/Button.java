@@ -52,6 +52,14 @@ extends Component {
      * means "nothing to show" so the ordinary rows stay clean.
      */
     public int badgeCount = -1;
+    /**
+     * Real Minecraft item drawn in place of the glyph icon.
+     *
+     * <p>The owner asked for the Bots page to look like the Noble bot list, where
+     * each bot carries the item it actually fights with rather than an abstract
+     * outline. Null keeps the existing glyph behaviour.
+     */
+    public net.minecraft.item.ItemStack itemIcon;
     public boolean lineRow;
     public boolean configCard;
     public boolean configAction;
@@ -272,9 +280,13 @@ extends Component {
                 } else {
                     GlassUi.material(drawContext, this.x, this.y, this.width, this.height, Theme.RADIUS_CARD, ColorUtil.mix(Theme.PANEL, Theme.HOVER, Math.max(d2 * 0.65, d)), 0.9 + d * 0.6);
                 }
-                int n18 = this.icon.isEmpty() ? 8 : 27;
+                boolean hasItem = this.itemIcon != null && !this.itemIcon.isEmpty();
+                int n18 = this.icon.isEmpty() && !hasItem ? 8 : 27;
                 int n19 = Math.min(13, Math.max(1, this.height - 2));
-                if (!this.icon.isEmpty()) {
+                if (hasItem) {
+                    int iconAt = this.label.isEmpty() ? this.x + (this.width - 16) / 2 : this.x + 7;
+                    drawContext.drawItem(this.itemIcon, iconAt, this.y + (this.height - 16) / 2);
+                } else if (!this.icon.isEmpty()) {
                     UiIcons.draw(drawContext, UiIcons.named(this.icon), this.x + (this.label.isEmpty() ? (this.width - n19) / 2 : 8), this.y + (this.height - n19) / 2, n19, this.selected ? Theme.TEXT : ColorUtil.mix(Theme.MUTED, Theme.TEXT, d));
                 }
                 if ((n17 = this.width - n18 - (this.moduleActive == null ? 8 : 34)) > 4 && this.labelOpacity > 0.001) {
@@ -291,7 +303,9 @@ extends Component {
                     }
                 }
                 if (!this.subtitle.isEmpty()) {
-                    FontManager.uiDraw(drawContext, FontManager.uiEllipsis(this.subtitle, this.width - 42), this.x + 8, this.y + 16, Theme.MUTED);
+                    // keep the subtitle under the label, clear of an item icon on the left
+                    int subtitleAt = hasItem ? this.x + 27 : this.x + 8;
+                    FontManager.uiDraw(drawContext, FontManager.uiEllipsis(this.subtitle, this.width - 42), subtitleAt, this.y + 16, Theme.MUTED);
                 }
                 if (this.moduleActive != null) {
                     GlassUi.toggle(drawContext, this.x + this.width - 32, this.y + (this.height - 12) / 2, d4);

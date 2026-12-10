@@ -16,6 +16,22 @@ public abstract class NobleBotModule extends Module {
         });
     }
 
+    /**
+     * Item that represents this bot, drawn beside its name in the list.
+     *
+     * <p>Subclasses return the tool or block the bot actually works with, matching
+     * the Cillops bot page. An empty stack means "no icon", so a bot keeps working
+     * if the item is ever missing from the game version.
+     */
+    public net.minecraft.item.ItemStack botIcon() {
+        return net.minecraft.item.ItemStack.EMPTY;
+    }
+
+    /** Short identifier shown next to {@link #botIcon()}, for example {@code CPX-01}. */
+    public String botCode() {
+        return "";
+    }
+
     protected final boolean claimEngine() {
         com.blacklist.loader.LoaderWorkspace workspace = com.blacklist.loader.LoaderWorkspace.get();
         if (workspace != null) {

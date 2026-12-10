@@ -861,7 +861,18 @@ implements WorkspaceHost {
             button.lineRow = true;
             button.favoriteSpace = true;
             button.moduleRow = true;
-            button.icon = ModuleIcons.of(object);
+            // Bots carry the item they fight with, the way the Cillops bot page does.
+            // Every other page keeps its glyph so the list does not become a wall of items.
+            if (object instanceof com.blacklist.module.modules.bot.NobleBotModule bot) {
+                net.minecraft.item.ItemStack botItem = bot.botIcon();
+                if (!botItem.isEmpty()) {
+                    button.itemIcon = botItem;
+                }
+                String code = bot.botCode();
+                if (!code.isEmpty()) {
+                    button.subtitle = code;
+                }
+            }
             button.toggleAction = () -> {
                 object.toggle();
                 GuiSounds.play(object.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);

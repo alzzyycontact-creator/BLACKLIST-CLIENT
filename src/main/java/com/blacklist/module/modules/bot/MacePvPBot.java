@@ -436,4 +436,13 @@ public final class MacePvPBot extends NobleBotModule {
     public boolean holdsSmash(ClientPlayerEntity player, net.minecraft.entity.LivingEntity target) { return maceEngine.holdsSmash(player, target); }
     public boolean sprintHeld(MinecraftClient client) { return maceEngine.sprintHeld(client); }
 
+    @Override
+    public net.minecraft.item.ItemStack botIcon() {
+        return BotItems.mace();
+    }
+
+    @Override
+    public String botCode() {
+        return "MCX-03";
+    }
 }

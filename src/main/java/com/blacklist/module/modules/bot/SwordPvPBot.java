@@ -110,4 +110,14 @@ public final class SwordPvPBot extends NobleBotModule {
     protected void frame() {
         if (bridge != null) bridge.frame();
     }
+
+    @Override
+    public net.minecraft.item.ItemStack botIcon() {
+        return BotItems.sword();
+    }
+
+    @Override
+    public String botCode() {
+        return "SBX-02";
+    }
 }
