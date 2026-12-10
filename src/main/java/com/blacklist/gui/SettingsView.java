@@ -218,8 +218,22 @@ extends WorkspaceView {
         MenuServices.savePreferencesLater();
     }
 
+    /*
+     * Every settings card lives in one of three columns, the way the reference
+     * panel is laid out: narrow controls on the left, the mid-weight visual cards
+     * in the middle and the wide interface cards on the right. Cards stack down
+     * their own column, so the page reads as three readable strips instead of one
+     * very long single column.
+     */
+    private static final int APPEARANCE_COLUMNS = 3;
+
     private void G(String string, String string2, Component ... componentArray) {
+        this.G(string, string2, this.L.size() % APPEARANCE_COLUMNS, componentArray);
+    }
+
+    private void G(String string, String string2, int column, Component ... componentArray) {
         AppearancePanel appearancePanel = new AppearancePanel(string, string2);
+        appearancePanel.column(column);
         this.add(appearancePanel);
         for (Component component : componentArray) {
             Component component2;
@@ -229,9 +243,52 @@ extends WorkspaceView {
             } else {
                 component2 = component;
             }
+            component2.column(column);
             this.add(component2);
         }
-        this.L.add(new AppearanceGroup(appearancePanel, List.of(componentArray)));
+        this.L.add(new AppearanceGroup(appearancePanel, List.of(componentArray), column));
+    }
+
+    /*
+     * Three-column pass over the flat content list. The generator in WorkspaceView
+     * walks one vertical stack, so the cards are laid out here instead and the
+     * generator is only used for the non-Interface pages, which stay single column.
+     */
+    @Override
+    protected boolean layoutCustomContent() {
+        if (!this.P.equals("Interface")) {
+            return false;
+        }
+        int available;
+        int n2 = available = Math.max(1, this.contentRight - this.contentLeft - 16);
+        int columnWidth = Math.max(1, (n2 - (APPEARANCE_COLUMNS - 1) * 8) / APPEARANCE_COLUMNS);
+        int[] columnHeights = new int[APPEARANCE_COLUMNS];
+        int tallest = 0;
+        for (Component component : this.content) {
+            if (this.hidden(component)) {
+                continue;
+            }
+            int column = component.column();
+            if (column < 0 || column >= APPEARANCE_COLUMNS) {
+                return false;
+            }
+            int left = this.contentLeft + 8 + column * (columnWidth + 8);
+            int top = columnHeights[column];
+            component.bounds(left, top, columnWidth);
+            if (component instanceof AppearancePanel) {
+                component.height = 34;
+            }
+            columnHeights[column] = top + component.height + 3;
+            tallest = Math.max(tallest, columnHeights[column]);
+        }
+        this.contentHeight = tallest + 6;
+        this.applyScroll((int)Math.round((1.0 - this.revealAmount()) * 6.0));
+        return true;
+    }
+
+    private boolean hidden(Component component) {
+        BooleanSupplier booleanSupplier = this.r.get(component);
+        return booleanSupplier != null && booleanSupplier.getAsBoolean();
     }
 
     private void I() {
@@ -621,7 +678,7 @@ extends WorkspaceView {
         }
     }
 
-    private record AppearanceGroup(AppearancePanel panel, List<Component> controls) {
+    private record AppearanceGroup(AppearancePanel panel, List<Component> controls, int column) {
     }
 }
 

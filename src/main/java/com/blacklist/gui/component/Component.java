@@ -18,6 +18,16 @@ public abstract class Component {
     public boolean enabled = true;
     public boolean focused;
     public boolean keyboardFocus;
+    private int column = -1;
+
+    /** Column index used by the column-based settings layout, -1 for the flat stack. */
+    public final void column(int n) {
+        this.column = n;
+    }
+
+    public final int column() {
+        return this.column;
+    }
 
     public void bounds(int n, int n2, int n3) {
         this.x = n;
