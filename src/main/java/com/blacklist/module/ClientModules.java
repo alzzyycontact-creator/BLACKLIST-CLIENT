@@ -414,7 +414,6 @@ public final class ClientModules {
         consumer.accept(new com.blacklist.module.modules.movement.WaterSpeed());
         consumer.accept(new com.blacklist.module.modules.movement.MovementSpeed());
         consumer.accept(new com.blacklist.module.modules.movement.Flight());
-        consumer.accept(new com.blacklist.module.modules.movement.Jesus());
         consumer.accept(new com.blacklist.module.modules.movement.Step());
         consumer.accept(new com.blacklist.module.modules.movement.ElytraAutopilot());
         consumer.accept(new com.blacklist.module.modules.player.AntiVanish());
