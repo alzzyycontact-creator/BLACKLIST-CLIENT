@@ -403,7 +403,6 @@ public final class ClientModules {
         consumer.accept(new com.blacklist.module.modules.finding.HiveChunkFinder());
         consumer.accept(new com.blacklist.module.modules.finding.TunnelBaseFinder());
         consumer.accept(new com.blacklist.module.modules.finding.MediaBaseFinder());
-        consumer.accept(new com.blacklist.module.modules.finding.StorageEsp());
         consumer.accept(new com.blacklist.module.modules.finding.BlockEsp());
         consumer.accept(new com.blacklist.module.modules.finding.SpawnerBeam());
         consumer.accept(new com.blacklist.module.modules.finding.SpawnerNametags());
