@@ -34,8 +34,11 @@ jobs:
             # javac prints "SomeFile.java:12: error: ..." and Gradle puts its own
             # failure lines underneath. Both are worth surfacing, and the previous
             # pattern missed anything whose path was absolute.
-            grep -E "\.java:[0-9]+:|error:|error;|^e: |Unresolved|incompatible types|cannot find symbol|What went wrong|Execution failed|> Task .*FAILED" build-log.txt \
-              | head -80 > COMPILE-ERRORS.txt || true
+            # javac writes "path/File.java:12: error: ..." and Gradle repeats it under
+            # a "Compilation failed" heading. Grab both, plus the surrounding lines so
+            # the actual message is never lost to a pattern mismatch.
+            grep -nE "error:|error;|\.java:[0-9]+|Unresolved|incompatible|cannot find symbol|symbol:|location:|required:|found:|reason:|Compilation failed|What went wrong|> Task .*FAILED|FAILURE:" build-log.txt \
+              | head -120 > COMPILE-ERRORS.txt || true
             [ -s COMPILE-ERRORS.txt ] || tail -200 build-log.txt > COMPILE-ERRORS.txt
             head -80 COMPILE-ERRORS.txt
             # Annotations are what the agent can read back; the raw job log is not
