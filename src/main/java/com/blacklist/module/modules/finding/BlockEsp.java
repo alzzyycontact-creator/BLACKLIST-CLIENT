@@ -151,12 +151,12 @@ extends Module {
             if (drawn >= cap) {
                 break;
             }
-            double distance = pos.getSquaredDistance(client.player.getPos());
+            double distance = pos.getSquaredDistance(client.player.getEntityPos());
             if (distance > reachSquared) {
                 continue;
             }
             int strength = (int) Math.max(0.0, this.maxAlpha.getValue() * (1.0 - Math.sqrt(distance) / reach));
-            this.style.box(new Box(pos).expand(0.002), "Box", tint(this.world.getBlockState(pos), strength));
+            this.style.box(new Box((net.minecraft.util.math.Vec3i) pos).expand(0.002), "Box", tint(this.world.getBlockState(pos), strength));
             drawn++;
         }
     }

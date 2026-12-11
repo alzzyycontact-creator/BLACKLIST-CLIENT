@@ -227,7 +227,7 @@ extends Module {
             Box box = new Box(x, y - 0.1, z, x + 16.0, y + 0.1, z + 16.0);
             this.style.box(box, "Filled", HONEY);
             if (this.tracers.getValue()) {
-                this.style.line(client.player.getPos().add(0.0, client.player.getStandingEyeHeight(), 0.0),
+                this.style.line(client.player.getEntityPos().add(0.0, client.player.getStandingEyeHeight(), 0.0),
                         new net.minecraft.util.math.Vec3d(x + 8.0, y, z + 8.0), HONEY);
             }
         }

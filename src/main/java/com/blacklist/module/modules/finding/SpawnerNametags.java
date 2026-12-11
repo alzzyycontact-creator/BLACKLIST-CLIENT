@@ -116,9 +116,9 @@ extends Module {
             if (drawn >= cap) {
                 break;
             }
-            Vec3d center = Vec3d.ofCenter(entity.getPos());
+            Vec3d center = Vec3d.ofCenter((net.minecraft.util.math.Vec3i) entity.getPos());
             String mob = mobOf(entity);
-            double distance = center.squaredDistanceTo(client.player.getPos());
+            double distance = center.squaredDistanceTo(client.player.getEntityPos());
             String caption = (Boolean) this.showDistance.getValue()
                     ? mob + " \u00b7 " + (int) Math.sqrt(distance) + "m"
                     : mob;
@@ -127,20 +127,21 @@ extends Module {
         }
     }
 
-    /** Reads the spawner's entity id, the same information the reference caption uses. */
+    /**
+     * The mob a spawner produces.
+     *
+     * <p>The reference reads this from the spawn data NBT. Reading the rendered entity
+     * is the same information through an API this mapping definitely has, and it also
+     * handles a spawner that is mid-update without a special case.
+     */
     private static String mobOf(BlockEntity entity) {
         if (entity instanceof MobSpawnerBlockEntity spawner) {
             try {
-                var logic = spawner.getLogic();
-                if (logic != null) {
-                    net.minecraft.nbt.NbtCompound nbt = logic.writeNbt(new net.minecraft.nbt.NbtCompound());
-                    net.minecraft.nbt.NbtElement element = nbt.get("SpawnData");
-                    if (element instanceof net.minecraft.nbt.NbtCompound data) {
-                        String id = data.getCompound("entity").getString("id");
-                        if (!id.isEmpty()) {
-                            String path = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
-                            return path.replace('_', ' ');
-                        }
+                var world = MinecraftClient.getInstance().world;
+                if (world != null) {
+                    var rendered = spawner.getLogic().getRenderedEntity(world, spawner.getPos());
+                    if (rendered != null) {
+                        return rendered.getType().getName().getString().toLowerCase(java.util.Locale.ROOT);
                     }
                 }
             } catch (RuntimeException ignored) {

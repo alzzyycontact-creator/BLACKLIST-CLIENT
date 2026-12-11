@@ -136,15 +136,15 @@ extends Module {
         double limitSquared = limit * limit;
         double alpha = this.maxAlpha.getValue();
         for (BlockEntity entity : this.found) {
-            net.minecraft.util.math.Vec3d center = net.minecraft.util.math.Vec3d.ofCenter(entity.getPos());
-            double distance = center.squaredDistanceTo(client.player.getPos());
+            net.minecraft.util.math.Vec3d center = net.minecraft.util.math.Vec3d.ofCenter((net.minecraft.util.math.Vec3i) entity.getPos());
+            double distance = center.squaredDistanceTo(client.player.getEntityPos());
             if (distance > limitSquared) {
                 continue;
             }
             // Closer is stronger: the box fades out as it gets further away, which is the
             // reference client's tint rule expressed as an alpha rather than a tint.
             int strength = (int) Math.max(0.0, alpha * (1.0 - Math.sqrt(distance) / limit));
-            this.style.box(new Box(entity.getPos()).expand(0.002), "Box", tint(entity.getCachedState(), strength));
+            this.style.box(new Box((net.minecraft.util.math.Vec3i) entity.getPos()).expand(0.002), "Box", tint(entity.getCachedState(), strength));
         }
     }
 

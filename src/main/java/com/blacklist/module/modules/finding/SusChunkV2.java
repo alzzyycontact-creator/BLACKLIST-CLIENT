@@ -105,7 +105,7 @@ extends Module {
             return;
         }
         double limitSquared = this.range.getValue() * this.range.getValue();
-        Vec3d eye = client.player.getPos();
+        Vec3d eye = client.player.getEntityPos();
         Iterator<Map.Entry<BlockPos, Mark>> it = this.points.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<BlockPos, Mark> entry = it.next();

@@ -118,10 +118,10 @@ extends Module {
         }
         double height = this.beamHeight.getValue();
         for (BlockEntity entity : this.spawners) {
-            Vec3d base = Vec3d.ofCenter(entity.getPos());
+            Vec3d base = Vec3d.ofCenter((net.minecraft.util.math.Vec3i) entity.getPos());
             Vec3d top = base.add(0.0, height, 0.0);
             this.style.line(base, top, hue(base.x, base.y, base.z));
-            this.style.box(new Box(entity.getPos()).expand(0.05), "Box", hue(base.x, base.y, base.z));
+            this.style.box(new Box((net.minecraft.util.math.Vec3i) entity.getPos()).expand(0.05), "Box", hue(base.x, base.y, base.z));
         }
     }
 

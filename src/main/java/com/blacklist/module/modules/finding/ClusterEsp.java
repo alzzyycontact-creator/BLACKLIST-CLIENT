@@ -127,7 +127,7 @@ extends Module {
         }
         int cap = ((Double) this.hitLimit.getValue()).intValue();
         int drawn = 0;
-        Vec3d eye = client.player.getPos();
+        Vec3d eye = client.player.getEntityPos();
         double reach = this.radius.getValue() * 16.0;
         double reachSquared = reach * reach;
         for (BlockPos pos : this.clusters) {
@@ -137,7 +137,7 @@ extends Module {
             if (pos.getSquaredDistance(eye) > reachSquared) {
                 continue;
             }
-            this.style.box(new Box(pos).expand(0.002), "Box", AMETHYST);
+            this.style.box(new Box((net.minecraft.util.math.Vec3i) pos).expand(0.002), "Box", AMETHYST);
             drawn++;
         }
     }
