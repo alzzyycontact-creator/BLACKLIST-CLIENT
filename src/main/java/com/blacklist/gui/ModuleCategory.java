@@ -179,7 +179,7 @@ public enum ModuleCategory {
         G = Set.of("AutoArmor", "AutoGap", "Fake Lag");
         H = Set.of("IgnoreEntity");
         J = Set.of("Freecam", "SmoothCamera", "TargetHUD", "CustomCrosshair", "Damage Markers", "Stretched Res");
-        x = Set.of("Light Debug", "Prime Chunk Finder", "Cave Analyzer", "Base Finder", "SusChunkFinder", "Stash Finder", "New Chunks", "Media Base Finder", "SpawnerFinder", "Chunk Finder V2");
+        x = Set.of("Light Debug", "Prime Chunk Finder", "Cave Analyzer", "Base Finder", "SusChunkFinder", "Stash Finder", "New Chunks", "Media Base Finder", "SpawnerFinder", "Chunk Finder V2", "Bypass Core");
         V = Set.of("Animations", "ViewModel", "Sword Models", "Player Trail", "HitFX", "Hit Sounds", "Click Pulse", "JumpFX", "TargetAura", "SelfVisuals", "CustomSky", "Sky Shader", "China Hat", "Wings", "Headless Korblox", "Hide Armour", "Ambient Particles", "Item Physic", "EchoHand", "Hand Chams", "Flame Hands", "Player Model", "Skin Changer", "Skin Protect", "Creamy Keys", "Capes", "Crystal Chams", "Walk Style", "Emotes", "Idle Emote", "Yart", "Pets", "Crypto Pets", "Boobs", "Astral Weapon Trails", "Celestial Weather", "Fog", "WorldLyrics", "KillFX", "GUI Animation", "3D UI", "World Menu", "Line Glyphs", "Pearl Particles", "No Block Rotation", "TimeChanger", "WorldColor", "Motion Blur", "Realistic Water", "Waving Foliage", "Wet Ground", "Snow Ground");
     }
     }

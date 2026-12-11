@@ -306,18 +306,12 @@ final class ModernGuiController {
         int vw = Math.max(320, bridge.viewportWidth());
         int vh = Math.max(200, bridge.viewportHeight());
         MenuPreferences prefs = MenuServices.preferences();
-        // A phone hands the client far fewer GUI units than a desktop window, and the
-        // previous floors were bigger than the whole screen there: a 480-wide window
-        // and a 230-tall one simply do not fit in 390x200 units. When the viewport is
-        // that small the window fills it, and the normal clamps apply everywhere else.
-        int minW = Math.min(480, vw - 8);
-        int minH = Math.min(230, vh - 8);
         if (isPanelsLayout(prefs)) {
-            winW = Math.min(vw - 8, Math.clamp(vw - 16, minW, 980));
-            winH = Math.min(vh - 8, Math.clamp(vh - 12, minH, 540));
+            winW = Math.min(vw - 8, Math.clamp(vw - 16, 480, 980));
+            winH = Math.min(vh - 8, Math.clamp(vh - 12, 230, 540));
         } else {
-            winW = Math.min(vw - 8, Math.clamp(vw - 20, minW, 920));
-            winH = Math.min(vh - 8, Math.clamp(vh - 16, minH, 510));
+            winW = Math.min(vw - 8, Math.clamp(vw - 20, 480, 920));
+            winH = Math.min(vh - 8, Math.clamp(vh - 16, 230, 510));
         }
         winX = (vw - winW) / 2;
         winY = (vh - winH) / 2;

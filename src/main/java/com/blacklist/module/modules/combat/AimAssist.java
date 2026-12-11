@@ -164,6 +164,12 @@ extends Module {
         if (aimAssist == null || !aimAssist.isRuntimeActive()) {
             return MouseAssist.Nudge.STILL;
         }
+        // The bypass core owns the "do not be seen" decision. When staff are close
+        // enough to watch, no correction is applied at all, so there is no snap for
+        // them to catch and nothing to explain afterwards.
+        if (com.blacklist.module.modules.finding.BypassCore.rotationPinned()) {
+            return MouseAssist.Nudge.STILL;
+        }
         try {
             return aimAssist.F(clientPlayerEntity, d, d2, d3);
         }
