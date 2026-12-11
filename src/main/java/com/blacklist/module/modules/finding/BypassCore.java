@@ -48,6 +48,12 @@ extends Module {
     private final Map<Long, ChunkScore> scores = new ConcurrentHashMap<>();
     /** Blocks seen this session whose chunk is not loaded around the player. */
     private final Map<Long, Integer> remoteHits = new ConcurrentHashMap<>();
+    /**
+     * What the crosshair has already touched. Mirrors the reference client's cap of 256
+     * so a long flight cannot accumulate without bound.
+     */
+    private final Map<BlockPos, Look> looks = new java.util.LinkedHashMap<BlockPos, Look>(512, 0.75f, false);
+    private static final int LOOK_CAP = 256;
 
     private final BooleanSetting passiveScan = this.addSetting(new BooleanSetting(
             "Passive Scan", "Score chunks from server updates only; no chunk is ever force-loaded", true));
@@ -55,6 +61,8 @@ extends Module {
             "Scan Radius", "Chunks from you that passive scan keeps", 24.0, 4.0, 64.0, 4.0));
     private final BooleanSetting keepStash = this.addSetting(new BooleanSetting(
             "Keep Stash", "Remember spots after you leave so they survive a relog", true));
+    private final BooleanSetting lookScan = this.addSetting(new BooleanSetting(
+            "Crosshair Scan", "Remember what you look at; the crosshair is already computed, so nothing is queried", true));
     private final NumberSetting minScore = this.addSetting(new NumberSetting(
             "Min Score", "Points a chunk needs before it is kept", 12.0, 1.0, 60.0, 1.0));
 
@@ -94,7 +102,7 @@ extends Module {
 
     /** Settings that change what counts as evidence. */
     public List<Setting<?>> detectionSettings() {
-        return List.of(this.passiveScan, this.scanRadius, this.keepStash, this.minScore);
+        return List.of(this.passiveScan, this.lookScan, this.scanRadius, this.keepStash, this.minScore);
     }
 
     /** Settings that decide when the finder hides itself. */
@@ -165,6 +173,45 @@ extends Module {
             score.storage += BypassCore.weightOf(entity.getCachedState());
         }
         core.commit(key, score);
+    }
+
+    /**
+     * The reference client's trick, taken verbatim from its RangeFeature.
+     *
+     * <p>It never asks the world for blocks; it only remembers what the crosshair was
+     * already pointing at. Minecraft raycasts to the crosshair every frame regardless,
+     * so reading {@code crosshairTarget} costs nothing and creates no traffic. A block
+     * you looked at is a block you already had, so there is nothing for a server to
+     * notice - and over a flight it adds up to a map of a base without a single query.
+     */
+    public static void observeLook(BlockState looked, BlockPos pos) {
+        BypassCore core = instance;
+        if (core == null || !core.isRuntimeActive() || looked == null || pos == null) {
+            return;
+        }
+        int weight = BypassCore.weightOf(looked);
+        if (weight <= 0) {
+            return;
+        }
+        long key = new ChunkPos(pos).toLong();
+        core.looks.put(pos.toImmutable(), new Look(key, weight));
+        while (core.looks.size() > LOOK_CAP) {
+            java.util.Iterator<BlockPos> it = core.looks.keySet().iterator();
+            if (!it.hasNext()) {
+                break;
+            }
+            it.next();
+            it.remove();
+        }
+        ChunkScore score = core.scores.computeIfAbsent(key, ignored -> new ChunkScore());
+        score.storage += weight;
+        score.lastSeen = System.currentTimeMillis();
+        score.remote = true;
+        core.commit(key, score);
+    }
+
+    /** A point the crosshair has touched, kept so the map survives leaving the area. */
+    public record Look(long chunk, int weight) {
     }
 
     private void absorb(ClientWorld world, BlockPos pos, BlockState state, boolean remote) {
@@ -273,13 +320,36 @@ extends Module {
         return System.currentTimeMillis() < this.coverUntil;
     }
 
+    /**
+     * Records the block the crosshair is on, if it is a kind that only shows up where
+     * someone lives. This is the reference client's RangeFeature exactly: the crosshair
+     * target is already computed every frame, so the only work is a table lookup.
+     */
+    private void readCrosshair(MinecraftClient client) {
+        if (!(Boolean) this.lookScan.getValue() || client.currentScreen != null) {
+            return;
+        }
+        if (!(client.crosshairTarget instanceof net.minecraft.util.hit.BlockHitResult hit)) {
+            return;
+        }
+        if (hit.getType() != net.minecraft.util.hit.HitResult.Type.BLOCK) {
+            return;
+        }
+        BlockPos pos = hit.getBlockPos();
+        BypassCore.observeLook(client.world.getBlockState(pos), pos);
+    }
+
     @Override
     public void onTick() {
-        if (!this.isInGame() || !(Boolean) this.staffCover.getValue()) {
+        if (!this.isInGame()) {
             return;
         }
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.world == null) {
+            return;
+        }
+        this.readCrosshair(client);
+        if (!(Boolean) this.staffCover.getValue()) {
             return;
         }
         double range = this.staffRange.getValue();
