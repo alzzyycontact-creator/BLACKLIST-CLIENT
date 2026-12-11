@@ -294,7 +294,7 @@ extends Module {
             if (player == client.player) {
                 continue;
             }
-            if (!staffNames.contains(player.getGameProfile().getName().toLowerCase(java.util.Locale.ROOT))) {
+            if (!staffNames.contains(player.getGameProfile().name().toLowerCase(java.util.Locale.ROOT))) {
                 continue;
             }
             if (player.squaredDistanceTo(client.player) <= rangeSquared) {
