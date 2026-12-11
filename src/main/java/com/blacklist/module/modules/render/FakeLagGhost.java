@@ -59,12 +59,12 @@ extends Module {
         this.ticks++;
         // One sample per fifty milliseconds, so the "Delay" setting means what it says
         // instead of counting ticks and hoping the server runs at twenty.
-        int interval = Math.max(1, this.delay.intValue() / 50);
+        int interval = Math.max(1, ((Double) this.delay.getValue()).intValue() / 50);
         if (this.ticks % interval != 0) {
             return;
         }
         this.trail.addLast(client.player.getBoundingBox());
-        int keep = this.trailLength.intValue();
+        int keep = ((Double) this.trailLength.getValue()).intValue();
         while (this.trail.size() > keep) {
             this.trail.pollFirst();
         }
