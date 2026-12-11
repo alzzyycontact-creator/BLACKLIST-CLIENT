@@ -11,7 +11,6 @@ package com.blacklist.config;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.blacklist.config.SignatureMode;
 import com.blacklist.config.BlacklistPreset;
 import com.blacklist.config.SettingBinds;
 import com.blacklist.gui.ClickGuiMotion;
@@ -93,7 +92,6 @@ public final class MenuPreferences {
     public boolean softParticles = true;
     public PostEffects.Quality effectsQuality = PostEffects.Quality.Medium;
     public String skySource = "World";
-    public SignatureMode signatureMode = new SignatureMode();
     public BlacklistPreset blacklistPreset = new BlacklistPreset();
     public SettingBinds settingBinds = new SettingBinds();
     private final Set<String> Q = new LinkedHashSet<String>();
@@ -174,7 +172,6 @@ public final class MenuPreferences {
     public void rename(String string, String string2) {
         Long l;
         Profiles.safeName(string2);
-        this.signatureMode.profileChanged(string, string2);
         this.blacklistPreset.profileChanged(string, string2);
         if (this.Q.remove(string)) {
             this.Q.add(string2);
@@ -259,7 +256,6 @@ public final class MenuPreferences {
         JsonArray jsonArray3 = new JsonArray();
         this.Y.forEach(arg_0 -> ((JsonArray)jsonArray3).add(arg_0));
         jsonObject.add("hudLocks", (JsonElement)jsonArray3);
-        jsonObject.add("signatureMode", (JsonElement)this.signatureMode.save());
         jsonObject.add("blacklistPreset", (JsonElement)this.blacklistPreset.save());
         jsonObject.add("settingBinds", (JsonElement)this.settingBinds.save());
         return jsonObject;
@@ -704,15 +700,7 @@ public final class MenuPreferences {
         catch (RuntimeException runtimeException) {
             BlacklistLog.warn("Input", "Invalid setting shortcuts ignored: {}", runtimeException.toString());
         }
-        try {
-            String presetKey = jsonObject.has("signatureMode") ? "signatureMode" : "israelMode";
-            if (jsonObject.has(presetKey)) {
-                menuPreferences.signatureMode = SignatureMode.load(jsonObject.getAsJsonObject(presetKey));
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            BlacklistLog.warn("Signature Mode", "Invalid local preference ignored: {}", runtimeException.toString());
-        }
+        // Any signature-mode journal in an older file is simply not read any more.
         string = jsonObject.has("blacklistPreset") ? "blacklistPreset" : "moonMode";
         try {
             if (jsonObject.has(string)) {

@@ -168,14 +168,9 @@ public final class MenuServices {
         MenuServices.savePreferencesLater();
     }
 
+    /** Signature mode was removed; the call site keeps a stub so the layout does not shift. */
     public static boolean setSignatureMode(boolean bl) {
-        MenuPreferences menuPreferences = MenuServices.preferences();
-        List<Module> list = MenuServices.getModules();
-        String string = MenuServices.getActiveProfile();
-        if (bl && menuPreferences.blacklistPreset.enabled() && !menuPreferences.blacklistPreset.setEnabled(false, list, string, MenuServices::savePreferences)) {
-            return false;
-        }
-        return menuPreferences.signatureMode.setEnabled(bl, list, string, MenuServices::savePreferences);
+        return false;
     }
 
     public static int getClickUiKey() {

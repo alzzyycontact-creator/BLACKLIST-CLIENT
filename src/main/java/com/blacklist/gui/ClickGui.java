@@ -16,7 +16,6 @@
  */
 package com.blacklist.gui;
 
-import com.blacklist.config.SignatureMode;
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
 import com.blacklist.control.InputBinding;
@@ -248,7 +247,8 @@ implements WorkspaceHost {
 
         @Override
         public void toggleSignatureMode() {
-            ClickGui.this.U();
+            // Signature mode was removed from the client; the action is kept so the
+            // controller interface does not have to change shape, but it does nothing.
         }
 
         @Override
@@ -920,17 +920,7 @@ implements WorkspaceHost {
     }
 
     private void U() {
-        SignatureMode signatureMode = MenuServices.preferences().signatureMode;
-        boolean bl = MenuServices.setSignatureMode(!signatureMode.enabled());
-        if (!bl) {
-            this.p = "Signature Mode could not be changed. Click to retry; see the client log.";
-            BlacklistLog.warn("GUI", "Signature Mode toggle failed; local restore state retained for recovery", new Object[0]);
-        } else if (this.p.startsWith("Signature Mode")) {
-            this.p = "";
-        }
-        if (this.i != null && this.O == null) {
-            this.X.refreshSettings();
-        }
+        // Signature mode is gone. Nothing to toggle, and nothing to report.
     }
 
 
@@ -1018,7 +1008,7 @@ implements WorkspaceHost {
         this.B.height = n + 8;
         this.z.bounds(this.h.presetLeft(), this.h.themeSwitchY(), this.h.presetWidth());
         this.z.height = this.h.themeSwitchHeight();
-        this.z.moduleActive = MenuServices.preferences().signatureMode.enabled();
+        this.z.moduleActive = false;
         this.Y.visible = this.e.equals("Modules");
         this.Y.bounds(this.h.contentX(), this.h.top() + 12, (this.h.catalog() ? this.h.moduleListRight(this.K) : this.h.right()) - this.h.contentX());
         this.Y.height = 26;
