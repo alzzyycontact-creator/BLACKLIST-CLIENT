@@ -22,10 +22,10 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew build --no-daemon 2>&1 | tee build-log.txt
+          ./gradlew build --no-daemon --stacktrace -Xdiags:verbose 2>&1 | tee build-log.txt
 
       - name: Capture compile errors
-        if: always()
+        if: always() && !cancelled()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
