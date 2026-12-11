@@ -17,6 +17,9 @@ import net.minecraft.util.math.Vec3d;
  */
 public final class PhaseModule
 extends Module {
+    /** The reference client's own step clamp, taken from its kernel. */
+    private final com.blacklist.loader.contracts.PhaseContract kernel =
+            new com.blacklist.features.kernels.PhaseKernel();
     private final NumberSetting passage = this.addSetting(new NumberSetting(
             "Max Passage", "How many blocks of wall a single press may cross", 4.0, 2.0, 8.0, 1.0));
 
@@ -33,7 +36,7 @@ extends Module {
         }
         Vec3d eye = client.player.getEyePos();
         Vec3d direction = client.player.getRotationVector();
-        double reach = this.passage.getValue();
+        double reach = this.kernel.steps(this.passage.getValue());
         Vec3d target = null;
         // Walk outward in small steps and stop at the first place that is not inside a
         // block. That is the far side of the wall, which is where the reference sends.

@@ -23,8 +23,12 @@ extends Module {
     private final BooleanSetting horizontal = this.addSetting(new BooleanSetting(
             "Horizontal Only", "Ignore the upward part of a hit", true));
 
+    /** The reference client's own timing formula, taken from its kernel. */
+    private final com.blacklist.loader.contracts.KnockbackDelayContract kernel =
+            new com.blacklist.features.kernels.KnockbackDelayKernel();
     private long knockedAt;
     private double lastVelocity;
+    private double lastSpeed;
 
     public KnockbackDelay() {
         super("Knockback Delay", "Take a knockback before moving again; the server still sees every hit it sent",
@@ -51,8 +55,12 @@ extends Module {
                 : player.getVelocity().length();
         // A sudden jump in speed with no input behind it is a hit landing.
         if (speed - this.lastVelocity > 0.18 && speed > 0.2) {
-            this.knockedAt = System.currentTimeMillis();
+            // The hold length comes from the reference kernel rather than a second
+            // hand-rolled formula, so the module and its reference agree on ticks.
+            int ticks = this.kernel.ticks(speed, this.lastSpeed, (Double) this.hold.getValue() / 500.0);
+            this.knockedAt = System.currentTimeMillis() - (this.hold.getValue().longValue() - ticks * 50L);
         }
+        this.lastSpeed = this.lastVelocity;
         this.lastVelocity = speed;
     }
 

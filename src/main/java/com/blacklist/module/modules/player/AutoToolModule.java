@@ -25,6 +25,13 @@ extends Module {
     private final BooleanSetting switchBack = this.addSetting(new BooleanSetting(
             "Switch Back", "Return to the previous slot when mining stops", true));
 
+    /** The reference client's tool preference, taken from its kernel. */
+    private final com.blacklist.loader.contracts.AutoToolContract kernel =
+            new com.blacklist.features.kernels.AutoToolKernel();
+    private final com.blacklist.module.setting.ModeSetting mode = this.addSetting(
+            new com.blacklist.module.setting.ModeSetting("Prefer",
+                    "Which property wins when two tools are equally fast",
+                    "Speed", "Speed", "Fortune", "Silk Touch", "Durability"));
     private int previous = -1;
 
     public AutoToolModule() {
@@ -57,16 +64,21 @@ extends Module {
             return;
         }
         int best = -1;
-        float bestSpeed = 1.0f;
+        com.blacklist.loader.contracts.AutoToolContract.SpeedData bestData = null;
         var inventory = client.player.getInventory();
         for (int slot = 0; slot < 9; slot++) {
             ItemStack stack = inventory.getStack(slot);
             if (stack.isEmpty()) {
                 continue;
             }
-            float speed = stack.getMiningSpeedMultiplier(state);
-            if (speed > bestSpeed) {
-                bestSpeed = speed;
+            var data = new com.blacklist.loader.contracts.AutoToolContract.SpeedData(
+                    stack.getMiningSpeedMultiplier(state),
+                    stack.isSuitableFor(state),
+                    enchantmentLevel(stack, net.minecraft.enchantment.Enchantments.FORTUNE),
+                    enchantmentLevel(stack, net.minecraft.enchantment.Enchantments.SILK_TOUCH),
+                    stack.getMaxDamage() - stack.getDamage());
+            if (bestData == null || this.kernel.better(data, bestData, (String) this.mode.getValue())) {
+                bestData = data;
                 best = slot;
             }
         }
@@ -77,6 +89,16 @@ extends Module {
             this.previous = inventory.selectedSlot;
         }
         inventory.selectedSlot = best;
+    }
+
+    /** Level of one enchantment on a stack, zero when absent. */
+    private static int enchantmentLevel(ItemStack stack, net.minecraft.registry.RegistryKey<net.minecraft.enchantment.Enchantment> key) {
+        var world = getMc().world;
+        if (world == null) {
+            return 0;
+        }
+        var entry = world.getRegistryManager().getOrThrow(net.minecraft.registry.RegistryKeys.ENCHANTMENT).getOptional(key);
+        return entry.map(enchantment -> net.minecraft.enchantment.EnchantmentHelper.getLevel(enchantment, stack)).orElse(0);
     }
 
     @Override

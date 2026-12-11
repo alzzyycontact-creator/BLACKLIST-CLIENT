@@ -19,6 +19,9 @@ extends Module {
     private final BooleanSetting announce = this.addSetting(new BooleanSetting(
             "Announce", "Say in chat which address was remembered", true));
 
+    /** The reference client's own availability test, taken from its kernel. */
+    private final com.blacklist.loader.contracts.RelogMethodContract kernel =
+            new com.blacklist.features.kernels.RelogMethodKernel();
     private String lastAddress;
 
     public RelogMethod() {
@@ -36,7 +39,8 @@ extends Module {
             return;
         }
         String address = client.getCurrentServerEntry().address;
-        if (address == null || address.isBlank() || address.equals(this.lastAddress)) {
+        boolean ready = this.kernel.available(true, false, address);
+        if (!ready || address.equals(this.lastAddress)) {
             return;
         }
         this.lastAddress = address;
