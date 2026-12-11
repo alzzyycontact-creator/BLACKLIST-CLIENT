@@ -137,7 +137,7 @@ extends Module {
             if (pos.getSquaredDistance(eye) > reachSquared) {
                 continue;
             }
-            this.style.box(new Box((net.minecraft.util.math.Vec3i) pos).expand(0.002), "Box", AMETHYST);
+            this.style.box(new Box(pos).expand(0.002), "Box", AMETHYST);
             drawn++;
         }
     }
