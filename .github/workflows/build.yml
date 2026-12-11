@@ -245,6 +245,12 @@ jobs:
           test -f run/screenshots/world-gui-glass.png
           test -f run/screenshots/world-gui-panels.png
           test -f run/screenshots/world-gui-cillops.png
+          # Every assertion above is quiet, so a failure is silent. Report which smoke
+          # lines actually appeared, in chunks that survive annotation truncation.
+          for i in 0 1 2 3 4 5 6 7; do
+            sed -n "$((i*200+1)),$((i*200+200))p" world-smoke.log | grep -F 'Blacklist/Smoke' | head -12 | while IFS= read -r line; do echo "::error::smoke[$i] $line"; done
+          done
+          grep -E 'IllegalStateException|Exception|Error' world-smoke.log | tail -8 | while IFS= read -r line; do echo "::error::why $line"; done
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
