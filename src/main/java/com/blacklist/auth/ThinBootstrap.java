@@ -32,7 +32,22 @@ implements ClientModInitializer {
     }
 
     public void onInitializeClient() {
-        LoaderWorkspace.start();
+        // Say so, and say it first. When the client loaded but the workspace did not,
+        // the log used to contain nothing at all from this mod, which left no way to
+        // tell "never started" from "started and failed". One line at each stage fixes
+        // that, and a failure below is now reported with its own cause rather than
+        // disappearing into a half-initialised game.
+        BlacklistLog.info("Bootstrap", "Blacklist {} starting", com.blacklist.platform.ClientVersion.VERSION);
+        try {
+            LoaderWorkspace.start();
+            BlacklistLog.info("Bootstrap", "Workspace ready: {} modules", LoaderWorkspace.get() == null
+                    ? 0 : LoaderWorkspace.get().getModules().size());
+        }
+        catch (Throwable throwable) {
+            // Do not take the whole game down: report and carry on, so the menu is still
+            // reachable and the log says exactly what happened.
+            BlacklistLog.error("Bootstrap", "Workspace failed to start; the client will not work this session", throwable);
+        }
         ClientTickEvents.END_CLIENT_TICK.register(this::W);
     }
 

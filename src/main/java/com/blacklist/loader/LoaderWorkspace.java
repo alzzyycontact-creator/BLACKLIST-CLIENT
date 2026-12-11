@@ -115,7 +115,15 @@ extends ModuleRegistry {
         ClientModules.register(this::register, () -> {});
         this.i = this.getModule(TimeChanger.class);
         this.Q = this.getModule(HudModule.class);
-        this.Q.setEnabled(true);
+        // A workspace without its HUD module used to throw here, which took the whole
+        // client down before any window appeared and left nothing in the log. Missing
+        // the HUD is worth a complaint, not a crash.
+        if (this.Q == null) {
+            BlacklistLog.error("Loader", "HUD module is missing; the interface will be limited this session",
+                    new IllegalStateException("HudModule was not registered"));
+        } else {
+            this.Q.setEnabled(true);
+        }
         LoaderHooks.afterRegistration(this);
         Object object = "blacklist-loader";
         String string = "blacklist-client";
