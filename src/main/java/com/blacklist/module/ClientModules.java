@@ -405,6 +405,13 @@ public final class ClientModules {
         consumer.accept(new com.blacklist.module.modules.finding.ClusterEsp());
         consumer.accept(new com.blacklist.module.modules.finding.SpawnerEsp());
         consumer.accept(new com.blacklist.module.modules.finding.BypassCore());
+        consumer.accept(new com.blacklist.module.modules.movement.PhaseModule());
+        consumer.accept(new com.blacklist.module.modules.movement.ElytraAutopilot());
+        consumer.accept(new com.blacklist.module.modules.player.AntiVanish());
+        consumer.accept(new com.blacklist.module.modules.player.AutoToolModule());
+        consumer.accept(new com.blacklist.module.modules.player.RelogMethod());
+        consumer.accept(new com.blacklist.module.modules.combat.KnockbackDelay());
+        consumer.accept(new com.blacklist.module.modules.render.FakeLagGhost());
         consumer.accept(new com.blacklist.module.modules.finding.CaveAnalyzer());
         consumer.accept(new AirPlace());
         consumer.accept(new AutoFarm());
