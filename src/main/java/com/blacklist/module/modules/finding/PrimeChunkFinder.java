@@ -345,7 +345,13 @@ extends Module {
             int n2 = this.H.color(-10101600, vec3d.distanceTo(PrimeChunkFinder.mc.player.getEntityPos()), ((Double)this.J.getValue() + 1.0) * 16.0, 1.0, chunkPos.hashCode());
             this.H.box(new Box((double)chunkPos.getStartX(), 62.9, (double)chunkPos.getStartZ(), (double)(chunkPos.getStartX() + 16), 63.1, (double)(chunkPos.getStartZ() + 16)), "Filled", n2);
             if (((Boolean)this.m.getValue()).booleanValue()) {
-                this.H.line(PrimeChunkFinder.mc.gameRenderer.getCamera().getCameraPos(), vec3d, n2);
+                // Same reason as Cave Analyzer: the player's eye is steady, the camera's
+                // render position is not, and a tracer drawn from the camera shivers.
+                net.minecraft.client.network.ClientPlayerEntity player = PrimeChunkFinder.mc.player;
+                if (player == null) {
+                    continue;
+                }
+                this.H.line(player.getEntityPos().add(0.0, player.getStandingEyeHeight(), 0.0), vec3d, n2);
             }
             if (!((Boolean)this.C.getValue()).booleanValue() || n++ >= 24) continue;
             this.H.label(vec3d.add(0.0, 1.0, 0.0), entry.getValue(), n2);

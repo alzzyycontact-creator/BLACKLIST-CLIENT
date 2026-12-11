@@ -315,7 +315,12 @@ extends Module {
         }
         double limit = this.range.getValue();
         double limitSquared = limit * limit;
-        Vec3d eye = client.gameRenderer.getCamera().getCameraPos();
+        // The anchor must be the player's own eye, not the camera's render position.
+        // The camera moves with every frame of a step, so a line drawn from it shivers
+        // while walking even though the target never moves. The player's eye changes
+        // only when the player really does, which is what a tracer should follow.
+        Vec3d eye = client.player == null ? Vec3d.ZERO
+                : client.player.getEntityPos().add(0.0, client.player.getStandingEyeHeight(), 0.0);
         Vec3d origin = client.player.getLerpedPos(1.0f);
         List<Pocket> nearby = new ArrayList<>();
         for (List<Pocket> chunk : this.pockets.values()) {
