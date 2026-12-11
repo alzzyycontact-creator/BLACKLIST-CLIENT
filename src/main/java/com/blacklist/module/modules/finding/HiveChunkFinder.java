@@ -143,7 +143,8 @@ extends Module {
     }
 
     private void alert(ChunkPos pos) {
-        RenderServices.findingNotify(this.getName(), "X " + pos.getCenterX() + " Z " + pos.getCenterZ());
+        RenderServices.findingFound(this.getName(), pos.getCenterX(), (int) this.markerY.getValue(),
+                pos.getCenterZ(), "full hive");
     }
 
     private void forgetFar(ChunkPos here, int viewDistance) {

@@ -64,7 +64,6 @@ import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.OrderDropper;
 import com.blacklist.module.modules.finding.PrimeChunkFinder;
-import com.blacklist.module.modules.finding.SpawnerFinder;
 import com.blacklist.module.modules.finding.SusChunkFinder;
 import com.blacklist.module.modules.movement.AirStuck;
 import com.blacklist.module.modules.movement.AutoElytraSwap;
@@ -392,7 +391,6 @@ public final class ClientModules {
         consumer.accept(new AnchorHunter());
         consumer.accept(new AutoBuilder());
         consumer.accept(new SusChunkFinder());
-        consumer.accept(new SpawnerFinder());
         consumer.accept(new BaseFinder());
         consumer.accept(new AutoSell());
         consumer.accept(new HomeMacro());
@@ -404,9 +402,8 @@ public final class ClientModules {
         consumer.accept(new com.blacklist.module.modules.finding.TunnelBaseFinder());
         consumer.accept(new com.blacklist.module.modules.finding.MediaBaseFinder());
         consumer.accept(new com.blacklist.module.modules.finding.BlockEsp());
-        consumer.accept(new com.blacklist.module.modules.finding.SpawnerBeam());
-        consumer.accept(new com.blacklist.module.modules.finding.SpawnerNametags());
         consumer.accept(new com.blacklist.module.modules.finding.ClusterEsp());
+        consumer.accept(new com.blacklist.module.modules.finding.SpawnerEsp());
         consumer.accept(new com.blacklist.module.modules.finding.BypassCore());
         consumer.accept(new com.blacklist.module.modules.finding.CaveAnalyzer());
         consumer.accept(new AirPlace());

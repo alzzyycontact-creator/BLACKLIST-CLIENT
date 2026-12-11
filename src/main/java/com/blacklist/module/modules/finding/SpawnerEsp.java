@@ -5,6 +5,7 @@ import com.blacklist.module.Module;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.EspStyle;
+import com.blacklist.render.RenderServices;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -20,38 +21,52 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.chunk.WorldChunk;
 
 /**
- * The reference client's SpawnerBeam.
+ * Every spawner, in one module.
  *
- * <p>Its hue kernel walks with time and position, so a field of spawners never flashes
- * in step and one beam stays readable against the others. The beam is drawn from the
- * spawner up into the sky so it can be spotted from far outside render distance of the
- * block itself.
+ * <p>The reference client ships this as three modules - a beam, a nametag and a
+ * protector - which meant turning three things on to see one spawner. This does all of
+ * it from one place and keeps the reference's colour rules: the beam's hue drifts with
+ * position and time so a field of spawners never flashes in step, and the caption is
+ * the mob name followed by its distance in whole metres.
+ *
+ * <p>Nothing is requested: only chunks the server has already sent are inspected, a
+ * couple per tick, so the cost stays flat however far you can see.
  */
-public final class SpawnerBeam
+public final class SpawnerEsp
 extends Module {
     private final NumberSetting radius = this.addSetting(new NumberSetting(
             "Radius", "Chunks around you that are inspected", 6.0, 1.0, 12.0, 1.0));
+    private final BooleanSetting boxes = this.addSetting(new BooleanSetting(
+            "Boxes", "Outline the spawner itself", true));
+    private final BooleanSetting beams = this.addSetting(new BooleanSetting(
+            "Beams", "A coloured beam up into the sky so it can be seen from far away", true));
     private final NumberSetting beamHeight = this.addSetting(new NumberSetting(
             "Beam Height", "How far the beam rises", 64.0, 8.0, 256.0, 8.0));
+    private final BooleanSetting labels = this.addSetting(new BooleanSetting(
+            "Labels", "Mob name and distance above the spawner", true));
     private final BooleanSetting trial = this.addSetting(new BooleanSetting(
             "Trial Spawners", "Include trial spawners", false));
+    private final BooleanSetting announce = this.addSetting(new BooleanSetting(
+            "Announce", "Name a spawner in chat the first time it is seen", false));
     private final EspStyle style = new EspStyle(this::addSetting);
 
-    private final List<BlockEntity> spawners = new ArrayList<>();
+    private final List<BlockEntity> found = new ArrayList<>();
     private final Set<Long> scanned = new HashSet<>();
+    private final Set<Long> told = new HashSet<>();
     private ClientWorld world;
     private int cursor;
     private float phase;
 
-    public SpawnerBeam() {
-        super("SpawnerBeam", "A coloured beam from every spawner, hue drifting so they never flash together",
+    public SpawnerEsp() {
+        super("Spawner ESP", "Every spawner: box, drifting beam and a label with the mob and distance",
                 Category.RENDER, -1);
         WorldRenderEvents.END_MAIN.register(context -> this.draw());
     }
 
     private void clear(ClientWorld next) {
-        this.spawners.clear();
+        this.found.clear();
         this.scanned.clear();
+        this.told.clear();
         this.cursor = 0;
         this.world = next;
     }
@@ -97,15 +112,20 @@ extends Module {
                 continue;
             }
             for (BlockEntity entity : chunk.getBlockEntities().values()) {
-                if (entity instanceof MobSpawnerBlockEntity) {
-                    this.spawners.add(entity);
-                } else if ((Boolean) this.trial.getValue()
-                        && entity.getCachedState().isOf(net.minecraft.block.Blocks.TRIAL_SPAWNER)) {
-                    this.spawners.add(entity);
+                boolean spawner = entity instanceof MobSpawnerBlockEntity;
+                boolean trialSpawner = (Boolean) this.trial.getValue()
+                        && entity.getCachedState().isOf(net.minecraft.block.Blocks.TRIAL_SPAWNER);
+                if (!spawner && !trialSpawner) {
+                    continue;
+                }
+                this.found.add(entity);
+                if ((Boolean) this.announce.getValue() && this.told.add(entity.getPos().asLong())) {
+                    RenderServices.findingFound(this.getName(), entity.getPos().getX(),
+                            entity.getPos().getY(), entity.getPos().getZ(), mobOf(entity));
                 }
             }
         }
-        this.spawners.removeIf(BlockEntity::isRemoved);
+        this.found.removeIf(BlockEntity::isRemoved);
     }
 
     private void draw() {
@@ -117,11 +137,20 @@ extends Module {
             return;
         }
         double height = this.beamHeight.getValue();
-        for (BlockEntity entity : this.spawners) {
+        for (BlockEntity entity : this.found) {
             Vec3d base = Vec3d.ofCenter((net.minecraft.util.math.Vec3i) entity.getPos());
-            Vec3d top = base.add(0.0, height, 0.0);
-            this.style.line(base, top, hue(base.x, base.y, base.z));
-            this.style.box(new Box(entity.getPos()).expand(0.05), "Box", hue(base.x, base.y, base.z));
+            int color = hue(base.x, base.y, base.z);
+            if ((Boolean) this.boxes.getValue()) {
+                this.style.box(new Box(entity.getPos()).expand(0.05), "Box", color);
+            }
+            if ((Boolean) this.beams.getValue()) {
+                this.style.line(base, base.add(0.0, height, 0.0), color);
+            }
+            if ((Boolean) this.labels.getValue()) {
+                double distance = base.squaredDistanceTo(client.player.getEntityPos());
+                this.style.label(base.add(0.0, 0.9, 0.0),
+                        mobOf(entity) + " \u00b7 " + (int) Math.sqrt(distance) + "m", 0xFFFFFFFF);
+            }
         }
     }
 
@@ -131,8 +160,25 @@ extends Module {
         return 0xFF000000 | java.awt.Color.HSBtoRGB(Math.abs(value), 0.75f, 1.0f) & 0xFFFFFF;
     }
 
+    private static String mobOf(BlockEntity entity) {
+        if (entity instanceof MobSpawnerBlockEntity spawner) {
+            try {
+                var world = MinecraftClient.getInstance().world;
+                if (world != null) {
+                    var rendered = spawner.getLogic().getRenderedEntity(world, spawner.getPos());
+                    if (rendered != null) {
+                        return rendered.getType().getName().getString().toLowerCase(java.util.Locale.ROOT);
+                    }
+                }
+            } catch (RuntimeException ignored) {
+                // A spawner can be mid-update; the plain caption is still correct.
+            }
+        }
+        return "Spawner";
+    }
+
     @Override
     public String getStatus() {
-        return this.spawners.size() + " spawners";
+        return this.found.size() + " spawners";
     }
 }

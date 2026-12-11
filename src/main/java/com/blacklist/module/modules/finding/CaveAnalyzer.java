@@ -69,6 +69,8 @@ extends Module {
             "Drill Tunnel Color", "Colour for long thin pockets", 0xFF9A50C0));
     private final ColorSetting filledCaveColor = this.addSetting(new ColorSetting(
             "Filled Cave Color", "Colour for pockets filled with placed blocks", 0xFF30A060));
+    /** Chunks already announced, so one pocket is only named once. */
+    private final java.util.Set<Long> reported = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final EspStyle style;
 
     /** chunk key -> the pockets found in it. */
@@ -184,9 +186,19 @@ extends Module {
                     } else {
                         kind = Kind.FILLED_CAVE;
                     }
-                    found.add(new Pocket(
+                    Pocket pocket = new Pocket(
                             new Vec3d(pos.getStartX() + x + 0.5, bottom + height * 0.5, pos.getStartZ() + z + 0.5),
-                            air, height, kind));
+                            air, height, kind);
+                    found.add(pocket);
+                    // Name the find while it is still news. A pocket is only reported the
+                    // first time this chunk produces it, so a cave you sit in does not
+                    // repeat on every rescan.
+                    if (this.reported.add(pos.toLong())) {
+                        com.blacklist.render.RenderServices.findingFound(this.getName(),
+                                (int) Math.floor(pocket.center().x), (int) Math.floor(pocket.center().y),
+                                (int) Math.floor(pocket.center().z),
+                                kind.label() + ", " + air + " air");
+                    }
                     if (found.size() >= 64) {
                         return found;
                     }

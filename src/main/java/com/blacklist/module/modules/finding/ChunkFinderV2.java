@@ -80,7 +80,7 @@ public final class ChunkFinderV2 extends Module {
             boolean hit = tick - first >= 200 && hasHive(chunk, fullOnly.getValue());
             if (hit && matching.add(key)) dirty = true;
             if (!hit && matching.remove(key)) dirty = true;
-            if (hit && notified.add(key)) RenderServices.findingNotify(getName(), "Full hive at X " + (x * 16 + 8) + " Z " + (z * 16 + 8));
+            if (hit && notified.add(key)) RenderServices.findingFound(getName(), x * 16 + 8, 64, z * 16 + 8, "full hive");
         }
         if (matching.removeIf(key -> outOfRange(key, center, range))) dirty = true;
         firstSeen.keySet().removeIf(key -> outOfRange(key, center, range));
