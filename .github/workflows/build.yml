@@ -190,7 +190,12 @@ jobs:
           JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true -Dblacklist.smoke.world=true'
         run: |
           set -o pipefail
-          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
+          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || {
+            # The raw job log is not readable back here, so the tail of the smoke log is
+            # echoed as annotations: that is the only channel the agent sees.
+            tail -40 world-smoke.log | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          }
           cat world-smoke.log
           grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
           grep -q '\[Blacklist/Smoke\] ClickGUI settings selector switched to Panel Menu' world-smoke.log
