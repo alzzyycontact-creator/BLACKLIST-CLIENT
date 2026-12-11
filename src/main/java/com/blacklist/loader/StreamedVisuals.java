@@ -218,7 +218,6 @@ import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.OrderDropper;
-import com.blacklist.module.modules.finding.SpawnerFinder;
 import com.blacklist.module.modules.finding.SusChunkFinder;
 import com.blacklist.module.modules.movement.AirStuck;
 import com.blacklist.module.modules.movement.AutoElytraSwap;
@@ -545,8 +544,6 @@ implements AutoCloseable {
         BlacklistMaparts.useStreamedFaces(member36::current, member36::attached);
         Member<SusSurvey> member37 = bundle.member(loaderWorkspace.getModule(SusChunkFinder.class), SusSurvey.class);
         SusChunkFinder.useStreamedSurvey(member37::current, member37::attached);
-        Member<SpawnerSurvey> member38 = bundle.member(loaderWorkspace.getModule(SpawnerFinder.class), SpawnerSurvey.class);
-        SpawnerFinder.useStreamedSurvey(member38::current, member38::attached);
         Member<BaseSurvey> member39 = bundle.member(loaderWorkspace.getModule(BaseFinder.class), BaseSurvey.class);
         BaseFinder.useStreamedSurvey(member39::current, member39::attached);
         Member<LightSurvey> member40 = bundle.member(loaderWorkspace.getModule(LightDebug.class), LightSurvey.class);

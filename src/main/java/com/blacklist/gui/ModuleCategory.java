@@ -11,7 +11,6 @@ import com.blacklist.gui.SkyControls;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.SpawnerFinder;
 import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.player.FakeScoreboard;
 import java.util.Comparator;
@@ -74,7 +73,7 @@ public enum ModuleCategory {
         if (V.contains(module.getName())) {
             return COSMETICS;
         }
-        if (x.contains(module.getName()) || module instanceof com.blacklist.module.modules.finding.ChunkFinderModule || module instanceof com.blacklist.module.modules.finding.ChunkFinderV2 || module instanceof SpawnerFinder) {
+        if (x.contains(module.getName()) || module instanceof com.blacklist.module.modules.finding.ChunkFinderModule || module instanceof com.blacklist.module.modules.finding.ChunkFinderV2) {
             return BASE_FINDING;
         }
         // DonutSmp rigs and the bot panel now live in One Bots tab; the owner asked
