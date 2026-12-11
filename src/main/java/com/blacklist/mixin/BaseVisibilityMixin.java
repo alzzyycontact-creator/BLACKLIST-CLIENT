@@ -13,6 +13,7 @@
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.finding.BaseFinder;
+import com.blacklist.module.modules.finding.BypassCore;
 import com.blacklist.module.modules.finding.PrimeChunkFinder;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.block.BlockState;
@@ -32,6 +33,18 @@ public abstract class BaseVisibilityMixin {
     @Inject(method={"handleBlockUpdate"}, at={@At(value="HEAD")})
     private void observeUndergroundActivity(BlockPos blockPos, BlockState blockState, int n, CallbackInfo callbackInfo) {
         PrimeChunkFinder.blockUpdate((ClientWorld)(Object)this, blockPos, blockState);
+    }
+
+    /**
+     * Hands every pushed block change to the passive core.
+     *
+     * <p>This is the channel the reference client reads, and the safest one there is:
+     * the server decided to send this update, so consuming it cannot be detected. No
+     * request, no chunk load, nothing of our own on the wire.
+     */
+    @Inject(method={"handleBlockUpdate"}, at={@At(value="HEAD")})
+    private void observePassiveScore(BlockPos blockPos, BlockState blockState, int n, CallbackInfo callbackInfo) {
+        BypassCore.observe((ClientWorld)(Object)this, blockPos, blockState);
     }
 }
 
