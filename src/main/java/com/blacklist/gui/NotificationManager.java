@@ -45,7 +45,8 @@ implements HudElement {
     private static final int h = 7;
     private static final int k = 260;
     private static final int A = 10;
-    public static final int CARD_HEIGHT = 30;
+    /** Height of one notification card. */
+    public static final int CARD_HEIGHT = 34;
     private static final int B = 10;
     private static final int v = 52;
     private static final int j = 14;
@@ -57,7 +58,7 @@ implements HudElement {
     private static final int m = 30;
     private static final int S = 5;
     private static final double i = 12.0;
-    private static final double o = HudText.centered(0.0, 30.0, 12.0);
+    private static final double o = HudText.centered(0.0, (double)CARD_HEIGHT, 12.0);
     private static final int E = 330;
     private static final int C = 280;
     private static final int F = 240;
@@ -159,7 +160,7 @@ implements HudElement {
             if (element.hidden() || d <= 0.01) continue;
             int n4 = NotificationManager.e(notification.title, notification.message);
             int n5 = NotificationManager.c(element.x(n), n, n4);
-            int n6 = n3 * 37;
+            int n6 = n3 * (CARD_HEIGHT + 7);
             if (!notification.placed) {
                 notification.placed = true;
                 notification.slide.reset(n6 - 14);
@@ -185,7 +186,7 @@ implements HudElement {
         finally {
             element.end(drawContext);
         }
-        HudOverlay.recordRendered(element, new HudPlacement.Bounds(element.x(n) + (int)Math.floor((double)(n3 - element.x(n)) * element.scale()), element.y(n2) + (int)Math.floor((double)(n4 - element.y(n2)) * element.scale()), (int)Math.ceil((double)n5 * element.scale()), (int)Math.ceil(30.0 * element.scale())));
+        HudOverlay.recordRendered(element, new HudPlacement.Bounds(element.x(n) + (int)Math.floor((double)(n3 - element.x(n)) * element.scale()), element.y(n2) + (int)Math.floor((double)(n4 - element.y(n2)) * element.scale()), (int)Math.ceil((double)n5 * element.scale()), (int)Math.ceil((double)CARD_HEIGHT * element.scale())));
     }
 
     public boolean hasContent() {
@@ -201,11 +202,16 @@ implements HudElement {
             return BlacklistHud.textWidth(string2, 12.0);
         }
         int n = BlacklistHud.textWidth(string, 12.0);
-        return string2.isBlank() ? n : n + 5 + BlacklistHud.textWidth(string2, 12.0);
+        return string2.isBlank() ? n : n + 6 + BlacklistHud.textWidth(string2, 12.0);
     }
 
+    /**
+     * Card width for one line: icon gutter, both text runs, and the status dot gutter.
+     * The old card reserved a fixed 52 pixels of left gutter plus 14 on the right and
+     * clamped at 260, which is why long module names were cut short.
+     */
     private static int e(String string, String string2) {
-        return Math.min(260, 52 + NotificationManager.t(string, string2) + 14);
+        return Math.min(300, 40 + NotificationManager.t(string, string2) + 26);
     }
 
     private static Toggle G(String string) {
@@ -243,22 +249,62 @@ implements HudElement {
         NotificationManager.I(drawContext, NotificationManager.c(n, minecraftClient.getWindow().getScaledWidth(), n3), n2, n3, ENABLED, NotificationManager.N(), NotifType.INFO, 1.0);
     }
 
+    /**
+     * Draws one notification.
+     *
+     * <p>Layout, left to right: a rounded card, an accent bar down its left edge whose
+     * colour carries the state, the state icon, the module name in full white, a small
+     * separator, and the state word in the accent colour. The old version put a chevron
+     * between icon and text, ran the two strings together with five pixels between them,
+     * and drew both in the same weight, which read as one cramped line.
+     *
+     * <p>Toggling a module says the module name first, because that is what the player is
+     * looking for, and the state word second.
+     */
     private static void I(DrawContext drawContext, int n, int n2, int n3, String string, String string2, NotifType notifType, double d) {
-        Render2D.rounded(drawContext, n, n2, n3, 30.0f, 10.0f, ColorUtil.fade(-603321844, d));
-        BlacklistHud.vectorIcon(drawContext, NotificationManager.V(string, notifType), n + 12, n2 + 7, 16, ColorUtil.fade(NotificationManager.I(string, notifType), d));
-        BlacklistHud.vectorIcon(drawContext, "chevron-right", n + 30, n2 + 5, 20, ColorUtil.fade(-5592406, d * 0.58));
-        int n4 = n3 - 52 - 14;
-        if (string.isBlank()) {
-            BlacklistHud.text(drawContext, BlacklistHud.ellipsis(string2, n4, 12.0), n + 52, (double)n2 + o, 12.0, ColorUtil.fade(-1, d));
-            return;
+        boolean state = NotificationManager.G(string) != Toggle.NONE;
+        boolean on = state && NotificationManager.G(string) == Toggle.ON;
+        int accent = ColorUtil.fade(NotificationManager.I(string, notifType), d);
+
+        // Card: dark glass, slightly taller than before so the 12px text has room.
+        Render2D.rounded(drawContext, n, n2, n3, (float)CARD_HEIGHT, 10.0f, ColorUtil.fade(b, d));
+
+        // Accent bar down the left edge, inset from the rounded corners.
+        Render2D.rounded(drawContext, n + 3, n2 + 7, 3.0f, (float)(CARD_HEIGHT - 14), 1.5f, accent);
+
+        // State icon in the gutter after the bar.
+        int iconX = n + 13;
+        BlacklistHud.vectorIcon(drawContext, NotificationManager.V(string, notifType), iconX, n2 + (CARD_HEIGHT - 16) / 2, 16, accent);
+
+        int textX = iconX + 16 + 7;
+        int available = n3 - (textX - n) - 24;
+
+        // A toggle reads "Module   Enabled"; anything else keeps its own wording.
+        String primary = state ? string2 : string;
+        String secondary = state ? string : string2;
+        if (primary.isBlank()) {
+            primary = secondary;
+            secondary = "";
         }
-        String string3 = BlacklistHud.ellipsis(string, n4, 12.0);
-        BlacklistHud.text(drawContext, string3, n + 52, (double)n2 + o, 12.0, ColorUtil.fade(-1, d));
-        if (string2.isBlank()) {
-            return;
+        String shownPrimary = BlacklistHud.ellipsis(primary, available, 12.0);
+        BlacklistHud.text(drawContext, shownPrimary, textX, (double)n2 + o, 12.0, ColorUtil.fade(X, d));
+
+        int used = BlacklistHud.textWidth(shownPrimary, 12.0);
+        if (!secondary.isBlank() && used + 8 < available) {
+            int secondaryX = textX + used + 8;
+            String shownSecondary = BlacklistHud.ellipsis(secondary, available - used - 8, 12.0);
+            BlacklistHud.text(drawContext, shownSecondary, secondaryX, (double)n2 + o, 12.0,
+                    state ? accent : ColorUtil.fade(Theme.accent, d));
+            used = secondaryX - textX + BlacklistHud.textWidth(shownSecondary, 12.0);
         }
-        int n5 = BlacklistHud.textWidth(string3, 12.0) + 5;
-        BlacklistHud.text(drawContext, BlacklistHud.ellipsis(string2, n4 - n5, 12.0), n + 52 + n5, (double)n2 + o, 12.0, ColorUtil.fade(Theme.accent, d));
+
+        // A small status dot at the right shows at a glance whether this turned on or off.
+        if (state) {
+            int dotX = n + n3 - 16;
+            int dotY = n2 + CARD_HEIGHT / 2 - 2;
+            Render2D.rounded(drawContext, dotX, dotY, 4.0f, 4.0f, 2.0f,
+                    ColorUtil.fade(on ? Theme.accent : p, d));
+        }
     }
 
     public static enum NotifType {
