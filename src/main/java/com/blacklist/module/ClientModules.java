@@ -404,6 +404,7 @@ public final class ClientModules {
         consumer.accept(new com.blacklist.module.modules.finding.BlockEsp());
         consumer.accept(new com.blacklist.module.modules.finding.ClusterEsp());
         consumer.accept(new com.blacklist.module.modules.finding.SpawnerEsp());
+        consumer.accept(new com.blacklist.module.modules.finding.BlockEntityEsp());
         consumer.accept(new com.blacklist.module.modules.finding.BypassCore());
         consumer.accept(new com.blacklist.module.modules.movement.PhaseModule());
         consumer.accept(new com.blacklist.module.modules.movement.AirJump());

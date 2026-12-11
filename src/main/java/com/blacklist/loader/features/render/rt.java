@@ -16,6 +16,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
+import com.blacklist.render.Render2D;
 import com.blacklist.render.UiOpacity;
 
 public final class rt
@@ -51,13 +52,38 @@ implements CrosshairPainter {
     public void draw(DrawContext drawContext, int n2, int n3, boolean bl, String string, int n4, int n5, CrosshairDrawing crosshairDrawing, int n6, boolean bl2, double d2, boolean bl3) {
         if ("BL Logo".equals(string)) {
             if (n6 >>> 24 == 0) return;
+            // Draw the letters B and L from solid strokes rather than the client icon: at
+            // crosshair size the icon's detail disappears and reads as a smudge, while two
+            // blocky letters stay legible at any radius. The stroke width follows the
+            // requested thickness so the setting still does something here.
+            int colour = UiOpacity.color(n6);
+            int stroke = Math.max(1, n5);
+            int half = Math.max(2, n4);
+            int height = half * 2;
+            int gap = Math.max(1, stroke);
+            int letterWidth = Math.max(2, (2 * half - gap) / 2);
+            int leftX = n2 - half;
+            int topY = n3 - half + (height - height) / 2;
+
             drawContext.getMatrices().pushMatrix();
             try {
                 drawContext.getMatrices().translate((float)n2, (float)n3);
                 if (d2 != 0.0) drawContext.getMatrices().rotate((float)d2);
-                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED,
-                    Identifier.of("blacklist-client", "textures/gui/logo.png"),
-                    -n4, -n4, 0.0f, 0.0f, n4 * 2, n4 * 2, 64, 64, 64, 64, UiOpacity.color(n6));
+                // Coordinates are relative to the crosshair centre after the translate.
+                int bx = -half;
+                int ly = -half;
+                // B: vertical stem, then three horizontal arms.
+                Render2D.rect(drawContext, bx, ly, stroke, height, colour);
+                Render2D.rect(drawContext, bx, ly, letterWidth, stroke, colour);
+                Render2D.rect(drawContext, bx, ly + height / 2 - stroke / 2, letterWidth - 1, stroke, colour);
+                Render2D.rect(drawContext, bx, ly + height - stroke, letterWidth, stroke, colour);
+                Render2D.rect(drawContext, bx + letterWidth - stroke, ly + stroke, stroke, height / 2 - stroke * 3 / 2, colour);
+                Render2D.rect(drawContext, bx + letterWidth - stroke, ly + height / 2, stroke, height / 2 - stroke * 3 / 2, colour);
+
+                // L: vertical stem plus a foot.
+                int lx = -half + letterWidth + gap;
+                Render2D.rect(drawContext, lx, ly, stroke, height, colour);
+                Render2D.rect(drawContext, lx, ly + height - stroke, letterWidth, stroke, colour);
             } finally { drawContext.getMatrices().popMatrix(); }
             return;
         }

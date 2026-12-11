@@ -31,7 +31,7 @@ extends Module {
     private int ticks;
 
     public FakeLagGhost() {
-        super("Fake Lag", "Outline your own position a few ticks ago; network timing stays under vanilla control",
+        super("Fake Lag Ghost", "Outline your own position a few ticks ago; network timing stays under vanilla control",
                 Category.RENDER, -1);
         WorldRenderEvents.END_MAIN.register(context -> this.draw());
     }
