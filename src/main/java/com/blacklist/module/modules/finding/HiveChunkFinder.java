@@ -143,7 +143,7 @@ extends Module {
     }
 
     private void alert(ChunkPos pos) {
-        RenderServices.findingFound(this.getName(), pos.getCenterX(), (int) this.markerY.getValue(),
+        RenderServices.findingFound(this.getName(), pos.getCenterX(), ((Double) this.markerY.getValue()).intValue(),
                 pos.getCenterZ(), "full hive");
     }
 
