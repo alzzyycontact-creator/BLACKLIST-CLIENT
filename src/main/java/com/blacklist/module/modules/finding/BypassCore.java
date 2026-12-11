@@ -14,9 +14,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.ChestBlockEntity;
-import net.minecraft.block.entity.EnderChestBlockEntity;
-import net.minecraft.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
@@ -95,12 +92,12 @@ extends Module {
         return instance;
     }
 
-    @Override
+    /** Settings that change what counts as evidence. */
     public List<Setting<?>> detectionSettings() {
         return List.of(this.passiveScan, this.scanRadius, this.keepStash, this.minScore);
     }
 
-    @Override
+    /** Settings that decide when the finder hides itself. */
     public List<Setting<?>> coverSettings() {
         return List.of(this.staffCover, this.staffRange, this.muteOnStaff, this.pinRotation, this.holdTicks);
     }
@@ -220,13 +217,12 @@ extends Module {
         if (state.isAir()) {
             return 0;
         }
-        if (state.getBlock() instanceof ChestBlockEntity
-                || state.isOf(Blocks.CHEST)
+        if (state.isOf(Blocks.CHEST)
                 || state.isOf(Blocks.TRAPPED_CHEST)
                 || state.isOf(Blocks.BARREL)) {
             return 8;
         }
-        if (state.getBlock() instanceof ShulkerBoxBlockEntity || state.isOf(Blocks.ENDER_CHEST)) {
+        if (state.isOf(Blocks.ENDER_CHEST)) {
             return 10;
         }
         if (state.isOf(Blocks.SPAWNER) || state.isOf(Blocks.TRIAL_SPAWNER)) {
@@ -308,7 +304,7 @@ extends Module {
         }
         long now = System.currentTimeMillis();
         if (seen) {
-            this.coverUntil = Math.max(this.coverUntil, now + (long) this.holdTicks.getValue() * 50L);
+            this.coverUntil = Math.max(this.coverUntil, now + (long) (((Double) this.holdTicks.getValue()) * 50.0));
             if (this.muteOnStaff.getValue()) {
                 this.lastAlert = now;
             }
