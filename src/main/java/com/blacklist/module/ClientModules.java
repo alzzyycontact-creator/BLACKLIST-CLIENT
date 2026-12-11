@@ -406,6 +406,16 @@ public final class ClientModules {
         consumer.accept(new com.blacklist.module.modules.finding.SpawnerEsp());
         consumer.accept(new com.blacklist.module.modules.finding.BypassCore());
         consumer.accept(new com.blacklist.module.modules.movement.PhaseModule());
+        consumer.accept(new com.blacklist.module.modules.movement.AirJump());
+        consumer.accept(new com.blacklist.module.modules.movement.HighJump());
+        consumer.accept(new com.blacklist.module.modules.movement.LongJump());
+        consumer.accept(new com.blacklist.module.modules.movement.FastClimb());
+        consumer.accept(new com.blacklist.module.modules.movement.Spider());
+        consumer.accept(new com.blacklist.module.modules.movement.WaterSpeed());
+        consumer.accept(new com.blacklist.module.modules.movement.MovementSpeed());
+        consumer.accept(new com.blacklist.module.modules.movement.Flight());
+        consumer.accept(new com.blacklist.module.modules.movement.Jesus());
+        consumer.accept(new com.blacklist.module.modules.movement.Step());
         consumer.accept(new com.blacklist.module.modules.movement.ElytraAutopilot());
         consumer.accept(new com.blacklist.module.modules.player.AntiVanish());
         consumer.accept(new com.blacklist.module.modules.player.AutoToolModule());
