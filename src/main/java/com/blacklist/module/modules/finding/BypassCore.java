@@ -54,6 +54,9 @@ extends Module {
      */
     private final Map<BlockPos, Look> looks = new java.util.LinkedHashMap<BlockPos, Look>(512, 0.75f, false);
     private static final int LOOK_CAP = 256;
+    /** Chunks already announced, so one base does not shout on every tick. */
+    private final java.util.Set<Long> announced = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private long lastAlertAt;
 
     private final BooleanSetting passiveScan = this.addSetting(new BooleanSetting(
             "Passive Scan", "Score chunks from server updates only; no chunk is ever force-loaded", true));
@@ -63,6 +66,10 @@ extends Module {
             "Keep Stash", "Remember spots after you leave so they survive a relog", true));
     private final BooleanSetting lookScan = this.addSetting(new BooleanSetting(
             "Crosshair Scan", "Remember what you look at; the crosshair is already computed, so nothing is queried", true));
+    private final BooleanSetting announce = this.addSetting(new BooleanSetting(
+            "Announce", "Post a message the moment a chunk crosses the alert score", true));
+    private final BooleanSetting announceSound = this.addSetting(new BooleanSetting(
+            "Announce Sound", "Play a chime with the announcement", true));
     private final NumberSetting minScore = this.addSetting(new NumberSetting(
             "Min Score", "Points a chunk needs before it is kept", 12.0, 1.0, 60.0, 1.0));
 
@@ -102,7 +109,8 @@ extends Module {
 
     /** Settings that change what counts as evidence. */
     public List<Setting<?>> detectionSettings() {
-        return List.of(this.passiveScan, this.lookScan, this.scanRadius, this.keepStash, this.minScore);
+        return List.of(this.passiveScan, this.lookScan, this.announce, this.announceSound,
+                this.scanRadius, this.keepStash, this.minScore);
     }
 
     /** Settings that decide when the finder hides itself. */
@@ -339,6 +347,46 @@ extends Module {
         BypassCore.observeLook(client.world.getBlockState(pos), pos);
     }
 
+    /**
+     * Says something the first time a chunk crosses the bar.
+     *
+     * <p>The finder used to score chunks silently: you could fly over a base, watch the
+     * boxes light up, and still get no word that anything had been found. A chunk is
+     * announced once, then never again, so a base you park next to does not repeat on
+     * every tick - and the throttle covers a cluster of chunks arriving together.
+     */
+    private void announceFinds(MinecraftClient client) {
+        if (client.player == null || !(Boolean) this.announce.getValue()) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - this.lastAlertAt < 800L) {
+            return;
+        }
+        int threshold = (int) Math.round(this.minScore.getValue() * 1.2);
+        for (Map.Entry<Long, ChunkScore> entry : this.scores.entrySet()) {
+            long key = entry.getKey();
+            if (entry.getValue().points() < threshold || !this.announced.add(key)) {
+                continue;
+            }
+            int chunkX = (int) key;
+            int chunkZ = (int) (key >> 32);
+            String text = "Base found  X " + (chunkX << 4) + "  Z " + (chunkZ << 4)
+                    + "  · " + entry.getValue().points() + " points";
+            client.player.sendMessage(net.minecraft.text.Text.literal(text), false);
+            if ((Boolean) this.announceSound.getValue()) {
+                client.player.playSound(net.minecraft.sound.SoundEvents.BLOCK_NOTE_BLOCK_PLING.value(), 0.6f, 1.4f);
+            }
+            this.lastAlertAt = now;
+            break;
+        }
+        // Forget chunks that fell back below the bar so a re-found base can speak again.
+        this.announced.removeIf(key -> {
+            ChunkScore score = this.scores.get(key);
+            return score == null || score.points() < (int) Math.round(this.minScore.getValue());
+        });
+    }
+
     @Override
     public void onTick() {
         if (!this.isInGame()) {
@@ -349,6 +397,7 @@ extends Module {
             return;
         }
         this.readCrosshair(client);
+        this.announceFinds(client);
         if (!(Boolean) this.staffCover.getValue()) {
             return;
         }

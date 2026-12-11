@@ -100,8 +100,15 @@ extends ChunkFinderModule {
         return List.of(this.U);
     }
 
+    /**
+     * Observation used to be gated behind the visibility diagnostic, which is a debug
+     * switch: with it off the finder never saw a single server update, so a base you
+     * could see with your own eyes produced no score and no alert. Watching is not a
+     * debug feature; it is the whole point of the module. The diagnostic now only adds
+     * the extra logging.
+     */
     private boolean C() {
-        return (Boolean)this.U.getValue() != false && this.isRuntimeActive();
+        return this.isRuntimeActive();
     }
 
     public static void observeServerUpdate(ClientWorld clientWorld, BlockPos blockPos, BlockState blockState) {
