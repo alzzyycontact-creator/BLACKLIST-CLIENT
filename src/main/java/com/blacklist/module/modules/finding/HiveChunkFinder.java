@@ -191,7 +191,7 @@ extends ChunkFinderModule {
             sumX += ChunkPos.getPackedX(key);
             sumZ += ChunkPos.getPackedZ(key);
         }
-        return ChunkPos.toLong(Math.round((double) sumX / group.size()), Math.round((double) sumZ / group.size()));
+        return ChunkPos.toLong((int) Math.round((double) sumX / group.size()), (int) Math.round((double) sumZ / group.size()));
     }
 
     /** A chunk holds a full hive if any section reports a level-five hive or nest. */
