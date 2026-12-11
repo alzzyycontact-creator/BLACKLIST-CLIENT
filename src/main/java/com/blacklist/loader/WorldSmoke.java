@@ -480,6 +480,9 @@ public final class WorldSmoke {
                 scanner.setEnabled(true);
             }
             ++travelTicks;
+            if (travelTicks % 100 == 0) {
+                BlacklistLog.info("Smoke", "hive probe tick {} status={} found={}", travelTicks, scanner.getStatus(), smokeHiveFound);
+            }
             if (!smokeHiveFound && !scanner.getStatus().equals("0 zones")) {
                 smokeHiveFound = true;
                 client.world.setBlockState(smokeHivePos, smokeHiveOriginal, 3);
