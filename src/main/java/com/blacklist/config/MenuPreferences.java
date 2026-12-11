@@ -478,7 +478,7 @@ public final class MenuPreferences {
         }
         try {
             if (jsonObject.has("clickGuiScale")) {
-                Profiles.number(jsonObject.get("clickGuiScale"), 0.25, 2.0, false);
+                Profiles.number(jsonObject.get("clickGuiScale"), 0.5, 2.0, false);
                 menuPreferences.clickGuiScale = jsonObject.get("clickGuiScale").getAsDouble();
             }
         }
