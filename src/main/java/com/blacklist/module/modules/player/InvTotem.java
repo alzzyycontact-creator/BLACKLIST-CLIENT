@@ -72,8 +72,7 @@ extends Module {
                 swapSlot, 40, SlotActionType.SWAP, player);
         this.cooldown = ((Double) this.delay.getValue()).intValue();
         if (this.announce.getValue()) {
-            com.blacklist.render.RenderServices.findingNotify("Inv Totem",
-                    "Offhand refilled", "Totem in hand");
+            com.blacklist.render.RenderServices.findingNotify("Inv Totem", "Offhand refilled");
         }
     }
 

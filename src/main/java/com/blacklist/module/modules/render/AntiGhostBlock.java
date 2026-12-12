@@ -117,8 +117,7 @@ extends Module {
         this.ghosts.add(pos.toImmutable());
         if (this.announce.getValue()) {
             com.blacklist.render.RenderServices.findingNotify("Anti Ghost Block",
-                    "Ghost block at X " + pos.getX() + " Y " + pos.getY() + " Z " + pos.getZ(),
-                    "Ghost block hidden");
+                    "Ghost block hidden at X " + pos.getX() + " Y " + pos.getY() + " Z " + pos.getZ());
         }
     }
 
