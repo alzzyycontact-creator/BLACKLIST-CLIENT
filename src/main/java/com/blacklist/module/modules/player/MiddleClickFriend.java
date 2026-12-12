@@ -55,9 +55,6 @@ extends Module {
     }
 
     public boolean isFriend(String string) {
-        if (CombatServices.fakeFriend(string)) {
-            return true;
-        }
         return this.v.contains(string);
     }
 

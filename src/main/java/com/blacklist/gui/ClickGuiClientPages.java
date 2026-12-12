@@ -20,8 +20,6 @@ import com.blacklist.module.modules.movement.AutoPearlCatch;
 import com.blacklist.module.modules.movement.Scaffold;
 import com.blacklist.module.modules.player.AutoArmor;
 import com.blacklist.module.modules.player.AutoGG;
-import com.blacklist.module.modules.player.FakeFriends;
-import com.blacklist.module.modules.player.FakeGirlfriend;
 import com.blacklist.module.modules.player.FakePay;
 import com.blacklist.module.modules.player.FakePlayer;
 import com.blacklist.module.modules.player.FakeSpawner;
@@ -186,7 +184,7 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean companion(Module module) {
-            return module instanceof FakePlayer || module instanceof FakeFriends || module instanceof FakeGirlfriend;
+            return module instanceof FakePlayer;
         }
 
         @Override
@@ -208,17 +206,6 @@ implements ClickGuiModulePages {
                 list.add(new SettingPresentation.Group("Identity", ((FakePlayer)module2).identitySettings()));
                 list.add(new SettingPresentation.Group("Equipment", ((FakePlayer)module2).equipmentSettings()));
                 list.add(new SettingPresentation.Group("Pose", ((FakePlayer)module2).poseSettings()));
-            }
-            if (module instanceof FakeFriends) {
-                module2 = (FakeFriends)module;
-                list.add(new SettingPresentation.Group("Identity", ((FakeFriends)module2).identitySettings()));
-                list.add(new SettingPresentation.Group("Behavior", ((FakeFriends)module2).behaviorSettings()));
-            }
-            if (module instanceof FakeGirlfriend) {
-                module2 = (FakeGirlfriend)module;
-                list.add(new SettingPresentation.Group("Identity", ((FakeGirlfriend)module2).identitySettings()));
-                list.add(new SettingPresentation.Group("Hugs", ((FakeGirlfriend)module2).hugSettings()));
-                list.add(new SettingPresentation.Group("Extras", ((FakeGirlfriend)module2).extraSettings()));
             }
         }
 

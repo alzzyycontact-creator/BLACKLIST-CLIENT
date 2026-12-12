@@ -86,7 +86,6 @@ import com.blacklist.loader.ForwardTap;
 import com.blacklist.loader.FovTransform;
 import com.blacklist.loader.FpsDisplay;
 import com.blacklist.loader.FreelookOrbit;
-import com.blacklist.loader.FriendPair;
 import com.blacklist.loader.GlyphField;
 import com.blacklist.loader.HandEcho;
 import com.blacklist.loader.HandFlames;
@@ -94,7 +93,6 @@ import com.blacklist.loader.Headwear;
 import com.blacklist.loader.HigherLowerRig;
 import com.blacklist.loader.HomeReplacer;
 import com.blacklist.loader.HorseRaceRig;
-import com.blacklist.loader.HugCompanion;
 import com.blacklist.loader.ImpactBursts;
 import com.blacklist.loader.InventoryWalk;
 import com.blacklist.loader.ItemPoseModel;
@@ -246,8 +244,6 @@ import com.blacklist.module.modules.player.AutoGap;
 import com.blacklist.module.modules.player.AutoTool;
 import com.blacklist.module.modules.player.ChestStealer;
 import com.blacklist.module.modules.player.FakeFps;
-import com.blacklist.module.modules.player.FakeFriends;
-import com.blacklist.module.modules.player.FakeGirlfriend;
 import com.blacklist.module.modules.player.FakeLag;
 import com.blacklist.module.modules.player.FakePay;
 import com.blacklist.module.modules.player.FakePlayer;
@@ -556,10 +552,6 @@ implements AutoCloseable {
         AutoGG.useStreamedMessages(member45::current, member45::attached);
         Member<TrainingDummy> member46 = bundle.member(loaderWorkspace.getModule(FakePlayer.class), TrainingDummy.class);
         FakePlayer.useStreamedDummy(member46::current, member46::attached);
-        Member<FriendPair> member47 = bundle.member(loaderWorkspace.getModule(FakeFriends.class), FriendPair.class);
-        FakeFriends.useStreamedPair(member47::current, member47::attached);
-        Member<HugCompanion> member48 = bundle.member(loaderWorkspace.getModule(FakeGirlfriend.class), HugCompanion.class);
-        FakeGirlfriend.useStreamedCompanion(member48::current, member48::attached);
     }
 
     private void N(LoaderWorkspace loaderWorkspace, Bundle bundle) {

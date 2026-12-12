@@ -14,7 +14,6 @@
  */
 package com.blacklist.mixin;
 
-import com.blacklist.module.modules.player.FakeGirlfriend;
 import com.blacklist.module.modules.render.Emotes;
 import com.blacklist.module.modules.render.YartHit;
 import com.blacklist.render.BlacklistLog;
@@ -55,14 +54,6 @@ public abstract class EmoteAvatarMixin {
         }
         if (((EmoteRenderState)playerEntityRenderState).blacklist$emoteWeight() > 0.0f) {
             return;
-        }
-        try {
-            FakeGirlfriend.extract(playerLikeEntity, playerEntityRenderState, f);
-        }
-        catch (RuntimeException runtimeException) {
-            ((EmoteRenderState)playerEntityRenderState).blacklist$setEmoteWeight(0.0f);
-            ((EmoteRenderState)playerEntityRenderState).blacklist$setEmoteProp(null, 0.0f);
-            BlacklistLog.once("FakeGirlfriend", "Hug sampling failed; native pose kept", runtimeException);
         }
     }
 

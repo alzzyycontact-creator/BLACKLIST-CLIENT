@@ -100,8 +100,6 @@ import com.blacklist.module.modules.player.AutoTool;
 import com.blacklist.module.modules.player.BassBooster;
 import com.blacklist.module.modules.player.ChestStealer;
 import com.blacklist.module.modules.player.FakeFps;
-import com.blacklist.module.modules.player.FakeFriends;
-import com.blacklist.module.modules.player.FakeGirlfriend;
 import com.blacklist.module.modules.player.FakeLag;
 import com.blacklist.module.modules.player.FakePay;
 import com.blacklist.module.modules.player.FakePlayer;
@@ -380,8 +378,6 @@ public final class ClientModules {
         consumer.accept(new MaceExploit());
         consumer.accept(new CustomFOV());
         consumer.accept(new FakePlayer());
-        consumer.accept(new FakeFriends());
-        consumer.accept(new FakeGirlfriend());
         consumer.accept(new AutoReconnect());
         consumer.accept(new FakeScoreboard());
         consumer.accept(new FakeFps());
