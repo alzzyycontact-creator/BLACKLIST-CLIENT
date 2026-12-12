@@ -79,12 +79,10 @@ import com.blacklist.loader.EmotePlayback;
 import com.blacklist.loader.EntityHighlight;
 import com.blacklist.loader.EntityTracers;
 import com.blacklist.loader.FeatureBundle;
-import com.blacklist.loader.FriendPair;
 import com.blacklist.loader.GlyphField;
 import com.blacklist.loader.HandEcho;
 import com.blacklist.loader.HandFlames;
 import com.blacklist.loader.Headwear;
-import com.blacklist.loader.HugCompanion;
 import com.blacklist.loader.ImpactBursts;
 import com.blacklist.loader.JumpEffects;
 import com.blacklist.loader.KillFinishers;
@@ -168,11 +166,9 @@ import com.blacklist.loader.features.render.w;
 import com.blacklist.loader.features.render.w1;
 import com.blacklist.loader.features.render.w2;
 import com.blacklist.loader.features.render.w4;
-import com.blacklist.loader.features.render.w6;
 import com.blacklist.loader.features.render.w9;
 import com.blacklist.loader.features.render.wc;
 import com.blacklist.loader.features.render.wh;
-import com.blacklist.loader.features.render.wr;
 import com.blacklist.loader.features.render.ws;
 import com.blacklist.loader.features.render.x;
 
@@ -345,12 +341,6 @@ implements FeatureBundle {
         }
         if (clazz == TrainingDummy.class) {
             return new g4();
-        }
-        if (clazz == FriendPair.class) {
-            return new wr();
-        }
-        if (clazz == HugCompanion.class) {
-            return new w6();
         }
         return null;
     }
