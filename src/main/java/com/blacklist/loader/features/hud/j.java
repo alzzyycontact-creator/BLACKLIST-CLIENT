@@ -252,8 +252,10 @@ implements HudRenderFeature {
         boolean var50_52 = var9_8 != null && var9_8.blurPanels() && !HudServices.interfaceOpen();
         block49: for (HudOverlay.Element var52_55 : HudOverlay.editable()) {
             var52_55.fit(var10_9, var11_10);
-            int var53_56 = var52_55.x(var10_9);
-            int var54_59 = var52_55.y(var11_10);
+            // layoutX/layoutY include the merged strip offset, so an attached card is
+            // drawn under the one above it in the same block.
+            int var53_56 = var52_55.layoutX(var10_9, var11_10);
+            int var54_59 = var52_55.layoutY(var10_9, var11_10);
             boolean var55_62 = HudOverlay.gameplayVisible(var52_55);
             if (var2_2 == false ? var55_62 == false : HudPlacement.previewEligible((boolean)var55_62, (boolean)var4_4, (boolean)(var3_3 == var52_55)) == false) continue;
             if (!var2_2) {

@@ -136,9 +136,122 @@ public final class HudOverlay {
         }
     }
 
-    public static String dockHost(String string) {
-        return "info".equals(string) ? "watermark" : null;
+    /**
+     * Elements that may be attached to another element.
+     *
+     * <p>The reference interface only let the info readout sit under the watermark, which
+     * made one merged pair possible and left everything else floating separately. Every
+     * readout that is a plain text or bar card can be attached to any other, so a player
+     * can build one strip of the readouts they actually watch.
+     *
+     * <p>The two radial elements and the tile widgets stay out: their content is drawn
+     * from their own centre, so they cannot be laid out inside another card.
+     */
+    private static final java.util.Set<String> DOCKABLE = java.util.Set.of(
+            "watermark", "info", "modules", "effects", "keybinds", "armor",
+            "speed", "cooldowns", "staffs", "inventory", "island", "casino",
+            "miner", "builder", "pilot", "hunter");
+
+    /** Whether this element can be attached to another. */
+    public static boolean dockable(String id) {
+        return DOCKABLE.contains(id);
     }
+
+    /**
+     * The element this one is currently attached to, from the saved style, or null.
+     *
+     * <p>This used to be a lookup that only ever answered "watermark" for "info". It now
+     * reads whatever host the player chose, so the editor can offer every combination.
+     */
+    public static String dockHost(String string) {
+        if (!DOCKABLE.contains(string)) {
+            return null;
+        }
+        UiState.HudStyle style = UiState.hudStyles.get(string);
+        if (style == null) {
+            return null;
+        }
+        String host = style.dock();
+        if (host == null || host.equals(string) || !DOCKABLE.contains(host)) {
+            return null;
+        }
+        return host;
+    }
+
+    /**
+     * Every element attached to the given host, in a stable order.
+     *
+     * <p>Stable because the order decides the stacking: an element keeps its place in the
+     * strip as long as it is attached, so a readout does not jump under another when the
+     * list is rebuilt.
+     */
+    public static java.util.List<Element> dockedTo(String host) {
+        java.util.List<Element> attached = new java.util.ArrayList<>();
+        for (Element element : ELEMENTS) {
+            if (host.equals(dockHost(element.id))) {
+                attached.add(element);
+            }
+        }
+        attached.sort(java.util.Comparator.comparingInt(element ->
+                ELEMENTS.indexOf(element)));
+        return attached;
+    }
+
+    /**
+     * How far down the strip an attached element sits, in screen pixels.
+     *
+     * <p>Attached cards stack vertically under their host: the host keeps its own size and
+     * each attached card is placed directly beneath the previous one with a small gap.
+     * That is the layout the reference interface used for its single merged pair, applied
+     * to as many cards as the player has attached.
+     */
+    public static int dockOffset(Element element, int screenWidth, int screenHeight) {
+        String host = dockHost(element.id);
+        if (host == null) {
+            return 0;
+        }
+        Element hostElement = element(host);
+        int offset = hostElement.layoutBounds(screenWidth, screenHeight).height() + DOCK_GAP;
+        for (Element sibling : dockedTo(host)) {
+            if (sibling == element) {
+                break;
+            }
+            offset += sibling.layoutBounds(screenWidth, screenHeight).height() + DOCK_GAP;
+        }
+        return offset;
+    }
+
+    /** The merged block's total height, so the editor can outline it as one card. */
+    public static int dockStripHeight(Element host, int screenWidth, int screenHeight) {
+        int height = host.layoutBounds(screenWidth, screenHeight).height();
+        for (Element attached : dockedTo(host.id)) {
+            height += attached.layoutBounds(screenWidth, screenHeight).height() + DOCK_GAP;
+        }
+        return height;
+    }
+
+    /**
+     * The chain of hosts above an element, nearest first.
+     *
+     * <p>Only used to prevent a cycle when the player tries to attach a host underneath
+     * its own child. The chain is short by construction, so no visited set is needed.
+     */
+    public static java.util.List<String> hostChain(Element element) {
+        java.util.List<String> chain = new java.util.ArrayList<>();
+        String current = element.id;
+        for (int guard = 0; guard < 32; guard++) {
+            String next = dockHost(current);
+            if (next == null || chain.contains(next)) {
+                break;
+            }
+            chain.add(next);
+            current = next;
+        }
+        return chain;
+    }
+
+    /** Gap between stacked cards inside a merged block. */
+    public static final int DOCK_GAP = 3;
 
     public static boolean docked(Element element) {
         String string = HudOverlay.dockHost(element.id);
@@ -153,14 +266,62 @@ public final class HudOverlay {
         return M;
     }
 
+    /**
+     * Whether the element is over another element it could attach to.
+     *
+     * <p>Previously this only ever tested the one hard-coded host, so dropping anything
+     * other than the info readout did nothing. The candidate is now whichever dockable
+     * element the pointer is closest to, which is what makes any pair possible.
+     */
     public static boolean dockZone(Element element, int n, int n2) {
-        String string = HudOverlay.dockHost(element.id);
-        if (string == null || !h) {
+        if (!h || !DOCKABLE.contains(element.id)) {
             return false;
         }
-        HudPlacement.Bounds bounds = HudOverlay.element(string).bounds(n, n2);
+        Element host = HudOverlay.dockTarget(element, n, n2);
+        if (host == null) {
+            return false;
+        }
+        HudPlacement.Bounds bounds = host.bounds(n, n2);
         HudPlacement.Bounds bounds2 = element.layoutBounds(n, n2);
         return HudOverlay.dockZone(bounds, (double)bounds2.x() + (double)bounds2.width() / 2.0, (double)bounds2.y() + (double)bounds2.height() / 2.0);
+    }
+
+    /**
+     * The element the dragged one would attach to at this position.
+     *
+     * <p>Only free elements are candidates, so two already attached cards cannot chain.
+     * The nearest match wins, because a strip of readouts makes several overlaps likely
+     * and picking the first would feel arbitrary.
+     */
+    public static Element dockTarget(Element element, int n, int n2) {
+        HudPlacement.Bounds dragged = element.layoutBounds(n, n2);
+        double cx = dragged.x() + dragged.width() / 2.0;
+        double cy = dragged.y() + dragged.height() / 2.0;
+        Element best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (Element candidate : ELEMENTS) {
+            if (candidate == element || !DOCKABLE.contains(candidate.id)
+                    || HudOverlay.docked(candidate)) {
+                continue;
+            }
+            // Refuse to attach to something that already hangs off this element, which
+            // would make the layout circular and the strip height infinite.
+            if (HudOverlay.hostChain(candidate).contains(element.id)) {
+                continue;
+            }
+            HudPlacement.Bounds bounds = candidate.bounds(n, n2);
+            if (!HudOverlay.dockZone(bounds, cx, cy)) {
+                continue;
+            }
+            double bx = bounds.x() + bounds.width() / 2.0;
+            double by = bounds.y() + bounds.height() / 2.0;
+            double distance = Math.hypot(bx - cx, by - cy);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = candidate;
+            }
+        }
+        return best;
     }
 
     public static boolean dockZone(HudPlacement.Bounds bounds, double d, double d2) {
@@ -521,11 +682,28 @@ public final class HudOverlay {
                 int n3 = HudServices.crosshairRadius();
                 return new HudPlacement.Bounds(this.x(n) + (int)Math.round(((double)this.width / 2.0 - (double)n3) * this.scale()), this.y(n2) + (int)Math.round(((double)this.height / 2.0 - (double)n3) * this.scale()), (int)Math.ceil((double)(n3 * 2) * this.scale()), (int)Math.ceil((double)(n3 * 2) * this.scale()));
             }
-            return new HudPlacement.Bounds(this.x(n), this.y(n2), this.scaledWidth(), this.id.equals("notifications") ? (int)Math.round(30.0 * this.scale()) : this.scaledHeight());
+            return new HudPlacement.Bounds(this.layoutX(n, n2), this.layoutY(n, n2), this.scaledWidth(),
+                    this.id.equals("notifications") ? (int)Math.round(30.0 * this.scale()) : this.scaledHeight());
+        }
+
+        /**
+         * Left edge of this element once merged strips are accounted for.
+         *
+         * <p>An attached card sits directly under its host, so only the vertical position
+         * moves; the horizontal one stays where the player put it.
+         */
+        public int layoutX(int n, int n2) {
+            return this.x(n);
+        }
+
+        /** Top edge of this element, pushed down by everything above it in its strip. */
+        public int layoutY(int n, int n2) {
+            return this.y(n2) + HudOverlay.dockOffset(this, n, n2);
         }
 
         public HudPlacement.Bounds layoutBounds(int n, int n2) {
-            return new HudPlacement.Bounds(this.x(n), this.y(n2), this.scaledWidth(), this.scaledHeight());
+            return new HudPlacement.Bounds(this.layoutX(n, n2), this.layoutY(n, n2),
+                    this.scaledWidth(), this.scaledHeight());
         }
 
         public void resetPlacement() {

@@ -280,17 +280,28 @@ public final class HudEditor {
         return true;
     }
 
+    /**
+     * Tracks whether the card under the pointer can be merged into another one.
+     *
+     * <p>This used to bail out unless the element had a hard-coded host, so only the info
+     * readout could ever merge. Now any dockable element qualifies and the target is
+     * whichever free element the pointer rests on.
+     */
     private void C(int n, int n2, boolean bl) {
-        if (this.H == null || HudOverlay.dockHost(this.H.id) == null) {
+        if (this.H == null || !HudOverlay.dockable(this.H.id)) {
             return;
         }
         boolean bl2 = this.r == null && !bl && HudOverlay.dockZone(this.H, n, n2);
         HudOverlay.dockCandidate(bl2 ? this.H : null);
+        this.dockMarker = bl2 ? HudOverlay.dockTarget(this.H, n, n2) : null;
         if (bl2) {
             this.d = -1;
             this.R = -1;
         }
     }
+
+    /** The element the held card will merge into, for the highlight. */
+    private HudOverlay.Element dockMarker;
 
     public boolean release(int n) {
         if (this.G && n == 0 && this.q.release()) {
@@ -304,11 +315,13 @@ public final class HudEditor {
     }
 
     private void t() {
-        if (this.H != null && HudOverlay.dockCandidate() == this.H) {
-            String string = HudOverlay.dockHost(this.H.id);
-            this.H.dock(string);
-            BlacklistLog.info("HUD editor", "Merged {} into {}", this.H.id, string);
+        if (this.H != null && HudOverlay.dockCandidate() == this.H && this.dockMarker != null) {
+            // Remember the host the pointer actually rested on, rather than re-deriving it
+            // from a saved style that does not exist yet.
+            this.H.dock(this.dockMarker.id);
+            BlacklistLog.info("HUD editor", "Merged {} into {}", this.H.id, this.dockMarker.id);
         }
+        this.dockMarker = null;
         HudOverlay.dockCandidate(null);
         if (this.H != null) {
             this.j |= !Objects.equals(this.l, UiState.positions.get(this.H.id)) || !Objects.equals(this.S, UiState.hudStyles.get(this.H.id));
