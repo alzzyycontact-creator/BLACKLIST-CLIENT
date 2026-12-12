@@ -141,6 +141,7 @@ import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.ClickPulse;
 import com.blacklist.module.modules.render.CustomCrosshair;
 import com.blacklist.module.modules.render.CustomGlint;
+import com.blacklist.module.modules.render.DamageIndicator;
 import com.blacklist.module.modules.render.RivalsHud;
 import com.blacklist.module.modules.render.CustomFOV;
 import com.blacklist.module.modules.render.CustomSky;
@@ -277,6 +278,7 @@ public final class ClientModules {
         consumer.accept(new Zoom());
         consumer.accept(new ESP());
         consumer.accept(new TntTimer());
+        consumer.accept(new DamageIndicator());
         consumer.accept(new XRay());
         consumer.accept(new NoBlockRotation());
         consumer.accept(new RealisticWater());

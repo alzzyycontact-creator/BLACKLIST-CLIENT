@@ -303,6 +303,11 @@ public final class HudEditor {
     /** The element the held card will merge into, for the highlight. */
     private HudOverlay.Element dockMarker;
 
+    /** The merge target currently under the pointer, or null when there is none. */
+    public HudOverlay.Element dockMarker() {
+        return this.dockMarker;
+    }
+
     public boolean release(int n) {
         if (this.G && n == 0 && this.q.release()) {
             return true;

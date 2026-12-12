@@ -57,6 +57,7 @@ public final class UiState {
         jsonObject.add("clickGui", (JsonElement)clickGui.save());
         jsonObject.addProperty("accent", (Number)Theme.accent);
         jsonObject.addProperty("secondary", (Number)Theme.secondary);
+        jsonObject.addProperty("theme", com.blacklist.render.ThemeRuntime.saveName());
         UiStateEffects.save(jsonObject);
         JsonObject jsonObject2 = new JsonObject();
         positions.forEach((string, position) -> {
@@ -95,6 +96,9 @@ public final class UiState {
         positions.clear();
         hudEditor = new HudEditorView(new Position(1.0, 0.05), false, true, false);
         clickGui = DEFAULT_VIEW;
+        Integer savedAccent = null;
+        Integer savedSecondary = null;
+        String savedTheme = null;
         block29: for (Map.Entry entry : jsonObject.entrySet()) {
             try {
                 JsonElement jsonElement = (JsonElement)entry.getValue();
@@ -108,11 +112,18 @@ public final class UiState {
                         break;
                     }
                     case "accent": {
-                        Theme.accent = jsonElement.getAsInt();
+                        savedAccent = jsonElement.getAsInt();
                         break;
                     }
                     case "secondary": {
-                        Theme.secondary = jsonElement.getAsInt();
+                        savedSecondary = jsonElement.getAsInt();
+                        break;
+                    }
+                    case "theme": {
+                        // The three keys are independent in the file and the loop order is
+                        // not guaranteed, so the theme is recorded here and applied once
+                        // all three have been seen.
+                        savedTheme = jsonElement.getAsString();
                         break;
                     }
                     case "bloom": 
@@ -168,6 +179,9 @@ public final class UiState {
                 BlacklistLog.warn("Config", "Invalid UI setting {} ignored: {}", entry.getKey(), runtimeException.toString());
             }
         }
+        // Applied once, after every key has been read, so a manual accent survives
+        // whichever order the file happened to list the entries in.
+        com.blacklist.render.ThemeRuntime.load(savedTheme, savedAccent, savedSecondary);
     }
 
     static {

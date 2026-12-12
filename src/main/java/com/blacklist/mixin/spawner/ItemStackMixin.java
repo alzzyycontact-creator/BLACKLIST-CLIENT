@@ -97,6 +97,14 @@ VisibleBoneStacks.Flag {
 
     @Inject(method={"hasGlint"}, at={@At(value="HEAD")}, cancellable=true)
     private void fakeSpawner$glint(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
+        // Custom Glint runs first: it is a cosmetic the player asked for explicitly, and a
+        // spoofed spawner keeps its own answer only when the module is off. Both read the
+        // live module state, so toggling either in-game takes effect on the next frame.
+        Boolean glint = com.blacklist.render.ItemGlint.glintOverride((ItemStack)(Object)this);
+        if (glint != null) {
+            callbackInfoReturnable.setReturnValue(glint);
+            return;
+        }
         if (SpawnerHooks.spoofs((ItemStack)(Object)this)) {
             callbackInfoReturnable.setReturnValue(SpawnerHooks.showsGlint());
         }

@@ -983,9 +983,29 @@ extends ComponentScreen {
         }
     }
 
+    /**
+     * Outlines whatever the held card would merge into.
+     *
+     * <p>Drawn before the selection outline so the two never fight for the same pixels, and
+     * only while a drag is in progress. The colour is the success green rather than the
+     * accent, because the accent is already used for the selection and a player needs the
+     * drop target to read as a different kind of thing.
+     */
+    private void dockHighlight(DrawContext drawContext) {
+        HudOverlay.Element index = this.J.dockMarker();
+        if (index == null) {
+            return;
+        }
+        HudPlacement.Bounds bounds = index.layoutBounds(this.width, this.height);
+        HudEditorScreen.y(drawContext, bounds, 0xFF55D98B);
+        HudEditorScreen.y(drawContext, new HudPlacement.Bounds(
+                bounds.x() - 2, bounds.y() - 2, bounds.width() + 4, bounds.height() + 4), 0x8855D98B);
+    }
+
     private void B(DrawContext drawContext, int n, int n2) {
         HudOverlay.Rendered rendered2;
         List<HudOverlay.Rendered> list = HudOverlay.previewRendered();
+        this.dockHighlight(drawContext);
         HudOverlay.Rendered rendered3 = rendered2 = this.C.canvasContains(n, n2) ? HudPlacement.topmost(list, rendered -> true, HudOverlay.Rendered::bounds, n, n2) : null;
         if (rendered2 != null && rendered2.element() != this.J.selected()) {
             HudEditorScreen.y(drawContext, rendered2.bounds(), -2137614688);

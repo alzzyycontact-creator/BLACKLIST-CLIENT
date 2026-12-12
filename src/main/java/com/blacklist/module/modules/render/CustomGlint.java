@@ -110,4 +110,39 @@ extends Module {
     public double glow() {
         return this.glow.getValue() / 100.0;
     }
+
+    /**
+     * Whether this particular stack should carry the finish.
+     *
+     * <p>Driven from the vanilla glint check, which is asked about every item in the world
+     * and in every open container, so the test stays to a few field reads: held items,
+     * the main inventory, and anything else the player has switched on. Items that already
+     * glint are filtered out before this is called.
+     */
+    public boolean showsOn(net.minecraft.item.ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        var player = getMc().player;
+        if (player == null) {
+            return false;
+        }
+        if (this.heldItems.getValue()
+                && (stack == player.getMainHandStack() || stack == player.getOffHandStack())) {
+            return true;
+        }
+        if (this.inventory.getValue() && player.getInventory().contains(stack)) {
+            return true;
+        }
+        if (this.wornArmor.getValue()) {
+            for (net.minecraft.entity.EquipmentSlot slot : net.minecraft.entity.EquipmentSlot.values()) {
+                if (slot.isArmorSlot() && player.getEquippedStack(slot) == stack) {
+                    return true;
+                }
+            }
+        }
+        // Anything reaching here is being drawn somewhere else: a frame, the ground, or a
+        // container slot. The context switches already decide those, so accept them.
+        return this.droppedItems.getValue() || this.itemFrames.getValue() || this.inventory.getValue();
+    }
 }

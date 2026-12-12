@@ -37,6 +37,7 @@ import java.util.Locale;
 import java.util.Map;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.util.Identifier;
 import net.minecraft.client.MinecraftClient;
@@ -124,6 +125,27 @@ public final class BlacklistHud {
         return bl ? "\u221e" : String.format(Locale.ROOT, "%d:%02d", n2 / 60, n2 % 60);
     }
 
+    /**
+     * The colour a status effect's line is drawn in.
+     *
+     * <p>The categories are vanilla's own, so a modded effect that declares itself harmful
+     * is coloured the same as Poison without a list to maintain. Harmful effects are red,
+     * beneficial ones green, and anything neutral keeps the panel default so the two
+     * colours that mean something stay rare enough to stand out.
+     */
+    private static int effectTint(StatusEffect effect) {
+        if (effect == null) {
+            return 0;
+        }
+        if (effect.getCategory() == StatusEffectCategory.HARMFUL) {
+            return com.blacklist.render.DamageForecast.LETHAL;
+        }
+        if (effect.getCategory() == StatusEffectCategory.BENEFICIAL) {
+            return com.blacklist.render.DamageForecast.SAFE;
+        }
+        return 0;
+    }
+
     private static Panel I(String string, List<Row> list, boolean bl) {
         int n = Math.max(168, BlacklistHud.textWidth(string) + 28 + 24);
         double d = 48.0;
@@ -201,7 +223,7 @@ public final class BlacklistHud {
                 String string = ((StatusEffect)object.getEffectType().value()).getName().getString() + (String)(object.getAmplifier() > 0 ? " " + (object.getAmplifier() + 1) : "");
                 String string2 = BlacklistHud.duration(object.getDuration(), object.isInfinite());
                 Identifier identifier2 = Identifier.of((String)identifier.getNamespace(), (String)("mob_effect/" + identifier.getPath()));
-                Row row = new Row(string, string2, identifier2, BlacklistHud.potionWidth(BlacklistHud.textWidth(string), BlacklistHud.textWidth(string2), BlacklistHud.textWidth(">")), f);
+                Row row = new Row(string, string2, identifier2, BlacklistHud.potionWidth(BlacklistHud.textWidth(string), BlacklistHud.textWidth(string2), BlacklistHud.textWidth(">")), f, BlacklistHud.effectTint((StatusEffect)object.getEffectType().value()));
                 arrayList.add(row);
                 if (bl) continue;
                 B.put(identifier, row);
@@ -221,7 +243,7 @@ public final class BlacklistHud {
                 entry.setValue(Float.valueOf(f));
                 Row row = B.get(entry.getKey());
                 if (row == null) continue;
-                arrayList.add(new Row(row.label(), row.value(), row.icon(), row.width(), f));
+                arrayList.add(new Row(row.label(), row.value(), row.icon(), row.width(), f, row.tint()));
             }
         }
         if (bl && arrayList.isEmpty()) {
@@ -293,7 +315,9 @@ public final class BlacklistHud {
                 int n6 = BlacklistHud.textWidth(row.value());
                 int n7 = n6 + 12;
                 int n8 = n + panel.width() - 12 - n6;
-                int n9 = -1250068;
+                // A row that carries its own colour wins over the panel default, which is
+                // how the potion list marks the effects that are actively hurting.
+                int n9 = row.tint() != 0 ? row.tint() : -1250068;
                 if (panel.keys() && !bl2) {
                     object = HudServices.registry();
                     boolean bl3 = ((ModuleRegistry)object).getModules().stream().anyMatch(module -> module.isEnabled() && module.getDisplayName().equals(row.label()));
@@ -391,7 +415,18 @@ public final class BlacklistHud {
         B = new HashMap<Identifier, Row>();
     }
 
-    public record Row(String label, String value, Identifier icon, int width, float alpha) {
+    /**
+     * One line inside a HUD panel.
+     *
+     * <p>{@code tint} is the colour the row's label is drawn in, or zero for the panel's
+     * muted default. It exists so a potion that is hurting the player can be drawn red and
+     * a beneficial one green without every caller having to know the panel's palette.
+     */
+    public record Row(String label, String value, Identifier icon, int width, float alpha, int tint) {
+        /** A row with no colour of its own. */
+        public Row(String label, String value, Identifier icon, int width, float alpha) {
+            this(label, value, icon, width, alpha, 0);
+        }
     }
 
     public record Panel(String title, List<Row> rows, int width, int height, boolean keys, String icon) {
