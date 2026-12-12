@@ -67,7 +67,7 @@ implements CustomGlintContract {
             }
             case "Solar" -> {
                 double flare = 0.5 + 0.5 * Math.sin((u * 4.0 + v * 3.0 - t * 1.0) * detailScale);
-                double ember = hash(u * 3.0f, v * 3.0f) > 0.96 ? 1.0f : 0.0f;
+                float ember = hash(u * 3.0f, v * 3.0f) > 0.96 ? 1.0f : 0.0f;
                 yield argb(0.85 + 0.15 * flare, 0.42 + 0.36 * flare, 0.10, ember, energy);
             }
             case "Prismatic" -> {
@@ -90,7 +90,7 @@ implements CustomGlintContract {
             }
             case "Inferno" -> {
                 double tongue = Math.max(0.0, Math.sin((v * 10.0 - t * 2.2 + Math.sin(u * 7.0) * 0.8) * detailScale));
-                double ember = hash(u * 5.0f, (float) (v * 5.0 + t * 0.3)) > 0.95 ? 1.0f : 0.0f;
+                float ember = hash(u * 5.0f, (float) (v * 5.0 + t * 0.3)) > 0.95 ? 1.0f : 0.0f;
                 yield argb(0.88 * tongue, 0.30 * tongue + 0.20 * ember, 0.06, ember, energy);
             }
             default -> {
