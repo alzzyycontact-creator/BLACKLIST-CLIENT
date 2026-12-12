@@ -52,17 +52,14 @@ public final class ItemGlint {
     }
 
     /**
-     * The vanilla answer, read without recursing through this mixin.
+     * Whether the stack is enchanted, read without calling back into the hooked method.
      *
-     * <p>Called while the mixin is already inside {@code hasGlint}, so the enchantment
-     * component is inspected directly rather than calling back into the hooked method.
+     * <p>{@code hasGlint} delegates to this, so calling it from inside the hook would
+     * recurse. Asking the enchantment helper taken from the stack's own components keeps
+     * the check honest for items that gained a glint some other way, such as a data pack.
      */
     private static Boolean vanillaGlint(ItemStack stack) {
-        var enchantments = stack.get(net.minecraft.component.DataComponentTypes.ENCHANTMENTS);
-        if (enchantments != null && !enchantments.isEmpty()) {
-            return Boolean.TRUE;
-        }
-        return Boolean.FALSE;
+        return Boolean.valueOf(!stack.getEnchantments().isEmpty());
     }
 
     /** The live module, or null while the client is still starting up. */

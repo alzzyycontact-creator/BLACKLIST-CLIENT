@@ -992,7 +992,7 @@ extends ComponentScreen {
      * drop target to read as a different kind of thing.
      */
     private void dockHighlight(DrawContext drawContext) {
-        HudOverlay.Element index = this.J.dockMarker();
+        HudOverlay.Element index = this.J.editor().dockMarker();
         if (index == null) {
             return;
         }

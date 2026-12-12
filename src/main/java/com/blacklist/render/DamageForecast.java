@@ -2,12 +2,14 @@ package com.blacklist.render;
 
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.attribute.EntityAttributeModifier;
+import com.blacklist.control.CombatPortSupport;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 
 /**
@@ -58,13 +60,16 @@ public final class DamageForecast {
             return 0.0f;
         }
         ItemStack weapon = attacker.getMainHandStack();
-        float base = 1.0f;
-        if (!weapon.isEmpty()) {
-            base += weaponComponent(weapon);
+        // The attribute already includes the weapon's own damage, so it replaces the old
+        // "bare hand plus item" sum rather than adding to it.
+        float base = (float) CombatPortSupport.attackDamage(weapon);
+        if (base <= 0.0f) {
+            base = 1.0f;
         }
-        float charged = Math.max(0.2f, attacker.getAttackCooldownProgress(0.5f));
-        float damage = base * (0.2f + charged * 0.8f);
-        damage *= 1.0f + sharpnessBonus(weapon);
+        float charged = Math.max(0.2f, CombatPortSupport.charge(attacker));
+        float damage = base * (0.2f + charged * charged * 0.8f);
+        float sharpness = sharpnessBonus(weapon);
+        damage += sharpness > 0.0f ? 0.5f + 0.5f * sharpness : 0.0f;
         return apply(clean(damage), target, false);
     }
 
@@ -232,50 +237,30 @@ public final class DamageForecast {
      * mapping or data pack renamed the entry.
      */
     private static int enchantmentLevel(ItemStack stack, String path) {
-        Identifier id = Identifier.ofVanilla(path);
-        var entry = Registries.ENCHANTMENT.getEntry(id);
+        // Enchantments are looked up through the world's registry manager, which is how the
+        // rest of the client resolves them; Registries has no ENCHANTMENT field in this
+        // mapping. A null world happens during the loading screen, where the answer is zero.
+        var client = net.minecraft.client.MinecraftClient.getInstance();
+        if (client.world == null) {
+            return 0;
+        }
+        var registry = client.world.getRegistryManager()
+                .getOrThrow(RegistryKeys.ENCHANTMENT);
+        var entry = registry.getOptional(
+                RegistryKey.of(RegistryKeys.ENCHANTMENT, Identifier.ofVanilla(path)));
         if (entry.isEmpty()) {
             return 0;
         }
-        return stack.getEnchantments().getLevel(entry.get());
+        return EnchantmentHelper.getLevel(entry.get(), stack);
     }
 
     /**
      * Sharpness bonus as a fraction of base damage, following the vanilla scaling that
      * gives 0.5 damage per level plus an extra 0.5 for the first one.
      */
+    /** Sharpness level on the weapon, or zero when it has none. */
     private static float sharpnessBonus(ItemStack weapon) {
-        int level = enchantmentLevel(weapon, "sharpness");
-        if (level <= 0) {
-            return 0.0f;
-        }
-        return (0.5f + level * 0.5f) / Math.max(1.0f, weaponDamage(weapon));
-    }
-
-    /** The attack-damage component a held item contributes, zero when it is not a weapon. */
-    private static float weaponComponent(ItemStack stack) {
-        return weaponDamage(stack);
-    }
-
-    /**
-     * Attack damage of an item, read from its attribute modifiers so swords added by a mod
-     * or a data pack are counted without a switch on item type.
-     */
-    private static float weaponDamage(ItemStack stack) {
-        var modifiers = stack.getAttributeModifiers().modifiers();
-        float best = 0.0f;
-        for (var entry : modifiers) {
-            var attribute = entry.attribute();
-            if (!attribute.value().equals(EntityAttributes.ATTACK_DAMAGE)) {
-                continue;
-            }
-            var modifier = entry.modifier();
-            if (modifier.operation() != EntityAttributeModifier.Operation.ADD_VALUE) {
-                continue;
-            }
-            best = Math.max(best, (float) modifier.value());
-        }
-        return best;
+        return Math.max(0, enchantmentLevel(weapon, "sharpness"));
     }
 
     /** Rounds off floating-point noise so the HUD never prints 6.999999. */
