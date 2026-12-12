@@ -51,6 +51,25 @@ extends Module {
     private final BooleanSetting j = this.addSetting(new BooleanSetting("Fill", "Subtle tint over the selected shape", true));
     private final NumberSetting B = this.addSetting(BlockOverlay.L("Fill Opacity", "Keep the block texture visible", 0.15, 0.01, 0.3, 0.01));
     private final NumberSetting A = this.addSetting(BlockOverlay.L("Glow", "Soft edge halo and shared quality-controlled bloom", 1.5, 0.0, 1.5, 0.05));
+    // --- Shape, taken from the reference client's three styles -------------------
+    // Prism and Orbit draw sculpted material and orbital bands; Focus is the plain
+    // targeting bracket. The shape work itself lives in the selection overlay, so these
+    // settings only choose which one it is asked for.
+    private final ModeSetting style = this.addSetting(new ModeSetting(
+            "Style", "Prism sculpts the corners, Orbit adds rings, Focus is a plain bracket",
+            "Prism", "Prism", "Orbit", "Focus"));
+    private final NumberSetting detailScale = this.addSetting(new NumberSetting(
+            "Detail Scale", "Size of the sculpted details, as a percentage", 100.0, 60.0, 150.0, 5.0));
+    private final NumberSetting spacing = this.addSetting(BlockOverlay.L(
+            "Detail Spacing", "Gap between the block face and the floating details", 0.4, 0.1, 1.2, 0.05));
+    private final BooleanSetting faceMarker = this.addSetting(new BooleanSetting(
+            "Face Marker", "A layered reticle on the exact block face under the crosshair", true));
+    private final BooleanSetting orbitRings = this.addSetting(new BooleanSetting(
+            "Orbit Rings", "Segmented bands circling the selection", true));
+    private final BooleanSetting sparkles = this.addSetting(new BooleanSetting(
+            "Sparkles", "Small satellites travelling along the bands", true));
+    private final BooleanSetting rainbow = this.addSetting(new BooleanSetting(
+            "Rainbow", "Flow a rainbow through the sculpted parts", false));
     private final SelectionOverlay.Settings T = new SelectionOverlay.Settings(this.n, this.h, this.d, this.O, this.u, this.j, this.B, this.A);
     private final SelectionOverlay l = S ? null : new com.blacklist.loader.features.render.rm();
 
@@ -59,6 +78,10 @@ extends Module {
         o = this;
         this.d.visibleWhen(() -> this.h.is("Custom"));
         this.B.visibleWhen(this.j::getValue);
+        this.orbitRings.visibleWhen(() -> !this.style.is("Focus"));
+        this.sparkles.visibleWhen(() -> !this.style.is("Focus") && this.orbitRings.getValue());
+        this.detailScale.visibleWhen(() -> !this.style.is("Focus"));
+        this.spacing.visibleWhen(() -> !this.style.is("Focus"));
     }
 
     private static NumberSetting L(String string, String string2, double d, double d2, double d3, double d4) {
@@ -89,7 +112,12 @@ extends Module {
     }
 
     public List<Setting<?>> appearanceSettings() {
-        return List.of(this.h, this.d, this.O, this.u, this.j, this.B, this.A);
+        return List.of(this.h, this.d, this.O, this.u, this.j, this.B, this.A, this.rainbow);
+    }
+
+    public List<Setting<?>> shapeSettings() {
+        return List.of(this.style, this.detailScale, this.spacing,
+                this.faceMarker, this.orbitRings, this.sparkles);
     }
 
     public List<Setting<?>> motionSettings() {

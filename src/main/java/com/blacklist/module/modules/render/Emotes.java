@@ -23,6 +23,7 @@ import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
 import com.blacklist.module.modules.render.IdleEmote;
 import com.blacklist.module.setting.BooleanSetting;
+import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.KeybindSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
@@ -76,6 +77,33 @@ extends Module {
             this.setValue(Double.parseDouble(string.trim().replace("%", "")) / 100.0);
         }
     });
+    // --- Interaction and comfort -------------------------------------------------
+    public final BooleanSetting wheelGate = this.addSetting(new BooleanSetting(
+            "Wheel Needs Empty Hand",
+            "Only open the wheel with an empty main hand, so it never fights with item use",
+            false));
+    public final BooleanSetting cancelOnDamage = this.addSetting(new BooleanSetting(
+            "Cancel On Damage",
+            "Stop the emote the moment you take damage",
+            false));
+    public final BooleanSetting cancelOnMove = this.addSetting(new BooleanSetting(
+            "Cancel On Move",
+            "Stop the emote as soon as you start walking",
+            false));
+    public final NumberSetting wheelScale = this.addSetting(new NumberSetting(
+            "Wheel Scale", "Size of the emote wheel", 1.0, 0.6, 1.8, 0.05));
+    public final NumberSetting wheelOpacity = this.addSetting(new NumberSetting(
+            "Wheel Opacity", "Background opacity of the emote wheel, 0 to 255",
+            210.0, 0.0, 255.0, 5.0));
+    public final BooleanSetting showNames = this.addSetting(new BooleanSetting(
+            "Wheel Names", "Print the emote name under each tile", true));
+    public final BooleanSetting loopPreview = this.addSetting(new BooleanSetting(
+            "Wheel Preview",
+            "Play the hovered routine on your own character while the wheel is open",
+            false));
+    public final ColorSetting wheelAccent = this.addSetting(new ColorSetting(
+            "Wheel Accent", "Colour of the hovered tile and its outline", -1381654));
+
     private boolean x;
     private final EmotePlayback C = j ? null : new com.blacklist.loader.features.render.r0();
 
@@ -198,12 +226,47 @@ extends Module {
         if (held && !wasHeld) {
             this.openWheel();
         }
+        if (this.isPlaying()) {
+            this.applyCancelRules();
+        }
+    }
+
+    /**
+     * Honours "Cancel On Damage" and "Cancel On Move".
+     *
+     * <p>Both are opt-in because a routine under fire is perfectly reasonable; the
+     * point is that the player decides, rather than the emote locking them in place.
+     */
+    private void applyCancelRules() {
+        MinecraftClient client = Emotes.getMc();
+        if (client.player == null) {
+            return;
+        }
+        if (this.cancelOnDamage.getValue()
+                && (client.player.hurtTime > 0 || client.player.isDead())) {
+            this.stop("damage");
+            return;
+        }
+        if (this.cancelOnMove.getValue()) {
+            net.minecraft.util.PlayerInput input = client.player.input.playerInput;
+            if (input.forward() || input.backward() || input.left() || input.right()
+                    || input.jump() || input.sneak()) {
+                this.stop("movement");
+            }
+        }
     }
 
     /** Opens the radial picker unless a screen is already up or there is no world. */
     private void openWheel() {
         MinecraftClient client = Emotes.getMc();
         if (client == null || !this.isRuntimeActive() || !this.isInGame() || client.currentScreen != null) {
+            return;
+        }
+        // "Wheel Needs Empty Hand": with a sword or a pearl in hand the wheel key tends
+        // to be pressed at exactly the wrong moment, so let the player require an empty
+        // hand before it opens.
+        if (this.wheelGate.getValue() && client.player != null
+                && !client.player.getMainHandStack().isEmpty()) {
             return;
         }
         client.setScreen(new com.blacklist.gui.menu.EmoteWheelScreen(this));

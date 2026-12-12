@@ -134,6 +134,8 @@ import com.blacklist.module.modules.render.Chams;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.ClickPulse;
 import com.blacklist.module.modules.render.CustomCrosshair;
+import com.blacklist.module.modules.render.CustomGlint;
+import com.blacklist.module.modules.render.RivalsHud;
 import com.blacklist.module.modules.render.CustomFOV;
 import com.blacklist.module.modules.render.CustomSky;
 import com.blacklist.module.modules.render.DamageMarkers;
@@ -328,6 +330,8 @@ public final class ClientModules {
         consumer.accept(new TargetHUD());
         consumer.accept(new StaffList());
         consumer.accept(new CustomCrosshair());
+        consumer.accept(new RivalsHud());
+        consumer.accept(new CustomGlint());
         consumer.accept(new ClickPulse());
         consumer.accept(new Freelook());
         consumer.accept(new HudModule());
