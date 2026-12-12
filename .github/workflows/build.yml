@@ -24,6 +24,28 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Publish the jar to the build-artifacts branch
+        if: always() && !cancelled() && github.ref_name == 'arena/904e3f0c-blacklist-client'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The Actions artifact endpoint lives on Azure blob storage, which the workspace
+          # cannot reach. A branch is plain Git over github.com, so the jar is pushed there
+          # instead and can be fetched with the API from anywhere.
+          jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+          [ -f "$jar" ] || { echo "no jar built"; exit 0; }
+          cp "$jar" /tmp/BlackList.jar
+          git config user.name  "blacklist-build"
+          git config user.email "build@blacklist.invalid"
+          git fetch origin build-artifacts:build-artifacts || git checkout --orphan build-artifacts
+          git checkout build-artifacts
+          cp /tmp/BlackList.jar BlackList.jar
+          printf '%s  BlackList.jar\n' "$(sha256sum BlackList.jar | cut -d' ' -f1)" > BlackList.jar.sha256
+          git add -f BlackList.jar BlackList.jar.sha256
+          git commit -m "BlackList $(sed -n 's/^mod_version=//p' gradle.properties) from ${GITHUB_SHA:0:7}" || echo "unchanged"
+          git push origin build-artifacts
+
       - name: Capture compile errors
         if: always() && !cancelled()
         shell: bash
