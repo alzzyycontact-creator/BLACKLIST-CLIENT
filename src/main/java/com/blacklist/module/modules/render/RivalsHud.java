@@ -244,12 +244,15 @@ extends Module {
         if (components.isEmpty()) {
             return "";
         }
-        for (var entry : components.getEnchantments()) {
+        for (var entry : components.getEnchantmentEntries()) {
             if (builder.length() > 0) {
                 builder.append(" \u00a77");
             }
-            builder.append(entry.getKey().get().value().getName(entry.getKey()));
-            builder.append(' ').append(entry.getValue());
+            net.minecraft.registry.entry.RegistryEntry<net.minecraft.enchantment.Enchantment> held =
+                    entry.getKey();
+            builder.append(net.minecraft.text.Text.translatable(held.getKey().get().getValue()
+                    .toTranslationKey()).getString());
+            builder.append(' ').append(entry.getIntValue());
         }
         return builder.toString();
     }

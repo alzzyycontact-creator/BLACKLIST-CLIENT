@@ -102,8 +102,9 @@ implements CustomGlintContract {
     }
 
     /** Cheap deterministic 0..1 noise for the twinkle and ember passes. */
-    private static double hash(float u, float v) {
-        int h = Float.floatToIntBits(u * 91.7f) * 73856093 ^ Float.floatToIntBits(v * 47.3f) * 19349663;
+    private static double hash(double u, double v) {
+        int h = Float.floatToIntBits((float) (u * 91.7)) * 73856093
+                ^ Float.floatToIntBits((float) (v * 47.3)) * 19349663;
         return ((h >>> 8) & 0xFFFF) / 65535.0;
     }
 
