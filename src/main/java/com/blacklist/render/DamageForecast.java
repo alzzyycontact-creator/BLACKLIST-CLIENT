@@ -66,7 +66,9 @@ public final class DamageForecast {
         if (base <= 0.0f) {
             base = 1.0f;
         }
-        float charged = Math.max(0.2f, CombatPortSupport.charge(attacker));
+        // Read from the player directly rather than through the combat port: that helper is
+        // typed for the local client player, and this runs for any player in view.
+        float charged = Math.max(0.2f, attacker.getAttackCooldownProgress(0.5f));
         float damage = base * (0.2f + charged * charged * 0.8f);
         float sharpness = sharpnessBonus(weapon);
         damage += sharpness > 0.0f ? 0.5f + 0.5f * sharpness : 0.0f;
