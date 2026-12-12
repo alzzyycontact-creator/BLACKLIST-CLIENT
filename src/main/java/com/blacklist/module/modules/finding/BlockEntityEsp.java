@@ -156,7 +156,9 @@ extends Module {
             if (this.labels.getValue()) {
                 BlockEntity entity = world.getBlockEntity(pos);
                 if (entity != null) {
-                    String label = entity.getType().getIdAsString();
+                    // Registry keys carry a namespace, which is never what the player
+                    // wants to read; keep only the path and space it out.
+                    String label = entity.getType().getRegistryEntry().getIdAsString();
                     int colon = label.indexOf(':');
                     if (colon >= 0) {
                         label = label.substring(colon + 1);
