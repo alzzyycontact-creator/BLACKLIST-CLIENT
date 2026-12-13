@@ -1,5 +1,7 @@
 package com.blacklist.module.modules.finding;
 
+import com.blacklist.basefinding.SpawnerSurvey;
+import com.blacklist.basefinding.Look;
 import com.blacklist.basefinding.Notifications;
 import com.blacklist.module.Category;
 import com.blacklist.basefinding.BaseModule;

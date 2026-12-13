@@ -44,14 +44,22 @@ public interface HudElement {
      * drag it back is the panel itself.
      */
     default int drawX() {
-        int width = Math.max(0, Projector.width() - this.hudW());
-        return Math.max(0, Math.min(this.hudX().intValue(), width));
+        return clampX(this.hudX(), this.hudW());
     }
 
     /** The top edge, pulled back on screen. */
     default int drawY() {
-        int height = Math.max(0, Projector.height() - this.hudH());
-        return Math.max(0, Math.min(this.hudY().intValue(), height));
+        return clampY(this.hudY(), this.hudH());
+    }
+
+    /** Pulls a stored X back inside the window. */
+    static int clampX(BaseSetting.Num x, int width) {
+        return Math.max(0, Math.min(x.intValue(), Math.max(0, Projector.width() - width)));
+    }
+
+    /** Pulls a stored Y back inside the window. */
+    static int clampY(BaseSetting.Num y, int height) {
+        return Math.max(0, Math.min(y.intValue(), Math.max(0, Projector.height() - height)));
     }
 
     /** Puts the panel back at its default position. */

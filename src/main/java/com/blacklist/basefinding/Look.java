@@ -22,6 +22,16 @@ public final class Look {
     private Look() {
     }
 
+    /**
+     * How wide a tag will be for this text.
+     *
+     * <p>Callers need this before drawing to decide whether several labels overlap, and
+     * measuring twice would be wasteful on the frame path.
+     */
+    public static int tagWidth(String text) {
+        return text.length() * 6 + 14;
+    }
+
     /** The same colour at a fraction of its alpha. */
     public static int withAlpha(int colour, int alpha) {
         return (Math.max(0, Math.min(255, alpha)) << 24) | (colour & 0x00FFFFFF);
