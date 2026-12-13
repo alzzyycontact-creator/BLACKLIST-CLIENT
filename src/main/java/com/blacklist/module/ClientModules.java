@@ -78,7 +78,6 @@ import com.blacklist.module.modules.finding.SpawnerUtilities;
 import com.blacklist.module.modules.finding.MaskIntegrityAnalyzer;
 import com.blacklist.module.modules.finding.SpawnerBeam;
 import com.blacklist.module.modules.finding.VoiceRadar;
-import com.blacklist.module.modules.finding.SoundDetector;
 import com.blacklist.module.modules.finding.StorageMemory;
 import com.blacklist.module.modules.finding.SusChunkFinder;
 import com.blacklist.module.modules.finding.CaveAnalyzer;
@@ -450,7 +449,6 @@ public final class ClientModules {
         consumer.accept(new MaskIntegrityAnalyzer());
         consumer.accept(new SpawnerBeam());
         consumer.accept(new VoiceRadar());
-        consumer.accept(new SoundDetector());
         consumer.accept(new StorageMemory());
         consumer.accept(new SusChunkFinder());
         consumer.accept(new CaveAnalyzer());

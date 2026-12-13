@@ -578,9 +578,9 @@ public class SusChunkFinder extends BaseModule {
       for (Setting s : this.settings) {
          long v = 0L;
          if (s instanceof BaseSetting.Bool b) {
-            v = b.value ? 1L : 0L;
+            v = b.value() ? 1L : 0L;
          } else if (s instanceof BaseSetting.Num n) {
-            v = Double.doubleToLongBits(n.value);
+            v = Double.doubleToLongBits(n.value());
          } else if (s instanceof BaseSetting.Hue hu) {
             v = Float.floatToIntBits(hu.hue) * 31L + Float.floatToIntBits(hu.sat) * 17L + Float.floatToIntBits(hu.val);
          }
