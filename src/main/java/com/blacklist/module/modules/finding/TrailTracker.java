@@ -2,6 +2,7 @@ package com.blacklist.module.modules.finding;
 
 
 
+import com.blacklist.basefinding.Finds;
 import com.blacklist.module.Category;
 import com.blacklist.basefinding.BaseModule;
 import com.blacklist.basefinding.BaseSetting;
@@ -21,16 +22,16 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.math.ChunkPos;
 
 public class TrailTracker extends BaseModule {
-   private final Setting.Num minChunks = this.setting(new BaseSetting.Num("Min chunks in trail", 8.0, 4.0, 60.0, 1.0));
-   private final Setting.Num minLength = this.setting(new BaseSetting.Num("Min length (chunks)", 8.0, 4.0, 80.0, 1.0));
-   private final Setting.Num shape = this.setting(new BaseSetting.Num("Thinness (length / width)", 2.5, 1.5, 8.0, 0.5));
-   private final Setting.Num gap = this.setting(new BaseSetting.Num("Gap allowed (chunks)", 2.0, 1.0, 4.0, 1.0));
-   private final Setting.Num range = this.setting(new BaseSetting.Num("Max range (chunks)", 80.0, 20.0, 300.0, 10.0));
-   private final Setting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.12F).wheel());
-   private final Setting.Num thickness = this.setting(new BaseSetting.Num("Thickness", 2.0, 1.0, 3.0, 1.0));
-   private final Setting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
-   private final Setting.Bool followHeight = this.setting(new BaseSetting.Bool("Draw at my height", true));
-   private final Setting.Num maxTrails = this.setting(new BaseSetting.Num("Max trails", 6.0, 1.0, 20.0, 1.0));
+   private final BaseSetting.Num minChunks = this.setting(new BaseSetting.Num("Min chunks in trail", 8.0, 4.0, 60.0, 1.0));
+   private final BaseSetting.Num minLength = this.setting(new BaseSetting.Num("Min length (chunks)", 8.0, 4.0, 80.0, 1.0));
+   private final BaseSetting.Num shape = this.setting(new BaseSetting.Num("Thinness (length / width)", 2.5, 1.5, 8.0, 0.5));
+   private final BaseSetting.Num gap = this.setting(new BaseSetting.Num("Gap allowed (chunks)", 2.0, 1.0, 4.0, 1.0));
+   private final BaseSetting.Num range = this.setting(new BaseSetting.Num("Max range (chunks)", 80.0, 20.0, 300.0, 10.0));
+   private final BaseSetting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.12F).wheel());
+   private final BaseSetting.Num thickness = this.setting(new BaseSetting.Num("Thickness", 2.0, 1.0, 3.0, 1.0));
+   private final BaseSetting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
+   private final BaseSetting.Bool followHeight = this.setting(new BaseSetting.Bool("Draw at my height", true));
+   private final BaseSetting.Num maxTrails = this.setting(new BaseSetting.Num("Max trails", 6.0, 1.0, 20.0, 1.0));
    private volatile List<TrailTracker.Trail> trails = List.of();
    private int timer = 1000;
    private final double[] a = new double[4];

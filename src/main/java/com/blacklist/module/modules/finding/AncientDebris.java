@@ -1,6 +1,7 @@
 package com.blacklist.module.modules.finding;
 
 
+import com.blacklist.basefinding.Finds;
 import com.blacklist.module.Category;
 import com.blacklist.basefinding.BaseModule;
 import com.blacklist.basefinding.BaseSetting;
@@ -29,23 +30,23 @@ import net.minecraft.world.chunk.WorldChunk;
 public class AncientDebris extends BaseModule {
    private static final int CHUNKS_PER_TICK = 8;
    private static final int MAX_SCAN = 4000;
-   private final Setting.Num range = this.setting(new BaseSetting.Num("Range (chunks)", 8.0, 1.0, 12.0, 1.0));
-   private final Setting.Bool netherOnly = this.setting(new BaseSetting.Bool("Nether only", true));
-   private final Setting.Bool rough = this.setting(new BaseSetting.Bool("Rough area", true));
-   private final Setting.Num areaSize = this.setting(new BaseSetting.Num("Area size", 8.0, 4.0, 16.0, 1.0));
-   private final Setting.Num areaHeight = this.setting(new BaseSetting.Num("Area height", 8.0, 2.0, 64.0, 2.0));
-   private final Setting.Num minY = this.setting(new BaseSetting.Num("Min Y", 0.0, -64.0, 128.0, 1.0));
-   private final Setting.Num maxY = this.setting(new BaseSetting.Num("Max Y", 127.0, -64.0, 128.0, 1.0));
-   private final Setting.Bool exposedOnly = this.setting(new BaseSetting.Bool("Only exposed", false));
-   private final Setting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.07F).wheel());
-   private final Setting.Num thickness = this.setting(new BaseSetting.Num("Thickness", 2.0, 1.0, 3.0, 1.0));
-   private final Setting.Bool glow = this.setting(new BaseSetting.Bool("Glow", true));
-   private final Setting.Bool fill = this.setting(new BaseSetting.Bool("Fill", true));
-   private final Setting.Num fillOpacity = this.setting(new BaseSetting.Num("Fill opacity", 60.0, 10.0, 200.0, 10.0));
-   private final Setting.Bool tracers = this.setting(new BaseSetting.Bool("Tracers", true));
-   private final Setting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
-   private final Setting.Num maxShown = this.setting(new BaseSetting.Num("Max shown", 12.0, 1.0, 100.0, 1.0));
-   private final Setting.Bool chatAlert = this.setting(new BaseSetting.Bool("Chat alert", true));
+   private final BaseSetting.Num range = this.setting(new BaseSetting.Num("Range (chunks)", 8.0, 1.0, 12.0, 1.0));
+   private final BaseSetting.Bool netherOnly = this.setting(new BaseSetting.Bool("Nether only", true));
+   private final BaseSetting.Bool rough = this.setting(new BaseSetting.Bool("Rough area", true));
+   private final BaseSetting.Num areaSize = this.setting(new BaseSetting.Num("Area size", 8.0, 4.0, 16.0, 1.0));
+   private final BaseSetting.Num areaHeight = this.setting(new BaseSetting.Num("Area height", 8.0, 2.0, 64.0, 2.0));
+   private final BaseSetting.Num minY = this.setting(new BaseSetting.Num("Min Y", 0.0, -64.0, 128.0, 1.0));
+   private final BaseSetting.Num maxY = this.setting(new BaseSetting.Num("Max Y", 127.0, -64.0, 128.0, 1.0));
+   private final BaseSetting.Bool exposedOnly = this.setting(new BaseSetting.Bool("Only exposed", false));
+   private final BaseSetting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.07F).wheel());
+   private final BaseSetting.Num thickness = this.setting(new BaseSetting.Num("Thickness", 2.0, 1.0, 3.0, 1.0));
+   private final BaseSetting.Bool glow = this.setting(new BaseSetting.Bool("Glow", true));
+   private final BaseSetting.Bool fill = this.setting(new BaseSetting.Bool("Fill", true));
+   private final BaseSetting.Num fillOpacity = this.setting(new BaseSetting.Num("Fill opacity", 60.0, 10.0, 200.0, 10.0));
+   private final BaseSetting.Bool tracers = this.setting(new BaseSetting.Bool("Tracers", true));
+   private final BaseSetting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
+   private final BaseSetting.Num maxShown = this.setting(new BaseSetting.Num("Max shown", 12.0, 1.0, 100.0, 1.0));
+   private final BaseSetting.Bool chatAlert = this.setting(new BaseSetting.Bool("Chat alert", true));
    private final List<long[]> queue = new ArrayList<>();
    private int queuePos;
    private int timer = 1000;

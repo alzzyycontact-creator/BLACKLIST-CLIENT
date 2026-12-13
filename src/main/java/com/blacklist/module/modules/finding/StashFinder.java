@@ -1,5 +1,6 @@
 package com.blacklist.module.modules.finding;
 
+import com.blacklist.basefinding.Finds;
 import com.blacklist.module.Category;
 import com.blacklist.basefinding.BaseModule;
 import com.blacklist.basefinding.BaseSetting;
@@ -37,21 +38,21 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.WorldChunk;
 
 public class StashFinder extends BaseModule {
-   private final Setting.Num minChests = this.setting(new BaseSetting.Num("Min chests", 3.0, 2.0, 20.0, 1.0));
-   private final Setting.Num radius = this.setting(new BaseSetting.Num("Radius", 12.0, 4.0, 32.0, 1.0));
-   private final Setting.Num range = this.setting(new BaseSetting.Num("Range (chunks)", 6.0, 2.0, 12.0, 1.0));
-   private final Setting.Bool barrels = this.setting(new BaseSetting.Bool("Barrels / shulkers", true));
-   private final Setting.Bool ignoreDungeons = this.setting(new BaseSetting.Bool("Ignore dungeons", true));
-   private final Setting.Bool highlight = this.setting(new BaseSetting.Bool("Highlight", true));
-   private final Setting.Num highlightRange = this.setting(new BaseSetting.Num("Highlight range", 200.0, 50.0, 1000.0, 50.0));
-   private final Setting.Num maxBoxes = this.setting(new BaseSetting.Num("Max boxes", 300.0, 25.0, 1500.0, 25.0));
-   private final Setting.Num thickness = this.setting(new BaseSetting.Num("Thickness", 1.0, 1.0, 3.0, 1.0));
-   private final Setting.Bool glow = this.setting(new BaseSetting.Bool("Glow", true));
-   private final Setting.Bool fill = this.setting(new BaseSetting.Bool("Fill", true));
-   private final Setting.Num fillOpacity = this.setting(new BaseSetting.Num("Fill opacity", 40.0, 10.0, 200.0, 10.0));
-   private final Setting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.08F).wheel());
-   private final Setting.Bool merge = this.setting(new BaseSetting.Bool("One box per stash", false));
-   private final Setting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
+   private final BaseSetting.Num minChests = this.setting(new BaseSetting.Num("Min chests", 3.0, 2.0, 20.0, 1.0));
+   private final BaseSetting.Num radius = this.setting(new BaseSetting.Num("Radius", 12.0, 4.0, 32.0, 1.0));
+   private final BaseSetting.Num range = this.setting(new BaseSetting.Num("Range (chunks)", 6.0, 2.0, 12.0, 1.0));
+   private final BaseSetting.Bool barrels = this.setting(new BaseSetting.Bool("Barrels / shulkers", true));
+   private final BaseSetting.Bool ignoreDungeons = this.setting(new BaseSetting.Bool("Ignore dungeons", true));
+   private final BaseSetting.Bool highlight = this.setting(new BaseSetting.Bool("Highlight", true));
+   private final BaseSetting.Num highlightRange = this.setting(new BaseSetting.Num("Highlight range", 200.0, 50.0, 1000.0, 50.0));
+   private final BaseSetting.Num maxBoxes = this.setting(new BaseSetting.Num("Max boxes", 300.0, 25.0, 1500.0, 25.0));
+   private final BaseSetting.Num thickness = this.setting(new BaseSetting.Num("Thickness", 1.0, 1.0, 3.0, 1.0));
+   private final BaseSetting.Bool glow = this.setting(new BaseSetting.Bool("Glow", true));
+   private final BaseSetting.Bool fill = this.setting(new BaseSetting.Bool("Fill", true));
+   private final BaseSetting.Num fillOpacity = this.setting(new BaseSetting.Num("Fill opacity", 40.0, 10.0, 200.0, 10.0));
+   private final BaseSetting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.08F).wheel());
+   private final BaseSetting.Bool merge = this.setting(new BaseSetting.Bool("One box per stash", false));
+   private final BaseSetting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
    private final List<Finds.Find> stashFinds = new ArrayList<>();
    private final Set<BlockPos> reported = new HashSet<>();
    private final List<StashFinder.Stash> groups = new ArrayList<>();

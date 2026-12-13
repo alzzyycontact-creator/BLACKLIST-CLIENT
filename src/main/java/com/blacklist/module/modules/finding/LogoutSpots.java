@@ -23,12 +23,12 @@ import net.minecraft.client.network.AbstractClientPlayerEntity;
 
 public class LogoutSpots extends BaseModule {
    private static LogoutSpots instance;
-   private final Setting.Num keepMinutes = this.setting(new BaseSetting.Num("Keep for (min)", 30.0, 1.0, 240.0, 1.0));
-   private final Setting.Num maxSpots = this.setting(new BaseSetting.Num("Max spots", 20.0, 1.0, 100.0, 1.0));
-   private final Setting.Num maxDistance = this.setting(new BaseSetting.Num("Max distance (0=any)", 0.0, 0.0, 3000.0, 100.0));
-   private final Setting.Bool chatMessage = this.setting(new BaseSetting.Bool("Chat message", true));
-   private final Setting.Bool ghostBox = this.setting(new BaseSetting.Bool("Ghost box", true));
-   private final Setting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.08F).wheel());
+   private final BaseSetting.Num keepMinutes = this.setting(new BaseSetting.Num("Keep for (min)", 30.0, 1.0, 240.0, 1.0));
+   private final BaseSetting.Num maxSpots = this.setting(new BaseSetting.Num("Max spots", 20.0, 1.0, 100.0, 1.0));
+   private final BaseSetting.Num maxDistance = this.setting(new BaseSetting.Num("Max distance (0=any)", 0.0, 0.0, 3000.0, 100.0));
+   private final BaseSetting.Bool chatMessage = this.setting(new BaseSetting.Bool("Chat message", true));
+   private final BaseSetting.Bool ghostBox = this.setting(new BaseSetting.Bool("Ghost box", true));
+   private final BaseSetting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.08F).wheel());
    private final Map<UUID, LogoutSpots.Seen> seen = new HashMap<>();
    private final Map<UUID, LogoutSpots.Pending> pending = new HashMap<>();
    private final List<LogoutSpots.Spot> spots = new ArrayList<>();

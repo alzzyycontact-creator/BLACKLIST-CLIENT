@@ -23,16 +23,16 @@ import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.chunk.WorldChunk;
 
 public final class BedrockVoidESP extends BaseModule {
-   private final Setting.Bool onlyVoid = this.setting(new BaseSetting.Bool("Only Void", true));
-   private final Setting.Bool netherRoof = this.setting(new BaseSetting.Bool("Nether Roof", false));
-   private final Setting.Num shape = this.setting(new BaseSetting.Num("Shape Mode", 2.0, 0.0, 2.0, 1.0).labelled("Lines", "Sides", "Both"));
-   private final Setting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.76F).wheel());
-   private final Setting.Num fillAlpha = this.setting(new BaseSetting.Num("Fill Opacity", 55.0, 0.0, 100.0, 5.0));
-   private final Setting.Bool beam = this.setting(new BaseSetting.Bool("Beam", true));
-   private final Setting.Num beamHeight = this.setting(new BaseSetting.Num("Beam Height", 80.0, 10.0, 320.0, 5.0));
-   private final Setting.Bool throughWalls = this.setting(new BaseSetting.Bool("Through Walls", true));
-   private final Setting.Bool tracers = this.setting(new BaseSetting.Bool("Tracers", false));
-   private final Setting.Bool notify = this.setting(new BaseSetting.Bool("Notify", true));
+   private final BaseSetting.Bool onlyVoid = this.setting(new BaseSetting.Bool("Only Void", true));
+   private final BaseSetting.Bool netherRoof = this.setting(new BaseSetting.Bool("Nether Roof", false));
+   private final BaseSetting.Num shape = this.setting(new BaseSetting.Num("Shape Mode", 2.0, 0.0, 2.0, 1.0).labelled("Lines", "Sides", "Both"));
+   private final BaseSetting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.76F).wheel());
+   private final BaseSetting.Num fillAlpha = this.setting(new BaseSetting.Num("Fill Opacity", 55.0, 0.0, 100.0, 5.0));
+   private final BaseSetting.Bool beam = this.setting(new BaseSetting.Bool("Beam", true));
+   private final BaseSetting.Num beamHeight = this.setting(new BaseSetting.Num("Beam Height", 80.0, 10.0, 320.0, 5.0));
+   private final BaseSetting.Bool throughWalls = this.setting(new BaseSetting.Bool("Through Walls", true));
+   private final BaseSetting.Bool tracers = this.setting(new BaseSetting.Bool("Tracers", false));
+   private final BaseSetting.Bool notify = this.setting(new BaseSetting.Bool("Notify", true));
    private final Map<BlockPos, Long> holes = new HashMap<>();
    private final Set<Long> seen = new HashSet<>();
    private final ArrayDeque<ChunkPos> queue = new ArrayDeque<>();
