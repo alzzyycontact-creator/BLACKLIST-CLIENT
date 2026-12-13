@@ -411,9 +411,6 @@ public final class SettingPresentation {
         if (module instanceof ChunkFinderModule) {
             object = (ChunkFinderModule)module;
             arrayList.add(new Group("Detection", ((ChunkFinderModule)object).detectionSettings()));
-            if (object instanceof BaseFinder) {
-                arrayList.add(new Group("Diagnostics", ((BaseFinder)object).diagnosticSettings()));
-            }
             arrayList.add(new Group("Scanning", ((ChunkFinderModule)object).scanSettings()));
             arrayList.add(new Group("Markers", ((ChunkFinderModule)object).markerSettings()));
             arrayList.add(new Group("Alerts", ((ChunkFinderModule)object).alertSettings()));

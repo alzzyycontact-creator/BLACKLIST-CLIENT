@@ -24,7 +24,7 @@ import net.minecraft.util.math.Vec3d;
  * hidden. What it does do is order the candidates by how much they look like a base, which
  * is the part a player actually needs when flying a 500-block radius.
  */
-public final class BaseFinderNew extends Module {
+public final class BaseFinder extends Module {
     private final NumberSetting radius = addSetting(new NumberSetting(
             "Radius", "Chunks to scan in each direction", 12.0, 2.0, 32.0, 1.0));
     private final NumberSetting threshold = addSetting(new NumberSetting(
@@ -44,7 +44,7 @@ public final class BaseFinderNew extends Module {
     private final java.util.Set<Long> announced = new java.util.HashSet<>();
     private long nextScan;
 
-    public BaseFinderNew() {
+    public BaseFinder() {
         super("Base Finder", "Scores nearby chunks by storage, workstations, beds and lights",
                 Category.RENDER, -1);
         this.style = new EspStyle(this::addSetting);
@@ -95,6 +95,19 @@ public final class BaseFinderNew extends Module {
                         entry.signal().describe()));
             }
         }
+    }
+
+    /**
+     * A block update seen by the client, forwarded from the visibility mixin.
+     *
+     * <p>The old finder kept a running index of blocks the server sent so it could score a
+     * chunk without holding it. Scoring now happens from the chunk itself, which is simpler
+     * and cannot go stale, so the observation is dropped.
+     */
+    public static void observeServerUpdate(net.minecraft.client.world.ClientWorld world,
+                                           net.minecraft.util.math.BlockPos pos,
+                                           net.minecraft.block.BlockState state) {
+        // Intentionally unused.
     }
 
     /** Writes a line to chat the same way the rest of the client does. */
