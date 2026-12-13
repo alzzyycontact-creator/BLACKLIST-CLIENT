@@ -1,0 +1,62 @@
+package com.blacklist.basefinding;
+
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
+
+/**
+ * Text and colour helpers for the finders' world labels.
+ *
+ * <p>A tag is the little dark pill a finder puts over a block: a rounded background, an
+ * accent dot, and the text. It exists so five finders do not each invent their own label
+ * style and end up looking like five different clients.
+ */
+public final class Look {
+    private static final int TAG_BACKGROUND = 0xE6101116;
+    private static final int TAG_EDGE = 0x30FFFFFF;
+
+    private Look() {
+    }
+
+    /** The same colour at a fraction of its alpha. */
+    public static int withAlpha(int colour, int alpha) {
+        return (Math.max(0, Math.min(255, alpha)) << 24) | (colour & 0x00FFFFFF);
+    }
+
+    /**
+     * A label centred on a screen point.
+     *
+     * <p>Returns the width so the caller can space several labels apart without measuring
+     * the text a second time.
+     */
+    public static int tag(DrawContext context, TextRenderer font, String text, int centreX,
+            int centreY, int accent) {
+        int width = font.getWidth(text) + 14;
+        int height = 13;
+        int left = centreX - width / 2;
+        int top = centreY - height / 2;
+        context.fill(left, top, left + width, top + height, TAG_BACKGROUND);
+        context.fill(left, top, left + width, top + 1, TAG_EDGE);
+        context.fill(left, top + height - 1, left + width, top + height, TAG_EDGE);
+        // The accent dot marks which finder owns the label; with several on at once, colour
+        // is the only thing that says whose box this is.
+        context.fill(left + 4, top + height / 2 - 2, left + 8, top + height / 2 + 2,
+                0xFF000000 | (accent & 0x00FFFFFF));
+        context.drawText(font, text, left + 10, top + 3, 0xFFEDEFF5, false);
+        return width;
+    }
+
+    /**
+     * A label that is pushed back onto the screen when its point is near an edge.
+     *
+     * <p>Without this, a tag for something just off the left of the view is drawn half
+     * outside the frame and becomes unreadable exactly when the player is looking at the
+     * thing it belongs to.
+     */
+    public static int tagClamped(DrawContext context, TextRenderer font, String text,
+            int centreX, int centreY, int accent) {
+        int width = font.getWidth(text) + 14;
+        int half = width / 2;
+        int clamped = Math.max(half + 2, Math.min(context.getScaledWindowWidth() - half - 2, centreX));
+        return tag(context, font, text, clamped, centreY, accent);
+    }
+}

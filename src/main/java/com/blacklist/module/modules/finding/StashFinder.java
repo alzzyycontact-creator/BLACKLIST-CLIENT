@@ -1,5 +1,6 @@
 package com.blacklist.module.modules.finding;
 
+import com.blacklist.basefinding.Look;
 import com.blacklist.basefinding.Finds;
 import com.blacklist.module.Category;
 import com.blacklist.basefinding.BaseModule;

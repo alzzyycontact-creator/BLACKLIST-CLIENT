@@ -256,4 +256,19 @@ public final class NewChunks extends Module {
         }
     }
 
+
+    /**
+     * The chunks a player has broken blocks in, for the other finders to read.
+     *
+     * <p>Exposed as a copy: the trail tracker walks this set over several ticks and a live
+     * view would change size underneath it the moment a block breaks.
+     */
+    public java.util.Set<Long> chunkSet() {
+        return java.util.Set.copyOf(this.chunks);
+    }
+
+    /** The finder itself, so a dependent module can check whether it is running. */
+    public static NewChunks get() {
+        return instance;
+    }
 }

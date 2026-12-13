@@ -60,6 +60,11 @@ public abstract class BaseModule extends Module {
         return setting;
     }
 
+    /** A button carries no value, so it is not registered with the settings screen. */
+    protected BaseSetting.Button setting(BaseSetting.Button setting) {
+        return setting;
+    }
+
     protected BaseSetting.Text setting(BaseSetting.Text setting) {
         super.addSetting(setting.delegate());
         return setting;

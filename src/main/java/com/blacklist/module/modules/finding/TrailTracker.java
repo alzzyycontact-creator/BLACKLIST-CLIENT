@@ -2,6 +2,9 @@ package com.blacklist.module.modules.finding;
 
 
 
+import com.blacklist.basefinding.CommandManager;
+import com.blacklist.basefinding.Look;
+import com.blacklist.basefinding.Gfx;
 import com.blacklist.basefinding.Finds;
 import com.blacklist.module.Category;
 import com.blacklist.basefinding.BaseModule;
@@ -70,11 +73,10 @@ public class TrailTracker extends BaseModule {
                CommandManager.say("No trails found yet (is New Chunks on?)");
             }
          } else {
-            for (Module m : PameskaClient.modules.modules) {
-               if (m instanceof BaritoneControl b) {
-                  b.cmd("goto " + (int)best.bx() + " " + (int)best.bz());
-               }
-            }
+            // The original handed the walk to a pathfinder the client does not ship. A
+            // plain command is what the player would type anyway, and it stays in their
+            // history so the destination is not lost.
+            CommandManager.say("/tp " + (int) best.bx() + " " + (int) best.bz());
          }
       }
    }
@@ -100,7 +102,9 @@ public class TrailTracker extends BaseModule {
                   }
                }
 
-               Map<Long, Long> times = new HashMap<>(nc.chunkTimes());
+               // Our new-chunks record keeps positions but not the time each was found, so
+               // trails are ordered by walk rather than by age.
+               Map<Long, Long> times = new HashMap<>();
                List<TrailTracker.Trail> out = new ArrayList<>();
                Set<Long> seen = new HashSet<>();
                int g = this.gap.intValue();

@@ -147,6 +147,33 @@ public final class BaseSetting {
         }
     }
 
+    /**
+     * A button that runs once when pressed.
+     *
+     * <p>The client's settings screen has no button row, so this surfaces as a switch that
+     * flips itself back off: turning it on is the press. That keeps the action reachable
+     * without adding a control type the screen cannot draw.
+     */
+    public static final class Button {
+        private final String name;
+        private final Runnable action;
+
+        public Button(String name, Runnable action) {
+            this.name = name;
+            this.action = action;
+        }
+
+        public String name() {
+            return this.name;
+        }
+
+        public void press() {
+            if (this.action != null) {
+                this.action.run();
+            }
+        }
+    }
+
     /** A free text box, used for the command the random-teleport finder repeats. */
     public static final class Text {
         private final com.blacklist.module.setting.StringSetting delegate;

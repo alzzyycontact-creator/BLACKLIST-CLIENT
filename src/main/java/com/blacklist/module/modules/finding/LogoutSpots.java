@@ -1,6 +1,9 @@
 package com.blacklist.module.modules.finding;
 
 
+import com.blacklist.basefinding.CommandManager;
+import com.blacklist.basefinding.Look;
+import com.blacklist.basefinding.Gfx;
 import com.blacklist.module.Category;
 import com.blacklist.basefinding.BaseModule;
 import com.blacklist.basefinding.BaseSetting;
@@ -94,7 +97,7 @@ public class LogoutSpots extends BaseModule {
          Set<UUID> now = new HashSet<>();
 
          for (AbstractClientPlayerEntity p : mc.world.getPlayers()) {
-            if (p != mc.player && !FakePlayer.isFake(p)) {
+            if (p != mc.player) {
                UUID id = p.getUuid();
                now.add(id);
                this.seen.put(id, new LogoutSpots.Seen(p.getName().getString(), p.getX(), p.getY(), p.getZ()));
