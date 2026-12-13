@@ -1,5 +1,7 @@
 package com.blacklist.module.modules.finding;
 
+import com.blacklist.basefinding.HudElement;
+import com.blacklist.basefinding.HudBox;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import dev.donut.client.config.ClientConfig;

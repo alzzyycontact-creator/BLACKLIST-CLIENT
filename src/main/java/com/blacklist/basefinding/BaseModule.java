@@ -91,7 +91,23 @@ public abstract class BaseModule extends Module {
 
     /** Whether this module wants the HUD pass at all. */
     public boolean hasHud() {
-        return false;
+        return this instanceof HudElement;
+    }
+
+    /**
+     * Every module that shows a HUD panel, in construction order.
+     *
+     * <p>Built from the same registry the world pass walks, so a panel cannot disappear
+     * because a second list fell out of step with the first.
+     */
+    public static List<HudElement> hudElements() {
+        List<HudElement> out = new ArrayList<>();
+        for (BaseModule module : RENDERERS) {
+            if (module.isEnabled() && module instanceof HudElement element) {
+                out.add(element);
+            }
+        }
+        return out;
     }
 
     /** Whether the module has anything to draw; lets the batch skip the begin/end entirely. */

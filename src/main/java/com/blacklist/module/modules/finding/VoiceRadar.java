@@ -1,6 +1,7 @@
 package com.blacklist.module.modules.finding;
 
 
+import com.blacklist.basefinding.HudBox;
 import com.blacklist.module.Category;
 
 import com.blacklist.basefinding.BaseModule;
