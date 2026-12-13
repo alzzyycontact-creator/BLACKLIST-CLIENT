@@ -223,16 +223,16 @@ public final class NewChunks extends Module {
         if (client.player == null) {
             return;
         }
-        int radius = (int) this.range.getValue();
-        int fillRadius = Math.min(radius, (int) this.fillRange.getValue());
+        int radius = ((Double) this.range.getValue()).intValue();
+        int fillRadius = Math.min(radius, ((Double) this.fillRange.getValue()).intValue());
         ChunkPos here = client.player.getChunkPos();
-        double y = this.followY.getValue()
-                ? Math.floor(client.player.getY()) : this.height.getValue();
+        double y = (Boolean) this.followY.getValue()
+                ? Math.floor(client.player.getY()) : (Double) this.height.getValue();
         int tint = 0xFF000000
-                | (int) this.red.getValue() << 16
-                | (int) this.green.getValue() << 8
-                | (int) this.blue.getValue();
-        boolean doFade = this.fade.getValue();
+                | ((Double) this.red.getValue()).intValue() << 16
+                | ((Double) this.green.getValue()).intValue() << 8
+                | ((Double) this.blue.getValue()).intValue();
+        boolean doFade = (Boolean) this.fade.getValue();
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
                 int cx = here.x + dx;
@@ -246,10 +246,10 @@ public final class NewChunks extends Module {
                 // is lying on.
                 Box quad = new Box(cx * 16.0 + 0.05, y + 0.03, cz * 16.0 + 0.05,
                         cx * 16.0 + 15.95, y + 0.03, cz * 16.0 + 15.95);
-                if (this.fill.getValue() && ring <= fillRadius) {
-                    this.style.box(quad, "Filled", ColorUtil.alpha(tint, this.fillOpacity.getValue() / 255.0 * strength));
+                if ((Boolean) this.fill.getValue() && ring <= fillRadius) {
+                    this.style.box(quad, "Filled", ColorUtil.alpha(tint, (Double) this.fillOpacity.getValue() / 255.0 * strength));
                 }
-                if (this.outline.getValue()) {
+                if ((Boolean) this.outline.getValue()) {
                     this.style.box(quad, "Filled", ColorUtil.alpha(tint, strength));
                 }
             }

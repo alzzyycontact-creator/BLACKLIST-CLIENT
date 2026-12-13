@@ -124,7 +124,7 @@ public final class BaseFinder extends Module {
                 Category.RENDER, -1);
         // Only the fill toggle drives the interior; edges are always drawn. Passing the
         // same supplier for both keeps EspStyle from adding its own duplicate switch.
-        this.style.visibility(() -> true, () -> true, this::seeThrough, () -> false);
+        this.style.visibility(() -> true, () -> true, () -> (Boolean) this.seeThrough.getValue(), () -> false);
         WorldRenderEvents.END_MAIN.register(context -> this.draw());
     }
 
@@ -136,8 +136,8 @@ public final class BaseFinder extends Module {
     }
 
     private boolean inRange(int y) {
-        double low = Math.min(this.minY.getValue(), this.maxY.getValue());
-        double high = Math.max(this.minY.getValue(), this.maxY.getValue());
+        double low = Math.min((Double) this.minY.getValue(), (Double) this.maxY.getValue());
+        double high = Math.max((Double) this.minY.getValue(), (Double) this.maxY.getValue());
         return y >= low && y <= high;
     }
 
@@ -153,7 +153,7 @@ public final class BaseFinder extends Module {
         if (client.world == null || client.player == null) {
             return;
         }
-        if (++this.ticks < this.interval.getValue() * 20.0) {
+        if (++this.ticks < (Double) this.interval.getValue() * 20.0) {
             return;
         }
         this.ticks = 0;
@@ -162,11 +162,11 @@ public final class BaseFinder extends Module {
 
     private void scan(MinecraftClient client) {
         Map<Long, Hit> found = new HashMap<>();
-        int reach = client.options.getViewDistance().getValue().intValue();
+        int reach = ((Integer) client.options.getViewDistance().getValue()).intValue();
         ChunkPos here = client.player.getChunkPos();
-        boolean wantStorage = this.storage.getValue();
-        boolean wantSpawner = this.spawners.getValue();
-        int needed = (int) this.minimumStorage.getValue();
+        boolean wantStorage = (Boolean) this.storage.getValue();
+        boolean wantSpawner = (Boolean) this.spawners.getValue();
+        int needed = ((Double) this.minimumStorage.getValue()).intValue();
 
         for (int cx = here.x - reach; cx <= here.x + reach; cx++) {
             for (int cz = here.z - reach; cz <= here.z + reach; cz++) {
@@ -198,7 +198,7 @@ public final class BaseFinder extends Module {
             }
         }
 
-        if (this.players.getValue()) {
+        if ((Boolean) this.players.getValue()) {
             for (AbstractClientPlayerEntity other : client.world.getPlayers()) {
                 if (other == client.player || !this.inRange(other.getBlockPos().getY())) {
                     continue;
@@ -209,10 +209,10 @@ public final class BaseFinder extends Module {
             }
         }
 
-        if (this.merge.getValue()) {
+        if ((Boolean) this.merge.getValue()) {
             this.mergeGroups(found);
         }
-        if (this.notify.getValue()) {
+        if ((Boolean) this.notify.getValue()) {
             this.announce(found);
         }
         found.values().forEach(hit -> this.announced.addAll(hit.group));
@@ -235,7 +235,7 @@ public final class BaseFinder extends Module {
             }
         });
         Set<Long> done = new HashSet<>();
-        int gap = (int) this.groupGap.getValue();
+        int gap = ((Double) this.groupGap.getValue()).intValue();
         for (long start : storageKeys) {
             if (!done.add(start)) {
                 continue;
@@ -324,10 +324,10 @@ public final class BaseFinder extends Module {
         }
         int bottom = client.world.getBottomY();
         int top = client.world.getTopYInclusive() + 1;
-        double line = this.lineOpacity.getValue() / 100.0;
-        double fill = this.fillOpacity.getValue() / 100.0;
-        boolean through = this.seeThrough.getValue();
-        String mode = this.shape.getValue();
+        double line = (Double) this.lineOpacity.getValue() / 100.0;
+        double fill = (Double) this.fillOpacity.getValue() / 100.0;
+        boolean through = (Boolean) this.seeThrough.getValue();
+        String mode = (String) this.shape.getValue();
         boolean wantLines = !mode.equals("Sides");
         boolean wantFill = !mode.equals("Lines");
         for (Map.Entry<Long, Hit> entry : this.hits.entrySet()) {
