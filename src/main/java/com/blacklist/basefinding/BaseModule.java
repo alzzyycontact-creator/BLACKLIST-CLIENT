@@ -2,7 +2,6 @@ package com.blacklist.basefinding;
 
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.setting.Setting;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
@@ -46,16 +45,18 @@ public abstract class BaseModule extends Module {
      * erasure, so Java would reject the second one as a duplicate method. The wrapper is
      * what the module reads; the delegate is what the settings screen draws.
      */
-    protected <T extends BaseSetting> T setting(T setting) {
-        Setting<?> delegate = switch (setting) {
-            case BaseSetting.Bool bool -> bool.delegate();
-            case BaseSetting.Num num -> num.delegate();
-            case BaseSetting.Text text -> text.delegate();
-            default -> null;
-        };
-        if (delegate != null) {
-            super.addSetting(delegate);
-        }
+    protected BaseSetting.Bool setting(BaseSetting.Bool setting) {
+        super.addSetting(setting.delegate());
+        return setting;
+    }
+
+    protected BaseSetting.Num setting(BaseSetting.Num setting) {
+        super.addSetting(setting.delegate());
+        return setting;
+    }
+
+    protected BaseSetting.Text setting(BaseSetting.Text setting) {
+        super.addSetting(setting.delegate());
         return setting;
     }
 
