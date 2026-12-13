@@ -212,12 +212,18 @@ jobs:
           JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true -Dblacklist.smoke.world=true'
         run: |
           set -o pipefail
-          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || {
-            # The raw job log is not readable back here, so the tail of the smoke log is
-            # echoed as annotations: that is the only channel the agent sees.
-            tail -40 world-smoke.log | while IFS= read -r line; do echo "::error::$line"; done
+          SMOKE_STATUS=0
+          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || SMOKE_STATUS=$?
+          # A non-zero exit here used to be reported only as a tail of the log, which
+          # truncates to nothing useful. Print the reason first, then the tail.
+          if [ "$SMOKE_STATUS" -ne 0 ]; then
+            echo "::error::smoke process exited $SMOKE_STATUS"
+            grep -nE 'BUILD (FAILED|SUCCESSFUL)|IllegalStateException|Task :runClient|FAILURE:' world-smoke.log | tail -20 | while IFS= read -r line; do echo "::error::status $line"; done
+          fi
+          tail -25 world-smoke.log | while IFS= read -r line; do echo "::error::tail $line"; done
+          if [ "$SMOKE_STATUS" -ne 0 ]; then
             exit 1
-          }
+          fi
           cat world-smoke.log
           grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
           grep -q '\[Blacklist/Smoke\] ClickGUI settings selector switched to Panel Menu' world-smoke.log
