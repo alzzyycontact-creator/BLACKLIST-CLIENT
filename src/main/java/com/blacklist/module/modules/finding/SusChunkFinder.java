@@ -181,7 +181,7 @@ public final class SusChunkFinder extends Module {
      * hook is kept only so the loader can treat every finder the same way.
      */
     public static void useStreamedSurvey(java.util.function.Supplier<com.blacklist.loader.SusSurvey> current,
-                                         java.util.function.BooleanSupplier attached) {
+                                         java.util.function.Supplier<com.blacklist.loader.SusSurvey> attached) {
         // Intentionally unused: the clue scan reads the chunk itself.
     }
 
