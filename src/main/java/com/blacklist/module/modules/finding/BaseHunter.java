@@ -77,30 +77,30 @@ import net.minecraft.world.chunk.WorldChunk;
 
 public final class BaseHunter extends BaseModule {
    private static BaseHunter instance;
-   private final Setting.Num minPercent = this.setting(new BaseSetting.Num("Min %", 45.0, 10.0, 95.0, 5.0));
-   private final Setting.Bool mRevisit = this.setting(new BaseSetting.Bool("Revisit changes", true));
-   private final Setting.Num awaySeconds = this.setting(new BaseSetting.Num("Away seconds", 60.0, 10.0, 900.0, 5.0));
-   private final Setting.Bool mLoaded = this.setting(new BaseSetting.Bool("Loaded chunks", true));
-   private final Setting.Num instantMs = this.setting(new BaseSetting.Num("Instant ms", 3.0, 1.0, 30.0, 1.0));
-   private final Setting.Num instantRun = this.setting(new BaseSetting.Num("Instant run", 20.0, 4.0, 120.0, 1.0));
-   private final Setting.Bool mQuiet = this.setting(new BaseSetting.Bool("Unattended changes", true));
-   private final Setting.Num quietMin = this.setting(new BaseSetting.Num("Min changes", 20.0, 4.0, 300.0, 1.0));
-   private final Setting.Num ignoreNear = this.setting(new BaseSetting.Num("Ignore near me", 32.0, 0.0, 128.0, 4.0));
-   private final Setting.Bool mParticles = this.setting(new BaseSetting.Bool("Particles", true));
-   private final Setting.Num particleMaxY = this.setting(new BaseSetting.Num("Particles below Y", -24.0, -64.0, 320.0, 1.0));
-   private final Setting.Num particleMin = this.setting(new BaseSetting.Num("Min particle score", 25.0, 5.0, 200.0, 1.0));
-   private final Setting.Bool mPackets = this.setting(new BaseSetting.Bool("Sounds and container events", true));
-   private final Setting.Bool mMobs = this.setting(new BaseSetting.Bool("Mob-age evidence", true));
-   private final Setting.Bool areas = this.setting(new BaseSetting.Bool("Search areas", true));
-   private final Setting.Bool areaMarkers = this.setting(new BaseSetting.Bool("Area markers", true));
-   private final Setting.Num spawnIgnore = this.setting(new BaseSetting.Num("Ignore near spawn", 1000.0, 0.0, 10000.0, 100.0));
-   private final Setting.Bool notify = this.setting(new BaseSetting.Bool("Notify", true));
-   private final Setting.Bool chunkMarks = this.setting(new BaseSetting.Bool("Chunk highlight", true));
-   private final Setting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
-   private final Setting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.78F).wheel());
-   private final Setting.Num x = this.setting(new BaseSetting.Num("HUD X", 12.0, 0.0, 4000.0, 1.0));
-   private final Setting.Num y = this.setting(new BaseSetting.Num("HUD Y", 340.0, 0.0, 4000.0, 1.0));
-   private final Setting.Num scale = this.setting(new BaseSetting.Num("HUD Scale", 1.0, 0.5, 2.0, 0.05));
+   private final BaseSetting.Num minPercent = this.setting(new BaseSetting.Num("Min %", 45.0, 10.0, 95.0, 5.0));
+   private final BaseSetting.Bool mRevisit = this.setting(new BaseSetting.Bool("Revisit changes", true));
+   private final BaseSetting.Num awaySeconds = this.setting(new BaseSetting.Num("Away seconds", 60.0, 10.0, 900.0, 5.0));
+   private final BaseSetting.Bool mLoaded = this.setting(new BaseSetting.Bool("Loaded chunks", true));
+   private final BaseSetting.Num instantMs = this.setting(new BaseSetting.Num("Instant ms", 3.0, 1.0, 30.0, 1.0));
+   private final BaseSetting.Num instantRun = this.setting(new BaseSetting.Num("Instant run", 20.0, 4.0, 120.0, 1.0));
+   private final BaseSetting.Bool mQuiet = this.setting(new BaseSetting.Bool("Unattended changes", true));
+   private final BaseSetting.Num quietMin = this.setting(new BaseSetting.Num("Min changes", 20.0, 4.0, 300.0, 1.0));
+   private final BaseSetting.Num ignoreNear = this.setting(new BaseSetting.Num("Ignore near me", 32.0, 0.0, 128.0, 4.0));
+   private final BaseSetting.Bool mParticles = this.setting(new BaseSetting.Bool("Particles", true));
+   private final BaseSetting.Num particleMaxY = this.setting(new BaseSetting.Num("Particles below Y", -24.0, -64.0, 320.0, 1.0));
+   private final BaseSetting.Num particleMin = this.setting(new BaseSetting.Num("Min particle score", 25.0, 5.0, 200.0, 1.0));
+   private final BaseSetting.Bool mPackets = this.setting(new BaseSetting.Bool("Sounds and container events", true));
+   private final BaseSetting.Bool mMobs = this.setting(new BaseSetting.Bool("Mob-age evidence", true));
+   private final BaseSetting.Bool areas = this.setting(new BaseSetting.Bool("Search areas", true));
+   private final BaseSetting.Bool areaMarkers = this.setting(new BaseSetting.Bool("Area markers", true));
+   private final BaseSetting.Num spawnIgnore = this.setting(new BaseSetting.Num("Ignore near spawn", 1000.0, 0.0, 10000.0, 100.0));
+   private final BaseSetting.Bool notify = this.setting(new BaseSetting.Bool("Notify", true));
+   private final BaseSetting.Bool chunkMarks = this.setting(new BaseSetting.Bool("Chunk highlight", true));
+   private final BaseSetting.Bool labels = this.setting(new BaseSetting.Bool("Labels", true));
+   private final BaseSetting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.78F).wheel());
+   private final BaseSetting.Num x = this.setting(new BaseSetting.Num("HUD X", 12.0, 0.0, 4000.0, 1.0));
+   private final BaseSetting.Num y = this.setting(new BaseSetting.Num("HUD Y", 340.0, 0.0, 4000.0, 1.0));
+   private final BaseSetting.Num scale = this.setting(new BaseSetting.Num("HUD Scale", 1.0, 0.5, 2.0, 0.05));
    private static final int S_REVISIT = 0;
    private static final int S_LOADED = 1;
    private static final int S_QUIET = 2;
@@ -1272,17 +1272,17 @@ public final class BaseHunter extends BaseModule {
    }
 
    @Override
-   public Setting.Num hudX() {
+   public BaseSetting.Num hudX() {
       return this.x;
    }
 
    @Override
-   public Setting.Num hudY() {
+   public BaseSetting.Num hudY() {
       return this.y;
    }
 
    @Override
-   public Setting.Num hudScale() {
+   public BaseSetting.Num hudScale() {
       return this.scale;
    }
 

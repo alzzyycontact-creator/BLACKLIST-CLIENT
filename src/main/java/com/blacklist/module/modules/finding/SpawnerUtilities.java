@@ -30,9 +30,9 @@ public final class SpawnerUtilities {
    }
 
    public static final class Nametags extends BaseModule {
-      private final Setting.Num range = this.setting(new BaseSetting.Num("Range", 96.0, 16.0, 192.0, 8.0));
-      private final Setting.Num max = this.setting(new BaseSetting.Num("Max labels", 12.0, 1.0, 32.0, 1.0));
-      private final Setting.Bool activation = this.setting(new BaseSetting.Bool("Show default 16m range", true));
+      private final BaseSetting.Num range = this.setting(new BaseSetting.Num("Range", 96.0, 16.0, 192.0, 8.0));
+      private final BaseSetting.Num max = this.setting(new BaseSetting.Num("Max labels", 12.0, 1.0, 32.0, 1.0));
+      private final BaseSetting.Bool activation = this.setting(new BaseSetting.Bool("Show default 16m range", true));
       private final double[] screen = new double[2];
 
       public Nametags() {
@@ -68,10 +68,10 @@ public final class SpawnerUtilities {
    }
 
    public static final class Notifier extends BaseModule {
-      private final Setting.Num range = this.setting(new BaseSetting.Num("Range", 96.0, 16.0, 192.0, 8.0));
-      private final Setting.Bool boxes = this.setting(new BaseSetting.Bool("Boxes", true));
-      private final Setting.Num max = this.setting(new BaseSetting.Num("Max boxes", 32.0, 1.0, 128.0, 1.0));
-      private final Setting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.11F).wheel());
+      private final BaseSetting.Num range = this.setting(new BaseSetting.Num("Range", 96.0, 16.0, 192.0, 8.0));
+      private final BaseSetting.Bool boxes = this.setting(new BaseSetting.Bool("Boxes", true));
+      private final BaseSetting.Num max = this.setting(new BaseSetting.Num("Max boxes", 32.0, 1.0, 128.0, 1.0));
+      private final BaseSetting.Hue color = this.setting(new BaseSetting.Hue("Color", 0.11F).wheel());
       private final Set<Long> announced = new LinkedHashSet<>();
       private World owner;
       private long lastAlert;
