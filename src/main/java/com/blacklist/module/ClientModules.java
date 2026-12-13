@@ -192,6 +192,7 @@ import com.blacklist.module.modules.render.SwordModels;
 import com.blacklist.module.modules.render.TargetAura;
 import com.blacklist.module.modules.render.TargetHUD;
 import com.blacklist.module.modules.render.TimeChanger;
+import com.blacklist.module.modules.render.SwordInspect;
 import com.blacklist.module.modules.render.TntTimer;
 import com.blacklist.module.modules.render.Tracers;
 import com.blacklist.module.modules.render.Trails;
@@ -278,6 +279,7 @@ public final class ClientModules {
         consumer.accept(new Zoom());
         consumer.accept(new ESP());
         consumer.accept(new TntTimer());
+        consumer.accept(new SwordInspect());
         consumer.accept(new DamageIndicator());
         consumer.accept(new XRay());
         consumer.accept(new NoBlockRotation());
