@@ -56,12 +56,12 @@ public class TrailTracker extends BaseModule {
    }
 
    private void gotoHead() {
-      if (mc.player != null) {
+      if (getMc().player != null) {
          TrailTracker.Trail best = null;
          double bd = Double.MAX_VALUE;
 
          for (TrailTracker.Trail t : this.trails) {
-            double d = Math.hypot(t.bx() - mc.player.getX(), t.bz() - mc.player.getZ());
+            double d = Math.hypot(t.bx() - getMc().player.getX(), t.bz() - getMc().player.getZ());
             if (d < bd) {
                bd = d;
                best = t;
@@ -69,7 +69,7 @@ public class TrailTracker extends BaseModule {
          }
 
          if (best == null) {
-            if (mc.player != null) {
+            if (getMc().player != null) {
                CommandManager.say("No trails found yet (is New Chunks on?)");
             }
          } else {
@@ -83,12 +83,12 @@ public class TrailTracker extends BaseModule {
 
    @Override
    public void onTick() {
-      if (mc.world != null && mc.player != null) {
+      if (mc.world != null && getMc().player != null) {
          if (++this.timer >= 60) {
             this.timer = 0;
             NewChunks nc = NewChunks.get();
             if (nc != null && nc.isEnabled()) {
-               ChunkPos pc = mc.player.getChunkPos();
+               ChunkPos pc = getMc().player.getChunkPos();
                int rad = this.range.intValue();
                Set<Long> pool = new HashSet<>();
 
@@ -156,7 +156,7 @@ public class TrailTracker extends BaseModule {
                         "Trail",
                         "Trail head, " + t.chunksLong() + " chunks long" + (t.timed() ? "" : " (direction guessed)"),
                         (int)t.bx(),
-                        (int)mc.player.getY(),
+                        (int)getMc().player.getY(),
                         (int)t.bz(),
                         t.chunksLong()
                      )
@@ -249,8 +249,8 @@ public class TrailTracker extends BaseModule {
          if (timed) {
             headHigh = highSum / highN > lowSum / lowN;
          } else {
-            double d1 = Math.hypot(ex1x - mc.player.getX(), ex1z - mc.player.getZ());
-            double d2 = Math.hypot(ex2x - mc.player.getX(), ex2z - mc.player.getZ());
+            double d1 = Math.hypot(ex1x - getMc().player.getX(), ex1z - getMc().player.getZ());
+            double d2 = Math.hypot(ex2x - getMc().player.getX(), ex2z - getMc().player.getZ());
             headHigh = d2 >= d1;
          }
 
@@ -271,11 +271,11 @@ public class TrailTracker extends BaseModule {
    @Override
    public void onHud(DrawContext g) {
       List<TrailTracker.Trail> list = this.trails;
-      if (!list.isEmpty() && mc.player != null) {
+      if (!list.isEmpty() && getMc().player != null) {
          int rgb = this.color.rgb();
          int line = Look.withAlpha(rgb, 224);
          int t = this.thickness.intValue();
-         double y = this.followHeight.value() ? Math.floor(mc.player.getY()) + 0.05 : mc.world.getBottomY() + 0.05;
+         double y = this.followHeight.value() ? Math.floor(getMc().player.getY()) + 0.05 : mc.world.getBottomY() + 0.05;
          double[] o = new double[2];
 
          for (TrailTracker.Trail tr : list) {
@@ -293,7 +293,7 @@ public class TrailTracker extends BaseModule {
             }
 
             if (this.labels.value() && Projector.project(tr.bx(), y + 2.0, tr.bz(), o)) {
-               double d = Math.hypot(tr.bx() - mc.player.getX(), tr.bz() - mc.player.getZ());
+               double d = Math.hypot(tr.bx() - getMc().player.getX(), tr.bz() - getMc().player.getZ());
                Look.tagClamped(g, mc.textRenderer, "TRAIL HEAD  " + (int)d + "m  " + tr.chunksLong() + " chunks", (int)o[0], (int)o[1] - 7, 0xFF000000 | rgb);
             }
          }

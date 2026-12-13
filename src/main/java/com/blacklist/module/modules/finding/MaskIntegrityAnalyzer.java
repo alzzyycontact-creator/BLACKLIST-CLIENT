@@ -85,7 +85,7 @@ public final class MaskIntegrityAnalyzer extends BaseModule implements HudElemen
    }
 
    private static MaskIntegrityAnalyzer active() {
-      return instance != null && instance.isEnabled() && mc.isOnThread() && mc.world != null && mc.player != null ? instance : null;
+      return instance != null && instance.isEnabled() && mc.isOnThread() && mc.world != null && getMc().player != null ? instance : null;
    }
 
    public static boolean observing() {
@@ -120,8 +120,8 @@ public final class MaskIntegrityAnalyzer extends BaseModule implements HudElemen
       if (a != null) {
          a.ensureWorld();
          if (pos.getY() <= a.maxY.intValue() && !natural(state)) {
-            double near = a.ignoreNear.value;
-            if (!(mc.player.squaredDistanceTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) < near * near)) {
+            double near = a.ignoreNear.value();
+            if (!(getMc().player.squaredDistanceTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) < near * near)) {
                long fp = pos.asLong() ^ (long)Block.getRawIdFromState(state) << 40;
                if (!a.seenRecently(fp)) {
                   MaskIntegrityAnalyzer.Chunk c = a.chunkAt(pos);
@@ -270,7 +270,7 @@ public final class MaskIntegrityAnalyzer extends BaseModule implements HudElemen
 
    @Override
    public void onWorld() {
-      if (mc.player != null) {
+      if (getMc().player != null) {
          int rgb = this.color.rgb();
 
          for (Entry<Long, MaskIntegrityAnalyzer.Chunk> e : this.chunks.entrySet()) {
@@ -294,7 +294,7 @@ public final class MaskIntegrityAnalyzer extends BaseModule implements HudElemen
 
    @Override
    public void onHud(DrawContext g) {
-      if (mc.player != null && !mc.options.hudHidden) {
+      if (getMc().player != null && !mc.options.hudHidden) {
          List<Entry<Long, MaskIntegrityAnalyzer.Chunk>> list = this.suspects();
          if (this.labels.value()) {
             List<int[]> drawn = new ArrayList<>();
@@ -310,7 +310,7 @@ public final class MaskIntegrityAnalyzer extends BaseModule implements HudElemen
                   int sx = (int)this.screen[0];
                   int sy = (int)this.screen[1];
                   if (sx >= 0 && sy >= 0 && sx <= Projector.width() && sy <= Projector.height()) {
-                     double d = Math.sqrt(mc.player.squaredDistanceTo(cp.getStartX() + 8, c.markerY(), cp.getStartZ() + 8));
+                     double d = Math.sqrt(getMc().player.squaredDistanceTo(cp.getStartX() + 8, c.markerY(), cp.getStartZ() + 8));
                      String text = c.percent + "%  " + Math.round(d) + "m";
                      int w = Look.tagWidth(text);
                      boolean overlaps = false;
@@ -357,15 +357,15 @@ public final class MaskIntegrityAnalyzer extends BaseModule implements HudElemen
       String lead = "";
       if (!list.isEmpty()) {
          ChunkPos cp = new ChunkPos(list.get(0).getKey());
-         double dx = cp.getStartX() + 8 - mc.player.getX();
-         double dz = cp.getStartZ() + 8 - mc.player.getZ();
+         double dx = cp.getStartX() + 8 - getMc().player.getX();
+         double dz = cp.getStartZ() + 8 - getMc().player.getZ();
          lead = "  ·  best " + Math.round(Math.sqrt(dx * dx + dz * dz)) + "m " + compass(dx, dz);
       }
 
       HudBox.row(g, px, py, 0, "Searching" + spin, -11870592, this.scanned.size() + " chunks" + lead, -920584);
       int textX = px;
       if (this.map.value()) {
-         ChunkPos center = mc.player.getChunkPos();
+         ChunkPos center = getMc().player.getChunkPos();
          int min = this.minPercent.intValue();
 
          for (int dz = -2; dz <= 2; dz++) {
@@ -394,8 +394,8 @@ public final class MaskIntegrityAnalyzer extends BaseModule implements HudElemen
          ChunkPos cp = new ChunkPos(e.getKey());
          MaskIntegrityAnalyzer.Chunk c = e.getValue();
          g.drawText(mc.textRenderer, c.percent + "%", textX + 8, py + 22 + 12 + 2 + row * 12, c.percent >= 75 ? -43928 : -14249, false);
-         double ddx = cp.getStartX() + 8 - mc.player.getX();
-         double ddz = cp.getStartZ() + 8 - mc.player.getZ();
+         double ddx = cp.getStartX() + 8 - getMc().player.getX();
+         double ddz = cp.getStartZ() + 8 - getMc().player.getZ();
          String where = cp.getStartX() + 8 + ", " + (cp.getStartZ() + 8) + "  " + Math.round(Math.sqrt(ddx * ddx + ddz * ddz)) + "m " + compass(ddx, ddz);
          g.drawText(mc.textRenderer, where, textX + 8 + 28, py + 22 + 12 + 2 + row * 12, -920584, false);
          row++;

@@ -89,7 +89,7 @@ public class AncientDebris extends BaseModule {
 
    @Override
    public void onTick() {
-      if (mc.world != null && mc.player != null) {
+      if (mc.world != null && getMc().player != null) {
          if (this.lastWorld != mc.world) {
             this.lastWorld = mc.world;
             this.activeChunk = null;
@@ -152,7 +152,7 @@ public class AncientDebris extends BaseModule {
       this.queue.clear();
       this.queuePos = 0;
       this.building = new ArrayList<>();
-      ChunkPos cp = mc.player.getChunkPos();
+      ChunkPos cp = getMc().player.getChunkPos();
       int rad = this.range.intValue();
 
       for (int dx = -rad; dx <= rad; dx++) {
@@ -236,7 +236,7 @@ public class AncientDebris extends BaseModule {
    private void finishPass() {
       List<BlockPos> out = this.building;
       this.building = new ArrayList<>();
-      Vec3d p = new Vec3d(mc.player.getX(), mc.player.getY(), mc.player.getZ());
+      Vec3d p = new Vec3d(getMc().player.getX(), getMc().player.getY(), getMc().player.getZ());
       out.sort((a, bx) -> Double.compare(d2(a, p), d2(bx, p)));
       this.found = out;
       List<AncientDebris.Area> ar = this.rough.value() ? this.cluster(out) : List.of();
@@ -363,8 +363,8 @@ public class AncientDebris extends BaseModule {
    }
 
    public BlockPos nearest() {
-      if (mc.player != null && mc.world != null) {
-         Vec3d p = new Vec3d(mc.player.getX(), mc.player.getY(), mc.player.getZ());
+      if (getMc().player != null && mc.world != null) {
+         Vec3d p = new Vec3d(getMc().player.getX(), getMc().player.getY(), getMc().player.getZ());
          if (this.rough.value()) {
             AncientDebris.Area best = null;
             double bd = Double.MAX_VALUE;

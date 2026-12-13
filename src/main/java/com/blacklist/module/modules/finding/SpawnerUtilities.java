@@ -42,12 +42,12 @@ public final class SpawnerUtilities {
 
       @Override
       public void onHud(DrawContext g) {
-         if (mc.player != null) {
+         if (getMc().player != null) {
             int drawn = 0;
 
             for (SpawnerSurvey.Sighting s : SpawnerSurvey.snapshot()) {
                BlockPos p = BlockPos.fromLong(s.position());
-               double d2 = mc.player.squaredDistanceTo(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
+               double d2 = getMc().player.squaredDistanceTo(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
                if (!(d2 > this.range.value() * this.range.value()) && Projector.project(p.getX() + 0.5, p.getY() + 1.3, p.getZ() + 0.5, this.screen)) {
                   if (drawn++ >= this.max.intValue()) {
                      break;
@@ -101,12 +101,12 @@ public final class SpawnerUtilities {
             this.announced.clear();
          }
 
-         if (mc.player != null) {
+         if (getMc().player != null) {
             long now = System.nanoTime() / 1000000L;
             if (now - this.lastAlert >= 3000L) {
                for (SpawnerSurvey.Sighting s : SpawnerSurvey.snapshot()) {
                   BlockPos p = BlockPos.fromLong(s.position());
-                  if (!(mc.player.squaredDistanceTo(p.getX(), p.getY(), p.getZ()) > this.range.value() * this.range.value())
+                  if (!(getMc().player.squaredDistanceTo(p.getX(), p.getY(), p.getZ()) > this.range.value() * this.range.value())
                      && !this.announced.contains(s.position())) {
                      this.announced.add(s.position());
 
@@ -125,12 +125,12 @@ public final class SpawnerUtilities {
 
       @Override
       public void onWorld() {
-         if (this.boxes.value() && mc.player != null) {
+         if (this.boxes.value() && getMc().player != null) {
             int drawn = 0;
 
             for (SpawnerSurvey.Sighting s : SpawnerSurvey.snapshot()) {
                BlockPos p = BlockPos.fromLong(s.position());
-               if (!(mc.player.squaredDistanceTo(p.getX(), p.getY(), p.getZ()) > this.range.value() * this.range.value())) {
+               if (!(getMc().player.squaredDistanceTo(p.getX(), p.getY(), p.getZ()) > this.range.value() * this.range.value())) {
                   if (drawn++ >= this.max.intValue()) {
                      break;
                   }

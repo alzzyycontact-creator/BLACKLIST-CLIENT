@@ -84,7 +84,7 @@ public final class SpawnerBeam extends BaseModule {
       if (this.spawners.putIfAbsent(pos, System.currentTimeMillis()) == null && alert && this.notify.value()) {
          this.pendingAlerts++;
          if (this.pendingPos == null
-            || mc.player != null && mc.player.squaredDistanceTo(pos.toCenterPos()) < mc.player.squaredDistanceTo(this.pendingPos.toCenterPos())) {
+            || getMc().player != null && getMc().player.squaredDistanceTo(pos.toCenterPos()) < getMc().player.squaredDistanceTo(this.pendingPos.toCenterPos())) {
             this.pendingPos = pos;
          }
       }
@@ -101,7 +101,7 @@ public final class SpawnerBeam extends BaseModule {
 
    @Override
    public void onTick() {
-      if (mc.player != null && mc.world != null) {
+      if (getMc().player != null && mc.world != null) {
          if (mc.world != this.lastLevel) {
             this.reset();
          } else {
@@ -134,7 +134,7 @@ public final class SpawnerBeam extends BaseModule {
             }
 
             if (this.ticks % 40 == 0) {
-               ChunkPos center = mc.player.getChunkPos();
+               ChunkPos center = getMc().player.getChunkPos();
                int range = mc.options.getClampedViewDistance() + 2;
                this.spawners
                   .keySet()

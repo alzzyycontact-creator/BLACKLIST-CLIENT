@@ -18,6 +18,8 @@ public final class Look {
     public static final int BG = 0xE6101116;
     /** Panel edge, a hair lighter than the fill. */
     public static final int EDGE = 0x30FFFFFF;
+    /** The accent used for dots and the active edge of a panel. */
+    public static final int ACCENT = 0xFFB388FF;
 
     private Look() {
     }

@@ -133,7 +133,7 @@ public final class BedrockVoidESP extends BaseModule {
       if (this.holes.putIfAbsent(pos, System.currentTimeMillis()) == null && alert && this.notify.value()) {
          this.pendingAlerts++;
          if (this.pendingPos == null
-            || mc.player != null && mc.player.squaredDistanceTo(pos.toCenterPos()) < mc.player.squaredDistanceTo(this.pendingPos.toCenterPos())) {
+            || getMc().player != null && getMc().player.squaredDistanceTo(pos.toCenterPos()) < getMc().player.squaredDistanceTo(this.pendingPos.toCenterPos())) {
             this.pendingPos = pos;
          }
       }
@@ -150,7 +150,7 @@ public final class BedrockVoidESP extends BaseModule {
 
    @Override
    public void onTick() {
-      if (mc.player != null && mc.world != null) {
+      if (getMc().player != null && mc.world != null) {
          String config = this.onlyVoid.value() + "|" + this.netherRoof.value();
          if (mc.world == this.lastLevel && config.equals(this.lastConfig)) {
             if (this.ticks % 60 == 0) {
@@ -182,7 +182,7 @@ public final class BedrockVoidESP extends BaseModule {
             }
 
             if (this.ticks % 40 == 0) {
-               ChunkPos center = mc.player.getChunkPos();
+               ChunkPos center = getMc().player.getChunkPos();
                int range = mc.options.getClampedViewDistance() + 2;
                this.holes
                   .keySet()

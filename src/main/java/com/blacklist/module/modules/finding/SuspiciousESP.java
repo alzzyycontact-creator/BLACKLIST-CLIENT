@@ -142,7 +142,7 @@ public final class SuspiciousESP extends BaseModule {
 
    @Override
    public void onTick() {
-      if (mc.player != null && mc.world != null) {
+      if (getMc().player != null && mc.world != null) {
          if (mc.world != this.lastLevel || !this.config().equals(this.lastConfig)) {
             this.restart();
          }
@@ -163,7 +163,7 @@ public final class SuspiciousESP extends BaseModule {
          }
 
          if (this.ticks % 100 == 0) {
-            ChunkPos here = mc.player.getChunkPos();
+            ChunkPos here = getMc().player.getChunkPos();
             int keep = mc.options.getClampedViewDistance() + 2;
             this.blocks
                .keySet()
@@ -287,15 +287,15 @@ public final class SuspiciousESP extends BaseModule {
    }
 
    private boolean inView(int cx, int cz) {
-      int px = mc.player.getBlockX() >> 4;
-      int pz = mc.player.getBlockZ() >> 4;
+      int px = getMc().player.getBlockX() >> 4;
+      int pz = getMc().player.getBlockZ() >> 4;
       int view = mc.options.getClampedViewDistance();
       return Math.abs(cx - px) <= view && Math.abs(cz - pz) <= view;
    }
 
    @Override
    public void onWorld() {
-      if (mc.world != null && mc.player != null) {
+      if (mc.world != null && getMc().player != null) {
          for (Entry<ChunkPos, Map<BlockPos, SuspiciousESP.BlockType>> chunk : this.blocks.entrySet()) {
             if (this.inView(chunk.getKey().x, chunk.getKey().z)) {
                for (Entry<BlockPos, SuspiciousESP.BlockType> e : chunk.getValue().entrySet()) {
@@ -325,7 +325,7 @@ public final class SuspiciousESP extends BaseModule {
 
    @Override
    public void onHud(DrawContext g) {
-      if (this.tracers.value() && mc.world != null && mc.player != null) {
+      if (this.tracers.value() && mc.world != null && getMc().player != null) {
          for (Entry<ChunkPos, Map<BlockPos, SuspiciousESP.BlockType>> chunk : this.blocks.entrySet()) {
             if (this.inView(chunk.getKey().x, chunk.getKey().z)) {
                for (Entry<BlockPos, SuspiciousESP.BlockType> e : chunk.getValue().entrySet()) {

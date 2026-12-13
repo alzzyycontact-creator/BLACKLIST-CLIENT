@@ -93,7 +93,7 @@ public class GeodeEsp extends BaseModule {
          this.dirty = true;
       }
 
-      if (mc.world != null && mc.player != null) {
+      if (mc.world != null && getMc().player != null) {
          if (this.dirty) {
             this.activeChunk = null;
             this.queue.clear();
@@ -141,7 +141,7 @@ public class GeodeEsp extends BaseModule {
       this.buildClusters.clear();
       this.buildBuds.clear();
       this.buildBudding.clear();
-      ChunkPos cp = mc.player.getChunkPos();
+      ChunkPos cp = getMc().player.getChunkPos();
       int rad = this.range.intValue();
 
       for (int dx = -rad; dx <= rad; dx++) {
@@ -286,7 +286,7 @@ public class GeodeEsp extends BaseModule {
          }
       }
 
-      Vec3d p = new Vec3d(mc.player.getX(), mc.player.getY(), mc.player.getZ());
+      Vec3d p = new Vec3d(getMc().player.getX(), getMc().player.getY(), getMc().player.getZ());
       out.sort((a, b) -> Double.compare(d2(a, p), d2(b, p)));
       this.geodes = out;
       List<Finds.Find> pub = new ArrayList<>();

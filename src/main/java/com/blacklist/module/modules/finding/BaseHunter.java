@@ -186,7 +186,7 @@ public final class BaseHunter extends BaseModule {
    }
 
    private static BaseHunter active() {
-      return instance != null && instance.isEnabled() && mc.isOnThread() && mc.world != null && mc.player != null ? instance : null;
+      return instance != null && instance.isEnabled() && mc.isOnThread() && mc.world != null && getMc().player != null ? instance : null;
    }
 
    public static void arrived(int cx, int cz) {
@@ -293,13 +293,13 @@ public final class BaseHunter extends BaseModule {
       BaseHunter a = active();
       if (a != null && a.mQuiet.value && !natural(state)) {
          a.ensureWorld();
-         double near = a.ignoreNear.value;
+         double near = a.ignoreNear.value();
          double px = pos.getX() + 0.5;
          double py = pos.getY() + 0.5;
          double pz = pos.getZ() + 0.5;
-         if (!(mc.player.squaredDistanceTo(px, py, pz) < near * near)) {
+         if (!(getMc().player.squaredDistanceTo(px, py, pz) < near * near)) {
             for (PlayerEntity p : mc.world.getPlayers()) {
-               if (p != mc.player && p.squaredDistanceTo(px, py, pz) < 4096.0) {
+               if (p != getMc().player && p.squaredDistanceTo(px, py, pz) < 4096.0) {
                   return;
                }
             }
@@ -442,9 +442,9 @@ public final class BaseHunter extends BaseModule {
    }
 
    private boolean someoneVisible(double px, double py, double pz) {
-      if (mc.world != null && mc.player != null) {
+      if (mc.world != null && getMc().player != null) {
          for (PlayerEntity p : mc.world.getPlayers()) {
-            if (p != mc.player && p.squaredDistanceTo(px, py, pz) < 2304.0) {
+            if (p != getMc().player && p.squaredDistanceTo(px, py, pz) < 2304.0) {
                return true;
             }
          }
@@ -459,7 +459,7 @@ public final class BaseHunter extends BaseModule {
       this.ensureWorld();
       if (!(py > this.particleMaxY.value())) {
          double near = 24.0;
-         if (!(mc.player.squaredDistanceTo(px, py, pz) < near * near)) {
+         if (!(getMc().player.squaredDistanceTo(px, py, pz) < near * near)) {
             int cx = (int)Math.floor(px) >> 4;
             int cz = (int)Math.floor(pz) >> 4;
             long key = ChunkPos.toLong(cx, cz);
@@ -486,12 +486,12 @@ public final class BaseHunter extends BaseModule {
    }
 
    private void scanMobs() {
-      if (this.mMobs.value() && mc.world != null && mc.player != null) {
+      if (this.mMobs.value() && mc.world != null && getMc().player != null) {
          new HashMap();
          Map<Long, Map<EntityType<?>, Integer>> byType = new HashMap<>();
 
          for (Entity e : mc.world.getEntities()) {
-            if (e != mc.player && !(e.distanceTo(mc.player) < this.ignoreNear.value())) {
+            if (e != getMc().player && !(e.distanceTo(getMc().player) < this.ignoreNear.value())) {
                int ey = e.getBlockPos().getY();
                if (ey < -20 && deepEvidence(e) != null) {
                   int dcx = e.getBlockPos().getX() >> 4;
@@ -724,7 +724,7 @@ public final class BaseHunter extends BaseModule {
             boolean seen = false;
             if (mc.world != null) {
                for (AbstractClientPlayerEntity pl : mc.world.getPlayers()) {
-                  if (pl != mc.player) {
+                  if (pl != getMc().player) {
                      int pcx = pl.getBlockPos().getX() >> 4;
                      int pcz = pl.getBlockPos().getZ() >> 4;
                      if (pcx >= x0 - 1 && pcx <= x1 + 1 && pcz >= z0 - 1 && pcz <= z1 + 1) {
@@ -832,7 +832,7 @@ public final class BaseHunter extends BaseModule {
          this.checkStorage();
       }
 
-      if (mc.world != null && mc.player != null) {
+      if (mc.world != null && getMc().player != null) {
          this.ensureWorld();
 
          Long hit;
@@ -859,7 +859,7 @@ public final class BaseHunter extends BaseModule {
             }
          }
 
-         if (mc.player.age % 200 == 0) {
+         if (getMc().player.age % 200 == 0) {
             this.heat.replaceAll((k, v) -> v / 2);
             this.heat.values().removeIf(v -> v <= 0);
          }
@@ -1151,11 +1151,11 @@ public final class BaseHunter extends BaseModule {
 
    @Override
    public void onWorld() {
-      if (mc.player != null && this.areas.value() && this.areaMarkers.value()) {
+      if (getMc().player != null && this.areas.value() && this.areaMarkers.value()) {
          this.drawAreaMarkers();
       }
 
-      if (mc.player != null && this.chunkMarks.value()) {
+      if (getMc().player != null && this.chunkMarks.value()) {
          int rgb = this.color.rgb();
 
          for (Entry<Long, BaseHunter.Lead> e : this.list()) {
@@ -1170,7 +1170,7 @@ public final class BaseHunter extends BaseModule {
 
    @Override
    public void onHud(DrawContext g) {
-      if (mc.player != null && !mc.options.hudHidden) {
+      if (getMc().player != null && !mc.options.hudHidden) {
          List<Entry<Long, BaseHunter.Lead>> list = this.list();
          if (this.areas.value()) {
             this.drawAreas(g, this.areas(list));
@@ -1205,7 +1205,7 @@ public final class BaseHunter extends BaseModule {
             int sx = (int)this.screen[0];
             int sy = (int)this.screen[1];
             if (sx >= 0 && sy >= 0 && sx <= Projector.width() && sy <= Projector.height()) {
-               double d = Math.sqrt(mc.player.squaredDistanceTo(cp.getStartX() + 8, my, cp.getStartZ() + 8));
+               double d = Math.sqrt(getMc().player.squaredDistanceTo(cp.getStartX() + 8, my, cp.getStartZ() + 8));
                String text = l.percent + "%  " + Math.round(d) + "m";
                int w = Look.tagWidth(text);
                boolean overlaps = false;
@@ -1258,8 +1258,8 @@ public final class BaseHunter extends BaseModule {
          BaseHunter.Lead l = e.getValue();
          int ry = 36 + row * 12;
          g.drawText(mc.textRenderer, l.percent + "%", 8, ry, l.percent >= 75 ? -43928 : -14249, false);
-         double dx = cp.getStartX() + 8 - mc.player.getX();
-         double dz = cp.getStartZ() + 8 - mc.player.getZ();
+         double dx = cp.getStartX() + 8 - getMc().player.getX();
+         double dz = cp.getStartZ() + 8 - getMc().player.getZ();
          String where = cp.getStartX() + 8 + ", " + (cp.getStartZ() + 8) + "  " + Math.round(Math.sqrt(dx * dx + dz * dz)) + "m " + compass(dx, dz);
          g.drawText(mc.textRenderer, where, 36, ry, -920584, false);
          g.drawText(mc.textRenderer, SHORT[l.strongest()], 168, ry, -7432797, false);

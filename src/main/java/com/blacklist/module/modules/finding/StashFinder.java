@@ -93,7 +93,7 @@ public class StashFinder extends BaseModule {
 
    @Override
    public void onTick() {
-      if (mc.world != null && mc.player != null) {
+      if (mc.world != null && getMc().player != null) {
          if (mc.world != this.lastWorld) {
             this.lastWorld = mc.world;
             this.scanning = false;
@@ -106,7 +106,7 @@ public class StashFinder extends BaseModule {
 
          if (++this.sortTimer >= 10 && this.groups.size() > 1) {
             this.sortTimer = 0;
-            this.groups.sort(Comparator.comparingDouble(stx -> mc.player.squaredDistanceTo(stx.cx(), stx.cy(), stx.cz())));
+            this.groups.sort(Comparator.comparingDouble(stx -> getMc().player.squaredDistanceTo(stx.cx(), stx.cy(), stx.cz())));
          }
 
          if (!this.scanning) {
@@ -118,7 +118,7 @@ public class StashFinder extends BaseModule {
             this.stores.clear();
             this.spawners.clear();
             this.scanQueue.clear();
-            ChunkPos cp = mc.player.getChunkPos();
+            ChunkPos cp = getMc().player.getChunkPos();
             int rad = this.range.intValue();
             List<ChunkPos> ordered = new ArrayList<>();
 
@@ -171,7 +171,7 @@ public class StashFinder extends BaseModule {
             this.reported.retainAll(new HashSet<>(this.stores));
             SpatialIndex<BlockPos> index = new SpatialIndex<>(this.radius.value(), Vec3i::getX, Vec3i::getY, Vec3i::getZ);
             this.stores.forEach(index::add);
-            this.stores.sort(Comparator.comparingDouble(p -> mc.player.squaredDistanceTo(Vec3d.ofCenter(p))));
+            this.stores.sort(Comparator.comparingDouble(p -> getMc().player.squaredDistanceTo(Vec3d.ofCenter(p))));
             Set<BlockPos> used = new HashSet<>();
 
             for (BlockPos c : this.stores) {
@@ -291,7 +291,7 @@ public class StashFinder extends BaseModule {
          .add(new Finds.Find("Stash", "Stash x" + group.size(), (int)(sx / group.size()), (int)(sy / group.size()), (int)(sz / group.size()), group.size()));
       Finds.set("Stash", this.stashFinds);
       if (notify) {
-         mc.player
+         getMc().player
             .sendMessage(
                Text.literal("[Stash Finder] ")
                   .formatted(Formatting.GOLD)
@@ -305,11 +305,11 @@ public class StashFinder extends BaseModule {
                break;
             }
 
-            mc.player.sendMessage(Text.literal("  " + p.getX() + " " + p.getY() + " " + p.getZ()).formatted(Formatting.WHITE), false);
+            getMc().player.sendMessage(Text.literal("  " + p.getX() + " " + p.getY() + " " + p.getZ()).formatted(Formatting.WHITE), false);
          }
 
          if (group.size() > 10) {
-            mc.player.sendMessage(Text.literal("  ... and " + (group.size() - 10) + " more").formatted(Formatting.GRAY), false);
+            getMc().player.sendMessage(Text.literal("  ... and " + (group.size() - 10) + " more").formatted(Formatting.GRAY), false);
          }
       }
    }

@@ -85,7 +85,7 @@ public class LogoutSpots extends BaseModule {
 
    @Override
    public void onTick() {
-      if (mc.world != null && mc.player != null && mc.getNetworkHandler() != null) {
+      if (mc.world != null && getMc().player != null && mc.getNetworkHandler() != null) {
          String k = this.worldKey();
          if (!k.equals(this.lastKey)) {
             this.lastKey = k;
@@ -97,7 +97,7 @@ public class LogoutSpots extends BaseModule {
          Set<UUID> now = new HashSet<>();
 
          for (AbstractClientPlayerEntity p : mc.world.getPlayers()) {
-            if (p != mc.player) {
+            if (p != getMc().player) {
                UUID id = p.getUuid();
                now.add(id);
                this.seen.put(id, new LogoutSpots.Seen(p.getName().getString(), p.getX(), p.getY(), p.getZ()));
