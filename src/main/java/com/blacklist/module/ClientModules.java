@@ -60,7 +60,7 @@ import com.blacklist.module.modules.combat.WTap;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.AutoSell;
 import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.GeodePredictor;
+import com.blacklist.module.modules.finding.GeodeBasePredictor;
 import com.blacklist.module.modules.finding.MediaFinder;
 import com.blacklist.module.modules.finding.PlayerActivity;
 import com.blacklist.module.modules.finding.NewChunks;
@@ -409,7 +409,7 @@ public final class ClientModules {
         consumer.accept(new AutoBuilder());
         consumer.accept(new AutoSell());
         consumer.accept(new BaseFinder());
-        consumer.accept(new GeodePredictor());
+        consumer.accept(new GeodeBasePredictor());
         consumer.accept(new MediaFinder());
         consumer.accept(new PlayerActivity());
         consumer.accept(new NewChunks());
