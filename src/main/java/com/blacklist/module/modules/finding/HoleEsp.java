@@ -55,7 +55,7 @@ public final class HoleEsp extends BaseModule {
     private final Mutable scratch = new Mutable();
 
     public HoleEsp() {
-        super("Hole ESP", "Marks obsidian and bedrock holes a player cannot climb out of",
+        super("Hole ESP bf", "Marks obsidian and bedrock holes a player cannot climb out of",
                 Category.RENDER);
     }
 

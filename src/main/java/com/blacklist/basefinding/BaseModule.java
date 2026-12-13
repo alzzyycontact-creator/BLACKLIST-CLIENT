@@ -55,6 +55,11 @@ public abstract class BaseModule extends Module {
         return setting;
     }
 
+    protected BaseSetting.Hue setting(BaseSetting.Hue setting) {
+        super.addSetting(setting.delegate());
+        return setting;
+    }
+
     protected BaseSetting.Text setting(BaseSetting.Text setting) {
         super.addSetting(setting.delegate());
         return setting;
@@ -67,6 +72,21 @@ public abstract class BaseModule extends Module {
      * shared begin and end, so an implementation may assume the buffer is open.
      */
     public void onWorld() {
+    }
+
+    /**
+     * Draws this module's screen-space marks.
+     *
+     * <p>Separate from {@link #onWorld} because the two happen in different passes: world
+     * marks go into the shared 3D batch, screen marks go onto the HUD. A tracer belongs
+     * here; a box belongs there.
+     */
+    public void onHud(net.minecraft.client.gui.DrawContext context) {
+    }
+
+    /** Whether this module wants the HUD pass at all. */
+    public boolean hasHud() {
+        return false;
     }
 
     /** Whether the module has anything to draw; lets the batch skip the begin/end entirely. */

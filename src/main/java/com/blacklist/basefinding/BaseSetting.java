@@ -74,6 +74,79 @@ public final class BaseSetting {
         }
     }
 
+    /**
+     * A colour.
+     *
+     * <p>The ported modules carried a hue and saturation and derived a packed colour from
+     * them. The client's own colour control stores a packed colour directly, so this keeps
+     * the original construction and hands back the same packed value the modules expect.
+     */
+    public static final class Hue {
+        private final com.blacklist.module.setting.ColorSetting delegate;
+        private final float hue;
+        private final float saturation;
+        private final float value;
+
+        public Hue(String name, float hue) {
+            this(name, hue, 0.78f, 1.0f);
+        }
+
+        private Hue(String name, float hue, float saturation, float value) {
+            this.hue = hue;
+            this.saturation = saturation;
+            this.value = value;
+            this.delegate = new com.blacklist.module.setting.ColorSetting(name, name, packed(hue, saturation, value));
+        }
+
+        /** The same instance with the wheel's saturation and brightness; kept for signature parity. */
+        public Hue wheel(float sat, float val) {
+            return new Hue(this.delegate.getName(), this.hue, sat, val);
+        }
+
+        public Hue wheel() {
+            return this.wheel(0.78f, 1.0f);
+        }
+
+        public int rgb() {
+            return packed(this.hue, this.saturation, this.value) & 0x00FFFFFF;
+        }
+
+        public int argb(int alpha) {
+            return (alpha << 24) | (this.rgb() & 0x00FFFFFF);
+        }
+
+        public com.blacklist.module.setting.ColorSetting delegate() {
+            return this.delegate;
+        }
+
+        /**
+         * HSV to packed RGB.
+         *
+         * <p>Written out rather than taken from a helper so the arithmetic is visible: the
+         * six sectors each blend two of the three channels, and the third is fixed at the
+         * sector's floor or ceiling.
+         */
+        private static int packed(float h, float s, float v) {
+            int sector = (int) (h * 6.0f) % 6;
+            float f = h * 6.0f - (float) (int) (h * 6.0f);
+            float p = v * (1.0f - s);
+            float q = v * (1.0f - f * s);
+            float t = v * (1.0f - (1.0f - f) * s);
+            float r;
+            float g;
+            float b;
+            switch (Math.max(0, sector)) {
+                case 0 -> { r = v; g = t; b = p; }
+                case 1 -> { r = q; g = v; b = p; }
+                case 2 -> { r = p; g = v; b = t; }
+                case 3 -> { r = p; g = q; b = v; }
+                case 4 -> { r = t; g = p; b = v; }
+                default -> { r = v; g = p; b = q; }
+            }
+            return ((int) (r * 255.0f) << 16) | ((int) (g * 255.0f) << 8) | (int) (b * 255.0f);
+        }
+    }
+
     /** A free text box, used for the command the random-teleport finder repeats. */
     public static final class Text {
         private final com.blacklist.module.setting.StringSetting delegate;
