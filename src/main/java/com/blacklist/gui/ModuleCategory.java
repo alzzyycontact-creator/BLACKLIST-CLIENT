@@ -10,7 +10,6 @@ import com.blacklist.gui.ModuleSearch;
 import com.blacklist.gui.SkyControls;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.player.FakeScoreboard;
 import java.util.Comparator;
@@ -28,6 +27,7 @@ public enum ModuleCategory {
         COSMETICS("Cosmetics", "paintbrush"),
         BOTS("Bots", "swords"),
         BASE_FINDING("Base Finding", "search"),
+        DONUTSMP("DonutSmp", "donut"),
         MISC("Misc", "list");
     public final String label;
     public final String icon;
@@ -73,13 +73,20 @@ public enum ModuleCategory {
         if (V.contains(module.getName())) {
             return COSMETICS;
         }
-        if (x.contains(module.getName()) || module instanceof com.blacklist.module.modules.finding.ChunkFinderModule || module instanceof com.blacklist.module.modules.finding.ChunkFinderV2) {
+        // Base Finding is now just BlockESP plus the storage overlay: the chunk, sus chunk
+        // and tunnel finders were removed because none of them were reliable enough to
+        // justify a page of their own.
+        if (module instanceof com.blacklist.module.modules.finding.BlockEsp
+                || module instanceof com.blacklist.module.modules.render.StorageESP) {
             return BASE_FINDING;
         }
         // DonutSmp rigs and the bot panel now live in One Bots tab; the owner asked
         // for a single Bots page, not a separate DonutSmp section.
+        // The DonutSmp rigs get their own page: selling, order dropping, the fake pay
+        // screen, the fake spawner and the home macro are one workflow and the owner asked
+        // for them to be reachable without wading through Bots.
         if (MenuServices.modulePages().donutRig(module)) {
-            return BOTS;
+            return DONUTSMP;
         }
         // The Bots page is Noble's bot set plus our own Anchor Hunter, exactly as the
         // owner asked: the Noble bots stay here, the gambling rigs do not.
@@ -178,7 +185,7 @@ public enum ModuleCategory {
         G = Set.of("AutoArmor", "AutoGap", "Fake Lag");
         H = Set.of("IgnoreEntity");
         J = Set.of("Freecam", "SmoothCamera", "TargetHUD", "CustomCrosshair", "Damage Markers", "Stretched Res");
-        x = Set.of("Light Debug", "Cave Analyzer", "Base Finder", "Chunk Finder", "Chunk Finder V2", "SusChunkFinder", "Sus Chunk Finder V2", "Storage ESP Bypass", "Cluster ESP", "Spawner ESP", "BlockEntityESP", "BlockESP", "Tunnel Base Finder", "Media Base Finder", "Bypass Core");
+        x = Set.of("BlockESP");
         V = Set.of("Animations", "ViewModel", "Sword Models", "Player Trail", "HitFX", "Hit Sounds", "Click Pulse", "JumpFX", "TargetAura", "SelfVisuals", "CustomSky", "Sky Shader", "China Hat", "Wings", "Headless Korblox", "Hide Armour", "Ambient Particles", "Item Physic", "EchoHand", "Hand Chams", "Flame Hands", "Player Model", "Skin Changer", "Skin Protect", "Creamy Keys", "Capes", "Crystal Chams", "Walk Style", "Emotes", "Idle Emote", "Yart", "Pets", "Crypto Pets", "Boobs", "Astral Weapon Trails", "Celestial Weather", "Fog", "WorldLyrics", "KillFX", "GUI Animation", "3D UI", "World Menu", "Line Glyphs", "Pearl Particles", "No Block Rotation", "TimeChanger", "WorldColor", "Motion Blur", "Realistic Water", "Waving Foliage", "Wet Ground", "Snow Ground");
     }
     }

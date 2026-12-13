@@ -213,9 +213,7 @@ import com.blacklist.module.modules.combat.WTap;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.AutoSell;
 import com.blacklist.module.modules.finding.HomeMacro;
-import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.OrderDropper;
-import com.blacklist.module.modules.finding.SusChunkFinder;
 import com.blacklist.module.modules.movement.AirStuck;
 import com.blacklist.module.modules.movement.AutoElytraSwap;
 import com.blacklist.module.modules.movement.AutoMLG;
@@ -537,12 +535,6 @@ implements AutoCloseable {
         Waypoints.useStreamedMarkers(bundle.member(loaderWorkspace.getModule(Waypoints.class), WaypointMarkers.class)::current);
         Member<MapartFaces> member36 = bundle.member(loaderWorkspace.getModule(BlacklistMaparts.class), MapartFaces.class);
         BlacklistMaparts.useStreamedFaces(member36::current, member36::attached);
-        Member<SusSurvey> member37 = bundle.member(loaderWorkspace.getModule(SusChunkFinder.class), SusSurvey.class);
-        SusChunkFinder.useStreamedSurvey(member37::current, member37::attached);
-        // Base Finder now scores chunks from the block grid itself, so it is not wired to
-        // the streamed survey. The other finders below still use theirs.
-        Member<LightSurvey> member40 = bundle.member(loaderWorkspace.getModule(LightDebug.class), LightSurvey.class);
-        LightDebug.useStreamedSurvey(member40::current, member40::attached);
         Member<BlacklistAppearance> member43 = bundle.setupMember(loaderWorkspace.getModule(Mimic.class), BlacklistAppearance.class);
         Mimic.useStreamedAppearance(member43::current, member43::attached);
         Member<RankStyle> member44 = bundle.member(loaderWorkspace.getModule(FakeRank.class), RankStyle.class);

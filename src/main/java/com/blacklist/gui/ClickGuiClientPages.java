@@ -81,7 +81,11 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean donutRig(Module module) {
-            return module instanceof FakePay || module instanceof OrderDropper;
+            // Every DonutSmp workflow module, so the DonutSmp page is the one place to
+            // find selling, order dropping, fake pay, the fake spawner and the home macro.
+            return module instanceof FakePay || module instanceof OrderDropper
+                    || module instanceof AutoSell || module instanceof HomeMacro
+                    || module instanceof FakeSpawner;
         }
 
         @Override
@@ -127,10 +131,9 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean donutRig(Module module) {
-            // The gambling rigs used to land in Bots through this hook, which put the
-            // casino games next to the bots. They belong in Misc, so Bots is left for
-            // the client's own bots only.
-            return module instanceof FakeSpawner;
+            // Casino screens are not a DonutSmp workflow; they stay in Misc. This hook
+            // only feeds the DonutSmp page, so it answers no here.
+            return false;
         }
 
         @Override

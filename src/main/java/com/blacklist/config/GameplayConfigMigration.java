@@ -44,7 +44,7 @@ public final class GameplayConfigMigration {
         JsonObject jsonObject4 = jsonObject.deepCopy();
         JsonObject jsonObject5 = jsonObject4.has("modules") ? jsonObject4.getAsJsonObject("modules") : jsonObject4;
         G.forEach(arg_0 -> ((JsonObject)jsonObject5).remove(arg_0));
-        for (String string : new String[]{"Base Finder", "SusChunkFinder"}) {
+        for (String string : new String[]{"Auto Sell", "Order Dropper"}) {
             if (!jsonObject5.has(string) || !jsonObject5.get(string).isJsonObject()) continue;
             jsonObject3 = jsonObject5.getAsJsonObject(string);
             JsonObject object = GameplayConfigMigration.D(jsonObject3);

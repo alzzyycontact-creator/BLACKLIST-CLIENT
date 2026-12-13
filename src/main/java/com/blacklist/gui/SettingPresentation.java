@@ -22,9 +22,6 @@ import com.blacklist.module.modules.combat.AutoCrystal;
 import com.blacklist.module.modules.combat.AutoTrap;
 import com.blacklist.module.modules.combat.RodSwap;
 import com.blacklist.module.modules.combat.aura.Aura;
-import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.ChunkFinderModule;
-import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.render.AmbientParticles;
 import com.blacklist.module.modules.render.Animations;
 import com.blacklist.module.modules.render.AstralWeaponTrails;
@@ -408,13 +405,6 @@ public final class SettingPresentation {
             arrayList.add(new Group("Appearance", ((BlockOverlay)object).appearanceSettings()));
             arrayList.add(new Group("Animation", ((BlockOverlay)object).motionSettings()));
         }
-        if (module instanceof ChunkFinderModule) {
-            object = (ChunkFinderModule)module;
-            arrayList.add(new Group("Detection", ((ChunkFinderModule)object).detectionSettings()));
-            arrayList.add(new Group("Scanning", ((ChunkFinderModule)object).scanSettings()));
-            arrayList.add(new Group("Markers", ((ChunkFinderModule)object).markerSettings()));
-            arrayList.add(new Group("Alerts", ((ChunkFinderModule)object).alertSettings()));
-        }
         if (module instanceof BotPanel) {
             object = (BotPanel)((Object)module);
             for (BotPanel.Group group : ((BotPanel)object).settingGroups()) {
@@ -429,11 +419,6 @@ public final class SettingPresentation {
         if (module instanceof BlacklistMaparts) {
             object = (BlacklistMaparts)module;
             arrayList.add(new Group("Display", ((BlacklistMaparts)object).displaySettings()));
-        }
-        if (module instanceof LightDebug) {
-            object = (LightDebug)module;
-            arrayList.add(new Group("Scanning", ((LightDebug)object).scanSettings()));
-            arrayList.add(new Group("Appearance", ((LightDebug)object).visualSettings()));
         }
         if (module instanceof StorageESP) {
             object = (StorageESP)module;
@@ -478,7 +463,7 @@ public final class SettingPresentation {
         list = module.getSettings().stream().filter(setting -> !set.contains(setting)).toList();
         if (!list.isEmpty()) {
             String var5_12;
-            if (module instanceof BaseFinder || module instanceof StorageESP) {
+            if (module instanceof StorageESP) {
                 var5_12 = "Appearance";
             } else if (arrayList.isEmpty()) {
                 var5_12 = "Settings";

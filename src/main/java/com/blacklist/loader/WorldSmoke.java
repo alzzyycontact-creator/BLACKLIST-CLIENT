@@ -469,7 +469,7 @@ public final class WorldSmoke {
                 travelTicks = 0;
             } else if (travelTicks > 100) throw new IllegalStateException("Sword bot did not acquire training dummy");
         } else if (stage == 62) {
-            var scanner = LoaderWorkspace.get().getModule(com.blacklist.module.modules.finding.ChunkFinderV2.class);
+            var scanner = LoaderWorkspace.get().getModule(com.blacklist.module.modules.finding.BlockEsp.class);
             if (travelTicks == 0) {
                 smokeHivePos = client.player.getBlockPos().add(2, 1, 2);
                 smokeHiveOriginal = client.world.getBlockState(smokeHivePos);
