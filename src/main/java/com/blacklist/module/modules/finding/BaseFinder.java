@@ -16,8 +16,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.minecraft.block.entity.BarrelBlockEntity;
+import net.minecraft.block.entity.BlastFurnaceBlockEntity;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.block.entity.BrewingStandBlockEntity;
+import net.minecraft.block.entity.ChestBlockEntity;
+import net.minecraft.block.entity.DispenserBlockEntity;
+import net.minecraft.block.entity.DropperBlockEntity;
+import net.minecraft.block.entity.EnderChestBlockEntity;
+import net.minecraft.block.entity.FurnaceBlockEntity;
+import net.minecraft.block.entity.HopperBlockEntity;
+import net.minecraft.block.entity.MobSpawnerBlockEntity;
+import net.minecraft.block.entity.ShulkerBoxBlockEntity;
+import net.minecraft.block.entity.SmokerBlockEntity;
+import net.minecraft.block.entity.TrialSpawnerBlockEntity;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
@@ -43,20 +55,32 @@ import net.minecraft.world.chunk.WorldChunk;
  * densest chunk, carrying the total into its label.
  */
 public final class BaseFinder extends Module {
-    /** What counts as storage. A barrel in a farm is still storage. */
-    private static final Set<BlockEntityType<?>> STORAGE = Set.of(
-            BlockEntityType.CHEST,
-            BlockEntityType.TRAPPED_CHEST,
-            BlockEntityType.ENDER_CHEST,
-            BlockEntityType.BARREL,
-            BlockEntityType.SHULKER_BOX,
-            BlockEntityType.HOPPER,
-            BlockEntityType.DISPENSER,
-            BlockEntityType.DROPPER,
-            BlockEntityType.FURNACE,
-            BlockEntityType.BLAST_FURNACE,
-            BlockEntityType.SMOKER,
-            BlockEntityType.BREWING_STAND);
+    /**
+     * What counts as storage.
+     *
+     * <p>Matched by block entity class rather than by {@code BlockEntityType} constant:
+     * this mapping of the game has no public type fields, so the class is the honest
+     * test. A barrel in a farm is still storage, which is why the list is this long.
+     */
+    private static boolean isStorage(BlockEntity blockEntity) {
+        return blockEntity instanceof ChestBlockEntity
+                || blockEntity instanceof EnderChestBlockEntity
+                || blockEntity instanceof ShulkerBoxBlockEntity
+                || blockEntity instanceof BarrelBlockEntity
+                || blockEntity instanceof HopperBlockEntity
+                || blockEntity instanceof DispenserBlockEntity
+                || blockEntity instanceof DropperBlockEntity
+                || blockEntity instanceof FurnaceBlockEntity
+                || blockEntity instanceof BlastFurnaceBlockEntity
+                || blockEntity instanceof SmokerBlockEntity
+                || blockEntity instanceof BrewingStandBlockEntity;
+    }
+
+    /** Mob and trial spawners, the second reason a chunk is worth a look. */
+    private static boolean isSpawner(BlockEntity blockEntity) {
+        return blockEntity instanceof MobSpawnerBlockEntity
+                || blockEntity instanceof TrialSpawnerBlockEntity;
+    }
 
     private final BooleanSetting storage = this.addSetting(new BooleanSetting(
             "Storage", "Flag chunks with a run of chests, barrels or shulkers", true));
@@ -138,7 +162,7 @@ public final class BaseFinder extends Module {
 
     private void scan(MinecraftClient client) {
         Map<Long, Hit> found = new HashMap<>();
-        int reach = client.options.getViewDistance().getValue();
+        int reach = client.options.getViewDistance().getValue().intValue();
         ChunkPos here = client.player.getChunkPos();
         boolean wantStorage = this.storage.getValue();
         boolean wantSpawner = this.spawners.getValue();
@@ -146,7 +170,7 @@ public final class BaseFinder extends Module {
 
         for (int cx = here.x - reach; cx <= here.x + reach; cx++) {
             for (int cz = here.z - reach; cz <= here.z + reach; cz++) {
-                WorldChunk chunk = client.world.getChunkManager().getWorldChunk(cx, cz, false);
+                WorldChunk chunk = client.world.getChunkManager().getWorldChunk(cx, cz);
                 if (chunk == null) {
                     continue;
                 }
@@ -158,14 +182,11 @@ public final class BaseFinder extends Module {
                     if (!this.inRange(y)) {
                         continue;
                     }
-                    BlockEntityType<?> type = blockEntity.getType();
-                    boolean isSpawner = type == BlockEntityType.MOB_SPAWNER
-                            || type == BlockEntityType.TRIAL_SPAWNER;
-                    if (isSpawner) {
+                    if (isSpawner(blockEntity)) {
                         if (wantSpawner) {
                             found.put(key, new Hit("Spawner", y, 0, List.of(key)));
                         }
-                    } else if (wantStorage && STORAGE.contains(type)) {
+                    } else if (wantStorage && isStorage(blockEntity)) {
                         storageCount++;
                         storageY = y;
                     }
