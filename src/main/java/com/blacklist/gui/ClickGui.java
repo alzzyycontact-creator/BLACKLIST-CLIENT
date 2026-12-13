@@ -124,7 +124,6 @@ implements WorkspaceHost {
     private final Animation t = new Animation(1.0);
     private TextField Y;
     private Button m;
-    private Button z;
     private Button B;
     private final PlayerAvatar A = new PlayerAvatar();
     private final Animation T = new Animation(0.0);
@@ -781,9 +780,6 @@ implements WorkspaceHost {
             if (FontManager.uiWidth(button.label, FontManager.Role.NAVIGATION) <= n) continue;
             BlacklistLog.debug("GUI", "Sidebar name '{}' is shortened to fit {} units", button.label, n);
         }
-        this.z = new Button("Signature Mode", this::U);
-        this.z.quiet = true;
-        this.controls.add(this.z);
         this.Y = new TextField("Search modules...", string -> {
             this.F = string;
             this.c = 0;
@@ -913,9 +909,6 @@ implements WorkspaceHost {
         return true;
     }
 
-    private void U() {
-        // Signature mode is gone. Nothing to toggle, and nothing to report.
-    }
 
 
 
@@ -1000,9 +993,6 @@ implements WorkspaceHost {
         n = this.h.accountSize();
         this.B.bounds(n5, this.h.accountY() - 4, n6);
         this.B.height = n + 8;
-        this.z.bounds(this.h.presetLeft(), this.h.themeSwitchY(), this.h.presetWidth());
-        this.z.height = this.h.themeSwitchHeight();
-        this.z.moduleActive = false;
         this.Y.visible = this.e.equals("Modules");
         this.Y.bounds(this.h.contentX(), this.h.top() + 12, (this.h.catalog() ? this.h.moduleListRight(this.K) : this.h.right()) - this.h.contentX());
         this.Y.height = 26;
@@ -1124,7 +1114,6 @@ implements WorkspaceHost {
             }
             GlassUi.backdrop(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height());
             GlassUi.edge(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height());
-            this.z.render(drawContext, this.p() != null && this.p().modal() ? -1 : n, n2);
             if (this.O != null) {
                 this.O.render(drawContext, n, n2, f);
             } else {
@@ -1228,9 +1217,6 @@ implements WorkspaceHost {
             }
             if (!this.p.isBlank()) {
                 var18_37 = this.p;
-            }
-            if (var18_33.isBlank() && (this.z.contains(n, n2) || this.z.focused && this.z.keyboardFocus)) {
-                var18_37 = "Temporary cosmetic preset. Off restores your previous choices.";
             }
             int n6 = this.h.profileLeft();
             String string7 = "Profile: " + MenuServices.getActiveProfile();
