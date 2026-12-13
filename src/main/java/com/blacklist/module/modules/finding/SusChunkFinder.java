@@ -82,7 +82,7 @@ public final class SusChunkFinder extends Module {
         if (client.player == null || client.world == null) {
             return;
         }
-        int hash = this.hashCode();
+        int hash = this.settingsFingerprint();
         if (hash != this.settingsHash) {
             this.settingsHash = hash;
             this.flags.clear();
@@ -173,6 +173,18 @@ public final class SusChunkFinder extends Module {
         return null;
     }
 
+    /**
+     * Accepts the loader's streamed chunk survey.
+     *
+     * <p>The loader offers a pre-built survey of chunks the server sent while the client was
+     * not looking. This finder scores from the chunk grid, which cannot go stale, so the
+     * hook is kept only so the loader can treat every finder the same way.
+     */
+    public static void useStreamedSurvey(java.util.function.Supplier<com.blacklist.loader.SusSurvey> current,
+                                         java.util.function.BooleanSupplier attached) {
+        // Intentionally unused: the clue scan reads the chunk itself.
+    }
+
     /** Adds a clue once, returning 1 the first time so the score counts distinct kinds. */
     private static int add(List<String> clues, String clue) {
         if (clues.contains(clue)) {
@@ -200,7 +212,7 @@ public final class SusChunkFinder extends Module {
      * <p>Changing the bar or a clue should drop the cached flags, or the map would keep
      * showing chunks that no longer qualify until they unload.
      */
-    private int hashCode() {
+    private int settingsFingerprint() {
         int hash = this.sensitivity.getValue().intValue();
         hash = hash * 31 + (this.amethyst.getValue() ? 1 : 0);
         hash = hash * 31 + (this.rotatedDeepslate.getValue() ? 1 : 0);
