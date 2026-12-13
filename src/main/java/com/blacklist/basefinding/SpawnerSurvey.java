@@ -39,7 +39,7 @@ public final class SpawnerSurvey {
 
    public static void tick() {
       MinecraftClient mc = MinecraftClient.getInstance();
-      if (SpawnerUtilities.active() && mc.world != null && mc.player != null) {
+      if (mc.world != null && mc.player != null) {
          if (owner != mc.world) {
             clear();
             owner = mc.world;
