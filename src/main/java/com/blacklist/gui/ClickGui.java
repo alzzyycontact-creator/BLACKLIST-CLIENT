@@ -1137,7 +1137,13 @@ implements WorkspaceHost {
                             this.y.get(button).render(drawContext, n4, n2);
                         }
                         if (this.G.isEmpty() && !this.V()) {
-                            String n5 = this.R == ModuleCategory.FAVORITES && this.F.isBlank() ? "Star a module to add it here." : "No matches";
+                            // Name the empty page. "No matches" alone left the player
+                            // unsure whether the search failed or the page was empty.
+                            String n5 = this.R == ModuleCategory.FAVORITES && this.F.isBlank()
+                                    ? "Star a module to add it here."
+                                    : this.F.isBlank()
+                                            ? "Nothing in " + this.R.label + " yet"
+                                            : "No matches in " + this.R.label + " for \"" + this.F + "\"";
                             FontManager.uiDraw(drawContext, FontManager.uiEllipsis(n5, this.p2() - this.h.contentX() - 16), this.h.moduleListLeft(this.L) + 8, this.h.bodyTop() + 12, Theme.MUTED);
                         }
                     }

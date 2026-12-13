@@ -25,9 +25,15 @@ public enum ModuleCategory {
         PLAYER("Player", "user"),
         VISUALS("Visuals", "eye"),
         COSMETICS("Cosmetics", "paintbrush"),
-        BOTS("Bots", "swords"),
-        BASE_FINDING("Base Finding", "search"),
-        DONUTSMP("DonutSmp", "donut"),
+        // The rail reads top to bottom in order of how often it is opened: the fight
+        // pages first, then the automation and the shops, with the utility pages last.
+        // Bots shared the Combat swords icon, which made the two pages read as one
+        // section twice. A shield marks it as the automation page instead.
+        BOTS("Bots", "shield"),
+        // BlockESP is the only finder left, and its icon is the scanner it really is.
+        BASE_FINDING("Base Finding", "scan"),
+        // The donutsmp texture has shipped all along and was never wired to the page.
+        DONUTSMP("DonutSmp", "donutsmp"),
         MISC("Misc", "list");
     public final String label;
     public final String icon;
