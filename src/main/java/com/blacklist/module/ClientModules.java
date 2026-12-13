@@ -59,7 +59,7 @@ import com.blacklist.module.modules.combat.TriggerBot;
 import com.blacklist.module.modules.combat.WTap;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.AutoSell;
-import com.blacklist.module.modules.finding.BaseFinderNew;
+import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.OrderDropper;
@@ -405,7 +405,7 @@ public final class ClientModules {
         consumer.accept(new AnchorHunter());
         consumer.accept(new AutoBuilder());
         consumer.accept(new SusChunkFinder());
-        consumer.accept(new BaseFinderNew());
+        consumer.accept(new BaseFinder());
         consumer.accept(new AutoSell());
         consumer.accept(new HomeMacro());
         consumer.accept(new OrderDropper());
