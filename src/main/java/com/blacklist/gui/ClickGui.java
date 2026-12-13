@@ -246,12 +246,6 @@ implements WorkspaceHost {
         }
 
         @Override
-        public void toggleSignatureMode() {
-            // Signature mode was removed from the client; the action is kept so the
-            // controller interface does not have to change shape, but it does nothing.
-        }
-
-        @Override
         public void closeGui() {
             ClickGui.this.close();
         }

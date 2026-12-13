@@ -88,8 +88,6 @@ final class ModernGuiController {
 
         void toggleTheme();
 
-        void toggleSignatureMode();
-
         void closeGui();
     }
 
@@ -1050,9 +1048,6 @@ final class ModernGuiController {
             FontManager.uiDraw(ctx, status, curX + 14, barY + (22 - FontManager.Role.HELP.height()) / 2, Theme.MUTED, FontManager.Role.HELP);
             curX += stW + 6;
         }
-
-        // The Signature chip used to sit here. The user does not want it surfaced in
-        // the settings bar, so only the status pill remains on the left.
 
         int rx = winX + winW - 12;
         boolean flashed = System.nanoTime() < saveFlashUntilNs;

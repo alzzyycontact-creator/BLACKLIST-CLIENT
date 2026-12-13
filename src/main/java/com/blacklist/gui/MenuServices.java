@@ -168,11 +168,6 @@ public final class MenuServices {
         MenuServices.savePreferencesLater();
     }
 
-    /** Signature mode was removed; the call site keeps a stub so the layout does not shift. */
-    public static boolean setSignatureMode(boolean bl) {
-        return false;
-    }
-
     public static int getClickUiKey() {
         return LoaderWorkspace.clickUiKey();
     }
