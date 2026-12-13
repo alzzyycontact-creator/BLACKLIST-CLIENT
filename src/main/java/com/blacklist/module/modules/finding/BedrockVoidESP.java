@@ -142,7 +142,7 @@ public final class BedrockVoidESP extends BaseModule {
    private void flushAlerts() {
       if (this.pendingAlerts != 0 && this.pendingPos != null) {
          String at = this.pendingPos.getX() + ", " + this.pendingPos.getY() + ", " + this.pendingPos.getZ();
-         KozyEsp.info(this.name, this.pendingAlerts == 1 ? "Bedrock hole found at " + at : this.pendingAlerts + " bedrock holes found, closest at " + at);
+         KozyEsp.info(this.getName(), this.pendingAlerts == 1 ? "Bedrock hole found at " + at : this.pendingAlerts + " bedrock holes found, closest at " + at);
          this.pendingAlerts = 0;
          this.pendingPos = null;
       }

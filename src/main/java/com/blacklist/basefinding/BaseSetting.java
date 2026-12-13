@@ -52,6 +52,7 @@ public final class BaseSetting {
      */
     public static final class Num {
         private final NumberSetting delegate;
+        private String[] labels;
 
         public Num(String name, double value, double min, double max, double step) {
             this.delegate = new NumberSetting(name, name, value, min, max, step);
@@ -67,6 +68,27 @@ public final class BaseSetting {
 
         public void set(double v) {
             this.delegate.setValue(v);
+        }
+
+        /**
+         * Names for the values of a whole-number setting.
+         *
+         * <p>Kept so the ported call sites read the same. The client's slider shows the
+         * number, not the name, so the labels are remembered and handed back rather than
+         * drawn; a caller that wants the name can ask for it.
+         */
+        public Num labelled(String... names) {
+            this.labels = names;
+            return this;
+        }
+
+        /** The label for the current value, or null when this setting has none. */
+        public String label() {
+            if (this.labels == null) {
+                return null;
+            }
+            int index = this.intValue() - (int) Math.round(this.delegate.getMin());
+            return index >= 0 && index < this.labels.length ? this.labels[index] : null;
         }
 
         public NumberSetting delegate() {
