@@ -52,38 +52,20 @@ implements CrosshairPainter {
     public void draw(DrawContext drawContext, int n2, int n3, boolean bl, String string, int n4, int n5, CrosshairDrawing crosshairDrawing, int n6, boolean bl2, double d2, boolean bl3) {
         if ("BL Logo".equals(string)) {
             if (n6 >>> 24 == 0) return;
-            // Draw the letters B and L from solid strokes rather than the client icon: at
-            // crosshair size the icon's detail disappears and reads as a smudge, while two
-            // blocky letters stay legible at any radius. The stroke width follows the
-            // requested thickness so the setting still does something here.
+            // Draw the real monogram from a texture instead of assembling letters out of
+            // rectangles. The shipped mark is a slanted BL whose B is built from bars and
+            // whose L is a heavy diagonal; stroke rectangles cannot reproduce that, which is
+            // why the old version read as two unrelated blocks. A texture also keeps the
+            // proportions right at every radius instead of re-deriving them each time.
+            int size = Math.max(8, n4 * 2);
             int colour = UiOpacity.color(n6);
-            int stroke = Math.max(1, n5);
-            int half = Math.max(2, n4);
-            int height = half * 2;
-            int gap = Math.max(1, stroke);
-            int letterWidth = Math.max(2, (2 * half - gap) / 2);
-            int leftX = n2 - half;
-            int topY = n3 - half + (height - height) / 2;
-
+            Identifier mark = Identifier.of("blacklist-client", "textures/gui/bl_logo.png");
             drawContext.getMatrices().pushMatrix();
             try {
-                drawContext.getMatrices().translate((float)n2, (float)n3);
-                if (d2 != 0.0) drawContext.getMatrices().rotate((float)d2);
-                // Coordinates are relative to the crosshair centre after the translate.
-                int bx = -half;
-                int ly = -half;
-                // B: vertical stem, then three horizontal arms.
-                Render2D.rect(drawContext, bx, ly, stroke, height, colour);
-                Render2D.rect(drawContext, bx, ly, letterWidth, stroke, colour);
-                Render2D.rect(drawContext, bx, ly + height / 2 - stroke / 2, letterWidth - 1, stroke, colour);
-                Render2D.rect(drawContext, bx, ly + height - stroke, letterWidth, stroke, colour);
-                Render2D.rect(drawContext, bx + letterWidth - stroke, ly + stroke, stroke, height / 2 - stroke * 3 / 2, colour);
-                Render2D.rect(drawContext, bx + letterWidth - stroke, ly + height / 2, stroke, height / 2 - stroke * 3 / 2, colour);
-
-                // L: vertical stem plus a foot.
-                int lx = -half + letterWidth + gap;
-                Render2D.rect(drawContext, lx, ly, stroke, height, colour);
-                Render2D.rect(drawContext, lx, ly + height - stroke, letterWidth, stroke, colour);
+                drawContext.getMatrices().translate((float) n2, (float) n3);
+                if (d2 != 0.0) drawContext.getMatrices().rotate((float) d2);
+                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, mark,
+                        -size / 2, -size / 2, 0.0f, 0.0f, size, size, size, size, colour);
             } finally { drawContext.getMatrices().popMatrix(); }
             return;
         }
