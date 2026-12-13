@@ -19,9 +19,6 @@ public final class WorldSmoke {
             .map(character -> character.label).toArray(String[]::new);
     private static int characterSmokeIndex;
     private static boolean characterDrawn;
-    private static net.minecraft.util.math.BlockPos smokeHivePos;
-    private static net.minecraft.block.BlockState smokeHiveOriginal;
-    private static boolean smokeHiveFound;
     public static void characterRendered(String name) {
         if (Boolean.getBoolean("blacklist.smoke.world") && stage == 60
                 && name.equals(CHARACTER_SMOKE[characterSmokeIndex])) characterDrawn = true;
@@ -465,33 +462,15 @@ public final class WorldSmoke {
                     throw new IllegalStateException("Sword bot left strafe pressed after disable");
                 fake.setEnabled(false);
                 BlacklistLog.info("Smoke", "Sword bot acquired training dummy, strafed and released inputs");
-                stage = 62;
-                travelTicks = 0;
-            } else if (travelTicks > 100) throw new IllegalStateException("Sword bot did not acquire training dummy");
-        } else if (stage == 62) {
-            var scanner = LoaderWorkspace.get().getModule(com.blacklist.module.modules.finding.BlockEsp.class);
-            if (travelTicks == 0) {
-                smokeHivePos = client.player.getBlockPos().add(2, 1, 2);
-                smokeHiveOriginal = client.world.getBlockState(smokeHivePos);
-                var fullHive = net.minecraft.block.Blocks.BEEHIVE.getDefaultState()
-                        .with(net.minecraft.state.property.Properties.HONEY_LEVEL, 5);
-                client.world.setBlockState(smokeHivePos, fullHive, 3);
-                smokeHiveFound = false;
-                scanner.setEnabled(true);
-            }
-            ++travelTicks;
-            if (travelTicks % 100 == 0) {
-                BlacklistLog.info("Smoke", "hive probe tick {} status={} found={}", travelTicks, scanner.getStatus(), smokeHiveFound);
-            }
-            if (!smokeHiveFound && !scanner.getStatus().equals("0 zones")) {
-                smokeHiveFound = true;
-                client.world.setBlockState(smokeHivePos, smokeHiveOriginal, 3);
-            } else if (smokeHiveFound && scanner.getStatus().equals("0 zones")) {
-                scanner.setEnabled(false);
-                BlacklistLog.info("Smoke", "Chunk Finder V2 detected and removed a full-hive marker");
+                // The chunk finder probe that used to follow was removed with the finders,
+                // so the smoke run ends here.
                 stage = 99;
+                travelTicks = 0;
                 client.scheduleStop();
-            } else if (travelTicks > 800) throw new IllegalStateException("Chunk Finder V2 failed full-hive smoke: " + scanner.getStatus());
+            } else if (travelTicks > 100) throw new IllegalStateException("Sword bot did not acquire training dummy");
         }
+        // The hive probe used to drive Chunk Finder V2, which was removed with the rest of
+        // the chunk finders. BlockESP is the only finder left and it looks for build blocks,
+        // not hives, so there is nothing here to smoke test any more.
     }
 }
