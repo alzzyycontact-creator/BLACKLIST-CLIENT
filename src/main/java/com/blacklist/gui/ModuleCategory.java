@@ -89,7 +89,8 @@ public enum ModuleCategory {
                 || module instanceof com.blacklist.module.modules.finding.NewChunks
                 || module instanceof com.blacklist.module.modules.finding.GeodeBasePredictor
                 || module instanceof com.blacklist.module.modules.finding.MediaFinder
-                || module instanceof com.blacklist.module.modules.finding.PlayerActivity) {
+                || module instanceof com.blacklist.module.modules.finding.PlayerActivity
+                || module instanceof com.blacklist.basefinding.BaseModule) {
             return ORIGINAL_TWO;
         }
         // Base Finding is now just BlockESP plus the storage overlay: the chunk, sus chunk

@@ -63,6 +63,7 @@ import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.GeodeBasePredictor;
 import com.blacklist.module.modules.finding.MediaFinder;
 import com.blacklist.module.modules.finding.PlayerActivity;
+import com.blacklist.module.modules.finding.HoleEsp;
 import com.blacklist.module.modules.finding.NewChunks;
 import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.OrderDropper;
@@ -412,6 +413,7 @@ public final class ClientModules {
         consumer.accept(new GeodeBasePredictor());
         consumer.accept(new MediaFinder());
         consumer.accept(new PlayerActivity());
+        consumer.accept(new HoleEsp());
         consumer.accept(new NewChunks());
         consumer.accept(new HomeMacro());
         consumer.accept(new OrderDropper());
