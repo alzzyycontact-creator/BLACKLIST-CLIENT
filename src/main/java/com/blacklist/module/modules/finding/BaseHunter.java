@@ -75,7 +75,7 @@ import net.minecraft.world.Heightmap.Type;
 import net.minecraft.world.chunk.ChunkSection;
 import net.minecraft.world.chunk.WorldChunk;
 
-public final class BaseHunter extends BaseModule {
+public final class BaseHunter extends BaseModule implements HudElement {
    private static BaseHunter instance;
    private final BaseSetting.Num minPercent = this.setting(new BaseSetting.Num("Min %", 45.0, 10.0, 95.0, 5.0));
    private final BaseSetting.Bool mRevisit = this.setting(new BaseSetting.Bool("Revisit changes", true));
@@ -191,7 +191,7 @@ public final class BaseHunter extends BaseModule {
 
    public static void arrived(int cx, int cz) {
       BaseHunter h = instance;
-      if (h != null && h.isEnabled() && h.mLoaded.value) {
+      if (h != null && h.isEnabled() && h.mLoaded.value()) {
          long key = ChunkPos.toLong(cx, cz);
          long now = System.currentTimeMillis();
          synchronized (gaps) {
@@ -250,7 +250,7 @@ public final class BaseHunter extends BaseModule {
 
    public static void loaded(int cx, int cz) {
       BaseHunter a = active();
-      if (a != null && a.mRevisit.value) {
+      if (a != null && a.mRevisit.value()) {
          a.ensureWorld();
          long key = ChunkPos.toLong(cx, cz);
          a.pending.remove(key);
@@ -276,7 +276,7 @@ public final class BaseHunter extends BaseModule {
             a.leads.remove(key);
          }
 
-         if (a.mRevisit.value) {
+         if (a.mRevisit.value()) {
             WorldChunk lc = mc.world.getChunkManager().getWorldChunk(cx, cz, false);
             if (lc != null) {
                if (a.left.size() > 20000) {
@@ -291,7 +291,7 @@ public final class BaseHunter extends BaseModule {
 
    public static void update(BlockPos pos, BlockState state) {
       BaseHunter a = active();
-      if (a != null && a.mQuiet.value && !natural(state)) {
+      if (a != null && a.mQuiet.value() && !natural(state)) {
          a.ensureWorld();
          double near = a.ignoreNear.value();
          double px = pos.getX() + 0.5;
@@ -319,7 +319,7 @@ public final class BaseHunter extends BaseModule {
 
    public static void particle(double px, double py, double pz, ParticleType<?> type, int count) {
       BaseHunter a = active();
-      if (a != null && a.mParticles.value) {
+      if (a != null && a.mParticles.value()) {
          a.heardParticles++;
          Identifier id = Registries.PARTICLE_TYPE.getId(type);
          String path = id == null ? "" : id.getPath();
@@ -347,7 +347,7 @@ public final class BaseHunter extends BaseModule {
 
    public static void levelEvent(int type, BlockPos pos, boolean global) {
       BaseHunter a = active();
-      if (a != null && a.mParticles.value && !global) {
+      if (a != null && a.mParticles.value() && !global) {
          a.heardEvents++;
 
          int w = switch (type) {
@@ -371,7 +371,7 @@ public final class BaseHunter extends BaseModule {
 
    public static void sound(String path, double px, double py, double pz) {
       BaseHunter a = active();
-      if (a != null && a.mPackets.value && path != null) {
+      if (a != null && a.mPackets.value() && path != null) {
          int w;
          if (path.contains("ender_chest.open") || path.contains("shulker_box.open")) {
             w = 10;
@@ -405,7 +405,7 @@ public final class BaseHunter extends BaseModule {
 
    public static void blockEvent(BlockPos pos, Block block, int type, int param) {
       BaseHunter a = active();
-      if (a != null && a.mPackets.value && pos != null && block != null) {
+      if (a != null && a.mPackets.value() && pos != null && block != null) {
          double px = pos.getX() + 0.5;
          double py = pos.getY() + 0.5;
          double pz = pos.getZ() + 0.5;

@@ -202,7 +202,7 @@ public class LogoutSpots extends BaseModule {
       final long time;
 
       Spot(String name, String key, double x, double y, double z, long time) {
-         this.getName() = name;
+         this.name = name;
          this.key = key;
          this.x = x;
          this.y = y;
