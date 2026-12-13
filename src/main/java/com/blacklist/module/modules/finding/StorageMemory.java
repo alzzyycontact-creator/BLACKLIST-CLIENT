@@ -1,5 +1,6 @@
 package com.blacklist.module.modules.finding;
 
+import com.blacklist.basefinding.FoundListScreen;
 import com.blacklist.basefinding.Diagnostics;
 import com.blacklist.basefinding.AtomicFiles;
 import com.blacklist.basefinding.StorageSightings;
@@ -80,7 +81,7 @@ public final class StorageMemory extends BaseModule {
       instance = this;
       this.setting(new BaseSetting.Button("Clear remembered storage", this::clear));
       this.setting(new BaseSetting.Button("Export observations", this::export));
-      this.setting(new BaseSetting.Button("Open remembered list", () -> mc.setScreen(new FoundListScreen(mc.currentScreen))));
+      this.setting(new BaseSetting.Button("Open remembered list", () -> this.getMc().setScreen(new FoundListScreen(this.getMc().currentScreen))));
    }
 
    private static long now() {

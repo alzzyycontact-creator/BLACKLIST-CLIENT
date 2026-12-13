@@ -34,6 +34,27 @@ public final class Look {
         return text.length() * 6 + 14;
     }
 
+    /** A rounded rectangle, or the nearest thing this client's drawing calls can make. */
+    public static void rrect(DrawContext context, int x1, int y1, int x2, int y2, int colour) {
+        Ui.round(context, x1, y1, x2, y2, colour);
+    }
+
+    /**
+     * A horizontal progress bar: a track, then the filled part.
+     *
+     * <p>The fraction is clamped here rather than at every call site, because a bar drawn
+     * past its own width reads as a bug in whatever is being measured.
+     */
+    public static void bar(DrawContext context, int x1, int y1, int x2, int y2, double fraction,
+            int colour) {
+        double t = Math.max(0.0, Math.min(1.0, fraction));
+        Ui.round(context, x1, y1, x2, y2, 0x40FFFFFF);
+        int filled = x1 + (int) ((x2 - x1) * t);
+        if (filled > x1) {
+            Ui.round(context, x1, y1, filled, y2, colour);
+        }
+    }
+
     /** The same colour at a fraction of its alpha. */
     public static int withAlpha(int colour, int alpha) {
         return (Math.max(0, Math.min(255, alpha)) << 24) | (colour & 0x00FFFFFF);

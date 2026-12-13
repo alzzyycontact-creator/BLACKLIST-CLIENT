@@ -57,6 +57,11 @@ public final class Ui {
       ShaderUi.shape(g, ShaderUi.Mode.WHEEL, x1, y1, x2, y2, Math.round(Math.max(0.0F, Math.min(1.0F, brightness)) * 63.0F), -1);
    }
 
+   /** The six-argument shape several finders use: radius defaults, no glow. */
+   public static void panel(DrawContext g, int x1, int y1, int x2, int y2, int fill) {
+      panel(g, x1, y1, x2, y2, radius, fill, 0x30FFFFFF, 0);
+   }
+
    public static void panel(DrawContext g, int x1, int y1, int x2, int y2, int r, int fill, int edge, int glow) {
       panel(g, x1, y1, x2, y2, r, fill, edge, glow, true);
    }

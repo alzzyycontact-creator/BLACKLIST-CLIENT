@@ -18,8 +18,12 @@ public final class FoundList extends Module {
 
     @Override
     public void onEnable() {
-        // The screen is built by the GUI layer; if there is no player there is nothing to
-        // show it over, and the module simply turns itself off again.
+        // Enabling the module is the same as asking to see the list, so the screen opens
+        // once and the module switches straight back off, behaving as a button would.
+        net.minecraft.client.MinecraftClient client = this.getMc();
+        if (client.player != null) {
+            client.setScreen(new com.blacklist.basefinding.FoundListScreen(client.currentScreen));
+        }
         this.setEnabled(false);
     }
 }
