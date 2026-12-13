@@ -273,10 +273,13 @@ jobs:
           test -f run/screenshots/world-gui-cillops.png
           # Every assertion above is quiet, so a failure is silent. Report which smoke
           # lines actually appeared, in chunks that survive annotation truncation.
+          # The chunk that runs past the end of the log makes grep find nothing, and with
+          # pipefail the whole step used to abort there. The loop is diagnostic only, so a
+          # missing chunk must not fail the run.
           for i in 0 1 2 3 4 5 6 7; do
-            sed -n "$((i*200+1)),$((i*200+200))p" world-smoke.log | grep -F 'Blacklist/Smoke' | head -12 | while IFS= read -r line; do echo "::error::smoke[$i] $line"; done
+            sed -n "$((i*200+1)),$((i*200+200))p" world-smoke.log | { grep -F 'Blacklist/Smoke' || true; } | head -12 | while IFS= read -r line; do echo "::error::smoke[$i] $line"; done || true
           done
-          grep -E 'IllegalStateException|Exception|Error' world-smoke.log | tail -8 | while IFS= read -r line; do echo "::error::why $line"; done
+          { grep -E 'IllegalStateException|Exception|Error' world-smoke.log || true; } | tail -8 | while IFS= read -r line; do echo "::error::why $line"; done || true
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
@@ -369,12 +372,12 @@ jobs:
         run: |
           {
             echo "== named jars"
-            find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" | head -20
+            { find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" || true; } | head -20
             NAMED=$(find "$PWD/.gradle/loom-cache" -name "minecraft-merged-*.jar" 2>/dev/null | head -1)
             [ -z "$NAMED" ] && NAMED=$(find "$HOME/.gradle/caches/fabric-loom/minecraftMaven" -name "minecraft-merged-*.jar" ! -name "*intermediary*" 2>/dev/null | head -1)
             if [ -n "$NAMED" ]; then
               echo "== javap BlockPos ($NAMED)"
-              javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
+              { javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" || true; } | head -20
             fi
           } > diag.txt 2>&1
           cat diag.txt
