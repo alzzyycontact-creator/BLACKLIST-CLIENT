@@ -10,7 +10,6 @@ import com.blacklist.gui.ModuleSearch;
 import com.blacklist.gui.SkyControls;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.player.FakeScoreboard;
 import java.util.Comparator;
 import java.util.List;
@@ -108,11 +107,9 @@ public enum ModuleCategory {
         if (MenuServices.modulePages().donutRig(module)) {
             return DONUTSMP;
         }
-        // The Bots page is Noble's bot set plus our own Anchor Hunter, exactly as the
-        // owner asked: the Noble bots stay here, the gambling rigs do not.
-        if (module instanceof NobleBotModule) {
-            return BOTS;
-        }
+        // The Noble bot set was removed: it never worked and the owner is having it
+        // rewritten elsewhere. The page itself stays for our own automation and the
+        // bot panel, so nothing that used to be reachable is now gone.
         if (module instanceof BotPanel || module instanceof FakeScoreboard) {
             return BOTS;
         }

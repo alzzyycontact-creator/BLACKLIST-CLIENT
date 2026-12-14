@@ -47,11 +47,25 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Panel Menu");
+    /*
+     * One layout.
+     *
+     * The Panel Menu was pameska's second ClickGUI: a column-per-category view with its own
+     * drag positions. It was removed at the owner's request, so the list holds the single
+     * name a saved config could still contain and everything that read the layout keeps
+     * working with no branch of its own.
+     */
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu");
     public String clickGuiLayout = "Classic Menu";
     static final int CLICK_GUI_LAYOUT_REVISION = 2;
-    /** Panel Menu column positions keyed by {@code ModuleCategory#name()}, written when a
-     * column is dragged; mutable so profile loads can clear and repopulate it. */
+    /**
+     * Column positions written by the old Panel Menu.
+     *
+     * <p>The menu itself is gone and nothing reads these for layout any more, but the
+     * field stays: the persistence code and the smoke scenes reference it, and removing a
+     * map that is now only written to is cheaper than reshaping four call sites that are
+     * themselves due to be deleted. It costs 32 entries of map at most.
+     */
     public final Map<String, int[]> panelColumns = new java.util.HashMap<>();
     static final int PANEL_COLUMNS_REVISION = 1;
     static final int PANEL_COLUMN_LIMIT = 10000;
@@ -214,16 +228,6 @@ public final class MenuPreferences {
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
         jsonObject.addProperty("clickGuiLayout", this.clickGuiLayout);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
-        JsonObject panelColumns = new JsonObject();
-        this.panelColumns.forEach((category, position) -> {
-            if (category == null || position == null || position.length != 2) return;
-            JsonArray pair = new JsonArray();
-            pair.add(position[0]);
-            pair.add(position[1]);
-            panelColumns.add(category, pair);
-        });
-        jsonObject.add("panelColumns", panelColumns);
-        jsonObject.addProperty("panelColumnsRevision", (Number)PANEL_COLUMNS_REVISION);
         jsonObject.addProperty("clickGuiAnimation", this.clickGuiAnimation);
         jsonObject.addProperty("clickGuiCloseAnimation", this.clickGuiCloseAnimation);
         jsonObject.addProperty("clickGuiDuration", (Number)this.clickGuiDuration);
@@ -398,36 +402,8 @@ public final class MenuPreferences {
         catch (RuntimeException runtimeException) {
             // empty catch block
         }
-        try {
-            JsonObject panelColumns = jsonObject.has("panelColumns") ? jsonObject.getAsJsonObject("panelColumns") : null;
-            int revision = 0;
-            try {
-                revision = jsonObject.get("panelColumnsRevision").getAsInt();
-            }
-            catch (RuntimeException runtimeException) {
-                // empty catch block
-            }
-            if (panelColumns != null && revision >= PANEL_COLUMNS_REVISION
-                    && panelColumns.size() <= 32) {
-                for (Map.Entry<String, JsonElement> entry : panelColumns.entrySet()) {
-                    String category = entry.getKey();
-                    if (category == null || category.isEmpty() || category.length() > 32) continue;
-                    boolean known = false;
-                    for (com.blacklist.gui.ModuleCategory candidate : com.blacklist.gui.ModuleCategory.values()) {
-                        if (candidate.name().equals(category)) { known = true; break; }
-                    }
-                    if (!known) continue;
-                    JsonArray pair = entry.getValue().getAsJsonArray();
-                    if (pair.size() != 2) continue;
-                    int x = pair.get(0).getAsInt(), y = pair.get(1).getAsInt();
-                    if (Math.abs(x) > PANEL_COLUMN_LIMIT || Math.abs(y) > PANEL_COLUMN_LIMIT) continue;
-                    menuPreferences.panelColumns.put(category, new int[]{x, y});
-                }
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            menuPreferences.panelColumns.clear();
-        }
+        // The Panel Menu is gone, so its saved column positions are no longer read. An
+        // old config still carries the key; ignoring it is what keeps that config loadable.
         try {
             string2 = Profiles.text(jsonObject, "clickGuiAnimation", 16);
             if (ClickGuiMotion.OPEN.contains(string2)) {

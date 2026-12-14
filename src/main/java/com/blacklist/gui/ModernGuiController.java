@@ -2030,8 +2030,10 @@ final class ModernGuiController {
             throw new IllegalStateException("Mace settings smoke targets Liquid Glass");
         }
         glassListScroll = 0;
+        // The mace bot is gone with the Noble set; the smoke scene opens the mace module
+        // that is still there, which is the one a player actually uses.
         bridge.selectModule(com.blacklist.loader.LoaderWorkspace.get().getModule(
-                com.blacklist.module.modules.bot.MacePvPBot.class));
+                com.blacklist.module.modules.combat.Mace.class));
         bridge.inspector().revealBounds(new WorkspaceLayout(glassInspectorX, glassInspectorY,
                         glassInspectorW, glassInspectorH, glassInspectorX + 8, glassInspectorX + glassInspectorW - 8,
                         glassInspectorY + 8, glassInspectorY + glassInspectorH - 8, glassInspectorX + 8, true),

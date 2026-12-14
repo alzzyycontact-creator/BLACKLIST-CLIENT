@@ -10,11 +10,6 @@ import com.blacklist.bot.AnchorHunter;
 import com.blacklist.bot.AreaMiner;
 import com.blacklist.bot.AutoBuilder;
 import com.blacklist.bot.ElytraPilot;
-import com.blacklist.module.modules.bot.CrystalPvPBot;
-import com.blacklist.module.modules.bot.MacePvPBot;
-import com.blacklist.module.modules.bot.SmpBot;
-import com.blacklist.module.modules.bot.SwordPvPBot;
-import com.blacklist.module.modules.bot.UhcBot;
 import com.blacklist.cosmetic.CryptoPets;
 import com.blacklist.cosmetic.CrystalChams;
 import com.blacklist.cosmetic.Pets;
@@ -240,11 +235,6 @@ public final class ClientModules {
 
     public static void register(Consumer<Module> consumer, Runnable runnable) {
         consumer.accept(new Aura());
-        consumer.accept(new SwordPvPBot());
-        consumer.accept(new CrystalPvPBot());
-        consumer.accept(new SmpBot());
-        consumer.accept(new MacePvPBot());
-        consumer.accept(new UhcBot());
         consumer.accept(new AntiKnockback());
         consumer.accept(new Backtrack());
         consumer.accept(new Criticals());
