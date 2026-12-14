@@ -5,6 +5,7 @@ import com.blacklist.basefinding.HudElement;
 import com.blacklist.basefinding.BaseModule;
 import com.blacklist.basefinding.BaseSetting;
 import com.blacklist.basefinding.HudBox;
+import com.blacklist.basefinding.DonutGoliaths;
 import com.blacklist.basefinding.WorldGfx;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -24,12 +25,12 @@ import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 
 public final class MediaBaseFinder extends BaseModule implements HudElement {
-   private final BaseSetting.Bool notifications = this.setting(new BaseBaseSetting.Bool("Notifications", true));
-   private final BaseSetting.Bool visibleMarkers = this.setting(new BaseBaseSetting.Bool("Visible player markers", true));
-   private final BaseSetting.Num refreshTicks = this.setting(new BaseBaseSetting.Num("Refresh ticks", 20.0, 5.0, 100.0, 5.0));
-   private final BaseSetting.Num x = this.setting(new BaseBaseSetting.Num("HUD X", 240.0, 0.0, 4000.0, 1.0));
-   private final BaseSetting.Num y = this.setting(new BaseBaseSetting.Num("HUD Y", 60.0, 0.0, 4000.0, 1.0));
-   private final BaseSetting.Num scale = this.setting(new BaseBaseSetting.Num("HUD Scale", 1.0, 0.5, 2.0, 0.05));
+   private final BaseSetting.Bool notifications = this.setting(new BaseSetting.Bool("Notifications", true));
+   private final BaseSetting.Bool visibleMarkers = this.setting(new BaseSetting.Bool("Visible player markers", true));
+   private final BaseSetting.Num refreshTicks = this.setting(new BaseSetting.Num("Refresh ticks", 20.0, 5.0, 100.0, 5.0));
+   private final BaseSetting.Num x = this.setting(new BaseSetting.Num("HUD X", 240.0, 0.0, 4000.0, 1.0));
+   private final BaseSetting.Num y = this.setting(new BaseSetting.Num("HUD Y", 60.0, 0.0, 4000.0, 1.0));
+   private final BaseSetting.Num scale = this.setting(new BaseSetting.Num("HUD Scale", 1.0, 0.5, 2.0, 0.05));
    private List<MediaBaseFinder.Candidate> candidates = List.of();
    private Object lastLevel;
    private String status = "Waiting for server";
@@ -41,7 +42,7 @@ public final class MediaBaseFinder extends BaseModule implements HudElement {
    }
 
    @Override
-   protected void onDisable() {
+   public void onDisable() {
       this.candidates = List.of();
       this.announced.clear();
       this.lastLevel = null;
@@ -69,17 +70,17 @@ public final class MediaBaseFinder extends BaseModule implements HudElement {
 
    @Override
    public int hudW() {
-      return Math.round(240.0F * (float)this.scale.value);
+      return Math.round(240.0F * (float)this.scale.value());
    }
 
    @Override
    public int hudH() {
-      return Math.round(HudBox.height(1 + Math.min(4, this.candidates.size())) * (float)this.scale.value);
+      return Math.round(HudBox.height(1 + Math.min(4, this.candidates.size())) * (float)this.scale.value());
    }
 
    @Override
    public String hudName() {
-      return this.name;
+      return this.getName();
    }
 
    @Override
@@ -98,7 +99,7 @@ public final class MediaBaseFinder extends BaseModule implements HudElement {
                this.candidates = List.of();
                this.status = "Overworld only";
             } else {
-               DonutGoliathGrid.Goliath goliath = DonutGoliathGrid.at(mc.player.getX(), mc.player.getZ());
+               DonutGoliaths.Goliath goliath = DonutGoliaths.at(mc.player.getX(), mc.player.getZ());
                if (goliath == null) {
                   this.candidates = List.of();
                   this.status = "Outside known goliath grid";
@@ -136,7 +137,7 @@ public final class MediaBaseFinder extends BaseModule implements HudElement {
                   next.sort(Comparator.comparing(MediaBaseFinder.Candidate::name, String.CASE_INSENSITIVE_ORDER));
                   this.candidates = List.copyOf(next);
                   this.status = goliath.label() + " • " + this.candidates.size() + " media-team names";
-                  if (this.notifications.value) {
+                  if (this.notifications.value()) {
                      for (MediaBaseFinder.Candidate candidate : this.candidates) {
                         String key = goliath.label() + "/" + candidate.name;
                         if (candidate.visible != null && this.announced.add(key)) {
@@ -183,7 +184,7 @@ public final class MediaBaseFinder extends BaseModule implements HudElement {
 
    @Override
    public void onWorld() {
-      if (this.visibleMarkers.value) {
+      if (this.visibleMarkers.value()) {
          int drawn = 0;
 
          for (MediaBaseFinder.Candidate candidate : this.candidates) {
@@ -207,7 +208,7 @@ public final class MediaBaseFinder extends BaseModule implements HudElement {
          int xx = HudElement.clampX(this.x, this.hudW());
          int yy = HudElement.clampY(this.y, this.hudH());
          int count = Math.min(4, this.candidates.size());
-         float s = (float)this.scale.value;
+         float s = (float)this.scale.value();
          int w = 240;
          int h = HudBox.height(1 + count);
          g.getMatrices().pushMatrix();
