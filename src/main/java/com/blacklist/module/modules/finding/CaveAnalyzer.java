@@ -163,7 +163,7 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
       this.clear();
       this.seed.maxLen = 32;
       if (this.seed.value() == null || this.seed.value().isBlank()) {
-         this.seed.value() = "6608149111735331168";
+         this.seed.set("6608149111735331168");
       }
    }
 

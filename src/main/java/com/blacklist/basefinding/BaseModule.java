@@ -100,7 +100,7 @@ public abstract class BaseModule extends Module {
      * <p>Built from the same registry the world pass walks, so a panel cannot disappear
      * because a second list fell out of step with the first.
      */
-    public static List<HudElement> hudElements() {
+    public static List<HudElement> activeHudElements() {
         List<HudElement> out = new ArrayList<>();
         for (BaseModule module : RENDERERS) {
             if (module.isEnabled() && module instanceof HudElement element) {

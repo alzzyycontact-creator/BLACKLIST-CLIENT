@@ -201,7 +201,8 @@ public final class BaseSetting {
         private final com.blacklist.module.setting.StringSetting delegate;
         private final Consumer<String> onSubmit;
         private boolean persistent;
-        private int maxLen = 32;
+        /** Longest accepted text; the ported finders set this directly. */
+        public int maxLen = 32;
 
         public Text(String name, Consumer<String> onSubmit) {
             this.delegate = new com.blacklist.module.setting.StringSetting(name, name, "");

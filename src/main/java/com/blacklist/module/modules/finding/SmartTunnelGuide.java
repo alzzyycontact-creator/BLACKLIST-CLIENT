@@ -539,7 +539,7 @@ public final class SmartTunnelGuide extends BaseModule implements HudElement {
       this.skirtedCaves.clear();
       this.loadTrail();
       if (this.worldSeed.value() == null || this.worldSeed.value().isBlank()) {
-         this.worldSeed.value() = this.seedText();
+         this.worldSeed.set(this.seedText());
       }
 
       this.patternStart = null;
@@ -803,9 +803,9 @@ public final class SmartTunnelGuide extends BaseModule implements HudElement {
             }
          }
 
-         this.targetX.value() = String.valueOf(best.getX());
-         this.targetZ.value() = String.valueOf(best.getZ());
-         this.useTarget.value() = true;
+         this.targetX.set(String.valueOf(best.getX()));
+         this.targetZ.set(String.valueOf(best.getZ()));
+         this.useTarget.set(true);
          this.reanchor();
          Notifications.info("Tunnel Guide", "Routing to " + this.signs.getOrDefault(best.asLong(), "sign") + " at " + best.getX() + ", " + best.getZ(), true);
       } else {
@@ -1240,7 +1240,7 @@ public final class SmartTunnelGuide extends BaseModule implements HudElement {
                      this.status = "Target reached";
                      this.reason = goal[0] + ", " + goal[1];
                      Notifications.info("Tunnel Guide", "Target reached", true);
-                     this.useTarget.value() = false;
+                     this.useTarget.set(false);
                      return;
                   }
                }
