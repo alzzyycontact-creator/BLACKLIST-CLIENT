@@ -79,7 +79,7 @@ public final class Diagnostics {
          int bucket = ms <= 5.0 ? 0 : (ms <= 10.0 ? 1 : (ms <= 20.0 ? 2 : (ms <= 50.0 ? 3 : (ms <= 100.0 ? 4 : 5))));
          histogram[bucket]++;
          if (ticks % 20L == 0L) {
-            Map<String, Object> sample = new LinkedHashMap<>(false());
+            Map<String, Object> sample = new LinkedHashMap<>();
             sample.put("elapsedMs", (System.nanoTime() - started) / 1000000L);
             sample.put("receivedChunks", receivedChunks);
             sample.put("unloadedChunks", unloadedChunks);
@@ -198,7 +198,7 @@ public final class Diagnostics {
          report.put("receivedChunks", receivedChunks);
          report.put("unloadedChunks", unloadedChunks);
          report.put("renderSamples", List.copyOf(renderSamples));
-         report.put("renderState", false());
+         report.put("renderState", "unavailable");
          report.put("events", List.copyOf(events));
          report.put("antiCheatVerdict", "UNVERIFIED: attach server logs; corrections alone are not flags");
          if (stop) {
