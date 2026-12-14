@@ -319,7 +319,7 @@ public class SusChunkFinder extends BaseModule {
    }
 
    @Override
-   public List<HudElement> hudElements() {
+   public List<HudElement> panels() {
       List<HudElement> l = new ArrayList<>();
       if (this.progress.value()) {
          l.add(this.pProgress);

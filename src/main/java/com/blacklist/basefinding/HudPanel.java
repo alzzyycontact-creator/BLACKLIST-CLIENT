@@ -11,7 +11,7 @@ package com.blacklist.basefinding;
  * score one grows and shrinks with its own content; clamping against a stale width would
  * let a grown panel hang off the edge.
  */
-public final class HudPanel {
+public final class HudPanel implements HudElement {
     private final String label;
     private final BaseSetting.Num x;
     private final BaseSetting.Num y;
@@ -74,8 +74,34 @@ public final class HudPanel {
     }
 
     /** Puts the panel back to its suggested position. */
+    @Override
     public void resetPos() {
         this.x.set(-1.0);
         this.y.set(-1.0);
+    }
+
+    @Override
+    public BaseSetting.Num hudX() {
+        return this.x;
+    }
+
+    @Override
+    public BaseSetting.Num hudY() {
+        return this.y;
+    }
+
+    @Override
+    public int hudW() {
+        return this.width;
+    }
+
+    @Override
+    public int hudH() {
+        return this.height;
+    }
+
+    @Override
+    public String hudName() {
+        return this.label;
     }
 }

@@ -129,7 +129,7 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
    }
 
    @Override
-   public List<HudElement> hudElements() {
+   public List<HudElement> panels() {
       return this.statusHud.value() ? List.of(this) : List.of();
    }
 
