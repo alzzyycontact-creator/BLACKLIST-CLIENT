@@ -142,7 +142,7 @@ public final class BaseHunter extends BaseModule implements HudElement {
    private static final int H = 100;
 
    public BaseHunter() {
-      super("Player Activity", "Flags chunks by the activity evidence a player left behind", Category.RENDER);
+      super("Base Hunter", "Flags chunks by the activity evidence a player left behind", Category.RENDER);
       instance = this;
       this.setting(new BaseSetting.Button("Clear", this::clear));
    }
@@ -1240,7 +1240,7 @@ public final class BaseHunter extends BaseModule implements HudElement {
    }
 
    private void panel(DrawContext g, List<Entry<Long, BaseHunter.Lead>> list) {
-      HudBox.frame(g, 0, 0, 280, 100, "Player Activity", list.size() + (list.size() == 1 ? " spot" : " spots"));
+      HudBox.frame(g, 0, 0, 280, 100, "Base Hunter", list.size() + (list.size() == 1 ? " spot" : " spots"));
       String spin = new String[]{"   ", ".  ", ".. ", "..."}[(int)(System.currentTimeMillis() / 350L % 4L)];
       String state = this.scanned.size() + " chunks";
       if (this.mParticles.value()) {
