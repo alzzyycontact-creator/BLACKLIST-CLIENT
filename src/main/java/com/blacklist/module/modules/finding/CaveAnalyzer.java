@@ -59,7 +59,7 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
    private static final List<Direction> TUNNEL_AXES = List.of(Direction.EAST, Direction.SOUTH);
    private final BaseSetting.Num range = this.setting(new BaseSetting.Num("Range (chunks)", 4.0, 1.0, 8.0, 1.0));
    private final BaseSetting.Num minY = this.setting(new BaseSetting.Num("Min Y", -64.0, -64.0, 320.0, 1.0));
-   private final BaseSetting.Num maxY = this.setting(new BaseSetting.Num("Max Y", -1.0, -64.0, -1.0, 1.0));
+   private final BaseSetting.Num maxY = this.setting(new BaseSetting.Num("Max Y", -1.0, -64.0, 320.0, 1.0));
    private final BaseSetting.Num minTunnelLength = this.setting(new BaseSetting.Num("Min tunnel length", 6.0, 4.0, 32.0, 1.0));
    private final BaseSetting.Num maxMarkers = this.setting(new BaseSetting.Num("Maximum markers", 64.0, 4.0, 128.0, 4.0));
    private final BaseSetting.Bool labels = this.setting(new BaseSetting.Bool("Evidence labels", true));

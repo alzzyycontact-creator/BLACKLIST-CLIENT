@@ -113,9 +113,9 @@ public final class BaseSetting {
      */
     public static final class Hue {
         private final com.blacklist.module.setting.ColorSetting delegate;
-        private final float hue;
-        private final float saturation;
-        private final float value;
+        private float hue;
+        private float saturation;
+        private float value;
 
         public Hue(String name, float hue) {
             this(name, hue, 0.78f, 1.0f);
@@ -128,17 +128,31 @@ public final class BaseSetting {
             this.delegate = new com.blacklist.module.setting.ColorSetting(name, name, packed(hue, saturation, value));
         }
 
-        /** The same instance with the wheel's saturation and brightness; kept for signature parity. */
+        /*
+         * The wheel adjusts this colour rather than producing a new one.
+         *
+         * Returning a fresh Hue used to be harmless because the caller kept its own field
+         * pointing at the original, but the setting registered with the module is the one
+         * created here: a copy meant the config file described a colour nobody drew, and
+         * the reader rejected it as "Expected number" on the next start. Mutating in place
+         * keeps the registered setting and the drawing code looking at the same object.
+         */
         public Hue wheel(float sat, float val) {
-            return new Hue(this.delegate.getName(), this.hue, sat, val);
+            this.saturation = sat;
+            this.value = val;
+            this.delegate.setValue(packed(this.hue, this.saturation, this.value));
+            return this;
         }
 
         public Hue wheel() {
             return this.wheel(0.78f, 1.0f);
         }
 
+        /** The colour as drawn: read back from the stored setting, so an edit sticks. */
         public int rgb() {
-            return packed(this.hue, this.saturation, this.value) & 0x00FFFFFF;
+            Object stored = this.delegate.getValue();
+            return stored instanceof Number number ? number.intValue() & 0x00FFFFFF
+                    : packed(this.hue, this.saturation, this.value) & 0x00FFFFFF;
         }
 
         public int argb(int alpha) {

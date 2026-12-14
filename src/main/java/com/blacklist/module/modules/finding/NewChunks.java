@@ -47,7 +47,7 @@ public final class NewChunks extends Module {
     private final BooleanSetting fill = this.addSetting(new BooleanSetting(
             "Fill", "Draw the chunk interior", true));
     private final NumberSetting fillOpacity = this.addSetting(new NumberSetting(
-            "Fill Opacity", "Opacity of the interior", 40.0, 10.0, 150.0, 10.0));
+            "Fill Opacity", "Opacity of the interior, 0 being invisible", 40.0, 0.0, 255.0, 5.0));
     private final NumberSetting fillRange = this.addSetting(new NumberSetting(
             "Fill Range", "Only fill chunks this close; further ones are outline only",
             6.0, 1.0, 16.0, 1.0));
