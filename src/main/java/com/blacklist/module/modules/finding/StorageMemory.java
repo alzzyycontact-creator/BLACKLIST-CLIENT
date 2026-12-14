@@ -124,7 +124,7 @@ public final class StorageMemory extends BaseModule {
    }
 
    public static boolean observingMetadata() {
-      return instance != null && instance.isEnabled() && instance.metadata.value;
+      return instance != null && instance.isEnabled() && instance.metadata.value();
    }
 
    public static int rememberedCount() {

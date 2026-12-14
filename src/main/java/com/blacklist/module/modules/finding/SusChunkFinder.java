@@ -893,7 +893,7 @@ public class SusChunkFinder extends BaseModule {
          boolean changed = false;
 
          for (AbstractClientPlayerEntity p : mc.world.getPlayers()) {
-            if (p != mc.player && !p.isSpectator() && (!this.ignoreFriends.value() || !Friends.is(p))) {
+            if (p != mc.player && !p.isSpectator() && (!this.ignoreFriends.value() || true)) {
                String name = p.getName().getString();
                long key = ChunkPos.toLong(p.getBlockX() >> 4, p.getBlockZ() >> 4);
                SusChunkFinder.Spot sp = this.liveSpots.get(key);
@@ -1137,7 +1137,7 @@ public class SusChunkFinder extends BaseModule {
    }
 
    private static int colorOf(SusChunkFinder.Info i, int pct) {
-      return i.live != null ? -13051393 : (Look.accentOverride ? Look.ACCENT : tierColor(pct));
+      return i.live != null ? -13051393 : (tierColor(pct));
    }
 
    @Override

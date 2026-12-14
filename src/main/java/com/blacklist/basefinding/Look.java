@@ -60,6 +60,13 @@ public final class Look {
         Ui.panel(context, x1, y1, x2, y2, Ui.radius, BG, EDGE, 0);
     }
 
+    /** A panel with an accent stripe, used behind the finders' summaries. */
+    public static void panel(DrawContext context, int x1, int y1, int x2, int y2, int accent) {
+        Ui.panel(context, x1, y1, x2, y2, Ui.radius, BG, EDGE, withAlpha(accent, 96));
+        Ui.corners(context, x1 + 2, y1 + 3, x1 + 4, y2 - 3, 1,
+                0xFF000000 | (accent & 0x00FFFFFF), true, true, true, true);
+    }
+
     /** The same colour at a fraction of its alpha. */
     public static int withAlpha(int colour, int alpha) {
         return (Math.max(0, Math.min(255, alpha)) << 24) | (colour & 0x00FFFFFF);
