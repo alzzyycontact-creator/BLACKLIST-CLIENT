@@ -2,6 +2,10 @@ package com.blacklist.module.modules.finding;
 
 
 
+import com.blacklist.basefinding.HudEditScreen;
+import com.blacklist.basefinding.HudPanel;
+import com.blacklist.basefinding.HudElement;
+import com.blacklist.basefinding.ActivityClues;
 import com.blacklist.basefinding.Ui;
 import com.blacklist.basefinding.SdfText;
 import com.blacklist.basefinding.Finds;
@@ -575,16 +579,13 @@ public class SusChunkFinder extends BaseModule {
    private long settingsStamp() {
       long h = 17L;
 
-      for (Setting s : this.settings) {
-         long v = 0L;
-         if (s instanceof BaseSetting.Bool b) {
-            v = b.value() ? 1L : 0L;
-         } else if (s instanceof BaseSetting.Num n) {
-            v = Double.doubleToLongBits(n.value());
-         } else if (s instanceof BaseSetting.Hue hu) {
-            v = Float.floatToIntBits(hu.hue) * 31L + Float.floatToIntBits(hu.sat) * 17L + Float.floatToIntBits(hu.val);
-         }
-
+      // The stamp only has to change when a setting does; the client's own setting type
+      // hashes that for us, so this walks those rather than unwrapping each wrapper.
+      for (com.blacklist.module.setting.Setting<?> setting : this.getSettings()) {
+         Object value = setting.getValue();
+         long v = value instanceof Number number ? Double.doubleToLongBits(number.doubleValue())
+                 : value instanceof Boolean flag ? (flag ? 1L : 0L)
+                 : value == null ? 0L : value.hashCode();
          h = h * 31L + v;
       }
 

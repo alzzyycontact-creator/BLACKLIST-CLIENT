@@ -55,6 +55,11 @@ public final class Look {
         }
     }
 
+    /** A plain panel background with an edge, used behind the larger lists. */
+    public static void plate(DrawContext context, int x1, int y1, int x2, int y2) {
+        Ui.panel(context, x1, y1, x2, y2, Ui.radius, BG, EDGE, 0);
+    }
+
     /** The same colour at a fraction of its alpha. */
     public static int withAlpha(int colour, int alpha) {
         return (Math.max(0, Math.min(255, alpha)) << 24) | (colour & 0x00FFFFFF);

@@ -2,6 +2,7 @@ package com.blacklist.module.modules.finding;
 
 
 
+import com.blacklist.basefinding.HudElement;
 import com.blacklist.basefinding.TunnelRoutePredictor;
 import com.blacklist.basefinding.DonutGoliaths;
 import com.blacklist.basefinding.SeedPockets;

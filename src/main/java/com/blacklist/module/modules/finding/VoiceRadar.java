@@ -1,6 +1,8 @@
 package com.blacklist.module.modules.finding;
 
 
+import com.blacklist.basefinding.HudEditScreen;
+import com.blacklist.basefinding.HudElement;
 import com.blacklist.basefinding.HudBox;
 import com.blacklist.module.Category;
 
