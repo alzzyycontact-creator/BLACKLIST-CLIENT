@@ -318,7 +318,6 @@ public class SusChunkFinder extends BaseModule {
       }
    }
 
-   @Override
    public List<HudElement> panels() {
       List<HudElement> l = new ArrayList<>();
       if (this.progress.value()) {
@@ -1668,7 +1667,7 @@ public class SusChunkFinder extends BaseModule {
       long last;
 
       Spot(String name, double x, double y, double z, long last) {
-         this.getName() = name;
+         this.name = name;
          this.x = x;
          this.y = y;
          this.z = z;

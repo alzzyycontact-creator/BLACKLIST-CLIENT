@@ -41,6 +41,14 @@ public final class BaseSetting {
         public BooleanSetting delegate() {
             return this.delegate;
         }
+
+        public void set(boolean value) {
+            this.delegate.setValue(value);
+        }
+
+        public void toggle() {
+            this.set(!this.value());
+        }
     }
 
     /**
