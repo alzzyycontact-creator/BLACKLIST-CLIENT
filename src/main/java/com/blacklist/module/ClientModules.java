@@ -3,6 +3,8 @@
  */
 package com.blacklist.module;
 
+import com.blacklist.module.modules.combat.FastXp;
+import com.blacklist.module.modules.finding.MediaBaseFinder;
 import com.blacklist.bot.AnchorHunter;
 import com.blacklist.bot.AreaMiner;
 import com.blacklist.bot.AutoBuilder;
@@ -265,6 +267,7 @@ public final class ClientModules {
         consumer.accept(new JumpReset());
         consumer.accept(new AutoCart());
         consumer.accept(new AntiTrap());
+        consumer.accept(new FastXp());
         consumer.accept(new AutoWeb());
         consumer.accept(new AutoTrap());
         consumer.accept(new IgnoreEntity());
@@ -450,6 +453,7 @@ public final class ClientModules {
         consumer.accept(new BaseHunter());
         consumer.accept(new SusChunkFinder());
         consumer.accept(new CaveAnalyzer());
+        consumer.accept(new MediaBaseFinder());
         consumer.accept(new SmartTunnelGuide());
         consumer.accept(new StorageMemory());
         consumer.accept(new VoiceRadar());
