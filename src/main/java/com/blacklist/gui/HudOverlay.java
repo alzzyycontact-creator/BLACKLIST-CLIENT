@@ -589,6 +589,14 @@ public final class HudOverlay {
 
     public static void render(DrawContext drawContext, boolean bl) {
         HudOverlay.k(drawContext, bl, null, false);
+        // The finders' panels are drawn after the client's own widgets so a panel placed
+        // near an edge cannot end up underneath one, and so a failure there never takes the
+        // rest of the HUD down with it.
+        try {
+            com.blacklist.basefinding.BaseModule.drawHudElements(drawContext);
+        } catch (RuntimeException ignored) {
+            // A panel that throws is skipped until the next frame rather than breaking the HUD.
+        }
     }
 
     public static void renderEditor(DrawContext drawContext, Element element, boolean bl) {

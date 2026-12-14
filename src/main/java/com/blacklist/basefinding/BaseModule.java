@@ -110,6 +110,30 @@ public abstract class BaseModule extends Module {
         return out;
     }
 
+    /**
+     * Draws every enabled module's HUD panel.
+     *
+     * <p>One pass over the registry rather than one call site per module: a finder added
+     * tomorrow shows up here with no change to the HUD, and a finder that is off draws
+     * nothing at all. Each module is given its own try because a single misbehaving panel
+     * should cost its own frame, not the whole HUD.
+     */
+    public static void drawHudElements(net.minecraft.client.gui.DrawContext context) {
+        if (context == null) {
+            return;
+        }
+        for (BaseModule module : List.copyOf(RENDERERS)) {
+            if (!module.isEnabled()) {
+                continue;
+            }
+            try {
+                module.onHud(context);
+            } catch (RuntimeException ignored) {
+                // Skipped for this frame; the next one gets a clean chance.
+            }
+        }
+    }
+
     /** Whether the module has anything to draw; lets the batch skip the begin/end entirely. */
     protected boolean hasMarks() {
         return true;
