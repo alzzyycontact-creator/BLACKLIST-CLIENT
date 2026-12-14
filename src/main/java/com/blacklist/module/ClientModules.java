@@ -3,6 +3,7 @@
  */
 package com.blacklist.module;
 
+import com.blacklist.module.modules.finding.SoundDetector;
 import com.blacklist.module.modules.combat.FastXp;
 import com.blacklist.module.modules.finding.MediaBaseFinder;
 import com.blacklist.bot.AnchorHunter;
@@ -454,6 +455,7 @@ public final class ClientModules {
         consumer.accept(new SusChunkFinder());
         consumer.accept(new CaveAnalyzer());
         consumer.accept(new MediaBaseFinder());
+        consumer.accept(new SoundDetector());
         consumer.accept(new SmartTunnelGuide());
         consumer.accept(new StorageMemory());
         consumer.accept(new VoiceRadar());
