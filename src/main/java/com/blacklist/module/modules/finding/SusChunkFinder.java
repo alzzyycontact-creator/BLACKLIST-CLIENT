@@ -4,7 +4,6 @@ package com.blacklist.module.modules.finding;
 
 import com.blacklist.basefinding.HudEditScreen;
 import com.blacklist.basefinding.HudPanel;
-import com.blacklist.basefinding.HudElement;
 import com.blacklist.basefinding.ActivityClues;
 import com.blacklist.basefinding.Ui;
 import com.blacklist.basefinding.SdfText;
@@ -318,22 +317,6 @@ public class SusChunkFinder extends BaseModule {
       }
    }
 
-   public List<HudElement> panels() {
-      List<HudElement> l = new ArrayList<>();
-      if (this.progress.value()) {
-         l.add(this.pProgress);
-      }
-
-      if (this.regionMap.value()) {
-         l.add(this.pMap);
-      }
-
-      if (this.indicator.value()) {
-         l.add(this.pIndicator);
-      }
-
-      return l;
-   }
 
    public SusChunkFinder() {
       super("Sus Chunk Finder", "Scores chunks by how much a player has built in them", Category.RENDER);

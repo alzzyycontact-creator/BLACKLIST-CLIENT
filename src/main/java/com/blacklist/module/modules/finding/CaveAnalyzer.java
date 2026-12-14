@@ -128,9 +128,6 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
       super("Cave Analyzer", "Analyzes caves for signs of a hidden base", Category.RENDER);
    }
 
-   public List<HudElement> panels() {
-      return this.statusHud.value() ? List.of(this) : List.of();
-   }
 
    @Override
    public BaseSetting.Num hudX() {

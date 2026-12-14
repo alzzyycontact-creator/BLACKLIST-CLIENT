@@ -30,9 +30,6 @@ public final class LightDebug extends BaseModule implements HudElement {
       super("Light Debug", "Shows the light level of every block around you", Category.RENDER);
    }
 
-   public List<HudElement> panels() {
-      return this.statusHud.value() ? List.of(this) : List.of();
-   }
 
    @Override
    public BaseSetting.Num hudX() {
