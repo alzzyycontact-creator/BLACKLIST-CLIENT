@@ -5,7 +5,10 @@ import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Panel Menu columns must survive a profile save/load round trip. */
+/**
+ * The Panel Menu is gone, but its saved column map is still written and read so an old
+ * profile survives a round trip instead of being rejected. This pins that behaviour.
+ */
 class MenuPreferencesPanelColumnsTest {
     @Test void roundTripsDraggedPanelColumns() {
         MenuPreferences saved = new MenuPreferences();

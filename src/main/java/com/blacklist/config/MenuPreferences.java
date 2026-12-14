@@ -228,6 +228,16 @@ public final class MenuPreferences {
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
         jsonObject.addProperty("clickGuiLayout", this.clickGuiLayout);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
+        JsonObject panelColumns = new JsonObject();
+        this.panelColumns.forEach((category, position) -> {
+            if (category == null || position == null || position.length != 2) return;
+            JsonArray pair = new JsonArray();
+            pair.add(position[0]);
+            pair.add(position[1]);
+            panelColumns.add(category, pair);
+        });
+        jsonObject.add("panelColumns", panelColumns);
+        jsonObject.addProperty("panelColumnsRevision", (Number)PANEL_COLUMNS_REVISION);
         jsonObject.addProperty("clickGuiAnimation", this.clickGuiAnimation);
         jsonObject.addProperty("clickGuiCloseAnimation", this.clickGuiCloseAnimation);
         jsonObject.addProperty("clickGuiDuration", (Number)this.clickGuiDuration);
@@ -390,20 +400,48 @@ public final class MenuPreferences {
             }
             if (jsonObject.has("clickGuiLayout") && layoutRev >= 1) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
+                // Only one layout exists now, so anything a saved config names that is not
+                // it - "Panel Menu", "Cillops Panels", and the older names alike - lands on
+                // the default. The field is still read so an old profile loads without
+                // complaint rather than being discarded whole.
                 if (CLICK_GUI_LAYOUTS.contains(string2)) {
                     menuPreferences.clickGuiLayout = string2;
-                } else if (layoutRev == 1 && "Cillops Panels".equals(string2)) {
-                    // Preserve an explicitly selected panel when upgrading.
-                    menuPreferences.clickGuiLayout = "Panel Menu";
                 }
-                // Older classic/glass/category layouts fall back to Classic Menu.
             }
         }
         catch (RuntimeException runtimeException) {
             // empty catch block
         }
-        // The Panel Menu is gone, so its saved column positions are no longer read. An
-        // old config still carries the key; ignoring it is what keeps that config loadable.
+        try {
+            JsonObject panelColumns = jsonObject.has("panelColumns") ? jsonObject.getAsJsonObject("panelColumns") : null;
+            int revision = 0;
+            try {
+                revision = jsonObject.get("panelColumnsRevision").getAsInt();
+            }
+            catch (RuntimeException runtimeException) {
+                // empty catch block
+            }
+            if (panelColumns != null && revision >= PANEL_COLUMNS_REVISION
+                    && panelColumns.size() <= 32) {
+                for (Map.Entry<String, JsonElement> entry : panelColumns.entrySet()) {
+                    String category = entry.getKey();
+                    if (category == null || category.isEmpty() || category.length() > 32) continue;
+                    boolean known = false;
+                    for (com.blacklist.gui.ModuleCategory candidate : com.blacklist.gui.ModuleCategory.values()) {
+                        if (candidate.name().equals(category)) { known = true; break; }
+                    }
+                    if (!known) continue;
+                    JsonArray pair = entry.getValue().getAsJsonArray();
+                    if (pair.size() != 2) continue;
+                    int x = pair.get(0).getAsInt(), y = pair.get(1).getAsInt();
+                    if (Math.abs(x) > PANEL_COLUMN_LIMIT || Math.abs(y) > PANEL_COLUMN_LIMIT) continue;
+                    menuPreferences.panelColumns.put(category, new int[]{x, y});
+                }
+            }
+        }
+        catch (RuntimeException runtimeException) {
+            menuPreferences.panelColumns.clear();
+        }
         try {
             string2 = Profiles.text(jsonObject, "clickGuiAnimation", 16);
             if (ClickGuiMotion.OPEN.contains(string2)) {

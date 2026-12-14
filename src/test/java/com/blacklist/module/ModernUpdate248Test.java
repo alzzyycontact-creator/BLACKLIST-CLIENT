@@ -101,23 +101,25 @@ class ModernUpdate248Test {
         assertFalse(LegitMode.keeps(jumpReset));
     }
 
+    /**
+     * The ClickGUI has one layout now: the Panel Menu was removed at the owner's request,
+     * so every name an older config could carry has to land on Classic Menu rather than
+     * resurrecting a screen that is no longer drawn.
+     */
     @Test
-    void clickGuiDefaultsToClassicAndPersistsBothMenuChoices() {
+    void clickGuiHasOneLayoutAndOldNamesFallBackToIt() {
         MenuPreferences fresh = new MenuPreferences();
         assertEquals("Classic Menu", fresh.clickGuiLayout);
-        assertEquals(List.of("Classic Menu", "Panel Menu"), MenuPreferences.CLICK_GUI_LAYOUTS);
+        assertEquals(List.of("Classic Menu"), MenuPreferences.CLICK_GUI_LAYOUTS);
         assertEquals("Classic Menu", MenuPreferences.load(fresh.save()).clickGuiLayout);
-
-        fresh.clickGuiLayout = "Panel Menu";
-        assertEquals("Panel Menu", MenuPreferences.load(fresh.save()).clickGuiLayout);
 
         JsonObject old = new JsonObject();
         old.addProperty("clickGuiLayoutRevision", 1);
-        old.addProperty("clickGuiLayout", "Cillops Panels");
-        assertEquals("Panel Menu", MenuPreferences.load(old).clickGuiLayout);
-        for (String former : List.of("Classic", "Liquid Glass", "Category Panels")) {
+        for (String former : List.of("Panel Menu", "Cillops Panels", "Classic",
+                "Liquid Glass", "Category Panels")) {
             old.addProperty("clickGuiLayout", former);
-            assertEquals("Classic Menu", MenuPreferences.load(old).clickGuiLayout);
+            assertEquals("Classic Menu", MenuPreferences.load(old).clickGuiLayout,
+                    "a saved " + former + " must not come back");
         }
         old.addProperty("clickGuiLayoutRevision", 0);
         old.addProperty("clickGuiLayout", "Cillops Panels");
