@@ -64,7 +64,7 @@ public final class SoundDetector extends BaseModule {
         }
         Vec3d at = new Vec3d(packet.getX(), packet.getY(), packet.getZ());
         double limit = detector.range.value();
-        if (player.getPos().squaredDistanceTo(at) > limit * limit) {
+        if (player.squaredDistanceTo(at) > limit * limit) {
             return;
         }
         SoundEvent sound = packet.getSound().value();
