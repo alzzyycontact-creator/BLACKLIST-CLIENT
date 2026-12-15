@@ -48,7 +48,7 @@ public final class QuitConfirmationScreen extends ConfirmScreen {
     private static final class Action extends ButtonWidget {
         private final String icon; private final boolean primary;
         Action(int x, int y, int w, String text, String icon, boolean primary, Runnable action) {
-            super(x, y, w, 28, Text.literal(text), b -> action.run(), DEFAULT_NARRATION_SUPPLIER);
+            super(x, y, w, 28, net.minecraft.text.Text.literal(text), b -> action.run(), DEFAULT_NARRATION_SUPPLIER);
             this.icon = icon; this.primary = primary;
         }
         @Override protected void drawIcon(DrawContext ctx, int mx, int my, float delta) {
