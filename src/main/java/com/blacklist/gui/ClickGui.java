@@ -278,6 +278,36 @@ implements WorkspaceHost {
         return gui;
     }
 
+    public void reviewPanelInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        var target = this.modern.reviewFirstPanelModule();
+        boolean before = target.module().isEnabled();
+        var point = this.H.transformPosition((float)target.x(), (float)target.y(), new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() == before) throw new IllegalStateException("Panel toggle input did not reach module");
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() != before) throw new IllegalStateException("Panel toggle could not restore state");
+        BlacklistLog.info("Review", "Real transformed panel toggle input passed");
+    }
+
+    public void reviewSettingsInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        this.J.layout();
+        var choice = this.J.content.stream().filter(c -> c instanceof com.blacklist.gui.component.ThemeChoice).findFirst().orElseThrow();
+        this.J.smokeReveal(choice);
+        boolean before = MenuServices.preferences().clickGuiLight;
+        var point = this.H.transformPosition(choice.x + choice.width * (before ? .75f : .25f), choice.y + 15f, new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (MenuServices.preferences().clickGuiLight == before) throw new IllegalStateException("Settings theme input failed");
+        var restore = this.H.transformPosition(choice.x + choice.width * (before ? .25f : .75f), choice.y + 15f, new Vector2f());
+        click = new Click(restore.x, restore.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (MenuServices.preferences().clickGuiLight != before) throw new IllegalStateException("Settings theme did not restore");
+        BlacklistLog.info("Review", "Real transformed Settings theme input passed in {}", MenuServices.preferences().clickGuiLayout);
+    }
+
     public void reviewVerifyBounds() {
         if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
         if (this.settingsWorkspaceVisible()) {
@@ -285,6 +315,10 @@ implements WorkspaceHost {
             if (view.contentLeft < view.frame.left() || view.contentRight > view.frame.right()
                     || view.contentTop < view.frame.top() + 30 || view.contentBottom <= view.contentTop)
                 throw new IllegalStateException("Settings content outside its frame");
+            for (var tab : view.tabs) {
+                if (view.showTitle() && view.titleY() < tab.y + tab.height + 2)
+                    throw new IllegalStateException("Settings title overlaps tabs");
+            }
             for (var component : view.content) {
                 if (component.visible && (component.x < view.frame.contentX()
                         || component.x + component.width > view.frame.right()))

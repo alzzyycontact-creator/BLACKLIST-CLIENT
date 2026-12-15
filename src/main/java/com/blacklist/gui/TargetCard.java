@@ -247,6 +247,10 @@ public final class TargetCard {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     private static void G(DrawContext drawContext, int n, int n2, LivingEntity livingEntity, String string, float f, float f2, float f3, double d, double d2, double d3, double d4, boolean bl) {
+        if (WyvernHud.active()) {
+            WyvernHud.target(drawContext, n, n2, livingEntity, string, f, f2, f3, d, d2, d3, d4);
+            return;
+        }
         MinecraftClient minecraftClient = MinecraftClient.getInstance();
         TargetHUD targetHUD = ControlServices.module(TargetHUD.class);
         int n3 = 224;

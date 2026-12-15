@@ -62,6 +62,10 @@ public final class GuiReviewSmoke {
                 screenshot = "review-" + NAMES[scene] + ".png";
                 BlacklistLog.info("Review", "Rendered actual GUI scene {} at {}x{}", NAMES[scene], client.getWindow().getFramebufferWidth(), client.getWindow().getFramebufferHeight());
             }
+            if (ticks == 19 && client.currentScreen instanceof ClickGui gui) {
+                if (scene == 1) gui.reviewPanelInput();
+                if (scene == 3 || scene == 6 || scene == 8) gui.reviewSettingsInput();
+            }
             if (ticks >= 24) {
                 ticks = 0;
                 if (++scene == NAMES.length) {
@@ -78,6 +82,7 @@ public final class GuiReviewSmoke {
             var hud = HudModule.getInstance();
             if (hud == null) throw new IllegalStateException("HUD module missing");
             hud.setEnabled(true); hud.style.setValue("Wyvern Modern");
+            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.TargetHUD.class).setEnabled(true);
             LoaderWorkspace.get().getModule(VisualFusion.class).setEnabled(true);
             scene = 12; ticks = 0;
         } else if (scene >= 12 && scene <= 15) {

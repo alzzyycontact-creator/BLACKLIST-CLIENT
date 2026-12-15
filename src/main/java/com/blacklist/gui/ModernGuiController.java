@@ -379,6 +379,16 @@ final class ModernGuiController {
         search.height = 22;
     }
 
+    record ReviewTarget(Module module, double x, double y) { }
+    ReviewTarget reviewFirstPanelModule() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        ModuleCategory category = ModuleCategory.COSMETICS;
+        int[] bounds = panelBounds.get(category);
+        List<Module> modules = bridge.modulesFor(category, bridge.searchQuery());
+        if (bounds == null || modules.isEmpty()) throw new IllegalStateException("Panel module hit target unavailable");
+        return new ReviewTarget(modules.getFirst(), bounds[0] + bounds[2] / 2.0, bounds[1] + 37.0);
+    }
+
     void showCategory() { nocturneHome = false; }
 
     void reviewHome(boolean home) {
