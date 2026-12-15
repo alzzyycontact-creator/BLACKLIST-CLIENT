@@ -65,7 +65,10 @@ jobs:
           def store(key,path):
               p=Path(path)
               if not p.is_file():return
-              if p.stat().st_size>45000000:raise RuntimeError('Evidence too large: '+str(p))
+              if p.stat().st_size>45000000:
+                  if key=='screenshots':
+                      print('Screenshot archive exceeds Git-blob budget; retained in Actions artifact',flush=True);return
+                  raise RuntimeError('Evidence too large: '+str(p))
               result=subprocess.check_output(['gh','api','--method','POST','repos/${{ github.repository }}/git/blobs','--input','-'],input=json.dumps({'encoding':'base64','content':base64.b64encode(p.read_bytes()).decode()}).encode())
               evidence[key]=json.loads(result)['sha'];print(key,evidence[key],flush=True)
               with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(key+'='+evidence[key]+'\n')
