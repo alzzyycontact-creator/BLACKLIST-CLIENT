@@ -111,7 +111,8 @@ jobs:
           screenshots = Path('run/screenshots')
           if screenshots.exists():
               import tarfile
-              with tarfile.open('/tmp/package-screenshots.tgz','w:gz') as tar: tar.add(screenshots,arcname='screenshots')
+              with tarfile.open('/tmp/package-screenshots.tgz','w:gz') as tar:
+                  for image in screenshots.glob('review-*.png'): tar.add(image,arcname='screenshots/' + image.name)
               if Path('/tmp/package-screenshots.tgz').stat().st_size < 40000000: store('screenshots','/tmp/package-screenshots.tgz')
           if Path('package-review.mp4').exists() and Path('package-review.mp4').stat().st_size < 40000000:
               store('reviewvideo', 'package-review.mp4')
