@@ -53,12 +53,13 @@ jobs:
             python3 tools/vamp-showcase/encode.py
           fi
       - name: Save diagnostics and actual evidence
+        id: evidence
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import json,base64,subprocess,tarfile
+          import json,base64,subprocess,tarfile,os
           from pathlib import Path
           evidence={}
           def store(key,path):
@@ -67,6 +68,7 @@ jobs:
               if p.stat().st_size>45000000:raise RuntimeError('Evidence too large: '+str(p))
               result=subprocess.check_output(['gh','api','--method','POST','repos/${{ github.repository }}/git/blobs','--input','-'],input=json.dumps({'encoding':'base64','content':base64.b64encode(p.read_bytes()).decode()}).encode())
               evidence[key]=json.loads(result)['sha'];print(key,evidence[key],flush=True)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(key+'='+evidence[key]+'\n')
           for key,path in [('build','vamp-original-build.log'),('client','vamp-original-client.log'),('video','vamp-original-showcase.mp4'),('chapters','vamp-original-chapters.json'),('source','.cache/vamp-original/showcase-source-verification.json')]:store(key,path)
           with tarfile.open('vamp-original-screenshots.tgz','w:gz') as t:
               for p in Path('.cache/vamp-original/run/screenshots').glob('showcase-*.png'):t.add(p,arcname=p.name)
@@ -74,6 +76,9 @@ jobs:
           print('VAMP_EVIDENCE '+json.dumps(evidence),flush=True)
           Path('vamp-original-evidence.json').write_text(json.dumps(evidence,indent=2))
           PY
+      - name: 'Vamp evidence build=${{ steps.evidence.outputs.build }} client=${{ steps.evidence.outputs.client }} video=${{ steps.evidence.outputs.video }} chapters=${{ steps.evidence.outputs.chapters }} source=${{ steps.evidence.outputs.source }} screenshots=${{ steps.evidence.outputs.screenshots }}'
+        if: always()
+        run: echo 'Capture diagnostics stored as Git blobs.'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
