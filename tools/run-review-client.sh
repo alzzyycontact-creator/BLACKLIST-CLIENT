@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
 # Records the real Minecraft framebuffer. X11 root capture can be entirely black
 # under llvmpipe/Xvfb despite successful OpenGL rendering; never deliver it as proof.
-set -uo pipefail
+set -euo pipefail
 command -v ffmpeg >/dev/null 2>&1 || { echo 'Review encoder missing' >&2; exit 1; }
 ./gradlew runClient --no-daemon --console=plain
-status=$?
-if [ "$status" -ne 0 ]; then exit "$status"; fi
 python3 - <<'PY'
 from pathlib import Path
 base = Path('run/screenshots/review-frames')
 rows = [line.split('\t') for line in (base/'timestamps.tsv').read_text().splitlines()]
+# Screenshot writes are asynchronous; shutdown can cancel the final queued
+# save after its ledger entry. Omit only an unwritten tail, never an interior gap.
+queued = len(rows)
+while rows and not (base / rows[-1][1]).is_file():
+    rows.pop()
 assert len(rows) > 30, f'Only {len(rows)} actual frames captured'
+if len(rows) != queued:
+    print(f'Omitted {queued - len(rows)} unwritten shutdown-tail frame(s)')
 with (base/'frames.concat').open('w') as out:
     for i, (stamp, name) in enumerate(rows):
         assert (base/name).is_file(), f'Missing actual framebuffer {name}'
