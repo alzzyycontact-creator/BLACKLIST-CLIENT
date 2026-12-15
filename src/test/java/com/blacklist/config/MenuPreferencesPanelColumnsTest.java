@@ -58,7 +58,7 @@ class MenuPreferencesPanelColumnsTest {
 
         MenuPreferences loaded = MenuPreferences.load(json);
         assertTrue(loaded.panelColumns.isEmpty(), "columns without a revision field must be ignored");
-        json.addProperty("panelColumnsRevision", 1);
+        json.addProperty("panelColumnsRevision", 2);
         assertTrue(MenuPreferences.load(json).panelColumns.isEmpty(), "old single-row geometry must reset");
     }
 

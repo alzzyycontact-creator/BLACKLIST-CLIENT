@@ -14,17 +14,22 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
       - name: Compile, test and remap with Fabric Loom
         id: build
         shell: bash
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew build --no-daemon --console=plain 2>&1 | tee package-build.log
+          for attempt in 1 2 3; do
+            ./gradlew build --no-daemon --console=plain 2>&1 | tee package-build.log && break
+            if ! grep -q '429\|Too Many Requests\|Could not GET' package-build.log || [ "$attempt" = 3 ]; then exit 1; fi
+            sleep $((attempt * 30))
+          done
       - name: Verify distribution contents
         if: success()
         shell: bash
@@ -42,6 +47,7 @@ jobs:
               assert z.read('blacklist.accesswidener').splitlines()[0].endswith(b'intermediary')
               for cls in ['module/modules/player/AntiFarmLag', 'module/modules/render/VisualFusion', 'gui/WyvernHud', 'gui/ImportedMenuGeometry']:
                   assert 'com/blacklist/' + cls + '.class' in names, cls
+              assert 'com/blacklist/module/modules/render/SwordInspect.class' not in names
               assert not any('/roblox/' in n or 'HeadlessKorblox' in n or 'RobloxAvatarMixin' in n or 'RivalsHud' in n for n in names)
               assert 'assets/blacklist-client/models/hats/shakespeare.bin' in names
               assert not any('models/hats/' in n and any(t in n for t in ['dominus', 'valkyrie', 'fedora', 'void_star', 'horns.bin', 'horns.png']) for n in names)

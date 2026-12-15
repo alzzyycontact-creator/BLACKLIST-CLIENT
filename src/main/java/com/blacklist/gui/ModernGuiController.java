@@ -517,12 +517,12 @@ final class ModernGuiController {
             search.visible = false;
             WorkspaceView view = bridge.activePageView();
             if (view != null) {
-                int viewTop = winY + 76;
-                int subBottom = winY + winH - 20;
+                int viewTop = winY + 36;
+                int subBottom = winY + winH - 36;
                 WorkspaceLayout viewFrame = new WorkspaceLayout(
                         winX + 8, viewTop, winW - 16, Math.max(80, subBottom - viewTop),
                         winX + 16, winX + winW - 14,
-                        viewTop + 8, subBottom,
+                        viewTop + 36, subBottom,
                         winX + 16, true);
                 view.resize(viewFrame);
             }
@@ -1194,14 +1194,14 @@ final class ModernGuiController {
     }
 
     private void renderEmbeddedSubPage(DrawContext ctx, int mouseX, int mouseY, float delta, int acc, String page) {
-        drawPillButton(ctx, winX + 12, winY + 42, 76, 22, "Modules", "arrow-left", false, mouseX, mouseY, acc, () -> {
+        drawPillButton(ctx, winX + 12, winY + winH - 27, 76, 22, "Modules", "arrow-left", false, mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CLICK);
             bridge.openPage("Modules");
         });
 
         WorkspaceView view = bridge.activePageView();
         if (view != null) {
-            ctx.enableScissor(winX + 8, winY + 76, winX + winW - 8, winY + winH - 20);
+            ctx.enableScissor(winX + 8, winY + 36, winX + winW - 8, winY + winH - 36);
             try {
                 view.render(ctx, mouseX, mouseY, delta);
             } finally {
