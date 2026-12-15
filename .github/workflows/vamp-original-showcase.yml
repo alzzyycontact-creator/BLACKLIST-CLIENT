@@ -1,0 +1,82 @@
+name: Original Vamp visual showcase
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Retrieve owner-supplied source and add capture-only harness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache
+          gh api repos/${{ github.repository }}/git/blobs/fec3e9b5689c32802382d959191fec64a0a3bb59 --jq .content | base64 -d > .cache/vamp-original.zip
+          python3 tools/vamp-showcase/prepare.py
+      - name: Install recorder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Build supplied Vamp without BlackList
+        working-directory: .cache/vamp-original
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew build -Ploom_version=1.17.21 -Ploader_version=0.19.5 --no-daemon --console=plain 2>&1 | tee ../../vamp-original-build.log
+      - name: Run original modules one at a time in a disposable world
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          JAVA_TOOL_OPTIONS: '-Dvamp.showcase=true'
+        working-directory: .cache/vamp-original
+        run: |
+          set -o pipefail
+          timeout 1100s xvfb-run -a -s "-screen 0 1024x768x24" ./gradlew runClient -Ploom_version=1.17.21 -Ploader_version=0.19.5 --no-daemon --console=plain 2>&1 | tee ../../vamp-original-client.log
+          test -s run/showcase-evidence/PASS
+      - name: Encode actual framebuffer with original timing
+        if: always()
+        run: |
+          if test -f .cache/vamp-original/run/showcase-evidence/frames.tsv; then
+            python3 tools/vamp-showcase/encode.py
+          fi
+      - name: Save diagnostics and actual evidence
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,base64,subprocess,tarfile
+          from pathlib import Path
+          evidence={}
+          def store(key,path):
+              p=Path(path)
+              if not p.is_file():return
+              if p.stat().st_size>45000000:raise RuntimeError('Evidence too large: '+str(p))
+              result=subprocess.check_output(['gh','api','--method','POST','repos/${{ github.repository }}/git/blobs','--input','-'],input=json.dumps({'encoding':'base64','content':base64.b64encode(p.read_bytes()).decode()}).encode())
+              evidence[key]=json.loads(result)['sha'];print(key,evidence[key],flush=True)
+          for key,path in [('build','vamp-original-build.log'),('client','vamp-original-client.log'),('video','vamp-original-showcase.mp4'),('chapters','vamp-original-chapters.json'),('source','.cache/vamp-original/showcase-source-verification.json')]:store(key,path)
+          with tarfile.open('vamp-original-screenshots.tgz','w:gz') as t:
+              for p in Path('.cache/vamp-original/run/screenshots').glob('showcase-*.png'):t.add(p,arcname=p.name)
+          store('screenshots','vamp-original-screenshots.tgz')
+          print('VAMP_EVIDENCE '+json.dumps(evidence),flush=True)
+          Path('vamp-original-evidence.json').write_text(json.dumps(evidence,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-vamp-showcase
+          path: |
+            vamp-original-*.log
+            vamp-original-*.mp4
+            vamp-original-*.json
+            vamp-original-screenshots.tgz
