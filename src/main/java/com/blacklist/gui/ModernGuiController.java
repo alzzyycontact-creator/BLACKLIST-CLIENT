@@ -192,11 +192,11 @@ final class ModernGuiController {
     }
 
     static boolean isPanelsLayout(MenuPreferences prefs) {
-        return prefs != null && ("Category Panels".equals(prefs.clickGuiLayout) || isCillopsLayout(prefs));
+        return false; // Retired layout; old profile values migrate to Eclipse.
     }
 
     static boolean isCillopsLayout(MenuPreferences prefs) {
-        return prefs != null && ("Panel Menu".equals(prefs.clickGuiLayout) || "Cillops Panels".equals(prefs.clickGuiLayout));
+        return false; // Panel Menu removed at owner request.
     }
 
     /** Applies the profile's saved Panel Menu column positions on first use. */
@@ -332,7 +332,7 @@ final class ModernGuiController {
     private int nocturneBodyTop;
 
     private static boolean isNocturne(MenuPreferences prefs) {
-        return prefs != null && "Nocturne Menu".equals(prefs.clickGuiLayout);
+        return prefs != null && prefs.eclipse();
     }
 
     private void setMenuLayout(String name) {
@@ -359,7 +359,7 @@ final class ModernGuiController {
             glassInspectorActive = false;
         });
         drawBrand(ctx, winX + 10, winY + 5, 24);
-        if (!compact) FontManager.uiDraw(ctx, nocturne ? "Nocturne" : "Panels", winX + 38, winY + 13, Theme.TEXT, FontManager.Role.HELP);
+        if (!compact) FontManager.uiDraw(ctx, "Eclipse", winX + 38, winY + 13, Theme.TEXT, FontManager.Role.HELP);
         int pitch = compact ? 20 : 24;
         int right = winX + winW - 26;
         drawIconChip(ctx, right, winY + 6, compact ? 18 : 20, 22, "x", false, mx, my, acc, bridge::closeGui);
@@ -372,8 +372,8 @@ final class ModernGuiController {
         right -= compact ? 44 : 55;
         drawPillButton(ctx, right, winY + 5, compact ? 42 : 51, 24, "Classic", "", false, mx, my, acc, () -> setMenuLayout("Classic Menu"));
         right -= compact ? 48 : 60;
-        drawPillButton(ctx, right, winY + 5, compact ? 46 : 56, 24, nocturne ? "Panels" : compact ? "Noc." : "Nocturne", "", false, mx, my, acc,
-                () -> setMenuLayout(nocturne ? "Panel Menu" : "Nocturne Menu"));
+        drawPillButton(ctx, right, winY + 5, compact ? 46 : 56, 24, "Home", "", false, mx, my, acc,
+                () -> { nocturneHome = true; bridge.openPage("Modules"); });
         TextField search = bridge.searchField();
         if (search.visible) search.render(ctx, mx, my);
     }
@@ -449,12 +449,12 @@ final class ModernGuiController {
         // character is a real skin/cosmetics renderer, not a decorative image.
         int stageX = winX + winW + 6;
         int stageW = Math.min(bridge.viewportWidth() - stageX - 16, Math.round(bridge.viewportWidth() * .24f));
-        if (stageW >= 100) {
+        if (stageW >= 100 && MenuServices.preferences().eclipsePlayerPreview) {
             // Match the reference: character beside the pane, not at the far edge.
             // Native skin extraction reserves substantial anchor/headroom space.
             playerStageX = stageX; playerStageY = winY - Math.round(winH * .40f);
             playerStageW = stageW; playerStageH = Math.round(winH * 1.32f);
-            playerPreview.draw(ctx, playerStageX, playerStageY, playerStageW, playerStageH, mx, my, 0xFFDCDCE2);
+            playerPreview.draw(ctx, playerStageX, playerStageY, playerStageW, playerStageH, MenuServices.preferences().eclipseFollowMouse ? mx : playerStageX + playerStageW / 2, MenuServices.preferences().eclipseFollowMouse ? my : playerStageY + (int)(playerStageH * .42), 0xFFDCDCE2);
         }
         GlassUi.shadow(ctx, winX, winY, winW, winH, 9);
         GlassUi.round(ctx, winX, winY, winW, winH, 9, light ? 0xF3E9E9EC : 0xF2242528);
@@ -468,7 +468,7 @@ final class ModernGuiController {
             else if (!nocturneHome) { nocturneHome = true; glassListScroll = 0; bridge.searchField().value = ""; bridge.searchField().focused = true; bridge.searchField().paste(""); }
             else bridge.closeGui();
         }, null));
-        String title = nocturneHome ? "BlackList" : bridge.category().label;
+        String title = nocturneHome ? "Eclipse" : bridge.category().label;
         int titleWidth = bridge.searchField().x - winX - 45;
         FontManager.uiDraw(ctx, FontManager.uiEllipsis(title, titleWidth, FontManager.Role.TITLE), winX + 39, winY + 10, light ? 0xFF25262B : 0xFFF3F3F5, FontManager.Role.TITLE);
         FontManager.uiDraw(ctx, nocturneHome ? "Choose a category" : switch (bridge.category()) { case VISUALS, COSMETICS -> "Looks & effects"; case COMBAT -> "Combat & aim"; case MOVEMENT -> "Movement & travel"; case BASE_FINDING -> "Finders & activity"; default -> "Modules & settings"; }, winX + 40, winY + 24, 0xFFA4A4AD, FontManager.Role.HELP);
@@ -828,9 +828,9 @@ final class ModernGuiController {
         });
 
         rx -= 62;
-        drawPillButton(ctx, rx, topY, 58, 24, "Panels", "panels-top-left", false, mouseX, mouseY, acc, () -> {
+        drawPillButton(ctx, rx, topY, 58, 24, "Eclipse", "sparkles", false, mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CATEGORY);
-            MenuServices.preferences().clickGuiLayout = "Panel Menu";
+            MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
             MenuServices.savePreferencesLater();
         });
     }
@@ -1475,7 +1475,7 @@ final class ModernGuiController {
         // Active/Favorites are aggregate views, not real categories. Rendering them
         // as columns repeats modules. They remain available in Classic/Nocturne.
         List<ModuleCategory> cats = bridge.visibleCategories().stream()
-                .filter(c -> c != ModuleCategory.ACTIVE && c != ModuleCategory.FAVORITES).toList();
+                .filter(c -> c != ModuleCategory.FAVORITES).toList();
         // All categories stay on a single responsive canvas. No second page/arrows.
         List<ImportedMenuGeometry.Cell> cells = ImportedMenuGeometry.panels(winW - 12, winH - 66, cats.size());
         for (int i = 0; i < cats.size(); i++) {

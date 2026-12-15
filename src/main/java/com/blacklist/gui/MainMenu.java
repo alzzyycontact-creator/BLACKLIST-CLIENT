@@ -88,8 +88,6 @@ implements DashboardScreen, ClientInterfaceScreen {
     private boolean Q;
     private boolean S;
 
-    private boolean donutDragging, donutMoved;
-    private double donutPressX, donutPressY, donutGrabX, donutGrabY;
     private boolean firstFrameLogged;
     private boolean launchHold;
     private long launchHoldStarted;
@@ -128,19 +126,21 @@ implements DashboardScreen, ClientInterfaceScreen {
         this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.multiplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new MultiplayerScreen((Screen)this)), this.n.navigation(1)));
         this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.online"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new RealmsMainScreen((Screen)this)), this.n.navigation(2)));
         this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Minecraft Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V((Screen)new OptionsScreen((Screen)this, this.client.options)), this.n.navigation(3)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client"), MainMenuButton.Kind.SECONDARY, () -> this.V(new ClickGui(this)), this.n.navigation(4)));
+        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V(ClickGui.settings(this, "Interface")), this.n.navigation(4)));
         MainMenuButton quit = this.addDrawableChild(new MainMenuButton(Text.literal("Quit Game"), MainMenuButton.Kind.QUIET, this::confirmQuit, this.n.navigation(5)));
         quit.content = ctx -> QuitConfirmationScreen.drawAction(ctx, quit.getX(), quit.getY(), quit.getWidth(), quit.getHeight(), "Quit Game", "power", quit.isHovered(), false, quit.opacity());
+        String[] navIcons = {"box", "servers", "crown", "settings", "settings", "power"};
+        int navIndex = 0;
+        for (var element : children()) if (element instanceof MainMenuButton button) {
+            final int index = navIndex++;
+            if (index < navIcons.length) button.content = ctx -> com.blacklist.gui.menu.HomeMenuStyle.action(ctx,
+                    button.getX(), button.getY(), button.getWidth(), button.getHeight(), button.getMessage().getString(),
+                    navIcons[index], button.highlight(), index == 4 || index == 5, button.opacity());
+        }
         MenuPlayerPresentation.Layout layout = MenuPlayerPreview.layout(this.n);
-        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), layout.visible() ? layout.name() : this.n.account()));
+        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), layout.visible() ? new MainMenuLayout.Box(Math.max(this.width / 2, (int)(this.width * .68)), Math.max(54, (int)(this.height * .14)), Math.min(100, this.width / 4), 24) : this.n.account()));
         this.h.content = drawContext -> {
-            String string = FontManager.ellipsis(this.client.getSession().getUsername(), this.h.getWidth() - 32, FontManager.Weight.SEMIBOLD);
-            int n = FontManager.width(string, FontManager.Weight.SEMIBOLD);
-            int n2 = this.h.getX() + (this.h.getWidth() - n - 14) / 2;
-            FontManager.draw(drawContext, string, n2, this.h.getY() + 4, ColorUtil.fade(-1513240, this.h.opacity()), FontManager.Weight.SEMIBOLD);
-            UiIcons.draw(drawContext, UiIcons.named("chevron-down"), n2 + n + 5, this.h.getY() + 4, 9, ColorUtil.fade(-5592406, this.h.opacity()));
-            double d = this.h.highlight();
-            MainMenuButton.rule(drawContext, (float)this.h.getX() + (float)this.h.getWidth() / 2.0f, this.h.getY() + 17, (float)(20.0 + (double)(n + 14 - 20) * d), ColorUtil.fade(ColorUtil.mix(-11447983, -4342339, d), this.h.opacity()));
+            com.blacklist.gui.menu.HomeMenuStyle.account(drawContext, this.h.getX(), this.h.getY(), this.h.getWidth(), this.h.getHeight(), this.client.getSession().getUsername(), this.h.highlight(), this.h.opacity());
         };
         for (Element element : this.children()) {
             MainMenuButton mainMenuButton;
@@ -165,21 +165,10 @@ implements DashboardScreen, ClientInterfaceScreen {
     /** Exercise production pointer paths without executing the destructive quit action. */
     public void reviewHomeInput() {
         if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
-        double oldX = this.l().mainMenuDonutX, oldY = this.l().mainMenuDonutY;
-        double x = donutX() + donutSize() / 2.0, y = donutY() + donutSize() / 2.0;
-        var click = new Click(x, y, new net.minecraft.client.input.MouseInput(0, 0));
-        this.mouseClicked(click, false);
-        var dragged = new Click(x - 40, y - 30, new net.minecraft.client.input.MouseInput(0, 0));
-        this.mouseDragged(dragged, -40, -30); this.mouseReleased(dragged);
-        if (this.l().mainMenuDonutX == oldX && this.l().mainMenuDonutY == oldY)
-            throw new IllegalStateException("Donut drag did not update its position");
-        this.l().mainMenuDonutX = oldX; this.l().mainMenuDonutY = oldY;
-        this.mouseClicked(click, false); this.mouseReleased(click);
-        for (int count = 0; count < 12 && !(this.client.currentScreen instanceof ClickGui); count++) this.tick();
-        if (!(this.client.currentScreen instanceof ClickGui gui) || !gui.reviewCategoryIs(ModuleCategory.DONUTSMP))
-            throw new IllegalStateException("Donut shortcut did not open the Donut category");
-        gui.close();
-        if (this.client.currentScreen != this) throw new IllegalStateException("Donut category did not return home");
+        // The floating Donut launcher was removed; only native navigation remains.
+        if (children().stream().filter(c -> c instanceof MainMenuButton).count() < 6)
+            throw new IllegalStateException("Home navigation missing");
+        var click = new Click(0, 0, new net.minecraft.client.input.MouseInput(0, 0));
         var quit = this.j.stream().filter(b -> b.getMessage().getString().equals("Quit Game")).findFirst().orElseThrow();
         click = new Click(quit.getX() + quit.getWidth() / 2.0, quit.getY() + quit.getHeight() / 2.0,
                 new net.minecraft.client.input.MouseInput(0, 0));
@@ -187,18 +176,11 @@ implements DashboardScreen, ClientInterfaceScreen {
         for (int count = 0; count < 12 && !(this.client.currentScreen instanceof net.minecraft.client.gui.screen.ConfirmScreen); count++) this.tick();
         if (!(this.client.currentScreen instanceof net.minecraft.client.gui.screen.ConfirmScreen))
             throw new IllegalStateException("Quit confirmation did not open");
-        BlacklistLog.info("Review", "Real home Donut drag/category and Quit confirmation input passed");
+        BlacklistLog.info("Review", "Home navigation and custom Quit confirmation input passed; no Donut launcher");
     }
 
     private void confirmQuit() {
         this.client.setScreen(new QuitConfirmationScreen(this));
-    }
-
-    private int donutSize() { return this.width < 480 ? 28 : 36; }
-    private int donutX() { return 8 + (int)Math.round(this.l().mainMenuDonutX * Math.max(0, this.width - donutSize() - 16)); }
-    private int donutY() { return 8 + (int)Math.round(this.l().mainMenuDonutY * Math.max(0, this.height - donutSize() - 32)); }
-    private boolean overDonut(double x, double y) {
-        return com.blacklist.render.Render2D.contains(x, y, donutX(), donutY(), donutSize(), donutSize());
     }
 
     private void drawMenuIdentity(DrawContext ctx, int mx, int my) {
@@ -212,18 +194,8 @@ implements DashboardScreen, ClientInterfaceScreen {
         String version = "BlackList " + com.blacklist.platform.ClientVersion.VERSION;
         FontManager.uiDraw(ctx, version, this.width - 12 - FontManager.uiWidth(version, FontManager.Role.HELP),
                 this.height - 16, 0xFF9294A0, FontManager.Role.HELP);
-        int size = donutSize(), x = donutX(), y = donutY();
-        boolean hovered = overDonut(mx, my);
-        com.blacklist.render.GlassUi.round(ctx, x, y, size, size, size / 2, hovered ? 0xEE28232F : 0xD015151C);
-        RoundedUi.rim(ctx, x, y, size, size, size / 2, hovered ? 0xFFBE90F2 : 0x604F455E, 0x30342E3F);
-        UiIcons.draw(ctx, UiIcons.named("donutsmp"), x + 6, y + 6, size - 12, 0xFFFFFFFF);
-        if (hovered) {
-            ctx.setCursor(donutDragging ? StandardCursors.RESIZE_ALL : StandardCursors.POINTING_HAND);
-            String label = "DonutSmp / drag to move";
-            FontManager.uiDraw(ctx, label, Math.max(8, Math.min(this.width - FontManager.uiWidth(label, FontManager.Role.HELP) - 8, x)),
-                    y - 14, 0xFFE5E7EB, FontManager.Role.HELP);
-        }
     }
+
 
     protected void setInitialFocus() {
         if (!this.C.active()) {
@@ -346,7 +318,7 @@ implements DashboardScreen, ClientInterfaceScreen {
                 if (this.client.getSession() != original) throw new IllegalStateException("Launcher session not restored");
                 BlacklistLog.info("Menu", "Smoke: offline session switched and restored");
                 MainMenuButton clientButton = this.j.stream()
-                        .filter(button -> button.getMessage().getString().equals("Client"))
+                        .filter(button -> button.getMessage().getString().equals("Client Settings"))
                         .findFirst().orElseThrow();
                 var clientClick = new Click(clientButton.getX() + clientButton.getWidth() / 2.0,
                         clientButton.getY() + clientButton.getHeight() / 2.0,
@@ -434,20 +406,14 @@ implements DashboardScreen, ClientInterfaceScreen {
 
     private void B(DrawContext drawContext, MenuEntrance.Wordmark wordmark) {
         MainMenuLayout.Box box = this.n.title();
-        float f = this.n.brandScale() * 1.375f;
-        float f2 = (float)((double)box.y() + (double)box.height() / 2.0 - (double)(4.6f * f) + wordmark.lift());
-        if (wordmark.clip() <= wordmark.x() || this.l.isEmpty()) {
-            MainMenu.b(drawContext, q, (float)wordmark.x(), f2, f, wordmark.alpha());
-            return;
-        }
-        for (Glyph glyph : this.l) {
-            double d = wordmark.x() + (double)(glyph.x() * f);
-            double d2 = Math.max(1.0f, glyph.width() * f);
-            double d3 = Math.clamp((d + d2 - wordmark.clip()) / d2, 0.0, 1.0);
-            double d4 = wordmark.alpha() * d3 * d3 * (3.0 - 2.0 * d3);
-            if (d4 < 0.016) continue;
-            MainMenu.b(drawContext, glyph.text(), (float)d, f2, f, d4);
-        }
+        float scale = this.n.height() < 260 ? .85f : 1.2f;
+        drawContext.getMatrices().pushMatrix();
+        try {
+            drawContext.getMatrices().translate((float)wordmark.x(), (float)(box.y() + wordmark.lift()));
+            drawContext.getMatrices().scale(scale, scale);
+            FontManager.draw(drawContext, "BLACKLIST", 0, 0, ColorUtil.alpha(0xFFF2F0F8, wordmark.alpha()), FontManager.Weight.SEMIBOLD);
+            FontManager.draw(drawContext, "C L I E N T", 0, 13, ColorUtil.alpha(0xFFB885F5, wordmark.alpha()), FontManager.Weight.MEDIUM);
+        } finally { drawContext.getMatrices().popMatrix(); }
     }
 
     /*
@@ -725,12 +691,6 @@ implements DashboardScreen, ClientInterfaceScreen {
             }
             return true;
         }
-        if (KeyCodes.button(click2) == 0 && overDonut(click2.x(), click2.y())) {
-            donutDragging = true; donutMoved = false;
-            donutPressX = click2.x(); donutPressY = click2.y();
-            donutGrabX = click2.x() - donutX(); donutGrabY = click2.y() - donutY();
-            return true;
-        }
         if (KeyCodes.button(click2) == 0 && this.b.grab(click2.x(), click2.y())) {
             this.Q = true;
             this.blur();
@@ -746,12 +706,6 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseReleased(Click click2) {
-        if (donutDragging && KeyCodes.button(click2) == 0) {
-            donutDragging = false;
-            if (donutMoved) MenuServices.savePreferencesLater();
-            else if (overDonut(click2.x(), click2.y())) this.V(ClickGui.category(this, ModuleCategory.DONUTSMP));
-            return true;
-        }
         if (KeyCodes.button(click2) == 0 && this.Q) {
             this.Q = false;
             this.b.release();
@@ -772,14 +726,6 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseDragged(Click click2, double d, double d2) {
-        if (donutDragging) {
-            donutMoved |= Math.hypot(click2.x() - donutPressX, click2.y() - donutPressY) > 4;
-            if (donutMoved) {
-                this.l().mainMenuDonutX = Math.clamp((click2.x() - donutGrabX - 8) / Math.max(1, this.width - donutSize() - 16), 0, 1);
-                this.l().mainMenuDonutY = Math.clamp((click2.y() - donutGrabY - 8) / Math.max(1, this.height - donutSize() - 32), 0, 1);
-            }
-            return true;
-        }
         this.b.pointer(click2.x(), click2.y());
         return this.b.held() || super.mouseDragged(click2, d, d2);
     }

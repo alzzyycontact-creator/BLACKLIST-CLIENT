@@ -18,8 +18,8 @@ public final class GuiReviewSmoke {
     private static int scene = -1, ticks;
     private static long start;
     private static String screenshot;
-    private static final String[] NAMES = {"home", "panels", "panel-search", "panel-settings",
-            "nocturne-home", "nocturne-visuals", "nocturne-settings", "classic", "classic-settings", "hats"};
+    private static final String[] NAMES = {"home", "eclipse-modules", "eclipse-search", "eclipse-settings",
+            "eclipse-home", "eclipse-visuals", "eclipse-appearance", "classic", "classic-settings", "hats"};
     private GuiReviewSmoke() { }
 
     public static void begin(MinecraftClient client) {
@@ -34,14 +34,19 @@ public final class GuiReviewSmoke {
         var prefs = MenuServices.preferences();
         var seen = new HashSet<Module>();
         for (ModuleCategory category : ModuleCategory.shown()) {
-            if (category == ModuleCategory.ACTIVE || category == ModuleCategory.FAVORITES) continue;
+            if (category == ModuleCategory.FAVORITES) continue;
             for (Module module : category.modules(MenuServices.getInterfaceModules(), "sword", prefs)) {
                 if (ModuleCategory.of(module) != category || !seen.add(module))
                     throw new IllegalStateException("Search duplicated a module across categories: " + module.getName());
             }
         }
         if (seen.isEmpty()) throw new IllegalStateException("Search unexpectedly lost Sword Models");
+        long storage = MenuServices.getModules().stream().filter(m -> m.getName().replace(" ", "").toLowerCase(java.util.Locale.ROOT).startsWith("storageesp")).count();
+        if (storage != 1) throw new IllegalStateException("Expected exactly one Storage ESP, got " + storage);
+        if (com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.stream().anyMatch(n -> n.contains("Panel"))) throw new IllegalStateException("Retired Panel layout still selectable");
         for (Module module : MenuServices.getModules()) {
+            if (module instanceof com.blacklist.module.modules.casino.CasinoGameModule && ModuleCategory.of(module) != ModuleCategory.DONUTSMP)
+                throw new IllegalStateException("Casino module outside DonutSMP: " + module.getName());
             if (module.getName().equals("Sword Inspect") || module.getName().equals("Emotes") || module.getName().equals("Idle Emote"))
                 throw new IllegalStateException("Retired module is registered: " + module.getName());
             if ((module instanceof com.blacklist.basefinding.BaseModule
@@ -73,9 +78,9 @@ public final class GuiReviewSmoke {
                 BlacklistLog.info("Review", "Quit Cancel returned to home without closing the client");
             }
             if (ticks == 19 && client.currentScreen instanceof ClickGui gui) {
-                if (scene == 1) gui.reviewPanelInput();
+                if (scene == 1) gui.reviewVampInput();
                 if (scene == 5) gui.reviewVampInput();
-                if (scene == 3 || scene == 6 || scene == 8) gui.reviewSettingsInput();
+                if (scene == 8) gui.reviewSettingsInput();
             }
             if (ticks >= (scene == 0 ? 38 : 24)) {
                 ticks = 0;
@@ -107,7 +112,7 @@ public final class GuiReviewSmoke {
                 if (scene == 13) HudModule.getInstance().style.setValue("Wyvern Nurik");
                 if (scene == 14) HudModule.getInstance().style.setValue("Wyvern Velka");
                 if (scene == 15) client.setScreen(new ChatScreen("", false));
-                if (scene == 16) client.setScreen(ClickGui.reviewScene("Nocturne Menu", ModuleCategory.VISUALS, "", "", false, false));
+                if (scene == 16) client.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "", false, false));
                 if (scene == 17) {
                     scene = 99;
                     BlacklistLog.info("Review", "PASS: GUI scenes, settings bounds, search, world HUD styles and chat lifecycle");
@@ -118,12 +123,14 @@ public final class GuiReviewSmoke {
     }
 
     private static void openScene(MinecraftClient client) {
-        String layout = scene >= 4 && scene <= 6 ? "Nocturne Menu" : scene >= 7 && scene <= 9 ? "Classic Menu" : "Panel Menu";
+        String layout = scene >= 4 && scene <= 6 ? "Eclipse Menu" : scene >= 7 && scene <= 9 ? "Classic Menu" : "Eclipse Menu";
         boolean settings = scene == 3 || scene == 6 || scene == 8;
         ModuleCategory cat = scene == 5 ? ModuleCategory.VISUALS : ModuleCategory.COSMETICS;
         String query = scene == 2 ? "sword" : "";
         String module = scene == 9 ? "China Hat" : scene == 2 ? "Sword Models" : "";
         client.setScreen(ClickGui.reviewScene(layout, cat, query, module, settings, scene == 4));
+        if (scene == 3) ((ClickGui)client.currentScreen).reviewSettingsSection("Home");
+        if (scene == 6) ((ClickGui)client.currentScreen).reviewSettingsSection("Eclipse");
     }
 
     public static String takeScreenshotRequest() {

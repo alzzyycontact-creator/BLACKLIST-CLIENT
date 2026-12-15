@@ -16,14 +16,14 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
 
     public static CinematicLayout calculate(int n, int n2, int n3) {
         int n4 = CinematicLayout.utilityHeight(n2);
-        int n5 = n2 < 220 ? 16 : (n2 < 300 ? 22 : (n2 < 360 ? 30 : 38));
+        int n5 = n2 < 220 ? 16 : (n2 < 300 ? 22 : (n2 < 360 ? 46 : 72));
         int n6 = CinematicLayout.utilityHeight(n2);
         int n7 = CinematicLayout.gap(n2);
         int n8 = CinematicLayout.groupGap(n2);
         int n9 = n5 + CinematicLayout.brandGap(n2);
         int n10 = n9 + n4 * 3 + n7 * 2 + n8 + n6 * 2 + n7 + CinematicLayout.quitGap(n2) + CinematicLayout.quitHeight(n2);
-        int n11 = Math.max(34, (n2 - n10) / 2 - 4);
-        return new CinematicLayout(n, n2, n4, Math.min(208, n - 40), n11 + n9, n5, Math.max(1, n3));
+        int n11 = Math.max(6, (n2 - n10) / 2 - 4);
+        return new CinematicLayout(n, n2, n4, Math.min(Math.max(120, (int)(n * .205)), n - 40), n11 + n9, n5, Math.max(1, n3));
     }
 
     private static int gap(int n) {
@@ -81,8 +81,8 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
     public MainMenuLayout.Box title() {
         MainMenuLayout.Box box = this.logo();
         int n = (int)Math.ceil((float)this.wordmarkWidth * this.brandScale());
-        int n2 = (int)Math.ceil(9.0f * this.brandScale());
-        return new MainMenuLayout.Box(box.x() + this.logoSize + this.lockupGap(), box.y() + (this.logoSize - n2) / 2, n, n2);
+        int n2 = this.height < 260 ? 24 : 32;
+        return new MainMenuLayout.Box(box.x() + this.logoSize + Math.max(7, this.lockupGap() / 2), box.y() + (this.logoSize - n2) / 2, n, n2);
     }
 
     public MainMenuLayout.Box account() {

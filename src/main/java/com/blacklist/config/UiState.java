@@ -47,8 +47,9 @@ public final class UiState {
         if ("WORLD".equals(name)) return "RENDER";
         // DonutSmp used to be its own page; saved configs that still name it
         // land on Bots, where those modules now live.
-        if ("DONUT_RIGS".equals(name)) return "BOTS";
-        if (name != null && Set.of("ACTIVE", "DONUTSMP", "FAVORITES", "COMBAT", "MOVEMENT", "PLAYER", "RENDER", "VISUALS", "COSMETICS", "BOTS", "BASE_FINDING", "MISC").contains(name)) return name;
+        if ("DONUT_RIGS".equals(name)) return "DONUTSMP";
+        if ("ACTIVE".equals(name)) return "VISUALS";
+        if (name != null && Set.of("DONUTSMP", "FAVORITES", "COMBAT", "MOVEMENT", "PLAYER", "RENDER", "VISUALS", "COSMETICS", "BOTS", "BASE_FINDING", "MISC").contains(name)) return name;
         return "RENDER";
     }
 

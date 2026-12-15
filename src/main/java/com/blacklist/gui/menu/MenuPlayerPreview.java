@@ -117,6 +117,8 @@ public final class MenuPlayerPreview {
         int n3 = fit.centerX();
         int n5 = fit.left();
         int n6 = fit.top();
+        if (toy == null && com.blacklist.gui.MenuServices.preferences().homePlatform)
+            HomeMenuStyle.platform(drawContext, n3, layout.floorY(), Math.min((float)box.width() * .34f, layout.scale() * .72f), frame.nameOpacity());
         if (toy == null) {
             drawContext.enableScissor(fit.left(), fit.top(), fit.right(), fit.bottom());
         }

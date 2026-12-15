@@ -81,7 +81,6 @@ import com.blacklist.module.modules.finding.SmartTunnelGuide;
 import com.blacklist.module.modules.finding.StorageMemory;
 import com.blacklist.module.modules.finding.VoiceRadar;
 import com.blacklist.module.modules.finding.LightDebug;
-import com.blacklist.module.modules.finding.StorageEspPort;
 import com.blacklist.module.modules.finding.NewChunks;
 import com.blacklist.module.modules.finding.HomeMacro;
 import com.blacklist.module.modules.finding.OrderDropper;
@@ -442,7 +441,6 @@ public final class ClientModules {
         consumer.accept(new StorageMemory());
         consumer.accept(new VoiceRadar());
         consumer.accept(new LightDebug());
-        consumer.accept(new StorageEspPort());
         consumer.accept(new NewChunks());
         consumer.accept(new HomeMacro());
         consumer.accept(new OrderDropper());

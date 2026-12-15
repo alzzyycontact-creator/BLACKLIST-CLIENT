@@ -122,7 +122,7 @@ public final class MenuPlayerPresentation {
         }
         if (bl2) {
             this.V += d3;
-            boolean bl6 = n2 >= 0 && n3 >= 0;
+            boolean bl6 = n2 >= 0 && n3 >= 0 && com.blacklist.gui.MenuServices.preferences().homeFollowMouse;
             double d4 = bl6 ? Math.clamp((double)((float)n2 - layout.centerX()) / Math.max(80.0, (double)layout.model().height() * 0.8), -1.0, 1.0) : 0.0;
             d2 = bl6 ? Math.clamp(((double)(n3 - layout.model().y()) - (double)layout.model().height() * 0.15) / Math.max(60.0, (double)layout.model().height() * 0.7), -1.0, 1.0) : 0.0;
             d = -Math.expm1(-d3 * 9.0);
@@ -133,9 +133,9 @@ public final class MenuPlayerPresentation {
             this.q = 0.0;
             this.V = 0.0;
         }
-        float f = (float)(-16.0 + this.q * 4.0);
+        float f = (float)(-16.0 - this.q * 4.0);
         float f2 = bl2 ? (float)(-this.q * 0.3) : 0.0f;
-        float f3 = (float)(this.m * 0.2);
+        float f3 = (float)(-this.m * 0.2);
         if (this.J.N && this.Q != null) {
             Frame frame = this.Q.step(d3, layout.scale(), layout.floorY(), n, layout.centerX(), f, f2, f3, (float)(this.V * 20.0));
             if (frame != null) {

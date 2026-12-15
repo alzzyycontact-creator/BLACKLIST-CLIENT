@@ -91,7 +91,7 @@ extends WorkspaceView {
     }
 
     void section(String string) {
-        this.P = List.of("Interface", "HUD", "Account", "Updates").contains(string) ? string : "Interface";
+        this.P = List.of("Interface", "Eclipse", "Home", "HUD", "Account", "Updates").contains(string) ? string : "Interface";
     }
 
     @Override
@@ -109,7 +109,7 @@ extends WorkspaceView {
         this.J = null;
         this.O = null;
         this.title = this.P.equals("Interface") ? "GUI Settings" : this.P;
-        for (String string : new String[]{"Interface", "HUD", "Account", "Updates"}) {
+        for (String string : new String[]{"Interface", "Eclipse", "Home", "HUD", "Account", "Updates"}) {
             this.tab(string.equals("Interface") ? "GUI Settings" : string, this.P.equals(string), () -> {
                 if (this.P.equals(string)) {
                     return;
@@ -126,6 +126,8 @@ extends WorkspaceView {
                 this.I();
                 break;
             }
+            case "Eclipse": { this.eclipseSettings(); break; }
+            case "Home": { this.homeSettings(); break; }
             case "HUD": {
                 this.O();
                 break;
@@ -236,9 +238,39 @@ extends WorkspaceView {
         this.L.add(new AppearanceGroup(appearancePanel, List.of(componentArray)));
     }
 
+    private boolean appearanceSection() { return List.of("Interface", "Eclipse", "Home").contains(this.P); }
+    private void eclipseSettings() {
+        var prefs = MenuServices.preferences();
+        BooleanSetting preview = new BooleanSetting("Character preview", "Show your real skin and equipped cosmetics beside the category pane", prefs.eclipsePlayerPreview);
+        preview.onChange(v -> r(() -> prefs.eclipsePlayerPreview = v));
+        BooleanSetting follow = new BooleanSetting("Follow mouse", "Turn the head toward the pointer; dragging still rotates the body", prefs.eclipseFollowMouse);
+        follow.onChange(v -> r(() -> prefs.eclipseFollowMouse = v));
+        G("Character", "Eclipse-only preview controls.", new SettingControl(preview), new SettingControl(follow));
+        ModeSetting motion = new ModeSetting("Transition", "Eclipse settles in from the left without spinning; closing reverses it", prefs.eclipseAnimation, "Eclipse", "Fade", "Slide", "Pop");
+        motion.onChange(v -> r(() -> prefs.eclipseAnimation = v));
+        NumberSetting speed = new NumberSetting("Duration", "Eclipse opening and closing duration in milliseconds", prefs.eclipseDuration, 100, 1000, 10);
+        speed.onChange(v -> r(() -> prefs.eclipseDuration = v.intValue()));
+        G("Eclipse transition", "Separate from the Classic animation. Global reduced motion is respected.", new SettingControl(motion), new SettingControl(speed));
+        Button open = new Button("Use Eclipse Menu", () -> r(() -> prefs.clickGuiLayout = "Eclipse Menu"));
+        G("Layout", "Compact categories, two-column modules and native module settings.", open);
+    }
+    private void homeSettings() {
+        var prefs = MenuServices.preferences();
+        BooleanSetting follow = new BooleanSetting("Follow mouse", "Let the home character look toward the pointer", prefs.homeFollowMouse);
+        follow.onChange(v -> r(() -> prefs.homeFollowMouse = v));
+        BooleanSetting platform = new BooleanSetting("Character platform", "Draw the purple-rimmed stage below the home character", prefs.homePlatform);
+        platform.onChange(v -> r(() -> prefs.homePlatform = v));
+        G("Home character", "Only affects the title screen, not in-game models.", new SettingControl(follow), new SettingControl(platform));
+        BooleanSetting cinematic = new BooleanSetting("Cinematic entrance", "Play the logo and character entrance", prefs.cinematicMenu);
+        cinematic.onChange(v -> r(() -> prefs.cinematicMenu = v));
+        BooleanSetting motion = new BooleanSetting("Interface motion", "Disable for reduced motion across all menus", prefs.motion);
+        motion.onChange(v -> r(() -> prefs.motion = v));
+        G("Entrance", "Shared backdrop, logo impact and staggered home buttons.", new SettingControl(cinematic), new SettingControl(motion));
+    }
+
     private void I() {
         MenuPreferences menuPreferences = MenuServices.preferences();
-        ModeSetting menu = new ModeSetting("Menu", "Classic rail, category home, or the Wyvern-reference single-canvas panels",
+        ModeSetting menu = new ModeSetting("Menu", "Classic rail or the compact Eclipse category menu",
                 menuPreferences.clickGuiLayout, MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
         menu.onChange(value -> this.r(() -> menuPreferences.clickGuiLayout = value));
         this.G("ClickGUI Layout", "Separate layouts; all share the same modules, settings and profiles.", new SettingControl(menu));
@@ -403,7 +435,7 @@ extends WorkspaceView {
     @Override
     protected boolean layoutCustomContent() {
         int n;
-        if (!this.P.equals("Interface") || this.L.isEmpty()) {
+        if (!appearanceSection() || this.L.isEmpty()) {
             return false;
         }
         int n2 = this.contentRight - this.contentLeft - 16;
@@ -599,7 +631,7 @@ extends WorkspaceView {
     protected void layout() {
         this.A();
         super.layout();
-        this.contentRight = this.P.equals("Interface") ? this.frame.right() : Math.min(this.frame.right(), this.contentLeft + 440);
+        this.contentRight = appearanceSection() ? this.frame.right() : Math.min(this.frame.right(), this.contentLeft + 440);
         this.layoutContent();
     }
 

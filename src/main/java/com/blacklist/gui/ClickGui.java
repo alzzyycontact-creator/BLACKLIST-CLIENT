@@ -278,6 +278,11 @@ implements WorkspaceHost {
         return gui;
     }
 
+    public void reviewSettingsSection(String section) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        this.J.section(section); this.J.build();
+    }
+
     boolean reviewCategoryIs(ModuleCategory category) { return this.R == category; }
 
     public void reviewPanelInput() {
@@ -508,13 +513,13 @@ implements WorkspaceHost {
         this.mouseClicked(menuClick, false); this.mouseReleased(menuClick);
         this.J.layout();
         if (!menu.popupOpen()) throw new IllegalStateException("ClickGUI menu selector did not open");
-        var panelPoint = this.H.transformPosition(menu.smokeOptionX(), menu.smokeOptionY(com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.indexOf("Panel Menu")), new Vector2f());
+        var panelPoint = this.H.transformPosition(menu.smokeOptionX(), menu.smokeOptionY(com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.indexOf("Eclipse Menu")), new Vector2f());
         var panelClick = new Click(panelPoint.x, panelPoint.y, new net.minecraft.client.input.MouseInput(0, 0));
         this.mouseClicked(panelClick, false); this.mouseReleased(panelClick);
-        if (!"Panel Menu".equals(MenuServices.preferences().clickGuiLayout))
-            throw new IllegalStateException("ClickGUI menu selector did not select Panel Menu");
+        if (!"Eclipse Menu".equals(MenuServices.preferences().clickGuiLayout))
+            throw new IllegalStateException("ClickGUI menu selector did not select Eclipse Menu");
         MenuServices.preferences().clickGuiLayout = "Classic Menu";
-        BlacklistLog.info("Smoke", "ClickGUI settings selector switched to Panel Menu");
+        BlacklistLog.info("Smoke", "ClickGUI settings selector switched to Eclipse Menu");
     }
 
     public static ClickGui hud(Screen screen2, HudOverlay.Element element) {
@@ -575,13 +580,13 @@ implements WorkspaceHost {
     }
 
     private int C() {
-        return MenuServices.preferences().clickGuiDuration;
+        return MenuServices.preferences().animationDuration();
     }
 
     private ClickGuiExit d() {
         Object object;
         MenuPreferences menuPreferences = MenuServices.preferences();
-        String string = menuPreferences.clickGuiCloseAnimation;
+        String string = menuPreferences.eclipse() ? "Reverse" : menuPreferences.clickGuiCloseAnimation;
         if (string.equals("Reverse") || !menuPreferences.motion) {
             return null;
         }
@@ -1035,15 +1040,15 @@ implements WorkspaceHost {
             this.w = clickGuiViewport;
             BlacklistLog.debug("GUI", "ClickGUI size {}%: workspace {}x{} / factor {}", Math.round(menuPreferences.clickGuiScale * 100.0), this.w.width(), this.w.height(), Float.valueOf(this.w.scale()));
         }
-        double d = this.T.to(this.u ? 0.0 : 1.0, menuPreferences.clickGuiDuration);
+        double d = this.T.to(this.u ? 0.0 : 1.0, menuPreferences.animationDuration());
         if (this.isModern()) {
-            int slideY = menuPreferences.clickGuiAnimation.equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0;
+            int slideY = menuPreferences.openingAnimation().equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0;
             this.h = this.modern.computeHostFrame().offset(0, slideY);
             this.modern.layout();
             return;
         }
         this.K = this.o.to(this.e.equals("Modules") && this.i != null && !this.D ? 1.0 : 0.0, 270);
-        this.h = (this.e.equals("Modules") ? this.H(this.K) : WorkspaceLayout.calculate(this.w.width(), this.w.height(), this.K)).offset(0, menuPreferences.clickGuiAnimation.equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0);
+        this.h = (this.e.equals("Modules") ? this.H(this.K) : WorkspaceLayout.calculate(this.w.width(), this.w.height(), this.K)).offset(0, menuPreferences.openingAnimation().equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0);
         if (this.h.catalog() != this.N) {
             this.N = this.h.catalog();
             this.V = true;
@@ -1159,10 +1164,10 @@ implements WorkspaceHost {
         if (!bl) {
             ClickGui.S(drawContext, this.width, this.height, d, menuPreferences);
         }
-        this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.clickGuiAnimation, d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
+        this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.openingAnimation(), d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
         if (this.M != null) {
             object = this.u ? this.M.drawn() : this.M.update(System.nanoTime(), this.client.getOverlay() == null && this.client.isWindowFocused(), MenuServices.menuPopupAllowed());
-            this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)((MenuMotion.Pose)object).matrix((double)this.w.width() / 2.0, (double)this.w.height() / 2.0)).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.clickGuiAnimation, d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
+            this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)((MenuMotion.Pose)object).matrix((double)this.w.width() / 2.0, (double)this.w.height() / 2.0)).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.openingAnimation(), d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
         }
         object = this.K(n, n2);
         n = Math.round(((Vector2f)object).x);
@@ -1173,10 +1178,10 @@ implements WorkspaceHost {
         drawContext.getMatrices().mul((Matrix3x2fc)this.H);
         try (Theme.Scope scope = Theme.workspace(menuPreferences.clickGuiLight, bl ? 1.0 : menuPreferences.clickGuiOpacity, menuPreferences.clickGuiGradient, menuPreferences.clickGuiLook());
              FontManager.ClickScope clickScope = FontManager.clickScope();
-             UiOpacity uiOpacity = UiOpacity.push(ClickGuiMotion.opacity(menuPreferences.clickGuiAnimation, d));){
+             UiOpacity uiOpacity = UiOpacity.push(ClickGuiMotion.opacity(menuPreferences.openingAnimation(), d));){
             if (this.isModern()) {
                 this.modern.render(drawContext, n, n2, f, d);
-                double d3 = ClickGuiMotion.flash(menuPreferences.clickGuiAnimation, d);
+                double d3 = ClickGuiMotion.flash(menuPreferences.openingAnimation(), d);
                 if (d3 > 0.01) {
                     RoundedUi.round(drawContext, this.modern.windowX(), this.modern.windowY(), this.modern.windowWidth(), this.modern.windowHeight(), Theme.RADIUS_WINDOW + 2, ColorUtil.alpha(-1, d3));
                 }
@@ -1305,7 +1310,7 @@ implements WorkspaceHost {
             FontManager.uiDraw(drawContext, FontManager.uiEllipsis(string7, this.h.profileWidth(), FontManager.Role.HELP), n6, this.h.profileY(), Theme.MUTED, FontManager.Role.HELP);
             FontManager.uiDraw(drawContext, FontManager.uiEllipsis((String)var18_37, this.h.helpWidth(), FontManager.Role.HELP), this.h.helpLeft(), this.h.helpY(), this.p.isBlank() ? Theme.MUTED : -24915, FontManager.Role.HELP);
             this.L(drawContext, n3, n2);
-            double d3 = ClickGuiMotion.flash(menuPreferences.clickGuiAnimation, d);
+            double d3 = ClickGuiMotion.flash(menuPreferences.openingAnimation(), d);
             if (d3 > 0.01) {
                 RoundedUi.round(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height(), Theme.RADIUS_WINDOW, ColorUtil.alpha(-1, d3));
                 RoundedUi.round(drawContext, this.h.sidebarX(), this.h.top(), 124.0f, this.h.height(), Theme.RADIUS_WINDOW, ColorUtil.alpha(-1, d3));

@@ -106,16 +106,20 @@ class ModernUpdate248Test {
     void clickGuiRetainsClassicAndPersistsImportedLayouts() {
         MenuPreferences fresh = new MenuPreferences();
         assertEquals("Classic Menu", fresh.clickGuiLayout);
-        assertEquals(List.of("Classic Menu", "Nocturne Menu", "Panel Menu"), MenuPreferences.CLICK_GUI_LAYOUTS);
+        assertEquals(List.of("Classic Menu", "Eclipse Menu"), MenuPreferences.CLICK_GUI_LAYOUTS);
         for (String layout : MenuPreferences.CLICK_GUI_LAYOUTS) {
             fresh.clickGuiLayout = layout;
             assertEquals(layout, MenuPreferences.load(fresh.save()).clickGuiLayout);
         }
         JsonObject old = new JsonObject();
         old.addProperty("clickGuiLayoutRevision", 1);
-        for (String former : List.of("Cillops Panels", "Classic", "Liquid Glass", "Category Panels")) {
+        for (String former : List.of("Classic", "Liquid Glass")) {
             old.addProperty("clickGuiLayout", former);
             assertEquals("Classic Menu", MenuPreferences.load(old).clickGuiLayout);
+        }
+        for (String former : List.of("Panel Menu", "Nocturne Menu", "Cillops Panels", "Category Panels")) {
+            old.addProperty("clickGuiLayout", former);
+            assertEquals("Eclipse Menu", MenuPreferences.load(old).clickGuiLayout);
         }
         old.addProperty("clickGuiLayoutRevision", 0);
         old.addProperty("clickGuiLayout", "Panel Menu");

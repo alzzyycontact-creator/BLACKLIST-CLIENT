@@ -50,8 +50,21 @@ public final class MenuPreferences {
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
     /** Classic stays the default; imported visual layouts reuse the same modules/settings. */
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Nocturne Menu", "Panel Menu");
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Eclipse Menu");
     public String clickGuiLayout = "Classic Menu";
+    public boolean eclipsePlayerPreview = true;
+    public boolean eclipseFollowMouse = true;
+    public String eclipseAnimation = "Eclipse";
+    public int eclipseDuration = 320;
+    public boolean homeFollowMouse = true;
+    public boolean homePlatform = true;
+    public static String normalizeLayout(String name) {
+        if (List.of("Eclipse Menu", "Nocturne Menu", "Panel Menu", "Cillops Panels", "Category Panels").contains(name == null ? "" : name)) return "Eclipse Menu";
+        return "Classic Menu";
+    }
+    public boolean eclipse() { return "Eclipse Menu".equals(normalizeLayout(clickGuiLayout)); }
+    public String openingAnimation() { return eclipse() ? eclipseAnimation : clickGuiAnimation; }
+    public int animationDuration() { return eclipse() ? eclipseDuration : clickGuiDuration; }
     static final int CLICK_GUI_LAYOUT_REVISION = 2;
     /** At most 32 persisted panel positions; old single-row packing resets on revision change. */
     public final Map<String, int[]> panelColumns = new java.util.HashMap<>();
@@ -216,7 +229,13 @@ public final class MenuPreferences {
         jsonObject.addProperty("skySource", this.skySource);
         jsonObject.addProperty("clickGuiLight", Boolean.valueOf(this.clickGuiLight));
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
-        jsonObject.addProperty("clickGuiLayout", this.clickGuiLayout);
+        jsonObject.addProperty("clickGuiLayout", normalizeLayout(this.clickGuiLayout));
+        jsonObject.addProperty("eclipsePlayerPreview", this.eclipsePlayerPreview);
+        jsonObject.addProperty("eclipseFollowMouse", this.eclipseFollowMouse);
+        jsonObject.addProperty("eclipseAnimation", this.eclipseAnimation);
+        jsonObject.addProperty("eclipseDuration", this.eclipseDuration);
+        jsonObject.addProperty("homeFollowMouse", this.homeFollowMouse);
+        jsonObject.addProperty("homePlatform", this.homePlatform);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
         JsonObject panelColumns = new JsonObject();
         this.panelColumns.forEach((category, position) -> {
@@ -398,15 +417,21 @@ public final class MenuPreferences {
             }
             if (jsonObject.has("clickGuiLayout") && layoutRev >= 1) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
-                // Keep supported choices; unknown historical layouts fall back to Classic.
-                if (CLICK_GUI_LAYOUTS.contains(string2)) {
-                    menuPreferences.clickGuiLayout = string2;
-                }
+                menuPreferences.clickGuiLayout = normalizeLayout(string2);
             }
         }
         catch (RuntimeException runtimeException) {
             // empty catch block
         }
+        try { menuPreferences.eclipsePlayerPreview = jsonObject.get("eclipsePlayerPreview").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try { menuPreferences.eclipseFollowMouse = jsonObject.get("eclipseFollowMouse").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try { menuPreferences.homeFollowMouse = jsonObject.get("homeFollowMouse").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try { menuPreferences.homePlatform = jsonObject.get("homePlatform").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try {
+            String motion = jsonObject.get("eclipseAnimation").getAsString();
+            if (List.of("Eclipse", "Fade", "Slide", "Pop").contains(motion)) menuPreferences.eclipseAnimation = motion;
+        } catch (RuntimeException ignored) { }
+        try { menuPreferences.eclipseDuration = Math.clamp(jsonObject.get("eclipseDuration").getAsInt(), 100, 1000); } catch (RuntimeException ignored) { }
         try {
             JsonObject panelColumns = jsonObject.has("panelColumns") ? jsonObject.getAsJsonObject("panelColumns") : null;
             int revision = 0;

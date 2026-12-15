@@ -17,17 +17,21 @@ class CategoryReviewTest {
         assertEquals(ModuleCategory.COSMETICS, ModuleCategory.of(module));
         assertTrue(ModuleCategory.COSMETICS.matches(module, "sword", prefs));
         for (var category : ModuleCategory.values()) {
-            if (category == ModuleCategory.COSMETICS || category == ModuleCategory.ACTIVE || category == ModuleCategory.FAVORITES) continue;
+            if (category == ModuleCategory.COSMETICS || category == ModuleCategory.FAVORITES) continue;
             assertFalse(category.matches(module, "sword", prefs), category.name());
         }
-        assertFalse(ModuleCategory.ACTIVE.matches(module, "sword", prefs));
         assertFalse(ModuleCategory.FAVORITES.matches(module, "sword", prefs));
+    }
+    @Test void worldEffectsBelongInVisualsNotCosmetics() {
+        for (String name : java.util.List.of("Fog", "CustomSky", "WorldColor", "TimeChanger", "Motion Blur"))
+            assertEquals(ModuleCategory.VISUALS, ModuleCategory.of(new Named(name, Category.RENDER)), name);
+        assertThrows(IllegalArgumentException.class, () -> ModuleCategory.valueOf("ACTIVE"));
     }
     @Test void obsoleteFinderCategoryRestoresWithoutLosingDestination() {
         assertEquals(ModuleCategory.BASE_FINDING, ModuleCategory.restore("ORIGINAL_TWO"));
         assertEquals("BASE_FINDING", UiState.restoreCategory("ORIGINAL_TWO"));
         assertEquals("DONUTSMP", UiState.restoreCategory("DONUTSMP"));
-        assertEquals("ACTIVE", UiState.restoreCategory("ACTIVE"));
+        assertEquals("VISUALS", UiState.restoreCategory("ACTIVE"));
         assertThrows(IllegalArgumentException.class, () -> ModuleCategory.valueOf("ORIGINAL_TWO"));
     }
 }
