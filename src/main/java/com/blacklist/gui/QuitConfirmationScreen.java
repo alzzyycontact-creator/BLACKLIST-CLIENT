@@ -21,7 +21,9 @@ public final class QuitConfirmationScreen extends ConfirmScreen {
         addDrawableChild(new Action(x + 26 + (w - 44) / 2, y + 103, (w - 44) / 2, "Quit Game", "power", false, () -> client.scheduleStop()));
     }
     @Override public void render(DrawContext ctx, int mx, int my, float delta) {
-        this.renderBackground(ctx, mx, my, delta);
+        // Screen.renderWithTooltip already extracts the shared background.
+        // Start foreground after that layer instead of extracting a second backdrop.
+        ctx.createNewRootLayer();
         ctx.fill(0, 0, width, height, 0x6505070C);
         int w = Math.min(320, width - 32), x = (width - w) / 2, y = height / 2 - 74;
         GlassUi.shadow(ctx, x, y, w, 148, 14);

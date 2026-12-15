@@ -63,8 +63,8 @@ public final class GuiReviewSmoke {
                 BlacklistLog.info("Review", "Rendered actual GUI scene {} at {}x{}", NAMES[scene], client.getWindow().getFramebufferWidth(), client.getWindow().getFramebufferHeight());
             }
             if (scene == 0 && ticks == 19 && client.currentScreen instanceof MainMenu menu) menu.reviewHomeInput();
-            if (scene == 0 && ticks == 20) screenshot = "review-quit-confirmation.png";
-            if (scene == 0 && ticks == 23) {
+            if (scene == 0 && ticks == 30) screenshot = "review-quit-confirmation.png";
+            if (scene == 0 && ticks == 35) {
                 var cancel = client.currentScreen.children().stream()
                         .filter(c -> c instanceof net.minecraft.client.gui.widget.ButtonWidget b && b.getMessage().getString().equals("Cancel"))
                         .map(c -> (net.minecraft.client.gui.widget.ButtonWidget)c).findFirst().orElseThrow();
@@ -77,7 +77,7 @@ public final class GuiReviewSmoke {
                 if (scene == 5) gui.reviewVampInput();
                 if (scene == 3 || scene == 6 || scene == 8) gui.reviewSettingsInput();
             }
-            if (ticks >= 24) {
+            if (ticks >= (scene == 0 ? 38 : 24)) {
                 ticks = 0;
                 if (++scene == NAMES.length) {
                     CreateWorldScreen.showTestWorld(client, () -> {});
