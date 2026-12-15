@@ -28,14 +28,12 @@ import com.blacklist.gui.menu.MenuPlayerModel;
 import com.blacklist.gui.menu.MenuPlayerPresentation;
 import com.blacklist.gui.menu.PlayerAvatar;
 import com.blacklist.module.modules.render.ChinaHat;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.Wings;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.MenuScene;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.Render2D;
-import com.blacklist.render.roblox.KorbloxLook;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gl.RenderPipelines;
@@ -131,11 +129,7 @@ public final class MenuPlayerPreview {
                 MenuPlayerModel menuPlayerModel = skinTextures.model() == PlayerSkinType.SLIM ? this.n : this.P;
                 menuPlayerModel.pose(frame.pose(), toy == null ? null : toy.limbs());
                 if (toy == null) menuPlayerModel.previewEmote();
-                KorbloxLook korbloxLook = MenuCosmetics.korblox();
-                if (korbloxLook != null && !HeadlessKorblox.prepareLeg()) {
-                    korbloxLook = null;
-                }
-                menuPlayerModel.cosmetics(this.u.frame(MenuCosmetics.cape(skinTextures), list, preview, MenuCosmetics.headless(), korbloxLook, frame.pose(), this.p));
+                menuPlayerModel.cosmetics(this.u.frame(MenuCosmetics.cape(skinTextures), list, preview, frame.pose(), this.p));
                 if (toy != null) {
                     this.Z = frame;
                     this.h = layout;

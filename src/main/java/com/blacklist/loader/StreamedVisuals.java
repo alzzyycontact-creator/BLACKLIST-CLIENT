@@ -39,7 +39,6 @@ import com.blacklist.loader.BlackjackForceRig;
 import com.blacklist.loader.BlackjackRig;
 import com.blacklist.loader.BoatSteering;
 import com.blacklist.loader.BodyCurves;
-import com.blacklist.loader.BoneSpike;
 import com.blacklist.loader.BridgePlanner;
 import com.blacklist.loader.BrightnessEffect;
 import com.blacklist.loader.BucketLanding;
@@ -266,7 +265,6 @@ import com.blacklist.module.modules.render.Emotes;
 import com.blacklist.module.modules.render.FlameHands;
 import com.blacklist.module.modules.render.Freelook;
 import com.blacklist.module.modules.render.Fullbright;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.HideArmour;
 import com.blacklist.module.modules.render.HitFX;
 import com.blacklist.module.modules.render.ItemESP;
@@ -529,7 +527,7 @@ implements AutoCloseable {
         this.Z = member33;
         Member<WingPair> member34 = bundle.menuMember(loaderWorkspace.getModule(Wings.class), WingPair.class, false);
         Wings.useStreamedPair(member34::current, member34::attached);
-        HeadlessKorblox.useStreamedSpike(bundle.menuMember(loaderWorkspace.getModule(HeadlessKorblox.class), BoneSpike.class, false)::current);
+
         Member<BodyCurves> member35 = bundle.menuMember(loaderWorkspace.getModule(Boobs.class), BodyCurves.class, false);
         Boobs.useStreamedCurves(member35::current, member35::attached);
         Waypoints.useStreamedMarkers(bundle.member(loaderWorkspace.getModule(Waypoints.class), WaypointMarkers.class)::current);

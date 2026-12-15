@@ -33,10 +33,8 @@ import com.blacklist.gui.menu.MenuPlayerPreview;
 import com.blacklist.gui.menu.PlayerAvatar;
 import com.blacklist.loader.Headwear;
 import com.blacklist.module.modules.render.ChinaHat;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.PostEffects;
-import com.blacklist.render.roblox.KorbloxLook;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.render.RenderLayers;
@@ -114,12 +112,7 @@ public final class HatCatalogPicture {
         MenuPlayerPresentation.Pose pose = new MenuPlayerPresentation.Pose(f, 0.0f, 0.0f, 0.0f, 0.0f, (float)(d * 20.0));
         menuPlayerModel.pose(pose);
         menuPlayerModel.carry(0.0f, f6, f7);
-        HeadlessKorblox headlessKorblox = HeadlessKorblox.getInstance();
-        KorbloxLook korbloxLook = MenuCosmetics.korblox();
-        if (korbloxLook != null && !HeadlessKorblox.prepareLeg()) {
-            korbloxLook = null;
-        }
-        menuPlayerModel.cosmetics(this.K.frame(MenuCosmetics.cape(skinTextures), list3, null, headlessKorblox != null && headlessKorblox.previewHeadless() || list3.stream().anyMatch(ChinaHat.Preview::hidesHead), korbloxLook, pose, this.j));
+        menuPlayerModel.cosmetics(this.K.frame(MenuCosmetics.cape(skinTextures), list3, null, pose, this.j));
         ArrayList<Placed> arrayList = new ArrayList<Placed>(list2.size());
         for (HatCatalogSlot hatCatalogSlot : list2) {
             ChinaHat.Preview preview3 = HatCatalogPicture.V(hatCatalogSlot.hat(), 0.4);

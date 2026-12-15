@@ -10,6 +10,8 @@
  */
 package com.blacklist.gui;
 
+import com.blacklist.module.modules.render.HudModule;
+
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
 import com.blacklist.control.InputBinding;
@@ -236,6 +238,10 @@ extends WorkspaceView {
 
     private void I() {
         MenuPreferences menuPreferences = MenuServices.preferences();
+        ModeSetting menu = new ModeSetting("Menu", "Classic rail, Nocturne cross-home, or the single-canvas Panel Menu",
+                menuPreferences.clickGuiLayout, MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
+        menu.onChange(value -> this.r(() -> menuPreferences.clickGuiLayout = value));
+        this.G("ClickGUI Layout", "Separate layouts; all share the same modules, settings and profiles.", new SettingControl(menu));
         this.G("Main color", "Choose the main GUI theme.", new ThemeChoice(() -> menuPreferences.clickGuiLight, bl -> this.r(() -> {
             menuPreferences.clickGuiLight = bl;
         })));
@@ -453,6 +459,8 @@ extends WorkspaceView {
     private void O() {
         String string2 = this.title = this.Q == null ? "HUD overlays" : "HUD / " + HudOverlay.label(this.Q.id);
         if (this.Q == null) {
+            HudModule hud = HudModule.getInstance();
+            if (hud != null) this.add(new SettingControl(hud.style));
             this.command("Open HUD editor", () -> this.host.openHudEditor());
             this.text("Use Editor for placement and previews. Chat dragging remains available.");
             for (HudOverlay.Element object2 : HudOverlay.editable()) {

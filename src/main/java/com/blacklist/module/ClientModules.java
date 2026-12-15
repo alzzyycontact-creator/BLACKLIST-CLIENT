@@ -162,7 +162,6 @@ import com.blacklist.module.modules.render.ClickPulse;
 import com.blacklist.module.modules.render.CustomCrosshair;
 import com.blacklist.module.modules.render.CustomGlint;
 import com.blacklist.module.modules.render.DamageIndicator;
-import com.blacklist.module.modules.render.RivalsHud;
 import com.blacklist.module.modules.render.CustomFOV;
 import com.blacklist.module.modules.render.CustomSky;
 import com.blacklist.module.modules.render.DamageMarkers;
@@ -180,7 +179,6 @@ import com.blacklist.module.modules.render.PearlTrajectory;
 import com.blacklist.module.modules.render.CreamyKeys;
 import com.blacklist.module.modules.render.GuiAnimation;
 import com.blacklist.module.modules.render.HandChams;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.HideArmour;
 import com.blacklist.module.modules.render.HitFX;
 import com.blacklist.module.modules.render.HitSounds;
@@ -352,6 +350,7 @@ public final class ClientModules {
         consumer.accept(new WorldColor());
         consumer.accept(new MotionBlur());
         consumer.accept(new AmbientParticles());
+        consumer.accept(new com.blacklist.module.modules.render.VisualFusion());
         consumer.accept(new AntiGhostBlock());
         consumer.accept(new PearlNameTags());
         consumer.accept(new AstralWeaponTrails());
@@ -360,7 +359,6 @@ public final class ClientModules {
         consumer.accept(new TargetHUD());
         consumer.accept(new StaffList());
         consumer.accept(new CustomCrosshair());
-        consumer.accept(new RivalsHud());
         consumer.accept(new CustomGlint());
         consumer.accept(new ClickPulse());
         consumer.accept(new Freelook());
@@ -370,7 +368,6 @@ public final class ClientModules {
         consumer.accept(new StretchedRes());
         consumer.accept(new ChinaHat());
         consumer.accept(new Wings());
-        consumer.accept(new HeadlessKorblox());
         consumer.accept(new HideArmour());
         consumer.accept(new Mimic());
         consumer.accept(new Boobs());
@@ -378,6 +375,7 @@ public final class ClientModules {
         consumer.accept(new FakeRank());
         runnable.run();
         consumer.accept(new Performance());
+        consumer.accept(new com.blacklist.module.modules.player.AntiFarmLag());
         consumer.accept(new CoordSnapper());
         consumer.accept(new ChatMacro());
         consumer.accept(new AutoTPA());

@@ -47,27 +47,13 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    /*
-     * One layout.
-     *
-     * The Panel Menu was pameska's second ClickGUI: a column-per-category view with its own
-     * drag positions. It was removed at the owner's request, so the list holds the single
-     * name a saved config could still contain and everything that read the layout keeps
-     * working with no branch of its own.
-     */
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu");
+    /** Classic stays the default; imported visual layouts reuse the same modules/settings. */
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Nocturne Menu", "Panel Menu");
     public String clickGuiLayout = "Classic Menu";
     static final int CLICK_GUI_LAYOUT_REVISION = 2;
-    /**
-     * Column positions written by the old Panel Menu.
-     *
-     * <p>The menu itself is gone and nothing reads these for layout any more, but the
-     * field stays: the persistence code and the smoke scenes reference it, and removing a
-     * map that is now only written to is cheaper than reshaping four call sites that are
-     * themselves due to be deleted. It costs 32 entries of map at most.
-     */
+    /** At most 32 persisted panel positions; old single-row packing resets on revision change. */
     public final Map<String, int[]> panelColumns = new java.util.HashMap<>();
-    static final int PANEL_COLUMNS_REVISION = 1;
+    static final int PANEL_COLUMNS_REVISION = 2;
     static final int PANEL_COLUMN_LIMIT = 10000;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
@@ -400,10 +386,7 @@ public final class MenuPreferences {
             }
             if (jsonObject.has("clickGuiLayout") && layoutRev >= 1) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
-                // Only one layout exists now, so anything a saved config names that is not
-                // it - "Panel Menu", "Cillops Panels", and the older names alike - lands on
-                // the default. The field is still read so an old profile loads without
-                // complaint rather than being discarded whole.
+                // Keep supported choices; unknown historical layouts fall back to Classic.
                 if (CLICK_GUI_LAYOUTS.contains(string2)) {
                     menuPreferences.clickGuiLayout = string2;
                 }

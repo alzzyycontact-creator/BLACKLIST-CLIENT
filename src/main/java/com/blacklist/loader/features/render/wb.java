@@ -35,21 +35,8 @@ public final class wb {
     }
 
     public static wq.r V() {
-        if (L != null || C) {
-            return L;
-        }
-        try (InputStream inputStream = wb.class.getResourceAsStream("/assets/blacklist-client/models/hats/dominus.bin");){
-            if (inputStream == null) {
-                throw new IOException("missing resource");
-            }
-            L = wb.g(inputStream.readAllBytes());
-            BlacklistLog.info((String)"ChinaHat", (String)"Dominus mesh loaded; {} triangles, {} vertices, {} blocks above the head", (Object[])new Object[]{L.B(), L.v(), String.format(Locale.ROOT, "%.3f", Float.valueOf(L.l()))});
-        }
-        catch (IOException | RuntimeException exception) {
-            C = true;
-            BlacklistLog.error((String)"ChinaHat", (String)"Dominus mesh unavailable; Dominus hidden until restart", (Throwable)exception);
-        }
-        return L;
+        // Legacy wardrobe ABI: the retired hood never loads an asset.
+        return null;
     }
 
     public static wq.r g(byte[] byArray) {

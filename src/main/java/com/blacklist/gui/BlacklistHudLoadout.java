@@ -206,6 +206,10 @@ public final class BlacklistHudLoadout {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     private static void G(DrawContext drawContext, int n, int n2, int n3, int n4, String string, String string2, int n5, int n6, int n7) {
+        if (WyvernHud.active()) {
+            WyvernHud.panel(drawContext, n, n2, n3, n4, string, string2, n5, n7);
+            return;
+        }
         GlassUi.hudBlurBehind(drawContext, n, n2, n3, n4, n6);
         Render2D.rounded(drawContext, n, n2, n3, n4, n6, -603321844);
         if (n5 > 0) {

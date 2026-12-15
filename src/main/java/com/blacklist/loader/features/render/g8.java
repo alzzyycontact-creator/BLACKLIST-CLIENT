@@ -33,27 +33,7 @@ import org.joml.Matrix4fc;
 
 public enum g8 {
 
-        F(Headwear.Model.BLACK_VALKYRIE),
-        v(Headwear.Model.BLUE_VALKYRIE),
-        y(Headwear.Model.BLACK_SPARKLE_FEDORA),
-        n(Headwear.Model.PURPLE_SPARKLE_FEDORA),
-        K(Headwear.Model.VOID_STAR),
-        s(Headwear.Model.SHAKESPEARE),
-        R(Headwear.Model.DOMINUS_EMPYREUS),
-        N(Headwear.Model.DOMINUS_FRIGIDUS),
-        L(Headwear.Model.DOMINUS_INFERNUS),
-        T(Headwear.Model.DOMINUS_MESSOR),
-        u(Headwear.Model.DOMINUS_VESPERTILIO),
-        B(Headwear.Model.DOMINUS_AUREUS),
-        S(Headwear.Model.DOMINUS_ASTRA),
-        M(Headwear.Model.DOMINUS_REX),
-        J(Headwear.Model.DOMINUS_PITTACIUM),
-        d(Headwear.Model.DOMINUS_PRAEFECTUS),
-        c(Headwear.Model.DOMINUS_FORMIDULOSUS),
-        U(Headwear.Model.DOMINUS_DESPERATIONIS),
-        Q(Headwear.Model.DEADLY_DARK_DOMINUS),
-        W(Headwear.Model.DIY_DOMINUS_EMPYREUS),
-        l(Headwear.Model.DIY_DEADLY_DARK_DOMINUS);
+        s(Headwear.Model.SHAKESPEARE); // Only the original Blacklist bust remains.
     private static final Map<String, wq.r> V;
     public final Headwear.Model C;
     public final String z;

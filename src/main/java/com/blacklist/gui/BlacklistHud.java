@@ -303,6 +303,7 @@ public final class BlacklistHud {
             int n3 = bounds.y();
             int n4 = bounds.height();
             double d = row.alpha();
+            if (WyvernHud.active()) WyvernHud.row(drawContext, n, n3, panel.width(), n4, d);
             drawContext.enableScissor(n, n3, n + panel.width(), n3 + n4);
             try {
                 Object object;

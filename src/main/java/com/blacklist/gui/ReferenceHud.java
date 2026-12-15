@@ -212,6 +212,10 @@ public final class ReferenceHud {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public static void watermark(DrawContext drawContext, int n, int n2, int n3, String string, String string2, String string3, String string4, String string5, double d) {
+        if (WyvernHud.active()) {
+            WyvernHud.watermark(drawContext, n, n2, n3, string, string2, string3, string4, string5, d);
+            return;
+        }
         int n4;
         boolean bl;
         HudModule hudModule = HudModule.getInstance();
@@ -392,6 +396,7 @@ public final class ReferenceHud {
     }
 
     public static void info(DrawContext drawContext, int n, int n2, int n3, String string) {
+        if (WyvernHud.active()) { WyvernHud.info(drawContext, n, n2, n3, string); return; }
         GlassUi.hudBlurBehind(drawContext, n, n2, n3, 27.0f, 8.0f);
         Render2D.rounded(drawContext, n, n2, n3, 27.0f, 8.0f, ReferenceHud.moduleBackground());
         ReferenceHud.panelGlow(drawContext, n, n2, n3, 27.0f, 8.0f);

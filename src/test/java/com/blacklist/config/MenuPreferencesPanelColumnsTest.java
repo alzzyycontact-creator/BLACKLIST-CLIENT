@@ -5,10 +5,7 @@ import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * The Panel Menu is gone, but its saved column map is still written and read so an old
- * profile survives a round trip instead of being rejected. This pins that behaviour.
- */
+/** Responsive Panel Menu keeps current positions and discards obsolete packing revisions. */
 class MenuPreferencesPanelColumnsTest {
     @Test void roundTripsDraggedPanelColumns() {
         MenuPreferences saved = new MenuPreferences();
@@ -41,7 +38,7 @@ class MenuPreferencesPanelColumnsTest {
         wrongShape.add(5);
         columns.add("MISC", wrongShape);
         json.add("panelColumns", columns);
-        json.addProperty("panelColumnsRevision", 1);
+        json.addProperty("panelColumnsRevision", MenuPreferences.PANEL_COLUMNS_REVISION);
 
         MenuPreferences loaded = MenuPreferences.load(json);
         assertArrayEquals(new int[]{10, 20}, loaded.panelColumns.get("VISUALS"));
@@ -61,6 +58,8 @@ class MenuPreferencesPanelColumnsTest {
 
         MenuPreferences loaded = MenuPreferences.load(json);
         assertTrue(loaded.panelColumns.isEmpty(), "columns without a revision field must be ignored");
+        json.addProperty("panelColumnsRevision", 1);
+        assertTrue(MenuPreferences.load(json).panelColumns.isEmpty(), "old single-row geometry must reset");
     }
 
     @Test void emptyPreferencesSaveWithoutPanelColumns() {

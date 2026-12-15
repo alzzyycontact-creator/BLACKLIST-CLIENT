@@ -4,7 +4,6 @@
  * Could not load the following classes:
  *  com.blacklist.loader.BaseSurvey
  *  com.blacklist.loader.BodyCurves
- *  com.blacklist.loader.BoneSpike
  *  com.blacklist.loader.ChamsModels
  *  com.blacklist.loader.CharacterBody
  *  com.blacklist.loader.CoinRing
@@ -64,7 +63,6 @@ package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.BaseSurvey;
 import com.blacklist.loader.BodyCurves;
-import com.blacklist.loader.BoneSpike;
 import com.blacklist.loader.ChamsModels;
 import com.blacklist.loader.CharacterBody;
 import com.blacklist.loader.CoinRing;
@@ -141,7 +139,6 @@ import com.blacklist.loader.features.render.gu;
 import com.blacklist.loader.features.render.gw;
 import com.blacklist.loader.features.render.gx;
 import com.blacklist.loader.features.render.gy;
-import com.blacklist.loader.features.render.k;
 import com.blacklist.loader.features.render.o;
 import com.blacklist.loader.features.render.r0;
 import com.blacklist.loader.features.render.r3;
@@ -299,9 +296,6 @@ implements FeatureBundle {
         }
         if (clazz == WingPair.class) {
             return new rg();
-        }
-        if (clazz == BoneSpike.class) {
-            return new k();
         }
         if (clazz == BodyCurves.class) {
             return new g0();

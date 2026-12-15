@@ -38,7 +38,6 @@ import com.blacklist.module.modules.render.EchoHand;
 import com.blacklist.module.modules.render.FlameHands;
 import com.blacklist.module.modules.render.GuiAnimation;
 import com.blacklist.module.modules.render.HandChams;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.HitFX;
 import com.blacklist.module.modules.render.HitSounds;
 import com.blacklist.module.modules.render.HudModule;
@@ -211,13 +210,6 @@ public final class SettingPresentation {
             object = (Wings)module;
             arrayList.add(new Group("Wearers", ((Wings)object).wearerSettings(), true));
             arrayList.add(new Group("Appearance", ((Wings)object).appearanceSettings()));
-        }
-        if (module instanceof HeadlessKorblox) {
-            object = (HeadlessKorblox)module;
-            arrayList.add(new Group("Wearers", List.of(((HeadlessKorblox)object).self, ((HeadlessKorblox)object).others), true));
-            arrayList.add(new Group("Headless head", List.of(((HeadlessKorblox)object).headless, ((HeadlessKorblox)object).hideHelmets)));
-            arrayList.add(new Group("Korblox leg", List.of(((HeadlessKorblox)object).korblox, ((HeadlessKorblox)object).leg, ((HeadlessKorblox)object).length, ((HeadlessKorblox)object).thickness)));
-            arrayList.add(new Group("Spike colors", List.of(((HeadlessKorblox)object).hipColor, ((HeadlessKorblox)object).tipColor, ((HeadlessKorblox)object).glow)));
         }
         if (module instanceof ChinaHat) {
             object = (ChinaHat)module;

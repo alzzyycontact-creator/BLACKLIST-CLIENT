@@ -46,7 +46,7 @@ extends Module {
     private final BooleanSetting s = this.addSetting(new BooleanSetting("Crown", "Wear the crown", false));
     private final BooleanSetting O = this.addSetting(new BooleanSetting("Halo", "Wear the halo", false));
     private final BooleanSetting J = this.addSetting(new BooleanSetting("Horns", "Wear the fiery horns", false));
-    private final BooleanSetting Qh = this.addSetting(new BooleanSetting("Dominus", "Wear the Dominus hood", false));
+    private final BooleanSetting Qh = new BooleanSetting("Dominus", "Wear the Dominus hood", false);
     private final ColorSetting QI = new ColorSetting("Cap Color", "Removed", -15258800);
     private final ColorSetting QP = new ColorSetting("BL Color", "Removed", -7517);
     private final NumberSetting P = ChinaHat.p("Cap Size", "Removed", 0.22, 0.15, 0.3, 0.01);
@@ -78,11 +78,11 @@ extends Module {
     private final BooleanSetting A = this.addSetting(new BooleanSetting("Fire Theme", "Fire uses the theme accent", false));
     private final NumberSetting QE = this.addSetting(ChinaHat.p("Fire Size", "Width and height of the fire between the horns", 1.0, 0.5, 2.0, 0.05));
     private final NumberSetting Qt = this.addSetting(ChinaHat.p("Fire Heat", "How fast and high the flames rise", 1.0, 0.5, 2.0, 0.05));
-    private final ColorSetting G = this.addSetting(new ColorSetting("Dominus Color", "Tints the hood and wings; white keeps the original shading", -1));
-    private final BooleanSetting n = this.addSetting(new BooleanSetting("Black Valkyrie", "Wear the Black Valkyrie helm", false));
-    private final BooleanSetting QN = this.addSetting(new BooleanSetting("Blue Valkyrie", "Wear the Blue Valkyrie helm", false));
-    private final BooleanSetting g = this.addSetting(new BooleanSetting("Black Sparkle Time Fedora", "Wear the Black Sparkle Time Fedora", false));
-    private final BooleanSetting Qj = this.addSetting(new BooleanSetting("Purple Sparkle Time Fedora", "Wear the Purple Sparkle Time Fedora", false));
+    private final ColorSetting G = new ColorSetting("Retired Tint", "Unused compatibility value", -1);
+    private final BooleanSetting n = new BooleanSetting("Black Valkyrie", "Wear the Black Valkyrie helm", false);
+    private final BooleanSetting QN = new BooleanSetting("Blue Valkyrie", "Wear the Blue Valkyrie helm", false);
+    private final BooleanSetting g = new BooleanSetting("Black Sparkle Time Fedora", "Wear the Black Sparkle Time Fedora", false);
+    private final BooleanSetting Qj = new BooleanSetting("Purple Sparkle Time Fedora", "Wear the Purple Sparkle Time Fedora", false);
     private final BooleanSetting Qv = this.addSetting(new BooleanSetting("Headband", "Wear the karate headband", false));
     private final BooleanSetting QK = this.addSetting(new BooleanSetting("Headband Theme", "The cloth uses the theme accent", false));
     private final ColorSetting K = this.addSetting(new ColorSetting("Headband Color", "Cloth color", -856090));
@@ -98,7 +98,7 @@ extends Module {
     private final ColorSetting B = this.addSetting(new ColorSetting("Flame Tip Color", "Hot inner flames", -11716));
     private final BooleanSetting M = this.addSetting(new BooleanSetting("Rainbow Headband", "Wear the rainbow headband", false));
     private final BooleanSetting Q5 = this.addSetting(new BooleanSetting("Rainbow Shift", "The stripes slowly cycle through the colors", false));
-    private final BooleanSetting m = this.addSetting(new BooleanSetting("Void Star", "Wear The Void Star", false));
+    private final BooleanSetting m = new BooleanSetting("Void Star", "Wear The Void Star", false);
     private final BooleanSetting QG = this.addSetting(new BooleanSetting("Shakespeare", "Wear a sculpted Shakespeare bust", false));
     private final BooleanSetting h = this.addSetting(new BooleanSetting("Poisoned Horns", "Wear the toxic green horns", false));
     private final ColorSetting D;
@@ -116,7 +116,7 @@ extends Module {
     private final Headwear H;
 
     public ChinaHat() {
-        super("China Hat", "Wear any combination of hats, from headbands and crowns to a Shakespeare bust", Category.VISUALS, -1);
+        super("China Hat", "Combine headbands, crowns, halos and the original Shakespeare bust", Category.VISUALS, -1);
         int n;
         this.D = this.addSetting(new ColorSetting("Poisoned Horn Color", "Horn and thorn color", Headwear.HornStyle.POISONED.horn));
         this.QY = this.addSetting(new ColorSetting("Poisoned Fire Color", "Outer flames and the horn tips", Headwear.HornStyle.POISONED.fire));
@@ -131,11 +131,6 @@ extends Module {
         this.L = new LinkedHashMap();
         this.H = Q7 ? null : new com.blacklist.loader.features.render.bp();
         r = this;
-        this.L.put(this.n, Headwear.Model.BLACK_VALKYRIE);
-        this.L.put(this.QN, Headwear.Model.BLUE_VALKYRIE);
-        this.L.put(this.g, Headwear.Model.BLACK_SPARKLE_FEDORA);
-        this.L.put(this.Qj, Headwear.Model.PURPLE_SPARKLE_FEDORA);
-        this.L.put(this.m, Headwear.Model.VOID_STAR);
         this.L.put(this.QG, Headwear.Model.SHAKESPEARE);
         Iterator iterator = Arrays.stream(Headwear.Model.values()).filter(model -> model.hood).iterator();
         for (BooleanSetting object2 : this.Q0) {
@@ -143,7 +138,9 @@ extends Module {
         }
         ArrayList<BooleanSetting> arrayList = new ArrayList<BooleanSetting>(List.of(this.v, this.s, this.O, this.J, this.h, this.Q9, this.Qh));
         arrayList.addAll(this.Q0);
-        arrayList.addAll(List.of(this.n, this.QN, this.g, this.Qj, this.m, this.QG, this.Qv, this.QS, this.Q8, this.M));
+        arrayList.addAll(List.of(this.QG, this.Qv, this.QS, this.Q8, this.M));
+        arrayList.removeAll(List.of(this.J, this.h, this.Q9));
+        arrayList.remove(this.Qh);
         this.Q3 = List.copyOf(arrayList);
         Setting[] settingArray = new Setting[]{this.QI, this.QP, this.P, this.R, this.d, this.N};
         int n2 = settingArray.length;
@@ -270,6 +267,11 @@ extends Module {
         this.Q5.visibleWhen(this.M::getValue);
         this.z.label("Cloth Color");
         this.S.label("Cloth Color");
+        // Roblox assets are retired, not just hidden: profiles cannot turn them back on.
+        this.getSettings().removeAll(List.of(this.Qh, this.G, this.J, this.h, this.Q9,
+                this.Qg, this.u, this.t, this.Qn, this.A, this.QE, this.Qt,
+                this.D, this.QY, this.Qk, this.Qf, this.Qs, this.f));
+        this.QC.clear();
     }
 
     @Override
@@ -279,7 +281,7 @@ extends Module {
 
     @Override
     public List<String> getSearchAliases() {
-        return List.of("China Hat", "Devil Horns", "Halo");
+        return List.of("China Hat", "Halo", "Headband");
     }
 
     public static void migrate(JsonObject jsonObject) {
@@ -302,7 +304,7 @@ extends Module {
                 if (jsonElement == null || !jsonElement.isJsonPrimitive() || !jsonElement.getAsJsonPrimitive().isString()) {
                     return;
                 }
-                list = List.of("Cone", "Crown", "Halo", "Horns", "Dominus");
+                list = List.of("Cone", "Crown", "Halo", "Horns");
                 if (!list.contains(string = jsonElement.getAsString())) break block5;
                 if (!list.stream().anyMatch(arg_0 -> ((JsonObject)jsonObject).has(arg_0))) break block6;
             }
@@ -314,7 +316,7 @@ extends Module {
     }
 
     public static void addMissingHats(JsonObject jsonObject) {
-        ArrayList<String> arrayList = new ArrayList<String>(List.of("Cone", "Crown", "Halo", "Horns", "Dominus"));
+        ArrayList<String> arrayList = new ArrayList<String>(List.of("Cone", "Crown", "Halo", "Horns"));
         for (Headwear.Model enum_ : Headwear.Model.values()) {
             arrayList.add(enum_.label);
         }
@@ -348,7 +350,7 @@ extends Module {
         ArrayList<BooleanSetting> arrayList = new ArrayList<BooleanSetting>();
         for (Headwear.Model model : Headwear.Model.values()) {
             if (!model.hood) continue;
-            arrayList.add(this.addSetting(new BooleanSetting(model.label, "Wear Roblox's " + model.label, false)));
+            arrayList.add(this.addSetting(new BooleanSetting(model.label, "Retired " + model.label, false)));
         }
         return List.copyOf(arrayList);
     }

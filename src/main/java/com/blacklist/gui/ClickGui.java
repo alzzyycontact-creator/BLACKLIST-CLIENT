@@ -420,7 +420,7 @@ implements WorkspaceHost {
         this.mouseClicked(menuClick, false); this.mouseReleased(menuClick);
         this.J.layout();
         if (!menu.popupOpen()) throw new IllegalStateException("ClickGUI menu selector did not open");
-        var panelPoint = this.H.transformPosition(menu.smokeOptionX(), menu.smokeOptionY(1), new Vector2f());
+        var panelPoint = this.H.transformPosition(menu.smokeOptionX(), menu.smokeOptionY(com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.indexOf("Panel Menu")), new Vector2f());
         var panelClick = new Click(panelPoint.x, panelPoint.y, new net.minecraft.client.input.MouseInput(0, 0));
         this.mouseClicked(panelClick, false); this.mouseReleased(panelClick);
         if (!"Panel Menu".equals(MenuServices.preferences().clickGuiLayout))

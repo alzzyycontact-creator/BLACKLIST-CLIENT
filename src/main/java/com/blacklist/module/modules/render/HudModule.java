@@ -21,6 +21,7 @@ import java.util.stream.Stream;
 
 public class HudModule
 extends Module {
+    public final ModeSetting style = this.addSetting(new ModeSetting("HUD Style", "Blacklist or Wyvern-inspired panels; placement and visibility stay unchanged", "Blacklist", "Blacklist", "Wyvern Modern", "Wyvern Nurik", "Wyvern Velka"));
     public final ModeSetting font = this.addSetting(new ModeSetting("HUD Font", "Font used by every HUD overlay", "Inter", "Inter", "SF Pro", "Minecraft"));
     public final StringSetting staffNames = this.addSetting(new StringSetting("Staff Names", "Donut account names, comma separated; blank uses the reference list", ""));
     private final BooleanSetting w = this.addSetting(new BooleanSetting("Watermark", "Show Blacklist watermark", true));
@@ -96,7 +97,7 @@ extends Module {
     }
 
     public List<Setting<?>> sharedSettings() {
-        return List.of(this.font, this.J, this.s, this.L);
+        return List.of(this.style, this.font, this.J, this.s, this.L);
     }
 
     public List<Setting<?>> appearance(String string) {
@@ -117,7 +118,7 @@ extends Module {
             case "info", "effects", "target", "miner", "builder", "pilot", "hunter" -> List.of(this.J);
             default -> List.of();
         };
-        return Stream.concat(Stream.of(this.font), list.stream()).distinct().toList();
+        return Stream.concat(Stream.of(this.style, this.font), list.stream()).distinct().toList();
     }
 
     public boolean showSpeed() {

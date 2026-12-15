@@ -1,0 +1,93 @@
+name: Package BlackList 0.0.1
+
+on:
+  push:
+    branches:
+      - arena/904e3f0c-blacklist-client
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile, test and remap with Fabric Loom
+        id: build
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew build --no-daemon --console=plain 2>&1 | tee package-build.log
+      - name: Verify distribution contents
+        if: success()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, zipfile, hashlib
+          from pathlib import Path
+          jar = Path('build/libs/BlackList-0.0.1.jar')
+          with zipfile.ZipFile(jar) as z:
+              assert z.testzip() is None
+              names = set(z.namelist())
+              meta = json.loads(z.read('fabric.mod.json'))
+              assert meta['version'] == '0.0.1', meta['version']
+              assert meta['id'] == 'blacklist-client'
+              assert z.read('blacklist.accesswidener').splitlines()[0].endswith(b'intermediary')
+              for cls in ['module/modules/player/AntiFarmLag', 'module/modules/render/VisualFusion', 'gui/WyvernHud', 'gui/ImportedMenuGeometry']:
+                  assert 'com/blacklist/' + cls + '.class' in names, cls
+              assert not any('/roblox/' in n or 'HeadlessKorblox' in n or 'RobloxAvatarMixin' in n or 'RivalsHud' in n for n in names)
+              assert 'assets/blacklist-client/models/hats/shakespeare.bin' in names
+              assert not any('models/hats/' in n and any(t in n for t in ['dominus', 'valkyrie', 'fedora', 'void_star', 'horns.bin', 'horns.png']) for n in names)
+              for key in ['client', 'main']:
+                  for entry in meta['entrypoints'].get(key, []):
+                      assert entry.replace('.', '/') + '.class' in names
+              print('PASS: production JAR metadata, intermediary access widener, entrypoints, features and retired-asset removal')
+          print('SHA256', hashlib.sha256(jar.read_bytes()).hexdigest())
+          PY
+      - name: Save build evidence without publishing a branch or release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, subprocess
+          from pathlib import Path
+          def store(label, path):
+              data = Path(path).read_bytes()
+              payload = json.dumps({'encoding': 'base64', 'content': base64.b64encode(data).decode()})
+              result = subprocess.run(['gh','api','--method','POST',f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs",'--input','-','--jq','.sha'],input=payload,text=True,check=True,capture_output=True)
+              print(f'{label}={result.stdout.strip()}', flush=True)
+          log = Path('package-build.log')
+          if log.exists(): store('buildlog', log)
+          tests = Path('build/test-results/test')
+          if tests.exists():
+              import tarfile
+              with tarfile.open('/tmp/package-tests.tgz','w:gz') as tar: tar.add(tests,arcname='test-results')
+              store('testresults','/tmp/package-tests.tgz')
+          jar = Path('build/libs/BlackList-0.0.1.jar')
+          # Never offer an intermediate/dev JAR after a failed build.
+          if jar.exists() and '${{ steps.build.outcome }}' == 'success':
+              data = jar.read_bytes()
+              print(f'jarbytes={len(data)}', flush=True)
+              print(f'jarsha256={hashlib.sha256(data).hexdigest()}', flush=True)
+              for i, offset in enumerate(range(0,len(data),12000000)):
+                  part=Path(f'/tmp/package-part-{i:02d}'); part.write_bytes(data[offset:offset+12000000]); store(f'jarpart{i:02d}',part)
+          PY
+      - name: Attach build output
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackList-0.0.1
+          path: |
+            build/libs/BlackList-0.0.1.jar
+            package-build.log
+            build/reports/tests/test/**

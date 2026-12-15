@@ -65,21 +65,8 @@ public final class wq {
     }
 
     public static r y() {
-        if (O != null || z) {
-            return O;
-        }
-        try (InputStream inputStream = wq.class.getResourceAsStream("/assets/blacklist-client/models/hats/horns.bin");){
-            if (inputStream == null) {
-                throw new IOException("missing resource");
-            }
-            O = wq.B(inputStream.readAllBytes());
-            BlacklistLog.info((String)"ChinaHat", (String)"Horns mesh loaded; {} triangles ({} glowing), {} vertices, {} blocks tall", (Object[])new Object[]{O.B(), O.q().length, O.v(), String.format(Locale.ROOT, "%.3f", Float.valueOf(O.l()))});
-        }
-        catch (IOException | RuntimeException exception) {
-            z = true;
-            BlacklistLog.error((String)"ChinaHat", (String)"Horns mesh unavailable; horns hidden until restart", (Throwable)exception);
-        }
-        return O;
+        // Legacy wardrobe ABI: the retired exported horn mesh never loads.
+        return null;
     }
 
     public static r B(byte[] byArray) {

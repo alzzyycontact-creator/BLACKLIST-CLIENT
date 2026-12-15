@@ -24,6 +24,7 @@ import com.blacklist.module.modules.player.FakePay;
 import com.blacklist.module.modules.player.FakePlayer;
 import com.blacklist.module.modules.player.FakeSpawner;
 import com.blacklist.module.modules.player.Performance;
+import com.blacklist.module.modules.player.AntiFarmLag;
 import com.blacklist.module.modules.player.StreamProof;
 import com.blacklist.module.modules.render.Mimic;
 import com.blacklist.module.setting.Setting;
@@ -182,7 +183,7 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean clientTool(Module module) {
-            return module instanceof Performance || module instanceof StreamProof;
+            return module instanceof Performance || module instanceof AntiFarmLag || module instanceof StreamProof;
         }
 
         @Override

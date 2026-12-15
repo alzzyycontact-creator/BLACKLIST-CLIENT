@@ -1,12 +1,10 @@
 package com.blacklist.gui.menu;
 
 import com.blacklist.module.modules.render.ChinaHat;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.Wings;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.Render2D;
-import com.blacklist.render.roblox.KorbloxLook;
 import java.util.List;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -87,12 +85,8 @@ public final class GuiPlayerPreviewPicture {
                 MenuPlayerModel model = skin.model() == PlayerSkinType.SLIM ? this.slimModel : this.wideModel;
                 model.pose(pose, null);
                 model.previewEmote();
-                KorbloxLook korblox = MenuCosmetics.korblox();
-                if (korblox != null && !HeadlessKorblox.prepareLeg()) {
-                    korblox = null;
-                }
                 model.cosmetics(this.cosmetics.frame(
-                        MenuCosmetics.cape(skin), hats, wings, MenuCosmetics.headless(), korblox, pose, this.capeModel));
+                        MenuCosmetics.cape(skin), hats, wings, pose, this.capeModel));
                 model.carry(0.0f, 0.0f, 0.0f);
 
                 // Transform logical GUI coordinates into screen-space coordinates for addPlayerSkin

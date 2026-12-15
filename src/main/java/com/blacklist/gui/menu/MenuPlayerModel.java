@@ -17,7 +17,6 @@ package com.blacklist.gui.menu;
 import com.blacklist.gui.menu.MenuCosmetics;
 import com.blacklist.gui.menu.MenuPlayerPresentation;
 import com.blacklist.module.modules.render.Boobs;
-import com.blacklist.render.roblox.KorbloxLook;
 import net.minecraft.client.render.entity.state.BipedEntityRenderState;
 import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
 import net.minecraft.client.render.RenderLayers;
@@ -139,10 +138,9 @@ extends PlayerEntityModel {
 
     void cosmetics(MenuCosmetics.Frame frame) {
         this.L = frame;
-        KorbloxLook korbloxLook = frame == null ? null : frame.korblox();
-        this.V.visible = frame == null || !frame.headless();
-        this.U.visible = korbloxLook == null || !korbloxLook.right();
-        this.J.visible = korbloxLook == null || !korbloxLook.left();
+        this.V.visible = true;
+        this.U.visible = true;
+        this.J.visible = true;
         this.B = Boobs.preview(this.W, this.U, this.J, this.O, this.B);
     }
 
