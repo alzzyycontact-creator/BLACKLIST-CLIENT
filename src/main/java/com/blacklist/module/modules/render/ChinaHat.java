@@ -495,7 +495,7 @@ extends Module {
 
     public List<Setting<?>> settingsOf(Setting<?> setting) {
         if (setting == this.v) {
-            return List.of(this.b, this.Qb, this.l, this.x, this.W, this.k, this.C, this.i);
+            return List.of(this.conePreset, this.b, this.Qb, this.l, this.x, this.W, this.k, this.C, this.i);
         }
         if (setting == this.QM) {
             return List.of(this.QI, this.QP, this.P, this.R, this.d, this.N, this.i);
