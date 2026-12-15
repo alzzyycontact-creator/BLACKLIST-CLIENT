@@ -131,6 +131,7 @@ public final class GameplayConfigMigration {
         GameplayConfigMigration.y(jsonObject5);
         GameplayConfigMigration.l(jsonObject5);
         WorldLyricsConfigMigration.apply(jsonObject5);
+        FinderConfigMigration.apply(jsonObject5);
         return jsonObject4;
     }
 

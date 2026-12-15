@@ -466,8 +466,8 @@ implements AutoCloseable {
         Member<CrystalModels> member6 = bundle.member(loaderWorkspace.getModule(CrystalChams.class), CrystalModels.class);
         CrystalChams.useStreamedModels(member6::current, member6::attached);
         WalkStyle.useStreamedChoreography(bundle.member(loaderWorkspace.getModule(WalkStyle.class), WalkChoreography.class)::current);
-        Member<EmotePlayback> member7 = bundle.member(loaderWorkspace.getModule(Emotes.class), EmotePlayback.class);
-        Emotes.useStreamedPlayback(member7::current, member7::attached);
+        // Emotes is deliberately unregistered: the supplied Vamp source has no
+        // emote system. Do not leave a required feature binding to a null module.
         Member<Companion> member8 = bundle.member(loaderWorkspace.getModule(Pets.class), Companion.class);
         Pets.useStreamedCompanion(member8::current, member8::attached);
         Member<CoinRing> member9 = bundle.member(loaderWorkspace.getModule(CryptoPets.class), CoinRing.class);

@@ -21,9 +21,30 @@ public final class ImportedMenuGeometry {
         return List.copyOf(result);
     }
 
-    /** Rounded category cards: every real category is reachable from the home screen. */
+    /** Vamp's centre-and-category navigation expanded to all BlackList categories.
+     * An elliptical ring leaves space for our logo. Small windows use a bounded grid.
+     */
     public static List<Cell> categoryOrbit(int width, int height, int count) {
         if (count <= 0 || width < 1 || height < 1) return List.of();
+        if (width >= 470 && height >= 230 && count >= 5 && count <= 16) {
+            int w = Math.min(136, width / 5), h = Math.min(82, height / 4);
+            for (int attempt = 0; attempt < 18; attempt++, w -= 3, h -= 2) {
+                double rx = (width - w - 4) / 2.0, ry = (height - h - 4) / 2.0;
+                List<Cell> ring = new ArrayList<>(count);
+                boolean valid = true;
+                for (int i = 0; i < count; i++) {
+                    double angle = -Math.PI / 2 + i * Math.PI * 2 / count;
+                    Cell cell = new Cell((int)Math.round(width / 2.0 + Math.cos(angle) * rx - w / 2.0),
+                            (int)Math.round(height / 2.0 + Math.sin(angle) * ry - h / 2.0), w, h);
+                    for (Cell other : ring) {
+                        if (cell.x < other.x + other.width + 5 && cell.x + cell.width + 5 > other.x
+                                && cell.y < other.y + other.height + 5 && cell.y + cell.height + 5 > other.y) valid = false;
+                    }
+                    ring.add(cell);
+                }
+                if (valid && w >= 68 && h >= 40) return List.copyOf(ring);
+            }
+        }
         int gap = Math.min(12, Math.min(width, height) / 16);
         int columns = Math.min(count, Math.max(1, (int)Math.ceil(Math.sqrt(count * (double)width / Math.max(1, height) * .65))));
         int rows = (count + columns - 1) / columns;
@@ -38,6 +59,16 @@ public final class ImportedMenuGeometry {
             result.add(new Cell(x0 + (i % columns) * (w + gap), y0 + row * (h + gap), w, h));
         }
         return List.copyOf(result);
+    }
+
+    public static boolean hasOrbitCentre(int width, int height, List<Cell> cells) {
+        if (width < 470 || height < 230 || cells.size() < 5) return false;
+        int half = 30;
+        for (Cell cell : cells) {
+            if (cell.x < width / 2 + half && cell.x + cell.width > width / 2 - half
+                    && cell.y < height / 2 + half && cell.y + cell.height > height / 2 - half) return false;
+        }
+        return true;
     }
 
     public static List<Cell> cross(int width, int height) {

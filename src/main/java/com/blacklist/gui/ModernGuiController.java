@@ -379,6 +379,8 @@ final class ModernGuiController {
         search.height = 22;
     }
 
+    void showCategory() { nocturneHome = false; }
+
     void reviewHome(boolean home) {
         if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
         nocturneHome = home;
@@ -442,11 +444,18 @@ final class ModernGuiController {
                 UiIcons.draw(ctx, UiIcons.named(cat.icon), x + (c.width() - icon) / 2, y + 8, icon, acc);
                 String label = FontManager.uiEllipsis(cat.label, c.width() - 12, FontManager.Role.HELP);
                 FontManager.uiDraw(ctx, label, x + (c.width() - FontManager.uiWidth(label, FontManager.Role.HELP)) / 2,
-                        y + c.height() - 19, Theme.TEXT, FontManager.Role.HELP);
+                        y + c.height() - 15, Theme.TEXT, FontManager.Role.HELP);
                 hitZones.add(new HitZone(x, y, c.width(), c.height(), () -> {
                     bridge.setCategory(cat); nocturneHome = false; glassListScroll = 0;
                     GuiSounds.play(GuiSounds.Cue.CATEGORY);
                 }, null));
+            }
+            if (ImportedMenuGeometry.hasOrbitCentre(winW - 28, areaH, cells)) {
+                int size = Math.min(76, areaH / 4);
+                int x = winX + (winW - size) / 2, y = areaY + (areaH - size) / 2;
+                GlassUi.round(ctx, x, y, size, size, size / 2, light ? 0xFFE6E5EF : 0xFF24232C);
+                RoundedUi.rim(ctx, x, y, size, size, size / 2, alpha(acc, 100), 0x203F4048);
+                drawBrand(ctx, x + 8, y + 8, size - 16);
             }
         } else {
             int tx = winX + 12, ty = winY + 42;

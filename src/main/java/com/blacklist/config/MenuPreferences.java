@@ -44,6 +44,8 @@ public final class MenuPreferences {
     public CinematicSettings.Quality menuQuality = CinematicSettings.Quality.HIGH;
     public double menuTime = 0.33;
     public boolean cinematicMenu = true;
+    public double mainMenuDonutX = .94;
+    public double mainMenuDonutY = .72;
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
@@ -203,6 +205,8 @@ public final class MenuPreferences {
         jsonObject.addProperty("menuQuality", this.menuQuality.name());
         jsonObject.addProperty("menuTime", (Number)this.menuTime);
         jsonObject.addProperty("cinematicMenu", Boolean.valueOf(this.cinematicMenu));
+        jsonObject.addProperty("mainMenuDonutX", this.mainMenuDonutX);
+        jsonObject.addProperty("mainMenuDonutY", this.mainMenuDonutY);
         jsonObject.addProperty("customMenu", Boolean.valueOf(this.customMenu));
         jsonObject.addProperty("discordPresence", Boolean.valueOf(this.discordPresence));
         jsonObject.addProperty("legitMode", Boolean.valueOf(this.legitMode));
@@ -344,6 +348,14 @@ public final class MenuPreferences {
         catch (RuntimeException runtimeException) {
             // empty catch block
         }
+        try {
+            double x = jsonObject.has("mainMenuDonutX") ? jsonObject.get("mainMenuDonutX").getAsDouble() : .94;
+            double y = jsonObject.has("mainMenuDonutY") ? jsonObject.get("mainMenuDonutY").getAsDouble() : .72;
+            if (Double.isFinite(x) && Double.isFinite(y)) {
+                menuPreferences.mainMenuDonutX = Math.clamp(x, 0, 1);
+                menuPreferences.mainMenuDonutY = Math.clamp(y, 0, 1);
+            }
+        } catch (RuntimeException ignored) { }
         try {
             if (jsonObject.has("cinematicMenu")) {
                 menuPreferences.cinematicMenu = Profiles.bool(jsonObject.get("cinematicMenu"));

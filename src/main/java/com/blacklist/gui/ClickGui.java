@@ -254,6 +254,16 @@ implements WorkspaceHost {
         return ModernGuiController.isModernLayout(MenuServices.preferences());
     }
 
+    /** A native shortcut destination, without restoring an unrelated saved page. */
+    public static ClickGui category(Screen parent, ModuleCategory category) {
+        ClickGui gui = new ClickGui(parent);
+        gui.n = true;
+        gui.R = category;
+        gui.e = "Modules";
+        gui.modern.showCategory();
+        return gui;
+    }
+
     public static ClickGui reviewScene(String layout, ModuleCategory category, String query, String selection, boolean settings, boolean home) {
         if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
         MenuServices.preferences().clickGuiLayout = layout;
