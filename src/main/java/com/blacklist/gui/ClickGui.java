@@ -278,6 +278,8 @@ implements WorkspaceHost {
         return gui;
     }
 
+    boolean reviewCategoryIs(ModuleCategory category) { return this.R == category; }
+
     public void reviewPanelInput() {
         if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
         var target = this.modern.reviewFirstPanelModule();

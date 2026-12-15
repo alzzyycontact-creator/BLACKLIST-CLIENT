@@ -62,6 +62,16 @@ public final class GuiReviewSmoke {
                 screenshot = "review-" + NAMES[scene] + ".png";
                 BlacklistLog.info("Review", "Rendered actual GUI scene {} at {}x{}", NAMES[scene], client.getWindow().getFramebufferWidth(), client.getWindow().getFramebufferHeight());
             }
+            if (scene == 0 && ticks == 19 && client.currentScreen instanceof MainMenu menu) menu.reviewHomeInput();
+            if (scene == 0 && ticks == 20) screenshot = "review-quit-confirmation.png";
+            if (scene == 0 && ticks == 23) {
+                var cancel = client.currentScreen.children().stream()
+                        .filter(c -> c instanceof net.minecraft.client.gui.widget.ButtonWidget b && b.getMessage().getString().equals("Cancel"))
+                        .map(c -> (net.minecraft.client.gui.widget.ButtonWidget)c).findFirst().orElseThrow();
+                cancel.onPress(null);
+                if (!(client.currentScreen instanceof MainMenu)) throw new IllegalStateException("Quit Cancel did not return home");
+                BlacklistLog.info("Review", "Quit Cancel returned to home without closing the client");
+            }
             if (ticks == 19 && client.currentScreen instanceof ClickGui gui) {
                 if (scene == 1) gui.reviewPanelInput();
                 if (scene == 3 || scene == 6 || scene == 8) gui.reviewSettingsInput();

@@ -161,6 +161,34 @@ implements DashboardScreen, ClientInterfaceScreen {
         BlacklistLog.debug("Menu", "Text navigation initialized at {}x{}; bordered labels, Realms under Multiplayer, direct Minecraft options", this.width, this.height);
     }
 
+    /** Exercise production pointer paths without executing the destructive quit action. */
+    public void reviewHomeInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        double oldX = this.l().mainMenuDonutX, oldY = this.l().mainMenuDonutY;
+        double x = donutX() + donutSize() / 2.0, y = donutY() + donutSize() / 2.0;
+        var click = new Click(x, y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false);
+        var dragged = new Click(x - 40, y - 30, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseDragged(dragged, -40, -30); this.mouseReleased(dragged);
+        if (this.l().mainMenuDonutX == oldX && this.l().mainMenuDonutY == oldY)
+            throw new IllegalStateException("Donut drag did not update its position");
+        this.l().mainMenuDonutX = oldX; this.l().mainMenuDonutY = oldY;
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        for (int count = 0; count < 12 && !(this.client.currentScreen instanceof ClickGui); count++) this.tick();
+        if (!(this.client.currentScreen instanceof ClickGui gui) || !gui.reviewCategoryIs(ModuleCategory.DONUTSMP))
+            throw new IllegalStateException("Donut shortcut did not open the Donut category");
+        gui.close();
+        if (this.client.currentScreen != this) throw new IllegalStateException("Donut category did not return home");
+        var quit = this.j.stream().filter(b -> b.getMessage().getString().equals("Quit Game")).findFirst().orElseThrow();
+        click = new Click(quit.getX() + quit.getWidth() / 2.0, quit.getY() + quit.getHeight() / 2.0,
+                new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        for (int count = 0; count < 12 && !(this.client.currentScreen instanceof net.minecraft.client.gui.screen.ConfirmScreen); count++) this.tick();
+        if (!(this.client.currentScreen instanceof net.minecraft.client.gui.screen.ConfirmScreen))
+            throw new IllegalStateException("Quit confirmation did not open");
+        BlacklistLog.info("Review", "Real home Donut drag/category and Quit confirmation input passed");
+    }
+
     private void confirmQuit() {
         this.client.setScreen(new net.minecraft.client.gui.screen.ConfirmScreen(confirmed -> {
             if (confirmed) this.client.scheduleStop();
