@@ -1,0 +1,44 @@
+# Video bölümleri
+
+- 00:00 — Vamp → BlackList
+- 00:16 — Kanıtı nasıl okumalı?
+- 00:31 — 01 / 35   Vamp+
+- 00:43 — 02 / 35   Menu
+- 00:55 — 03 / 35   Configs
+- 01:07 — 04 / 35   HUD
+- 01:19 — 05 / 35   Target HUD
+- 01:31 — 06 / 35   World Cubes
+- 01:43 — 07 / 35   Fog Blur
+- 01:55 — 08 / 35   Glass Hands
+- 02:07 — 09 / 35   Shader Skies
+- 02:19 — 10 / 35   Puddles
+- 02:31 — 11 / 35   Chams
+- 02:43 — 12 / 35   Swing Speed
+- 02:55 — 13 / 35   Time Changer
+- 03:07 — 14 / 35   Mist
+- 03:19 — 15 / 35   Shockwave
+- 03:31 — 16 / 35   Fireflies
+- 03:43 — 17 / 35   Firefly Swarm
+- 03:55 — 18 / 35   Cyber
+- 04:07 — 19 / 35   Wings
+- 04:19 — 20 / 35   China Hat
+- 04:31 — 21 / 35   Halo
+- 04:43 — 22 / 35   Shield
+- 04:55 — 23 / 35   Constellation
+- 05:07 — 24 / 35   Aurora
+- 05:19 — 25 / 35   Petals
+- 05:31 — 26 / 35   Lanterns
+- 05:43 — 27 / 35   Stardust
+- 05:55 — 28 / 35   Grid
+- 06:07 — 29 / 35   Energy
+- 06:19 — 30 / 35   Block Overlay
+- 06:31 — 31 / 35   Target Reticle
+- 06:43 — 32 / 35   Hit Particles
+- 06:55 — 33 / 35   Kill Effects
+- 07:10 — 34 / 35   Trails
+- 07:22 — 35 / 35   Footsteps
+- 07:34 — RECODE 01 / Eclipse geçişi
+- 07:52 — RECODE 02 / Fareyi doğru takip
+- 08:10 — RECODE 03 / Dünya kafesi
+- 08:28 — Şimdi gerçek istemci kaydı
+- 08:44 — Gerçek BlackList: GUI + izole efektler
