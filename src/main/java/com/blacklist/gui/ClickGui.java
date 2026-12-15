@@ -293,6 +293,19 @@ implements WorkspaceHost {
         BlacklistLog.info("Review", "Real transformed panel toggle input passed");
     }
 
+    public void reviewVampInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        var target = this.modern.reviewFirstVampModule();
+        boolean before = target.module().isEnabled();
+        var point = this.H.transformPosition((float)target.x(), (float)target.y(), new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() == before) throw new IllegalStateException("Vamp card toggle failed");
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() != before) throw new IllegalStateException("Vamp card did not restore");
+        BlacklistLog.info("Review", "Vamp reference proportions and real card-toggle input passed");
+    }
+
     public void reviewSettingsInput() {
         if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
         this.J.layout();

@@ -74,6 +74,7 @@ public final class GuiReviewSmoke {
             }
             if (ticks == 19 && client.currentScreen instanceof ClickGui gui) {
                 if (scene == 1) gui.reviewPanelInput();
+                if (scene == 5) gui.reviewVampInput();
                 if (scene == 3 || scene == 6 || scene == 8) gui.reviewSettingsInput();
             }
             if (ticks >= 24) {

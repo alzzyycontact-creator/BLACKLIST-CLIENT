@@ -396,6 +396,14 @@ final class ModernGuiController {
         return new ReviewTarget(modules.getFirst(), bounds[0] + bounds[2] / 2.0, bounds[1] + 37.0);
     }
 
+    ReviewTarget reviewFirstVampModule() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        if (winW > bridge.viewportWidth() * .52 || glassListW != winW - 18 || playerStageW < 100)
+            throw new IllegalStateException("Vamp reference proportions or free character area lost");
+        return new ReviewTarget(bridge.modulesFor(bridge.category(), bridge.searchQuery()).getFirst(),
+                glassListX + 30, glassListY + 15);
+    }
+
     void showCategory() { nocturneHome = false; }
 
     void reviewHome(boolean home) {
@@ -452,7 +460,7 @@ final class ModernGuiController {
         boolean backHover = Render2D.contains(mx, my, winX + 10, winY + 9, 21, 21);
         GlassUi.round(ctx, winX + 10, winY + 9, 21, 21, 7, backHover ? 0xFF45464C : 0xFF343539);
         RoundedUi.rim(ctx, winX + 10, winY + 9, 21, 21, 7, 0x665E5F65, 0x44434348);
-        UiIcons.draw(ctx, UiIcons.named(nocturneHome ? "x" : "chevron-left"), winX + 17, winY + 15, 9, 0xFFF1F1F4);
+        UiIcons.draw(ctx, UiIcons.named(nocturneHome ? "x" : "arrow-left"), winX + 17, winY + 15, 9, 0xFFF1F1F4);
         hitZones.add(new HitZone(winX + 10, winY + 9, 21, 21, () -> {
             if (modalInspectorOpen) { modalInspectorOpen = false; glassInspectorActive = false; }
             else if (!nocturneHome) { nocturneHome = true; glassListScroll = 0; bridge.searchField().value = ""; bridge.searchField().focused = true; bridge.searchField().paste(""); }
