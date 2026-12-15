@@ -311,6 +311,22 @@ implements WorkspaceHost {
         BlacklistLog.info("Review", "Vamp reference proportions and real card-toggle input passed");
     }
 
+    public void reviewDedicatedSettingsInput(boolean eclipse) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        var control = (com.blacklist.gui.component.SettingControl)this.J.content.stream()
+                .filter(c -> c instanceof com.blacklist.gui.component.SettingControl s && s.smokeBooleanNamed("Follow mouse")).findFirst().orElseThrow();
+        this.J.smokeReveal(control);
+        var prefs = MenuServices.preferences();
+        boolean before = eclipse ? prefs.eclipseFollowMouse : prefs.homeFollowMouse;
+        var point = this.H.transformPosition(control.x + control.width - 14f, control.y + control.height / 2f, new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if ((eclipse ? prefs.eclipseFollowMouse : prefs.homeFollowMouse) == before) throw new IllegalStateException("Dedicated follow-mouse control did not toggle");
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if ((eclipse ? prefs.eclipseFollowMouse : prefs.homeFollowMouse) != before) throw new IllegalStateException("Dedicated follow-mouse control did not restore");
+        BlacklistLog.info("Review", "Dedicated {} settings pointer input passed", eclipse ? "Eclipse" : "Home");
+    }
+
     public void reviewSettingsInput() {
         if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
         this.J.layout();

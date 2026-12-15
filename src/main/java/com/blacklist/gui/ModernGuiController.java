@@ -2030,7 +2030,7 @@ final class ModernGuiController {
             return false;
         }
         if (mx >= glassListX && mx < glassListX + glassListW && my >= glassListY && my < glassListY + glassListH) {
-            int viewH = Math.max(1, glassListH - 32);
+            int viewH = Math.max(1, glassListH - (isNocturne(MenuServices.preferences()) ? 0 : 32));
             glassListScroll = Math.clamp(glassListScroll - (int) Math.round(vert * 28.0),
                     0, Math.max(0, glassListContentH - viewH));
             return true;

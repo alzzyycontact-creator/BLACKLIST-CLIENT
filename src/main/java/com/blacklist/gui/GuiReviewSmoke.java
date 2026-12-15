@@ -81,6 +81,7 @@ public final class GuiReviewSmoke {
                 if (scene == 1) gui.reviewVampInput();
                 if (scene == 5) gui.reviewVampInput();
                 if (scene == 8) gui.reviewSettingsInput();
+                if (scene == 3 || scene == 6) gui.reviewDedicatedSettingsInput(scene == 6);
             }
             if (ticks >= (scene == 0 ? 38 : 24)) {
                 ticks = 0;
