@@ -95,10 +95,10 @@ public final class GuiReviewSmoke {
             LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.TargetHUD.class).setEnabled(true);
             LoaderWorkspace.get().getModule(VisualFusion.class).setEnabled(true);
             scene = 12; ticks = 0;
-        } else if (scene >= 12 && scene <= 15) {
+        } else if (scene >= 12 && scene <= 16) {
             ++ticks;
             if (ticks == 20) {
-                screenshot = "review-world-" + (scene == 15 ? "chat" : HudModule.getInstance().style.getValue().replace(' ', '-')) + ".png";
+                screenshot = scene == 16 ? "review-vamp-world-visuals.png" : "review-world-" + (scene == 15 ? "chat" : HudModule.getInstance().style.getValue().replace(' ', '-')) + ".png";
                 BlacklistLog.info("Review", "Rendered world HUD scene {}", scene);
             }
             if (ticks >= 30) {
@@ -106,7 +106,8 @@ public final class GuiReviewSmoke {
                 if (scene == 13) HudModule.getInstance().style.setValue("Wyvern Nurik");
                 if (scene == 14) HudModule.getInstance().style.setValue("Wyvern Velka");
                 if (scene == 15) client.setScreen(new ChatScreen("", false));
-                if (scene == 16) {
+                if (scene == 16) client.setScreen(ClickGui.reviewScene("Nocturne Menu", ModuleCategory.VISUALS, "", "", false, false));
+                if (scene == 17) {
                     scene = 99;
                     BlacklistLog.info("Review", "PASS: GUI scenes, settings bounds, search, world HUD styles and chat lifecycle");
                     client.scheduleStop();
