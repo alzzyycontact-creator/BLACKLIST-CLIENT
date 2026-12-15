@@ -1,6 +1,9 @@
 name: Original Vamp visual showcase
 on:
   workflow_dispatch:
+  push:
+    branches: [arena/904e3f0c-blacklist-client]
+    paths: [tools/vamp-showcase/**, .github/workflows/vamp-original-showcase.yml]
 permissions:
   contents: write
 jobs:
