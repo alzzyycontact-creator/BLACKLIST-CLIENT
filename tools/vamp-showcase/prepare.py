@@ -10,13 +10,15 @@ with zipfile.ZipFile(archive) as z:
  z.extractall(source)
 original={str(p.relative_to(source)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (source/'src').rglob('*') if p.is_file()}
 target=source/'src/main/java/vamp/showcase';target.mkdir(parents=True,exist_ok=True)
-for p in Path('tools/vamp-showcase').glob('*.java'):shutil.copy2(p,target/p.name)
+for p in Path('tools/vamp-showcase').glob('*.java'):
+ destination=target if p.name=='Showcase.java' else target/'mixin'
+ destination.mkdir(parents=True,exist_ok=True);shutil.copy2(p,destination/p.name)
 resources=source/'src/main/resources'
 meta=json.loads((resources/'fabric.mod.json').read_text());meta['mixins'].append('showcase.mixins.json');(resources/'fabric.mod.json').write_text(json.dumps(meta,indent=2))
-(resources/'showcase.mixins.json').write_text(json.dumps({'required':True,'package':'vamp.showcase','compatibilityLevel':'JAVA_21','client':['CreateWorldInvoker','ClientTickMixin','HudCaptionMixin','FrameCaptureMixin','CameraOrbitMixin'],'injectors':{'defaultRequire':1}},indent=2))
+(resources/'showcase.mixins.json').write_text(json.dumps({'required':True,'package':'vamp.showcase.mixin','compatibilityLevel':'JAVA_21','client':['CreateWorldInvoker','ClientTickMixin','HudCaptionMixin','FrameCaptureMixin','CameraOrbitMixin'],'injectors':{'defaultRequire':1}},indent=2))
 with (source/'build.gradle').open('a') as f:f.write('\nloom { runs { client { programArgs "--width", "960", "--height", "540" } } }\n')
 run=source/'run';run.mkdir(exist_ok=True)
-(run/'options.txt').write_text('renderDistance:4\nsimulationDistance:4\nmaxFps:30\nenableVsync:false\nentityShadows:false\nguiScale:2\nnarrator:0\nparticles:0\n')
+(run/'options.txt').write_text('renderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nentityShadows:false\nguiScale:2\nnarrator:0\nparticles:0\n')
 changed=[]
 for name,sha in original.items():
  if hashlib.sha256((source/name).read_bytes()).hexdigest()!=sha:changed.append(name)

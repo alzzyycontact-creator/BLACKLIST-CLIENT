@@ -1,4 +1,5 @@
-package vamp.showcase;
+package vamp.showcase.mixin;
+import vamp.showcase.Showcase;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderTickCounter;

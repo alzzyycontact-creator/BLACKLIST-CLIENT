@@ -1,4 +1,5 @@
-package vamp.showcase;
+package vamp.showcase.mixin;
+import vamp.showcase.Showcase;
 import net.minecraft.client.render.Camera;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
