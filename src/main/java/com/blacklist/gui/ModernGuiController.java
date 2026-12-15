@@ -448,10 +448,12 @@ final class ModernGuiController {
         // The reference leaves the entire right half of the world visible. The
         // character is a real skin/cosmetics renderer, not a decorative image.
         int stageX = winX + winW + 6;
-        int stageW = bridge.viewportWidth() - stageX - 16;
+        int stageW = Math.min(bridge.viewportWidth() - stageX - 16, Math.round(bridge.viewportWidth() * .24f));
         if (stageW >= 100) {
-            playerStageX = stageX; playerStageY = winY + 6;
-            playerStageW = stageW; playerStageH = winH - 12;
+            // Match the reference: character beside the pane, not at the far edge.
+            // Native skin extraction reserves substantial anchor/headroom space.
+            playerStageX = stageX; playerStageY = winY - Math.round(winH * .40f);
+            playerStageW = stageW; playerStageH = Math.round(winH * 1.32f);
             playerPreview.draw(ctx, playerStageX, playerStageY, playerStageW, playerStageH, mx, my, 0xFFDCDCE2);
         }
         GlassUi.shadow(ctx, winX, winY, winW, winH, 9);
