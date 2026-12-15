@@ -9,6 +9,7 @@ finish() {
   fi
 }
 trap finish EXIT INT TERM
+command -v ffmpeg >/dev/null 2>&1 || { echo 'Actual-window recorder missing' >&2; exit 1; }
 if command -v ffmpeg >/dev/null 2>&1; then
   ffmpeg -hide_banner -loglevel warning -f x11grab -framerate 12 -video_size 1600x1000 \
     -i "$DISPLAY" -an -vf scale=1280:-2 -c:v libx264 -preset ultrafast -crf 29 \

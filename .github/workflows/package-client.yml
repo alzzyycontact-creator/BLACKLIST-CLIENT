@@ -60,6 +60,11 @@ jobs:
       - name: Fetch version-matched compatibility mods with verified hashes
         if: success()
         run: python3 tools/fetch-review-mods.py
+      - name: Install actual-window video recorder
+        if: success()
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Launch client in a virtual display
         id: smoke
         if: success()
@@ -75,6 +80,8 @@ jobs:
           set -e
           tail -100 package-client.log
           if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then exit "$status"; fi
+          test -s package-review.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height package-review.mp4
           grep -q '\[Blacklist/Menu\] Main menu first frame rendered' package-client.log
           grep -q '\[Blacklist/Startup\] Black intro complete' package-client.log
           grep -q '\[Blacklist/Review\] PASS: GUI scenes' package-client.log
@@ -135,4 +142,7 @@ jobs:
           path: |
             build/libs/BlackList-0.0.1.jar
             package-build.log
+            package-client.log
+            package-review.mp4
+            package-video.log
             build/reports/tests/test/**
