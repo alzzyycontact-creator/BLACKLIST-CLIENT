@@ -71,7 +71,7 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
-          JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true -Dblacklist.smoke.review=true'
+          JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true -Dblacklist.smoke.review=true -Dblacklist.smoke.vampTour=true'
         shell: bash
         run: |
           set +e

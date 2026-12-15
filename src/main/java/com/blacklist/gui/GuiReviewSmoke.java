@@ -118,12 +118,60 @@ public final class GuiReviewSmoke {
                 if (scene == 14) HudModule.getInstance().style.setValue("Wyvern Velka");
                 if (scene == 15) client.setScreen(new ChatScreen("", false));
                 if (scene == 16) client.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "", false, false));
-                if (scene == 18) {
+                if (scene == 18 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
+                    beginVampTour(client);
+                } else if (scene == 18) {
                     scene = 99;
                     BlacklistLog.info("Review", "PASS: GUI scenes, settings bounds, search, world HUD styles and chat lifecycle");
                     client.scheduleStop();
                 }
             }
+        } else if (scene >= 18 && scene <= 22 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
+            tickVampTour(client);
+        }
+    }
+
+    // Explicit opt-in recording only; never changes a normal user's world or preferences.
+    private static void beginVampTour(MinecraftClient client) {
+        client.setScreen(null);
+        client.options.setPerspective(net.minecraft.client.option.Perspective.THIRD_PERSON_BACK);
+        var fusion = LoaderWorkspace.get().getModule(VisualFusion.class);
+        fusion.setEnabled(true);
+        fusion.lattice.setValue(true); fusion.cubes.setValue(false); fusion.rings.setValue(false);
+        fusion.opacity.setValue(.8); fusion.cellSize.setValue(6.0);
+        client.player.setPitch(22);
+        BlacklistLog.info("VampTour", "18: World Cubes idea / BlackList Visual Fusion lattice only; automated local-world demo");
+    }
+
+    private static void tickVampTour(MinecraftClient client) {
+        ++ticks;
+        var fusion = LoaderWorkspace.get().getModule(VisualFusion.class);
+        if (scene <= 20) {
+            client.player.setYaw(client.player.getYaw() + .7f);
+            client.options.forwardKey.setPressed(scene == 19);
+            client.options.jumpKey.setPressed(scene == 20 && ticks % 35 < 5);
+        }
+        if (ticks == 55) screenshot = "review-vamp-tour-" + scene + ".png";
+        if (ticks < (scene <= 20 ? 120 : 55)) return;
+        ticks = 0; ++scene;
+        client.options.forwardKey.setPressed(false); client.options.jumpKey.setPressed(false);
+        if (scene == 19) {
+            fusion.lattice.setValue(false); fusion.cubes.setValue(true); fusion.life.setValue(3.0);
+            BlacklistLog.info("VampTour", "19: Cube echoes / Wyvern-inspired, NOT a Vamp module port; automated movement");
+        } else if (scene == 20) {
+            fusion.cubes.setValue(false); fusion.rings.setValue(true);
+            BlacklistLog.info("VampTour", "20: Double jump rings / Wyvern-inspired, NOT Vamp Shockwave; automated jumping");
+        } else if (scene == 21) {
+            client.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "Visual Fusion", "Visual Fusion", false, false));
+            BlacklistLog.info("VampTour", "21: Native Visual Fusion settings; separate switches, no original Vamp shader import");
+        } else if (scene == 22) {
+            client.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "", true, false));
+            ((ClickGui)client.currentScreen).reviewSettingsSection("Eclipse");
+            BlacklistLog.info("VampTour", "22: Eclipse native recode controls and transition duration");
+        } else {
+            scene = 99;
+            BlacklistLog.info("Review", "PASS: GUI scenes, settings bounds, search, world HUD styles and chat lifecycle; extended Vamp comparison tour");
+            client.scheduleStop();
         }
     }
 
