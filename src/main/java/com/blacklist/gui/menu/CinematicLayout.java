@@ -64,9 +64,11 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
 
     public MainMenuLayout.Box navigation(int n) {
         int n2 = navigationLeft();
-        int n3 = this.menuY + this.rowHeight * 3 + CinematicLayout.gap(this.height) * 2 + CinematicLayout.groupGap(this.height);
+        // The wordmark keeps its anchor; buttons start closer below it, as in the reference.
+        int top = this.menuY - (this.height >= 360 ? 20 : this.height >= 300 ? 10 : 0);
+        int n3 = top + this.rowHeight * 3 + CinematicLayout.gap(this.height) * 2 + Math.min(4, CinematicLayout.groupGap(this.height));
         return switch (n) {
-            case 0, 1, 2 -> new MainMenuLayout.Box(n2, this.menuY + n * (this.rowHeight + CinematicLayout.gap(this.height)), this.menuWidth, this.rowHeight);
+            case 0, 1, 2 -> new MainMenuLayout.Box(n2, top + n * (this.rowHeight + CinematicLayout.gap(this.height)), this.menuWidth, this.rowHeight);
             case 3, 4 -> new MainMenuLayout.Box(n2, n3 + (n - 3) * (CinematicLayout.utilityHeight(this.height) + CinematicLayout.gap(this.height)), this.menuWidth, CinematicLayout.utilityHeight(this.height));
             case 5 -> new MainMenuLayout.Box(n2, n3 + CinematicLayout.utilityHeight(this.height) * 2 + CinematicLayout.gap(this.height) + CinematicLayout.quitGap(this.height), Math.min(this.menuWidth, 140), CinematicLayout.quitHeight(this.height));
             default -> throw new IllegalArgumentException("Unknown root menu action");

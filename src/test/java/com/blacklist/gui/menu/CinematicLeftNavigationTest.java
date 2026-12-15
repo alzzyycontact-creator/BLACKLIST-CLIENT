@@ -4,6 +4,12 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CinematicLeftNavigationTest {
+    @Test void screenshotReferenceKeepsBrandAndControlsInTheirOwnBands() {
+        var layout = CinematicLayout.calculate(784,442);
+        assertTrue(Math.abs(layout.navigation(0).y() - 144) <= 4);
+        assertTrue(Math.abs(layout.navigation(5).y() - 315) <= 5);
+        assertTrue(layout.title().y() + layout.title().height() < layout.navigation(0).y());
+    }
     @Test void navigationAndLogoAreLeftAlignedAndStayWithinViewport() {
         for (int w : new int[]{320, 480, 784, 1280, 1920}) for (int h : new int[]{200, 300, 442, 720, 1080}) {
             var layout = CinematicLayout.calculate(w, h);
