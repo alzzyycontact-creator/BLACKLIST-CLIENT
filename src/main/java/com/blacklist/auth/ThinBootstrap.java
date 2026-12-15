@@ -53,6 +53,7 @@ implements ClientModInitializer {
 
     private void W(MinecraftClient minecraftClient) {
         com.blacklist.loader.WorldSmoke.tick(minecraftClient);
+        com.blacklist.gui.GuiReviewSmoke.tick(minecraftClient);
         // CI explicitly opens the real menu after the loading overlay, so the smoke
         // test exercises menu rendering rather than only the splash screen.
         if (!this.smokeMenuOpened && Boolean.getBoolean("blacklist.smoke.mainMenu")

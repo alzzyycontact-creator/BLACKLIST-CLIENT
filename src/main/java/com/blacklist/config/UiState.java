@@ -43,11 +43,12 @@ public final class UiState {
 
     /** Preserve all ClickGUI categories, including ones absent from the module enum. */
     public static String restoreCategory(String name) {
+        if ("ORIGINAL_TWO".equals(name)) return "BASE_FINDING";
         if ("WORLD".equals(name)) return "RENDER";
         // DonutSmp used to be its own page; saved configs that still name it
         // land on Bots, where those modules now live.
         if ("DONUT_RIGS".equals(name)) return "BOTS";
-        if (name != null && Set.of("FAVORITES", "COMBAT", "MOVEMENT", "PLAYER", "RENDER", "VISUALS", "COSMETICS", "BOTS", "BASE_FINDING", "MISC").contains(name)) return name;
+        if (name != null && Set.of("ACTIVE", "DONUTSMP", "FAVORITES", "COMBAT", "MOVEMENT", "PLAYER", "RENDER", "VISUALS", "COSMETICS", "BOTS", "BASE_FINDING", "MISC").contains(name)) return name;
         return "RENDER";
     }
 

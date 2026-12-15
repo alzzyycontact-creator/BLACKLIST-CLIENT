@@ -26,6 +26,14 @@ public final class ImportedIntegrationChecks {
                     for (int j = 0; j < i; j++) check(!overlap(cell, cells.get(j)), "panels overlap");
                 }
             }
+            for (int count : new int[]{1, 4, 9, 11, 12}) {
+                var home = ImportedMenuGeometry.categoryOrbit(width, height, count);
+                check(home.size() == count, "every real category must be reachable from home");
+                for (int i = 0; i < home.size(); i++) {
+                    inside(home.get(i), width, height);
+                    for (int j = 0; j < i; j++) check(!overlap(home.get(i), home.get(j)), "category home overlap");
+                }
+            }
             List<ImportedMenuGeometry.Cell> cross = ImportedMenuGeometry.cross(width, height);
             check(cross.size() == 4, "cross has four categories");
             for (int i = 0; i < 4; i++) {

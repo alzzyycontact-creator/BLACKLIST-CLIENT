@@ -1,5 +1,37 @@
 # Nocturne / Wyvern / Velo integration
 
+## 0.0.1 distribution verification update
+
+The owner subsequently requested a JAR. The earlier no-delivery constraint is
+therefore superseded. `gradle.properties` now sets `mod_version=0.0.1`.
+
+- Fabric Loom `./gradlew build`: **PASS**, including remapJar.
+- JUnit XML: **71 discovered, 70 passed, 1 skipped, 0 failures/errors**.
+- Virtual-display `runClient`: **PASS** for startup intro, main-menu rendering,
+  navigation, offline-session switch/restore, native menu input and bundled menu
+  emote resolution/rendering. This launches the development client with real
+  Fabric/Minecraft, not a simulated UI. It does not test every gameplay feature
+  or prove production-JAR compatibility with arbitrary third-party modpacks.
+- Final distribution ZIP CRC, entrypoints, metadata version, intermediary access
+  widener, new feature classes and retired avatar-asset absence: **PASS**.
+- File: `BlackList-0.0.1.jar`, **28,898,445 bytes**.
+- SHA-256: `018d39c50edf6a2229976b61dc3cae73770083a5fa9296ee12c90b00096dd7b6`.
+- Source commit: `76b542b3d9b6cda73fdb0a2b579fd8baecb7e581`.
+- CI run: https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/49454134444
+
+The CI runner emitted nonfatal warnings for absent optional Sodium classes,
+Linux narrator/flite support, offline Realms authentication and an X11 cursor
+shape. Startup/menu smoke still completed. No gameplay FPS/TPS benchmark, full
+world-scene test or per-style visual sign-off is claimed.
+
+Only the current work branch was pushed. The legacy auto-publishing workflow is
+skipped on this branch; the isolated packaging workflow does not push any
+artifact branch or publish a release. The distribution was downloaded from
+verified evidence blobs, reconstructed and SHA-256 checked locally.
+
+The source-only verification notes below describe the previous stage; the
+Gradle/JUnit/startup limitations are superseded by the results above.
+
 ## Scope and provenance
 
 Target: Blacklist's **Minecraft 1.21.11, Yarn 1.21.11+build.6, Java 21**.
@@ -134,12 +166,13 @@ Scripts accept JDK 21, or `JAVA=/path/to/java21 ECJ_JAR=/path/to/ecj.jar`.
 The configuration script additionally needs `MAIN_CLASSES` and `CLIENT_CLASSPATH`.
 The policy/geometry scripts require no Minecraft downloads.
 
-## Still requires a real game session before release
+## Remaining broader game-session checks
 
-No Gradle/Loom packaging, Fabric/mixin launch, graphical Minecraft session,
-visual screenshot comparison, or measured FPS/TPS benchmark is claimed here.
-No JAR was delivered, committed, pushed or auto-published by this integration.
-The full existing JUnit suite was not run by these standalone checks.
+The initial standalone checks did not launch Minecraft or package a distribution.
+The 0.0.1 update above adds a normal Gradle/Loom build, JUnit and startup/menu smoke.
+The remaining list is broader gameplay/visual/performance coverage, not a claim
+that those scenarios have all been exercised. No JAR is committed to Git and no
+release/artifact branch was auto-published.
 
 Release checklist:
 

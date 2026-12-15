@@ -58,20 +58,24 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
         return Math.round((float)this.logoSize * 0.26f);
     }
 
+    private int navigationLeft() {
+        return Math.max(16, Math.min(64, this.width / 12));
+    }
+
     public MainMenuLayout.Box navigation(int n) {
-        int n2 = (this.width - this.menuWidth) / 2;
+        int n2 = navigationLeft();
         int n3 = this.menuY + this.rowHeight * 3 + CinematicLayout.gap(this.height) * 2 + CinematicLayout.groupGap(this.height);
         return switch (n) {
             case 0, 1, 2 -> new MainMenuLayout.Box(n2, this.menuY + n * (this.rowHeight + CinematicLayout.gap(this.height)), this.menuWidth, this.rowHeight);
             case 3, 4 -> new MainMenuLayout.Box(n2, n3 + (n - 3) * (CinematicLayout.utilityHeight(this.height) + CinematicLayout.gap(this.height)), this.menuWidth, CinematicLayout.utilityHeight(this.height));
-            case 5 -> new MainMenuLayout.Box(this.width / 2 - 50, n3 + CinematicLayout.utilityHeight(this.height) * 2 + CinematicLayout.gap(this.height) + CinematicLayout.quitGap(this.height), 100, CinematicLayout.quitHeight(this.height));
+            case 5 -> new MainMenuLayout.Box(n2, n3 + CinematicLayout.utilityHeight(this.height) * 2 + CinematicLayout.gap(this.height) + CinematicLayout.quitGap(this.height), 100, CinematicLayout.quitHeight(this.height));
             default -> throw new IllegalArgumentException("Unknown root menu action");
         };
     }
 
     public MainMenuLayout.Box logo() {
         int n = (int)Math.ceil((float)this.wordmarkWidth * this.brandScale());
-        return new MainMenuLayout.Box((this.width - this.logoSize - this.lockupGap() - n) / 2, this.menuY - CinematicLayout.brandGap(this.height) - this.logoSize, this.logoSize, this.logoSize);
+        return new MainMenuLayout.Box(navigationLeft(), this.menuY - CinematicLayout.brandGap(this.height) - this.logoSize, this.logoSize, this.logoSize);
     }
 
     public MainMenuLayout.Box title() {

@@ -53,7 +53,7 @@ public final class MenuPreferences {
     static final int CLICK_GUI_LAYOUT_REVISION = 2;
     /** At most 32 persisted panel positions; old single-row packing resets on revision change. */
     public final Map<String, int[]> panelColumns = new java.util.HashMap<>();
-    static final int PANEL_COLUMNS_REVISION = 2;
+    static final int PANEL_COLUMNS_REVISION = 3;
     static final int PANEL_COLUMN_LIMIT = 10000;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");

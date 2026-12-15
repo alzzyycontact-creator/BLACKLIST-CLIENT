@@ -254,6 +254,35 @@ implements WorkspaceHost {
         return ModernGuiController.isModernLayout(MenuServices.preferences());
     }
 
+    public static ClickGui reviewScene(String layout, ModuleCategory category, String query, String selection, boolean settings, boolean home) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        MenuServices.preferences().clickGuiLayout = layout;
+        ClickGui gui = new ClickGui();
+        gui.n = true;
+        gui.R = category;
+        gui.F = query;
+        gui.i = selection.isEmpty() ? null : MenuServices.getModule(selection);
+        gui.modern.reviewHome(home);
+        if (settings) { gui.e = "Settings"; gui.J.section("Interface"); }
+        if (gui.i != null) gui.modern.expandForSmoke(gui.i);
+        return gui;
+    }
+
+    public void reviewVerifyBounds() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        if (this.settingsWorkspaceVisible()) {
+            WorkspaceView view = this.J;
+            if (view.contentLeft < view.frame.left() || view.contentRight > view.frame.right()
+                    || view.contentTop < view.frame.top() + 30 || view.contentBottom <= view.contentTop)
+                throw new IllegalStateException("Settings content outside its frame");
+            for (var component : view.content) {
+                if (component.visible && (component.x < view.frame.contentX()
+                        || component.x + component.width > view.frame.right()))
+                    throw new IllegalStateException("Settings control is horizontally clipped: " + component.getClass().getSimpleName());
+            }
+        }
+    }
+
     public void smokeModernShowcase() {
         this.modern.smokeShowcaseInteraction();
     }

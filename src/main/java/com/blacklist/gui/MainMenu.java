@@ -291,7 +291,9 @@ implements DashboardScreen, ClientInterfaceScreen {
                 openedGui.close();
                 if (this.client.currentScreen != this) throw new IllegalStateException("Client button did not return to the menu");
                 BlacklistLog.info("Menu", "Smoke: native menu button input passed");
-                if (Boolean.getBoolean("blacklist.smoke.world")) {
+                if (Boolean.getBoolean("blacklist.smoke.review")) {
+                    com.blacklist.gui.GuiReviewSmoke.begin(this.client);
+                } else if (Boolean.getBoolean("blacklist.smoke.world")) {
                     MenuEmotePreview.next();
                     com.blacklist.loader.WorldSmoke.begin(this.client);
                 } else {

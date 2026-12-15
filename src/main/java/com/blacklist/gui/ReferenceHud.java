@@ -113,10 +113,12 @@ public final class ReferenceHud {
     }
 
     public static int watermarkWidth(String string, String string2, String string3, String string4) {
+        if (WyvernHud.active()) return WyvernHud.watermarkWidth(string, string2, string3, string4);
         return ReferenceHud.watermarkTotalWidth(ReferenceHud.m(string, string2, string3, string4).stream().mapToInt(WatermarkPart::width).toArray());
     }
 
     public static int watermarkHeight(double d) {
+        if (WyvernHud.active()) return WyvernHud.watermarkHeight(d);
         return 42 + (int)Math.round(22.0 * Math.clamp(d, 0.0, 1.0));
     }
 

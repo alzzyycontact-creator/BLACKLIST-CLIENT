@@ -90,6 +90,10 @@ public class VisualFrameMixin {
         String screenshot = Boolean.getBoolean("blacklist.smoke.mainMenu") ? com.blacklist.gui.MainMenu.takeSmokeScreenshotRequest() : null;
         String worldScreenshot = Boolean.getBoolean("blacklist.smoke.world") ? com.blacklist.loader.WorldSmoke.takeScreenshotRequest() : null;
         if (worldScreenshot != null) screenshot = worldScreenshot;
+        if (Boolean.getBoolean("blacklist.smoke.review")) {
+            String reviewScreenshot = com.blacklist.gui.GuiReviewSmoke.takeScreenshotRequest();
+            if (reviewScreenshot != null) screenshot = reviewScreenshot;
+        }
         if (screenshot != null) {
             var client = net.minecraft.client.MinecraftClient.getInstance();
             net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(client.runDirectory,

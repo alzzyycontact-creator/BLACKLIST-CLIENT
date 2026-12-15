@@ -1,0 +1,115 @@
+package com.blacklist.gui;
+
+import com.blacklist.loader.LoaderWorkspace;
+import com.blacklist.mixin.CreateWorldSmokeAccessor;
+import com.blacklist.module.Module;
+import com.blacklist.module.modules.render.HudModule;
+import com.blacklist.module.modules.render.VisualFusion;
+import com.blacklist.render.BlacklistLog;
+import java.util.HashSet;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.minecraft.client.gui.screen.world.CreateWorldScreen;
+
+/** Explicit opt-in integration coverage of the actual Minecraft GUI and a disposable world.
+ * Never runs in a normal client. Screenshots are taken after GuiRenderer, not reconstructed.
+ */
+public final class GuiReviewSmoke {
+    private static int scene = -1, ticks;
+    private static long start;
+    private static String screenshot;
+    private static final String[] NAMES = {"home", "panels", "panel-search", "panel-settings",
+            "nocturne-home", "nocturne-finders", "nocturne-settings", "classic", "classic-settings", "hats"};
+    private GuiReviewSmoke() { }
+
+    public static void begin(MinecraftClient client) {
+        if (!Boolean.getBoolean("blacklist.smoke.review") || scene >= 0) return;
+        start = System.nanoTime(); scene = 0; ticks = 0;
+        // Make test frames reproducible without changing any production defaults.
+        MenuServices.preferences().clickGuiScale = 1.0;
+        verifyCategories();
+    }
+
+    private static void verifyCategories() {
+        var prefs = MenuServices.preferences();
+        var seen = new HashSet<Module>();
+        for (ModuleCategory category : ModuleCategory.shown()) {
+            if (category == ModuleCategory.ACTIVE || category == ModuleCategory.FAVORITES) continue;
+            for (Module module : category.modules(MenuServices.getInterfaceModules(), "sword", prefs)) {
+                if (ModuleCategory.of(module) != category || !seen.add(module))
+                    throw new IllegalStateException("Search duplicated a module across categories: " + module.getName());
+            }
+        }
+        if (seen.isEmpty()) throw new IllegalStateException("Search unexpectedly lost Sword Models");
+        for (Module module : MenuServices.getModules()) {
+            if (module.getName().equals("Sword Inspect") || module.getName().equals("Emotes") || module.getName().equals("Idle Emote"))
+                throw new IllegalStateException("Retired module is registered: " + module.getName());
+            if ((module instanceof com.blacklist.basefinding.BaseModule
+                    || module instanceof com.blacklist.module.modules.finding.BaseFinder
+                    || module instanceof com.blacklist.module.modules.finding.NewChunks)
+                    && ModuleCategory.of(module) != ModuleCategory.BASE_FINDING)
+                throw new IllegalStateException("Finder outside Base Finding: " + module.getName());
+        }
+        BlacklistLog.info("Review", "Category search uniqueness, retired modules and Base Finding grouping passed");
+    }
+
+    public static void tick(MinecraftClient client) {
+        if (!Boolean.getBoolean("blacklist.smoke.review") || scene < 0 || scene == 99) return;
+        if (System.nanoTime() - start > 420_000_000_000L) throw new IllegalStateException("GUI review timed out at scene " + scene);
+        if (scene < NAMES.length) {
+            if (++ticks == 16) {
+                if (client.currentScreen instanceof ClickGui gui) gui.reviewVerifyBounds();
+                screenshot = "review-" + NAMES[scene] + ".png";
+                BlacklistLog.info("Review", "Rendered actual GUI scene {} at {}x{}", NAMES[scene], client.getWindow().getFramebufferWidth(), client.getWindow().getFramebufferHeight());
+            }
+            if (ticks >= 24) {
+                ticks = 0;
+                if (++scene == NAMES.length) {
+                    CreateWorldScreen.showTestWorld(client, () -> {});
+                } else openScene(client);
+            }
+        } else if (scene == 10 && client.currentScreen instanceof CreateWorldScreen screen) {
+            scene = 11;
+            ((CreateWorldSmokeAccessor)screen).blacklist$createSmokeWorld();
+        } else if (scene == 11 && client.player != null && client.world != null) {
+            client.setScreen(null);
+            client.getTutorialManager().setStep(net.minecraft.client.tutorial.TutorialStep.NONE);
+            client.getToastManager().clear();
+            var hud = HudModule.getInstance();
+            if (hud == null) throw new IllegalStateException("HUD module missing");
+            hud.setEnabled(true); hud.style.setValue("Wyvern Modern");
+            LoaderWorkspace.get().getModule(VisualFusion.class).setEnabled(true);
+            scene = 12; ticks = 0;
+        } else if (scene >= 12 && scene <= 15) {
+            ++ticks;
+            if (ticks == 20) {
+                screenshot = "review-world-" + (scene == 15 ? "chat" : HudModule.getInstance().style.getValue().replace(' ', '-')) + ".png";
+                BlacklistLog.info("Review", "Rendered world HUD scene {}", scene);
+            }
+            if (ticks >= 30) {
+                ticks = 0; ++scene;
+                if (scene == 13) HudModule.getInstance().style.setValue("Wyvern Nurik");
+                if (scene == 14) HudModule.getInstance().style.setValue("Wyvern Velka");
+                if (scene == 15) client.setScreen(new ChatScreen("", false));
+                if (scene == 16) {
+                    scene = 99;
+                    BlacklistLog.info("Review", "PASS: GUI scenes, settings bounds, search, world HUD styles and chat lifecycle");
+                    client.scheduleStop();
+                }
+            }
+        }
+    }
+
+    private static void openScene(MinecraftClient client) {
+        String layout = scene >= 4 && scene <= 6 ? "Nocturne Menu" : scene >= 7 && scene <= 8 ? "Classic Menu" : "Panel Menu";
+        boolean settings = scene == 3 || scene == 6 || scene == 8;
+        ModuleCategory cat = scene == 5 ? ModuleCategory.BASE_FINDING : ModuleCategory.COSMETICS;
+        String query = scene == 2 ? "sword" : "";
+        String module = scene == 9 ? "China Hat" : scene == 2 ? "Sword Models" : "";
+        client.setScreen(ClickGui.reviewScene(layout, cat, query, module, settings, scene == 4));
+    }
+
+    public static String takeScreenshotRequest() {
+        String result = screenshot; screenshot = null; return result;
+    }
+}

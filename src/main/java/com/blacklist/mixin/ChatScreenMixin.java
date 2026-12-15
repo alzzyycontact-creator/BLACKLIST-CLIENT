@@ -174,14 +174,11 @@ extends Screen {
         return super.charTyped(charInput);
     }
 
-    public void tick() {
-        super.tick();
-        this.o.lifecycle(this.client.isWindowFocused(), this.p == this.client.world);
-        this.Z.lifecycle(this.client.isWindowFocused());
-    }
-
     @Inject(method={"render"}, at={@At(value="HEAD")})
     private void blacklistDecorations(DrawContext drawContext, int n, int n2, float f, CallbackInfo callbackInfo) {
+        // ChatScreen inherits tick: declaring it in a mixin monopolises an inherited
+        // method and conflicts with NoChatReports. Both lifecycles are safe here.
+        this.Z.lifecycle(this.client.isWindowFocused());
         this.o.lifecycle(this.client.isWindowFocused(), this.p == this.client.world);
         if (this.k() && this.client.isWindowFocused()) {
             drawContext.createNewRootLayer();

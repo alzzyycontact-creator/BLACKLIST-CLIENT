@@ -238,7 +238,7 @@ extends WorkspaceView {
 
     private void I() {
         MenuPreferences menuPreferences = MenuServices.preferences();
-        ModeSetting menu = new ModeSetting("Menu", "Classic rail, Nocturne cross-home, or the single-canvas Panel Menu",
+        ModeSetting menu = new ModeSetting("Menu", "Classic rail, category home, or the Wyvern-reference single-canvas panels",
                 menuPreferences.clickGuiLayout, MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
         menu.onChange(value -> this.r(() -> menuPreferences.clickGuiLayout = value));
         this.G("ClickGUI Layout", "Separate layouts; all share the same modules, settings and profiles.", new SettingControl(menu));

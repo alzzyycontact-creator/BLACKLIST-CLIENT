@@ -29,11 +29,7 @@ public enum ModuleCategory {
         // Bots shared the Combat swords icon, which made the two pages read as one
         // section twice. A shield marks it as the automation page instead.
         BOTS("Bots", "shield"),
-        // BlockESP is the only finder left, and its icon is the scanner it really is.
         BASE_FINDING("Base Finding", "scan"),
-        // The pameska base-finding set, ported whole and kept on its own page because the
-        // owner asked for it under this exact name rather than mixed into Base Finding.
-        ORIGINAL_TWO("Original 2", "sparkles"),
         // The donutsmp texture has shipped all along and was never wired to the page.
         DONUTSMP("DonutSmp", "donutsmp"),
         MISC("Misc", "list");
@@ -81,20 +77,15 @@ public enum ModuleCategory {
         if (V.contains(module.getName())) {
             return COSMETICS;
         }
-        // The ported pameska finders sit together under their own name. They are all
-        // chunk and base hunters, so the page reads as one subject instead of five
-        // unrelated entries scattered through Base Finding.
+        // All base/chunk/activity finders belong to the same user-facing category.
         if (module instanceof com.blacklist.module.modules.finding.BaseFinder
                 || module instanceof com.blacklist.module.modules.finding.NewChunks
                 || module instanceof com.blacklist.module.modules.finding.GeodeBasePredictor
                 || module instanceof com.blacklist.module.modules.finding.MediaFinder
                 || module instanceof com.blacklist.module.modules.finding.PlayerActivity
                 || module instanceof com.blacklist.basefinding.BaseModule) {
-            return ORIGINAL_TWO;
+            return BASE_FINDING;
         }
-        // Base Finding is now just BlockESP plus the storage overlay: the chunk, sus chunk
-        // and tunnel finders were removed because none of them were reliable enough to
-        // justify a page of their own.
         if (module instanceof com.blacklist.module.modules.finding.BlockEsp
                 || module instanceof com.blacklist.module.modules.render.StorageESP) {
             return BASE_FINDING;
@@ -170,13 +161,10 @@ public enum ModuleCategory {
     }
 
     public boolean matches(Module module, String string, MenuPreferences menuPreferences) {
-        if (!string.isBlank()) {
-            return ModuleSearch.rank(module, string) != Integer.MAX_VALUE;
-        }
-        if (this == ACTIVE) {
-            return module.isEnabled();
-        }
-        return this == FAVORITES ? menuPreferences.moduleFavorite(module.getName()) : ModuleCategory.of(module) == this;
+        boolean belongs = this == ACTIVE ? module.isEnabled()
+                : this == FAVORITES ? menuPreferences.moduleFavorite(module.getName())
+                : ModuleCategory.of(module) == this;
+        return belongs && (string.isBlank() || ModuleSearch.rank(module, string) != Integer.MAX_VALUE);
     }
 
     public List<Module> modules(List<Module> list, String string, MenuPreferences menuPreferences) {
@@ -187,6 +175,7 @@ public enum ModuleCategory {
         if (string == null) {
             return VISUALS;
         }
+        if (string.equals("ORIGINAL_TWO")) return BASE_FINDING;
         if (string.equals("RENDER") || string.equals("WORLD")) {
             return VISUALS;
         }

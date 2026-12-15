@@ -18,6 +18,7 @@ import com.blacklist.module.Module;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.NumberSetting;
+import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.BlacklistLog;
@@ -42,6 +43,9 @@ extends Module {
     private static Supplier<Headwear> Y;
     private static ChinaHat r;
     private final BooleanSetting v = this.addSetting(new BooleanSetting("Cone", "Wear the cone hat", true));
+    private final ModeSetting conePreset = this.addSetting(new ModeSetting("Cone Preset",
+            "Original settings, translucent source-reference cone, or opaque aurora cone. Each preset remains editable.",
+            "Original", "Original", "Prism", "Aurora"));
     private final BooleanSetting QM = new BooleanSetting("Cap", "Removed", false);
     private final BooleanSetting s = this.addSetting(new BooleanSetting("Crown", "Wear the crown", false));
     private final BooleanSetting O = this.addSetting(new BooleanSetting("Halo", "Wear the halo", false));
@@ -131,6 +135,15 @@ extends Module {
         this.L = new LinkedHashMap();
         this.H = Q7 ? null : new com.blacklist.loader.features.render.bp();
         r = this;
+        conePreset.visibleWhen(v::getValue);
+        conePreset.onChange(value -> {
+            if (value.equals("Original")) return; // Do not overwrite a saved custom look on load.
+            v.setValue(true); b.setValue(true);
+            x.setValue(value.equals("Prism") ? .60 : .55);
+            W.setValue(value.equals("Prism") ? .35 : .30);
+            C.setValue(value.equals("Prism") ? .60 : .80);
+            i.setValue(value.equals("Aurora"));
+        });
         this.L.put(this.QG, Headwear.Model.SHAKESPEARE);
         Iterator iterator = Arrays.stream(Headwear.Model.values()).filter(model -> model.hood).iterator();
         for (BooleanSetting object2 : this.Q0) {
