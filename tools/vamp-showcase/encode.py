@@ -1,5 +1,5 @@
 from pathlib import Path
-import subprocess,json
+import subprocess,json,os
 base=Path('.cache/vamp-original/run/showcase-evidence')
 rows=[line.split('\t') for line in (base/'frames.tsv').read_text().splitlines()]
 queued=len(rows)
@@ -13,7 +13,7 @@ with concat.open('w') as f:
   f.write(f"file '{frame}'\nduration {duration:.6f}\n")
  f.write(f"file '{frame}'\n")
 print('Real framebuffer frames:',len(rows),'omitted shutdown tail:',queued-len(rows))
-subprocess.run(['ffmpeg','-hide_banner','-loglevel','warning','-y','-f','concat','-safe','0','-i',str(concat),'-an','-fps_mode','vfr','-c:v','libx264','-preset','fast','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','vamp-original-showcase.mp4'],check=True)
+subprocess.run([os.environ.get('FFMPEG','ffmpeg'),'-hide_banner','-loglevel','warning','-y','-f','concat','-safe','0','-i',str(concat),'-an','-fps_mode','vfr','-c:v','libx264','-preset','fast','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','vamp-original-showcase.mp4'],check=True)
 chapters=[]
 for row in (base/'scenes.tsv').read_text().splitlines()[1:]:
  frame,index,title=row.split('\t');idx=min(int(frame),len(rows)-1)
