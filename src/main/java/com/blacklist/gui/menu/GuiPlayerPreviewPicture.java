@@ -72,9 +72,9 @@ public final class GuiPlayerPreviewPicture {
 
         float ageInTicks = (float) ((System.nanoTime() / 1_000_000L) % 360_000L) / 50.0f;
         float dx = (float) (mouseX - centerX);
-        float dy = (float) (mouseY - (y + height * 0.36));
-        float headYawRad = (float) Math.clamp(-Math.atan2(dx, 140.0) * 0.55, -0.52, 0.52);
-        float headPitchRad = (float) Math.clamp(-Math.atan2(dy, 160.0) * 0.42, -0.35, 0.35);
+        float dy = (float) (mouseY - (y + height * 0.48));
+        float headYawRad = PreviewLook.yaw(dx, this.bodyYaw);
+        float headPitchRad = PreviewLook.pitch(dy);
         MenuPlayerPresentation.Pose pose = new MenuPlayerPresentation.Pose(
                 this.bodyYaw, headYawRad, headPitchRad, 0.0f, 0.0f, ageInTicks);
 

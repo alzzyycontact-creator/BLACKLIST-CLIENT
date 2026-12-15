@@ -134,8 +134,8 @@ public final class MenuPlayerPresentation {
             this.V = 0.0;
         }
         float f = (float)(-16.0 - this.q * 4.0);
-        float f2 = bl2 ? (float)(-this.q * 0.3) : 0.0f;
-        float f3 = (float)(-this.m * 0.2);
+        float f2 = bl2 && com.blacklist.gui.MenuServices.preferences().homeFollowMouse ? PreviewLook.yaw(this.q * 140, f) : 0.0f;
+        float f3 = (float)(this.m * 0.2);
         if (this.J.N && this.Q != null) {
             Frame frame = this.Q.step(d3, layout.scale(), layout.floorY(), n, layout.centerX(), f, f2, f3, (float)(this.V * 20.0));
             if (frame != null) {
