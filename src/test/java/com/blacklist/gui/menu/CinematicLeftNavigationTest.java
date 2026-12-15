@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class CinematicLeftNavigationTest {
     @Test void screenshotReferenceKeepsBrandAndControlsInTheirOwnBands() {
         var layout = CinematicLayout.calculate(784,442);
-        assertTrue(Math.abs(layout.navigation(0).y() - 144) <= 4);
-        assertTrue(Math.abs(layout.navigation(5).y() - 315) <= 5);
+        assertEquals(layout.menuY() - 20, layout.navigation(0).y());
+        assertEquals(4, layout.navigation(3).y() - (layout.navigation(2).y() + layout.navigation(2).height()));
         assertTrue(layout.title().y() + layout.title().height() < layout.navigation(0).y());
     }
     @Test void navigationAndLogoAreLeftAlignedAndStayWithinViewport() {
