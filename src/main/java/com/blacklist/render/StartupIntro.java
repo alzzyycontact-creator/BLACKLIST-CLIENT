@@ -37,6 +37,8 @@ public final class StartupIntro {
         drawContext.createNewRootLayer();
         drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.TITLE_ID, box.x(), box.y(), 0.0f, (float)StartupPresentation.GLOW_Y, box.width(), box.height(), 256, 256, 512, StartupPresentation.ATLAS_HEIGHT, ColorUtil.alpha(-1379585, d2 * 0.2));
         MainMenuLayout.Box box2 = layout.logo();
+        if (bl) StartupBurst.draw(drawContext, n / 2f, box2.y() + box2.height() / 2f,
+                (startupTransition.elapsed(l) - 860) / 780.0, Math.min(n, n2) * .55f);
         drawContext.createNewRootLayer();
         int travel = (int)Math.round(box2.width() * 1.35 * startupTransition.letterOffset(l, bl));
         drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, StartupBrandTexture.LEFT_ID, box2.x() - travel, box2.y(), 0.0f, 0.0f, box2.width(), box2.height(), 512, 512, 512, 512, ColorUtil.alpha(-1, d2));

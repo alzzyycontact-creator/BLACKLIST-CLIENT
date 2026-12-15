@@ -129,7 +129,8 @@ implements DashboardScreen, ClientInterfaceScreen {
         this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.online"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new RealmsMainScreen((Screen)this)), this.n.navigation(2)));
         this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Minecraft Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V((Screen)new OptionsScreen((Screen)this, this.client.options)), this.n.navigation(3)));
         this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client"), MainMenuButton.Kind.SECONDARY, () -> this.V(new ClickGui(this)), this.n.navigation(4)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.quit"), MainMenuButton.Kind.QUIET, this::confirmQuit, this.n.navigation(5)));
+        MainMenuButton quit = this.addDrawableChild(new MainMenuButton(Text.literal("Quit Game"), MainMenuButton.Kind.QUIET, this::confirmQuit, this.n.navigation(5)));
+        quit.content = ctx -> QuitConfirmationScreen.drawAction(ctx, quit.getX(), quit.getY(), quit.getWidth(), quit.getHeight(), "Quit Game", "power", quit.isHovered(), false, quit.opacity());
         MenuPlayerPresentation.Layout layout = MenuPlayerPreview.layout(this.n);
         this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), layout.visible() ? layout.name() : this.n.account()));
         this.h.content = drawContext -> {
@@ -190,10 +191,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     private void confirmQuit() {
-        this.client.setScreen(new net.minecraft.client.gui.screen.ConfirmScreen(confirmed -> {
-            if (confirmed) this.client.scheduleStop();
-            else this.client.setScreen(this);
-        }, Text.literal("Are you sure?"), Text.literal("Quit BlackList Client?"), Text.literal("Quit Game"), Text.literal("Cancel")));
+        this.client.setScreen(new QuitConfirmationScreen(this));
     }
 
     private int donutSize() { return this.width < 480 ? 28 : 36; }
@@ -281,6 +279,10 @@ implements DashboardScreen, ClientInterfaceScreen {
         }
         finally {
             drawContext.getMatrices().popMatrix();
+        }
+        if (this.l2() && !this.C.waiting() && !this.C.active()) {
+            com.blacklist.render.StartupBurst.draw(drawContext, this.width / 2f, this.height * .48f,
+                    (this.C.elapsed() - 160) / 850.0, Math.min(this.width, this.height) * .52f);
         }
         MenuEntrance.Pose pose = this.C.welcomeTitle(this.l2());
         if (!this.C.active() && pose.alpha() > 0.0) {

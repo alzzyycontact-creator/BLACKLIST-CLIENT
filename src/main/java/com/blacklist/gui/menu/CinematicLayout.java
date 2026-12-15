@@ -43,7 +43,7 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
     }
 
     private static int quitHeight(int n) {
-        return n < 220 ? 14 : 18;
+        return n < 220 ? 18 : 26;
     }
 
     private static int brandGap(int n) {
@@ -68,7 +68,7 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
         return switch (n) {
             case 0, 1, 2 -> new MainMenuLayout.Box(n2, this.menuY + n * (this.rowHeight + CinematicLayout.gap(this.height)), this.menuWidth, this.rowHeight);
             case 3, 4 -> new MainMenuLayout.Box(n2, n3 + (n - 3) * (CinematicLayout.utilityHeight(this.height) + CinematicLayout.gap(this.height)), this.menuWidth, CinematicLayout.utilityHeight(this.height));
-            case 5 -> new MainMenuLayout.Box(n2, n3 + CinematicLayout.utilityHeight(this.height) * 2 + CinematicLayout.gap(this.height) + CinematicLayout.quitGap(this.height), 100, CinematicLayout.quitHeight(this.height));
+            case 5 -> new MainMenuLayout.Box(n2, n3 + CinematicLayout.utilityHeight(this.height) * 2 + CinematicLayout.gap(this.height) + CinematicLayout.quitGap(this.height), Math.min(this.menuWidth, 140), CinematicLayout.quitHeight(this.height));
             default -> throw new IllegalArgumentException("Unknown root menu action");
         };
     }

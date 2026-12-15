@@ -19,7 +19,7 @@ public final class GuiReviewSmoke {
     private static long start;
     private static String screenshot;
     private static final String[] NAMES = {"home", "panels", "panel-search", "panel-settings",
-            "nocturne-home", "nocturne-finders", "nocturne-settings", "classic", "classic-settings", "hats"};
+            "nocturne-home", "nocturne-visuals", "nocturne-settings", "classic", "classic-settings", "hats"};
     private GuiReviewSmoke() { }
 
     public static void begin(MinecraftClient client) {
@@ -118,7 +118,7 @@ public final class GuiReviewSmoke {
     private static void openScene(MinecraftClient client) {
         String layout = scene >= 4 && scene <= 6 ? "Nocturne Menu" : scene >= 7 && scene <= 9 ? "Classic Menu" : "Panel Menu";
         boolean settings = scene == 3 || scene == 6 || scene == 8;
-        ModuleCategory cat = scene == 5 ? ModuleCategory.BASE_FINDING : ModuleCategory.COSMETICS;
+        ModuleCategory cat = scene == 5 ? ModuleCategory.VISUALS : ModuleCategory.COSMETICS;
         String query = scene == 2 ? "sword" : "";
         String module = scene == 9 ? "China Hat" : scene == 2 ? "Sword Models" : "";
         client.setScreen(ClickGui.reviewScene(layout, cat, query, module, settings, scene == 4));
