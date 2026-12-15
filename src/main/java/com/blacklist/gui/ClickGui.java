@@ -1005,6 +1005,7 @@ implements WorkspaceHost {
             this.w = clickGuiViewport;
             BlacklistLog.debug("GUI", "ClickGUI size {}%: workspace {}x{} / factor {}", Math.round(menuPreferences.clickGuiScale * 100.0), this.w.width(), this.w.height(), Float.valueOf(this.w.scale()));
         }
+        if (!menuPreferences.motion) this.T.reset(this.u ? 0 : 1);
         double d = this.T.to(this.u ? 0.0 : 1.0, menuPreferences.animationDuration());
         if (this.isModern()) {
             int slideY = menuPreferences.openingAnimation().equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0;

@@ -10,7 +10,7 @@ public final class MenuEmoteLayout {
                           float naturalScale, double halfSpan, double extraRise) {
         int leftLimit = Math.min(viewportWidth - 1, Math.max(0, navigationRight + 8));
         int rightLimit = Math.max(leftLimit + 1, viewportWidth - 8);
-        int bottomLimit = Math.max(1, viewportHeight - 38);
+        int bottomLimit = Math.max(1, viewportHeight - (viewportHeight >= 300 ? 58 : 38));
         int topLimit = Math.min(bottomLimit - 1, 8);
         double span = Math.max(.85, halfSpan);
         int availableWidth = rightLimit - leftLimit;

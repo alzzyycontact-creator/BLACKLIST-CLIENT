@@ -41,8 +41,9 @@ public final class StorageEspMigration {
                 for (String key : new String[]{"Dispensers", "Droppers"}) if (!out.has(key)) out.add(key, settings.get("Dispensers & droppers").deepCopy());
             }
             if (!out.has("Mode")) {
-                boolean fill = !settings.has("Fill") || settings.get("Fill").getAsBoolean();
-                int style = settings.has("Outline") ? settings.get("Outline").getAsInt() : 0;
+                boolean fill = true; int style = 0;
+                try { if (settings.has("Fill")) fill = settings.get("Fill").getAsBoolean(); } catch (RuntimeException ignored) { }
+                try { if (settings.has("Outline")) style = settings.get("Outline").getAsInt(); } catch (RuntimeException ignored) { }
                 out.addProperty("Mode", fill ? "Filled" : style == 1 ? "Corners" : "Box");
             }
             if (!out.has("Fill Opacity") && settings.has("Fill opacity")) {

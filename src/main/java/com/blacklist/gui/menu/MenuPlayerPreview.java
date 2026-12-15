@@ -118,13 +118,13 @@ public final class MenuPlayerPreview {
         int n5 = fit.left();
         int n6 = fit.top();
         if (toy == null && com.blacklist.gui.MenuServices.preferences().homePlatform)
-            HomeMenuStyle.platform(drawContext, n3, layout.floorY(), Math.min((float)box.width() * .34f, layout.scale() * .72f), frame.nameOpacity());
+            HomeMenuStyle.platform(drawContext, n3, fit.bottom() - Math.round(fit.scale() * .10f), Math.min((float)box.width() * .34f, layout.scale() * .72f), frame.nameOpacity());
         if (toy == null) {
             drawContext.enableScissor(fit.left(), fit.top(), fit.right(), fit.bottom());
         }
         try {
             if (toy == null) {
-                MenuPlayerPreview.shadow(drawContext, n3, layout.floorY(), Math.min((float)box.width() * 0.3f, layout.scale() * 0.62f), 1.0);
+                MenuPlayerPreview.shadow(drawContext, n3, fit.bottom() - Math.round(fit.scale() * .10f), Math.min((float)box.width() * 0.3f, layout.scale() * 0.62f), 1.0);
             }
             if (this.X(minecraftClient)) {
                 SkinTextures skinTextures = MenuCosmetics.appearance(minecraftClient.getGameProfile().id(), playerAvatar.skin());

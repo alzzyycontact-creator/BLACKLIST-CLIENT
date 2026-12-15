@@ -14,7 +14,7 @@ public final class HomeMenuStyle {
         int ink = ColorUtil.alpha(accent ? 0xFFC497FF : 0xFFC3C0CD, opacity);
         if (icon.equals("box") || icon.equals("servers") || icon.equals("crown")) glyph(ctx, x + 11, y + (h - 14) / 2, icon, ink);
         else UiIcons.draw(ctx, UiIcons.named(icon), x + 10, y + (h - 14) / 2, 14, ink);
-        FontManager.uiDraw(ctx, FontManager.uiEllipsis(label, w - 38, FontManager.Role.BODY), x + 34, y + (h - 10) / 2, ColorUtil.alpha(0xFFF3F0F8, opacity), FontManager.Role.BODY);
+        FontManager.uiDraw(ctx, FontManager.uiEllipsis(label, w - 38, FontManager.Role.MODULE), x + 34, y + (h - 10) / 2, ColorUtil.alpha(0xFFF3F0F8, opacity), FontManager.Role.MODULE);
     }
     private static void line(DrawContext c, float x, float y, float a, float b, int ink) { Render2D.line(c, x, y, a, b, 1.1f, ink); }
     private static void glyph(DrawContext c, int x, int y, String kind, int ink) {

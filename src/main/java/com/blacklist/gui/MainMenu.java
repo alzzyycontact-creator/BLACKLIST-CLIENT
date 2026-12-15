@@ -406,13 +406,14 @@ implements DashboardScreen, ClientInterfaceScreen {
 
     private void B(DrawContext drawContext, MenuEntrance.Wordmark wordmark) {
         MainMenuLayout.Box box = this.n.title();
-        float scale = this.n.height() < 260 ? .85f : 1.2f;
+        float scale = this.n.height() < 260 ? .85f : 1.65f;
         drawContext.getMatrices().pushMatrix();
         try {
             drawContext.getMatrices().translate((float)wordmark.x(), (float)(box.y() + wordmark.lift()));
             drawContext.getMatrices().scale(scale, scale);
             FontManager.draw(drawContext, "BLACKLIST", 0, 0, ColorUtil.alpha(0xFFF2F0F8, wordmark.alpha()), FontManager.Weight.SEMIBOLD);
-            FontManager.draw(drawContext, "C L I E N T", 0, 13, ColorUtil.alpha(0xFFB885F5, wordmark.alpha()), FontManager.Weight.MEDIUM);
+            drawContext.getMatrices().scale(2f / 3, 2f / 3);
+            FontManager.draw(drawContext, "C L I E N T", 0, 20, ColorUtil.alpha(0xFFB885F5, wordmark.alpha()), FontManager.Weight.MEDIUM);
         } finally { drawContext.getMatrices().popMatrix(); }
     }
 
