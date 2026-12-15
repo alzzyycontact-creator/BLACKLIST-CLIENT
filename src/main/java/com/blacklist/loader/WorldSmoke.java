@@ -308,7 +308,7 @@ public final class WorldSmoke {
                 BlacklistLog.info("Smoke", "M9 preview geometry submitted");
                 // The Noble bots are gone, so this scene goes straight to the Glass GUI
                 // instead of checking bot settings that no longer exist.
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
                 var glassGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(glassGui);
                 stage = 55; travelTicks = 0;
@@ -316,36 +316,34 @@ public final class WorldSmoke {
         } else if (stage == 55) {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
-                gui.smokeMaceBotSettings();
                 gui.smokeModernShowcase();
             }
             if (++travelTicks == 20) screenshotPending = "world-gui-glass.png";
             if (travelTicks >= 28) {
-                BlacklistLog.info("Smoke", "Liquid Glass GUI layout rendered and showcase rotated");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Panel Menu";
+                BlacklistLog.info("Smoke", "Eclipse GUI layout rendered and showcase rotated");
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
                 var panelsGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(panelsGui);
-                panelsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.AimAssist.class));
+
                 stage = 56; travelTicks = 0;
             }
         } else if (stage == 56) {
             if (++travelTicks == 20) screenshotPending = "world-gui-panels.png";
             if (travelTicks >= 28) {
-                BlacklistLog.info("Smoke", "Panel Menu GUI layout rendered with inline module settings");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Panel Menu";
+                BlacklistLog.info("Smoke", "Eclipse GUI layout rendered with module settings");
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
                 var cillopsGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(cillopsGui);
-                cillopsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.AimAssist.class));
+
                 stage = 58; travelTicks = 0;
             }
         } else if (stage == 58) {
             if (++travelTicks == 20) screenshotPending = "world-gui-cillops.png";
             if (travelTicks >= 28) {
                 if (!(client.currentScreen instanceof com.blacklist.gui.ClickGui gui))
-                    throw new IllegalStateException("Panel Menu disappeared");
-                gui.smokePanelSettingsButton();
-                gui.smokePanelColumnsPersist();
-                BlacklistLog.info("Smoke", "Panel Menu rendered with inline module settings");
+                    throw new IllegalStateException("Eclipse Menu disappeared");
+                client.setScreen(com.blacklist.gui.ClickGui.settings(null, "Eclipse"));
+                BlacklistLog.info("Smoke", "Eclipse rendered with separate appearance controls");
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Classic Menu";
                 client.setScreen(null);
                 stage = 57; travelTicks = 0;

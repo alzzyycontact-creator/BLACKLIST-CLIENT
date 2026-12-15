@@ -101,10 +101,14 @@ public final class GuiReviewSmoke {
             LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.TargetHUD.class).setEnabled(true);
             LoaderWorkspace.get().getModule(VisualFusion.class).setEnabled(true);
             scene = 12; ticks = 0;
-        } else if (scene >= 12 && scene <= 16) {
+        } else if (scene >= 12 && scene <= 17) {
             ++ticks;
+            if (ticks == 1 && (scene == 16 || scene == 17)) {
+                double pointerX = scene == 16 ? client.getWindow().getWidth() * .20 : client.getWindow().getWidth() * .95;
+                org.lwjgl.glfw.GLFW.glfwSetCursorPos(client.getWindow().getHandle(), pointerX, client.getWindow().getHeight() * .4);
+            }
             if (ticks == 20) {
-                screenshot = scene == 16 ? "review-vamp-world-visuals.png" : "review-world-" + (scene == 15 ? "chat" : HudModule.getInstance().style.getValue().replace(' ', '-')) + ".png";
+                screenshot = scene == 17 ? "review-eclipse-look-right.png" : scene == 16 ? "review-vamp-world-visuals.png" : "review-world-" + (scene == 15 ? "chat" : HudModule.getInstance().style.getValue().replace(' ', '-')) + ".png";
                 BlacklistLog.info("Review", "Rendered world HUD scene {}", scene);
             }
             if (ticks >= 30) {
@@ -113,7 +117,7 @@ public final class GuiReviewSmoke {
                 if (scene == 14) HudModule.getInstance().style.setValue("Wyvern Velka");
                 if (scene == 15) client.setScreen(new ChatScreen("", false));
                 if (scene == 16) client.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "", false, false));
-                if (scene == 17) {
+                if (scene == 18) {
                     scene = 99;
                     BlacklistLog.info("Review", "PASS: GUI scenes, settings bounds, search, world HUD styles and chat lifecycle");
                     client.scheduleStop();

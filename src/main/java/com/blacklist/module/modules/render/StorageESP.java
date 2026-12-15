@@ -158,6 +158,9 @@ extends Module {
         }
     }
 
+    @Override public String getDisplayName() { return "Storage ESP"; }
+    @Override public List<String> getSearchAliases() { return List.of("storageesp", "Storage ESP bf"); }
+
     @Override
     public void onEnable() {
         StorageHighlight storageHighlight = this.Y();

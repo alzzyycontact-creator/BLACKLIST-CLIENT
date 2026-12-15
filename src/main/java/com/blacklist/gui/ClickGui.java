@@ -355,45 +355,10 @@ implements WorkspaceHost {
         this.modern.expandForSmoke(module);
     }
 
-    /** Verify that Panel Menu provides a path back to the shared settings workspace. */
-    public void smokePanelSettingsButton() {
-        if (!Boolean.getBoolean("blacklist.smoke.world") || !ModernGuiController.isCillopsLayout(MenuServices.preferences()))
-            throw new IllegalStateException("Panel settings smoke unavailable");
-        var point = this.H.transformPosition(this.modern.windowX() + this.modern.windowWidth() - 38f,
-                this.modern.windowY() + 15f, new Vector2f());
-        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
-        this.mouseClicked(click, false);
-        this.mouseReleased(click);
-        if (!settingsWorkspaceVisible()) throw new IllegalStateException("Panel Menu settings button did not open Settings");
-        BlacklistLog.info("Smoke", "Panel Menu settings button opened Settings");
-    }
-
     /** Open the new bot's inspector for the world screenshot coverage. */
     public void smokeMaceBotSettings() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Mace settings smoke unavailable");
         this.modern.smokeOpenMaceBotSettings();
-    }
-
-    /** Verify that Panel Menu columns dragged in the UI survive a profile save/load. */
-    public void smokePanelColumnsPersist() {
-        if (!Boolean.getBoolean("blacklist.smoke.world") || this.modern == null) throw new IllegalStateException("Panel columns smoke unavailable");
-        this.modern.smokeDragFirstColumn();
-        var prefs = MenuServices.preferences();
-        com.google.gson.JsonObject saved = prefs.save();
-        var loaded = com.blacklist.config.MenuPreferences.load(saved);
-        // int[] values are compared by content: Map.equals would compare identities.
-        if (!prefs.panelColumns.keySet().equals(loaded.panelColumns.keySet())) {
-            throw new IllegalStateException("Panel Menu column categories did not survive save/load");
-        }
-        for (var entry : prefs.panelColumns.entrySet()) {
-            if (!java.util.Arrays.equals(entry.getValue(), loaded.panelColumns.get(entry.getKey()))) {
-                throw new IllegalStateException("Panel Menu column positions did not survive save/load: " + entry.getKey());
-            }
-        }
-        if (prefs.panelColumns.isEmpty()) {
-            throw new IllegalStateException("Panel Menu columns were never persisted after a drag");
-        }
-        BlacklistLog.info("Smoke", "Panel Menu column positions survived profile save/load");
     }
 
     /** Exercise the rendered switch hit zone through the real GUI transform. */

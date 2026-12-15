@@ -2246,6 +2246,7 @@ final class ModernGuiController {
             throw new IllegalStateException("Module toggle smoke targets Liquid Glass");
         }
         glassListScroll = 0;
+        if (MenuServices.preferences().eclipse()) return new double[]{glassListX + 30, glassListY + 15};
         int cardX = glassListX + 6;
         int cardY = glassListY + 28;
         int cardW = glassListW - 12;
