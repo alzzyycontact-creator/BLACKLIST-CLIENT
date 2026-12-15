@@ -66,7 +66,13 @@ class BrandAssetsTest {
         StartupTransition transition = new StartupTransition();
         transition.begin(0);
         assertEquals(1.0, transition.letterOffset(0, true), 0.001);
+        assertEquals(0.0, transition.letterOffset(380_000_000L, true), 0.001);
+        assertEquals(.14, transition.letterOffset(580_000_000L, true), 0.001);
         assertEquals(0.0, transition.letterOffset(900_000_000L, true), 0.001);
+        for (int ms = 0; ms <= 2000; ms++) {
+            assertTrue(transition.letterOffset(ms * 1_000_000L, true) >= 0, "Letters must not cross");
+            assertEquals(0, transition.rotation(ms * 1_000_000L, true));
+        }
         assertEquals(0, transition.characters(1_000_000_000L, true));
         assertFalse(transition.finished(30_000_000_000L, true));
         transition.resourcesReady(30_000_000_000L);

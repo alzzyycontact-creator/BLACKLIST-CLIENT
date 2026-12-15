@@ -43,9 +43,14 @@ public final class StartupTransition {
         return bl ? StartupTransition.smooth(this.elapsed(l) / 450.0) : 1.0;
     }
 
-    /** Zero once the two halves reach their final position. */
+    /** Approach, touch, spring apart, then settle. Non-negative offsets keep
+     * the two disjoint logo masks from crossing through one another. */
     public double letterOffset(long l, boolean motion) {
-        return motion ? 1.0 - B(elapsed(l) / 900.0) : 0.0;
+        if (!motion) return 0;
+        double ms = elapsed(l);
+        if (ms < 380) return 1 - smooth(ms / 380);
+        if (ms < 580) return .14 * smooth((ms - 380) / 200);
+        return .14 * (1 - smooth((ms - 580) / 320));
     }
 
     /** A brief shine sweeps the assembled mark before the title appears. */
@@ -60,7 +65,7 @@ public final class StartupTransition {
     }
 
     public double rotation(long l, boolean bl) {
-        return bl ? Math.PI * -2 * (1.0 - StartupTransition.B(this.elapsed(l) / 900.0)) : 0.0;
+        return 0.0; // The owner's split-letter intro never rotates the mark.
     }
 
     public int characters(long l, boolean bl) {
