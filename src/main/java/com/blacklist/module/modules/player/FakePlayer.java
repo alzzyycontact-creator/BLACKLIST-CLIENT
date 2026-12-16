@@ -115,7 +115,7 @@ extends Module {
             if(kill!=null)kill.onAttack(entity);
             module.f.attacked(entity,module.getPlayer());
             if(entity instanceof net.minecraft.entity.LivingEntity living)com.blacklist.render.VisualRuntime.attack(living);
-            module.getPlayer().resetLastAttackedTicks();
+            module.getPlayer().resetTicksSinceLastAttack();
         }
         return true;
     }
