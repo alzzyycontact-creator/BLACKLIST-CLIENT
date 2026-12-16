@@ -107,6 +107,7 @@ final class KillEffectsModule extends VisualModule {
         for (Kill k : kills) {
             double age = now - k.start();
             if (age < 0 || age > LENGTH[k.type()]) continue;
+            com.blacklist.gui.KillFxReview.rendered("Expanded",EFFECTS[k.type()]);
             switch (k.type()) {
                 case 0 -> cards(k, age, size, op);
                 case 1 -> frost(k, age, size, op);

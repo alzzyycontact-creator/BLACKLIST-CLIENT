@@ -24,7 +24,9 @@ with (base/'frames.concat').open('w') as out:
     out.write(f"file '{rows[-1][1]}'\n")
 print(f'Recording {len(rows)} actual rendered frames with original wall-clock timing')
 PY
+scale='1280:-2'
+if [[ "${JAVA_TOOL_OPTIONS:-}" == *"blacklist.smoke.killfxTour=true"* ]]; then scale='900:-2'; fi
 ffmpeg -hide_banner -loglevel warning -f concat -safe 0 \
-  -i run/screenshots/review-frames/frames.concat -an -vf scale=1280:-2 \
+  -i run/screenshots/review-frames/frames.concat -an -vf "scale=$scale" \
   -fps_mode vfr -c:v libx264 -preset fast -crf 24 -pix_fmt yuv420p \
   -y package-review.mp4 > package-video.log 2>&1

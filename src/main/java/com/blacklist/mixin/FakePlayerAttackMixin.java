@@ -25,11 +25,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value={ClientPlayerInteractionManager.class})
 public abstract class FakePlayerAttackMixin {
-    @Inject(method={"attackEntity"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/network/ClientPlayNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V")}, require=1, allow=1)
-    private void blacklistHitFakePlayer(PlayerEntity playerEntity, Entity entity, CallbackInfo callbackInfo) {
-        if (playerEntity == MinecraftClient.getInstance().player) {
-            FakePlayer.onAttack(entity);
-        }
+    @Inject(method="attackEntity", at=@At("HEAD"), cancellable=true)
+    private void blacklistHitFakePlayer(PlayerEntity player, Entity target, CallbackInfo ci) {
+        if(player==MinecraftClient.getInstance().player && FakePlayer.onAttack(target))ci.cancel();
     }
 }
-

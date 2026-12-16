@@ -15,7 +15,9 @@ loom {
     accessWidenerPath = file("src/main/resources/blacklist.accesswidener")
     runs {
         client {
-            if (System.getenv('JAVA_TOOL_OPTIONS')?.contains('blacklist.smoke.review=true')) {
+            if (System.getenv('JAVA_TOOL_OPTIONS')?.contains('blacklist.smoke.killfxTour=true')) {
+                programArgs '--width', '900', '--height', '1600'
+            } else if (System.getenv('JAVA_TOOL_OPTIONS')?.contains('blacklist.smoke.review=true')) {
                 programArgs '--width', '1568', '--height', '884'
             }
         }

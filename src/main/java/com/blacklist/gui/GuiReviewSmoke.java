@@ -59,6 +59,7 @@ public final class GuiReviewSmoke {
     }
 
     public static void tick(MinecraftClient client) {
+        if(KillFxReview.enabled() && scene>=0){KillFxReview.tick(client);return;}
         if (!Boolean.getBoolean("blacklist.smoke.review") || scene < 0 || scene == 99) return;
         if (System.nanoTime() - start > 420_000_000_000L) throw new IllegalStateException("GUI review timed out at scene " + scene);
         if (scene < NAMES.length) {
@@ -239,6 +240,7 @@ public final class GuiReviewSmoke {
     }
 
     public static String takeScreenshotRequest() {
+        if(KillFxReview.enabled())return KillFxReview.takeScreenshot();
         String result = screenshot; screenshot = null; return result;
     }
 }

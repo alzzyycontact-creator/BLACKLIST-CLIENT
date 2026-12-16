@@ -162,6 +162,8 @@ extends WorkspaceView {
 
     private void V() {
         this.d.begin(this::S);
+        this.add(new SectionHeading("Fake Player — KillFX testing"));
+        this.text(() -> "Fake Player now has Immortal, starting Health, optional Auto Respawn with delay and a separate Respawn Key. Disable Immortal and remove the offhand totem to test deaths. Dummy attacks stay local and trigger both Classic and Expanded KillFX.");
         this.add(new SectionHeading("Glass, unified Sky & home character"));
         this.text(() -> "Glass: one module with independent Hands and Body controls, frosted blur, tint and edge glow. Sky: Classic, Blacklist and Vamp shader skies share one selector. Existing sky profiles remain supported.");
         this.text(() -> "Home: throw physics and the resting character now share one fitted scale and floor, preventing the character from shifting down after returning or reopening the menu.");

@@ -58,6 +58,8 @@ implements TrainingDummy {
     private long T;
     private int s;
     private int defeatTicks;
+    private boolean dead;
+    private net.minecraft.util.math.Vec3d spawnPoint;
     private float O;
     private float r;
     private Supplier<SkinTextures> l;
@@ -79,8 +81,12 @@ implements TrainingDummy {
         this.n = choice;
         this.O = clientPlayerEntity.getYaw();
         this.r = clientPlayerEntity.getPitch();
-        this.c(clientPlayerEntity.getX(), clientPlayerEntity.getY(), clientPlayerEntity.getZ());
-        this.P.setHealth(20.0f);
+        if(P!=null)P.discard();
+        dead=false;
+        spawnPoint=clientPlayerEntity.getEntityPos();
+        this.c(spawnPoint.x,spawnPoint.y,spawnPoint.z);
+        this.P.getAttributeInstance(EntityAttributes.MAX_HEALTH).setBaseValue(choice.health());
+        this.P.setHealth(choice.health());
         this.P.setAbsorptionAmount(0.0f);
         this.s = 0;
         this.defeatTicks = 0;
@@ -89,7 +95,22 @@ implements TrainingDummy {
         BlacklistLog.debug((String)"FakePlayer", (String)"Spawned {} at {} {} {}", (Object[])new Object[]{choice.name(), clientPlayerEntity.getX(), clientPlayerEntity.getY(), clientPlayerEntity.getZ()});
     }
 
+    public Entity entity() { return P; }
+    public boolean dead() { return dead; }
+    public void respawn(ClientPlayerEntity player, TrainingDummy.Choice choice) {
+        var position=spawnPoint;
+        remove();
+        spawn(player,choice);
+        if(position!=null) {
+            spawnPoint=position;
+            P.refreshPositionAndAngles(position.x,position.y,position.z,P.getYaw(),P.getPitch());
+        }
+        BlacklistLog.info("FakePlayer","Respawned locally; health={}, immortal={}",choice.health(),choice.immortal());
+    }
+
     public void remove() {
+        dead=false;
+        defeatTicks=0;
         if (this.P != null) {
             this.P.discard();
             BlacklistLog.debug((String)"FakePlayer", (String)"Removed", (Object[])new Object[0]);
@@ -106,17 +127,14 @@ implements TrainingDummy {
             return;
         }
         this.L(clientPlayerEntity);
-        if (this.defeatTicks > 0 && --this.defeatTicks == 0) {
-            this.P.deathTime = 0;
-            this.P.setHealth(20.0f);
-            this.P.setAbsorptionAmount(0.0f);
-            this.P.clearStatusEffects();
-            this.equip(choice);
+        if(dead) {
+            if(choice.autoRespawn() && ++defeatTicks>=choice.respawnTicks())respawn(clientPlayerEntity,choice);
+            return;
         }
         this.P.setMainArm(clientPlayerEntity.getMainArm());
         this.P.A(choice.skin().equalsIgnoreCase("Yours") ? clientPlayerEntity : null);
         this.s();
-        if (this.s > 0 && --this.s % 20 == 0) {
+        if (choice.immortal() && this.s > 0 && --this.s % 20 == 0) {
             this.P.setHealth(Math.min(this.P.getHealth() + 1.0f, 20.0f));
         }
     }
@@ -143,6 +161,7 @@ implements TrainingDummy {
         if (this.P == null) {
             return;
         }
+        if(dead)return;
         x x2 = this.P;
         x2.discard();
         this.c(x2.getX(), x2.getY(), x2.getZ());
@@ -251,7 +270,7 @@ implements TrainingDummy {
     }
 
     private void Y(ClientPlayerEntity clientPlayerEntity) {
-        if (clientPlayerEntity == null || this.defeatTicks > 0 || clientPlayerEntity.squaredDistanceTo(this.P) > 36.0) {
+        if (clientPlayerEntity == null || this.dead || clientPlayerEntity.squaredDistanceTo(this.P) > 36.0) {
             return;
         }
         float f2 = this.u(clientPlayerEntity);
@@ -279,35 +298,22 @@ implements TrainingDummy {
     }
 
     private void i(float f2) {
-        float f3 = this.P.getAbsorptionAmount();
-        if (f3 > 0.0f) {
-            float f4 = Math.min(f3, f2);
-            this.P.setAbsorptionAmount(f3 - f4);
-            f2 -= f4;
+        if(dead)return;
+        var hit=com.blacklist.loader.TrainingDummyLife.hit(P.getHealth(),P.getAbsorptionAmount(),f2,n.immortal(),P.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING));
+        P.setAbsorptionAmount(hit.absorption());
+        P.hurtTime=10;P.timeUntilRegen=10;
+        if(hit.popTotem()) { p();return; }
+        // Notify the native attribution path locally, never through ClientPlayNetworkHandler.
+        var client=g4.l();
+        var kill=com.blacklist.module.modules.render.KillFX.getInstance();
+        if(kill!=null && client.world!=null && client.player!=null) {
+            kill.onDamage(new net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket(P,client.world.getDamageSources().playerAttack(client.player)));
         }
-        boolean lethal = f2 > 0.0f && this.P.getHealth() - f2 <= 0.0f;
-        if (f2 > 0.0f) {
-            this.P.setHealth(Math.max(this.P.getHealth() - f2, 0.5f));
-        }
-        this.P.hurtTime = 10;
-        this.P.timeUntilRegen = 10;
-        this.F(StatusEffects.REGENERATION, 100, 900);
-        this.F(StatusEffects.ABSORPTION, 20, 100);
-        if (lethal && this.P.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
-            this.p();
-        } else if (lethal) {
-            // The dummy is client-only: simulate the same local damage/death notifications
-            // without sending fake server packets, then reset it after the finisher completes.
-            var client = g4.l();
-            var kill = com.blacklist.module.modules.render.KillFX.getInstance();
-            if (kill != null && client.player != null && client.world != null) {
-                kill.onDamage(new net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket(this.P,
-                        client.world.getDamageSources().playerAttack(client.player)));
-                kill.onEntityEvent(new net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket(this.P, (byte)3));
-            }
-            this.P.deathTime = 1;
-            this.defeatTicks = 160;
-            this.s = 0;
+        P.setHealth(hit.health());
+        if(hit.died()) {
+            dead=true;defeatTicks=0;s=0;P.deathTime=1;
+            if(kill!=null)kill.onEntityEvent(new net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket(P,(byte)3));
+            BlacklistLog.info("FakePlayer","Local death confirmed; autoRespawn={}",n.autoRespawn());
         }
     }
 

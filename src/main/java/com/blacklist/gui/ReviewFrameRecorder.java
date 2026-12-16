@@ -12,15 +12,25 @@ import net.minecraft.client.util.ScreenshotRecorder;
  * timestamp ledger preserves wall-clock durations when the CI renderer is slow.
  */
 public final class ReviewFrameRecorder {
-    private static long last;
+    private static long last, first;
     private static int frame;
     private static Path directory;
     private ReviewFrameRecorder() { }
 
+    public static void mark(String kind,String source,String style) {
+        if(!KillFxReview.enabled())return;
+        var event=new com.google.gson.JsonObject();event.addProperty("kind",kind);event.addProperty("source",source);event.addProperty("style",style);
+        event.addProperty("seconds",first==0?0:(System.nanoTime()-first)/1e9);
+        try {
+            Path path=Path.of("run/killfx-chapters.jsonl");Files.createDirectories(path.getParent());
+            Files.writeString(path,event+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+        }catch(IOException e){throw new IllegalStateException(e);}
+    }
     public static void capture() {
         if (!Boolean.getBoolean("blacklist.smoke.review")) return;
         long now = System.nanoTime();
-        if (last != 0 && now - last < 100_000_000L) return;
+        if (last != 0 && now - last < (KillFxReview.enabled()?50_000_000L:100_000_000L)) return;
+        if(first==0)first=now;
         var client = MinecraftClient.getInstance();
         try {
             if (directory == null) {

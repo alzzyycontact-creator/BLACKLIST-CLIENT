@@ -16,6 +16,7 @@ import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 
 public final class StartupIntro {
+    private static boolean introMarked;
     private StartupIntro() {
     }
 
@@ -30,6 +31,9 @@ public final class StartupIntro {
         double d = startupTransition.brandAlpha(l, bl);
         if (d <= 0.0) {
             return;
+        }
+        if(!introMarked && com.blacklist.gui.KillFxReview.enabled()) {
+            introMarked=true;com.blacklist.gui.ReviewFrameRecorder.mark("intro","BL","STARTUP");
         }
         StartupPresentation.Layout layout = StartupPresentation.layout(n, n2);
         MainMenuLayout.Box box = layout.glow();
