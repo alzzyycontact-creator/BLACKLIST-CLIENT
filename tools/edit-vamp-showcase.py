@@ -75,7 +75,7 @@ stereo=np.stack([music,np.roll(music,180)*.98],axis=1);pcm=(np.clip(stereo,-1,1)
 audio=OUT/'BlackList-original-showcase-score.wav'
 with wave.open(str(audio),'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(sr);f.writeframes(pcm.tobytes())
 final=OUT/'BlackList-Vamp-Visual-Preview-EDIT-1080p.mp4'
-run(['-f','concat','-safe','0','-i',str(concat),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','256k','-af','loudnorm=I=-16:TP=-1.5:LRA=9','-shortest','-movflags','+faststart',str(final)])
+run(['-f','concat','-safe','0','-i',str(concat),'-i',str(audio),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','256k','-af','loudnorm=I=-16:TP=-2.5:LRA=9,alimiter=limit=0.80:level=false','-ar','48000','-t',str(DURATION),'-movflags','+faststart',str(final)])
 run(['-i',str(final),'-f','null','-'])
 manifest={'edited':{'name':final.name,'seconds':DURATION,'output_fps':60,'width':1920,'height':1080,'sha256':hashlib.sha256(final.read_bytes()).hexdigest(),'bytes':final.stat().st_size},'source_capture':stats,'source_is_original_vamp':True,'ported_to_blacklist':False,'synthetic_gameplay_frames':False,'audio':'Original procedural instrumental, generated locally; no third-party music','note':'60 Hz edit timeline does not imply 60 unique source frames per second. Gameplay remains at measured source capture cadence.'}
 (OUT/'edit-manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps(manifest),flush=True)
