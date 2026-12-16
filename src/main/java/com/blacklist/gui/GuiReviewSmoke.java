@@ -126,7 +126,7 @@ public final class GuiReviewSmoke {
                     client.scheduleStop();
                 }
             }
-        } else if (scene >= 23 && scene <= 37 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
+        } else if (scene >= 23 && scene <= 38 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
             tickExpandedReview(client);
         } else if (scene >= 18 && scene <= 22 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
             tickVampTour(client);
@@ -199,6 +199,10 @@ public final class GuiReviewSmoke {
             ((com.blacklist.module.setting.NumberSetting)com.blacklist.render.vamp.ExpandedVisuals.find(wings,"Size")).setValue(scene==35?2.0:1.0);
             ((com.blacklist.module.setting.ModeSetting)com.blacklist.render.vamp.ExpandedVisuals.find(models,"Character")).setValue(scene==36?"Tung Tung Tung Sahur":com.blacklist.render.CillopsCharacter.values()[0].label);
             client.setScreen(ClickGui.reviewScene("Eclipse Menu",ModuleCategory.COSMETICS,"Wings","Wings",false,false));
+        } else if(scene==38) {
+            MenuServices.preferences().eclipseCloseAnimation="Slice";
+            if(!(client.currentScreen instanceof ClickGui gui))throw new IllegalStateException("Eclipse missing before close review");
+            gui.close();
         } else {
             scene=99;
             BlacklistLog.info("Review","PASS: GUI scenes, expanded renderers and cosmetic preview review completed");

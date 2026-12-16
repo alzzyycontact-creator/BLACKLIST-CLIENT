@@ -164,6 +164,8 @@ extends WorkspaceView {
         this.d.begin(this::S);
         this.add(new SectionHeading("This build — visuals & Eclipse"));
         this.text(() -> "Added: expanded visual renderers; Angel, Demon and Energy in Wings; ground ripples in JumpFX; original hit and kill effect choices in their existing modules.");
+        this.text(() -> "New visuals: Mist, Fireflies, Firefly Swarm, Cyber, Halo, Shield, Constellation, Aurora, Petals, Lanterns, Stardust, Grid, Energy and Footsteps.");
+        this.text(() -> "Integrated: cone headwear, target reticle and patterned Player Trail use their existing modules; select Visual Source / Expanded. Opening choices include Fade, Tilt, Slide, Pop, Zoom and CRT.");
         this.text(() -> "Fixed: cosmetic-aware Eclipse preview sizing, player model and companion previews. Removed the duplicate Cillops Tung Tung Sahur character; old profiles migrate to the original character.");
         this.text(() -> "Settings: Classic and Eclipse transitions are separate, including closing effects. Expanded visuals use normal profile settings; Classic remains the default for existing profiles.");
         this.value("Version", () -> ClientVersion.VERSION);
@@ -250,7 +252,7 @@ extends WorkspaceView {
         BooleanSetting follow = new BooleanSetting("Follow mouse", "Turn the head toward the pointer; dragging still rotates the body", prefs.eclipseFollowMouse);
         follow.onChange(v -> r(() -> prefs.eclipseFollowMouse = v));
         G("Character", "Eclipse-only preview controls.", new SettingControl(preview), new SettingControl(follow));
-        ModeSetting motion = new ModeSetting("Transition", "How Eclipse enters; independent of the Classic layout", prefs.eclipseAnimation, "Eclipse", "Fade", "Slide", "Pop");
+        ModeSetting motion = new ModeSetting("Transition", "How Eclipse enters; independent of the Classic layout", prefs.eclipseAnimation, MenuPreferences.ECLIPSE_OPEN_ANIMATIONS.toArray(String[]::new));
         motion.onChange(v -> r(() -> prefs.eclipseAnimation = v));
         NumberSetting speed = new NumberSetting("Duration", "Eclipse opening and closing duration in milliseconds", prefs.eclipseDuration, 100, 1000, 10);
         speed.onChange(v -> r(() -> prefs.eclipseDuration = v.intValue()));
@@ -307,7 +309,7 @@ extends WorkspaceView {
             colorSetting.setValue(n);
         }), new SettingControl(colorSetting), new SettingControl(colorSetting2), new SettingControl(booleanSetting), button);
         boolean eclipse=menuPreferences.eclipse();
-        ModeSetting modeSetting = new ModeSetting("Open", "How the selected menu appears", menuPreferences.openingAnimation(), (eclipse?List.of("Eclipse","Fade","Slide","Pop"):ClickGuiMotion.OPEN).toArray(String[]::new));
+        ModeSetting modeSetting = new ModeSetting("Open", "How the selected menu appears", menuPreferences.openingAnimation(), (eclipse?MenuPreferences.ECLIPSE_OPEN_ANIMATIONS:ClickGuiMotion.OPEN).toArray(String[]::new));
         modeSetting.onChange(string -> this.r(() -> {
             if(eclipse) menuPreferences.eclipseAnimation=string;else menuPreferences.clickGuiAnimation = string;
         }));

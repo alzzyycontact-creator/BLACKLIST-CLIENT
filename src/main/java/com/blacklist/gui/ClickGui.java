@@ -575,13 +575,15 @@ implements WorkspaceHost {
         float f = this.H.m00();
         Vector2f vector2f = this.H.transformPosition((float)this.h.left(), (float)this.h.top(), new Vector2f());
         arrayList.add(new ClickGuiExit.Window(vector2f.x, vector2f.y, (float)this.h.width() * f, (float)this.h.height() * f, (float)Theme.RADIUS_WINDOW * f));
-        if (this.i != null && this.O == null && this.h.detachedInspector() && this.t() > 0.5) {
+        if (!this.isModern() && this.i != null && this.O == null && this.h.detachedInspector() && this.t() > 0.5) {
             object = this.h.moduleInspector(this.K);
             Vector2f vector2f2 = this.H.transformPosition((float)((WorkspaceLayout)object).inspectorX(), (float)((WorkspaceLayout)object).top(), new Vector2f());
             arrayList.add(new ClickGuiExit.Window(vector2f2.x, vector2f2.y, (float)(((WorkspaceLayout)object).right() - ((WorkspaceLayout)object).inspectorX()) * f, (float)((WorkspaceLayout)object).height() * f, (float)Theme.RADIUS_WINDOW * f));
         }
-        object = this.H.transformPosition((float)this.h.sidebarX(), (float)this.h.top(), new Vector2f());
-        arrayList.add(new ClickGuiExit.Window(((Vector2f)object).x, ((Vector2f)object).y, 124.0f * f, (float)this.h.height() * f, (float)Theme.RADIUS_WINDOW * f));
+        if(!this.isModern()) {
+            object = this.H.transformPosition((float)this.h.sidebarX(), (float)this.h.top(), new Vector2f());
+            arrayList.add(new ClickGuiExit.Window(((Vector2f)object).x, ((Vector2f)object).y, 124.0f * f, (float)this.h.height() * f, (float)Theme.RADIUS_WINDOW * f));
+        }
         return ClickGuiExit.begin(string, arrayList, this.C());
     }
 

@@ -54,6 +54,7 @@ public final class MenuPreferences {
     public String clickGuiLayout = "Classic Menu";
     public boolean eclipsePlayerPreview = true;
     public boolean eclipseFollowMouse = true;
+    public static final List<String> ECLIPSE_OPEN_ANIMATIONS = List.of("Eclipse", "Fade", "Tilt", "Slide", "Pop", "Zoom", "CRT");
     public String eclipseAnimation = "Eclipse";
     public int eclipseDuration = 320;
     public String eclipseCloseAnimation = "Reverse";
@@ -431,7 +432,7 @@ public final class MenuPreferences {
         try { menuPreferences.homePlatform = jsonObject.get("homePlatform").getAsBoolean(); } catch (RuntimeException ignored) { }
         try {
             String motion = jsonObject.get("eclipseAnimation").getAsString();
-            if (List.of("Eclipse", "Fade", "Slide", "Pop").contains(motion)) menuPreferences.eclipseAnimation = motion;
+            if (ECLIPSE_OPEN_ANIMATIONS.contains(motion)) menuPreferences.eclipseAnimation = motion;
         } catch (RuntimeException ignored) { }
         try { String close=jsonObject.get("eclipseCloseAnimation").getAsString();
             if(CLICK_GUI_CLOSE_ANIMATIONS.contains(close)) menuPreferences.eclipseCloseAnimation=close;
