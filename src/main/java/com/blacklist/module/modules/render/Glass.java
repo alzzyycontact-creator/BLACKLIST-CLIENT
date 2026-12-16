@@ -164,7 +164,7 @@ public final class Glass extends Module {
 
    /** Start of a world pass: drop anything left over and check the glass shaders are usable. */
    public static void beginWorldPass() {
-      worldPass = !com.blacklist.render.StreamProofRuntime.hidingWorldEffects()
+      worldPass = !com.blacklist.render.streamproof.StreamProofRuntime.hidingWorldEffects()
          && !com.blacklist.render.VisualRuntime.quarantined("Glass Body");
       discardBody();
       Glass module = active;
