@@ -164,7 +164,8 @@ public final class Glass extends Module {
 
    /** Start of a world pass: drop anything left over and check the glass shaders are usable. */
    public static void beginWorldPass() {
-      worldPass = !com.blacklist.render.StreamProofRuntime.hidingWorldEffects();
+      worldPass = !com.blacklist.render.StreamProofRuntime.hidingWorldEffects()
+         && !com.blacklist.render.VisualRuntime.quarantined("Glass Body");
       discardBody();
       Glass module = active;
       bodyShadersOk = false;
@@ -283,6 +284,12 @@ public final class Glass extends Module {
    }
 
    // ------------------------------------------------------------------ capture (called by the mixin)
+
+   public static void failSafe(RuntimeException failure) {
+      Glass module=active;
+      if(module!=null)module.disable();else release();
+      LOGGER.warn("Glass capture failed; restored vanilla rendering",failure);
+   }
 
    public static boolean beginCapture() {
       Glass module = active;

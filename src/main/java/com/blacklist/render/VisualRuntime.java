@@ -174,7 +174,7 @@ public final class VisualRuntime {
         }
     }
 
-    static boolean quarantined(String string) {
+    public static boolean quarantined(String string) {
         return !VisualRuntime.stageAvailable(string);
     }
 

@@ -126,7 +126,7 @@ public final class GuiReviewSmoke {
                     client.scheduleStop();
                 }
             }
-        } else if (scene >= 23 && scene <= 38 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
+        } else if (scene >= 23 && scene <= 46 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
             tickExpandedReview(client);
         } else if (scene >= 18 && scene <= 22 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
             tickVampTour(client);

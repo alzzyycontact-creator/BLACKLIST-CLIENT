@@ -86,6 +86,8 @@ jobs:
           grep -q '\[Blacklist/Startup\] Black intro complete' package-client.log
           grep -q '\[Blacklist/Review\] PASS: GUI scenes' package-client.log
           grep -q '\[Blacklist/ExpandedReview\] PASS: all 22' package-client.log
+          grep -q 'PASS: Glass hand and third-person body shaders composed' package-client.log
+          grep -q 'PASS: all seven original shader skies compiled and rendered' package-client.log
           if grep -E 'Cosmetic stage=Expanded |Model preview unavailable|Player model preview failed|Companion preview failed' package-client.log; then exit 1; fi
           if grep -E '(@Redirect conflict|overwrite conflict|Mixin apply.*failed|InjectionError|InvalidInjectionException)' package-client.log; then exit 1; fi
       - name: Save build evidence without publishing a branch or release
