@@ -48,7 +48,7 @@ public final class PatternTex {
                     img.setColorArgb(x, y, argb);
                 }
             }
-            String label = "Vamp pattern " + key;
+            String label = "BlackList visual pattern " + key;
             MinecraftClient.getInstance().getTextureManager().registerTexture(id, new NativeImageBackedTexture(() -> label, img));
             CACHE.put(key, id);
         }

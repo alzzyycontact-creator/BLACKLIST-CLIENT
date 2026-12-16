@@ -38,7 +38,7 @@ final class TrailsModule extends VisualModule {
 
     @Override
     public void tick(MinecraftClient mc, ClientWorld level, ClientPlayerEntity me) {
-        double now = System.currentTimeMillis() / 1000.0;
+        double now = com.blacklist.render.VisualClock.time();
         double keep = v("Length") + 0.3;
         java.util.Set<Integer> seen = new java.util.HashSet<>();
         for (AbstractClientPlayerEntity p : level.getPlayers()) {
@@ -169,7 +169,7 @@ final class FootstepsModule extends VisualModule {
             prints.clear();
             lastStep.clear();
         }
-        double now = System.currentTimeMillis() / 1000.0;
+        double now = com.blacklist.render.VisualClock.time();
         double stride = v("Stride");
         for (AbstractClientPlayerEntity p : level.getPlayers()) {
             boolean isMe = p == me;
