@@ -250,7 +250,7 @@ extends WorkspaceView {
         BooleanSetting follow = new BooleanSetting("Follow mouse", "Turn the head toward the pointer; dragging still rotates the body", prefs.eclipseFollowMouse);
         follow.onChange(v -> r(() -> prefs.eclipseFollowMouse = v));
         G("Character", "Eclipse-only preview controls.", new SettingControl(preview), new SettingControl(follow));
-        ModeSetting motion = new ModeSetting("Transition", "Eclipse settles in from the left without spinning; closing reverses it", prefs.eclipseAnimation, "Eclipse", "Fade", "Slide", "Pop");
+        ModeSetting motion = new ModeSetting("Transition", "How Eclipse enters; independent of the Classic layout", prefs.eclipseAnimation, "Eclipse", "Fade", "Slide", "Pop");
         motion.onChange(v -> r(() -> prefs.eclipseAnimation = v));
         NumberSetting speed = new NumberSetting("Duration", "Eclipse opening and closing duration in milliseconds", prefs.eclipseDuration, 100, 1000, 10);
         speed.onChange(v -> r(() -> prefs.eclipseDuration = v.intValue()));
@@ -279,7 +279,7 @@ extends WorkspaceView {
         MenuPreferences menuPreferences = MenuServices.preferences();
         ModeSetting menu = new ModeSetting("Menu", "Classic rail or the compact Eclipse category menu",
                 menuPreferences.clickGuiLayout, MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
-        menu.onChange(value -> this.r(() -> menuPreferences.clickGuiLayout = value));
+        menu.onChange(value -> { this.r(() -> menuPreferences.clickGuiLayout = value);this.build(); });
         this.G("ClickGUI Layout", "Separate layouts; all share the same modules, settings and profiles.", new SettingControl(menu));
         this.G("Main color", "Choose the main GUI theme.", new ThemeChoice(() -> menuPreferences.clickGuiLight, bl -> this.r(() -> {
             menuPreferences.clickGuiLight = bl;
@@ -306,19 +306,20 @@ extends WorkspaceView {
             Theme.accent = n;
             colorSetting.setValue(n);
         }), new SettingControl(colorSetting), new SettingControl(colorSetting2), new SettingControl(booleanSetting), button);
-        ModeSetting modeSetting = new ModeSetting("Open", "How the GUI appears", menuPreferences.clickGuiAnimation, (String[])ClickGuiMotion.OPEN.toArray(String[]::new));
+        boolean eclipse=menuPreferences.eclipse();
+        ModeSetting modeSetting = new ModeSetting("Open", "How the selected menu appears", menuPreferences.openingAnimation(), (eclipse?List.of("Eclipse","Fade","Slide","Pop"):ClickGuiMotion.OPEN).toArray(String[]::new));
         modeSetting.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiAnimation = string;
+            if(eclipse) menuPreferences.eclipseAnimation=string;else menuPreferences.clickGuiAnimation = string;
         }));
-        ModeSetting modeSetting2 = new ModeSetting("Close", "How the GUI leaves. Reverse plays the opening backwards; the others break the window apart. Reduced motion always uses Reverse", menuPreferences.clickGuiCloseAnimation, (String[])MenuPreferences.CLICK_GUI_CLOSE_ANIMATIONS.toArray(String[]::new));
+        ModeSetting modeSetting2 = new ModeSetting("Close", "How the GUI leaves. Reverse plays the opening backwards; the others break the window apart. Reduced motion always uses Reverse", eclipse?menuPreferences.eclipseCloseAnimation:menuPreferences.clickGuiCloseAnimation, (String[])MenuPreferences.CLICK_GUI_CLOSE_ANIMATIONS.toArray(String[]::new));
         modeSetting2.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiCloseAnimation = string;
+            if(eclipse) menuPreferences.eclipseCloseAnimation=string;else menuPreferences.clickGuiCloseAnimation = string;
         }));
-        NumberSetting numberSetting = new NumberSetting("Speed", "Opening and closing duration in milliseconds. Breaking effects take about twice as long", menuPreferences.clickGuiDuration, 100.0, 1000.0, 10.0);
+        NumberSetting numberSetting = new NumberSetting("Speed", "Opening and closing duration in milliseconds. Breaking effects take about twice as long", menuPreferences.animationDuration(), 100.0, 1000.0, 10.0);
         numberSetting.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiDuration = d.intValue();
+            if(eclipse) menuPreferences.eclipseDuration=d.intValue();else menuPreferences.clickGuiDuration = d.intValue();
         }));
-        this.G("Classic animation", "Classic Menu only; Eclipse has its own transition tab.", new SettingControl(modeSetting), new SettingControl(modeSetting2), new SettingControl(numberSetting));
+        this.G(eclipse?"Eclipse animation":"Classic animation", "Only changes the selected menu; the other layout keeps its own values.", new SettingControl(modeSetting), new SettingControl(modeSetting2), new SettingControl(numberSetting));
         NumberSetting numberSetting2 = new NumberSetting("Opacity", "Window and navigation opacity", menuPreferences.clickGuiOpacity * 100.0, 0.0, 100.0, 1.0);
         numberSetting2.onChange(d -> this.r(() -> {
             menuPreferences.clickGuiOpacity = d / 100.0;

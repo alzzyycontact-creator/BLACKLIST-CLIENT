@@ -51,15 +51,9 @@ final class HitParticlesModule extends VisualModule {
 
     @Override
     public void tick(MinecraftClient mc, ClientWorld level, ClientPlayerEntity p) {
-        // every attack click on a living target = one burst (no waiting for damage / invulnerability)
-        boolean down = mc.options.attackKey.isPressed();
-        if (down && !wasDown && mc.targetedEntity instanceof LivingEntity le && le != p) {
-            Vec3d at = mc.crosshairTarget != null ? mc.crosshairTarget.getPos()
-                    : new Vec3d(le.getX(), le.getY(), le.getZ()).add(0, le.getHeight() * 0.6, 0);
-            burst(at);
-        }
-        wasDown = down;
     }
+
+    void attacked(LivingEntity target) { burst(target.getBoundingBox().getCenter()); }
 
     private void burst(Vec3d at) {
         int n = (int) v("Count");

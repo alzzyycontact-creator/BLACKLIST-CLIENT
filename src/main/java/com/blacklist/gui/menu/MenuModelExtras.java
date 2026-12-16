@@ -21,7 +21,16 @@ public final class MenuModelExtras {
     public static boolean replacement() {
         PlayerModel p=PlayerModel.getInstance();if(p==null)return false;
         String name=p.previewCharacter();
-        return name!=null&&(CillopsCharacter.named(name)!=null||name.equals("Tung Tung Tung Sahur"))&&failedGeneration!=PostEffects.resourceGeneration;
+        if(name==null||failedGeneration==PostEffects.resourceGeneration)return false;
+        try {
+            CillopsCharacter c=CillopsCharacter.named(name);
+            if(c!=null) { CHARACTER.load(c);return CHARACTER.ready(c); }
+            if(name.equals("Tung Tung Tung Sahur")) { SahurRenderer.prepare();return SahurRenderer.ready(); }
+        } catch(RuntimeException failure) {
+            failedGeneration=PostEffects.resourceGeneration;
+            BlacklistLog.error("Menu","Model preview unavailable; retaining native skin",failure);
+        }
+        return false;
     }
     public static void body(MatrixStack matrices,VertexConsumerProvider.Immediate buffers) {
         if(!replacement())return;

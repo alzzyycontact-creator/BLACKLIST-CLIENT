@@ -26,10 +26,12 @@ import net.minecraft.util.shape.VoxelShape;
 
 /** Your reticle image fades in on players you look near, and fades out when you look away. */
 final class TargetModule extends VisualModule {
-    private static final Sprite RETICLE = Sprite.load("/assets/vamp/textures/visuals/reticle.png", 64);
+    private static final Sprite RETICLE = Sprite.load("/assets/blacklist-client/textures/visuals/reticle.png", 64);
 
     private final Map<Integer, Double> alpha = new HashMap<>();
     private long last = System.nanoTime();
+
+    @Override public void reset() { alpha.clear();last=System.nanoTime(); }
 
     TargetModule() {
         super("Target Reticle", "Reticle image fades in on players you look at.");

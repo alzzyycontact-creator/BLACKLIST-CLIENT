@@ -106,10 +106,12 @@ public final class MenuPlayerPreview {
         }
         MainMenuLayout.Box box = layout.model();
         int naturalCenter = Math.round(layout.centerX() + (float)frame.xOffset());
-        double d = MenuCosmetics.halfSpan(list, preview);
+        double d = Math.max(MenuCosmetics.halfSpan(list, preview),MenuModelExtras.sideSpan());
         String prop = MenuEmotePreview.selected() == null ? null : MenuEmotePreview.selected().prop();
         double emoteSpan = "maybach".equals(prop) ? 1.75 : ("crypto_rock".equals(prop) ? 1.35 : .85);
         double rise = MenuCosmetics.rise(list, preview);
+        var replacement=com.blacklist.module.modules.render.PlayerModel.getInstance();
+        if(replacement!=null&&replacement.previewCharacter()!=null) rise=Math.max(rise,1.8*(replacement.previewScale()-1));
         var fit = MenuEmoteLayout.fit(cinematicLayout.width(), cinematicLayout.height(),
                 cinematicLayout.navigation(0).x() + cinematicLayout.menuWidth(), naturalCenter,
                 MenuPlayerPresentation.pictureTop(layout, rise), box.y() + box.height(), layout.scale(),

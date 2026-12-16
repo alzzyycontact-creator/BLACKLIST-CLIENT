@@ -192,7 +192,9 @@ extends Module {
     }
 
     public void emit(LivingEntity livingEntity) {
-        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
+            com.blacklist.render.vamp.ExpandedVisuals.hit(livingEntity);return;
+        }
         ImpactBursts impactBursts = this.U();
         if (impactBursts == null) {
             return;

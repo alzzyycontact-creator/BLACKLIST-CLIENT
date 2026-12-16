@@ -36,7 +36,7 @@ public final class ExpandedVisuals {
         }
     }
     private static final List<Binding> BINDINGS=new ArrayList<>();
-    private static final Map<String,String> HOSTS=Map.of("Wings","Wings","Shockwave","JumpFX","China Hat","ChinaHat","Block Overlay","Block Overlay","Hit Particles","HitFX","Kill Effects","KillFX","Trails","Trails");
+    private static final Map<String,String> HOSTS=Map.of("Wings","Wings","Shockwave","JumpFX","China Hat","ChinaHat","Block Overlay","Block Overlay","Hit Particles","HitFX","Kill Effects","KillFX","Trails","Trails","Target Reticle","TargetAura");
     private static Object world;
     private static float partial;
     private static final Set<VisualModule> running=new HashSet<>();
@@ -57,8 +57,10 @@ public final class ExpandedVisuals {
                 List<String> modes=new ArrayList<>(style.getModes());modes.addAll(List.of("Angel","Demon","Energy"));style.replaceModes(modes);
                 selected=()->List.of("Angel","Demon","Energy").contains(style.getValue());
             } else if(existing) {
+                List<Setting<?>> classic=List.copyOf(host.getSettings());
                 ModeSetting backend=host.addSetting(new ModeSetting("Visual Source","Classic retains the previous design; Expanded uses the supplied visual renderer","Classic","Classic","Expanded"));
                 selected=()->backend.is("Expanded");
+                for(Setting<?> old:classic) if(old!=host.keybindMode()) old.visibleAlsoWhen(()->!backend.is("Expanded"));
             }
             BooleanSupplier on=selected;
             Map<String,Setting<?>> settings=new LinkedHashMap<>();
@@ -87,6 +89,9 @@ public final class ExpandedVisuals {
         }
     }
     public static boolean usesExpanded(Module host) { if(host==null)return false;return BINDINGS.stream().anyMatch(b->b.host==host&&b.selected.getAsBoolean()); }
+    public static void hit(net.minecraft.entity.LivingEntity target) {
+        for(Binding b:BINDINGS) if(b.active()&&b.visual instanceof HitParticlesModule hits) { b.pull();hits.attacked(target); }
+    }
     public static void tick(MinecraftClient mc) {
         if(world!=mc.world || generation!=PostEffects.resourceGeneration) {
             for(Binding b:BINDINGS)b.visual.reset();

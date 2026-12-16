@@ -84,6 +84,7 @@ extends Module {
     }
 
     public boolean glowing() {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return false;
         TargetEffect targetEffect = this.M();
         return targetEffect != null && targetEffect.glowing();
     }
@@ -95,6 +96,7 @@ extends Module {
 
     @Override
     public void onTick() {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         LivingEntity livingEntity = CombatVisualTarget.resolve((String)this.T.getValue());
         TargetEffect targetEffect = this.M();
         if (targetEffect != null) {
@@ -104,7 +106,7 @@ extends Module {
 
     public void prepare(float f) {
         TargetEffect targetEffect;
-        boolean bl = this.isRuntimeActive();
+        boolean bl = this.isRuntimeActive() && !com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this);
         TargetEffect targetEffect2 = targetEffect = bl ? this.M() : this.W();
         if (targetEffect != null) {
             targetEffect.prepare(this.p, bl ? CombatVisualTarget.resolve((String)this.T.getValue()) : null, f, bl);
@@ -112,6 +114,7 @@ extends Module {
     }
 
     public void render(Render3D render3D, float f, boolean bl) {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         TargetEffect targetEffect = this.M();
         if (targetEffect != null) {
             targetEffect.render(render3D, bl);
