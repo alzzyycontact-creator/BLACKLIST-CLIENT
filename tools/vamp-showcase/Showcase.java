@@ -35,6 +35,8 @@ public final class Showcase {
         new Scene("Kill Effects","Effect","Frost"), new Scene("Kill Effects","Effect","Soul"),
         s("Puddles")
     );
+    private static final boolean CLEAN = Boolean.getBoolean("vamp.showcase.clean");
+    private static final long FRAME_INTERVAL = 1_000_000_000L / Integer.getInteger("vamp.showcase.fps",8);
     private static int state, scene = -1, tick, frame;
     private static long started = System.nanoTime(), lastFrame;
     private static final Path BASE = Path.of("showcase-evidence");
@@ -50,7 +52,7 @@ public final class Showcase {
     }
     public static void tick(MinecraftClient mc) {
         if (!Boolean.getBoolean("vamp.showcase")) return;
-        if (System.nanoTime()-started > 1_080_000_000_000L) throw new IllegalStateException("Vamp showcase timed out");
+        if (System.nanoTime()-started > 2_400_000_000_000L) throw new IllegalStateException("Vamp showcase timed out");
         try {
             if (state == 0 && mc.currentScreen instanceof TitleScreen && VampClient.INSTANCE != null) {
                 Files.createDirectories(BASE.resolve("screenshots/frames"));
@@ -61,12 +63,14 @@ public final class Showcase {
             } else if (state == 2 && mc.player != null && mc.world != null) {
                 mc.setScreen(null); mc.getTutorialManager().setStep(net.minecraft.client.tutorial.TutorialStep.NONE);
                 mc.getToastManager().clear();
+                if (CLEAN) mc.options.hudHidden=true;
                 mc.options.setPerspective(Perspective.THIRD_PERSON_BACK);
                 mc.player.setPitch(12); mc.player.setYaw(0);
                 command(mc,"gamerule doDaylightCycle false"); command(mc,"time set 1000");
                 command(mc,"weather clear"); state=3; next(mc);
             } else if (state == 3 && active()) {
                 ++tick;
+                if (CLEAN) { mc.options.hudHidden=true; mc.getToastManager().clear(); }
                 Scene current=SCENES.get(scene);
                 boolean target = current.module.equals("Target Reticle") || current.module.equals("Hit Particles") || current.module.equals("Kill Effects");
                 boolean walking = tick >= 80 && tick < 120 && !target;
@@ -91,7 +95,7 @@ public final class Showcase {
                         }
                     }
                 }
-                if (tick == 45 || tick == 110 || tick == 175) {
+                if (!CLEAN && (tick == 45 || tick == 110 || tick == 175)) {
                     ScreenshotRecorder.saveScreenshot(mc.runDirectory,"showcase-"+scene+"-"+tick+".png",mc.getFramebuffer(),1,t->{});
                 }
                 if (tick >= 210) next(mc);
@@ -129,7 +133,7 @@ public final class Showcase {
         System.out.println("VAMP_SHOWCASE_SCENE "+scene+" "+current.title());
     }
     public static void caption(DrawContext ctx) {
-        if (!active()) return;
+        if (!active() || CLEAN) return;
         MinecraftClient mc=MinecraftClient.getInstance();
         int w=mc.getWindow().getScaledWidth();
         ctx.fill(0,0,w,43,0xD5151024);
@@ -142,7 +146,7 @@ public final class Showcase {
     public static void frame() {
         if (!active()) return;
         long now=System.nanoTime();
-        if (lastFrame != 0 && now-lastFrame < 125_000_000L) return;
+        if (lastFrame != 0 && now-lastFrame < FRAME_INTERVAL) return;
         var mc=MinecraftClient.getInstance();
         try {
             String name=String.format(Locale.ROOT,"frame-%06d.png",frame++);

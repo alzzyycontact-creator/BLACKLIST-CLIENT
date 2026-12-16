@@ -9,7 +9,12 @@ permissions:
 jobs:
   showcase:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
+    env:
+      VAMP_WIDTH: "1920"
+      VAMP_HEIGHT: "1080"
+      VAMP_CRF: "18"
+      VAMP_CLEAN: "true"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,11 +45,11 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
-          JAVA_TOOL_OPTIONS: '-Dvamp.showcase=true'
+          JAVA_TOOL_OPTIONS: '-Dvamp.showcase=true -Dvamp.showcase.clean=true -Dvamp.showcase.fps=30'
         working-directory: .cache/vamp-original
         run: |
           set -o pipefail
-          timeout 1100s xvfb-run -a -s "-screen 0 1024x768x24" ./gradlew runClient -Ploom_version=1.17.21 -Ploader_version=0.19.5 --no-daemon --console=plain 2>&1 | tee ../../vamp-original-client.log
+          timeout 2450s xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient -Ploom_version=1.17.21 -Ploader_version=0.19.5 --no-daemon --console=plain 2>&1 | tee ../../vamp-original-client.log
           test -s run/showcase-evidence/PASS
       - name: Encode actual framebuffer with original timing
         if: always()
@@ -66,20 +71,24 @@ jobs:
               p=Path(path)
               if not p.is_file():return
               if p.stat().st_size>45000000:
+                  if key=='video':
+                      for i,offset in enumerate(range(0,p.stat().st_size,30000000)):
+                          chunk=Path('vamp-original-video-part-'+str(i)+'.bin');chunk.write_bytes(p.read_bytes()[offset:offset+30000000]);store('video_part_'+str(i),chunk)
+                      return
                   if key=='screenshots':
                       print('Screenshot archive exceeds Git-blob budget; retained in Actions artifact',flush=True);return
                   raise RuntimeError('Evidence too large: '+str(p))
               result=subprocess.check_output(['gh','api','--method','POST','repos/${{ github.repository }}/git/blobs','--input','-'],input=json.dumps({'encoding':'base64','content':base64.b64encode(p.read_bytes()).decode()}).encode())
               evidence[key]=json.loads(result)['sha'];print(key,evidence[key],flush=True)
               with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(key+'='+evidence[key]+'\n')
-          for key,path in [('build','vamp-original-build.log'),('client','vamp-original-client.log'),('video','vamp-original-showcase.mp4'),('chapters','vamp-original-chapters.json'),('source','.cache/vamp-original/showcase-source-verification.json')]:store(key,path)
+          for key,path in [('build','vamp-original-build.log'),('client','vamp-original-client.log'),('video','vamp-original-showcase.mp4'),('chapters','vamp-original-chapters.json'),('source','.cache/vamp-original/showcase-source-verification.json'),('stats','vamp-original-capture-stats.json')]:store(key,path)
           with tarfile.open('vamp-original-screenshots.tgz','w:gz') as t:
               for p in Path('.cache/vamp-original/run/screenshots').glob('showcase-*.png'):t.add(p,arcname=p.name)
           store('screenshots','vamp-original-screenshots.tgz')
           print('VAMP_EVIDENCE '+json.dumps(evidence),flush=True)
           Path('vamp-original-evidence.json').write_text(json.dumps(evidence,indent=2))
           PY
-      - name: 'Vamp evidence build=${{ steps.evidence.outputs.build }} client=${{ steps.evidence.outputs.client }} video=${{ steps.evidence.outputs.video }} chapters=${{ steps.evidence.outputs.chapters }} source=${{ steps.evidence.outputs.source }} screenshots=${{ steps.evidence.outputs.screenshots }}'
+      - name: 'Vamp evidence build=${{ steps.evidence.outputs.build }} client=${{ steps.evidence.outputs.client }} video=${{ steps.evidence.outputs.video }} chapters=${{ steps.evidence.outputs.chapters }} stats=${{ steps.evidence.outputs.stats }} part0=${{ steps.evidence.outputs.video_part_0 }} part1=${{ steps.evidence.outputs.video_part_1 }} part2=${{ steps.evidence.outputs.video_part_2 }} part3=${{ steps.evidence.outputs.video_part_3 }} part4=${{ steps.evidence.outputs.video_part_4 }} source=${{ steps.evidence.outputs.source }} screenshots=${{ steps.evidence.outputs.screenshots }}'
         if: always()
         run: echo 'Capture diagnostics stored as Git blobs.'
       - uses: actions/upload-artifact@v4
