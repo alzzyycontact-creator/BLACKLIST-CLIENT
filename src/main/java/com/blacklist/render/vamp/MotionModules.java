@@ -16,6 +16,8 @@ import net.minecraft.util.math.Vec3d;
 final class TrailsModule extends VisualModule {
     private final Map<Integer, ArrayDeque<double[]>> history = new HashMap<>();
 
+    @Override public void reset() { history.clear(); }
+
     TrailsModule() {
         super("Trails", "A glowing trail behind you as you move.");
         bool("Self", true);
@@ -141,6 +143,8 @@ final class FootstepsModule extends VisualModule {
     private ClientWorld lastWorld;
     private final List<Print> prints = new ArrayList<>();
     private final Map<Integer, double[]> lastStep = new HashMap<>(); // x, z, side
+
+    @Override public void reset() { prints.clear();lastStep.clear();lastWorld=null; }
 
     FootstepsModule() {
         super("Footsteps", "Glowing footprints where you walk.");

@@ -127,7 +127,7 @@ public final class VisualRuntime {
     private static final Set<String> K;
     private static int r;
 
-    static void stage(String string, Runnable runnable) {
+    public static void stage(String string, Runnable runnable) {
         if (r != PostEffects.resourceGeneration) {
             K.clear();
             r = PostEffects.resourceGeneration;

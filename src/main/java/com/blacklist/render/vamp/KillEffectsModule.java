@@ -49,6 +49,8 @@ final class KillEffectsModule extends VisualModule {
     private Map<Integer, double[]> last = new HashMap<>();
     private boolean tex;
 
+    @Override public void reset() { kills.clear();dead.clear();last.clear(); }
+
     KillEffectsModule() {
         super("Kill Effects", "Finishers where the things you kill die.");
         String[] modes = new String[EFFECTS.length + 1];
@@ -66,10 +68,6 @@ final class KillEffectsModule extends VisualModule {
     @Override
     public void tick(MinecraftClient mc, ClientWorld level, ClientPlayerEntity me) {
         double now = System.nanoTime() / 1e9;
-        // fallback hit tracking (the attack hook records hits too): attack key held while aiming at an entity
-        if (mc.options.attackKey.isPressed() && mc.crosshairTarget instanceof EntityHitResult hit) {
-            AttackTracker.attacked(hit.getEntity());
-        }
         Map<Integer, double[]> seen = new HashMap<>();
         for (Entity e : level.getEntities()) {
             if (!(e instanceof LivingEntity le) || e == me) continue;
@@ -85,17 +83,6 @@ final class KillEffectsModule extends VisualModule {
                 spawn(id, e.getX(), e.getY(), e.getZ(), e.getHeight(), e.getWidth(), now);
             }
         }
-        // many servers remove a killed player at once (no death animation): something you hit a moment ago that
-        // vanishes right next to you counts as a kill too
-        for (Map.Entry<Integer, double[]> en : last.entrySet()) {
-            int id = en.getKey();
-            if (seen.containsKey(id) || Boolean.TRUE.equals(dead.get(id))) continue;
-            double[] p = en.getValue();
-            double dx = p[0] - me.getX(), dy = p[1] - me.getY(), dz = p[2] - me.getZ();
-            if (AttackTracker.hitWithin(id, 1500) && dx * dx + dy * dy + dz * dz < 10 * 10) {
-                spawn(id, p[0], p[1], p[2], p[3], p[4], now);
-            }
-        }
         for (Integer id : last.keySet()) {
             if (!seen.containsKey(id)) dead.remove(id);
         }
@@ -107,6 +94,7 @@ final class KillEffectsModule extends VisualModule {
         int type = m("Effect");
         long seed = id * 31L + (long) (now * 10);
         if (type >= EFFECTS.length) type = (int) Math.floorMod(seed, EFFECTS.length);
+        if(kills.size()>=4) kills.remove(0);
         kills.add(new Kill(x, y, z, h, w, now, type, seed));
     }
 

@@ -34,6 +34,8 @@ final class HitParticlesModule extends VisualModule {
     private final Random rnd = new Random();
     private boolean wasDown = false;
 
+    @Override public void reset() { stars.clear();wasDown=false; }
+
     HitParticlesModule() {
         super("Hit Particles", "Clean stars burst out where you hit.");
         mode("Style", 0, "4 Point", "5 Point", "Sparkle");

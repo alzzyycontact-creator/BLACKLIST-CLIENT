@@ -39,6 +39,8 @@ public final class ExpandedVisuals {
     private static final Map<String,String> HOSTS=Map.of("Wings","Wings","Shockwave","JumpFX","China Hat","ChinaHat","Block Overlay","Block Overlay","Hit Particles","HitFX","Kill Effects","KillFX","Trails","Trails");
     private static Object world;
     private static float partial;
+    private static final Set<VisualModule> running=new HashSet<>();
+    private static int generation=-1;
     private ExpandedVisuals() { }
     public static Setting<?> find(Module host,String name) { return host.getSettings().stream().filter(s->s.getName().equals(name)).findFirst().orElse(null); }
     public static void install(List<Module> hosts, Consumer<Module> register) {
@@ -86,11 +88,15 @@ public final class ExpandedVisuals {
     }
     public static boolean usesExpanded(Module host) { if(host==null)return false;return BINDINGS.stream().anyMatch(b->b.host==host&&b.selected.getAsBoolean()); }
     public static void tick(MinecraftClient mc) {
-        if(mc.world==null||mc.player==null) { world=null;return; }
-        if(mc.isPaused())return;
-        if(world!=mc.world) { world=mc.world;Modules.resetTracking(); }
+        if(world!=mc.world || generation!=PostEffects.resourceGeneration) {
+            for(Binding b:BINDINGS)b.visual.reset();
+            running.clear();Modules.resetTracking();AttackTracker.clear();
+            world=mc.world;generation=PostEffects.resourceGeneration;
+        }
+        for(Binding b:BINDINGS) if(!b.active()&&running.remove(b.visual)) b.visual.reset();
+        if(mc.world==null||mc.player==null||mc.isPaused())return;
         Modules.trackYaws(mc.world);
-        for(Binding b:BINDINGS) if(b.active()) VisualRuntime.stage("Expanded "+b.visual.name,()->{b.pull();b.visual.tick(mc,mc.world,mc.player);});
+        for(Binding b:BINDINGS) if(b.active()) VisualRuntime.stage("Expanded "+b.visual.name,()->{running.add(b.visual);b.pull();b.visual.tick(mc,mc.world,mc.player);});
     }
     public static void render(Render3D render) {
         MinecraftClient mc=MinecraftClient.getInstance();if(mc.world==null||mc.player==null||EffectOff())return;
@@ -114,8 +120,8 @@ public final class ExpandedVisuals {
     public static List<float[]> captureWings() {
         for(Binding b:BINDINGS) if(b.visual instanceof WingsModule wing && b.active()&&(Boolean)find(b.host,"Self").getValue()) {
             b.pull();Gfx.beginCapture(0,1.2,10);
-            try { wing.previewPair(VisualClock.time()); } finally { }
-            List<float[]> quads=Gfx.endCapture();
+            List<float[]> quads;
+            try { wing.previewPair(VisualClock.time()); } finally { quads=Gfx.endCapture(); }
             for(float[] q:quads)for(int i=0;i<4;i++){q[i*4]=-q[i*4];q[i*4+1]=1.5f-q[i*4+1];q[i*4+2]=-q[i*4+2];}
             return quads;
         }

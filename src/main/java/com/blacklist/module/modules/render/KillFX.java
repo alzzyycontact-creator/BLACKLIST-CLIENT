@@ -126,7 +126,7 @@ extends Module {
 
     private KillFinishers E() {
         MinecraftClient minecraftClient = KillFX.getMc();
-        if (!this.isRuntimeActive() || minecraftClient.world == null || minecraftClient.player == null) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this) || !this.isRuntimeActive() || minecraftClient.world == null || minecraftClient.player == null) {
             this.clear();
             return null;
         }

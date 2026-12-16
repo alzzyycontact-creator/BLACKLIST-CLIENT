@@ -11,6 +11,8 @@ public final class AttackTracker {
    private AttackTracker() {
    }
 
+   public static synchronized void clear() { HITS.clear(); }
+
    public static synchronized void attacked(Entity target) {
       if (target == null) {
          return;
@@ -19,6 +21,7 @@ public final class AttackTracker {
       if (HITS.size() > 256) {
          long cut = System.currentTimeMillis() - 15000L;
          HITS.values().removeIf(t -> t < cut);
+         if(HITS.size()>256) HITS.remove(HITS.keySet().iterator().next());
       }
    }
 

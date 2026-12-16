@@ -95,6 +95,8 @@ public abstract class VisualModule {
         return customRgb;
     }
 
+    public void reset() {}
+
     /** Called every client tick (20/s) while enabled. */
     public void tick(MinecraftClient mc, ClientWorld level, ClientPlayerEntity player) {}
 

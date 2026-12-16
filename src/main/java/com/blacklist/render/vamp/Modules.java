@@ -190,6 +190,8 @@ public final class Modules {
         private final List<Wave> waves = new ArrayList<>();
         private double lastVy = 0;
 
+        @Override public void reset() { waves.clear();lastVy=0; }
+
         Shockwave() {
             super("Shockwave", "Ground ripple when you jump or land.");
             bool("On Jump", true);

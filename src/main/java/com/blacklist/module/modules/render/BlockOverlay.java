@@ -145,7 +145,7 @@ extends Module {
     public void extract(WorldExtractionContext worldExtractionContext, HitResult hitResult) {
         SelectionOverlay selectionOverlay;
         MinecraftClient minecraftClient = BlockOverlay.getMc();
-        boolean bl = this.isRuntimeActive() && minecraftClient.currentScreen == null && !minecraftClient.options.hudHidden && minecraftClient.isWindowFocused() && minecraftClient.player != null && minecraftClient.player.isAlive();
+        boolean bl = !com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this) && this.isRuntimeActive() && minecraftClient.currentScreen == null && !minecraftClient.options.hudHidden && minecraftClient.isWindowFocused() && minecraftClient.player != null && minecraftClient.player.isAlive();
         SelectionOverlay selectionOverlay2 = selectionOverlay = bl ? this.Z() : this.g();
         if (selectionOverlay != null) {
             selectionOverlay.extract(this.T, worldExtractionContext, hitResult, bl);
@@ -153,6 +153,7 @@ extends Module {
     }
 
     public boolean replaces(BlockPos blockPos, WorldRenderState worldRenderState) {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return isRuntimeActive() && com.blacklist.render.vamp.Modules.hideVanillaOutline();
         if (!this.isRuntimeActive()) {
             return false;
         }
@@ -161,6 +162,7 @@ extends Module {
     }
 
     public boolean glowing(WorldRenderState worldRenderState) {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return false;
         if (!this.isRuntimeActive()) {
             return false;
         }

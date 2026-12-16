@@ -52,6 +52,7 @@ public class AttackVisualMixin {
             LivingEntity livingEntity = (LivingEntity)entity;
             VisualRuntime.attack(livingEntity);
             if (playerEntity == MinecraftClient.getInstance().player) {
+                com.blacklist.render.vamp.AttackTracker.attacked(entity);
                 var kill = com.blacklist.module.modules.render.KillFX.getInstance();
                 if (kill != null) kill.onAttack(entity);
             }
