@@ -151,7 +151,8 @@ public final class ExpandedVisuals {
         List<float[]> quads=new ArrayList<>();
         for(Binding b:BINDINGS) if(b.active()) {
             if(!(b.visual instanceof WingsModule || b.visual instanceof ChinaHatModule || b.visual instanceof HaloModule))continue;
-            if(find(b.host,"Self") instanceof BooleanSetting self && !self.getValue())continue;
+            Setting<?> wearer=b.visual instanceof WingsModule?find(b.host,"Self"):b.settings.get("Self");
+            if(wearer instanceof BooleanSetting self && !self.getValue())continue;
             b.pull();Gfx.beginCapture(0,1.2,10);
             try {
                 if(b.visual instanceof WingsModule wing)wing.previewPair(VisualClock.time());

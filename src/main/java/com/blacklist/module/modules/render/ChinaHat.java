@@ -554,6 +554,7 @@ extends Module {
     }
 
     public boolean hidesHead(int n) {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this))return false;
         if (!this.isOperational()) {
             return false;
         }
@@ -562,6 +563,7 @@ extends Module {
     }
 
     public void prepare(float f) {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this))return;
         Headwear headwear;
         if (!this.isInGame()) {
             Headwear headwear2 = this.C();
@@ -598,6 +600,7 @@ extends Module {
     }
 
     public boolean glowing() {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this))return false;
         if (!this.isOperational()) {
             return false;
         }

@@ -40,7 +40,13 @@ final class KillTex {
     }
 
     /** Makes the texture once; false if that failed (callers then draw plain shapes). */
+    private static int generation=-1;
     static boolean ready() {
+        int now=com.blacklist.render.PostEffects.resourceGeneration;
+        if(generation!=now) {
+            if(made)MinecraftClient.getInstance().getTextureManager().destroyTexture(ID);
+            generation=now;made=false;ok=false;
+        }
         if (made) {
             return ok;
         }
@@ -64,7 +70,7 @@ final class KillTex {
             for (int y = 0; y < S; y++) {
                 for (int x = 0; x < S; x++) img.setColorArgb(x, y, c.argb(x, y));
             }
-            NativeImageBackedTexture tex = new NativeImageBackedTexture(() -> "Vamp kill effects", img);
+            NativeImageBackedTexture tex = new NativeImageBackedTexture(() -> "BlackList kill effects", img);
             try { // smooth filtering if this version has it (not required)
                 tex.getClass().getMethod("setFilter", boolean.class, boolean.class).invoke(tex, true, false);
             } catch (Throwable ignored) {

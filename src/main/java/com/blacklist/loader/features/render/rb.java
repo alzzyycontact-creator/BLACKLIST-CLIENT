@@ -78,7 +78,11 @@ implements Companion {
     /** Reuses real companion geometry, with no player/world follow simulation in a menu. */
     public static void renderMenu(Render3D render, Companion.Look look, double time) {
         if (look==null) return;
-        r1.g(render,new u(look.style(),look.finish(),false,new Vec3d(1.05,-.2,0),
+        if(look.style().equals("Tung Tung Tung Sahur")) {
+            com.blacklist.render.SahurRenderer.renderMenuCompanion(render,new Vec3d(1.1,0,0),(float)Math.clamp(.65*look.scale(),.35,1.25));
+            return;
+        }
+        r1.g(render,new u(look.style(),look.finish(),look.realism(),new Vec3d(1.05,.55,0),
                 new Vec3d(-.35,.8,.45).normalize(),new Quaternionf(),.65*look.scale(),time,0,0,0,0,0,
                 look.body(),look.glow(),look.glowStrength(),Vec3d.ZERO,0,List.of(),null),false);
     }

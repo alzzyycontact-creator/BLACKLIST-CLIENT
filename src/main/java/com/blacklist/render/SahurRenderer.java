@@ -74,6 +74,14 @@ public final class SahurRenderer {
         buffers.draw();
     }
 
+    public static void renderMenuCompanion(Render3D render, Vec3d position, float height) {
+        prepare();float unit=height/n.height();
+        Matrix4f matrix=new Matrix4f(render.poses().peek().getPositionMatrix())
+                .translate((float)position.x,(float)position.y,(float)position.z)
+                .scale(unit).translate(0,-n.minimumY(),0);
+        Render3D.texturedModel(render.batch(),Y,matrix,n.vertices(),n.colors());
+    }
+
     public static boolean ready() {
         return n != null && l == (long)PostEffects.resourceGeneration;
     }

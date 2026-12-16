@@ -136,6 +136,7 @@ extends Module {
     }
 
     public void prepare() {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)){this.clear();return;}
         JumpEffects jumpEffects = this.j();
         if (jumpEffects != null) {
             jumpEffects.prepare(this.q(), this.isRuntimeActive());
@@ -150,6 +151,7 @@ extends Module {
     }
 
     public void groundJump() {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this))return;
         if (!this.isRuntimeActive() || !this.isInGame()) {
             return;
         }
@@ -160,7 +162,7 @@ extends Module {
     }
 
     public void afterMovement() {
-        if (!this.isRuntimeActive() || !this.isInGame()) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this) || !this.isRuntimeActive() || !this.isInGame()) {
             this.clear();
             return;
         }
@@ -171,6 +173,7 @@ extends Module {
     }
 
     public boolean glowing() {
+        if(com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this))return false;
         if (!this.isRuntimeActive()) {
             return false;
         }

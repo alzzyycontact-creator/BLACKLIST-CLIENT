@@ -17,6 +17,15 @@ public final class PatternTex {
     static final int SIZE = 256;
     private static final Map<String, Identifier> CACHE = new HashMap<>();
 
+    private static int generation=-1;
+    private static void checkGeneration() {
+        int now=com.blacklist.render.PostEffects.resourceGeneration;
+        if(generation==now)return;
+        var textures=MinecraftClient.getInstance().getTextureManager();
+        for(Identifier id:CACHE.values())textures.destroyTexture(id);
+        CACHE.clear();generation=now;
+    }
+
     private PatternTex() {
     }
 
@@ -27,6 +36,7 @@ public final class PatternTex {
 
     /** Texture id of the fill (line = false) or line (line = true) layer; cells per texture = cells. */
     public static Identifier get(int pattern, double cells, boolean line) {
+        checkGeneration();
         int c = (int) Math.round(cells * 2);
         String key = pattern + "_" + c + (line ? "_l" : "_f");
         Identifier id = CACHE.get(key);
