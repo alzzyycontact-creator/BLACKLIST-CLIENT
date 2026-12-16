@@ -93,6 +93,7 @@ public final class ShaderSkies extends Module {
    private GpuBufferSlice configSlice;
    private ByteBuffer configData;
    private boolean warned;
+   private final java.util.Set<String> reviewed = new java.util.HashSet<>();
    private float skyTime;
    private long lastNanos;
 
@@ -100,6 +101,23 @@ public final class ShaderSkies extends Module {
       super("Shader Skies", "Original animated shader skies; controlled through Sky", Category.VISUALS, -1);
       this.color1.visibleWhen(() -> this.colorMode.getValue().equals("Custom"));
       this.color2.visibleWhen(() -> this.colorMode.getValue().equals("Custom"));
+   }
+
+   /** Original hidden backend is enabled through the single Sky facade, including legacy keybinds. */
+   @Override public void onEnable() {
+      var world=CustomSky.getInstance();if(world!=null)world.disable();
+      var shader=SkyShader.getInstance();if(shader!=null)shader.disable();
+   }
+
+   public static void disableForLegacySky() {
+      var instance=com.blacklist.control.ControlServices.module(ShaderSkies.class);
+      if(instance!=null)instance.disable();
+   }
+
+   public void reviewVerify() {
+      if(!Boolean.getBoolean("blacklist.smoke.vampTour"))throw new IllegalStateException("Review is opt-in");
+      if(!reviewed.containsAll(SKIES))throw new IllegalStateException("Sky modes not rendered: "+reviewed);
+      LOGGER.info("PASS: all seven original shader skies compiled and rendered: {}",reviewed);
    }
 
    public ModeSetting styleSelector() { return sky; }
@@ -172,6 +190,7 @@ public final class ShaderSkies extends Module {
          pass.setUniform("SkyConfig", this.configSlice);
          pass.bindTexture("DepthSampler", fb.getDepthAttachmentView(), RenderSystem.getSamplerCache().get(FilterMode.NEAREST));
          pass.draw(0, 3);
+         if(Boolean.getBoolean("blacklist.smoke.vampTour"))reviewed.add(sky.getValue());
       }
    }
 

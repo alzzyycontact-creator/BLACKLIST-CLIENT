@@ -197,7 +197,7 @@ extends Module {
         if (customSky == null || module == null || vamp==null) {
             return list;
         }
-        if (J == null || SkyControls.J.D != customSky || SkyControls.J.M != module || SkyControls.J.S != menuPreferences) {
+        if (J == null || SkyControls.J.D != customSky || SkyControls.J.M != module || SkyControls.J.V != vamp || SkyControls.J.S != menuPreferences) {
             J = new SkyControls(customSky, module, vamp, menuPreferences);
         }
         ArrayList arrayList = new ArrayList(list.size() - 1);

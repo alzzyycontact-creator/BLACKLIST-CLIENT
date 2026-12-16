@@ -2,6 +2,12 @@ package com.blacklist.config;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 class EclipsePreferencesTest {
+    @Test void allSkySourcesPersistIncludingLegacyNames() {
+        for(String source: new String[]{"World","Shader","Vamp"}) {
+            var p=new MenuPreferences();p.skySource=source;
+            assertEquals(source,MenuPreferences.load(p.save()).skySource);
+        }
+    }
     @Test void allSupportedOpeningEffectsPersistIndependently() {
         for(String mode:MenuPreferences.ECLIPSE_OPEN_ANIMATIONS) {
             var p=new MenuPreferences();p.eclipseAnimation=mode;p.clickGuiAnimation="Tilt";

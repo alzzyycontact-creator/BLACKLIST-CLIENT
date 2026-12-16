@@ -103,6 +103,7 @@ public final class Glass extends Module {
    private static ByteBuffer configData;
    private static boolean capturing;
    private static boolean warned;
+   private static int reviewedHands, reviewedBodies;
 
    public Glass() {
       super("Glass", "Frosted glass for hands, held items and your third-person body", Category.VISUALS, -1);
@@ -163,11 +164,11 @@ public final class Glass extends Module {
 
    /** Start of a world pass: drop anything left over and check the glass shaders are usable. */
    public static void beginWorldPass() {
-      worldPass = true;
+      worldPass = !com.blacklist.render.StreamProofRuntime.hidingWorldEffects();
       discardBody();
       Glass module = active;
       bodyShadersOk = false;
-      if (module != null && module.isRuntimeActive() && module.glassBody.getValue() && !ShaderPackCheck.inUse()) {
+      if (worldPass && module != null && module.isRuntimeActive() && module.glassBody.getValue() && !ShaderPackCheck.inUse()) {
          GpuDevice device = RenderSystem.getDevice();
          bodyShadersOk = device != null && ready(device);
       }
@@ -267,6 +268,7 @@ public final class Glass extends Module {
          modelView.popMatrix();
       }
       if (glass) {
+         if(Boolean.getBoolean("blacklist.smoke.vampTour"))reviewedBodies++;
          module.compose(bodyFb.getColorAttachmentView());
       }
    }
@@ -322,6 +324,7 @@ public final class Glass extends Module {
       RenderSystem.outputDepthTextureOverride = null;
       Glass module = active;
       if (drawn && module != null) {
+         if(Boolean.getBoolean("blacklist.smoke.vampTour"))reviewedHands++;
          module.compose(hand.getColorAttachmentView());
       }
    }
@@ -385,6 +388,13 @@ public final class Glass extends Module {
       configData.putFloat(offset + 4, (float)(argb >> 8 & 0xFF) / 255.0F);
       configData.putFloat(offset + 8, (float)(argb & 0xFF) / 255.0F);
       configData.putFloat(offset + 12, w);
+   }
+
+   /** Called by the opt-in disposable-world review after first/third person rendering. */
+   public static void reviewVerify() {
+      if(!Boolean.getBoolean("blacklist.smoke.vampTour"))throw new IllegalStateException("Review is opt-in");
+      if(reviewedHands==0 || reviewedBodies==0)throw new IllegalStateException("Glass capture missing: hands="+reviewedHands+", body="+reviewedBodies);
+      LOGGER.info("PASS: Glass hand and third-person body shaders composed; hands={}, body={}",reviewedHands,reviewedBodies);
    }
 
    public static void release() {

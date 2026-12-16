@@ -203,7 +203,24 @@ public final class GuiReviewSmoke {
             MenuServices.preferences().eclipseCloseAnimation="Slice";
             if(!(client.currentScreen instanceof ClickGui gui))throw new IllegalStateException("Eclipse missing before close review");
             gui.close();
+        } else if(scene>=39 && scene<=46) {
+            client.setScreen(null);
+            var glass=LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Glass.class);
+            var shader=LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.ShaderSkies.class);
+            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.PlayerModel.class).disable();
+            LoaderWorkspace.get().getModule(com.blacklist.cosmetic.Pets.class).disable();
+            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Wings.class).disable();
+            var skies=SkyControls.present(MenuServices.getModules(),MenuServices.preferences());
+            if(skies.stream().filter(m->m instanceof SkyControls).count()!=1 || skies.stream().anyMatch(m->m instanceof com.blacklist.module.modules.render.ShaderSkies))
+                throw new IllegalStateException("Sky must have exactly one visible module");
+            var sky=(SkyControls)skies.stream().filter(m->m instanceof SkyControls).findFirst().orElseThrow();
+            sky.style().setValue("Vamp: "+shader.styleSelector().getModes().get(Math.min(6,scene-39)));
+            sky.enable();glass.enable();
+            client.options.setPerspective(scene==39?net.minecraft.client.option.Perspective.FIRST_PERSON:net.minecraft.client.option.Perspective.THIRD_PERSON_BACK);
+            BlacklistLog.info("GlassSkyReview","Scene {}: {} / {}",scene,sky.style().getValue(),client.options.getPerspective());
         } else {
+            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Glass.class).reviewVerify();
+            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.ShaderSkies.class).reviewVerify();
             scene=99;
             BlacklistLog.info("Review","PASS: GUI scenes, expanded renderers and cosmetic preview review completed");
             client.scheduleStop();
