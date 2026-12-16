@@ -99,10 +99,17 @@ extends Module {
 
     @Override
     public String getStatus() {
-        if(dead())return "Dead — use Respawn Key";
-        if (!this.d.is("Player")) return immortal.getValue()?"Immortal":"Mortal";
-        TrainingDummy trainingDummy = this.q();
-        return trainingDummy == null ? "" : trainingDummy.status();
+        if (!isRuntimeActive()) return "Disabled — enable to spawn locally";
+        if (getPlayer() == null) return "Waiting for world";
+        if (dead()) {
+            if (autoRespawn.getValue()) return String.format(java.util.Locale.ROOT,
+                    "Dead · respawn in %.1fs (game time)", Math.max(0, O.respawnTicks() - f.defeatTicks()) / 20.0);
+            return "Dead · press Respawn now";
+        }
+        if (trainingEntity() instanceof net.minecraft.entity.LivingEntity living)
+            return String.format(java.util.Locale.ROOT, "Alive · %.1f / %.0f HP · %s", living.getHealth(),
+                    living.getMaxHealth(), immortal.getValue() ? "Immortal" : "Mortal");
+        return "Waiting for local dummy";
     }
 
     /** Consume only our own local entity. Never send its synthetic ID to a server. */
@@ -128,6 +135,18 @@ extends Module {
         if(!isRuntimeActive() || getPlayer()==null)return;
         e();
         if(f!=null)f.respawn(getPlayer(),O);
+    }
+
+    /** Presets affect this client-only dummy, never other players or packets. */
+    public void trainingPreset(boolean totem) {
+        immortal.setValue(false);
+        autoRespawn.setValue(true);
+        respawnDelay.setValue(9.0);
+        health.setValue(totem ? 4.0 : 20.0);
+        H.setValue(totem ? "minecraft:totem_of_undying" : "minecraft:air");
+        p.setValue("None");
+        if (!isEnabled()) setEnabled(true);
+        respawn();
     }
 
     @Override

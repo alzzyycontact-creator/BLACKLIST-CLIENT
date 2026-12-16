@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public final class RenderProfiler {
+    public static final FrameTimings frames = new FrameTimings();
     private static final Map<String, Double> D = new LinkedHashMap<String, Double>();
     private static final Map<String, Long> v = new LinkedHashMap<String, Long>();
     private static final Map<String, Long> T = new LinkedHashMap<String, Long>();
@@ -25,6 +26,7 @@ public final class RenderProfiler {
     }
 
     public static void beginFrame() {
+        frames.frame(System.nanoTime());
         T.clear();
         if (Boolean.getBoolean("blacklist.debug")) {
             T.putAll(v);

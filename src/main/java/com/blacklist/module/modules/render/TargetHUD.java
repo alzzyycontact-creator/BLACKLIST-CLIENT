@@ -15,7 +15,11 @@ extends Module {
     public final ModeSetting handPosition = this.addSetting(new ModeSetting("Hands items", "Place hand items left or right of the armor", "Right", "Right", "Left"));
 
     public TargetHUD() {
-        super("TargetHUD", "Shows info about whoever you last fought", Category.RENDER, -1);
+        super("TargetHUD", "Compact opponent card: name, distance, health and separate absorption", Category.RENDER, -1);
+        // Read legacy configuration without exposing controls removed by the compact layout.
+        equipmentPosition.visibleWhen(() -> false);
+        healthPosition.visibleWhen(() -> false);
+        handPosition.visibleWhen(() -> false);
     }
 
     @Override

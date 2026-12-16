@@ -89,6 +89,10 @@ public final class PostEffects {
         return quality != null && quality.ordinal() < bloom.ordinal() ? quality : bloom;
     }
 
+    public static Quality effectiveBlur() {
+        return p != null && p.ordinal() < blur.ordinal() ? p : blur;
+    }
+
     private static Framebuffer o() {
         return compositeTargetOverride != null ? compositeTargetOverride : MinecraftClient.getInstance().getFramebuffer();
     }
@@ -168,7 +172,7 @@ public final class PostEffects {
     }
 
     public static boolean blurActive() {
-        return blur != Quality.Off && o > 0;
+        return effectiveBlur() != Quality.Off && o > 0;
     }
 
     public static void blurScene() {
@@ -245,12 +249,12 @@ public final class PostEffects {
             BlacklistLog.info("Bloom", "Quality changed: {}", new Object[]{quality});
             y = quality;
         }
-        if (S != blur) {
-            if (blur == Quality.Off) {
+        if (S != effectiveBlur()) {
+            if (effectiveBlur() == Quality.Off) {
                 PostEffects.b();
             }
             BlacklistLog.debug("Blur", "Quality: {}", new Object[]{blur});
-            S = blur;
+            S = effectiveBlur();
         }
     }
 
@@ -383,7 +387,7 @@ public final class PostEffects {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     private static boolean Y() {
-        if (h || blur == Quality.Off) {
+        if (h || effectiveBlur() == Quality.Off) {
             return false;
         }
         if (O == C) {
@@ -394,7 +398,7 @@ public final class PostEffects {
             int n;
             PostEffects.p();
             Framebuffer framebuffer = MinecraftClient.getInstance().getFramebuffer();
-            BlurChain blurChain = PostEffects.blurChain(blur, o, framebuffer.textureWidth, framebuffer.textureHeight);
+            BlurChain blurChain = PostEffects.blurChain(effectiveBlur(), o, framebuffer.textureWidth, framebuffer.textureHeight);
             if (blurChain == null) {
                 boolean bl = false;
                 return bl;

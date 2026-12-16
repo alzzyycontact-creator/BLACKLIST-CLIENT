@@ -98,7 +98,7 @@ public final class ParticleEngine {
     }
 
     public void emit(Vec3d vec3d, ParticleEmitter particleEmitter) {
-        int n = Math.clamp((long)this.maximum, 0, 2048);
+        int n = Math.clamp((long)this.maximum, 0, com.blacklist.module.modules.player.Performance.crowded() ? 512 : 2048);
         int n2 = particleEmitter.maximum < 2048 ? this.count(particleEmitter.owner) : 0;
         int n3 = Math.clamp((long)particleEmitter.maximum, 0, 2048);
         int n4 = particleEmitter.referenceMotion ? this.count(particleEmitter.owner) : 0;

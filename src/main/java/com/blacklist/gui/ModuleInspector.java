@@ -219,6 +219,19 @@ extends WorkspaceView {
         if (this.O != null) {
             this.C(this.O);
         }
+        if (module instanceof com.blacklist.module.modules.player.FakePlayer dummy) {
+            this.text(dummy::getStatus);
+            this.command("Respawn now", dummy::respawn);
+            this.command("Totem training preset", () -> { dummy.trainingPreset(true); this.refreshSettings(); });
+            this.command("KillFX test preset", () -> { dummy.trainingPreset(false); this.refreshSettings(); });
+            this.text("Local dummy only. KillFX preset does not enable or alter KillFX itself.");
+        }
+        if (module instanceof com.blacklist.module.modules.player.Performance performance) {
+            this.text(performance::measurementStatus);
+            this.text(performance::budgetStatus);
+            this.command("Reset frame measurement", com.blacklist.render.RenderProfiler.frames::reset);
+            this.text("Frame intervals include FPS limits and CPU/GPU waits. Compare the same scene; this is not a GPU benchmark.");
+        }
         if (module instanceof AutoTrap trap) this.text(trap::getStatus);
         if (module instanceof Aura aura) this.text(() -> ModuleInspector.z(aura));
         if (module instanceof AimAssist aim) this.text(() -> ModuleInspector.r(aim));

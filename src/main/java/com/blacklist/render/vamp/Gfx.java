@@ -120,7 +120,7 @@ public final class Gfx {
     public static double cx, cy, cz;
     private static int quads = 0;
     public static int lastQuads = 0;
-    private static final int MAX_QUADS = 24000;
+    private static int budget = 24000;
 
     private Gfx() {}
 
@@ -136,6 +136,7 @@ public final class Gfx {
 
     /** Starts collecting geometry. positionMatrix = the world view rotation from Vamp's world render event. */
     public static void begin(Matrix4f positionMatrix) {
+        budget = com.blacklist.module.modules.player.Performance.geometryLimit();
         Vec3d cam = MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
         cx = cam.x;
         cy = cam.y;
@@ -203,7 +204,7 @@ public final class Gfx {
                             double x3, double y3, double z3, int c3,
                             double x4, double y4, double z4, int c4) {
         if (capture != null) {
-            if (((c1 >>> 24) | (c2 >>> 24) | (c3 >>> 24) | (c4 >>> 24)) == 0 || quads >= MAX_QUADS) return;
+            if (((c1 >>> 24) | (c2 >>> 24) | (c3 >>> 24) | (c4 >>> 24)) == 0 || quads >= budget) return;
             capture.add(new float[]{
                 (float) x1, (float) y1, (float) z1, Float.intBitsToFloat(c1),
                 (float) x2, (float) y2, (float) z2, Float.intBitsToFloat(c2),
@@ -212,7 +213,7 @@ public final class Gfx {
             quads++;
             return;
         }
-        if (immediate == null || quads >= MAX_QUADS) return;
+        if (immediate == null || quads >= budget) return;
         if (((c1 >>> 24) | (c2 >>> 24) | (c3 >>> 24) | (c4 >>> 24)) == 0) return;
         if (color == null) color = immediate.getBuffer(COLOR_LAYER);
         vtx(x1, y1, z1, c1);
@@ -235,7 +236,7 @@ public final class Gfx {
                                double x2, double y2, double z2, float u2, float v2, int c2,
                                double x3, double y3, double z3, float u3, float v3, int c3,
                                double x4, double y4, double z4, float u4, float v4, int c4) {
-        if (!texOk || immediate == null || quads >= MAX_QUADS) return;
+        if (!texOk || immediate == null || quads >= budget) return;
         if (((c1 >>> 24) | (c2 >>> 24) | (c3 >>> 24) | (c4 >>> 24)) == 0) return;
         TexQuad q = new TexQuad();
         put(q, 0, x1, y1, z1, u1, v1, c1);

@@ -28,6 +28,38 @@ import net.minecraft.client.render.ChunkBuilderMode;
 public final class Performance
 extends Module {
     private static Performance j;
+    public final ModeSetting visualProfile = addSetting(new ModeSetting("Visual Profile",
+            "Temporary quality ceiling while Performance is enabled; saved render preferences are retained",
+            "Balanced", "Light", "Balanced", "Cinematic"));
+    public final BooleanSetting crowdGuard = addSetting(new BooleanSetting("Crowd Guard",
+            "Cap cosmetic detail around 12 or more nearby players; never hides players", true));
+    private int nearbyPlayers, crowdTick;
+
+    @Override public void onTick() {
+        if (++crowdTick % 20 != 0) return;
+        var mc = getMc();
+        nearbyPlayers = mc.world == null || mc.player == null ? 0 : (int) mc.world.getPlayers().stream()
+                .filter(p -> p != mc.player && p.squaredDistanceTo(mc.player) <= 32 * 32).count();
+    }
+
+    public static boolean crowded() {
+        return j != null && j.isRuntimeActive() && j.crowdGuard.getValue() && j.nearbyPlayers >= 12;
+    }
+
+    public static int geometryLimit() {
+        if (crowded()) return 4000;
+        return j != null && j.isRuntimeActive() && j.visualProfile.is("Light") ? 6000 : 24000;
+    }
+
+    public String measurementStatus() {
+        return com.blacklist.render.RenderProfiler.frames.snapshot().label();
+    }
+
+    public String budgetStatus() {
+        return "Nearby players (32m): " + nearbyPlayers + " · crowd cap " + (crowded() ? "active" : "inactive")
+                + " · geometry ceiling " + geometryLimit() + "/effect";
+    }
+
     public final ModeSetting chunks = this.addSetting(new ModeSetting("Chunk Updates", "Balanced threads terrain updates but keeps player edits immediate; Threaded may delay visible block updates", "Balanced", "Balanced", "Threaded", "Unchanged"));
     public final BooleanSetting streaming = this.addSetting(new BooleanSetting("Streaming FPS Limit", "Cap gameplay FPS to leave GPU headroom for recording; never raises Minecraft's existing limit", false));
     public final NumberSetting streamingFps = this.addSetting(new NumberSetting("Streaming FPS", "Gameplay frame limit while recording or streaming", 120.0, 30.0, 240.0, 1.0));
@@ -59,7 +91,7 @@ extends Module {
     }
 
     public List<Setting<?>> policySettings() {
-        return List.of(this.chunks, this.streaming, this.streamingFps, this.mobile);
+        return List.of(this.visualProfile, this.crowdGuard, this.chunks, this.streaming, this.streamingFps, this.mobile);
     }
 
     public List<Setting<?>> aggressiveSettings() {
@@ -128,7 +160,7 @@ extends Module {
     }
 
     public static ParticlesMode particleStatus(ParticlesMode particlesMode) {
-        if (mobileActive()) return ParticlesMode.MINIMAL;
+        if (mobileActive() || crowded() || j != null && j.isRuntimeActive() && j.visualProfile.is("Light")) return ParticlesMode.MINIMAL;
         Performance performance = Performance.O();
         if (performance == null || performance.particles.is("Unchanged")) {
             return particlesMode;
@@ -152,8 +184,11 @@ extends Module {
     public static PostEffects.Quality effectsCap() {
         Performance performance = Performance.O();
         if (performance != null && performance.clientEffects.is("Off")) return PostEffects.Quality.Off;
-        if (mobileActive() || performance != null && performance.clientEffects.is("Low")) return PostEffects.Quality.Low;
-        return null;
+        if (mobileActive() || crowded() || performance != null && performance.clientEffects.is("Low")) return PostEffects.Quality.Low;
+        if (j == null || !j.isRuntimeActive()) return null;
+        if (j.visualProfile.is("Light")) return PostEffects.Quality.Low;
+        if (j.visualProfile.is("Balanced")) return PostEffects.Quality.Medium;
+        return null; // Cinematic releases the ceiling; it never forces preferences upward.
     }
 
     public static int frameLimit(int n) {
@@ -184,6 +219,7 @@ extends Module {
 
     @Override
     public void onDisable() {
+        nearbyPlayers = crowdTick = 0;
         BlacklistLog.info("Performance", "Native render policy released; video preferences retained", new Object[0]);
     }
 }

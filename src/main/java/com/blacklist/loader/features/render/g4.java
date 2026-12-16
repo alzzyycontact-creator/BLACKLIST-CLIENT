@@ -97,6 +97,7 @@ implements TrainingDummy {
 
     public Entity entity() { return P; }
     public boolean dead() { return dead; }
+    public int defeatTicks() { return defeatTicks; }
     public void respawn(ClientPlayerEntity player, TrainingDummy.Choice choice) {
         var position=spawnPoint;
         remove();

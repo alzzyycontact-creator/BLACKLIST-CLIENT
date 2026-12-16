@@ -146,12 +146,12 @@ public final class TargetCard {
             }
             long l2 = System.nanoTime();
             if (F != 0L) {
-                A.update((double)(l2 - F) / 1.0E9);
+                // Stable portrait: no orbiting damage particles.
             }
             F = l2;
             float f2 = f = G == null ? 0.0f : EntityHealth.current(G);
             if (G != null) {
-                A.burst(t - f, ThreadLocalRandom.current());
+                // Damage feedback is the restrained trailing health bar.
                 t = f;
             }
             double d = I.to(livingEntity == null ? 0.0 : 1.0, 200);
@@ -246,160 +246,49 @@ public final class TargetCard {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    private static void G(DrawContext drawContext, int n, int n2, LivingEntity livingEntity, String string, float f, float f2, float f3, double d, double d2, double d3, double d4, boolean bl) {
-        if (WyvernHud.active()) {
-            WyvernHud.target(drawContext, n, n2, livingEntity, string, f, f2, f3, d, d2, d3, d4);
-            return;
-        }
-        MinecraftClient minecraftClient = MinecraftClient.getInstance();
-        TargetHUD targetHUD = ControlServices.module(TargetHUD.class);
-        int n3 = 224;
-        int n4 = 52;
-        double d5 = 0.92 + 0.08 * d2;
-        drawContext.getMatrices().pushMatrix();
-        drawContext.getMatrices().translate((float)n + (float)n3 / 2.0f, (float)n2 + (float)n4 / 2.0f).scale((float)d5).translate((float)(-n) - (float)n3 / 2.0f, (float)(-n2) - (float)n4 / 2.0f);
+    private static void G(DrawContext ctx, int x, int y, LivingEntity entity, String name,
+                          float hp, float maxHp, float absorption, double distance,
+                          double alpha, double health, double trailing, boolean preview) {
+        double scale = .92 + .08 * alpha;
+        ctx.getMatrices().pushMatrix();
+        ctx.getMatrices().translate(x + 112f, y + 26f).scale((float)scale).translate(-x - 112f, -y - 26f);
         try {
-            int n5;
-            HudModule hudModule = HudModule.getInstance();
-            if (hudModule != null && hudModule.blurPanels() && !(minecraftClient.currentScreen instanceof ClickGui) && PostEffects.blurActive()) {
-                GlassUi.blurBehind(drawContext, n, n2, n3, n4, 10.0f, d2);
-            }
-            Render2D.rounded(drawContext, n, n2, n3, n4, 10.0f, ColorUtil.fade(-468906478, d2));
-            int n6 = n + 8;
-            int n7 = n2 + 8;
-            int n8 = n6 + 18;
-            int n9 = n7 + 18;
-            if (!bl && !A.dots().isEmpty()) {
-                drawContext.enableScissor(n, n2, n + n3, n2 + n4);
-                try {
-                    for (BlacklistTargetParticles.Dot dot : A.dots()) {
-                        double d6 = Math.clamp(dot.age / dot.lifetime, 0.0, 1.0);
-                        double d7 = d2 * (1.0 - d6) * (dot.accent ? 1.0 : 0.72);
-                        n5 = Math.max(1, (int)Math.round(dot.size * (1.0 - d6 * 0.35)));
-                        int n10 = n8 + (int)Math.round(dot.x);
-                        int n11 = n9 + (int)Math.round(dot.y);
-                        int n12 = dot.accent ? Theme.accent : -419430401;
-                        Render2D.circle(drawContext, n10, n11, (int)Math.ceil((double)n5 * 1.125), ColorUtil.fade(n12, d7 * 0.22));
-                        Render2D.circle(drawContext, n10, n11, Math.max(1, n5 / 2), ColorUtil.fade(n12, d7));
-                    }
-                }
-                finally {
-                    drawContext.disableScissor();
-                }
-            }
-            Render2D.rounded(drawContext, n6 - 1, n7 - 1, 38.0f, 38.0f, 3.0f, ColorUtil.fade(0x30FFFFFF, d2));
-            if (livingEntity instanceof AbstractClientPlayerEntity) {
-                AbstractClientPlayerEntity abstractClientPlayerEntity = (AbstractClientPlayerEntity)livingEntity;
-                int n13 = Math.min(140, abstractClientPlayerEntity.hurtTime * 16);
-                drawContext.getMatrices().pushMatrix();
-                float f4 = (float)Math.sin((double)abstractClientPlayerEntity.hurtTime / 10.0 * Math.PI * 2.0) * 0.07f;
-                drawContext.getMatrices().translate((float)n8, (float)n9).rotate(f4).translate((float)(-n8), (float)(-n9));
-                PlayerSkinDrawer.draw((DrawContext)drawContext, (SkinTextures)abstractClientPlayerEntity.getSkin(), (int)n6, (int)n7, (int)36, (int)ColorUtil.fade(0xFFFF0000 | 255 - n13 << 8 | 255 - n13, d2));
-                drawContext.getMatrices().popMatrix();
-            } else if (livingEntity != null) {
-                drawContext.getMatrices().pushMatrix();
-                drawContext.getMatrices().translate((float)n6, (float)n7).scale(0.72f).translate((float)(-n6), (float)(-n7));
-                try {
-                    TargetCard.n(drawContext, n6, n7, livingEntity);
-                }
-                finally {
-                    drawContext.getMatrices().popMatrix();
-                }
+            HudModule hud = HudModule.getInstance();
+            if (hud != null && hud.blurPanels() && !(MinecraftClient.getInstance().currentScreen instanceof ClickGui)
+                    && PostEffects.blurActive()) GlassUi.blurBehind(ctx, x, y, 224, 52, 9f, alpha);
+            Render2D.rounded(ctx, x, y, 224, 52, 9f, ColorUtil.fade(0xEB141820, alpha));
+            Render2D.rounded(ctx, x + 1, y + 1, 222, 1, .5f, ColorUtil.fade(0x20FFFFFF, alpha));
+            Render2D.rounded(ctx, x + 8, y + 8, 36, 36, 6f, ColorUtil.fade(0xFF252B36, alpha));
+            if (entity instanceof AbstractClientPlayerEntity player) {
+                PlayerSkinDrawer.draw(ctx, player.getSkin(), x + 10, y + 10, 32, ColorUtil.fade(-1, alpha));
             } else {
-                BlacklistHud.vectorIcon(drawContext, "user", n6 + 7, n7 + 7, 22, ColorUtil.fade(-5592406, d2));
+                BlacklistHud.vectorIcon(ctx, "user", x + 16, y + 16, 20, ColorUtil.fade(0xFFB9C4D5, alpha));
             }
-            boolean bl2 = targetHUD == null || targetHUD.equipmentPosition.is("Above");
-            boolean bl3 = targetHUD != null && targetHUD.healthPosition.is("Above");
-            boolean bl4 = targetHUD != null && targetHUD.handPosition.is("Left");
-            int n14 = n + 53;
-            int n15 = n + n3 - 9;
-            int n16 = ColorUtil.fade(-1, d2);
-            n5 = ColorUtil.fade(-6645086, d2);
-            double d8 = n7;
-            for (TargetRow targetRow : TargetCard.n(bl2, bl3)) {
-                int n17 = (int)Math.round(d8);
-                switch (targetRow.ordinal()) {
-                    case 0: {
-                        String string2 = String.format(Locale.ROOT, d >= 100.0 ? "%.0fm" : "%.1fm", d);
-                        int n18 = n15 - BlacklistHud.textWidth(string2, 10.0);
-                        BlacklistHud.text(drawContext, string2, n18, (double)n17 + 1.5, 10.0, n5);
-                        BlacklistHud.text(drawContext, BlacklistHud.ellipsis(string, Math.max(0, n18 - 6 - n14), 13.0), n14, n17, 13.0, n16);
-                        break;
-                    }
-                    case 1: {
-                        drawContext.drawGuiTexture(RenderPipelines.GUI_TEXTURED, q, n14, n17 + 2, 9, 9, n16);
-                        drawContext.drawGuiTexture(RenderPipelines.GUI_TEXTURED, K, n14, n17 + 2, 9, 9, n16);
-                        String string2 = TargetCard.E(f);
-                        BlacklistHud.text(drawContext, string2, n14 + 12, n17 + 1, 12.0, n16);
-                        if (f3 > 0.0f) {
-                            BlacklistHud.text(drawContext, "+" + TargetCard.E(f3), n14 + 16 + BlacklistHud.textWidth(string2, 12.0), (double)n17 + 2.5, 10.0, ColorUtil.fade(-14003, d2));
-                        }
-                        if (!(livingEntity instanceof AbstractClientPlayerEntity)) break;
-                        TargetCard.e(drawContext, livingEntity, n15 - 79, n17, bl4, d2);
-                        break;
-                    }
-                    case 2: {
-                        TargetCard.I(drawContext, n14, n17, n15 - n14, d3, d4, f2, f3, d2);
-                    }
-                }
-                d8 += (double)targetRow.height + 1.5;
+            int left = x + 54, right = x + 214, width = 160;
+            String metres = String.format(Locale.ROOT, "%.1fm", distance);
+            int distanceWidth = BlacklistHud.textWidth(metres, 10);
+            BlacklistHud.text(ctx, BlacklistHud.ellipsis(name, width - distanceWidth - 8, 12), left, y + 8, 12,
+                    ColorUtil.fade(0xFFF3F5FA, alpha));
+            BlacklistHud.text(ctx, metres, right - distanceWidth, y + 10, 10, ColorUtil.fade(0xFF909DAF, alpha));
+            String value = E(hp) + " / " + E(maxHp) + " HP";
+            BlacklistHud.text(ctx, value, left, y + 24, 10, ColorUtil.fade(0xFFBBC6D7, alpha));
+            if (absorption > 0) {
+                String extra = "+" + E(absorption);
+                BlacklistHud.text(ctx, extra, right - BlacklistHud.textWidth(extra, 10), y + 24, 10,
+                        ColorUtil.fade(0xFFF2CB72, alpha));
             }
-        }
-        finally {
-            drawContext.getMatrices().popMatrix();
-        }
-    }
-
-    private static void I(DrawContext drawContext, int n, int n2, int n3, double d, double d2, float f, float f2, double d3) {
-        int n4;
-        double d4 = f / (f + Math.max(0.0f, f2));
-        Render2D.rounded(drawContext, n, n2, n3, 5.0f, 2.0f, ColorUtil.fade(0x24FFFFFF, d3));
-        int n5 = (int)Math.round((double)n3 * Math.clamp(d, 0.0, 1.0) * d4);
-        int n6 = (int)Math.round((double)n3 * Math.clamp(d2, 0.0, 1.0) * d4);
-        if (n6 > n5) {
-            Render2D.rounded(drawContext, n, n2, n6, 5.0f, 2.0f, ColorUtil.fade(-1862270977, d3));
-        }
-        if (n5 > 0) {
-            RoundedUi.horizontalGradient(drawContext, n, n2, n5, 5.0f, 2.0f, ColorUtil.fade(-4776932, d3), ColorUtil.fade(-42418, d3));
-        }
-        if (f2 > 0.0f && (n4 = Math.min(n3 - n5, Math.round((float)n3 * f2 / (f + f2)))) > 0) {
-            Render2D.rounded(drawContext, n + n5, n2, n4, 5.0f, 2.0f, ColorUtil.fade(-14003, d3));
-        }
-    }
-
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     */
-    private static void e(DrawContext drawContext, LivingEntity livingEntity, int n, int n2, boolean bl, double d) {
-        int n3 = n;
-        for (int i = 0; i < 2; ++i) {
-            boolean bl2 = bl == (i == 0);
-            int n4 = bl2 ? 4 : 0;
-            int n5 = bl2 ? 6 : 4;
-            for (int j = n4; j < n5; ++j) {
-                ItemStack itemStack = livingEntity.getEquippedStack(v[j]);
-                if (itemStack.isEmpty()) {
-                    Render2D.rounded(drawContext, n3 + 3, n2 + 3, 6.0f, 6.0f, 2.0f, ColorUtil.fade(0x1CFFFFFF, d));
-                } else {
-                    if (d > 0.5) {
-                        drawContext.getMatrices().pushMatrix();
-                        drawContext.getMatrices().translate((float)n3, (float)n2).scale(0.75f);
-                        try {
-                            drawContext.drawItem(itemStack, 0, 0);
-                        }
-                        finally {
-                            drawContext.getMatrices().popMatrix();
-                        }
-                    }
-                    if (itemStack.isDamageable() && itemStack.getDamage() > 0) {
-                        double d2 = Math.clamp((double)(itemStack.getMaxDamage() - itemStack.getDamage()) / (double)Math.max(1, itemStack.getMaxDamage()), 0.0, 1.0);
-                        Render2D.rounded(drawContext, n3 + 1, n2 + 12, 10.0f, 1.5f, 0.75f, ColorUtil.fade(-1610612736, d));
-                        Render2D.rounded(drawContext, n3 + 1, n2 + 12, (float)Math.max(1.0, 10.0 * d2), 1.5f, 0.75f, ColorUtil.fade(ColorUtil.mix(-43434, -10755203, d2), d));
-                    }
-                }
-                n3 += 13;
-            }
-            n3 += 2;
+            // HP always uses max health, never max health + absorption. Gold is a separate rail.
+            Render2D.rounded(ctx, left, y + 39, width, 4, 2, ColorUtil.fade(0xFF303845, alpha));
+            float fill = (float)(width * Math.clamp(health, 0, 1));
+            float ghost = (float)(width * Math.clamp(trailing, 0, 1));
+            if (ghost > fill) Render2D.rounded(ctx, left, y + 39, ghost, 4, 2, ColorUtil.fade(0xFF617084, alpha));
+            if (fill > 0) Render2D.rounded(ctx, left, y + 39, fill, 4, 2,
+                    ColorUtil.fade(health <= .25 ? 0xFFEF777D : 0xFF78D9BD, alpha));
+            if (absorption > 0) Render2D.rounded(ctx, left, y + 46,
+                    (float)(width * Math.clamp(absorption / Math.max(1f, maxHp), 0, 1)), 2, 1,
+                    ColorUtil.fade(0xFFF2CB72, alpha));
+        } finally {
+            ctx.getMatrices().popMatrix();
         }
     }
 

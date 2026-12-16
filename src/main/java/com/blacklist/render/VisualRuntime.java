@@ -141,36 +141,47 @@ public final class VisualRuntime {
         catch (RuntimeException runtimeException) {
             Module module;
             K.add(string);
-            VisualEffects.clear(string);
-            if (string.equals("Chams") && (module = Chams.getInstance()) != null) {
-                ((Chams)module).clear();
+            BlacklistLog.error("Render", "Cosmetic stage=" + string + "; suspended until resource reload (F3+T). Other stages remain enabled", runtimeException);
+            try {
+                com.blacklist.gui.NotificationManager.getInstance().pushStandard("Visual paused: " + string,
+                        "Rendering failed; other visuals remain enabled. F3+T retries. Details: latest.log",
+                        com.blacklist.gui.NotificationManager.NotifType.WARNING, 8000L);
+            } catch (RuntimeException notificationError) {
+                BlacklistLog.once("Render", "Could not display render failure notification", notificationError);
             }
-            if (string.equals("CrystalChams") && (module = CrystalChams.getInstance()) != null) {
-                ((CrystalChams)module).clear();
+            try {
+                VisualEffects.clear(string);
+                if (string.equals("Chams") && (module = Chams.getInstance()) != null) {
+                    ((Chams)module).clear();
+                }
+                if (string.equals("CrystalChams") && (module = CrystalChams.getInstance()) != null) {
+                    ((CrystalChams)module).clear();
+                }
+                if (string.equals("Pets") && (module = Pets.getInstance()) != null) {
+                    ((Pets)module).clear();
+                }
+                if (string.equals("CryptoPets") && (module = CryptoPets.getInstance()) != null) {
+                    ((CryptoPets)module).clear();
+                }
+                if (string.equals("EmoteProps")) {
+                    Emotes.clearProps();
+                    YartSmoke.clear();
+                }
+                if (string.equals("PlayerModel") && (module = PlayerModel.getInstance()) != null) {
+                    ((PlayerModel)module).suspendRendering();
+                }
+                if (string.equals("SnowGround") && (module = SnowGround.getInstance()) != null) {
+                    ((SnowGround)module).suspendRendering();
+                }
+                if (string.equals("KillFX") && (module = KillFX.getInstance()) != null) {
+                    ((KillFX)module).clear();
+                }
+                if (m != null) {
+                    m.discard();
+                }
+            } catch (RuntimeException cleanupError) {
+                BlacklistLog.once("Render", "Quarantined stage cleanup failed: " + string, cleanupError);
             }
-            if (string.equals("Pets") && (module = Pets.getInstance()) != null) {
-                ((Pets)module).clear();
-            }
-            if (string.equals("CryptoPets") && (module = CryptoPets.getInstance()) != null) {
-                ((CryptoPets)module).clear();
-            }
-            if (string.equals("EmoteProps")) {
-                Emotes.clearProps();
-                YartSmoke.clear();
-            }
-            if (string.equals("PlayerModel") && (module = PlayerModel.getInstance()) != null) {
-                ((PlayerModel)module).suspendRendering();
-            }
-            if (string.equals("SnowGround") && (module = SnowGround.getInstance()) != null) {
-                ((SnowGround)module).suspendRendering();
-            }
-            if (string.equals("KillFX") && (module = KillFX.getInstance()) != null) {
-                ((KillFX)module).clear();
-            }
-            if (m != null) {
-                m.discard();
-            }
-            BlacklistLog.error("Render", "Cosmetic stage=" + string + "; isolated until resource reload", runtimeException);
         }
     }
 
