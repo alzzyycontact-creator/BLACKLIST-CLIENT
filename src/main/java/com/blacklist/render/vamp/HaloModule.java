@@ -41,6 +41,8 @@ final class HaloModule extends VisualModule {
         });
     }
 
+    void preview(double t) { ring(0,1.62+v("Height"),0,t); }
+
     private void ring(double cx, double cy, double cz, double t) {
         final int seg = 56;
         double R = 0.34 * v("Size"), w = v("Width"), op = v("Opacity");

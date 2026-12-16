@@ -98,9 +98,9 @@ public final class GuiPlayerPreviewPicture {
                     // at -1.02 blocks with the feet below that. Sizing purely off the stage
                     // height made the model taller than the card, so the scissor cut it off at
                     // roughly one block. Reserve the headroom the anchor and the hat rise need.
-                    double effectiveBlocksTall = 2.25 + Math.min(0.55, rise * 0.85);
+                    double effectiveBlocksTall = 2.25 + Math.max(0, rise);
                     double anchorBlocks = 1.02;
-                    double headroomBlocks = 0.35 + Math.min(0.55, rise * 0.85);
+                    double headroomBlocks = 0.35 + Math.max(0, rise);
                     double totalBlocks = effectiveBlocksTall + anchorBlocks + headroomBlocks;
                     var replacement=com.blacklist.module.modules.render.PlayerModel.getInstance();
                     if(replacement!=null&&replacement.previewCharacter()!=null) totalBlocks=Math.max(totalBlocks,2.25*replacement.previewScale()+1.35);

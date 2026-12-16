@@ -108,6 +108,7 @@ final class VisualEffects {
     }
 
     static void clear() {
+        com.blacklist.render.vamp.ExpandedVisuals.clear();
         for (WorldVisualEffect worldVisualEffect : J) {
             VisualEffects.clear(worldVisualEffect.effectName());
         }

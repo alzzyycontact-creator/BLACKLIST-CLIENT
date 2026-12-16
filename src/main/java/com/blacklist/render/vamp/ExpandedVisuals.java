@@ -41,6 +41,7 @@ public final class ExpandedVisuals {
     private static float partial;
     private static final Set<VisualModule> running=new HashSet<>();
     private static int generation=-1;
+    private static final Set<VisualModule> reviewed=new HashSet<>();
     private ExpandedVisuals() { }
     public static Setting<?> find(Module host,String name) { return host.getSettings().stream().filter(s->s.getName().equals(name)).findFirst().orElse(null); }
     public static void install(List<Module> hosts, Consumer<Module> register) {
@@ -109,6 +110,7 @@ public final class ExpandedVisuals {
         for(Binding b:BINDINGS) if(b.active()) VisualRuntime.stage("Expanded "+b.visual.name,()->{
             b.pull();Gfx.begin(render.worldViewMatrix());
             try { b.visual.render(mc,mc.world,mc.player,partial,VisualClock.time()); } finally { Gfx.end(); }
+            if(Boolean.getBoolean("blacklist.smoke.vampTour"))reviewed.add(b.visual);
         });
     }
     private static boolean EffectOff() { return com.blacklist.render.effect.EffectBudgets.quality==PostEffects.Quality.Off; }
@@ -121,16 +123,65 @@ public final class ExpandedVisuals {
         }
         return (Boolean)find(b.host,"Replace Elytra").getValue() || !p.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).isOf(net.minecraft.item.Items.ELYTRA);
     }
-    /** Actual original wing geometry, positioned in the native menu model coordinate system. */
-    public static List<float[]> captureWings() {
-        for(Binding b:BINDINGS) if(b.visual instanceof WingsModule wing && b.active()&&(Boolean)find(b.host,"Self").getValue()) {
-            b.pull();Gfx.beginCapture(0,1.2,10);
-            List<float[]> quads;
-            try { wing.previewPair(VisualClock.time()); } finally { quads=Gfx.endCapture(); }
-            for(float[] q:quads)for(int i=0;i<4;i++){q[i*4]=-q[i*4];q[i*4+1]=1.5f-q[i*4+1];q[i*4+2]=-q[i*4+2];}
-            return quads;
+    public static boolean menuCosmeticsActive() {
+        return BINDINGS.stream().anyMatch(b->b.active() && (b.visual instanceof WingsModule || b.visual instanceof ChinaHatModule || b.visual instanceof HaloModule));
+    }
+    public static double menuHalfSpan() {
+        double span=0;
+        for(Binding b:BINDINGS) if(b.active()) {
+            b.pull();
+            if(b.visual instanceof WingsModule)span=Math.max(span,2.3*b.visual.v("Size"));
+            if(b.visual instanceof ChinaHatModule)span=Math.max(span,b.visual.v("Size")+.15);
+            if(b.visual instanceof HaloModule)span=Math.max(span,.34*b.visual.v("Size")+3*b.visual.v("Width"));
         }
-        return List.of();
+        return span;
+    }
+    public static double menuRise() {
+        double rise=0;
+        for(Binding b:BINDINGS) if(b.active()) {
+            b.pull();
+            if(b.visual instanceof WingsModule)rise=Math.max(rise,1.4*b.visual.v("Size"));
+            if(b.visual instanceof ChinaHatModule)rise=Math.max(rise,b.visual.v("Height")+b.visual.v("Offset")+.15);
+            if(b.visual instanceof HaloModule)rise=Math.max(rise,b.visual.v("Height")+.2);
+        }
+        return rise;
+    }
+    /** Original cosmetic geometry converted from Y-up to native menu model coordinates. */
+    public static List<float[]> captureCosmetics() {
+        List<float[]> quads=new ArrayList<>();
+        for(Binding b:BINDINGS) if(b.active()) {
+            if(!(b.visual instanceof WingsModule || b.visual instanceof ChinaHatModule || b.visual instanceof HaloModule))continue;
+            if(find(b.host,"Self") instanceof BooleanSetting self && !self.getValue())continue;
+            b.pull();Gfx.beginCapture(0,1.2,10);
+            try {
+                if(b.visual instanceof WingsModule wing)wing.previewPair(VisualClock.time());
+                if(b.visual instanceof ChinaHatModule hat)hat.preview(VisualClock.time());
+                if(b.visual instanceof HaloModule halo)halo.preview(VisualClock.time());
+            } finally { quads.addAll(Gfx.endCapture()); }
+        }
+        for(float[] q:quads)for(int i=0;i<4;i++){q[i*4]=-q[i*4];q[i*4+1]=1.5f-q[i*4+1];q[i*4+2]=-q[i*4+2];}
+        return quads;
+    }
+    public static void clear() {
+        for(Binding b:BINDINGS)b.visual.reset();
+        running.clear();Modules.resetTracking();AttackTracker.clear();world=null;
+    }
+    /** Disposable-world review only. These methods never run in a normal client. */
+    public static void reviewSelect(int batch) {
+        if(!Boolean.getBoolean("blacklist.smoke.vampTour"))throw new IllegalStateException("Review is opt-in");
+        for(int i=0;i<BINDINGS.size();i++) {
+            Binding b=BINDINGS.get(i);b.host.setEnabled(false);
+            if(i/2!=batch)continue;
+            if(find(b.host,"Visual Source") instanceof ModeSetting source)source.setValue("Expanded");
+            if(b.visual instanceof WingsModule)((ModeSetting)find(b.host,"Style")).setValue("Angel");
+            b.host.setEnabled(true);
+            com.blacklist.render.BlacklistLog.info("ExpandedReview","Testing {} via {}",b.visual.name,b.host.getName());
+        }
+    }
+    public static void reviewVerify() {
+        for(Binding b:BINDINGS)if(!reviewed.contains(b.visual))throw new IllegalStateException("Renderer not exercised: "+b.visual.name);
+        if(!Modules.lastError.equals("none"))throw new IllegalStateException(Modules.lastError);
+        com.blacklist.render.BlacklistLog.info("ExpandedReview","PASS: all {} supplied renderers invoked in real world; event-only effects require their normal triggers",BINDINGS.size());
     }
     public static final class VisualEntry extends Module {
         VisualEntry(String name,String description) { super(name,description,Category.VISUALS,-1); }

@@ -40,6 +40,8 @@ final class ChinaHatModule extends VisualModule {
         });
     }
 
+    void preview(double t) { hat(0,1.82+v("Offset"),0,t); }
+
     private void hat(double cx, double top, double cz, double t) {
         final int seg = 56;
         double R = v("Size"), H = v("Height"), op = v("Opacity"), spin = v("Spin");

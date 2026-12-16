@@ -76,7 +76,7 @@ public final class MenuCosmetics {
 
     static List<ChinaHat.Preview> hats() {
         ChinaHat chinaHat = ChinaHat.getInstance();
-        if (chinaHat == null) {
+        if (chinaHat == null || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(chinaHat)) {
             I = null;
             return List.of();
         }
@@ -106,7 +106,7 @@ public final class MenuCosmetics {
     }
 
     static double rise(List<ChinaHat.Preview> list, Wings.Preview preview) {
-        double d = 0.0;
+        double d = com.blacklist.render.vamp.ExpandedVisuals.menuRise();
         for (ChinaHat.Preview preview2 : list) {
             d = Math.max(d, preview2.rise() + 0.05);
         }
@@ -117,7 +117,7 @@ public final class MenuCosmetics {
     }
 
     static double halfSpan(List<ChinaHat.Preview> list, Wings.Preview preview) {
-        double d = 0.0;
+        double d = com.blacklist.render.vamp.ExpandedVisuals.menuHalfSpan();
         for (ChinaHat.Preview preview2 : list) {
             d = Math.max(d, preview2.radius() + 0.05);
         }
@@ -169,7 +169,7 @@ public final class MenuCosmetics {
             BlacklistLog.info("Menu", "Account cosmetics: cape={}, hats={}, wings={}", identifier, string,
                     preview == null ? "none" : preview.dragon() ? "dragon" : "luminous");
         }
-        if (identifier == null && list.isEmpty() && preview == null) {
+        if (identifier == null && list.isEmpty() && preview == null && !MenuModelExtras.replacement() && MenuModelExtras.sideSpan()==0 && !com.blacklist.render.vamp.ExpandedVisuals.menuCosmeticsActive()) {
             return null;
         }
         int n = preview == null ? 0 : Wings.primary(preview.first(), preview.second(), (double)f / 20.0);
@@ -242,7 +242,7 @@ public final class MenuCosmetics {
             menuPlayerModel.body().applyTransform(matrixStack);
             frame.wingFrame().luminous(recorder, matrixStack.peek().getPositionMatrix(), frame.age(), preview.size(), frame.primary(), frame.secondary());
         }
-        for (float[] quad : com.blacklist.render.vamp.ExpandedVisuals.captureWings()) {
+        for (float[] quad : com.blacklist.render.vamp.ExpandedVisuals.captureCosmetics()) {
             for (int k=0;k<4;k++) recorder.modelVertex(matrix4f,quad[k*4],quad[k*4+1],quad[k*4+2],Float.floatToRawIntBits(quad[k*4+3]));
         }
     }

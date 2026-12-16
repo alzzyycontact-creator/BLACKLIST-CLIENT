@@ -126,6 +126,8 @@ public final class GuiReviewSmoke {
                     client.scheduleStop();
                 }
             }
+        } else if (scene >= 23 && scene <= 37 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
+            tickExpandedReview(client);
         } else if (scene >= 18 && scene <= 22 && Boolean.getBoolean("blacklist.smoke.vampTour")) {
             tickVampTour(client);
         }
@@ -169,8 +171,37 @@ public final class GuiReviewSmoke {
             ((ClickGui)client.currentScreen).reviewSettingsSection("Eclipse");
             BlacklistLog.info("VampTour", "22: Eclipse native recode controls and transition duration");
         } else {
-            scene = 99;
-            BlacklistLog.info("Review", "PASS: GUI scenes, settings bounds, search, world HUD styles and chat lifecycle; extended Vamp comparison tour");
+            fusion.setEnabled(false);client.setScreen(null);
+            com.blacklist.render.vamp.ExpandedVisuals.reviewSelect(0);
+        }
+    }
+
+    private static void tickExpandedReview(MinecraftClient client) {
+        ++ticks;
+        if(scene<=33) {
+            client.player.setYaw(client.player.getYaw()+.8f);
+            client.options.forwardKey.setPressed(true);
+            client.options.jumpKey.setPressed(ticks%25<5);
+        }
+        if(ticks==30)screenshot="review-expanded-"+scene+".png";
+        if(ticks<45)return;
+        ticks=0;++scene;
+        client.options.forwardKey.setPressed(false);client.options.jumpKey.setPressed(false);
+        if(scene<=33)com.blacklist.render.vamp.ExpandedVisuals.reviewSelect(scene-23);
+        else if(scene<=37) {
+            if(scene==34)com.blacklist.render.vamp.ExpandedVisuals.reviewVerify();
+            com.blacklist.render.vamp.ExpandedVisuals.reviewSelect(-1);
+            var wings=LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Wings.class);
+            var models=LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.PlayerModel.class);
+            var pets=LoaderWorkspace.get().getModule(com.blacklist.cosmetic.Pets.class);
+            wings.setEnabled(true);models.setEnabled(scene!=37);pets.setEnabled(true);
+            ((com.blacklist.module.setting.ModeSetting)com.blacklist.render.vamp.ExpandedVisuals.find(wings,"Style")).setValue(scene==34?"Angel":scene==35?"Demon":"Energy");
+            ((com.blacklist.module.setting.NumberSetting)com.blacklist.render.vamp.ExpandedVisuals.find(wings,"Size")).setValue(scene==35?2.0:1.0);
+            ((com.blacklist.module.setting.ModeSetting)com.blacklist.render.vamp.ExpandedVisuals.find(models,"Character")).setValue(scene==36?"Tung Tung Tung Sahur":com.blacklist.render.CillopsCharacter.values()[0].label);
+            client.setScreen(ClickGui.reviewScene("Eclipse Menu",ModuleCategory.COSMETICS,"Wings","Wings",false,false));
+        } else {
+            scene=99;
+            BlacklistLog.info("Review","PASS: GUI scenes, expanded renderers and cosmetic preview review completed");
             client.scheduleStop();
         }
     }
