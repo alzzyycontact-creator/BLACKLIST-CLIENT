@@ -72,6 +72,7 @@ public final class KillFxReview {
             ((ModeSetting)ExpandedVisuals.find(dummy,"Skin")).setValue("Yours");
             dummy.health.setValue(1.0);dummy.immortal.setValue(true);dummy.enable();
             place(mc);attack(mc);
+            if(((LivingEntity)dummy.trainingEntity()).getHealth()>=1)throw new IllegalStateException("Local dummy attack was intercepted before damage");
             if(dummy.dead() || ((LivingEntity)dummy.trainingEntity()).getHealth()<=0)throw new IllegalStateException("Immortal dummy died");
             dummy.immortal.setValue(false);dummy.respawn();place(mc);attack(mc);
             if(!dummy.dead())throw new IllegalStateException("Mortal dummy did not die");

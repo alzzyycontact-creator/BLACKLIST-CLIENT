@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value={ClientPlayerInteractionManager.class})
+@Mixin(value={ClientPlayerInteractionManager.class}, priority=2000)
 public abstract class FakePlayerAttackMixin {
     @Inject(method="attackEntity", at=@At("HEAD"), cancellable=true)
     private void blacklistHitFakePlayer(PlayerEntity player, Entity target, CallbackInfo ci) {
