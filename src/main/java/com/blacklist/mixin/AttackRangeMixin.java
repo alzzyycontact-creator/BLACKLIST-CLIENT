@@ -43,6 +43,10 @@ public class AttackRangeMixin {
 
     @Inject(method={"attackEntity"}, at={@At(value="HEAD")}, cancellable=true)
     private void validateAttack(PlayerEntity playerEntity, Entity entity, CallbackInfo callbackInfo) {
+        // Consume owned local dummies at the canonical attack gate, before server-range checks.
+        if(playerEntity==MinecraftClient.getInstance().player && com.blacklist.module.modules.player.FakePlayer.onAttack(entity)) {
+            callbackInfo.cancel();return;
+        }
         if (!InteractionController.beforeAttack(entity)) {
             callbackInfo.cancel();
         }

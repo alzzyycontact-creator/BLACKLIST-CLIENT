@@ -58,7 +58,7 @@ extends Module {
     private final BooleanSetting w = this.addSetting(new BooleanSetting("Sneak", "Crouch in place", false));
     private final TrainingDummy n = j ? null : new com.blacklist.loader.features.render.g4();
     private final TrainingDummy.Choice O = new Live();
-    public final BooleanSetting immortal = addSetting(new BooleanSetting("Immortal", "Keep the dummy alive at half a heart; disable to test real local deaths and KillFX", true));
+    public final BooleanSetting immortal = addSetting(new BooleanSetting("Immortal", "Keep the dummy alive at low health; disable to test real local deaths and KillFX", true));
     public final BooleanSetting autoRespawn = addSetting(new BooleanSetting("Auto Respawn", "Respawn the dead dummy at its spawn point after the delay", false));
     public final com.blacklist.module.setting.NumberSetting respawnDelay = addSetting(new com.blacklist.module.setting.NumberSetting("Respawn Delay", "Seconds before automatic respawn; allow finishers time to complete", 9, 1, 30, .5));
     public final com.blacklist.module.setting.NumberSetting health = addSetting(new com.blacklist.module.setting.NumberSetting("Health", "Starting health on the next spawn; 20 is ten hearts", 20, 1, 40, 1));
@@ -114,6 +114,7 @@ extends Module {
             var kill=com.blacklist.module.modules.render.KillFX.getInstance();
             if(kill!=null)kill.onAttack(entity);
             module.f.attacked(entity,module.getPlayer());
+            if(com.blacklist.gui.KillFxReview.enabled())BlacklistLog.info("KillFxReview","Local hit: health={}, dead={}",((net.minecraft.entity.LivingEntity)entity).getHealth(),module.f.dead());
             if(entity instanceof net.minecraft.entity.LivingEntity living)com.blacklist.render.VisualRuntime.attack(living);
             module.getPlayer().resetTicksSinceLastAttack();
         }

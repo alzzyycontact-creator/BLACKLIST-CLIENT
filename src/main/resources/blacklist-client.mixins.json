@@ -27,7 +27,6 @@
         "HitBoxesPickMixin",
         "AutoReconnectConnectMixin",
         "BotViewSmoothingMixin",
-        "FakePlayerAttackMixin",
         "MaceExploitAttackMixin",
         "bot.BotDialogAccessor",
         "bot.BotInputMixin",

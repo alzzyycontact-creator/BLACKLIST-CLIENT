@@ -9,7 +9,8 @@ class TrainingDummyLifeTest {
     @Test void nonLethalDamageWorksInBothModes(){for(boolean immortal:new boolean[]{false,true}){var h=TrainingDummyLife.hit(20,0,3,immortal,false);assertEquals(17,h.health());assertFalse(h.died());}}
     @Test void negativeDamageDoesNotHeal(){assertEquals(12,TrainingDummyLife.hit(12,4,-5,false,false).health());}
     @Test void fakeEntityAttackIsInterceptedBeforeNetworkSend() throws Exception {
-        String s=java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/com/blacklist/mixin/FakePlayerAttackMixin.java"));
-        assertTrue(s.contains("@At(\"HEAD\")"));assertTrue(s.contains("cancellable=true"));assertFalse(s.contains("sendPacket"));
+        String s=java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/com/blacklist/mixin/AttackRangeMixin.java"));
+        assertTrue(s.contains("cancellable=true"));assertFalse(s.contains("sendPacket"));
+        assertTrue(s.indexOf("FakePlayer.onAttack(entity)")<s.indexOf("InteractionController.beforeAttack(entity)"));
     }
 }
