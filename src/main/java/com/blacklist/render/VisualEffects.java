@@ -66,7 +66,12 @@ final class VisualEffects {
     }
 
     static void render(Render3D render3D, boolean bl) {
-        if (!bl) com.blacklist.render.vamp.ExpandedVisuals.render(render3D);
+        if (!bl) {
+            var sky=com.blacklist.gui.MenuServices.getModules().stream().filter(m->m instanceof com.blacklist.module.modules.render.ShaderSkies).findFirst().orElse(null);
+            if(sky instanceof com.blacklist.module.modules.render.ShaderSkies shader) VisualRuntime.stage("Shader Skies",()->shader.onWorldRender(com.blacklist.render.VisualClock.partial(),render3D.worldViewMatrix()));
+            VisualRuntime.stage("Glass Body",()->com.blacklist.module.modules.render.Glass.renderBody(render3D.worldViewMatrix()));
+            com.blacklist.render.vamp.ExpandedVisuals.render(render3D);
+        }
         if (bl && EffectBudgets.quality == PostEffects.Quality.Off) {
             return;
         }
@@ -108,6 +113,9 @@ final class VisualEffects {
     }
 
     static void clear() {
+        com.blacklist.module.modules.render.Glass.release();
+        com.blacklist.gui.MenuServices.getModules().stream().filter(m->m instanceof com.blacklist.module.modules.render.ShaderSkies)
+                .forEach(m->((com.blacklist.module.modules.render.ShaderSkies)m).release());
         com.blacklist.render.vamp.ExpandedVisuals.clear();
         for (WorldVisualEffect worldVisualEffect : J) {
             VisualEffects.clear(worldVisualEffect.effectName());

@@ -344,7 +344,7 @@ public final class MenuPreferences {
         }
         try {
             string2 = Profiles.text(jsonObject, "skySource", 16);
-            if (Set.of("World", "Shader").contains(string2)) {
+            if (Set.of("World", "Shader", "Vamp").contains(string2)) {
                 menuPreferences.skySource = string2;
             }
         }

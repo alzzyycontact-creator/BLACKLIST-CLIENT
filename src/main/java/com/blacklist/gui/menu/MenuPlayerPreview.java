@@ -77,7 +77,20 @@ public final class MenuPlayerPreview {
     }
 
     public static MenuPlayerPresentation.Layout layout(CinematicLayout cinematicLayout) {
-        return MenuPlayerPresentation.layout(cinematicLayout, MenuCosmetics.rise(MenuCosmetics.hats(), MenuCosmetics.wings()));
+        var hats=MenuCosmetics.hats();var wings=MenuCosmetics.wings();
+        double rise=MenuCosmetics.rise(hats,wings);
+        var replacement=com.blacklist.module.modules.render.PlayerModel.getInstance();
+        if(replacement!=null&&replacement.previewCharacter()!=null)rise=Math.max(rise,1.8*(replacement.previewScale()-1));
+        var base=MenuPlayerPresentation.layout(cinematicLayout,rise);
+        if(!base.visible())return base;
+        double span=Math.max(MenuCosmetics.halfSpan(hats,wings),MenuModelExtras.sideSpan());
+        String prop=MenuEmotePreview.selected()==null?null:MenuEmotePreview.selected().prop();
+        span=Math.max(span,"maybach".equals(prop)?1.75:"crypto_rock".equals(prop)?1.35:.85);
+        var fit=MenuEmoteLayout.fit(cinematicLayout.width(),cinematicLayout.height(),
+                cinematicLayout.navigation(0).x()+cinematicLayout.menuWidth(),Math.round(base.centerX()),
+                MenuPlayerPresentation.pictureTop(base,rise),base.model().y()+base.model().height(),base.scale(),span,rise);
+        var box=new com.blacklist.gui.MainMenuLayout.Box(fit.left(),fit.top(),fit.right()-fit.left(),fit.bottom()-fit.top());
+        return new MenuPlayerPresentation.Layout(box,base.name(),fit.scale(),Math.round(fit.bottom()-.101f*fit.scale()),true);
     }
 
     /*
@@ -92,7 +105,8 @@ public final class MenuPlayerPreview {
         if (this.g.held() && GLFW.glfwGetMouseButton((long)minecraftClient.getWindow().getHandle(), (int)0) != 1) {
             this.g.release();
         }
-        boolean bl3 = (layout = MenuPlayerPresentation.layout(cinematicLayout, MenuCosmetics.rise(list = MenuCosmetics.hats(), preview = MenuCosmetics.wings()))).visible() && minecraftClient.getOverlay() == null && minecraftClient.isWindowFocused();
+        list=MenuCosmetics.hats();preview=MenuCosmetics.wings();
+        boolean bl3 = (layout = layout(cinematicLayout)).visible() && minecraftClient.getOverlay() == null && minecraftClient.isWindowFocused();
         long l = System.nanoTime();
         MenuPlayerPresentation.Frame frame = this.g.update(l, bl3, bl, bl2, menuEntrance.active(), layout, cinematicLayout.width(), n, n2);
         this.I = frame.nameOpacity();
@@ -107,15 +121,9 @@ public final class MenuPlayerPreview {
         MainMenuLayout.Box box = layout.model();
         int naturalCenter = Math.round(layout.centerX() + (float)frame.xOffset());
         double d = Math.max(MenuCosmetics.halfSpan(list, preview),MenuModelExtras.sideSpan());
-        String prop = MenuEmotePreview.selected() == null ? null : MenuEmotePreview.selected().prop();
-        double emoteSpan = "maybach".equals(prop) ? 1.75 : ("crypto_rock".equals(prop) ? 1.35 : .85);
-        double rise = MenuCosmetics.rise(list, preview);
-        var replacement=com.blacklist.module.modules.render.PlayerModel.getInstance();
-        if(replacement!=null&&replacement.previewCharacter()!=null) rise=Math.max(rise,1.8*(replacement.previewScale()-1));
-        var fit = MenuEmoteLayout.fit(cinematicLayout.width(), cinematicLayout.height(),
-                cinematicLayout.navigation(0).x() + cinematicLayout.menuWidth(), naturalCenter,
-                MenuPlayerPresentation.pictureTop(layout, rise), box.y() + box.height(), layout.scale(),
-                Math.max(d, emoteSpan), rise);
+        var fit = new MenuEmoteLayout.Fit(naturalCenter,
+                box.x()+Math.round((float)frame.xOffset()),box.y(),
+                box.x()+box.width()+Math.round((float)frame.xOffset()),box.y()+box.height(),layout.scale());
         int n3 = fit.centerX();
         int n5 = fit.left();
         int n6 = fit.top();

@@ -106,7 +106,7 @@ public final class LegitMode {
     }
 
     public static boolean keeps(Module module) {
-        return module instanceof com.blacklist.render.vamp.ExpandedVisuals.VisualEntry || N.contains(module.getClass());
+        return module instanceof com.blacklist.module.modules.render.Glass || module instanceof com.blacklist.module.modules.render.ShaderSkies || module instanceof com.blacklist.render.vamp.ExpandedVisuals.VisualEntry || N.contains(module.getClass());
     }
 
     public static boolean pauses(Module module) {

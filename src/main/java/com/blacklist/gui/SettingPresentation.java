@@ -86,6 +86,8 @@ public final class SettingPresentation {
             if (module2 instanceof CustomSky) {
                 CustomSky customSky = (CustomSky)module2;
                 arrayList.addAll(SettingPresentation.J(customSky));
+            } else if(module2 instanceof com.blacklist.module.modules.render.ShaderSkies) {
+                arrayList.add(new Group("Shader appearance",skyControls.appearance()));
             } else {
                 Module object2 = skyControls.appearanceOwner();
                 if (object2 instanceof SkyShader) {

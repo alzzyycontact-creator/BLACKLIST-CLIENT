@@ -323,6 +323,8 @@ public final class ClientModules {
         consumer.accept(new LineGlyphs());
         consumer.accept(new PearlParticles());
         consumer.accept(new SkyShader());
+        consumer.accept(new com.blacklist.module.modules.render.ShaderSkies());
+        consumer.accept(new com.blacklist.module.modules.render.Glass());
         consumer.accept(new SwordModels());
         consumer.accept(new StorageESP());
         consumer.accept(new Trails());
