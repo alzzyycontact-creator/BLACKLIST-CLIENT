@@ -62,6 +62,7 @@ public final class KillFxReview {
             mc.options.setPerspective(Perspective.FIRST_PERSON);mc.options.hudHidden=true;
             mc.options.getFov().setValue(80);
             anchor=mc.player.getEntityPos();
+            mc.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.ATTACK_DAMAGE).setBaseValue(20);
             dummy=LoaderWorkspace.get().getModule(FakePlayer.class);kill=KillFX.getInstance();
             source=(ModeSetting)ExpandedVisuals.find(kill,"Visual Source");
             classic=(ModeSetting)kill.styleSetting();expanded=(ModeSetting)ExpandedVisuals.find(kill,"Expanded Effect");
@@ -105,7 +106,7 @@ public final class KillFxReview {
             result.addProperty("style",modes.get(index));result.addProperty("renderedFrames",frames);result.addProperty("seconds",age);result.addProperty("status","PASS");results.add(result);
             BlacklistLog.info("KillFxReview","PASS: {} / {} — {} rendered frames",index<classicCount()?"Classic":"Expanded",modes.get(index),frames);
             if(++index>=modes.size()) {
-                try {Files.writeString(Path.of("run/killfx-results.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(results));}
+                try {Files.writeString(mc.runDirectory.toPath().resolve("killfx-results.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(results));}
                 catch(java.io.IOException e){throw new IllegalStateException(e);}
                 ReviewFrameRecorder.mark("end","","ALL EFFECTS TESTED");
                 BlacklistLog.info("KillFxReview","PASS: all {} KillFX effects triggered by mortal Fake Player and submitted in real Minecraft",modes.size());

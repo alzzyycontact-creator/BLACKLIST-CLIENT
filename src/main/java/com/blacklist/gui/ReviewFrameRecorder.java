@@ -22,7 +22,7 @@ public final class ReviewFrameRecorder {
         var event=new com.google.gson.JsonObject();event.addProperty("kind",kind);event.addProperty("source",source);event.addProperty("style",style);
         event.addProperty("seconds",first==0?0:(System.nanoTime()-first)/1e9);
         try {
-            Path path=Path.of("run/killfx-chapters.jsonl");Files.createDirectories(path.getParent());
+            Path path=MinecraftClient.getInstance().runDirectory.toPath().resolve("killfx-chapters.jsonl");Files.createDirectories(path.getParent());
             Files.writeString(path,event+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
         }catch(IOException e){throw new IllegalStateException(e);}
     }
