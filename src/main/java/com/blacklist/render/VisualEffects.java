@@ -43,6 +43,7 @@ final class VisualEffects {
     }
 
     static void tick(MinecraftClient minecraftClient) {
+        com.blacklist.render.vamp.ExpandedVisuals.tick(minecraftClient);
         for (WorldVisualEffect worldVisualEffect : J) {
             if (!VisualEffects.R(worldVisualEffect)) continue;
             VisualRuntime.stage(worldVisualEffect.effectName(), () -> worldVisualEffect.tick(minecraftClient));
@@ -65,6 +66,7 @@ final class VisualEffects {
     }
 
     static void render(Render3D render3D, boolean bl) {
+        if (!bl) com.blacklist.render.vamp.ExpandedVisuals.render(render3D);
         if (bl && EffectBudgets.quality == PostEffects.Quality.Off) {
             return;
         }

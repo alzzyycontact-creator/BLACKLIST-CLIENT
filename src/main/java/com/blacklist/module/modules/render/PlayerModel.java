@@ -82,6 +82,9 @@ extends Module {
         return S;
     }
 
+    public String previewCharacter() { return isOperational() ? g.getValue() : null; }
+    public float previewScale() { return Y.getValue().floatValue(); }
+
     public List<Setting<?>> appearanceSettings() {
         return List.of(this.g, this.Y);
     }
@@ -280,6 +283,10 @@ extends Module {
 
         CharacterSetting(String string, String string2, String string3, String... stringArray) {
             super(string, string2, string3, stringArray);
+        }
+
+        @Override public String normalizeStoredValue(String value) {
+            return "Cillops Tung Tung Sahur".equals(value) ? "Tung Tung Tung Sahur" : value;
         }
 
         private static int[] swatch(String label) {

@@ -173,6 +173,8 @@ extends Module {
         }
     }
 
+    public Companion.Look menuLook() { return isOperational()?r():null; }
+
     private Companion.Look r() {
         double d;
         int n;

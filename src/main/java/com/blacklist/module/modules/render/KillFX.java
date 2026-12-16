@@ -210,6 +210,7 @@ extends Module {
     }
 
     public void render(Render3D render3D, MatrixStack matrixStack, RenderBatch renderBatch, boolean bl) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.isRuntimeActive()) {
             return;
         }

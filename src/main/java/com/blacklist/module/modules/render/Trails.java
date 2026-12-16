@@ -105,6 +105,7 @@ extends Module {
 
     @Override
     public void onTick() {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.isInGame()) {
             return;
         }
@@ -153,6 +154,7 @@ extends Module {
     }
 
     public static void renderGhosts(MatrixStack matrixStack, RenderBatch renderBatch, boolean bl) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(getInstance())) return;
         PlayerTrails playerTrails = Trails.I();
         if (playerTrails != null) {
             playerTrails.renderGhosts(matrixStack, renderBatch, bl);

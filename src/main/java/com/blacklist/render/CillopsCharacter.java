@@ -10,7 +10,7 @@ public enum CillopsCharacter {
     DANCING_BANANA("Dancing Banana", "dancing_banana"), GHOST_AZRAEL("Ghost Azrael", "ghost_azrael"),
     HITLER("Hitler", "hitler"), JURI_HAN("Juri Han", "juri_han"), MEME_DUO("Meme Duo", "meme_duo"),
     MEME_KID("Meme Kid", "meme_kid"), RICO("Rico", "rico"), SKIBIDI_TOILET("Skibidi Toilet", "skibidi_toilet"),
-    SPONGEBOB("SpongeBob", "spongebob"), TUNG_TUNG_SAHUR("Cillops Tung Tung Sahur", "tung_tung_sahur"),
+    SPONGEBOB("SpongeBob", "spongebob"),
     VERITY("Verity", "verity");
 
     public final String label, id;

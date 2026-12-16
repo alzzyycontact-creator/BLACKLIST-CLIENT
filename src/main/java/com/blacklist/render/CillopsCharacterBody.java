@@ -163,6 +163,19 @@ public final class CillopsCharacterBody {
         com.blacklist.loader.WorldSmoke.characterSubmitted(selected.label);
     }
 
+    /** GUI-only bind-pose draw; no live player/world or world render cache is reused. */
+    public void renderMenu(CillopsCharacter character, MatrixStack matrices,
+            net.minecraft.client.render.VertexConsumerProvider.Immediate buffers, float modelScale) {
+        load(character);
+        Matrix4f matrix=new Matrix4f(matrices.peek().getPositionMatrix());
+        float unit=1.8f*modelScale/mesh.height;
+        matrix.translate(0,1.5f,0).scale(-unit,-unit,unit).translate(0,-mesh.minY,0);
+        var vertices=buffers.getBuffer(layer(character));
+        for(int index:mesh.indices) vertices.vertex(matrix,mesh.positions[index*3],mesh.positions[index*3+1],mesh.positions[index*3+2])
+                .texture(mesh.uv[index*2],mesh.uv[index*2+1]).color(0xFFFFFFFF);
+        buffers.draw();
+    }
+
     /** Approximate held-item attachment from the selected model's hand bone. */
     public boolean attach(Arm arm, MatrixStack matrices, float baseScale) {
         if (mesh == null) return false;

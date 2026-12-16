@@ -1,0 +1,128 @@
+package com.blacklist.render.vamp;
+
+import com.blacklist.module.Module;
+import com.blacklist.module.Category;
+import com.blacklist.module.NetworkImpact;
+import com.blacklist.module.setting.*;
+import com.blacklist.render.*;
+import java.util.*;
+import java.util.function.*;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.player.PlayerEntity;
+
+/** Owner-supplied Vamp visual renderers, adapted to native BlackList modules/profiles.
+ * There is one registry entry per feature: existing Wings/JumpFX/etc own the extra options.
+ * Default backends remain Classic, preserving the look of old configurations.
+ */
+public final class ExpandedVisuals {
+    private record Binding(Module host, VisualModule visual, BooleanSupplier selected, Map<String,Setting<?>> settings) {
+        boolean active() { return host.isRuntimeActive() && selected.getAsBoolean(); }
+        void pull() {
+            for (var e : settings.entrySet()) {
+                VSetting v=visual.settings.get(e.getKey()); Object value=e.getValue().getValue();
+                if (value instanceof Boolean b) v.value=b?1:0;
+                else if (value instanceof Number n) v.value=n.doubleValue();
+                else if (e.getValue() instanceof ModeSetting m) v.value=m.getModes().indexOf(value);
+            }
+            if (host.getName().equals("Wings")) {
+                String style=(String)find(host,"Style").getValue();
+                visual.settings.get("Style").value=List.of("Angel","Demon","Energy").indexOf(style);
+                visual.settings.get("Self").value=(Boolean)find(host,"Self").getValue()?1:0;
+                visual.settings.get("Others").value=1; // filtered per wearer, including friends/elytra
+                visual.settings.get("Size").value=((Number)find(host,"Size").getValue()).doubleValue();
+            }
+            Setting<?> cm=find(host,"Expanded Color Mode"), color=find(host,"Expanded Color");
+            if(cm!=null) { visual.colorMode=cm.getValue().equals("Rainbow")?2:cm.getValue().equals("Custom")?0:1;visual.customRgb=(Integer)color.getValue()&0xFFFFFF; }
+        }
+    }
+    private static final List<Binding> BINDINGS=new ArrayList<>();
+    private static final Map<String,String> HOSTS=Map.of("Wings","Wings","Shockwave","JumpFX","China Hat","ChinaHat","Block Overlay","Block Overlay","Hit Particles","HitFX","Kill Effects","KillFX","Trails","Trails");
+    private static Object world;
+    private static float partial;
+    private ExpandedVisuals() { }
+    public static Setting<?> find(Module host,String name) { return host.getSettings().stream().filter(s->s.getName().equals(name)).findFirst().orElse(null); }
+    public static void install(List<Module> hosts, Consumer<Module> register) {
+        BINDINGS.clear();
+        for (VisualModule visual:Modules.ALL) {
+            String hostName=HOSTS.get(visual.name);
+            Module host=hostName==null?null:hosts.stream().filter(m->m.getName().replace(" ","").equals(hostName.replace(" ",""))).findFirst().orElse(null);
+            if(hostName!=null && host==null) throw new IllegalStateException("Missing visual host "+hostName);
+            boolean existing=host!=null;
+            if(!existing) { host=new VisualEntry(visual.name,visual.description);register.accept(host); }
+            BooleanSupplier selected=()->true;
+            if(existing && visual.name.equals("Wings")) {
+                ModeSetting style=(ModeSetting)find(host,"Style");
+                List<String> modes=new ArrayList<>(style.getModes());modes.addAll(List.of("Angel","Demon","Energy"));style.replaceModes(modes);
+                selected=()->List.of("Angel","Demon","Energy").contains(style.getValue());
+            } else if(existing) {
+                ModeSetting backend=host.addSetting(new ModeSetting("Visual Source","Classic retains the previous design; Expanded uses the supplied visual renderer","Classic","Classic","Expanded"));
+                selected=()->backend.is("Expanded");
+            }
+            BooleanSupplier on=selected;
+            Map<String,Setting<?>> settings=new LinkedHashMap<>();
+            for (VSetting v:visual.settings.values()) {
+                if(visual.name.equals("Wings") && List.of("Self","Others","Style","Size").contains(v.name))continue;
+                String name=(existing?"Expanded ":"")+v.name;Setting<?> s;
+                if(v.options!=null) s=new ModeSetting(name,visual.description,v.options[(int)v.value],v.options);
+                else if(v.toggle) s=new BooleanSetting(name,visual.description,v.on());
+                else s=new NumberSetting(name,visual.description,v.value,v.min,v.max,v.step);
+                s.visibleWhen(()-> {
+                    if(!on.getAsBoolean())return false;
+                    if(v.requires==null)return true;
+                    Setting<?> dep=settings.get(v.requires);if(dep==null)return true;
+                    if(!dep.isVisible())return false;
+                    if(dep instanceof BooleanSetting b)return v.requiresValue==0?!b.getValue():b.getValue();
+                    if(dep instanceof ModeSetting m)return v.requiresValue<0 || m.getModes().indexOf(m.getValue())==v.requiresValue;
+                    return true;
+                });
+                host.addSetting(s);settings.put(v.name,s);
+            }
+            if(visual.hasColor()) {
+                ModeSetting mode=host.addSetting(new ModeSetting("Expanded Color Mode","Shared theme, custom colour, or rainbow","Theme","Theme","Custom","Rainbow"));mode.visibleWhen(on);
+                ColorSetting color=host.addSetting(new ColorSetting("Expanded Color","Custom expanded visual colour",0xFF000000|visual.defaultRgb));color.visibleWhen(()->on.getAsBoolean()&&mode.is("Custom"));
+            }
+            Binding binding=new Binding(host,visual,selected,settings);visual.active=binding::active;BINDINGS.add(binding);
+        }
+    }
+    public static boolean usesExpanded(Module host) { if(host==null)return false;return BINDINGS.stream().anyMatch(b->b.host==host&&b.selected.getAsBoolean()); }
+    public static void tick(MinecraftClient mc) {
+        if(mc.world==null||mc.player==null) { world=null;return; }
+        if(mc.isPaused())return;
+        if(world!=mc.world) { world=mc.world;Modules.resetTracking(); }
+        Modules.trackYaws(mc.world);
+        for(Binding b:BINDINGS) if(b.active()) VisualRuntime.stage("Expanded "+b.visual.name,()->{b.pull();b.visual.tick(mc,mc.world,mc.player);});
+    }
+    public static void render(Render3D render) {
+        MinecraftClient mc=MinecraftClient.getInstance();if(mc.world==null||mc.player==null||EffectOff())return;
+        partial=mc.getRenderTickCounter().getTickProgress(false);
+        for(Binding b:BINDINGS) if(b.active()) VisualRuntime.stage("Expanded "+b.visual.name,()->{
+            b.pull();Gfx.begin(render.worldViewMatrix());
+            try { b.visual.render(mc,mc.world,mc.player,partial,VisualClock.time()); } finally { Gfx.end(); }
+        });
+    }
+    private static boolean EffectOff() { return com.blacklist.render.effect.EffectBudgets.quality==PostEffects.Quality.Off; }
+    public static boolean allowWings(PlayerEntity p,PlayerEntity me) {
+        Binding b=BINDINGS.stream().filter(x->x.visual.name.equals("Wings")).findFirst().orElse(null);if(b==null)return false;
+        if(p!=me) {
+            var friends=com.blacklist.control.ControlServices.module(com.blacklist.module.modules.player.MiddleClickFriend.class);
+            boolean friend=friends!=null&&friends.isFriend(p.getName().getString());
+            if(!(Boolean)find(b.host,friend?"Friends":"Others").getValue())return false;
+        }
+        return (Boolean)find(b.host,"Replace Elytra").getValue() || !p.getEquippedStack(net.minecraft.entity.EquipmentSlot.CHEST).isOf(net.minecraft.item.Items.ELYTRA);
+    }
+    /** Actual original wing geometry, positioned in the native menu model coordinate system. */
+    public static List<float[]> captureWings() {
+        for(Binding b:BINDINGS) if(b.visual instanceof WingsModule wing && b.active()&&(Boolean)find(b.host,"Self").getValue()) {
+            b.pull();Gfx.beginCapture(0,1.2,10);
+            try { wing.previewPair(VisualClock.time()); } finally { }
+            List<float[]> quads=Gfx.endCapture();
+            for(float[] q:quads)for(int i=0;i<4;i++){q[i*4]=-q[i*4];q[i*4+1]=1.5f-q[i*4+1];q[i*4+2]=-q[i*4+2];}
+            return quads;
+        }
+        return List.of();
+    }
+    public static final class VisualEntry extends Module {
+        VisualEntry(String name,String description) { super(name,description,Category.VISUALS,-1); }
+        @Override public Set<NetworkImpact> getNetworkImpacts() { return Set.of(NetworkImpact.RENDER_ONLY); }
+    }
+}

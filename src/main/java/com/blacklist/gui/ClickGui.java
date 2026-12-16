@@ -567,7 +567,7 @@ implements WorkspaceHost {
     private ClickGuiExit d() {
         Object object;
         MenuPreferences menuPreferences = MenuServices.preferences();
-        String string = menuPreferences.eclipse() ? "Reverse" : menuPreferences.clickGuiCloseAnimation;
+        String string = menuPreferences.eclipse() ? menuPreferences.eclipseCloseAnimation : menuPreferences.clickGuiCloseAnimation;
         if (string.equals("Reverse") || !menuPreferences.motion) {
             return null;
         }

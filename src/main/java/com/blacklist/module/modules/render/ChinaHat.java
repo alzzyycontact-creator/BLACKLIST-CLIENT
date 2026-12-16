@@ -590,6 +590,7 @@ extends Module {
     }
 
     public void render(Render3D render3D, float f) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         Headwear headwear = this.C();
         if (headwear != null) {
             headwear.render(render3D, ChinaHat.mc.world);
@@ -605,6 +606,7 @@ extends Module {
     }
 
     public void renderGlow(Render3D render3D, RenderBatch renderBatch) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.glowing()) {
             return;
         }

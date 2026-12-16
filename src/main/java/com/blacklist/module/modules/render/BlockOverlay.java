@@ -169,6 +169,7 @@ extends Module {
     }
 
     public void render(Render3D render3D, boolean bl, WorldRenderState worldRenderState) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.isRuntimeActive()) {
             return;
         }

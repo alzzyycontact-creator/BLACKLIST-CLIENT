@@ -188,6 +188,8 @@ public final class MenuCosmetics {
             return;
         }
         Frame frame = menuPlayerModel.cosmetics();
+        MenuModelExtras.body(matrixStack,immediate);
+        MenuModelExtras.companions(matrixStack);
         try {
             if (frame != null) {
                 MenuCosmetics.s(menuPlayerModel, frame, matrix4fc, matrixStack, immediate);
@@ -234,11 +236,14 @@ public final class MenuCosmetics {
             menuPlayerModel.head().applyTransform(hatStack);
             MenuCosmetics.hats(recorder, matrix4f, hatStack.peek().getPositionMatrix(), frame.hats(), (double)frame.age() / 20.0, MenuCosmetics.T());
         }
-        if ((preview = frame.wings()) != null && !preview.dragon() && frame.wingFrame() != null) {
+        if ((preview = frame.wings()) != null && !preview.dragon() && frame.wingFrame() != null && !com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(Wings.getInstance())) {
             MatrixStack matrixStack = new MatrixStack();
             matrixStack.peek().getPositionMatrix().set((Matrix4fc)matrix4f);
             menuPlayerModel.body().applyTransform(matrixStack);
             frame.wingFrame().luminous(recorder, matrixStack.peek().getPositionMatrix(), frame.age(), preview.size(), frame.primary(), frame.secondary());
+        }
+        for (float[] quad : com.blacklist.render.vamp.ExpandedVisuals.captureWings()) {
+            for (int k=0;k<4;k++) recorder.modelVertex(matrix4f,quad[k*4],quad[k*4+1],quad[k*4+2],Float.floatToRawIntBits(quad[k*4+3]));
         }
     }
 

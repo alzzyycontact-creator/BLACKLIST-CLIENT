@@ -142,6 +142,8 @@ extends PlayerEntityModel {
         this.U.visible = true;
         this.J.visible = true;
         this.B = Boobs.preview(this.W, this.U, this.J, this.O, this.B);
+        boolean nativeBody=!MenuModelExtras.replacement();
+        for(ModelPart part:java.util.List.of(this.V,this.W,this.Y,this.K,this.U,this.J,this.hat,this.jacket,this.leftSleeve,this.rightSleeve,this.leftPants,this.rightPants)) part.visible=nativeBody;
     }
 
     MenuCosmetics.Frame cosmetics() {

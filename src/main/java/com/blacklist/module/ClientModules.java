@@ -228,6 +228,9 @@ public final class ClientModules {
     }
 
     public static void register(Consumer<Module> consumer, Runnable runnable) {
+        java.util.List<Module> integrationHosts = new java.util.ArrayList<>();
+        Consumer<Module> destination = consumer;
+        consumer = m -> { integrationHosts.add(m); destination.accept(m); };
         consumer.accept(new Aura());
         consumer.accept(new AntiKnockback());
         consumer.accept(new Backtrack());
@@ -481,6 +484,7 @@ public final class ClientModules {
         consumer.accept(new CasinoGames.HorseRacing());
         consumer.accept(new CasinoGames.ArmorGame());
         consumer.accept(new CasinoGames.Fishing());
+        com.blacklist.render.vamp.ExpandedVisuals.install(integrationHosts, consumer);
     }
 }
 

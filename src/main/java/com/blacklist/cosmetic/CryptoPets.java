@@ -52,6 +52,8 @@ extends Module {
         return N;
     }
 
+    public List<BitcoinRenderer.Coin> menuCoins() { return this.o.entrySet().stream().filter(e->e.getValue().getValue()).map(java.util.Map.Entry::getKey).toList(); }
+
     public List<Setting<?>> coinSettings() {
         return List.copyOf(this.o.values());
     }

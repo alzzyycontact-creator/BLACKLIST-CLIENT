@@ -147,6 +147,10 @@ implements GeometrySink {
         }
     }
 
+    public static Render3D menu(MatrixStack matrices, RenderBatch batch) {
+        return new Render3D(matrices,batch,Vec3d.ZERO,new org.joml.Quaternionf());
+    }
+
     public Render3D(MatrixStack matrixStack, RenderBatch renderBatch) {
         this(matrixStack, renderBatch, MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos(), (Quaternionfc)MinecraftClient.getInstance().gameRenderer.getCamera().getRotation());
     }
@@ -171,6 +175,9 @@ implements GeometrySink {
     public RenderBatch batch() {
         return this.r;
     }
+
+    /** Copy: adapters cannot mutate the native world matrix. */
+    public Matrix4f worldViewMatrix() { return new Matrix4f(this.K); }
 
     public Vec3d cameraPosition() {
         return this.N;

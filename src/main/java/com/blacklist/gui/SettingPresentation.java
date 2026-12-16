@@ -452,6 +452,8 @@ public final class SettingPresentation {
         for (Group group : arrayList) {
             set.addAll(group.settings());
         }
+        List<Setting<?>> expanded=module.getSettings().stream().filter(setting->setting.getName().startsWith("Expanded ")||setting.getName().equals("Visual Source")).toList();
+        if(!expanded.isEmpty()) { arrayList.add(new Group("Expanded visuals",expanded));set.addAll(expanded); }
         list = module.getSettings().stream().filter(setting -> !set.contains(setting)).toList();
         if (!list.isEmpty()) {
             String var5_12;

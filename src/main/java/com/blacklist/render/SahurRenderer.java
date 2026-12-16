@@ -65,6 +65,15 @@ public final class SahurRenderer {
         return RenderLayer.of((String)(bl ? "blacklist_sahur_strike" : "blacklist_sahur_pet"), (RenderSetup)RenderSetup.builder((RenderPipeline)builder.build()).texture("Sampler0", Identifier.of((String)"blacklist-client", (String)"models/pets/sahur/albedo.png")).build());
     }
 
+    public static void renderMenu(MatrixStack matrices, net.minecraft.client.render.VertexConsumerProvider.Immediate buffers, float height) {
+        prepare();float unit=height/n.height();
+        Matrix4f matrix=new Matrix4f(matrices.peek().getPositionMatrix()).translate(0,1.5f,0)
+                .scale(-unit,-unit,unit).translate(0,-n.minimumY(),0);
+        var vertex=buffers.getBuffer(Y);float[] data=n.vertices();int[] colors=n.colors();
+        for(int i=0;i<colors.length;i++) vertex.vertex(matrix,data[i*5],data[i*5+1],data[i*5+2]).texture(data[i*5+3],data[i*5+4]).color(colors[i]);
+        buffers.draw();
+    }
+
     public static boolean ready() {
         return n != null && l == (long)PostEffects.resourceGeneration;
     }

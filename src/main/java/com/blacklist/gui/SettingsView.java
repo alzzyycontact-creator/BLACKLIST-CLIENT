@@ -162,6 +162,10 @@ extends WorkspaceView {
 
     private void V() {
         this.d.begin(this::S);
+        this.add(new SectionHeading("This build — visuals & Eclipse"));
+        this.text(() -> "Added: expanded visual renderers; Angel, Demon and Energy in Wings; ground ripples in JumpFX; original hit and kill effect choices in their existing modules.");
+        this.text(() -> "Fixed: cosmetic-aware Eclipse preview sizing, player model and companion previews. Removed the duplicate Cillops Tung Tung Sahur character; old profiles migrate to the original character.");
+        this.text(() -> "Settings: Classic and Eclipse transitions are separate, including closing effects. Expanded visuals use normal profile settings; Classic remains the default for existing profiles.");
         this.value("Version", () -> ClientVersion.VERSION);
         this.value("New version", MenuServices::updateOfferedVersion);
         this.r.put((Component)this.content.getLast(), () -> !MenuServices.updateOfferedVersion().isEmpty());
@@ -250,6 +254,9 @@ extends WorkspaceView {
         motion.onChange(v -> r(() -> prefs.eclipseAnimation = v));
         NumberSetting speed = new NumberSetting("Duration", "Eclipse opening and closing duration in milliseconds", prefs.eclipseDuration, 100, 1000, 10);
         speed.onChange(v -> r(() -> prefs.eclipseDuration = v.intValue()));
+        ModeSetting close = new ModeSetting("Close", "How Eclipse leaves; independent of Classic", prefs.eclipseCloseAnimation, MenuPreferences.CLICK_GUI_CLOSE_ANIMATIONS.toArray(String[]::new));
+        close.onChange(v -> r(() -> prefs.eclipseCloseAnimation = v));
+        G("Eclipse close", "Only used by the Eclipse layout.",new SettingControl(close));
         G("Eclipse transition", "Separate from the Classic animation. Global reduced motion is respected.", new SettingControl(motion), new SettingControl(speed));
         Button open = new Button("Use Eclipse Menu", () -> r(() -> prefs.clickGuiLayout = "Eclipse Menu"));
         G("Layout", "Compact categories, two-column modules and native module settings.", open);
@@ -311,7 +318,7 @@ extends WorkspaceView {
         numberSetting.onChange(d -> this.r(() -> {
             menuPreferences.clickGuiDuration = d.intValue();
         }));
-        this.G("Animation", "GUI open/close animations.", new SettingControl(modeSetting), new SettingControl(modeSetting2), new SettingControl(numberSetting));
+        this.G("Classic animation", "Classic Menu only; Eclipse has its own transition tab.", new SettingControl(modeSetting), new SettingControl(modeSetting2), new SettingControl(numberSetting));
         NumberSetting numberSetting2 = new NumberSetting("Opacity", "Window and navigation opacity", menuPreferences.clickGuiOpacity * 100.0, 0.0, 100.0, 1.0);
         numberSetting2.onChange(d -> this.r(() -> {
             menuPreferences.clickGuiOpacity = d / 100.0;

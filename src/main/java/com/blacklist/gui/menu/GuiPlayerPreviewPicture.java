@@ -59,6 +59,7 @@ public final class GuiPlayerPreviewPicture {
         List<ChinaHat.Preview> hats = MenuCosmetics.hats();
         Wings.Preview wings = MenuCosmetics.wings();
         double rise = MenuCosmetics.rise(hats, wings);
+        double halfSpan = MenuCosmetics.halfSpan(hats, wings);
 
         int padX = 3;
         int padTop = 4;
@@ -101,7 +102,9 @@ public final class GuiPlayerPreviewPicture {
                     double anchorBlocks = 1.02;
                     double headroomBlocks = 0.35 + Math.min(0.55, rise * 0.85);
                     double totalBlocks = effectiveBlocksTall + anchorBlocks + headroomBlocks;
-                    float screenScale = (float) Math.min(stageRect.height() / totalBlocks, stageRect.width() / 1.2);
+                    var replacement=com.blacklist.module.modules.render.PlayerModel.getInstance();
+                    if(replacement!=null&&replacement.previewCharacter()!=null) totalBlocks=Math.max(totalBlocks,2.25*replacement.previewScale()+1.35);
+                    float screenScale = PreviewBounds.scale(stageRect.width(), stageRect.height(), totalBlocks, halfSpan, MenuModelExtras.sideSpan());
                     context.addPlayerSkin(
                             (PlayerEntityModel) model,
                             skin.body().texturePath(),

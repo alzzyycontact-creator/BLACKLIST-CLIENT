@@ -56,6 +56,7 @@ public final class MenuPreferences {
     public boolean eclipseFollowMouse = true;
     public String eclipseAnimation = "Eclipse";
     public int eclipseDuration = 320;
+    public String eclipseCloseAnimation = "Reverse";
     public boolean homeFollowMouse = true;
     public boolean homePlatform = true;
     public static String normalizeLayout(String name) {
@@ -234,6 +235,7 @@ public final class MenuPreferences {
         jsonObject.addProperty("eclipseFollowMouse", this.eclipseFollowMouse);
         jsonObject.addProperty("eclipseAnimation", this.eclipseAnimation);
         jsonObject.addProperty("eclipseDuration", this.eclipseDuration);
+        jsonObject.addProperty("eclipseCloseAnimation", this.eclipseCloseAnimation);
         jsonObject.addProperty("homeFollowMouse", this.homeFollowMouse);
         jsonObject.addProperty("homePlatform", this.homePlatform);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
@@ -431,6 +433,9 @@ public final class MenuPreferences {
             String motion = jsonObject.get("eclipseAnimation").getAsString();
             if (List.of("Eclipse", "Fade", "Slide", "Pop").contains(motion)) menuPreferences.eclipseAnimation = motion;
         } catch (RuntimeException ignored) { }
+        try { String close=jsonObject.get("eclipseCloseAnimation").getAsString();
+            if(CLICK_GUI_CLOSE_ANIMATIONS.contains(close)) menuPreferences.eclipseCloseAnimation=close;
+        } catch(RuntimeException ignored) { }
         try { menuPreferences.eclipseDuration = Math.clamp(jsonObject.get("eclipseDuration").getAsInt(), 100, 1000); } catch (RuntimeException ignored) { }
         try {
             JsonObject panelColumns = jsonObject.has("panelColumns") ? jsonObject.getAsJsonObject("panelColumns") : null;

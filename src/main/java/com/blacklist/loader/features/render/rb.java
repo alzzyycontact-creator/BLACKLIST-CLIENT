@@ -75,6 +75,14 @@ implements Companion {
     private final Random t = new Random(1279349328L);
     private double W;
 
+    /** Reuses real companion geometry, with no player/world follow simulation in a menu. */
+    public static void renderMenu(Render3D render, Companion.Look look, double time) {
+        if (look==null) return;
+        r1.g(render,new u(look.style(),look.finish(),false,new Vec3d(1.05,-.2,0),
+                new Vec3d(-.35,.8,.45).normalize(),new Quaternionf(),.65*look.scale(),time,0,0,0,0,0,
+                look.body(),look.glow(),look.glowStrength(),Vec3d.ZERO,0,List.of(),null),false);
+    }
+
     public void clear() {
         this.g = null;
         this.K = 0L;
