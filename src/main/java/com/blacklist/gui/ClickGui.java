@@ -283,6 +283,11 @@ implements WorkspaceHost {
         this.J.section(section); this.J.build();
     }
 
+    void reviewOpenInspector(String name) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        modern.reviewOpenInspector(MenuServices.getModule(name));
+    }
+
     boolean reviewCategoryIs(ModuleCategory category) { return this.R == category; }
 
     public void reviewPanelInput() {

@@ -144,7 +144,7 @@ public final class VisualRuntime {
             BlacklistLog.error("Render", "Cosmetic stage=" + string + "; suspended until resource reload (F3+T). Other stages remain enabled", runtimeException);
             try {
                 com.blacklist.gui.NotificationManager.getInstance().pushStandard("Visual paused: " + string,
-                        "Rendering failed; other visuals remain enabled. F3+T retries. Details: latest.log",
+                        "F3+T retries · latest.log · other visuals OK",
                         com.blacklist.gui.NotificationManager.NotifType.WARNING, 8000L);
             } catch (RuntimeException notificationError) {
                 BlacklistLog.once("Render", "Could not display render failure notification", notificationError);

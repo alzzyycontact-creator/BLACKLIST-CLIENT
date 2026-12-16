@@ -2226,6 +2226,8 @@ final class ModernGuiController {
         };
     }
 
+    void reviewOpenInspector(Module mod) { openModalInspector(mod); }
+
     void expandForSmoke(Module mod) {
         if (mod != null) {
             expandedInline.add(mod);

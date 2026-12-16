@@ -15,15 +15,19 @@ import net.minecraft.entity.LivingEntity;
 public final class QualityReview {
     private static int stage, ticks;
     private static long start;
+    private static int resourceGeneration;
     private static String screenshot;
     private static FakePlayer dummy;
     private static Performance performance;
+    private static final java.util.List<net.minecraft.client.network.OtherClientPlayerEntity> crowd = new java.util.ArrayList<>();
     private QualityReview() {}
     public static boolean enabled() { return Boolean.getBoolean("blacklist.smoke.qualityReview"); }
     public static String takeScreenshot() { String result = screenshot; screenshot = null; return result; }
     private static void require(boolean condition, String message) { if (!condition) throw new IllegalStateException(message); }
     private static void inspector(MinecraftClient mc, String name) {
-        mc.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.PLAYER, "", name, false, false));
+        var gui = ClickGui.reviewScene("Eclipse Menu", ModuleCategory.PLAYER, "", "", false, false);
+        mc.setScreen(gui);
+        gui.reviewOpenInspector(name);
     }
     public static void tick(MinecraftClient mc) {
         if (!enabled() || stage == 99) return;
@@ -83,6 +87,8 @@ public final class QualityReview {
                 mc.setScreen(null);
                 LoaderWorkspace.get().getModule(HudModule.class).enable();
                 LoaderWorkspace.get().getModule(TargetHUD.class).enable();
+                dummy.trainingEntity().refreshPositionAndAngles(mc.player.getX(), mc.player.getY(), mc.player.getZ() + 3, 180, 0);
+                mc.player.setYaw(0); mc.player.setPitch(0);
                 ((LivingEntity)dummy.trainingEntity()).setHealth(14);
                 ((LivingEntity)dummy.trainingEntity()).setAbsorptionAmount(6);
                 stage = 6; ticks = 0;
@@ -108,7 +114,38 @@ public final class QualityReview {
             case 8 -> {
                 if (ticks == 15) screenshot = "review-quality-warning.png";
                 if (ticks < 40) return;
-                BlacklistLog.info("QualityReview", "PASS: failure quarantined once; HUD and warning screenshots captured. Crowd/server behavior not verified.");
+                BlacklistLog.info("QualityReview", "PASS: failure quarantined once; HUD and warning screenshots captured.");
+                performance.visualProfile.setValue("Cinematic");
+                for (int i = 0; i < 12; i++) {
+                    var p = new net.minecraft.client.network.OtherClientPlayerEntity(mc.world,
+                            new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "CrowdProbe" + i));
+                    p.setId(-1900000000 + i);
+                    p.refreshPositionAndAngles(mc.player.getX() + i % 4 + 2, mc.player.getY(), mc.player.getZ() + i / 4 + 2, 0, 0);
+                    mc.world.addEntity(p); crowd.add(p);
+                }
+                stage = 9; ticks = 0;
+            }
+            case 9 -> {
+                if (ticks < 45) return;
+                require(Performance.crowded() && Performance.effectsCap() == PostEffects.Quality.Low
+                        && Performance.geometryLimit() == 4000, "Local crowd did not apply budgets");
+                for (var p : crowd) p.discard(); crowd.clear();
+                stage = 10; ticks = 0;
+            }
+            case 10 -> {
+                if (ticks < 45) return;
+                require(!Performance.crowded() && Performance.effectsCap() == null, "Crowd cap did not release");
+                BlacklistLog.info("QualityReview", "PASS: simulated 12-player local crowd activates and releases budgets; no remote server verification");
+                resourceGeneration = PostEffects.resourceGeneration;
+                mc.reloadResources(); stage = 11; ticks = 0;
+            }
+            case 11 -> {
+                if (PostEffects.resourceGeneration == resourceGeneration || mc.getOverlay() != null) return;
+                require(!VisualRuntime.quarantined("QualityReview intentional failure"), "Resource reload did not release quarantine");
+                java.util.concurrent.atomic.AtomicInteger retries = new java.util.concurrent.atomic.AtomicInteger();
+                VisualRuntime.stage("QualityReview intentional failure", retries::incrementAndGet);
+                require(retries.get() == 1, "Recovered stage did not execute");
+                BlacklistLog.info("QualityReview", "PASS: resource reload releases quarantine and retries the stage");
                 stage = 99; mc.scheduleStop();
             }
         }

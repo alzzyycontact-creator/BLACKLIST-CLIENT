@@ -88,6 +88,8 @@ jobs:
           grep -q 'PASS: totem preset, mortal preset' package-client.log
           grep -q 'PASS: profile ceilings' package-client.log
           grep -q 'PASS: failure quarantined once' package-client.log
+          grep -q 'PASS: simulated 12-player local crowd' package-client.log
+          grep -q 'PASS: resource reload releases quarantine' package-client.log
           if grep -E 'Cosmetic stage=Expanded |Model preview unavailable|Player model preview failed|Companion preview failed' package-client.log; then exit 1; fi
           if grep -E '(@Redirect conflict|overwrite conflict|Mixin apply.*failed|InjectionError|InvalidInjectionException)' package-client.log; then exit 1; fi
       - name: Save build evidence without publishing a branch or release

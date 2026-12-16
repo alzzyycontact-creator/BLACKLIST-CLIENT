@@ -146,6 +146,7 @@ implements HudElement {
         element.fit(n, n2);
         Iterator<Notification> iterator = this.U.iterator();
         int n3 = 0;
+        int stackOffset = 0;
         while (iterator.hasNext()) {
             Notification notification = iterator.next();
             notification.enter.to(1.0, 330, Animation.Ease.BACK_OUT);
@@ -160,13 +161,14 @@ implements HudElement {
             if (element.hidden() || d <= 0.01) continue;
             int n4 = NotificationManager.e(notification.title, notification.message);
             int n5 = NotificationManager.c(element.x(n), n, n4);
-            int n6 = n3 * (CARD_HEIGHT + 7);
+            int n6 = stackOffset;
             if (!notification.placed) {
                 notification.placed = true;
                 notification.slide.reset(n6 - 14);
             }
             int n7 = element.y(n2) + (int)Math.round(notification.slide.to(n6, 240, Animation.Ease.QUAD_OUT) - (1.0 - notification.enter.value()) * 8.0);
             NotificationManager.Z(drawContext, element, n, n2, n5, n7, n4, notification.title, notification.message, notification.type, d);
+            stackOffset += cardHeight(notification.title, notification.message, notification.type) + 7;
             ++n3;
         }
         if (n3 == 0 && !element.hidden() && HudOverlay.chatPreviews()) {
@@ -186,7 +188,7 @@ implements HudElement {
         finally {
             element.end(drawContext);
         }
-        HudOverlay.recordRendered(element, new HudPlacement.Bounds(element.x(n) + (int)Math.floor((double)(n3 - element.x(n)) * element.scale()), element.y(n2) + (int)Math.floor((double)(n4 - element.y(n2)) * element.scale()), (int)Math.ceil((double)n5 * element.scale()), (int)Math.ceil((double)CARD_HEIGHT * element.scale())));
+        HudOverlay.recordRendered(element, new HudPlacement.Bounds(element.x(n) + (int)Math.floor((double)(n3 - element.x(n)) * element.scale()), element.y(n2) + (int)Math.floor((double)(n4 - element.y(n2)) * element.scale()), (int)Math.ceil((double)n5 * element.scale()), (int)Math.ceil((double)cardHeight(string, string2, notifType) * element.scale())));
     }
 
     public boolean hasContent() {
@@ -261,23 +263,35 @@ implements HudElement {
      * <p>Toggling a module says the module name first, because that is what the player is
      * looking for, and the state word second.
      */
+    private static int cardHeight(String title, String message, NotifType type) {
+        return G(title) == Toggle.NONE && !message.isBlank()
+                && (type == NotifType.WARNING || type == NotifType.DANGER) ? 52 : CARD_HEIGHT;
+    }
+
     private static void I(DrawContext drawContext, int n, int n2, int n3, String string, String string2, NotifType notifType, double d) {
+        int height = cardHeight(string, string2, notifType);
         boolean state = NotificationManager.G(string) != Toggle.NONE;
         boolean on = state && NotificationManager.G(string) == Toggle.ON;
         int accent = ColorUtil.fade(NotificationManager.I(string, notifType), d);
 
         // Card: dark glass, slightly taller than before so the 12px text has room.
-        Render2D.rounded(drawContext, n, n2, n3, (float)CARD_HEIGHT, 10.0f, ColorUtil.fade(b, d));
+        Render2D.rounded(drawContext, n, n2, n3, (float)height, 10.0f, ColorUtil.fade(b, d));
 
         // Accent bar down the left edge, inset from the rounded corners.
-        Render2D.rounded(drawContext, n + 3, n2 + 7, 3.0f, (float)(CARD_HEIGHT - 14), 1.5f, accent);
+        Render2D.rounded(drawContext, n + 3, n2 + 7, 3.0f, (float)(height - 14), 1.5f, accent);
 
         // State icon in the gutter after the bar.
         int iconX = n + 13;
-        BlacklistHud.vectorIcon(drawContext, NotificationManager.V(string, notifType), iconX, n2 + (CARD_HEIGHT - 16) / 2, 16, accent);
+        BlacklistHud.vectorIcon(drawContext, NotificationManager.V(string, notifType), iconX, n2 + (height - 16) / 2, 16, accent);
 
         int textX = iconX + 16 + 7;
         int available = n3 - (textX - n) - 24;
+
+        if (height > CARD_HEIGHT) {
+            BlacklistHud.text(drawContext, BlacklistHud.ellipsis(string, available, 12), textX, n2 + 8, 12, ColorUtil.fade(X, d));
+            BlacklistHud.text(drawContext, BlacklistHud.ellipsis(string2, available, 10), textX, n2 + 30, 10, ColorUtil.fade(0xFFBBC6D7, d));
+            return;
+        }
 
         // A toggle reads "Module   Enabled"; anything else keeps its own wording.
         String primary = state ? string2 : string;
