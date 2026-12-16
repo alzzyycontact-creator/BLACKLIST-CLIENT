@@ -96,6 +96,7 @@ public final class Gfx {
 
     /** Starts collecting quads in absolute coordinates; (camX, camY, camZ) is where glowing lines face. */
     public static void beginCapture(double camX, double camY, double camZ) {
+        budget = 24000; // Menu previews are independent of the previous world effect.
         capture = new ArrayList<>();
         cx = camX;
         cy = camY;

@@ -86,6 +86,8 @@ implements TrainingDummy {
         spawnPoint=clientPlayerEntity.getEntityPos();
         this.c(spawnPoint.x,spawnPoint.y,spawnPoint.z);
         this.P.getAttributeInstance(EntityAttributes.MAX_HEALTH).setBaseValue(choice.health());
+        // Modern LivingEntity clamps absorption to this attribute (players default to zero).
+        this.P.getAttributeInstance(EntityAttributes.MAX_ABSORPTION).setBaseValue(40);
         this.P.setHealth(choice.health());
         this.P.setAbsorptionAmount(0.0f);
         this.s = 0;

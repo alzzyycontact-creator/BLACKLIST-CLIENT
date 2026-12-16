@@ -125,44 +125,6 @@ public final class WyvernHud {
         }
     }
 
-    /** Target data is supplied by the existing BlackList combat tracker; only
-     * portrait/name/health presentation changes, never combat targeting. */
-    public static void target(DrawContext ctx, int x, int y, net.minecraft.entity.LivingEntity entity, String name,
-                              float hp, float max, float absorption, double distance, double visible, double health, double ghost) {
-        boolean nurik = style().equals("Wyvern Nurik");
-        double a = Math.clamp(visible, 0, 1);
-        ctx.getMatrices().pushMatrix();
-        ctx.getMatrices().translate(x + 112f, y + 26f).scale((float)(.92 + .08 * a)).translate(-x - 112f, -y - 26f);
-        try {
-            int radius = nurik ? 5 : 8;
-            Render2D.rounded(ctx, x, y, 224, 52, radius, ColorUtil.alpha(nurik ? 0xFF101016 : 0xFF0A0A0E, a * .92));
-            RoundedUi.rim(ctx, x, y, 224, 52, radius, ColorUtil.alpha(Theme.accent, .2 * a), ColorUtil.alpha(0xFF3F4048, .2 * a));
-            if (entity instanceof net.minecraft.client.network.AbstractClientPlayerEntity player) {
-                net.minecraft.client.gui.PlayerSkinDrawer.draw(ctx, player.getSkin(), x + 7, y + 8, 36, ColorUtil.alpha(0xFFFFFFFF, a));
-            } else {
-                Render2D.rounded(ctx, x + 7, y + 8, 36, 36, 5, ColorUtil.alpha(Theme.accent, .18 * a));
-                BlacklistHud.vectorIcon(ctx, "user", x + 15, y + 16, 20, ColorUtil.alpha(Theme.accent, a));
-            }
-            int left = x + 51, right = x + 216;
-            String healthText = String.format(java.util.Locale.ROOT, "%.1f hp", hp);
-            int hpWidth = BlacklistHud.textWidth(healthText, 12);
-            BlacklistHud.text(ctx, BlacklistHud.ellipsis(name, right - left - hpWidth - 8, 13), left, y + 8, 13, ColorUtil.alpha(0xFFEEEEF2, a));
-            BlacklistHud.text(ctx, healthText, right - hpWidth, y + 9, 12, ColorUtil.alpha(Theme.accent, a));
-            String info = String.format(java.util.Locale.ROOT, "%.1fm", distance)
-                    + (absorption > 0 ? String.format(java.util.Locale.ROOT, "   +%.0f abs", absorption) : "");
-            BlacklistHud.text(ctx, info, left, y + 24, 10, ColorUtil.alpha(0xFF9294A0, a));
-            int barY = y + 39, barW = right - left;
-            Render2D.rounded(ctx, left, barY, barW, 5, 2, ColorUtil.alpha(0xFF3F4048, a * .55));
-            Render2D.rounded(ctx, left, barY, (float)(barW * Math.clamp(ghost, 0, 1)), 5, 2, ColorUtil.alpha(0xFFFFFFFF, a * .22));
-            int fill = (int)Math.round(barW * Math.clamp(health, 0, 1));
-            if (fill > 0) {
-                Render2D.rounded(ctx, left, barY, fill, 5, 2, ColorUtil.alpha(Theme.accent, a));
-            }
-            int abs = (int)Math.round(barW * Math.clamp(absorption / Math.max(1, max), 0, 1));
-            if (abs > 0) Render2D.rounded(ctx, left, barY, abs, 5, 2, ColorUtil.alpha(0xFFFFCC48, a * .85));
-        } finally { ctx.getMatrices().popMatrix(); }
-    }
-
     public static void info(DrawContext ctx, int x, int y, int w, String value) {
         panel(ctx, x, y, w, 27, "", "", 0, 13);
         BlacklistHud.vectorIcon(ctx, "scan", x + 7, y + 7, 13, Theme.accent);

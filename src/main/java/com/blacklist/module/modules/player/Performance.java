@@ -75,6 +75,7 @@ extends Module {
     public Performance() {
         super("Performance", "Client effect quality settings always apply. Turn it on for smoother chunk updates and an optional FPS cap for recording", Category.PLAYER, -1);
         j = this;
+        visualProfile.onChange(value -> com.blacklist.render.RenderProfiler.frames.reset());
         this.streamingFps.visibleWhen(this.streaming::getValue);
         this.chunks.onChange(string -> this.o());
         this.streaming.onChange(bl -> this.o());

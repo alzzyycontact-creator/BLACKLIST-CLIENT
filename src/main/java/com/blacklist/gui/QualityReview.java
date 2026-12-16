@@ -46,7 +46,7 @@ public final class QualityReview {
                 mc.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.ATTACK_DAMAGE).setBaseValue(100);
                 dummy.trainingPreset(true);
                 mc.interactionManager.attackEntity(mc.player, dummy.trainingEntity());
-                require(!dummy.dead() && ((LivingEntity)dummy.trainingEntity()).getAbsorptionAmount() > 0, "Totem preset failed to pop");
+                require(!dummy.dead() && ((LivingEntity)dummy.trainingEntity()).getAbsorptionAmount() > 0, "Totem preset failed: hp=" + ((LivingEntity)dummy.trainingEntity()).getHealth() + " absorption=" + ((LivingEntity)dummy.trainingEntity()).getAbsorptionAmount() + " dead=" + dummy.dead() + " status=" + dummy.getStatus());
                 require(dummy.getStatus().contains("Alive"), "Missing live status");
                 inspector(mc, "Fake Player"); stage = 3; ticks = 0;
             }
