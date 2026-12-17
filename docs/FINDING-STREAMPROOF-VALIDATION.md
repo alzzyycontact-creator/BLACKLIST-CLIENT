@@ -109,3 +109,12 @@ Recovery references for final run:
 4. Complete distribution/license, asset provenance and security review. An automated build or existing LICENSE file alone does not establish permission to redistribute every recovered component.
 
 Until those checks are complete, distribute only as an explicitly labelled beta with the above limitations, not as “all bugs fixed”, “no lag” or “guaranteed stream proof”.
+
+## Drive delivery
+
+Uploaded to the existing project folder; returned sizes and MD5 hashes matched local files:
+
+- JAR: https://drive.google.com/file/d/1aVwR9LfmGPYyhGxE8SWCjVsxsXPjx6A4/view — 29,434,126 bytes, MD5 `ef079d5c957bec69e9c4b11d37e15434`.
+- Report/screenshots/evidence ZIP: https://drive.google.com/file/d/1GjQTjqTmbs0c-mtw26VoIwZupxWzqA3A/view — 6,613,027 bytes, MD5 `b63fb9938313437c1385d25979b7f8a2`.
+
+Existing files and sharing permissions were left unchanged.
