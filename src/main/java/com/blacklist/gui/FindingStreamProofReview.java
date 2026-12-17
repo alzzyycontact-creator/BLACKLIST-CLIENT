@@ -29,6 +29,7 @@ final class FindingStreamProofReview {
     private static List<Module> scanners;
     private static StreamProof proof;
     private static Probe probe;
+    private static Process compositor;
     private FindingStreamProofReview() {}
     static String takeScreenshot() { String value = screenshot; screenshot = null; return value; }
     static boolean measuring() { return began != 0 && stage <= 1; }
@@ -52,6 +53,15 @@ final class FindingStreamProofReview {
             scanners = List.of(loader.getModule(BaseFinder.class), loader.getModule(BlockEsp.class),
                     loader.getModule(SusChunkFinder.class), loader.getModule(CaveAnalyzer.class));
             proof = loader.getModule(StreamProof.class);
+            // The game launcher may provision a second display. Start the review
+            // compositor in the game's environment, not the outer shell's display.
+            try {
+                var process = new ProcessBuilder("picom", "--backend", "xrender", "--log-level=info");
+                process.environment().put("DISPLAY", System.getenv("DISPLAY"));
+                compositor = process.redirectErrorStream(true)
+                        .redirectOutput(mc.runDirectory.toPath().toAbsolutePath().getParent().resolve("package-compositor.log").toFile()).start();
+                BlacklistLog.info("FindingReview", "Started review compositor on game display {}", System.getenv("DISPLAY"));
+            } catch (java.io.IOException error) { throw new IllegalStateException("Cannot start review compositor", error); }
             number(scanners.get(0), "Rescan", 1);
             number(scanners.get(0), "Max Y", 320);
             number(scanners.get(1), "Radius", 1);
@@ -125,6 +135,7 @@ final class FindingStreamProofReview {
             case 9 -> {
                 if (age < 2) return false;
                 probe.disable();
+                if (compositor != null) compositor.destroy();
                 BlacklistLog.info("FindingReview", "PASS: X11 overlay Hide Everything, Keep Visuals, and disable lifecycle; external pixel validation required");
                 return true;
             }

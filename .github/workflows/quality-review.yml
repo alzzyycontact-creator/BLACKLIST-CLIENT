@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          timeout 540s xvfb-run -a -s "-screen 0 1600x1000x24" bash -c 'openbox --sm-disable > package-window-manager.log 2>&1 & picom --backend xrender --log-level=debug > package-compositor.log 2>&1 & exec bash tools/run-review-client.sh' > package-client.log 2>&1
+          timeout 540s xvfb-run -a -s "-screen 0 1600x1000x24" bash tools/run-review-client.sh > package-client.log 2>&1
           status=$?
           set -e
           tail -100 package-client.log
