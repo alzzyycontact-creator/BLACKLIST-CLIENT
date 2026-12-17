@@ -22,7 +22,7 @@ public final class QualityReview {
     private static final java.util.List<net.minecraft.client.network.OtherClientPlayerEntity> crowd = new java.util.ArrayList<>();
     private QualityReview() {}
     public static boolean enabled() { return Boolean.getBoolean("blacklist.smoke.qualityReview"); }
-    public static String takeScreenshot() { String result = screenshot; screenshot = null; return result; }
+    public static String takeScreenshot() { if (stage == 12) return PerformanceSceneReview.takeScreenshot(); String result = screenshot; screenshot = null; return result; }
     private static void require(boolean condition, String message) { if (!condition) throw new IllegalStateException(message); }
     private static void inspector(MinecraftClient mc, String name) {
         var gui = ClickGui.reviewScene("Eclipse Menu", ModuleCategory.PLAYER, "", "", false, false);
@@ -151,7 +151,10 @@ public final class QualityReview {
                 try {
                     java.nio.file.Files.writeString(mc.runDirectory.toPath().resolve("performance-replay.txt"), replay);
                 } catch (java.io.IOException error) { throw new IllegalStateException(error); }
-                stage = 99; mc.scheduleStop();
+                stage = 12; ticks = 0;
+            }
+            case 12 -> {
+                if (PerformanceSceneReview.tick(mc, performance)) { stage = 99; mc.scheduleStop(); }
             }
         }
     }

@@ -196,6 +196,18 @@ public final class ExpandedVisuals {
             com.blacklist.render.BlacklistLog.info("ExpandedReview","Testing {} via {}",b.visual.name,b.host.getName());
         }
     }
+    public static void reviewPerformanceScene(boolean enabled) {
+        if (!com.blacklist.gui.QualityReview.enabled()) throw new IllegalStateException("Review only");
+        for (Binding b : BINDINGS) {
+            if (!List.of("Grid", "Constellation", "Mist").contains(b.visual.name)) continue;
+            for (String key : List.of("Radius", "Amount")) {
+                if (b.settings.get(key) instanceof NumberSetting n)
+                    n.setValue(key.equals("Amount") ? 20.0 : b.visual.name.equals("Grid") ? 24.0 : 40.0);
+            }
+            b.host.setEnabled(enabled);
+        }
+    }
+
     public static String reviewTerrainCache(MinecraftClient mc) {
         if (!com.blacklist.gui.QualityReview.enabled()) throw new IllegalStateException("Review only");
         return GridModule.reviewTerrain(mc.world, mc.player);
