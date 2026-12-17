@@ -187,6 +187,7 @@ public final class Diagnostics {
          report.put("tickHistogram", histogram.clone());
          report.put("outboundObserved", packets);
          report.put("invalidOutboundBlocked", blocked);
+         report.put("frameIntervalScope", "RenderProfiler.beginFrame wall-clock intervals; includes CPU/GPU waits and frame cap, not GPU execution time");
          report.put("worldHudFrameIntervals", frames);
          report.put("worldHudFrameMeanMs", frames == 0L ? 0.0 : frameTotalMs / frames);
          report.put("worldHudFrameMaxMs", frameMaxMs);

@@ -27,6 +27,7 @@ public final class RenderProfiler {
 
     public static void beginFrame() {
         frames.frame(System.nanoTime());
+        com.blacklist.basefinding.Diagnostics.frame();
         T.clear();
         if (Boolean.getBoolean("blacklist.debug")) {
             T.putAll(v);
