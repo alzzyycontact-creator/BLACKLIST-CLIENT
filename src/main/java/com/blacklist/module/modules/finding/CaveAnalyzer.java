@@ -93,6 +93,12 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
    private final ArrayDeque<ChunkPos> lavaQueue = new ArrayDeque<>();
    private int lavaTimer;
    private int lavaCount;
+   private WorldChunk surfaceChunk;
+   private int surfaceCell;
+   private int[] surfaceLava = new int[64], surfaceGravel = new int[64];
+   private int surfaceLavaSize, surfaceGravelSize;
+   private boolean surfaceHasLava, surfaceHasGravel;
+   private static final int[][] SURFACE_NEIGHBOURS = {{0,-1,0},{0,1,0},{0,0,-1},{0,0,1},{-1,0,0},{1,0,0}};
    private final Map<Long, BitSet> seedCells = new ConcurrentHashMap<>();
    private final Map<Long, float[]> seedSmooth = new ConcurrentHashMap<>();
    private ChunkPos lastScanCenter;
@@ -570,238 +576,139 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
    }
 
    private void tickLava() {
+      if (!this.showLava.value() && !this.showGravel.value()) {
+         this.surfaceChunk = null;
+         this.lavaQueue.clear();
+         this.lavaFaces.clear();
+         this.gravelFaces.clear();
+         this.lavaCount = this.gravelCount = 0;
+         return;
+      }
       if (!this.showGravel.value() && !this.gravelFaces.isEmpty()) {
          this.gravelFaces.clear();
          this.gravelCount = 0;
       }
 
-      if (!this.showLava.value() && !this.showGravel.value()) {
-         if (!this.lavaFaces.isEmpty()) {
-            this.lavaFaces.clear();
-            this.lavaQueue.clear();
-            this.lavaCount = 0;
-         }
-      } else {
-         if (!this.showLava.value() && !this.lavaFaces.isEmpty()) {
-            this.lavaFaces.clear();
-            this.lavaCount = 0;
-         }
-
-         ChunkPos cp = mc.player.getChunkPos();
-         int r = this.lavaRange.intValue();
-         if (this.lavaQueue.isEmpty() && ++this.lavaTimer >= 60) {
-            this.lavaTimer = 0;
-            this.lavaFaces.keySet().removeIf(l -> Math.abs(ChunkPos.getPackedX(l) - cp.x) > r || Math.abs(ChunkPos.getPackedZ(l) - cp.z) > r);
-            this.gravelFaces.keySet().removeIf(l -> Math.abs(ChunkPos.getPackedX(l) - cp.x) > r || Math.abs(ChunkPos.getPackedZ(l) - cp.z) > r);
-            ArrayList<ChunkPos> list = new ArrayList<>();
-
-            for (int dx = -r; dx <= r; dx++) {
-               for (int dz = -r; dz <= r; dz++) {
-                  list.add(new ChunkPos(cp.x + dx, cp.z + dz));
-               }
-            }
-
-            list.sort(Comparator.comparingInt(p -> Math.abs(p.x - cp.x) + Math.abs(p.z - cp.z)));
-            this.lavaQueue.addAll(list);
-         }
-
-         long deadline = System.nanoTime() + 600000L;
-
-         while (!this.lavaQueue.isEmpty() && System.nanoTime() < deadline) {
-            this.scanLava(this.lavaQueue.pollFirst());
-         }
-
-         int c = 0;
-
-         for (int[] f : this.lavaFaces.values()) {
-            c += f.length / 4;
-         }
-
-         this.lavaCount = c;
-         int g = 0;
-
-         for (int[] f : this.gravelFaces.values()) {
-            g += f.length / 4;
-         }
-
-         this.gravelCount = g;
+      if (!this.showLava.value() && !this.lavaFaces.isEmpty()) {
+         this.lavaFaces.clear();
+         this.lavaCount = 0;
       }
+
+      ChunkPos cp = mc.player.getChunkPos();
+      int r = this.lavaRange.intValue();
+      if (this.surfaceChunk == null && this.lavaQueue.isEmpty() && ++this.lavaTimer >= 60) {
+         this.lavaTimer = 0;
+         this.lavaFaces.keySet().removeIf(l -> Math.abs(ChunkPos.getPackedX(l) - cp.x) > r || Math.abs(ChunkPos.getPackedZ(l) - cp.z) > r);
+         this.gravelFaces.keySet().removeIf(l -> Math.abs(ChunkPos.getPackedX(l) - cp.x) > r || Math.abs(ChunkPos.getPackedZ(l) - cp.z) > r);
+         ArrayList<ChunkPos> list = new ArrayList<>();
+
+         for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+               list.add(new ChunkPos(cp.x + dx, cp.z + dz));
+            }
+         }
+
+         list.sort(Comparator.comparingInt(p -> Math.abs(p.x - cp.x) + Math.abs(p.z - cp.z)));
+         this.lavaQueue.addAll(list);
+      }
+
+      this.scanSurfaces();
+
+      int c = 0;
+
+      for (int[] f : this.lavaFaces.values()) {
+         c += f.length / 4;
+      }
+
+      this.lavaCount = c;
+      int g = 0;
+
+      for (int[] f : this.gravelFaces.values()) {
+         g += f.length / 4;
+      }
+
+      this.gravelCount = g;
    }
 
    private static boolean gravel(BlockState s) {
       return s.getBlock() == Blocks.GRAVEL || s.getBlock() == Blocks.SUSPICIOUS_GRAVEL;
    }
 
-   private void scanLava(ChunkPos p) {
-      if (this.showGravel.value()) {
-         this.scanGravel(p);
-      }
-
-      if (this.showLava.value()) {
-         WorldChunk chunk = mc.world.getChunkManager().getWorldChunk(p.x, p.z, false);
-         if (chunk == null) {
-            this.lavaFaces.remove(p.toLong());
-         } else {
-            ChunkSection[] sections = chunk.getSectionArray();
-            int minY = mc.world.getBottomY();
-            int bx = p.x << 4;
-            int bz = p.z << 4;
-            int[] out = new int[64];
-            int len = 0;
-            Mutable q = new Mutable();
-
-            for (int i = 0; i < sections.length; i++) {
-               ChunkSection sec = sections[i];
-               if (sec != null && !sec.isEmpty() && sec.hasAny(CaveAnalyzer::lava)) {
-                  int sy = minY + i * 16;
-
-                  for (int y = 0; y < 16; y++) {
-                     for (int z = 0; z < 16; z++) {
-                        for (int x = 0; x < 16; x++) {
-                           if (lava(sec.getBlockState(x, y, z))) {
-                              int wx = bx + x;
-                              int wy = sy + y;
-                              int wz = bz + z;
-                              int mask = 0;
-                              if (!lava(mc.world.getBlockState(q.set(wx, wy - 1, wz)))) {
-                                 mask |= 1;
-                              }
-
-                              if (!lava(mc.world.getBlockState(q.set(wx, wy + 1, wz)))) {
-                                 mask |= 2;
-                              }
-
-                              if (!lava(mc.world.getBlockState(q.set(wx, wy, wz - 1)))) {
-                                 mask |= 4;
-                              }
-
-                              if (!lava(mc.world.getBlockState(q.set(wx, wy, wz + 1)))) {
-                                 mask |= 8;
-                              }
-
-                              if (!lava(mc.world.getBlockState(q.set(wx - 1, wy, wz)))) {
-                                 mask |= 16;
-                              }
-
-                              if (!lava(mc.world.getBlockState(q.set(wx + 1, wy, wz)))) {
-                                 mask |= 32;
-                              }
-
-                              if (mask != 0) {
-                                 if (len + 4 > out.length) {
-                                    if (out.length >= 16384) {
-                                       break;
-                                    }
-
-                                    out = Arrays.copyOf(out, out.length * 2);
-                                 }
-
-                                 out[len++] = wx;
-                                 out[len++] = wy;
-                                 out[len++] = wz;
-                                 out[len++] = mask;
-                              }
-                           }
-                        }
-                     }
-                  }
-               }
-            }
-
-            if (len == 0) {
-               this.lavaFaces.remove(p.toLong());
-            } else {
-               this.lavaFaces.put(p.toLong(), Arrays.copyOf(out, len));
-            }
+   /** Both overlays share a resumable cell walk. An outer chunk deadline cannot
+    * bound a full 98,304-cell chunk, so check inside it and retain partial results. */
+   private void scanSurfaces() {
+      if (this.surfaceChunk == null) {
+         if (this.lavaQueue.isEmpty()) return;
+         ChunkPos pos = this.lavaQueue.removeFirst();
+         this.surfaceChunk = mc.world.getChunkManager().getWorldChunk(pos.x, pos.z, false);
+         this.surfaceCell = this.surfaceLavaSize = this.surfaceGravelSize = 0;
+         if (this.surfaceChunk == null) {
+            this.lavaFaces.remove(pos.toLong());
+            this.gravelFaces.remove(pos.toLong());
+            return;
          }
       }
-   }
-
-   private void scanGravel(ChunkPos p) {
-      WorldChunk chunk = mc.world.getChunkManager().getWorldChunk(p.x, p.z, false);
-      if (chunk == null) {
-         this.gravelFaces.remove(p.toLong());
-      } else {
-         ChunkSection[] sections = chunk.getSectionArray();
-         int minY = mc.world.getBottomY();
-         int bx = p.x << 4;
-         int bz = p.z << 4;
-         int top = Math.min(mc.world.getTopYInclusive(), this.seedMaxY.intValue() + 16);
-         int[] out = new int[64];
-         int len = 0;
-         Mutable q = new Mutable();
-
-         for (int i = 0; i < sections.length; i++) {
-            ChunkSection sec = sections[i];
-            int sy = minY + i * 16;
-            if (sy > top) {
-               break;
+      WorldChunk chunk = this.surfaceChunk;
+      ChunkPos pos = chunk.getPos();
+      ChunkPos here = mc.player.getChunkPos();
+      int radius = this.lavaRange.intValue();
+      if (Math.abs(pos.x - here.x) > radius || Math.abs(pos.z - here.z) > radius
+            || mc.world.getChunkManager().getWorldChunk(pos.x, pos.z, false) != chunk) {
+         this.surfaceChunk = null;
+         return;
+      }
+      ChunkSection[] sections = chunk.getSectionArray();
+      long deadline = System.nanoTime() + 600_000L;
+      int work = 0;
+      Mutable neighbour = new Mutable();
+      while (this.surfaceCell < sections.length * 4096 && work < 2048) {
+         if ((work & 63) == 0 && (System.nanoTime() >= deadline || com.blacklist.basefinding.ScanBudget.exhausted())) return;
+         int sectionIndex = this.surfaceCell >>> 12;
+         ChunkSection section = sections[sectionIndex];
+         if ((this.surfaceCell & 4095) == 0) {
+            this.surfaceHasLava = this.showLava.value() && section != null && !section.isEmpty() && section.hasAny(CaveAnalyzer::lava);
+            this.surfaceHasGravel = this.showGravel.value() && section != null && !section.isEmpty()
+                  && (chunk.sectionIndexToCoord(sectionIndex) << 4) <= this.seedMaxY.intValue() + 16 && section.hasAny(CaveAnalyzer::gravel);
+         }
+         if (!this.surfaceHasLava && !this.surfaceHasGravel) {
+            this.surfaceCell = (sectionIndex + 1) * 4096;
+            work += 64;
+            continue;
+         }
+         int local = this.surfaceCell++ & 4095;
+         int x = local & 15, z = local >>> 4 & 15, y = local >>> 8;
+         BlockState state = section.getBlockState(x, y, z);
+         boolean isLava = this.surfaceHasLava && lava(state);
+         boolean isGravel = this.surfaceHasGravel && gravel(state);
+         if (isLava || isGravel) {
+            int wx = pos.getStartX() + x, wy = (chunk.sectionIndexToCoord(sectionIndex) << 4) + y, wz = pos.getStartZ() + z;
+            int mask = 0;
+            for (int d = 0; d < SURFACE_NEIGHBOURS.length; d++) {
+               int[] offset = SURFACE_NEIGHBOURS[d];
+               BlockState adjacent = mc.world.getBlockState(neighbour.set(wx + offset[0], wy + offset[1], wz + offset[2]));
+               if (!(isLava ? lava(adjacent) : gravel(adjacent))) mask |= 1 << d;
+               if (isGravel && d == 0 && adjacent.isAir()) mask |= 64;
             }
-
-            if (sec != null && !sec.isEmpty() && sec.hasAny(CaveAnalyzer::gravel)) {
-               for (int y = 0; y < 16; y++) {
-                  for (int z = 0; z < 16; z++) {
-                     for (int x = 0; x < 16; x++) {
-                        if (gravel(sec.getBlockState(x, y, z))) {
-                           int wx = bx + x;
-                           int wy = sy + y;
-                           int wz = bz + z;
-                           int mask = 0;
-                           BlockState below = mc.world.getBlockState(q.set(wx, wy - 1, wz));
-                           if (!gravel(below)) {
-                              mask |= 1;
-                           }
-
-                           if (below.isAir()) {
-                              mask |= 64;
-                           }
-
-                           if (!gravel(mc.world.getBlockState(q.set(wx, wy + 1, wz)))) {
-                              mask |= 2;
-                           }
-
-                           if (!gravel(mc.world.getBlockState(q.set(wx, wy, wz - 1)))) {
-                              mask |= 4;
-                           }
-
-                           if (!gravel(mc.world.getBlockState(q.set(wx, wy, wz + 1)))) {
-                              mask |= 8;
-                           }
-
-                           if (!gravel(mc.world.getBlockState(q.set(wx - 1, wy, wz)))) {
-                              mask |= 16;
-                           }
-
-                           if (!gravel(mc.world.getBlockState(q.set(wx + 1, wy, wz)))) {
-                              mask |= 32;
-                           }
-
-                           if ((mask & 63) != 0) {
-                              if (len + 4 > out.length) {
-                                 if (out.length >= 16384) {
-                                    break;
-                                 }
-
-                                 out = Arrays.copyOf(out, out.length * 2);
-                              }
-
-                              out[len++] = wx;
-                              out[len++] = wy;
-                              out[len++] = wz;
-                              out[len++] = mask;
-                           }
-                        }
-                     }
-                  }
+            if ((mask & 63) != 0) {
+               if (isLava && this.surfaceLavaSize < 16384) {
+                  if (this.surfaceLavaSize == this.surfaceLava.length) this.surfaceLava = Arrays.copyOf(this.surfaceLava, this.surfaceLava.length * 2);
+                  this.surfaceLava[this.surfaceLavaSize++] = wx; this.surfaceLava[this.surfaceLavaSize++] = wy;
+                  this.surfaceLava[this.surfaceLavaSize++] = wz; this.surfaceLava[this.surfaceLavaSize++] = mask;
+               } else if (isGravel && this.surfaceGravelSize < 16384) {
+                  if (this.surfaceGravelSize == this.surfaceGravel.length) this.surfaceGravel = Arrays.copyOf(this.surfaceGravel, this.surfaceGravel.length * 2);
+                  this.surfaceGravel[this.surfaceGravelSize++] = wx; this.surfaceGravel[this.surfaceGravelSize++] = wy;
+                  this.surfaceGravel[this.surfaceGravelSize++] = wz; this.surfaceGravel[this.surfaceGravelSize++] = mask;
                }
             }
          }
-
-         if (len == 0) {
-            this.gravelFaces.remove(p.toLong());
-         } else {
-            this.gravelFaces.put(p.toLong(), Arrays.copyOf(out, len));
-         }
+         work++;
+      }
+      if (this.surfaceCell >= sections.length * 4096) {
+         if (this.surfaceLavaSize == 0) this.lavaFaces.remove(pos.toLong());
+         else this.lavaFaces.put(pos.toLong(), Arrays.copyOf(this.surfaceLava, this.surfaceLavaSize));
+         if (this.surfaceGravelSize == 0) this.gravelFaces.remove(pos.toLong());
+         else this.gravelFaces.put(pos.toLong(), Arrays.copyOf(this.surfaceGravel, this.surfaceGravelSize));
+         this.surfaceChunk = null;
       }
    }
 
@@ -858,6 +765,7 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
       this.gravelCount = 0;
       this.lavaFaces.clear();
       this.lavaQueue.clear();
+      this.surfaceChunk = null;
       this.lavaCount = 0;
       this.lastScanCenter = null;
       this.queue.clear();
