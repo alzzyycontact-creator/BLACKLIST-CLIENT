@@ -123,7 +123,7 @@ public abstract class BaseModule extends Module {
             return;
         }
         for (BaseModule module : List.copyOf(RENDERERS)) {
-            if (!module.isEnabled()) {
+            if (!module.isRuntimeActive()) {
                 continue;
             }
             try {
@@ -150,7 +150,7 @@ public abstract class BaseModule extends Module {
             return;
         }
         hooked = true;
-        WorldRenderEvents.END_MAIN.register(context -> {
+        WorldRenderEvents.END_MAIN.register(context -> com.blacklist.render.streamproof.StreamProofRuntime.worldEffects(context, () -> {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.world == null || client.player == null) {
                 return;
@@ -167,7 +167,7 @@ public abstract class BaseModule extends Module {
             }
             List<BaseModule> drawing = new ArrayList<>();
             for (BaseModule module : RENDERERS) {
-                if (module.isEnabled() && module.hasMarks()) {
+                if (module.isRuntimeActive() && module.hasMarks()) {
                     drawing.add(module);
                 }
             }
@@ -194,7 +194,7 @@ public abstract class BaseModule extends Module {
                 // with a half-open batch and draws garbage.
                 WorldGfx.end(client);
             }
-        });
+        }));
     }
 
     /** Called when the player changes worlds, so a module can drop scans of the old one. */

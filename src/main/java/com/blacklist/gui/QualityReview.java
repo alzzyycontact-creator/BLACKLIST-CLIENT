@@ -22,7 +22,7 @@ public final class QualityReview {
     private static final java.util.List<net.minecraft.client.network.OtherClientPlayerEntity> crowd = new java.util.ArrayList<>();
     private QualityReview() {}
     public static boolean enabled() { return Boolean.getBoolean("blacklist.smoke.qualityReview"); }
-    public static String takeScreenshot() { if (stage == 12) return PerformanceSceneReview.takeScreenshot(); String result = screenshot; screenshot = null; return result; }
+    public static String takeScreenshot() { if (stage == 12) return PerformanceSceneReview.takeScreenshot(); if (stage == 13) return FindingStreamProofReview.takeScreenshot(); String result = screenshot; screenshot = null; return result; }
     private static void require(boolean condition, String message) { if (!condition) throw new IllegalStateException(message); }
     private static void inspector(MinecraftClient mc, String name) {
         var gui = ClickGui.reviewScene("Eclipse Menu", ModuleCategory.PLAYER, "", "", false, false);
@@ -32,7 +32,7 @@ public final class QualityReview {
     public static void tick(MinecraftClient mc) {
         if (!enabled() || stage == 99) return;
         if (start == 0) start = System.nanoTime();
-        if (System.nanoTime() - start > 240_000_000_000L) throw new IllegalStateException("Quality review timeout: " + stage);
+        if (System.nanoTime() - start > 360_000_000_000L) throw new IllegalStateException("Quality review timeout: " + stage);
         ++ticks;
         switch (stage) {
             case 0 -> { if (ticks > 22) { CreateWorldScreen.showTestWorld(mc, () -> {}); stage = 1; ticks = 0; } }
@@ -154,7 +154,10 @@ public final class QualityReview {
                 stage = 12; ticks = 0;
             }
             case 12 -> {
-                if (PerformanceSceneReview.tick(mc, performance)) { stage = 99; mc.scheduleStop(); }
+                if (PerformanceSceneReview.tick(mc, performance)) { stage = 13; ticks = 0; }
+            }
+            case 13 -> {
+                if (FindingStreamProofReview.tick(mc)) { stage = 99; mc.scheduleStop(); }
             }
         }
     }

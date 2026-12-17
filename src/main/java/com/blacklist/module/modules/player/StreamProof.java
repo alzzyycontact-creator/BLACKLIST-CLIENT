@@ -52,7 +52,7 @@ extends Module {
     public static final Set<Class<? extends Module>> PAUSED_IN_HIDE_EVERYTHING;
 
     public StreamProof() {
-        super("Stream Proof", "Hides the client from OBS and Discord screen capture, but you can still see and use it. Needs Windows 10 2004 or newer, or Linux on X11 or XWayland", Category.PLAYER, -1);
+        super("Stream Proof", "Routes client visuals to a separate overlay. Capture support depends on OS and capture mode; verify a test recording. If unavailable, normal rendering resumes. Needs Windows 10 2004+ or composited X11/XWayland", Category.PLAYER, -1);
         v = this;
         this.mode.onChange(string -> BlacklistLog.info("StreamProof", "Mode selected: {}", string));
         this.sceneVisuals.visibleWhen(this::hidesWorldEffects);

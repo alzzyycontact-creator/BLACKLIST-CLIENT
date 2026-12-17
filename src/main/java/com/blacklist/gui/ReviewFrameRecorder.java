@@ -27,7 +27,7 @@ public final class ReviewFrameRecorder {
         }catch(IOException e){throw new IllegalStateException(e);}
     }
     public static void capture() {
-        if (!Boolean.getBoolean("blacklist.smoke.review") || PerformanceSceneReview.measuring()) return;
+        if (!Boolean.getBoolean("blacklist.smoke.review") || PerformanceSceneReview.measuring() || FindingStreamProofReview.measuring()) return;
         long now = System.nanoTime();
         if (last != 0 && now - last < (KillFxReview.enabled()?50_000_000L:100_000_000L)) return;
         if(first==0)first=now;

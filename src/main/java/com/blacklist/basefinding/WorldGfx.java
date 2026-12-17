@@ -149,7 +149,8 @@ public final class WorldGfx {
                Framebuffer fb = mc.getFramebuffer();
                RenderPass pass = RenderSystem.getDevice()
                   .createCommandEncoder()
-                  .createRenderPass(() -> label, fb.getColorAttachmentView(), OptionalInt.empty(), fb.getDepthAttachmentView(), OptionalDouble.empty());
+                  .createRenderPass(() -> label, RenderSystem.outputColorTextureOverride != null ? RenderSystem.outputColorTextureOverride : fb.getColorAttachmentView(), OptionalInt.empty(),
+                     RenderSystem.outputDepthTextureOverride != null ? RenderSystem.outputDepthTextureOverride : fb.getDepthAttachmentView(), OptionalDouble.empty());
 
                try {
                   pass.setPipeline(pipeline);

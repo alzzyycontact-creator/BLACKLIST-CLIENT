@@ -176,7 +176,7 @@ public final class Diagnostics {
          report.put("label", label);
          report.put("minecraft", "1.21.11");
          report.put(
-            "clientVersion", ((ModContainer)FabricLoader.getInstance().getModContainer("pameska").orElseThrow()).getMetadata().getVersion().getFriendlyString()
+            "clientVersion", ((ModContainer)FabricLoader.getInstance().getModContainer("blacklist-client").orElseThrow()).getMetadata().getVersion().getFriendlyString()
          );
          report.put("exportedAt", Instant.now().toString());
          report.put("durationMs", (System.nanoTime() - started) / 1000000L);

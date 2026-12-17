@@ -118,6 +118,8 @@ public final class BaseFinder extends Module {
     private final Set<Long> announced = new HashSet<>();
     private ClientWorld world;
     private int ticks;
+    private final ArrayDeque<Long> pendingChunks = new ArrayDeque<>();
+    private final Map<Long, Hit> pendingHits = new HashMap<>();
 
     public BaseFinder() {
         super("Base Finder", "Flags chunks holding a stash or a spawner, and merges runs into one base",
@@ -132,6 +134,8 @@ public final class BaseFinder extends Module {
     public void onDisable() {
         this.hits.clear();
         this.announced.clear();
+        this.pendingChunks.clear();
+        this.pendingHits.clear();
         this.world = null;
     }
 
@@ -149,55 +153,54 @@ public final class BaseFinder extends Module {
             this.announced.clear();
             this.world = client.world;
             this.ticks = 0;
+            this.pendingChunks.clear();
+            this.pendingHits.clear();
         }
         if (client.world == null || client.player == null) {
             return;
         }
-        if (++this.ticks < (Double) this.interval.getValue() * 20.0) {
-            return;
-        }
-        this.ticks = 0;
-        this.scan(client);
-    }
-
-    private void scan(MinecraftClient client) {
-        Map<Long, Hit> found = new HashMap<>();
-        int reach = ((Integer) client.options.getViewDistance().getValue()).intValue();
-        ChunkPos here = client.player.getChunkPos();
-        boolean wantStorage = (Boolean) this.storage.getValue();
-        boolean wantSpawner = (Boolean) this.spawners.getValue();
-        int needed = ((Double) this.minimumStorage.getValue()).intValue();
-
-        for (int cx = here.x - reach; cx <= here.x + reach; cx++) {
-            for (int cz = here.z - reach; cz <= here.z + reach; cz++) {
-                WorldChunk chunk = client.world.getChunkManager().getWorldChunk(cx, cz);
-                if (chunk == null) {
-                    continue;
-                }
-                long key = new ChunkPos(cx, cz).toLong();
-                int storageCount = 0;
-                int storageY = 0;
-                for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
-                    int y = blockEntity.getPos().getY();
-                    if (!this.inRange(y)) {
-                        continue;
-                    }
-                    if (isSpawner(blockEntity)) {
-                        if (wantSpawner) {
-                            found.put(key, new Hit("Spawner", y, 0, List.of(key)));
-                        }
-                    } else if (wantStorage && isStorage(blockEntity)) {
-                        storageCount++;
-                        storageY = y;
-                    }
-                }
-                if (wantStorage && storageCount >= needed) {
-                    found.putIfAbsent(key,
-                            new Hit("Storage x" + storageCount, storageY, storageCount, List.of(key)));
+        if (this.pendingChunks.isEmpty()) {
+            if (++this.ticks < (Double) this.interval.getValue() * 20.0) return;
+            this.ticks = 0;
+            this.pendingHits.clear();
+            int reach = client.options.getViewDistance().getValue();
+            ChunkPos here = client.player.getChunkPos();
+            for (int cx = here.x - reach; cx <= here.x + reach; cx++) {
+                for (int cz = here.z - reach; cz <= here.z + reach; cz++) {
+                    this.pendingChunks.addLast(ChunkPos.toLong(cx, cz));
                 }
             }
         }
+        // Publish only a complete pass: yielding must not erase the previous results.
+        for (int n = 0; n < 4 && !this.pendingChunks.isEmpty()
+                && !com.blacklist.basefinding.ScanBudget.exhausted(); n++) {
+            long key = this.pendingChunks.removeFirst();
+            WorldChunk chunk = client.world.getChunkManager().getWorldChunk(
+                    ChunkPos.getPackedX(key), ChunkPos.getPackedZ(key), false);
+            if (chunk == null) continue;
+            int storageCount = 0;
+            int storageY = 0;
+            for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
+                int y = blockEntity.getPos().getY();
+                if (!this.inRange(y)) continue;
+                if (isSpawner(blockEntity)) {
+                    if (this.spawners.getValue()) this.pendingHits.put(key, new Hit("Spawner", y, 0, List.of(key)));
+                } else if (this.storage.getValue() && isStorage(blockEntity)) {
+                    storageCount++;
+                    storageY = y;
+                }
+            }
+            if (this.storage.getValue() && storageCount >= this.minimumStorage.getValue()) {
+                this.pendingHits.putIfAbsent(key,
+                        new Hit("Storage x" + storageCount, storageY, storageCount, List.of(key)));
+            }
+        }
+        if (!this.pendingChunks.isEmpty()) return;
+        this.publish(client);
+    }
 
+    private void publish(MinecraftClient client) {
+        Map<Long, Hit> found = this.pendingHits;
         if ((Boolean) this.players.getValue()) {
             for (AbstractClientPlayerEntity other : client.world.getPlayers()) {
                 if (other == client.player || !this.inRange(other.getBlockPos().getY())) {
@@ -223,9 +226,8 @@ public final class BaseFinder extends Module {
     /**
      * Collapses a run of neighbouring storage chunks into the densest one.
      *
-     * <p>Breadth first rather than pairwise so a long base is walked once; each chunk is
-     * compared only against the ones still ungrouped, which keeps the cost linear in the
-     * number of hits rather than quadratic.
+     * <p>Breadth first rather than pairwise so a long base is walked once; each chunk checks only the fixed-size
+     * neighbouring coordinate window, keeping cost linear in the number of hits.
      */
     private void mergeGroups(Map<Long, Hit> found) {
         List<Long> storageKeys = new ArrayList<>();
@@ -246,15 +248,15 @@ public final class BaseFinder extends Module {
             while (!queue.isEmpty()) {
                 long current = queue.poll();
                 group.add(current);
-                for (long other : storageKeys) {
-                    if (done.contains(other)) {
-                        continue;
-                    }
-                    int dx = Math.abs(ChunkPos.getPackedX(other) - ChunkPos.getPackedX(current));
-                    int dz = Math.abs(ChunkPos.getPackedZ(other) - ChunkPos.getPackedZ(current));
-                    if (dx <= gap && dz <= gap) {
-                        done.add(other);
-                        queue.add(other);
+                int cx = ChunkPos.getPackedX(current);
+                int cz = ChunkPos.getPackedZ(current);
+                for (int dx = -gap; dx <= gap; dx++) {
+                    for (int dz = -gap; dz <= gap; dz++) {
+                        long other = ChunkPos.toLong(cx + dx, cz + dz);
+                        Hit neighbour = found.get(other);
+                        if (neighbour != null && neighbour.label.startsWith("Storage") && done.add(other)) {
+                            queue.addLast(other);
+                        }
                     }
                 }
             }
@@ -347,6 +349,11 @@ public final class BaseFinder extends Module {
                 this.style.box(box, "Filled", ColorUtil.alpha(tint, fill * line));
             }
         }
+    }
+
+    @Override
+    public String getStatus() {
+        return this.hits.size() + " bases" + (this.pendingChunks.isEmpty() ? "" : " (scanning)");
     }
 
     /** One chunk's find: what it holds, how many, and the chunks it merged with. */

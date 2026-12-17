@@ -5,9 +5,11 @@ import com.blacklist.module.Module;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.EspStyle;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Set;
+import com.blacklist.basefinding.ScanBudget;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -38,11 +40,17 @@ extends Module {
     private final NumberSetting maxAlpha = this.addSetting(new NumberSetting(
             "Max Alpha", "Opacity of a block right next to you", 180.0, 0.0, 255.0, 5.0));
     private final NumberSetting limit = this.addSetting(new NumberSetting(
-            "Draw Limit", "Nearest hits drawn per frame", 4096.0, 256.0, 32768.0, 256.0));
+            "Draw Limit", "Maximum hits drawn per frame", 1024.0, 256.0, 8192.0, 256.0));
     private final EspStyle style = new EspStyle(this::addSetting);
 
-    private final List<BlockPos> hits = new ArrayList<>();
-    private final Set<Long> scanned = new HashSet<>();
+    private static final int MAX_HITS = 65_536;
+    private static final Map<Block, Boolean> INTERESTING = new IdentityHashMap<>();
+    private final Map<Long, List<BlockPos>> chunks = new HashMap<>();
+    private final List<BlockPos> building = new ArrayList<>();
+    private WorldChunk activeChunk;
+    private int cell;
+    private int hitCount;
+    private boolean capped;
     private ClientWorld world;
     private int cursor;
 
@@ -53,8 +61,12 @@ extends Module {
     }
 
     private void clear(ClientWorld next) {
-        this.hits.clear();
-        this.scanned.clear();
+        this.chunks.clear();
+        this.building.clear();
+        this.activeChunk = null;
+        this.cell = 0;
+        this.hitCount = 0;
+        this.capped = false;
         this.cursor = 0;
         this.world = next;
     }
@@ -85,41 +97,74 @@ extends Module {
         ChunkPos here = client.player.getChunkPos();
         int side = range * 2 + 1;
         int total = side * side;
-        for (int i = 0; i < 2; i++) {
-            int index = this.cursor % total;
-            this.cursor = (this.cursor + 1) % total;
-            int chunkX = here.x + (index % side - range);
-            int chunkZ = here.z + (index / side - range);
-            WorldChunk chunk = client.world.getChunkManager().getWorldChunk(chunkX, chunkZ, false);
-            if (chunk == null || chunk.isEmpty()) {
-                continue;
+        // Discard departed chunks; a long flight must not retain every visited block.
+        this.chunks.entrySet().removeIf(e -> {
+            int x = ChunkPos.getPackedX(e.getKey()), z = ChunkPos.getPackedZ(e.getKey());
+            boolean remove = Math.abs(x - here.x) > range || Math.abs(z - here.z) > range
+                    || client.world.getChunkManager().getWorldChunk(x, z, false) == null;
+            if (remove) this.hitCount -= e.getValue().size();
+            return remove;
+        });
+        if (this.activeChunk != null) {
+            ChunkPos cp = this.activeChunk.getPos();
+            if (Math.abs(cp.x - here.x) > range || Math.abs(cp.z - here.z) > range
+                    || client.world.getChunkManager().getWorldChunk(cp.x, cp.z, false) != this.activeChunk) {
+                this.activeChunk = null;
+                this.building.clear();
             }
-            long key = ChunkPos.toLong(chunkX, chunkZ);
-            if (!this.scanned.add(key)) {
-                continue;
-            }
-            this.collect(chunk, chunkX, chunkZ);
         }
+        if (this.activeChunk == null) {
+            // Bound even empty/already scanned chunk lookups.
+            for (int i = 0; i < 4; i++) {
+                int index = this.cursor++ % total;
+                if (this.cursor >= total) this.cursor = 0;
+                int x = here.x + index % side - range, z = here.z + index / side - range;
+                long key = ChunkPos.toLong(x, z);
+                if (this.chunks.containsKey(key)) continue;
+                WorldChunk chunk = client.world.getChunkManager().getWorldChunk(x, z, false);
+                if (chunk == null || chunk.isEmpty()) continue;
+                this.activeChunk = chunk;
+                this.cell = 0;
+                this.building.clear();
+                break;
+            }
+        }
+        if (this.activeChunk != null) this.collect();
     }
 
-    /** Counts the blocks that only appear where a player has worked. */
-    private void collect(WorldChunk chunk, int chunkX, int chunkZ) {
-        for (int s = 0; s < chunk.getSectionArray().length; s++) {
-            ChunkSection section = chunk.getSectionArray()[s];
-            if (section == null || section.isEmpty()) {
+    /** Resume at a cell boundary, not at the start of a chunk after every yield. */
+    private void collect() {
+        WorldChunk chunk = this.activeChunk;
+        ChunkSection[] sections = chunk.getSectionArray();
+        int end = sections.length * 4096;
+        int processed = 0;
+        while (this.cell < end && processed < 4096) {
+            if ((processed & 255) == 0 && ScanBudget.exhausted()) return;
+            int sectionIndex = this.cell >>> 12;
+            ChunkSection section = sections[sectionIndex];
+            if (section == null || section.isEmpty() || ((this.cell & 4095) == 0 && !section.hasAny(BlockEsp::interesting))) {
+                this.cell = (sectionIndex + 1) * 4096;
+                processed += 256;
                 continue;
             }
-            int baseY = chunk.sectionIndexToCoord(s) << 4;
-            for (int x = 0; x < 16; x++) {
-                for (int y = 0; y < 16; y++) {
-                    for (int z = 0; z < 16; z++) {
-                        BlockState state = section.getBlockState(x, y, z);
-                        if (interesting(state)) {
-                            this.hits.add(new BlockPos(chunkX * 16 + x, baseY + y, chunkZ * 16 + z));
-                        }
-                    }
+            int local = this.cell++ & 4095;
+            int x = local & 15, z = local >>> 4 & 15, y = local >>> 8;
+            BlockState state = section.getBlockState(x, y, z);
+            if (interesting(state)) {
+                if (this.hitCount + this.building.size() < MAX_HITS) {
+                    this.building.add(new BlockPos(chunk.getPos().getStartX() + x,
+                            (chunk.sectionIndexToCoord(sectionIndex) << 4) + y, chunk.getPos().getStartZ() + z));
+                } else {
+                    this.capped = true;
                 }
             }
+            processed++;
+        }
+        if (this.cell >= end) {
+            this.chunks.put(chunk.getPos().toLong(), List.copyOf(this.building));
+            this.hitCount += this.building.size();
+            this.building.clear();
+            this.activeChunk = null;
         }
     }
 
@@ -128,6 +173,10 @@ extends Module {
             return false;
         }
         Block block = state.getBlock();
+        return INTERESTING.computeIfAbsent(block, BlockEsp::interestingBlock);
+    }
+
+    private static boolean interestingBlock(Block block) {
         String id = Registries.BLOCK.getId(block).getPath();
         return id.endsWith("_planks") || id.endsWith("_log") || id.endsWith("_stairs")
                 || id.endsWith("_slab") || id.endsWith("_bricks") || id.endsWith("_glass")
@@ -147,9 +196,11 @@ extends Module {
         int cap = ((Double) this.limit.getValue()).intValue();
         double reach = this.radius.getValue() * 16.0;
         double reachSquared = reach * reach;
-        for (BlockPos pos : this.hits) {
+        drawing:
+        for (List<BlockPos> positions : this.chunks.values()) {
+          for (BlockPos pos : positions) {
             if (drawn >= cap) {
-                break;
+                break drawing;
             }
             double distance = pos.getSquaredDistance(client.player.getEntityPos());
             if (distance > reachSquared) {
@@ -158,6 +209,7 @@ extends Module {
             int strength = (int) Math.max(0.0, this.maxAlpha.getValue() * (1.0 - Math.sqrt(distance) / reach));
             this.style.box(new Box(pos).expand(0.002), "Box", tint(this.world.getBlockState(pos), strength));
             drawn++;
+          }
         }
     }
 
@@ -169,6 +221,6 @@ extends Module {
 
     @Override
     public String getStatus() {
-        return this.hits.size() + " blocks";
+        return this.hitCount + " blocks" + (this.capped ? " (scan cap reached)" : "");
     }
 }

@@ -136,7 +136,7 @@ public final class StreamProofRuntime {
         catch (OverlayWindow.UnsupportedPlatformException unsupportedPlatformException) {
             V = unsupportedPlatformException.getMessage();
             BlacklistLog.warn("StreamProof", "Stream Proof unavailable: {}; the client is drawn normally", V);
-            StreamProofRuntime.I("Stream Proof unavailable", V + ".");
+            StreamProofRuntime.I("Stream Proof NOT protecting capture", V + ". Client visuals are visible to capture.");
         }
         catch (RuntimeException | UnsatisfiedLinkError throwable) {
             RuntimeException runtimeException;
@@ -213,7 +213,7 @@ public final class StreamProofRuntime {
             return V != null ? "Unavailable: " + V : "";
         }
         String string = G.excludedFromDisplayCapture() ? "game, window, display" : "game, window";
-        return (bl ? "Hiding all (" : "Keeping visuals (") + string + ")";
+        return (bl ? "Overlay: hide all (" : "Overlay: keep visuals (") + string + "); verify recording";
     }
 
     private static void I(String string, String string2) {
