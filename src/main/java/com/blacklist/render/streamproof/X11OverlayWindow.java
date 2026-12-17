@@ -351,7 +351,10 @@ implements OverlayWindow {
 
         void open(long l) {
             this.I();
-            this.display = Xlib.P("XOpenDisplay").invokePointer(new Object[]{null});
+            // Use the JVM's explicit display, rather than libc's cached environment
+            // (launchers can update Java's environment independently).
+            String displayName = System.getenv("DISPLAY");
+            this.display = Xlib.P("XOpenDisplay").invokePointer(new Object[]{displayName});
             if (this.display == null) {
                 throw new OverlayWindow.UnsupportedPlatformException("Stream Proof could not reach the X server (is DISPLAY set?)");
             }
@@ -362,6 +365,9 @@ implements OverlayWindow {
             this.stage = "compositor";
             this.atomCompositor = this.y("_NET_WM_CM_S" + n);
             this.atomBypass = this.y("_NET_WM_BYPASS_COMPOSITOR");
+            BlacklistLog.info("StreamProof", "X11 display={}, screen={}, root=0x{}, compositor atom={}, owner=0x{}",
+                    displayName, n, Long.toHexString(this.root), this.atomCompositor,
+                    Long.toHexString(Xlib.P("XGetSelectionOwner").invokeLong(new Object[]{this.display, this.atomCompositor})));
             if (!this.compositing()) {
                 throw new OverlayWindow.UnsupportedPlatformException("Stream Proof needs a compositing desktop on Linux; turn on compositing");
             }
