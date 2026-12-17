@@ -146,6 +146,11 @@ public final class QualityReview {
                 VisualRuntime.stage("QualityReview intentional failure", retries::incrementAndGet);
                 require(retries.get() == 1, "Recovered stage did not execute");
                 BlacklistLog.info("QualityReview", "PASS: resource reload releases quarantine and retries the stage");
+                String replay = com.blacklist.render.vamp.ExpandedVisuals.reviewTerrainCache(mc);
+                BlacklistLog.info("QualityReview", "PASS: terrain cache replay: {}", replay);
+                try {
+                    java.nio.file.Files.writeString(mc.runDirectory.toPath().resolve("performance-replay.txt"), replay);
+                } catch (java.io.IOException error) { throw new IllegalStateException(error); }
                 stage = 99; mc.scheduleStop();
             }
         }

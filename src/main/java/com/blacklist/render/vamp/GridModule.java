@@ -19,6 +19,10 @@ import net.minecraft.util.shape.VoxelShape;
 
 /** A glowing grid that follows the terrain under you, with a bright pulse wave rolling outward. */
 final class GridModule extends VisualModule {
+    private final TerrainGridCache terrain = new TerrainGridCache();
+    private final BlockPos.Mutable terrainPos = new BlockPos.Mutable();
+    @Override public void reset() { terrain.clear(); }
+
     GridModule() {
         super("Grid", "Glowing grid on the ground with a pulse wave.");
         num("Radius", 12, 4, 24, 1);
@@ -31,6 +35,7 @@ final class GridModule extends VisualModule {
     }
 
     private static double findTop(ClientWorld level, BlockPos.Mutable pos, int x, int startY, int z) {
+        if (!level.getChunkManager().isChunkLoaded(x >> 4, z >> 4)) return Double.NaN;
         for (int y = startY + 1; y >= startY - 3; y--) {
             pos.set(x, y, z);
             VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
@@ -38,6 +43,32 @@ final class GridModule extends VisualModule {
             return y + shape.getMax(Direction.Axis.Y);
         }
         return Double.NaN;
+    }
+
+    /** Same real-world terrain sampler, compared with cache bypassed; not an FPS benchmark. */
+    static String reviewTerrain(ClientWorld world, ClientPlayerEntity player) {
+        var cached = new TerrainGridCache(); var direct = new TerrainGridCache();
+        var pos = new BlockPos.Mutable();
+        int x = player.getBlockX() - 24, y = player.getBlockY(), z = player.getBlockZ() - 24;
+        TerrainGridCache.HeightReader reader = (a,b,c) -> findTop(world,pos,a,b,c);
+        // Warm both paths before counting, use the same world and fixed coordinates.
+        for (int i=0;i<20;i++) direct.get(world,x,y,z,50,i,reader,true);
+        long directStart = System.nanoTime();
+        for (int i=0;i<120;i++) direct.get(world,x,y,z,50,1+i*16_666_667L,reader,true);
+        long directNs = System.nanoTime()-directStart;
+        long cachedStart = System.nanoTime();
+        for (int i=0;i<120;i++) cached.get(world,x,y,z,50,1+i*16_666_667L,reader,false);
+        long cachedNs = System.nanoTime()-cachedStart;
+        var a=direct.get(world,x,y,z,50,3_000_000_000L,reader,true);
+        var b=cached.get(world,x,y,z,50,3_000_000_000L,reader,false);
+        for(int i=1;i<50;i++) for(int j=1;j<50;j++)
+            if(Double.compare(a[i][j],b[i][j])!=0) throw new IllegalStateException("Cached terrain differs");
+        String result = "Terrain sampler replay (120 simulated 60Hz timestamps, fixed 50x50 area): "
+            + "uncached CPU ms=" + directNs/1e6 + "; cached CPU ms=" + cachedNs/1e6
+            + "; cached column queries=" + cached.queries() + "; cached rebuilds=" + cached.rebuilds()
+            + "; uncached measured column queries=300000; identical vertices=true. Not rendered FPS.";
+        if(cached.queries() >= 300000) throw new IllegalStateException("Terrain cache did not reduce queries");
+        return result;
     }
 
     @Override
@@ -49,21 +80,8 @@ final class GridModule extends VisualModule {
         int cx0 = (int) Math.floor(px) - R, cz0 = (int) Math.floor(pz) - R;
         int cy = (int) Math.floor(feet + 0.01);
         int N = 2 * R + 2;
-        BlockPos.Mutable pos = new BlockPos.Mutable();
-        double[][] top = new double[N][N];
-        for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) top[i][j] = findTop(level, pos, cx0 + i, cy, cz0 + j);
-
-        // a vertex sits between four block columns: use the highest of them
-        double[][] h = new double[N][N];
-        for (int i = 1; i < N; i++) {
-            for (int j = 1; j < N; j++) {
-                double m = Double.NaN;
-                for (double c : new double[]{top[i - 1][j - 1], top[i][j - 1], top[i - 1][j], top[i][j]}) {
-                    if (!Double.isNaN(c) && (Double.isNaN(m) || c > m)) m = c;
-                }
-                h[i][j] = m;
-            }
-        }
+        double[][] h = terrain.get(level, cx0, cy, cz0, N, System.nanoTime(),
+                (x, y, z) -> findTop(level, terrainPos, x, y, z), false);
         double waveR = b("Wave") ? (t * v("Wave Speed")) % (R + 6.0) : -100;
         boolean wave = b("Wave");
         for (int i = 1; i < N; i++) {

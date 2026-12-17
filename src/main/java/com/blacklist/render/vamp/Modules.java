@@ -76,14 +76,11 @@ public final class Modules {
         long now = level.getTime();
         if (now == yawTick) return;
         yawTick = now;
-        Map<Integer, float[]> next = new HashMap<>();
         for (AbstractClientPlayerEntity p : level.getPlayers()) {
-            float[] old = YAWS.get(p.getId());
-            float cur = p.getBodyYaw();
-            next.put(p.getId(), new float[]{old == null ? cur : old[1], cur});
+            float[] yaw = YAWS.computeIfAbsent(p.getId(), id -> new float[]{p.getBodyYaw(), p.getBodyYaw()});
+            yaw[0] = yaw[1]; yaw[1] = p.getBodyYaw();
         }
-        YAWS.clear();
-        YAWS.putAll(next);
+        YAWS.keySet().removeIf(id -> !(level.getEntityById(id) instanceof AbstractClientPlayerEntity));
     }
 
     /** Height of the ground surface at a column (top of the highest solid block), or NaN over water / unloaded chunks. */

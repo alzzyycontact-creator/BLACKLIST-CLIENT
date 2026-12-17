@@ -36,6 +36,7 @@ public final class ExpandedVisuals {
         }
     }
     private static final List<Binding> BINDINGS=new ArrayList<>();
+    private static final Map<Module,Map<String,Setting<?>>> SETTING_INDEX=new IdentityHashMap<>();
     private static final Map<String,String> HOSTS=Map.of("Wings","Wings","Shockwave","JumpFX","China Hat","ChinaHat","Block Overlay","Block Overlay","Hit Particles","HitFX","Kill Effects","KillFX","Trails","Player Trail","Target Reticle","TargetAura");
     private static Object world;
     private static float partial;
@@ -43,9 +44,20 @@ public final class ExpandedVisuals {
     private static int generation=-1;
     private static final Set<VisualModule> reviewed=new HashSet<>();
     private ExpandedVisuals() { }
-    public static Setting<?> find(Module host,String name) { return host.getSettings().stream().filter(s->s.getName().equals(name)).findFirst().orElse(null); }
+    public static Setting<?> find(Module host,String name) {
+        if (host == null) return null;
+        Map<String,Setting<?>> index = SETTING_INDEX.computeIfAbsent(host, key -> new HashMap<>());
+        Setting<?> setting = index.get(name);
+        if (setting != null) return setting;
+        // Settings are appended during install; do not cache misses.
+        for (Setting<?> candidate : host.getSettings()) if (candidate.getName().equals(name)) {
+            index.put(name, candidate); return candidate;
+        }
+        return null;
+    }
     public static void install(List<Module> hosts, Consumer<Module> register) {
         BINDINGS.clear();
+        SETTING_INDEX.clear();
         for (VisualModule visual:Modules.ALL) {
             String hostName=HOSTS.get(visual.name);
             Module host=hostName==null?null:hosts.stream().filter(m->m.getName().replace(" ","").equals(hostName.replace(" ",""))).findFirst().orElse(null);
@@ -101,6 +113,9 @@ public final class ExpandedVisuals {
         }
         for(Binding b:BINDINGS) if(!b.active()&&running.remove(b.visual)) b.visual.reset();
         if(mc.world==null||mc.player==null||mc.isPaused())return;
+        boolean active = false;
+        for (Binding b : BINDINGS) if (b.active()) { active = true; break; }
+        if (!active) return; // no player traversal for disabled expanded visuals
         Modules.trackYaws(mc.world);
         for(Binding b:BINDINGS) if(b.active()) VisualRuntime.stage("Expanded "+b.visual.name,()->{running.add(b.visual);b.pull();b.visual.tick(mc,mc.world,mc.player);});
     }
@@ -109,7 +124,9 @@ public final class ExpandedVisuals {
         partial=mc.getRenderTickCounter().getTickProgress(false);
         for(Binding b:BINDINGS) if(b.active()) VisualRuntime.stage("Expanded "+b.visual.name,()->{
             b.pull();Gfx.begin(render.worldViewMatrix());
-            try { b.visual.render(mc,mc.world,mc.player,partial,VisualClock.time()); } finally { Gfx.end(); }
+            long cpu = RenderProfiler.begin();
+            try { b.visual.render(mc,mc.world,mc.player,partial,VisualClock.time()); }
+            finally { Gfx.end(); RenderProfiler.end("Expanded " + b.visual.name + " CPU", cpu); }
             if(Boolean.getBoolean("blacklist.smoke.vampTour"))reviewed.add(b.visual);
         });
     }
@@ -179,6 +196,11 @@ public final class ExpandedVisuals {
             com.blacklist.render.BlacklistLog.info("ExpandedReview","Testing {} via {}",b.visual.name,b.host.getName());
         }
     }
+    public static String reviewTerrainCache(MinecraftClient mc) {
+        if (!com.blacklist.gui.QualityReview.enabled()) throw new IllegalStateException("Review only");
+        return GridModule.reviewTerrain(mc.world, mc.player);
+    }
+
     public static void reviewVerify() {
         for(Binding b:BINDINGS)if(!reviewed.contains(b.visual))throw new IllegalStateException("Renderer not exercised: "+b.visual.name);
         if(!Modules.lastError.equals("none"))throw new IllegalStateException(Modules.lastError);

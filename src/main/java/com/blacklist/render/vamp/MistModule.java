@@ -34,7 +34,9 @@ final class MistModule extends VisualModule {
 
     @Override
     public void render(MinecraftClient mc, ClientWorld level, ClientPlayerEntity p, float pt, double t) {
-        final int layers = 40, seg = 40;
+        // Reduce geometry before expensive trig/vertex work, not after building it.
+        final int layers = Math.max(8, com.blacklist.render.effect.EffectBudgets.detailLimit(40));
+        final int seg = Math.max(12, com.blacklist.render.effect.EffectBudgets.detailLimit(40));
         double dist = v("Distance"), power = v("Power") / 100.0, cov = v("Coverage");
         double flow = t * 0.03 * v("Flow");
         Vec3d eye = p.getCameraPosVec(pt);
@@ -52,7 +54,7 @@ final class MistModule extends VisualModule {
             rr[i] = Math.cos(e);
             yy[i] = Math.sin(e);
         }
-        double base = power * 0.045;
+        double base = power * 0.045 * 40.0 / layers; // retain approximate optical density
         for (int l = 0; l < layers; l++) {
             double u = (l / (double) layers + flow) % 1.0;
             double env = Math.pow(Math.sin(u * Math.PI), 1.2) * (0.5 + 0.5 * u);

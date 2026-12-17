@@ -90,6 +90,7 @@ jobs:
           grep -q 'PASS: failure quarantined once' package-client.log
           grep -q 'PASS: simulated 12-player local crowd' package-client.log
           grep -q 'PASS: resource reload releases quarantine' package-client.log
+          grep -q 'PASS: terrain cache replay' package-client.log
           if grep -E 'Cosmetic stage=Expanded |Model preview unavailable|Player model preview failed|Companion preview failed' package-client.log; then exit 1; fi
           if grep -E '(@Redirect conflict|overwrite conflict|Mixin apply.*failed|InjectionError|InvalidInjectionException)' package-client.log; then exit 1; fi
       - name: Save build evidence without publishing a branch or release
@@ -123,6 +124,7 @@ jobs:
           if Path('package-review.mp4').exists() and Path('package-review.mp4').stat().st_size < 40000000:
               store('reviewvideo', 'package-review.mp4')
           if Path('run/killfx-chapters.jsonl').exists(): store('chapters','run/killfx-chapters.jsonl')
+          if Path('run/performance-replay.txt').exists(): store('perfreplay','run/performance-replay.txt')
           if Path('run/killfx-results.json').exists(): store('fxresults','run/killfx-results.json')
           tests = Path('build/test-results/test')
           if tests.exists():
@@ -140,7 +142,7 @@ jobs:
               for i, offset in enumerate(range(0,len(data),12000000)):
                   part=Path(f'/tmp/package-part-{i:02d}'); part.write_bytes(data[offset:offset+12000000]); store(f'jarpart{i:02d}',part)
           PY
-      - name: 'Evidence jar0=${{ steps.evidence.outputs.jarpart00 }} jar1=${{ steps.evidence.outputs.jarpart01 }} jar2=${{ steps.evidence.outputs.jarpart02 }} jar3=${{ steps.evidence.outputs.jarpart03 }} sha=${{ steps.evidence.outputs.jarsha256 }} tests=${{ steps.evidence.outputs.testresults }} build=${{ steps.evidence.outputs.buildlog }} client=${{ steps.evidence.outputs.clientlog }} screenshots=${{ steps.evidence.outputs.screenshots }} video=${{ steps.evidence.outputs.reviewvideo }} chapters=${{ steps.evidence.outputs.chapters }} fxresults=${{ steps.evidence.outputs.fxresults }} smoke=${{ steps.smoke.outcome }} mods=${{ steps.evidence.outputs.reviewmods }}'
+      - name: 'Evidence jar0=${{ steps.evidence.outputs.jarpart00 }} jar1=${{ steps.evidence.outputs.jarpart01 }} jar2=${{ steps.evidence.outputs.jarpart02 }} jar3=${{ steps.evidence.outputs.jarpart03 }} sha=${{ steps.evidence.outputs.jarsha256 }} tests=${{ steps.evidence.outputs.testresults }} build=${{ steps.evidence.outputs.buildlog }} client=${{ steps.evidence.outputs.clientlog }} screenshots=${{ steps.evidence.outputs.screenshots }} video=${{ steps.evidence.outputs.reviewvideo }} chapters=${{ steps.evidence.outputs.chapters }} fxresults=${{ steps.evidence.outputs.fxresults }} perf=${{ steps.evidence.outputs.perfreplay }} smoke=${{ steps.smoke.outcome }} mods=${{ steps.evidence.outputs.reviewmods }}'
         if: always()
         run: echo 'Evidence is stored as Git blobs. No branch or release was published.'
       - name: Attach build output

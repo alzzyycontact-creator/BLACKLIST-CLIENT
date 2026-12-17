@@ -42,6 +42,8 @@ final class ConstellationModule extends VisualModule {
         int y0 = (int) Math.floor((Gfx.cy - 6) / cell), y1 = (int) Math.floor((Gfx.cy + R * 0.5) / cell);
         int z0 = (int) Math.floor((Gfx.cz - R) / cell), z1 = (int) Math.floor((Gfx.cz + R) / cell);
         List<double[]> nodes = new ArrayList<>(); // x, y, z, edge fade, hue, seed-based twinkle phase
+        int nodeLimit = com.blacklist.render.effect.EffectBudgets.detailLimit(160);
+        scan:
         for (int ix = x0; ix <= x1; ix++) {
             for (int iy = y0; iy <= y1; iy++) {
                 for (int iz = z0; iz <= z1; iz++) {
@@ -55,7 +57,7 @@ final class ConstellationModule extends VisualModule {
                     double d = Math.sqrt(dx * dx + dy * dy + dz * dz);
                     if (d > R || d < 1.5) continue;
                     nodes.add(new double[]{x, y, z, 1 - Math.pow(d / R, 2), Fx.rand(seed, 5), ph});
-                    if (nodes.size() >= 160) break;
+                    if (nodes.size() >= nodeLimit) break scan;
                 }
             }
         }
@@ -64,8 +66,10 @@ final class ConstellationModule extends VisualModule {
             double[] a = nodes.get(i);
             for (int j = i + 1; j < n; j++) {
                 double[] b = nodes.get(j);
-                double d = Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2));
-                if (d > link) continue;
+                double dx = a[0] - b[0], dy = a[1] - b[1], dz = a[2] - b[2];
+                double distanceSquared = dx * dx + dy * dy + dz * dz;
+                if (distanceSquared > link * link) continue;
+                double d = Math.sqrt(distanceSquared);
                 double al = Math.pow(1 - d / link, 1.3) * Math.min(a[3], b[3]) * 0.8;
                 if (al < 0.02) continue;
                 Gfx.line(a[0], a[1], a[2], b[0], b[1], b[2], hw, rgb((a[4] + b[4]) * 0.25), al, al);
