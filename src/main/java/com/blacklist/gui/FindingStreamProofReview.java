@@ -72,6 +72,8 @@ final class FindingStreamProofReview {
                 mc.world.setBlockState(new BlockPos(x + i, 80, z), Blocks.OAK_PLANKS.getDefaultState(), 3);
                 mc.world.setBlockState(new BlockPos(x + i, 81, z), Blocks.CHEST.getDefaultState(), 3);
             }
+            mc.world.setBlockState(new BlockPos(x, 30, z + 2), Blocks.LAVA.getDefaultState(), 3);
+            mc.world.setBlockState(new BlockPos(x + 2, 30, z + 2), Blocks.GRAVEL.getDefaultState(), 3);
             Diagnostics.start("finding-disabled-baseline");
             began = System.nanoTime();
         }
@@ -89,6 +91,8 @@ final class FindingStreamProofReview {
                 for (var module : scanners) require(module.isRuntimeActive(), "Scanner disabled unexpectedly: " + module.getName());
                 require(Integer.parseInt(scanners.get(1).getStatus().split(" ")[0]) > 0, "BlockESP did not discover fixture");
                 require(!scanners.get(0).getStatus().startsWith("0 "), "Base Finder did not discover storage fixture");
+                require(((CaveAnalyzer) scanners.get(3)).surfaceMarkers() >= 2, "Cave surface scan did not find lava/gravel fixtures");
+                BlacklistLog.info("FindingReview", "Cave surface fixture markers: {}", ((CaveAnalyzer) scanners.get(3)).surfaceMarkers());
                 BlacklistLog.info("FindingReview", "PASS: four scanners remain active; fixtures found: {} / {}", scanners.get(0).getStatus(), scanners.get(1).getStatus());
                 report(mc, "finding-enabled.json");
                 scanners.forEach(Module::disable);
@@ -107,6 +111,8 @@ final class FindingStreamProofReview {
             case 4 -> {
                 if (age < 5) return false;
                 require(StreamProofRuntime.active() && StreamProofRuntime.hidingWorldEffects(), "StreamProof X11 overlay did not activate: " + proof.getStatus());
+                require(StreamProofRuntime.presentedSequence() > 0, "Native overlay never presented a frame");
+                BlacklistLog.info("FindingReview", "Native overlay presented frame {}", StreamProofRuntime.presentedSequence());
                 StreamProofRuntime.requestDump("finding-hidden");
                 screenshot = "review-streamproof-hidden.png";
                 next();

@@ -571,6 +571,11 @@ public final class CaveAnalyzer extends BaseModule implements HudElement {
       }
    }
 
+   /** Completed lava/gravel marker count; partial chunks are never published. */
+   public int surfaceMarkers() {
+      return this.lavaCount + this.gravelCount;
+   }
+
    private static boolean lava(BlockState s) {
       return s.getFluidState().isIn(FluidTags.LAVA);
    }

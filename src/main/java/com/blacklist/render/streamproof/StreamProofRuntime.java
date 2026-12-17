@@ -204,6 +204,11 @@ public final class StreamProofRuntime {
         u = List.of();
     }
 
+    /** Last frame actually presented by the native backend, not merely submitted. */
+    public static long presentedSequence() {
+        return G == null ? -1L : G.presentedSequence();
+    }
+
     public static boolean active() {
         return G != null;
     }
