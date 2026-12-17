@@ -292,6 +292,12 @@ public final class StreamProofRuntime {
         return Q;
     }
 
+    /** Route an independent world batch without replaying the shared gizmo list. */
+    public static void worldOverlay(Runnable runnable) {
+        if (Q) h.effects(H, runnable);
+        else runnable.run();
+    }
+
     public static void worldEffects(WorldRenderContext worldRenderContext, Runnable runnable) {
         if (!Q) {
             runnable.run();

@@ -150,7 +150,7 @@ public abstract class BaseModule extends Module {
             return;
         }
         hooked = true;
-        WorldRenderEvents.END_MAIN.register(context -> com.blacklist.render.streamproof.StreamProofRuntime.worldEffects(context, () -> {
+        WorldRenderEvents.END_MAIN.register(context -> com.blacklist.render.streamproof.StreamProofRuntime.worldOverlay(() -> {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.world == null || client.player == null) {
                 return;
