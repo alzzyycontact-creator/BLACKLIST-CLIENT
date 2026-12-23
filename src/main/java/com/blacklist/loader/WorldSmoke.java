@@ -216,6 +216,7 @@ public final class WorldSmoke {
                     ((com.blacklist.module.setting.ModeSetting) kill.styleSetting()).setValue("BL");
                     var fake = LoaderWorkspace.get().getModule(com.blacklist.module.modules.player.FakePlayer.class);
                     ((com.blacklist.module.setting.ModeSetting)fake.getSettings().stream().filter(s -> s.getName().equals("Off Hand")).findFirst().orElseThrow()).setValue("minecraft:air");
+                    ((com.blacklist.module.setting.BooleanSetting)fake.getSettings().stream().filter(s -> s.getName().equals("Immortal")).findFirst().orElseThrow()).setValue(false);
                     fake.setEnabled(true);
                     stage = 41; travelTicks = 0;
                 }
