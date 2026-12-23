@@ -1,0 +1,8 @@
+{
+  "name":"blacklist-discord-bridge",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=22.16"},
+  "scripts":{"start":"node --env-file=.env index.mjs"},
+  "dependencies":{"discord.js":"^14.25.0"}
+}

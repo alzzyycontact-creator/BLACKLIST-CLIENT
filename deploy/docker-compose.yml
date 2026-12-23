@@ -1,0 +1,33 @@
+# BlackList — VPS compose (app + Caddy ters vekil)
+# Kullanım: cp .env.example .env (degerleri doldur) -> docker compose up -d --build
+services:
+  app:
+    build:
+      context: ../website
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - blacklist-data:/data
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  blacklist-data:
+  caddy-data:
+  caddy-config:

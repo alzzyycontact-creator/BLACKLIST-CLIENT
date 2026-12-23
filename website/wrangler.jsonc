@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blacklist-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  // Replace this explicit placeholder with the ID returned by `wrangler d1 create blacklist-web`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blacklist-web",
+      "database_id": "CONFIGURE_BEFORE_DEPLOY",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [
+    { "binding": "DOWNLOADS", "bucket_name": "blacklist-downloads" },
+  ],
+  "vars": {
+    "APP_ORIGIN": "",
+    "DISCORD_CLIENT_ID": "",
+    "DISCORD_GUILD_ID": "",
+    "DISCORD_INVITE_URL": "",
+  },
+  "triggers": { "crons": ["15 * * * *"] },
+  "observability": { "enabled": false },
+}

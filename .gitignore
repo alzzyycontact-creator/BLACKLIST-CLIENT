@@ -25,3 +25,20 @@ Noble-Payload.jar
 # Runtime logs and local compile evidence
 logs/
 EVIDENCE.txt
+
+# Secrets / deployment — gerçek anahtarlar asla Git'e girmez (bkz. infra/README.md)
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+*.local
+infra/backend/.env
+
+# Agent çıktıları (Drive'a yüklenir, Git'e girmez)
+artifacts/
+promo-film/film.mp4
+promo-film/film.wav
+promo-film/film.html
+promo-film/check/
+website/data/
