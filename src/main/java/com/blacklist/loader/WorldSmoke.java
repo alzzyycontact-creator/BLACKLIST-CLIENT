@@ -33,6 +33,7 @@ public final class WorldSmoke {
         }
     }
 
+    private static com.blacklist.module.modules.render.Emotes smokeEmotes;
     private static boolean fogComposed;
     private static boolean containerBrandRendered;
     public static void containerBrandRendered() {
@@ -164,9 +165,10 @@ public final class WorldSmoke {
             BlacklistLog.info("Smoke", "World FOV, Freecam movement and Freelook rotation passed");
             stage = 30;
             travelTicks = 0;
-            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Emotes.class).setEnabled(true);
+            if (smokeEmotes == null) smokeEmotes = new com.blacklist.module.modules.render.Emotes();
+            smokeEmotes.setEnabled(true);
         } else if (stage == 30) {
-            var emotes = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Emotes.class);
+            var emotes = smokeEmotes;
             if (travelTicks == 0) {
                 var slot = (com.blacklist.module.setting.ModeSetting) emotes.getSettings().stream()
                         .filter(s -> s.getName().equals("Slot 1")).findFirst().orElseThrow();
