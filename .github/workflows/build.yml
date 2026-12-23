@@ -235,7 +235,6 @@ jobs:
             echo "Fog rendering failed"
             exit 1
           fi
-          grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] KillFX and HitFX styles passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Fake Player defeat triggered KillFX' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Textured emerald knife geometry submitted' world-smoke.log

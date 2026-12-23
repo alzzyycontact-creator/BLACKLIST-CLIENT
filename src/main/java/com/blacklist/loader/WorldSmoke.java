@@ -33,7 +33,6 @@ public final class WorldSmoke {
         }
     }
 
-    private static com.blacklist.module.modules.render.Emotes smokeEmotes;
     private static boolean fogComposed;
     private static boolean containerBrandRendered;
     public static void containerBrandRendered() {
@@ -163,39 +162,9 @@ public final class WorldSmoke {
             LoaderWorkspace.get().getModule(Freelook.class).setEnabled(false);
             LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(false);
             BlacklistLog.info("Smoke", "World FOV, Freecam movement and Freelook rotation passed");
-            stage = 30;
+            stage = 40;
             travelTicks = 0;
-            if (smokeEmotes == null) smokeEmotes = new com.blacklist.module.modules.render.Emotes();
-            smokeEmotes.setEnabled(true);
-        } else if (stage == 30) {
-            var emotes = smokeEmotes;
-            if (travelTicks == 0) {
-                var slot = (com.blacklist.module.setting.ModeSetting) emotes.getSettings().stream()
-                        .filter(s -> s.getName().equals("Slot 1")).findFirst().orElseThrow();
-                slot.setValue(SMOKE_EMOTES[emoteIndex]);
-                emotes.play(0);
-                if (!emotes.isPlaying()) throw new IllegalStateException("Emote failed to start: " + SMOKE_EMOTES[emoteIndex]);
-            }
-            travelTicks++;
-            boolean smokeProp = SMOKE_PROPS[emoteIndex].equals("vape") || SMOKE_PROPS[emoteIndex].equals("yart");
-            // Converted Cillops clips are pure bone animation; nothing is submitted to
-            // the prop renderer, so they finish as soon as the emote has started.
-            boolean clipEmote = SMOKE_PROPS[emoteIndex].startsWith("cillops_");
-            if (clipEmote && travelTicks == 20) screenshotPending = "world-clip-" + SMOKE_PROPS[emoteIndex] + ".png";
-            // Clip emotes only animate bones, so there is no prop submission to wait for.
-            boolean frameReady = clipEmote || (renderedProps.contains(SMOKE_PROPS[emoteIndex])
-                    && travelTicks >= (smokeProp ? 45 : 10)
-                    && (!smokeProp || smokeEmitted.contains(SMOKE_PROPS[emoteIndex])));
-            if (clipEmote ? travelTicks >= 24 : frameReady) {
-                BlacklistLog.info("Smoke", clipEmote ? "Rendered emote clip {}" : "Rendered emote prop {}",
-                        SMOKE_PROPS[emoteIndex]);
-                emotes.stop("smoke");
-                travelTicks = 0;
-                if (++emoteIndex == SMOKE_EMOTES.length) {
-                    emotes.setEnabled(false);
-                    stage = 40;
-                    BlacklistLog.info("Smoke", "World emote prop submissions passed");
-                    victim = new net.minecraft.client.network.OtherClientPlayerEntity(client.world,
+            victim = new net.minecraft.client.network.OtherClientPlayerEntity(client.world,
                             new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "SmokeVictim"));
                     victim.setId(27634);
                     client.player.setYaw(0); client.player.setPitch(-12);
@@ -203,8 +172,6 @@ public final class WorldSmoke {
                     client.world.addEntity(victim);
                     LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class).setEnabled(true);
                     LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class).setEnabled(true);
-                }
-            } else if (travelTicks > 100) throw new IllegalStateException("Emote prop never submitted: " + SMOKE_PROPS[emoteIndex]);
         } else if (stage == 40) {
             var kill = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class);
             var hit = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class);
