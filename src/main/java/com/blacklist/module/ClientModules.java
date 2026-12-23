@@ -147,6 +147,7 @@ import com.blacklist.module.modules.player.WeatherNotifier;
 import com.blacklist.module.modules.player.SmoothCamera;
 import com.blacklist.module.modules.player.StreamProof;
 import com.blacklist.module.modules.render.AmbientParticles;
+import com.blacklist.module.modules.render.Emotes;
 import com.blacklist.module.modules.render.AntiGhostBlock;
 import com.blacklist.module.modules.render.PearlNameTags;
 import com.blacklist.module.modules.render.Animations;
@@ -311,6 +312,7 @@ public final class ClientModules {
         consumer.accept(new YartHit());
         consumer.accept(new Pets());
         consumer.accept(new CryptoPets());
+        consumer.accept(new Emotes());
         consumer.accept(new ItemESP());
         consumer.accept(new TimeChanger());
         consumer.accept(new Animations());
