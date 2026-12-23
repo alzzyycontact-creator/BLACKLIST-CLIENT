@@ -284,13 +284,6 @@ public final class WorldSmoke {
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
-                // smokeModuleTogglePoint's Eclipse branch lands on the first card
-                // body, not its switch; exercise the hit zone in Classic layout,
-                // whose switch geometry the helper computes. One frame lets the
-                // layout metrics refresh before the click test below.
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Classic Menu";
-            }
-            if (travelTicks == 12 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
                 gui.smokeModernShowcase();
             }
