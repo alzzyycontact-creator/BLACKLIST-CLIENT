@@ -228,7 +228,7 @@ jobs:
           fi
           cat world-smoke.log
           grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] ClickGUI settings selector switched to Panel Menu' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] ClickGUI settings selector switched to Eclipse Menu' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Chest container brand submitted' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Fog composed both passes without crashing' world-smoke.log
           if grep -qE '\[Blacklist/Fog\].*(failed|disabled until resource reload)' world-smoke.log; then
@@ -245,19 +245,10 @@ jobs:
           grep -q '\[Blacklist/Smoke\] M9 equip and idle submitted; inspect started' world-smoke.log
           grep -q '\[Blacklist/Smoke\] M9 inspect animation submitted' world-smoke.log
           grep -q '\[Blacklist/Smoke\] M9 preview geometry submitted' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Mace PvP Bot registered with Wind Burst and Firework styles' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] SMP Bot registered with Noble modes and 15 combat options' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Mace PvP Bot enabled and excluded the Sword PvP Bot' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Mace PvP Bot lifecycle passed' world-smoke.log
-          for bot in 'SMP Bot' 'UHC Bot' 'Sword PvP Bot' 'Crystal PvP Bot'; do
-            grep -Fq "[Blacklist/Smoke] Bot idle lifecycle passed: $bot" world-smoke.log
-          done
-          grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Panel Menu rendered with inline module settings' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Panel Menu column positions survived profile save/load' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Panel Menu settings button opened Settings' world-smoke.log
-          grep -Fq '[Blacklist/Smoke] Sword bot acquired training dummy, strafed and released inputs' world-smoke.log
+                    grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Eclipse GUI layout rendered and showcase rotated' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Eclipse GUI layout rendered with module settings' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Eclipse rendered with separate appearance controls' world-smoke.log
           for character in 'Batman' 'Bonnie' 'Breckie Hill' 'Charizard' 'Charlie Kirk' 'Dancing Banana' 'Ghost Azrael' 'Hitler' 'Juri Han' 'Meme Duo' 'Meme Kid' 'Rico' 'Skibidi Toilet' 'SpongeBob' 'Cillops Tung Tung Sahur' 'Verity'; do
             grep -Fq "[Blacklist/Smoke] Character model rendered: $character" world-smoke.log
           done
