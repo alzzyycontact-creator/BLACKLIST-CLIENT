@@ -284,6 +284,11 @@ public final class WorldSmoke {
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
+                // Fresh Eclipse opens on the category home; the module list (and
+                // its toggle hit zones) only renders on the Modules page.
+                gui.smokeOpenModulesPage();
+            }
+            if (travelTicks == 14 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
                 gui.smokeModernShowcase();
             }

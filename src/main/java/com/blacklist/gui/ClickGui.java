@@ -383,6 +383,10 @@ implements WorkspaceHost {
     }
 
     /** Exercise the rendered switch hit zone through the real GUI transform. */
+    public void smokeOpenModulesPage() {
+        if (Boolean.getBoolean("blacklist.smoke.world") && this.isModern()) this.modern.smokeOpenModulesPage();
+    }
+
     public void smokeModernModuleInput() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Modern input smoke unavailable");
         Module module = this.modern.smokeModuleToggleTarget();

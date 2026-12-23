@@ -2246,6 +2246,11 @@ final class ModernGuiController {
         }
     }
 
+    void smokeOpenModulesPage() {
+        bridge.openPage("Modules");
+        smokeToggleReady = false;
+    }
+
     Module smokeModuleToggleTarget() {
         if (isPanelsLayout(MenuServices.preferences())) {
             throw new IllegalStateException("Module toggle smoke targets Liquid Glass");
