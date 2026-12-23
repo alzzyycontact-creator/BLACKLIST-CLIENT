@@ -383,6 +383,14 @@ implements WorkspaceHost {
     }
 
     /** Exercise the rendered switch hit zone through the real GUI transform. */
+    public boolean smokeNocturneHome() {
+        return Boolean.getBoolean("blacklist.smoke.world") && this.isModern() && this.modern.smokeNocturneHome();
+    }
+
+    public void smokeClickFirstCategory() {
+        if (Boolean.getBoolean("blacklist.smoke.world") && this.isModern()) this.modern.smokeClickFirstCategory();
+    }
+
     public void smokeOpenModulesPage() {
         if (Boolean.getBoolean("blacklist.smoke.world") && this.isModern()) this.modern.smokeOpenModulesPage();
     }

@@ -508,6 +508,11 @@ final class ModernGuiController {
                         bridge.setCategory(cat); nocturneHome = false; modalInspectorOpen = false; glassListScroll = 0;
                     }, null);
                 } else {
+                    if (!smokeToggleReady) {
+                        smokeToggleX = x + cardW - 20.5;
+                        smokeToggleY = y + 15.5;
+                        smokeToggleReady = true;
+                    }
                     String name = (enabled ? "✓ " : "") + mod.getDisplayName();
                     FontManager.uiDraw(ctx, FontManager.uiEllipsis(name, cardW - 42, FontManager.Role.MODULE), x + 9, y + 7, 0xFFEEEEF2, FontManager.Role.MODULE);
                     FontManager.uiDraw(ctx, FontManager.uiEllipsis(mod.getDescription(), cardW - 42, FontManager.Role.HELP), x + 9, y + 19, 0xFFA6A6AF, FontManager.Role.HELP);
@@ -2249,6 +2254,32 @@ final class ModernGuiController {
     void smokeOpenModulesPage() {
         bridge.openPage("Modules");
         smokeToggleReady = false;
+        if (isNocturne(MenuServices.preferences())) {
+            nocturneHome = false;
+            modalInspectorOpen = false;
+            glassListScroll = 0;
+        }
+    }
+
+    boolean smokeNocturneHome() {
+        return nocturneHome;
+    }
+
+    void smokeClickFirstCategory() {
+        int gap = 6, columns = 2, cardW = (glassListW - gap) / 2, cardH = 34;
+        double cx = glassListX + cardW / 2.0;
+        double cy = glassListY + cardH / 2.0 - glassListScroll;
+        addClippedHitZoneForSmoke(cx, cy);
+    }
+
+    private void addClippedHitZoneForSmoke(double cx, double cy) {
+        hitZones.add(new HitZone((int) cx - 10, (int) cy - 8, 20, 16, () -> {
+            bridge.setCategory(bridge.visibleCategories().getFirst());
+            nocturneHome = false;
+            modalInspectorOpen = false;
+            glassListScroll = 0;
+            smokeToggleReady = false;
+        }, null));
     }
 
     Module smokeModuleToggleTarget() {

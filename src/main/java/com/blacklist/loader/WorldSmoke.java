@@ -284,11 +284,16 @@ public final class WorldSmoke {
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
-                // Fresh Eclipse opens on the category home; the module list (and
-                // its toggle hit zones) only renders on the Modules page.
+                // Fresh Eclipse opens on the Modules page's category home; module
+                // cards (and their toggle hit zones) only render after a category
+                // is picked. Click the first category card through the real path.
                 gui.smokeOpenModulesPage();
             }
-            if (travelTicks == 14 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
+            if (travelTicks == 12 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui
+                    && gui.smokeNocturneHome()) {
+                gui.smokeClickFirstCategory();
+            }
+            if (travelTicks == 16 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
                 gui.smokeModernShowcase();
             }
