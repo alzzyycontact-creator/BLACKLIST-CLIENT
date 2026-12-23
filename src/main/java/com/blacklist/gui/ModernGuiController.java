@@ -129,6 +129,8 @@ final class ModernGuiController {
     private int glassListScroll;
     private int glassListContentH;
     private int glassListX, glassListY, glassListW, glassListH;
+    private double smokeToggleX, smokeToggleY;
+    private boolean smokeToggleReady;
     private int glassInspectorX, glassInspectorY, glassInspectorW, glassInspectorH;
     private boolean glassInspectorActive;
 
@@ -869,9 +871,19 @@ final class ModernGuiController {
             }
             int rowY = listTop + 2 - glassListScroll;
             MenuPreferences prefs = MenuServices.preferences();
+            boolean firstRow = true;
             for (Module mod : modules) {
                 if (rowY + cardH >= listTop && rowY <= listBottom) {
                     renderGlassModuleCard(ctx, mod, x + 6, rowY, w - 12, cardH, mouseX, mouseY, acc, light, prefs, listTop, listBottom);
+                    if (firstRow) {
+                        // First card switch centre, recorded from the real render
+                        // geometry so the smoke click lands on the rendered switch
+                        // in every modern layout (swX = x+6 + (w-12) - 24 - 7).
+                        smokeToggleX = x + w - 25;
+                        smokeToggleY = rowY + 16.5;
+                        smokeToggleReady = true;
+                        firstRow = false;
+                    }
                 }
                 rowY += pitch;
             }
@@ -2248,6 +2260,7 @@ final class ModernGuiController {
             throw new IllegalStateException("Module toggle smoke targets Liquid Glass");
         }
         glassListScroll = 0;
+        if (smokeToggleReady) return new double[]{smokeToggleX, smokeToggleY};
         int cardX = glassListX + 6;
         int cardY = glassListY + 28;
         int cardW = glassListW - 12;
