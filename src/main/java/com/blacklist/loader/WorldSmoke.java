@@ -45,7 +45,7 @@ public final class WorldSmoke {
     private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "cillops_flying", "cillops_boogie", "cillops_idle"};
     private static final java.util.Set<String> renderedProps = new java.util.HashSet<>();
     private static int emoteIndex;
-    private static final String[] FINISHERS = {"Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand", "Soul Burst", "Random"};
+    private static final String[] FINISHERS = {"Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Soul Burst", "Random"};
     private static final String[] HIT_PRESETS = {"Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"};
     private static int effectIndex;
     private static boolean finisherDrawn;
@@ -237,8 +237,7 @@ public final class WorldSmoke {
             if (effectIndex == 5 && finisherDrawn && travelTicks >= 4) kill.clear();
             if (effectIndex == 5 && paperDrawn && travelTicks == 10) screenshotPending = "world-hit-bl.png";
             if (FINISHERS[effectIndex].equals("Soul Extraction") && travelTicks == 35) screenshotPending = "world-kill-soul.png";
-            if (FINISHERS[effectIndex].equals("Portal Hand") && travelTicks == 35) screenshotPending = "world-kill-portal.png";
-            int minimumTicks = FINISHERS[effectIndex].equals("BL") || FINISHERS[effectIndex].equals("Soul Extraction") || FINISHERS[effectIndex].equals("Portal Hand") ? 45 : (effectIndex == 5 ? 16 : 8);
+            int minimumTicks = FINISHERS[effectIndex].equals("BL") || FINISHERS[effectIndex].equals("Soul Extraction") ? 45 : (effectIndex == 5 ? 16 : 8);
             if (travelTicks >= minimumTicks && finisherDrawn && (effectIndex != 5 || paperDrawn)) {
                 BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
                 travelTicks = 0;

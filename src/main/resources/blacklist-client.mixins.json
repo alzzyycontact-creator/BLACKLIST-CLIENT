@@ -75,6 +75,7 @@
         "BlockBreakParticleMixin",
         "CameraMixin",
         "ChatScreenMixin",
+        "ScreenTickMixin",
         "ClientPlayerEntityMixin",
         "NoFallMovementMixin",
         "JesusCollisionMixin",

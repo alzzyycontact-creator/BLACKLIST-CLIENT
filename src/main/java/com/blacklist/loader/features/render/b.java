@@ -168,7 +168,6 @@ implements KillFinishers {
             n2 = -50360;
         }
         if (j2 == w3.j.SOUL_ARC || j2 == w3.j.SOUL_BURST) { n3 = 0xff44d8ee; n2 = 0xffcefaff; }
-        if (j2 == w3.j.PORTAL_HAND) { n3 = 0xff8138d3; n2 = 0xffd4a0ff; }
         if (options.colors().equals("Custom")) {
             n3 = options.primary();
             n2 = options.secondary();
@@ -199,7 +198,6 @@ implements KillFinishers {
             return switch (string) {
                 case "Soul Extraction" -> w3.j.SOUL_ARC;
                 case "Soul Burst" -> w3.j.SOUL_BURST;
-                case "Portal Hand" -> w3.j.PORTAL_HAND;
                 case "Execution" -> w3.j.b;
                 case "Singularity" -> w3.j.T;
                 case "BL" -> w3.j.l;
@@ -251,7 +249,7 @@ implements KillFinishers {
             default: {
                 throw new MatchException(null, null);
             }
-            case SOUL_ARC, SOUL_BURST, PORTAL_HAND: {
+            case SOUL_ARC, SOUL_BURST: {
                 xArray = new x[]{new x(1.0, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 0.85f)};
                 break;
             }

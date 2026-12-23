@@ -37,10 +37,6 @@ public final class wj {
                 NewFinishers.soul(render3D, w32, d2, n2, n3, d4);
                 break;
             }
-            case PORTAL_HAND: {
-                NewFinishers.portal(render3D, w32, d2, n2, n3, d4, bl);
-                break;
-            }
             case b: {
                 wj.v(render3D, w32, nArray, d2, n2, n3, d4);
                 break;

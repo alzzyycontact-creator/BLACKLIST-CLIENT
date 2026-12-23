@@ -45,7 +45,16 @@ public final class SettingValues {
             return normalized;
         }
         if (bl && !jsonPrimitive.isNumber()) {
-            throw new IllegalArgumentException("Expected number");
+            Integer hexColor = SettingValues.parseHexColor(setting, jsonPrimitive);
+            if (hexColor == null) {
+                throw new IllegalArgumentException("Expected number");
+            }
+            if (setting instanceof NumberSetting) {
+                NumberSetting numberSetting = (NumberSetting)setting;
+                double value = hexColor.doubleValue();
+                return Math.max(numberSetting.getMin(), Math.min(numberSetting.getMax(), value));
+            }
+            return hexColor;
         }
         double d = jsonPrimitive.getAsDouble();
         if (!Double.isFinite(d)) {
@@ -54,7 +63,9 @@ public final class SettingValues {
         if (setting instanceof NumberSetting) {
             NumberSetting numberSetting = (NumberSetting)setting;
             if (bl && (d < numberSetting.getMin() || d > numberSetting.getMax())) {
-                throw new IllegalArgumentException("Setting outside range");
+                // Clamp legacy/out-of-range saved values into the valid range
+                // instead of discarding the setting back to its default.
+                return Math.max(numberSetting.getMin(), Math.min(numberSetting.getMax(), d));
             }
             return d;
         }
@@ -66,6 +77,29 @@ public final class SettingValues {
             throw new IllegalArgumentException("Invalid keybind");
         }
         return n;
+    }
+
+    // Legacy configs sometimes stored colors as "#RRGGBB"/"AARRGGBB" strings.
+    // Only unambiguous 6/8-digit hex is converted; anything else stays invalid.
+    private static Integer parseHexColor(Setting<?> setting, JsonPrimitive jsonPrimitive) {
+        if (setting instanceof KeybindSetting || !jsonPrimitive.isString()) {
+            return null;
+        }
+        String raw = jsonPrimitive.getAsString().trim();
+        if (raw.startsWith("#")) {
+            raw = raw.substring(1);
+        }
+        try {
+            if (raw.matches("[0-9a-fA-F]{6}")) {
+                return 0xFF000000 | Integer.parseInt(raw, 16);
+            }
+            if (raw.matches("[0-9a-fA-F]{8}")) {
+                return (int)Long.parseLong(raw, 16);
+            }
+        } catch (NumberFormatException ignored) {
+            return null;
+        }
+        return null;
     }
 
     public static void apply(Setting setting, JsonElement jsonElement) {
