@@ -80,7 +80,7 @@ public final class TourSmoke {
                 case 9 -> tickChat(client, phaseT, totalT);
                 default -> {
                     releaseKeys(client);
-                    BlacklistLog.info("Tour", "PASS: guided tour completed in {:.1f}s", totalT);
+                    BlacklistLog.info("Tour", "PASS: guided tour completed in {}s", (long)totalT);
                     phase = -2;
                     client.scheduleStop();
                 }
@@ -91,8 +91,8 @@ public final class TourSmoke {
     }
 
     private static void advance(MinecraftClient client, int next, String what) {
-        BlacklistLog.info("Tour", "Phase {} ({}) -> {} at {:.1f}s", phase, what, next,
-                (System.nanoTime() - tourStart) / 1_000_000_000.0);
+        BlacklistLog.info("Tour", "Phase {} ({}) -> {} at {}s", phase, what, next,
+                (System.nanoTime() - tourStart) / 1_000_000_000L);
         phase = next;
         phaseStart = System.nanoTime();
         ticks = 0;
@@ -127,11 +127,11 @@ public final class TourSmoke {
             }
             return;
         }
-        if (phaseT > 26.0) {
+        if (phaseT > 34.0) {
             clickMenuButton(client, menu, "Wallpaper");
             if (client.currentScreen instanceof MenuWallpaperScreen) {
                 advance(client, 1, "wallpaper");
-            } else if (phaseT > 32.0) {
+            } else if (phaseT > 40.0) {
                 throw new IllegalStateException("Wallpaper pill did not open MenuWallpaperScreen");
             }
         }
@@ -146,7 +146,7 @@ public final class TourSmoke {
             return;
         }
         wander(client, totalT);
-        goBack(client, phaseT, 16.0);
+        goBack(client, phaseT, 22.0);
         if (client.currentScreen == menu) {
             advance(client, 2, "accounts");
         }
@@ -164,7 +164,7 @@ public final class TourSmoke {
             return;
         }
         wander(client, totalT);
-        goBack(client, phaseT, 14.0);
+        goBack(client, phaseT, 18.0);
         if (client.currentScreen == menu) {
             advance(client, 3, "settings");
         }
@@ -208,7 +208,7 @@ public final class TourSmoke {
             BlacklistLog.info("Tour", "Eclipse GUI in menu; Hit Ring enabled for the world segment");
         }
         wander(client, totalT);
-        if (phaseT > 20.0) {
+        if (phaseT > 26.0) {
             client.setScreen(menu);
             advance(client, 4, "create-world");
         }
@@ -251,7 +251,7 @@ public final class TourSmoke {
         if (ticks % 40 == 0) {
             client.player.swingHand(Hand.MAIN_HAND);
         }
-        if (phaseT > 45.0) {
+        if (phaseT > 58.0) {
             advance(client, 6, "world-gui");
         }
     }
@@ -263,7 +263,7 @@ public final class TourSmoke {
             BlacklistLog.info("Tour", "Eclipse GUI in world; Party Hat enabled for third person");
         }
         wander(client, totalT);
-        if (phaseT > 22.0) {
+        if (phaseT > 28.0) {
             client.setScreen(null);
             advance(client, 7, "third-person");
         }
@@ -296,7 +296,7 @@ public final class TourSmoke {
         if (ticks % 55 == 0) {
             client.player.swingHand(Hand.MAIN_HAND);
         }
-        if (phaseT > 40.0) {
+        if (phaseT > 50.0) {
             advance(client, 8, "sky");
         }
     }
@@ -315,7 +315,7 @@ public final class TourSmoke {
         if (ticks % 90 < 12 && ticks % 6 == 0) {
             client.player.swingHand(Hand.MAIN_HAND);
         }
-        if (phaseT > 30.0) {
+        if (phaseT > 36.0) {
             advance(client, 9, "chat");
         }
     }
@@ -325,7 +325,7 @@ public final class TourSmoke {
             client.setScreen(new ChatScreen("", false));
         }
         wander(client, totalT);
-        if (phaseT > 12.0) {
+        if (phaseT > 14.0) {
             advance(client, 10, "end");
         }
     }
