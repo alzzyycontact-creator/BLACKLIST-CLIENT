@@ -185,13 +185,14 @@ implements DashboardScreen, ClientInterfaceScreen {
         }, this.W.open()));
         this.T = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Later"), MainMenuButton.Kind.QUIET, MenuServices::updateLater, this.W.later()));
         // Bottom quick bar: Resource Packs / Shaders / Screenshots / Music / Support.
-        String[] barLabels = {"Resource Packs", "Shaders", "Screenshots", "Music", "Support"};
-        String[] barIcons = {"folder", "sparkles", "eye", "music", "shield"};
+        String[] barLabels = {"Resource Packs", "Shaders", "Screenshots", "Wallpaper", "Accounts", "Support"};
+        String[] barIcons = {"folder", "sparkles", "eye", "paintbrush", "user", "shield"};
         Runnable[] barActions = {
                 () -> this.client.setScreen(new MenuResourcePacksScreen((Screen)this)),
                 () -> this.client.setScreen(new MenuShadersScreen((Screen)this)),
                 () -> this.client.setScreen(new MenuScreenshotsScreen((Screen)this)),
-                () -> this.client.setScreen(new MenuMusicScreen((Screen)this)),
+                () -> this.client.setScreen(new MenuWallpaperScreen((Screen)this)),
+                () -> this.client.setScreen(new OfflineAccountScreen((Screen)this, null)),
                 () -> this.V(ClickGui.settings(this, "Home"))
         };
         FontManager.Role barRole = FontManager.Role.MODULE;
@@ -224,24 +225,29 @@ implements DashboardScreen, ClientInterfaceScreen {
             barX += barWidths[i] + barGap;
         }
         // QUICK CONNECT panel (top-right): first saved server + connect/add/remove.
-        // Hidden on narrow windows where it would cover the home panel.
-        if (this.width < 700) { this.H(); return; }
+        // Compresses next to the home panel on narrow windows; hidden only
+        // on very small ones where there is no room for both.
         this.quickServers = new ServerList(this.client);
         try {
             this.quickServers.loadFile();
         } catch (RuntimeException ignored) {
         }
         this.refreshQuickServer();
-        int qw = 232, qx = this.width - 16 - qw, qy = 16;
-        MainMenuButton connectBtn = new MainMenuButton(Text.literal("CONNECT"), MainMenuButton.Kind.PRIMARY, this::quickConnect, new MainMenuLayout.Box(qx + 10, qy + 54, 106, 24));
-        this.addDrawableChild(connectBtn);
-        connectBtn.content = ctx -> this.drawQuickButton(ctx, connectBtn, "CONNECT", true);
-        MainMenuButton addBtn = new MainMenuButton(Text.literal("+ Add"), MainMenuButton.Kind.QUIET, this::quickAdd, new MainMenuLayout.Box(qx + 122, qy + 54, 62, 24));
-        this.addDrawableChild(addBtn);
-        addBtn.content = ctx -> this.drawQuickButton(ctx, addBtn, "+ Add", false);
-        MainMenuButton trashBtn = new MainMenuButton(Text.literal("Remove server"), MainMenuButton.Kind.QUIET, this::quickRemove, new MainMenuLayout.Box(qx + 190, qy + 54, 32, 24));
-        this.addDrawableChild(trashBtn);
-        trashBtn.content = ctx -> this.drawTrashGlyph(ctx, trashBtn);
+        if (this.width >= 400) {
+            int qw = this.quickWidth();
+            int qx = this.width - 16 - qw, qy = 16;
+            int connectW = qw - 110;
+            MainMenuButton connectBtn = new MainMenuButton(Text.literal("CONNECT"), MainMenuButton.Kind.PRIMARY, this::quickConnect, new MainMenuLayout.Box(qx + 8, qy + 54, connectW, 24));
+            this.addDrawableChild(connectBtn);
+            connectBtn.content = ctx -> this.drawQuickButton(ctx, connectBtn, "CONNECT", true);
+            MainMenuButton addBtn = new MainMenuButton(Text.literal("+ Add"), MainMenuButton.Kind.QUIET, this::quickAdd, new MainMenuLayout.Box(qx + 14 + connectW, qy + 54, 54, 24));
+            this.addDrawableChild(addBtn);
+            addBtn.content = ctx -> this.drawQuickButton(ctx, addBtn, "+ Add", false);
+            MainMenuButton trashBtn = new MainMenuButton(Text.literal("Remove server"), MainMenuButton.Kind.QUIET, this::quickRemove, new MainMenuLayout.Box(qx + 74 + connectW, qy + 54, 26, 24));
+            this.addDrawableChild(trashBtn);
+            trashBtn.content = ctx -> this.drawTrashGlyph(ctx, trashBtn);
+        }
+        MenuWallpaperScreen.ensureBundledWallpaper(this.client);
         this.H();
         BlacklistLog.debug("Menu", "Text navigation initialized at {}x{}; bordered labels, Realms under Multiplayer, direct Minecraft options", this.width, this.height);
     }
@@ -283,9 +289,15 @@ implements DashboardScreen, ClientInterfaceScreen {
         FontManager.uiDraw(ctx, "Minecraft 1.21.11 | BlackList Engine", p.x() + 12, p.y() + p.height() - 22, 0xFF8E8A9C, FontManager.Role.HELP);
     }
 
+    private int quickWidth() {
+        int panelRight = this.n.panel().x() + this.n.panel().width();
+        return Math.max(180, Math.min(232, this.width - 16 - panelRight - 12));
+    }
+
     private void drawQuickConnect(DrawContext ctx) {
-        if (this.width < 700) return;
-        int qw = 232, qx = this.width - 16 - qw, qy = 16;
+        if (this.width < 400) return;
+        int qw = this.quickWidth();
+        int qx = this.width - 16 - qw, qy = 16;
         GlassUi.round(ctx, qx, qy, qw, 88, 10, 0xE61B1B21);
         RoundedUi.rim(ctx, qx, qy, qw, 88, 10, 0xFF4E4A5C, 0xFF23222B);
         FontManager.uiDraw(ctx, "QUICK CONNECT", qx + 12, qy + 10, 0xFF8E8A9C, FontManager.Role.HELP);
@@ -317,16 +329,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         GlassUi.round(ctx, x, y, w, h, 13, ColorUtil.alpha(0xCC1D1D24, op));
         RoundedUi.rim(ctx, x, y, w, h, 13, ColorUtil.alpha(0xFF55525F, op * (.5 + .5 * hov)), ColorUtil.alpha(0xFF2A2933, op));
         int ink = ColorUtil.alpha(0xFFD8D4E2, op);
-        if (icon.equals("music")) {
-            float nx = x + 13, ny = y + (h - 12) / 2.0f;
-            Render2D.line(ctx, nx + 3, ny + 9, nx + 3, ny + 1, 1.1f, ink);
-            Render2D.line(ctx, nx + 8, ny + 9, nx + 8, ny + 2, 1.1f, ink);
-            Render2D.line(ctx, nx + 3, ny + 1, nx + 8, ny + 2, 1.4f, ink);
-            Render2D.rect(ctx, (int) nx, (int) (ny + 8), 4, 3, ink);
-            Render2D.rect(ctx, (int) (nx + 5), (int) (ny + 8), 4, 3, ink);
-        } else {
-            UiIcons.draw(ctx, UiIcons.named(icon), x + 12, y + (h - 12) / 2, 12, ink);
-        }
+        UiIcons.draw(ctx, UiIcons.named(icon), x + 12, y + (h - 12) / 2, 12, ink);
         FontManager.uiDraw(ctx, label, x + 30, y + (role == FontManager.Role.MODULE ? (h - 10) / 2 : (h - 9) / 2), ColorUtil.alpha(0xFFF0EDF5, op), role);
     }
 
@@ -442,7 +445,8 @@ implements DashboardScreen, ClientInterfaceScreen {
             this.q(drawContext, (float)this.width / 2.0f, (float)((double)this.height * 0.48 + Math.clamp((double)this.height * 0.16, 30.0, 86.0) / 2.0 + 14.0), Math.min(1.65f, this.n.brandScale() + 0.15f), pose.alpha());
         }
         boolean launchSequence = Boolean.getBoolean("blacklist.launch.sequence");
-        this.b.draw(drawContext, this.n, this.C, this.r, n, n2, this.l2(), this.l().cinematicMenu || launchSequence);
+        // No character preview on the home screen: the photo-style layout
+        // keeps only the landscape backdrop behind the panel.
         if (launchSequence && !this.launchBackgroundShown && this.C.active()) {
             this.launchBackgroundShown = true;
             BlacklistLog.info("Menu", "Launch sequence: character background and native navigation revealed", new Object[0]);
@@ -460,7 +464,7 @@ implements DashboardScreen, ClientInterfaceScreen {
             this.drawQuickConnect(drawContext);
         }
         super.render(drawContext, bl ? n : -1, bl ? n2 : -1, f);
-        this.b.drawCarried(drawContext);
+        // (carried character layer removed with the preview)
         drawMenuIdentity(drawContext, n, n2);
         if (this.b.held()) {
             drawContext.setCursor(StandardCursors.RESIZE_ALL);
