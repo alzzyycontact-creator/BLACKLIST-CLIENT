@@ -186,7 +186,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         this.T = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Later"), MainMenuButton.Kind.QUIET, MenuServices::updateLater, this.W.later()));
         // Bottom quick bar: Resource Packs / Shaders / Screenshots / Music / Support.
         String[] barLabels = {"Resource Packs", "Shaders", "Screenshots", "Music", "Support"};
-        String[] barIcons = {"inventory", "sparkles", "eye", "music", "info"};
+        String[] barIcons = {"folder", "sparkles", "eye", "music", "shield"};
         Runnable[] barActions = {
                 () -> this.client.setScreen(new MenuResourcePacksScreen((Screen)this)),
                 () -> this.client.setScreen(new MenuShadersScreen((Screen)this)),
@@ -194,23 +194,38 @@ implements DashboardScreen, ClientInterfaceScreen {
                 () -> this.client.setScreen(new MenuMusicScreen((Screen)this)),
                 () -> this.V(ClickGui.settings(this, "Home"))
         };
-        int barTotal = 0;
+        FontManager.Role barRole = FontManager.Role.MODULE;
+        int barPad = 44, barGap = 8;
         int[] barWidths = new int[barLabels.length];
+        int barTotal = 0;
         for (int i = 0; i < barLabels.length; i++) {
-            barWidths[i] = FontManager.uiWidth(barLabels[i], FontManager.Role.MODULE) + 44;
-            barTotal += barWidths[i] + 8;
+            barWidths[i] = FontManager.uiWidth(barLabels[i], barRole) + barPad;
+            barTotal += barWidths[i] + barGap;
         }
-        int barX = Math.max(8, (this.width - (barTotal - 8)) / 2);
+        if (barTotal - barGap > this.width - 16) {
+            barRole = FontManager.Role.HELP;
+            barPad = 30;
+            barGap = 6;
+            barTotal = 0;
+            for (int i = 0; i < barLabels.length; i++) {
+                barWidths[i] = FontManager.uiWidth(barLabels[i], barRole) + barPad;
+                barTotal += barWidths[i] + barGap;
+            }
+        }
+        final FontManager.Role pillRole = barRole;
+        int barX = Math.max(4, (this.width - (barTotal - barGap)) / 2);
         int barY = this.height - 38;
         for (int i = 0; i < barLabels.length; i++) {
             final String label = barLabels[i];
             final String icon = barIcons[i];
             MainMenuButton pill = new MainMenuButton(Text.literal(label), MainMenuButton.Kind.QUIET, barActions[i], new MainMenuLayout.Box(barX, barY, barWidths[i], 26));
             this.addDrawableChild(pill);
-            pill.content = ctx -> this.drawBottomPill(ctx, pill, label, icon);
-            barX += barWidths[i] + 8;
+            pill.content = ctx -> this.drawBottomPill(ctx, pill, label, icon, pillRole);
+            barX += barWidths[i] + barGap;
         }
         // QUICK CONNECT panel (top-right): first saved server + connect/add/remove.
+        // Hidden on narrow windows where it would cover the home panel.
+        if (this.width < 700) { this.H(); return; }
         this.quickServers = new ServerList(this.client);
         try {
             this.quickServers.loadFile();
@@ -265,6 +280,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     private void drawQuickConnect(DrawContext ctx) {
+        if (this.width < 700) return;
         int qw = 232, qx = this.width - 16 - qw, qy = 16;
         GlassUi.round(ctx, qx, qy, qw, 88, 10, 0xE61B1B21);
         RoundedUi.rim(ctx, qx, qy, qw, 88, 10, 0xFF4E4A5C, 0xFF23222B);
@@ -291,14 +307,23 @@ implements DashboardScreen, ClientInterfaceScreen {
         FontManager.uiDraw(ctx, label, x + (w - tw) / 2, y + (h - 10) / 2, ColorUtil.alpha(0xFFE8E5F0, op), FontManager.Role.HELP);
     }
 
-    private void drawBottomPill(DrawContext ctx, MainMenuButton button, String label, String icon) {
+    private void drawBottomPill(DrawContext ctx, MainMenuButton button, String label, String icon, FontManager.Role role) {
         int x = button.getX(), y = button.getY(), w = button.getWidth(), h = button.getHeight();
         double hov = button.highlight(), op = button.opacity();
         GlassUi.round(ctx, x, y, w, h, 13, ColorUtil.alpha(0xCC1D1D24, op));
         RoundedUi.rim(ctx, x, y, w, h, 13, ColorUtil.alpha(0xFF55525F, op * (.5 + .5 * hov)), ColorUtil.alpha(0xFF2A2933, op));
         int ink = ColorUtil.alpha(0xFFD8D4E2, op);
-        UiIcons.draw(ctx, UiIcons.named(icon), x + 12, y + (h - 12) / 2, 12, ink);
-        FontManager.uiDraw(ctx, label, x + 30, y + (h - 10) / 2, ColorUtil.alpha(0xFFF0EDF5, op), FontManager.Role.MODULE);
+        if (icon.equals("music")) {
+            float nx = x + 13, ny = y + (h - 12) / 2.0f;
+            Render2D.line(ctx, nx + 3, ny + 9, nx + 3, ny + 1, 1.1f, ink);
+            Render2D.line(ctx, nx + 8, ny + 9, nx + 8, ny + 2, 1.1f, ink);
+            Render2D.line(ctx, nx + 3, ny + 1, nx + 8, ny + 2, 1.4f, ink);
+            Render2D.rect(ctx, (int) nx, (int) (ny + 8), 4, 3, ink);
+            Render2D.rect(ctx, (int) (nx + 5), (int) (ny + 8), 4, 3, ink);
+        } else {
+            UiIcons.draw(ctx, UiIcons.named(icon), x + 12, y + (h - 12) / 2, 12, ink);
+        }
+        FontManager.uiDraw(ctx, label, x + 30, y + (role == FontManager.Role.MODULE ? (h - 10) / 2 : (h - 9) / 2), ColorUtil.alpha(0xFFF0EDF5, op), role);
     }
 
     private void drawQuickButton(DrawContext ctx, MainMenuButton button, String label, boolean accent) {
