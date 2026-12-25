@@ -62,10 +62,9 @@ import net.minecraft.client.realms.gui.screen.RealmsMainScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
-import net.minecraft.client.gui.screen.pack.ResourcePackScreen;
 import net.minecraft.client.network.ServerAddress;
 import net.minecraft.client.network.ServerInfo;
-import net.minecraft.client.network.ServerList;
+import net.minecraft.client.option.ServerList;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.gui.navigation.GuiNavigationType;
 
@@ -189,7 +188,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         String[] barLabels = {"Resource Packs", "Shaders", "Screenshots", "Music", "Support"};
         String[] barIcons = {"inventory", "sparkles", "eye", "music", "info"};
         Runnable[] barActions = {
-                () -> this.client.setScreen(new ResourcePackScreen((Screen)this, this.client.options)),
+                () -> this.client.setScreen(new MenuResourcePacksScreen((Screen)this)),
                 () -> this.client.setScreen(new MenuShadersScreen((Screen)this)),
                 () -> this.client.setScreen(new MenuScreenshotsScreen((Screen)this)),
                 () -> this.client.setScreen(new MenuMusicScreen((Screen)this)),

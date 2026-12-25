@@ -6,7 +6,7 @@ import java.lang.invoke.MethodType;
 import net.fabricmc.loader.api.FabricLoader;
 
 /** True while an Iris shader pack is active; Vamp's screen effects stand down so the two never fight. */
-final class ShaderPackCheck {
+public final class ShaderPackCheck {
    private static final MethodHandle IS_IN_USE = resolve();
 
    private ShaderPackCheck() {

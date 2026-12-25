@@ -6,7 +6,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.network.ServerInfo;
-import net.minecraft.client.network.ServerList;
+import net.minecraft.client.option.ServerList;
 import net.minecraft.text.Text;
 
 /** Minimal add-server form used by the home Quick Connect panel. */
@@ -41,8 +41,8 @@ public final class QuickAddServerScreen extends Screen {
                 return;
             }
             if (name.isEmpty()) name = address;
-            ServerInfo info = new ServerInfo(name, address, ServerInfo.Type.NETWORK);
-            servers.add(info);
+            ServerInfo info = new ServerInfo(name, address, ServerInfo.ServerType.NETWORK);
+            servers.add(info, false);
             servers.saveFile();
             if (onAdded != null) onAdded.accept(servers);
             client.setScreen(parent);

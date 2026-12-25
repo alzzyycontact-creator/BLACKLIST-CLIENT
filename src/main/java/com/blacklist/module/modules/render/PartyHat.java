@@ -72,7 +72,7 @@ public final class PartyHat extends Module {
     }
 
     private void drawHat(Render3D render, AbstractClientPlayerEntity player) {
-        Vec3d pos = player.getPos();
+        Vec3d pos = player.getEntityPos();
         double baseY = pos.y + player.getEyeHeight(player.getPose()) + 0.16;
         double rad = this.size.getValue();
         double h = this.height.getValue();
