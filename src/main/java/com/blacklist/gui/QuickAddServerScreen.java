@@ -41,7 +41,7 @@ public final class QuickAddServerScreen extends Screen {
                 return;
             }
             if (name.isEmpty()) name = address;
-            ServerInfo info = new ServerInfo(name, address, ServerInfo.ServerType.NETWORK);
+            ServerInfo info = new ServerInfo(name, address, ServerInfo.ServerType.OTHER);
             servers.add(info, false);
             servers.saveFile();
             if (onAdded != null) onAdded.accept(servers);
