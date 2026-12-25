@@ -443,6 +443,15 @@ implements WorkspaceHost {
         return clickGui;
     }
 
+    /** Open the modules page preset to a category (used by the home Cosmetics chip). */
+    public static ClickGui atCategory(Screen screen2, ModuleCategory category) {
+        ClickGui clickGui = new ClickGui(screen2);
+        clickGui.n = true;
+        clickGui.e = "Modules";
+        clickGui.R = category;
+        return clickGui;
+    }
+
     public static ClickGui settings(Screen screen2, String string) {
         ClickGui clickGui = new ClickGui(screen2);
         clickGui.n = true;
