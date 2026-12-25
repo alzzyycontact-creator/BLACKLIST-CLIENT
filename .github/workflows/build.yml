@@ -297,6 +297,7 @@ jobs:
           }
           store buildlog build-log.txt
           store clientlog client-smoke.log
+          for f in run/screenshots/menu-emote-*.png; do [ -f "$f" ] && store menu "$f" && break; done
           store log world-smoke.log
           store yarn yarn.tiny
           store yarnfind yarn-find.txt
@@ -323,7 +324,7 @@ jobs:
             echo "jarsha256=$(sha256sum "$jar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; Cillops ${{ steps.emerald_image.outputs.guicillops }}; Batman ${{ steps.emerald_image.outputs.batman }}; SpongeBob ${{ steps.emerald_image.outputs.spongebob }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR parts ${{ steps.emerald_image.outputs.jarpart00 }},${{ steps.emerald_image.outputs.jarpart01 }},${{ steps.emerald_image.outputs.jarpart02 }},${{ steps.emerald_image.outputs.jarpart03 }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
+      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; Cillops ${{ steps.emerald_image.outputs.guicillops }}; Batman ${{ steps.emerald_image.outputs.batman }}; SpongeBob ${{ steps.emerald_image.outputs.spongebob }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR parts ${{ steps.emerald_image.outputs.jarpart00 }},${{ steps.emerald_image.outputs.jarpart01 }},${{ steps.emerald_image.outputs.jarpart02 }},${{ steps.emerald_image.outputs.jarpart03 }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}; Menu ${{ steps.emerald_image.outputs.menu }}'
         if: always() && steps.emerald_image.outcome == 'success'
         run: echo 'Knife smoke evidence stored as Git blobs.'
 
