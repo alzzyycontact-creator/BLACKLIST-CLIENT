@@ -200,7 +200,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         int[] barWidths = new int[barLabels.length];
         int barTotal = 0;
         for (int i = 0; i < barLabels.length; i++) {
-            barWidths[i] = FontManager.uiWidth(barLabels[i], barRole) + barPad;
+            barWidths[i] = (int) Math.ceil(FontManager.uiWidth(barLabels[i], barRole) * 1.3) + barPad;
             barTotal += barWidths[i] + barGap;
         }
         if (barTotal - barGap > this.width - 16) {
@@ -209,7 +209,7 @@ implements DashboardScreen, ClientInterfaceScreen {
             barGap = 6;
             barTotal = 0;
             for (int i = 0; i < barLabels.length; i++) {
-                barWidths[i] = FontManager.uiWidth(barLabels[i], barRole) + barPad;
+                barWidths[i] = (int) Math.ceil(FontManager.uiWidth(barLabels[i], barRole) * 1.3) + barPad;
                 barTotal += barWidths[i] + barGap;
             }
         }
@@ -221,8 +221,20 @@ implements DashboardScreen, ClientInterfaceScreen {
             pillTextX = 24;
             barTotal = 0;
             for (int i = 0; i < barLabels.length; i++) {
-                barWidths[i] = FontManager.uiWidth(barLabels[i], barRole) + barPad;
+                barWidths[i] = (int) Math.ceil(FontManager.uiWidth(barLabels[i], barRole) * 1.3) + barPad;
                 barTotal += barWidths[i] + barGap;
+            }
+        }
+        if (barTotal - barGap > this.width - 16) {
+            int avail = this.width - 16 - barGap * (barLabels.length - 1);
+            int sum = 0;
+            for (int w : barWidths) sum += w;
+            if (sum > avail && avail > 0) {
+                barTotal = 0;
+                for (int i = 0; i < barLabels.length; i++) {
+                    barWidths[i] = Math.max(52, barWidths[i] * avail / sum);
+                    barTotal += barWidths[i] + barGap;
+                }
             }
         }
         final FontManager.Role pillRole = barRole;
