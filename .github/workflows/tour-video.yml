@@ -8,9 +8,6 @@ name: Tour video (5 min real gameplay)
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - arena/95536501-blacklist-client
 
 permissions:
   contents: write
