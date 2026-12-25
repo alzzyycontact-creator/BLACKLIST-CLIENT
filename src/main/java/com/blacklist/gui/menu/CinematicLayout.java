@@ -11,6 +11,7 @@ import com.blacklist.gui.MainMenuLayout;
  * navigation buttons and the engine footer. Record components keep their
  * historical meaning for the entrance/preview code: {@code menuWidth} is
  * the inner (content) width, {@code menuY} is the first navigation row.
+ * Metrics shrink in tiers so the panel fits short windows.
  */
 public record CinematicLayout(int width, int height, int rowHeight, int menuWidth, int menuY, int logoSize, int wordmarkWidth) {
     public static final int WORDMARK_WIDTH = 57;
@@ -18,55 +19,60 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
     public static final int ACTIONS = 6;
 
     private static final int PANEL_X = 16;
-    private static final int PAD_TOP = 14;
-    private static final int GAP_AFTER_LOGO = 8;
-    private static final int PLAYER_H = 18;
-    private static final int GAP_AFTER_PLAYER = 6;
-    private static final int CHIP_H = 24;
-    private static final int GAP_AFTER_CHIPS = 10;
-    private static final int ROW_GAP = 6;
-    private static final int FOOTER_H = 34;
+
+    private record Metrics(int logo, int rowH, int chipH, int playerH, int padTop,
+                           int gapAfterLogo, int gapAfterPlayer, int gapAfterChips,
+                           int rowGap, int footerH) {
+        int header() {
+            return padTop + logo + gapAfterLogo + playerH + gapAfterPlayer + chipH + gapAfterChips;
+        }
+
+        int total() {
+            return header() + 6 * rowH + 5 * rowGap + footerH;
+        }
+    }
+
+    private static Metrics metrics(int h) {
+        if (h < 240) return new Metrics(16, 14, 16, 14, 8, 4, 3, 5, 2, 12);
+        if (h < 340) return new Metrics(20, 18, 18, 15, 8, 5, 4, 6, 3, 16);
+        if (h < 420) return new Metrics(28, 28, 22, 17, 12, 7, 6, 9, 5, 28);
+        return new Metrics(30, 32, 24, 18, 14, 8, 6, 10, 6, 34);
+    }
 
     public static CinematicLayout calculate(int n, int n2) {
         return CinematicLayout.calculate(n, n2, 57);
     }
 
     public static CinematicLayout calculate(int n, int n2, int n3) {
-        int logo = n2 < 300 ? 24 : 30;
-        int rowH = n2 < 260 ? 26 : 32;
+        Metrics m = CinematicLayout.metrics(n2);
         int panelW = Math.min(Math.max(120, n - 32), Math.max(200, Math.min(308, (int) (n * .235))));
         int innerW = Math.max(120, panelW - 24);
-        int headerH = CinematicLayout.headerHeight(logo);
-        int totalH = headerH + 6 * rowH + 5 * ROW_GAP + FOOTER_H;
-        int panelY = Math.max(8, (n2 - totalH) / 2);
-        return new CinematicLayout(n, n2, rowH, innerW, panelY + headerH, logo, Math.max(1, n3));
+        int panelY = Math.max(8, (n2 - m.total()) / 2);
+        return new CinematicLayout(n, n2, m.rowH(), innerW, panelY + m.header(), m.logo(), Math.max(1, n3));
     }
 
-    private static int headerHeight(int logoSize) {
-        return PAD_TOP + logoSize + GAP_AFTER_LOGO + PLAYER_H + GAP_AFTER_PLAYER + CHIP_H + GAP_AFTER_CHIPS;
-    }
-
-    private int headerOffset() {
-        return CinematicLayout.headerHeight(this.logoSize);
+    private Metrics metrics() {
+        return CinematicLayout.metrics(this.height);
     }
 
     public int panelY() {
-        return this.menuY - this.headerOffset();
+        return this.menuY - this.metrics().header();
     }
 
     public MainMenuLayout.Box panel() {
-        int h = this.headerOffset() + 6 * this.rowHeight + 5 * ROW_GAP + FOOTER_H;
-        return new MainMenuLayout.Box(PANEL_X, this.panelY(), this.menuWidth + 24, h);
+        return new MainMenuLayout.Box(PANEL_X, this.panelY(), this.menuWidth + 24, this.metrics().total());
     }
 
     public MainMenuLayout.Box playerRow() {
-        return new MainMenuLayout.Box(this.navigationLeft(), this.panelY() + PAD_TOP + this.logoSize + GAP_AFTER_LOGO, this.menuWidth, PLAYER_H);
+        Metrics m = this.metrics();
+        return new MainMenuLayout.Box(this.navigationLeft(), this.panelY() + m.padTop() + m.logo() + m.gapAfterLogo(), this.menuWidth, m.playerH());
     }
 
     public MainMenuLayout.Box chip(int index) {
+        Metrics m = this.metrics();
         int chipW = (this.menuWidth - 12) / 3;
-        int y = this.playerRow().y() + PLAYER_H + GAP_AFTER_PLAYER;
-        return new MainMenuLayout.Box(this.navigationLeft() + index * (chipW + 6), y, chipW, CHIP_H);
+        int y = this.playerRow().y() + m.playerH() + m.gapAfterPlayer();
+        return new MainMenuLayout.Box(this.navigationLeft() + index * (chipW + 6), y, chipW, m.chipH());
     }
 
     public float brandScale() {
@@ -83,11 +89,11 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
 
     public MainMenuLayout.Box navigation(int n) {
         if (n < 0 || n >= ACTIONS) throw new IllegalArgumentException("Unknown root menu action");
-        return new MainMenuLayout.Box(this.navigationLeft(), this.menuY + n * (this.rowHeight + ROW_GAP), this.menuWidth, this.rowHeight);
+        return new MainMenuLayout.Box(this.navigationLeft(), this.menuY + n * (this.rowHeight + this.metrics().rowGap()), this.menuWidth, this.rowHeight);
     }
 
     public MainMenuLayout.Box logo() {
-        return new MainMenuLayout.Box(this.navigationLeft(), this.panelY() + PAD_TOP, this.logoSize, this.logoSize);
+        return new MainMenuLayout.Box(this.navigationLeft(), this.panelY() + this.metrics().padTop(), this.logoSize, this.logoSize);
     }
 
     public MainMenuLayout.Box title() {
