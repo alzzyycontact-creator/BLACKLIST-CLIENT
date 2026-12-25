@@ -114,6 +114,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     private MenuEntrance.State k;
     private final PlayerAvatar r = new PlayerAvatar();
     private final MenuPlayerPreview b = new MenuPlayerPreview(D.menu());
+    private final com.blacklist.gui.menu.MenuLogoParticles logoParticles = new com.blacklist.gui.menu.MenuLogoParticles();
 
     public MainMenu() {
         super((Text)Text.literal((String)q));
@@ -145,10 +146,10 @@ implements DashboardScreen, ClientInterfaceScreen {
                     button.getX(), button.getY(), button.getWidth(), button.getHeight(), button.getMessage().getString(),
                     navIcons[index], button.highlight(), index == 4 || index == 5, button.opacity());
         }
-        String[] chipLabels = {"Mods", "Cosmetics", "Changelog"};
+        String[] chipLabels = {"Mods", "Wardrobe", "Changelog"};
         Runnable[] chipActions = {
                 () -> this.V(new ClickGui()),
-                () -> this.V(ClickGui.atCategory(this, ModuleCategory.COSMETICS)),
+                () -> this.V(new com.blacklist.gui.CharacterSelectScreen(this)),
                 () -> this.V(ClickGui.settings(this, "Updates"))
         };
         for (int chipIndex = 0; chipIndex < chipLabels.length; chipIndex++) {
@@ -436,6 +437,16 @@ implements DashboardScreen, ClientInterfaceScreen {
         if (wordmark.alpha() > 0.0) {
             this.B(drawContext, wordmark);
             drawContext.createNewRootLayer();
+            // Living BL particle mark above the wordmark (FixVisual-style, BlackList-made).
+            MainMenuLayout.Box titleBox = this.n.title();
+            if (titleBox != null && this.logoParticles != null) {
+                int pcx = titleBox.x() + titleBox.width() / 2;
+                int pcy = titleBox.y() - 34;
+                try {
+                    this.logoParticles.draw(drawContext, pcx, pcy, 1.5f, n, n2, wordmark.alpha());
+                } catch (RuntimeException ignored) {
+                }
+            }
         }
         drawContext.getMatrices().pushMatrix();
         try {

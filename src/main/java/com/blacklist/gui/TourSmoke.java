@@ -111,6 +111,14 @@ public final class TourSmoke {
         if (menu == null) {
             menu = new MainMenu();
         }
+        if (client.currentScreen instanceof CharacterSelectScreen wardrobe) {
+            wander(client, totalT);
+            if (phaseT > 30.0) {
+                wardrobe.close();
+                BlacklistLog.info("Tour", "Wardrobe preview dwelled; returning home");
+            }
+            return;
+        }
         if (client.currentScreen != menu) {
             client.setScreen(menu);
             return;
@@ -126,6 +134,9 @@ public final class TourSmoke {
                 clickAt(menu, client.getWindow().getScaledWidth() / 2.0, client.getWindow().getScaledHeight() / 2.0);
             }
             return;
+        }
+        if (phaseT > 22.0 && phaseT <= 34.0) {
+            clickMenuButton(client, menu, "Wardrobe");
         }
         if (phaseT > 34.0) {
             clickMenuButton(client, menu, "Wallpaper");

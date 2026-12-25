@@ -29,7 +29,7 @@ public final class PartyHat extends Module {
     private static PartyHat instance;
     private static boolean registered;
 
-    private final ModeSetting style = this.addSetting(new ModeSetting("Style", "Hat shape", "Party", "Party", "Crown", "Top Hat"));
+    private final ModeSetting style = this.addSetting(new ModeSetting("Style", "Hat shape", "Party", "Party", "Crown", "Top Hat", "Halo", "Cap"));
     private final ColorSetting color = this.addSetting(new ColorSetting("Hat Color", "Main hat / accent color", 0xFFAA6DEF));
     private final BooleanSetting self = this.addSetting(new BooleanSetting("On Self", "Draw the hat on yourself", true));
     private final BooleanSetting others = this.addSetting(new BooleanSetting("On Players", "Draw hats on other players", true));
@@ -37,7 +37,7 @@ public final class PartyHat extends Module {
     private final NumberSetting height = this.addSetting(new NumberSetting("Height", "Hat height", 0.5, 0.15, 1.0, 0.02));
 
     public PartyHat() {
-        super("Party Hat", "Cosmetic hats: party cone, crown or top hat", Category.VISUALS, -1);
+        super("Party Hat", "Cosmetic hats: party cone, golden crown, top hat, halo ring or cap", Category.VISUALS, -1);
         instance = this;
         if (!registered) {
             registered = true;
@@ -77,25 +77,95 @@ public final class PartyHat extends Module {
         double rad = this.size.getValue();
         double h = this.height.getValue();
         int accent = this.color.getValue();
+        if (accent == 0) accent = 0xFFAA6DEF;
         String shape = this.style.getValue();
         if ("Crown".equals(shape)) {
-            this.band(render, pos.x, baseY, pos.z, rad, 0.22, accent == 0 ? GOLD : GOLD);
-            this.band(render, pos.x, baseY + 0.10, pos.z, rad + 0.012, 0.05, accent);
+            this.band(render, pos.x, baseY, pos.z, rad, 0.24, GOLD);
+            this.band(render, pos.x, baseY + 0.19, pos.z, rad + 0.012, 0.055, accent);
+            this.cap(render, pos.x, baseY + 0.04, pos.z, rad * 0.92, 0xFF8A6414, 24);
             for (int i = 0; i < 8; i++) {
                 double angle = Math.PI * 2.0 * i / 8.0;
                 double sx = pos.x + Math.cos(angle) * rad * 0.82;
                 double sz = pos.z + Math.sin(angle) * rad * 0.82;
-                this.cone(render, sx, baseY + 0.20, sz, rad * 0.24, 0.17, i % 2 == 0 ? GOLD : GOLD_LIGHT, i % 2 == 0 ? GOLD : GOLD_LIGHT, 6);
+                int tip = i % 2 == 0 ? GOLD : GOLD_LIGHT;
+                this.cone(render, sx, baseY + 0.22, sz, rad * 0.24, 0.20, tip, tip, 8);
+                this.sphere(render, sx, baseY + 0.45, sz, rad * 0.13, accent);
             }
         } else if ("Top Hat".equals(shape)) {
-            this.ring(render, pos.x, baseY, pos.z, rad * 0.62, rad * 1.28, BLACK, 16);
-            this.band(render, pos.x, baseY, pos.z, rad * 0.78, h, BLACK);
-            this.band(render, pos.x, baseY, pos.z, rad * 0.795, 0.10, accent);
-            this.cap(render, pos.x, baseY + h, pos.z, rad * 0.78, BLACK, 16);
+            this.ring(render, pos.x, baseY, pos.z, rad * 0.60, rad * 1.38, BLACK, 28);
+            this.band(render, pos.x, baseY, pos.z, rad * 0.74, h * 1.15, BLACK);
+            this.band(render, pos.x, baseY + 0.02, pos.z, rad * 0.755, 0.10, accent);
+            this.cap(render, pos.x, baseY + h * 1.15, pos.z, rad * 0.74, BLACK, 28);
+            this.ring(render, pos.x, baseY + h * 1.15, pos.z, rad * 0.70, rad * 0.745, GOLD, 28);
+        } else if ("Halo".equals(shape)) {
+            double bob = Math.sin(System.currentTimeMillis() / 160.0 + player.getId() * 1.7) * 0.03;
+            double hy = baseY + 0.34 + bob;
+            int light = shade(accent, 0.45);
+            this.band(render, pos.x, hy, pos.z, rad * 0.80, 0.035, light);
+            this.band(render, pos.x, hy + 0.035, pos.z, rad * 0.80, 0.02, WHITE);
+            this.ring(render, pos.x, hy + 0.055, pos.z, rad * 0.74, rad * 0.80, light, 28);
+            this.ring(render, pos.x, hy, pos.z, rad * 0.74, rad * 0.80, shade(accent, -0.15), 28);
+        } else if ("Cap".equals(shape)) {
+            this.hemisphere(render, pos.x, baseY + 0.02, pos.z, rad * 1.02, accent);
+            this.band(render, pos.x, baseY + 0.02, pos.z, rad * 1.02, 0.045, shade(accent, -0.2));
+            double yawRad = Math.toRadians(player.getYaw());
+            double fx = -Math.sin(yawRad), fz = Math.cos(yawRad);
+            double rx = fz, rz = -fx;
+            double cx = pos.x + fx * rad * 0.55, cz = pos.z + fz * rad * 0.55;
+            double by = baseY + 0.10;
+            Vec3d center = new Vec3d(cx, by, cz);
+            int segs = 10;
+            for (int i = 0; i < segs; i++) {
+                double a1 = Math.toRadians(-58.0 + 116.0 * i / segs);
+                double a2 = Math.toRadians(-58.0 + 116.0 * (i + 1) / segs);
+                Vec3d p1 = new Vec3d(cx + (fx * Math.cos(a1) + rx * Math.sin(a1)) * rad * 1.15,
+                        by - Math.abs(Math.sin(a1)) * 0.05, cz + (fz * Math.cos(a1) + rz * Math.sin(a1)) * rad * 1.15);
+                Vec3d p2 = new Vec3d(cx + (fx * Math.cos(a2) + rx * Math.sin(a2)) * rad * 1.15,
+                        by - Math.abs(Math.sin(a2)) * 0.05, cz + (fz * Math.cos(a2) + rz * Math.sin(a2)) * rad * 1.15);
+                this.quad(render, center, p1, p2, p2, shade(accent, -0.12));
+            }
+            this.sphere(render, pos.x, baseY + rad * 1.02 + 0.02, pos.z, rad * 0.16, shade(accent, 0.3));
         } else {
-            this.cone(render, pos.x, baseY, pos.z, rad, h, accent, WHITE, 12);
-            this.cone(render, pos.x, baseY + h, pos.z, rad * 0.34, h * 0.24, WHITE, accent, 8);
+            this.cone(render, pos.x, baseY, pos.z, rad, h, accent, shade(accent, 0.38), 24);
+            this.band(render, pos.x, baseY, pos.z, rad * 1.005, 0.055, shade(accent, -0.28));
+            this.sphere(render, pos.x, baseY + h + rad * 0.10, pos.z, rad * 0.36, WHITE);
         }
+    }
+
+    private void sphere(Render3D render, double cx, double cy, double cz, double rad, int color) {
+        this.ball(render, cx, cy, cz, rad, color, Math.PI);
+    }
+
+    private void hemisphere(Render3D render, double cx, double cy, double cz, double rad, int color) {
+        this.ball(render, cx, cy, cz, rad, color, Math.PI / 2.0);
+    }
+
+    private void ball(Render3D render, double cx, double cy, double cz, double rad, int color, double phiMax) {
+        int lat = 8, lon = 16;
+        for (int i = 0; i < lat; i++) {
+            double p1 = phiMax * i / lat, p2 = phiMax * (i + 1) / lat;
+            for (int j = 0; j < lon; j++) {
+                double t1 = Math.PI * 2.0 * j / lon, t2 = Math.PI * 2.0 * (j + 1) / lon;
+                this.quad(render,
+                        ballPoint(cx, cy, cz, rad, p1, t1), ballPoint(cx, cy, cz, rad, p1, t2),
+                        ballPoint(cx, cy, cz, rad, p2, t2), ballPoint(cx, cy, cz, rad, p2, t1), color);
+            }
+        }
+    }
+
+    private static Vec3d ballPoint(double cx, double cy, double cz, double rad, double phi, double theta) {
+        return new Vec3d(cx + rad * Math.sin(phi) * Math.cos(theta), cy + rad * Math.cos(phi), cz + rad * Math.sin(phi) * Math.sin(theta));
+    }
+
+    private static int shade(int color, double f) {
+        int a = (color >>> 24) & 0xFF;
+        int r = (color >> 16) & 0xFF, g = (color >> 8) & 0xFF, b = color & 0xFF;
+        if (f >= 0) {
+            r = (int)Math.round(r + (255 - r) * f); g = (int)Math.round(g + (255 - g) * f); b = (int)Math.round(b + (255 - b) * f);
+        } else {
+            r = (int)Math.round(r * (1.0 + f)); g = (int)Math.round(g * (1.0 + f)); b = (int)Math.round(b * (1.0 + f));
+        }
+        return (a << 24) | (r << 16) | (g << 8) | b;
     }
 
     private void quad(Render3D render, Vec3d a, Vec3d b, Vec3d c, Vec3d d, int color) {
@@ -122,7 +192,7 @@ public final class PartyHat extends Module {
     }
 
     private void band(Render3D render, double cx, double cy, double cz, double rad, double h, int color) {
-        int segments = 16;
+        int segments = 24;
         for (int i = 0; i < segments; i++) {
             double a1 = Math.PI * 2.0 * i / segments;
             double a2 = Math.PI * 2.0 * (i + 1) / segments;
