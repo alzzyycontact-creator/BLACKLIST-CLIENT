@@ -437,16 +437,6 @@ implements DashboardScreen, ClientInterfaceScreen {
         if (wordmark.alpha() > 0.0) {
             this.B(drawContext, wordmark);
             drawContext.createNewRootLayer();
-            // Living BL particle mark above the wordmark (FixVisual-style, BlackList-made).
-            MainMenuLayout.Box titleBox = this.n.title();
-            if (titleBox != null && this.logoParticles != null) {
-                int pcx = titleBox.x() + titleBox.width() / 2;
-                int pcy = titleBox.y() - 34;
-                try {
-                    this.logoParticles.draw(drawContext, pcx, pcy, 1.5f, n, n2, wordmark.alpha());
-                } catch (RuntimeException ignored) {
-                }
-            }
         }
         drawContext.getMatrices().pushMatrix();
         try {
@@ -471,6 +461,15 @@ implements DashboardScreen, ClientInterfaceScreen {
         }
         finally {
             drawContext.getMatrices().popMatrix();
+        }
+        if (this.l2() && !this.C.waiting() && !this.C.active() && this.logoParticles != null) {
+            // Living BL particle mark hovering above the logo mark (FixVisual-style, BlackList-made).
+            int pcx = (int)mark.x();
+            int pcy = (int)(mark.y() - mark.size() / 2.0 - 30.0);
+            try {
+                this.logoParticles.draw(drawContext, pcx, pcy, 1.35f, n, n2, 0.85);
+            } catch (RuntimeException ignored) {
+            }
         }
         if (this.l2() && !this.C.waiting() && !this.C.active()) {
             com.blacklist.render.StartupBurst.draw(drawContext, this.width / 2f, this.height * .48f,
