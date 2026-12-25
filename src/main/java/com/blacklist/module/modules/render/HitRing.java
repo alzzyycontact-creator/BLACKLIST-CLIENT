@@ -63,7 +63,7 @@ public final class HitRing extends Module {
             long now = System.nanoTime();
             double durMs = (Double)this.duration.getValue();
             int base = Boolean.TRUE.equals(this.themeColor.getValue()) ? Theme.accent : (Integer)this.color.getValue();
-            int thick = (Double)this.thickness.getValue();
+            int thick = ((Double)this.thickness.getValue()).intValue();
             Iterator<Long> it = this.rings.iterator();
             while (it.hasNext()) {
                 long born = it.next();
