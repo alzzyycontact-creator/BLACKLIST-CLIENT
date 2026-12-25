@@ -159,6 +159,7 @@ import com.blacklist.module.modules.render.Chams;
 import com.blacklist.module.modules.render.AuroraSky;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.ClickPulse;
+import com.blacklist.module.modules.render.HitRing;
 import com.blacklist.module.modules.render.CustomCrosshair;
 import com.blacklist.module.modules.render.CustomGlint;
 import com.blacklist.module.modules.render.DamageIndicator;
@@ -362,6 +363,7 @@ public final class ClientModules {
         consumer.accept(new CustomCrosshair());
         consumer.accept(new CustomGlint());
         consumer.accept(new ClickPulse());
+        consumer.accept(new HitRing());
         consumer.accept(new Freelook());
         consumer.accept(new HudModule());
         consumer.accept(new com.blacklist.module.modules.render.HudSceneKeys());

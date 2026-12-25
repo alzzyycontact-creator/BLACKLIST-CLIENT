@@ -29,7 +29,8 @@ public final class ReviewFrameRecorder {
     public static void capture() {
         if (!Boolean.getBoolean("blacklist.smoke.review") || PerformanceSceneReview.measuring() || FindingStreamProofReview.measuring()) return;
         long now = System.nanoTime();
-        if (last != 0 && now - last < (KillFxReview.enabled()?50_000_000L:100_000_000L)) return;
+        long interval = KillFxReview.enabled() || Boolean.getBoolean("blacklist.smoke.tour") ? 50_000_000L : 100_000_000L;
+        if (last != 0 && now - last < interval) return;
         if(first==0)first=now;
         var client = MinecraftClient.getInstance();
         try {
