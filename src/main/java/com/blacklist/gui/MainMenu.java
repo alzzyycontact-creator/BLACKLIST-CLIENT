@@ -213,7 +213,20 @@ implements DashboardScreen, ClientInterfaceScreen {
                 barTotal += barWidths[i] + barGap;
             }
         }
+        int pillTextX = 30;
+        if (barTotal - barGap > this.width - 16) {
+            barLabels = new String[]{"Packs", "Shaders", "Shots", "Wallpaper", "Accounts", "Support"};
+            barPad = 20;
+            barGap = 4;
+            pillTextX = 24;
+            barTotal = 0;
+            for (int i = 0; i < barLabels.length; i++) {
+                barWidths[i] = FontManager.uiWidth(barLabels[i], barRole) + barPad;
+                barTotal += barWidths[i] + barGap;
+            }
+        }
         final FontManager.Role pillRole = barRole;
+        final int pillTextXFinal = pillTextX;
         int barX = Math.max(4, (this.width - (barTotal - barGap)) / 2);
         int barY = this.height - 38;
         for (int i = 0; i < barLabels.length; i++) {
@@ -221,7 +234,7 @@ implements DashboardScreen, ClientInterfaceScreen {
             final String icon = barIcons[i];
             MainMenuButton pill = new MainMenuButton(Text.literal(label), MainMenuButton.Kind.QUIET, barActions[i], new MainMenuLayout.Box(barX, barY, barWidths[i], 26));
             this.addDrawableChild(pill);
-            pill.content = ctx -> this.drawBottomPill(ctx, pill, label, icon, pillRole);
+            pill.content = ctx -> this.drawBottomPill(ctx, pill, label, icon, pillRole, pillTextXFinal);
             barX += barWidths[i] + barGap;
         }
         // QUICK CONNECT panel (top-right): first saved server + connect/add/remove.
@@ -323,14 +336,14 @@ implements DashboardScreen, ClientInterfaceScreen {
         FontManager.uiDraw(ctx, label, x + (w - tw) / 2, y + (h - 10) / 2, ColorUtil.alpha(0xFFE8E5F0, op), FontManager.Role.HELP);
     }
 
-    private void drawBottomPill(DrawContext ctx, MainMenuButton button, String label, String icon, FontManager.Role role) {
+    private void drawBottomPill(DrawContext ctx, MainMenuButton button, String label, String icon, FontManager.Role role, int textX) {
         int x = button.getX(), y = button.getY(), w = button.getWidth(), h = button.getHeight();
         double hov = button.highlight(), op = button.opacity();
         GlassUi.round(ctx, x, y, w, h, 13, ColorUtil.alpha(0xCC1D1D24, op));
         RoundedUi.rim(ctx, x, y, w, h, 13, ColorUtil.alpha(0xFF55525F, op * (.5 + .5 * hov)), ColorUtil.alpha(0xFF2A2933, op));
         int ink = ColorUtil.alpha(0xFFD8D4E2, op);
-        UiIcons.draw(ctx, UiIcons.named(icon), x + 12, y + (h - 12) / 2, 12, ink);
-        FontManager.uiDraw(ctx, label, x + 30, y + (role == FontManager.Role.MODULE ? (h - 10) / 2 : (h - 9) / 2), ColorUtil.alpha(0xFFF0EDF5, op), role);
+        UiIcons.draw(ctx, UiIcons.named(icon), x + Math.max(4, textX - 18), y + (h - 12) / 2, 12, ink);
+        FontManager.uiDraw(ctx, label, x + textX, y + (role == FontManager.Role.MODULE ? (h - 10) / 2 : (h - 9) / 2), ColorUtil.alpha(0xFFF0EDF5, op), role);
     }
 
     private void drawQuickButton(DrawContext ctx, MainMenuButton button, String label, boolean accent) {
@@ -776,7 +789,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         if (this.h == null) {
             return;
         }
-        this.h.visible = this.h.active = (bl = this.C.active() && (!MenuPlayerPresentation.layout(this.n).visible() || this.b.accountOpacity() == 1.0));
+        this.h.visible = this.h.active = (bl = this.C.active());
         this.h.entrance(MenuEntrance.Pose.REST);
         this.h.setMessage((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())));
     }
