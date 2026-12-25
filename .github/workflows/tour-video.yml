@@ -1,6 +1,7 @@
 name: Tour video (5 min real gameplay)
 
 # Manual: gh workflow run tour-video.yml --ref arena/95536501-blacklist-client
+# (or push a change touching the tour files below).
 # Records the actual client framebuffer during the guided TourSmoke tour
 # (opening screen -> landscape home -> Wallpaper/Accounts -> Eclipse ->
 # flat world walk -> third person -> skies -> chat) and stores tour.mp4
@@ -8,6 +9,14 @@ name: Tour video (5 min real gameplay)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/95536501-blacklist-client
+    paths:
+      - '.github/workflows/tour-video.yml'
+      - 'tools/run-tour-client.sh'
+      - 'src/main/java/com/blacklist/gui/TourSmoke.java'
+      - 'src/main/java/com/blacklist/gui/ReviewFrameRecorder.java'
 
 permissions:
   contents: write
@@ -55,6 +64,7 @@ jobs:
           tail -60 tour-client.log
           if [ "$status" -ne 124 ] && [ "$status" -ne 0 ]; then exit "$status"; fi
           test -s tour.mp4
+          echo "tour.mp4 bytes: $(stat -c%s tour.mp4)"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 tour.mp4
           grep -q '\[Blacklist/Menu\] Main menu first frame rendered' tour-client.log
           grep -q '\[Blacklist/Startup\] Black intro complete' tour-client.log
@@ -80,25 +90,36 @@ jobs:
           def store(label, path):
               data = Path(path).read_bytes()
               payload = json.dumps({'encoding': 'base64', 'content': base64.b64encode(data).decode()})
-              result = subprocess.run(['gh','api','--method','POST',f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs",'-input','-','--jq','.sha'],input=payload,text=True,check=True,capture_output=True)
+              result = subprocess.run(['gh','api','--method','POST',f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs",'--input','-','--jq','.sha'],input=payload,text=True,check=True,capture_output=True)
               value=result.stdout.strip()
               print(f'{label}={value}', flush=True)
               with open(os.environ['GITHUB_OUTPUT'],'a') as out: out.write(f'{label}={value}\n')
+              return value
           clientlog = Path('tour-client.log')
-          if clientlog.exists(): store('clientlog', clientlog)
+          if clientlog.exists():
+              try: store('clientlog', clientlog)
+              except Exception as e: print(f'clientlog store failed: {e}', flush=True)
           video = Path('tour.mp4')
           if video.exists():
               data = video.read_bytes()
               print(f'videobytes={len(data)}', flush=True)
+              if len(data) > 90_000_000:
+                  print('video over 90MB; re-encoding smaller for blob transport', flush=True)
+                  subprocess.run(['ffmpeg','-y','-i','tour.mp4','-vf','scale=960:-2','-c:v','libx264','-preset','veryfast','-crf','30','-pix_fmt','yuv420p','-an','tour-small.mp4'], check=True, capture_output=True)
+                  data = Path('tour-small.mp4').read_bytes()
+                  print(f'small videobytes={len(data)}', flush=True)
               digest = hashlib.sha256(data).hexdigest()
-              outs = {'videosha': digest}
+              with open(os.environ['GITHUB_OUTPUT'],'a') as out: out.write(f'videosha={digest}\n')
+              first = None
               for i, offset in enumerate(range(0, len(data), 12000000)):
                   part = Path(f'/tmp/tour-part-{i:02d}'); part.write_bytes(data[offset:offset+12000000])
-                  store(f'videopart{i:02d}', part)
-              with open(os.environ['GITHUB_OUTPUT'],'a') as out:
-                  for k, v in outs.items(): out.write(f'{k}={v}\n')
+                  value = store(f'videopart{i:02d}', part)
+                  if first is None: first = value
+              assert first, 'no video part stored'
+          else:
+              print('tour.mp4 missing; nothing to store', flush=True)
           PY
-      - name: 'Evidence tour=${{ steps.tour.outcome }} sha=${{ steps.evidence.outputs.videosha }} client=${{ steps.evidence.outputs.clientlog }} parts=${{ steps.evidence.outputs.videopart00 }},${{ steps.evidence.outputs.videopart01 }},${{ steps.evidence.outputs.videopart02 }},${{ steps.evidence.outputs.videopart03 }},${{ steps.evidence.outputs.videopart04 }},${{ steps.evidence.outputs.videopart05 }},${{ steps.evidence.outputs.videopart06 }},${{ steps.evidence.outputs.videopart07 }}'
+      - name: 'Evidence tour=${{ steps.tour.outcome }} sha=${{ steps.evidence.outputs.videosha }} client=${{ steps.evidence.outputs.clientlog }} parts=${{ steps.evidence.outputs.videopart00 }},${{ steps.evidence.outputs.videopart01 }},${{ steps.evidence.outputs.videopart02 }},${{ steps.evidence.outputs.videopart03 }},${{ steps.evidence.outputs.videopart04 }},${{ steps.evidence.outputs.videopart05 }},${{ steps.evidence.outputs.videopart06 }},${{ steps.evidence.outputs.videopart07 }},${{ steps.evidence.outputs.videopart08 }},${{ steps.evidence.outputs.videopart09 }},${{ steps.evidence.outputs.videopart10 }},${{ steps.evidence.outputs.videopart11 }}'
         if: always()
         run: echo 'Tour video stored as Git blobs. No branch or release was published.'
       - name: Attach tour output
