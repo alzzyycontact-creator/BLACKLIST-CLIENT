@@ -276,6 +276,10 @@ implements DashboardScreen, ClientInterfaceScreen {
         MainMenuLayout.Box p = this.n.panel();
         GlassUi.round(ctx, p.x(), p.y(), p.width(), p.height(), 10, 0xE6191922);
         RoundedUi.rim(ctx, p.x(), p.y(), p.width(), p.height(), 10, 0xFF55516A, 0xFF26242F);
+        MainMenuLayout.Box logo = this.n.logo();
+        ctx.drawTexture(RenderPipelines.GUI_TEXTURED, MenuScene.logo(), logo.x(), logo.y(), 0.0f, 0.0f, logo.width(), logo.height(), 64, 64, 64, 64, -1);
+        MainMenuLayout.Box title = this.n.title();
+        FontManager.uiDraw(ctx, "BlackList Client", title.x(), title.y() + 8, 0xFFF2F0F7, FontManager.Role.TITLE);
         FontManager.uiDraw(ctx, "Minecraft 1.21.11 | BlackList Engine", p.x() + 12, p.y() + p.height() - 22, 0xFF8E8A9C, FontManager.Role.HELP);
     }
 

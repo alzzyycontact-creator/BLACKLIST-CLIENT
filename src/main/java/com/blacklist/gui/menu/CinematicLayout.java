@@ -34,7 +34,7 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
 
     private static Metrics metrics(int h) {
         if (h < 240) return new Metrics(16, 14, 16, 14, 8, 4, 3, 5, 2, 12);
-        if (h < 340) return new Metrics(20, 18, 18, 15, 8, 5, 4, 6, 3, 16);
+        if (h < 340) return new Metrics(20, 16, 18, 15, 8, 5, 4, 6, 3, 14);
         if (h < 420) return new Metrics(28, 28, 22, 17, 12, 7, 6, 9, 5, 28);
         return new Metrics(30, 32, 24, 18, 14, 8, 6, 10, 6, 34);
     }
@@ -47,7 +47,7 @@ public record CinematicLayout(int width, int height, int rowHeight, int menuWidt
         Metrics m = CinematicLayout.metrics(n2);
         int panelW = Math.min(Math.max(120, n - 32), Math.max(200, Math.min(308, (int) (n * .235))));
         int innerW = Math.max(120, panelW - 24);
-        int panelY = Math.max(8, (n2 - m.total()) / 2);
+        int panelY = Math.min(Math.max(8, (n2 - m.total()) / 2), Math.max(8, n2 - 46 - m.total()));
         return new CinematicLayout(n, n2, m.rowH(), innerW, panelY + m.header(), m.logo(), Math.max(1, n3));
     }
 
