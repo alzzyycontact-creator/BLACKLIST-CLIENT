@@ -39,6 +39,7 @@ public final class TourSmoke {
     private static int ticks;
     private static MainMenu menu;
     private static boolean enteredMenu;
+    private static boolean wardrobeDone;
     private static boolean acted;
     private static boolean worldRequested;
     private static boolean worldCreated;
@@ -114,6 +115,7 @@ public final class TourSmoke {
         if (client.currentScreen instanceof CharacterSelectScreen wardrobe) {
             wander(client, totalT);
             if (phaseT > 30.0) {
+                wardrobeDone = true;
                 wardrobe.close();
                 BlacklistLog.info("Tour", "Wardrobe preview dwelled; returning home");
             }
@@ -135,7 +137,7 @@ public final class TourSmoke {
             }
             return;
         }
-        if (phaseT > 22.0 && phaseT <= 34.0) {
+        if (phaseT > 22.0 && phaseT <= 34.0 && !wardrobeDone) {
             clickMenuButton(client, menu, "Wardrobe");
         }
         if (phaseT > 34.0) {
