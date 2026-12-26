@@ -300,8 +300,8 @@ implements Headwear {
             // Crown/Halo are radially symmetric, so an upright pivot at the head works.
             Vec3d cam = MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
             matrix4f = new Matrix4f(render3D.poses().peek().getPositionMatrix()).translate(
-                    (float) (entityRenderState.x - cam.x), (float) (entityRenderState.y - cam.y) + 2.72f,
-                    (float) (entityRenderState.z - cam.z));
+                    (float) (entityRenderState.x - cam.x), (float) (entityRenderState.y - cam.y) + 1.70f,
+                    (float) (entityRenderState.z - cam.z)).rotateX((float) Math.PI);
         }
         List<z.c> list = z.z(accessory);
         boolean bl2 = bl = !list.isEmpty() && BitcoinRenderer.tryPrepare((String)"ChinaHat");
@@ -322,7 +322,10 @@ implements Headwear {
         }
         Matrix4f matrix4f = ModelVisualRenderer.headTransform((EntityRenderState)entityRenderState, (MatrixStack)render3D.poses());
         if (matrix4f == null) {
-            return null;
+            Vec3d cam = MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
+            matrix4f = new Matrix4f(render3D.poses().peek().getPositionMatrix()).translate(
+                    (float) (entityRenderState.x - cam.x), (float) (entityRenderState.y - cam.y) + 1.70f,
+                    (float) (entityRenderState.z - cam.z)).rotateX((float) Math.PI);
         }
         wq.R(render3D.batch().getBuffer(wq.Q(hornStyle)), matrix4f, r10, d2);
         return matrix4f;
