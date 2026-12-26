@@ -295,13 +295,13 @@ final class FinisherFx {
     static void absoluteZero(Render3D r, w3 s, double t, int pri, int sec, double alpha) {
         Vec3d c = s.P.add(0, 1.05, 0);
         double freeze = w3.N(t / 1.2);
-        for (int i = 0; i < 44; i++) {
+        for (int i = 0; i < 52; i++) {
             if (s.o(i + 4100) > freeze) continue;
             double a = s.o(i + 4120) * Math.PI * 2.0;
             double hgt = 0.25 + s.o(i + 4140) * 1.6;
             double rad = 0.34 + s.o(i + 4160) * 0.22;
             Vec3d p = s.P.add(Math.cos(a) * rad, hgt, Math.sin(a) * rad);
-            r.sprite(p.x, p.y, p.z, 0.055, a * 3.0, ColorUtil.fade(sec, alpha * 0.85));
+            r.sprite(p.x, p.y, p.z, 0.09, a * 3.0, ColorUtil.fade(sec, alpha * 0.95));
         }
         // Crystal shards growing up around the body.
         for (int i = 0; i < 7; i++) {
@@ -309,20 +309,24 @@ final class FinisherFx {
             Vec3d base = s.P.add(Math.cos(a) * 0.55, 0.03, Math.sin(a) * 0.55);
             double hgt = (0.5 + s.o(4190 + i) * 0.9) * freeze;
             Vec3d tip = base.add(Math.cos(a) * 0.16 * freeze, hgt, Math.sin(a) * 0.16 * freeze);
-            wj.F(r, base, tip, 0.05, pri, sec, alpha * freeze * 0.9);
-            wj.F(r, base.add(0, 0.02, 0), base.lerp(tip, 0.55), 0.022, sec, pri, alpha * freeze * 0.7);
+            wj.F(r, base, tip, 0.08, pri, sec, alpha * freeze * 0.9);
+            wj.F(r, base.add(0, 0.02, 0), base.lerp(tip, 0.55), 0.035, sec, pri, alpha * freeze * 0.7);
             if (freeze > 0.5) {
-                r.sprite(tip.x, tip.y, tip.z, 0.07, i, ColorUtil.fade(sec, alpha * freeze * 0.8));
+                r.sprite(tip.x, tip.y, tip.z, 0.1, i, ColorUtil.fade(sec, alpha * freeze * 0.85));
             }
         }
+        // Ice bands locking the cage around the body.
+        r.softRing(s.P.x, s.P.y + 0.55, s.P.z, 0.62 * freeze + 0.01, 0.05, ColorUtil.fade(pri, alpha * freeze * 0.75), 0, 1, 0);
+        r.softRing(s.P.x, s.P.y + 1.35, s.P.z, 0.5 * freeze + 0.01, 0.045, ColorUtil.fade(sec, alpha * freeze * 0.65), 0, 1, 0);
+        r.softRing(s.P.x, s.P.y + 0.04, s.P.z, 0.75 * freeze + 0.01, 0.06, ColorUtil.fade(sec, alpha * freeze * 0.5), 0, 1, 0);
         // One tall central crystal behind the body.
         if (freeze > 0.05) {
             Vec3d back = new Vec3d(Math.cos(s.u + Math.PI), 0, Math.sin(s.u + Math.PI));
             Vec3d cbase = s.P.add(back.multiply(0.4)).add(0, 0.05, 0);
             Vec3d ctip0 = cbase.add(back.multiply(0.25));
             Vec3d ctip = new Vec3d(ctip0.x, cbase.y + 2.1 * freeze, ctip0.z);
-            wj.F(r, cbase, ctip, 0.11, pri, sec, alpha * freeze * 0.75);
-            wj.F(r, cbase, ctip.add(back.multiply(0.12)), 0.04, sec, -1, alpha * freeze * 0.5);
+            wj.F(r, cbase, ctip, 0.16, pri, sec, alpha * freeze * 0.75);
+            wj.F(r, cbase, ctip.add(back.multiply(0.12)), 0.06, sec, -1, alpha * freeze * 0.5);
         }
         wj.D(r, s.P.add(0, 0.04, 0), 0.6 + freeze * 0.3, 0.03, pri, alpha * freeze * 0.6);
         double shatter = t - 1.45;
@@ -434,7 +438,7 @@ final class FinisherFx {
                 }
                 prev = p;
             }
-            r.sprite(c.x, c.y, c.z, 0.7 + i * 0.2, t * 7 + i, ColorUtil.fade(sec, f));
+            r.sprite(c.x, c.y, c.z, 0.34 + i * 0.08, t * 7 + i, ColorUtil.fade(sec, f * 0.85));
             wj.D(r, s.P.add(0, 0.04, 0), 0.35 + age * 1.6, 0.04 + i * 0.01, pri, f * 0.8);
         }
         double end = t - 2.05;
@@ -569,16 +573,17 @@ final class FinisherFx {
             double at = 0.1 + i * 0.048;
             double age = t - at;
             if (age < 0) break;
-            if (age > 0.16) continue;
-            double f = (1.0 - age / 0.16) * alpha;
+            if (age > 0.38) continue;
+            double f = (1.0 - age / 0.38) * alpha;
             Vec3d p = around(s, c, 5000 + i * 23, 0.5, 0, 1.1);
             double a = s.o(5100 + i * 23) * Math.PI * 2.0;
             double tilt = (s.o(5110 + i * 23) - 0.5) * 1.4;
             Vec3d d = new Vec3d(Math.cos(a), tilt, Math.sin(a)).normalize();
-            double len = 0.45 + s.o(5120 + i * 23) * 0.6;
-            wj.F(r, p.add(d.multiply(-len)), p.add(d.multiply(len)), 0.034, sec, -1, f);
-            if (i % 4 == 0) {
-                r.sprite(p.x, p.y, p.z, 0.13, a, ColorUtil.fade(sec, f * 0.8));
+            double len = 0.55 + s.o(5120 + i * 23) * 0.75;
+            wj.F(r, p.add(d.multiply(-len)), p.add(d.multiply(len)), 0.055, sec, -1, f);
+            wj.F(r, p.add(d.multiply(-len * 0.7)), p.add(d.multiply(len * 0.7)), 0.02, -1, -1, f);
+            if (i % 2 == 0) {
+                r.sprite(p.x, p.y, p.z, 0.14, a, ColorUtil.fade(sec, f * 0.8));
             }
         }
         double end = t - 2.35;
@@ -586,8 +591,8 @@ final class FinisherFx {
             double f = window(t, 2.35, 3.6) * alpha;
             Vec3d d1 = new Vec3d(0.8, 0.55, 0.2).normalize();
             Vec3d d2 = new Vec3d(-0.8, 0.55, 0.2).normalize();
-            wj.F(r, c.add(d1.multiply(-1.2)), c.add(d1.multiply(1.2)), 0.06, sec, -1, f);
-            wj.F(r, c.add(d2.multiply(-1.2)), c.add(d2.multiply(1.2)), 0.06, sec, -1, f);
+            wj.F(r, c.add(d1.multiply(-1.35)), c.add(d1.multiply(1.35)), 0.08, sec, -1, f);
+            wj.F(r, c.add(d2.multiply(-1.35)), c.add(d2.multiply(1.35)), 0.08, sec, -1, f);
             r.sprite(c.x, c.y, c.z, 0.5, t, ColorUtil.fade(sec, f));
             r.sprite(c.x, c.y, c.z, 0.24, t, ColorUtil.fade(-1, f));
             wj.D(r, s, Math.min(end, 1.19), c, pri, sec, 40, 2.0, f);
