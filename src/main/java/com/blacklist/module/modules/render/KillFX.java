@@ -93,18 +93,18 @@ extends Module {
 
     public String styleDescription() {
         return switch ((String)this.d.getValue()) {
-            case "Barrage" -> "A blistering flurry of impacts hammers the body, ending in a shockwave.";
-            case "Nova Beam" -> "A pillar of violet light spears down from the sky and erupts outward.";
+            case "Barrage" -> "A violet flurry of punches wreathes the body in purple flame before it detonates in a smoke cloud.";
+            case "Nova Beam" -> "Energy gathers crackling in the victim's chest, then a beam from your position tears through them.";
             case "One Punch" -> "Energy converges for one instant, then a single cataclysmic punch shockwave.";
             case "Singularity" -> "A black hole opens, spiralling debris into its accretion disc before collapsing in a flash.";
-            case "Blade Rain" -> "Swords rain from the sky and lodge in the ground around the victim.";
+            case "Blade Rain" -> "Golden summoning circles open and holy swords rain down, finished by a colossal blade slamming into the ground.";
             case "Absolute Zero" -> "Frost races over the body and freezes it solid, then the ice shatters.";
             case "Time Stop" -> "Time halts with dust hanging mid-air — then reality cracks and time resumes.";
             case "Thunder" -> "Three lightning bolts hammer the victim out of a clear sky.";
             case "Blood Moon" -> "A blood moon rises, crimson rain falls, and a red pulse detonates.";
             case "Spirit Dragon" -> "An ethereal dragon coils out of the body and ascends into the sky.";
             case "Thousand Cuts" -> "A blizzard of slash lines shreds the body, finished by a cross-cut.";
-            case "Skyfall" -> "A meteor streaks down from the sky and detonates on impact.";
+            case "Skyfall" -> "The victim is hurled into the sky inside spiralling rings, then crashes back down as a meteor.";
             case "Soul Burst" -> "A pillar of light rises as small souls spiral upward from the victim.";
             case "Soul Extraction" -> "A soul rises from the victim and travels along a luminous arc to your position at the kill.";
             case "BL" -> "Lifts the victim and assembles its skinned parts into a glowing Blacklist BL emblem facing your view.";

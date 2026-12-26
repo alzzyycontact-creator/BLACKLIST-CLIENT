@@ -168,12 +168,13 @@ implements KillFinishers {
             n2 = -50360;
         }
         if (j2 == w3.j.SOUL_ARC || j2 == w3.j.SOUL_BURST) { n3 = 0xff44d8ee; n2 = 0xffcefaff; }
-        if (j2 == w3.j.BARRAGE) { n3 = 0xFFFFB020; n2 = 0xFFFFE9B0; }
-        if (j2 == w3.j.NOVA_BEAM) { n3 = 0xFF8B5CFF; n2 = 0xFF4DD8FF; }
-        if (j2 == w3.j.ONE_PUNCH) { n3 = 0xFFFF3B30; n2 = 0xFFFFD6A0; }
-        if (j2 == w3.j.BLADE_RAIN) { n3 = 0xFFCFE6FF; n2 = 0xFF7FB2FF; }
+        if (j2 == w3.j.T) { n3 = 0xFFFFE9B0; n2 = 0xFF9A5CFF; }
+        if (j2 == w3.j.BARRAGE) { n3 = 0xFFB04DFF; n2 = 0xFFFFC4F2; }
+        if (j2 == w3.j.NOVA_BEAM) { n3 = 0xFF38B6FF; n2 = 0xFFD8F6FF; }
+        if (j2 == w3.j.ONE_PUNCH) { n3 = 0xFFFF9A1F; n2 = 0xFFFFE9B0; }
+        if (j2 == w3.j.BLADE_RAIN) { n3 = 0xFFFFD23F; n2 = 0xFFFFF3B0; }
         if (j2 == w3.j.ABSOLUTE_ZERO) { n3 = 0xFF9BE8FF; n2 = 0xFFFFFFFF; }
-        if (j2 == w3.j.TIME_STOP) { n3 = 0xFFD8DEE9; n2 = 0xFFFFD98A; }
+        if (j2 == w3.j.TIME_STOP) { n3 = 0xFF2EE6C8; n2 = 0xFF9FFFEF; }
         if (j2 == w3.j.THUNDER) { n3 = 0xFFFFE14D; n2 = 0xFFBFE3FF; }
         if (j2 == w3.j.BLOOD_MOON) { n3 = 0xFFFF1E3C; n2 = 0xFFFF5A6E; }
         if (j2 == w3.j.SPIRIT_DRAGON) { n3 = 0xFF2EE6A8; n2 = 0xFF9FFFE0; }
