@@ -214,7 +214,7 @@ public final class HudServices {
     }
 
     public static boolean islandContent() {
-        return IslandLyrics.content();
+        return IslandLyrics.content() || WyvernHud.obsidian();
     }
 
     public static boolean crosshairActive() {
