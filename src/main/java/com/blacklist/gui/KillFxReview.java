@@ -141,7 +141,7 @@ public final class KillFxReview {
                 // Third-person side shot: player stands 2.6m north of the dummy facing east,
                 // so attacker, orb and the horizontal beam read left-to-right like the reference.
                 mc.options.setPerspective(Perspective.THIRD_PERSON_BACK);
-                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+2.6,270,10);
+                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+3.4,295,12);
             } else {
                 mc.options.setPerspective(Perspective.FIRST_PERSON);
                 mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z,0,-9);

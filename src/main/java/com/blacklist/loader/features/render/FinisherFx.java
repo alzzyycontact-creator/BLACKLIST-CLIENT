@@ -143,9 +143,9 @@ final class FinisherFx {
         double beamOn = window(t, 1.15, 2.75) * alpha;
         if (beamOn > 0.01) {
             double flick = 0.9 + 0.12 * Math.sin(t * 37.0);
-            wj.F(r, chestA, through, 0.30 * flick, pri, sec, beamOn * 0.5);
-            wj.F(r, chestA, through, 0.17 * flick, sec, -1, beamOn * 0.95);
-            wj.F(r, chestA, through, 0.08 * flick, -1, -1, beamOn * 0.95);
+            wj.F(r, chestA, through, 0.44 * flick, pri, sec, beamOn * 0.55);
+            wj.F(r, chestA, through, 0.25 * flick, sec, -1, beamOn * 0.95);
+            wj.F(r, chestA, through, 0.13 * flick, -1, -1, beamOn * 0.95);
             r.softRing(chestA.x, chestA.y, chestA.z, 0.22, 0.24, ColorUtil.fade(sec, beamOn * 0.95), camN.x, camN.y, camN.z);
             r.softRing(chestA.x, chestA.y, chestA.z, 0.11, 0.13, ColorUtil.fade(-1, beamOn), camN.x, camN.y, camN.z);
             double aura = 0.55 + Math.min(1.0, (t - 1.15) * 0.8) * 0.55;
