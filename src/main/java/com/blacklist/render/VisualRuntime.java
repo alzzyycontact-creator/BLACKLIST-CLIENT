@@ -273,6 +273,10 @@ public final class VisualRuntime {
         if ((chinaHat = ChinaHat.getInstance()) != null) {
             VisualRuntime.stage("ChinaHat", () -> chinaHat.prepare(Q));
         }
+        PlayerModel hatModel = PlayerModel.getInstance();
+        if (hatModel != null) {
+            VisualRuntime.stage("PlayerModelHat", () -> hatModel.prepareHat(Q));
+        }
         if ((wings = Wings.getInstance()) != null) {
             VisualRuntime.stage("Wings", () -> wings.prepare(Q));
         }
@@ -697,7 +701,6 @@ public final class VisualRuntime {
             PlayerModel hatModel = PlayerModel.getInstance();
             if (hatModel != null && hatModel.hatPreview() != null) {
                 VisualRuntime.stage("PlayerModelHat", () -> {
-                    hatModel.prepareHat(f);
                     hatModel.renderHat(render3D);
                     m.draw();
                 });
