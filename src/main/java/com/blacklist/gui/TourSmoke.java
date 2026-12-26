@@ -410,7 +410,7 @@ public final class TourSmoke {
             setShowcaseCharacter(client, "sponge");
             setShowcaseHat(client, "Crown");
             BlacklistLog.info("Tour", "Showcase morph -> SpongeBob + Crown");
-        } else if (phaseT < 49.0 && showcaseStage == 1) {
+        } else if (phaseT >= 42.0 && phaseT < 49.0 && showcaseStage == 1) {
             showcaseStage = 2;
             setShowcaseCharacter(client, "charizard");
             setShowcaseHat(client, "Top Hat");
