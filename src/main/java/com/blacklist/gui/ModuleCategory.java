@@ -187,7 +187,7 @@ public enum ModuleCategory {
         H = Set.of("IgnoreEntity");
         J = Set.of("Freecam", "SmoothCamera", "TargetHUD", "CustomCrosshair", "Damage Markers", "Stretched Res", "Ambient Particles", "CustomSky", "Sky Shader", "Fog", "WorldLyrics", "Celestial Weather", "WorldColor", "TimeChanger", "Motion Blur", "Realistic Water", "Waving Foliage", "Wet Ground", "Snow Ground", "Line Glyphs", "Pearl Particles", "No Block Rotation");
         x = Set.of("BlockESP");
-        V = Set.of("Animations", "ViewModel", "Sword Models", "Player Trail", "HitFX", "Hit Sounds", "Click Pulse", "JumpFX", "TargetAura", "SelfVisuals", "China Hat", "Wings", "Hide Armour", "Item Physic", "EchoHand", "Hand Chams", "Flame Hands", "Player Model", "Skin Changer", "Skin Protect", "Creamy Keys", "Capes", "Crystal Chams", "Walk Style", "Emotes", "Idle Emote", "Yart", "Pets", "Crypto Pets", "Boobs", "Astral Weapon Trails", "KillFX", "GUI Animation", "3D UI", "World Menu");
+        V = Set.of("Animations", "ViewModel", "Sword Models", "Player Trail", "HitFX", "Hit Sounds", "Click Pulse", "JumpFX", "TargetAura", "SelfVisuals", "China Hat", "Wings", "Hide Armour", "Item Physic", "EchoHand", "Hand Chams", "Flame Hands", "Player Model", "Skin Changer", "Skin Protect", "Creamy Keys", "Capes", "Crystal Chams", "Walk Style", "Emotes", "Idle Emote", "Yart", "Pets", "Crypto Pets", "Boobs", "Astral Weapon Trails", "Finisher", "GUI Animation", "3D UI", "World Menu");
     }
     }
 
