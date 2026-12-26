@@ -24,6 +24,7 @@ import net.minecraft.util.math.Vec3d;
 public final class KillFxReview {
     private static int stage, ticks, index, frames;
     private static long start, killedAt;
+    private static long segStart;
     private static Vec3d anchor;
     private static FakePlayer dummy;
     private static KillFX kill;
@@ -85,7 +86,36 @@ public final class KillFxReview {
             var old=dummy.trainingEntity();dummy.respawn();
             if(dummy.trainingEntity()==old || dummy.dead())throw new IllegalStateException("Manual respawn failed");
             BlacklistLog.info("KillFxReview","PASS: immortal, mortal death, automatic respawn and manual respawn paths");
-            kill.enable();stage=4;beginClip(mc);
+            kill.enable();stage=35;ticks=0;segStart=0;
+        } else if(stage==35) {
+            // Settings segment: Finisher module page in the Eclipse GUI, recorded before the clips.
+            if(segStart==0) {
+                segStart=System.nanoTime();
+                mc.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "Finisher", false, false));
+                ReviewFrameRecorder.mark("settings","Finisher","Finisher settings");
+                BlacklistLog.info("KillFxReview","Settings segment: Finisher module page");
+            }
+            wander(mc,(System.nanoTime()-segStart)/1e9);
+            if((System.nanoTime()-segStart)>7_000_000_000L) {
+                mc.setScreen(null);segStart=0;stage=4;ticks=0;beginClip(mc);
+            }
+        } else if(stage==36) {
+            // Settings segment: Player Model page in detail (character, hats, accessories).
+            if(segStart==0) {
+                segStart=System.nanoTime();
+                mc.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "Player Model", "Player Model", false, false));
+                ReviewFrameRecorder.mark("settings","Player Model","Player Model settings");
+                BlacklistLog.info("KillFxReview","Settings segment: Player Model module page in detail");
+            }
+            wander(mc,(System.nanoTime()-segStart)/1e9);
+            if((System.nanoTime()-segStart)>14_000_000_000L) {
+                mc.setScreen(null);
+                try {Files.writeString(mc.runDirectory.toPath().resolve("killfx-results.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(results));}
+                catch(java.io.IOException e){throw new IllegalStateException(e);}
+                ReviewFrameRecorder.mark("end","","ALL EFFECTS TESTED");
+                BlacklistLog.info("KillFxReview","PASS: all {} KillFX effects triggered by mortal Fake Player and submitted in real Minecraft",modes.size());
+                stage=99;mc.scheduleStop();
+            }
         } else if(stage==4) {
             mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z,0,-9);
             if(!struck) {
@@ -107,13 +137,14 @@ public final class KillFxReview {
             result.addProperty("style",modes.get(index));result.addProperty("renderedFrames",frames);result.addProperty("seconds",age);result.addProperty("status","PASS");results.add(result);
             BlacklistLog.info("KillFxReview","PASS: {} / {} — {} rendered frames",index<classicCount()?"Classic":"Expanded",modes.get(index),frames);
             if(++index>=modes.size()) {
-                try {Files.writeString(mc.runDirectory.toPath().resolve("killfx-results.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(results));}
-                catch(java.io.IOException e){throw new IllegalStateException(e);}
-                ReviewFrameRecorder.mark("end","","ALL EFFECTS TESTED");
-                BlacklistLog.info("KillFxReview","PASS: all {} KillFX effects triggered by mortal Fake Player and submitted in real Minecraft",modes.size());
-                stage=99;mc.scheduleStop();
+                stage=36;ticks=0;segStart=0;
             }else beginClip(mc);
         }
+    }
+    private static void wander(MinecraftClient mc, double t) {
+        double w=mc.getWindow().getWidth(),h=mc.getWindow().getHeight();
+        double x=w/2.0+Math.sin(t*0.6)*w*0.30,y=h/2.0+Math.sin(t*0.9+1.7)*h*0.28;
+        org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().getHandle(),x,y);
     }
     private static void beginClip(MinecraftClient mc) {
         boolean nativeMode=index<classicCount();
