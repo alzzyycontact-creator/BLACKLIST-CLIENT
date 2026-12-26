@@ -137,8 +137,15 @@ public final class KillFxReview {
                 stage=99;mc.scheduleStop();
             }
         } else if(stage==4) {
-            if(modes.get(index).equals("Nova Beam")) mc.player.refreshPositionAndAngles(anchor.x+5.6,anchor.y+1.1,anchor.z+5.2,90,2);
-            else mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z,0,-9);
+            if(modes.get(index).equals("Nova Beam")) {
+                // Third-person side shot: player stands 2.6m north of the dummy facing east,
+                // so attacker, orb and the horizontal beam read left-to-right like the reference.
+                mc.options.setPerspective(Perspective.THIRD_PERSON_BACK);
+                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+2.6,270,10);
+            } else {
+                mc.options.setPerspective(Perspective.FIRST_PERSON);
+                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z,0,-9);
+            }
             if(!struck) {
                 // Two live ticks register the respawn for Expanded's death-edge detector.
                 if(++ticks<5)return;

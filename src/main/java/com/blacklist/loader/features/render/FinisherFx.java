@@ -99,8 +99,13 @@ final class FinisherFx {
     /** Energy charges in the victim's chest, then a horizontal beam from the killer tears through and detonates. */
     static void novaBeam(Render3D r, w3 s, double t, int pri, int sec, double alpha) {
         Vec3d victim = s.P.add(0, 1.25, 0);
-        Vec3d from = s.soulDestination != null ? s.soulDestination.add(0, 0.15, 0) : victim.add(-2.5, 0, 0);
-        Vec3d chestA = from.add(0, 1.1, 0);
+        // soulDestination is already at chest height (player pos + 1.2y, set at trigger in b.java).
+        Vec3d base = s.soulDestination != null && s.soulDestination.distanceTo(victim) > 1.2
+                ? s.soulDestination : victim.add(-2.5, 0, 0);
+        Vec3d toV = victim.subtract(base);
+        double hl = Math.hypot(toV.x, toV.z);
+        Vec3d fwdH = hl > 0.01 ? new Vec3d(toV.x / hl, 0, toV.z / hl) : new Vec3d(1, 0, 0);
+        Vec3d chestA = base.add(fwdH.multiply(0.28));
         Vec3d dirv = victim.subtract(chestA);
         double len = dirv.length();
         Vec3d dir = len > 0.01 ? dirv.multiply(1.0 / len) : new Vec3d(1, 0, 0);
