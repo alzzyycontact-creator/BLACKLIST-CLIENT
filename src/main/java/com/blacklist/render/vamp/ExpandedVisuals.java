@@ -37,7 +37,7 @@ public final class ExpandedVisuals {
     }
     private static final List<Binding> BINDINGS=new ArrayList<>();
     private static final Map<Module,Map<String,Setting<?>>> SETTING_INDEX=new IdentityHashMap<>();
-    private static final Map<String,String> HOSTS=Map.of("Wings","Wings","Shockwave","JumpFX","China Hat","ChinaHat","Block Overlay","Block Overlay","Hit Particles","HitFX","Kill Effects","KillFX","Trails","Player Trail","Target Reticle","TargetAura");
+    private static final Map<String,String> HOSTS=Map.of("Wings","Wings","Shockwave","JumpFX","China Hat","ChinaHat","Block Overlay","Block Overlay","Hit Particles","HitFX","Kill Effects","Finisher","Trails","Player Trail","Target Reticle","TargetAura");
     private static Object world;
     private static float partial;
     private static final Set<VisualModule> running=new HashSet<>();

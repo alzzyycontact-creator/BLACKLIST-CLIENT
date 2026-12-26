@@ -173,7 +173,7 @@ public final class VisualRuntime {
                 if (string.equals("SnowGround") && (module = SnowGround.getInstance()) != null) {
                     ((SnowGround)module).suspendRendering();
                 }
-                if (string.equals("KillFX") && (module = KillFX.getInstance()) != null) {
+                if (string.equals("Finisher") && (module = KillFX.getInstance()) != null) {
                     ((KillFX)module).clear();
                 }
                 if (m != null) {
@@ -832,7 +832,7 @@ public final class VisualRuntime {
             VisualRuntime.I("JumpFX", render3D, () -> jumpFX.render(render3D, bl));
         }
         if ((killFX = KillFX.getInstance()) != null) {
-            VisualRuntime.I("KillFX", render3D, () -> killFX.render(render3D, worldRenderContext.matrices(), renderBatch, bl));
+            VisualRuntime.I("Finisher", render3D, () -> killFX.render(render3D, worldRenderContext.matrices(), renderBatch, bl));
         }
         if ((blockOverlay = BlockOverlay.getInstance()) != null) {
             VisualRuntime.I("BlockOverlay", render3D, () -> blockOverlay.render(render3D, bl, worldRenderContext.worldState()));

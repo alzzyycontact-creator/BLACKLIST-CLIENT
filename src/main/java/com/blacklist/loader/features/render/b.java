@@ -194,7 +194,7 @@ implements KillFinishers {
         List<z> list = this.z.stream().filter(z2 -> !z2.C()).toList();
         if (list.size() >= 4) {
             list.getFirst().r(d2);
-            BlacklistLog.debug((String)"KillFX", (String)"Finisher limit reached; retiring the oldest ({}) over {}s", (Object[])new Object[]{list.getFirst().T.Z, 0.45});
+            BlacklistLog.debug((String)"Finisher", (String)"Finisher limit reached; retiring the oldest ({}) over {}s", (Object[])new Object[]{list.getFirst().T.Z, 0.45});
         }
         while (this.z.size() >= 8) {
             this.z.removeFirst();
@@ -202,7 +202,7 @@ implements KillFinishers {
         z z3 = new z(abstractClientPlayerEntity, w32, n3, n2, options.bloom(), options.sound(), options.volume());
         this.z.add(z3);
         this.H(z3, j2 == w3.j.X ? SoundEvents.ITEM_FIRECHARGE_USE : (j2 == w3.j.Q ? SoundEvents.BLOCK_CHERRY_LEAVES_BREAK : (j2 == w3.j.z ? SoundEvents.ENTITY_PLAYER_HURT_FREEZE : (j2 == w3.j.Y ? SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value() : (j2 == w3.j.I ? SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP : (j2 == w3.j.n ? SoundEvents.ENTITY_IRON_GOLEM_ATTACK : SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE))))), 0.8f);
-        BlacklistLog.debug((String)"KillFX", (String)"Confirmed player death: id={}, style={}, source=recent observed server damage", (Object[])new Object[]{abstractClientPlayerEntity.getId(), j2});
+        BlacklistLog.debug((String)"Finisher", (String)"Confirmed player death: id={}, style={}, source=recent observed server damage", (Object[])new Object[]{abstractClientPlayerEntity.getId(), j2});
     }
 
     private w3.j l(String string) {
@@ -251,7 +251,7 @@ implements KillFinishers {
         for (z z3 : this.z) {
             if (z3.O && !z3.R.isRemoved() && z3.R.isAlive() && !z3.C()) {
                 z3.r(d2);
-                BlacklistLog.debug((String)"KillFX", (String)"Victim id={} alive again; retiring its {} finisher", (Object[])new Object[]{z3.R.getId(), z3.T.Z});
+                BlacklistLog.debug((String)"Finisher", (String)"Victim id={} alive again; retiring its {} finisher", (Object[])new Object[]{z3.R.getId(), z3.T.Z});
             }
             z3.O = z3.O | !z3.R.isAlive();
             z3.T.G(d2, (vec3d, vec3d2) -> ParticleContact.trace((ClientWorld)minecraftClient.world, (Vec3d)vec3d, (Vec3d)vec3d2));
@@ -456,7 +456,7 @@ implements KillFinishers {
                 SahurRenderer.prepareStrike();
                 if (z2.M == null) {
                     z2.M = new gb(SahurRenderer.data());
-                    BlacklistLog.debug((String)"KillFX", (String)"Tung Tung ready: shared Sahur mesh, height={} blocks, articulated bat strike at {}s", (Object[])new Object[]{3.6, 1.56});
+                    BlacklistLog.debug((String)"Finisher", (String)"Tung Tung ready: shared Sahur mesh, height={} blocks, articulated bat strike at {}s", (Object[])new Object[]{3.6, 1.56});
                 }
                 l5 = z2.M.Q(z2.T, d3, vec3d);
             }
@@ -464,7 +464,7 @@ implements KillFinishers {
                 SahurRenderer.prepareStrike();
                 if (z2.w == null) {
                     z2.w = new r8(SahurRenderer.data());
-                    BlacklistLog.debug((String)"KillFX", (String)"Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", (Object[])new Object[]{1.62, 7.5});
+                    BlacklistLog.debug((String)"Finisher", (String)"Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", (Object[])new Object[]{1.62, 7.5});
                 }
                 flossPose = z2.w.z(z2.T, d3, vec3d);
             }
