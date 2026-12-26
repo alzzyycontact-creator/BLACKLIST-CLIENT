@@ -449,16 +449,27 @@ final class FinisherFx {
         Vec3d moon = s.P.add(0, 3.7, 0);
         double rise = w3.N(t / 1.2);
         double vis = window(t, 0, 4.3) * alpha;
-        // The moon disc is built from concentric camera-facing rings (the sprite texture is a star and reads wrong at this size).
+        // The moon is a SOLID camera-facing disc (alpha-blended stacked rings) so it occludes
+        // the sky and stays deep blood-red; additive rings alone blow out to pink over daylight.
+        // The sprite texture is a star and must never be used for the moon.
         Vec3d camPos = net.minecraft.client.MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
         Vec3d moonNv = camPos.subtract(moon);
         Vec3d moonN = moonNv.lengthSquared() > 0.01 ? moonNv.normalize() : new Vec3d(0, 0, 1);
-        for (int i = 0; i < 7; i++) {
-            double rr = (0.14 + i * 0.23) * rise;
-            r.softRing(moon.x, moon.y, moon.z, rr, 0.27, ColorUtil.fade(i % 2 == 0 ? pri : ColorUtil.mix(pri, 0xFF8F0F22, 0.5), vis * 0.38), moonN.x, moonN.y, moonN.z);
+        Vec3d disc = moon.add(moonN.multiply(-0.07));
+        r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
+        for (int i = 0; i < 10; i++) {
+            double rr = (0.10 + i * 0.16) * rise;
+            int col = ColorUtil.mix(0xFF5E0714, sec, 0.25 + 0.65 * (i / 9.0));
+            if (i == 3 || i == 6) col = ColorUtil.mix(col, 0xFF3D040D, 0.45);
+            r.softRing(disc.x, disc.y, disc.z, rr, 0.21, ColorUtil.fade(col, vis * 0.96), moonN.x, moonN.y, moonN.z);
         }
-        r.softRing(moon.x, moon.y, moon.z, 1.55 * rise, 0.07, ColorUtil.fade(sec, vis * 0.45), moonN.x, moonN.y, moonN.z);
-        r.softRing(moon.x, moon.y, moon.z, 1.85 * rise, 0.15, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.18), moonN.x, moonN.y, moonN.z);
+        r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
+        r.softRing(moon.x, moon.y, moon.z, 1.56 * rise, 0.09, ColorUtil.fade(sec, vis * 0.55), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.88 * rise, 0.16, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.16), moonN.x, moonN.y, moonN.z);
+        for (int i = 0; i < 3; i++) {
+            double rr = (0.45 + i * 0.4) * rise;
+            r.softRing(moon.x, moon.y, moon.z, rr, 0.10, ColorUtil.fade(pri, vis * 0.10), moonN.x, moonN.y, moonN.z);
+        }
         // Falling crimson petals.
         for (int i = 0; i < 34; i++) {
             double ph = (t * 0.85 + s.o(4800 + i)) % 1.0;
