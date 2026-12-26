@@ -457,19 +457,15 @@ final class FinisherFx {
         Vec3d moonN = moonNv.lengthSquared() > 0.01 ? moonNv.normalize() : new Vec3d(0, 0, 1);
         Vec3d disc = moon.add(moonN.multiply(-0.07));
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
-        for (int i = 0; i < 10; i++) {
-            double rr = (0.10 + i * 0.16) * rise;
-            int col = ColorUtil.mix(0xFF5E0714, sec, 0.25 + 0.65 * (i / 9.0));
-            if (i == 3 || i == 6) col = ColorUtil.mix(col, 0xFF3D040D, 0.45);
-            r.softRing(disc.x, disc.y, disc.z, rr, 0.21, ColorUtil.fade(col, vis * 0.96), moonN.x, moonN.y, moonN.z);
+        for (int i = 0; i < 14; i++) {
+            double rr = (0.10 + i * 0.11) * rise;
+            int col = ColorUtil.mix(0xFF38040C, 0xFF9E1226, 0.20 + 0.55 * (i / 13.0));
+            if (i == 4 || i == 9) col = ColorUtil.mix(col, 0xFF240208, 0.5);
+            r.softRing(disc.x, disc.y, disc.z, rr, 0.17, ColorUtil.fade(col, vis * 0.97), moonN.x, moonN.y, moonN.z);
         }
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
-        r.softRing(moon.x, moon.y, moon.z, 1.56 * rise, 0.09, ColorUtil.fade(sec, vis * 0.55), moonN.x, moonN.y, moonN.z);
-        r.softRing(moon.x, moon.y, moon.z, 1.88 * rise, 0.16, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.16), moonN.x, moonN.y, moonN.z);
-        for (int i = 0; i < 3; i++) {
-            double rr = (0.45 + i * 0.4) * rise;
-            r.softRing(moon.x, moon.y, moon.z, rr, 0.10, ColorUtil.fade(pri, vis * 0.10), moonN.x, moonN.y, moonN.z);
-        }
+        r.softRing(moon.x, moon.y, moon.z, 1.62 * rise, 0.08, ColorUtil.fade(ColorUtil.mix(sec, 0xFF50060F, 0.35), vis * 0.35), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.95 * rise, 0.18, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.6), vis * 0.12), moonN.x, moonN.y, moonN.z);
         // Falling crimson petals.
         for (int i = 0; i < 34; i++) {
             double ph = (t * 0.85 + s.o(4800 + i)) % 1.0;
@@ -495,7 +491,7 @@ final class FinisherFx {
             double f = window(t, 2.3, 3.8) * alpha;
             wj.D(r, s.P.add(0, 0.05, 0), 0.3 + pulse * 2.4, 0.06, pri, f);
             wj.D(r, s, Math.min(pulse, 1.19), s.P.add(0, 1.1, 0), pri, sec, 36, 1.9, f);
-            r.softRing(moon.x, moon.y, moon.z, 1.6 + pulse * 0.7, 0.09, ColorUtil.fade(sec, f * 0.85), moonN.x, moonN.y, moonN.z);
+            r.softRing(moon.x, moon.y, moon.z, 1.6 + pulse * 0.7, 0.09, ColorUtil.fade(ColorUtil.mix(sec, 0xFF50060F, 0.4), f * 0.45), moonN.x, moonN.y, moonN.z);
         }
     }
 
