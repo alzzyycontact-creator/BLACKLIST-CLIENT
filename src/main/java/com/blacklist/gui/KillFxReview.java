@@ -137,7 +137,8 @@ public final class KillFxReview {
                 stage=99;mc.scheduleStop();
             }
         } else if(stage==4) {
-            mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z,0,-9);
+            if(modes.get(index).equals("Nova Beam")) mc.player.refreshPositionAndAngles(anchor.x+5.6,anchor.y+1.1,anchor.z+5.2,-90,0);
+            else mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z,0,-9);
             if(!struck) {
                 // Two live ticks register the respawn for Expanded's death-edge detector.
                 if(++ticks<5)return;
