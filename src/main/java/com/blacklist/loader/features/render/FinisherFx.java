@@ -446,17 +446,19 @@ final class FinisherFx {
 
     /** A blood moon swells over the kill; crimson petals fall, a diagonal slash cuts through, then a red pulse. */
     static void bloodMoon(Render3D r, w3 s, double t, int pri, int sec, double alpha) {
-        Vec3d moon = s.P.add(0, 4.6, 0);
+        Vec3d moon = s.P.add(0, 3.7, 0);
         double rise = w3.N(t / 1.2);
         double vis = window(t, 0, 4.3) * alpha;
-        // The moon disc is built from concentric rings (the sprite texture is a star and reads wrong at this size).
-        Vec3d moonN = new Vec3d(Math.cos(s.u), 0.12, Math.sin(s.u)).normalize();
+        // The moon disc is built from concentric camera-facing rings (the sprite texture is a star and reads wrong at this size).
+        Vec3d camPos = net.minecraft.client.MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
+        Vec3d moonNv = camPos.subtract(moon);
+        Vec3d moonN = moonNv.lengthSquared() > 0.01 ? moonNv.normalize() : new Vec3d(0, 0, 1);
         for (int i = 0; i < 7; i++) {
-            double rr = (0.16 + i * 0.27) * rise;
-            r.softRing(moon.x, moon.y, moon.z, rr, 0.31, ColorUtil.fade(i % 2 == 0 ? pri : ColorUtil.mix(pri, sec, 0.3), vis * 0.95), moonN.x, moonN.y, moonN.z);
+            double rr = (0.14 + i * 0.23) * rise;
+            r.softRing(moon.x, moon.y, moon.z, rr, 0.27, ColorUtil.fade(i % 2 == 0 ? pri : ColorUtil.mix(pri, 0xFF8F0F22, 0.5), vis * 0.95), moonN.x, moonN.y, moonN.z);
         }
-        r.softRing(moon.x, moon.y, moon.z, 1.78 * rise, 0.07, ColorUtil.fade(sec, vis * 0.75), moonN.x, moonN.y, moonN.z);
-        r.softRing(moon.x, moon.y, moon.z, 2.15 * rise, 0.16, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.4), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.55 * rise, 0.07, ColorUtil.fade(sec, vis * 0.8), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.85 * rise, 0.15, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.35), moonN.x, moonN.y, moonN.z);
         // Falling crimson petals.
         for (int i = 0; i < 34; i++) {
             double ph = (t * 0.85 + s.o(4800 + i)) % 1.0;
@@ -482,7 +484,7 @@ final class FinisherFx {
             double f = window(t, 2.3, 3.8) * alpha;
             wj.D(r, s.P.add(0, 0.05, 0), 0.3 + pulse * 2.4, 0.06, pri, f);
             wj.D(r, s, Math.min(pulse, 1.19), s.P.add(0, 1.1, 0), pri, sec, 36, 1.9, f);
-            r.softRing(moon.x, moon.y, moon.z, 1.9 + pulse * 0.7, 0.09, ColorUtil.fade(sec, f * 0.85), moonN.x, moonN.y, moonN.z);
+            r.softRing(moon.x, moon.y, moon.z, 1.6 + pulse * 0.7, 0.09, ColorUtil.fade(sec, f * 0.85), moonN.x, moonN.y, moonN.z);
         }
     }
 
