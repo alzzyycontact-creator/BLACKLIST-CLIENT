@@ -380,8 +380,12 @@ public final class TourSmoke {
 
     private static void setTourHat(MinecraftClient client, String label) {
         var models = LoaderWorkspace.get().getModule(PlayerModel.class);
-        if (ExpandedVisuals.find(models, "Hat") instanceof ModeSetting setting) {
+        var found = ExpandedVisuals.find(models, "Hat");
+        if (found instanceof ModeSetting setting) {
             setting.setValue(label);
+            BlacklistLog.info("Tour", "PMHAT set Hat={} readback={}", label, setting.getValue());
+        } else {
+            BlacklistLog.info("Tour", "PMHAT Hat setting NOT FOUND (found={})", found);
         }
     }
 
