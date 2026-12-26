@@ -25,19 +25,17 @@ import net.minecraft.util.math.Vec3d;
  *  Shatter      - the body turns to glass that cracks and explodes into glinting, tumbling shards
  *  Firework     - a rocket launches from the body and bursts into a drooping, crackling shell and a ring
  *  Black Hole   - a dark core with a glowing accretion disk swallows streaks of light, then collapses in a flash
- *  Tornado      - a twister of spiralling wind ribbons with dust and flying debris
  *  Inferno      - a column of fire with erupting flames, embers and smoke
  *  Magic Circle - a rotating rune circle draws itself on the ground, runes rise to a second circle, then a pulse
  *  Hearts       - a beating heart bursts into a shower of floating hearts
- *  Gravestone   - a gravestone with "RIP" bursts out of the ground between two candles, then sinks again
  * Natural Colors gives every effect its own palette; turn it off to tint everything with the chosen colour.
  * The art (cards, sprites, runes, the circle, the stone) is painted once into KillTex's texture.
  */
 final class KillEffectsModule extends VisualModule {
     private static final String[] EFFECTS = {"Cards", "Frost", "Soul", "Lightning", "Shatter", "Firework", "Black Hole",
-        "Tornado", "Inferno", "Magic Circle", "Hearts", "Gravestone"};
+        "Inferno", "Magic Circle", "Hearts"};
     /** Length of each effect in seconds. */
-    private static final double[] LENGTH = {3.9, 3.0, 2.9, 2.0, 2.5, 3.0, 2.9, 2.9, 2.8, 3.0, 2.7, 3.8};
+    private static final double[] LENGTH = {3.9, 3.0, 2.9, 2.0, 2.5, 3.0, 2.9, 2.8, 3.0, 2.7};
     private static final double TAU = Math.PI * 2;
     private static final double[] LIGHT = norm(new double[]{0.35, 1.0, 0.25});
 
@@ -116,11 +114,10 @@ final class KillEffectsModule extends VisualModule {
                 case 4 -> shatter(k, age, size, op);
                 case 5 -> firework(k, age, size, op);
                 case 6 -> blackHole(k, age, size, op);
-                case 7 -> tornado(k, age, size, op);
-                case 8 -> inferno(k, age, size, op);
-                case 9 -> magicCircle(k, age, size, op);
-                case 10 -> hearts(k, age, size, op);
-                default -> gravestone(k, age, size, op);
+                case 7 -> inferno(k, age, size, op);
+                case 8 -> magicCircle(k, age, size, op);
+                case 9 -> hearts(k, age, size, op);
+                default -> inferno(k, age, size, op);
             }
         }
     }
@@ -775,60 +772,6 @@ final class KillEffectsModule extends VisualModule {
         return new double[]{cx + e1[0] * c + e2[0] * s, cy + e1[1] * c + e2[1] * s, cz + e1[2] * c + e2[2] * s};
     }
 
-    // =================================================================== TORNADO
-
-    private void tornado(Kill k, double t, double S, double a) {
-        int wind = col(0xE4E8EE), dust = col(0xB9A58A);
-        long sd = k.seed();
-        double gx = k.x(), gy = k.y(), gz = k.z();
-        double grow = smooth(0, 0.45, t), fade = 1 - smooth(2.0, 2.9, t), lift = smooth(1.9, 2.9, t) * 1.4 * S;
-        double H = 3.9 * S * grow;
-        if (H < 0.05) return;
-        for (int q = 0; q < 8; q++) { // spiralling wind ribbons
-            double ph = q * 0.79 + Fx.rand(sd, q) * 0.5;
-            double[] prev = null;
-            for (int j = 0; j <= 36; j++) {
-                double s = j / 36.0, yy = s * H;
-                double ang = ph + s * 9 - t * 7.5;
-                double rr = funnel(yy, H, S) * (0.85 + 0.25 * Math.sin(q * 2.1 + s * 5 + t * 2));
-                double[] p = {gx + Math.cos(ang) * rr, gy + yy + lift, gz + Math.sin(ang) * rr};
-                if (prev != null) {
-                    double prof = Math.pow(Math.sin(Math.PI * s), 0.6);
-                    double al = a * fade * 0.55 * prof;
-                    Gfx.line(prev[0], prev[1], prev[2], p[0], p[1], p[2], (0.025 + 0.05 * s) * S, Gfx.mix(wind, 0x8A9098, 0.4 * (1 - s)), al, al);
-                }
-                prev = p;
-            }
-        }
-        for (int i = 0; i < 16; i++) { // dust swirling at the base
-            double r1 = Fx.rand(sd, 50 + i), r2 = Fx.rand(sd, 70 + i);
-            double ang = i * TAU / 16 + t * (2.5 + r1);
-            double rr = (0.5 + 0.8 * r2) * S;
-            sprite(KillTex.sprite(KillTex.SMOKE), gx + Math.cos(ang) * rr, gy + 0.25 * S + r1 * 0.3 + lift * 0.3, gz + Math.sin(ang) * rr,
-                (0.7 + 0.3 * r1) * S, r2 * 6 + t, dust, a * fade * grow * 0.35);
-        }
-        for (int i = 0; i < 6; i++) { // dark cloud on top
-            double ang = i * TAU / 6 - t * 2;
-            double rr = funnel(H, H, S) * 0.8;
-            sprite(KillTex.sprite(KillTex.SMOKE), gx + Math.cos(ang) * rr, gy + H + lift, gz + Math.sin(ang) * rr, 1.0 * S, i + t * 0.5, 0x6E747C, a * fade * grow * 0.4);
-        }
-        int[] blocks = {0x7A5638, 0x5E8F3A, 0x8A8A8A, 0x6B4A2F};
-        for (int i = 0; i < 16; i++) { // debris climbing the funnel
-            double r1 = Fx.rand(sd, 100 + i), r2 = Fx.rand(sd, 130 + i);
-            double u = (t * (0.4 + 0.2 * r2) + r1) % 1.0;
-            double yy = u * H * 0.92;
-            double ang = r1 * TAU + t * 6.5 * (1 + r2 * 0.5);
-            double rr = funnel(yy, H, S) + 0.15 * S;
-            double[][] b = basis(t * 5 + i, t * 4 + r1 * 5, t * 3 + r2 * 4);
-            double hs = (0.05 + 0.04 * r2) * S;
-            box(gx + Math.cos(ang) * rr, gy + yy + lift, gz + Math.sin(ang) * rr, hs, hs, hs, b, blocks[i % blocks.length], a * fade * Math.min(1, Math.sin(u * Math.PI) * 3));
-        }
-    }
-
-    private static double funnel(double y, double H, double S) {
-        return (0.15 + 0.8 * Math.pow(Math.max(0, y / Math.max(H, 1e-3)), 1.4)) * S;
-    }
-
     // =================================================================== INFERNO
 
     private void inferno(Kill k, double t, double S, double a) {
@@ -981,93 +924,6 @@ final class KillEffectsModule extends VisualModule {
             sprite(KillTex.sprite(KillTex.HEART), x, y, z, size, Math.sin(s * 3 + i) * 0.35, Gfx.mix(pink, light, r2 * 0.6), a * fade);
             if (s > 1.2 && s < 1.6) sprite(KillTex.sprite(KillTex.SPARK), x, y, z, size * 1.2, s * 5, 0xFFFFFF, a * (1 - (s - 1.2) / 0.4) * 0.8);
         }
-    }
-
-    // =================================================================== GRAVESTONE
-
-    private void gravestone(Kill k, double t, double S, double a) {
-        long sd = k.seed();
-        double gx = k.x(), gy = k.y(), gz = k.z();
-        double yaw = Math.atan2(Gfx.cx - gx, Gfx.cz - gz);
-        double[][] b = basis(yaw, 0, 0);
-        double[] right = b[0], fwd = b[2];
-        double rise = easeOutCubic(clamp01((t - 0.1) / 0.6)), sink = Math.pow(clamp01((t - 2.95) / 0.75), 3);
-        double W = 0.8 * S, H = W * KillTex.GRAVE[3] / KillTex.GRAVE[2], T = 0.2 * S;
-        double off = -(1 - rise) * (H + 0.1) - sink * (H + 0.1);
-        double shake = (1 - rise) * Math.sin(t * 70) * 0.04 * S + sink * Math.sin(t * 60) * 0.02 * S;
-        double ox = gx + right[0] * shake, oy = gy + off, oz = gz + right[2] * shake;
-        double fadeEnd = 1 - smooth(3.4, 3.8, t);
-        // cracked ground and flying dirt
-        flat(KillTex.sprite(KillTex.CRACK), gx, gy + 0.02, gz, 1.8 * S * smooth(0, 0.3, t), Fx.rand(sd, 1) * TAU, 0x1E140C, a * 0.85 * fadeEnd);
-        flat(KillTex.sprite(KillTex.DOT), gx, gy + 0.015, gz, 1.6 * S, 0, 0x000000, a * 0.35 * smooth(0, 0.3, t) * fadeEnd);
-        for (int i = 0; i < 20; i++) {
-            if (t > 1.4) break;
-            double r1 = Fx.rand(sd, 10 + i), r2 = Fx.rand(sd, 40 + i), r3 = Fx.rand(sd, 70 + i);
-            double ang = r1 * TAU, sp = (1 + 2 * r2) * S;
-            double[] p = fall(gx, gy + 0.1, gz, Math.cos(ang) * sp, (2.5 + 2.5 * r3) * S, Math.sin(ang) * sp, Math.max(0, t - 0.1), gy + 0.04, 15);
-            double hs = (0.04 + 0.04 * r3) * S;
-            box(p[0], p[1] + hs, p[2], hs, hs, hs, basis(r1 * 6 + t * 5, r2 * 6 + t * 4, 0), i % 3 == 0 ? 0x5E8F3A : 0x6B4A2F, a * (1 - smooth(0.9, 1.4, t)));
-        }
-        if (rise > 0.001 && sink < 0.999) {
-            // the stone: textured front and back, shaded sides following the arched outline
-            double archR = W / 2, archCy = H - archR;
-            List<double[]> outline = new ArrayList<>();
-            outline.add(new double[]{W / 2, 0});
-            outline.add(new double[]{W / 2, archCy});
-            for (int i = 1; i < 12; i++) {
-                double an = i * Math.PI / 12;
-                outline.add(new double[]{Math.cos(an) * archR, archCy + Math.sin(an) * archR});
-            }
-            outline.add(new double[]{-W / 2, archCy});
-            outline.add(new double[]{-W / 2, 0});
-            for (int i = 0; i < outline.size() - 1; i++) {
-                double[] p = outline.get(i), q = outline.get(i + 1);
-                double[] pf = stonePt(ox, oy, oz, right, fwd, p, T / 2), qf = stonePt(ox, oy, oz, right, fwd, q, T / 2);
-                double[] pb = stonePt(ox, oy, oz, right, fwd, p, -T / 2), qb = stonePt(ox, oy, oz, right, fwd, q, -T / 2);
-                double nx = q[1] - p[1], ny = -(q[0] - p[0]);
-                double[] nrm = norm(new double[]{right[0] * nx, ny, right[2] * nx});
-                int c = Gfx.argb(Gfx.mix(0x3A3A3E, 0x8E8E94, shade(nrm)), a * fadeEnd);
-                Gfx.quad(pf[0], pf[1], pf[2], c, qf[0], qf[1], qf[2], c, qb[0], qb[1], qb[2], c, pb[0], pb[1], pb[2], c);
-            }
-            float[] uv = KillTex.uv(KillTex.GRAVE);
-            int lit = Gfx.mix(0, 0xFFFFFF, 0.75 + 0.25 * shade(fwd));
-            double[] tl = stonePt(ox, oy, oz, right, fwd, new double[]{-W / 2, H}, T / 2), tr = stonePt(ox, oy, oz, right, fwd, new double[]{W / 2, H}, T / 2);
-            double[] br = stonePt(ox, oy, oz, right, fwd, new double[]{W / 2, 0}, T / 2), bl = stonePt(ox, oy, oz, right, fwd, new double[]{-W / 2, 0}, T / 2);
-            texQuad(uv[0], uv[1], uv[2], uv[3], tl, tr, br, bl, lit, a * fadeEnd, 0xFFFFFF);
-            double[] tlb = stonePt(ox, oy, oz, right, fwd, new double[]{W / 2, H}, -T / 2), trb = stonePt(ox, oy, oz, right, fwd, new double[]{-W / 2, H}, -T / 2);
-            double[] brb = stonePt(ox, oy, oz, right, fwd, new double[]{-W / 2, 0}, -T / 2), blb = stonePt(ox, oy, oz, right, fwd, new double[]{W / 2, 0}, -T / 2);
-            texQuad(uv[0], uv[1], uv[2], uv[3], tlb, trb, brb, blb, 0x9A9A9A, a * fadeEnd, 0xFFFFFF);
-            // two candles in front
-            double candle = Math.max(0, easeOutBack(clamp01((t - 0.65) / 0.3))) * (1 - sink);
-            if (candle > 0.01) {
-                for (int s = -1; s <= 1; s += 2) {
-                    double cxp = gx + right[0] * s * W * 0.75 + fwd[0] * T * 1.6, czp = gz + right[2] * s * W * 0.75 + fwd[2] * T * 1.6;
-                    double ch = 0.22 * S * candle * (s < 0 ? 1 : 0.8);
-                    box(cxp, gy + ch / 2, czp, 0.045 * S, ch / 2, 0.045 * S, b, 0xEFE6D2, a * fadeEnd);
-                    double fl = 1 + 0.15 * Math.sin(t * 24 + s * 2) + 0.1 * Math.sin(t * 37 + s);
-                    upright(KillTex.sprite(KillTex.FLAME), cxp, gy + ch, czp, 0.08 * S, 0.17 * S * fl * candle, 0xFFB347, a * fadeEnd);
-                    upright(KillTex.sprite(KillTex.FLAME), cxp, gy + ch, czp, 0.04 * S, 0.1 * S * fl * candle, 0xFFF4C8, a * fadeEnd);
-                    sprite(KillTex.sprite(KillTex.DOT), cxp, gy + ch + 0.08 * S, czp, 0.6 * S, 0, 0xFF9A3A, a * 0.3 * fadeEnd * fl);
-                }
-            }
-        }
-        for (int i = 0; i < 9; i++) { // graveyard mist
-            double r1 = Fx.rand(sd, 100 + i), r2 = Fx.rand(sd, 120 + i);
-            double ang = r1 * TAU + t * 0.2;
-            double rr = (0.6 + r2 * 1.2) * S;
-            double fade = smooth(0.4, 1.2, t) * (1 - smooth(3.0, 3.8, t));
-            sprite(KillTex.sprite(KillTex.SMOKE), gx + Math.cos(ang) * rr, gy + 0.2 * S, gz + Math.sin(ang) * rr, (1.0 + r1 * 0.5) * S, r2 * 6 + t * 0.2, 0x9FB3C0, a * 0.25 * fade);
-        }
-        if (sink > 0 && sink < 1) { // dust as it sinks
-            for (int i = 0; i < 6; i++) {
-                double ang = i * TAU / 6;
-                sprite(KillTex.sprite(KillTex.SMOKE), gx + Math.cos(ang) * 0.5 * S, gy + 0.2 * S, gz + Math.sin(ang) * 0.5 * S, 0.6 * S * (1 + sink), i, 0x8A7A66, a * 0.4 * (1 - sink));
-            }
-        }
-    }
-
-    private static double[] stonePt(double ox, double oy, double oz, double[] right, double[] fwd, double[] p, double depth) {
-        return new double[]{ox + right[0] * p[0] + fwd[0] * depth, oy + p[1], oz + right[2] * p[0] + fwd[2] * depth};
     }
 
     // =================================================================== drawing helpers

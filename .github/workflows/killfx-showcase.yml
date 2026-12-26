@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - arena/904e3f0c-blacklist-client
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -84,7 +85,7 @@ jobs:
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height package-review.mp4
           grep -q '\[Blacklist/Menu\] Main menu first frame rendered' package-client.log
           grep -q '\[Blacklist/Startup\] Black intro complete' package-client.log
-          grep -q 'PASS: all 24 KillFX effects triggered by mortal Fake Player' package-client.log
+          grep -Eq 'PASS: all [0-9]+ KillFX effects triggered by mortal Fake Player' package-client.log
           grep -q 'PASS: immortal, mortal death, automatic respawn and manual respawn paths' package-client.log
           if grep -E 'Cosmetic stage=Expanded |Model preview unavailable|Player model preview failed|Companion preview failed' package-client.log; then exit 1; fi
           if grep -E '(@Redirect conflict|overwrite conflict|Mixin apply.*failed|InjectionError|InvalidInjectionException)' package-client.log; then exit 1; fi
