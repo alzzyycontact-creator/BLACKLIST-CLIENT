@@ -116,7 +116,7 @@ final class HatCatalog {
     }
 
     static boolean supports(Module module) {
-        return module instanceof ChinaHat || module instanceof PlayerModel;
+        return module instanceof ChinaHat;
     }
 
     static HatCatalog create(Module module, Runnable runnable) {
