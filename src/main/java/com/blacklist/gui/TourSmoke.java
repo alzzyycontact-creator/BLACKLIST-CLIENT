@@ -358,6 +358,18 @@ public final class TourSmoke {
         }
         client.player.setYaw(client.player.getYaw() + 0.9f);
         client.options.forwardKey.setPressed(phaseT % 16.0 < 8.0);
+        if (phaseT > 15.0) {
+            try {
+                var target = client.world.getPlayers().stream()
+                        .filter(p -> p != client.player)
+                        .min(java.util.Comparator.comparingDouble(p -> p.squaredDistanceTo(client.player)))
+                        .orElse(null);
+                if (target != null) {
+                    target.setYaw(target.getYaw() - (float) (Math.PI / 12.0));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
         if (phaseT > 24.0) {
             advance(client, 11, "end");
         }
