@@ -4,6 +4,8 @@ import com.blacklist.loader.LoaderWorkspace;
 import com.blacklist.mixin.CreateWorldSmokeAccessor;
 import com.blacklist.module.modules.player.FakePlayer;
 import com.blacklist.module.modules.render.KillFX;
+import com.blacklist.module.modules.render.ChinaHat;
+import com.blacklist.module.modules.render.PlayerModel;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.vamp.ExpandedVisuals;
@@ -111,6 +113,8 @@ public final class KillFxReview {
             if(segStart==0) {
                 segStart=System.nanoTime();segScrolledA=false;segScrolledB=false;
                 try {
+                    LoaderWorkspace.get().getModule(PlayerModel.class).enable();
+                    LoaderWorkspace.get().getModule(ChinaHat.class).enable();
                     var playerGui = ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "", false, false);
                     mc.setScreen(playerGui);
                     playerGui.reviewOpenInspector("Player Model");

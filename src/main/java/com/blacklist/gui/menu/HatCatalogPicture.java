@@ -158,6 +158,9 @@ public final class HatCatalogPicture {
     }
 
     private static ChinaHat.Preview V(ChinaHat.Preview preview, double d) {
+        if (preview == null) {
+            return new ChinaHat.Preview(false, 0.62, 0.35, 0.0, -1, -1, false, null, null, false, null);
+        }
         ChinaHat.HornLook hornLook = preview.horns();
         if (hornLook == null) {
             return preview;
@@ -169,6 +172,9 @@ public final class HatCatalogPicture {
     }
 
     private static double U(ChinaHat.Preview preview) {
+        if (preview == null) {
+            return 0.62;
+        }
         ChinaHat chinaHat = ChinaHat.getInstance();
         return chinaHat == null ? preview.radius() : chinaHat.menuHalfWidth(preview);
     }
