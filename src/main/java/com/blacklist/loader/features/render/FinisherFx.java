@@ -455,10 +455,10 @@ final class FinisherFx {
         Vec3d moonN = moonNv.lengthSquared() > 0.01 ? moonNv.normalize() : new Vec3d(0, 0, 1);
         for (int i = 0; i < 7; i++) {
             double rr = (0.14 + i * 0.23) * rise;
-            r.softRing(moon.x, moon.y, moon.z, rr, 0.27, ColorUtil.fade(i % 2 == 0 ? pri : ColorUtil.mix(pri, 0xFF8F0F22, 0.5), vis * 0.95), moonN.x, moonN.y, moonN.z);
+            r.softRing(moon.x, moon.y, moon.z, rr, 0.27, ColorUtil.fade(i % 2 == 0 ? pri : ColorUtil.mix(pri, 0xFF8F0F22, 0.5), vis * 0.38), moonN.x, moonN.y, moonN.z);
         }
-        r.softRing(moon.x, moon.y, moon.z, 1.55 * rise, 0.07, ColorUtil.fade(sec, vis * 0.8), moonN.x, moonN.y, moonN.z);
-        r.softRing(moon.x, moon.y, moon.z, 1.85 * rise, 0.15, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.35), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.55 * rise, 0.07, ColorUtil.fade(sec, vis * 0.45), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.85 * rise, 0.15, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.18), moonN.x, moonN.y, moonN.z);
         // Falling crimson petals.
         for (int i = 0; i < 34; i++) {
             double ph = (t * 0.85 + s.o(4800 + i)) % 1.0;
