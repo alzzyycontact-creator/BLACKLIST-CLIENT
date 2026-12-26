@@ -49,7 +49,6 @@ public final class PlayerModel
 extends Module {
     private static final boolean N = PlayerModel.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<CharacterBody> h;
-    private static Supplier<Headwear> hatSupplier;
     private static PlayerModel S;
     private final ModeSetting g = this.addSetting(new CharacterSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", CillopsCharacter.choices(PlayerModel.bananaPackaged())));
     private final NumberSetting Y = this.addSetting(new NumberSetting("Scale", "Visual character size", 1.0, 0.5, 2.0, 0.05));
@@ -65,7 +64,7 @@ extends Module {
     private LivingEntityRenderState l;
     private int J = -1;
     private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.gt();
-    private final Headwear localHat = N ? null : new com.blacklist.loader.features.render.bp();
+    private final Headwear localHat = new com.blacklist.loader.features.render.bp();
     private final CillopsCharacterBody cillopsBody = new CillopsCharacterBody();
 
     public static boolean bananaPackaged() {
@@ -156,14 +155,7 @@ extends Module {
     }
 
     private Headwear hatRenderer() {
-        return PlayerModel.N ? (PlayerModel.hatSupplier == null ? null : PlayerModel.hatSupplier.get()) : this.localHat;
-    }
-
-    public static void useStreamedHat(Supplier<Headwear> supplier) {
-        if (!PlayerModel.N) {
-            throw new IllegalStateException("The streamed Player Model hat host requires its bootstrap marker");
-        }
-        PlayerModel.hatSupplier = Objects.requireNonNull(supplier);
+        return this.localHat;
     }
 
     private static Headwear.Wardrobe wardrobeFor(ChinaHat.Preview preview) {
