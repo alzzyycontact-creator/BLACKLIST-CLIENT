@@ -1,6 +1,8 @@
 package com.blacklist.loader.features.render;
 
+import com.blacklist.module.modules.player.Performance;
 import com.blacklist.render.ColorUtil;
+import com.blacklist.render.PostEffects;
 import com.blacklist.render.Render3D;
 import net.minecraft.util.math.Vec3d;
 
@@ -17,6 +19,16 @@ final class FinisherFx {
 
     private static double window(double t, double start, double end) {
         return w3.c(t, start, end);
+    }
+
+    /** Particle budget from the client's Performance module: core shapes stay, sprite counts scale. */
+    private static double perfScale() {
+        PostEffects.Quality q = Performance.effectsCap();
+        if (q == null) return 1.0;
+        return switch (q) { case Off -> 0.25; case Low -> 0.4; case Medium -> 0.65; default -> 1.0; };
+    }
+    private static int scaled(int base) {
+        return Math.max(2, (int) Math.round(base * perfScale()));
     }
 
     private static Vec3d around(w3 s, Vec3d center, int seed, double radius, double yBase, double ySpread) {
@@ -86,53 +98,81 @@ final class FinisherFx {
 
     /** Energy charges in the victim's chest, then a horizontal beam from the killer tears through and detonates. */
     static void novaBeam(Render3D r, w3 s, double t, int pri, int sec, double alpha) {
-        Vec3d chest = s.P.add(0, 1.25, 0);
-        Vec3d from = s.soulDestination != null ? s.soulDestination.add(0, 0.15, 0) : chest.add(-2.5, 0, 0);
-        Vec3d dirv = chest.subtract(from);
+        Vec3d victim = s.P.add(0, 1.25, 0);
+        Vec3d from = s.soulDestination != null ? s.soulDestination.add(0, 0.15, 0) : victim.add(-2.5, 0, 0);
+        Vec3d chestA = from.add(0, 1.1, 0);
+        Vec3d dirv = victim.subtract(chestA);
         double len = dirv.length();
         Vec3d dir = len > 0.01 ? dirv.multiply(1.0 / len) : new Vec3d(1, 0, 0);
-        Vec3d through = chest.add(dir.multiply(3.2));
-        // Charge-up: gathering orb with crackling arcs.
-        double charge = w3.N(t / 0.85);
-        if (t < 0.9 && charge > 0.01) {
-            r.sprite(chest.x, chest.y, chest.z, 0.12 + charge * 0.4, t * 6.0, ColorUtil.fade(pri, charge * alpha));
-            r.sprite(chest.x, chest.y, chest.z, 0.08 + charge * 0.2, t * 6.0, ColorUtil.fade(-1, charge * alpha));
-            int bucket = (int) Math.floor(t * 9.0);
-            for (int i = 0; i < 5; i++) {
-                Vec3d a = around(s, chest, 2600 + bucket * 41 + i * 7, 0.3 + charge * 0.5, 0, 0.7);
-                Vec3d b = around(s, chest, 2700 + bucket * 41 + i * 7, 0.25, 0, 0.5);
-                wj.F(r, a, b, 0.02, pri, sec, charge * alpha * 0.8);
+        Vec3d through = victim.add(dir.multiply(2.4));
+        // Phase 1 (0-1.15s): the attacker gathers a crackling orb at their chest; sparks streak inward.
+        double charge = w3.N(t / 1.1);
+        if (t < 1.3 && charge > 0.01) {
+            r.sprite(chestA.x, chestA.y, chestA.z, 0.16 + charge * 0.5, t * 6.0, ColorUtil.fade(pri, charge * alpha));
+            r.sprite(chestA.x, chestA.y, chestA.z, 0.10 + charge * 0.3, t * 6.0, ColorUtil.fade(-1, charge * alpha));
+            int bucket = (int) Math.floor(t * 10.0);
+            for (int i = 0; i < scaled(6); i++) {
+                Vec3d a = around(s, chestA, 2600 + bucket * 41 + i * 7, 0.25 + charge * 0.55, 0, 0.6);
+                Vec3d b = around(s, chestA, 2700 + bucket * 41 + i * 7, 0.2, 0, 0.45);
+                wj.F(r, a, b, 0.022, pri, sec, charge * alpha * 0.85);
             }
-            for (int i = 0; i < 14; i++) {
-                double ph = (t * 1.3 + s.o(i + 2800)) % 1.0;
-                double a = s.o(i + 2820) * Math.PI * 2.0 + t * 4.0;
-                double rad = (1.0 - ph) * (0.8 + charge * 0.8);
-                Vec3d p = chest.add(Math.cos(a) * rad, (s.o(i + 2840) - 0.5) * 1.2, Math.sin(a) * rad);
-                r.sprite(p.x, p.y, p.z, 0.04, a, ColorUtil.fade(sec, charge * alpha * (0.3 + ph * 0.7)));
+            for (int i = 0; i < scaled(22); i++) {
+                double ph = (t * 1.6 + s.o(i + 2800)) % 1.0;
+                double a = s.o(i + 2820) * Math.PI * 2.0 + t * 5.0;
+                double rad = (1.0 - ph) * (0.9 + charge * 1.1);
+                Vec3d pp = chestA.add(Math.cos(a) * rad, (s.o(i + 2840) - 0.5) * 1.3, Math.sin(a) * rad);
+                r.sprite(pp.x, pp.y, pp.z, 0.04, a, ColorUtil.fade(sec, charge * alpha * (0.25 + ph * 0.75)));
             }
         }
-        // The beam itself.
-        double beamOn = window(t, 0.85, 3.2) * alpha;
+        // The orb blows open in a white detonation flash.
+        double fin = window(t, 1.05, 1.6) * alpha;
+        if (fin > 0.01) {
+            r.sprite(chestA.x, chestA.y, chestA.z, 0.9 + (t - 1.05) * 0.8, t * 9.0, ColorUtil.fade(sec, fin));
+            r.sprite(chestA.x, chestA.y, chestA.z, 0.5 + (t - 1.05) * 0.4, t * 9.0, ColorUtil.fade(-1, fin));
+        }
+        // Phase 2 (1.15-2.7s): the beam punches through the victim while an aura ball swallows them.
+        double beamOn = window(t, 1.15, 2.75) * alpha;
         if (beamOn > 0.01) {
-            double core = 0.10 + 0.05 * Math.sin(t * 31.0);
-            wj.F(r, from, through, core + 0.13, pri, sec, beamOn * 0.55);
-            wj.F(r, from, through, core, sec, -1, beamOn * 0.95);
-            wj.F(r, from, through, core * 0.45, -1, -1, beamOn * 0.9);
-            r.sprite(chest.x, chest.y, chest.z, 0.5, t * 8.0, ColorUtil.fade(sec, beamOn));
-            r.sprite(chest.x, chest.y, chest.z, 0.24, t * 8.0, ColorUtil.fade(-1, beamOn));
+            double flick = 0.9 + 0.12 * Math.sin(t * 37.0);
+            wj.F(r, chestA, through, 0.30 * flick, pri, sec, beamOn * 0.5);
+            wj.F(r, chestA, through, 0.17 * flick, sec, -1, beamOn * 0.95);
+            wj.F(r, chestA, through, 0.08 * flick, -1, -1, beamOn * 0.95);
+            r.sprite(chestA.x, chestA.y, chestA.z, 0.55, t * 8.0, ColorUtil.fade(sec, beamOn));
+            r.sprite(chestA.x, chestA.y, chestA.z, 0.28, t * 8.0, ColorUtil.fade(-1, beamOn));
+            double aura = 0.55 + Math.min(1.0, (t - 1.15) * 0.8) * 0.55;
+            r.sprite(victim.x, victim.y, victim.z, aura, t * 5.0, ColorUtil.fade(pri, beamOn * 0.85));
+            r.sprite(victim.x, victim.y, victim.z, aura * 0.55, t * 5.0, ColorUtil.fade(-1, beamOn * 0.9));
+            for (int i = 0; i < scaled(18); i++) {
+                double ph = (t * 2.4 + s.o(i + 6950)) % 1.0;
+                double a = s.o(i + 6970) * Math.PI * 2.0;
+                double rad = 0.25 + ph * 1.5;
+                Vec3d pp = victim.add(Math.cos(a) * rad, (s.o(i + 6990) - 0.5) * 1.6, Math.sin(a) * rad);
+                r.sprite(pp.x, pp.y, pp.z, 0.045, a, ColorUtil.fade(sec, beamOn * (1.0 - ph) * 0.9));
+            }
+            for (int i = 0; i < 3; i++) {
+                Vec3d gp = chestA.lerp(through, 0.3 + i * 0.28);
+                wj.D(r, new Vec3d(gp.x, s.P.y + 0.04, gp.z), 0.8, 0.05, sec, beamOn * 0.5);
+            }
         }
-        double boom = t - 0.85;
-        if (boom > 0) {
-            double f = window(t, 0.85, 3.4) * alpha;
-            wj.D(r, s, Math.min(boom, 1.19), chest, pri, sec, 46, 2.3, f);
-            wj.D(r, s.P.add(0, 0.04, 0), 0.3 + boom * 2.2, 0.05, sec, f * 0.85);
-            wj.D(r, s.P.add(0, 0.04, 0), 0.55, 0.03, pri, f * 0.5);
-            for (int i = 0; i < 18; i++) {
-                double ph = (boom * 0.45 + s.o(i + 2900)) % 1.0;
-                double a = s.o(i + 2920) * Math.PI * 2.0;
-                double rad = 0.4 + s.o(i + 2940) * 1.3;
-                Vec3d p = chest.add(Math.cos(a) * rad, (s.o(i + 2960) - 0.5) * (0.6 + ph * 2.2), Math.sin(a) * rad);
-                r.sprite(p.x, p.y, p.z, 0.045, a, ColorUtil.fade(sec, f * (1.0 - ph) * 0.85));
+        // Phase 3 (2.7-4.4s): smoke hangs where the victim was; a crackling ring dies on the ground.
+        double after = t - 2.7;
+        if (after > 0) {
+            double f = window(t, 2.7, 4.4) * alpha;
+            wj.D(r, s, Math.min(after, 1.19), victim, pri, sec, scaled(46), 2.3, f * 0.7);
+            for (int i = 0; i < scaled(16); i++) {
+                double ph = (after * 0.4 + s.o(i + 7050)) % 1.0;
+                double a = s.o(i + 7070) * Math.PI * 2.0;
+                double rad = 0.15 + ph * 0.7;
+                Vec3d pp = victim.add(Math.cos(a) * rad, -0.9 + ph * 2.0, Math.sin(a) * rad);
+                int smoke = ColorUtil.mix(sec, 0xFF7A7F88, 0.75);
+                r.sprite(pp.x, pp.y, pp.z, 0.12 + ph * 0.3, a, ColorUtil.fade(smoke, f * 0.5 * (1.0 - ph)));
+            }
+            wj.D(r, s.P.add(0, 0.04, 0), 0.5 + after * 0.9, 0.035, sec, f * 0.8);
+            for (int i = 0; i < scaled(8); i++) {
+                Vec3d a = around(s, s.P.add(0, 0.15, 0), 7150 + i * 17, 0.9, 0, 0.25);
+                double ang = s.o(7170 + i) * Math.PI * 2.0;
+                Vec3d b = a.add(Math.cos(ang) * 0.5, 0, Math.sin(ang) * 0.5);
+                wj.F(r, a, b, 0.018, sec, -1, f * 0.7);
             }
         }
     }
