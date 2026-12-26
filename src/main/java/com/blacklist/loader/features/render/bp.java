@@ -299,8 +299,9 @@ implements Headwear {
             // Wearer body is replaced (Player Model): no native head matrix is submitted.
             // Crown/Halo are radially symmetric, so an upright pivot at the head works.
             Vec3d cam = MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
-            matrix4f = new Matrix4f().translate((float) (entityRenderState.x - cam.x),
-                    (float) (entityRenderState.y - cam.y) + 1.55f, (float) (entityRenderState.z - cam.z));
+            matrix4f = new Matrix4f(render3D.poses().peek().getPositionMatrix()).translate(
+                    (float) (entityRenderState.x - cam.x), (float) (entityRenderState.y - cam.y) + 1.62f,
+                    (float) (entityRenderState.z - cam.z));
         }
         List<z.c> list = z.z(accessory);
         boolean bl2 = bl = !list.isEmpty() && BitcoinRenderer.tryPrepare((String)"ChinaHat");
