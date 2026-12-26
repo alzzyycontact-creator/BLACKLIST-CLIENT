@@ -77,6 +77,8 @@ import org.joml.Vector3fc;
 
 public final class bp
 implements Headwear {
+    private static int BP_DEBUG;
+    private static int BP_DEBUG_R;
     private final List<g> U = new ArrayList<g>();
     private List<f> t = List.of();
     private ClientWorld d;
@@ -177,6 +179,7 @@ implements Headwear {
         }
         this.d = minecraftClient.world;
         this.t = List.copyOf(arrayList);
+        if (BP_DEBUG < 3) { BP_DEBUG++; com.blacklist.render.BlacklistLog.info("PMHAT", "bp.prepare frames={} accessories={} horns={} cone={} cap={} band={} models={}", this.t.size(), list.size(), wardrobe.horns() != null, wardrobe.cone(), wardrobe.cap(), band != null, wardrobe.models().size()); }
         this.W.values().removeIf(wf2 -> arrayList.stream().noneMatch(f22d -> f22d.H == wf2));
         this.Z.values().removeIf(g72 -> arrayList.stream().noneMatch(f22d -> f22d.Z == g72));
     }
@@ -217,6 +220,7 @@ implements Headwear {
             if (f2.Y != null) {
                 double d3;
                 Matrix4f matrix4f;
+                if (BP_DEBUG_R < 4) { BP_DEBUG_R++; com.blacklist.render.BlacklistLog.info("PMHAT", "bp.render accessory state={} size={}", f2.f == null ? "null" : "ok", f2.N); }
                 if (f2.f == null || (matrix4f = bp.z(render3D, f2.f, f2.Y, f2.N, d3 = (double)(f2.l >>> 24) / 255.0, f2.z, d2)) == null || f2.Y != Headwear.Accessory.HALO) continue;
                 this.U.add(new g(matrix4f, f2.N, d3));
                 this.K = this.p;
