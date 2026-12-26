@@ -300,7 +300,7 @@ implements Headwear {
             // Crown/Halo are radially symmetric, so an upright pivot at the head works.
             Vec3d cam = MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
             matrix4f = new Matrix4f(render3D.poses().peek().getPositionMatrix()).translate(
-                    (float) (entityRenderState.x - cam.x), (float) (entityRenderState.y - cam.y) + 1.62f,
+                    (float) (entityRenderState.x - cam.x), (float) (entityRenderState.y - cam.y) + 2.72f,
                     (float) (entityRenderState.z - cam.z));
         }
         List<z.c> list = z.z(accessory);
