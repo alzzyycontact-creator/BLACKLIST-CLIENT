@@ -25,6 +25,7 @@ public final class KillFxReview {
     private static int stage, ticks, index, frames;
     private static long start, killedAt;
     private static long segStart;
+    private static boolean segScrolledA, segScrolledB;
     private static Vec3d anchor;
     private static FakePlayer dummy;
     private static KillFX kill;
@@ -91,7 +92,9 @@ public final class KillFxReview {
             // Settings segment: Finisher module page in the Eclipse GUI, recorded before the clips.
             if(segStart==0) {
                 segStart=System.nanoTime();
-                mc.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "Finisher", false, false));
+                var finisherGui = ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "", false, false);
+                mc.setScreen(finisherGui);
+                finisherGui.reviewOpenInspector("Finisher");
                 ReviewFrameRecorder.mark("settings","Finisher","Finisher settings");
                 BlacklistLog.info("KillFxReview","Settings segment: Finisher module page");
             }
@@ -102,12 +105,17 @@ public final class KillFxReview {
         } else if(stage==36) {
             // Settings segment: Player Model page in detail (character, hats, accessories).
             if(segStart==0) {
-                segStart=System.nanoTime();
-                mc.setScreen(ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "Player Model", "Player Model", false, false));
+                segStart=System.nanoTime();segScrolledA=false;segScrolledB=false;
+                var playerGui = ClickGui.reviewScene("Eclipse Menu", ModuleCategory.VISUALS, "", "", false, false);
+                mc.setScreen(playerGui);
+                playerGui.reviewOpenInspector("Player Model");
                 ReviewFrameRecorder.mark("settings","Player Model","Player Model settings");
                 BlacklistLog.info("KillFxReview","Settings segment: Player Model module page in detail");
             }
             wander(mc,(System.nanoTime()-segStart)/1e9);
+            double segT=(System.nanoTime()-segStart)/1e9;
+            if(segT>4.0 && !segScrolledA && mc.currentScreen!=null) { segScrolledA=true; mc.currentScreen.mouseScrolled(mc.getWindow().getScaledWidth()/2.0, mc.getWindow().getScaledHeight()/2.0, 0, -3.0); }
+            if(segT>9.0 && !segScrolledB && mc.currentScreen!=null) { segScrolledB=true; mc.currentScreen.mouseScrolled(mc.getWindow().getScaledWidth()/2.0, mc.getWindow().getScaledHeight()/2.0, 0, -3.0); }
             if((System.nanoTime()-segStart)>14_000_000_000L) {
                 mc.setScreen(null);
                 try {Files.writeString(mc.runDirectory.toPath().resolve("killfx-results.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(results));}
