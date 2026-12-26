@@ -164,7 +164,7 @@ public final class HudServices {
             case "crosshair" -> CustomCrosshair.isActive();
             case "staffs" -> StaffList.active();
             case "notifications" -> true;
-            case "island" -> IslandLyrics.active();
+            case "island" -> IslandLyrics.active() || WyvernHud.obsidian();
             case "target" -> {
                 TargetHUD var4_4 = ControlServices.module(TargetHUD.class);
                 if (var4_4 != null && var4_4.isOperational()) {
@@ -230,6 +230,10 @@ public final class HudServices {
     }
 
     public static void island(DrawContext drawContext, int n, int n2, int n3, boolean bl) {
+        if (WyvernHud.obsidian()) {
+            ObsidianIsland.draw(drawContext, n, n2, n3, 42, bl);
+            return;
+        }
         IslandLyrics islandLyrics = IslandLyrics.getInstance();
         if (islandLyrics != null) {
             islandLyrics.draw(drawContext, n, n2, n3, bl);

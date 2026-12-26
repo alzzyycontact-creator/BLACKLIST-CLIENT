@@ -8,9 +8,12 @@ import com.blacklist.module.modules.render.HudModule;
 import com.blacklist.module.modules.render.PartyHat;
 import com.blacklist.module.modules.render.PlayerModel;
 import com.blacklist.module.modules.render.StarfallSky;
+import com.blacklist.module.modules.render.TargetHUD;
+import com.blacklist.module.modules.player.FakePlayer;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.CillopsCharacter;
+import com.blacklist.render.vamp.ExpandedVisuals;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.Element;
@@ -24,6 +27,7 @@ import net.minecraft.client.option.Perspective;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.util.Hand;
+import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -44,6 +48,10 @@ public final class TourSmoke {
     private static boolean worldRequested;
     private static boolean worldCreated;
     private static boolean settingsReplaced;
+    private static Vec3d showcaseAnchor;
+    private static int showcaseHatIndex = -1;
+    private static int showcaseStage = -1;
+    private static double showcaseLastAttack;
 
     private TourSmoke() {
     }
@@ -79,6 +87,7 @@ public final class TourSmoke {
                 case 7 -> tickThirdPerson(client, phaseT, totalT);
                 case 8 -> tickSky(client, phaseT, totalT);
                 case 9 -> tickChat(client, phaseT, totalT);
+                case 10 -> tickShowcase(client, phaseT, totalT);
                 default -> {
                     releaseKeys(client);
                     BlacklistLog.info("Tour", "PASS: guided tour completed in {}s", (long)totalT);
@@ -339,7 +348,124 @@ public final class TourSmoke {
         }
         wander(client, totalT);
         if (phaseT > 14.0) {
-            advance(client, 10, "end");
+            advance(client, 10, "showcase");
+        }
+    }
+
+
+    private static void tickShowcase(MinecraftClient client, double phaseT, double totalT) {
+        if (client.player == null || client.world == null) {
+            return;
+        }
+        if (ticks == 1) {
+            client.setScreen(null);
+            releaseKeys(client);
+            var hud = HudModule.getInstance();
+            hud.setEnabled(true);
+            hud.style.setValue("Obsidian Island");
+            LoaderWorkspace.get().getModule(TargetHUD.class).setEnabled(true);
+            var fake = LoaderWorkspace.get().getModule(FakePlayer.class);
+            fake.health.setValue(40.0);
+            fake.immortal.setValue(false);
+            fake.autoRespawn.setValue(true);
+            fake.respawnDelay.setValue(1.0);
+            if (ExpandedVisuals.find(fake, "Skin") instanceof ModeSetting skin) skin.setValue("Yours");
+            if (ExpandedVisuals.find(fake, "Off Hand") instanceof ModeSetting offHand) offHand.setValue("minecraft:air");
+            fake.enable();
+            client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.ATTACK_DAMAGE).setBaseValue(7.0);
+            if (!client.player.getInventory().getStack(0).isOf(Items.DIAMOND_SWORD)) {
+                client.player.getInventory().setStack(0, new ItemStack(Items.DIAMOND_SWORD));
+            }
+            client.player.getInventory().selectedSlot = 0;
+            PartyHat hat = LoaderWorkspace.get().getModule(PartyHat.class);
+            hat.setEnabled(true);
+            setShowcaseCharacter(client, "batman");
+            showcaseAnchor = client.player.getEntityPos();
+            showcaseHatIndex = -1;
+            showcaseStage = 0;
+            showcaseLastAttack = -10.0;
+            client.options.setPerspective(Perspective.THIRD_PERSON_FRONT);
+            BlacklistLog.info("Tour", "Showcase: Obsidian Island HUD on, hat runway + character morphs + target glow");
+        }
+        if (showcaseAnchor == null) {
+            return;
+        }
+        // Fake dummy waits far away during the runway, steps in for the target segment.
+        FakePlayer fake = LoaderWorkspace.get().getModule(FakePlayer.class);
+        if (showcaseStage < 3 && fake != null && fake.trainingEntity() != null && ticks % 40 == 0) {
+            fake.trainingEntity().refreshPositionAndAngles(showcaseAnchor.x, showcaseAnchor.y, showcaseAnchor.z + 30.0, 180.0f, 0.0f);
+        }
+        if (phaseT < 35.0) {
+            String[] hats = {"Party", "Crown", "Top Hat", "Halo", "Cap"};
+            int idx = Math.min(hats.length - 1, (int)(phaseT / 7.0));
+            if (idx != showcaseHatIndex) {
+                showcaseHatIndex = idx;
+                PartyHat hat = LoaderWorkspace.get().getModule(PartyHat.class);
+                if (ExpandedVisuals.find(hat, "Style") instanceof ModeSetting style) style.setValue(hats[idx]);
+                hat.setEnabled(true);
+                BlacklistLog.info("Tour", "Showcase hat -> {}", hats[idx]);
+            }
+        } else if (phaseT < 42.0 && showcaseStage == 0) {
+            showcaseStage = 1;
+            setShowcaseCharacter(client, "sponge");
+            setShowcaseHat(client, "Crown");
+            BlacklistLog.info("Tour", "Showcase morph -> SpongeBob + Crown");
+        } else if (phaseT < 49.0 && showcaseStage == 1) {
+            showcaseStage = 2;
+            setShowcaseCharacter(client, "charizard");
+            setShowcaseHat(client, "Top Hat");
+            BlacklistLog.info("Tour", "Showcase morph -> Charizard + Top Hat");
+        } else if (phaseT >= 49.0 && showcaseStage <= 2) {
+            showcaseStage = 3;
+            client.options.setPerspective(Perspective.FIRST_PERSON);
+            BlacklistLog.info("Tour", "Showcase target segment: dummy in, glow + island chip");
+        }
+        if (showcaseStage < 3) {
+            client.player.refreshPositionAndAngles(showcaseAnchor.x, showcaseAnchor.y, showcaseAnchor.z,
+                    client.player.getYaw() + 0.7f, 8.0f);
+            return;
+        }
+        client.player.refreshPositionAndAngles(showcaseAnchor.x, showcaseAnchor.y, showcaseAnchor.z, 0.0f, 5.0f);
+        if (fake != null) {
+            if (fake.dead()) {
+                fake.respawn();
+            }
+            var dummy = fake.trainingEntity();
+            if (dummy != null) {
+                dummy.refreshPositionAndAngles(showcaseAnchor.x, showcaseAnchor.y, showcaseAnchor.z + 3.0, 180.0f, 0.0f);
+                if (phaseT - showcaseLastAttack > 1.15) {
+                    showcaseLastAttack = phaseT;
+                    client.interactionManager.attackEntity(client.player, dummy);
+                    client.player.swingHand(Hand.MAIN_HAND);
+                    if (dummy instanceof net.minecraft.entity.LivingEntity living) {
+                        com.blacklist.render.VisualRuntime.attack(living);
+                    }
+                }
+            }
+        }
+        if (phaseT > 76.0) {
+            advance(client, 11, "end");
+        }
+    }
+
+    private static void setShowcaseHat(MinecraftClient client, String label) {
+        PartyHat hat = LoaderWorkspace.get().getModule(PartyHat.class);
+        if (ExpandedVisuals.find(hat, "Style") instanceof ModeSetting style) style.setValue(label);
+        hat.setEnabled(true);
+    }
+
+    private static void setShowcaseCharacter(MinecraftClient client, String needle) {
+        var models = LoaderWorkspace.get().getModule(PlayerModel.class);
+        models.setEnabled(true);
+        String label = null;
+        for (CillopsCharacter character : CillopsCharacter.values()) {
+            if (character.label.toLowerCase(java.util.Locale.ROOT).contains(needle)) {
+                label = character.label;
+                break;
+            }
+        }
+        if (label != null && ExpandedVisuals.find(models, "Character") instanceof ModeSetting setting) {
+            setting.setValue(label);
         }
     }
 

@@ -19,19 +19,25 @@ public final class WyvernHud {
         return hud == null ? "Blacklist" : hud.style.getValue();
     }
     public static boolean active() { return !style().equals("Blacklist"); }
+    public static boolean obsidian() { return style().equals("Obsidian Island"); }
 
     public static void panel(DrawContext ctx, int x, int y, int w, int h, String title, String icon, int header, int textSize) {
         String style = style();
-        boolean nurik = style.equals("Wyvern Nurik"), velka = style.equals("Wyvern Velka");
-        int radius = nurik ? 4 : 8;
+        boolean nurik = style.equals("Wyvern Nurik"), velka = style.equals("Wyvern Velka"), obsidian = style.equals("Obsidian Island");
+        int radius = obsidian ? 10 : (nurik ? 4 : 8);
         GlassUi.hudBlurBehind(ctx, x, y, w, h, radius);
-        Render2D.rounded(ctx, x, y, w, h, radius, nurik ? 0xA0101016 : 0xE60A0A0E);
+        Render2D.rounded(ctx, x, y, w, h, radius, nurik ? 0xA0101016 : (obsidian ? 0xC40D0B1A : 0xE60A0A0E));
+        if (obsidian) {
+            RoundedUi.glow(ctx, x, y, w, h, radius, 5.0f, ColorUtil.alpha(Theme.accent, .22), 0x00000000);
+            RoundedUi.rim(ctx, x, y, w, h, radius, ColorUtil.alpha(Theme.accent, .6), 0x403A2A5C);
+            Render2D.gradient(ctx, x + 10, y, Math.max(1, w - 20), 2, Theme.accent, Theme.secondary);
+        }
         if (velka) {
             RoundedUi.rim(ctx, x, y, w, h, radius, ColorUtil.alpha(Theme.accent, .55), 0x303A344C);
             Render2D.gradient(ctx, x + 8, y, Math.max(1, w - 16), 2, Theme.accent, Theme.secondary);
         }
         if (header > 0) {
-            Render2D.rounded(ctx, x + (nurik ? 1 : 0), y, w - (nurik ? 2 : 0), header, radius, nurik ? 0xDC14141D : 0xB2181821);
+            Render2D.rounded(ctx, x + (nurik ? 1 : 0), y, w - (nurik ? 2 : 0), header, radius, obsidian ? 0xB8141226 : (nurik ? 0xDC14141D : 0xB2181821));
             int size = Math.max(10, textSize + 1);
             BlacklistHud.vectorIcon(ctx, icon, x + 10, y + (header - size) / 2, size, Theme.accent);
             Render2D.rect(ctx, x + 30, y + 7, 1, Math.max(1, header - 14), 0x354F4F63);

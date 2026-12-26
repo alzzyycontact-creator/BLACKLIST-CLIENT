@@ -1,5 +1,6 @@
 package com.blacklist.gui;
 
+import com.blacklist.control.ControlServices;
 import com.blacklist.gui.ClickGui;
 import com.blacklist.gui.HudOverlay;
 import com.blacklist.gui.HudPlacement;
@@ -12,6 +13,8 @@ import com.blacklist.render.GlassUi;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.Render2D;
 import com.blacklist.render.RenderProfiler;
+import com.blacklist.render.RoundedUi;
+import com.blacklist.render.Theme;
 import com.blacklist.render.VisualRuntime;
 import com.blacklist.util.EntityHealth;
 import java.util.Locale;
@@ -140,7 +143,19 @@ public final class TargetCard {
             HudModule hud = HudModule.getInstance();
             if (hud != null && hud.blurPanels() && !(MinecraftClient.getInstance().currentScreen instanceof ClickGui)
                     && PostEffects.blurActive()) GlassUi.blurBehind(ctx, x, y, 224, 52, 9f, alpha);
-            Render2D.rounded(ctx, x, y, 224, 52, 9f, ColorUtil.fade(0xEB141820, alpha));
+            com.blacklist.module.modules.render.TargetHUD targetHud = ControlServices.module(com.blacklist.module.modules.render.TargetHUD.class);
+            boolean glowOn = targetHud == null || targetHud.glow.getValue();
+            double strength = targetHud == null ? 1.0 : targetHud.glowStrength.getValue();
+            boolean obsidian = WyvernHud.obsidian();
+            if (glowOn) {
+                double tsec = System.nanoTime() / 1_000_000_000.0;
+                float pulse = 0.6f + 0.4f * (float)Math.sin(tsec * 4.2);
+                int glowCol = ColorUtil.fade(ColorUtil.alpha(Theme.accent, (0.30 * pulse + (obsidian ? 0.16 : 0.0)) * strength), alpha);
+                RoundedUi.glow(ctx, x - 2, y - 2, 228, 56, 11f, 8f, glowCol, 0x00000000);
+                RoundedUi.rim(ctx, x, y, 224, 52, 9f, ColorUtil.fade(ColorUtil.alpha(Theme.accent, 0.7 * strength), alpha),
+                        ColorUtil.fade(0xFF2A1E4A, alpha));
+            }
+            Render2D.rounded(ctx, x, y, 224, 52, 9f, ColorUtil.fade(obsidian ? 0xEB100C1E : 0xEB141820, alpha));
             Render2D.rounded(ctx, x + 1, y + 1, 222, 1, .5f, ColorUtil.fade(0x20FFFFFF, alpha));
             Render2D.rounded(ctx, x + 8, y + 8, 36, 36, 6f, ColorUtil.fade(0xFF252B36, alpha));
             if (entity instanceof AbstractClientPlayerEntity player) {

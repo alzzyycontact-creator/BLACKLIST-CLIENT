@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 
 public class HudModule
 extends Module {
-    public final ModeSetting style = this.addSetting(new ModeSetting("HUD Style", "Blacklist or Wyvern-inspired panels; placement and visibility stay unchanged", "Blacklist", "Blacklist", "Wyvern Modern", "Wyvern Nurik", "Wyvern Velka"));
+    public final ModeSetting style = this.addSetting(new ModeSetting("HUD Style", "Blacklist or Wyvern-inspired panels; placement and visibility stay unchanged", "Blacklist", "Blacklist", "Wyvern Modern", "Wyvern Nurik", "Wyvern Velka", "Obsidian Island"));
     public final ModeSetting font = this.addSetting(new ModeSetting("HUD Font", "Font used by every HUD overlay", "Inter", "Inter", "SF Pro", "Minecraft"));
     public final StringSetting staffNames = this.addSetting(new StringSetting("Staff Names", "Donut account names, comma separated; blank uses the reference list", ""));
     private final BooleanSetting w = this.addSetting(new BooleanSetting("Watermark", "Show Blacklist watermark", true));
