@@ -27,6 +27,7 @@ import net.minecraft.entity.LivingEntity;
  */
 public final class ObsidianIsland {
     private static float widthAnim = 150.0f;
+    private static boolean widthInit;
     private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT);
 
     private ObsidianIsland() {
@@ -54,6 +55,10 @@ public final class ObsidianIsland {
         }
         double textW = BlacklistHud.textWidth(label, 12);
         float targetW = (float)Math.clamp(66 + textW, 132, Math.max(132, w));
+        if (!ObsidianIsland.widthInit) {
+            widthAnim = targetW;
+            ObsidianIsland.widthInit = true;
+        }
         widthAnim += (targetW - widthAnim) * 0.16f;
         int pw = Math.round(widthAnim);
         int px = x + (w - pw) / 2;

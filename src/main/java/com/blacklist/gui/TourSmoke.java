@@ -437,9 +437,9 @@ public final class TourSmoke {
                     showcaseLastAttack = phaseT;
                     client.interactionManager.attackEntity(client.player, dummy);
                     client.player.swingHand(Hand.MAIN_HAND);
-                    if (dummy instanceof net.minecraft.entity.LivingEntity living) {
-                        com.blacklist.render.VisualRuntime.attack(living);
-                    }
+                }
+                if (dummy instanceof net.minecraft.entity.LivingEntity living) {
+                    com.blacklist.render.VisualRuntime.attack(living);
                 }
             }
         }
