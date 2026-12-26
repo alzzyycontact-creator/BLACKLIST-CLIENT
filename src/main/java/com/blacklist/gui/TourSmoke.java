@@ -347,10 +347,10 @@ public final class TourSmoke {
             hud.style.setValue("Nova");
             var models = LoaderWorkspace.get().getModule(PlayerModel.class);
             models.setEnabled(true);
-            setTourCharacter(client, "charizard");
+            setTourCharacter(client, "batman");
             setTourHat(client, "Crown");
             client.options.setPerspective(Perspective.THIRD_PERSON_FRONT);
-            BlacklistLog.info("Tour", "Nova demo: Nova HUD on, Charizard + Crown");
+            BlacklistLog.info("Tour", "Nova demo: Nova HUD on, Batman + Crown");
         }
         if (phaseT > 12.0 && phaseT <= 12.5) {
             setTourHat(client, "Halo");

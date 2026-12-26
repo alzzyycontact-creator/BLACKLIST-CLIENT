@@ -591,6 +591,28 @@ extends Module {
         return new Headwear.Wardrobe(this.isOperational(), this.isEnabled(), (Boolean)this.T.getValue(), (Boolean)this.c.getValue(), (Boolean)this.v.getValue(), (Boolean)this.b.getValue() != false ? Theme.accent : (Integer)this.Qb.getValue(), (Boolean)this.b.getValue() != false ? Theme.secondary : (Integer)this.l.getValue(), (Double)this.x.getValue(), (Double)this.W.getValue(), (Double)this.k.getValue(), (Double)this.C.getValue(), (Boolean)this.i.getValue(), false, ColorUtil.alpha((Integer)this.QI.getValue(), d), ColorUtil.alpha((Integer)this.QP.getValue(), d), (Double)this.P.getValue(), (Double)this.R.getValue(), (Double)this.d.getValue(), this.M(), (Double)this.Q.getValue(), ColorUtil.alpha(0xFFFFFF, (Double)this.Qw.getValue()), setting3 == null ? null : this.q(setting3), (Boolean)this.Qh.getValue(), (int)((Integer)this.G.getValue() | 0xFF000000), List.copyOf(arrayList), setting2 == null ? null : this.G(setting2));
     }
 
+    /** Draw a foreign wardrobe (Player Model hat) through the same Headwear instance and lifecycle as this module's own hats. */
+    public void prepareExternal(Headwear.Wardrobe wardrobe, float tickDelta) {
+        Headwear headwear = this.isOperational() ? this.B() : this.C();
+        if (headwear != null) {
+            headwear.prepare(wardrobe, tickDelta);
+        }
+    }
+
+    public void renderExternal(Render3D render3D, Object world) {
+        Headwear headwear = this.C();
+        if (headwear != null) {
+            headwear.render(render3D, world);
+        }
+    }
+
+    public void clearExternal() {
+        Headwear headwear = this.C();
+        if (headwear != null) {
+            headwear.clear();
+        }
+    }
+
     public void render(Render3D render3D, float f) {
         if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         Headwear headwear = this.C();

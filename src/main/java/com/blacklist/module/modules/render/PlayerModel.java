@@ -54,7 +54,6 @@ extends Module {
     private final NumberSetting Y = this.addSetting(new NumberSetting("Scale", "Visual character size", 1.0, 0.5, 2.0, 0.05));
     private final ModeSetting hat = this.addSetting(new ModeSetting("Hat", "Hat worn by the character (same hats as the China Hat module)", "None",
             "None", "Cone", "Crown", "Halo", "Horns", "Poisoned Horns", "Frozen Horns", "Headband", "Ninja Headband", "Flame Headband", "Rainbow Headband"));
-    private final Headwear hatHeadwear = PlayerModel.N ? null : new com.blacklist.loader.features.render.bp();
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Show Timing", "Show CPU model submission timing", false));
     private Object P;
     private Object R;
@@ -120,23 +119,30 @@ extends Module {
     }
 
     public void prepareHat(float tickDelta) {
-        if (this.hatHeadwear == null || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
+            return;
+        }
+        ChinaHat chinaHat = ChinaHat.getInstance();
+        if (chinaHat == null) {
             return;
         }
         ChinaHat.Preview preview = this.hatPreview();
         if (preview == null) {
-            this.hatHeadwear.clear();
+            chinaHat.clearExternal();
             return;
         }
-        this.hatHeadwear.prepare(PlayerModel.wardrobeFor(preview), tickDelta);
+        chinaHat.prepareExternal(PlayerModel.wardrobeFor(preview), tickDelta);
     }
 
     public void renderHat(Render3D render3D) {
-        if (this.hatHeadwear == null || PlayerModel.mc.world == null || this.hatPreview() == null
+        if (PlayerModel.mc.world == null || this.hatPreview() == null
                 || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
             return;
         }
-        this.hatHeadwear.render(render3D, PlayerModel.mc.world);
+        ChinaHat chinaHat = ChinaHat.getInstance();
+        if (chinaHat != null) {
+            chinaHat.renderExternal(render3D, PlayerModel.mc.world);
+        }
     }
 
     private static Headwear.Wardrobe wardrobeFor(ChinaHat.Preview preview) {
