@@ -49,6 +49,7 @@ public final class PlayerModel
 extends Module {
     private static final boolean N = PlayerModel.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<CharacterBody> h;
+    private static Supplier<Headwear> hatSupplier;
     private static PlayerModel S;
     private final ModeSetting g = this.addSetting(new CharacterSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", CillopsCharacter.choices(PlayerModel.bananaPackaged())));
     private final NumberSetting Y = this.addSetting(new NumberSetting("Scale", "Visual character size", 1.0, 0.5, 2.0, 0.05));
@@ -64,6 +65,7 @@ extends Module {
     private LivingEntityRenderState l;
     private int J = -1;
     private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.gt();
+    private final Headwear localHat = N ? null : new com.blacklist.loader.features.render.bp();
     private final CillopsCharacterBody cillopsBody = new CillopsCharacterBody();
 
     public static boolean bananaPackaged() {
@@ -122,16 +124,16 @@ extends Module {
         if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
             return;
         }
-        ChinaHat chinaHat = ChinaHat.getInstance();
-        if (chinaHat == null) {
+        Headwear headwear = this.hatRenderer();
+        if (headwear == null) {
             return;
         }
         ChinaHat.Preview preview = this.hatPreview();
         if (preview == null) {
-            chinaHat.clearExternal();
+            headwear.clear();
             return;
         }
-        chinaHat.prepareExternal(PlayerModel.wardrobeFor(preview), tickDelta);
+        headwear.prepare(PlayerModel.wardrobeFor(preview), tickDelta);
     }
 
     public void renderHat(Render3D render3D) {
@@ -139,10 +141,21 @@ extends Module {
                 || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
             return;
         }
-        ChinaHat chinaHat = ChinaHat.getInstance();
-        if (chinaHat != null) {
-            chinaHat.renderExternal(render3D, PlayerModel.mc.world);
+        Headwear headwear = this.hatRenderer();
+        if (headwear != null) {
+            headwear.render(render3D, PlayerModel.mc.world);
         }
+    }
+
+    private Headwear hatRenderer() {
+        return PlayerModel.N ? (PlayerModel.hatSupplier == null ? null : PlayerModel.hatSupplier.get()) : this.localHat;
+    }
+
+    public static void useStreamedHat(Supplier<Headwear> supplier) {
+        if (!PlayerModel.N) {
+            throw new IllegalStateException("The streamed Player Model hat host requires its bootstrap marker");
+        }
+        PlayerModel.hatSupplier = Objects.requireNonNull(supplier);
     }
 
     private static Headwear.Wardrobe wardrobeFor(ChinaHat.Preview preview) {
