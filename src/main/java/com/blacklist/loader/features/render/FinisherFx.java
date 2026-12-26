@@ -459,9 +459,10 @@ final class FinisherFx {
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
         for (int i = 0; i < 14; i++) {
             double rr = (0.10 + i * 0.11) * rise;
-            int col = ColorUtil.mix(0xFF38040C, 0xFF9E1226, 0.20 + 0.55 * (i / 13.0));
-            if (i == 4 || i == 9) col = ColorUtil.mix(col, 0xFF240208, 0.5);
-            r.softRing(disc.x, disc.y, disc.z, rr, 0.17, ColorUtil.fade(col, vis * 0.97), moonN.x, moonN.y, moonN.z);
+            int col = 0xFF7A0D1E;
+            if (i == 0) col = 0xFF560A16;
+            if (i >= 12) col = 0xFF8F1226;
+            r.softRing(disc.x, disc.y, disc.z, rr, 0.19, ColorUtil.fade(col, vis * 0.97), moonN.x, moonN.y, moonN.z);
         }
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         r.softRing(moon.x, moon.y, moon.z, 1.62 * rise, 0.08, ColorUtil.fade(ColorUtil.mix(sec, 0xFF50060F, 0.35), vis * 0.35), moonN.x, moonN.y, moonN.z);
@@ -491,7 +492,9 @@ final class FinisherFx {
             double f = window(t, 2.3, 3.8) * alpha;
             wj.D(r, s.P.add(0, 0.05, 0), 0.3 + pulse * 2.4, 0.06, pri, f);
             wj.D(r, s, Math.min(pulse, 1.19), s.P.add(0, 1.1, 0), pri, sec, 36, 1.9, f);
-            r.softRing(moon.x, moon.y, moon.z, 1.6 + pulse * 0.7, 0.09, ColorUtil.fade(ColorUtil.mix(sec, 0xFF50060F, 0.4), f * 0.45), moonN.x, moonN.y, moonN.z);
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
+            r.softRing(moon.x, moon.y, moon.z, 1.6 + pulse * 0.7, 0.09, ColorUtil.fade(0xFF8F1226, f * 0.85), moonN.x, moonN.y, moonN.z);
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         }
     }
 
