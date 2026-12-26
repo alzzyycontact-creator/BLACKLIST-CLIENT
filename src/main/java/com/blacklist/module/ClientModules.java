@@ -343,6 +343,7 @@ public final class ClientModules {
         consumer.accept(new PlayerModel());
         consumer.accept(new SkinChanger());
         consumer.accept(new MenuWallpaper());
+        consumer.accept(new CustomBackground());
         consumer.accept(new Capes());
         consumer.accept(new JumpFX());
         consumer.accept(new BlockOverlay());

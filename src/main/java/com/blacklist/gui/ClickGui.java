@@ -48,6 +48,7 @@ import com.blacklist.gui.menu.MenuMotion;
 import com.blacklist.gui.menu.MenuPopupMotion;
 import com.blacklist.gui.menu.PlayerAvatar;
 import com.blacklist.module.Module;
+import com.blacklist.module.modules.render.CustomBackground;
 import com.blacklist.platform.ClientVersion;
 import com.blacklist.render.Animation;
 import com.blacklist.render.ColorUtil;
@@ -1422,6 +1423,11 @@ implements WorkspaceHost {
     }
 
     private static void S(DrawContext drawContext, int n, int n2, double d, MenuPreferences menuPreferences) {
+        CustomBackground customBackground = CustomBackground.getInstance();
+        if (customBackground != null && customBackground.active()) {
+            customBackground.drawCover(drawContext, n, n2, d);
+            return;
+        }
         int n3 = ColorUtil.alpha(-16777216, menuPreferences.clickGuiDim);
         switch (menuPreferences.clickGuiBackdrop) {
             case "None": {
