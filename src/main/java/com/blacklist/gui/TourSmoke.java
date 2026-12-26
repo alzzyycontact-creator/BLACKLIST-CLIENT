@@ -307,7 +307,7 @@ public final class TourSmoke {
         if (ticks % 55 == 0) {
             client.player.swingHand(Hand.MAIN_HAND);
         }
-        if (phaseT > 50.0) {
+        if (phaseT > 40.0) {
             advance(client, 8, "sky");
         }
     }
