@@ -450,7 +450,7 @@ final class FinisherFx {
         double rise = w3.N(t / 1.2);
         double vis = window(t, 0, 4.3) * alpha;
         // The moon disc is built from concentric camera-facing rings (the sprite texture is a star and reads wrong at this size).
-        Vec3d camPos = net.minecraft.client.MinecraftClient.getInstance().gameRenderer.getCamera().getPos();
+        Vec3d camPos = net.minecraft.client.MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
         Vec3d moonNv = camPos.subtract(moon);
         Vec3d moonN = moonNv.lengthSquared() > 0.01 ? moonNv.normalize() : new Vec3d(0, 0, 1);
         for (int i = 0; i < 7; i++) {
