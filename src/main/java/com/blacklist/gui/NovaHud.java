@@ -68,7 +68,8 @@ public final class NovaHud {
         int radius = Math.min(14, Math.max(4, h / 2));
         shell(ctx, x, y, w, h, radius);
         if (header > 0) {
-            Render2D.rounded(ctx, x + 1, y + 1, Math.max(1, w - 2), Math.max(1, header - 1),
+            boolean compact = h - header <= 18;
+            Render2D.rounded(ctx, x + 1, y + 1, Math.max(1, w - 2), Math.max(1, (compact ? h : header) - 1),
                     Math.max(3, radius - 1), headerBg());
             int size = Math.max(10, textSize + 2);
             int tileX = x + 8;
@@ -83,7 +84,9 @@ public final class NovaHud {
             Render2D.rect(ctx, dividerX, y + 6, 1, Math.max(1, header - 12), ColorUtil.alpha(Theme.accent, 0.35));
             BlacklistHud.text(ctx, BlacklistHud.ellipsis(title, Math.max(1, w - (dividerX - x) - 10), textSize),
                     dividerX + 8, HudText.centered(y, header, textSize), textSize, TEXT_MAIN);
-            Render2D.rect(ctx, x + 10, y + header, Math.max(1, w - 20), 1, ColorUtil.alpha(Theme.secondary, 0.28));
+            if (!compact) {
+                Render2D.rect(ctx, x + 10, y + header, Math.max(1, w - 20), 1, ColorUtil.alpha(Theme.secondary, 0.28));
+            }
         }
     }
 

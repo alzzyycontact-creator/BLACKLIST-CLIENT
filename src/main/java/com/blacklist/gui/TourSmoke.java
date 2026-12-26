@@ -109,14 +109,14 @@ public final class TourSmoke {
     }
 
     private static void tickMenu(MinecraftClient client, double phaseT, double totalT) {
-        if (client.getOverlay() != null) {
-            return;
-        }
         if (menu == null) {
             menu = new MainMenu();
         }
         if (client.currentScreen != menu) {
             client.setScreen(menu);
+            return;
+        }
+        if (client.getOverlay() != null) {
             return;
         }
         wander(client, totalT);
@@ -239,6 +239,14 @@ public final class TourSmoke {
 
     private static void tickWalk(MinecraftClient client, double phaseT, double totalT) {
         if (ticks == 1) {
+            try {
+                Object renderDistance = client.options.getClass().getField("renderDistance").get(client.options);
+                renderDistance.getClass().getMethod("setValue", Object.class).invoke(renderDistance, 4);
+                Object entityDistance = client.options.getClass().getField("entityDistanceScaling").get(client.options);
+                entityDistance.getClass().getMethod("setValue", Object.class).invoke(entityDistance, 0.5);
+                client.worldRenderer.reload();
+            } catch (Throwable ignored) {
+            }
             var hud = HudModule.getInstance();
             hud.setEnabled(true);
             hud.style.setValue("Wyvern Modern");
@@ -274,7 +282,7 @@ public final class TourSmoke {
 
     private static void tickThirdPerson(MinecraftClient client, double phaseT, double totalT) {
         if (ticks == 1) {
-            client.options.setPerspective(Perspective.THIRD_PERSON_BACK);
+            client.options.setPerspective(Perspective.THIRD_PERSON_FRONT);
             var models = LoaderWorkspace.get().getModule(PlayerModel.class);
             models.setEnabled(true);
             String label = null;
@@ -293,7 +301,7 @@ public final class TourSmoke {
             client.player.setPitch(16.0f);
             BlacklistLog.info("Tour", "Third person showcase: character={}", label);
         }
-        client.player.setYaw(client.player.getYaw() + 1.1f);
+        client.player.setYaw(client.player.getYaw() + 0.45f);
         client.options.forwardKey.setPressed(phaseT % 18.0 < 10.0);
         client.options.jumpKey.setPressed(ticks % 50 < 6);
         if (ticks % 55 == 0) {
