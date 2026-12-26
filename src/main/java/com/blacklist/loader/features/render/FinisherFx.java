@@ -319,8 +319,8 @@ final class FinisherFx {
         if (freeze > 0.05) {
             Vec3d back = new Vec3d(Math.cos(s.u + Math.PI), 0, Math.sin(s.u + Math.PI));
             Vec3d cbase = s.P.add(back.multiply(0.4)).add(0, 0.05, 0);
-            Vec3d ctip = cbase.add(back.multiply(0.25), 2.1 * freeze, 0);
-            ctip = new Vec3d(ctip.x, cbase.y + 2.1 * freeze, ctip.z);
+            Vec3d ctip0 = cbase.add(back.multiply(0.25));
+            Vec3d ctip = new Vec3d(ctip0.x, cbase.y + 2.1 * freeze, ctip0.z);
             wj.F(r, cbase, ctip, 0.11, pri, sec, alpha * freeze * 0.75);
             wj.F(r, cbase, ctip.add(back.multiply(0.12)), 0.04, sec, -1, alpha * freeze * 0.5);
         }
