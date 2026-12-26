@@ -165,7 +165,6 @@ import com.blacklist.module.modules.render.CustomGlint;
 import com.blacklist.module.modules.render.DamageIndicator;
 import com.blacklist.module.modules.render.CustomFOV;
 import com.blacklist.module.modules.render.CustomSky;
-import com.blacklist.module.modules.render.PartyHat;
 import com.blacklist.module.modules.render.DamageMarkers;
 import com.blacklist.module.modules.render.DistanceFog;
 import com.blacklist.module.modules.render.ESP;
@@ -370,7 +369,6 @@ public final class ClientModules {
         consumer.accept(new CustomSky());
         consumer.accept(new StretchedRes());
         consumer.accept(new ChinaHat());
-        consumer.accept(new PartyHat());
         consumer.accept(new AuroraSky());
         consumer.accept(new StarfallSky());
         consumer.accept(new Wings());

@@ -26,6 +26,8 @@ import com.blacklist.render.CillopsCharacter;
 import com.blacklist.render.CillopsCharacterBody;
 import com.blacklist.render.GlassUi;
 import com.blacklist.render.PostEffects;
+import com.blacklist.loader.Headwear;
+import com.blacklist.render.Render3D;
 import com.blacklist.render.RenderBatch;
 import java.util.List;
 import java.util.Locale;
@@ -50,6 +52,9 @@ extends Module {
     private static PlayerModel S;
     private final ModeSetting g = this.addSetting(new CharacterSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", CillopsCharacter.choices(PlayerModel.bananaPackaged())));
     private final NumberSetting Y = this.addSetting(new NumberSetting("Scale", "Visual character size", 1.0, 0.5, 2.0, 0.05));
+    private final ModeSetting hat = this.addSetting(new ModeSetting("Hat", "Hat worn by the character (same hats as the China Hat module)", "None",
+            "None", "Cone", "Crown", "Halo", "Horns", "Poisoned Horns", "Frozen Horns", "Headband", "Ninja Headband", "Flame Headband", "Rainbow Headband"));
+    private final Headwear hatHeadwear = PlayerModel.N ? null : new com.blacklist.loader.features.render.bp();
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Show Timing", "Show CPU model submission timing", false));
     private Object P;
     private Object R;
@@ -86,7 +91,66 @@ extends Module {
     public float previewScale() { return Y.getValue().floatValue(); }
 
     public List<Setting<?>> appearanceSettings() {
-        return List.of(this.g, this.Y);
+        return List.of(this.g, this.Y, this.hat);
+    }
+
+    /** The selected hat as a China Hat preview, so the GUI 3D preview and the in-world renderer draw exactly what the Hats module draws. */
+    public ChinaHat.Preview hatPreview() {
+        if (!this.isOperational()) {
+            return null;
+        }
+        String selected = this.hat.getValue();
+        if (selected == null || selected.equals("None")) {
+            return null;
+        }
+        ChinaHat chinaHat = ChinaHat.getInstance();
+        if (chinaHat == null) {
+            return null;
+        }
+        for (Setting<?> setting : chinaHat.getSettings()) {
+            if (selected.equals(setting.getName()) && setting instanceof BooleanSetting) {
+                try {
+                    return chinaHat.preview(setting);
+                } catch (RuntimeException ignored) {
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
+
+    public void prepareHat(float tickDelta) {
+        if (this.hatHeadwear == null || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
+            return;
+        }
+        ChinaHat.Preview preview = this.hatPreview();
+        if (preview == null) {
+            this.hatHeadwear.clear();
+            return;
+        }
+        this.hatHeadwear.prepare(PlayerModel.wardrobeFor(preview), tickDelta);
+    }
+
+    public void renderHat(Render3D render3D) {
+        if (this.hatHeadwear == null || PlayerModel.mc.world == null || this.hatPreview() == null
+                || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
+            return;
+        }
+        this.hatHeadwear.render(render3D, PlayerModel.mc.world);
+    }
+
+    private static Headwear.Wardrobe wardrobeFor(ChinaHat.Preview preview) {
+        boolean cone = preview.accessory() == null && preview.horns() == null && preview.headband() == null
+                && preview.model() == null && !preview.dominus();
+        return new Headwear.Wardrobe(true, true, true, false,
+                cone, preview.top(), preview.rim(), preview.radius(), preview.height(), preview.offset(), 1.0, preview.outline(),
+                preview.cap(), 0, 0, preview.radius(), preview.height(), preview.offset(),
+                preview.accessory() == null ? List.of() : List.of(preview.accessory()),
+                preview.accessory() == null ? 1.0 : preview.radius(),
+                preview.accessory() == null ? -1 : preview.top(),
+                preview.horns(), preview.dominus(), 0,
+                preview.model() == null ? List.of() : List.of(preview.model()),
+                preview.headband());
     }
 
     public List<Setting<?>> diagnosticSettings() {

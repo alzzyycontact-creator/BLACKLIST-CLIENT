@@ -458,9 +458,6 @@ public final class HudOverlay {
     }
 
     public static boolean gameplayVisible(Element element) {
-        if (element.id.equals("island") && WyvernHud.obsidian()) {
-            return HudServices.available(element.id);
-        }
         return !element.hidden() && HudServices.visible(element.id);
     }
 

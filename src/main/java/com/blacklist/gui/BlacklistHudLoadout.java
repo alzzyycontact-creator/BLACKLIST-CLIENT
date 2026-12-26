@@ -206,6 +206,10 @@ public final class BlacklistHudLoadout {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     private static void G(DrawContext drawContext, int n, int n2, int n3, int n4, String string, String string2, int n5, int n6, int n7) {
+        if (NovaHud.active()) {
+            NovaHud.panel(drawContext, n, n2, n3, n4, string, string2, n5, n7);
+            return;
+        }
         if (WyvernHud.active()) {
             WyvernHud.panel(drawContext, n, n2, n3, n4, string, string2, n5, n7);
             return;

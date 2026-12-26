@@ -114,7 +114,6 @@ implements DashboardScreen, ClientInterfaceScreen {
     private MenuEntrance.State k;
     private final PlayerAvatar r = new PlayerAvatar();
     private final MenuPlayerPreview b = new MenuPlayerPreview(D.menu());
-    private final com.blacklist.gui.menu.MenuLogoParticles logoParticles = new com.blacklist.gui.menu.MenuLogoParticles();
 
     public MainMenu() {
         super((Text)Text.literal((String)q));
@@ -146,10 +145,10 @@ implements DashboardScreen, ClientInterfaceScreen {
                     button.getX(), button.getY(), button.getWidth(), button.getHeight(), button.getMessage().getString(),
                     navIcons[index], button.highlight(), index == 4 || index == 5, button.opacity());
         }
-        String[] chipLabels = {"Mods", "Wardrobe", "Changelog"};
+        String[] chipLabels = {"Mods", "Cosmetics", "Changelog"};
         Runnable[] chipActions = {
                 () -> this.V(new ClickGui()),
-                () -> this.V(new com.blacklist.gui.CharacterSelectScreen(this)),
+                () -> this.V(ClickGui.atCategory(this, ModuleCategory.COSMETICS)),
                 () -> this.V(ClickGui.settings(this, "Updates"))
         };
         for (int chipIndex = 0; chipIndex < chipLabels.length; chipIndex++) {
@@ -273,7 +272,6 @@ implements DashboardScreen, ClientInterfaceScreen {
             this.addDrawableChild(trashBtn);
             trashBtn.content = ctx -> this.drawTrashGlyph(ctx, trashBtn);
         }
-        MenuWallpaperScreen.ensureBundledWallpaper(this.client);
         this.H();
         BlacklistLog.debug("Menu", "Text navigation initialized at {}x{}; bordered labels, Realms under Multiplayer, direct Minecraft options", this.width, this.height);
     }
@@ -461,15 +459,6 @@ implements DashboardScreen, ClientInterfaceScreen {
         }
         finally {
             drawContext.getMatrices().popMatrix();
-        }
-        if (this.l2() && !this.C.waiting() && !this.C.active() && this.logoParticles != null) {
-            // Living BL particle mark hovering above the logo mark (FixVisual-style, BlackList-made).
-            int pcx = (int)mark.x();
-            int pcy = (int)(mark.y() - mark.size() / 2.0 - 30.0);
-            try {
-                this.logoParticles.draw(drawContext, pcx, pcy, 1.35f, n, n2, 0.85);
-            } catch (RuntimeException ignored) {
-            }
         }
         if (this.l2() && !this.C.waiting() && !this.C.active()) {
             com.blacklist.render.StartupBurst.draw(drawContext, this.width / 2f, this.height * .48f,

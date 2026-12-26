@@ -57,6 +57,11 @@ public final class GuiPlayerPreviewPicture {
             return;
         }
         List<ChinaHat.Preview> hats = MenuCosmetics.hats();
+        com.blacklist.module.modules.render.PlayerModel playerModel = com.blacklist.module.modules.render.PlayerModel.getInstance();
+        if (playerModel != null && playerModel.previewCharacter() != null) {
+            ChinaHat.Preview playerHat = playerModel.hatPreview();
+            hats = playerHat == null ? List.of() : List.of(playerHat);
+        }
         Wings.Preview wings = MenuCosmetics.wings();
         double rise = MenuCosmetics.rise(hats, wings);
         double halfSpan = MenuCosmetics.halfSpan(hats, wings);

@@ -113,11 +113,13 @@ public final class ReferenceHud {
     }
 
     public static int watermarkWidth(String string, String string2, String string3, String string4) {
+        if (NovaHud.active()) return NovaHud.watermarkWidth(string, string2, string3, string4);
         if (WyvernHud.active()) return WyvernHud.watermarkWidth(string, string2, string3, string4);
         return ReferenceHud.watermarkTotalWidth(ReferenceHud.m(string, string2, string3, string4).stream().mapToInt(WatermarkPart::width).toArray());
     }
 
     public static int watermarkHeight(double d) {
+        if (NovaHud.active()) return NovaHud.watermarkHeight(d);
         if (WyvernHud.active()) return WyvernHud.watermarkHeight(d);
         return 42 + (int)Math.round(22.0 * Math.clamp(d, 0.0, 1.0));
     }
@@ -214,6 +216,10 @@ public final class ReferenceHud {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public static void watermark(DrawContext drawContext, int n, int n2, int n3, String string, String string2, String string3, String string4, String string5, double d) {
+        if (NovaHud.active()) {
+            NovaHud.watermark(drawContext, n, n2, n3, string, string2, string3, string4, string5, d);
+            return;
+        }
         if (WyvernHud.active()) {
             WyvernHud.watermark(drawContext, n, n2, n3, string, string2, string3, string4, string5, d);
             return;
@@ -398,6 +404,7 @@ public final class ReferenceHud {
     }
 
     public static void info(DrawContext drawContext, int n, int n2, int n3, String string) {
+        if (NovaHud.active()) { NovaHud.info(drawContext, n, n2, n3, string); return; }
         if (WyvernHud.active()) { WyvernHud.info(drawContext, n, n2, n3, string); return; }
         GlassUi.hudBlurBehind(drawContext, n, n2, n3, 27.0f, 8.0f);
         Render2D.rounded(drawContext, n, n2, n3, 27.0f, 8.0f, ReferenceHud.moduleBackground());
