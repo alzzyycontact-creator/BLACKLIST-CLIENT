@@ -119,23 +119,15 @@ extends Module {
         return null;
     }
 
-    private static int hatDebugLogs;
-
     public void prepareHat(float tickDelta) {
         if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
             return;
         }
         Headwear headwear = this.hatRenderer();
-        ChinaHat.Preview preview = this.hatPreview();
-        if (PlayerModel.hatDebugLogs < 4 && preview != null) {
-            PlayerModel.hatDebugLogs++;
-            BlacklistLog.info("PlayerModel", "PMHAT prepare headwear={} hatSetting={} accessory={} size={}",
-                    headwear == null ? "null" : headwear.getClass().getName(), this.hat.getValue(),
-                    preview.accessory(), preview.radius());
-        }
         if (headwear == null) {
             return;
         }
+        ChinaHat.Preview preview = this.hatPreview();
         if (preview == null) {
             headwear.clear();
             return;
