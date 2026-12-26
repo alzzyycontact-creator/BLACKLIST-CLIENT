@@ -54,7 +54,7 @@ public final class ObsidianIsland {
             }
         }
         double textW = BlacklistHud.textWidth(label, 12);
-        float targetW = (float)Math.clamp(66 + textW, 132, Math.max(132, w));
+        float targetW = (float)Math.clamp(84 + textW, 132, Math.max(132, w));
         if (!ObsidianIsland.widthInit) {
             widthAnim = targetW;
             ObsidianIsland.widthInit = true;
@@ -63,7 +63,7 @@ public final class ObsidianIsland {
         int pw = Math.round(widthAnim);
         int px = x + (w - pw) / 2;
         int py = y + Math.max(0, (h - 26) / 2);
-        label = BlacklistHud.ellipsis(label, Math.max(40, pw - 78), 12);
+        label = BlacklistHud.ellipsis(label, Math.max(40, pw - 72), 12);
 
         double tsec = System.nanoTime() / 1_000_000_000.0;
         float pulse = 0.55f + 0.30f * (float)Math.sin(tsec * 3.1);
