@@ -168,6 +168,17 @@ implements KillFinishers {
             n2 = -50360;
         }
         if (j2 == w3.j.SOUL_ARC || j2 == w3.j.SOUL_BURST) { n3 = 0xff44d8ee; n2 = 0xffcefaff; }
+        if (j2 == w3.j.BARRAGE) { n3 = 0xFFFFB020; n2 = 0xFFFFE9B0; }
+        if (j2 == w3.j.NOVA_BEAM) { n3 = 0xFF8B5CFF; n2 = 0xFF4DD8FF; }
+        if (j2 == w3.j.ONE_PUNCH) { n3 = 0xFFFF3B30; n2 = 0xFFFFD6A0; }
+        if (j2 == w3.j.BLADE_RAIN) { n3 = 0xFFCFE6FF; n2 = 0xFF7FB2FF; }
+        if (j2 == w3.j.ABSOLUTE_ZERO) { n3 = 0xFF9BE8FF; n2 = 0xFFFFFFFF; }
+        if (j2 == w3.j.TIME_STOP) { n3 = 0xFFD8DEE9; n2 = 0xFFFFD98A; }
+        if (j2 == w3.j.THUNDER) { n3 = 0xFFFFE14D; n2 = 0xFFBFE3FF; }
+        if (j2 == w3.j.BLOOD_MOON) { n3 = 0xFFFF1E3C; n2 = 0xFFFF5A6E; }
+        if (j2 == w3.j.SPIRIT_DRAGON) { n3 = 0xFF2EE6A8; n2 = 0xFF9FFFE0; }
+        if (j2 == w3.j.THOUSAND_CUTS) { n3 = 0xFFFFFFFF; n2 = 0xFFFF3355; }
+        if (j2 == w3.j.SKYFALL) { n3 = 0xFFFF8A2A; n2 = 0xFFFFD23F; }
         if (options.colors().equals("Custom")) {
             n3 = options.primary();
             n2 = options.secondary();
@@ -198,24 +209,34 @@ implements KillFinishers {
             return switch (string) {
                 case "Soul Extraction" -> w3.j.SOUL_ARC;
                 case "Soul Burst" -> w3.j.SOUL_BURST;
-                case "Execution" -> w3.j.b;
                 case "Singularity" -> w3.j.T;
                 case "BL" -> w3.j.l;
                 case "Tung Tung" -> w3.j.n;
-                case "Tung Tung Floss" -> w3.j.I;
                 case "Sakura" -> w3.j.Q;
-                case "Shatter" -> w3.j.z;
-                case "Rug Pull" -> w3.j.Y;
+                case "Barrage" -> w3.j.BARRAGE;
+                case "Nova Beam" -> w3.j.NOVA_BEAM;
+                case "One Punch" -> w3.j.ONE_PUNCH;
+                case "Blade Rain" -> w3.j.BLADE_RAIN;
+                case "Absolute Zero" -> w3.j.ABSOLUTE_ZERO;
+                case "Time Stop" -> w3.j.TIME_STOP;
+                case "Thunder" -> w3.j.THUNDER;
+                case "Blood Moon" -> w3.j.BLOOD_MOON;
+                case "Spirit Dragon" -> w3.j.SPIRIT_DRAGON;
+                case "Thousand Cuts" -> w3.j.THOUSAND_CUTS;
+                case "Skyfall" -> w3.j.SKYFALL;
                 default -> w3.j.X;
             };
         }
-        int n2 = w3.j.values().length;
+        w3.j[] pool = java.util.Arrays.stream(w3.j.values())
+                .filter(style -> style != w3.j.b && style != w3.j.X && style != w3.j.Y && style != w3.j.I && style != w3.j.z)
+                .toArray(w3.j[]::new);
+        int n2 = pool.length;
         int n3 = Math.floorMod(this.t * 31L + Double.doubleToLongBits(VisualClock.tickTime()), n2);
         if (n3 == this.v) {
             n3 = (n3 + 1) % n2;
         }
         this.v = n3;
-        return w3.j.values()[n3];
+        return pool[n3];
     }
 
     public void tick() {
@@ -318,6 +339,51 @@ implements KillFinishers {
                 xArray10[8] = new x(2.82, SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, 0.8f);
                 xArray = xArray10;
                 xArray10[9] = new x(3.25, SoundEvents.ENTITY_VILLAGER_NO, 0.85f);
+                break;
+            }
+            case BARRAGE: {
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.3f), new x(1.85, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.2f)};
+                break;
+            }
+            case NOVA_BEAM: {
+                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.4f), new x(1.35, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.3f)};
+                break;
+            }
+            case ONE_PUNCH: {
+                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 1.2f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.6f)};
+                break;
+            }
+            case BLADE_RAIN: {
+                xArray = new x[]{new x(0.3, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.4f), new x(2.1, SoundEvents.BLOCK_GLASS_BREAK, 0.9f)};
+                break;
+            }
+            case ABSOLUTE_ZERO: {
+                xArray = new x[]{new x(0.2, SoundEvents.ENTITY_PLAYER_HURT_FREEZE, 1.0f), new x(1.45, SoundEvents.BLOCK_GLASS_BREAK, 1.1f)};
+                break;
+            }
+            case TIME_STOP: {
+                xArray = new x[]{new x(0.1, SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.9f), new x(1.5, SoundEvents.BLOCK_GLASS_BREAK, 1.2f)};
+                break;
+            }
+            case THUNDER: {
+                xArray = new x[]{new x(0.3, SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.5f), new x(0.95, SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.3f), new x(1.6, SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.2f)};
+                break;
+            }
+            case BLOOD_MOON: {
+                xArray = new x[]{new x(0.3, SoundEvents.ENTITY_ENDER_DRAGON_GROWL, 0.9f), new x(2.3, SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE.value(), 1.2f)};
+                break;
+            }
+            case SPIRIT_DRAGON: {
+                xArray = new x[]{new x(0.2, SoundEvents.ENTITY_BREEZE_WIND_BURST.value(), 1.1f), new x(2.5, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, 1.0f)};
+                break;
+            }
+            case THOUSAND_CUTS: {
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.6f), new x(2.35, SoundEvents.ITEM_TRIDENT_THUNDER, 1.2f)};
+                break;
+            }
+            case SKYFALL: {
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.1f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.5f)};
+                break;
             }
         }
         return xArray;

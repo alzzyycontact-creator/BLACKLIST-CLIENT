@@ -262,7 +262,18 @@ public final class w3 {
         I,
         Q,
         z,
-        Y;
+        Y,
+        BARRAGE,
+        NOVA_BEAM,
+        ONE_PUNCH,
+        BLADE_RAIN,
+        ABSOLUTE_ZERO,
+        TIME_STOP,
+        THUNDER,
+        BLOOD_MOON,
+        SPIRIT_DRAGON,
+        THOUSAND_CUTS,
+        SKYFALL;
 
     }
 

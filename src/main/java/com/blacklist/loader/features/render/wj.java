@@ -42,7 +42,51 @@ public final class wj {
                 break;
             }
             case T: {
-                wj.J(render3D, w32, d2, n2, n3, d4);
+                FinisherFx.singularity(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case BARRAGE: {
+                FinisherFx.barrage(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case NOVA_BEAM: {
+                FinisherFx.novaBeam(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case ONE_PUNCH: {
+                FinisherFx.onePunch(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case BLADE_RAIN: {
+                FinisherFx.bladeRain(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case ABSOLUTE_ZERO: {
+                FinisherFx.absoluteZero(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case TIME_STOP: {
+                FinisherFx.timeStop(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case THUNDER: {
+                FinisherFx.thunder(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case BLOOD_MOON: {
+                FinisherFx.bloodMoon(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case SPIRIT_DRAGON: {
+                FinisherFx.spiritDragon(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case THOUSAND_CUTS: {
+                FinisherFx.thousandCuts(render3D, w32, d2, n2, n3, d4);
+                break;
+            }
+            case SKYFALL: {
+                FinisherFx.skyfall(render3D, w32, d2, n2, n3, d4);
                 break;
             }
             case X: {

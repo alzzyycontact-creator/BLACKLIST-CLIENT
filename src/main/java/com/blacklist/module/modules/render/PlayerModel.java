@@ -64,7 +64,9 @@ extends Module {
     private LivingEntityRenderState l;
     private int J = -1;
     private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.gt();
-    private final Headwear localHat = new com.blacklist.loader.features.render.bp();
+    private Headwear localHat;
+    private boolean localHatTried;
+    private static Supplier<Headwear> hatSupplier;
     private final CillopsCharacterBody cillopsBody = new CillopsCharacterBody();
 
     public static boolean bananaPackaged() {
@@ -147,7 +149,25 @@ extends Module {
     }
 
     private Headwear hatRenderer() {
-        return this.localHat;
+        if (!this.localHatTried) {
+            this.localHatTried = true;
+            try {
+                this.localHat = new com.blacklist.loader.features.render.bp();
+            } catch (LinkageError | RuntimeException ignored) {
+                this.localHat = null;
+            }
+        }
+        if (this.localHat != null) {
+            return this.localHat;
+        }
+        return PlayerModel.N && PlayerModel.hatSupplier != null ? PlayerModel.hatSupplier.get() : null;
+    }
+
+    public static void useStreamedHat(Supplier<Headwear> supplier) {
+        if (!PlayerModel.N) {
+            throw new IllegalStateException("The streamed Player Model hat host requires its bootstrap marker");
+        }
+        PlayerModel.hatSupplier = Objects.requireNonNull(supplier);
     }
 
     private static Headwear.Wardrobe wardrobeFor(ChinaHat.Preview preview) {
