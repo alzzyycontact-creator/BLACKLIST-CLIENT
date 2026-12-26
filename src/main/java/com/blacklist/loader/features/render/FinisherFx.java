@@ -449,10 +449,14 @@ final class FinisherFx {
         Vec3d moon = s.P.add(0, 4.6, 0);
         double rise = w3.N(t / 1.2);
         double vis = window(t, 0, 4.3) * alpha;
-        r.sprite(moon.x, moon.y, moon.z, 2.7 * rise, 0.4, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.55), vis * 0.5));
-        r.sprite(moon.x, moon.y, moon.z, 1.95 * rise, 0.4, ColorUtil.fade(pri, vis * 0.95));
-        r.sprite(moon.x, moon.y, moon.z, 1.3 * rise, 0.4, ColorUtil.fade(ColorUtil.mix(pri, -1, 0.3), vis * 0.55));
-        r.softRing(moon.x, moon.y, moon.z, 2.2 * rise, 0.05, ColorUtil.fade(sec, vis * 0.6), Math.cos(s.u), 0.15, Math.sin(s.u));
+        // The moon disc is built from concentric rings (the sprite texture is a star and reads wrong at this size).
+        Vec3d moonN = new Vec3d(Math.cos(s.u), 0.12, Math.sin(s.u)).normalize();
+        for (int i = 0; i < 7; i++) {
+            double rr = (0.16 + i * 0.27) * rise;
+            r.softRing(moon.x, moon.y, moon.z, rr, 0.31, ColorUtil.fade(i % 2 == 0 ? pri : ColorUtil.mix(pri, sec, 0.3), vis * 0.95), moonN.x, moonN.y, moonN.z);
+        }
+        r.softRing(moon.x, moon.y, moon.z, 1.78 * rise, 0.07, ColorUtil.fade(sec, vis * 0.75), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 2.15 * rise, 0.16, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.5), vis * 0.4), moonN.x, moonN.y, moonN.z);
         // Falling crimson petals.
         for (int i = 0; i < 34; i++) {
             double ph = (t * 0.85 + s.o(4800 + i)) % 1.0;
@@ -478,7 +482,7 @@ final class FinisherFx {
             double f = window(t, 2.3, 3.8) * alpha;
             wj.D(r, s.P.add(0, 0.05, 0), 0.3 + pulse * 2.4, 0.06, pri, f);
             wj.D(r, s, Math.min(pulse, 1.19), s.P.add(0, 1.1, 0), pri, sec, 36, 1.9, f);
-            r.sprite(moon.x, moon.y, moon.z, 2.4, 0.4 + pulse, ColorUtil.fade(pri, f * 0.8));
+            r.softRing(moon.x, moon.y, moon.z, 1.9 + pulse * 0.7, 0.09, ColorUtil.fade(sec, f * 0.85), moonN.x, moonN.y, moonN.z);
         }
     }
 
@@ -495,7 +499,7 @@ final class FinisherFx {
             if (prev != null) {
                 double segFade = vis * (0.35 + 0.65 * (i / 24.0));
                 wj.F(r, prev, p, 0.02 + 0.065 * (i / 24.0), pri, sec, segFade);
-                wj.F(r, prev, p, 0.012 + 0.03 * (i / 24.0), sec, -1, segFade * 0.7);
+                wj.F(r, prev, p, 0.010 + 0.022 * (i / 24.0), sec, pri, segFade * 0.4);
             }
             if (i % 2 == 0) {
                 double sz = 0.07 + 0.13 * (i / 24.0);
