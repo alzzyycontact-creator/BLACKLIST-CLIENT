@@ -429,7 +429,7 @@ extends WorkspaceView {
             }
             for (HatCatalog.Card card : this.O.cards()) {
                 if (!card.visible || (!card.contains(n, n2) || n2 < this.contentTop || n2 >= this.contentBottom) && (!card.focused || !card.keyboardFocus)) continue;
-                return card.style.getDescription() + ". Click to wear it and edit it; the switch or Space takes it on and off.";
+                return this.O.host.description(card.style) + ". Click to wear it and edit it; the switch or Space takes it on and off.";
             }
         }
         return super.helpText(n, n2);

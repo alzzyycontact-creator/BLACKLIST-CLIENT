@@ -50,6 +50,7 @@ final class HatCatalog {
         Module hostModule();
         List<String> styles();
         String displayName(String name);
+        String description(String name);
         boolean worn(String name);
         void toggle(String name);
         ChinaHat.Preview preview(String name);
@@ -70,6 +71,7 @@ final class HatCatalog {
             return this.chinaHat.styleSettings().stream().filter(s -> s.getName().equals(name)).findFirst().orElse(null);
         }
         public String displayName(String name) { Setting<?> s = this.byName(name); return s == null ? name : s.getDisplayName(); }
+        public String description(String name) { Setting<?> s = this.byName(name); return s == null ? name : s.getDescription(); }
         public boolean worn(String name) { Setting<?> s = this.byName(name); return s != null && Boolean.TRUE.equals(s.getValue()); }
         public void toggle(String name) { Setting<?> s = this.byName(name); if (s instanceof BooleanSetting b) b.toggle(); }
         public ChinaHat.Preview preview(String name) { Setting<?> s = this.byName(name); return s == null ? null : this.chinaHat.preview(s); }
@@ -89,6 +91,7 @@ final class HatCatalog {
             return List.of("Cone", "Crown", "Halo", "Horns", "Poisoned Horns", "Frozen Horns", "Headband", "Ninja Headband", "Flame Headband", "Rainbow Headband");
         }
         public String displayName(String name) { return name; }
+        public String description(String name) { return "Wear the " + name.toLowerCase(java.util.Locale.ROOT) + " on your character"; }
         public boolean worn(String name) { return name.equals(this.playerModel.selectedHat()); }
         public void toggle(String name) {
             if (this.worn(name)) {
