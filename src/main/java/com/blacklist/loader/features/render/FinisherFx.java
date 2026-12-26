@@ -328,15 +328,15 @@ final class FinisherFx {
         double shatter = t - 1.45;
         if (shatter > 0) {
             double f = window(t, 1.45, 3.4) * alpha;
-            r.sprite(c.x, c.y, c.z, 0.45, t, ColorUtil.fade(sec, f));
+            r.sprite(c.x, c.y, c.z, 0.62, t, ColorUtil.fade(sec, f));
             wj.D(r, s, Math.min(shatter, 1.19), c, pri, sec, 42, 2.0, f);
             wj.D(r, s.P.add(0, 0.04, 0), 0.3 + shatter * 2.0, 0.04, pri, f * 0.8);
-            for (int i = 0; i < 8; i++) {
-                double a = i * Math.PI / 4.0 + s.o(4200 + i);
+            for (int i = 0; i < 12; i++) {
+                double a = i * Math.PI * 2.0 / 12.0 + s.o(4200 + i);
                 Vec3d from = c.add(0, 0.2, 0);
                 Vec3d to = from.add(Math.cos(a) * 1.3, (s.o(4210 + i) - 0.5) * 1.2, Math.sin(a) * 1.3);
-                wj.F(r, from, to, 0.03, pri, sec, f * 0.85);
-                r.sprite(to.x, to.y, to.z, 0.06, a, ColorUtil.fade(sec, f * 0.7));
+                wj.F(r, from, to, 0.045, pri, sec, f * 0.85);
+                r.sprite(to.x, to.y, to.z, 0.08, a, ColorUtil.fade(sec, f * 0.7));
             }
         }
     }
@@ -419,17 +419,22 @@ final class FinisherFx {
             double thick = 1.0 + i * 0.55;
             Vec3d top = c.add((s.o(4700 + i * 7) - 0.5) * 1.6, 6.0, (s.o(4710 + i * 7) - 0.5) * 1.6);
             Vec3d prev = top;
-            for (int k = 1; k <= 5; k++) {
-                double tt = k / 5.0;
+            for (int k = 1; k <= 7; k++) {
+                double tt = k / 7.0;
                 Vec3d p = top.lerp(c, tt);
-                if (k < 5) {
+                if (k < 7) {
                     p = p.add((s.o(4720 + i * 31 + k) - 0.5) * 0.7 * (1.0 - tt), (s.o(4730 + i * 31 + k) - 0.5) * 0.3, (s.o(4740 + i * 31 + k) - 0.5) * 0.7 * (1.0 - tt));
                 }
-                wj.F(r, prev, p, 0.055 * thick * (1.0 - tt * 0.5), pri, sec, f);
-                wj.F(r, prev, p, 0.02 * thick, -1, -1, f);
+                wj.F(r, prev, p, 0.085 * thick * (1.0 - tt * 0.45), pri, sec, f);
+                wj.F(r, prev, p, 0.034 * thick, -1, -1, f);
+                if (k == 3 || k == 5) {
+                    Vec3d bp = p.add((s.o(4900 + i * 41 + k) - 0.5) * 1.7, -0.9, (s.o(4910 + i * 41 + k) - 0.5) * 1.7);
+                    wj.F(r, p, p.lerp(bp, 0.55), 0.035 * thick, pri, sec, f * 0.8);
+                    wj.F(r, p.lerp(bp, 0.55), bp, 0.02 * thick, sec, -1, f * 0.6);
+                }
                 prev = p;
             }
-            r.sprite(c.x, c.y, c.z, 0.5 + i * 0.15, t * 7 + i, ColorUtil.fade(sec, f));
+            r.sprite(c.x, c.y, c.z, 0.7 + i * 0.2, t * 7 + i, ColorUtil.fade(sec, f));
             wj.D(r, s.P.add(0, 0.04, 0), 0.35 + age * 1.6, 0.04 + i * 0.01, pri, f * 0.8);
         }
         double end = t - 2.05;
