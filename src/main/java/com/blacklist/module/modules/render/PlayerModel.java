@@ -121,6 +121,36 @@ extends Module {
         return null;
     }
 
+    /** The hat currently chosen for the character model ("None" when bare-headed). */
+    public String selectedHat() {
+        String selected = this.hat.getValue();
+        return selected == null ? "None" : selected;
+    }
+
+    public void setHat(String name) {
+        if (name != null && this.hat.getModes().contains(name)) {
+            this.hat.setValue(name);
+        }
+    }
+
+    /** Preview for any hat by name, whether or not it is currently selected (catalog browsing). */
+    public ChinaHat.Preview previewForHat(String name) {
+        ChinaHat chinaHat = ChinaHat.getInstance();
+        if (chinaHat == null || name == null || name.equals("None")) {
+            return null;
+        }
+        for (Setting<?> setting : chinaHat.getSettings()) {
+            if (name.equals(setting.getName()) && setting instanceof BooleanSetting) {
+                try {
+                    return chinaHat.preview(setting);
+                } catch (RuntimeException ignored) {
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
+
     public void prepareHat(float tickDelta) {
         if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
             return;

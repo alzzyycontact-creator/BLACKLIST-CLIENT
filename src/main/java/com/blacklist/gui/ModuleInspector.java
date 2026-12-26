@@ -128,7 +128,7 @@ extends WorkspaceView {
         if (MenuServices.modulePages().widePage(module)) {
             return true;
         }
-        return module instanceof ChinaHat;
+        return HatCatalog.supports(module);
     }
 
     void select(Module module) {
@@ -140,13 +140,10 @@ extends WorkspaceView {
         this.r = module;
         this.g.clear();
         this.scroll = 0;
-        if (!(module instanceof ChinaHat)) {
+        if (!HatCatalog.supports(module)) {
             this.O = null;
-        } else {
-            module2 = (ChinaHat)module;
-            if (this.O == null || this.O.module != module2) {
-                this.O = new HatCatalog((ChinaHat)module2, this::H);
-            }
+        } else if (this.O == null || this.O.module != module) {
+            this.O = HatCatalog.create(module, this::H);
         }
         ClickGuiModulePages.Page page = this.M = module == null ? null : this.l.computeIfAbsent(module, MenuServices.modulePages()::page);
         if (this.M != null) {
@@ -299,7 +296,7 @@ extends WorkspaceView {
         } else {
             this.P = null;
         }
-        for (SettingPresentation.Group group : this.O != null ? List.<SettingPresentation.Group>of() : SettingPresentation.groups(module)) {
+        for (SettingPresentation.Group group : this.O != null && module instanceof ChinaHat ? List.<SettingPresentation.Group>of() : SettingPresentation.groups(module)) {
             if (group.collapsed()) {
                 object2 = (this.g.contains(group.title()) ? "Hide " : "Show ") + group.title().toLowerCase(Locale.ROOT);
                 object = this.command((String)object2, () -> {
@@ -388,26 +385,27 @@ extends WorkspaceView {
     }
 
     private void C(HatCatalog hatCatalog) {
-        ChinaHat chinaHat = hatCatalog.module;
         this.controls.add(hatCatalog.preview);
-        this.text("Click a hat to wear it. You can wear several at once.");
-        this.text(() -> "Hats is off. Turn it on to wear your hats in game.");
-        this.v.put((Component)this.content.getLast(), () -> !chinaHat.isEnabled());
+        this.text(hatCatalog.host.hint());
+        this.text(() -> hatCatalog.host.offHint());
+        this.v.put((Component)this.content.getLast(), () -> !hatCatalog.host.enabled());
         for (HatCatalog.Card iterator : hatCatalog.cards()) {
             this.add(iterator);
         }
-        Setting<?> setting = hatCatalog.focus();
-        this.add(new SectionHeading(setting.getDisplayName()));
+        String focus = hatCatalog.focus();
+        this.add(new SectionHeading(hatCatalog.host.displayName(focus)));
         this.text(() -> "Not worn. Click its card to put it on.");
-        this.v.put((Component)this.content.getLast(), () -> !HatCatalog.worn(setting));
-        for (Setting<?> setting2 : chinaHat.settingsOf(setting)) {
+        this.v.put((Component)this.content.getLast(), () -> !hatCatalog.host.worn(focus));
+        for (Setting<?> setting2 : hatCatalog.host.focusSettings(focus)) {
             SettingControl settingControl = new SettingControl(setting2);
             this.add(settingControl);
-            this.v.put(settingControl, () -> HatCatalog.worn(setting));
+            this.v.put(settingControl, () -> hatCatalog.host.worn(focus));
         }
-        this.add(new SectionHeading("Wearers", () -> true, true));
-        for (Setting<?> setting2 : chinaHat.wearerSettings()) {
-            this.add(SettingControl.chip(setting2));
+        if (!hatCatalog.host.wearerSettings().isEmpty()) {
+            this.add(new SectionHeading("Wearers", () -> true, true));
+            for (Setting<?> setting2 : hatCatalog.host.wearerSettings()) {
+                this.add(SettingControl.chip(setting2));
+            }
         }
     }
 

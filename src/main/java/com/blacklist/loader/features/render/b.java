@@ -342,15 +342,15 @@ implements KillFinishers {
                 break;
             }
             case BARRAGE: {
-                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.3f), new x(1.85, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.2f)};
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.3f), new x(1.85, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.2f)};
                 break;
             }
             case NOVA_BEAM: {
-                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.4f), new x(1.35, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.3f)};
+                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.4f), new x(1.35, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.3f)};
                 break;
             }
             case ONE_PUNCH: {
-                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 1.2f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.6f)};
+                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 1.2f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.6f)};
                 break;
             }
             case BLADE_RAIN: {
@@ -378,11 +378,11 @@ implements KillFinishers {
                 break;
             }
             case THOUSAND_CUTS: {
-                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.6f), new x(2.35, SoundEvents.ITEM_TRIDENT_THUNDER, 1.2f)};
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.6f), new x(2.35, SoundEvents.ITEM_TRIDENT_THUNDER.value(), 1.2f)};
                 break;
             }
             case SKYFALL: {
-                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.1f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE, 1.5f)};
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.1f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.5f)};
                 break;
             }
         }
