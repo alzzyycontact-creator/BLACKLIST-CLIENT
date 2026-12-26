@@ -81,6 +81,7 @@ public final class TourSmoke {
                 case 7 -> tickThirdPerson(client, phaseT, totalT);
                 case 8 -> tickSky(client, phaseT, totalT);
                 case 9 -> tickChat(client, phaseT, totalT);
+                case 10 -> tickNovaDemo(client, phaseT, totalT);
                 default -> {
                     releaseKeys(client);
                     BlacklistLog.info("Tour", "PASS: guided tour completed in {}s", (long)totalT);
@@ -328,10 +329,61 @@ public final class TourSmoke {
         }
         wander(client, totalT);
         if (phaseT > 14.0) {
+            advance(client, 10, "nova-demo");
+        }
+    }
+
+
+
+    private static void tickNovaDemo(MinecraftClient client, double phaseT, double totalT) {
+        if (client.player == null || client.world == null) {
+            return;
+        }
+        if (ticks == 1) {
+            client.setScreen(null);
+            releaseKeys(client);
+            var hud = HudModule.getInstance();
+            hud.setEnabled(true);
+            hud.style.setValue("Nova");
+            var models = LoaderWorkspace.get().getModule(PlayerModel.class);
+            models.setEnabled(true);
+            setTourCharacter(client, "charizard");
+            setTourHat(client, "Crown");
+            client.options.setPerspective(Perspective.THIRD_PERSON_FRONT);
+            BlacklistLog.info("Tour", "Nova demo: Nova HUD on, Charizard + Crown");
+        }
+        if (phaseT > 12.0 && phaseT <= 12.5) {
+            setTourHat(client, "Halo");
+            BlacklistLog.info("Tour", "Nova demo: hat -> Halo");
+        }
+        client.player.setYaw(client.player.getYaw() + 0.9f);
+        client.options.forwardKey.setPressed(phaseT % 16.0 < 8.0);
+        if (phaseT > 24.0) {
             advance(client, 11, "end");
         }
     }
 
+    private static void setTourCharacter(MinecraftClient client, String needle) {
+        var models = LoaderWorkspace.get().getModule(PlayerModel.class);
+        models.setEnabled(true);
+        String label = null;
+        for (CillopsCharacter character : CillopsCharacter.values()) {
+            if (character.label.toLowerCase(java.util.Locale.ROOT).contains(needle)) {
+                label = character.label;
+                break;
+            }
+        }
+        if (label != null && ExpandedVisuals.find(models, "Character") instanceof ModeSetting setting) {
+            setting.setValue(label);
+        }
+    }
+
+    private static void setTourHat(MinecraftClient client, String label) {
+        var models = LoaderWorkspace.get().getModule(PlayerModel.class);
+        if (ExpandedVisuals.find(models, "Hat") instanceof ModeSetting setting) {
+            setting.setValue(label);
+        }
+    }
 
     private static void releaseKeys(MinecraftClient client) {
         client.options.forwardKey.setPressed(false);
