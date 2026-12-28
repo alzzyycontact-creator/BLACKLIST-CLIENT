@@ -1,0 +1,331 @@
+================================================================================
+  BLACKLIST CLIENT — YAPAY ZEKA İÇİN PROJE REHBERİ (TEK DOSYA)
+  Bu dosyayı okuyan yapay zeka: projeyi, çalışma şeklini ve kuralları buradan
+  öğrenip kaldığı yerden devam edecek. Tarih: 2026-12-28
+================================================================================
+
+--------------------------------------------------------------------------------
+1) PROJE NEDİR?
+--------------------------------------------------------------------------------
+BlackList Client, Minecraft 1.21.11 için Fabric tabanlı bir client yazılımıdır
+(render/visuals/combat/player modülleri, finisher efektleri, oyuncu modeli
+sistemi, Hats sistemi, lisanslı loader ve bir tanıtım/indirme sitesi).
+
+- GitHub repo : github.com/alzzyycontact-creator/BLACKLIST-CLIENT
+- Çalışma dalı (branch): arena/95536501-blacklist-client
+  (main'den türemiştir; TÜM iş bu branch'te yapılır, başka branch açılmaz.)
+- Site        : blacklist.gg  (bkz. deploy/Caddyfile şablonu)
+                Cloudflare Workers adı: "blacklist-web"
+                VPS alternatifi: website/vps.mjs
+                Site başlığı: "BlackList — VIP Loader"
+                (Free ve VIP erişim için Discord hesabı bağlanır.)
+- Sürüm bilgisi: gradle.properties +
+                src/main/resources/fabric.mod.json (mod_version = 0.0.1)
+
+Önemli sürüm sabitleri (ASLA kafana göre değiştirme):
+- Minecraft      : 1.21.11
+- Yarn mappings  : 1.21.11+build.6  (tam bu sürüm; başka mapping identifier'ları bozar)
+- Fabric Loader  : 0.19.5
+- Fabric API     : 0.141.6+1.21.11
+- Fabric Loom    : 1.17.21
+- Java           : 21 (toolchain)
+
+--------------------------------------------------------------------------------
+2) OYUNA NASIL GİRİLİR? (KULLANICI ADIMLARI)
+--------------------------------------------------------------------------------
+1. Minecraft 1.21.11 + Fabric Loader (0.19.5) kurulu bir launcher kullan.
+2. Java 21 kurulu olmalı.
+3. Güncel JAR'ı al:  artifacts/BlackList-0.0.1.jar
+   (veya siteden / Drive'dan indirilen BlackList-0.0.1.jar)
+4. JAR'ı  .minecraft/mods  klasörüne at.
+5. Fabric profilinden oyunu aç.
+6. Oyun içindeyken  SAĞ SHIFT (Right Shift) tuşu  → ClickGUI açılır.
+   (Kayıtlı tuş adı: key.blacklist-client.open_gui,
+    kod: LoaderWorkspace.java içinde KeyCodes.toNative(344))
+7. VIP/Free lisans akışı siteden Discord bağlayarak yapılır;
+   loader CLI: loader/BlackListLoader.java
+
+Oyuncu modeli ve efektler GUI içinden açılır:
+- ClickGUI → Visuals/Player → "Player Model" modülü (karakter seçimi)
+- ClickGUI → "Finisher" modülü (12 finisher efekti)
+- ClickGUI → Cosmetics → "HATS" sekmesi (ChinaHat şapkaları)
+
+--------------------------------------------------------------------------------
+3) PROJE YAPISI (KLASÖR HARİTASI)
+--------------------------------------------------------------------------------
+src/main/java/com/blacklist/
+  module/                 Modül sistemi çekirdeği
+    Category.java         Kategoriler: COMBAT, MOVEMENT, RENDER, VISUALS, PLAYER
+    setting/              Setting tipleri (Boolean, Number, Mode, Character...)
+    modules/combat/       Combat modülleri
+    modules/movement/     Movement modülleri
+    modules/render/       Render modülleri (PlayerModel, ChinaHat, ESP, Chams...)
+    modules/player/       Player modülleri (Performance, FakeSpawner...)
+    modules/visuals/ satırı Category.VISUALS altında toplanır
+  gui/                    Arayüz katmanı
+    ClickGui.java         Ana ClickGUI
+    ModernGuiController   Modern GUI denetleyicisi (VIEWMODEL / PLAYER / HATS sekmeleri)
+    SettingsView.java     Ayarlar sayfası (sütun düzeni TODO'da)
+    ModuleInspector.java  Modül ayar denetçisi (şapka kataloğu buradan açılır)
+    HatCatalog.java       Şapka kataloğu — SADECE ChinaHat modülünü destekler
+    HatCatalogPicture.java Şapka önizleme ekranı (NPE korumalı)
+    menu/                 3D önizleme modelleri (MenuPlayerModel vs.)
+    KillFxReview.java     Finisher showcase video sürücüsü (gece çekimi yapar)
+  loader/                 Loader + streamed görsel sistemi
+    LoaderWorkspace.java  Workspace/bootstrap, GUI tuş kaydı burada
+    StreamedVisuals.java  Streamed (bundle) görsel kayıtları
+    features/render/      FinisherFx.java (12 finisher), Render3D yardımcıları
+                          (wj.java, b.java vb. kısa adlı decompile sınıflar)
+  render/                 Render çekirdeği
+    Render3D.java         Primitifler: ribbon, softRing, sprite, shard, blend
+    VisualRuntime.java    Render stage'leri (prepare/render sıralaması)
+    PostEffects.java      Post efektler + qualityCap
+    Theme.java, RenderBatch.java, BlacklistLog.java
+  mixin/                  Fabric mixin'leri (İSİMLERİ DEĞİŞTİRME — obf notuna bak)
+  cosmetic/               Kozmetik sınıflar (CrystalChams vb.)
+  control/                KeyCodes.java (KEY_RIGHT_SHIFT = 344), kamera/komutlar
+  loader/features/hud/    HUD yardımcıları
+
+Diğer önemli yerler:
+  website/                Vite + React + TypeScript sitesi
+    server.mjs / vps.mjs  Backend (SQLite: blacklist.db) — VPS sürümü vps.mjs
+    worker/ + wrangler    Cloudflare Workers sürümü (D1 + R2 "blacklist-downloads")
+    migrations/           D1 migration'ları
+    tests/                Vitest testleri
+  loader/BlackListLoader.java  CLI loader
+  google_drive/           12 finisher referans videosu (birebir çalışma eşiği)
+  artifacts/              Güncel JAR + showcase/tour videoları BURADA saklanır
+  .github/workflows/      CI: build.yml, killfx-showcase.yml, tour-video.yml,
+                          quality-review.yml, package-client.yml,
+                          windows-lyrics.yml, vamp-original-showcase.yml,
+                          vamp-publish-export.yml
+  src/test/               55 Java test dosyası (geçmişte 52/52 yeşil)
+  docs/                   DEVIR-DURUM.md, DEPLOY-CLOUDFLARE-RAILWAY.md,
+                          VPS-BEDAVA-KURULUM.md, MODUL-DENETIMI.md vb.
+  skills/director/        Mevcut skill klasörü
+  TODO.md                 Bekleyen işler (SAHİBİN SÖYLEDİĞİ İŞLER)
+  YAYIN-PLANI.md          Temiz/Obf iki sürüm yayın planı
+  SEMANTIC-PROGRESS.md    İlerleme günlüğü
+  assets kaynakları: src/main/resources/assets/blacklist-client/models/player/
+                          (16 karakterin mesh'leri burada)
+
+--------------------------------------------------------------------------------
+4) ÖZELLİKLER / MODÜLLER
+--------------------------------------------------------------------------------
+Kategoriler: Combat, Movement, Render, Visuals, Player.
+
+Clarity/VIP seti (mevcut):
+  TriggerBot, AimAssist, AutoTotem, Scaffold, SmoothCamera,
+  DamageIndicator, PearlTrajectory, SelfDestruct, StreamProof,
+  ESP, Chams, Nametags, ItemESP, BlockOverlay, HandChams,
+  HitFX, ClickPulse, HitRing, Finisher, CustomBackground
+  (CustomBackground: presetler + vignette dahil)
+
+Olmayan / onaylanmamış (yaparsan dikkat):
+  Totem Pop (dedicated), Music Beats, BPS, Projectile Trails,
+  Server/Custom Rotations, Panic key, Custom Inventory anims,
+  Theme Textures, Spill, Discord RPC
+
+PLAYER MODEL (16 karakter):
+  Tung Tung Tung Sahur (varsayılan), Banana, Batman, Bonnie, Breckie Hill,
+  Charizard, Charlie Kirk, Dancing Banana, Ghost Azrael, Hitler, Juri Han,
+  Meme Duo, Meme Kid, Rico, Skibidi Toilet, SpongeBob, Verity
+  NOT: Player Model'de ŞAPKA YOKTUR (40c682e ile tamamen kaldırıldı).
+  Sahip kuralı: "Player Model ayar sayfasında şapka kısmı olmayacak."
+  Karakterler çıplak modelle görünür; şapkalar sadece Hats modülündedir.
+
+HATS (ChinaHat modülü — ayrı modül, Cosmetics > HATS sekmesi):
+  Cone, Crown, Halo, Horns, Poisoned Horns, Frozen Horns,
+  Headband, Ninja Headband, Flame Headband, Rainbow Headband
+
+12 FINISHER (hepsi referans videolarla BİREBİR yapıldı — google_drive/):
+  Dosya: loader/features/render/FinisherFx.java
+  Süreler referanslardaki gibidir (4.16–5.15 sn):
+  1. Nova           (4.55) mavi küre+kıvılcımlar -> göğe ışın -> şok dalgası -> duman halkası
+  2. Barrage        (4.55) mor yumruk yağmuru -> manga karesi -> patlama bulutu
+  3. One Punch      (4.27) flaş -> göğe patlama -> krater -> moloz
+  4. Singularity    (4.85) mor mühür -> kara delik + birikim diski -> içe çökme
+  5. Blade Rain     (4.76) rune halkaları -> kılıç yağmuru -> sütun -> dev kılıç
+  6. Absolute Zero  (4.85) buz kristali kümesi -> parçalanma -> sakin buz yağışı
+  7. Time Stop      (5.15) saat kadranı + zemin halkası -> donma -> salınım çatlağı
+  8. Thunder        (4.55) karanlık gök -> dallı kalın yıldırım -> parlayan çatlaklar
+  9. Blood Moon     (4.85) kırmızı ay + silüetler -> kılıç savruluşu -> taç yaprakları
+  10. Spirit Dragon (5.15) mühür -> yeşil ejderha sargısı -> dalış sütunu
+  11. Thousand Cuts (4.16) yoğun kesikler -> mavi-beyaz patlama
+  12. Skyfall       (4.55) fırlatma halkaları -> meteor -> krater
+
+PERFORMANS SİSTEMİ (çok önemli):
+  Modül: modules/player/Performance.java
+  Performance.effectsCap() + PostEffects.qualityCap kullanılır.
+  FinisherFx içinde perfScale(): Off .25 / Low .4 / Medium .65 / null 1.0
+  ve scaled(n) helper'ı vardır. YENİ EFEKT YAZARKEN parçacık/şekil sayılarını
+  MUTLAKA scaled() ile ölçekle; görünüm korunur, sayı azalır.
+  Sahibin Performance ayarı AÇIK — düşük kalitede sayı düşmeli, efekt kalmalı.
+
+BOTS (TODO #1/#2 — henüz yapılmadı):
+  SwordPvPBot, CrystalPvPBot, SmpBot, MacePvPBot, UhcBot
+  Noble'dan taşınmış kod BOZUK ve sahibe göre "skid". Baştan yazılacak:
+  NobleBotModule/NobleBotSupport/NobleSmpBridge/NobleUhcBridge bağımlılığı
+  kesilecek, her bot kendi durum makinesiyle bizim Module+Setting API'sine
+  yazılacak. Referans: AnchorHunter (WorldAutomation üzerinden, bizim kod).
+  Bots kategorisi de sıfırdan tasarlanacak.
+
+--------------------------------------------------------------------------------
+5) DERLEME, CI VE TESLİM AKIŞI
+--------------------------------------------------------------------------------
+- Yerel derleme: ./gradlew build  (Java 21, fabric-loom)
+- CI workflow'ları push ile her zaman tetiklenmeyebilir → MUTLAKA elle başlat:
+    gh workflow run build.yml --ref arena/95536501-blacklist-client
+    gh workflow run killfx-showcase.yml --ref arena/95536501-blacklist-client
+  (önce gh run list ile bak, aynı işten iki tane başlatma)
+- JAR'ı CI'dan çekme yöntemi (gh run download EOF hatası verir, kullanma):
+  Build işinin "Evidence" adım adı JAR'ın blob SHA'larını, bayt sayısını ve
+  SHA256'sını yazar. Sırayla:
+    gh api repos/alzzyycontact-creator/BLACKLIST-CLIENT/git/blobs/<sha>
+  ile her parçayı base64 decode edip uç uca birleştir, sonra sha256sum ile
+  kanıttaki SHA256'ya eşleştiğini doğrula. Eşleşmeden artifacts/'a koyma.
+- Showcase videosu da aynı yöntemle Evidence blob'larından alınır.
+  Video PORTRAİTTİR (dikey). Kare çıkarırken native en-boy kullan;
+  16:9 sayfaya EZME (elips halka sanma hatasına yol açar — yaşandı).
+  Chapters JSONL dosyası her klibin başlangıç saniyesini verir.
+- DİKKAT: 'build-artifacts' branch'i ESKİDİR, oradan JAR alma/dağıtma.
+- Her iş bitince: commit + push + ilgili workflow yeşil olana kadar bekle.
+  "Bitti" demeden önce CI yeşilini gör.
+
+--------------------------------------------------------------------------------
+6) KODLAMA KURALLARI — YAPAY ZEKA BUNLARA UYACAK
+--------------------------------------------------------------------------------
+A) DÜZEN KURALI (en kritik):
+   Aynı dosyaya PARALEL edit yapma — değişiklikler kaybolur (yaşandı).
+   Tek seferde bir dosyayı atomik python script'iyle düzenle:
+   her replace için count==1 assert'i + sonunda süslü parantez { } dengesi
+   kontrolü yap. Sıralı çalış.
+
+B) RENDER TUZAKLARI (kesinlikle uy):
+   1. r.sprite(...) BÜYÜK glow için KULLANMA → yıldız dokusu çıkar
+      (star-flower bug; Nova ve Blood Moon'da yaşandı). Glow/disk için
+      softRing kullan.
+   2. wj.F(...) ve layeredRibbon(...) içlerinde BEYAZLATILMIŞ İÇ ÇEKİRDEK
+      (whitened core) vardır → üst üste binen yarı saydam renkler beyaz
+      patlar (Absolute Zero haftalarca bu yüzden beyazdı).
+      Renkli/yarı saydam parçalarda doğrudan r.ribbon(a,b,w,c1,c2) kullan;
+      Render3D.ribbon koordinat overload'u çekirdeksizdir.
+   3. ADDITIVE blend tek katman ışık için iyi, ama üst üste binince beyaza
+      doyar. Yoğun kümelerde ALPHA blend + doygun renk kullan.
+      ALPHA smoke/toz için gri mix'ler işe yarıyor.
+   4. Ribbon'larda DÜZ (flat) renk + doğru genişlik adımı kullan.
+   5. Ruh hedefi: s.soulDestination = oyuncu konumu + 1.2y (zaten göğüs
+      hizasında) — ek yükseklik EKLEME, ışın tepeden çıkar.
+      Kurban: s.P = kurban pozisyonu, s.u = kurban yaw'ı (b.java/w3.java).
+
+C) FINISHER YAPIMI:
+   - Önce pilotu yap, SAHİPTEN ONAY AL, sonra kalanlara geç
+     (Nova pilotu onaylandı: "herşeye onayım var").
+   - Referans videoyu kare kare izle: fazlar, renkler, hareket, süre birebir.
+   - Showcase çekimi GECE yapılmalı (sahip geceyi onayladı, daha güzel duruyor).
+     KillFxReview sürücüsü "time set night" yapar.
+
+D) KANIT KURALI:
+   - Screenshot-slideshow ASLA kanıt değildir. Gerçek framebuffer kaydı şart.
+   - KillFxReview'daki log dizesi bilerek "KillFX effects" — değiştirme.
+
+E) SAHİP KURALLARI (sabit, tekrar sorma):
+   - Finisher = referans videoyla birebir (faz/renk/hareket/süre).
+   - Player Model ayar sayfasında ŞAPKA KATALOĞU/AYARI OLMAYACAK.
+     Şapkalar sadece ayrı "Hats" (ChinaHat) modülünde.
+   - Parçacık sayıları Performance modülünden ölçeklenecek.
+   - Showcase gece çekilecek.
+
+F) OBF / YAYIN:
+   - İki sürüm paralel: Temiz (geliştirme, repo) ve Obf (dağıtım).
+     Temiz kaynak asla bozulmaz (bkz. YAYIN-PLANI.md).
+   - Obf'te KORUNACAKLAR: fabric.mod.json entrypoint sınıfları,
+     *.mixins.json içindeki TÜM mixin sınıfları (com/blacklist/mixin/**),
+     @Inject/@Accessor/@Shadow hedefleri, reflection taranan alanlar
+     (action/settings), Category enum sırası.
+   - Repo şu an public; private'a çevirmek SAHİBİN işi
+     (Settings → Danger Zone → Change repository visibility).
+
+G) DİĞER:
+   - Yeni modül yazarken Module + Setting API'sini kullan, başkasının
+     motorunu kopyalama (Bots dersi).
+   - SettingsView.layoutCustomContent() tek tanım kalmalı (çift tanım CI kırdı).
+   - Google Drive'a yükleme: upload_file oran limitli, dosya başına tek seferde
+     bir dosya yükle, hata alırsan aynı turda tekrarlama.
+
+--------------------------------------------------------------------------------
+7) BU PROJEDE ÇALIŞMAK İÇİN GEREKLİ SKILL'LER (YENİ AI'IN SAHİP OLMASI GEREKENLER)
+--------------------------------------------------------------------------------
+[Zorunlu]
+  - Java 21 (ileri seviye) + Gradle (fabric-loom plugin deneyimi)
+  - Minecraft Fabric modding: Yarn mappings, Mixin framework, entrypoints
+  - OpenGL / Minecraft render pipeline: MatrixStack, DrawContext,
+    framebuffer, post-processing, blend modları (ADDITIVE/ALPHA)
+  - 3D matematik: vektörler, kamera/yaw-pitch geometrisi, Bezier/ribbon
+    yol çizimi, perlin/gürültü benzeri prosedürel hareket
+  - Git + GitHub Actions CI; gh CLI ile workflow çalıştırma ve kanıt
+    (evidence blob) üzerinden artefact kurtarma
+[Kod kalitesi için]
+  - Atomik, doğrulanabilir düzenleme disiplini (assert'li script'ler)
+  - Test yazımı (JUnit, src/test altında 55 dosya) ve Vitest (web)
+[Video/medya]
+  - ffmpeg ile kare çıkarma ve video işleme; portait video zamanlama
+  - Gerçek zamanlı oyun kaydı (framebuffer capture) kavramı
+[Web/backend]
+  - Vite + React + TypeScript (website/)
+  - Node.js backend (vps.mjs/server.mjs), SQLite
+  - Cloudflare Workers + D1 + R2, Caddy reverse proxy, Docker compose
+[Lisans/dağıtım]
+  - Paddle lisans entegrasyonu geçmişi (0002/0003 numaralı işler), CLI loader
+  - Obfuscation (ProGuard/R8) kavramları ve mixin kısıtları
+[Performans]
+  - Parçacık bütçesi yönetimi: qualityCap/effectsCap ölçekleme tasarımı
+
+--------------------------------------------------------------------------------
+8) ŞU ANKİ DURUM (SNAPSHOT — 2026-12-28)
+--------------------------------------------------------------------------------
+- Branch: arena/95536501-blacklist-client
+- HEAD  : 40c682e  (Player Model şapka özelliği tamamen kaldırıldı)
+- Öncesi: aabf4d4 (12 finisher tamamlandı, Absolute Zero buz mavisi düzeltildi)
+- Showcase + Build: aabf4d4'te İKİSİ DE SUCCESS. 40c682e için Build doğrulaması
+  bu rehber yazılırken koşuyor — yeşil görmeden "tamam" deme.
+- artifacts/BlackList-0.0.1.jar : aabf4d4 build'i, 30.620.385 bayt,
+  SHA256 ff011b68b2b4f7e650f6c3c62582bb23383384913715c7a695e0e8760826172d0
+  (40c682e sonrası JAR taze Build kanıtından yeniden çekilip güncellenmeli)
+- artifacts/blacklist-finisher-settings-showcase.mp4 :
+  12 finisher + Finisher/Player Model ayar sayfaları (gece çekimi).
+  Drive kopyası: blacklist-12-finisher-efekti-test-videosu.mp4
+  (Drive ID: 1Dnbsp0rAaW4apwQ7_x0mP8cR5jI3-9RA)
+- artifacts/blacklist-0.0.1-tour-final.mp4 : genel tanıtım turu videosu.
+- artifacts/nova-pilot-vs-reference.png : Nova pilotu referans karşılaştırması.
+
+TODO.md'deki bekleyen işler (sırayla):
+  1. Bots motorları baştan (Noble bağımlılığını kes)
+  2. Bots kategori tasarımı sıfırdan
+  3. Settings ekranı sütun düzeni (referans fotoğraftaki gibi;
+     sayfa değiştiren düğmeler ve EXIT yazısı olmayacak)
+  4. 3D model seçim ekranı (Player Model için HatCatalogPicture düzeninde
+     kart ızgarası — DİKKAT: şapka değil, KARAKTER kartları)
+  5. SusChunkFinder yüzde/blok tabanlı + bypass dayanıklı iyileştirme
+
+--------------------------------------------------------------------------------
+9) İLK BAKILACAK DOSYALAR (yeni AI'a hızlı başlangıç sırası)
+--------------------------------------------------------------------------------
+  TODO.md                        -> bekleyen işler ve sahibin sözleri
+  YAYIN-PLANI.md                 -> temiz/obf yayın stratejisi
+  gradle.properties              -> sürüm sabitleri
+  loader/features/render/FinisherFx.java   -> 12 finisher'ın tamamı
+  render/Render3D.java           -> ribbon/softRing/blend primitifleri
+  module/modules/render/PlayerModel.java   -> karakter sistemi (şapkasız)
+  module/modules/player/Performance.java   -> parçacık ölçekleme çekirdeği
+  gui/KillFxReview.java          -> showcase video sürücüsü
+  docs/DEVIR-DURUM.md            -> genel durum notları
+
+--------------------------------------------------------------------------------
+10) SON NOT
+--------------------------------------------------------------------------------
+Sahip Türkçe konuşur; raporları Türkçe ve sade bir dille ver.
+Her görsel sonucu gerçek videodan native en-boyda kareyle doğrula.
+Şüphe duyduğun kuralda bu dosyadaki "SAHİP KURALLARI" bölümüne bak —
+çelişkide SAHİP KURALI kazanır.
+================================================================================

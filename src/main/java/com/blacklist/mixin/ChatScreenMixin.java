@@ -24,6 +24,7 @@
 package com.blacklist.mixin;
 
 import com.blacklist.control.KeyCodes;
+import com.blacklist.gui.ChatLifecycle;
 import com.blacklist.gui.HandEditor;
 import com.blacklist.gui.HudEditor;
 import com.blacklist.gui.HudOverlay;
@@ -49,7 +50,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value={ChatScreen.class})
 public abstract class ChatScreenMixin
-extends Screen {
+extends Screen implements ChatLifecycle {
     @Shadow
     protected TextFieldWidget chatField;
     @Shadow
@@ -58,6 +59,15 @@ extends Screen {
     private final HudEditor o = new HudEditor();
     @Unique
     private final HandEditor Z = new HandEditor();
+
+    // tick() override'i NoChatReports ile cakisir ve ChatScreen tick'i
+    // declare etmedigi icin buraya @Inject de calismaz. ScreenTickMixin,
+    // Screen.tick TAIL'den bu metodu ChatLifecycle uzerinden cagirir.
+    @Override
+    public void blacklist$tickLifecycle() {
+        this.o.lifecycle(this.client.isWindowFocused(), this.p == this.client.world);
+        this.Z.lifecycle(this.client.isWindowFocused());
+    }
     @Unique
     private Object p;
 
@@ -172,12 +182,6 @@ extends Screen {
             return true;
         }
         return super.charTyped(charInput);
-    }
-
-    public void tick() {
-        super.tick();
-        this.o.lifecycle(this.client.isWindowFocused(), this.p == this.client.world);
-        this.Z.lifecycle(this.client.isWindowFocused());
     }
 
     @Inject(method={"render"}, at={@At(value="HEAD")})

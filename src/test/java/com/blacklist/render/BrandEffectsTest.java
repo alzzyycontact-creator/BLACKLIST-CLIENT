@@ -22,7 +22,7 @@ class BrandEffectsTest {
     }
 
     @Test void migratesOldPresetsWithoutLosingOtherSettings() {
-        for (String module : new String[]{"JumpFX", "KillFX", "TargetAura"}) {
+        for (String module : new String[]{"JumpFX", "Finisher", "TargetAura"}) {
             String key = module.equals("JumpFX") ? "Mode" : "Style";
             for (String old : new String[]{"Hex Star", "Star of David"}) {
                 JsonObject root = new JsonObject(), settings = new JsonObject();

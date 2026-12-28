@@ -15,7 +15,6 @@
 package com.blacklist.mixin;
 
 import com.blacklist.finding.FindingLight;
-import com.blacklist.module.modules.finding.PrimeChunkFinder;
 import net.minecraft.network.packet.s2c.play.ChunkDataS2CPacket;
 import net.minecraft.network.packet.s2c.play.LightUpdateS2CPacket;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
@@ -33,13 +32,11 @@ public abstract class FindingLightMixin {
 
     @Inject(method={"onChunkData"}, at={@At(value="TAIL")})
     private void captureChunkLight(ChunkDataS2CPacket chunkDataS2CPacket, CallbackInfo callbackInfo) {
-        PrimeChunkFinder.capture(this.world, chunkDataS2CPacket.getChunkX(), chunkDataS2CPacket.getChunkZ(), chunkDataS2CPacket.getLightData(), true);
         FindingLight.capture(this.world, chunkDataS2CPacket.getChunkX(), chunkDataS2CPacket.getChunkZ(), chunkDataS2CPacket.getLightData());
     }
 
     @Inject(method={"onLightUpdate"}, at={@At(value="TAIL")})
     private void captureLightUpdate(LightUpdateS2CPacket lightUpdateS2CPacket, CallbackInfo callbackInfo) {
-        PrimeChunkFinder.capture(this.world, lightUpdateS2CPacket.getChunkX(), lightUpdateS2CPacket.getChunkZ(), lightUpdateS2CPacket.getData(), false);
         FindingLight.capture(this.world, lightUpdateS2CPacket.getChunkX(), lightUpdateS2CPacket.getChunkZ(), lightUpdateS2CPacket.getData());
     }
 }

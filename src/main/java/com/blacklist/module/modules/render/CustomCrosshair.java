@@ -53,7 +53,7 @@ extends Module {
     private static Supplier<CrosshairPainter> b;
     private static Supplier<CrosshairPainter> F;
     private static CustomCrosshair U;
-    private final ModeSetting z = this.addSetting(new ModeSetting(this, "Style", "Crosshair geometry", "Cross", (String[])Stream.concat(SHAPES.stream(), Stream.of("BL Logo", "Tung Tung")).toArray(String[]::new)){
+    private final ModeSetting z = this.addSetting(new ModeSetting(this, "Style", "Crosshair geometry", "BL Logo", (String[])Stream.concat(SHAPES.stream(), Stream.of("BL Logo", "Tung Tung")).toArray(String[]::new)){
 
         @Override
         public boolean acceptsValue(String string) {

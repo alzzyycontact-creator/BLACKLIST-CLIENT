@@ -24,9 +24,12 @@ import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.client.MinecraftClient;
 
 final class VisualEffects {
+    private static com.blacklist.module.modules.render.ShaderSkies shaderSkies;
     private static List<WorldVisualEffect> J = List.of();
 
     static void init(List<Module> list) {
+        shaderSkies=list.stream().filter(m->m instanceof com.blacklist.module.modules.render.ShaderSkies)
+                .map(m->(com.blacklist.module.modules.render.ShaderSkies)m).findFirst().orElse(null);
         J = list.stream().map(VisualEffects::V).filter(Objects::nonNull).toList();
     }
 
@@ -43,6 +46,7 @@ final class VisualEffects {
     }
 
     static void tick(MinecraftClient minecraftClient) {
+        com.blacklist.render.vamp.ExpandedVisuals.tick(minecraftClient);
         for (WorldVisualEffect worldVisualEffect : J) {
             if (!VisualEffects.R(worldVisualEffect)) continue;
             VisualRuntime.stage(worldVisualEffect.effectName(), () -> worldVisualEffect.tick(minecraftClient));
@@ -65,6 +69,11 @@ final class VisualEffects {
     }
 
     static void render(Render3D render3D, boolean bl) {
+        if (!bl) {
+            if(shaderSkies!=null)VisualRuntime.stage("Shader Skies",()->shaderSkies.onWorldRender(VisualClock.partial(),render3D.worldViewMatrix()));
+            VisualRuntime.stage("Glass Body",()->com.blacklist.module.modules.render.Glass.renderBody(render3D.worldViewMatrix()));
+            com.blacklist.render.vamp.ExpandedVisuals.render(render3D);
+        }
         if (bl && EffectBudgets.quality == PostEffects.Quality.Off) {
             return;
         }
@@ -106,6 +115,9 @@ final class VisualEffects {
     }
 
     static void clear() {
+        com.blacklist.module.modules.render.Glass.release();
+        if(shaderSkies!=null)shaderSkies.release();
+        com.blacklist.render.vamp.ExpandedVisuals.clear();
         for (WorldVisualEffect worldVisualEffect : J) {
             VisualEffects.clear(worldVisualEffect.effectName());
         }

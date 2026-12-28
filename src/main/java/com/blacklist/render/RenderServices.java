@@ -9,6 +9,8 @@
  */
 package com.blacklist.render;
 
+import net.minecraft.client.MinecraftClient;
+
 import com.blacklist.gui.NotificationManager;
 import com.blacklist.appearance.SkinOverrides;
 import com.blacklist.loader.LoaderWorkspace;
@@ -104,6 +106,34 @@ public final class RenderServices {
 
     public static void findingNotify(String string, String string2) {
         NotificationManager.getInstance().push(string, string2, NotificationManager.NotifType.INFO);
+    }
+
+    /**
+     * A find that names the module it came from, where it is, and how far away.
+     *
+     * <p>Reached in three places at once: the pet says it in a speech bubble, chat keeps
+     * a line you can scroll back to, and the notification stack shows it. A find that
+     * only appeared on screen was easy to miss while flying, and a find without its
+     * coordinates was useless once you had flown past it.
+     */
+    public static void findingFound(String module, int x, int y, int z, String extra) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        String place = "X " + x + "  Y " + y + "  Z " + z;
+        String suffix = "";
+        if (client.player != null) {
+            int distance = (int) Math.round(Math.sqrt(client.player.getEntityPos()
+                    .squaredDistanceTo(x + 0.5, y + 0.5, z + 0.5)));
+            suffix = "  \u00b7 " + distance + "m";
+        }
+        if (extra != null && !extra.isEmpty()) {
+            suffix = suffix + "  \u00b7 " + extra;
+        }
+        String line = place + suffix;
+        NotificationManager.getInstance().push(module, line, NotificationManager.NotifType.SUCCESS);
+        if (client.inGameHud != null) {
+            client.inGameHud.getChatHud().addMessage(net.minecraft.text.Text.literal(
+                    "\u00a7b[Blacklist] \u00a7f" + module + " \u00a77\u00b7 \u00a7e" + line));
+        }
     }
 
     public static void findingWarning(String string, String string2) {

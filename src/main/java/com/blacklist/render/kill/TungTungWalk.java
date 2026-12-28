@@ -106,7 +106,7 @@ public final class TungTungWalk {
             this.C[n2 + 1] = this.h.y;
             this.C[n2 + 2] = this.h.z;
         }
-        this.Z = f3 - this.e.minimumY();
+        this.Z = Float.isFinite(f3) ? f3 - this.e.minimumY() : 0.0f;
         for (n = 1; n < this.C.length; n += 5) {
             int n5 = n;
             this.C[n5] = this.C[n5] - this.Z;

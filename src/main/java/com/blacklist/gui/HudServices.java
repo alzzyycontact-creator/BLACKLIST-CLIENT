@@ -45,7 +45,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 
 public final class HudServices {
-    private static final Set<String> y = Set.of("watermark", "info", "modules", "armor", "keybinds", "effects", "speed", "cooldowns", "inventory", "keystrokes", "notifications", "crosshair", "island", "staffs", "target", "miner", "builder", "pilot", "hunter");
+    private static final Set<String> y = Set.of("watermark", "info", "modules", "armor", "keybinds", "casino", "effects", "speed", "cooldowns", "inventory", "keystrokes", "notifications", "crosshair", "island", "staffs", "target", "miner", "builder", "pilot", "hunter");
 
     private HudServices() {
     }
@@ -159,6 +159,7 @@ public final class HudServices {
             case "armor" -> hudModule.showArmor();
             case "keybinds" -> hudModule.showKeybinds();
             case "effects" -> hudModule.showPotions();
+            case "casino" -> casinoActive();
             case "speed" -> hudModule.showSpeed();
             case "crosshair" -> CustomCrosshair.isActive();
             case "staffs" -> StaffList.active();

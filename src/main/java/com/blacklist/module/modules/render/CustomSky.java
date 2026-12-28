@@ -219,6 +219,7 @@ extends Module {
 
     @Override
     public void onEnable() {
+        ShaderSkies.disableForLegacySky();
         CustomSkyPass customSkyPass = this.P();
         if (customSkyPass != null) {
             customSkyPass.requestRetry();

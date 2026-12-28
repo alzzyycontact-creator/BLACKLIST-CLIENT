@@ -1,0 +1,361 @@
+{
+  "archive": "VampClient-source-nokey-noobf.zip",
+  "archive_sha256": "cd7fc3b123776a37c6733845d58cf2c52a60faf36ebd8cd3c3ce3fce03d1cca4",
+  "scope": "13 core registry entries (including internal Vamp+ and Menu/Configs buttons) + 22 VisualBridge entries; source inspection, not original-client runtime verification",
+  "source_root": "vamp",
+  "exact_ports": 0,
+  "partial_adaptations": 3,
+  "not_ported": 32,
+  "modules": [
+    {
+      "number": 1,
+      "name": "Vamp+",
+      "description": "Client temasını, vurgu renklerini ve GUI açılmasını yönetir; kaynakta iç modüldür.",
+      "status": "KISMİ UYARLAMA",
+      "note": "Eclipse menü fikri yeniden yazıldı; Vamp+ modülü veya tema motoru aktarılmadı.",
+      "source": "src/main/java/vamp/module/modules/client/VampPlusModule.java",
+      "source_sha256": "7f0bb61a4d036007e2f7894bf552f8788170718eb93fdd765aebd1515ab47dd5",
+      "blacklist_source": "gui/ModernGuiController.java"
+    },
+    {
+      "number": 2,
+      "name": "Menu",
+      "description": "Menü boyutu, sesler, oyuncu önizlemesi ve arka plan bulanıklığı ayarlarıdır.",
+      "status": "KISMİ UYARLAMA",
+      "note": "Eclipse özel ayarları, önizleme ve fare takibi BlackList API ile yazıldı; birebir seçenek eşitliği yok.",
+      "source": "src/main/java/vamp/module/modules/client/MenuModule.java",
+      "source_sha256": "8b2db2dbcc01a4139ac5d49888f3519356040f239ee009ab67ce2cbb2318e666",
+      "blacklist_source": "gui/SettingsView.java"
+    },
+    {
+      "number": 3,
+      "name": "Configs",
+      "description": "Kurulumları kaydetme ve paylaşma sayfasını açan düğmedir; aç/kapa modülü değildir.",
+      "status": "AKTARILMADI",
+      "note": "BlackList kendi profil/config sayfasını kullanıyor; Vamp ConfigStore aktarılmadı.",
+      "source": "src/main/java/vamp/module/modules/client/ConfigsModule.java",
+      "source_sha256": "5d02fa43ca02b992c4360b3b9b97cfbddd58e8f9ba5a3927d023e1dc525e627e",
+      "blacklist_source": ""
+    },
+    {
+      "number": 4,
+      "name": "HUD",
+      "description": "Saat, bilgi, oyuncu, koordinat, yön ve açık modülleri HUD üzerinde gösterir.",
+      "status": "AKTARILMADI",
+      "note": "BlackList HUD korundu; Modern/Nurik/Velka görünümleri Wyvern referanslı, Vamp değil.",
+      "source": "src/main/java/vamp/module/modules/render/HUDModule.java",
+      "source_sha256": "4887df6035eb8c969dc81e801bf9498796ace022fe47012ac3ec698baadc31f9",
+      "blacklist_source": "module/modules/render/HudModule.java"
+    },
+    {
+      "number": 5,
+      "name": "Target HUD",
+      "description": "Hedef oyuncu/canlı bilgisini ekranda gösterir.",
+      "status": "AKTARILMADI",
+      "note": "BlackList TargetHUD mevcut; aynı isim Vamp aktarımı anlamına gelmiyor.",
+      "source": "src/main/java/vamp/module/modules/render/TargetHUDModule.java",
+      "source_sha256": "4133d4e943ebd6dbd2558ae4a29a356c80ad0d431a0abc24bb665f848e1d10e0",
+      "blacklist_source": "module/modules/render/TargetHUD.java"
+    },
+    {
+      "number": 6,
+      "name": "World Cubes",
+      "description": "Dünyaya sabit, parlayan üç boyutlu kafes çizgileri oluşturur.",
+      "status": "KISMİ UYARLAMA",
+      "note": "Visual Fusion içindeki Vamp World Lattice: sınırlı yarıçap, geçiş ve yerel bloom. Orijinal renderer aktarılmadı.",
+      "source": "src/main/java/vamp/module/modules/render/WorldCubes.java",
+      "source_sha256": "2fc115e77c86305fae493143883f2410b102ee81e27c61efda349900021866a0",
+      "blacklist_source": "module/modules/render/VisualFusion.java"
+    },
+    {
+      "number": 7,
+      "name": "Fog Blur",
+      "description": "Uzak sahneyi mesafeye göre bulanıklaştırır; geçiş, kalite ve renk ayarları vardır.",
+      "status": "AKTARILMADI",
+      "note": "BlackList Fog bir benzer alan; Vamp mesafe-bulanıklığı GPU zinciri eklenmedi.",
+      "source": "src/main/java/vamp/module/modules/render/FogBlur.java",
+      "source_sha256": "7a46c80298e550c6cb7e3b8b919c96041c2a731036dc80d7eec87299e2823bd6",
+      "blacklist_source": "module/modules/render/DistanceFog.java"
+    },
+    {
+      "number": 8,
+      "name": "Glass Hands",
+      "description": "Ellere ve isteğe bağlı gövdeye buzlu cam, renk ve kenar ışıması uygular.",
+      "status": "AKTARILMADI",
+      "note": "Hand Chams var; Vamp frosted-glass/GlassBody uygulaması eklenmedi.",
+      "source": "src/main/java/vamp/module/modules/render/GlassHands.java",
+      "source_sha256": "40a7badcde3b180923bb685886f3eb03181fb046a26abb8b258133cbf2eed2d3",
+      "blacklist_source": "module/modules/render/HandChams.java"
+    },
+    {
+      "number": 9,
+      "name": "Shader Skies",
+      "description": "Animasyonlu shader gökyüzleri, yıldız, renk ve hız seçenekleri sunar.",
+      "status": "AKTARILMADI",
+      "note": "BlackList Sky Shader ve CustomSky mevcut; Vamp shader paketi alınmadı.",
+      "source": "src/main/java/vamp/module/modules/render/ShaderSkies.java",
+      "source_sha256": "b68800263f4b1421a74f0145e5aacedf74df24f9a8d0e748e1d040760625798c",
+      "blacklist_source": "module/modules/render/SkyShader.java"
+    },
+    {
+      "number": 10,
+      "name": "Puddles",
+      "description": "Yerde su birikintileri, yansıma ve dalgacık çizer. Sınıf adı ShaderRain olsa da bu sürümde yağmur yağdırmaz.",
+      "status": "AKTARILMADI",
+      "note": "Vamp yansıma/su birikintisi zinciri yok. Mevcut WetGround/RealisticWater onun aktarımı değil.",
+      "source": "src/main/java/vamp/module/modules/render/ShaderRain.java",
+      "source_sha256": "46e21e45536461baaa712bb27df0b3ffd277b5048ef8413ada9e8d7a2553e662",
+      "blacklist_source": ""
+    },
+    {
+      "number": 11,
+      "name": "Chams",
+      "description": "Oyunculara renkli dolgu, desen, kontur ve isteğe bağlı duvar arkası görünüm uygular.",
+      "status": "AKTARILMADI",
+      "note": "BlackList Chams korundu; Vamp Chams desenleri/renderer aktarılmadı.",
+      "source": "src/main/java/vamp/module/modules/render/Chams.java",
+      "source_sha256": "198cb253ab0a65d826d7f7da3496f81f31e3adfde71aef9b7e0501d37667261b",
+      "blacklist_source": "module/modules/render/Chams.java"
+    },
+    {
+      "number": 12,
+      "name": "Swing Speed",
+      "description": "Görünen kol sallama animasyonunun süresini değiştirir; saldırı hızı garantisi değildir.",
+      "status": "AKTARILMADI",
+      "note": "Vamp SwingSpeed veya ilgili mixin BlackList’e eklenmedi.",
+      "source": "src/main/java/vamp/module/modules/render/SwingSpeed.java",
+      "source_sha256": "f5f41086c267544de2b7baf239f8ac5a812ab714e0540cc30ecaaafe33c95154",
+      "blacklist_source": ""
+    },
+    {
+      "number": 13,
+      "name": "Time Changer",
+      "description": "Günün görünen saatini yerel olarak değiştirir; sunucu saatini değiştirmez.",
+      "status": "AKTARILMADI",
+      "note": "BlackList TimeChanger mevcut; Vamp uygulaması aktarılmadı.",
+      "source": "src/main/java/vamp/module/modules/world/TimeChanger.java",
+      "source_sha256": "5e7cac400f970db837a3d689bb97ec5588fd7e4b579daff05ebd907f5de1cb75",
+      "blacklist_source": "module/modules/render/TimeChanger.java"
+    },
+    {
+      "number": 14,
+      "name": "Mist",
+      "description": "Oyuncunun çevresinde mesafeyle yoğunlaşan renkli sis oluşturur.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Mist görsel sistemi yok; BlackList Fog aynı uygulama değil.",
+      "source": "src/main/java/vamp/visuals/MistModule.java",
+      "source_sha256": "71b34200f1b5ed1cb78a428a9e82d06692b25d243f81c279d7fbe2e575cf4b72",
+      "blacklist_source": ""
+    },
+    {
+      "number": 15,
+      "name": "Shockwave",
+      "description": "Zıplama veya yere inişte zeminde yayılan dalga üretir.",
+      "status": "AKTARILMADI",
+      "note": "Visual Fusion halkaları Wyvern esinli; bunlar Vamp Shockwave aktarımı değil. JumpFX de ayrı.",
+      "source": "src/main/java/vamp/visuals/Modules.java",
+      "source_sha256": "14469585a213dbfb86abad19abc59d50ca4d76e389b5c5a8b605c978c32a9997",
+      "blacklist_source": ""
+    },
+    {
+      "number": 16,
+      "name": "Fireflies",
+      "description": "Çevrede yere yakın süzülen ve yanıp sönen ateşböcekleri çizer.",
+      "status": "AKTARILMADI",
+      "note": "Ambient Particles gibi mevcut parçacıklar Vamp Fireflies aktarımı sayılmadı.",
+      "source": "src/main/java/vamp/visuals/FirefliesModule.java",
+      "source_sha256": "37d7b1b390bfde7196ffcb95c35b07fb1c3af904675e7829334b5ae5c191c05b",
+      "blacklist_source": ""
+    },
+    {
+      "number": 17,
+      "name": "Firefly Swarm",
+      "description": "Oyuncuları izleyen, çevrelerinde asılı duran ateşböceği sürüsü oluşturur.",
+      "status": "AKTARILMADI",
+      "note": "Vamp sürü ve takip algoritması eklenmedi.",
+      "source": "src/main/java/vamp/visuals/FirefliesModule.java",
+      "source_sha256": "37d7b1b390bfde7196ffcb95c35b07fb1c3af904675e7829334b5ae5c191c05b",
+      "blacklist_source": ""
+    },
+    {
+      "number": 18,
+      "name": "Cyber",
+      "description": "Yalnızca dik açılı dönüşler yapan parlayan devre çizgileri üretir.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Cyber efekti eklenmedi.",
+      "source": "src/main/java/vamp/visuals/CyberModule.java",
+      "source_sha256": "927e71d0ff7101b49953a74c7e6f388f39f305a42a28f2ade4af30f33db52b70",
+      "blacklist_source": ""
+    },
+    {
+      "number": 19,
+      "name": "Wings",
+      "description": "Oyuncu sırtına melek, şeytan veya enerji kanatları çizer.",
+      "status": "AKTARILMADI",
+      "note": "BlackList Wings korunuyor; Vamp kanat geometrisi/modları aktarılmadı.",
+      "source": "src/main/java/vamp/visuals/WingsModule.java",
+      "source_sha256": "840206e1f961e20965c7ba7416bf265a5ba31a8997ebfc1a19763557ab4654d7",
+      "blacklist_source": "module/modules/render/Wings.java"
+    },
+    {
+      "number": 20,
+      "name": "China Hat",
+      "description": "Baş üstünde parlayan, yarı saydam konik şapka çizer.",
+      "status": "AKTARILMADI",
+      "note": "BlackList China Hat mevcut; Vamp şapka renderer’ı aktarılmadı.",
+      "source": "src/main/java/vamp/visuals/ChinaHatModule.java",
+      "source_sha256": "df4b221dd3aed1109cdbbb82ac8c846a1ef9312ba7ae9b68d27d9bdd4a5b5766",
+      "blacklist_source": "module/modules/render/ChinaHat.java"
+    },
+    {
+      "number": 21,
+      "name": "Halo",
+      "description": "Baş üzerinde sallanan ve eğilen ışıklı hale ile kıvılcımlar oluşturur.",
+      "status": "AKTARILMADI",
+      "note": "Mevcut hale/şapka seçenekleri Vamp Halo aktarımı değil.",
+      "source": "src/main/java/vamp/visuals/HaloModule.java",
+      "source_sha256": "ac171157dea1c17b044904de92400fc8a31838f33fa14437babc76e63beeb4af",
+      "blacklist_source": ""
+    },
+    {
+      "number": 22,
+      "name": "Shield",
+      "description": "Oyuncunun çevresine ışıklı ızgarası ve darbesi olan enerji küresi çizer.",
+      "status": "AKTARILMADI",
+      "note": "Sadece görseldir; hasar koruması sağlamaz. Vamp Shield eklenmedi.",
+      "source": "src/main/java/vamp/visuals/ShieldModule.java",
+      "source_sha256": "bf49a896f59bfc79a2ceda679460ee1824645606ec63e6652d8dfb1473cd7d2c",
+      "blacklist_source": ""
+    },
+    {
+      "number": 23,
+      "name": "Constellation",
+      "description": "Süzülen yıldızları ince ışıklı çizgilerle birbirine bağlar.",
+      "status": "AKTARILMADI",
+      "note": "Vamp yıldız ağı eklenmedi.",
+      "source": "src/main/java/vamp/visuals/ConstellationModule.java",
+      "source_sha256": "f6bf9d6b94e11f966c651702f4060347355dd501fa4c53801070529a3ef8f6fd",
+      "blacklist_source": ""
+    },
+    {
+      "number": 24,
+      "name": "Aurora",
+      "description": "Gökyüzüne akan kutup ışığı perdeleri ve isteğe bağlı yıldızlar çizer.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Aurora modülü eklenmedi; mevcut gökyüzü efektleri ayrı.",
+      "source": "src/main/java/vamp/visuals/AuroraModule.java",
+      "source_sha256": "cc52410258c733e612e3707eb3449f101680553925017e2342bc3d0d2b440631",
+      "blacklist_source": ""
+    },
+    {
+      "number": 25,
+      "name": "Petals",
+      "description": "Çevrede aşağı süzülen çiçek yaprakları veya ağaç yaprakları oluşturur.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Petals ve yaprak animasyonları eklenmedi.",
+      "source": "src/main/java/vamp/visuals/PetalsModule.java",
+      "source_sha256": "01cdc87edc4a4f0cd47388daf2186360fd93fbd04c548a6d8171f76c8af1c997",
+      "blacklist_source": ""
+    },
+    {
+      "number": 26,
+      "name": "Lanterns",
+      "description": "Yukarı doğru süzülen ışıklı gök fenerleri oluşturur.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Lanterns eklenmedi.",
+      "source": "src/main/java/vamp/visuals/LanternsModule.java",
+      "source_sha256": "c52940e4b280504ceaf7797f53a5fb37ff6d300763d9b41cf5b862f827fc275c",
+      "blacklist_source": ""
+    },
+    {
+      "number": 27,
+      "name": "Stardust",
+      "description": "Çevrede belirip sönen küçük parlayan yıldızlar oluşturur.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Stardust eklenmedi; genel parçacıklarla aynı sayılmadı.",
+      "source": "src/main/java/vamp/visuals/StardustModule.java",
+      "source_sha256": "d3aa841b6487539732342751f6eca5ecd28c2dc5cceb669fa13ab31844b489f4",
+      "blacklist_source": ""
+    },
+    {
+      "number": 28,
+      "name": "Grid",
+      "description": "Araziyi takip eden ışıklı zemin ızgarası ve dışa yayılan darbe dalgası çizer.",
+      "status": "AKTARILMADI",
+      "note": "World Cubes kafesinden farklıdır. Visual Fusion zemin-topolojisi Grid aktarımı değildir.",
+      "source": "src/main/java/vamp/visuals/GridModule.java",
+      "source_sha256": "f0d54a158734bf7d2b9f97b94fef9be58171f65bf2ae35da29dc6d820ddae71e",
+      "blacklist_source": ""
+    },
+    {
+      "number": 29,
+      "name": "Energy",
+      "description": "Oyuncu gövdesinden yukarı yükselen ışık şeritleri çizer.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Energy eklenmedi.",
+      "source": "src/main/java/vamp/visuals/Modules.java",
+      "source_sha256": "14469585a213dbfb86abad19abc59d50ca4d76e389b5c5a8b605c978c32a9997",
+      "blacklist_source": ""
+    },
+    {
+      "number": 30,
+      "name": "Block Overlay",
+      "description": "Bakılan bloğu renkli/parlayan biçimde vurgular; vanilla konturunu gizleyebilir.",
+      "status": "AKTARILMADI",
+      "note": "BlackList Block Overlay mevcut; Vamp uygulaması aktarılmadı.",
+      "source": "src/main/java/vamp/visuals/Modules.java",
+      "source_sha256": "14469585a213dbfb86abad19abc59d50ca4d76e389b5c5a8b605c978c32a9997",
+      "blacklist_source": "module/modules/render/BlockOverlay.java"
+    },
+    {
+      "number": 31,
+      "name": "Target Reticle",
+      "description": "Bakılan oyuncu üzerinde nişan görselini yumuşakça gösterir ve gizler.",
+      "status": "AKTARILMADI",
+      "note": "BlackList TargetAura benzer bir alan; Vamp reticle görseli/motoru eklenmedi.",
+      "source": "src/main/java/vamp/visuals/TargetModule.java",
+      "source_sha256": "9e2c1f60fd103399b91e213d6a85c98839dee25ee4334630c7277a859433c07f",
+      "blacklist_source": "module/modules/render/TargetAura.java"
+    },
+    {
+      "number": 32,
+      "name": "Hit Particles",
+      "description": "İsabet konumunda yıldız biçimli parçacık patlaması oluşturur.",
+      "status": "AKTARILMADI",
+      "note": "BlackList’in mevcut isabet efektleri Vamp Hit Particles aktarımı değil.",
+      "source": "src/main/java/vamp/visuals/HitParticlesModule.java",
+      "source_sha256": "9472033e706e7c8f11fa39529a521b9db32817e7ec0b55670e7ddaeaf8d43c86",
+      "blacklist_source": ""
+    },
+    {
+      "number": 33,
+      "name": "Kill Effects",
+      "description": "Ölüm noktasında kart, buz, ruh, yıldırım, cam kırılması, havai fişek, kara delik, hortum, ateş, büyü çemberi, kalp veya mezartaşı bitiricisi oynatır.",
+      "status": "AKTARILMADI",
+      "note": "BlackList KillFX mevcut; Vamp’ın bu 12 bitiricisi eklenmedi.",
+      "source": "src/main/java/vamp/visuals/KillEffectsModule.java",
+      "source_sha256": "7ffc13e45399b6c1417aa7579b9432c3eeb80a8d24fbed7977e6970adf68a637",
+      "blacklist_source": "module/modules/render/KillFX.java"
+    },
+    {
+      "number": 34,
+      "name": "Trails",
+      "description": "Hareket arkasında ışık perdesi, çizgi veya kıvılcımlı iz bırakır.",
+      "status": "AKTARILMADI",
+      "note": "BlackList Player Trail mevcut; Visual Fusion küp izi ise Wyvern esinli. Vamp Trails aktarılmadı.",
+      "source": "src/main/java/vamp/visuals/MotionModules.java",
+      "source_sha256": "2c671b731a0680ac0f67148155e94f8913e1c4dc5db3323193e9ceeba9b569d8",
+      "blacklist_source": "module/modules/render/Trails.java"
+    },
+    {
+      "number": 35,
+      "name": "Footsteps",
+      "description": "Yürürken zeminde zamanla kaybolan ışıklı ayak izleri bırakır.",
+      "status": "AKTARILMADI",
+      "note": "Vamp Footsteps eklenmedi.",
+      "source": "src/main/java/vamp/visuals/MotionModules.java",
+      "source_sha256": "2c671b731a0680ac0f67148155e94f8913e1c4dc5db3323193e9ceeba9b569d8",
+      "blacklist_source": ""
+    }
+  ]
+}

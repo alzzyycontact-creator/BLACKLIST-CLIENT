@@ -1,0 +1,14 @@
+Blacklist Nocturne / Wyvern-inspired visual integration
+
+VampClient-source-nokey-noobf (Minecraft 1.21.11) and
+wyvernpepe-0.1-recode-Buildablesrc (Minecraft 1.21.4) were supplied by the
+project owner as layout/effect references. Both declare All-Rights-Reserved.
+The added layouts/effects are implemented using Blacklist's own APIs;
+no original client implementation files, fonts or shader/texture assets are
+bundled by this integration. Wyvern's embedded QOS.ch license is a dependency
+notice, not a license for Wyvern itself. Reference inspection does not grant
+permission to redistribute those clients' original code or assets.
+
+Velo AntiFarmLag references: velo345/velo-client, commit
+ a314912a4ed69781392e86bfbbbd183d07278f8b.
+The Velo MIT copyright and license are included in VELO-MIT.txt.

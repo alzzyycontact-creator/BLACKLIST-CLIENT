@@ -86,27 +86,7 @@ extends AutoCloseable {
 
     public static enum Model {
 
-        BLACK_VALKYRIE("black_valkyrie", "Black Valkyrie"),
-        BLUE_VALKYRIE("blue_valkyrie", "Blue Valkyrie"),
-        BLACK_SPARKLE_FEDORA("black_sparkle_fedora", "Black Sparkle Time Fedora"),
-        PURPLE_SPARKLE_FEDORA("purple_sparkle_fedora", "Purple Sparkle Time Fedora"),
-        VOID_STAR("void_star", "Void Star"),
-        SHAKESPEARE("shakespeare", "Shakespeare"),
-        DOMINUS_EMPYREUS("dominus_empyreus", "Dominus Empyreus", "dominus_empyreus", true),
-        DOMINUS_FRIGIDUS("dominus_frigidus", "Dominus Frigidus", "dominus_empyreus", true),
-        DOMINUS_INFERNUS("dominus_infernus", "Dominus Infernus", "dominus_empyreus", true),
-        DOMINUS_MESSOR("dominus_messor", "Dominus Messor", "dominus_empyreus", true),
-        DOMINUS_VESPERTILIO("dominus_vespertilio", "Dominus Vespertilio", "dominus_vespertilio", true),
-        DOMINUS_AUREUS("dominus_aureus", "Dominus Aureus", "dominus_aureus", true),
-        DOMINUS_ASTRA("dominus_astra", "Dominus Astra", "dominus_astra", true),
-        DOMINUS_REX("dominus_rex", "Dominus Rex", "dominus_empyreus", true),
-        DOMINUS_PITTACIUM("dominus_pittacium", "Dominus Pittacium", "dominus_pittacium", true),
-        DOMINUS_PRAEFECTUS("dominus_praefectus", "Dominus Praefectus", "dominus_praefectus", true),
-        DOMINUS_FORMIDULOSUS("dominus_formidulosus", "Dominus Formidulosus", "dominus_formidulosus", true),
-        DOMINUS_DESPERATIONIS("dominus_desperationis", "Dominus Desperationis", "dominus_desperationis", true),
-        DEADLY_DARK_DOMINUS("deadly_dark_dominus", "Deadly Dark Dominus", "deadly_dark_dominus", true),
-        DIY_DOMINUS_EMPYREUS("diy_dominus_empyreus", "DIY Dominus Empyreus", "diy_dominus_empyreus", true),
-        DIY_DEADLY_DARK_DOMINUS("diy_deadly_dark_dominus", "DIY Deadly Dark Dominus", "diy_dominus_empyreus", true);
+        SHAKESPEARE("shakespeare", "Shakespeare"); // Original Blacklist bust retained; imported avatar hats retired.
         public final String id;
         public final String label;
         public final String mesh;

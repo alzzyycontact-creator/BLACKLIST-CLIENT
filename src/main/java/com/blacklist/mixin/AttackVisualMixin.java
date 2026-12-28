@@ -15,6 +15,7 @@
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.ClickPulse;
+import com.blacklist.module.modules.render.HitRing;
 import com.blacklist.module.modules.render.DamageMarkers;
 import com.blacklist.module.modules.render.HitSounds;
 import com.blacklist.render.VisualRuntime;
@@ -44,6 +45,10 @@ public class AttackVisualMixin {
         if ((clickPulse = ClickPulse.getInstance()) != null && playerEntity == MinecraftClient.getInstance().player) {
             clickPulse.onAttack(entity);
         }
+        HitRing hitRing = HitRing.getInstance();
+        if (hitRing != null && playerEntity == MinecraftClient.getInstance().player) {
+            hitRing.onAttack(entity);
+        }
     }
 
     @Inject(method={"attackEntity"}, at={@At(value="TAIL")})
@@ -52,6 +57,7 @@ public class AttackVisualMixin {
             LivingEntity livingEntity = (LivingEntity)entity;
             VisualRuntime.attack(livingEntity);
             if (playerEntity == MinecraftClient.getInstance().player) {
+                com.blacklist.render.vamp.AttackTracker.attacked(entity);
                 var kill = com.blacklist.module.modules.render.KillFX.getInstance();
                 if (kill != null) kill.onAttack(entity);
             }

@@ -1,12 +1,10 @@
 package com.blacklist.gui.menu;
 
 import com.blacklist.module.modules.render.ChinaHat;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.Wings;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.Render2D;
-import com.blacklist.render.roblox.KorbloxLook;
 import java.util.List;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -59,8 +57,13 @@ public final class GuiPlayerPreviewPicture {
             return;
         }
         List<ChinaHat.Preview> hats = MenuCosmetics.hats();
+        com.blacklist.module.modules.render.PlayerModel playerModel = com.blacklist.module.modules.render.PlayerModel.getInstance();
+        if (playerModel != null && playerModel.previewCharacter() != null) {
+            hats = List.of();
+        }
         Wings.Preview wings = MenuCosmetics.wings();
         double rise = MenuCosmetics.rise(hats, wings);
+        double halfSpan = MenuCosmetics.halfSpan(hats, wings);
 
         int padX = 3;
         int padTop = 4;
@@ -74,9 +77,9 @@ public final class GuiPlayerPreviewPicture {
 
         float ageInTicks = (float) ((System.nanoTime() / 1_000_000L) % 360_000L) / 50.0f;
         float dx = (float) (mouseX - centerX);
-        float dy = (float) (mouseY - (y + height * 0.36));
-        float headYawRad = (float) Math.clamp(Math.atan2(dx, 140.0) * 0.55, -0.52, 0.52);
-        float headPitchRad = (float) Math.clamp(Math.atan2(dy, 160.0) * 0.42, -0.35, 0.35);
+        float dy = (float) (mouseY - (y + height * 0.48));
+        float headYawRad = PreviewLook.yaw(dx, this.bodyYaw);
+        float headPitchRad = PreviewLook.pitch(dy);
         MenuPlayerPresentation.Pose pose = new MenuPlayerPresentation.Pose(
                 this.bodyYaw, headYawRad, headPitchRad, 0.0f, 0.0f, ageInTicks);
 
@@ -87,12 +90,8 @@ public final class GuiPlayerPreviewPicture {
                 MenuPlayerModel model = skin.model() == PlayerSkinType.SLIM ? this.slimModel : this.wideModel;
                 model.pose(pose, null);
                 model.previewEmote();
-                KorbloxLook korblox = MenuCosmetics.korblox();
-                if (korblox != null && !HeadlessKorblox.prepareLeg()) {
-                    korblox = null;
-                }
                 model.cosmetics(this.cosmetics.frame(
-                        MenuCosmetics.cape(skin), hats, wings, MenuCosmetics.headless(), korblox, pose, this.capeModel));
+                        MenuCosmetics.cape(skin), hats, wings, pose, this.capeModel));
                 model.carry(0.0f, 0.0f, 0.0f);
 
                 // Transform logical GUI coordinates into screen-space coordinates for addPlayerSkin
@@ -103,11 +102,13 @@ public final class GuiPlayerPreviewPicture {
                     // at -1.02 blocks with the feet below that. Sizing purely off the stage
                     // height made the model taller than the card, so the scissor cut it off at
                     // roughly one block. Reserve the headroom the anchor and the hat rise need.
-                    double effectiveBlocksTall = 2.25 + Math.min(0.55, rise * 0.85);
+                    double effectiveBlocksTall = 2.25 + Math.max(0, rise);
                     double anchorBlocks = 1.02;
-                    double headroomBlocks = 0.35 + Math.min(0.55, rise * 0.85);
+                    double headroomBlocks = 0.35 + Math.max(0, rise);
                     double totalBlocks = effectiveBlocksTall + anchorBlocks + headroomBlocks;
-                    float screenScale = (float) Math.min(stageRect.height() / totalBlocks, stageRect.width() / 1.2);
+                    var replacement=com.blacklist.module.modules.render.PlayerModel.getInstance();
+                    if(replacement!=null&&replacement.previewCharacter()!=null) totalBlocks=Math.max(totalBlocks,2.25*replacement.previewScale()+1.35);
+                    float screenScale = PreviewBounds.scale(stageRect.width(), stageRect.height(), totalBlocks, halfSpan, MenuModelExtras.sideSpan());
                     context.addPlayerSkin(
                             (PlayerEntityModel) model,
                             skin.body().texturePath(),

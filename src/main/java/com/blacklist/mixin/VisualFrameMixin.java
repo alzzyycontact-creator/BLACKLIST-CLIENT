@@ -87,9 +87,14 @@ public class VisualFrameMixin {
     @Inject(method={"render"}, at={@At(value="INVOKE", shift=At.Shift.AFTER, target="Lnet/minecraft/client/gui/render/GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V")})
     private void blacklistAfterGui(CallbackInfo callbackInfo) {
         StreamProofRuntime.afterGui();
+        com.blacklist.gui.ReviewFrameRecorder.capture();
         String screenshot = Boolean.getBoolean("blacklist.smoke.mainMenu") ? com.blacklist.gui.MainMenu.takeSmokeScreenshotRequest() : null;
         String worldScreenshot = Boolean.getBoolean("blacklist.smoke.world") ? com.blacklist.loader.WorldSmoke.takeScreenshotRequest() : null;
         if (worldScreenshot != null) screenshot = worldScreenshot;
+        if (Boolean.getBoolean("blacklist.smoke.review")) {
+            String reviewScreenshot = com.blacklist.gui.GuiReviewSmoke.takeScreenshotRequest();
+            if (reviewScreenshot != null) screenshot = reviewScreenshot;
+        }
         if (screenshot != null) {
             var client = net.minecraft.client.MinecraftClient.getInstance();
             net.minecraft.client.util.ScreenshotRecorder.saveScreenshot(client.runDirectory,

@@ -26,6 +26,8 @@ import com.blacklist.render.CillopsCharacter;
 import com.blacklist.render.CillopsCharacterBody;
 import com.blacklist.render.GlassUi;
 import com.blacklist.render.PostEffects;
+import com.blacklist.loader.Headwear;
+import com.blacklist.render.Render3D;
 import com.blacklist.render.RenderBatch;
 import java.util.List;
 import java.util.Locale;
@@ -81,6 +83,9 @@ extends Module {
     public static PlayerModel getInstance() {
         return S;
     }
+
+    public String previewCharacter() { return isOperational() ? g.getValue() : null; }
+    public float previewScale() { return Y.getValue().floatValue(); }
 
     public List<Setting<?>> appearanceSettings() {
         return List.of(this.g, this.Y);
@@ -280,6 +285,10 @@ extends Module {
 
         CharacterSetting(String string, String string2, String string3, String... stringArray) {
             super(string, string2, string3, stringArray);
+        }
+
+        @Override public String normalizeStoredValue(String value) {
+            return "Cillops Tung Tung Sahur".equals(value) ? "Tung Tung Tung Sahur" : value;
         }
 
         private static int[] swatch(String label) {

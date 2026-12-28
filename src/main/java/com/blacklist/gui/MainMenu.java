@@ -38,6 +38,8 @@ import com.blacklist.gui.menu.MenuPopupState;
 import com.blacklist.gui.menu.PlayerAvatar;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.FontManager;
+import com.blacklist.render.GlassUi;
+import com.blacklist.render.Render2D;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.MenuScene;
 import com.blacklist.render.RoundedUi;
@@ -59,6 +61,10 @@ import net.minecraft.client.gui.screen.option.OptionsScreen;
 import net.minecraft.client.realms.gui.screen.RealmsMainScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
+import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
+import net.minecraft.client.network.ServerAddress;
+import net.minecraft.client.network.ServerInfo;
+import net.minecraft.client.option.ServerList;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.gui.navigation.GuiNavigationType;
 
@@ -84,6 +90,8 @@ implements DashboardScreen, ClientInterfaceScreen {
     private MainMenuButton K;
     private MainMenuButton T;
     private UpdateLayout.Notice W;
+    private ServerList quickServers;
+    private ServerInfo quickServer;
     private boolean w;
     private boolean Q;
     private boolean S;
@@ -126,18 +134,39 @@ implements DashboardScreen, ClientInterfaceScreen {
         this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.multiplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new MultiplayerScreen((Screen)this)), this.n.navigation(1)));
         this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.online"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new RealmsMainScreen((Screen)this)), this.n.navigation(2)));
         this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Minecraft Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V((Screen)new OptionsScreen((Screen)this, this.client.options)), this.n.navigation(3)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client"), MainMenuButton.Kind.SECONDARY, () -> this.V(new ClickGui(this)), this.n.navigation(4)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.quit"), MainMenuButton.Kind.QUIET, () -> ((MinecraftClient)this.client).scheduleStop(), this.n.navigation(5)));
+        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V(ClickGui.settings(this, "Interface")), this.n.navigation(4)));
+        MainMenuButton quit = this.addDrawableChild(new MainMenuButton(Text.literal("Quit Game"), MainMenuButton.Kind.QUIET, this::confirmQuit, this.n.navigation(5)));
+        quit.content = ctx -> QuitConfirmationScreen.drawAction(ctx, quit.getX(), quit.getY(), quit.getWidth(), quit.getHeight(), "Quit Game", "power", quit.isHovered(), false, quit.opacity());
+        String[] navIcons = {"box", "servers", "crown", "settings", "settings", "power"};
+        int navIndex = 0;
+        for (var element : children()) if (element instanceof MainMenuButton button) {
+            final int index = navIndex++;
+            if (index < navIcons.length) button.content = ctx -> com.blacklist.gui.menu.HomeMenuStyle.action(ctx,
+                    button.getX(), button.getY(), button.getWidth(), button.getHeight(), button.getMessage().getString(),
+                    navIcons[index], button.highlight(), index == 4 || index == 5, button.opacity());
+        }
+        String[] chipLabels = {"Mods", "Cosmetics", "Changelog"};
+        Runnable[] chipActions = {
+                () -> this.V(new ClickGui()),
+                () -> this.V(ClickGui.atCategory(this, ModuleCategory.COSMETICS)),
+                () -> this.V(ClickGui.settings(this, "Updates"))
+        };
+        for (int chipIndex = 0; chipIndex < chipLabels.length; chipIndex++) {
+            final String label = chipLabels[chipIndex];
+            MainMenuButton chip = new MainMenuButton(Text.literal(label), MainMenuButton.Kind.QUIET, chipActions[chipIndex], this.n.chip(chipIndex));
+            this.addDrawableChild(chip);
+            chip.content = ctx -> this.drawChip(ctx, chip, label);
+        }
         MenuPlayerPresentation.Layout layout = MenuPlayerPreview.layout(this.n);
-        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), layout.visible() ? layout.name() : this.n.account()));
+        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), this.n.playerRow()));
         this.h.content = drawContext -> {
-            String string = FontManager.ellipsis(this.client.getSession().getUsername(), this.h.getWidth() - 32, FontManager.Weight.SEMIBOLD);
-            int n = FontManager.width(string, FontManager.Weight.SEMIBOLD);
-            int n2 = this.h.getX() + (this.h.getWidth() - n - 14) / 2;
-            FontManager.draw(drawContext, string, n2, this.h.getY() + 4, ColorUtil.fade(-1513240, this.h.opacity()), FontManager.Weight.SEMIBOLD);
-            UiIcons.draw(drawContext, UiIcons.named("chevron-down"), n2 + n + 5, this.h.getY() + 4, 9, ColorUtil.fade(-5592406, this.h.opacity()));
-            double d = this.h.highlight();
-            MainMenuButton.rule(drawContext, (float)this.h.getX() + (float)this.h.getWidth() / 2.0f, this.h.getY() + 17, (float)(20.0 + (double)(n + 14 - 20) * d), ColorUtil.fade(ColorUtil.mix(-11447983, -4342339, d), this.h.opacity()));
+            int x = this.h.getX(), y = this.h.getY(), w = this.h.getWidth(), hgt = this.h.getHeight();
+            String name = this.client.getSession().getUsername();
+            double op = this.h.opacity();
+            FontManager.uiDraw(drawContext, "Player:", x + 2, y + 4, ColorUtil.alpha(0xFF9A97A5, op), FontManager.Role.HELP);
+            int pw = FontManager.uiWidth("Player: ", FontManager.Role.HELP);
+            FontManager.uiDraw(drawContext, FontManager.uiEllipsis(name, Math.max(10, w - pw - 26), FontManager.Role.BODY), x + 2 + pw, y + 3, ColorUtil.alpha(0xFFF0EDF5, op), FontManager.Role.BODY);
+            UiIcons.draw(drawContext, UiIcons.named("chevron-down"), x + w - 13, y + (hgt - 9) / 2, 9, ColorUtil.alpha(0xFFC3BBCE, op));
         };
         for (Element element : this.children()) {
             MainMenuButton mainMenuButton;
@@ -155,9 +184,226 @@ implements DashboardScreen, ClientInterfaceScreen {
             this.V(ClickGui.settings(this, "Updates"));
         }, this.W.open()));
         this.T = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Later"), MainMenuButton.Kind.QUIET, MenuServices::updateLater, this.W.later()));
+        // Bottom quick bar: Resource Packs / Shaders / Screenshots / Music / Support.
+        String[] barLabels = {"Resource Packs", "Shaders", "Screenshots", "Wallpaper", "Accounts", "Support"};
+        String[] barIcons = {"folder", "sparkles", "eye", "paintbrush", "user", "shield"};
+        Runnable[] barActions = {
+                () -> this.client.setScreen(new MenuResourcePacksScreen((Screen)this)),
+                () -> this.client.setScreen(new MenuShadersScreen((Screen)this)),
+                () -> this.client.setScreen(new MenuScreenshotsScreen((Screen)this)),
+                () -> this.client.setScreen(new MenuWallpaperScreen((Screen)this)),
+                () -> this.client.setScreen(new OfflineAccountScreen((Screen)this, null)),
+                () -> this.V(ClickGui.settings(this, "Home"))
+        };
+        FontManager.Role barRole = FontManager.Role.MODULE;
+        int barPad = 44, barGap = 8;
+        int[] barWidths = new int[barLabels.length];
+        int barTotal = 0;
+        for (int i = 0; i < barLabels.length; i++) {
+            barWidths[i] = (int) Math.ceil(FontManager.uiWidth(barLabels[i], barRole) * 1.3) + barPad;
+            barTotal += barWidths[i] + barGap;
+        }
+        if (barTotal - barGap > this.width - 16) {
+            barRole = FontManager.Role.HELP;
+            barPad = 30;
+            barGap = 6;
+            barTotal = 0;
+            for (int i = 0; i < barLabels.length; i++) {
+                barWidths[i] = (int) Math.ceil(FontManager.uiWidth(barLabels[i], barRole) * 1.3) + barPad;
+                barTotal += barWidths[i] + barGap;
+            }
+        }
+        int pillTextX = 30;
+        if (barTotal - barGap > this.width - 16) {
+            barLabels = new String[]{"Packs", "Shaders", "Shots", "Wallpaper", "Accounts", "Support"};
+            barPad = 20;
+            barGap = 4;
+            pillTextX = 24;
+            barTotal = 0;
+            for (int i = 0; i < barLabels.length; i++) {
+                barWidths[i] = (int) Math.ceil(FontManager.uiWidth(barLabels[i], barRole) * 1.3) + barPad;
+                barTotal += barWidths[i] + barGap;
+            }
+        }
+        if (barTotal - barGap > this.width - 16) {
+            int avail = this.width - 16 - barGap * (barLabels.length - 1);
+            int sum = 0;
+            for (int w : barWidths) sum += w;
+            if (sum > avail && avail > 0) {
+                barTotal = 0;
+                for (int i = 0; i < barLabels.length; i++) {
+                    barWidths[i] = Math.max(52, barWidths[i] * avail / sum);
+                    barTotal += barWidths[i] + barGap;
+                }
+            }
+        }
+        final FontManager.Role pillRole = barRole;
+        final int pillTextXFinal = pillTextX;
+        int barX = Math.max(4, (this.width - (barTotal - barGap)) / 2);
+        int barY = this.height - 38;
+        for (int i = 0; i < barLabels.length; i++) {
+            final String label = barLabels[i];
+            final String icon = barIcons[i];
+            MainMenuButton pill = new MainMenuButton(Text.literal(label), MainMenuButton.Kind.QUIET, barActions[i], new MainMenuLayout.Box(barX, barY, barWidths[i], 26));
+            this.addDrawableChild(pill);
+            pill.content = ctx -> this.drawBottomPill(ctx, pill, label, icon, pillRole, pillTextXFinal);
+            barX += barWidths[i] + barGap;
+        }
+        // QUICK CONNECT panel (top-right): first saved server + connect/add/remove.
+        // Compresses next to the home panel on narrow windows; hidden only
+        // on very small ones where there is no room for both.
+        this.quickServers = new ServerList(this.client);
+        try {
+            this.quickServers.loadFile();
+        } catch (RuntimeException ignored) {
+        }
+        this.refreshQuickServer();
+        if (this.width >= 400) {
+            int qw = this.quickWidth();
+            int qx = this.width - 16 - qw, qy = 16;
+            int connectW = qw - 110;
+            MainMenuButton connectBtn = new MainMenuButton(Text.literal("CONNECT"), MainMenuButton.Kind.PRIMARY, this::quickConnect, new MainMenuLayout.Box(qx + 8, qy + 54, connectW, 24));
+            this.addDrawableChild(connectBtn);
+            connectBtn.content = ctx -> this.drawQuickButton(ctx, connectBtn, "CONNECT", true);
+            MainMenuButton addBtn = new MainMenuButton(Text.literal("+ Add"), MainMenuButton.Kind.QUIET, this::quickAdd, new MainMenuLayout.Box(qx + 14 + connectW, qy + 54, 54, 24));
+            this.addDrawableChild(addBtn);
+            addBtn.content = ctx -> this.drawQuickButton(ctx, addBtn, "+ Add", false);
+            MainMenuButton trashBtn = new MainMenuButton(Text.literal("Remove server"), MainMenuButton.Kind.QUIET, this::quickRemove, new MainMenuLayout.Box(qx + 74 + connectW, qy + 54, 26, 24));
+            this.addDrawableChild(trashBtn);
+            trashBtn.content = ctx -> this.drawTrashGlyph(ctx, trashBtn);
+        }
         this.H();
         BlacklistLog.debug("Menu", "Text navigation initialized at {}x{}; bordered labels, Realms under Multiplayer, direct Minecraft options", this.width, this.height);
     }
+
+    /** Exercise production pointer paths without executing the destructive quit action. */
+    public void reviewHomeInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        // The floating Donut launcher was removed; only native navigation remains.
+        if (children().stream().filter(c -> c instanceof MainMenuButton).count() < 6)
+            throw new IllegalStateException("Home navigation missing");
+        var click = new Click(0, 0, new net.minecraft.client.input.MouseInput(0, 0));
+        var quit = this.j.stream().filter(b -> b.getMessage().getString().equals("Quit Game")).findFirst().orElseThrow();
+        click = new Click(quit.getX() + quit.getWidth() / 2.0, quit.getY() + quit.getHeight() / 2.0,
+                new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        for (int count = 0; count < 12 && !(this.client.currentScreen instanceof net.minecraft.client.gui.screen.ConfirmScreen); count++) this.tick();
+        if (!(this.client.currentScreen instanceof net.minecraft.client.gui.screen.ConfirmScreen))
+            throw new IllegalStateException("Quit confirmation did not open");
+        BlacklistLog.info("Review", "Home navigation and custom Quit confirmation input passed; no Donut launcher");
+    }
+
+    private void confirmQuit() {
+        this.client.setScreen(new QuitConfirmationScreen(this));
+    }
+
+    private void drawMenuIdentity(DrawContext ctx, int mx, int my) {
+        // Retired: the panel layout carries the engine footer and the
+        // top-right corner now hosts QUICK CONNECT.
+    }
+
+    private void drawPhotoPanel(DrawContext ctx) {
+        MainMenuLayout.Box p = this.n.panel();
+        GlassUi.round(ctx, p.x(), p.y(), p.width(), p.height(), 10, 0xE6191922);
+        RoundedUi.rim(ctx, p.x(), p.y(), p.width(), p.height(), 10, 0xFF55516A, 0xFF26242F);
+        MainMenuLayout.Box logo = this.n.logo();
+        ctx.drawTexture(RenderPipelines.GUI_TEXTURED, MenuScene.logo(), logo.x(), logo.y(), 0.0f, 0.0f, logo.width(), logo.height(), 64, 64, 64, 64, -1);
+        MainMenuLayout.Box title = this.n.title();
+        FontManager.uiDraw(ctx, "BlackList Client", title.x(), title.y() + 8, 0xFFF2F0F7, FontManager.Role.TITLE);
+        FontManager.uiDraw(ctx, "Minecraft 1.21.11 | BlackList Engine", p.x() + 12, p.y() + p.height() - 22, 0xFF8E8A9C, FontManager.Role.HELP);
+    }
+
+    private int quickWidth() {
+        int panelRight = this.n.panel().x() + this.n.panel().width();
+        return Math.max(180, Math.min(232, this.width - 16 - panelRight - 12));
+    }
+
+    private void drawQuickConnect(DrawContext ctx) {
+        if (this.width < 400) return;
+        int qw = this.quickWidth();
+        int qx = this.width - 16 - qw, qy = 16;
+        GlassUi.round(ctx, qx, qy, qw, 88, 10, 0xE61B1B21);
+        RoundedUi.rim(ctx, qx, qy, qw, 88, 10, 0xFF4E4A5C, 0xFF23222B);
+        FontManager.uiDraw(ctx, "QUICK CONNECT", qx + 12, qy + 10, 0xFF8E8A9C, FontManager.Role.HELP);
+        String name = this.quickServer == null ? "No servers saved" : this.quickServer.name;
+        FontManager.uiDraw(ctx, FontManager.uiEllipsis(name, qw - 24, FontManager.Role.BODY), qx + 12, qy + 24, 0xFFF2F0F7, FontManager.Role.BODY);
+        String sub;
+        if (this.quickServer == null) {
+            sub = "Press + Add to add a server";
+        } else {
+            String ping = this.quickServer.ping > 0 ? this.quickServer.ping + " ms" : "Not pinged yet";
+            String players = this.quickServer.playerCountLabel == null ? "" : this.quickServer.playerCountLabel.getString();
+            sub = players.isEmpty() ? ping : ping + " \u2022 " + players;
+        }
+        FontManager.uiDraw(ctx, FontManager.uiEllipsis(sub, qw - 24, FontManager.Role.HELP), qx + 12, qy + 38, 0xFF9A97A5, FontManager.Role.HELP);
+    }
+
+    private void drawChip(DrawContext ctx, MainMenuButton button, String label) {
+        int x = button.getX(), y = button.getY(), w = button.getWidth(), h = button.getHeight();
+        double hov = button.highlight(), op = button.opacity();
+        GlassUi.round(ctx, x, y, w, h, 6, ColorUtil.alpha(0xB3222229, op));
+        RoundedUi.rim(ctx, x, y, w, h, 6, ColorUtil.alpha(0xFF55525F, op * (.5 + .5 * hov)), ColorUtil.alpha(0xFF2A2933, op));
+        int tw = FontManager.uiWidth(label, FontManager.Role.HELP);
+        FontManager.uiDraw(ctx, label, x + (w - tw) / 2, y + (h - 10) / 2, ColorUtil.alpha(0xFFE8E5F0, op), FontManager.Role.HELP);
+    }
+
+    private void drawBottomPill(DrawContext ctx, MainMenuButton button, String label, String icon, FontManager.Role role, int textX) {
+        int x = button.getX(), y = button.getY(), w = button.getWidth(), h = button.getHeight();
+        double hov = button.highlight(), op = button.opacity();
+        GlassUi.round(ctx, x, y, w, h, 13, ColorUtil.alpha(0xCC1D1D24, op));
+        RoundedUi.rim(ctx, x, y, w, h, 13, ColorUtil.alpha(0xFF55525F, op * (.5 + .5 * hov)), ColorUtil.alpha(0xFF2A2933, op));
+        int ink = ColorUtil.alpha(0xFFD8D4E2, op);
+        UiIcons.draw(ctx, UiIcons.named(icon), x + Math.max(4, textX - 18), y + (h - 12) / 2, 12, ink);
+        FontManager.uiDraw(ctx, label, x + textX, y + (role == FontManager.Role.MODULE ? (h - 10) / 2 : (h - 9) / 2), ColorUtil.alpha(0xFFF0EDF5, op), role);
+    }
+
+    private void drawQuickButton(DrawContext ctx, MainMenuButton button, String label, boolean accent) {
+        int x = button.getX(), y = button.getY(), w = button.getWidth(), h = button.getHeight();
+        double hov = button.highlight(), op = button.opacity();
+        GlassUi.round(ctx, x, y, w, h, 6, ColorUtil.alpha(accent ? 0xE633323E : 0xB3222229, op));
+        RoundedUi.rim(ctx, x, y, w, h, 6, ColorUtil.alpha(accent ? 0xFF6E6890 : 0xFF55525F, op * (.55 + .45 * hov)), ColorUtil.alpha(0xFF26242F, op));
+        int tw = FontManager.uiWidth(label, FontManager.Role.HELP);
+        FontManager.uiDraw(ctx, label, x + (w - tw) / 2, y + (h - 10) / 2, ColorUtil.alpha(0xFFF2F0F7, op), FontManager.Role.HELP);
+    }
+
+    private void drawTrashGlyph(DrawContext ctx, MainMenuButton button) {
+        int x = button.getX(), y = button.getY(), w = button.getWidth(), h = button.getHeight();
+        double hov = button.highlight(), op = button.opacity();
+        GlassUi.round(ctx, x, y, w, h, 6, ColorUtil.alpha(0xB3222229, op));
+        RoundedUi.rim(ctx, x, y, w, h, 6, ColorUtil.alpha(0xFF55525F, op * (.5 + .5 * hov)), ColorUtil.alpha(0xFF2A2933, op));
+        int ink = ColorUtil.alpha(0xFFF0B8C8, op);
+        float cx = x + w / 2.0f;
+        Render2D.line(ctx, cx - 5, y + 7, cx + 5, y + 7, 1.1f, ink);
+        Render2D.line(ctx, cx - 2, y + 5, cx + 2, y + 5, 1.1f, ink);
+        Render2D.line(ctx, cx - 4, y + 7, cx - 3, y + h - 7, 1.1f, ink);
+        Render2D.line(ctx, cx + 4, y + 7, cx + 3, y + h - 7, 1.1f, ink);
+        Render2D.line(ctx, cx - 3, y + h - 7, cx + 3, y + h - 7, 1.1f, ink);
+    }
+
+    private void refreshQuickServer() {
+        this.quickServer = this.quickServers != null && this.quickServers.size() > 0 ? this.quickServers.get(0) : null;
+    }
+
+    private void quickConnect() {
+        if (this.quickServer == null) return;
+        ConnectScreen.connect((Screen)this, this.client, ServerAddress.parse(this.quickServer.address), this.quickServer, false, null);
+    }
+
+    private void quickAdd() {
+        if (this.quickServers == null) return;
+        this.client.setScreen(new QuickAddServerScreen((Screen)this, this.quickServers, servers -> {
+            this.quickServers.saveFile();
+            this.refreshQuickServer();
+        }));
+    }
+
+    private void quickRemove() {
+        if (this.quickServer == null || this.quickServers == null) return;
+        this.quickServers.remove(this.quickServer);
+        this.quickServers.saveFile();
+        this.refreshQuickServer();
+    }
+
 
     protected void setInitialFocus() {
         if (!this.C.active()) {
@@ -214,12 +460,17 @@ implements DashboardScreen, ClientInterfaceScreen {
         finally {
             drawContext.getMatrices().popMatrix();
         }
+        if (this.l2() && !this.C.waiting() && !this.C.active()) {
+            com.blacklist.render.StartupBurst.draw(drawContext, this.width / 2f, this.height * .48f,
+                    (this.C.elapsed() - 160) / 850.0, Math.min(this.width, this.height) * .52f);
+        }
         MenuEntrance.Pose pose = this.C.welcomeTitle(this.l2());
         if (!this.C.active() && pose.alpha() > 0.0) {
             this.q(drawContext, (float)this.width / 2.0f, (float)((double)this.height * 0.48 + Math.clamp((double)this.height * 0.16, 30.0, 86.0) / 2.0 + 14.0), Math.min(1.65f, this.n.brandScale() + 0.15f), pose.alpha());
         }
         boolean launchSequence = Boolean.getBoolean("blacklist.launch.sequence");
-        this.b.draw(drawContext, this.n, this.C, this.r, n, n2, this.l2(), this.l().cinematicMenu || launchSequence);
+        // No character preview on the home screen: the photo-style layout
+        // keeps only the landscape backdrop behind the panel.
         if (launchSequence && !this.launchBackgroundShown && this.C.active()) {
             this.launchBackgroundShown = true;
             BlacklistLog.info("Menu", "Launch sequence: character background and native navigation revealed", new Object[0]);
@@ -232,8 +483,13 @@ implements DashboardScreen, ClientInterfaceScreen {
         }
         boolean bl = !this.b.held() && (this.C.active() || this.C.waiting());
         this.d(bl ? n : -1, bl ? n2 : -1);
+        if (this.n != null) {
+            this.drawPhotoPanel(drawContext);
+            this.drawQuickConnect(drawContext);
+        }
         super.render(drawContext, bl ? n : -1, bl ? n2 : -1, f);
-        this.b.drawCarried(drawContext);
+        // (carried character layer removed with the preview)
+        drawMenuIdentity(drawContext, n, n2);
         if (this.b.held()) {
             drawContext.setCursor(StandardCursors.RESIZE_ALL);
         } else if (this.b.grabbable(n, n2)) {
@@ -275,7 +531,7 @@ implements DashboardScreen, ClientInterfaceScreen {
                 if (this.client.getSession() != original) throw new IllegalStateException("Launcher session not restored");
                 BlacklistLog.info("Menu", "Smoke: offline session switched and restored");
                 MainMenuButton clientButton = this.j.stream()
-                        .filter(button -> button.getMessage().getString().equals("Client"))
+                        .filter(button -> button.getMessage().getString().equals("Client Settings"))
                         .findFirst().orElseThrow();
                 var clientClick = new Click(clientButton.getX() + clientButton.getWidth() / 2.0,
                         clientButton.getY() + clientButton.getHeight() / 2.0,
@@ -291,7 +547,9 @@ implements DashboardScreen, ClientInterfaceScreen {
                 openedGui.close();
                 if (this.client.currentScreen != this) throw new IllegalStateException("Client button did not return to the menu");
                 BlacklistLog.info("Menu", "Smoke: native menu button input passed");
-                if (Boolean.getBoolean("blacklist.smoke.world")) {
+                if (Boolean.getBoolean("blacklist.smoke.review")) {
+                    com.blacklist.gui.GuiReviewSmoke.begin(this.client);
+                } else if (Boolean.getBoolean("blacklist.smoke.world")) {
                     MenuEmotePreview.next();
                     com.blacklist.loader.WorldSmoke.begin(this.client);
                 } else {
@@ -361,20 +619,15 @@ implements DashboardScreen, ClientInterfaceScreen {
 
     private void B(DrawContext drawContext, MenuEntrance.Wordmark wordmark) {
         MainMenuLayout.Box box = this.n.title();
-        float f = this.n.brandScale() * 1.375f;
-        float f2 = (float)((double)box.y() + (double)box.height() / 2.0 - (double)(4.6f * f) + wordmark.lift());
-        if (wordmark.clip() <= wordmark.x() || this.l.isEmpty()) {
-            MainMenu.b(drawContext, q, (float)wordmark.x(), f2, f, wordmark.alpha());
-            return;
-        }
-        for (Glyph glyph : this.l) {
-            double d = wordmark.x() + (double)(glyph.x() * f);
-            double d2 = Math.max(1.0f, glyph.width() * f);
-            double d3 = Math.clamp((d + d2 - wordmark.clip()) / d2, 0.0, 1.0);
-            double d4 = wordmark.alpha() * d3 * d3 * (3.0 - 2.0 * d3);
-            if (d4 < 0.016) continue;
-            MainMenu.b(drawContext, glyph.text(), (float)d, f2, f, d4);
-        }
+        float scale = this.n.height() < 260 ? .85f : 1.65f;
+        drawContext.getMatrices().pushMatrix();
+        try {
+            drawContext.getMatrices().translate((float)wordmark.x(), (float)(box.y() + wordmark.lift()));
+            drawContext.getMatrices().scale(scale, scale);
+            FontManager.draw(drawContext, "BLACKLIST", 0, 0, ColorUtil.alpha(0xFFF2F0F8, wordmark.alpha()), FontManager.Weight.SEMIBOLD);
+            drawContext.getMatrices().scale(2f / 3, 2f / 3);
+            FontManager.draw(drawContext, "C L I E N T", 0, 20, ColorUtil.alpha(0xFFB885F5, wordmark.alpha()), FontManager.Weight.MEDIUM);
+        } finally { drawContext.getMatrices().popMatrix(); }
     }
 
     /*
@@ -547,7 +800,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         if (this.h == null) {
             return;
         }
-        this.h.visible = this.h.active = (bl = this.C.active() && (!MenuPlayerPresentation.layout(this.n).visible() || this.b.accountOpacity() == 1.0));
+        this.h.visible = this.h.active = (bl = this.C.active());
         this.h.entrance(MenuEntrance.Pose.REST);
         this.h.setMessage((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())));
     }

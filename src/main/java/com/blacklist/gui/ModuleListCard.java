@@ -110,6 +110,7 @@ public final class ModuleListCard {
     }
 
     public static int headerWidth(int n) {
+        if (WyvernHud.active()) return 39 + BlacklistHud.textWidth(TITLE, 13) + 12 + BlacklistHud.textWidth(Integer.toString(n), 13) + 12;
         return 12 + BlacklistHud.textWidth(TITLE) + 12 + BlacklistHud.textWidth(Integer.toString(n)) + 6 + 14 + 12;
     }
 
@@ -139,7 +140,7 @@ public final class ModuleListCard {
     public static void draw(DrawContext drawContext, Layout layout, int n, int n2) {
         BlacklistHudLoadout.background(drawContext, n, n2, layout.width(), layout.height(), TITLE, ICON, true);
         String string = Integer.toString(layout.count());
-        BlacklistHud.text(drawContext, string, n + layout.width() - 26 - 6 - BlacklistHud.textWidth(string), HudText.centered(n2, 32.0, 13.0), -7697772);
+        BlacklistHud.text(drawContext, string, n + layout.width() - (WyvernHud.active() ? 12 : 32) - BlacklistHud.textWidth(string), HudText.centered(n2, 32.0, 13.0), -7697772);
         int n3 = layout.columns().size() == 1 ? layout.width() - 24 : layout.columnWidth();
         for (int i = 0; i < layout.columns().size(); ++i) {
             int n4 = n + 12 + i * (layout.columnWidth() + 14);

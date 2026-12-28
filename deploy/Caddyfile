@@ -1,0 +1,10 @@
+# Domain ile otomatik HTTPS:
+#   blacklist.gg {
+#     encode zstd gzip
+#     reverse_proxy app:8080
+#   }
+# Domain yokken (IP ile ilk açılış) aşağıdaki blok HTTP sunar:
+:80 {
+	encode zstd gzip
+	reverse_proxy app:8080
+}

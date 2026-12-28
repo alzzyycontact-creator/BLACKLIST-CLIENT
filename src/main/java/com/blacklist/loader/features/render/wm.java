@@ -4,7 +4,6 @@
  * Could not load the following classes:
  *  com.blacklist.loader.BaseSurvey
  *  com.blacklist.loader.BodyCurves
- *  com.blacklist.loader.BoneSpike
  *  com.blacklist.loader.ChamsModels
  *  com.blacklist.loader.CharacterBody
  *  com.blacklist.loader.CoinRing
@@ -64,7 +63,6 @@ package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.BaseSurvey;
 import com.blacklist.loader.BodyCurves;
-import com.blacklist.loader.BoneSpike;
 import com.blacklist.loader.ChamsModels;
 import com.blacklist.loader.CharacterBody;
 import com.blacklist.loader.CoinRing;
@@ -79,12 +77,10 @@ import com.blacklist.loader.EmotePlayback;
 import com.blacklist.loader.EntityHighlight;
 import com.blacklist.loader.EntityTracers;
 import com.blacklist.loader.FeatureBundle;
-import com.blacklist.loader.FriendPair;
 import com.blacklist.loader.GlyphField;
 import com.blacklist.loader.HandEcho;
 import com.blacklist.loader.HandFlames;
 import com.blacklist.loader.Headwear;
-import com.blacklist.loader.HugCompanion;
 import com.blacklist.loader.ImpactBursts;
 import com.blacklist.loader.JumpEffects;
 import com.blacklist.loader.KillFinishers;
@@ -143,7 +139,6 @@ import com.blacklist.loader.features.render.gu;
 import com.blacklist.loader.features.render.gw;
 import com.blacklist.loader.features.render.gx;
 import com.blacklist.loader.features.render.gy;
-import com.blacklist.loader.features.render.k;
 import com.blacklist.loader.features.render.o;
 import com.blacklist.loader.features.render.r0;
 import com.blacklist.loader.features.render.r3;
@@ -168,11 +163,9 @@ import com.blacklist.loader.features.render.w;
 import com.blacklist.loader.features.render.w1;
 import com.blacklist.loader.features.render.w2;
 import com.blacklist.loader.features.render.w4;
-import com.blacklist.loader.features.render.w6;
 import com.blacklist.loader.features.render.w9;
 import com.blacklist.loader.features.render.wc;
 import com.blacklist.loader.features.render.wh;
-import com.blacklist.loader.features.render.wr;
 import com.blacklist.loader.features.render.ws;
 import com.blacklist.loader.features.render.x;
 
@@ -304,9 +297,6 @@ implements FeatureBundle {
         if (clazz == WingPair.class) {
             return new rg();
         }
-        if (clazz == BoneSpike.class) {
-            return new k();
-        }
         if (clazz == BodyCurves.class) {
             return new g0();
         }
@@ -345,12 +335,6 @@ implements FeatureBundle {
         }
         if (clazz == TrainingDummy.class) {
             return new g4();
-        }
-        if (clazz == FriendPair.class) {
-            return new wr();
-        }
-        if (clazz == HugCompanion.class) {
-            return new w6();
         }
         return null;
     }

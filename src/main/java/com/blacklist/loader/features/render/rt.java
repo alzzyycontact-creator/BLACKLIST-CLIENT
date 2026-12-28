@@ -16,6 +16,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
+import com.blacklist.render.Render2D;
 import com.blacklist.render.UiOpacity;
 
 public final class rt
@@ -51,13 +52,20 @@ implements CrosshairPainter {
     public void draw(DrawContext drawContext, int n2, int n3, boolean bl, String string, int n4, int n5, CrosshairDrawing crosshairDrawing, int n6, boolean bl2, double d2, boolean bl3) {
         if ("BL Logo".equals(string)) {
             if (n6 >>> 24 == 0) return;
+            // Draw the real monogram from a texture instead of assembling letters out of
+            // rectangles. The shipped mark is a slanted BL whose B is built from bars and
+            // whose L is a heavy diagonal; stroke rectangles cannot reproduce that, which is
+            // why the old version read as two unrelated blocks. A texture also keeps the
+            // proportions right at every radius instead of re-deriving them each time.
+            int size = Math.max(8, n4 * 2);
+            int colour = UiOpacity.color(n6);
+            Identifier mark = Identifier.of("blacklist-client", "textures/gui/bl_logo.png");
             drawContext.getMatrices().pushMatrix();
             try {
-                drawContext.getMatrices().translate((float)n2, (float)n3);
-                if (d2 != 0.0) drawContext.getMatrices().rotate((float)d2);
-                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED,
-                    Identifier.of("blacklist-client", "textures/gui/logo.png"),
-                    -n4, -n4, 0.0f, 0.0f, n4 * 2, n4 * 2, 64, 64, 64, 64, UiOpacity.color(n6));
+                drawContext.getMatrices().translate((float) n2, (float) n3);
+                if (d2 != 0.0) drawContext.getMatrices().rotate((float) d2);
+                drawContext.drawTexture(RenderPipelines.GUI_TEXTURED, mark,
+                        -size / 2, -size / 2, 0.0f, 0.0f, size, size, size, size, colour);
             } finally { drawContext.getMatrices().popMatrix(); }
             return;
         }

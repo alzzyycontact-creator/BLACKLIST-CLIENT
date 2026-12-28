@@ -11,7 +11,6 @@ package com.blacklist.config;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.blacklist.config.SignatureMode;
 import com.blacklist.config.BlacklistPreset;
 import com.blacklist.config.SettingBinds;
 import com.blacklist.gui.ClickGuiMotion;
@@ -45,16 +44,33 @@ public final class MenuPreferences {
     public CinematicSettings.Quality menuQuality = CinematicSettings.Quality.HIGH;
     public double menuTime = 0.33;
     public boolean cinematicMenu = true;
+    public double mainMenuDonutX = .94;
+    public double mainMenuDonutY = .72;
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Panel Menu");
+    /** Classic stays the default; imported visual layouts reuse the same modules/settings. */
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Eclipse Menu");
     public String clickGuiLayout = "Classic Menu";
+    public boolean eclipsePlayerPreview = true;
+    public boolean eclipseFollowMouse = true;
+    public static final List<String> ECLIPSE_OPEN_ANIMATIONS = List.of("Eclipse", "Fade", "Tilt", "Slide", "Pop", "Zoom", "CRT");
+    public String eclipseAnimation = "Eclipse";
+    public int eclipseDuration = 320;
+    public String eclipseCloseAnimation = "Reverse";
+    public boolean homeFollowMouse = true;
+    public boolean homePlatform = true;
+    public static String normalizeLayout(String name) {
+        if (List.of("Eclipse Menu", "Nocturne Menu", "Panel Menu", "Cillops Panels", "Category Panels").contains(name == null ? "" : name)) return "Eclipse Menu";
+        return "Classic Menu";
+    }
+    public boolean eclipse() { return "Eclipse Menu".equals(normalizeLayout(clickGuiLayout)); }
+    public String openingAnimation() { return eclipse() ? eclipseAnimation : clickGuiAnimation; }
+    public int animationDuration() { return eclipse() ? eclipseDuration : clickGuiDuration; }
     static final int CLICK_GUI_LAYOUT_REVISION = 2;
-    /** Panel Menu column positions keyed by {@code ModuleCategory#name()}, written when a
-     * column is dragged; mutable so profile loads can clear and repopulate it. */
+    /** At most 32 persisted panel positions; old single-row packing resets on revision change. */
     public final Map<String, int[]> panelColumns = new java.util.HashMap<>();
-    static final int PANEL_COLUMNS_REVISION = 1;
+    static final int PANEL_COLUMNS_REVISION = 3;
     static final int PANEL_COLUMN_LIMIT = 10000;
     public String clickGuiAnimation = "Fade";
     public static final List<String> CLICK_GUI_CLOSE_ANIMATIONS = List.of("Reverse", "Shatter", "Crumble", "Slice", "Implode", "CRT");
@@ -93,7 +109,6 @@ public final class MenuPreferences {
     public boolean softParticles = true;
     public PostEffects.Quality effectsQuality = PostEffects.Quality.Medium;
     public String skySource = "World";
-    public SignatureMode signatureMode = new SignatureMode();
     public BlacklistPreset blacklistPreset = new BlacklistPreset();
     public SettingBinds settingBinds = new SettingBinds();
     private final Set<String> Q = new LinkedHashSet<String>();
@@ -174,7 +189,6 @@ public final class MenuPreferences {
     public void rename(String string, String string2) {
         Long l;
         Profiles.safeName(string2);
-        this.signatureMode.profileChanged(string, string2);
         this.blacklistPreset.profileChanged(string, string2);
         if (this.Q.remove(string)) {
             this.Q.add(string2);
@@ -206,6 +220,8 @@ public final class MenuPreferences {
         jsonObject.addProperty("menuQuality", this.menuQuality.name());
         jsonObject.addProperty("menuTime", (Number)this.menuTime);
         jsonObject.addProperty("cinematicMenu", Boolean.valueOf(this.cinematicMenu));
+        jsonObject.addProperty("mainMenuDonutX", this.mainMenuDonutX);
+        jsonObject.addProperty("mainMenuDonutY", this.mainMenuDonutY);
         jsonObject.addProperty("customMenu", Boolean.valueOf(this.customMenu));
         jsonObject.addProperty("discordPresence", Boolean.valueOf(this.discordPresence));
         jsonObject.addProperty("legitMode", Boolean.valueOf(this.legitMode));
@@ -215,7 +231,14 @@ public final class MenuPreferences {
         jsonObject.addProperty("skySource", this.skySource);
         jsonObject.addProperty("clickGuiLight", Boolean.valueOf(this.clickGuiLight));
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
-        jsonObject.addProperty("clickGuiLayout", this.clickGuiLayout);
+        jsonObject.addProperty("clickGuiLayout", normalizeLayout(this.clickGuiLayout));
+        jsonObject.addProperty("eclipsePlayerPreview", this.eclipsePlayerPreview);
+        jsonObject.addProperty("eclipseFollowMouse", this.eclipseFollowMouse);
+        jsonObject.addProperty("eclipseAnimation", this.eclipseAnimation);
+        jsonObject.addProperty("eclipseDuration", this.eclipseDuration);
+        jsonObject.addProperty("eclipseCloseAnimation", this.eclipseCloseAnimation);
+        jsonObject.addProperty("homeFollowMouse", this.homeFollowMouse);
+        jsonObject.addProperty("homePlatform", this.homePlatform);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
         JsonObject panelColumns = new JsonObject();
         this.panelColumns.forEach((category, position) -> {
@@ -259,7 +282,6 @@ public final class MenuPreferences {
         JsonArray jsonArray3 = new JsonArray();
         this.Y.forEach(arg_0 -> ((JsonArray)jsonArray3).add(arg_0));
         jsonObject.add("hudLocks", (JsonElement)jsonArray3);
-        jsonObject.add("signatureMode", (JsonElement)this.signatureMode.save());
         jsonObject.add("blacklistPreset", (JsonElement)this.blacklistPreset.save());
         jsonObject.add("settingBinds", (JsonElement)this.settingBinds.save());
         return jsonObject;
@@ -322,7 +344,7 @@ public final class MenuPreferences {
         }
         try {
             string2 = Profiles.text(jsonObject, "skySource", 16);
-            if (Set.of("World", "Shader").contains(string2)) {
+            if (Set.of("World", "Shader", "Vamp").contains(string2)) {
                 menuPreferences.skySource = string2;
             }
         }
@@ -348,6 +370,14 @@ public final class MenuPreferences {
         catch (RuntimeException runtimeException) {
             // empty catch block
         }
+        try {
+            double x = jsonObject.has("mainMenuDonutX") ? jsonObject.get("mainMenuDonutX").getAsDouble() : .94;
+            double y = jsonObject.has("mainMenuDonutY") ? jsonObject.get("mainMenuDonutY").getAsDouble() : .72;
+            if (Double.isFinite(x) && Double.isFinite(y)) {
+                menuPreferences.mainMenuDonutX = Math.clamp(x, 0, 1);
+                menuPreferences.mainMenuDonutY = Math.clamp(y, 0, 1);
+            }
+        } catch (RuntimeException ignored) { }
         try {
             if (jsonObject.has("cinematicMenu")) {
                 menuPreferences.cinematicMenu = Profiles.bool(jsonObject.get("cinematicMenu"));
@@ -390,18 +420,24 @@ public final class MenuPreferences {
             }
             if (jsonObject.has("clickGuiLayout") && layoutRev >= 1) {
                 string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
-                if (CLICK_GUI_LAYOUTS.contains(string2)) {
-                    menuPreferences.clickGuiLayout = string2;
-                } else if (layoutRev == 1 && "Cillops Panels".equals(string2)) {
-                    // Preserve an explicitly selected panel when upgrading.
-                    menuPreferences.clickGuiLayout = "Panel Menu";
-                }
-                // Older classic/glass/category layouts fall back to Classic Menu.
+                menuPreferences.clickGuiLayout = normalizeLayout(string2);
             }
         }
         catch (RuntimeException runtimeException) {
             // empty catch block
         }
+        try { menuPreferences.eclipsePlayerPreview = jsonObject.get("eclipsePlayerPreview").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try { menuPreferences.eclipseFollowMouse = jsonObject.get("eclipseFollowMouse").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try { menuPreferences.homeFollowMouse = jsonObject.get("homeFollowMouse").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try { menuPreferences.homePlatform = jsonObject.get("homePlatform").getAsBoolean(); } catch (RuntimeException ignored) { }
+        try {
+            String motion = jsonObject.get("eclipseAnimation").getAsString();
+            if (ECLIPSE_OPEN_ANIMATIONS.contains(motion)) menuPreferences.eclipseAnimation = motion;
+        } catch (RuntimeException ignored) { }
+        try { String close=jsonObject.get("eclipseCloseAnimation").getAsString();
+            if(CLICK_GUI_CLOSE_ANIMATIONS.contains(close)) menuPreferences.eclipseCloseAnimation=close;
+        } catch(RuntimeException ignored) { }
+        try { menuPreferences.eclipseDuration = Math.clamp(jsonObject.get("eclipseDuration").getAsInt(), 100, 1000); } catch (RuntimeException ignored) { }
         try {
             JsonObject panelColumns = jsonObject.has("panelColumns") ? jsonObject.getAsJsonObject("panelColumns") : null;
             int revision = 0;
@@ -704,15 +740,7 @@ public final class MenuPreferences {
         catch (RuntimeException runtimeException) {
             BlacklistLog.warn("Input", "Invalid setting shortcuts ignored: {}", runtimeException.toString());
         }
-        try {
-            String presetKey = jsonObject.has("signatureMode") ? "signatureMode" : "israelMode";
-            if (jsonObject.has(presetKey)) {
-                menuPreferences.signatureMode = SignatureMode.load(jsonObject.getAsJsonObject(presetKey));
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            BlacklistLog.warn("Signature Mode", "Invalid local preference ignored: {}", runtimeException.toString());
-        }
+        // Any signature-mode journal in an older file is simply not read any more.
         string = jsonObject.has("blacklistPreset") ? "blacklistPreset" : "moonMode";
         try {
             if (jsonObject.has(string)) {

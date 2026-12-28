@@ -136,7 +136,7 @@ public final class StreamProofRuntime {
         catch (OverlayWindow.UnsupportedPlatformException unsupportedPlatformException) {
             V = unsupportedPlatformException.getMessage();
             BlacklistLog.warn("StreamProof", "Stream Proof unavailable: {}; the client is drawn normally", V);
-            StreamProofRuntime.I("Stream Proof unavailable", V + ".");
+            StreamProofRuntime.I("Stream Proof NOT protecting capture", V + ". Client visuals are visible to capture.");
         }
         catch (RuntimeException | UnsatisfiedLinkError throwable) {
             RuntimeException runtimeException;
@@ -204,6 +204,11 @@ public final class StreamProofRuntime {
         u = List.of();
     }
 
+    /** Last frame actually presented by the native backend, not merely submitted. */
+    public static long presentedSequence() {
+        return G == null ? -1L : G.presentedSequence();
+    }
+
     public static boolean active() {
         return G != null;
     }
@@ -213,7 +218,7 @@ public final class StreamProofRuntime {
             return V != null ? "Unavailable: " + V : "";
         }
         String string = G.excludedFromDisplayCapture() ? "game, window, display" : "game, window";
-        return (bl ? "Hiding all (" : "Keeping visuals (") + string + ")";
+        return (bl ? "Overlay: hide all (" : "Overlay: keep visuals (") + string + "); verify recording";
     }
 
     private static void I(String string, String string2) {
@@ -290,6 +295,12 @@ public final class StreamProofRuntime {
 
     public static boolean hidingWorldEffects() {
         return Q;
+    }
+
+    /** Route an independent world batch without replaying the shared gizmo list. */
+    public static void worldOverlay(Runnable runnable) {
+        if (Q) h.effects(H, runnable);
+        else runnable.run();
     }
 
     public static void worldEffects(WorldRenderContext worldRenderContext, Runnable runnable) {

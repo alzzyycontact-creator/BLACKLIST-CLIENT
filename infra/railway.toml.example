@@ -1,0 +1,24 @@
+# TASLAK ÖRNEK — doğrudan railway.toml adıyla kullanmadan önce Railway tarafında doğrulayın.
+#
+# Önemli not (21.12.2026 itibarıyla güncel Railway dokümanı):
+# "Config as Code" (railway.toml / railway.json) deprecated durumda.
+# Yeni servisler bu yolla config alamıyor; mevcut dosyalar 2027-01-01'e kadar çalışıyor.
+# Tercih edilen yol: Dashboard ayarları veya Infrastructure as Code (.railway/railway.ts).
+# Kaynak: https://docs.railway.com/config-as-code ve https://docs.railway.com/infrastructure-as-code
+#
+# Bu dosya bir REFERANS taslağıdır: hangi ayarların gerekli olduğunu gösterir
+# (build, start, healthcheck). Backend dili seçilince build/start komutları güncellenecek.
+
+[build]
+builder = "RAILPACK"
+# buildCommand = "<backend build komutu buraya>"
+
+[deploy]
+# startCommand = "<backend start komutu buraya>"
+
+# Uygulama mutlaka /health endpoint'i sunmalı ve 2xx dönmeli.
+# Railway, yeni deployment'ı healthcheck geçene kadar aktif etmiyor.
+# Timeout varsayılanı 300 saniye.
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"

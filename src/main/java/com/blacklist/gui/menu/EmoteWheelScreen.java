@@ -68,22 +68,34 @@ public final class EmoteWheelScreen extends Screen {
         int cx = this.width / 2;
         int cy = this.height / 2;
 
+        // Every measurement below is scaled from the module's Wheel Scale setting, so a
+        // player on a small window can shrink the wheel instead of losing the outer tiles
+        // off the edge of the screen.
+        double scale = this.module.wheelScale.getValue();
+        double ring = RING * scale;
+        double outer = OUTER * scale;
+        int icon = Math.max(16, (int) Math.round(ICON * scale));
+        int litSize = icon + 8;
+
         GlassUi.backdrop(context, 0, 0, this.width, this.height);
 
         for (int slice = 0; slice < SLICES; ++slice) {
             double radians = Math.toRadians(slice * 45.0);
-            int sx = (int) Math.round(cx + Math.sin(radians) * RING);
-            int sy = (int) Math.round(cy - Math.cos(radians) * RING);
+            int sx = (int) Math.round(cx + Math.sin(radians) * ring);
+            int sy = (int) Math.round(cy - Math.cos(radians) * ring);
             boolean lit = slice == this.hovered;
             String label = slice < labels.size() ? labels.get(slice) : EmoteCatalog.EMPTY;
             EmoteCatalog.Entry entry = EmoteCatalog.find(label);
 
-            int plate = lit ? Theme.HOVER : Theme.PANEL;
-            int size = lit ? LIT_SIZE : ICON;
+            int plate = lit ? this.accent() : Theme.PANEL;
+            int size = lit ? litSize : icon;
             GlassUi.round(context, sx - size / 2, sy - size / 2, size, size, 8, plate);
             // The emote tiles are plates with the routine name only; the sprite
             // icons were removed at the owner's request.
             String shown = entry != null ? label : EmoteCatalog.EMPTY;
+            if (!this.module.showNames.getValue()) {
+                shown = "";
+            }
             if (lit) {
                 FontManager.uiDraw(context, shown,
                         cx - FontManager.uiWidth(shown, FontManager.Role.HELP) / 2,
@@ -98,8 +110,19 @@ public final class EmoteWheelScreen extends Screen {
         String hint = this.hovered >= 0 ? "Release to play" : "Point at an emote";
         FontManager.uiDraw(context, hint,
                 cx - FontManager.uiWidth(hint, FontManager.Role.HELP) / 2,
-                cy + (int) OUTER - 22, Theme.MUTED, FontManager.Role.HELP);
+                cy + (int) outer - 22, Theme.MUTED, FontManager.Role.HELP);
         super.render(context, mouseX, mouseY, delta);
+    }
+
+    /**
+     * The hovered tile plate, tinted by the Wheel Accent setting at the requested
+     * Wheel Opacity. Both are free-standing so the setting description stays honest.
+     */
+    private int accent() {
+        int rgb = this.module.wheelAccent.getValue() & 0xFFFFFF;
+        int alpha = (int) Math.round(this.module.wheelOpacity.getValue());
+        alpha = Math.max(0, Math.min(255, alpha));
+        return (alpha << 24) | rgb;
     }
 
     /** Close the wheel and play the slice under the pointer, if any. */

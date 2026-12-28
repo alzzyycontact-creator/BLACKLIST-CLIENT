@@ -45,9 +45,15 @@ public abstract class EchoHandMixin {
                 StreamProofRuntime.afterVanillaHand();
             }
         }
-        boolean bl4 = !gameRenderer.isRenderingPanorama() && HandChams.beforeHand();
-        boolean bl5 = !gameRenderer.isRenderingPanorama() && EchoHand.beforeHand();
-        boolean bl6 = !gameRenderer.isRenderingPanorama() && HandOutlineRenderer.beforeHand();
+        boolean glass = false;
+        try {
+            glass = !gameRenderer.isRenderingPanorama() && com.blacklist.module.modules.render.Glass.beginCapture();
+        } catch (RuntimeException failure) {
+            com.blacklist.module.modules.render.Glass.failSafe(failure);
+        }
+        boolean bl4 = !glass && !gameRenderer.isRenderingPanorama() && HandChams.beforeHand();
+        boolean bl5 = !glass && !gameRenderer.isRenderingPanorama() && EchoHand.beforeHand();
+        boolean bl6 = !glass && !gameRenderer.isRenderingPanorama() && HandOutlineRenderer.beforeHand();
         boolean bl7 = false;
         try {
             if (bl2) {
@@ -58,6 +64,10 @@ public abstract class EchoHandMixin {
             bl7 = true;
         }
         finally {
+            if(glass) {
+                try { com.blacklist.module.modules.render.Glass.endCapture(bl7); }
+                catch (RuntimeException failure) { com.blacklist.module.modules.render.Glass.failSafe(failure); }
+            }
             if (bl4) {
                 if (bl7) {
                     HandChams.afterHand();

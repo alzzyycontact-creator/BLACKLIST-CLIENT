@@ -31,7 +31,6 @@ import com.blacklist.loader.MenuPicture;
 import com.blacklist.loader.WingPair;
 import com.blacklist.module.modules.render.Capes;
 import com.blacklist.module.modules.render.ChinaHat;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.SkinChanger;
 import com.blacklist.module.modules.render.Wings;
 import com.blacklist.render.BitcoinRenderer;
@@ -39,7 +38,6 @@ import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.ParticleEmitter;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.Render3D;
-import com.blacklist.render.roblox.KorbloxLook;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -78,7 +76,7 @@ public final class MenuCosmetics {
 
     static List<ChinaHat.Preview> hats() {
         ChinaHat chinaHat = ChinaHat.getInstance();
-        if (chinaHat == null) {
+        if (chinaHat == null || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(chinaHat)) {
             I = null;
             return List.of();
         }
@@ -107,18 +105,8 @@ public final class MenuCosmetics {
         return bl2;
     }
 
-    static boolean headless() {
-        HeadlessKorblox headlessKorblox = HeadlessKorblox.getInstance();
-        return headlessKorblox != null && headlessKorblox.previewHeadless() || MenuCosmetics.hats().stream().anyMatch(ChinaHat.Preview::hidesHead);
-    }
-
-    static KorbloxLook korblox() {
-        HeadlessKorblox headlessKorblox = HeadlessKorblox.getInstance();
-        return headlessKorblox == null ? null : headlessKorblox.previewLook();
-    }
-
     static double rise(List<ChinaHat.Preview> list, Wings.Preview preview) {
-        double d = 0.0;
+        double d = com.blacklist.render.vamp.ExpandedVisuals.menuRise();
         for (ChinaHat.Preview preview2 : list) {
             d = Math.max(d, preview2.rise() + 0.05);
         }
@@ -129,7 +117,7 @@ public final class MenuCosmetics {
     }
 
     static double halfSpan(List<ChinaHat.Preview> list, Wings.Preview preview) {
-        double d = 0.0;
+        double d = com.blacklist.render.vamp.ExpandedVisuals.menuHalfSpan();
         for (ChinaHat.Preview preview2 : list) {
             d = Math.max(d, preview2.radius() + 0.05);
         }
@@ -163,10 +151,6 @@ public final class MenuCosmetics {
     }
 
     Frame frame(Identifier identifier, List<ChinaHat.Preview> list, Wings.Preview preview, MenuPlayerPresentation.Pose pose, PlayerCapeModel playerCapeModel) {
-        return this.frame(identifier, list, preview, false, null, pose, playerCapeModel);
-    }
-
-    Frame frame(Identifier identifier, List<ChinaHat.Preview> list, Wings.Preview preview, boolean bl, KorbloxLook korbloxLook, MenuPlayerPresentation.Pose pose, PlayerCapeModel playerCapeModel) {
         WingPair.MenuFrame menuFrame = null;
         if (playerCapeModel == null) {
             identifier = null;
@@ -179,17 +163,18 @@ public final class MenuCosmetics {
             preview = null;
         }
         String string = list.isEmpty() ? "none" : String.join((CharSequence)"+", list.stream().map(ChinaHat.Preview::label).toList());
-        String string2 = String.valueOf(identifier == null ? "-" : identifier) + "|" + string + "|" + (preview == null ? "-" : (preview.dragon() ? "dragon" : "luminous")) + "|" + bl + "|" + String.valueOf(korbloxLook == null ? "-" : Integer.valueOf(korbloxLook.legs()));
+        String string2 = String.valueOf(identifier) + "|" + string + "|" + (preview == null ? "none" : preview.dragon() ? "dragon" : "luminous");
         if (!string2.equals(this.m)) {
             this.m = string2;
-            BlacklistLog.info("Menu", "Account model cosmetics: cape={}, hats={}, wings={}, headless={}, korblox={}", identifier == null ? "none" : identifier, string, preview == null ? "none" : (preview.dragon() ? "Ender Dragon" : "Luminous"), bl, korbloxLook == null ? "none" : (korbloxLook.right() && korbloxLook.left() ? "both legs" : (korbloxLook.right() ? "right leg" : "left leg")));
+            BlacklistLog.info("Menu", "Account cosmetics: cape={}, hats={}, wings={}", identifier, string,
+                    preview == null ? "none" : preview.dragon() ? "dragon" : "luminous");
         }
-        if (identifier == null && list.isEmpty() && preview == null && !bl && korbloxLook == null) {
+        if (identifier == null && list.isEmpty() && preview == null && !MenuModelExtras.replacement() && MenuModelExtras.sideSpan()==0 && !com.blacklist.render.vamp.ExpandedVisuals.menuCosmeticsActive()) {
             return null;
         }
         int n = preview == null ? 0 : Wings.primary(preview.first(), preview.second(), (double)f / 20.0);
         int n2 = preview == null ? 0 : Wings.secondary(preview.first(), preview.second(), (double)f / 20.0);
-        return new Frame(playerCapeModel, identifier, list, preview, n, n2, preview == null ? null : menuFrame, f, bl, korbloxLook);
+        return new Frame(playerCapeModel, identifier, list, preview, n, n2, preview == null ? null : menuFrame, f);
     }
 
     public static void submit(PlayerSkinGuiElementRenderState playerSkinGuiElementRenderState, Matrix4fc matrix4fc, MatrixStack matrixStack, VertexConsumerProvider.Immediate immediate) {
@@ -203,6 +188,8 @@ public final class MenuCosmetics {
             return;
         }
         Frame frame = menuPlayerModel.cosmetics();
+        MenuModelExtras.body(matrixStack,immediate);
+        MenuModelExtras.companions(matrixStack);
         try {
             if (frame != null) {
                 MenuCosmetics.s(menuPlayerModel, frame, matrix4fc, matrixStack, immediate);
@@ -221,19 +208,10 @@ public final class MenuCosmetics {
         Object object;
         Wings.Preview preview;
         MenuPicture.Native native_;
-        KorbloxLook korbloxLook;
         if (frame.cape() != null) {
             frame.capeModel().setAngles(menuPlayerModel.state());
             frame.capeModel().render(matrixStack, immediate.getBuffer(RenderLayers.entitySolid((Identifier)frame.cape())), 0xF000F0, OverlayTexture.DEFAULT_UV);
             immediate.draw();
-        }
-        if ((korbloxLook = frame.korblox()) != null) {
-            if (korbloxLook.right()) {
-                HeadlessKorblox.renderLeg(matrixStack, immediate, menuPlayerModel.rightLeg(), korbloxLook, 0xF000F0, OverlayTexture.DEFAULT_UV, false);
-            }
-            if (korbloxLook.left()) {
-                HeadlessKorblox.renderLeg(matrixStack, immediate, menuPlayerModel.leftLeg(), korbloxLook, 0xF000F0, OverlayTexture.DEFAULT_UV, true);
-            }
         }
         MenuPicture.Native native_2 = native_ = (preview = frame.wings()) != null && preview.dragon() && frame.wingFrame() != null ? frame.wingFrame().dragon(preview.size(), preview.dragonColor(), 0xF000F0) : null;
         if (native_ != null) {
@@ -258,11 +236,14 @@ public final class MenuCosmetics {
             menuPlayerModel.head().applyTransform(hatStack);
             MenuCosmetics.hats(recorder, matrix4f, hatStack.peek().getPositionMatrix(), frame.hats(), (double)frame.age() / 20.0, MenuCosmetics.T());
         }
-        if ((preview = frame.wings()) != null && !preview.dragon() && frame.wingFrame() != null) {
+        if ((preview = frame.wings()) != null && !preview.dragon() && frame.wingFrame() != null && !com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(Wings.getInstance())) {
             MatrixStack matrixStack = new MatrixStack();
             matrixStack.peek().getPositionMatrix().set((Matrix4fc)matrix4f);
             menuPlayerModel.body().applyTransform(matrixStack);
             frame.wingFrame().luminous(recorder, matrixStack.peek().getPositionMatrix(), frame.age(), preview.size(), frame.primary(), frame.secondary());
+        }
+        for (float[] quad : com.blacklist.render.vamp.ExpandedVisuals.captureCosmetics()) {
+            for (int k=0;k<4;k++) recorder.modelVertex(matrix4f,quad[k*4],quad[k*4+1],quad[k*4+2],Float.floatToRawIntBits(quad[k*4+3]));
         }
     }
 
@@ -288,7 +269,7 @@ public final class MenuCosmetics {
         y = -1;
     }
 
-    record Frame(PlayerCapeModel capeModel, Identifier cape, List<ChinaHat.Preview> hats, Wings.Preview wings, int primary, int secondary, WingPair.MenuFrame wingFrame, float age, boolean headless, KorbloxLook korblox) {
+    record Frame(PlayerCapeModel capeModel, Identifier cape, List<ChinaHat.Preview> hats, Wings.Preview wings, int primary, int secondary, WingPair.MenuFrame wingFrame, float age) {
         float walking() {
             return this.wingFrame == null ? 0.0f : this.wingFrame.walking();
         }

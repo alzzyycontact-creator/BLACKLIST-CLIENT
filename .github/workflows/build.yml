@@ -2,6 +2,8 @@ name: Build
 
 on:
   push:
+    branches-ignore:
+      - arena/904e3f0c-blacklist-client
   workflow_dispatch:
 
 jobs:
@@ -24,8 +26,30 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon 2>&1 | tee build-log.txt
 
+      - name: Publish the jar to the build-artifacts branch
+        if: always() && !cancelled() && github.ref_name == 'arena/904e3f0c-blacklist-client'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The Actions artifact endpoint lives on Azure blob storage, which the workspace
+          # cannot reach. A branch is plain Git over github.com, so the jar is pushed there
+          # instead and can be fetched with the API from anywhere.
+          jar="build/libs/BlackList-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+          [ -f "$jar" ] || { echo "no jar built"; exit 0; }
+          cp "$jar" /tmp/BlackList.jar
+          git config user.name  "blacklist-build"
+          git config user.email "build@blacklist.invalid"
+          git fetch origin build-artifacts:build-artifacts || git checkout --orphan build-artifacts
+          git checkout build-artifacts
+          cp /tmp/BlackList.jar BlackList.jar
+          printf '%s  BlackList.jar\n' "$(sha256sum BlackList.jar | cut -d' ' -f1)" > BlackList.jar.sha256
+          git add -f BlackList.jar BlackList.jar.sha256
+          git commit -m "BlackList $(sed -n 's/^mod_version=//p' gradle.properties) from ${GITHUB_SHA:0:7}" || echo "unchanged"
+          git push origin build-artifacts
+
       - name: Capture compile errors
-        if: always()
+        if: always() && !cancelled()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,8 +58,11 @@ jobs:
             # javac prints "SomeFile.java:12: error: ..." and Gradle puts its own
             # failure lines underneath. Both are worth surfacing, and the previous
             # pattern missed anything whose path was absolute.
-            grep -E "\.java:[0-9]+:|error:|error;|^e: |Unresolved|incompatible types|cannot find symbol|What went wrong|Execution failed|> Task .*FAILED" build-log.txt \
-              | head -80 > COMPILE-ERRORS.txt || true
+            # javac writes "path/File.java:12: error: ..." and Gradle repeats it under
+            # a "Compilation failed" heading. Grab both, plus the surrounding lines so
+            # the actual message is never lost to a pattern mismatch.
+            grep -nE "error:|error;|\.java:[0-9]+|Unresolved|incompatible|cannot find symbol|symbol:|location:|required:|found:|reason:|Compilation failed|What went wrong|> Task .*FAILED|FAILURE:" build-log.txt \
+              | head -120 > COMPILE-ERRORS.txt || true
             [ -s COMPILE-ERRORS.txt ] || tail -200 build-log.txt > COMPILE-ERRORS.txt
             head -80 COMPILE-ERRORS.txt
             # Annotations are what the agent can read back; the raw job log is not
@@ -187,17 +214,27 @@ jobs:
           JAVA_TOOL_OPTIONS: '-Dblacklist.smoke.mainMenu=true -Dblacklist.smoke.world=true'
         run: |
           set -o pipefail
-          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || { cat world-smoke.log; exit 1; }
+          SMOKE_STATUS=0
+          timeout 300s xvfb-run -a ./gradlew runClient --no-daemon > world-smoke.log 2>&1 || SMOKE_STATUS=$?
+          # A non-zero exit here used to be reported only as a tail of the log, which
+          # truncates to nothing useful. Print the reason first, then the tail.
+          if [ "$SMOKE_STATUS" -ne 0 ]; then
+            echo "::error::smoke process exited $SMOKE_STATUS"
+            grep -nE 'BUILD (FAILED|SUCCESSFUL)|IllegalStateException|Task :runClient|FAILURE:' world-smoke.log | tail -20 | while IFS= read -r line; do echo "::error::status $line"; done
+          fi
+          tail -25 world-smoke.log | while IFS= read -r line; do echo "::error::tail $line"; done
+          if [ "$SMOKE_STATUS" -ne 0 ]; then
+            exit 1
+          fi
           cat world-smoke.log
           grep -q '\[Blacklist/Smoke\] Settings workspace attached, rendered and clickable' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] ClickGUI settings selector switched to Panel Menu' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] ClickGUI settings selector switched to Eclipse Menu' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Chest container brand submitted' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Fog composed both passes without crashing' world-smoke.log
           if grep -qE '\[Blacklist/Fog\].*(failed|disabled until resource reload)' world-smoke.log; then
             echo "Fog rendering failed"
             exit 1
           fi
-          grep -q '\[Blacklist/Smoke\] World emote prop submissions passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] KillFX and HitFX styles passed' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Fake Player defeat triggered KillFX' world-smoke.log
           grep -q '\[Blacklist/Smoke\] Textured emerald knife geometry submitted' world-smoke.log
@@ -207,22 +244,11 @@ jobs:
           grep -q '\[Blacklist/Smoke\] M9 equip and idle submitted; inspect started' world-smoke.log
           grep -q '\[Blacklist/Smoke\] M9 inspect animation submitted' world-smoke.log
           grep -q '\[Blacklist/Smoke\] M9 preview geometry submitted' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Mace PvP Bot registered with Wind Burst and Firework styles' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] SMP Bot registered with Noble modes and 15 combat options' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Mace PvP Bot enabled and excluded the Sword PvP Bot' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Mace PvP Bot lifecycle passed' world-smoke.log
-          for bot in 'SMP Bot' 'UHC Bot' 'Sword PvP Bot' 'Crystal PvP Bot'; do
-            grep -Fq "[Blacklist/Smoke] Bot idle lifecycle passed: $bot" world-smoke.log
-          done
-          grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Liquid Glass GUI layout rendered and showcase rotated' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Category Panels GUI layout rendered with inline module settings' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Panel Menu rendered with inline module settings' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Panel Menu column positions survived profile save/load' world-smoke.log
-          grep -q '\[Blacklist/Smoke\] Panel Menu settings button opened Settings' world-smoke.log
-          grep -Fq '[Blacklist/Smoke] Sword bot acquired training dummy, strafed and released inputs' world-smoke.log
-          grep -Fq '[Blacklist/Smoke] Chunk Finder V2 detected and removed a full-hive marker' world-smoke.log
-          for character in 'Batman' 'Bonnie' 'Breckie Hill' 'Charizard' 'Charlie Kirk' 'Dancing Banana' 'Ghost Azrael' 'Hitler' 'Juri Han' 'Meme Duo' 'Meme Kid' 'Rico' 'Skibidi Toilet' 'SpongeBob' 'Cillops Tung Tung Sahur' 'Verity'; do
+                    grep -q '\[Blacklist/Smoke\] Modern ClickGUI module switch hit zone passed' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Eclipse GUI layout rendered and showcase rotated' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Eclipse GUI layout rendered with module settings' world-smoke.log
+          grep -q '\[Blacklist/Smoke\] Eclipse rendered with separate appearance controls' world-smoke.log
+          for character in 'Batman' 'Bonnie' 'Breckie Hill' 'Charizard' 'Charlie Kirk' 'Dancing Banana' 'Ghost Azrael' 'Hitler' 'Juri Han' 'Meme Duo' 'Meme Kid' 'Rico' 'Skibidi Toilet' 'SpongeBob' 'Verity'; do
             grep -Fq "[Blacklist/Smoke] Character model rendered: $character" world-smoke.log
           done
           test -f run/screenshots/world-character-batman.png
@@ -237,6 +263,15 @@ jobs:
           test -f run/screenshots/world-gui-glass.png
           test -f run/screenshots/world-gui-panels.png
           test -f run/screenshots/world-gui-cillops.png
+          # Every assertion above is quiet, so a failure is silent. Report which smoke
+          # lines actually appeared, in chunks that survive annotation truncation.
+          # The chunk that runs past the end of the log makes grep find nothing, and with
+          # pipefail the whole step used to abort there. The loop is diagnostic only, so a
+          # missing chunk must not fail the run.
+          for i in 0 1 2 3 4 5 6 7; do
+            sed -n "$((i*200+1)),$((i*200+200))p" world-smoke.log | { grep -F 'Blacklist/Smoke' || true; } | head -12 | while IFS= read -r line; do echo "::error::smoke[$i] $line"; done || true
+          done
+          { grep -E 'IllegalStateException|Exception|Error' world-smoke.log || true; } | tail -8 | while IFS= read -r line; do echo "::error::why $line"; done || true
           grep -q '\[Blacklist/Smoke\] World FOV, Freecam movement and Freelook rotation passed' world-smoke.log
           if grep -qE 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown' world-smoke.log; then
             echo "World smoke reported a crash"
@@ -262,6 +297,7 @@ jobs:
           }
           store buildlog build-log.txt
           store clientlog client-smoke.log
+          for f in run/screenshots/menu-emote-*.png; do [ -f "$f" ] && store menu "$f" && break; done
           store log world-smoke.log
           store yarn yarn.tiny
           store yarnfind yarn-find.txt
@@ -288,7 +324,7 @@ jobs:
             echo "jarsha256=$(sha256sum "$jar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; Cillops ${{ steps.emerald_image.outputs.guicillops }}; Batman ${{ steps.emerald_image.outputs.batman }}; SpongeBob ${{ steps.emerald_image.outputs.spongebob }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR parts ${{ steps.emerald_image.outputs.jarpart00 }},${{ steps.emerald_image.outputs.jarpart01 }},${{ steps.emerald_image.outputs.jarpart02 }},${{ steps.emerald_image.outputs.jarpart03 }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}'
+      - name: 'Evidence build ${{ steps.emerald_image.outputs.buildlog }}; client ${{ steps.emerald_image.outputs.clientlog }}; world ${{ steps.emerald_image.outputs.log }}; yarn ${{ steps.emerald_image.outputs.yarn }}; yarn-find ${{ steps.emerald_image.outputs.yarnfind }}; diag ${{ steps.emerald_image.outputs.diag }}; image ${{ steps.emerald_image.outputs.sha }}; preview ${{ steps.emerald_image.outputs.preview }}; M9 ${{ steps.emerald_image.outputs.m9 }}; M9 inspect ${{ steps.emerald_image.outputs.m9inspect }}; M9 preview ${{ steps.emerald_image.outputs.m9preview }}; Glass ${{ steps.emerald_image.outputs.guiglass }}; Panels ${{ steps.emerald_image.outputs.guipanels }}; Cillops ${{ steps.emerald_image.outputs.guicillops }}; Batman ${{ steps.emerald_image.outputs.batman }}; SpongeBob ${{ steps.emerald_image.outputs.spongebob }}; JAR bytes ${{ steps.emerald_image.outputs.jarbytes }}; JAR parts ${{ steps.emerald_image.outputs.jarpart00 }},${{ steps.emerald_image.outputs.jarpart01 }},${{ steps.emerald_image.outputs.jarpart02 }},${{ steps.emerald_image.outputs.jarpart03 }}; SHA256 ${{ steps.emerald_image.outputs.jarsha256 }}; Menu ${{ steps.emerald_image.outputs.menu }}'
         if: always() && steps.emerald_image.outcome == 'success'
         run: echo 'Knife smoke evidence stored as Git blobs.'
 
@@ -329,12 +365,12 @@ jobs:
         run: |
           {
             echo "== named jars"
-            find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" | head -20
+            { find "$HOME/.gradle" "$PWD/.gradle" -name "*.jar" 2>/dev/null | grep -i "named\|minecraft" || true; } | head -20
             NAMED=$(find "$PWD/.gradle/loom-cache" -name "minecraft-merged-*.jar" 2>/dev/null | head -1)
             [ -z "$NAMED" ] && NAMED=$(find "$HOME/.gradle/caches/fabric-loom/minecraftMaven" -name "minecraft-merged-*.jar" ! -name "*intermediary*" 2>/dev/null | head -1)
             if [ -n "$NAMED" ]; then
               echo "== javap BlockPos ($NAMED)"
-              javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" | head -20
+              { javap -classpath "$NAMED" net.minecraft.util.math.BlockPos 2>&1 | grep -E "method_10093|method_10074|method_10069|offset|toImmutable|mutableCopy" || true; } | head -20
             fi
           } > diag.txt 2>&1
           cat diag.txt

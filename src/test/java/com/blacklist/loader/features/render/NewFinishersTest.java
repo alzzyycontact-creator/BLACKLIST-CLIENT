@@ -12,7 +12,7 @@ class NewFinishersTest {
         Vec3d middle = NewFinishers.arc(a, b, .5);
         assertTrue(middle.y > (a.y + b.y) / 2);
         for (int i = 0; i < 2; i++) {
-            var style = i == 0 ? w3.j.SOUL_ARC : w3.j.PORTAL_HAND;
+            var style = i == 0 ? w3.j.SOUL_ARC : w3.j.SOUL_BURST;
             var effect = new w3(style, a, 0, 0, 1);
             for (int tick = 0; tick < 45; tick++) for (int part = 0; part < 6; part++) {
                 Vec3d point = effect.Y(part, tick / 10.0, 0, h.W).W();

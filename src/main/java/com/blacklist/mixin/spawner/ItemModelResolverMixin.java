@@ -16,21 +16,15 @@ package com.blacklist.mixin.spawner;
 import com.blacklist.spawner.SpawnerHooks;
 import net.minecraft.client.item.ItemModelManager;
 import net.minecraft.item.ItemStack;
-import net.minecraft.component.ComponentType;
-import net.minecraft.component.DataComponentTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(value={ItemModelManager.class})
 public abstract class ItemModelResolverMixin {
-    @Redirect(method={"update"}, at={@At(value="INVOKE", target="Lnet/minecraft/item/ItemStack;get(Lnet/minecraft/component/ComponentType;)Ljava/lang/Object;")})
-    private Object fakeElytra$replaceModelLookup(ItemStack itemStack, ComponentType<?> componentType) {
-        if (componentType != DataComponentTypes.ITEM_MODEL) {
-            return itemStack.get(componentType);
-        }
-        return SpawnerHooks.modelStack(itemStack).get(DataComponentTypes.ITEM_MODEL);
+    @ModifyVariable(method={"update"}, at={@At(value="HEAD")}, argsOnly=true, ordinal=0)
+    private ItemStack blacklist$modelArgument(ItemStack stack) {
+        return SpawnerHooks.modelStack(stack);
     }
 
     @ModifyVariable(method={"clearAndUpdate"}, at={@At(value="HEAD")}, argsOnly=true, ordinal=0)

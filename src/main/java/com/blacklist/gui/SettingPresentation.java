@@ -22,9 +22,6 @@ import com.blacklist.module.modules.combat.AutoCrystal;
 import com.blacklist.module.modules.combat.AutoTrap;
 import com.blacklist.module.modules.combat.RodSwap;
 import com.blacklist.module.modules.combat.aura.Aura;
-import com.blacklist.module.modules.finding.BaseFinder;
-import com.blacklist.module.modules.finding.ChunkFinderModule;
-import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.render.AmbientParticles;
 import com.blacklist.module.modules.render.Animations;
 import com.blacklist.module.modules.render.AstralWeaponTrails;
@@ -41,7 +38,6 @@ import com.blacklist.module.modules.render.EchoHand;
 import com.blacklist.module.modules.render.FlameHands;
 import com.blacklist.module.modules.render.GuiAnimation;
 import com.blacklist.module.modules.render.HandChams;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.HitFX;
 import com.blacklist.module.modules.render.HitSounds;
 import com.blacklist.module.modules.render.HudModule;
@@ -90,6 +86,8 @@ public final class SettingPresentation {
             if (module2 instanceof CustomSky) {
                 CustomSky customSky = (CustomSky)module2;
                 arrayList.addAll(SettingPresentation.J(customSky));
+            } else if(module2 instanceof com.blacklist.module.modules.render.ShaderSkies) {
+                arrayList.add(new Group("Shader appearance",skyControls.appearance()));
             } else {
                 Module object2 = skyControls.appearanceOwner();
                 if (object2 instanceof SkyShader) {
@@ -214,13 +212,6 @@ public final class SettingPresentation {
             object = (Wings)module;
             arrayList.add(new Group("Wearers", ((Wings)object).wearerSettings(), true));
             arrayList.add(new Group("Appearance", ((Wings)object).appearanceSettings()));
-        }
-        if (module instanceof HeadlessKorblox) {
-            object = (HeadlessKorblox)module;
-            arrayList.add(new Group("Wearers", List.of(((HeadlessKorblox)object).self, ((HeadlessKorblox)object).others), true));
-            arrayList.add(new Group("Headless head", List.of(((HeadlessKorblox)object).headless, ((HeadlessKorblox)object).hideHelmets)));
-            arrayList.add(new Group("Korblox leg", List.of(((HeadlessKorblox)object).korblox, ((HeadlessKorblox)object).leg, ((HeadlessKorblox)object).length, ((HeadlessKorblox)object).thickness)));
-            arrayList.add(new Group("Spike colors", List.of(((HeadlessKorblox)object).hipColor, ((HeadlessKorblox)object).tipColor, ((HeadlessKorblox)object).glow)));
         }
         if (module instanceof ChinaHat) {
             object = (ChinaHat)module;
@@ -408,16 +399,6 @@ public final class SettingPresentation {
             arrayList.add(new Group("Appearance", ((BlockOverlay)object).appearanceSettings()));
             arrayList.add(new Group("Animation", ((BlockOverlay)object).motionSettings()));
         }
-        if (module instanceof ChunkFinderModule) {
-            object = (ChunkFinderModule)module;
-            arrayList.add(new Group("Detection", ((ChunkFinderModule)object).detectionSettings()));
-            if (object instanceof BaseFinder) {
-                arrayList.add(new Group("Diagnostics", ((BaseFinder)object).diagnosticSettings()));
-            }
-            arrayList.add(new Group("Scanning", ((ChunkFinderModule)object).scanSettings()));
-            arrayList.add(new Group("Markers", ((ChunkFinderModule)object).markerSettings()));
-            arrayList.add(new Group("Alerts", ((ChunkFinderModule)object).alertSettings()));
-        }
         if (module instanceof BotPanel) {
             object = (BotPanel)((Object)module);
             for (BotPanel.Group group : ((BotPanel)object).settingGroups()) {
@@ -432,11 +413,6 @@ public final class SettingPresentation {
         if (module instanceof BlacklistMaparts) {
             object = (BlacklistMaparts)module;
             arrayList.add(new Group("Display", ((BlacklistMaparts)object).displaySettings()));
-        }
-        if (module instanceof LightDebug) {
-            object = (LightDebug)module;
-            arrayList.add(new Group("Scanning", ((LightDebug)object).scanSettings()));
-            arrayList.add(new Group("Appearance", ((LightDebug)object).visualSettings()));
         }
         if (module instanceof StorageESP) {
             object = (StorageESP)module;
@@ -478,10 +454,12 @@ public final class SettingPresentation {
         for (Group group : arrayList) {
             set.addAll(group.settings());
         }
+        List<Setting<?>> expanded=module.getSettings().stream().filter(setting->setting.getName().startsWith("Expanded ")||setting.getName().equals("Visual Source")).toList();
+        if(!expanded.isEmpty()) { arrayList.add(new Group("Expanded visuals",expanded));set.addAll(expanded); }
         list = module.getSettings().stream().filter(setting -> !set.contains(setting)).toList();
         if (!list.isEmpty()) {
             String var5_12;
-            if (module instanceof BaseFinder || module instanceof StorageESP) {
+            if (module instanceof StorageESP) {
                 var5_12 = "Appearance";
             } else if (arrayList.isEmpty()) {
                 var5_12 = "Settings";

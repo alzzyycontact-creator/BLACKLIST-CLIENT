@@ -10,6 +10,8 @@
  */
 package com.blacklist.gui;
 
+import com.blacklist.module.modules.render.HudModule;
+
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
 import com.blacklist.control.InputBinding;
@@ -89,7 +91,7 @@ extends WorkspaceView {
     }
 
     void section(String string) {
-        this.P = List.of("Interface", "HUD", "Account", "Updates").contains(string) ? string : "Interface";
+        this.P = List.of("Interface", "Eclipse", "Home", "HUD", "Account", "Updates").contains(string) ? string : "Interface";
     }
 
     @Override
@@ -107,7 +109,7 @@ extends WorkspaceView {
         this.J = null;
         this.O = null;
         this.title = this.P.equals("Interface") ? "GUI Settings" : this.P;
-        for (String string : new String[]{"Interface", "HUD", "Account", "Updates"}) {
+        for (String string : new String[]{"Interface", "Eclipse", "Home", "HUD", "Account", "Updates"}) {
             this.tab(string.equals("Interface") ? "GUI Settings" : string, this.P.equals(string), () -> {
                 if (this.P.equals(string)) {
                     return;
@@ -124,6 +126,8 @@ extends WorkspaceView {
                 this.I();
                 break;
             }
+            case "Eclipse": { this.eclipseSettings(); break; }
+            case "Home": { this.homeSettings(); break; }
             case "HUD": {
                 this.O();
                 break;
@@ -158,6 +162,17 @@ extends WorkspaceView {
 
     private void V() {
         this.d.begin(this::S);
+        this.add(new SectionHeading("Fake Player — KillFX testing"));
+        this.text(() -> "Fake Player now has Immortal, starting Health, optional Auto Respawn with delay and a separate Respawn Key. Disable Immortal and remove the offhand totem to test deaths. Dummy attacks stay local and trigger both Classic and Expanded KillFX.");
+        this.add(new SectionHeading("Glass, unified Sky & home character"));
+        this.text(() -> "Glass: one module with independent Hands and Body controls, frosted blur, tint and edge glow. Sky: Classic, Blacklist and Vamp shader skies share one selector. Existing sky profiles remain supported.");
+        this.text(() -> "Home: throw physics and the resting character now share one fitted scale and floor, preventing the character from shifting down after returning or reopening the menu.");
+        this.add(new SectionHeading("Visuals & Eclipse"));
+        this.text(() -> "Added: expanded visual renderers; Angel, Demon and Energy in Wings; ground ripples in JumpFX; original hit and kill effect choices in their existing modules.");
+        this.text(() -> "New visuals: Mist, Fireflies, Firefly Swarm, Cyber, Halo, Shield, Constellation, Aurora, Petals, Lanterns, Stardust, Grid, Energy and Footsteps.");
+        this.text(() -> "Integrated: cone headwear, target reticle and patterned Player Trail use their existing modules; select Visual Source / Expanded. Opening choices include Fade, Tilt, Slide, Pop, Zoom and CRT.");
+        this.text(() -> "Fixed: cosmetic-aware Eclipse preview sizing, player model and companion previews. Removed the duplicate Cillops Tung Tung Sahur character; old profiles migrate to the original character.");
+        this.text(() -> "Settings: Classic and Eclipse transitions are separate, including closing effects. Expanded visuals use normal profile settings; Classic remains the default for existing profiles.");
         this.value("Version", () -> ClientVersion.VERSION);
         this.value("New version", MenuServices::updateOfferedVersion);
         this.r.put((Component)this.content.getLast(), () -> !MenuServices.updateOfferedVersion().isEmpty());
@@ -234,8 +249,45 @@ extends WorkspaceView {
         this.L.add(new AppearanceGroup(appearancePanel, List.of(componentArray)));
     }
 
+    private boolean appearanceSection() { return List.of("Interface", "Eclipse", "Home").contains(this.P); }
+    private void eclipseSettings() {
+        var prefs = MenuServices.preferences();
+        BooleanSetting preview = new BooleanSetting("Character preview", "Show your real skin and equipped cosmetics beside the category pane", prefs.eclipsePlayerPreview);
+        preview.onChange(v -> r(() -> prefs.eclipsePlayerPreview = v));
+        BooleanSetting follow = new BooleanSetting("Follow mouse", "Turn the head toward the pointer; dragging still rotates the body", prefs.eclipseFollowMouse);
+        follow.onChange(v -> r(() -> prefs.eclipseFollowMouse = v));
+        G("Character", "Eclipse-only preview controls.", new SettingControl(preview), new SettingControl(follow));
+        ModeSetting motion = new ModeSetting("Transition", "How Eclipse enters; independent of the Classic layout", prefs.eclipseAnimation, MenuPreferences.ECLIPSE_OPEN_ANIMATIONS.toArray(String[]::new));
+        motion.onChange(v -> r(() -> prefs.eclipseAnimation = v));
+        NumberSetting speed = new NumberSetting("Duration", "Eclipse opening and closing duration in milliseconds", prefs.eclipseDuration, 100, 1000, 10);
+        speed.onChange(v -> r(() -> prefs.eclipseDuration = v.intValue()));
+        ModeSetting close = new ModeSetting("Close", "How Eclipse leaves; independent of Classic", prefs.eclipseCloseAnimation, MenuPreferences.CLICK_GUI_CLOSE_ANIMATIONS.toArray(String[]::new));
+        close.onChange(v -> r(() -> prefs.eclipseCloseAnimation = v));
+        G("Eclipse close", "Only used by the Eclipse layout.",new SettingControl(close));
+        G("Eclipse transition", "Separate from the Classic animation. Global reduced motion is respected.", new SettingControl(motion), new SettingControl(speed));
+        Button open = new Button("Use Eclipse Menu", () -> r(() -> prefs.clickGuiLayout = "Eclipse Menu"));
+        G("Layout", "Compact categories, two-column modules and native module settings.", open);
+    }
+    private void homeSettings() {
+        var prefs = MenuServices.preferences();
+        BooleanSetting follow = new BooleanSetting("Follow mouse", "Let the home character look toward the pointer", prefs.homeFollowMouse);
+        follow.onChange(v -> r(() -> prefs.homeFollowMouse = v));
+        BooleanSetting platform = new BooleanSetting("Character platform", "Draw the purple-rimmed stage below the home character", prefs.homePlatform);
+        platform.onChange(v -> r(() -> prefs.homePlatform = v));
+        G("Home character", "Only affects the title screen, not in-game models.", new SettingControl(follow), new SettingControl(platform));
+        BooleanSetting cinematic = new BooleanSetting("Cinematic entrance", "Play the logo and character entrance", prefs.cinematicMenu);
+        cinematic.onChange(v -> r(() -> prefs.cinematicMenu = v));
+        BooleanSetting motion = new BooleanSetting("Interface motion", "Disable for reduced motion across all menus", prefs.motion);
+        motion.onChange(v -> r(() -> prefs.motion = v));
+        G("Entrance", "Shared backdrop, logo impact and staggered home buttons.", new SettingControl(cinematic), new SettingControl(motion));
+    }
+
     private void I() {
         MenuPreferences menuPreferences = MenuServices.preferences();
+        ModeSetting menu = new ModeSetting("Menu", "Classic rail or the compact Eclipse category menu",
+                menuPreferences.clickGuiLayout, MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
+        menu.onChange(value -> { this.r(() -> menuPreferences.clickGuiLayout = value);this.build(); });
+        this.G("ClickGUI Layout", "Separate layouts; all share the same modules, settings and profiles.", new SettingControl(menu));
         this.G("Main color", "Choose the main GUI theme.", new ThemeChoice(() -> menuPreferences.clickGuiLight, bl -> this.r(() -> {
             menuPreferences.clickGuiLight = bl;
         })));
@@ -261,19 +313,20 @@ extends WorkspaceView {
             Theme.accent = n;
             colorSetting.setValue(n);
         }), new SettingControl(colorSetting), new SettingControl(colorSetting2), new SettingControl(booleanSetting), button);
-        ModeSetting modeSetting = new ModeSetting("Open", "How the GUI appears", menuPreferences.clickGuiAnimation, (String[])ClickGuiMotion.OPEN.toArray(String[]::new));
+        boolean eclipse=menuPreferences.eclipse();
+        ModeSetting modeSetting = new ModeSetting("Open", "How the selected menu appears", menuPreferences.openingAnimation(), (eclipse?MenuPreferences.ECLIPSE_OPEN_ANIMATIONS:ClickGuiMotion.OPEN).toArray(String[]::new));
         modeSetting.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiAnimation = string;
+            if(eclipse) menuPreferences.eclipseAnimation=string;else menuPreferences.clickGuiAnimation = string;
         }));
-        ModeSetting modeSetting2 = new ModeSetting("Close", "How the GUI leaves. Reverse plays the opening backwards; the others break the window apart. Reduced motion always uses Reverse", menuPreferences.clickGuiCloseAnimation, (String[])MenuPreferences.CLICK_GUI_CLOSE_ANIMATIONS.toArray(String[]::new));
+        ModeSetting modeSetting2 = new ModeSetting("Close", "How the GUI leaves. Reverse plays the opening backwards; the others break the window apart. Reduced motion always uses Reverse", eclipse?menuPreferences.eclipseCloseAnimation:menuPreferences.clickGuiCloseAnimation, (String[])MenuPreferences.CLICK_GUI_CLOSE_ANIMATIONS.toArray(String[]::new));
         modeSetting2.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiCloseAnimation = string;
+            if(eclipse) menuPreferences.eclipseCloseAnimation=string;else menuPreferences.clickGuiCloseAnimation = string;
         }));
-        NumberSetting numberSetting = new NumberSetting("Speed", "Opening and closing duration in milliseconds. Breaking effects take about twice as long", menuPreferences.clickGuiDuration, 100.0, 1000.0, 10.0);
+        NumberSetting numberSetting = new NumberSetting("Speed", "Opening and closing duration in milliseconds. Breaking effects take about twice as long", menuPreferences.animationDuration(), 100.0, 1000.0, 10.0);
         numberSetting.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiDuration = d.intValue();
+            if(eclipse) menuPreferences.eclipseDuration=d.intValue();else menuPreferences.clickGuiDuration = d.intValue();
         }));
-        this.G("Animation", "GUI open/close animations.", new SettingControl(modeSetting), new SettingControl(modeSetting2), new SettingControl(numberSetting));
+        this.G(eclipse?"Eclipse animation":"Classic animation", "Only changes the selected menu; the other layout keeps its own values.", new SettingControl(modeSetting), new SettingControl(modeSetting2), new SettingControl(numberSetting));
         NumberSetting numberSetting2 = new NumberSetting("Opacity", "Window and navigation opacity", menuPreferences.clickGuiOpacity * 100.0, 0.0, 100.0, 1.0);
         numberSetting2.onChange(d -> this.r(() -> {
             menuPreferences.clickGuiOpacity = d / 100.0;
@@ -338,10 +391,6 @@ extends WorkspaceView {
             PostEffects.radius = d.floatValue();
         });
         this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
-        ModeSetting layoutSetting = new ModeSetting("Menu", "Choose Classic Menu or Panel Menu", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
-        layoutSetting.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiLayout = string;
-        }));
         KeybindSetting keybindSetting = new KeybindSetting("ClickUI keybind", "Open or close ClickUI with a key or a middle or side mouse button. Escape/Delete clears the binding; right click restores Right Shift.", 344).withoutPrimaryButtons();
         keybindSetting.setValue(MenuServices.getClickUiKey());
         keybindSetting.onChange(MenuServices::setClickUiKey);
@@ -351,7 +400,7 @@ extends WorkspaceView {
         }));
         Button button2 = new Button("Reset scale", () -> numberSetting8.setValue(80.0));
         button2.outlined = true;
-        this.G("ClickGUI", "Menu, shortcut and size of the client interface.", new SettingControl(layoutSetting), new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
+        this.G("ClickGUI", "Shortcut and size of the client interface.", new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
         BooleanSetting booleanSetting5 = new BooleanSetting("Custom main menu", "Use the client title screen and menu backgrounds instead of vanilla", menuPreferences.customMenu);
         booleanSetting5.onChange(bl -> {
             this.r(() -> {
@@ -401,7 +450,7 @@ extends WorkspaceView {
     @Override
     protected boolean layoutCustomContent() {
         int n;
-        if (!this.P.equals("Interface") || this.L.isEmpty()) {
+        if (!appearanceSection() || this.L.isEmpty()) {
             return false;
         }
         int n2 = this.contentRight - this.contentLeft - 16;
@@ -457,6 +506,8 @@ extends WorkspaceView {
     private void O() {
         String string2 = this.title = this.Q == null ? "HUD overlays" : "HUD / " + HudOverlay.label(this.Q.id);
         if (this.Q == null) {
+            HudModule hud = HudModule.getInstance();
+            if (hud != null) this.add(new SettingControl(hud.style));
             this.command("Open HUD editor", () -> this.host.openHudEditor());
             this.text("Use Editor for placement and previews. Chat dragging remains available.");
             for (HudOverlay.Element object2 : HudOverlay.editable()) {
@@ -595,7 +646,7 @@ extends WorkspaceView {
     protected void layout() {
         this.A();
         super.layout();
-        this.contentRight = this.P.equals("Interface") ? this.frame.right() : Math.min(this.frame.right(), this.contentLeft + 440);
+        this.contentRight = appearanceSection() ? this.frame.right() : Math.min(this.frame.right(), this.contentLeft + 440);
         this.layoutContent();
     }
 

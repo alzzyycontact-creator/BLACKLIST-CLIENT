@@ -32,6 +32,12 @@ public final class TimeChangerThinPilot
 implements ClientModInitializer {
     public void onInitializeClient() {
         LoaderWorkspace loaderWorkspace = LoaderWorkspace.get();
+        // The workspace is built by the bootstrap entrypoint, which can fail and report
+        // the reason. When it did, this entrypoint used to throw a NullPointerException
+        // that buried the real cause; step aside instead so the log keeps the first error.
+        if (loaderWorkspace == null) {
+            return;
+        }
         TimeChanger timeChanger = loaderWorkspace.time();
         TimeChangerPilot timeChangerPilot = new TimeChangerPilot(timeChanger::isRuntimeActive);
         TimeChanger.useStreamedTransform(timeChangerPilot::current);

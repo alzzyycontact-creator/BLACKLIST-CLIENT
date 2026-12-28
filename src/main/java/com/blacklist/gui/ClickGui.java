@@ -16,7 +16,6 @@
  */
 package com.blacklist.gui;
 
-import com.blacklist.config.SignatureMode;
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
 import com.blacklist.control.InputBinding;
@@ -49,6 +48,7 @@ import com.blacklist.gui.menu.MenuMotion;
 import com.blacklist.gui.menu.MenuPopupMotion;
 import com.blacklist.gui.menu.PlayerAvatar;
 import com.blacklist.module.Module;
+import com.blacklist.module.modules.render.CustomBackground;
 import com.blacklist.platform.ClientVersion;
 import com.blacklist.render.Animation;
 import com.blacklist.render.ColorUtil;
@@ -125,7 +125,6 @@ implements WorkspaceHost {
     private final Animation t = new Animation(1.0);
     private TextField Y;
     private Button m;
-    private Button z;
     private Button B;
     private final PlayerAvatar A = new PlayerAvatar();
     private final Animation T = new Animation(0.0);
@@ -247,11 +246,6 @@ implements WorkspaceHost {
         }
 
         @Override
-        public void toggleSignatureMode() {
-            ClickGui.this.U();
-        }
-
-        @Override
         public void closeGui() {
             ClickGui.this.close();
         }
@@ -259,6 +253,120 @@ implements WorkspaceHost {
 
     private boolean isModern() {
         return ModernGuiController.isModernLayout(MenuServices.preferences());
+    }
+
+    /** A native shortcut destination, without restoring an unrelated saved page. */
+    public static ClickGui category(Screen parent, ModuleCategory category) {
+        ClickGui gui = new ClickGui(parent);
+        gui.n = true;
+        gui.R = category;
+        gui.e = "Modules";
+        gui.modern.showCategory();
+        return gui;
+    }
+
+    public static ClickGui reviewScene(String layout, ModuleCategory category, String query, String selection, boolean settings, boolean home) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        MenuServices.preferences().clickGuiLayout = layout;
+        ClickGui gui = new ClickGui();
+        gui.n = true;
+        gui.R = category;
+        gui.F = query;
+        gui.i = selection.isEmpty() ? null : MenuServices.getModule(selection);
+        gui.modern.reviewHome(home);
+        if (settings) { gui.e = "Settings"; gui.J.section("Interface"); }
+        if (gui.i != null) gui.modern.expandForSmoke(gui.i);
+        return gui;
+    }
+
+    public void reviewSettingsSection(String section) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        this.J.section(section); this.J.build();
+    }
+
+    void reviewOpenInspector(String name) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        modern.reviewOpenInspector(MenuServices.getModule(name));
+    }
+
+    boolean reviewCategoryIs(ModuleCategory category) { return this.R == category; }
+
+    public void reviewPanelInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        var target = this.modern.reviewFirstPanelModule();
+        boolean before = target.module().isEnabled();
+        var point = this.H.transformPosition((float)target.x(), (float)target.y(), new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() == before) throw new IllegalStateException("Panel toggle input did not reach module");
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() != before) throw new IllegalStateException("Panel toggle could not restore state");
+        BlacklistLog.info("Review", "Real transformed panel toggle input passed");
+    }
+
+    public void reviewVampInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        var target = this.modern.reviewFirstVampModule();
+        boolean before = target.module().isEnabled();
+        var point = this.H.transformPosition((float)target.x(), (float)target.y(), new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() == before) throw new IllegalStateException("Vamp card toggle failed");
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (target.module().isEnabled() != before) throw new IllegalStateException("Vamp card did not restore");
+        BlacklistLog.info("Review", "Vamp reference proportions and real card-toggle input passed");
+    }
+
+    public void reviewDedicatedSettingsInput(boolean eclipse) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        var control = (com.blacklist.gui.component.SettingControl)this.J.content.stream()
+                .filter(c -> c instanceof com.blacklist.gui.component.SettingControl s && s.smokeBooleanNamed("Follow mouse")).findFirst().orElseThrow();
+        this.J.smokeReveal(control);
+        var prefs = MenuServices.preferences();
+        boolean before = eclipse ? prefs.eclipseFollowMouse : prefs.homeFollowMouse;
+        var point = this.H.transformPosition(control.x + control.width - 14f, control.y + control.height / 2f, new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if ((eclipse ? prefs.eclipseFollowMouse : prefs.homeFollowMouse) == before) throw new IllegalStateException("Dedicated follow-mouse control did not toggle");
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if ((eclipse ? prefs.eclipseFollowMouse : prefs.homeFollowMouse) != before) throw new IllegalStateException("Dedicated follow-mouse control did not restore");
+        BlacklistLog.info("Review", "Dedicated {} settings pointer input passed", eclipse ? "Eclipse" : "Home");
+    }
+
+    public void reviewSettingsInput() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        this.J.layout();
+        var choice = this.J.content.stream().filter(c -> c instanceof com.blacklist.gui.component.ThemeChoice).findFirst().orElseThrow();
+        this.J.smokeReveal(choice);
+        boolean before = MenuServices.preferences().clickGuiLight;
+        var point = this.H.transformPosition(choice.x + choice.width * (before ? .75f : .25f), choice.y + 15f, new Vector2f());
+        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (MenuServices.preferences().clickGuiLight == before) throw new IllegalStateException("Settings theme input failed");
+        var restore = this.H.transformPosition(choice.x + choice.width * (before ? .25f : .75f), choice.y + 15f, new Vector2f());
+        click = new Click(restore.x, restore.y, new net.minecraft.client.input.MouseInput(0, 0));
+        this.mouseClicked(click, false); this.mouseReleased(click);
+        if (MenuServices.preferences().clickGuiLight != before) throw new IllegalStateException("Settings theme did not restore");
+        BlacklistLog.info("Review", "Real transformed Settings theme input passed in {}", MenuServices.preferences().clickGuiLayout);
+    }
+
+    public void reviewVerifyBounds() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        if (this.settingsWorkspaceVisible()) {
+            WorkspaceView view = this.J;
+            if (view.contentLeft < view.frame.left() || view.contentRight > view.frame.right()
+                    || view.contentTop < view.frame.top() + 30 || view.contentBottom <= view.contentTop)
+                throw new IllegalStateException("Settings content outside its frame");
+            for (var tab : view.tabs) {
+                if (view.showTitle() && view.titleY() < tab.y + tab.height + 2)
+                    throw new IllegalStateException("Settings title overlaps tabs");
+            }
+            for (var component : view.content) {
+                if (component.visible && (component.x < view.frame.contentX()
+                        || component.x + component.width > view.frame.right()))
+                    throw new IllegalStateException("Settings control is horizontally clipped: " + component.getClass().getSimpleName());
+            }
+        }
     }
 
     public void smokeModernShowcase() {
@@ -269,48 +377,25 @@ implements WorkspaceHost {
         this.modern.expandForSmoke(module);
     }
 
-    /** Verify that Panel Menu provides a path back to the shared settings workspace. */
-    public void smokePanelSettingsButton() {
-        if (!Boolean.getBoolean("blacklist.smoke.world") || !ModernGuiController.isCillopsLayout(MenuServices.preferences()))
-            throw new IllegalStateException("Panel settings smoke unavailable");
-        var point = this.H.transformPosition(this.modern.windowX() + this.modern.windowWidth() - 38f,
-                this.modern.windowY() + 15f, new Vector2f());
-        var click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(0, 0));
-        this.mouseClicked(click, false);
-        this.mouseReleased(click);
-        if (!settingsWorkspaceVisible()) throw new IllegalStateException("Panel Menu settings button did not open Settings");
-        BlacklistLog.info("Smoke", "Panel Menu settings button opened Settings");
-    }
-
     /** Open the new bot's inspector for the world screenshot coverage. */
     public void smokeMaceBotSettings() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Mace settings smoke unavailable");
         this.modern.smokeOpenMaceBotSettings();
     }
 
-    /** Verify that Panel Menu columns dragged in the UI survive a profile save/load. */
-    public void smokePanelColumnsPersist() {
-        if (!Boolean.getBoolean("blacklist.smoke.world") || this.modern == null) throw new IllegalStateException("Panel columns smoke unavailable");
-        this.modern.smokeDragFirstColumn();
-        var prefs = MenuServices.preferences();
-        com.google.gson.JsonObject saved = prefs.save();
-        var loaded = com.blacklist.config.MenuPreferences.load(saved);
-        // int[] values are compared by content: Map.equals would compare identities.
-        if (!prefs.panelColumns.keySet().equals(loaded.panelColumns.keySet())) {
-            throw new IllegalStateException("Panel Menu column categories did not survive save/load");
-        }
-        for (var entry : prefs.panelColumns.entrySet()) {
-            if (!java.util.Arrays.equals(entry.getValue(), loaded.panelColumns.get(entry.getKey()))) {
-                throw new IllegalStateException("Panel Menu column positions did not survive save/load: " + entry.getKey());
-            }
-        }
-        if (prefs.panelColumns.isEmpty()) {
-            throw new IllegalStateException("Panel Menu columns were never persisted after a drag");
-        }
-        BlacklistLog.info("Smoke", "Panel Menu column positions survived profile save/load");
+    /** Exercise the rendered switch hit zone through the real GUI transform. */
+    public boolean smokeNocturneHome() {
+        return Boolean.getBoolean("blacklist.smoke.world") && this.isModern() && this.modern.smokeNocturneHome();
     }
 
-    /** Exercise the rendered switch hit zone through the real GUI transform. */
+    public void smokeClickFirstCategory() {
+        if (Boolean.getBoolean("blacklist.smoke.world") && this.isModern()) this.modern.smokeClickFirstCategory();
+    }
+
+    public void smokeOpenModulesPage() {
+        if (Boolean.getBoolean("blacklist.smoke.world") && this.isModern()) this.modern.smokeOpenModulesPage();
+    }
+
     public void smokeModernModuleInput() {
         if (!Boolean.getBoolean("blacklist.smoke.world") || !this.isModern()) throw new IllegalStateException("Modern input smoke unavailable");
         Module module = this.modern.smokeModuleToggleTarget();
@@ -356,6 +441,15 @@ implements WorkspaceHost {
     public static ClickGui marketplace(Screen screen2) {
         ClickGui clickGui = ClickGui.configs(screen2, null, false);
         clickGui.S = true;
+        return clickGui;
+    }
+
+    /** Open the modules page preset to a category (used by the home Cosmetics chip). */
+    public static ClickGui atCategory(Screen screen2, ModuleCategory category) {
+        ClickGui clickGui = new ClickGui(screen2);
+        clickGui.n = true;
+        clickGui.e = "Modules";
+        clickGui.R = category;
         return clickGui;
     }
 
@@ -427,13 +521,13 @@ implements WorkspaceHost {
         this.mouseClicked(menuClick, false); this.mouseReleased(menuClick);
         this.J.layout();
         if (!menu.popupOpen()) throw new IllegalStateException("ClickGUI menu selector did not open");
-        var panelPoint = this.H.transformPosition(menu.smokeOptionX(), menu.smokeOptionY(1), new Vector2f());
+        var panelPoint = this.H.transformPosition(menu.smokeOptionX(), menu.smokeOptionY(com.blacklist.config.MenuPreferences.CLICK_GUI_LAYOUTS.indexOf("Eclipse Menu")), new Vector2f());
         var panelClick = new Click(panelPoint.x, panelPoint.y, new net.minecraft.client.input.MouseInput(0, 0));
         this.mouseClicked(panelClick, false); this.mouseReleased(panelClick);
-        if (!"Panel Menu".equals(MenuServices.preferences().clickGuiLayout))
-            throw new IllegalStateException("ClickGUI menu selector did not select Panel Menu");
+        if (!"Eclipse Menu".equals(MenuServices.preferences().clickGuiLayout))
+            throw new IllegalStateException("ClickGUI menu selector did not select Eclipse Menu");
         MenuServices.preferences().clickGuiLayout = "Classic Menu";
-        BlacklistLog.info("Smoke", "ClickGUI settings selector switched to Panel Menu");
+        BlacklistLog.info("Smoke", "ClickGUI settings selector switched to Eclipse Menu");
     }
 
     public static ClickGui hud(Screen screen2, HudOverlay.Element element) {
@@ -494,13 +588,13 @@ implements WorkspaceHost {
     }
 
     private int C() {
-        return MenuServices.preferences().clickGuiDuration;
+        return MenuServices.preferences().animationDuration();
     }
 
     private ClickGuiExit d() {
         Object object;
         MenuPreferences menuPreferences = MenuServices.preferences();
-        String string = menuPreferences.clickGuiCloseAnimation;
+        String string = menuPreferences.eclipse() ? menuPreferences.eclipseCloseAnimation : menuPreferences.clickGuiCloseAnimation;
         if (string.equals("Reverse") || !menuPreferences.motion) {
             return null;
         }
@@ -508,13 +602,15 @@ implements WorkspaceHost {
         float f = this.H.m00();
         Vector2f vector2f = this.H.transformPosition((float)this.h.left(), (float)this.h.top(), new Vector2f());
         arrayList.add(new ClickGuiExit.Window(vector2f.x, vector2f.y, (float)this.h.width() * f, (float)this.h.height() * f, (float)Theme.RADIUS_WINDOW * f));
-        if (this.i != null && this.O == null && this.h.detachedInspector() && this.t() > 0.5) {
+        if (!this.isModern() && this.i != null && this.O == null && this.h.detachedInspector() && this.t() > 0.5) {
             object = this.h.moduleInspector(this.K);
             Vector2f vector2f2 = this.H.transformPosition((float)((WorkspaceLayout)object).inspectorX(), (float)((WorkspaceLayout)object).top(), new Vector2f());
             arrayList.add(new ClickGuiExit.Window(vector2f2.x, vector2f2.y, (float)(((WorkspaceLayout)object).right() - ((WorkspaceLayout)object).inspectorX()) * f, (float)((WorkspaceLayout)object).height() * f, (float)Theme.RADIUS_WINDOW * f));
         }
-        object = this.H.transformPosition((float)this.h.sidebarX(), (float)this.h.top(), new Vector2f());
-        arrayList.add(new ClickGuiExit.Window(((Vector2f)object).x, ((Vector2f)object).y, 124.0f * f, (float)this.h.height() * f, (float)Theme.RADIUS_WINDOW * f));
+        if(!this.isModern()) {
+            object = this.H.transformPosition((float)this.h.sidebarX(), (float)this.h.top(), new Vector2f());
+            arrayList.add(new ClickGuiExit.Window(((Vector2f)object).x, ((Vector2f)object).y, 124.0f * f, (float)this.h.height() * f, (float)Theme.RADIUS_WINDOW * f));
+        }
         return ClickGuiExit.begin(string, arrayList, this.C());
     }
 
@@ -787,9 +883,6 @@ implements WorkspaceHost {
             if (FontManager.uiWidth(button.label, FontManager.Role.NAVIGATION) <= n) continue;
             BlacklistLog.debug("GUI", "Sidebar name '{}' is shortened to fit {} units", button.label, n);
         }
-        this.z = new Button("Signature Mode", this::U);
-        this.z.quiet = true;
-        this.controls.add(this.z);
         this.Y = new TextField("Search modules...", string -> {
             this.F = string;
             this.c = 0;
@@ -861,18 +954,6 @@ implements WorkspaceHost {
             button.lineRow = true;
             button.favoriteSpace = true;
             button.moduleRow = true;
-            // Bots carry the item they fight with, the way the Cillops bot page does.
-            // Every other page keeps its glyph so the list does not become a wall of items.
-            if (object instanceof com.blacklist.module.modules.bot.NobleBotModule bot) {
-                net.minecraft.item.ItemStack botItem = bot.botIcon();
-                if (!botItem.isEmpty()) {
-                    button.itemIcon = botItem;
-                }
-                String code = bot.botCode();
-                if (!code.isEmpty()) {
-                    button.subtitle = code;
-                }
-            }
             button.toggleAction = () -> {
                 object.toggle();
                 GuiSounds.play(object.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
@@ -919,19 +1000,6 @@ implements WorkspaceHost {
         return true;
     }
 
-    private void U() {
-        SignatureMode signatureMode = MenuServices.preferences().signatureMode;
-        boolean bl = MenuServices.setSignatureMode(!signatureMode.enabled());
-        if (!bl) {
-            this.p = "Signature Mode could not be changed. Click to retry; see the client log.";
-            BlacklistLog.warn("GUI", "Signature Mode toggle failed; local restore state retained for recovery", new Object[0]);
-        } else if (this.p.startsWith("Signature Mode")) {
-            this.p = "";
-        }
-        if (this.i != null && this.O == null) {
-            this.X.refreshSettings();
-        }
-    }
 
 
 
@@ -982,15 +1050,16 @@ implements WorkspaceHost {
             this.w = clickGuiViewport;
             BlacklistLog.debug("GUI", "ClickGUI size {}%: workspace {}x{} / factor {}", Math.round(menuPreferences.clickGuiScale * 100.0), this.w.width(), this.w.height(), Float.valueOf(this.w.scale()));
         }
-        double d = this.T.to(this.u ? 0.0 : 1.0, menuPreferences.clickGuiDuration);
+        if (!menuPreferences.motion) this.T.reset(this.u ? 0 : 1);
+        double d = this.T.to(this.u ? 0.0 : 1.0, menuPreferences.animationDuration());
         if (this.isModern()) {
-            int slideY = menuPreferences.clickGuiAnimation.equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0;
+            int slideY = menuPreferences.openingAnimation().equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0;
             this.h = this.modern.computeHostFrame().offset(0, slideY);
             this.modern.layout();
             return;
         }
         this.K = this.o.to(this.e.equals("Modules") && this.i != null && !this.D ? 1.0 : 0.0, 270);
-        this.h = (this.e.equals("Modules") ? this.H(this.K) : WorkspaceLayout.calculate(this.w.width(), this.w.height(), this.K)).offset(0, menuPreferences.clickGuiAnimation.equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0);
+        this.h = (this.e.equals("Modules") ? this.H(this.K) : WorkspaceLayout.calculate(this.w.width(), this.w.height(), this.K)).offset(0, menuPreferences.openingAnimation().equals("Slide") ? (int)Math.round((1.0 - d) * 8.0) : 0);
         if (this.h.catalog() != this.N) {
             this.N = this.h.catalog();
             this.V = true;
@@ -1016,9 +1085,6 @@ implements WorkspaceHost {
         n = this.h.accountSize();
         this.B.bounds(n5, this.h.accountY() - 4, n6);
         this.B.height = n + 8;
-        this.z.bounds(this.h.presetLeft(), this.h.themeSwitchY(), this.h.presetWidth());
-        this.z.height = this.h.themeSwitchHeight();
-        this.z.moduleActive = MenuServices.preferences().signatureMode.enabled();
         this.Y.visible = this.e.equals("Modules");
         this.Y.bounds(this.h.contentX(), this.h.top() + 12, (this.h.catalog() ? this.h.moduleListRight(this.K) : this.h.right()) - this.h.contentX());
         this.Y.height = 26;
@@ -1109,10 +1175,10 @@ implements WorkspaceHost {
         if (!bl) {
             ClickGui.S(drawContext, this.width, this.height, d, menuPreferences);
         }
-        this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.clickGuiAnimation, d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
+        this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.openingAnimation(), d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
         if (this.M != null) {
             object = this.u ? this.M.drawn() : this.M.update(System.nanoTime(), this.client.getOverlay() == null && this.client.isWindowFocused(), MenuServices.menuPopupAllowed());
-            this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)((MenuMotion.Pose)object).matrix((double)this.w.width() / 2.0, (double)this.w.height() / 2.0)).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.clickGuiAnimation, d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
+            this.H.set((Matrix3x2fc)this.w.transform()).mul((Matrix3x2fc)((MenuMotion.Pose)object).matrix((double)this.w.width() / 2.0, (double)this.w.height() / 2.0)).mul((Matrix3x2fc)ClickGuiMotion.transform(menuPreferences.openingAnimation(), d, (double)this.h.left() + (double)this.h.width() / 2.0, (double)this.h.top() + (double)this.h.height() / 2.0));
         }
         object = this.K(n, n2);
         n = Math.round(((Vector2f)object).x);
@@ -1123,10 +1189,10 @@ implements WorkspaceHost {
         drawContext.getMatrices().mul((Matrix3x2fc)this.H);
         try (Theme.Scope scope = Theme.workspace(menuPreferences.clickGuiLight, bl ? 1.0 : menuPreferences.clickGuiOpacity, menuPreferences.clickGuiGradient, menuPreferences.clickGuiLook());
              FontManager.ClickScope clickScope = FontManager.clickScope();
-             UiOpacity uiOpacity = UiOpacity.push(ClickGuiMotion.opacity(menuPreferences.clickGuiAnimation, d));){
+             UiOpacity uiOpacity = UiOpacity.push(ClickGuiMotion.opacity(menuPreferences.openingAnimation(), d));){
             if (this.isModern()) {
                 this.modern.render(drawContext, n, n2, f, d);
-                double d3 = ClickGuiMotion.flash(menuPreferences.clickGuiAnimation, d);
+                double d3 = ClickGuiMotion.flash(menuPreferences.openingAnimation(), d);
                 if (d3 > 0.01) {
                     RoundedUi.round(drawContext, this.modern.windowX(), this.modern.windowY(), this.modern.windowWidth(), this.modern.windowHeight(), Theme.RADIUS_WINDOW + 2, ColorUtil.alpha(-1, d3));
                 }
@@ -1140,7 +1206,6 @@ implements WorkspaceHost {
             }
             GlassUi.backdrop(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height());
             GlassUi.edge(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height());
-            this.z.render(drawContext, this.p() != null && this.p().modal() ? -1 : n, n2);
             if (this.O != null) {
                 this.O.render(drawContext, n, n2, f);
             } else {
@@ -1164,7 +1229,13 @@ implements WorkspaceHost {
                             this.y.get(button).render(drawContext, n4, n2);
                         }
                         if (this.G.isEmpty() && !this.V()) {
-                            String n5 = this.R == ModuleCategory.FAVORITES && this.F.isBlank() ? "Star a module to add it here." : "No matches";
+                            // Name the empty page. "No matches" alone left the player
+                            // unsure whether the search failed or the page was empty.
+                            String n5 = this.R == ModuleCategory.FAVORITES && this.F.isBlank()
+                                    ? "Star a module to add it here."
+                                    : this.F.isBlank()
+                                            ? "Nothing in " + this.R.label + " yet"
+                                            : "No matches in " + this.R.label + " for \"" + this.F + "\"";
                             FontManager.uiDraw(drawContext, FontManager.uiEllipsis(n5, this.p2() - this.h.contentX() - 16), this.h.moduleListLeft(this.L) + 8, this.h.bodyTop() + 12, Theme.MUTED);
                         }
                     }
@@ -1245,15 +1316,12 @@ implements WorkspaceHost {
             if (!this.p.isBlank()) {
                 var18_37 = this.p;
             }
-            if (var18_33.isBlank() && (this.z.contains(n, n2) || this.z.focused && this.z.keyboardFocus)) {
-                var18_37 = "Temporary cosmetic preset. Off restores your previous choices.";
-            }
             int n6 = this.h.profileLeft();
             String string7 = "Profile: " + MenuServices.getActiveProfile();
             FontManager.uiDraw(drawContext, FontManager.uiEllipsis(string7, this.h.profileWidth(), FontManager.Role.HELP), n6, this.h.profileY(), Theme.MUTED, FontManager.Role.HELP);
             FontManager.uiDraw(drawContext, FontManager.uiEllipsis((String)var18_37, this.h.helpWidth(), FontManager.Role.HELP), this.h.helpLeft(), this.h.helpY(), this.p.isBlank() ? Theme.MUTED : -24915, FontManager.Role.HELP);
             this.L(drawContext, n3, n2);
-            double d3 = ClickGuiMotion.flash(menuPreferences.clickGuiAnimation, d);
+            double d3 = ClickGuiMotion.flash(menuPreferences.openingAnimation(), d);
             if (d3 > 0.01) {
                 RoundedUi.round(drawContext, this.h.left(), this.h.top(), this.h.width(), this.h.height(), Theme.RADIUS_WINDOW, ColorUtil.alpha(-1, d3));
                 RoundedUi.round(drawContext, this.h.sidebarX(), this.h.top(), 124.0f, this.h.height(), Theme.RADIUS_WINDOW, ColorUtil.alpha(-1, d3));
@@ -1355,6 +1423,11 @@ implements WorkspaceHost {
     }
 
     private static void S(DrawContext drawContext, int n, int n2, double d, MenuPreferences menuPreferences) {
+        CustomBackground customBackground = CustomBackground.getInstance();
+        if (customBackground != null && customBackground.active()) {
+            customBackground.drawCover(drawContext, n, n2, d);
+            return;
+        }
         int n3 = ColorUtil.alpha(-16777216, menuPreferences.clickGuiDim);
         switch (menuPreferences.clickGuiBackdrop) {
             case "None": {

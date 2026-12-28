@@ -102,3 +102,42 @@ ve `FILL_NEAREST` sabitleriyle bunu yapıyor.
 4. **3D model seçimi** (Hats gibi)
 5. **Emote eski panel**
 6. **Base yüzdesinin motora bağlanması** — ayarlar Base Finder'da hazır ama `bt.java` henüz okumuyor
+
+## Panel Menu silme — DURDURULDU, sahibi bekliyor
+
+> "Panel menüye dair herşeyi sil ayarlarda değiltirmeyi seçince clik guide çıkan
+> ayar menüsü dair sil ama dur daha yapma bunu not et bişeyler diiycem sana"
+
+Sahibinin son talimatı: **silme yapılmayacak, sadece not edilecek.** Kendisi ayrıca
+"bişeyler diyeceğim" dedi — yani bu iş onun yeni talimatını bekliyor. Kendi kendine
+başlatılmayacak.
+
+İstenen (uygulanmadı): pameska'nın panel menüsüne dair her şey silinsin; ayarlardaki
+layout değiştirme seçeneği ClickGUI'nin ayar menüsüyle birlikte gitsin.
+
+Silinecekler listesi (hazır, uygulanmadı):
+
+- `gui/ModernGuiController.java` — 2.055 satır, panel menünün motoru
+- `config/MenuPreferences.java` L50 `CLICK_GUI_LAYOUTS = ["Classic Menu","Panel Menu"]`
+  → tek layout; L389 doğrulaması; `panelColumns` alanı ve kaydı
+- `gui/SettingsView.java` L341 `ModeSetting("Menu", ...)` — layout seçici
+- `ClickGui.java` — 22 `modern` referansı, 14 `isModern()` çağrısı, `modern` alanı
+  (L138), `smokeModernShowcase` / `smokeExpandInline` / `smokePanelSettingsButton` /
+  `smokePanelColumnsPersist` metotları
+- `gui/ModuleCategory.java` — `isCillopsLayout` kabul eden "Cillops Panels" adı
+- `loader/WorldSmoke.java` L338/346/356/364/365 — 3 layout sahnesi
+  ("Panel Menu" / "Cillops Panels" ekran görüntüleri `world-gui-panels.png`,
+  `world-gui-cillops.png` dahil)
+- `gui/menu/AtmosphereScreen.java` `MenuPanelScreen`'den türüyor — **ama**
+  MenuPanelScreen'in kendisi menü atmosferi temeli, o silinmemeli; AtmosphereScreen
+  başka bir temele taşınacak.
+
+Ayrıca bekleyen: pameska GUI portu (Glass vs Sidebar seçimi) hâlâ sahibinin cevabını
+bekliyor; panel menü silinirse o portun oturacağı yer değişir, ikisi birlikte
+değerlendirilmeli.
+
+## Original 2 — 5 finder portu TAMAM (77ed3c2, CI yeşil)
+
+`BaseFinder`, `NewChunks`, `GeodeBasePredictor`, `MediaFinder`, `PlayerActivity`
+hepsi `ModuleCategory.ORIGINAL_TWO("Original 2", "sparkles")` altında. Panel menü
+hariç kategori işi bitti.

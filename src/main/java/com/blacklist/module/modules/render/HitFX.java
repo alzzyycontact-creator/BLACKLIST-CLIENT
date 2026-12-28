@@ -192,6 +192,9 @@ extends Module {
     }
 
     public void emit(LivingEntity livingEntity) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
+            com.blacklist.render.vamp.ExpandedVisuals.hit(livingEntity);return;
+        }
         ImpactBursts impactBursts = this.U();
         if (impactBursts == null) {
             return;
@@ -206,6 +209,7 @@ extends Module {
     }
 
     public void emitImpact(ParticleEngine particleEngine, Vec3d vec3d, double d, double d2, Vec3d vec3d2) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         ImpactBursts impactBursts = this.U();
         if (impactBursts == null) {
             return;

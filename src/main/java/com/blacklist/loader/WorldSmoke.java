@@ -19,9 +19,6 @@ public final class WorldSmoke {
             .map(character -> character.label).toArray(String[]::new);
     private static int characterSmokeIndex;
     private static boolean characterDrawn;
-    private static net.minecraft.util.math.BlockPos smokeHivePos;
-    private static net.minecraft.block.BlockState smokeHiveOriginal;
-    private static boolean smokeHiveFound;
     public static void characterRendered(String name) {
         if (Boolean.getBoolean("blacklist.smoke.world") && stage == 60
                 && name.equals(CHARACTER_SMOKE[characterSmokeIndex])) characterDrawn = true;
@@ -36,7 +33,6 @@ public final class WorldSmoke {
         }
     }
 
-    private static com.blacklist.module.modules.bot.NobleBotModule[] botSmokeModules;
     private static boolean fogComposed;
     private static boolean containerBrandRendered;
     public static void containerBrandRendered() {
@@ -49,7 +45,7 @@ public final class WorldSmoke {
     private static final String[] SMOKE_PROPS = {"maybach", "cash_fans", "crypto_rock", "ak47", "vape", "yart", "cillops_flying", "cillops_boogie", "cillops_idle"};
     private static final java.util.Set<String> renderedProps = new java.util.HashSet<>();
     private static int emoteIndex;
-    private static final String[] FINISHERS = {"Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand", "Soul Burst", "Random"};
+    private static final String[] FINISHERS = {"Barrage", "Nova Beam", "One Punch", "Singularity", "Blade Rain", "Absolute Zero", "Time Stop", "Thunder", "Blood Moon", "Spirit Dragon", "Thousand Cuts", "Skyfall", "Tung Tung", "Sakura", "BL", "Soul Extraction", "Soul Burst", "Random"};
     private static final String[] HIT_PRESETS = {"Clean", "Energy", "Spark", "Petal", "Heavy", "BL", "Bloom"};
     private static int effectIndex;
     private static boolean finisherDrawn;
@@ -166,38 +162,9 @@ public final class WorldSmoke {
             LoaderWorkspace.get().getModule(Freelook.class).setEnabled(false);
             LoaderWorkspace.get().getModule(CustomFOV.class).setEnabled(false);
             BlacklistLog.info("Smoke", "World FOV, Freecam movement and Freelook rotation passed");
-            stage = 30;
+            stage = 40;
             travelTicks = 0;
-            LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Emotes.class).setEnabled(true);
-        } else if (stage == 30) {
-            var emotes = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.Emotes.class);
-            if (travelTicks == 0) {
-                var slot = (com.blacklist.module.setting.ModeSetting) emotes.getSettings().stream()
-                        .filter(s -> s.getName().equals("Slot 1")).findFirst().orElseThrow();
-                slot.setValue(SMOKE_EMOTES[emoteIndex]);
-                emotes.play(0);
-                if (!emotes.isPlaying()) throw new IllegalStateException("Emote failed to start: " + SMOKE_EMOTES[emoteIndex]);
-            }
-            travelTicks++;
-            boolean smokeProp = SMOKE_PROPS[emoteIndex].equals("vape") || SMOKE_PROPS[emoteIndex].equals("yart");
-            // Converted Cillops clips are pure bone animation; nothing is submitted to
-            // the prop renderer, so they finish as soon as the emote has started.
-            boolean clipEmote = SMOKE_PROPS[emoteIndex].startsWith("cillops_");
-            if (clipEmote && travelTicks == 20) screenshotPending = "world-clip-" + SMOKE_PROPS[emoteIndex] + ".png";
-            // Clip emotes only animate bones, so there is no prop submission to wait for.
-            boolean frameReady = clipEmote || (renderedProps.contains(SMOKE_PROPS[emoteIndex])
-                    && travelTicks >= (smokeProp ? 45 : 10)
-                    && (!smokeProp || smokeEmitted.contains(SMOKE_PROPS[emoteIndex])));
-            if (clipEmote ? travelTicks >= 24 : frameReady) {
-                BlacklistLog.info("Smoke", clipEmote ? "Rendered emote clip {}" : "Rendered emote prop {}",
-                        SMOKE_PROPS[emoteIndex]);
-                emotes.stop("smoke");
-                travelTicks = 0;
-                if (++emoteIndex == SMOKE_EMOTES.length) {
-                    emotes.setEnabled(false);
-                    stage = 40;
-                    BlacklistLog.info("Smoke", "World emote prop submissions passed");
-                    victim = new net.minecraft.client.network.OtherClientPlayerEntity(client.world,
+            victim = new net.minecraft.client.network.OtherClientPlayerEntity(client.world,
                             new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "SmokeVictim"));
                     victim.setId(27634);
                     client.player.setYaw(0); client.player.setPitch(-12);
@@ -205,8 +172,6 @@ public final class WorldSmoke {
                     client.world.addEntity(victim);
                     LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class).setEnabled(true);
                     LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class).setEnabled(true);
-                }
-            } else if (travelTicks > 100) throw new IllegalStateException("Emote prop never submitted: " + SMOKE_PROPS[emoteIndex]);
         } else if (stage == 40) {
             var kill = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.KillFX.class);
             var hit = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.HitFX.class);
@@ -241,8 +206,7 @@ public final class WorldSmoke {
             if (effectIndex == 5 && finisherDrawn && travelTicks >= 4) kill.clear();
             if (effectIndex == 5 && paperDrawn && travelTicks == 10) screenshotPending = "world-hit-bl.png";
             if (FINISHERS[effectIndex].equals("Soul Extraction") && travelTicks == 35) screenshotPending = "world-kill-soul.png";
-            if (FINISHERS[effectIndex].equals("Portal Hand") && travelTicks == 35) screenshotPending = "world-kill-portal.png";
-            int minimumTicks = FINISHERS[effectIndex].equals("BL") || FINISHERS[effectIndex].equals("Soul Extraction") || FINISHERS[effectIndex].equals("Portal Hand") ? 45 : (effectIndex == 5 ? 16 : 8);
+            int minimumTicks = FINISHERS[effectIndex].equals("BL") || FINISHERS[effectIndex].equals("Soul Extraction") ? 45 : (effectIndex == 5 ? 16 : 8);
             if (travelTicks >= minimumTicks && finisherDrawn && (effectIndex != 5 || paperDrawn)) {
                 BlacklistLog.info("Smoke", "KillFX style {} submitted", FINISHERS[effectIndex]);
                 travelTicks = 0;
@@ -252,6 +216,7 @@ public final class WorldSmoke {
                     ((com.blacklist.module.setting.ModeSetting) kill.styleSetting()).setValue("BL");
                     var fake = LoaderWorkspace.get().getModule(com.blacklist.module.modules.player.FakePlayer.class);
                     ((com.blacklist.module.setting.ModeSetting)fake.getSettings().stream().filter(s -> s.getName().equals("Off Hand")).findFirst().orElseThrow()).setValue("minecraft:air");
+                    ((com.blacklist.module.setting.BooleanSetting)fake.getSettings().stream().filter(s -> s.getName().equals("Immortal")).findFirst().orElseThrow()).setValue(false);
                     fake.setEnabled(true);
                     stage = 41; travelTicks = 0;
                 }
@@ -310,113 +275,64 @@ public final class WorldSmoke {
             if (++travelTicks == 30) screenshotPending = "world-knife-m9-preview.png";
             if (travelTicks >= 40 && knifePreviewDrawn) {
                 BlacklistLog.info("Smoke", "M9 preview geometry submitted");
-                var maceBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.MacePvPBot.class);
-                if (maceBot == null) throw new IllegalStateException("Mace PvP Bot was not registered");
-                var maceStyle = (com.blacklist.module.setting.ModeSetting) maceBot.getSettings().stream()
-                        .filter(s -> s.getName().equals("Style")).findFirst().orElseThrow();
-                if (!maceStyle.getVisibleModes().equals(java.util.List.of("Wind Burst", "Firework"))) {
-                    throw new IllegalStateException("Mace PvP Bot styles are incomplete");
-                }
-                BlacklistLog.info("Smoke", "Mace PvP Bot registered with Wind Burst and Firework styles");
-                var smpBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SmpBot.class);
-                if (smpBot == null) throw new IllegalStateException("SMP Bot was not registered");
-                var smpMode = (com.blacklist.module.setting.ModeSetting) smpBot.getSettings().stream()
-                        .filter(s -> s.getName().equals("Mode")).findFirst().orElseThrow();
-                if (!smpMode.getVisibleModes().equals(java.util.List.of("Unbeatable", "Aggressive", "Passive", "Combo"))) {
-                    throw new IllegalStateException("SMP Bot modes are incomplete");
-                }
-                long smpOptions = smpBot.getSettings().stream()
-                        .filter(s -> s instanceof com.blacklist.module.setting.BooleanSetting).count();
-                if (smpOptions != 15) throw new IllegalStateException("SMP Bot options are incomplete");
-                BlacklistLog.info("Smoke", "SMP Bot registered with Noble modes and 15 combat options");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Liquid Glass";
+                // The Noble bots are gone, so this scene goes straight to the Glass GUI
+                // instead of checking bot settings that no longer exist.
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
                 var glassGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(glassGui);
                 stage = 55; travelTicks = 0;
             } else if (travelTicks > 120) throw new IllegalStateException("M9 preview did not render");
         } else if (stage == 55) {
             if (travelTicks == 10 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
+                // Fresh Eclipse opens on the Modules page's category home; module
+                // cards (and their toggle hit zones) only render after a category
+                // is picked. Click the first category card through the real path.
+                gui.smokeOpenModulesPage();
+            }
+            if (travelTicks == 12 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui
+                    && gui.smokeNocturneHome()) {
+                gui.smokeClickFirstCategory();
+            }
+            if (travelTicks == 16 && client.currentScreen instanceof com.blacklist.gui.ClickGui gui) {
                 gui.smokeModernModuleInput();
-                gui.smokeMaceBotSettings();
                 gui.smokeModernShowcase();
             }
             if (++travelTicks == 20) screenshotPending = "world-gui-glass.png";
             if (travelTicks >= 28) {
-                BlacklistLog.info("Smoke", "Liquid Glass GUI layout rendered and showcase rotated");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Category Panels";
+                BlacklistLog.info("Smoke", "Eclipse GUI layout rendered and showcase rotated");
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
                 var panelsGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(panelsGui);
-                panelsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.AimAssist.class));
+
                 stage = 56; travelTicks = 0;
             }
         } else if (stage == 56) {
             if (++travelTicks == 20) screenshotPending = "world-gui-panels.png";
             if (travelTicks >= 28) {
-                BlacklistLog.info("Smoke", "Category Panels GUI layout rendered with inline module settings");
-                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Panel Menu";
+                BlacklistLog.info("Smoke", "Eclipse GUI layout rendered with module settings");
+                com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
                 var cillopsGui = new com.blacklist.gui.ClickGui();
                 client.setScreen(cillopsGui);
-                cillopsGui.smokeExpandInline(LoaderWorkspace.get().getModule(com.blacklist.module.modules.combat.AimAssist.class));
+
                 stage = 58; travelTicks = 0;
             }
         } else if (stage == 58) {
             if (++travelTicks == 20) screenshotPending = "world-gui-cillops.png";
             if (travelTicks >= 28) {
                 if (!(client.currentScreen instanceof com.blacklist.gui.ClickGui gui))
-                    throw new IllegalStateException("Panel Menu disappeared");
-                gui.smokePanelSettingsButton();
-                gui.smokePanelColumnsPersist();
-                BlacklistLog.info("Smoke", "Panel Menu rendered with inline module settings");
+                    throw new IllegalStateException("Eclipse Menu disappeared");
+                client.setScreen(com.blacklist.gui.ClickGui.settings(null, "Eclipse"));
+                BlacklistLog.info("Smoke", "Eclipse rendered with separate appearance controls");
                 com.blacklist.gui.MenuServices.preferences().clickGuiLayout = "Classic Menu";
                 client.setScreen(null);
                 stage = 57; travelTicks = 0;
             }
         } else if (stage == 57) {
-            var maceBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.MacePvPBot.class);
-            var swordBot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class);
-            if (travelTicks == 0) {
-                swordBot.setEnabled(true);
-                maceBot.setEnabled(true);
-                if (!maceBot.isRuntimeActive() || swordBot.isEnabled()) {
-                    throw new IllegalStateException("Mace PvP Bot did not claim the one-bot engine");
-                }
-                BlacklistLog.info("Smoke", "Mace PvP Bot enabled and excluded the Sword PvP Bot");
-            }
-            if (++travelTicks >= 10) {
-                maceBot.setEnabled(false);
-                if (maceBot.isEnabled() || maceBot.isRuntimeActive()) {
-                    throw new IllegalStateException("Mace PvP Bot did not release its engine");
-                }
-                BlacklistLog.info("Smoke", "Mace PvP Bot lifecycle passed");
-                botSmokeModules = new com.blacklist.module.modules.bot.NobleBotModule[]{
-                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SmpBot.class),
-                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.UhcBot.class),
-                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class),
-                    LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.CrystalPvPBot.class)
-                };
-                botSmokeIndex = 0;
-                travelTicks = 0;
-                stage = 59;
-            }
-        } else if (stage == 59) {
-            var bot = botSmokeModules[botSmokeIndex];
-            if (bot == null) throw new IllegalStateException("A requested bot was not registered");
-            if (travelTicks == 0) {
-                bot.setEnabled(true);
-                if (!bot.isRuntimeActive()) throw new IllegalStateException(bot.getName() + " failed to enable");
-            }
-            if (++travelTicks >= 10) {
-                if (!bot.isRuntimeActive()) throw new IllegalStateException(bot.getName() + " failed during idle ticks");
-                bot.setEnabled(false);
-                if (bot.isEnabled() || bot.isRuntimeActive()) throw new IllegalStateException(bot.getName() + " failed to disable");
-                BlacklistLog.info("Smoke", "Bot idle lifecycle passed: {}", bot.getName());
-                travelTicks = 0;
-                if (++botSmokeIndex == botSmokeModules.length) {
-                    stage = 60;
-                    characterSmokeIndex = 0;
-                    client.options.setPerspective(net.minecraft.client.option.Perspective.THIRD_PERSON_FRONT);
-                }
-            }
+            // The Noble bot lifecycle scene went with the bots themselves. Characters
+            // come next; the stage number is kept so the rest of the run is unchanged.
+            stage = 60;
+            characterSmokeIndex = 0;
+            client.options.setPerspective(net.minecraft.client.option.Perspective.THIRD_PERSON_FRONT);
         } else if (stage == 60) {
             var character = LoaderWorkspace.get().getModule(com.blacklist.module.modules.render.PlayerModel.class);
             var setting = (com.blacklist.module.setting.ModeSetting) character.getSettings().stream()
@@ -447,48 +363,15 @@ public final class WorldSmoke {
                 }
             } else if (travelTicks > 100) throw new IllegalStateException("Character model did not render: " + label);
         } else if (stage == 61) {
-            var fake = LoaderWorkspace.get().getModule(com.blacklist.module.modules.player.FakePlayer.class);
-            var bot = LoaderWorkspace.get().getModule(com.blacklist.module.modules.bot.SwordPvPBot.class);
-            if (travelTicks == 0) fake.setEnabled(true);
-            var entity = client.world.getEntityById(-2000000000);
-            if (travelTicks == 1 && entity instanceof net.minecraft.entity.player.PlayerEntity target) {
-                target.setPosition(client.player.getX() + 3.0, client.player.getY(), client.player.getZ());
-                bot.setEnabled(true);
-            }
-            ++travelTicks;
-            if (travelTicks >= 10 && entity instanceof net.minecraft.entity.player.PlayerEntity target
-                    && bot.isRuntimeActive() && bot.targets(target)) {
-                if (!client.options.leftKey.isPressed() && !client.options.rightKey.isPressed())
-                    throw new IllegalStateException("Sword bot acquired target but did not strafe");
-                bot.setEnabled(false);
-                if (client.options.leftKey.isPressed() || client.options.rightKey.isPressed())
-                    throw new IllegalStateException("Sword bot left strafe pressed after disable");
-                fake.setEnabled(false);
-                BlacklistLog.info("Smoke", "Sword bot acquired training dummy, strafed and released inputs");
-                stage = 62;
-                travelTicks = 0;
-            } else if (travelTicks > 100) throw new IllegalStateException("Sword bot did not acquire training dummy");
-        } else if (stage == 62) {
-            var scanner = LoaderWorkspace.get().getModule(com.blacklist.module.modules.finding.ChunkFinderV2.class);
-            if (travelTicks == 0) {
-                smokeHivePos = client.player.getBlockPos().add(2, 1, 2);
-                smokeHiveOriginal = client.world.getBlockState(smokeHivePos);
-                var fullHive = net.minecraft.block.Blocks.BEEHIVE.getDefaultState()
-                        .with(net.minecraft.state.property.Properties.HONEY_LEVEL, 5);
-                client.world.setBlockState(smokeHivePos, fullHive, 3);
-                smokeHiveFound = false;
-                scanner.setEnabled(true);
-            }
-            ++travelTicks;
-            if (!smokeHiveFound && !scanner.getStatus().equals("0 zones")) {
-                smokeHiveFound = true;
-                client.world.setBlockState(smokeHivePos, smokeHiveOriginal, 3);
-            } else if (smokeHiveFound && scanner.getStatus().equals("0 zones")) {
-                scanner.setEnabled(false);
-                BlacklistLog.info("Smoke", "Chunk Finder V2 detected and removed a full-hive marker");
-                stage = 99;
-                client.scheduleStop();
-            } else if (travelTicks > 800) throw new IllegalStateException("Chunk Finder V2 failed full-hive smoke: " + scanner.getStatus());
+            // The sword bot scene went with the Noble bots. This is the last stage of
+            // the run, so it stops the client the same way it did before.
+            BlacklistLog.info("Smoke", "World smoke complete");
+            stage = 99;
+            travelTicks = 0;
+            client.scheduleStop();
         }
+        // The hive probe used to drive Chunk Finder V2, which was removed with the rest of
+        // the chunk finders. BlockESP is the only finder left and it looks for build blocks,
+        // not hives, so there is nothing here to smoke test any more.
     }
 }

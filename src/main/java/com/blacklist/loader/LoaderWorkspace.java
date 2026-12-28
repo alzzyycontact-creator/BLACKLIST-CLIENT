@@ -115,7 +115,15 @@ extends ModuleRegistry {
         ClientModules.register(this::register, () -> {});
         this.i = this.getModule(TimeChanger.class);
         this.Q = this.getModule(HudModule.class);
-        this.Q.setEnabled(true);
+        // A workspace without its HUD module used to throw here, which took the whole
+        // client down before any window appeared and left nothing in the log. Missing
+        // the HUD is worth a complaint, not a crash.
+        if (this.Q == null) {
+            BlacklistLog.error("Loader", "HUD module is missing; the interface will be limited this session",
+                    new IllegalStateException("HudModule was not registered"));
+        } else {
+            this.Q.setEnabled(true);
+        }
         LoaderHooks.afterRegistration(this);
         Object object = "blacklist-loader";
         String string = "blacklist-client";
@@ -412,6 +420,8 @@ extends ModuleRegistry {
     }
 
     private void J(MinecraftClient minecraftClient) {
+        boolean recordScans = com.blacklist.basefinding.Diagnostics.active();
+        long scanTickStart = recordScans ? System.nanoTime() : 0;
         this.Z(minecraftClient);
         RotationController.clear();
         InteractionController.begin();
@@ -421,22 +431,34 @@ extends ModuleRegistry {
                 module.activatePending();
             }
         }
+        com.blacklist.basefinding.ScanBudget.beginTick();
+        int findingScanners = 0;
+        for (Module module : this.getModules()) {
+            if (module.isRuntimeActive() && module.getClass().getPackageName().endsWith(".finding")) findingScanners++;
+        }
         LoaderHooks.beforeModulePhases();
         for (Module.TickPhase tickPhase : Module.TickPhase.values()) {
             for (Module module : this.getModules()) {
                 if (!module.isRuntimeActive() || module.getTickPhase() != tickPhase || LoaderHooks.inventoryClicker(module) && LoaderHooks.inventoryOwned()) continue;
+                long scanStart = recordScans ? System.nanoTime() : 0;
                 try {
+                    if (module.getClass().getPackageName().endsWith(".finding")) {
+                        com.blacklist.basefinding.ScanBudget.beginModule(findingScanners);
+                    }
                     module.onTick();
                 }
                 catch (RuntimeException runtimeException) {
                     BlacklistLog.error("Module", "Tick failed. Disabling " + module.getName(), runtimeException);
                     module.disable();
+                } finally {
+                    if (recordScans) com.blacklist.basefinding.Diagnostics.timing(module.getName(), System.nanoTime() - scanStart);
                 }
             }
             if (tickPhase != Module.TickPhase.INTENT) continue;
             CameraState.beforeCommit();
             RotationController.commit();
         }
+        if (recordScans) com.blacklist.basefinding.Diagnostics.tick(System.nanoTime() - scanTickStart);
     }
 
     private void N(MinecraftClient minecraftClient) {

@@ -19,7 +19,6 @@ import com.blacklist.module.modules.render.EchoHand;
 import com.blacklist.module.modules.render.Emotes;
 import com.blacklist.module.modules.render.FlameHands;
 import com.blacklist.module.modules.render.GuiAnimation;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.HideArmour;
 import com.blacklist.module.modules.render.IdleEmote;
 import com.blacklist.module.modules.render.ItemPhysic;
@@ -53,7 +52,7 @@ extends Module {
     public static final Set<Class<? extends Module>> PAUSED_IN_HIDE_EVERYTHING;
 
     public StreamProof() {
-        super("Stream Proof", "Hides the client from OBS and Discord screen capture, but you can still see and use it. Needs Windows 10 2004 or newer, or Linux on X11 or XWayland", Category.PLAYER, -1);
+        super("Stream Proof", "Routes client visuals to a separate overlay. Capture support depends on OS and capture mode; verify a test recording. If unavailable, normal rendering resumes. Needs Windows 10 2004+ or composited X11/XWayland", Category.PLAYER, -1);
         v = this;
         this.mode.onChange(string -> BlacklistLog.info("StreamProof", "Mode selected: {}", string));
         this.sceneVisuals.visibleWhen(this::hidesWorldEffects);
@@ -79,7 +78,7 @@ extends Module {
 
     static {
         HAND_VISUALS = Set.of(ViewModel.class, Animations.class, SwordModels.class, AstralWeaponTrails.class, FlameHands.class);
-        PAUSED_IN_HIDE_EVERYTHING = Set.of(XRay.class, NoBlockRotation.class, NoWeather.class, Removals.class, GuiAnimation.class, Ui3D.class, ItemPhysic.class, EchoHand.class, PlayerModel.class, SkinChanger.class, Capes.class, MotionBlur.class, StretchedRes.class, HeadlessKorblox.class, HideArmour.class, Boobs.class, CelestialWeather.class, Emotes.class, IdleEmote.class, YartHit.class, RealisticWater.class, WavingFoliage.class, WetGround.class, SnowGround.class, WalkStyle.class);
+        PAUSED_IN_HIDE_EVERYTHING = Set.of(XRay.class, NoBlockRotation.class, NoWeather.class, Removals.class, GuiAnimation.class, Ui3D.class, ItemPhysic.class, EchoHand.class, PlayerModel.class, SkinChanger.class, Capes.class, MotionBlur.class, StretchedRes.class, HideArmour.class, Boobs.class, CelestialWeather.class, Emotes.class, IdleEmote.class, YartHit.class, RealisticWater.class, WavingFoliage.class, WetGround.class, SnowGround.class, WalkStyle.class);
     }
 }
 

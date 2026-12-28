@@ -19,6 +19,12 @@ public final class ClickGuiMotion {
     public static Matrix3x2f transform(String string, double d, double d2, double d3) {
         float f = (float)Math.clamp(d, 0.0, 1.0);
         Matrix3x2f matrix3x2f = new Matrix3x2f();
+        if (string.equals("Eclipse")) {
+            float settle = (float)Animation.Ease.CUBIC_OUT.apply(f);
+            return matrix3x2f.translate((float)d2, (float)d3)
+                    .translate((1 - settle) * -26f, 0).scale(.96f + .04f * settle)
+                    .translate((float)-d2, (float)-d3);
+        }
         if (string.equals("Slide")) {
             return matrix3x2f;
         }

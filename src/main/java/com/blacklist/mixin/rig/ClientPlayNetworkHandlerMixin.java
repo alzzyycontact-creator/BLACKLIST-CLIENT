@@ -100,6 +100,7 @@ public abstract class ClientPlayNetworkHandlerMixin {
 
     @Inject(method={"onPlaySound"}, at={@At(value="HEAD")}, cancellable=true)
     private void blacklistRig$muteServerFramePopNearArrowGame(PlaySoundS2CPacket playSoundS2CPacket, CallbackInfo callbackInfo) {
+        com.blacklist.module.modules.finding.SoundDetector.observe(playSoundS2CPacket);
         if (RigHooks.muteSound(playSoundS2CPacket)) {
             callbackInfo.cancel();
         }

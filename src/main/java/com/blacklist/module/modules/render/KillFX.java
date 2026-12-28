@@ -46,7 +46,7 @@ extends Module {
     private static Supplier<KillFinishers> t;
     private static Supplier<KillFinishers> f;
     private static KillFX x;
-    private final ModeSetting d = this.addSetting(new ModeSetting("Style", "Choose a finisher or vary each kill", "Random", "Random", "Execution", "Singularity", "Soul Pyre", "BL", "Tung Tung", "Tung Tung Floss", "Sakura", "Shatter", "Rug Pull", "Soul Extraction", "Portal Hand", "Soul Burst"));
+    private final ModeSetting d = this.addSetting(new ModeSetting("Style", "Choose a finisher or vary each kill", "Random", "Random", "Barrage", "Nova Beam", "One Punch", "Singularity", "Blade Rain", "Absolute Zero", "Time Stop", "Thunder", "Blood Moon", "Spirit Dragon", "Thousand Cuts", "Skyfall", "Tung Tung", "Sakura", "BL", "Soul Extraction", "Soul Burst"));
     private final ModeSetting H = this.addSetting(new ModeSetting("Colors", "Authored palettes, your theme or custom colors", "Style", "Style", "Theme", "Custom"));
     private final ColorSetting c = this.addSetting(new ColorSetting("Primary Color", "Main energy color", -10101505));
     private final ColorSetting Q = this.addSetting(new ColorSetting("Secondary Color", "Trail and impact color", -32547));
@@ -57,7 +57,7 @@ extends Module {
     private final KillFinishers z = D ? null : new com.blacklist.loader.features.render.b();
 
     public KillFX() {
-        super("KillFX", "Plays a finisher effect when a player you hit dies", Category.VISUALS, -1);
+        super("Finisher", "Plays a finisher effect when a player you hit dies", Category.VISUALS, -1);
         x = this;
         this.c.visibleWhen(() -> this.H.is("Custom"));
         this.Q.visibleWhen(() -> this.H.is("Custom"));
@@ -88,20 +88,28 @@ extends Module {
         return List.of(this.U);
     }
 
+    @Override
+    public List<String> getSearchAliases() { return List.of("KillFX"); }
+
     public String styleDescription() {
         return switch ((String)this.d.getValue()) {
+            case "Barrage" -> "A violet flurry of punches wreathes the body in purple flame before it detonates in a smoke cloud.";
+            case "Nova Beam" -> "Energy gathers crackling in the victim's chest, then a beam from your position tears through them.";
+            case "One Punch" -> "Energy converges for one instant, then a single cataclysmic punch shockwave.";
+            case "Singularity" -> "A black hole opens, spiralling debris into its accretion disc before collapsing in a flash.";
+            case "Blade Rain" -> "Golden summoning circles open and holy swords rain down, finished by a colossal blade slamming into the ground.";
+            case "Absolute Zero" -> "Frost races over the body and freezes it solid, then the ice shatters.";
+            case "Time Stop" -> "Time halts with dust hanging mid-air — then reality cracks and time resumes.";
+            case "Thunder" -> "Three lightning bolts hammer the victim out of a clear sky.";
+            case "Blood Moon" -> "A blood moon rises, crimson rain falls, and a red pulse detonates.";
+            case "Spirit Dragon" -> "An ethereal dragon coils out of the body and ascends into the sky.";
+            case "Thousand Cuts" -> "A blizzard of slash lines shreds the body, finished by a cross-cut.";
+            case "Skyfall" -> "The victim is hurled into the sky inside spiralling rings, then crashes back down as a meteor.";
             case "Soul Burst" -> "A pillar of light rises as small souls spiral upward from the victim.";
             case "Soul Extraction" -> "A soul rises from the victim and travels along a luminous arc to your position at the kill.";
-            case "Portal Hand" -> "A violet portal opens under the victim; a spectral hand reaches up and pulls them down.";
-            case "Execution" -> "Lifts the victim into a double helix, slices the body and drops the skinned pieces onto terrain.";
-            case "Singularity" -> "Twists the body into a collapsing star vortex, then releases a sharp ring of light.";
-            case "Soul Pyre" -> "Burns the skin away in glowing fragments while spiralling soul embers rise from the body.";
             case "BL" -> "Lifts the victim and assembles its skinned parts into a glowing Blacklist BL emblem facing your view.";
             case "Tung Tung" -> "Summons a towering Tung Tung Sahur, who raises his wooden bat and slams the victim to the ground.";
-            case "Tung Tung Floss" -> "Sahur crouches, jumps onto the fallen player and dances the Floss with swinging arms and counter-swaying hips.";
             case "Sakura" -> "A petal shockwave drops the victim, the body blooms into a swirling sphere under a pillar of light, then bursts and settles into a glowing yin-yang seal.";
-            case "Shatter" -> "Frost climbs the frozen victim and cracks of light spread before the body shatters into ice shards and tumbling pieces that melt away.";
-            case "Rug Pull" -> "A trading chart pumps from $0 to $1,000 beside the victim, then a red candle crashes through the floor, the rug is yanked away and the profit drops to -$67,000 while a headline falls from the sky and floats in front of the chart.";
             default -> "Varies between all finishers without repeating the last animation.";
         };
     }
@@ -126,7 +134,7 @@ extends Module {
 
     private KillFinishers E() {
         MinecraftClient minecraftClient = KillFX.getMc();
-        if (!this.isRuntimeActive() || minecraftClient.world == null || minecraftClient.player == null) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this) || !this.isRuntimeActive() || minecraftClient.world == null || minecraftClient.player == null) {
             this.clear();
             return null;
         }
@@ -210,6 +218,7 @@ extends Module {
     }
 
     public void render(Render3D render3D, MatrixStack matrixStack, RenderBatch renderBatch, boolean bl) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.isRuntimeActive()) {
             return;
         }

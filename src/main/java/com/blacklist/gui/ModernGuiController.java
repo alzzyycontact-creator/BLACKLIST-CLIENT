@@ -12,7 +12,6 @@ import com.blacklist.module.Module;
 import com.blacklist.module.modules.render.Capes;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.CreamyKeys;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.PlayerModel;
 import com.blacklist.module.modules.render.SkinProtect;
 import com.blacklist.module.modules.render.SwordModels;
@@ -88,8 +87,6 @@ final class ModernGuiController {
 
         void toggleTheme();
 
-        void toggleSignatureMode();
-
         void closeGui();
     }
 
@@ -132,6 +129,8 @@ final class ModernGuiController {
     private int glassListScroll;
     private int glassListContentH;
     private int glassListX, glassListY, glassListW, glassListH;
+    private double smokeToggleX, smokeToggleY;
+    private boolean smokeToggleReady;
     private int glassInspectorX, glassInspectorY, glassInspectorW, glassInspectorH;
     private boolean glassInspectorActive;
 
@@ -195,11 +194,11 @@ final class ModernGuiController {
     }
 
     static boolean isPanelsLayout(MenuPreferences prefs) {
-        return prefs != null && ("Category Panels".equals(prefs.clickGuiLayout) || isCillopsLayout(prefs));
+        return false; // Retired layout; old profile values migrate to Eclipse.
     }
 
     static boolean isCillopsLayout(MenuPreferences prefs) {
-        return prefs != null && ("Panel Menu".equals(prefs.clickGuiLayout) || "Cillops Panels".equals(prefs.clickGuiLayout));
+        return false; // Panel Menu removed at owner request.
     }
 
     /** Applies the profile's saved Panel Menu column positions on first use. */
@@ -306,7 +305,14 @@ final class ModernGuiController {
         int vw = Math.max(320, bridge.viewportWidth());
         int vh = Math.max(200, bridge.viewportHeight());
         MenuPreferences prefs = MenuServices.preferences();
-        if (isPanelsLayout(prefs)) {
+        if (isNocturne(prefs) && "Modules".equals(bridge.page())) {
+            winW = Math.min(vw - 24, Math.max(260, (int)(vw * .425)));
+            winH = Math.min(vh - 32, Math.max(180, (int)(vh * .74)));
+            winX = Math.max(12, (int)(vw * .11));
+            winY = (vh - winH) / 2;
+            return new WorkspaceLayout(winX, winY, winW, winH, winX + 9, winX + winW - 9,
+                    winY + 43, winY + winH - 8, winX + 9, true);
+        } else if (isPanelsLayout(prefs)) {
             winW = Math.min(vw - 8, Math.clamp(vw - 16, 480, 980));
             winH = Math.min(vh - 8, Math.clamp(vh - 12, 230, 540));
         } else {
@@ -324,6 +330,216 @@ final class ModernGuiController {
                 winX + 14, true);
     }
 
+    private boolean nocturneHome = true;
+    private int nocturneBodyTop;
+
+    private static boolean isNocturne(MenuPreferences prefs) {
+        return prefs != null && prefs.eclipse();
+    }
+
+    private void setMenuLayout(String name) {
+        bridge.inspector().close();
+        MenuServices.preferences().clickGuiLayout = name;
+        MenuServices.savePreferencesLater();
+        glassListScroll = 0;
+        modalInspectorOpen = false;
+        GuiSounds.play(GuiSounds.Cue.CATEGORY);
+    }
+
+    /** Both imported styles keep their own shell around shared, real settings. */
+    private static void drawBrand(DrawContext ctx, int x, int y, int size) {
+        ctx.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, com.blacklist.render.MenuScene.logo(),
+                x, y, 0f, 0f, size, size, 64, 64, 64, 64, 0xFFFFFFFF);
+    }
+
+    private void renderImportedToolbar(DrawContext ctx, int mx, int my, int acc) {
+        boolean nocturne = isNocturne(MenuServices.preferences());
+        boolean compact = winW < 470;
+        drawPillButton(ctx, winX + 6, winY + 5, compact ? 32 : 88, 24, "", "", false, mx, my, acc, () -> {
+            nocturneHome = true;
+            bridge.openPage("Modules");
+            glassInspectorActive = false;
+        });
+        drawBrand(ctx, winX + 10, winY + 5, 24);
+        if (!compact) FontManager.uiDraw(ctx, "Eclipse", winX + 38, winY + 13, Theme.TEXT, FontManager.Role.HELP);
+        int pitch = compact ? 20 : 24;
+        int right = winX + winW - 26;
+        drawIconChip(ctx, right, winY + 6, compact ? 18 : 20, 22, "x", false, mx, my, acc, bridge::closeGui);
+        right -= pitch;
+        drawIconChip(ctx, right, winY + 6, 20, 22, "settings", "Settings".equals(bridge.page()), mx, my, acc, () -> bridge.openPage("Settings"));
+        right -= pitch;
+        drawIconChip(ctx, right, winY + 6, 20, 22, "panels-top-left", false, mx, my, acc, () -> bridge.openPage("HUD Editor"));
+        right -= pitch;
+        drawIconChip(ctx, right, winY + 6, 20, 22, "folder", "Configs".equals(bridge.page()), mx, my, acc, () -> bridge.openPage("Configs"));
+        right -= compact ? 44 : 55;
+        drawPillButton(ctx, right, winY + 5, compact ? 42 : 51, 24, "Classic", "", false, mx, my, acc, () -> setMenuLayout("Classic Menu"));
+        right -= compact ? 48 : 60;
+        drawPillButton(ctx, right, winY + 5, compact ? 46 : 56, 24, "Home", "", false, mx, my, acc,
+                () -> { nocturneHome = true; bridge.openPage("Modules"); });
+        TextField search = bridge.searchField();
+        if (search.visible) search.render(ctx, mx, my);
+    }
+
+    private void layoutImportedSearch() {
+        TextField search = bridge.searchField();
+        search.visible = "Modules".equals(bridge.page());
+        search.radius = 6;
+        search.bounds(winX + (winW < 470 ? 44 : 100), winY + 6, Math.max(24, winW - (winW < 470 ? 226 : 340)));
+        search.height = 22;
+    }
+
+    record ReviewTarget(Module module, double x, double y) { }
+    ReviewTarget reviewFirstPanelModule() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        ModuleCategory category = ModuleCategory.COSMETICS;
+        int[] bounds = panelBounds.get(category);
+        List<Module> modules = bridge.modulesFor(category, bridge.searchQuery());
+        if (bounds == null || modules.isEmpty()) throw new IllegalStateException("Panel module hit target unavailable");
+        return new ReviewTarget(modules.getFirst(), bounds[0] + bounds[2] / 2.0, bounds[1] + 37.0);
+    }
+
+    ReviewTarget reviewFirstVampModule() {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        if (winW > bridge.viewportWidth() * .52 || glassListW != winW - 18 || playerStageW < 100)
+            throw new IllegalStateException("Vamp reference proportions or free character area lost");
+        return new ReviewTarget(bridge.modulesFor(bridge.category(), bridge.searchQuery()).getFirst(),
+                glassListX + 30, glassListY + 15);
+    }
+
+    void showCategory() { nocturneHome = false; }
+
+    void reviewHome(boolean home) {
+        if (!Boolean.getBoolean("blacklist.smoke.review")) throw new IllegalStateException("Review only");
+        nocturneHome = home;
+    }
+
+    private void layoutNocturne() {
+        TextField search = bridge.searchField();
+        search.visible = true;
+        search.radius = 12;
+        int searchW = Math.max(92, (int)(winW * .39));
+        search.bounds(winX + winW - searchW - 9, winY + 9, searchW);
+        search.height = 21;
+        glassListX = winX + 9; glassListY = winY + 43;
+        glassListW = winW - 18; glassListH = winH - 50;
+        glassInspectorX = glassListX; glassInspectorY = glassListY;
+        glassInspectorW = glassListW; glassInspectorH = glassListH;
+        glassInspectorActive = !nocturneHome && modalInspectorOpen && bridge.selectedModule() != null;
+        if (glassInspectorActive) {
+            bridge.inspector().revealBounds(new WorkspaceLayout(glassInspectorX, glassInspectorY,
+                    glassInspectorW, glassInspectorH, glassInspectorX + 6, glassInspectorX + glassInspectorW - 6,
+                    glassInspectorY + 5, glassInspectorY + glassInspectorH - 5, glassInspectorX + 6, true),
+                    glassInspectorX + 1, glassInspectorX + glassInspectorW - 1);
+        }
+    }
+
+    private void vampToggle(DrawContext ctx, int x, int y, boolean on) {
+        GlassUi.round(ctx, x, y, 21, 11, 6, on ? 0xFFE8E8EA : 0xFF414246);
+        RoundedUi.rim(ctx, x, y, 21, 11, 6, 0xFF55565A, 0xFF45464A);
+        GlassUi.round(ctx, x + (on ? 11 : 2), y + 1, 9, 9, 5, on ? 0xFF27282B : 0xFFF0F0F2);
+    }
+
+    private void renderNocturne(DrawContext ctx, int mx, int my, float delta, int acc, boolean light) {
+        if (!"Modules".equals(bridge.page())) {
+            GlassUi.round(ctx, winX, winY, winW, winH, 10, 0xF2242528);
+            renderImportedToolbar(ctx, mx, my, acc);
+            renderEmbeddedSubPage(ctx, mx, my, delta, acc, bridge.page());
+            if (bridge.activePageView() != null) bridge.activePageView().renderPopup(ctx, mx, my);
+            return;
+        }
+        // The reference leaves the entire right half of the world visible. The
+        // character is a real skin/cosmetics renderer, not a decorative image.
+        int stageX = winX + winW + 6;
+        int stageW = Math.max(0, bridge.viewportWidth() - stageX - 10);
+        if (stageW >= 100 && MenuServices.preferences().eclipsePlayerPreview) {
+            // Match the reference: character beside the pane, not at the far edge.
+            // Native skin extraction reserves substantial anchor/headroom space.
+            playerStageX = stageX; playerStageY = Math.max(4, winY - Math.round(winH * .25f));
+            playerStageW = stageW; playerStageH = Math.min(bridge.viewportHeight() - playerStageY - 8, Math.round(winH * 1.22f));
+            playerPreview.draw(ctx, playerStageX, playerStageY, playerStageW, playerStageH, MenuServices.preferences().eclipseFollowMouse ? mx : playerStageX + playerStageW / 2, MenuServices.preferences().eclipseFollowMouse ? my : playerStageY + (int)(playerStageH * .42), 0xFFDCDCE2);
+        }
+        GlassUi.shadow(ctx, winX, winY, winW, winH, 9);
+        GlassUi.round(ctx, winX, winY, winW, winH, 9, light ? 0xF3E9E9EC : 0xF2242528);
+        RoundedUi.rim(ctx, winX, winY, winW, winH, 9, 0x665C5D62, 0x332A2B2F);
+        boolean backHover = Render2D.contains(mx, my, winX + 10, winY + 9, 21, 21);
+        GlassUi.round(ctx, winX + 10, winY + 9, 21, 21, 7, backHover ? 0xFF45464C : 0xFF343539);
+        RoundedUi.rim(ctx, winX + 10, winY + 9, 21, 21, 7, 0x665E5F65, 0x44434348);
+        UiIcons.draw(ctx, UiIcons.named(nocturneHome ? "x" : "arrow-left"), winX + 17, winY + 15, 9, 0xFFF1F1F4);
+        hitZones.add(new HitZone(winX + 10, winY + 9, 21, 21, () -> {
+            if (modalInspectorOpen) { modalInspectorOpen = false; glassInspectorActive = false; }
+            else if (!nocturneHome) { nocturneHome = true; glassListScroll = 0; bridge.searchField().value = ""; bridge.searchField().focused = true; bridge.searchField().paste(""); }
+            else bridge.closeGui();
+        }, null));
+        String title = nocturneHome ? "Eclipse" : bridge.category().label;
+        int titleWidth = bridge.searchField().x - winX - 45;
+        FontManager.uiDraw(ctx, FontManager.uiEllipsis(title, titleWidth, FontManager.Role.TITLE), winX + 39, winY + 10, light ? 0xFF25262B : 0xFFF3F3F5, FontManager.Role.TITLE);
+        FontManager.uiDraw(ctx, nocturneHome ? "Choose a category" : switch (bridge.category()) { case VISUALS, COSMETICS -> "Looks & effects"; case COMBAT -> "Combat & aim"; case MOVEMENT -> "Movement & travel"; case BASE_FINDING -> "Finders & activity"; default -> "Modules & settings"; }, winX + 40, winY + 24, 0xFFA4A4AD, FontManager.Role.HELP);
+        Render2D.rect(ctx, winX + 9, winY + 38, winW - 18, 1, 0x443D3E43);
+        bridge.searchField().render(ctx, mx, my);
+        if (glassInspectorActive) {
+            renderGlassInspectorColumn(ctx, glassInspectorX, glassInspectorY, glassInspectorW, glassInspectorH, mx, my, delta, 0xFFDADAE0, 0xFF27282C);
+            bridge.inspector().renderPopup(ctx, mx, my);
+            return;
+        }
+        boolean home = nocturneHome && bridge.searchQuery().isBlank();
+        int gap = 6, columns = 2, cardW = (glassListW - gap) / 2, cardH = home ? 34 : 31;
+        var categories = bridge.visibleCategories();
+        List<Module> modules = bridge.modulesFor(bridge.category(), bridge.searchQuery());
+        int count = home ? categories.size() : modules.size();
+        glassListContentH = ((count + 1) / 2) * (cardH + gap) + (home ? 30 : 0);
+        glassListScroll = Math.clamp(glassListScroll, 0, Math.max(0, glassListContentH - glassListH));
+        ctx.enableScissor(glassListX, glassListY, glassListX + glassListW, glassListY + glassListH);
+        try {
+            for (int i = 0; i < count; i++) {
+                int x = glassListX + (i % columns) * (cardW + gap);
+                int y = glassListY + (i / columns) * (cardH + gap) - glassListScroll;
+                if (y >= glassListY + glassListH || y + cardH <= glassListY) continue;
+                Module mod = home ? null : modules.get(i);
+                boolean enabled = mod != null && mod.isEnabled();
+                boolean hovered = Render2D.contains(mx, my, x, y, cardW, cardH);
+                GlassUi.round(ctx, x, y, cardW, cardH, 4, hovered ? 0xFF343539 : enabled ? 0xFF2D2E32 : 0xFF27282C);
+                RoundedUi.rim(ctx, x, y, cardW, cardH, 4, enabled || hovered ? 0xFF55565B : 0xFF3B3C41, 0xFF35363A);
+                if (home) {
+                    ModuleCategory cat = categories.get(i);
+                    UiIcons.draw(ctx, UiIcons.named(cat.icon), x + 9, y + 10, 13, 0xFFDDDEE5);
+                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(cat.label, cardW - 37, FontManager.Role.BODY), x + 29, y + 8, 0xFFF0F0F3, FontManager.Role.BODY);
+                    FontManager.uiDraw(ctx, bridge.modulesFor(cat, "").size() + " modules", x + 29, y + 21, 0xFF9B9CA5, FontManager.Role.HELP);
+                    addClippedHit(x, y, cardW, cardH, glassListY, glassListY + glassListH, () -> {
+                        bridge.setCategory(cat); nocturneHome = false; modalInspectorOpen = false; glassListScroll = 0;
+                    }, null);
+                } else {
+                    if (!smokeToggleReady) {
+                        smokeToggleX = x + cardW - 20.5;
+                        smokeToggleY = y + 15.5;
+                        smokeToggleReady = true;
+                    }
+                    String name = (enabled ? "✓ " : "") + mod.getDisplayName();
+                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(name, cardW - 42, FontManager.Role.MODULE), x + 9, y + 7, 0xFFEEEEF2, FontManager.Role.MODULE);
+                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(mod.getDescription(), cardW - 42, FontManager.Role.HELP), x + 9, y + 19, 0xFFA6A6AF, FontManager.Role.HELP);
+                    vampToggle(ctx, x + cardW - 31, y + 10, enabled);
+                    addClippedHit(x, y, cardW, cardH, glassListY, glassListY + glassListH, () -> {
+                        mod.toggle(); MenuServices.saveCurrentProfileLater();
+                        GuiSounds.play(mod.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
+                    }, () -> { bridge.selectModule(mod); modalInspectorOpen = true; });
+                }
+            }
+            if (home) {
+                int y = glassListY + ((count + 1) / 2) * (cardH + gap) - glassListScroll;
+                String[] pages = {"Configs", "HUD Editor", "Settings"};
+                for (int i = 0; i < pages.length; i++) {
+                    String page = pages[i];
+                    drawPillButton(ctx, glassListX + i * (glassListW / 3), y, glassListW / 3 - 4, 22, page, "", false, mx, my, 0xFFDADAE0, () -> bridge.openPage(page));
+                }
+            }
+            if (count == 0) FontManager.uiDraw(ctx, "No matching modules", glassListX + 8, glassListY + 12, Theme.MUTED, FontManager.Role.BODY);
+        } finally { ctx.disableScissor(); }
+        if (glassListContentH > glassListH) {
+            int thumbH = Math.max(18, glassListH * glassListH / glassListContentH);
+            int thumbY = glassListY + (glassListH - thumbH) * glassListScroll / Math.max(1, glassListContentH - glassListH);
+            GlassUi.round(ctx, winX + winW - 5, thumbY, 2, thumbH, 1, 0xFF5B5C63);
+        }
+    }
+
     void layout() {
         WorkspaceLayout base = computeHostFrame();
         MenuPreferences prefs = MenuServices.preferences();
@@ -336,19 +552,21 @@ final class ModernGuiController {
             search.visible = false;
             WorkspaceView view = bridge.activePageView();
             if (view != null) {
-                int viewTop = winY + 32;
-                int subBottom = winY + winH - 38;
+                int viewTop = winY + 36;
+                int subBottom = winY + winH - 36;
                 WorkspaceLayout viewFrame = new WorkspaceLayout(
                         winX + 8, viewTop, winW - 16, Math.max(80, subBottom - viewTop),
-                        winX + 94, winX + winW - 14,
-                        winY + 44, subBottom,
-                        winX + 94, true);
+                        winX + 16, winX + winW - 14,
+                        viewTop + 36, subBottom,
+                        winX + 16, true);
                 view.resize(viewFrame);
             }
             return;
         }
 
-        if (isPanelsLayout(prefs)) {
+        if (isNocturne(prefs)) {
+            layoutNocturne();
+        } else if (isPanelsLayout(prefs)) {
             layoutCategoryPanels(search);
         } else {
             layoutLiquidGlass(base, search);
@@ -410,9 +628,7 @@ final class ModernGuiController {
         search.visible = true;
         search.radius = 6;
         if (isCillopsLayout(MenuServices.preferences())) {
-            searchW = Math.min(170, Math.max(60, winW - 188));
-            search.bounds(winX + 60, winY + 5, searchW);
-            search.height = 20;
+            layoutImportedSearch();
         } else {
             search.bounds(barX + barW - searchW - 92, winY + 5, searchW);
             search.height = 22;
@@ -471,6 +687,17 @@ final class ModernGuiController {
         int acc = accent(light);
         String page = bridge.page();
 
+        if (isNocturne(prefs)) {
+            renderNocturne(ctx, mouseX, mouseY, delta, acc, light);
+            return;
+        }
+        if (isCillopsLayout(prefs) && !"Modules".equals(page)) {
+            GlassUi.round(ctx, winX, winY, winW, winH, 9, light ? 0xF3F2F3F8 : 0xF216171B);
+            renderImportedToolbar(ctx, mouseX, mouseY, acc);
+            renderEmbeddedSubPage(ctx, mouseX, mouseY, delta, acc, page);
+            if (bridge.activePageView() != null) bridge.activePageView().renderPopup(ctx, mouseX, mouseY);
+            return;
+        }
         if (isCillopsLayout(prefs) && "Modules".equals(page)) {
             renderCillopsPanels(ctx, mouseX, mouseY, delta, acc, light);
             return;
@@ -544,8 +771,7 @@ final class ModernGuiController {
         int brandW = 28;
         GlassUi.round(ctx, curX, topY, brandW, 24, 6, alpha(acc, light ? 36 : 48));
         RoundedUi.rim(ctx, curX, topY, brandW, 24, 6, alpha(acc, 140), alpha(acc, 70));
-        FontManager.uiDraw(ctx, "BL", curX + (brandW - FontManager.uiWidth("BL", FontManager.Role.TITLE)) / 2,
-                topY + (24 - FontManager.Role.TITLE.height()) / 2, acc, FontManager.Role.TITLE);
+        drawBrand(ctx, curX + 2, topY, 24);
         curX += brandW + 8;
 
         TextField search = bridge.searchField();
@@ -609,9 +835,9 @@ final class ModernGuiController {
         });
 
         rx -= 62;
-        drawPillButton(ctx, rx, topY, 58, 24, "Panels", "panels-top-left", false, mouseX, mouseY, acc, () -> {
+        drawPillButton(ctx, rx, topY, 58, 24, "Eclipse", "sparkles", false, mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CATEGORY);
-            MenuServices.preferences().clickGuiLayout = "Panel Menu";
+            MenuServices.preferences().clickGuiLayout = "Eclipse Menu";
             MenuServices.savePreferencesLater();
         });
     }
@@ -650,9 +876,19 @@ final class ModernGuiController {
             }
             int rowY = listTop + 2 - glassListScroll;
             MenuPreferences prefs = MenuServices.preferences();
+            boolean firstRow = true;
             for (Module mod : modules) {
                 if (rowY + cardH >= listTop && rowY <= listBottom) {
                     renderGlassModuleCard(ctx, mod, x + 6, rowY, w - 12, cardH, mouseX, mouseY, acc, light, prefs, listTop, listBottom);
+                    if (firstRow) {
+                        // First card switch centre, recorded from the real render
+                        // geometry so the smoke click lands on the rendered switch
+                        // in every modern layout (swX = x+6 + (w-12) - 24 - 7).
+                        smokeToggleX = x + w - 25;
+                        smokeToggleY = rowY + 16.5;
+                        smokeToggleReady = true;
+                        firstRow = false;
+                    }
                 }
                 rowY += pitch;
             }
@@ -922,7 +1158,6 @@ final class ModernGuiController {
             SkinProtect.getInstance(),
             Capes.getInstance(),
             Wings.getInstance(),
-            HeadlessKorblox.getInstance(),
             CreamyKeys.getInstance()
         };
         int colW = (w - 4) / 2;
@@ -1004,14 +1239,14 @@ final class ModernGuiController {
     }
 
     private void renderEmbeddedSubPage(DrawContext ctx, int mouseX, int mouseY, float delta, int acc, String page) {
-        drawPillButton(ctx, winX + 12, winY + 45, 76, 22, "Modules", "arrow-left", false, mouseX, mouseY, acc, () -> {
+        drawPillButton(ctx, winX + 12, winY + winH - 27, 76, 22, "Modules", "arrow-left", false, mouseX, mouseY, acc, () -> {
             GuiSounds.play(GuiSounds.Cue.CLICK);
             bridge.openPage("Modules");
         });
 
         WorkspaceView view = bridge.activePageView();
         if (view != null) {
-            ctx.enableScissor(winX + 88, winY + 41, winX + winW - 6, winY + winH - 37);
+            ctx.enableScissor(winX + 8, winY + 36, winX + winW - 8, winY + winH - 36);
             try {
                 view.render(ctx, mouseX, mouseY, delta);
             } finally {
@@ -1050,9 +1285,6 @@ final class ModernGuiController {
             FontManager.uiDraw(ctx, status, curX + 14, barY + (22 - FontManager.Role.HELP.height()) / 2, Theme.MUTED, FontManager.Role.HELP);
             curX += stW + 6;
         }
-
-        // The Signature chip used to sit here. The user does not want it surfaced in
-        // the settings bar, so only the status pill remains on the left.
 
         int rx = winX + winW - 12;
         boolean flashed = System.nanoTime() < saveFlashUntilNs;
@@ -1256,46 +1488,34 @@ final class ModernGuiController {
      */
     private void renderCillopsPanels(DrawContext ctx, int mouseX, int mouseY, float delta, int acc, boolean light) {
         panelBounds.clear();
-        TextField search = bridge.searchField();
-        if (search.visible) search.render(ctx, mouseX, mouseY);
-        int searchW = Math.min(170, Math.max(60, winW - 188));
-        int searchX = winX + 60;
-        drawPillButton(ctx, searchX + searchW + 4, winY + 5, 62, 20, "Configs", "folder", false,
-                mouseX, mouseY, acc, () -> bridge.openPage("Configs"));
-        drawPillButton(ctx, winX + 4, winY + 5, 52, 20, "HUD", "panels-top-left", false,
-                mouseX, mouseY, acc, () -> bridge.openPage("HUD Editor"));
-        drawIconChip(ctx, winX + winW - 48, winY + 5, 20, 20, "settings", false, mouseX, mouseY, acc,
-                () -> bridge.openPage("Settings"));
-        drawIconChip(ctx, winX + winW - 24, winY + 5, 20, 20, "x", false, mouseX, mouseY, acc, bridge::closeGui);
-
-        List<ModuleCategory> cats = new ArrayList<>(bridge.visibleCategories());
-        cats.remove(ModuleCategory.FAVORITES);
-        int perPage = Math.max(1, (winW - 12 + 8) / 126);
-        int lastPage = cats.isEmpty() ? 0 : ((cats.size() - 1) / perPage) * perPage;
-        cillopsPageOffset = Math.clamp((cillopsPageOffset / perPage) * perPage, 0, lastPage);
-        int shown = Math.min(perPage, cats.size() - cillopsPageOffset);
-        int startX = winX + (winW - (shown * 118 + Math.max(0, shown - 1) * 8)) / 2;
-        for (int i = 0; i < shown; i++) {
-            ModuleCategory cat = cats.get(cillopsPageOffset + i);
-            int defaultX = startX + i * 126;
-            int[] pos = cillopsPositions.computeIfAbsent(cat, ignored -> columnPosition(cat, defaultX, winY + 34));
-            int clampedX = Math.clamp(pos[0], winX, winX + winW - 118);
-            int clampedY = Math.clamp(pos[1], winY + 29, winY + winH - 20);
-            if (clampedX != pos[0] || clampedY != pos[1]) {
-                // Window shrunk: clamp the visible position without treating it as a user move.
-                pos[0] = clampedX;
-                pos[1] = clampedY;
+        renderImportedToolbar(ctx, mouseX, mouseY, acc);
+        // Active/Favorites are aggregate views, not real categories. Rendering them
+        // as columns repeats modules. They remain available in Classic/Nocturne.
+        List<ModuleCategory> cats = bridge.visibleCategories().stream()
+                .filter(c -> c != ModuleCategory.FAVORITES).toList();
+        // All categories stay on a single responsive canvas. No second page/arrows.
+        List<ImportedMenuGeometry.Cell> cells = ImportedMenuGeometry.panels(winW - 12, winH - 66, cats.size());
+        for (int i = 0; i < cats.size(); i++) {
+            ModuleCategory cat = cats.get(i);
+            ImportedMenuGeometry.Cell cell = cells.get(i);
+            int defaultX = winX + 6 + cell.x(), defaultY = winY + 36 + cell.y();
+            int[] pos = cillopsPositions.get(cat);
+            if (pos == null) {
+                // Loading saved columns can mutate the map: never do it inside computeIfAbsent.
+                int[] loaded = columnPosition(cat, defaultX, defaultY);
+                pos = cillopsPositions.get(cat);
+                if (pos == null) { pos = loaded; cillopsPositions.put(cat, pos); }
             }
-            drawCillopsColumn(ctx, cat, pos[0], pos[1], mouseX, mouseY, acc, light);
+            pos[0] = Math.clamp(pos[0], winX, winX + winW - cell.width());
+            pos[1] = Math.clamp(pos[1], winY + 33, winY + winH - 25 - cell.height());
+            drawCillopsColumn(ctx, cat, pos[0], pos[1], cell.width(), cell.height(), mouseX, mouseY, acc, light);
         }
-        if (cillopsPageOffset > 0) {
-            drawSmallArrow(ctx, winX, winY + winH - 25, 18, 20, "<", mouseX, mouseY, acc,
-                    () -> cillopsPageOffset = Math.max(0, cillopsPageOffset - perPage));
-        }
-        if (cillopsPageOffset + shown < cats.size()) {
-            drawSmallArrow(ctx, winX + winW - 18, winY + winH - 25, 18, 20, ">", mouseX, mouseY, acc,
-                    () -> cillopsPageOffset = Math.min(lastPage, cillopsPageOffset + perPage));
-        }
+        FontManager.uiDraw(ctx, winW < 470 ? "BL / PANELS · Drag header" : "BLACKLIST / PANELS    •    Drag header · Right-click module: settings", winX + 8, winY + winH - 17, Theme.MUTED, FontManager.Role.HELP);
+        drawPillButton(ctx, winX + winW - 72, winY + winH - 23, 66, 20, "Reset grid", "", false, mouseX, mouseY, acc, () -> {
+            cillopsPositions.clear();
+            MenuServices.preferences().panelColumns.clear();
+            savePanelColumns();
+        });
         if (modalInspectorOpen && glassInspectorActive && bridge.selectedModule() != null) {
             int fill = light ? 0xEEF4F5FA : 0xEB121420;
             Render2D.rect(ctx, winX, winY, winW, winH, 0x8805060B);
@@ -1313,27 +1533,31 @@ final class ModernGuiController {
         }
     }
 
-    private void drawCillopsColumn(DrawContext ctx, ModuleCategory cat, int x, int y,
+    private void drawCillopsColumn(DrawContext ctx, ModuleCategory cat, int x, int y, int w, int maxHeight,
                                    int mouseX, int mouseY, int acc, boolean light) {
-        final int w = 118, header = 20;
+        final int header = 24;
         List<Module> modules = bridge.modulesFor(cat, bridge.searchQuery());
         int total = 4;
         for (Module mod : modules) {
-            total += 16;
+            total += 22;
             if (expandedInline.contains(mod)) total += measureInlineSettingsHeight(mod);
         }
         boolean folded = cillopsFolded.contains(cat);
-        int body = folded ? 0 : Math.min(total, Math.max(0, winY + winH - y - header - 6));
+        int body = folded ? 0 : Math.min(Math.max(0, maxHeight - header), Math.max(0, winY + winH - y - header - 25));
         int scroll = Math.clamp(panelScroll.getOrDefault(cat, 0), 0, Math.max(0, total - body));
         panelScroll.put(cat, scroll);
         panelContentH.put(cat, total);
         panelBounds.put(cat, new int[]{x, y, w, header + body});
-        GlassUi.round(ctx, x, y, w, header + body, 6, light ? 0xEEF4F5FA : 0xEB121420);
-        RoundedUi.rim(ctx, x, y, w, header + body, 6, alpha(Theme.BORDER, 150), alpha(Theme.BORDER, 100));
-        UiIcons.draw(ctx, UiIcons.named(cat.icon), x + 7, y + 5, 10, acc);
-        FontManager.uiDraw(ctx, FontManager.uiEllipsis(cat.label, w - 44, FontManager.Role.HELP),
-                x + 21, y + 5, Theme.TEXT, FontManager.Role.HELP);
-        FontManager.uiDraw(ctx, folded ? "+" : "−", x + w - 15, y + 5, Theme.MUTED, FontManager.Role.HELP);
+        GlassUi.round(ctx, x, y, w, header + body, 6, light ? 0xF2F4F5FA : 0xF20A0A0E);
+        RoundedUi.rim(ctx, x, y, w, header + body, 6, alpha(acc, 60), 0x282F3038);
+        UiIcons.draw(ctx, UiIcons.named(cat.icon), x + 7, y + 7, 10, acc);
+        FontManager.uiDraw(ctx, FontManager.uiEllipsis(cat.label, w - 65, FontManager.Role.HELP),
+                x + 21, y + 7, Theme.TEXT, FontManager.Role.HELP);
+        String count = modules.stream().filter(Module::isEnabled).count() + "/" + modules.size();
+        int badgeW = FontManager.uiWidth(count, FontManager.Role.HELP) + 8;
+        GlassUi.round(ctx, x + w - badgeW - 22, y + 6, badgeW, 13, 6, alpha(acc, 28));
+        FontManager.uiDraw(ctx, count, x + w - badgeW - 18, y + 7, Theme.MUTED, FontManager.Role.HELP);
+        FontManager.uiDraw(ctx, folded ? "+" : "−", x + w - 15, y + 7, Theme.MUTED, FontManager.Role.HELP);
         if (!modalInspectorOpen) {
             hitZones.add(new HitZone(x, y, w - 20, header, () -> {
                 draggingColumn = cat;
@@ -1344,27 +1568,37 @@ final class ModernGuiController {
                     () -> { if (!cillopsFolded.remove(cat)) cillopsFolded.add(cat); }, null));
         }
         if (body <= 0) return;
-        Render2D.rect(ctx, x + 8, y + header - 1, 35, 1, acc);
+        Render2D.gradient(ctx, x + 8, y + header - 1, Math.max(1, (w - 16) / 2), 1, 0, alpha(acc, 190));
+        Render2D.gradient(ctx, x + w / 2, y + header - 1, Math.max(1, (w - 16) / 2), 1, alpha(acc, 190), 0);
         int top = y + header, bottom = top + body;
         ctx.enableScissor(x, top, x + w, bottom);
         try {
             int row = top + 2 - scroll;
             for (Module mod : modules) {
                 boolean expanded = expandedInline.contains(mod);
-                if (row + 16 > top && row < bottom) {
-                    boolean hovered = mouseX >= x && mouseX < x + w && mouseY >= Math.max(row, top) && mouseY < Math.min(row + 16, bottom);
-                    if (hovered || mod.isEnabled()) GlassUi.round(ctx, x + 3, row, w - 6, 16, 3,
+                if (row + 22 > top && row < bottom) {
+                    boolean hovered = mouseX >= x && mouseX < x + w && mouseY >= Math.max(row, top) && mouseY < Math.min(row + 22, bottom);
+                    if (hovered || mod.isEnabled()) GlassUi.round(ctx, x + 3, row, w - 6, 20, 4,
                             mod.isEnabled() ? alpha(acc, 38) : alpha(Theme.HOVER, 150));
-                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(mod.getDisplayName(), 80, FontManager.Role.HELP),
-                            x + 7, row + 3, mod.isEnabled() ? Theme.TEXT : Theme.MUTED, FontManager.Role.HELP);
-                    drawToggleSwitch(ctx, x + w - 24, row + 3, 18, 10, mod.isEnabled(), acc);
-                    addClippedHit(x, row, w, 16, top, bottom, () -> {
+                    FontManager.uiDraw(ctx, FontManager.uiEllipsis(mod.getDisplayName(), w - 36, FontManager.Role.HELP),
+                            x + 7, row + 6, mod.isEnabled() ? Theme.TEXT : Theme.MUTED, FontManager.Role.HELP);
+                    if (mod.isEnabled()) Render2D.rounded(ctx, x + 4, row + 6, 2, 9, 1, acc);
+                    String dots = expanded ? "−" : "+";
+                    FontManager.uiDraw(ctx, dots, x + w - 15, row + 6, Theme.MUTED, FontManager.Role.HELP);
+                    addClippedHit(x, row, w, 22, top, bottom, () -> {
                         mod.toggle();
+                        MenuServices.saveCurrentProfileLater();
                         GuiSounds.play(mod.isEnabled() ? GuiSounds.Cue.ON : GuiSounds.Cue.OFF);
                     }, () -> toggleInlineExpand(mod));
                 }
-                row += 16;
+                row += 22;
                 if (expanded) row = renderInlineSettings(ctx, mod, x + 5, row, w - 10, acc, light, top, bottom);
+            }
+            if (modules.isEmpty()) FontManager.uiDraw(ctx, "No matches", x + 9, top + 10, Theme.MUTED, FontManager.Role.HELP);
+            if (total > body && body > 15) {
+                int thumb = Math.max(12, body * body / total);
+                int sy = top + scroll * (body - thumb) / Math.max(1, total - body);
+                Render2D.rounded(ctx, x + w - 3, sy, 1, thumb, 1, 0x607F818E);
             }
         } finally {
             ctx.disableScissor();
@@ -1633,7 +1867,7 @@ final class ModernGuiController {
         }
 
         if (!"Modules".equals(page) && bridge.activePageView() != null) {
-            if (bridge.activePageView().modal() || (mx >= winX + 88 && my >= winY + 41 && my < winY + winH - 37)) {
+            if (bridge.activePageView().modal() || (mx >= winX + 8 && my >= winY + 41 && my < winY + winH - 37)) {
                 if (bridge.activePageView().mouseClicked(click, false)) {
                     return true;
                 }
@@ -1718,8 +1952,10 @@ final class ModernGuiController {
         if (draggingColumn != null && isCillopsLayout(MenuServices.preferences()) && !modalInspectorOpen) {
             int[] pos = cillopsPositions.get(draggingColumn);
             if (pos != null) {
-                int nextX = Math.clamp((int) Math.round(mx - columnGrabX), winX, winX + winW - 118);
-                int nextY = Math.clamp((int) Math.round(my - columnGrabY), winY + 29, winY + winH - 20);
+                int[] bounds = panelBounds.get(draggingColumn);
+                int width = bounds == null ? 118 : bounds[2];
+                int nextX = Math.clamp((int) Math.round(mx - columnGrabX), winX, winX + winW - width);
+                int nextY = Math.clamp((int) Math.round(my - columnGrabY), winY + 33, winY + winH - 45);
                 if (nextX != pos[0] || nextY != pos[1]) {
                     pos[0] = nextX;
                     pos[1] = nextY;
@@ -1811,7 +2047,7 @@ final class ModernGuiController {
             return false;
         }
         if (mx >= glassListX && mx < glassListX + glassListW && my >= glassListY && my < glassListY + glassListH) {
-            int viewH = Math.max(1, glassListH - 32);
+            int viewH = Math.max(1, glassListH - (isNocturne(MenuServices.preferences()) ? 0 : 32));
             glassListScroll = Math.clamp(glassListScroll - (int) Math.round(vert * 28.0),
                     0, Math.max(0, glassListContentH - viewH));
             return true;
@@ -1853,6 +2089,11 @@ final class ModernGuiController {
         }
         if (glassInspectorActive && bridge.inspector() != null && (bridge.inspector().currentFocus() != null || bridge.inspector().modal())) {
             return bridge.inspector().keyPressed(keyInput);
+        }
+        if (keyCode == 256 && isNocturne(MenuServices.preferences()) && !nocturneHome && "Modules".equals(bridge.page())) {
+            nocturneHome = true;
+            glassInspectorActive = false;
+            return true;
         }
         return false;
     }
@@ -2002,10 +2243,43 @@ final class ModernGuiController {
         };
     }
 
+    void reviewOpenInspector(Module mod) { openModalInspector(mod); }
+
     void expandForSmoke(Module mod) {
         if (mod != null) {
             expandedInline.add(mod);
         }
+    }
+
+    void smokeOpenModulesPage() {
+        bridge.openPage("Modules");
+        smokeToggleReady = false;
+        if (isNocturne(MenuServices.preferences())) {
+            nocturneHome = false;
+            modalInspectorOpen = false;
+            glassListScroll = 0;
+        }
+    }
+
+    boolean smokeNocturneHome() {
+        return nocturneHome;
+    }
+
+    void smokeClickFirstCategory() {
+        int gap = 6, columns = 2, cardW = (glassListW - gap) / 2, cardH = 34;
+        double cx = glassListX + cardW / 2.0;
+        double cy = glassListY + cardH / 2.0 - glassListScroll;
+        addClippedHitZoneForSmoke(cx, cy);
+    }
+
+    private void addClippedHitZoneForSmoke(double cx, double cy) {
+        hitZones.add(new HitZone((int) cx - 10, (int) cy - 8, 20, 16, () -> {
+            bridge.setCategory(bridge.visibleCategories().getFirst());
+            nocturneHome = false;
+            modalInspectorOpen = false;
+            glassListScroll = 0;
+            smokeToggleReady = false;
+        }, null));
     }
 
     Module smokeModuleToggleTarget() {
@@ -2022,6 +2296,7 @@ final class ModernGuiController {
             throw new IllegalStateException("Module toggle smoke targets Liquid Glass");
         }
         glassListScroll = 0;
+        if (smokeToggleReady) return new double[]{smokeToggleX, smokeToggleY};
         int cardX = glassListX + 6;
         int cardY = glassListY + 28;
         int cardW = glassListW - 12;
@@ -2035,8 +2310,10 @@ final class ModernGuiController {
             throw new IllegalStateException("Mace settings smoke targets Liquid Glass");
         }
         glassListScroll = 0;
+        // The mace bot is gone with the Noble set; the smoke scene opens the mace module
+        // that is still there, which is the one a player actually uses.
         bridge.selectModule(com.blacklist.loader.LoaderWorkspace.get().getModule(
-                com.blacklist.module.modules.bot.MacePvPBot.class));
+                com.blacklist.module.modules.combat.Mace.class));
         bridge.inspector().revealBounds(new WorkspaceLayout(glassInspectorX, glassInspectorY,
                         glassInspectorW, glassInspectorH, glassInspectorX + 8, glassInspectorX + glassInspectorW - 8,
                         glassInspectorY + 8, glassInspectorY + glassInspectorH - 8, glassInspectorX + 8, true),

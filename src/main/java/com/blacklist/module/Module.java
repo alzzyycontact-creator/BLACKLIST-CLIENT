@@ -167,7 +167,7 @@ public abstract class Module {
         return TickPhase.SIMULATION;
     }
 
-    protected <T extends Setting<?>> T addSetting(T t) {
+    public <T extends Setting<?>> T addSetting(T t) {
         this.q.add(t);
         return t;
     }

@@ -24,6 +24,12 @@ extends AutoCloseable {
 
     public String status();
 
+    default Entity entity() { return null; }
+    default boolean dead() { return false; }
+    /** Elapsed simulation ticks since defeat; used by the same auto-respawn clock. */
+    default int defeatTicks() { return 0; }
+    default void respawn(ClientPlayerEntity player, Choice choice) { remove(); spawn(player, choice); }
+
     public void remove();
 
     @Override
@@ -32,6 +38,10 @@ extends AutoCloseable {
     }
 
     public static interface Choice {
+        default boolean immortal() { return true; }
+        default boolean autoRespawn() { return false; }
+        default int respawnTicks() { return 180; }
+        default float health() { return 20; }
         public String name();
 
         public String skin();

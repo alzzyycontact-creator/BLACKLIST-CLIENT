@@ -1,0 +1,60 @@
+name: Export clean Vamp publishing copy
+on:
+  push:
+    branches: [arena/904e3f0c-blacklist-client]
+    paths: [.github/workflows/vamp-publish-export.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-vamp-showcase
+          run-id: '49692369741'
+          github-token: ${{ github.token }}
+          path: original-evidence
+      - name: Create bounded-size native 1080p clean publishing copy
+        run: |
+          python3 -m pip install --quiet imageio-ffmpeg
+          python3 - <<'PY'
+          import imageio_ffmpeg,subprocess,json
+          from pathlib import Path
+          ff=imageio_ffmpeg.get_ffmpeg_exe()
+          subprocess.run([ff,'-hide_banner','-loglevel','warning','-y','-i','original-evidence/vamp-original-showcase.mp4','-an','-c:v','libx264','-preset','medium','-crf','22','-maxrate','1800k','-bufsize','3600k','-fps_mode','passthrough','-pix_fmt','yuv420p','-movflags','+faststart','Vamp-CLEAN-1080p-RAW.mp4'],check=True)
+          subprocess.run([ff,'-v','error','-i','Vamp-CLEAN-1080p-RAW.mp4','-f','null','-'],check=True)
+          assert Path('Vamp-CLEAN-1080p-RAW.mp4').stat().st_size<100_000_000
+          PY
+      - name: Store all evidence identifiers without a fixed part limit
+        id: save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import subprocess,base64,json,os
+          from pathlib import Path
+          evidence={}
+          def blob(data):
+            j=json.loads(subprocess.check_output(['gh','api','--method','POST','repos/${{ github.repository }}/git/blobs','--input','-'],input=json.dumps({'encoding':'base64','content':base64.b64encode(data).decode()}).encode()))
+            return j['sha']
+          video=Path('Vamp-CLEAN-1080p-RAW.mp4').read_bytes()
+          evidence['video_bytes']=len(video)
+          evidence['parts']=[blob(video[i:i+25_000_000]) for i in range(0,len(video),25_000_000)]
+          for key,name in [('stats','vamp-original-capture-stats.json'),('chapters','vamp-original-chapters.json'),('original_evidence','vamp-original-evidence.json')]:
+            evidence[key]=json.loads(Path('original-evidence',name).read_text())
+          Path('vamp-publish-evidence.json').write_text(json.dumps(evidence,indent=2))
+          sha=blob(Path('vamp-publish-evidence.json').read_bytes())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('manifest='+sha+'\n')
+          PY
+      - name: 'Clean export manifest=${{ steps.save.outputs.manifest }}'
+        run: echo 'Clean publishing export validated.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vamp-clean-publish
+          path: |
+            Vamp-CLEAN-1080p-RAW.mp4
+            vamp-publish-evidence.json

@@ -168,7 +168,18 @@ implements KillFinishers {
             n2 = -50360;
         }
         if (j2 == w3.j.SOUL_ARC || j2 == w3.j.SOUL_BURST) { n3 = 0xff44d8ee; n2 = 0xffcefaff; }
-        if (j2 == w3.j.PORTAL_HAND) { n3 = 0xff8138d3; n2 = 0xffd4a0ff; }
+        if (j2 == w3.j.T) { n3 = 0xFFFFE9B0; n2 = 0xFF9A5CFF; }
+        if (j2 == w3.j.BARRAGE) { n3 = 0xFFB04DFF; n2 = 0xFFFFC4F2; }
+        if (j2 == w3.j.NOVA_BEAM) { n3 = 0xFF38B6FF; n2 = 0xFFD8F6FF; }
+        if (j2 == w3.j.ONE_PUNCH) { n3 = 0xFFFF9A1F; n2 = 0xFFFFE9B0; }
+        if (j2 == w3.j.BLADE_RAIN) { n3 = 0xFFFFD23F; n2 = 0xFFFFF3B0; }
+        if (j2 == w3.j.ABSOLUTE_ZERO) { n3 = 0xFF9BE8FF; n2 = 0xFFFFFFFF; }
+        if (j2 == w3.j.TIME_STOP) { n3 = 0xFF2EE6C8; n2 = 0xFF9FFFEF; }
+        if (j2 == w3.j.THUNDER) { n3 = 0xFFFFE14D; n2 = 0xFFBFE3FF; }
+        if (j2 == w3.j.BLOOD_MOON) { n3 = 0xFFFF1E3C; n2 = 0xFFFF5A6E; }
+        if (j2 == w3.j.SPIRIT_DRAGON) { n3 = 0xFF2EE6A8; n2 = 0xFF9FFFE0; }
+        if (j2 == w3.j.THOUSAND_CUTS) { n3 = 0xFFFFFFFF; n2 = 0xFFFF3355; }
+        if (j2 == w3.j.SKYFALL) { n3 = 0xFFFF8A2A; n2 = 0xFFFFD23F; }
         if (options.colors().equals("Custom")) {
             n3 = options.primary();
             n2 = options.secondary();
@@ -183,7 +194,7 @@ implements KillFinishers {
         List<z> list = this.z.stream().filter(z2 -> !z2.C()).toList();
         if (list.size() >= 4) {
             list.getFirst().r(d2);
-            BlacklistLog.debug((String)"KillFX", (String)"Finisher limit reached; retiring the oldest ({}) over {}s", (Object[])new Object[]{list.getFirst().T.Z, 0.45});
+            BlacklistLog.debug((String)"Finisher", (String)"Finisher limit reached; retiring the oldest ({}) over {}s", (Object[])new Object[]{list.getFirst().T.Z, 0.45});
         }
         while (this.z.size() >= 8) {
             this.z.removeFirst();
@@ -191,7 +202,7 @@ implements KillFinishers {
         z z3 = new z(abstractClientPlayerEntity, w32, n3, n2, options.bloom(), options.sound(), options.volume());
         this.z.add(z3);
         this.H(z3, j2 == w3.j.X ? SoundEvents.ITEM_FIRECHARGE_USE : (j2 == w3.j.Q ? SoundEvents.BLOCK_CHERRY_LEAVES_BREAK : (j2 == w3.j.z ? SoundEvents.ENTITY_PLAYER_HURT_FREEZE : (j2 == w3.j.Y ? SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value() : (j2 == w3.j.I ? SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP : (j2 == w3.j.n ? SoundEvents.ENTITY_IRON_GOLEM_ATTACK : SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE))))), 0.8f);
-        BlacklistLog.debug((String)"KillFX", (String)"Confirmed player death: id={}, style={}, source=recent observed server damage", (Object[])new Object[]{abstractClientPlayerEntity.getId(), j2});
+        BlacklistLog.debug((String)"Finisher", (String)"Confirmed player death: id={}, style={}, source=recent observed server damage", (Object[])new Object[]{abstractClientPlayerEntity.getId(), j2});
     }
 
     private w3.j l(String string) {
@@ -199,25 +210,34 @@ implements KillFinishers {
             return switch (string) {
                 case "Soul Extraction" -> w3.j.SOUL_ARC;
                 case "Soul Burst" -> w3.j.SOUL_BURST;
-                case "Portal Hand" -> w3.j.PORTAL_HAND;
-                case "Execution" -> w3.j.b;
                 case "Singularity" -> w3.j.T;
                 case "BL" -> w3.j.l;
                 case "Tung Tung" -> w3.j.n;
-                case "Tung Tung Floss" -> w3.j.I;
                 case "Sakura" -> w3.j.Q;
-                case "Shatter" -> w3.j.z;
-                case "Rug Pull" -> w3.j.Y;
+                case "Barrage" -> w3.j.BARRAGE;
+                case "Nova Beam" -> w3.j.NOVA_BEAM;
+                case "One Punch" -> w3.j.ONE_PUNCH;
+                case "Blade Rain" -> w3.j.BLADE_RAIN;
+                case "Absolute Zero" -> w3.j.ABSOLUTE_ZERO;
+                case "Time Stop" -> w3.j.TIME_STOP;
+                case "Thunder" -> w3.j.THUNDER;
+                case "Blood Moon" -> w3.j.BLOOD_MOON;
+                case "Spirit Dragon" -> w3.j.SPIRIT_DRAGON;
+                case "Thousand Cuts" -> w3.j.THOUSAND_CUTS;
+                case "Skyfall" -> w3.j.SKYFALL;
                 default -> w3.j.X;
             };
         }
-        int n2 = w3.j.values().length;
+        w3.j[] pool = java.util.Arrays.stream(w3.j.values())
+                .filter(style -> style != w3.j.b && style != w3.j.X && style != w3.j.Y && style != w3.j.I && style != w3.j.z)
+                .toArray(w3.j[]::new);
+        int n2 = pool.length;
         int n3 = Math.floorMod(this.t * 31L + Double.doubleToLongBits(VisualClock.tickTime()), n2);
         if (n3 == this.v) {
             n3 = (n3 + 1) % n2;
         }
         this.v = n3;
-        return w3.j.values()[n3];
+        return pool[n3];
     }
 
     public void tick() {
@@ -231,7 +251,7 @@ implements KillFinishers {
         for (z z3 : this.z) {
             if (z3.O && !z3.R.isRemoved() && z3.R.isAlive() && !z3.C()) {
                 z3.r(d2);
-                BlacklistLog.debug((String)"KillFX", (String)"Victim id={} alive again; retiring its {} finisher", (Object[])new Object[]{z3.R.getId(), z3.T.Z});
+                BlacklistLog.debug((String)"Finisher", (String)"Victim id={} alive again; retiring its {} finisher", (Object[])new Object[]{z3.R.getId(), z3.T.Z});
             }
             z3.O = z3.O | !z3.R.isAlive();
             z3.T.G(d2, (vec3d, vec3d2) -> ParticleContact.trace((ClientWorld)minecraftClient.world, (Vec3d)vec3d, (Vec3d)vec3d2));
@@ -251,7 +271,7 @@ implements KillFinishers {
             default: {
                 throw new MatchException(null, null);
             }
-            case SOUL_ARC, SOUL_BURST, PORTAL_HAND: {
+            case SOUL_ARC, SOUL_BURST: {
                 xArray = new x[]{new x(1.0, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 0.85f)};
                 break;
             }
@@ -320,6 +340,51 @@ implements KillFinishers {
                 xArray10[8] = new x(2.82, SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, 0.8f);
                 xArray = xArray10;
                 xArray10[9] = new x(3.25, SoundEvents.ENTITY_VILLAGER_NO, 0.85f);
+                break;
+            }
+            case BARRAGE: {
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.3f), new x(1.85, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.2f)};
+                break;
+            }
+            case NOVA_BEAM: {
+                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.4f), new x(1.35, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.3f)};
+                break;
+            }
+            case ONE_PUNCH: {
+                xArray = new x[]{new x(0.1, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 1.2f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.6f)};
+                break;
+            }
+            case BLADE_RAIN: {
+                xArray = new x[]{new x(0.3, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.4f), new x(2.1, SoundEvents.BLOCK_GLASS_BREAK, 0.9f)};
+                break;
+            }
+            case ABSOLUTE_ZERO: {
+                xArray = new x[]{new x(0.2, SoundEvents.ENTITY_PLAYER_HURT_FREEZE, 1.0f), new x(1.45, SoundEvents.BLOCK_GLASS_BREAK, 1.1f)};
+                break;
+            }
+            case TIME_STOP: {
+                xArray = new x[]{new x(0.1, SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.9f), new x(1.5, SoundEvents.BLOCK_GLASS_BREAK, 1.2f)};
+                break;
+            }
+            case THUNDER: {
+                xArray = new x[]{new x(0.3, SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.5f), new x(0.95, SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.3f), new x(1.6, SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 1.2f)};
+                break;
+            }
+            case BLOOD_MOON: {
+                xArray = new x[]{new x(0.3, SoundEvents.ENTITY_ENDER_DRAGON_GROWL, 0.9f), new x(2.3, SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE.value(), 1.2f)};
+                break;
+            }
+            case SPIRIT_DRAGON: {
+                xArray = new x[]{new x(0.2, SoundEvents.ENTITY_BREEZE_WIND_BURST.value(), 1.1f), new x(2.5, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, 1.0f)};
+                break;
+            }
+            case THOUSAND_CUTS: {
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP, 1.6f), new x(2.35, SoundEvents.ITEM_TRIDENT_THUNDER.value(), 1.2f)};
+                break;
+            }
+            case SKYFALL: {
+                xArray = new x[]{new x(0.15, SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.1f), new x(0.85, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.5f)};
+                break;
             }
         }
         return xArray;
@@ -391,7 +456,7 @@ implements KillFinishers {
                 SahurRenderer.prepareStrike();
                 if (z2.M == null) {
                     z2.M = new gb(SahurRenderer.data());
-                    BlacklistLog.debug((String)"KillFX", (String)"Tung Tung ready: shared Sahur mesh, height={} blocks, articulated bat strike at {}s", (Object[])new Object[]{3.6, 1.56});
+                    BlacklistLog.debug((String)"Finisher", (String)"Tung Tung ready: shared Sahur mesh, height={} blocks, articulated bat strike at {}s", (Object[])new Object[]{3.6, 1.56});
                 }
                 l5 = z2.M.Q(z2.T, d3, vec3d);
             }
@@ -399,7 +464,7 @@ implements KillFinishers {
                 SahurRenderer.prepareStrike();
                 if (z2.w == null) {
                     z2.w = new r8(SahurRenderer.data());
-                    BlacklistLog.debug((String)"KillFX", (String)"Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", (Object[])new Object[]{1.62, 7.5});
+                    BlacklistLog.debug((String)"Finisher", (String)"Tung Tung Floss ready: articulated jump, landing at {}s, four Floss cycles, expiry={}s", (Object[])new Object[]{1.62, 7.5});
                 }
                 flossPose = z2.w.z(z2.T, d3, vec3d);
             }
@@ -464,7 +529,10 @@ implements KillFinishers {
                     SahurRenderer.render((MatrixStack)matrixStack, (RenderBatch)renderBatch, (Matrix4f)m10.L.P(), (float[])m10.L.g(), (int[])m10.L.u(), (double)(m10.L.C() * m10.y));
                 }
                 wj.O(render3D, m10.E.T, m10.b, m10.u, m10.E.t, m10.E.d, bl, m10.y, m10.n, m10.U, m10.L);
-                if (!bl) com.blacklist.loader.WorldSmoke.finisherRendered();
+                if (!bl) {
+                    com.blacklist.loader.WorldSmoke.finisherRendered();
+                    com.blacklist.gui.KillFxReview.rendered("Classic",null);
+                }
             }
             if (!bl && this.H != null && this.U != null) {
                 this.H.r(matrixStack, this.U, false, false, 1.0);

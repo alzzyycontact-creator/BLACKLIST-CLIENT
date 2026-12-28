@@ -10,7 +10,6 @@ package com.blacklist.config;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.blacklist.updater.StrictJson;
-import com.blacklist.config.SignatureMode;
 import com.blacklist.config.BlacklistPreset;
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.ModuleProfileState;
@@ -210,13 +209,6 @@ public final class LoaderProfiles {
     }
 
     private void J() {
-        if (this.d.signatureMode.save().get("active").getAsBoolean() && this.d.blacklistPreset.save().get("active").getAsBoolean()) {
-            this.d.signatureMode = new SignatureMode();
-            this.d.blacklistPreset = new BlacklistPreset();
-            this.P();
-            BlacklistLog.warn("Menu", "Conflicting cosmetic preset journals ignored; loaded profile retained", new Object[0]);
-        }
-        this.d.signatureMode.resume(this.D, this.k, this::P);
         // Retire the old preset while preserving the user's saved pre-preset values.
         if (this.d.blacklistPreset.resume(this.D, this.k, this::P) && this.d.blacklistPreset.enabled()
                 && !this.d.blacklistPreset.setEnabled(false, this.D, this.k, this::P)) {
@@ -237,7 +229,6 @@ public final class LoaderProfiles {
 
     private void o() throws IOException {
         try {
-            this.d.signatureMode.beforeProfileLoad(this.D, this::P);
             this.d.blacklistPreset.beforeProfileLoad(this.D, this::P);
         }
         catch (IllegalStateException illegalStateException) {
@@ -597,7 +588,6 @@ public final class LoaderProfiles {
         JsonObject jsonObject2 = new JsonObject();
         for (Module module : this.D) {
             JsonObject jsonObject3 = ModuleState.snapshot(module);
-            this.d.signatureMode.preserveBaseline(module, jsonObject3);
             this.d.blacklistPreset.preserveBaseline(module, jsonObject3);
             jsonObject2.add(module.getName(), (JsonElement)jsonObject3);
         }

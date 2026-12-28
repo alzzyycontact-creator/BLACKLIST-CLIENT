@@ -20,6 +20,13 @@ public abstract class Setting<T> {
         return this;
     }
 
+    /** Add a context without discarding a setting's existing dependency predicate. */
+    public Setting<T> visibleAlsoWhen(BooleanSupplier condition) {
+        BooleanSupplier previous=this.N;
+        this.N=()->condition.getAsBoolean() && previous.getAsBoolean();
+        return this;
+    }
+
     public boolean isVisible() {
         return this.N.getAsBoolean();
     }

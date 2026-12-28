@@ -27,6 +27,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
+import net.minecraft.client.MinecraftClient;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -43,6 +44,10 @@ public class AttackRangeMixin {
 
     @Inject(method={"attackEntity"}, at={@At(value="HEAD")}, cancellable=true)
     private void validateAttack(PlayerEntity playerEntity, Entity entity, CallbackInfo callbackInfo) {
+        // Consume owned local dummies at the canonical attack gate, before server-range checks.
+        if(playerEntity==MinecraftClient.getInstance().player && com.blacklist.module.modules.player.FakePlayer.onAttack(entity)) {
+            callbackInfo.cancel();return;
+        }
         if (!InteractionController.beforeAttack(entity)) {
             callbackInfo.cancel();
         }

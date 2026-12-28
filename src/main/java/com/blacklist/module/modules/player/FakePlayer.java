@@ -58,11 +58,19 @@ extends Module {
     private final BooleanSetting w = this.addSetting(new BooleanSetting("Sneak", "Crouch in place", false));
     private final TrainingDummy n = j ? null : new com.blacklist.loader.features.render.g4();
     private final TrainingDummy.Choice O = new Live();
+    public final BooleanSetting immortal = addSetting(new BooleanSetting("Immortal", "Keep the dummy alive at low health; disable to test real local deaths and KillFX", true));
+    public final BooleanSetting autoRespawn = addSetting(new BooleanSetting("Auto Respawn", "Respawn the dead dummy at its spawn point after the delay", false));
+    public final com.blacklist.module.setting.NumberSetting respawnDelay = addSetting(new com.blacklist.module.setting.NumberSetting("Respawn Delay", "Seconds before automatic respawn; allow finishers time to complete", 9, 1, 30, .5));
+    public final com.blacklist.module.setting.NumberSetting health = addSetting(new com.blacklist.module.setting.NumberSetting("Health", "Starting health on the next spawn; 20 is ten hearts", 20, 1, 40, 1));
+    public final com.blacklist.module.setting.KeybindSetting respawnKey = addSetting(new com.blacklist.module.setting.KeybindSetting("Respawn Key", "Respawn at the original spawn point. Unbound by default; independent of module toggle", -1).withoutPrimaryButtons());
+    private boolean respawnHeld;
     private TrainingDummy f;
 
     public FakePlayer() {
         super("Fake Player", "Spawns a fake player on your end to test combat and effects on", Category.PLAYER, -1);
         R = this;
+        autoRespawn.visibleWhen(()->!immortal.getValue());
+        respawnDelay.visibleWhen(()->!immortal.getValue() && autoRespawn.getValue());
         this.t.visibleWhen(() -> this.d.is("Player"));
         this.b.visibleWhen(() -> !this.p.is("None") || !this.A.is("minecraft:air") || !this.H.is("minecraft:air"));
         this.S.onChange(string -> this.R());
@@ -91,22 +99,54 @@ extends Module {
 
     @Override
     public String getStatus() {
-        if (!this.d.is("Player")) {
-            return "";
+        if (!isRuntimeActive()) return "Disabled — enable to spawn locally";
+        if (getPlayer() == null) return "Waiting for world";
+        if (dead()) {
+            if (autoRespawn.getValue()) return String.format(java.util.Locale.ROOT,
+                    "Dead · respawn in %.1fs (game time)", Math.max(0, O.respawnTicks() - f.defeatTicks()) / 20.0);
+            return "Dead · press Respawn now";
         }
-        TrainingDummy trainingDummy = this.q();
-        return trainingDummy == null ? "" : trainingDummy.status();
+        if (trainingEntity() instanceof net.minecraft.entity.LivingEntity living)
+            return String.format(java.util.Locale.ROOT, "Alive · %.1f / %.0f HP · %s", living.getHealth(),
+                    living.getMaxHealth(), immortal.getValue() ? "Immortal" : "Mortal");
+        return "Waiting for local dummy";
     }
 
-    public static void onAttack(Entity entity) {
-        FakePlayer fakePlayer = R;
-        if (fakePlayer == null || !fakePlayer.isRuntimeActive() || fakePlayer.f == null) {
-            return;
+    /** Consume only our own local entity. Never send its synthetic ID to a server. */
+    public static boolean onAttack(Entity entity) {
+        FakePlayer module=R;
+        if(module==null || !module.isRuntimeActive() || module.f==null || entity!=module.f.entity())return false;
+        if(!module.f.dead()) {
+            com.blacklist.render.vamp.AttackTracker.attacked(entity);
+            var kill=com.blacklist.module.modules.render.KillFX.getInstance();
+            if(kill!=null)kill.onAttack(entity);
+            module.f.attacked(entity,module.getPlayer());
+            if(com.blacklist.gui.KillFxReview.enabled())BlacklistLog.info("KillFxReview","Local hit: health={}, dead={}",((net.minecraft.entity.LivingEntity)entity).getHealth(),module.f.dead());
+            if(entity instanceof net.minecraft.entity.LivingEntity living)com.blacklist.render.VisualRuntime.attack(living);
+            module.getPlayer().resetTicksSinceLastAttack();
         }
-        TrainingDummy trainingDummy = fakePlayer.q();
-        if (trainingDummy == fakePlayer.f) {
-            trainingDummy.attacked(entity, fakePlayer.getPlayer());
-        }
+        return true;
+    }
+
+    public Entity trainingEntity() { return f==null?null:f.entity(); }
+    public boolean dead() { return f!=null && f.dead(); }
+
+    public void respawn() {
+        if(!isRuntimeActive() || getPlayer()==null)return;
+        e();
+        if(f!=null)f.respawn(getPlayer(),O);
+    }
+
+    /** Presets affect this client-only dummy, never other players or packets. */
+    public void trainingPreset(boolean totem) {
+        immortal.setValue(false);
+        autoRespawn.setValue(true);
+        respawnDelay.setValue(9.0);
+        health.setValue(totem ? 4.0 : 20.0);
+        H.setValue(totem ? "minecraft:totem_of_undying" : "minecraft:air");
+        p.setValue("None");
+        if (!isEnabled()) setEnabled(true);
+        respawn();
     }
 
     @Override
@@ -119,6 +159,7 @@ extends Module {
 
     @Override
     public void onDisable() {
+        respawnHeld=false;
         TrainingDummy trainingDummy = this.q();
         this.f = null;
         if (trainingDummy != null) {
@@ -133,6 +174,10 @@ extends Module {
             return;
         }
         this.e();
+        var mc=getMc();
+        boolean down=mc.getWindow()!=null && com.blacklist.control.InputBinding.down(mc.getWindow().getHandle(),respawnKey.getValue());
+        if(down && !respawnHeld && mc.currentScreen==null && mc.getOverlay()==null && mc.isWindowFocused())respawn();
+        respawnHeld=down;
         if (this.f != null) {
             this.f.tick(clientPlayerEntity, this.O);
         }
@@ -239,6 +284,11 @@ extends Module {
         }
 
         @Override
+        public boolean immortal() { return FakePlayer.this.immortal.getValue(); }
+        public boolean autoRespawn() { return FakePlayer.this.autoRespawn.getValue(); }
+        public int respawnTicks() { return (int)Math.round(FakePlayer.this.respawnDelay.getValue()*20); }
+        public float health() { return FakePlayer.this.health.getValue().floatValue(); }
+
         public String name() {
             return (String)FakePlayer.this.S.getValue();
         }

@@ -20,12 +20,11 @@ import com.blacklist.module.modules.movement.AutoPearlCatch;
 import com.blacklist.module.modules.movement.Scaffold;
 import com.blacklist.module.modules.player.AutoArmor;
 import com.blacklist.module.modules.player.AutoGG;
-import com.blacklist.module.modules.player.FakeFriends;
-import com.blacklist.module.modules.player.FakeGirlfriend;
 import com.blacklist.module.modules.player.FakePay;
 import com.blacklist.module.modules.player.FakePlayer;
 import com.blacklist.module.modules.player.FakeSpawner;
 import com.blacklist.module.modules.player.Performance;
+import com.blacklist.module.modules.player.AntiFarmLag;
 import com.blacklist.module.modules.player.StreamProof;
 import com.blacklist.module.modules.render.Mimic;
 import com.blacklist.module.setting.Setting;
@@ -83,7 +82,11 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean donutRig(Module module) {
-            return module instanceof FakePay || module instanceof OrderDropper;
+            // Every DonutSmp workflow module, so the DonutSmp page is the one place to
+            // find selling, order dropping, fake pay, the fake spawner and the home macro.
+            return module instanceof FakePay || module instanceof OrderDropper
+                    || module instanceof AutoSell || module instanceof HomeMacro
+                    || module instanceof FakeSpawner;
         }
 
         @Override
@@ -129,10 +132,9 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean donutRig(Module module) {
-            // The gambling rigs used to land in Bots through this hook, which put the
-            // casino games next to the bots. They belong in Misc, so Bots is left for
-            // the client's own bots only.
-            return module instanceof FakeSpawner;
+            // Casino screens are not a DonutSmp workflow; they stay in Misc. This hook
+            // only feeds the DonutSmp page, so it answers no here.
+            return false;
         }
 
         @Override
@@ -181,12 +183,12 @@ implements ClickGuiModulePages {
 
         @Override
         public boolean clientTool(Module module) {
-            return module instanceof Performance || module instanceof StreamProof;
+            return module instanceof Performance || module instanceof AntiFarmLag || module instanceof StreamProof;
         }
 
         @Override
         public boolean companion(Module module) {
-            return module instanceof FakePlayer || module instanceof FakeFriends || module instanceof FakeGirlfriend;
+            return module instanceof FakePlayer;
         }
 
         @Override
@@ -208,17 +210,6 @@ implements ClickGuiModulePages {
                 list.add(new SettingPresentation.Group("Identity", ((FakePlayer)module2).identitySettings()));
                 list.add(new SettingPresentation.Group("Equipment", ((FakePlayer)module2).equipmentSettings()));
                 list.add(new SettingPresentation.Group("Pose", ((FakePlayer)module2).poseSettings()));
-            }
-            if (module instanceof FakeFriends) {
-                module2 = (FakeFriends)module;
-                list.add(new SettingPresentation.Group("Identity", ((FakeFriends)module2).identitySettings()));
-                list.add(new SettingPresentation.Group("Behavior", ((FakeFriends)module2).behaviorSettings()));
-            }
-            if (module instanceof FakeGirlfriend) {
-                module2 = (FakeGirlfriend)module;
-                list.add(new SettingPresentation.Group("Identity", ((FakeGirlfriend)module2).identitySettings()));
-                list.add(new SettingPresentation.Group("Hugs", ((FakeGirlfriend)module2).hugSettings()));
-                list.add(new SettingPresentation.Group("Extras", ((FakeGirlfriend)module2).extraSettings()));
             }
         }
 

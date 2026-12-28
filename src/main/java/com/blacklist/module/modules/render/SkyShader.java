@@ -143,6 +143,7 @@ extends Module {
 
     @Override
     public void onEnable() {
+        ShaderSkies.disableForLegacySky();
         this.clear();
         BlacklistLog.info("SkyShader", "Enabled; mode={}; CustomSky takes precedence when enabled", this.B.getValue());
     }

@@ -39,7 +39,6 @@ import com.blacklist.loader.BlackjackForceRig;
 import com.blacklist.loader.BlackjackRig;
 import com.blacklist.loader.BoatSteering;
 import com.blacklist.loader.BodyCurves;
-import com.blacklist.loader.BoneSpike;
 import com.blacklist.loader.BridgePlanner;
 import com.blacklist.loader.BrightnessEffect;
 import com.blacklist.loader.BucketLanding;
@@ -86,7 +85,6 @@ import com.blacklist.loader.ForwardTap;
 import com.blacklist.loader.FovTransform;
 import com.blacklist.loader.FpsDisplay;
 import com.blacklist.loader.FreelookOrbit;
-import com.blacklist.loader.FriendPair;
 import com.blacklist.loader.GlyphField;
 import com.blacklist.loader.HandEcho;
 import com.blacklist.loader.HandFlames;
@@ -94,7 +92,6 @@ import com.blacklist.loader.Headwear;
 import com.blacklist.loader.HigherLowerRig;
 import com.blacklist.loader.HomeReplacer;
 import com.blacklist.loader.HorseRaceRig;
-import com.blacklist.loader.HugCompanion;
 import com.blacklist.loader.ImpactBursts;
 import com.blacklist.loader.InventoryWalk;
 import com.blacklist.loader.ItemPoseModel;
@@ -214,12 +211,8 @@ import com.blacklist.module.modules.combat.TriggerBot;
 import com.blacklist.module.modules.combat.WTap;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.finding.AutoSell;
-import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.HomeMacro;
-import com.blacklist.module.modules.finding.LightDebug;
 import com.blacklist.module.modules.finding.OrderDropper;
-import com.blacklist.module.modules.finding.SpawnerFinder;
-import com.blacklist.module.modules.finding.SusChunkFinder;
 import com.blacklist.module.modules.movement.AirStuck;
 import com.blacklist.module.modules.movement.AutoElytraSwap;
 import com.blacklist.module.modules.movement.AutoMLG;
@@ -247,8 +240,6 @@ import com.blacklist.module.modules.player.AutoGap;
 import com.blacklist.module.modules.player.AutoTool;
 import com.blacklist.module.modules.player.ChestStealer;
 import com.blacklist.module.modules.player.FakeFps;
-import com.blacklist.module.modules.player.FakeFriends;
-import com.blacklist.module.modules.player.FakeGirlfriend;
 import com.blacklist.module.modules.player.FakeLag;
 import com.blacklist.module.modules.player.FakePay;
 import com.blacklist.module.modules.player.FakePlayer;
@@ -274,7 +265,6 @@ import com.blacklist.module.modules.render.Emotes;
 import com.blacklist.module.modules.render.FlameHands;
 import com.blacklist.module.modules.render.Freelook;
 import com.blacklist.module.modules.render.Fullbright;
-import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.HideArmour;
 import com.blacklist.module.modules.render.HitFX;
 import com.blacklist.module.modules.render.ItemESP;
@@ -476,8 +466,8 @@ implements AutoCloseable {
         Member<CrystalModels> member6 = bundle.member(loaderWorkspace.getModule(CrystalChams.class), CrystalModels.class);
         CrystalChams.useStreamedModels(member6::current, member6::attached);
         WalkStyle.useStreamedChoreography(bundle.member(loaderWorkspace.getModule(WalkStyle.class), WalkChoreography.class)::current);
-        Member<EmotePlayback> member7 = bundle.member(loaderWorkspace.getModule(Emotes.class), EmotePlayback.class);
-        Emotes.useStreamedPlayback(member7::current, member7::attached);
+        // Emotes is deliberately unregistered: the supplied Vamp source has no
+        // emote system. Do not leave a required feature binding to a null module.
         Member<Companion> member8 = bundle.member(loaderWorkspace.getModule(Pets.class), Companion.class);
         Pets.useStreamedCompanion(member8::current, member8::attached);
         Member<CoinRing> member9 = bundle.member(loaderWorkspace.getModule(CryptoPets.class), CoinRing.class);
@@ -537,20 +527,12 @@ implements AutoCloseable {
         this.Z = member33;
         Member<WingPair> member34 = bundle.menuMember(loaderWorkspace.getModule(Wings.class), WingPair.class, false);
         Wings.useStreamedPair(member34::current, member34::attached);
-        HeadlessKorblox.useStreamedSpike(bundle.menuMember(loaderWorkspace.getModule(HeadlessKorblox.class), BoneSpike.class, false)::current);
+
         Member<BodyCurves> member35 = bundle.menuMember(loaderWorkspace.getModule(Boobs.class), BodyCurves.class, false);
         Boobs.useStreamedCurves(member35::current, member35::attached);
         Waypoints.useStreamedMarkers(bundle.member(loaderWorkspace.getModule(Waypoints.class), WaypointMarkers.class)::current);
         Member<MapartFaces> member36 = bundle.member(loaderWorkspace.getModule(BlacklistMaparts.class), MapartFaces.class);
         BlacklistMaparts.useStreamedFaces(member36::current, member36::attached);
-        Member<SusSurvey> member37 = bundle.member(loaderWorkspace.getModule(SusChunkFinder.class), SusSurvey.class);
-        SusChunkFinder.useStreamedSurvey(member37::current, member37::attached);
-        Member<SpawnerSurvey> member38 = bundle.member(loaderWorkspace.getModule(SpawnerFinder.class), SpawnerSurvey.class);
-        SpawnerFinder.useStreamedSurvey(member38::current, member38::attached);
-        Member<BaseSurvey> member39 = bundle.member(loaderWorkspace.getModule(BaseFinder.class), BaseSurvey.class);
-        BaseFinder.useStreamedSurvey(member39::current, member39::attached);
-        Member<LightSurvey> member40 = bundle.member(loaderWorkspace.getModule(LightDebug.class), LightSurvey.class);
-        LightDebug.useStreamedSurvey(member40::current, member40::attached);
         Member<BlacklistAppearance> member43 = bundle.setupMember(loaderWorkspace.getModule(Mimic.class), BlacklistAppearance.class);
         Mimic.useStreamedAppearance(member43::current, member43::attached);
         Member<RankStyle> member44 = bundle.member(loaderWorkspace.getModule(FakeRank.class), RankStyle.class);
@@ -559,10 +541,6 @@ implements AutoCloseable {
         AutoGG.useStreamedMessages(member45::current, member45::attached);
         Member<TrainingDummy> member46 = bundle.member(loaderWorkspace.getModule(FakePlayer.class), TrainingDummy.class);
         FakePlayer.useStreamedDummy(member46::current, member46::attached);
-        Member<FriendPair> member47 = bundle.member(loaderWorkspace.getModule(FakeFriends.class), FriendPair.class);
-        FakeFriends.useStreamedPair(member47::current, member47::attached);
-        Member<HugCompanion> member48 = bundle.member(loaderWorkspace.getModule(FakeGirlfriend.class), HugCompanion.class);
-        FakeGirlfriend.useStreamedCompanion(member48::current, member48::attached);
     }
 
     private void N(LoaderWorkspace loaderWorkspace, Bundle bundle) {

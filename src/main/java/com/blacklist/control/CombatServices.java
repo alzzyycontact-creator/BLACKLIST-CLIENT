@@ -26,8 +26,6 @@ import com.blacklist.module.modules.combat.BacktrackEsp;
 import com.blacklist.module.modules.movement.NoFall;
 import com.blacklist.module.modules.movement.Scaffold;
 import com.blacklist.module.modules.movement.TargetStrafe;
-import com.blacklist.module.modules.player.FakeFriends;
-import com.blacklist.module.modules.player.FakeGirlfriend;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.VisualRuntime;
 import com.blacklist.render.block.PlacementHighlight;
@@ -48,10 +46,6 @@ import net.minecraft.util.math.MathHelper;
 
 public final class CombatServices {
     private CombatServices() {
-    }
-
-    public static boolean fakeFriend(String string) {
-        return FakeFriends.isFakeFriend(string) || FakeGirlfriend.isFakeGirlfriend(string);
     }
 
     public static boolean scaffold(Module module) {

@@ -58,7 +58,7 @@ public record ModuleState(boolean enabled, int keybind, Map<Setting<?>, Object> 
         for (Map.Entry<String, JsonElement> entry : jsonElement.getAsJsonObject().entrySet()) {
             Setting setting2 = module.getSettings().stream().filter(setting -> setting.getName().equals(entry.getKey())).findFirst().orElse(null);
             if (setting2 == null) {
-                BlacklistLog.info("Config", "Unknown setting {}.{} ignored; its value is kept for future saves", module.getName(), entry.getKey());
+                BlacklistLog.debug("Config", "Unknown setting {}.{} ignored; its value is kept for future saves", module.getName(), entry.getKey());
                 continue;
             }
             try {

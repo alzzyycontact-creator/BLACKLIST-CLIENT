@@ -47,7 +47,7 @@ public record ModuleProfileState(boolean enabled, int keybind, Map<Setting<?>, O
         if (module.getName().equals("CustomSky")) {
             renameMode(jsonObject2, "Sky Style", "Israel Flag", "Blacklist Flag");
         }
-        if (java.util.Set.of("TargetAura", "JumpFX", "KillFX").contains(module.getName())) {
+        if (java.util.Set.of("TargetAura", "JumpFX", "Finisher").contains(module.getName())) {
             String key = module.getName().equals("JumpFX") ? "Mode" : "Style";
             renameMode(jsonObject2, key, "Star of David", "BL");
             renameMode(jsonObject2, key, "Hex Star", "BL");

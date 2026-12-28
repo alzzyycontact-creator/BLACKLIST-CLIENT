@@ -6,7 +6,7 @@ package com.blacklist.render;
 public final class StartupTransition {
     public static final StartupTransition INSTANCE = new StartupTransition();
     public static final int SPIN_MS = 900;
-    public static final int TYPE_START_MS = 1500;
+    public static final int TYPE_START_MS = 1350;
     public static final int CHARACTER_MS = 75;
     public static final int HOLD_UNTIL_MS = TYPE_START_MS + "Blacklist Client".length() * 75 + 425;
     public static final int BRAND_FADE_MS = 400;
@@ -43,15 +43,21 @@ public final class StartupTransition {
         return bl ? StartupTransition.smooth(this.elapsed(l) / 450.0) : 1.0;
     }
 
-    /** Zero once the two halves reach their final position. */
+    /** Approach, touch, spring apart, then settle. Non-negative offsets keep
+     * the two disjoint logo masks from crossing through one another. */
     public double letterOffset(long l, boolean motion) {
-        return motion ? 1.0 - B(elapsed(l) / 900.0) : 0.0;
+        if (!motion) return 0;
+        double ms = elapsed(l);
+        if (ms < 260) return 1 - B(ms / 260);
+        if (ms < 420) return .10 * smooth((ms - 260) / 160);
+        if (ms < 680) return .10 * (1 - smooth((ms - 420) / 260));
+        return 0;
     }
 
     /** A brief shine sweeps the assembled mark before the title appears. */
     public double shineProgress(long l, boolean motion) {
         if (!motion) return -1.0;
-        double progress = (elapsed(l) - 900.0) / 500.0;
+        double progress = (elapsed(l) - 650.0) / 450.0;
         return progress < 0.0 || progress > 1.0 ? -1.0 : progress;
     }
 
@@ -60,7 +66,7 @@ public final class StartupTransition {
     }
 
     public double rotation(long l, boolean bl) {
-        return bl ? Math.PI * -2 * (1.0 - StartupTransition.B(this.elapsed(l) / 900.0)) : 0.0;
+        return 0.0; // The owner's split-letter intro never rotates the mark.
     }
 
     public int characters(long l, boolean bl) {

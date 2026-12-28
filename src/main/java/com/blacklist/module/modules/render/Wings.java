@@ -121,6 +121,7 @@ extends Module {
     }
 
     public void prepare(float f) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.isOperational() || !this.isInGame()) {
             WingPair wingPair = this.L();
             if (wingPair != null) {
@@ -144,6 +145,7 @@ extends Module {
     }
 
     public boolean renderDragon(MatrixStack matrixStack, RenderBatch renderBatch) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return false;
         if (!this.isOperational()) {
             return false;
         }
@@ -152,6 +154,7 @@ extends Module {
     }
 
     public void render(Render3D render3D, RenderBatch renderBatch) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.isOperational()) {
             return;
         }
@@ -162,6 +165,7 @@ extends Module {
     }
 
     public boolean glowing() {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return false;
         if (!this.isOperational()) {
             return false;
         }
@@ -170,6 +174,7 @@ extends Module {
     }
 
     public void renderGlow(Render3D render3D, RenderBatch renderBatch) {
+        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) return;
         if (!this.glowing()) {
             return;
         }
