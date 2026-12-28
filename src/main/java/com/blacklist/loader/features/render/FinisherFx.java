@@ -55,8 +55,8 @@ final class FinisherFx {
                 if (age > 0.2) continue;
                 double f = (1.0 - age / 0.2) * vis;
                 Vec3d pp = around(s, C, 1000 + i * 17, 0.5, 0, 1.0);
-                r.softRing(pp.x, pp.y, pp.z, 0.15, 0.15, ColorUtil.fade(pri, f * 0.9), camN.x, camN.y, camN.z);
-                r.softRing(pp.x, pp.y, pp.z, 0.07, 0.07, ColorUtil.fade(-1, f), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, 0.19, 0.19, ColorUtil.fade(pri, f * 0.9), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, 0.09, 0.09, ColorUtil.fade(-1, f), camN.x, camN.y, camN.z);
                 wj.F(r, fist, pp, 0.03, pri, sec, f * 0.8);
                 for (int k = 0; k < 2; k++) {
                     double a = s.o(2000 + i * 31 + k) * Math.PI * 2.0;
@@ -69,7 +69,7 @@ final class FinisherFx {
                 double a = s.o(i + 420) * Math.PI * 2.0 + t * 2.2;
                 double rad = 0.4 + s.o(i + 440) * 0.3;
                 Vec3d pp = C.add(Math.cos(a) * rad, -0.75 + ph * 1.6, Math.sin(a) * rad);
-                r.sprite(pp.x, pp.y, pp.z, 0.055 + ph * 0.05, a, ColorUtil.fade(i % 3 == 0 ? sec : pri, vis * Math.sin(Math.PI * ph) * 0.75));
+                r.sprite(pp.x, pp.y, pp.z, 0.07 + ph * 0.06, a, ColorUtil.fade(i % 3 == 0 ? sec : pri, vis * Math.sin(Math.PI * ph) * 0.8));
             }
             wj.D(r, s.P.add(0, 0.04, 0), 0.55 + Math.sin(t * 7.0) * 0.05, 0.03, pri, vis * 0.45);
             r.softRing(C.x, C.y, C.z, 0.5, 0.5, ColorUtil.fade(pri, vis * 0.3), camN.x, camN.y, camN.z);
@@ -368,12 +368,12 @@ final class FinisherFx {
         double circles = w3.N(t / 0.5) * w3.N((1.7 - t) / 0.5);
         if (circles > 0.01) {
             for (int i = 0; i < 7; i++) {
-                Vec3d pp = around(s, C, 3400 + i * 11, 1.15, 0.35, 1.3);
-                double rad = 0.3 + 0.05 * Math.sin(t * 6.0 + i) + s.o(3450 + i) * 0.12;
+                Vec3d pp = around(s, C, 3400 + i * 11, 1.3, 0.35, 1.3);
+                double rad = 0.44 + 0.06 * Math.sin(t * 6.0 + i) + s.o(3450 + i) * 0.14;
                 r.softRing(pp.x, pp.y, pp.z, rad * 1.35, rad * 1.35, ColorUtil.fade(sec, circles * alpha * 0.18), nrm.x, nrm.y, nrm.z);
                 r.softRing(pp.x, pp.y, pp.z, rad, 0.035, ColorUtil.fade(pri, circles * alpha * 0.95), nrm.x, nrm.y, nrm.z);
                 r.softRing(pp.x, pp.y, pp.z, rad * 0.62, 0.025, ColorUtil.fade(-1, circles * alpha * 0.8), nrm.x, nrm.y, nrm.z);
-                r.softRing(pp.x, pp.y, pp.z, 0.06, 0.06, ColorUtil.fade(sec, circles * alpha * 0.8), nrm.x, nrm.y, nrm.z);
+                r.softRing(pp.x, pp.y, pp.z, 0.09, 0.09, ColorUtil.fade(sec, circles * alpha * 0.8), nrm.x, nrm.y, nrm.z);
             }
         }
         wj.D(r, s.P.add(0, 0.04, 0), 0.85 + Math.sin(t * 2.0) * 0.05, 0.035, pri, vis * 0.55);
@@ -457,8 +457,10 @@ final class FinisherFx {
         // Phase 2 (0.4-2.3s): a cluster of crystal spikes erupts from the ground, tallest behind the victim.
         double shatterK = 1.0 - w3.N((t - 2.35) / 0.7);
         if (t > 0.35 && shatterK > 0.01) {
-            // Chunky faceted spikes lean outward as they grow; a soft glow gives the cluster body.
-            r.softRing(C.x, C.y - 0.2, C.z, 0.55, 0.55, ColorUtil.fade(sec, alpha * w3.N((t - 0.4) / 0.8) * shatterK * 0.3), camN.x, camN.y, camN.z);
+            // Tapered faceted spikes lean outward as they grow, in translucent glacial blue.
+            int iceDeep = ColorUtil.mix(sec, 0xFF3FA8E8, 0.5);
+            int ice = ColorUtil.mix(sec, 0xFF7FD8FF, 0.4);
+            r.softRing(C.x, C.y - 0.2, C.z, 0.55, 0.55, ColorUtil.fade(ice, alpha * w3.N((t - 0.4) / 0.8) * shatterK * 0.3), camN.x, camN.y, camN.z);
             for (int i = 0; i < 10; i++) {
                 double a = i * Math.PI * 2.0 / 10.0 + s.o(4180 + i) * 0.45 + s.u;
                 double dist = i == 0 ? 0.4 : 0.5 + s.o(4185 + i) * 0.5;
@@ -467,15 +469,18 @@ final class FinisherFx {
                 double hgt = (i == 0 ? 3.2 : 0.9 + s.o(4190 + i) * 1.9) * grow;
                 Vec3d base = s.P.add(Math.cos(a) * dist, 0.03, Math.sin(a) * dist);
                 Vec3d tip = base.add(Math.cos(a) * 0.38 * grow, hgt, Math.sin(a) * 0.38 * grow);
-                int ice = ColorUtil.mix(sec, 0xFF7FD8FF, 0.35);
-                double wdt = i == 0 ? 0.3 : 0.18 + s.o(4195 + i) * 0.1;
-                wj.F(r, base, tip, wdt, pri, ice, alpha * grow * 0.85);
+                double wdt = i == 0 ? 0.34 : 0.2 + s.o(4195 + i) * 0.12;
+                Vec3d m1 = base.lerp(tip, 0.45);
+                Vec3d m2 = base.lerp(tip, 0.78);
+                wj.F(r, base, m1, wdt, iceDeep, ice, alpha * grow * 0.8);
+                wj.F(r, m1, m2, wdt * 0.62, iceDeep, ice, alpha * grow * 0.75);
+                wj.F(r, m2, tip, wdt * 0.3, ice, -1, alpha * grow * 0.7);
                 Vec3d f1 = base.add(Math.cos(a + 0.8) * 0.12, 0.02, Math.sin(a + 0.8) * 0.12);
                 Vec3d ft1 = f1.add(Math.cos(a + 0.8) * 0.3 * grow, hgt * 0.82, Math.sin(a + 0.8) * 0.3 * grow);
-                wj.F(r, f1, ft1, wdt * 0.45, ice, pri, alpha * grow * 0.55);
+                wj.F(r, f1, ft1, wdt * 0.4, ice, iceDeep, alpha * grow * 0.5);
                 Vec3d f2 = base.add(Math.cos(a - 0.8) * 0.12, 0.02, Math.sin(a - 0.8) * 0.12);
                 Vec3d ft2 = f2.add(Math.cos(a - 0.8) * 0.3 * grow, hgt * 0.7, Math.sin(a - 0.8) * 0.3 * grow);
-                wj.F(r, f2, ft2, wdt * 0.35, ice, -1, alpha * grow * 0.4);
+                wj.F(r, f2, ft2, wdt * 0.3, ice, pri, alpha * grow * 0.4);
             }
             wj.D(r, s.P.add(0, 0.04, 0), 0.9, 0.05, sec, alpha * w3.N((t - 0.4) / 0.6) * shatterK * 0.6);
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
@@ -651,8 +656,8 @@ final class FinisherFx {
                 if (k < 7) {
                     pp = pp.add((s.o(4720 + i * 31 + k) - 0.5) * 0.8 * (1.0 - tt), (s.o(4730 + i * 31 + k) - 0.5) * 0.3, (s.o(4740 + i * 31 + k) - 0.5) * 0.8 * (1.0 - tt));
                 }
-                wj.F(r, prev, pp, 0.16 * thick * (1.0 - tt * 0.35), pri, sec, f);
-                wj.F(r, prev, pp, 0.065 * thick, -1, -1, f);
+                wj.F(r, prev, pp, 0.22 * thick * (1.0 - tt * 0.3), pri, sec, f);
+                wj.F(r, prev, pp, 0.09 * thick, -1, -1, f);
                 if (k == 3 || k == 5) {
                     Vec3d bp = pp.add((s.o(4900 + i * 41 + k) - 0.5) * 1.9, -0.9, (s.o(4910 + i * 41 + k) - 0.5) * 1.9);
                     wj.F(r, pp, pp.lerp(bp, 0.55), 0.04 * thick, pri, sec, f * 0.8);
@@ -700,7 +705,7 @@ final class FinisherFx {
 
     /** A blood moon swells over the kill; crimson petals fall, diagonal slashes cut through, then a red pulse finishes it. */
     static void bloodMoon(Render3D r, w3 s, double t, int pri, int sec, double alpha) {
-        Vec3d moon = s.P.add(0, 3.7, 0);
+        Vec3d moon = s.P.add(0, 3.25, 0);
         Vec3d C = s.P.add(0, 1.15, 0);
         double rise = w3.N(t / 0.9);
         double vis = window(t, 0, 4.85) * alpha;
@@ -714,7 +719,7 @@ final class FinisherFx {
         Vec3d disc = moon.add(moonN.multiply(-0.07));
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
         for (int i = 0; i < 22; i++) {
-            double rr = (0.07 + i * 0.072) * rise;
+            double rr = (0.07 + i * 0.066) * rise;
             int col = ColorUtil.mix(0xFF560A16, 0xFF8F1226, i / 21.0);
             r.softRing(disc.x, disc.y, disc.z, rr, 0.15, ColorUtil.fade(col, moonFade * 0.97), moonN.x, moonN.y, moonN.z);
         }
@@ -727,8 +732,8 @@ final class FinisherFx {
             r.softRing(bp.x, bp.y, bp.z, brr, brr, ColorUtil.fade(0xFF3D0714, moonFade * 0.4), moonN.x, moonN.y, moonN.z);
         }
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
-        r.softRing(moon.x, moon.y, moon.z, 1.62 * rise, 0.08, ColorUtil.fade(ColorUtil.mix(sec, 0xFF50060F, 0.35), moonFade * 0.35), moonN.x, moonN.y, moonN.z);
-        r.softRing(moon.x, moon.y, moon.z, 1.95 * rise, 0.18, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.6), moonFade * 0.12), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.5 * rise, 0.08, ColorUtil.fade(ColorUtil.mix(sec, 0xFF50060F, 0.35), moonFade * 0.35), moonN.x, moonN.y, moonN.z);
+        r.softRing(moon.x, moon.y, moon.z, 1.8 * rise, 0.18, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.6), moonFade * 0.12), moonN.x, moonN.y, moonN.z);
         // Low red mist pooling over the ground.
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
         for (int i = 0; i < scaled(8); i++) {
@@ -771,7 +776,7 @@ final class FinisherFx {
             wj.D(r, s.P.add(0, 0.05, 0), 0.3 + pulse * 2.2, 0.055, pri, f);
             wj.D(r, s, Math.min(pulse, 1.19), C, pri, sec, scaled(36), 1.9, f);
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
-            r.softRing(moon.x, moon.y, moon.z, 1.6 + pulse * 0.7, 0.09, ColorUtil.fade(0xFF8F1226, f * 0.85), moonN.x, moonN.y, moonN.z);
+            r.softRing(moon.x, moon.y, moon.z, 1.5 + pulse * 0.7, 0.09, ColorUtil.fade(0xFF8F1226, f * 0.85), moonN.x, moonN.y, moonN.z);
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         }
     }
@@ -806,12 +811,12 @@ final class FinisherFx {
                 pp = pp.lerp(axis, constrict * 0.45);
                 if (prev != null) {
                     double segFade = bodyFade * (0.45 + 0.55 * (i / 26.0));
-                    double wdt = 0.05 + 0.17 * (i / 26.0);
+                    double wdt = 0.08 + 0.24 * (i / 26.0);
                     wj.F(r, prev, pp, wdt, pri, sec, segFade);
-                    wj.F(r, prev, pp, wdt * 0.45, sec, -1, segFade * 0.45);
+                    wj.F(r, prev, pp, wdt * 0.35, sec, -1, segFade * 0.3);
                 }
                 if (i % 3 == 0) {
-                    double gr2 = 0.16 + 0.14 * (i / 26.0);
+                    double gr2 = 0.2 + 0.18 * (i / 26.0);
                     r.softRing(pp.x, pp.y, pp.z, gr2, gr2, ColorUtil.fade(sec, bodyFade * 0.42), camN.x, camN.y, camN.z);
                 }
                 prev = pp;
@@ -913,9 +918,9 @@ final class FinisherFx {
             double f = (1.0 - end / 0.6) * alpha;
             Vec3d d1 = new Vec3d(0.8, 0.55, 0.2).normalize();
             Vec3d d2 = new Vec3d(-0.8, 0.55, 0.2).normalize();
-            wj.F(r, C.add(d1.multiply(-1.5)), C.add(d1.multiply(1.5)), 0.085, sec, -1, f);
-            wj.F(r, C.add(d2.multiply(-1.5)), C.add(d2.multiply(1.5)), 0.085, sec, -1, f);
-            r.softRing(C.x, C.y, C.z, 0.5, 0.5, ColorUtil.fade(sec, f * 0.85), camN.x, camN.y, camN.z);
+            wj.F(r, C.add(d1.multiply(-1.5)), C.add(d1.multiply(1.5)), 0.09, cut, -1, f);
+            wj.F(r, C.add(d2.multiply(-1.5)), C.add(d2.multiply(1.5)), 0.09, cut, -1, f);
+            r.softRing(C.x, C.y, C.z, 0.5, 0.5, ColorUtil.fade(cut, f * 0.85), camN.x, camN.y, camN.z);
             r.softRing(C.x, C.y, C.z, 0.24, 0.24, ColorUtil.fade(-1, f), camN.x, camN.y, camN.z);
             wj.D(r, s, Math.min(end, 1.19), C, pri, sec, scaled(40), 2.0, f);
             wj.D(r, s.P.add(0, 0.04, 0), 0.3 + end * 2.4, 0.045, pri, f * 0.8);
@@ -1004,7 +1009,7 @@ final class FinisherFx {
                 double rad = 0.5 + s.o(5270 + i * 7) * 1.1;
                 Vec3d pp = ground.add(Math.cos(a) * rad, 0.25 + Math.min(boom, 1.2) * 0.5 + s.o(5280 + i * 7) * 0.5, Math.sin(a) * rad);
                 double mr = 0.45 + Math.min(boom, 1.2) * 0.3;
-                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(ColorUtil.mix(sec, 0xFF8A8474, 0.5), f * 0.4 * (1.0 - boom * 0.3)), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(ColorUtil.mix(sec, 0xFF8A8474, 0.65), f * 0.38 * (1.0 - boom * 0.3)), camN.x, camN.y, camN.z);
             }
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
             for (int i = 0; i < 10; i++) {

@@ -141,10 +141,10 @@ public final class KillFxReview {
                 // Third-person side shot: player stands 2.6m north of the dummy facing east,
                 // so attacker, orb and the horizontal beam read left-to-right like the reference.
                 mc.options.setPerspective(Perspective.THIRD_PERSON_BACK);
-                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+3.4,295,12);
+                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+1.8,290,14);
             } else {
                 mc.options.setPerspective(Perspective.FIRST_PERSON);
-                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+1.6,0,2);
+                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+2.4,0,4);
             }
             if(!struck) {
                 // Two live ticks register the respawn for Expanded's death-edge detector.
