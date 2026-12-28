@@ -175,6 +175,7 @@ public final class KillFxReview {
         org.lwjgl.glfw.GLFW.glfwSetCursorPos(mc.getWindow().getHandle(),x,y);
     }
     private static void beginClip(MinecraftClient mc) {
+        try { if(mc.player!=null && mc.player.networkHandler!=null) mc.player.networkHandler.sendChatCommand("time set night"); } catch(Throwable ignored) { }
         boolean nativeMode=index<classicCount();
         source.setValue(nativeMode?"Classic":"Expanded");
         (nativeMode?classic:expanded).setValue(modes.get(index));
