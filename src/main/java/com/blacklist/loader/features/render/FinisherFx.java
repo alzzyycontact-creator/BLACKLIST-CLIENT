@@ -461,6 +461,7 @@ final class FinisherFx {
             int iceDeep = ColorUtil.mix(sec, 0xFF2E7FD8, 0.75);
             int ice = ColorUtil.mix(sec, 0xFF5FB8F0, 0.7);
             r.softRing(C.x, C.y - 0.2, C.z, 0.55, 0.55, ColorUtil.fade(ice, alpha * w3.N((t - 0.4) / 0.8) * shatterK * 0.12), camN.x, camN.y, camN.z);
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < 10; i++) {
                 double a = i * Math.PI * 2.0 / 10.0 + s.o(4180 + i) * 0.45 + s.u;
                 double dist = i == 0 ? 0.4 : 0.5 + s.o(4185 + i) * 0.5;
@@ -472,13 +473,14 @@ final class FinisherFx {
                 double wdt = i == 0 ? 0.34 : 0.2 + s.o(4195 + i) * 0.12;
                 Vec3d m1 = base.lerp(tip, 0.45);
                 Vec3d m2 = base.lerp(tip, 0.78);
-                wj.F(r, base, m1, wdt, iceDeep, ice, alpha * grow * 0.38);
-                wj.F(r, m1, m2, wdt * 0.62, iceDeep, ice, alpha * grow * 0.36);
-                wj.F(r, m2, tip, wdt * 0.3, ice, iceDeep, alpha * grow * 0.34);
+                wj.F(r, base, m1, wdt, iceDeep, ice, alpha * grow * 0.85);
+                wj.F(r, m1, m2, wdt * 0.62, iceDeep, ice, alpha * grow * 0.8);
+                wj.F(r, m2, tip, wdt * 0.3, ice, iceDeep, alpha * grow * 0.75);
                 Vec3d f1 = base.add(Math.cos(a + 0.8) * 0.12, 0.02, Math.sin(a + 0.8) * 0.12);
                 Vec3d ft1 = f1.add(Math.cos(a + 0.8) * 0.3 * grow, hgt * 0.82, Math.sin(a + 0.8) * 0.3 * grow);
-                wj.F(r, f1, ft1, wdt * 0.4, ice, iceDeep, alpha * grow * 0.26);
+                wj.F(r, f1, ft1, wdt * 0.4, ice, iceDeep, alpha * grow * 0.55);
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
             wj.D(r, s.P.add(0, 0.04, 0), 0.9, 0.05, sec, alpha * w3.N((t - 0.4) / 0.6) * shatterK * 0.6);
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < scaled(10); i++) {
@@ -802,6 +804,7 @@ final class FinisherFx {
         int drag = ColorUtil.mix(pri, 0xFF1ED98A, 0.45);
         int drag2 = ColorUtil.mix(sec, 0xFF1ED98A, 0.5);
         if (prog > 0.01 && bodyFade > 0.01) {
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             Vec3d prev = null;
             for (int i = 0; i <= 26; i++) {
                 double seg = prog * i / 26.0;
@@ -820,6 +823,7 @@ final class FinisherFx {
                 }
                 prev = pp;
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
             Vec3d head = dragonPath(s, start, prog, t);
             Vec3d haxis = new Vec3d(s.P.x, head.y, s.P.z);
             head = head.lerp(haxis, constrict * 0.45);
