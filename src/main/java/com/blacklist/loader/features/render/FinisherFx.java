@@ -473,12 +473,12 @@ final class FinisherFx {
                 double wdt = i == 0 ? 0.34 : 0.2 + s.o(4195 + i) * 0.12;
                 Vec3d m1 = base.lerp(tip, 0.45);
                 Vec3d m2 = base.lerp(tip, 0.78);
-                wj.F(r, base, m1, wdt, iceDeep, ice, alpha * grow * 0.85);
-                wj.F(r, m1, m2, wdt * 0.62, iceDeep, ice, alpha * grow * 0.8);
-                wj.F(r, m2, tip, wdt * 0.3, ice, iceDeep, alpha * grow * 0.75);
+                r.ribbon(base, m1, wdt, ColorUtil.fade(iceDeep, alpha * grow * 0.85), ColorUtil.fade(ice, alpha * grow * 0.85));
+                r.ribbon(m1, m2, wdt * 0.62, ColorUtil.fade(iceDeep, alpha * grow * 0.8), ColorUtil.fade(ice, alpha * grow * 0.8));
+                r.ribbon(m2, tip, wdt * 0.3, ColorUtil.fade(ice, alpha * grow * 0.75), ColorUtil.fade(iceDeep, alpha * grow * 0.75));
                 Vec3d f1 = base.add(Math.cos(a + 0.8) * 0.12, 0.02, Math.sin(a + 0.8) * 0.12);
                 Vec3d ft1 = f1.add(Math.cos(a + 0.8) * 0.3 * grow, hgt * 0.82, Math.sin(a + 0.8) * 0.3 * grow);
-                wj.F(r, f1, ft1, wdt * 0.4, ice, iceDeep, alpha * grow * 0.55);
+                r.ribbon(f1, ft1, wdt * 0.4, ColorUtil.fade(ice, alpha * grow * 0.55), ColorUtil.fade(iceDeep, alpha * grow * 0.55));
             }
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
             wj.D(r, s.P.add(0, 0.04, 0), 0.9, 0.05, sec, alpha * w3.N((t - 0.4) / 0.6) * shatterK * 0.6);
