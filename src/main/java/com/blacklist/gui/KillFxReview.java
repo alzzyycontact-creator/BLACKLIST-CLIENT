@@ -144,7 +144,7 @@ public final class KillFxReview {
                 mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+3.4,295,12);
             } else {
                 mc.options.setPerspective(Perspective.FIRST_PERSON);
-                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z,0,-9);
+                mc.player.refreshPositionAndAngles(anchor.x,anchor.y,anchor.z+1.6,0,2);
             }
             if(!struck) {
                 // Two live ticks register the respawn for Expanded's death-edge detector.

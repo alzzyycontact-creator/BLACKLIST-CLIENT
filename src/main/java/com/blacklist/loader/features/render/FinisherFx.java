@@ -72,6 +72,7 @@ final class FinisherFx {
                 r.sprite(pp.x, pp.y, pp.z, 0.055 + ph * 0.05, a, ColorUtil.fade(i % 3 == 0 ? sec : pri, vis * Math.sin(Math.PI * ph) * 0.75));
             }
             wj.D(r, s.P.add(0, 0.04, 0), 0.55 + Math.sin(t * 7.0) * 0.05, 0.03, pri, vis * 0.45);
+            r.softRing(C.x, C.y, C.z, 0.5, 0.5, ColorUtil.fade(pri, vis * 0.3), camN.x, camN.y, camN.z);
         }
         // Phase 2 (2.0-2.5s): the flurry peaks in a white radial flash.
         double boom = t - 2.0;
@@ -92,13 +93,15 @@ final class FinisherFx {
             double f = window(t, 2.2, 4.55) * alpha;
             wj.D(r, s, Math.min(smoke, 1.19), C, pri, sec, scaled(36), 1.9, f);
             wj.D(r, s.P.add(0, 0.04, 0), 0.3 + smoke * 1.5, 0.045, pri, f * 0.8);
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < scaled(12); i++) {
                 double a = s.o(2300 + i * 7) * Math.PI * 2.0 + t * 0.4;
                 double rad = 0.25 + s.o(2310 + i * 7) * 0.6;
                 Vec3d pp = C.add(Math.cos(a) * rad, -0.5 + smoke * 0.45 + s.o(2320 + i * 7) * 0.6, Math.sin(a) * rad);
                 double rr = 0.22 + smoke * 0.14;
-                r.softRing(pp.x, pp.y, pp.z, rr, rr, ColorUtil.fade(i % 2 == 0 ? sec : pri, f * 0.3 * (1.0 - smoke * 0.18)), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, rr, rr, ColorUtil.fade(ColorUtil.mix(i % 2 == 0 ? sec : pri, 0xFF7A7684, 0.55), f * 0.38 * (1.0 - smoke * 0.18)), camN.x, camN.y, camN.z);
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         }
     }
 
@@ -258,13 +261,15 @@ final class FinisherFx {
         double smoke = t - 1.4;
         if (smoke > 0) {
             double f = window(t, 1.4, 4.27) * alpha;
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < scaled(10); i++) {
                 double a = s.o(3350 + i * 7) * Math.PI * 2.0 + t * 0.3;
                 double rad = 0.3 + s.o(3360 + i * 7) * 0.8;
                 Vec3d pp = s.P.add(Math.cos(a) * rad, 0.3 + smoke * 0.4 + s.o(3370 + i * 7) * 0.7, Math.sin(a) * rad);
                 double rr = 0.3 + smoke * 0.16;
-                r.softRing(pp.x, pp.y, pp.z, rr, rr, ColorUtil.fade(sec, f * 0.26 * (1.0 - smoke * 0.2)), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, rr, rr, ColorUtil.fade(ColorUtil.mix(sec, 0xFF8A8578, 0.6), f * 0.34 * (1.0 - smoke * 0.2)), camN.x, camN.y, camN.z);
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         }
     }
 
@@ -276,7 +281,7 @@ final class FinisherFx {
         Vec3d camPos = net.minecraft.client.MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
         Vec3d tv = camPos.subtract(C);
         Vec3d camN = tv.lengthSquared() > 0.01 ? tv.normalize() : new Vec3d(0, 0, 1);
-        Vec3d tilt = new Vec3d(0.35, 1.0, 0.25).normalize();
+        Vec3d tilt = camN.multiply(0.8).add(0, 0.45, 0).normalize();
         double vis = window(t, 0, 4.85) * alpha;
         // Phase 1 (0-0.7s): a tiny black orb with a glowing seed ring gathers at the killer's hand.
         if (t < 0.85) {
@@ -293,13 +298,13 @@ final class FinisherFx {
         double collapse = w3.N((t - 2.35) / 0.45);
         if (t > 0.6 && collapse < 1.0) {
             double f = vis * grow * (1.0 - collapse * 0.65);
-            double discR = (0.8 + 0.1 * Math.sin(t * 2.2)) * grow * (1.0 - collapse * 0.3);
+            double discR = (1.0 + 0.12 * Math.sin(t * 2.2)) * grow * (1.0 - collapse * 0.3);
             r.softRing(C.x, C.y + 0.15, C.z, discR * 1.9, discR * 1.9, ColorUtil.fade(sec, f * 0.15), camN.x, camN.y, camN.z);
             r.softRing(C.x, C.y, C.z, discR, 0.07, ColorUtil.fade(sec, f * 0.9), tilt.x, tilt.y, tilt.z);
             r.softRing(C.x, C.y, C.z, discR * 0.66, 0.05, ColorUtil.fade(-1, f * 0.95), tilt.x, tilt.y, tilt.z);
             r.softRing(C.x, C.y, C.z, discR * 1.28, 0.035, ColorUtil.fade(pri, f * 0.4), -tilt.x, tilt.y, -tilt.z);
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
-            double coreR = discR * (0.3 + collapse * 0.18);
+            double coreR = discR * (0.4 + collapse * 0.18);
             r.softRing(C.x, C.y, C.z, coreR, coreR, ColorUtil.fade(0xFF020208, f), camN.x, camN.y, camN.z);
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
             for (int i = 0; i < scaled(34); i++) {
@@ -307,10 +312,10 @@ final class FinisherFx {
                 double a = s.o(i + 720) * Math.PI * 2.0 + t * 4.0 + cyc * 5.0;
                 double rad = (1.0 - cyc) * 2.1 * grow + 0.3;
                 Vec3d pp = C.add(Math.cos(a) * rad, (s.o(i + 740) - 0.5) * rad * 0.5, Math.sin(a) * rad);
-                r.sprite(pp.x, pp.y, pp.z, 0.03 + 0.035 * cyc, a, ColorUtil.fade(ColorUtil.mix(pri, sec, cyc), f * (0.25 + cyc * 0.75)));
+                r.sprite(pp.x, pp.y, pp.z, 0.02 + 0.02 * cyc, a, ColorUtil.fade(ColorUtil.mix(pri, sec, cyc), f * (0.25 + cyc * 0.75)));
             }
             int bucket = (int) Math.floor(t * 6.0);
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < 7; i++) {
                 double a0 = s.o(6000 + bucket * 13 + i * 7) * Math.PI * 2.0;
                 double y0 = (s.o(6010 + bucket * 13 + i * 7) - 0.5) * 1.2 + 0.15;
                 Vec3d p1 = C.add(Math.cos(a0) * 1.15, y0, Math.sin(a0) * 1.15);
@@ -384,8 +389,8 @@ final class FinisherFx {
             double tilt = (s.o(3520 + i * 13) - 0.5) * 0.35;
             Vec3d dir = new Vec3d(Math.cos(a) * tilt, 1, Math.sin(a) * tilt).normalize();
             Vec3d bot = top.add(dir.multiply(-0.8));
-            double f = window(t, dropAt, 4.2) * alpha * (fall < 1.0 ? 0.8 : 1.0);
-            wj.F(r, bot, top, 0.04, pri, sec, f);
+            double f = window(t, dropAt, dropAt + 1.05) * alpha * (fall < 1.0 ? 0.8 : 1.0);
+            wj.F(r, bot, top, 0.055, pri, sec, f);
             wj.F(r, top, top.add(dir.multiply(0.5)).add(0, 0.4, 0), 0.016, sec, pri, f * 0.6);
             if (fall >= 1.0) {
                 Vec3d guardC = bot;
@@ -452,31 +457,36 @@ final class FinisherFx {
         // Phase 2 (0.4-2.3s): a cluster of crystal spikes erupts from the ground, tallest behind the victim.
         double shatterK = 1.0 - w3.N((t - 2.35) / 0.7);
         if (t > 0.35 && shatterK > 0.01) {
-            Vec3d back = new Vec3d(Math.cos(s.u + Math.PI), 0, Math.sin(s.u + Math.PI));
+            // Chunky faceted spikes lean outward as they grow; a soft glow gives the cluster body.
+            r.softRing(C.x, C.y - 0.2, C.z, 0.55, 0.55, ColorUtil.fade(sec, alpha * w3.N((t - 0.4) / 0.8) * shatterK * 0.3), camN.x, camN.y, camN.z);
             for (int i = 0; i < 10; i++) {
                 double a = i * Math.PI * 2.0 / 10.0 + s.o(4180 + i) * 0.45 + s.u;
-                double dist = i == 0 ? 0.42 : 0.55 + s.o(4185 + i) * 0.45;
+                double dist = i == 0 ? 0.4 : 0.5 + s.o(4185 + i) * 0.5;
                 double grow = w3.N((t - 0.4 - i * 0.07) / 0.55) * shatterK;
                 if (grow <= 0.01) continue;
-                double hgt = (i == 0 ? 3.0 : 1.1 + s.o(4190 + i) * 1.7) * grow;
+                double hgt = (i == 0 ? 3.2 : 0.9 + s.o(4190 + i) * 1.9) * grow;
                 Vec3d base = s.P.add(Math.cos(a) * dist, 0.03, Math.sin(a) * dist);
-                Vec3d tip = base.add(Math.cos(a) * 0.2 * grow, hgt, Math.sin(a) * 0.2 * grow);
-                double wdt = i == 0 ? 0.19 : 0.1 + s.o(4195 + i) * 0.05;
-                wj.F(r, base, tip, wdt, pri, sec, alpha * grow * 0.92);
-                Vec3d facet = base.add(Math.cos(a + 0.9) * 0.1, 0.02, Math.sin(a + 0.9) * 0.1);
-                wj.F(r, facet, facet.lerp(tip, 0.8), wdt * 0.38, sec, -1, alpha * grow * 0.6);
-                if (grow > 0.75) {
-                    r.softRing(tip.x, tip.y, tip.z, 0.07, 0.07, ColorUtil.fade(sec, alpha * grow * 0.8), camN.x, camN.y, camN.z);
-                }
+                Vec3d tip = base.add(Math.cos(a) * 0.38 * grow, hgt, Math.sin(a) * 0.38 * grow);
+                int ice = ColorUtil.mix(sec, 0xFF7FD8FF, 0.35);
+                double wdt = i == 0 ? 0.3 : 0.18 + s.o(4195 + i) * 0.1;
+                wj.F(r, base, tip, wdt, pri, ice, alpha * grow * 0.85);
+                Vec3d f1 = base.add(Math.cos(a + 0.8) * 0.12, 0.02, Math.sin(a + 0.8) * 0.12);
+                Vec3d ft1 = f1.add(Math.cos(a + 0.8) * 0.3 * grow, hgt * 0.82, Math.sin(a + 0.8) * 0.3 * grow);
+                wj.F(r, f1, ft1, wdt * 0.45, ice, pri, alpha * grow * 0.55);
+                Vec3d f2 = base.add(Math.cos(a - 0.8) * 0.12, 0.02, Math.sin(a - 0.8) * 0.12);
+                Vec3d ft2 = f2.add(Math.cos(a - 0.8) * 0.3 * grow, hgt * 0.7, Math.sin(a - 0.8) * 0.3 * grow);
+                wj.F(r, f2, ft2, wdt * 0.35, ice, -1, alpha * grow * 0.4);
             }
-            wj.D(r, s.P.add(0, 0.04, 0), 0.85, 0.05, sec, alpha * w3.N((t - 0.4) / 0.6) * shatterK * 0.65);
+            wj.D(r, s.P.add(0, 0.04, 0), 0.9, 0.05, sec, alpha * w3.N((t - 0.4) / 0.6) * shatterK * 0.6);
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < scaled(10); i++) {
                 double a = s.o(4240 + i * 7) * Math.PI * 2.0;
                 double rad = 0.4 + s.o(4250 + i * 7) * 0.9;
                 Vec3d pp = s.P.add(Math.cos(a) * rad, 0.15 + s.o(4260 + i * 7) * 0.5, Math.sin(a) * rad);
                 double mr = 0.3 + s.o(4270 + i * 7) * 0.25;
-                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(sec, alpha * shatterK * 0.22), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(ColorUtil.mix(sec, 0xFF9AA8B5, 0.4), alpha * shatterK * 0.28), camN.x, camN.y, camN.z);
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         }
         // Phase 3 (2.3-2.8s): white shatter flash as the cage breaks.
         double boom = t - 2.3;
@@ -504,21 +514,25 @@ final class FinisherFx {
                 Vec3d pp = C.add(Math.cos(a) * rad, 1.2 - ph * 1.1, Math.sin(a) * rad);
                 r.sprite(pp.x, pp.y, pp.z, 0.04, a, ColorUtil.fade(sec, f * (1.0 - ph) * 0.85));
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < scaled(8); i++) {
                 double a = s.o(4220 + i * 7) * Math.PI * 2.0 + t * 0.3;
                 double rad = 0.4 + s.o(4230 + i * 7) * 0.7;
                 Vec3d pp = s.P.add(Math.cos(a) * rad, 0.12 + shatter * 0.18, Math.sin(a) * rad);
                 double mr = 0.3 + shatter * 0.12;
-                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(sec, f * 0.2 * (1.0 - shatter * 0.22)), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(ColorUtil.mix(sec, 0xFF9AA8B5, 0.4), f * 0.3 * (1.0 - shatter * 0.22)), camN.x, camN.y, camN.z);
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         }
     }
 
     /** Time freezes: a giant clockwork dial hangs in front of the victim with dust frozen mid-air — then reality snaps back. */
     static void timeStop(Render3D r, w3 s, double t, int pri, int sec, double alpha) {
         Vec3d C = s.P.add(0, 1.2, 0);
-        Vec3d fwd = new Vec3d(Math.cos(s.u), 0, Math.sin(s.u));
-        Vec3d side = new Vec3d(-Math.sin(s.u), 0, Math.cos(s.u));
+        Vec3d A = s.soulDestination != null && s.soulDestination.distanceTo(C) > 1.2 ? s.soulDestination : C.add(-2.4, 0.05, 0);
+        Vec3d toA = A.subtract(C);
+        Vec3d fwd = Math.hypot(toA.x, toA.z) > 0.01 ? new Vec3d(toA.x, 0, toA.z).normalize() : new Vec3d(1, 0, 0);
+        Vec3d side = new Vec3d(-fwd.z, 0, fwd.x);
         Vec3d DC = C.add(fwd.multiply(1.5));
         Vec3d camPos = net.minecraft.client.MinecraftClient.getInstance().gameRenderer.getCamera().getCameraPos();
         Vec3d tv = camPos.subtract(C);
@@ -585,13 +599,15 @@ final class FinisherFx {
             }
             wj.D(r, s, Math.min(release, 1.19), C, pri, sec, scaled(36), 2.0, f);
             wj.D(r, s.P.add(0, 0.04, 0), 0.3 + release * 1.8, 0.045, sec, f * 0.8);
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < scaled(8); i++) {
                 double a = s.o(4450 + i * 7) * Math.PI * 2.0 + t * 0.3;
                 double rad = 0.3 + s.o(4460 + i * 7) * 0.6;
                 Vec3d pp = C.add(Math.cos(a) * rad, -0.4 + release * 0.35, Math.sin(a) * rad);
                 double rr = 0.26 + release * 0.12;
-                r.softRing(pp.x, pp.y, pp.z, rr, rr, ColorUtil.fade(sec, f * 0.3 * (1.0 - release * 0.25)), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, rr, rr, ColorUtil.fade(ColorUtil.mix(sec, 0xFF8A8578, 0.5), f * 0.38 * (1.0 - release * 0.25)), camN.x, camN.y, camN.z);
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         }
     }
 
@@ -635,8 +651,8 @@ final class FinisherFx {
                 if (k < 7) {
                     pp = pp.add((s.o(4720 + i * 31 + k) - 0.5) * 0.8 * (1.0 - tt), (s.o(4730 + i * 31 + k) - 0.5) * 0.3, (s.o(4740 + i * 31 + k) - 0.5) * 0.8 * (1.0 - tt));
                 }
-                wj.F(r, prev, pp, 0.1 * thick * (1.0 - tt * 0.4), pri, sec, f);
-                wj.F(r, prev, pp, 0.04 * thick, -1, -1, f);
+                wj.F(r, prev, pp, 0.16 * thick * (1.0 - tt * 0.35), pri, sec, f);
+                wj.F(r, prev, pp, 0.065 * thick, -1, -1, f);
                 if (k == 3 || k == 5) {
                     Vec3d bp = pp.add((s.o(4900 + i * 41 + k) - 0.5) * 1.9, -0.9, (s.o(4910 + i * 41 + k) - 0.5) * 1.9);
                     wj.F(r, pp, pp.lerp(bp, 0.55), 0.04 * thick, pri, sec, f * 0.8);
@@ -697,24 +713,32 @@ final class FinisherFx {
         Vec3d moonN = moonNv.lengthSquared() > 0.01 ? moonNv.normalize() : new Vec3d(0, 0, 1);
         Vec3d disc = moon.add(moonN.multiply(-0.07));
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
-        for (int i = 0; i < 14; i++) {
-            double rr = (0.10 + i * 0.11) * rise;
-            int col = 0xFF7A0D1E;
-            if (i == 0) col = 0xFF560A16;
-            if (i >= 12) col = 0xFF8F1226;
-            r.softRing(disc.x, disc.y, disc.z, rr, 0.19, ColorUtil.fade(col, moonFade * 0.97), moonN.x, moonN.y, moonN.z);
+        for (int i = 0; i < 22; i++) {
+            double rr = (0.07 + i * 0.072) * rise;
+            int col = ColorUtil.mix(0xFF560A16, 0xFF8F1226, i / 21.0);
+            r.softRing(disc.x, disc.y, disc.z, rr, 0.15, ColorUtil.fade(col, moonFade * 0.97), moonN.x, moonN.y, moonN.z);
+        }
+        // Dark cloud blotches drifting across the moon face.
+        for (int i = 0; i < 3; i++) {
+            double ba = t * 0.12 + i * 2.1;
+            double br = (0.35 + i * 0.22) * rise;
+            Vec3d bp = disc.add(new Vec3d(-moonN.z, 0, moonN.x).multiply(Math.cos(ba) * br)).add(0, Math.sin(ba) * br * 0.7, 0);
+            double brr = (0.3 + i * 0.13) * rise;
+            r.softRing(bp.x, bp.y, bp.z, brr, brr, ColorUtil.fade(0xFF3D0714, moonFade * 0.4), moonN.x, moonN.y, moonN.z);
         }
         r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         r.softRing(moon.x, moon.y, moon.z, 1.62 * rise, 0.08, ColorUtil.fade(ColorUtil.mix(sec, 0xFF50060F, 0.35), moonFade * 0.35), moonN.x, moonN.y, moonN.z);
         r.softRing(moon.x, moon.y, moon.z, 1.95 * rise, 0.18, ColorUtil.fade(ColorUtil.mix(pri, 0xFF20040A, 0.6), moonFade * 0.12), moonN.x, moonN.y, moonN.z);
         // Low red mist pooling over the ground.
+        r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
         for (int i = 0; i < scaled(8); i++) {
             double a = s.o(4770 + i * 7) * Math.PI * 2.0 + t * 0.25;
             double rad = 0.6 + s.o(4780 + i * 7) * 1.3;
             Vec3d pp = s.P.add(Math.cos(a) * rad, 0.18 + s.o(4790 + i * 7) * 0.3, Math.sin(a) * rad);
             double mr = 0.5 + s.o(4795 + i * 7) * 0.5;
-            r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(0xFF8F1226, moonFade * 0.18), moonN.x, moonN.y, moonN.z);
+            r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(0xFF6E0E1E, moonFade * 0.3), moonN.x, moonN.y, moonN.z);
         }
+        r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
         // Falling crimson petals.
         for (int i = 0; i < scaled(34); i++) {
             double ph = (t * 0.85 + s.o(4800 + i)) % 1.0;
@@ -722,7 +746,7 @@ final class FinisherFx {
             double rad = 0.4 + s.o(4820 + i) * 1.4;
             double sway = Math.sin(t * 3.0 + i * 1.7) * 0.18;
             Vec3d pp = s.P.add(Math.cos(a) * rad + sway, 3.6 - ph * 3.4, Math.sin(a) * rad);
-            r.sprite(pp.x, pp.y, pp.z, 0.07, a + t * 2.0, ColorUtil.fade(i % 3 == 0 ? sec : pri, vis * Math.sin(Math.PI * ph) * 0.9));
+            r.sprite(pp.x, pp.y, pp.z, 0.045, a + t * 2.0, ColorUtil.fade(i % 3 == 0 ? sec : pri, vis * Math.sin(Math.PI * ph) * 0.9));
         }
         // Three diagonal slashes tear through the victim under the moon, each bursting red petals.
         for (int i = 0; i < 3; i++) {
@@ -782,13 +806,13 @@ final class FinisherFx {
                 pp = pp.lerp(axis, constrict * 0.45);
                 if (prev != null) {
                     double segFade = bodyFade * (0.45 + 0.55 * (i / 26.0));
-                    double wdt = 0.035 + 0.13 * (i / 26.0);
+                    double wdt = 0.05 + 0.17 * (i / 26.0);
                     wj.F(r, prev, pp, wdt, pri, sec, segFade);
                     wj.F(r, prev, pp, wdt * 0.45, sec, -1, segFade * 0.45);
                 }
                 if (i % 3 == 0) {
-                    double gr2 = 0.12 + 0.1 * (i / 26.0);
-                    r.softRing(pp.x, pp.y, pp.z, gr2, gr2, ColorUtil.fade(sec, bodyFade * 0.35), camN.x, camN.y, camN.z);
+                    double gr2 = 0.16 + 0.14 * (i / 26.0);
+                    r.softRing(pp.x, pp.y, pp.z, gr2, gr2, ColorUtil.fade(sec, bodyFade * 0.42), camN.x, camN.y, camN.z);
                 }
                 prev = pp;
             }
@@ -851,6 +875,7 @@ final class FinisherFx {
         Vec3d tv = camPos.subtract(C);
         Vec3d camN = tv.lengthSquared() > 0.01 ? tv.normalize() : new Vec3d(0, 0, 1);
         double vis = window(t, 0, 4.16) * alpha;
+        int cut = ColorUtil.mix(sec, 0xFF4FD8FF, 0.65);
         // Phase 1 (0.1-1.3s): phantom dash streaks blur horizontally through the victim.
         for (int i = 0; i < 5; i++) {
             double at = 0.12 + i * 0.22;
@@ -861,7 +886,7 @@ final class FinisherFx {
             Vec3d base = s.P.add(0, yy, 0);
             Vec3d p1 = base.add(dir.multiply(-2.3));
             Vec3d p2 = base.add(dir.multiply(2.3));
-            wj.F(r, p1, p2, 0.05, sec, -1, f);
+            wj.F(r, p1, p2, 0.055, cut, -1, f);
             wj.F(r, p1.add(0, 0.16, 0), p2.add(0, 0.16, 0), 0.022, pri, sec, f * 0.8);
         }
         // Phase 2 (0.15-2.3s): a blizzard of slash lines shreds the body, cut sparks flashing where they land.
@@ -876,10 +901,10 @@ final class FinisherFx {
             double tilt = (s.o(5110 + i * 23) - 0.5) * 1.4;
             Vec3d d = new Vec3d(Math.cos(a), tilt, Math.sin(a)).normalize();
             double len = 0.55 + s.o(5120 + i * 23) * 0.75;
-            wj.F(r, pp.add(d.multiply(-len)), pp.add(d.multiply(len)), 0.055, sec, -1, f);
+            wj.F(r, pp.add(d.multiply(-len)), pp.add(d.multiply(len)), 0.07, cut, -1, f);
             wj.F(r, pp.add(d.multiply(-len * 0.7)), pp.add(d.multiply(len * 0.7)), 0.02, -1, -1, f);
             if (i % 2 == 0) {
-                r.softRing(pp.x, pp.y, pp.z, 0.1, 0.1, ColorUtil.fade(sec, f * 0.85), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, 0.1, 0.1, ColorUtil.fade(cut, f * 0.85), camN.x, camN.y, camN.z);
             }
         }
         // Phase 3 (2.35-2.9s): the cross-cut lands and the body bursts into shards.
@@ -973,13 +998,15 @@ final class FinisherFx {
                     wj.D(r, ground, 0.35 + bt * 3.2, 0.06 - k * 0.014, k == 0 ? pri : sec, f * (1.0 - k * 0.22));
                 }
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
             for (int i = 0; i < scaled(10); i++) {
                 double a = s.o(5260 + i * 7) * Math.PI * 2.0 + t * 0.35;
                 double rad = 0.5 + s.o(5270 + i * 7) * 1.1;
                 Vec3d pp = ground.add(Math.cos(a) * rad, 0.25 + Math.min(boom, 1.2) * 0.5 + s.o(5280 + i * 7) * 0.5, Math.sin(a) * rad);
                 double mr = 0.45 + Math.min(boom, 1.2) * 0.3;
-                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(sec, f * 0.28 * (1.0 - boom * 0.3)), camN.x, camN.y, camN.z);
+                r.softRing(pp.x, pp.y, pp.z, mr, mr, ColorUtil.fade(ColorUtil.mix(sec, 0xFF8A8474, 0.5), f * 0.4 * (1.0 - boom * 0.3)), camN.x, camN.y, camN.z);
             }
+            r.blend(com.blacklist.render.ParticleEmitter.Blend.ADDITIVE);
             for (int i = 0; i < 10; i++) {
                 double a = s.o(5230 + i) * Math.PI * 2.0;
                 Vec3d from = ground.add(0, 0.15, 0);
