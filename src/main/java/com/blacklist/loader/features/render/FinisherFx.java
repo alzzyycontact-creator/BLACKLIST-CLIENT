@@ -458,9 +458,9 @@ final class FinisherFx {
         double shatterK = 1.0 - w3.N((t - 2.35) / 0.7);
         if (t > 0.35 && shatterK > 0.01) {
             // Tapered faceted spikes lean outward as they grow, in translucent glacial blue.
-            int iceDeep = ColorUtil.mix(sec, 0xFF3FA8E8, 0.65);
-            int ice = ColorUtil.mix(sec, 0xFF7FD8FF, 0.55);
-            r.softRing(C.x, C.y - 0.2, C.z, 0.55, 0.55, ColorUtil.fade(ice, alpha * w3.N((t - 0.4) / 0.8) * shatterK * 0.18), camN.x, camN.y, camN.z);
+            int iceDeep = ColorUtil.mix(sec, 0xFF2E7FD8, 0.75);
+            int ice = ColorUtil.mix(sec, 0xFF5FB8F0, 0.7);
+            r.softRing(C.x, C.y - 0.2, C.z, 0.55, 0.55, ColorUtil.fade(ice, alpha * w3.N((t - 0.4) / 0.8) * shatterK * 0.12), camN.x, camN.y, camN.z);
             for (int i = 0; i < 10; i++) {
                 double a = i * Math.PI * 2.0 / 10.0 + s.o(4180 + i) * 0.45 + s.u;
                 double dist = i == 0 ? 0.4 : 0.5 + s.o(4185 + i) * 0.5;
@@ -472,12 +472,12 @@ final class FinisherFx {
                 double wdt = i == 0 ? 0.34 : 0.2 + s.o(4195 + i) * 0.12;
                 Vec3d m1 = base.lerp(tip, 0.45);
                 Vec3d m2 = base.lerp(tip, 0.78);
-                wj.F(r, base, m1, wdt, iceDeep, ice, alpha * grow * 0.52);
-                wj.F(r, m1, m2, wdt * 0.62, iceDeep, ice, alpha * grow * 0.5);
-                wj.F(r, m2, tip, wdt * 0.3, ice, iceDeep, alpha * grow * 0.45);
+                wj.F(r, base, m1, wdt, iceDeep, ice, alpha * grow * 0.38);
+                wj.F(r, m1, m2, wdt * 0.62, iceDeep, ice, alpha * grow * 0.36);
+                wj.F(r, m2, tip, wdt * 0.3, ice, iceDeep, alpha * grow * 0.34);
                 Vec3d f1 = base.add(Math.cos(a + 0.8) * 0.12, 0.02, Math.sin(a + 0.8) * 0.12);
                 Vec3d ft1 = f1.add(Math.cos(a + 0.8) * 0.3 * grow, hgt * 0.82, Math.sin(a + 0.8) * 0.3 * grow);
-                wj.F(r, f1, ft1, wdt * 0.4, ice, iceDeep, alpha * grow * 0.34);
+                wj.F(r, f1, ft1, wdt * 0.4, ice, iceDeep, alpha * grow * 0.26);
             }
             wj.D(r, s.P.add(0, 0.04, 0), 0.9, 0.05, sec, alpha * w3.N((t - 0.4) / 0.6) * shatterK * 0.6);
             r.blend(com.blacklist.render.ParticleEmitter.Blend.ALPHA);
@@ -800,6 +800,7 @@ final class FinisherFx {
         double dissolve = w3.N((t - 3.1) / 1.3);
         double bodyFade = vis * (1.0 - dissolve);
         int drag = ColorUtil.mix(pri, 0xFF1ED98A, 0.45);
+        int drag2 = ColorUtil.mix(sec, 0xFF1ED98A, 0.5);
         if (prog > 0.01 && bodyFade > 0.01) {
             Vec3d prev = null;
             for (int i = 0; i <= 26; i++) {
@@ -810,8 +811,8 @@ final class FinisherFx {
                 if (prev != null) {
                     double segFade = bodyFade * (0.35 + 0.45 * (i / 26.0));
                     double wdt = 0.08 + 0.24 * (i / 26.0);
-                    wj.F(r, prev, pp, wdt, drag, sec, segFade);
-                    wj.F(r, prev, pp, wdt * 0.35, sec, -1, segFade * 0.18);
+                    wj.F(r, prev, pp, wdt, drag, drag2, segFade);
+                    wj.F(r, prev, pp, wdt * 0.35, sec, -1, segFade * 0.12);
                 }
                 if (i % 4 == 0) {
                     double gr2 = 0.14 + 0.1 * (i / 26.0);
@@ -865,7 +866,7 @@ final class FinisherFx {
     private static Vec3d dragonPath(w3 s, Vec3d start, double seg, double t) {
         double a = seg * Math.PI * 5.0 - t * 1.6 + s.u;
         double rad = 0.25 + seg * 1.15;
-        return start.add(Math.cos(a) * rad, 0.5 + seg * 3.1, Math.sin(a) * rad);
+        return start.add(Math.cos(a) * rad, 0.5 + seg * 2.6, Math.sin(a) * rad);
     }
 
     /** A phantom dash streaks past, a thousand cuts shred the body in a white-cyan blizzard, and it bursts apart. */
