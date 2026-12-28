@@ -52,8 +52,6 @@ extends Module {
     private static PlayerModel S;
     private final ModeSetting g = this.addSetting(new CharacterSetting("Character", "Which character replaces your body", "Tung Tung Tung Sahur", CillopsCharacter.choices(PlayerModel.bananaPackaged())));
     private final NumberSetting Y = this.addSetting(new NumberSetting("Scale", "Visual character size", 1.0, 0.5, 2.0, 0.05));
-    private final ModeSetting hat = this.addSetting(new ModeSetting("Hat", "Hat worn by the character (same hats as the China Hat module)", "None",
-            "None", "Cone", "Crown", "Halo", "Horns", "Poisoned Horns", "Frozen Horns", "Headband", "Ninja Headband", "Flame Headband", "Rainbow Headband"));
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Show Timing", "Show CPU model submission timing", false));
     private Object P;
     private Object R;
@@ -64,9 +62,6 @@ extends Module {
     private LivingEntityRenderState l;
     private int J = -1;
     private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.gt();
-    private Headwear localHat;
-    private boolean localHatTried;
-    private static Supplier<Headwear> hatSupplier;
     private final CillopsCharacterBody cillopsBody = new CillopsCharacterBody();
 
     public static boolean bananaPackaged() {
@@ -93,125 +88,7 @@ extends Module {
     public float previewScale() { return Y.getValue().floatValue(); }
 
     public List<Setting<?>> appearanceSettings() {
-        return List.of(this.g, this.Y, this.hat);
-    }
-
-    /** The selected hat as a China Hat preview, so the GUI 3D preview and the in-world renderer draw exactly what the Hats module draws. */
-    public ChinaHat.Preview hatPreview() {
-        if (!this.isOperational()) {
-            return null;
-        }
-        String selected = this.hat.getValue();
-        if (selected == null || selected.equals("None")) {
-            return null;
-        }
-        ChinaHat chinaHat = ChinaHat.getInstance();
-        if (chinaHat == null) {
-            return null;
-        }
-        for (Setting<?> setting : chinaHat.getSettings()) {
-            if (selected.equals(setting.getName()) && setting instanceof BooleanSetting) {
-                try {
-                    return chinaHat.preview(setting);
-                } catch (RuntimeException ignored) {
-                    return null;
-                }
-            }
-        }
-        return null;
-    }
-
-    /** The hat currently chosen for the character model ("None" when bare-headed). */
-    public String selectedHat() {
-        String selected = this.hat.getValue();
-        return selected == null ? "None" : selected;
-    }
-
-    public void setHat(String name) {
-        if (name != null && this.hat.getModes().contains(name)) {
-            this.hat.setValue(name);
-        }
-    }
-
-    /** Preview for any hat by name, whether or not it is currently selected (catalog browsing). */
-    public ChinaHat.Preview previewForHat(String name) {
-        ChinaHat chinaHat = ChinaHat.getInstance();
-        if (chinaHat == null || name == null || name.equals("None")) {
-            return null;
-        }
-        for (Setting<?> setting : chinaHat.getSettings()) {
-            if (name.equals(setting.getName()) && setting instanceof BooleanSetting) {
-                try {
-                    return chinaHat.preview(setting);
-                } catch (RuntimeException ignored) {
-                    return null;
-                }
-            }
-        }
-        return null;
-    }
-
-    public void prepareHat(float tickDelta) {
-        if (com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
-            return;
-        }
-        Headwear headwear = this.hatRenderer();
-        if (headwear == null) {
-            return;
-        }
-        ChinaHat.Preview preview = this.hatPreview();
-        if (preview == null) {
-            headwear.clear();
-            return;
-        }
-        headwear.prepare(PlayerModel.wardrobeFor(preview), tickDelta);
-    }
-
-    public void renderHat(Render3D render3D) {
-        if (PlayerModel.mc.world == null || this.hatPreview() == null
-                || com.blacklist.render.vamp.ExpandedVisuals.usesExpanded(this)) {
-            return;
-        }
-        Headwear headwear = this.hatRenderer();
-        if (headwear != null) {
-            headwear.render(render3D, PlayerModel.mc.world);
-        }
-    }
-
-    private Headwear hatRenderer() {
-        if (!this.localHatTried) {
-            this.localHatTried = true;
-            try {
-                this.localHat = new com.blacklist.loader.features.render.bp();
-            } catch (LinkageError | RuntimeException ignored) {
-                this.localHat = null;
-            }
-        }
-        if (this.localHat != null) {
-            return this.localHat;
-        }
-        return PlayerModel.N && PlayerModel.hatSupplier != null ? PlayerModel.hatSupplier.get() : null;
-    }
-
-    public static void useStreamedHat(Supplier<Headwear> supplier) {
-        if (!PlayerModel.N) {
-            throw new IllegalStateException("The streamed Player Model hat host requires its bootstrap marker");
-        }
-        PlayerModel.hatSupplier = Objects.requireNonNull(supplier);
-    }
-
-    private static Headwear.Wardrobe wardrobeFor(ChinaHat.Preview preview) {
-        boolean cone = preview.accessory() == null && preview.horns() == null && preview.headband() == null
-                && preview.model() == null && !preview.dominus();
-        return new Headwear.Wardrobe(true, true, true, false,
-                cone, preview.top(), preview.rim(), preview.radius(), preview.height(), preview.offset(), 1.0, preview.outline(),
-                preview.cap(), 0, 0, preview.radius(), preview.height(), preview.offset(),
-                preview.accessory() == null ? List.of() : List.of(preview.accessory()),
-                preview.accessory() == null ? 1.0 : preview.radius(),
-                preview.accessory() == null ? -1 : preview.top(),
-                preview.horns(), preview.dominus(), 0,
-                preview.model() == null ? List.of() : List.of(preview.model()),
-                preview.headband());
+        return List.of(this.g, this.Y);
     }
 
     public List<Setting<?>> diagnosticSettings() {

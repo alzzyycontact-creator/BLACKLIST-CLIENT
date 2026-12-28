@@ -502,7 +502,6 @@ implements AutoCloseable {
         Member<HandFlames> member22 = bundle.member(loaderWorkspace.getModule(FlameHands.class), HandFlames.class);
         FlameHands.useStreamedFlames(member22::current, member22::attached);
         PlayerModel.useStreamedBody(bundle.member(loaderWorkspace.getModule(PlayerModel.class), CharacterBody.class)::current);
-        PlayerModel.useStreamedHat(bundle.member(loaderWorkspace.getModule(PlayerModel.class), Headwear.class)::current);
         Member<SkinSwap> member23 = bundle.menuMember(loaderWorkspace.getModule(SkinChanger.class), SkinSwap.class, false);
         SkinChanger.useStreamedSwap(member23::current, member23::attached);
         Member<JumpEffects> member24 = bundle.member(loaderWorkspace.getModule(JumpFX.class), JumpEffects.class);

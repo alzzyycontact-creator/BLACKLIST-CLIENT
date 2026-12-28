@@ -83,38 +83,6 @@ final class HatCatalog {
         public String offHint() { return "Hats is off. Turn it on to wear your hats in game."; }
     }
 
-    static final class PlayerModelHost implements Host {
-        private final PlayerModel playerModel;
-        PlayerModelHost(PlayerModel playerModel) { this.playerModel = playerModel; }
-        public Module hostModule() { return this.playerModel; }
-        public List<String> styles() {
-            return List.of("Cone", "Crown", "Halo", "Horns", "Poisoned Horns", "Frozen Horns", "Headband", "Ninja Headband", "Flame Headband", "Rainbow Headband");
-        }
-        public String displayName(String name) { return name; }
-        public String description(String name) { return "Wear the " + name.toLowerCase(java.util.Locale.ROOT) + " on your character"; }
-        public boolean worn(String name) { return name.equals(this.playerModel.selectedHat()); }
-        public void toggle(String name) {
-            if (this.worn(name)) {
-                this.playerModel.setHat("None");
-            } else {
-                this.playerModel.setHat(name);
-                if (!this.playerModel.isEnabled()) {
-                    this.playerModel.setEnabled(true);
-                }
-            }
-        }
-        public ChinaHat.Preview preview(String name) { return this.playerModel.previewForHat(name); }
-        public List<ChinaHat.Preview> selection() {
-            ChinaHat.Preview p = this.playerModel.hatPreview();
-            return p == null ? List.of() : List.of(p);
-        }
-        public List<Setting<?>> focusSettings(String name) { return List.of(); }
-        public List<Setting<?>> wearerSettings() { return List.of(); }
-        public boolean enabled() { return this.playerModel.isEnabled(); }
-        public String hint() { return "Click a hat to put it on your character."; }
-        public String offHint() { return "Player Model is off. Click a hat to turn it on."; }
-    }
-
     static boolean supports(Module module) {
         return module instanceof ChinaHat;
     }
@@ -122,9 +90,6 @@ final class HatCatalog {
     static HatCatalog create(Module module, Runnable runnable) {
         if (module instanceof ChinaHat chinaHat) {
             return new HatCatalog(new ChinaHatHost(chinaHat), runnable);
-        }
-        if (module instanceof PlayerModel playerModel) {
-            return new HatCatalog(new PlayerModelHost(playerModel), runnable);
         }
         return null;
     }
