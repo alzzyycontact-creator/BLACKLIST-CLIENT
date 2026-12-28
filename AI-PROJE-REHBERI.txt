@@ -322,7 +322,38 @@ TODO.md'deki bekleyen işler (sırayla):
   docs/DEVIR-DURUM.md            -> genel durum notları
 
 --------------------------------------------------------------------------------
-10) SON NOT
+10) GELİŞTİRME ORTAMI — KOMUTLAR
+--------------------------------------------------------------------------------
+Client (Java/Fabric):
+  ./gradlew build                  -> JAR üretir (build/libs/)
+  ./gradlew test                   -> Java testleri (src/test/, 55 dosya)
+  ./gradlew runClient              -> geliştirme istemcisini açar (varsa)
+  JAR dağıtım klasörü: CI/Build çıktısı; artifacts/BlackList-0.0.1.jar güncel kopyadır.
+
+Site (website/):
+  npm install                      -> bağımlılıklar (node_modules repoda YOK)
+  npm run dev                      -> Vite geliştirme sunucusu
+  npm run build                    -> dist/ üretir
+  npm test                         -> Vitest testleri
+  Backend seçenekleri: website/vps.mjs (Node + SQLite) veya
+  Cloudflare Worker (worker/ + wrangler.jsonc, D1 + R2 bucket).
+
+Herro ortamında çalışan AI araçları repo kökünde:
+  skills/blacklist-client/SKILL.md -> bu projenin çalışma kuralları (skill formatında)
+  skills/director/                 -> video yönetmen skill'i (mevcut)
+
+--------------------------------------------------------------------------------
+11) PAKET İÇERİĞİ (AI-PROJE.zip)
+--------------------------------------------------------------------------------
+AI-PROJE.zip (Drive) şunları içerir: tüm kaynak kod (src, website, loader,
+skills, docs, .github, deploy), bu rehber, güncel BlackList-0.0.1.jar,
+finisher showcase videosu. 100MB sınırı nedeniyle HARİÇTİR:
+  - website/node_modules (npm install ile kurulur)
+  - google_drive/ referans videoları (114MB; gerekirse ayrı zip)
+  - artifacts/ altındaki eski test videoları/jar kopyaları
+
+--------------------------------------------------------------------------------
+12) SON NOT
 --------------------------------------------------------------------------------
 Sahip Türkçe konuşur; raporları Türkçe ve sade bir dille ver.
 Her görsel sonucu gerçek videodan native en-boyda kareyle doğrula.
