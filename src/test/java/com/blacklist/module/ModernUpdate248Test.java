@@ -102,26 +102,17 @@ class ModernUpdate248Test {
     }
 
     @Test
-    void clickGuiDefaultsToClassicAndPersistsBothMenuChoices() {
+    void clickGuiUsesSingleBlackListLayoutForOldAndNewProfiles() {
         MenuPreferences fresh = new MenuPreferences();
-        assertEquals("Classic Menu", fresh.clickGuiLayout);
-        assertEquals(List.of("Classic Menu", "Panel Menu"), MenuPreferences.CLICK_GUI_LAYOUTS);
-        assertEquals("Classic Menu", MenuPreferences.load(fresh.save()).clickGuiLayout);
-
-        fresh.clickGuiLayout = "Panel Menu";
-        assertEquals("Panel Menu", MenuPreferences.load(fresh.save()).clickGuiLayout);
-
-        JsonObject old = new JsonObject();
-        old.addProperty("clickGuiLayoutRevision", 1);
-        old.addProperty("clickGuiLayout", "Cillops Panels");
-        assertEquals("Panel Menu", MenuPreferences.load(old).clickGuiLayout);
-        for (String former : List.of("Classic", "Liquid Glass", "Category Panels")) {
+        assertEquals("BlackList", fresh.clickGuiLayout);
+        assertEquals(List.of("BlackList"), MenuPreferences.CLICK_GUI_LAYOUTS);
+        assertEquals("BlackList", MenuPreferences.load(fresh.save()).clickGuiLayout);
+        for (String former : List.of("Classic Menu", "Panel Menu", "Classic", "Liquid Glass", "Category Panels", "Eclipse Menu")) {
+            JsonObject old = new JsonObject();
+            old.addProperty("clickGuiLayoutRevision", 1);
             old.addProperty("clickGuiLayout", former);
-            assertEquals("Classic Menu", MenuPreferences.load(old).clickGuiLayout);
+            assertEquals("BlackList", MenuPreferences.load(old).clickGuiLayout);
         }
-        old.addProperty("clickGuiLayoutRevision", 0);
-        old.addProperty("clickGuiLayout", "Cillops Panels");
-        assertEquals("Classic Menu", MenuPreferences.load(old).clickGuiLayout);
     }
 
     @Test
