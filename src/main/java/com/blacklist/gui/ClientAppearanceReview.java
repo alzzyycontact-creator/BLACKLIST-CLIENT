@@ -21,12 +21,12 @@ import net.minecraft.client.util.ScreenshotRecorder;
 public final class ClientAppearanceReview {
     private static final String[] SCENES = {"standard", "png-fill", "jpeg-fit", "jpeg-stretch", "png-dim",
             "corrupt-keeps-last", "none", "reload", "disabled", "blacklist-violet", "category", "search",
-            "toggle-off", "toggle-on", "module-settings", "midnight", "jade", "ember", "light", "settings"};
+            "toggle-off", "toggle-on", "module-settings", "midnight", "jade", "ember", "light", "settings", "settings-theme-input", "all-menus", "main-menu-only-gate", "back-to-main"};
     private static MainMenu menu;
     private static MenuWallpaper wallpaper;
     private static int scene = -1, frame;
     private static long begun, changed, lastCapture;
-    private static boolean entered, captured;
+    private static boolean entered, captured, playerDragged;
     private static Path frames;
     private ClientAppearanceReview() { }
     public static boolean enabled() { return Boolean.getBoolean("blacklist.review.appearance"); }
@@ -56,6 +56,9 @@ public final class ClientAppearanceReview {
                 return;
             }
             if (!entered) { enter(client); entered = true; changed = System.nanoTime(); }
+            if (scene == 9 && !playerDragged && System.nanoTime() - changed > 1_500_000_000L) {
+                ((ClickGui)client.currentScreen).appearanceDragPlayer(); playerDragged = true;
+            }
             if (System.nanoTime() - changed < 3_000_000_000L) return;
             if (!ready()) return;
             if (!captured) {
@@ -104,6 +107,13 @@ public final class ClientAppearanceReview {
                 var gui = new ClickGui(menu); client.setScreen(gui); gui.appearanceHome();
             }
             case 19 -> { prefs.clickGuiLight = false; BlacklistGuiTheme.VIOLET.apply(prefs); client.setScreen(ClickGui.settings(menu,"Interface")); }
+            case 20 -> ((ClickGui)client.currentScreen).appearanceChooseMidnight();
+            case 21 -> {
+                select("review-violet.png", "Fill", 0); mode("Show On").setValue("All menus");
+                client.setScreen(new net.minecraft.client.gui.screen.option.OptionsScreen(menu, client.options));
+            }
+            case 22 -> mode("Show On").setValue("Main menu");
+            case 23 -> client.setScreen(menu);
             default -> throw new IllegalStateException("Unknown scene");
         }
     }

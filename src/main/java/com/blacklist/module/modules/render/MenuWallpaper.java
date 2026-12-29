@@ -172,6 +172,7 @@ extends Module {
         if (!this.isOperational()) {
             if (this.u != null || !this.Y.isEmpty()) {
                 this.J("Module off or not authorized");
+                this.v = "Standard menu background";
             }
             return false;
         }
@@ -311,7 +312,7 @@ extends Module {
                     this.K = true;
                     this.O = System.nanoTime() + 30000000000L;
                     this.v = "Could not load " + string + ": " + throwable.getMessage();
-                    BlacklistLog.warn("MenuWallpaper", "Load failed for {}; standard backdrop kept, retry in 30 s or on refresh: {}", string, throwable.toString());
+                    BlacklistLog.warn("MenuWallpaper", "Load failed for {}; last valid image kept if available, retry in 30 s or on refresh: {}", string, throwable.toString());
                 });
             }
         });

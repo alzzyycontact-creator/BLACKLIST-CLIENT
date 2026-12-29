@@ -44,14 +44,9 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.input.CharInput;
 import net.minecraft.client.input.KeyInput;
 
-/**
- * Modern ClickGUI renderer & interaction controller supporting two layouts:
- * <ul>
- *   <li><b>Liquid Glass</b> — Top horizontal category/search bar + 3-column workspace
- *       (Modules list | Embedded ModuleInspector | Live 3D Player & Knife Cosmetics showcase) + Bottom Config bar.</li>
- *   <li><b>Category Panels</b> — Floating top tab bar + multi-column vertical category panels with
- *       inline expandable module settings + Cosmetics studio + floating status pills.</li>
- * </ul>
+/** The single BlackList GUI, using the owner's Eclipse-style category shell.
+ * Legacy private drawing helpers remain for source compatibility but have no
+ * selectable layout or renderer route. Profiles always migrate to BlackList.
  */
 final class ModernGuiController {
 
@@ -335,17 +330,16 @@ final class ModernGuiController {
     private int nocturneBodyTop;
 
     private static boolean isNocturne(MenuPreferences prefs) {
-        return prefs != null && true;
+        return true;
     }
 
-    /** Both imported styles keep their own shell around shared, real settings. */
+    /** Use the supplied BL mark, with a readable tint on light surfaces. */
     private static void drawBrand(DrawContext ctx, int x, int y, int size) {
         ctx.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED, com.blacklist.render.MenuScene.logo(),
-                x, y, 0f, 0f, size, size, 64, 64, 64, 64, 0xFFFFFFFF);
+                x, y, 0f, 0f, size, size, 64, 64, 64, 64, MenuServices.preferences().clickGuiLight ? 0xFF292036 : 0xFFFFFFFF);
     }
 
     private void renderImportedToolbar(DrawContext ctx, int mx, int my, int acc) {
-        boolean nocturne = isNocturne(MenuServices.preferences());
         boolean compact = winW < 470;
         drawPillButton(ctx, winX + 6, winY + 5, compact ? 32 : 88, 24, "", "", false, mx, my, acc, () -> {
             nocturneHome = true;
@@ -380,6 +374,7 @@ final class ModernGuiController {
 
     double[] appearancePoint(String target) {
         if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        if ("player".equals(target)) return new double[]{playerStageX + playerStageW / 2.0, playerStageY + playerStageH * .5};
         if ("category".equals(target)) {
             int index = bridge.visibleCategories().indexOf(ModuleCategory.VISUALS);
             int cardW = (glassListW - 6) / 2;
@@ -388,6 +383,8 @@ final class ModernGuiController {
         }
         return new double[]{glassListX + 30, glassListY + 15};
     }
+
+    float appearancePlayerYaw() { return playerPreview.bodyYaw(); }
 
     boolean appearanceInspectorVisible() { return glassInspectorActive && modalInspectorOpen; }
 
@@ -486,7 +483,7 @@ final class ModernGuiController {
                 boolean enabled = mod != null && mod.isEnabled();
                 boolean hovered = Render2D.contains(mx, my, x, y, cardW, cardH);
                 GlassUi.round(ctx, x, y, cardW, cardH, 4, hovered ? colors.hover() : enabled ? ColorUtil.mix(colors.card(), acc, .16) : colors.card());
-                RoundedUi.rim(ctx, x, y, cardW, cardH, 4, enabled || hovered ? 0xFF55565B : 0xFF3B3C41, 0xFF35363A);
+                RoundedUi.rim(ctx, x, y, cardW, cardH, 4, light ? 0xFFD5D0E0 : enabled || hovered ? 0xFF55565B : 0xFF3B3C41, light ? 0xFFE3DFEC : 0xFF35363A);
                 if (home) {
                     ModuleCategory cat = categories.get(i);
                     UiIcons.draw(ctx, UiIcons.named(cat.icon), x + 9, y + 10, 13, acc);
@@ -511,7 +508,9 @@ final class ModernGuiController {
                 String[] pages = {"Configs", "HUD Editor", "Settings"};
                 for (int i = 0; i < pages.length; i++) {
                     String page = pages[i];
-                    drawPillButton(ctx, glassListX + i * (glassListW / 3), y, glassListW / 3 - 4, 22, page, "", false, mx, my, acc, () -> bridge.openPage(page));
+                    // Keep offscreen footer buttons out of the hit map too.
+                    if (y >= glassListY && y + 22 <= glassListY + glassListH)
+                        drawPillButton(ctx, glassListX + i * (glassListW / 3), y, glassListW / 3 - 4, 22, page, "", false, mx, my, acc, () -> bridge.openPage(page));
                 }
             }
             if (count == 0) FontManager.uiDraw(ctx, "No matching modules", glassListX + 8, glassListY + 12, Theme.MUTED, FontManager.Role.BODY);

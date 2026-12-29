@@ -286,6 +286,35 @@ implements WorkspaceHost {
         this.mouseReleased(click);
     }
 
+    void appearanceDragPlayer() {
+        if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        double[] xy = this.modern.appearancePoint("player");
+        float before = this.modern.appearancePlayerYaw();
+        Vector2f from = this.H.transformPosition((float)xy[0], (float)xy[1], new Vector2f());
+        Vector2f to = this.H.transformPosition((float)xy[0] + 45, (float)xy[1], new Vector2f());
+        Click down = new Click(from.x, from.y, new net.minecraft.client.input.MouseInput(0,0));
+        Click drag = new Click(to.x, to.y, new net.minecraft.client.input.MouseInput(0,0));
+        this.mouseClicked(down,false); this.mouseDragged(drag,to.x-from.x,to.y-from.y); this.mouseReleased(drag);
+        if (Math.abs(this.modern.appearancePlayerYaw()-before)<10) throw new IllegalStateException("Player drag did not rotate the real preview");
+        BlacklistLog.info("AppearanceReview", "PASS: player rotated through actual transformed screen drag");
+    }
+
+    void appearanceChooseMidnight() {
+        if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        this.J.layout();
+        var control = (SettingControl)this.J.content.stream().filter(c -> c instanceof SettingControl sc && sc.appearanceThemeSelector()).findFirst().orElseThrow();
+        this.J.smokeReveal(control);
+        Vector2f point = this.H.transformPosition(control.x+control.width/2f,control.y+control.height/2f,new Vector2f());
+        Click click = new Click(point.x,point.y,new net.minecraft.client.input.MouseInput(0,0));
+        this.mouseClicked(click,false); this.mouseReleased(click); this.J.layout();
+        if (!control.popupOpen()) throw new IllegalStateException("Theme popup did not open through real input");
+        Vector2f option = this.H.transformPosition(control.smokeOptionX(),control.smokeOptionY(1),new Vector2f());
+        Click select = new Click(option.x,option.y,new net.minecraft.client.input.MouseInput(0,0));
+        this.mouseClicked(select,false); this.mouseReleased(select);
+        if (!MenuServices.preferences().clickGuiTheme.equals("Midnight Blue")) throw new IllegalStateException("Theme popup did not apply Midnight Blue");
+        BlacklistLog.info("AppearanceReview", "PASS: theme selected through actual Settings popup");
+    }
+
     boolean appearanceInspectorVisible() { return this.modern.appearanceInspectorVisible(); }
 
     public void smokeModernShowcase() {

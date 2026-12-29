@@ -18,7 +18,7 @@ with (base/'frames.concat').open('w') as out:
 screens=Path('run/screenshots')
 # Pixel proof in the image's wide left-hand band (outside the menu navigation).
 # Fit mode has letterboxing but the vertical midpoint is still artwork.
-for scene,color in [('png-fill',(104,40,184)),('jpeg-fit',(22,140,120)),('jpeg-stretch',(22,140,120))]:
+for scene,color in [('png-fill',(104,40,184)),('jpeg-fit',(22,140,120)),('jpeg-stretch',(22,140,120)),('all-menus',(104,40,184)),('back-to-main',(104,40,184))]:
     image=Image.open(screens/f'appearance-{scene}.png').convert('RGB')
     w,h=image.size
     # Ignore the very edge and sample an interior background band.
@@ -29,12 +29,16 @@ plain=Image.open(screens/'appearance-png-fill.png').convert('RGB')
 dim=Image.open(screens/'appearance-png-dim.png').convert('RGB')
 x=int(plain.width*.035); y=int(plain.height*.5)
 assert sum(dim.getpixel((x,y))) < sum(plain.getpixel((x,y)))*.65, 'Dim setting did not darken actual texture'
-for name in ['standard','png-fill','jpeg-fit','jpeg-stretch','png-dim','corrupt-keeps-last','none','reload','disabled','blacklist-violet','category','search','toggle-off','toggle-on','module-settings','midnight','jade','ember','light','settings']:
+for name in ['standard','png-fill','jpeg-fit','jpeg-stretch','png-dim','corrupt-keeps-last','none','reload','disabled','blacklist-violet','category','search','toggle-off','toggle-on','module-settings','midnight','jade','ember','light','settings','settings-theme-input','all-menus','main-menu-only-gate','back-to-main']:
     image=Image.open(screens/f'appearance-{name}.png').convert('RGB')
     assert max(ImageStat.Stat(image).stddev)>8, f'Blank output: {name}'
-# All themes must visibly change the actual UI, not just a saved setting.
-import hashlib
-hashes={hashlib.sha256((screens/f'appearance-{name}.png').read_bytes()).hexdigest() for name in ['blacklist-violet','midnight','jade','ember','light']}
-assert len(hashes)==5
+# Compare an actual empty window-surface pixel, not the animated character/hash.
+for name, expected in [('blacklist-violet',(24,19,34)),('midnight',(16,25,35)),('jade',(16,30,27)),('ember',(36,24,19)),('light',(243,241,248))]:
+    image=Image.open(screens/f'appearance-{name}.png').convert('RGB')
+    actual=image.getpixel((int(image.width*.085),int(image.height*.75)))
+    assert max(abs(a-b) for a,b in zip(actual,expected))<5, f'{name}: actual window palette {actual} != {expected}'
+    print(f'PASS presented theme surface: {name} = {actual}')
+gate=Image.open(screens/'appearance-main-menu-only-gate.png').convert('RGB')
+assert max(abs(a-b) for a,b in zip(gate.getpixel((int(gate.width*.035),gate.height//2)),(104,40,184)))>30, 'Main menu only gate leaked wallpaper into Options'
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','warning','-f','concat','-safe','0','-i',str(base/'frames.concat'),'-an','-vf','scale=1280:-2','-fps_mode','vfr','-c:v','libx264','-preset','fast','-crf','23','-pix_fmt','yuv420p','-movflags','+faststart','-y','appearance-review.mp4'],check=True)
 print(f'PASS: {len(rows)} actual framebuffer samples, original wall-clock durations, no interpolated animation or reconstructed UI')
