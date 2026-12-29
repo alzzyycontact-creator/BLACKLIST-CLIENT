@@ -48,9 +48,13 @@ public final class MenuPreferences {
     public boolean customMenu = true;
     public boolean clickGuiLight;
     public boolean clickGuiGradient;
-    public static final List<String> CLICK_GUI_LAYOUTS = List.of("Classic Menu", "Panel Menu");
-    public String clickGuiLayout = "Classic Menu";
-    static final int CLICK_GUI_LAYOUT_REVISION = 2;
+    public static final String BLACKLIST_LAYOUT = "BlackList";
+    public static final List<String> CLICK_GUI_LAYOUTS = List.of(BLACKLIST_LAYOUT);
+    public String clickGuiLayout = BLACKLIST_LAYOUT;
+    static final int CLICK_GUI_LAYOUT_REVISION = 3;
+    public String clickGuiTheme = "BlackList Violet";
+    public boolean eclipsePlayerPreview = true;
+    public boolean eclipseFollowMouse = true;
     /** Panel Menu column positions keyed by {@code ModuleCategory#name()}, written when a
      * column is dragged; mutable so profile loads can clear and repopulate it. */
     public final Map<String, int[]> panelColumns = new java.util.HashMap<>();
@@ -215,7 +219,10 @@ public final class MenuPreferences {
         jsonObject.addProperty("skySource", this.skySource);
         jsonObject.addProperty("clickGuiLight", Boolean.valueOf(this.clickGuiLight));
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
-        jsonObject.addProperty("clickGuiLayout", this.clickGuiLayout);
+        jsonObject.addProperty("clickGuiLayout", BLACKLIST_LAYOUT);
+        jsonObject.addProperty("clickGuiTheme", this.clickGuiTheme);
+        jsonObject.addProperty("eclipsePlayerPreview", this.eclipsePlayerPreview);
+        jsonObject.addProperty("eclipseFollowMouse", this.eclipseFollowMouse);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
         JsonObject panelColumns = new JsonObject();
         this.panelColumns.forEach((category, position) -> {
@@ -380,28 +387,14 @@ public final class MenuPreferences {
         catch (RuntimeException runtimeException) {
             // empty catch block
         }
+        // All historical layouts (including Eclipse) now share the single BlackList shell.
+        menuPreferences.clickGuiLayout = BLACKLIST_LAYOUT;
         try {
-            int layoutRev = 0;
-            try {
-                layoutRev = jsonObject.get("clickGuiLayoutRevision").getAsInt();
-            }
-            catch (RuntimeException runtimeException) {
-                // empty catch block
-            }
-            if (jsonObject.has("clickGuiLayout") && layoutRev >= 1) {
-                string2 = Profiles.text(jsonObject, "clickGuiLayout", 24);
-                if (CLICK_GUI_LAYOUTS.contains(string2)) {
-                    menuPreferences.clickGuiLayout = string2;
-                } else if (layoutRev == 1 && "Cillops Panels".equals(string2)) {
-                    // Preserve an explicitly selected panel when upgrading.
-                    menuPreferences.clickGuiLayout = "Panel Menu";
-                }
-                // Older classic/glass/category layouts fall back to Classic Menu.
-            }
-        }
-        catch (RuntimeException runtimeException) {
-            // empty catch block
-        }
+            String theme = Profiles.text(jsonObject, "clickGuiTheme", 32);
+            menuPreferences.clickGuiTheme = com.blacklist.render.BlacklistGuiTheme.named(theme).label();
+            if (jsonObject.has("eclipsePlayerPreview")) menuPreferences.eclipsePlayerPreview = Profiles.bool(jsonObject.get("eclipsePlayerPreview"));
+            if (jsonObject.has("eclipseFollowMouse")) menuPreferences.eclipseFollowMouse = Profiles.bool(jsonObject.get("eclipseFollowMouse"));
+        } catch (RuntimeException ignored) { }
         try {
             JsonObject panelColumns = jsonObject.has("panelColumns") ? jsonObject.getAsJsonObject("panelColumns") : null;
             int revision = 0;

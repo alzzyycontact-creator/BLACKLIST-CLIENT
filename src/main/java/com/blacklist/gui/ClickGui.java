@@ -261,6 +261,33 @@ implements WorkspaceHost {
         return ModernGuiController.isModernLayout(MenuServices.preferences());
     }
 
+    void appearanceHome() {
+        if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        this.n = true;
+        this.F = "";
+        this.Y.value = "";
+        this.r("Modules");
+        this.modern.reviewHome(true);
+    }
+
+    void appearanceSearch(String query) {
+        if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        this.Y.value = "";
+        this.Y.focused = true;
+        this.Y.paste(query);
+    }
+
+    void appearanceClick(String target, int button) {
+        if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        double[] xy = this.modern.appearancePoint(target);
+        Vector2f point = this.H.transformPosition((float)xy[0], (float)xy[1], new Vector2f());
+        Click click = new Click(point.x, point.y, new net.minecraft.client.input.MouseInput(button, 0));
+        this.mouseClicked(click, false);
+        this.mouseReleased(click);
+    }
+
+    boolean appearanceInspectorVisible() { return this.modern.appearanceInspectorVisible(); }
+
     public void smokeModernShowcase() {
         this.modern.smokeShowcaseInteraction();
     }

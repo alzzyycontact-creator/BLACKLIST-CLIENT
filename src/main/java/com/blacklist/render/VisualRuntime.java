@@ -304,6 +304,7 @@ public final class VisualRuntime {
         VisualEffects.init(RenderServices.modules());
         e = RenderServices.modules().stream().map(PlacementHighlight::of).filter(Objects::nonNull).toList();
         ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
+            com.blacklist.gui.ClientAppearanceReview.tick(minecraftClient);
             JumpFX jumpFX = JumpFX.getInstance();
             if (jumpFX != null && !minecraftClient.isPaused()) {
                 jumpFX.afterMovement();

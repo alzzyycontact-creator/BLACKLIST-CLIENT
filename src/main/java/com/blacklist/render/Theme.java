@@ -7,10 +7,10 @@ import com.blacklist.render.ColorUtil;
 import com.blacklist.render.ModuleRowStyle;
 
 public final class Theme {
-    public static final int DEFAULT_ACCENT = -1381654;
-    public static final int DEFAULT_SECONDARY = -6250336;
-    public static int accent = -1381654;
-    public static int secondary = -6250336;
+    public static final int DEFAULT_ACCENT = 0xFF9B5CFF;
+    public static final int DEFAULT_SECONDARY = 0xFF5CC8FF;
+    public static int accent = DEFAULT_ACCENT;
+    public static int secondary = DEFAULT_SECONDARY;
     public static int BACKGROUND = -434562791;
     public static int PANEL = -920509918;
     public static int HOVER = -534173399;

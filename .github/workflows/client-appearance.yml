@@ -1,0 +1,75 @@
+name: BlackList single GUI and custom background
+on:
+  push:
+    branches: [arena/43e500b0-blacklist-client]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  appearance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Build and run all JUnit tests
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          for attempt in 1 2 3; do
+            ./gradlew build --no-daemon --console=plain 2>&1 | tee appearance-build.log && break
+            if ! grep -q '429\|Too Many Requests\|Could not GET' appearance-build.log || [ "$attempt" = 3 ]; then exit 1; fi
+            sleep $((attempt * 20))
+          done
+      - name: Install software display and video encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb ffmpeg python3-pil libgl1-mesa-dri libxrandr2 libxinerama1 libxcursor1 libxi6 libasound2t64
+      - name: Exercise real Minecraft menus and capture the post-GUI framebuffer
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          JAVA_TOOL_OPTIONS: '-Dblacklist.review.appearance=true'
+        run: |
+          set -o pipefail
+          mkdir -p run
+          printf 'overrideWidth:1280\noverrideHeight:800\nguiScale:2\nmaxFps:30\nonboardAccessibility:false\n' > run/options.txt
+          timeout 360s xvfb-run -a -s '-screen 0 1280x800x24' ./gradlew runClient --no-daemon --console=plain 2>&1 | tee appearance-client.log
+          grep -q 'PASS: all live wallpaper and single-GUI scenes completed' appearance-client.log
+          if grep -E 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Appearance review failed' appearance-client.log; then exit 1; fi
+      - name: Verify presented wallpaper pixels and encode original-timing video
+        run: |
+          python3 tools/encode-appearance-review.py | tee appearance-pixels.log
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height appearance-review.mp4
+      - name: Save evidence through Git blobs without another branch or release
+        if: always()
+        id: evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,json,os,subprocess,tarfile
+          from pathlib import Path
+          def store(label,path):
+              path=Path(path)
+              if not path.is_file(): return
+              data=path.read_bytes()
+              if len(data)>40_000_000: raise RuntimeError(f'Evidence too large: {path}')
+              payload=json.dumps({'encoding':'base64','content':base64.b64encode(data).decode()})
+              result=subprocess.run(['gh','api','-X','POST',f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs",'--input','-','--jq','.sha'],input=payload,text=True,check=True,capture_output=True)
+              sha=result.stdout.strip()
+              print(f'{label}={sha}',flush=True)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as out: out.write(f'{label}={sha}\n')
+          for label,path in [('buildlog','appearance-build.log'),('clientlog','appearance-client.log'),('pixels','appearance-pixels.log'),('video','appearance-review.mp4')]: store(label,path)
+          with tarfile.open('/tmp/appearance-evidence.tgz','w:gz') as tar:
+              for image in Path('run/screenshots').glob('appearance-*.png'): tar.add(image,arcname='screenshots/'+image.name)
+              for xml in Path('build/test-results/test').glob('TEST-*.xml'): tar.add(xml,arcname='junit/'+xml.name)
+          store('screenshots','/tmp/appearance-evidence.tgz')
+          PY
+      - name: 'Evidence build=${{ steps.evidence.outputs.buildlog }} client=${{ steps.evidence.outputs.clientlog }} pixels=${{ steps.evidence.outputs.pixels }} video=${{ steps.evidence.outputs.video }} screenshots=${{ steps.evidence.outputs.screenshots }}'
+        if: always()
+        run: echo 'Evidence pointers; no production deployment or other branch write.'

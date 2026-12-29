@@ -236,6 +236,18 @@ extends WorkspaceView {
 
     private void I() {
         MenuPreferences menuPreferences = MenuServices.preferences();
+        ModeSetting preset = new ModeSetting("BlackList theme", "One GUI, four coordinated palettes. Primary and secondary remain customizable.", menuPreferences.clickGuiTheme,
+                com.blacklist.render.BlacklistGuiTheme.labels().toArray(String[]::new));
+        preset.onChange(name -> this.r(() -> {
+            com.blacklist.render.BlacklistGuiTheme.named(name).apply(menuPreferences);
+            this.build();
+        }));
+        this.G("BlackList themes", "Same layout. Your colors.", new SettingControl(preset));
+        BooleanSetting playerPreview = new BooleanSetting("Character preview", "Show your interactive character beside the BlackList menu", menuPreferences.eclipsePlayerPreview);
+        playerPreview.onChange(value -> this.r(() -> menuPreferences.eclipsePlayerPreview = value));
+        BooleanSetting follow = new BooleanSetting("Follow cursor", "Character looks toward your cursor", menuPreferences.eclipseFollowMouse);
+        follow.onChange(value -> this.r(() -> menuPreferences.eclipseFollowMouse = value));
+        this.G("Character", "Drag to rotate the real cosmetics preview.", new SettingControl(playerPreview), new SettingControl(follow));
         this.G("Main color", "Choose the main GUI theme.", new ThemeChoice(() -> menuPreferences.clickGuiLight, bl -> this.r(() -> {
             menuPreferences.clickGuiLight = bl;
         })));
@@ -248,8 +260,8 @@ extends WorkspaceView {
             Theme.secondary = n;
         });
         Button button = new Button("Reset palette", () -> {
-            Theme.accent = -1381654;
-            Theme.secondary = -6250336;
+            Theme.accent = Theme.DEFAULT_ACCENT;
+            Theme.secondary = Theme.DEFAULT_SECONDARY;
             this.build();
         });
         button.outlined = true;
@@ -338,10 +350,6 @@ extends WorkspaceView {
             PostEffects.radius = d.floatValue();
         });
         this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
-        ModeSetting layoutSetting = new ModeSetting("Menu", "Choose Classic Menu or Panel Menu", menuPreferences.clickGuiLayout, (String[])MenuPreferences.CLICK_GUI_LAYOUTS.toArray(String[]::new));
-        layoutSetting.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiLayout = string;
-        }));
         KeybindSetting keybindSetting = new KeybindSetting("ClickUI keybind", "Open or close ClickUI with a key or a middle or side mouse button. Escape/Delete clears the binding; right click restores Right Shift.", 344).withoutPrimaryButtons();
         keybindSetting.setValue(MenuServices.getClickUiKey());
         keybindSetting.onChange(MenuServices::setClickUiKey);
@@ -351,7 +359,7 @@ extends WorkspaceView {
         }));
         Button button2 = new Button("Reset scale", () -> numberSetting8.setValue(80.0));
         button2.outlined = true;
-        this.G("ClickGUI", "Menu, shortcut and size of the client interface.", new SettingControl(layoutSetting), new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
+        this.G("ClickGUI", "Menu, shortcut and size of the client interface.", new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
         BooleanSetting booleanSetting5 = new BooleanSetting("Custom main menu", "Use the client title screen and menu backgrounds instead of vanilla", menuPreferences.customMenu);
         booleanSetting5.onChange(bl -> {
             this.r(() -> {

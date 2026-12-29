@@ -2,6 +2,8 @@ name: Build
 
 on:
   push:
+    branches-ignore:
+      - arena/43e500b0-blacklist-client
   workflow_dispatch:
 
 jobs:

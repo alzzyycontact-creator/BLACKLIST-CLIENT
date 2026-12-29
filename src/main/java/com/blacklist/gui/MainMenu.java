@@ -243,6 +243,7 @@ implements DashboardScreen, ClientInterfaceScreen {
             firstFrameLogged = true;
             BlacklistLog.info("Menu", "Main menu first frame rendered");
         }
+        if (ClientAppearanceReview.enabled() && this.C.waiting()) this.b();
         if (Boolean.getBoolean("blacklist.smoke.mainMenu")) {
             if (!smokeEntrySent && this.C.waiting()) {
                 smokeEntrySent = true;

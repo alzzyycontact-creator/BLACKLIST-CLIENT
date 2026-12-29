@@ -134,6 +134,9 @@ extends Module {
         return this.imageNames;
     }
 
+    /** The successfully uploaded image; useful for diagnostics without exposing GPU state. */
+    public String loadedImage() { return this.u == null ? NONE : this.S; }
+
     public String selectedImage() {
         return (String)this.L.getValue();
     }
@@ -396,7 +399,8 @@ extends Module {
             if (!folder.equals(source.getParent()) || !MenuWallpaper.validImageFile(name)) {
                 throw new IOException("Invalid background path");
             }
-            byte[] bytes = Files.readAllBytes(source);
+            byte[] bytes;
+            try (InputStream input = Files.newInputStream(source)) { bytes = input.readNBytes((int)P + 1); }
             if (bytes.length > P) throw new IOException("Background is too large for a thumbnail");
             NativeImage full = MenuWallpaper.L(bytes);
             try {
@@ -445,8 +449,8 @@ extends Module {
         p.execute(() -> {
             String selected;
             try (org.lwjgl.system.MemoryStack stack = org.lwjgl.system.MemoryStack.stackPush()) {
-                var filters = stack.mallocPointer(1);
-                filters.put(stack.UTF8("*.png;*.jpg;*.jpeg")).flip();
+                var filters = stack.mallocPointer(3);
+                filters.put(stack.UTF8("*.png")).put(stack.UTF8("*.jpg")).put(stack.UTF8("*.jpeg")).flip();
                 selected = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_openFileDialog(
                         "Choose a custom background", MenuWallpaper.i().toString(), filters, "PNG or JPEG images", false);
             } catch (LinkageError | RuntimeException unavailable) {
