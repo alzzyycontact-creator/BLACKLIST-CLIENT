@@ -57,8 +57,26 @@ while retaining all 23 existing startup/home/GUI/photo/settings scenes. The enco
 checks actual framebuffer foil disappearance/reappearance, pointer displacement,
 return/reset positions and the historical dark background.
 
-Intermediate source `836ba0d` passed Java 21 build, 94 JUnit tests (93 passed,
-one platform skip), all 30 live scenes, and framebuffer pixel gates in run
-`52798602302`. Final revision adds the 94-type contract test and equivalence tool;
-its final verification/delivery receipt follows separately. Previous selected-A
-success is historical, not evidence for these changes.
+Final source **`971de52c53f18680764e071e8b4e5f8c66906649`** passed:
+
+- Java 21 build and **95 JUnit tests: 94 passed, 1 Windows-only skip on Linux**.
+- **30 real-client scenes**, including 7 balloon interactions plus all 23 retained
+  startup/home/GUI/photo/settings scenes.
+- Actual foil pixels: home **4,448**, popped **209**, replacement **4,435**;
+  real pointer displacement, spring return and lifecycle reset passed.
+- **529 actual framebuffer samples**, original timing; **96.28 seconds, 1280×800**
+  MP4 fully decoded after download.
+- Linux appearance CI **52799662960: SUCCESS**; Windows lyrics CI
+  **52799662931: SUCCESS**.
+- JAR ZIP integrity, Fabric version and required balloon asset passed. The live run
+  is the development client, not a separately launched remapped JAR. No physical-GPU
+  FPS or complete multiplayer/world-feature verification is claimed.
+- Remaining short top-level filenames (including digit names): **298**, down from
+  **392**. Nested/helper methods and locals are not claimed fully deobfuscated.
+
+[Actual client video](https://drive.google.com/file/d/1-IEGnwr63DSH1wFZHvIsL4fgP7nsgALA/view) ·
+[JAR + exact source + video + evidence bundle](https://drive.google.com/file/d/1C18LOO992tGf5fCv8Vr3X-iP3qaJEruz/view)
+
+Full receipt: `docs/BALLOON-TEST-RECEIPT.json`. Drive byte sizes/MD5 checksums match
+local originals; upload did not change sharing permissions. Previous selected-A
+success remains historical and was not reused as proof of this revision.

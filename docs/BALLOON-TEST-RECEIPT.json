@@ -1,0 +1,148 @@
+{
+  "verified_source_commit": "971de52c53f18680764e071e8b4e5f8c66906649",
+  "version": "0.2.7-preview.3",
+  "ci": {
+    "appearance_run": 52799662960,
+    "appearance_conclusion": "success",
+    "windows_lyrics_run": 52799662931,
+    "windows_lyrics_conclusion": "success"
+  },
+  "junit": {
+    "total": 95,
+    "passed": 94,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0,
+    "skip": "Windows-only test on Linux"
+  },
+  "live_scenes": {
+    "passed": 30,
+    "names": [
+      "0: home",
+      "1: balloon-held",
+      "2: balloon-thrown",
+      "3: balloon-returned",
+      "4: balloon-popped",
+      "5: balloon-rising",
+      "6: balloon-replaced",
+      "7: balloon-reopen",
+      "8: gui",
+      "9: category",
+      "10: png-fill",
+      "11: jpeg-fit",
+      "12: jpeg-stretch",
+      "13: png-dim",
+      "14: corrupt-keeps-last",
+      "15: none",
+      "16: reload",
+      "17: disabled",
+      "18: search",
+      "19: toggle-off",
+      "20: toggle-on",
+      "21: module-settings",
+      "22: slider-drag",
+      "23: drawer-closed",
+      "24: personalize",
+      "25: photo-selected",
+      "26: options-no-photo",
+      "27: home-no-photo",
+      "28: reduced-motion",
+      "29: reduced-drawer"
+    ]
+  },
+  "video": {
+    "name": "BlackList-Balon-Gercek-Client-Test.mp4",
+    "duration_seconds": 96.28,
+    "resolution": [
+      1280,
+      800
+    ],
+    "actual_framebuffer_samples": 529,
+    "full_decode": "pass",
+    "drive_id": "1-IEGnwr63DSH1wFZHvIsL4fgP7nsgALA",
+    "drive_url": "https://drive.google.com/file/d/1-IEGnwr63DSH1wFZHvIsL4fgP7nsgALA/view"
+  },
+  "pixels": {
+    "foil_home": 4448,
+    "foil_popped": 209,
+    "foil_replacement": 4435,
+    "startup_opaque_logo_fraction": 1.0,
+    "photo_outside_gui": 0,
+    "photo_dim_brightness_ratio": 0.402,
+    "drag_throw_return_reopen": "pass",
+    "historical_dark_backdrop": "pass"
+  },
+  "cleanup": {
+    "renamed_implementation_classes": 94,
+    "explicit_imports_removed": 2136,
+    "initial_hygiene_changed_files": 1427,
+    "existing_java_files_token_equivalent": 1531,
+    "source_tool_tests_passed": 6,
+    "fully_deobfuscated": false,
+    "remaining_short_top_level_names_including_digits": 298,
+    "baseline_short_top_level_names_including_digits": 392,
+    "class_rename_map": "docs/SOURCE-CLASS-RENAMES.json",
+    "equivalence_base": "0e8d547",
+    "equivalence_intentional_exclusions": [
+      "MainMenu",
+      "ClientAppearanceReview",
+      "brightness implementation"
+    ]
+  },
+  "scope": {
+    "startup": "retained",
+    "home_buttons_and_text": "retained",
+    "home_background": "historical MenuScene renderer exposed by removing selected-A foreground backdrop",
+    "right_bl": "inflated foil silhouette with drag/throw, double-click pop and replacement rising from below",
+    "clickgui_appearance": "unchanged",
+    "website": "untouched",
+    "helium_visual_match_claimed": false
+  },
+  "limitations": [
+    "Linux Xvfb/Mesa software rendering; no physical GPU/FPS benchmark",
+    "Live run uses development client; remapped JAR separately checked for ZIP integrity, version and expected asset, not separately launched",
+    "No multiplayer/world-feature regression certification",
+    "Remaining obfuscated helper/nested types, methods and locals are not claimed cleaned or functionally verified"
+  ],
+  "evidence_git_blobs": {
+    "build.log": "ee85bcc1cf425e7cc3acf3fd9105999795269b6c",
+    "client.log": "b17b355061d3be217c40bf829043aadec2f49519",
+    "pixels.log": "da397b905665fb878a04577c77410eaccad35e37",
+    "BlackList-Balon-Gercek-Client-Test.mp4": "a4dc945cb274924ea9974572789c08eeebfc50de",
+    "evidence.tgz": "feda6b6907de2213f9a0c9750f11db910b80229d",
+    "package/BlackList-0.2.7-preview.3.jar": "aef46dac4aff6a4dc93a50cfa6dc7b72613c50c0"
+  },
+  "files": {
+    "BlackList-Balon-Gercek-Client-Test.mp4": {
+      "bytes": 1280476,
+      "sha256": "2312654d46fd0555dc82ce82769865d27440b030e8e8f28ef8d3a3ba4bf55eb1",
+      "md5": "e30bf946b1c36d0a2dc329e3ffc074f8"
+    },
+    "BlackList-0.2.7-preview.3.jar": {
+      "bytes": 30590610,
+      "sha256": "3ceab97160b564f20e98c2ea200e0eb033e58b808e106c3a0c896179a8cd591e",
+      "md5": "826a81c9a58af0daa15767122905b691"
+    },
+    "BlackList-source-971de52.zip": {
+      "bytes": 26965530,
+      "sha256": "73c3647af70f07511fae331251a7b2613b2345ab6a185beea767238bd6bcd63e",
+      "md5": "0030a05eb2b60b998551b9ea6772a82d"
+    }
+  },
+  "drive_bundle": {
+    "id": "1C18LOO992tGf5fCv8Vr3X-iP3qaJEruz",
+    "url": "https://drive.google.com/file/d/1C18LOO992tGf5fCv8Vr3X-iP3qaJEruz/view",
+    "bytes": 64176247,
+    "md5": "e3594615029fc61265962bbbd24f4eaf",
+    "sha256": "21d84517f8ad3d92061eaebba871553f9cf9ca06cb1ce7ca5a8d8a192f0a679c",
+    "contents": [
+      "verified source archive",
+      "remapped JAR",
+      "actual framebuffer MP4",
+      "JUnit XML and screenshots",
+      "logs",
+      "usage notes",
+      "security review"
+    ]
+  }
+}
