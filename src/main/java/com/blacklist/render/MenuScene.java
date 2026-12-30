@@ -70,7 +70,7 @@ public final class MenuScene {
         long l = System.nanoTime();
         try {
             MinecraftClient.getInstance().getTextureManager().registerTexture(identifier, (ReloadableTexture)new MipmappedTexture(identifier));
-            BlacklistLog.info("Menu", "Mipmapped {} in {} ms", identifier, (System.nanoTime() - l) / 1000000STANDARD_LOGO);
+            BlacklistLog.info("Menu", "Mipmapped {} in {} ms", identifier, (System.nanoTime() - l) / 1000000L);
         }
         catch (RuntimeException runtimeException) {
             BlacklistLog.warn("Menu", "Mipmapped {} unavailable; Minecraft loads it with single-level sampling", identifier, runtimeException);
