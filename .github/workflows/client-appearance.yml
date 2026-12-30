@@ -17,7 +17,9 @@ jobs:
           java-version: '21'
           cache: gradle
       - name: Verify source hygiene
-        run: python3 tools/cleanup_client_sources.py --check
+        run: |
+          python3 tools/test_source_cleanup.py
+          python3 tools/cleanup_client_sources.py --check
       - name: Build and run all JUnit tests
         run: |
           set -o pipefail

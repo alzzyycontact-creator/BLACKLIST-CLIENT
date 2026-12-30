@@ -42,6 +42,14 @@ of unknown helpers, mixin targets or saved configuration keys was attempted.
 
 ## Verification
 
+`python3 tools/verify_source_refactor.py` compares 1,531 existing Java main/test
+files with base `0e8d547`: executable tokens match modulo the documented renames,
+imports/comments/whitespace. The three intentional exclusions are MainMenu, its
+opt-in appearance review, and the manually clarified brightness implementation.
+This check does not claim original recovered logic is correct. Six Python tool
+regressions pass. An additional JUnit test checks all 94 renamed implementations
+still resolve to their original public contracts without initializing Minecraft.
+
 New JUnit balloon tests cover hit testing, throw/return, burst/replacement, drag vs
 click distinction, stale velocity, resize/lifecycle reset, reduced motion and
 extreme inputs. The live-client review adds seven balloon input/capture scenes
@@ -49,5 +57,8 @@ while retaining all 23 existing startup/home/GUI/photo/settings scenes. The enco
 checks actual framebuffer foil disappearance/reappearance, pointer displacement,
 return/reset positions and the historical dark background.
 
-Java 21 build, JUnit and real-client results for this source revision are pending.
-Previous selected-A success is historical, not evidence for these changes.
+Intermediate source `836ba0d` passed Java 21 build, 94 JUnit tests (93 passed,
+one platform skip), all 30 live scenes, and framebuffer pixel gates in run
+`52798602302`. Final revision adds the 94-type contract test and equivalence tool;
+its final verification/delivery receipt follows separately. Previous selected-A
+success is historical, not evidence for these changes.

@@ -33,7 +33,9 @@ The previous selected-A evidence is preserved in `docs/SELECTED-A-TEST-RECEIPT.j
 it must not be used as verification of subsequent changes.
 
 ```sh
+python3 tools/test_source_cleanup.py
 python3 tools/cleanup_client_sources.py --check
+python3 tools/verify_source_refactor.py  # one-time comparison with pre-cleanup history
 ```
 
 This dependency-free check keeps recovered decompiler headers, redundant imports,

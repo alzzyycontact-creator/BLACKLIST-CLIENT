@@ -26,7 +26,7 @@ public final class MenuScene {
     private static final Identifier STANDARD_LOGO = Identifier.of((String)"blacklist-client", (String)"textures/gui/logo.png");
     private static final Identifier HIGH_RES_LOGO = Identifier.of((String)"blacklist-client", (String)"textures/gui/logo-hd.png");
     private static final MenuBackdrop backdropMotion = new MenuBackdrop();
-    private static int resourceGeneration = -1;
+    private static int cachedResourceGeneration = -1;
     private static boolean standardLogoAvailable;
     private static boolean highResLogoAvailable;
     private static boolean backdropLogged;
@@ -38,8 +38,8 @@ public final class MenuScene {
 
     public static Identifier logo() {
         Identifier identifier;
-        if (resourceGeneration != PostEffects.resourceGeneration) {
-            resourceGeneration = PostEffects.resourceGeneration;
+        if (cachedResourceGeneration != PostEffects.resourceGeneration) {
+            cachedResourceGeneration = PostEffects.resourceGeneration;
             var resources = MinecraftClient.getInstance().getResourceManager();
             standardLogoAvailable = resources.getResource(STANDARD_LOGO).isPresent();
             highResLogoAvailable = resources.getResource(HIGH_RES_LOGO).isPresent();
@@ -156,7 +156,7 @@ public final class MenuScene {
     }
 
     public static void close() {
-        resourceGeneration = -1;
+        cachedResourceGeneration = -1;
         lastLogo = null;
         backdropLogged = false;
     }
