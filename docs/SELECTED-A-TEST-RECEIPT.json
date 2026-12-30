@@ -1,0 +1,70 @@
+{
+  "selection": "A; complete supplied BL logo instead of dots at startup",
+  "validatedSource": "8935fbea46280af715d007507075258ff6a0be68",
+  "branch": "arena/43e500b0-blacklist-client",
+  "workflowRun": 52772902773,
+  "workflowUrl": "https://github.com/alzzyycontact-creator/BLACKLIST-CLIENT/actions/runs/52772902773",
+  "result": "success",
+  "junit": {
+    "tests": 86,
+    "passed": 85,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0
+  },
+  "liveScenes": 23,
+  "actualFramebufferSamples": 455,
+  "startupOpaqueLogoSamplesVisible": 1.0,
+  "guiPhotoPresentedPixels": {
+    "png-fill": 59354,
+    "jpeg-fit": 47340,
+    "jpeg-stretch": 58693,
+    "reload": 59354
+  },
+  "guiPhotoOutsideWindowPixelMatches": 0,
+  "photoDimBrightnessRatio": 0.402,
+  "realInput": [
+    "native Open client widget",
+    "category",
+    "module toggle off/on",
+    "wide drawer open/close",
+    "module Dim slider 0 -> 64 via transformed mouse drag",
+    "photo selection through real Photo popup",
+    "reduced-motion module drawer"
+  ],
+  "video": {
+    "file": "BlackList-A-Gercek-Client-Test.mp4",
+    "bytes": 947239,
+    "seconds": 77.96,
+    "width": 1280,
+    "height": 800,
+    "timing": "Original wall-clock sample intervals, no reconstructed UI, no interpolated animation",
+    "fullDecode": "passed",
+    "md5": "efdbb8ab5725f5d7e058037a526fd88d",
+    "sha256": "d99acf7b91a70fa8fcc513ae7e0507eadfa9c0de886fbc98da8824c85d4afb50",
+    "driveId": "1YaeyHDV_UCt3ktVw9Reo7kvX40dIJD6E",
+    "driveUrl": "https://drive.google.com/file/d/1YaeyHDV_UCt3ktVw9Reo7kvX40dIJD6E/view",
+    "driveSizeAndMd5Verified": true
+  },
+  "gitBlobEvidence": {
+    "build": "e4dd995e4b20e72d4a226cd0b5e55996e609f242",
+    "client": "a6e8788dadfdbf20daaa980a28eabf9c2f04263f",
+    "pixels": "03166fd137f97b346cab0bd447f50db79651b5bf",
+    "video": "2903f4ad3426154676a9a73dd33c2cc63569c5c1",
+    "screenshotsJUnitGeometry": "0beafb06a2544cc9bb3965b1c697366e755df9fd"
+  },
+  "environment": "Minecraft 1.21.11, Java 21, Linux Xvfb/Mesa software rendering",
+  "notClaimed": [
+    "Windows native file-picker automation",
+    "physical GPU or FPS benchmark",
+    "full world/module regression",
+    "Glass gameplay shader validation",
+    "new downloadable JAR delivery"
+  ],
+  "earlierFailedRun": {
+    "id": 52771402002,
+    "reason": "Reduced-motion test searched for Glass while existing unified material system was still exposed under SelfVisuals. Final revision fixes its visible name/search aliases. Not a successful acceptance run."
+  },
+  "websiteChanged": false,
+  "permissionsChanged": false
+}

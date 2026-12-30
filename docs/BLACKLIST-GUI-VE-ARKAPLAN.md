@@ -1,5 +1,10 @@
 # BlackList GUI ve Custom Background
 
+> **Tarihsel / geçersiz tasarım yönü:** dört tema ve ana menü fotoğrafı kullanıcı
+> tarafından reddedildi. Yeni seçilen A ve GUI içi fotoğraf kullanımı için
+> [SELECTED-A-GUI.md](SELECTED-A-GUI.md) belgesini kullanın. Aşağıdaki eski test
+> kaydı, bu tasarımın kullanıcı tarafından kabul edildiği anlamına gelmez.
+
 ## Kapsam
 
 Web sitesine dokunulmadı. Mevcut dalın client kaynaklarına önceki Eclipse

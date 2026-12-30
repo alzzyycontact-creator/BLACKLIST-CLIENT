@@ -1,4 +1,8 @@
-# GUI tasarımı — kullanıcı seçimi bekleniyor
+# GUI tasarım önizlemeleri — tarihsel A/B incelemesi
+
+> Güncel durum: kullanıcı **A** tasarımını seçti; açılıştaki noktalar yerine gerçek
+> BL logosu istedi. Uygulama ve yeni kullanım: [SELECTED-A-GUI.md](SELECTED-A-GUI.md).
+> Aşağıdaki metin, seçim öncesi iki taslağın tarihsel teslim kaydıdır.
 
 Bu not, önceki `BLACKLIST-GUI-VE-ARKAPLAN.md` belgesindeki tasarım yönünü düzeltir.
 Önceki derleme/test makbuzu tarihsel teknik kanıttır; kullanıcının tasarım onayı
