@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "01272de99fe9f8c885c3274209f555a022a5597c",
+  "workflowRun": 52641235468,
+  "conclusion": "success",
+  "tests": {
+    "total": 83,
+    "passed": 82,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0
+  },
+  "nativeScenes": 24,
+  "framebufferSamples": 461,
+  "video": {
+    "name": "BlackList-GUI-Background-Test.mp4",
+    "bytes": 1346852,
+    "durationSeconds": 97.88,
+    "width": 1280,
+    "height": 800,
+    "md5": "85e70a97fb68a6acc50afd46976b7c07",
+    "sha256": "e7301bdd5a99d0c97eab4f2cfa9390a90feff4e0848684d2e0b661394f1865e1",
+    "driveId": "1qAuw0IdPLQmEf8M0Kxb2vx311LSSZ1nc",
+    "url": "https://drive.google.com/file/d/1qAuw0IdPLQmEf8M0Kxb2vx311LSSZ1nc/view"
+  },
+  "evidenceBlobs": {
+    "build": "e4dd995e4b20e72d4a226cd0b5e55996e609f242",
+    "client": "87b321866564dc8fa6c509cdd2342c46352498af",
+    "pixels": "bf9fbe96857bc44eea2b388848e4e8e409d42311",
+    "video": "4826e58d6d00ea5e4c525745120e8278abff14e4",
+    "screenshots": "c58d22a8a7059a9a314aad63a1e958ea73fc8924"
+  },
+  "limits": [
+    "Linux Xvfb/Mesa software rendering, not a Windows/hardware GPU or FPS benchmark",
+    "Native file-picker window not automated; actual folder selection/decode/upload/presentation tested",
+    "No website changes; no deployment or release"
+  ]
+}
