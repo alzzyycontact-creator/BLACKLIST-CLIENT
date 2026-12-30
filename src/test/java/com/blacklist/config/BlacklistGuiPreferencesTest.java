@@ -26,22 +26,21 @@ class BlacklistGuiPreferencesTest {
             }
         }
     }
-    @Test void allThemesRoundTripWithDistinctColors() {
-        int oldAccent = Theme.accent, oldSecondary = Theme.secondary;
-        try {
-            var accents = new java.util.HashSet<Integer>();
-            for (var theme : BlacklistGuiTheme.values()) {
-                var prefs = new MenuPreferences(); theme.apply(prefs);
-                prefs.eclipseFollowMouse = false; prefs.eclipsePlayerPreview = false;
-                var loaded = MenuPreferences.load(prefs.save());
-                assertEquals(theme.label(), loaded.clickGuiTheme);
-                assertFalse(loaded.eclipseFollowMouse); assertFalse(loaded.eclipsePlayerPreview);
-                assertEquals(theme.accent(), Theme.accent);
-                assertTrue(accents.add(theme.accent()));
-                assertNotEquals(theme.colors(false).window(), theme.colors(true).window());
-                assertNotEquals(theme.colors(false).text(), theme.colors(false).card());
-            }
-        } finally { Theme.accent = oldAccent; Theme.secondary = oldSecondary; }
+    @Test void retiredPalettesMigrateToSingleIdentity() {
+        assertEquals(java.util.List.of("BlackList Violet"), BlacklistGuiTheme.labels());
+        assertEquals(1, BlacklistGuiTheme.values().length);
+        for (String old : new String[]{"Midnight Blue", "Jade", "Ember", "BlackList Violet"}) {
+            var json = new JsonObject();
+            json.addProperty("clickGuiTheme",old);
+            json.addProperty("clickGuiLight",true);
+            json.addProperty("clickGuiGradient",true);
+            json.addProperty("clickGuiBackdrop","Aurora");
+            var prefs = MenuPreferences.load(json);
+            assertEquals("BlackList Violet",prefs.clickGuiTheme);
+            assertFalse(prefs.clickGuiLight); assertFalse(prefs.clickGuiGradient);
+            assertEquals("None",prefs.clickGuiBackdrop);
+            assertEquals("BlackList Violet",prefs.save().get("clickGuiTheme").getAsString());
+        }
     }
     @Test void unknownThemeFallsBackSafely() {
         var json = new JsonObject(); json.addProperty("clickGuiTheme", "not-a-theme");

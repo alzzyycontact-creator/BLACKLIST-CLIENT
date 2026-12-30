@@ -4,12 +4,9 @@ import com.blacklist.config.MenuPreferences;
 import java.util.Arrays;
 import java.util.List;
 
-/** Coordinated palettes for the single BlackList GUI, not separate layouts. */
+/** Single BlackList identity. Retired palette names migrate to violet. */
 public enum BlacklistGuiTheme {
-    VIOLET("BlackList Violet", 0xFF9B5CFF, 0xFF5CC8FF, 0xFF181322, 0xFF241C31),
-    MIDNIGHT("Midnight Blue", 0xFF6EA8FF, 0xFF72E2D5, 0xFF101923, 0xFF1C2938),
-    JADE("Jade", 0xFF67DDB1, 0xFF8EC9FF, 0xFF101E1B, 0xFF1C302A),
-    EMBER("Ember", 0xFFFFAD70, 0xFFFF718F, 0xFF241813, 0xFF35251D);
+    VIOLET("BlackList Violet", 0xFF9B5CFF, 0xFF5CC8FF, 0xFF181322, 0xFF241C31);
 
     private final String label;
     private final int accent, secondary, base, card;

@@ -115,48 +115,67 @@ implements DashboardScreen, ClientInterfaceScreen {
         return MenuServices.customMenu();
     }
 
+    private long selectedOpened;
+    private static boolean selectedDesign() { return true; }
+
     protected void init() {
-        this.n = CinematicLayout.calculate(this.width, this.height, (int)Math.ceil(FontManager.exactWidth(q, B) * 1.375f));
-        this.c();
+        this.n = CinematicLayout.calculate(this.width, this.height);
+        this.C.bypass(); // startup overlay owns the introduction; no second welcome gate
         this.j.clear();
-        if (!this.l().cinematicMenu && !Boolean.getBoolean("blacklist.launch.sequence")) {
-            this.C.bypass();
+        int left = Math.max(20, width * 65 / 1000);
+        int contentWidth = Math.min(width - left * 2, Math.max(250, width * 52 / 100));
+        int top = height * 59 / 100;
+        int primaryWidth = Math.min(170, contentWidth);
+        int buttonH = Math.max(23, Math.min(35, height / 12));
+        designButton("Open client  →", true, () -> this.V(new ClickGui(this)), left, top, primaryWidth, buttonH);
+        int rowY = top + buttonH + 12;
+        int small = (contentWidth - 16) / 3;
+        this.u = designButton("Singleplayer", false, () -> this.V(new SelectWorldScreen(this)), left, rowY, small, buttonH);
+        designButton("Multiplayer", false, () -> this.V(new MultiplayerScreen(this)), left + small + 8, rowY, small, buttonH);
+        designButton("Game settings", false, () -> this.V(new OptionsScreen(this, this.client.options)), left + (small + 8) * 2, rowY, small, buttonH);
+        int bottom = Math.min(height - 32, rowY + buttonH + 16);
+        this.h = designButton(this.client.getSession().getUsername(), false,
+                () -> this.client.setScreen(new OfflineAccountScreen(this, null)), left, bottom, Math.min(130, contentWidth / 2), 22);
+        designButton("Quit", false, () -> this.client.scheduleStop(), left + Math.min(130, contentWidth / 2) + 8, bottom, 60, 22);
+        this.selectedOpened = System.nanoTime();
+    }
+
+    private MainMenuButton designButton(String label, boolean primary, Runnable action, int x, int y, int w, int h) {
+        MainMenuButton button = new MainMenuButton(Text.literal(label), primary ? MainMenuButton.Kind.PRIMARY : MainMenuButton.Kind.SECONDARY,
+                action, new MainMenuLayout.Box(x, y, w, h)).selectedDesign(primary);
+        this.addDrawableChild(button);
+        this.j.add(button);
+        return button;
+    }
+
+    private void renderSelectedDesign(DrawContext ctx, int mx, int my, float delta) {
+        com.blacklist.render.BrandMark.backdrop(ctx, width, height);
+        int left = Math.max(20, width * 65 / 1000);
+        int contentWidth = Math.min(width - left * 2, Math.max(250, width * 52 / 100));
+        com.blacklist.render.BrandMark.draw(ctx, left, height * 13 / 100, 36, 0xFFFFFFFF);
+        FontManager.uiDraw(ctx, "BlackList", left + 46, height * 13 / 100 + 1, 0xFFF6F0FF, FontManager.Role.TITLE);
+        FontManager.uiDraw(ctx, "WELCOME BACK", left, height * 26 / 100, 0xFFB78AF1, FontManager.Role.HELP);
+        ctx.getMatrices().pushMatrix();
+        try {
+            ctx.getMatrices().translate((float)left, height * .31f);
+            float scale = Math.min(2.7f, Math.max(1.3f, height / 150f));
+            ctx.getMatrices().scale(scale, scale);
+            FontManager.uiDraw(ctx, "Make it", 0, 0, 0xFFF7F1FF, FontManager.Role.TITLE);
+            FontManager.uiDraw(ctx, "your own.", 0, 18, 0xFFF7F1FF, FontManager.Role.TITLE);
+        } finally { ctx.getMatrices().popMatrix(); }
+        if (height >= 300) FontManager.uiDraw(ctx, "Worlds, servers and your client. One workspace.", left, height * 52 / 100, 0xFFAFA1BF, FontManager.Role.HELP);
+        if (width >= 540) {
+            double t = (System.nanoTime() - selectedOpened) / 1e9;
+            int markWidth = Math.min(190, width * 20 / 100);
+            int x = Math.max(left + contentWidth + 14, width * 72 / 100 - markWidth / 2);
+            int y = height * 41 / 100;
+            if (MenuServices.preferences().motion) y += (int)Math.round(Math.sin(t * 1.4) * 3);
+            com.blacklist.render.BrandMark.draw(ctx, x, y, markWidth, 0xFFF6EFFF);
+            ctx.fill(x + 2, y + markWidth * 196 / 506 + 15, x + markWidth - 2, y + markWidth * 196 / 506 + 16, 0xFF6A428E);
         }
-        this.u = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.singleplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new SelectWorldScreen((Screen)this)), this.n.navigation(0)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.multiplayer"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new MultiplayerScreen((Screen)this)), this.n.navigation(1)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.online"), MainMenuButton.Kind.PRIMARY, () -> this.V((Screen)new RealmsMainScreen((Screen)this)), this.n.navigation(2)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Minecraft Settings"), MainMenuButton.Kind.SECONDARY, () -> this.V((Screen)new OptionsScreen((Screen)this, this.client.options)), this.n.navigation(3)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Client"), MainMenuButton.Kind.SECONDARY, () -> this.V(new ClickGui(this)), this.n.navigation(4)));
-        this.addDrawableChild(new MainMenuButton((Text)Text.translatable((String)"menu.quit"), MainMenuButton.Kind.QUIET, () -> ((MinecraftClient)this.client).scheduleStop(), this.n.navigation(5)));
-        MenuPlayerPresentation.Layout layout = MenuPlayerPreview.layout(this.n);
-        this.h = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)("Switch account: " + this.client.getSession().getUsername())), MainMenuButton.Kind.SESSION, () -> this.client.setScreen(new OfflineAccountScreen(this, null)), layout.visible() ? layout.name() : this.n.account()));
-        this.h.content = drawContext -> {
-            String string = FontManager.ellipsis(this.client.getSession().getUsername(), this.h.getWidth() - 32, FontManager.Weight.SEMIBOLD);
-            int n = FontManager.width(string, FontManager.Weight.SEMIBOLD);
-            int n2 = this.h.getX() + (this.h.getWidth() - n - 14) / 2;
-            FontManager.draw(drawContext, string, n2, this.h.getY() + 4, ColorUtil.fade(-1513240, this.h.opacity()), FontManager.Weight.SEMIBOLD);
-            UiIcons.draw(drawContext, UiIcons.named("chevron-down"), n2 + n + 5, this.h.getY() + 4, 9, ColorUtil.fade(-5592406, this.h.opacity()));
-            double d = this.h.highlight();
-            MainMenuButton.rule(drawContext, (float)this.h.getX() + (float)this.h.getWidth() / 2.0f, this.h.getY() + 17, (float)(20.0 + (double)(n + 14 - 20) * d), ColorUtil.fade(ColorUtil.mix(-11447983, -4342339, d), this.h.opacity()));
-        };
-        for (Element element : this.children()) {
-            MainMenuButton mainMenuButton;
-            if (!(element instanceof MainMenuButton) || (mainMenuButton = (MainMenuButton)element) == this.h) continue;
-            this.j.add(mainMenuButton);
-        }
-        boolean launchSequence = Boolean.getBoolean("blacklist.launch.sequence");
-        this.g = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)(launchSequence ? "Press to enter" : "Press to enter")), MainMenuButton.Kind.PRIMARY, this::b, MenuEntrance.prompt(this.width, this.height)));
-        if (launchSequence) {
-            this.g.setMessage(Text.literal("Press to enter"));
-        }
-        this.W = UpdateLayout.notice(this.width, this.height);
-        this.K = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"View update"), MainMenuButton.Kind.SECONDARY, () -> {
-            MenuServices.updateLater();
-            this.V(ClickGui.settings(this, "Updates"));
-        }, this.W.open()));
-        this.T = (MainMenuButton)this.addDrawableChild(new MainMenuButton((Text)Text.literal((String)"Later"), MainMenuButton.Kind.QUIET, MenuServices::updateLater, this.W.later()));
-        this.H();
-        BlacklistLog.debug("Menu", "Text navigation initialized at {}x{}; bordered labels, Realms under Multiplayer, direct Minecraft options", this.width, this.height);
+        FontManager.uiDraw(ctx, "BLACKLIST / CLIENT", left, height - 17, 0xFF84738F, FontManager.Role.HELP);
+        super.render(ctx, mx, my, delta);
+        if (!firstFrameLogged) { firstFrameLogged = true; BlacklistLog.info("Menu", "Selected A home: real BL mark, native navigation, GUI-only photo scope"); }
     }
 
     protected void setInitialFocus() {
@@ -179,6 +198,7 @@ implements DashboardScreen, ClientInterfaceScreen {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public void render(DrawContext drawContext, int n, int n2, float f) {
+        if (selectedDesign()) { renderSelectedDesign(drawContext, n, n2, f); return; }
         this.entranceFrame();
         MenuEntrance.Mark mark = this.C.mark(this.n, this.l2());
         if (this.l().softParticles && this.l2()) {
@@ -480,6 +500,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public MenuEntrance entranceFrame() {
+        if (selectedDesign()) { this.C.bypass(); return this.C; }
         this.C.reconcileKeys(n -> KeyCodes.isDown(this.client.getWindow(), n));
         long l = System.nanoTime();
         boolean bl = this.client.getOverlay() == null && this.client.isWindowFocused();
@@ -592,6 +613,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean keyPressed(KeyInput keyInput) {
+        if (selectedDesign()) return super.keyPressed(keyInput);
         int n = KeyCodes.key(keyInput);
         if (Boolean.getBoolean("blacklist.launch.sequence")) {
             this.C.latch(n);
@@ -630,6 +652,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseClicked(Click click2, boolean bl) {
+        if (selectedDesign()) return super.mouseClicked(click2, bl);
         if (Boolean.getBoolean("blacklist.launch.sequence") && !this.C.active()) {
             this.b();
             return this.C.active();
@@ -668,6 +691,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseReleased(Click click2) {
+        if (selectedDesign()) return super.mouseReleased(click2);
         if (KeyCodes.button(click2) == 0 && this.Q) {
             this.Q = false;
             this.b.release();

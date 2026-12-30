@@ -60,6 +60,26 @@ extends ButtonWidget {
         this.X = kind;
     }
 
+    private boolean selectedDesign;
+    private boolean selectedPrimary;
+
+    public MainMenuButton selectedDesign(boolean primary) {
+        this.selectedDesign = true;
+        this.selectedPrimary = primary;
+        return this;
+    }
+
+    private void drawSelectedDesign(DrawContext ctx, int mx, int my) {
+        boolean hovered = this.isMouseOver(mx, my) || this.isFocused();
+        int fill = selectedPrimary ? (hovered ? 0xFF7545AD : 0xFF593285) : (hovered ? 0xFF30263F : 0xFF211B2D);
+        com.blacklist.render.RoundedUi.round(ctx, getX(), getY(), getWidth(), getHeight(), 6, fill);
+        com.blacklist.render.RoundedUi.rim(ctx, getX(), getY(), getWidth(), getHeight(), 6,
+                selectedPrimary ? 0xFFAA79EF : 0xFF574067, 0xFF3E2A4E);
+        String label = FontManager.uiEllipsis(getMessage().getString(), getWidth() - 18, FontManager.Role.BODY);
+        FontManager.uiDraw(ctx, label, getX() + (getWidth() - FontManager.uiWidth(label, FontManager.Role.BODY)) / 2,
+                getY() + (getHeight() - FontManager.Role.BODY.height()) / 2, hovered ? 0xFFFFFFFF : 0xFFE7DEF1, FontManager.Role.BODY);
+    }
+
     public static int ink(Kind kind, double d) {
         int n = switch (kind.ordinal()) {
             default -> throw new MatchException(null, null);
@@ -135,6 +155,7 @@ extends ButtonWidget {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     protected void drawIcon(DrawContext drawContext, int n, int n2, float f) {
+        if (this.selectedDesign) { drawSelectedDesign(drawContext, n, n2); return; }
         if (this.B.alpha() <= 0.0) {
             return;
         }

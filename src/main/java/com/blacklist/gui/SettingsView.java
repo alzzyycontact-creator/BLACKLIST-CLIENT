@@ -106,9 +106,9 @@ extends WorkspaceView {
         this.T = null;
         this.J = null;
         this.O = null;
-        this.title = this.P.equals("Interface") ? "GUI Settings" : this.P;
+        this.title = this.P.equals("Interface") ? "Your GUI" : this.P;
         for (String string : new String[]{"Interface", "HUD", "Account", "Updates"}) {
-            this.tab(string.equals("Interface") ? "GUI Settings" : string, this.P.equals(string), () -> {
+            this.tab(string.equals("Interface") ? "Photo" : string, this.P.equals(string), () -> {
                 if (this.P.equals(string)) {
                     return;
                 }
@@ -235,154 +235,48 @@ extends WorkspaceView {
     }
 
     private void I() {
-        MenuPreferences menuPreferences = MenuServices.preferences();
-        ModeSetting preset = new ModeSetting("BlackList theme", "One GUI, four coordinated palettes. Primary and secondary remain customizable.", menuPreferences.clickGuiTheme,
-                com.blacklist.render.BlacklistGuiTheme.labels().toArray(String[]::new));
-        preset.onChange(name -> this.r(() -> {
-            com.blacklist.render.BlacklistGuiTheme.named(name).apply(menuPreferences);
-            this.build();
-        }));
-        this.G("BlackList themes", "Same layout. Your colors.", new SettingControl(preset));
-        BooleanSetting playerPreview = new BooleanSetting("Character preview", "Show your interactive character beside the BlackList menu", menuPreferences.eclipsePlayerPreview);
-        playerPreview.onChange(value -> this.r(() -> menuPreferences.eclipsePlayerPreview = value));
-        BooleanSetting follow = new BooleanSetting("Follow cursor", "Character looks toward your cursor", menuPreferences.eclipseFollowMouse);
-        follow.onChange(value -> this.r(() -> menuPreferences.eclipseFollowMouse = value));
-        this.G("Character", "Drag to rotate the real cosmetics preview.", new SettingControl(playerPreview), new SettingControl(follow));
-        this.G("Main color", "Choose the main GUI theme.", new ThemeChoice(() -> menuPreferences.clickGuiLight, bl -> this.r(() -> {
-            menuPreferences.clickGuiLight = bl;
-        })));
-        ColorSetting colorSetting = new ColorSetting("Primary", "Primary theme color", Theme.accent);
-        colorSetting.onChange(n -> {
-            Theme.accent = n;
-        });
-        ColorSetting colorSetting2 = new ColorSetting("Secondary", "Secondary theme color", Theme.secondary);
-        colorSetting2.onChange(n -> {
-            Theme.secondary = n;
-        });
-        Button button = new Button("Reset palette", () -> {
-            Theme.accent = Theme.DEFAULT_ACCENT;
-            Theme.secondary = Theme.DEFAULT_SECONDARY;
-            this.build();
-        });
-        button.outlined = true;
-        BooleanSetting booleanSetting = new BooleanSetting("Animation gradient", "Animate the GUI accent between primary and secondary", menuPreferences.clickGuiGradient);
-        booleanSetting.onChange(bl -> this.r(() -> {
-            menuPreferences.clickGuiGradient = bl;
-        }));
-        this.G("Accent color", "Accent colors of the GUI.", new PaletteSwatches(n -> {
-            Theme.accent = n;
-            colorSetting.setValue(n);
-        }), new SettingControl(colorSetting), new SettingControl(colorSetting2), new SettingControl(booleanSetting), button);
-        ModeSetting modeSetting = new ModeSetting("Open", "How the GUI appears", menuPreferences.clickGuiAnimation, (String[])ClickGuiMotion.OPEN.toArray(String[]::new));
-        modeSetting.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiAnimation = string;
-        }));
-        ModeSetting modeSetting2 = new ModeSetting("Close", "How the GUI leaves. Reverse plays the opening backwards; the others break the window apart. Reduced motion always uses Reverse", menuPreferences.clickGuiCloseAnimation, (String[])MenuPreferences.CLICK_GUI_CLOSE_ANIMATIONS.toArray(String[]::new));
-        modeSetting2.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiCloseAnimation = string;
-        }));
-        NumberSetting numberSetting = new NumberSetting("Speed", "Opening and closing duration in milliseconds. Breaking effects take about twice as long", menuPreferences.clickGuiDuration, 100.0, 1000.0, 10.0);
-        numberSetting.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiDuration = d.intValue();
-        }));
-        this.G("Animation", "GUI open/close animations.", new SettingControl(modeSetting), new SettingControl(modeSetting2), new SettingControl(numberSetting));
-        NumberSetting numberSetting2 = new NumberSetting("Opacity", "Window and navigation opacity", menuPreferences.clickGuiOpacity * 100.0, 0.0, 100.0, 1.0);
-        numberSetting2.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiOpacity = d / 100.0;
-        }));
-        this.G("Transparent", "Make your GUI transparent.", new SettingControl(numberSetting2));
-        ModeSetting modeSetting3 = new ModeSetting("Style", "What the GUI draws behind its window. Dim darkens the world without light", menuPreferences.clickGuiBackdrop, (String[])MenuPreferences.CLICK_GUI_BACKDROPS.toArray(String[]::new));
-        modeSetting3.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiBackdrop = string;
-        }));
-        NumberSetting numberSetting3 = new NumberSetting("Dim", "How much the backdrop darkens the world, in percent. Not used with None", menuPreferences.clickGuiDim * 100.0, 0.0, 90.0, 1.0);
-        numberSetting3.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiDim = d / 100.0;
-        }));
-        NumberSetting numberSetting4 = new NumberSetting("Blur", "Blur behind the glass while in a world: 0 is none, 2 the usual strength, 4 the heaviest. Needs Blur quality on in the Performance module", menuPreferences.clickGuiBlur, 0.0, 4.0, 1.0);
-        numberSetting4.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiBlur = d.intValue();
-        }));
-        ModeSetting modeSetting4 = new ModeSetting("Blur area", "Blur only behind the window, or the whole world while the GUI is open", menuPreferences.clickGuiBlurArea, (String[])MenuPreferences.CLICK_GUI_BLUR_AREAS.toArray(String[]::new));
-        modeSetting4.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiBlurArea = string;
-        }));
-        this.G("Backdrop", "Shown behind the GUI.", new SettingControl(modeSetting3), new SettingControl(numberSetting3), new SettingControl(numberSetting4), new SegmentedChoice(modeSetting4));
-        ModeSetting modeSetting5 = new ModeSetting("Cards", "Module cards: Filled, an Outline only, or Flat without a contour", menuPreferences.clickGuiCardStyle, (String[])MenuPreferences.CLICK_GUI_CARD_STYLES.toArray(String[]::new));
-        modeSetting5.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiCardStyle = string;
-        }));
-        ModeSetting modeSetting6 = new ModeSetting("Enabled cards", "How an enabled module stands out: a Glow with an accent wash, only the Tint, an accent Text title, or None", menuPreferences.clickGuiEnabledStyle, (String[])MenuPreferences.CLICK_GUI_ENABLED_STYLES.toArray(String[]::new));
-        modeSetting6.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiEnabledStyle = string;
-        }));
-        ModeSetting modeSetting7 = new ModeSetting("Switches", "Pill, Square or Minimal switches", menuPreferences.clickGuiSwitchStyle, (String[])MenuPreferences.CLICK_GUI_SWITCH_STYLES.toArray(String[]::new));
-        modeSetting7.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiSwitchStyle = string;
-        }));
-        ModeSetting modeSetting8 = new ModeSetting("Sliders", "Pill, Minimal or Classic sliders", menuPreferences.clickGuiSliderStyle, (String[])MenuPreferences.CLICK_GUI_SLIDER_STYLES.toArray(String[]::new));
-        modeSetting8.onChange(string -> this.r(() -> {
-            menuPreferences.clickGuiSliderStyle = string;
-        }));
-        NumberSetting numberSetting5 = new NumberSetting("Rounding", "Corner rounding of the window, cards and controls, in percent. 0 gives square corners", menuPreferences.clickGuiRounding * 100.0, 0.0, 200.0, 5.0);
-        numberSetting5.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiRounding = d / 100.0;
-        }));
-        BooleanSetting booleanSetting2 = new BooleanSetting("Accent glow", "A soft accent glow breathing around the window", menuPreferences.clickGuiAccentGlow);
-        booleanSetting2.onChange(bl -> this.r(() -> {
-            menuPreferences.clickGuiAccentGlow = bl;
-        }));
-        BooleanSetting booleanSetting3 = new BooleanSetting("Ripple", "A ripple spreads from the pointer when you click a module card", menuPreferences.clickGuiRipple);
-        booleanSetting3.onChange(bl -> this.r(() -> {
-            menuPreferences.clickGuiRipple = bl;
-        }));
-        BooleanSetting booleanSetting4 = new BooleanSetting("Hover lift", "Module cards rise a little under the pointer", menuPreferences.clickGuiHoverLift);
-        booleanSetting4.onChange(bl -> this.r(() -> {
-            menuPreferences.clickGuiHoverLift = bl;
-        }));
-        this.G("Style", "Look of cards, controls and effects.", new SettingControl(modeSetting5), new SettingControl(modeSetting6), new SettingControl(modeSetting7), new SettingControl(modeSetting8), new SettingControl(numberSetting5), new SettingControl(booleanSetting2), new SettingControl(booleanSetting3), new SettingControl(booleanSetting4));
-        NumberSetting numberSetting6 = new NumberSetting("Intensity", "Glow strength", PostEffects.intensity, 0.0, 2.0, 0.05);
-        numberSetting6.onChange(d -> {
-            PostEffects.intensity = d.floatValue();
-        });
-        NumberSetting numberSetting7 = new NumberSetting("Radius", "Halo spread", PostEffects.radius, 0.5, 3.0, 0.1);
-        numberSetting7.onChange(d -> {
-            PostEffects.radius = d.floatValue();
-        });
-        this.G("Bloom", "Shared world glow.", new SettingControl(numberSetting6), new SettingControl(numberSetting7));
-        KeybindSetting keybindSetting = new KeybindSetting("ClickUI keybind", "Open or close ClickUI with a key or a middle or side mouse button. Escape/Delete clears the binding; right click restores Right Shift.", 344).withoutPrimaryButtons();
-        keybindSetting.setValue(MenuServices.getClickUiKey());
-        keybindSetting.onChange(MenuServices::setClickUiKey);
-        NumberSetting numberSetting8 = new NumberSetting("Scale", "ClickUI size in percent. Larger sizes are limited by the window size.", menuPreferences.clickGuiScale * 100.0, 50.0, 200.0, 5.0);
-        numberSetting8.onChange(d -> this.r(() -> {
-            menuPreferences.clickGuiScale = d / 100.0;
-        }));
-        Button button2 = new Button("Reset scale", () -> numberSetting8.setValue(80.0));
-        button2.outlined = true;
-        this.G("ClickGUI", "Menu, shortcut and size of the client interface.", new SettingControl(keybindSetting), new SettingControl(numberSetting8), button2);
-        BooleanSetting booleanSetting5 = new BooleanSetting("Custom main menu", "Use the client title screen and menu backgrounds instead of vanilla", menuPreferences.customMenu);
-        booleanSetting5.onChange(bl -> {
-            this.r(() -> {
-                menuPreferences.customMenu = bl;
-            });
-            BlacklistLog.info("GUI", "Custom main menu {}", bl != false ? "enabled" : "disabled");
-        });
-        this.G("Main menu", "Client title screen outside worlds.", new SettingControl(booleanSetting5));
-        if (MenuServices.legitModeAvailable()) {
-            KeybindSetting keybindSetting2 = new KeybindSetting("Switch key", "Press this key three times quickly to switch Legit mode on or off. Keyboard keys only; clearing it restores /", menuPreferences.legitModeKey).withoutPrimaryButtons();
-            keybindSetting2.onChange(n -> {
-                if (InputBinding.isKey(n)) {
-                    this.r(() -> {
-                        menuPreferences.legitModeKey = n;
-                    });
-                    BlacklistLog.info("Legit mode", "Switch key set to {}", n);
-                } else {
-                    keybindSetting2.setValue(47);
-                }
-            });
-            BooleanSetting legit = new BooleanSetting("Legit mode", "Stop and hide modules outside the Legit edition; switching off restores their enabled preferences", MenuServices.legitModeActive());
-            legit.onChange(MenuServices::setLegitMode);
-            this.G("Legit mode", "Switch on or off here, or press the switch key three times quickly.", new SettingControl(legit), new SettingControl(keybindSetting2));
+        MenuPreferences prefs = MenuServices.preferences();
+        this.title = "Your GUI";
+        var photo = com.blacklist.module.modules.render.MenuWallpaper.getInstance();
+        this.text("One photo. Inside this GUI only.");
+        if (photo != null) {
+            photo.refreshLibraryIfStale();
+            this.add(new GuiPhotoPreview(photo));
+            this.command("Choose photo…", () -> { photo.enable(); photo.pickImage(); });
+            this.command("Open photo folder", photo::openFolder);
+            this.command("Refresh photo list", () -> { photo.refreshLibrary(); this.build(); });
+            ModeSetting image = new ModeSetting("Photo", "Choose one image from the GUI photo folder", photo.selectedImage(), photo.imageNames().toArray(String[]::new));
+            image.onChange(name -> { photo.selectImage(name); photo.enable(); MenuServices.saveCurrentProfileLater(); });
+            this.add(new SettingControl(image));
+            NumberSetting dim = new NumberSetting("Darken photo", "Keep the GUI text readable", photo.dimPercent(), 0, 80, 1);
+            dim.onChange(photo::dimPercent);
+            this.add(new SettingControl(dim));
+            ModeSetting fit = new ModeSetting("Image fit", "Crop, letterbox or stretch inside the GUI", photo.fitMode(), "Fill", "Fit", "Stretch");
+            fit.onChange(photo::fitMode);
+            this.add(new SettingControl(fit));
+            this.command("Remove photo", () -> { photo.selectImage(com.blacklist.module.modules.render.MenuWallpaper.NONE); MenuServices.saveCurrentProfileLater(); this.build(); });
+            this.text(photo::getStatus);
+        }
+        NumberSetting scale = new NumberSetting("GUI scale", "Size of this workspace", prefs.clickGuiScale, .5, 2, .05);
+        scale.onChange(value -> this.r(() -> prefs.clickGuiScale = value));
+        this.add(new SettingControl(scale));
+        BooleanSetting motion = new BooleanSetting("Motion", "Turn off animated panel transitions", prefs.motion);
+        motion.onChange(value -> this.r(() -> prefs.motion = value));
+        this.add(new SettingControl(motion));
+    }
+
+    private static final class GuiPhotoPreview extends Component {
+        private final com.blacklist.module.modules.render.MenuWallpaper photo;
+        GuiPhotoPreview(com.blacklist.module.modules.render.MenuWallpaper photo) { this.photo = photo; this.height = 88; }
+        @Override public void render(DrawContext ctx, int mx, int my) {
+            com.blacklist.render.GlassUi.round(ctx, x, y, width, height, 6, 0xFF292034);
+            var thumbnail = photo.thumbnail(photo.selectedImage());
+            if (thumbnail != null) ctx.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED,
+                    thumbnail, x + 3, y + 3, 0, 0, width - 6, height - 6, 192, 192, 192, 192, 0xFFFFFFFF);
+            else {
+                com.blacklist.render.BrandMark.draw(ctx, x + 12, y + 16, Math.min(84, width - 24), 0xFFB994E7);
+                com.blacklist.render.FontManager.uiDraw(ctx, "Your photo goes here", x + 12, y + 62, 0xFFBAAACA, com.blacklist.render.FontManager.Role.HELP);
+            }
         }
     }
 

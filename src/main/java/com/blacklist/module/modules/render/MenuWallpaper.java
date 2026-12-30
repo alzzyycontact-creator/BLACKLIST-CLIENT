@@ -83,10 +83,8 @@ extends Module {
             super.setValue(string);
         }
     });
-    private final ModeSetting s = this.addSetting(new ModeSetting("Fit", "Fill covers the screen and crops the edges, Fit shows the whole image, Stretch ignores its shape", "Fill", "Fill", "Fit", "Stretch"));
-    private final NumberSetting o = this.addSetting(new NumberSetting("Dim", "Darkens the image so buttons and text stay readable, in percent", 25.0, 0.0, 80.0, 1.0));
-    private final ModeSetting G = this.addSetting(new ModeSetting("Show On", "Main menu only, or every out-of-world client menu such as world and server lists", "Main menu", "Main menu", "All menus"));
-    private final BooleanSetting F = this.addSetting(new BooleanSetting("Side Waves", "Keep the menu's monochrome side waves over the image", false));
+    private final ModeSetting s = this.addSetting(new ModeSetting("Fit", "Fill covers the GUI and crops the edges, Fit shows the whole image, Stretch ignores its shape", "Fill", "Fill", "Fit", "Stretch"));
+    private final NumberSetting o = this.addSetting(new NumberSetting("Dim", "Darkens the image so buttons and text stay readable, in percent", 68.0, 0.0, 80.0, 1.0));
     private final AtomicLong D = new AtomicLong();
     private final Animation A = new Animation(0.0);
     private Identifier u;
@@ -107,7 +105,7 @@ extends Module {
     private String pendingSelection;
 
     public MenuWallpaper() {
-        super("Menu Background", "Use your own PNG or JPG as the main menu background", Category.VISUALS, -1);
+        super("Menu Background", "Use one PNG or JPG inside the ClickGUI window only", Category.VISUALS, -1);
         B = this;
         this.L.onChange(string -> {
             this.O = 0L;
@@ -122,12 +120,12 @@ extends Module {
 
     @Override
     public String getDisplayName() {
-        return "Custom Background";
+        return "GUI Background";
     }
 
     @Override
     public List<String> getSearchAliases() {
-        return List.of("CustomBackground", "Wallpaper", "Menu Background");
+        return List.of("Custom Background", "Wallpaper", "Menu Background", "GUI Photo");
     }
 
     public List<String> imageNames() {
@@ -159,12 +157,24 @@ extends Module {
         return MenuWallpaper.getMc().runDirectory.toPath().resolve(FOLDER);
     }
 
-    public static boolean draw(DrawContext drawContext, int n, int n2, double d) {
-        return B != null && B.S(drawContext, n, n2, d);
+    /** Kept as a compatibility hook: photos never render behind any menu. */
+    public static boolean draw(DrawContext ctx, int width, int height, double opacity) { return false; }
+
+    public static boolean drawInGui(DrawContext ctx, int x, int y, int width, int height) {
+        if (B == null) return false;
+        ctx.getMatrices().pushMatrix();
+        try {
+            ctx.getMatrices().translate((float)x, (float)y);
+            return B.S(ctx, width, height, 1.0);
+        } finally { ctx.getMatrices().popMatrix(); }
     }
 
+    public double dimPercent() { return this.o.getValue(); }
+    public void dimPercent(double dim) { this.o.setValue(dim); MenuServices.saveCurrentProfileLater(); }
+    public String fitMode() { return this.s.getValue(); }
+    public void fitMode(String fit) { this.s.setValue(fit); MenuServices.saveCurrentProfileLater(); }
     public static boolean keepsWaves() {
-        return B != null && (Boolean)MenuWallpaper.B.F.getValue() != false;
+        return false;
     }
 
     private boolean S(DrawContext drawContext, int n, int n2, double d) {
@@ -172,7 +182,7 @@ extends Module {
         if (!this.isOperational()) {
             if (this.u != null || !this.Y.isEmpty()) {
                 this.J("Module off or not authorized");
-                this.v = "Standard menu background";
+                this.v = "Standard GUI background";
             }
             return false;
         }
@@ -190,9 +200,7 @@ extends Module {
         if ((this.K || !string.equals(this.Y)) && System.nanoTime() >= this.O) {
             this.j(string);
         }
-        if (this.G.is("Main menu") && !(MenuWallpaper.getMc().currentScreen instanceof MainMenu)) {
-            return false;
-        }
+        if (!(MenuWallpaper.getMc().currentScreen instanceof com.blacklist.gui.ClickGui)) return false;
         if (this.u == null || n <= 0 || n2 <= 0) {
             return false;
         }
@@ -377,7 +385,7 @@ extends Module {
     @Override
     public void onDisable() {
         this.J("Module disabled");
-        this.v = "Standard menu background";
+        this.v = "Standard GUI background";
     }
 
     public Identifier thumbnail(String name) {
@@ -453,7 +461,7 @@ extends Module {
                 var filters = stack.mallocPointer(3);
                 filters.put(stack.UTF8("*.png")).put(stack.UTF8("*.jpg")).put(stack.UTF8("*.jpeg")).flip();
                 selected = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_openFileDialog(
-                        "Choose a custom background", MenuWallpaper.i().toString(), filters, "PNG or JPEG images", false);
+                        "Choose a GUI photo", MenuWallpaper.i().toString(), filters, "PNG or JPEG images", false);
             } catch (LinkageError | RuntimeException unavailable) {
                 this.v = "File picker unavailable; use the backgrounds folder instead";
                 BlacklistLog.warn("MenuWallpaper", "File picker unavailable: {}", unavailable.toString());

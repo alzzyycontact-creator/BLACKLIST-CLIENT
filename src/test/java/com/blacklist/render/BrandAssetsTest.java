@@ -35,6 +35,18 @@ class BrandAssetsTest {
         for (var icon : icons) assertNotEquals("logo", icon.getAsJsonObject().get("name").getAsString());
     }
 
+    @Test void croppedGuiMarkIsExactlyTheSuppliedLogoNotParticles() throws Exception {
+        BufferedImage original = ImageIO.read(new java.io.ByteArrayInputStream(asset("textures/gui/logo-hd.png")));
+        BufferedImage mark = ImageIO.read(new java.io.ByteArrayInputStream(asset("textures/gui/brand-mark.png")));
+        assertEquals(506,mark.getWidth()); assertEquals(196,mark.getHeight());
+        int ink=0;
+        for (int y=0;y<196;y++) for (int x=0;x<506;x++) {
+            assertEquals(original.getRGB(x+3,y+158),mark.getRGB(x,y));
+            if ((mark.getRGB(x,y)>>>24)>128) ink++;
+        }
+        assertTrue(ink>25000,"A substantial complete logo, not a few dots");
+    }
+
     @Test void startupAtlasMatchesCurrentTitleLayout() throws Exception {
         BufferedImage image = ImageIO.read(new java.io.ByteArrayInputStream(asset("textures/gui/startup-brand.png")));
         assertEquals(StartupPresentation.ATLAS_WIDTH, image.getWidth());

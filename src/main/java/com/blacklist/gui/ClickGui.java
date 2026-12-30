@@ -299,20 +299,15 @@ implements WorkspaceHost {
         BlacklistLog.info("AppearanceReview", "PASS: player rotated through actual transformed screen drag");
     }
 
-    void appearanceChooseMidnight() {
+    void appearanceEscape() {
         if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
-        this.J.layout();
-        var control = (SettingControl)this.J.content.stream().filter(c -> c instanceof SettingControl sc && sc.appearanceThemeSelector()).findFirst().orElseThrow();
-        this.J.smokeReveal(control);
-        Vector2f point = this.H.transformPosition(control.x+control.width/2f,control.y+control.height/2f,new Vector2f());
-        Click click = new Click(point.x,point.y,new net.minecraft.client.input.MouseInput(0,0));
-        this.mouseClicked(click,false); this.mouseReleased(click); this.J.layout();
-        if (!control.popupOpen()) throw new IllegalStateException("Theme popup did not open through real input");
-        Vector2f option = this.H.transformPosition(control.smokeOptionX(),control.smokeOptionY(1),new Vector2f());
-        Click select = new Click(option.x,option.y,new net.minecraft.client.input.MouseInput(0,0));
-        this.mouseClicked(select,false); this.mouseReleased(select);
-        if (!MenuServices.preferences().clickGuiTheme.equals("Midnight Blue")) throw new IllegalStateException("Theme popup did not apply Midnight Blue");
-        BlacklistLog.info("AppearanceReview", "PASS: theme selected through actual Settings popup");
+        this.keyPressed(new KeyInput(256, 0, 0));
+    }
+
+    double[] appearanceWindow() {
+        var a = this.H.transformPosition((float)this.modern.windowX(), (float)this.modern.windowY(), new Vector2f());
+        var b = this.H.transformPosition((float)(this.modern.windowX() + this.modern.windowWidth()), (float)(this.modern.windowY() + this.modern.windowHeight()), new Vector2f());
+        return new double[]{a.x, a.y, b.x, b.y};
     }
 
     boolean appearanceInspectorVisible() { return this.modern.appearanceInspectorVisible(); }
@@ -1177,7 +1172,7 @@ implements WorkspaceHost {
         int n3 = bl2 ? -1 : n;
         drawContext.getMatrices().pushMatrix();
         drawContext.getMatrices().mul((Matrix3x2fc)this.H);
-        try (Theme.Scope scope = Theme.workspace(menuPreferences.clickGuiLight, bl ? 1.0 : menuPreferences.clickGuiOpacity, menuPreferences.clickGuiGradient, menuPreferences.clickGuiLook());
+        try (Theme.Scope scope = Theme.workspace(false, bl ? 1.0 : menuPreferences.clickGuiOpacity, false, menuPreferences.clickGuiLook());
              FontManager.ClickScope clickScope = FontManager.clickScope();
              UiOpacity uiOpacity = UiOpacity.push(ClickGuiMotion.opacity(menuPreferences.clickGuiAnimation, d));){
             if (this.isModern()) {

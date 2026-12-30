@@ -220,7 +220,7 @@ public final class MenuPreferences {
         jsonObject.addProperty("clickGuiLight", Boolean.valueOf(this.clickGuiLight));
         jsonObject.addProperty("clickGuiGradient", Boolean.valueOf(this.clickGuiGradient));
         jsonObject.addProperty("clickGuiLayout", BLACKLIST_LAYOUT);
-        jsonObject.addProperty("clickGuiTheme", this.clickGuiTheme);
+        jsonObject.addProperty("clickGuiTheme", com.blacklist.render.BlacklistGuiTheme.VIOLET.label());
         jsonObject.addProperty("eclipsePlayerPreview", this.eclipsePlayerPreview);
         jsonObject.addProperty("eclipseFollowMouse", this.eclipseFollowMouse);
         jsonObject.addProperty("clickGuiLayoutRevision", (Number)CLICK_GUI_LAYOUT_REVISION);
@@ -718,6 +718,10 @@ public final class MenuPreferences {
         catch (RuntimeException runtimeException) {
             BlacklistLog.warn("Blacklist Preset", "Invalid local preference ignored: {}", runtimeException.toString());
         }
+        menuPreferences.clickGuiTheme = com.blacklist.render.BlacklistGuiTheme.VIOLET.label();
+        menuPreferences.clickGuiLight = false;
+        menuPreferences.clickGuiGradient = false;
+        menuPreferences.clickGuiBackdrop = "None";
         return menuPreferences;
     }
 }

@@ -1,4 +1,4 @@
-name: BlackList single GUI and custom background
+name: BlackList selected A GUI and real logo
 on:
   push:
     branches: [arena/43e500b0-blacklist-client]
@@ -39,7 +39,7 @@ jobs:
           mkdir -p run
           printf 'overrideWidth:1280\noverrideHeight:800\nguiScale:2\nmaxFps:30\nonboardAccessibility:false\n' > run/options.txt
           timeout 360s xvfb-run -a -s '-screen 0 1280x800x24' ./gradlew runClient --no-daemon --console=plain 2>&1 | tee appearance-client.log
-          grep -q 'PASS: all live wallpaper and single-GUI scenes completed' appearance-client.log
+          grep -q 'PASS: selected A, real logo, GUI-only photo and sliding drawer scenes completed' appearance-client.log
           if grep -E 'Mixin apply failed|MixinApplyError|MixinTransformerError|Crash report saved|[Uu]nreported exception thrown|Reported exception thrown|Appearance review failed' appearance-client.log; then exit 1; fi
       - name: Verify presented wallpaper pixels and encode original-timing video
         run: |
@@ -67,6 +67,7 @@ jobs:
           for label,path in [('buildlog','appearance-build.log'),('clientlog','appearance-client.log'),('pixels','appearance-pixels.log'),('video','appearance-review.mp4')]: store(label,path)
           with tarfile.open('/tmp/appearance-evidence.tgz','w:gz') as tar:
               for image in Path('run/screenshots').glob('appearance-*.png'): tar.add(image,arcname='screenshots/'+image.name)
+              for receipt in Path('run/screenshots/appearance-frames').glob('*-bounds.txt'): tar.add(receipt,arcname='geometry/'+receipt.name)
               for xml in Path('build/test-results/test').glob('TEST-*.xml'): tar.add(xml,arcname='junit/'+xml.name)
           store('screenshots','/tmp/appearance-evidence.tgz')
           PY

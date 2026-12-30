@@ -1,6 +1,10 @@
 package com.blacklist.render;
 
 import java.util.List;
+import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.util.Identifier;
+
 
 /** Line paths traced from the supplied BL mark, in the coordinate system of its 512px asset. */
 public final class BrandMark {
@@ -34,4 +38,18 @@ public final class BrandMark {
         return new Segment(point(x1, y1), point(x2, y2));
     }
     private static Point point(double x, double y) { return new Point((x - 256) / 256, (y - 256) / 256); }
+    public static final Identifier ID = Identifier.of("blacklist-client", "textures/gui/brand-mark.png");
+    public static final int WIDTH = 506, HEIGHT = 196;
+
+    public static void draw(DrawContext ctx, int x, int y, int width, int color) {
+        ctx.drawTexture(RenderPipelines.GUI_TEXTURED, ID, x, y, 0, 0,
+                width, Math.max(1, Math.round(width * HEIGHT / (float)WIDTH)), WIDTH, HEIGHT, WIDTH, HEIGHT, color);
+    }
+
+    /** One procedural backdrop shared by the home screen. No photo or theme carousel. */
+    public static void backdrop(DrawContext ctx, int width, int height) {
+        ctx.fill(0, 0, width, height, 0xFF0B0B13);
+        ctx.fillGradient(width / 3, 0, width, height, 0xFF211431, 0xFF0B0B13);
+        for (int x = 30; x < width; x += 60) ctx.fill(x, 0, x + 1, height, 0x151E1A2F);
+    }
 }
