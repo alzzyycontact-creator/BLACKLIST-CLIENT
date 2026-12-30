@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.bot.Schematic$Mirror
- *  com.blacklist.bot.Schematic$Placement
- *  com.blacklist.bot.SchematicStates
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.mixin.CombatLocalPlayerAccessor
- *  com.blacklist.mixin.bot.BotBlockItemInvoker
- *  com.blacklist.module.Module
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.bot.Schematic;

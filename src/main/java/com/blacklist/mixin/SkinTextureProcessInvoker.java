@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.PlayerSkinTextureDownloader
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Invoker
- */
 package com.blacklist.mixin;
 
 import net.minecraft.client.texture.NativeImage;

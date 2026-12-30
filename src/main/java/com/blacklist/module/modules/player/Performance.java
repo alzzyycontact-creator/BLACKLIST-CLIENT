@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.option.CloudRenderMode
- *  net.minecraft.particle.ParticlesMode
- *  net.minecraft.client.render.ChunkBuilderMode
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.gui.MenuServices;

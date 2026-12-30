@@ -1,15 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Box
- */
 package com.blacklist.render.block;
 
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.ParticleEmitter;
 import com.blacklist.render.Render3D;
-import com.blacklist.render.block.BlockOverlayGeometry;
 import net.minecraft.util.math.Box;
 
 public final class BlockHighlightRenderer {

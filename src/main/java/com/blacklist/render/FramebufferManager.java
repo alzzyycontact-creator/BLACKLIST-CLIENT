@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.textures.GpuTexture
- *  net.minecraft.client.gl.SimpleFramebuffer
- */
 package com.blacklist.render;
 
-import com.blacklist.render.FloatTextureTarget;
-import com.blacklist.render.BlacklistLog;
 import com.mojang.blaze3d.textures.GpuTexture;
 import java.util.Objects;
 import net.minecraft.client.gl.SimpleFramebuffer;

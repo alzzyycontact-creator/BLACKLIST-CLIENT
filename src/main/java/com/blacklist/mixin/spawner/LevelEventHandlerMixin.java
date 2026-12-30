@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.world.WorldEventHandler
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.SpawnerHooks;

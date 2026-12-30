@@ -1,16 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Quaterniond
- *  org.joml.Quaterniondc
- *  org.joml.Vector3d
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.n;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;

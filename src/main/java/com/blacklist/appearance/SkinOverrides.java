@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.AssetInfo$TextureAssetInfo
- *  net.minecraft.util.AssetInfo$TextureAsset
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.entity.player.PlayerSkinType
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.appearance;
 
-import com.blacklist.appearance.LocalAppearance;
-import com.blacklist.appearance.RankTag;
 import com.blacklist.module.modules.player.FakeRank;
 import com.blacklist.module.modules.player.NameChanger;
 import com.blacklist.module.modules.player.NameProtect;

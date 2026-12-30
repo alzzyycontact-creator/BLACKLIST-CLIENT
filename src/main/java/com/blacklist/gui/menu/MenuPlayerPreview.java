@@ -1,32 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.sound.PositionedSoundInstance
- *  net.minecraft.client.sound.SoundInstance
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.sound.SoundEvent
- *  net.minecraft.sound.SoundEvents
- *  net.minecraft.client.render.entity.model.LoadedEntityModels
- *  net.minecraft.client.render.entity.model.EntityModelLayers
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.entity.player.PlayerSkinType
- *  net.minecraft.entity.player.SkinTextures
- *  net.minecraft.client.render.entity.model.PlayerCapeModel
- *  org.lwjgl.glfw.GLFW
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.gui.MainMenuLayout;
-import com.blacklist.gui.menu.CinematicLayout;
-import com.blacklist.gui.menu.MenuCosmetics;
-import com.blacklist.gui.menu.MenuEntrance;
-import com.blacklist.gui.menu.MenuPlayerModel;
-import com.blacklist.gui.menu.MenuPlayerPresentation;
-import com.blacklist.gui.menu.PlayerAvatar;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.module.modules.render.Wings;

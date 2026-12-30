@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.state.CameraRenderState
- */
 package com.blacklist.loader;
 
 import com.blacklist.render.ProjectedBox;

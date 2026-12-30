@@ -1,23 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.render.Frustum
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.EffectCurve;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.ParticleContact;
-import com.blacklist.render.ParticleEmitter;
-import com.blacklist.render.Render3D;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.ShardMesh;
-import com.blacklist.render.VisualClock;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import java.util.Arrays;
 import java.util.Comparator;

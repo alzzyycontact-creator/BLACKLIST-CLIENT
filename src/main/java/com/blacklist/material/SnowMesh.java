@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.math.MatrixStack$Entry
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.util.math.Vector2f
- *  net.minecraft.client.render.model.BakedQuad
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.material;
 
-import com.blacklist.material.TerrainVertexTags;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.util.math.Vector2f;

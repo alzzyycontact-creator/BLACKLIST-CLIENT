@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.brightness.BrightnessFactory
- *  net.minecraft.entity.effect.StatusEffectInstance
- *  net.minecraft.entity.effect.StatusEffects
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.BrightnessEffect;
@@ -64,7 +56,7 @@ extends Module {
         }
         brightnessEffect = W ? (M == null ? null : M.get()) : this.C;
         if (!W && brightnessEffect == null) {
-            this.C = brightnessEffect = com.blacklist.loader.features.brightness.f.c();
+            this.C = brightnessEffect = com.blacklist.loader.features.brightness.BrightnessEffectRuntime.c();
         }
         if (brightnessEffect != null) {
             brightnessEffect.update(this.U, (String)this.c.getValue());

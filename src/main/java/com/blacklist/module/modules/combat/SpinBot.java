@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.SpinFactory
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.loader.ModelSpin;
@@ -19,9 +11,6 @@ import java.util.function.Supplier;
 import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.gui.screen.Screen;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class SpinBot
 extends Module {
     private static SpinBot r;

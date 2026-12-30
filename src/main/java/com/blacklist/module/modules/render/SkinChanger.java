@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.SkinChangerFactory
- *  net.minecraft.util.Util
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.SkinSwap;
@@ -63,7 +55,7 @@ extends Module {
     });
     private final ModeSetting i = this.addSetting(new ModeSetting("Model", "Auto uses the copied player's arm type", "Auto", "Auto", "Wide", "Slim"));
     private final StringSetting N = this.addSetting(new StringSetting("Copy Player", "Minecraft username; leave empty to use the selected skin", ""));
-    private final SkinSwap K = v ? null : new com.blacklist.loader.features.render.r7();
+    private final SkinSwap K = v ? null : new com.blacklist.loader.features.render.SkinSwapRuntime();
     private final SkinSwap.Choice l = new Live();
     private boolean Q;
 

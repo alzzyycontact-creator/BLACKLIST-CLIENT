@@ -1,50 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Builder
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.systems.CommandEncoder
- *  com.mojang.blaze3d.systems.GpuDevice
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTexture
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.client.gl.UniformType
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.gl.GlGpuBuffer
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.block.enums.CameraSubmersionType
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.material;
 
-import com.blacklist.material.DropletRenderer;
-import com.blacklist.material.RealisticWater;
-import com.blacklist.material.SingleColorTerrain;
-import com.blacklist.material.SnowGround;
-import com.blacklist.material.SodiumTerrain;
-import com.blacklist.material.TerrainVertexTags;
-import com.blacklist.material.VolumetricWater;
-import com.blacklist.material.WavingFoliage;
-import com.blacklist.material.WetGround;
 import com.blacklist.module.Module;
 import com.blacklist.render.Gpu;
 import com.blacklist.render.BlacklistLog;

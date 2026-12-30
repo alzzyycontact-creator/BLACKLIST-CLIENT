@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.render.PlayerSkinGuiElementRenderer
- *  net.minecraft.client.gui.render.SpecialGuiElementRenderer
- *  net.minecraft.client.gui.render.state.special.PlayerSkinGuiElementRenderState
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumerProvider$Immediate
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.At$Shift
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.gui.menu.MenuCosmetics;

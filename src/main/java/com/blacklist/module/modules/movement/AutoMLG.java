@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.MlgFactory
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.loader.BucketLanding;

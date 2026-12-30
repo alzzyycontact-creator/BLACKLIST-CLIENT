@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.model.ModelPart
- *  net.minecraft.client.model.ModelPart$Cuboid
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Accessor
- */
 package com.blacklist.mixin.cosmetic;
 
 import java.util.List;

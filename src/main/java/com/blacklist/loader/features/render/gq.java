@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ModelVisualRenderer
- *  com.blacklist.render.Poses
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.RenderBatch
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.w3;
 import com.blacklist.render.ModelVisualRenderer;
 import com.blacklist.render.Poses;
 import com.blacklist.render.PostEffects;

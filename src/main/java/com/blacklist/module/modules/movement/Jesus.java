@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.WaterFactory
- *  net.minecraft.world.CollisionView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.FluidBlock
- *  net.minecraft.util.shape.VoxelShape
- *  net.minecraft.block.BlockState
- *  net.minecraft.block.EntityShapeContext
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.ControlServices;
@@ -19,8 +6,6 @@ import com.blacklist.loader.WaterSurface;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.movement.AirStuck;
-import com.blacklist.module.modules.movement.Fly;
 import com.blacklist.render.BlacklistLog;
 import java.util.Objects;
 import java.util.Set;

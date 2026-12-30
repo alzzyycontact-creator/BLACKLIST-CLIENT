@@ -1,18 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.BaseSurveyFactory
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.loader.BaseSurvey;
 import com.blacklist.loader.ChunkSurvey;
-import com.blacklist.module.modules.finding.ChunkFinderModule;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
@@ -51,7 +40,7 @@ extends ChunkFinderModule {
     private final BooleanSetting percentScore = this.addSetting(new BooleanSetting("Percent Score", "Score every chunk from its storage, spawners, machines, lights and beds", true));
     private final NumberSetting minPercent = this.addSetting(new NumberSetting("Min Percent", "Lowest chunk score that still draws", 35.0, 5.0, 100.0, 5.0));
     private final NumberSetting alertPercent = this.addSetting(new NumberSetting("Alert Percent", "Score that counts as a found base", 70.0, 20.0, 100.0, 5.0));
-    private final BaseSurvey f = h ? null : new com.blacklist.loader.features.render.bt();
+    private final BaseSurvey f = h ? null : new com.blacklist.loader.features.render.BaseSurveyRuntime();
     private final View w = new View();
 
     public BaseFinder() {

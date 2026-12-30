@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.render.Camera
- *  net.minecraft.client.render.Frustum
- *  net.minecraft.client.render.WorldRenderer
- *  net.minecraft.client.render.entity.EntityRenderManager
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package com.blacklist.mixin;
 
 import com.blacklist.control.CameraState;

@@ -1,22 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sun.jna.Function
- *  com.sun.jna.Memory
- *  com.sun.jna.Native
- *  com.sun.jna.NativeLibrary
- *  com.sun.jna.Pointer
- *  com.sun.jna.platform.win32.Guid$GUID
- *  com.sun.jna.ptr.IntByReference
- *  com.sun.jna.ptr.LongByReference
- *  com.sun.jna.ptr.PointerByReference
- */
 package com.blacklist.music;
 
-import com.blacklist.music.DesktopSpotify;
-import com.blacklist.music.MediaPlayers;
-import com.blacklist.music.SpotifyPlayback;
 import com.sun.jna.Function;
 import com.sun.jna.Memory;
 import com.sun.jna.Native;

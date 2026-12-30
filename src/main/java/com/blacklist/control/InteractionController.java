@@ -1,35 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket$LookAndOnGround
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.util.hit.EntityHitResult
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.control;
 
-import com.blacklist.control.CombatAim;
-import com.blacklist.control.ControlServices;
-import com.blacklist.control.CriticalHitEligibility;
-import com.blacklist.control.CriticalTiming;
-import com.blacklist.control.InteractionGeometry;
-import com.blacklist.control.Swings;
 import com.blacklist.module.Module;
 import java.util.ArrayList;
 import java.util.Comparator;

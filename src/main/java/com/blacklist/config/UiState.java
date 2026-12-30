@@ -1,20 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonPrimitive
- */
 package com.blacklist.config;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import com.blacklist.config.UiStateEffects;
-import com.blacklist.module.Category;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.Theme;
 import java.util.LinkedHashMap;

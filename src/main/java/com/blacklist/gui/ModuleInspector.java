@@ -1,23 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.gui;
 
 import com.blacklist.bot.BotPanel;
-import com.blacklist.gui.ClickGuiModulePages;
-import com.blacklist.gui.HatCatalog;
-import com.blacklist.gui.MapartPanel;
-import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.ModuleToggle;
-import com.blacklist.gui.SettingPresentation;
-import com.blacklist.gui.SkyControls;
-import com.blacklist.gui.WaypointPanel;
-import com.blacklist.gui.WorkspaceLayout;
-import com.blacklist.gui.WorkspaceView;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
 import com.blacklist.gui.component.SectionHeading;

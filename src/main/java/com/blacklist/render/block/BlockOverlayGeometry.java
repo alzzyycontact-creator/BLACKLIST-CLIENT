@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.shape.VoxelShape
- */
 package com.blacklist.render.block;
 
 import java.util.ArrayList;

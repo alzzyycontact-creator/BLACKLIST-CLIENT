@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.shape.VoxelShapes
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.render.block;
 
 import com.blacklist.control.PlacementControl;
@@ -33,9 +19,6 @@ import com.blacklist.render.Render3D;
 import com.blacklist.render.RenderProfiler;
 import com.blacklist.render.Theme;
 import com.blacklist.render.VisualClock;
-import com.blacklist.render.block.BlockHighlightRenderer;
-import com.blacklist.render.block.BlockOverlayGeometry;
-import com.blacklist.render.block.PlacementHighlightMotion;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;

@@ -1,16 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.loader.TrapDenial
- *  com.blacklist.module.modules.combat.AutoCrystal
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.PlacementControl;
 import com.blacklist.loader.TrapDenial;
-import com.blacklist.loader.features.combat.sj;
 import com.blacklist.module.modules.combat.AutoCrystal;
 import java.util.Comparator;
 import java.util.List;

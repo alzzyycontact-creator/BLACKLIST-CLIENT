@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.command.PayCommand
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.command.PayCommand;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;

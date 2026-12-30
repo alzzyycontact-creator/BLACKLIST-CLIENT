@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonNull
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonPrimitive
- *  com.google.gson.stream.JsonReader
- *  com.google.gson.stream.JsonToken
- */
 package com.blacklist.updater;
 
 import com.google.gson.JsonArray;

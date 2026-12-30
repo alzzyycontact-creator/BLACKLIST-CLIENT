@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.HudServices;
-import com.blacklist.gui.BlacklistHud;
 import com.blacklist.module.modules.render.ViewModel;
 import com.blacklist.render.HandOutlineRenderer;
 import com.blacklist.render.HandPlacement;

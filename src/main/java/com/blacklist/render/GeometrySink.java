@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- *  org.joml.Matrix4f
- *  org.joml.Vector3f
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ParticleEmitter;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;

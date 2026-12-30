@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.module.setting;
 
-import com.blacklist.module.setting.Setting;
 import java.util.function.Predicate;
 
 public final class StringSetting

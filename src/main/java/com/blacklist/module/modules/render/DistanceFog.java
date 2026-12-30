@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.LightType
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Position
- *  net.minecraft.world.dimension.DimensionType$Skybox
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.module.Category;

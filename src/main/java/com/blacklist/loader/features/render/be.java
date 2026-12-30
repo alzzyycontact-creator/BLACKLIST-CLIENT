@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.KnifeKind
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.KnifeKind;
-import com.blacklist.loader.features.render.g5;
-import com.blacklist.loader.features.render.i;
 import com.blacklist.render.BlacklistLog;
 import java.io.IOException;
 import java.io.InputStream;

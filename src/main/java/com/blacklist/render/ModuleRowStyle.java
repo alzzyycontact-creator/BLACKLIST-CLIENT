@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.Theme;
 
 public record ModuleRowStyle(int background, int title, int subtitle, int accent, boolean light) {
     private static double luminance(int n) {

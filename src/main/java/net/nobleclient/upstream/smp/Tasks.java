@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
-import java.lang.Math;
-import java.lang.Object;
-import java.lang.Override;
-import java.lang.String;
 import java.util.function.Predicate;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -28,10 +21,6 @@ import net.minecraft.util.math.Position;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.Vec3i;
 import net.minecraft.world.RaycastContext;
-import net.nobleclient.upstream.smp.Bot;
-import net.nobleclient.upstream.smp.Kit;
-import net.nobleclient.upstream.smp.Nav;
-import net.nobleclient.upstream.smp.Pearls;
 
 final class Tasks {
     Tasks() {

@@ -1,11 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.combat;
 
-import com.blacklist.loader.features.combat.s_;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;

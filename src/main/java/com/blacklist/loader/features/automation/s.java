@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.AirPlacement
- *  com.blacklist.loader.AnchorHunt
- *  com.blacklist.loader.AreaDig
- *  com.blacklist.loader.BuildRun
- *  com.blacklist.loader.CropHarvest
- *  com.blacklist.loader.FeatureBundle
- *  com.blacklist.loader.PilotFlight
- *  com.blacklist.loader.ToolSwitch
- *  com.blacklist.loader.TunnelDig
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.loader.AirPlacement;
@@ -23,14 +9,6 @@ import com.blacklist.loader.FeatureBundle;
 import com.blacklist.loader.PilotFlight;
 import com.blacklist.loader.ToolSwitch;
 import com.blacklist.loader.TunnelDig;
-import com.blacklist.loader.features.automation.a;
-import com.blacklist.loader.features.automation.d;
-import com.blacklist.loader.features.automation.h;
-import com.blacklist.loader.features.automation.i;
-import com.blacklist.loader.features.automation.j;
-import com.blacklist.loader.features.automation.l;
-import com.blacklist.loader.features.automation.zd;
-import com.blacklist.loader.features.automation.ze;
 
 public final class s
 implements FeatureBundle {
@@ -50,10 +28,10 @@ implements FeatureBundle {
             return new a();
         }
         if (clazz == BuildRun.class) {
-            return new ze();
+            return new BuildRunRuntime();
         }
         if (clazz == CropHarvest.class) {
-            return new zd();
+            return new CropHarvestRuntime();
         }
         if (clazz == ToolSwitch.class) {
             return new h();

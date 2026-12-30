@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.VehicleFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.MovementControl;
@@ -75,7 +67,7 @@ extends Module {
     }
 
     private static VehicleBoost W() {
-        return c ? (M == null ? null : M.get()) : com.blacklist.loader.features.gameplay.mf.C;
+        return c ? (M == null ? null : M.get()) : com.blacklist.loader.features.gameplay.VehicleBoostRuntime.C;
     }
 
     public static void useStreamedBoost(Supplier<VehicleBoost> supplier) {

@@ -1,7 +1,6 @@
 package com.blacklist.config;
 
 import com.blacklist.render.BlacklistGuiTheme;
-import com.blacklist.render.Theme;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

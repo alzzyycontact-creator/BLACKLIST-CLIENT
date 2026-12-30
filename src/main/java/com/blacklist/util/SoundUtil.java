@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.sound.PositionedSoundInstance
- *  net.minecraft.client.sound.SoundInstance
- *  net.minecraft.client.sound.SoundInstance$AttenuationType
- *  net.minecraft.client.sound.SoundSystem$PlayResult
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.sound.SoundCategory
- */
 package com.blacklist.util;
 
 import com.blacklist.render.BlacklistLog;

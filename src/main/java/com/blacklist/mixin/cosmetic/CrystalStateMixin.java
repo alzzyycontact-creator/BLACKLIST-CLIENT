@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.EndCrystalEntityRenderState
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- */
 package com.blacklist.mixin.cosmetic;
 
 import com.blacklist.cosmetic.CrystalIdentity;

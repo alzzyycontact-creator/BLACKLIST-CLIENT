@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.AutoAnchorFactory
- *  net.minecraft.world.attribute.EnvironmentAttributes
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.BlockPos
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;

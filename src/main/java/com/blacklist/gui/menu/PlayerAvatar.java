@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.authlib.GameProfile
- *  net.minecraft.client.util.DefaultSkinHelper
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.PlayerSkinDrawer
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.render.BlacklistLog;

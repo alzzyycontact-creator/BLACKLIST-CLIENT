@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
-import java.lang.Double;
-import java.lang.MatchException;
-import java.lang.Math;
-import java.lang.Object;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -16,7 +9,6 @@ import java.util.PriorityQueue;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.FluidFillable;
-import net.minecraft.data.loottable.vanilla.VanillaChestLootTableGenerator;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.tag.BlockTags;
@@ -32,7 +24,6 @@ import net.minecraft.util.math.Vec3i;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
-import net.nobleclient.upstream.smp.Aim;
 
 final class Nav {
     Nav() {

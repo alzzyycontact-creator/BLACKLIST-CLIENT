@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.CombatPortSupport
- *  com.blacklist.control.ElytraControl
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.InteractionGeometry
- *  com.blacklist.loader.ElytraSwapCycle
- *  com.blacklist.loader.ElytraSwapCycle$Host
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.combat.aura.Aura
- *  com.blacklist.module.modules.movement.ElytraHelper
- *  com.blacklist.module.modules.movement.ElytraMotion
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.CombatHotbarReturn;

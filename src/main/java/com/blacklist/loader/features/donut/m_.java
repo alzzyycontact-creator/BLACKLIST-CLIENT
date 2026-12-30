@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.rig.HeldMapRendererAccess
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.mt;
-import com.blacklist.loader.features.donut.r;
 import com.blacklist.rig.HeldMapRendererAccess;
 import net.minecraft.item.ItemStack;
 import net.minecraft.client.MinecraftClient;

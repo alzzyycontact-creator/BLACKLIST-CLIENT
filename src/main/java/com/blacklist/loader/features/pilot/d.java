@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.PrismArtwork
- */
 package com.blacklist.loader.features.pilot;
 
 import com.blacklist.loader.PrismArtwork;

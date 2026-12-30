@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader;
 
-import com.blacklist.loader.ChunkSurvey;
 
 public interface SusSurvey
 extends ChunkSurvey {

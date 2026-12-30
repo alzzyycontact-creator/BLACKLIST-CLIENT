@@ -1,21 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.BipedEntityRenderState
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.RenderLayers
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.entity.model.BipedEntityModel
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.client.model.ModelPart
- *  net.minecraft.util.math.RotationAxis
- *  org.joml.Quaternionfc
- */
 package com.blacklist.gui.menu;
 
-import com.blacklist.gui.menu.MenuCosmetics;
-import com.blacklist.gui.menu.MenuPlayerPresentation;
 import com.blacklist.module.modules.render.Boobs;
 import com.blacklist.render.roblox.KorbloxLook;
 import net.minecraft.client.render.entity.state.BipedEntityRenderState;

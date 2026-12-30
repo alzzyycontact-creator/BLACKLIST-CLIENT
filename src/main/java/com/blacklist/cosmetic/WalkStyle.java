@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.WalkStyleFactory
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- */
 package com.blacklist.cosmetic;
 
 import com.blacklist.loader.WalkChoreography;
@@ -25,7 +17,7 @@ extends Module {
     private static final boolean v = WalkStyle.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<WalkChoreography> D;
     private static WalkStyle n;
-    private final WalkChoreography f = v ? null : new com.blacklist.loader.features.render.gy();
+    private final WalkChoreography f = v ? null : new com.blacklist.loader.features.render.WalkChoreographyRuntime();
     private final ModeSetting U = this.addSetting(new ModeSetting("Style", "Local walking choreography", "Natural", "Natural", "Swagger", "Robot", "Sneaky", "Hands in pockets", "Ninja run", "Zombie", "Bouncy", "Runway"));
     private final NumberSetting B = this.addSetting(new NumberSetting("Strength", "Animation strength in percent", 100.0, 30.0, 150.0, 5.0));
     private int F = Integer.MIN_VALUE;

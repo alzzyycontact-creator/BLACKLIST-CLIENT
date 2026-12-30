@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.automation.AutoToolFactory
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.hit.BlockHitResult
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.control.InteractionController;

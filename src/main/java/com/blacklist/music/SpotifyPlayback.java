@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.music;
 
 public record SpotifyPlayback(String id, String title, String artist, String album, double duration, double position, boolean playing, long observedAt) {

@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.decoration.ItemFrameEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.render.entity.ItemFrameEntityRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin.rig;
 
 import com.blacklist.rig.RigHooks;

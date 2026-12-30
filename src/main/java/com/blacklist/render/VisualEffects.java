@@ -1,21 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.render;
 
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.Backtrack;
 import com.blacklist.module.modules.combat.BacktrackEsp;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.ParticleEmitter;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.Render3D;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.VisualRuntime;
 import com.blacklist.render.effect.EffectBudgets;
 import com.blacklist.render.effect.WorldVisualEffect;
 import java.util.List;

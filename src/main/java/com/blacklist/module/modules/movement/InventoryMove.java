@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.InventoryWalkFactory
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.CameraState;
@@ -29,7 +22,7 @@ extends Module {
     private static Supplier<InventoryWalk> C;
     private static Supplier<InventoryWalk> G;
     private final InventoryWalk A;
-    private InventoryWalk P = this.A = x ? null : new com.blacklist.loader.features.gameplay.m2();
+    private InventoryWalk P = this.A = x ? null : new com.blacklist.loader.features.gameplay.InventoryWalkRuntime();
     private final InventoryWalk.Host Y = new InventoryWalk.Host(){
 
         @Override

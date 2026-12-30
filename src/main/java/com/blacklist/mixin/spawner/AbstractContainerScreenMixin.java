@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.screen.ScreenHandler
- *  net.minecraft.screen.slot.SlotActionType
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.text.Text
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- *  org.spongepowered.asm.mixin.Final
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.ModifyVariable
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.SpawnerFeedback;

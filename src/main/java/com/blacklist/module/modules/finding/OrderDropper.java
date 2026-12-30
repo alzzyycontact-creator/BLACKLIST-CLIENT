@@ -1,33 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.donut.OrderDropperFactory
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.client.render.DrawStyle
- *  net.minecraft.world.debug.gizmo.GizmoDrawing
- *  net.minecraft.world.debug.gizmo.TextGizmo$Style
- *  net.minecraft.item.ItemStack
- *  net.minecraft.world.World
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Direction$Axis
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3i
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.block.ShulkerBoxBlock
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.util.math.MatrixStack$Entry
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.control.CameraState;
@@ -83,9 +53,6 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.registry.Registries;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class OrderDropper
 extends Module {
     public static final String DROP_ONLY = "Drop Only";

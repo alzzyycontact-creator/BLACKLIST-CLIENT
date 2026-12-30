@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.hit.HitResult
- */
 package com.blacklist.loader;
 
 import com.blacklist.module.setting.BooleanSetting;

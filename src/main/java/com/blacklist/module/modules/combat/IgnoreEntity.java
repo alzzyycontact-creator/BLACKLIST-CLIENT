@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.IgnoreFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.loader.PlacementPick;
@@ -40,7 +32,7 @@ extends Module {
     }
 
     private static PlacementPick t() {
-        return R ? (w == null ? null : w.get()) : com.blacklist.loader.features.combat.s8.l;
+        return R ? (w == null ? null : w.get()) : com.blacklist.loader.features.combat.PlacementPickRuntime.l;
     }
 
     public static void useStreamedPick(Supplier<PlacementPick> supplier) {

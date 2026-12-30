@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.module;
 
-import com.blacklist.module.Category;
-import com.blacklist.module.Module;
 import java.util.ArrayList;
 import java.util.List;
 

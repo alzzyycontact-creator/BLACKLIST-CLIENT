@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.client.render.GameRenderer
- *  org.joml.Matrix4f
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.EchoHand;

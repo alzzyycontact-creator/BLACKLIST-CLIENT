@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.AntiTrapFactory
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.Items
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;

@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ParticleContact$Hit
- *  com.blacklist.render.ParticleContact$Trace
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.ParticleContact;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 

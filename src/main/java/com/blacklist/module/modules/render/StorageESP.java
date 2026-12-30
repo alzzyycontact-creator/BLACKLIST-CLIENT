@@ -1,41 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.StorageEspFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.block.ChestBlock
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.block.entity.BlockEntity
- *  net.minecraft.block.entity.BrewingStandBlockEntity
- *  net.minecraft.block.entity.ChestBlockEntity
- *  net.minecraft.block.entity.DispenserBlockEntity
- *  net.minecraft.block.entity.DropperBlockEntity
- *  net.minecraft.block.entity.EnderChestBlockEntity
- *  net.minecraft.block.entity.HopperBlockEntity
- *  net.minecraft.block.entity.JukeboxBlockEntity
- *  net.minecraft.block.entity.ShulkerBoxBlockEntity
- *  net.minecraft.block.entity.MobSpawnerBlockEntity
- *  net.minecraft.block.BlockState
- *  net.minecraft.block.enums.ChestType
- *  net.minecraft.state.property.Property
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.block.entity.BarrelBlockEntity
- *  net.minecraft.block.entity.BlastFurnaceBlockEntity
- *  net.minecraft.block.entity.SmokerBlockEntity
- *  net.minecraft.block.entity.FurnaceBlockEntity
- *  net.minecraft.block.entity.BeehiveBlockEntity
- *  net.minecraft.block.entity.ChiseledBookshelfBlockEntity
- *  net.minecraft.block.entity.DecoratedPotBlockEntity
- *  net.minecraft.block.entity.CrafterBlockEntity
- *  net.minecraft.client.render.RenderTickCounter
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.protection.SignedBody;
@@ -50,7 +12,6 @@ import com.blacklist.render.EspStyle;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.streamproof.StreamProofRuntime;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -87,9 +48,6 @@ import org.joml.Quaternionf;
 import org.joml.Quaternionfc;
 import org.joml.Vector3f;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public class StorageESP
 extends Module {
     private static final boolean i = StorageESP.class.getResource("/blacklist-visuals-streamed.marker") != null;
@@ -136,7 +94,7 @@ extends Module {
         super("StorageESP", "Highlights chests and other storage blocks", Category.RENDER, -1);
         this.c = new EspStyle(arg_0 -> StorageESP.U(this, arg_0));
         this.W = new StorageHighlight.Settings(this::Q, this.Y, this.G, this.H, this.g, this.N, this.T, this.B, this.r, this.m, this.o, this.C, this.U, this.n, this.K, this.c);
-        this.Q = i ? null : new com.blacklist.loader.features.render.bc();
+        this.Q = i ? null : new com.blacklist.loader.features.render.StorageHighlightRuntime();
         for (Setting setting : List.of(this.N, this.T, this.B, this.r, this.m)) {
             setting.visibleWhen(this.g::getValue);
         }

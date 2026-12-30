@@ -1,18 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- */
 package com.blacklist.gui;
 
 import com.google.gson.JsonObject;
-import com.blacklist.gui.PlatformScreen;
 import com.blacklist.platform.MarketplacePage;
 import com.blacklist.platform.PlatformModels;
 import com.blacklist.platform.Profiles;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.LambdaMetafactory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

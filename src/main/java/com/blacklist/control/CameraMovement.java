@@ -1,18 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.Vec2f
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.control;
 
-import com.blacklist.control.CameraState;
-import com.blacklist.control.CombatServices;
-import com.blacklist.control.ControlServices;
 import com.blacklist.module.modules.combat.aura.Aura;
 import net.minecraft.util.PlayerInput;
 import net.minecraft.util.math.Vec2f;

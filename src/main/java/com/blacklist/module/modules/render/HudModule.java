@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.gui.HudServices;
@@ -15,7 +12,6 @@ import com.blacklist.module.setting.StringSetting;
 import com.blacklist.render.FontManager;
 import com.blacklist.render.BlacklistLog;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
 

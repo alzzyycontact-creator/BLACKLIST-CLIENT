@@ -1,20 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.option.KeyBinding
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.control;
 
 import com.blacklist.bot.AutoBuilder;
-import com.blacklist.control.CameraMovement;
-import com.blacklist.control.CameraState;
-import com.blacklist.control.CombatPortSupport;
-import com.blacklist.control.MovementControl;
-import com.blacklist.control.PlacementControl;
 import com.blacklist.loader.LoaderWorkspace;
 import com.blacklist.mixin.CombatKeyAccessor;
 import com.blacklist.module.LegitMode;

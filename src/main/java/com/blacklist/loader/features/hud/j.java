@@ -1,38 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.config.UiState
- *  com.blacklist.gui.HudOverlay
- *  com.blacklist.gui.HudOverlay$BotCard
- *  com.blacklist.gui.HudOverlay$Element
- *  com.blacklist.gui.HudOverlay$Rendered
- *  com.blacklist.gui.HudPlacement
- *  com.blacklist.gui.HudPlacement$Bounds
- *  com.blacklist.gui.HudRenderFeature
- *  com.blacklist.gui.HudServices
- *  com.blacklist.gui.KeystrokesHud
- *  com.blacklist.gui.BlacklistHud
- *  com.blacklist.gui.BlacklistHud$Panel
- *  com.blacklist.gui.BlacklistHudLoadout
- *  com.blacklist.gui.BlacklistHudLoadout$Card
- *  com.blacklist.gui.ModuleLabelCache
- *  com.blacklist.gui.ModuleLabelCache$Label
- *  com.blacklist.gui.ModuleListCard
- *  com.blacklist.gui.ModuleListCard$Layout
- *  com.blacklist.gui.ReferenceHud
- *  com.blacklist.gui.SpeedHistory
- *  com.blacklist.gui.UiServices
- *  com.blacklist.module.modules.render.HudModule
- *  com.blacklist.render.Animation
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.FontManager
- *  com.blacklist.render.GlassUi
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.Render2D
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.Theme
- */
 package com.blacklist.loader.features.hud;
 
 import com.blacklist.config.UiState;
@@ -57,7 +22,6 @@ import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.Render2D;
 import com.blacklist.render.RenderProfiler;
 import com.blacklist.render.Theme;
-import java.lang.invoke.LambdaMetafactory;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;

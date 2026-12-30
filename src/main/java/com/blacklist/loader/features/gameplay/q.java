@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.gameplay;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayDeque;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;

@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  com.blacklist.loader.features.render.CrosshairFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.module.modules.render;
 
 import com.google.gson.JsonObject;
@@ -75,7 +62,7 @@ extends Module {
     private final NumberSetting D = this.addSetting(new NumberSetting("Spin Speed", "Degrees per second", 180.0, 30.0, 720.0, 15.0));
     private final BooleanSetting Q = this.addSetting(new BooleanSetting("Click Spin", "Turn a quarter on each left click", false));
     private final NumberSetting N = this.addSetting(new NumberSetting("Click Spin Time", "Milliseconds per quarter turn", 350.0, 100.0, 1000.0, 25.0));
-    private final CrosshairPainter h = w ? null : new com.blacklist.loader.features.render.rt();
+    private final CrosshairPainter h = w ? null : new com.blacklist.loader.features.render.CrosshairPainterRuntime();
     private String t;
     private CrosshairDrawing P = CrosshairDrawing.DEFAULT;
 

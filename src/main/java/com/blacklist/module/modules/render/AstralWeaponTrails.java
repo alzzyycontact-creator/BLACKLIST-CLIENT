@@ -1,18 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.util.Hand
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.render.SwordModels;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.ModeSetting;

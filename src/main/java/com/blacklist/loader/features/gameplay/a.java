@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.gameplay;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import net.minecraft.util.PlayerInput;
 import net.minecraft.util.math.Vec2f;
 import net.minecraft.util.math.Vec3d;

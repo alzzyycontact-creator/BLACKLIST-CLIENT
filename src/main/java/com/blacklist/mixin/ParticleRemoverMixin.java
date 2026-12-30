@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.v2.WrapWithCondition
- *  com.llamalad7.mixinextras.sugar.Local
- *  net.minecraft.particle.ParticleEffect
- *  net.minecraft.client.particle.ParticleManager
- *  net.minecraft.client.particle.Particle
- *  net.minecraft.client.particle.BlockDustParticle
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.ParticleRemover;

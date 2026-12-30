@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.StrafeOrbit
- *  com.blacklist.loader.StrafeOrbit$Host
- *  com.blacklist.module.modules.combat.aura.Aura
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.loader.StrafeOrbit;
-import com.blacklist.loader.features.gameplay.v;
 import com.blacklist.module.modules.combat.aura.Aura;
 import java.util.Arrays;
 import java.util.Locale;

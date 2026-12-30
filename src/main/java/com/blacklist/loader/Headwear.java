@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Matrix4f
- */
 package com.blacklist.loader;
 
-import com.blacklist.loader.MenuPicture;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.Render3D;

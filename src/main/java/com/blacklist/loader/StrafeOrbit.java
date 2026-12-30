@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.loader;
 
 import net.minecraft.util.PlayerInput;

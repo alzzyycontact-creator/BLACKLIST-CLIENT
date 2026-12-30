@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.DropHighlight
- *  com.blacklist.loader.DropHighlight$Settings
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.EspStyle
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.DropHighlight;

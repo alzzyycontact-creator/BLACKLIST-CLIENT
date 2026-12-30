@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.KnifeKind
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.KnifeKind;

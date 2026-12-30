@@ -1,18 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.music.LyricWords
- *  com.blacklist.music.LyricWords$Word
- *  com.blacklist.music.LyricsResult
- *  com.blacklist.music.SpotifyLyricsService$State
- *  com.blacklist.music.SpotifyPlayback
- *  com.blacklist.music.TimedLyrics
- *  com.blacklist.music.TimedLyrics$Cue
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.re;
 import com.blacklist.music.LyricWords;
 import com.blacklist.music.LyricsResult;
 import com.blacklist.music.SpotifyLyricsService;

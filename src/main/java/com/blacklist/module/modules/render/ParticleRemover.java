@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.visuals.ParticleGroupFactory
- *  net.minecraft.particle.ParticleType
- *  net.minecraft.util.Identifier
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.ParticleGrouping;

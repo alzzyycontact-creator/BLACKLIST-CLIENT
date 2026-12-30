@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.b7;
-import com.blacklist.loader.features.render.b_;
 
 public final class n {
     public static double T(double d2) {

@@ -1,16 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- */
 package com.blacklist.platform;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklist.platform.PlatformAuth;
-import com.blacklist.platform.PlatformException;
 import java.io.ByteArrayOutputStream;
 import java.net.URI;
 import java.net.http.HttpClient;

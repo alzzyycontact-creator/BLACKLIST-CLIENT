@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.WebPlan
- *  com.blacklist.loader.WebPlan$Cells
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.loader.WebPlan;
-import com.blacklist.loader.features.combat.sj;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;

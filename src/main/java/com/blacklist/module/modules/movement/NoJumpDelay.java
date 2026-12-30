@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.RearmFactory
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.ControlServices;
@@ -14,8 +6,6 @@ import com.blacklist.loader.JumpRearm;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.movement.AirStuck;
-import com.blacklist.module.modules.movement.Fly;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.BlacklistLog;
 import java.util.Objects;

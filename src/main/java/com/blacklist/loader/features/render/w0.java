@@ -1,16 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.EffectCurve
- *  com.blacklist.render.EffectCurve$Alpha
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.gz;
 import com.blacklist.render.EffectCurve;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

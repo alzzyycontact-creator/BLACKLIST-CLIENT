@@ -1,19 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.render.Frustum
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.EffectCurve;
-import com.blacklist.render.ParticleEmitter;
-import com.blacklist.render.ParticleEngine;
-import com.blacklist.render.Render3D;
-import com.blacklist.render.TrailEngine;
 import java.util.Arrays;
 import java.util.Random;
 import net.minecraft.util.math.Box;

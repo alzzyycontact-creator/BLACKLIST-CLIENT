@@ -1,14 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.UiState;
 import com.blacklist.config.HudScenes;
 import com.google.gson.JsonObject;
-import com.blacklist.gui.HudEditor;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.HudPlacement;
 import com.blacklist.module.Module;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;

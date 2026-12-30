@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.module.modules.combat.aura;
 
-import com.blacklist.module.modules.combat.aura.AuraRotation;
-import com.blacklist.module.modules.combat.aura.RotationMath;
 import net.minecraft.util.math.MathHelper;
 
 public final class GcdFilter {

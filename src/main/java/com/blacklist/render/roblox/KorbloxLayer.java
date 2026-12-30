@@ -1,22 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.LivingEntityRenderState
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.client.render.command.RenderCommandQueue
- *  net.minecraft.client.render.entity.feature.FeatureRendererContext
- *  net.minecraft.client.render.entity.feature.FeatureRenderer
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.client.render.entity.LivingEntityRenderer
- */
 package com.blacklist.render.roblox;
 
 import com.blacklist.module.modules.render.HeadlessKorblox;
-import com.blacklist.render.roblox.KorbloxLook;
-import com.blacklist.render.roblox.RobloxAvatar;
 import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;

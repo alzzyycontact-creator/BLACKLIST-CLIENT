@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonPrimitive
- */
 package com.blacklist.platform;
 
 import com.google.gson.JsonArray;
@@ -16,8 +7,6 @@ import com.google.gson.JsonPrimitive;
 import com.blacklist.config.GameplayConfigMigration;
 import com.blacklist.config.UiState;
 import com.blacklist.module.Module;
-import com.blacklist.platform.ClientVersion;
-import com.blacklist.platform.PlatformException;
 import com.blacklist.render.BlacklistLog;
 import java.nio.charset.StandardCharsets;
 import java.util.List;

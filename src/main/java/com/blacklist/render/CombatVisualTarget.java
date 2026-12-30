@@ -1,17 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.hit.EntityHitResult
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.combat.aura.Aura;
-import com.blacklist.render.VisualRuntime;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.hit.HitResult;

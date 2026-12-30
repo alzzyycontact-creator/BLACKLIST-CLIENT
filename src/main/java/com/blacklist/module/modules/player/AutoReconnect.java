@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.multiplayer.ConnectScreen
- *  net.minecraft.client.gui.screen.DisconnectedScreen
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.network.ServerAddress
- *  net.minecraft.client.network.ServerInfo
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.module.Category;

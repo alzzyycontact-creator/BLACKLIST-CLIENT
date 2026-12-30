@@ -1,43 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.bot.AreaMiner
- *  com.blacklist.bot.BotPanel
- *  com.blacklist.bot.BotPanel$Command
- *  com.blacklist.bot.BotPanel$Group
- *  com.blacklist.bot.BotPanel$HudCard
- *  com.blacklist.bot.BotPanel$Setup
- *  com.blacklist.bot.BotPanel$Status
- *  com.blacklist.control.CameraMovement
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.ControlServices
- *  com.blacklist.control.InputBinding
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.MovementControl
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.gui.NotificationManager
- *  com.blacklist.gui.NotificationManager$NotifType
- *  com.blacklist.world.NativeMining
- *  com.blacklist.world.TunnelMotion
- *  com.blacklist.world.TunnelMotion$Pace
- *  com.blacklist.world.WorldAutomation
- *  com.blacklist.loader.AreaDig
- *  com.blacklist.loader.AreaDig$Settings
- *  com.blacklist.mixin.CombatLocalPlayerAccessor
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.player.Freecam
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.KeybindSetting
- *  com.blacklist.module.setting.ModeSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.module.setting.StringSetting
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.Theme
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.bot.AreaMiner;
@@ -55,16 +15,6 @@ import com.blacklist.world.NativeMining;
 import com.blacklist.world.TunnelMotion;
 import com.blacklist.world.WorldAutomation;
 import com.blacklist.loader.AreaDig;
-import com.blacklist.loader.features.automation.c;
-import com.blacklist.loader.features.automation.f;
-import com.blacklist.loader.features.automation.g;
-import com.blacklist.loader.features.automation.m;
-import com.blacklist.loader.features.automation.n;
-import com.blacklist.loader.features.automation.r;
-import com.blacklist.loader.features.automation.w;
-import com.blacklist.loader.features.automation.y;
-import com.blacklist.loader.features.automation.z;
-import com.blacklist.loader.features.automation.z6;
 import com.blacklist.mixin.CombatLocalPlayerAccessor;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.player.Freecam;
@@ -76,7 +26,6 @@ import com.blacklist.module.setting.StringSetting;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.Theme;
-import java.lang.invoke.CallSite;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;

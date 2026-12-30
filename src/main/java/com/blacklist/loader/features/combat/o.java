@@ -1,23 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CombatServices
- *  com.blacklist.control.ControlServices
- *  com.blacklist.loader.PacketBacktrack
- *  com.blacklist.loader.PacketBacktrack$Settings
- *  com.blacklist.module.modules.combat.Backtrack
- *  com.blacklist.module.modules.player.MiddleClickFriend
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.BlacklistLog
- *  io.netty.channel.ChannelFutureListener
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.CombatServices;
 import com.blacklist.control.ControlServices;
 import com.blacklist.loader.PacketBacktrack;
-import com.blacklist.loader.features.combat.s0;
 import com.blacklist.module.modules.combat.Backtrack;
 import com.blacklist.module.modules.player.MiddleClickFriend;
 import com.blacklist.module.setting.NumberSetting;

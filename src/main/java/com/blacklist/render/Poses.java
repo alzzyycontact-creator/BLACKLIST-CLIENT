@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.math.MatrixStack
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionfc
- */
 package com.blacklist.render;
 
 import net.minecraft.client.util.math.MatrixStack;

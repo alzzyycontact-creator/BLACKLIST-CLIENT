@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- *  org.joml.Quaternionf
- *  org.joml.Vector3f
- */
 package com.blacklist.cosmetic;
 
 import com.blacklist.render.ColorUtil;

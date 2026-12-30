@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.module.Category;

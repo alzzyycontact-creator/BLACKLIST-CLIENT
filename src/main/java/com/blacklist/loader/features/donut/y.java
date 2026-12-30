@@ -1,16 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.rig.log.CardEventLog
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.e;
-import com.blacklist.loader.features.donut.i;
-import com.blacklist.loader.features.donut.k;
-import com.blacklist.loader.features.donut.mo;
-import com.blacklist.loader.features.donut.s;
 import com.blacklist.rig.log.CardEventLog;
 import java.util.ArrayList;
 import java.util.Arrays;

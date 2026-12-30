@@ -1,33 +1,17 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonPrimitive
- */
 package com.blacklist.config;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import com.blacklist.config.AnimationConfigMigration;
-import com.blacklist.config.WorldLyricsConfigMigration;
 import com.blacklist.control.InputBinding;
 import com.blacklist.platform.Profiles;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.LambdaMetafactory;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class GameplayConfigMigration {
     private static final List<String> G = List.of("NameProtect", "AntiAFK", "Aimbot", "LongJump", "Spider", "Velocity", "Grim anti-KB", "Derp", "Spin", "Particles", "NoHurtCam", "FastEat", "Render Animations", "Sound Debug", "Crystal Anchor");
     private static final List<String> l = List.of("Paintings", "Item Frames", "Minecarts", "Falling Blocks", "Armor Stands", "Banners", "Villagers", "Horses", "Signs", "Boats");

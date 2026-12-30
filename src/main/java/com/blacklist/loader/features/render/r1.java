@@ -1,18 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.cosmetic.CosmeticGeometry
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.Render3D
- *  com.blacklist.render.SahurRenderer
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.cosmetic.CosmeticGeometry;
-import com.blacklist.loader.features.render.rb;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.Render3D;
 import com.blacklist.render.SahurRenderer;
@@ -21,7 +9,7 @@ import org.joml.Quaternionf;
 import org.joml.Quaternionfc;
 
 final class r1 {
-    static void g(Render3D render3D, rb.u u2, boolean bl) {
+    static void g(Render3D render3D, CompanionRuntime.u u2, boolean bl) {
         if (u2.B().equals("Tung Tung Tung Sahur")) {
             if (!bl) {
                 SahurRenderer.render((Render3D)render3D, (Vec3d)u2.W(), (Quaternionfc)u2.j(), (float)((float)u2.c()));
@@ -63,7 +51,7 @@ final class r1 {
         }
     }
 
-    private static void Q(CosmeticGeometry cosmeticGeometry, rb.u u2, int n2, int n3, boolean bl) {
+    private static void Q(CosmeticGeometry cosmeticGeometry, CompanionRuntime.u u2, int n2, int n3, boolean bl) {
         double d2;
         int n4;
         double d3 = Math.pow(Math.max(0.0, Math.sin(u2.d() * 2.4)), 3.0);
@@ -100,7 +88,7 @@ final class r1 {
         }
     }
 
-    private static void s(CosmeticGeometry cosmeticGeometry, rb.u u2, int n2, int n3, boolean bl) {
+    private static void s(CosmeticGeometry cosmeticGeometry, CompanionRuntime.u u2, int n2, int n3, boolean bl) {
         double d2 = Math.pow(Math.max(0.0, Math.sin(u2.d() * 2.6)), 6.0);
         double d3 = 1.0 + d2 * 0.12;
         cosmeticGeometry.gem(0.13 * d3, 0.042 * d3, 0.042 * d3, u2.d() * 0.9, ColorUtil.mix((int)n3, (int)-1, (double)(0.3 + 0.3 * d2)));
@@ -120,7 +108,7 @@ final class r1 {
         }
     }
 
-    private static void o(CosmeticGeometry cosmeticGeometry, rb.u u2, int n2, int n3, boolean bl) {
+    private static void o(CosmeticGeometry cosmeticGeometry, CompanionRuntime.u u2, int n2, int n3, boolean bl) {
         double d2;
         int n4;
         int n5;
@@ -155,7 +143,7 @@ final class r1 {
         return new Vec3d(Math.cos(d7) * d8 + d10, 0.171 - d3 * 0.38 + Math.sin(d7 * 6.0 + d4 * 5.0) * 0.022 * d9 * d9 * 2.5, Math.sin(d7) * d8 - d6 * d9 * d9);
     }
 
-    private static void r(Render3D render3D, CosmeticGeometry cosmeticGeometry, rb.u u2, int n2, int n3, boolean bl) {
+    private static void r(Render3D render3D, CosmeticGeometry cosmeticGeometry, CompanionRuntime.u u2, int n2, int n3, boolean bl) {
         double d2;
         double d3;
         int n4;
@@ -242,7 +230,7 @@ final class r1 {
         }
     }
 
-    private static void f(CosmeticGeometry cosmeticGeometry, rb.u u2, int n2, boolean bl) {
+    private static void f(CosmeticGeometry cosmeticGeometry, CompanionRuntime.u u2, int n2, boolean bl) {
         cosmeticGeometry.ellipsoid(0.0, 0.0, 0.0, 0.1, 0.08, 0.15, n2);
         if (!bl) {
             for (int i2 = 0; i2 < 3; ++i2) {

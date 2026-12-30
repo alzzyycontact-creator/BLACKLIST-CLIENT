@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.loader;
 
 import com.blacklist.render.RenderBatch;

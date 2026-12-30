@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.visuals.ZoomFactory
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.InputBinding;

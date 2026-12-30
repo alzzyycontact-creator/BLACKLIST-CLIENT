@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.blacklist.loader.features.donut.SpawnerDisguiseFactory
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.item.BlockItem
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.block.Blocks
- *  net.minecraft.block.BlockEntityProvider
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.module.modules.player;
 
 import com.google.gson.JsonElement;

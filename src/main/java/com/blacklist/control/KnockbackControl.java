@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.control;
 
-import com.blacklist.control.ControlServices;
 import com.blacklist.loader.KnockbackScale;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.AntiKnockback;

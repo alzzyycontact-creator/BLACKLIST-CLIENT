@@ -1,22 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- */
 package com.blacklist.config;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.blacklist.updater.StrictJson;
-import com.blacklist.config.SignatureMode;
-import com.blacklist.config.BlacklistPreset;
-import com.blacklist.config.MenuPreferences;
-import com.blacklist.config.ModuleProfileState;
-import com.blacklist.config.ModuleState;
-import com.blacklist.config.SettingBinds;
-import com.blacklist.config.UiState;
 import com.blacklist.module.Module;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.platform.Profiles;

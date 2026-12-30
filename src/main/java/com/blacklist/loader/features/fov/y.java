@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.FovTransform
- */
 package com.blacklist.loader.features.fov;
 
 import com.blacklist.loader.FovTransform;

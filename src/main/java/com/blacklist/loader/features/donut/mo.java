@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.donut;
 
 public final class mo {

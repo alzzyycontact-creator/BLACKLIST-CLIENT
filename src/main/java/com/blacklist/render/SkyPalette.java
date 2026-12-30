@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.Theme;
 
 public record SkyPalette(int zenith, int horizon) {
     public static SkyPalette of(String string, int n, float f) {

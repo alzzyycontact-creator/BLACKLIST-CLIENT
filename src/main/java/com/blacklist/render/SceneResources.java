@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.GpuTexture
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.render;
 
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.RenderProfiler;
 import com.blacklist.render.effect.CaptureEpoch;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTexture;

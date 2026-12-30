@@ -1,36 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.RenderLayers
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumerProvider$Immediate
- *  net.minecraft.client.render.OverlayTexture
- *  net.minecraft.client.render.entity.model.LoadedEntityModels
- *  net.minecraft.client.render.entity.model.EntityModelLayers
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.client.model.ModelPart
- *  net.minecraft.entity.player.PlayerSkinType
- *  net.minecraft.client.gui.ScreenRect
- *  net.minecraft.entity.player.SkinTextures
- *  net.minecraft.client.render.entity.model.PlayerCapeModel
- *  org.joml.Matrix3x2fStack
- *  org.joml.Matrix3x2fc
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector2f
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.gui.HatCatalogSlot;
-import com.blacklist.gui.menu.MenuCosmetics;
-import com.blacklist.gui.menu.MenuPlayerModel;
-import com.blacklist.gui.menu.MenuPlayerPresentation;
-import com.blacklist.gui.menu.MenuPlayerPreview;
-import com.blacklist.gui.menu.PlayerAvatar;
 import com.blacklist.loader.Headwear;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.HeadlessKorblox;

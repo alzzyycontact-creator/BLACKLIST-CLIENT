@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.world.ClientWorld
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.render.emote;
 
 import com.blacklist.module.modules.render.YartHit;
@@ -17,9 +6,6 @@ import com.blacklist.render.ParticleEmitter;
 import com.blacklist.render.ParticleEngine;
 import com.blacklist.render.Render3D;
 import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.emote.HitProp;
-import com.blacklist.render.emote.Smoke;
-import com.blacklist.render.emote.Yart;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.util.math.BlockPos;

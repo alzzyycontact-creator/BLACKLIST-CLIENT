@@ -1,15 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.mapart.MapartImage$Fit
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.mapart.MapartImage;
 import java.io.IOException;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.Arrays;
 
 public final class m {

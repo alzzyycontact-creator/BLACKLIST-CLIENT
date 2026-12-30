@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Identifier
- */
 package com.blacklist.loader;
 
 import com.blacklist.mapart.Mapart;

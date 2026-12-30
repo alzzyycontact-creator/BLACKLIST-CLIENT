@@ -6,10 +6,8 @@ import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -19,7 +17,6 @@ import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
-import org.joml.Vector3f;
 
 /**
  * The observe-only half of base finding.

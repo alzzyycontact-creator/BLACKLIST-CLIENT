@@ -1,25 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.client.render.entity.state.EndCrystalEntityRenderState
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.client.render.command.ModelCommandRenderer$CrumblingOverlayCommand
- *  net.minecraft.client.render.RenderLayers
- *  net.minecraft.entity.decoration.EndCrystalEntity
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.model.Model
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.entity.EndCrystalEntityRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin.cosmetic;
 
 import com.blacklist.cosmetic.CrystalChams;

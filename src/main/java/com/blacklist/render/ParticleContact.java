@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Position
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.block.ShapeContext
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.render;
 
 import net.minecraft.util.math.BlockPos;

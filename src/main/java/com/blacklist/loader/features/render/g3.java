@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Matrix4fc
- */
 package com.blacklist.loader.features.render;
 
 import net.minecraft.client.render.VertexConsumer;

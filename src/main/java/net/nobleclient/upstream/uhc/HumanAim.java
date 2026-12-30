@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
-import java.lang.Math;
-import java.lang.Object;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

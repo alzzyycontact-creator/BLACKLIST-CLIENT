@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render.emote;
 
 import java.io.ByteArrayInputStream;

@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.lj;
-import com.blacklist.loader.features.donut.mp;
 import java.util.stream.IntStream;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ItemEntity;

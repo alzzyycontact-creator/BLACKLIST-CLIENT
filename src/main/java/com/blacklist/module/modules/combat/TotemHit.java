@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.TotemFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.item.Items
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CombatHotbarReturn;

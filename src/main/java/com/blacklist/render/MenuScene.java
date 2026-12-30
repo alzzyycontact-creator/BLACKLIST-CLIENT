@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  net.minecraft.client.texture.ReloadableTexture
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.texture.TextureSetup
- *  net.minecraft.client.gui.render.state.SimpleGuiElementRenderState
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.gui.ScreenRect
- *  org.joml.Matrix3x2f
- *  org.joml.Matrix3x2fc
- */
 package com.blacklist.render;
 
 import com.blacklist.config.MenuPreferences;
@@ -24,13 +6,7 @@ import com.blacklist.gui.MenuServices;
 import com.blacklist.gui.menu.CinematicSettings;
 import com.blacklist.gui.menu.MenuBackdrop;
 import com.blacklist.module.modules.render.MenuWallpaper;
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.MipmappedTexture;
-import com.blacklist.render.PostEffects;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.client.texture.ReloadableTexture;
@@ -47,54 +23,54 @@ import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fc;
 
 public final class MenuScene {
-    private static final Identifier L = Identifier.of((String)"blacklist-client", (String)"textures/gui/logo.png");
-    private static final Identifier K = Identifier.of((String)"blacklist-client", (String)"textures/gui/logo-hd.png");
-    private static final MenuBackdrop F = new MenuBackdrop();
-    private static int g = -1;
-    private static boolean Z;
-    private static boolean e;
-    private static boolean W;
-    private static final Set<Identifier> j;
-    private static Identifier B;
+    private static final Identifier STANDARD_LOGO = Identifier.of((String)"blacklist-client", (String)"textures/gui/logo.png");
+    private static final Identifier HIGH_RES_LOGO = Identifier.of((String)"blacklist-client", (String)"textures/gui/logo-hd.png");
+    private static final MenuBackdrop backdropMotion = new MenuBackdrop();
+    private static int resourceGeneration = -1;
+    private static boolean standardLogoAvailable;
+    private static boolean highResLogoAvailable;
+    private static boolean backdropLogged;
+    private static final Set<Identifier> mipmappedLogos;
+    private static Identifier lastLogo;
 
     private MenuScene() {
     }
 
     public static Identifier logo() {
         Identifier identifier;
-        if (g != PostEffects.resourceGeneration) {
-            g = PostEffects.resourceGeneration;
+        if (resourceGeneration != PostEffects.resourceGeneration) {
+            resourceGeneration = PostEffects.resourceGeneration;
             var resources = MinecraftClient.getInstance().getResourceManager();
-            Z = resources.getResource(L).isPresent();
-            e = resources.getResource(K).isPresent();
-            if (!Z) {
+            standardLogoAvailable = resources.getResource(STANDARD_LOGO).isPresent();
+            highResLogoAvailable = resources.getResource(HIGH_RES_LOGO).isPresent();
+            if (!standardLogoAvailable) {
                 BlacklistLog.warn("Menu", "Logo texture missing; monochrome waves remain available, retry after resource reload", new Object[0]);
             }
-            if (!e) {
+            if (!highResLogoAvailable) {
                 BlacklistLog.warn("Menu", "High-resolution logo missing; using the 64px logo, retry after resource reload", new Object[0]);
             }
-            if (e) {
-                MenuScene.h(K);
+            if (highResLogoAvailable) {
+                MenuScene.registerMipmappedLogo(HIGH_RES_LOGO);
             }
-            B = null;
-            W = false;
+            lastLogo = null;
+            backdropLogged = false;
         }
-        Identifier identifier2 = identifier = e ? K : L;
-        if (!identifier.equals((Object)B)) {
-            B = identifier;
+        Identifier identifier2 = identifier = highResLogoAvailable ? HIGH_RES_LOGO : STANDARD_LOGO;
+        if (!identifier.equals((Object)lastLogo)) {
+            lastLogo = identifier;
             BlacklistLog.info("Menu", "Menu logo: {}; standard backdrop and navigation retained", identifier);
         }
         return identifier;
     }
 
-    private static void h(Identifier identifier) {
-        if (!j.add(identifier)) {
+    private static void registerMipmappedLogo(Identifier identifier) {
+        if (!mipmappedLogos.add(identifier)) {
             return;
         }
         long l = System.nanoTime();
         try {
             MinecraftClient.getInstance().getTextureManager().registerTexture(identifier, (ReloadableTexture)new MipmappedTexture(identifier));
-            BlacklistLog.info("Menu", "Mipmapped {} in {} ms", identifier, (System.nanoTime() - l) / 1000000L);
+            BlacklistLog.info("Menu", "Mipmapped {} in {} ms", identifier, (System.nanoTime() - l) / 1000000STANDARD_LOGO);
         }
         catch (RuntimeException runtimeException) {
             BlacklistLog.warn("Menu", "Mipmapped {} unavailable; Minecraft loads it with single-level sampling", identifier, runtimeException);
@@ -122,7 +98,7 @@ public final class MenuScene {
             d = 1.0;
         }
         double d2 = d;
-        F.update(System.nanoTime(), bl, (Double)minecraftClient.options.getPanoramaSpeed().getValue());
+        backdropMotion.update(System.nanoTime(), bl, (Double)minecraftClient.options.getPanoramaSpeed().getValue());
         drawContext.fill(0, 0, n, n2, ColorUtil.mix(-16777216, -16185079, d2));
         boolean bl2 = MenuWallpaper.draw(drawContext, n, n2, d2);
         if (!bl2) {
@@ -152,12 +128,12 @@ public final class MenuScene {
             if (drawContext.scissorStack.peekLast() != null) {
                 screenRect = drawContext.scissorStack.peekLast().intersection(screenRect);
             }
-            drawContext.state.addSimpleElement((SimpleGuiElementRenderState)new Waves((Matrix3x2fc)matrix3x2f, n, n2, bl3, F.seconds(), f, drawContext.scissorStack.peekLast(), screenRect));
+            drawContext.state.addSimpleElement((SimpleGuiElementRenderState)new Waves((Matrix3x2fc)matrix3x2f, n, n2, bl3, backdropMotion.seconds(), f, drawContext.scissorStack.peekLast(), screenRect));
         }
-        if ((!identifier.equals((Object)L) || Z) && menuPreferences.softParticles) {
+        if ((!identifier.equals((Object)STANDARD_LOGO) || standardLogoAvailable) && menuPreferences.softParticles) {
             drawContext.createNewRootLayer();
             for (n3 = 0; n3 < 18; ++n3) {
-                MenuBackdrop.Logo logo = F.logo(n3, n, n2);
+                MenuBackdrop.Logo logo = backdropMotion.logo(n3, n, n2);
                 if (logo.alpha() < 0.001) continue;
                 int n5 = (int)Math.round(logo.size());
                 drawContext.getMatrices().pushMatrix();
@@ -173,20 +149,20 @@ public final class MenuScene {
                 }
             }
         }
-        if (!W) {
-            W = true;
+        if (!backdropLogged) {
+            backdropLogged = true;
             BlacklistLog.info("Menu", "Blacklist red-accent backdrop ready; {} logo slots, shaded folds, Minecraft panorama speed controls motion", 18);
         }
     }
 
     public static void close() {
-        g = -1;
-        B = null;
-        W = false;
+        resourceGeneration = -1;
+        lastLogo = null;
+        backdropLogged = false;
     }
 
     static {
-        j = new HashSet<Identifier>();
+        mipmappedLogos = new HashSet<Identifier>();
     }
 
     static final class Waves
@@ -224,9 +200,9 @@ public final class MenuScene {
             float f = (float)MenuBackdrop.sideWidth(this.width, this.height);
             float f2 = this.right ? (float)this.width : 0.0f;
             for (int i = 0; i < 6; ++i) {
-                for (int j = 0; j < 96; ++j) {
-                    double d = (double)j / 96.0;
-                    double d2 = ((double)j + 1.0) / 96.0;
+                for (int mipmappedLogos = 0; mipmappedLogos < 96; ++mipmappedLogos) {
+                    double d = (double)mipmappedLogos / 96.0;
+                    double d2 = ((double)mipmappedLogos + 1.0) / 96.0;
                     float f3 = (float)(d * (double)this.height);
                     float f4 = (float)(d2 * (double)this.height);
                     float f5 = (float)((double)f * MenuBackdrop.edge(d, this.time, i, this.right));

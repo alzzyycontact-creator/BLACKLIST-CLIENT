@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.CombatPortSupport
- *  com.blacklist.control.CriticalHitEligibility
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.Swings
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.combat.aura.Aura
- *  com.blacklist.module.modules.combat.aura.AuraRaycast
- *  com.blacklist.module.modules.combat.aura.TpsTracker
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.CombatHotbarReturn;
@@ -25,8 +10,6 @@ import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.combat.aura.AuraRaycast;
 import com.blacklist.module.modules.combat.aura.TpsTracker;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.function.BooleanSupplier;
 import net.minecraft.util.Hand;
 import net.minecraft.entity.effect.StatusEffects;

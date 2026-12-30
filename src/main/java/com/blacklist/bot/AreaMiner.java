@@ -1,23 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.automation.AreaMinerFactory
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.gui.screen.GameMenuScreen
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.bot;
 
-import com.blacklist.bot.BotPanel;
 import com.blacklist.control.PlacementControl;
 import com.blacklist.world.WorldAutomation;
 import com.blacklist.loader.AreaDig;

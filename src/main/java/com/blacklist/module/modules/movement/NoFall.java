@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.FallReportFactory
- *  net.minecraft.server.integrated.IntegratedServer
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.server.MinecraftServer
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.loader.FallReports;
@@ -35,7 +25,7 @@ extends Module {
 
     public NoFall() {
         super("NoFall", "Tries to cut down fall damage", Category.MOVEMENT, -1);
-        this.c = this.d = Y ? null : new com.blacklist.loader.features.gameplay.mb();
+        this.c = this.d = Y ? null : new com.blacklist.loader.features.gameplay.FallReportsRuntime();
         O = this;
     }
 

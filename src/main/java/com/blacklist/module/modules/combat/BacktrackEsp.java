@@ -1,19 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.loader.PacketBacktrack;
-import com.blacklist.module.modules.combat.Backtrack;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.EffectCurve;
 import com.blacklist.render.ModelVisualRenderer;

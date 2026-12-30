@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.EffectCurve
- *  com.blacklist.render.ModelVisualRenderer
- *  com.blacklist.render.ModelVisualRenderer$Material
- *  com.blacklist.render.RenderBatch
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.Theme
- *  com.blacklist.render.VisualClock
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.EffectCurve;
@@ -18,8 +6,6 @@ import com.blacklist.render.RenderBatch;
 import com.blacklist.render.RenderProfiler;
 import com.blacklist.render.Theme;
 import com.blacklist.render.VisualClock;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;

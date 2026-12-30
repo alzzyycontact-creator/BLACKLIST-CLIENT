@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.finding;
 
 import java.util.ArrayList;

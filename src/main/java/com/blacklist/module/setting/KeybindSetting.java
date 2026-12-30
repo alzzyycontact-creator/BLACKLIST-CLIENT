@@ -1,10 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.module.setting;
 
 import com.blacklist.control.InputBinding;
-import com.blacklist.module.setting.Setting;
 
 public final class KeybindSetting
 extends Setting<Integer> {

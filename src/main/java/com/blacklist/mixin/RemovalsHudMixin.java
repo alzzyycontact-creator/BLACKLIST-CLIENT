@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.hud.InGameHud
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.render.RenderTickCounter
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.Removals;

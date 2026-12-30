@@ -1,21 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Matrix3f
- *  org.joml.Matrix3fc
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.gz;
-import com.blacklist.loader.features.render.w3;
-import com.blacklist.loader.features.render.we;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix3f;
 import org.joml.Matrix3fc;

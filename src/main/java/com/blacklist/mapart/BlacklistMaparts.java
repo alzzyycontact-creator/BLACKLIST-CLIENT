@@ -1,29 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.MapartFaceFactory
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.server.integrated.IntegratedServer
- *  net.minecraft.entity.decoration.ItemFrameEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.Identifier
- *  net.minecraft.util.hit.EntityHitResult
- *  net.minecraft.util.WorldSavePath
- *  net.minecraft.client.network.ServerInfo
- *  net.minecraft.component.type.MapIdComponent
- *  net.minecraft.component.DataComponentTypes
- *  org.lwjgl.PointerBuffer
- *  org.lwjgl.system.MemoryStack
- *  org.lwjgl.util.tinyfd.TinyFileDialogs
- */
 package com.blacklist.mapart;
 
 import com.blacklist.loader.MapartFaces;
-import com.blacklist.mapart.Mapart;
-import com.blacklist.mapart.MapartDraft;
-import com.blacklist.mapart.MapartImage;
-import com.blacklist.mapart.MapartStore;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.setting.BooleanSetting;
@@ -69,7 +46,7 @@ extends Module {
     private final BooleanSetting x = this.addSetting(new BooleanSetting("Hide Markers", "Hide player, banner and frame markers on replaced maps", true));
     private MapartStore S;
     private final MapartDraft f = new MapartDraft();
-    private final MapartFaces w = s ? null : new com.blacklist.loader.features.render.rv();
+    private final MapartFaces w = s ? null : new com.blacklist.loader.features.render.MapartFacesRuntime();
     private final View J = new View();
     private Object c;
     private String R;

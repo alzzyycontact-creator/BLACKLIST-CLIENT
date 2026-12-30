@@ -1,19 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.PlayerSkinDrawer
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.BlacklistHud;
-import com.blacklist.gui.SpeedCurve;
-import com.blacklist.gui.SpeedHistory;
 import com.blacklist.module.modules.render.HudModule;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.GlassUi;

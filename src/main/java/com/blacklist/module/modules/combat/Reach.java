@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.ReachFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.attribute.EntityAttributeInstance
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.server.MinecraftServer
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.InteractionController;

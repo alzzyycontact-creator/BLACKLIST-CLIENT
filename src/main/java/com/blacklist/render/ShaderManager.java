@@ -1,23 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.BlendFunction
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Builder
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.pipeline.RenderPipeline$UniformDescription
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.gl.UniformType
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- */
 package com.blacklist.render;
 
-import com.blacklist.render.Gpu;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;

@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.text.Text
- *  net.minecraft.scoreboard.ScoreboardObjective
- *  net.minecraft.text.MutableText
- */
 package com.blacklist.loader;
 
 import com.blacklist.command.PayCommand;

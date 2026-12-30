@@ -1,25 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.systems.RenderSystem
- *  net.minecraft.client.util.Window
- *  net.minecraft.client.render.item.ItemRenderState
- *  net.minecraft.util.Hand
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.model.ModelPart
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.ViewModel;
-import com.blacklist.render.Poses;
-import com.blacklist.render.RenderFrameContext;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.util.Window;
 import net.minecraft.client.render.item.ItemRenderState;

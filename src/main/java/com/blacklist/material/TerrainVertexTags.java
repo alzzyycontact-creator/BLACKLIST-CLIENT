@@ -1,36 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.BlockRenderLayer
- *  net.minecraft.world.BlockView
- *  net.minecraft.block.CropBlock
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.BlockPos$Mutable
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Direction$Axis
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.shape.VoxelShape
- *  net.minecraft.block.BlockState
- *  net.minecraft.state.property.Properties
- *  net.minecraft.block.enums.DoubleBlockHalf
- *  net.minecraft.state.property.Property
- *  net.minecraft.registry.tag.BlockTags
- *  net.minecraft.registry.tag.FluidTags
- *  net.minecraft.fluid.FlowableFluid
- *  net.minecraft.fluid.FluidState
- *  net.minecraft.client.render.BlockRenderLayers
- *  net.minecraft.client.render.model.BakedQuad
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.material;
 
-import com.blacklist.material.RealisticWater;
-import com.blacklist.material.SnowGround;
-import com.blacklist.material.TerrainMaterials;
-import com.blacklist.material.VolumetricWater;
-import com.blacklist.material.WavingFoliage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;

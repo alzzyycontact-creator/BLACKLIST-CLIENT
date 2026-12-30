@@ -1,24 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.cosmetic.SahurMesh$Data
- *  com.blacklist.render.kill.TungTungMesh
- *  com.blacklist.render.kill.TungTungMesh$Articulation
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.cosmetic.SahurMesh;
-import com.blacklist.loader.features.render.w3;
 import com.blacklist.render.kill.TungTungMesh;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;

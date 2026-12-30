@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
- *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
- */
 package com.blacklist.loader;
 
 import java.util.List;

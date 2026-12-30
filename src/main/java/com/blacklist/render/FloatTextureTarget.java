@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.TextureFormat
- *  net.minecraft.client.texture.GlTexture
- *  net.minecraft.client.gl.SimpleFramebuffer
- *  org.lwjgl.opengl.GL11
- */
 package com.blacklist.render;
 
 import com.mojang.blaze3d.systems.RenderSystem;

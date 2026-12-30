@@ -1,33 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.brigadier.builder.LiteralArgumentBuilder
- *  net.fabricmc.api.ClientModInitializer
- *  net.fabricmc.fabric.api.client.command.v2.ClientCommandManager
- *  net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
- *  net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.NativeImageBackedTexture
- *  net.minecraft.client.texture.AbstractTexture
- *  net.minecraft.client.texture.TextureManager
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.text.Text
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.loader;
 
 import com.blacklist.auth.LoaderDelivery;
-import com.blacklist.loader.FeatureGroup;
-import com.blacklist.loader.FeatureSlot;
-import com.blacklist.loader.PrismArtwork;
 import com.blacklist.render.BlacklistLog;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import java.io.IOException;

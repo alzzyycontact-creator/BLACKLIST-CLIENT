@@ -1,30 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CameraReturn
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.CameraState$Owner
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.ServerRules
- *  com.blacklist.control.SilentAim
- *  com.blacklist.control.Swings
- *  com.blacklist.loader.ChargeHop
- *  com.blacklist.loader.ChargeHop$Host
- *  com.blacklist.mixin.CombatMinecraftAccessor
- *  com.blacklist.mixin.LungeGameModeAccessor
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.combat.aura.Aura
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.KeybindSetting
- *  com.blacklist.module.setting.ModeSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.CameraReturn;
@@ -37,7 +10,6 @@ import com.blacklist.control.ServerRules;
 import com.blacklist.control.SilentAim;
 import com.blacklist.control.Swings;
 import com.blacklist.loader.ChargeHop;
-import com.blacklist.loader.features.gameplay.k;
 import com.blacklist.mixin.CombatMinecraftAccessor;
 import com.blacklist.mixin.LungeGameModeAccessor;
 import com.blacklist.module.Module;

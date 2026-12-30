@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.debug.gizmo.VisibilityConfigurable
- *  net.minecraft.client.render.DrawStyle
- *  net.minecraft.world.debug.gizmo.GizmoDrawing
- *  net.minecraft.world.debug.gizmo.TextGizmo$Style
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.math.MathHelper
- *  org.joml.Matrix4f
- */
 package com.blacklist.render;
 
 import com.blacklist.module.setting.BooleanSetting;
@@ -20,9 +5,6 @@ import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.RenderFrameContext;
-import com.blacklist.render.Theme;
 import com.blacklist.util.EntityHealth;
 import java.util.ArrayList;
 import java.util.Comparator;

@@ -1,22 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.CombatPortSupport
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.Swings
- *  com.blacklist.module.Module
- *  com.blacklist.render.BlacklistLog
- *  it.unimi.dsi.fastutil.objects.Object2IntMap$Entry
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.CombatHotbarReturn;
 import com.blacklist.control.CombatPortSupport;
 import com.blacklist.control.InteractionController;
 import com.blacklist.control.Swings;
-import com.blacklist.loader.features.combat.sy;
 import com.blacklist.module.Module;
 import com.blacklist.render.BlacklistLog;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;

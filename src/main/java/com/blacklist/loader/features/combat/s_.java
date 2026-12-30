@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.combat;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 
 public final class s_ {
     public static a I(int n2, boolean bl, int n3, boolean bl2, boolean bl3, int n4, boolean bl4) {

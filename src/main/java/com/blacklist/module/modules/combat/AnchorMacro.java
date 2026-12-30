@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.AnchorMacroFactory
- *  net.minecraft.world.attribute.EnvironmentAttributes
- *  net.minecraft.block.Blocks
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.hit.BlockHitResult
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.ControlServices;
@@ -19,7 +7,6 @@ import com.blacklist.loader.AnchorPress;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.combat.AnchorTap;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.BlacklistLog;

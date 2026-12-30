@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.netty.channel.ChannelFutureListener
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.math.Box
- *  net.minecraft.network.ClientConnection
- *  net.minecraft.network.packet.Packet
- */
 package com.blacklist.loader;
 
 import com.blacklist.module.modules.combat.Backtrack;

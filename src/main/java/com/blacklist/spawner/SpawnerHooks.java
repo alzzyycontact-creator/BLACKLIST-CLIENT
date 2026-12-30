@@ -1,36 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.entity.ItemEntity
- *  net.minecraft.screen.ScreenHandler
- *  net.minecraft.screen.slot.SlotActionType
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.world.World
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.text.Text
- *  net.minecraft.block.entity.MobSpawnerBlockEntity
- *  net.minecraft.block.BlockState
- *  net.minecraft.world.chunk.WorldChunk
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.sound.SoundEvent
- *  net.minecraft.network.packet.s2c.play.OpenScreenS2CPacket
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen$CreativeSlot
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.spawner;
 
 import com.blacklist.loader.SpawnerDisguise;
 import com.blacklist.module.modules.player.FakeSpawner;
-import com.blacklist.spawner.PileSound;
-import com.blacklist.spawner.RealItemProtection;
-import com.blacklist.spawner.SpawnerKind;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;

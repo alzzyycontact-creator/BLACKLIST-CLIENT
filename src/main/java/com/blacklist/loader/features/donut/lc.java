@@ -1,34 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.CasinoRig
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.rig.HeldMapRendererAccess
- *  com.blacklist.rig.RigMode
- *  com.blacklist.rig.RigTable
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.loader.CasinoRig;
-import com.blacklist.loader.features.donut.c;
-import com.blacklist.loader.features.donut.lo;
-import com.blacklist.loader.features.donut.lw;
-import com.blacklist.loader.features.donut.m2;
-import com.blacklist.loader.features.donut.m7;
-import com.blacklist.loader.features.donut.m8;
-import com.blacklist.loader.features.donut.m_;
-import com.blacklist.loader.features.donut.mb;
-import com.blacklist.loader.features.donut.md;
-import com.blacklist.loader.features.donut.me;
-import com.blacklist.loader.features.donut.mj;
-import com.blacklist.loader.features.donut.mk;
-import com.blacklist.loader.features.donut.mp;
-import com.blacklist.loader.features.donut.mt;
-import com.blacklist.loader.features.donut.mv;
-import com.blacklist.loader.features.donut.mz;
-import com.blacklist.loader.features.donut.o;
-import com.blacklist.loader.features.donut.s;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.rig.HeldMapRendererAccess;
 import com.blacklist.rig.RigMode;

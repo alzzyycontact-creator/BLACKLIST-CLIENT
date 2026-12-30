@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.module.modules.casino;
 
 import com.blacklist.control.KeyCodes;

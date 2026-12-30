@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.music;
 
-import com.blacklist.music.TimedLyrics;
 import java.util.ArrayList;
 import java.util.List;
 

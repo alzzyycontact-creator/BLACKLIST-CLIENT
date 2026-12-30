@@ -1,11 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.automation;
 
-import com.blacklist.loader.features.automation.m;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

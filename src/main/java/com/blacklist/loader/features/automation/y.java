@@ -1,20 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.InteractionController
- *  com.blacklist.world.NativeMining
- *  com.blacklist.world.TunnelMotion
- *  com.blacklist.world.WorldAutomation
- *  com.blacklist.module.Module
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.control.InteractionController;
 import com.blacklist.world.NativeMining;
 import com.blacklist.world.TunnelMotion;
 import com.blacklist.world.WorldAutomation;
-import com.blacklist.loader.features.automation.m;
 import com.blacklist.module.Module;
 import java.util.ArrayList;
 import java.util.List;

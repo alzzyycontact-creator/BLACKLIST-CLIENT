@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.CameraState$Owner
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.CombatPortSupport
- *  com.blacklist.control.CombatServices
- *  com.blacklist.control.InputBinding
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.ServerRules
- *  com.blacklist.loader.LungeCycle
- *  com.blacklist.loader.LungeCycle$Host
- *  com.blacklist.mixin.CombatLivingEntityAccessor
- *  com.blacklist.mixin.LungeGameModeAccessor
- *  com.blacklist.module.Module
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.KeybindSetting
- *  com.blacklist.module.setting.ModeSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.module.setting.Setting
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.CameraState;
@@ -32,8 +8,6 @@ import com.blacklist.control.InputBinding;
 import com.blacklist.control.InteractionController;
 import com.blacklist.control.ServerRules;
 import com.blacklist.loader.LungeCycle;
-import com.blacklist.loader.features.combat.s5;
-import com.blacklist.loader.features.combat.sf;
 import com.blacklist.mixin.CombatLivingEntityAccessor;
 import com.blacklist.mixin.LungeGameModeAccessor;
 import com.blacklist.module.Module;
@@ -48,7 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.util.Hand;
 import net.minecraft.entity.EquipmentSlot;

@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- *  com.blacklist.module.modules.player.FakeSpawner
- *  com.blacklist.spawner.SpawnerFeedback
- */
 package com.blacklist.loader.features.donut;
 
 import com.google.gson.JsonElement;
@@ -15,8 +5,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.blacklist.module.modules.player.FakeSpawner;
 import com.blacklist.spawner.SpawnerFeedback;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;

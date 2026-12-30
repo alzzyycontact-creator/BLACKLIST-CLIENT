@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
-import java.lang.IllegalArgumentException;
-import java.lang.Object;
-import java.lang.String;
 import java.util.Locale;
-import net.nobleclient.upstream.uhc.HeuristicPolicy;
-import net.nobleclient.upstream.uhc.HumanAim;
 
 public enum Skill {
     NOOB,

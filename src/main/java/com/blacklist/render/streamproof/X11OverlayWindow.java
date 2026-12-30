@@ -1,21 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sun.jna.Callback
- *  com.sun.jna.Function
- *  com.sun.jna.Memory
- *  com.sun.jna.NativeLibrary
- *  com.sun.jna.Pointer
- *  org.lwjgl.glfw.GLFW
- *  org.lwjgl.glfw.GLFWNativeX11
- *  org.lwjgl.system.MemoryUtil
- */
 package com.blacklist.render.streamproof;
 
 import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.streamproof.KWinCaptureExclusion;
-import com.blacklist.render.streamproof.OverlayWindow;
 import com.sun.jna.Callback;
 import com.sun.jna.Function;
 import com.sun.jna.Memory;

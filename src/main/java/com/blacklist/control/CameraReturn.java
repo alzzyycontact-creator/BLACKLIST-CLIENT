@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.control;
 
 import net.minecraft.client.MinecraftClient;

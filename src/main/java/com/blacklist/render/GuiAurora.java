@@ -1,43 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.buffers.Std140Builder
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.systems.CommandEncoder
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.util.Window
- *  net.minecraft.client.gl.UniformType
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.texture.TextureSetup
- *  net.minecraft.client.gui.render.state.TexturedQuadGuiElementRenderState
- *  net.minecraft.client.gui.render.state.SimpleGuiElementRenderState
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gl.SimpleFramebuffer
- *  org.joml.Matrix3x2f
- *  org.joml.Matrix3x2fc
- *  org.joml.Vector4f
- *  org.joml.Vector4fc
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.Gpu;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.ShaderManager;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.pipeline.RenderPipeline;

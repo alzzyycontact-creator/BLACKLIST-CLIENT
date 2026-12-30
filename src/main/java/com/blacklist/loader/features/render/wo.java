@@ -1,19 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.Render3D
- *  com.blacklist.render.RenderBatch
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.ShaderManager
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.bx;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.Render3D;

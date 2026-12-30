@@ -1,17 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.MovementControl
- *  com.blacklist.loader.BoatSteering
- *  com.blacklist.loader.BoatSteering$Host
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.MovementControl;
 import com.blacklist.loader.BoatSteering;
-import com.blacklist.loader.features.gameplay.s;
 import com.blacklist.render.BlacklistLog;
 import net.minecraft.entity.vehicle.AbstractBoatEntity;
 import net.minecraft.util.math.Vec3d;

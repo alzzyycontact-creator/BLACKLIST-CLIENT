@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParseException
- *  com.google.gson.JsonParser
- *  com.blacklist.render.Poses
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- */
 package com.blacklist.loader.features.render;
 
 import com.google.gson.JsonArray;
@@ -24,8 +11,6 @@ import java.io.DataInputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;

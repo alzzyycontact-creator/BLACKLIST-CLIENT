@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.util.math.RotationAxis
- *  org.joml.Quaternionfc
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.module.Category;

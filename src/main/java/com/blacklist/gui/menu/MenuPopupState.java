@@ -1,17 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.menu.CinematicSettings;
-import com.blacklist.gui.menu.MenuMotion;
-import com.blacklist.gui.menu.MenuPopupMotion;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 

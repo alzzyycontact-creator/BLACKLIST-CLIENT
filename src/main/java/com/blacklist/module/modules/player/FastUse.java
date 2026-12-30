@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.UseFactory
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.control.InteractionController;

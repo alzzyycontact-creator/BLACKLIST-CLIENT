@@ -1,34 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.util.math.ChunkPos
- *  net.minecraft.world.LightType
- *  net.minecraft.block.AbstractPressurePlateBlock
- *  net.minecraft.block.Blocks
- *  net.minecraft.block.ButtonBlock
- *  net.minecraft.block.AbstractRedstoneGateBlock
- *  net.minecraft.block.DispenserBlock
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.HopperBlock
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3i
- *  net.minecraft.block.LeverBlock
- *  net.minecraft.block.ObserverBlock
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.block.RedstoneWireBlock
- *  net.minecraft.block.RedstoneTorchBlock
- *  net.minecraft.text.Text
- *  net.minecraft.block.PistonBlock
- *  net.minecraft.block.BlockState
- *  net.minecraft.world.chunk.ChunkNibbleArray
- *  net.minecraft.world.chunk.WorldChunk
- *  net.minecraft.util.math.ChunkSectionPos
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.network.packet.s2c.play.LightData
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.finding.UndergroundActivity;

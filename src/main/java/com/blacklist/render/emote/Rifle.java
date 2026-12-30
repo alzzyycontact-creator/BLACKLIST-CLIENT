@@ -1,19 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.math.MatrixStack
- *  org.joml.Matrix3f
- *  org.joml.Matrix3fc
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.render.emote;
 
 import com.blacklist.render.Poses;
-import com.blacklist.render.emote.PropMesh;
 import java.util.Arrays;
 import net.minecraft.client.util.math.MatrixStack;
 import org.joml.Matrix3f;

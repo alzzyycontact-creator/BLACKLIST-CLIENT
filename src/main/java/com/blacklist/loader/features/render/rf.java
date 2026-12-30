@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.SwingPose
- *  com.blacklist.loader.SwingPose$Parameters
- *  com.blacklist.render.Poses
- *  org.joml.Quaternionfc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.SwingPose;

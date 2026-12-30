@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.item.ItemStack
- *  net.minecraft.network.packet.s2c.play.BlockUpdateS2CPacket
- *  net.minecraft.network.packet.s2c.play.ChunkDeltaUpdateS2CPacket
- *  net.minecraft.network.packet.s2c.play.CloseScreenS2CPacket
- *  net.minecraft.network.packet.s2c.play.InventoryS2CPacket
- *  net.minecraft.network.packet.s2c.play.ScreenHandlerSlotUpdateS2CPacket
- *  net.minecraft.network.packet.s2c.play.WorldEventS2CPacket
- *  net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket
- *  net.minecraft.network.packet.s2c.play.ItemPickupAnimationS2CPacket
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  net.minecraft.network.packet.s2c.play.SetCursorItemS2CPacket
- *  net.minecraft.network.packet.s2c.play.SetPlayerInventoryS2CPacket
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.At$Shift
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin.rig;
 
 import com.blacklist.rig.RigHooks;

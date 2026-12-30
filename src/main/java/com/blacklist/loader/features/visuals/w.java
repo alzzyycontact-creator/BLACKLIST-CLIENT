@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.CameraSmoothing
- */
 package com.blacklist.loader.features.visuals;
 
 import com.blacklist.loader.CameraSmoothing;

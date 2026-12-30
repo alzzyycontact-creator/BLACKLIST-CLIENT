@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.netty.channel.ChannelFutureListener
- *  net.minecraft.network.ClientConnection
- *  net.minecraft.network.listener.PacketListener
- *  net.minecraft.network.packet.Packet
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.control.CriticalHitEligibility;

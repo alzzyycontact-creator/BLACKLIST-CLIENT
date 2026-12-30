@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.SnowFactory
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.material;
 
-import com.blacklist.material.TerrainMaterials;
 import com.blacklist.loader.SnowWeather;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
@@ -45,7 +36,7 @@ extends Module {
     public final ModeSetting quality = this.addSetting(new ModeSetting("Quality", "Snow detail and bounded flake count", "High", "Low", "Medium", "High"));
     public final BooleanSetting footsteps = this.addSetting(new BooleanSetting("Footsteps", "Clear powder beneath you and leave a soft walking trail", true));
     public final NumberSetting trailTime = this.e("Trail Time", "Seconds before walking trails fill back in", 12.0, 2.0, 30.0, 1.0);
-    private final SnowWeather k = Y ? null : new com.blacklist.loader.features.render.bn();
+    private final SnowWeather k = Y ? null : new com.blacklist.loader.features.render.SnowWeatherRuntime();
     private Object J;
     private Object u;
     private int D = -1;

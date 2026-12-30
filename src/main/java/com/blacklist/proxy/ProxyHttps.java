@@ -1,43 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- *  com.mojang.authlib.exceptions.AuthenticationException
- *  com.mojang.authlib.exceptions.MinecraftClientHttpException
- *  com.mojang.authlib.yggdrasil.response.ErrorResponse
- *  com.mojang.util.UndashedUuid
- *  io.netty.bootstrap.Bootstrap
- *  io.netty.buffer.Unpooled
- *  io.netty.channel.Channel
- *  io.netty.channel.ChannelFuture
- *  io.netty.channel.ChannelHandler
- *  io.netty.channel.ChannelHandlerContext
- *  io.netty.channel.ChannelInboundHandlerAdapter
- *  io.netty.channel.ChannelInitializer
- *  io.netty.channel.ChannelOption
- *  io.netty.channel.SimpleChannelInboundHandler
- *  io.netty.handler.codec.http.DefaultFullHttpRequest
- *  io.netty.handler.codec.http.FullHttpRequest
- *  io.netty.handler.codec.http.FullHttpResponse
- *  io.netty.handler.codec.http.HttpClientCodec
- *  io.netty.handler.codec.http.HttpHeaderNames
- *  io.netty.handler.codec.http.HttpHeaderValues
- *  io.netty.handler.codec.http.HttpMethod
- *  io.netty.handler.codec.http.HttpObjectAggregator
- *  io.netty.handler.codec.http.HttpVersion
- *  io.netty.handler.ssl.SslHandler
- *  io.netty.resolver.AddressResolverGroup
- *  io.netty.resolver.NoopAddressResolverGroup
- *  net.minecraft.network.NetworkingBackend
- */
 package com.blacklist.proxy;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklist.proxy.ProxySettings;
-import com.blacklist.proxy.ProxyTunnel;
 import com.blacklist.render.BlacklistLog;
 import com.mojang.authlib.exceptions.AuthenticationException;
 import com.mojang.authlib.exceptions.MinecraftClientHttpException;

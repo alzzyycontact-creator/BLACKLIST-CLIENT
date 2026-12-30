@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.client.render.DrawStyle
- *  net.minecraft.world.debug.gizmo.GizmoDrawing
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.screen.ScreenHandler
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.text.Text
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- *  net.minecraft.client.gui.screen.ingame.InventoryScreen
- */
 package com.blacklist.module.modules.casino;
 
 import com.blacklist.render.BlacklistLog;

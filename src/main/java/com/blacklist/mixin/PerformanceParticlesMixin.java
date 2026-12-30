@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.ModifyExpressionValue
- *  net.minecraft.particle.ParticlesMode
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.render.WorldRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.player.Performance;

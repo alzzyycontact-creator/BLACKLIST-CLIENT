@@ -1,22 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Formatting
- *  net.minecraft.text.Text
- *  net.minecraft.text.Style
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.text.TextVisitFactory
- *  net.minecraft.text.MutableText
- *  net.minecraft.text.TextColor
- *  net.minecraft.text.StringVisitable
- */
 package com.blacklist.appearance;
 
-import com.blacklist.appearance.RankTag;
-import com.blacklist.appearance.SkinOverrides;
 import com.blacklist.render.BlacklistLog;
-import java.io.Serializable;
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;

@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.TrapFactory
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.BlockItem
- *  net.minecraft.item.Item
- *  net.minecraft.item.Items
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Vec3i
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.util.hit.BlockHitResult
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;
@@ -40,9 +25,6 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.hit.BlockHitResult;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class AutoTrap
 extends PlacementControl.PlacementModule
 implements PlacementPreview.Source {

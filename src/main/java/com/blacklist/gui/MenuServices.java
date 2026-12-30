@@ -1,26 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Util
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.LoaderProfiles;
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.discord.DiscordLink;
-import com.blacklist.gui.ClickGui;
-import com.blacklist.gui.ClickGuiAccount;
-import com.blacklist.gui.ClickGuiClientPages;
-import com.blacklist.gui.ClickGuiModulePages;
-import com.blacklist.gui.HatCatalogSlot;
-import com.blacklist.gui.MainMenu;
-import com.blacklist.gui.WorkspaceLayout;
 import com.blacklist.gui.menu.DiscordAvatar;
 import com.blacklist.gui.menu.HatCatalogPicture;
 import com.blacklist.gui.menu.MenuPopupState;
@@ -36,13 +18,10 @@ import com.blacklist.render.PostEffects;
 import com.blacklist.render.SoftParticles;
 import com.blacklist.render.effect.EffectBudgets;
 import java.io.IOException;
-import java.net.URI;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import net.minecraft.util.Util;
 import net.minecraft.util.Identifier;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.entity.player.SkinTextures;

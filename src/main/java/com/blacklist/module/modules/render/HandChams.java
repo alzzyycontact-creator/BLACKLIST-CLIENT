@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.module.Category;

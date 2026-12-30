@@ -1,20 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.netty.buffer.ByteBuf
- *  io.netty.buffer.Unpooled
- *  io.netty.channel.ChannelDuplexHandler
- *  io.netty.channel.ChannelHandler
- *  io.netty.channel.ChannelHandlerContext
- *  io.netty.channel.ChannelPromise
- *  io.netty.channel.PendingWriteQueue
- *  io.netty.util.ReferenceCountUtil
- *  io.netty.util.concurrent.ScheduledFuture
- */
 package com.blacklist.proxy;
 
-import com.blacklist.proxy.ProxySettings;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelDuplexHandler;

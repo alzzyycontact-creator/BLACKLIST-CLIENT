@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
-import java.lang.Object;
-import java.lang.String;
 
 public class Action {
     public int forward;

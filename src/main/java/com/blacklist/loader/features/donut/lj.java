@@ -1,21 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.rig.log.CardEventLog
- */
 package com.blacklist.loader.features.donut;
 
 import java.util.Iterator;
 
-import com.blacklist.loader.features.donut.e;
-import com.blacklist.loader.features.donut.i;
-import com.blacklist.loader.features.donut.k;
-import com.blacklist.loader.features.donut.ls;
-import com.blacklist.loader.features.donut.mf;
-import com.blacklist.loader.features.donut.mi;
-import com.blacklist.loader.features.donut.mo;
-import com.blacklist.loader.features.donut.mu;
 import com.blacklist.rig.log.CardEventLog;
 import java.util.Arrays;
 import java.util.Collections;
@@ -32,7 +18,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.component.type.EquippableComponent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.screen.ScreenHandler;
@@ -45,7 +30,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.block.BlockState;
-import net.minecraft.state.State;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.registry.Registries;

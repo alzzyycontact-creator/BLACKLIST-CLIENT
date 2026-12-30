@@ -1,22 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.entity.PlayerEntityRenderer
- *  net.minecraft.entity.PlayerLikeEntity
- *  net.minecraft.client.render.entity.feature.FeatureRendererContext
- *  net.minecraft.client.render.entity.EntityRendererFactory$Context
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
-import com.blacklist.mixin.RobloxLayerAccessor;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.roblox.KorbloxLayer;
 import com.blacklist.render.roblox.KorbloxLook;

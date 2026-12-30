@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.EatingControl
- *  com.blacklist.control.EatingSession$Owner
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.Swings
- *  com.blacklist.module.Module
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.control.EatingControl;

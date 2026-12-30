@@ -1,10 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.HudModule;
-import com.blacklist.render.FontManager;
 
 public final class HudFont {
     public static FontManager.Weight weight(String string) {

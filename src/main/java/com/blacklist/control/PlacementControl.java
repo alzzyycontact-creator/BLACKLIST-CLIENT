@@ -1,44 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.BlockItem
- *  net.minecraft.item.ItemPlacementContext
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.block.CraftingTableBlock
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Direction$Axis
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3i
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.block.ShapeContext
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.world.WorldView
- *  net.minecraft.block.RespawnAnchorBlock
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.control;
 
-import com.blacklist.control.CameraState;
-import com.blacklist.control.CombatServices;
-import com.blacklist.control.ControlServices;
-import com.blacklist.control.InteractionController;
-import com.blacklist.control.InteractionGeometry;
-import com.blacklist.control.RotationController;
-import com.blacklist.control.Swings;
 import com.blacklist.mixin.CombatLocalPlayerAccessor;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;

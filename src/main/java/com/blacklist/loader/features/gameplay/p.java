@@ -1,37 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.AppleChoice
- *  com.blacklist.loader.ArmorSwap
- *  com.blacklist.loader.BoatSteering
- *  com.blacklist.loader.BridgePlanner
- *  com.blacklist.loader.BucketLanding
- *  com.blacklist.loader.ChargeHop
- *  com.blacklist.loader.CollisionBoost
- *  com.blacklist.loader.DetachedCamera
- *  com.blacklist.loader.ElytraHold
- *  com.blacklist.loader.ElytraLaunch
- *  com.blacklist.loader.ElytraSwapCycle
- *  com.blacklist.loader.FallReports
- *  com.blacklist.loader.FeatureBundle
- *  com.blacklist.loader.FlightControl
- *  com.blacklist.loader.FoodChoice
- *  com.blacklist.loader.InventoryWalk
- *  com.blacklist.loader.JumpRearm
- *  com.blacklist.loader.KnockbackScale
- *  com.blacklist.loader.MotionHold
- *  com.blacklist.loader.MovementDelay
- *  com.blacklist.loader.PearlThrows
- *  com.blacklist.loader.SlowdownRules
- *  com.blacklist.loader.SpeedBoost
- *  com.blacklist.loader.StrafeOrbit
- *  com.blacklist.loader.TriggerAim
- *  com.blacklist.loader.UseInterval
- *  com.blacklist.loader.VehicleBoost
- *  com.blacklist.loader.WaterDrain
- *  com.blacklist.loader.WaterSurface
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.loader.AppleChoice;
@@ -63,34 +29,6 @@ import com.blacklist.loader.UseInterval;
 import com.blacklist.loader.VehicleBoost;
 import com.blacklist.loader.WaterDrain;
 import com.blacklist.loader.WaterSurface;
-import com.blacklist.loader.features.gameplay.b;
-import com.blacklist.loader.features.gameplay.c;
-import com.blacklist.loader.features.gameplay.d;
-import com.blacklist.loader.features.gameplay.e;
-import com.blacklist.loader.features.gameplay.f;
-import com.blacklist.loader.features.gameplay.h;
-import com.blacklist.loader.features.gameplay.i;
-import com.blacklist.loader.features.gameplay.j;
-import com.blacklist.loader.features.gameplay.l;
-import com.blacklist.loader.features.gameplay.m;
-import com.blacklist.loader.features.gameplay.m0;
-import com.blacklist.loader.features.gameplay.m2;
-import com.blacklist.loader.features.gameplay.m9;
-import com.blacklist.loader.features.gameplay.mb;
-import com.blacklist.loader.features.gameplay.md;
-import com.blacklist.loader.features.gameplay.me;
-import com.blacklist.loader.features.gameplay.mf;
-import com.blacklist.loader.features.gameplay.mo;
-import com.blacklist.loader.features.gameplay.n;
-import com.blacklist.loader.features.gameplay.o;
-import com.blacklist.loader.features.gameplay.r;
-import com.blacklist.loader.features.gameplay.t;
-import com.blacklist.loader.features.gameplay.u;
-import com.blacklist.loader.features.gameplay.v;
-import com.blacklist.loader.features.gameplay.w;
-import com.blacklist.loader.features.gameplay.x;
-import com.blacklist.loader.features.gameplay.y;
-import com.blacklist.loader.features.gameplay.z;
 
 public final class p
 implements FeatureBundle {
@@ -107,7 +45,7 @@ implements FeatureBundle {
             return new z();
         }
         if (clazz == VehicleBoost.class) {
-            return new mf();
+            return new VehicleBoostRuntime();
         }
         if (clazz == JumpRearm.class) {
             return new d();
@@ -140,19 +78,19 @@ implements FeatureBundle {
             return new l();
         }
         if (clazz == MovementDelay.class) {
-            return new m0();
+            return new MovementDelayRuntime();
         }
         if (clazz == DetachedCamera.class) {
-            return new mo();
+            return new DetachedCameraRuntime();
         }
         if (clazz == CollisionBoost.class) {
             return new v();
         }
         if (clazz == InventoryWalk.class) {
-            return new m2();
+            return new InventoryWalkRuntime();
         }
         if (clazz == FallReports.class) {
-            return new mb();
+            return new FallReportsRuntime();
         }
         if (clazz == BridgePlanner.class) {
             return new r();
@@ -164,13 +102,13 @@ implements FeatureBundle {
             return new f();
         }
         if (clazz == ArmorSwap.class) {
-            return new md();
+            return new ArmorSwapRuntime();
         }
         if (clazz == WaterDrain.class) {
-            return new me();
+            return new WaterDrainRuntime();
         }
         if (clazz == FoodChoice.class) {
-            return new m9();
+            return new FoodChoiceRuntime();
         }
         if (clazz == AppleChoice.class) {
             return new i();

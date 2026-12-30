@@ -1,17 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.BoneSpike
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.roblox.KorbloxLook
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.BoneSpike;
-import com.blacklist.loader.features.render.rq;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderProfiler;

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.PearlFactory
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.PearlField;
@@ -39,7 +30,7 @@ extends Module {
     private final NumberSetting r = this.K("Gravity", "Downward acceleration per tick", 0.008, 0.0, 0.03, 0.001);
     private final NumberSetting K = this.K("Fade Speed", "Opacity fade exponent", 2.0, 0.3, 2.0, 0.1);
     private final BooleanSetting N = this.addSetting(new BooleanSetting("Color Animation", "Animate the theme gradient", false));
-    private final PearlField Q = b ? null : new com.blacklist.loader.features.render.bo();
+    private final PearlField Q = b ? null : new com.blacklist.loader.features.render.PearlFieldRuntime();
 
     public PearlParticles() {
         super("Pearl Particles", "Gives ender pearls a glowing trail", Category.VISUALS, -1);

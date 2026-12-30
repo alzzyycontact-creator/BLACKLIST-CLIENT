@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.ItemStackEntityRenderState
- *  net.minecraft.item.ItemStack
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.ModifyVariable
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.SpawnerHooks;

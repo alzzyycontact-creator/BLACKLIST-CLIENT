@@ -1,11 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.terminal;
 
-import com.blacklist.terminal.ConsoleGlyphs;
-import com.blacklist.terminal.TerminalLine;
-import com.blacklist.terminal.TerminalSession;
 import java.util.List;
 
 public final class TerminalCanvas {

@@ -1,40 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.systems.GpuDevice
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTexture
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.textures.TextureFormat
- *  com.mojang.blaze3d.vertex.VertexFormat
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  com.mojang.blaze3d.vertex.VertexFormatElement
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.NativeImage$Format
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.texture.TextureSetup
- *  net.minecraft.client.gui.render.state.SimpleGuiElementRenderState
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.gui.ScreenRect
- *  org.joml.Matrix3x2fStack
- *  org.joml.Matrix3x2fc
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.FontManager;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.ShaderManager;
-import com.blacklist.render.UiFont;
-import com.blacklist.render.UiOpacity;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -44,8 +9,6 @@ import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.textures.TextureFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.client.texture.NativeImage;

@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.module.modules.combat.aura;
 
 import java.util.Arrays;

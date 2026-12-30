@@ -1,26 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
- *  net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
- *  net.fabricmc.fabric.api.resource.v1.ResourceLoader
- *  net.fabricmc.fabric.api.resource.v1.reloader.SimpleResourceReloader
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.option.KeyBinding
- *  net.minecraft.client.option.KeyBinding$Category
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.resource.ResourceType
- *  net.minecraft.resource.ResourceReloader
- *  net.minecraft.resource.ResourceReloader$Store
- *  net.minecraft.client.util.InputUtil$Key
- *  net.minecraft.client.util.InputUtil$Type
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.loader;
 
 import com.blacklist.auth.AuthManager;
@@ -42,10 +19,6 @@ import com.blacklist.gui.MenuServices;
 import com.blacklist.gui.ModuleCategory;
 import com.blacklist.gui.NotificationManager;
 import com.blacklist.material.TerrainMaterials;
-import com.blacklist.loader.HudLoader;
-import com.blacklist.loader.LoaderHooks;
-import com.blacklist.loader.PrismPilot;
-import com.blacklist.loader.StreamedVisuals;
 import com.blacklist.module.Category;
 import com.blacklist.module.ClientModules;
 import com.blacklist.module.LegitMode;

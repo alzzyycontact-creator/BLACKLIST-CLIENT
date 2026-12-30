@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.update;
 
 import com.blacklist.gui.MainMenuLayout;

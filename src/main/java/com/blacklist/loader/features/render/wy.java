@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.module.modules.render.CustomCrosshair
- *  com.blacklist.render.CrosshairDrawing
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.module.modules.render.CustomCrosshair;
@@ -22,8 +15,6 @@ import java.awt.geom.PathIterator;
 import java.awt.geom.Rectangle2D;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

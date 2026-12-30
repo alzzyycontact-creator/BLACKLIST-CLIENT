@@ -1,23 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.shaders.ShaderType
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.client.gl.UniformType
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.util.Identifier
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.material;
 
-import com.blacklist.material.SodiumTerrain;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderServices;

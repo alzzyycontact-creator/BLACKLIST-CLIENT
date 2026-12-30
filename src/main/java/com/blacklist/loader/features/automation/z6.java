@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.world.NativeMining
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.world.NativeMining;
-import com.blacklist.loader.features.automation.m;
-import com.blacklist.loader.features.automation.u;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;

@@ -1,20 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.KnifeKind
- *  com.blacklist.render.Poses
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.KnifeKind;
-import com.blacklist.loader.features.render.i;
 import com.blacklist.render.Poses;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.RotationAxis;

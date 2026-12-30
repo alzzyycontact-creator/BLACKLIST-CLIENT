@@ -1,22 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.Click
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.ItemConvertible
- *  net.minecraft.text.Text
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.gui;
 
 import com.blacklist.control.KeyCodes;
 import com.blacklist.finding.ItemSelection;
-import com.blacklist.gui.GuiSounds;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
 import com.blacklist.gui.component.ComponentScreen;

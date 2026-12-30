@@ -1,21 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.ItemEntityRenderState
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.entity.ItemEntity
- *  net.minecraft.util.math.Box
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.util.math.RotationAxis
- *  org.joml.Quaternionfc
- */
 package com.blacklist.render;
 
 import com.blacklist.loader.ItemPoseModel;
 import com.blacklist.module.modules.render.ItemPhysic;
-import com.blacklist.render.ItemGroundState;
-import com.blacklist.render.Poses;
 import net.minecraft.client.render.entity.state.ItemEntityRenderState;
 import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.entity.ItemEntity;

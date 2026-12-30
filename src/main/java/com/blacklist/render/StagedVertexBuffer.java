@@ -1,24 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.systems.CommandEncoder
- *  com.mojang.blaze3d.systems.GpuDevice
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.systems.RenderSystem$ShapeIndexBuffer
- *  com.mojang.blaze3d.vertex.VertexFormat
- *  com.mojang.blaze3d.vertex.VertexFormat$IndexType
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.render.BufferBuilder
- *  net.minecraft.client.render.VertexConsumer
- *  com.mojang.blaze3d.systems.VertexSorter
- *  net.minecraft.client.util.BufferAllocator
- *  net.minecraft.client.render.BuiltBuffer
- */
 package com.blacklist.render;
 
-import com.blacklist.render.FrameBuffers;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.systems.CommandEncoder;
 import com.mojang.blaze3d.systems.GpuDevice;

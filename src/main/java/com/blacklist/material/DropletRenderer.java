@@ -1,33 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.systems.CommandEncoder
- *  com.mojang.blaze3d.systems.GpuDevice
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.gl.UniformType
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gl.SimpleFramebuffer
- *  org.joml.Matrix4f
- *  org.joml.Vector3f
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.material;
 
-import com.blacklist.material.TerrainMaterials;
-import com.blacklist.material.VolumetricWater;
 import com.blacklist.render.FrameBuffers;
 import com.blacklist.render.Gpu;
 import com.blacklist.render.BlacklistLog;

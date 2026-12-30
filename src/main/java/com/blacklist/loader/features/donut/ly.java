@@ -1,21 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.rig.RigTable
- *  com.blacklist.rig.log.AppLog
- *  com.blacklist.rig.log.CardEventLog
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.mj;
-import com.blacklist.loader.features.donut.mp;
-import com.blacklist.loader.features.donut.mt;
 import com.blacklist.rig.RigTable;
 import com.blacklist.rig.log.AppLog;
 import com.blacklist.rig.log.CardEventLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;

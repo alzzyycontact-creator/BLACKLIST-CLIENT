@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.BlockOverlayFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.SelectionOverlay;
@@ -52,7 +41,7 @@ extends Module {
     private final NumberSetting B = this.addSetting(BlockOverlay.L("Fill Opacity", "Keep the block texture visible", 0.15, 0.01, 0.3, 0.01));
     private final NumberSetting A = this.addSetting(BlockOverlay.L("Glow", "Soft edge halo and shared quality-controlled bloom", 1.5, 0.0, 1.5, 0.05));
     private final SelectionOverlay.Settings T = new SelectionOverlay.Settings(this.n, this.h, this.d, this.O, this.u, this.j, this.B, this.A);
-    private final SelectionOverlay l = S ? null : new com.blacklist.loader.features.render.rm();
+    private final SelectionOverlay l = S ? null : new com.blacklist.loader.features.render.SelectionOverlayRuntime();
 
     public BlockOverlay() {
         super("Block Overlay", "Highlight the block you aim at", Category.VISUALS, -1);

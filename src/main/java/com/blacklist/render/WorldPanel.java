@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Matrix4d
- *  org.joml.Matrix4fc
- *  org.joml.Vector3d
- */
 package com.blacklist.render;
 
-import com.blacklist.render.GuiWarp;
 import org.joml.Matrix4d;
 import org.joml.Matrix4fc;
 import org.joml.Vector3d;

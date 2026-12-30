@@ -1,18 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.Window
- *  net.minecraft.util.Hand
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.GradientChamsPass;
-import com.blacklist.render.GradientChamsSettings;
-import com.blacklist.render.HandPlacement;
-import com.blacklist.render.Theme;
 import java.util.ArrayList;
 import net.minecraft.client.util.Window;
 import net.minecraft.util.Hand;

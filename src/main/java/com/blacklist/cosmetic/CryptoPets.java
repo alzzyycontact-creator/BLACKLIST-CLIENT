@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.CryptoPetsFactory
- *  net.minecraft.client.render.state.CameraRenderState
- */
 package com.blacklist.cosmetic;
 
 import com.blacklist.loader.CoinRing;
@@ -38,7 +31,7 @@ extends Module {
     private final NumberSetting x = this.addSetting(new NumberSetting("Orbit speed", "How fast the ring turns", 1.0, 0.0, 3.0, 0.05));
     private final BooleanSetting r = this.addSetting(new BooleanSetting("Sparkle trail", "Sparks follow each coin", true));
     private final BooleanSetting Q = this.addSetting(new BooleanSetting("In first person", "Show the coins in first person", true));
-    private final CoinRing z = f ? null : new com.blacklist.loader.features.render.wh();
+    private final CoinRing z = f ? null : new com.blacklist.loader.features.render.CoinRingRuntime();
 
     public CryptoPets() {
         super("Crypto Pets", "Crypto coins that spin around you", Category.RENDER, -1);

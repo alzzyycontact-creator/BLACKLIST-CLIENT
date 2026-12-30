@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
- */
 package com.blacklist.loader;
 
 import com.blacklist.control.CameraReturn;

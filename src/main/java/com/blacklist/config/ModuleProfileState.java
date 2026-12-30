@@ -1,16 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- */
 package com.blacklist.config;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.blacklist.config.GameplayConfigMigration;
-import com.blacklist.config.ModuleState;
 import com.blacklist.finding.ItemSelection;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.AimAssist;

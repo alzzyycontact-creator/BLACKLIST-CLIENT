@@ -1,16 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.option.KeyBinding
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.option.GameOptions
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.BlacklistHud;
-import com.blacklist.gui.ReferenceHud;
 import com.blacklist.module.modules.render.HudModule;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.GlassUi;

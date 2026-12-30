@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.text.Text
- *  net.minecraft.util.hit.EntityHitResult
- *  org.lwjgl.glfw.GLFW
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.control.CombatServices;

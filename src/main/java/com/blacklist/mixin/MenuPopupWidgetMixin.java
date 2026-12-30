@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.widget.ClickableWidget
- *  net.minecraft.client.gui.screen.Screen
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.ModifyArgs
- *  org.spongepowered.asm.mixin.injection.invoke.arg.Args
- */
 package com.blacklist.mixin;
 
 import com.blacklist.gui.menu.MenuMotion;

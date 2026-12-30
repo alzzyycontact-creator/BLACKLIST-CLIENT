@@ -1,23 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ServerInfo
- */
 package com.blacklist.discord;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklist.discord.DiscordAccount;
-import com.blacklist.discord.DiscordIpc;
-import com.blacklist.discord.DiscordLink;
 import com.blacklist.platform.ClientVersion;
 import com.blacklist.render.BlacklistLog;
 import java.io.IOException;

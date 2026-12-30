@@ -1,24 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.world.debug.gizmo.VisibilityConfigurable
- *  net.minecraft.world.debug.gizmo.GizmoDrawing
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.world.BlockView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.block.ShapeContext
- */
 package com.blacklist.module.modules.combat.aura;
 
 import com.blacklist.control.HitZoneGeometry;
-import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.ParticleEmitter;
 import com.blacklist.render.ParticleEngine;

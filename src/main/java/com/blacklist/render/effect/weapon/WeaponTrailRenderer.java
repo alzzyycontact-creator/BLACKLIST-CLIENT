@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.BlendFunction
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  net.minecraft.client.render.item.ItemRenderState
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.client.render.RenderSetup
- *  net.minecraft.util.Hand
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.util.math.Direction$Axis
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.model.BakedQuad
- *  net.minecraft.item.ItemDisplayContext
- *  org.joml.Matrix4fc
- *  org.joml.Vector3fc
- */
 package com.blacklist.render.effect.weapon;
 
 import com.blacklist.module.modules.render.AstralWeaponTrails;
@@ -31,10 +7,6 @@ import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderProfiler;
 import com.blacklist.render.ShaderManager;
 import com.blacklist.render.VisualClock;
-import com.blacklist.render.effect.weapon.WeaponBladeGeometry;
-import com.blacklist.render.effect.weapon.WeaponTrailGeometry;
-import com.blacklist.render.effect.weapon.WeaponTrailHistory;
-import com.blacklist.render.effect.weapon.WeaponTrailSource;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;

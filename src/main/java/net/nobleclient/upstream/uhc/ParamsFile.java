@@ -1,20 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import java.lang.Boolean;
-import java.lang.CharSequence;
-import java.lang.Double;
-import java.lang.Exception;
-import java.lang.NoSuchFieldException;
-import java.lang.Number;
-import java.lang.Object;
-import java.lang.String;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -22,8 +11,6 @@ import java.nio.file.OpenOption;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileAttribute;
 import java.util.Map;
-import net.nobleclient.upstream.uhc.HeuristicPolicy;
-import net.nobleclient.upstream.uhc.UhcBotMod;
 
 public final class ParamsFile {
     private ParamsFile() {

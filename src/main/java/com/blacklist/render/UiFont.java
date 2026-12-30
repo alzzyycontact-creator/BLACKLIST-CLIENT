@@ -1,50 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.systems.GpuDevice
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTexture
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.textures.TextureFormat
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.NativeImage$Format
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.texture.TextureSetup
- *  net.minecraft.client.gui.render.state.SimpleGuiElementRenderState
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.resource.Resource
- *  net.minecraft.resource.ResourceManager
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.gui.ScreenRect
- *  org.joml.Matrix3x2fStack
- *  org.joml.Matrix3x2fc
- *  org.lwjgl.CLongBuffer
- *  org.lwjgl.PointerBuffer
- *  org.lwjgl.system.MemoryStack
- *  org.lwjgl.system.MemoryUtil
- *  org.lwjgl.util.freetype.FT_Bitmap
- *  org.lwjgl.util.freetype.FT_Face
- *  org.lwjgl.util.freetype.FT_GlyphSlot
- *  org.lwjgl.util.freetype.FT_Vector
- *  org.lwjgl.util.freetype.FreeType
- */
 package com.blacklist.render;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.blacklist.gui.UiServices;
-import com.blacklist.render.FontManager;
-import com.blacklist.render.BlacklistLog;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -55,9 +14,6 @@ import com.mojang.blaze3d.textures.TextureFormat;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.Reader;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;

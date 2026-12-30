@@ -1,22 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.util.Hand
- *  net.minecraft.util.Arm
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.network.AbstractClientPlayerEntity
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- */
 package com.blacklist.render.emote;
 
 import com.blacklist.module.modules.render.YartHit;
 import com.blacklist.render.Poses;
-import com.blacklist.render.emote.HitProp;
-import com.blacklist.render.emote.YartRenderer;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Arm;

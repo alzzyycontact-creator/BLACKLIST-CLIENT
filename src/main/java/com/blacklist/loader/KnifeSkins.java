@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.util.Hand
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.network.AbstractClientPlayerEntity
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.loader;
 
-import com.blacklist.loader.KnifeKind;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.util.Hand;
 import net.minecraft.item.ItemStack;

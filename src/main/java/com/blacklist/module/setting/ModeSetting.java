@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.module.setting;
 
 import com.blacklist.module.Module;
-import com.blacklist.module.setting.Setting;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;

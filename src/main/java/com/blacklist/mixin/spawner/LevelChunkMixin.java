@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.World
- *  net.minecraft.block.Blocks
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.BlockState
- *  net.minecraft.world.chunk.WorldChunk
- *  net.minecraft.client.world.ClientWorld
- *  org.spongepowered.asm.mixin.Final
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.SpawnerHooks;

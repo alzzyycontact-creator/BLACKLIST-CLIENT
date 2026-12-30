@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.module.modules.combat.aura.AuraRaycast
- *  com.blacklist.module.modules.combat.aura.RotationMath
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.module.modules.combat.aura.AuraRaycast;

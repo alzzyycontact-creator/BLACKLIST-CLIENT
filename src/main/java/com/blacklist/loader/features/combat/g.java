@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.ControlServices
- *  com.blacklist.control.CriticalHitEligibility
- *  com.blacklist.control.CrystalAim
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.PlacementControl$NativePlacement
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.Swings
- *  com.blacklist.loader.CartShot
- *  com.blacklist.loader.CartShot$Host
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.combat.aura.Aura
- *  com.blacklist.module.modules.player.MiddleClickFriend
- *  com.blacklist.render.BlacklistLog
- *  it.unimi.dsi.fastutil.objects.Object2IntMap$Entry
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.ControlServices;
@@ -29,15 +8,11 @@ import com.blacklist.control.PlacementControl;
 import com.blacklist.control.RotationController;
 import com.blacklist.control.Swings;
 import com.blacklist.loader.CartShot;
-import com.blacklist.loader.features.combat.a;
-import com.blacklist.loader.features.combat.sw;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.player.MiddleClickFriend;
 import com.blacklist.render.BlacklistLog;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;

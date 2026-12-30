@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.EffectCurve;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.MathHelper;
 

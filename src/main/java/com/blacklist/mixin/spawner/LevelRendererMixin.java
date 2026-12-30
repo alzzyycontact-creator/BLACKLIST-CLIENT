@@ -1,30 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  it.unimi.dsi.fastutil.longs.LongOpenHashSet
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.client.render.block.entity.state.BlockEntityRenderState
- *  net.minecraft.client.render.block.entity.state.MobSpawnerBlockEntityRenderState
- *  net.minecraft.world.BlockRenderView
- *  net.minecraft.world.World
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Box
- *  net.minecraft.block.entity.BlockEntity
- *  net.minecraft.block.entity.MobSpawnerBlockEntity
- *  net.minecraft.client.render.Camera
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.render.WorldRenderer
- *  net.minecraft.client.render.LightmapTextureManager
- *  net.minecraft.client.render.block.entity.BlockEntityRenderManager
- *  net.minecraft.client.render.block.entity.BlockEntityRenderer
- *  org.spongepowered.asm.mixin.Final
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.render.RenderFrameContext;

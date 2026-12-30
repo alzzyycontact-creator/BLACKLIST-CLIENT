@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.widget.TextFieldWidget
- *  net.minecraft.client.gui.Element
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.gui.screen.GameMenuScreen
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- *  net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen
- */
 package com.blacklist.module;
 
 import com.blacklist.gui.ClickGui;
@@ -20,7 +8,6 @@ import com.blacklist.material.RealisticWater;
 import com.blacklist.material.SnowGround;
 import com.blacklist.material.WavingFoliage;
 import com.blacklist.material.WetGround;
-import com.blacklist.module.Module;
 import com.blacklist.module.modules.player.Performance;
 import com.blacklist.module.modules.player.SmoothCamera;
 import com.blacklist.module.modules.player.StreamProof;

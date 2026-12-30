@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.HandChams;
-import com.blacklist.render.GradientChamsPass;
-import com.blacklist.render.GradientChamsSettings;
 import net.minecraft.client.MinecraftClient;
 
 public final class HandChamsRenderer {

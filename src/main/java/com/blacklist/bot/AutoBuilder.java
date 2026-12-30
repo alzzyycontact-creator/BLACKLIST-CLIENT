@@ -1,23 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.automation.AutoBuilderFactory
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.gui.screen.GameMenuScreen
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.bot;
 
-import com.blacklist.bot.BotPanel;
-import com.blacklist.bot.Schematic;
-import com.blacklist.bot.SchematicPreview;
 import com.blacklist.control.PlacementControl;
 import com.blacklist.control.SilentAim;
 import com.blacklist.gui.component.Component;

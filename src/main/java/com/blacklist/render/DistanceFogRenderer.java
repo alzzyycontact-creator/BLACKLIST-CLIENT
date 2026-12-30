@@ -1,49 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.pipeline.BlendFunction
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTexture
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.fabricmc.fabric.api.event.Event
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.client.gl.UniformType
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.block.enums.CameraSubmersionType
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector4f
- *  org.joml.Vector4fc
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.CustomSky;
 import com.blacklist.module.modules.render.DistanceFog;
 import com.blacklist.module.modules.render.SkyShader;
-import com.blacklist.render.Gpu;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.RenderFrameContext;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.SceneResources;
-import com.blacklist.render.ShaderManager;
 import com.blacklist.render.streamproof.StreamProofRuntime;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.pipeline.BlendFunction;

@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.StrafeFactory
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.CameraState;
@@ -18,9 +8,6 @@ import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
 import com.blacklist.module.modules.combat.aura.Aura;
-import com.blacklist.module.modules.movement.AirStuck;
-import com.blacklist.module.modules.movement.ElytraMotion;
-import com.blacklist.module.modules.movement.Fly;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;

@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.Entity
- *  net.minecraft.block.Blocks
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.block.BlockState
- *  net.minecraft.world.chunk.WorldChunk
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.sound.SoundEvent
- *  net.minecraft.sound.SoundCategory
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.registry.entry.RegistryEntry
- *  net.minecraft.registry.Registries
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.ModifyVariable
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.PileSound;

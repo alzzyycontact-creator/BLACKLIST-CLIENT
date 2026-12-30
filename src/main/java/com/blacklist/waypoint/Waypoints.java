@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.WaypointMarkerFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.server.integrated.IntegratedServer
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.util.WorldSavePath
- *  net.minecraft.client.render.RenderTickCounter
- */
 package com.blacklist.waypoint;
 
 import com.blacklist.protection.SignedBody;
@@ -28,9 +13,6 @@ import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.RenderProfiler;
 import com.blacklist.render.RenderServices;
 import com.blacklist.render.streamproof.StreamProofRuntime;
-import com.blacklist.waypoint.Waypoint;
-import com.blacklist.waypoint.WaypointCoords;
-import com.blacklist.waypoint.WaypointStore;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -58,7 +40,7 @@ extends Module {
     private final BooleanSetting t = this.addSetting(new BooleanSetting("Distance", "Show how far away each waypoint is", true));
     private final NumberSetting d = this.addSetting(new NumberSetting("Label Scale", "Size of the on-screen labels", 1.0, 0.5, 2.0, 0.1));
     private final KeybindSetting A = this.addSetting(new KeybindSetting("Add Waypoint Key", "Press in game to add a waypoint where you stand", -1));
-    private final WaypointMarkers h = T ? null : new com.blacklist.loader.features.render.w9();
+    private final WaypointMarkers h = T ? null : new com.blacklist.loader.features.render.WaypointMarkersRuntime();
     private final View i = new View();
     private WaypointStore k;
     private boolean R;

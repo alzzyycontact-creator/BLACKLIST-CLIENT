@@ -1,21 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.FrameBuffers
- *  com.blacklist.render.Gpu
- *  com.blacklist.render.BlacklistLog
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- *  org.joml.Vector4f
- *  org.joml.Vector4fc
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.a;
-import com.blacklist.loader.features.render.ge;
 import com.blacklist.render.FrameBuffers;
 import com.blacklist.render.Gpu;
 import com.blacklist.render.BlacklistLog;

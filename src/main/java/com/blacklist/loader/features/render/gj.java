@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.module.modules.render.PlayerModel
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.emote.EmoteAnimation$Part
- *  com.blacklist.render.emote.EmoteRenderState
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.b2;
 import com.blacklist.module.modules.render.PlayerModel;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.PostEffects;

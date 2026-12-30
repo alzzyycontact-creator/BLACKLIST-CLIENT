@@ -1,38 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.entity.EntityPosition
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.attribute.EntityAttributeInstance
- *  net.minecraft.world.World
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.network.packet.s2c.play.EntityAnimationS2CPacket
- *  net.minecraft.network.packet.s2c.play.CloseScreenS2CPacket
- *  net.minecraft.network.packet.s2c.play.InventoryS2CPacket
- *  net.minecraft.network.packet.s2c.play.ScreenHandlerSlotUpdateS2CPacket
- *  net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
- *  net.minecraft.network.packet.s2c.play.ExplosionS2CPacket
- *  net.minecraft.network.packet.s2c.play.VehicleMoveS2CPacket
- *  net.minecraft.network.packet.s2c.play.PlayerAbilitiesS2CPacket
- *  net.minecraft.network.packet.s2c.play.PositionFlag
- *  net.minecraft.network.packet.s2c.play.WorldTimeUpdateS2CPacket
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
- *  net.minecraft.network.packet.s2c.play.SetPlayerInventoryS2CPacket
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.At$Shift
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin;
 
 import com.blacklist.bot.AreaMiner;

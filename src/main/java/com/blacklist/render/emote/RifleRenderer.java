@@ -1,33 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.client.render.RenderLayers
- *  net.minecraft.util.Arm
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.util.math.MatrixStack$Entry
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.render.OverlayTexture
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  org.joml.Matrix3f
- *  org.joml.Matrix3fc
- *  org.joml.Vector3f
- */
 package com.blacklist.render.emote;
 
 import com.blacklist.module.modules.render.PlayerModel;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.emote.EmoteAnimation;
-import com.blacklist.render.emote.EmoteRenderState;
-import com.blacklist.render.emote.PropMesh;
-import com.blacklist.render.emote.Rifle;
 import java.io.IOException;
 import java.io.InputStream;
 import net.minecraft.client.render.entity.state.EntityRenderState;

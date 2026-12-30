@@ -1,16 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.control;
 
-import com.blacklist.control.ControlServices;
-import com.blacklist.control.InteractionController;
 import com.blacklist.module.Module;
 import com.blacklist.render.BlacklistLog;
 import net.minecraft.util.math.Vec3d;

@@ -1,24 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.SelfCometFactory
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.render.entity.state.BipedEntityRenderState
- *  net.minecraft.client.render.entity.state.LivingEntityRenderState
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.texture.Sprite
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.model.ModelPart
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.CometTrails;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.render.PlayerModel;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.ModeSetting;
@@ -52,7 +36,7 @@ extends Module {
     private static Supplier<CometTrails> D;
     private static Supplier<CometTrails> v;
     private static SelfVisuals A;
-    private final CometTrails p = P ? null : new com.blacklist.loader.features.render.rp();
+    private final CometTrails p = P ? null : new com.blacklist.loader.features.render.CometTrailsRuntime();
     public final ModeSetting style = this.addSetting(new ModeSetting("Style", "Player material", "Rainbow Outline", "Rainbow Outline", "Hologram", "Comets", "Outline", "Liquid Glass", "Solid", "Glow", "Metallic", "Camo", "Marble", "Glitter", "Ghost"));
     public final NumberSetting speed = this.addSetting(new NumberSetting("Rainbow Speed", "Cycles per second", 0.18, 0.0, 2.0, 0.01));
     public final ModeSetting direction = this.addSetting(new ModeSetting("Direction", "Gradient flow", "Downward", "Downward", "Upward", "Horizontal", "Static"));

@@ -1,29 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CameraMovement
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.MovementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.finding.ChunkScanCursor
- *  com.blacklist.finding.ChunkScanCursor$Source
- *  com.blacklist.gui.NotificationManager
- *  com.blacklist.gui.NotificationManager$NotifType
- *  com.blacklist.world.AutoTunnel
- *  com.blacklist.world.NativeMining
- *  com.blacklist.world.TunnelMotion
- *  com.blacklist.world.WorldAutomation
- *  com.blacklist.loader.TunnelDig
- *  com.blacklist.loader.TunnelDig$Settings
- *  com.blacklist.module.Module
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.ModeSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.control.CameraMovement;
@@ -44,8 +18,6 @@ import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.BlacklistLog;
 import java.io.IOException;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;

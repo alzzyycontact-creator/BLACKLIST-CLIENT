@@ -1,15 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.loader;
 
 import com.blacklist.finding.MenuTrace;
 import com.blacklist.gui.WorldInput;
 import com.blacklist.appearance.DisplayNames;
-import com.blacklist.loader.LoaderWorkspace;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.AutoTotem;
 import com.blacklist.module.modules.combat.HoverTotem;

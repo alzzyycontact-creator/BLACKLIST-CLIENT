@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sun.jna.Platform
- */
 package com.blacklist.render.streamproof;
 
-import com.blacklist.render.streamproof.CaptureExcludedWindow;
-import com.blacklist.render.streamproof.X11OverlayWindow;
 import com.sun.jna.Platform;
 import java.nio.ByteBuffer;
 

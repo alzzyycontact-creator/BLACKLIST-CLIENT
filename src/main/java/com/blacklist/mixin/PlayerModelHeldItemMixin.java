@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.util.Arm
- *  net.minecraft.client.render.entity.model.ModelWithArms
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.entity.feature.HeldItemFeatureRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.PlayerModel;

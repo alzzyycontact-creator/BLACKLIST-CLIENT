@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.Swings
- *  com.blacklist.module.modules.combat.aura.AuraRotation
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.Swings;

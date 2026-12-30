@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.Gson
- *  com.google.gson.GsonBuilder
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonPrimitive
- */
 package com.blacklist.config;
 
 import com.google.gson.Gson;
@@ -15,7 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import com.blacklist.config.SettingValues;
 import com.blacklist.module.Module;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;

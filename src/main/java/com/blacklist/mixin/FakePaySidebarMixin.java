@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.ModifyExpressionValue
- *  net.minecraft.text.Text
- *  net.minecraft.scoreboard.ScoreboardObjective
- *  net.minecraft.scoreboard.Team
- *  net.minecraft.scoreboard.Scoreboard
- *  net.minecraft.scoreboard.AbstractTeam
- *  net.minecraft.client.gui.hud.InGameHud
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.text.MutableText
- *  net.minecraft.scoreboard.ScoreboardEntry
- *  net.minecraft.scoreboard.number.NumberFormat
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.player.FakePay;

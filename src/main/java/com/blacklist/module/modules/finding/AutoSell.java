@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.donut.AutoSellFactory
- *  net.minecraft.screen.GenericContainerScreenHandler
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.GenericContainerScreen
- *  net.minecraft.registry.Registries
- *  net.minecraft.component.type.BundleContentsComponent
- *  net.minecraft.component.type.ContainerComponent
- *  net.minecraft.component.type.ItemEnchantmentsComponent
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.control.ControlServices;

@@ -1,18 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- */
 package com.blacklist.platform;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.blacklist.platform.ClientVersion;
-import com.blacklist.platform.PlatformException;
-import com.blacklist.platform.Profiles;
-import java.lang.invoke.CallSite;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;

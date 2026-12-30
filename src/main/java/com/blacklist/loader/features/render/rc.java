@@ -1,39 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.Swings
- *  com.blacklist.loader.KnifeKind
- *  com.blacklist.loader.KnifeSkins$Look
- *  com.blacklist.module.modules.render.FlameHands
- *  com.blacklist.module.modules.render.SwordModels
- *  com.blacklist.module.modules.render.ViewModel
- *  com.blacklist.render.HandPlacement
- *  com.blacklist.render.Poses
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.VisualClock
- *  com.blacklist.render.effect.weapon.WeaponTrailRenderer
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector2f
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.control.Swings;
 import com.blacklist.loader.KnifeKind;
 import com.blacklist.loader.KnifeSkins;
-import com.blacklist.loader.features.render.bb;
-import com.blacklist.loader.features.render.be;
-import com.blacklist.loader.features.render.bf;
-import com.blacklist.loader.features.render.bm;
-import com.blacklist.loader.features.render.e;
-import com.blacklist.loader.features.render.g5;
-import com.blacklist.loader.features.render.go;
-import com.blacklist.loader.features.render.i;
-import com.blacklist.loader.features.render.j;
-import com.blacklist.loader.features.render.o;
 import com.blacklist.module.modules.render.FlameHands;
 import com.blacklist.module.modules.render.SwordModels;
 import com.blacklist.module.modules.render.ViewModel;

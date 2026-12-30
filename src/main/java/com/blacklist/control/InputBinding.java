@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.InputUtil$Type
- *  org.lwjgl.glfw.GLFW
- */
 package com.blacklist.control;
 
-import com.blacklist.control.KeyCodes;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 

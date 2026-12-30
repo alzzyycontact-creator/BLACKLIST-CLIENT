@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.a;
-import com.blacklist.loader.features.render.ge;
 import java.nio.ByteBuffer;
 
 public final class p

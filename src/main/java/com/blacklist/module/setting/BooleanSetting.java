@@ -1,10 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.module.setting;
 
 import com.blacklist.module.Module;
-import com.blacklist.module.setting.Setting;
 
 public class BooleanSetting
 extends Setting<Boolean> {

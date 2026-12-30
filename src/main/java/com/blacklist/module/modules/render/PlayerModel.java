@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.PlayerModelFactory
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.render.entity.state.LivingEntityRenderState
- *  net.minecraft.util.Arm
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.text.Text
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.CameraState;
@@ -59,7 +46,7 @@ extends Module {
     private boolean w;
     private LivingEntityRenderState l;
     private int J = -1;
-    private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.gt();
+    private final CharacterBody p = N ? null : new com.blacklist.loader.features.render.CharacterBodyRuntime();
     private final CillopsCharacterBody cillopsBody = new CillopsCharacterBody();
 
     public static boolean bananaPackaged() {

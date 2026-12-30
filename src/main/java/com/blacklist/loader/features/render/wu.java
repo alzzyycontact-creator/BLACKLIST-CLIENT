@@ -1,24 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.finding.ChunkScanCursor
- *  com.blacklist.finding.ChunkScanCursor$Source
- *  com.blacklist.loader.ChunkSurvey$Host
- *  com.blacklist.render.EspStyle
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.finding.ChunkScanCursor;
 import com.blacklist.loader.ChunkSurvey;
-import com.blacklist.loader.features.render.rd;
-import com.blacklist.loader.features.render.w7;
-import com.blacklist.loader.features.render.wl;
 import com.blacklist.render.EspStyle;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;

@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.MovementControl
- *  com.blacklist.loader.FlightControl
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.MovementControl;

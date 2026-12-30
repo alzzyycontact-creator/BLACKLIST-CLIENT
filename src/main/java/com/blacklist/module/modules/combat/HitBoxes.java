@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.HitBoxFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.loader.PickMargin;
@@ -100,7 +90,7 @@ extends Module {
     }
 
     private static PickMargin C() {
-        return d ? (C == null ? null : C.get()) : com.blacklist.loader.features.combat.sc.d;
+        return d ? (C == null ? null : C.get()) : com.blacklist.loader.features.combat.PickMarginRuntime.d;
     }
 
     public static void useStreamedMargin(Supplier<PickMargin> supplier) {

@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  com.blacklist.loader.features.donut.FakePayFactory
- *  net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
- *  net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents
- *  net.minecraft.text.Text
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.scoreboard.ScoreboardObjective
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.text.MutableText
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.player;
 
 import com.google.gson.JsonObject;
@@ -40,9 +24,6 @@ import net.minecraft.text.MutableText;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class FakePay
 extends Module {
     private static final boolean s = FakePay.class.getResource("/blacklist-visuals-streamed.marker") != null;

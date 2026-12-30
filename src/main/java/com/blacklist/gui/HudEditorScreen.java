@@ -1,23 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.input.CharInput
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.Click
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.UiState;
 import com.blacklist.control.KeyCodes;
-import com.blacklist.gui.GuiSounds;
-import com.blacklist.gui.HudEditor;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.HudServices;
-import com.blacklist.gui.HudWorkspace;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
 import com.blacklist.gui.component.ComponentScreen;

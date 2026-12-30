@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.block.DispenserBlock
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.casino;
 
 import com.blacklist.control.InputBinding;
@@ -18,9 +5,6 @@ import com.blacklist.loader.CasinoGameRig;
 import com.blacklist.loader.CasinoRig;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.casino.CasinoGames;
-import com.blacklist.module.modules.casino.CasinoLogScreen;
-import com.blacklist.module.modules.casino.CasinoPicker;
 import com.blacklist.module.setting.KeybindSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;

@@ -1,18 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents
- *  net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
- *  net.minecraft.util.math.ChunkPos
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.network.packet.s2c.play.LightData
- */
 package com.blacklist.finding;
 
-import com.blacklist.finding.ServerLightCache;
 import com.blacklist.render.BlacklistLog;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents;

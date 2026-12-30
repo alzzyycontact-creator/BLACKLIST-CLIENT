@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBufferSlice
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.gui.render.state.GuiRenderState
- *  net.minecraft.world.debug.gizmo.GizmoCollectorImpl
- *  net.minecraft.world.debug.gizmo.GizmoCollectorImpl$Entry
- *  net.minecraft.util.Util
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  org.joml.Matrix4f
- */
 package com.blacklist.render.streamproof;
 
 import com.blacklist.gui.ClientInterfaceScreen;
@@ -26,9 +9,6 @@ import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderFrameContext;
 import com.blacklist.render.RenderServices;
 import com.blacklist.render.ShaderManager;
-import com.blacklist.render.streamproof.OverlayWindow;
-import com.blacklist.render.streamproof.StreamProofLayers;
-import com.blacklist.render.streamproof.StreamProofPause;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;

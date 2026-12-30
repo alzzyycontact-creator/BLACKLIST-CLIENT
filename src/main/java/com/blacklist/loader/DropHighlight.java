@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader;
 
 import com.blacklist.module.setting.BooleanSetting;

@@ -1,15 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.SusSurveyFactory
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.finding.FindingLight;
 import com.blacklist.loader.ChunkSurvey;
 import com.blacklist.loader.SusSurvey;
-import com.blacklist.module.modules.finding.ChunkFinderModule;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;

@@ -1,13 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- */
 package com.blacklist.discord;
 
 import com.google.gson.JsonObject;
-import com.blacklist.discord.DiscordPresence;
 
 public record DiscordAccount(String id, String name, String avatar, int fallbackAvatar) {
     private static final int FALLBACKS = 6;

@@ -1,22 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.screen.ScreenHandler
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.world.BlockView
- *  net.minecraft.world.World
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Box
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.control;
 
-import com.blacklist.control.PlacementPreview;
 import com.blacklist.gui.NotificationManager;
 import com.blacklist.world.AutoTunnel;
 import com.blacklist.loader.LoaderWorkspace;

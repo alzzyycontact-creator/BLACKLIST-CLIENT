@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.WaterSurface
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.loader.WaterSurface;

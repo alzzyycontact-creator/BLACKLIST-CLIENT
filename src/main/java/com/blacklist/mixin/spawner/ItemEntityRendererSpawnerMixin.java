@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.ModifyExpressionValue
- *  net.minecraft.client.render.entity.state.ItemEntityRenderState
- *  net.minecraft.entity.ItemEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.render.entity.ItemEntityRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.SpawnerHooks;

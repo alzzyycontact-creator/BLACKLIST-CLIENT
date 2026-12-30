@@ -1,16 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.KeyCodes
- *  com.blacklist.spawner.SpawnerFeedback
- *  com.blacklist.spawner.SpawnerKind
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.control.KeyCodes;
-import com.blacklist.loader.features.donut.l2;
-import com.blacklist.loader.features.donut.ma;
 import com.blacklist.spawner.SpawnerFeedback;
 import com.blacklist.spawner.SpawnerKind;
 import java.util.ArrayList;

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.BlacklistLog;

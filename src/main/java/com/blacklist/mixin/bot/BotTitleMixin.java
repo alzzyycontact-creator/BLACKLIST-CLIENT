@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.network.packet.s2c.play.SubtitleS2CPacket
- *  net.minecraft.network.packet.s2c.play.TitleS2CPacket
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin.bot;
 
 import com.blacklist.bot.AnchorHunter;

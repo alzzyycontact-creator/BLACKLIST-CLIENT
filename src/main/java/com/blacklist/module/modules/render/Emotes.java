@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.EmotesFactory
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.entity.PlayerLikeEntity
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.InputBinding;
@@ -21,7 +5,6 @@ import com.blacklist.loader.EmotePlayback;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.render.IdleEmote;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.KeybindSetting;
 import com.blacklist.module.setting.ModeSetting;
@@ -77,7 +60,7 @@ extends Module {
         }
     });
     private boolean x;
-    private final EmotePlayback C = j ? null : new com.blacklist.loader.features.render.r0();
+    private final EmotePlayback C = j ? null : new com.blacklist.loader.features.render.EmotePlaybackRuntime();
 
     public Emotes() {
         super("Emotes", "Hold a key to pick an emote from a wheel, like in Fortnite", Category.RENDER, -1);

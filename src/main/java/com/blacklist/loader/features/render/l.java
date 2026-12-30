@@ -1,27 +1,10 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.ParticleEmitter$Blend
- *  com.blacklist.render.ParticleEngine$Style
- *  com.blacklist.render.Render3D
- *  com.blacklist.render.ShardMesh
- *  org.joml.Quaternionf
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.gv;
-import com.blacklist.loader.features.render.w3;
-import com.blacklist.loader.features.render.wi;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.ParticleEmitter;
 import com.blacklist.render.ParticleEngine;
 import com.blacklist.render.Render3D;
 import com.blacklist.render.ShardMesh;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;

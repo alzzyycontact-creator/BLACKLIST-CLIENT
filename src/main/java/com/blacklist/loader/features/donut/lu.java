@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.spawner.RealItemProtection
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.ma;
 import com.blacklist.spawner.RealItemProtection;
 import java.util.Locale;
 import net.minecraft.screen.slot.Slot;

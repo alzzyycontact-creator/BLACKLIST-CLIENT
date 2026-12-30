@@ -1,23 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.cosmetic.CosmeticGeometry
- *  com.blacklist.loader.CrystalModels
- *  com.blacklist.loader.CrystalModels$Look
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.Render3D
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.cosmetic.CosmeticGeometry;
 import com.blacklist.loader.CrystalModels;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.Render3D;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntUnaryOperator;

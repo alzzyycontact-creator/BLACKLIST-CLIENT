@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.decoration.EndCrystalEntity
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.loader;
 
 import net.minecraft.entity.decoration.EndCrystalEntity;

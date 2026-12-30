@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  net.minecraft.client.render.entity.state.BipedEntityRenderState
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.entity.equipment.EquipmentModel$LayerType
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.entity.feature.CapeFeatureRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.SelfVisuals;

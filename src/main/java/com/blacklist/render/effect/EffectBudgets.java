@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render.effect;
 
 import com.blacklist.render.PostEffects;

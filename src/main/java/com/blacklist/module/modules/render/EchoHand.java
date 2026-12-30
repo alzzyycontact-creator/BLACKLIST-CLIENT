@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.EchoHandFactory
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.HandEcho;
@@ -49,7 +42,7 @@ extends Module {
     public final NumberSetting fire = this.N("Fire", 1.0, 0.0, 3.0, 0.05, true);
     public final NumberSetting turbulence = this.N("Turbulence", 1.0, 0.0, 3.0, 0.05, true);
     public final BooleanSetting onlyItems = this.addSetting(new BooleanSetting("Only Items", "Require an item in either hand for the flame material", false));
-    private final HandEcho w = z ? null : new com.blacklist.loader.features.render.gc();
+    private final HandEcho w = z ? null : new com.blacklist.loader.features.render.HandEchoRuntime();
 
     public EchoHand() {
         super("EchoHand", "Leaves colored afterimages behind your hands and items in first person", Category.RENDER, -1);

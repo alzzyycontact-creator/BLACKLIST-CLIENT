@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.font.TextRenderer
- *  net.minecraft.client.gui.DrawContext
- *  org.spongepowered.asm.mixin.Final
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.ModifyVariable
- */
 package com.blacklist.mixin.rig;
 
 import com.blacklist.rig.RigHooks;

@@ -1,21 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.authlib.exceptions.AuthenticationException
- *  com.mojang.authlib.minecraft.MinecraftSessionService
- *  io.netty.bootstrap.Bootstrap
- *  io.netty.channel.Channel
- *  io.netty.channel.ChannelFuture
- *  io.netty.channel.ChannelHandler
- *  io.netty.channel.ChannelInitializer
- *  io.netty.util.AttributeKey
- */
 package com.blacklist.proxy;
 
-import com.blacklist.proxy.ProxyHttps;
-import com.blacklist.proxy.ProxySettings;
-import com.blacklist.proxy.ProxyTunnel;
 import com.blacklist.render.BlacklistLog;
 import com.mojang.authlib.exceptions.AuthenticationException;
 import com.mojang.authlib.minecraft.MinecraftSessionService;

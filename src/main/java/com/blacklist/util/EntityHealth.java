@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.text.Text
- *  net.minecraft.scoreboard.ScoreboardObjective
- *  net.minecraft.scoreboard.Scoreboard
- *  net.minecraft.scoreboard.ScoreboardCriterion$RenderType
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.scoreboard.ScoreboardDisplaySlot
- *  net.minecraft.scoreboard.ReadableScoreboardScore
- *  net.minecraft.scoreboard.ScoreHolder
- */
 package com.blacklist.util;
 
 import com.blacklist.render.BlacklistLog;

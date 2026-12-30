@@ -1,0 +1,32 @@
+package com.blacklist.loader.features.gameplay;
+
+import com.blacklist.control.EatingControl;
+import com.blacklist.control.EatingSession;
+import com.blacklist.loader.FoodChoice;
+import net.minecraft.item.ItemStack;
+import net.minecraft.component.type.FoodComponent;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.component.DataComponentTypes;
+
+public final class FoodChoiceRuntime
+implements FoodChoice {
+    public static final FoodChoice L = new FoodChoiceRuntime();
+
+    public void eat(ClientPlayerEntity clientPlayerEntity) {
+        int n2 = -1;
+        int n3 = 0;
+        for (int i2 = 0; i2 < 9; ++i2) {
+            ItemStack itemStack2 = clientPlayerEntity.getInventory().getStack(i2);
+            FoodComponent foodComponent = itemStack2.get(DataComponentTypes.FOOD);
+            if (itemStack2.isEmpty() || foodComponent == null || foodComponent.nutrition() <= n3) continue;
+            n3 = foodComponent.nutrition();
+            n2 = i2;
+        }
+        EatingControl.tick((EatingSession.Owner)EatingSession.Owner.FOOD, (int)n2, itemStack -> itemStack.get(DataComponentTypes.FOOD) != null);
+    }
+
+    public void release() {
+        EatingControl.release((EatingSession.Owner)EatingSession.Owner.FOOD);
+    }
+}
+

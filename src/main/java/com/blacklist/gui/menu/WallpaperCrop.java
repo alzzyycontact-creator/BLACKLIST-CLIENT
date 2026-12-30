@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui.menu;
 
 public record WallpaperCrop(float u, float v, int width, int height) {

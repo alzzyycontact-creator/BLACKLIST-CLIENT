@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.client.util.math.MatrixStack$Entry
- *  net.minecraft.client.render.VertexConsumer
- *  org.joml.Matrix4f
- */
 package com.blacklist.loader;
 
 import com.blacklist.render.GeometrySink;

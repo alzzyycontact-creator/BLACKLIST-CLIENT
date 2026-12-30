@@ -1,20 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket
- *  net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket
- *  net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket$Mode
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.control;
 
-import com.blacklist.control.MovementControl;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;

@@ -1,26 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.client.render.DrawStyle
- *  net.minecraft.world.debug.gizmo.GizmoDrawing
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.combat;
 
-import com.blacklist.module.modules.combat.Mace;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.Theme;
 import java.util.Optional;

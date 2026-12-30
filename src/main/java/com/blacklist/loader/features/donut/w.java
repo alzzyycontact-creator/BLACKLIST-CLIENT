@@ -1,20 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.spawner.RealItemProtection
- *  com.blacklist.spawner.SpawnerFeedback
- *  com.blacklist.spawner.SpawnerKind
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.l8;
-import com.blacklist.loader.features.donut.ln;
-import com.blacklist.loader.features.donut.m9;
-import com.blacklist.loader.features.donut.ma;
-import com.blacklist.loader.features.donut.mc;
-import com.blacklist.loader.features.donut.x;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.spawner.RealItemProtection;
 import com.blacklist.spawner.SpawnerFeedback;

@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
 
 public final class UiOpacity
 implements AutoCloseable {

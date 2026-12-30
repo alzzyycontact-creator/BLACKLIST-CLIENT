@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.LyricPlaneFactory
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.LyricPlanes;
@@ -50,7 +41,7 @@ extends Module {
         this.H = this.addSetting(new ModeSetting("Player", "Desktop app whose song is shown", MediaPlayers.Player.SPOTIFY.label, MediaPlayers.LABELS));
         this.i = this.addSetting(new ModeSetting("Display", "Whole lines, or one word at a time near the crosshair", "Line", "Line", "Word"));
         this.F = this.addSetting(new NumberSetting("Timing Offset", "Positive shows lyrics earlier, negative later", 0.0, -3.0, 3.0, 0.05).decimalUnit("s"));
-        this.g = b ? null : new com.blacklist.loader.features.render.g1();
+        this.g = b ? null : new com.blacklist.loader.features.render.LyricPlanesRuntime();
         c = this;
         this.H.onChange(string -> {
             if (this.s != null) {

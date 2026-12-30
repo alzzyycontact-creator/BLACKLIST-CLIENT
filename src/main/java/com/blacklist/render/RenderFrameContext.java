@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.Camera
- *  net.minecraft.client.render.Frustum
- *  net.minecraft.block.enums.CameraSubmersionType
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector4f
- *  org.joml.Vector4fc
- */
 package com.blacklist.render;
 
 import net.minecraft.client.render.Camera;

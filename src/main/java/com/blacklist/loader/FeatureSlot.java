@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader;
 
-import com.blacklist.loader.FeatureGroup;
 import java.io.IOException;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;

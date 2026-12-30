@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.bot.AnchorHunter
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.bot.AnchorHunter;

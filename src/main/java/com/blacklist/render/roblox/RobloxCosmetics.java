@@ -1,20 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.BipedEntityRenderState
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.entity.PlayerLikeEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- */
 package com.blacklist.render.roblox;
 
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.HeadlessKorblox;
 import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.roblox.KorbloxLook;
-import com.blacklist.render.roblox.RobloxAvatar;
 import net.minecraft.client.render.entity.state.BipedEntityRenderState;
 import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
 import net.minecraft.entity.PlayerLikeEntity;

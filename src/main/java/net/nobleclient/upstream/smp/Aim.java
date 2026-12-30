@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
-import java.lang.Double;
-import java.lang.MatchException;
-import java.lang.Math;
-import java.lang.Object;
 import java.util.Random;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -14,7 +7,6 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.RaycastContext;
-import net.nobleclient.upstream.smp.Host;
 
 public final class Aim {
     private final Host host;

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.ElytraMaceFactory
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;

@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CameraMovement
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.CameraState$Owner
- *  com.blacklist.control.MovementControl
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.PlacementControl$AimSource
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.loader.BridgePlanner
- *  com.blacklist.loader.BridgePlanner$Host
- *  com.blacklist.mixin.CombatLivingEntityAccessor
- *  com.blacklist.module.Module
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.block.PlacementHighlight
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.CameraMovement;
@@ -25,13 +6,10 @@ import com.blacklist.control.MovementControl;
 import com.blacklist.control.PlacementControl;
 import com.blacklist.control.RotationController;
 import com.blacklist.loader.BridgePlanner;
-import com.blacklist.loader.features.gameplay.mz;
 import com.blacklist.mixin.CombatLivingEntityAccessor;
 import com.blacklist.module.Module;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.block.PlacementHighlight;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;

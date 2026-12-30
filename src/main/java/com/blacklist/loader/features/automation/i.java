@@ -1,39 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.bot.BotPanel
- *  com.blacklist.bot.BotPanel$Command
- *  com.blacklist.bot.BotPanel$HudCard
- *  com.blacklist.bot.ElytraPilot
- *  com.blacklist.bot.ElytraPilot$State
- *  com.blacklist.bot.GlideModel
- *  com.blacklist.bot.GlideModel$Body
- *  com.blacklist.control.CameraMovement
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.ControlServices
- *  com.blacklist.control.ElytraControl
- *  com.blacklist.control.ElytraControl$Choice
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.MovementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.Swings
- *  com.blacklist.gui.NotificationManager
- *  com.blacklist.gui.NotificationManager$NotifType
- *  com.blacklist.world.TunnelMotion
- *  com.blacklist.loader.PilotFlight
- *  com.blacklist.loader.PilotFlight$Settings
- *  com.blacklist.module.Module
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.ModeSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.module.setting.StringSetting
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.Theme
- *  it.unimi.dsi.fastutil.objects.Object2IntMap$Entry
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.bot.BotPanel;
@@ -50,12 +14,6 @@ import com.blacklist.control.Swings;
 import com.blacklist.gui.NotificationManager;
 import com.blacklist.world.TunnelMotion;
 import com.blacklist.loader.PilotFlight;
-import com.blacklist.loader.features.automation.g;
-import com.blacklist.loader.features.automation.o;
-import com.blacklist.loader.features.automation.p;
-import com.blacklist.loader.features.automation.t;
-import com.blacklist.loader.features.automation.x;
-import com.blacklist.loader.features.automation.z6;
 import com.blacklist.module.Module;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
@@ -65,7 +23,6 @@ import com.blacklist.render.ColorUtil;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.Theme;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import java.lang.invoke.LambdaMetafactory;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;

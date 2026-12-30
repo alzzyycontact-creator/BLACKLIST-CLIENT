@@ -1,28 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  com.mojang.blaze3d.vertex.VertexFormatElement
- *  net.minecraft.client.util.Window
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.texture.TextureSetup
- *  net.minecraft.client.gui.render.state.SimpleGuiElementRenderState
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.gl.SimpleFramebuffer
- *  net.minecraft.client.gui.ScreenRect
- */
 package com.blacklist.gui;
 
 import com.blacklist.render.Animation;
@@ -38,8 +13,6 @@ import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

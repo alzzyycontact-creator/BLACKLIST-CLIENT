@@ -1,12 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render;
 
 import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;
-import com.blacklist.render.VisualClock;
 import java.util.List;
 import java.util.function.Consumer;
 

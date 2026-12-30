@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.ChatScreen
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.SettingBinds;
-import com.blacklist.gui.ClickGui;
 import com.blacklist.loader.LoaderWorkspace;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.player.FakeSpawner;

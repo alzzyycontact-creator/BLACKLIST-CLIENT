@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- */
 package com.blacklist.loader;
 
 import net.minecraft.client.MinecraftClient;

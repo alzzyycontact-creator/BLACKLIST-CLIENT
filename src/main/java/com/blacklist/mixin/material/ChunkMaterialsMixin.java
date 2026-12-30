@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.systems.RenderPass
- *  net.minecraft.client.render.SectionRenderState
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package com.blacklist.mixin.material;
 
 import com.blacklist.material.TerrainMaterials;

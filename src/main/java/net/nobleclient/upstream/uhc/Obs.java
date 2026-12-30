@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
-import java.lang.Object;
 
 public class Obs {
     public double dist;

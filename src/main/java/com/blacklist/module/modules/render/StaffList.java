@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.StaffWatchFactory
- *  net.minecraft.client.network.PlayerListEntry
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.ControlServices;
@@ -34,7 +27,7 @@ extends Module {
     public final BooleanSetting alerts = this.addSetting(new BooleanSetting("Alerts", "Notify when staff join, leave or go into Vanish", true));
     public final StringSetting names = this.addSetting(new StringSetting("Staff Names", "Players who always count as staff, separated by commas or spaces. Needed for Vanish and for servers that hide staff ranks", ""));
     private static volatile Names Q;
-    private final StaffWatch H = k ? null : new com.blacklist.loader.features.render.w2();
+    private final StaffWatch H = k ? null : new com.blacklist.loader.features.render.StaffWatchRuntime();
 
     public StaffList() {
         super("Staff List", "Lists staff by checking ranks and symbols in the tab list, plus anyone on your Staff Names list", Category.RENDER, -1);

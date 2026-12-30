@@ -1,21 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- */
 package com.blacklist.music;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklist.music.LyricsResult;
-import com.blacklist.music.SpotifyPlayback;
-import com.blacklist.music.TimedLyrics;
 import com.blacklist.platform.ClientVersion;
 import java.io.IOException;
 import java.net.URI;

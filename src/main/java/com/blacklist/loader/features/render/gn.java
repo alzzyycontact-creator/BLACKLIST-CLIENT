@@ -1,21 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.KnifeKind
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.KnifeKind;
-import com.blacklist.loader.features.render.bm;
-import com.blacklist.loader.features.render.i;
-import com.blacklist.loader.features.render.j;
 import net.minecraft.client.util.math.MatrixStack;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;

@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.Click
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- *  net.minecraft.client.gui.screen.ingame.InventoryScreen
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin.bot;
 
 import com.blacklist.bot.AreaMiner;

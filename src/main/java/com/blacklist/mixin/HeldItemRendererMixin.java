@@ -1,35 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.client.render.entity.PlayerEntityRenderer
- *  net.minecraft.client.render.item.ItemRenderState
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.util.SwingAnimationType
- *  net.minecraft.util.Hand
- *  net.minecraft.util.Arm
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.client.network.AbstractClientPlayerEntity
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.client.render.item.HeldItemRenderer
- *  net.minecraft.item.ItemDisplayContext
- *  net.minecraft.component.DataComponentTypes
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.control.CameraState;

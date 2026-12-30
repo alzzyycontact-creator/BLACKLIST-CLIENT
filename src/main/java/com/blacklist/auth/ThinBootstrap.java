@@ -1,25 +1,11 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.api.ClientModInitializer
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.TitleScreen
- */
 package com.blacklist.auth;
 
 import com.blacklist.gui.StartupState;
 import com.blacklist.gui.MainMenu;
 import com.blacklist.loader.LoaderWorkspace;
-import com.blacklist.render.BlacklistLog;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.TitleScreen;
 
 public final class ThinBootstrap

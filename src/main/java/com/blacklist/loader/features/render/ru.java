@@ -1,17 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.mixin.cosmetic.WalkModelPartAccess
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.g2;
 import com.blacklist.mixin.cosmetic.WalkModelPartAccess;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;

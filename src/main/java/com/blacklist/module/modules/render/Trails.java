@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.PlayerTrailFactory
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.PlayerTrails;
@@ -54,7 +46,7 @@ extends Module {
     private final ColorSetting x = this.addSetting(new ColorSetting("Gradient", "Tail color", Theme.secondary));
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Trail Particles", "Style particles shed from the whole body while moving", true));
     private final NumberSetting N = this.addSetting(new NumberSetting("Particle Density", "Particles per block travelled", 1.0, 0.25, 3.0, 0.05));
-    private final PlayerTrails U = R ? null : new com.blacklist.loader.features.render.ws();
+    private final PlayerTrails U = R ? null : new com.blacklist.loader.features.render.PlayerTrailsRuntime();
 
     public Trails() {
         super("Player Trail", "Leaves a fading trail and copies of your player behind you", Category.VISUALS, -1);

@@ -1,14 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.SpawnerSurveyFactory
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.loader.ChunkSurvey;
 import com.blacklist.loader.SpawnerSurvey;
-import com.blacklist.module.modules.finding.ChunkFinderModule;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.Setting;
 import java.util.ArrayList;
@@ -26,7 +19,7 @@ extends ChunkFinderModule {
     private final BooleanSetting Y = this.addSetting(new BooleanSetting("Spawner Labels", "Received mob type, coordinates and distance", true));
     private final BooleanSetting K = this.addSetting(new BooleanSetting("Range Rings", "16-block reference ring; server activation ranges can differ", true));
     private final BooleanSetting f = this.addSetting(new BooleanSetting("Spawner Tracers", "Lines from the camera to exact spawner positions", false));
-    private final SpawnerSurvey p = t ? null : new com.blacklist.loader.features.render.bh();
+    private final SpawnerSurvey p = t ? null : new com.blacklist.loader.features.render.SpawnerSurveyRuntime();
     private final View l = new View();
 
     public SpawnerFinder() {

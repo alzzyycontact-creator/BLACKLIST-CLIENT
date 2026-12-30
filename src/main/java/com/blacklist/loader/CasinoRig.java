@@ -1,35 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.util.ActionResult
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.decoration.ArmorStandEntity
- *  net.minecraft.entity.decoration.ItemFrameEntity
- *  net.minecraft.entity.ItemEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.screen.ScreenHandler
- *  net.minecraft.screen.slot.SlotActionType
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.network.packet.s2c.play.ChunkDeltaUpdateS2CPacket
- *  net.minecraft.network.packet.s2c.play.InventoryS2CPacket
- *  net.minecraft.network.packet.s2c.play.ScreenHandlerSlotUpdateS2CPacket
- *  net.minecraft.network.packet.s2c.play.WorldEventS2CPacket
- *  net.minecraft.block.BlockState
- *  net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket
- *  net.minecraft.network.packet.s2c.play.ItemPickupAnimationS2CPacket
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.network.packet.s2c.play.OpenScreenS2CPacket
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.util.hit.EntityHitResult
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.network.packet.s2c.play.SetPlayerInventoryS2CPacket
- */
 package com.blacklist.loader;
 
 import com.blacklist.rig.HeldMapRendererAccess;

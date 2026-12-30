@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.input.CharInput
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.Click
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.TitleScreen
- *  org.joml.Matrix3x2f
- *  org.joml.Matrix3x2fc
- *  org.joml.Vector2f
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.SignatureMode;
@@ -21,23 +5,6 @@ import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
 import com.blacklist.control.InputBinding;
 import com.blacklist.control.KeyCodes;
-import com.blacklist.gui.ClickGuiAccount;
-import com.blacklist.gui.ClickGuiExit;
-import com.blacklist.gui.ClickGuiMotion;
-import com.blacklist.gui.ClickGuiViewport;
-import com.blacklist.gui.GuiSounds;
-import com.blacklist.gui.HudEditorScreen;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.ModuleCategory;
-import com.blacklist.gui.ModuleInspector;
-import com.blacklist.gui.ModuleSearch;
-import com.blacklist.gui.PlatformScreen;
-import com.blacklist.gui.SettingsView;
-import com.blacklist.gui.SkyControls;
-import com.blacklist.gui.WorkspaceHost;
-import com.blacklist.gui.WorkspaceLayout;
-import com.blacklist.gui.WorkspaceView;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
 import com.blacklist.gui.component.ComponentScreen;
@@ -80,9 +47,6 @@ import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fc;
 import org.joml.Vector2f;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class ClickGui
 extends ComponentScreen
 implements WorkspaceHost {

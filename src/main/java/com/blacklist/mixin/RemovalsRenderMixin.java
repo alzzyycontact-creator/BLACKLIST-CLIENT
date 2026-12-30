@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.effect.StatusEffect
- *  net.minecraft.entity.effect.StatusEffects
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.client.render.Camera
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.registry.entry.RegistryEntry
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.client.render.GameRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.CustomFOV;

@@ -1,43 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.BlendFunction
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Builder
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.render.RenderSetup
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumer
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.JumpFX;
-import com.blacklist.render.CashMesh;
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.GeometrySink;
-import com.blacklist.render.Gpu;
-import com.blacklist.render.ModelVisualRenderer;
-import com.blacklist.render.ParticleEmitter;
-import com.blacklist.render.ParticleEngine;
-import com.blacklist.render.PreparedRenderType;
-import com.blacklist.render.RenderBatch;
-import com.blacklist.render.ShaderManager;
-import com.blacklist.render.ShardMesh;
-import com.blacklist.render.SoftParticles;
-import com.blacklist.render.TrailGeometry;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;

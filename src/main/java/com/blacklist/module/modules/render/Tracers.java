@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.TracerFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.protection.SignedBody;
@@ -53,7 +46,7 @@ extends Module {
     }
 
     private static EntityTracers d() {
-        return v ? (T == null ? null : T.get()) : com.blacklist.loader.features.render.rj.q;
+        return v ? (T == null ? null : T.get()) : com.blacklist.loader.features.render.EntityTracersRuntime.q;
     }
 
     public static void useStreamedTracers(Supplier<EntityTracers> supplier) {

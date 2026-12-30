@@ -1,27 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.SpawnerDisguise
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.spawner.PileSound
- *  com.blacklist.spawner.SpawnerKind
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.loader.SpawnerDisguise;
-import com.blacklist.loader.features.donut.a;
-import com.blacklist.loader.features.donut.b;
-import com.blacklist.loader.features.donut.l2;
-import com.blacklist.loader.features.donut.l8;
-import com.blacklist.loader.features.donut.la;
-import com.blacklist.loader.features.donut.lf;
-import com.blacklist.loader.features.donut.lu;
-import com.blacklist.loader.features.donut.m9;
-import com.blacklist.loader.features.donut.ma;
-import com.blacklist.loader.features.donut.mc;
-import com.blacklist.loader.features.donut.w;
-import com.blacklist.loader.features.donut.x;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.spawner.PileSound;
 import com.blacklist.spawner.SpawnerKind;

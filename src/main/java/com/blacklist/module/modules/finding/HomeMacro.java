@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.donut.HomeMacroFactory
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.loader.HomeReplacer;

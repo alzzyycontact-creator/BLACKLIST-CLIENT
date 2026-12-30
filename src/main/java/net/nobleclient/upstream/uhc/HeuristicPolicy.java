@@ -1,18 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
-import java.lang.Object;
-import java.lang.Override;
 import java.util.Random;
 import net.nobleclient.port.upstream.UhcDecisions;
-import net.nobleclient.upstream.uhc.Action;
-import net.nobleclient.upstream.uhc.HumanAim;
-import net.nobleclient.upstream.uhc.Obs;
-import net.nobleclient.upstream.uhc.Policy;
-import net.nobleclient.upstream.uhc.Skill;
-import net.nobleclient.upstream.uhc.Style;
 
 public class HeuristicPolicy
 implements Policy {

@@ -1,13 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.automation.AirPlaceFactory
- */
 package com.blacklist.world;
 
 import com.blacklist.control.PlacementControl;
-import com.blacklist.world.WorldAutomation;
 import com.blacklist.loader.AirPlacement;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;

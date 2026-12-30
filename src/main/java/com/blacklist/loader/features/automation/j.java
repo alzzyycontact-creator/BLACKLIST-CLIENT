@@ -1,44 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.bot.AnchorHunter
- *  com.blacklist.bot.AnchorHunter$State
- *  com.blacklist.bot.BotPanel
- *  com.blacklist.bot.BotPanel$Command
- *  com.blacklist.bot.BotPanel$HudCard
- *  com.blacklist.control.CameraMovement
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.ControlServices
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.MovementControl
- *  com.blacklist.control.PearlIntercept
- *  com.blacklist.control.PearlIntercept$Pearl
- *  com.blacklist.control.PearlIntercept$Track
- *  com.blacklist.control.PearlIntercept$World
- *  com.blacklist.control.PearlObstacles
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.Swings
- *  com.blacklist.finding.SellCycle
- *  com.blacklist.finding.SellSelection
- *  com.blacklist.gui.NotificationManager
- *  com.blacklist.gui.NotificationManager$NotifType
- *  com.blacklist.world.NativeMining
- *  com.blacklist.world.TunnelMotion
- *  com.blacklist.world.WorldAutomation
- *  com.blacklist.loader.AnchorHunt
- *  com.blacklist.loader.AnchorHunt$Settings
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.player.MiddleClickFriend
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.ModeSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.Theme
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.bot.AnchorHunter;
@@ -60,13 +19,6 @@ import com.blacklist.world.NativeMining;
 import com.blacklist.world.TunnelMotion;
 import com.blacklist.world.WorldAutomation;
 import com.blacklist.loader.AnchorHunt;
-import com.blacklist.loader.features.automation.e;
-import com.blacklist.loader.features.automation.g;
-import com.blacklist.loader.features.automation.m;
-import com.blacklist.loader.features.automation.u;
-import com.blacklist.loader.features.automation.v;
-import com.blacklist.loader.features.automation.y;
-import com.blacklist.loader.features.automation.z6;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.player.MiddleClickFriend;
 import com.blacklist.module.setting.BooleanSetting;

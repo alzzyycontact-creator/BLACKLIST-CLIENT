@@ -1,23 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.spawner.RealItemProtection
- *  com.blacklist.spawner.SpawnerFiles
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.l6;
-import com.blacklist.loader.features.donut.lu;
-import com.blacklist.loader.features.donut.m9;
-import com.blacklist.loader.features.donut.ma;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.spawner.RealItemProtection;
 import com.blacklist.spawner.SpawnerFiles;
 import java.io.IOException;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;

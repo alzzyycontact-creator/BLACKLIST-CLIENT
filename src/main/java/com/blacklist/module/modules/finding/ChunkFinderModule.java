@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.loader.ChunkSurvey;

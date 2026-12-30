@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.combat;
 
-import com.blacklist.loader.features.combat.sw;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;

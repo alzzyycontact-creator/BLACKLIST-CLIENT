@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.bot;
 
-import com.blacklist.bot.SchematicNbt;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;

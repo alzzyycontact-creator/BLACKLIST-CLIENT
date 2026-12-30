@@ -27,14 +27,14 @@ public final class FeatureGroup implements AutoCloseable {
             case "time-changer" -> new com.blacklist.loader.features.time.l();
             case "custom-fov" -> new com.blacklist.loader.features.fov.y();
             case "no-weather" -> new com.blacklist.loader.features.weather.u();
-            case "fullbright" -> new com.blacklist.loader.features.brightness.f();
+            case "fullbright" -> new com.blacklist.loader.features.brightness.BrightnessEffectRuntime();
             case "hud" -> new com.blacklist.loader.features.hud.j();
             case "visuals" -> new com.blacklist.loader.features.visuals.k();
             case "gameplay" -> new com.blacklist.loader.features.gameplay.p();
-            case "combat" -> new com.blacklist.loader.features.combat.s9();
-            case "render" -> new com.blacklist.loader.features.render.wm();
+            case "combat" -> new com.blacklist.loader.features.combat.CombatFeatureBundle();
+            case "render" -> new com.blacklist.loader.features.render.RenderFeatureBundle();
             case "automation" -> new com.blacklist.loader.features.automation.s();
-            case "donut" -> new com.blacklist.loader.features.donut.m0();
+            case "donut" -> new com.blacklist.loader.features.donut.DonutFeatureBundle();
             default -> throw new IOException("Unknown bundled feature group: " + id);
         };
         if (!type.isInstance(factory)) throw new IOException("Feature group type mismatch: " + id);

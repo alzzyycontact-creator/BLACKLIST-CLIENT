@@ -1,32 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.donut.ArmorGameRigFactory
- *  com.blacklist.loader.features.donut.ArrowRigFactory
- *  com.blacklist.loader.features.donut.BaccaratRigFactory
- *  com.blacklist.loader.features.donut.BlackjackForceRigFactory
- *  com.blacklist.loader.features.donut.BlackjackRigFactory
- *  com.blacklist.loader.features.donut.EvenOddRigFactory
- *  com.blacklist.loader.features.donut.FiftyFiftyRigFactory
- *  com.blacklist.loader.features.donut.FishingRigFactory
- *  com.blacklist.loader.features.donut.FortyFiveTenRigFactory
- *  com.blacklist.loader.features.donut.HigherLowerRigFactory
- *  com.blacklist.loader.features.donut.HorseRaceRigFactory
- *  com.blacklist.loader.features.donut.MexicanJackRigFactory
- *  com.blacklist.loader.features.donut.PaperRigFactory
- *  com.blacklist.loader.features.donut.RouletteRigFactory
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.block.NoteBlock
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.component.type.MapIdComponent
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.module.modules.casino;
 
 import com.blacklist.loader.ArmorGameRig;
@@ -46,9 +17,6 @@ import com.blacklist.loader.HorseRaceRig;
 import com.blacklist.loader.MexicanJackRig;
 import com.blacklist.loader.PaperRig;
 import com.blacklist.loader.RouletteRig;
-import com.blacklist.module.modules.casino.CasinoGameModule;
-import com.blacklist.module.modules.casino.CasinoLogScreen;
-import com.blacklist.module.modules.casino.CasinoPicker;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.KeybindSetting;
 import com.blacklist.module.setting.ModeSetting;

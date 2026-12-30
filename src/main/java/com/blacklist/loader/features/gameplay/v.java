@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CombatServices
- *  com.blacklist.loader.CollisionBoost
- *  com.blacklist.loader.CollisionBoost$Host
- *  com.blacklist.module.modules.combat.aura.Aura
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.CombatServices;

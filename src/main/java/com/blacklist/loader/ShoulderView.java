@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.LivingEntityRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.loader;
 
 import com.blacklist.module.modules.render.Ui3D;

@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  org.joml.Matrix4f
- *  org.joml.Vector3f
- *  org.joml.Vector4f
- *  org.joml.Vector4fc
- */
 package com.blacklist.render;
 
 import net.minecraft.util.math.Box;

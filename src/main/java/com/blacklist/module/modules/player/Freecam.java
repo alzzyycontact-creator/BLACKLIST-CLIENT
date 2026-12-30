@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.FreecamFactory
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.Vec2f
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.option.GameOptions
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.auth.AuthManager;
@@ -110,7 +99,7 @@ extends Module {
         }
     };
     private final DetachedCamera G;
-    private DetachedCamera A = this.G = R ? null : new com.blacklist.loader.features.gameplay.mo();
+    private DetachedCamera A = this.G = R ? null : new com.blacklist.loader.features.gameplay.DetachedCameraRuntime();
 
     @Override
     public Module.TickPhase getTickPhase() {

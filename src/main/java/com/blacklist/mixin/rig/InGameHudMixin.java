@@ -1,29 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.entity.EquipmentSlot
- *  net.minecraft.entity.attribute.EntityAttributeInstance
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.entity.player.PlayerInventory
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.hud.InGameHud
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.entity.attribute.EntityAttributes
- *  net.minecraft.registry.entry.RegistryEntry
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.client.render.RenderTickCounter
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.ModifyVariable
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin.rig;
 
 import com.blacklist.rig.RigHooks;

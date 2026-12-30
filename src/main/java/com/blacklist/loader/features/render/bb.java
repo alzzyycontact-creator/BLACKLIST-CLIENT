@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Vector2f
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
 import org.joml.Vector2f;

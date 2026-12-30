@@ -1,31 +1,13 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.ControlServices
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.loader.AnchorPlanner
- *  com.blacklist.loader.AnchorPlanner$Host
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.combat.AutoCrystal
- *  com.blacklist.module.modules.player.MiddleClickFriend
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.ControlServices;
 import com.blacklist.control.InteractionController;
 import com.blacklist.control.PlacementControl;
 import com.blacklist.loader.AnchorPlanner;
-import com.blacklist.loader.features.combat.sb;
-import com.blacklist.loader.features.combat.sw;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.AutoCrystal;
 import com.blacklist.module.modules.player.MiddleClickFriend;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.Constant
- *  org.spongepowered.asm.mixin.injection.ModifyConstant
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.player.FastUse;

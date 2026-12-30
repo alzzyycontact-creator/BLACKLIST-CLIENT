@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.client.render.model.BlockModelPart
- *  net.minecraft.world.BlockRenderView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.render.model.BakedQuad
- *  net.minecraft.client.render.block.BlockModelRenderer
- *  net.minecraft.client.render.block.BlockModelRenderer$LightmapCache
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.XRay;

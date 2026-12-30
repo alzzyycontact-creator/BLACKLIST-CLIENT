@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.module;
 
 import com.blacklist.bot.AnchorHunter;
@@ -24,7 +21,6 @@ import com.blacklist.world.AirPlace;
 import com.blacklist.world.AutoFarm;
 import com.blacklist.world.AutoTunnel;
 import com.blacklist.mapart.BlacklistMaparts;
-import com.blacklist.module.Module;
 import com.blacklist.module.modules.casino.CasinoGames;
 import com.blacklist.module.modules.combat.AimAssist;
 import com.blacklist.module.modules.combat.AnchorMacro;

@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.LightSurveyFactory
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- */
 package com.blacklist.module.modules.finding;
 
 import com.blacklist.loader.LightSurvey;
@@ -41,7 +33,7 @@ extends Module {
     private final ColorSetting c6 = this.addSetting(new ColorSetting("Light 11-12", "Colour for block light levels 11 and 12", -7811969));
     private final ColorSetting c7 = this.addSetting(new ColorSetting("Light 13-14", "Colour for block light levels 13 and 14", -65485));
     private final ColorSetting c8 = this.addSetting(new ColorSetting("Light 15", "Colour for full block light, level 15", -65536));
-    private final LightSurvey c = k ? null : new com.blacklist.loader.features.render.gd();
+    private final LightSurvey c = k ? null : new com.blacklist.loader.features.render.LightSurveyRuntime();
     private final View W = new View();
 
     public LightDebug() {

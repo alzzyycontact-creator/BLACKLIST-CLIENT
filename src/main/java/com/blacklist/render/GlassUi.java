@@ -1,23 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  org.joml.Matrix3x2fStack
- *  org.joml.Vector2f
- */
 package com.blacklist.render;
 
 import com.blacklist.gui.UiServices;
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.ModuleRowStyle;
-import com.blacklist.render.Render2D;
-import com.blacklist.render.RoundedUi;
-import com.blacklist.render.Theme;
-import com.blacklist.render.UiOpacity;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
 import net.minecraft.client.MinecraftClient;

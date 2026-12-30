@@ -1,11 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.gui.MainMenuLayout;
-import com.blacklist.gui.menu.CinematicLayout;
-import com.blacklist.gui.menu.MenuPlayerToy;
 
 public final class MenuPlayerPresentation {
     public static final double WAIT_SECONDS = 0.12;

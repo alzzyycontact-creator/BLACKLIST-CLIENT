@@ -1,31 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.ItemEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.network.packet.s2c.play.PlaySoundFromEntityS2CPacket
- *  net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket
- *  net.minecraft.network.packet.s2c.play.ItemPickupAnimationS2CPacket
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.sound.SoundEvent
- *  net.minecraft.sound.SoundCategory
- *  net.minecraft.network.packet.s2c.play.OpenScreenS2CPacket
- *  net.minecraft.network.packet.s2c.play.OverlayMessageS2CPacket
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.network.packet.s2c.play.GameMessageS2CPacket
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.network.packet.s2c.play.ProfilelessChatMessageS2CPacket
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.RealItemProtection;

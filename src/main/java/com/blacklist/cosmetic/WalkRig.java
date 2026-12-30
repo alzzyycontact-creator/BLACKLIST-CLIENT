@@ -1,25 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.util.Arm
- *  net.minecraft.util.math.Direction
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.model.ModelTransform
- *  net.minecraft.client.model.Dilation
- *  net.minecraft.client.model.ModelPartBuilder
- *  net.minecraft.client.model.TexturedModelData
- *  net.minecraft.client.model.ModelData
- *  net.minecraft.client.model.ModelPartData
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.client.model.ModelPart
- *  net.minecraft.client.model.ModelPart$Quad
- *  net.minecraft.client.model.ModelPart$Vertex
- *  net.minecraft.client.model.ModelPart$Cuboid
- *  net.minecraft.util.math.RotationAxis
- *  org.joml.Quaternionfc
- */
 package com.blacklist.cosmetic;
 
 import com.blacklist.mixin.cosmetic.WalkModelPartAccess;

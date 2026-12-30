@@ -1,32 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.NativeImageBackedTexture
- *  net.minecraft.client.texture.AbstractTexture
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.model.BlockStateModel
- *  net.minecraft.client.render.model.BlockModelPart
- *  net.minecraft.util.Util
- *  net.minecraft.world.BlockView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.block.BlockState
- *  net.minecraft.world.EmptyBlockView
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.resource.Resource
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.block.MapColor
- *  net.minecraft.util.math.random.Random
- *  net.minecraft.client.render.model.BakedQuad
- */
 package com.blacklist.bot;
 
-import com.blacklist.bot.AutoBuilder;
-import com.blacklist.bot.Schematic;
-import com.blacklist.bot.SchematicStates;
 import com.blacklist.gui.GuiSounds;
 import com.blacklist.gui.component.Component;
 import com.blacklist.render.FontManager;

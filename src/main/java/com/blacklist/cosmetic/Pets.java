@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.PetsFactory
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.cosmetic;
 
 import com.blacklist.loader.Companion;
@@ -35,9 +27,6 @@ import java.util.function.Supplier;
 import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.client.gui.DrawContext;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class Pets
 extends Module {
     private static final boolean G = Pets.class.getResource("/blacklist-visuals-streamed.marker") != null;
@@ -59,7 +48,7 @@ extends Module {
     private final ArrayDeque<Bubble> l = new ArrayDeque();
     private Bubble K;
     private long O;
-    private final Companion p = G ? null : new com.blacklist.loader.features.render.rb();
+    private final Companion p = G ? null : new com.blacklist.loader.features.render.CompanionRuntime();
 
     public Pets() {
         super("Pets", "A little pet that follows you around and talks in speech bubbles. Only you can see it", Category.RENDER, -1);

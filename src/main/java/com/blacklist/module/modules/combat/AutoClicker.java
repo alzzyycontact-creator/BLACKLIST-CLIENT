@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  com.blacklist.loader.features.combat.ClickerFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.hit.EntityHitResult
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.module.modules.combat;
 
 import com.google.gson.JsonObject;
@@ -20,7 +8,6 @@ import com.blacklist.loader.ClickCadence;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.combat.Reach;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
@@ -36,9 +23,6 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.component.DataComponentTypes;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class AutoClicker
 extends Module {
     private static AutoClicker J;

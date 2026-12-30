@@ -1,20 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.ParticleEmitter$Blend
- *  com.blacklist.render.Render3D
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.gb;
-import com.blacklist.loader.features.render.h;
-import com.blacklist.loader.features.render.l;
-import com.blacklist.loader.features.render.r8;
-import com.blacklist.loader.features.render.rx;
-import com.blacklist.loader.features.render.w3;
-import com.blacklist.loader.features.render.wi;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.ParticleEmitter;
 import com.blacklist.render.Render3D;

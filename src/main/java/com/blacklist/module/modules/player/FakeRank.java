@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.RankStyleFactory
- *  net.minecraft.util.Formatting
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ServerInfo
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.appearance.RankTag;
@@ -54,7 +44,7 @@ extends Module {
     private final ModeSetting F = this.addSetting(new ModeSetting("Name Color", "Your name's color after a custom prefix. Keep uses the server's color", "Keep", FakeRank.A()));
     private final BooleanSetting m = this.addSetting(new BooleanSetting("Only On Server", "Show Hypixel ranks only on Hypixel and DonutSMP ranks only on DonutSMP", true));
     private final BooleanSetting G = this.addSetting(new BooleanSetting("Tab Order", "Move you up the tab list where the rank would sit on Hypixel", true));
-    private final RankStyle v = C ? null : new com.blacklist.loader.features.render.ba();
+    private final RankStyle v = C ? null : new com.blacklist.loader.features.render.RankStyleRuntime();
     public static final Identifier RANK_FONT;
 
     public FakeRank() {

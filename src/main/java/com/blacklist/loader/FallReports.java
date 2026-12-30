@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.server.MinecraftServer
- */
 package com.blacklist.loader;
 
 import java.util.UUID;

@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.network.ClientPlayerInteractionManager
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.mixin.LungeGameModeAccessor;

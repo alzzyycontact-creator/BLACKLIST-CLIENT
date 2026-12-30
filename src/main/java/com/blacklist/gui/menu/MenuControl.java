@@ -1,14 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.gui.MenuServices;
 import com.blacklist.gui.component.Component;
-import com.blacklist.gui.menu.MenuMotion;
 import com.blacklist.render.Animation;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.FontManager;

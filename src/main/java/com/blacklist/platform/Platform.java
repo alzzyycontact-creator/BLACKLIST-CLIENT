@@ -1,22 +1,12 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- */
 package com.blacklist.platform;
 
 import com.google.gson.JsonObject;
 import com.blacklist.auth.AuthManager;
-import com.blacklist.platform.PlatformApiClient;
-import com.blacklist.platform.PlatformException;
-import com.blacklist.platform.PlatformModels;
 import com.blacklist.render.BlacklistLog;
 import java.net.URI;
 import java.net.http.HttpRequest;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
-import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutionException;
 
 public final class Platform {

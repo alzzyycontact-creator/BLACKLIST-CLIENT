@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.ArmorFactory
- *  net.minecraft.component.type.EquippableComponent
- *  net.minecraft.entity.EquipmentSlot
- *  net.minecraft.entity.attribute.EntityAttributeModifier$Operation
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.entity.attribute.EntityAttributes
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.loader.ArmorSwap;
@@ -46,7 +32,7 @@ extends Module {
     private static final boolean u = AutoArmor.class.getResource("/blacklist-visuals-streamed.marker") != null;
     private static Supplier<ArmorSwap> Y;
     private static Supplier<ArmorSwap> A;
-    private final ArmorSwap k = u ? null : new com.blacklist.loader.features.gameplay.md();
+    private final ArmorSwap k = u ? null : new com.blacklist.loader.features.gameplay.ArmorSwapRuntime();
     private final ArmorSwap.Host b = new ArmorSwap.Host(){
 
         @Override

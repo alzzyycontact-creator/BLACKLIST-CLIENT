@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.texture.MapTextureManager
- *  net.minecraft.item.map.MapState
- *  net.minecraft.util.Identifier
- *  net.minecraft.component.type.MapIdComponent
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin;
 
 import com.blacklist.mapart.BlacklistMaparts;

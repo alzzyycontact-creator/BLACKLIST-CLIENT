@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.ModifyExpressionValue
- *  net.minecraft.entity.Entity
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayerEntity
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.combat.IgnoreEntity;

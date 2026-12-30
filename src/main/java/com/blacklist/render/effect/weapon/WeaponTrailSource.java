@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.ItemStack
- */
 package com.blacklist.render.effect.weapon;
 
-import com.blacklist.render.effect.weapon.WeaponBladeGeometry;
 import java.util.Objects;
 import net.minecraft.item.ItemStack;
 

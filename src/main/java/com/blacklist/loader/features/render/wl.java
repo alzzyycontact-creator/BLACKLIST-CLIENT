@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.rd;
-import com.blacklist.loader.features.render.wp;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.List;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.text.ClickEvent;

@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.Vec2f
- */
 package com.blacklist.loader;
 
 import net.minecraft.util.PlayerInput;

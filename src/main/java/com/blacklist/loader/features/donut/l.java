@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.InteractionGeometry
- *  com.blacklist.control.MovementControl
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.Swings
- *  com.blacklist.finding.OrderMenus
- *  com.blacklist.finding.OrderMenus$Control
- *  com.blacklist.finding.OrderMenus$Menu
- *  com.blacklist.loader.OrderRun
- *  com.blacklist.loader.OrderRun$Host
- *  com.blacklist.module.Module
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.control.InteractionController;

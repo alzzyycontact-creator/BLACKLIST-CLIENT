@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.music;
 
-import com.blacklist.music.DesktopSpotify;
-import com.blacklist.music.LrcLibClient;
-import com.blacklist.music.LyricsResult;
-import com.blacklist.music.MediaPlayers;
-import com.blacklist.music.SpotifyPlayback;
 import com.blacklist.render.BlacklistLog;
 import java.io.IOException;
 import java.util.Collections;

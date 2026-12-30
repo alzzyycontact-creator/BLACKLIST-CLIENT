@@ -1,38 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.entity.player.PlayerInventory
- *  net.minecraft.item.ItemStack
- *  net.minecraft.world.BlockView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Direction$Axis
- *  net.minecraft.util.math.Direction$AxisDirection
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3i
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.shape.VoxelShape
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.world;
 
 import com.blacklist.control.InteractionController;
 import com.blacklist.control.PlacementControl;
 import com.blacklist.control.Swings;
-import com.blacklist.world.WorldAutomation;
 import com.blacklist.mixin.CombatLocalPlayerAccessor;
 import com.blacklist.mixin.LungeGameModeAccessor;
 import com.blacklist.module.Module;

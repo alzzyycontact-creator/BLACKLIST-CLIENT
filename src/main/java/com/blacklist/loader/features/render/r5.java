@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.BlacklistLog;
@@ -11,8 +5,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.Iterator;
 import java.util.Optional;
 import javax.imageio.ImageIO;

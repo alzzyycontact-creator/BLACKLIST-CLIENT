@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.FakePlayerFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.loader.TrainingDummy;
@@ -56,7 +43,7 @@ extends Module {
     private final BooleanSetting b = this.addSetting(new BooleanSetting("Glint", "Show the enchantment shimmer on armor and held items", false));
     private final ModeSetting z = this.addSetting(new ModeSetting("Facing", "Which way the player looks", "South", "South", "Spawn Direction", "Face You"));
     private final BooleanSetting w = this.addSetting(new BooleanSetting("Sneak", "Crouch in place", false));
-    private final TrainingDummy n = j ? null : new com.blacklist.loader.features.render.g4();
+    private final TrainingDummy n = j ? null : new com.blacklist.loader.features.render.TrainingDummyRuntime();
     private final TrainingDummy.Choice O = new Live();
     private TrainingDummy f;
 

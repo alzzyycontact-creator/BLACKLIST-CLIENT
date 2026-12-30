@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.systems.RenderSystem
- *  net.fabricmc.loader.api.FabricLoader
- */
 package com.blacklist.render;
 
-import com.blacklist.render.BlacklistLog;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.nio.ByteBuffer;

@@ -1,19 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.loader;
 
 import com.blacklist.auth.LoaderDelivery;
-import com.blacklist.loader.FeatureSlot;
-import com.blacklist.loader.RetainedGroup;
-import com.blacklist.loader.TimeTransform;
 import com.blacklist.render.BlacklistLog;
 import java.util.Objects;
 import java.util.concurrent.ScheduledThreadPoolExecutor;

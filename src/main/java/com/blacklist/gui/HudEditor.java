@@ -1,20 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.UiState;
-import com.blacklist.gui.HudChatPanel;
-import com.blacklist.gui.HudMoveMotion;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.HudServices;
-import com.blacklist.gui.BlacklistHud;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.HudText;
 import com.blacklist.render.BlacklistLog;

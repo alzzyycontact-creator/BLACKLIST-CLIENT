@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.crash.CrashException
- *  net.minecraft.network.listener.PacketListener
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.network.NetworkThreadUtils
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.combat.Backtrack;

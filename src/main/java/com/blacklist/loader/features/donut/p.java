@@ -1,17 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.BlackjackRig
- *  com.blacklist.loader.CasinoRig
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.loader.BlackjackRig;
 import com.blacklist.loader.CasinoRig;
-import com.blacklist.loader.features.donut.lc;
-import com.blacklist.loader.features.donut.ly;
-import com.blacklist.loader.features.donut.mt;
 
 public final class p
 implements BlackjackRig {

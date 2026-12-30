@@ -1,20 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.ElytraControl
- *  com.blacklist.mixin.bot.BotDialogAccessor
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.control.ElytraControl;
-import com.blacklist.loader.features.automation.o;
-import com.blacklist.loader.features.automation.z6;
 import com.blacklist.mixin.bot.BotDialogAccessor;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;

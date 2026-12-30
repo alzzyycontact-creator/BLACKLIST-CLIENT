@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  net.minecraft.world.BlockRenderView
- *  net.minecraft.world.BlockView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.BlockState
- *  net.minecraft.fluid.FluidState
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.render.block.FluidRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.ModifyArg
- */
 package com.blacklist.mixin.material;
 
 import com.blacklist.material.TerrainVertexTags;

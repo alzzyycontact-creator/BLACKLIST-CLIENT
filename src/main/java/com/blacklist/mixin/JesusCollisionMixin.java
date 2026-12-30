@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.CollisionView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.shape.VoxelShape
- *  net.minecraft.block.BlockState
- *  net.minecraft.block.EntityShapeContext
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.movement.Jesus;

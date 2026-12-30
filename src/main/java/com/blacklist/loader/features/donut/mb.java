@@ -1,16 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.rig.RigTable
- *  com.blacklist.rig.log.CardEventLog
- *  com.blacklist.rig.log.SwapOpenLog
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.ls;
-import com.blacklist.loader.features.donut.mi;
-import com.blacklist.loader.features.donut.mp;
 import com.blacklist.rig.RigTable;
 import com.blacklist.rig.log.CardEventLog;
 import com.blacklist.rig.log.SwapOpenLog;
@@ -25,7 +14,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.component.type.EquippableComponent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.screen.slot.SlotActionType;
@@ -37,7 +25,6 @@ import net.minecraft.block.DispenserBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.state.State;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.block.AbstractBlock;

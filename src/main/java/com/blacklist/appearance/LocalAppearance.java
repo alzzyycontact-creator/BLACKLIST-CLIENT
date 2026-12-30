@@ -1,16 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.util.Identifier
- */
 package com.blacklist.appearance;
 
 import com.google.gson.JsonObject;
-import com.blacklist.appearance.AppearanceState;
-import com.blacklist.appearance.TextureCache;
 import java.util.UUID;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.util.Identifier;

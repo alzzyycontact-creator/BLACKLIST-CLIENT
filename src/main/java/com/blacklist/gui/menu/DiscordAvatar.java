@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.ReloadableTexture
- *  net.minecraft.client.texture.TextureContents
- *  net.minecraft.client.texture.TextureManager
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.resource.metadata.TextureResourceMetadata
- *  net.minecraft.client.texture.MipmapStrategy
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.resource.ResourceManager
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.discord.DiscordAccount;

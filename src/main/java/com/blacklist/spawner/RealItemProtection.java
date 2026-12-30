@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.ItemStack
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.spawner;
 
 import java.nio.charset.StandardCharsets;

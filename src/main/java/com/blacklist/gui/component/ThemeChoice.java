@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui.component;
 
-import com.blacklist.gui.component.Component;
 import com.blacklist.render.FontManager;
 import com.blacklist.render.GlassUi;
 import com.blacklist.render.Theme;

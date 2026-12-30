@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.util.Window
- *  net.minecraft.client.gui.render.GuiRenderer
- *  net.minecraft.client.gui.render.state.SimpleGuiElementRenderState
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.gui.ScreenRect
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin;
 
 import com.blacklist.render.GuiWarp;

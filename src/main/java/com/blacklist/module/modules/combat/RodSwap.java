@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.RodSwapFactory
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.loader.RodThrow;

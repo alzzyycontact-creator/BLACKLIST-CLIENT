@@ -1,16 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.bf;
-import com.blacklist.loader.features.render.j;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 
 public final class e {
     public static final double L = 0.14;

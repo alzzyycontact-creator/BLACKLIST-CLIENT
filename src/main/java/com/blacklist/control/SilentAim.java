@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.control;
 
-import com.blacklist.control.CameraReturn;
-import com.blacklist.control.CrystalAim;
 import com.blacklist.module.modules.combat.aura.AuraRotation;
 import com.blacklist.module.modules.combat.aura.GcdFilter;
 import com.blacklist.module.modules.combat.aura.HumanMotion;

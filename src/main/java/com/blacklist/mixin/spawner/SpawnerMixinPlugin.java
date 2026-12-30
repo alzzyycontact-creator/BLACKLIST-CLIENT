@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.loader.api.FabricLoader
- *  org.objectweb.asm.tree.ClassNode
- *  org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin
- *  org.spongepowered.asm.mixin.extensibility.IMixinInfo
- */
 package com.blacklist.mixin.spawner;
 
 import java.util.List;

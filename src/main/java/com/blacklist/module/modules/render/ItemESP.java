@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.ItemEspFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.protection.SignedBody;

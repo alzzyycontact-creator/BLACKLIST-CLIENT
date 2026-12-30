@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.dialog.DialogCommonData
- *  net.minecraft.dialog.type.Dialog
- *  net.minecraft.dialog.body.DialogBody
- *  net.minecraft.client.gui.screen.dialog.DialogScreen
- *  net.minecraft.screen.ScreenHandler
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.item.ItemStack
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.AbstractSignEditScreen
- *  net.minecraft.registry.Registries
- *  net.minecraft.component.type.ContainerComponent
- *  net.minecraft.component.type.LoreComponent
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.finding;
 
 import com.blacklist.mixin.bot.BotDialogAccessor;

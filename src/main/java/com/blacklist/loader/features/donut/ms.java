@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.Gson
- *  com.google.gson.GsonBuilder
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- *  com.blacklist.render.BlacklistLog
- *  com.mojang.serialization.JsonOps
- */
 package com.blacklist.loader.features.donut;
 
 import com.google.gson.Gson;
@@ -17,16 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklist.loader.features.donut.c;
-import com.blacklist.loader.features.donut.lw;
-import com.blacklist.loader.features.donut.m3;
-import com.blacklist.loader.features.donut.m7;
-import com.blacklist.loader.features.donut.md;
-import com.blacklist.loader.features.donut.mj;
-import com.blacklist.loader.features.donut.mn;
-import com.blacklist.loader.features.donut.mt;
-import com.blacklist.loader.features.donut.s;
-import com.blacklist.loader.features.donut.z;
 import com.blacklist.render.BlacklistLog;
 import com.mojang.serialization.JsonOps;
 import java.io.IOException;

@@ -1,20 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.systems.RenderSystem
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.client.render.VertexConsumer
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.JumpFX;
-import com.blacklist.render.Gpu;
-import com.blacklist.render.PreparedRenderType;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.SoftParticles;
-import com.blacklist.render.StagedVertexBuffer;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.LinkedHashMap;
 import java.util.Map;

@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.HudPlacement;
 
 public final class HudMoveMotion {
     private double G;

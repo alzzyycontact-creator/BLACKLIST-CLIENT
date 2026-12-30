@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.shaders.ShaderType
- *  net.fabricmc.loader.api.FabricLoader
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  org.lwjgl.opengl.GL31C
- */
 package com.blacklist.material;
 
-import com.blacklist.material.TerrainMaterials;
-import com.blacklist.material.TerrainVertexTags;
 import com.blacklist.render.BlacklistLog;
 import com.mojang.blaze3d.shaders.ShaderType;
 import java.io.IOException;

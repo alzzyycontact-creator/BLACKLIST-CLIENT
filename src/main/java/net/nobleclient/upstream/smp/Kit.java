@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
-import java.lang.MatchException;
-import java.lang.Object;
 import java.util.function.Predicate;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.PotionContentsComponent;
@@ -17,7 +12,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.ItemTags;
-import net.nobleclient.upstream.smp.Config;
 
 public final class Kit {
     private static final Role[] SORTED = new Role[]{Role.SWORD, Role.AXE, Role.GAPPLE, Role.PEARL, Role.WEB, Role.LAVA, Role.WATER, Role.STRENGTH, Role.SPEED};

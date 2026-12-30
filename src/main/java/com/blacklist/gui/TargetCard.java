@@ -1,34 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.render.entity.state.LivingEntityRenderState
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.EquipmentSlot
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.network.AbstractClientPlayerEntity
- *  net.minecraft.client.gui.PlayerSkinDrawer
- *  net.minecraft.client.gui.ScreenRect
- *  net.minecraft.entity.player.SkinTextures
- *  net.minecraft.client.render.entity.EntityRenderer
- *  org.joml.Matrix3x2fc
- *  org.joml.Quaternionf
- *  org.joml.Vector3f
- */
 package com.blacklist.gui;
 
 import com.blacklist.control.ControlServices;
-import com.blacklist.gui.ClickGui;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.BlacklistHud;
-import com.blacklist.gui.BlacklistTargetParticles;
 import com.blacklist.appearance.SkinOverrides;
 import com.blacklist.module.modules.render.HudModule;
 import com.blacklist.module.modules.render.TargetHUD;

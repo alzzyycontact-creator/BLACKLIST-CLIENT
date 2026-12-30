@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.Item
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.loader;
 
 import java.util.List;

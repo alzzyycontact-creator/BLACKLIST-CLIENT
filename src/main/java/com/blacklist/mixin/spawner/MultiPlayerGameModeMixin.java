@@ -1,32 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.util.Hand
- *  net.minecraft.util.ActionResult
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.screen.slot.SlotActionType
- *  net.minecraft.item.ItemPlacementContext
- *  net.minecraft.item.ItemStack
- *  net.minecraft.world.World
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.network.ClientPlayerInteractionManager
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.RealItemProtection;

@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.AutoCrystalFactory
- *  net.minecraft.entity.effect.StatusEffects
- *  net.minecraft.entity.EntityType
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Direction$Axis
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3i
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
- *  net.minecraft.entity.attribute.EntityAttributes
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraReturn;

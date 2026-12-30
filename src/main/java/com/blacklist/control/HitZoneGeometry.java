@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.control;
 
-import com.blacklist.control.InteractionGeometry;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.util.math.Box;

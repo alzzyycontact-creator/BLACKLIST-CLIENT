@@ -1,25 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.EffectCurve
- *  com.blacklist.render.ParticleContact$Hit
- *  com.blacklist.render.ParticleContact$Trace
- *  org.joml.Quaternionfc
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.gb;
-import com.blacklist.loader.features.render.gv;
-import com.blacklist.loader.features.render.h;
-import com.blacklist.loader.features.render.l;
-import com.blacklist.loader.features.render.r8;
-import com.blacklist.loader.features.render.rx;
-import com.blacklist.loader.features.render.wi;
 import com.blacklist.render.EffectCurve;
 import com.blacklist.render.ParticleContact;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Quaternionfc;
 

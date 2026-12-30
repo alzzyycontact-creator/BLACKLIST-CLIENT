@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.FlameHandFactory
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.util.Arm
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.HandFlames;
@@ -46,7 +36,7 @@ extends Module {
     public final NumberSetting turbulence = this.addSetting(FlameHands.r("Turbulence", "Random swirling motion", 0.3, 0.0, 1.0, 0.05));
     public final NumberSetting inertia = this.addSetting(FlameHands.r("Inertia Lag", "Response to camera and player movement", 0.5, 0.0, 1.0, 0.05));
     public final BooleanSetting onlyWhenHolding = this.addSetting(new BooleanSetting("Only When Holding", "Emit only from hands holding an item", false));
-    private final HandFlames T = s ? null : new com.blacklist.loader.features.render.r3();
+    private final HandFlames T = s ? null : new com.blacklist.loader.features.render.HandFlamesRuntime();
 
     private static NumberSetting r(final String string, String string2, double d, double d2, double d3, final double d4) {
         return new NumberSetting(string, string2, d, d2, d3, d4){

@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.Headwear
- *  com.blacklist.loader.Headwear$HornStyle
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.ShaderManager
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.Headwear;
@@ -23,8 +10,6 @@ import com.mojang.blaze3d.platform.DepthTestFunction;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;

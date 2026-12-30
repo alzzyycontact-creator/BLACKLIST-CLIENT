@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.BlockItem
- *  net.minecraft.item.ItemPlacementContext
- *  net.minecraft.block.BlockState
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Invoker
- */
 package com.blacklist.mixin.bot;
 
 import net.minecraft.item.BlockItem;

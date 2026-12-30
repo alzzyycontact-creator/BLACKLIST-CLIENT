@@ -1,16 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.ma;
-import com.blacklist.loader.features.donut.x;
 import com.blacklist.render.BlacklistLog;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.screen.ScreenHandler;

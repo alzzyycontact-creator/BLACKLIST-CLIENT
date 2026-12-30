@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.textures.GpuTexture
- */
 package com.blacklist.render;
 
-import com.blacklist.render.FontManager;
 import com.mojang.blaze3d.textures.GpuTexture;
 import java.util.Arrays;
 import java.util.Collections;

@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.bot.GlideModel
- *  com.blacklist.bot.GlideModel$Body
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.bot.GlideModel;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import net.minecraft.util.math.MathHelper;
 
 public final class x {

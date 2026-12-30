@@ -1,30 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.gui.cursor.StandardCursors
- *  net.minecraft.client.input.CharInput
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.Click
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.Element
- *  net.minecraft.client.gui.screen.option.OptionsScreen
- *  net.minecraft.client.realms.gui.screen.RealmsMainScreen
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen
- *  net.minecraft.client.gui.screen.world.SelectWorldScreen
- *  net.minecraft.client.gui.navigation.GuiNavigationType
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.control.KeyCodes;
-import com.blacklist.gui.ClickGui;
-import com.blacklist.gui.MainMenuLayout;
-import com.blacklist.gui.MenuServices;
 import com.blacklist.gui.menu.MenuEmotePreview;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import com.blacklist.gui.menu.CinematicLayout;
@@ -41,10 +18,8 @@ import com.blacklist.render.FontManager;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.MenuScene;
 import com.blacklist.render.RoundedUi;
-import com.blacklist.render.UiIcons;
 import com.blacklist.update.UpdateLayout;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.cursor.StandardCursors;
@@ -52,19 +27,14 @@ import net.minecraft.client.input.CharInput;
 import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.gui.Click;
 import net.minecraft.text.Text;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.Element;
 import net.minecraft.client.gui.screen.option.OptionsScreen;
-import net.minecraft.client.realms.gui.screen.RealmsMainScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.client.gui.navigation.GuiNavigationType;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class MainMenu
 extends Screen
 implements DashboardScreen, ClientInterfaceScreen {
@@ -115,7 +85,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         return MenuServices.customMenu();
     }
 
-    private long selectedOpened;
+    private final com.blacklist.gui.menu.LogoBalloonMotion logoBalloon = new com.blacklist.gui.menu.LogoBalloonMotion();
     private static boolean selectedDesign() { return true; }
 
     protected void init() {
@@ -137,7 +107,8 @@ implements DashboardScreen, ClientInterfaceScreen {
         this.h = designButton(this.client.getSession().getUsername(), false,
                 () -> this.client.setScreen(new OfflineAccountScreen(this, null)), left, bottom, Math.min(130, contentWidth / 2), 22);
         designButton("Quit", false, () -> this.client.scheduleStop(), left + Math.min(130, contentWidth / 2) + 8, bottom, 60, 22);
-        this.selectedOpened = System.nanoTime();
+        this.logoBalloon.layout(width, height);
+        this.logoBalloon.resetToAnchor();
     }
 
     private MainMenuButton designButton(String label, boolean primary, Runnable action, int x, int y, int w, int h) {
@@ -149,7 +120,8 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     private void renderSelectedDesign(DrawContext ctx, int mx, int my, float delta) {
-        com.blacklist.render.BrandMark.backdrop(ctx, width, height);
+        // Screen.renderWithTooltip already draws the historical MenuScene via MenuBackgroundMixin.
+        // Do not paint the selected-A purple backdrop over that original background.
         int left = Math.max(20, width * 65 / 1000);
         int contentWidth = Math.min(width - left * 2, Math.max(250, width * 52 / 100));
         com.blacklist.render.BrandMark.draw(ctx, left, height * 13 / 100, 36, 0xFFFFFFFF);
@@ -164,18 +136,14 @@ implements DashboardScreen, ClientInterfaceScreen {
             FontManager.uiDraw(ctx, "your own.", 0, 18, 0xFFF7F1FF, FontManager.Role.TITLE);
         } finally { ctx.getMatrices().popMatrix(); }
         if (height >= 300) FontManager.uiDraw(ctx, "Worlds, servers and your client. One workspace.", left, height * 52 / 100, 0xFFAFA1BF, FontManager.Role.HELP);
+        logoBalloon.layout(width, height);
+        logoBalloon.update(System.nanoTime(), this.l2());
         if (width >= 540) {
-            double t = (System.nanoTime() - selectedOpened) / 1e9;
-            int markWidth = Math.min(190, width * 20 / 100);
-            int x = Math.max(left + contentWidth + 14, width * 72 / 100 - markWidth / 2);
-            int y = height * 41 / 100;
-            if (MenuServices.preferences().motion) y += (int)Math.round(Math.sin(t * 1.4) * 3);
-            com.blacklist.render.BrandMark.draw(ctx, x, y, markWidth, 0xFFF6EFFF);
-            ctx.fill(x + 2, y + markWidth * 196 / 506 + 15, x + markWidth - 2, y + markWidth * 196 / 506 + 16, 0xFF6A428E);
+            com.blacklist.render.LogoBalloonRenderer.draw(ctx, logoBalloon, mx, my, this.l2());
         }
         FontManager.uiDraw(ctx, "BLACKLIST / CLIENT", left, height - 17, 0xFF84738F, FontManager.Role.HELP);
         super.render(ctx, mx, my, delta);
-        if (!firstFrameLogged) { firstFrameLogged = true; BlacklistLog.info("Menu", "Selected A home: real BL mark, native navigation, GUI-only photo scope"); }
+        if (!firstFrameLogged) { firstFrameLogged = true; BlacklistLog.info("Menu", "Home: historical waves, inflatable BL, native navigation, GUI-only photo scope"); }
     }
 
     protected void setInitialFocus() {
@@ -652,7 +620,15 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseClicked(Click click2, boolean bl) {
-        if (selectedDesign()) return super.mouseClicked(click2, bl);
+        if (selectedDesign()) {
+            // Native navigation retains priority; the decorative toy never swallows buttons.
+            if (super.mouseClicked(click2, bl)) return true;
+            if (width >= 540 && KeyCodes.button(click2) == 0 && logoBalloon.press(click2.x(), click2.y(), System.nanoTime())) {
+                this.blur();
+                return true;
+            }
+            return false;
+        }
         if (Boolean.getBoolean("blacklist.launch.sequence") && !this.C.active()) {
             this.b();
             return this.C.active();
@@ -691,7 +667,10 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseReleased(Click click2) {
-        if (selectedDesign()) return super.mouseReleased(click2);
+        if (selectedDesign()) {
+            if (KeyCodes.button(click2) == 0 && logoBalloon.release(System.nanoTime())) return true;
+            return super.mouseReleased(click2);
+        }
         if (KeyCodes.button(click2) == 0 && this.Q) {
             this.Q = false;
             this.b.release();
@@ -712,6 +691,10 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public boolean mouseDragged(Click click2, double d, double d2) {
+        if (selectedDesign()) {
+            return KeyCodes.button(click2) == 0 && logoBalloon.drag(click2.x(), click2.y(), System.nanoTime())
+                    || super.mouseDragged(click2, d, d2);
+        }
         this.b.pointer(click2.x(), click2.y());
         return this.b.held() || super.mouseDragged(click2, d, d2);
     }
@@ -729,6 +712,7 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public void removed() {
+        logoBalloon.resetToAnchor();
         if (!this.C.waiting()) {
             this.C.finish();
         }
@@ -736,6 +720,8 @@ implements DashboardScreen, ClientInterfaceScreen {
         this.b.release(!this.C.waiting());
         super.removed();
     }
+
+    com.blacklist.gui.menu.LogoBalloonMotion reviewBalloon() { return logoBalloon; }
 
     public boolean shouldCloseOnEsc() {
         return false;

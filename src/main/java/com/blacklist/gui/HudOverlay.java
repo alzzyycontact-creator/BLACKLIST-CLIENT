@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.minecraft.entity.EquipmentSlot
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.ChatScreen
- */
 package com.blacklist.gui;
 
 import com.blacklist.bot.AnchorHunter;
@@ -19,13 +6,6 @@ import com.blacklist.bot.AutoBuilder;
 import com.blacklist.bot.BotPanel;
 import com.blacklist.bot.ElytraPilot;
 import com.blacklist.config.UiState;
-import com.blacklist.gui.HudEditorScreen;
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.HudRenderFeature;
-import com.blacklist.gui.HudServices;
-import com.blacklist.gui.BlacklistHud;
-import com.blacklist.gui.ModuleListCard;
-import com.blacklist.gui.TargetCard;
 import com.blacklist.module.LegitMode;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.render.HudModule;

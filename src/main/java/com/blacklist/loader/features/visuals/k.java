@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.ArmourVisibility
- *  com.blacklist.loader.AspectTransform
- *  com.blacklist.loader.CameraSmoothing
- *  com.blacklist.loader.FeatureBundle
- *  com.blacklist.loader.FpsDisplay
- *  com.blacklist.loader.FreelookOrbit
- *  com.blacklist.loader.ItemPoseModel
- *  com.blacklist.loader.ParticleGrouping
- *  com.blacklist.loader.PulseRings
- *  com.blacklist.loader.SidebarLines
- *  com.blacklist.loader.ZoomMotion
- */
 package com.blacklist.loader.features.visuals;
 
 import com.blacklist.loader.ArmourVisibility;
@@ -27,16 +11,6 @@ import com.blacklist.loader.ParticleGrouping;
 import com.blacklist.loader.PulseRings;
 import com.blacklist.loader.SidebarLines;
 import com.blacklist.loader.ZoomMotion;
-import com.blacklist.loader.features.visuals.e;
-import com.blacklist.loader.features.visuals.f;
-import com.blacklist.loader.features.visuals.m;
-import com.blacklist.loader.features.visuals.o;
-import com.blacklist.loader.features.visuals.p;
-import com.blacklist.loader.features.visuals.q;
-import com.blacklist.loader.features.visuals.t;
-import com.blacklist.loader.features.visuals.w;
-import com.blacklist.loader.features.visuals.x;
-import com.blacklist.loader.features.visuals.y;
 
 public final class k
 implements FeatureBundle {

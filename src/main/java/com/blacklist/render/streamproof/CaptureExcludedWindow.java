@@ -1,36 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sun.jna.Function
- *  com.sun.jna.Memory
- *  com.sun.jna.Platform
- *  com.sun.jna.Pointer
- *  com.sun.jna.platform.win32.GDI32
- *  com.sun.jna.platform.win32.Kernel32
- *  com.sun.jna.platform.win32.User32
- *  com.sun.jna.platform.win32.WinDef$HBITMAP
- *  com.sun.jna.platform.win32.WinDef$HDC
- *  com.sun.jna.platform.win32.WinDef$HINSTANCE
- *  com.sun.jna.platform.win32.WinDef$HMODULE
- *  com.sun.jna.platform.win32.WinDef$HWND
- *  com.sun.jna.platform.win32.WinDef$LRESULT
- *  com.sun.jna.platform.win32.WinDef$POINT
- *  com.sun.jna.platform.win32.WinGDI$BITMAPINFO
- *  com.sun.jna.platform.win32.WinNT$HANDLE
- *  com.sun.jna.platform.win32.WinUser$BLENDFUNCTION
- *  com.sun.jna.platform.win32.WinUser$SIZE
- *  com.sun.jna.platform.win32.WinUser$WNDCLASSEX
- *  com.sun.jna.platform.win32.WinUser$WindowProc
- *  com.sun.jna.ptr.IntByReference
- *  com.sun.jna.ptr.PointerByReference
- *  org.lwjgl.glfw.GLFWNativeWin32
- *  org.lwjgl.system.MemoryUtil
- */
 package com.blacklist.render.streamproof;
 
 import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.streamproof.OverlayWindow;
 import com.sun.jna.Function;
 import com.sun.jna.Memory;
 import com.sun.jna.Platform;

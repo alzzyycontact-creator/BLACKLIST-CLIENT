@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.ChamsFactory
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.Frustum
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.protection.SignedBody;
@@ -67,7 +58,7 @@ extends Module {
         this.styleOpacity = this.addSetting(new NumberSetting("Style Opacity", "Style strength over the model", 0.85, 0.0, 1.0, 0.05));
         this.patternScale = this.addSetting(new NumberSetting("Pattern Scale", "Pattern cells per skin area; higher is finer", 1.0, 0.25, 4.0, 0.05));
         this.m = new ChamsModels.Settings(this.p, this.f, this.F, this.k, this.appearance, this.l, this.d, this.style, this.styleOpacity, this.patternScale, this.H);
-        this.U = G ? null : new com.blacklist.loader.features.render.rr();
+        this.U = G ? null : new com.blacklist.loader.features.render.ChamsModelsRuntime();
         L = this;
         for (Setting setting2 : List.of(this.W, this.Y, this.O, this.A, this.v, this.T, this.r, this.z)) {
             setting2.visibleWhen(() -> false);

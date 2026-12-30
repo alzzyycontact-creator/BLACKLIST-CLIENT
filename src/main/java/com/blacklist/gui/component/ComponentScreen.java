@@ -1,18 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.input.CharInput
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.Click
- *  net.minecraft.text.Text
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.gui.component;
 
 import com.blacklist.control.KeyCodes;
 import com.blacklist.gui.ClientInterfaceScreen;
-import com.blacklist.gui.component.Component;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.input.CharInput;

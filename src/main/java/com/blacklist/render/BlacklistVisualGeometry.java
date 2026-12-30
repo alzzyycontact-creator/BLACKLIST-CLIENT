@@ -1,29 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.BlendFunction
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.render.RenderSetup
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumer
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- */
 package com.blacklist.render;
 
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.RenderBatch;
-import com.blacklist.render.ShaderManager;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;

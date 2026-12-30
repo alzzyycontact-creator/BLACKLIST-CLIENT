@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.mapart;
 
-import com.blacklist.mapart.Mapart;
-import com.blacklist.mapart.MapartImage;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.render.BlacklistLog;
 import java.util.Objects;

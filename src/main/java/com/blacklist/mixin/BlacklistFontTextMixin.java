@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.font.TextRenderer
- *  net.minecraft.text.StringVisitable
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.ModifyVariable
- */
 package com.blacklist.mixin;
 
 import com.blacklist.appearance.DisplayNames;

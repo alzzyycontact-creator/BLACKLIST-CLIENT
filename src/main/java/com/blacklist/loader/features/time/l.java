@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.TimeTransform
- */
 package com.blacklist.loader.features.time;
 
 import com.blacklist.loader.TimeTransform;

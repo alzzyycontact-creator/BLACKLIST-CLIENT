@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render.roblox;
 
-import com.blacklist.render.roblox.KorbloxLook;
 
 public interface RobloxAvatar {
     public static final int HEAD_SHOWN = 0;

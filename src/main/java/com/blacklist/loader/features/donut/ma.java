@@ -1,38 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonArray
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.blacklist.control.KeyCodes
- *  com.blacklist.module.modules.player.FakeSpawner
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.spawner.RealItemProtection
- *  com.blacklist.spawner.SpawnerFeedback
- *  com.blacklist.spawner.SpawnerFiles
- *  com.blacklist.spawner.SpawnerKind
- *  com.blacklist.spawner.VisibleBoneStacks
- *  it.unimi.dsi.fastutil.longs.Long2ObjectMap
- *  it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap
- *  it.unimi.dsi.fastutil.longs.LongOpenHashSet
- *  it.unimi.dsi.fastutil.longs.LongSet
- *  it.unimi.dsi.fastutil.longs.LongSets
- */
 package com.blacklist.loader.features.donut;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.blacklist.control.KeyCodes;
-import com.blacklist.loader.features.donut.a;
-import com.blacklist.loader.features.donut.b;
-import com.blacklist.loader.features.donut.l2;
-import com.blacklist.loader.features.donut.lf;
-import com.blacklist.loader.features.donut.lu;
-import com.blacklist.loader.features.donut.m9;
-import com.blacklist.loader.features.donut.mc;
-import com.blacklist.loader.features.donut.w;
 import com.blacklist.module.modules.player.FakeSpawner;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.spawner.RealItemProtection;
@@ -46,8 +17,6 @@ import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import it.unimi.dsi.fastutil.longs.LongSets;
 import java.io.IOException;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;

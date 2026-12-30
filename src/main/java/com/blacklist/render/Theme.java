@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.ModuleRowStyle;
 
 public final class Theme {
     public static final int DEFAULT_ACCENT = 0xFF9B5CFF;

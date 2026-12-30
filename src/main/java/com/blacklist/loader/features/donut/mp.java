@@ -1,31 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.rig.RigMode
- *  com.blacklist.rig.RigTable
- *  com.blacklist.rig.log.CardEventLog
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.c;
-import com.blacklist.loader.features.donut.lh;
-import com.blacklist.loader.features.donut.lm;
-import com.blacklist.loader.features.donut.lw;
-import com.blacklist.loader.features.donut.ly;
-import com.blacklist.loader.features.donut.m2;
-import com.blacklist.loader.features.donut.m3;
-import com.blacklist.loader.features.donut.m7;
-import com.blacklist.loader.features.donut.m8;
-import com.blacklist.loader.features.donut.mb;
-import com.blacklist.loader.features.donut.md;
-import com.blacklist.loader.features.donut.mj;
-import com.blacklist.loader.features.donut.ml;
-import com.blacklist.loader.features.donut.mn;
-import com.blacklist.loader.features.donut.mt;
-import com.blacklist.loader.features.donut.mz;
-import com.blacklist.loader.features.donut.s;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.rig.RigMode;
 import com.blacklist.rig.RigTable;
@@ -36,8 +10,6 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Reader;
 import java.io.Writer;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;

@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.visuals.SidebarFactory
- *  net.minecraft.text.Text
- *  net.minecraft.text.Style
- *  net.minecraft.scoreboard.ScoreboardObjective
- *  net.minecraft.scoreboard.Team
- *  net.minecraft.scoreboard.Scoreboard
- *  net.minecraft.scoreboard.ScoreboardCriterion
- *  net.minecraft.scoreboard.ScoreboardCriterion$RenderType
- *  net.minecraft.text.TextColor
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.scoreboard.ScoreboardDisplaySlot
- *  net.minecraft.scoreboard.ScoreAccess
- *  net.minecraft.scoreboard.ScoreHolder
- *  net.minecraft.scoreboard.number.BlankNumberFormat
- *  net.minecraft.scoreboard.number.NumberFormat
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.loader.SidebarLines;

@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  net.minecraft.client.gui.hud.ChatHudLine$Visible
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.hud.ChatHud$Backend
- *  net.minecraft.client.gui.screen.ChatScreen
- *  net.minecraft.text.OrderedText
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.GuiAnimation;

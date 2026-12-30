@@ -1,15 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.GuiSounds;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.BlacklistHud;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
 import com.blacklist.gui.component.SettingControl;

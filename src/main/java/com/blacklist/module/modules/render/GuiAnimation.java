@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.client.option.Perspective
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.CameraState;

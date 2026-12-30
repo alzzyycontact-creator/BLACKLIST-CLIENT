@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.KillFxFactory
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.KillFinishers;

@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.loader;
 
 import com.blacklist.bot.AreaMiner;

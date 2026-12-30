@@ -1,23 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.render.RenderTickCounter
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.ClickGui;
-import com.blacklist.gui.HudEditorScreen;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.HudServices;
-import com.blacklist.gui.BlacklistHud;
 import com.blacklist.cosmetic.Pets;
 import com.blacklist.render.Animation;
 import com.blacklist.render.ColorUtil;

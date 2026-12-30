@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.WingsFactory
- *  net.minecraft.client.render.entity.state.BipedEntityRenderState
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.ControlServices;
@@ -51,7 +42,7 @@ extends Module {
     private static final boolean K;
     private static Supplier<WingPair> N;
     private static Supplier<WingPair> S;
-    private final WingPair p = K ? null : new com.blacklist.loader.features.render.rg();
+    private final WingPair p = K ? null : new com.blacklist.loader.features.render.WingPairRuntime();
 
     public Wings() {
         super("Wings", "Wear glowing wings or Ender Dragon wings", Category.VISUALS, -1);

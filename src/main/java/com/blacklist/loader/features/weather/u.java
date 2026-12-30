@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.WeatherEffect
- */
 package com.blacklist.loader.features.weather;
 
 import com.blacklist.loader.WeatherEffect;

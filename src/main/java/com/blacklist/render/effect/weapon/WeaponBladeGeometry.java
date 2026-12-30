@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- */
 package com.blacklist.render.effect.weapon;
 
 import java.util.List;

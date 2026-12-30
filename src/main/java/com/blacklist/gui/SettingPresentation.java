@@ -1,11 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
 import com.blacklist.bot.BotPanel;
-import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.SkyControls;
 import com.blacklist.cosmetic.CryptoPets;
 import com.blacklist.cosmetic.CrystalChams;
 import com.blacklist.cosmetic.Pets;

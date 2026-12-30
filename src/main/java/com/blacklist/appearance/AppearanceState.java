@@ -1,15 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- */
 package com.blacklist.appearance;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.blacklist.appearance.CosmeticState;
 
 public record AppearanceState(String skin, String cape, boolean slim, boolean hideCape, String name, JsonObject cosmetics) {
     public static final AppearanceState EMPTY = new AppearanceState("", "", false, false, "", new JsonObject());

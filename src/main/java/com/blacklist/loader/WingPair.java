@@ -1,15 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.BipedEntityRenderState
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.client.util.math.MatrixStack
- *  org.joml.Matrix4f
- */
 package com.blacklist.loader;
 
-import com.blacklist.loader.MenuPicture;
 import com.blacklist.render.Render3D;
 import com.blacklist.render.RenderBatch;
 import java.util.function.Predicate;

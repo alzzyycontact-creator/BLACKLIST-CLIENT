@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.block.Block
- *  net.minecraft.block.BlockState
- *  net.minecraft.state.StateManager
- *  net.minecraft.state.property.Property
- *  net.minecraft.util.Identifier
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.bot;
 
-import com.blacklist.bot.Schematic;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.block.Block;

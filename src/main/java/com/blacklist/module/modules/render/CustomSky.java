@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.CustomSkyFactory
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.world.dimension.DimensionType$Skybox
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.block.enums.CameraSubmersionType
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.CustomSkyPass;
@@ -34,7 +24,7 @@ extends Module {
     private static Supplier<CustomSkyPass> w;
     private static Supplier<CustomSkyPass> s;
     private static CustomSky K;
-    private final CustomSkyPass l = F ? null : new com.blacklist.loader.features.render.rn();
+    private final CustomSkyPass l = F ? null : new com.blacklist.loader.features.render.CustomSkyPassRuntime();
     private final ModeSetting g = this.addSetting(new ModeSetting("Sky Style", "World sky effect", "Nebula", "Nebula", "Ocean", "Blacklist Flag"));
     private final NumberSetting h = this.addSetting(new NumberSetting("Animation Speed", "Effect motion speed; zero freezes it", 0.5, 0.0, 2.0, 0.1));
     private final BooleanSetting R = this.addSetting(new BooleanSetting("Stars", "Keep a star field visible in the custom sky", true));

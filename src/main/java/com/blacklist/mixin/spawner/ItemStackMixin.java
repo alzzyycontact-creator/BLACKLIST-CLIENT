@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.Item$TooltipContext
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.tooltip.TooltipType
- *  net.minecraft.text.Text
- *  net.minecraft.component.DataComponentTypes
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.spawner.RealItemProtection;

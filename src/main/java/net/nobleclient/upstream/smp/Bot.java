@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
-import java.lang.Integer;
-import java.lang.MatchException;
-import java.lang.Math;
-import java.lang.Object;
-import java.lang.String;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -17,7 +9,6 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Predicate;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.FluidBlock;
@@ -53,14 +44,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Position;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.Vec3i;
-import net.nobleclient.upstream.smp.Aim;
-import net.nobleclient.upstream.smp.Config;
-import net.nobleclient.upstream.smp.Controls;
-import net.nobleclient.upstream.smp.Host;
-import net.nobleclient.upstream.smp.Kit;
-import net.nobleclient.upstream.smp.Nav;
-import net.nobleclient.upstream.smp.Pearls;
-import net.nobleclient.upstream.smp.Tasks;
 
 public final class Bot {
     private static final Kit.Role[] POTIONS = new Kit.Role[]{Kit.Role.STRENGTH, Kit.Role.SPEED, Kit.Role.FIRE_RES};

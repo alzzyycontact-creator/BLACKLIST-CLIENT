@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.item.ItemModelManager
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.ItemEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.render.entity.ItemEntityRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.ModifyArg
- */
 package com.blacklist.mixin.rig;
 
 import com.blacklist.rig.RigHooks;

@@ -1,26 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.Swings
- *  com.blacklist.loader.KnifeKind
- *  com.blacklist.loader.KnifeSkins
- *  com.blacklist.loader.KnifeSkins$Look
- *  com.blacklist.module.modules.render.SwordModels
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.control.Swings;
 import com.blacklist.loader.KnifeKind;
 import com.blacklist.loader.KnifeSkins;
-import com.blacklist.loader.features.render.bb;
-import com.blacklist.loader.features.render.be;
-import com.blacklist.loader.features.render.e;
-import com.blacklist.loader.features.render.gn;
-import com.blacklist.loader.features.render.go;
-import com.blacklist.loader.features.render.j;
-import com.blacklist.loader.features.render.rc;
 import com.blacklist.module.modules.render.SwordModels;
 import com.blacklist.render.BlacklistLog;
 import java.util.HashSet;

@@ -1,16 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.render.kill;
 
 import com.blacklist.cosmetic.SahurMesh;
-import com.blacklist.render.kill.TungTungMesh;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;

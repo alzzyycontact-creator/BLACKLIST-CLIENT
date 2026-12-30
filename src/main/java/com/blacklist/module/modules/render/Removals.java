@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.RemovalFactory
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.RemovalPolicy;
@@ -112,7 +106,7 @@ extends Module {
     }
 
     private static RemovalPolicy m() {
-        return b ? (h == null ? null : h.get()) : com.blacklist.loader.features.render.w4.B;
+        return b ? (h == null ? null : h.get()) : com.blacklist.loader.features.render.RemovalPolicyRuntime.B;
     }
 
     public static void useStreamedPolicy(Supplier<RemovalPolicy> supplier) {

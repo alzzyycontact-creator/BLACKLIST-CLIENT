@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.render.roblox;
 
 public record KorbloxLook(int legs, int hip, int tip, float glow, float length, float thickness) {

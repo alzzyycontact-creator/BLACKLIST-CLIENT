@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.sun.jna.platform.win32.Kernel32
- *  com.sun.jna.platform.win32.WinBase
- *  com.sun.jna.platform.win32.WinNT$HANDLE
- *  com.sun.jna.ptr.IntByReference
- */
 package com.blacklist.discord;
 
 import com.sun.jna.platform.win32.Kernel32;

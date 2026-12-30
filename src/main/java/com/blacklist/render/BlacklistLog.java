@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.slf4j.Logger
- *  org.slf4j.LoggerFactory
- *  org.slf4j.helpers.FormattingTuple
- *  org.slf4j.helpers.MessageFormatter
- */
 package com.blacklist.render;
 
 import com.blacklist.platform.ClientVersion;

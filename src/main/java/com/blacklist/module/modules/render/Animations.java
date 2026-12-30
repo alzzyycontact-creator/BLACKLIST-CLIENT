@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  com.blacklist.loader.features.render.AnimationsFactory
- *  net.minecraft.util.Arm
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.render;
 
 import com.google.gson.JsonObject;
@@ -60,7 +50,7 @@ extends Module {
     private final NumberSetting W = this.G("Spin Speed", "Continuous spin speed", 3.6, 0.2, 12.0, 0.1);
     private final BooleanSetting P = this.M("Slow", "Override local hand swing duration", false);
     private final NumberSetting v = this.G("Speed", "Swing duration in ticks", 12.0, 1.0, 50.0, 1.0);
-    private final SwingPose C = M ? null : new com.blacklist.loader.features.render.g_();
+    private final SwingPose C = M ? null : new com.blacklist.loader.features.render.SwingPoseRuntime();
     private static Animations Y;
 
     public Animations() {

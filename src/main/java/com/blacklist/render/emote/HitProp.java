@@ -1,14 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.render.emote;
 
-import com.blacklist.render.emote.EmoteCatalog;
-import com.blacklist.render.emote.Vape;
-import com.blacklist.render.emote.Yart;
 import net.minecraft.client.util.math.MatrixStack;
 
 public enum HitProp {

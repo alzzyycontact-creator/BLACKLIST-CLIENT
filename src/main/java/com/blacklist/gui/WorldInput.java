@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.input.CharInput
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.input.MouseInput
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui;
 
 import java.util.Arrays;

@@ -1,22 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.automation.AutoTunnelFactory
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Vec3i
- *  net.minecraft.util.math.Vec2f
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.world;
 
 import com.blacklist.control.InteractionController;
-import com.blacklist.world.NativeMining;
-import com.blacklist.world.TunnelMotion;
-import com.blacklist.world.WorldAutomation;
 import com.blacklist.loader.TunnelDig;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;

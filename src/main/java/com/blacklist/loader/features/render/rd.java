@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.r6;
-import com.blacklist.loader.features.render.wp;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;

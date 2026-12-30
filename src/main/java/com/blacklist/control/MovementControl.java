@@ -1,20 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.option.KeyBinding
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.option.GameOptions
- *  net.minecraft.client.util.InputUtil$Key
- *  net.minecraft.client.util.InputUtil$Type
- *  org.lwjgl.glfw.GLFW
- */
 package com.blacklist.control;
 
-import com.blacklist.control.ControlServices;
-import com.blacklist.control.KeyCodes;
 import com.blacklist.module.Module;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.util.math.Vec3d;

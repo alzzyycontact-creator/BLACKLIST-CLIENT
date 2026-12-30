@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.RotationController
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.control.RotationController;

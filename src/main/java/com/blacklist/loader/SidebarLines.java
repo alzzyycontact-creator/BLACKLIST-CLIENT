@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.text.Text
- */
 package com.blacklist.loader;
 
 import java.util.List;

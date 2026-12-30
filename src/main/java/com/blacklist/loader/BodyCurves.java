@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.entity.PlayerLikeEntity
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.client.model.ModelPart
- */
 package com.blacklist.loader;
 
 import net.minecraft.client.render.entity.state.PlayerEntityRenderState;

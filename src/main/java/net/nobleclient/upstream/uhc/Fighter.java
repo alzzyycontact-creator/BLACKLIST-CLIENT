@@ -1,15 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
-import java.lang.Double;
-import java.lang.Float;
-import java.lang.Integer;
-import java.lang.Math;
-import java.lang.Object;
-import java.lang.Runnable;
-import java.lang.String;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -59,19 +49,6 @@ import net.minecraft.util.math.Vec3i;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.RaycastContext;
-import net.nobleclient.upstream.uhc.Action;
-import net.nobleclient.upstream.uhc.BotConfig;
-import net.nobleclient.upstream.uhc.BowAim;
-import net.nobleclient.upstream.uhc.FightLog;
-import net.nobleclient.upstream.uhc.HeuristicPolicy;
-import net.nobleclient.upstream.uhc.HumanAim;
-import net.nobleclient.upstream.uhc.Items;
-import net.nobleclient.upstream.uhc.Obs;
-import net.nobleclient.upstream.uhc.ParamsFile;
-import net.nobleclient.upstream.uhc.Policy;
-import net.nobleclient.upstream.uhc.Skill;
-import net.nobleclient.upstream.uhc.Style;
-import net.nobleclient.upstream.uhc.UhcBotMod;
 
 public class Fighter {
     public static final double REACH = 3.0;

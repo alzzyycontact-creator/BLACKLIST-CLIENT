@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.text.StyleSpriteSource
- *  net.minecraft.text.StyleSpriteSource$Font
- *  net.minecraft.text.Text
- *  net.minecraft.text.Style
- *  net.minecraft.util.Identifier
- *  net.minecraft.text.TextVisitFactory
- *  net.minecraft.text.MutableText
- *  net.minecraft.text.TextColor
- */
 package com.blacklist.appearance;
 
 import java.util.Locale;

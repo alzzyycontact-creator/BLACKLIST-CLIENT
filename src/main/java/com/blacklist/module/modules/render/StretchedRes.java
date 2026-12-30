@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.visuals.AspectFactory
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.AspectTransform;

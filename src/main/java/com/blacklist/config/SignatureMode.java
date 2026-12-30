@@ -1,17 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.Gson
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- */
 package com.blacklist.config;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.blacklist.config.SettingValues;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.render.ChinaHat;
 import com.blacklist.module.modules.render.CustomSky;

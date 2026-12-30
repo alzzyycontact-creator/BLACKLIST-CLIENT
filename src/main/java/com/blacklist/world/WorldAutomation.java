@@ -1,19 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.world;
 
 import com.blacklist.control.CameraState;
 import com.blacklist.control.InteractionController;
 import com.blacklist.control.RotationController;
-import com.blacklist.world.NativeMining;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;

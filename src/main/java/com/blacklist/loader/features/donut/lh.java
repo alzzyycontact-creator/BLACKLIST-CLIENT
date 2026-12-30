@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.m3;
-import com.blacklist.loader.features.donut.t;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;

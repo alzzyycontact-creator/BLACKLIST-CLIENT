@@ -1,24 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.Items
- *  net.minecraft.world.BlockView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.registry.tag.FluidTags
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.material;
 
-import com.blacklist.material.DropletRenderer;
-import com.blacklist.material.RealisticWater;
-import com.blacklist.material.TerrainMaterials;
 import com.blacklist.render.BlacklistLog;
 import java.util.Arrays;
 import java.util.HashMap;

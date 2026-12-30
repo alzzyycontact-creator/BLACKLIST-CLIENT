@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.ModuleInspector;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.SectionHeading;
 import com.blacklist.gui.component.SettingControl;

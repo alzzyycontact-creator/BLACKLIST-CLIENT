@@ -1,37 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CameraReturn
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.CameraState$Owner
- *  com.blacklist.control.CombatAim
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.CombatPortSupport
- *  com.blacklist.control.CrystalAim
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.InteractionGeometry
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.ServerRules
- *  com.blacklist.loader.MaceAssist
- *  com.blacklist.loader.MaceAssist$Host
- *  com.blacklist.mixin.CombatLocalPlayerAccessor
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.combat.aura.AuraRaycast
- *  com.blacklist.module.modules.combat.aura.AuraRotation
- *  com.blacklist.module.modules.combat.aura.FunTimeRotation
- *  com.blacklist.module.modules.combat.aura.LegitRotation
- *  com.blacklist.module.modules.combat.aura.MatrixRotation
- *  com.blacklist.module.modules.combat.aura.PolarRotation
- *  com.blacklist.module.modules.combat.aura.RotationMath
- *  com.blacklist.module.modules.combat.aura.RotationMode
- *  com.blacklist.module.modules.combat.aura.SlothRotation
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.ModeSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.CameraReturn;
@@ -45,8 +11,6 @@ import com.blacklist.control.InteractionGeometry;
 import com.blacklist.control.RotationController;
 import com.blacklist.control.ServerRules;
 import com.blacklist.loader.MaceAssist;
-import com.blacklist.loader.features.combat.e;
-import com.blacklist.loader.features.combat.sy;
 import com.blacklist.mixin.CombatLocalPlayerAccessor;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.aura.AuraRaycast;

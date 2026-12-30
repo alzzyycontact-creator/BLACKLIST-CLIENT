@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.HoverTotemFactory
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;
@@ -12,7 +5,6 @@ import com.blacklist.loader.TotemHover;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.combat.AutoTotem;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.BlacklistLog;
@@ -76,7 +68,7 @@ extends Module {
         if (c) {
             return b == null ? null : b.get();
         }
-        return com.blacklist.loader.features.combat.su.J;
+        return com.blacklist.loader.features.combat.TotemHoverRuntime.J;
     }
 
     public static void useStreamedHover(Supplier<TotemHover> supplier) {

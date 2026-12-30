@@ -1,17 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.render;
 
 import com.blacklist.gui.MainMenuLayout;
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.StartupBrandTexture;
-import com.blacklist.render.StartupPresentation;
-import com.blacklist.render.StartupTransition;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 

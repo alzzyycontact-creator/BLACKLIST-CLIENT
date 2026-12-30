@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.PendingUpdateManager
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Accessor
- */
 package com.blacklist.mixin.rig;
 
 import net.minecraft.client.world.ClientWorld;

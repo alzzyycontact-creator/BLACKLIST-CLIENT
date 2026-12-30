@@ -1,20 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.Headwear$Accessory
- *  com.blacklist.render.GeometrySink
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.Headwear;
-import com.blacklist.loader.features.render.gg;
-import com.blacklist.loader.features.render.s;
 import com.blacklist.render.GeometrySink;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.List;
 import org.joml.Matrix4f;

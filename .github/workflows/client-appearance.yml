@@ -1,4 +1,4 @@
-name: BlackList selected A GUI and real logo
+name: BlackList balloon and client regression
 on:
   push:
     branches: [arena/43e500b0-blacklist-client]
@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
+      - name: Verify source hygiene
+        run: python3 tools/cleanup_client_sources.py --check
       - name: Build and run all JUnit tests
         run: |
           set -o pipefail
@@ -65,12 +67,14 @@ jobs:
               print(f'{label}={sha}',flush=True)
               with open(os.environ['GITHUB_OUTPUT'],'a') as out: out.write(f'{label}={sha}\n')
           for label,path in [('buildlog','appearance-build.log'),('clientlog','appearance-client.log'),('pixels','appearance-pixels.log'),('video','appearance-review.mp4')]: store(label,path)
+          jars=[p for p in Path('build/libs').glob('*.jar') if not p.name.endswith('-sources.jar')]
+          if len(jars)==1: store('jar',jars[0])
           with tarfile.open('/tmp/appearance-evidence.tgz','w:gz') as tar:
               for image in Path('run/screenshots').glob('appearance-*.png'): tar.add(image,arcname='screenshots/'+image.name)
-              for receipt in Path('run/screenshots/appearance-frames').glob('*-bounds.txt'): tar.add(receipt,arcname='geometry/'+receipt.name)
+              for receipt in Path('run/screenshots/appearance-frames').glob('*.txt'): tar.add(receipt,arcname='geometry/'+receipt.name)
               for xml in Path('build/test-results/test').glob('TEST-*.xml'): tar.add(xml,arcname='junit/'+xml.name)
           store('screenshots','/tmp/appearance-evidence.tgz')
           PY
-      - name: 'Evidence build=${{ steps.evidence.outputs.buildlog }} client=${{ steps.evidence.outputs.clientlog }} pixels=${{ steps.evidence.outputs.pixels }} video=${{ steps.evidence.outputs.video }} screenshots=${{ steps.evidence.outputs.screenshots }}'
+      - name: 'Evidence build=${{ steps.evidence.outputs.buildlog }} client=${{ steps.evidence.outputs.clientlog }} pixels=${{ steps.evidence.outputs.pixels }} video=${{ steps.evidence.outputs.video }} screenshots=${{ steps.evidence.outputs.screenshots }} jar=${{ steps.evidence.outputs.jar }}'
         if: always()
         run: echo 'Evidence pointers; no production deployment or other branch write.'

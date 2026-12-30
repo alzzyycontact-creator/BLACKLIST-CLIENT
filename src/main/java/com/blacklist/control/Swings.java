@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.component.type.PiercingWeaponComponent
- *  net.minecraft.component.type.SwingAnimationComponent
- *  net.minecraft.util.Hand
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.network.ClientPlayerInteractionManager
- *  net.minecraft.component.DataComponentTypes
- *  org.jspecify.annotations.Nullable
- */
 package com.blacklist.control;
 
 import net.minecraft.component.type.PiercingWeaponComponent;

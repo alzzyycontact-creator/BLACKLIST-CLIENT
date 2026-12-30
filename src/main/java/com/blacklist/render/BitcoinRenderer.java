@@ -1,30 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.RenderSetup
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.resource.ResourceManager
- *  org.joml.Matrix4f
- *  org.joml.Quaternionfc
- */
 package com.blacklist.render;
 
 import com.blacklist.cosmetic.BitcoinMesh;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.Render3D;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.ShaderManager;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;
 import com.mojang.blaze3d.vertex.VertexFormat;

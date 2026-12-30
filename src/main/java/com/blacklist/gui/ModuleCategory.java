@@ -1,16 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
 import com.blacklist.bot.BotPanel;
 import com.blacklist.config.MenuPreferences;
-import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.ModuleSearch;
-import com.blacklist.gui.SkyControls;
-import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.finding.BaseFinder;
 import com.blacklist.module.modules.finding.SpawnerFinder;
 import com.blacklist.module.modules.bot.NobleBotModule;
 import com.blacklist.module.modules.player.FakeScoreboard;

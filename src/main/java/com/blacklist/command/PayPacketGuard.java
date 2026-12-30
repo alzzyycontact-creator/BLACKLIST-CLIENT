@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.network.packet.c2s.play.ChatMessageC2SPacket
- *  net.minecraft.network.packet.c2s.play.CommandExecutionC2SPacket
- *  net.minecraft.network.packet.c2s.play.ChatCommandSignedC2SPacket
- */
 package com.blacklist.command;
 
-import com.blacklist.command.PayCommand;
-import java.lang.runtime.SwitchBootstraps;
-import java.util.Objects;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.c2s.play.ChatMessageC2SPacket;
 import net.minecraft.network.packet.c2s.play.CommandExecutionC2SPacket;

@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.rig.RigTable
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.l_;
-import com.blacklist.loader.features.donut.md;
 import com.blacklist.rig.RigTable;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

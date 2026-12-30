@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.ToolSwitch
- *  com.blacklist.loader.ToolSwitch$Host
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.loader.ToolSwitch;
-import com.blacklist.loader.features.automation.w;
 import java.util.ArrayList;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;

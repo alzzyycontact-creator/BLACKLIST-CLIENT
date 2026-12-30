@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.discord;
 
-import com.blacklist.discord.DiscordAccount;
 
 public record DiscordLink(State state, DiscordAccount account) {
     private static volatile DiscordLink current = new DiscordLink(State.OFF, null);

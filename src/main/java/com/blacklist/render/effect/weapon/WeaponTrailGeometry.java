@@ -1,14 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.render.effect.weapon;
 
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.TrailGeometry;
-import com.blacklist.render.effect.weapon.WeaponTrailHistory;
 import java.util.List;
 import net.minecraft.util.math.Vec3d;
 

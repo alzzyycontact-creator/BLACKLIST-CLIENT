@@ -1,17 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.BlacklistSkyFactory
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.block.enums.CameraSubmersionType
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.BlacklistSkyPass;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.render.CustomSky;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ColorSetting;
 import com.blacklist.module.setting.ModeSetting;
@@ -40,7 +31,7 @@ extends Module {
     private final BooleanSetting A = this.addSetting(new BooleanSetting("Theme Color", "Use the client accent", true));
     private final ColorSetting D = this.addSetting(new ColorSetting("Custom Color", "Sky tint", -1));
     private final NumberSetting N = this.T("Lightning Rate", "How often lightning strikes", 1.0, 0.25, 3.0, 0.05);
-    private final BlacklistSkyPass S = k ? null : new com.blacklist.loader.features.render.gw();
+    private final BlacklistSkyPass S = k ? null : new com.blacklist.loader.features.render.BlacklistSkyPassRuntime();
     private int p = -1;
     private Object R;
     private String u;

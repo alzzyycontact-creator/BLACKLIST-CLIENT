@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
- *  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.render.state.WorldRenderState
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.render;
 
 import com.blacklist.gui.HudOverlay;
@@ -50,34 +29,6 @@ import com.blacklist.module.modules.render.Trails;
 import com.blacklist.module.modules.render.Wings;
 import com.blacklist.module.modules.render.WorldColor;
 import com.blacklist.module.modules.render.WorldLyrics;
-import com.blacklist.render.BodyTrailEngine;
-import com.blacklist.render.DistanceFogRenderer;
-import com.blacklist.render.EntityMaskRenderer;
-import com.blacklist.render.GlassMaterial;
-import com.blacklist.render.GuiAurora;
-import com.blacklist.render.HandChamsRenderer;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.LocalizedRefraction;
-import com.blacklist.render.ModelVisualRenderer;
-import com.blacklist.render.ParticleContact;
-import com.blacklist.render.ParticleEmitter;
-import com.blacklist.render.ParticleEngine;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.Render3D;
-import com.blacklist.render.RenderBatch;
-import com.blacklist.render.RenderFrameContext;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.RenderServices;
-import com.blacklist.render.SceneResources;
-import com.blacklist.render.ShaderManager;
-import com.blacklist.render.SoftParticles;
-import com.blacklist.render.Theme;
-import com.blacklist.render.TrailEngine;
-import com.blacklist.render.UiFont;
-import com.blacklist.render.UiGoo;
-import com.blacklist.render.VisualClock;
-import com.blacklist.render.VisualEffects;
-import com.blacklist.render.WorldLightingTint;
 import com.blacklist.render.block.PlacementHighlight;
 import com.blacklist.render.effect.EffectBudgets;
 import com.blacklist.render.emote.YartSmoke;

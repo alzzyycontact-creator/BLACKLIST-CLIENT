@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.visuals.SmoothingFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.render.Camera
- *  net.minecraft.client.option.Perspective
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.control.CameraState;

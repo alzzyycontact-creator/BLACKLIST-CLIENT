@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Direction
- *  net.minecraft.client.render.chunk.ChunkBuilder$BuiltChunk
- *  net.minecraft.client.render.ChunkRenderingDataPreparer$ChunkInfo
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Invoker
- */
 package com.blacklist.mixin;
 
 import net.minecraft.util.math.Direction;

@@ -1,12 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
 import com.blacklist.bot.AutoBuilder;
 import com.blacklist.bot.SchematicPreview;
-import com.blacklist.gui.ClickGuiModulePages;
-import com.blacklist.gui.SettingPresentation;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
 import com.blacklist.gui.component.SectionHeading;

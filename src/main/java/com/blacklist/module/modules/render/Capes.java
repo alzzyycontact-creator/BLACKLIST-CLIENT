@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.util.AssetInfo$TextureAsset
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.appearance.CapeCatalog;

@@ -1,19 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.lang.Boolean;
-import java.lang.CharSequence;
-import java.lang.Double;
-import java.lang.Float;
-import java.lang.Math;
-import java.lang.Number;
-import java.lang.Object;
-import java.lang.String;
-import java.lang.StringBuilder;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -21,7 +9,6 @@ import java.nio.file.OpenOption;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.FileAttribute;
-import net.nobleclient.upstream.uhc.UhcBotMod;
 
 public class FightLog {
     private BufferedWriter out;

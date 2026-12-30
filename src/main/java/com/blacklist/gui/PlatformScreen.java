@@ -1,24 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui;
 
 import com.google.gson.JsonObject;
 import com.blacklist.config.ProfileStore;
 import com.blacklist.control.KeyCodes;
-import com.blacklist.gui.ConfigGrid;
-import com.blacklist.gui.PlatformMarketplace;
-import com.blacklist.gui.PlatformProfiles;
-import com.blacklist.gui.ProfileServices;
-import com.blacklist.gui.ScreenRequest;
-import com.blacklist.gui.WorkspaceHost;
-import com.blacklist.gui.WorkspaceView;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
 import com.blacklist.gui.component.SectionHeading;
@@ -36,7 +20,6 @@ import com.blacklist.render.GlassUi;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.Theme;
 import java.io.IOException;
-import java.lang.invoke.LambdaMetafactory;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;

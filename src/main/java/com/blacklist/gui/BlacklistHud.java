@@ -1,21 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.entity.effect.StatusEffect
- *  net.minecraft.entity.effect.StatusEffectInstance
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.registry.Registries
- */
 package com.blacklist.gui;
 
 import com.blacklist.control.InputBinding;
-import com.blacklist.gui.HudPlacement;
-import com.blacklist.gui.HudServices;
-import com.blacklist.gui.BlacklistHudLoadout;
 import com.blacklist.module.Module;
 import com.blacklist.module.ModuleRegistry;
 import com.blacklist.module.modules.render.HudModule;

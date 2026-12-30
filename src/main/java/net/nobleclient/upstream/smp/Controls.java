@@ -1,13 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
-import java.lang.Math;
-import java.lang.Object;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.MathHelper;
-import net.nobleclient.upstream.smp.Host;
 
 final class Controls {
     private final Host host;

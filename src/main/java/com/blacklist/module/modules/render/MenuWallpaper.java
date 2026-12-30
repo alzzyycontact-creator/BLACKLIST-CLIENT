@@ -1,23 +1,10 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.AbstractTexture
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.util.Util
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.config.MenuPreferences;
-import com.blacklist.gui.MainMenu;
 import com.blacklist.gui.MenuServices;
 import com.blacklist.gui.menu.WallpaperCrop;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.Animation;

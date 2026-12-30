@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.AimAssistFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.registry.tag.ItemTags
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;
@@ -36,9 +23,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class AimAssist
 extends Module {
     private static AimAssist L;

@@ -1,10 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.gui.MainMenuLayout;
-import com.blacklist.gui.menu.CinematicLayout;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.IntPredicate;

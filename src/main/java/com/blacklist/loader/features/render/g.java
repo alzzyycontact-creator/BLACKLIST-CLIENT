@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.TargetEffect
- *  com.blacklist.loader.TargetEffect$Settings
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.EffectCurve
- *  com.blacklist.render.EffectPhase
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.ParticleEmitter
- *  com.blacklist.render.ParticleEmitter$Blend
- *  com.blacklist.render.ParticleEmitter$Shape
- *  com.blacklist.render.ParticleEngine$Style
- *  com.blacklist.render.Render3D
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.Theme
- *  com.blacklist.render.TrailGeometry$Path
- *  com.blacklist.render.VisualClock
- *  com.blacklist.render.VisualRuntime
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.TargetEffect;
@@ -34,8 +13,6 @@ import com.blacklist.render.Theme;
 import com.blacklist.render.TrailGeometry;
 import com.blacklist.render.VisualClock;
 import com.blacklist.render.VisualRuntime;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.world.World;

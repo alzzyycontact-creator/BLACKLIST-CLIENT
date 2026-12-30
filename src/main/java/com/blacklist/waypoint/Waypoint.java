@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.waypoint;
 
-import com.blacklist.waypoint.WaypointCoords;
 import java.util.Locale;
 
 public record Waypoint(String id, String name, int x, int y, int z, String dimension, int color, boolean visible) {

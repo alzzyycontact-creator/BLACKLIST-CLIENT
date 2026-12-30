@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.PlayerEntityRenderer
- *  net.minecraft.client.render.entity.equipment.EquipmentRenderer
- *  net.minecraft.client.render.entity.model.EquipmentModelData
- *  net.minecraft.client.render.entity.feature.FeatureRendererContext
- *  net.minecraft.client.render.entity.feature.ArmorFeatureRenderer
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.module.modules.render.Boobs;

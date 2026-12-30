@@ -1,23 +1,11 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.texture.PlayerSkinTextureDownloader
- *  net.minecraft.util.AssetInfo$TextureAsset
- *  net.minecraft.util.Util
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.appearance;
 
-import com.blacklist.appearance.CapeCatalog;
 import com.blacklist.render.BlacklistLog;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionStage;
 import java.util.concurrent.Executor;
 import net.minecraft.client.texture.PlayerSkinTextureDownloader;
 import net.minecraft.util.AssetInfo;

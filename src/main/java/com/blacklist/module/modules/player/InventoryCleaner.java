@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.screen.slot.SlotActionType
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.module.Category;

@@ -1,18 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.KeyCodes
- *  com.blacklist.spawner.SpawnerFeedback
- *  com.blacklist.spawner.SpawnerKind
- */
 package com.blacklist.loader.features.donut;
 
 import com.blacklist.control.KeyCodes;
-import com.blacklist.loader.features.donut.b;
-import com.blacklist.loader.features.donut.ma;
-import com.blacklist.loader.features.donut.w;
-import com.blacklist.loader.features.donut.x;
 import com.blacklist.spawner.SpawnerFeedback;
 import com.blacklist.spawner.SpawnerKind;
 import net.minecraft.client.gui.Click;

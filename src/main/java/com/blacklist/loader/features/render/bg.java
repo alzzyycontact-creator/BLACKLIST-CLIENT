@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.FrameBuffers
- *  com.blacklist.render.Gpu
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.PreparedRenderType
- *  com.blacklist.render.ShaderManager
- *  com.blacklist.render.StagedVertexBuffer$ExecuteInfo
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.FrameBuffers;

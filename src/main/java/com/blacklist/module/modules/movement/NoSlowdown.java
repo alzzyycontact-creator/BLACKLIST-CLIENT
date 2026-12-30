@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.SlowdownFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.block.BlockState
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.loader.SlowdownRules;

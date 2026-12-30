@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.Headwear$HornStyle
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.ShaderManager
- *  org.joml.Matrix4f
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.Headwear;

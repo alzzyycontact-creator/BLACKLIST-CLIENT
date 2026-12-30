@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.render;
 
 import com.blacklist.gui.NotificationManager;
@@ -16,7 +7,6 @@ import com.blacklist.module.Module;
 import com.blacklist.module.modules.finding.OrderDropper;
 import com.blacklist.module.modules.player.Performance;
 import com.blacklist.module.modules.player.StreamProof;
-import com.blacklist.render.RenderBatch;
 import com.blacklist.util.SoundUtil;
 import java.util.List;
 import java.util.UUID;

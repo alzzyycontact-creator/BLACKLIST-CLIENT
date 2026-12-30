@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.config.MenuPreferences;
@@ -13,12 +5,6 @@ import com.blacklist.control.KeyCodes;
 import com.blacklist.gui.MainMenuLayout;
 import com.blacklist.gui.MenuServices;
 import com.blacklist.gui.component.Component;
-import com.blacklist.gui.menu.AtmosphereLayout;
-import com.blacklist.gui.menu.AtmosphereSelection;
-import com.blacklist.gui.menu.MenuAtmosphere;
-import com.blacklist.gui.menu.MenuControl;
-import com.blacklist.gui.menu.MenuMotion;
-import com.blacklist.gui.menu.MenuPanelScreen;
 import com.blacklist.render.Animation;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.FontManager;

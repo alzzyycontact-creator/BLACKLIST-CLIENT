@@ -1,30 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBufferSlice
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  net.minecraft.client.gl.ScissorState
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.client.render.OutputTarget
- *  net.minecraft.client.render.RenderSetup
- *  net.minecraft.client.render.RenderSetup$Texture
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.client.gl.Framebuffer
- *  org.joml.Matrix4fStack
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- *  org.joml.Vector4f
- *  org.joml.Vector4fc
- */
 package com.blacklist.render;
 
-import com.blacklist.render.Gpu;
-import com.blacklist.render.StagedVertexBuffer;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderPass;

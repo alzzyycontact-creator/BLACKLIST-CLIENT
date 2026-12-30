@@ -1,41 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.systems.CommandEncoder
- *  com.mojang.blaze3d.systems.GpuDevice
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.AddressMode
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.TextureFormat
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.AbstractTexture
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.text.StyleSpriteSource
- *  net.minecraft.text.StyleSpriteSource$Font
- *  net.minecraft.client.input.CharInput
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.input.MouseInput
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.text.Style
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.font.TextRenderer
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.render.Camera
- *  net.minecraft.text.OrderedText
- *  org.joml.Matrix3x2fStack
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.lwjgl.system.MemoryUtil
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.control.KeyCodes;
@@ -90,9 +52,6 @@ import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.lwjgl.system.MemoryUtil;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class LinuxTerminal
 extends Module
 implements WorldInput.Panel {

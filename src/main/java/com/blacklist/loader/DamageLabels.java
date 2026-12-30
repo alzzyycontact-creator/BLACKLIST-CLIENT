@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.network.packet.s2c.play.EntityAnimationS2CPacket
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
- */
 package com.blacklist.loader;
 
 import java.util.function.Predicate;

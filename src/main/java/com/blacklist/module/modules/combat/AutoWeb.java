@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.WebFactory
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.Item
- *  net.minecraft.item.Items
- *  net.minecraft.util.math.BlockPos
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;
@@ -16,7 +6,6 @@ import com.blacklist.control.PlacementControl;
 import com.blacklist.control.PlacementPreview;
 import com.blacklist.control.RotationController;
 import com.blacklist.loader.WebPlan;
-import com.blacklist.module.modules.combat.AutoTrap;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import java.util.List;

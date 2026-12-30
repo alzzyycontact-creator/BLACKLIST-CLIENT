@@ -1,19 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.Headwear$Model
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.ShaderManager
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.Headwear;
-import com.blacklist.loader.features.render.wq;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.PostEffects;
 import com.blacklist.render.RenderProfiler;

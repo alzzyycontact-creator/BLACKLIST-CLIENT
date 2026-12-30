@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
-import java.lang.Math;
-import java.lang.Object;
 
 public final class BowAim {
     public static final double FULL_SPEED = 3.0;

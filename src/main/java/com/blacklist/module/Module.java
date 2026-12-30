@@ -1,17 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module;
 
 import com.blacklist.auth.AuthManager;
 import com.blacklist.control.InputBinding;
-import com.blacklist.module.Category;
-import com.blacklist.module.ModuleEnvironment;
-import com.blacklist.module.NetworkImpact;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.render.BlacklistLog;

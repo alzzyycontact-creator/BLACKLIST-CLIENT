@@ -1,21 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- */
 package com.blacklist.gui;
 
 import com.blacklist.control.ControlServices;
-import com.blacklist.gui.ClickGui;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.BlacklistHudLoadout;
-import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.NotificationManager;
-import com.blacklist.gui.TargetCard;
 import com.blacklist.appearance.SkinOverrides;
 import com.blacklist.loader.HudLoader;
 import com.blacklist.loader.LoaderWorkspace;

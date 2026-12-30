@@ -1,18 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.state.CameraRenderState
- *  org.joml.Vector4fc
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.SelfVisuals;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.ModelVisualRenderer;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.RenderFrameContext;
-import com.blacklist.render.VisualClock;
 import net.minecraft.client.render.state.CameraRenderState;
 import org.joml.Vector4fc;
 

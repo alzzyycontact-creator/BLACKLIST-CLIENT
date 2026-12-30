@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.text.Text
- */
 package com.blacklist.loader;
 
 import com.blacklist.bot.AutoBuilder;

@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.command.RenderCommandQueue
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumerProvider$Immediate
- *  net.minecraft.client.model.ModelPart
- */
 package com.blacklist.loader;
 
 import com.blacklist.render.roblox.KorbloxLook;

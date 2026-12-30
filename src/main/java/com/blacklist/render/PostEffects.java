@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.client.MinecraftClient
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.Chams;
@@ -19,24 +5,6 @@ import com.blacklist.module.modules.render.KillFX;
 import com.blacklist.module.modules.render.MotionBlur;
 import com.blacklist.module.modules.render.Trails;
 import com.blacklist.module.modules.render.WorldColor;
-import com.blacklist.render.EntityMaskRenderer;
-import com.blacklist.render.FrameBuffers;
-import com.blacklist.render.FramebufferManager;
-import com.blacklist.render.Gpu;
-import com.blacklist.render.HandChamsRenderer;
-import com.blacklist.render.HudText;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.LocalizedRefraction;
-import com.blacklist.render.ModelVisualRenderer;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.RoundedUi;
-import com.blacklist.render.SceneResources;
-import com.blacklist.render.ShaderManager;
-import com.blacklist.render.SoftParticles;
-import com.blacklist.render.UiFont;
-import com.blacklist.render.UiGoo;
-import com.blacklist.render.VisualEffects;
-import com.blacklist.render.VisualRuntime;
 import com.blacklist.render.block.PlacementHighlight;
 import com.blacklist.render.effect.EffectBudgets;
 import com.blacklist.render.streamproof.StreamProofRuntime;

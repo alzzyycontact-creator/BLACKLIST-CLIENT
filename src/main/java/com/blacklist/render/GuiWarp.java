@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.gui.ScreenRect
- */
 package com.blacklist.render;
 
 import com.blacklist.mixin.Ui3DExtractorAccessor;

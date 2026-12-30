@@ -25,3 +25,11 @@ Noble-Payload.jar
 # Runtime logs and local compile evidence
 logs/
 EVIDENCE.txt
+
+# Local recordings, downloaded test evidence and generated runtime state
+/deliverables/
+/run/
+/compile-cp.txt
+/appearance-*.log
+/appearance-review.mp4
+__pycache__/

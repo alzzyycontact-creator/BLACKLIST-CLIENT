@@ -1,18 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui.component;
 
 import com.blacklist.control.InputBinding;
 import com.blacklist.gui.GuiSounds;
 import com.blacklist.gui.UiServices;
-import com.blacklist.gui.component.Component;
-import com.blacklist.gui.component.TextField;
 import com.blacklist.module.Module;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ColorSetting;

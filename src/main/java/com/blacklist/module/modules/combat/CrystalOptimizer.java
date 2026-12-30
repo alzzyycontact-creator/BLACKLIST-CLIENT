@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.CrystalOptimizerFactory
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.decoration.EndCrystalEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.enchantment.EnchantmentHelper
- *  net.minecraft.enchantment.Enchantments
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.entity.attribute.EntityAttributes
- *  net.minecraft.registry.entry.RegistryEntry
- *  net.minecraft.registry.RegistryKeys
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.loader.CrystalRemoval;
@@ -85,7 +69,7 @@ extends Module {
         if (J) {
             return n == null ? null : n.get();
         }
-        return com.blacklist.loader.features.combat.sr.A;
+        return com.blacklist.loader.features.combat.CrystalRemovalRuntime.A;
     }
 
     public static void useStreamedRemoval(Supplier<CrystalRemoval> supplier) {

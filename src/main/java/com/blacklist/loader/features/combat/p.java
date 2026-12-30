@@ -1,15 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.InteractionController
- *  com.blacklist.loader.RangeLease
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.InteractionController;
 import com.blacklist.loader.RangeLease;
-import com.blacklist.loader.features.combat.sn;
 import java.util.UUID;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.attribute.EntityAttributeInstance;

@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  net.minecraft.client.render.model.BlockModelPart
- *  net.minecraft.world.BlockRenderView
- *  net.minecraft.world.BlockView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.BlockState
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.render.block.BlockRenderManager
- *  net.minecraft.client.render.chunk.SectionBuilder
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package com.blacklist.mixin.material;
 
 import com.blacklist.material.SnowMesh;

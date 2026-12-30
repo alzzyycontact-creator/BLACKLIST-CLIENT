@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.SwordModelsFactory
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.util.Hand
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.registry.tag.ItemTags
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.registry.entry.RegistryEntry$Reference
- *  net.minecraft.client.network.AbstractClientPlayerEntity
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.registry.Registries
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.Swings;

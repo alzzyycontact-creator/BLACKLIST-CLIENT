@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
 import com.google.gson.Gson;
@@ -8,12 +5,6 @@ import com.google.gson.GsonBuilder;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.Reader;
-import java.lang.Appendable;
-import java.lang.Exception;
-import java.lang.MatchException;
-import java.lang.Object;
-import java.lang.String;
-import java.lang.Throwable;
 import java.nio.file.Files;
 import java.nio.file.OpenOption;
 import java.nio.file.Path;

@@ -1,24 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.text.StyleSpriteSource
- *  net.minecraft.text.StyleSpriteSource$Font
- *  net.minecraft.text.Text
- *  net.minecraft.text.Style
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.font.TextRenderer
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.text.StringVisitable
- */
 package com.blacklist.render;
 
 import com.blacklist.gui.UiServices;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.TextLayoutCache;
-import com.blacklist.render.UiFont;
-import com.blacklist.render.UiOpacity;
 import java.util.Arrays;
 import java.util.Locale;
 import net.minecraft.text.StyleSpriteSource;

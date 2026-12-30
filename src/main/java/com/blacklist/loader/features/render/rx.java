@@ -1,18 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.ParticleEmitter$Blend
- *  com.blacklist.render.Render3D
- *  org.joml.Quaternionf
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.gr;
-import com.blacklist.loader.features.render.h;
-import com.blacklist.loader.features.render.w3;
-import com.blacklist.loader.features.render.wj;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.ParticleEmitter;
 import com.blacklist.render.Render3D;

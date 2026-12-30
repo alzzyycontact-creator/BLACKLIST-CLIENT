@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  it.unimi.dsi.fastutil.longs.LongIterator
- *  it.unimi.dsi.fastutil.longs.LongSet
- *  net.minecraft.util.math.ChunkPos
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.ChunkSectionPos
- *  net.minecraft.server.network.ChunkFilter
- */
 package com.blacklist.control;
 
 import it.unimi.dsi.fastutil.longs.LongIterator;

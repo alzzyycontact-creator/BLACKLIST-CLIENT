@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.ElytraHoldFactory
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.screen.slot.SlotActionType
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.ElytraControl;

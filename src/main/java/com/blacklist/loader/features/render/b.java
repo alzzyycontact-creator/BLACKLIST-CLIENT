@@ -1,34 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.KillFinishers
- *  com.blacklist.loader.KillFinishers$Options
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.ModelVisualRenderer
- *  com.blacklist.render.ParticleContact
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.Render3D
- *  com.blacklist.render.RenderBatch
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.SahurRenderer
- *  com.blacklist.render.Theme
- *  com.blacklist.render.VisualClock
- *  com.blacklist.render.kill.KillAttribution
- *  net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey
- *  org.joml.Matrix4f
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.KillFinishers;
-import com.blacklist.loader.features.render.gb;
-import com.blacklist.loader.features.render.gq;
-import com.blacklist.loader.features.render.gr;
-import com.blacklist.loader.features.render.h;
-import com.blacklist.loader.features.render.r8;
-import com.blacklist.loader.features.render.w3;
-import com.blacklist.loader.features.render.wj;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.render.ModelVisualRenderer;
 import com.blacklist.render.ParticleContact;
@@ -40,8 +12,6 @@ import com.blacklist.render.SahurRenderer;
 import com.blacklist.render.Theme;
 import com.blacklist.render.VisualClock;
 import com.blacklist.render.kill.KillAttribution;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;

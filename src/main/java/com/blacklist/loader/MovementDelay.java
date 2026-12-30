@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  io.netty.channel.ChannelFutureListener
- *  net.minecraft.network.ClientConnection
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.loader;
 
 import io.netty.channel.ChannelFutureListener;

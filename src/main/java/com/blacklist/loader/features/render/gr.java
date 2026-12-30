@@ -1,29 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.FontManager
- *  com.blacklist.render.Gpu
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.PreparedRenderType
- *  com.blacklist.render.RenderBatch
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.ShaderManager
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.b7;
-import com.blacklist.loader.features.render.b_;
-import com.blacklist.loader.features.render.g3;
-import com.blacklist.loader.features.render.g6;
-import com.blacklist.loader.features.render.n;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.FontManager;
 import com.blacklist.render.Gpu;
@@ -35,8 +11,6 @@ import com.blacklist.render.RenderProfiler;
 import com.blacklist.render.ShaderManager;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;

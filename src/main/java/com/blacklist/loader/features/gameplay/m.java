@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.CameraState$Owner
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.Swings
- *  com.blacklist.loader.BucketLanding
- *  com.blacklist.loader.BucketLanding$Host
- *  com.blacklist.mixin.CombatMinecraftAccessor
- *  com.blacklist.mixin.LungeGameModeAccessor
- *  com.blacklist.module.Module
- *  com.blacklist.module.setting.BooleanSetting
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.CameraState;

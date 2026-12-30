@@ -1,30 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.gui.render.state.special.PlayerSkinGuiElementRenderState
- *  net.minecraft.client.render.RenderLayers
- *  net.minecraft.entity.player.PlayerModelPart
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.render.VertexConsumerProvider$Immediate
- *  net.minecraft.client.render.OverlayTexture
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.entity.player.SkinTextures
- *  net.minecraft.client.render.entity.model.PlayerCapeModel
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.menu.MenuPlayerModel;
-import com.blacklist.gui.menu.MenuPlayerPresentation;
 import com.blacklist.cosmetic.BitcoinMesh;
 import com.blacklist.loader.Headwear;
 import com.blacklist.loader.MenuPicture;
@@ -42,7 +18,6 @@ import com.blacklist.render.Render3D;
 import com.blacklist.render.roblox.KorbloxLook;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.client.render.entity.state.PlayerEntityRenderState;

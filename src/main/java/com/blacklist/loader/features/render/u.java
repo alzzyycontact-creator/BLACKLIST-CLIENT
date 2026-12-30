@@ -1,19 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.DamageLabels
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.RenderFrameContext
- *  com.blacklist.render.VisualClock
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.DamageLabels;
-import com.blacklist.loader.features.render.gr;
-import com.blacklist.loader.features.render.ww;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.RenderFrameContext;
 import com.blacklist.render.VisualClock;

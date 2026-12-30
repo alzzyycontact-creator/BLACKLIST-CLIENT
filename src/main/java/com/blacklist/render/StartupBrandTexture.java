@@ -1,24 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonElement
- *  com.google.gson.JsonObject
- *  com.google.gson.JsonParser
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.TextureContents
- *  net.minecraft.client.resource.metadata.TextureResourceMetadata
- *  net.minecraft.client.texture.MipmapStrategy
- *  net.minecraft.util.Identifier
- *  net.minecraft.resource.ResourceManager
- *  org.slf4j.LoggerFactory
- */
 package com.blacklist.render;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.blacklist.render.MipmappedTexture;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;

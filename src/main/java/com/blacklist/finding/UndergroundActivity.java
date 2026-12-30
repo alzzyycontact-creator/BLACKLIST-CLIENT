@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.ChunkPos
- *  net.minecraft.util.math.BlockPos
- */
 package com.blacklist.finding;
 
 import java.util.ArrayList;

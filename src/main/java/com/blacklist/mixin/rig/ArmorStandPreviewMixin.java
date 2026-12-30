@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.decoration.ArmorStandEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.render.entity.ArmorStandEntityRenderer
- *  net.minecraft.client.render.entity.state.ArmorStandEntityRenderState
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin.rig;
 
 import com.blacklist.rig.RigHooks;

@@ -1,35 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  it.unimi.dsi.fastutil.longs.LongOpenHashSet
- *  it.unimi.dsi.fastutil.longs.LongSet
- *  net.minecraft.util.math.ChunkPos
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.world.chunk.ChunkStatus
- *  net.minecraft.world.chunk.WorldChunk
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.math.ChunkSectionPos
- *  net.minecraft.client.render.Camera
- *  net.minecraft.world.HeightLimitView
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.render.BuiltChunkStorage
- *  net.minecraft.client.render.chunk.ChunkBuilder$BuiltChunk
- *  net.minecraft.client.render.ChunkRenderingDataPreparer
- *  net.minecraft.client.render.ChunkRenderingDataPreparer$ChunkInfo
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin;
 
 import com.blacklist.control.CameraState;
 import com.blacklist.control.FreecamVisibility;
-import com.blacklist.mixin.FreecamGraphNodeInvoker;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.Queue;

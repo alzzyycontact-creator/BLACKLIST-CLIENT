@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui.menu;
 
-import com.blacklist.gui.menu.MenuPlayerPresentation;
 import java.util.Arrays;
 
 final class MenuPlayerToy {

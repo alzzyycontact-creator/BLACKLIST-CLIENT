@@ -1,24 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.Item
- *  net.minecraft.entity.player.ItemCooldownManager
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.item.ItemConvertible
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.network.PlayerListEntry
- *  net.minecraft.client.gui.PlayerSkinDrawer
- *  net.minecraft.entity.player.SkinTextures
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.HudServices;
-import com.blacklist.gui.BlacklistHud;
-import com.blacklist.gui.ReferenceHud;
 import com.blacklist.module.modules.render.HudModule;
 import com.blacklist.render.GlassUi;
 import com.blacklist.render.HudText;

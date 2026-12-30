@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.world.chunk.WorldChunk
- *  net.minecraft.client.world.ClientWorld
- */
 package com.blacklist.loader;
 
 import net.minecraft.util.math.BlockPos;

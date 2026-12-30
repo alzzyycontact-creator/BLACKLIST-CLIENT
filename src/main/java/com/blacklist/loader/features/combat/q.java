@@ -1,16 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.MouseAssist$Nudge
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.loader.MouseAssist;
-import com.blacklist.loader.features.combat.l;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.util.math.Box;

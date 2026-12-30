@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.NametagFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.render.RenderTickCounter
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.NameplateLabels;
@@ -46,7 +35,7 @@ extends Module {
     private final NumberSetting f = this.addSetting(new NumberSetting("Opacity", "Background opacity", 0.65, 0.0, 1.0, 0.05));
     private final BooleanSetting T = this.addSetting(new BooleanSetting("Background", "Draw label background", true));
     private final NameplateLabels.Settings k = new NameplateLabels.Settings(this.p, this.S, this.s, this.M, this.g, this.n, this.H, this.x, this.c, this.r, this.f, this.T);
-    private final NameplateLabels U = Q ? null : new com.blacklist.loader.features.render.rk();
+    private final NameplateLabels U = Q ? null : new com.blacklist.loader.features.render.NameplateLabelsRuntime();
 
     public Nametags() {
         super("Nametags", "Shows names, health and gear above entities", Category.RENDER, -1);

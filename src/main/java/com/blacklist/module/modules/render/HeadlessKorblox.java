@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.KorbloxFactory
- *  net.minecraft.client.render.command.RenderCommandQueue
- *  net.minecraft.entity.PlayerLikeEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.render.VertexConsumerProvider$Immediate
- *  net.minecraft.client.model.ModelPart
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.loader.BoneSpike;

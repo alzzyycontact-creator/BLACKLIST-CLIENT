@@ -1,57 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.render.entity.state.EntityRenderState
- *  net.minecraft.client.texture.Sprite
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue$Custom
- *  net.minecraft.client.render.command.RenderCommandQueue
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.render.RenderSetup
- *  net.minecraft.client.render.RenderSetup$Builder
- *  net.minecraft.client.render.RenderSetup$TextureSpec
- *  net.minecraft.entity.Entity
- *  net.minecraft.client.render.RenderLayer
- *  net.minecraft.util.math.Box
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.model.Model
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.util.math.MatrixStack$Entry
- *  net.minecraft.client.render.VertexConsumer
- *  net.minecraft.client.render.OverlayTexture
- *  net.minecraft.client.render.entity.model.PlayerEntityModel
- *  net.minecraft.client.model.ModelPart
- *  net.minecraft.client.render.model.BakedQuad
- *  net.minecraft.item.ItemDisplayContext
- *  net.minecraft.client.render.entity.model.PlayerCapeModel
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Quaternionfc
- */
 package com.blacklist.render;
 
 import com.blacklist.module.modules.render.SelfVisuals;
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.DistanceFogRenderer;
-import com.blacklist.render.GlassMaterial;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.ProjectedBox;
-import com.blacklist.render.RenderBatch;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.ShaderManager;
-import com.blacklist.render.Theme;
-import com.blacklist.render.VisualClock;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.DepthTestFunction;
 import com.mojang.blaze3d.systems.RenderSystem;

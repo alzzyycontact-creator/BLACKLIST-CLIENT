@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.material;
 
-import com.blacklist.material.TerrainMaterials;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.setting.BooleanSetting;

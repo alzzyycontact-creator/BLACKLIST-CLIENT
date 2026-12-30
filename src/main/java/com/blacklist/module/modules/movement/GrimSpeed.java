@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.CollisionBoostFactory
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.MovementControl;
@@ -13,10 +5,6 @@ import com.blacklist.loader.CollisionBoost;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.movement.AirStuck;
-import com.blacklist.module.modules.movement.ElytraMotion;
-import com.blacklist.module.modules.movement.Fly;
-import com.blacklist.module.modules.movement.TargetStrafe;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.BlacklistLog;

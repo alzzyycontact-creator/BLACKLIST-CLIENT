@@ -1,21 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.brigadier.arguments.ArgumentType
- *  com.mojang.brigadier.arguments.IntegerArgumentType
- *  com.mojang.brigadier.builder.LiteralArgumentBuilder
- *  com.mojang.brigadier.context.CommandContext
- *  net.fabricmc.api.ClientModInitializer
- *  net.fabricmc.fabric.api.client.command.v2.ClientCommandManager
- *  net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
- *  net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
- *  net.minecraft.text.Text
- */
 package com.blacklist.loader;
 
-import com.blacklist.loader.LoaderWorkspace;
-import com.blacklist.loader.TimeChangerPilot;
 import com.blacklist.module.modules.render.TimeChanger;
 import com.blacklist.module.setting.NumberSetting;
 import com.mojang.brigadier.arguments.ArgumentType;

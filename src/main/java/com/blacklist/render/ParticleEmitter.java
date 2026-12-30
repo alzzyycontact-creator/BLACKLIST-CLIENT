@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.render;
 
-import com.blacklist.render.EffectCurve;
-import com.blacklist.render.ParticleEngine;
 import net.minecraft.util.math.Vec3d;
 
 public final class ParticleEmitter {

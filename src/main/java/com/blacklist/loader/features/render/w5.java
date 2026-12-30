@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.roblox.KorbloxLook
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.k;
 import com.blacklist.render.roblox.KorbloxLook;
 import net.minecraft.client.render.command.RenderCommandQueue;
 import net.minecraft.client.util.math.MatrixStack;

@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gl.RenderPipelines
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.render;
 
 import com.blacklist.module.Category;
-import com.blacklist.render.UiOpacity;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.gl.RenderPipelines;

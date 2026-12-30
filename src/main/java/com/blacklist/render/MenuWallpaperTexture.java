@@ -1,19 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.systems.CommandEncoder
- *  com.mojang.blaze3d.systems.GpuDevice
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.AddressMode
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.TextureFormat
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.AbstractTexture
- */
 package com.blacklist.render;
 
-import com.blacklist.render.MipmappedTexture;
 import com.mojang.blaze3d.systems.CommandEncoder;
 import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;

@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.command.OrderedRenderCommandQueue
- *  net.minecraft.util.Arm
- *  net.minecraft.client.util.math.MatrixStack
- */
 package com.blacklist.loader;
 
 import com.blacklist.module.modules.render.FlameHands;

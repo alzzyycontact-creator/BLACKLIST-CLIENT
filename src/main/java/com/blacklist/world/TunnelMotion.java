@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.util.math.Direction
- *  net.minecraft.util.math.Vec2f
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.world;
 
 import com.blacklist.module.modules.combat.aura.Aura;

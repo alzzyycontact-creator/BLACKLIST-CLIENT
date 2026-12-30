@@ -1,39 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Hand
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.EquipmentSlot
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.entity.player.PlayerInventory
- *  net.minecraft.entity.projectile.FireworkRocketEntity
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket
- *  net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket$Mode
- *  net.minecraft.client.option.KeyBinding
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.component.type.FireworksComponent
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.control;
 
-import com.blacklist.control.CombatHotbarReturn;
-import com.blacklist.control.CombatServices;
-import com.blacklist.control.InteractionController;
-import com.blacklist.control.MovementControl;
-import com.blacklist.control.Swings;
 import com.blacklist.mixin.LungeGameModeAccessor;
 import com.blacklist.module.Module;
 import com.blacklist.render.BlacklistLog;

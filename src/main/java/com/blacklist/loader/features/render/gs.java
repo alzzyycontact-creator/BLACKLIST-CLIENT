@@ -1,19 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.Headwear$Band
- *  com.blacklist.loader.Headwear$Design
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.GeometrySink
- *  com.blacklist.render.ParticleEmitter$Blend
- *  org.joml.Matrix4f
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.loader.Headwear;
-import com.blacklist.loader.features.render.g7;
-import com.blacklist.loader.features.render.gh;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.GeometrySink;
 import com.blacklist.render.ParticleEmitter;

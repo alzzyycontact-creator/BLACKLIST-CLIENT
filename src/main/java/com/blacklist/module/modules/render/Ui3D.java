@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.ShoulderViewFactory
- *  net.minecraft.client.render.entity.state.LivingEntityRenderState
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.option.GameOptions
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- *  net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen
- *  net.minecraft.client.gui.screen.ingame.InventoryScreen
- *  net.minecraft.client.option.Perspective
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.CameraState;
@@ -23,7 +5,6 @@ import com.blacklist.loader.ShoulderView;
 import com.blacklist.mixin.Ui3DScreenAccessor;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
-import com.blacklist.module.modules.render.Freelook;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
@@ -65,7 +46,7 @@ extends Module {
     private final NumberSetting j = this.addSetting(new NumberSetting("Player Turn", "Degrees your player turns from its own facing; 180 faces the camera", 180.0, -180.0, 180.0, 5.0));
     private final Animation u = new Animation(0.0);
     private Perspective K;
-    private final ShoulderView B = Q ? null : new com.blacklist.loader.features.render.rh();
+    private final ShoulderView B = Q ? null : new com.blacklist.loader.features.render.ShoulderViewRuntime();
 
     public Ui3D() {
         super("3D UI", "Over the shoulder third person with your inventory floating next to you in 3D", Category.RENDER, -1);

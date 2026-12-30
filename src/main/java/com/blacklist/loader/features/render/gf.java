@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.b7;
-import com.blacklist.loader.features.render.b_;
 import java.util.random.RandomGenerator;
 
 public final class gf {

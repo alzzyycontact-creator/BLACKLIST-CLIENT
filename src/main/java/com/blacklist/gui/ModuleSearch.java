@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
-import com.blacklist.gui.SkyControls;
 import com.blacklist.module.Module;
 import java.util.Comparator;
 import java.util.List;

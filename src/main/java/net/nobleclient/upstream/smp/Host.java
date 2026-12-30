@@ -1,14 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.smp;
 
-import java.lang.Iterable;
-import java.lang.Object;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
-import net.nobleclient.upstream.smp.Controls;
 
 public interface Host {
     public PlayerEntity player();

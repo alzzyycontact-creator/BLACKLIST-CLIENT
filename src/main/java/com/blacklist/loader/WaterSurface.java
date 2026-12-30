@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.world.CollisionView
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.shape.VoxelShape
- *  net.minecraft.block.BlockState
- *  net.minecraft.block.EntityShapeContext
- */
 package com.blacklist.loader;
 
 import net.minecraft.world.CollisionView;

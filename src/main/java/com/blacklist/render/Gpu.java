@@ -1,21 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.client.gl.ShaderSourceGetter
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.util.Identifier
- *  org.jspecify.annotations.Nullable
- */
 package com.blacklist.render;
 
-import com.blacklist.render.PreparedRenderType;
-import com.blacklist.render.StagedVertexBuffer;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;

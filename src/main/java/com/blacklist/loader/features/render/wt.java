@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.wp;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;

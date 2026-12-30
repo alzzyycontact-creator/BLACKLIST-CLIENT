@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.sound.SoundInstance
- *  net.minecraft.sound.SoundCategory
- *  net.minecraft.client.sound.Source
- *  net.minecraft.client.sound.Channel$SourceManager
- *  org.lwjgl.openal.AL
- *  org.lwjgl.openal.AL10
- *  org.lwjgl.openal.AL11
- *  org.lwjgl.openal.ALC10
- *  org.lwjgl.openal.ALCapabilities
- *  org.lwjgl.openal.EXTEfx
- */
 package com.blacklist.audio;
 
 import com.blacklist.mixin.audio.ChannelSourceAccessor;

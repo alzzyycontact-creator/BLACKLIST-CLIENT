@@ -1,34 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.bot.BotPanel
- *  com.blacklist.bot.GlideModel
- *  com.blacklist.bot.GlideModel$Body
- *  com.blacklist.control.CameraReturn
- *  com.blacklist.control.CameraState
- *  com.blacklist.control.CameraState$Owner
- *  com.blacklist.control.CombatHotbarReturn
- *  com.blacklist.control.CombatPortSupport
- *  com.blacklist.control.CombatServices
- *  com.blacklist.control.ControlServices
- *  com.blacklist.control.ElytraControl
- *  com.blacklist.control.ElytraControl$Choice
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.InteractionGeometry
- *  com.blacklist.control.RotationController
- *  com.blacklist.control.RotationController$Owner
- *  com.blacklist.control.SilentAim
- *  com.blacklist.loader.ElytraMaceRun
- *  com.blacklist.loader.ElytraMaceRun$Host
- *  com.blacklist.module.Module
- *  com.blacklist.module.modules.combat.ElytraMace$State
- *  com.blacklist.module.modules.combat.Mace
- *  com.blacklist.module.modules.combat.aura.AuraRotation
- *  com.blacklist.module.modules.combat.aura.RotationMath
- *  com.blacklist.module.setting.NumberSetting
- *  com.blacklist.render.BlacklistLog
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.bot.BotPanel;
@@ -45,10 +14,6 @@ import com.blacklist.control.InteractionGeometry;
 import com.blacklist.control.RotationController;
 import com.blacklist.control.SilentAim;
 import com.blacklist.loader.ElytraMaceRun;
-import com.blacklist.loader.features.combat.e;
-import com.blacklist.loader.features.combat.sl;
-import com.blacklist.loader.features.combat.sy;
-import com.blacklist.loader.features.combat.y;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.ElytraMace;
 import com.blacklist.module.modules.combat.Mace;

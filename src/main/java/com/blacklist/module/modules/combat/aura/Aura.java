@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.AuraFactory
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.item.BlockItem
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec2f
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.option.GameOptions
- *  net.minecraft.util.math.MathHelper
- *  net.minecraft.client.input.Input
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.combat.aura;
 
 import com.blacklist.control.CameraState;
@@ -33,9 +16,6 @@ import com.blacklist.module.NetworkImpact;
 import com.blacklist.module.modules.combat.AutoAnchor;
 import com.blacklist.module.modules.combat.AutoTrap;
 import com.blacklist.module.modules.combat.AutoWeb;
-import com.blacklist.module.modules.combat.aura.AuraRaycast;
-import com.blacklist.module.modules.combat.aura.AuraRotation;
-import com.blacklist.module.modules.combat.aura.RotationMath;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
@@ -58,9 +38,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.client.input.Input;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class Aura
 extends Module {
     private static Aura Jg;

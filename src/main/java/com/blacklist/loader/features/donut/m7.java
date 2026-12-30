@@ -1,37 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.rig.RigMode
- *  com.blacklist.rig.RigTable
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.c;
-import com.blacklist.loader.features.donut.d;
-import com.blacklist.loader.features.donut.lh;
-import com.blacklist.loader.features.donut.lm;
-import com.blacklist.loader.features.donut.lo;
-import com.blacklist.loader.features.donut.lw;
-import com.blacklist.loader.features.donut.ly;
-import com.blacklist.loader.features.donut.m2;
-import com.blacklist.loader.features.donut.m3;
-import com.blacklist.loader.features.donut.m8;
-import com.blacklist.loader.features.donut.mb;
-import com.blacklist.loader.features.donut.md;
-import com.blacklist.loader.features.donut.me;
-import com.blacklist.loader.features.donut.mh;
-import com.blacklist.loader.features.donut.mj;
-import com.blacklist.loader.features.donut.mk;
-import com.blacklist.loader.features.donut.ml;
-import com.blacklist.loader.features.donut.mn;
-import com.blacklist.loader.features.donut.mp;
-import com.blacklist.loader.features.donut.ms;
-import com.blacklist.loader.features.donut.mt;
-import com.blacklist.loader.features.donut.mz;
-import com.blacklist.loader.features.donut.s;
-import com.blacklist.loader.features.donut.t;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.rig.RigMode;
 import com.blacklist.rig.RigTable;

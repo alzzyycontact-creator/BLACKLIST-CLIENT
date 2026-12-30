@@ -1,13 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  it.unimi.dsi.fastutil.objects.Object2IntMap$Entry
- */
 package com.blacklist.loader.features.combat;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import net.minecraft.world.Difficulty;
 import net.minecraft.entity.DamageUtil;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;

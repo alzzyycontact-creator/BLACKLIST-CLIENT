@@ -1,20 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.ControlServices
- *  com.blacklist.module.modules.combat.aura.Aura
- *  com.blacklist.module.modules.combat.aura.AuraRaycast
- *  com.blacklist.module.modules.player.MiddleClickFriend
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.control.ControlServices;
 import com.blacklist.module.modules.combat.aura.Aura;
 import com.blacklist.module.modules.combat.aura.AuraRaycast;
 import com.blacklist.module.modules.player.MiddleClickFriend;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.function.ToDoubleFunction;

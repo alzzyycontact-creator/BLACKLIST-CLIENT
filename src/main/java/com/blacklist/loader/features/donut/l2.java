@@ -1,13 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.spawner.SpawnerFeedback
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.l8;
-import com.blacklist.loader.features.donut.lu;
 import com.blacklist.spawner.SpawnerFeedback;
 import net.minecraft.util.Formatting;
 import net.minecraft.text.Text;

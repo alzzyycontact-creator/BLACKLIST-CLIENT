@@ -1,17 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.Render3D
- *  com.blacklist.render.RenderProfiler
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.wx;
 import com.blacklist.render.Render3D;
 import com.blacklist.render.RenderProfiler;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.HashMap;
 import java.util.Random;
 import net.minecraft.client.render.RenderLayer;

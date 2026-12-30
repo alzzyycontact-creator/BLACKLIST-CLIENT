@@ -1,35 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.buffers.GpuBuffer
- *  com.mojang.blaze3d.pipeline.RenderPipeline
- *  com.mojang.blaze3d.pipeline.RenderPipeline$Snippet
- *  com.mojang.blaze3d.platform.DepthTestFunction
- *  com.mojang.blaze3d.systems.CommandEncoder
- *  com.mojang.blaze3d.systems.RenderPass
- *  com.mojang.blaze3d.systems.RenderSystem
- *  com.mojang.blaze3d.textures.FilterMode
- *  com.mojang.blaze3d.textures.GpuTextureView
- *  com.mojang.blaze3d.vertex.VertexFormat$DrawMode
- *  net.minecraft.client.gl.UniformType
- *  net.minecraft.client.gl.GpuSampler
- *  net.minecraft.client.gl.Framebuffer
- *  net.minecraft.client.render.VertexFormats
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- *  org.lwjgl.system.MemoryStack
- */
 package com.blacklist.render;
 
-import com.blacklist.render.FrameBuffers;
-import com.blacklist.render.FramebufferManager;
-import com.blacklist.render.Gpu;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.SceneResources;
-import com.blacklist.render.ShaderManager;
 import com.blacklist.render.effect.EffectBudgets;
 import com.blacklist.render.streamproof.StreamProofRuntime;
 import com.mojang.blaze3d.buffers.GpuBuffer;

@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.item.Item
- */
 package com.blacklist.loader;
 
-import com.blacklist.loader.CasinoGameRig;
 import net.minecraft.item.Item;
 
 public interface RouletteRig

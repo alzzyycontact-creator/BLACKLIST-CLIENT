@@ -1,16 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.spawner.RealItemProtection
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.m9;
-import com.blacklist.loader.features.donut.ma;
-import com.blacklist.loader.features.donut.mr;
-import com.blacklist.loader.features.donut.w;
 import com.blacklist.render.BlacklistLog;
 import com.blacklist.spawner.RealItemProtection;
 import java.util.ArrayList;

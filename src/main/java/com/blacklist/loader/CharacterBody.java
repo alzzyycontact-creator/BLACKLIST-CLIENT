@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.LivingEntityRenderState
- *  net.minecraft.util.Arm
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.util.math.MatrixStack
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.loader;
 
 import com.blacklist.render.RenderBatch;

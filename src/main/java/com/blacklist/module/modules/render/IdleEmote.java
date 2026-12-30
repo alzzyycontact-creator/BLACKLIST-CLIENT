@@ -1,19 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.control.Swings;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.render.Emotes;
-import com.blacklist.module.modules.render.YartHit;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.render.BlacklistLog;

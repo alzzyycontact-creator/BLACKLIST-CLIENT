@@ -1,22 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.render;
 
-import com.blacklist.render.ColorUtil;
-import com.blacklist.render.EffectCurve;
-import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.ParticleEmitter;
-import com.blacklist.render.ParticleEngine;
-import com.blacklist.render.Render3D;
-import com.blacklist.render.RenderProfiler;
-import com.blacklist.render.Theme;
-import com.blacklist.render.TrailEngine;
-import com.blacklist.render.TrailGeometry;
-import com.blacklist.render.VisualClock;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.util.math.Vec3d;

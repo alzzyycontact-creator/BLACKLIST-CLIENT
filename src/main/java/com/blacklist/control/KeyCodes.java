@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.Window
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.Click
- *  net.minecraft.client.input.MouseInput
- *  net.minecraft.client.util.InputUtil
- */
 package com.blacklist.control;
 
 import net.minecraft.client.util.Window;

@@ -1,15 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.module.modules.player.AutoGG
- *  org.apache.commons.lang3.StringUtils
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.module.modules.player.AutoGG;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.function.IntUnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

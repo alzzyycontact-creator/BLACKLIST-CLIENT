@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.gui.component;
 
 import com.blacklist.render.Render2D;

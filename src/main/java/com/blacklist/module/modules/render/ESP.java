@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.EspFactory
- *  net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.render.RenderTickCounter
- */
 package com.blacklist.module.modules.render;
 
 import com.blacklist.protection.SignedBody;
@@ -65,7 +52,7 @@ extends Module {
         this.l = this.addSetting(new BooleanSetting("Health Text", "Show numeric HP beneath the health bar", true));
         this.U = this.addSetting(new BooleanSetting("Notifications", "Notify when new player enters range", false));
         this.B = new EntityHighlight.Settings(this.p, this.D, this.A, this.Y, this.S, this.j, this.n, this.N, this.M, this.l, this.U);
-        this.f = G ? null : new com.blacklist.loader.features.render.wc();
+        this.f = G ? null : new com.blacklist.loader.features.render.EntityHighlightRuntime();
         k = this;
         this.M.visibleWhen(this.N::getValue);
         this.l.visibleWhen(this.N::getValue);

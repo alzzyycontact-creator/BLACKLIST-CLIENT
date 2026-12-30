@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.terminal;
 
-import com.blacklist.terminal.TerminalLine;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

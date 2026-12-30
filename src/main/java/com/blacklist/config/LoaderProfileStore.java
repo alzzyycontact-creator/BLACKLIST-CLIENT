@@ -1,14 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- */
 package com.blacklist.config;
 
 import com.google.gson.JsonObject;
-import com.blacklist.config.LoaderProfiles;
-import com.blacklist.config.ProfileStore;
 import com.blacklist.module.Module;
 import com.blacklist.render.BlacklistLog;
 import java.io.IOException;

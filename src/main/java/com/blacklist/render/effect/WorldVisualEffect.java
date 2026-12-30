@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.state.CameraRenderState
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.render.effect;
 
 import com.blacklist.render.Render3D;

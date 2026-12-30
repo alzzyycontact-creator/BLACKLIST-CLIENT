@@ -1,19 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.GeometrySink
- *  com.blacklist.render.ParticleEmitter$Blend
- *  org.joml.Matrix4f
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.GeometrySink;
 import com.blacklist.render.ParticleEmitter;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.ArrayList;
 import java.util.List;
 import org.joml.Matrix4f;

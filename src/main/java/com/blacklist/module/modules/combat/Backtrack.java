@@ -1,32 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.BacktrackFactory
- *  io.netty.channel.ChannelFutureListener
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.network.PacketApplyBatcher
- *  net.minecraft.client.render.DrawStyle
- *  net.minecraft.world.debug.gizmo.GizmoDrawing
- *  net.minecraft.entity.Entity
- *  net.minecraft.util.math.Box
- *  net.minecraft.network.ClientConnection
- *  net.minecraft.network.listener.PacketListener
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.network.NetworkThreadUtils
- *  net.minecraft.network.packet.s2c.common.CustomPayloadS2CPacket
- *  net.minecraft.network.packet.s2c.common.DisconnectS2CPacket
- *  net.minecraft.network.packet.s2c.common.KeepAliveS2CPacket
- *  net.minecraft.network.packet.s2c.query.PingResultS2CPacket
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.network.packet.s2c.play.EndCombatS2CPacket
- *  net.minecraft.network.packet.s2c.play.EnterCombatS2CPacket
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  net.minecraft.network.packet.s2c.play.BundleS2CPacket
- *  net.minecraft.network.packet.s2c.play.ChunkSentS2CPacket
- *  net.minecraft.network.packet.s2c.play.StartChunkSendS2CPacket
- *  net.minecraft.network.packet.s2c.play.DebugSampleS2CPacket
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CombatServices;

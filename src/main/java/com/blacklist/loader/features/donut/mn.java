@@ -1,10 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.ml;
-import com.blacklist.loader.features.donut.mt;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.component.type.MapIdComponent;

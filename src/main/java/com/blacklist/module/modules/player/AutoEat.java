@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.FoodFactory
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.control.EatingControl;
@@ -45,7 +39,7 @@ extends Module {
     }
 
     private static FoodChoice f() {
-        return u ? (R == null ? null : R.get()) : com.blacklist.loader.features.gameplay.m9.L;
+        return u ? (R == null ? null : R.get()) : com.blacklist.loader.features.gameplay.FoodChoiceRuntime.L;
     }
 
     public static void useStreamedFood(Supplier<FoodChoice> supplier) {

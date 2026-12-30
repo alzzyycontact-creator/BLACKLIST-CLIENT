@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.CrystalChamsFactory
- */
 package com.blacklist.cosmetic;
 
-import com.blacklist.cosmetic.CrystalIdentity;
 import com.blacklist.loader.CrystalModels;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;

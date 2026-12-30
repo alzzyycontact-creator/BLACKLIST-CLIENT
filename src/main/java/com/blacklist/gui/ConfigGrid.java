@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.gui;
 
 public record ConfigGrid(int columns, int cardWidth, int height) {

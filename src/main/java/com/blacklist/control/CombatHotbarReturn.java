@@ -1,15 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.control;
 
-import com.blacklist.control.CombatPortSupport;
-import com.blacklist.control.CombatSlotState;
-import com.blacklist.control.ControlServices;
 import com.blacklist.module.Module;
 import com.blacklist.module.modules.combat.AutoTotem;
 import com.blacklist.module.modules.combat.LungeSwap;

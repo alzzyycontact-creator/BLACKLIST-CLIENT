@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.SpeedFactory
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.MovementControl;
@@ -12,7 +5,6 @@ import com.blacklist.loader.SpeedBoost;
 import com.blacklist.module.Category;
 import com.blacklist.module.Module;
 import com.blacklist.module.NetworkImpact;
-import com.blacklist.module.modules.movement.TargetStrafe;
 import com.blacklist.module.setting.BooleanSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;

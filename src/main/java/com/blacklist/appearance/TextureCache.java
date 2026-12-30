@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.texture.NativeImage
- *  net.minecraft.client.texture.NativeImageBackedTexture
- *  net.minecraft.client.texture.AbstractTexture
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.MinecraftClient
- */
 package com.blacklist.appearance;
 
 import java.io.ByteArrayInputStream;

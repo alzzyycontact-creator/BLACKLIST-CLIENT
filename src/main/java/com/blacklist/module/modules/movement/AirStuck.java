@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.HoldFactory
- *  net.minecraft.util.math.Vec3d
- */
 package com.blacklist.module.modules.movement;
 
 import com.blacklist.control.MovementControl;

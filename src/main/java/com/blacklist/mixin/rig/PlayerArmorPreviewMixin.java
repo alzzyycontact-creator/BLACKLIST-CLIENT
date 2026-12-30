@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.render.entity.state.PlayerEntityRenderState
- *  net.minecraft.client.render.entity.PlayerEntityRenderer
- *  net.minecraft.entity.PlayerLikeEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.client.MinecraftClient
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package com.blacklist.mixin.rig;
 
 import com.blacklist.rig.RigHooks;

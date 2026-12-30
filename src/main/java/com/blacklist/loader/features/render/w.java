@@ -1,28 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.finding.FindingLight
- *  com.blacklist.finding.ServerLightCache
- *  com.blacklist.loader.ChunkSurvey$Host
- *  com.blacklist.loader.SusSurvey
- *  com.blacklist.loader.SusSurvey$Host
- *  com.blacklist.render.EspStyle
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.finding.FindingLight;
 import com.blacklist.finding.ServerLightCache;
 import com.blacklist.loader.ChunkSurvey;
 import com.blacklist.loader.SusSurvey;
-import com.blacklist.loader.features.render.r;
-import com.blacklist.loader.features.render.r6;
-import com.blacklist.loader.features.render.rd;
-import com.blacklist.loader.features.render.w7;
-import com.blacklist.loader.features.render.wk;
-import com.blacklist.loader.features.render.wl;
-import com.blacklist.loader.features.render.wp;
-import com.blacklist.loader.features.render.wu;
 import com.blacklist.render.EspStyle;
 import java.util.ArrayList;
 import java.util.HashSet;

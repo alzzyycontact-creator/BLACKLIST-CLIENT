@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.joml.Matrix3x2f
- */
 package com.blacklist.gui.menu;
 
 import com.blacklist.render.Animation;

@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.CrystalTapFactory
- *  net.minecraft.util.Hand
- *  net.minecraft.util.ActionResult
- *  net.minecraft.entity.Entity
- *  net.minecraft.item.Items
- *  net.minecraft.block.Blocks
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.block.BlockState
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.InteractionController;
@@ -38,9 +22,6 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-/*
- * Duplicate member names - consider using --renamedupmembers true
- */
 public final class CrystalTap
 extends Module {
     private static CrystalTap w;

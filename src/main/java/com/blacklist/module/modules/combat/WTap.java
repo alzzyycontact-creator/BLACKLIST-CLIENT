@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.combat.TapFactory
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.registry.tag.ItemTags
- *  net.minecraft.util.hit.EntityHitResult
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.combat;
 
 import com.blacklist.control.CameraState;

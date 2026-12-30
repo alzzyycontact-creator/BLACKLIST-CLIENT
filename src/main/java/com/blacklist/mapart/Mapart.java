@@ -1,9 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.mapart;
 
-import com.blacklist.mapart.MapartImage;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.Locale;

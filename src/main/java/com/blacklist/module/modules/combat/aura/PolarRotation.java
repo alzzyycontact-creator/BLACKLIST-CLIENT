@@ -1,17 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.util.math.MathHelper
- */
 package com.blacklist.module.modules.combat.aura;
 
-import com.blacklist.module.modules.combat.aura.Aura;
-import com.blacklist.module.modules.combat.aura.AuraRotation;
-import com.blacklist.module.modules.combat.aura.RotationMath;
-import com.blacklist.module.modules.combat.aura.RotationMode;
 import java.util.Arrays;
 import java.util.Random;
 import net.minecraft.entity.LivingEntity;

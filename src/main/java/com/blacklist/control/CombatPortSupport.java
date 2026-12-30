@@ -1,40 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.entity.vehicle.AbstractBoatEntity
- *  net.minecraft.component.type.WeaponComponent
- *  net.minecraft.component.type.BlocksAttacksComponent
- *  net.minecraft.entity.damage.DamageSource
- *  net.minecraft.entity.Entity
- *  net.minecraft.entity.EquipmentSlot
- *  net.minecraft.entity.LivingEntity
- *  net.minecraft.entity.attribute.EntityAttributeModifier$Operation
- *  net.minecraft.entity.decoration.ArmorStandEntity
- *  net.minecraft.entity.player.PlayerEntity
- *  net.minecraft.entity.player.PlayerInventory
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.hit.HitResult
- *  net.minecraft.util.hit.HitResult$Type
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.option.KeyBinding
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.world.RaycastContext
- *  net.minecraft.world.RaycastContext$FluidHandling
- *  net.minecraft.world.RaycastContext$ShapeType
- *  net.minecraft.util.hit.BlockHitResult
- *  net.minecraft.util.hit.EntityHitResult
- *  net.minecraft.entity.attribute.EntityAttributes
- *  net.minecraft.client.network.PlayerListEntry
- *  net.minecraft.client.network.ClientPlayerEntity
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.control;
 
-import com.blacklist.control.CameraState;
-import com.blacklist.control.ControlServices;
-import com.blacklist.control.InteractionController;
 import com.blacklist.mixin.CombatKeyAccessor;
 import com.blacklist.mixin.CombatLocalPlayerAccessor;
 import com.blacklist.mixin.CombatMinecraftAccessor;

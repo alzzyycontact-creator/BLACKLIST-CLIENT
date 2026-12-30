@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.gameplay.MovementDelayFactory
- *  io.netty.channel.ChannelFutureListener
- *  net.minecraft.network.ClientConnection
- *  net.minecraft.network.packet.Packet
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.network.ClientPlayNetworkHandler
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.ClientPlayerEntity
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.loader.MovementDelay;
@@ -43,7 +30,7 @@ extends Module {
     private static Supplier<MovementDelay> O;
     private static Supplier<MovementDelay> g;
     private final MovementDelay x;
-    private MovementDelay F = this.x = o ? null : new com.blacklist.loader.features.gameplay.m0();
+    private MovementDelay F = this.x = o ? null : new com.blacklist.loader.features.gameplay.MovementDelayRuntime();
     private final MovementDelay.Host G = new MovementDelay.Host(){
 
         @Override

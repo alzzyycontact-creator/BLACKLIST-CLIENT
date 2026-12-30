@@ -1,29 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.mixin.rig.ClientWorldAccessor
- *  com.blacklist.rig.HeldMapRendererAccess
- *  com.blacklist.rig.RigTable
- *  com.blacklist.rig.log.CardEventLog
- *  com.blacklist.rig.log.SwapOpenLog
- */
 package com.blacklist.loader.features.donut;
 
-import com.blacklist.loader.features.donut.l7;
-import com.blacklist.loader.features.donut.le;
-import com.blacklist.loader.features.donut.ly;
-import com.blacklist.loader.features.donut.m3;
-import com.blacklist.loader.features.donut.m4;
-import com.blacklist.loader.features.donut.m_;
-import com.blacklist.loader.features.donut.md;
-import com.blacklist.loader.features.donut.mj;
-import com.blacklist.loader.features.donut.mk;
-import com.blacklist.loader.features.donut.mn;
-import com.blacklist.loader.features.donut.mp;
-import com.blacklist.loader.features.donut.mv;
-import com.blacklist.loader.features.donut.mz;
-import com.blacklist.loader.features.donut.n;
 import com.blacklist.mixin.rig.ClientWorldAccessor;
 import com.blacklist.rig.HeldMapRendererAccess;
 import com.blacklist.rig.RigTable;

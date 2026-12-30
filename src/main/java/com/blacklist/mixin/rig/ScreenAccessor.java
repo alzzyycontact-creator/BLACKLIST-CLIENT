@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.text.Text
- *  net.minecraft.client.gui.screen.Screen
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Mutable
- *  org.spongepowered.asm.mixin.gen.Accessor
- */
 package com.blacklist.mixin.rig;
 
 import net.minecraft.text.Text;

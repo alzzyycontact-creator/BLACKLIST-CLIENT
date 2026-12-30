@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.InteractionController
- *  com.blacklist.control.PlacementControl
- *  com.blacklist.control.Swings
- *  com.blacklist.loader.AirPlacement
- *  com.blacklist.loader.AirPlacement$Host
- *  com.blacklist.module.Module
- */
 package com.blacklist.loader.features.automation;
 
 import com.blacklist.control.InteractionController;

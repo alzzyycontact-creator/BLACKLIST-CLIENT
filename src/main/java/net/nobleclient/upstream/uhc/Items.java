@@ -1,13 +1,6 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import java.lang.Double;
-import java.lang.Math;
-import java.lang.Object;
-import java.lang.String;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Set;

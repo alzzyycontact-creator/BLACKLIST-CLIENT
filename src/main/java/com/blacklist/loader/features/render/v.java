@@ -1,16 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.module.modules.render.SkyShader
- *  com.blacklist.render.Gpu
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.RenderFrameContext
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.a;
-import com.blacklist.loader.features.render.ge;
 import com.blacklist.module.modules.render.SkyShader;
 import com.blacklist.render.Gpu;
 import com.blacklist.render.BlacklistLog;

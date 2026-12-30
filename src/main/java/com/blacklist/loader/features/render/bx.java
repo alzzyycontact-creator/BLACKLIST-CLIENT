@@ -1,22 +1,9 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.emote.EmoteAnimation
- *  com.blacklist.render.emote.EmoteAnimation$Part
- *  org.joml.Matrix4f
- *  org.joml.Matrix4fc
- *  org.joml.Vector3f
- *  org.joml.Vector3fc
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.emote.EmoteAnimation;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.Arrays;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;

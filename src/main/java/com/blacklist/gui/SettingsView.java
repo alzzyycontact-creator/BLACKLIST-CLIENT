@@ -1,44 +1,19 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.util.Window
- *  net.minecraft.client.input.KeyInput
- *  net.minecraft.client.gui.Click
- *  net.minecraft.client.gui.DrawContext
- *  net.minecraft.client.util.InputUtil
- */
 package com.blacklist.gui;
 
 import com.blacklist.config.MenuPreferences;
 import com.blacklist.config.UiState;
-import com.blacklist.control.InputBinding;
-import com.blacklist.gui.ClickGuiMotion;
-import com.blacklist.gui.HudOverlay;
-import com.blacklist.gui.MenuServices;
-import com.blacklist.gui.WorkspaceView;
-import com.blacklist.gui.component.AppearancePanel;
 import com.blacklist.gui.component.Button;
 import com.blacklist.gui.component.Component;
-import com.blacklist.gui.component.PaletteSwatches;
 import com.blacklist.gui.component.SectionHeading;
-import com.blacklist.gui.component.SegmentedChoice;
 import com.blacklist.gui.component.SettingControl;
-import com.blacklist.gui.component.ThemeChoice;
 import com.blacklist.module.setting.BooleanSetting;
-import com.blacklist.module.setting.ColorSetting;
-import com.blacklist.module.setting.KeybindSetting;
 import com.blacklist.module.setting.ModeSetting;
 import com.blacklist.module.setting.NumberSetting;
 import com.blacklist.module.setting.Setting;
 import com.blacklist.platform.ClientVersion;
 import com.blacklist.render.Animation;
 import com.blacklist.render.BlacklistLog;
-import com.blacklist.render.PostEffects;
-import com.blacklist.render.Theme;
 import com.blacklist.update.UpdateConsentKeys;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;

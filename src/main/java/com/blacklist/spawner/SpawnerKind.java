@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.gson.JsonObject
- *  com.mojang.serialization.DynamicOps
- *  com.mojang.serialization.JsonOps
- *  net.minecraft.component.type.TooltipDisplayComponent
- *  net.minecraft.entity.EntityType
- *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.item.Items
- *  net.minecraft.item.ItemConvertible
- *  net.minecraft.component.type.ProfileComponent
- *  net.minecraft.component.DataComponentTypes
- */
 package com.blacklist.spawner;
 
 import com.google.gson.JsonObject;

@@ -1,27 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.BitcoinRenderer
- *  com.blacklist.render.BitcoinRenderer$Coin
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.BlacklistLog
- *  com.blacklist.render.PostEffects
- *  com.blacklist.render.Render3D
- *  com.blacklist.render.RenderProfiler
- *  com.blacklist.render.ShaderManager
- *  com.blacklist.render.emote.CryptoMine
- *  com.blacklist.render.emote.CryptoMine$Chip
- *  com.blacklist.render.emote.PropMesh
- *  com.blacklist.render.emote.PropMesh$Data
- *  com.blacklist.render.emote.PropMesh$Part
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
-import com.blacklist.loader.features.render.r0;
 import com.blacklist.render.BitcoinRenderer;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.BlacklistLog;
@@ -36,8 +14,6 @@ import com.mojang.blaze3d.platform.DepthTestFunction;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.invoke.MethodHandle;
-import java.lang.runtime.ObjectMethods;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -100,7 +76,7 @@ public final class g9 {
         }
     }
 
-    static void T(r0.e e2) {
+    static void T(EmotePlaybackRuntime.e e2) {
         float f2 = 0.0f;
         float f3;
         z = null;

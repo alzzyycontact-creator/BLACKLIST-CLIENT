@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.render.ColorUtil
- *  com.blacklist.render.GeometrySink
- *  com.blacklist.render.ParticleEmitter$Blend
- *  org.joml.Matrix4f
- *  org.joml.Vector3f
- */
 package com.blacklist.loader.features.render;
 
 import com.blacklist.render.ColorUtil;

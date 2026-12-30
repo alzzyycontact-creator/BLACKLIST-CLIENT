@@ -1,23 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.automation.AnchorHunterFactory
- *  net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
- *  net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
- *  net.minecraft.util.PlayerInput
- *  net.minecraft.item.ItemStack
- *  net.minecraft.enchantment.Enchantments
- *  net.minecraft.util.math.BlockPos
- *  net.minecraft.util.math.Vec3d
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.Screen
- *  net.minecraft.client.gui.screen.ingame.HandledScreen
- *  net.minecraft.registry.entry.RegistryEntry
- */
 package com.blacklist.bot;
 
-import com.blacklist.bot.BotPanel;
 import com.blacklist.control.PlacementControl;
 import com.blacklist.world.WorldAutomation;
 import com.blacklist.loader.AnchorHunt;

@@ -1,22 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.nobleclient.upstream.uhc;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
-import java.lang.Boolean;
-import java.lang.CharSequence;
-import java.lang.Double;
-import java.lang.IllegalArgumentException;
-import java.lang.Math;
-import java.lang.NumberFormatException;
-import java.lang.Object;
-import java.lang.ReflectiveOperationException;
-import java.lang.String;
-import java.lang.StringBuilder;
-import java.lang.System;
 import java.lang.reflect.Field;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -32,10 +18,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
-import net.nobleclient.upstream.uhc.HeuristicPolicy;
-import net.nobleclient.upstream.uhc.Skill;
-import net.nobleclient.upstream.uhc.Style;
-import net.nobleclient.upstream.uhc.UhcBotMod;
 import org.lwjgl.glfw.GLFW;
 
 public class BotConfig {

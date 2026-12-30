@@ -1,7 +1,7 @@
 package com.blacklist.loader.features;
 
 import com.blacklist.loader.BrightnessEffect;
-import com.blacklist.loader.features.brightness.f;
+import com.blacklist.loader.features.brightness.BrightnessEffectRuntime;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,7 +14,7 @@ class BrightnessLifecycleTest {
 
     @Test void switchingModesReleasesNightVision() {
         Host h = new Host();
-        BrightnessEffect effect = f.c();
+        BrightnessEffect effect = BrightnessEffectRuntime.c();
         effect.update(h, "NightVision");
         assertTrue(h.vision);
         effect.update(h, "Gamma");
@@ -24,7 +24,7 @@ class BrightnessLifecycleTest {
 
     @Test void disconnectAndReconnectAllowNightVisionAgain() {
         Host h = new Host();
-        BrightnessEffect effect = f.c();
+        BrightnessEffect effect = BrightnessEffectRuntime.c();
         effect.update(h, "NightVision");
         assertTrue(h.vision);
         h.world = false;
@@ -32,7 +32,7 @@ class BrightnessLifecycleTest {
         // The old entity is gone; a new world has a fresh player effect state.
         h.vision = false;
         h.world = true;
-        effect = f.c();
+        effect = BrightnessEffectRuntime.c();
         effect.update(h, "NightVision");
         assertTrue(h.vision);
         effect.close();

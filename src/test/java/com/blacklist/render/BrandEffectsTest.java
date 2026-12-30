@@ -2,7 +2,7 @@ package com.blacklist.render;
 
 import com.blacklist.config.ModuleProfileState;
 import com.blacklist.loader.ImpactBursts;
-import com.blacklist.loader.features.render.gk;
+import com.blacklist.loader.features.render.ImpactBurstsRuntime;
 import com.blacklist.loader.features.render.gh;
 import com.blacklist.loader.features.render.h;
 import com.blacklist.loader.features.render.w3;
@@ -66,7 +66,7 @@ class BrandEffectsTest {
         ParticleEngine particles = new ParticleEngine();
         var recipe = new ImpactBursts.Recipe("BL", "Glow", 18, .08, .8, 1000, 64, -1, -1,
                 false, true, false, 1, 1, .1, false, 1, 15, .25, 1.5, .08, .015, 1, false);
-        new gk().emitImpact(particles, Vec3d.ZERO, .6, 1.8, new Vec3d(0, 0, 1), recipe);
+        new ImpactBurstsRuntime().emitImpact(particles, Vec3d.ZERO, .6, 1.8, new Vec3d(0, 0, 1), recipe);
         assertEquals(14, particles.count());
     }
 

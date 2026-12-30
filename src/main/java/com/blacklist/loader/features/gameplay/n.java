@@ -1,15 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.control.InteractionGeometry
- *  com.blacklist.loader.TriggerAim
- */
 package com.blacklist.loader.features.gameplay;
 
 import com.blacklist.control.InteractionGeometry;
 import com.blacklist.loader.TriggerAim;
-import com.blacklist.loader.features.gameplay.g;
 import java.util.Optional;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;

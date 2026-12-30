@@ -1,12 +1,5 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package com.blacklist.music;
 
-import com.blacklist.music.DesktopSpotify;
-import com.blacklist.music.MediaPlayers;
-import com.blacklist.music.SessionBus;
-import com.blacklist.music.SpotifyPlayback;
 import com.blacklist.render.BlacklistLog;
 import java.io.IOException;
 import java.io.StringReader;
@@ -14,7 +7,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;

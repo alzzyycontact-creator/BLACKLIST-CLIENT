@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  net.minecraft.screen.ScreenHandler
- *  net.minecraft.screen.slot.SlotActionType
- *  net.minecraft.screen.slot.Slot
- *  net.minecraft.text.Text
- *  net.minecraft.client.MinecraftClient
- *  net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- */
 package com.blacklist.mixin.spawner;
 
 import com.blacklist.render.BlacklistLog;

@@ -1,18 +1,7 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.util.Identifier
- *  net.minecraft.client.gui.DrawContext
- */
 package com.blacklist.music;
 
 import com.blacklist.gui.BlacklistHud;
 import com.blacklist.gui.ReferenceHud;
-import com.blacklist.music.LyricWords;
-import com.blacklist.music.SpotifyLyricsService;
-import com.blacklist.music.SpotifyPlayback;
-import com.blacklist.music.TimedLyrics;
 import com.blacklist.render.ColorUtil;
 import com.blacklist.render.GlassUi;
 import com.blacklist.render.HudText;

@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.TotemSwap
- */
 package com.blacklist.loader.features.combat;
 
 import com.blacklist.loader.TotemSwap;

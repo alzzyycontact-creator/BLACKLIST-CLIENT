@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.blacklist.loader.features.render.AutoGGFactory
- *  net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
- *  net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket
- */
 package com.blacklist.module.modules.player;
 
 import com.blacklist.loader.KillMessages;
@@ -39,7 +31,7 @@ extends Module {
     private final ModeSetting x = this.addSetting(new ModeSetting("Order", "Which message to use when you have several", "Random", "Random", "In Order"));
     private final NumberSetting H = this.addSetting(new NumberSetting("Delay", "Wait this long after the kill before sending", 0.5, 0.0, 5.0, 0.1).decimalUnit("s"));
     private final NumberSetting O = this.addSetting(new NumberSetting("Cooldown", "Kills within this time of your last message get no message", 3.0, 1.0, 30.0, 0.5).decimalUnit("s"));
-    private final KillMessages d = F ? null : new com.blacklist.loader.features.render.gu();
+    private final KillMessages d = F ? null : new com.blacklist.loader.features.render.KillMessagesRuntime();
     private final KillMessages.Choice T = new Live();
 
     public AutoGG() {

@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.client.network.ClientPlayerInteractionManager
- *  net.minecraft.client.world.ClientWorld
- *  net.minecraft.client.network.SequencedPacketCreator
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Invoker
- */
 package com.blacklist.mixin.rig;
 
 import net.minecraft.client.network.ClientPlayerInteractionManager;
