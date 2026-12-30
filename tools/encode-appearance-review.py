@@ -13,7 +13,7 @@ with (base/'frames.concat').open('w') as out:
         duration=(int(rows[i+1][0])-int(stamp))/1e9 if i+1<len(rows) else .15
         out.write(f"file '{name}'\nduration {duration:.6f}\n")
     out.write(f"file '{rows[-1][1]}'\n")
-names=['home','gui','category','png-fill','jpeg-fit','jpeg-stretch','png-dim','corrupt-keeps-last','none','reload','disabled','search','toggle-off','toggle-on','module-settings','drawer-closed','personalize','photo-selected','options-no-photo','home-no-photo','reduced-motion','reduced-drawer']
+names=['home','gui','category','png-fill','jpeg-fit','jpeg-stretch','png-dim','corrupt-keeps-last','none','reload','disabled','search','toggle-off','toggle-on','module-settings','slider-drag','drawer-closed','personalize','photo-selected','options-no-photo','home-no-photo','reduced-motion','reduced-drawer']
 images={name:Image.open(screens/f'appearance-{name}.png').convert('RGB') for name in names}
 for name,im in images.items(): assert max(ImageStat.Stat(im).stddev)>8,f'Blank output: {name}'
 
@@ -40,7 +40,7 @@ print('PASS photo absent from home and native Options even while enabled')
 plain,dim=images['png-fill'],images['png-dim'];x,y,r,b=bounds('png-fill')
 samples=[(xx,yy) for yy in range(y+8,b-8,3) for xx in range(x+8,r-8,3) if max(abs(a-c) for a,c in zip(plain.getpixel((xx,yy)),(104,40,184)))<5]
 assert len(samples)>100
-ratio=sum(sum(dim.getpixel(p))) for p in samples)/sum(sum(plain.getpixel(p)) for p in samples)
+ratio=sum(sum(dim.getpixel(p)) for p in samples)/sum(sum(plain.getpixel(p)) for p in samples)
 assert ratio<.65, f'Photo darkening did not affect actual pixels: {ratio}'
 print(f'PASS real photo darkening: brightness ratio {ratio:.3f}')
 # Complete BL silhouette must be visibly rendered in the startup framebuffer.

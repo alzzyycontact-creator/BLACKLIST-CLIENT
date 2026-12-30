@@ -144,7 +144,7 @@ public class SplashOverlayMixin {
         StartupTransition startupTransition = StartupTransition.INSTANCE;
         long l = startupTransition.clock.frame(System.nanoTime());
         if (startupTransition.state(l, y) == StartupTransition.State.STARTUP) {
-            BlacklistLog.info("Startup", "Black intro started; BL letters converge with a shine and loading title", new Object[0]);
+            BlacklistLog.info("Startup", "Selected A intro started; complete BL logo, subtle lift and loading title", new Object[0]);
         }
         startupTransition.begin(l);
         if (startupTransition.revealing()) {

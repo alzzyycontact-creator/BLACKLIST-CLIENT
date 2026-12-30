@@ -158,7 +158,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         ctx.getMatrices().pushMatrix();
         try {
             ctx.getMatrices().translate((float)left, height * .31f);
-            float scale = Math.min(2.7f, Math.max(1.3f, height / 150f));
+            float scale = Math.min(2.7f, Math.max(1.3f, height / 180f));
             ctx.getMatrices().scale(scale, scale);
             FontManager.uiDraw(ctx, "Make it", 0, 0, 0xFFF7F1FF, FontManager.Role.TITLE);
             FontManager.uiDraw(ctx, "your own.", 0, 18, 0xFFF7F1FF, FontManager.Role.TITLE);

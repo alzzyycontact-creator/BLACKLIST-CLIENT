@@ -312,6 +312,7 @@ final class ModernGuiController {
 
     private boolean nocturneHome = true;
     private int nocturneBodyTop;
+    private int categoryScroll;
 
     private static boolean isNocturne(MenuPreferences prefs) {
         return true;
@@ -338,7 +339,7 @@ final class ModernGuiController {
         if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
         if ("category".equals(target)) {
             int index = bridge.visibleCategories().indexOf(ModuleCategory.VISUALS);
-            return new double[]{winX + selectedFrame.rail() / 2.0, winY + 61 + index * categoryPitch() + 10};
+            return new double[]{winX + selectedFrame.rail() / 2.0, winY + 61 + index * categoryPitch() + 10 - categoryScroll};
         }
         if ("close-drawer".equals(target)) return new double[]{glassInspectorX + glassInspectorW - 14, glassInspectorY + 13};
         if ("appearance".equals(target)) return new double[]{winX + winW - 47, winY + 24};
@@ -357,7 +358,7 @@ final class ModernGuiController {
     }
 
     private int categoryPitch() {
-        return Math.max(14, Math.min(27, (winH - 112) / Math.max(1, bridge.visibleCategories().size())));
+        return Math.max(20, Math.min(27, (winH - 112) / Math.max(1, bridge.visibleCategories().size())));
     }
 
     private void layoutNocturne() {
@@ -405,9 +406,13 @@ final class ModernGuiController {
         renderImportedToolbar(ctx, mx, my, acc);
         var cats = bridge.visibleCategories();
         int pitch = categoryPitch();
+        int railTop = winY + 59, railBottom = winY + winH - 47;
+        categoryScroll = Math.clamp(categoryScroll, 0, Math.max(0, cats.size() * pitch - (railBottom - railTop)));
         for (int i = 0; i < cats.size(); i++) {
             ModuleCategory cat = cats.get(i);
-            drawPillButton(ctx, winX + 9, winY + 61 + i * pitch, selectedFrame.rail() - 7, pitch - 3,
+            int y = winY + 61 + i * pitch - categoryScroll;
+            if (y < railTop || y + pitch - 3 > railBottom) continue;
+            drawPillButton(ctx, winX + 9, y, selectedFrame.rail() - 7, pitch - 3,
                     cat.label, "", "Modules".equals(bridge.page()) && cat == bridge.category(), mx, my, acc, () -> {
                         bridge.setCategory(cat); modalInspectorOpen = false; glassInspectorActive = false;
                         glassListScroll = 0; nocturneHome = false; bridge.openPage("Modules");
@@ -1921,6 +1926,12 @@ final class ModernGuiController {
     }
 
     boolean mouseScrolled(double mx, double my, double horiz, double vert) {
+        if (mx >= winX + 6 && mx < selectedFrame.contentX() - 6 && my >= winY + 55 && my < winY + winH - 45) {
+            int available = winH - 106;
+            categoryScroll = Math.clamp(categoryScroll - (int)Math.round(vert * 24), 0,
+                    Math.max(0, bridge.visibleCategories().size() * categoryPitch() - available));
+            return true;
+        }
         if (!isNocturne(MenuServices.preferences()) && modalInspectorOpen && glassInspectorActive && bridge.inspector() != null) {
             if (bridge.inspector().modal() || (mx >= glassInspectorX && mx < glassInspectorX + glassInspectorW
                     && my >= glassInspectorY && my < glassInspectorY + glassInspectorH)) {
@@ -1970,7 +1981,7 @@ final class ModernGuiController {
             MenuServices.saveCurrentProfileLater();
             return true;
         }
-        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null) {
+        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null && !bridge.searchField().focused) {
             if (bridge.inspector().modal() || bridge.inspector().currentFocus() != null) {
                 return bridge.inspector().keyPressed(keyInput);
             }
@@ -1998,7 +2009,7 @@ final class ModernGuiController {
     }
 
     boolean charTyped(CharInput charInput) {
-        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null) {
+        if (modalInspectorOpen && glassInspectorActive && bridge.inspector() != null && !bridge.searchField().focused) {
             bridge.inspector().charTyped(charInput);
             return true;
         }

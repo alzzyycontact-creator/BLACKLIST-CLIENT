@@ -53,13 +53,14 @@ import net.minecraft.client.util.InputUtil;
 final class SettingsView
 extends WorkspaceView {
     private String P = "Interface";
+    private java.util.List<String> photoNames = java.util.List.of();
+    private String photoSelection = "";
     private boolean B;
     private final Map<Component, BooleanSupplier> r = new IdentityHashMap<Component, BooleanSupplier>();
     private Button O;
     private Button J;
     private Button T;
     private final UpdateConsentKeys d = new UpdateConsentKeys();
-    private final List<AppearanceGroup> L = new ArrayList<AppearanceGroup>();
     private final Animation Y = new Animation(0.0);
     private HudOverlay.Element Q;
     private final Map<Button, HudOverlay.Element> a = new LinkedHashMap<Button, HudOverlay.Element>();
@@ -95,7 +96,6 @@ extends WorkspaceView {
     @Override
     protected void build() {
         this.clear();
-        this.L.clear();
         this.a.clear();
         this.r.clear();
         this.E = null;
@@ -218,22 +218,6 @@ extends WorkspaceView {
         MenuServices.savePreferencesLater();
     }
 
-    private void G(String string, String string2, Component ... componentArray) {
-        AppearancePanel appearancePanel = new AppearancePanel(string, string2);
-        this.add(appearancePanel);
-        for (Component component : componentArray) {
-            Component component2;
-            if (component instanceof SettingControl) {
-                SettingControl settingControl = (SettingControl)component;
-                component2 = settingControl.stacked();
-            } else {
-                component2 = component;
-            }
-            this.add(component2);
-        }
-        this.L.add(new AppearanceGroup(appearancePanel, List.of(componentArray)));
-    }
-
     private void I() {
         MenuPreferences prefs = MenuServices.preferences();
         this.title = "Your GUI";
@@ -241,6 +225,8 @@ extends WorkspaceView {
         this.text("One photo. Inside this GUI only.");
         if (photo != null) {
             photo.refreshLibraryIfStale();
+            this.photoNames = java.util.List.copyOf(photo.imageNames());
+            this.photoSelection = photo.selectedImage();
             this.add(new GuiPhotoPreview(photo));
             this.command("Choose photo…", () -> { photo.enable(); photo.pickImage(); });
             this.command("Open photo folder", photo::openFolder);
@@ -271,90 +257,19 @@ extends WorkspaceView {
         @Override public void render(DrawContext ctx, int mx, int my) {
             com.blacklist.render.GlassUi.round(ctx, x, y, width, height, 6, 0xFF292034);
             var thumbnail = photo.thumbnail(photo.selectedImage());
+            int size = Math.min(height - 6, Math.max(30, width / 3));
             if (thumbnail != null) ctx.drawTexture(net.minecraft.client.gl.RenderPipelines.GUI_TEXTURED,
-                    thumbnail, x + 3, y + 3, 0, 0, width - 6, height - 6, 192, 192, 192, 192, 0xFFFFFFFF);
-            else {
-                com.blacklist.render.BrandMark.draw(ctx, x + 12, y + 16, Math.min(84, width - 24), 0xFFB994E7);
-                com.blacklist.render.FontManager.uiDraw(ctx, "Your photo goes here", x + 12, y + 62, 0xFFBAAACA, com.blacklist.render.FontManager.Role.HELP);
-            }
+                    thumbnail, x + 3, y + 3, 0, 0, size, size, 192, 192, 192, 192, 0xFFFFFFFF);
+            else com.blacklist.render.BrandMark.draw(ctx, x + 10, y + 28, Math.max(20, size - 12), 0xFFB994E7);
+            var role = com.blacklist.render.FontManager.Role.HELP;
+            com.blacklist.render.FontManager.uiDraw(ctx, "GUI PHOTO", x + size + 12, y + 16, 0xFFE8DFF6, role);
+            com.blacklist.render.FontManager.uiDraw(ctx, com.blacklist.render.FontManager.uiEllipsis(photo.selectedImage(), width - size - 24, role), x + size + 12, y + 34, 0xFFBCA6D3, role);
+            com.blacklist.render.FontManager.uiDraw(ctx, "One image. GUI only.", x + size + 12, y + 55, 0xFFA08AAF, role);
         }
     }
 
-    private static int Z(int n, int n2) {
-        if (n2 != 3) {
-            return n % n2;
-        }
-        return switch (n) {
-            case 0, 5, 8 -> 0;
-            case 1, 4, 6, 9 -> 1;
-            default -> 2;
-        };
-    }
-
-    private static int V(int[] nArray) {
-        int n = 0;
-        for (int i = 1; i < nArray.length; ++i) {
-            if (nArray[i] >= nArray[n]) continue;
-            n = i;
-        }
-        return n;
-    }
-
-    @Override
-    protected boolean layoutCustomContent() {
-        int n;
-        if (!this.P.equals("Interface") || this.L.isEmpty()) {
-            return false;
-        }
-        int n2 = this.contentRight - this.contentLeft - 16;
-        int n3 = n2 >= 470 ? 3 : (n2 >= 320 ? 2 : 1);
-        int[] nArray = new int[n3];
-        int[] nArray2 = new int[n3];
-        if (n3 == 3) {
-            nArray2[0] = (n2 - 16) * 31 / 100;
-            nArray2[1] = (n2 - 16) * 38 / 100;
-            nArray2[2] = n2 - 16 - nArray2[0] - nArray2[1];
-        } else {
-            Arrays.fill(nArray2, Math.max(1, (n2 - 8 * (n3 - 1)) / n3));
-        }
-        this.contentHeight = 0;
-        int[] nArray3 = new int[this.L.size()];
-        for (n = 0; n < this.L.size(); ++n) {
-            int n4;
-            AppearanceGroup appearanceGroup = this.L.get(n);
-            nArray3[n] = n4 = n3 == 3 ? SettingsView.Z(n, n3) : SettingsView.V(nArray);
-            appearanceGroup.panel.height = 40 + appearanceGroup.controls.stream().mapToInt(component -> component.height + 4).sum();
-            int n5 = n4;
-            nArray[n5] = nArray[n5] + (appearanceGroup.panel.height + 8);
-            this.contentHeight = Math.max(this.contentHeight, nArray[n4] - 8);
-        }
-        this.scroll = Math.clamp((long)this.scroll, 0, Math.max(0, this.contentHeight - (this.contentBottom - this.contentTop)));
-        n = (int)Math.round(this.Y.to(this.scroll, 150));
-        Arrays.fill(nArray, 0);
-        for (int i = 0; i < this.L.size(); ++i) {
-            int n6;
-            AppearanceGroup appearanceGroup = this.L.get(i);
-            int n7 = nArray3[i];
-            int n8 = this.contentLeft + 8;
-            for (n6 = 0; n6 < n7; ++n6) {
-                n8 += nArray2[n6] + 8;
-            }
-            n6 = this.contentTop + nArray[n7] - n;
-            appearanceGroup.panel.bounds(n8, n6, nArray2[n7]);
-            int n9 = n6 + 36;
-            for (Component component2 : appearanceGroup.controls) {
-                component2.bounds(n8 + 6, n9, Math.max(1, nArray2[n7] - 12));
-                if (component2 instanceof SettingControl) {
-                    SettingControl settingControl = (SettingControl)component2;
-                    settingControl.popupBounds(this.frame.top() + 12, this.contentBottom);
-                }
-                n9 += component2.height + 4;
-            }
-            int n10 = n7;
-            nArray[n10] = nArray[n10] + (appearanceGroup.panel.height + 8);
-        }
-        return true;
-    }
+    @Override protected boolean showTitle() { return false; }
+    @Override protected boolean renderPopupInline() { return false; }
 
     private void O() {
         String string2 = this.title = this.Q == null ? "HUD overlays" : "HUD / " + HudOverlay.label(this.Q.id);
@@ -470,6 +385,11 @@ extends WorkspaceView {
      */
     @Override
     protected void renderExtra(DrawContext drawContext, int n, int n2) {
+        var photo = com.blacklist.module.modules.render.MenuWallpaper.getInstance();
+        if (this.P.equals("Interface") && photo != null && (!this.photoNames.equals(photo.imageNames()) || !this.photoSelection.equals(photo.selectedImage()))) {
+            int saved = this.scroll;
+            this.build(); this.scroll = saved; this.layout();
+        }
         if (this.P.equals("Updates")) {
             this.d.reconcile(this::S);
         }
@@ -523,7 +443,4 @@ extends WorkspaceView {
         }
     }
 
-    private record AppearanceGroup(AppearancePanel panel, List<Component> controls) {
-    }
 }
-

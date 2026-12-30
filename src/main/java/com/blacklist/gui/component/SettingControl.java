@@ -74,6 +74,11 @@ extends Component {
     private float colorHue, colorSaturation;
     private int colorObserved;
     private boolean colorInitialized;
+    public boolean appearanceNumberNamed(String name) { return this.i instanceof NumberSetting && this.i.getName().equals(name); }
+    public boolean appearanceModeNamed(String name) { return this.i instanceof ModeSetting && this.i.getName().equals(name); }
+    public double appearanceNumberValue() { return ((NumberSetting)this.i).getValue(); }
+    public int appearanceSliderX(double fraction) { return this.B() + (int)Math.round(this.k() * fraction); }
+    public int appearanceSliderY() { return this.v(); }
     public boolean appearanceThemeSelector() { return i instanceof ModeSetting && i.getName().equals("BlackList theme"); }
     public boolean smokeMenuSelector() { return i instanceof ModeSetting && i.getName().equals("Menu"); }
     public int smokeOptionX() { return Z + P / 2; }

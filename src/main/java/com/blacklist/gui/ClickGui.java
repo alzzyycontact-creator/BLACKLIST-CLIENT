@@ -299,6 +299,38 @@ implements WorkspaceHost {
         BlacklistLog.info("AppearanceReview", "PASS: player rotated through actual transformed screen drag");
     }
 
+    void appearanceDragNumber(String name) {
+        if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        var control = (SettingControl)this.X.content.stream().filter(c -> c instanceof SettingControl sc && sc.appearanceNumberNamed(name)).findFirst().orElseThrow();
+        this.X.focusChanged(control);
+        double before = control.appearanceNumberValue();
+        var from = this.H.transformPosition(control.appearanceSliderX(.2),control.appearanceSliderY(),new Vector2f());
+        var to = this.H.transformPosition(control.appearanceSliderX(.8),control.appearanceSliderY(),new Vector2f());
+        var down = new Click(from.x,from.y,new net.minecraft.client.input.MouseInput(0,0));
+        var drag = new Click(to.x,to.y,new net.minecraft.client.input.MouseInput(0,0));
+        this.mouseClicked(down,false);this.mouseDragged(drag,to.x-from.x,to.y-from.y);this.mouseReleased(drag);
+        if (Math.abs(control.appearanceNumberValue()-before)<1) throw new IllegalStateException("Real drawer slider input did not change "+name);
+        BlacklistLog.info("AppearanceReview","PASS: real transformed module slider drag {}: {} -> {}",name,before,control.appearanceNumberValue());
+    }
+
+    void appearanceChoosePhoto(String name) {
+        if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
+        var photo = com.blacklist.module.modules.render.MenuWallpaper.getInstance();
+        var control = (SettingControl)this.J.content.stream().filter(c -> c instanceof SettingControl sc && sc.appearanceModeNamed("Photo")).findFirst().orElseThrow();
+        this.J.smokeReveal(control);
+        var point=this.H.transformPosition(control.x+control.width*.75f,control.y+control.height/2f,new Vector2f());
+        var open=new Click(point.x,point.y,new net.minecraft.client.input.MouseInput(0,0));
+        this.mouseClicked(open,false);this.mouseReleased(open);this.J.layout();
+        if (!control.popupOpen()) throw new IllegalStateException("Photo popup did not open via real input");
+        int index=photo.imageNames().indexOf(name);
+        if (index<0) throw new IllegalStateException("Missing test photo "+name);
+        var option=this.H.transformPosition(control.smokeOptionX(),control.smokeOptionY(index),new Vector2f());
+        var select=new Click(option.x,option.y,new net.minecraft.client.input.MouseInput(0,0));
+        this.mouseClicked(select,false);this.mouseReleased(select);
+        if (!name.equals(photo.selectedImage())) throw new IllegalStateException("Real photo popup selection failed");
+        BlacklistLog.info("AppearanceReview","PASS: photo chosen through actual GUI-only popup");
+    }
+
     void appearanceEscape() {
         if (!ClientAppearanceReview.enabled()) throw new IllegalStateException("Review only");
         this.keyPressed(new KeyInput(256, 0, 0));

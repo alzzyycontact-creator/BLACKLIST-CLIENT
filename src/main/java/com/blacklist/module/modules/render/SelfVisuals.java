@@ -147,6 +147,12 @@ extends Module {
         return this.style.is("Rainbow Outline") && (Boolean)this.cape.getValue() != false;
     }
 
+    @Override
+    public String getDisplayName() { return "Glass"; }
+
+    @Override
+    public List<String> getSearchAliases() { return List.of("SelfVisuals", "Self Visuals", "Liquid Glass", "Glass Hands", "Glass Body"); }
+
     public SelfVisuals() {
         super("SelfVisuals", "Adds colors and comets to your player", Category.VISUALS, -1);
         A = this;

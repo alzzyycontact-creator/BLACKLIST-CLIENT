@@ -16,7 +16,7 @@ import net.minecraft.client.util.ScreenshotRecorder;
 /** Opt-in real-client acceptance run for selected A, in a disposable run directory. */
 public final class ClientAppearanceReview {
     private static final String[] SCENES = {"home", "gui", "category", "png-fill", "jpeg-fit", "jpeg-stretch", "png-dim",
-            "corrupt-keeps-last", "none", "reload", "disabled", "search", "toggle-off", "toggle-on", "module-settings",
+            "corrupt-keeps-last", "none", "reload", "disabled", "search", "toggle-off", "toggle-on", "module-settings", "slider-drag",
             "drawer-closed", "personalize", "photo-selected", "options-no-photo", "home-no-photo", "reduced-motion", "reduced-drawer"};
     private static MainMenu menu;
     private static MenuWallpaper wallpaper;
@@ -50,6 +50,7 @@ public final class ClientAppearanceReview {
                 return;
             }
             if (!entered) { enter(client); entered = true; changed = System.nanoTime(); }
+            if (System.nanoTime() - changed > 15_000_000_000L && !ready()) throw new IllegalStateException("Scene did not settle: " + SCENES[scene]);
             if (System.nanoTime() - changed < 2_000_000_000L || !ready()) return;
             if (!captured) {
                 captured = true;
@@ -64,9 +65,9 @@ public final class ClientAppearanceReview {
 
     private static ClickGui gui(MinecraftClient client) { return (ClickGui)client.currentScreen; }
     private static void enter(MinecraftClient client) {
-        switch (scene) {
-            case 0 -> wallpaper.disable();
-            case 1 -> {
+        switch (SCENES[scene]) {
+            case "home" -> wallpaper.disable();
+            case "gui" -> {
                 // Real native home-screen widget input, not direct setScreen(new ClickGui()).
                 var button = menu.children().stream().filter(c -> c instanceof net.minecraft.client.gui.widget.ButtonWidget b && b.getMessage().getString().startsWith("Open client"))
                         .map(c -> (net.minecraft.client.gui.widget.ButtonWidget)c).findFirst().orElseThrow();
@@ -75,48 +76,51 @@ public final class ClientAppearanceReview {
                 if (!(client.currentScreen instanceof ClickGui)) throw new IllegalStateException("A home widget did not open client");
                 gui(client).appearanceHome();
             }
-            case 2 -> gui(client).appearanceClick("category",0);
-            case 3 -> select("review-violet.png", "Fill", 0);
-            case 4 -> select("review-jade.jpg", "Fit", 0);
-            case 5 -> mode("Fit").setValue("Stretch");
-            case 6 -> select("review-violet.png", "Fill", 60);
-            case 7 -> wallpaper.selectImage("review-corrupt.png");
-            case 8 -> wallpaper.selectImage(MenuWallpaper.NONE);
-            case 9 -> select("review-violet.png", "Fill", 0);
-            case 10 -> wallpaper.disable();
-            case 11 -> gui(client).appearanceSearch("GUI Background");
-            case 12 -> {
+            case "category" -> gui(client).appearanceClick("category",0);
+            case "png-fill" -> select("review-violet.png", "Fill", 0);
+            case "jpeg-fit" -> select("review-jade.jpg", "Fit", 0);
+            case "jpeg-stretch" -> mode("Fit").setValue("Stretch");
+            case "png-dim" -> select("review-violet.png", "Fill", 60);
+            case "corrupt-keeps-last" -> wallpaper.selectImage("review-corrupt.png");
+            case "none" -> wallpaper.selectImage(MenuWallpaper.NONE);
+            case "reload" -> select("review-violet.png", "Fill", 0);
+            case "disabled" -> wallpaper.disable();
+            case "search" -> gui(client).appearanceSearch("GUI Background");
+            case "toggle-off" -> {
                 wallpaper.enable(); gui(client).appearanceClick("toggle",0);
                 if (wallpaper.isEnabled()) throw new IllegalStateException("Real module OFF input failed");
             }
-            case 13 -> {
+            case "toggle-on" -> {
                 gui(client).appearanceClick("toggle",0);
                 if (!wallpaper.isEnabled()) throw new IllegalStateException("Real module ON input failed");
             }
-            case 14 -> gui(client).appearanceClick("module",0);
-            case 15 -> gui(client).appearanceClick("close-drawer",0);
-            case 16 -> gui(client).appearanceClick("appearance",0);
-            case 17 -> { wallpaper.dimPercent(68); wallpaper.selectImage("review-jade.jpg"); }
-            case 18 -> client.setScreen(new net.minecraft.client.gui.screen.option.OptionsScreen(menu,client.options));
-            case 19 -> client.setScreen(menu);
-            case 20 -> {
+            case "module-settings" -> gui(client).appearanceClick("module",0);
+            case "slider-drag" -> gui(client).appearanceDragNumber("Dim");
+            case "drawer-closed" -> gui(client).appearanceClick("close-drawer",0);
+            case "personalize" -> gui(client).appearanceClick("appearance",0);
+            case "photo-selected" -> gui(client).appearanceChoosePhoto("review-jade.jpg");
+            case "options-no-photo" -> client.setScreen(new net.minecraft.client.gui.screen.option.OptionsScreen(menu,client.options));
+            case "home-no-photo" -> client.setScreen(menu);
+            case "reduced-motion" -> {
                 MenuServices.preferences().motion = false;
                 var gui = new ClickGui(menu); client.setScreen(gui); gui.appearanceHome();
                 gui.appearanceSearch("Glass");
             }
-            case 21 -> gui(client).appearanceClick("module",0);
+            case "reduced-drawer" -> gui(client).appearanceClick("module",0);
             default -> throw new IllegalStateException("Unknown scene");
         }
     }
 
     private static boolean ready() {
-        if (scene == 3 || scene == 6 || scene == 9 || scene == 13) return wallpaper.loadedImage().equals("review-violet.png");
-        if (scene == 4 || scene == 5 || scene == 17) return wallpaper.loadedImage().equals("review-jade.jpg");
-        if (scene == 7) return wallpaper.getStatus().startsWith("Could not load review-corrupt.png") && wallpaper.loadedImage().equals("review-violet.png");
-        if (scene == 8 || scene == 10) return wallpaper.loadedImage().equals(MenuWallpaper.NONE);
-        if (scene == 14 || scene == 21) return gui(MinecraftClient.getInstance()).appearanceInspectorVisible();
-        if (scene == 15 && gui(MinecraftClient.getInstance()).appearanceInspectorVisible()) throw new IllegalStateException("Drawer close input failed");
-        return true;
+        return switch (SCENES[scene]) {
+            case "png-fill", "png-dim", "reload", "toggle-on" -> wallpaper.loadedImage().equals("review-violet.png");
+            case "jpeg-fit", "jpeg-stretch", "photo-selected" -> wallpaper.loadedImage().equals("review-jade.jpg");
+            case "corrupt-keeps-last" -> wallpaper.getStatus().startsWith("Could not load review-corrupt.png") && wallpaper.loadedImage().equals("review-violet.png");
+            case "none", "disabled" -> wallpaper.loadedImage().equals(MenuWallpaper.NONE);
+            case "module-settings", "reduced-drawer" -> gui(MinecraftClient.getInstance()).appearanceInspectorVisible();
+            case "drawer-closed" -> !gui(MinecraftClient.getInstance()).appearanceInspectorVisible();
+            default -> true;
+        };
     }
     private static ModeSetting mode(String name) {
         return (ModeSetting)wallpaper.getSettings().stream().filter(s -> s.getName().equals(name)).findFirst().orElseThrow();

@@ -85,11 +85,8 @@ def pointer(im,x,y,t,click=None):
 
 def startup(t,variant):
  im=Image.new('RGBA',(W,H));p=ease(t/1.4);width=160
- # A converging mark; B vertical rise. Both use the real supplied BL asset.
- if variant=='A':
-  for sign in [-1,1]:
-   part=mark(width);mask=Image.new('L',part.size);ImageDraw.Draw(mask).rectangle((0 if sign<0 else part.width//2,0,part.width//2 if sign<0 else part.width,part.height),fill=255);part.putalpha(Image.composite(part.getchannel('A'),Image.new('L',part.size),mask));im.alpha_composite(part,(int(560+sign*(1-p)*160),int(285)))
- else:brand(im,560,285+(1-p)*45,width)
+ # Selected A uses one complete real BL mark, visible throughout the intro.
+ brand(im,560,285+(1-p)*12,width)
  fade=window(t,.8,1.6);tx=Image.new('RGBA',(W,H));text(tx,(510,406),'BLACKLIST',42);text(tx,(523,466),'Senin alanın. Senin kontrolün.',16,MUTED);show(im,tx,fade)
  progress=window(t,.2,2.7);box(im,(510,526,770,529),(42,37,55),1);box(im,(510,526,510+max(2,int(260*progress)),529),ACC,1)
  return im
