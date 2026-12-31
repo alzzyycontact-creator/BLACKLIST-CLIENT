@@ -9,17 +9,17 @@ class LogoBalloonMotionTest {
         var result = new LogoBalloonMotion(); result.layout(640,400); result.update(0,true); return result;
     }
     // A solid location in the B's upper stroke, not one of its transparent counters.
-    private static double pickX(LogoBalloonMotion b) { return b.x() - b.width()*.13; }
-    private static double pickY(LogoBalloonMotion b) { return b.y() - b.height()*.30; }
+    private static double pickX(LogoBalloonMotion b) { return b.pickX(); }
+    private static double pickY(LogoBalloonMotion b) { return b.pickY(); }
     private static void advance(LogoBalloonMotion b, long from, int frames, boolean motion) {
         for(int i=1;i<=frames;i++) b.update(from+i*16_666_667L,motion);
     }
     @Test void silhouetteHasCountersAndDoesNotConsumeBackground() {
         var b=balloon();
         assertTrue(b.contains(pickX(b),pickY(b)));
-        assertFalse(b.contains(b.x()+b.width()*.4,b.y()-b.height()*.3));
-        assertFalse(BalloonSilhouette.contains(190/512.0,(215-128)/256.0));
-        assertFalse(BalloonSilhouette.contains(155/512.0,(285-128)/256.0));
+        assertFalse(b.contains(b.x()-b.width()*.48,b.y()-b.height()*.4));
+        assertFalse(BalloonSilhouette.containsOriginal(BalloonLetter.B,190,215));
+        assertFalse(BalloonSilhouette.containsOriginal(BalloonLetter.B,155,285));
         assertFalse(b.press(1,1,SECOND));
     }
     @Test void dragThrowsThenReturnsWithoutVerticalDrift() {
@@ -84,5 +84,31 @@ class LogoBalloonMotionTest {
         b.drag(1e7,-1e7,1);b.release(2);b.update(60*SECOND,true);
         assertTrue(Double.isFinite(b.x())&&Double.isFinite(b.y()));
         assertTrue(b.x()>=0&&b.x()<=640);assertTrue(b.y()>=0&&b.y()<=400);
+    }
+    @Test void lettersHaveSeparateAnchorsHitTestsAndPopLifecycles() {
+        var b=balloon();var l=new LogoBalloonMotion(BalloonLetter.L);l.layout(640,400);l.update(0,true);
+        assertTrue(b.x()+b.width()/2+10 < l.x()-l.width()/2);
+        assertTrue(l.contains(l.pickX(),l.pickY()));
+        assertFalse(b.contains(l.pickX(),l.pickY()));
+        assertFalse(l.contains(b.pickX(),b.pickY()));
+        b.press(b.pickX(),b.pickY(),0);b.release(10_000_000);b.press(b.pickX(),b.pickY(),100_000_000);
+        assertEquals(LogoBalloonMotion.State.POPPED,b.state());
+        assertEquals(LogoBalloonMotion.State.FLOATING,l.state());
+        advance(b,0,150,true);advance(l,0,150,true);
+        assertEquals(1,b.generation());assertEquals(0,l.generation());
+        l.press(l.pickX(),l.pickY(),3*SECOND);l.release(3*SECOND+10_000_000);
+        l.press(l.pickX(),l.pickY(),3*SECOND+100_000_000);
+        assertEquals(LogoBalloonMotion.State.POPPED,l.state());
+        assertEquals(LogoBalloonMotion.State.FLOATING,b.state());
+    }
+    @Test void throwingLDoesNotMoveBAndBothResetWithoutDrift() {
+        var b=balloon();var l=new LogoBalloonMotion(BalloonLetter.L);l.layout(640,400);l.update(0,true);
+        double bx=b.x(),by=b.y();
+        l.press(l.pickX(),l.pickY(),0);l.drag(l.pickX()+25,l.pickY()-20,50_000_000);l.release(55_000_000);
+        advance(b,0,300,false);advance(l,0,300,false);
+        assertEquals(bx,b.x(),.001);assertEquals(by,b.y(),.001);
+        assertEquals(l.anchorY(),l.y(),.1);
+        b.resetToAnchor();l.resetToAnchor();
+        assertEquals(b.anchorY(),b.y());assertEquals(l.anchorY(),l.y());
     }
 }

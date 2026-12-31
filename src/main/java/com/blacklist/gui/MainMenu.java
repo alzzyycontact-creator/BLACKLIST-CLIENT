@@ -85,7 +85,10 @@ implements DashboardScreen, ClientInterfaceScreen {
         return MenuServices.customMenu();
     }
 
-    private final com.blacklist.gui.menu.LogoBalloonMotion logoBalloon = new com.blacklist.gui.menu.LogoBalloonMotion();
+    private final com.blacklist.gui.menu.LogoBalloonMotion balloonB = new com.blacklist.gui.menu.LogoBalloonMotion(com.blacklist.gui.menu.BalloonLetter.B);
+    private final com.blacklist.gui.menu.LogoBalloonMotion balloonL = new com.blacklist.gui.menu.LogoBalloonMotion(com.blacklist.gui.menu.BalloonLetter.L);
+    private final java.util.List<com.blacklist.gui.menu.LogoBalloonMotion> logoBalloons = java.util.List.of(balloonB, balloonL);
+    private com.blacklist.gui.menu.LogoBalloonMotion heldBalloon;
     private static boolean selectedDesign() { return true; }
 
     protected void init() {
@@ -107,8 +110,8 @@ implements DashboardScreen, ClientInterfaceScreen {
         this.h = designButton(this.client.getSession().getUsername(), false,
                 () -> this.client.setScreen(new OfflineAccountScreen(this, null)), left, bottom, Math.min(130, contentWidth / 2), 22);
         designButton("Quit", false, () -> this.client.scheduleStop(), left + Math.min(130, contentWidth / 2) + 8, bottom, 60, 22);
-        this.logoBalloon.layout(width, height);
-        this.logoBalloon.resetToAnchor();
+        for (var balloon : logoBalloons) { balloon.layout(width, height); balloon.resetToAnchor(); }
+        heldBalloon = null;
     }
 
     private MainMenuButton designButton(String label, boolean primary, Runnable action, int x, int y, int w, int h) {
@@ -136,10 +139,16 @@ implements DashboardScreen, ClientInterfaceScreen {
             FontManager.uiDraw(ctx, "your own.", 0, 18, 0xFFF7F1FF, FontManager.Role.TITLE);
         } finally { ctx.getMatrices().popMatrix(); }
         if (height >= 300) FontManager.uiDraw(ctx, "Worlds, servers and your client. One workspace.", left, height * 52 / 100, 0xFFAFA1BF, FontManager.Role.HELP);
-        logoBalloon.layout(width, height);
-        logoBalloon.update(System.nanoTime(), this.l2());
+        long now = System.nanoTime();
+        for (var balloon : logoBalloons) {
+            balloon.layout(width, height);
+            balloon.update(now, this.l2());
+        }
         if (width >= 540) {
-            com.blacklist.render.LogoBalloonRenderer.draw(ctx, logoBalloon, mx, my, this.l2());
+            // Draw the held letter on top without coupling either simulation to the other.
+            for (var balloon : logoBalloons) if (balloon != heldBalloon)
+                com.blacklist.render.LogoBalloonRenderer.draw(ctx, balloon, mx, my, this.l2());
+            if (heldBalloon != null) com.blacklist.render.LogoBalloonRenderer.draw(ctx, heldBalloon, mx, my, this.l2());
         }
         FontManager.uiDraw(ctx, "BLACKLIST / CLIENT", left, height - 17, 0xFF84738F, FontManager.Role.HELP);
         super.render(ctx, mx, my, delta);
@@ -623,9 +632,15 @@ implements DashboardScreen, ClientInterfaceScreen {
         if (selectedDesign()) {
             // Native navigation retains priority; the decorative toy never swallows buttons.
             if (super.mouseClicked(click2, bl)) return true;
-            if (width >= 540 && KeyCodes.button(click2) == 0 && logoBalloon.press(click2.x(), click2.y(), System.nanoTime())) {
-                this.blur();
-                return true;
+            if (width >= 540 && KeyCodes.button(click2) == 0) {
+                // Reverse drawing order gives the visible topmost letter the pointer.
+                for (int index = logoBalloons.size() - 1; index >= 0; index--) {
+                    var balloon = logoBalloons.get(index);
+                    if (!balloon.press(click2.x(), click2.y(), System.nanoTime())) continue;
+                    heldBalloon = balloon.held() ? balloon : null;
+                    this.blur();
+                    return true;
+                }
             }
             return false;
         }
@@ -668,7 +683,11 @@ implements DashboardScreen, ClientInterfaceScreen {
 
     public boolean mouseReleased(Click click2) {
         if (selectedDesign()) {
-            if (KeyCodes.button(click2) == 0 && logoBalloon.release(System.nanoTime())) return true;
+            if (KeyCodes.button(click2) == 0 && heldBalloon != null) {
+                var released = heldBalloon; heldBalloon = null;
+                released.release(System.nanoTime());
+                return true;
+            }
             return super.mouseReleased(click2);
         }
         if (KeyCodes.button(click2) == 0 && this.Q) {
@@ -692,7 +711,7 @@ implements DashboardScreen, ClientInterfaceScreen {
 
     public boolean mouseDragged(Click click2, double d, double d2) {
         if (selectedDesign()) {
-            return KeyCodes.button(click2) == 0 && logoBalloon.drag(click2.x(), click2.y(), System.nanoTime())
+            return KeyCodes.button(click2) == 0 && heldBalloon != null && heldBalloon.drag(click2.x(), click2.y(), System.nanoTime())
                     || super.mouseDragged(click2, d, d2);
         }
         this.b.pointer(click2.x(), click2.y());
@@ -712,7 +731,8 @@ implements DashboardScreen, ClientInterfaceScreen {
     }
 
     public void removed() {
-        logoBalloon.resetToAnchor();
+        for (var balloon : logoBalloons) balloon.resetToAnchor();
+        heldBalloon = null;
         if (!this.C.waiting()) {
             this.C.finish();
         }
@@ -721,7 +741,8 @@ implements DashboardScreen, ClientInterfaceScreen {
         super.removed();
     }
 
-    com.blacklist.gui.menu.LogoBalloonMotion reviewBalloon() { return logoBalloon; }
+    com.blacklist.gui.menu.LogoBalloonMotion reviewBalloon() { return balloonB; }
+    com.blacklist.gui.menu.LogoBalloonMotion reviewBalloonL() { return balloonL; }
 
     public boolean shouldCloseOnEsc() {
         return false;

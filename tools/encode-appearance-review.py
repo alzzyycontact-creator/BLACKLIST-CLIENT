@@ -13,7 +13,7 @@ with (base/'frames.concat').open('w') as out:
         duration=(int(rows[i+1][0])-int(stamp))/1e9 if i+1<len(rows) else .15
         out.write(f"file '{name}'\nduration {duration:.6f}\n")
     out.write(f"file '{rows[-1][1]}'\n")
-names=['home','balloon-held','balloon-thrown','balloon-returned','balloon-popped','balloon-rising','balloon-replaced','balloon-reopen','gui','category','png-fill','jpeg-fit','jpeg-stretch','png-dim','corrupt-keeps-last','none','reload','disabled','search','toggle-off','toggle-on','module-settings','slider-drag','drawer-closed','personalize','photo-selected','options-no-photo','home-no-photo','reduced-motion','reduced-drawer']
+names=['home','balloon-held','balloon-thrown','balloon-returned','balloon-popped','balloon-rising','balloon-replaced','balloon-reopen','l-held','l-thrown','l-returned','l-popped','l-rising','l-replaced','balloon-green','balloon-orange','balloon-theme-restored','gui','category','png-fill','jpeg-fit','jpeg-stretch','png-dim','corrupt-keeps-last','none','reload','disabled','search','toggle-off','toggle-on','module-settings','slider-drag','drawer-closed','personalize','photo-selected','options-no-photo','home-no-photo','reduced-motion','reduced-drawer']
 images={name:Image.open(screens/f'appearance-{name}.png').convert('RGB') for name in names}
 for name,im in images.items(): assert max(ImageStat.Stat(im).stddev)>8,f'Blank output: {name}'
 
@@ -62,30 +62,51 @@ for dy in range(-4,5):
     best=max(best,good/max(1,total))
 assert best>.8, f'Startup does not show the complete supplied BL mark: {best:.3f}'
 print(f'PASS actual startup BL silhouette: {best:.3%} of opaque mark samples visible')
-# Balloon captures must be live, not just state labels. Read real logical geometry.
-def balloon_geometry(name):
-    fields=(base/f'{name}-balloon.txt').read_text().split(',')
+# Separate B/L simulations and live accent changes must be visible in real pixels.
+def balloon_geometry(name,letter='b'):
+    suffix='-balloon.txt' if letter=='b' else '-balloon-l.txt'
+    fields=(base/f'{name}{suffix}').read_text().split(',')
     return fields[0],list(map(float,fields[1:]))
-for name,expected in [('balloon-held','HELD'),('balloon-popped','POPPED'),('balloon-rising','RISING'),('balloon-replaced','FLOATING'),('balloon-reopen','FLOATING')]:
-    state,geometry=balloon_geometry(name)
-    assert state==expected,(name,state)
-_,g=balloon_geometry('home');cx,cy,bw,bh,sw,sh,_=g
-# A substantial purple shaded foil area should disappear on pop, return with replacement.
-def foil_count(name):
+def purple(r,g,b): return b>r*1.12 and r>g*1.12 and b>65
+def green(r,g,b): return g>r*1.3 and g>b*1.15 and g>50
+def orange(r,g,b): return r>g*1.3 and g>b*1.3 and r>70
+
+def foil_count(name,letter='b',predicate=purple):
+    # Use the home location, so a burst/replacement cannot pass by moving a solid sprite away.
+    _,geometry=balloon_geometry('home',letter)
+    cx,cy,bw,bh,sw,sh,_=geometry
     im=images[name]
-    x0=max(0,int((cx-bw*.6)*im.width/sw));x1=min(im.width,int((cx+bw*.6)*im.width/sw))
-    y0=max(0,int((cy-bh*.7)*im.height/sh));y1=min(im.height,int((cy+bh*.7)*im.height/sh))
-    pixels=[im.getpixel((x,y)) for y in range(y0,y1,2) for x in range(x0,x1,2)]
-    return sum(b>r*1.12 and r>g*1.12 and b>85 for r,g,b in pixels)
-home_count=foil_count('home');popped_count=foil_count('balloon-popped');replacement_count=foil_count('balloon-replaced')
-assert home_count>500,(home_count,popped_count)
-assert popped_count<home_count*.40,(home_count,popped_count)
-assert replacement_count>home_count*.75,(home_count,replacement_count)
-print(f'PASS live BL balloon foil / popped / replacement pixels: {home_count}/{popped_count}/{replacement_count}')
-_,held=balloon_geometry('balloon-held');_,returned=balloon_geometry('balloon-returned');_,reopened=balloon_geometry('balloon-reopen')
-assert abs(held[0]-cx)>20 and abs(held[1]-cy)>15,'Real pointer drag did not move balloon'
-assert abs(returned[0]-cx)<3 and abs(returned[1]-cy)<7,'Throw did not return'
-assert abs(reopened[1]-cy)<7,'Reopening introduced downward drift'
+    x0=max(0,int((cx-bw*.53)*im.width/sw));x1=min(im.width,int((cx+bw*.53)*im.width/sw))
+    y0=max(0,int((cy-bh*.60)*im.height/sh));y1=min(im.height,int((cy+bh*.60)*im.height/sh))
+    return sum(predicate(*im.getpixel((x,y))) for y in range(y0,y1,2) for x in range(x0,x1,2))
+
+for letter,prefix,other in [('b','balloon-','l'),('l','l-','b')]:
+    for tag,expected in [('held','HELD'),('popped','POPPED'),('rising','RISING'),('replaced','FLOATING')]:
+        state,geometry=balloon_geometry(prefix+tag,letter)
+        assert state==expected,(letter,tag,state)
+    home=foil_count('home',letter);popped=foil_count(prefix+'popped',letter);replacement=foil_count(prefix+'replaced',letter)
+    assert home>500,(letter,home)
+    assert popped<home*.40,(letter,home,popped)
+    assert replacement>home*.75,(letter,home,replacement)
+    assert foil_count(prefix+'popped',other)>foil_count('home',other)*.75,'Popping one letter removed the other'
+    _,start=balloon_geometry('home',letter);_,held=balloon_geometry(prefix+'held',letter);_,returned=balloon_geometry(prefix+'returned',letter)
+    assert abs(held[0]-start[0])>20 and abs(held[1]-start[1])>15,'Real drag did not move letter'
+    assert abs(returned[0]-start[0])<3 and abs(returned[1]-start[1])<7,'Letter did not return'
+    _,other_start=balloon_geometry('home',other)
+    for tag in ['held','thrown','popped','rising','replaced']:
+        other_state,other_geometry=balloon_geometry(prefix+tag,other)
+        assert other_state=='FLOATING'
+        assert abs(other_geometry[0]-other_start[0])<2 and abs(other_geometry[1]-other_start[1])<7
+    print(f'PASS independent {letter.upper()} foil / popped / replacement pixels: {home}/{popped}/{replacement}')
+for letter in ['b','l']:
+    _,home=balloon_geometry('home',letter);_,reopened=balloon_geometry('balloon-reopen',letter)
+    assert abs(reopened[1]-home[1])<7,'Reopening introduced downward drift'
+    for name,predicate,color in [('balloon-green',green,'ff35d995'),('balloon-orange',orange,'ffff8a35')]:
+        count=foil_count(name,letter,predicate)
+        assert count>500,(name,letter,count)
+        assert (base/f'{name}-accent.txt').read_text()==color
+        print(f'PASS live theme tint {name}, letter={letter}, pixels={count}')
+print('PASS independent letter drag/throw/return/reopen and per-letter pop isolation')
 # Historical background centre is the old near-black base, not the selected-A purple gradient.
 r,g,b=images['home'].getpixel((int(images['home'].width*.5),int(images['home'].height*.08)))
 assert max(r,g,b)<35 and abs(r-b)<15,(r,g,b)

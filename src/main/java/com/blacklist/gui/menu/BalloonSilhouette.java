@@ -8,9 +8,13 @@ public final class BalloonSilhouette {
     private static final double[][] LOWER_COUNTER = {{126,271},{205,271},{214,281},{204,299},{195,306},{108,306}};
     private static final double[][] OUTER_L = {{301,161},{399,161},{334,303},{507,303},{461,351},{253,351},{289,313},{299,282},{289,264},{319,196}};
 
-    public static boolean contains(double u, double v) {
-        double x = u * 512, y = v * 256 + 128;
-        return (inside(OUTER_B,x,y) && !inside(UPPER_COUNTER,x,y) && !inside(LOWER_COUNTER,x,y)) || inside(OUTER_L,x,y);
+    public static boolean contains(BalloonLetter letter, double u, double v) {
+        return containsOriginal(letter, letter.originalX(u), letter.originalY(v));
+    }
+    public static boolean containsOriginal(BalloonLetter letter, double x, double y) {
+        return letter == BalloonLetter.B
+                ? inside(OUTER_B,x,y) && !inside(UPPER_COUNTER,x,y) && !inside(LOWER_COUNTER,x,y)
+                : inside(OUTER_L,x,y);
     }
     private static boolean inside(double[][] points, double x, double y) {
         boolean result = false;

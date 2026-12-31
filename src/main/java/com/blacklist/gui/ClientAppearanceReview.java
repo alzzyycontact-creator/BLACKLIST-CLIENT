@@ -14,12 +14,13 @@ import net.minecraft.client.util.ScreenshotRecorder;
 
 /** Opt-in real-client acceptance run for selected A, in a disposable run directory. */
 public final class ClientAppearanceReview {
-    private static final String[] SCENES = {"home", "balloon-held", "balloon-thrown", "balloon-returned", "balloon-popped", "balloon-rising", "balloon-replaced", "balloon-reopen", "gui", "category", "png-fill", "jpeg-fit", "jpeg-stretch", "png-dim",
+    private static final String[] SCENES = {"home", "balloon-held", "balloon-thrown", "balloon-returned", "balloon-popped", "balloon-rising", "balloon-replaced", "balloon-reopen", "l-held", "l-thrown", "l-returned", "l-popped", "l-rising", "l-replaced", "balloon-green", "balloon-orange", "balloon-theme-restored", "gui", "category", "png-fill", "jpeg-fit", "jpeg-stretch", "png-dim",
             "corrupt-keeps-last", "none", "reload", "disabled", "search", "toggle-off", "toggle-on", "module-settings", "slider-drag",
             "drawer-closed", "personalize", "photo-selected", "options-no-photo", "home-no-photo", "reduced-motion", "reduced-drawer"};
     private static MainMenu menu;
     private static MenuWallpaper wallpaper;
     private static int scene = -1, frame;
+    private static int savedAccent;
     private static long begun, changed, lastCapture;
     private static boolean entered, captured, startupCaptured;
     private static Path frames;
@@ -32,6 +33,8 @@ public final class ClientAppearanceReview {
             if (scene < 0) {
                 if (!(client.currentScreen instanceof MainMenu main) || client.getOverlay() != null) return;
                 menu = main; begun = System.nanoTime();
+                savedAccent = com.blacklist.render.Theme.accent;
+                com.blacklist.render.Theme.accent = com.blacklist.render.Theme.DEFAULT_ACCENT;
                 wallpaper = MenuWallpaper.getInstance();
                 if (wallpaper == null) throw new IllegalStateException("GUI Background not registered");
                 var prefs = MenuServices.preferences();
@@ -52,6 +55,11 @@ public final class ClientAppearanceReview {
             if (System.nanoTime() - changed > 15_000_000_000L && !ready()) throw new IllegalStateException("Scene did not settle: " + SCENES[scene]);
             if (System.nanoTime() - changed < captureDelay() || !ready()) return;
             if (!captured) {
+                if (SCENES[scene].startsWith("balloon-") || SCENES[scene].startsWith("l-")) {
+                    var other = SCENES[scene].startsWith("l-") ? menu.reviewBalloon() : menu.reviewBalloonL();
+                    if (other.state()!=com.blacklist.gui.menu.LogoBalloonMotion.State.FLOATING || Math.abs(other.x()-other.anchorX())>2 || Math.abs(other.y()-other.anchorY())>5)
+                        throw new IllegalStateException("An interaction changed the other letter");
+                }
                 captured = true;
                 BlacklistLog.info("AppearanceReview", "PASS scene {}: {} — {}", scene, SCENES[scene], wallpaper.getStatus());
                 return;
@@ -64,59 +72,62 @@ public final class ClientAppearanceReview {
 
     private static long captureDelay() {
         return switch (SCENES[scene]) {
-            case "balloon-popped" -> 80_000_000L;
-            case "balloon-rising" -> 600_000_000L;
-            case "balloon-thrown" -> 100_000_000L;
-            case "balloon-returned" -> 4_000_000_000L;
+            case "balloon-popped", "l-popped" -> 80_000_000L;
+            case "balloon-rising", "l-rising" -> 600_000_000L;
+            case "balloon-thrown", "l-thrown" -> 100_000_000L;
+            case "balloon-returned", "l-returned" -> 4_000_000_000L;
             default -> 2_000_000_000L;
         };
     }
     private static long sceneDuration() {
         return switch (SCENES[scene]) {
-            case "balloon-popped" -> 250_000_000L;
-            case "balloon-rising" -> 900_000_000L;
-            case "balloon-thrown" -> 600_000_000L;
-            case "balloon-returned" -> 4_500_000_000L;
+            case "balloon-popped", "l-popped" -> 250_000_000L;
+            case "balloon-rising", "l-rising" -> 900_000_000L;
+            case "balloon-thrown", "l-thrown" -> 600_000_000L;
+            case "balloon-returned", "l-returned" -> 4_500_000_000L;
             default -> 3_000_000_000L;
         };
     }
     private static net.minecraft.client.gui.Click pointer(double x,double y) {
         return new net.minecraft.client.gui.Click(x,y,new net.minecraft.client.input.MouseInput(0,0));
     }
+    private static com.blacklist.gui.menu.LogoBalloonMotion activeBalloon() {
+        return SCENES[scene].startsWith("l-") ? menu.reviewBalloonL() : menu.reviewBalloon();
+    }
     private static net.minecraft.client.gui.Click balloonPoint() {
-        var b=menu.reviewBalloon();
-        return pointer(b.x()-b.width()*.13,b.y()-b.height()*.30);
+        var b=activeBalloon();
+        return pointer(b.pickX(),b.pickY());
     }
     private static void requireBalloon(com.blacklist.gui.menu.LogoBalloonMotion.State expected) {
-        if(menu.reviewBalloon().state()!=expected) throw new IllegalStateException("Balloon expected "+expected+" but was "+menu.reviewBalloon().state());
+        if(activeBalloon().state()!=expected) throw new IllegalStateException("Balloon expected "+expected+" but was "+activeBalloon().state());
     }
 
     private static ClickGui gui(MinecraftClient client) { return (ClickGui)client.currentScreen; }
     private static void enter(MinecraftClient client) {
         switch (SCENES[scene]) {
             case "home" -> wallpaper.disable();
-            case "balloon-held" -> {
+            case "balloon-held", "l-held" -> {
                 var p=balloonPoint();
                 if(!menu.mouseClicked(p,false)) throw new IllegalStateException("Balloon press not consumed");
                 menu.mouseDragged(pointer(p.x()+36,p.y()-28),36,-28);
                 requireBalloon(com.blacklist.gui.menu.LogoBalloonMotion.State.HELD);
             }
-            case "balloon-thrown" -> {
+            case "balloon-thrown", "l-thrown" -> {
                 var p=balloonPoint();
                 menu.mouseDragged(pointer(p.x()+22,p.y()-12),22,-12);
                 if(!menu.mouseReleased(pointer(p.x()+22,p.y()-12))) throw new IllegalStateException("Balloon release not consumed");
                 requireBalloon(com.blacklist.gui.menu.LogoBalloonMotion.State.FLOATING);
             }
-            case "balloon-returned" -> { }
-            case "balloon-popped" -> {
-                var b=menu.reviewBalloon();
+            case "balloon-returned", "l-returned" -> { }
+            case "balloon-popped", "l-popped" -> {
+                var b=activeBalloon();
                 if(Math.abs(b.x()-b.anchorX())>2 || Math.abs(b.y()-b.anchorY())>5) throw new IllegalStateException("Thrown balloon did not return");
                 var p=balloonPoint();
                 menu.mouseClicked(p,false);menu.mouseReleased(p);
                 menu.mouseClicked(p,true);menu.mouseReleased(p);
                 requireBalloon(com.blacklist.gui.menu.LogoBalloonMotion.State.POPPED);
             }
-            case "balloon-rising", "balloon-replaced" -> { }
+            case "balloon-rising", "balloon-replaced", "l-rising", "l-replaced" -> { }
             case "balloon-reopen" -> {
                 if(menu.reviewBalloon().generation()!=1) throw new IllegalStateException("Replacement missing");
                 var p=balloonPoint();menu.mouseClicked(p,false);
@@ -125,9 +136,12 @@ public final class ClientAppearanceReview {
                 client.setScreen(new net.minecraft.client.gui.screen.option.OptionsScreen(menu,client.options));
                 client.setScreen(menu);
                 requireBalloon(com.blacklist.gui.menu.LogoBalloonMotion.State.FLOATING);
-                var b=menu.reviewBalloon();
+                var b=activeBalloon();
                 if(Math.abs(b.y()-b.anchorY())>1) throw new IllegalStateException("Reopen introduced balloon drift");
             }
+            case "balloon-green" -> com.blacklist.render.Theme.accent = 0xFF35D995;
+            case "balloon-orange" -> com.blacklist.render.Theme.accent = 0xFFFF8A35;
+            case "balloon-theme-restored" -> com.blacklist.render.Theme.accent = savedAccent;
             case "gui" -> {
                 // Real native home-screen widget input, not direct setScreen(new ClickGui()).
                 var button = menu.children().stream().filter(c -> c instanceof net.minecraft.client.gui.widget.ButtonWidget b && b.getMessage().getString().startsWith("Open client"))
@@ -180,10 +194,10 @@ public final class ClientAppearanceReview {
             case "none", "disabled" -> wallpaper.loadedImage().equals(MenuWallpaper.NONE);
             case "module-settings", "reduced-drawer" -> gui(MinecraftClient.getInstance()).appearanceInspectorVisible();
             case "drawer-closed" -> !gui(MinecraftClient.getInstance()).appearanceInspectorVisible();
-            case "balloon-held" -> menu.reviewBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.HELD;
-            case "balloon-popped" -> menu.reviewBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.POPPED;
-            case "balloon-rising" -> menu.reviewBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.RISING;
-            case "balloon-replaced" -> menu.reviewBalloon().generation()==1 && menu.reviewBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.FLOATING;
+            case "balloon-held", "l-held" -> activeBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.HELD;
+            case "balloon-popped", "l-popped" -> activeBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.POPPED;
+            case "balloon-rising", "l-rising" -> activeBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.RISING;
+            case "balloon-replaced", "l-replaced" -> activeBalloon().generation()==1 && activeBalloon().state()==com.blacklist.gui.menu.LogoBalloonMotion.State.FLOATING;
             default -> true;
         };
     }
@@ -230,9 +244,12 @@ public final class ClientAppearanceReview {
                     ScreenshotRecorder.saveScreenshot(client.runDirectory,name,client.getFramebuffer(),1,t->{});
                     Files.writeString(marker,"requested after GuiRenderer\n");
                     if (client.currentScreen instanceof MainMenu home) {
-                        var b=home.reviewBalloon();
-                        Files.writeString(frames.resolve(SCENES[scene]+"-balloon.txt"),
-                                b.state()+","+b.x()+","+b.y()+","+b.width()+","+b.height()+","+home.width+","+home.height+","+b.generation());
+                        for (var b : java.util.List.of(home.reviewBalloon(),home.reviewBalloonL())) {
+                            String suffix=b.letter()==com.blacklist.gui.menu.BalloonLetter.B ? "-balloon.txt" : "-balloon-l.txt";
+                            Files.writeString(frames.resolve(SCENES[scene]+suffix),
+                                    b.state()+","+b.x()+","+b.y()+","+b.width()+","+b.height()+","+home.width+","+home.height+","+b.generation());
+                        }
+                        Files.writeString(frames.resolve(SCENES[scene]+"-accent.txt"),Integer.toHexString(com.blacklist.render.Theme.accent));
                     }
                     if (client.currentScreen instanceof ClickGui gui) {
                         double[] b=gui.appearanceWindow();

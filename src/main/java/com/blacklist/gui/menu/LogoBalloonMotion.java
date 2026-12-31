@@ -3,6 +3,7 @@ package com.blacklist.gui.menu;
 /** Deterministic, GUI-independent balloon simulation. Coordinates are logical screen pixels. */
 public final class LogoBalloonMotion {
     public enum State { FLOATING, HELD, POPPED, RISING }
+    private final BalloonLetter letter;
     private State state = State.FLOATING;
     private double x, y, vx, vy, anchorX, anchorY, width, height, screenWidth, screenHeight;
     private double grabX, grabY, pressX, pressY, previousPointerX, previousPointerY;
@@ -11,13 +12,20 @@ public final class LogoBalloonMotion {
     private boolean initialized, dragged;
     private int generation;
 
+    public LogoBalloonMotion() { this(BalloonLetter.B); }
+    public LogoBalloonMotion(BalloonLetter letter) { this.letter = java.util.Objects.requireNonNull(letter); }
+    public BalloonLetter letter() { return letter; }
+    public double pickX() { return x + width * (letter.pickU() - .5); }
+    public double pickY() { return y + height * (letter.pickV() - .5); }
+
     public void layout(int viewportWidth, int viewportHeight) {
         double sw = Math.max(120, viewportWidth), sh = Math.max(100, viewportHeight);
         if (initialized && sw == screenWidth && sh == screenHeight) return;
         screenWidth = sw; screenHeight = sh;
-        width = Math.min(180, Math.max(58, sw * .245));
-        height = width * .5;
-        anchorX = sw >= 540 ? sw * .755 : sw * .77;
+        double groupWidth = Math.min(180, Math.max(58, sw * .245));
+        width = letter.width(groupWidth);
+        height = letter.height(groupWidth);
+        anchorX = (sw >= 540 ? sw * .755 : sw * .77) + letter.anchorOffset(groupWidth);
         anchorY = sw >= 540 ? sh * .44 : sh * .26;
         anchorX = clamp(anchorX, width * .6, sw - width * .6);
         anchorY = clamp(anchorY, height * .6, sh - height * .6 - 24);
@@ -53,7 +61,7 @@ public final class LogoBalloonMotion {
         // Fixed small integration steps keep spring motion stable across frame stalls.
         int steps = Math.max(1, (int)Math.ceil(dt * 120));
         double step = dt / steps;
-        double targetY = anchorY + (motion ? Math.sin(phase * 1.5) * 3 : 0);
+        double targetY = anchorY + (motion ? Math.sin(phase * 1.5 + letter.phaseOffset()) * 3 : 0);
         for (int i = 0; i < steps; i++) {
             vx += ((anchorX - x) * 12 - vx * 4.4) * step;
             vy += ((targetY - y) * 12 - vy * 4.4) * step;
@@ -70,7 +78,7 @@ public final class LogoBalloonMotion {
         double localX = (dx * Math.cos(angle) + dy * Math.sin(angle)) / stretchX();
         double localY = (-dx * Math.sin(angle) + dy * Math.cos(angle)) / stretchY();
         double u = localX / width + .5, v = localY / height + .5;
-        return BalloonSilhouette.contains(u, v);
+        return BalloonSilhouette.contains(letter, u, v);
     }
 
     public boolean press(double mx, double my, long now) {
