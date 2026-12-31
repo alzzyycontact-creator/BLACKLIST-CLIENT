@@ -1,0 +1,107 @@
+{
+  "version": "0.2.7-preview.4",
+  "verified_source_commit": "e2d5433095016a8a071b444ec66ca87a786ce02a",
+  "ci": {
+    "appearance_run": 52947820054,
+    "appearance_conclusion": "success",
+    "windows_lyrics_run": 52947819942,
+    "windows_lyrics_conclusion": "success"
+  },
+  "junit": {
+    "total": 98,
+    "passed": 97,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0
+  },
+  "live_scenes_passed": 39,
+  "video": {
+    "name": "BlackList-B-ve-L-Gercek-Test.mp4",
+    "seconds": 118.4,
+    "size": [
+      1280,
+      800
+    ],
+    "actual_framebuffer_samples": 675,
+    "full_decode_pass": true,
+    "drive_id": "1beVKKeO2moY6t-2KXqRCl2nDNxFyma6B",
+    "drive_url": "https://drive.google.com/file/d/1beVKKeO2moY6t-2KXqRCl2nDNxFyma6B/view"
+  },
+  "pixel_counts": {
+    "B": {
+      "home": 3006,
+      "popped": 205,
+      "replacement": 3004,
+      "green": 2992,
+      "orange": 2831
+    },
+    "L": {
+      "home": 1705,
+      "popped": 304,
+      "replacement": 1689,
+      "green": 1701,
+      "orange": 1626
+    }
+  },
+  "acceptance": {
+    "B_and_L_independent": true,
+    "live_Theme_accent_tint": true,
+    "neutral_diffuse_white_reflection_assets": true,
+    "other_letter_survives_pop": true,
+    "separate_throw_return_and_replacement": true,
+    "reopen_reset": true,
+    "startup_retained": true,
+    "historical_home_background_retained": true,
+    "home_text_buttons_retained": true,
+    "clickgui_appearance_unchanged": true,
+    "website_untouched": true
+  },
+  "clarity": {
+    "name": "clarity_client.zip",
+    "drive_id": "1cLMuJIyWjhe5IelcwJPbPRwsjYH1gPBc",
+    "bytes": 171437329,
+    "inspection": "metadata only; content NOT inspected",
+    "reason": "exceeds 104857600-byte connector download limit",
+    "download_attempted": false,
+    "executed": false,
+    "imported": false,
+    "next_action": "User supplies smaller parts or source/assets-only ZIP"
+  },
+  "limitations": [
+    "Software-rendered Linux development client; no physical-GPU/FPS benchmark",
+    "Remapped JAR separately ZIP/version/asset checked, not separately launched",
+    "No full multiplayer/world-module certification"
+  ],
+  "evidence_git_blobs": {
+    "build.log": "00b3de0f2963760732aece8fe4b6589489a48be1",
+    "client.log": "5c821bae030547826f1c0e05bb3c37123137ef5d",
+    "pixels.log": "3cffcf60725a3100d6844640e8c6b1de05578e25",
+    "BlackList-B-ve-L-Gercek-Test.mp4": "111f19d9a9c7ff17c06537e2ce150152989d5570",
+    "evidence.tgz": "d9b7378fbd6193263944c342fdf7f313491a7dfd",
+    "BlackList-0.2.7-preview.4.jar": "17984f78cdc9d8419542b5ec7c4df145e04b8064"
+  },
+  "files": {
+    "BlackList-0.2.7-preview.4.jar": {
+      "bytes": 30513400,
+      "sha256": "b3f64ab17b0f65f0c758c46778eeefba61658c5fb7dd9bded27fef3f108d2401",
+      "md5": "b23f69336e4ae89eef8d28243f9ecee0"
+    },
+    "BlackList-B-ve-L-Gercek-Test.mp4": {
+      "bytes": 1639429,
+      "sha256": "284496f1ebb9aea25e858d69c8d0a6a62d0e4da6f52a050f5760ae1b973a7e80",
+      "md5": "e8e7e33e2041448cadf161d8a5e9c8a2"
+    },
+    "BlackList-source-e2d5433.zip": {
+      "bytes": 26892528,
+      "sha256": "a336a618e1efad109b3c86884eec9f68fd77a02743de0bde35b94be5a95e84b0",
+      "md5": "070aa69e050ebe0319750ebfcc026331"
+    }
+  },
+  "drive_bundle": {
+    "id": "1EOYbL8tPSamw9fF0wwoph2mCxCDE78u5",
+    "url": "https://drive.google.com/file/d/1EOYbL8tPSamw9fF0wwoph2mCxCDE78u5/view",
+    "bytes": 66037178,
+    "md5": "f4edd876a2352ca48edb0bdb5d36acb2",
+    "sha256": "6b637acb15b90f6ebc6d7e5db4f478b7f8381711b0fc6caeab58bc865e3c0fac"
+  }
+}

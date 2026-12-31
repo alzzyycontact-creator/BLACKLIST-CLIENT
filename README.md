@@ -28,7 +28,8 @@ See [security review](SECURITY-REVIEW.md) before using a distribution.
 
 ## Current change and verification
 
-See [balloon/background and cleanup notes](docs/BALLOON-AND-SOURCE-CLEANUP.md).
+See [independent B/L balloon correction and Clarity status](docs/SEPARATE-LETTER-BALLOONS.md)
+and [earlier balloon/background and cleanup notes](docs/BALLOON-AND-SOURCE-CLEANUP.md).
 The previous selected-A evidence is preserved in `docs/SELECTED-A-TEST-RECEIPT.json`;
 it must not be used as verification of subsequent changes.
 

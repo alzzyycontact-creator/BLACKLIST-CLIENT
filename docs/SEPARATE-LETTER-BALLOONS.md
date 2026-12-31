@@ -27,5 +27,23 @@ GUI, assets, safety or compatibility. No code was imported and nothing from the
 archive was executed. User was asked for smaller parts or a smaller source/assets
 archive. This limitation must not be reported as a completed Clarity review.
 
-Final build/live results are pending for this revision; prior single-BL evidence
-must not be used as proof of the corrected two-letter implementation.
+## Verified corrected implementation
+
+Source `e2d5433095016a8a071b444ec66ca87a786ce02a` passed Java 21 build and
+**98 JUnit tests: 97 passed, 1 Windows-only skip on Linux**. All **39 live scenes**
+passed in appearance run **52947820054**; Windows lyrics run **52947819942** also
+passed. Both independent bursts and green/orange accent changes were verified
+in actual framebuffer pixels, not a reconstructed preview.
+
+- B foil pixels: home 3,006 / popped 205 / replacement 3,004.
+- L foil pixels: home 1,705 / popped 304 / replacement 1,689.
+- Green body pixels: B 2,992 / L 1,701; orange: B 2,831 / L 1,626.
+- 675 actual framebuffer samples; **118.4-second 1280×800 MP4 fully decoded**.
+- Remapped JAR ZIP/version/separate assets checked; it was not independently
+  launched outside the development-client test. No physical-GPU/FPS benchmark.
+
+[Actual client video](https://drive.google.com/file/d/1beVKKeO2moY6t-2KXqRCl2nDNxFyma6B/view).
+[JAR, exact source and evidence bundle](https://drive.google.com/file/d/1EOYbL8tPSamw9fF0wwoph2mCxCDE78u5/view).
+Drive byte sizes/MD5 checksums match local originals; sharing was not changed.
+Full receipt: `docs/SEPARATE-LETTER-TEST-RECEIPT.json`.
+Previous single-BL evidence remains historical, not proof of this correction.
