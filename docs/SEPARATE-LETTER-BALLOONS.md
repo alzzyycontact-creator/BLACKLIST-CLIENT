@@ -18,7 +18,15 @@ current accent. No new theme picker and no ClickGUI redesign.
   accent to green/orange before restoring it. Pixel checks cover each body's tint
   and verify the other letter survives each burst and remains at its own anchor.
 
-## Clarity archive: read-only inspection requested, blocked before content access
+## Historical Clarity status at preview.4
+
+**Superseded:** the user subsequently authorized native GUI, optional localhost
+WebGUI, Visuals and Overtick integration. Smaller Clarity/Purxiy source archives
+have now been obtained and inspected; see [current review](REFERENCE-INTEGRATION-REVIEW.md).
+The following records the original archive's earlier size-limit blocker, not a
+claim that no reference source is available today.
+
+### Original archive: blocked before content access
 
 Drive search found `clarity_client.zip`, ID `1cLMuJIyWjhe5IelcwJPbPRwsjYH1gPBc`,
 **171,437,329 bytes**. The connector's raw-file download maximum is 104,857,600

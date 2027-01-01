@@ -1,0 +1,156 @@
+{
+  "version": "0.2.7-preview.5",
+  "verified_source_commit": "7fd48a806adc6160c6a9d03272621d449356de60",
+  "scope": "Home-button live accent correction plus reference source review; not completed reference ports",
+  "ci": {
+    "appearance_run": 53136724163,
+    "appearance_conclusion": "success",
+    "windows_lyrics_run": 53136724151,
+    "windows_lyrics_conclusion": "success"
+  },
+  "junit": {
+    "total": 102,
+    "passed": 101,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0,
+    "new_palette_tests": 4
+  },
+  "python_cleanup_tests": 6,
+  "live_scenes_passed": 39,
+  "video": {
+    "seconds": 118.52,
+    "size": [
+      1280,
+      800
+    ],
+    "actual_framebuffer_samples": 677,
+    "full_decode_pass": true,
+    "drive_id": "1xDyBHoXDT0dwhzwu0cfbNJsk3Cox6H6b",
+    "drive_url": "https://drive.google.com/file/d/1xDyBHoXDT0dwhzwu0cfbNJsk3Cox6H6b/view"
+  },
+  "home_button_pixel_counts": {
+    "balloon-green": [
+      {
+        "button": 0,
+        "tinted_samples": 3607,
+        "samples": 3680
+      },
+      {
+        "button": 1,
+        "tinted_samples": 2000,
+        "samples": 2185
+      },
+      {
+        "button": 2,
+        "tinted_samples": 2012,
+        "samples": 2185
+      },
+      {
+        "button": 3,
+        "tinted_samples": 1990,
+        "samples": 2185
+      },
+      {
+        "button": 4,
+        "tinted_samples": 1312,
+        "samples": 1440
+      },
+      {
+        "button": 5,
+        "tinted_samples": 545,
+        "samples": 600
+      }
+    ],
+    "balloon-orange": [
+      {
+        "button": 0,
+        "tinted_samples": 3613,
+        "samples": 3680
+      },
+      {
+        "button": 1,
+        "tinted_samples": 2006,
+        "samples": 2185
+      },
+      {
+        "button": 2,
+        "tinted_samples": 2017,
+        "samples": 2185
+      },
+      {
+        "button": 3,
+        "tinted_samples": 1998,
+        "samples": 2185
+      },
+      {
+        "button": 4,
+        "tinted_samples": 1315,
+        "samples": 1440
+      },
+      {
+        "button": 5,
+        "tinted_samples": 545,
+        "samples": 600
+      }
+    ]
+  },
+  "preserved": {
+    "layout_identical_during_accent_change": true,
+    "independent_B_and_L_motion_pop_and_theme_tint": true,
+    "historical_background": true,
+    "startup_BL": true,
+    "clickgui_only_photo": true,
+    "existing_combat_source_unchanged": true,
+    "existing_bot_source_unchanged": true
+  },
+  "not_implemented": [
+    "Clarity native GUI port",
+    "Optional BlackList localhost WebGUI",
+    "New Clarity/Purxiy visual integrations",
+    "Overtick port/fix",
+    "Corz one-to-one bot migration"
+  ],
+  "reference_review": "docs/REFERENCE-INTEGRATION-REVIEW.md",
+  "gitblobs": {
+    "appearance-build.log": "00b3de0f2963760732aece8fe4b6589489a48be1",
+    "appearance-client.log": "f0fbf99405b167865b9984dc17790c60c19a60ed",
+    "appearance-pixels.log": "629d22d37288c353dd1716dfe7650bebc6b39047",
+    "BlackList-Accent-Buttons-Real-Test.mp4": "ce24a9bd8f583001079fa7272e6c9e94d01fd7eb",
+    "evidence.tgz": "a56ad658a4de1f7a95260876e849455dba6144fc",
+    "BlackList-0.2.7-preview.5.jar": "712bf78b77d994c24d22cc5b848395f74286a319"
+  },
+  "files": {
+    "BlackList-0.2.7-preview.5.jar": {
+      "bytes": 30515723,
+      "sha256": "85c470124ca5ee7bea9a7aeb357a76b3497815c1a9114ca8147a0e3f87f31764",
+      "md5": "16bdae4d1932f21a4fc56ab636997a5f"
+    },
+    "BlackList-Accent-Buttons-Real-Test.mp4": {
+      "bytes": 1674167,
+      "sha256": "c4b14c51cbecdc8c842a879543304666487252fbed229181de43ea894cc20d09",
+      "md5": "97dcd5c67d838f5804e7c9e662ee5beb"
+    },
+    "evidence.tgz": {
+      "bytes": 8153977,
+      "sha256": "50034ba47562d6f310b5653a76ef0f6c70d26189bff01ae8abccff1959bdaac5",
+      "md5": "52627ad94ab9c72c16516d452f6d3a36"
+    }
+  },
+  "limitations": [
+    "Real client run uses Linux Xvfb/Mesa, not a physical GPU or Android device.",
+    "Remapped JAR integrity/version/new class verified; remapped production JAR not independently launched.",
+    "No full multiplayer, all-module, FPS or entire reference-archive security certification."
+  ],
+  "bundle": {
+    "name": "BlackList-0.2.7-preview.5-Dugme-Tema-Kaynak-Test.zip",
+    "bytes": 66658770,
+    "md5": "87feca01fe126877c8eee717d127e303",
+    "sha256": "7342dedc8fa0e65d4af47478f892f3672a0c3e26f9fb8c8afc164e15c8df33e9",
+    "zip_integrity_pass": true,
+    "drive_id": "1GfZfSJc8NIvc5DaGb4yeq24z8sg9jLyf",
+    "drive_url": "https://drive.google.com/file/d/1GfZfSJc8NIvc5DaGb4yeq24z8sg9jLyf/view",
+    "uploaded_size_and_md5_match": true,
+    "note": "The bundled copy of this receipt predates upload and does not include its own containing bundle hash/link."
+  }
+}

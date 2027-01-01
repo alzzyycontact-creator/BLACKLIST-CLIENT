@@ -28,7 +28,11 @@ See [security review](SECURITY-REVIEW.md) before using a distribution.
 
 ## Current change and verification
 
-See [independent B/L balloon correction and Clarity status](docs/SEPARATE-LETTER-BALLOONS.md)
+Latest: [live home-button accent fix and tests](docs/HOME-BUTTON-ACCENT.md),
+version **0.2.7-preview.5**. Reference integration remains open; see
+[Clarity/Purxiy source review and Corz retrieval status](docs/REFERENCE-INTEGRATION-REVIEW.md).
+
+Previous: [independent B/L balloon correction](docs/SEPARATE-LETTER-BALLOONS.md)
 and [earlier balloon/background and cleanup notes](docs/BALLOON-AND-SOURCE-CLEANUP.md).
 The previous selected-A evidence is preserved in `docs/SELECTED-A-TEST-RECEIPT.json`;
 it must not be used as verification of subsequent changes.

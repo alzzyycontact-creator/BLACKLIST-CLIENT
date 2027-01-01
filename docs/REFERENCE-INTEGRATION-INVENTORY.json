@@ -1,0 +1,1709 @@
+{
+  "scope": "Read-only inventory, not an implementation or equivalence certificate",
+  "archives": [
+    {
+      "name": "Clarity-1.4.8-AndroidARM64-Buildablesrc.zip",
+      "drive_id": "16IbZVlJXjzxJ3nqDTaXYGfy00-tq0OCu",
+      "bytes": 20252622,
+      "sha256": "d92e91411ab6e54b45c10a27a0721a649d33c3344c4858d0f944bff20c9ef8c2"
+    },
+    {
+      "name": "Purxiy client herium.lol.zip",
+      "drive_id": "1FOeu0hWK0DStN96un8JdZHofP-XxFZrI",
+      "bytes": 100201377,
+      "sha256": "ef0b546d75e98da5a19382eba436624103228d4dc533391d5a3125fa679bd54b"
+    }
+  ],
+  "clarity_declared_minecraft": "26.2",
+  "blacklist_minecraft": "1.21.11",
+  "purxiy_declared_minecraft": "1.21.11",
+  "purxiy_mappings": "official Mojang",
+  "blacklist_mappings": "Yarn 1.21.11+build.6",
+  "important_clarity_files": {
+    "native_gui": {
+      "path": "src/main/java/need/clarity/clickgui/ClickGui.java",
+      "bytes": 329726,
+      "sha256": "12ad636e8ab0177a6f902156206ecc6a819e208e4fa5b35c2c420ac0c248301e"
+    },
+    "web_server": {
+      "path": "src/main/java/need/clarity/server/ClarityServer.java",
+      "bytes": 16913,
+      "sha256": "7db71f7dfec9416685e7eb688ac55255d535f72bf165d50b617a3ea725083c85"
+    },
+    "web_page": {
+      "path": "src/main/resources/assets/clarity/Clarity.html",
+      "bytes": 1120545,
+      "sha256": "f315dbf391f2c805700db6c377364ae797cb67ed04d920488e119551bf58d06b"
+    },
+    "overtick": {
+      "path": "src/main/java/need/clarity/modules/utility/Overtick.java",
+      "bytes": 66357,
+      "sha256": "b439ba30f18644dabe124229a714ceab5079e9160ea9e2f767a596880004332f"
+    }
+  },
+  "module_count_by_source": {
+    "Clarity": 80,
+    "Purxiy": 45
+  },
+  "visual_modules": [
+    {
+      "source": "Purxiy",
+      "class": "AfterglowModule",
+      "key": "afterglow",
+      "name": "Afterglow",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/afterglow/AfterglowModule.java",
+      "sha256": "fa76d9f068da9267ece58b8dac3b6efd4f7c741753bee2a863746a4779d8e955",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "AmbienceModule",
+      "key": "ambience",
+      "name": "Ambience",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/ambience/AmbienceModule.java",
+      "sha256": "17c0a19b09e8d8352fe66e1d5f54e88a85060ff847123fdb3073da4c8eae766b",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "AuraModule",
+      "key": "aura",
+      "name": "Aura",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/auras/AuraModule.java",
+      "sha256": "8cb3db2507741d173c0c8cef9043af6942c5279f7d37686f62fbdb804e0aeb05",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "BokehModule",
+      "key": "bokeh",
+      "name": "Bokeh",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/bokeh/BokehModule.java",
+      "sha256": "1c927c19d859c345c0feea5fbb99e1699d590877e279189435638320322b2f52",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "CapeModule",
+      "key": "cape",
+      "name": "Cape",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/cape/CapeModule.java",
+      "sha256": "5fd0baed0439ef515bf7c32a328d7bbacb88ee311f3fb31e6de2d7bace4be1e9",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "ChristmasHatModule",
+      "key": "christmas_hat",
+      "name": "Christmas Hat",
+      "category": "CHRISTMAS",
+      "path": "src/main/java/dev/purxiy/christmas/ChristmasHatModule.java",
+      "sha256": "f80fcbf1f43814f6f0ccbb624e416299e62949478cc2268205196920450fe9cb",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "SnowyMenusModule",
+      "key": "snowy_menus",
+      "name": "Snowy Menus",
+      "category": "CHRISTMAS",
+      "path": "src/main/java/dev/purxiy/christmas/SnowyMenusModule.java",
+      "sha256": "b194370226b06a2ac77c068e2a33da5d2d9bd392085ac78c2d879f03c37ae6b7",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "WinterMenuModule",
+      "key": "winter_menu",
+      "name": "Winter Menu",
+      "category": "CHRISTMAS",
+      "path": "src/main/java/dev/purxiy/christmas/WinterMenuModule.java",
+      "sha256": "fcc51871773d12b28d46b7f6e6d73a62e87ea3af5ec8ef8177d8e168ee4bceab",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "ChromaModule",
+      "key": "chroma",
+      "name": "Chroma",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/chroma/ChromaModule.java",
+      "sha256": "a9f3944b2e26f9c4242a321c1ac9f44a40dcee03e79dece9449b970e850ad20d",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "CustomCrosshairModule",
+      "key": "custom_crosshair",
+      "name": "Custom Crosshair",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/crosshair/CustomCrosshairModule.java",
+      "sha256": "0006d1a423aa8091483f425ba5282f8c90026a73d24b89926d52f265934fddbb",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/CustomCrosshair.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "CuteWorldModule",
+      "key": "cute_world",
+      "name": "Cute World",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/cute/CuteWorldModule.java",
+      "sha256": "7035f2b75c1bb809ffd5faefa493aafef9d9cd5f35f2e682fa4423ce1830f514",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "CyberspaceModule",
+      "key": "cyberspace",
+      "name": "Cyberspace",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/cyberspace/CyberspaceModule.java",
+      "sha256": "5fb157d9bd1f068895c4ed88453e9cd0983a504c6e5fb75958b44178e2ccea81",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "EmotesModule",
+      "key": "emotes",
+      "name": "Emotes",
+      "category": "PERKS",
+      "path": "src/main/java/dev/purxiy/emotes/EmotesModule.java",
+      "sha256": "05499afe540cc4bbd86a4c081b20692c63df0c6598245b912989d9a63fd05a55",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Emotes.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "BlockEntityDebugModule",
+      "key": "block_entity_debug",
+      "name": "Block Entity Debug",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/esp/BlockEntityDebugModule.java",
+      "sha256": "bbfab35e1382b6da64b23ff1c9b8c408cc31baeee8897365957e7bac58c5a0a8",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "BlockEspModule",
+      "key": "block_esp",
+      "name": "Block ESP",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/esp/BlockEspModule.java",
+      "sha256": "34c3f6ba6d3e3bc210b2f83da057bfc218933869a093fc37aa18d5dbeb9f2c09",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "PlayerEspModule",
+      "key": "player_esp",
+      "name": "Player ESP",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/esp/PlayerEspModule.java",
+      "sha256": "cdd97e0fd946e0431894277eba5f85848282d4b44684f605e943bb0760226fbb",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "StorageEspModule",
+      "key": "storage_esp",
+      "name": "Storage ESP",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/esp/StorageEspModule.java",
+      "sha256": "f29a61b2dc43412fa4e56c53ac0692d5a193284067821793cece845806e3c009",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/StorageESP.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "FreelookModule",
+      "key": "freelook",
+      "name": "Freelook",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/freelook/FreelookModule.java",
+      "sha256": "32f048c816818b5840a6abd1b7aad11031c733b8d2a9188a85b3f5ac12a16163",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Freelook.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "FullbrightModule",
+      "key": "fullbright",
+      "name": "Fullbright",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/fullbright/FullbrightModule.java",
+      "sha256": "74bc5d39c49ec5e97ef7ae6d2f26151e4a82212b31a5cf5fbee6d0aedc4cfbc0",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Fullbright.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "GlassModule",
+      "key": "glass",
+      "name": "Glass",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/glass/GlassModule.java",
+      "sha256": "a65d4bc38fd04bb90e63f6628d6ebe8a1bbadc93853a595fd0744b6ff06434ae",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "HaloModule",
+      "key": "halo",
+      "name": "Halo",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/halo/HaloModule.java",
+      "sha256": "a8354f85cb2d8896d751dfa60ea26cbe42b2fab1fceb8fa2594592588206dd7a",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "HazeModule",
+      "key": "haze",
+      "name": "Haze",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/haze/HazeModule.java",
+      "sha256": "38f53f637584d95c1b7e9cf0a7a4ee90b85c8d72b3bce287170b32ed518e1aa6",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "HudHiderModule",
+      "key": "hud_hider",
+      "name": "HUD Hider",
+      "category": "HUD",
+      "path": "src/main/java/dev/purxiy/hud/HudHiderModule.java",
+      "sha256": "f94ffc37bda3230f458fe769a2feffa1e4660e383a03d587c4d824d45db2663a",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "HudModule",
+      "key": "HudModule",
+      "name": "HudModule",
+      "category": "HUD",
+      "path": "src/main/java/dev/purxiy/hud/HudModule.java",
+      "sha256": "0948764507463b4dbec01979258a0626eb70c182caca4bfebe2ed363d52d5896",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "InventoryModule",
+      "key": "inventory",
+      "name": "Inventory",
+      "category": "HUD",
+      "path": "src/main/java/dev/purxiy/inventory/InventoryModule.java",
+      "sha256": "e5af900e40047a695ad5d95e79f4c9c5376a90f7caed8f2da257f7f90678114d",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "JumpCirclesModule",
+      "key": "jump_circles",
+      "name": "Jump Circles",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/jumpcircles/JumpCirclesModule.java",
+      "sha256": "a5ea4f3ca7bb72f50ba0ab87a3e25a9a8c22277a5657af91e7205aeccb83eb73",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "KnifeModule",
+      "key": "knives",
+      "name": "Knives",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/knife/KnifeModule.java",
+      "sha256": "65223fecde035c960fcba616a5a16979f626b1945282e99cd7c54ba72cb9e9a9",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "MistModule",
+      "key": "mist",
+      "name": "Mist",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/mist/MistModule.java",
+      "sha256": "1180ad687b5e932cc867687d6a9a51fbbdf2d0e32b291a94d0a323c495331393",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "MountModule",
+      "key": "mounts",
+      "name": "Purxiy Garage",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/mount/MountModule.java",
+      "sha256": "ca7f941d04156bb8b690d47671c3cc3eae14cb959257b01f698087b20d4b82a3",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "NameTagsModule",
+      "key": "name_tags",
+      "name": "Name Tags",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/nametags/NameTagsModule.java",
+      "sha256": "1d04c879e8eaef66285b4635b2f2cc578faa78f2d66924fb661a08b3be141009",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Nametags.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "BlockOutlineModule",
+      "key": "block_outline",
+      "name": "Block Outline",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/outline/BlockOutlineModule.java",
+      "sha256": "65b8b64df6fb64a128fa66d37f4ada435926778129adcda371cc137a37e041f0",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "PlaceAnimationModule",
+      "key": "place_animation",
+      "name": "Place Animation",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/place/PlaceAnimationModule.java",
+      "sha256": "ae72502e53a652c627b86659c8e37127257048258eb25a8e6664bfa3d96f9a5a",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "RadianceModule",
+      "key": "radiance",
+      "name": "Radiance",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/radiance/RadianceModule.java",
+      "sha256": "8ed73d5d881267cad88545a05b3f383890a15656974e56825e9a9ea57d74cc2e",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "ChristmasRadioModule",
+      "key": "christmas_radio",
+      "name": "Christmas Radio",
+      "category": "CHRISTMAS",
+      "path": "src/main/java/dev/purxiy/radio/ChristmasRadioModule.java",
+      "sha256": "4619b3a972fb9f6156bf86c1f91600a327aff62eae04c5b69ecac51377ec50eb",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "ShockwaveModule",
+      "key": "shockwave",
+      "name": "Shockwave",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/shockwave/ShockwaveModule.java",
+      "sha256": "843d6fa6b149fd52d56f857e1f646b1ff2e9f08b6e9c3411dc2e493dc356992d",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "Skins3DModule",
+      "key": "skins_3d",
+      "name": "3D Skins",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/skins3d/Skins3DModule.java",
+      "sha256": "d525573c24f13535465d59f2d57bbdc275080b148d7a89485220e39a83af4572",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "SkyModule",
+      "key": "sky",
+      "name": "Sky",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/sky/SkyModule.java",
+      "sha256": "c3e95aa15b5c6a2263b5fa6e859bccc6b35c73e6b4f6b1213d38ba874fe7d9b4",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "SpotifyModule",
+      "key": "spotify_player",
+      "name": "Spotify Player",
+      "category": "HUD",
+      "path": "src/main/java/dev/purxiy/spotify/SpotifyModule.java",
+      "sha256": "459bfc249bfc84607a1c94e53f9aa749f3ffff04a23058a27c3dfe191aae8761",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "TargetEspModule",
+      "key": "target_esp",
+      "name": "Target ESP",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/targetesp/TargetEspModule.java",
+      "sha256": "8645bc373b158bdd1b174faf8dae4bd4d65511ee07f145f8b0cad5b28e9a95db",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "TimeModule",
+      "key": "time_changer",
+      "name": "Time",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/time/TimeModule.java",
+      "sha256": "cdfaa5fb61bfdd6a9d95d74685e0bda1386cc6da64ab11a083f8b6a7d3912fec",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "TrailModule",
+      "key": "trail",
+      "name": "Trail",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/trail/TrailModule.java",
+      "sha256": "932e66c5d9df197d5ab245297c0dfcd9f7dfe53dbaf2af0a997c918ce6924682",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "WeatherModule",
+      "key": "weather",
+      "name": "Weather",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/weather/WeatherModule.java",
+      "sha256": "63b2b4b704c28694eefde65ae8908a8a671a0299ebb8c069b29cfa86b3feca23",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Purxiy",
+      "class": "WingsModule",
+      "key": "wings",
+      "name": "Wings",
+      "category": "COSMETICS",
+      "path": "src/main/java/dev/purxiy/wings/WingsModule.java",
+      "sha256": "542d4c827f6fa2789c31db2363a8d30e92a86afab4d41c7cdce85069fd91405e",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Wings.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "XRayModule",
+      "key": "xray",
+      "name": "X-Ray",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/xray/XRayModule.java",
+      "sha256": "c2e7f70b3073d2420c7399a4a1c80613281802137b40d924155932280ad1569e",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/XRay.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "ZoomModule",
+      "key": "zoom",
+      "name": "Zoom",
+      "category": "RENDER",
+      "path": "src/main/java/dev/purxiy/zoom/ZoomModule.java",
+      "sha256": "8995fc3aa20fab2f8ed1e1149d154e7163388b85e72ba7e8749ebc1a0897e071",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Zoom.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "Ambience",
+      "name": "Ambience",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Ambience.java",
+      "sha256": "c8e6b082ff63ea7300db7aa32a776a6fad1c27d3be696546a2ceaae118c4f8a8",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Animations",
+      "name": "Animations",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Animations.java",
+      "sha256": "e0eed971ed2a81a3797485a6aded6202508884ff95d85a9ad9395b9ca7d160d7",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Animations.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "ArmorShaders",
+      "name": "Armor Shaders",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ArmorShaders.java",
+      "sha256": "27be8d5cf93164795ba1d4a0f3bacf28df45ae99cf3ebc816f8de6aa68071f68",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "ArrayList",
+      "name": "ArrayList",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/ArrayList.java",
+      "sha256": "c98004e8876226bc4b0c403fba6b653b094c4ccabbe70b5ec8a92564f788be5f",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Aspect",
+      "name": "Aspect",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Aspect.java",
+      "sha256": "acd2b905f5fb7d99af6fc927f5cfccc31d3488e28e2b85a6be7fe81ccd7a6f2a",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Aura",
+      "name": "Aura",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Aura.java",
+      "sha256": "de777c769ed0a2d86f831c3e9234836352f713f02bbe8dc87693347b3d1bb47d",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "AutoF5",
+      "name": "Auto F5",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/AutoF5.java",
+      "sha256": "aaafb511cc8c227b181b26b5d8a8f71e6ed4fab3a9f32d0755490e9feaa6a7f9",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "BpsCounter",
+      "name": "BPS",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/BpsCounter.java",
+      "sha256": "177c7a2ee9601c1595d6720a880f2abd2771dcf3c3c19fdaf140d66e8d8dd59b",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "CameraTweaks",
+      "name": "Camera Tweaks",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/CameraTweaks.java",
+      "sha256": "a8fb8436604781ec4df1ef2766849d11b7f1a03f84e5fb7f561ebdf75c45ba35",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Capes",
+      "name": "Capes",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Capes.java",
+      "sha256": "5f698a1debd2310ba41663cd313457609e7ba70bf8c1825ede614017ede78edb",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Capes.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "Chams",
+      "name": "Chams",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Chams.java",
+      "sha256": "e85787f5af91443c61ed10839db728322b8b8ac920922fb585c27beea3e2419b",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Chams.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "ChinaHat",
+      "name": "China Hat",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ChinaHat.java",
+      "sha256": "85a3dcd5ae0ad3ef781aa71a3079226faa9648ef8edd9d85f38ccdbc3cba2e79",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/ChinaHat.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "ClarityIcon",
+      "name": "Clarity Icon",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/ClarityIcon.java",
+      "sha256": "bdb54d672b15ac8b1da157c13c5bbde90f4c07dfd02e6a18f3c97965582fb07d",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "CrystalView",
+      "name": "Crystal View",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/CrystalView.java",
+      "sha256": "e50c7d7eb2ef046c82cf78ef606adb1edeaee0db2e25c49c5bc2780bd8148c61",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "CustomChat",
+      "name": "Custom Chat",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/CustomChat.java",
+      "sha256": "1e0f0c300b5160143c54b97a6973036ce70169cdd9a6ed685a45f3c320c746fa",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "CustomCrosshair",
+      "name": "Custom Crosshair",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/CustomCrosshair.java",
+      "sha256": "4d16996c6b47395994fc473b0c740dd10a816d0092f5602494dec67439c5be15",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/CustomCrosshair.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "CustomHotbar",
+      "name": "Custom Hotbar",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/CustomHotbar.java",
+      "sha256": "fae06628612563104ea4eedaecdc665850d941c014fb1ca36d18ca80d4c22f44",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "CustomScoreboard",
+      "name": "Custom Scoreboard",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/CustomScoreboard.java",
+      "sha256": "611ec286e589bce955c94de3f9c81e15c123ed4062d2e3b3c0a4b235f0896720",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Drugs",
+      "name": "Drugs",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Drugs.java",
+      "sha256": "d763f4a82be64ad43ac83f584b613986e63cd37b188b6a9c43279755db8a50be",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "EnchantGlint",
+      "name": "Enchant Glint",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/EnchantGlint.java",
+      "sha256": "2c2f7a34eb84ad74f2d27db1d4cf8da71c0a47bcfc8e5ad9735e3a440e2a975c",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Freecam",
+      "name": "Freecam",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Freecam.java",
+      "sha256": "ba9d805133da06a9cb49a99c791762c49e619b3fc94251b97a43f18685e71608",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Freelook",
+      "name": "Freelook",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Freelook.java",
+      "sha256": "ff4e9d07afa41f4d881eee63075f0e1759539b546dfa8bd0904b66437c75c290",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Freelook.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "Fullbright",
+      "name": "Fullbright",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Fullbright.java",
+      "sha256": "5f5f5a815900545f3f36e043025e32fbcdfce5c43f74e926fc1d6b3bb142f9e6",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Fullbright.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "HUD",
+      "name": "HUD",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/HUD.java",
+      "sha256": "750a7240179ec85e622fba172d5b84fae2b9b63beedf188ea701226a61aa532a",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/HudModule.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "HandShaders",
+      "name": "Hand Shaders",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/HandShaders.java",
+      "sha256": "2dc8b03b15e2f0fa2e4ed82784a190f229235cfec95880e6878510eed101161f",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "HandView",
+      "name": "Hand View",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/HandView.java",
+      "sha256": "e3c39c2fc9f55cc300fc891a9dcc51c1b912a958d44b30d73acddbed720ec508",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Hats",
+      "name": "Hats",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Hats.java",
+      "sha256": "e11864395ed104e3a6be84d13c816d68f5fd6d40796c66a97fe0c22f084d85f8",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "HealthTags",
+      "name": "Health Tags",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/HealthTags.java",
+      "sha256": "9e8bae6eeb8c9f9864eef731d40c646bd321d1122231857470b188911af06978",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "HitParticles",
+      "name": "Hit Particles",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/HitParticles.java",
+      "sha256": "eb29acff8df7bfa62455a528fa4286380c457c1fb2cfb442f8db81050f8c28f2",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "HitSounds",
+      "name": "Hit Sounds",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/HitSounds.java",
+      "sha256": "c54fff8507ced892bb45bdb236593085dd5006dbc69a3f12c894f9b804aec80a",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/HitSounds.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "Inspect",
+      "name": "Inspect",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Inspect.java",
+      "sha256": "6183f759b7a4845be7420059708036af3206ce445c34a9d97474bce15b8eae61",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "ItemESP",
+      "name": "Item ESP",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ItemESP.java",
+      "sha256": "0b3e74e96ffe751122dbcd1276dfad0cd17d2ef3551649412978215d338cc7e3",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/ItemESP.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "ItemPhysics",
+      "name": "Item Physics",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ItemPhysics.java",
+      "sha256": "c63cff1a8c485d9168dd3945ec961167c4b91e4d6883d29314bdc817e4d0d37b",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "ItemTags",
+      "name": "Item Tags",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ItemTags.java",
+      "sha256": "d50dd436b66e40113159a32c9ab4e1b6c8abfb0569ee2d78a9644f2aa4d38398",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "JumpEffect",
+      "name": "Jump Effect",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/JumpEffect.java",
+      "sha256": "86b46153677361ea1d1654824f5e69547bfab69a8209c7674e3fb6b1df48689f",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "KeybindList",
+      "name": "Keybind List",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/KeybindList.java",
+      "sha256": "1d0f842f724e98eb190040db9e51e6676c30dd6a0d96cdc7b4210c61a401fef4",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "KillEffect",
+      "name": "Kill Effect",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/KillEffect.java",
+      "sha256": "5c434f972f4f85eccd84be8b7f087647040ebfa7a44f2a279392bc95a8260048",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "KillSounds",
+      "name": "Kill Sounds",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/KillSounds.java",
+      "sha256": "82d5248801021675323448d640700579b716121913568d45cdff4428be33bbf9",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Lyrics",
+      "name": "Lyrics",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/Lyrics.java",
+      "sha256": "c85c4046ee3b7704c534e797e262b0f1941c8a07d85be4f6ae7a3c05efc7e141",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "MainMenu",
+      "name": "Main Menu",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/MainMenu.java",
+      "sha256": "a3f6dcb168c7690d296ccf0acb28a7383f84a512a19b2ec7617ec5303aadc951",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "MotionBlur",
+      "name": "Motion Blur",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/MotionBlur.java",
+      "sha256": "1b6df9e78dc81c493d68516764a4c45f12087b275b45438f39a89c63f320972d",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/MotionBlur.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "MoveAnimations",
+      "name": "Move Animations",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/MoveAnimations.java",
+      "sha256": "3fa882e67d7f5ceda1b3485ec936f10e02827ec5e887147aca913ac015834d39",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "MusicBeats",
+      "name": "Music Beats",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/MusicBeats.java",
+      "sha256": "b36fd4d4036f4be000a06522203e9b7cfb847460cfed0b1b00d41bd7cc4ae7a4",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "MusicPlayer",
+      "name": "Music Player",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/MusicPlayer.java",
+      "sha256": "d18f8b2cc2a962de2d98835678305a0000087dc652e6b047ddc0a381c1c03c47",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Nametags",
+      "name": "Nametags",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Nametags.java",
+      "sha256": "f1d16a987687d2f184d9f9d1e61862e8e3c9e33ad2c7a4954d80ce14426a7107",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Nametags.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "NoBob",
+      "name": "No Bob",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/NoBob.java",
+      "sha256": "ac4513a65432d08c235810c1782fb2b3c0ae2ca2e9595a40e5f20abf08999e72",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "NoFOV",
+      "name": "No FOV",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/NoFOV.java",
+      "sha256": "4ea9351c65a3107a483b9ea2a6715c43b32c5fa92213ed9bc1399319067c5477",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "NoHurtCam",
+      "name": "No Hurt Cam",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/NoHurtCam.java",
+      "sha256": "117b667c7e1348209ca2d5eadb044f9312e52329278acf3c2835da15a77b5a6f",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "NoRender",
+      "name": "NoRender",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/NoRender.java",
+      "sha256": "62c078491ea924f83b076f69892f9da6716e2007000eaf01c1839569e05bc646",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "NoSwing",
+      "name": "No Swing",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/NoSwing.java",
+      "sha256": "7312266a81f1f2ac5c58bf959978969332607176b872d7c10619225b48555e56",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Notifications",
+      "name": "Notifications",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/Notifications.java",
+      "sha256": "fcf9ccae22c2bdebe9a9479a795b8f104c0775075ab0b8aed1f4ecc2227e6e98",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Particles",
+      "name": "Particles",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Particles.java",
+      "sha256": "cbe9c0bde8341833fc6b20b11c81051d1c1e1206f94ce03aaeac3d8dd60be4c3",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Pets",
+      "name": "Pets",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Pets.java",
+      "sha256": "431535cf88aff2381ad992985054b376c1777d9a51d481ab618f219cf70ab000",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/cosmetic/Pets.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "PlayerESP",
+      "name": "Player ESP",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/PlayerESP.java",
+      "sha256": "76c40c29439f195dee49c890d580e68cbac4ad067b7420d4879da317c9a9ae82",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "PlayerModel",
+      "name": "Player Model",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/PlayerModel.java",
+      "sha256": "7e82d3cd28e40e8248c4dec96e020a2e5d182209a61a3e710c070712027a8738",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/PlayerModel.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "PlayerTrails",
+      "name": "Player Trails",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/PlayerTrails.java",
+      "sha256": "b63cf68676631625a14e2d822455d6d99cfcd9193d0ccde96e989763b3f434a5",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "PlayerView",
+      "name": "Player View",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/PlayerView.java",
+      "sha256": "97d8ebf4ceab9fe646acfcad750f02c05db0b9b449dd82580b2f74d1fe014406",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "PotionHud",
+      "name": "Potion HUD",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/PotionHud.java",
+      "sha256": "664546459d4649b93444d8dca90506cad07d24abc87536d0caf79d443bd08c56",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Rain",
+      "name": "Rain",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Rain.java",
+      "sha256": "0286ccca3ea7573aa1752080dbbbd290c80572b9c5c17249d9e9306dee57872f",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "RenderAnimations",
+      "name": "Render Animations",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/RenderAnimations.java",
+      "sha256": "f732982d20586ebe7c46e9709ba45b517927a8d226a79d0e569427c269b0250f",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Search",
+      "name": "Search",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Search.java",
+      "sha256": "38a4eada0224963e2404d86a984fa25bd34e851bc6832200e8db7bcc6428287b",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "ServerRotations",
+      "name": "Server Rotations",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ServerRotations.java",
+      "sha256": "5692743864ebebd30956d1f28b5ca28621f9d2d1eadbffb316dc18f044fc9b1b",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "ShaderESP",
+      "name": "Shader ESP",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ShaderESP.java",
+      "sha256": "11c18d4e2ab97a5013f12335329fc28df3d5ca4411ea2f56f240441f6f828497",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "SkeletonESP",
+      "name": "Skeleton ESP",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/SkeletonESP.java",
+      "sha256": "9a175d4a19f9037105bc3f3475617f7866f49789b777e0f2bc6746e2918a8ffb",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "SkinChanger",
+      "name": "Skin Changer",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/SkinChanger.java",
+      "sha256": "77d98a243ec64e3fb74c7181356ce2c6069150b764009507b8f79872780dc9e2",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/SkinChanger.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "SkyShaders",
+      "name": "Sky Shaders",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/SkyShaders.java",
+      "sha256": "e386945cebaf797ea103adf1c0156573366793d708c30b5df751fc51b95e6a24",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "SmoothCamera",
+      "name": "Smooth Camera",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/SmoothCamera.java",
+      "sha256": "99b7064d87d0fb63646d092f9f7c4ab6a655deba82f9299f5c681df786e1e90e",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "StorageESP",
+      "name": "Storage ESP",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/StorageESP.java",
+      "sha256": "c519316bdca4f0df2d1140234cd92e1ce6e4b77511ab4b43befe6fae9086867d",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/StorageESP.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "TNTTimer",
+      "name": "TNT Timer",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/TNTTimer.java",
+      "sha256": "136f4e358c65ffee9790fec40d93489b44d366d6a73eb443a24c26c110b5faab",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/TntTimer.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "TargetESP",
+      "name": "Target ESP",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/TargetESP.java",
+      "sha256": "d5a01607fa6defd9478721814c9220ae4743ae0765b74d58c348e38d1955ebc1",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "TargetHud",
+      "name": "Target Hud",
+      "category": "HUD",
+      "path": "src/main/java/need/clarity/modules/visual/TargetHud.java",
+      "sha256": "4378a25b3d65f021a022844d9e2bd3ca5c134ad1cddd2408a661b4bdb9f3f9b7",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/TargetHUD.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "ThemeTexturesModule",
+      "name": "Theme Textures",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ThemeTexturesModule.java",
+      "sha256": "7f48a9e07721c2d16c363ee00ed2bfcfccd72528875a3e251dc7ba3ae5529092",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "TotemPop",
+      "name": "Totem Pop",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/TotemPop.java",
+      "sha256": "55a45eb3047e952d30bdc356e337e95eb5b077528f8ed14a1352cd3f4948b50b",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Tracers",
+      "name": "Tracers",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Tracers.java",
+      "sha256": "f526a5141a63f46094cd891d8e7d770e06cf7d3aeb30dbe5aa9fc6f96b8bb6cb",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Tracers.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "Trajectories",
+      "name": "Trajectories",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Trajectories.java",
+      "sha256": "c8249996aaeb189c9dd79a6c581be16a805737fed59304be0705582be939e57c",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "TrueSight",
+      "name": "True Sight",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/TrueSight.java",
+      "sha256": "526acbd3d241a8ed0da1b9ca8705bb780ecdc522b52fec22497f2a0bfc77a9be",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "ViewModel",
+      "name": "ViewModel",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/ViewModel.java",
+      "sha256": "6f06230fd83b9e5db40851d808d88ae0ce62cbc84115d34a5f4aefd451cfa617",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/ViewModel.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "Wings",
+      "name": "Wings",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Wings.java",
+      "sha256": "c2abf8a52af362171bd55cad2a1db56250884cfe9a0d64c5c9d8b015390b0b4f",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Wings.java"
+    },
+    {
+      "source": "Clarity",
+      "class": "WorldShaders",
+      "name": "World Shaders",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/WorldShaders.java",
+      "sha256": "da519cf40702609db718a23c07e810fc48c4f9d1d98551e3d232c75652faad92",
+      "status": "source-inventoried-not-ported"
+    },
+    {
+      "source": "Clarity",
+      "class": "Zoom",
+      "name": "Zoom",
+      "category": "Visual",
+      "path": "src/main/java/need/clarity/modules/visual/Zoom.java",
+      "sha256": "b27df673d59b694927a82aae63ec3828c2d99f90c529fbaa11c377d4706b2818",
+      "status": "source-inventoried-not-ported",
+      "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Zoom.java"
+    }
+  ],
+  "current_visual_modules": [
+    {
+      "name": "Crypto Pets",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/cosmetic/CryptoPets.java"
+    },
+    {
+      "name": "Crystal Chams",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/cosmetic/CrystalChams.java"
+    },
+    {
+      "name": "Pets",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/cosmetic/Pets.java"
+    },
+    {
+      "name": "Walk Style",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/cosmetic/WalkStyle.java"
+    },
+    {
+      "name": "Prism",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/loader/LoaderWorkspace.java"
+    },
+    {
+      "name": "Blacklist Maparts",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/mapart/BlacklistMaparts.java"
+    },
+    {
+      "name": "Realistic Water",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/material/RealisticWater.java"
+    },
+    {
+      "name": "Snow Ground",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/material/SnowGround.java"
+    },
+    {
+      "name": "Waving Foliage",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/material/WavingFoliage.java"
+    },
+    {
+      "name": "Wet Ground",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/material/WetGround.java"
+    },
+    {
+      "name": "Bypass Core",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/finding/BypassCore.java"
+    },
+    {
+      "name": "Cave Analyzer",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/finding/CaveAnalyzer.java"
+    },
+    {
+      "name": "Chunk Finder V2",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/finding/ChunkFinderV2.java"
+    },
+    {
+      "name": "Light Debug",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/finding/LightDebug.java"
+    },
+    {
+      "name": "Prime Chunk Finder",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/finding/PrimeChunkFinder.java"
+    },
+    {
+      "name": "Ambient Particles",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/AmbientParticles.java"
+    },
+    {
+      "name": "Animations",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/Animations.java"
+    },
+    {
+      "name": "Armor Trim Hider",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/ArmorTrimHider.java"
+    },
+    {
+      "name": "Astral Weapon Trails",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/AstralWeaponTrails.java"
+    },
+    {
+      "name": "Block Overlay",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/BlockOverlay.java"
+    },
+    {
+      "name": "Boobs",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Boobs.java"
+    },
+    {
+      "name": "Capes",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/Capes.java"
+    },
+    {
+      "name": "Celestial Weather",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/CelestialWeather.java"
+    },
+    {
+      "name": "Chams",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Chams.java"
+    },
+    {
+      "name": "China Hat",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/ChinaHat.java"
+    },
+    {
+      "name": "Clean Join Screen",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/CleanJoinScreen.java"
+    },
+    {
+      "name": "Click Pulse",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/ClickPulse.java"
+    },
+    {
+      "name": "Creamy Keys",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/CreamyKeys.java"
+    },
+    {
+      "name": "CustomCrosshair",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/CustomCrosshair.java"
+    },
+    {
+      "name": "Custom FOV",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/CustomFOV.java"
+    },
+    {
+      "name": "CustomSky",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/CustomSky.java"
+    },
+    {
+      "name": "Damage Markers",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/DamageMarkers.java"
+    },
+    {
+      "name": "Fog",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/DistanceFog.java"
+    },
+    {
+      "name": "ESP",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/ESP.java"
+    },
+    {
+      "name": "EchoHand",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/EchoHand.java"
+    },
+    {
+      "name": "Emotes",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Emotes.java"
+    },
+    {
+      "name": "Flame Hands",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/FlameHands.java"
+    },
+    {
+      "name": "Freelook",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Freelook.java"
+    },
+    {
+      "name": "Fullbright",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Fullbright.java"
+    },
+    {
+      "name": "GUI Animation",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/GuiAnimation.java"
+    },
+    {
+      "name": "Hand Chams",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/HandChams.java"
+    },
+    {
+      "name": "Headless Korblox",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/HeadlessKorblox.java"
+    },
+    {
+      "name": "Hide Armour",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/HideArmour.java"
+    },
+    {
+      "name": "HitFX",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/HitFX.java"
+    },
+    {
+      "name": "Hit Sounds",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/HitSounds.java"
+    },
+    {
+      "name": "HUD",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/HudModule.java"
+    },
+    {
+      "name": "HUD Scenes",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/HudSceneKeys.java"
+    },
+    {
+      "name": "Idle Emote",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/IdleEmote.java"
+    },
+    {
+      "name": "Island Lyrics",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/IslandLyrics.java"
+    },
+    {
+      "name": "ItemESP",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/ItemESP.java"
+    },
+    {
+      "name": "Item Physic",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/ItemPhysic.java"
+    },
+    {
+      "name": "JumpFX",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/JumpFX.java"
+    },
+    {
+      "name": "KillFX",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/KillFX.java"
+    },
+    {
+      "name": "Line Glyphs",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/LineGlyphs.java"
+    },
+    {
+      "name": "Menu Background",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/MenuWallpaper.java"
+    },
+    {
+      "name": "Motion Blur",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/MotionBlur.java"
+    },
+    {
+      "name": "Nametags",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Nametags.java"
+    },
+    {
+      "name": "No Block Rotation",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/NoBlockRotation.java"
+    },
+    {
+      "name": "NoWeather",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/NoWeather.java"
+    },
+    {
+      "name": "Particle Remover",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/ParticleRemover.java"
+    },
+    {
+      "name": "Pearl Particles",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/PearlParticles.java"
+    },
+    {
+      "name": "Pearl Trajectory",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/PearlTrajectory.java"
+    },
+    {
+      "name": "Player Model",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/PlayerModel.java"
+    },
+    {
+      "name": "Removals",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/Removals.java"
+    },
+    {
+      "name": "SelfVisuals",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/SelfVisuals.java"
+    },
+    {
+      "name": "Skin Changer",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/SkinChanger.java"
+    },
+    {
+      "name": "Skin Protect",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/SkinProtect.java"
+    },
+    {
+      "name": "Sky Shader",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/SkyShader.java"
+    },
+    {
+      "name": "Staff List",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/StaffList.java"
+    },
+    {
+      "name": "StorageESP",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/StorageESP.java"
+    },
+    {
+      "name": "Stretched Res",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/StretchedRes.java"
+    },
+    {
+      "name": "Sword Models",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/SwordModels.java"
+    },
+    {
+      "name": "TargetAura",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/TargetAura.java"
+    },
+    {
+      "name": "TargetHUD",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/TargetHUD.java"
+    },
+    {
+      "name": "TimeChanger",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/TimeChanger.java"
+    },
+    {
+      "name": "TNT Timer",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/TntTimer.java"
+    },
+    {
+      "name": "Tracers",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Tracers.java"
+    },
+    {
+      "name": "Player Trail",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/Trails.java"
+    },
+    {
+      "name": "3D UI",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Ui3D.java"
+    },
+    {
+      "name": "ViewModel",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/ViewModel.java"
+    },
+    {
+      "name": "Wings",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/Wings.java"
+    },
+    {
+      "name": "WorldColor",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/WorldColor.java"
+    },
+    {
+      "name": "WorldLyrics",
+      "category": "VISUALS",
+      "path": "src/main/java/com/blacklist/module/modules/render/WorldLyrics.java"
+    },
+    {
+      "name": "World Menu",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/WorldMenu.java"
+    },
+    {
+      "name": "XRay",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/XRay.java"
+    },
+    {
+      "name": "Yart",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/YartHit.java"
+    },
+    {
+      "name": "Zoom",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/module/modules/render/Zoom.java"
+    },
+    {
+      "name": "Waypoints",
+      "category": "RENDER",
+      "path": "src/main/java/com/blacklist/waypoint/Waypoints.java"
+    }
+  ],
+  "corz": {
+    "status": "download-failed-source-not-inspected",
+    "source_drive_id": "1Me4L5r-CW76RDZkkc0h7R7P1QyDAMeSQ",
+    "bots_modified": false
+  },
+  "original_clarity_archive": {
+    "drive_id": "1cLMuJIyWjhe5IelcwJPbPRwsjYH1gPBc",
+    "bytes": 171437329,
+    "status": "not-downloaded-connector-size-limit",
+    "smaller_variant_readme_claim": "Derived from source tree in clarity_client.zip; not independently compared"
+  },
+  "inventory_selection": {
+    "clarity": "All ModuleBase subclasses under modules/visual (includes HUD category).",
+    "purxiy": "Module subclasses declaring RENDER, HUD, COSMETICS, PERKS or CHRISTMAS.",
+    "name_matches": "Case/space/punctuation-normalized exact names only. Candidates, not proof of equivalent behavior or registration."
+  }
+}
