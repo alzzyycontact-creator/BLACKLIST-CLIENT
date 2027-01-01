@@ -12,6 +12,14 @@ The user has authorized those integrations, with native Minecraft as the primary
 GUI and localhost WebGUI as a separate optional interface. The previous
 inspect-only Clarity scope is historical, not the current restriction.
 
+## Latest source-of-truth correction
+
+The user reports the 20 MB Clarity archive is incomplete. It is **not** the
+complete/original integration authority. A standalone Clarity JAR has now been
+acquired and decompiled for comparison; Corz retrieval still fails. See the
+[current JAR and Purxiy comparison](REFERENCE-JAR-COMPARISON.md). The original
+`corz-client.zip` filename is pending clarification against the Drive names.
+
 ## References actually acquired
 
 | Archive | Bytes | Result |
@@ -55,7 +63,10 @@ other GUI or defer an already authorized feature as if permission were missing.
 
 The inventory lists **80 Clarity module subclasses** under `modules/visual`
 (including HUD modules) and **45 Purxiy module subclasses** declaring Render,
-HUD, Cosmetics, Perks or Christmas categories. Helpers and classes that merely
+HUD, Cosmetics, Perks or Christmas categories. The later behavior review adds
+**Ripple** as a supplemental visual entry despite its `COMBAT` category, bringing
+the recorded Purxiy entries to **46**. The category-only list was not an exhaustive
+list of visual behavior. Helpers and classes that merely
 end in `Module` are not counted as features. It also records 88 current
 BlackList visual/render/HUD/cosmetic module source declarations; these are not
 all guaranteed to be registered. Thirty-one source entries have an exact
@@ -70,8 +81,9 @@ Review and extend existing feature owners before creating anything new:
 | Clarity Hand/Armor Shaders; Purxiy Glass | Existing Glass/material/chams paths | One settings-controlled Glass system, not separate Glass Hands/Body modules. |
 | Clarity China Hat/Hats; Purxiy Halo/headwear | `ChinaHat`, `HeadwearRuntime` | Existing feature; extend styles/accessories, do not register duplicate hats. |
 | Purxiy Block Outline | `BlockOverlay` | Existing feature; compare geometry and depth handling. |
-| Clarity Jump Effect; Purxiy Jump Circles/Ripple/Shockwave | `JumpFX`, `JumpEffectsRuntime` | Extend actual modes; inspect existing Clarity modes before adding. |
-| Clarity Hit Particles/Kill Effect; Purxiy Hit Splash/Afterglow | `HitFX`, `KillFX` | Preserve shared budgets, cleanup, theme and reduced-motion behavior. |
+| Clarity Jump Effect; Purxiy Jump Circles | `JumpFX`, `JumpEffectsRuntime` | Extend actual modes; inspect existing Clarity modes before adding. |
+| Purxiy Shockwave | Terrain visual paths and `JumpFX` trigger family, not automatic equivalence | Source moves terrain visuals on land/step/blast; not just a flat jump ring. |
+| Clarity Hit Particles/Kill Effect; Purxiy Ripple/Hit Splash/Afterglow | `HitFX`, `KillFX` | Ripple is a hit/kill visual effect, not a jump circle; preserve shared budgets and lifecycle. |
 | Clarity Particles; Purxiy Ambience | `AmbientParticles`, `AmbientParticleField` | Compare motion/shape algorithms, not just names. |
 | Clarity Player Trails; Purxiy Trail | `Trails`, weapon trail paths | Distinguish player history from weapon swing geometry. |
 | Clarity Item Physics/ESP/Storage ESP/Tracers | `ItemPhysic`, `ItemESP`, `ESP`, `StorageESP`, `Tracers` | Extend settings/renderers without duplicate registrations. |

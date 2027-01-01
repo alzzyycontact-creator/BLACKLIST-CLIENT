@@ -31,6 +31,8 @@ See [security review](SECURITY-REVIEW.md) before using a distribution.
 Latest: [live home-button accent fix and tests](docs/HOME-BUTTON-ACCENT.md),
 version **0.2.7-preview.5**. Reference integration remains open; see
 [Clarity/Purxiy source review and Corz retrieval status](docs/REFERENCE-INTEGRATION-REVIEW.md).
+Latest reference-only work: [standalone JAR extraction and code-based Purxiy comparison](docs/REFERENCE-JAR-COMPARISON.md).
+The 20 MB Clarity package is not accepted as the full original source; Corz content retrieval remains blocked.
 
 Previous: [independent B/L balloon correction](docs/SEPARATE-LETTER-BALLOONS.md)
 and [earlier balloon/background and cleanup notes](docs/BALLOON-AND-SOURCE-CLEANUP.md).

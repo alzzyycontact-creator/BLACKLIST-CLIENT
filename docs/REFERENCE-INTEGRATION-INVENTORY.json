@@ -43,7 +43,7 @@
   },
   "module_count_by_source": {
     "Clarity": 80,
-    "Purxiy": 45
+    "Purxiy": 46
   },
   "visual_modules": [
     {
@@ -1246,6 +1246,18 @@
       "sha256": "b27df673d59b694927a82aae63ec3828c2d99f90c529fbaa11c377d4706b2818",
       "status": "source-inventoried-not-ported",
       "existing_name_match_candidate": "src/main/java/com/blacklist/module/modules/render/Zoom.java"
+    },
+    {
+      "source": "Purxiy",
+      "class": "RippleModule",
+      "key": "ripple",
+      "name": "Ripple",
+      "category": "COMBAT",
+      "path": "src/main/java/dev/purxiy/ripple/RippleModule.java",
+      "sha256": "5e84ed51a462a10c356d63c283e77dbeae163379345160687766d2dcdcb4bf43",
+      "status": "source-inspected-not-ported",
+      "supplemental_visual_entry": true,
+      "merge_candidate": "HitFX / KillFX visual paths, not JumpFX or combat attack logic"
     }
   ],
   "current_visual_modules": [
@@ -1693,7 +1705,8 @@
   "corz": {
     "status": "download-failed-source-not-inspected",
     "source_drive_id": "1Me4L5r-CW76RDZkkc0h7R7P1QyDAMeSQ",
-    "bots_modified": false
+    "bots_modified": false,
+    "latest_attempt": "Metadata canDownload=true; renewed JAR and source ZIP retrievals still failed; no bytes inspected."
   },
   "original_clarity_archive": {
     "drive_id": "1cLMuJIyWjhe5IelcwJPbPRwsjYH1gPBc",
@@ -1703,7 +1716,9 @@
   },
   "inventory_selection": {
     "clarity": "All ModuleBase subclasses under modules/visual (includes HUD category).",
-    "purxiy": "Module subclasses declaring RENDER, HUD, COSMETICS, PERKS or CHRISTMAS.",
+    "purxiy": "45 Module subclasses declaring RENDER, HUD, COSMETICS, PERKS or CHRISTMAS, plus visual RippleModule under COMBAT. Not an exhaustive behavior-based list of all visual code.",
     "name_matches": "Case/space/punctuation-normalized exact names only. Candidates, not proof of equivalent behavior or registration."
-  }
+  },
+  "latest_comparison": "docs/REFERENCE-JAR-COMPARISON.md",
+  "source_of_truth_warning": "User reports the 20 MB Clarity archive is incomplete. Do not treat it as the complete/original reference. Original ZIP identity pending clarification."
 }
