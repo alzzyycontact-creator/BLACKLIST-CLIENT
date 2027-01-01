@@ -741,6 +741,7 @@ implements DashboardScreen, ClientInterfaceScreen {
         super.removed();
     }
 
+    java.util.List<MainMenuButton> reviewButtons() { return java.util.List.copyOf(this.j); }
     com.blacklist.gui.menu.LogoBalloonMotion reviewBalloon() { return balloonB; }
     com.blacklist.gui.menu.LogoBalloonMotion reviewBalloonL() { return balloonL; }
 

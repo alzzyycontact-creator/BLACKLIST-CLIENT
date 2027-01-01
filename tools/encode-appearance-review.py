@@ -107,6 +107,24 @@ for letter in ['b','l']:
         assert (base/f'{name}-accent.txt').read_text()==color
         print(f'PASS live theme tint {name}, letter={letter}, pixels={count}')
 print('PASS independent letter drag/throw/return/reopen and per-letter pop isolation')
+# All six actual button interiors, not just the large primary CTA, must follow the accent.
+# Use inset pixels to exclude antialiased corners/rims; text is allowed to remain neutral.
+for name, predicate in [('balloon-green', lambda r,g,b: g>r+4 and g>b+2),
+                        ('balloon-orange', lambda r,g,b: r>g+4 and g>b+2)]:
+    im = images[name]
+    button_rows = (base/f'{name}-buttons.txt').read_text().splitlines()
+    assert len(button_rows)==6, (name, len(button_rows))
+    for index, row in enumerate(button_rows):
+        x,y,w,h,sw,sh = map(float,row.split(','))
+        x0=int((x+5)*im.width/sw); x1=int((x+w-5)*im.width/sw)
+        y0=int((y+5)*im.height/sh); y1=int((y+h-5)*im.height/sh)
+        samples=[im.getpixel((xx,yy)) for yy in range(y0,y1,2) for xx in range(x0,x1,2)]
+        good=sum(predicate(*rgb) for rgb in samples)
+        assert good>len(samples)*.65, (name,'button',index,good,len(samples))
+        print(f'PASS live home button accent {name}, button={index}, tinted={good}/{len(samples)}')
+for name in ['balloon-green','balloon-orange','balloon-theme-restored']:
+    assert (base/f'{name}-buttons.txt').read_text()==(base/'home-buttons.txt').read_text(), 'Accent change moved navigation'
+print('PASS live button colors and unchanged home navigation layout')
 # Historical background centre is the old near-black base, not the selected-A purple gradient.
 r,g,b=images['home'].getpixel((int(images['home'].width*.5),int(images['home'].height*.08)))
 assert max(r,g,b)<35 and abs(r-b)<15,(r,g,b)

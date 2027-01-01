@@ -250,6 +250,13 @@ public final class ClientAppearanceReview {
                                     b.state()+","+b.x()+","+b.y()+","+b.width()+","+b.height()+","+home.width+","+home.height+","+b.generation());
                         }
                         Files.writeString(frames.resolve(SCENES[scene]+"-accent.txt"),Integer.toHexString(com.blacklist.render.Theme.accent));
+                        var buttonBounds = new StringBuilder();
+                        for (var button : home.reviewButtons()) {
+                            buttonBounds.append(button.getX()).append(',').append(button.getY()).append(',')
+                                    .append(button.getWidth()).append(',').append(button.getHeight()).append(',')
+                                    .append(home.width).append(',').append(home.height).append('\n');
+                        }
+                        Files.writeString(frames.resolve(SCENES[scene]+"-buttons.txt"),buttonBounds);
                     }
                     if (client.currentScreen instanceof ClickGui gui) {
                         double[] b=gui.appearanceWindow();

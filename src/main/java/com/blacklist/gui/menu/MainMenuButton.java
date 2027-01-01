@@ -61,13 +61,13 @@ extends ButtonWidget {
 
     private void drawSelectedDesign(DrawContext ctx, int mx, int my) {
         boolean hovered = this.isMouseOver(mx, my) || this.isFocused();
-        int fill = selectedPrimary ? (hovered ? 0xFF7545AD : 0xFF593285) : (hovered ? 0xFF30263F : 0xFF211B2D);
-        com.blacklist.render.RoundedUi.round(ctx, getX(), getY(), getWidth(), getHeight(), 6, fill);
+        HomeButtonPalette palette = HomeButtonPalette.fromAccent(Theme.accent, selectedPrimary, hovered);
+        com.blacklist.render.RoundedUi.round(ctx, getX(), getY(), getWidth(), getHeight(), 6, palette.fill());
         com.blacklist.render.RoundedUi.rim(ctx, getX(), getY(), getWidth(), getHeight(), 6,
-                selectedPrimary ? 0xFFAA79EF : 0xFF574067, 0xFF3E2A4E);
+                palette.rim(), palette.lowerRim());
         String label = FontManager.uiEllipsis(getMessage().getString(), getWidth() - 18, FontManager.Role.BODY);
         FontManager.uiDraw(ctx, label, getX() + (getWidth() - FontManager.uiWidth(label, FontManager.Role.BODY)) / 2,
-                getY() + (getHeight() - FontManager.Role.BODY.height()) / 2, hovered ? 0xFFFFFFFF : 0xFFE7DEF1, FontManager.Role.BODY);
+                getY() + (getHeight() - FontManager.Role.BODY.height()) / 2, palette.label(), FontManager.Role.BODY);
     }
 
     public static int ink(Kind kind, double d) {
